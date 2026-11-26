@@ -342,7 +342,7 @@
 
 
 		opacity   : 0;
-		transform : translateY( 1px ) scale( .94 );
+		transform : translateY( 1px ) scale( .94 ); /* What: Date Swap Start Scale Note. Why: The swapped-in element starts slightly smaller than its resting size. How: This scale is a literal, since the only step within 10% is 1, which would undo the element grow-in. */
 
 
 	}

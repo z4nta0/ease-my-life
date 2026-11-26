@@ -138,7 +138,7 @@
 	border-style : solid;
 	box-shadow   : var( --ele-lar-sha );                                                /* Elevation Large Shadow ~= 0 19.304px 44.876px -14.572px plus 0 6.268px 14.572px -3.572px */
 	cursor       : grabbing;
-	transform    : scale( 1.015 );
+	transform    : scale( 1.015 );                                                      /* What: Drag Lift Scale Note. Why: The dragged card should look slightly lifted off the page. How: This scale is a literal, since the only step within 10% is 1, which would undo the drag lift enlargement. */
 
 
 }

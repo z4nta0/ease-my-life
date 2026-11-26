@@ -147,7 +147,7 @@
 
 
 		opacity   : 0;
-		transform : translateY( var( --spa-ver-m01 ) ) scale( .98 ); /* Spacing Vertical Base Minus 1 = 11px */
+		transform : translateY( var( --spa-ver-m01 ) ) scale( .98 ); /* Spacing Vertical Base Minus 1 = 11px */ /* What: Panel Open Start Scale Note. Why: The panel starts slightly smaller than its resting size. How: This scale is a literal, since the only step within 10% is 1, which would undo the panel grow-in. */
 
 
 	}
@@ -179,7 +179,7 @@
 
 
 		opacity   : 0;
-		transform : translateY( var( --spa-ver-m02 ) ) scale( .98 ); /* Spacing Vertical Base Minus 2 ~= 8.304px */
+		transform : translateY( var( --spa-ver-m02 ) ) scale( .98 ); /* Spacing Vertical Base Minus 2 ~= 8.304px */ /* What: Panel Close End Scale Note. Why: The panel shrinks slightly as it leaves. How: This scale is a literal, since the only step within 10% is 1, which would undo the panel shrink-out. */
 
 
 	}

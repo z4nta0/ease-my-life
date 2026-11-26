@@ -110,7 +110,7 @@
 
 
 		opacity   : 0;
-		transform : translateY( var( --inf-tip-off, 4px ) ) scale( 0.98 ); /* Info Tip Offset, set by its modifier, falling back to 4px */
+		transform : translateY( var( --inf-tip-off, 4px ) ) scale( 0.98 ); /* Info Tip Offset, set by its modifier, falling back to 4px */ /* What: Tip Entry Scale Note. Why: The tip starts slightly smaller than its resting size. How: This scale is a literal, since the only step within 10% is 1, which would undo the tip grow-in. */
 
 
 	}

@@ -668,7 +668,7 @@
 	78% {
 
 
-		transform : translateY( 0 ) scale( 0.97 );
+		transform : translateY( 0 ) scale( 0.97 ); /* What: Word Bounce Settle Scale Note. Why: The word dips slightly below its size before settling. How: This scale is a literal, since the only step within 10% is 1, which would undo the bounce settle. */
 
 
 	}
@@ -921,7 +921,7 @@
 
 
 		color     : var( --acc-mai-col ); /* Accent Main Color = oklch( 0.5 0.14 250 ) */
-		transform : scale( 0.96 );
+		transform : scale( 0.96 );        /* What: Count Dip Scale Note. Why: The count dips slightly below its size before settling. How: This scale is a literal, since the only step within 10% is 1, which would undo the complete bounce dip. */
 
 
 	}
@@ -1018,7 +1018,7 @@
 
 
 		opacity   : 0;
-		transform : scale( 1.05 );
+		transform : scale( 1.05 ); /* What: Glow Bloom Scale Note. Why: The glow grows slightly as it fades. How: This scale is a literal, since the only step within 10% is 1, which would undo the glow bloom. */
 
 
 	}

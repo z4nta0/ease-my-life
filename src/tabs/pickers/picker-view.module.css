@@ -446,7 +446,7 @@
 	40% {
 
 
-		transform : scale( 1.06 );
+		transform : scale( 1.06 ); /* What: Sent Pop Peak Scale Note. Why: The swell must stay a visible pulse. How: This scale is a literal, since the only step within 10% is 1, which would undo the sent pop swell. */
 
 
 	}

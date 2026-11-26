@@ -1031,7 +1031,7 @@ body[data-tour-active] { /* What: Tour Running. Why: While a tour runs, every ta
 
 
 		opacity   : 1;
-		transform : scale( 1.06 );
+		transform : scale( 1.06 ); /* What: Result Bounce Peak Scale Note. Why: The result swells slightly past its size before settling. How: This scale is a literal, since the only step within 10% is 1, which would undo the result bounce peak. */
 
 
 	}

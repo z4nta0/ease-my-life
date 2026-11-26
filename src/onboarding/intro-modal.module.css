@@ -95,7 +95,7 @@
 
 
 		opacity   : 0;
-		transform : translateY( var( --spa-ver-m01 ) ) scale( .98 ); /* Spacing Vertical Base Minus 1 = 11px */
+		transform : translateY( var( --spa-ver-m01 ) ) scale( .98 ); /* Spacing Vertical Base Minus 1 = 11px */ /* What: Card Open Start Scale Note. Why: The card starts slightly smaller than its resting size. How: This scale is a literal, since the only step within 10% is 1, which would undo the card grow-in. */
 
 
 	}

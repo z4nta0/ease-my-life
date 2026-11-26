@@ -227,7 +227,7 @@
 
 		color     : var( --acc-mai-col );                             /* Accent Main Color = oklch( 0.5 0.14 250 ) */
 		opacity   : 0;
-		transform : translateY( var( --spa-ver-m03 ) ) scale( 0.96 ); /* Spacing Vertical Base Minus 3 ~= 6.268px */
+		transform : translateY( var( --spa-ver-m03 ) ) scale( 0.96 ); /* Spacing Vertical Base Minus 3 ~= 6.268px */ /* What: Name Land Start Scale Note. Why: The landing name starts slightly smaller than its resting size. How: This scale is a literal, since the only step within 10% is 1, which would undo the landing grow-in. */
 
 
 	}
@@ -237,7 +237,7 @@
 
 		color     : var( --acc-mai-col ); /* Accent Main Color = oklch( 0.5 0.14 250 ) */
 		opacity   : 1;
-		transform : scale( 1.04 );
+		transform : scale( 1.04 );        /* What: Name Land Overshoot Scale Note. Why: The landing name overshoots its size before settling. How: This scale is a literal, since the only step within 10% is 1, which would undo the landing overshoot. */
 
 
 	}

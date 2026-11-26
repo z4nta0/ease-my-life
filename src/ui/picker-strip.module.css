@@ -99,7 +99,7 @@
 
 	color     : var( --acc-mai-col ); /* Accent Main Color = oklch( 0.5 0.14 250 ) */
 	font-size : var( --fon-siz-p02 ); /* Font Size Base Plus 2 ~= 19.304px */
-	transform : scale( 1.02 );
+	transform : scale( 1.02 );        /* What: Settled Reel Row Scale Note. Why: The final pick should stand slightly larger than the rows around it. How: This scale is a literal, since the only step within 10% is 1, which would undo the settled row enlargement. */
 
 
 }
@@ -208,7 +208,7 @@
 
 
 		opacity   : 0;
-		transform : translateY( 4px ) scale( 0.985 );
+		transform : translateY( 4px ) scale( 0.985 ); /* What: Name Swap Start Scale Note. Why: The incoming name starts slightly smaller than its resting size. How: This scale is a literal, since the only step within 10% is 1, which would undo the name grow-in. */
 
 
 	}
@@ -231,7 +231,7 @@
 
 
 		opacity   : 0;
-		transform : translateY( var( --spa-ver-m03 ) ) scale( 0.97 ); /* Spacing Vertical Base Minus 3 ~= 6.268px */
+		transform : translateY( var( --spa-ver-m03 ) ) scale( 0.97 ); /* Spacing Vertical Base Minus 3 ~= 6.268px */ /* What: Name Land Start Scale Note. Why: The landing name starts slightly smaller than its resting size. How: This scale is a literal, since the only step within 10% is 1, which would undo the landing grow-in. */
 
 
 	}
@@ -240,7 +240,7 @@
 
 
 		opacity   : 1;
-		transform : translateY( 0 ) scale( 1.03 );
+		transform : translateY( 0 ) scale( 1.03 ); /* What: Name Land Overshoot Scale Note. Why: The landing name overshoots its size before settling. How: This scale is a literal, since the only step within 10% is 1, which would undo the landing overshoot. */
 
 
 	}
@@ -372,7 +372,7 @@
 	background  : var( --acc-tin-col ); /* Accent Tint Color = oklch( 0.95 0.025 250 ) */
 	color       : var( --acc-mai-col ); /* Accent Main Color = oklch( 0.5 0.14 250 ) */
 	font-weight : 500;
-	transform   : scale( 1.01 );
+	transform   : scale( 1.01 );        /* What: Settled Spotlight Row Scale Note. Why: The final pick should stand slightly larger than the rows around it. How: This scale is a literal, since the only step within 10% is 1, which would undo the settled row enlargement. */
 
 
 }
