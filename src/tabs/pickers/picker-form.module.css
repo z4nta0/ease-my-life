@@ -360,7 +360,6 @@
 
 
 }
-
 .forHelPar--fade { /* What: Form Help Paragraph Fade. Why: Help that changes with its switch fades in each time it does. How: This plays the shared fade whenever its keyed paragraph remounts. */
 
 
@@ -1031,7 +1030,7 @@
 
 	display        : flex;
 	flex-direction : column;
-	gap            : var( --spa-ver-p01 );       /* Spacing Vertical Base Plus 1 ~= 19.304px */
+	gap            : var( --spa-ver-p01 );     /* Spacing Vertical Base Plus 1 ~= 19.304px */
 	padding        : var( --spa-ver-p01 ) 0 0; /* Spacing Vertical Base Plus 1 ~= 19.304px */
 
 
@@ -1345,6 +1344,7 @@
 
 
 }
+
 @keyframes pooRowDivRemoveFold { /* What: Pool Row Div Remove Fold Keyframes. Why: The row should fold away rather than vanish. How: This fades it while collapsing its height, padding, and divider. */
 
 

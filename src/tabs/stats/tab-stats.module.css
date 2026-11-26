@@ -757,7 +757,6 @@
 
 
 	}
-
 	.staRowDiv--two { /* What: Stacked Stat Row Div Two. Why: The two lists need the full width. How: This stacks them in one column. */
 
 
@@ -1168,6 +1167,7 @@
 
 
 }
+
 @keyframes hetGriDivPrevFadeIn { /* What: Heat Grid Div Previous Fade In Keyframes. Why: The previous year enters from the left. How: This fades the grid in while sliding it one horizontal spacing step (about 14.572px) right into place. */
 
 
@@ -1318,6 +1318,7 @@
 
 /* #endregion hetGriDiv */
 
+
 .tapHinPar { /* What: Tap Hint Paragraph. Why: Under the grid, a quiet hint says a day can be tapped. How: This sets small faded uppercase mono. */
 
 
@@ -1449,6 +1450,8 @@
 }
 
 /* #endregion detLisUno */
+
+
 
 .detEmpPar { /* What: Detail Empty Paragraph. Why: A day with nothing says so quietly. How: This sets muted text. */
 
@@ -1789,7 +1792,6 @@
 }
 
 /* #endregion breMetDiv */
-
 
 
 .ranNotPar { /* What: Rank Note Paragraph. Why: A note explains what the showing metric counts. How: This sets small muted text under the pills. */
@@ -2310,7 +2312,6 @@
 /* #endregion logMetSpa */
 
 
-
 .kinTagSpa { /* What: Kind Tag Span. Why: A reminder's kind or a conditional's mode reads as a small outlined chip. How: This draws a small uppercase mono pill. */
 
 
@@ -2439,6 +2440,8 @@
 /* #endregion pagArrDiv */
 
 /* #endregion pagNavDiv */
+
+
 
 .staEmpDiv { /* What: Stat Empty Div. Why: A card with nothing to show says so quietly. How: This sets muted text with a little padding. */
 
