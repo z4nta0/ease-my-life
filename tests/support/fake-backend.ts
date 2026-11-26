@@ -51,7 +51,6 @@ type FakBacTyp = SynBacTyp & { // What: Fake Backend Type. Why: Tests read what 
 	manDelFun : () => void,             // What: Manifest Delete Function. Why: A test can delete the cloud copy from another device. How: This removes the stored manifest.
 	putIdeArr : string[][],             // What: Put Identifier Array. Why: Tests check which documents a sync uploaded. How: This records the ids of each committed upload.
 	rejCouObj : { couNum : number },    // What: Reject Count Object. Why: A test can make uploads lose the race. How: This counts how many of the next uploads are refused.
-
 	verKeySet : Set< string >           // What: Version Key Set. Why: Tests check which stored versions remain after cleanup. How: This holds each stored version's key, the document id and hash.
 
 
@@ -85,11 +84,10 @@ function fakBacFun () : FakBacTyp {
 
 	const docTexMap = new Map< string, string >(); // What: Document Text Map. Why: The fake stores documents as the real one does, as JSON text. How: This maps each id to its text.
 	const rejCouObj = { couNum : 0 };              // What: Reject Count Object. Why: Tests can fake a lost race. How: This counts the uploads still to refuse.
+	const verKeySet = new Set< string >();         // What: Version Key Set. Why: The real backend keeps every version beside the old ones until cleanup deletes it. How: This holds each stored version's key.
 
 	const getIdeArr : string[][] = []; // What: Get Identifier Array. Why: Downloads are recorded for tests. How: Each entry is one download's ids.
 	const putIdeArr : string[][] = []; // What: Put Identifier Array. Why: Uploads are recorded for tests. How: Each entry is one committed upload's ids.
-
-	const verKeySet = new Set< string >(); // What: Version Key Set. Why: The real backend keeps every version beside the old ones until cleanup deletes it. How: This holds each stored version's key.
 
 	let manCurObj : SynManTyp | null = null;       // What: Manifest Current Object. Why: The fake holds one manifest. How: This is null until the first upload.
 	let priHasObj : Record< string, string > = {}; // What: Prior Hash Object. Why: The real manifest lists the replaced revision's hashes as prior, for cleanup. How: This holds them, empty before the first commit.
@@ -99,14 +97,15 @@ function fakBacFun () : FakBacTyp {
 	return { // What: Fake Backend Return. Why: Tests sync against these calls and read the records. How: This returns the calls and stores together.
 
 
-		docTexMap,                                                         // What: Document Text Map. Why: Tests read the stored documents. How: This shares the store.
-		getIdeArr,                                                         // What: Get Identifier Array. Why: Tests read the downloads. How: This shares the record.
+		docTexMap, // What: Document Text Map. Why: Tests read the stored documents. How: This shares the store.
+		getIdeArr, // What: Get Identifier Array. Why: Tests read the downloads. How: This shares the record.
+		putIdeArr, // What: Put Identifier Array. Why: Tests read the uploads. How: This shares the record.
+		rejCouObj, // What: Reject Count Object. Why: Tests fake a lost race through it. How: This shares the counter.
+		verKeySet, // What: Version Key Set. Why: Tests read the stored versions. How: This shares the set.
+
 		getManFun : async () => manCurObj && structuredClone( manCurObj ), // What: Get Manifest Function. Why: A sync starts from the manifest. How: This returns a copy, so the engine can't change the stored one.
 		manCurFun : () => manCurObj,                                       // What: Manifest Current Function. Why: Tests read the stored manifest. How: This returns it.
 		manDelFun : () => { manCurObj = null; },                           // What: Manifest Delete Function. Why: Tests delete the cloud copy. How: This removes the manifest.
-		putIdeArr,                                                         // What: Put Identifier Array. Why: Tests read the uploads. How: This shares the record.
-		rejCouObj,                                                         // What: Reject Count Object. Why: Tests fake a lost race through it. How: This shares the counter.
-		verKeySet,                                                         // What: Version Key Set. Why: Tests read the stored versions. How: This shares the set.
 
 		getDocFun : async ( docHasObj ) => { // What: Get Document Function. Why: A sync downloads the documents it needs. How: This records the ids and returns each stored text.
 
@@ -131,7 +130,8 @@ function fakBacFun () : FakBacTyp {
 
 
 			const newKeyArr = Object.entries( docTexObj ).flatMap( ( [ docIdeStr, docTexStr ] ) : string[] => docTexStr === null ? [] : [ verKeyFun( docIdeStr, manNewObj.docs[ docIdeStr ] ) ] ); // What: New Key Array. Why: The real backend writes each new version before it tries to commit. How: This names the version of every uploaded document.
-			const curCldObj : CldManTyp | null = manCurObj && { ...manCurObj, prior : priHasObj };                                                                                                    // What: Current Cloud Object. Why: The retirement rule reads the stored manifest with its prior. How: This adds the prior hashes to the stored manifest.
+
+			const curCldObj : CldManTyp | null = manCurObj && { ...manCurObj, prior : priHasObj }; // What: Current Cloud Object. Why: The retirement rule reads the stored manifest with its prior. How: This adds the prior hashes to the stored manifest.
 
 
 
@@ -149,7 +149,9 @@ function fakBacFun () : FakBacTyp {
 				for ( const garKeyStr of oldVerFun( curCldObj, manNewObj, false, newKeyArr ) ) verKeySet.delete( garKeyStr ); // What: Lost Race Cleanup. Why: Only versions no kept manifest lists may go. How: This deletes what the rule returns.
 
 
+
 				rejCouObj.couNum = Math.max( 0, rejCouObj.couNum - 1 ); // What: Reject Count Decrement. Why: One refusal is used up. How: This counts down toward 0.
+
 
 
 				return false; // What: Refused Return. Why: The engine starts over when the race was lost. How: This reports the refusal.
@@ -176,7 +178,10 @@ function fakBacFun () : FakBacTyp {
 
 
 			priHasObj = manCurObj ? manCurObj.docs : {}; // What: Prior Write. Why: The replaced hashes become the new prior. How: This keeps the replaced manifest's hashes.
-			manCurObj = structuredClone( manNewObj );    // What: Manifest Write. Why: The manifest commits with the documents. How: This stores a copy.
+
+			manCurObj = structuredClone( manNewObj ); // What: Manifest Write. Why: The manifest commits with the documents. How: This stores a copy.
+
+
 			putIdeArr.push( Object.keys( docTexObj ) ); // What: Upload Record. Why: Tests check what was uploaded. How: This adds the ids.
 
 
