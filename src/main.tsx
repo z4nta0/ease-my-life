@@ -77,8 +77,6 @@ function booAppFun () : void {
 
 	createRoot( document.getElementById( 'appMouDiv' )! ).render( <AppRooCom /> ); // What: Root Render Call. Why: This is the app's actual first mount, deferred until storage has settled on IndexedDB or localStorage. How: This creates a React root on the #appMouDiv DOM node and renders AppRooCom into it. // What: Non-Null Note. Why: index.html always ships the appMouDiv mount point. How: The ! tells TypeScript the element is found.
 
-
-
 	requestAnimationFrame( () => setTimeout( () => { if ( window.__dismissBootSplash ) window.__dismissBootSplash(); }, 180 ) ); // What: Boot Splash Dismiss Schedule Call. Why: The boot splash should hold through the app's first paint settling instead of vanishing the instant React mounts. How: This waits one animation frame for paint, then a further 180ms, before calling its exposed dismiss hook if index.html's boot script has registered one.
 
 

@@ -51,9 +51,10 @@ const splSelFun = ( selLisStr : string ) : string[] => { // What: Split Selector
 
 
 	const altSelArr = []; // What: Alternative Selector Array. Why: Every finished top-level alternative is collected here. How: This is pushed onto at each top-level comma and once more at the end.
-	let depValNum   = 0;  // What: Depth Value Number. Why: A comma inside parentheses or brackets belongs to a nested list, not the top level. How: This rises on each opening bracket and falls on each closing one.
-	let quoCurStr   = ''; // What: Quote Current String. Why: A comma inside a quoted attribute value is plain text, never a separator. How: This holds the open quote character, or is empty outside any quotes.
-	let staIndNum   = 0;  // What: Start Index Number. Why: Each alternative runs from the character after the previous top-level comma. How: This is moved past every top-level comma found.
+
+	let depValNum = 0;  // What: Depth Value Number. Why: A comma inside parentheses or brackets belongs to a nested list, not the top level. How: This rises on each opening bracket and falls on each closing one.
+	let quoCurStr = ''; // What: Quote Current String. Why: A comma inside a quoted attribute value is plain text, never a separator. How: This holds the open quote character, or is empty outside any quotes.
+	let staIndNum = 0;  // What: Start Index Number. Why: Each alternative runs from the character after the previous top-level comma. How: This is moved past every top-level comma found.
 
 
 	for ( let chaIndNum = 0; chaIndNum < selLisStr.length; chaIndNum++ ) { // What: Character Loop. Why: Every character decides whether the depth, the quote state, or the alternatives change. How: This walks selLisStr from start to end.
@@ -80,6 +81,7 @@ const splSelFun = ( selLisStr : string ) : string[] => { // What: Split Selector
 
 
 			altSelArr.push( selLisStr.slice( staIndNum, chaIndNum ).trim() ); // What: Alternative Push Call. Why: The alternative before this comma is finished. How: This pushes its trimmed text.
+
 
 			staIndNum = chaIndNum + 1; // What: Start Index Advance. Why: The next alternative begins after this comma. How: This sets staIndNum to the following character.
 

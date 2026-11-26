@@ -65,7 +65,6 @@ function UnmWatCom ( { onUnmWatFun } : UwcProTyp ) : null {
 
 	React.useLayoutEffect( () => { unmHanRef.current = onUnmWatFun; } ); // What: Handler Sync Effect. Why: Every render's own handler sees the parent's newest state. How: This copies the latest onUnmWatFun into unmHanRef after each render.
 
-
 	React.useEffect( () => () => unmHanRef.current(), [] ); // What: Unmount Report Effect. Why: The parent needs to know the moment this watcher leaves the page. How: This returns a cleanup that calls the latest handler, run only on unmount.
 
 

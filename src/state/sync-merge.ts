@@ -81,7 +81,6 @@ function merDocFun ( docIdeStr : string, locDocObj : RawSavTyp, rmtDocObj : RawS
 	const logSpeObj = LOG_SPE_ARR.find( ( speCurObj ) => docIdeStr.startsWith( `${ speCurObj.keyStr }-` ) ); // What: Log Specification Object. Why: Only a log month merges row by row. How: This finds the log whose name prefixes the id, or undefined for core.
 
 
-
 	if ( docIdeStr === COR_DOC_STR || !logSpeObj ) return winDocObj ?? losDocObj; // What: Whole Document Guard. Why: Core has to stay consistent with itself, so it isn't mixed. How: This returns the winner's copy, or the other side's when the winner has none.
 
 
