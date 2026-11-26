@@ -214,7 +214,6 @@
 
 
 	}
-
 	.todStkDiv.todStkDiv--bumped { /* What: Still Today Streak Div Bumped. Why: The chip shouldn't pop, but should stay fully shown. How: This turns its animation off and pins it visible and unscaled. */
 
 
@@ -283,7 +282,6 @@
 
 
 	}
-
 	.todStkDiv.todStkDiv--bumped .stkFlaSvg { /* What: Still Streak Flame SVG In Today Streak Div Bumped. Why: The flame shouldn't flare, but should stay fully shown. How: This turns its animation off and pins it visible and unscaled. */
 
 
@@ -1195,7 +1193,6 @@
 
 
 	}
-
 	.ediBanDiv { /* What: Still Edit Banner Div. Why: The banner should simply appear. How: This turns its entrance off. */
 
 
@@ -1384,7 +1381,6 @@
 
 
 	}
-
 	.groRaiAsi[data-scroll-start-active] { /* What: Narrow Scrolled Start Group Rail Aside. Why: No content hides past the left edge. How: This zeroes the left fade. */
 
 
@@ -1392,7 +1388,6 @@
 
 
 	}
-
 	.groRaiAsi[data-scroll-end-active] { /* What: Narrow Scrolled End Group Rail Aside. Why: No content hides past the right edge. How: This zeroes the right fade. */
 
 
@@ -1517,7 +1512,6 @@
 
 
 	}
-
 	.raiGroBut[data-rail-select-active] { /* What: Selected Rail Group Button. Why: The pill in view should stand out. How: This borders it in the accent over the soft accent fill. */
 
 
