@@ -149,9 +149,7 @@ test( 'a new version reaching a visible app shows the note, whose Reload button 
 
 	await conChaFun( curPagObj ); // What: Control Change Call. Why: A new version has taken over. How: This fires the event.
 
-
 	await expect( curPagObj.getByText( NOT_MES_STR ) ).toBeVisible(); // What: Note Shown Assertion. Why: A visible app doesn't reload under the person. How: This checks the note shows.
-
 
 	await Promise.all( [ curPagObj.waitForEvent( 'load' ), curPagObj.getByRole( 'button', { exact : true, name : 'Reload' } ).click() ] ); // What: Reload Click Call. Why: The button loads the new version. How: This presses it and waits for the page to load again.
 
@@ -168,7 +166,6 @@ test( 'a new version reaching a hidden app with nothing being edited reloads it'
 	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The app should hold real data. How: This loads the backup and opens the app.
 
 	await visSetFun( curPagObj, 'hidden' ); // What: Hide Call. Why: The quiet reload happens only out of sight. How: This hides the app.
-
 
 	await Promise.all( [ curPagObj.waitForEvent( 'load' ), conChaFun( curPagObj ) ] ); // What: Hidden Reload Wait. Why: Nothing is being edited, so the app reloads at once. How: This fires the control change and waits for the page to load again.
 
@@ -288,7 +285,6 @@ test( 'coming back to the app looks for a new version, and a first install shows
 	// #region First Install Control Change
 
 	await conChaFun( curPagObj ); // What: Control Change Call. Why: A first install's worker takes control too. How: This fires the event with no earlier controller.
-
 
 	await expect( curPagObj.locator( '[data-element-name-hook~="updNotDiv"]' ) ).toBeEmpty(); // What: No Note Assertion. Why: A first install isn't a new version. How: This checks the note's region stays empty.
 

@@ -269,7 +269,6 @@ async function cmtHolFun ( curPagObj : Page ) : Promise< CmtHolTyp > {
 
 		await cmtRelPro; // What: Release Wait. Why: The commit waits for the test. How: This waits for the release promise.
 
-
 		await rouCurObj.continue(); // What: Commit Continue Call. Why: Once released, the upload lands. How: This sends the commit on to the emulator.
 
 

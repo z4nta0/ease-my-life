@@ -80,7 +80,6 @@ const opeSecFun = async ( carSecLoc : Locator, secIndNum : number | null ) : Pro
 	const heaButLoc = carSecLoc.locator( '[data-element-name-hook~="catHeaBut"]' ).first(); // What: Header Button Locator. Why: The header opens the card. How: This finds it.
 
 
-
 	if ( await heaButLoc.getAttribute( 'aria-expanded' ) !== 'true' ) await heaButLoc.click(); // What: Card Open Call. Why: A closed card hides its sections. How: This opens it when closed.
 
 
@@ -90,7 +89,6 @@ const opeSecFun = async ( carSecLoc : Locator, secIndNum : number | null ) : Pro
 
 
 	const togButLoc = carSecLoc.locator( '[data-element-name-hook~="catTogBut"]' ).nth( secIndNum ); // What: Toggle Button Locator. Why: Each inner section has its own toggle. How: This finds the chosen one.
-
 
 
 	if ( await togButLoc.getAttribute( 'aria-expanded' ) !== 'true' ) await togButLoc.click(); // What: Section Open Call. Why: The section must be open to edit. How: This opens it when closed.
@@ -116,10 +114,7 @@ test.beforeEach( async ( { page : curPagObj } ) => { // What: Setup Hook. Why: E
 	errMesArr = watErrFun( curPagObj ); // What: Error Watch Call. Why: Errors are collected from the start. How: This attaches the watcher.
 
 
-
 	await opeFixFun( curPagObj ); // What: App Open Call. Why: Flows start on the fixed day. How: This opens the backup.
-
-
 
 	await selTabFun( curPagObj, 'data' ); // What: Tab Switch Call. Why: Every flow runs on the Data tab. How: This switches to it.
 
@@ -138,18 +133,11 @@ test( 'picker controls save a rename on Save', async ( { page : curPagObj } ) =>
 	const carSecLoc = picCarFun( curPagObj ); // What: Card Section Locator. Why: The first picker is renamed. How: This finds its card.
 
 
-
 	await opeSecFun( carSecLoc, 0 ); // What: Controls Open Call. Why: The name lives in the controls. How: This opens them.
-
-
 
 	await carSecLoc.locator( '[data-element-name-hook~="basNamInp"]' ).fill( 'Data Renamed' ); // What: Rename Fill Call. Why: The draft takes the new name. How: This types it.
 
-
-
 	await carSecLoc.locator( '[data-element-name-hook~="picFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Save' } ).click(); // What: Save Click Call. Why: Save commits the draft. How: This clicks it.
-
-
 
 	await waiStaFun( curPagObj, ( staAppObj ) => staAppObj.pickers.some( ( curPicObj ) => curPicObj.name === 'Data Renamed' ), 'controls rename saved' ); // What: Rename Save Wait. Why: The rename must reach storage. How: This waits for it.
 
@@ -175,15 +163,9 @@ test( 'closing the controls commits a toggle', async ( { page : curPagObj } ) =>
 
 	await opeSecFun( carSecLoc, 0 ); // What: Controls Open Call. Why: The toggle lives in the controls. How: This opens them.
 
-
-
 	await carSecLoc.locator( '[data-element-name-hook~="togSwiBut"][aria-label="Skip on holidays"]' ).click(); // What: Toggle Click Call. Why: The draft flips the holiday setting. How: This clicks the switch.
 
-
-
 	await carSecLoc.locator( '[data-element-name-hook~="catTogBut"]' ).nth( 0 ).click(); // What: Controls Close Call. Why: Closing commits the draft. How: This collapses the controls.
-
-
 
 	await waiStaFun( curPagObj, ( staAppObj ) => staAppObj.pickers.find( ( curPicObj ) => curPicObj.id === picIdeStr )?.skipHolidays === !preSkiBoo, 'controls toggle committed' ); // What: Commit Wait. Why: The toggle must reach storage on close. How: This waits for the flipped setting.
 
@@ -201,10 +183,7 @@ test( 'the vacation button switches a whole picker off', async ( { page : curPag
 	const picIdeStr = ( await carSecLoc.getAttribute( 'data-picker-row-identifier' ) )!; // What: Picker Identifier String. Why: Its items are checked afterwards. How: This reads the id. // What: Non-Null Note. Why: The card was selected by that attribute. How: The ! tells TypeScript it's present.
 
 
-
 	await carSecLoc.locator( '[aria-label^="Active: all items in"]' ).click(); // What: Vacation Click Call. Why: The button deactivates every item. How: This clicks it while it still reads Active, the name its visible label leads.
-
-
 
 	await waiStaFun( curPagObj, ( staAppObj ) => staAppObj.items.filter( ( curIteObj ) => curIteObj.pickerId === picIdeStr ).every( ( curIteObj ) => curIteObj.vacation ), 'vacation saved' ); // What: Vacation Save Wait. Why: Every item must be off in storage. How: This waits for it.
 
@@ -219,22 +198,13 @@ test( 'an item row renames through its editor', async ( { page : curPagObj } ) =
 	const carSecLoc = picCarFun( curPagObj ); // What: Card Section Locator. Why: The first picker's first item is renamed. How: This finds its card.
 
 
-
 	await opeSecFun( carSecLoc, 1 ); // What: Items Open Call. Why: Items live in their own section. How: This opens it.
-
-
 
 	await carSecLoc.locator( '[data-element-name-hook~="lisRowBut"]' ).first().click(); // What: Row Open Call. Why: An item opens its editor from its row. How: This clicks the first row.
 
-
-
 	await carSecLoc.locator( '[data-element-name-hook~="rowNamInp"]' ).first().fill( 'Row Renamed' ); // What: Rename Fill Call. Why: The draft takes the new name. How: This types it.
 
-
-
 	await carSecLoc.locator( '[data-element-name-hook~="iteSavBut"]' ).first().click(); // What: Save Click Call. Why: Save commits the draft. How: This clicks it.
-
-
 
 	await waiStaFun( curPagObj, ( staAppObj ) => staAppObj.items.some( ( curIteObj ) => curIteObj.name === 'Row Renamed' ), 'row rename saved' ); // What: Rename Save Wait. Why: The rename must reach storage. How: This waits for it.
 
@@ -259,19 +229,11 @@ test( 'a new conditional saves', async ( { page : curPagObj } ) => { // What: Co
 
 	await opeSecFun( conSecLoc, null ); // What: Section Open Call. Why: The add button lives in the open card. How: This opens it.
 
-
-
 	await conSecLoc.locator( '[data-element-name-hook~="rowAddBut"]' ).click(); // What: Add Click Call. Why: New conditionals start from the add button. How: This opens a new row.
-
-
 
 	await conSecLoc.locator( '[data-element-name-hook~="rowNamInp"]' ).last().fill( 'Data Conditional' ); // What: Name Fill Call. Why: A conditional needs a name. How: This types one.
 
-
-
 	await conSecLoc.locator( '[data-element-name-hook~="conFooDiv"]' ).last().getByRole( 'button', { exact : true, name : 'Save' } ).click(); // What: Save Click Call. Why: The conditional is created on save. How: This clicks it.
-
-
 
 	await waiStaFun( curPagObj, ( staAppObj ) => staAppObj.conditionals.length === preConNum + 1 && staAppObj.conditionals.some( ( curConObj ) => curConObj.name === 'Data Conditional' ), 'conditional added' ); // What: Add Save Wait. Why: The conditional must reach storage. How: This waits for it.
 
@@ -298,15 +260,9 @@ test( 'the reminder options matrix saves', async ( { page : curPagObj } ) => { /
 
 	await opeSecFun( remSecLoc, 0 ); // What: Matrix Open Call. Why: The matrix is the first section. How: This opens it.
 
-
-
 	await remSecLoc.locator( '[data-element-name-hook~="remMatDiv"] [data-element-name-hook~="togSwiBut"]' ).first().click(); // What: Option Flip Call. Why: One option changes. How: This clicks the first switch.
 
-
-
 	await remSecLoc.locator( '[data-element-name-hook~="matFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Save' } ).click(); // What: Save Click Call. Why: The matrix saves on Save. How: This clicks it.
-
-
 
 	await waiStaFun( curPagObj, ( staAppObj ) => JSON.stringify( staAppObj.reminderOpts ) !== preOptStr, 'reminder options saved' ); // What: Options Save Wait. Why: The change must reach storage. How: This waits for the options to differ.
 
@@ -334,8 +290,6 @@ test( 'the section sort is remembered', async ( { page : curPagObj } ) => { // W
 	// #region Sort Change
 
 	await sorSelLoc.selectOption( newValStr ); // What: Sort Choice Call. Why: The sort changes. How: This selects the new value.
-
-
 
 	await waiStaFun( curPagObj, ( staAppObj ) => JSON.stringify( staAppObj.ui ).includes( newValStr ), 'sort saved' ); // What: Sort Save Wait. Why: The sort must reach storage. How: This waits for the value in the saved UI settings.
 
