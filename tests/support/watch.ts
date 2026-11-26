@@ -65,7 +65,6 @@ const rcdAniFun = async ( curPagObj : Page ) : Promise< void > => curPagObj.eval
 	const winAnyObj = window as unknown as { __aniObsObj? : MutationObserver, __aniRcdArr : string[] }; // What: Window Any Object. Why: The record lives on the page's window. How: This reads the window with the recorder's fields. // What: Type Assertion Note. Why: These test-only fields aren't on the app's Window type. How: The window is read as holding them, since this script sets them.
 
 
-
 	if ( winAnyObj.__aniObsObj ) winAnyObj.__aniObsObj.disconnect(); // What: Old Observer Disconnect. Why: Recording again starts fresh. How: This stops any earlier recorder.
 
 
@@ -167,11 +166,7 @@ const watErrFun = ( curPagObj : Page ) : string[] => { // What: Watch Errors Fun
 	const errMesArr : string[] = []; // What: Error Message Array. Why: The caller asserts it stays empty. How: This collects the errors.
 
 
-
-	curPagObj.on( 'pageerror', ( errPagObj ) => errMesArr.push( `page error: ${ errPagObj.message }` ) ); // What: Page Error Listener. Why: An uncaught exception breaks the app. How: This records its message.
-
-
-
+	curPagObj.on( 'pageerror', ( errPagObj ) => errMesArr.push( `page error: ${ errPagObj.message }` ) );                                                          // What: Page Error Listener. Why: An uncaught exception breaks the app. How: This records its message.
 	curPagObj.on( 'console', ( conMesObj ) => { if ( conMesObj.type() === 'error' ) errMesArr.push( `console error: ${ conMesObj.text().slice( 0, 300 ) }` ); } ); // What: Console Error Listener. Why: React reports problems like duplicate keys as console errors. How: This records every console error.
 
 

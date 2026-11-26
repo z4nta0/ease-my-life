@@ -67,7 +67,6 @@ const focScrFun = ( focEveObj : FocusEvent ) : void => { // What: Focus Scroll F
 	const tarCurEle = focEveObj.target instanceof Element ? focEveObj.target : null; // What: Target Current Element. Why: Only an element can be scrolled into view. How: This reads the focused element, or null for anything else.
 
 
-
 	if ( !tarCurEle?.closest( '[data-rail-wheel-scroll]' ) ) return; // What: Outside Rail Guard. Why: Focus anywhere else is left to the browser. How: This returns unless the focused element sits inside a marked rail.
 
 

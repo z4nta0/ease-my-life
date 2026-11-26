@@ -75,7 +75,11 @@ function invColFun ( hexColStr : string ) : string {
 
 		} )();
 
+
+
 		const srgLinFun = ( srgChaNum : number ) => srgChaNum <= 0.04045 ? srgChaNum / 12.92 : Math.pow( ( srgChaNum + 0.055 ) / 1.055, 2.4 ); // What: sRGB Linear Function. Why: sRGB's own gamma curve must be undone before OKLab's linear-light math applies. How: This applies the standard sRGB-to-linear piecewise formula to one channel.
+
+
 
 		const linSrgFun = ( linChaNum : number ) => { // What: Linear sRGB Function. Why: The final result must be re-encoded back into sRGB gamma before it's a displayable hex color. How: This applies the standard linear-to-sRGB piecewise formula to one clamped channel.
 
@@ -88,6 +92,8 @@ function invColFun ( hexColStr : string ) : string {
 
 
 		};
+
+
 
 		const linOklFun = ( [ linRedNum, linGreNum, linBluNum ] : number[] ) => { // What: Linear Oklab Function. Why: Lightness must be inverted in OKLab space, not raw RGB, for a perceptually sane result. How: This applies Ottosson's own linear-RGB-to-OKLab matrix multiplication and cube roots.
 
@@ -114,6 +120,8 @@ function invColFun ( hexColStr : string ) : string {
 
 		};
 
+
+
 		const oklLinFun = ( [ oklLigNum, oklAaxNum, oklBaxNum ] : number[] ) => { // What: Oklab Linear Function. Why: Once lightness is inverted in OKLab, the result must be converted back to linear RGB before re-encoding. How: This applies Ottosson's own inverse OKLab-to-LMS matrix, cubes each term, then his inverse LMS-to-linear-RGB matrix.
 
 
@@ -139,6 +147,8 @@ function invColFun ( hexColStr : string ) : string {
 
 
 		};
+
+
 
 		let [ oklLigNum, oklAaxNum, oklBaxNum ] = linOklFun( rgbZeoArr.map( srgLinFun ) ); // What: Oklab Lightness Number. Why: The rest of this function inverts and re-encodes this exact triple. How: This converts rgbZeoArr through the linear-light/Oklab pipeline built above and keeps the lightness. // What: Oklab A-Axis Number. Why: The same triple's green-red axis is re-encoded too. How: This keeps the second value. // What: Oklab B-Axis Number. Why: The same triple's blue-yellow axis is re-encoded too. How: This keeps the third value.
 

@@ -124,7 +124,6 @@ async function notRunFun ( curPagObj : Page, worActBoo : boolean ) : Promise< No
 		Object.defineProperty( document, 'hasFocus', { configurable : true, value : () => false } );                 // What: Focus Fake. Why: genNotFun stays quiet while the app is in front. How: This reports the page as unfocused.
 		Object.defineProperty( navigator.serviceWorker, 'ready', { configurable : true, get : () => regReaPro } );   // What: Ready Fake. Why: The worker path awaits the container's ready promise. How: This hands it regReaPro.
 
-
 		localStorage.removeItem( 'easemylife.notifiedday' ); // What: Day Claim Clear. Why: genNotFun notifies once per day, and a load may already have claimed it. How: This removes the claim.
 
 

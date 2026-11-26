@@ -126,7 +126,6 @@ async function fakWorFun ( curPagObj : Page, conHasBoo : boolean ) : Promise< vo
 		const worConObj = navigator.serviceWorker; // What: Worker Container Object. Why: The app listens for control changes on it. How: This reads the page's container.
 
 
-
 		if ( !worConObj ) return; // What: No Container Guard. Why: A page without the container can't run the flow. How: This stops.
 
 

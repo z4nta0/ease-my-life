@@ -85,7 +85,8 @@ function NumSteCom ( { ariLabStr, maxValNum = 99, minValNum = 1, onSetValFun, va
 		parIntNum = Math.max( minValNum, Math.min( maxValNum, parIntNum ) ); // What: Clamp Call. Why: A typed value can freely exceed [minValNum,maxValNum], which must never reach onSetValFun. How: This clamps parIntNum into the allowed range.
 
 
-		onSetValFun( parIntNum );            // What: On Set Value Call. Why: The parent owns the real persisted value. How: This hands the freshly-validated integer up to the caller.
+		onSetValFun( parIntNum ); // What: On Set Value Call. Why: The parent owns the real persisted value. How: This hands the freshly-validated integer up to the caller.
+
 		setTexValStr( String( parIntNum ) ); // What: Text Value Sync. Why: The visible text should reflect exactly what was actually committed, not whatever was typed. How: This overwrites texValStr with the final clamped value.
 
 

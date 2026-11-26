@@ -62,11 +62,11 @@ const SIM_ITE_ARR : [ string, string ][] = [ // What: Simulation Item Array. Why
 const SIM_PIC_ARR : Partial< PicRcdTyp >[] = [ // What: Simulation Picker Array. Why: These pickers cover the schedules the real data may lack. How: Each row is one picker's own fields.
 
 
-	{ anchorDom : 31, cadence : 'monthly', id : 'pkr_sim_month', mode : 'ease-up', name : 'Sim Monthly' },                                       // What: Monthly Picker Row. Why: A 31st anchor must clamp in shorter months. How: This is a monthly Ease Up on the 31st.
-	{ anchorDay : 2, anchorMonth : 1, cadence : 'yearly', id : 'pkr_sim_year', mode : 'random', name : 'Sim Yearly' },                           // What: Yearly Picker Row. Why: A yearly date schedule must run once a year. How: This is a yearly random picker on January 2.
-	{ anchorDow : 3, cadence : 'weekly', daysOfWeek : [ 1, 3, 5 ], id : 'pkr_sim_week', mode : 'weighted', name : 'Sim Weekly' },                // What: Weekly Picker Row. Why: A weekly schedule limited to some weekdays must still run once a week. How: This is a weekly weighted picker anchored on Wednesday.
-	{ cadence : 'daily', id : 'pkr_sim_holiday', mode : 'dynamic', name : 'Sim Holiday', skipHolidays : true },                                  // What: Holiday Picker Row. Why: Holiday skipping must hold. How: This is a daily dynamic picker that skips holidays.
-	{ avoidDuplicates : true, cadence : 'daily', daysOfWeek : [ 1, 2, 3, 4, 5 ], id : 'pkr_sim_weekday', mode : 'random', name : 'Sim Weekday' } // What: Weekday Picker Row. Why: Weekday limits and duplicate avoidance must hold. How: This is a weekday random picker avoiding duplicates.
+	{ cadence : 'monthly', id : 'pkr_sim_month',   mode : 'ease-up',  name : 'Sim Monthly', anchorDom : 31                                         }, // What: Monthly Picker Row. Why: A 31st anchor must clamp in shorter months. How: This is a monthly Ease Up on the 31st.
+	{ cadence : 'yearly',  id : 'pkr_sim_year',    mode : 'random',   name : 'Sim Yearly',  anchorDay : 2,          anchorMonth : 1                }, // What: Yearly Picker Row. Why: A yearly date schedule must run once a year. How: This is a yearly random picker on January 2.
+	{ cadence : 'weekly',  id : 'pkr_sim_week',    mode : 'weighted', name : 'Sim Weekly',  anchorDow : 3,          daysOfWeek : [ 1, 3, 5 ]       }, // What: Weekly Picker Row. Why: A weekly schedule limited to some weekdays must still run once a week. How: This is a weekly weighted picker anchored on Wednesday.
+	{ cadence : 'daily',   id : 'pkr_sim_holiday', mode : 'dynamic',  name : 'Sim Holiday', skipHolidays : true                                    }, // What: Holiday Picker Row. Why: Holiday skipping must hold. How: This is a daily dynamic picker that skips holidays.
+	{ cadence : 'daily',   id : 'pkr_sim_weekday', mode : 'random',   name : 'Sim Weekday', avoidDuplicates : true, daysOfWeek : [ 1, 2, 3, 4, 5 ] }  // What: Weekday Picker Row. Why: Weekday limits and duplicate avoidance must hold. How: This is a weekday random picker avoiding duplicates.
 
 
 ];
@@ -76,9 +76,9 @@ const SIM_PIC_ARR : Partial< PicRcdTyp >[] = [ // What: Simulation Picker Array.
 const SIM_TAS_ARR : Partial< TasRcdTyp >[] = [ // What: Simulation Task Array. Why: These reminders cover schedules the real data may lack. How: Each row is one reminder's own fields.
 
 
-	{ day : 31, id : 'tk_sim_year', month : 12, name : 'Sim Year End', repeat : 'annual' },                           // What: Yearly Reminder Row. Why: A yearly date reminder must fall once a year. How: This is due every December 31.
-	{ dayOfMonth : 31, id : 'tk_sim_month', name : 'Sim Month End', repeat : 'monthly' },                             // What: Monthly Reminder Row. Why: A 31st reminder must clamp in shorter months. How: This is due on each month's last day.
-	{ daysOfWeek : [ 2, 4 ], id : 'tk_sim_biweekly', interval : 2, name : 'Sim Every Other Week', repeat : 'weekly' } // What: Biweekly Reminder Row. Why: An every-N-weeks reminder must skip the weeks between. How: This is due Tuesdays and Thursdays every other week.
+	{ id : 'tk_sim_year',     name : 'Sim Year End',         repeat : 'annual',  day : 31,              month : 12   }, // What: Yearly Reminder Row. Why: A yearly date reminder must fall once a year. How: This is due every December 31.
+	{ id : 'tk_sim_month',    name : 'Sim Month End',        repeat : 'monthly', dayOfMonth : 31                     }, // What: Monthly Reminder Row. Why: A 31st reminder must clamp in shorter months. How: This is due on each month's last day.
+	{ id : 'tk_sim_biweekly', name : 'Sim Every Other Week', repeat : 'weekly',  daysOfWeek : [ 2, 4 ], interval : 2 }  // What: Biweekly Reminder Row. Why: An every-N-weeks reminder must skip the weeks between. How: This is due Tuesdays and Thursdays every other week.
 
 
 ];

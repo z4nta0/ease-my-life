@@ -80,7 +80,6 @@ const fixPatFun = () : string => { // What: Fixture Path Function. Why: The test
 	const envPatStr = process.env.EML_TEST_FIXTURE; // What: Environment Path String. Why: A run can pin an exact backup. How: This reads EML_TEST_FIXTURE.
 
 
-
 	if ( envPatStr ) return resolve( envPatStr ); // What: Environment Path Return. Why: An explicit path always wins. How: This returns it resolved.
 
 	// #endregion Pinned Path
@@ -100,7 +99,6 @@ const fixPatFun = () : string => { // What: Fixture Path Function. Why: The test
 
 
 	const newNamArr = datNamArr.sort( ( namOneStr, namTwoStr ) => statSync( resolve( DAT_DIR_STR, namTwoStr ) ).mtimeMs - statSync( resolve( DAT_DIR_STR, namOneStr ) ).mtimeMs ); // What: Newest Name Array. Why: The most recent export reflects the current data. How: This sorts the names by modification time, newest first.
-
 
 
 	if ( !newNamArr.length ) throw new Error( `No backup found: set EML_TEST_FIXTURE or add a .json export to ${ DAT_DIR_STR }` ); // What: Empty Folder Guard. Why: A folder without exports can't be run on. How: This throws with where to put one.

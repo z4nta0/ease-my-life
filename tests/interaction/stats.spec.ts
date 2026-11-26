@@ -51,8 +51,6 @@ test.beforeEach( async ( { page : curPagObj } ) => { // What: Setup Hook. Why: E
 
 	await opeFixFun( curPagObj ); // What: App Open Call. Why: Flows start on the fixed day. How: This opens the backup.
 
-
-
 	await selTabFun( curPagObj, 'stats' ); // What: Tab Switch Call. Why: Every flow runs on the Stats tab. How: This switches to it.
 
 
@@ -77,8 +75,6 @@ test( 'every scope and range shows its cards', async ( { page : curPagObj } ) =>
 
 		await scoTabLoc.nth( scoIndNum ).click(); // What: Scope Click Call. Why: The scope changes through its tab. How: This clicks it.
 
-
-
 		await expect( scoTabLoc.nth( scoIndNum ), 'scope selected' ).toHaveAttribute( 'data-tab-select-active', 'true' ); // What: Scope Selected Assertion. Why: The clicked tab becomes active. How: This checks its attribute.
 
 
@@ -89,16 +85,10 @@ test( 'every scope and range shows its cards', async ( { page : curPagObj } ) =>
 			const ranButLoc = curPagObj.locator( '[data-element-name-hook~="ranPilBut"]' ).getByText( ranLabStr, { exact : true } ); // What: Range Button Locator. Why: Each range has its own pill. How: This finds it by text.
 
 
-
 			await ranButLoc.click(); // What: Range Click Call. Why: The range changes through its pill. How: This clicks it.
 
-
-
 			await expect( curPagObj.locator( '[data-element-name-hook~="ranPilBut"][data-pill-select-active]' ), 'range selected' ).toHaveText( ranLabStr ); // What: Range Selected Assertion. Why: The clicked pill becomes active. How: This checks the active pill's text.
-
-
-
-			await expect( curPagObj.locator( '[class*="staNumDiv"]' ).first(), 'headline cards' ).toBeVisible(); // What: Card Assertion. Why: Every view shows its headline figures. How: This checks one is visible.
+			await expect( curPagObj.locator( '[class*="staNumDiv"]' ).first(), 'headline cards' ).toBeVisible();                                             // What: Card Assertion. Why: Every view shows its headline figures. How: This checks one is visible.
 
 
 		}
@@ -117,16 +107,10 @@ test( 'a heatmap day opens its detail', async ( { page : curPagObj } ) => { // W
 	const celButLoc = curPagObj.locator( '[data-element-name-hook~="heaMapDiv"] button[class*="hetCelBut"]' ).last(); // What: Cell Button Locator. Why: The latest day has data on the fixed day. How: This finds the last cell.
 
 
-
 	await celButLoc.click(); // What: Cell Click Call. Why: A tap selects the day. How: This clicks it.
 
-
-
 	await expect( celButLoc, 'cell selected' ).toHaveAttribute( 'data-cell-select-active', 'true' ); // What: Selected Assertion. Why: The tapped day is marked. How: This checks its attribute.
-
-
-
-	await expect( curPagObj.locator( '[class*="detDatSpa"]' ), 'detail date' ).toBeVisible(); // What: Detail Assertion. Why: The panel shows the day's date. How: This checks it's visible.
+	await expect( curPagObj.locator( '[class*="detDatSpa"]' ), 'detail date' ).toBeVisible();        // What: Detail Assertion. Why: The panel shows the day's date. How: This checks it's visible.
 
 
 } );
@@ -138,7 +122,10 @@ test( 'a rail scrolls sideways with the mouse wheel', async ( { page : curPagObj
 
 	// #region Rail Setup
 
-	const raiDivLoc = curPagObj.locator( '[data-element-name-hook~="typFilDiv"]' );                                                   // What: Rail Div Locator. Why: The Type rail overflows on the fixed day's data. How: This finds it.
+	const raiDivLoc = curPagObj.locator( '[data-element-name-hook~="typFilDiv"]' ); // What: Rail Div Locator. Why: The Type rail overflows on the fixed day's data. How: This finds it.
+
+
+
 	const maiTopFun = () => curPagObj.evaluate( () => document.querySelector( '[data-element-name-hook~="appConMai"]' )!.scrollTop ); // What: Main Top Function. Why: The page scrolls inside its main area. How: This reads that area's scroll position. // What: Non-Null Note. Why: The main area is mounted while a tab shows. How: The ! tells TypeScript it exists.
 
 
@@ -163,11 +150,7 @@ test( 'a rail scrolls sideways with the mouse wheel', async ( { page : curPagObj
 
 	await curPagObj.mouse.wheel( 0, 120 ); // What: Wheel Turn Call. Why: A forward turn should move the rail. How: This turns the wheel one notch down.
 
-
-
 	await expect.poll( () => raiDivLoc.evaluate( ( raiDomEle ) => raiDomEle.scrollLeft ), { message : 'rail scrolled' } ).toBeGreaterThan( 0 ); // What: Rail Scroll Assertion. Why: The rail moves sideways. How: This waits for its scroll position to leave the start.
-
-
 
 	expect( await maiTopFun(), 'page held' ).toBe( preTopNum ); // What: Page Held Assertion. Why: The page stays put while the rail scrolls. How: This compares its position.
 
@@ -180,8 +163,6 @@ test( 'a rail scrolls sideways with the mouse wheel', async ( { page : curPagObj
 	await raiDivLoc.evaluate( ( raiDomEle ) => { raiDomEle.scrollLeft = raiDomEle.scrollWidth; } ); // What: Rail End Call. Why: A rail at its end must hand the wheel back. How: This scrolls it to its last pill.
 
 	await curPagObj.mouse.wheel( 0, 120 ); // What: End Wheel Turn Call. Why: A turn past the rail's end should scroll the page. How: This turns the wheel one more notch.
-
-
 
 	await expect.poll( maiTopFun, { message : 'page scrolled' } ).toBeGreaterThan( preTopNum ); // What: Page Scroll Assertion. Why: The page takes over once the rail can't move. How: This waits for the page to scroll.
 

@@ -101,6 +101,7 @@ function ColDisCom ( { children, className = '', isaInsBoo = false, open } : Cdc
 	}, [ open ] ); // What: Effect Dependency Array. Why: This effect only needs to re-run when the open prop itself changes. How: open is read directly inside the guard above.
 
 
+
 	React.useEffect( () => { // What: Expand Trigger Effect. Why: The collapsed 0fr state must have painted before flipping to expanded, or a fresh open-from-unmounted mount races the paint and snaps open instead of animating. How: This waits two animation frames after the child is mounted and committed before flipping expStaBoo true.
 
 

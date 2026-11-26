@@ -124,6 +124,7 @@ if ( !window.__escBound ) { // What: Escape Bound Guard. Why: The document-level
 
 	window.__escBound = true; // What: Escape Bound Flag Set. Why: Every later module evaluation must see that the listener is already attached. How: This marks the global guard true before actually attaching the listener.
 
+
 	document.addEventListener( 'keydown', ( keyDowObj ) => { // What: Document Keydown Listener. Why: This is the single shared handler that lets Escape cancel whichever editor is currently innermost. How: This checks a run of guards, then invokes the top entry on the shared escape stack.
 
 

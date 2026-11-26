@@ -109,6 +109,8 @@ function ButBasCom ( { children, className = '', icoClaStr, icoNamStr, kinValStr
 
 			) }
 
+
+
 			{ children }{ /* What: Button Content. Why: ButBasCom supplies only the button chrome; its label or other content comes from the caller. How: This renders whatever children the caller passed, after the optional icon. */ }
 
 

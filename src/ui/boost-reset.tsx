@@ -89,7 +89,8 @@ function BooResCom ( { booValNum, onResBooFun, sufTexStr = '' } : BrcProTyp ) : 
 		if ( redMotFun() ) { // What: Reduced Motion Guard. Why: A user who prefers reduced motion shouldn't see the ticking-down animation. How: This commits the reset and snaps the shown number straight to 0, skipping the tick loop entirely.
 
 
-			onResBooFun();     // What: On Reset Boost Call. Why: The real value must still be committed to 0. How: This calls the caller's own reset handler.
+			onResBooFun(); // What: On Reset Boost Call. Why: The real value must still be committed to 0. How: This calls the caller's own reset handler.
+
 			setDisValNum( 0 ); // What: Display Value Snap. Why: The shown number should match without animating. How: This sets disValNum straight to 0.
 
 

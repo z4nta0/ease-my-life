@@ -90,6 +90,7 @@ const emlTouObj = { // What: Ease-My-Life Tour Object. Why: This is the bus's ow
 
 		curBusObj = { ...curBusObj, ...patDatObj }; // What: Current Bus Object Update. Why: The merged fields need to actually become the bus's own new live state before anyone is notified of them. How: This spreads the previous curBusObj followed by patDatObj, so patDatObj's own fields win on conflict.
 
+
 		subCalSet.forEach( ( subCalFun ) => subCalFun( curBusObj ) ); // What: Subscriber Notify Loop. Why: Every subscribed callback must see the freshly-merged state, not the value from before this call. How: This calls each callback currently in subCalSet with the just-updated curBusObj.
 
 

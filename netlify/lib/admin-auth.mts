@@ -100,7 +100,6 @@ function admAutFun () : Auth {
 	const priKeyStr = process.env.FIREBASE_PRIVATE_KEY;  // What: Private Key String. Why: The service account proves itself with its key. How: This reads the secret.
 
 
-
 	if ( !cliEmaStr || !priKeyStr ) throw new Error( 'FIREBASE_CLIENT_EMAIL and FIREBASE_PRIVATE_KEY must be set.' ); // What: Missing Key Guard. Why: A function without the key can't do anything useful. How: This throws a clear setup error.
 
 

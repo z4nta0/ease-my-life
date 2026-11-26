@@ -89,7 +89,9 @@ const insSedFun = async ( curPagObj : Page, sedValNum : number ) : Promise< void
 
 
 			loaCouNum = Number( sessionStorage.getItem( '__emlSedLoa' ) ) || 0; // What: Load Count Read Call. Why: Earlier loads in this tab set it. How: This reads it, or zero on the first load.
-			sessionStorage.setItem( '__emlSedLoa', String( loaCouNum + 1 ) );   // What: Load Count Write Call. Why: The next load must see a higher count. How: This stores the raised count.
+
+
+			sessionStorage.setItem( '__emlSedLoa', String( loaCouNum + 1 ) ); // What: Load Count Write Call. Why: The next load must see a higher count. How: This stores the raised count.
 
 
 		}
@@ -112,9 +114,14 @@ const insSedFun = async ( curPagObj : Page, sedValNum : number ) : Promise< void
 		const mulRanFun = () => { // What: Mulberry Random Function. Why: The seeded draws need a generator that repeats exactly for the same seed. How: This is mulberry32, returning a float in [0, 1).
 
 
-			genStaNum = ( genStaNum + 0x6D2B79F5 ) >>> 0;                                          // What: State Advance. Why: Each draw moves the generator to its next state. How: This adds mulberry32's increment, kept as an unsigned 32-bit integer.
-			let mixValNum = genStaNum;                                                             // What: Mix Value Number. Why: The output is scrambled from the state without changing it. How: This copies the state to mix.
-			mixValNum = Math.imul( mixValNum ^ ( mixValNum >>> 15 ), mixValNum | 1 );              // What: First Mix. Why: mulberry32 spreads the state's bits before output. How: This is its first xor-shift multiply.
+			genStaNum = ( genStaNum + 0x6D2B79F5 ) >>> 0; // What: State Advance. Why: Each draw moves the generator to its next state. How: This adds mulberry32's increment, kept as an unsigned 32-bit integer.
+
+
+			let mixValNum = genStaNum; // What: Mix Value Number. Why: The output is scrambled from the state without changing it. How: This copies the state to mix.
+
+
+			mixValNum = Math.imul( mixValNum ^ ( mixValNum >>> 15 ), mixValNum | 1 ); // What: First Mix. Why: mulberry32 spreads the state's bits before output. How: This is its first xor-shift multiply.
+
 			mixValNum ^= mixValNum + Math.imul( mixValNum ^ ( mixValNum >>> 7 ), mixValNum | 61 ); // What: Second Mix. Why: A second round removes the patterns the first leaves. How: This is mulberry32's second xor-shift multiply.
 
 

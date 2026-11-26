@@ -88,7 +88,6 @@ const wheScrFun = ( wheEveObj : WheelEvent ) : void => { // What: Wheel Scroll F
 	const endEdgBoo = delPixNum > 0 && raiDomEle.scrollLeft >= maxScrNum - 1;       // What: End Edge Boolean. Why: A rail already at its last pill can't scroll further on, with a pixel of tolerance for subpixel positions. How: This is true for a forward turn at the end.
 
 
-
 	if ( maxScrNum <= 0 || staEdgBoo || endEdgBoo ) return; // What: Rail Edge Guard. Why: A rail with nothing to scroll, or already at the edge the turn points at, hands the turn back to the page. How: This skips it.
 
 	// #endregion Scroll Edge Checks
@@ -98,6 +97,7 @@ const wheScrFun = ( wheEveObj : WheelEvent ) : void => { // What: Wheel Scroll F
 	// #region Rail Scroll
 
 	wheEveObj.preventDefault(); // What: Page Scroll Prevention Call. Why: The page mustn't scroll while the rail does. How: This cancels the page's own scroll for this turn.
+
 
 	raiDomEle.scrollLeft += delPixNum; // What: Rail Scroll Write. Why: The turn moves the rail sideways. How: This adds the turn's pixels to the rail's scroll position, which the browser clamps to its ends.
 
