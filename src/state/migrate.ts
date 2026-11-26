@@ -107,7 +107,9 @@ function migStaFun ( curStaObj : RawSavTyp ) : StaAppTyp {
 
 		const defDatObj = new Date(); // What: Default Date Object. Why: A plausible "already generated this morning" moment is friendlier than an obviously-fake placeholder. How: This takes the current date as a starting point, pinned to 7:12am below.
 
+
 		defDatObj.setHours( 7, 12, 0, 0 ); // What: Default Date Hours Pin. Why: The backfilled timestamp must read as "this morning" rather than the actual current moment. How: This pins defDatObj's own time to 7:12am.
+
 
 		curStaObj.today.generatedAt = defDatObj.toISOString(); // What: Generated-At Backfill. Why: today.generatedAt must exist for the footer and the already-generated check to read. How: This stamps defDatObj's own ISO string onto curStaObj.today.generatedAt.
 
@@ -153,6 +155,7 @@ function migStaFun ( curStaObj : RawSavTyp ) : StaAppTyp {
 		}
 
 
+
 		if ( Array.isArray( curStaObj.items ) ) { // What: Item Picker ID Rewrite Guard. Why: Only when items actually exist is there anything to rewrite. How: This maps every item to carry a real pickerId and drop its own old categoryId.
 
 
@@ -186,6 +189,7 @@ function migStaFun ( curStaObj : RawSavTyp ) : StaAppTyp {
 
 
 		} );
+
 
 		delete curStaObj.categories; // What: Categories Entity Drop. Why: The categories entity is gone entirely under the new model. How: This deletes curStaObj's own categories field outright.
 
@@ -329,6 +333,7 @@ function migStaFun ( curStaObj : RawSavTyp ) : StaAppTyp {
 
 
 		} );
+
 
 		curStaObj._taskIntervalReset = true; // What: Reset-Guard Set. Why: This one-shot reset must never re-fire and clobber a user's own later interval choice. How: This flips the guard flag permanently true.
 
@@ -648,6 +653,7 @@ function migStaFun ( curStaObj : RawSavTyp ) : StaAppTyp {
 
 				const weiValNum = nexConObj.weight ?? 1; // What: Weight Value Number. Why: The odds formula below needs this conditional's own old weight, defaulting to 1 when absent. How: This reads nexConObj.weight, defaulting via ??.
 
+
 				nexConObj = { // What: Odds-Percentage Set. Why: This conditional needs a direct percentage replacing the old ratio-weight scheme. How: This converts weiValNum via w/(w+1), rounds to the nearest 10, then clamps to [10,90].
 
 
@@ -730,6 +736,7 @@ function migStaFun ( curStaObj : RawSavTyp ) : StaAppTyp {
 
 
 		}
+
 
 
 		curStaObj._easeDownWeightsInit = true; // What: Init-Guard Set. Why: This one-shot normalize must never re-fire and clobber real accumulated fairness weights. How: This flips the guard flag permanently true.
@@ -886,6 +893,7 @@ function migStaFun ( curStaObj : RawSavTyp ) : StaAppTyp {
 
 
 				}
+
 
 
 				curStaObj.pickerOrder = rmpOrdObj; // What: Picker-Order Writeback. Why: The remapped object must actually replace the old one. How: This assigns rmpOrdObj onto curStaObj.pickerOrder.
