@@ -78,7 +78,6 @@ const reaStaFun = async ( curPagObj : Page ) : Promise< StaAppTyp | null > => cu
 	const opeReqObj = indexedDB.open( 'easemylife' ); // What: Open Request Object. Why: The state lives in the app's own database. How: This opens it at whatever version it has.
 
 
-
 	opeReqObj.onerror = () => rejProFun( opeReqObj.error ); // What: Open Error Handler. Why: A database that won't open fails the read loudly. How: This rejects with the open error.
 
 
@@ -92,13 +91,10 @@ const reaStaFun = async ( curPagObj : Page ) : Promise< StaAppTyp | null > => cu
 		const logReqObj = reaTraObj.objectStore( 'picklog' ).get( 'main' );            // What: Log Request Object. Why: The pick log is saved separately under main. How: This reads it.
 
 
-
 		reaTraObj.oncomplete = () => { // What: Read Complete Handler. Why: Both values are ready once the transaction finishes. How: This closes the connection and resolves with the joined state.
 
 
 			datConObj.close(); // What: Connection Close Call. Why: An open connection would block the app's own upgrades. How: This closes it.
-
-
 
 			resProFun( staReqObj.result ? { ...staReqObj.result, pickLog : logReqObj.result || [] } : null ); // What: Joined State Resolve. Why: Callers want the same shape the app works with. How: This adds the log back onto the state, or resolves null when nothing was saved.
 
@@ -156,12 +152,10 @@ const waiStaFun = async ( curPagObj : Page, conTesFun : ( staAppObj : StaAppTyp 
 	const endTimNum = Date.now() + POL_MAX_NUM; // What: End Time Number. Why: Polling must stop eventually. How: This is the deadline in milliseconds.
 
 
-
 	while ( Date.now() < endTimNum ) { // What: Poll Loop. Why: The save may take several idle moments to land. How: This reads and tests the state until the deadline.
 
 
 		const curStaObj = await reaStaFun( curPagObj ); // What: Current State Object. Why: Each poll checks the latest save. How: This reads the saved state.
-
 
 
 		if ( curStaObj && conTesFun( curStaObj ) ) { // What: Condition Met Check. Why: The app saves the pick log in a second write just after the rest of the state, so a read can land between the two. How: This waits for that write and reads once more before returning.
@@ -171,7 +165,6 @@ const waiStaFun = async ( curPagObj : Page, conTesFun : ( staAppObj : StaAppTyp 
 
 
 			const setStaObj = await reaStaFun( curPagObj ); // What: Settled State Object. Why: The second read holds both writes. How: This reads the saved state again.
-
 
 
 			if ( setStaObj && conTesFun( setStaObj ) ) return setStaObj; // What: Settled Return. Why: The caller needs a state whose pick log has caught up, and that still meets the condition. How: This returns the second read, or keeps polling if it no longer meets it.
@@ -232,13 +225,12 @@ const wriStaFun = async ( curPagObj : Page, staAppObj : StaAppTyp ) : Promise< v
 	await curPagObj.goto( '/robots.txt' ); // What: Plain Page Navigation. Why: Writing while the app runs would race its own saves. How: This opens a same-origin file that runs no app code.
 
 
-
 	await curPagObj.evaluate( ( wriStaObj ) => new Promise< void >( ( resProFun, rejProFun ) => { // What: State Write Script. Why: IndexedDB can only be written from inside the page. How: This opens the database, writes both stores, and clears the mirror.
 
 
 		const { pickLog : picLogArr, ...resStaObj } = wriStaObj; // What: Pick Log Array. Why: The app keeps the pick log in its own store. How: This separates the log from the rest of the state. // What: Rest State Object. Why: The rest of the state goes to the state store. How: This keeps every other field in resStaObj.
-		const opeReqObj = indexedDB.open( 'easemylife', 1 );     // What: Open Request Object. Why: The state lives in the app's own database. How: This opens it at the app's version 1.
 
+		const opeReqObj = indexedDB.open( 'easemylife', 1 ); // What: Open Request Object. Why: The state lives in the app's own database. How: This opens it at the app's version 1.
 
 
 		opeReqObj.onupgradeneeded = () => { // What: Upgrade Handler. Why: A fresh profile has no database yet. How: This creates the two stores the app expects.
@@ -262,9 +254,9 @@ const wriStaFun = async ( curPagObj : Page, staAppObj : StaAppTyp ) : Promise< v
 			const datConObj = opeReqObj.result;                                             // What: Database Connection Object. Why: Both writes go through the open database. How: This is the open connection.
 			const wriTraObj = datConObj.transaction( [ 'state', 'picklog' ], 'readwrite' ); // What: Write Transaction Object. Why: The state and its log should land together. How: This opens one write transaction over both stores.
 
+
 			wriTraObj.objectStore( 'state' ).put( resStaObj, 'main' );         // What: State Put Call. Why: The app reads its state from main. How: This writes the state minus its log.
 			wriTraObj.objectStore( 'picklog' ).put( picLogArr || [], 'main' ); // What: Pick Log Put Call. Why: The app reads its log from main. How: This writes the log, or an empty one.
-
 
 
 			wriTraObj.oncomplete = () => { // What: Write Complete Handler. Why: The setup is done once both writes commit. How: This clears the mirror, closes the connection, and resolves.
@@ -275,8 +267,6 @@ const wriStaFun = async ( curPagObj : Page, staAppObj : StaAppTyp ) : Promise< v
 
 
 				datConObj.close(); // What: Connection Close Call. Why: An open connection would block the app's own upgrades. How: This closes it.
-
-
 
 				resProFun(); // What: Write Resolve Call. Why: The write has committed, so the awaiting caller can go on. How: This resolves the promise.
 
