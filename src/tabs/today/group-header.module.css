@@ -97,7 +97,7 @@
 .groNamInp { /* What: Group Name Input. Why: Renaming happens in place, in a field that matches the name it replaces. How: This styles an accent-framed field in the name's own type and slides it in from the left. */
 
 
-	animation        : groNamInpOpenFadeIn var( --dur-ani-bas ) var( --mot-sta-eas ) both; /* Duration Animation Base ~= 157.8ms, Motion Standard Easing = ease */
+	animation        : groNamInpOpenFadeIn var( --dur-ani-bas ) var( --mot-dec-eas ) both; /* Duration Animation Base ~= 157.8ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
 	background       : var( --bac-sur-col );                                               /* Background Surface Color = oklch( 0.975 0.004 240 ) */
 	border           : var( --bor-wid-bas ) solid var( --acc-mai-col );                    /* Border Width Base ~= 1.160px, Accent Main Color = oklch( 0.5 0.14 250 ) */
 	border-radius    : var( --rad-bor-sma );                                               /* Radius Border Small ~= 8.304px */
@@ -127,7 +127,7 @@
 .groNamInp.groNamInp--closing { /* What: Group Name Input Closing. Why: Closing the field should ease away rather than vanish. How: This slides it back out to the left. */
 
 
-	animation : groNamInpCloseFadeOut var( --dur-ani-bas ) var( --mot-sta-eas ) both; /* Duration Animation Base ~= 157.8ms, Motion Standard Easing = ease */
+	animation : groNamInpCloseFadeOut var( --dur-ani-bas ) var( --mot-acc-eas ) both; /* Duration Animation Base ~= 157.8ms, Motion Accelerate Easing = cubic-bezier( .4, 0, 1, 1 ) */
 
 
 }

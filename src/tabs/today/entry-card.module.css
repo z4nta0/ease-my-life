@@ -108,7 +108,7 @@
 .todCarArt[data-card-reorder-active] { /* What: Reorderable Today Card Article. Why: In Edit Mode a card is dragged rather than toggled. How: This dashes its border in the accent color, switches to the grab cursor, and plays a short unlock as Edit Mode opens. */
 
 
-	animation    : todCarArtReorderFadeIn var( --dur-ani-p02 ) var( --mot-sta-eas ) both; /* Duration Animation Base Plus 2 ~= 277.0ms, Motion Standard Easing = ease */
+	animation    : todCarArtReorderFadeIn var( --dur-ani-p02 ) var( --mot-dec-eas ) both; /* Duration Animation Base Plus 2 ~= 277.0ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
 	border-color : oklch( from var( --acc-mai-col ) l c h / var( --cdn-pow-003-rec ) );   /* Accent Main Color = oklch( 0.5 0.14 250 ), Core-Design-Number to the Power of 3 Reciprocal ~= 0.430 */
 	border-style : dashed;
 	cursor       : grab;

@@ -1162,7 +1162,7 @@
 
 
 	align-items     : center;
-	animation       : ediBanDivOpenFadeIn var( --dur-ani-p02 ) var( --mot-sta-eas ) both;                             /* Duration Animation Base Plus 2 ~= 277.0ms, Motion Standard Easing = ease */
+	animation       : ediBanDivOpenFadeIn var( --dur-ani-p02 ) var( --mot-dec-eas ) both;                             /* Duration Animation Base Plus 2 ~= 277.0ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
 	background      : var( --acc-tin-col );                                                                           /* Accent Tint Color = oklch( 0.95 0.025 250 ) */
 	border          : var( --bor-wid-bas ) solid oklch( from var( --acc-mai-col ) l c h / var( --cdn-pow-004-rec ) ); /* Border Width Base ~= 1.160px, Accent Main Color = oklch( 0.5 0.14 250 ), Core-Design-Number to the Power of 4 Reciprocal ~= 0.325 */
 	border-radius   : var( --rad-bor-med );                                                                           /* Radius Border Medium = 11px */
@@ -1180,7 +1180,7 @@
 .ediBanDiv.ediBanDiv--closing { /* What: Edit Banner Div Closing. Why: Leaving Edit Mode folds the banner away so the list slides back up. How: This plays the fold once while the closing class is set. */
 
 
-	animation : ediBanDivCloseFadeOut var( --dur-ani-p02 ) var( --mot-sta-eas ) both; /* Duration Animation Base Plus 2 ~= 277.0ms, Motion Standard Easing = ease */
+	animation : ediBanDivCloseFadeOut var( --dur-ani-p02 ) var( --mot-acc-eas ) both; /* Duration Animation Base Plus 2 ~= 277.0ms, Motion Accelerate Easing = cubic-bezier( .4, 0, 1, 1 ) */
 	overflow  : hidden;
 
 

@@ -38,7 +38,7 @@
 .lisIteDiv.lisIteDiv--closing { /* What: List Item Div Closing. Why: The card folds away before the saved item appears in the pool. How: This plays the close, whose end drives the rest, with the base class chained in so it outranks the card's own reduced-motion animation : none. */
 
 
-	animation : lisIteDivCloseFadeOut var( --dur-ani-p02 ) var( --mot-sta-eas ) both; /* Duration Animation Base Plus 2 ~= 277.0ms, Motion Standard Easing = ease */
+	animation : lisIteDivCloseFadeOut var( --dur-ani-p02 ) var( --mot-acc-eas ) both; /* Duration Animation Base Plus 2 ~= 277.0ms, Motion Accelerate Easing = cubic-bezier( .4, 0, 1, 1 ) */
 	overflow  : hidden;
 
 

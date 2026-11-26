@@ -408,14 +408,14 @@
 .remAddDiv { /* What: Reminder Add Div. Why: The add form drops into the top of the list and eases away when closed. How: This fades it in on mount, and plays its close while it carries the closing class. */
 
 
-	animation : global( editorOpenFadeIn ) var( --dur-ani-bas ) var( --mot-sta-eas ); /* Duration Animation Base ~= 157.8ms, Motion Standard Easing = ease */ /* What: Global editorOpenFadeIn Keyframes. Why: The editorOpenFadeIn keyframes are shared with other modules, so they stay in the global sheet. How: global() keeps CSS modules from renaming the keyframe reference to a scoped name that doesn't exist. */
+	animation : global( editorOpenFadeIn ) var( --dur-ani-bas ) var( --mot-dec-eas ); /* Duration Animation Base ~= 157.8ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */ /* What: Global editorOpenFadeIn Keyframes. Why: The editorOpenFadeIn keyframes are shared with other modules, so they stay in the global sheet. How: global() keeps CSS modules from renaming the keyframe reference to a scoped name that doesn't exist. */
 
 
 }
 .remAddDiv.remAddDiv--closing { /* What: Reminder Add Div Closing. Why: The form should ease away rather than vanish. How: This fades it upward, clipping it while it goes. */
 
 
-	animation : remAddDivCloseFadeOut var( --dur-ani-p01 ) var( --mot-sta-eas ) both; /* Duration Animation Base Plus 1 ~= 209.1ms, Motion Standard Easing = ease */
+	animation : remAddDivCloseFadeOut var( --dur-ani-p01 ) var( --mot-acc-eas ) both; /* Duration Animation Base Plus 1 ~= 209.1ms, Motion Accelerate Easing = cubic-bezier( .4, 0, 1, 1 ) */
 	overflow  : hidden;
 
 
@@ -471,7 +471,7 @@
 
 
 	align-items : center;
-	animation   : global( editorOpenFadeIn ) var( --dur-ani-bas ) var( --mot-sta-eas ); /* Duration Animation Base ~= 157.8ms, Motion Standard Easing = ease */ /* What: Global editorOpenFadeIn Keyframes. Why: The editorOpenFadeIn keyframes are shared with other modules, so they stay in the global sheet. How: global() keeps CSS modules from renaming the keyframe reference to a scoped name that doesn't exist. */
+	animation   : global( editorOpenFadeIn ) var( --dur-ani-bas ) var( --mot-dec-eas ); /* Duration Animation Base ~= 157.8ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */ /* What: Global editorOpenFadeIn Keyframes. Why: The editorOpenFadeIn keyframes are shared with other modules, so they stay in the global sheet. How: global() keeps CSS modules from renaming the keyframe reference to a scoped name that doesn't exist. */
 	display     : flex;
 	gap         : var( --spa-hor-m02 );                                                 /* Spacing Horizontal Base Minus 2 ~= 8.304px */
 	padding     : var( --spa-ver-m05 ) var( --spa-hor-m07 ) var( --spa-ver-m02 );       /* Spacing Vertical Base Minus 5 ~= 3.572px, Spacing Horizontal Base Minus 7 ~= 2.035px, Spacing Vertical Base Minus 2 ~= 8.304px */
@@ -556,7 +556,7 @@
 	--edi-foo-mar : 0;                                               /* What: Footer Margin. Why: The footer sits flush in the card. How: EdiFooCom reads this for its own margin. */
 	--edi-foo-pad : var( --spa-ver-bas ) var( --spa-hor-bas ) 0;     /* Spacing Vertical Base ~= 14.572px, Spacing Horizontal Base ~= 14.572px */ /* What: Footer Padding. Why: The footer's buttons stay inset from the card's edges. How: EdiFooCom reads this for its own padding. */
 
-	animation     : global( editorOpenFadeIn ) var( --dur-ani-bas ) var( --mot-sta-eas ); /* Duration Animation Base ~= 157.8ms, Motion Standard Easing = ease */ /* What: Global editorOpenFadeIn Keyframes. Why: The editorOpenFadeIn keyframes are shared with other modules, so they stay in the global sheet. How: global() keeps CSS modules from renaming the keyframe reference to a scoped name that doesn't exist. */
+	animation     : global( editorOpenFadeIn ) var( --dur-ani-bas ) var( --mot-dec-eas ); /* Duration Animation Base ~= 157.8ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */ /* What: Global editorOpenFadeIn Keyframes. Why: The editorOpenFadeIn keyframes are shared with other modules, so they stay in the global sheet. How: global() keeps CSS modules from renaming the keyframe reference to a scoped name that doesn't exist. */
 	background    : var( --bac-sun-col );                                                 /* Background Sunken Color = oklch( 0.969 0.004 240 ) */
 	border        : var( --bor-wid-sma ) solid var( --bor-mai-col );                      /* Border Width Small ~= 0.499px, Border Main Color = oklch( 0.91 0.005 240 ) */
 	border-radius : var( --rad-bor-med );                                                 /* Radius Border Medium = 11px */
@@ -682,7 +682,7 @@
 .todCarArt--deleting { /* What: Today Card Article Deleting. Why: A deleted reminder collapses out of the list. How: This plays the collapse, whose end drives the actual delete. */
 
 
-	animation : todCarArtDeleteFadeOut var( --dur-ani-p03 ) var( --mot-sta-eas ) forwards; /* Duration Animation Base Plus 3 ~= 366.9ms, Motion Standard Easing = ease */
+	animation : todCarArtDeleteFadeOut var( --dur-ani-p03 ) var( --mot-acc-eas ) forwards; /* Duration Animation Base Plus 3 ~= 366.9ms, Motion Accelerate Easing = cubic-bezier( .4, 0, 1, 1 ) */
 	overflow  : hidden;
 
 
@@ -690,7 +690,7 @@
 .todCarArt--purging { /* What: Today Card Article Purging. Why: A completed one-time reminder cleared by Generate slides up and fades before it goes. How: This plays the purge, ignoring clicks while it runs. */
 
 
-	animation      : todCarArtPurgeSlideOut var( --dur-ani-p02 ) var( --mot-sta-eas ) forwards; /* Duration Animation Base Plus 2 ~= 277.0ms, Motion Standard Easing = ease */
+	animation      : todCarArtPurgeSlideOut var( --dur-ani-p02 ) var( --mot-acc-eas ) forwards; /* Duration Animation Base Plus 2 ~= 277.0ms, Motion Accelerate Easing = cubic-bezier( .4, 0, 1, 1 ) */
 	overflow       : hidden;
 	pointer-events : none;
 
@@ -1179,7 +1179,7 @@
 
 
 	align-items     : center;
-	animation       : global( editorOpenFadeIn ) var( --dur-ani-bas ) var( --mot-sta-eas ); /* Duration Animation Base ~= 157.8ms, Motion Standard Easing = ease */ /* What: Global editorOpenFadeIn Keyframes. Why: The editorOpenFadeIn keyframes are shared with other modules, so they stay in the global sheet. How: global() keeps CSS modules from renaming the keyframe reference to a scoped name that doesn't exist. */
+	animation       : global( editorOpenFadeIn ) var( --dur-ani-bas ) var( --mot-dec-eas ); /* Duration Animation Base ~= 157.8ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */ /* What: Global editorOpenFadeIn Keyframes. Why: The editorOpenFadeIn keyframes are shared with other modules, so they stay in the global sheet. How: global() keeps CSS modules from renaming the keyframe reference to a scoped name that doesn't exist. */
 	background      : var( --bac-sun-col );                                                 /* Background Sunken Color = oklch( 0.969 0.004 240 ) */
 	border          : var( --bor-wid-sma ) solid var( --bor-mai-col );                      /* Border Width Small ~= 0.499px, Border Main Color = oklch( 0.91 0.005 240 ) */
 	border-radius   : var( --rad-bor-med );                                                 /* Radius Border Medium = 11px */

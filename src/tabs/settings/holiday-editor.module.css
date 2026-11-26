@@ -59,14 +59,14 @@
 .holRowIte--enter { /* What: Holiday Row Item Enter. Why: A newly added custom day should slide in rather than appear. How: This plays a short fade-and-drop as a custom row mounts, and a row that stays mounted doesn't replay it, since the rows are keyed by id. */
 
 
-	animation : holRowIteEnterFadeIn var( --dur-ani-p03 ) var( --mot-sta-eas ); /* Duration Animation Base Plus 3 ~= 366.9ms, Motion Standard Easing = ease */
+	animation : holRowIteEnterFadeIn var( --dur-ani-p03 ) var( --mot-dec-eas ); /* Duration Animation Base Plus 3 ~= 366.9ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
 
 
 }
 .holRowIte.holRowIte--exiting { /* What: Holiday Row Item Exiting. Why: A removed custom day should fade up and collapse so the rows below slide up smoothly. How: This plays the exit animation, which also collapses the row's height, and stops it taking clicks, with the base class chained in so it outranks the entering modifier's reduced-motion animation : none that a custom row also carries. */
 
 
-	animation      : holRowIteExitFold var( --dur-ani-p02 ) var( --mot-sta-eas ) forwards; /* Duration Animation Base Plus 2 ~= 277.0ms, Motion Standard Easing = ease */
+	animation      : holRowIteExitFold var( --dur-ani-p02 ) var( --mot-acc-eas ) forwards; /* Duration Animation Base Plus 2 ~= 277.0ms, Motion Accelerate Easing = cubic-bezier( .4, 0, 1, 1 ) */
 	overflow       : hidden;
 	pointer-events : none;
 

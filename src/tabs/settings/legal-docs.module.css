@@ -22,7 +22,7 @@
 
 
 	align-items     : center;
-	animation       : legBacDivOpenFadeIn var( --dur-ani-p01 ) var( --mot-sta-eas ) both;  /* Duration Animation Base Plus 1 ~= 209.1ms, Motion Standard Easing = ease */
+	animation       : legBacDivOpenFadeIn var( --dur-ani-p01 ) var( --mot-dec-eas ) both;  /* Duration Animation Base Plus 1 ~= 209.1ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
 	background      : oklch( from var( --scr-mai-col ) l c h / var( --cdn-pow-003-rec ) ); /* Scrim Main Color = oklch( 0.15 0.02 250 ), Core-Design-Number to the Power of 3 Reciprocal ~= 0.430 */
 	display         : flex;
 	inset           : 0;
@@ -36,7 +36,7 @@
 .legBacDiv--closing { /* What: Legal Backdrop Div Closing. Why: The dim should fade away with the panel rather than vanish. How: This plays the fade-out while the modal's closing class is on. */
 
 
-	animation : legBacDivCloseFadeOut var( --dur-ani-p01 ) var( --mot-sta-eas ) both; /* Duration Animation Base Plus 1 ~= 209.1ms, Motion Standard Easing = ease */
+	animation : legBacDivCloseFadeOut var( --dur-ani-p01 ) var( --mot-acc-eas ) both; /* Duration Animation Base Plus 1 ~= 209.1ms, Motion Accelerate Easing = cubic-bezier( .4, 0, 1, 1 ) */
 
 
 }
@@ -122,7 +122,7 @@
 .legPanDiv--closing { /* What: Legal Panel Div Closing. Why: The panel should drop away rather than vanish. How: This plays the panel's exit while the modal's closing class is on. */
 
 
-	animation : legPanDivCloseDrop var( --dur-ani-p01 ) var( --mot-sta-eas ) both; /* Duration Animation Base Plus 1 ~= 209.1ms, Motion Standard Easing = ease */
+	animation : legPanDivCloseDrop var( --dur-ani-p01 ) var( --mot-acc-eas ) both; /* Duration Animation Base Plus 1 ~= 209.1ms, Motion Accelerate Easing = cubic-bezier( .4, 0, 1, 1 ) */
 
 
 }

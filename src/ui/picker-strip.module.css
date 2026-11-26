@@ -169,7 +169,7 @@
 .disNamSpa { /* What: Dissolve Name Span. Why: Each candidate should fade in rather than blink. How: This sets the name large and centered and fades it up each time it remounts. */
 
 
-	animation      : disNamSpaSwapFadeIn var( --dur-ani-p01 ) var( --mot-sta-eas ); /* Duration Animation Base Plus 1 ~= 209.1ms, Motion Standard Easing = ease */
+	animation      : disNamSpaSwapFadeIn var( --dur-ani-p01 ) var( --mot-dec-eas ); /* Duration Animation Base Plus 1 ~= 209.1ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
 	font-size      : var( --fon-siz-p04 );                                          /* Font Size Base Plus 4 ~= 33.876px */
 	font-weight    : 500;
 	letter-spacing : calc( var( --cdn-pow-013-rec ) * -1em );                       /* Core-Design-Number to the Power of 13 Reciprocal ~= -0.026em */
