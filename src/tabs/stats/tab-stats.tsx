@@ -115,30 +115,30 @@ const SOU_FIE_OBJ = { auto : 'autNum', manual : 'manNum', reroll : 'rerNum' }; /
 const SOU_MET_ARR = [ // What: Source Meta Array. Why: This defines how each Today pick came to be. How: This is joined with each source's own live count for the "How picks were chosen" BreBarCom card.
 
 
-	{ // What: Auto Source Object. Why: Auto-generated picks come from the Daily generator. How: This colors them with the plain accent. // Accent Main Color = oklch( 0.5 0.14 250 )
+	{ // What: Auto Source Object. Why: Auto-generated picks come from the Daily generator. How: This colors them with the plain accent.
 
 
-		colStr : 'var(--acc-mai-col)',
+		colStr : 'var(--acc-mai-col)', // Accent Main Color = oklch( 0.5 0.14 250 )
 		keyStr : 'auto',
 		labStr : 'Auto Generated'
 
 
 	},
 
-	{ // What: Reroll Source Object. Why: A re-rolled pick replaced an earlier one on Today. How: This colors it with a lighter, softer accent. // Accent Main Color = oklch( 0.5 0.14 250 ), lightened by 0.22 and desaturated by 0.05
+	{ // What: Reroll Source Object. Why: A re-rolled pick replaced an earlier one on Today. How: This colors it with a lighter, softer accent.
 
 
-		colStr : 'oklch(from var(--acc-mai-col) calc(l + 0.22) calc(c - 0.05) h)',
+		colStr : 'oklch(from var(--acc-mai-col) calc(l + 0.22) calc(c - 0.05) h)', // Accent Main Color = oklch( 0.5 0.14 250 ), lightened by 0.22 and desaturated by 0.05
 		keyStr : 'reroll',
 		labStr : 'Re-Rolled'
 
 
 	},
 
-	{ // What: Manual Source Object. Why: A hand-picked item was chosen with Pick One on the Pickers page. How: This colors it with the warm tone. // Accent Secondary Color = oklch( 0.62 0.13 50 )
+	{ // What: Manual Source Object. Why: A hand-picked item was chosen with Pick One on the Pickers page. How: This colors it with the warm tone.
 
 
-		colStr : 'var(--acc-sec-col)',
+		colStr : 'var(--acc-sec-col)', // Accent Secondary Color = oklch( 0.62 0.13 50 )
 		keyStr : 'manual',
 		labStr : 'Hand Picked'
 
