@@ -324,11 +324,16 @@ function resCusFun ( modKeyStr : string, usrColObj : Pick< CusPalTyp, 'accent' |
 
 	const modSigNum = modKeyStr === 'dark' ? 1 : -1; // What: Mode Sign Number. Why: The mutStr and acsStr tokens need to move toward the page background, which is darker in dark mode and lighter in light mode. How: This is 1 in dark mode and -1 in light mode, flipping the sign of their lightness offset below.
 
-	const calOffFun = ( offAmoNum : number, floValNum : number ) => ( modKeyStr === 'dark' // What: Calculate Offset Function. Why: Dark mode needs a floored lightness offset so derived tokens near black stay distinct from true black, while light mode can use a plain one. How: This returns the appropriate CSS calc() expression string for whichever mode is active.
 
-		? `calc(max(l + ${ offAmoNum }, ${ floValNum }))` // What: Dark Mode Calc Expression. Why: Flooring the result keeps surface/border from vanishing into true black. How: This raises the lightness by offAmoNum, but never below floValNum.
+	const calOffFun = ( offAmoNum : number, floValNum : number ) => ( // What: Calculate Offset Function. Why: Dark mode needs a floored lightness offset so derived tokens near black stay distinct from true black, while light mode can use a plain one. How: This returns the appropriate CSS calc() expression string for whichever mode is active.
 
-		: `calc(l - ${ offAmoNum })` ); // What: Light Mode Calc Expression. Why: Light mode has no black-end hazard, so a plain offset is enough. How: This simply lowers the lightness by offAmoNum.
+
+		modKeyStr === 'dark' // What: Dark Mode Check. Why: Dark and light mode need different lightness offsets. How: This tests the active mode key against 'dark'.
+			? `calc(max(l + ${ offAmoNum }, ${ floValNum }))` // What: Dark Mode Calc Expression. Why: Flooring the result keeps surface/border from vanishing into true black. How: This raises the lightness by offAmoNum, but never below floValNum.
+			: `calc(l - ${ offAmoNum })`                      // What: Light Mode Calc Expression. Why: Light mode has no black-end hazard, so a plain offset is enough. How: This simply lowers the lightness by offAmoNum.
+
+
+	);
 
 	// #endregion Offset Calculation
 
@@ -473,7 +478,7 @@ function covHexFun ( cssColStr : string ) : string | null {
 
 
 			canProEle.height = 1; // What: Canvas Height Assignment. Why: The probe only ever paints and reads back a single pixel. How: This shrinks the canvas from its 300x150 default to 1 pixel tall.
-			canProEle.width = 1;  // What: Canvas Width Assignment. Why: The probe only ever paints and reads back a single pixel. How: This shrinks the canvas from its 300x150 default to 1 pixel wide.
+			canProEle.width  = 1; // What: Canvas Width Assignment. Why: The probe only ever paints and reads back a single pixel. How: This shrinks the canvas from its 300x150 default to 1 pixel wide.
 
 			__tinProObj = canProEle.getContext && canProEle.getContext( '2d', { willReadFrequently : true } ); // What: Tint Probe Object Assignment. Why: The created canvas must actually support a 2D context for this technique to work at all, and every call reads a pixel back. How: This requests a 2D context flagged for frequent readback, leaving __tinProObj null when getContext is unavailable.
 
@@ -574,10 +579,12 @@ function synTinFun ( bacColStr : string ) : void {
 	}
 
 
+
 	if ( !priMetEle ) { // What: No Primary Meta Element Check. Why: index.html may not ship a theme-color tag at all in some old/edited builds. How: This gates the creation block below so a fresh tag is only made when none already survived the loop above.
 
 
 		priMetEle = document.createElement( 'meta' ); // What: Primary Meta Element Creation. Why: Some old persisted markup, or a future index.html edit, might ship with no theme-color tag at all. How: This creates a fresh meta element to fill that gap.
+
 
 		priMetEle.setAttribute( 'name', 'theme-color' ); // What: Meta Name Attribute. Why: This is what makes the created element an actual theme-color tag rather than an inert one. How: This sets the standard name attribute UAs look for.
 
@@ -639,6 +646,7 @@ function appPalFun ( palResObj : PalTokTyp ) : void {
 	const palSigStr = [ palResObj.bacStr, palResObj.surStr, palResObj.texStr, palResObj.accStr, palResObj.acsStr, palResObj.borStr, palResObj.mutStr, palResObj.warStr ].join( '|' ); // What: Palette Signature String. Why: Detecting an actual color change requires comparing against what was last applied, not just re-running on every call. How: This joins every token into one comparable string.
 	const palChaBoo = palSigStr !== __lasPalStr; // What: Palette Changed Boolean. Why: The cross-fade must only run when the resolved colors actually differ from last time. How: This compares the freshly-built signature against the previous call's stored one.
 
+
 	__lasPalStr = palSigStr; // What: Last Palette String Update. Why: The next call needs to compare against what is current now. How: This overwrites __lasPalStr with the freshly-computed signature.
 
 	// #endregion Palette Change Detection
@@ -650,10 +658,11 @@ function appPalFun ( palResObj : PalTokTyp ) : void {
 
 		const docRooEle = document.documentElement; // What: Document Root Element. Why: The cross-fade attribute goes on the root element, which is what the app's CSS transition rules key off. How: This is read once and reused for both the add and remove below.
 
+
 		docRooEle.setAttribute( 'data-theme-fade-active', '' ); // What: Theme Fade Attribute Set. Why: This is the attribute the app's CSS keys off to enable a brief cross-fade transition on the themable custom properties. How: This sets the presence-only attribute on the root element immediately, before the new values are written below.
 
-
 		clearTimeout( __tatIdeNum ); // What: Theme-Animation-Timeout Identifier Number Clear. Why: A fast repeat theme swap must not let an earlier removal fire after this newer swap's own attribute set. How: This cancels whatever removal was previously scheduled.
+
 
 		__tatIdeNum = setTimeout( () => docRooEle.removeAttribute( 'data-theme-fade-active' ), durMilFun( 'p03' ) ); // What: Theme-Animation-Timeout Identifier Number Schedule. Why: The cross-fade attribute must not stay on indefinitely, only for the duration of the transition. How: This schedules the attribute's removal after the CSS transition's own p03 duration step. // Duration Base Plus 3 ~= 366.9ms
 
@@ -669,6 +678,7 @@ function appPalFun ( palResObj : PalTokTyp ) : void {
 	// #region Palette Property Writes
 
 	const rooStyObj = document.documentElement.style; // What: Root Style Object. Why: Every custom property write below targets the same style object. How: This is read once and reused for all 8 setProperty calls that follow.
+
 
 	rooStyObj.setProperty( '--bac-pag-col', palResObj.bacStr ); // What: Background Property Write. Why: This is the actual CSS custom property the app's stylesheets read for the page background. How: This writes the palette's bacStr token onto the root element's inline style.
 	rooStyObj.setProperty( '--bac-sur-col', palResObj.surStr ); // What: Surface Property Write. Why: This is the actual CSS custom property the app's stylesheets read for card/surface backgrounds. How: This writes the palette's surStr token onto the root element's inline style.
