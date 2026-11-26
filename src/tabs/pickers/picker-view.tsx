@@ -132,7 +132,11 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 
 
-		setBusPicBoo( false ); setPicResObj( null ); setRunPhaStr( 'idle' ); // What: Reset Call. Why: The tour's own Back navigation needs this view showing its pre-pick state again. How: This clears the busy flag, the pick result, and the run phase back to idle.
+		setBusPicBoo( false ); // What: Busy Clear Call. Why: The tour's own Back navigation needs this view showing its pre-pick state again. How: This clears the busy flag.
+
+		setPicResObj( null ); // What: Result Clear Call. Why: The previous pick no longer applies once the view returns to its pre-pick state. How: This resets the pick result to null.
+
+		setRunPhaStr( 'idle' ); // What: Idle Phase Call. Why: The stage returns to its starting state. How: This writes 'idle' into the run phase.
 
 
 	}, [ touBusObj.resNonNum ] ); // What: Effect Dependency Array. Why: Only a genuine bump of this exact nonce should re-run this reset. How: touBusObj.resNonNum is the sole trigger; deliberately excluded from a broader deps list since this must NOT re-run for any other reason.
@@ -144,6 +148,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 	// #region Button Exit Animation
 
 	const [ butLeaBoo, setButLeaBoo ] = React.useState( false ); // What: Button Leaving Boolean And Setter. Why: Re-roll and Done both need their own out-animation to play for a beat before the real state transition happens underneath them. How: This is flipped true by aftExiFun and cleared once the exit's own p01 duration step has passed, right before the real action actually runs.
+
 
 
 	// #region aftExiFun
@@ -182,11 +187,13 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 		setButLeaBoo( true ); // What: Leaving Stage Call. Why: The buttons need to actually play their own out-animation now. How: This flips butLeaBoo, which the render below applies as a className modifier.
 
+
 		setTimeout( () => { // What: Delayed Action Call. Why: The real action must not run until the out-animation has had time to actually play. How: This clears butLeaBoo and runs the caller's action once the exit's own duration step has passed.
 
 
 			setButLeaBoo( false ); // What: Leaving Clear Call. Why: The buttons stop playing their exit once the delay is up. How: This resets butLeaBoo to false.
-			runActFun();           // What: Run Action Call. Why: The deferred action runs only after the exit animation. How: This calls the runActFun the caller passed in.
+
+			runActFun(); // What: Run Action Call. Why: The deferred action runs only after the exit animation. How: This calls the runActFun the caller passed in.
 
 
 		}, durMilFun( 'p01' ) ); // What: Exit Animation Delay. Why: runActFun must wait for the buttons' exit animation. How: This waits the same p01 duration step the exit keyframes play over. // Duration Base Plus 1 ~= 209.1ms
@@ -218,6 +225,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 	const [ rmvIdeStr, setRmvIdeStr ] = React.useState< string | null >( null ); // What: Removing Identifier String And Setter. Why: A deleted pool row needs its own removal animation to finish before it's actually taken out of the store. How: This holds the id currently playing that removal animation; the row's own onAnimationEnd handler below both clears it and calls actions.delIteFun.
 	const [ senIdeStr, setSenIdeStr ] = React.useState< string | null >( null ); // What: Sent Identifier String And Setter. Why: A pool item just sent to Today via its own per-row button needs a brief checkmark confirmation on that exact row. How: This holds the id currently showing that confirmation, cleared 1400ms later by senIteFun.
+
 
 
 	// #region senIteFun
@@ -294,6 +302,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 	const patNewFun = ( patIteObj : Partial< IteRcdTyp > ) => setNewDraObj( ( preDraObj ) => preDraObj ? { ...preDraObj, ...patIteObj } : preDraObj ); // What: Patch New Function. Why: The new-item draft's name input and its editor both change a field or two of the draft, which isn't in the store yet. How: This merges patIteObj into newDraObj, leaving it alone once the draft is gone.
 
 
+
 	// #region cmtNewFun
 
 	/**
@@ -362,6 +371,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 	};
 
 	// #endregion cmtNewFun
+
 
 
 	// #region revSloFun
@@ -494,6 +504,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 	const { cmtDraFun, draIteObj, patDraFun } = useIteDraFun( actStoObj, ediOpeObj ); // What: Commit Draft Function. Why: The open editor's name input and controls edit one local draft, committed only on Save. How: This calls useIteDraFun with the open item and keeps its commit. // What: Draft Item Object. Why: The editor's controls show the draft. How: This keeps the draft item. // What: Patch Draft Function. Why: Each control edits the draft. How: This keeps the hook's patcher.
 
 
+
 	React.useEffect( () => { // What: Deleted-Under-Editor Effect. Why: An item can be deleted out from under its own open editor (the row's own trash icon stays reachable while editing, see the render's own null-guard below), and that guard alone only stops THIS render from crashing; without also clearing ediIteStr here, it would stay set forever, permanently tripping staEdiFun's own "one editor at a time" guard against ever opening another. How: This watches for the currently-edited item vanishing from staAppObj.items and clears both ediIteStr and ediCloBoo the moment it does.
 
 
@@ -509,6 +520,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 
 	}, [ ediIteStr, staAppObj.items ] ); // What: Effect Dependency Array. Why: This must re-check whenever either the edited id or the items list itself changes. How: ediIteStr identifies which item to check for, and staAppObj.items is what's actually checked against.
+
 
 
 	// #region opeEdiFun
@@ -554,6 +566,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 	// #endregion opeEdiFun
 
 
+
 	// #region opePenFun
 
 	/**
@@ -588,6 +601,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 
 		penEdiRef.current = null; // What: Pending Clear. Why: The request is being handled now, so it must not run twice. How: This resets penEdiRef to null.
+
 
 		opeEdiFun( tarIdeStr ); // What: Open Editor Call. Why: The editor the user asked for opens once the previous one has closed. How: This calls opeEdiFun with tarIdeStr.
 
@@ -634,6 +648,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 			penEdiRef.current = tarIdeStr; // What: Stage Reopen Call. Why: The requested edit must still open once the current one finishes closing. How: This stores tarIdeStr for opePenFun to pick up once the closing editor's onCloEndFun runs.
 
+
 			setEdiCloBoo( true ); // What: Start Closing Call. Why: This is what actually plays the current editor's own out-animation. How: This flips ediCloBoo, consumed by the editor's onCloEndFun handler below.
 
 
@@ -649,6 +664,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 
 			penEdiRef.current = tarIdeStr; // What: Stage Reopen Call. Why: The requested edit must still open once the draft finishes closing. How: This stores tarIdeStr for opePenFun to pick up once the draft's onCloEndFun runs.
+
 
 			setNewCloStr( 'cancel' ); // What: Cancel Draft Call. Why: Switching away from an in-progress new-item draft discards it rather than silently saving it. How: This starts the draft wrap's own closing animation in its 'cancel' shape.
 
@@ -796,7 +812,8 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 
 			setPicResObj( runResObj ); // What: Result Store Call. Why: The stage needs the empty result to show its own message. How: This writes runResObj into picResObj.
-			setRunPhaStr( 'empty' );   // What: Empty Phase Call. Why: The stage switches to its nothing-to-pick state. How: This writes 'empty' into runPhaStr.
+
+			setRunPhaStr( 'empty' ); // What: Empty Phase Call. Why: The stage switches to its nothing-to-pick state. How: This writes 'empty' into runPhaStr.
 
 
 
@@ -825,6 +842,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 	};
 
 	// #endregion runPicFun
+
 
 
 	// #region onAniDonFun
@@ -891,7 +909,8 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 
 			setPicResObj( runResObj ); // What: Result Store Call. Why: The stage needs the empty result to show its own message. How: This writes runResObj into picResObj.
-			setRunPhaStr( 'empty' );   // What: Empty Phase Call. Why: The stage switches to its nothing-to-pick state. How: This writes 'empty' into runPhaStr.
+
+			setRunPhaStr( 'empty' ); // What: Empty Phase Call. Why: The stage switches to its nothing-to-pick state. How: This writes 'empty' into runPhaStr.
 
 
 
@@ -915,13 +934,13 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 		// #endregion Redo State Staging
 
 
-
 		// eslint-disable-next-line react-hooks/exhaustive-deps -- What: Deliberate Dependency Omission. Why: The redo pick must run only on a genuine nonce bump, so the values it reads fresh stay out of the array. How: This silences the react-hooks exhaustive-deps warning for the dependency array below.
 	}, [ touBusObj.redNonNum ] ); // What: Effect Dependency Array. Why: Only a genuine change to this exact bus value should re-run this synthesis. How: touBusObj.redNonNum is the sole trigger; deliberately excluded from a broader deps list since picker/staAppObj.items/todIdeSet are read fresh from the closure each time it fires.
 
 
 
 	const rerActFun = () => runPicFun(); // What: Reroll Action Function. Why: Re-roll needs a fresh pick straight from the settled one, keeping the stage on screen instead of flashing its idle view. How: This calls runPicFun, whose new run count remounts the strip into a fresh cycle.
+
 
 
 	// #region senTodFun
@@ -974,11 +993,13 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 		setRunPhaStr( 'sent' ); // What: Sent Phase Call. Why: The stage and button both need to show their own "sent" confirmation state. How: This writes 'sent' into runPhaStr. // What: Confirmation Beat Note. Why: The stage swaps to an "Added to Today" checkmark and the button morphs to "Sent!", then the picker resets to idle so it's ready for the next pick. How: The setRunPhaStr( 'sent' ) call on this line drives that swap; the timeout below resets everything 1,500ms later.
 
+
 		setTimeout( () => { // What: Delayed Reset Call. Why: The confirmation must not linger forever before the view is ready for another pick. How: This resets both runPhaStr and picResObj 1500ms later.
 
 
 			setRunPhaStr( 'idle' ); // What: Idle Phase Call. Why: The stage returns to its starting state. How: This writes 'idle' into runPhaStr.
-			setPicResObj( null );   // What: Result Clear Call. Why: The previous pick no longer applies. How: This resets picResObj to null.
+
+			setPicResObj( null ); // What: Result Clear Call. Why: The previous pick no longer applies. How: This resets picResObj to null.
 
 
 		}, 1500 ); // What: Sent Confirmation Delay. Why: The Sent! confirmation needs time to be read before the view resets. How: This holds it for 1500ms.
@@ -1010,7 +1031,8 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 
 					actStoObj.savEdiFun( picDatObj.id, payForObj ); // What: Save Edit Call. Why: This commits the edited Details fields to the picker. How: This calls savEdiFun with the picker's id and the form payload.
-					setEdiOpeBoo( false );                          // What: Edit Close Call. Why: The edit form closes once saved. How: This resets ediOpeBoo to false.
+
+					setEdiOpeBoo( false ); // What: Edit Close Call. Why: The edit form closes once saved. How: This resets ediOpeBoo to false.
 
 
 				} }
@@ -1073,6 +1095,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 
 			</header>
+
 
 
 			{ Array.isArray( modInfObj.hinArr ) // What: Hint Content Check. Why: A mode's own hint can be one paragraph or several. How: This maps every paragraph when hint is an array, otherwise renders the single hint.
@@ -1178,6 +1201,8 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 							</div>
 
+
+
 							<div className={ cssModObj.senNamDiv }>{ picResObj.picObj.name }</div>{ /* What: Sent Name Div Element. Why: The user should see exactly which item just landed on Today. How: This renders picResObj.picObj.name. */ }
 
 							<div className={ cssModObj.staLabDiv }>Added to Today</div>{ /* What: Stage Label Div Element. Why: In the sent stage, the confirmation needs a short caption. How: This renders the fixed literal text. */ }
@@ -1187,6 +1212,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 
 					) }
+
 
 
 					{ runPhaStr === 'empty' && ( // What: Empty Stage Check. Why: A pool with nothing eligible needs its own explanatory state instead of a blank stage. How: This renders only while runPhaStr is 'empty'.
@@ -1201,8 +1227,8 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 
 								{ picDatObj.mode === 'ease-up' // What: Ease Up Check. Why: An ease-up picker empties because nothing has drifted to eligibility yet. How: This picks the ease-up sentence when the mode matches.
-									? 'Nothing eligible yet. Run again to drift items closer.' // What: Ease Up Message. Why: Nothing in an ease-up pool has drifted to eligibility yet. How: This tells the user to run again.
-									: picDatObj.mode === 'ease-down'                           // What: Ease Down Check. Why: An ease-down picker empties because everything is depleted. How: This picks the ease-down sentence when the mode matches.
+									? 'Nothing eligible yet. Run again to drift items closer.'             // What: Ease Up Message. Why: Nothing in an ease-up pool has drifted to eligibility yet. How: This tells the user to run again.
+									: picDatObj.mode === 'ease-down'                                       // What: Ease Down Check. Why: An ease-down picker empties because everything is depleted. How: This picks the ease-down sentence when the mode matches.
 										? 'Everything is depleted. Refill the picker to bring items back.' // What: Ease Down Message. Why: Every item in an ease-down pool is depleted. How: This points the user at Refill.
 										: 'No items in this picker.'                                       // What: Empty Pool Branch. Why: The other modes never empty out through drift or charge, so their empty stage gives one plain sentence. How: This renders a fixed sentence.
 								}
@@ -1310,7 +1336,8 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 
 									setRunPhaStr( 'idle' ); // What: Idle Phase Call. Why: The stage returns to its starting state. How: This writes 'idle' into runPhaStr.
-									setPicResObj( null );   // What: Result Clear Call. Why: The previous pick no longer applies. How: This resets picResObj to null.
+
+									setPicResObj( null ); // What: Result Clear Call. Why: The previous pick no longer applies. How: This resets picResObj to null.
 
 
 								} ) }
@@ -1399,14 +1426,13 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 							const eliHerBoo = PIC_NAM_OBJ.modEliFun( curIteObj, picDatObj );                                                      // What: Eligible Here Boolean. Why: The row needs to know whether this item is currently pickable under this picker's own mode rules. How: This calls the shared mode-eligibility helper.
 							const weiValNum = curIteObj.weight;                                                                                   // What: Weight Value Number. Why: The tooltip text needs the item's own current weight. How: This is read directly off curIteObj.weight.
 
-
 							const weiTipStr = weiValNum === 1 // What: Weight Tip String. Why: The weight pill's tooltip explains what this item's weight means. How: This picks the baseline sentence for w1, otherwise a multiplier sentence.
 								? 'Weight 1, the baseline pick rate.'                                            // What: Baseline Weight Branch. Why: A w1 item is the reference point. How: This returns a fixed sentence.
 								: `Weight ${ weiValNum }, ${ weiValNum }× as likely to be picked as a w1 item.`; // What: Multiplied Weight Branch. Why: A heavier item is picked proportionally more often. How: This names the weight as a multiple of w1.
 
 
-							const thrValNum = picDatObj.threshold ?? PIC_NAM_OBJ.THR_VAL_NUM; // What: Threshold Value Number. Why: Two of the three explanations below need to quote the picker's own threshold. How: This falls back to PIC_NAM_OBJ.THR_VAL_NUM when the picker has no explicit threshold set.
 
+							const thrValNum = picDatObj.threshold ?? PIC_NAM_OBJ.THR_VAL_NUM; // What: Threshold Value Number. Why: Two of the three explanations below need to quote the picker's own threshold. How: This falls back to PIC_NAM_OBJ.THR_VAL_NUM when the picker has no explicit threshold set.
 
 							const valTipStr = picDatObj.mode === 'dynamic' // What: Value Tip String. Why: The value pill's tooltip explains what the drifting number means for this picker's mode. How: This picks one sentence per mode, empty for modes with no drifting value.
 								? `Drift bonus, climbs by ${ weiValNum } (the item’s weight) every time it isn’t picked, and resets to 0 when it is.`                                                                       // What: Dynamic Value Branch. Why: A dynamic item's value is its drift bonus. How: This explains how the bonus climbs and resets.
@@ -1440,7 +1466,8 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 
 											actStoObj.delIteFun( curIteObj.id ); // What: Remove Item Call. Why: The row's removal animation has finished, so the store can drop it. How: This calls delIteFun with this row's id.
-											setRmvIdeStr( null );                // What: Removing Clear Call. Why: The removal is finished. How: This resets rmvIdeStr to null.
+
+											setRmvIdeStr( null ); // What: Removing Clear Call. Why: The removal is finished. How: This resets rmvIdeStr to null.
 
 
 										}
@@ -1457,6 +1484,8 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 
 											<span className={ cssModObj.delMesSpa }>Delete <strong>{ curIteObj.name }</strong>?</span>{ /* What: Delete Message Span Element. Why: The user must see exactly which item they're about to delete. How: This renders curIteObj.name inside the fixed question text. */ }
+
+
 
 											<div className={ cssModObj.delActDiv }>{ /* What: Delete Actions Div Element. Why: Cancel and Delete need to sit side by side. How: This wraps those two buttons. */ }
 
@@ -1478,7 +1507,8 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 													onClick={ () => { // What: On Click Handler. Why: Confirming a delete starts the row's removal animation. How: This clears the confirm state and marks the row as removing.
 
 
-														setConDelStr( null );         // What: Confirm Clear Call. Why: No row stays in its delete-confirm state. How: This resets conDelStr to null.
+														setConDelStr( null ); // What: Confirm Clear Call. Why: No row stays in its delete-confirm state. How: This resets conDelStr to null.
+
 														setRmvIdeStr( curIteObj.id ); // What: Removing Set Call. Why: The row plays its removal animation before the item is dropped. How: This writes this row's id into rmvIdeStr.
 
 
@@ -1513,6 +1543,8 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 
 											</div>
+
+
 
 											<div className={ cssModObj.pooMetDiv }>{ /* What: Pool Meta Div Element. Why: The optional drift bar and the optional weight pill sit side by side. How: This wraps both, each independently gated. */ }
 

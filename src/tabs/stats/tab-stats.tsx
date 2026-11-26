@@ -115,9 +115,35 @@ const SOU_FIE_OBJ = { auto : 'autNum', manual : 'manNum', reroll : 'rerNum' }; /
 const SOU_MET_ARR = [ // What: Source Meta Array. Why: This defines how each Today pick came to be. How: This is joined with each source's own live count for the "How picks were chosen" BreBarCom card.
 
 
-	{ colStr : 'var(--acc-mai-col)',                                             keyStr : 'auto',   labStr : 'Auto Generated' }, // What: Auto Source Object. Why: Auto-generated picks come from the Daily generator. How: This colors them with the plain accent. // Accent Main Color = oklch( 0.5 0.14 250 )
-	{ colStr : 'oklch(from var(--acc-mai-col) calc(l + 0.22) calc(c - 0.05) h)', keyStr : 'reroll', labStr : 'Re-Rolled'      }, // What: Reroll Source Object. Why: A re-rolled pick replaced an earlier one on Today. How: This colors it with a lighter, softer accent. // Accent Main Color = oklch( 0.5 0.14 250 ), lightened by 0.22 and desaturated by 0.05
-	{ colStr : 'var(--acc-sec-col)',                                             keyStr : 'manual', labStr : 'Hand Picked'    }  // What: Manual Source Object. Why: A hand-picked item was chosen with Pick One on the Pickers page. How: This colors it with the warm tone. // Accent Secondary Color = oklch( 0.62 0.13 50 )
+	{ // What: Auto Source Object. Why: Auto-generated picks come from the Daily generator. How: This colors them with the plain accent. // Accent Main Color = oklch( 0.5 0.14 250 )
+
+
+		colStr : 'var(--acc-mai-col)',
+		keyStr : 'auto',
+		labStr : 'Auto Generated'
+
+
+	},
+
+	{ // What: Reroll Source Object. Why: A re-rolled pick replaced an earlier one on Today. How: This colors it with a lighter, softer accent. // Accent Main Color = oklch( 0.5 0.14 250 ), lightened by 0.22 and desaturated by 0.05
+
+
+		colStr : 'oklch(from var(--acc-mai-col) calc(l + 0.22) calc(c - 0.05) h)',
+		keyStr : 'reroll',
+		labStr : 'Re-Rolled'
+
+
+	},
+
+	{ // What: Manual Source Object. Why: A hand-picked item was chosen with Pick One on the Pickers page. How: This colors it with the warm tone. // Accent Secondary Color = oklch( 0.62 0.13 50 )
+
+
+		colStr : 'var(--acc-sec-col)',
+		keyStr : 'manual',
+		labStr : 'Hand Picked'
+
+
+	}
 
 
 ];
@@ -402,10 +428,12 @@ function remTalFun ( remTotMap : Map< string, RemTotTyp >, rowCurObj : Pick< Rml
 
 	const remEntObj = remTotMap.get( rowCurObj.taskId ) || { couNum : 0, namStr : rowCurObj.name, typStr : rowCurObj.type }; // What: Reminder Entry Object. Why: A reminder's own accumulator might already exist from an earlier row. How: This looks it up, or starts a fresh zeroed entry using the row's own denormalized name/type.
 
+
 	remEntObj.couNum++; // What: Reminder Count Increment. Why: Every logged row counts toward this reminder's own total. How: This increments couNum.
 
 	remEntObj.namStr = rowCurObj.name; // What: Reminder Name Refresh. Why: The reminder may have been renamed between log entries. How: This overwrites namStr from the current row.
 	remEntObj.typStr = rowCurObj.type; // What: Reminder Type Refresh. Why: The reminder's type may have changed between log entries. How: This overwrites typStr from the current row.
+
 
 	remTotMap.set( rowCurObj.taskId, remEntObj ); // What: Reminder Entry Store. Why: The freshly-updated entry must be written back, since it may have just been created above. How: This sets the entry back under its own taskId key.
 
@@ -969,6 +997,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 		const cutDatObj = new Date( todDatObj ); // What: Cutoff Date Object. Why: The cutoff must be computed from today, not mutate todDatObj itself. How: This clones todDatObj before subtracting the range's own day count.
 
+
 		cutDatObj.setDate( todDatObj.getDate() - ( ranDefObj.dayNum - 1 ) ); // What: Cutoff Date Subtraction. Why: A range's own day count is inclusive of today, so only dayNum-1 days need subtracting to land on the correct earliest day. How: This moves cutDatObj back by that many days.
 
 
@@ -995,6 +1024,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 	), [ picLisArr ] ); // What: Memo Dependency Array. Why: This set only ever needs rebuilding when the picker list itself changes. How: picLisArr is the sole source the filter/map above reads from.
+
 
 
 	const hidTasSet = React.useMemo( () => ( // What: Hidden Task Set Memo. Why: Excluding a hidden reminder task's own rows from every reminder rollup needs the same fast id lookup. How: This collects every task flagged hidden into a Set of ids.
@@ -1093,6 +1123,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 				conRowObj.firNum++; // What: Fired Increment. Why: This row actually fired. How: This increments the accumulator's firNum field by one.
 
+
 				conRowObj.firArr.push( rowCurObj.date ); // What: Fire Date Push. Why: The average interval below needs every fire date. How: This appends the row's own date.
 
 
@@ -1161,6 +1192,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 	}, [ conDefArr, conLogArr, cutIsoStr ] ); // What: Memo Dependency Array. Why: The whole summary only ever needs recomputing when the live definitions, the trigger log, or the active range's own cutoff changes. How: conDefArr seeds live rows, conLogArr supplies the history folded in, cutIsoStr bounds which rows count.
 
 
+
 	const conTotObj = React.useMemo( () => { // What: Conditional Totals Object Memo. Why: The Conditionals headline cards need one combined totNum/firNum/ratNum/lasStr across every conditional, not per-conditional detail. How: This reduces conStaArr into those four combined fields.
 
 
@@ -1185,6 +1217,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 	}, [ conStaArr ] ); // What: Memo Dependency Array. Why: The combined totals only ever need recomputing when the per-conditional stats array itself changes. How: conStaArr is the sole source every reduce above reads from.
 
 
+
 	const conBreArr = React.useMemo( () => { // What: Conditional Breakdown Array Memo. Why: The Conditionals breakdown card needs conStaArr resorted by whichever metric pill is currently active. How: This picks a comparable value per conMetStr, then sorts with nulls always sinking to the bottom. // Conditionals breakdown list, sorted by the active metric. A null metric value (no rate / no interval / never fired) always sinks to the bottom regardless of sort direction.
 
 
@@ -1206,8 +1239,8 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 		return conStaArr.slice().sort( ( conOneObj, conTwoObj ) => { // What: Sorted Copy Return. Why: The original conStaArr order must stay stable for other consumers, so a copy is sorted instead. How: This compares each pair's own conValFun result, sinking a null value to the bottom regardless of direction.
 
 
-		const valOneNum = conValFun( conOneObj ); // What: Value One Number. Why: The left side of the comparison needs its own resolved metric value. How: This calls conValFun on conOneObj.
-		const valTwoNum = conValFun( conTwoObj ); // What: Value Two Number. Why: The right side of the comparison needs its own resolved metric value. How: This calls conValFun on conTwoObj.
+			const valOneNum = conValFun( conOneObj ); // What: Value One Number. Why: The left side of the comparison needs its own resolved metric value. How: This calls conValFun on conOneObj.
+			const valTwoNum = conValFun( conTwoObj ); // What: Value Two Number. Why: The right side of the comparison needs its own resolved metric value. How: This calls conValFun on conTwoObj.
 
 
 			if ( valOneNum == null && valTwoNum == null ) return 0; // What: Both Null Guard. Why: Two equally-missing values have no real order between them. How: This treats them as tied.
@@ -1241,12 +1274,13 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 		const seeGroArr : string[] = []; // What: Seen Group Array. Why: A plain array preserves first-seen order for the loop below to check membership against, before the final sort reorders it. How: This starts empty and is pushed to as new group names are found.
 
+
 		for ( const picCurObj of picLisArr ) { // What: Group Collection Loop. Why: Every non-hidden picker with a group contributes that group name, but only once each. How: This pushes a picker's own group the first time it's encountered.
 
 
 			const hasGroBoo = !!picCurObj.group;                      // What: Has Group Boolean. Why: A picker with no group contributes nothing to this row. How: This checks the picker's own group field.
-			const visPicBoo = !picCurObj.hidden;                      // What: Visible Picker Boolean. Why: A hidden picker's own group must not surface here. How: This checks the picker's own hidden flag.
 			const newGroBoo = !seeGroArr.includes( picCurObj.group ); // What: New Group Boolean. Why: Each group name belongs in the list only once. How: This checks the group isn't already collected.
+			const visPicBoo = !picCurObj.hidden;                      // What: Visible Picker Boolean. Why: A hidden picker's own group must not surface here. How: This checks the picker's own hidden flag.
 
 			const addGroBoo = hasGroBoo && visPicBoo && newGroBoo; // What: Add Group Boolean. Why: All three conditions must hold before a group is collected. How: This combines the three checks above.
 
@@ -1272,6 +1306,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 		const seeModSet = new Set< string >(); // What: Seen Mode Set. Why: A Set naturally deduplicates without a manual membership check, unlike the group loop above which needed first-seen order preserved. How: This starts empty and is added to below.
 
+
 		for ( const picCurObj of picLisArr ) if ( !picCurObj.hidden ) seeModSet.add( picCurObj.mode ); // What: Mode Collection Loop. Why: Every non-hidden picker contributes its own mode key. How: This adds a picker's own mode to the set.
 
 
@@ -1291,9 +1326,9 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 		picLisArr.filter( ( picCurObj ) => { // What: Visible Picker Filter. Why: Each picker must pass the hidden, group, and type checks together. How: This combines the three checks into one keep/drop decision per picker.
 
 
-			const visPicBoo = !picCurObj.hidden;                                    // What: Visible Picker Boolean. Why: A hidden picker never appears in the Show row. How: This checks the picker's own hidden flag.
 			const groMatBoo = staGroStr === 'all' || picCurObj.group === staGroStr; // What: Group Match Boolean. Why: The Group filter narrows the row to one group. How: This passes every picker under 'all', otherwise only matching groups.
 			const typMatBoo = typFilStr === 'all' || picCurObj.mode === typFilStr;  // What: Type Match Boolean. Why: The Type filter narrows the row to one mode. How: This passes every picker under 'all', otherwise only matching modes.
+			const visPicBoo = !picCurObj.hidden;                                    // What: Visible Picker Boolean. Why: A hidden picker never appears in the Show row. How: This checks the picker's own hidden flag.
 
 			const keePicBoo = visPicBoo && groMatBoo && typMatBoo; // What: Keep Picker Boolean. Why: A picker only shows when all three checks pass. How: This combines the three checks above.
 
@@ -1360,6 +1395,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 		const filChaBoo = preFilRef.current.staGroStr !== staGroStr || preFilRef.current.typFilStr !== typFilStr; // What: Filters Changed Boolean. Why: The repair below must run both on a filter change and on a stale scope, not only the latter. How: This compares the previous filter pair against the current one.
 
+
 		preFilRef.current = { staGroStr, typFilStr }; // What: Previous Filter Update. Why: The next run of this effect needs to compare against the filter pair that's current now. How: This overwrites preFilRef with the freshly-observed pair.
 
 
@@ -1419,7 +1455,6 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 			updFadFun(); // What: Initial Fade Update Call. Why: The row's own fade state must be correct immediately on mount, not only after the first scroll/resize. How: This invokes updFadFun once, synchronously.
 
-
 			rowCurEle.addEventListener( 'scroll', updFadFun, { passive : true } ); // What: Scroll Listener Attach. Why: The fade must track the row's own live scroll position as the user drags it. How: This re-runs updFadFun on every scroll event, passively for smoother scrolling.
 
 
@@ -1467,9 +1502,9 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 			const actRowBoo = !rowCurObj.outcome;                                      // What: Active Row Boolean. Why: Rejected and skipped rows never count here. How: This keeps only rows with no outcome.
-			const visPicBoo = !hidPicSet.has( rowCurObj.pickerId );                    // What: Visible Picker Boolean. Why: A hidden picker's own history must not surface. How: This checks the row's picker against hidPicSet.
-			const scoMatBoo = scoValStr === 'all' || rowCurObj.pickerId === scoValStr; // What: Scope Match Boolean. Why: A single-picker scope only counts its own rows. How: This passes every row under 'all', otherwise only the scoped picker's.
 			const ranMatBoo = !cutIsoStr || rowCurObj.date >= cutIsoStr;               // What: Range Match Boolean. Why: Only rows inside the active range count. How: This passes every row with no cutoff, otherwise only rows on or after it.
+			const scoMatBoo = scoValStr === 'all' || rowCurObj.pickerId === scoValStr; // What: Scope Match Boolean. Why: A single-picker scope only counts its own rows. How: This passes every row under 'all', otherwise only the scoped picker's.
+			const visPicBoo = !hidPicSet.has( rowCurObj.pickerId );                    // What: Visible Picker Boolean. Why: A hidden picker's own history must not surface. How: This checks the row's picker against hidPicSet.
 
 			const keeRowBoo = actRowBoo && visPicBoo && scoMatBoo && ranMatBoo; // What: Keep Row Boolean. Why: A row only counts when all four checks pass. How: This combines the four checks above.
 
@@ -1484,6 +1519,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 	}, [ picLogArr, scoValStr, cutIsoStr, isaRemBoo, hidPicSet ] ); // What: Memo Dependency Array. Why: This filtered view only ever needs recomputing when the raw log, the active scope, the range cutoff, the Reminders-scope flag, or the hidden-picker set changes. How: picLogArr is the log itself, hidPicSet, scoValStr, and cutIsoStr feed the hidden, scope, and range checks, and isaRemBoo gates the early return.
 
 
+
 	const rejCouMap = React.useMemo( () => { // What: Rejected Count Map Memo. Why: The Pick breakdown's own "Re-Rolled Away" metric needs a per-item rejection count under the same scope/range rules as picRowArr. How: This counts, through outCouFun, only 'rejected'-outcome rows matching the active filters. // Per-item count of re-rolled-away (rejected) rows, range + scope aware.
 
 
@@ -1493,6 +1529,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 	}, [ picLogArr, scoValStr, cutIsoStr, isaRemBoo, hidPicSet ] ); // What: Memo Dependency Array. Why: This map only ever needs rebuilding when the raw log, the active scope, the range cutoff, the Reminders-scope flag, or the hidden-picker set changes. How: picLogArr is the log outCouFun counts, hidPicSet, scoValStr, and cutIsoStr feed its hidden, scope, and range checks, and isaRemBoo makes it return an empty map.
 
 
+
 	const skiCouMap = React.useMemo( () => { // What: Skipped Count Map Memo. Why: The Pick breakdown's own "Skipped" metric needs a per-item skip count under the same scope/range rules as picRowArr. How: This counts, through outCouFun, only 'skipped'-outcome rows matching the active filters. // Per-item count of skipped rows, range + scope aware.
 
 
@@ -1500,6 +1537,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 	}, [ picLogArr, scoValStr, cutIsoStr, isaRemBoo, hidPicSet ] ); // What: Memo Dependency Array. Why: This map only ever needs rebuilding when the raw log, the active scope, the range cutoff, the Reminders-scope flag, or the hidden-picker set changes. How: picLogArr is the log outCouFun counts, hidPicSet, scoValStr, and cutIsoStr feed its hidden, scope, and range checks, and isaRemBoo makes it return an empty map.
+
 
 
 	const remRowArr = React.useMemo( () => ( // What: Reminder Row Array Memo. Why: Every reminder-shaped card below shares this one type/hidden/range-filtered view of the reminder completion log. How: This keeps only rows whose own type opts into Stats, whose own task isn't hidden, and whose own completion date is inside the active range. // Reminder rows for the active range.
@@ -1514,10 +1552,12 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 	), [ cutIsoStr, enaTypArr, hidTasSet, staAppObj.reminderLog ] ); // What: Memo Dependency Array. Why: This filtered view only ever needs recomputing when the raw log, the enabled-types set, the range cutoff, or the hidden-task set changes. How: enaTypArr is memoized on remOptObj, so it only gets a new identity when the saved reminder options change.
 
 
+
 	const dayAggMap = React.useMemo( () => { // What: Day Aggregate Map Memo. Why: The heatmap, streak, and full-days count all need one shared per-day rollup, built once instead of separately per card. How: This walks either remRowArr or picRowArr (whichever scope is active) into a Map keyed by calendar day. // Per-day aggregation, one { donNum, iteArr, totNum } entry per calendar day, each iteArr entry a { donBoo, namStr } pair. A pick day counts every logged row toward totNum and only completed ones toward donNum; a reminder day counts every completion toward both.
 
 
 		const outDayMap = new Map< string, { donNum : number, iteArr : { donBoo : boolean, namStr : string }[], totNum : number } >(); // What: Output Day Map. Why: The per-day rollup needs a fresh accumulator to build up as the loop below runs. How: This starts empty and is filled by whichever branch below runs.
+
 
 		if ( isaRemBoo ) { // What: Reminders Aggregation Branch. Why: A reminder completion has no "possible total" the way a pick day does, so its own day entry counts done and total identically. How: This walks remRowArr, incrementing both done and total for every completion on its own day.
 
@@ -1531,6 +1571,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 				dayEntObj.donNum++; // What: Done Increment. Why: Every reminder completion counts as done. How: This increments donNum.
 				dayEntObj.totNum++; // What: Total Increment. Why: A reminder day's total always equals its done count. How: This increments totNum.
+
 
 				dayEntObj.iteArr.push({ // What: Day Entry Item Push. Why: The tap-to-see-detail list needs every completed reminder's own name. How: This appends the row's own denormalized name, always done.
 
@@ -1629,6 +1670,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 				stkCouNum++; // What: Streak Increment. Why: A qualifying day counts toward the running streak. How: This increments stkCouNum by one.
 
+
 				walDatObj.setDate( walDatObj.getDate() - 1 ); // What: Cursor Step Back. Why: The walk must keep checking earlier days while the streak holds. How: This steps walDatObj back one calendar day.
 
 
@@ -1678,7 +1720,6 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 	const yeaPagBoo = ranValStr === 'all' && datYeaArr.length > 1; // What: Year Paging Boolean. Why: The year-pager arrows should only render when "All time" is active and actually spans more than one calendar year. How: This checks both conditions together.
-
 
 	const actYeaNum = yeaPagBoo // What: Active Year Number. Why: The heatmap's own bounds below need one concrete active year whenever paging is in effect. How: This uses heaYeaNum if it's still a valid year, otherwise falls back to the latest one, or null when paging isn't active at all. // Clamp the (possibly stale) selected year to what's available; default to the latest.
 		? ( heaYeaNum !== null && datYeaArr.includes( heaYeaNum ) ? heaYeaNum : datYeaArr[ datYeaArr.length - 1 ] ) // What: Paged Year Branch. Why: A stale heaYeaNum must fall back to a real year. How: This keeps heaYeaNum when it's still valid, otherwise the latest year.
@@ -1799,6 +1840,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 	}, [ picRowArr ] ); // What: Memo Dependency Array. Why: This map only ever needs rebuilding when the underlying pick rows themselves change. How: picRowArr is the sole source the loop above reads from.
 
 
+
 	const topPicArr = React.useMemo( () => ( // What: Top Pick Array Memo. Why: The "Most picked" card needs the 5 highest-count items, in descending order. How: This filters out zero-count entries, sorts descending by count, and takes the first 5.
 
 
@@ -1808,15 +1850,16 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 	), [ picCouMap ] ); // What: Memo Dependency Array. Why: This top-5 list only ever needs resorting when the underlying count map changes. How: picCouMap is the sole source the filter/sort above reads from.
 
 
+
 	const rarIteArr = React.useMemo( () => { // What: Rare Item Array Memo. Why: The "Coldest items" card needs the 5 lowest-count LIVE items (not deleted ones), including ones never picked at all. How: This starts from staAppObj.items rather than picCouMap, so a zero-pick item still appears.
 
 
 		const livIteArr = ( staAppObj.items || [] ).filter( ( iteCurObj ) => { // What: Live Item Array. Why: Only an item that's actually live, in scope, and not on vacation belongs in this ranking. How: This filters staAppObj.items by hidden-picker exclusion, scope, and its own vacation flag.
 
 
-			const visPicBoo = !hidPicSet.has( iteCurObj.pickerId );                    // What: Visible Picker Boolean. Why: A hidden picker's own items never rank. How: This checks the item's picker against hidPicSet.
-			const scoMatBoo = scoValStr === 'all' || iteCurObj.pickerId === scoValStr; // What: Scope Match Boolean. Why: A single-picker scope only ranks its own items. How: This passes every item under 'all', otherwise only the scoped picker's.
 			const actIteBoo = !iteCurObj.vacation;                                     // What: Active Item Boolean. Why: An inactive item can't be picked, so it shouldn't rank as cold. How: This checks the item's own vacation flag.
+			const scoMatBoo = scoValStr === 'all' || iteCurObj.pickerId === scoValStr; // What: Scope Match Boolean. Why: A single-picker scope only ranks its own items. How: This passes every item under 'all', otherwise only the scoped picker's.
+			const visPicBoo = !hidPicSet.has( iteCurObj.pickerId );                    // What: Visible Picker Boolean. Why: A hidden picker's own items never rank. How: This checks the item's picker against hidPicSet.
 
 			const keeIteBoo = visPicBoo && scoMatBoo && actIteBoo; // What: Keep Item Boolean. Why: An item only ranks when all three checks pass. How: This combines the three checks above.
 
@@ -1851,16 +1894,17 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 	// #region Single-Picker Breakdown Setup
 
 	const scoPicObj = picLisArr.find( ( picCurObj ) => picCurObj.id === scoValStr ); // What: Scope Picker Object. Why: The single-picker header and every mode-dependent branch below need the actual picker object, not just its id. How: This looks scoValStr up in picLisArr.
-	const notAllBoo = scoValStr !== 'all';                                           // What: Not All Boolean. Why: A single-picker scope first needs the view narrowed past All. How: This compares scoValStr against 'all'.
-	const notRemBoo = !isaRemBoo;                                                    // What: Not Reminder Boolean. Why: The Reminders scope narrows the view without being a real picker. How: This negates isaRemBoo.
-	const notConBoo = !isaConBoo;                                                    // What: Not Conditional Boolean. Why: The Conditionals scope narrows the view without being a real picker either. How: This negates isaConBoo.
-	const hasPicBoo = !!scoPicObj;                                                   // What: Has Picker Boolean. Why: A scoped picker that just disappeared, such as a help sample removed while Stats is open, must not render its card for the one frame before the scope repair runs. How: This is true when scoPicObj was found.
+
+	const hasPicBoo = !!scoPicObj;         // What: Has Picker Boolean. Why: A scoped picker that just disappeared, such as a help sample removed while Stats is open, must not render its card for the one frame before the scope repair runs. How: This is true when scoPicObj was found.
+	const notAllBoo = scoValStr !== 'all'; // What: Not All Boolean. Why: A single-picker scope first needs the view narrowed past All. How: This compares scoValStr against 'all'.
+	const notConBoo = !isaConBoo;          // What: Not Conditional Boolean. Why: The Conditionals scope narrows the view without being a real picker either. How: This negates isaConBoo.
+	const notRemBoo = !isaRemBoo;          // What: Not Reminder Boolean. Why: The Reminders scope narrows the view without being a real picker. How: This negates isaRemBoo.
 
 	const isaPicBoo = notAllBoo && notRemBoo && notConBoo && hasPicBoo; // What: Is-A Picker Boolean. Why: Several blocks below only make sense while a single real picker is the active scope. How: This is true when scoValStr isn't 'all', neither the Reminders nor Conditionals sentinel is active, and the scoped picker exists. // Single-picker breakdown: EVERY item in the picker (including zero-pick and inactive ones), with all per-item metrics on one object. The Pick breakdown card pivots on metKeyStr to choose which value to show and sort by.
 
 
-	const easDowBoo = isaPicBoo && !!scoPicObj && scoPicObj.mode === 'ease-down';                                    // What: Ease Down Boolean. Why: An ease-down picker swaps the Frequency metric for Spent and measures things differently below. How: This checks the scoped picker's own mode.
-	const easUpwBoo = isaPicBoo && !!scoPicObj && scoPicObj.mode === 'ease-up';                                      // What: Ease Upward Boolean. Why: An ease-up picker's own items show a range suffix the same way an ease-down picker's do. How: This checks the scoped picker's own mode.
+	const easDowBoo = isaPicBoo && !!scoPicObj && scoPicObj.mode === 'ease-down';                                  // What: Ease Down Boolean. Why: An ease-down picker swaps the Frequency metric for Spent and measures things differently below. How: This checks the scoped picker's own mode.
+	const easUpwBoo = isaPicBoo && !!scoPicObj && scoPicObj.mode === 'ease-up';                                    // What: Ease Upward Boolean. Why: An ease-up picker's own items show a range suffix the same way an ease-down picker's do. How: This checks the scoped picker's own mode.
 	const useWeiBoo = isaPicBoo && scoPicObj && ( scoPicObj.mode === 'weighted' || scoPicObj.mode === 'dynamic' ); // What: Use Weight Boolean. Why: Only a weighted or dynamic picker's items have a meaningful weight suffix to show. How: This checks the scoped picker's own mode against both weight-driven modes.
 
 
@@ -1870,6 +1914,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 		// #region Event Grouping
 
 		const iteEveMap = new Map< string, VclRowTyp[] >(); // What: Item Event Map. Why: Each item's own vacation-toggle history needs to be grouped before it can be replayed. How: This starts empty and is filled by the loop below.
+
 
 		for ( const rowCurObj of ( staAppObj.vacationLog || [] ) ) { // What: Vacation Row Grouping Loop. Why: Every logged toggle event needs filing under its own item. How: This appends each row to that item's own array, lazily creating it on first use.
 
@@ -1924,6 +1969,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 		};
 
 
+
 		const retAftFun = ( iteIdeStr : string, dayIsoStr : string ) => { // What: Return After Function. Why: The "was inactive" label needs to know whether an item was deactivated after a specific day, which for a now-active item means it has since returned. How: This checks the item's own event array for any later event flagged on, a deactivation.
 
 
@@ -1974,6 +2020,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 		const iteDatMap = new Map(); // What: Item Date Map. Why: Each item's own pick dates need grouping before gaps between them can be measured. How: This starts empty and is filled by the loop below.
 
+
 		for ( const rowCurObj of picRowArr ) { // What: Date Grouping Loop. Why: Every logged pick contributes one date to its own item's set. How: This adds rowCurObj's own date to that item's own Set, lazily creating it on first use.
 
 
@@ -2009,8 +2056,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 				for ( let indCurNum = 1; indCurNum < sorDatArr.length; indCurNum++ ) { // What: Consecutive Gap Loop. Why: Every consecutive pair of pick dates contributes one gap in each unit. How: This adds the eligible-index difference and the calendar-day difference for each pair.
 
 
-					eliSumNum += ( eliIndMap.get( sorDatArr[ indCurNum ] ) ?? 0 ) - ( eliIndMap.get( sorDatArr[ indCurNum - 1 ] ) ?? 0 ); // What: Eligible Gap Add. Why: This is the actual eligible-day distance between one pick and the next. How: This subtracts the earlier date's own eligible index from the later one's.
-
+					eliSumNum += ( eliIndMap.get( sorDatArr[ indCurNum ] ) ?? 0 ) - ( eliIndMap.get( sorDatArr[ indCurNum - 1 ] ) ?? 0 );                      // What: Eligible Gap Add. Why: This is the actual eligible-day distance between one pick and the next. How: This subtracts the earlier date's own eligible index from the later one's.
 					calSumNum += Math.round( ( new Date( sorDatArr[ indCurNum ] ).getTime() - new Date( sorDatArr[ indCurNum - 1 ] ).getTime() ) / 86400000 ); // What: Calendar Gap Add. Why: This is the actual wall-clock day distance between one pick and the next. How: This divides the millisecond difference by a day's own millisecond count.
 
 
@@ -2037,6 +2083,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 	}, [ isaPicBoo, easDowBoo, picRowArr, actDatArr, vacCheObj ] ); // What: Memo Dependency Array. Why: This map only ever needs rebuilding when the picker scope, the ease-down flag, the pick rows, the active dates, or the vacation check object changes. How: Each dependency feeds one part of the grouping/averaging above.
+
 
 
 	const speGapMap = React.useMemo( () => { // What: Spent Gap Map Memo. Why: The ease-down Spent metric needs a per-item average completed-cycle length, in both run-count and calendar-day units. How: This walks picRowArr's own dates in order, grouping consecutive same-item runs and keeping only ones that ended depleted. // Ease Down "Spent": measured from ACTUAL history, the average length of a completed depletion streak (consecutive runs of the same active item that ended when its charge hit 0, flagged depletedEnd). Abandoned streaks (re-roll / inactive / manual) never reach 0, so they're excluded, which is why recharging an abandoned item can't skew this. eliNum = runs; calNum = calendar days spanned. null when the item has no completed cycle in range.
@@ -2142,6 +2189,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 	}, [ easDowBoo, picRowArr ] ); // What: Memo Dependency Array. Why: This map only ever needs rebuilding when the ease-down flag or the underlying pick rows change. How: Both feed the run-detection and averaging logic above.
 
 
+
 	const lasPicMap = React.useMemo( () => { // What: Last Pick Map Memo. Why: The Last Picked metric needs each item's own most recent active-pick date. How: This walks picRowArr once, keeping only the latest date seen per item. // Most-recent active pick date per item (used by the "Last picked" metric). Range + scope aware via picRowArr; rejected rows are already excluded there.
 
 
@@ -2228,9 +2276,10 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 			const lasEliNum = ( lasDatStr != null && eliIndNum >= 0 ) ? ( eliDatArr.length - 1 - eliIndNum ) : null;                             // What: Last Eligible Number. Why: The eligible-mode reading needs "how many eligible days ago", not the raw index. How: This subtracts the pick's own position from the last eligible index.
 			const lasDayNum = lasModStr === 'eligible' ? lasEliNum : lasCalNum;                                                                  // What: Last Day Number. Why: The row's own displayed "last picked" value depends on which unit mode is currently active. How: This picks whichever of lasEliNum/lasCalNum matches lasModStr.
 			const eliDenNum = picRowArr.reduce( ( sumRunNum, rowCurObj ) => sumRunNum + ( vacCheObj.inaDayFun( iteCurObj.id, rowCurObj.date ) ? 0 : 1 ), 0 ); // What: Eligible Denominator Number. Why: The eligible-mode Count percentage needs a denominator of only the picks made while this item was actually active. How: This sums picRowArr, adding 1 per row unless this item was inactive on that row's own date. // Count denominator: total picks vs. picks made while this item was eligible.
-			const notDelBoo = !iteCurObj.delBoo;                                                                                                 // What: Not Deleted Boolean. Why: A deleted item's ghost row never gets the was-inactive label. How: This negates the ghost's own delBoo marker.
-			const notVacBoo = !iteCurObj.vacation;                                                                                               // What: Not Vacation Boolean. Why: A currently-inactive item shows its own inactive tag instead of the was-inactive label. How: This negates the item's own vacation flag.
-			const retAftBoo = vacCheObj.retAftFun( iteCurObj.id, lasDatStr || '' );                                                              // What: Return After Boolean. Why: The label only applies when the item was deactivated after its own last pick, which with the checks above means it has since returned. How: This calls vacCheObj.retAftFun with the item's id and lasDatStr, or an empty string for a never-picked item.
+
+			const notDelBoo = !iteCurObj.delBoo;                                    // What: Not Deleted Boolean. Why: A deleted item's ghost row never gets the was-inactive label. How: This negates the ghost's own delBoo marker.
+			const notVacBoo = !iteCurObj.vacation;                                  // What: Not Vacation Boolean. Why: A currently-inactive item shows its own inactive tag instead of the was-inactive label. How: This negates the item's own vacation flag.
+			const retAftBoo = vacCheObj.retAftFun( iteCurObj.id, lasDatStr || '' ); // What: Return After Boolean. Why: The label only applies when the item was deactivated after its own last pick, which with the checks above means it has since returned. How: This calls vacCheObj.retAftFun with the item's id and lasDatStr, or an empty string for a never-picked item.
 
 			const wasVacBoo = notDelBoo && notVacBoo && retAftBoo; // What: Was Vacation Boolean. Why: This flags an item that went inactive after its own last pick and hasn't been picked again since returning. How: This checks vacCheObj.retAftFun against lasDatStr, only for a live, currently-active item. // Label: not currently inactive, but went inactive after its last pick and hasn't been picked since returning. Never shown for a deleted item.
 
@@ -2300,6 +2349,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 		};
+
 
 
 		const namTieFun = ( iteOneObj : PibRowTyp, iteTwoObj : PibRowTyp ) => iteOneObj.namStr.localeCompare( iteTwoObj.namStr ); // What: Name Tie Function. Why: Most null-pinned metrics break a double-null tie alphabetically. How: This compares the two rows' own names.
@@ -2473,6 +2523,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 	}, [ useWeiBoo ] ); // What: Callback Dependency Array. Why: This callback's own identity only needs to change when the weighted/dynamic flag itself changes. How: useWeiBoo is the sole external value the function body reads.
 
 
+
 	const ranSufFun = React.useCallback( ( iteCurObj : Partial< IteRcdTyp > | undefined ) => { // What: Range Suffix Function. Why: An ease-up/ease-down item's own configured drift band needs surfacing as a day-range suffix. How: This computes the soonest/latest day-band from the item's own (or the picker's default) easeMin/easeMax.
 
 
@@ -2485,7 +2536,6 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 		const sooDayNum = PIC_NAM_OBJ.driDayFun( easMaxNum );          // What: Soonest Day Number. Why: The fastest a full drift cycle can complete is governed by the larger (max) drift value. How: This divides the threshold by easMaxNum, floored at 1 day.
 		const latDayNum = PIC_NAM_OBJ.driDayFun( easMinNum );          // What: Latest Day Number. Why: The slowest a full drift cycle can complete is governed by the smaller (min) drift value. How: This divides the threshold by easMinNum, floored at 1 day.
 
-
 		const uniWorStr = ( ( scoPicObj && scoPicObj.cadence ) || 'daily' ) !== 'daily' // What: Unit Word String. Why: A cadenced picker's own band suffix must relabel from raw days into its own period word. How: This asks CAD_NAM_OBJ.uniWorFun for latDayNum's own word, or falls back to the literal "days". // sooDayNum/latDayNum are period counts; relabel in the picker's own cadence unit.
 			? CAD_NAM_OBJ.uniWorFun( scoPicObj.cadence, latDayNum ) // What: Cadenced Branch. Why: A cadenced picker's band is counted in its own period unit. How: This asks CAD_NAM_OBJ.uniWorFun for latDayNum's own word.
 			: 'days';                                               // What: Daily Branch. Why: A daily picker's band is counted in plain days. How: This returns the literal "days".
@@ -2496,6 +2546,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 	}, [ easUpwBoo, easDowBoo, scoPicObj ] ); // What: Callback Dependency Array. Why: This callback's own identity only needs to change when either ease-mode flag or the scoped picker itself changes. How: Each is read directly inside the function body above.
+
 
 
 	const actSufFun = React.useCallback( ( iteCurObj : Partial< IteRcdTyp > | undefined ) => { // What: Active Suffix Function. Why: The breakdown list needs one function resolving "whichever suffix applies to the currently active metric", rather than the card checking both individually. How: This dispatches to weiSufFun for the Count metric, ranSufFun for Frequency/Spent, and null otherwise. // Suffix shown for the active metric (count -> weight, freq/spent -> range).
@@ -2513,6 +2564,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 	}, [ effMetStr, weiSufFun, ranSufFun ] ); // What: Callback Dependency Array. Why: This callback's own identity only needs to change when the active metric or either underlying suffix function changes. How: Each is read directly inside the function body above.
+
 
 
 	const iteObjMap = React.useMemo( () => { // What: Item Object Map Memo. Why: The breakdown list's own rows don't carry every raw item field, so a suffix needs to look the real item back up by id. How: This maps every live item's own id to itself. // Per-item lookup so the card can fetch the raw item for its suffix.
@@ -2537,7 +2589,6 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 	// #region Metric Pills
 
 	const freSpeObj = easDowBoo ? { keyStr : 'spent', labStr : 'Spent' } : { keyStr : 'freq', labStr : 'Frequency' }; // What: Frequency Spent Object. Why: An ease-down picker measures Spent in place of Frequency, and pulling this choice out of metPilArr keeps that array's plain rows aligned. How: This picks whichever pill object fits the scoped picker's own mode.
-
 
 	const metPilArr = [ // What: Metric Pill Array. Why: This defines the fixed set of pill buttons the Pick breakdown card's own metric row renders. How: This is mapped over in that row's JSX, each entry's own key compared against effMetStr for active-state styling. // Metric pills for the Pick breakdown card (an ease-down picker swaps Frequency for Spent).
 
@@ -2564,6 +2615,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 		const couTalMap = new Map( SOU_MET_ARR.map( ( souCurObj ) => [ souCurObj.keyStr, 0 ] ) ); // What: Count Tally Map. Why: The tally needs one accumulator per real source value, keyed by the pick rows' own saved source values. How: This starts every SOU_MET_ARR source at zero and is incremented by the loop below.
 
+
 		for ( const rowCurObj of picRowArr ) if ( couTalMap.has( rowCurObj.source ) ) couTalMap.set( rowCurObj.source, couTalMap.get( rowCurObj.source )! + 1 ); // What: Source Tally Loop. Why: Every logged pick contributes one to whichever source produced it. How: This increments couTalMap's own matching entry per row. // What: Non-Null Note. Why: The has check just before it found this key in the tally. How: The ! tells TypeScript the get returns its count.
 
 
@@ -2582,10 +2634,12 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 	}, [ picRowArr ] ); // What: Memo Dependency Array. Why: This only ever needs recomputing when the underlying pick rows themselves change. How: picRowArr is the sole source the tally loop above reads from.
 
 
+
 	const typSegArr = React.useMemo( () => { // What: Type Segment Array Memo. Why: The "By reminder type" card needs TYP_MET_ARR joined with each type's own live count. How: This tallies remRowArr's own type field, then maps TYP_MET_ARR to include each count. // Reminder type split.
 
 
 		const couTalMap = new Map( TYP_MET_ARR.map( ( typCurObj ) => [ typCurObj.keyStr, 0 ] ) ); // What: Count Tally Map. Why: The tally needs one accumulator per real type value, keyed by the reminder rows' own saved type values. How: This starts every TYP_MET_ARR type at zero and is incremented by the loop below.
+
 
 		for ( const rowCurObj of remRowArr ) if ( couTalMap.has( rowCurObj.type ) ) couTalMap.set( rowCurObj.type, couTalMap.get( rowCurObj.type )! + 1 ); // What: Type Tally Loop. Why: Every logged completion contributes one to whichever type it belongs to. How: This increments couTalMap's own matching entry per row. // What: Non-Null Note. Why: The has check just before it found this key in the tally. How: The ! tells TypeScript the get returns its count.
 
@@ -2605,6 +2659,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 	}, [ remRowArr ] ); // What: Memo Dependency Array. Why: This only ever needs recomputing when the underlying reminder rows themselves change. How: remRowArr is the sole source the tally loop above reads from.
 
 
+
 	const remLogArr = React.useMemo( () => ( // What: Reminder Log Array Memo. Why: The "Reminders completed" summary card (All view) needs remRowArr sorted newest-first, independent of the breakdown card's own sort toggle. How: This sorts a copy of remRowArr descending by completedAt.
 
 
@@ -2612,6 +2667,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 	), [ remRowArr ] ); // What: Memo Dependency Array. Why: This only ever needs resorting when the underlying reminder rows themselves change. How: remRowArr is the sole source the sort above reads from.
+
 
 
 	const remDonArr = React.useMemo( () => { // What: Reminder Done Array Memo. Why: The Completions metric pivot needs one row per reminder with its own total completion count in range. How: This groups remRowArr by taskId, then sorts the grouped totals by remSorStr. // "Reminders breakdown" card data. Per-reminder COMPLETION totals in range (grouped by taskId, denormalized name/type). Includes long-gone one-time reminders, since the log row persists after the task is purged, so its history stays counted.
@@ -2622,6 +2678,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 		const remTotMap = new Map(); // What: Reminder Total Map. Why: Every completion needs filing under its own reminder before the totals can be sorted. How: This starts empty and is filled by the loop below.
+
 
 		for ( const rowCurObj of remRowArr ) { // What: Completion Grouping Loop. Why: Every logged completion contributes one to its own reminder's running total. How: This tallies each row through remTalFun.
 
@@ -2643,6 +2700,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 	}, [ isaRemBoo, remRowArr, remSorStr ] ); // What: Memo Dependency Array. Why: This list only ever needs rebuilding when the Reminders-scope flag, the underlying rows, or the sort direction changes. How: Each feeds one part of the grouping/sorting above.
 
 
+
 	const remSkiArr = React.useMemo( () => { // What: Reminder Skip Array Memo. Why: The Skipped metric pivot needs one row per reminder with its own total skip count in range. How: This groups staAppObj.reminderSkipLog by taskId, then sorts the grouped totals by remSorStr. // Per-reminder SKIP totals in range (same shape).
 
 
@@ -2651,6 +2709,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 		const remTotMap = new Map(); // What: Reminder Total Map. Why: Every skip needs filing under its own reminder before the totals can be sorted. How: This starts empty and is filled by the loop below.
+
 
 		for ( const rowCurObj of ( staAppObj.reminderSkipLog || [] ) ) { // What: Skip Grouping Loop. Why: Every logged skip contributes one to its own reminder's running total, subject to the same type/hidden/range rules as remRowArr. How: This filters non-matching rows, then tallies each remaining row through remTalFun.
 
@@ -2703,7 +2762,10 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 	const remSafNum = Math.min( remIndNum, remPagNum - 1 );                                                      // What: Reminder Safe Number. Why: remIndNum can go stale if the underlying list shrinks (e.g. switching metric pivots), landing past the new last page. How: This clamps remIndNum down to the highest valid page index.
 	const remIteArr = remBreArr.slice( remSafNum * REM_SIZ_NUM, ( remSafNum + 1 ) * REM_SIZ_NUM );               // What: Reminder Item Array. Why: Only the current page's own slice of remBreArr should actually render. How: This slices remBreArr from the safe page's own start to its own end.
 
+
 	React.useEffect( () => setRemIndNum( 0 ), [ cutIsoStr, enaTypArr, remMetStr, remSorStr, scoValStr ] ); // What: Reminder Page Reset Effect. Why: Changing what the card even shows should always land back on its own first page rather than an arbitrary stale one. How: This resets remIndNum to 0 whenever any of these five values changes. // Reset to page 1 whenever the metric, sort, scope, or range filter, or the reminder types opted into Stats, change.
+
+
 
 	const shoRemBoo = scoValStr === 'all' && remEnaBoo; // What: Show Reminder Boolean. Why: The "Reminders completed" summary card only belongs on the combined All view, and only while reminders are enabled at all. How: This checks both conditions together. // Reminders summary card shown on the combined "All" view.
 
@@ -2802,6 +2864,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 							</defs>
 
+
 							<g
 								style={{
 									stroke      : 'var(--acc-tin-col)', // Accent Tint Color = oklch( 0.95 0.025 250 )
@@ -2863,6 +2926,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 					</button>
+
 
 
 					<div className={ cssModObj.heaTitDiv }>{ /* What: Header Title Div Element. Why: The page's own title needs a dedicated wrapper inside the header's lead row. How: This wraps the single h1 title below. */ }
@@ -2940,6 +3004,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 								setStaGroStr( 'all' ); // What: Group Filter Reset. Why: The Group row should highlight All again. How: This writes 'all' into staGroStr.
+
 								setScoValStr( 'all' ); // What: Scope Reset. Why: The page should show the combined dashboard again. How: This writes 'all' into scoValStr.
 
 
@@ -2988,6 +3053,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 										setTypFilStr( 'conditionals' ); // What: Type Filter Set. Why: The Type row should highlight this pill. How: This writes 'conditionals' into typFilStr.
+
 										setScoValStr( 'conditionals' ); // What: Scope Set. Why: The page should switch to the Conditionals dashboard. How: This writes 'conditionals' into scoValStr.
 
 
@@ -3008,6 +3074,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 										setTypFilStr( 'reminders' ); // What: Type Filter Set. Why: The Type row should highlight this pill. How: This writes 'reminders' into typFilStr.
+
 										setScoValStr( 'reminders' ); // What: Scope Set. Why: The page should switch to the Reminders dashboard. How: This writes 'reminders' into scoValStr.
 
 
@@ -3027,6 +3094,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 								setTypFilStr( 'all' ); // What: Type Filter Reset. Why: The Type row should highlight All again. How: This writes 'all' into typFilStr.
+
 								setScoValStr( 'all' ); // What: Scope Reset. Why: The page should show the combined dashboard again. How: This writes 'all' into scoValStr.
 
 
@@ -3042,6 +3110,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 						<span className={ cssModObj.filLabSpa }>Show</span>{ /* What: Filter Label Span Element. Why: The row needs its own visible label naming what it selects. How: This renders the literal word "Show". */ }
+
 
 						<div
 							key={ staGroStr + '|' + typFilStr }
@@ -3143,6 +3212,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 					</div>
+
 
 
 					<div className={ cssModObj.filRowDiv }>{ /* What: Filter Row Div Element. Why: The Range label and its own pill list are grouped as one row. How: This wraps the "Range" label span and the ranPilDiv list. */ }
@@ -3445,6 +3515,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 									</p>
 
 
+
 									{ conBreArr.length ? ( // What: Conditional List Visibility Check. Why: An empty breakdown needs its own message instead of a bare empty list. How: This renders the real list only while conBreArr has at least one row.
 
 
@@ -3460,7 +3531,6 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 												const sooDayNum = PIC_NAM_OBJ.driDayFun( conRowObj.maxNum ); // What: Soonest Day Number. Why: The fastest a full drift cycle can complete is governed by the larger (max) drift value. How: This divides the fixed threshold by easeMax, floored at 1 day.
 												const latDayNum = PIC_NAM_OBJ.driDayFun( conRowObj.minNum ); // What: Latest Day Number. Why: The slowest a full drift cycle can complete is governed by the smaller (min) drift value. How: This divides the fixed threshold by easeMin, floored at 1 day.
-
 
 												const conTarStr = conRowObj.delBoo // What: Conditional Target String. Why: Every non-deleted conditional's own configured target is worth surfacing alongside its measured rate. How: This branches on the conditional's own mode to phrase either a percentage or a day-band string. // Mode-intrinsic "target" (what you configured), shown as a suffix under the name like the Pickers breakdown does. Probability modes show a trigger %; ease modes show an interval band.
 													? null                                     // What: Deleted Branch. Why: A deleted conditional has no configured target left. How: This returns null so no suffix renders.
@@ -3503,6 +3573,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 														</span>
+
 
 														<span className={ cssModObj.conValSpa }>{ /* What: Conditional Value Span Element. Why: The row's own inactive tag and metric-specific value sit together on the opposite side from the name. How: This wraps the inactive tag, the mode tag, and whichever metric-specific value block matches conMetStr. */ }
 
@@ -3798,6 +3869,8 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 							</div>
 
+
+
 							{ yeaPagBoo && ( () => { // What: Year Pager Visibility Check. Why: The year-pager arrows only belong on an "All time" view spanning more than one calendar year. How: This IIFE computes the active year's own index and a small navigation helper once, then returns the pager row.
 
 
@@ -3808,8 +3881,10 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 									setHeaDirStr( sliDirStr ); // What: Slide Direction Set. Why: The grid slides in from the matching side. How: This writes sliDirStr into heaDirStr.
+
 									setHeaYeaNum( yeaCurNum ); // What: Paged Year Set. Why: This is the actual year change. How: This writes yeaCurNum into heaYeaNum.
-									setHeaSelStr( null );      // What: Selection Clear. Why: A tapped day from another year no longer applies. How: This resets heaSelStr to null.
+
+									setHeaSelStr( null ); // What: Selection Clear. Why: A tapped day from another year no longer applies. How: This resets heaSelStr to null.
 
 
 								};
@@ -3897,6 +3972,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 												const ratValNum = dayCurObj.donNum / Math.max( 1, dayCurObj.totNum ); // What: Ratio Value Number. Why: The bucketing below needs a plain 0-1 fraction to compare against thresholds. How: This divides dayCurObj.donNum by dayCurObj.totNum, floored at 1 to avoid a divide-by-zero.
+
 
 												levValNum = dayCurObj.totNum === 0 ? 0 : ratValNum >= 1 ? 4 : ratValNum >= 0.66 ? 3 : ratValNum >= 0.33 ? 2 : ratValNum > 0 ? 1 : 0; // What: Ratio Bucket Assignment. Why: The 5 heat levels correspond to specific completion-ratio bands. How: This buckets ratValNum into one of those 5 levels, with a zero-total day always at level 0.
 
@@ -4078,6 +4154,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 							</div>
+
 
 
 							{ conStaArr.length ? ( // What: Conditional Summary List Check. Why: An empty summary needs its own message instead of a bare empty list. How: This renders the real list only while conStaArr has at least one row.
@@ -4374,6 +4451,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 							</div>
+
 
 
 							{ remLogArr.length ? ( // What: Reminder Summary List Check. Why: An empty summary needs its own message instead of a bare empty list. How: This renders the real list only while remLogArr has at least one row.
@@ -4738,6 +4816,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 							) }
 
 
+
 							{ breLisArr.length ? ( // What: Breakdown List Visibility Check. Why: An empty picker needs its own message instead of a bare empty list. How: This renders the real list only while breLisArr has at least one row.
 
 
@@ -4755,8 +4834,8 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 										const denValNum = couModStr === 'eligible' ? iteCurObj.denNum : totPosNum;                                                    // What: Denominator Value Number. Why: The Count percentage needs a single resolved denominator, chosen by couModStr. How: This picks iteCurObj.denNum in eligible mode, otherwise the picker's own totPosNum.
 										const freDisObj = iteCurObj.gapNum != null ? cadDisFun( iteCurObj.gapNum, freModStr, gapForFun( iteCurObj.gapNum ) ) : null;  // What: Frequency Display Object. Why: The Frequency value column needs a cadence-aware number and unit word. How: This formats gapNum via cadDisFun, or stays null for a never-gapped item.
 										const speDisObj = iteCurObj.speNum != null ? cadDisFun( iteCurObj.speNum, speModStr, Math.round( iteCurObj.speNum ) ) : null; // What: Spent Display Object. Why: The Spent value column needs a cadence-aware number and unit word. How: This formats speNum via cadDisFun, or stays null when no cycle completed.
-										const notDelBoo = !iteCurObj.delBoo;                                                                                          // What: Not Deleted Boolean. Why: A deleted item's ghost row never shows the was-inactive tag. How: This negates the row's own delBoo flag.
 										const metLasBoo = effMetStr === 'last';                                                                                       // What: Metric Last Boolean. Why: The was-inactive tag only belongs to the Last Picked metric. How: This compares effMetStr against 'last'.
+										const notDelBoo = !iteCurObj.delBoo;                                                                                          // What: Not Deleted Boolean. Why: A deleted item's ghost row never shows the was-inactive tag. How: This negates the row's own delBoo flag.
 										const notVacBoo = !iteCurObj.vacBoo;                                                                                          // What: Not Vacation Boolean. Why: A currently-inactive item already shows its own inactive tag instead. How: This negates the row's own vacBoo flag.
 										const wasInaBoo = iteCurObj.wasBoo;                                                                                           // What: Was Inactive Boolean. Why: The tag only applies to an item that went inactive after its own last pick. How: This reads the row's own wasBoo flag.
 
