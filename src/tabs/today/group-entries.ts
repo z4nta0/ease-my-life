@@ -40,7 +40,7 @@ import type { TodEntTyp } from '../../core/data-model.ts'; // What: Today Entry 
 // #region Types
 
 type TodRowTyp = { entRcdObj : Partial< Omit< TodEntTyp, 'kind' > > & { eid : string, kind? : EntKinTyp | 'tutorial' }, picRcdObj : Partial< PicRcdTyp > & Pick< PicRcdTyp, 'id' > }; // What: Today Row Type. Why: Every Today card pairs an entry with its picker, but day-off and tutorial cards build stand-ins for whichever half they lack. How: This types a row whose entry and picker may each be partial, though the entry always has an eid and the picker an id, and whose kind can also be a tutorial launcher.
-type TodGroTyp = { entArr : TodRowTyp[], namStr : string };                                                                                   // What: Today Group Type. Why: The Today list renders one header and its rows per group. How: This types a group's name and its sorted rows.
+type TodGroTyp = { entArr : TodRowTyp[], namStr : string }; // What: Today Group Type. Why: The Today list renders one header and its rows per group. How: This types a group's name and its sorted rows.
 
 // #endregion Types
 
@@ -388,7 +388,8 @@ function merOrdFun ( fulOrdArr : string[] | null | undefined, prsNewArr : string
 
 
 
-		seeKeySet.add( curKeyStr );  // What: Seen Key Record. Why: Every later occurrence of this same key must now read as a repeat. How: This adds curKeyStr to seeKeySet.
+		seeKeySet.add( curKeyStr ); // What: Seen Key Record. Why: Every later occurrence of this same key must now read as a repeat. How: This adds curKeyStr to seeKeySet.
+
 		prsKeyArr.push( curKeyStr ); // What: Present Key Collect. Why: This key's own first-seen position is exactly where it belongs in the new order. How: This appends curKeyStr to prsKeyArr.
 
 
@@ -434,7 +435,10 @@ function merOrdFun ( fulOrdArr : string[] | null | undefined, prsNewArr : string
 
 
 			ancKeyStr = fulDefArr[ bacIndNum ]; // What: Anchor Key Assignment. Why: The nearest present predecessor has just been found. How: This records it into ancKeyStr.
-			break;                              // What: Anchor Search Break. Why: Only the NEAREST anchor matters, so the walk stops as soon as one is found. How: This exits the backward loop immediately.
+
+
+
+			break; // What: Anchor Search Break. Why: Only the NEAREST anchor matters, so the walk stops as soon as one is found. How: This exits the backward loop immediately.
 
 
 		}

@@ -113,9 +113,10 @@ const PAG_COP_OBJ : Record< string, { bodEle : React.ReactNode, pilArr : string[
 	explore_data : { // What: Explore Data Entry. Why: This is the intro-modal content descriptor for the Data page's own tour. How: This is looked up by PagTouCom via the real 'explore_data' pagIdeStr.
 
 
-		bodEle : <>This tutorial will take you on a quick tour of the Data page, in order to <b>highlight important elements and functionality</b>.</>,
 		pilArr : [ 'page tour', 'data page', 'edit pickers' ],
-		titStr : 'Data Page'
+		titStr : 'Data Page',
+
+		bodEle : <>This tutorial will take you on a quick tour of the Data page, in order to <b>highlight important elements and functionality</b>.</>
 
 
 	},
@@ -123,9 +124,10 @@ const PAG_COP_OBJ : Record< string, { bodEle : React.ReactNode, pilArr : string[
 	explore_pickers : { // What: Explore Pickers Entry. Why: This is the intro-modal content descriptor for the Pickers page's own tour. How: This is looked up by PagTouCom via the real 'explore_pickers' pagIdeStr.
 
 
-		bodEle : <>This tutorial will take you on a quick tour of the Pickers page, in order to <b>highlight important elements and functionality</b>.</>,
 		pilArr : [ 'page tour', 'pickers page', 'new pickers' ],
-		titStr : 'Pickers Page'
+		titStr : 'Pickers Page',
+
+		bodEle : <>This tutorial will take you on a quick tour of the Pickers page, in order to <b>highlight important elements and functionality</b>.</>
 
 
 	},
@@ -133,9 +135,10 @@ const PAG_COP_OBJ : Record< string, { bodEle : React.ReactNode, pilArr : string[
 	explore_settings : { // What: Explore Settings Entry. Why: This is the intro-modal content descriptor for the Settings page's own tour. How: This is looked up by PagTouCom via the real 'explore_settings' pagIdeStr.
 
 
-		bodEle : <>This tutorial will take you on a quick tour of the Settings page, in order to <b>highlight important elements and functionality</b>.</>,
 		pilArr : [ 'page tour', 'settings page', 'app customization' ],
-		titStr : 'Settings Page'
+		titStr : 'Settings Page',
+
+		bodEle : <>This tutorial will take you on a quick tour of the Settings page, in order to <b>highlight important elements and functionality</b>.</>
 
 
 	},
@@ -143,9 +146,10 @@ const PAG_COP_OBJ : Record< string, { bodEle : React.ReactNode, pilArr : string[
 	explore_stats : { // What: Explore Stats Entry. Why: This is the intro-modal content descriptor for the Stats page's own tour. How: This is looked up by PagTouCom via the real 'explore_stats' pagIdeStr.
 
 
-		bodEle : <>This tutorial will take you on a quick tour of the Stats page, in order to <b>highlight important elements and functionality</b>.</>,
 		pilArr : [ 'page tour', 'stats page', 'picker statistics' ],
-		titStr : 'Stats Page'
+		titStr : 'Stats Page',
+
+		bodEle : <>This tutorial will take you on a quick tour of the Stats page, in order to <b>highlight important elements and functionality</b>.</>
 
 
 	},
@@ -153,9 +157,10 @@ const PAG_COP_OBJ : Record< string, { bodEle : React.ReactNode, pilArr : string[
 	explore_today : { // What: Explore Today Entry. Why: This is the intro-modal content descriptor for the Today page's own tour. How: This is looked up by PagTouCom via the real 'explore_today' pagIdeStr.
 
 
-		bodEle : <>This tutorial will take you on a quick tour of the Today page, in order to <b>highlight important elements and functionality</b>.</>,
 		pilArr : [ 'page tour', 'today page', 'todo list' ],
-		titStr : 'Today Page'
+		titStr : 'Today Page',
+
+		bodEle : <>This tutorial will take you on a quick tour of the Today page, in order to <b>highlight important elements and functionality</b>.</>
 
 
 	}
@@ -271,7 +276,6 @@ function PagTouCom ( { actIdeStr, actStoObj, onCloTouFun, pagIdeStr, selTabFun, 
 
 
 		actStoObj.setCarFun( pagIdeStr, { status : staValStr } ); // What: Checklist Status Update Call. Why: This page's own Today launcher card reads this to know whether to keep showing itself. How: This updates this page's own checklist entry to staValStr.
-
 
 		onCloTouFun(); // What: On Close Call. Why: app.tsx's own actPagStr must be cleared however this tour ends. How: This calls the onCloTouFun prop passed down from app.tsx.
 

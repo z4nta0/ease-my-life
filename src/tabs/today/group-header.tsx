@@ -106,6 +106,7 @@ function GroHeaCom ( { donCouNum, ediModBoo, groNamStr, logOpeBoo = false, merPe
 
 			setFreIndNum( curIndNum ); // What: Fresh Index Set. Why: The dash-row map below needs to know which single dash to flag as freshly lit. How: This publishes curIndNum into freIndNum.
 
+
 			const freTimNum = setTimeout( () => setFreIndNum( ( curValNum ) => ( curValNum === curIndNum ? -1 : curValNum ) ), durMilFun( 'p03' ) ); // What: Fresh Timeout Number. Why: The fresh cue must clear itself once its dash sweep ends, but only if a newer cascade hasn't already claimed freIndNum in the meantime. How: This clears freIndNum back to -1 after the sweep's own p03 duration step, guarded so a stale timeout can't stomp a fresher one. // Duration Base Plus 3 ~= 366.9ms
 
 
@@ -147,10 +148,13 @@ function GroHeaCom ( { donCouNum, ediModBoo, groNamStr, logOpeBoo = false, merPe
 
 
 		namInpRef.current.focus( { preventScroll : true } ); // What: Explicit Focus Call. Why: preventScroll keeps the page from scrolling to the field. How: This focuses namInpRef's own current node without letting the browser auto-scroll to it.
-		namInpRef.current.select();                          // What: Text Select Call. Why: Opening the field should offer the whole current name ready to overtype, not just a caret. How: This selects namInpRef's own current text content.
+
+		namInpRef.current.select(); // What: Text Select Call. Why: Opening the field should offer the whole current name ready to overtype, not just a caret. How: This selects namInpRef's own current text content.
 
 
 	}, [ ediOpeBoo ] ); // What: Effect Dependency Array. Why: This effect only ever needs to re-run when ediOpeBoo itself changes. How: ediOpeBoo is the exact transition this effect reacts to.
+
+
 
 	React.useEffect( () => { if ( !ediModBoo ) setEdiOpeBoo( false ); }, [ ediModBoo ] ); // What: Edit Mode Exit Effect. Why: Leaving Edit Mode entirely must cancel any in-progress name edit. How: This forces ediOpeBoo back to false whenever ediModBoo itself goes false.
 
@@ -159,8 +163,10 @@ function GroHeaCom ( { donCouNum, ediModBoo, groNamStr, logOpeBoo = false, merPe
 
 
 		setDraNamStr( groNamStr ); // What: Draft Name Reset. Why: The field must open on the group's real current name, not a stale earlier draft. How: This copies groNamStr into draNamStr.
-		setNamErrStr( '' );        // What: Name Error Clear. Why: A leftover error from an earlier attempt must not greet a fresh edit. How: This empties namErrStr.
-		setEdiOpeBoo( true );      // What: Editing Open. Why: The inline field itself now needs to replace the rename button. How: This flips ediOpeBoo to true.
+
+		setNamErrStr( '' ); // What: Name Error Clear. Why: A leftover error from an earlier attempt must not greet a fresh edit. How: This empties namErrStr.
+
+		setEdiOpeBoo( true ); // What: Editing Open. Why: The inline field itself now needs to replace the rename button. How: This flips ediOpeBoo to true.
 
 
 	};
@@ -198,11 +204,14 @@ function GroHeaCom ( { donCouNum, ediModBoo, groNamStr, logOpeBoo = false, merPe
 
 		setCloOutBoo( true ); // What: Closing Flag Set. Why: The field's own out-animation needs to start immediately. How: This flips cloOutBoo to true.
 
+
 		setTimeout( () => { // What: Close Settle Timeout. Why: The field must stay mounted through its own out-animation before this actually closes it. How: This runs once that animation's own base duration step has passed.
 
 
 			setEdiOpeBoo( false ); // What: Editing Close. Why: The field itself is done animating out and can now unmount. How: This flips ediOpeBoo back to false.
+
 			setCloOutBoo( false ); // What: Closing Flag Clear. Why: The out-animation flag must not persist once the field is already gone. How: This flips cloOutBoo back to false.
+
 
 			if ( chaValBoo ) onRenGroFun!( newValStr! ); // What: Commit Branch. Why: A real, confirmed change needs to actually rename the group. How: This calls onRenGroFun with newValStr. // What: Non-Null Note. Why: GroHeaCom expects onRenGroFun whenever ediModBoo is true, which is when the rename field can open, and a real change comes with its new name. How: The ! tells TypeScript both are set here.
 
@@ -238,7 +247,8 @@ function GroHeaCom ( { donCouNum, ediModBoo, groNamStr, logOpeBoo = false, merPe
 			if ( errMesStr ) { // What: Collision Branch. Why: A collision must keep the field open, un-committed, rather than close it. How: This stages namErrStr and reclaims focus instead of falling through to finCloFun below.
 
 
-				setNamErrStr( errMesStr );  // What: Name Error Stage. Why: The banner beneath the header needs this exact message to display. How: This publishes errMesStr into namErrStr.
+				setNamErrStr( errMesStr ); // What: Name Error Stage. Why: The banner beneath the header needs this exact message to display. How: This publishes errMesStr into namErrStr.
+
 				namInpRef.current?.focus(); // What: Focus Reclaim. Why: cmtEdiFun runs from onBlur (Enter blurs the input), so focus may already be gone; reclaiming it lets the user just keep typing to fix the collision. How: This focuses namInpRef's own current node, if it still exists.
 
 
@@ -257,6 +267,7 @@ function GroHeaCom ( { donCouNum, ediModBoo, groNamStr, logOpeBoo = false, merPe
 
 
 	};
+
 
 
 	const canEdiFun = () => { // What: Cancel Edit Function. Why: Escape should discard the draft and any staged error without committing anything. How: This clears namErrStr then calls finCloFun with chaValBoo false.
@@ -318,6 +329,8 @@ function GroHeaCom ( { donCouNum, ediModBoo, groNamStr, logOpeBoo = false, merPe
 
 					) }
 
+
+
 					{ ediModBoo && ediOpeBoo ? ( // What: Editing Field Branch. Why: While Edit Mode is on AND the field is open, the group's own name renders as an editable input instead of plain text or the rename button. How: This renders the inline input, wired to draNamStr/cmtEdiFun/canEdiFun.
 
 
@@ -356,7 +369,8 @@ function GroHeaCom ( { donCouNum, ediModBoo, groNamStr, logOpeBoo = false, merPe
 
 
 									keyEveObj.preventDefault(); // What: Default Prevention. Why: Escape is handled here, so its default action is suppressed. How: This calls preventDefault on the key event.
-									canEdiFun();                // What: Cancel Edit Call. Why: This is the actual cancel. How: This calls canEdiFun.
+
+									canEdiFun(); // What: Cancel Edit Call. Why: This is the actual cancel. How: This calls canEdiFun.
 
 
 								}
@@ -403,6 +417,8 @@ function GroHeaCom ( { donCouNum, ediModBoo, groNamStr, logOpeBoo = false, merPe
 
 					) }
 
+
+
 					<span className={ cssModObj.groCouSpa }>{ /* What: Group Count Span Element. Why: The done/total pair reads as one small cluster next to the name. How: This wraps the done and "of total" spans below. */ }
 
 
@@ -430,6 +446,8 @@ function GroHeaCom ( { donCouNum, ediModBoo, groNamStr, logOpeBoo = false, merPe
 
 				</div>
 
+
+
 				<div className={ cssModObj.groProDiv }>{ /* What: Group Progress Div Element. Why: The dash-bar row is its own visual band beneath the name/count row. How: This maps one dash per row in the group, flagging the done ones and whichever one just turned fresh. */ }
 
 
@@ -454,6 +472,7 @@ function GroHeaCom ( { donCouNum, ediModBoo, groNamStr, logOpeBoo = false, merPe
 			</header>
 
 
+
 			{ merPenObj && ( // What: Merge Confirm Visibility Check. Why: The merge-confirm banner only exists while a same-name rename is actually pending. How: This renders the banner only while merPenObj holds a value.
 
 
@@ -468,6 +487,8 @@ function GroHeaCom ( { donCouNum, ediModBoo, groNamStr, logOpeBoo = false, merPe
 
 
 					</span>
+
+
 
 					<div className={ cssModObj.conActDiv }>{ /* What: Confirm Actions Div Element. Why: The Cancel/Merge actions read as one paired cluster. How: This wraps both ButBasCom elements below. */ }
 
@@ -496,6 +517,7 @@ function GroHeaCom ( { donCouNum, ediModBoo, groNamStr, logOpeBoo = false, merPe
 
 
 			) }
+
 
 
 			{ ediOpeBoo && namErrStr && ( // What: Name Error Visibility Check. Why: The collision banner only exists while the field is open AND an error is actually staged. How: This renders the banner only while both conditions hold.

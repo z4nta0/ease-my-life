@@ -168,6 +168,7 @@
 
 
 }
+
 @keyframes groNamInpCloseFadeOut { /* What: Group Name Input Close Fade Out Keyframes. Why: The field should leave the way it came. How: This fades the field out toward the left. */
 
 
@@ -392,7 +393,6 @@
 
 
 	}
-
 	.proDasIta.proDasIta--fresh[data-dash-done-active] { /* What: Filled Progress Dash Italic Fresh. Why: Without its sweep, the dash just done should show its fill at once. How: This gives it the done rule's accent fill, outranking the fresh rule's grey. */
 
 
@@ -400,7 +400,6 @@
 
 
 	}
-
 	.proDasIta.proDasIta--fresh::after { /* What: Hidden Progress Dash Italic Fresh Sweep. Why: Without its sweep the overlay adds nothing. How: This turns the sweep off and hides the overlay. */
 
 

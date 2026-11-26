@@ -82,7 +82,6 @@
 
 
 	}
-
 	.holRowIte.holRowIte--exiting { /* What: Instant Holiday Row Item Exiting. Why: Turning the exit off would leave the row fully visible until it's removed. How: This shortens the exit to an instant so the row jumps straight to its collapsed end state. */
 
 
@@ -116,6 +115,7 @@
 
 
 }
+
 @keyframes holRowIteExitFold { /* What: Holiday Row Item Exit Fold Keyframes. Why: The row should leave the way it came while closing its gap. How: This fades the row up and out while collapsing its height, padding, and divider. */
 
 

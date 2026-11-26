@@ -256,6 +256,7 @@ const InfTipCom = ( { actNamStr = null, children, className = '', 'data-element-
 	}, [] ); // What: Callback Dependency Array. Why: plaTipFun only closes over stable refs and its own setter, none of which ever change identity. How: An empty array means this callback is created once and never recreated.
 
 
+
 	React.useLayoutEffect( () => { // What: Open Positioning Effect. Why: An opening tooltip must be positioned immediately, then kept in place while the page scrolls or the viewport resizes. How: This calls plaTipFun once on open, then re-calls it on every scroll (capture phase, so it catches an inner scrollable ancestor too) and resize, cleaning both listeners up on close.
 
 
@@ -312,6 +313,7 @@ const InfTipCom = ( { actNamStr = null, children, className = '', 'data-element-
 
 
 		};
+
 
 
 		const onKeyDowFun = ( keyDowObj : KeyboardEvent ) => { if ( keyDowObj.key === 'Escape' ) setTipOpeBoo( false ); };                                                // What: On Key Down Function. Why: Escape is a standard way to dismiss a transient overlay like this tooltip. How: This closes the tooltip only when the pressed key is exactly Escape.
@@ -379,7 +381,7 @@ const InfTipCom = ( { actNamStr = null, children, className = '', 'data-element-
 			data-element-name-hook={ hooNamStr }
 			{ ...datAttObj } // What: Data Attributes Spread. Why: A caller's state attributes (e.g. a selected tab) must land on the trigger its module styles. How: This spreads every remaining data-* prop onto the span.
 
-			aria-disabled={ actNamStr ? 'true' : undefined }                                     // What: Disabled Action Flag. Why: A tip standing in for a disabled control must announce that state without losing focusability. How: This sets aria-disabled only when actNamStr names an action.
+			aria-disabled={ actNamStr ? 'true' : undefined } // What: Disabled Action Flag. Why: A tip standing in for a disabled control must announce that state without losing focusability. How: This sets aria-disabled only when actNamStr names an action.
 			aria-label={ actNamStr ? `${ actNamStr }, unavailable. ${ labTexStr }` : labTexStr } // What: Accessible Name Pick. Why: A tip standing in for a disabled control must name the action and say it's unavailable. How: This prefixes the tip text with that when actNamStr is set, else uses the tip text alone.
 			role='button'
 			tabIndex={ 0 }
@@ -401,7 +403,8 @@ const InfTipCom = ( { actNamStr = null, children, className = '', 'data-element-
 				if ( keyDowObj.key === 'Enter' || keyDowObj.key === ' ' ) { // What: Toggle Key Check. Why: Only Enter and Space are meaningful "activate" keys for a role="button" trigger. How: This prevents the key's default action and flips tipOpeBoo only for those 2 keys.
 
 
-					keyDowObj.preventDefault();                  // What: Default Prevention Call. Why: Space would otherwise scroll the page. How: This prevents the key's own default action.
+					keyDowObj.preventDefault(); // What: Default Prevention Call. Why: Space would otherwise scroll the page. How: This prevents the key's own default action.
+
 					setTipOpeBoo( ( preOpeBoo ) => !preOpeBoo ); // What: Tip Toggle Call. Why: This is the keyboard's own way to open or close the tip. How: This flips tipOpeBoo.
 
 
@@ -409,8 +412,8 @@ const InfTipCom = ( { actNamStr = null, children, className = '', 'data-element-
 
 
 			} }
-			onPointerDown={ ( poiDowObj ) => { lasPoiRef.current = poiDowObj.pointerType || 'mouse'; } }                           // What: Pointer Type Record. Why: The click handler must know whether a touch or a mouse triggered it. How: This only stores the pointer type in lasPoiRef for that handler to read.
-			onPointerEnter={ ( poiEntObj ) => { if ( ( poiEntObj.pointerType || 'mouse' ) === 'mouse' ) setTipOpeBoo( true ); } }  // What: Mouse Hover Open. Why: A mouse hovers, and a touch or pen opens the tip on tap instead. How: This opens the tip only for a mouse pointer.
+			onPointerDown={ ( poiDowObj ) => { lasPoiRef.current = poiDowObj.pointerType || 'mouse'; } } // What: Pointer Type Record. Why: The click handler must know whether a touch or a mouse triggered it. How: This only stores the pointer type in lasPoiRef for that handler to read.
+			onPointerEnter={ ( poiEntObj ) => { if ( ( poiEntObj.pointerType || 'mouse' ) === 'mouse' ) setTipOpeBoo( true ); } } // What: Mouse Hover Open. Why: A mouse hovers, and a touch or pen opens the tip on tap instead. How: This opens the tip only for a mouse pointer.
 			onPointerLeave={ ( poiLeaObj ) => { if ( ( poiLeaObj.pointerType || 'mouse' ) === 'mouse' ) setTipOpeBoo( false ); } } // What: Mouse Hover Close. Why: A tip opened by hovering must close when the mouse leaves, while a tapped tip stays open. How: This closes the tip only for a mouse pointer.
 		>{ /* What: Info Trigger Span Element. Why: This is the actual focusable, interactive trigger, wrapping the caller's own children and (while open) the portaled tooltip. How: This handles hover for mouse, tap for touch/pen, and Enter/Space/blur for keyboard, while Escape closes through the document listener, as the component's summary describes. Its data-element-name-hook is read by the tours and help mode. */ }
 

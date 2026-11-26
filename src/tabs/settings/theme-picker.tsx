@@ -427,6 +427,8 @@ function TheSecCom ( { actStoObj, staAppObj } : TscProTyp ) : React.JSX.Element 
 
 			</div>
 
+
+
 			<div
 				className={ cssModObj.theDarDiv }
 
