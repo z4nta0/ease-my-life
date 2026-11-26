@@ -178,6 +178,7 @@ function dayFlaFun ( picLogArr : PclRowTyp[], picIdeStr : string, dayKeyStr : st
 
 			iteFlaObj = { anyBoo : false, autBoo : false, donBoo : false, pusBoo : false, rolBoo : false, skiBoo : false }; // What: Fresh Item Flags Object. Why: Every flag starts false until a real row below sets it. How: This is the initial shape stored into iteFlaMap for a newly-seen item.
 
+
 			iteFlaMap.set( logRowObj.itemId, iteFlaObj ); // What: Item Flags Register Call. Why: Every later row for this same item must find and reuse this exact object. How: This stores iteFlaObj under logRowObj's own itemId.
 
 
@@ -1045,6 +1046,8 @@ function ConSecCom ( { picGroArr, staAppObj } : CncProTyp ) : React.JSX.Element 
 
 			</div>
 
+
+
 			<div className={ cssModObj.logTabDiv }>{ /* What: Log Table Div Element. Why: This groups the shared header row with every conditional row below it. How: This renders TabHeaCom followed by one row per conRcdArr entry. */ }
 
 
@@ -1105,6 +1108,8 @@ function ConSecCom ( { picGroArr, staAppObj } : CncProTyp ) : React.JSX.Element 
 
 									</span>
 
+
+
 									<span className={ cssModObj.rowSubSpa }>{ conSubFun( conRcdObj ) }</span>{ /* What: Row Subline Span Element. Why: Every conditional shows its own odds/range text beneath its name. How: This renders conSubFun's own result for conRcdObj. */ }
 
 
@@ -1134,6 +1139,8 @@ function ConSecCom ( { picGroArr, staAppObj } : CncProTyp ) : React.JSX.Element 
 
 
 							</div>
+
+
 
 							<div className={ cssModObj.conAffDiv }>{ /* What: Conditional Affected Div Element. Why: This strip names which pickers this conditional actually governs. How: This renders a branch glyph plus attJsxArr, worded differently depending on trgFlaBoo. */ }
 
@@ -1272,6 +1279,8 @@ function PicBloCom ( { dayKeyStr, isaSupBoo, picRcdObj, staAppObj } : PlcProTyp 
 
 						</span>
 
+
+
 						{ conRcdObj && <span className={ cssModObj.resConSpa }>{ conRcdObj.name }</span> }{ /* What: Rest Conditional Visibility Check. Why: Naming which conditional caused the rest is only possible when one was actually found. How: This renders conRcdObj's own name only while conRcdObj is truthy. */ }
 
 
@@ -1343,6 +1352,8 @@ function PicBloCom ( { dayKeyStr, isaSupBoo, picRcdObj, staAppObj } : PlcProTyp 
 
 					<span>{ picIteArr.length } item{ picIteArr.length === 1 ? '' : 's' }</span>{ /* What: Item Count Span Element. Why: The header always shows how many items this picker has. How: This renders picIteArr's own length, pluralized. */ }
 
+
+
 					{ donCouNum > 0 && ( // What: Done Chip Visibility Check. Why: The done chip only makes sense once at least 1 item is actually completed. How: This renders the chip only while donCouNum is positive.
 
 
@@ -1385,6 +1396,8 @@ function PicBloCom ( { dayKeyStr, isaSupBoo, picRcdObj, staAppObj } : PlcProTyp 
 
 
 					{ picIteArr.length === 0 && <div className={ cssModObj.logEmpDiv }>This picker has no items.</div> }{ /* What: Empty Picker Visibility Check. Why: A picker with no items at all needs an explanatory row instead of an empty table. How: This renders only while picIteArr's own length is 0. */ }
+
+
 
 					{ picIteArr.map( ( iteRcdObj ) => { // What: Item Row Map Callback. Why: One row is needed per item in picIteArr. How: This builds each row's own flags, done state and value-mode check before returning its JSX below.
 
@@ -1579,6 +1592,8 @@ function GroLogCom ( { groNamStr, onCloLogFun, staAppObj } : GlcProTyp ) : React
 
 			</div>
 
+
+
 			<div
 				className={ cssModObj.logKeyDiv }
 
@@ -1587,6 +1602,8 @@ function GroLogCom ( { groNamStr, onCloLogFun, staAppObj } : GlcProTyp ) : React
 
 
 				<span className={ cssModObj.panKicSpa }>Key</span>{ /* What: Panel Kicker Span Element. Why: The legend needs its own small title. How: This renders the literal text "Key". */ }
+
+
 
 				<span className={ cssModObj.keyIteSpa }>{ /* What: Key Items Span Element. Why: All 5 legend entries are grouped as one inline run. How: This renders one keyEntSpa span per possible status chip. */ }
 
@@ -1606,10 +1623,14 @@ function GroLogCom ( { groNamStr, onCloLogFun, staAppObj } : GlcProTyp ) : React
 
 						</span>
 
+
+
 						<b className={ cssModObj.keyNamBol }>Auto-picked</b>{ /* What: Key Name Bold Element. Why: The legend names what the chip means. How: This renders the bold label. */ }
 
 
 					</span>
+
+
 
 					<span className={ cssModObj.keyEntSpa }>{ /* What: Key Entry Span Element. Why: The legend needs an entry explaining the pushed chip. How: This renders the push glyph plus its own bold label. */ }
 
@@ -1627,10 +1648,14 @@ function GroLogCom ( { groNamStr, onCloLogFun, staAppObj } : GlcProTyp ) : React
 
 						</span>
 
+
+
 						<b className={ cssModObj.keyNamBol }>Pushed</b>{ /* What: Key Name Bold Element. Why: The legend names what the chip means. How: This renders the bold label. */ }
 
 
 					</span>
+
+
 
 					<span className={ cssModObj.keyEntSpa }>{ /* What: Key Entry Span Element. Why: The legend needs an entry explaining the rolled-off chip. How: This renders the roll glyph plus its own bold label. */ }
 
@@ -1648,10 +1673,14 @@ function GroLogCom ( { groNamStr, onCloLogFun, staAppObj } : GlcProTyp ) : React
 
 						</span>
 
+
+
 						<b className={ cssModObj.keyNamBol }>Rolled off</b>{ /* What: Key Name Bold Element. Why: The legend names what the chip means. How: This renders the bold label. */ }
 
 
 					</span>
+
+
 
 					<span className={ cssModObj.keyEntSpa }>{ /* What: Key Entry Span Element. Why: The legend needs an entry explaining the skipped chip. How: This renders the x glyph plus its own bold label. */ }
 
@@ -1669,10 +1698,14 @@ function GroLogCom ( { groNamStr, onCloLogFun, staAppObj } : GlcProTyp ) : React
 
 						</span>
 
+
+
 						<b className={ cssModObj.keyNamBol }>Skipped</b>{ /* What: Key Name Bold Element. Why: The legend names what the chip means. How: This renders the bold label. */ }
 
 
 					</span>
+
+
 
 					<span className={ cssModObj.keyEntSpa }>{ /* What: Key Entry Span Element. Why: The legend needs an entry explaining the completed chip. How: This renders the check glyph plus its own bold label. */ }
 
@@ -1690,6 +1723,8 @@ function GroLogCom ( { groNamStr, onCloLogFun, staAppObj } : GlcProTyp ) : React
 
 						</span>
 
+
+
 						<b className={ cssModObj.keyNamBol }>Completed</b>{ /* What: Key Name Bold Element. Why: The legend names what the chip means. How: This renders the bold label. */ }
 
 
@@ -1700,6 +1735,8 @@ function GroLogCom ( { groNamStr, onCloLogFun, staAppObj } : GlcProTyp ) : React
 
 
 			</div>
+
+
 
 			<div className={ cssModObj.logBodDiv }>{ /* What: Log Body Div Element. Why: This groups the conditionals section with every picker block below it. How: This renders ConSecCom followed by one PicBloCom per sorPicArr entry. */ }
 
@@ -1860,7 +1897,6 @@ function RemLogCom ( { onCloLogFun, staAppObj } : RlcProTyp ) : React.JSX.Elemen
 	const visTasArr = TAS_NAM_OBJ.visTodFun( staAppObj.tasks, staAppObj.reminderOpts, staAppObj.holidays, ancDatObj ); // What: Visible Task Array. Why: The status below needs to know which tasks are actually due today. How: This calls TAS_NAM_OBJ.visTodFun with staAppObj's own tasks/reminderOpts/holidays and ancDatObj.
 	const visIdeSet = new Set( visTasArr.map( ( curTasObj ) => curTasObj.id ) );                                       // What: Visible Identifier Set. Why: The status below needs a fast membership check, not a repeated array scan. How: This maps visTasArr down to just its own ids.
 
-
 	const skiIdeSet = new Set( // What: Skipped Identifier Set. Why: The status below needs to know which tasks were manually skipped specifically today. How: This filters staAppObj's own reminderSkipLog down to today's own rows, then maps to their own taskId.
 
 
@@ -1899,6 +1935,7 @@ function RemLogCom ( { onCloLogFun, staAppObj } : RlcProTyp ) : React.JSX.Elemen
 
 			const nexDatObj = TAS_NAM_OBJ.nexEliFun( curTasObj, staAppObj.reminderOpts, staAppObj.holidays, ancDatObj, true ); // What: Next Date Object. Why: This is the raw next-occurrence Date forDueFun below needs, honoring an active manual skip so the label reflects when the reminder actually reappears. How: This calls TAS_NAM_OBJ.nexEliFun with resSkiBoo set true.
 
+
 			dueLabStr = forDueFun( nexDatObj, dayKeyStr ); // What: Due Label String Assign. Why: The row below needs the final short relative label, not the raw Date. How: This calls forDueFun with nexDatObj and dayKeyStr.
 
 
@@ -1925,6 +1962,7 @@ function RemLogCom ( { onCloLogFun, staAppObj } : RlcProTyp ) : React.JSX.Elemen
 	// #region Status Sorting
 
 	const staRanObj : Record< string, number > = { done : 0, due : 1, notdue : 3, skip : 2 }; // What: Status Rank Object. Why: The sort below needs a numeric priority per status to order the rows sensibly. How: This is indexed just below by each row's own rowStaStr.
+
 
 	remRowArr.sort( ( rowOneObj, rowTwoObj ) => ( staRanObj[ rowOneObj.rowStaStr ] - staRanObj[ rowTwoObj.rowStaStr ] ) || ( rowOneObj.tasRcdObj.name < rowTwoObj.tasRcdObj.name ? -1 : 1 ) ); // What: Reminder Row Sort Call. Why: Rows should group by status first, then alphabetically within a status. How: This sorts remRowArr by staRanObj's own rank difference, falling back to a plain name comparison when ranks tie.
 
@@ -1965,6 +2003,7 @@ function RemLogCom ( { onCloLogFun, staAppObj } : RlcProTyp ) : React.JSX.Elemen
 			</div>
 
 
+
 			<div className={` ${ cssModObj.logBodDiv }   ${ cssModObj.logBodDivRem } `}>{ /* What: Log Body Div Element. Why: The reminders table sits inset under the panel header. How: This renders the header row plus one row per remRowArr entry below, padded more evenly by its logBodDivRem modifier class. */ }
 
 
@@ -1989,6 +2028,8 @@ function RemLogCom ( { onCloLogFun, staAppObj } : RlcProTyp ) : React.JSX.Elemen
 				</div>
 
 				{ remRowArr.length === 0 && <div className={ cssModObj.logEmpDiv }>No reminders yet.</div> }{ /* What: Empty Reminders Visibility Check. Why: No non-hidden tasks at all needs an explanatory row instead of an empty table. How: This renders only while remRowArr's own length is 0. */ }
+
+
 
 				{ remRowArr.map( ( { dueLabStr, rowStaStr, tasRcdObj, wheSumStr } ) => ( // What: Reminder Row Map Callback. Why: One row is needed per remRowArr entry. How: This destructures each row and renders its own name/when/status cells.
 
@@ -2021,6 +2062,8 @@ function RemLogCom ( { onCloLogFun, staAppObj } : RlcProTyp ) : React.JSX.Elemen
 							data-element-name-hook='remWheSpa'
 						>{ wheSumStr }</span>{ /* What: Reminder When Span Element. Why: Every row shows its own plain schedule summary. How: This renders wheSumStr directly. Its data-element-name-hook is read by help mode. */ }
 
+
+
 						<span
 							className={ cssModObj.remStaSpa }
 
@@ -2046,6 +2089,8 @@ function RemLogCom ( { onCloLogFun, staAppObj } : RlcProTyp ) : React.JSX.Elemen
 
 
 									</span>
+
+
 
 									<span className={` ${ cssModObj.staPilSpa }   ${ cssModObj.staPilSpaDone } `}>Done</span>{ /* What: Status Pill Span Element. Why: The done row's own status needs a plain, fixed label alongside its icon. How: This renders the literal text "Done". */ }
 
@@ -2078,6 +2123,8 @@ function RemLogCom ( { onCloLogFun, staAppObj } : RlcProTyp ) : React.JSX.Elemen
 
 
 									</span>
+
+
 
 									<span className={` ${ cssModObj.staPilSpa }   ${ cssModObj.staPilSpaSkipped } `}>Skipped</span>{ /* What: Status Pill Span Element. Why: The skipped row's own status needs a plain, fixed label alongside its icon. How: This renders the literal text "Skipped". */ }
 
