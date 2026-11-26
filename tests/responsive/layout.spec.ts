@@ -138,12 +138,10 @@ const meaLayFun = async ( curPagObj : Page ) : Promise< string[] > => curPagObj.
 		let topValNum = eleRecObj.top;    // What: Top Value Number. Why: The cut box's top edge. How: This starts at the element's.
 
 
-
 		for ( let ancDomEle = curDomEle.parentElement; ancDomEle && ancDomEle !== document.body; ancDomEle = ancDomEle.parentElement ) { // What: Clip Walk Loop. Why: Every clipping ancestor can cut the box further. How: This walks up to the body.
 
 
 			const ancStyObj = getComputedStyle( ancDomEle ); // What: Ancestor Style Object. Why: Only an ancestor that clips cuts the box. How: This reads its overflow.
-
 
 
 			if ( ancStyObj.overflowX === 'visible' && ancStyObj.overflowY === 'visible' ) continue; // What: Unclipped Guard. Why: An ancestor that shows its overflow cuts nothing. How: This skips it.
@@ -151,6 +149,7 @@ const meaLayFun = async ( curPagObj : Page ) : Promise< string[] > => curPagObj.
 
 
 			const ancRecObj = ancDomEle.getBoundingClientRect(); // What: Ancestor Rect Object. Why: The box is cut to the ancestor's edges. How: This measures it.
+
 
 			botValNum = Math.min( botValNum, ancRecObj.bottom ); // What: Bottom Cut. Why: Nothing below the ancestor shows. How: This keeps the higher bottom edge.
 			lefValNum = Math.max( lefValNum, ancRecObj.left );   // What: Left Cut. Why: Nothing left of the ancestor shows. How: This keeps the further right left edge.
@@ -314,12 +313,8 @@ const meaLayFun = async ( curPagObj : Page ) : Promise< string[] > => curPagObj.
 
 
 
-	const maiConEle = document.querySelector( '[data-element-name-hook~="appConMai"]' ); // What: Main Container Element. Why: The main area scrolls on its own. How: This finds it.
-
-
-
+	const maiConEle = document.querySelector( '[data-element-name-hook~="appConMai"]' );                       // What: Main Container Element. Why: The main area scrolls on its own. How: This finds it.
 	const maiCliBoo = !!maiConEle && [ 'clip', 'hidden' ].includes( getComputedStyle( maiConEle ).overflowX ); // What: Main Clip Boolean. Why: A main area that clips sideways can't be scrolled sideways, whatever its content's width. How: This reads its horizontal overflow.
-
 
 
 	if ( maiConEle && !maiCliBoo && maiConEle.scrollWidth > maiConEle.clientWidth + 1 ) issMesArr.push( `main area scrolls sideways: ${ maiConEle.scrollWidth } wide in ${ maiConEle.clientWidth }` ); // What: Main Scroll Check. Why: The main area must not scroll sideways either. How: This compares its widths.
@@ -342,7 +337,6 @@ const meaLayFun = async ( curPagObj : Page ) : Promise< string[] > => curPagObj.
 		const parOffBoo = !!parRecObj && ( parRecObj.right > vieWidNum + 1 || parRecObj.left < -1 ); // What: Parent Off Boolean. Why: A child of an overflowing parent repeats its report. How: This checks the parent too.
 
 
-
 		if ( offScrBoo && !parOffBoo ) issMesArr.push( `off screen: ${ desEleFun( curDomEle ) } spans ${ Math.round( eleRecObj.left ) } to ${ Math.round( eleRecObj.right ) } on a ${ vieWidNum } screen` ); // What: Off Screen Report. Why: Content must stay on screen. How: This reports the outermost offender.
 
 
@@ -351,7 +345,7 @@ const meaLayFun = async ( curPagObj : Page ) : Promise< string[] > => curPagObj.
 		const eleStyObj = getComputedStyle( curDomEle );                                                                                                  // What: Element Style Object. Why: Display and truncation come from the element's styles. How: This reads them.
 		const bloDisBoo = eleStyObj.display !== 'inline';                                                                                                 // What: Block Display Boolean. Why: Inline text flows with its line rather than its own box. How: This checks the display.
 		const trnEllBoo = eleStyObj.textOverflow === 'ellipsis';                                                                                          // What: Truncated Ellipsis Boolean. Why: Text cut off with an ellipsis is truncated on purpose. How: This checks the text overflow.
-		const widPosBoo = curDomEle.clientWidth > 0; // What: Width Positive Boolean. Why: A box with no width has nothing to spill from. How: This checks its width.
+		const widPosBoo = curDomEle.clientWidth > 0;                                                                                                      // What: Width Positive Boolean. Why: A box with no width has nothing to spill from. How: This checks its width.
 		const texSpiBoo = curDomEle.scrollWidth > curDomEle.clientWidth + 1;                                                                              // What: Text Spill Boolean. Why: Text wider than its box spills. How: This compares the two widths.
 
 		const spiRepBoo = hasTexBoo && bloDisBoo && !trnEllBoo && widPosBoo && texSpiBoo; // What: Spill Report Boolean. Why: A spill is reported only for a measurable block of text that isn't truncated on purpose. How: This combines the checks.
@@ -369,13 +363,11 @@ const meaLayFun = async ( curPagObj : Page ) : Promise< string[] > => curPagObj.
 	const conEleArr = Array.from( document.querySelectorAll( conSelStr ) ).filter( visEleFun ); // What: Control Element Array. Why: Overlap is checked between visible controls. How: This collects them.
 
 
-
 	for ( let oneIndNum = 0; oneIndNum < conEleArr.length; oneIndNum++ ) for ( let twoIndNum = oneIndNum + 1; twoIndNum < conEleArr.length; twoIndNum++ ) { // What: Pair Loop. Why: Every pair of controls could overlap. How: This checks each pair once.
 
 
 		const oneDomEle = conEleArr[ oneIndNum ]; // What: One DOM Element. Why: The pair's first control. How: This reads it.
 		const twoDomEle = conEleArr[ twoIndNum ]; // What: Two DOM Element. Why: The pair's second control. How: This reads it.
-
 
 
 		if ( oneDomEle.contains( twoDomEle ) || twoDomEle.contains( oneDomEle ) ) continue; // What: Nested Guard. Why: A control inside another isn't an overlap. How: This skips nested pairs.
@@ -402,7 +394,6 @@ const meaLayFun = async ( curPagObj : Page ) : Promise< string[] > => curPagObj.
 		const oveHeiNum = Math.min( oneRecObj.bottom, twoRecObj.bottom ) - Math.max( oneRecObj.top, twoRecObj.top ); // What: Overlap Height Number. Why: The shared area's height. How: This intersects the boxes vertically.
 		const oveAreNum = Math.max( 0, oveWidNum ) * Math.max( 0, oveHeiNum );                                       // What: Overlap Area Number. Why: How much the controls share. How: This multiplies the overlap's sides.
 		const minAreNum = Math.min( oneRecObj.width * oneRecObj.height, twoRecObj.width * twoRecObj.height );        // What: Minimum Area Number. Why: An overlap is judged against the smaller control. How: This finds its area.
-
 
 
 		if ( oveAreNum > 4 && oveAreNum > minAreNum * 0.1 ) issMesArr.push( `controls overlap: ${ desEleFun( oneDomEle ) } and ${ desEleFun( twoDomEle ) }` ); // What: Overlap Report. Why: Overlapping controls are hard to tap and look broken. How: This reports a real overlap.
@@ -485,15 +476,9 @@ for ( const vieWidNum of VIE_WID_ARR ) for ( const pagStaObj of PAG_STA_ARR ) te
 
 	await opeFixFun( curPagObj ); // What: App Open Call. Why: Layouts are measured on real data. How: This opens the backup on the fixed day.
 
-
-
 	if ( pagStaObj.tabStr !== 'today' ) await selTabFun( curPagObj, pagStaObj.tabStr ); // What: Tab Switch Call. Why: Each state lives on a tab. How: This switches to it.
 
-
-
 	await pagStaObj.preFun( curPagObj ); // What: State Setup Call. Why: Some states open editors or sections first. How: This runs the state's setup.
-
-
 
 	await curPagObj.waitForTimeout( 500 ); // What: Settle Wait. Why: Layout can shift for a moment after opening things. How: This waits half a second.
 
@@ -510,7 +495,6 @@ for ( const vieWidNum of VIE_WID_ARR ) for ( const pagStaObj of PAG_STA_ARR ) te
 	const imaBufObj = await curPagObj.screenshot( { fullPage : true, path : new URL( `${ pagStaObj.namStr }-${ vieWidNum }.png`, OUT_DIR_OBJ ).pathname } ); // What: Image Buffer Object. Why: Some problems only show to the eye. How: This saves and keeps a full-page screenshot.
 
 
-
 	await tesInfObj.attach( 'screenshot', { body : imaBufObj, contentType : 'image/png' } ); // What: Screenshot Attach Call. Why: The report shows each layout. How: This attaches the screenshot.
 
 	// #endregion Screenshot Capture
@@ -520,7 +504,6 @@ for ( const vieWidNum of VIE_WID_ARR ) for ( const pagStaObj of PAG_STA_ARR ) te
 	// #region Layout Measurement
 
 	const issMesArr = await meaLayFun( curPagObj ); // What: Issue Message Array. Why: The layout's measured problems. How: This measures the page.
-
 
 
 	expect( issMesArr, issMesArr.join( '\n' ) ).toEqual( [] ); // What: No Problems Assertion. Why: The layout passes only when every check held. How: This expects the list empty.

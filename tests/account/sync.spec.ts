@@ -203,6 +203,8 @@ test( 'two devices sign in to one paid account and sync each other', async ( { b
 
 } );
 
+
+
 test( "a device opened with yesterday's list takes the day's list another device already checked off", async ( { browser } ) => { // What: New Day Test. Why: A device opened on a new day used to build its own list before its launch sync, then win the sync and replace the list another device had already checked off. How: This shares one day's list between two devices, builds and checks off the next day's on the first, opens the second on that day, and checks both keep the first device's list.
 
 
@@ -325,7 +327,6 @@ test( 'an unpaid account buys sync, and the app picks up the paid claim on its o
 	const emaAdrStr = `buy-${ Date.now() }@example.com`;   // What: Email Address String. Why: Each run needs its own account. How: This builds a unique address.
 	const errMesArr = watErrFun( curPagObj );              // What: Error Message Array. Why: The flow fails on any page error. How: This starts watching.
 	const uidValStr = await creAccFun( emaAdrStr, false ); // What: UID Value String. Why: The claim is set on this account mid-flow. How: This creates it unpaid.
-
 
 
 	await curPagObj.route( '**/.netlify/functions/checkout', async ( rouCurObj ) => { // What: Checkout Stub. Why: The dev server has no functions, and no real checkout may be made. How: This sets the claim, as Polar's webhook would, and answers with the app's own return address.
@@ -518,8 +519,6 @@ test( 'resetting a signed-in device can delete the cloud copy too, and signs the
 
 
 } );
-
-
 
 // #endregion Module Init
 
