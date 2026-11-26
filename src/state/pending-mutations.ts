@@ -456,9 +456,9 @@ function cotAplFun ( curStaObj : StaAppTyp, nexEntArr : TodEntTyp[], togEntObj :
 
 
 
-		const nowUndBoo = !nowDonBoo;              // What: Now Undone Boolean. Why: Only an un-done toggle can revert an earlier charge. How: This negates nowDonBoo.
 		const depZerBoo = depDonNum === 0;         // What: Dependents Zero Boolean. Why: The charge only reverts once the LAST dependent completion of the day is un-done. How: This is true when depDonNum is 0.
 		const hasPreBoo = !!curConObj._chargePrev; // What: Has Previous Boolean. Why: There's nothing to restore unless the charge left its own snapshot. How: This is true when curConObj carries its own _chargePrev.
+		const nowUndBoo = !nowDonBoo;              // What: Now Undone Boolean. Why: Only an un-done toggle can revert an earlier charge. How: This negates nowDonBoo.
 
 		const revEdgBoo = nowUndBoo && depZerBoo && hasPreBoo; // What: Reverting Edge Boolean. Why: The earlier charge must be undone only when all three checks above hold at once. How: This combines nowUndBoo, depZerBoo and hasPreBoo.
 
@@ -544,7 +544,6 @@ function enpAplFun ( curStaObj : StaAppTyp, curEntObj : TodEntTyp ) : EnpResTyp 
 	// #region Staged Update Index
 
 	const touIdeSet = new Set( [ ...( curPenObj.updates || [] ).map( ( curUpdObj ) => curUpdObj.id ), curPenObj.pickedId ].filter( isaTruFun ) ); // What: Touched Identifier Set. Why: Both the revert snapshot and the items map below need to know every item id this pending payload actually touches. How: This unions every updates row's own id with pickedId, dropping falsy entries.
-
 	const updIdeMap = new Map< string, PicUpdTyp >(); // What: Update Identifier Map. Why: The items map below needs O(1) lookup of a touched item's own staged update. How: This starts empty and is filled by the merge loop below, one entry per item.
 
 
@@ -568,6 +567,7 @@ function enpAplFun ( curStaObj : StaAppTyp, curEntObj : TodEntTyp ) : EnpResTyp 
 
 	const nowIsoStr = new Date().toISOString(); // What: Now ISO String. Why: A picked-and-bumped item needs a real completion timestamp. How: This reads the current instant as an ISO string.
 
+
 	const nexIteArr = curStaObj.items.map( ( curIteObj ) => { // What: Next Item Array. Why: Every item must be checked for a staged update or a pick bump before the caller gets a fresh items array. How: This maps curStaObj.items, applying updIdeMap's own patch and/or the pick bump to a touched item, leaving everything else unchanged.
 
 
@@ -582,11 +582,11 @@ function enpAplFun ( curStaObj : StaAppTyp, curEntObj : TodEntTyp ) : EnpResTyp 
 		if ( matUpdObj ) { // What: Staged Patch Application. Why: Only the fields actually present on matUpdObj are meant to change. How: This conditionally overwrites value/weight/chargeStep on nexIteObj when each key is present on matUpdObj.
 
 
-			if ( 'value' in matUpdObj ) nexIteObj.value = matUpdObj.value!;               // What: Value Patch. Why: An updates row only sometimes carries a new value. How: This applies matUpdObj's own value only when the key is present. // What: Non-Null Note. Why: The pickers only add a value key to an updates row along with a real number. How: The ! tells TypeScript the value is set once the key is present.
+			if ( 'value' in matUpdObj ) nexIteObj.value = matUpdObj.value!; // What: Value Patch. Why: An updates row only sometimes carries a new value. How: This applies matUpdObj's own value only when the key is present. // What: Non-Null Note. Why: The pickers only add a value key to an updates row along with a real number. How: The ! tells TypeScript the value is set once the key is present.
 
 
 
-			if ( 'weight' in matUpdObj ) nexIteObj.weight = matUpdObj.weight!;            // What: Weight Patch. Why: An updates row only sometimes carries a new weight. How: This applies matUpdObj's own weight only when the key is present. // What: Non-Null Note. Why: The pickers only add a weight key to an updates row along with a real number. How: The ! tells TypeScript the weight is set once the key is present.
+			if ( 'weight' in matUpdObj ) nexIteObj.weight = matUpdObj.weight!; // What: Weight Patch. Why: An updates row only sometimes carries a new weight. How: This applies matUpdObj's own weight only when the key is present. // What: Non-Null Note. Why: The pickers only add a weight key to an updates row along with a real number. How: The ! tells TypeScript the weight is set once the key is present.
 
 
 
@@ -624,10 +624,10 @@ function enpAplFun ( curStaObj : StaAppTyp, curEntObj : TodEntTyp ) : EnpResTyp 
 
 	const curPicObj : Partial< PicRcdTyp > = curStaObj.pickers.find( ( picFinObj ) => picFinObj.id === curEntObj.pickerId ) || {}; // What: Current Picker Object. Why: Both revert snapshots below need the entry's own picker as it stands BEFORE this apply. How: This finds the picker by the entry's own pickerId, else an empty object.
 
-
 	const praIdeStr = hasPipBoo // What: Previous-Active Identifier String. Why: The revert snapshot needs the picker's own activeItemId as it stood BEFORE this apply, but only when a pickerPatch is actually being applied. How: This looks up curEntObj's own picker and reads its current activeItemId, else stays undefined.
 		? curPicObj.activeItemId // What: Picker Active Item Branch. Why: A pickerPatch is about to overwrite activeItemId, so its old value must be kept. How: This reads the entry's own picker's current activeItemId.
 		: undefined;             // What: No Patch Branch. Why: Without a pickerPatch nothing about the picker changes. How: This leaves the value undefined, which enpRevFun reads as nothing to restore.
+
 
 
 	const nexPatObj = { // What: Next Patch Object. Why: The staged pickerPatch and the recorded run period land on the picker together. How: This spreads pickerPatch (if any), then adds lastRunPeriod when perRunStr is set.
@@ -638,7 +638,6 @@ function enpAplFun ( curStaObj : StaAppTyp, curEntObj : TodEntTyp ) : EnpResTyp 
 
 
 	};
-
 
 	const nexPicArr = Object.keys( nexPatObj ).length // What: Next Picker Array. Why: Only a pending payload carrying pickerPatch (e.g. Ease Down's activeItemId) or a run period needs any picker actually rewritten. How: This patches curEntObj's own picker with nexPatObj's own fields, else passes pickers through unchanged.
 		? curStaObj.pickers.map( ( picMapObj ) => picMapObj.id === curEntObj.pickerId ? { ...picMapObj, ...nexPatObj } : picMapObj ) // What: Patched Pickers Branch. Why: The entry's own picker takes the staged patch. How: This spreads nexPatObj onto the matching picker only.
@@ -735,6 +734,7 @@ function enpRevFun ( curStaObj : StaAppTyp, curEntObj : TodEntTyp ) : EnpResTyp 
 
 	const revIdeMap = new Map( curRevObj.items.map( ( curSnaObj ) => [ curSnaObj.id, curSnaObj ] ) ); // What: Revert Identifier Map. Why: The items map below needs O(1) lookup of each item's own pre-apply snapshot. How: This maps every curRevObj.items row by its own id.
 
+
 	const nexIteArr = curStaObj.items.map( ( curIteObj ) => { // What: Next Item Array. Why: Every item must be checked for a matching snapshot to restore. How: This maps curStaObj.items, restoring a matched item's own value/weight/picks/lastPicked/chargeStep, else leaving it unchanged.
 
 
@@ -763,7 +763,6 @@ function enpRevFun ( curStaObj : StaAppTyp, curEntObj : TodEntTyp ) : EnpResTyp 
 
 
 	};
-
 
 	const nexPicArr = Object.keys( resPatObj ).length // What: Next Picker Array. Why: Only a snapshot that actually recorded a picker field needs any picker rewritten back. How: This restores resPatObj onto curRevObj's own pickerId, else passes pickers through unchanged.
 		? curStaObj.pickers.map( ( picMapObj ) => picMapObj.id === curRevObj.pickerId ? { ...picMapObj, ...resPatObj } : picMapObj ) // What: Restored Pickers Branch. Why: The entry's own picker gets its previous fields back. How: This spreads resPatObj onto the matching picker only.
@@ -871,6 +870,8 @@ function rebPenFun ( todEntArr : TodEntTyp[], picRcdArr : PicRcdTyp[], iteIdeStr
 
 				depletedEnd : depEndBoo, // What: Depleted End. Why: The log marks the streak ended only when this step really empties the item. How: This is depEndBoo.
 
+				updates : curEntObj.pending.updates.map( ( curUpdObj ) => curUpdObj === decUpdObj ? { ...curUpdObj, value : depEndBoo ? thrValNum : rmnValNum } : curUpdObj ), // What: Updates. Why: The decay row has to land on the reworked value. How: This replaces decUpdObj's value with thrValNum when depEndBoo, else rmnValNum, keeping every other row.
+
 				pickerPatch : { // What: Picker Patch. Why: The item stays the picker's active one unless this step empties it. How: This keeps any other staged picker change and sets activeItemId from depEndBoo.
 
 
@@ -879,9 +880,7 @@ function rebPenFun ( todEntArr : TodEntTyp[], picRcdArr : PicRcdTyp[], iteIdeStr
 					activeItemId : depEndBoo ? null : iteIdeStr // What: Active Item ID. Why: An emptied item releases the picker for a new streak, and any other keeps it. How: This is null when depEndBoo, else iteIdeStr.
 
 
-				},
-
-				updates : curEntObj.pending.updates.map( ( curUpdObj ) => curUpdObj === decUpdObj ? { ...curUpdObj, value : depEndBoo ? thrValNum : rmnValNum } : curUpdObj ) // What: Updates. Why: The decay row has to land on the reworked value. How: This replaces decUpdObj's value with thrValNum when depEndBoo, else rmnValNum, keeping every other row.
+				}
 
 
 			}
