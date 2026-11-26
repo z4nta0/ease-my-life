@@ -370,6 +370,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 	const [ picPreStr, setPicPreStr ] = React.useState< string | null >( null ); // What: Picker Preview String And Setter. Why: The picker-animation stage should keep showing whichever style was last previewed, not the selected style, once its own cycle finishes. How: This is set by plaPicFun and, while non-null, overrides the selected pickAnim value passed to PicAniCom.
 
 
+
 	// #region plaCelFun
 
 	/**
@@ -397,13 +398,15 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 	const plaCelFun = ( newStyStr : string ) => { // What: Play Celebration Function. Why: Pressing Preview on a celebration style option needs to both select and immediately replay that style. How: This sets celStyStr to newStyStr, then bumps celTokNum to trigger CelPreCom's own replay effect.
 
 
-		setCelStyStr( newStyStr );                      // What: Celebration Style Set. Why: The stage needs to know which style to play. How: This writes newStyStr into celStyStr.
+		setCelStyStr( newStyStr ); // What: Celebration Style Set. Why: The stage needs to know which style to play. How: This writes newStyStr into celStyStr.
+
 		setCelTokNum( ( tokCurNum ) => tokCurNum + 1 ); // What: Celebration Token Bump. Why: A fresh token is what actually replays the stage, even for the same style twice. How: This increments celTokNum.
 
 
 	};
 
 	// #endregion plaCelFun
+
 
 
 	// #region plaPicFun
@@ -434,7 +437,8 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 	const plaPicFun = ( newStyStr : string ) => { // What: Play Pick Function. Why: Pressing Preview on a picker-animation style option needs to both select and immediately replay that style. How: This sets picPreStr and bumps picTokNum to trigger PicAniCom's own remount. // picPreStr keeps holding the previewed style after the animation ends, so the stage keeps its final frame instead of snapping to another style.
 
 
-		setPicPreStr( newStyStr );                      // What: Picker Preview Set. Why: The stage needs to know which style to play. How: This writes newStyStr into picPreStr.
+		setPicPreStr( newStyStr ); // What: Picker Preview Set. Why: The stage needs to know which style to play. How: This writes newStyStr into picPreStr.
+
 		setPicTokNum( ( tokCurNum ) => tokCurNum + 1 ); // What: Picker Token Bump. Why: A fresh token is what actually remounts PicAniCom, even for the same style twice. How: This increments picTokNum.
 
 
@@ -525,7 +529,6 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 			const basLinNum = ( scrConEle ? scrConEle.getBoundingClientRect().top : 0 ) + stiOffFun() + rhyPixFun( 'm02' ); // What: Base Line Number. Why: A section only counts as "reached" once its own top has scrolled up past this line. How: This adds the sticky offset plus an m02 rhythm step of margin to the scroll container's own top (or 0 for the window case). // Vertical Rhythm Base Minus 2 ~= 8.304px
 
-
 			let besIdeStr = secEntArr[ 0 ][ 0 ]; // What: Best Identifier String. Why: Some section must always end up active, defaulting to the very first one. How: This starts at the first entry's own id and is overwritten below as later, already-reached sections are found.
 
 
@@ -552,8 +555,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 		onScrEveFun(); // What: Initial Scroll Spy Call. Why: The rail should already reflect the right section on mount, without waiting for the first scroll event. How: This invokes onScrEveFun once, synchronously.
 
 		( scrConEle || window ).addEventListener( 'scroll', onScrEveFun, { passive : true } ); // What: Scroll Container Listener. Why: Most of the time there is a real appConMai scroller to listen to directly. How: This subscribes onScrEveFun to the container's own scroll event, or the window's if no container was found.
-
-		window.addEventListener( 'scroll', onScrEveFun, { passive : true } ); // What: Window Scroll Listener. Why: The spy also needs to run when the window itself scrolls instead of the container. How: This subscribes onScrEveFun to the window's own scroll event as well.
+		window.addEventListener( 'scroll', onScrEveFun, { passive : true } );                  // What: Window Scroll Listener. Why: The spy also needs to run when the window itself scrolls instead of the container. How: This subscribes onScrEveFun to the window's own scroll event as well.
 
 
 
@@ -561,8 +563,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 			( scrConEle || window ).removeEventListener( 'scroll', onScrEveFun ); // What: Scroll Container Listener Teardown. Why: This matches the addEventListener above so the listener does not outlive this run. How: This removes the same onScrEveFun reference from the same target.
-
-			window.removeEventListener( 'scroll', onScrEveFun ); // What: Window Scroll Listener Teardown. Why: This matches the addEventListener above so the listener does not outlive this run. How: This removes the same onScrEveFun reference from the window.
+			window.removeEventListener( 'scroll', onScrEveFun );                  // What: Window Scroll Listener Teardown. Why: This matches the addEventListener above so the listener does not outlive this run. How: This removes the same onScrEveFun reference from the window.
 
 
 		};
@@ -677,6 +678,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 		setActSecStr( secIdeStr ); // What: Active Section Update Call. Why: The rail should highlight the target section immediately, not wait for the scroll to finish. How: This writes secIdeStr into actSecStr.
 
+
 		skiSpyRef.current = true; // What: Skip Spy Set. Why: The scroll-spy handler must not fight this deliberate jump while it is still animating. How: This flags skiSpyRef true, checked as a guard at the top of onScrEveFun above.
 
 		// #endregion Spy Suppression
@@ -752,8 +754,10 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 
-		const medQueObj   = window.matchMedia( '(prefers-reduced-motion: reduce)' ); // What: Media Query Object. Why: The same query used for the initial value must be reused here so the listener matches. How: This is the live MediaQueryList the change listener below attaches to.
-		const onMotChaFun = () => setRedMotBoo( medQueObj.matches );                 // What: On Motion Change Function. Why: The OS's own reduced-motion setting can change at any time while the app is open. How: This updates redMotBoo to the media query's current match state whenever it fires a change event.
+		const medQueObj = window.matchMedia( '(prefers-reduced-motion: reduce)' ); // What: Media Query Object. Why: The same query used for the initial value must be reused here so the listener matches. How: This is the live MediaQueryList the change listener below attaches to.
+
+
+		const onMotChaFun = () => setRedMotBoo( medQueObj.matches ); // What: On Motion Change Function. Why: The OS's own reduced-motion setting can change at any time while the app is open. How: This updates redMotBoo to the media query's current match state whenever it fires a change event.
 
 
 		if ( medQueObj.addEventListener ) medQueObj.addEventListener( 'change', onMotChaFun ); // What: Modern Subscribe Call. Why: Current browsers subscribe to a media query through addEventListener. How: This registers onMotChaFun for change events when that method exists.
@@ -832,6 +836,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 	}, [] ); // What: Effect Dependency Array. Why: This effect only ever needs to subscribe once, on mount. How: An empty array means it never re-subscribes; NOT_NAM_OBJ itself is a stable module-level import.
 
 
+
 	const onRunChaFun = ( newTimStr : string ) => { // What: On Run Change Function. Why: Changing the run-time is a deliberate gesture this section can ask notification permission from. How: This saves the new run time, then (if supported) calls askOncFun, which prompts only until the user has answered.
 
 
@@ -842,6 +847,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 	};
+
 
 
 	const enaNotFun = () => { if ( NOT_NAM_OBJ ) NOT_NAM_OBJ.reqPerFun().then( () => setNotPerStr( NOT_NAM_OBJ.perCheFun() ) ); }; // What: Enable Notification Function. Why: The notify-me row's own explicit Enable button needs a direct way to (re-)request permission. How: This calls NOT_NAM_OBJ.reqPerFun, refreshing notPerStr once it resolves.
@@ -900,6 +906,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 			mouAliBoo = false; // What: Mount Alive Clear. Why: A status read still in flight must not write state after unmount. How: This flips mouAliBoo false, checked before every write.
+
 
 			if ( pwaOffFun ) pwaOffFun(); // What: Progressive-Web-App Unsubscribe Call. Why: The subscription must not outlive this component. How: This calls pwaOffFun whenever one was actually created.
 
@@ -996,6 +1003,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 	};
 
 
+
 	const onProDatFun = async () => { // What: On Protect Data Function. Why: The Protect Data button's own click handler needs to run the real persistence request and report its outcome. How: This awaits PWA_NAM_OBJ.askPerFun(), sets perMesObj accordingly, then refreshes the storage status row.
 
 
@@ -1070,10 +1078,12 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 		setResLeaBoo( true ); // What: Reset Leaving Flag Set. Why: This is what actually triggers the leave animation's own CSS class. How: This flags resLeaBoo true.
 
+
 		setTimeout( () => { // What: Delayed Close Call. Why: The confirm pair must not actually unmount until its own leave animation has had time to play. How: This waits out the exit's base duration step, then closes the confirm and clears the leaving flag together.
 
 
 			setConResBoo( false ); // What: Confirm Close. Why: The leave animation has finished, so the confirm pair can unmount. How: This flips conResBoo back to false.
+
 			setResLeaBoo( false ); // What: Reset Leaving Clear. Why: The confirm pair is gone, so nothing is leaving anymore. How: This flips resLeaBoo back to false.
 
 
@@ -1084,6 +1094,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 	useEscCanFun( conResBoo && !resLeaBoo, cloResFun ); // What: Escape Cancel Function. Why: Every confirmation in this tab backs out on Escape, and the reset confirm is no exception. How: This calls useEscCanFun, active only while the confirm is open and not already leaving, invoking cloResFun. // Escape backs out of the reset confirmation, like the other confirms.
+
 
 
 	// #region resRunFun
@@ -1122,7 +1133,6 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 		setResBusBoo( true ); // What: Busy Mark. Why: The buttons wait while the account part runs. How: This disables them.
 
 
-
 		const accOkaBoo = await accSynObj.wipAccFun( cldDelBoo ); // What: Account Okay Boolean. Why: A failed sign-out or deletion means nothing should be reset. How: This runs the account part and reads whether it worked.
 
 
@@ -1138,14 +1148,18 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 		if ( onNavHomFun ) onNavHomFun(); // What: Navigate Home Call. Why: The post-reset welcome modal's own tour anchors only exist on the Today tab. How: This calls onNavHomFun, if provided, before the wipe itself.
 
+
+
 		actStoObj.wipAppFun(); // What: Wipe App Call. Why: This is the actual store mutation that resets every piece of data. How: This clears storage and reloads the app.
 
 
 
 		// #region Reset Result
 
-		setConResBoo( false );             // What: Confirm Close. Why: The confirm pair's job is done. How: This flips conResBoo back to false.
-		setResLeaBoo( false );             // What: Reset Leaving Clear. Why: No leave animation should linger after a real reset. How: This flips resLeaBoo back to false.
+		setConResBoo( false ); // What: Confirm Close. Why: The confirm pair's job is done. How: This flips conResBoo back to false.
+
+		setResLeaBoo( false ); // What: Reset Leaving Clear. Why: No leave animation should linger after a real reset. How: This flips resLeaBoo back to false.
+
 		setResMesStr( 'All data reset.' ); // What: Reset Message Set. Why: The row should confirm the reset on screen. How: This writes a fixed confirmation into resMesStr.
 
 		annStaFun( 'All data reset.' ); // What: Reset Announce Call. Why: A screen-reader user needs to hear the reset happened too. How: This announces a fixed confirmation.
@@ -1171,6 +1185,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 		resFocRef.current = false; // What: Reset Focus Flag Clear. Why: This restore should only ever fire once per close. How: This clears resFocRef back to false immediately, before the focus call below.
+
 
 		if ( resButRef.current ) resButRef.current.focus(); // What: Reset Button Focus Call. Why: This is the actual focus restoration, back to the row's own Reset button. How: This focuses resButRef's own current element, if it is mounted.
 
@@ -1253,6 +1268,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 			dowLinEle.click(); // What: Download Click Call. Why: This is the actual trigger that starts the file download. How: This calls click() on the never-inserted dowLinEle. // Never put the anchor in the document: appending it and clicking it is what moved focus to <body>. A detached anchor downloads identically. Focus is then re-asserted on the button, so if the browser's download UI does not grab it, focus stays somewhere meaningful.
 
+
 			if ( expButRef.current ) expButRef.current.focus(); // What: Export Button Focus Call. Why: Focus should land somewhere meaningful even if the browser's own download UI does not claim it. How: This focuses expButRef's own current element, if mounted.
 
 
@@ -1275,6 +1291,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 		const impFilObj = chaEveObj.target.files && chaEveObj.target.files[ 0 ]; // What: Import File Object. Why: The native file input may have no file chosen at all, such as a cancelled dialog. How: This reads the first (and only) selected file, or undefined.
+
 
 		chaEveObj.target.value = ''; // What: File Input Reset. Why: Re-selecting the exact same file later must still fire a fresh change event. How: This clears the native input's own value back to empty.
 
@@ -1314,7 +1331,6 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 				console.warn( errCatObj ); // What: Error Warning Call. Why: A real failure here should stay visible to anyone debugging. How: This logs the caught error as a console warning.
 
-
 				setPenImpObj( null ); // What: Pending Import Clear. Why: A failed parse must not leave a stale pending confirmation around. How: This clears penImpObj back to null.
 
 				setImpMesObj( { okaBoo : false, texStr : 'That file couldn’t be read as a backup.' } ); // What: Import Failure Message. Why: The user needs to know clearly that this specific file did not work. How: This sets impMesObj to a fixed failure message.
@@ -1349,7 +1365,8 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 		if ( redMotFun() ) { // What: Reduced Motion Guard. Why: A user who prefers reduced motion should see the confirm pair close immediately, not play a leave animation. How: This closes the confirm immediately and bails out whenever redMotFun() reports true.
 
 
-			setPenImpObj( null );  // What: Pending Import Clear. Why: The confirm pair should close immediately under reduced motion. How: This clears penImpObj back to null.
+			setPenImpObj( null ); // What: Pending Import Clear. Why: The confirm pair should close immediately under reduced motion. How: This clears penImpObj back to null.
+
 			setImpLeaBoo( false ); // What: Import Leaving Clear. Why: Nothing is animating out, so no leave flag should linger. How: This flips impLeaBoo back to false.
 
 
@@ -1363,10 +1380,12 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 		setImpLeaBoo( true ); // What: Import Leaving Flag Set. Why: This is what actually triggers the leave animation's own CSS class. How: This flags impLeaBoo true.
 
+
 		setTimeout( () => { // What: Delayed Close Call. Why: The confirm pair must not actually unmount until its own leave animation has had time to play. How: This waits out the exit's base duration step, then clears the pending import and the leaving flag together.
 
 
-			setPenImpObj( null );  // What: Pending Import Clear. Why: The leave animation has finished, so the confirm pair can unmount. How: This clears penImpObj back to null.
+			setPenImpObj( null ); // What: Pending Import Clear. Why: The leave animation has finished, so the confirm pair can unmount. How: This clears penImpObj back to null.
+
 			setImpLeaBoo( false ); // What: Import Leaving Clear. Why: The confirm pair is gone, so nothing is leaving anymore. How: This flips impLeaBoo back to false.
 
 
@@ -1374,6 +1393,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 	};
+
 
 
 	const runImpFun = () => { // What: Run Import Function. Why: Confirming the pending import needs to actually replace all data and report success. How: This calls actStoObj.impDatFun with the staged backup, announces and reports success, then closes the confirmation.
@@ -1393,6 +1413,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 	};
+
 
 
 	const canImpFun = () => { // What: Cancel Import Function. Why: Cancelling, by button or Escape, should discard the staged backup and tell the user nothing was imported. How: This announces the cancellation, then closes the confirmation the same way a successful import does.
@@ -1421,6 +1442,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 		impFocRef.current = false; // What: Import Focus Flag Clear. Why: This restore should only ever fire once per close. How: This clears impFocRef back to false immediately, before the focus call below.
+
 
 		if ( impButRef.current ) impButRef.current.focus(); // What: Import Button Focus Call. Why: This is the actual focus restoration, back to the row's own Import button. How: This focuses impButRef's own current element, if it is mounted.
 
@@ -1556,6 +1578,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 							</defs>
 
+
 							<g
 								style={{
 									stroke      : 'var(--acc-tin-col)', // Accent Tint Color = oklch( 0.95 0.025 250 )
@@ -1617,6 +1640,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 					</button>
+
 
 
 					<div className={ cssModObj.heaTitDiv }>{ /* What: Header Title Div Element. Why: The page title needs its own small wrapper. How: This wraps the h1 title below. */ }
@@ -1727,6 +1751,8 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 						</div>
 
 						<p className={ cssModObj.secSubPar }>Control the appearance of Ease My life, including colors, animations and tab placement.</p>{ /* What: Section Sub Paragraph Element. Why: Every section has its own short intro line beneath its heading. How: This renders the fixed intro copy for Appearance. */ }
+
+
 
 						<div
 							className={ cssModObj.sysPreDiv }
@@ -1840,9 +1866,9 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 									radOptArr={ [ // What: Celebration Option Array. Why: The celebration picker needs one row per supported completion style. How: Each entry follows StyRadCom's own { valStr, labStr, hinStr } option shape.
 
 
-										{ labStr : 'Confetti', valStr : 'confetti', hinStr : 'A burst of accent-colored confetti drifts out across your cards.' }, // What: Confetti Option Object. Why: This is the default celebration style. How: This names and describes the confetti burst.
-										{ labStr : 'Ripple',   valStr : 'ripple',   hinStr : 'The progress ring ripples, and each card exhales in turn.' },        // What: Ripple Option Object. Why: This is a quieter alternative to confetti. How: This names and describes the ring ripple.
-										{ labStr : 'Sparkle',  valStr : 'sparkle',  hinStr : 'Soft accent-colored sparkles twinkle briefly across your cards.' }   // What: Sparkle Option Object. Why: This is a softer alternative to confetti. How: This names and describes the sparkle twinkle.
+										{ hinStr : 'A burst of accent-colored confetti drifts out across your cards.', labStr : 'Confetti', valStr : 'confetti' }, // What: Confetti Option Object. Why: This is the default celebration style. How: This names and describes the confetti burst.
+										{ hinStr : 'The progress ring ripples, and each card exhales in turn.',        labStr : 'Ripple',   valStr : 'ripple'   }, // What: Ripple Option Object. Why: This is a quieter alternative to confetti. How: This names and describes the ring ripple.
+										{ hinStr : 'Soft accent-colored sparkles twinkle briefly across your cards.',  labStr : 'Sparkle',  valStr : 'sparkle'  }  // What: Sparkle Option Object. Why: This is a softer alternative to confetti. How: This names and describes the sparkle twinkle.
 
 
 									] }
@@ -1864,6 +1890,8 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 						</div>
+
+
 
 						<div
 							className={ cssModObj.picAniDiv }
@@ -1893,9 +1921,9 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 									radOptArr={ [ // What: Picker Animation Option Array. Why: The picker-animation picker needs one row per supported reveal style. How: Each entry follows StyRadCom's own { valStr, labStr, hinStr } option shape.
 
 
-										{ labStr : 'Reel',      valStr : 'reel',      hinStr : 'Candidates cycle past like a slot-machine reel before landing on the pick.' }, // What: Reel Option Object. Why: This is the default reveal style. How: This names and describes the slot-machine reel.
-										{ labStr : 'Spotlight', valStr : 'spotlight', hinStr : 'A spotlight sweeps across the candidates and settles on the pick.' },          // What: Spotlight Option Object. Why: This is an alternative reveal that sweeps a spotlight across the candidates. How: This names and describes the sweeping spotlight.
-										{ labStr : 'Dissolve',  valStr : 'dissolve',  hinStr : 'Candidates crossfade in place, dissolving into the final pick.' }              // What: Dissolve Option Object. Why: This is the calmest reveal style. How: This names and describes the in-place crossfade.
+										{ hinStr : 'Candidates cycle past like a slot-machine reel before landing on the pick.', labStr : 'Reel',      valStr : 'reel'      }, // What: Reel Option Object. Why: This is the default reveal style. How: This names and describes the slot-machine reel.
+										{ hinStr : 'A spotlight sweeps across the candidates and settles on the pick.',          labStr : 'Spotlight', valStr : 'spotlight' }, // What: Spotlight Option Object. Why: This is an alternative reveal that sweeps a spotlight across the candidates. How: This names and describes the sweeping spotlight.
+										{ hinStr : 'Candidates crossfade in place, dissolving into the final pick.',             labStr : 'Dissolve',  valStr : 'dissolve'  }  // What: Dissolve Option Object. Why: This is the calmest reveal style. How: This names and describes the in-place crossfade.
 
 
 									] }
@@ -1925,6 +1953,8 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 						</div>
+
+
 
 						<div
 							className={ cssModObj.setLayDiv }
@@ -2017,6 +2047,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 					</section>
+
 
 
 					<section
@@ -2148,6 +2179,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 							</div>
 
 
+
 							{ daiModStr === 'auto' && notPerStr !== 'unsupported' && ( // What: Notify Row Visibility Check. Why: The notify-me row only makes sense while the generator actually runs automatically, and only in an environment that supports notifications at all. How: This renders the whole row only while both conditions hold.
 
 
@@ -2246,6 +2278,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 					</section>
 
 
+
 					<section
 						ref={ ( secCurEle ) => { secMapRef.current[ 'holidays' ] = secCurEle; } } // What: Section Reference Callback. Why: The rail's scroll tracking and jump links look each section up by its id. How: This writes the section's element into secMapRef under its 'holidays' key.
 
@@ -2280,6 +2313,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 					</section>
+
 
 
 					<section
@@ -2387,6 +2421,8 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 								</div>
 
+
+
 								<div className={ cssModObj.stoActDiv }>{ /* What: Storage Actions Div Element. Why: The Install and Protect Data buttons need their own grouping, apart from the info block. How: This conditionally renders whichever of the 3 buttons currently applies. */ }
 
 
@@ -2445,6 +2481,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 							</div>
 
 
+
 							{ insStaStr === 'installed' && ( // What: Already Installed Note Check. Why: A user viewing this in a plain browser tab, while an installed copy already exists, should be pointed at that installed copy instead. How: This renders the note only while insStaStr is 'installed'.
 
 
@@ -2499,8 +2536,8 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 							) }
 
 
-							{ iosInsBoo && ( // What: iOS Install Note Check. Why: iOS/iPadOS need their own distinct install instructions and data-migration warning. How: This renders the note only while iosInsBoo is true.
 
+							{ iosInsBoo && ( // What: iOS Install Note Check. Why: iOS/iPadOS need their own distinct install instructions and data-migration warning. How: This renders the note only while iosInsBoo is true.
 
 
 								<InsRowCom
@@ -2513,8 +2550,8 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 							) }
 
 
-							{ macInsBoo && ( // What: Mac Install Note Check. Why: macOS Safari needs its own distinct install instructions and data-migration warning. How: This renders the note only while macInsBoo is true.
 
+							{ macInsBoo && ( // What: Mac Install Note Check. Why: macOS Safari needs its own distinct install instructions and data-migration warning. How: This renders the note only while macInsBoo is true.
 
 
 								<InsRowCom
@@ -2525,6 +2562,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 							) }
+
 
 
 							<div
@@ -2599,6 +2637,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 							</div>
+
 
 
 							<div
@@ -2710,6 +2749,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 							</div>
 
 
+
 							<div
 								className={` ${ cssModObj.resRowDiv }   ${ cssModObj.resRowDivDanger } `}
 
@@ -2756,10 +2796,9 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 										<ButBasCom
 											ref={ resConRef }
 
+											disabled={ resBusBoo }
 											kinValStr='danger'
 											sizValStr='sm'
-
-											disabled={ resBusBoo }
 
 											aria-describedby='resDesSpa'
 
@@ -2855,6 +2894,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 					</section>
 
 
+
 					<section
 						ref={ ( secCurEle ) => { secMapRef.current[ 'account' ] = secCurEle; } } // What: Section Reference Callback. Why: The rail's scroll tracking and jump links look each section up by its id. How: This writes the section's element into secMapRef under its 'account' key.
 
@@ -2872,10 +2912,13 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 						</div>
 
+
+
 						<AccSecCom accSynObj={ accSynObj } />{ /* What: Account Section Component. Why: Signing in and sync have their own component, since they hold their own state and forms. How: This renders the Account section's content, driven by accSynObj. */ }
 
 
 					</section>
+
 
 
 					<section
@@ -3042,6 +3085,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 					</section>
 
 
+
 					<section
 						ref={ ( secCurEle ) => { secMapRef.current[ 'legal' ] = secCurEle; } } // What: Section Reference Callback. Why: The rail's scroll tracking and jump links look each section up by its id. How: This writes the section's element into secMapRef under its 'legal' key.
 
@@ -3068,7 +3112,6 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 						<CarSurCom>{ /* What: Card Surface Component. Why: Both document rows share one bordered container. How: This wraps the Privacy Policy row and the Terms of Service row. */ }
 
 
-
 							<LegRowCom
 								className={ cssModObj.priRowDiv }
 
@@ -3092,7 +3135,6 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 								onClick={ () => setLegDocStr( 'terms' ) }
 							/>{ /* What: Legal Row Component. Why: The Terms of Service needs the tab's usual info-plus-action row, with a View button. How: This renders the name, its description, and a View button that sets legDocStr to 'terms'. Its data-element-name-hook is read by help mode. */ }
-
 
 
 						</CarSurCom>
