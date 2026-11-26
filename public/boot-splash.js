@@ -111,6 +111,7 @@
 
 		disDonBoo = true; // What: Dismissal Done Set. Why: Any later call should see the fade already started. How: This flips the flag before anything else happens.
 
+
 		splRooEle.setAttribute( 'data-splash-hide-active', '' ); // What: Hide Attribute Set. Why: The splash's CSS fades it out while this attribute is present. How: This sets it as a presence-only attribute.
 
 		setTimeout( () => splRooEle.remove(), 460 ); // What: Removal Timeout. Why: The faded splash should leave the page entirely once its fade is done. How: This removes it 460ms later, just after the .42s fade in index.html's booSplDiv rule ends.
@@ -143,6 +144,7 @@
 
 
 			cycDonBoo = true; // What: Cycle Done Set. Why: The equation has now finished assembling. How: This flips the flag the fade waits on.
+
 
 			tryHidFun(); // What: Try Hide Call. Why: The app may already have mounted. How: This starts the fade if it has.
 
@@ -183,6 +185,7 @@
 
 
 		appMouBoo = true; // What: App Mounted Set. Why: The app has now mounted. How: This flips the flag the fade waits on.
+
 
 		tryHidFun(); // What: Try Hide Call. Why: The equation may already have finished. How: This starts the fade if it has.
 

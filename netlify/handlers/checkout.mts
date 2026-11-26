@@ -85,7 +85,6 @@ async function cheSerFun ( reqCurObj : Request, netCotObj : NetCotTyp ) : Promis
 	const ideTokStr = ( reqCurObj.headers.get( 'authorization' ) || '' ).replace( /^Bearer\s*/i, '' ).trim(); // What: Identifier Token String. Why: The caller proves who they are with their Firebase token. How: This reads it from the Authorization header.
 
 
-
 	if ( !ideTokStr ) return errResFun( 'Sign in first.', 401 ); // What: Missing Token Guard. Why: Only a signed-in person can buy. How: This refuses a request without a token.
 
 
@@ -121,7 +120,6 @@ async function cheSerFun ( reqCurObj : Request, netCotObj : NetCotTyp ) : Promis
 	const isaLivBoo = isaLivFun( netCotObj.deploy.context ); // What: Is-A Live Boolean. Why: Only production uses live Polar. How: This checks the deploy context.
 	const polTokStr = process.env.POLAR_ACCESS_TOKEN;        // What: Polar Token String. Why: Polar's API needs the organization's token. How: This reads the deploy's secret.
 	const proIdeStr = isaLivBoo ? PRO_LIV_STR : PRO_SAN_STR; // What: Product Identifier String. Why: Each Polar has its own copy of the product. How: This picks this deploy's.
-
 
 
 	if ( !polTokStr || !proIdeStr ) return errResFun( "Checkout isn't set up on this version of the site yet.", 503 ); // What: Setup Guard. Why: A preview without the sandbox set up can't sell anything. How: This says so.
@@ -160,7 +158,6 @@ async function cheSerFun ( reqCurObj : Request, netCotObj : NetCotTyp ) : Promis
 
 
 	} );
-
 
 
 	if ( !polResObj.ok ) { // What: Polar Failure Check. Why: Polar refusing is worth logging and explaining. How: This logs Polar's reply and answers 502.

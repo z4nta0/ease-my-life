@@ -177,10 +177,7 @@ async function renCarFun ( carDirStr : string, outPatStr : string ) : Promise< v
 
 	await capPagObj.locator( '#carSquDiv' ).screenshot( { path : outPatStr } ); // What: Card Screenshot Call. Why: This is the image itself. How: This captures the card element as a PNG.
 
-
-
 	await broInsObj.close(); // What: Browser Close Call. Why: The render is done. How: This closes Chromium.
-
 	await vitSerObj.close(); // What: Server Close Call. Why: The render is done. How: This stops Vite.
 
 

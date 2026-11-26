@@ -76,13 +76,11 @@ async function ordAccFun ( ordCurObj : PolOrdTyp ) : Promise< string | null > {
 	const tagUidStr = ordUidFun( ordCurObj ); // What: Tagged UID String. Why: A checkout from the app tags its account. How: This reads the tag.
 
 
-
 	if ( tagUidStr ) return tagUidStr; // What: Tagged Guard. Why: The tag names the account directly. How: This returns it.
 
 
 
 	const buyEmaStr = ordCurObj.customer?.email; // What: Buyer Email String. Why: An untagged order can still be matched by its email. How: This reads it.
-
 
 
 	if ( !buyEmaStr ) return null; // What: No Email Guard. Why: Without a tag or an email, nothing names the account. How: This returns null.
@@ -138,17 +136,12 @@ async function webSerFun ( reqCurObj : Request, netCotObj : NetCotTyp ) : Promis
 	const webSecStr = process.env.POLAR_WEBHOOK_SECRET; // What: Webhook Secret String. Why: Signatures are checked against this deploy's secret. How: This reads it.
 
 
-
 	if ( !webSecStr ) return new Response( 'Webhook not set up.', { status : 503 } ); // What: Setup Guard. Why: Without a secret, nothing can be trusted. How: This refuses.
 
 
 
-	const bodTexStr = await reqCurObj.text(); // What: Body Text String. Why: The signature covers the exact text. How: This reads it before parsing.
-
-
-
+	const bodTexStr = await reqCurObj.text();                               // What: Body Text String. Why: The signature covers the exact text. How: This reads it before parsing.
 	const verFaiStr = verWebFun( bodTexStr, reqCurObj.headers, webSecStr ); // What: Verify Failure String. Why: Only Polar may change an account's claim. How: This checks the signature, giving the reason it failed or null.
-
 
 
 	if ( verFaiStr ) { // What: Signature Check. Why: A refused webhook should say why. How: This logs the reason with the secret's length, never the secret, and refuses.
@@ -169,7 +162,8 @@ async function webSerFun ( reqCurObj : Request, netCotObj : NetCotTyp ) : Promis
 
 	// #region Event Classification
 
-	const webEveObj : { data : PolOrdTyp, type : string } = JSON.parse( bodTexStr );               // What: Webhook Event Object. Why: The event's type and order decide what happens. How: This parses the body.
+	const webEveObj : { data : PolOrdTyp, type : string } = JSON.parse( bodTexStr ); // What: Webhook Event Object. Why: The event's type and order decide what happens. How: This parses the body.
+
 	const proIdeStr = isaLivFun( netCotObj.deploy.context ) ? PRO_LIV_STR : PRO_SAN_STR;           // What: Product Identifier String. Why: Only the sync product unlocks sync. How: This picks this deploy's product.
 	const paiNowBoo = webEveObj.type === 'order.paid';                                             // What: Paid Now Boolean. Why: A payment sets the claim. How: This is true for order.paid.
 	const proMatBoo = ( webEveObj.data.product_id || webEveObj.data.product?.id ) === proIdeStr;   // What: Product Match Boolean. Why: Only the sync product unlocks sync. How: This compares the order's product, read from either of the fields Polar sends it in.
@@ -192,7 +186,6 @@ async function webSerFun ( reqCurObj : Request, netCotObj : NetCotTyp ) : Promis
 	const accUidStr = await ordAccFun( webEveObj.data ); // What: Account UID String. Why: The claim belongs on the buyer's account. How: This finds it.
 
 
-
 	if ( !accUidStr ) { // What: No Account Check. Why: A purchase whose account can't be found needs a person's attention, not endless retries. How: This logs the order and acknowledges it.
 
 
@@ -213,7 +206,6 @@ async function webSerFun ( reqCurObj : Request, netCotObj : NetCotTyp ) : Promis
 
 	const admAutObj = admAutFun();                          // What: Admin Authentication Object. Why: The claim is set through it. How: This gets the service.
 	const accRcdObj = await admAutObj.getUser( accUidStr ); // What: Account Record Object. Why: Other claims must survive. How: This reads the account's current claims.
-
 
 
 	await admAutObj.setCustomUserClaims( accUidStr, { ...accRcdObj.customClaims, paid : paiNowBoo } ); // What: Claim Write Call. Why: The paid claim follows the order. How: This sets it true on payment and false on a full refund, keeping other claims.
