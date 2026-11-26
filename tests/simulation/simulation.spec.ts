@@ -154,7 +154,6 @@ const cliCheFun = async ( curPagObj : Page, carLisLoc : Locator, couDonFun : ( s
 	const butCurLoc = carLisLoc.locator( `${ CHE_BUT_STR }[aria-pressed="false"]` ).first(); // What: Button Current Locator. Why: Only unchecked cards are clicked. How: This finds the first one's check button.
 
 
-
 	if ( !await butCurLoc.count() ) return null; // What: Nothing Left Return. Why: The list is done. How: This returns null.
 
 
@@ -172,7 +171,6 @@ const cliCheFun = async ( curPagObj : Page, carLisLoc : Locator, couDonFun : ( s
 	// #region Check-Off Click
 
 	await butHanObj.click(); // What: Check Click Call. Why: Check-offs go through the real button. How: This clicks it.
-
 
 
 	const aftStaObj = await waiStaFun( curPagObj, ( staAppObj ) => couDonFun( staAppObj ) === preCouNum + 1, 'check-off saved' ); // What: After State Object. Why: The check compares around the click. How: This waits for the count to rise and reads the state.
@@ -228,7 +226,6 @@ const uniCarFun = async ( curPagObj : Page, staAppObj : StaAppTyp, conTesFun : (
 	const namCouMap = new Map< string, number >(); // What: Name Count Map. Why: Only a unique name identifies a card. How: This counts each shown name.
 
 
-
 	for ( const ariLabStr of await curPagObj.locator( `${ ENT_CAR_STR } ${ CHE_BUT_STR }` ).evaluateAll( ( butEleArr ) => butEleArr.map( ( butDomEle ) => butDomEle.getAttribute( 'aria-label' ) ) ) ) namCouMap.set( namLabFun( ariLabStr ), ( namCouMap.get( namLabFun( ariLabStr ) ) ?? 0 ) + 1 ); // What: Name Count Loop. Why: Every card's name is counted. How: This reads each check button's label.
 
 
@@ -251,8 +248,9 @@ const uniCarFun = async ( curPagObj : Page, staAppObj : StaAppTyp, conTesFun : (
 		return { // What: Card Return. Why: The caller clicks within this card. How: This returns the card holding the matching button, with its entry.
 
 
-			carLoc : curPagObj.locator( ENT_CAR_STR ).filter( { has : curPagObj.locator( `${ CHE_BUT_STR }[aria-label="Mark ${ namTexStr } complete"]` ) } ), // What: Card Locator. Why: The caller clicks within this card. How: This finds the card holding the entry's check button.
-			curEntObj // What: Current Entry Object. Why: The caller checks the click against this entry. How: This passes the qualifying entry.
+			curEntObj, // What: Current Entry Object. Why: The caller checks the click against this entry. How: This passes the qualifying entry.
+
+			carLoc : curPagObj.locator( ENT_CAR_STR ).filter( { has : curPagObj.locator( `${ CHE_BUT_STR }[aria-label="Mark ${ namTexStr } complete"]` ) } ) // What: Card Locator. Why: The caller clicks within this card. How: This finds the card holding the entry's check button.
 
 
 		};
@@ -340,7 +338,6 @@ const runDayFun = async ( curPagObj : Page, dayIsoStr : string, dayIndNum : numb
 		const proRolObj = proRolMap.get( curConObj.id ) || { firNum : 0, namStr : curConObj.name, proSumNum : 0, rolNum : 0, varSumNum : 0 };                                                       // What: Probability Roll Object. Why: Rolls accumulate across days. How: This reads or starts the tally.
 
 
-
 		proRolMap.set( curConObj.id, { // What: Tally Update. Why: The fire rate is compared with the expected sum. How: This adds the roll and its odds.
 
 
@@ -361,8 +358,9 @@ const runDayFun = async ( curPagObj : Page, dayIsoStr : string, dayIndNum : numb
 	traDayArr.push({ // What: Trace Push. Why: Two runs are compared day by day. How: This records the day's entries, conditionals, and reminders.
 
 
-		conMapObj : Object.fromEntries( genStaObj.conditionals.map( ( curConObj ) => [ curConObj.id, [ curConObj.triggered, curConObj.value ] ] ) ),                                // What: Conditional Map Object. Why: Each conditional's state is compared. How: This maps each id to its triggered flag and value.
 		dayIsoStr, // What: Day ISO String. Why: Days are matched by date. How: This records the simulated day.
+
+		conMapObj : Object.fromEntries( genStaObj.conditionals.map( ( curConObj ) => [ curConObj.id, [ curConObj.triggered, curConObj.value ] ] ) ),                                // What: Conditional Map Object. Why: Each conditional's state is compared. How: This maps each id to its triggered flag and value.
 		entKeyArr : genStaObj.today.entries.map( ( curEntObj ) => `${ curEntObj.kind || 'pick' }:${ curEntObj.pickerId || curEntObj.conditionalId }:${ curEntObj.itemId || '' }` ), // What: Entry Key Array. Why: Each entry is compared by what it is. How: This builds a key from its kind, source, and item.
 		remIdeArr : genStaObj.tasks.filter( ( curTasObj ) => remVisFun( curTasObj, genStaObj, dayIsoStr ) ).map( ( curTasObj ) => curTasObj.id )                                    // What: Reminder Identifier Array. Why: The shown reminders are compared. How: This lists the visible reminders' ids.
 
@@ -379,7 +377,6 @@ const runDayFun = async ( curPagObj : Page, dayIsoStr : string, dayIndNum : numb
 	const shoRemArr = ( await curPagObj.locator( `${ REM_CAR_STR } ${ CHE_BUT_STR }` ).evaluateAll( ( butEleArr ) => butEleArr.map( ( butDomEle ) => butDomEle.getAttribute( 'aria-label' ) ) ) ).map( namLabFun ).sort(); // What: Shown Reminder Array. Why: The comparison reads what Today shows. How: This reads every reminder card's name.
 
 
-
 	if ( JSON.stringify( expRemArr ) !== JSON.stringify( shoRemArr ) ) issMesArr.push( `${ dayIsoStr } reminders: shown ${ JSON.stringify( shoRemArr ) }, expected ${ JSON.stringify( expRemArr ) }` ); // What: Reminder Visibility Report. Why: A missing or extra reminder is a failure. How: This reports both lists.
 
 	// #endregion Reminder Visibility Check
@@ -394,16 +391,13 @@ const runDayFun = async ( curPagObj : Page, dayIsoStr : string, dayIndNum : numb
 		const skiCarObj = await uniCarFun( curPagObj, ( await reaStaFun( curPagObj ) )!, ( curEntObj ) => ( genStaObj.pickers.find( ( curPicObj ) => curPicObj.id === curEntObj.pickerId )?.cadence || 'daily' ) === 'daily' ); // What: Skip Card Object. Why: The skip needs a known daily pick. How: This finds one with a unique name. // What: Non-Null Note. Why: The day's list was already saved. How: The ! tells TypeScript a state exists.
 
 
-
 		if ( skiCarObj ) { // What: Skip Branch. Why: A day without a qualifying pick skips nothing. How: This runs only when one was found.
 
 
 			const preIteStr = JSON.stringify( ( await reaStaFun( curPagObj ) )!.items ); // What: Previous Items String. Why: Skipping an undone entry changes no item. How: This records the items. // What: Non-Null Note. Why: The day's list was already saved. How: The ! tells TypeScript a state exists.
 
 
-
 			await skiCarObj.carLoc.locator( '[aria-label="Skip"]' ).click(); // What: Skip Click Call. Why: Skips go through the real button. How: This clicks the card's Skip.
-
 
 
 			const aftStaObj = await waiStaFun( curPagObj, ( staAppObj ) => !staAppObj.today.entries.some( ( curEntObj ) => curEntObj.eid === skiCarObj.curEntObj.eid ), 'entry skipped' ); // What: After State Object. Why: The skip is checked once saved. How: This waits for the entry to leave the list.
@@ -432,12 +426,10 @@ const runDayFun = async ( curPagObj : Page, dayIsoStr : string, dayIndNum : numb
 		const rolCarObj = await uniCarFun( curPagObj, ( await reaStaFun( curPagObj ) )!, ( curEntObj ) => rolModArr.includes( genStaObj.pickers.find( ( curPicObj ) => curPicObj.id === curEntObj.pickerId )?.mode || '' ) ); // What: Roll Card Object. Why: The re-roll needs a known pick of the day's roll modes. How: This finds one with a unique name. // What: Non-Null Note. Why: The day's list was already saved. How: The ! tells TypeScript a state exists.
 
 
-
 		if ( rolCarObj ) { // What: Re-Roll Branch. Why: A day without a qualifying pick re-rolls nothing. How: This runs only when one was found.
 
 
 			await rolCarObj.carLoc.locator( '[aria-label="Re-Roll"]' ).click(); // What: Re-Roll Click Call. Why: Re-rolls go through the real button. How: This clicks the card's Re-Roll.
-
 
 
 			const aftStaObj = await waiStaFun( curPagObj, ( staAppObj ) => staAppObj.pickLog.some( ( logRowObj ) => logRowObj.eid === rolCarObj.curEntObj.eid && logRowObj.source === 'reroll' ), 're-roll saved' ); // What: After State Object. Why: The re-roll is checked once saved. How: This waits for the new row.
@@ -445,7 +437,6 @@ const runDayFun = async ( curPagObj : Page, dayIsoStr : string, dayIndNum : numb
 			const rolEntObj = aftStaObj.today.entries.find( ( curEntObj ) => curEntObj.eid === rolCarObj.curEntObj.eid );                                                                                            // What: Roll Entry Object. Why: The entry now holds the new pick. How: This looks it up.
 			const rejMisBoo = rolRowArr.filter( ( logRowObj ) => logRowObj.outcome === 'rejected' ).length !== 1;                                                                                                    // What: Rejected Mismatch Boolean. Why: Exactly one row is rejected. How: This checks the rejected count isn't 1.
 			const newMisBoo = rolRowArr.filter( ( logRowObj ) => !logRowObj.outcome && logRowObj.source === 'reroll' ).length !== 1;                                                                                 // What: New Mismatch Boolean. Why: Exactly one new reroll row is live. How: This checks the live reroll count isn't 1.
-
 
 
 			if ( rejMisBoo || newMisBoo || !rolEntObj || rolEntObj.done || !rolEntObj.pending || rolEntObj.pending.pickedId !== rolEntObj.itemId ) issMesArr.push( `${ dayIsoStr } re-roll: rows ${ JSON.stringify( rolRowArr ) }` ); // What: Re-Roll Report. Why: One row is rejected, one new reroll row is live, and the entry holds an undone new pick. How: This reports anything else.
@@ -481,22 +472,16 @@ const runDayFun = async ( curPagObj : Page, dayIsoStr : string, dayIndNum : numb
 		} );
 
 
-
 		if ( skiTasObj ) { // What: Reminder Skip Branch. Why: A day without one skips nothing. How: This runs only when one was found.
 
 
 			await curPagObj.locator( REM_CAR_STR ).filter( { has : curPagObj.locator( `[aria-label="Mark ${ skiTasObj.name } complete"]` ) } ).first().locator( '[aria-label="Skip reminder"]' ).click(); // What: Skip Open Click. Why: Reminder skips go through the real button. How: This opens the card's skip confirm.
-
-
-
 			await curPagObj.getByRole( 'button', { exact : true, name : 'Confirm' } ).click(); // What: Skip Confirm Click. Why: The skip only lands once confirmed. How: This clicks Confirm.
-
 
 
 			const aftStaObj = await waiStaFun( curPagObj, ( staAppObj ) => staAppObj.reminderSkipLog.length === skiStaObj.reminderSkipLog.length + 1, 'reminder skip saved' ); // What: After State Object. Why: The skip is checked once saved. How: This waits for the skip row.
 			const aftTasObj = aftStaObj.tasks.find( ( curTasObj ) => curTasObj.id === skiTasObj.id );                                                                          // What: After Task Object. Why: The reminder now holds a skip date. How: This looks it up.
 			const logMisBoo = aftStaObj.reminderSkipLog[ aftStaObj.reminderSkipLog.length - 1 ].taskId !== skiTasObj.id;                                                       // What: Log Mismatch Boolean. Why: The new skip row names the reminder. How: This compares the last row's reminder.
-
 
 
 			if ( !aftTasObj || !aftTasObj.skipUntil || aftTasObj.skipUntil <= dayIsoStr || logMisBoo ) issMesArr.push( `${ dayIsoStr } reminder skip: skipUntil ${ aftTasObj && aftTasObj.skipUntil }` ); // What: Reminder Skip Report. Why: The reminder hides until a later day and logs its skip. How: This reports anything else.
@@ -518,8 +503,8 @@ const runDayFun = async ( curPagObj : Page, dayIsoStr : string, dayIndNum : numb
 	// #region Entry Check-Offs
 
 	const entCarLoc = curPagObj.locator( ENT_CAR_STR ); // What: Entry Card Locator. Why: Check-offs walk the entry cards. How: This selects them.
-	let firCliBoo = true;                               // What: First Click Boolean. Why: The day's first check-off also tests undo. How: This marks the first click.
 
+	let firCliBoo = true; // What: First Click Boolean. Why: The day's first check-off also tests undo. How: This marks the first click.
 
 
 	while ( true ) { // What: Check-Off Loop. Why: Entries are checked off in turn, all but the last one on a leave-undone day. How: This clicks the next unchecked card until none remain.
@@ -532,13 +517,11 @@ const runDayFun = async ( curPagObj : Page, dayIsoStr : string, dayIndNum : numb
 		const cliResObj = await cliCheFun( curPagObj, entCarLoc, donCouFun ); // What: Click Result Object. Why: Each check-off is verified. How: This clicks the next card and returns the states.
 
 
-
 		if ( !cliResObj ) break; // What: Done Guard. Why: Nothing is left unchecked. How: This ends the loop.
 
 
 
 		const entIdeStr = cliResObj.aftStaObj.today.entries.find( ( curEntObj ) => curEntObj.done && !cliResObj.preStaObj.today.entries.find( ( oldEntObj ) => oldEntObj.eid === curEntObj.eid )?.done )!.eid; // What: Entry Identifier String. Why: The click is identified by which entry became done. How: This finds it. // What: Non-Null Note. Why: The done count just rose by one. How: The ! tells TypeScript the entry exists.
-
 
 
 		issMesArr.push( ...cheDonFun( cliResObj.preStaObj, cliResObj.aftStaObj, entIdeStr, dayIsoStr ) ); // What: Check-Off Check Call. Why: The completion must apply exactly what was staged. How: This checks the states around the click.
@@ -554,15 +537,9 @@ const runDayFun = async ( curPagObj : Page, dayIsoStr : string, dayIndNum : numb
 
 			await cliResObj.butHanObj.click(); // What: Undo Click Call. Why: Unchecking goes through the same button. How: This clicks it again.
 
-
-
 			issMesArr.push( ...cheUndFun( cliResObj.preStaObj, await waiStaFun( curPagObj, ( staAppObj ) => donCouFun( staAppObj ) === donCouFun( cliResObj.preStaObj ), 'undo saved' ), entIdeStr, dayIsoStr ) ); // What: Undo Check Call. Why: The state must return to before the check. How: This waits for the undo and compares.
 
-
-
 			await cliResObj.butHanObj.click(); // What: Redo Click Call. Why: The entry ends the day checked. How: This checks it off again.
-
-
 
 			await waiStaFun( curPagObj, ( staAppObj ) => donCouFun( staAppObj ) === donCouFun( cliResObj.aftStaObj ), 'redo saved' ); // What: Redo Wait. Why: The next click must start from the saved redo. How: This waits for it.
 
@@ -582,12 +559,10 @@ const runDayFun = async ( curPagObj : Page, dayIsoStr : string, dayIndNum : numb
 	const remCarLoc = lefNamStr ? curPagObj.locator( REM_CAR_STR ).filter( { hasNot : curPagObj.locator( `[aria-label="Mark ${ lefNamStr } complete"]` ) } ) : curPagObj.locator( REM_CAR_STR );   // What: Reminder Card Locator. Why: Reminder check-offs walk the reminder cards, minus the one left. How: This selects them.
 
 
-
 	while ( true ) { // What: Reminder Loop. Why: Shown reminders are checked off in turn, except the one left unchecked on a leave-undone day. How: This clicks the next unchecked card until none remain.
 
 
 		const cliResObj = await cliCheFun( curPagObj, remCarLoc, ( staAppObj ) => remDonFun( staAppObj, dayIsoStr ) ); // What: Click Result Object. Why: Each reminder check-off is verified. How: This clicks the next card and returns the states.
-
 
 
 		if ( !cliResObj ) break; // What: Done Guard. Why: Nothing is left unchecked. How: This ends the loop.
@@ -595,7 +570,6 @@ const runDayFun = async ( curPagObj : Page, dayIsoStr : string, dayIndNum : numb
 
 
 		const tasIdeStr = cliResObj.aftStaObj.tasks.find( ( curTasObj ) => curTasObj.lastDone === dayIsoStr && cliResObj.preStaObj.tasks.find( ( oldTasObj ) => oldTasObj.id === curTasObj.id )?.lastDone !== dayIsoStr )!.id; // What: Task Identifier String. Why: The click is identified by which reminder became done. How: This finds it. // What: Non-Null Note. Why: The done count just rose by one. How: The ! tells TypeScript the reminder exists.
-
 
 
 		issMesArr.push( ...cheRemFun( cliResObj.preStaObj, cliResObj.aftStaObj, tasIdeStr, dayIsoStr ) ); // What: Reminder Check Call. Why: The completion must log once. How: This checks the states around the click.
@@ -640,21 +614,22 @@ const runDayFun = async ( curPagObj : Page, dayIsoStr : string, dayIndNum : numb
 test.use( { contextOptions : { reducedMotion : 'reduce' }, viewport : { height : 900, width : 1280 } } ); // What: Page Options Call. Why: Reduced motion makes skips and generation immediate, and the 1,280px viewport sets the page width. How: This sets them for this file's pages.
 
 
-
 test( 'simulated days follow the scheduling rules', async ( { page : curPagObj }, tesInfObj ) => { // What: Simulation Test. Why: Weeks of real use must follow the scheduling rules. How: This loads the backup, runs each day, then checks Stats and the odds.
 
 
 	// #region Run State
 
-	const issMesArr : string[] = [];                      // What: Issue Message Array. Why: Every problem across the run is reported together. How: This collects them.
-	const proRolMap = new Map< string, ProRolTyp >();     // What: Probability Roll Map. Why: Probability gates are checked across the run. How: This tallies their rolls.
-	const traDayArr : DayTraTyp[] = [];                   // What: Trace Day Array. Why: The run leaves a trace for comparison. How: This collects each day.
-	const firDayStr = SEG_DEF_ARR[ 0 ].staIsoStr;         // What: First Day String. Why: The clock starts on the run's first day. How: This reads the first segment's start.
-	const errMesArr = watErrFun( curPagObj );             // What: Error Message Array. Why: A page error anywhere in the run is a problem. How: This collects page and console errors.
+	const proRolMap = new Map< string, ProRolTyp >(); // What: Probability Roll Map. Why: Probability gates are checked across the run. How: This tallies their rolls.
+	const firDayStr = SEG_DEF_ARR[ 0 ].staIsoStr;     // What: First Day String. Why: The clock starts on the run's first day. How: This reads the first segment's start.
+	const errMesArr = watErrFun( curPagObj );         // What: Error Message Array. Why: A page error anywhere in the run is a problem. How: This collects page and console errors.
+
+	const issMesArr : string[] = [];    // What: Issue Message Array. Why: Every problem across the run is reported together. How: This collects them.
+	const traDayArr : DayTraTyp[] = []; // What: Trace Day Array. Why: The run leaves a trace for comparison. How: This collects each day.
+
+	let dayIndNum = 0;         // What: Day Index Number. Why: Variations follow each day's position. How: This counts days across segments.
+	let lasDayStr = firDayStr; // What: Last Day String. Why: Stats are checked as of the last day. How: This tracks it.
 
 	let preStaObj : StaAppTyp | null = null; // What: Previous State Object. Why: Each day is checked against the one before. How: This starts null for the warm-up day.
-	let dayIndNum = 0;                       // What: Day Index Number. Why: Variations follow each day's position. How: This counts days across segments.
-	let lasDayStr = firDayStr;               // What: Last Day String. Why: Stats are checked as of the last day. How: This tracks it.
 
 	// #endregion Run State
 
@@ -664,11 +639,7 @@ test( 'simulated days follow the scheduling rules', async ( { page : curPagObj }
 
 	await insClcFun( curPagObj, firDayStr, 10 ); // What: Clock Install Call. Why: The run starts on its first day. How: This installs the fake clock on it.
 
-
-
 	await insSedFun( curPagObj, SED_VAL_NUM ); // What: Seed Install Call. Why: Picks must repeat run to run. How: This seeds the scheduling draws.
-
-
 
 	await wriStaFun( curPagObj, addSimFun( reaFixFun() ) ); // What: Backup Load Call. Why: The run starts from real data plus the scenario's schedules. How: This writes the extended backup into the page.
 
@@ -683,8 +654,6 @@ test( 'simulated days follow the scheduling rules', async ( { page : curPagObj }
 
 
 			lasDayStr = addDayFun( segDefObj.staIsoStr, segIndNum ); // What: Day Advance. Why: Each iteration is the next day. How: This computes it.
-
-
 
 			preStaObj = await runDayFun( curPagObj, lasDayStr, dayIndNum++, preStaObj, issMesArr, proRolMap, traDayArr ); // What: Day Run Call. Why: Each day is simulated and checked. How: This runs it and keeps its end state.
 
@@ -701,9 +670,7 @@ test( 'simulated days follow the scheduling rules', async ( { page : curPagObj }
 	await selTabFun( curPagObj, 'stats' ); // What: Stats Tab Call. Why: The run ends by checking the Stats tab. How: This switches to it.
 
 
-
 	const staStaObj = await waiStaFun( curPagObj, ( staAppObj ) => staAppObj.pickers.filter( ( curPicObj ) => curPicObj.id.startsWith( 'pkr_ob_' ) ).every( ( curPicObj ) => curPicObj.hidden ), 'stats samples hidden' ); // What: Stats State Object. Why: Stats hides the sample pickers when it mounts, which changes its figures. How: This waits for that and reads the state.
-
 
 
 	for ( const [ ranLabStr, ranDayNum ] of [ [ 'All Time', null ], [ 'Month', 30 ], [ 'Week', 7 ] ] as const ) { // What: Range Loop. Why: Each range filters differently. How: This checks three ranges. // What: Type Assertion Note. Why: The range labels and day counts must stay literal values. How: The as const tells TypeScript the rows are fixed tuples.
@@ -714,15 +681,16 @@ test( 'simulated days follow the scheduling rules', async ( { page : curPagObj }
 
 
 		const expStaObj = expStaFun( staStaObj, lasDayStr, ranDayNum ); // What: Expected Stats Object. Why: The tab is compared with recomputed figures. How: This computes them for the range.
-		const numTexFun = async ( hooNamStr : string ) => ( await curPagObj.locator( `[data-element-name-hook~="${ hooNamStr }"] [class*="staNumDiv"]` ).first().innerText() ).trim(); // What: Number Text Function. Why: Each headline card shows one number. How: This reads a card's number.
 
+
+
+		const numTexFun = async ( hooNamStr : string ) => ( await curPagObj.locator( `[data-element-name-hook~="${ hooNamStr }"] [class*="staNumDiv"]` ).first().innerText() ).trim(); // What: Number Text Function. Why: Each headline card shows one number. How: This reads a card's number.
 
 
 		for ( const [ hooNamStr, expTexStr ] of [ [ 'staStkDiv', expStaObj.staStkStr ], [ 'staFulDiv', expStaObj.staFulStr ], [ 'staDonDiv', expStaObj.staDonStr ], [ 'staRatDiv', expStaObj.staRatStr ] ] ) { // What: Headline Loop. Why: Each headline card must match. How: This compares each one.
 
 
 			const shoTexStr = await numTexFun( hooNamStr ); // What: Shown Text String. Why: The card's number as shown. How: This reads it.
-
 
 
 			if ( shoTexStr !== expTexStr ) issMesArr.push( `stats ${ ranLabStr } ${ hooNamStr }: shown ${ shoTexStr }, expected ${ expTexStr }` ); // What: Headline Report. Why: A wrong figure is a failure. How: This reports it.
@@ -735,13 +703,11 @@ test( 'simulated days follow the scheduling rules', async ( { page : curPagObj }
 		const souTexArr = await curPagObj.locator( '[data-element-name-hook~="souBreDiv"] [class*="legValSpa"]' ).allInnerTexts(); // What: Source Text Array. Why: The breakdown shows each source's count. How: This reads them in order.
 
 
-
 		if ( souTexArr.map( Number ).join() !== expStaObj.souCouArr.join() ) issMesArr.push( `stats ${ ranLabStr } sources: shown ${ souTexArr }, expected ${ expStaObj.souCouArr }` ); // What: Source Report. Why: A wrong count is a failure. How: This reports it.
 
 
 
 		const mosTexArr = await curPagObj.locator( '[data-element-name-hook~="mosPicDiv"] li' ).evaluateAll( ( iteEleArr ) => iteEleArr.map( ( iteDomEle ) => Array.from( iteDomEle.querySelectorAll( 'span' ) ).map( ( spaDomEle ) => spaDomEle.textContent?.trim() ).join( ' ' ) ) ); // What: Most Text Array. Why: The card lists names and counts. How: This joins each row's texts.
-
 
 
 		if ( mosTexArr.join( '|' ) !== expStaObj.mosPicArr.join( '|' ) ) issMesArr.push( `stats ${ ranLabStr } most picked: shown ${ mosTexArr }, expected ${ expStaObj.mosPicArr }` ); // What: Most Picked Report. Why: A wrong ranking is a failure. How: This reports it.
@@ -754,12 +720,10 @@ test( 'simulated days follow the scheduling rules', async ( { page : curPagObj }
 			await curPagObj.locator( '[data-element-name-hook~="scoTabBut"]' ).filter( { hasText : scoLabStr } ).first().click(); // What: Scope Click Call. Why: Each view is shown through its scope tab. How: This clicks it.
 
 
-
 			for ( const [ hooNamStr, expTexStr ] of cheRowArr ) { // What: Scope Card Loop. Why: Each card must match. How: This compares each one.
 
 
 				const shoTexStr = await numTexFun( hooNamStr ); // What: Shown Text String. Why: The card's number as shown. How: This reads it.
-
 
 
 				if ( shoTexStr !== expTexStr ) issMesArr.push( `stats ${ ranLabStr } ${ hooNamStr }: shown ${ shoTexStr }, expected ${ expTexStr }` ); // What: Scope Card Report. Why: A wrong figure is a failure. How: This reports it.
@@ -787,7 +751,6 @@ test( 'simulated days follow the scheduling rules', async ( { page : curPagObj }
 		const devValNum = Math.abs( proRolObj.firNum - proRolObj.proSumNum ); // What: Deviation Value Number. Why: Fires vary around their expectation. How: This is the gap from the expected sum.
 
 
-
 		if ( devValNum > 4 * Math.sqrt( proRolObj.varSumNum ) + 1 ) issMesArr.push( `conditional ${ proRolObj.namStr } fired ${ proRolObj.firNum } of ${ proRolObj.rolNum }, expected about ${ proRolObj.proSumNum.toFixed( 1 ) }` ); // What: Odds Report. Why: A gap past four standard deviations, with one fire of slack, means the odds are wrong. How: This reports it.
 
 
@@ -799,8 +762,6 @@ test( 'simulated days follow the scheduling rules', async ( { page : curPagObj }
 
 	mkdirSync( OUT_DIR_OBJ, { recursive : true } ); // What: Output Folder Call. Why: The trace needs its folder. How: This creates it.
 
-
-
 	writeFileSync( new URL( 'trace.json', OUT_DIR_OBJ ), JSON.stringify( traDayArr, null, '\t' ) + '\n' ); // What: Trace Write Call. Why: Later runs compare against this one. How: This writes the trace.
 
 
@@ -809,7 +770,6 @@ test( 'simulated days follow the scheduling rules', async ( { page : curPagObj }
 
 
 		const basDayArr : DayTraTyp[] = JSON.parse( readFileSync( process.env.EML_SIM_BASELINE, 'utf8' ) ); // What: Baseline Day Array. Why: The earlier run's days. How: This reads its trace.
-
 
 
 		for ( const [ traIndNum, traDayObj ] of traDayArr.entries() ) if ( JSON.stringify( traDayObj ) !== JSON.stringify( basDayArr[ traIndNum ] ) ) issMesArr.push( `baseline: ${ traDayObj.dayIsoStr } differs from the baseline run` ); // What: Baseline Compare Loop. Why: Any differing day is a behavior change. How: This compares each day.
@@ -824,8 +784,6 @@ test( 'simulated days follow the scheduling rules', async ( { page : curPagObj }
 	// #region Problem Report
 
 	issMesArr.push( ...errMesArr ); // What: Error Merge Call. Why: Page errors count as problems too. How: This adds them to the list.
-
-
 
 	await tesInfObj.attach( 'problems', { // What: Problems Attach Call. Why: The report should list every problem. How: This attaches them to the test.
 
