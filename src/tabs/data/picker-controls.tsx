@@ -405,7 +405,6 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 	const isaDowBoo = draPicObj.mode === 'ease-down'; // What: Is-A Down Boolean. Why: Ease-up and ease-down share most UI but need opposite Fill/Refill wording. How: This is true only for 'ease-down'.
 	const notFulNum = filAllBoo ? 0 : picIteArr.filter( ( iteCurObj ) => ( iteCurObj.value ?? 0 ) < ( draPicObj.threshold ?? PIC_NAM_OBJ.THR_VAL_NUM ) ).length; // What: Not Full Number. Why: The Fill/Refill row's own summary needs to know how many items still aren't at full charge. How: This counts none once Fill all is pending in the draft, otherwise every item whose own value falls short of the picker's own threshold.
 
-
 	const filSubEle = notFulNum === 0 // What: Fill Sub Element. Why: The Item Controls' own Fill/Refill row needs a live one-line summary of how many items still need charging. How: This picks a fully-charged message when notFulNum is 0, otherwise pluralizes the remaining count.
 		? <><strong>all items</strong> are fully charged</>                                                                                 // What: All Full Branch. Why: Nothing is left to charge. How: This says every item is fully charged.
 		: <><strong>{ notFulNum } { notFulNum === 1 ? 'item' : 'items' }</strong> { notFulNum === 1 ? 'is' : 'are' } not at full charge</>; // What: Some Short Branch. Why: The user needs to know how many items still fall short. How: This names notFulNum, pluralizing item/is to match.
@@ -426,7 +425,6 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 	const fooLabStr = shoSavBoo ? 'Save' : 'Add Items';                                         // What: Footer Label String. Why: The footer button's own visible text depends on whether it's ready to save yet. How: This picks 'Save' once shoSavBoo is true, 'Add Items' otherwise.
 	const fooDisBoo = shoSavBoo ? false : ( neeNamBoo || neeGroBoo || iteSecBoo );              // What: Footer Disabled Boolean. Why: The footer button stays disabled until every prerequisite for its current label is satisfied. How: This is never disabled once shoSavBoo is true, otherwise disabled while name/group is missing or the Items section is already open.
 
-
 	const fooTipStr = neeNamBoo && neeGroBoo // What: Footer Tip String. Why: The disabled button's own InfTipCom needs a specific reason for whichever prerequisite is still unmet. How: This returns the message for the first unmet prerequisite in the chain below, or a ready message once none is unmet.
 		? 'A picker name and group are both required.'                                                // What: Both Missing Branch. Why: Neither required field has been filled in yet. How: This names both at once.
 		: neeNamBoo                                                                                   // What: Name Missing Check. Why: Only the name may still be missing. How: This tests neeNamBoo next.
@@ -440,7 +438,6 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 		: shoSavBoo                                                                                   // What: Ready To Save Check. Why: Every prerequisite may already be met. How: This tests shoSavBoo.
 		? 'Everything looks good, click Save to create this picker.'                                  // What: Ready To Save Branch. Why: The picker can be created now. How: This points the user at Save.
 		: 'Everything looks good, click Add Items to continue.';                                      // What: Ready For Items Branch. Why: The details are complete and the Items section comes next. How: This points the user at Add Items.
-
 
 	const fooActFun = shoSavBoo ? () => onSavNewFun( draPicObj, filAllBoo ) : onOpeSecFun; // What: Footer Action Function. Why: The footer button's own click handler depends on whether it currently reads "Save" or "Add Items". How: This hands the draft and any pending Fill all to onSavNewFun once shoSavBoo is true, onOpeSecFun otherwise.
 
@@ -519,7 +516,6 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 		resObsObj.observe( raiCurEle ); // What: Resize Observer Start. Why: The observer above does nothing until it's told what to watch. How: This begins watching raiCurEle for size changes.
 
-
 		raiCurEle.addEventListener( 'scroll', updFadFun, { passive : true } ); // What: Rail Scroll Listener. Why: Scrolling the rail itself is the most common way its own edges change. How: This re-runs updFadFun on every scroll event, passively so it never blocks the scroll itself.
 		window.addEventListener( 'resize', updFadFun );                        // What: Window Resize Listener. Why: A viewport resize can also change how much of the rail is visible. How: This re-runs updFadFun on every window resize event.
 
@@ -588,10 +584,8 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 	const [ pilRetBoo, setPilRetBoo ] = React.useState( false ); // What: Pill Returning Boolean And Setter. Why: The "+ New Group" pill needs to know when it's mid-return-animation after the input closes. How: This is set true by cloGroFun and cleared one p01 duration step later.
 	const [ newGroStr, setNewGroStr ] = React.useState( '' );    // What: New Group String And Setter. Why: The inline input needs its own in-progress text, separate from any real group name. How: This is read on Enter or the checkmark press and normalized into a real group by cmtGroFun.
 
-	const newGroRef = React.useRef< HTMLInputElement | null >( null ); // What: New Group Reference. Why: The inline input must be focused the instant it mounts. How: This is attached to the input's own ref prop and focused by the effect below.
-	const groPilRef = React.useRef< HTMLDivElement | null >( null );   // What: Group Pill Reference. Why: The effects below that animate, fade, and scroll the group pill row need its live element. How: This is attached to the pill row's own ref prop.
-
-
+	const newGroRef = React.useRef< HTMLInputElement | null >( null );      // What: New Group Reference. Why: The inline input must be focused the instant it mounts. How: This is attached to the input's own ref prop and focused by the effect below.
+	const groPilRef = React.useRef< HTMLDivElement | null >( null );        // What: Group Pill Reference. Why: The effects below that animate, fade, and scroll the group pill row need its live element. How: This is attached to the pill row's own ref prop.
 	const groFliRef = React.useRef< Map< string, number > | null >( null ); // What: Group Flip Reference. Why: Selecting a group re-sorts its pill to the front, and this needs each pill's own previous x to animate that shuffle instead of snapping. How: This starts null and is populated by the layout effect below.
 
 
@@ -647,6 +641,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 		pilNodArr.forEach( ( pilCurEle ) => nexPosMap.set( pilCurEle.dataset.groupPillName, pilCurEle.offsetLeft ) ); // What: Next Map Populate. Why: Every pill's own current position must be recorded for next time. How: This records each pill's own current offsetLeft, keyed by its own group name.
 
+
 		groFliRef.current = nexPosMap; // What: Group Flip Update. Why: This run's own positions must replace whatever the previous run recorded. How: This overwrites groFliRef.current with nexPosMap.
 
 
@@ -667,6 +662,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 	}, [ draPicObj.group ] ); // What: Effect Dependency Array. Why: The group pills only ever need to reorder when the picker's own selected group actually changes. How: draPicObj.group is the single value this effect's own change-detection is built around.
+
 
 
 	React.useEffect( () => { // What: Group Pills Fade Effect. Why: The group pill row's own scroll-edge fades (only visible once it actually overflows on small screens) need to track its live scroll position. How: This toggles the scroll-edge attributes the same way the conditional rail does, and re-checks on scroll/resize.
@@ -701,6 +697,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 	}, [] ); // What: Effect Dependency Array. Why: This effect only ever needs to wire up once, on mount, since it reads groPilRef.current directly rather than depending on any reactive value. How: An empty array means it never re-subscribes.
+
 
 
 	React.useEffect( () => { // What: New Group Focus Effect. Why: The inline "+ New Group" input must be focused the instant it appears, and the growing row must stay scrolled to its own end throughout the unfurl animation. How: This focuses newGroRef and, while newGroBoo is true, re-pins the row's own scrollLeft on every animation frame for 280ms.
@@ -770,6 +767,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 	}, [ allGroArr, draPicObj.group ] ); // What: Memo Dependency Array. Why: The choice list only needs recomputing when the available groups or the picker's own current group changes. How: allGroArr covers a group being added/removed elsewhere; draPicObj.group covers this picker's own selection changing.
 
 
+
 	const cloGroFun = () => { // What: Close Group Function. Why: Both a commit and a cancel need the exact same teardown: unmount the input, clear its text, and play the "+ New Group" pill's own return animation. How: This closes newGroBoo, clears newGroStr, and flags pilRetBoo for one p01 duration step.
 
 
@@ -781,6 +779,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 	};
+
 
 
 	const cmtGroFun = () => { // What: Commit Group Function. Why: Pressing Enter (or clicking the checkmark) should actually create/select the typed group, not just close the input. How: This normalizes the typed name and, if valid, updates the picker's own group before closing.
@@ -797,6 +796,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 	};
+
 
 
 	const canGroFun = () => { cloGroFun(); }; // What: Cancel Group Function. Why: Escape (or the cancel button) should discard the typed text without creating anything. How: This just runs the shared close routine, with no update call.
@@ -875,10 +875,12 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 		hanCloRef.current = true; // What: Handled Close Mark. Why: The unmount must not commit a draft Cancel dropped. How: This flips hanCloRef.
 
+
 		onColConFun(); // What: Collapse Controls Call. Why: Cancel also closes the Controls disclosure. How: This calls the parent's own collapse callback.
 
 
 	};
+
 
 
 	const savCloFun = () => { // What: Save Close Function. Why: Save keeps the draft and closes Controls. How: This commits the draft, then collapses Controls.
@@ -933,6 +935,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 				</div>
+
 
 
 				<div
@@ -1008,6 +1011,8 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 									} }
 								/>{ /* What: Group New Input Element. Why: A brand-new group needs its own typed name before it can be created. How: This is a plain controlled text input, committed via cmtGroFun on Enter/checkmark, discarded via canGroFun on Escape/cancel. */ }
 
+
+
 								<button
 									className={ cssModObj.groOkaBut }
 
@@ -1027,6 +1032,8 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 								</button>
+
+
 
 								<button
 									className={ cssModObj.groCanBut }
@@ -1139,6 +1146,8 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 									aria-hidden='true'
 								></span>{ /* What: Mode Dot Span Element. Why: The custom radio dot is drawn purely with CSS rather than the native control. How: This is an empty, decorative, screen-reader-hidden span. */ }
 
+
+
 								<span className={ cssModObj.modTexSpa }>{ /* What: Mode Text Span Element. Why: The mode's own name and its expandable hint need to sit together beside the radio dot. How: This wraps the name span and the ColDisCom-wrapped hint below. */ }
 
 
@@ -1194,10 +1203,12 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 			</fieldset>
 
 
+
 			<div className={` ${ cssModObj.conGroDiv }   ${ cssModObj.conGroDivSched } `}>{ /* What: Controls Group Div Element. Why: Every row in this group (the conditional attachment, daily-generator membership, cadence, weekdays, and holiday skip) describes "when it runs", which the Schedule modifier class styles. How: This wraps the subhead and the schedule rows below. */ }
 
 
 				<div className={ cssModObj.conSubDiv }>When it runs</div>{ /* What: Controls Subhead Div Element. Why: Every Controls group needs its own labeled subhead. How: This renders the literal text "When it runs". */ }
+
 
 				<div
 					className={ cssModObj.setLinDiv }
@@ -1468,6 +1479,8 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 							</span>
 
+
+
 							<div className={ cssModObj.cadConDiv }>{ /* What: Cadence Controls Div Element. Why: The cadence dropdown plus every mode-specific anchor select need their own grouped row. How: This renders the cadence select, then whichever anchor selects match the current cadence/dateMode. */ }
 
 
@@ -1660,6 +1673,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 						</div>
 
 
+
 						<div
 							className={ cssModObj.setLinDiv }
 
@@ -1708,6 +1722,8 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 						</div>
+
+
 
 						<div
 							className={ cssModObj.setLinDiv }
@@ -1778,10 +1794,12 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 			</div>
 
 
+
 			<div className={` ${ cssModObj.conGroDiv }   ${ cssModObj.conGroDivItems } `}>{ /* What: Controls Group Div Element. Why: Avoid-duplicates and Fill/Refill both act on this picker's ITEMS rather than its own type or schedule, so they get their own group, which the Items modifier class styles. How: This wraps the subhead, the avoid-duplicates row, and the Fill/Refill row below. */ }
 
 
 				<div className={ cssModObj.conSubDiv }>Item Controls</div>{ /* What: Controls Subhead Div Element. Why: Every Controls group needs its own labeled subhead. How: This renders the literal text "Item Controls". */ }
+
 
 				<div
 					className={ cssModObj.setLinDiv }
@@ -1882,6 +1900,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 						) }
 
 
+
 						{ draPicObj.mode === 'ease-down' && ( // What: Ease Down Check. Why: Only ease-down gets the "Refill" wording and action. How: This renders the Refill row only while draPicObj.mode is 'ease-down'.
 
 
@@ -1947,6 +1966,8 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 						<div className={ cssModObj.delMesDiv }>Delete the &ldquo;{ draPicObj.name }&rdquo; picker? This will also delete its { picIteArr.length } { picIteArr.length === 1 ? 'item' : 'items' }. This can&rsquo;t be undone.</div>{ /* What: Delete Message Div Element. Why: A destructive action needs an explicit, specific warning before it happens. How: This names the picker and states exactly how many items will also be deleted. */ }
 
+
+
 						<div className={ cssModObj.delActDiv }>{ /* What: Delete Actions Div Element. Why: The confirm's own Cancel and Delete buttons need their own row. How: This wraps both ButBasCom instances below. */ }
 
 
@@ -2006,6 +2027,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 									hanCloRef.current = true; // What: Handled Close Mark. Why: The unmount must not commit a discarded draft. How: This flips hanCloRef.
+
 
 									onCanNewFun(); // What: Cancel New Call. Why: A brand-new draft's Cancel discards the whole picker. How: This calls the parent's own onCanNewFun.
 
