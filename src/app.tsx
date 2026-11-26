@@ -127,7 +127,8 @@ type TbcProTyp = { actIdeStr : string, className? : string, onChange : ( tabIdeS
 function TabBarCom ( { actIdeStr, className = '', onChange, onTogRaiFun, raiOpeBoo, tabPlaStr, tbcGhoBoo = false } : TbcProTyp ) : React.JSX.Element {
 
 
-	const navEleRef                   = React.useRef< HTMLElement | null >( null );                                                              // What: Nav Element Reference. Why: This gives the effect a handle on the actual nav DOM node. How: This is attached via the nav element's ref prop and read inside the layout effect to query and measure it.
+	const navEleRef = React.useRef< HTMLElement | null >( null ); // What: Nav Element Reference. Why: This gives the effect a handle on the actual nav DOM node. How: This is attached via the nav element's ref prop and read inside the layout effect to query and measure it.
+
 	const [ indRecObj, setIndRecObj ] = React.useState< { heiNum : number, lefNum : number, topNum : number, widNum : number } | null >( null ); // What: Indicator Rect Object And Setter. Why: This holds the active tab's measured position and size so the sliding indicator pill can be rendered. How: This is computed by meaPosFun and consumed in the JSX style to position the indicator span.
 
 
@@ -253,6 +254,8 @@ function TabBarCom ( { actIdeStr, className = '', onChange, onTogRaiFun, raiOpeB
 
 			) }
 
+
+
 			<button
 				className={ cssModObj.tabBraBut }
 
@@ -317,6 +320,8 @@ function TabBarCom ( { actIdeStr, className = '', onChange, onTogRaiFun, raiOpeB
 
 			</button>
 
+
+
 			{ TAB_OBJ_ARR.map( ( tabConObj ) => ( // What: Tab Button List Render. Why: One button is needed per configured tab, and the set of tabs is data, not hardcoded markup. How: This maps TAB_OBJ_ARR to one button element per entry, keyed by its ideStr.
 
 
@@ -342,6 +347,8 @@ function TabBarCom ( { actIdeStr, className = '', onChange, onTogRaiFun, raiOpeB
 						sizSteStr='p01' // Vertical Rhythm Base Plus 1 ~= 19.304px
 					/>{ /* What: Icon SVG Component. Why: Every tab needs a recognizable glyph alongside its label. How: This renders the icon named by the tab's own icoStr at a fixed size. */ }
 
+
+
 					<span className={ cssModObj.tabLabSpa }>{ tabConObj.labStr }</span>{ /* What: Tab Label Span Element. Why: Each tab carries its own text label, hidden when the bottom bar is narrower than 720px or the top bar is 720px wide or less. How: This renders the tab's own labStr. */ }
 
 
@@ -349,6 +356,7 @@ function TabBarCom ( { actIdeStr, className = '', onChange, onTogRaiFun, raiOpeB
 
 
 			))}
+
 
 
 			<button
@@ -432,7 +440,8 @@ function AppRooCom () : React.JSX.Element {
 
 	// #region App State Setup
 
-	const onbDemBoo                = typeof location !== 'undefined' && location.hash.indexOf( 'onboard' ) !== -1;                   // What: Onboard Demo Boolean. Why: This lets #onboard-demo/#onboard run the app against a fresh clean state without touching the user's real saved data. How: This checks the URL hash for the "onboard" substring.
+	const onbDemBoo = typeof location !== 'undefined' && location.hash.indexOf( 'onboard' ) !== -1; // What: Onboard Demo Boolean. Why: This lets #onboard-demo/#onboard run the app against a fresh clean state without touching the user's real saved data. How: This checks the URL hash for the "onboard" substring.
+
 	const [ staAppObj, actStoObj ] = useAppStaFun( onbDemBoo ? { iniObj : SED_NAM_OBJ.buiCleFun(), perBoo : false } : undefined ); // What: State App Object. Why: This is the entire app's persisted state. How: This calls useAppStaFun, seeded with a clean, non-persisted state when the onboarding demo flag is set, otherwise loading the real persisted state normally. // What: Action Store Object. Why: These are the actions that mutate that state. How: This reads the second value useAppStaFun returns.
 
 	const accSynObj = useSynRunFun( actStoObj, staAppObj, !onbDemBoo ); // What: Account Sync Object. Why: Paid sync follows the account and syncs the state from the app root, where both live. How: This runs the sync hook, switched off for the onboarding demo, whose state must never sync.
@@ -444,6 +453,7 @@ function AppRooCom () : React.JSX.Element {
 	// #region Rail Scroll Hooks
 
 	useRaiFocFun(); // What: Use Rail Focus Function Call. Why: A keyboard-focused control in a pill rail should stay in view. How: This attaches the shared focus listener for as long as the app is mounted.
+
 	useRaiWheFun(); // What: Use Rail Wheel Function Call. Why: A pill rail should scroll with a mouse wheel. How: This attaches the shared wheel listener for as long as the app is mounted.
 
 	// #endregion Rail Scroll Hooks
@@ -487,6 +497,7 @@ function AppRooCom () : React.JSX.Element {
 	} );
 
 
+
 	const [ actPagStr, setActPagStr ] = React.useState( () => { // What: Active Page String And Setter. Why: Tracks which "Explore the {page}" page tour is running, kept here for the same reason as actPicStr: some page tours navigate away from Today and would unmount it. How: This seeds itself from a persisted activeTour on first mount so a reload resumes the tour instead of losing it.
 
 
@@ -498,6 +509,7 @@ function AppRooCom () : React.JSX.Element {
 
 
 	} );
+
 
 
 	const [ actFeaStr, setActFeaStr ] = React.useState( () => { // What: Active Feature String And Setter. Why: Tracks which App Features tutorial is running, kept here since most of these live on Pickers/Settings, not Today. How: This seeds itself from a persisted activeTour on first mount so a reload resumes the tour instead of losing it.
@@ -539,9 +551,10 @@ function AppRooCom () : React.JSX.Element {
 
 	// #region Placement Switch State
 
-	const [ exiPlaStr, setExiPlaStr ] = React.useState< string | null >( null );           // What: Exiting Placement String And Setter. Why: The old nav bar's ghost copy needs to know which placement it's animating away from. How: This is set to the previous placement when tabPlaStr changes, then cleared after the exit keyframe finishes.
-	const [ navEntBoo, setNavEntBoo ] = React.useState( false );                           // What: Nav Entering Boolean And Setter. Why: The real nav bar needs to know when it's mid-entrance so it can play its staggered enter-from-edge keyframe. How: This is set true when tabPlaStr changes and cleared after the enter keyframe finishes.
-	const prePlaRef                   = React.useRef( staAppObj.appearance.tabPlacement ); // What: Previous Placement Reference. Why: The layout-switch effect needs to remember the last placement across renders to detect an actual change. How: This starts at the current persisted placement and is updated by the effect below whenever tabPlaStr changes.
+	const [ exiPlaStr, setExiPlaStr ] = React.useState< string | null >( null ); // What: Exiting Placement String And Setter. Why: The old nav bar's ghost copy needs to know which placement it's animating away from. How: This is set to the previous placement when tabPlaStr changes, then cleared after the exit keyframe finishes.
+	const [ navEntBoo, setNavEntBoo ] = React.useState( false );                 // What: Nav Entering Boolean And Setter. Why: The real nav bar needs to know when it's mid-entrance so it can play its staggered enter-from-edge keyframe. How: This is set true when tabPlaStr changes and cleared after the enter keyframe finishes.
+
+	const prePlaRef = React.useRef( staAppObj.appearance.tabPlacement ); // What: Previous Placement Reference. Why: The layout-switch effect needs to remember the last placement across renders to detect an actual change. How: This starts at the current persisted placement and is updated by the effect below whenever tabPlaStr changes.
 
 	// #endregion Placement Switch State
 
@@ -574,6 +587,7 @@ function AppRooCom () : React.JSX.Element {
 	) );
 
 
+
 	React.useEffect( () => { // What: System Dark Listener Effect. Why: sysDarBoo needs to update live if the OS switches light/dark mode while the app is open, not just on load. How: This subscribes a change listener to the prefers-color-scheme media query and cleans it up on unmount.
 
 
@@ -581,8 +595,11 @@ function AppRooCom () : React.JSX.Element {
 
 
 
-		const medQueObj   = matchMedia( '(prefers-color-scheme: dark)' );                             // What: Media Query Object. Why: The same query used for the initial value must be reused here so the listener matches. How: This is the live MediaQueryList that the change listener below attaches to.
+		const medQueObj = matchMedia( '(prefers-color-scheme: dark)' ); // What: Media Query Object. Why: The same query used for the initial value must be reused here so the listener matches. How: This is the live MediaQueryList that the change listener below attaches to.
+
+
 		const onDarChaFun = ( chaEveObj : MediaQueryListEvent ) => setSysDarBoo( chaEveObj.matches ); // What: On Dark Change Function. Why: The OS's own light/dark setting can change at any time while the app is open. How: This updates sysDarBoo to the media query's current match state whenever it fires a change event.
+
 
 		medQueObj.addEventListener( 'change', onDarChaFun ); // What: Dark Change Subscribe Call. Why: sysDarBoo needs to be kept live, not just set once at mount. How: This registers onDarChaFun to run on every future change event from medQueObj.
 
@@ -592,6 +609,7 @@ function AppRooCom () : React.JSX.Element {
 
 
 	}, [] ); // What: Effect Dependency Array. Why: This effect only ever needs to subscribe once, on mount. How: An empty array means it never re-subscribes or re-runs after the initial mount.
+
 
 
 	React.useEffect( () => { // What: Theme Application Effect. Why: The active palette must be recalculated and applied whenever the persisted appearance settings or the system's dark-mode state change. How: This resolves the active theme key, picks the matching palette (built-in or custom), and applies it to the document.
@@ -666,7 +684,6 @@ function AppRooCom () : React.JSX.Element {
 
 
 			clearTimeout( exiEndTim ); // What: Exit Timeout Clear. Why: A stale exit-end callback firing after a newer effect run began would incorrectly clear a different render's ghost state. How: This cancels the scheduled clearing of exiPlaStr.
-
 			clearTimeout( entEndTim ); // What: Enter Timeout Clear. Why: Same reasoning as the exit timeout, for the enter-end callback. How: This cancels the scheduled clearing of navEntBoo.
 
 
@@ -761,6 +778,7 @@ function AppRooCom () : React.JSX.Element {
 			) }
 
 
+
 			<main
 				ref={ maiEleRef }
 
@@ -807,6 +825,8 @@ function AppRooCom () : React.JSX.Element {
 
 
 				) }
+
+
 
 				{ actIdeStr !== 'today' && ( // What: Other Tabs Visibility Check. Why: Every tab except Today shares one maiInnDiv wrapper for its background flourish and fade transition. How: This renders the shared wrapper, and inside it whichever specific tab matches actIdeStr, only while actIdeStr isn't 'today'.
 
@@ -894,7 +914,7 @@ function AppRooCom () : React.JSX.Element {
 					</div>
 
 
-				)}
+				) }
 
 
 			</main>
