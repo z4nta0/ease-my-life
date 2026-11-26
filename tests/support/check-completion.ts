@@ -149,10 +149,15 @@ const expConFun = ( preStaObj : StaAppTyp, aftStaObj : StaAppTyp, curEntObj : To
 
 	// #region Step Constants
 
-	const thrValNum = preConObj.threshold ?? 100;                                                                                               // What: Threshold Value Number. Why: Ease conditionals charge toward the threshold. How: This reads it, defaulting to 100.
+	const thrValNum = preConObj.threshold ?? 100; // What: Threshold Value Number. Why: Ease conditionals charge toward the threshold. How: This reads it, defaulting to 100.
+
+
 	const rolOkaFun = ( steValNum : number | undefined ) => steOkaFun( steValNum, thrValNum, preConObj.easeMax ?? 14, preConObj.easeMin ?? 7 ); // What: Roll Okay Function. Why: A conditional rolls within its own range. How: This checks a step against it.
-	const steResNum = ( preConObj.chargeStep ?? 0 ) > 0 ? preConObj.chargeStep! : aftConObj.chargeStep;                                         // What: Step Result Number. Why: A set step is kept, an unset one is rolled. How: This uses the set step or the rolled result. // What: Non-Null Note. Why: The branch only reads chargeStep after checking it's above 0. How: The ! tells TypeScript it's set here.
-	const valFamBoo = [ 'dynamic', 'ease-down', 'ease-up' ].includes( preConObj.mode );                                                         // What: Value Family Boolean. Why: Only value modes charge and resolve. How: This checks the mode.
+
+
+
+	const steResNum = ( preConObj.chargeStep ?? 0 ) > 0 ? preConObj.chargeStep! : aftConObj.chargeStep; // What: Step Result Number. Why: A set step is kept, an unset one is rolled. How: This uses the set step or the rolled result. // What: Non-Null Note. Why: The branch only reads chargeStep after checking it's above 0. How: The ! tells TypeScript it's set here.
+	const valFamBoo = [ 'dynamic', 'ease-down', 'ease-up' ].includes( preConObj.mode );                 // What: Value Family Boolean. Why: Only value modes charge and resolve. How: This checks the mode.
 
 	// #endregion Step Constants
 
@@ -162,7 +167,6 @@ const expConFun = ( preStaObj : StaAppTyp, aftStaObj : StaAppTyp, curEntObj : To
 
 
 		const carPreObj = { chargeStep : preConObj.chargeStep, triggered : preConObj.triggered, value : preConObj.value }; // What: Card Previous Object. Why: The card's undo snapshot is the conditional before it. How: This builds the expected snapshot.
-
 
 
 		if ( preConObj.mode === 'ease-up' ) { // What: Ease Up Card Branch. Why: Completing the card resets the charge and rolls a new cycle. How: This expects value 0, untriggered, and a fresh step.
@@ -223,10 +227,10 @@ const expConFun = ( preStaObj : StaAppTyp, aftStaObj : StaAppTyp, curEntObj : To
 
 	const depDonNum = depCouFun( aftStaObj, conIdeStr ); // What: Dependent Done Number. Why: Only the day's first dependent charges. How: This counts the conditional's done dependents after the click.
 
-	const notOneBoo = depDonNum !== 1;            // What: Not One Boolean. Why: Only the day's first dependent charges. How: This checks the count isn't exactly 1.
 	const chrTodBoo = preConObj.chargedToday;     // What: Charged Today Boolean. Why: A conditional charges once a day. How: This reads its flag.
-	const notValBoo = !valFamBoo;                 // What: Not Value Boolean. Why: Only value modes charge. How: This negates the mode check.
 	const isaOffBoo = preConObj.active === false; // What: Is-An Off Boolean. Why: A paused conditional doesn't charge. How: This checks its active flag.
+	const notOneBoo = depDonNum !== 1;            // What: Not One Boolean. Why: Only the day's first dependent charges. How: This checks the count isn't exactly 1.
+	const notValBoo = !valFamBoo;                 // What: Not Value Boolean. Why: Only value modes charge. How: This negates the mode check.
 
 	const skiChrBoo = notOneBoo || chrTodBoo || notValBoo || isaOffBoo; // What: Skip Charge Boolean. Why: Any one of these skips the charge. How: This combines them.
 
@@ -240,7 +244,6 @@ const expConFun = ( preStaObj : StaAppTyp, aftStaObj : StaAppTyp, curEntObj : To
 	// #region Charge Expectations
 
 	const chrPreObj = { chargedToday : preConObj.chargedToday, chargeStep : preConObj.chargeStep, triggered : preConObj.triggered, value : preConObj.value }; // What: Charge Previous Object. Why: The charge's undo snapshot is the conditional before it. How: This builds the expected snapshot.
-
 
 
 	if ( preConObj.mode === 'ease-up' ) { // What: Ease Up Charge Branch. Why: The day's first dependent charges by the step. How: This expects the charged value, triggered at the threshold.
@@ -348,10 +351,15 @@ const cheRemFun = ( preStaObj : StaAppTyp, aftStaObj : StaAppTyp, tasIdeStr : st
 
 	// #region Reminder Reading
 
-	const issMesArr : string[] = [];                                                                                        // What: Issue Message Array. Why: Every problem is reported. How: This collects them.
+	const issMesArr : string[] = []; // What: Issue Message Array. Why: Every problem is reported. How: This collects them.
+
+
 	const issAddFun = ( issMesStr : string ) => issMesArr.push( `${ dayIsoStr } reminder ${ tasIdeStr }: ${ issMesStr }` ); // What: Issue Add Function. Why: Every report names the day and reminder. How: This prefixes and stores a message.
-	const tasRcdObj = aftStaObj.tasks.find( ( curTasObj ) => curTasObj.id === tasIdeStr );                                  // What: Task Record Object. Why: The reminder after the click. How: This looks it up.
-	const newRowArr = aftStaObj.reminderLog.slice( preStaObj.reminderLog.length );                                          // What: New Row Array. Why: The click appends one row. How: This takes the rows added since before.
+
+
+
+	const tasRcdObj = aftStaObj.tasks.find( ( curTasObj ) => curTasObj.id === tasIdeStr ); // What: Task Record Object. Why: The reminder after the click. How: This looks it up.
+	const newRowArr = aftStaObj.reminderLog.slice( preStaObj.reminderLog.length );         // What: New Row Array. Why: The click appends one row. How: This takes the rows added since before.
 
 	// #endregion Reminder Reading
 
@@ -431,11 +439,14 @@ const cheDonFun = ( preStaObj : StaAppTyp, aftStaObj : StaAppTyp, entIdeStr : st
 
 	// #region Check Setup
 
-	const issMesArr : string[] = [];                                                                                 // What: Issue Message Array. Why: Every problem is reported. How: This collects them.
 	const preEntObj = preStaObj.today.entries.find( ( curEntObj ) => curEntObj.eid === entIdeStr );                  // What: Previous Entry Object. Why: The staged effects come from the entry before the click. How: This looks it up.
 	const aftEntObj = aftStaObj.today.entries.find( ( curEntObj ) => curEntObj.eid === entIdeStr );                  // What: After Entry Object. Why: The entry must now be done. How: This looks it up after.
 	const labTexStr = `${ dayIsoStr } check-off ${ preEntObj ? ( preEntObj.kind || 'pick' ) : '?' } ${ entIdeStr }`; // What: Label Text String. Why: Reports name the day and entry. How: This builds the prefix.
-	const issAddFun = ( issMesStr : string ) => issMesArr.push( `${ labTexStr }: ${ issMesStr }` );                  // What: Issue Add Function. Why: Every report carries the label. How: This prefixes and stores a message.
+
+	const issMesArr : string[] = []; // What: Issue Message Array. Why: Every problem is reported. How: This collects them.
+
+
+	const issAddFun = ( issMesStr : string ) => issMesArr.push( `${ labTexStr }: ${ issMesStr }` ); // What: Issue Add Function. Why: Every report carries the label. How: This prefixes and stores a message.
 
 	// #endregion Check Setup
 
@@ -479,7 +490,6 @@ const cheDonFun = ( preStaObj : StaAppTyp, aftStaObj : StaAppTyp, entIdeStr : st
 			const expValNum = updRowObj && fieNamStr in updRowObj ? updRowObj[ fieNamStr ] : preIteObj[ fieNamStr ]; // What: Expected Value Number. Why: A staged field takes its new value, any other keeps its old one. How: This picks whichever applies.
 
 
-
 			if ( expValNum !== aftIteObj[ fieNamStr ] && !neaEquFun( expValNum, aftIteObj[ fieNamStr ] ) ) issAddFun( `item ${ preIteObj.name } ${ fieNamStr } ${ aftIteObj[ fieNamStr ] }, expected ${ expValNum }` ); // What: Field Report. Why: A field that didn't land as staged is a failure. How: This reports the difference.
 
 
@@ -509,7 +519,6 @@ const cheDonFun = ( preStaObj : StaAppTyp, aftStaObj : StaAppTyp, entIdeStr : st
 		const expPicObj = ownPicBoo ? { ...prePicObj, ...( entPenObj!.pickerPatch || {} ), ...( perRunStr ? { lastRunPeriod : perRunStr } : {} ) } : prePicObj; // What: Expected Picker Object. Why: The patch and the period mark apply to the entry's picker. How: This merges them in. // What: Non-Null Note. Why: ownPicBoo is only true when pending exists. How: The ! tells TypeScript it's set here.
 
 
-
 		if ( jsoStrFun( aftPicObj ) !== jsoStrFun( expPicObj ) ) issAddFun( `picker ${ prePicObj.name } changed unexpectedly` ); // What: Picker Compare Report. Why: A picker must match its expectation exactly. How: This compares them whole.
 
 
@@ -522,13 +531,11 @@ const cheDonFun = ( preStaObj : StaAppTyp, aftStaObj : StaAppTyp, entIdeStr : st
 	const expConObj = expConFun( preStaObj, aftStaObj, preEntObj, issAddFun ); // What: Expected Conditional Object. Why: A card or first dependent moves one conditional. How: This builds the expectation, or null.
 
 
-
 	for ( const preConObj of preStaObj.conditionals ) { // What: Conditional Loop. Why: Only the expected conditional may change. How: This compares each one.
 
 
 		const aftConObj = aftStaObj.conditionals.find( ( curConObj ) => curConObj.id === preConObj.id ); // What: After Conditional Object. Why: The conditional after the click. How: This looks it up.
 		const expRcdObj = expConObj && expConObj.id === preConObj.id ? expConObj : preConObj;            // What: Expected Record Object. Why: The touched conditional uses its expectation, the rest stay. How: This picks which.
-
 
 
 		if ( !aftConObj || jsoStrFun( aftConObj ) !== jsoStrFun( expRcdObj ) && !( neaEquFun( aftConObj.value, expRcdObj.value ) && unsConFun( { ...aftConObj, value : 0 } ) === unsConFun( { ...expRcdObj, value : 0 } ) ) ) issAddFun( `conditional ${ preConObj.name } is ${ jsoStrFun( aftConObj ) }, expected ${ jsoStrFun( expRcdObj ) }` ); // What: Conditional Compare Report. Why: The conditional must match, allowing float noise in its value. How: This compares whole, then without snapshots and value.
@@ -579,7 +586,6 @@ const cheDonFun = ( preStaObj : StaAppTyp, aftStaObj : StaAppTyp, entIdeStr : st
 	// #region Live Log Row Check
 
 	const livRowObj = aftStaObj.pickLog.find( ( logRowObj ) => logRowObj.eid === entIdeStr && !logRowObj.outcome ); // What: Live Row Object. Why: A pick's live log row records its completion. How: This finds it.
-
 
 
 	if ( preEntObj.itemId && ( !livRowObj || !livRowObj.done || !livRowObj.completedAt || locDayFun( livRowObj.completedAt ) !== dayIsoStr || !!livRowObj.depletedEnd !== !!( entPenObj && entPenObj.depletedEnd ) ) ) issAddFun( `pick log row ${ jsoStrFun( livRowObj ) } isn't marked done today` ); // What: Live Row Check. Why: The pick's row is done today, flagged when it spent an item. How: This reports anything else.
@@ -635,7 +641,9 @@ const cheUndFun = ( preStaObj : StaAppTyp, undStaObj : StaAppTyp, entIdeStr : st
 
 	// #region Undo Setup
 
-	const issMesArr : string[] = [];                                                                                    // What: Issue Message Array. Why: Every problem is reported. How: This collects them.
+	const issMesArr : string[] = []; // What: Issue Message Array. Why: Every problem is reported. How: This collects them.
+
+
 	const issAddFun = ( issMesStr : string ) => issMesArr.push( `${ dayIsoStr } undo ${ entIdeStr }: ${ issMesStr }` ); // What: Issue Add Function. Why: Every report names the day and entry. How: This prefixes and stores a message.
 
 
@@ -656,11 +664,19 @@ const cheUndFun = ( preStaObj : StaAppTyp, undStaObj : StaAppTyp, entIdeStr : st
 
 	// #region Undo Checks
 
-	if ( jsoStrFun( undStaObj.items ) !== jsoStrFun( preStaObj.items ) ) issAddFun( "items weren't restored" );                                                 // What: Item Restore Check. Why: Every item returns to its earlier state. How: This compares them whole.
-	if ( jsoStrFun( undStaObj.pickers ) !== jsoStrFun( preStaObj.pickers ) ) issAddFun( "pickers weren't restored" );                                           // What: Picker Restore Check. Why: The patch and period mark are undone. How: This compares them whole.
-	if ( undStaObj.conditionals.map( unsConFun ).join() !== preStaObj.conditionals.map( unsConFun ).join() ) issAddFun( "conditionals weren't restored" );       // What: Conditional Restore Check. Why: Charges and card effects are undone. How: This compares them without undo snapshots.
-	if ( jsoStrFun( undStaObj.conditionalLog ) !== jsoStrFun( preStaObj.conditionalLog ) ) issAddFun( "conditional log wasn't restored" );                      // What: Conditional Log Restore Check. Why: The day's row is removed again. How: This compares the logs.
-	if ( undStaObj.pickLog.map( rowNorFun ).join() !== preStaObj.pickLog.map( rowNorFun ).join() ) issAddFun( "pick log wasn't restored" );                     // What: Pick Log Restore Check. Why: The live row is undone again. How: This compares the logs, treating depletedEnd false as unset.
+	if ( jsoStrFun( undStaObj.items ) !== jsoStrFun( preStaObj.items ) ) issAddFun( "items weren't restored" ); // What: Item Restore Check. Why: Every item returns to its earlier state. How: This compares them whole.
+
+
+	if ( jsoStrFun( undStaObj.pickers ) !== jsoStrFun( preStaObj.pickers ) ) issAddFun( "pickers weren't restored" ); // What: Picker Restore Check. Why: The patch and period mark are undone. How: This compares them whole.
+
+
+	if ( undStaObj.conditionals.map( unsConFun ).join() !== preStaObj.conditionals.map( unsConFun ).join() ) issAddFun( "conditionals weren't restored" ); // What: Conditional Restore Check. Why: Charges and card effects are undone. How: This compares them without undo snapshots.
+
+
+	if ( jsoStrFun( undStaObj.conditionalLog ) !== jsoStrFun( preStaObj.conditionalLog ) ) issAddFun( "conditional log wasn't restored" ); // What: Conditional Log Restore Check. Why: The day's row is removed again. How: This compares the logs.
+
+
+	if ( undStaObj.pickLog.map( rowNorFun ).join() !== preStaObj.pickLog.map( rowNorFun ).join() ) issAddFun( "pick log wasn't restored" ); // What: Pick Log Restore Check. Why: The live row is undone again. How: This compares the logs, treating depletedEnd false as unset.
 
 
 
