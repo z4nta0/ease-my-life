@@ -454,7 +454,6 @@
 }
 
 
-
 /* #region togSwiBut */
 
 .togSwiBut { /* What: Toggle Switch Button. Why: Each reminder setting turns on or off per reminder kind. How: This draws a pill track whose knob slides across, fading its color, and eases its hover, press, and focus ring. */

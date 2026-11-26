@@ -365,6 +365,7 @@
 
 
 }
+
 @keyframes appTabNavTopSlideOut { /* What: App Tab Nav Top Slide Out Keyframes. Why: The top bar leaves upward. How: This slides the bar above the screen while fading it. */
 
 
@@ -379,6 +380,7 @@
 
 
 }
+
 @keyframes appTabNavSideSlideOut { /* What: App Tab Nav Side Slide Out Keyframes. Why: The side rail leaves to the left. How: This slides the rail off the left edge while fading it. */
 
 
@@ -393,6 +395,7 @@
 
 
 }
+
 @keyframes appTabNavBottomSlideIn { /* What: App Tab Nav Bottom Slide In Keyframes. Why: The bottom bar arrives from below. How: This slides the centered bar up from below the screen while fading it in. */
 
 
@@ -416,6 +419,7 @@
 
 
 }
+
 @keyframes appTabNavTopSlideIn { /* What: App Tab Nav Top Slide In Keyframes. Why: The top bar arrives from above. How: This slides the bar down from above the screen while fading it in. */
 
 
@@ -439,6 +443,7 @@
 
 
 }
+
 @keyframes appTabNavSideSlideIn { /* What: App Tab Nav Side Slide In Keyframes. Why: The side rail arrives from the left. How: This slides the rail in from off the left edge while fading it in. */
 
 
@@ -561,6 +566,7 @@
 
 }
 
+
 /* #region braWorSpa */
 
 .braWorSpa { /* What: Brand Wordmark Span. Why: The wordmark only belongs in the side and top bars. How: This hides it by default. */
@@ -584,6 +590,7 @@
 
 
 }
+
 
 /* #region worMarSpa */
 

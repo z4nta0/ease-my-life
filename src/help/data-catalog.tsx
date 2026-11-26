@@ -49,10 +49,11 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 	{ // What: Home Link Help Item. Why: This is the on-demand help tip for the Home Link element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle : <>You can click this logo at any time to navigate back to the home page of the app, the Today page.</>,
 		ideStr : 'brandMark',
 		selStr : '[data-element-name-hook~="heaLeaDiv"] [data-element-name-hook~="braMarBut"]',
-		titStr : 'Home Link'
+		titStr : 'Home Link',
+
+		bodEle : <>You can click this logo at any time to navigate back to the home page of the app, the Today page.</>
 
 
 	},
@@ -60,10 +61,11 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 	{ // What: Group Filter Help Item. Why: This is the on-demand help tip for the Group Filter element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // The Conditionals and Type filter rows render the same filPilBut pills inside their own conFilDiv/typFilDiv hooks (see their conditionalsFilter/typeFilter entries), so unscoped, this selector matched both rows' pills too, unioning the highlight all the way down through them.
 
 
-		bodEle : <>This filters the pickers row below by group, which is extremely useful if you have created a lot of pickers.</>,
 		ideStr : 'groupFilter',
 		selStr : '[data-element-name-hook~="groFilDiv"] [data-element-name-hook~="filPilBut"]',
-		titStr : 'Group Filter'
+		titStr : 'Group Filter',
+
+		bodEle : <>This filters the pickers row below by group, which is extremely useful if you have created a lot of pickers.</>
 
 
 	},
@@ -71,10 +73,11 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 	{ // What: Type Filter Help Item. Why: This is the on-demand help tip for the Type Filter element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle : <>This filters the pickers row below by type. You can select picker mode (Truly Random, Weighted, Dynamic Weighted, Ease Up, Ease Down), Conditionals or Reminders, independent of the Group and Conditional filters with all three narrowing the row together.</>,
 		ideStr : 'typeFilter',
 		selStr : '[data-element-name-hook~="typFilDiv"] [data-element-name-hook~="filPilBut"]',
-		titStr : 'Type Filter'
+		titStr : 'Type Filter',
+
+		bodEle : <>This filters the pickers row below by type. You can select picker mode (Truly Random, Weighted, Dynamic Weighted, Ease Up, Ease Down), Conditionals or Reminders, independent of the Group and Conditional filters with all three narrowing the row together.</>
 
 
 	},
@@ -82,10 +85,11 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 	{ // What: Show Selector Help Item. Why: This is the on-demand help tip for the Show Selector element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle : <>This selects what the rest of the page shows: conditionals, reminders, a specific picker, or everything all at once.</>,
 		ideStr : 'pickersFilter',
 		selStr : '[data-element-name-hook~="scoTabDiv"] [data-element-name-hook~="scoTabBut"]',
-		titStr : 'Show Selector'
+		titStr : 'Show Selector',
+
+		bodEle : <>This selects what the rest of the page shows: conditionals, reminders, a specific picker, or everything all at once.</>
 
 
 	},
@@ -93,10 +97,11 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 	{ // What: Conditionals Filter Help Item. Why: This is the on-demand help tip for the Conditionals Filter element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // Only rendered once at least one conditional exists, a third filter row alongside Group and Type, narrowing the pickers list to whichever conditional gates them.
 
 
-		bodEle : <>This filters the pickers list below by conditional, showing only pickers gated by the conditional you select.</>,
 		ideStr : 'conditionalsFilter',
 		selStr : '[data-element-name-hook~="conFilDiv"] [data-element-name-hook~="filPilBut"]',
-		titStr : 'Conditionals Filter'
+		titStr : 'Conditionals Filter',
+
+		bodEle : <>This filters the pickers list below by conditional, showing only pickers gated by the conditional you select.</>
 
 
 	},
@@ -104,10 +109,11 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 	{ // What: Section Sort Help Item. Why: This is the on-demand help tip for the Section Sort element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle : <>This changes the order that Conditionals, Reminders and your pickers are listed in below.</>,
 		ideStr : 'dataSectionSort',
 		selStr : '[data-element-name-hook~="sorBarDiv"] [data-element-name-hook~="sorDroSel"]',
-		titStr : 'Section Sort'
+		titStr : 'Section Sort',
+
+		bodEle : <>This changes the order that Conditionals, Reminders and your pickers are listed in below.</>
 
 
 	},
@@ -122,11 +128,12 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 	{ // What: Conditionals Help Item. Why: This is the on-demand help tip for the Conditionals element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle    : <>This is where you can view and edit all of your conditionals. Tap the header to expand or collapse the section.</>,
 		ideStr    : 'conditionalsManager',
 		padYcoNum : 0, // padYcoNum:0, .catHeaHed has no border/gap of its own below it, but .catBodDiv (wrapping the Add button and every row) sits directly against it with only a hairline border, same zero-gap stacking as the rest of this card. The roughly 19px flex gap above the conCatSec section itself (from .tabPagDiv) easily absorbs losing the default pad on that side too.
 		selStr    : '[data-element-name-hook~="conCatSec"] [data-element-name-hook~="catHeaHed"]',
-		titStr    : 'Conditionals'
+		titStr    : 'Conditionals',
+
+		bodEle : <>This is where you can view and edit all of your conditionals. Tap the header to expand or collapse the section.</>
 
 
 	},
@@ -134,13 +141,14 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 	{ // What: Conditional Row Help Item. Why: This is the on-demand help tip for the Conditional Row element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle    : <>You can tap this conditional to expand and collapse this section. Expand it in order to view and edit its settings.</>,
 		ideStr    : 'conditionalRow',
 		labStr    : '[data-element-name-hook~="rowNamSpa"], [data-element-name-hook~="rowNamInp"]',
 		mulBoo    : true,                                      // mulBoo is true because every conditional gets its own badge, not one for the whole list, since a user could be looking at any of them.
 		padYcoNum : 0,                                         // padYcoNum:0, .lisIteDiv rows stack with zero gap (touching, separated only by a hairline border), so the default 8px pad bled a highlight box into both neighboring rows above and below it.
 		selStr    : '[data-element-name-hook~="conCatSec"] [data-element-name-hook~="lisIteDiv"] > :is([data-element-name-hook~="lisRowBut"], [data-element-name-hook~="lisRowDiv"])',
-		titStr    : ( tarRecObj ) => `${ tarRecObj?.labStr || 'This' } Conditional` // titStr is a function because each row's own heading should read as "{its own name} Conditional" rather than one generic title shared by every conditional, falling back to "This Conditional" while labStr hasn't resolved a live name yet.
+		titStr    : ( tarRecObj ) => `${ tarRecObj?.labStr || 'This' } Conditional`, // titStr is a function because each row's own heading should read as "{its own name} Conditional" rather than one generic title shared by every conditional, falling back to "This Conditional" while labStr hasn't resolved a live name yet.
+
+		bodEle : <>You can tap this conditional to expand and collapse this section. Expand it in order to view and edit its settings.</>
 
 
 	},
@@ -148,11 +156,12 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 	{ // What: Create New Conditional Help Item. Why: This is the on-demand help tip for the Create New Conditional element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle    : <>This creates a new conditional, letting you gate a picker behind a rule of your choosing so it only runs on days that rule allows.</>,
 		ideStr    : 'dataCondAdd',
 		padYcoNum : 0, // padYcoNum:0, .rowAddBut has the same zero-gap stacking as .lisIteDiv (a hairline border, no margin), touching both the header above it and the first conditional row below it.
 		selStr    : '[data-element-name-hook~="conCatSec"] :is([data-element-name-hook~="rowAddBut"], [data-element-name-hook~="rowAddSpa"])',
-		titStr    : 'Create New Conditional'
+		titStr    : 'Create New Conditional',
+
+		bodEle : <>This creates a new conditional, letting you gate a picker behind a rule of your choosing so it only runs on days that rule allows.</>
 
 
 	},
@@ -160,11 +169,12 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 	{ // What: Conditional Name Help Item. Why: This is the on-demand help tip for the Conditional Name element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // hidNamBoo is set on CodConCom here, so the name field lives on the ROW itself (same .rowNamInp shape as a picker item's own row), not inside the shared controls component.
 
 
-		bodEle    : <>This is the name field for this conditional, you can rename it here.</>,
 		ideStr    : 'dataCondName',
 		padYcoNum : 0, // padYcoNum:0, the row and whatever's directly below it (the first CodConCom field) stack with zero gap, same as everywhere else on this page.
 		selStr    : '[data-element-name-hook~="conCatSec"] [data-element-name-hook~="lisIteDiv"] [data-element-name-hook~="rowNamInp"]',
-		titStr    : 'Conditional Name'
+		titStr    : 'Conditional Name',
+
+		bodEle : <>This is the name field for this conditional, you can rename it here.</>
 
 
 	},
@@ -172,11 +182,12 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 	{ // What: Conditional Card Text Help Item. Why: This is the on-demand help tip for the Conditional Card Text element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // Reused verbatim from PIC_HEL_ARR's newCondCardText, same CodConCom markup either way, missed when the other newCondName through newCondActive entries were copied over for this pass.
 
 
-		bodEle    : <>This is the text that will show on the card that appears in your todo list whenever this conditional suppresses any attached pickers.</>,
 		ideStr    : 'dataCondCardText',
 		padYcoNum : 0, // padYcoNum:0, .conConDiv--inline (the variant used here, unlike the Pickers-page card variant) has gap:0 between fields, so this bleeds into its neighbors above/below without it.
 		selStr    : '[data-element-name-hook~="forFieDiv"]:has(> [data-element-name-hook~="carTexDiv"])',
-		titStr    : 'Conditional Card Text'
+		titStr    : 'Conditional Card Text',
+
+		bodEle : <>This is the text that will show on the card that appears in your todo list whenever this conditional suppresses any attached pickers.</>
 
 
 	},
@@ -184,11 +195,12 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 	{ // What: Conditional Type Help Item. Why: This is the on-demand help tip for the Conditional Type element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle    : <>This is where you choose the rule this conditional follows each time it runs. Each option below explains its own ruleset, so have a read through them to see which one fits best.</>,
 		ideStr    : 'dataCondType',
 		padYcoNum : 0,
 		selStr    : '[data-element-name-hook~="conConDiv"] :is([data-element-name-hook~="forFieDiv"], [data-element-name-hook~="forFieFie"]):has([data-element-name-hook~="conModDiv"])',
-		titStr    : 'Conditional Type'
+		titStr    : 'Conditional Type',
+
+		bodEle : <>This is where you choose the rule this conditional follows each time it runs. Each option below explains its own ruleset, so have a read through them to see which one fits best.</>
 
 
 	},
@@ -196,11 +208,12 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 	{ // What: Conditional Weight Help Item. Why: This is the on-demand help tip for the Conditional Weight element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle    : <>Truly Random conditionals have no adjustable settings. Every time this conditional runs, it has an equal 50/50 chance to trigger.</>,
 		ideStr    : 'dataCondRandom',
 		padYcoNum : 0,
 		selStr    : '[data-element-name-hook~="conTypDiv"]:has([data-element-name-hook~="weiNonSpa"])',
-		titStr    : 'Conditional Weight'
+		titStr    : 'Conditional Weight',
+
+		bodEle : <>Truly Random conditionals have no adjustable settings. Every time this conditional runs, it has an equal 50/50 chance to trigger.</>
 
 
 	},
@@ -208,11 +221,12 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 	{ // What: Conditional Trigger Odds Help Item. Why: This is the on-demand help tip for the Conditional Trigger Odds element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle    : <>This adjusts the conditional's chance to trigger each time it runs. A higher percentage makes it more likely to trigger and a lower percentage makes it less likely.</>,
 		ideStr    : 'dataCondOdds',
 		padYcoNum : 0,
 		selStr    : '[data-element-name-hook~="conTypDiv"] [data-element-name-hook~="ediRowDiv"]:has([data-element-name-hook~="weiSteDiv"])',
-		titStr    : 'Conditional Trigger Odds'
+		titStr    : 'Conditional Trigger Odds',
+
+		bodEle : <>This adjusts the conditional's chance to trigger each time it runs. A higher percentage makes it more likely to trigger and a lower percentage makes it less likely.</>
 
 
 	},
@@ -220,11 +234,12 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 	{ // What: Conditional Boost Help Item. Why: This is the on-demand help tip for the Conditional Boost element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle    : <>This is the conditional's current boost, which climbs by a percentage each time it doesn't trigger and resets to 0 the next time it does. A higher boost makes it more likely to trigger.</>,
 		ideStr    : 'dataCondBoost',
 		padYcoNum : 0,
 		selStr    : '[data-element-name-hook~="conTypDiv"] [data-element-name-hook~="ediRowDiv"]:has([data-element-name-hook~="booValSpa"])',
-		titStr    : 'Conditional Boost'
+		titStr    : 'Conditional Boost',
+
+		bodEle : <>This is the conditional's current boost, which climbs by a percentage each time it doesn't trigger and resets to 0 the next time it does. A higher boost makes it more likely to trigger.</>
 
 
 	},
@@ -290,11 +305,12 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 	{ // What: Conditional Active Toggle Help Item. Why: This is the on-demand help tip for the Conditional Active Toggle element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle    : <>This toggles whether this conditional is currently active. Turning it off effectively disables the conditional, so its attached picker will always run regardless of the conditional's own trigger state.</>,
 		ideStr    : 'dataCondActive',
 		padYcoNum : 3,
 		selStr    : '[data-element-name-hook~="conConDiv"] [data-element-name-hook~="ediRowDiv"]:has([data-element-name-hook~="togSwiBut"])',
-		titStr    : 'Conditional Active Toggle'
+		titStr    : 'Conditional Active Toggle',
+
+		bodEle : <>This toggles whether this conditional is currently active. Turning it off effectively disables the conditional, so its attached picker will always run regardless of the conditional's own trigger state.</>
 
 
 	},
@@ -363,11 +379,12 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 	{ // What: Reminders Help Item. Why: This is the on-demand help tip for the Reminders element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle    : <>This is where you can view and edit all of your reminders. Tap the header to expand or collapse the section.</>,
 		ideStr    : 'remindersManager',
 		padYcoNum : 0, // padYcoNum:0, same .catHeaHed/.catBodDiv zero-gap stacking as conditionalsManager.
 		selStr    : '[data-element-name-hook~="remCatSec"] [data-element-name-hook~="catHeaHed"]',
-		titStr    : 'Reminders'
+		titStr    : 'Reminders',
+
+		bodEle : <>This is where you can view and edit all of your reminders. Tap the header to expand or collapse the section.</>
 
 
 	},
@@ -376,11 +393,12 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 	{ // What: Reminder Controls Help Item. Why: This is the on-demand help tip for the Reminder Controls element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle    : <>Tap this to expand or collapse the reminders settings below. Collapsed, it shows how many settings there are.</>,
 		ideStr    : 'remindersControlsHeader',
 		padYcoNum : 0,
 		selStr    : '[data-element-name-hook~="remCatSec"] [data-element-name-hook~="catBodDiv"] > [data-element-name-hook~="catTogBut"]:nth-of-type(1)',
-		titStr    : 'Reminder Controls'
+		titStr    : 'Reminder Controls',
+
+		bodEle : <>Tap this to expand or collapse the reminders settings below. Collapsed, it shows how many settings there are.</>
 
 
 	},
@@ -388,11 +406,12 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 	{ // What: Reminders Settings Help Item. Why: This is the on-demand help tip for the Reminders Settings element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle    : <>This controls whether one-time and recurring reminders are included in the day streak, completion ring or the Stats page. There are also controls to exclude those same types from weekends or holidays. Each type of reminder can be toggled independently.</>,
 		ideStr    : 'remControlsMatrix',
 		padYcoNum : 0, // padYcoNum:0, .remMatDiv sits flush against the Controls header above and the Items header below (no .ediBodDiv padding wrapper here, unlike PicConCom), so the default pad bled 8px into both.
 		selStr    : '[data-element-name-hook~="remMatDiv"]',
-		titStr    : 'Reminders Settings'
+		titStr    : 'Reminders Settings',
+
+		bodEle : <>This controls whether one-time and recurring reminders are included in the day streak, completion ring or the Stats page. There are also controls to exclude those same types from weekends or holidays. Each type of reminder can be toggled independently.</>
 
 
 	},
@@ -426,11 +445,12 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 	{ // What: Reminders Items Help Item. Why: This is the on-demand help tip for the Reminders Items element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle    : <>Tap this to expand or collapse the list of your reminders below. Collapsed, it shows how many reminders you have.</>,
 		ideStr    : 'remindersItemsHeader',
 		padYcoNum : 0,
 		selStr    : '[data-element-name-hook~="remCatSec"] [data-element-name-hook~="catBodDiv"] > [data-element-name-hook~="catTogBut"]:nth-of-type(2)',
-		titStr    : 'Reminders Items'
+		titStr    : 'Reminders Items',
+
+		bodEle : <>Tap this to expand or collapse the list of your reminders below. Collapsed, it shows how many reminders you have.</>
 
 
 	},
@@ -438,11 +458,12 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 	{ // What: Create New Reminder Help Item. Why: This is the on-demand help tip for the Create New Reminder element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle    : <>This creates a new one-time or recurring reminder. Reminders are separate from pickers since some tasks cannot be randomly chosen and must be done on a schedule (recurring reminder) or are a one-time thing (one-time reminder).</>,
 		ideStr    : 'remAddButton',
 		padYcoNum : 0, // padYcoNum:0, .rowAddBut has the same zero-gap stacking as .lisIteDiv (a hairline border, no margin), touching both the header above it and the first reminder row below it.
 		selStr    : '[data-element-name-hook~="remCatSec"] :is([data-element-name-hook~="rowAddBut"], [data-element-name-hook~="rowAddSpa"])',
-		titStr    : 'Create New Reminder'
+		titStr    : 'Create New Reminder',
+
+		bodEle : <>This creates a new one-time or recurring reminder. Reminders are separate from pickers since some tasks cannot be randomly chosen and must be done on a schedule (recurring reminder) or are a one-time thing (one-time reminder).</>
 
 
 	},
@@ -451,12 +472,13 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 	{ // What: One-Time Reminder Item Help Item. Why: This is the on-demand help tip for the One-Time Reminder Item element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle    : <>This is one of your reminders. Tap it to view and edit its settings.</>,
 		ideStr    : 'reminderRowOnce',
 		mulBoo    : true,
 		padYcoNum : 0,
 		selStr    : '[data-element-name-hook~="remCatSec"] [data-element-name-hook~="lisIteDiv"] > :is([data-element-name-hook~="lisRowBut"], [data-element-name-hook~="lisRowDiv"]):has([data-element-name-hook~="rowIcoSpa"][data-reminder-once-active])',
-		titStr    : 'One-Time Reminder Item'
+		titStr    : 'One-Time Reminder Item',
+
+		bodEle : <>This is one of your reminders. Tap it to view and edit its settings.</>
 
 
 	},
@@ -464,12 +486,13 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 	{ // What: Recurring Reminder Item Help Item. Why: This is the on-demand help tip for the Recurring Reminder Item element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle    : <>This is one of your reminders. Tap it to view and edit its settings.</>,
 		ideStr    : 'reminderRowRecurring',
 		mulBoo    : true,
 		padYcoNum : 0,
 		selStr    : '[data-element-name-hook~="remCatSec"] [data-element-name-hook~="lisIteDiv"] > :is([data-element-name-hook~="lisRowBut"], [data-element-name-hook~="lisRowDiv"]):not(:has([data-element-name-hook~="rowIcoSpa"][data-reminder-once-active]))',
-		titStr    : 'Recurring Reminder Item'
+		titStr    : 'Recurring Reminder Item',
+
+		bodEle : <>This is one of your reminders. Tap it to view and edit its settings.</>
 
 
 	},
@@ -477,10 +500,11 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 	{ // What: Reminder Name Help Item. Why: This is the on-demand help tip for the Reminder Name element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle : <>This is the name field for your reminder, give it a short, descriptive name. This is what will show up on your todo list.</>,
 		ideStr : 'dataReminderName',
 		selStr : '[data-element-name-hook~="remCatSec"] [data-element-name-hook~="rowNamInp"]',
-		titStr : 'Reminder Name'
+		titStr : 'Reminder Name',
+
+		bodEle : <>This is the name field for your reminder, give it a short, descriptive name. This is what will show up on your todo list.</>
 
 
 	},
@@ -583,13 +607,14 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 	{ // What: Picker Row Help Item. Why: This is the on-demand help tip for the Picker Row element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle    : <>This is one of your pickers. Tap it to view and edit its settings and items.</>,
 		ideStr    : 'pickerRow',
-		labStr    : '[data-element-name-hook~="catModSpa"]',                               // labStr reads the visible .catModSpa pill (tab-data.tsx) in the header's catTagSpa cluster.
+		labStr    : '[data-element-name-hook~="catModSpa"]',         // labStr reads the visible .catModSpa pill (tab-data.tsx) in the header's catTagSpa cluster.
 		mulBoo    : true,                                            // mulBoo is true because every picker gets its own badge.
 		padYcoNum : 0,                                               // padYcoNum:0, same .catHeaHed/.catBodDiv zero-gap stacking as conditionalsManager; matters once a picker is expanded and .catBodDiv renders beneath it.
 		selStr    : '[data-element-name-hook~="datLisDiv"] > [data-element-name-hook~="datCatSec"][data-picker-row-identifier] > [data-element-name-hook~="catHeaHed"]',
-		titStr    : ( tarRecObj ) => tarRecObj?.labStr ? `${ tarRecObj.labStr } Picker` : 'Picker' // titStr is a function because the title reads the row's own mode pill (labStr) rather than its name, unlike conditionalRow's name-based title.
+		titStr    : ( tarRecObj ) => tarRecObj?.labStr ? `${ tarRecObj.labStr } Picker` : 'Picker', // titStr is a function because the title reads the row's own mode pill (labStr) rather than its name, unlike conditionalRow's name-based title.
+
+		bodEle : <>This is one of your pickers. Tap it to view and edit its settings and items.</>
 
 
 	},
@@ -598,12 +623,13 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 	{ // What: Picker Controls Help Item. Why: This is the on-demand help tip for the Picker Controls element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle    : <>Tap this to expand or collapse this picker's settings. This includes its name, its group, how it picks, its conditional gate and when it runs. Collapsed, it shows how many setting options exist.</>,
 		ideStr    : 'dataPickerControlsHeader',
 		mulBoo    : true,
 		padYcoNum : 0,
 		selStr    : '[data-element-name-hook~="datLisDiv"] > [data-element-name-hook~="datCatSec"][data-picker-row-identifier] [data-element-name-hook~="catBodDiv"] > [data-element-name-hook~="catTogBut"]:nth-of-type(1)',
-		titStr    : 'Picker Controls'
+		titStr    : 'Picker Controls',
+
+		bodEle : <>Tap this to expand or collapse this picker's settings. This includes its name, its group, how it picks, its conditional gate and when it runs. Collapsed, it shows how many setting options exist.</>
 
 
 	},
@@ -611,12 +637,13 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 	{ // What: Picker Items Help Item. Why: This is the on-demand help tip for the Picker Items element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle    : <>Tap this to expand or collapse this picker's list of items below. Collapsed, it shows how many items are in the picker.</>,
 		ideStr    : 'dataPickerItemsHeader',
 		mulBoo    : true,
 		padYcoNum : 0,
 		selStr    : '[data-element-name-hook~="datLisDiv"] > [data-element-name-hook~="datCatSec"][data-picker-row-identifier] [data-element-name-hook~="catBodDiv"] > [data-element-name-hook~="catTogBut"]:nth-of-type(2)',
-		titStr    : 'Picker Items'
+		titStr    : 'Picker Items',
+
+		bodEle : <>Tap this to expand or collapse this picker's list of items below. Collapsed, it shows how many items are in the picker.</>
 
 
 	},
@@ -624,11 +651,12 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 	{ // What: Picker Name Help Item. Why: This is the on-demand help tip for the Picker Name element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle    : <>This is the name field for this picker, you can rename it here.</>,
 		ideStr    : 'dataPickerName',
 		padYcoNum : 0, // padYcoNum:0, .basRowDiv has no margin, just its own padding + a border-top, so consecutive rows (this one and Group below) touch with zero gap.
 		selStr    : '[data-element-name-hook~="basRowDiv"]:has([data-element-name-hook~="basNamInp"])',
-		titStr    : 'Picker Name'
+		titStr    : 'Picker Name',
+
+		bodEle : <>This is the name field for this picker, you can rename it here.</>
 
 
 	},
@@ -636,11 +664,12 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 	{ // What: Picker Group Help Item. Why: This is the on-demand help tip for the Picker Group element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle    : <>This lets you choose which group this picker belongs to. Groups cluster related pickers together on your todo list, like "Food" or "Chores". You can select an existing group or create a new one.</>,
 		ideStr    : 'dataPickerGroup',
 		padYcoNum : 0,
 		selStr    : '[data-element-name-hook~="basGroDiv"]',
-		titStr    : 'Picker Group'
+		titStr    : 'Picker Group',
+
+		bodEle : <>This lets you choose which group this picker belongs to. Groups cluster related pickers together on your todo list, like "Food" or "Chores". You can select an existing group or create a new one.</>
 
 
 	},
@@ -648,11 +677,12 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 	{ // What: Picker Type Help Item. Why: This is the on-demand help tip for the Picker Type element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // Scoped to PicConCom's own "How it picks" group, ConEdiCom has its own separate .conModDiv inside .conConDiv, which doesn't live under .picConFie.
 
 
-		bodEle    : <>This is where you choose the rule this picker follows each time it runs. Each option below explains its own ruleset, so have a read through them to see which one fits best.</>,
 		ideStr    : 'dataPickerType',
 		padYcoNum : 0, // padYcoNum:0, .picConFie (this group's own wrapper) touches "When it runs" below with zero gap.
 		selStr    : '[data-element-name-hook~="picConFie"] [data-element-name-hook~="modRadDiv"]',
-		titStr    : 'Picker Type'
+		titStr    : 'Picker Type',
+
+		bodEle : <>This is where you choose the rule this picker follows each time it runs. Each option below explains its own ruleset, so have a read through them to see which one fits best.</>
 
 
 	},
@@ -660,11 +690,12 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 	{ // What: Picker Conditional Help Item. Why: This is the on-demand help tip for the Picker Conditional element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle    : <>This lets you optionally gate this picker behind a conditional. When you attach a conditional, the picker will only run on days determined by that conditional's own rules. For example, giving yourself an occasional day off from chores. You can attach any existing conditional below, but if you want to create a new one you will need to use the Conditionals section above.</>,
 		ideStr    : 'dataPickerConditionalToggle',
 		padYcoNum : 0, // padYcoNum:0, .setLinDiv rows stack with zero gap (same pattern as .basRowDiv above), touching Daily Generator Toggle below.
 		selStr    : '[data-element-name-hook~="setLinDiv"]:has(button[aria-label="Attach a conditional"])',
-		titStr    : 'Picker Conditional'
+		titStr    : 'Picker Conditional',
+
+		bodEle : <>This lets you optionally gate this picker behind a conditional. When you attach a conditional, the picker will only run on days determined by that conditional's own rules. For example, giving yourself an occasional day off from chores. You can attach any existing conditional below, but if you want to create a new one you will need to use the Conditionals section above.</>
 
 
 	},
@@ -672,11 +703,12 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 	{ // What: Select a Conditional Help Item. Why: This is the on-demand help tip for the Select a Conditional element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle    : <>This lets you select an existing conditional to attach to this picker. If you don't have one yet, create one in the Conditionals section above.</>,
 		ideStr    : 'dataPickerConditionalRail',
 		padYcoNum : 0,
 		selStr    : '[data-element-name-hook~="conRowDiv"] [data-element-name-hook~="conRaiDiv"]',
-		titStr    : 'Select a Conditional'
+		titStr    : 'Select a Conditional',
+
+		bodEle : <>This lets you select an existing conditional to attach to this picker. If you don't have one yet, create one in the Conditionals section above.</>
 
 
 	},
@@ -684,11 +716,12 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 	{ // What: Daily Generator Toggle Help Item. Why: This is the on-demand help tip for the Daily Generator Toggle element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle    : <>This determines whether the picker will be included in the app's daily auto-generator. When on, this picker's items will be automatically added to your todo list. When off, the picker won't run automatically, but you can still generate a pick manually from the Pickers tab.</>,
 		ideStr    : 'dataPickerDailyToggle',
 		padYcoNum : 0, // padYcoNum:0, same .setLinDiv zero-gap stacking, touching Picker Cadence below.
 		selStr    : '[data-element-name-hook~="setLinDiv"]:has(button[aria-label*="daily generator"])',
-		titStr    : 'Daily Generator Toggle'
+		titStr    : 'Daily Generator Toggle',
+
+		bodEle : <>This determines whether the picker will be included in the app's daily auto-generator. When on, this picker's items will be automatically added to your todo list. When off, the picker won't run automatically, but you can still generate a pick manually from the Pickers tab.</>
 
 
 	},
@@ -727,11 +760,12 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 	{ // What: Picker Day Selection Help Item. Why: This is the on-demand help tip for the Picker Day Selection element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle    : <>This lets you choose which days of the week this picker is allowed to run on. Tap a day to toggle it on or off.</>,
 		ideStr    : 'dataPickerDays',
 		padYcoNum : 0, // padYcoNum:0, same .setLinDiv zero-gap stacking, touching Picker Holidays Toggle below.
 		selStr    : '[data-element-name-hook~="setLinDiv"]:has([data-element-name-hook~="dowChiDiv"])',
-		titStr    : 'Picker Day Selection'
+		titStr    : 'Picker Day Selection',
+
+		bodEle : <>This lets you choose which days of the week this picker is allowed to run on. Tap a day to toggle it on or off.</>
 
 
 	},
@@ -739,11 +773,12 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 	{ // What: Picker Holidays Toggle Help Item. Why: This is the on-demand help tip for the Picker Holidays Toggle element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // This is the LAST "When it runs" row now, Avoid Duplicate Items moved out to its own "Item Controls" section below (see that entry's own comment), so nothing follows this one here.
 
 
-		bodEle    : <>This determines whether this picker skips major U.S. holidays. When on, this picker won't run on those days. You can edit which days count as holidays, or add your own, in Settings.</>,
 		ideStr    : 'dataPickerSkipHolidays',
 		padYcoNum : 0, // padYcoNum:0, same .setLinDiv zero-gap stacking, touching Picker Day Selection above.
 		selStr    : '[data-element-name-hook~="setLinDiv"]:has(button[aria-label="Skip on holidays"])',
-		titStr    : 'Picker Holidays Toggle'
+		titStr    : 'Picker Holidays Toggle',
+
+		bodEle : <>This determines whether this picker skips major U.S. holidays. When on, this picker won't run on those days. You can edit which days count as holidays, or add your own, in Settings.</>
 
 
 	},
@@ -751,11 +786,12 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 	{ // What: Picker Duplicate Items Toggle Help Item. Why: This is the on-demand help tip for the Picker Duplicate Items Toggle element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // Moved out of "When it runs" into its own "Item Controls" section (alongside Fill/Refill below), avoiding duplicate item names has nothing to do with the Daily generator/schedule that section is about.
 
 
-		bodEle    : <>This determines whether the picker is allowed to choose an item when another item with the same name already exists elsewhere in the generated daily todo list. If all items are ineligible due to duplication, then this setting is ignored and an item is chosen normally.</>,
 		ideStr    : 'dataPickerAvoidDuplicates',
 		padYcoNum : 0, // padYcoNum:0, .conGroDiv--items (this group's own wrapper) touches "Item Controls" kicker above with zero gap.
 		selStr    : '[data-element-name-hook~="setLinDiv"]:has(button[aria-label="Avoid duplicate items"])',
-		titStr    : 'Picker Duplicate Items Toggle'
+		titStr    : 'Picker Duplicate Items Toggle',
+
+		bodEle : <>This determines whether the picker is allowed to choose an item when another item with the same name already exists elsewhere in the generated daily todo list. If all items are ineligible due to duplication, then this setting is ignored and an item is chosen normally.</>
 
 
 	},
@@ -764,11 +800,12 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 	{ // What: Fill All Help Item. Why: This is the on-demand help tip for the Fill All element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle    : <>This fills the charge of every item in this picker at once.</>,
 		ideStr    : 'dataPickerFillUp',
 		padYcoNum : 0,
 		selStr    : '[data-element-name-hook~="easConDiv"][data-ease-up-active]',
-		titStr    : 'Fill All'
+		titStr    : 'Fill All',
+
+		bodEle : <>This fills the charge of every item in this picker at once.</>
 
 
 	},
@@ -776,11 +813,12 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 	{ // What: Refill All Help Item. Why: This is the on-demand help tip for the Refill All element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle    : <>This refills the charge of every item in this picker at once.</>,
 		ideStr    : 'dataPickerFillDown',
 		padYcoNum : 0,
 		selStr    : '[data-element-name-hook~="easConDiv"][data-ease-down-active]',
-		titStr    : 'Refill All'
+		titStr    : 'Refill All',
+
+		bodEle : <>This refills the charge of every item in this picker at once.</>
 
 
 	},
@@ -816,10 +854,11 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 	{ // What: Create New Picker Help Item. Why: This is the on-demand help tip for the Create New Picker element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle : <>This creates a new picker directly from this list, respecting the group, type and conditional filters if they are used. Fill in its name and group, then use the Add Items button to add at least two items. Once it has them, the Save button adds it to the list with all other pickers.</>,
 		ideStr : 'dataCreatePicker',
 		selStr : '[data-element-name-hook~="datCreBut"]',
-		titStr : 'Create New Picker'
+		titStr : 'Create New Picker',
+
+		bodEle : <>This creates a new picker directly from this list, respecting the group, type and conditional filters if they are used. Fill in its name and group, then use the Add Items button to add at least two items. Once it has them, the Save button adds it to the list with all other pickers.</>
 
 
 	},
@@ -833,11 +872,12 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 	{ // What: Create New Picker Item Help Item. Why: This is the on-demand help tip for the Create New Picker Item element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // Scoped to a picker card (its own data-picker-row-identifier) so this doesn't also match the Conditionals/Reminders managers' own "Add" buttons, which share the rowAddBut hook and render in the same list.
 
 
-		bodEle    : <>This adds a new item to this picker's pool.</>,
 		ideStr    : 'dataAddItem',
 		padYcoNum : 0, // padYcoNum:0, .rowAddBut has the same zero-gap stacking as .lisIteDiv, touching the first item row below it.
 		selStr    : '[data-element-name-hook~="datLisDiv"] [data-element-name-hook~="datCatSec"][data-picker-row-identifier] :is([data-element-name-hook~="rowAddBut"], [data-element-name-hook~="rowAddSpa"])',
-		titStr    : 'Create New Picker Item'
+		titStr    : 'Create New Picker Item',
+
+		bodEle : <>This adds a new item to this picker's pool.</>
 
 
 	},
@@ -846,11 +886,12 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 	{ // What: Conditional Items Sort Help Item. Why: This is the on-demand help tip for the Conditional Items Sort element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle : <>This changes the order that the items in this section are listed in below.</>,
 		ideStr : 'dataCondItemSort',
 		mulBoo : true,
 		selStr : '[data-element-name-hook~="conCatSec"] [data-element-name-hook~="sorDroSel"]',
-		titStr : 'Conditional Items Sort'
+		titStr : 'Conditional Items Sort',
+
+		bodEle : <>This changes the order that the items in this section are listed in below.</>
 
 
 	},
@@ -858,11 +899,12 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 	{ // What: Reminder Items Sort Help Item. Why: This is the on-demand help tip for the Reminder Items Sort element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle : <>This changes the order that the items in this section are listed in below.</>,
 		ideStr : 'dataRemItemSort',
 		mulBoo : true,
 		selStr : '[data-element-name-hook~="remCatSec"] [data-element-name-hook~="sorDroSel"]',
-		titStr : 'Reminder Items Sort'
+		titStr : 'Reminder Items Sort',
+
+		bodEle : <>This changes the order that the items in this section are listed in below.</>
 
 
 	},
@@ -870,11 +912,12 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 	{ // What: Picker Items Sort Help Item. Why: This is the on-demand help tip for the Picker Items Sort element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle : <>This changes the order that the items in this section are listed in below.</>,
 		ideStr : 'dataPickerItemSort',
 		mulBoo : true,
 		selStr : '[data-element-name-hook~="datLisDiv"] [data-element-name-hook~="datCatSec"][data-picker-row-identifier] [data-element-name-hook~="sorDroSel"]',
-		titStr : 'Picker Items Sort'
+		titStr : 'Picker Items Sort',
+
+		bodEle : <>This changes the order that the items in this section are listed in below.</>
 
 
 	},
@@ -882,12 +925,13 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 	{ // What: Picker Item Help Item. Why: This is the on-demand help tip for the Picker Item element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle    : <>This is one of this picker's items. Tap it to view and edit its settings.</>,
 		ideStr    : 'dataItemRow',
 		mulBoo    : true, // mulBoo is true because every item in every expanded picker gets its own badge.
 		padYcoNum : 0,    // padYcoNum:0, .lisIteDiv rows stack with zero gap (touching, separated only by a hairline border), same as conditionalRow/reminderRowOnce/reminderRowRecurring.
 		selStr    : '[data-element-name-hook~="datLisDiv"] [data-element-name-hook~="datCatSec"][data-picker-row-identifier] [data-element-name-hook~="lisIteDiv"] > :is([data-element-name-hook~="lisRowBut"], [data-element-name-hook~="lisRowDiv"])',
-		titStr    : 'Picker Item'
+		titStr    : 'Picker Item',
+
+		bodEle : <>This is one of this picker's items. Tap it to view and edit its settings.</>
 
 
 	},
@@ -902,10 +946,11 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 	{ // What: Item Name Help Item. Why: This is the on-demand help tip for the Item Name element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // .rowNamInp is also used by the Conditionals section's own name field (same .lisIteDiv wrapper shape), :has(.entEdiDiv) picks out only a .lisIteDiv that's actually an ITEM editor, since .entEdiDiv is unique to EntEdiCom and never rendered for a conditional.
 
 
-		bodEle : <>This is the name field for this item, you can rename it here.</>,
 		ideStr : 'itemName',
 		selStr : '[data-element-name-hook~="lisIteDiv"]:has([data-element-name-hook~="entEdiDiv"]) [data-element-name-hook~="rowNamInp"]',
-		titStr : 'Item Name'
+		titStr : 'Item Name',
+
+		bodEle : <>This is the name field for this item, you can rename it here.</>
 
 
 	},
@@ -991,11 +1036,12 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 	{ // What: Item Weight Help Item. Why: This is the on-demand help tip for the Item Weight element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle    : <>This adjusts this item's pick chance relative to the picker's other items. A higher weight makes it more likely to be picked and a lower weight makes it less likely.</>,
 		ideStr    : 'itemWeight',
 		padYcoNum : 0,
 		selStr    : '[data-element-name-hook~="entEdiDiv"] [data-element-name-hook~="ediRowDiv"]:has([data-element-name-hook~="weiSteDiv"])',
-		titStr    : 'Item Weight'
+		titStr    : 'Item Weight',
+
+		bodEle : <>This adjusts this item's pick chance relative to the picker's other items. A higher weight makes it more likely to be picked and a lower weight makes it less likely.</>
 
 
 	},
@@ -1003,11 +1049,12 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 	{ // What: Item Boost Help Item. Why: This is the on-demand help tip for the Item Boost element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle    : <>This is the item's current boost, which climbs by 1 each time it isn't picked and resets to 0 the next time it is. A higher boost makes it more likely to be picked.</>,
 		ideStr    : 'itemBoost',
 		padYcoNum : 0,
 		selStr    : '[data-element-name-hook~="entEdiDiv"] [data-element-name-hook~="ediRowDiv"]:has([data-element-name-hook~="booValSpa"])',
-		titStr    : 'Item Boost'
+		titStr    : 'Item Boost',
+
+		bodEle : <>This is the item's current boost, which climbs by 1 each time it isn't picked and resets to 0 the next time it is. A higher boost makes it more likely to be picked.</>
 
 
 	},
@@ -1015,11 +1062,12 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 	{ // What: Item Active Toggle Help Item. Why: This is the on-demand help tip for the Item Active Toggle element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle    : <>This toggles whether this item is eligible to be picked. Turning it off marks the item inactive, removing it from the picker's pool until it's turned back on.</>,
 		ideStr    : 'itemActive',
 		padYcoNum : 0,
 		selStr    : '[data-element-name-hook~="entEdiDiv"] [data-element-name-hook~="ediRowDiv"]:has([data-element-name-hook~="togSwiBut"])',
-		titStr    : 'Item Active Toggle'
+		titStr    : 'Item Active Toggle',
+
+		bodEle : <>This toggles whether this item is eligible to be picked. Turning it off marks the item inactive, removing it from the picker's pool until it's turned back on.</>
 
 
 	},

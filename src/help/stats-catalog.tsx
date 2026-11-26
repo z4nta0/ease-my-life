@@ -48,10 +48,11 @@ const STA_HEL_ARR : HelIteTyp[] = [ // What: Stats Help Array. Why: This is the 
 	{ // What: Home Link Help Item. Why: This is the on-demand help tip for the Home Link element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle : <>You can click this logo at any time to navigate back to the home page of the app, the Today page.</>,
 		ideStr : 'brandMark',
 		selStr : '[data-element-name-hook~="heaLeaDiv"] [data-element-name-hook~="braMarBut"]',
-		titStr : 'Home Link'
+		titStr : 'Home Link',
+
+		bodEle : <>You can click this logo at any time to navigate back to the home page of the app, the Today page.</>
 
 
 	},
@@ -59,10 +60,11 @@ const STA_HEL_ARR : HelIteTyp[] = [ // What: Stats Help Array. Why: This is the 
 	{ // What: Group Filter Help Item. Why: This is the on-demand help tip for the Group Filter element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle : <>This filters the pickers row below by group, which is extremely useful if you have created a lot of pickers.</>,
 		ideStr : 'groupFilter',
 		selStr : '[data-element-name-hook~="groFilDiv"] [data-element-name-hook~="filPilBut"]',
-		titStr : 'Group Filter'
+		titStr : 'Group Filter',
+
+		bodEle : <>This filters the pickers row below by group, which is extremely useful if you have created a lot of pickers.</>
 
 
 	},
@@ -70,10 +72,11 @@ const STA_HEL_ARR : HelIteTyp[] = [ // What: Stats Help Array. Why: This is the 
 	{ // What: Type Filter Help Item. Why: This is the on-demand help tip for the Type Filter element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle : <>This filters the pickers row below by type. You can select picker mode (Truly Random, Weighted, Dynamic Weighted, Ease Up, Ease Down), Conditionals or Reminders, independent of the Group filter above with both narrowing the row together.</>,
 		ideStr : 'typeFilter',
 		selStr : '[data-element-name-hook~="typFilDiv"] [data-element-name-hook~="filPilBut"]',
-		titStr : 'Type Filter'
+		titStr : 'Type Filter',
+
+		bodEle : <>This filters the pickers row below by type. You can select picker mode (Truly Random, Weighted, Dynamic Weighted, Ease Up, Ease Down), Conditionals or Reminders, independent of the Group filter above with both narrowing the row together.</>
 
 
 	},
@@ -81,10 +84,11 @@ const STA_HEL_ARR : HelIteTyp[] = [ // What: Stats Help Array. Why: This is the 
 	{ // What: Show Selector Help Item. Why: This is the on-demand help tip for the Show Selector element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle : <>This selects what the rest of the page shows: conditionals, reminders, a specific picker, or everything all at once.</>,
 		ideStr : 'pickersFilter',
 		selStr : '[data-element-name-hook~="scoTabDiv"] [data-element-name-hook~="scoTabBut"]',
-		titStr : 'Show Selector'
+		titStr : 'Show Selector',
+
+		bodEle : <>This selects what the rest of the page shows: conditionals, reminders, a specific picker, or everything all at once.</>
 
 
 	},
@@ -92,10 +96,11 @@ const STA_HEL_ARR : HelIteTyp[] = [ // What: Stats Help Array. Why: This is the 
 	{ // What: Range Filter Help Item. Why: This is the on-demand help tip for the Range Filter element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle : <>This further narrows your selection by date range, with ranges from 1 week to 1 year to all time.</>,
 		ideStr : 'rangeFilter',
 		selStr : '[data-element-name-hook~="ranPilDiv"] [data-element-name-hook~="ranPilBut"]',
-		titStr : 'Range Filter'
+		titStr : 'Range Filter',
+
+		bodEle : <>This further narrows your selection by date range, with ranges from 1 week to 1 year to all time.</>
 
 
 	},
@@ -110,12 +115,13 @@ const STA_HEL_ARR : HelIteTyp[] = [ // What: Stats Help Array. Why: This is the 
 	{ // What: Day Streak Help Item. Why: This is the on-demand help tip for the Day Streak element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle    : <>This shows your current streak of consecutive days where you've completed all items in your todo list.</>,
 		ideStr    : 'statStreak',
 		padXcoNum : 4,
 		padYcoNum : 4,
 		selStr    : '[data-element-name-hook~="staStkDiv"]:not([data-picker-scope-active])',
-		titStr    : 'Day Streak'
+		titStr    : 'Day Streak',
+
+		bodEle : <>This shows your current streak of consecutive days where you've completed all items in your todo list.</>
 
 
 	},
@@ -123,12 +129,13 @@ const STA_HEL_ARR : HelIteTyp[] = [ // What: Stats Help Array. Why: This is the 
 	{ // What: Full Days Help Item. Why: This is the on-demand help tip for the Full Days element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle    : <>This shows the number of days where you completed everything in your todo list that day, compared to the number of total active days shown next to it.</>,
 		ideStr    : 'statFullDays',
 		padXcoNum : 4,
 		padYcoNum : 4,
 		selStr    : '[data-element-name-hook~="staFulDiv"]:not([data-picker-scope-active])',
-		titStr    : 'Full Days'
+		titStr    : 'Full Days',
+
+		bodEle : <>This shows the number of days where you completed everything in your todo list that day, compared to the number of total active days shown next to it.</>
 
 
 	},
@@ -136,12 +143,13 @@ const STA_HEL_ARR : HelIteTyp[] = [ // What: Stats Help Array. Why: This is the 
 	{ // What: Items Done Help Item. Why: This is the on-demand help tip for the Items Done element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle    : <>This shows the total number of items you've completed in this range.</>,
 		ideStr    : 'statDone',
 		padXcoNum : 4,
 		padYcoNum : 4,
 		selStr    : '[data-element-name-hook~="staDonDiv"]:not([data-picker-scope-active])',
-		titStr    : 'Items Done'
+		titStr    : 'Items Done',
+
+		bodEle : <>This shows the total number of items you've completed in this range.</>
 
 
 	},
@@ -149,12 +157,13 @@ const STA_HEL_ARR : HelIteTyp[] = [ // What: Stats Help Array. Why: This is the 
 	{ // What: Completion Rate Help Item. Why: This is the on-demand help tip for the Completion Rate element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle    : <>This shows the percentage of items you've completed, out of every item that was in your todo list in this range.</>,
 		ideStr    : 'statRate',
 		padXcoNum : 4,
 		padYcoNum : 4,
 		selStr    : '[data-element-name-hook~="staRatDiv"]:not([data-picker-scope-active])',
-		titStr    : 'Completion Rate'
+		titStr    : 'Completion Rate',
+
+		bodEle : <>This shows the percentage of items you've completed, out of every item that was in your todo list in this range.</>
 
 
 	},
@@ -162,12 +171,13 @@ const STA_HEL_ARR : HelIteTyp[] = [ // What: Stats Help Array. Why: This is the 
 	{ // What: Picker Day Streak Help Item. Why: This is the on-demand help tip for the Picker Day Streak element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle    : <>This shows your current streak of consecutive days where you've completed all items in your todo list.</>,
 		ideStr    : 'statPickerStreak',
 		padXcoNum : 4,
 		padYcoNum : 4,
 		selStr    : '[data-element-name-hook~="staStkDiv"][data-picker-scope-active]',
-		titStr    : 'Picker Day Streak'
+		titStr    : 'Picker Day Streak',
+
+		bodEle : <>This shows your current streak of consecutive days where you've completed all items in your todo list.</>
 
 
 	},
@@ -175,12 +185,13 @@ const STA_HEL_ARR : HelIteTyp[] = [ // What: Stats Help Array. Why: This is the 
 	{ // What: Picker Full Days Help Item. Why: This is the on-demand help tip for the Picker Full Days element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle    : <>This shows the number of days where you've completed everything in your todo list for that day, compared to the number of total active days shown next to it.</>,
 		ideStr    : 'statPickerFullDays',
 		padXcoNum : 4,
 		padYcoNum : 4,
 		selStr    : '[data-element-name-hook~="staFulDiv"][data-picker-scope-active]',
-		titStr    : 'Picker Full Days'
+		titStr    : 'Picker Full Days',
+
+		bodEle : <>This shows the number of days where you've completed everything in your todo list for that day, compared to the number of total active days shown next to it.</>
 
 
 	},
@@ -188,12 +199,13 @@ const STA_HEL_ARR : HelIteTyp[] = [ // What: Stats Help Array. Why: This is the 
 	{ // What: Picker Items Done Help Item. Why: This is the on-demand help tip for the Picker Items Done element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle    : <>This shows the total number of items that you've completed for your selected range.</>,
 		ideStr    : 'statPickerDone',
 		padXcoNum : 4,
 		padYcoNum : 4,
 		selStr    : '[data-element-name-hook~="staDonDiv"][data-picker-scope-active]',
-		titStr    : 'Picker Items Done'
+		titStr    : 'Picker Items Done',
+
+		bodEle : <>This shows the total number of items that you've completed for your selected range.</>
 
 
 	},
@@ -201,12 +213,13 @@ const STA_HEL_ARR : HelIteTyp[] = [ // What: Stats Help Array. Why: This is the 
 	{ // What: Picker Completion Rate Help Item. Why: This is the on-demand help tip for the Picker Completion Rate element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle    : <>This shows the percentage of items that you've completed, out of every item that was in your todo list.</>,
 		ideStr    : 'statPickerRate',
 		padXcoNum : 4,
 		padYcoNum : 4,
 		selStr    : '[data-element-name-hook~="staRatDiv"][data-picker-scope-active]',
-		titStr    : 'Picker Completion Rate'
+		titStr    : 'Picker Completion Rate',
+
+		bodEle : <>This shows the percentage of items that you've completed, out of every item that was in your todo list.</>
 
 
 	},
@@ -215,12 +228,13 @@ const STA_HEL_ARR : HelIteTyp[] = [ // What: Stats Help Array. Why: This is the 
 	{ // What: Reminders Completed Help Item. Why: This is the on-demand help tip for the Reminders Completed element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle    : <>This shows the total number of reminders that you've completed for your selected range.</>,
 		ideStr    : 'statRemDone',
 		padXcoNum : 4,
 		padYcoNum : 4,
 		selStr    : '[data-element-name-hook~="remDonDiv"]',
-		titStr    : 'Reminders Completed'
+		titStr    : 'Reminders Completed',
+
+		bodEle : <>This shows the total number of reminders that you've completed for your selected range.</>
 
 
 	},
@@ -228,12 +242,13 @@ const STA_HEL_ARR : HelIteTyp[] = [ // What: Stats Help Array. Why: This is the 
 	{ // What: Reminders This Week Help Item. Why: This is the on-demand help tip for the Reminders This Week element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle    : <>This shows the number of reminders that you've completed in the last 7 days, regardless of your selected range.</>,
 		ideStr    : 'statRemWeek',
 		padXcoNum : 4,
 		padYcoNum : 4,
 		selStr    : '[data-element-name-hook~="remWeeDiv"]',
-		titStr    : 'Reminders This Week'
+		titStr    : 'Reminders This Week',
+
+		bodEle : <>This shows the number of reminders that you've completed in the last 7 days, regardless of your selected range.</>
 
 
 	},
@@ -241,12 +256,13 @@ const STA_HEL_ARR : HelIteTyp[] = [ // What: Stats Help Array. Why: This is the 
 	{ // What: Reminders Active Days Help Item. Why: This is the on-demand help tip for the Reminders Active Days element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle    : <>This shows the total number of days for your selected range where you've completed at least one reminder.</>,
 		ideStr    : 'statRemActive',
 		padXcoNum : 4,
 		padYcoNum : 4,
 		selStr    : '[data-element-name-hook~="remActDiv"]',
-		titStr    : 'Reminders Active Days'
+		titStr    : 'Reminders Active Days',
+
+		bodEle : <>This shows the total number of days for your selected range where you've completed at least one reminder.</>
 
 
 	},
@@ -254,12 +270,13 @@ const STA_HEL_ARR : HelIteTyp[] = [ // What: Stats Help Array. Why: This is the 
 	{ // What: Reminders Busiest Day Help Item. Why: This is the on-demand help tip for the Reminders Busiest Day element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle    : <>This shows the highest number of reminders that you've completed in a single day for your selected range.</>,
 		ideStr    : 'statRemBusiest',
 		padXcoNum : 4,
 		padYcoNum : 4,
 		selStr    : '[data-element-name-hook~="remBusDiv"]',
-		titStr    : 'Reminders Busiest Day'
+		titStr    : 'Reminders Busiest Day',
+
+		bodEle : <>This shows the highest number of reminders that you've completed in a single day for your selected range.</>
 
 
 	},
@@ -268,12 +285,13 @@ const STA_HEL_ARR : HelIteTyp[] = [ // What: Stats Help Array. Why: This is the 
 	{ // What: Conditionals Triggered Help Item. Why: This is the on-demand help tip for the Conditionals Triggered element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle    : <>This shows the total number of times that any conditional has been triggered for your selected range.</>,
 		ideStr    : 'statCondFired',
 		padXcoNum : 4,
 		padYcoNum : 4,
 		selStr    : '[data-element-name-hook~="conFirDiv"]',
-		titStr    : 'Conditionals Triggered'
+		titStr    : 'Conditionals Triggered',
+
+		bodEle : <>This shows the total number of times that any conditional has been triggered for your selected range.</>
 
 
 	},
@@ -281,12 +299,13 @@ const STA_HEL_ARR : HelIteTyp[] = [ // What: Stats Help Array. Why: This is the 
 	{ // What: Conditionals Cycles Help Item. Why: This is the on-demand help tip for the Conditionals Cycles element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle    : <>This shows the total number of cycles that any conditional was evaluated over for your selected range, regardless of whether it was triggered or not.</>,
 		ideStr    : 'statCondCycles',
 		padXcoNum : 4,
 		padYcoNum : 4,
 		selStr    : '[data-element-name-hook~="conCycDiv"]',
-		titStr    : 'Conditionals Cycles'
+		titStr    : 'Conditionals Cycles',
+
+		bodEle : <>This shows the total number of cycles that any conditional was evaluated over for your selected range, regardless of whether it was triggered or not.</>
 
 
 	},
@@ -294,12 +313,13 @@ const STA_HEL_ARR : HelIteTyp[] = [ // What: Stats Help Array. Why: This is the 
 	{ // What: Conditionals Fire Rate Help Item. Why: This is the on-demand help tip for the Conditionals Fire Rate element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle    : <>This shows the percentage of evaluated cycles that resulted in a triggered conditional for your selected range.</>,
 		ideStr    : 'statCondRate',
 		padXcoNum : 4,
 		padYcoNum : 4,
 		selStr    : '[data-element-name-hook~="conRatDiv"]',
-		titStr    : 'Conditionals Fire Rate'
+		titStr    : 'Conditionals Fire Rate',
+
+		bodEle : <>This shows the percentage of evaluated cycles that resulted in a triggered conditional for your selected range.</>
 
 
 	},
@@ -307,12 +327,13 @@ const STA_HEL_ARR : HelIteTyp[] = [ // What: Stats Help Array. Why: This is the 
 	{ // What: Conditionals Last Fired Help Item. Why: This is the on-demand help tip for the Conditionals Last Fired element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle    : <>This shows the most recent data that any conditional in your selected range was triggered.</>,
 		ideStr    : 'statCondLast',
 		padXcoNum : 4,
 		padYcoNum : 4,
 		selStr    : '[data-element-name-hook~="conLasDiv"]',
-		titStr    : 'Conditionals Last Fired'
+		titStr    : 'Conditionals Last Fired',
+
+		bodEle : <>This shows the most recent data that any conditional in your selected range was triggered.</>
 
 
 	},
@@ -320,10 +341,11 @@ const STA_HEL_ARR : HelIteTyp[] = [ // What: Stats Help Array. Why: This is the 
 	{ // What: Activity Heatmap Help Item. Why: This is the on-demand help tip for the Activity Heatmap element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle : <>This visualizes your completed activity over time, with each day shaded by how much you got done. If you click on any day, more details for it will be shown below the heatmap.</>,
 		ideStr : 'heatmap',
 		selStr : '[data-element-name-hook~="heaMapDiv"]',
-		titStr : 'Activity Heatmap'
+		titStr : 'Activity Heatmap',
+
+		bodEle : <>This visualizes your completed activity over time, with each day shaded by how much you got done. If you click on any day, more details for it will be shown below the heatmap.</>
 
 
 	},
@@ -337,10 +359,11 @@ const STA_HEL_ARR : HelIteTyp[] = [ // What: Stats Help Array. Why: This is the 
 	{ // What: Conditional Statistics Help Item. Why: This is the on-demand help tip for the Conditional Statistics element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle : <>This summarizes your conditionals' activity for your selected range. It includes how many times they've triggered, their overall fire rate, and a per-conditional breakdown. It will only show if you have at least one conditional.</>,
 		ideStr : 'statConditionalsSummary',
 		selStr : '[data-element-name-hook~="conSumDiv"]',
-		titStr : 'Conditional Statistics'
+		titStr : 'Conditional Statistics',
+
+		bodEle : <>This summarizes your conditionals' activity for your selected range. It includes how many times they've triggered, their overall fire rate, and a per-conditional breakdown. It will only show if you have at least one conditional.</>
 
 
 	},
@@ -348,10 +371,11 @@ const STA_HEL_ARR : HelIteTyp[] = [ // What: Stats Help Array. Why: This is the 
 	{ // What: Reminders Statistics Help Item. Why: This is the on-demand help tip for the Reminders Statistics element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle : <>This summarizes your completed reminders' activity for your selected range, along with a short recent-activity list. It will only show if you have the "Include in Stats" toggle enabled for reminders.</>,
 		ideStr : 'statRemindersSummary',
 		selStr : '[data-element-name-hook~="remSumDiv"]',
-		titStr : 'Reminders Statistics'
+		titStr : 'Reminders Statistics',
+
+		bodEle : <>This summarizes your completed reminders' activity for your selected range, along with a short recent-activity list. It will only show if you have the "Include in Stats" toggle enabled for reminders.</>
 
 
 	},
@@ -359,10 +383,11 @@ const STA_HEL_ARR : HelIteTyp[] = [ // What: Stats Help Array. Why: This is the 
 	{ // What: Picker Items Chosen Type Help Item. Why: This is the on-demand help tip for the Picker Items Chosen Type element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle : <>This breaks down how your picker items made it onto your todo list. This includes auto-generated, re-rolled or hand-picked from the Pickers tab.</>,
 		ideStr : 'statSource',
 		selStr : '[data-element-name-hook~="souBreDiv"]',
-		titStr : 'Picker Items Chosen Type'
+		titStr : 'Picker Items Chosen Type',
+
+		bodEle : <>This breaks down how your picker items made it onto your todo list. This includes auto-generated, re-rolled or hand-picked from the Pickers tab.</>
 
 
 	},
@@ -370,12 +395,13 @@ const STA_HEL_ARR : HelIteTyp[] = [ // What: Stats Help Array. Why: This is the 
 	{ // What: Picker Items Most Picked Help Item. Why: This is the on-demand help tip for the Picker Items Most Picked element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle    : <>This lists the 5 picker items that have been picked the most for your selected range.</>,
 		ideStr    : 'statMostPicked',
 		padXcoNum : 4,
 		padYcoNum : 4,
 		selStr    : '[data-element-name-hook~="mosPicDiv"]',
-		titStr    : 'Picker Items Most Picked'
+		titStr    : 'Picker Items Most Picked',
+
+		bodEle : <>This lists the 5 picker items that have been picked the most for your selected range.</>
 
 
 	},
@@ -383,12 +409,13 @@ const STA_HEL_ARR : HelIteTyp[] = [ // What: Stats Help Array. Why: This is the 
 	{ // What: Picker Items Least Picked Help Item. Why: This is the on-demand help tip for the Picker Items Least Picked element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle    : <>This lists the 5 picker items that have been picked the least for your selected range. This excludes any picker items that are currently inactive.</>,
 		ideStr    : 'statColdest',
 		padXcoNum : 4,
 		padYcoNum : 4,
 		selStr    : '[data-element-name-hook~="rarIteDiv"]',
-		titStr    : 'Picker Items Least Picked'
+		titStr    : 'Picker Items Least Picked',
+
+		bodEle : <>This lists the 5 picker items that have been picked the least for your selected range. This excludes any picker items that are currently inactive.</>
 
 
 	},
@@ -402,10 +429,11 @@ const STA_HEL_ARR : HelIteTyp[] = [ // What: Stats Help Array. Why: This is the 
 	{ // What: Conditionals Breakdown Help Item. Why: This is the on-demand help tip for the Conditionals Breakdown element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle : <>This breaks down every conditional for your selected range individually. You can switch between fire rate, triggers, cycles, interval and last fired to see each conditional from a different angle.</>,
 		ideStr : 'statCondBreakdown',
 		selStr : '[data-element-name-hook~="conBreDiv"]',
-		titStr : 'Conditionals Breakdown'
+		titStr : 'Conditionals Breakdown',
+
+		bodEle : <>This breaks down every conditional for your selected range individually. You can switch between fire rate, triggers, cycles, interval and last fired to see each conditional from a different angle.</>
 
 
 	},
@@ -419,10 +447,11 @@ const STA_HEL_ARR : HelIteTyp[] = [ // What: Stats Help Array. Why: This is the 
 	{ // What: Reminders Completed Type Help Item. Why: This is the on-demand help tip for the Reminders Completed Type element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle : <>This breaks down your completed reminders by type, one-time versus recurring, for your selected range.</>,
 		ideStr : 'statRemType',
 		selStr : '[data-element-name-hook~="remTypDiv"]',
-		titStr : 'Reminders Completed Type'
+		titStr : 'Reminders Completed Type',
+
+		bodEle : <>This breaks down your completed reminders by type, one-time versus recurring, for your selected range.</>
 
 
 	},
@@ -430,10 +459,11 @@ const STA_HEL_ARR : HelIteTyp[] = [ // What: Stats Help Array. Why: This is the 
 	{ // What: Reminders Breakdown Help Item. Why: This is the on-demand help tip for the Reminders Breakdown element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle : <>This breaks down every reminder for your selected range individually. You can switch between recent completions, total completions and skips to see each reminder from a different angle.</>,
 		ideStr : 'statRemBreakdown',
 		selStr : '[data-element-name-hook~="remBreDiv"]',
-		titStr : 'Reminders Breakdown'
+		titStr : 'Reminders Breakdown',
+
+		bodEle : <>This breaks down every reminder for your selected range individually. You can switch between recent completions, total completions and skips to see each reminder from a different angle.</>
 
 
 	},
@@ -448,11 +478,12 @@ const STA_HEL_ARR : HelIteTyp[] = [ // What: Stats Help Array. Why: This is the 
 	{ // What: Picker Name Help Item. Why: This is the on-demand help tip for the Picker Name element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle    : <>This is the name of the currently selected picker.</>,
 		ideStr    : 'pickerName',
 		padYcoNum : 2, // padYcoNum: 2, the mode pill sits only 4px below, a little tighter than the Pickers page's 6px (see .picIdeDiv's own --pil-top-mar in tab-stats.module.css); the default 8px pad on each side would overlap by 12px otherwise.
 		selStr    : '[data-element-name-hook~="picIdeDiv"] [data-element-name-hook~="picTitHea"]',
-		titStr    : 'Picker Name'
+		titStr    : 'Picker Name',
+
+		bodEle : <>This is the name of the currently selected picker.</>
 
 
 	},
@@ -460,11 +491,12 @@ const STA_HEL_ARR : HelIteTyp[] = [ // What: Stats Help Array. Why: This is the 
 	{ // What: Picker Type Help Item. Why: This is the on-demand help tip for the Picker Type element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle    : <>This shows the currently selected picker's type (Truly Random, Weighted, Dynamic Weighted, Ease Up, or Ease Down).</>,
 		ideStr    : 'pickerTypePill',
 		padYcoNum : 2, // padYcoNum: 2, see pickerName's own comment, same 4px gap, same fix.
 		selStr    : '[data-element-name-hook~="picIdeDiv"] [data-element-name-hook~="modPilSpa"]',
-		titStr    : 'Picker Type'
+		titStr    : 'Picker Type',
+
+		bodEle : <>This shows the currently selected picker's type (Truly Random, Weighted, Dynamic Weighted, Ease Up, or Ease Down).</>
 
 
 	},
@@ -472,10 +504,11 @@ const STA_HEL_ARR : HelIteTyp[] = [ // What: Stats Help Array. Why: This is the 
 	{ // What: Picker Explanation Help Item. Why: This is the on-demand help tip for the Picker Explanation element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle : <>This explains the currently selected picker's ruleset, including how it chooses an item and why you might pick this type over another.</>,
 		ideStr : 'pickerExplanation',
 		selStr : '[data-element-name-hook~="picIdeDiv"] [data-element-name-hook~="picHinPar"]',
-		titStr : 'Picker Explanation'
+		titStr : 'Picker Explanation',
+
+		bodEle : <>This explains the currently selected picker's ruleset, including how it chooses an item and why you might pick this type over another.</>
 
 
 	},
@@ -483,10 +516,11 @@ const STA_HEL_ARR : HelIteTyp[] = [ // What: Stats Help Array. Why: This is the 
 	{ // What: Picker Breakdown Help Item. Why: This is the on-demand help tip for the Picker Breakdown element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle : <>This breaks down every picker item for your selected range individually. You can switch between pick count, pick frequency, last picked date and more to see each picker item from a different angle.</>,
 		ideStr : 'pickerBreakdown',
 		selStr : '[data-element-name-hook~="breCarDiv"]',
-		titStr : 'Picker Breakdown'
+		titStr : 'Picker Breakdown',
+
+		bodEle : <>This breaks down every picker item for your selected range individually. You can switch between pick count, pick frequency, last picked date and more to see each picker item from a different angle.</>
 
 
 	}

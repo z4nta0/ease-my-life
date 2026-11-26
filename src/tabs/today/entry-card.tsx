@@ -202,6 +202,8 @@ function LeaConCom ( { ariSubStr, ediModBoo, entRcdObj, onGriDowFun, onTogDonFun
 						aria-hidden='true'
 					/>{ /* What: Check Ripple Span Element. Why: A completed check needs a ripple flourish. How: This is a purely decorative, empty span. */ }
 
+
+
 					{ entRcdObj.done && ( // What: Done IcoSvgCom Check. Why: A completed card's own checkbox needs a checkmark glyph, an undone one doesn't. How: This renders the IcoSvgCom only while entRcdObj.done is true.
 
 
@@ -452,6 +454,8 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediModBoo, entRcdObj, is
 							aria-hidden='true'
 						/>{ /* What: Check Ripple Span Element. Why: A completed check needs a ripple flourish. How: This is a purely decorative, empty span. */ }
 
+
+
 						<IcoSvgCom
 							className={ cssModObj.cheIcoSvg }
 
@@ -507,7 +511,6 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediModBoo, entRcdObj, is
 						<span>{ picRcdObj.name }</span>{ /* What: Meta Picker Span Element. Why: The user needs to see which sample picker this card offers. How: This renders picRcdObj's own name. */ }
 
 
-
 						{ ONB_PCT_OBJ[ picRcdObj.id ] && ( // What: Time Estimate Check. Why: Not every sample picker card has a manually-timed estimate. How: This renders the dot/time pair only while ONB_PCT_OBJ has an entry for picRcdObj's own id.
 
 
@@ -531,6 +534,7 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediModBoo, entRcdObj, is
 
 
 				</div>
+
 
 
 				{ !tutDonBoo && ( // What: Cancel Action Visibility Check. Why: A resolved card has nothing left to cancel. How: This renders the Cancel action only while tutDonBoo is false.
@@ -607,7 +611,6 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediModBoo, entRcdObj, is
 			>{ /* What: Today Card Article Element. Why: This is EntCarCom's own root for a day-off row, which also carries the day-off variant class. How: This renders a grip (Edit Mode) or check button, the meta/name body, and (outside Edit Mode) a disabled re-roll/edit plus a working Skip. Its fresh and removing modifiers play its check ripple and its slide-out. Its data-element-name-hook is read by help mode, the ripple and drag-to-reorder code, and the test suites. */ }
 
 
-
 				<LeaConCom
 					ariSubStr='day off'
 					ediModBoo={ ediModBoo }
@@ -641,10 +644,13 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediModBoo, entRcdObj, is
 
 					</div>
 
+
+
 					<div className={ cssModObj.carNamDiv }>{ entRcdObj.cardText || 'Enjoy your day off' }</div>{ /* What: Card Name Div Element. Why: This is the day-off card's own main display text. How: This renders entRcdObj's own cardText, falling back to a fixed friendly phrase. */ }
 
 
 				</div>
+
 
 
 				{ !ediModBoo && ( // What: Card Actions Visibility Check. Why: Edit Mode replaces the whole actions strip with the drag grip above, so it has nothing left to show here. How: This renders the actions strip only while ediModBoo is false.
@@ -655,7 +661,6 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediModBoo, entRcdObj, is
 
 						data-element-name-hook='carActDiv'
 					>{ /* What: Card Actions Div Element. Why: A day-off row still shows the full 3-icon action strip for layout parity, but re-roll/edit are disabled since neither concept applies. How: This wraps the disabled Re-Roll InfTipCom, a working Skip button, and the disabled Edit InfTipCom. Its data-element-name-hook is read by help mode and the card click handlers. */ }
-
 
 
 						<DisActCom
@@ -719,7 +724,6 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediModBoo, entRcdObj, is
 			>{ /* What: Today Card Article Element. Why: This is EntCarCom's own root for a charging row, which also carries the charging variant class. How: This renders a grip (Edit Mode) or check button, the meta/name body, and (outside Edit Mode) 3 fully-disabled actions. Its fresh and removing modifiers play its check ripple and its slide-out. Its data-element-name-hook is read by help mode, the ripple and drag-to-reorder code, and the test suites. */ }
 
 
-
 				<LeaConCom
 					ariSubStr={ `${ picRcdObj.name } charging card` }
 					ediModBoo={ ediModBoo }
@@ -748,6 +752,7 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediModBoo, entRcdObj, is
 				</div>
 
 
+
 				{ !ediModBoo && ( // What: Card Actions Visibility Check. Why: Edit Mode replaces the whole actions strip with the drag grip above, so it has nothing left to show here. How: This renders the actions strip only while ediModBoo is false.
 
 
@@ -756,7 +761,6 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediModBoo, entRcdObj, is
 
 						data-element-name-hook='carActDiv'
 					>{ /* What: Card Actions Div Element. Why: A charging row still shows the full 3-icon action strip for layout parity, but every one of them is disabled since none of those concepts apply here. How: This wraps 3 disabled InfTipCom-wrapped icons. Its data-element-name-hook is read by help mode and the card click handlers. */ }
-
 
 
 						<DisActCom
@@ -780,7 +784,6 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediModBoo, entRcdObj, is
 							icoNamStr='ediEle'
 							labTexStr={ disTipStr }
 						/>{ /* What: Disabled Action Component. Why: A charging card has no item of its own yet to edit. How: This renders the disabled-looking Edit glyph with disTipStr. */ }
-
 
 
 					</div>
@@ -828,7 +831,6 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediModBoo, entRcdObj, is
 
 	const rerPooArr = staAppObj.items.filter( ( pooIteObj ) => pooIteObj.pickerId === picRcdObj.id && !pooIteObj.vacation ); // What: Reroll Pool Array. Why: See the doc comment just above. How: This filters staAppObj.items down to this picker's own active items.
 
-
 	const eliCouNum = picRcdObj.mode === 'ease-up' // What: Eligible Count Number. Why: This is the actual number of candidates re-roll could land on. How: This counts only threshold-eligible items for ease-up, or the whole active pool for every other mode.
 		? rerPooArr.filter( ( pooIteObj ) => PIC_NAM_OBJ.easEliFun( pooIteObj, picRcdObj.threshold! ) ).length // What: Ease-Up Count Branch. Why: Ease-up only re-rolls between items charged to the threshold. How: This counts rerPooArr's own eligible items. // What: Non-Null Note. Why: Only an ease-up picker reaches this branch, and an ease-up picker has a threshold. How: The ! tells TypeScript the threshold is set.
 		: rerPooArr.length;                                                                                    // What: Active Pool Count Branch. Why: Every other mode can land on any active item. How: This counts the whole rerPooArr.
@@ -860,15 +862,14 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediModBoo, entRcdObj, is
 	const donRerStr = 'Item is completed and cannot be rolled away. If you want another item added, use the Pickers tab to manually push another item here.'; // What: Done Reroll String. Why: A completed row's own disabled re-roll needs its own specific explanation. How: This is passed as the InfTipCom's own label when entDonBoo blocks re-roll.
 	const donSkiStr = 'Item is completed and cannot be skipped. If you want to remove this item, uncheck it first.';                                          // What: Done Skip String. Why: A completed row's own disabled skip needs its own specific explanation. How: This is passed as the InfTipCom's own label when entDonBoo blocks skip.
 
-
 	const rerTipStr = picRcdObj.mode === 'ease-up' // What: Reroll Tip String. Why: A not-yet-completed row with too few candidates still needs an explanation, phrased differently per mode. How: This picks the ease-up-specific wording or the general "only one active item" wording.
 		? 'Only one item is charged and ready, so there’s nothing to re-roll to. Another item becomes available once it reaches full charge.'         // What: Ease-Up Tip Branch. Why: Ease-up's candidates are only the fully charged items. How: This explains waiting for another item to charge.
 		: 'This picker has only one active item, so there’s nothing to re-roll to. Add or activate another item for this picker to enable re-rolls.'; // What: Active Pool Tip Branch. Why: Every other mode's candidates are its active items. How: This explains adding or activating another item.
 
-
 	const actRerStr = entDonBoo ? donRerStr : rerTipStr; // What: Active Reroll String. Why: Completion takes precedence over the plain candidate-count explanation, since it applies regardless of how many candidates actually exist. How: This picks donRerStr once entDonBoo is true, otherwise rerTipStr.
 
 	// #endregion Completed Row Lockout
+
 
 
 	const onRowCliFun = ( cliEveObj : React.MouseEvent ) => { // What: On Row Click Function. Why: Clicking anywhere on the card (other than its own actions area or the name field) should toggle done, but only outside Edit Mode and while not mid-removal/mid-reroll. How: This checks the busy flags, the actions area, and the name field first, then calls onTogDonFun.
@@ -906,7 +907,6 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediModBoo, entRcdObj, is
 
 			onClick={ onRowCliFun }
 		>{ /* What: Today Card Article Element. Why: This is EntCarCom's own root for an ordinary picked-item row, which carries no variant class. How: This renders a grip (Edit Mode) or check button, the meta/name body (a text field while editing), and (outside Edit Mode) the re-roll/skip/edit actions. Its fresh, removing, and rolling modifiers play its check ripple, its slide-out, and its re-roll tumble. Its data-element-name-hook is read by help mode, the ripple and drag-to-reorder code, and the test suites. */ }
-
 
 
 			<LeaConCom
@@ -966,6 +966,7 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediModBoo, entRcdObj, is
 			</div>
 
 
+
 			{ !ediModBoo && ( // What: Card Actions Visibility Check. Why: Edit Mode replaces the whole actions strip with the drag grip above, so it has nothing left to show here. How: This renders the actions strip only while ediModBoo is false.
 
 
@@ -1010,7 +1011,6 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediModBoo, entRcdObj, is
 					) : ( // What: Disabled Reroll Branch. Why: A blocked re-roll needs an explained disabled control instead. How: This renders the else branch, taken while canRerBoo is false.
 
 
-
 						<DisActCom
 							actNamStr='Re-Roll'
 							icoNamStr='refEle'
@@ -1025,7 +1025,6 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediModBoo, entRcdObj, is
 					{ entDonBoo ? ( // What: Entry Done Check. Why: Skip only makes sense while the row isn't already completed. How: This renders an explained disabled Skip while entDonBoo is true, the working button otherwise.
 
 
-
 						<DisActCom
 							actNamStr='Skip'
 							icoNamStr='skiEle'
@@ -1034,7 +1033,6 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediModBoo, entRcdObj, is
 
 
 					) : ( // What: Working Skip Branch. Why: An uncompleted row needs its own real, working Skip control instead. How: This renders the else branch, taken while entDonBoo is false.
-
 
 
 						<SkiButCom

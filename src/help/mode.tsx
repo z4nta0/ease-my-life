@@ -75,11 +75,60 @@ import type { ShaRadTyp } from './geometry.ts';     // What: Shape Radius Type. 
 const NAV_TAB_ARR = [ // What: Nav Tab Array. Why: The shared nav tip describes each of the 5 tabs in the same icon/label/description form. How: NAV_HEL_OBJ's own bodEle maps every row to one navIteDiv block.
 
 
-	{ icoStr : 'today',    labStr : 'Today',    desStr : 'This is the main page of the app and contains your auto-generated daily todo list.' }, // What: Today Tab Row. Why: This describes the Today tab inside the shared nav tip. How: The map below renders its icon, label and description.
-	{ icoStr : 'picker',   labStr : 'Pickers',  desStr : "This is where you can manually run a picker to generate a task and then push it to the Today page's todo list. This is also where you can create new pickers and their items." }, // What: Pickers Tab Row. Why: This describes the Pickers tab inside the shared nav tip. How: The map below renders its icon, label and description.
-	{ icoStr : 'stats',    labStr : 'Stats',    desStr : "This is where you can view all of the statistics for everything that you have created. That includes conditionals, reminder items, pickers and picker items. You can see how many times an item has been picked, items' pick frequency, and much more." }, // What: Stats Tab Row. Why: This describes the Stats tab inside the shared nav tip. How: The map below renders its icon, label and description.
-	{ icoStr : 'data',     labStr : 'Data',     desStr : 'This is where you can view and edit everything that you have created. You can also create new conditionals, new reminders items and new picker items.' }, // What: Data Tab Row. Why: This describes the Data tab inside the shared nav tip. How: The map below renders its icon, label and description.
-	{ icoStr : 'settings', labStr : 'Settings', desStr : 'This is where you can customize the app, adjust the daily generator, edit which holidays are observed, control your data, install the app, get app information and view legal documents.' } // What: Settings Tab Row. Why: This describes the Settings tab inside the shared nav tip. How: The map below renders its icon, label and description.
+	{ // What: Today Tab Row. Why: This describes the Today tab inside the shared nav tip. How: The map below renders its icon, label and description.
+
+
+		icoStr : 'today',
+		labStr : 'Today',
+
+		desStr : 'This is the main page of the app and contains your auto-generated daily todo list.'
+
+
+	},
+
+	{ // What: Pickers Tab Row. Why: This describes the Pickers tab inside the shared nav tip. How: The map below renders its icon, label and description.
+
+
+		icoStr : 'picker',
+		labStr : 'Pickers',
+
+		desStr : "This is where you can manually run a picker to generate a task and then push it to the Today page's todo list. This is also where you can create new pickers and their items."
+
+
+	},
+
+	{ // What: Stats Tab Row. Why: This describes the Stats tab inside the shared nav tip. How: The map below renders its icon, label and description.
+
+
+		icoStr : 'stats',
+		labStr : 'Stats',
+
+		desStr : "This is where you can view all of the statistics for everything that you have created. That includes conditionals, reminder items, pickers and picker items. You can see how many times an item has been picked, items' pick frequency, and much more."
+
+
+	},
+
+	{ // What: Data Tab Row. Why: This describes the Data tab inside the shared nav tip. How: The map below renders its icon, label and description.
+
+
+		icoStr : 'data',
+		labStr : 'Data',
+
+		desStr : 'This is where you can view and edit everything that you have created. You can also create new conditionals, new reminders items and new picker items.'
+
+
+	},
+
+	{ // What: Settings Tab Row. Why: This describes the Settings tab inside the shared nav tip. How: The map below renders its icon, label and description.
+
+
+		icoStr : 'settings',
+		labStr : 'Settings',
+
+		desStr : 'This is where you can customize the app, adjust the daily generator, edit which holidays are observed, control your data, install the app, get app information and view legal documents.'
+
+
+	}
 
 
 ];
@@ -580,6 +629,7 @@ function HelOveCom ( { actModBoo, helIteArr, onCloAllFun } : HocProTyp ) : React
 		} );
 
 
+
 		Object.values( groMapObj ).forEach( ( groIdeArr ) => { // What: Group Snap Loop. Why: Each column's own union naturally shrinks to just its content's width, leaving dead gaps between neighbors; this snaps every group's own members edge-to-edge instead. How: This walks each column group's own member ids, adjusting their shared rects in place.
 
 
@@ -607,6 +657,7 @@ function HelOveCom ( { actModBoo, helIteArr, onCloAllFun } : HocProTyp ) : React
 				// #region Pad Reset
 
 				const curRecObj = nexMapObj[ curIdeStr ]; // What: Current Rect Object. Why: This member's own rect is read and mutated repeatedly below. How: This is a direct reference into nexMapObj, so mutating it here mutates the map itself.
+
 
 				curRecObj.padLefNum = 0; // What: Left Pad Reset. Why: This member's own left already carries its final, edge-to-edge-adjusted value; padding it again would reopen the exact gap/overlap this snap exists to close. How: This zeroes the left pad.
 				curRecObj.padRigNum = 0; // What: Right Pad Reset. Why: This member's own right already carries its final, edge-to-edge-adjusted value; padding it again would reopen the exact gap/overlap this snap exists to close. How: This zeroes the right pad.
@@ -709,8 +760,10 @@ function HelOveCom ( { actModBoo, helIteArr, onCloAllFun } : HocProTyp ) : React
 		if ( !actModBoo ) { // What: Inactive Cleanup Branch. Why: Turning help mode off must clear every piece of rendered state, not just stop the loop below. How: This resets the rect map, open tip, and toggle rect, then bails out before scheduling any frame.
 
 
-			setRecMapObj( {} );   // What: Rect Map Clear. Why: No rect should stay considered on-screen once help mode is off. How: This resets recMapObj back to its own empty default.
+			setRecMapObj( {} ); // What: Rect Map Clear. Why: No rect should stay considered on-screen once help mode is off. How: This resets recMapObj back to its own empty default.
+
 			setOpeIdeStr( null ); // What: Open ID Clear. Why: No tip should stay marked open once help mode is off. How: This resets opeIdeStr back to null.
+
 			setTogRecObj( null ); // What: Toggle Rect Clear. Why: The toggle button's own cutout must disappear along with everything else. How: This resets togRecObj back to null.
 
 
@@ -880,8 +933,8 @@ function HelOveCom ( { actModBoo, helIteArr, onCloAllFun } : HocProTyp ) : React
 
 	// #region Derived Render Values
 
-	const vieWidNum  = window.innerWidth;                                                                   // What: Viewport Width Number. Why: The SVG mask below needs the current viewport width to fully cover the screen. How: This reads window.innerWidth once per render.
-	const vieHeiNum  = window.innerHeight;                                                                  // What: Viewport Height Number. Why: The SVG mask below needs the current viewport height to fully cover the screen. How: This reads window.innerHeight once per render.
+	const vieWidNum = window.innerWidth;                                                                    // What: Viewport Width Number. Why: The SVG mask below needs the current viewport width to fully cover the screen. How: This reads window.innerWidth once per render.
+	const vieHeiNum = window.innerHeight;                                                                   // What: Viewport Height Number. Why: The SVG mask below needs the current viewport height to fully cover the screen. How: This reads window.innerHeight once per render.
 	const recEntArr = Object.entries( recMapObj );                                                          // What: Rect Entries Array. Why: Both the mask cutouts and the rendered highlight spots below need to walk every current [id, rect] pair. How: This converts recMapObj into a plain array via Object.entries.
 	const basIdeStr = opeIdeStr ? opeIdeStr.split( '::' )[ 0 ] : null;                                      // What: Base Identifier String. Why: opeIdeStr can be a mulBoo sub-id, so the catalog lookup below needs the id with any "::N" suffix stripped off. How: This splits opeIdeStr on '::' and keeps just the first segment.
 	const opeIteObj = basIdeStr ? allIteArr.find( ( curIteObj ) => curIteObj.ideStr === basIdeStr ) : null; // What: Open Item Object. Why: The open tip needs the catalog item whose titStr/bodEle every mulBoo instance shares. How: This finds the one entry in allIteArr whose own ideStr matches basIdeStr.
@@ -976,6 +1029,7 @@ function HelOveCom ( { actModBoo, helIteArr, onCloAllFun } : HocProTyp ) : React
 
 
 			</svg>
+
 
 			{ recEntArr.map( ( [ curIdeStr, curRecObj ] ) => { // What: Highlight Spot Map. Why: Alongside the mask's own dim-layer cutout, each target also gets a rendered help spot div, e.g. for its own visible border styling. How: This maps recEntArr the same way the mask cutouts above do.
 

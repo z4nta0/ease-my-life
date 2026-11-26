@@ -48,11 +48,12 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 	{ // What: Progress Ring Help Item. Why: This is the on-demand help tip for the Progress Ring element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle : <>This tracks your current progress of completed / total tasks for today's todo list. Once filled completely, your Day Streak will increase and the celebration animations will play.</>,
 		ideStr : 'progressRing',
 		selStr : '[data-element-name-hook~="proRinDiv"]',
 		shaStr : 'circle',
-		titStr : 'Progress Ring'
+		titStr : 'Progress Ring',
+
+		bodEle : <>This tracks your current progress of completed / total tasks for today's todo list. Once filled completely, your Day Streak will increase and the celebration animations will play.</>
 
 
 	},
@@ -60,10 +61,11 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 	{ // What: Home Link Help Item. Why: This is the on-demand help tip for the Home Link element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle : <>You can click this logo at any time to navigate back to the home page of the app, the Today page.</>,
 		ideStr : 'brandMark',
 		selStr : '[data-element-name-hook~="heaLeaDiv"] [data-element-name-hook~="braMarBut"]',
-		titStr : 'Home Link'
+		titStr : 'Home Link',
+
+		bodEle : <>You can click this logo at any time to navigate back to the home page of the app, the Today page.</>
 
 
 	},
@@ -71,10 +73,11 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 	{ // What: Day Streak Help Item. Why: This is the on-demand help tip for the Day Streak element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle : <>This counts how many days in a row you've completed everything on your todo list. Missing a day resets it back to zero.</>,
 		ideStr : 'streak',
 		selStr : '[data-element-name-hook~="todStkDiv"]',
-		titStr : 'Day Streak'
+		titStr : 'Day Streak',
+
+		bodEle : <>This counts how many days in a row you've completed everything on your todo list. Missing a day resets it back to zero.</>
 
 
 	},
@@ -82,10 +85,11 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 	{ // What: List Navigation Help Item. Why: This is the on-demand help tip for the List Navigation element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle : <>This is the todo list's navigation, allowing you to jump directly to a group's section. Over time your list can grow quite long and this helps to eliminate any long scrolling.</>,
 		ideStr : 'groupsNav',
 		selStr : '[data-element-name-hook~="groRaiAsi"] ul',
-		titStr : 'List Navigation'
+		titStr : 'List Navigation',
+
+		bodEle : <>This is the todo list's navigation, allowing you to jump directly to a group's section. Over time your list can grow quite long and this helps to eliminate any long scrolling.</>
 
 
 	},
@@ -169,12 +173,13 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 	{ // What: Reorder Group Help Item. Why: This is the on-demand help tip for the Reorder Group element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle    : <>While Edit Mode is on, drag this handle to change this group's position in your todo list.</>,
 		ideStr    : 'groupGrip',
 		mulBoo    : true,
 		padXcoNum : 1, // padXcoNum: 1 exists because groGriSpa and groNamBut sit only about 5px apart in practice (the negative margin on groNamBut eats into heaLefDiv's own 11px gap); the default 8px pad on each side, and even editMode's own padXcoNum:4 fix above, both still overlap here, so 1px each side leaves about 3px of real clearance instead.
 		selStr    : '[data-element-name-hook~="groGriSpa"]',
-		titStr    : 'Reorder Group'
+		titStr    : 'Reorder Group',
+
+		bodEle : <>While Edit Mode is on, drag this handle to change this group's position in your todo list.</>
 
 
 	},
@@ -182,11 +187,12 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 	{ // What: Reorder Item Help Item. Why: This is the on-demand help tip for the Reorder Item element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle : <>While Edit Mode is on, drag this handle to change this item's position within its group.</>,
 		ideStr : 'cardGrip',
 		mulBoo : true,
 		selStr : '[data-element-name-hook~="carGriSpa"]',
-		titStr : 'Reorder Item'
+		titStr : 'Reorder Item',
+
+		bodEle : <>While Edit Mode is on, drag this handle to change this item's position within its group.</>
 
 
 	},
@@ -194,12 +200,13 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 	{ // What: Rename Group Help Item. Why: This is the on-demand help tip for the Rename Group element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // :is() joins the button (idle) and the input (mid-edit), since finTarFun's comma syntax is fallback-only (try the first selector, only try the next if it matched NOTHING at all), not a union, so '.groNamBut, .groNamInp' silently dropped whichever group was actively being edited the moment any OTHER group's plain button still matched. Matching both at once sidesteps that entirely: clicking a name to rename it used to make this exact highlight vanish and leave the now-visible input hidden behind the dimmer, right when a user is actually interacting with it.
 
 
-		bodEle    : <>While Edit Mode is on, click a group's name to rename it.</>,
 		ideStr    : 'groupNameEdit',
 		mulBoo    : true,
 		padXcoNum : 1,
 		selStr    : ':is([data-element-name-hook~="groNamBut"], [data-element-name-hook~="groNamInp"])',
-		titStr    : 'Rename Group'
+		titStr    : 'Rename Group',
+
+		bodEle : <>While Edit Mode is on, click a group's name to rename it.</>
 
 
 	},
@@ -340,11 +347,12 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 	{ // What: Skip Help Item. Why: This is the on-demand help tip for the Skip element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // A day-off card (a conditional's triggered "rest" state) is excluded from cardActionsPicker above since it doesn't have the normal 3-button set, but unlike a charging card (where Re-Roll/Skip/Edit are ALL genuinely disabled, nothing real to highlight), a day-off card's own Skip IS a real, working button, only Re-Roll and Edit are disabled there. `button` (not actIcoBut generally) specifically targets that one real button, the disabled Re-Roll/Edit are InfTipCom's own <span> root, not a <button>, so this selector can't accidentally catch them.
 
 
-		bodEle : <>This button removes this day off from your todo list without completing it and updates the progress ring's total count accordingly. Re-Roll and Edit are disabled for this type of card.</>,
 		ideStr : 'cardActionsDayOff',
 		mulBoo : true,
 		selStr : '[data-element-name-hook~="daoCarArt"] [data-element-name-hook~="carActDiv"] button',
-		titStr : 'Skip'
+		titStr : 'Skip',
+
+		bodEle : <>This button removes this day off from your todo list without completing it and updates the progress ring's total count accordingly. Re-Roll and Edit are disabled for this type of card.</>
 
 
 	},
@@ -359,10 +367,11 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 	{ // What: Item Name Help Item. Why: This is the on-demand help tip for the Item Name element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle : <>This is the name field for this item, you can rename it here.</>,
 		ideStr : 'itemName',
 		selStr : '[data-element-name-hook~="entNamInp"]',
-		titStr : 'Item Name'
+		titStr : 'Item Name',
+
+		bodEle : <>This is the name field for this item, you can rename it here.</>
 
 
 	},
@@ -448,11 +457,12 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 	{ // What: Item Weight Help Item. Why: This is the on-demand help tip for the Item Weight element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle    : <>This adjusts this item's pick chance relative to the picker's other items. A higher weight makes it more likely to be picked and a lower weight makes it less likely.</>,
 		ideStr    : 'itemWeight',
 		padYcoNum : 0,
 		selStr    : '[data-element-name-hook~="entEdiDiv"] [data-element-name-hook~="ediRowDiv"]:has([data-element-name-hook~="weiSteDiv"])',
-		titStr    : 'Item Weight'
+		titStr    : 'Item Weight',
+
+		bodEle : <>This adjusts this item's pick chance relative to the picker's other items. A higher weight makes it more likely to be picked and a lower weight makes it less likely.</>
 
 
 	},
@@ -460,11 +470,12 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 	{ // What: Item Boost Help Item. Why: This is the on-demand help tip for the Item Boost element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle    : <>This is the item's current boost, which climbs by 1 each time it isn't picked and resets to 0 the next time it is. A higher boost makes it more likely to be picked.</>,
 		ideStr    : 'itemBoost',
 		padYcoNum : 0,
 		selStr    : '[data-element-name-hook~="entEdiDiv"] [data-element-name-hook~="ediRowDiv"]:has([data-element-name-hook~="booValSpa"])',
-		titStr    : 'Item Boost'
+		titStr    : 'Item Boost',
+
+		bodEle : <>This is the item's current boost, which climbs by 1 each time it isn't picked and resets to 0 the next time it is. A higher boost makes it more likely to be picked.</>
 
 
 	},
@@ -472,11 +483,12 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 	{ // What: Item Active Toggle Help Item. Why: This is the on-demand help tip for the Item Active Toggle element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle    : <>This toggles whether this item is eligible to be picked. Turning it off marks the item inactive, removing it from the picker's pool until it's turned back on.</>,
 		ideStr    : 'itemActive',
 		padYcoNum : 0,
 		selStr    : '[data-element-name-hook~="entEdiDiv"] [data-element-name-hook~="ediRowDiv"]:has([data-element-name-hook~="togSwiBut"])',
-		titStr    : 'Item Active Toggle'
+		titStr    : 'Item Active Toggle',
+
+		bodEle : <>This toggles whether this item is eligible to be picked. Turning it off marks the item inactive, removing it from the picker's pool until it's turned back on.</>
 
 
 	},
@@ -518,10 +530,11 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 	{ // What: Add a Reminder Help Item. Why: This is the on-demand help tip for the Add a Reminder element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle : <>This creates a new one-time or recurring reminder. Reminders are separate from pickers since some tasks cannot be randomly chosen and must be done on a schedule (recurring reminder) or are a one-time thing (one-time reminder).</>,
 		ideStr : 'addReminder',
 		selStr : ':is([data-element-name-hook~="remAddBut"], [data-element-name-hook~="remAddSpa"])',
-		titStr : 'Add a Reminder'
+		titStr : 'Add a Reminder',
+
+		bodEle : <>This creates a new one-time or recurring reminder. Reminders are separate from pickers since some tasks cannot be randomly chosen and must be done on a schedule (recurring reminder) or are a one-time thing (one-time reminder).</>
 
 
 	},
@@ -529,10 +542,11 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 	{ // What: Reminder Name Help Item. Why: This is the on-demand help tip for the Reminder Name element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // Scoped to remFieDiv specifically, NOT the wider remAddDiv, since addNamInp's old shared class was reused by the Repeat editor's own extra fields (the Every N Days number input, the Monthly/Yearly selects), so the wider scope was unioning the name field with whichever of those happened to be visible, stretching this highlight down into the Repeat section.
 
 
-		bodEle : <>This is the name field for your new reminder, give it a short, descriptive name. This is what will show up on your todo list.</>,
 		ideStr : 'addReminderName',
 		selStr : '[data-element-name-hook~="remFieDiv"] [data-element-name-hook~="addNamInp"]',
-		titStr : 'Reminder Name'
+		titStr : 'Reminder Name',
+
+		bodEle : <>This is the name field for your new reminder, give it a short, descriptive name. This is what will show up on your todo list.</>
 
 
 	},
@@ -606,10 +620,11 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 	{ // What: Reminder Name Help Item. Why: This is the on-demand help tip for the Reminder Name element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle : <>This is the name field for your reminder, give it a short, descriptive name. This is what will show up on your todo list.</>,
 		ideStr : 'editReminderName',
 		selStr : '[data-element-name-hook~="remNamInp"]',
-		titStr : 'Reminder Name'
+		titStr : 'Reminder Name',
+
+		bodEle : <>This is the name field for your reminder, give it a short, descriptive name. This is what will show up on your todo list.</>
 
 
 	},
@@ -684,10 +699,11 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 	{ // What: Section Log Help Item. Why: This is the on-demand help tip for the Section Log element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle : <>This opens a log of everything that has happened for this section today. Including what was auto-picked, skipped, manually selected, re-rolled, and completed. It will also show the new updated values, if applicable, once an item has been marked as completed.</>,
 		ideStr : 'dayLog',
 		selStr : '[data-element-name-hook~="remGroSec"] [data-element-name-hook~="logChiBut"]',
-		titStr : 'Section Log'
+		titStr : 'Section Log',
+
+		bodEle : <>This opens a log of everything that has happened for this section today. Including what was auto-picked, skipped, manually selected, re-rolled, and completed. It will also show the new updated values, if applicable, once an item has been marked as completed.</>
 
 
 	},
@@ -695,11 +711,12 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 	{ // What: Section Log Help Item. Why: This is the on-demand help tip for the Section Log element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // Every OTHER group section (Chores, say) gets the same Log chip as Reminders, :not(remGroSec):not(pagTouSec) excludes Reminders itself (already covered above) and the Page Tours onboarding section.
 
 
-		bodEle : <>This opens a log of everything that has happened for this section today. Including what was auto-picked, skipped, manually selected, re-rolled, and completed. It will also show the new updated values, if applicable, once an item has been marked as completed.</>,
 		ideStr : 'dayLogPicker',
 		mulBoo : true, // mulBoo is true (see help/mode.tsx) so each group's OWN Log button gets its own badge, since the user could be scrolled to any one of them.
 		selStr : '[data-element-name-hook~="todGroSec"]:not([data-element-name-hook~="remGroSec"]):not([data-element-name-hook~="pagTouSec"]) [data-element-name-hook~="logChiBut"]',
-		titStr : 'Section Log'
+		titStr : 'Section Log',
+
+		bodEle : <>This opens a log of everything that has happened for this section today. Including what was auto-picked, skipped, manually selected, re-rolled, and completed. It will also show the new updated values, if applicable, once an item has been marked as completed.</>
 
 
 	},
@@ -707,11 +724,12 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 	{ // What: Regenerate Help Item. Why: This is the on-demand help tip for the Regenerate element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle    : <>This re-runs the daily generator manually, replacing your todo list. Anything already marked complete will be replaced too and won't show up in the Stats tab.</>,
 		ideStr    : 'regenerate',
 		padXcoNum : 4, // padXcoNum: 4, see editMode's own comment; same gap, same fix, symmetric.
 		selStr    : ':is([data-element-name-hook~="genLisBut"], [data-element-name-hook~="genLisSpa"])',
-		titStr    : 'Regenerate'
+		titStr    : 'Regenerate',
+
+		bodEle : <>This re-runs the daily generator manually, replacing your todo list. Anything already marked complete will be replaced too and won't show up in the Stats tab.</>
 
 
 	},
@@ -726,11 +744,12 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 	{ // What: Reminder Column Help Item. Why: This is the on-demand help tip for the Reminder Column element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle : <>This lists every reminder you've created, whether it's due today or not.</>,
 		groStr : 'reminderLogCols',
 		ideStr : 'logReminderName',
 		selStr : '[data-element-name-hook~="remNamSpa"]',
-		titStr : 'Reminder Column'
+		titStr : 'Reminder Column',
+
+		bodEle : <>This lists every reminder you've created, whether it's due today or not.</>
 
 
 	},
@@ -738,11 +757,12 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 	{ // What: When Column Help Item. Why: This is the on-demand help tip for the When Column element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle : <>This shows each reminder's schedule. That includes how often it repeats, or if it's only a one-time reminder.</>,
 		groStr : 'reminderLogCols',
 		ideStr : 'logReminderWhen',
 		selStr : '[data-element-name-hook~="remWheSpa"]',
-		titStr : 'When Column'
+		titStr : 'When Column',
+
+		bodEle : <>This shows each reminder's schedule. That includes how often it repeats, or if it's only a one-time reminder.</>
 
 
 	},
@@ -750,11 +770,12 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 	{ // What: Status Column Help Item. Why: This is the on-demand help tip for the Status Column element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle : <>This shows whether this reminder is done, due today, skipped for today, or when it will next come due.</>,
 		groStr : 'reminderLogCols',
 		ideStr : 'logReminderStatus',
 		selStr : '[data-element-name-hook~="remStaSpa"]',
-		titStr : 'Status Column'
+		titStr : 'Status Column',
+
+		bodEle : <>This shows whether this reminder is done, due today, skipped for today, or when it will next come due.</>
 
 
 	},
@@ -803,11 +824,12 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 	{ // What: Item Column Help Item. Why: This is the on-demand help tip for the Item Column element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle : <>This lists every item in this picker's pool. It also shows its weight (Weighted), weight + boost (Dynamic Weighted) or eligible range (Ease Up or Ease Down), depending on the picker's mode.</>,
 		groStr : 'pickerLogCols',
 		ideStr : 'logPickerItem',
 		selStr : '[data-element-name-hook~="logBloDiv"] [data-element-name-hook~="logIteSpa"]',
-		titStr : 'Item Column'
+		titStr : 'Item Column',
+
+		bodEle : <>This lists every item in this picker's pool. It also shows its weight (Weighted), weight + boost (Dynamic Weighted) or eligible range (Ease Up or Ease Down), depending on the picker's mode.</>
 
 
 	},
@@ -815,11 +837,12 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 	{ // What: At Gen Column Help Item. Why: This is the on-demand help tip for the At Gen Column element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle : <>This lists the item's value at the moment your todo list was generated. This only applies to Dynamic Weighted, Ease Up and Ease Down picker items, it shows N/A otherwise.</>,
 		groStr : 'pickerLogCols',
 		ideStr : 'logPickerAtGen',
 		selStr : '[data-element-name-hook~="logBloDiv"] [data-element-name-hook~="logGenSpa"]',
-		titStr : 'At Gen Column'
+		titStr : 'At Gen Column',
+
+		bodEle : <>This lists the item's value at the moment your todo list was generated. This only applies to Dynamic Weighted, Ease Up and Ease Down picker items, it shows N/A otherwise.</>
 
 
 	},
@@ -827,11 +850,12 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 	{ // What: Δ Column Help Item. Why: This is the on-demand help tip for the Δ Column element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle : <>This shows how much this item's value changed since your todo list was generated. This only applies to Dynamic Weighted, Ease Up and Ease Down picker items.</>,
 		groStr : 'pickerLogCols',
 		ideStr : 'logPickerDelta',
 		selStr : '[data-element-name-hook~="logBloDiv"] [data-element-name-hook~="logDelSpa"]',
-		titStr : 'Δ Column'
+		titStr : 'Δ Column',
+
+		bodEle : <>This shows how much this item's value changed since your todo list was generated. This only applies to Dynamic Weighted, Ease Up and Ease Down picker items.</>
 
 
 	},
@@ -839,11 +863,12 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 	{ // What: After Column Help Item. Why: This is the on-demand help tip for the After Column element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle : <>This shows the item's current value, reflecting updated values due to the current item being marked as completed in your todo list.</>,
 		groStr : 'pickerLogCols',
 		ideStr : 'logPickerAfter',
 		selStr : '[data-element-name-hook~="logBloDiv"] [data-element-name-hook~="logAftSpa"]',
-		titStr : 'After Column'
+		titStr : 'After Column',
+
+		bodEle : <>This shows the item's current value, reflecting updated values due to the current item being marked as completed in your todo list.</>
 
 
 	},
@@ -851,11 +876,12 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 	{ // What: Status Column Help Item. Why: This is the on-demand help tip for the Status Column element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle : <>This shows any relevant icons that reflect what has happened to this item today. Please see the KEY row above for what each icon means.</>,
 		groStr : 'pickerLogCols',
 		ideStr : 'logPickerStatus',
 		selStr : '[data-element-name-hook~="logBloDiv"] [data-element-name-hook~="logStaSpa"]',
-		titStr : 'Status Column'
+		titStr : 'Status Column',
+
+		bodEle : <>This shows any relevant icons that reflect what has happened to this item today. Please see the KEY row above for what each icon means.</>
 
 
 	},
@@ -863,11 +889,12 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 	{ // What: Conditional Column Help Item. Why: This is the on-demand help tip for the Conditional Column element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle : <>This lists every conditional attached to a picker in this group. It also shows its odds of being triggered or its charge range, depending on its mode.</>,
 		groStr : 'condLogCols',
 		ideStr : 'logCondItem',
 		selStr : '[data-element-name-hook~="logConDiv"] [data-element-name-hook~="logIteSpa"]',
-		titStr : 'Conditional Column'
+		titStr : 'Conditional Column',
+
+		bodEle : <>This lists every conditional attached to a picker in this group. It also shows its odds of being triggered or its charge range, depending on its mode.</>
 
 
 	},
@@ -875,11 +902,12 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 	{ // What: At Gen Column Help Item. Why: This is the on-demand help tip for the At Gen Column element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle : <>This lists the conditional's value at the moment your todo list was generated. This only applies to Dynamic Weighted, Ease Up and Ease Down conditionals, it shows N/A otherwise.</>,
 		groStr : 'condLogCols',
 		ideStr : 'logCondAtGen',
 		selStr : '[data-element-name-hook~="logConDiv"] [data-element-name-hook~="logGenSpa"]',
-		titStr : 'At Gen Column'
+		titStr : 'At Gen Column',
+
+		bodEle : <>This lists the conditional's value at the moment your todo list was generated. This only applies to Dynamic Weighted, Ease Up and Ease Down conditionals, it shows N/A otherwise.</>
 
 
 	},
@@ -887,11 +915,12 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 	{ // What: Δ Column Help Item. Why: This is the on-demand help tip for the Δ Column element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle : <>This shows how much this conditional's value changed since your todo list was generated. This only applies to Dynamic Weighted, Ease Up and Ease Down conditionals.</>,
 		groStr : 'condLogCols',
 		ideStr : 'logCondDelta',
 		selStr : '[data-element-name-hook~="logConDiv"] [data-element-name-hook~="logDelSpa"]',
-		titStr : 'Δ Column'
+		titStr : 'Δ Column',
+
+		bodEle : <>This shows how much this conditional's value changed since your todo list was generated. This only applies to Dynamic Weighted, Ease Up and Ease Down conditionals.</>
 
 
 	},
@@ -899,11 +928,12 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 	{ // What: After Column Help Item. Why: This is the on-demand help tip for the After Column element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle : <>This shows the conditional's current value, reflecting any change from a dependent picker's item being marked as completed in your todo list.</>,
 		groStr : 'condLogCols',
 		ideStr : 'logCondAfter',
 		selStr : '[data-element-name-hook~="logConDiv"] [data-element-name-hook~="logAftSpa"]',
-		titStr : 'After Column'
+		titStr : 'After Column',
+
+		bodEle : <>This shows the conditional's current value, reflecting any change from a dependent picker's item being marked as completed in your todo list.</>
 
 
 	},
@@ -911,11 +941,12 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 	{ // What: Status Column Help Item. Why: This is the on-demand help tip for the Status Column element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		bodEle : <>This shows whether this conditional is currently triggered (its dependent pickers are resting today) or not.</>,
 		groStr : 'condLogCols',
 		ideStr : 'logCondStatus',
 		selStr : '[data-element-name-hook~="logConDiv"] [data-element-name-hook~="logStaSpa"]',
-		titStr : 'Status Column'
+		titStr : 'Status Column',
+
+		bodEle : <>This shows whether this conditional is currently triggered (its dependent pickers are resting today) or not.</>
 
 
 	}
