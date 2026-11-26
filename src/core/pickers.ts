@@ -864,7 +864,7 @@ function picIteFun ( picRcdObj : PicRcdTyp, iteAllArr : IteRcdTyp[], optConObj? 
 		case 'random': { // What: Random Mode Branch. Why: This is the simplest mode, an unweighted uniform-random pick with no side effects on item state. How: This either honors a forced pick or draws one uniformly-random index from itePooArr.
 
 
-			const forIdeStr = optConObj && optConObj.forIdeStr; // What: Force Identifier String. Why: A manual send targets one specific item directly. How: This reads optConObj's own forIdeStr, if any was given.
+			const forIdeStr = optConObj && optConObj.forIdeStr;                                                                 // What: Force Identifier String. Why: A manual send targets one specific item directly. How: This reads optConObj's own forIdeStr, if any was given.
 			const picResObj = forIteFun( itePooArr, forIdeStr ) || itePooArr[ Math.floor( Math.random() * itePooArr.length ) ]; // What: Picked Result Object. Why: The forced item wins outright when given and actually found; otherwise a uniform-random item is drawn. How: This tries the forced lookup first, falling back to Math.random() against itePooArr's own length.
 
 
@@ -877,7 +877,7 @@ function picIteFun ( picRcdObj : PicRcdTyp, iteAllArr : IteRcdTyp[], optConObj? 
 		case 'weighted': { // What: Weighted Mode Branch. Why: This mode draws proportionally to each item's own user-set weight, with no drift/decay side effects. How: This either honors a forced pick or draws via weiPicFun keyed on each item's own weight.
 
 
-			const forIdeStr = optConObj && optConObj.forIdeStr; // What: Force Identifier String. Why: A manual send targets one specific item directly. How: This reads optConObj's own forIdeStr, if any was given.
+			const forIdeStr = optConObj && optConObj.forIdeStr;                                                                                   // What: Force Identifier String. Why: A manual send targets one specific item directly. How: This reads optConObj's own forIdeStr, if any was given.
 			const picResObj = forIteFun( itePooArr, forIdeStr ) || weiPicFun( itePooArr, ( curIteObj ) => Math.max( 0.0001, curIteObj.weight ) ); // What: Picked Result Object. Why: The forced item wins outright when given and actually found; otherwise the weighted draw picks proportionally to weight. How: This tries the forced lookup first, falling back to weiPicFun with a floored weight so a literal 0 weight still has a sliver of a chance.
 
 
@@ -1003,6 +1003,7 @@ function picIteFun ( picRcdObj : PicRcdTyp, iteAllArr : IteRcdTyp[], optConObj? 
 
 
 			const getTimFun = ( curIteObj : IteRcdTyp ) => curIteObj.lastPicked ? Date.parse( curIteObj.lastPicked ) : 0; // What: Get Time Function. Why: A tie between equally-overdue items must break on whichever waited longest. How: This resolves an item's own lastPicked into a comparable timestamp, treating a never-picked item as the oldest possible (0).
+
 
 
 			const picResObj = ( forIteObj || eliIteArr.reduce< IteRcdTyp | null >( ( besIteObj, curIteObj ) => { // What: Picked Result Object. Why: A forced target wins outright; otherwise the most overdue eligible item (by value, ties broken by oldest lastPicked) is picked. How: This reduces eliIteArr, keeping whichever of besIteObj/curIteObj is more overdue by the rules in its own body. // What: Non-Null Note. Why: The reduce starts from null. How: The no-eligible guard above already returned unless an item is eligible or forced, so a pick always exists here.
@@ -1251,6 +1252,7 @@ function picIteFun ( picRcdObj : PicRcdTyp, iteAllArr : IteRcdTyp[], optConObj? 
 
 
 			}
+
 
 
 			const basValNum = choIteObj.value > 0 ? choIteObj.value : thrValNum; // What: Base Value Number. Why: The freshly-chosen item decays from its own full charge, which may already be sitting at thrValNum or need defaulting there. How: This uses choIteObj's own value when positive, thrValNum otherwise.

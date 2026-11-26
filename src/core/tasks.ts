@@ -451,7 +451,6 @@ function isaDueFun ( tasRcdObj : TasRcdTyp, cheDatObj : Date = new Date() ) : bo
 	const todIsoStr = isoDayFun( cheDatObj ); // What: Today ISO String. Why: The 'once' case below compares tasRcdObj's own onceDate/lastDone against cheDatObj as a plain string. How: This converts cheDatObj via isoDayFun.
 
 
-
 	switch ( tasRcdObj.repeat ) { // What: Repeat Switch. Why: Each of the 5 schedule kinds has its own completely different due-ness rule. How: This branches on tasRcdObj's own repeat field, falling back to false for anything unrecognized.
 
 
@@ -1113,9 +1112,7 @@ function nexEliFun ( tasRcdObj : TasRcdTyp, remOptObj : RemOptTyp | null | undef
 		? Math.round( ( parIsoFun( tasRcdObj.onceDate ).getTime() - basDatObj.getTime() ) / 86400000 ) + 30 // What: Dated Once Horizon Branch. Why: The search must reach past onceDate itself. How: This counts the days from basDatObj to onceDate and adds 30 days of slack.
 		: 1100;                                                                                             // What: Default Horizon Branch. Why: Every other kind is covered by the original ~3 year horizon. How: This returns 1100 days.
 
-
 	const horValNum = Math.max( 1100, horDayNum ); // What: Horizon Value Number. Why: The loop below needs a single floored-at-1100 day count to actually iterate up to. How: This floors horDayNum at 1100.
-
 
 
 	for ( let dayOffNum = 1; dayOffNum <= horValNum; dayOffNum++ ) { // What: Search Loop. Why: Every candidate day from tomorrow through the horizon must be checked in order, so the FIRST one that qualifies is genuinely the next eligible one. How: This walks basDatObj forward one day at a time via dayOffNum.

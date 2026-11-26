@@ -461,6 +461,7 @@
 
 
 }
+
 @keyframes picActButEnterFadeIn { /* What: Picker Action Button Enter Fade In Keyframes. Why: A short rise reads as the buttons arriving. How: This fades them in from slightly below. */
 
 
@@ -484,6 +485,7 @@
 
 
 }
+
 @keyframes picActButLeaveFadeOut { /* What: Picker Action Button Leave Fade Out Keyframes. Why: A short fall reads as the buttons leaving. How: This fades them out downward. */
 
 
@@ -752,6 +754,7 @@
 
 
 }
+
 @keyframes pooRowDivRemoveFold { /* What: Pool Row Div Remove Fold Keyframes. Why: The row should fold away rather than vanish. How: This fades it while collapsing its height, padding, and divider. */
 
 
@@ -1107,7 +1110,7 @@
 	0% {
 
 
-		opacity   : var( --cdn-pow-004-rec ); /* Core-Design-Number to the Power of 4 Reciprocal ~= 0.325 */
+		opacity   : var( --cdn-pow-004-rec );          /* Core-Design-Number to the Power of 4 Reciprocal ~= 0.325 */
 		transform : scale( var( --cdn-pow-003-rec ) ); /* Core-Design-Number to the Power of 3 Reciprocal ~= 0.430 */
 
 
@@ -1184,8 +1187,6 @@
 
 
 }
-
-
 
 .pooDelBut,
 .pooDelSpa { /* What: Pool Delete Button And Span. Why: Each item can be deleted from a small button. How: This draws a small outlined square that tints in the danger color on hover, and eases its press and focus ring. */
