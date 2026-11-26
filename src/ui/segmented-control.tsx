@@ -143,11 +143,11 @@ function SegConCom< T extends string > ( { ariLabStr, desIdeStr, layVarStr, onCh
 
 		// #region Thumb Style Writes
 
-		thuCurEle.style.left     = butActEle.offsetLeft + 'px';   // What: Left Write. Why: This positions the thumb horizontally over the active button. How: This is taken directly from the active button's own offsetLeft.
-		thuCurEle.style.top      = butActEle.offsetTop + 'px';    // What: Top Write. Why: This positions the thumb vertically over the active button. How: This is taken directly from the active button's own offsetTop.
-		thuCurEle.style.width    = butActEle.offsetWidth + 'px';  // What: Width Write. Why: This sizes the thumb to match the active button's own width. How: This is taken directly from the active button's own offsetWidth.
-		thuCurEle.style.height   = butActEle.offsetHeight + 'px'; // What: Height Write. Why: This sizes the thumb to match the active button's own height. How: This is taken directly from the active button's own offsetHeight.
-		thuCurEle.style.opacity  = '1';                           // What: Opacity Write. Why: The thumb starts invisible until it has a real measurement to show. How: This reveals the thumb once it has actually been placed.
+		thuCurEle.style.left    = butActEle.offsetLeft + 'px';   // What: Left Write. Why: This positions the thumb horizontally over the active button. How: This is taken directly from the active button's own offsetLeft.
+		thuCurEle.style.top     = butActEle.offsetTop + 'px';    // What: Top Write. Why: This positions the thumb vertically over the active button. How: This is taken directly from the active button's own offsetTop.
+		thuCurEle.style.width   = butActEle.offsetWidth + 'px';  // What: Width Write. Why: This sizes the thumb to match the active button's own width. How: This is taken directly from the active button's own offsetWidth.
+		thuCurEle.style.height  = butActEle.offsetHeight + 'px'; // What: Height Write. Why: This sizes the thumb to match the active button's own height. How: This is taken directly from the active button's own offsetHeight.
+		thuCurEle.style.opacity = '1';                           // What: Opacity Write. Why: The thumb starts invisible until it has a real measurement to show. How: This reveals the thumb once it has actually been placed.
 
 		// #endregion Thumb Style Writes
 
@@ -175,6 +175,7 @@ function SegConCom< T extends string > ( { ariLabStr, desIdeStr, layVarStr, onCh
 
 	// eslint-disable-next-line react-hooks/exhaustive-deps -- What: Deliberate Dependency Omission. Why: Only a real selection change should animate the thumb, while plaThuFun also changes whenever a parent passes a fresh options array. How: The effect body is recreated every render, so it still calls the current plaThuFun when value changes.
 	React.useLayoutEffect( () => { plaThuFun( true ); }, [ value ] ); // What: Selection Change Effect. Why: A genuine value change should animate the thumb to its new position. How: This calls plaThuFun with animation enabled whenever value itself changes.
+
 
 	React.useLayoutEffect( () => { // What: Mount And Resize Effect. Why: The thumb needs an initial, unanimated placement on mount, and must stay in sync if the group's own layout changes size. How: This places the thumb instantly, then subscribes a ResizeObserver to re-place it (also instantly) on every observed resize.
 

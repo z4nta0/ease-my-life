@@ -157,7 +157,6 @@ async function synRunFun ( synBacObj : SynBacTyp, locStaObj : StaAppTyp, locSavN
 		const rmtManObj = await synBacObj.getManFun(); // What: Remote Manifest Object. Why: The cloud's hashes say what it holds. How: This reads its manifest, null before the first upload.
 
 
-
 		if ( rmtManObj && rmtManObj.v > SCH_VER_NUM ) return { merStaObj : null, pusNeeBoo : false, synMetObj, synStaStr : 'newer' }; // What: Newer Schema Guard. Why: This app can't read or safely merge a shape it doesn't know yet, so the device waits for its own update. How: This returns without changing anything.
 
 
@@ -191,8 +190,6 @@ async function synRunFun ( synBacObj : SynBacTyp, locStaObj : StaAppTyp, locSavN
 			const basHasStr = basHasObj[ docIdeStr ];                                        // What: Base Hash String. Why: Both sides are compared against what they last agreed on. How: This reads the last sync's hash.
 			const rmtTexStr = rmtTexObj[ docIdeStr ];                                        // What: Remote Text String. Why: A downloaded document is parsed before it's used. How: This reads its JSON text, undefined when it wasn't downloaded.
 			const rmtDocObj = rmtTexStr === undefined ? undefined : JSON.parse( rmtTexStr ); // What: Remote Document Object. Why: The cloud's content is merged as data. How: This parses the downloaded text.
-
-
 
 			const merCurObj = rmtHasStr === locHasStr || rmtHasStr === basHasStr                       // What: Merged Current Object. Why: A document only one side changed is taken from that side, and one both changed is merged. How: This picks the local copy when the cloud didn't change it, the cloud's when only it did, and merges otherwise.
 				? locDocObj[ docIdeStr ]                                                               // What: Local Branch. Why: The cloud matches this device or hasn't changed since the last sync. How: This keeps the local copy, undefined when this device deleted it.

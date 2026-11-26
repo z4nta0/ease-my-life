@@ -109,8 +109,6 @@ function IntModCom ( { begLabStr = 'Get started', icoTopEle, onBegTouFun, onRetU
 
 	React.useEffect( () => { if ( priButRef.current ) priButRef.current.focus( { preventScroll : true } ); }, [] ); // What: Primary Focus Effect. Why: The primary button should be focused on mount so pressing Enter starts the tour right away, without scrolling the modal down to it. How: This focuses priButRef's current button with preventScroll, once, on mount only, guarded so it no-ops if the ref isn't attached yet.
 
-
-
 	useModIneFun( priButRef, true ); // What: Modal Inert Call. Why: Tab must stay inside the modal instead of reaching the app behind it. How: This makes everything outside the modal inert for as long as it's mounted, which is only while it's open.
 
 

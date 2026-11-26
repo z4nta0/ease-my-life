@@ -87,6 +87,8 @@ function StyRadCom ( { groLabStr, groNamStr, onChange, onPreStyFun, radOptArr, v
 
 			<legend className={ cssModObj.styRadLeg }>{ groLabStr }</legend>{ /* What: Style Radio Legend Element. Why: The group still needs a real accessible name, even with no visible legend text. How: This renders groLabStr, hidden visually but still exposed to assistive tech. */ }
 
+
+
 			<div className={ cssModObj.modRadDiv }>{ /* What: Mode Radio Div Element. Why: The rows need their own shared layout wrapper, styled like the Data tab's picker-mode selector. How: This maps radOptArr into one label/row per option. */ }
 
 

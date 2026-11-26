@@ -95,7 +95,8 @@ function LoaReeCom ( { canIteArr } : LrcProTyp ) : React.JSX.Element {
 
 		return () => clearInterval( cycTimNum ); // What: Effect Cleanup Return. Why: The interval must not keep firing after this reel unmounts. How: This clears cycTimNum.
 
-		// eslint-disable-next-line react-hooks/exhaustive-deps -- What: Deliberate Dependency Omission. Why: canIteArr is fixed for the reel's whole lifetime, and restarting the interval on a new array reference would visibly stutter the cycle. How: This keeps the dependency array empty so the interval starts once, on mount.
+
+	// eslint-disable-next-line react-hooks/exhaustive-deps -- What: Deliberate Dependency Omission. Why: canIteArr is fixed for the reel's whole lifetime, and restarting the interval on a new array reference would visibly stutter the cycle. How: This keeps the dependency array empty so the interval starts once, on mount.
 	}, [] ); // What: Effect Dependency Array. Why: This effect only ever needs to start once, on mount; canIteArr itself is fixed for the reel's whole lifetime. How: An empty array means this runs once, on mount, and never again.
 
 
@@ -162,13 +163,11 @@ function LoaCarCom ( { infRcdObj, picRcdObj } : LacProTyp ) : React.JSX.Element 
 	const sloKinStr = infRcdObj?.kinStr || 'pick';    // What: Slot Kind String. Why: A non-pick slot (day-off/charging) has no candidate reel and a fixed settled name instead. How: This reads infRcdObj's own kinStr, defaulting to 'pick'.
 	const canIteArr = infRcdObj?.canArr || [];        // What: Candidate Item Array. Why: Both the settled name lookup and the reel below read this slot's own candidate pool. How: This reads infRcdObj's own canArr, defaulting to an empty array.
 
-
 	const finNamStr = sloKinStr === 'dayoff' // What: Final Name String. Why: The settled state needs one final display name, computed differently per kind. How: This resolves a day-off's own card text (or the picker's own name), a fixed charging message, or the actually-picked candidate's own name.
 		? ( infRcdObj!.texStr || picRcdObj.name )                                            // What: Day-Off Name Branch. Why: A day-off slot settles on its own card text. How: This falls back to the picker's own name when the card has no text. // What: Non-Null Note. Why: sloKinStr is only 'dayoff' when infRcdObj gave it that kind. How: The ! tells TypeScript the slot is set here.
 		: sloKinStr === 'charging'                                                           // What: Charging Check. Why: A charging slot has no candidate to settle on. How: This tests for the charging kind next.
 		? 'No eligible items for today'                                                      // What: Charging Name Branch. Why: A charging slot settles on a fixed explanation instead of an item. How: This returns the same text a real charging card shows.
 		: canIteArr.find( ( canCurObj ) => canCurObj.id === infRcdObj!.ideStr )?.name ?? ''; // What: Picked Name Branch. Why: A pick slot settles on whichever candidate the generator actually chose. How: This finds that candidate by infRcdObj's own ideStr, falling back to an empty string. // What: Non-Null Note. Why: The find callback only runs when canIteArr has candidates, which only a real slot supplies. How: The ! tells TypeScript the slot is set inside it.
-
 
 	const hasReeBoo = sloKinStr === 'pick' && canIteArr.length > 0; // What: Has Reel Boolean. Why: Only an actual pick slot with real candidates gets the cycling reel; day-off/charging slots just show dots while active. How: This is true only when this is a pick slot with at least one candidate.
 
@@ -194,6 +193,7 @@ function LoaCarCom ( { infRcdObj, picRcdObj } : LacProTyp ) : React.JSX.Element 
 			/>{ /* What: Card Check Span Element. Why: A loader card still needs the same layout slot a real card's check button occupies. How: This renders an inert, unclickable placeholder. Its data-element-name-hook is read by help mode. */ }
 
 
+
 			<div className={ cssModObj.carBodDiv }>{ /* What: Card Body Div Element. Why: The meta row and name row read as one grouped block, matching a real card's own layout. How: This wraps the meta row and the name row below. */ }
 
 
@@ -204,6 +204,8 @@ function LoaCarCom ( { infRcdObj, picRcdObj } : LacProTyp ) : React.JSX.Element 
 
 
 				</div>
+
+
 
 				<div className={ cssModObj.carNamDiv }>{ /* What: Card Name Div Element. Why: This is where the slot's own pending/active/settled visual actually renders. How: This renders the waiting dots, the reel, or the settled name below, depending on sloStaStr. */ }
 
@@ -231,6 +233,7 @@ function LoaCarCom ( { infRcdObj, picRcdObj } : LacProTyp ) : React.JSX.Element 
 
 
 			</div>
+
 
 
 			<div

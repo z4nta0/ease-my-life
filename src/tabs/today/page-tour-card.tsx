@@ -189,8 +189,6 @@ function PagTouCom ( { actStoObj, cheExiBoo, onPlaTutFun, onUncTutFun, staAppObj
 
 					<span>{ touRcdObj.labStr } Tour</span>{ /* What: Meta Tour Label Span Element. Why: The user needs to see which page tour this card offers. How: This renders touRcdObj's own label plus the literal word "Tour". */ }
 
-
-
 					{ touRcdObj.timStr && ( // What: Time Estimate Check. Why: A page-tour card shows its time estimate only when its manifest entry carries one. How: This renders the dot/time pair only while touRcdObj's own time is set.
 
 

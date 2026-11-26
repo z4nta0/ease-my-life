@@ -163,6 +163,8 @@ function IteCarCom ( { ediKeyStr, iteCloBoo, iteDatObj, namInpRef, namValStr, on
 
 			</div>
 
+
+
 			<div className={ cssModObj.iteEdiDiv }>{ /* What: Item Edit Div Element. Why: The shared item editor's own controls need their own slot below the name row. How: This wraps a single EntEdiCom instance. */ }
 
 
