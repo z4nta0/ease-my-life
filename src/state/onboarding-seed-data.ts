@@ -49,8 +49,6 @@ import type { TasArgTyp } from '../core/data-model.ts'; // What: Task Argument T
 type RawPicTyp = Omit< PclRowTyp, 'completedAt' | 'date' | 'eid' | 'id' > & { dayNum : number, houNum : number | null, minNum : number | null }; // What: Raw Pick Type. Why: A precomputed pick row stores how many days ago it happened instead of a date, and hydStaFun fills in the rest. How: This is a pick-log row without its completion time, date, entry id, and id, plus the day offset and the completion hour and minute (null when never done).
 type RawRemTyp = Omit< RmlRowTyp, 'completedAt' | 'rowId' > & { dayNum : number, houNum : number, minNum : number };                             // What: Raw Reminder Type. Why: A precomputed reminder row, done or skipped, stores a day offset and time of day instead of a timestamp. How: This is a reminder-log row without its timestamp and row id, plus the day offset and the hour and minute.
 
-
-
 type RawStaTyp = { pickLog : RawPicTyp[], reminderLog : RawRemTyp[], reminderSkipLog : RawRemTyp[] }; // What: Raw Stats Type. Why: onboarding-stats-data.ts holds the three precomputed logs that hydStaFun turns into real history. How: This is that file's ONB_STA_OBJ shape.
 
 // #endregion Types
@@ -454,8 +452,8 @@ const ONB_PCT_OBJ : Record< string, string > = { // What: Onboarding Picker-Card
 const ONB_RCT_OBJ : Record< string, { kicStr? : string, namStr : string, timStr : string } > = { // What: Onboarding Reminder-Card-Text Object. Why: This is the mini-tour launcher card copy override table described above, keyed by sample task id. How: This is read by reminders-section.tsx wherever a still-hidden sample task's own launcher card is rendered.
 
 
-	tk_ob_meds  : { kicStr : 'One-Time',                    namStr : 'Set up a one time reminder', timStr : '< 1 min' }, // What: One-Time Reminder Entry. Why: This is the one-time sample reminder's own launcher-card copy. How: This is looked up by reminders-section.tsx keyed by tk_ob_meds, this sample task's own id.
-	tk_ob_trash : { namStr : 'Set up a recurring reminder', timStr : '1 min'                                          }  // What: Weekly Reminder Entry. Why: This is the recurring sample reminder's own launcher-card copy. How: This is looked up by reminders-section.tsx keyed by tk_ob_trash, this sample task's own id.
+	tk_ob_meds  : { namStr : 'Set up a one time reminder',    timStr : '< 1 min', kicStr : 'One-Time' }, // What: One-Time Reminder Entry. Why: This is the one-time sample reminder's own launcher-card copy. How: This is looked up by reminders-section.tsx keyed by tk_ob_meds, this sample task's own id.
+	tk_ob_trash : { namStr : 'Set up a recurring reminder', timStr : '1 min'                          }  // What: Weekly Reminder Entry. Why: This is the recurring sample reminder's own launcher-card copy. How: This is looked up by reminders-section.tsx keyed by tk_ob_trash, this sample task's own id.
 
 
 };
@@ -508,8 +506,8 @@ const ONB_RCT_OBJ : Record< string, { kicStr? : string, namStr : string, timStr 
 const ONB_TAS_ARR : ( TasArgTyp & Required< Pick< TasArgTyp, 'id' | 'name' > > )[] = [ // What: Onboarding Task Array. Why: This is the sample-reminder pool described above, seeded alongside the pickers. How: This lists the two sample tasks, each seeded exactly like a real, user-created task.
 
 
-	{ id : 'tk_ob_meds',  name : 'Pick up prescription', repeat : 'once'                                       }, // What: One-Time Reminder Entry. Why: This is the one-time sample reminder's own entry (see the comment above this array for why it stays pending). How: This is read by the reminders engine (tasks.ts) exactly like any real, user-created task.
-	{ daysOfWeek : [ 1 ], id : 'tk_ob_trash',            name : 'Take trash out for pickup', repeat : 'weekly' }  // What: Weekly Reminder Entry. Why: This is the recurring sample reminder's own entry (see the comment above this array for its own completion-history treatment). How: This is read by the reminders engine (tasks.ts) exactly like any real, user-created task, its own daysOfWeek overwritten at seed time by onboarding/welcome-tour.tsx to match today's real weekday.
+	{ id : 'tk_ob_meds',  name : 'Pick up prescription',      repeat : 'once'                       }, // What: One-Time Reminder Entry. Why: This is the one-time sample reminder's own entry (see the comment above this array for why it stays pending). How: This is read by the reminders engine (tasks.ts) exactly like any real, user-created task.
+	{ id : 'tk_ob_trash', name : 'Take trash out for pickup', repeat : 'weekly', daysOfWeek : [ 1 ] }  // What: Weekly Reminder Entry. Why: This is the recurring sample reminder's own entry (see the comment above this array for its own completion-history treatment). How: This is read by the reminders engine (tasks.ts) exactly like any real, user-created task, its own daysOfWeek overwritten at seed time by onboarding/welcome-tour.tsx to match today's real weekday.
 
 
 ];
@@ -574,7 +572,6 @@ function hydStaFun ( staRawObj : RawStaTyp ) : { pickLog : PclRowTyp[], reminder
 	const todMidObj = new Date(); // What: Today Midnight Object. Why: Every row's own real date is computed relative to this same instant, so all 3 logs line up on the same calendar. How: This is read as "now" and then floored to midnight on the next line.
 
 
-
 	todMidObj.setHours( 0, 0, 0, 0 ); // What: Today Midnight Hours Reset. Why: Only the calendar day matters for the day-offset arithmetic below, not the current time of day. How: This zeroes out todMidObj's own hours/minutes/seconds/milliseconds in place.
 
 
@@ -583,7 +580,6 @@ function hydStaFun ( staRawObj : RawStaTyp ) : { pickLog : PclRowTyp[], reminder
 
 
 		const offDatObj = new Date( todMidObj ); // What: Offset Date Object. Why: todMidObj itself must not be mutated by the offset below. How: This constructs a fresh copy of todMidObj to offset in place instead.
-
 
 
 		offDatObj.setDate( todMidObj.getDate() - dayAgoNum ); // What: Offset Date Day Subtraction. Why: This is the actual day-offset arithmetic the whole function exists to perform. How: This moves offDatObj back by dayAgoNum days from todMidObj's own date.
@@ -618,8 +614,8 @@ function hydStaFun ( staRawObj : RawStaTyp ) : { pickLog : PclRowTyp[], reminder
 			const rowTimObj = new Date( rowDatObj ); // What: Row Timestamp Object. Why: rowDatObj itself must not be mutated by the time-of-day below. How: This constructs a fresh copy of rowDatObj to set a specific time on instead.
 
 
-
 			rowTimObj.setHours( picRowObj.houNum, picRowObj.minNum!, 0, 0 ); // What: Row Timestamp Hours Set. Why: The source data's own recorded hour/minute is what makes this timestamp realistic rather than always midnight. How: This writes picRowObj's own houNum/minNum onto rowTimObj, zeroing seconds/milliseconds. // What: Non-Null Note. Why: The generator writes houNum and minNum from the same completion date, so a row with an hour always has a minute. How: The ! tells TypeScript minNum is set once houNum is.
+
 
 			donTimStr = rowTimObj.toISOString(); // What: Done Timestamp String Assignment. Why: state.pickLog's own completedAt field expects an ISO string, not a date. How: This converts the just-set rowTimObj to its own ISO string form.
 
@@ -660,7 +656,6 @@ function hydStaFun ( staRawObj : RawStaTyp ) : { pickLog : PclRowTyp[], reminder
 		const rowTimObj = dayAgoFun( remRowObj.dayNum ); // What: Row Timestamp Object. Why: This row's own real completion timestamp needs both a resolved calendar date and, below, a specific time of day. How: This resolves remRowObj's own dayNum offset via dayAgoFun.
 
 
-
 		rowTimObj.setHours( remRowObj.houNum, remRowObj.minNum, 0, 0 ); // What: Row Timestamp Hours Set. Why: The source data's own recorded hour/minute is what makes this timestamp realistic rather than always midnight. How: This writes remRowObj's own houNum/minNum onto rowTimObj, zeroing seconds/milliseconds.
 
 
@@ -686,7 +681,6 @@ function hydStaFun ( staRawObj : RawStaTyp ) : { pickLog : PclRowTyp[], reminder
 
 
 		const rowTimObj = dayAgoFun( skiRowObj.dayNum ); // What: Row Timestamp Object. Why: This row's own real skip timestamp needs both a resolved calendar date and, below, a specific time of day. How: This resolves skiRowObj's own dayNum offset via dayAgoFun.
-
 
 
 		rowTimObj.setHours( skiRowObj.houNum, skiRowObj.minNum, 0, 0 ); // What: Row Timestamp Hours Set. Why: The source data's own recorded hour/minute is what makes this timestamp realistic rather than always midnight. How: This writes skiRowObj's own houNum/minNum onto rowTimObj, zeroing seconds/milliseconds.
