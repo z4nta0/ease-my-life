@@ -451,8 +451,8 @@ function stkSynFun ( curStaObj : StaAppTyp, entArgArr : TodEntTyp[], tasArgArr :
 
 	// #region Streak Verdict
 
-	const hasAnyBoo = visEntArr.length > 0 || stkTasArr.length > 0;                                      // What: Has Any Boolean. Why: A day with nothing eligible on it at all can't claim a streak either way. How: This is true when either visEntArr or stkTasArr is non-empty.
 	const entDonBoo = visEntArr.every( ( curEntObj ) => curEntObj.done );                                // What: Entries Done Boolean. Why: The streak requires every visible entry to be done, not just some. How: This is true only when every entry in visEntArr is done.
+	const hasAnyBoo = visEntArr.length > 0 || stkTasArr.length > 0;                                      // What: Has Any Boolean. Why: A day with nothing eligible on it at all can't claim a streak either way. How: This is true when either visEntArr or stkTasArr is non-empty.
 	const tasDonBoo = stkTasArr.every( ( curTasObj ) => TAS_NAM_OBJ.isaDonFun( curTasObj, curAncObj ) ); // What: Tasks Done Boolean. Why: The streak requires every streak-counting reminder to be done today too. How: This is true only when every task in stkTasArr is done as of curAncObj.
 
 	const nowDonBoo = hasAnyBoo && entDonBoo && tasDonBoo; // What: Now Done Boolean. Why: The final streak verdict needs all 3 conditions to hold at once. How: This combines hasAnyBoo/entDonBoo/tasDonBoo with &&.
@@ -586,7 +586,6 @@ function undEntFun ( curStaObj : StaAppTyp, entIdeStr : string ) : { curEntObj :
 	const curEntObj = curStaObj.today.entries.find( ( entFinObj ) => entFinObj.eid === entIdeStr ); // What: Current Entry Object. Why: The undo below needs to know whether this entry was already completed. How: This looks up entIdeStr in curStaObj.today.entries.
 
 
-
 	if ( curEntObj && curEntObj.done && curEntObj.revert ) { // What: Already-Done Undo Branch. Why: An entry that stops being a completion must undo the staged mutation it already applied. How: This calls enpRevFun and returns its restored lists.
 
 
@@ -705,12 +704,16 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 	const perActBoo = !( optArgObj && optArgObj.perBoo === false ); // What: Persist Active Boolean. Why: A caller can opt out of the idle-save and flush effects below through optArgObj.perBoo. How: This is false only when optArgObj.perBoo is explicitly false.
 
 
+
 	const latStaRef = React.useRef( appStaObj ); // What: Latest State Reference. Why: The idle-save/flush effects below need the CURRENT state even when they fire outside a fresh render (e.g. from a pagehide handler). How: This starts pointing at appStaObj and is kept in sync on every render below.
+
 
 	latStaRef.current = appStaObj; // What: Latest State Reference Sync. Why: Every render must re-point latStaRef at whatever appStaObj currently is. How: This assigns appStaObj onto latStaRef.current directly in the render body.
 
 
+
 	const idlTimRef = React.useRef< number | null >( null ); // What: Idle Timeout Reference And Guard. Why: The debounced save effect below needs to remember its own pending idle-callback/timeout handle so a later update can cancel it. How: This starts at null and is set/cleared by canPenFun and the save effect below.
+
 
 	const canPenFun = React.useCallback( () => { // What: Cancel Pending Function. Why: Both the debounced save effect and the flush effect need to cancel any still-pending idle-callback/timeout before scheduling or flushing again. How: This cancels whatever idlTimRef currently holds and clears the ref.
 
@@ -727,6 +730,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 	}, [] ); // What: Callback Dependency Array. Why: This callback closes over only the stable idlTimRef, so it never needs to be recreated. How: An empty array means canPenFun is created once and reused for the lifetime of this component.
 
 
+
 	React.useEffect( () => { // What: Debounced Save Effect. Why: Every app-state change must eventually be persisted, but not synchronously on the hot path of every single update. How: This cancels any previously-scheduled save, then schedules a fresh one during idle time (capped at a 2s max wait where requestIdleCallback exists), or after a 200ms timeout where it doesn't.
 
 
@@ -738,6 +742,8 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 
 		const schIdlFun = window.requestIdleCallback || ( ( schCalFun ) => setTimeout( schCalFun, 200 ) ); // What: Schedule Idle Function. Why: Not every browser supports requestIdleCallback, so a plain 200ms timeout is the fallback scheduler. How: This picks requestIdleCallback when available, else wraps setTimeout at a fixed 200ms delay.
+
+
 
 		idlTimRef.current = schIdlFun( () => { // What: Idle Save Schedule. Why: The scheduled callback must clear its own handle before saving, and save whatever the LATEST state is by the time it actually runs. How: This calls schIdlFun with a callback that clears idlTimRef.current then calls wriStaFun(latStaRef.current), capped by a 2000ms max wait where requestIdleCallback exists.
 
@@ -751,6 +757,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 
 	}, [ appStaObj, canPenFun, perActBoo ] ); // What: Effect Dependency Array. Why: This effect must re-run whenever a change to one of these values could need a fresh save scheduled. How: appStaObj changing means there's new state to eventually persist, canPenFun never changes since its own callback has no dependencies, and perActBoo changing means persistence itself was just turned on or off.
+
 
 
 	React.useEffect( () => { // What: Flush-On-Hide Effect. Why: An async IDB write scheduled by the debounced effect above may not survive the page actually going away, so a synchronous flush must run on pagehide, tab-hide, and unmount. How: This wires pagehide/visibilitychange listeners that flush, and returns a cleanup that flushes once more.
@@ -769,6 +776,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 
 		};
+
 
 
 		const onVisChaFun = () => { if ( document.visibilityState === 'hidden' ) runFluFun(); }; // What: On Visibility Change Function. Why: A tab being hidden (not just closed) is another moment a pending save could otherwise be lost. How: This calls runFluFun only when the document's own visibilityState just became 'hidden'.
@@ -1350,6 +1358,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 				const patIdeObj = CON_NAM_OBJ.resDayFun( curStaObj.conditionals || [] );                                                       // What: Patch Identifier Object. Why: CON_NAM_OBJ itself decides each conditional's own per-day patch (or none). How: This calls CON_NAM_OBJ.resDayFun with curStaObj's own conditionals.
 				const nexConArr = ( curStaObj.conditionals || [] ).map( ( curConObj ) => ( { ...curConObj, ...patIdeObj[ curConObj.id ] } ) ); // What: Next Conditionals Array. Why: Every conditional gets its own matching patch (if any) merged on. How: This maps every conditional, spreading in patIdeObj's own entry for its id.
 
+
 				resConArr = nexConArr; // What: Resolved Array Capture. Why: The outer resConArr must be set from inside this updater, the only place nexConArr actually exists. How: This assigns nexConArr onto the closed-over resConArr.
 
 
@@ -1609,7 +1618,10 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 			let nexOrdArr = ( curStaObj.groupOrder || [] ).map( ( curGroStr ) => curGroStr === oldNamStr ? nexNamStr : curGroStr ); // What: Next Order Array. Why: The display-order slot itself must follow the rename too. How: This maps groupOrder, replacing oldNamStr with nexNamStr.
 
+
 			nexOrdArr = nexOrdArr.filter( ( curGroStr, curIndNum ) => nexOrdArr.indexOf( curGroStr ) === curIndNum ); // What: Merge De-Duplicate. Why: A MERGE (renaming onto an existing group) would otherwise leave 2 entries for the same name in groupOrder. How: This keeps only each group name's own first occurrence.
+
+
 
 			const nexPioObj = { ...curStaObj.pickerOrder }; // What: Next Picker-Order Object. Why: The per-group row order must be remapped (and merged, on a collision) the same way groupOrder itself was above. How: This starts as a shallow copy of curStaObj.pickerOrder, patched below.
 
@@ -1618,6 +1630,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 
 				const exiIdeArr = nexPioObj[ nexNamStr ] || []; // What: Existing Identifier Array. Why: A MERGE must append oldNamStr's own order onto whatever nexNamStr already had, not overwrite it. How: This reads nexPioObj's own current entry for nexNamStr, defaulting to empty.
+
 
 				nexPioObj[ nexNamStr ] = exiIdeArr.concat( nexPioObj[ oldNamStr ].filter( ( curIdeStr ) => !exiIdeArr.includes( curIdeStr ) ) ); // What: Merged Order Write. Why: Every id from oldNamStr's own order must join nexNamStr's own, without duplicating one already present. How: This concatenates exiIdeArr with oldNamStr's own order filtered to non-duplicates.
 
@@ -2283,12 +2296,9 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 			};
 
-
 			const nexTasArr = tasArgObj.replaceId // What: Next Task Array. Why: A replace updates the one matching task in place; a fresh add prepends the new one. How: This maps in namTasObj for the matching id when tasArgObj.replaceId was given, else prepends namTasObj.
 				? curStaObj.tasks.map( ( curTasObj ) => curTasObj.id === tasIdeStr ? namTasObj : curTasObj ) // What: Replace Branch. Why: An existing task keeps its own place in the list. How: This swaps namTasObj in for the matching task.
 				: [ namTasObj, ...curStaObj.tasks ];                                                         // What: Add Branch. Why: A brand-new task goes first in the list. How: This prepends namTasObj.
-
-
 
 			const { stkClaBoo, stkValNum } = stkSynFun( curStaObj, curStaObj.today.entries, nexTasArr ); // What: Streak Claimed Boolean. Why: A new reminder due today means a fully done day isn't done anymore, so its streak point must be given back. How: This reconciles the streak against the tasks with the new one added. // What: Streak Value Number. Why: The streak count follows the same reconcile. How: This reads the count stkSynFun returns.
 
@@ -2519,6 +2529,8 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 			const nexTasArr = curStaObj.tasks.map( ( tasMapObj ) => // What: Next Task Array. Why: Only the toggled task's own lastDone actually changes. How: This maps curStaObj.tasks, setting lastDone to null (un-checking) or curDayStr (completing) on the one matching task.
 				tasMapObj.id === tarIdeStr ? { ...tasMapObj, lastDone : wasDonBoo ? null : curDayStr } : tasMapObj ); // What: Toggled Task Patch. Why: Only the toggled task changes. How: This clears lastDone when un-checking, sets it to today when checking, and passes every other task through.
+
+
 
 			let nexLogArr = curStaObj.reminderLog || []; // What: Next Log Array. Why: Both branches below patch this same array, one way or the other. How: This starts at curStaObj's own current reminderLog.
 
@@ -3218,6 +3230,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 			const newConObj = picArgObj.newConditional;          // What: New Conditional Object. Why: The inline conditional the form authored, if any, is built into a conditional below. How: This reads picArgObj.newConditional, which is null/undefined when no inline conditional was authored.
 
 
+
 			const finNamStr = uniNamFun( // What: Final Name String. Why: The committed picker still needs its own name tidied and de-duplicated against every OTHER visible picker. How: This calls uniNamFun with the tidied name against every sibling picker's own name, excluding itself.
 				norPicFun( picArgObj.name ) || picArgObj.name,                                                                                      // What: Tidied Name Argument. Why: The de-duplication starts from the tidied name. How: This normalizes picArgObj.name, falling back to the raw name.
 				curStaObj.pickers.filter( ( picFilObj ) => !picFilObj.hidden && picFilObj.id !== picIdeStr ).map( ( picFilObj ) => picFilObj.name ) // What: Sibling Names Argument. Why: The edited name must not collide with another visible picker. How: This lists every other visible picker's own name.
@@ -3282,7 +3295,6 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 			const thrValNum = curPicObj.threshold ?? PIC_NAM_OBJ.THR_VAL_NUM; // What: Threshold Value Number. Why: An Ease Down picker's items reset to fully charged at its threshold. How: This reads curPicObj's own threshold, defaulting to PIC_NAM_OBJ.THR_VAL_NUM.
 			const modDefObj = modDefFun( picArgObj.mode, thrValNum );         // What: Mode Defaults Object. Why: Every item's own weight/value/drift-band must reset to sensible defaults for whichever mode was just switched to. How: This calls modDefFun with the new mode and this picker's threshold.
-
 
 			const nexIteArr = modChaBoo // What: Next Item Array. Why: Only an ACTUAL mode change resets this picker's own items; an unchanged mode leaves every item's own tuning untouched. How: This maps curStaObj.items, merging modDefObj onto every item owned by picIdeStr, only when modChaBoo is true.
 				? curStaObj.items.map( ( curIteObj ) => curIteObj.pickerId === picIdeStr ? { ...curIteObj, ...modDefObj } : curIteObj ) // What: Reset Items Branch. Why: A mode change resets this picker's own items. How: This spreads modDefObj onto each of its items.
@@ -3356,6 +3368,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 
 				const nexPicObj = { ...curPicObj, ...patValObj }; // What: Next Picker Object. Why: The patch itself must land before daysOfWeek is re-derived from it. How: This spreads curPicObj with patValObj merged on.
+
 
 				nexPicObj.daysOfWeek = CAD_NAM_OBJ.enfWeeFun( nexPicObj ); // What: Days-Of-Week Re-Derive. Why: A cadence/anchorDow/daysOfWeek change must keep the weekly-cadence anchor day selected in the Days control. How: This calls CAD_NAM_OBJ.enfWeeFun against nexPicObj's own just-patched fields.
 
@@ -3515,6 +3528,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 					const thrValNum = curPicObj.threshold ?? PIC_NAM_OBJ.THR_VAL_NUM; // What: Threshold Value Number. Why: The previously-active item (if any) must be staged to recharge back to this exact threshold. How: This reads curPicObj's own threshold, defaulting to PIC_NAM_OBJ.THR_VAL_NUM.
 
+
 					penValObj = { // What: Ease-Down Pending Object. Why: This is a pending payload staging both the recharge and the activation switch. How: This stages the previously-active item's own recharge (if any), the activeItemId patch, and the pick bump.
 
 
@@ -3638,7 +3652,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 			// #region Entry Merge
 
 			const carEntArr = lisEntArr.filter( ( curDesObj ) => curDesObj.carBoo ).map( ( curDesObj ) => curDesObj.entObj! ); // What: Carried Entry Array. Why: A carried descriptor's own already-formed entry must be kept verbatim, unwrapped from its own carried marker. How: This filters lisEntArr to descriptors with carBoo set and unwraps each one's own entry. // What: Non-Null Note. Why: A descriptor only has carBoo set when it wraps an existing entry. How: The ! tells TypeScript entry is set here.
-			const carIdeSet = new Set< string | null >( carEntArr.map( ( curEntObj ) => curEntObj.eid ) );                    // What: Carried Identifier Set. Why: The pick-log purge below must never drop a carried entry's own still-live row. How: This collects every carried entry's own eid.
+			const carIdeSet = new Set< string | null >( carEntArr.map( ( curEntObj ) => curEntObj.eid ) ); // What: Carried Identifier Set. Why: The pick-log purge below must never drop a carried entry's own still-live row. How: This collects every carried entry's own eid.
 
 			const freEntArr = lisEntArr.filter( ( curDesObj ) => !curDesObj.carBoo ).map( ( curDesObj ) : TodEntTyp => ( { // What: Fresh Entry Array. Why: Every non-carried descriptor becomes a brand-new Today entry with its own fresh eid. How: This maps each descriptor into a full entry, spreading in periodKey/day-off-card fields only when present.
 
@@ -3891,6 +3905,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 				const resValObj = enpAplFun( { ...curStaObj }, curEntObj ); // What: Result Value Object. Why: enpAplFun returns the patched arrays plus a fresh revert snapshot together. How: This calls enpAplFun with a shallow copy of curStaObj and curEntObj.
 
+
 				nexIteArr = resValObj.items;   // What: Patched Items Array Adopt. Why: Every downstream line below must build on the PATCHED items. How: This adopts resValObj's own items onto the outer nexIteArr binding.
 				nexPicArr = resValObj.pickers; // What: Patched Pickers Array Adopt. Why: Every downstream line below must build on the PATCHED pickers. How: This adopts resValObj's own pickers onto the outer nexPicArr binding.
 				nexLogArr = resValObj.pickLog; // What: Patched Pick Log Array Adopt. Why: Every downstream line below must build on the PATCHED pick log. How: This adopts resValObj's own pickLog onto the outer nexLogArr binding.
@@ -3903,6 +3918,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 
 				const resValObj = enpRevFun( { ...curStaObj }, curEntObj ); // What: Result Value Object. Why: enpRevFun returns the restored arrays together. How: This calls enpRevFun with a shallow copy of curStaObj and curEntObj.
+
 
 				nexIteArr = resValObj.items;   // What: Reverted Items Array Adopt. Why: Every downstream line below must build on the REVERTED items. How: This adopts resValObj's own items onto the outer nexIteArr binding.
 				nexPicArr = resValObj.pickers; // What: Reverted Pickers Array Adopt. Why: Every downstream line below must build on the REVERTED pickers. How: This adopts resValObj's own pickers onto the outer nexPicArr binding.
@@ -3925,6 +3941,8 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 			const nexConArr = cotAplFun( { ...curStaObj, items : nexIteArr, pickers : nexPicArr }, nexEntArr, curEntObj, nowDonBoo ); // What: Next Conditionals Array. Why: A charge on the first dependent completion, or a day-off card reset/discharge, must be resolved against the ALREADY-toggled entries list. How: This calls cotAplFun against the patched items/pickers.
 			const nexCdlArr = cdlAplFun( { ...curStaObj, items : nexIteArr, pickers : nexPicArr }, nexEntArr, curEntObj, nowDonBoo ); // What: Next Conditional-Log Array. Why: The matching cycle's own log row must be resolved against the same ALREADY-toggled entries list. How: This calls cdlAplFun against the patched items/pickers.
+
+
 
 			nexLogArr = nexLogArr.map( ( curRowObj ) => ( curRowObj.eid === entIdeStr && !curRowObj.outcome ) // What: Live Log Row Toggle. Why: Only the live (active, non-rejected/non-skipped) row for this entry ever toggles its own done/completedAt. How: This stamps done/completedAt on the one matching row, leaving every other row untouched.
 				? { ...curRowObj, completedAt : nowDonBoo ? new Date().toISOString() : null, done : nowDonBoo } // What: Toggled Row Branch. Why: The live row mirrors the entry's new done state. How: This sets done and stamps or clears completedAt.
