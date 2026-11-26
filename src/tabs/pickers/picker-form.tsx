@@ -240,6 +240,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 	const [ newNamStr, setNewNamStr ] = React.useState( ( iniForObj && iniForObj.name ) || '' ); // What: New Name String And Setter. Why: This is the picker's own live-typed name field. How: This starts from a prefilled name, or empty.
 
 
+
 	React.useEffect( () => { // What: Focus Name Effect. Why: Arriving from Today's empty-state card should land the cursor directly in the name field, ready to type. How: This focuses and selects the name input only when iniForObj explicitly asks for it.
 
 
@@ -324,7 +325,10 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 	const [ cadCurObj, setCadCurObj ] = React.useState( () => CAD_NAM_OBJ.norCadFun( iniForObj || {} ) );                   // What: Cadence Current Object And Setter. Why: How often this picker surfaces, plus its anchor. How: This defaults to daily, unless editing an existing picker (which prefills its current cadence): CAD_NAM_OBJ.norCadFun picks up whichever cadence fields iniForObj carries and falls back to daily defaults for the rest.
 
 	const locDowNum = cadCurObj.cadence === 'weekly' ? cadCurObj.anchorDow : null;                                   // What: Locked Day-Of-Week Number. Why: Weekly cadence pins its anchor day ON in the Days control (and blocks the presets from dropping it), so the two controls can't contradict each other. How: This is the anchor day while weekly, otherwise null.
+
+
 	const witLocFun = ( dayInpArr : number[] ) => CAD_NAM_OBJ.enfWeeFun( { ...cadCurObj, daysOfWeek : dayInpArr } ); // What: With Locked Function. Why: Every preset button below needs to apply the same locked-day enforcement the effect below already applies to manual edits. How: This calls the shared CAD_NAM_OBJ helper with the candidate days merged into the current cadence.
+
 
 
 	React.useEffect( () => { // What: Enforce Weekly Day Effect. Why: A cadence change (e.g. switching into weekly, or changing which day is anchored) must also keep runDowArr consistent with the new anchor. How: This re-applies CAD_NAM_OBJ.enfWeeFun whenever the cadence or its anchor day changes.
@@ -356,18 +360,17 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 	const [ conDraObj, setConDraObj ] = React.useState( () => conDraFun( '' ) );                            // What: Conditional Draft Object And Setter. Why: Creating a fresh inline conditional needs its own draft shape to edit. How: This starts from the shared default, seeded with an empty name until the user actually opens the "Add New Conditional" pill.
 
 	const conTidStr = norConFun( conDraObj.name ) || ''; // What: Conditional Tidy String. Why: Create-new requires a UNIQUE name; normalizing first, then comparing against existing conditionals (which are stored normalized), is what actually detects a real collision, not just a surface-level text match. How: This runs conDraObj's own name through the shared normalizer.
-
-
 	const conColBoo = conAttBoo && conSelStr === 'new' && conObjArr.some( ( conCurObj ) => ( conCurObj.name || '' ).toLowerCase() === conTidStr.toLowerCase() ); // What: Conditional Collides Boolean. Why: Reuse is the deliberate act of tapping an existing pill, not a silent name match, so only the create-new path can ever collide. How: This checks conTidStr against every existing conditional's own name, case-insensitively.
-
 
 	const conErrStr = conColBoo // What: Conditional Error String. Why: The name field needs a concrete, actionable message once a collision is actually detected. How: This names the colliding conditional directly and suggests reusing it instead.
 		? `A conditional named “${ conTidStr }” already exists. Choose a different name, or select it from the list above to reuse it.` // What: Collision Message Branch. Why: A colliding name needs a concrete, actionable message. How: This names the colliding conditional and suggests reusing it.
 		: null; // What: No Collision Branch. Why: A unique name has no error. How: This returns null.
 
 
+
 	const raiCleRef = React.useRef< ( () => void ) | null >( null ); // What: Rail Cleanup Reference. Why: The edge-fade cue on the conditional rail (matching the app's other horizontal rails) needs its own teardown function remembered across callback-ref re-invocations. How: This holds whatever cleanup function raiCalFun most recently registered, run and cleared at the top of every subsequent call.
 	const raiNodRef = React.useRef< HTMLElement | null >( null );    // What: Rail Node Reference. Why: The scroll-to-start effect and the reorder animation below both need to read back the same DOM node raiCalFun most recently attached to. How: This mirrors whatever element is currently mounted, or null while the rail itself isn't rendered.
+
 
 
 	// #region raiCalFun
@@ -404,7 +407,9 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 		if ( raiCleRef.current ) { // What: Previous Cleanup Guard. Why: A remount (or unmount) must not leave the prior element's own listeners dangling. How: This runs and clears whatever teardown function was registered for the previous element, if any.
 
 
-			raiCleRef.current();      // What: Previous Cleanup Call. Why: The old rail's listeners must not outlive it. How: This runs the stored cleanup.
+			raiCleRef.current(); // What: Previous Cleanup Call. Why: The old rail's listeners must not outlive it. How: This runs the stored cleanup.
+
+
 			raiCleRef.current = null; // What: Cleanup Clear. Why: The stored cleanup has run and must not run again. How: This resets raiCleRef to null.
 
 
@@ -432,6 +437,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 
 		resObsObj.observe( raiCurEle ); // What: Resize Observer Start Call. Why: The observer above does nothing until it's actually told what to watch. How: This starts watching raiCurEle for size changes.
+
 
 		raiCleRef.current = () => { // What: Cleanup Registration. Why: The next callback-ref invocation (a remount or unmount) needs a teardown function ready to run. How: This stores a closure removing the scroll listener and disconnecting the observer.
 
@@ -541,6 +547,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 			}
 
 
+
 			const scrConEle = document.querySelector( '[data-element-name-hook~="appConMai"]' ); // What: Scroll Container Element. Why: No scrollable ancestor was found in the walk above, so the shared app-wide scroller is the fallback target. How: This queries for the main element directly.
 
 
@@ -604,6 +611,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 	const enoIteBoo = cmtCouNum >= 2;                                                         // What: Enough Item Boolean. Why: A picker must have at least 2 real, committed items before it can be created. How: This is true once cmtCouNum reaches 2.
 
 
+
 	const draActObj : Pick< ActStoTyp, 'delIteFun' | 'renIteFun' | 'setWeiFun' | 'togVacFun' | 'updIteFun' > = { // What: Draft Actions Object. Why: The pool rows and useIteDraFun's commit both need store-shaped actions, but pooIteArr isn't the real store. How: Every method below mirrors the real store action's own name and signature, but writes into pooIteArr instead of dispatching a real store update.
 
 
@@ -626,12 +634,15 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 	};
 
 
+
 	const ediOpeObj = ediIteStr && !ediCloBoo ? pooIteArr.find( ( iteCurObj ) => iteCurObj.id === ediIteStr ) || null : null; // What: Editing Open Object. Why: Only an editor that's open, not one playing its closing animation, has a draft. How: This looks up the edited pool item while its editor is open and not closing, else null.
 
 	const { cmtDraFun, draIteObj, patDraFun } = useIteDraFun( draActObj, ediOpeObj ); // What: Commit Draft Function. Why: An already-added pool item's editor edits its own local draft, committed into the pool only on Save, the same as every other item editor. How: This calls useIteDraFun with the open pool item and the pool's own actions, and keeps its commit. // What: Draft Item Object. Why: The editor's controls show the draft. How: This keeps the draft item. // What: Patch Draft Function. Why: Each control edits the draft. How: This keeps the hook's patcher.
 
 
+
 	const draPicObj = { cadence : cadCurObj.cadence, mode : selModStr, threshold : PIC_NAM_OBJ.THR_VAL_NUM }; // What: Draft Picker Object. Why: EntEdiCom still expects a picker-shaped object to read mode/threshold/cadence off of, even though the real picker doesn't exist yet. How: This carries no id and no easeMin or easeMax, so the shared editor reads each item's own ease band.
+
 
 
 	// #region scrAddFun
@@ -765,7 +776,8 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 			while ( lowNamSet.has( newNamStr.toLowerCase() ) ) { // What: Collision Loop. Why: The candidate name must keep incrementing until it's genuinely unique. How: This appends the next dupCouNum onto basNamStr each time the current candidate still collides.
 
 
-				dupCouNum++;                                 // What: Duplicate Count Increment. Why: Each collision tries the next number. How: This adds 1 to dupCouNum.
+				dupCouNum++; // What: Duplicate Count Increment. Why: Each collision tries the next number. How: This adds 1 to dupCouNum.
+
 				newNamStr = `${ basNamStr } ${ dupCouNum }`; // What: Numbered Name Assignment. Why: A numbered suffix makes the name unique. How: This appends dupCouNum to basNamStr.
 
 
@@ -781,7 +793,6 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 		// #region Seed Item Build
 
 		const fulChrBoo = Boolean( selModStr === 'ease-down' || ( curTouBoo && selModStr === 'ease-up' ) ); // What: Full Charge Boolean. Why: Ease Down items start fully charged (mirrors addPicFun's own iniValNum), otherwise the editor would show a spent item needing a Refill it never needed; the tour's own Ease Up item is also given a full charge (like the rest of the sample pool) so the later generation demo step has something eligible to pick, but this doesn't apply to Weighted/Dynamic/Random tour samples, since those modes have no eligibility gate at all (value there is a weight boost, not a charge), so forcing 100 would just unfairly skew the new item's odds against its siblings for no reason. How: This is true for Ease Down items, and for Ease Up items added during a tour.
-
 
 		const easBanObj = curTouBoo && curBusObj.iteMinNum != null && curBusObj.iteMaxNum != null // What: Ease Band Object. Why: A tour can override the generic 7/14-day DEF_EAS_OBJ for its own added item (e.g. a monthly-cadence sample's own item shouldn't look like a daily one). How: This uses the bus's own staged easeMin/easeMax when a tour supplied both, otherwise DEF_EAS_OBJ.
 			? { easeMax : curBusObj.iteMaxNum, easeMin : curBusObj.iteMinNum } // What: Tour Band Branch. Why: A tour can stage its own ease band for the added item. How: This uses the bus's iteMinNum/iteMaxNum.
@@ -825,6 +836,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 	};
 
 	// #endregion addDraFun
+
 
 
 	// #region opeDraFun
@@ -871,6 +883,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 	// #endregion opeDraFun
 
 
+
 	// #region opePenFun
 
 	/**
@@ -905,6 +918,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 
 		penEdiRef.current = null; // What: Pending Clear. Why: The request is being handled now, so it must not run twice. How: This resets penEdiRef to null.
+
 
 		opeDraFun( tarIdeStr ); // What: Open Draft Call. Why: The editor the user asked for opens once the previous one has closed. How: This calls opeDraFun with tarIdeStr.
 
@@ -953,6 +967,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 			penEdiRef.current = tarIdeStr; // What: Stage Reopen Call. Why: The requested edit must still open once the current one finishes closing. How: This stores tarIdeStr for the closing editor's onCloEndFun to open through opePenFun.
 
+
 			setEdiCloBoo( true ); // What: Start Closing Call. Why: This is what actually plays the current editor's own out-animation. How: This flips ediCloBoo.
 
 
@@ -968,6 +983,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 
 			penEdiRef.current = tarIdeStr; // What: Stage Reopen Call. Why: The requested edit must still open once the new-item form finishes closing. How: This stores tarIdeStr for the new-item form's onCloEndFun to open through opePenFun.
+
 
 			setActCloStr( 'cancel' ); // What: Cancel New Call. Why: Switching away from an in-progress new item discards it rather than silently saving it. How: This starts the new-item wrap's own closing animation in its 'cancel' shape.
 
@@ -1006,7 +1022,8 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 		if ( matIteObj ) { // What: Reopen Guard. Why: Only a genuinely-found match should be reopened. How: This clears any stale closing state and writes the matched item's own id into actNewStr.
 
 
-			setActCloStr( false );        // What: Closing Clear Call. Why: The matched item's editor must not be mid-close. How: This resets actCloStr to false.
+			setActCloStr( false ); // What: Closing Clear Call. Why: The matched item's editor must not be mid-close. How: This resets actCloStr to false.
+
 			setActNewStr( matIteObj.id ); // What: Active New Set Call. Why: The tour's prefilled item opens in the editor. How: This writes the matched item's id into actNewStr.
 
 
@@ -1015,6 +1032,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 		// eslint-disable-next-line react-hooks/exhaustive-deps -- What: Deliberate Dependency Omission. Why: The reopen must run only on a genuine nonce bump, so the values it reads fresh stay out of the array. How: This silences the react-hooks exhaustive-deps warning for the dependency array below.
 	}, [ touBusObj.reoNonNum ] ); // What: Effect Dependency Array. Why: Only a genuine bump of this exact nonce should re-run this reopen. How: touBusObj.reoNonNum is the sole trigger; pooIteArr/touBusObj.itePreStr are read fresh from the closure each time it fires.
+
 
 
 	// #region bacSteFun
@@ -1047,7 +1065,8 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 
 			draActObj.delIteFun( actNewStr ); // What: Remove Draft Call. Why: The unfinished new item is discarded. How: This removes actNewStr from the draft pool.
-			setActNewStr( null );             // What: Active New Clear Call. Why: No new item is being added anymore. How: This resets actNewStr to null.
+
+			setActNewStr( null ); // What: Active New Clear Call. Why: No new item is being added anymore. How: This resets actNewStr to null.
 
 
 		}
@@ -1207,6 +1226,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 			</header>
 
 
+
 			{ !isaEdiBoo && ( // What: Step Indicator Check. Why: Only the create flow ever has a second step to indicate. How: This renders the whole step indicator only while isaEdiBoo is false. // What: Edit Steps Design Note. Why: Edit reuses only the Details step, since this picker's items already exist and are edited via the Data tab or PicVieCom's own live pool instead. How: There's no Items step to switch to here, so the step indicator below is skipped entirely while isaEdiBoo is true.
 
 
@@ -1249,12 +1269,18 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 						</span>
 
+
+
 						<span className={ cssModObj.steLabSpa }>Details</span>{ /* What: Step Label Span Element. Why: The step needs a readable name alongside its number. How: This renders the fixed literal text. */ }
 
 
 					</button>
 
+
+
 					<span className={ cssModObj.steLinSpa } />{ /* What: Step Line Span Element. Why: The two step buttons need a visible connecting line between them. How: This is a purely decorative element, styled entirely via CSS. */ }
+
+
 
 					<button
 						className={ cssModObj.iteSteBut }
@@ -1353,6 +1379,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 						</div>
 
 
+
 						<div
 							className={ cssModObj.forFieDiv }
 
@@ -1386,7 +1413,8 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 										onClick={ () => { // What: On Click Handler. Why: Tapping an existing group selects it. How: This closes the new-group sub-form and selects this chip's group.
 
 
-											setAddGroBoo( false );     // What: Add Group Close Call. Why: Picking an existing group closes the new-group sub-form. How: This resets addGroBoo to false.
+											setAddGroBoo( false ); // What: Add Group Close Call. Why: Picking an existing group closes the new-group sub-form. How: This resets addGroBoo to false.
+
 											setSelGroStr( curGroStr ); // What: Group Select Call. Why: This chip's group becomes the picker's group. How: This writes curGroStr into selGroStr.
 
 
@@ -1449,6 +1477,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 
 						</div>
+
 
 
 						<fieldset
@@ -1646,6 +1675,8 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 										)) }
 
+
+
 										<button
 											className={` ${ cssModObj.conPilBut }   ${ cssModObj.conPilButNew } `}
 
@@ -1656,7 +1687,8 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 											onClick={ () => { // What: On Click Handler. Why: Tapping New opens the inline conditional editor with a fresh draft. How: This selects 'new' and seeds conDraObj.
 
 
-												setConSelStr( 'new' );                                                                           // What: New Conditional Select Call. Why: The new-conditional pill becomes the selected one. How: This writes 'new' into conSelStr.
+												setConSelStr( 'new' ); // What: New Conditional Select Call. Why: The new-conditional pill becomes the selected one. How: This writes 'new' into conSelStr.
+
 												setConDraObj( conDraFun( newNamStr.trim(), conObjArr.map( ( conCurObj ) => conCurObj.name ) ) ); // What: Conditional Draft Seed Call. Why: The inline editor needs a sensible starting draft whose name won't collide. How: This builds one from the picker's name and every existing conditional name.
 
 
@@ -1725,7 +1757,9 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 								onClick={ () => { // What: On Click Handler. Why: The daily switch should also let the schedule scroll into view. How: This marks the toggle as user-driven, then flips incDaiBoo.
 
 
-									daiTogRef.current = true;                    // What: Daily Toggled Mark. Why: The schedule's scroll-into-view should only follow a real user toggle. How: This flags daiTogRef.
+									daiTogRef.current = true; // What: Daily Toggled Mark. Why: The schedule's scroll-into-view should only follow a real user toggle. How: This flags daiTogRef.
+
+
 									setIncDaiBoo( ( preValBoo ) => !preValBoo ); // What: Daily Toggle Call. Why: This is the actual daily-generator switch. How: This flips incDaiBoo.
 
 
@@ -1772,6 +1806,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 										<span className={ cssModObj.forLabSpa }>Which days?</span>{ /* What: Form Label Span Element. Why: The weekday picker below needs a readable label. How: This renders the literal text. */ }
 
 										<p className={ cssModObj.forHelPar }>Pick the days that this picker is allowed to run on. Tap a day to turn it off. This is handy for things like chores, that you&rsquo;d rather not see on weekends.</p>{ /* What: Form Help Paragraph Element. Why: A first-time user needs to understand what tapping a day chip actually does. How: This renders a fixed explanatory sentence. */ }
+
 
 
 										<div
@@ -1938,6 +1973,8 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 						</div>
 
+
+
 						<div
 							className={ cssModObj.forActDiv }
 
@@ -2102,7 +2139,8 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 
 													draActObj.delIteFun( curIteObj.id ); // What: Remove Item Call. Why: The row's removal animation has finished, so the draft pool can drop it. How: This calls delIteFun with this row's id.
-													setRmvIdeStr( null );                // What: Removing Clear Call. Why: The removal is finished. How: This resets rmvIdeStr to null.
+
+													setRmvIdeStr( null ); // What: Removing Clear Call. Why: The removal is finished. How: This resets rmvIdeStr to null.
 
 
 												}
@@ -2119,6 +2157,8 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 
 													<span className={ cssModObj.delMesSpa }>Delete <strong>{ curIteObj.name }</strong>?</span>{ /* What: Delete Message Span Element. Why: The user must see exactly which item they're about to remove from the draft. How: This renders curIteObj.name inside the fixed question text. */ }
+
+
 
 													<div className={ cssModObj.delActDiv }>{ /* What: Delete Actions Div Element. Why: Cancel and Delete need to sit side by side. How: This wraps those two buttons. */ }
 
@@ -2140,7 +2180,8 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 															onClick={ () => { // What: On Click Handler. Why: Confirming a delete starts the row's removal animation. How: This clears the confirm state and marks the row as removing.
 
 
-																setConDelStr( null );         // What: Confirm Clear Call. Why: No row stays in its delete-confirm state. How: This resets conDelStr to null.
+																setConDelStr( null ); // What: Confirm Clear Call. Why: No row stays in its delete-confirm state. How: This resets conDelStr to null.
+
 																setRmvIdeStr( curIteObj.id ); // What: Removing Set Call. Why: The row plays its removal animation before the item is dropped. How: This writes this row's id into rmvIdeStr.
 
 
@@ -2173,6 +2214,8 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 													</div>
 
 													<div aria-hidden='true' />{ /* What: Spacer Div Element. Why: The row's own CSS grid still expects a cell in this column, even though the live pool's own drift/status pills have no equivalent here yet. How: This is an empty, hidden placeholder cell. */ }
+
+
 
 													<button
 														className={ cssModObj.pooEdiBut }
@@ -2442,6 +2485,8 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 
 						</div>
+
+
 
 						<div
 							className={ cssModObj.forActDiv }
