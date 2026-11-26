@@ -98,7 +98,6 @@ const picCarFun = async ( curPagObj : Page, modNamArr : string[] ) => { // What:
 	const namLabArr = await curPagObj.locator( `${ ENT_CAR_STR } [data-element-name-hook~="carCheBut"]` ).evaluateAll( ( butEleArr ) => butEleArr.map( ( butDomEle ) => butDomEle.getAttribute( 'aria-label' ) || '' ) ); // What: Name Label Array. Why: A unique name identifies a card. How: This reads every entry card's button label.
 
 
-
 	for ( const curEntObj of staAppObj.today.entries ) { // What: Entry Loop. Why: The first qualifying entry is used. How: This checks each in turn.
 
 
@@ -117,8 +116,9 @@ const picCarFun = async ( curPagObj : Page, modNamArr : string[] ) => { // What:
 		return { // What: Card Return. Why: The caller clicks within this card. How: This returns the card and its entry id.
 
 
-			carLoc    : curPagObj.locator( ENT_CAR_STR ).filter( { has : curPagObj.locator( `[aria-label="Mark ${ namTexStr } complete"]` ) } ), // What: Card Locator. Why: The caller clicks within it. How: This finds the card holding the named check button.
-			entIdeStr : curEntObj.eid // What: Entry Identifier String. Why: The caller checks the saved entry afterward. How: This is the entry's id.
+			entIdeStr : curEntObj.eid, // What: Entry Identifier String. Why: The caller checks the saved entry afterward. How: This is the entry's id.
+
+			carLoc : curPagObj.locator( ENT_CAR_STR ).filter( { has : curPagObj.locator( `[aria-label="Mark ${ namTexStr } complete"]` ) } ) // What: Card Locator. Why: The caller clicks within it. How: This finds the card holding the named check button.
 
 
 		};
@@ -154,9 +154,7 @@ test.beforeEach( async ( { page : curPagObj } ) => { // What: Setup Hook. Why: E
 } );
 
 
-
 test.afterEach( () => { expect( errMesArr, errMesArr.join( '\n' ) ).toEqual( [] ); } ); // What: Error Check Hook. Why: A flow that logged an error failed even if it finished. How: This expects no errors.
-
 
 
 test( 'checking a card saves, animates, and undoes', async ( { page : curPagObj } ) => { // What: Check-Off Test. Why: Checking off is the app's core action. How: This checks a card, watches its animations, and unchecks it.
@@ -180,11 +178,7 @@ test( 'checking a card saves, animates, and undoes', async ( { page : curPagObj 
 
 	await butHanObj.click(); // What: Check Click Call. Why: Check-offs go through the real button. How: This clicks it.
 
-
-
 	await waiStaFun( curPagObj, ( staAppObj ) => donCouFun( staAppObj ) === donCouFun( preStaObj ) + 1, 'check-off saved' ); // What: Check Save Wait. Why: The check-off must reach storage. How: This waits for the done count to rise.
-
-
 
 	expect( await seeAniFun( curPagObj, 'proRinDiv--pulsing' ), 'progress ring pulse' ).toBe( true ); // What: Ring Pulse Assertion. Why: The ring pulses when the done count rises. How: This checks its class appeared.
 
@@ -197,9 +191,7 @@ test( 'checking a card saves, animates, and undoes', async ( { page : curPagObj 
 	await butHanObj.click(); // What: Undo Click Call. Why: Checking again undoes it. How: This clicks the same button.
 
 
-
 	const undStaObj = await waiStaFun( curPagObj, ( staAppObj ) => donCouFun( staAppObj ) === donCouFun( preStaObj ), 'undo saved' ); // What: Undo State Object. Why: The undo must reach storage. How: This waits for the done count to fall back.
-
 
 
 	expect( JSON.stringify( undStaObj.items ), 'items restored' ).toBe( JSON.stringify( preStaObj.items ) ); // What: Items Restored Assertion. Why: Undoing restores every item. How: This compares the items.
@@ -231,8 +223,6 @@ test( 'finishing every card celebrates', async ( { page : curPagObj } ) => { // 
 
 		await curPagObj.locator( `${ ENT_CAR_STR } ${ UNC_BUT_STR }, ${ REM_CAR_STR } ${ UNC_BUT_STR }` ).first().click(); // What: Next Click Call. Why: Each card is checked off in turn. How: This clicks the first unchecked one.
 
-
-
 		await curPagObj.waitForTimeout( 150 ); // What: Click Gap Wait. Why: Each click re-renders the list. How: This waits a moment.
 
 
@@ -244,14 +234,11 @@ test( 'finishing every card celebrates', async ( { page : curPagObj } ) => { // 
 
 	expect( await seeAniFun( curPagObj, 'proRinDiv--celebrating' ), 'ring celebration' ).toBe( true ); // What: Ring Celebration Assertion. Why: The ring celebrates a finished day. How: This checks its class appeared.
 
-
-
 	await expect( curPagObj.locator( '[class*="conPieIta"]' ).first(), 'confetti' ).toBeAttached(); // What: Confetti Assertion. Why: The backup's celebration style is confetti. How: This checks a confetti piece rendered.
 
 
 
 	const finStaObj = await waiStaFun( curPagObj, ( staAppObj ) => !!staAppObj.today.streakClaimed, 'streak claimed' ); // What: Finished State Object. Why: A fully done day claims the streak. How: This waits for the claim to reach storage.
-
 
 
 	if ( !preStaObj.today.streakClaimed && finStaObj.today.streakClaimed ) expect( await seeAniFun( curPagObj, 'todStkDiv--bumped' ), 'streak bump' ).toBe( true ); // What: Streak Bump Assertion. Why: The streak badge bumps only when the day's claim goes from false to true, which happens once every card is done. How: This checks its class appeared when this run made the claim.
@@ -273,8 +260,6 @@ test( 'pushing an item onto a finished day gives the streak back', async ( { pag
 
 		await curPagObj.locator( `${ ENT_CAR_STR } ${ UNC_BUT_STR }, ${ REM_CAR_STR } ${ UNC_BUT_STR }` ).first().click(); // What: Next Click Call. Why: Each card is checked off in turn. How: This clicks the first unchecked one.
 
-
-
 		await curPagObj.waitForTimeout( 150 ); // What: Click Gap Wait. Why: Each click re-renders the list. How: This waits a moment.
 
 
@@ -283,7 +268,6 @@ test( 'pushing an item onto a finished day gives the streak back', async ( { pag
 
 
 	const finStaObj = await waiStaFun( curPagObj, ( staAppObj ) => !!staAppObj.today.streakClaimed, 'streak claimed' ); // What: Finished State Object. Why: The streak point is given back from the finished day's count. How: This waits for the claim to reach storage.
-
 
 
 	await expect( curPagObj.locator( '[data-element-name-hook~="todStkDiv"]' ), 'badge tinted' ).toHaveAttribute( 'data-streak-claim-active' ); // What: Tinted Badge Assertion. Why: A claimed day keeps the streak badge tinted. How: This checks the badge carries the claim attribute.
@@ -296,15 +280,9 @@ test( 'pushing an item onto a finished day gives the streak back', async ( { pag
 
 	await selTabFun( curPagObj, 'picker' ); // What: Pickers Tab Call. Why: Items are pushed to Today from the Pickers tab. How: This switches to it.
 
-
-
 	await curPagObj.locator( '[data-element-name-hook~="picOneBut"]' ).click(); // What: Pick Click Call. Why: Pick One chooses the item to push. How: This clicks it.
 
-
-
 	await expect( curPagObj.locator( '[data-element-name-hook~="picSenBut"]' ), 'send button' ).toBeEnabled( { timeout : 15000 } ); // What: Send Ready Assertion. Why: Send unlocks once the reel settles. How: This waits for it to enable.
-
-
 
 	await curPagObj.locator( '[data-element-name-hook~="picSenBut"]' ).click(); // What: Send Click Call. Why: Sending pushes an unchecked item onto Today. How: This clicks it.
 
@@ -317,14 +295,9 @@ test( 'pushing an item onto a finished day gives the streak back', async ( { pag
 	const reoStaObj = await waiStaFun( curPagObj, ( staAppObj ) => !staAppObj.today.streakClaimed, 'streak given back' ); // What: Reopened State Object. Why: The pushed item reopens the day. How: This waits for the claim to clear in storage.
 
 
-
 	expect( reoStaObj.streak, 'streak count' ).toBe( Math.max( 0, finStaObj.streak - 1 ) ); // What: Streak Count Assertion. Why: Reopening the day gives back exactly the point it claimed. How: This expects one less than the finished day's streak.
 
-
-
 	await selTabFun( curPagObj, 'today' ); // What: Today Tab Call. Why: The streak badge lives on Today. How: This switches back to it.
-
-
 
 	await expect( curPagObj.locator( '[data-element-name-hook~="todStkDiv"]' ), 'badge untinted' ).not.toHaveAttribute( 'data-streak-claim-active' ); // What: Untinted Badge Assertion. Why: A reopened day drops the badge's tint. How: This checks the claim attribute is gone.
 
@@ -346,15 +319,9 @@ test( 're-rolling and skipping animate and save', async ( { page : curPagObj } )
 
 	await rcdAniFun( curPagObj ); // What: Recording Start Call. Why: The re-roll spin is confirmed. How: This starts recording.
 
-
-
 	await rolCarObj.carLoc.locator( '[aria-label="Re-Roll"]' ).click(); // What: Re-Roll Click Call. Why: Re-rolls go through the real button. How: This clicks it.
 
-
-
 	await waiStaFun( curPagObj, ( staAppObj ) => staAppObj.pickLog.some( ( logRowObj ) => logRowObj.eid === rolCarObj.entIdeStr && logRowObj.outcome === 'rejected' ), 're-roll saved' ); // What: Re-Roll Save Wait. Why: The old pick must be rejected in the log. How: This waits for the rejected row.
-
-
 
 	expect( await seeAniFun( curPagObj, 'todCarArt--rolling' ), 'card roll' ).toBe( true ); // What: Roll Animation Assertion. Why: The card spins while re-rolling. How: This checks its class appeared.
 
@@ -370,15 +337,9 @@ test( 're-rolling and skipping animate and save', async ( { page : curPagObj } )
 
 	await rcdAniFun( curPagObj ); // What: Recording Restart Call. Why: The skip's slide-out is confirmed separately. How: This restarts recording.
 
-
-
 	await skiCarObj.carLoc.locator( '[aria-label="Skip"]' ).click(); // What: Skip Click Call. Why: Skips go through the real button. How: This clicks it.
 
-
-
 	await waiStaFun( curPagObj, ( staAppObj ) => !staAppObj.today.entries.some( ( curEntObj ) => curEntObj.eid === skiCarObj.entIdeStr ), 'skip saved' ); // What: Skip Save Wait. Why: The entry must leave the list. How: This waits for it to go.
-
-
 
 	expect( await seeAniFun( curPagObj, 'todCarArt--removing' ), 'card removal' ).toBe( true ); // What: Removal Animation Assertion. Why: A skipped card slides out. How: This checks its class appeared.
 
@@ -405,19 +366,11 @@ test( 'the item editor saves only on Save', async ( { page : curPagObj } ) => { 
 
 	await ediCarLoc.locator( '[aria-label="Edit"]' ).click(); // What: Editor Open Call. Why: Renaming happens in the editor. How: This opens it.
 
-
-
 	await ediCarLoc.locator( '[data-element-name-hook~="entNamInp"]' ).fill( 'Cancelled Name' ); // What: Draft Rename Call. Why: The draft changes the name on screen only. How: This types a name.
-
-
 
 	await curPagObj.locator( '[data-element-name-hook~="iteCanBut"]' ).first().click(); // What: Cancel Click Call. Why: Cancel must drop the draft. How: This clicks Cancel.
 
-
-
 	await curPagObj.waitForTimeout( 800 ); // What: Cancel Settle Wait. Why: A wrong write would land within the save delay. How: This waits past it.
-
-
 
 	expect( ( await reaStaFun( curPagObj ) )!.items.some( ( curIteObj ) => curIteObj.name === 'Cancelled Name' ), 'cancel wrote nothing' ).toBe( false ); // What: Cancel Assertion. Why: A cancelled draft must not be saved. How: This checks no item took the name. // What: Non-Null Note. Why: The day's list was already saved. How: The ! tells TypeScript a state exists.
 
@@ -429,18 +382,12 @@ test( 'the item editor saves only on Save', async ( { page : curPagObj } ) => { 
 
 	await ediCarLoc.locator( '[aria-label="Edit"]' ).click(); // What: Editor Reopen Call. Why: The saved rename is tried next. How: This reopens the editor.
 
-
-
 	await ediCarLoc.locator( '[data-element-name-hook~="entNamInp"]' ).fill( 'Saved Name' ); // What: Saved Rename Call. Why: This rename should land. How: This types a name.
-
-
 
 	await curPagObj.locator( '[data-element-name-hook~="iteSavBut"]' ).first().click(); // What: Save Click Call. Why: Save commits the draft. How: This clicks Save.
 
 
-
 	const savStaObj = await waiStaFun( curPagObj, ( staAppObj ) => staAppObj.items.some( ( curIteObj ) => curIteObj.name === 'Saved Name' ), 'rename saved' ); // What: Saved State Object. Why: The rename must reach storage. How: This waits for an item with the name.
-
 
 
 	expect( savStaObj.items.length, 'no item added or lost' ).toBe( preStaObj.items.length ); // What: Item Count Assertion. Why: Renaming changes no item count. How: This compares counts.
@@ -459,15 +406,9 @@ test( 'reminders can be added, renamed, and skipped', async ( { page : curPagObj
 
 	await curPagObj.locator( '[data-element-name-hook~="remAddBut"]' ).click(); // What: Add Open Call. Why: New reminders start from the add button. How: This opens the form.
 
-
-
 	await curPagObj.locator( '[data-element-name-hook~="addNamInp"]' ).fill( 'Test Reminder' ); // What: Name Fill Call. Why: A reminder needs a name. How: This types one.
 
-
-
 	await curPagObj.locator( '[data-element-name-hook~="remSavBut"]' ).click(); // What: Add Save Call. Why: The reminder is created on save. How: This clicks it.
-
-
 
 	await waiStaFun( curPagObj, ( staAppObj ) => staAppObj.tasks.some( ( curTasObj ) => curTasObj.name === 'Test Reminder' ), 'reminder added' ); // What: Add Save Wait. Why: The reminder must reach storage. How: This waits for it.
 
@@ -480,18 +421,11 @@ test( 'reminders can be added, renamed, and skipped', async ( { page : curPagObj
 	const remCarLoc = curPagObj.locator( REM_CAR_STR ).filter( { has : curPagObj.locator( '[aria-label="Mark Test Reminder complete"]' ) } ); // What: Reminder Card Locator. Why: The new reminder's card is edited next. How: This finds it.
 
 
-
 	await remCarLoc.locator( '[aria-label="Edit reminder"]' ).click(); // What: Editor Open Call. Why: Renaming happens in the editor. How: This opens it.
-
-
 
 	await remCarLoc.locator( '[data-element-name-hook~="remNamInp"]' ).fill( 'Renamed Reminder' ); // What: Rename Fill Call. Why: The draft takes the new name. How: This types it.
 
-
-
 	await curPagObj.locator( '[data-element-name-hook~="inlEdiDiv"]' ).getByRole( 'button', { exact : true, name : 'Save' } ).click(); // What: Rename Save Call. Why: Save commits the draft, and the open editor sits below the card rather than inside it. How: This clicks the open inline editor's Save.
-
-
 
 	await waiStaFun( curPagObj, ( staAppObj ) => staAppObj.tasks.some( ( curTasObj ) => curTasObj.name === 'Renamed Reminder' ), 'reminder renamed' ); // What: Rename Save Wait. Why: The rename must reach storage. How: This waits for it.
 
@@ -502,20 +436,13 @@ test( 'reminders can be added, renamed, and skipped', async ( { page : curPagObj
 	// #region Reminder Skip
 
 	await curPagObj.locator( REM_CAR_STR ).filter( { has : curPagObj.locator( '[aria-label="Mark Renamed Reminder complete"]' ) } ).locator( '[aria-label="Skip reminder"]' ).click(); // What: Skip Open Call. Why: Skipping starts from the card's skip button. How: This opens the confirm.
-
-
-
-	await curPagObj.getByRole( 'button', { name : /^(Confirm|Close)$/ } ).first().click(); // What: Skip Confirm Call. Why: A one-time reminder due today may have no later day to skip to. How: This confirms, or closes when there's nothing to skip to.
-
-
+	await curPagObj.getByRole( 'button', { name : /^(Confirm|Close)$/ } ).first().click();                                                                                             // What: Skip Confirm Call. Why: A one-time reminder due today may have no later day to skip to. How: This confirms, or closes when there's nothing to skip to.
 
 	await curPagObj.waitForTimeout( 1000 ); // What: Skip Settle Wait. Why: The skip lands after the card's exit animation. How: This waits for it.
 
 
-
 	const skiStaObj = ( await reaStaFun( curPagObj ) )!;                                              // What: Skip State Object. Why: The skip's result is read once settled. How: This reads the state. // What: Non-Null Note. Why: The day's list was already saved. How: The ! tells TypeScript a state exists.
 	const skiTasObj = skiStaObj.tasks.find( ( curTasObj ) => curTasObj.name === 'Renamed Reminder' ); // What: Skip Task Object. Why: The reminder records its skip. How: This looks it up.
-
 
 
 	expect( !!skiTasObj && ( !!skiTasObj.skipUntil || skiStaObj.reminderSkipLog.every( ( logRowObj ) => logRowObj.taskId !== skiTasObj.id ) ), 'skip saved or nothing to skip to' ).toBe( true ); // What: Skip Assertion. Why: A confirmed skip sets skipUntil, and a closed one logs nothing. How: This accepts either consistent outcome.
@@ -538,12 +465,7 @@ test( 'edit mode opens and cancels without reordering', async ( { page : curPagO
 
 	await curPagObj.locator( '[data-element-name-hook~="ediRaiBut"], [data-element-name-hook~="fooEdiBut"]' ).first().click(); // What: Edit Open Call. Why: Edit Mode opens from the rail or the footer. How: This clicks whichever shows first.
 
-
-
-	await expect( curPagObj.locator( '[data-element-name-hook~="ediBanDiv"]' ), 'edit banner' ).toBeVisible(); // What: Banner Assertion. Why: Edit Mode shows its banner. How: This checks it's visible.
-
-
-
+	await expect( curPagObj.locator( '[data-element-name-hook~="ediBanDiv"]' ), 'edit banner' ).toBeVisible();        // What: Banner Assertion. Why: Edit Mode shows its banner. How: This checks it's visible.
 	await expect( curPagObj.locator( '[data-element-name-hook~="carGriSpa"]' ).first(), 'drag grips' ).toBeVisible(); // What: Grip Assertion. Why: Edit Mode swaps checkboxes for drag grips. How: This checks a grip shows.
 
 	// #endregion Edit Mode Open
@@ -554,15 +476,9 @@ test( 'edit mode opens and cancels without reordering', async ( { page : curPagO
 
 	await rcdAniFun( curPagObj ); // What: Recording Start Call. Why: The banner's close animation is confirmed. How: This starts recording.
 
-
-
 	await curPagObj.locator( '[data-element-name-hook~="ediCanBut"]' ).first().click(); // What: Cancel Click Call. Why: Cancel leaves Edit Mode. How: This clicks it.
 
-
-
 	expect( await seeAniFun( curPagObj, 'ediBanDiv--closing' ), 'banner close' ).toBe( true ); // What: Close Animation Assertion. Why: The banner slides away. How: This checks its class appeared.
-
-
 
 	await expect( curPagObj.locator( '[data-element-name-hook~="ediBanDiv"]' ), 'banner gone' ).toHaveCount( 0 ); // What: Banner Gone Assertion. Why: Edit Mode has ended. How: This checks the banner left.
 
@@ -573,7 +489,6 @@ test( 'edit mode opens and cancels without reordering', async ( { page : curPagO
 	// #region Order Check
 
 	const aftStaObj = ( await reaStaFun( curPagObj ) )!; // What: After State Object. Why: The order is compared afterwards. How: This reads it. // What: Non-Null Note. Why: The day's list was already saved. How: The ! tells TypeScript a state exists.
-
 
 
 	expect( JSON.stringify( [ aftStaObj.groupOrder, aftStaObj.pickerOrder ] ), 'order unchanged' ).toBe( JSON.stringify( [ preStaObj.groupOrder, preStaObj.pickerOrder ] ) ); // What: Order Assertion. Why: Cancel reorders nothing. How: This compares both orders.
@@ -595,9 +510,6 @@ test( 'regenerate rebuilds the list', async ( { page : curPagObj } ) => { // Wha
 
 
 	await curPagObj.locator( '[data-element-name-hook~="genLisBut"]' ).click(); // What: Regenerate Open Call. Why: Regenerate asks to confirm first. How: This opens the confirm.
-
-
-
 	await curPagObj.locator( '[data-element-name-hook~="genConBut"]' ).click(); // What: Regenerate Confirm Call. Why: The list rebuilds once confirmed. How: This clicks Continue.
 
 	// #endregion Regenerate Request
@@ -609,9 +521,7 @@ test( 'regenerate rebuilds the list', async ( { page : curPagObj } ) => { // Wha
 	await expect( curPagObj.locator( '[data-slot-pending-active]' ).first(), 'loader slots' ).toBeAttached(); // What: Loader Assertion. Why: Regenerating shows loader cards, which mount already pending, so no attribute change marks them. How: This checks a pending slot is on the page during the cascade.
 
 
-
 	const genStaObj = await waiStaFun( curPagObj, ( staAppObj ) => staAppObj.today.generatedAt !== preStaObj.today.generatedAt, 'regenerated' ); // What: Generated State Object. Why: The rebuild stamps a new time. How: This waits for it.
-
 
 
 	expect( genStaObj.today.entries.length, 'list rebuilt' ).toBeGreaterThan( 0 ); // What: Rebuilt Assertion. Why: The new list holds entries. How: This checks it isn't empty.
@@ -631,7 +541,6 @@ test( 'a group can be renamed', async ( { page : curPagObj } ) => { // What: Gro
 	await curPagObj.locator( '[data-element-name-hook~="ediRaiBut"], [data-element-name-hook~="fooEdiBut"]' ).first().click(); // What: Edit Open Call. Why: A group's name only becomes a rename button in Edit Mode. How: This clicks whichever Edit Mode button shows first.
 
 
-
 	const namButLoc = curPagObj.locator( `${ PIC_GRO_STR } [data-element-name-hook~="groNamBut"]` ).first();      // What: Name Button Locator. Why: The first picker group's name opens its rename field. How: This finds it, skipping the Reminders and tour groups.
 	const oldNamStr = ( ( await namButLoc.getAttribute( 'aria-label' ) ) || '' ).replace( /^Rename group /, '' ); // What: Old Name String. Why: The pickers in this group are checked afterwards. How: This reads the group's name from the label.
 
@@ -643,11 +552,7 @@ test( 'a group can be renamed', async ( { page : curPagObj } ) => { // What: Gro
 
 	await namButLoc.click(); // What: Rename Open Call. Why: Renaming happens in the field. How: This opens it.
 
-
-
 	await curPagObj.locator( '[data-element-name-hook~="groNamInp"]' ).fill( 'Renamed Group' ); // What: Rename Fill Call. Why: The group takes a new name. How: This types it.
-
-
 
 	await curPagObj.locator( '[data-element-name-hook~="groNamInp"]' ).press( 'Enter' ); // What: Rename Commit Call. Why: Enter commits the rename. How: This presses it.
 
@@ -658,7 +563,6 @@ test( 'a group can be renamed', async ( { page : curPagObj } ) => { // What: Gro
 	// #region Rename Checks
 
 	const renStaObj = await waiStaFun( curPagObj, ( staAppObj ) => staAppObj.pickers.some( ( curPicObj ) => curPicObj.group === 'Renamed Group' ), 'group renamed' ); // What: Renamed State Object. Why: The rename must reach storage. How: This waits for it.
-
 
 
 	expect( renStaObj.pickers.some( ( curPicObj ) => curPicObj.group === oldNamStr && !curPicObj.hidden ), 'no picker left in the old group' ).toBe( false ); // What: Old Group Assertion. Why: Every visible picker moved with the rename. How: This checks none keeps the old name.
@@ -678,15 +582,9 @@ test( 'the day log opens and closes', async ( { page : curPagObj } ) => { // Wha
 	const chiButLoc = curPagObj.locator( `${ PIC_GRO_STR } [data-element-name-hook~="logChiBut"]` ).first(); // What: Chip Button Locator. Why: The first picker group's log chip is used, since the Reminders log shows reminder rows instead of picker blocks. How: This finds it.
 
 
-
 	await chiButLoc.click(); // What: Log Open Call. Why: The chip opens the log. How: This clicks it.
 
-
-
-	await expect( chiButLoc, 'log open' ).toHaveAttribute( 'aria-pressed', 'true' ); // What: Open Assertion. Why: The chip reports the open log. How: This checks aria-pressed.
-
-
-
+	await expect( chiButLoc, 'log open' ).toHaveAttribute( 'aria-pressed', 'true' );                                  // What: Open Assertion. Why: The chip reports the open log. How: This checks aria-pressed.
 	await expect( curPagObj.locator( '[data-element-name-hook~="logBloDiv"]' ).first(), 'log blocks' ).toBeVisible(); // What: Log Block Assertion. Why: The open log shows its picker blocks. How: This checks one is visible.
 
 	// #endregion Log Open
@@ -697,14 +595,13 @@ test( 'the day log opens and closes', async ( { page : curPagObj } ) => { // Wha
 
 	await chiButLoc.click(); // What: Log Close Call. Why: The chip closes the log again. How: This clicks it.
 
-
-
 	await expect( chiButLoc, 'log closed' ).toHaveAttribute( 'aria-pressed', 'false' ); // What: Closed Assertion. Why: The chip reports the closed log. How: This checks aria-pressed.
 
 	// #endregion Log Close
 
 
 } );
+
 
 
 test( 'refilling an Ease Down item keeps its streak going', async ( { page : curPagObj } ) => { // What: Refill Streak Test. Why: An item refilled just before running out used to end its streak once checked off, so the next day picked a new item. How: This stages an Ease Down entry about to run out, refills its item in the editor, checks it off, and checks the item stays active.
@@ -744,7 +641,6 @@ test( 'refilling an Ease Down item keeps its streak going', async ( { page : cur
 	const steValNum = decUpdObj.chargeStep!; // What: Step Value Number. Why: The staged item holds exactly one step, so this pick runs it out. How: This reads the row's step. // What: Non-Null Note. Why: decUpdObj was found only with a chargeStep. How: The ! tells TypeScript the step is set.
 	const thrValNum = easPicObj.threshold ?? 100;                                                                                                    // What: Threshold Value Number. Why: A refill fills the item to its picker's threshold. How: This reads it, defaulting to 100.
 
-
 	const staStaObj : StaAppTyp = { // What: Staged State Object. Why: The item has to be one step from running out, with its pick planned to end the streak, as it was when the bug showed. How: This lowers the item and stages a depleting pending on its entry.
 
 
@@ -767,9 +663,10 @@ test( 'refilling an Ease Down item keeps its streak going', async ( { page : cur
 
 					...curEntObj.pending!, // What: Pending Spread. Why: Every other staged field stays. How: This spreads the entry's pending before the overrides below. // What: Non-Null Note. Why: The entry was found only with a pending. How: The ! tells TypeScript the pending is set.
 
-					depletedEnd : true,                                          // What: Depleted End. Why: The planned step empties the item. How: This marks the streak's end.
+					depletedEnd : true,                                                       // What: Depleted End. Why: The planned step empties the item. How: This marks the streak's end.
 					pickerPatch : { ...curEntObj.pending!.pickerPatch, activeItemId : null }, // What: Picker Patch. Why: An emptied item releases the picker. How: This clears its active item. // What: Non-Null Note. Why: The entry was found only with a pending. How: The ! tells TypeScript the pending is set.
-					updates     : curEntObj.pending!.updates.map( ( curUpdObj ) => curUpdObj === decUpdObj ? { ...curUpdObj, value : thrValNum } : curUpdObj ) // What: Updates. Why: An emptied item recharges to full. How: This sets the decay row's value to the threshold. // What: Non-Null Note. Why: The entry was found only with a pending. How: The ! tells TypeScript the pending is set.
+
+					updates : curEntObj.pending!.updates.map( ( curUpdObj ) => curUpdObj === decUpdObj ? { ...curUpdObj, value : thrValNum } : curUpdObj ) // What: Updates. Why: An emptied item recharges to full. How: This sets the decay row's value to the threshold. // What: Non-Null Note. Why: The entry was found only with a pending. How: The ! tells TypeScript the pending is set.
 
 
 				}
@@ -820,8 +717,8 @@ test( 'refilling an Ease Down item keeps its streak going', async ( { page : cur
 	const donStaObj = await waiStaFun( curPagObj, ( staAppObj ) => !!staAppObj.today.entries.find( ( curEntObj ) => curEntObj.eid === easEntObj!.eid )?.done, 'entry checked off' ); // What: Done State Object. Why: The step's result is read once the check-off is saved. How: This waits for the entry to be done. // What: Non-Null Note. Why: The skip above ends the test when no entry was found. How: The ! tells TypeScript the entry is set.
 
 
-	expect( donStaObj.pickers.find( ( curPicObj ) => curPicObj.id === easPicObj.id )?.activeItemId, 'the item stays active' ).toBe( easIteObj.id );                         // What: Active Item Assertion. Why: A refilled item's streak goes on. How: This checks the picker still points at it.
-	expect( donStaObj.items.find( ( curIteObj ) => curIteObj.id === easIteObj.id )?.value, 'one step comes off the refill' ).toBeCloseTo( thrValNum - steValNum );          // What: Value Assertion. Why: The day's step decays the refilled item. How: This checks one step came off the threshold.
+	expect( donStaObj.pickers.find( ( curPicObj ) => curPicObj.id === easPicObj.id )?.activeItemId, 'the item stays active' ).toBe( easIteObj.id );                    // What: Active Item Assertion. Why: A refilled item's streak goes on. How: This checks the picker still points at it.
+	expect( donStaObj.items.find( ( curIteObj ) => curIteObj.id === easIteObj.id )?.value, 'one step comes off the refill' ).toBeCloseTo( thrValNum - steValNum );     // What: Value Assertion. Why: The day's step decays the refilled item. How: This checks one step came off the threshold.
 	expect( donStaObj.pickLog.some( ( curRowObj ) => curRowObj.eid === easEntObj!.eid && curRowObj.depletedEnd ), 'the streak is not logged as ended' ).toBe( false ); // What: Depletion Log Assertion. Why: The day didn't empty the item. How: This checks the entry's log row isn't marked depleted. // What: Non-Null Note. Why: The skip above ends the test when no entry was found. How: The ! tells TypeScript the entry is set.
 
 	// #endregion Check-Off Result
@@ -842,7 +739,6 @@ test( 'an unknown address opens the app at its root', async ( { page : curPagObj
 
 
 } );
-
 
 // #endregion Module Init
 
