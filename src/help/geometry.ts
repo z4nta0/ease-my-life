@@ -120,9 +120,9 @@ function cliHorFun ( tarRecObj : EdgRecTyp, tarDomEle : HTMLElement ) : EdgRecTy
 	const ownOveStr = getComputedStyle( tarDomEle ).overflowX; // What: Own Overflow String. Why: A target that is itself a horizontally-scrollable box must be clipped to its own visible client width, not its full scrollable content width. How: This reads tarDomEle's own computed overflow-x style.
 
 	const ownAutBoo = ownOveStr === 'auto';                                  // What: Own Auto Boolean. Why: An overflow-x of auto clips the target's own content. How: This compares ownOveStr against 'auto'.
-	const ownScrBoo = ownOveStr === 'scroll';                                // What: Own Scroll Boolean. Why: An overflow-x of scroll clips the target's own content. How: This compares ownOveStr against 'scroll'.
 	const ownHidBoo = ownOveStr === 'hidden';                                // What: Own Hidden Boolean. Why: An overflow-x of hidden clips the target's own content. How: This compares ownOveStr against 'hidden'.
 	const ownNarBoo = tarDomEle.clientWidth < ( rigCurNum - lefCurNum ) - 2; // What: Own Narrow Boolean. Why: Only a visible width meaningfully narrower than the reported rect needs the clamp. How: This compares tarDomEle's own clientWidth against the rect's width, with a 2px tolerance against float rounding.
+	const ownScrBoo = ownOveStr === 'scroll';                                // What: Own Scroll Boolean. Why: An overflow-x of scroll clips the target's own content. How: This compares ownOveStr against 'scroll'.
 
 	const ownCliBoo = ( ownAutBoo || ownScrBoo || ownHidBoo ) && ownNarBoo; // What: Own Clip Boolean. Why: The target needs its own clamp only when it clips its content and is narrower than its rect. How: This ANDs any of the 3 clipping overflow values with ownNarBoo.
 
@@ -150,8 +150,8 @@ function cliHorFun ( tarRecObj : EdgRecTyp, tarDomEle : HTMLElement ) : EdgRecTy
 		const ancOveStr = getComputedStyle( curAncEle ).overflowX; // What: Ancestor Overflow String. Why: Only a genuinely scrollable ancestor should clip anything. How: This reads curAncEle's own computed overflow-x style.
 
 		const ancAutBoo = ancOveStr === 'auto';   // What: Ancestor Auto Boolean. Why: An overflow-x of auto clips the ancestor's content. How: This compares ancOveStr against 'auto'.
-		const ancScrBoo = ancOveStr === 'scroll'; // What: Ancestor Scroll Boolean. Why: An overflow-x of scroll clips the ancestor's content. How: This compares ancOveStr against 'scroll'.
 		const ancHidBoo = ancOveStr === 'hidden'; // What: Ancestor Hidden Boolean. Why: An overflow-x of hidden clips the ancestor's content. How: This compares ancOveStr against 'hidden'.
+		const ancScrBoo = ancOveStr === 'scroll'; // What: Ancestor Scroll Boolean. Why: An overflow-x of scroll clips the ancestor's content. How: This compares ancOveStr against 'scroll'.
 
 		const ancCliBoo = ancAutBoo || ancScrBoo || ancHidBoo; // What: Ancestor Clip Boolean. Why: Only an ancestor that clips its content can narrow the working rect. How: This ORs the 3 clipping overflow values above.
 
@@ -160,6 +160,7 @@ function cliHorFun ( tarRecObj : EdgRecTyp, tarDomEle : HTMLElement ) : EdgRecTy
 
 
 			const ancRecObj = curAncEle.getBoundingClientRect(); // What: Ancestor Rect Object. Why: The clamp below needs the ancestor's own real on-screen bounds. How: This reads curAncEle's own bounding rect.
+
 
 			lefCurNum = Math.max( lefCurNum, ancRecObj.left );  // What: Left Clamp. Why: The working rect must never extend past this ancestor's own visible left edge. How: This narrows lefCurNum to whichever is tighter between the working rect and ancRecObj.
 			rigCurNum = Math.min( rigCurNum, ancRecObj.right ); // What: Right Clamp. Why: The working rect must never extend past this ancestor's own visible right edge. How: This narrows rigCurNum to whichever is tighter between the working rect and ancRecObj.
