@@ -91,6 +91,7 @@ const REP_OPT_ARR : { keyStr : RepNamTyp, labStr : string, subEle : React.JSX.El
 
 		keyStr : 'once',
 		labStr : 'Once',
+
 		subEle : <>included in the Today page <strong>until marked as completed</strong></>
 
 
@@ -101,6 +102,7 @@ const REP_OPT_ARR : { keyStr : RepNamTyp, labStr : string, subEle : React.JSX.El
 
 		keyStr : 'interval',
 		labStr : 'N Days',
+
 		subEle : <>included in the Today page <strong>as often as specified below</strong></>
 
 
@@ -111,6 +113,7 @@ const REP_OPT_ARR : { keyStr : RepNamTyp, labStr : string, subEle : React.JSX.El
 
 		keyStr : 'weekly',
 		labStr : 'Weekly',
+
 		subEle : <>included in the Today page <strong>on the days specified below</strong></>
 
 
@@ -121,6 +124,7 @@ const REP_OPT_ARR : { keyStr : RepNamTyp, labStr : string, subEle : React.JSX.El
 
 		keyStr : 'monthly',
 		labStr : 'Monthly',
+
 		subEle : <>included in the Today page <strong>every month as specified below</strong></>
 
 
@@ -131,6 +135,7 @@ const REP_OPT_ARR : { keyStr : RepNamTyp, labStr : string, subEle : React.JSX.El
 
 		keyStr : 'annual',
 		labStr : 'Yearly',
+
 		subEle : <>included in the Today page <strong>every year as specified below</strong></>
 
 
@@ -190,7 +195,7 @@ function reaPhrFun ( visResObj : TodVisTyp ) : string {
 
 		const holPhrStr = visResObj.holStr // What: Holiday Phrase String. Why: A named holiday reads better than the plain word. How: This picks the named phrase below when visResObj carries a holiday name.
 			? ( visResObj.cusBoo ? `your ${ visResObj.holStr } custom holiday` : `the ${ visResObj.holStr } holiday` ) // What: Named Holiday Phrase. Why: Naming the specific holiday tells the user which setting to change. How: This picks the custom-holiday or built-in-holiday phrasing based on visResObj's own cusBoo flag.
-			: 'holidays'; // What: Generic Holidays Fallback. Why: A holiday-based cause with no specific name still needs a defined phrase. How: This falls back to the plain word when visResObj's own holStr is unset.
+			: 'holidays';                                                                                              // What: Generic Holidays Fallback. Why: A holiday-based cause with no specific name still needs a defined phrase. How: This falls back to the plain word when visResObj's own holStr is unset.
 
 
 		reaParArr.push( holPhrStr ); // What: Holiday Phrase Push. Why: The holiday reason joins the other collected reasons. How: This appends holPhrStr to reaParArr.
@@ -722,7 +727,6 @@ function VisNotCom ( { kinValStr, notIdeStr, staAppObj, tasRcdObj } : VncProTyp 
 		? TAS_NAM_OBJ.todVisFun( tasRcdObj, staAppObj.reminderOpts, staAppObj.holidays ) // What: Visibility Compute Branch. Why: A real task gets its own visibility result. How: This passes the task plus the reminder options and holidays it depends on.
 		: null;                                                                          // What: No Task Branch. Why: With no task there is nothing to compute. How: This leaves the result null.
 
-
 	const nevShoBoo = !!visResObj && !visResObj.visBoo && !visResObj.nexObj; // What: Never Show Boolean. Why: A reminder with no eligible day at all is a dead configuration, not a deferred one, and needs a red warning instead of the calm advisory. How: This is true only when visResObj exists, isn't visible, and has no next eligible date either.
 
 
@@ -1152,6 +1156,7 @@ function SchEdiCom ( { aniExtBoo = false, layVarStr, onPatTasFun, staAppObj, tas
 				) }
 
 
+
 				{ curRepStr === 'interval' && ( // What: Interval Visibility Check. Why: Only the schedule subsection matching the current repeat kind should render. How: This renders the interval subsection only while curRepStr is 'interval'.
 
 
@@ -1318,6 +1323,8 @@ function SchEdiCom ( { aniExtBoo = false, layVarStr, onPatTasFun, staAppObj, tas
 
 						) }
 
+
+
 						{ tasRcdObj.dateMode === 'nthWeekday' // What: Clamp Hint Mode Check. Why: Each date mode has its own clamp edge case to warn about. How: This picks the nth-weekday hint while dateMode is 'nthWeekday', the plain-date hint otherwise.
 							? ( tasRcdObj.nthOrdinal || 1 ) === 5 && <p className={ cssModObj.fieHinPar }>In months without a 5th, this falls on the 4th instead.</p> // What: Field Hint Paragraph Element. Why: A requested 5th occurrence doesn't exist in every month, so the user needs to know the real fallback rule. How: This renders only when nthOrdinal is exactly 5.
 							: ( tasRcdObj.dayOfMonth || 1 ) > 28 && <p className={ cssModObj.fieHinPar }>In shorter months this falls on the last day.</p>            // What: Field Hint Paragraph Element. Why: A day past 28 doesn't exist in every month, so the user needs to know the real fallback rule. How: This renders only when dayOfMonth is past 28.
@@ -1473,6 +1480,8 @@ function SchEdiCom ( { aniExtBoo = false, layVarStr, onPatTasFun, staAppObj, tas
 
 
 						) }
+
+
 
 						{ tasRcdObj.dateMode === 'nthWeekday' && ( tasRcdObj.nthOrdinal || 1 ) === 5 && ( // What: Nth-Weekday Clamp Hint Check. Why: A requested 5th occurrence doesn't exist in every year for a given month, so the user needs to know the real fallback rule. How: This renders the hint only when both conditions hold.
 
