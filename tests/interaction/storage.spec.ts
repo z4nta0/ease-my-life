@@ -94,11 +94,7 @@ const addHolFun = async ( curPagObj : Page, holNamStr : string ) : Promise< void
 
 	await selTabFun( curPagObj, 'settings' ); // What: Tab Switch Call. Why: The holiday form is on the Settings tab. How: This switches to it.
 
-
-
 	await subHolFun( curPagObj, holNamStr, '2026-11-03' ); // What: Holiday Submit Call. Why: A custom holiday is the change the relaunch must keep. How: This names, dates, and adds it.
-
-
 
 	await curPagObj.waitForFunction( ( [ mirKeyStr, wanNamStr ] ) => ( localStorage.getItem( mirKeyStr ) || '' ).includes( wanNamStr ), [ MIR_KEY_STR, holNamStr ] ); // What: Mirror Save Wait. Why: The relaunch must come after the holiday was saved. How: This waits until the mirror's text holds the name.
 
@@ -139,11 +135,15 @@ const relAppFun = async ( curPagObj : Page, fauModStr : string | null ) : Promis
 
 	await curPagObj.goto( '/robots.txt' ); // What: Plain Page Navigation. Why: Leaving the app fires its pagehide flush, and the fault must be set while no app code runs. How: This opens a same-origin file that runs no app code.
 
+	await curPagObj.evaluate( ( { modKeyStr, modValStr } ) => { // What: Fault Set Call. Why: The init script reads the fault on the next load. How: This writes fauModStr under IDB_MOD_STR, or removes the key for none, passing both in one object since the script can't see this file's variables.
 
 
-	await curPagObj.evaluate( ( { modKeyStr, modValStr } ) => { if ( modValStr ) localStorage.setItem( modKeyStr, modValStr ); else localStorage.removeItem( modKeyStr ); }, { modKeyStr : IDB_MOD_STR, modValStr : fauModStr } ); // What: Fault Set Call. Why: The init script reads the fault on the next load. How: This writes fauModStr under IDB_MOD_STR, or removes the key for none, passing both in one object since the script can't see this file's variables.
+		if ( modValStr ) localStorage.setItem( modKeyStr, modValStr ); // What: Fault Write Branch. Why: A fault launch records its mode for the init script. How: This stores modValStr under modKeyStr when one is given.
+
+		else localStorage.removeItem( modKeyStr ); // What: Fault Clear Branch. Why: A healthy launch must carry no fault. How: This removes the key when there is no mode.
 
 
+	}, { modKeyStr : IDB_MOD_STR, modValStr : fauModStr } );
 
 	await curPagObj.goto( '/' ); // What: App Load Call. Why: The app boots its storage on load. How: This opens the app's root.
 
@@ -228,7 +228,6 @@ test.beforeEach( async ( { page : curPagObj } ) => { // What: Setup Hook. Why: E
 		const modValStr = localStorage.getItem( 'emlTesIdbMod' ); // What: Mode Value String. Why: Only a launch with a fault set is changed. How: This reads 'hang', 'slow', or null.
 
 
-
 		if ( !modValStr ) return; // What: Healthy Launch Guard. Why: A launch without a fault runs IndexedDB as is. How: This returns early.
 
 
@@ -281,7 +280,20 @@ test.beforeEach( async ( { page : curPagObj } ) => { // What: Setup Hook. Why: E
 
 
 
-		if ( modValStr === 'slow' ) IDBObjectStore.prototype.get = function ( this : IDBObjectStore, ...getArgArr : Parameters< IDBObjectStore[ 'get' ] > ) { const getReqObj = oriGetFun.apply( this, getArgArr ); delSucFun( getReqObj, 400 ); return getReqObj; }; // What: Slow Read Check. Why: A slow open plus slow reads runs the whole boot past its 3.5-second deadline. How: This delays each store read's success by 400ms.
+		if ( modValStr === 'slow' ) IDBObjectStore.prototype.get = function ( this : IDBObjectStore, ...getArgArr : Parameters< IDBObjectStore[ 'get' ] > ) { // What: Slow Read Check. Why: A slow open plus slow reads runs the whole boot past its 3.5-second deadline. How: This delays each store read's success by 400ms.
+
+
+			const getReqObj = oriGetFun.apply( this, getArgArr ); // What: Read Request Object. Why: The real read still runs underneath. How: This calls the native get with the app's own arguments.
+
+
+			delSucFun( getReqObj, 400 ); // What: Read Delay Call. Why: A slow store answers each read late. How: This delays the request's success by 400ms.
+
+
+
+			return getReqObj; // What: Read Request Return. Why: The app reads the request this call hands back. How: This returns the delayed request.
+
+
+		};
 
 		// #endregion Fault Wrappers
 
@@ -336,8 +348,6 @@ test( 'a holiday added while IndexedDB is slow survives the next launches', asyn
 
 	await addHolFun( curPagObj, 'Slow Boot Holiday' ); // What: Holiday Add Call. Why: This is the change that used to be lost. How: This adds the holiday and waits for the mirror.
 
-
-
 	expect( ( await reaStaFun( curPagObj ) )!.pickLog.length, 'pick log kept during the slow launch' ).toBeGreaterThanOrEqual( logCouNum ); // What: Mid-Session Log Assertion. Why: The late IndexedDB boot used to save the mirror's empty pick log over the history. How: This expects IndexedDB to still hold the backup's rows. // What: Non-Null Note. Why: IndexedDB already holds the backup. How: The ! tells TypeScript a state exists.
 
 
@@ -346,6 +356,8 @@ test( 'a holiday added while IndexedDB is slow survives the next launches', asyn
 
 
 } );
+
+
 
 test( 'the persistence prompt key survives the boot sweep of old storage', async ( { page : curPagObj } ) => { // What: Sweep Survival Test. Why: The sweep of dead storage keys used to delete the key recording that the app asked for persistent storage, so it asked again. How: This sets the key and a dead one, relaunches past the sweep's boot count, and checks which remain.
 
@@ -367,7 +379,6 @@ test( 'the persistence prompt key survives the boot sweep of old storage', async
 
 
 	const keyValArr = await curPagObj.evaluate( () => [ localStorage.getItem( 'easemylife.persistasked' ), localStorage.getItem( 'easemylife.v1' ) ] ); // What: Key Value Array. Why: Both keys are checked after the sweep. How: This reads the prompt key and the dead key.
-
 
 
 	expect( keyValArr ).toEqual( [ '1', null ] ); // What: Sweep Assertion. Why: The sweep must remove the dead key and keep the prompt key. How: This expects the prompt key kept and the dead key gone.
@@ -400,12 +411,10 @@ test( 'the notification keys survive the boot sweep of old storage', async ( { p
 	const keyValArr = await curPagObj.evaluate( () => [ localStorage.getItem( 'easemylife.notifyasked' ), localStorage.getItem( 'easemylife.notifiedday' ), localStorage.getItem( 'easemylife.v1' ) ] ); // What: Key Value Array. Why: All three keys are checked after the sweep. How: This reads both notification keys and the dead key.
 
 
-
 	expect( keyValArr ).toEqual( [ '1', '2026-11-21', null ] ); // What: Sweep Assertion. Why: The sweep must remove the dead key and keep both notification keys. How: This expects both kept and the dead key gone.
 
 
 } );
-
 
 // #endregion Module Init
 

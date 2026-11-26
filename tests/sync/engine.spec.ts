@@ -103,7 +103,6 @@ test( 'the real backup splits into documents under the size limit and joins back
 	const docSizArr = Object.values( fixDocObj ).map( ( docCurObj ) => Buffer.byteLength( canJsoFun( docCurObj ) ) ); // What: Document Size Array. Why: Each document must fit Firestore's limit. How: This measures each one's canonical JSON in bytes.
 
 
-
 	expect( Math.max( ...docSizArr ) ).toBeLessThan( DOC_MAX_NUM );                            // What: Size Assertion. Why: The largest document must fit. How: This compares it with the limit.
 	expect( canJsoFun( splStaFun( joiDocFun( fixDocObj ) ) ) ).toBe( canJsoFun( fixDocObj ) ); // What: Round Trip Assertion. Why: Joining must keep every field and row, each month's rows in their order. How: This splits the joined state again and compares its documents with the originals.
 
@@ -141,8 +140,6 @@ test( 'a second sync with nothing changed uploads nothing, and a change uploads 
 
 	await synRunFun( fakBacObj, staBuiFun( 'Laundry', locStaObj.pickLog ), 2000, secResObj.synMetObj, TOD_DAY_STR ); // What: Core Change Sync. Why: Only core changed. How: This syncs a renamed item.
 
-
-
 	expect( fakBacObj.putIdeArr[ 1 ] ).toEqual( [ 'core' ] ); // What: Core Upload Assertion. Why: The months didn't change. How: This expects only core uploaded.
 
 	// #endregion Core Change
@@ -160,7 +157,6 @@ test( "a device's first sync adopts the account's data and keeps its own past hi
 	const fakBacObj = fakBacFun();                                                                                 // What: Fake Backend Object. Why: The account starts empty. How: This creates one.
 	const accStaObj = staBuiFun( 'Dishes', [ rowBuiFun( 'p1', '2026-10-19' ) ] );                                  // What: Account State Object. Why: The first device holds the account's data. How: This builds it.
 	const devStaObj = staBuiFun( 'Unsaved', [ rowBuiFun( 'd1', '2026-10-05' ), rowBuiFun( 'd2', TOD_DAY_STR ) ] ); // What: Device State Object. Why: The new device has data of its own, saved later, with a past row and a row for today. How: This builds it.
-
 
 
 	await synRunFun( fakBacObj, accStaObj, 1000, null, TOD_DAY_STR ); // What: Account Upload. Why: The account exists before the new device signs in. How: This uploads the first device's state.
@@ -284,7 +280,6 @@ test( 'a device finding its cloud copy deleted uploads its data again rather tha
 	const secResObj = await synRunFun( fakBacObj, locStaObj, 2000, firResObj.synMetObj, TOD_DAY_STR ); // What: Second Result Object. Why: The device syncs after the deletion. How: This runs it.
 
 
-
 	expect( secResObj.merStaObj ).toBeNull();                                                // What: Kept State Assertion. Why: The device's data is untouched. How: This expects no new state.
 	expect( fakBacObj.putIdeArr.at( -1 )?.sort() ).toEqual( [ 'core', 'pickLog-2026-10' ] ); // What: Upload Assertion. Why: The device's data goes back up. How: This expects every document uploaded.
 
@@ -363,7 +358,6 @@ test( 'a cloud copy saved by a newer schema is left alone', async () => { // Wha
 	const newResObj = await synRunFun( fakBacObj, staBuiFun( 'Laundry', [] ), 2000, null, TOD_DAY_STR ); // What: Newer Result Object. Why: The sync must stop. How: This runs it.
 
 
-
 	expect( newResObj.synStaStr ).toBe( 'newer' );  // What: Newer Status Assertion. Why: A cloud copy from a newer schema is reported as newer rather than merged. How: This expects newer.
 	expect( newResObj.merStaObj ).toBeNull();       // What: Unchanged State Assertion. Why: Nothing local changes. How: This expects no new state.
 	expect( fakBacObj.putIdeArr.length ).toBe( 1 ); // What: No Upload Assertion. Why: Nothing in the cloud changes. How: This counts commits.
@@ -384,21 +378,15 @@ test( 'a commit deletes the version two revisions old and keeps the versions the
 
 
 
-	const oneResObj = await synRunFun( fakBacObj, staBuiFun( 'Dishes', [] ), 1000, null, TOD_DAY_STR ); // What: One Result Object. Why: The first revision stores core's first version. How: This syncs it.
-	const oneHasStr = fakBacObj.manCurFun()!.docs.core;                                                 // What: One Hash String. Why: The first version's key is checked later. How: This reads core's hash from the manifest. // What: Non-Null Note. Why: The first sync committed a manifest. How: The ! tells TypeScript it exists.
-	const oneKeyArr = [ ...fakBacObj.verKeySet ];                                                       // What: One Key Array. Why: After one revision only core's first version is stored. How: This lists the stored keys.
-
-
-
+	const oneResObj = await synRunFun( fakBacObj, staBuiFun( 'Dishes', [] ), 1000, null, TOD_DAY_STR );                 // What: One Result Object. Why: The first revision stores core's first version. How: This syncs it.
+	const oneHasStr = fakBacObj.manCurFun()!.docs.core;                                                                 // What: One Hash String. Why: The first version's key is checked later. How: This reads core's hash from the manifest. // What: Non-Null Note. Why: The first sync committed a manifest. How: The ! tells TypeScript it exists.
+	const oneKeyArr = [ ...fakBacObj.verKeySet ];                                                                       // What: One Key Array. Why: After one revision only core's first version is stored. How: This lists the stored keys.
 	const twoResObj = await synRunFun( fakBacObj, staBuiFun( 'Laundry', [] ), 2000, oneResObj.synMetObj, TOD_DAY_STR ); // What: Two Result Object. Why: The second revision replaces core. How: This syncs a change.
 	const twoHasStr = fakBacObj.manCurFun()!.docs.core;                                                                 // What: Two Hash String. Why: The second version's key is checked later. How: This reads core's hash from the manifest. // What: Non-Null Note. Why: The second sync committed a manifest. How: The ! tells TypeScript it exists.
 	const twoKeyArr = [ ...fakBacObj.verKeySet ].sort();                                                                // What: Two Key Array. Why: After two revisions the first version is still the manifest's prior. How: This lists the stored keys.
-
-
-
-	const thrResObj = await synRunFun( fakBacObj, staBuiFun( 'Garden', [] ), 3000, twoResObj.synMetObj, TOD_DAY_STR ); // What: Three Result Object. Why: The third revision retires the first version. How: This syncs another change.
-	const thrHasStr = fakBacObj.manCurFun()!.docs.core;                                                                // What: Three Hash String. Why: The third version's key is checked later. How: This reads core's hash from the manifest. // What: Non-Null Note. Why: The third sync committed a manifest. How: The ! tells TypeScript it exists.
-	const thrKeyArr = [ ...fakBacObj.verKeySet ].sort();                                                               // What: Three Key Array. Why: After three revisions only the last two versions remain. How: This lists the stored keys.
+	const thrResObj = await synRunFun( fakBacObj, staBuiFun( 'Garden', [] ), 3000, twoResObj.synMetObj, TOD_DAY_STR );  // What: Three Result Object. Why: The third revision retires the first version. How: This syncs another change.
+	const thrHasStr = fakBacObj.manCurFun()!.docs.core;                                                                 // What: Three Hash String. Why: The third version's key is checked later. How: This reads core's hash from the manifest. // What: Non-Null Note. Why: The third sync committed a manifest. How: The ! tells TypeScript it exists.
+	const thrKeyArr = [ ...fakBacObj.verKeySet ].sort();                                                                // What: Three Key Array. Why: After three revisions only the last two versions remain. How: This lists the stored keys.
 
 
 
@@ -407,7 +395,6 @@ test( 'a commit deletes the version two revisions old and keeps the versions the
 
 
 	await synRunFun( fakBacObj, staBuiFun( 'Kitchen', [] ), 4000, thrResObj.synMetObj, TOD_DAY_STR ); // What: Race Sync Call. Why: The fourth revision uploads once for nothing before it commits. How: This syncs a change through one lost race.
-
 
 
 	const forHasStr = fakBacObj.manCurFun()!.docs.core;  // What: Four Hash String. Why: The fourth version's key is checked. How: This reads core's hash from the manifest. // What: Non-Null Note. Why: The fourth sync committed a manifest. How: The ! tells TypeScript it exists.
@@ -428,7 +415,6 @@ test( 'a commit deletes the version two revisions old and keeps the versions the
 
 
 } );
-
 
 // #endregion Module Init
 

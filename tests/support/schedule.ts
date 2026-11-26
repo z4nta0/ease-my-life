@@ -122,8 +122,9 @@ const remDueFun = ( tasRcdObj : TasRcdTyp, dayIsoStr : string ) : boolean => { /
 
 	const intValNum = Math.max( 1, tasRcdObj.interval || 1 );                     // What: Interval Value Number. Why: A recurring repeat can skip units. How: This reads N, at least 1.
 	const ancDayStr = ( tasRcdObj.anchor || tasRcdObj.createdAt ).slice( 0, 10 ); // What: Anchor Day String. Why: Every-N counts start from the anchor. How: This reads the anchor, falling back to the creation date.
-	const [ ancYeaNum, ancMonNum ] = parIsoFun( ancDayStr );                      // What: Anchor Year Number. Why: Yearly counts are in whole years. How: This splits the anchor and keeps its year. // What: Anchor Month Number. Why: Monthly counts are in whole months. How: This keeps its month.
 	const nthModBoo = tasRcdObj.dateMode === 'nthWeekday';                        // What: Nth Mode Boolean. Why: Monthly and yearly reminders can fall on an nth weekday. How: This reads the date mode.
+
+	const [ ancYeaNum, ancMonNum ] = parIsoFun( ancDayStr ); // What: Anchor Year Number. Why: Yearly counts are in whole years. How: This splits the anchor and keeps its year. // What: Anchor Month Number. Why: Monthly counts are in whole months. How: This keeps its month.
 
 	// #endregion Due Date Setup
 
@@ -216,12 +217,13 @@ const remVisFun = ( tasRcdObj : TasRcdTyp, staAppObj : StaAppTyp, dayIsoStr : st
 	const claOptObj = ( staAppObj.reminderOpts || {} )[ tasRcdObj.repeat === 'once' ? 'once' : 'recurring' ] || {}; // What: Class Options Object. Why: Weekend and holiday exclusions are set per reminder class. How: This reads the reminder's class options.
 	const dowValNum = dowValFun( dayIsoStr );                                                                       // What: Day-Of-Week Value Number. Why: The weekend exclusion reads the weekday. How: This reads it.
 
-	const wkdExcBoo = !!claOptObj.excludeWeekends && ( dowValNum === 0 || dowValNum === 6 );     // What: Weekend Excluded Boolean. Why: A class can sit out weekends. How: This is true on a weekend when the option is on.
 	const holExcBoo = !!claOptObj.excludeHolidays && isaHolFun( staAppObj.holidays, dayIsoStr ); // What: Holiday Excluded Boolean. Why: A class can sit out holidays. How: This is true on a holiday when the option is on.
-	const skiActBoo = !!tasRcdObj.skipUntil && dayIsoStr < tasRcdObj.skipUntil;                  // What: Skip Active Boolean. Why: A skipped reminder hides until its skip date. How: This is true before it.
-	const notHidBoo = !tasRcdObj.hidden;                                                         // What: Not Hidden Boolean. Why: A hidden reminder never shows. How: This checks its hidden flag.
 	const isaDueBoo = remDueFun( tasRcdObj, dayIsoStr );                                         // What: Is-A Due Boolean. Why: A reminder shows only on a due day. How: This applies the due rule.
-	const notExcBoo = !( wkdExcBoo || holExcBoo || skiActBoo );                                  // What: Not Excluded Boolean. Why: Any exclusion hides the reminder. How: This is true when none applies.
+	const notHidBoo = !tasRcdObj.hidden;                                                         // What: Not Hidden Boolean. Why: A hidden reminder never shows. How: This checks its hidden flag.
+	const skiActBoo = !!tasRcdObj.skipUntil && dayIsoStr < tasRcdObj.skipUntil;                  // What: Skip Active Boolean. Why: A skipped reminder hides until its skip date. How: This is true before it.
+	const wkdExcBoo = !!claOptObj.excludeWeekends && ( dowValNum === 0 || dowValNum === 6 );     // What: Weekend Excluded Boolean. Why: A class can sit out weekends. How: This is true on a weekend when the option is on.
+
+	const notExcBoo = !( wkdExcBoo || holExcBoo || skiActBoo ); // What: Not Excluded Boolean. Why: Any exclusion hides the reminder. How: This is true when none applies.
 
 	const visRemBoo = notHidBoo && isaDueBoo && notExcBoo; // What: Visible Reminder Boolean. Why: A reminder shows when it's due and nothing excludes it. How: This combines the due check with every exclusion.
 
@@ -313,7 +315,6 @@ const perStaFun = ( picRcdObj : PicRcdTyp, dayIsoStr : string ) : string => { //
 		const tarDayNum = tdmDayFun( picRcdObj, yeaValNum, monValNum, 'anchorDom' ); // What: Target Day Number. Why: This month's period starts on its anchor day. How: This resolves it.
 
 
-
 		if ( dayValNum >= tarDayNum ) return isoParFun( yeaValNum, monValNum, tarDayNum ); // What: This Month Return. Why: On or after the anchor, the period began this month. How: This returns this month's anchor day.
 
 
@@ -393,9 +394,9 @@ const fulPerFun = ( picRcdObj : PicRcdTyp, picLogArr : PclRowTyp[], dayIsoStr : 
 	return picRcdObj.lastRunPeriod === perStaStr || picLogArr.some( ( logRowObj ) => { // What: Completed Period Return. Why: A finished run is recorded on the picker or in the log. How: This checks the saved period, then any done row since the period began.
 
 
-		const samPicBoo = logRowObj.pickerId === picRcdObj.id; // What: Same Picker Boolean. Why: Only this picker's rows count. How: This compares the row's picker.
-		const isaDonBoo = logRowObj.done;                      // What: Is-A Done Boolean. Why: Only a done row finishes a run. How: This reads the row's done flag.
 		const aftStaBoo = logRowObj.date >= perStaStr;         // What: After Start Boolean. Why: Only rows since the period began count. How: This compares the row's date.
+		const isaDonBoo = logRowObj.done;                      // What: Is-A Done Boolean. Why: Only a done row finishes a run. How: This reads the row's done flag.
+		const samPicBoo = logRowObj.pickerId === picRcdObj.id; // What: Same Picker Boolean. Why: Only this picker's rows count. How: This compares the row's picker.
 
 		const donRowBoo = samPicBoo && isaDonBoo && aftStaBoo; // What: Done Row Boolean. Why: A row finishes the period only when all three hold. How: This combines them.
 

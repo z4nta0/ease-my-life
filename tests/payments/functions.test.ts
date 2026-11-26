@@ -167,7 +167,6 @@ function webReqFun ( webEveObj : object, sigSecAny : string | Buffer = WEB_SEC_S
 	const bodTexStr = JSON.stringify( webEveObj );                           // What: Body Text String. Why: The signature covers the exact text. How: This serializes the event.
 	const mesIdeStr = `msg_${ Date.now() }`;                                 // What: Message Identifier String. Why: Each webhook has an id. How: This builds one.
 	const mesTimStr = String( Math.floor( Date.now() / 1000 ) - ageSecNum ); // What: Message Timestamp String. Why: The timestamp is signed and checked. How: This is now, minus the chosen age.
-
 	const sigValStr = createHmac( 'sha256', typeof sigSecAny === 'string' ? Buffer.from( sigSecAny, 'utf8' ) : sigSecAny ).update( `${ mesIdeStr }.${ mesTimStr }.${ bodTexStr }` ).digest( 'base64' ); // What: Signature Value String. Why: The webhook is signed as Polar signs it. How: This signs the id, timestamp, and body.
 
 
@@ -204,7 +203,6 @@ test( 'a signed order.paid for the sync product sets the paid claim and keeps ot
 	const webResObj = await webSerFun( webReqFun( { data : { customer : { external_id : accNewObj.uidStr }, id : 'ord1', product_id : PRO_LIV_STR, status : 'paid' }, type : 'order.paid' } ), LIV_COT_OBJ ); // What: Webhook Response Object. Why: The order is delivered. How: This calls the handler.
 
 
-
 	cheModObj.equal( webResObj.status, 200 );                                                 // What: Status Assertion. Why: The order was handled. How: This expects 200.
 	cheModObj.deepEqual( await claReaFun( accNewObj.uidStr ), { beta : true, paid : true } ); // What: Claim Assertion. Why: The account is paid and keeps its other claim. How: This reads both.
 
@@ -218,7 +216,6 @@ test( 'a webhook with a bad signature or an old timestamp is refused and changes
 
 	const accNewObj = await accNewFun( true ); // What: Account New Object. Why: The target of the forged order. How: This creates it.
 	const ordEveObj = { data : { customer : { external_id : accNewObj.uidStr }, id : 'ord2', product_id : PRO_LIV_STR, status : 'paid' }, type : 'order.paid' }; // What: Order Event Object. Why: Both attempts send the same order. How: This builds it.
-
 
 
 	cheModObj.equal( ( await webSerFun( webReqFun( ordEveObj, 'wrong-secret' ), LIV_COT_OBJ ) ).status, 403 );   // What: Forged Assertion. Why: A wrong secret's signature is refused. How: This expects 403.
@@ -279,7 +276,6 @@ test( 'an untagged order finds its account by email, and only a full refund clea
 
 	await webSerFun( webReqFun( { data : { ...ordDatObj, status : 'paid' }, type : 'order.paid' } ), LIV_COT_OBJ ); // What: Paid Delivery. Why: The purchase arrives. How: This sends order.paid.
 
-
 	cheModObj.deepEqual( await claReaFun( accNewObj.uidStr ), { paid : true } ); // What: Email Match Assertion. Why: The email found the account. How: This expects it paid.
 
 	// #endregion Paid Delivery
@@ -290,7 +286,6 @@ test( 'an untagged order finds its account by email, and only a full refund clea
 
 	await webSerFun( webReqFun( { data : { ...ordDatObj, status : 'partially_refunded' }, type : 'order.refunded' } ), LIV_COT_OBJ ); // What: Partial Refund Delivery. Why: A partial refund keeps sync. How: This sends one.
 
-
 	cheModObj.deepEqual( await claReaFun( accNewObj.uidStr ), { paid : true } ); // What: Partial Refund Assertion. Why: Sync stays unlocked. How: This expects it still paid.
 
 	// #endregion Partial Refund
@@ -300,7 +295,6 @@ test( 'an untagged order finds its account by email, and only a full refund clea
 	// #region Full Refund
 
 	await webSerFun( webReqFun( { data : { ...ordDatObj, status : 'refunded' }, type : 'order.refunded' } ), LIV_COT_OBJ ); // What: Full Refund Delivery. Why: A full refund takes sync away. How: This sends one.
-
 
 	cheModObj.deepEqual( await claReaFun( accNewObj.uidStr ), { paid : false } ); // What: Full Refund Assertion. Why: Sync is locked again. How: This expects it unpaid.
 
@@ -318,7 +312,6 @@ test( 'an order for another product is acknowledged and unlocks nothing', async 
 	const webResObj = await webSerFun( webReqFun( { data : { customer : { external_id : accNewObj.uidStr }, id : 'ord4', product_id : 'another-product', status : 'paid' }, type : 'order.paid' } ), LIV_COT_OBJ ); // What: Webhook Response Object. Why: The order is delivered. How: This calls the handler.
 
 
-
 	cheModObj.equal( webResObj.status, 202 );                       // What: Acknowledged Assertion. Why: Polar shouldn't retry it. How: This expects 202.
 	cheModObj.deepEqual( await claReaFun( accNewObj.uidStr ), {} ); // What: Unchanged Assertion. Why: Nothing was unlocked. How: This expects no claims.
 
@@ -334,6 +327,8 @@ test( 'the checkout refuses a missing or unverified sign-in and a deploy without
 
 	const unvAccObj = await accNewFun( false ); // What: Unverified Account Object. Why: An account without a verified email. How: This creates it.
 	const verAccObj = await accNewFun( true );  // What: Verified Account Object. Why: A verified account, refused only where the token is missing. How: This creates it.
+
+
 
 	const cheReqFun = ( ideTokStr : string ) => new Request( 'https://easemylife.app/.netlify/functions/checkout', { headers : { 'Authorization' : `Bearer ${ ideTokStr }` }, method : 'POST' } ); // What: Checkout Request Function. Why: Each case posts with a different token. How: This builds the request.
 
@@ -376,7 +371,6 @@ test( "the checkout asks Polar for the sync product tagged with the buyer's acco
 	let polReqObj : { bodStr : string, urlStr : string } | null = null; // What: Polar Request Object. Why: The test reads what the function sent Polar. How: The stub stores it.
 
 
-
 	globalThis.fetch = async ( reqAdrAny, reqOptObj ) => { // What: Fetch Stub. Why: No real checkout may be created. How: This answers Polar's API itself and passes other calls through.
 
 
@@ -401,7 +395,6 @@ test( "the checkout asks Polar for the sync product tagged with the buyer's acco
 		const cheResObj = await cheSerFun( new Request( 'https://easemylife.app/.netlify/functions/checkout', { headers : { 'Authorization' : `Bearer ${ accNewObj.tokStr }` }, method : 'POST' } ), LIV_COT_OBJ ); // What: Checkout Response Object. Why: The checkout is started. How: This calls the handler.
 
 
-
 		cheModObj.deepEqual( await cheResObj.json(), { url : 'https://polar.sh/checkout/test' } ); // What: Address Assertion. Why: The app sends the buyer to Polar's address. How: This expects it returned.
 		cheModObj.equal( polReqObj!.urlStr, 'https://api.polar.sh/v1/checkouts/' );                // What: Endpoint Assertion. Why: Production uses live Polar. How: This checks the address. // What: Non-Null Note. Why: The stub stored the request. How: The ! tells TypeScript it exists.
 		cheModObj.deepEqual( JSON.parse( polReqObj!.bodStr ), { customer_email : accNewObj.emaStr, external_customer_id : accNewObj.uidStr, metadata : { firebaseUid : accNewObj.uidStr }, products : [ PRO_LIV_STR ], success_url : 'https://easemylife.app/?purchase=sync' } ); // What: Body Assertion. Why: The webhook finds the account from these tags. How: This checks every field. // What: Non-Null Note. Why: The stub stored the request. How: The ! tells TypeScript it exists.
@@ -409,7 +402,6 @@ test( "the checkout asks Polar for the sync product tagged with the buyer's acco
 
 
 		await cheSerFun( new Request( 'https://paid-sync-accounts--ease-my-life.netlify.app/.netlify/functions/checkout', { headers : { 'Authorization' : `Bearer ${ accNewObj.tokStr }` }, method : 'POST' } ), PRE_COT_OBJ ); // What: Preview Checkout Call. Why: A preview must never reach live Polar. How: This starts a checkout as a preview.
-
 
 		cheModObj.equal( polReqObj!.urlStr, 'https://sandbox-api.polar.sh/v1/checkouts/' ); // What: Sandbox Endpoint Assertion. Why: Previews use the sandbox. How: This checks the address. // What: Non-Null Note. Why: The stub stored the request. How: The ! tells TypeScript it exists.
 		cheModObj.deepEqual( JSON.parse( polReqObj!.bodStr ).products, [ PRO_SAN_STR ] );   // What: Sandbox Product Assertion. Why: Previews sell the sandbox product. How: This checks it. // What: Non-Null Note. Why: The stub stored the request. How: The ! tells TypeScript it exists.
