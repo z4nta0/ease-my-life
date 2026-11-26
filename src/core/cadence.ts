@@ -179,7 +179,7 @@ function enfWeeFun ( picCadObj : CadFieTyp | null | undefined ) : number[] {
  *
 */
 
-const isaCadFun   = ( cadValStr : string | undefined ) : cadValStr is CadNamTyp => !!cadValStr && CAD_STR_ARR.includes( cadValStr ); // What: Is-A Cadence Function. Why: norCadFun needs to tell a real, already-valid cadence value apart from a missing or corrupted one. How: This checks cadValStr against CAD_STR_ARR.
+const isaCadFun = ( cadValStr : string | undefined ) : cadValStr is CadNamTyp => !!cadValStr && CAD_STR_ARR.includes( cadValStr ); // What: Is-A Cadence Function. Why: norCadFun needs to tell a real, already-valid cadence value apart from a missing or corrupted one. How: This checks cadValStr against CAD_STR_ARR.
 
 // #endregion isaCadFun
 

@@ -682,7 +682,6 @@ function useFloIteFun ( tabIdeStr : string, meaEleRef : React.RefObject< HTMLEle
 
 		floCacMap.set( tabIdeStr, genIteObj ); // What: Flourish Cache Set. Why: This tab must not be regenerated on a later visit within the same session. How: This stores the freshly-generated items under this tab's own id.
 
-
 		setFloIteObj( genIteObj ); // What: Flourish Item Object Update. Why: The freshly-generated items need to actually render. How: This applies the same object just cached above.
 
 		// #endregion Flourish Generation
@@ -767,13 +766,7 @@ function FloColCom ( { floIteArr, sidKeyStr } : FccProTyp ) : React.JSX.Element 
 						top       : `${ floCurObj.topNum }px`,
 						transform : `rotate(${ floCurObj.rotNum }deg)`
 					}}
-				>{ /* What: Flourish Glyph Span Element. Why: This is the actual decorative glyph, absolutely positioned within its own parent gutter. How: This renders floCurObj's own symbol, sized, rotated, and offset by the inline style above. */ }
-
-
-					{ floCurObj.symStr }
-
-
-				</span>
+				>{ floCurObj.symStr }</span> // What: Flourish Glyph Span Element. Why: This is the actual decorative glyph, absolutely positioned within its own parent gutter. How: This renders floCurObj's own symbol, sized, rotated, and offset by the inline style above.
 
 
 			) ) }

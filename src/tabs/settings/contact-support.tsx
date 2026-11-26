@@ -249,6 +249,7 @@ function ConSupCom () : React.JSX.Element {
 
 		setForOpeBoo( true ); // What: Form Open Call. Why: This is the actual trigger that expands the ColDisCom below. How: This flips forOpeBoo to true.
 
+
 		setTimeout( () => { // What: Scroll-Into-View Timeout. Why: Scrolling must wait until ColDisCom's own expand animation has actually finished, so the form's final height (not a mid-animation one) is what gets measured. How: This waits the p02 duration step ColDisCom expands over, before measuring and possibly scrolling.
 
 
@@ -295,10 +296,14 @@ function ConSupCom () : React.JSX.Element {
 	const canForFun = () => { // What: Cancel Form Function. Why: Cancelling the form should discard the draft and fully reset its own transient state. How: This clears both drafts and the error, failure, and copied flags, then closes the form.
 
 
-		setDraSubStr( '' );    // What: Draft Subject Reset. Why: A cancelled form must not leave stale text behind for next time. How: This clears the subject draft.
-		setDraMesStr( '' );    // What: Draft Message Reset. Why: A cancelled form must not leave stale text behind for next time. How: This clears the message draft.
+		setDraSubStr( '' ); // What: Draft Subject Reset. Why: A cancelled form must not leave stale text behind for next time. How: This clears the subject draft.
+
+		setDraMesStr( '' ); // What: Draft Message Reset. Why: A cancelled form must not leave stale text behind for next time. How: This clears the message draft.
+
 		setShoErrBoo( false ); // What: Show Error Reset. Why: A cancelled form must not leave a stale validation message behind for next time. How: This clears the validation-error flag.
+
 		setSenFaiBoo( false ); // What: Send Failed Reset. Why: A cancelled form must not leave a stale fallback state behind for next time. How: This clears the send-failed flag.
+
 		setAdrCopBoo( false ); // What: Address Copied Reset. Why: A cancelled form must not leave a stale copy confirmation behind for next time. How: This clears the address-copied flag.
 
 		setForOpeBoo( false ); // What: Form Close Call. Why: This is the actual trigger that collapses the form again. How: This flips forOpeBoo back to false.
@@ -320,7 +325,6 @@ function ConSupCom () : React.JSX.Element {
 
 
 		};
-
 
 
 		try { // What: Clipboard Write Try. Why: A clipboard failure should not break the form. How: This wraps the write so the catch below can swallow a synchronous throw.
@@ -377,8 +381,10 @@ function ConSupCom () : React.JSX.Element {
 		// #region Send State Start
 
 		setShoErrBoo( false ); // What: Show Error Reset. Why: A fresh send attempt must not carry over a stale validation message. How: This clears the validation-error flag.
+
 		setSenFaiBoo( false ); // What: Send Failed Reset. Why: A fresh send attempt must not carry over a stale failure state. How: This clears the send-failed flag.
-		setIsaSenBoo( true );  // What: Sending Flag Set. Why: The request is now in flight. How: This marks isaSenBoo true until the request settles.
+
+		setIsaSenBoo( true ); // What: Sending Flag Set. Why: The request is now in flight. How: This marks isaSenBoo true until the request settles.
 
 		// #endregion Send State Start
 
@@ -416,12 +422,12 @@ function ConSupCom () : React.JSX.Element {
 
 
 			setDraSubStr( '' ); // What: Draft Subject Clear. Why: A successfully sent message should not linger in the form. How: This clears the subject draft.
+
 			setDraMesStr( '' ); // What: Draft Message Clear. Why: A successfully sent message should not linger in the form. How: This clears the message draft.
 
 			setSenTimNum( Date.now() ); // What: Sent Time Stamp. Why: The user needs to see a confirmation, replayed on every successful send. How: This stamps senTimNum with the current time.
 
 			setForOpeBoo( false ); // What: Form Close Call. Why: The form itself no longer needs to stay open once sent. How: This flips forOpeBoo back to false.
-
 
 			conSupRef.current?.focus(); // What: Contact Focus Call. Why: The collapsing form takes the focused Send button with it, and focus must never fall to the page. How: This moves focus to the Contact Support button, which reopens the form.
 
@@ -430,6 +436,7 @@ function ConSupCom () : React.JSX.Element {
 
 
 			refSenRef.current = true; // What: Refocus Request. Why: The Send button is still disabled here, so it can't take focus yet. How: This asks the Send Refocus effect to focus it once sending ends.
+
 
 			setSenFaiBoo( true ); // What: Send Failed Flag. Why: This is what actually surfaces the fallback address and copy button below. How: This flips senFaiBoo to true.
 
@@ -651,6 +658,8 @@ function ConSupCom () : React.JSX.Element {
 
 						</p>
 
+
+
 						<div
 							className={ cssModObj.supFooDiv }
 
@@ -684,13 +693,7 @@ function ConSupCom () : React.JSX.Element {
 										key='sfail' // What: Failure Key. Why: The failure message keeps a name of its own beside the validation message. How: This keys the span 'sfail'.
 
 										className={ cssModObj.supFalSpa }
-									>{ /* What: Support Fallback Span Element. Why: This is the actual fallback copy shown on a failed send. How: This explains the likely cause and surfaces the raw support address. */ }
-
-
-										Couldn&rsquo;t send. You may be offline. Your message is still here, so try again, or write to <span className={ cssModObj.falAdrSpa }>{ SUP_EMA_STR }</span>.
-
-
-									</span>
+									>Couldn&rsquo;t send. You may be offline. Your message is still here, so try again, or write to <span className={ cssModObj.falAdrSpa }>{ SUP_EMA_STR }</span>.</span> // What: Support Fallback Span Element. Why: This is the actual fallback copy shown on a failed send. How: This explains the likely cause and surfaces the raw support address.
 
 
 								) }

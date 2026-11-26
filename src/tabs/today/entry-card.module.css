@@ -167,7 +167,6 @@
 
 
 	}
-
 	.todCarArt[data-card-exhale-active] { /* What: Still Exhaling Today Card Article. Why: The halo is only decoration. How: This turns the exhale off and pins the card at rest. */
 
 
@@ -177,7 +176,6 @@
 
 
 	}
-
 	.todCarArt.todCarArt--removing { /* What: Still Today Card Article Removing. Why: The collapse should finish at once rather than leave the card showing until it unmounts. How: This drops the animation and collapses the card to nothing. */
 
 
@@ -192,7 +190,6 @@
 
 
 	}
-
 	.todCarArt[data-card-reorder-active] { /* What: Still Reorderable Today Card Article. Why: Edit Mode should simply switch on. How: This turns the unlock off. */
 
 
