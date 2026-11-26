@@ -365,6 +365,7 @@ function proSupFun () : void {
 
 	const staGraNum = 2500; // What: Start Grace Number. Why: This is the fixed number of milliseconds to wait, once the service worker is ready, before concluding the install prompt is never coming. How: This is passed as the delay to the setTimeout call inside finProFun below.
 
+
 	const finProFun = () => { // What: Finish Probe Function. Why: Every path below that settles the probe (the ready race, no service worker support, a throwing check) must reach the same conclusion after the same grace period. How: This starts a single setTimeout that flips insProBoo true and notifies every subscriber once staGraNum has elapsed.
 
 
@@ -372,7 +373,9 @@ function proSupFun () : void {
 
 
 			insProBoo = true; // What: Install Probe Boolean Update. Why: insStaFun must now be allowed to report 'unsupported' rather than 'pending'. How: This sets insProBoo true.
-			notSubFun();      // What: Notify Subscribers Call. Why: insStaFun's own callers must re-read the now-settled insProBoo. How: This calls notSubFun.
+
+
+			notSubFun(); // What: Notify Subscribers Call. Why: insStaFun's own callers must re-read the now-settled insProBoo. How: This calls notSubFun.
 
 
 		}, staGraNum ); // What: Timeout Delay Argument. Why: The grace-period clock must actually wait the fixed staGraNum milliseconds before this callback fires. How: This is setTimeout's own delay argument, closing the call opened above.
@@ -453,7 +456,9 @@ async function askInsFun () : Promise< 'accepted' | 'dismissed' | 'unavailable' 
 
 	const curEveObj = insCapObj; // What: Current Event Object. Why: insCapObj is cleared immediately below, so the actual event this call acts on must be captured into its own local first. How: This copies the live insCapObj reference before it is nulled out.
 
+
 	insCapObj = null; // What: Install Captured Object Reset. Why: A captured prompt can only ever be shown once; leaving insCapObj set would let a later caller try to reuse an already-consumed event. How: This clears insCapObj immediately after curEveObj has captured its own reference.
+
 
 	notSubFun(); // What: Notify Subscribers Call. Why: canInsFun() must now report false, since the captured event is about to be shown (and consumed) below. How: This calls notSubFun so every subscriber re-reads the now-cleared insCapObj.
 
@@ -463,6 +468,7 @@ async function askInsFun () : Promise< 'accepted' | 'dismissed' | 'unavailable' 
 
 
 		curEveObj.prompt(); // What: Prompt Call. Why: This is the actual native install dialog the browser shows on the captured event's behalf. How: This calls curEveObj's own prompt() method.
+
 
 		const choResObj = await curEveObj.userChoice; // What: Choice Result Object. Why: The caller needs to know what the user actually chose, not merely that the dialog was shown. How: This awaits curEveObj's own userChoice promise.
 
@@ -535,6 +541,7 @@ async function askPerFun ( forAskBoo : boolean ) : Promise< boolean > {
 
 	const askOkaBoo = await STG_NAM_OBJ.reqPerFun(); // What: Ask Okay Boolean. Why: The caller needs to know whether persistence is now actually granted. How: This awaits STG_NAM_OBJ's own reqPerFun call.
 
+
 	notSubFun(); // What: Notify Subscribers Call. Why: Subscribers must re-read the now-possibly-changed persistence grant. How: This calls notSubFun.
 
 
@@ -599,7 +606,10 @@ window.addEventListener( 'beforeinstallprompt', ( insEveObj ) => { // What: Befo
 
 
 	insEveObj.preventDefault(); // What: Prevent Default Call. Why: The browser's own mini-infobar must not appear now that this app is handling the prompt itself. How: This calls the captured event's own preventDefault method.
-	insCapObj = insEveObj;      // What: Install Captured Object Assignment. Why: askInsFun and canInsFun both need this exact event later, once the user actually clicks the app's own install button. How: This stores insEveObj onto the module-level insCapObj.
+
+
+	insCapObj = insEveObj; // What: Install Captured Object Assignment. Why: askInsFun and canInsFun both need this exact event later, once the user actually clicks the app's own install button. How: This stores insEveObj onto the module-level insCapObj.
+
 
 	notSubFun(); // What: Notify Subscribers Call. Why: canInsFun()/insStaFun() must now report differently to any subscribed UI. How: This calls notSubFun so every subscriber re-reads the now-set insCapObj.
 
@@ -612,6 +622,7 @@ window.addEventListener( 'appinstalled', () => { // What: App Installed Listener
 
 
 	insCapObj = null; // What: Install Captured Object Reset. Why: A prompt that just led to a real install has nothing left to show again. How: This clears insCapObj.
+
 
 	askPerFun( true ); // What: Ask Persist Force Call. Why: An install is worth requesting persistence for immediately, rather than waiting for the first-picker moment. How: This calls askPerFun with forAskBoo true.
 

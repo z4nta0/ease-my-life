@@ -142,6 +142,7 @@ const PRE_CAR_ARR = [ // What: Preview Card Array. Why: The celebration preview 
 // #region Components
 
 type ParIteTyp = { angNum : number, delNum : number, disNum : number, ideStr : string, kinStr : 'confetti', opaNum : number, rotStr : string } | { delNum : number, ideStr : string, kinStr : 'sparkle', lefNum : number, topNum : number }; // What: Particle Item Type. Why: The confetti and sparkle previews roll pieces of two different shapes into one list. How: This is either a confetti piece, flying out at an angle, or a sparkle, placed at a point, told apart by kinStr.
+
 type CpcProTyp = { repTokNum : number, styKeyStr : string }; // What: Celebration-Preview-Component Props Type. Why: The preview replays one celebration style each time its token changes. How: This types CelPreCom's props.
 
 // #region CelPreCom
@@ -209,6 +210,7 @@ function CelPreCom ( { repTokNum, styKeyStr } : CpcProTyp ) : React.JSX.Element 
 
 
 			} );
+
 
 
 			const ripCleFun = () => { // What: Ripple Cleanup Function. Why: The exhale state must not linger on the mock cards once the cascade has had time to finish. How: This clears both the animation class and its delay custom property from every card.
@@ -291,7 +293,6 @@ function CelPreCom ( { repTokNum, styKeyStr } : CpcProTyp ) : React.JSX.Element 
 
 
 			clearTimeout( parCleTim ); // What: Particle Timeout Clear. Why: A stale particle-clear callback firing after a newer run began would incorrectly clear a different run's particles. How: This cancels the scheduled clearing of parIteArr.
-
 			clearTimeout( ripCleTim ); // What: Ripple Timeout Clear. Why: Same reasoning as the particle timeout, for the ripple cleanup callback. How: This cancels the scheduled clearing of the exhale animation state.
 
 
@@ -344,6 +345,7 @@ function CelPreCom ( { repTokNum, styKeyStr } : CpcProTyp ) : React.JSX.Element 
 
 
 						</span>
+
 
 
 						<div className={ cssModObj.carBodDiv }>{ /* What: Card Body Div Element. Why: The picker/name text needs its own grouping wrapper, matching the real Today card markup. How: This wraps the meta row and the name line below. */ }
@@ -415,11 +417,7 @@ function CelPreCom ( { repTokNum, styKeyStr } : CpcProTyp ) : React.JSX.Element 
 								top            : parCurObj.topNum + '%'
 							}}
 						>{ /* What: Sparkle Piece Span Element. Why: This is one glinting sparkle piece of the celebration. How: This is positioned via inline style and renders the fixed sparkle glyph. */ }
-
-
 							✦
-
-
 						</span>
 
 

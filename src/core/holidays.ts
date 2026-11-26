@@ -490,12 +490,12 @@ function actYeaFun ( holStaObj : HolStaTyp | null | undefined, yeaValNum : numbe
 	const resHolObj = resStaFun( holStaObj );   // What: Resolved Holidays Object. Why: A caller might pass a missing/undefined holidays state, which still needs a safe fallback to read from below. How: This falls back to defStaFun's canonical empty shape through resStaFun when holStaObj is falsy.
 	const disKeyArr = resHolObj.disabled || []; // What: Disabled Key Array. Why: A very old persisted state might be missing this field entirely. How: This falls back to an empty array when resHolObj.disabled is missing.
 
-
 	const cmpActArr = cmpYeaFun( yeaValNum, resHolObj.country ) // What: Computed Active Array. Why: This starts from every defined holiday for the year, before disabled ones are dropped. How: This computes every holiday record for yeaValNum against resHolObj.country.
 
 		.filter( ( cmpRcdObj ) => !disKeyArr.includes( cmpRcdObj.keyStr ) ) // What: Disabled Filter. Why: A holiday the user has switched off must never appear in the active list. How: This keeps only records whose key is absent from disKeyArr.
 
 		.map( ( cmpRcdObj ) => ( { ...cmpRcdObj, cusBoo : false } ) ); // What: Custom Flag Map. Why: Every surviving record needs marking as a computed (non-custom) holiday, for callers that tell the two kinds apart. How: This spreads each record and sets cusBoo to false.
+
 
 
 	const cusDayArr = ( resHolObj.custom || [] ).map( ( cusDefObj ) => { // What: Custom Day Array. Why: The user's own recurring custom days off need resolving to this specific year too, each flagged as custom. How: This maps every saved custom definition to a concrete date for yeaValNum.

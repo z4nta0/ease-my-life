@@ -87,7 +87,6 @@ function PriPolCom () : React.JSX.Element {
 			<p>For the purposes of this Privacy Policy:</p>{ /* What: Body Paragraph Element. Why: This is one paragraph of the document's own body copy. How: This is plain static text. */ }
 
 
-
 			<ul>{ /* What: Body List Element. Why: This groups a run of related list items under the paragraph or heading above it. How: This renders as a plain ul, styled by the prose rules of whatever container it renders into. */ }
 
 
@@ -99,7 +98,6 @@ function PriPolCom () : React.JSX.Element {
 
 				</li>
 
-
 				<li>{ /* What: Body List Item Element. Why: This is one entry in the body list above it. How: This renders as a plain li, styled by the prose rules of whatever container it renders into. */ }
 
 
@@ -107,7 +105,6 @@ function PriPolCom () : React.JSX.Element {
 
 
 				</li>
-
 
 				<li>{ /* What: Body List Item Element. Why: This is one entry in the body list above it. How: This renders as a plain li, styled by the prose rules of whatever container it renders into. */ }
 
@@ -117,7 +114,6 @@ function PriPolCom () : React.JSX.Element {
 
 				</li>
 
-
 				<li>{ /* What: Body List Item Element. Why: This is one entry in the body list above it. How: This renders as a plain li, styled by the prose rules of whatever container it renders into. */ }
 
 
@@ -126,7 +122,6 @@ function PriPolCom () : React.JSX.Element {
 
 				</li>
 
-
 				<li>{ /* What: Body List Item Element. Why: This is one entry in the body list above it. How: This renders as a plain li, styled by the prose rules of whatever container it renders into. */ }
 
 
@@ -134,7 +129,6 @@ function PriPolCom () : React.JSX.Element {
 
 
 				</li>
-
 
 				<li>{ /* What: Body List Item Element. Why: This is one entry in the body list above it. How: This renders as a plain li, styled by the prose rules of whatever container it renders into. */ }
 
@@ -146,7 +140,6 @@ function PriPolCom () : React.JSX.Element {
 
 				</li>
 
-
 				<li>{ /* What: Body List Item Element. Why: This is one entry in the body list above it. How: This renders as a plain li, styled by the prose rules of whatever container it renders into. */ }
 
 
@@ -154,7 +147,6 @@ function PriPolCom () : React.JSX.Element {
 
 
 				</li>
-
 
 				<li>{ /* What: Body List Item Element. Why: This is one entry in the body list above it. How: This renders as a plain li, styled by the prose rules of whatever container it renders into. */ }
 
@@ -164,7 +156,6 @@ function PriPolCom () : React.JSX.Element {
 
 				</li>
 
-
 				<li>{ /* What: Body List Item Element. Why: This is one entry in the body list above it. How: This renders as a plain li, styled by the prose rules of whatever container it renders into. */ }
 
 
@@ -173,7 +164,6 @@ function PriPolCom () : React.JSX.Element {
 
 				</li>
 
-
 				<li>{ /* What: Body List Item Element. Why: This is one entry in the body list above it. How: This renders as a plain li, styled by the prose rules of whatever container it renders into. */ }
 
 
@@ -181,7 +171,6 @@ function PriPolCom () : React.JSX.Element {
 
 
 				</li>
-
 
 				<li>{ /* What: Body List Item Element. Why: This is one entry in the body list above it. How: This renders as a plain li, styled by the prose rules of whatever container it renders into. */ }
 
@@ -195,7 +184,6 @@ function PriPolCom () : React.JSX.Element {
 
 				</li>
 
-
 				<li>{ /* What: Body List Item Element. Why: This is one entry in the body list above it. How: This renders as a plain li, styled by the prose rules of whatever container it renders into. */ }
 
 
@@ -206,7 +194,6 @@ function PriPolCom () : React.JSX.Element {
 
 
 			</ul>
-
 
 
 			<h2>Collecting and Using Your Personal Information</h2>{ /* What: Top-Level Section Heading Element. Why: This marks the start of one of the document's own major sections. How: This renders as a plain h2, styled by the prose rules of whatever container it renders into. */ }
@@ -456,7 +443,6 @@ function TerSerCom () : React.JSX.Element {
 			<p>For the purposes of these Terms and Conditions:</p>{ /* What: Body Paragraph Element. Why: This is one paragraph of the document's own body copy. How: This is plain static text. */ }
 
 
-
 			<ul>{ /* What: Body List Element. Why: This groups a run of related list items under the paragraph or heading above it. How: This renders as a plain ul, styled by the prose rules of whatever container it renders into. */ }
 
 
@@ -468,7 +454,6 @@ function TerSerCom () : React.JSX.Element {
 
 				</li>
 
-
 				<li>{ /* What: Body List Item Element. Why: This is one entry in the body list above it. How: This renders as a plain li, styled by the prose rules of whatever container it renders into. */ }
 
 
@@ -476,7 +461,6 @@ function TerSerCom () : React.JSX.Element {
 
 
 				</li>
-
 
 				<li>{ /* What: Body List Item Element. Why: This is one entry in the body list above it. How: This renders as a plain li, styled by the prose rules of whatever container it renders into. */ }
 
@@ -486,7 +470,6 @@ function TerSerCom () : React.JSX.Element {
 
 				</li>
 
-
 				<li>{ /* What: Body List Item Element. Why: This is one entry in the body list above it. How: This renders as a plain li, styled by the prose rules of whatever container it renders into. */ }
 
 
@@ -495,7 +478,6 @@ function TerSerCom () : React.JSX.Element {
 
 				</li>
 
-
 				<li>{ /* What: Body List Item Element. Why: This is one entry in the body list above it. How: This renders as a plain li, styled by the prose rules of whatever container it renders into. */ }
 
 
@@ -503,7 +485,6 @@ function TerSerCom () : React.JSX.Element {
 
 
 				</li>
-
 
 				<li>{ /* What: Body List Item Element. Why: This is one entry in the body list above it. How: This renders as a plain li, styled by the prose rules of whatever container it renders into. */ }
 
@@ -517,7 +498,6 @@ function TerSerCom () : React.JSX.Element {
 
 				</li>
 
-
 				<li>{ /* What: Body List Item Element. Why: This is one entry in the body list above it. How: This renders as a plain li, styled by the prose rules of whatever container it renders into. */ }
 
 
@@ -525,7 +505,6 @@ function TerSerCom () : React.JSX.Element {
 
 
 				</li>
-
 
 				<li>{ /* What: Body List Item Element. Why: This is one entry in the body list above it. How: This renders as a plain li, styled by the prose rules of whatever container it renders into. */ }
 
@@ -539,7 +518,6 @@ function TerSerCom () : React.JSX.Element {
 
 				</li>
 
-
 				<li>{ /* What: Body List Item Element. Why: This is one entry in the body list above it. How: This renders as a plain li, styled by the prose rules of whatever container it renders into. */ }
 
 
@@ -550,7 +528,6 @@ function TerSerCom () : React.JSX.Element {
 
 
 			</ul>
-
 
 
 			<h2>Acknowledgment</h2>{ /* What: Top-Level Section Heading Element. Why: This marks the start of one of the document's own major sections. How: This renders as a plain h2, styled by the prose rules of whatever container it renders into. */ }

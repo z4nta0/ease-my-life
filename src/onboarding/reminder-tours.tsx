@@ -114,9 +114,10 @@ const REP_COP_OBJ : Record< string, { leaStr : string, pluBoo? : boolean, taiStr
 	annual : { // What: Annual Entry. Why: This is the copy content descriptor for the annual recurring-schedule control. How: This is looked up in REP_COP_OBJ by the live draft's own 'annual' repeat kind.
 
 
-		leaStr : 'how often and which day or weekday of the year a recurring reminder will show up in your todo list',
 		taiStr : '.', // What: Tail String. Why: An annual schedule's own lead clause already reads as a complete sentence. How: This is appended after leaStr in buiFreFun's own bodEle below.
-		titStr : 'Select day of the year'
+		titStr : 'Select day of the year',
+
+		leaStr : 'how often and which day or weekday of the year a recurring reminder will show up in your todo list'
 
 
 	},
@@ -124,10 +125,11 @@ const REP_COP_OBJ : Record< string, { leaStr : string, pluBoo? : boolean, taiStr
 	interval : { // What: Interval Entry. Why: This is the copy content descriptor for the interval recurring-schedule control. How: This is looked up in REP_COP_OBJ by the live draft's own 'interval' repeat kind.
 
 
-		leaStr : 'how frequently a recurring reminder will show up in your todo list',
 		pluBoo : true,
 		taiStr : ', with an additional selector control for the start date.', // What: Tail String. Why: An interval-based schedule also needs a start date, unlike the other 3 kinds. How: This is appended after leaStr in buiFreFun's own bodEle below.
-		titStr : 'Select recurring frequency'
+		titStr : 'Select recurring frequency',
+
+		leaStr : 'how frequently a recurring reminder will show up in your todo list'
 
 
 	},
@@ -135,9 +137,10 @@ const REP_COP_OBJ : Record< string, { leaStr : string, pluBoo? : boolean, taiStr
 	monthly : { // What: Monthly Entry. Why: This is the copy content descriptor for the monthly recurring-schedule control. How: This is looked up in REP_COP_OBJ by the live draft's own 'monthly' repeat kind.
 
 
-		leaStr : 'how often and which day or weekday of the month a recurring reminder will show up in your todo list',
 		taiStr : '.', // What: Tail String. Why: A monthly schedule's own lead clause already reads as a complete sentence. How: This is appended after leaStr in buiFreFun's own bodEle below.
-		titStr : 'Select day of the month'
+		titStr : 'Select day of the month',
+
+		leaStr : 'how often and which day or weekday of the month a recurring reminder will show up in your todo list'
 
 
 	},
@@ -145,9 +148,10 @@ const REP_COP_OBJ : Record< string, { leaStr : string, pluBoo? : boolean, taiStr
 	weekly : { // What: Weekly Entry. Why: This is the copy content descriptor for the weekly recurring-schedule control. How: This is looked up in REP_COP_OBJ by the live draft's own 'weekly' repeat kind.
 
 
-		leaStr : 'how often and which day(s) of the week a recurring reminder will show up in your todo list',
 		taiStr : ' (multiple days may be selected).', // What: Tail String. Why: A weekly schedule can select more than one day. How: This is appended after leaStr in buiFreFun's own bodEle below.
-		titStr : 'Select day of the week'
+		titStr : 'Select day of the week',
+
+		leaStr : 'how often and which day(s) of the week a recurring reminder will show up in your todo list'
 
 
 	}
@@ -188,11 +192,11 @@ const REP_COP_OBJ : Record< string, { leaStr : string, pluBoo? : boolean, taiStr
 const REP_STE_OBJ = { // What: Repeat Step Object. Why: The recurring tour's own Step 3 needs a single combined highlight over every non-"Once" Repeat pill. How: This is included as-is in the recurring varKeyStr's own steObjArr below.
 
 
-	bacBoo : true,    // What: Back Boolean. Why: The user should always be able to return to the previous, name-input step. How: GuiTouCom shows its own Back button whenever this is true.
-	priStr : 'Next',  // What: Primary String. Why: This step's own coach card needs a label for its main action button. How: GuiTouCom renders this as the button's own visible text.
-	resBoo : false,   // What: Resumable Boolean. Why: This step's own target only exists because the add-reminder form is already open, which a reload does not survive. How: GuiTouCom's own resume-persist effect never checkpoints a step whose resBoo is false.
+	bacBoo : true,                        // What: Back Boolean. Why: The user should always be able to return to the previous, name-input step. How: GuiTouCom shows its own Back button whenever this is true.
+	priStr : 'Next',                      // What: Primary String. Why: This step's own coach card needs a label for its main action button. How: GuiTouCom renders this as the button's own visible text.
+	resBoo : false,                       // What: Resumable Boolean. Why: This step's own target only exists because the add-reminder form is already open, which a reload does not survive. How: GuiTouCom's own resume-persist effect never checkpoints a step whose resBoo is false.
 	selStr : '[data-element-name-hook~="remAddDiv"] [data-element-name-hook~="segConDiv"][aria-label="Repeat"] [data-element-name-hook~="segConBut"] ~ [data-element-name-hook~="segConBut"]', // What: Selector String. Why: This step highlights every Repeat pill except "Once", scoped narrowly enough to exclude the Monthly/Yearly Date/Weekday toggle below it. How: GuiTouCom spotlights every element this combined selector matches.
-	tabStr : 'today', // What: Tab String. Why: GuiTouCom needs to know which app tab this step's own target lives on. How: This is read by GuiTouCom's own tab-sync effect.
+	tabStr : 'today',                     // What: Tab String. Why: GuiTouCom needs to know which app tab this step's own target lives on. How: This is read by GuiTouCom's own tab-sync effect.
 	titStr : 'Select recurring schedule', // What: Title String. Why: This step's own coach card needs a heading naming what it does. How: GuiTouCom renders this as the step's own heading text.
 
 	bodEle : <>Recurring reminders have multiple options for <b>how often they should show up in your todo list</b>. We’ve already selected "Weekly" for you but feel free to select whichever one you’d prefer.</> // What: Body Element. Why: This step's own coach card needs a plain description of what the Repeat pills control. How: GuiTouCom renders this as the step's own descriptive paragraph, written as JSX so specific phrases can be bolded.
@@ -528,9 +532,7 @@ function RemTouCom ( { actStoObj, onCloForFun, onCloTouFun, staAppObj, varKeyStr
 
 		emlTouObj.set( { prePayObj : null } ); // What: Prefill Clear Call. Why: A stale prefill left over from Step 1 must not leak into whatever the add-reminder form shows next. How: This clears the shared bus's own prePayObj field.
 
-
 		actStoObj.setCarFun( varCopObj.ideStr, { status : staValStr } ); // What: Checklist Status Update Call. Why: The launcher card on Today reads this to know whether to keep showing itself. How: This updates this varKeyStr's own sample task's checklist entry to staValStr.
-
 
 		onCloTouFun(); // What: On Close Call. Why: tab-today.tsx's own minTouObj must be cleared however this tour ends. How: This calls the onCloTouFun prop passed down from tab-today.tsx.
 
@@ -571,7 +573,6 @@ function RemTouCom ( { actStoObj, onCloForFun, onCloTouFun, staAppObj, varKeyStr
 
 
 					actStoObj.setCarFun( varCopObj.ideStr, { status : 'cancelled' } ); // What: Checklist Status Cancel Call. Why: Skipping the intro modal still needs the launcher card to stop showing itself. How: This updates this varKeyStr's own sample task's checklist entry to 'cancelled'.
-
 
 					onCloTouFun(); // What: On Close Call. Why: tab-today.tsx's own minTouObj must be cleared however this tour ends. How: This calls the onCloTouFun prop passed down from tab-today.tsx.
 
