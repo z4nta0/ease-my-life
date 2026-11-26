@@ -281,12 +281,10 @@ function stoInfFun () : StoInfTyp | null {
 
 	// #region Shown Element
 
-	const actRecObj = actCurEle.getBoundingClientRect();                   // What: Active Rect Object. Why: A native control can be hidden at no size while its label stands in for it. How: This measures the focused element itself.
-	const labCurEle = ( actCurEle as HTMLInputElement ).labels?.[ 0 ] || null; // What: Label Current Element. Why: A hidden radio or checkbox is drawn and shows its focus through its label. How: This reads the control's first label, or null. // What: Type Assertion Note. Why: Only form controls have labels. How: Any other element reads as having none.
-
+	const actRecObj = actCurEle.getBoundingClientRect();                                  // What: Active Rect Object. Why: A native control can be hidden at no size while its label stands in for it. How: This measures the focused element itself.
+	const labCurEle = ( actCurEle as HTMLInputElement ).labels?.[ 0 ] || null;            // What: Label Current Element. Why: A hidden radio or checkbox is drawn and shows its focus through its label. How: This reads the control's first label, or null. // What: Type Assertion Note. Why: Only form controls have labels. How: Any other element reads as having none.
 	const hidConBoo = !!labCurEle && ( actRecObj.width === 0 || actRecObj.height === 0 ); // What: Hidden Control Boolean. Why: Only a control with no size of its own is judged by its label. How: This is true for a sizeless control that has a label.
-
-	const shoCurEle = hidConBoo ? labCurEle! : actCurEle; // What: Shown Current Element. Why: Visibility, coverage, and the focus indicator are judged on what a person actually sees. How: This is the label for a hidden control and the stop itself otherwise. // What: Non-Null Note. Why: hidConBoo is only true when a label was found. How: The ! tells TypeScript it's set here.
+	const shoCurEle = hidConBoo ? labCurEle! : actCurEle;                                 // What: Shown Current Element. Why: Visibility, coverage, and the focus indicator are judged on what a person actually sees. How: This is the label for a hidden control and the stop itself otherwise. // What: Non-Null Note. Why: hidConBoo is only true when a label was found. How: The ! tells TypeScript it's set here.
 
 	// #endregion Shown Element
 
@@ -307,7 +305,7 @@ function stoInfFun () : StoInfTyp | null {
 	};
 
 
-	const focSigStr = sigStyFun();                                      // What: Focused Signature String. Why: The stop's look while focused is the first half of the comparison. How: This reads it before anything changes.
+	const focSigStr = sigStyFun();                                        // What: Focused Signature String. Why: The stop's look while focused is the first half of the comparison. How: This reads it before anything changes.
 	const newStoBoo = actCurEle !== Reflect.get( window, '__preStoEle' ); // What: New Stop Boolean. Why: A blur and refocus send a date or time field back to its first part, so a field met again would never move on to its next part. How: This is true when the stop isn't the one the previous press reached.
 
 
@@ -565,6 +563,7 @@ async function keyProFun ( curPagObj : Page, engNamStr : string, popSelStr : str
 	const posTabNum = await curPagObj.locator( '[tabindex]' ).evaluateAll( ( tabEleArr ) => tabEleArr.filter( ( tabCurEle ) => Number( tabCurEle.getAttribute( 'tabindex' ) ) > 0 ).length ); // What: Positive Tabindex Number. Why: A positive tabindex pulls an element ahead of the document order. How: This counts every element carrying one.
 
 	const proLisArr : string[] = posTabNum ? [ `${ posTabNum } element(s) use a positive tabindex` ] : []; // What: Problem List Array. Why: Every problem should be reported, not just the first. How: This starts with the positive tabindex count, when there is one, and collects the rest during the walk.
+
 
 
 	const staFocBoo = await curPagObj.evaluate( () => document.activeElement !== document.body && ( document.activeElement as HTMLElement ).tabIndex >= 0 ); // What: Start Focused Boolean. Why: A state's action can leave a control focused by a click, such as help mode's toggle, which a plain Tab would step past unchecked, while a panel focused by script to be announced is no stop, so Tab and Shift+Tab wouldn't come back to it. How: This is true when a stop in the Tab order holds focus before the walk. // What: Type Assertion Note. Why: activeElement types as Element, which has no tabIndex. How: Every element that can hold focus in this app is an HTMLElement.

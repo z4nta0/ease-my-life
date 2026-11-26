@@ -93,8 +93,6 @@ const begModFun = async ( curPagObj : Page ) : Promise< void > => { // What: Beg
 
 	await curPagObj.locator( INT_MOD_STR ).waitFor( { timeout : 15000 } ); // What: Modal Wait. Why: The modal opens a moment after the launcher. How: This waits for it.
 
-
-
 	await curPagObj.locator( INT_MOD_STR ).getByRole( 'button' ).first().click(); // What: Begin Click Call. Why: The primary button starts the tour. How: This clicks the dialog's first button.
 
 
@@ -212,7 +210,6 @@ const advSteFun = async ( curPagObj : Page ) : Promise< boolean > => { // What: 
 	// #region Next Button Try
 
 	const nexButLoc = curPagObj.locator( COA_CAR_STR ).getByRole( 'button', { name : /^(Next ›|Done|Dismiss)$/ } ); // What: Next Button Locator. Why: Most steps advance by their primary button. How: This finds it by label.
-
 
 
 	if ( await nexButLoc.count() && await nexButLoc.first().isEnabled() ) { // What: Next Try Check. Why: An enabled primary button advances the step, while a click step disables it. How: This clicks it when it's enabled.
@@ -440,15 +437,9 @@ const lauRunFun = async ( curPagObj : Page, butSelStr : string ) : Promise< void
 
 	await lauButLoc.click(); // What: Launcher Click Call. Why: The launcher opens its tour's modal. How: This clicks it.
 
-
-
 	await begModFun( curPagObj ); // What: Tour Begin Call. Why: Each tour starts from its modal. How: This clicks its primary button.
 
-
-
 	await runTouFun( curPagObj, lauLabStr ); // What: Tour Run Call. Why: The tour must finish. How: This walks it.
-
-
 
 	await curPagObj.locator( TOD_TAB_STR ).waitFor( { timeout : 15000 } ); // What: Today Return Wait. Why: The next launcher lives on Today, where every tour ends. How: This waits for the Today tab.
 
@@ -487,11 +478,7 @@ for ( const vieWidNum of [ 375, 1280 ] ) test( `the whole onboarding at ${ vieWi
 
 	});
 
-
-
 	await insClcFun( curPagObj, '2026-10-05', 10 ); // What: Clock Install Call. Why: Tours run on a fixed day. How: This installs the fake clock.
-
-
 
 	await curPagObj.goto( '/' ); // What: App Load Call. Why: An empty install shows the Welcome modal. How: This opens the app.
 
@@ -503,11 +490,7 @@ for ( const vieWidNum of [ 375, 1280 ] ) test( `the whole onboarding at ${ vieWi
 
 	await begModFun( curPagObj ); // What: Welcome Begin Call. Why: The Welcome tour starts from its modal. How: This clicks Take the quick tour.
 
-
-
 	await runTouFun( curPagObj, 'welcome' ); // What: Welcome Run Call. Why: The Welcome tour must finish. How: This walks it.
-
-
 
 	await curPagObj.locator( LAU_BUT_STR ).first().waitFor( { state : 'attached', timeout : 15000 } ); // What: Launchers Wait. Why: The Welcome tour's end puts the checklist's launchers on Today. How: This waits for the first to be rendered, since a card can still be collapsed or entering while it lands.
 
@@ -532,8 +515,6 @@ for ( const vieWidNum of [ 375, 1280 ] ) test( `the whole onboarding at ${ vieWi
 
 	await curPagObj.getByRole( 'button', { exact : true, name : 'Generate your list' } ).click(); // What: Generate Click Call. Why: The Generate card closes the checklist once every launcher has run. How: This clicks it.
 
-
-
 	await waiStaFun( curPagObj, ( staAppObj ) => !!staAppObj.onboarding.checklistDone, 'checklist done' ); // What: Checklist Wait. Why: The checklist closes once generated. How: This waits for checklistDone.
 
 	// #endregion Welcome Tour And Checklist
@@ -543,8 +524,6 @@ for ( const vieWidNum of [ 375, 1280 ] ) test( `the whole onboarding at ${ vieWi
 	// #region App Features Tours
 
 	await runTouFun( curPagObj, 'app features intro' ); // What: Features Intro Run Call. Why: A one-time tip introduces App Features after the checklist closes. How: This waits for it and dismisses it.
-
-
 
 	await curPagObj.locator( FEA_BUT_STR ).first().waitFor( { state : 'attached', timeout : 15000 } ); // What: Features Wait. Why: The App Features cards follow the tip. How: This waits for the first to be rendered, since a card can still be collapsed or entering while it lands.
 
@@ -570,19 +549,10 @@ for ( const vieWidNum of [ 375, 1280 ] ) test( `the whole onboarding at ${ vieWi
 	const onbStaObj = ( await waiStaFun( curPagObj, ( staAppObj ) => Object.keys( staAppObj.onboarding.appFeatures ).length === feaCouNum && !staAppObj.onboarding.activeTour, 'every App Features tour saved' ) ).onboarding; // What: Onboarding State Object. Why: Each tour's outcome is saved a moment after it ends. How: This waits until every feature has a record and no tour is active.
 
 
-	expect( Object.entries( onbStaObj.checklist ).filter( ( [ , cheEntObj ] ) => cheEntObj.status !== 'finished' ), 'every launcher finished' ).toEqual( [] ); // What: Launcher Outcome Assertion. Why: Every tour must finish rather than skip. How: This lists any entry that didn't.
-
-
-
-	expect( Object.keys( onbStaObj.checklist ).length, 'every launcher and Generate recorded' ).toBe( lauCouNum + 1 ); // What: Checklist Size Assertion. Why: Each launcher and the Generate card leave one entry. How: This compares the entry count with the launchers played plus Generate.
-
-
-
+	expect( Object.entries( onbStaObj.checklist ).filter( ( [ , cheEntObj ] ) => cheEntObj.status !== 'finished' ), 'every launcher finished' ).toEqual( [] );            // What: Launcher Outcome Assertion. Why: Every tour must finish rather than skip. How: This lists any entry that didn't.
+	expect( Object.keys( onbStaObj.checklist ).length, 'every launcher and Generate recorded' ).toBe( lauCouNum + 1 );                                                    // What: Checklist Size Assertion. Why: Each launcher and the Generate card leave one entry. How: This compares the entry count with the launchers played plus Generate.
 	expect( Object.entries( onbStaObj.appFeatures ).filter( ( [ , feaEntObj ] ) => feaEntObj.status !== 'finished' ), 'every App Features tour finished' ).toEqual( [] ); // What: Feature Outcome Assertion. Why: Every feature tour must finish rather than skip. How: This lists any record that didn't.
-
-
-
-	expect( onbStaObj.appFeaturesIntroSeen, 'App Features tip seen' ).toBe( true ); // What: Intro Seen Assertion. Why: Dismissing the tip records it as seen. How: This expects the flag.
+	expect( onbStaObj.appFeaturesIntroSeen, 'App Features tip seen' ).toBe( true );                                                                                       // What: Intro Seen Assertion. Why: Dismissing the tip records it as seen. How: This expects the flag.
 
 	// #endregion App Features Tours
 
@@ -592,19 +562,11 @@ for ( const vieWidNum of [ 375, 1280 ] ) test( `the whole onboarding at ${ vieWi
 
 	await selTabFun( curPagObj, 'settings' ); // What: Settings Switch Call. Why: Replay lives in Settings. How: This switches tabs.
 
-
-
 	await curPagObj.locator( '[data-element-name-hook~="repTouDiv"]' ).getByRole( 'button', { name : 'Replay Tour' } ).click(); // What: Replay Click Call. Why: Replay restarts the Welcome tour. How: This clicks it.
-
-
 
 	await begModFun( curPagObj ); // What: Replay Begin Call. Why: Replay reopens the Welcome modal. How: This begins the tour.
 
-
-
 	await runTouFun( curPagObj, 'replayed welcome' ); // What: Replay Run Call. Why: The replayed tour must finish too. How: This walks it.
-
-
 
 	await waiStaFun( curPagObj, ( staAppObj ) => staAppObj.onboarding.welcomed && !staAppObj.onboarding.activeTour, 'replayed welcome saved' ); // What: Replay Saved Wait. Why: The replayed tour must leave onboarding welcomed with no tour active. How: This waits for both.
 
