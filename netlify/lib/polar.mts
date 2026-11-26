@@ -170,7 +170,6 @@ function verWebFun ( bodTexStr : string, reqHeaObj : Headers, webSecStr : string
 	const mesTimStr = reqHeaObj.get( 'webhook-timestamp' ); // What: Message Timestamp String. Why: The time is signed and checked for freshness. How: This reads its header.
 
 
-
 	if ( !mesIdeStr || !mesSigStr || !mesTimStr ) return 'missing headers'; // What: Missing Header Guard. Why: An unsigned request isn't from Polar. How: This refuses it.
 
 
@@ -197,7 +196,6 @@ function verWebFun ( bodTexStr : string, reqHeaObj : Headers, webSecStr : string
 
 
 		const [ sigVerStr, sigB64Str ] = sigEntStr.split( ',', 2 ); // What: Signature Version String. Why: Each entry starts with a version before its comma. How: This keeps the part before the first comma. // What: Signature Base64 String. Why: The base64 signature follows the comma. How: This keeps the part between the first comma and the next one, or the end.
-
 
 
 		if ( sigVerStr !== 'v1' || !sigB64Str ) return false; // What: Unknown Version Guard. Why: Only v1 signatures are HMAC-SHA256. How: This skips any other entry.
