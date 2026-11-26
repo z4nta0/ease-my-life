@@ -83,9 +83,10 @@ const DAT_TAR_OBJ = { // What: Data Target Object. Why: buiTesFun below spreads 
 	cpfObj : { // What: Create-Picker-Form Object. Why: This is the target/content descriptor for the real Create Picker button. How: This is spread into buiTesFun's own Create Picker step object.
 
 
-		bodEle : <>This creates a new picker directly from this list, respecting the group, type and conditional filters if they are used. This concludes the Data page tutorial, click Done when you are ready.</>,
 		selStr : '[data-element-name-hook~="datCreBut"]', // What: Selector String. Why: This step highlights the real Create Picker button at the bottom of the list. How: GuiTouCom spotlights whatever this selector matches.
-		titStr : 'Create New Picker'
+		titStr : 'Create New Picker',
+
+		bodEle : <>This creates a new picker directly from this list, respecting the group, type and conditional filters if they are used. This concludes the Data page tutorial, click Done when you are ready.</>
 
 
 	},
@@ -93,9 +94,10 @@ const DAT_TAR_OBJ = { // What: Data Target Object. Why: buiTesFun below spreads 
 	pfsObj : { // What: Pickers-Filter-Selection Object. Why: This is the target/content descriptor for the real scope-tabs row. How: This is spread into buiTesFun's own Show Filter step object.
 
 
-		bodEle : <>This will allow you to <b>further narrow exactly what you want to view and edit</b>.</>,
 		selStr : '[data-element-name-hook~="scoTabDiv"] [data-element-name-hook~="scoTabBut"]', // What: Selector String. Why: This step highlights the whole scope-tabs row. How: GuiTouCom spotlights whatever this selector matches.
-		titStr : 'Show Filter'
+		titStr : 'Show Filter',
+
+		bodEle : <>This will allow you to <b>further narrow exactly what you want to view and edit</b>.</>
 
 
 	},
@@ -103,9 +105,10 @@ const DAT_TAR_OBJ = { // What: Data Target Object. Why: buiTesFun below spreads 
 	pgfObj : { // What: Picker-Group-Filter Object. Why: This is the target/content descriptor for the real Group Filter pills. How: This is spread into buiTesFun's own Group Filter step object.
 
 
-		bodEle : <>This will allow you to <b>filter the pickers row below by group</b>, which is extremely useful if you have created a lot of pickers.</>,
 		selStr : '[data-element-name-hook~="groFilDiv"] [data-element-name-hook~="filPilBut"]', // What: Selector String. Why: This step highlights the Group Filter pills specifically. How: GuiTouCom spotlights whatever this selector matches.
-		titStr : 'Group Filter'
+		titStr : 'Group Filter',
+
+		bodEle : <>This will allow you to <b>filter the pickers row below by group</b>, which is extremely useful if you have created a lot of pickers.</>
 
 
 	},
@@ -113,9 +116,10 @@ const DAT_TAR_OBJ = { // What: Data Target Object. Why: buiTesFun below spreads 
 	pmsObj : { // What: Pickers-Manager-Section Object. Why: This is the target/content descriptor for the real combined picker/Conditionals/Reminders region. How: This is spread into buiTesFun's own View and Edit Pickers step object.
 
 
-		bodEle : <>This is where you can <b>view and edit all of your pickers, as well as their containing items</b>. You can also create new picker items. Feel free to explore this section yourself. Click Next when you are ready to move on.</>,
 		selStr : '[data-element-name-hook~="datLisDiv"] > [data-element-name-hook~="datCatSec"]', // What: Selector String. Why: This step highlights every picker/Conditionals/Reminders card as one combined region. How: GuiTouCom spotlights every element this selector matches.
-		titStr : 'View and Edit Pickers'
+		titStr : 'View and Edit Pickers',
+
+		bodEle : <>This is where you can <b>view and edit all of your pickers, as well as their containing items</b>. You can also create new picker items. Feel free to explore this section yourself. Click Next when you are ready to move on.</>
 
 
 	},
@@ -123,9 +127,10 @@ const DAT_TAR_OBJ = { // What: Data Target Object. Why: buiTesFun below spreads 
 	ptfObj : { // What: Picker-Type-Filter Object. Why: This is the target/content descriptor for the real Type Filter pills. How: This is spread into buiTesFun's own Type Filter step object.
 
 
-		bodEle : <>This will allow you to <b>further filter the show row below by their type</b>, which combines with the group filter and is extremely useful if you have created a lot of pickers.</>,
 		selStr : '[data-element-name-hook~="typFilDiv"] [data-element-name-hook~="filPilBut"]', // What: Selector String. Why: This step highlights the Type Filter pills specifically. How: GuiTouCom spotlights whatever this selector matches.
-		titStr : 'Type Filter'
+		titStr : 'Type Filter',
+
+		bodEle : <>This will allow you to <b>further filter the show row below by their type</b>, which combines with the group filter and is extremely useful if you have created a lot of pickers.</>
 
 
 	},
@@ -133,9 +138,10 @@ const DAT_TAR_OBJ = { // What: Data Target Object. Why: buiTesFun below spreads 
 	rmsObj : { // What: Reminders-Manager-Section Object. Why: This is the target/content descriptor for the real Reminders manager section. How: This is spread into buiTesFun's own View and Edit Reminders step object.
 
 
-		bodEle : <>This is where you can <b>view and edit all of your reminders, as well as create new ones</b>. Feel free to explore this section yourself. Click Next when you are ready to move on.</>,
 		selStr : '[data-element-name-hook~="remCatSec"]', // What: Selector String. Why: This step highlights the whole Reminders manager section. How: GuiTouCom spotlights whatever this selector matches.
-		titStr : 'View and Edit Reminders'
+		titStr : 'View and Edit Reminders',
+
+		bodEle : <>This is where you can <b>view and edit all of your reminders, as well as create new ones</b>. Feel free to explore this section yourself. Click Next when you are ready to move on.</>
 
 
 	}
@@ -201,11 +207,12 @@ const PIC_TAR_OBJ = { // What: Pickers Target Object. Why: buiTesFun below sprea
 	atlObj : { // What: Add-Todo-List Object. Why: This is the target/content descriptor for the real Send to Today button. How: This is spread into buiTesFun's own Add To Todo List step object.
 
 
-		bodEle    : <>The "Send to Today" button will <b>add the manually generated pick to your todo list on the Today page</b>. Go ahead and click the "Send to Today" button now to see how this works.</>,
-		cliSelStr : '[data-element-name-hook~="picSenBut"]', // What: Click Selector String. Why: The cirBoo guard must stay scoped to Send to Today specifically, not any disabled sibling sharing the widened box. How: This is read by the click-guard/cirBoo logic separately from selStr.
+		cliSelStr : '[data-element-name-hook~="picSenBut"]',                                                                     // What: Click Selector String. Why: The cirBoo guard must stay scoped to Send to Today specifically, not any disabled sibling sharing the widened box. How: This is read by the click-guard/cirBoo logic separately from selStr.
 		pulSelStr : '[data-element-name-hook~="picSenBut"]:not([data-pick-sent-active])',
 		selStr    : '[data-element-name-hook~="picSenBut"]:not([data-pick-sent-active]), [data-element-name-hook~="picRunDiv"]', // What: Selector String. Why: This step highlights the real Send to Today button, falling back to framing the whole stage once it's sent. How: GuiTouCom spotlights the first alternative that matches.
-		titStr    : 'Add to Todo List'
+		titStr    : 'Add to Todo List',
+
+		bodEle : <>The "Send to Today" button will <b>add the manually generated pick to your todo list on the Today page</b>. Go ahead and click the "Send to Today" button now to see how this works.</>
 
 
 	},
@@ -213,9 +220,10 @@ const PIC_TAR_OBJ = { // What: Pickers Target Object. Why: buiTesFun below sprea
 	cnpObj : { // What: Create-New-Pickers Object. Why: This is the target/content descriptor for the real Add New Picker tab. How: This is spread into buiTesFun's own Create New Pickers step object.
 
 
-		bodEle : <>The "Add New Picker" button will <b>open up a form that allows you to create new pickers</b>. This will not be included as part of the tutorial, but if you want to learn more then please do any one of the picker tutorials after this is finished.</>,
 		selStr : ':is([data-element-name-hook~="picAddBut"], [data-element-name-hook~="picAddSpa"])', // What: Selector String. Why: This step highlights the real "Add New Picker" tab. How: GuiTouCom spotlights whatever this selector matches.
-		titStr : 'Create New Pickers'
+		titStr : 'Create New Pickers',
+
+		bodEle : <>The "Add New Picker" button will <b>open up a form that allows you to create new pickers</b>. This will not be included as part of the tutorial, but if you want to learn more then please do any one of the picker tutorials after this is finished.</>
 
 
 	},
@@ -223,9 +231,10 @@ const PIC_TAR_OBJ = { // What: Pickers Target Object. Why: buiTesFun below sprea
 	epsObj : { // What: Edit-Picker-Settings Object. Why: This is the target/content descriptor for the real Edit Picker button. How: This is spread into buiTesFun's own Edit Picker step object.
 
 
-		bodEle : <>This opens the same form used to create a picker, pre-filled with this picker's current settings. You can <b>adjust its name, group, type, daily generator schedule, or conditional attachment</b>. Its items aren&rsquo;t edited here, but you can use this picker's own item list below or the Data tab for that.</>,
 		selStr : '[data-element-name-hook~="picEdiBut"]', // What: Selector String. Why: This step highlights the real Edit Picker button. How: GuiTouCom spotlights whatever this selector matches.
-		titStr : 'Edit Picker'
+		titStr : 'Edit Picker',
+
+		bodEle : <>This opens the same form used to create a picker, pre-filled with this picker's current settings. You can <b>adjust its name, group, type, daily generator schedule, or conditional attachment</b>. Its items aren&rsquo;t edited here, but you can use this picker's own item list below or the Data tab for that.</>
 
 
 	},
@@ -233,11 +242,12 @@ const PIC_TAR_OBJ = { // What: Pickers Target Object. Why: buiTesFun below sprea
 	mpgObj : { // What: Manual-Pick-Generation Object. Why: This is the target/content descriptor for the real Pick One button. How: This is spread into buiTesFun's own Manual Generation step object.
 
 
-		bodEle    : <>The "Pick One" button will <b>allow you to run a manual pick generation for your selected picker</b>, so that you do not have to completely rely on the todo list's auto generation feature on the Today page. Click the "Pick One" button now to see how this works.</>,
-		cliSelStr : '[data-element-name-hook~="picOneBut"]', // What: Click Selector String. Why: The cirBoo guard must stay scoped to the button specifically even once the fallback widens the highlight. How: This is read by the click-guard/cirBoo logic separately from selStr.
+		cliSelStr : '[data-element-name-hook~="picOneBut"]',                                                       // What: Click Selector String. Why: The cirBoo guard must stay scoped to the button specifically even once the fallback widens the highlight. How: This is read by the click-guard/cirBoo logic separately from selStr.
 		pulSelStr : '[data-element-name-hook~="picOneBut"]:not(:disabled)',
 		selStr    : '[data-element-name-hook~="picOneBut"]:not(:disabled), [data-element-name-hook~="picRunDiv"]', // What: Selector String. Why: This step highlights the idle Pick One button, falling back to framing the whole stage once it goes busy. How: GuiTouCom spotlights the first alternative that matches.
-		titStr    : 'Manual Generation'
+		titStr    : 'Manual Generation',
+
+		bodEle : <>The "Pick One" button will <b>allow you to run a manual pick generation for your selected picker</b>, so that you do not have to completely rely on the todo list's auto generation feature on the Today page. Click the "Pick One" button now to see how this works.</>
 
 
 	},
@@ -245,9 +255,10 @@ const PIC_TAR_OBJ = { // What: Pickers Target Object. Why: buiTesFun below sprea
 	pgfObj : { // What: Picker-Group-Filter Object. Why: This is the target/content descriptor for the real Group Filter pills. How: This is spread into buiTesFun's own Group Filter step object.
 
 
-		bodEle : <>This will allow you to <b>filter the pickers row below by their group</b>, which is extremely useful if you have created a lot of pickers.</>,
 		selStr : '[data-element-name-hook~="groFilDiv"] [data-element-name-hook~="filPilBut"]', // What: Selector String. Why: This step highlights the Group Filter pills specifically. How: GuiTouCom spotlights whatever this selector matches.
-		titStr : 'Group Filter'
+		titStr : 'Group Filter',
+
+		bodEle : <>This will allow you to <b>filter the pickers row below by their group</b>, which is extremely useful if you have created a lot of pickers.</>
 
 
 	},
@@ -255,9 +266,10 @@ const PIC_TAR_OBJ = { // What: Pickers Target Object. Why: buiTesFun below sprea
 	piaObj : { // What: Picker-Item-Add Object. Why: This is the target/content descriptor for the real Add Item button. How: This is spread into buiTesFun's own Add Picker Item step object.
 
 
-		bodEle : <>The "Add Item" button will <b>allow you to add new items to the selected picker's list of items</b>. This button is disabled for this tutorial. This concludes the Pickers page tutorial, click Done when you are ready.</>,
 		selStr : '[data-element-name-hook~="iteAddBut"]', // What: Selector String. Why: This step highlights the real Add Item button. How: GuiTouCom spotlights whatever this selector matches.
-		titStr : 'Add Picker Item'
+		titStr : 'Add Picker Item',
+
+		bodEle : <>The "Add Item" button will <b>allow you to add new items to the selected picker's list of items</b>. This button is disabled for this tutorial. This concludes the Pickers page tutorial, click Done when you are ready.</>
 
 
 	},
@@ -265,9 +277,10 @@ const PIC_TAR_OBJ = { // What: Pickers Target Object. Why: buiTesFun below sprea
 	pivObj : { // What: Picker-Items-View Object. Why: This is the target/content descriptor for the picker's own item pool. How: This is spread into buiTesFun's own Picker Items step object.
 
 
-		bodEle : <>Here you can <b>view all items in this picker's pool</b>. You can see a given items values, if applicable, as well as the <b>Send to Today, Edit and Delete buttons</b>. These buttons are disabled for this tutorial.</>,
 		selStr : '[data-element-name-hook~="pooIteDiv"]', // What: Selector String. Why: This step highlights the whole item pool, excluding the Add Item button. How: GuiTouCom spotlights whatever this selector matches.
-		titStr : 'Picker Items'
+		titStr : 'Picker Items',
+
+		bodEle : <>Here you can <b>view all items in this picker's pool</b>. You can see a given items values, if applicable, as well as the <b>Send to Today, Edit and Delete buttons</b>. These buttons are disabled for this tutorial.</>
 
 
 	},
@@ -275,9 +288,10 @@ const PIC_TAR_OBJ = { // What: Pickers Target Object. Why: buiTesFun below sprea
 	ptfObj : { // What: Picker-Type-Filter Object. Why: This is the target/content descriptor for the real Type Filter pills. How: This is spread into buiTesFun's own Type Filter step object.
 
 
-		bodEle : <>This will allow you to <b>further filter the pickers row below by their type</b>, which combines with the previous group filter and is extremely useful if you have created a lot of pickers.</>,
 		selStr : '[data-element-name-hook~="typFilDiv"] [data-element-name-hook~="filPilBut"]', // What: Selector String. Why: This step highlights the Type Filter pills specifically. How: GuiTouCom spotlights whatever this selector matches.
-		titStr : 'Type Filter'
+		titStr : 'Type Filter',
+
+		bodEle : <>This will allow you to <b>further filter the pickers row below by their type</b>, which combines with the previous group filter and is extremely useful if you have created a lot of pickers.</>
 
 
 	},
@@ -285,9 +299,10 @@ const PIC_TAR_OBJ = { // What: Pickers Target Object. Why: buiTesFun below sprea
 	spsObj : { // What: Specific-Picker-Selection Object. Why: This is the target/content descriptor for selecting one specific picker's own tab. How: This is spread into buiTesFun's own Picker Selection step object.
 
 
-		bodEle : <>This will <b>allow you to select a specific picker</b>, in order to initiate a manual picker generation as well as edit or delete its items.</>,
 		selStr : '[data-element-name-hook~="picTabDiv"] [data-element-name-hook~="picTabBut"]', // What: Selector String. Why: This step highlights every existing picker's own tab, excluding the Add tab. How: GuiTouCom spotlights whatever this selector matches.
-		titStr : 'Picker Selection'
+		titStr : 'Picker Selection',
+
+		bodEle : <>This will <b>allow you to select a specific picker</b>, in order to initiate a manual picker generation as well as edit or delete its items.</>
 
 
 	}
@@ -344,9 +359,10 @@ const SET_TAR_OBJ = { // What: Settings Target Object. Why: buiTesFun below spre
 	aboObj : { // What: About Object. Why: This is the target/content descriptor for the real About section. How: This is spread into buiTesFun's own About step object.
 
 
-		bodEle : <>This is where you can find information about this app and its developer, replay the welcome tour and all of these tutorials at any time, and <b>contact the developer if you have any problems or suggestions</b>.</>,
 		selStr : '[data-element-name-hook~="setAboSec"]', // What: Selector String. Why: This step highlights the whole About section. How: GuiTouCom spotlights whatever this selector matches.
-		titStr : 'About Ease My Life'
+		titStr : 'About Ease My Life',
+
+		bodEle : <>This is where you can find information about this app and its developer, replay the welcome tour and all of these tutorials at any time, and <b>contact the developer if you have any problems or suggestions</b>.</>
 
 
 	},
@@ -354,9 +370,10 @@ const SET_TAR_OBJ = { // What: Settings Target Object. Why: buiTesFun below spre
 	appObj : { // What: Appearance Object. Why: This is the target/content descriptor for the real Appearance section. How: This is spread into buiTesFun's own Appearance step object.
 
 
-		bodEle : <>This is where you can <b>customize the app's look and feel</b>: light, dark and custom theme colors, completion celebration animations, picker pick animations, and tab bar placement.</>,
 		selStr : '[data-element-name-hook~="setAppSec"]', // What: Selector String. Why: This step highlights the whole Appearance section. How: GuiTouCom spotlights whatever this selector matches.
-		titStr : 'App Customization'
+		titStr : 'App Customization',
+
+		bodEle : <>This is where you can <b>customize the app's look and feel</b>: light, dark and custom theme colors, completion celebration animations, picker pick animations, and tab bar placement.</>
 
 
 	},
@@ -364,9 +381,10 @@ const SET_TAR_OBJ = { // What: Settings Target Object. Why: buiTesFun below spre
 	daiObj : { // What: Daily Object. Why: This is the target/content descriptor for the real Daily Generator section. How: This is spread into buiTesFun's own Daily Generator step object.
 
 
-		bodEle : <>This is where you can <b>control the daily generator</b>: turn auto generation on or off, what time it runs, and enabling notifications for when it does.</>,
 		selStr : '[data-element-name-hook~="setDaiSec"]', // What: Selector String. Why: This step highlights the whole Daily Generator section. How: GuiTouCom spotlights whatever this selector matches.
-		titStr : 'Daily Generator'
+		titStr : 'Daily Generator',
+
+		bodEle : <>This is where you can <b>control the daily generator</b>: turn auto generation on or off, what time it runs, and enabling notifications for when it does.</>
 
 
 	},
@@ -374,9 +392,10 @@ const SET_TAR_OBJ = { // What: Settings Target Object. Why: buiTesFun below spre
 	datObj : { // What: Data Object. Why: This is the target/content descriptor for the real Data Control section. How: This is spread into buiTesFun's own Data Control step object.
 
 
-		bodEle : <>This is where you can protect your data from browser deletion, <b>install the app directly to your device</b>, back up your data (export), restore your data (import), or erase all of your data.</>,
 		selStr : '[data-element-name-hook~="setDatSec"]', // What: Selector String. Why: This step highlights the whole Data Control section. How: GuiTouCom spotlights whatever this selector matches.
-		titStr : 'Data Control'
+		titStr : 'Data Control',
+
+		bodEle : <>This is where you can protect your data from browser deletion, <b>install the app directly to your device</b>, back up your data (export), restore your data (import), or erase all of your data.</>
 
 
 	},
@@ -384,9 +403,10 @@ const SET_TAR_OBJ = { // What: Settings Target Object. Why: buiTesFun below spre
 	holObj : { // What: Holidays Object. Why: This is the target/content descriptor for the real Holiday Controls section. How: This is spread into buiTesFun's own Holiday Controls step object.
 
 
-		bodEle : <>This is where you can <b>toggle which holiday observances that the pickers and reminders option uses</b>. You can even add your own custom holidays, like your birthday!</>,
 		selStr : '[data-element-name-hook~="setHolSec"]', // What: Selector String. Why: This step highlights the whole Holiday Controls section. How: GuiTouCom spotlights whatever this selector matches.
-		titStr : 'Holiday Controls'
+		titStr : 'Holiday Controls',
+
+		bodEle : <>This is where you can <b>toggle which holiday observances that the pickers and reminders option uses</b>. You can even add your own custom holidays, like your birthday!</>
 
 
 	},
@@ -394,9 +414,10 @@ const SET_TAR_OBJ = { // What: Settings Target Object. Why: buiTesFun below spre
 	legObj : { // What: Legal Object. Why: This is the target/content descriptor for the real Legal section. How: This is spread into buiTesFun's own Legal step object.
 
 
-		bodEle : <>This is where you can <b>view the Privacy Policy and Terms of Service</b>. This concludes the Settings page tutorial, click Done when you are ready.</>,
 		selStr : '[data-element-name-hook~="setLegSec"]', // What: Selector String. Why: This step highlights the whole Legal section. How: GuiTouCom spotlights whatever this selector matches.
-		titStr : 'Legal Information'
+		titStr : 'Legal Information',
+
+		bodEle : <>This is where you can <b>view the Privacy Policy and Terms of Service</b>. This concludes the Settings page tutorial, click Done when you are ready.</>
 
 
 	}
@@ -446,9 +467,10 @@ const STA_TAR_OBJ = { // What: Stats Target Object. Why: buiTesFun below spreads
 	hemObj : { // What: Heatmap Object. Why: This is the target/content descriptor for the real activity heatmap card. How: This is spread into buiTesFun's own Heatmap step object.
 
 
-		bodEle : <>This visualizes your completed activity over time, with <b>each day shaded by how much you got done</b>. You can click on any day for more details. Click Next when you are ready to advance to the next step.</>,
 		selStr : '[data-element-name-hook~="heaMapDiv"]', // What: Selector String. Why: This step highlights the whole activity heatmap card. How: GuiTouCom spotlights whatever this selector matches.
-		titStr : 'Activity Heatmap'
+		titStr : 'Activity Heatmap',
+
+		bodEle : <>This visualizes your completed activity over time, with <b>each day shaded by how much you got done</b>. You can click on any day for more details. Click Next when you are ready to advance to the next step.</>
 
 
 	},
@@ -456,9 +478,10 @@ const STA_TAR_OBJ = { // What: Stats Target Object. Why: buiTesFun below spreads
 	pbvObj : { // What: Picker-Breakdown-View Object. Why: This is the target/content descriptor for the real picker breakdown card. How: This is spread into buiTesFun's own Picker Breakdown step object.
 
 
-		bodEle : <>Once a specific picker is selected, its individual items are broken down here. You can <b>view things like pick count, pick frequency, last picked date</b> and others. This concludes the Stats page tutorial, click Done when you are ready.</>,
 		selStr : '[data-element-name-hook~="breCarDiv"]', // What: Selector String. Why: This step highlights the whole picker breakdown card. How: GuiTouCom spotlights whatever this selector matches.
-		titStr : 'Picker Breakdown'
+		titStr : 'Picker Breakdown',
+
+		bodEle : <>Once a specific picker is selected, its individual items are broken down here. You can <b>view things like pick count, pick frequency, last picked date</b> and others. This concludes the Stats page tutorial, click Done when you are ready.</>
 
 
 	},
@@ -466,9 +489,10 @@ const STA_TAR_OBJ = { // What: Stats Target Object. Why: buiTesFun below spreads
 	pfsObj : { // What: Pickers-Filter-Selection Object. Why: This is the target/content descriptor for the real scope-tabs row. How: This is spread into buiTesFun's own Show Filter step object.
 
 
-		bodEle : <>This will allow you to <b>narrow your selection to specific pickers, reminders or conditionals</b>, or you can view everything all at once.</>,
 		selStr : '[data-element-name-hook~="scoTabDiv"] [data-element-name-hook~="scoTabBut"]', // What: Selector String. Why: This step highlights the whole scope-tabs row. How: GuiTouCom spotlights whatever this selector matches.
-		titStr : 'Show Filter'
+		titStr : 'Show Filter',
+
+		bodEle : <>This will allow you to <b>narrow your selection to specific pickers, reminders or conditionals</b>, or you can view everything all at once.</>
 
 
 	},
@@ -476,9 +500,10 @@ const STA_TAR_OBJ = { // What: Stats Target Object. Why: buiTesFun below spreads
 	pgfObj : { // What: Picker-Group-Filter Object. Why: This is the target/content descriptor for the real Group Filter pills. How: This is spread into buiTesFun's own Group Filter step object.
 
 
-		bodEle : <>This will allow you to <b>filter the pickers row below by group</b>, which is extremely useful if you have created a lot of pickers.</>,
 		selStr : '[data-element-name-hook~="groFilDiv"] [data-element-name-hook~="filPilBut"]', // What: Selector String. Why: This step highlights the Group Filter pills specifically. How: GuiTouCom spotlights whatever this selector matches.
-		titStr : 'Group Filter'
+		titStr : 'Group Filter',
+
+		bodEle : <>This will allow you to <b>filter the pickers row below by group</b>, which is extremely useful if you have created a lot of pickers.</>
 
 
 	},
@@ -486,9 +511,10 @@ const STA_TAR_OBJ = { // What: Stats Target Object. Why: buiTesFun below spreads
 	ptfObj : { // What: Picker-Type-Filter Object. Why: This is the target/content descriptor for the real Type Filter pills. How: This is spread into buiTesFun's own Type Filter step object.
 
 
-		bodEle : <>This will allow you to <b>further filter the show row below by their type</b>, which combines with the previous group filter and is extremely useful if you have created a lot of pickers.</>,
 		selStr : '[data-element-name-hook~="typFilDiv"] [data-element-name-hook~="filPilBut"]', // What: Selector String. Why: This step highlights the Type Filter pills specifically. How: GuiTouCom spotlights whatever this selector matches.
-		titStr : 'Type Filter'
+		titStr : 'Type Filter',
+
+		bodEle : <>This will allow you to <b>further filter the show row below by their type</b>, which combines with the previous group filter and is extremely useful if you have created a lot of pickers.</>
 
 
 	},
@@ -496,9 +522,10 @@ const STA_TAR_OBJ = { // What: Stats Target Object. Why: buiTesFun below spreads
 	trfObj : { // What: Time-Range-Filter Object. Why: This is the target/content descriptor for the real Range Filter pills. How: This is spread into buiTesFun's own Range Filter step object.
 
 
-		bodEle : <>This will allow you to further <b>narrow your selection by date range</b>, with ranges from 1 week to 1 year to all time.</>,
 		selStr : '[data-element-name-hook~="ranPilDiv"] [data-element-name-hook~="ranPilBut"]', // What: Selector String. Why: This step highlights the Range Filter pills specifically. How: GuiTouCom spotlights whatever this selector matches.
-		titStr : 'Range Filter'
+		titStr : 'Range Filter',
+
+		bodEle : <>This will allow you to further <b>narrow your selection by date range</b>, with ranges from 1 week to 1 year to all time.</>
 
 
 	}
@@ -551,9 +578,10 @@ const TOD_TAR_OBJ = { // What: Today Target Object. Why: buiTesFun below spreads
 	emfObj : { // What: Edit-Mode-Feature Object. Why: This is the target/content descriptor for the real Edit Mode control. How: This is spread into buiTesFun's own Edit Mode step object.
 
 
-		bodEle : <>The "Edit Mode" button will allow you to both <b>rearrange the positions of the groups and items, as well as rename the groups</b>. Go ahead and click the "Edit Mode" button now.</>,
 		selStr : '[data-element-name-hook~="ediRaiBut"], [data-element-name-hook~="fooEdiBut"]', // What: Selector String. Why: This step highlights whichever Edit Mode control is actually visible at the current width. How: GuiTouCom spotlights the first alternative that matches.
-		titStr : 'Edit Mode'
+		titStr : 'Edit Mode',
+
+		bodEle : <>The "Edit Mode" button will allow you to both <b>rearrange the positions of the groups and items, as well as rename the groups</b>. Go ahead and click the "Edit Mode" button now.</>
 
 
 	},
@@ -561,9 +589,10 @@ const TOD_TAR_OBJ = { // What: Today Target Object. Why: buiTesFun below spreads
 	gghObj : { // What: Group-Grip-Handle Object. Why: This is the target/content descriptor for the real group drag handle. How: This is spread into buiTesFun's own Movable Icon step object.
 
 
-		bodEle : <>This will <b>allow you to move an entire group section to a different position in the todo list or move item positions within a group’s section</b>. Just click or press on it, hold it and move it up or down. You can try it yourself now. Click Next when you are ready to move on.</>,
 		selStr : '[data-element-name-hook~="remGroSec"] [data-element-name-hook~="groGriSpa"]', // What: Selector String. Why: This step highlights the Reminders section's own drag handle specifically. How: GuiTouCom spotlights whatever this selector matches.
-		titStr : 'Movable Icon'
+		titStr : 'Movable Icon',
+
+		bodEle : <>This will <b>allow you to move an entire group section to a different position in the todo list or move item positions within a group’s section</b>. Just click or press on it, hold it and move it up or down. You can try it yourself now. Click Next when you are ready to move on.</>
 
 
 	},
@@ -571,9 +600,10 @@ const TOD_TAR_OBJ = { // What: Today Target Object. Why: buiTesFun below spreads
 	gnlObj : { // What: Group-Navigation-List Object. Why: This is the target/content descriptor for the real group navigation list. How: This is spread into buiTesFun's own List Navigation step object.
 
 
-		bodEle : <>This is the todo list’s navigation, <b>allowing you to jump directly to a group’s section</b>. Over time your list can grow quite long and this helps to quickly move between the different sections of your todo list.</>,
 		selStr : '[data-element-name-hook~="groRaiAsi"] ul', // What: Selector String. Why: This step highlights the group navigation list, excluding Edit Mode. How: GuiTouCom spotlights whatever this selector matches.
-		titStr : 'List Navigation'
+		titStr : 'List Navigation',
+
+		bodEle : <>This is the todo list’s navigation, <b>allowing you to jump directly to a group’s section</b>. Over time your list can grow quite long and this helps to quickly move between the different sections of your todo list.</>
 
 
 	},
@@ -581,9 +611,10 @@ const TOD_TAR_OBJ = { // What: Today Target Object. Why: buiTesFun below spreads
 	prfObj : { // What: Progress-Ring-Feature Object. Why: This is the target/content descriptor for the real progress ring. How: This is spread into buiTesFun's own Progress Ring step object.
 
 
-		bodEle : <>This <b>tracks your current progress of completed / total tasks for today’s todo list</b>. Once filled completely, your Day Streak will increase and the celebration animations will play.</>,
 		selStr : '[data-element-name-hook~="proRinDiv"]', // What: Selector String. Why: This step highlights the real progress ring. How: GuiTouCom spotlights whatever this selector matches.
-		titStr : 'Progress Ring'
+		titStr : 'Progress Ring',
+
+		bodEle : <>This <b>tracks your current progress of completed / total tasks for today’s todo list</b>. Once filled completely, your Day Streak will increase and the celebration animations will play.</>
 
 
 	},
@@ -591,9 +622,10 @@ const TOD_TAR_OBJ = { // What: Today Target Object. Why: buiTesFun below spreads
 	rgiObj : { // What: Rename-Group-Input Object. Why: This is the target/content descriptor for the real group rename input. How: This is spread into buiTesFun's own Rename Group step object.
 
 
-		bodEle : <>This will <b>allow you to change a group’s name</b>. You can go ahead and try it yourself, but once you exit this tutorial the changes will be reverted. This concludes the Today page tutorial, click Done when you are ready.</>,
 		selStr : '[data-element-name-hook~="pagTouSec"] [data-element-name-hook~="groNamInp"]', // What: Selector String. Why: This step highlights the Page Tours group's own rename input. How: GuiTouCom spotlights whatever this selector matches.
-		titStr : 'Rename Group'
+		titStr : 'Rename Group',
+
+		bodEle : <>This will <b>allow you to change a group’s name</b>. You can go ahead and try it yourself, but once you exit this tutorial the changes will be reverted. This concludes the Today page tutorial, click Done when you are ready.</>
 
 
 	}
@@ -758,6 +790,7 @@ const canRenFun = () : void => { // What: Cancel Rename Function. Why: A Back ou
 
 
 	renInpEle.value = pgtNamStr; // What: Input Value Reset. Why: The dispatched 'input' event below must carry the real name, not whatever the user typed. How: This overwrites renInpEle's own value with pgtNamStr.
+
 
 	renInpEle.dispatchEvent( new Event( 'input', { bubbles : true } ) ); // What: Input Event Dispatch. Why: React's own onChange (setDraNamStr) must see this reset value to update its own draft state. How: This dispatches a bubbling native 'input' event off renInpEle.
 
