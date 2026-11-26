@@ -375,7 +375,6 @@ function PagTouCom ( { actIdeStr, actStoObj, onCloTouFun, pagIdeStr, selTabFun, 
 
 
 		buiTs1Fun( touRcdObj.pagStr, sedNeeBoo ? oneRunFun : undefined, 'Next', touRcdObj.labStr ), // What: Step One Call. Why: Every page tour opens on its own nav-button highlight. How: This builds Step 1 with oneRunFun only when sedNeeBoo says it is needed, naming the button by touRcdObj.labStr.
-
 		...buiTesFun( pagIdeStr, actStoObj ) // What: Extra Steps Spread. Why: Every step after Step 1 is page-specific. How: This spreads buiTesFun's own step array for pagIdeStr.
 
 
