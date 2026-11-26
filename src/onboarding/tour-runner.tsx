@@ -716,6 +716,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 	const reaCoaRef = React.useRef< HTMLDivElement | null >( null ); // What: Real Coach Reference. Why: The real, visible coach is also positioned imperatively every frame, same as the spotlight. How: This is attached to the rendered .coaCarDiv div below and written to by plaTarFun.
 	const coaHeiRef = React.useRef( coaHeiNum );                     // What: Coach Height Reference. Why: The position-tracking effect below reads this ref rather than coaHeiNum directly, since that effect's own deps are [curSelStr, curSteNum]: whenever React re-renders without those changing (exactly what happens right after the layout effect below corrects coaHeiNum for a step whose coach differs in height from the one before it), React reuses that effect's ORIGINAL closure rather than the fresher one, permanently freezing whatever coaHeiNum was still stale at that render. How: This is written to on every render, so decResFun always reads the latest measured height regardless of which closure is still live; most visible navigating Back into a step whose coach is taller than the one it is coming from.
 
+
 	coaHeiRef.current = coaHeiNum; // What: Coach Height Reference Sync. Why: This must happen on every render, not just inside an effect, so the very next synchronous read (even before any effect runs) already sees the latest value. How: This assigns coaHeiNum straight into coaHeiRef.current.
 
 
@@ -753,11 +754,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 
 
 	React.useEffect( () => { emlTouObj.set( { touSteNum : curSteNum } ); }, [ curSteNum ] ); // What: Step Publish Effect. Why: Other modules read bus.touSteNum to gate behavior on a specific step index (e.g. the Data tab's disabled-control gates). How: This republishes the touSteNum field whenever curSteNum changes. // What: Effect Dependency Array. Why: This must re-run whenever curSteNum itself changes. How: curSteNum is the exact value being published.
-
-
 	React.useEffect( () => { emlTouObj.set( { touIdeStr : touIdeStr } ); }, [ touIdeStr ] ); // What: Tour Identifier Publish Effect. Why: This lets a consumer that acts only during one tour's specific step tell tours apart, e.g. the Pickers page tour's Add button gate. How: This is never cleared on unmount, like `touSteNum` itself, since touPhaStr, which is cleared, tells a reader whether any tour is up. // What: Effect Dependency Array. Why: This must re-run whenever the touIdeStr prop itself changes. How: touIdeStr is the exact value being published.
-
-
 	React.useEffect( () => { emlTouObj.set( { resTopNum : resTopNum } ); }, [ resTopNum ] ); // What: Reserve Top Publish Effect. Why: This is published on the bus so the active tab (which owns the actual scrollable content) can apply it, since this component only overlays the page and does not own that layout. How: resTopNum itself is set by the position-tracking effect below, decided ONCE per step rather than continuously, see the comment on decResFun there for why. // What: Effect Dependency Array. Why: This must re-run whenever resTopNum itself changes. How: resTopNum is the exact value being published.
 
 
@@ -798,7 +795,6 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 	const curSteObj = steObjArr[ curSteNum ] || null; // What: Current Step Object. Why: A resumed step index that no longer exists (e.g. a stale activeTour left over from before this tour's step count changed) must read as null rather than throw, and the position-tracking effect below bails out to skiTouFun the moment it sees a falsy value here. How: This reads steObjArr at curSteNum, falling back to null.
 
 
-
 	React.useEffect( () => { // What: Tab Sync Effect. Why: Whichever tab a step's target lives on is load-bearing for a resume (there is no previous step to have navigated there) and, since steps never call selTabFun themselves, this is the only thing that switches to a step's tab, forward, back, or resuming alike. How: This switches to the step's own tabStr when a new step opens on a different tab than the active one.
 
 
@@ -827,17 +823,20 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 
 	const curSteRef = React.useRef( curSteObj ); // What: Current Step Reference. Why: Blocking every click during a tour except the coach card and the current step's own highlighted target(s) needs a listener that only needs to exist for as long as this component is mounted, without re-attaching per step. How: This is read fresh on every click rather than closed over stale, since curSteObj is re-evaluated fresh on every render.
 
+
 	curSteRef.current = curSteObj; // What: Current Step Reference Sync. Why: The click-guard effect below reads this ref on every real click, so it must always reflect the LATEST render's curSteObj, not a stale closure. How: This assigns curSteObj into curSteRef.current on every render.
 
 
 
 	const steNumRef = React.useRef( curSteNum ); // What: Step Number Reference. Why: This mirrors curSteRef, but for the raw step NUMBER rather than the step object, used by priActFun's own advSelStr poll below, which needs to notice a step change made for some OTHER reason (Back, Skip) while it was still waiting. How: curSteObj itself is not reliable for that same check, since steps are rebuilt as fresh objects on every render, so curSteRef.current would read as "changed" on the very next unrelated re-render even when the step index never actually moved.
 
+
 	steNumRef.current = curSteNum; // What: Step Number Reference Sync. Why: This must always reflect the LATEST render's curSteNum. How: This assigns curSteNum into steNumRef.current on every render.
 
 
 
 	const mouStaRef = React.useRef( true ); // What: Mounted State Reference. Why: This lets the advSelStr poll (and anything else scheduling a callback beyond this render's own lifetime) notice this component has actually unmounted and stop, rather than firing a state update into the void. How: This starts true and is flipped false by the unmount effect right below.
+
 
 	React.useEffect( () => () => { mouStaRef.current = false; }, [] ); // What: Mounted State Cleanup Effect. Why: The flip must happen exactly once, on this component's own real unmount. How: This returns a cleanup closure with no dependency that could ever re-run it early.
 
@@ -994,7 +993,8 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 
 
 
-			dowEveObj.preventDefault();  // What: Default Prevention. Why: This is what actually stops the browser's own focus transfer. How: This calls preventDefault on the mousedown event.
+			dowEveObj.preventDefault(); // What: Default Prevention. Why: This is what actually stops the browser's own focus transfer. How: This calls preventDefault on the mousedown event.
+
 			dowEveObj.stopPropagation(); // What: Propagation Stop. Why: The mousedown itself must also be kept from reaching whatever it landed on. How: This calls stopPropagation on the mousedown event.
 
 
@@ -1059,7 +1059,8 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 
 			// #region Click Blocking
 
-			cliEveObj.preventDefault();  // What: Default Prevention. Why: An off-target click must never be allowed to do whatever it would normally do underneath the dim. How: This calls preventDefault on the click event.
+			cliEveObj.preventDefault(); // What: Default Prevention. Why: An off-target click must never be allowed to do whatever it would normally do underneath the dim. How: This calls preventDefault on the click event.
+
 			cliEveObj.stopPropagation(); // What: Propagation Stop. Why: The click must also be kept from bubbling to any other listener on the page. How: This calls stopPropagation on the click event.
 
 			// #endregion Click Blocking
@@ -1169,9 +1170,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 
 		actStoObj.setOnbFun( { activeTour : null } ); // What: Active Tour Clear. Why: A finished tour must not still look resBoo to a future mount. How: This overwrites the persisted checkpoint with null.
 
-
 		onFinTouFun(); // What: Finish Callback. Why: The caller needs its own completion hook to fire before this component tears itself down. How: This calls the onFinTouFun prop with no arguments.
-
 
 		todTopFun( actIdeStr, selTabFun ); // What: Today Landing. Why: A finished tour should always end on a pristine Today, regardless of which tab/scroll position its last step left things in. How: This calls the shared todTopFun helper with the current actIdeStr tab and selTabFun.
 
@@ -1271,12 +1270,15 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 		const claSteNum = Math.max( 0, curSteNum - 1 ); // What: Clamp Step Number. Why: Back can never go below the first step. How: This clamps curSteNum - 1 to a floor of 0.
 
 
-
 		if ( onBacTouFun ) { // What: On-Go-Back Guard. Why: Not every caller supplies undo side effects. How: This only runs the suppressed onBacTouFun call when the prop is actually present.
 
 
-			supGuaRef.current = true;  // What: Guard Suppression. Why: onBacTouFun's own synthetic clicks must not be blocked by the guard below, see supGuaRef's own comment above. How: This flips supGuaRef.current on before calling onBacTouFun.
-			onBacTouFun( claSteNum );  // What: On-Go-Back Callback. Why: The caller's own undo side effects must run before the step index actually changes. How: This calls onBacTouFun with the destination step number.
+			supGuaRef.current = true; // What: Guard Suppression. Why: onBacTouFun's own synthetic clicks must not be blocked by the guard below, see supGuaRef's own comment above. How: This flips supGuaRef.current on before calling onBacTouFun.
+
+
+			onBacTouFun( claSteNum ); // What: On-Go-Back Callback. Why: The caller's own undo side effects must run before the step index actually changes. How: This calls onBacTouFun with the destination step number.
+
+
 			supGuaRef.current = false; // What: Guard Suppression Release. Why: The suppression above must only cover onBacTouFun's own synthetic clicks. How: This flips supGuaRef.current back off immediately after the call above returns.
 
 
@@ -1330,8 +1332,12 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 		if ( curSteObj.runFun ) { // What: Run Side Effect Guard. Why: Not every step supplies a side effect. How: This only runs the suppressed curSteObj.runFun() call when the current step actually names one.
 
 
-			supGuaRef.current = true;  // What: Guard Suppression. Why: A runFun() that drives a real click on something outside the CURRENT step's own target (e.g. staging the NEXT step's target on a different part of the page) would otherwise get blocked by the same document-level guard that stops the USER clicking off-target, since curSteRef.current still points at this step (the index has not advanced yet), so a synthetic click landing anywhere else would read as off-target and get preventDefault/stopPropagation'd before its own handler ever runs. How: This flips supGuaRef.current on before calling curSteObj.runFun().
-			curSteObj.runFun();        // What: Run Callback. Why: The step's own declared side effect must actually execute. How: This calls curSteObj.runFun() with no arguments.
+			supGuaRef.current = true; // What: Guard Suppression. Why: A runFun() that drives a real click on something outside the CURRENT step's own target (e.g. staging the NEXT step's target on a different part of the page) would otherwise get blocked by the same document-level guard that stops the USER clicking off-target, since curSteRef.current still points at this step (the index has not advanced yet), so a synthetic click landing anywhere else would read as off-target and get preventDefault/stopPropagation'd before its own handler ever runs. How: This flips supGuaRef.current on before calling curSteObj.runFun().
+
+
+			curSteObj.runFun(); // What: Run Callback. Why: The step's own declared side effect must actually execute. How: This calls curSteObj.runFun() with no arguments.
+
+
 			supGuaRef.current = false; // What: Guard Suppression Release. Why: The suppression above must only cover runFun()'s own synthetic clicks. How: This flips supGuaRef.current back off immediately after the call above returns.
 
 
@@ -1383,7 +1389,6 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 			const begSteNum = curSteNum; // What: Began Step Number. Why: The poll below checks the LIVE step number (via steNumRef, not this closure's own curSteNum) on each frame, so if the user goes Back/Skip in the meantime this can notice and bail out instead of firing a stale advance() later. How: This snapshots curSteNum at the moment the poll starts.
 
 
-
 			const polTarFun = () => { // What: Poll Target Function. Why: Each frame needs to check whether the async work has produced its own next-step target yet, without ever running past this component's own unmount or a step change made for some other reason. How: This bails out via mouStaRef/steNumRef, otherwise checks finTarFun(curSteObj.advSelStr) and either advances or schedules another frame.
 
 
@@ -1399,7 +1404,6 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 			};
 
 
-
 			requestAnimationFrame( polTarFun ); // What: Poll Start. Why: The very first check should also wait a frame, consistent with every later one. How: This schedules the first call to polTarFun.
 
 
@@ -1409,7 +1413,6 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 
 
 			const begSteNum = curSteNum; // What: Began Step Number. Why: Same staleness guard as advSelStr's own poll above, for the same reason (a Back/Skip during the wait should not fire a stale advance() once the timer finally elapses). How: This snapshots curSteNum at the moment the timer starts.
-
 
 
 			setTimeout( () => { // What: Advance Delay Timer. Why: The confirmation animation's own fixed duration must actually elapse before advancing. How: This waits curSteObj.advDelNum milliseconds, then checks staleness before calling advSteFun.
@@ -1455,7 +1458,8 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 		// #region Step Reset
 
 		setCurRecObj( null ); // What: Rect Reset. Why: The previous step's own position must not paint under new text. How: This drops curRecObj back to null the instant the step changes.
-		setResTopNum( 0 );    // What: Reserve Reset. Why: The previous step's own reserve need (computed below from fresh measurements) may well be different, and starting from zero avoids the new target's very first measurement already reflecting stale leftover padding. How: This drops resTopNum back to 0 the instant the step changes.
+
+		setResTopNum( 0 ); // What: Reserve Reset. Why: The previous step's own reserve need (computed below from fresh measurements) may well be different, and starting from zero avoids the new target's very first measurement already reflecting stale leftover padding. How: This drops resTopNum back to 0 the instant the step changes.
 
 		// #endregion Step Reset
 
@@ -1717,6 +1721,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 
 				const desTopNum = safTopFun( { forCoaBoo : true } ) + rhyPixFun( 'm01' ) + coaHeiRef.current + rhyPixFun( 'bas' ); // What: Desired Top Number. Why: This is exactly where the target's own top edge should land. How: This adds the coach's own floor, its small-step margin, its current measured height, and a base-step gap. // Vertical Rhythm Base Minus 1 = 11px, Vertical Rhythm Base ~= 14.572px
 
+
 				scrAmoFun( curScrEle, tarRecObj.top - desTopNum ); // What: Scroll By Desired Delta. Why: The scroller needs to move by exactly the gap between the target's own current top and its desired top. How: This calls scrAmoFun with that difference.
 
 
@@ -1743,9 +1748,9 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 
 
 
+			const hasPrdBoo = prdTopNum != null; // What: Has Predicted Boolean. Why: Only a target that is about to be scrolled has a predicted landing position to check. How: This checks prdTopNum is not null.
 			const notCatBoo = !curSteObj.catBoo; // What: Not Coach-At-Top Boolean. Why: A coach-at-top step never reserves space. How: This negates curSteObj's own catBoo flag.
 			const notDecBoo = !resDecBoo;        // What: Not Decided Boolean. Why: The reserve decision must only ever happen once per step. How: This negates resDecBoo.
-			const hasPrdBoo = prdTopNum != null; // What: Has Predicted Boolean. Why: Only a target that is about to be scrolled has a predicted landing position to check. How: This checks prdTopNum is not null.
 
 			const resPrdBoo = notCatBoo && notDecBoo && hasPrdBoo; // What: Reserve Predict Boolean. Why: The reserve prediction below only applies when all 3 checks above hold. How: This ANDs the 3 checks above.
 
@@ -1765,8 +1770,8 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 					resDecBoo = true;                           // What: Reserve Decided Commit. Why: This decision must only ever happen once per step. How: This flips resDecBoo to true so neither this branch nor decResFun's own later check re-decides it.
 					resAmoNum = coaHeiNum + rhyPixFun( 'p04' ); // What: Reserve Amount Commit. Why: The reserved space must be generous enough to fit the coach's own full height plus a comfortable gap. How: This sets resAmoNum to the coach's own height plus a fixed p04 step. // Vertical Rhythm Base Plus 4 ~= 44.876px
 
-					setResTopNum( resAmoNum ); // What: Reserve Top Commit. Why: The active tab reads this off the bus to pad its own content. How: This publishes resAmoNum into React state, which the Reserve Top Publish Effect above forwards onto the bus.
 
+					setResTopNum( resAmoNum ); // What: Reserve Top Commit. Why: The active tab reads this off the bus to pad its own content. How: This publishes resAmoNum into React state, which the Reserve Top Publish Effect above forwards onto the bus.
 
 					requestAnimationFrame( () => briTarFun() ); // What: Reserve Retry. Why: The padding has not rendered yet (React has not re-committed), so the retry must wait a real frame to measure the actual, already-reserved layout instead of guessing at it. How: This re-calls briTarFun on the next animation frame.
 
@@ -1792,7 +1797,6 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 		};
 
 		// #endregion briTarFun
-
 
 
 		briTarFun(); // What: Initial Bring Call. Why: The target needs bringing into view once as soon as the step opens. How: This calls briTarFun for the first time; later calls come from the per-frame loop below and from briTarFun's own reserve retry.
@@ -1950,6 +1954,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 
 				const spoStyObj = spoEleRef.current.style; // What: Spotlight Style Object. Why: The values below must actually be written onto the real DOM element. How: This reads spoEleRef.current's own live CSSStyleDeclaration.
 
+
 				spoStyObj.height = ( tarRecObj.height + spoPadNum * 2 ) + 'px'; // What: Spotlight Height Write. Why: The spot must grow by spoPadNum on both the top and bottom. How: This writes the inline height directly.
 				spoStyObj.left   = ( tarRecObj.left - spoPadNum ) + 'px';       // What: Spotlight Left Write. Why: The spot must sit spoPadNum outside the target's own left edge. How: This writes the inline left directly.
 				spoStyObj.top    = ( tarRecObj.top - spoPadNum ) + 'px';        // What: Spotlight Top Write. Why: The spot must sit spoPadNum outside the target's own top edge. How: This writes the inline top directly.
@@ -1969,9 +1974,13 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 				const coaLayObj = coaLayFun( tarRecObj, coaHeiRef.current, coaWidNum, vieWidNum, vieHeiNum ); // What: Coach Layout Object. Why: This is the single shared placement math also used by the render function's own first-paint fallback. How: This calls coaLayFun with the current target rect, the coach's own latest measured height, and the current viewport/coach sizes.
 				const coaStyObj = reaCoaRef.current.style;                                                    // What: Coach Style Object. Why: The layout above must actually be written onto the real DOM element. How: This reads reaCoaRef.current's own live CSSStyleDeclaration.
 
-				coaStyObj.left = coaLayObj.left + 'px';                                                                // What: Coach Left Write. Why: The coach must move to exactly where coaLayFun decided. How: This writes the inline left directly.
-				coaStyObj.top  = coaLayObj.top + 'px';                                                                 // What: Coach Top Write. Why: The coach must move to exactly where coaLayFun decided. How: This writes the inline top directly.
-				coaStyObj.setProperty( '--coa-arr-off', arrHorFun( tarRecObj, coaLayObj.left, coaWidNum ) + 'px' );    // What: Arrow X Custom Property Write. Why: The coach's own CSS arrow reads this custom property to stay centered on the target. How: This sets --coa-arr-off to the freshly computed arrow offset.
+
+				coaStyObj.left = coaLayObj.left + 'px'; // What: Coach Left Write. Why: The coach must move to exactly where coaLayFun decided. How: This writes the inline left directly.
+				coaStyObj.top  = coaLayObj.top + 'px';  // What: Coach Top Write. Why: The coach must move to exactly where coaLayFun decided. How: This writes the inline top directly.
+
+
+				coaStyObj.setProperty( '--coa-arr-off', arrHorFun( tarRecObj, coaLayObj.left, coaWidNum ) + 'px' ); // What: Arrow X Custom Property Write. Why: The coach's own CSS arrow reads this custom property to stay centered on the target. How: This sets --coa-arr-off to the freshly computed arrow offset.
+
 				reaCoaRef.current.classList.toggle( cssModObj.coaCarDivUp, coaLayObj.arrStr === 'coaCarDiv--up' );     // What: Arrow Up Class Toggle. Why: The coach's own arrow direction must match whichever side coaLayFun picked. How: This toggles the module's upward-arrow class based on coaLayObj.arrStr.
 				reaCoaRef.current.classList.toggle( cssModObj.coaCarDivDown, coaLayObj.arrStr === 'coaCarDiv--down' ); // What: Arrow Down Class Toggle. Why: Same reasoning as the up-class toggle, for the opposite direction. How: This toggles the module's downward-arrow class based on coaLayObj.arrStr.
 
@@ -2045,8 +2054,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 
 			// #region Stability Check
 
-			const tarRecObj = uniRecFun( curEleArr ); // What: Target Rect Object. Why: The stability check below needs the target's own current union rect. How: This unions curEleArr via uniRecFun.
-
+			const tarRecObj = uniRecFun( curEleArr );                                // What: Target Rect Object. Why: The stability check below needs the target's own current union rect. How: This unions curEleArr via uniRecFun.
 			const hasLasBoo = lasHeiNum != null;                                     // What: Has Last Boolean. Why: The very first frame has no previous geometry to compare against. How: This checks lasHeiNum is not null.
 			const heiStaBoo = Math.abs( tarRecObj.height - ( lasHeiNum ?? 0 ) ) < 1; // What: Height Stable Boolean. Why: The target's own height must be unchanged from the previous frame. How: This checks the height delta is under 1px, reading a missing last height as 0 the way plain arithmetic would, since hasLasBoo discards that first frame anyway.
 			const topStaBoo = Math.abs( tarRecObj.top - ( lasTopNum ?? 0 ) ) < 1;    // What: Top Stable Boolean. Why: The target's own top must be unchanged from the previous frame. How: This checks the top delta is under 1px, reading a missing last top as 0 the way plain arithmetic would, since hasLasBoo discards that first frame anyway.
@@ -2094,7 +2102,9 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 			// #region Reserve Commit
 
 			resAmoNum = coaHeiNum + rhyPixFun( 'p04' ); // What: Reserve Amount Commit. Why: Neither side fits, so the reserved space must be generous enough to fit the coach's own full height plus a comfortable gap. How: This sets resAmoNum to the coach's own height plus a fixed p04 step. // Vertical Rhythm Base Plus 4 ~= 44.876px
-			setResTopNum( resAmoNum );                  // What: Reserve Top Commit. Why: This publishes the reserve so the active tab can pad its content by it. How: This publishes resAmoNum into React state.
+
+
+			setResTopNum( resAmoNum ); // What: Reserve Top Commit. Why: This publishes the reserve so the active tab can pad its content by it. How: This publishes resAmoNum into React state.
 
 
 
@@ -2238,6 +2248,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 					hasBroBoo = true;      // What: Has Brought Commit. Why: Every later frame must skip this branch. How: This flips hasBroBoo to true.
 					broScrNum = scrHeiNum; // What: Brought Scroll Commit. Why: The content-grew check measures growth from the height the target was brought at. How: This records the current scroll height.
 
+
 					briTarFun(); // What: First Bring Call. Why: The target has just been found for the first time. How: This calls briTarFun.
 
 
@@ -2247,6 +2258,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 
 
 					broScrNum = scrHeiNum; // What: Brought Scroll Commit. Why: The next re-bring must measure growth from this settled height. How: This records the current scroll height.
+
 
 					briTarFun(); // What: Content Grew Bring Call. Why: The settled layout may have pushed the target out of view. How: This calls briTarFun.
 
@@ -2272,7 +2284,10 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 
 				preScrNum = scrHeiNum; // What: Last Scroll Height Commit. Why: The next frame's own scroll stable check needs this frame's own scroll height to compare against. How: This overwrites preScrNum with scrHeiNum.
 
+
+
 				decResFun( curEleArr ); // What: Reserve Decision Call. Why: Each frame with a found target gets a chance to settle the once-per-step reserve decision. How: This calls decResFun with the currently-resolved elements.
+
 
 				const tarRecObj = plaTarFun( curEleArr ); // What: Target Rect Object. Why: The spotlight/coach must actually be positioned every frame. How: This calls plaTarFun, which both writes the DOM directly and returns the placed rect.
 
@@ -2319,6 +2334,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 
 					isaCanBoo = true; // What: Loop Cancel. Why: No further frame may run once the tour is being skipped. How: This flips isaCanBoo to true.
 
+
 					skiTouFun(); // What: Not-Found Skip Call. Why: A missing target is never genuine completion. How: This ends the tour through skiTouFun.
 
 
@@ -2341,7 +2357,6 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 		// #endregion perFraFun
 
 
-
 		rafIdeNum = requestAnimationFrame( perFraFun ); // What: Loop Start. Why: The very first frame should also go through requestAnimationFrame, consistent with every later one. How: This schedules the first call to perFraFun.
 
 
@@ -2350,6 +2365,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 
 
 			isaCanBoo = true; // What: Cancel Flag Set. Why: The frame loop and the bring retry check this before doing anything once the step changes or this component unmounts. How: This flips isaCanBoo to true so any already-queued frame becomes a no-op.
+
 
 			cancelAnimationFrame( rafIdeNum ); // What: Frame Cancel Call. Why: A frame that hasn't fired yet must not fire after cleanup either. How: This cancels whatever frame rafIdeNum currently holds.
 
@@ -2369,7 +2385,6 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 
 
 	const porBodFun = ( porNodEle : React.ReactNode ) => createPortal( porNodEle, document.body ); // What: Portal Body Function. Why: Every branch of this component's own render needs to portal its JSX onto document.body rather than wherever GuiTouCom happens to be mounted in the tree. How: This forwards porNodEle straight into React's own createPortal.
-
 
 
 	if ( !curSteObj ) { // What: No Step Render Guard. Why: A step index advanced past the end of a `steObjArr` array whose last entry is not priStr:'Done' yet (most likely mid-content-authoring) is caught by the position-tracking effect above, which already calls skiTouFun the moment it sees this, but that is a separate effect firing after this render commits, so this render still needs to not crash reading off a null curSteObj in the meantime. How: This portals only the dim layer, like the 'target not found yet' case below but without its hidden measurer.
@@ -2565,9 +2580,9 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 
 					style={{
 						'--coa-arr-off' : arrHorNum + 'px',
-						left      : coaLayObj.left,
-						top       : coaLayObj.top,
-						width     : coaWidNum
+						left            : coaLayObj.left,
+						top             : coaLayObj.top,
+						width           : coaWidNum
 					}}
 
 					data-element-name-hook='coaCarDiv'
