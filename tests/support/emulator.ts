@@ -58,7 +58,21 @@ type AdmRepTyp = { idToken : string, localId : string, users : { customAttribute
  *
 */
 
-const admPosFun = ( adrPatStr : string, posBodObj : object ) : Promise< AdmRepTyp > => fetch( `${ AUT_EMU_STR }${ adrPatStr }`, { body : JSON.stringify( posBodObj ), headers : { 'Authorization' : 'Bearer owner', 'Content-Type' : 'application/json' }, method : 'POST' } ).then( ( resCurObj ) => resCurObj.json() ); // What: Admin Post Function. Why: The emulator's admin API creates, reads, and updates test accounts. How: This posts JSON as the emulator's owner and parses the reply.
+const admPosFun = ( adrPatStr : string, posBodObj : object ) : Promise< AdmRepTyp > => { // What: Admin Post Function. Why: The emulator's admin API creates, reads, and updates test accounts. How: This posts JSON as the emulator's owner and parses the reply.
+
+
+	return fetch( `${ AUT_EMU_STR }${ adrPatStr }`, { // What: Emulator Post Call. Why: Each admin request is a JSON post to the emulator. How: This sends the options below to the admin address and parses the reply's JSON.
+
+
+		body    : JSON.stringify( posBodObj ),                                               // What: Request Body. Why: The emulator reads its input as JSON. How: This serializes posBodObj.
+		headers : { 'Authorization' : 'Bearer owner', 'Content-Type' : 'application/json' }, // What: Request Headers. Why: The emulator's owner token grants admin access. How: This sends the owner bearer token and marks the body as JSON.
+		method  : 'POST'                                                                     // What: Request Method. Why: The admin API takes its input in a post. How: This posts.
+
+
+	} ).then( ( resCurObj ) => resCurObj.json() );
+
+
+};
 
 // #endregion admPosFun
 

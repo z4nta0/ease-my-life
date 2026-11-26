@@ -67,7 +67,6 @@ const REF_WID_NUM = 320;                                                        
 async function sidOveFun ( curPagObj : Page ) : Promise< number > {
 
 
-
 	return curPagObj.evaluate( () => document.documentElement.scrollWidth - document.documentElement.clientWidth ); // What: Overflow Width Return. Why: The root element is what scrolls the page sideways. How: This subtracts its visible width from its scrollable width in the page.
 
 
@@ -101,7 +100,6 @@ async function sidOveFun ( curPagObj : Page ) : Promise< number > {
 */
 
 function vioLinFun ( vioResArr : Result[] ) : string[] {
-
 
 
 	return vioResArr.map( ( vioCurObj ) => `${ vioCurObj.id }: ${ vioCurObj.help } at ${ vioCurObj.nodes.map( ( nodCurObj ) => nodCurObj.target.join( ' ' ) ).join( ', ' ) }` ); // What: Violation Line Return. Why: A failure should say what broke and where. How: This joins each violation's rule, help text, and its elements' selectors.
