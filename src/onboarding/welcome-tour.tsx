@@ -69,8 +69,6 @@ import type { StaAppTyp } from '../core/data-model.ts'; // What: State App Type.
 
 const BRA_MAR_STR = 'M 24.467 527.792 C 67.266 416.298 77.088 228.913 172.207 434.412 C 200.739 535.77 262.562 434.412 314.873 292.51 C 381.45 120.201 450.381 44.636 528.854 24.365 C 521.725 22.337 512.215 24.365 493.193 34.5 C 369.548 105.451 295.85 292.51 234.029 363.461 C 186.473 414.14 167.451 241.831 124.651 262.102 C 101.828 270.008 60.133 375.754 24.467 527.792 Z'; // What: Brand Mark String. Why: This is the app's own brand glyph path, drawn as the intro modal's icon. How: This is passed as the sole <path>'s own d attribute inside the icoTopEle prop below.
 
-
-
 const BRA_ICO_ELE = ( // What: Brand Icon Element. Why: The intro modal's own icon never depends on props or state, so it is built once rather than on every render. How: This is passed as IntModCom's own icoTopEle prop below.
 
 
@@ -215,6 +213,7 @@ function WelTouCom ( { actIdeStr, actStoObj, selTabFun, staAppObj } : WtcProTyp 
 	}, [ onbPhaStr, onbStaObj.welcomed ] ); // What: Effect Dependency Array. Why: This must re-run whenever the persisted welcomed flag flips, and reads onbPhaStr in its guard. How: A re-run caused by onbPhaStr alone returns at the guard, since every path that sets the phase to off has already set welcomed to true.
 
 
+
 	React.useEffect( () => { // What: Seed Samples Effect. Why: Every tour step always needs real content to point at and generate from, and this must re-run on every genuine "flag flips" event (a Replay Tour on an already-mounted app), not just once on initial mount, guarded on the sample ids specifically existing (any status, hidden or not) rather than "the user has any picker at all", since a Replay Tour or an imported backup can leave welcomed false while state.pickers already holds the user's own real, sample-unrelated pickers; a plain "has any picker" check would read that as already-seeded and skip forever, leaving the per-page mini-tours with no sample to ever point at. How: This seeds every ONB_ASP_ARR entry as a real picker, then dynamic-imports the ~650KB precomputed Stats history (irrelevant to everyone past their first run, so kept out of the main bundle) and hydrates its day-offsets into real ISO dates relative to today via hydStaFun.
 
 
@@ -312,8 +311,7 @@ function WelTouCom ( { actIdeStr, actStoObj, selTabFun, staAppObj } : WtcProTyp 
 	const hidSamFun = () => { // What: Hide Samples Function. Why: The tour's Settings step and a Skip both end with the samples hidden. How: This hides every sample picker and every sample task.
 
 
-		ONB_SPI_ARR.forEach( ( picIdeStr ) => actStoObj.updPicFun( picIdeStr, { hidden : true } ) ); // What: Sample Picker Hide Call. Why: A hidden sample still exists for a later mini-tour to reuse, it just should not clutter Today anymore. How: This updates every sample picker id to hidden:true.
-
+		ONB_SPI_ARR.forEach( ( picIdeStr ) => actStoObj.updPicFun( picIdeStr, { hidden : true } ) );    // What: Sample Picker Hide Call. Why: A hidden sample still exists for a later mini-tour to reuse, it just should not clutter Today anymore. How: This updates every sample picker id to hidden:true.
 		ONB_TAS_ARR.forEach( ( curTasObj ) => actStoObj.updTasFun( curTasObj.id, { hidden : true } ) ); // What: Sample Task Hide Call. Why: A hidden sample reminder still exists for its own mini-tour launcher card to read later. How: This updates every ONB_TAS_ARR entry's own id to hidden:true.
 
 
@@ -354,11 +352,7 @@ function WelTouCom ( { actIdeStr, actStoObj, selTabFun, staAppObj } : WtcProTyp 
 
 		sedTasFun( staAppObj, actStoObj, true ); // What: Sample Tasks Seed Call. Why: A Skip before the Generate step has no sample reminders yet, and no review step remains for them to be visible during. How: This seeds the sample tasks whenever none of them already exist, always hidden.
 
-
-
 		hidSamFun(); // What: Samples Hide Call. Why: Skipping reaches the same "tucked out of sight, not deleted" end state the full tour's own Settings step reaches, and a Skip after the Generate step leaves visible sample reminders behind. How: This hides every sample picker and task.
-
-
 
 		finTouFun(); // What: Finish Tour Call. Why: Skipping still needs the exact same cleanup any other path off the tour performs. How: This flips onbPhaStr to 'off' and clears the shared bus's own prePayObj field.
 
@@ -411,13 +405,14 @@ function WelTouCom ( { actIdeStr, actStoObj, selTabFun, staAppObj } : WtcProTyp 
 			advCliStr : '[data-element-name-hook~="genConBut"]', // What: Advance Click String. Why: Confirming the real Regenerate flow (the "do it yourself" path this step's own body text offers) is functionally the same action Next's own runFun() performs below via window.__emlGenerate(), and the real genLisFun call is reentrancy-guarded (see tab-today.tsx's own genBusRef), so whichever of the two fires first wins and the other becomes a harmless no-op. How: A real click landing on genConBut is treated exactly like clicking Next, runFun() included.
 			bacBoo    : true,                                    // What: Back Boolean. Why: The user should always be able to return to the previous, Today-orientation step. How: GuiTouCom shows its own Back button whenever this is true.
 			priStr    : 'Next',                                  // What: Primary String. Why: This step's own coach card needs a label for its main action button. How: GuiTouCom renders this as the button's own visible text.
-			selStr    : ':is([data-element-name-hook~="genLisBut"], [data-element-name-hook~="genLisSpa"]), [data-element-name-hook~="genConDiv"]', // What: Selector String. Why: The confirm prompt (genConDiv) is a fallback, not the primary target: clicking Regenerate yourself (the step's own "do it yourself" path) replaces the button with tab-today.tsx's own confirm prompt, and without this fallback the step's own target would genuinely vanish for however long the user takes to read the step and click Continue, long enough on a real human timescale to trip the not-found watchdog and end the tour outright. How: GuiTouCom tries the Generate button (genLisBut, or its genLisSpa tooltip span while it is disabled) first, falling back to genConDiv once the button has already been replaced.
 			tabStr    : 'today',                                 // What: Tab String. Why: GuiTouCom needs to know which app tab this step's own target lives on. How: This is read by GuiTouCom's own tab-sync effect.
 			titStr    : 'Todo list generation',                  // What: Title String. Why: This step's own coach card needs a heading naming what it does. How: GuiTouCom renders this as the step's own heading text.
 
-			bodEle    : <>Each morning the app will <b>automatically generate your daily todo list</b>. Since you have not created anything yet, the app will use some sample data so that you can see how it works. You can always click Regenerate if you’d rather generate the list yourself. Let’s go ahead and run that now.</>, // What: Body Element. Why: This step's own coach card needs a plain description of what the generator does. How: GuiTouCom renders this as the step's own descriptive paragraph, written as JSX so specific phrases can be bolded.
+			bodEle : <>Each morning the app will <b>automatically generate your daily todo list</b>. Since you have not created anything yet, the app will use some sample data so that you can see how it works. You can always click Regenerate if you’d rather generate the list yourself. Let’s go ahead and run that now.</>, // What: Body Element. Why: This step's own coach card needs a plain description of what the generator does. How: GuiTouCom renders this as the step's own descriptive paragraph, written as JSX so specific phrases can be bolded.
 
-			runFun    : () => { // What: Run Function. Why: On a genuine first run, the real generator needs to actually fire; on a replay (dismissed:true) the user already has a real Today list, so regenerating would clobber it, and the sample reminders below need seeding differently in each case too. How: This calls window.__emlGenerate() on a first run and seeds ONB_TAS_ARR through sedTasFun, which skips seeding once any sample reminder exists, so returning to this step and forward again can never seed them twice.
+			selStr : ':is([data-element-name-hook~="genLisBut"], [data-element-name-hook~="genLisSpa"]), [data-element-name-hook~="genConDiv"]', // What: Selector String. Why: The confirm prompt (genConDiv) is a fallback, not the primary target: clicking Regenerate yourself (the step's own "do it yourself" path) replaces the button with tab-today.tsx's own confirm prompt, and without this fallback the step's own target would genuinely vanish for however long the user takes to read the step and click Continue, long enough on a real human timescale to trip the not-found watchdog and end the tour outright. How: GuiTouCom tries the Generate button (genLisBut, or its genLisSpa tooltip span while it is disabled) first, falling back to genConDiv once the button has already been replaced.
+
+			runFun : () => { // What: Run Function. Why: On a genuine first run, the real generator needs to actually fire; on a replay (dismissed:true) the user already has a real Today list, so regenerating would clobber it, and the sample reminders below need seeding differently in each case too. How: This calls window.__emlGenerate() on a first run and seeds ONB_TAS_ARR through sedTasFun, which skips seeding once any sample reminder exists, so returning to this step and forward again can never seed them twice.
 
 
 				if ( !onbStaObj.dismissed ) { // What: Not Dismissed Guard. Why: Only a true first run should actually regenerate the list; a replay's own review moment is the user's real, current list, not sample data. How: This calls the registered generator only when onbStaObj.dismissed is falsy.
@@ -643,7 +638,6 @@ function WelTouCom ( { actIdeStr, actStoObj, selTabFun, staAppObj } : WtcProTyp 
 					skiEndFun(); // What: Skip End Call. Why: If the person changes their mind and imports nothing, Today still has its setup checklist, the same as after a skip, and an import or sync replaces all of it anyway. How: This seeds and hides the samples, then finishes the tour.
 
 					selTabFun( 'settings' ); // What: Settings Switch Call. Why: Signing in and importing both live on the Settings tab. How: This switches to it.
-
 
 					window.requestAnimationFrame( () => window.requestAnimationFrame( () => document.querySelector( '[data-element-name-hook~="setAccSec"]' )?.scrollIntoView( { behavior : scrBehFun(), block : 'start' } ) ) ); // What: Account Scroll Call. Why: The person lands on Sign in, with Import just above. How: This waits two frames for the tab to render, then scrolls the Account section into view, instantly under reduced motion.
 
