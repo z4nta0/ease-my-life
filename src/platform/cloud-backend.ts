@@ -67,9 +67,6 @@ const BAT_WRI_NUM = 400;     // What: Batch Writes Number. Why: Firestore caps o
 
 // #region Helpers
 
-
-
-
 // #region wriBatFun
 
 /**
@@ -110,14 +107,16 @@ async function wriBatFun ( uidValStr : string, verEntArr : [ string, string | nu
 		const verBytNum = verTexStr ? verTexStr.length * 3 : 0; // What: Version Bytes Number. Why: A batch is closed before it grows too large. How: This takes a safe upper bound of the text's UTF-8 size.
 
 
-
 		if ( batWriNum && ( batWriNum >= BAT_WRI_NUM || batBytNum + verBytNum > BAT_BYT_NUM ) ) { // What: Full Batch Check. Why: A full batch is sent before adding more. How: This commits it and starts a new one.
 
 
-			await batCurObj.commit();            // What: Batch Commit Call. Why: The full batch has to land. How: This sends it.
+			await batCurObj.commit(); // What: Batch Commit Call. Why: The full batch has to land. How: This sends it.
+
+
 			batCurObj = writeBatch( firStoObj ); // What: New Batch Assignment. Why: Later writes need a fresh batch. How: This starts one.
-			batBytNum = 0;                       // What: Byte Reset. Why: The new batch is empty. How: This zeroes its bytes.
-			batWriNum = 0;                       // What: Write Count Reset. Why: The new batch is empty. How: This zeroes its writes.
+
+			batBytNum = 0; // What: Byte Reset. Why: The new batch is empty. How: This zeroes its bytes.
+			batWriNum = 0; // What: Write Count Reset. Why: The new batch is empty. How: This zeroes its writes.
 
 
 		}
@@ -147,7 +146,6 @@ async function wriBatFun ( uidValStr : string, verEntArr : [ string, string | nu
 }
 
 // #endregion wriBatFun
-
 
 
 
@@ -196,7 +194,6 @@ function cldBacFun ( uidValStr : string ) : SynBacTyp {
 				const verSnaObj = await getDoc( doc( firStoObj, 'users', uidValStr, 'docs', verKeyFun( docIdeStr, docHasStr ) ) ); // What: Version Snapshot Object. Why: The version holds the document's text. How: This reads it.
 
 
-
 				if ( !verSnaObj.exists() ) throw new Error( `Cloud copy is missing ${ docIdeStr }` ); // What: Missing Version Guard. Why: A sync must never merge an incomplete copy. How: This fails the download, so the sync runs again later.
 
 
@@ -217,7 +214,6 @@ function cldBacFun ( uidValStr : string ) : SynBacTyp {
 
 
 			const manSnaObj = await getDocFromServer( manRefObj ); // What: Manifest Snapshot Object. Why: Only the server's copy is current. How: This reads it.
-
 
 
 			if ( !manSnaObj.exists() ) return null; // What: No Manifest Guard. Why: An account that never uploaded has no cloud copy. How: This returns null.
@@ -268,7 +264,7 @@ function cldBacFun ( uidValStr : string ) : SynBacTyp {
 
 			// #region Old Version Cleanup
 
-			const curManObj = traResObj.curManObj; // What: Current Manifest Object. Why: Cleanup keeps and retires versions by the manifest the cloud held. How: This reads it from the transaction.
+			const curManObj = traResObj.curManObj;                                                                                     // What: Current Manifest Object. Why: Cleanup keeps and retires versions by the manifest the cloud held. How: This reads it from the transaction.
 			const garKeyArr = oldVerFun( curManObj, manNewObj, traResObj.cmtNowBoo, newEntArr.map( ( [ verKeyStr ] ) => verKeyStr ) ); // What: Garbage Key Array. Why: A commit retires what the replaced manifest's prior listed, and a lost race retires what it uploaded, each sparing what a kept manifest lists. How: This asks oldVerFun for the keys to delete.
 
 

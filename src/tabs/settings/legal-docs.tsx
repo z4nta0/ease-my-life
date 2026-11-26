@@ -81,8 +81,10 @@ type LmcProTyp = { legDocStr : 'privacy' | 'terms' | null, onCloModFun : () => v
 function LegModCom ( { legDocStr, onCloModFun } : LmcProTyp ) : React.ReactPortal | null {
 
 
-	const panEleRef                   = React.useRef< HTMLDivElement | null >( null ); // What: Panel Element Reference. Why: This gives the effect below a handle on the panel so it can be focused on open. How: This is attached via the panel div's ref prop and read inside the open/close effect.
-	const [ modCloBoo, setModCloBoo ] = React.useState( false );                       // What: Modal Closing Boolean And Setter. Why: This flags the closing-animation window so the backdrop/panel can swap to their own --closing modifier classes. How: This is set true by modDisFun and read in both className expressions below.
+	const panEleRef = React.useRef< HTMLDivElement | null >( null ); // What: Panel Element Reference. Why: This gives the effect below a handle on the panel so it can be focused on open. How: This is attached via the panel div's ref prop and read inside the open/close effect.
+
+	const [ modCloBoo, setModCloBoo ] = React.useState( false ); // What: Modal Closing Boolean And Setter. Why: This flags the closing-animation window so the backdrop/panel can swap to their own --closing modifier classes. How: This is set true by modDisFun and read in both className expressions below.
+
 
 
 	// #region modDisFun
@@ -118,7 +120,6 @@ function LegModCom ( { legDocStr, onCloModFun } : LmcProTyp ) : React.ReactPorta
 
 
 		setModCloBoo( true ); // What: Closing State Start Call. Why: This flips both the backdrop and panel into their own --closing modifier classes. How: This is read by the className expressions on the backdrop and panel divs below.
-
 
 
 		setTimeout( () => { // What: Delayed Close Call. Why: onCloModFun must not fire until the closing animation has actually finished playing. How: This waits out the close animations' own p01 duration step before resetting modCloBoo and calling onCloModFun.
@@ -194,7 +195,6 @@ function LegModCom ( { legDocStr, onCloModFun } : LmcProTyp ) : React.ReactPorta
 
 			document.removeEventListener( 'keydown', onKeyEscFun, true ); // What: Escape Listener Teardown. Why: This matches the addEventListener above so the listener does not outlive this effect run. How: This removes the same onKeyEscFun reference that was registered.
 
-
 			clearTimeout( focDelTim ); // What: Focus Timeout Teardown. Why: A pending focus call must not fire after this effect has already cleaned up. How: This cancels focDelTim, matching the setTimeout above.
 
 
@@ -257,6 +257,8 @@ function LegModCom ( { legDocStr, onCloModFun } : LmcProTyp ) : React.ReactPorta
 
 					<span className={ cssModObj.panTitSpa }>{ modTitStr }</span>{ /* What: Panel Title Span Element. Why: This shows which document (Privacy Policy or Terms of Service) is currently open. How: This renders modTitStr as the panel's own visible heading text. */ }
 
+
+
 					<button
 						className={ cssModObj.panCloBut }
 
@@ -279,6 +281,8 @@ function LegModCom ( { legDocStr, onCloModFun } : LmcProTyp ) : React.ReactPorta
 
 				</div>
 
+
+
 				<div className={ cssModObj.panBodDiv }>{ /* What: Panel Body Div Element. Why: This is the actual scrollable area the chosen document's own body renders into. How: This renders PriPolCom or TerSerCom below, chosen by legDocStr. */ }
 
 
@@ -294,6 +298,7 @@ function LegModCom ( { legDocStr, onCloModFun } : LmcProTyp ) : React.ReactPorta
 		</div>,
 
 		document.body // What: Document Body Target. Why: The modal must sit at the top level of the page, above help mode's own portaled overlay. How: This is createPortal's own container argument.
+
 
 	);
 

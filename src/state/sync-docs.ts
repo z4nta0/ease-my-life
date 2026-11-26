@@ -90,17 +90,61 @@ type LogSpeTyp = { dayFun : ( logRowObj : RawSavTyp ) => string, ideFun : ( logR
 const LOG_SPE_ARR : LogSpeTyp[] = [ // What: Log Specification Array. Why: Splitting and joining here treat each log the same way, given these three facts about it. How: Each row names a log, its row identity, and its row's day.
 
 
-	{ dayFun : ( logRowObj ) => logRowObj.date,                                 ideFun : ( logRowObj ) => logRowObj.id,                                                  keyStr : 'conditionalLog'  }, // What: Conditional Log Row. Why: This row holds a conditional's day-off history. How: Its rows carry an id and a day.
-	{ dayFun : ( logRowObj ) => logRowObj.date,                                 ideFun : ( logRowObj ) => logRowObj.id,                                                  keyStr : 'pickLog'         }, // What: Pick Log Row. Why: This row holds every pick's history. How: Its rows carry an id and a day.
-	{ dayFun : ( logRowObj ) => isoDayFun( new Date( logRowObj.completedAt ) ), ideFun : ( logRowObj ) => logRowObj.rowId,                                               keyStr : 'reminderLog'     }, // What: Reminder Log Row. Why: This row holds every completed reminder. How: Its rows carry a row id and a completion time.
-	{ dayFun : ( logRowObj ) => isoDayFun( new Date( logRowObj.skippedAt ) ),   ideFun : ( logRowObj ) => logRowObj.rowId,                                               keyStr : 'reminderSkipLog' }, // What: Reminder Skip Log Row. Why: This row holds every skipped reminder. How: Its rows carry a row id and a skip time.
-	{ dayFun : ( logRowObj ) => logRowObj.date,                                 ideFun : ( logRowObj ) => `${ logRowObj.date }|${ logRowObj.itemId }|${ logRowObj.on }`, keyStr : 'vacationLog'     }  // What: Vacation Log Row. Why: This row holds every switch of an item off or on. How: Its rows carry a day but no id, so the day, item, and direction identify one.
+	{ // What: Conditional Log Row. Why: This row holds a conditional's day-off history. How: Its rows carry an id and a day.
+
+
+		dayFun : ( logRowObj ) => logRowObj.date,
+		ideFun : ( logRowObj ) => logRowObj.id,
+		keyStr : 'conditionalLog'
+
+
+	},
+
+	{ // What: Pick Log Row. Why: This row holds every pick's history. How: Its rows carry an id and a day.
+
+
+		dayFun : ( logRowObj ) => logRowObj.date,
+		ideFun : ( logRowObj ) => logRowObj.id,
+		keyStr : 'pickLog'
+
+
+	},
+
+	{ // What: Reminder Log Row. Why: This row holds every completed reminder. How: Its rows carry a row id and a completion time.
+
+
+		dayFun : ( logRowObj ) => isoDayFun( new Date( logRowObj.completedAt ) ),
+		ideFun : ( logRowObj ) => logRowObj.rowId,
+		keyStr : 'reminderLog'
+
+
+	},
+
+	{ // What: Reminder Skip Log Row. Why: This row holds every skipped reminder. How: Its rows carry a row id and a skip time.
+
+
+		dayFun : ( logRowObj ) => isoDayFun( new Date( logRowObj.skippedAt ) ),
+		ideFun : ( logRowObj ) => logRowObj.rowId,
+		keyStr : 'reminderSkipLog'
+
+
+	},
+
+	{ // What: Vacation Log Row. Why: This row holds every switch of an item off or on. How: Its rows carry a day but no id, so the day, item, and direction identify one.
+
+
+		dayFun : ( logRowObj ) => logRowObj.date,
+		keyStr : 'vacationLog',
+
+		ideFun : ( logRowObj ) => `${ logRowObj.date }|${ logRowObj.itemId }|${ logRowObj.on }`
+
+
+	}
 
 
 ];
 
 // #endregion LOG_SPE_ARR
-
 
 // #endregion Constants
 
@@ -248,7 +292,6 @@ function joiDocFun ( docMapObj : SynDocTyp ) : StaAppTyp {
 		const logPreStr = `${ logSpeObj.keyStr }-`; // What: Log Prefix String. Why: A log's month documents share its name as a prefix. How: This is that prefix.
 
 
-
 		joiStaObj[ logSpeObj.keyStr ] = Object.keys( docMapObj ).filter( ( docIdeStr ) => docIdeStr.startsWith( logPreStr ) ).sort().flatMap( ( docIdeStr ) => docMapObj[ docIdeStr ] ); // What: Log Rebuild. Why: The log is its months' rows in month order. How: This sorts the log's document ids, which end in 'YYYY-MM', and concatenates their rows.
 
 
@@ -295,7 +338,6 @@ function splStaFun ( staAppObj : StaAppTyp ) : SynDocTyp {
 
 
 	const corDocObj : RawSavTyp = Object.fromEntries( Object.entries( staAppObj ).filter( ( [ keyNamStr ] ) => !keyNamStr.startsWith( '__' ) && !DEV_KEY_ARR.includes( keyNamStr as keyof StaAppTyp ) ) ); // What: Core Document Object. Why: Core is the state minus its logs, its per-device settings, and storage's own markers (__savedAt changes on every save, so it would make core look changed when nothing was). How: This copies every field except those, and the loop below removes each log. // What: Type Assertion Note. Why: includes only accepts a state key, and a key that isn't one simply isn't found. How: The as lets any key be checked.
-
 	const docMapObj : SynDocTyp = { [ COR_DOC_STR ] : corDocObj }; // What: Document Map Object. Why: Every document is collected under its id. How: This starts with core.
 
 

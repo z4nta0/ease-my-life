@@ -78,6 +78,7 @@ function useRcdDraFun< T extends { id : string } > ( rcdDatObj : T | null ) : { 
 	const draIdeStr = draStaObj.oriRcdObj ? draStaObj.oriRcdObj.id : null; // What: Draft Identifier String. Why: The current draft must be tied to the record it started from. How: This reads the starting copy's own id, or null when there's no draft.
 
 
+
 	const resDraObj = { // What: Restarted Draft Object. Why: A freshly opened record needs its own draft, copied from the record as it is now. How: This copies rcdDatObj into a new draft beside the record itself.
 
 
@@ -86,7 +87,6 @@ function useRcdDraFun< T extends { id : string } > ( rcdDatObj : T | null ) : { 
 
 
 	};
-
 
 	const curStaObj = opeIdeStr === draIdeStr ? draStaObj : resDraObj; // What: Current State Object. Why: This render must already show the fresh draft, not wait for the update below. How: This picks the restarted draft whenever the open record changed.
 

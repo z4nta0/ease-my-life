@@ -267,7 +267,7 @@
 
 
 	border        : none;
-	border-radius : 0;    /* What: Square Swatch Corners. Why: The swatch's own corners should be square so the row's rounded edge shapes it like a preset. How: This squares it. */
+	border-radius : 0;                                                          /* What: Square Swatch Corners. Why: The swatch's own corners should be square so the row's rounded edge shapes it like a preset. How: This squares it. */
 	transition    : background-color var( --dur-tra-p03 ) var( --mot-sta-eas ); /* Duration Transition Base Plus 3 ~= 366.9ms, Motion Standard Easing = ease */
 
 
