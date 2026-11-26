@@ -23,8 +23,8 @@
 		<!-- #region Search -->
 
 		<meta name='author' content='techgeek.dev' />                                                                                                             <!-- What: Author Meta. Why: Search engines and readers can see who built the app. How: This names its developer. -->
-		<link href='https://easemylife.app/' rel='canonical' />                                                                                                   <!-- What: Canonical Link. Why: www, non-www, and query-string variants of the page should be indexed as one. How: This names the one absolute URL search engines should index. --><!-- The URL has to be absolute. -->
 		<meta name='description' content='Pick what to do today, without deciding. Your pickers choose for you, on the schedule you set and entirely on your device.' /> <!-- What: Description Meta. Why: Search results show a short summary under the title. How: This gives the app's one-line pitch. -->
+		<link href='https://easemylife.app/' rel='canonical' />                                                                                                   <!-- What: Canonical Link. Why: www, non-www, and query-string variants of the page should be indexed as one. How: This names the one absolute URL search engines should index. --><!-- The URL has to be absolute. -->
 
 		<!-- #endregion Search -->
 
@@ -81,10 +81,10 @@
 
 
 
+		<link href='assets/apple-touch-icon.png' rel='apple-touch-icon' />           <!-- What: Apple Touch Icon Link. Why: iOS draws the home screen icon from this link, not the manifest. How: This points at the 180px touch icon. -->
 		<meta name='apple-mobile-web-app-capable'          content='yes' />          <!-- What: Apple Web App Capable Meta. Why: iOS should open the saved app full screen instead of in Safari. How: This marks the page as capable of running standalone. -->
 		<meta name='apple-mobile-web-app-status-bar-style' content='default' />      <!-- What: Apple Status Bar Style Meta. Why: The installed app's status bar should match the system's own. How: This keeps the default style. -->
 		<meta name='apple-mobile-web-app-title'            content='Ease My Life' /> <!-- What: Apple Web App Title Meta. Why: The home screen label should be the app's full name. How: This sets the name iOS shows under its icon. -->
-		<link href='assets/apple-touch-icon.png' rel='apple-touch-icon' />           <!-- What: Apple Touch Icon Link. Why: iOS draws the home screen icon from this link, not the manifest. How: This points at the 180px touch icon. -->
 		<meta name='mobile-web-app-capable' content='yes' />                         <!-- What: Mobile Web App Capable Meta. Why: Other mobile browsers read the unprefixed form of the standalone flag. How: This marks the page as capable of running standalone. -->
 
 		<!-- #endregion Home Screen -->
@@ -340,6 +340,7 @@
 
 
 			}
+
 			@keyframes equTokSpaCheckPop { /* What: Equation Token Span Check Pop Keyframes. Why: The checkmark should land with a small bounce. How: This scales it up past full size and back as it appears. */
 
 
@@ -442,7 +443,7 @@
 			.nosTitHea { /* What: Noscript Title Heading. Why: The fallback page leads with the app's name. How: This sets it large and slightly tightened. */
 
 
-				font-size      : var( --fon-siz-p03 ); /* Font Size Base Plus 3 ~= 25.572px */
+				font-size      : var( --fon-siz-p03 );                    /* Font Size Base Plus 3 ~= 25.572px */
 				letter-spacing : calc( var( --cdn-pow-014-rec ) * -1em ); /* Core-Design-Number to the Power of 14 Reciprocal ~= -0.020em */
 
 
