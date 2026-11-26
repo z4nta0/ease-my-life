@@ -103,9 +103,9 @@ const expStaFun = ( staAppObj : StaAppTyp, todIsoStr : string, ranDayNum : numbe
 	const picRowArr = staAppObj.pickLog.filter( ( logRowObj ) => { // What: Pick Row Array. Why: Every pick figure counts these rows. How: This drops outcome rows, hidden pickers, and rows before the range.
 
 
+		const aftCutBoo = logRowObj.date >= cutIsoStr;          // What: After Cut Boolean. Why: A range keeps rows from its first day on. How: This compares the row's date.
 		const notOutBoo = !logRowObj.outcome;                   // What: Not Outcome Boolean. Why: Outcome rows record skips and rejections, not picks. How: This checks the row has none.
 		const visPicBoo = !hidPicSet.has( logRowObj.pickerId ); // What: Visible Picker Boolean. Why: Hidden pickers' rows don't count. How: This checks the row's picker isn't hidden.
-		const aftCutBoo = logRowObj.date >= cutIsoStr;          // What: After Cut Boolean. Why: A range keeps rows from its first day on. How: This compares the row's date.
 
 		const keeRowBoo = notOutBoo && visPicBoo && aftCutBoo; // What: Keep Row Boolean. Why: A row counts only when all three hold. How: This combines them.
 
@@ -117,12 +117,10 @@ const expStaFun = ( staAppObj : StaAppTyp, todIsoStr : string, ranDayNum : numbe
 	} );
 
 
-
 	for ( const logRowObj of picRowArr ) { // What: Day Aggregate Loop. Why: Each row adds to its day's counts. How: This tallies done and total by date.
 
 
 		const dayAggObj = dayAggMap.get( logRowObj.date ) || { donNum : 0, totNum : 0 }; // What: Day Aggregate Object. Why: A day's running counts. How: This reads them or starts at zero.
-
 
 
 		dayAggMap.set( logRowObj.date, { // What: Day Aggregate Set. Why: The row adds to its day. How: This stores the raised counts.
@@ -147,7 +145,6 @@ const expStaFun = ( staAppObj : StaAppTyp, todIsoStr : string, ranDayNum : numbe
 	let stkDayNum = 0;                                                                   // What: Streak Day Number. Why: The streak's running count. How: This starts at zero.
 
 
-
 	while ( ( dayAggMap.get( walDayStr )?.donNum ?? 0 ) > 0 ) { stkDayNum++; walDayStr = addDayFun( walDayStr, -1 ); } // What: Streak Walk Loop. Why: The streak is the run of days with something done. How: This counts back until a day without.
 
 	// #endregion Streak Walk
@@ -157,7 +154,6 @@ const expStaFun = ( staAppObj : StaAppTyp, todIsoStr : string, ranDayNum : numbe
 	// #region Item Counts
 
 	const iteCouMap = new Map< string, { couNum : number, namStr : string } >(); // What: Item Count Map. Why: Most picked counts rows per item, in first-seen order. How: This tallies each item's rows and keeps its latest name.
-
 
 
 	for ( const logRowObj of picRowArr ) { // What: Item Count Loop. Why: Each row counts for its item. How: This raises the item's count and records its name.
@@ -188,9 +184,9 @@ const expStaFun = ( staAppObj : StaAppTyp, todIsoStr : string, ranDayNum : numbe
 	const remRowArr = staAppObj.reminderLog.filter( ( logRowObj ) => { // What: Reminder Row Array. Why: Reminder figures count enabled, visible completions in range. How: This filters the reminder log.
 
 
+		const aftCutBoo = locDayFun( logRowObj.completedAt ) >= cutIsoStr;                              // What: After Cut Boolean. Why: A range keeps completions from its first day on. How: This compares the completion's day.
 		const staEnaBoo = ( ( staAppObj.reminderOpts || {} )[ logRowObj.type ] || {} ).stats !== false; // What: Stats Enabled Boolean. Why: A reminder class can be left out of Stats. How: This reads the class's stats option.
 		const visTasBoo = !hidTasSet.has( logRowObj.taskId );                                           // What: Visible Task Boolean. Why: Hidden reminders' completions don't count. How: This checks the row's reminder isn't hidden.
-		const aftCutBoo = locDayFun( logRowObj.completedAt ) >= cutIsoStr;                              // What: After Cut Boolean. Why: A range keeps completions from its first day on. How: This compares the completion's day.
 
 		const keeRowBoo = staEnaBoo && visTasBoo && aftCutBoo; // What: Keep Row Boolean. Why: A completion counts only when all three hold. How: This combines them.
 
@@ -200,7 +196,6 @@ const expStaFun = ( staAppObj : StaAppTyp, todIsoStr : string, ranDayNum : numbe
 
 
 	} );
-
 
 
 	for ( const logRowObj of remRowArr ) remDayMap.set( locDayFun( logRowObj.completedAt ), ( remDayMap.get( locDayFun( logRowObj.completedAt ) ) ?? 0 ) + 1 ); // What: Reminder Day Loop. Why: Each completion counts for its day. How: This raises the day's count.
@@ -225,15 +220,16 @@ const expStaFun = ( staAppObj : StaAppTyp, todIsoStr : string, ranDayNum : numbe
 		conCycStr : String( conRowArr.length ),                                                      // What: Conditional Cycles String. Why: Every row is a cycle. How: This is the row count.
 		conFirStr : String( conFirNum ),                                                             // What: Conditional Fired String. Why: Triggered rows are fires. How: This is their count.
 		conRatStr : `${ conRowArr.length ? Math.round( conFirNum / conRowArr.length * 100 ) : 0 }%`, // What: Conditional Rate String. Why: The fire rate is fires over cycles. How: This is the rounded percent.
-		mosPicArr : [ ...iteCouMap.values() ].filter( ( couEntObj ) => couEntObj.couNum > 0 ).sort( ( oneEntObj, twoEntObj ) => twoEntObj.couNum - oneEntObj.couNum ).slice( 0, 5 ).map( ( couEntObj ) => `${ couEntObj.namStr } ${ couEntObj.couNum }` ), // What: Most Picked Array. Why: The card lists the five most picked items, ties in first-seen order. How: This sorts the counts stably and keeps the top five.
 		remActStr : String( remDayMap.size ),                                                        // What: Reminder Active String. Why: Active days have a completion. How: This is the day count.
 		remBusStr : String( Math.max( 0, ...remDayMap.values() ) ),                                  // What: Reminder Busiest String. Why: The busiest day has the most completions. How: This is the largest day count.
 		remDonStr : String( remRowArr.length ),                                                      // What: Reminder Done String. Why: Every completion counts. How: This is the row count.
-		souCouArr : [ 'auto', 'reroll', 'manual' ].map( ( souKeyStr ) => picRowArr.filter( ( logRowObj ) => logRowObj.source === souKeyStr ).length ), // What: Source Count Array. Why: The breakdown counts rows by source. How: This counts auto, re-rolled, and hand-picked rows.
 		staDonStr : String( totDonNum ),                                                             // What: Stats Done String. Why: Items done counts done rows. How: This is that count.
-		staFulStr : String( [ ...dayAggMap.values() ].filter( ( dayAggObj ) => dayAggObj.totNum > 0 && dayAggObj.donNum === dayAggObj.totNum ).length ), // What: Stats Full String. Why: A full day has every row done. How: This counts them.
 		staRatStr : `${ Math.round( totDonNum / Math.max( 1, picRowArr.length ) * 100 ) }%`,         // What: Stats Rate String. Why: The completion rate is done over all rows. How: This is the rounded percent.
-		staStkStr : String( stkDayNum )                                                              // What: Stats Streak String. Why: The streak is the run of active days. How: This is the walked count.
+		staStkStr : String( stkDayNum ),                                                             // What: Stats Streak String. Why: The streak is the run of active days. How: This is the walked count.
+
+		mosPicArr : [ ...iteCouMap.values() ].filter( ( couEntObj ) => couEntObj.couNum > 0 ).sort( ( oneEntObj, twoEntObj ) => twoEntObj.couNum - oneEntObj.couNum ).slice( 0, 5 ).map( ( couEntObj ) => `${ couEntObj.namStr } ${ couEntObj.couNum }` ), // What: Most Picked Array. Why: The card lists the five most picked items, ties in first-seen order. How: This sorts the counts stably and keeps the top five.
+		souCouArr : [ 'auto', 'reroll', 'manual' ].map( ( souKeyStr ) => picRowArr.filter( ( logRowObj ) => logRowObj.source === souKeyStr ).length ), // What: Source Count Array. Why: The breakdown counts rows by source. How: This counts auto, re-rolled, and hand-picked rows.
+		staFulStr : String( [ ...dayAggMap.values() ].filter( ( dayAggObj ) => dayAggObj.totNum > 0 && dayAggObj.donNum === dayAggObj.totNum ).length ) // What: Stats Full String. Why: A full day has every row done. How: This counts them.
 
 
 	};

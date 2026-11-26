@@ -113,7 +113,6 @@ const holSetFun = ( holStaObj : HolStaTyp | undefined, yeaValNum : number ) : Se
 	const disKeySet = new Set( ( holStaObj && holStaObj.disabled ) || [] ); // What: Disabled Key Set. Why: A disabled holiday doesn't count. How: This holds the saved disabled keys.
 
 
-
 	for ( const rulYeaNum of [ yeaValNum - 1, yeaValNum, yeaValNum + 1 ] ) { // What: Rule Year Loop. Why: A neighboring year's observed date can fall in this one. How: This applies the rules for the year before, the year, and the year after.
 
 
@@ -126,9 +125,7 @@ const holSetFun = ( holStaObj : HolStaTyp | undefined, yeaValNum : number ) : Se
 
 			const holDayStr = isoParFun( rulYeaNum, fixHolObj.monNum, fixHolObj.dayNum ); // What: Holiday Day String. Why: The shift starts from the actual date. How: This writes the fixed date for the year.
 			const holDowNum = dowValFun( holDayStr );                                     // What: Holiday Day-Of-Week Number. Why: Only a weekend date shifts. How: This reads its weekday.
-
-			const shiValNum = holDowNum === 6 ? -1 : ( holDowNum === 0 ? 1 : 0 ); // What: Shift Value Number. Why: Saturday is observed Friday and Sunday is observed Monday. How: This is the day shift for the weekday.
-
+			const shiValNum = holDowNum === 6 ? -1 : ( holDowNum === 0 ? 1 : 0 );         // What: Shift Value Number. Why: Saturday is observed Friday and Sunday is observed Monday. How: This is the day shift for the weekday.
 
 
 			holDatSet.add( new Date( Date.UTC( rulYeaNum, fixHolObj.monNum - 1, fixHolObj.dayNum + shiValNum ) ).toISOString().slice( 0, 10 ) ); // What: Observed Date Add. Why: Only the observed date counts. How: This adds the shifted date, letting Date.UTC roll across a month or year.
@@ -146,7 +143,6 @@ const holSetFun = ( holStaObj : HolStaTyp | undefined, yeaValNum : number ) : Se
 
 
 			const lasDayNum = dimValFun( rulYeaNum, 5 ); // What: Last Day Number. Why: The search starts from May's last day. How: This is 31.
-
 
 
 			holDatSet.add( isoParFun( rulYeaNum, 5, lasDayNum - ( ( dowValFun( isoParFun( rulYeaNum, 5, lasDayNum ) ) - 1 + 7 ) % 7 ) ) ); // What: Memorial Day Add. Why: Memorial Day is the last Monday of May. How: This steps back from May 31 by however many days it is past a Monday.

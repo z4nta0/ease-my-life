@@ -35,9 +35,6 @@ import type { Page } from '@playwright/test'; // What: Page. Why: The clock help
 // #region Constants
 
 const TIM_ZON_STR = 'America/Chicago'; // What: Time Zone String. Why: Day boundaries decide what the simulation checks, and the real data was made in this timezone. How: This names the Chicago timezone the helpers read and write times in.
-
-
-
 const DAY_FOR_OBJ = new Intl.DateTimeFormat( 'en-CA', { day : '2-digit', month : '2-digit', timeZone : TIM_ZON_STR, year : 'numeric' } );    // What: Day Format Object. Why: The en-CA format writes dates as YYYY-MM-DD. How: This formats an instant as its Chicago date.
 const HOU_FOR_OBJ = new Intl.DateTimeFormat( 'en-US', { hour : 'numeric', hourCycle : 'h23', minute : 'numeric', timeZone : TIM_ZON_STR } ); // What: Hour Format Object. Why: Finding an instant needs its Chicago hour and minute. How: This formats an instant as its Chicago time of day.
 
@@ -112,12 +109,10 @@ const locTimFun = ( dayIsoStr : string, houValNum : number, minValNum : number =
 	const wanTimStr = `${ houValNum }:${ String( minValNum ).padStart( 2, '0' ) }`; // What: Wanted Time String. Why: A candidate instant is checked against the requested time of day. How: This formats it the way HOU_FOR_OBJ does.
 
 
-
 	for ( const offHouNum of [ 5, 6 ] ) { // What: Offset Loop. Why: Chicago is UTC-5 in daylight saving and UTC-6 otherwise. How: This tries each offset in turn.
 
 
 		const canTimObj = new Date( Date.UTC( yeaValNum, monValNum - 1, dayValNum, houValNum + offHouNum, minValNum ) ); // What: Candidate Time Object. Why: Adding the offset to the Chicago time gives a UTC time to test. How: This builds that UTC instant, letting Date.UTC roll past midnight.
-
 
 
 		if ( DAY_FOR_OBJ.format( canTimObj ) === dayIsoStr && HOU_FOR_OBJ.format( canTimObj ) === wanTimStr ) return canTimObj; // What: Match Return. Why: The right offset reads back as the requested date and time. How: This returns the first candidate that does.

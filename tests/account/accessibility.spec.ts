@@ -105,7 +105,6 @@ async function chePagFun ( curPagObj : Page ) : Promise< void > {
 
 	await curPagObj.waitForTimeout( 400 ); // What: Settle Wait. Why: The layout settles after a resize. How: This waits a moment.
 
-
 	expect( await sidOveFun( curPagObj ), `sideways overflow at ${ REF_WID_NUM }px` ).toBeLessThanOrEqual( 0 ); // What: Reflow Assertion. Why: The page passes only when nothing scrolls it sideways, measured the way the main suite does. How: This expects the page no wider than the window.
 
 

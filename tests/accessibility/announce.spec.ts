@@ -130,7 +130,8 @@ async function senFilFun ( curPagObj : Page, resStaNum : number ) : Promise< voi
 
 	} );
 
-	await curPagObj.getByPlaceholder( 'What’s going on?' ).fill( 'Audit check' );                // What: Subject Fill Call. Why: Both fields are needed to send. How: This types a subject.
+
+	await curPagObj.getByPlaceholder( 'What’s going on?' ).fill( 'Audit check' );                   // What: Subject Fill Call. Why: Both fields are needed to send. How: This types a subject.
 	await curPagObj.getByPlaceholder( 'The more detail, the better.' ).fill( 'Testing the form.' ); // What: Message Fill Call. Why: Both fields are needed to send. How: This types a message.
 
 	await curPagObj.getByRole( 'button', { exact : true, name : 'Send' } ).click(); // What: Send Click Call. Why: The form sends from its Send button. How: This presses it.
@@ -155,7 +156,6 @@ test( 'the status and alert regions are in the page and empty before anything is
 
 	await opeForFun( curPagObj ); // What: Form Open Call. Why: The alert region lives in the open form. How: This opens it.
 
-
 	await expect( curPagObj.locator( STA_LOC_STR ) ).toHaveAttribute( 'role', 'status' ); // What: Status Role Assertion. Why: The sent note has to be announced politely. How: This checks the region's role.
 	await expect( curPagObj.locator( STA_LOC_STR ) ).toBeEmpty();                         // What: Empty Status Assertion. Why: Nothing has been sent yet. How: This checks the region holds no text.
 	await expect( curPagObj.locator( ALE_LOC_STR ) ).toHaveAttribute( 'role', 'alert' );  // What: Alert Role Assertion. Why: A refused or failed send is an error. How: This checks the region's role.
@@ -173,9 +173,8 @@ test( 'an empty send puts the validation note in the alert region', async ( { pa
 
 	await curPagObj.getByRole( 'button', { exact : true, name : 'Send' } ).click(); // What: Send Click Call. Why: An empty send is refused. How: This presses Send with nothing typed.
 
-
-	await expect( curPagObj.locator( ALE_LOC_STR ) ).toHaveText( 'Please fill out both form fields.' );   // What: Validation Alert Assertion. Why: The alert region announces the refusal. How: This checks it holds the validation note.
-	await expect( curPagObj.getByRole( 'button', { exact : true, name : 'Send' } ) ).toBeFocused(); // What: Send Focus Assertion. Why: Focus never falls to the page. How: This checks Send still holds it.
+	await expect( curPagObj.locator( ALE_LOC_STR ) ).toHaveText( 'Please fill out both form fields.' ); // What: Validation Alert Assertion. Why: The alert region announces the refusal. How: This checks it holds the validation note.
+	await expect( curPagObj.getByRole( 'button', { exact : true, name : 'Send' } ) ).toBeFocused();     // What: Send Focus Assertion. Why: Focus never falls to the page. How: This checks Send still holds it.
 
 
 } );
@@ -188,7 +187,6 @@ test( 'a failed send puts the fallback note in the alert region and hands focus 
 	await opeForFun( curPagObj ); // What: Form Open Call. Why: The form has to be open to send. How: This opens it.
 
 	await senFilFun( curPagObj, 0 ); // What: Failed Send Call. Why: The fallback note shows only after a failed send. How: This sends with the connection dropped.
-
 
 	await expect( curPagObj.locator( ALE_LOC_STR ) ).toContainText( 'Couldn’t send.' );             // What: Fallback Alert Assertion. Why: The alert region announces the failure. How: This checks it holds the fallback note.
 	await expect( curPagObj.getByRole( 'button', { exact : true, name : 'Send' } ) ).toBeFocused(); // What: Send Focus Assertion. Why: The person can retry from where they were. How: This checks focus came back to Send.
@@ -205,12 +203,12 @@ test( 'a sent message fills the status region and moves focus to Contact Support
 
 	await senFilFun( curPagObj, 200 ); // What: Sent Send Call. Why: The note shows only after a sent message. How: This sends with the root's POST answered by a 200.
 
-
-	await expect( curPagObj.locator( STA_LOC_STR ) ).toHaveText( 'Message sent, thanks! I’ll be in touch.' );       // What: Sent Status Assertion. Why: The status region announces the send. How: This checks it holds the sent note.
+	await expect( curPagObj.locator( STA_LOC_STR ) ).toHaveText( 'Message sent, thanks! I’ll be in touch.' );  // What: Sent Status Assertion. Why: The status region announces the send. How: This checks it holds the sent note.
 	await expect( curPagObj.getByRole( 'button', { exact : true, name : 'Contact Support' } ) ).toBeFocused(); // What: Contact Focus Assertion. Why: Focus never falls to the page as the form closes. How: This checks Contact Support holds it.
 
 
 } );
+
 
 
 test( "the reminder form's status region is empty on load and fills once a reminder is added", async ( { page : curPagObj } ) => { // What: Reminder Note Test. Why: The note after adding a reminder has to reach screen reader users. How: This checks the region is empty on load, adds a reminder, and checks the region holds the note.
@@ -232,7 +230,9 @@ test( "the reminder form's status region is empty on load and fills once a remin
 	// #region Reminder Add Steps
 
 	await curPagObj.locator( '[data-element-name-hook~="remAddBut"]' ).click();                      // What: Add Open Call. Why: The form opens from the Reminders header. How: This presses its add button.
+
 	await curPagObj.locator( '[data-element-name-hook~="addNamInp"]' ).fill( 'Announced Reminder' ); // What: Name Fill Call. Why: A reminder needs a name to save. How: This types one.
+
 	await curPagObj.locator( '[data-element-name-hook~="remSavBut"]' ).click();                      // What: Add Save Call. Why: The note shows once the reminder is added. How: This saves it.
 
 	// #endregion Reminder Add Steps

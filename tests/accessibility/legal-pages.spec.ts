@@ -90,6 +90,7 @@ async function opePagFun ( curPagObj : Page, legPatStr : string, vieWidNum : num
 
 	await curPagObj.goto( legPatStr ); // What: Page Open Call. Why: The checks read the page itself. How: This opens its address.
 
+
 	await curPagObj.evaluate( async () => { // What: Settle Wait Call. Why: Fonts and transitions still running would change what the checks read. How: This waits for the fonts, then for every running animation to finish.
 
 
@@ -157,7 +158,6 @@ for ( const legPatStr of LEG_PAT_ARR ) { // What: Legal Page Loop. Why: Both pag
 
 			await opePagFun( curPagObj, legPatStr, vieWidNum ); // What: Page Open Call. Why: The tree should be read with the page settled. How: This opens and settles it.
 
-
 			expect( await namProFun( curPagObj ) ).toEqual( [] ); // What: No Name Problems Assertion. Why: The page passes only with clean names. How: This compares the problems with an empty list, so a failure prints each one.
 
 
@@ -171,7 +171,6 @@ for ( const legPatStr of LEG_PAT_ARR ) { // What: Legal Page Loop. Why: Both pag
 			await curPagObj.emulateMedia( { reducedMotion : 'reduce' } ); // What: Reduced Motion Emulation. Why: A smooth scroll or a focus transition still running would be measured halfway. How: This makes the page match prefers-reduced-motion, which turns both off.
 
 			await opePagFun( curPagObj, legPatStr, vieWidNum ); // What: Page Open Call. Why: The walk should start from the page settled. How: This opens and settles it.
-
 
 			expect( await keyProFun( curPagObj, engNamStr, null ) ).toEqual( [] ); // What: No Keyboard Problems Assertion. Why: The page passes only when its keyboard walk finds no problems. How: This compares the walk's problems with an empty list, so a failure prints each one, the null saying the page has no pop-up open.
 
@@ -200,7 +199,7 @@ for ( const legPatStr of LEG_PAT_ARR ) { // What: Legal Page Loop. Why: Both pag
 		const skiLinLoc = curPagObj.locator( '[data-element-name-hook~="skiLinAnc"]' ); // What: Skip Link Locator. Why: The checks read the skip link. How: This finds it by its hook.
 
 
-		await expect( skiLinLoc ).toBeFocused();     // What: Skip Link Focus Assertion. Why: The first Tab has to land on the skip link. How: This checks it holds focus.
+		await expect( skiLinLoc ).toBeFocused();                   // What: Skip Link Focus Assertion. Why: The first Tab has to land on the skip link. How: This checks it holds focus.
 		await expect( skiLinLoc ).toBeInViewport( { ratio : 1 } ); // What: Skip Link On Screen Assertion. Why: A focused link has to be wholly visible, not left partly above the screen. How: This checks all of it sits inside the viewport.
 
 		// #endregion Skip Link Reach
@@ -211,7 +210,7 @@ for ( const legPatStr of LEG_PAT_ARR ) { // What: Legal Page Loop. Why: Both pag
 
 		await skiLinLoc.click(); // What: Skip Link Click. Why: A plain click should move focus to the main content. How: This clicks the link.
 
-		await expect( curPagObj.locator( 'main' ) ).toBeFocused();            // What: Main Focus Assertion. Why: The next Tab should continue into the document. How: This checks the main holds focus.
+		await expect( curPagObj.locator( 'main' ) ).toBeFocused();              // What: Main Focus Assertion. Why: The next Tab should continue into the document. How: This checks the main holds focus.
 		await expect( curPagObj ).toHaveURL( new RegExp( `${ legPatStr }$` ) ); // What: Unchanged Address Assertion. Why: The skip link should leave no hash in the address. How: This checks the address still ends with the page's own path.
 
 		// #endregion Skip Link Activation
@@ -245,7 +244,6 @@ for ( const legPatStr of LEG_PAT_ARR ) { // What: Legal Page Loop. Why: Both pag
 		await opePagFun( curPagObj, legPatStr, 375 ); // What: Page Open Call. Why: The check reads the page once it has loaded. How: This opens and settles it.
 
 		await curPagObj.keyboard.press( 'Tab' ); // What: First Tab Press. Why: Focusing the skip link is the motion this check reads. How: This moves focus onto it.
-
 
 		expect( await curPagObj.evaluate( () => document.getAnimations().length ) ).toBe( 0 ); // What: No Motion Assertion. Why: Under reduced motion the link should simply appear. How: This checks nothing is animating right after it takes focus.
 

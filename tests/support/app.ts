@@ -84,11 +84,7 @@ const opeDayFun = async ( curPagObj : Page, dayIsoStr : string, houValNum : numb
 
 	await setClcFun( curPagObj, dayIsoStr, houValNum ); // What: Clock Move Call. Why: The app decides the day from its clock. How: This jumps the fake clock to the day's hour.
 
-
-
 	await curPagObj.goto( '/' ); // What: App Load Call. Why: A fresh load mounts Today, which checks for a new day on mount. How: This opens the app's root.
-
-
 
 	await curPagObj.locator( '[data-element-name-hook~="todTabDiv"]' ).waitFor(); // What: Today Mount Wait. Why: Generation only runs once Today has mounted. How: This waits for the Today tab's root.
 
@@ -135,8 +131,6 @@ const opeFixFun = async ( curPagObj : Page, dayIsoStr : string = '2026-10-05' ) 
 
 	await insClcFun( curPagObj, dayIsoStr, 10 ); // What: Clock Install Call. Why: The day must not depend on when the suite runs. How: This installs the fake clock on the day.
 
-
-
 	await wriStaFun( curPagObj, reaFixFun() ); // What: Backup Load Call. Why: Real names and lists show real layouts. How: This writes the backup into the page.
 
 
@@ -180,10 +174,7 @@ const selTabFun = async ( curPagObj : Page, tabIdeStr : string ) : Promise< void
 	const tabButLoc = curPagObj.locator( `[data-element-name-hook~="navTabBut"][data-tab-button-key="${ tabIdeStr }"]` ).first(); // What: Tab Button Locator. Why: The navigation can render more than one bar during a placement change. How: This finds the tab's button and takes the first.
 
 
-
 	await tabButLoc.click(); // What: Tab Click Call. Why: Switching tabs goes through the real button. How: This clicks it.
-
-
 
 	await curPagObj.locator( `[data-element-name-hook~="navTabBut"][data-tab-button-key="${ tabIdeStr }"][aria-current="page"]` ).first().waitFor(); // What: Current Tab Wait. Why: The tab renders only once it's current. How: This waits for its button to report aria-current.
 
@@ -223,7 +214,7 @@ const selTabFun = async ( curPagObj : Page, tabIdeStr : string ) : Promise< void
 const subHolFun = async ( curPagObj : Page, holNamStr : string, holDatStr : string ) : Promise< void > => { // What: Submit Holiday Function. Why: A test adds a custom holiday through the real form as its change. How: This fills the add form and clicks Add.
 
 
-	await curPagObj.locator( '[aria-label="Name of the day off to add"]' ).fill( holNamStr );                  // What: Name Fill Call. Why: A custom holiday needs a name. How: This types holNamStr.
+	await curPagObj.locator( '[aria-label="Name of the day off to add"]' ).fill( holNamStr );                 // What: Name Fill Call. Why: A custom holiday needs a name. How: This types holNamStr.
 	await curPagObj.locator( '[data-element-name-hook~="holAddDiv"] [aria-label="Date"]' ).fill( holDatStr ); // What: Date Fill Call. Why: A custom holiday needs a date. How: This sets holDatStr.
 
 	await curPagObj.locator( '[data-element-name-hook~="holAddDiv"]' ).getByRole( 'button', { exact : true, name : 'Add' } ).click(); // What: Add Click Call. Why: The holiday is added on click. How: This clicks Add.

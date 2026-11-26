@@ -115,8 +115,6 @@ test.beforeEach( async ( { page : curPagObj } ) => { // What: Setup Hook. Why: E
 
 	errMesArr = watErrFun( curPagObj ); // What: Error Watch Call. Why: Errors are collected from the start. How: This attaches the watcher.
 
-
-
 	await polSetFun( curPagObj ); // What: Policy Setup Call. Why: The page has to load under the policy. How: This adds the headers and the violation listener.
 
 	await opeFixFun( curPagObj ); // What: App Open Call. Why: Each flow starts on the fixed day. How: This opens the backup.
@@ -142,7 +140,6 @@ test( 'a picker name typed as markup is tidied and shows as text', async ( { pag
 
 
 	await carSecLoc.locator( '[data-element-name-hook~="catHeaBut"]' ).first().click(); // What: Card Open Click. Why: A closed card hides its controls. How: This opens it.
-
 	await carSecLoc.locator( '[data-element-name-hook~="catTogBut"]' ).first().click(); // What: Controls Open Click. Why: The name lives in the controls. How: This opens them.
 
 	// #endregion Picker Card Open
