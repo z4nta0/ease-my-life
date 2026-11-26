@@ -140,10 +140,10 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 
 	// #region Form State
 
-	const [ emaAdrStr, setEmaAdrStr ] = React.useState( '' ); // What: Email Address String And Setter. Why: The email field is controlled. How: This holds its text.
+	const [ emaAdrStr, setEmaAdrStr ] = React.useState( '' );    // What: Email Address String And Setter. Why: The email field is controlled. How: This holds its text.
 	const [ buyActBoo, setBuyActBoo ] = React.useState( false ); // What: Buy Active Boolean And Setter. Why: The Unlock button waits while the checkout opens. How: This is true from the click until the checkout opens or fails.
-	const [ linSenStr, setLinSenStr ] = React.useState( '' ); // What: Link Sent String And Setter. Why: After sending, the section says where the link went. How: This holds that address.
-	const [ pasUrlStr, setPasUrlStr ] = React.useState( '' ); // What: Pasted URL String And Setter. Why: The paste field is controlled. How: This holds its text.
+	const [ linSenStr, setLinSenStr ] = React.useState( '' );    // What: Link Sent String And Setter. Why: After sending, the section says where the link went. How: This holds that address.
+	const [ pasUrlStr, setPasUrlStr ] = React.useState( '' );    // What: Pasted URL String And Setter. Why: The paste field is controlled. How: This holds its text.
 
 	const accUsrObj = accSynObj.accUsrObj; // What: Account User Object. Why: Most rows depend on who is signed in. How: This reads the account.
 
@@ -178,7 +178,6 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 
 
 		setBuyActBoo( true ); // What: Busy Mark. Why: A second click mustn't open a second checkout. How: This disables the button.
-
 
 		void accSynObj.buySynFun().finally( () => setBuyActBoo( false ) ); // What: Checkout Start Call. Why: The checkout opens on Polar's page, or fails with a message. How: This starts it and clears the mark once it settles.
 
@@ -274,6 +273,7 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 							>Enter the email address the sign-in link was sent to.</span>{ /* What: Settings Sub Span Element. Why: The link alone doesn't say whose it is. How: This asks for the address, and describes the field. */ }
 
 
+
 							<div className={ cssModObj.accFieDiv }>{ /* What: Account Field Div Element. Why: A field and its button belong on one line, so the button lines up with the field rather than with the whole row. How: This holds them side by side, wrapping the button under the field at about 520px wide and below. */ }
 
 
@@ -348,6 +348,7 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 						</div>
 
 
+
 						{ !accSynObj.linNeeBoo && ( // What: Link Form Check. Why: While a link waits for its address, its own form asks for it, and a second address field would confuse. How: This shows the email form otherwise.
 
 
@@ -376,6 +377,7 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 
 										className={` ${ cssModObj.setSubSpa }   ${ cssModObj.setSubSpaFade } `}
 									>{ linSenStr ? `A sign-in link is on its way to ${ linSenStr }. Open it on this device to finish.` : "We'll email you a link that signs you in, with no password to remember." }</span>{ /* What: Settings Sub Span Element. Why: The row explains the link before sending it and where it went after. How: This picks its sentence by whether a link was sent, fading the new one in through its second class, setSubSpaFade, and describes the field. */ }
+
 
 
 									<div className={ cssModObj.accFieDiv }>{ /* What: Account Field Div Element. Why: A field and its button belong on one line, so the button lines up with the field rather than with the whole row. How: This holds them side by side, wrapping the button under the field at about 550px wide and below for its longest label. */ }
@@ -419,6 +421,7 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 						) }
 
 
+
 						{ linSenStr && ( // What: Link Sent Check. Why: A link that opened in a browser instead of this app can still finish the sign-in here. How: This offers a box to paste it into.
 
 
@@ -445,6 +448,7 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 
 										className={ cssModObj.setSubSpa }
 									>Using the installed app? If the link opened in your browser instead, copy that page's address and paste it here.</span>{ /* What: Settings Sub Span Element. Why: A link that opened somewhere other than this app needs another way to finish. How: This explains the workaround, and describes the field. */ }
+
 
 
 									<div className={ cssModObj.accFieDiv }>{ /* What: Account Field Div Element. Why: A field and its button belong on one line, so the button lines up with the field rather than with the whole row. How: This holds them side by side, wrapping the button under the field at about 520px wide and below. */ }
@@ -528,6 +532,7 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 						</div>
 
 
+
 						{ accSynObj.synStaStr === 'unpaid' && ( // What: Unpaid Check. Why: Sync waits for its purchase. How: This shows the upgrade row.
 
 
@@ -565,6 +570,7 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 
 
 						) }
+
 
 
 						{ accSynObj.synStaStr === 'choose' && ( // What: Choice Check. Why: A first sync onto an account that has data needs the person's choice. How: This shows the two options.
@@ -616,6 +622,7 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 
 
 						) }
+
 
 
 						{ accUsrObj.paiBoo && accSynObj.synStaStr !== 'choose' && ( // What: Sync Status Check. Why: A paid account shows how sync is going. How: This shows the status row.
