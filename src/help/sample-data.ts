@@ -64,8 +64,6 @@ import type { TasArgTyp } from '../core/data-model.ts'; // What: Task Argument T
 
 const CON_GAT_STR = 'cnd_hlp_restday'; // What: Conditional Gate String. Why: PIC_GAT_OBJ below needs a stable id to point its own conditionalId at. How: This is a literal, load-bearing string, never generated at runtime.
 
-
-
 const CON_GAT_OBJ : Partial< ConRcdTyp > = { // What: Conditional Gate Object. Why: This is the day-off gate example described above; PIC_GAT_OBJ depends on it via conditionalId. How: This is added by sedPicFun/removed by clePicFun exactly like any real, user-created conditional.
 
 
@@ -76,8 +74,6 @@ const CON_GAT_OBJ : Partial< ConRcdTyp > = { // What: Conditional Gate Object. W
 
 
 };
-
-
 
 const PIC_GAT_OBJ : PicForTyp & { id : string } = { // What: Picker Gate Object. Why: This is the picker that depends on CON_GAT_OBJ in the day-off gate example described above. How: This is added by sedPicFun/removed by clePicFun exactly like any real, user-created picker.
 
@@ -274,10 +270,8 @@ const helIdeFun = ( rawIdeStr : string ) => `hlp_${ rawIdeStr }`; // What: Help 
 const clePicFun = ( actStoObj : ActStoTyp ) : void => { // What: Clear Pickers Function. Why: Every picker/conditional seeded by sedPicFun must be torn back down the moment help mode turns off. How: This removes each onboarding-sample copy and help-only picker by id, then removes the day-off conditional.
 
 
-	ONB_ASP_ARR.forEach( ( curPicObj ) => actStoObj.delPicFun( helIdeFun( curPicObj.id ) ) ); // What: Onboarding Sample Copy Removal Loop. Why: Every copy seeded by sedPicFun's own onboarding-sample loop must be removed again. How: This maps each entry's own id through helIdeFun to find its copy's id, then removes it.
-
+	ONB_ASP_ARR.forEach( ( curPicObj ) => actStoObj.delPicFun( helIdeFun( curPicObj.id ) ) );        // What: Onboarding Sample Copy Removal Loop. Why: Every copy seeded by sedPicFun's own onboarding-sample loop must be removed again. How: This maps each entry's own id through helIdeFun to find its copy's id, then removes it.
 	[ ...EXT_PIC_ARR, PIC_GAT_OBJ ].forEach( ( curPicObj ) => actStoObj.delPicFun( curPicObj.id ) ); // What: Help-Only Picker Removal Loop. Why: Every help-only picker seeded by sedPicFun's own second loop must be removed again. How: This removes each entry directly by its own already-hlp_-prefixed id.
-
 
 	actStoObj.delConFun( CON_GAT_STR ); // What: Conditional Removal Call. Why: The day-off conditional seeded alongside the gated picker must be removed once every picker that could depend on it is already gone. How: This removes the conditional by its own CON_GAT_STR id.
 
@@ -319,7 +313,6 @@ const sedPicFun = ( staAppObj : StaAppTyp, actStoObj : ActStoTyp ) : void => { /
 
 
 	actStoObj.addConFun( CON_GAT_OBJ ); // What: Conditional Seed Call. Why: The gated-picker example needs its own day-off conditional to exist before the picker that depends on it is added. How: This adds CON_GAT_OBJ via the shared addConFun action.
-
 
 
 	ONB_ASP_ARR.forEach( ( curPicObj ) => { // What: Onboarding Sample Copy Loop. Why: Every onboarding-sample picker needs its own disposable, hlp_-namespaced copy seeded alongside the help-only pickers below. How: This iterates every ONB_ASP_ARR entry, building and adding one copy per entry.

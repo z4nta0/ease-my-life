@@ -22,7 +22,6 @@ import { signOut                     } from 'firebase/auth';          // What: S
 
 import type { UserCredential } from 'firebase/auth'; // What: User Credential. Why: The sign-in functions resolve with the signed-in account's credential. How: This types their return values.
 
-
 // #endregion Imports
 
 
@@ -114,7 +113,6 @@ if ( !EMU_HOS_STR ) { // What: App Check Start Check. Why: Firebase should serve
 
 const firAutObj = getAuth( firAppObj );                                                                         // What: Firebase Authentication Object. Why: Every sign-in call goes through it. How: This creates it.
 const firStoObj = initializeFirestore( firAppObj, EMU_HOS_STR ? { experimentalForceLongPolling : true } : {} ); // What: Firebase Store Object. Why: The cloud backend reads and writes through it. How: This creates it with the default memory cache, since this device's own storage already holds the state. // What: Emulator Long Polling Note. Why: Playwright's WebKit stalls on Firestore's streaming connection to the plain-HTTP emulator, while Chromium and Firefox don't. How: Tests force long polling, and production keeps Firestore's default.
-
 
 
 if ( EMU_HOS_STR ) { // What: Emulator Check. Why: Tests run against the local emulator. How: This connects both services to it when the build names a host.
@@ -256,7 +254,6 @@ async function refTokFun () : Promise< void > {
 function senLinFun ( emaAdrStr : string, retUrlStr : string ) : Promise< void > {
 
 
-
 	return sendSignInLinkToEmail( firAutObj, emaAdrStr, { handleCodeInApp : true, url : retUrlStr } ); // What: Link Send Return. Why: The link has to come back to this app to finish. How: This sends it with the return address, marked as handled by the app.
 
 
@@ -374,7 +371,6 @@ const tokGetFun = () : Promise< string | null > => firAutObj.currentUser ? firAu
 */
 
 function watUsrFun ( usrCalFun : ( accUsrObj : AccUsrTyp | null ) => void ) : () => void {
-
 
 
 	return onIdTokenChanged( firAutObj, async ( firUsrObj ) => { // What: Token Watch Return. Why: The paid claim lives in the token, so a token change is the moment to report. How: This reads each new token's claims and calls back.

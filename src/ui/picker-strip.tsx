@@ -89,11 +89,9 @@ function PicStrCom ( { canIteArr, forMotBoo, onCycDonFun, picIteObj, styKeyStr }
 
 	// #region Cycle State
 
-	const lenCanNum = canIteArr.length;                                                                                       // What: Length Candidate Number. Why: Several branches below need the pool size to compute a modulo row/index. How: This is read once from canIteArr.length and reused throughout.
-	const indPicNum = ( picIteObj && lenCanNum ) ? canIteArr.findIndex( ( canCurObj ) => canCurObj.id === picIteObj.id ) : 0; // What: Index Picked Number. Why: The cycle needs to know where the decided outcome sits in the pool so it can land on it. How: This finds picIteObj's own position in canIteArr, or 0 when there's nothing picked yet.
-	const totSteNum = 22;                                                                                                     // What: Total Steps Number. Why: This is the fixed number of switches the cycle animation runs through before settling. How: This bounds the schedule loop below and shapes the deceleration curve.
-
-
+	const lenCanNum = canIteArr.length;                                                                                          // What: Length Candidate Number. Why: Several branches below need the pool size to compute a modulo row/index. How: This is read once from canIteArr.length and reused throughout.
+	const indPicNum = ( picIteObj && lenCanNum ) ? canIteArr.findIndex( ( canCurObj ) => canCurObj.id === picIteObj.id ) : 0;    // What: Index Picked Number. Why: The cycle needs to know where the decided outcome sits in the pool so it can land on it. How: This finds picIteObj's own position in canIteArr, or 0 when there's nothing picked yet.
+	const totSteNum = 22;                                                                                                        // What: Total Steps Number. Why: This is the fixed number of switches the cycle animation runs through before settling. How: This bounds the schedule loop below and shapes the deceleration curve.
 	const staPosNum = lenCanNum ? ( ( ( ( indPicNum - totSteNum ) % lenCanNum ) + lenCanNum ) % lenCanNum ) + lenCanNum * 2 : 0; // What: Start Position Number. Why: This is the absolute row position the reel starts from and the schedule loop counts up from. How: This is passed as the initial value of rowPosNum below and reused by the schedule loop's own local copy. // What: Start Position Calculation. Why: rowPosNum below is an ABSOLUTE, monotonically-increasing row position, not a modulo index, so advancing it by a constant +1 each step keeps the reel sliding in one direction the whole time (the old approach took the index modulo the list length, snapping backwards a full height every time it wrapped). How: This pre-picks a start offset so that after exactly totSteNum constant steps the reel lands on indPicNum (mod lenCanNum), with a couple of full loops of runway above it.
 	const aniOffBoo = !forMotBoo && !!( redMotFun() );                                                                           // What: Animation Off Boolean. Why: This is whether the cycle is skipped entirely. How: This combines the forMotBoo opt-out with the shared redMotFun() check. // What: Animation Off Boolean. Why: Reduced motion skips the cycle entirely, since the pick is already decided by the caller before this component even mounts, making the reel/spotlight/dissolve purely theatre; freezing the visuals via CSS alone would still leave the totSteNum-step timer running (about 2.9s) before onCycDonFun fires, holding the settled result back behind a static screen with no feedback. How: forMotBoo (set by the Settings preview's own explicit Play press) opts out of this skip even under a system reduced-motion preference.
 
@@ -109,7 +107,9 @@ function PicStrCom ( { canIteArr, forMotBoo, onCycDonFun, picIteObj, styKeyStr }
 
 	const [ shoVieBoo, setShoVieBoo ] = React.useState( // What: Short Viewport Boolean And Setter. Why: This mirrors picker-strip.module.css's own @media (max-height: 750px) rule, but that alone can't help the 'reel' style: its height is an inline style (rowHeiStr times visRowNum, computed in JS), which no stylesheet rule can shrink, so the row count drops here instead. How: This starts from the media query's current match state and is kept live by the effect right below.
 
+
 		() => typeof matchMedia === 'function' && matchMedia( '(max-height: 750px)' ).matches // What: Initial Short Viewport Check. Why: The starting value must reflect the current viewport height immediately, without waiting for the effect below to run. How: This safely checks matchMedia support before querying the max-height media query's current match state.
+
 
 	);
 
@@ -219,6 +219,7 @@ function PicStrCom ( { canIteArr, forMotBoo, onCycDonFun, picIteObj, styKeyStr }
 
 
 				setTraDurNum( nexGapNum ); // What: Transition Duration Update Call. Why: The CSS transition for this exact move must last exactly as long as the gap until the next one. How: This writes nexGapNum into traDurNum.
+
 				setRowPosNum( curPosNum ); // What: Row Position Update Call. Why: This is the actual frame advance every style's render branch reacts to. How: This writes the freshly-incremented curPosNum into rowPosNum.
 
 				schSteFun( nexGapNum ); // What: Recursive Schedule Call. Why: The chain must continue until the cycle-complete guard above stops it. How: This schedules the next step using the same eased gap just computed.
@@ -242,6 +243,7 @@ function PicStrCom ( { canIteArr, forMotBoo, onCycDonFun, picIteObj, styKeyStr }
 
 
 			canRunBoo = true; // What: Cancel Flag Set. Why: Any step already queued must see the chain was cancelled. How: This flips canRunBoo to true.
+
 
 			clearTimeout( kicOffTim ); // What: Kickoff Clear Call. Why: A kickoff that hasn't fired yet must never start the chain. How: This cancels kicOffTim.
 
@@ -320,11 +322,7 @@ function PicStrCom ( { canIteArr, forMotBoo, onCycDonFun, picIteObj, styKeyStr }
 
 							data-row-highlight-active={ ( cycPhaStr === 'settled' && rowIndNum === rowPosNum ) || undefined } // What: Row Highlight Active Attribute. Why: Once the reel settles, the row on the center line is marked as the pick. How: This sets the presence-only attribute on that one row after settling and removes it otherwise.
 						>{ /* What: Reel Row Div Element. Why: Each row shows one candidate's name at its own position in the endless scrolling loop. How: This marks itself with data-row-highlight-active only once the cycle has settled and this is the exact landing row. */ }
-
-
 							{ canIteArr[ rowIndNum % lenCanNum ].name }{ /* What: Row Name Expression. Why: Each reel row shows one candidate name, cycling through the pool. How: This reads the candidate at rowIndNum modulo the pool size. */ }
-
-
 						</div>
 
 
@@ -370,11 +368,7 @@ function PicStrCom ( { canIteArr, forMotBoo, onCycDonFun, picIteObj, styKeyStr }
 
 					className={ cssModObj.disNamSpa }
 				>{ /* What: Dissolve Name Span Element. Why: This is the actual name that cross-fades between candidates. How: This renders curCanObj's own name, or an empty string if it has none. */ }
-
-
 					{ curCanObj ? curCanObj.name : '' }{ /* What: Current Name Expression. Why: The dissolve frame shows the candidate for the current row position. How: This renders curCanObj's name, or an empty string if it has none. */ }
-
-
 				</span>
 
 				{ cycPhaStr === 'settled' && <div className={ cssModObj.disGloDiv } /> }{ /* What: Settled Glow Check. Why: A soft highlight should only appear once the cycle has actually landed. How: This renders the glow div only while cycPhaStr is 'settled', otherwise nothing. */ }

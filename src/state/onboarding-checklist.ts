@@ -103,8 +103,6 @@ const ONB_EPT_ARR = [ // What: Onboarding Explore-Page-Tours Array. Why: This is
 
 const ONB_GII_STR = 'ob_generate'; // What: Onboarding Generate-Item-Identifier String. Why: This is the fixed, load-bearing id for the single closing "Generate a real list" checklist card. How: This is CHE_IDE_ARR's own last entry and the checklist map's own key for that card's resolution.
 
-
-
 const CHE_IDE_ARR = [ // What: Checklist Identifier Array. Why: This is the full, flat manifest of every checklist item id the app currently knows about (every sample picker, every sample task, every page tour, plus the closing Generate card). How: This concatenates the sample picker ids, the sample task ids, the page tour ids and ONB_GII_STR, in that fixed order.
 
 

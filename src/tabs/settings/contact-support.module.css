@@ -88,6 +88,7 @@
 
 }
 
+
 /* #region senStaSpa */
 
 .senStaSpa { /* What: Sent Status Span. Why: The sent note has to reach screen reader users, from a region that is in the page from its first render. How: This holds the note as a grid item. */
@@ -313,6 +314,7 @@
 
 
 }
+
 
 /* #region supAleSpa */
 

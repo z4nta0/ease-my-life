@@ -103,8 +103,6 @@ type CusPalTyp = { // What: Custom Palette Type. Why: A custom theme is built fr
 
 };
 
-
-
 type AppSetTyp = { // What: Appearance Settings Type. Why: The theme, animations, and tab bar placement are the user's to choose. How: This describes state.appearance.
 
 
@@ -162,8 +160,6 @@ type IteRcdTyp = { // What: Item Record Type. Why: An item is one choice in a pi
 
 
 };
-
-
 
 type EntRevTyp = { // What: Entry Revert Type. Why: Unchecking a completed entry has to undo exactly what completing it did. How: This describes the snapshot taken when entry.pending was applied, entry.revert.
 
@@ -250,8 +246,6 @@ type PicRcdTyp = { // What: Picker Record Type. Why: A picker is a pool of items
 
 };
 
-
-
 type EntPenTyp = { // What: Entry Pending Type. Why: A pick's effects wait until its entry is checked off, so nothing changes for a pick the user never does. How: This describes an entry's staged effects, entry.pending.
 
 
@@ -268,8 +262,6 @@ type EntPenTyp = { // What: Entry Pending Type. Why: A pick's effects wait until
 
 type PicArgTyp = Partial< PicRcdTyp > & { includeInDaily? : boolean, items? : Partial< IteRcdTyp >[], newConditional? : Partial< ConRcdTyp > | null, replaceId? : string, step? : number }; // What: Picker Argument Type. Why: Adding, editing, or prefilling a picker passes the form's fields, its items, and any new conditional together. How: This is a partial picker plus whether it joins the daily list, its items, a new conditional, the id of a sample it replaces, and the create form step a tour prefill opens on.
 
-
-
 type PicForTyp = Omit< PicArgTyp, 'items' > & Pick< PicRcdTyp, 'group' | 'mode' | 'name' > & { items? : ( Partial< IteRcdTyp > & Pick< IteRcdTyp, 'name' > )[] }; // What: Picker Form Type. Why: Adding or saving a picker builds a real picker from the form, which always names it, groups it, and picks its mode. How: This is a picker argument whose group, mode, name, and item names are required.
 
 
@@ -285,8 +277,6 @@ type RemClaTyp = { // What: Reminder Class Type. Why: One-time and recurring rem
 
 
 };
-
-
 
 type RemOptTyp = { once : RemClaTyp, recurring : RemClaTyp }; // What: Reminder Options Type. Why: Reminders follow per-class switches set in Settings. How: This describes state.reminderOpts, one RemClaTyp per class.
 
@@ -345,8 +335,6 @@ type TasRcdTyp = { // What: Task Record Type. Why: A reminder is a scheduled tas
 
 };
 
-
-
 type TasArgTyp = Partial< TasRcdTyp > & { replaceId? : string }; // What: Task Argument Type. Why: Adding a reminder passes the editor's fields. How: This is a partial reminder plus the id of a sample it replaces.
 
 
@@ -355,8 +343,8 @@ type TodEntTyp = { // What: Today Entry Type. Why: Each card on Today is one ent
 
 
 	cardText?      : string;           // What: Card Text. Why: A day-off card shows its conditional's text. How: This is that text, day-off cards only.
-	condName?      : string;           // What: Conditional Name. Why: A day-off card names its conditional. How: This copies the name, day-off cards only.
 	conditionalId? : string | null;    // What: Conditional ID. Why: Completing a day-off card can reset or discharge its conditional, depending on the conditional's mode. How: This is its id, day-off cards only, or null when the generator gave none.
+	condName?      : string;           // What: Conditional Name. Why: A day-off card names its conditional. How: This copies the name, day-off cards only.
 	done           : boolean;          // What: Done. Why: The card can be checked off. How: This is true once it is.
 	eid            : string;           // What: Entry Identifier. Why: Log rows and edits refer to an entry by it. How: This is its unique id.
 	group?         : string;           // What: Group. Why: A card without a picked item still sits in its picker's group. How: This copies the group, on charging and day-off cards.
@@ -371,8 +359,6 @@ type TodEntTyp = { // What: Today Entry Type. Why: Each card on Today is one ent
 
 
 };
-
-
 
 type TodStaTyp = { // What: Today State Type. Why: Today's list is generated once per day and kept. How: This describes state.today.
 
@@ -407,8 +393,6 @@ type VclRowTyp = { // What: Vacation-Log Row Type. Why: Stats leaves days an ite
 
 
 };
-
-
 
 type StaAppTyp = { // What: State App Type. Why: The whole app runs on one saved state object. How: This describes it, as store.ts holds it and storage.ts saves it.
 
