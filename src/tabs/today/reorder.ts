@@ -121,7 +121,6 @@ function staDraFun ( dowEveObj : Pick< PointerEvent, 'button' | 'clientY' | 'poi
 
 	} = draConObj;
 
-
 	const capTarEle = griIcoEle || hanDraEle; // What: Capture Target Element. Why: The pointer capture and the grip's own move/up listeners must attach to whichever element actually received the pointerdown. How: This prefers griIcoEle, falling back to hanDraEle when no separate grip was given.
 
 	// #endregion Drag Configuration
@@ -136,7 +135,6 @@ function staDraFun ( dowEveObj : Pick< PointerEvent, 'button' | 'clientY' | 'poi
 
 	const iteEleArr = Array.from( conLisEle.querySelectorAll< HTMLElement >( iteSelStr ) ) // What: Item Element Array. Why: Every reorderable sibling's rect needs to be snapshotted before the gesture moves anything. How: This queries every iteSelStr match under conLisEle, then keeps only its own direct children below.
 		.filter( ( chiCurEle ) => chiCurEle.parentElement === conLisEle ); // What: Direct Child Filter. Why: A nested match (e.g. a card inside a card) would otherwise be mistaken for a top-level sibling. How: This keeps only the elements whose own parentElement is conLisEle itself.
-
 
 	const oriIndNum = iteEleArr.indexOf( hanDraEle ); // What: Origin Index Number. Why: Every later shift/target computation is relative to where the dragged element actually started. How: This looks up hanDraEle's own position inside iteEleArr.
 
@@ -164,6 +162,7 @@ function staDraFun ( dowEveObj : Pick< PointerEvent, 'button' | 'clientY' | 'poi
 
 
 			capTarEle.setPointerCapture( poiIdeNum ); // What: Pointer Capture Call. Why: This is the spec-guaranteed mechanism that routes every later pointer event straight to capTarEle, regardless of what is under the cursor. How: This asks the browser to capture the given pointer id on capTarEle.
+
 
 			capSucBoo = true; // What: Capture Success Boolean Update. Why: The release call inside cleDraFun must know whether this call actually succeeded. How: This is only reached when the call above did not throw.
 
@@ -219,13 +218,16 @@ function staDraFun ( dowEveObj : Pick< PointerEvent, 'button' | 'clientY' | 'poi
 
 		iteCurEle.style.willChange = 'transform'; // What: Will Change Style Write. Why: This hints the browser to optimize for an upcoming transform animation on every sibling, not just the dragged one. How: This is written unconditionally, before the branch below.
 
+
 		if ( iteIndNum === oriIndNum ) { // What: Origin Sibling Check. Why: Only the dragged element itself gets lifted and floated; every other sibling gets the ordinary shift transition instead. How: This compares the current loop index against oriIndNum.
 
 
 			iteCurEle.setAttribute( 'data-item-drag-active', '' ); // What: Drag Active Attribute Set. Why: This is the hook the dragged element's own stylesheet uses to visually lift it, whichever module it belongs to. How: This adds the presence-only attribute to the dragged element only.
-			iteCurEle.style.transition = 'none';                   // What: Transition Disable. Why: The dragged element is translated directly by the pointer every frame and must never animate that, unlike its siblings. How: This clears any transition on the dragged element specifically.
-			iteCurEle.style.zIndex = '13';                         // What: Z Index Raise. Why: The dragged element must render above every sibling it passes over while floating. How: This raises its stacking order via an inline z-index. 13 lifts the dragged card over the sticky pill row at 11 and the sticky header at 12, and keeps it under the Edit Mode banner at 14.
-			iteCurEle.style.position = 'relative';                 // What: Position Relative. Why: The z-index raise above only takes effect on a positioned element. How: This gives the dragged element a relative position context.
+
+
+			iteCurEle.style.transition = 'none';     // What: Transition Disable. Why: The dragged element is translated directly by the pointer every frame and must never animate that, unlike its siblings. How: This clears any transition on the dragged element specifically.
+			iteCurEle.style.zIndex     = '13';       // What: Z Index Raise. Why: The dragged element must render above every sibling it passes over while floating. How: This raises its stacking order via an inline z-index. 13 lifts the dragged card over the sticky pill row at 11 and the sticky header at 12, and keeps it under the Edit Mode banner at 14.
+			iteCurEle.style.position   = 'relative'; // What: Position Relative. Why: The z-index raise above only takes effect on a positioned element. How: This gives the dragged element a relative position context.
 
 
 		}
@@ -348,6 +350,7 @@ function staDraFun ( dowEveObj : Pick< PointerEvent, 'button' | 'clientY' | 'poi
 
 		tarIndNum = cmpTarFun(); // What: Target Index Recompute. Why: Every call to appShiFun reflects the gesture's own latest position, so the target must be recomputed first. How: This calls cmpTarFun and overwrites the outer tarIndNum with its result.
 
+
 		iteEleArr.forEach( ( iteCurEle, iteIndNum ) => { // What: Sibling Shift Loop. Why: Every non-dragged sibling between the origin and target needs its own translateY set (or cleared) to open/close the dragged element's hole. How: This walks every sibling, skipping the dragged one, and sets eleOffNum from its own position relative to oriIndNum/tarIndNum.
 
 
@@ -431,7 +434,9 @@ function staDraFun ( dowEveObj : Pick< PointerEvent, 'button' | 'clientY' | 'poi
 
 			const preTopNum = scrConEle.scrollTop; // What: Previous Top Number. Why: The actual distance scrolled this frame can only be measured by comparing before and after. How: This reads scrConEle's own scrollTop before the write below.
 
+
 			scrConEle.scrollTop += edgDirNum * EDG_SPE_NUM; // What: Scroll Top Write. Why: This is the actual auto-scroll step for this frame. How: This adds the fixed per-frame speed, signed by the current direction, onto scrConEle's own scrollTop.
+
 
 			const movDelNum = scrConEle.scrollTop - preTopNum; // What: Moved Delta Number. Why: A container already at its scroll limit may not have moved at all, which must not still be treated as gesture movement. How: This compares the post-write scrollTop against preTopNum.
 
@@ -441,6 +446,7 @@ function staDraFun ( dowEveObj : Pick< PointerEvent, 'button' | 'clientY' | 'poi
 
 				scrOffNum += movDelNum; // What: Scroll Offset Accumulate. Why: onMovPoiFun's own next delta computation needs to account for every bit of auto-scroll that has happened so far. How: This adds this frame's own movement onto the running total.
 				delCliNum += movDelNum; // What: Delta Client Y Accumulate. Why: The dragged element and its siblings must visually track the auto-scroll immediately, not wait for the next pointermove. How: This adds this frame's own movement directly onto the running delta.
+
 
 				appShiFun(); // What: Shift Reapply Call. Why: The just-updated delCliNum needs to be reflected on screen right away. How: This recomputes the target and reapplies every transform.
 
@@ -498,6 +504,8 @@ function staDraFun ( dowEveObj : Pick< PointerEvent, 'button' | 'clientY' | 'poi
 
 
 		delCliNum = ( movEveObj.clientY - staCliNum ) + scrOffNum; // What: Delta Client Y Recompute. Why: This is the gesture's own core measurement, combining the raw pointer movement with however much auto-scroll has already been compensated for. How: This subtracts the gesture's own start position from the pointer's current one, then adds scrOffNum.
+
+
 
 		if ( scrConEle ) { // What: Scroll Container Present Guard. Why: Deciding an auto-scroll direction is meaningless without a scroll container to act on. How: This gates the whole edge-proximity check below on scrConEle actually being given.
 
@@ -565,7 +573,6 @@ function staDraFun ( dowEveObj : Pick< PointerEvent, 'button' | 'clientY' | 'poi
 
 		cancelAnimationFrame( edgLooNum! ); // What: Auto-Scroll Loop Cancel. Why: edgLooFun would otherwise keep rescheduling itself forever. How: This cancels whatever frame id edgLooNum currently holds. // What: Non-Null Note. Why: The loop is scheduled as soon as the gesture starts, before any cleanup can run. How: The ! tells TypeScript a frame id is set here.
 
-
 		document.removeEventListener( 'dragstart', kilDraFun, true ); // What: Dragstart Suppression Unsubscribe. Why: Native drag-and-drop suppression is only needed for this gesture's own duration. How: This removes the exact same kilDraFun/capture-phase pair that staDraFun added earlier.
 
 
@@ -602,14 +609,17 @@ function staDraFun ( dowEveObj : Pick< PointerEvent, 'button' | 'clientY' | 'poi
 
 
 			iteCurEle.removeAttribute( 'data-item-drag-active' ); // What: Drag Active Attribute Remove. Why: Only the dragged element ever received this attribute, but removing it unconditionally here is harmless and keeps this loop uniform. How: This removes the attribute from every element.
-			iteCurEle.style.transition = '';                      // What: Transition Clear. Why: A lingering transition value would affect this element's very next unrelated style change. How: This clears the inline transition set by the prep loop.
-			iteCurEle.style.transform = '';                       // What: Transform Clear. Why: The final shift/drag transform must not persist once the gesture ends. How: This clears whatever transform appShiFun last wrote.
-			iteCurEle.style.zIndex = '';                          // What: Z Index Clear. Why: The dragged element's raised stacking order was only meant for the gesture's own duration. How: This clears the inline z-index set by the prep loop.
-			iteCurEle.style.position = '';                        // What: Position Clear. Why: The dragged element's forced relative positioning was only needed to make the z-index raise above take effect. How: This clears the inline position set by the prep loop.
-			iteCurEle.style.willChange = '';                      // What: Will Change Clear. Why: The optimization hint given to every sibling is no longer useful once no animation is pending. How: This clears the inline will-change set by the prep loop.
+
+
+			iteCurEle.style.transition = ''; // What: Transition Clear. Why: A lingering transition value would affect this element's very next unrelated style change. How: This clears the inline transition set by the prep loop.
+			iteCurEle.style.transform  = ''; // What: Transform Clear. Why: The final shift/drag transform must not persist once the gesture ends. How: This clears whatever transform appShiFun last wrote.
+			iteCurEle.style.zIndex     = ''; // What: Z Index Clear. Why: The dragged element's raised stacking order was only meant for the gesture's own duration. How: This clears the inline z-index set by the prep loop.
+			iteCurEle.style.position   = ''; // What: Position Clear. Why: The dragged element's forced relative positioning was only needed to make the z-index raise above take effect. How: This clears the inline position set by the prep loop.
+			iteCurEle.style.willChange = ''; // What: Will Change Clear. Why: The optimization hint given to every sibling is no longer useful once no animation is pending. How: This clears the inline will-change set by the prep loop.
 
 
 		} );
+
 
 		document.body.removeAttribute( 'data-page-reorder-active' ); // What: Page Reorder Attribute Remove. Why: The global gesture-active hook added at the very start of staDraFun must not outlive it. How: This removes the attribute from the document body.
 
@@ -655,6 +665,7 @@ function staDraFun ( dowEveObj : Pick< PointerEvent, 'button' | 'clientY' | 'poi
 
 		const finTarNum = tarIndNum; // What: Final Target Number. Why: cleDraFun below doesn't touch tarIndNum, but capturing it first keeps this function's own intent explicit regardless. How: This reads the outer tarIndNum before any teardown runs.
 
+
 		cleDraFun(); // What: Cleanup Call. Why: Every listener, inline style, and attribute this gesture added must be undone as soon as the pointer is released, whether or not the order actually changed. How: This runs the full teardown described in cleDraFun's own comment.
 
 
@@ -665,7 +676,9 @@ function staDraFun ( dowEveObj : Pick< PointerEvent, 'button' | 'clientY' | 'poi
 
 			const [ movIndNum ] = ordIndArr.splice( oriIndNum, 1 ); // What: Moved Index Number. Why: The dragged item's own original index must be pulled out before it can be reinserted at its new position. How: This removes exactly one entry at oriIndNum and captures it.
 
+
 			ordIndArr.splice( finTarNum, 0, movIndNum ); // What: Moved Index Reinsert. Why: This is what actually produces the final reordered index array. How: This reinserts movIndNum at finTarNum without removing anything else.
+
 
 			if ( onDroOrdFun ) onDroOrdFun( ordIndArr ); // What: On Drop Callback Guard. Why: The gesture must not throw when no drop callback was passed. How: This calls onDroOrdFun only when one was given, passing the freshly-built order.
 
