@@ -84,6 +84,7 @@ const CAD_OPT_ARR : { keyStr : CadNamTyp, labStr : string, subEle : JSX.Element 
 
 		keyStr : 'daily',
 		labStr : 'Daily',
+
 		subEle : <>surfaces <strong>every day</strong> it runs (the standard behavior)</>
 
 
@@ -552,8 +553,11 @@ function CadConCom ( { onChange, value } : CccProTyp ) : JSX.Element {
 
 
 	const norCadObj = CAD_NAM_OBJ.norCadFun( value || {} );                                                         // What: Normalized Cadence Object. Why: Every field read throughout this component needs a fully-defaulted cadence value, not a possibly-partial draft. How: This calls CAD_NAM_OBJ.norCadFun against the caller's own value, falling back to an empty object for a brand-new draft.
-	const setPatFun = ( patValObj : CadFieTyp ) => onChange( patValObj );                                           // What: Set Patch Function. Why: Every field editor below needs one shared way to forward a partial change up to the caller. How: This calls onChange directly with whatever patch object it is given.
 	const curSubEle = ( CAD_OPT_ARR.find( ( optConObj ) => optConObj.keyStr === norCadObj.cadence ) || {} ).subEle; // What: Current Sub Element. Why: The cadence picker's own live sub-explanation needs whichever CAD_OPT_ARR entry matches the currently-selected cadence. How: This looks up norCadObj's own cadence in CAD_OPT_ARR and reads that entry's own subEle field.
+
+
+
+	const setPatFun = ( patValObj : CadFieTyp ) => onChange( patValObj ); // What: Set Patch Function. Why: Every field editor below needs one shared way to forward a partial change up to the caller. How: This calls onChange directly with whatever patch object it is given.
 
 
 
@@ -676,7 +680,6 @@ function CadConCom ( { onChange, value } : CccProTyp ) : JSX.Element {
 
 
 
-
 					{ norCadObj.cadence === 'monthly' && ( // What: Monthly Visibility Check. Why: Only the monthly cadence's own anchor subsection belongs here. How: This renders it only while norCadObj.cadence is 'monthly'.
 
 
@@ -758,6 +761,8 @@ function CadConCom ( { onChange, value } : CccProTyp ) : JSX.Element {
 
 							) }
 
+
+
 							{ norCadObj.dateMode === 'nthWeekday' // What: Clamp Hint Mode Check. Why: Each date mode has its own clamp edge case to warn about. How: This picks the nth-weekday hint while norCadObj.dateMode is 'nthWeekday', the plain-date hint otherwise.
 								? norCadObj.nthOrdinal === 5 && <p className={ cssModObj.fieHinPar }>In months without a 5th, this falls on the 4th instead.</p> // What: Field Hint Paragraph Element. Why: A requested 5th occurrence silently falls back to the 4th, which the user needs to know about. How: This renders only while norCadObj.nthOrdinal is exactly 5.
 								: norCadObj.anchorDom > 28 && <p className={ cssModObj.fieHinPar }>In shorter months this falls on the last day.</p>             // What: Field Hint Paragraph Element. Why: A day past 28 can silently clamp in a shorter month, which the user needs to know about. How: This renders only while norCadObj.anchorDom is past 28.
@@ -768,7 +773,6 @@ function CadConCom ( { onChange, value } : CccProTyp ) : JSX.Element {
 
 
 					) }
-
 
 
 
@@ -868,6 +872,8 @@ function CadConCom ( { onChange, value } : CccProTyp ) : JSX.Element {
 
 
 							) }
+
+
 
 							{ norCadObj.dateMode === 'nthWeekday' // What: Clamp Hint Mode Check. Why: Each date mode has its own clamp edge case to warn about. How: This picks the nth-weekday hint while norCadObj.dateMode is 'nthWeekday', the leap-day hint otherwise.
 								? norCadObj.nthOrdinal === 5 && <p className={ cssModObj.fieHinPar }>In years where that month has no 5th, this falls on the 4th instead.</p>            // What: Field Hint Paragraph Element. Why: A requested 5th occurrence silently falls back to the 4th, which the user needs to know about. How: This renders only while norCadObj.nthOrdinal is exactly 5.
