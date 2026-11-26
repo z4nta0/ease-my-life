@@ -87,11 +87,11 @@ type AccSynTyp = { // What: Account Sync Type. Why: The account screen shows the
 	sigGooFun : () => void;                                          // What: Sign Google Function. Why: Google is the other way in. How: This opens Google's sign-in window.
 	sigOutFun : () => void;                                          // What: Sign Out Function. Why: A device can leave its account and keep its data. How: This signs out and forgets the sync record.
 	synBefFun : () => Promise< void >;                               // What: Sync Before Function. Why: A new day's list must not replace one another device already built. How: This brings the account's copy in first.
-	synNeeFun : () => boolean;                                       // What: Sync Needed Function. Why: A device with no account to follow builds its list at once. How: This is true when a new day's list has to wait for sync.
 	synLasNum : number | null;                                       // What: Sync Last Number. Why: The screen says when it last synced. How: This is that time in milliseconds, or null.
+	synNeeFun : () => boolean;                                       // What: Sync Needed Function. Why: A device with no account to follow builds its list at once. How: This is true when a new day's list has to wait for sync.
 	synNowFun : () => void;                                          // What: Sync Now Function. Why: A person can sync without waiting. How: This runs a sync.
 	synStaStr : SynStaTyp;                                           // What: Sync Status String. Why: The screen shows how sync is going. How: This is the current status.
-	wipAccFun : ( cldDelBoo : boolean ) => Promise< boolean >; // What: Wipe Account Function. Why: Resetting a signed-in device signs out first, and may delete the cloud copy too. How: This does both, resolving false when it failed and nothing should be wiped.
+	wipAccFun : ( cldDelBoo : boolean ) => Promise< boolean >;       // What: Wipe Account Function. Why: Resetting a signed-in device signs out first, and may delete the cloud copy too. How: This does both, resolving false when it failed and nothing should be wiped.
 
 
 };
@@ -315,7 +315,7 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 	const synEndRef = React.useRef( 0 );                                                                          // What: Sync End Reference. Why: A sync that just finished needn't be repeated before a new day's list. How: This holds when the last sync ended, in milliseconds.
 	const synRunRef = React.useRef< ( choValStr? : 'account' | 'device' ) => Promise< void > >( async () => {} ); // What: Sync Run Reference. Why: Listeners, timers, and a rerun need the latest sync function. How: This holds it, refreshed every render.
 	const watActRef = React.useRef( false );                                                                      // What: Watch Active Reference. Why: The account is watched once. How: This is true once watching starts.
-	const wipActRef = React.useRef( false ); // What: Wipe Active Reference. Why: A reset must not be undone by a sync uploading the copy again. How: This is true while a reset runs, and blocks new syncs.
+	const wipActRef = React.useRef( false );                                                                      // What: Wipe Active Reference. Why: A reset must not be undone by a sync uploading the copy again. How: This is true while a reset runs, and blocks new syncs.
 
 
 
@@ -393,7 +393,9 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 
 
 		watActRef.current = true; // What: Watch Mark. Why: Later calls must not watch again. How: This records that watching started.
-		setAccLoaBoo( true );     // What: Loading Mark. Why: The account isn't known until the first callback. How: This shows loading.
+
+
+		setAccLoaBoo( true ); // What: Loading Mark. Why: The account isn't known until the first callback. How: This shows loading.
 
 
 		firModObj.watUsrFun( ( nexUsrObj ) => { // What: Account Watch Call. Why: Sign-ins, sign-outs, and the paid claim all arrive here. How: This updates the screen and the signed-in flag.
@@ -405,6 +407,7 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 			setAccUsrObj( nexUsrObj ); // What: Account Update. Why: The screen and sync follow it. How: This stores it.
 
 			setAccLoaBoo( false ); // What: Loading Clear. Why: The account is known now. How: This ends loading.
+
 
 
 			try { // What: Signed-In Flag Try. Why: The next launch loads Firebase only when this device is signed in. How: This sets or clears the flag.
@@ -466,7 +469,6 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 		const linCurStr = pasUrlStr || linUrlStr; // What: Link Current String. Why: A pasted link wins over the one the app opened with. How: This picks it.
 
 
-
 		if ( !linCurStr ) return; // What: No Link Guard. Why: There's nothing to finish. How: This returns.
 
 
@@ -483,10 +485,11 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 
 			await firModObj.finLinFun( emaAdrStr.trim(), linCurStr ); // What: Link Sign-In Call. Why: The link's code signs the address in. How: This finishes it.
 
-
 			localStorage.removeItem( STG_NAM_OBJ.SIG_EMA_STR ); // What: Address Forget. Why: The address was only needed until the link was used. How: This removes it.
-			setAccErrStr( null );                               // What: Error Clear. Why: The sign-in worked. How: This clears any old failure.
-			setLinUrlStr( null );                               // What: Link Clear. Why: Nothing waits anymore. How: This clears the link.
+
+			setAccErrStr( null ); // What: Error Clear. Why: The sign-in worked. How: This clears any old failure.
+
+			setLinUrlStr( null ); // What: Link Clear. Why: Nothing waits anymore. How: This clears the link.
 
 
 		}
@@ -529,7 +532,6 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 
 		const linOpeBoo = isaLinFun( window.location.href );      // What: Link Opened Boolean. Why: The app was opened from a sign-in email. How: This checks the address.
 		const sigPreBoo = !!reaKeyFun( STG_NAM_OBJ.ACC_SIG_STR ); // What: Signed-In Previously Boolean. Why: A device that signed in before loads Firebase at launch. How: This reads the flag.
-
 
 
 		if ( !linOpeBoo && !sigPreBoo ) return; // What: Nothing To Watch Guard. Why: Firebase must not load for anyone else. How: This returns.
@@ -576,7 +578,6 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 
 		void synRunRef.current(); // What: Sync Start Call. Why: The timer's moment has come. How: This runs a sync, which marks itself running before its first wait.
 
-
 		busRepFun(); // What: Busy Report Call. Why: A refused start leaves nothing running. How: This reports the current state.
 
 
@@ -613,6 +614,7 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 
 
 		if ( idlTimRef.current ) window.clearTimeout( idlTimRef.current ); // What: Wait Restart. Why: Each change restarts the two minutes. How: This clears the pending wait.
+
 
 
 		idlTimRef.current = window.setTimeout( () => { // What: Wait Start. Why: The sync runs once changes stop. How: This syncs two minutes from now.
@@ -685,7 +687,6 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 		const accRunObj = accCurRef.current; // What: Account Run Object. Why: Only a paid account syncs. How: This reads the account.
 
 
-
 		if ( !accRunObj || !accRunObj.paiBoo || wipActRef.current ) return; // What: Unpaid Guard. Why: Sync is the paid feature, and never runs during a reset. How: This returns.
 
 
@@ -694,7 +695,9 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 
 
 
-		runActRef.current = true;  // What: Run Mark. Why: Other requests wait for this sync. How: This marks it running.
+		runActRef.current = true; // What: Run Mark. Why: Other requests wait for this sync. How: This marks it running.
+
+
 		setSynRawStr( 'syncing' ); // What: Syncing Status. Why: The screen shows the sync. How: This sets the status.
 
 
@@ -722,12 +725,10 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 			let synMetObj : SynMetTyp | null = metRcdObj.docs ? { docs : metRcdObj.docs, rev : metRcdObj.rev || 0 } : null; // What: Sync Meta Object. Why: A device that synced before compares against that sync. How: This reads its hashes and revision, or null before a first sync.
 
 
-
 			if ( !synMetObj ) { // What: First Sync Check. Why: A first sync onto an account that already has data may need the person's choice. How: This reads the account's manifest and asks or follows the choice.
 
 
 				const rmtManObj = await synBacObj.getManFun(); // What: Remote Manifest Object. Why: Only an account that already holds data needs a choice. How: This reads its manifest.
-
 
 
 				if ( rmtManObj && hasDatFun( begStaObj ) && !choValStr ) { setSynRawStr( 'choose' ); return; } // What: Choice Guard. Why: Both copies hold data, and only the person knows which to keep. How: This waits for their choice.
@@ -742,7 +743,6 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 
 
 			const resSynObj = await synRunFun( synBacObj, begStaObj, metRcdObj.changedAt, synMetObj, isoDayFun( new Date() ) ); // What: Result Sync Object. Why: The engine does the sync. How: This runs it from begStaObj.
-
 
 
 			if ( resSynObj.synStaStr === 'newer' ) { setSynRawStr( 'newer' ); return; } // What: Newer Schema Guard. Why: This version of the app can't read the account's copy. How: This shows the status and stops.
@@ -771,7 +771,6 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 			const staMovBoo = staCurRef.current !== begStaObj; // What: State Moved Boolean. Why: A newer local state must never be replaced by a merge of an older one. How: This is true when the state changed during the sync.
 
 
-
 			if ( staMovBoo && resSynObj.merStaObj ) { runAgaRef.current = true; return; } // What: Stale Merge Guard. Why: The merge was built from an older state, so applying it would lose the newer change. How: This throws the result away and runs again, keeping the last sync's record so the change is merged instead.
 
 
@@ -785,6 +784,7 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 
 				aplPenRef.current = true; // What: Own Change Mark. Why: The change effect must not treat this as a local edit. How: This marks it.
 
+
 				actStoObj.impDatFun( resSynObj.merStaObj ); // What: State Replace Call. Why: The merged state becomes the app's. How: This imports it.
 
 
@@ -793,9 +793,13 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 
 
 			runAgaRef.current ||= staMovBoo; // What: Rerun Mark. Why: A change made during the sync still has to be uploaded. How: This asks for another sync when the state moved.
-			setAccErrStr( null );            // What: Error Clear. Why: The sync worked. How: This clears any old failure.
-			setSynLasNum( Date.now() );      // What: Last Sync Time. Why: The screen says when it last synced. How: This records now.
-			setSynRawStr( 'synced' );        // What: Synced Status. Why: The screen shows the sync finished. How: This sets the status.
+
+
+			setAccErrStr( null ); // What: Error Clear. Why: The sync worked. How: This clears any old failure.
+
+			setSynLasNum( Date.now() ); // What: Last Sync Time. Why: The screen says when it last synced. How: This records now.
+
+			setSynRawStr( 'synced' ); // What: Synced Status. Why: The screen shows the sync finished. How: This sets the status.
 
 
 		}
@@ -825,6 +829,7 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 
 
 				runAgaRef.current = false; // What: Rerun Clear. Why: The request is being honored. How: This clears it.
+
 
 				window.setTimeout( synNowFun, 0 ); // What: Rerun Schedule. Why: This run has to finish unwinding before another starts. How: This runs on the next tick, keeping the update handling waiting until then.
 
@@ -863,7 +868,6 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 
 
 		wriMetFun( { ...reaMetFun( accCurRef.current.uidStr ), changedAt : Date.now(), uid : accCurRef.current.uidStr } ); // What: Change Time Save. Why: A conflict goes to the side that changed last. How: This records now as this device's last change.
-
 
 		idlStaFun(); // What: Wait Start Call. Why: The change syncs two minutes after the last one. How: This restarts the wait and reports it to the update handling.
 
@@ -905,7 +909,6 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 	const sigNowBoo = !!accUsrObj;                     // What: Signed Now Boolean. Why: The wait needs someone signed in. How: This is true while one is.
 
 
-
 	React.useEffect( () => { // What: Purchase Wait Effect. Why: The paid claim reaches the device only when its token is renewed, which normally happens hourly. How: This renews it every PUR_GAP_NUM until the account is paid, giving up after PUR_TRY_NUM tries.
 
 
@@ -920,12 +923,10 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 		let tryCouNum = 0; // What: Try Count Number. Why: The wait gives up eventually. How: This counts the renewals.
 
 
-
 		const purTimNum = window.setInterval( () => { // What: Purchase Timer Number. Why: Each tick renews the token, which reports a new claim. How: This renews it, or gives up after PUR_TRY_NUM.
 
 
 			tryCouNum += 1; // What: Try Count. Why: The wait is bounded. How: This counts one more.
-
 
 
 			if ( tryCouNum > PUR_TRY_NUM ) { // What: Give Up Check. Why: A minute is long enough to tell something's wrong. How: This stops and explains.
@@ -984,6 +985,7 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 
 			window.clearTimeout( idlTimRef.current ); // What: Wait Cancel. Why: The app may never come back, so the change goes up now. How: This cancels the wait.
 
+
 			idlTimRef.current = null; // What: Wait Clear. Why: Nothing waits anymore. How: This clears it.
 
 
@@ -991,6 +993,8 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 
 
 		};
+
+
 
 		const onlRunFun = () => void synRunRef.current(); // What: Online Run Function. Why: Coming back online is the moment to catch up. How: This syncs.
 
@@ -1097,7 +1101,6 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 			const ideTokStr = await ( await staWatFun() ).tokGetFun(); // What: Identifier Token String. Why: The checkout function verifies the buyer. How: This gets the account's token.
 
 
-
 			if ( !ideTokStr ) { setAccErrStr( 'Sign in first.' ); return; } // What: Signed Out Guard. Why: Only a signed-in account can buy. How: This explains and stops.
 
 
@@ -1167,7 +1170,6 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 		const accWipObj = accCurRef.current; // What: Account Wipe Object. Why: The account in use when the reset began is the one signed out. How: This reads it.
 
 
-
 		if ( accWipObj ) { // What: Signed In Check. Why: A signed-out device only needs wiping. How: This handles the account first.
 
 
@@ -1184,6 +1186,7 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 				if ( cldDelBoo ) await ( await import( '../platform/cloud-backend.ts' ) ).delCldFun( accWipObj.uidStr ); // What: Cloud Delete Call. Why: The person asked for their cloud copy to go too. How: This deletes it.
 
 
+
 				await ( await staWatFun() ).sigOutFun(); // What: Sign-Out Call. Why: A reset device shouldn't stay signed in. How: This ends the session.
 
 
@@ -1194,7 +1197,9 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 
 				console.warn( errCatObj ); // What: Failure Log. Why: The cause stays visible to anyone debugging. How: This logs it.
 
+
 				wipActRef.current = false; // What: Sync Unblock. Why: The reset didn't happen, so syncing carries on. How: This clears the mark.
+
 
 				setAccErrStr( cldDelBoo ? "Your cloud copy couldn't be deleted, so nothing was reset. Check your connection, then try again." : "Signing out didn't finish, so nothing was reset. Try again." ); // What: Failure Message. Why: The person can simply retry. How: This says what failed.
 
@@ -1255,9 +1260,7 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 
 			localStorage.setItem( STG_NAM_OBJ.SIG_EMA_STR, emaAdrStr.trim() ); // What: Address Remember. Why: Opening the link in this browser finishes without typing it again. How: This stores the address.
 
-
 			await ( await staWatFun() ).senLinFun( emaAdrStr.trim(), `${ window.location.origin }/` ); // What: Link Send Call. Why: The link leads back to this app. How: This sends it with the app's address.
-
 
 			setAccErrStr( null ); // What: Error Clear. Why: The link went out. How: This clears any old failure.
 
@@ -1297,7 +1300,8 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 
 
 			localStorage.removeItem( STG_NAM_OBJ.SYN_MET_STR ); // What: Record Forget. Why: Signing in again starts a first sync. How: This removes the record.
-			setSynRawStr( null );                               // What: Status Clear. Why: Nothing syncs now. How: This clears the status.
+
+			setSynRawStr( null ); // What: Status Clear. Why: Nothing syncs now. How: This clears the status.
 
 
 		}
@@ -1326,24 +1330,25 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 	return { // What: Account Sync Return. Why: The account screen shows and acts on all of it. How: This returns the account, the status, and the actions.
 
 
-		accErrStr,                                                                      // What: Account Error String. Why: The screen shows the last failure. How: This passes it.
-		accLoaBoo,                                                                      // What: Account Loading Boolean. Why: The screen waits for the account. How: This passes it.
-		accUsrObj,                                                                      // What: Account User Object. Why: The screen shows who is signed in. How: This passes it.
-		buySynFun,                                                                      // What: Buy Sync Function. Why: The screen starts a purchase. How: This passes the action.
+		accErrStr, // What: Account Error String. Why: The screen shows the last failure. How: This passes it.
+		accLoaBoo, // What: Account Loading Boolean. Why: The screen waits for the account. How: This passes it.
+		accUsrObj, // What: Account User Object. Why: The screen shows who is signed in. How: This passes it.
+		buySynFun, // What: Buy Sync Function. Why: The screen starts a purchase. How: This passes the action.
+		purPenBoo, // What: Purchase Pending Boolean. Why: The screen shows the purchase finishing. How: This passes it.
+		senLinFun, // What: Send Link Function. Why: The screen sends links and confirms them. How: This passes the sender.
+		synBefFun, // What: Sync Before Function. Why: Today brings the account's copy in before building a new day's list. How: This passes the wait.
+		synLasNum, // What: Sync Last Number. Why: The screen says when it last synced. How: This passes it.
+		synNeeFun, // What: Sync Needed Function. Why: Today waits for sync only when it applies. How: This passes the check.
+		synStaStr, // What: Sync Status String. Why: The screen shows the status. How: This passes it.
+		wipAccFun, // What: Wipe Account Function. Why: The Settings reset signs out and may delete the cloud copy before wiping. How: This passes the action.
+
 		choAccFun : () => void synRunRef.current( 'account' ),                          // What: Choose Account Function. Why: The person kept the account's data. How: This runs the first sync that way.
 		choDevFun : () => void synRunRef.current( 'device' ),                           // What: Choose Device Function. Why: The person kept this device's data. How: This runs the first sync that way.
 		finLinFun : ( emaAdrStr, linUrlStr ) => void finLinFun( emaAdrStr, linUrlStr ), // What: Finish Link Function. Why: The screen finishes a waiting or pasted link. How: This calls the finisher.
 		linNeeBoo : !!linUrlStr && !accUsrObj,                                          // What: Link Needs Boolean. Why: A waiting link needs an address only until someone is signed in. How: This is true while one waits.
-		purPenBoo,                                                                      // What: Purchase Pending Boolean. Why: The screen shows the purchase finishing. How: This passes it.
-		senLinFun,                                                                      // What: Send Link Function. Why: The screen sends links and confirms them. How: This passes the sender.
 		sigGooFun : () => void sigGooFun(),                                             // What: Sign Google Function. Why: The screen signs in with Google. How: This calls it.
 		sigOutFun : () => void sigOutFun(),                                             // What: Sign Out Function. Why: The screen signs out. How: This calls it.
-		synBefFun,                                                                        // What: Sync Before Function. Why: Today brings the account's copy in before building a new day's list. How: This passes the wait.
-		synNeeFun,                                                                        // What: Sync Needed Function. Why: Today waits for sync only when it applies. How: This passes the check.
-		synLasNum,                                                                      // What: Sync Last Number. Why: The screen says when it last synced. How: This passes it.
-		synNowFun : () => void synRunRef.current(),                                     // What: Sync Now Function. Why: The screen can sync at once. How: This runs one.
-		synStaStr,                                                                      // What: Sync Status String. Why: The screen shows the status. How: This passes it.
-		wipAccFun                                                    // What: Wipe Account Function. Why: The Settings reset signs out and may delete the cloud copy before wiping. How: This passes the action.
+		synNowFun : () => void synRunRef.current()                                      // What: Sync Now Function. Why: The screen can sync at once. How: This runs one.
 
 
 	};
