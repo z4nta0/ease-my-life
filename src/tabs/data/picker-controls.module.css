@@ -227,6 +227,7 @@
 }
 
 
+
 /* #region groPilDiv */
 
 .groPilDiv { /* What: Group Pill Div. Why: The groups wrap as pills beside their label, taking the row's remaining width. How: This lays them out in a wrapping row that can shrink. */
@@ -262,7 +263,6 @@
 
 
 	}
-
 	.groPilDiv::-webkit-scrollbar { /* What: Narrow Group Pill Div Scrollbar. Why: The fades already signal scrolling, so the bar is clutter. How: This hides WebKit's scrollbar. */
 
 
@@ -939,7 +939,6 @@
 
 
 }
-
 .setNamSpa--help { /* What: Setting Name Span Help. Why: The cadence setting's name carries an inline help tip. How: This lines them up in an inline row. */
 
 
@@ -1003,7 +1002,6 @@
 /* #endregion setNamSpa */
 
 
-
 .setSubSpa { /* What: Setting Sub Span. Why: The line under a setting explains its current value. How: This sets it small and muted. */
 
 
@@ -1013,7 +1011,6 @@
 
 
 }
-
 .setSubSpa--fade { /* What: Setting Sub Span Fade. Why: An explanation that changes with its value fades in each time it does. How: This plays the shared fade whenever its keyed span remounts. */
 
 
