@@ -371,7 +371,6 @@
 
 
 	}
-
 	.setRaiAsi::before,
 	.setRaiAsi::after { /* What: Narrow Settings Rail Aside Edge Fades. Why: Pills cut off at an edge should fade out rather than stop hard. How: This pins a narrow overlay to each side of the rail, which never scrolls itself. */
 
@@ -386,7 +385,6 @@
 
 
 	}
-
 	.setRaiAsi::before { /* What: Narrow Settings Rail Aside Left Fade. Why: The fade belongs where the pills are cut off, inside the rail's padding. How: This insets it by the rail's side padding and fades from the background to transparent. */
 
 
@@ -395,7 +393,6 @@
 
 
 	}
-
 	.setRaiAsi::after { /* What: Narrow Settings Rail Aside Right Fade. Why: The fade belongs where the pills are cut off, inside the rail's padding. How: This insets it by the rail's side padding and fades from the background to transparent. */
 
 
@@ -404,7 +401,6 @@
 
 
 	}
-
 	.setRaiAsi[data-scroll-start-active]::before { /* What: Narrow Scrolled Start Settings Rail Aside Left Fade. Why: Nothing is cut off once the row is scrolled to its start. How: This hides the left fade, keying off data-scroll-start-active. */
 
 
@@ -412,7 +408,6 @@
 
 
 	}
-
 	.setRaiAsi[data-scroll-end-active]::after { /* What: Narrow Scrolled End Settings Rail Aside Right Fade. Why: Nothing is cut off once the row is scrolled to its end. How: This hides the right fade, keying off data-scroll-end-active. */
 
 
@@ -461,7 +456,6 @@
 
 
 	}
-
 	.raiScrDiv::-webkit-scrollbar { /* What: Narrow Rail Scroll Div Scrollbar. Why: The wrapper's scrollbar should stay hidden. How: This hides its WebKit scrollbar. */
 
 
@@ -564,7 +558,6 @@
 
 
 	}
-
 	.raiSecBut[data-rail-select-active] { /* What: Selected Rail Section Button. Why: The pill in view should stand out. How: This borders it in the accent over the soft accent fill. */
 
 

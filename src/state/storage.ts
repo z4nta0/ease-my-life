@@ -247,8 +247,7 @@ const reqProFun = < T >( idbReqObj : IDBRequest< T > ) : Promise< T > => new Pro
 
 
 	idbReqObj.onsuccess = () => resValFun( idbReqObj.result ); // What: Success Handler Assignment. Why: A successful IndexedDB request must resolve the wrapping Promise with that request's own result. How: This assigns an onsuccess handler that calls resValFun with idbReqObj.result.
-
-	idbReqObj.onerror   = () => rejErrFun( idbReqObj.error ); // What: Error Handler Assignment. Why: A failed IndexedDB request must reject the wrapping Promise with that request's own error. How: This assigns an onerror handler that calls rejErrFun with idbReqObj.error.
+	idbReqObj.onerror   = () => rejErrFun( idbReqObj.error );  // What: Error Handler Assignment. Why: A failed IndexedDB request must reject the wrapping Promise with that request's own error. How: This assigns an onerror handler that calls rejErrFun with idbReqObj.error.
 
 
 } );
@@ -384,6 +383,7 @@ async function wriDatFun ( appStaObj : StaAppTyp ) : Promise< void > {
 	delete copStaObj.__mirrorNoLog; // What: Mirror Marker Strip. Why: The marker only describes one warm-mirror copy whose pickLog was left out, so IndexedDB must never keep it, not even when that copy is migrated in after a wipe. How: This deletes it from the clone before the write below.
 	delete copStaObj.__logPartial;  // What: Partial Log Marker Strip. Why: The marker only describes a localStorage copy whose pick log may be incomplete, so IndexedDB must never keep it. How: This deletes it from the clone before the write below.
 
+
 	copStaObj.__savedAt = Date.now(); // What: Saved At Stamp. Why: mirAdoFun compares this against the localStorage mirror's own stamp to boot from whichever copy was saved last. How: This stamps the clone with the current time in milliseconds.
 
 
@@ -407,7 +407,9 @@ async function wriDatFun ( appStaObj : StaAppTyp ) : Promise< void > {
 
 		await reqProFun( traStoFun( PIC_LOG_STR, 'readwrite' ).put( JSON.parse( JSON.stringify( picLogArr || [] ) ), 'main' ) ); // What: Pick Log Store Put Call. Why: This is the actual write of the pick log into its own object store, JSON round-tripped for the same defensive reason as copStaObj above. How: This awaits reqProFun wrapping a put request against the pick log object store.
 
+
 		lplRefArr = picLogArr; // What: Last-Pick-Log Reference Update. Why: The next call needs to compare against whatever was just written. How: This overwrites lplRefArr with the freshly-written picLogArr.
+
 
 		if ( !logEmpBoo ) logSusBoo = false; // What: Log No Longer Suspect Check. Why: A real, non-empty pick log write proves the in-memory state was not a mirror artefact after all. How: This clears logSusBoo, but only when this write's own picLogArr was not itself empty.
 
@@ -603,6 +605,7 @@ function wriLocFun ( appStaObj : StaAppTyp, fulWriBoo : boolean ) : boolean {
 
 
 		localStorage.setItem( MIR_KEY_STR, JSON.stringify( staDatObj ) ); // What: Local Storage Set Call. Why: This is the actual mirror write every caller of wriLocFun exists to perform. How: This serializes staDatObj to JSON text and writes it under MIR_KEY_STR.
+
 
 		mirWriBoo = true; // What: Mirror Write Boolean Update. Why: A successful write here means the mirror is now trustworthy again after any earlier failure. How: This sets mirWriBoo true unconditionally, reached only once setItem above has not thrown.
 
@@ -809,8 +812,8 @@ function mirAdoFun ( idbStaObj : RawSavTyp, mirStaObj : RawSavTyp ) : RawSavTyp 
 	const newLogArr = ( mirStaObj.pickLog || [] ).filter( ( logRowObj : PclRowTyp ) => !idbDatSet.has( logRowObj.date ) ); // What: New Log Array. Why: A partial mirror's rows for days IndexedDB never saw are the fallback session's own history. How: This keeps the mirror rows whose date isn't in idbDatSet.
 
 	const adoLogArr = mirStaObj.__mirrorNoLog // What: Adopted Log Array. Why: The adopted state needs the most complete pick log available. How: This picks IndexedDB's log, IndexedDB's log plus the new days, or the mirror's own log.
-		? idbLogArr                         // What: Warm Mirror Branch. Why: A warm mirror holds no pick log at all. How: This keeps IndexedDB's.
-		: mirStaObj.__logPartial           // What: Partial Log Check. Why: A partial log only holds one fallback session's picks. How: This branches on the marker.
+		? idbLogArr                          // What: Warm Mirror Branch. Why: A warm mirror holds no pick log at all. How: This keeps IndexedDB's.
+		: mirStaObj.__logPartial             // What: Partial Log Check. Why: A partial log only holds one fallback session's picks. How: This branches on the marker.
 			? [ ...idbLogArr, ...newLogArr ] // What: Partial Log Branch. Why: The full history must survive, with the session's new days added. How: This appends newLogArr to IndexedDB's log.
 			: mirStaObj.pickLog;             // What: Full Log Branch. Why: An unmarked full write holds the complete log. How: This adopts the mirror's own.
 
@@ -821,7 +824,6 @@ function mirAdoFun ( idbStaObj : RawSavTyp, mirStaObj : RawSavTyp ) : RawSavTyp 
 	// #region Adopted State Build
 
 	const adoStaObj = { ...mirStaObj, pickLog : adoLogArr }; // What: Adopted State Object. Why: This is the newer state the app boots from. How: This spreads the mirror and sets the chosen pick log.
-
 
 
 	delete adoStaObj.__logPartial;  // What: Partial Log Marker Strip. Why: The adopted pick log is now complete. How: This deletes the marker.
@@ -921,6 +923,7 @@ async function idbBooFun () : Promise< RawSavTyp > {
 
 		await wriDatFun( legStaObj ); // What: Legacy State Write Call. Why: This is the actual migration write, moving the legacy data into the new IDB stores. How: This awaits wriDatFun with legStaObj as the state to persist.
 
+
 		const verStaObj = await reaDatFun(); // What: Verify State Object. Why: The migration must be confirmed by reading the data back, not merely assumed to have worked because the write call did not throw. How: This awaits reaDatFun again, immediately after the migration write above.
 
 
@@ -1001,7 +1004,7 @@ async function iniStoFun () : Promise< RawSavTyp > {
 		cacStaObj = await Promise.race( [ // What: IndexedDB Boot Race. Why: A slow IndexedDB must never hold up the app's first paint. How: This adopts idbBooFun's state if it settles first, and rejects once BOO_DEA_NUM passes.
 
 
-			idbBooFun(),                                                                                                           // What: IndexedDB Boot Call. Why: This is the real boot. How: This resolves with the state to boot from.
+			idbBooFun(), // What: IndexedDB Boot Call. Why: This is the real boot. How: This resolves with the state to boot from.
 			new Promise( ( resValFun ) => setTimeout( resValFun, BOO_DEA_NUM ) ).then( () => { throw new Error( 'idb boot timeout' ); } ) // What: Boot Deadline Promise. Why: The boot must give up on IndexedDB in time. How: This rejects BOO_DEA_NUM milliseconds after boot starts.
 
 
@@ -1020,6 +1023,7 @@ async function iniStoFun () : Promise< RawSavTyp > {
 
 
 		booAbaBoo = true; // What: Boot Abandoned Boolean Assignment. Why: An idbBooFun still running must not use a connection that opens later. How: This flags the boot as abandoned.
+
 
 		if ( datConObj ) datConObj.close(); // What: Connection Close Check. Why: A connection idbBooFun already opened must not stay open, or let it write after this session moved to localStorage. How: This closes it when there is one.
 
@@ -1061,6 +1065,7 @@ async function iniStoFun () : Promise< RawSavTyp > {
 
 
 			const booCouNum = ( parseInt( localStorage.getItem( BOO_KEY_STR ) ?? '', 10 ) || 0 ) + 1; // What: Boot Count Number. Why: This is how many clean IDB boots have now happened, one more than whatever was already recorded. How: This parses the existing BOO_KEY_STR value (0 if missing or unparseable) and adds 1.
+
 
 			localStorage.setItem( BOO_KEY_STR, String( booCouNum ) ); // What: Boot Count Set Call. Why: The freshly-incremented count must actually be persisted for the next boot to read. How: This writes booCouNum back under BOO_KEY_STR as a string.
 
@@ -1458,6 +1463,7 @@ async function staRepFun () : Promise< StoRepTyp > {
 
 	const outStaObj : StoRepTyp = { bytNum : null, engStr : curEngStr, mirBoo : mirWriBoo, mirStr : mirTimStr, perBoo : false, quoNum : null, usaNum : null }; // What: Output Status Object. Why: This is the full report shape the Settings storage panel expects, seeded with everything already known synchronously. How: This is built once here and then filled in further by the awaited calls below.
 
+
 	outStaObj.bytNum = await datBytFun(); // What: Output Data Bytes Assignment. Why: The exact persisted byte size can only be known after an async measurement. How: This awaits datBytFun and assigns its result onto outStaObj.
 
 
@@ -1473,6 +1479,7 @@ async function staRepFun () : Promise< StoRepTyp > {
 
 
 			const estResObj = await navigator.storage.estimate(); // What: Estimate Result Object. Why: Both usage and quota come from the same single estimate() call. How: This awaits navigator.storage.estimate() once and reuses its result for both assignments below.
+
 
 			outStaObj.usaNum = estResObj.usage ?? null; // What: Output Usage Assignment. Why: This figure needs to reach the final report even though only headroom, not exact size, should ever be read from it. How: This copies estResObj's own usage onto outStaObj, or null when the browser leaves it out.
 			outStaObj.quoNum = estResObj.quota ?? null; // What: Output Quota Assignment. Why: This figure needs to reach the final report even though only headroom, not exact size, should ever be read from it. How: This copies estResObj's own quota onto outStaObj, or null when the browser leaves it out.

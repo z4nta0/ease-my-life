@@ -105,6 +105,8 @@ function AddLabCom () : React.JSX.Element {
 
 			</span>
 
+
+
 			<span className={ cssModObj.tabNamSpa }>Add New Picker</span>{ /* What: Tab Name Span Element. Why: The add tab needs its own visible label. How: This renders the literal text "Add New Picker". */ }
 
 
@@ -187,6 +189,7 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 	const helExiFun = React.useCallback( () => setHelOpeBoo( false ), [] ); // What: Help Exit Function. Why: HelOveCom needs a stable callback to close itself with. How: This just sets helOpeBoo false.
 
 
+
 	React.useEffect( () => { // What: Help Seed Effect. Why: Help mode needs disposable sample pickers only while it's on. How: This seeds them when helOpeBoo turns on and clears them when it turns off.
 
 
@@ -197,6 +200,7 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 
 	// eslint-disable-next-line react-hooks/exhaustive-deps -- What: Deliberate Dependency Omission. Why: With help mode off, every state change would re-run the clear helper, whose deletes change the state again, in a loop, and with it on, a sample the user deleted would come back. How: staAppObj is read from the render where help mode toggled.
 	}, [ actStoObj, helOpeBoo ] ); // What: Effect Dependency Array. Why: This only needs re-running when help mode itself is toggled. How: helOpeBoo is the trigger, and actStoObj never changes identity.
+
 
 	React.useEffect( () => () => clePicFun( actStoObj ), [ actStoObj ] ); // What: Unmount Cleanup Effect. Why: A tab switch away from Pickers with help mode still on needs its own cleanup, since the effect above only clears the samples when helOpeBoo turns false, not on unmount. How: This is unconditional and harmless if nothing was ever seeded, since clePicFun's own delPicFun/delConFun calls are no-ops against ids that don't exist, and it lists actStoObj, which never changes identity, so it still runs only on unmount.
 
@@ -330,6 +334,7 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 
 		preFilRef.current = { groStr : groFilStr, typStr : typFilStr }; // What: Previous Filters Update. Why: The next run of this effect needs to compare against the filters that are current now. How: This overwrites preFilRef with both current filter values.
 
+
 		if ( filChaBoo || !visPicArr.some( ( picCurObj ) => picCurObj.id === actPicStr ) ) setActPicStr( sorPicArr[ 0 ]?.id ); // What: Jump To First Guard. Why: Either a genuine filter change, or the current selection no longer being visible at all, should land on the new first card. How: This writes sorPicArr's own first entry's id into actPicStr.
 
 
@@ -374,7 +379,8 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 
 
 				curRaiEle.removeEventListener( 'scroll', updFadFun ); // What: Scroll Unsubscribe Call. Why: The listener must not outlive this effect run. How: This removes updFadFun from curRaiEle.
-				resObsObj.disconnect();                               // What: Observer Disconnect Call. Why: The observer must not outlive this rail either. How: This disconnects resObsObj.
+
+				resObsObj.disconnect(); // What: Observer Disconnect Call. Why: The observer must not outlive this rail either. How: This disconnects resObsObj.
 
 
 			};
@@ -412,6 +418,7 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 
 
 	};
+
 
 
 	// #region canCreFun
@@ -549,6 +556,7 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 
 							</defs>
 
+
 							<g
 								style={{
 									stroke      : 'var(--acc-tin-col)', // Accent Tint Color = oklch( 0.95 0.025 250 )
@@ -612,6 +620,7 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 					</button>
 
 
+
 					<div className={ cssModObj.heaTitDiv }>{ /* What: Header Title Div Element. Why: The page's own main heading needs its own wrapper for layout. How: This wraps pagTitHea. */ }
 
 
@@ -670,8 +679,10 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 							onAllPilFun={ () => { // What: On All Pill Function. Why: The All pill clears the group filter. How: This resets the filter, closes the create form, and selects the first visible picker.
 
 
-								setGroFilStr( 'all' );                                                            // What: Group Filter Reset Call. Why: The All pill clears the group filter. How: This writes 'all' into groFilStr.
-								setCreOpeBoo( false );                                                            // What: Create Close Call. Why: Choosing a filter or picker closes the create form. How: This resets creOpeBoo to false.
+								setGroFilStr( 'all' ); // What: Group Filter Reset Call. Why: The All pill clears the group filter. How: This writes 'all' into groFilStr.
+
+								setCreOpeBoo( false ); // What: Create Close Call. Why: Choosing a filter or picker closes the create form. How: This resets creOpeBoo to false.
+
 								setActPicStr( staAppObj.pickers.find( ( picCurObj ) => !picCurObj.hidden )?.id ); // What: Active Picker Reset Call. Why: The Show row should land on a real picker. How: This selects the first visible picker's id.
 
 
@@ -711,8 +722,10 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 							onAllPilFun={ () => { // What: On All Pill Function. Why: The All pill clears the type filter. How: This resets the filter, closes the create form, and selects the first visible picker.
 
 
-								setTypFilStr( 'all' );                                                            // What: Type Filter Reset Call. Why: The All pill clears the type filter. How: This writes 'all' into typFilStr.
-								setCreOpeBoo( false );                                                            // What: Create Close Call. Why: Choosing a filter or picker closes the create form. How: This resets creOpeBoo to false.
+								setTypFilStr( 'all' ); // What: Type Filter Reset Call. Why: The All pill clears the type filter. How: This writes 'all' into typFilStr.
+
+								setCreOpeBoo( false ); // What: Create Close Call. Why: Choosing a filter or picker closes the create form. How: This resets creOpeBoo to false.
+
 								setActPicStr( staAppObj.pickers.find( ( picCurObj ) => !picCurObj.hidden )?.id ); // What: Active Picker Reset Call. Why: The Show row should land on a real picker. How: This selects the first visible picker's id.
 
 
@@ -731,6 +744,9 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 
 
 						<div
+
+
+
 							key={ groFilStr + '|' + typFilStr }
 							ref={ tabRaiRef }
 
@@ -805,7 +821,8 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 									onClick={ () => { // What: On Click Function. Why: Tapping a picker's tab shows that picker. How: This closes the create form and selects the picker.
 
 
-										setCreOpeBoo( false );        // What: Create Close Call. Why: Choosing a filter or picker closes the create form. How: This resets creOpeBoo to false.
+										setCreOpeBoo( false ); // What: Create Close Call. Why: Choosing a filter or picker closes the create form. How: This resets creOpeBoo to false.
+
 										setActPicStr( curPicObj.id ); // What: Active Picker Set Call. Why: This tab's picker becomes the shown one. How: This writes curPicObj.id into actPicStr.
 
 
@@ -854,7 +871,8 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 
 
 								setEmpIniObj( null ); // What: Empty Prefill Clear Call. Why: A cancelled form should not reopen with the old prefill. How: This resets empIniObj to null.
-								canCreFun();          // What: Cancel Create Call. Why: The rest of the cancel teardown is shared. How: This calls canCreFun.
+
+								canCreFun(); // What: Cancel Create Call. Why: The rest of the cancel teardown is shared. How: This calls canCreFun.
 
 
 							} }
@@ -881,7 +899,8 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 								const finAniFun = () => { // What: Finish Animation Function. Why: Both the reduced-motion and animated paths below need the same final state change. How: This closes the form and selects the freshly-created picker.
 
 
-									setCreOpeBoo( false );     // What: Create Close Call. Why: A successful create closes the form. How: This resets creOpeBoo to false.
+									setCreOpeBoo( false ); // What: Create Close Call. Why: A successful create closes the form. How: This resets creOpeBoo to false.
+
 									setActPicStr( newPicStr ); // What: Active Picker Set Call. Why: The newly created picker becomes the shown one. How: This writes newPicStr into actPicStr.
 
 

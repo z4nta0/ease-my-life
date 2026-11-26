@@ -341,10 +341,14 @@ function DisTogCom ( { colValBoo, kicTexStr, onClick, sumTexStr } : DtcProTyp ) 
 
 				</span>
 
+
+
 				<span className={ cssModObj.togKicSpa }>{ kicTexStr }</span>{ /* What: Toggle Kicker Span Element. Why: This is the disclosure's own plain label. How: This renders kicTexStr. */ }
 
 
 			</span>
+
+
 
 			{ colValBoo && <span className={ cssModObj.togSumSpa }>{ sumTexStr }</span> }{ /* What: Toggle Summary Span Element. Why: A collapsed disclosure still needs a hint of how much content it's hiding. How: This renders sumTexStr only while colValBoo is true. */ }
 
@@ -409,6 +413,7 @@ function OptMatCom ( { actStoObj, onCloConFun, remOptObj } : OmcProTyp ) : React
 	const hanCloRef = React.useRef( false ); // What: Handled Close Reference. Why: A matrix already saved or cancelled must not commit again when it unmounts. How: This flips true on either.
 
 
+
 	// #region cmtOptFun
 
 	/**
@@ -451,15 +456,18 @@ function OptMatCom ( { actStoObj, onCloConFun, remOptObj } : OmcProTyp ) : React
 	// #endregion cmtOptFun
 
 
+
 	const canMatFun = () => { // What: Cancel Matrix Function. Why: Cancel drops the draft and closes the body. How: This marks the close handled, then collapses the body.
 
 
 		hanCloRef.current = true; // What: Handled Close Mark. Why: The unmount must not commit a draft Cancel dropped. How: This flips hanCloRef.
 
+
 		onCloConFun(); // What: Controls Close Call. Why: A cancelled matrix has nothing left to show. How: This collapses the Controls body.
 
 
 	};
+
 
 
 	const savMatFun = () => { // What: Save Matrix Function. Why: Save keeps the draft and closes the body. How: This commits the draft, then collapses the body.
@@ -496,6 +504,8 @@ function OptMatCom ( { actStoObj, onCloConFun, remOptObj } : OmcProTyp ) : React
 
 			</div>
 
+
+
 			{ REM_MAT_ARR.map( ( optDefObj ) => ( // What: Matrix Row List Render. Why: One row is needed per participation setting. How: This maps REM_MAT_ARR to one row div per entry, keyed by its own key.
 
 
@@ -519,6 +529,7 @@ function OptMatCom ( { actStoObj, onCloConFun, remOptObj } : OmcProTyp ) : React
 
 
 					</span>
+
 
 					{ ( [ 'once', 'recurring' ] as const ).map( ( tasClaStr ) => { // What: Switch Cell List Render. Why: Every row needs exactly 2 switch cells, one per participation class. How: This maps the 2 literal class keys to one switch cell each. // What: Type Assertion Note. Why: Each class name indexes the draft options. How: The two names are read as a constant tuple so each one is a real class key.
 
@@ -584,6 +595,7 @@ function OptMatCom ( { actStoObj, onCloConFun, remOptObj } : OmcProTyp ) : React
 
 
 			) ) }
+
 
 
 			<div
@@ -738,6 +750,7 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 	const focInpRef = React.useRef< HTMLInputElement | null >( null );                     // What: Focus Input Reference. Why: The open row's own name input focuses itself via a ref callback below instead of plain autoFocus, suppressing the browser's own instant focus-scroll so it doesn't fight the deliberate smooth scroll above. How: This is attached via that input's own ref callback in the render below.
 
 
+
 	React.useEffect( () => { // What: Replay Insert Effect. Why: Whichever reminder's own editor just closed (Save, Cancel, delete, or the row's own collapse chevron) should replay the insert entrance once it settles into its (possibly new, now-unfrozen) sorted position, instead of silently snapping there. How: This detects an opeIdeStr transition away from a real id, then stages that id as insIdeStr.
 
 
@@ -752,6 +765,7 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 
 
 	}, [ opeIdeStr ] ); // What: Effect Dependency Array. Why: This effect only needs to re-run when opeIdeStr itself changes, since that's the exact transition it watches for. How: opeIdeStr is compared against preOpeRef's own remembered prior value every run.
+
 
 
 	React.useEffect( () => { // What: Scroll Into View Effect. Why: Only a BRAND-NEW reminder's own editor opening should auto-scroll; reopening an existing reminder's editor should not yank the viewport. How: This guards on newAddRef still matching opeIdeStr, then scrolls opeRowRef's own current node into view, waiting for the ColDisCom open animation to finish first (unless reduced motion).
@@ -797,6 +811,7 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 	const { cmtDraFun, draTasObj, patDraFun } = useTasDraFun( actStoObj, opeTasObj ); // What: Commit Draft Function. Why: The open row's name input and schedule editor both edit one local draft, committed when the row closes or saves. How: This calls useTasDraFun with the open reminder and keeps its commit. // What: Draft Task Object. Why: The row's controls show the draft. How: This keeps the draft reminder. // What: Patch Draft Function. Why: Each control edits the draft. How: This keeps the hook's patcher.
 
 	const hanDraRef = React.useRef< TasRcdTyp | null >( null ); // What: Handled Draft Reference. Why: A draft that was already saved or cancelled must not be committed again when its row unmounts afterward. How: This holds the last draft object keeTasFun committed or Cancel dropped.
+
 
 
 	// #region keeTasFun
@@ -848,7 +863,9 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 
 			});
 
+
 			newAddRef.current = null; // What: New-Item Flag Clear. Why: A kept reminder is no longer new. How: This clears newAddRef.
+
 
 			setNewTasObj( null ); // What: New Task Object Clear. Why: The store now holds this reminder. How: This clears newTasObj.
 
@@ -861,6 +878,7 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 	};
 
 	// #endregion keeTasFun
+
 
 
 	// #region cloTasFun
@@ -1019,6 +1037,7 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 	// #endregion keeCloFun
 
 
+
 	const addEdiFun = () => { // What: Add Edit Function. Why: "New reminder" needs to start a local draft reminder AND immediately open its own editor, ensuring the main section is open too. How: This keeps any open row, builds the draft, then opens its row.
 
 
@@ -1035,9 +1054,12 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 
 		newAddRef.current = buiTasObj.id; // What: New-Item Flag Set. Why: The freshly-created row needs to know it's "new" for its own isaNewBoo prop. How: This sets newAddRef to its id.
 
-		setNewTasObj( buiTasObj );    // What: New Task Set Call. Why: The row renders from this local reminder until it's kept. How: This stores buiTasObj in newTasObj.
+		setNewTasObj( buiTasObj ); // What: New Task Set Call. Why: The row renders from this local reminder until it's kept. How: This stores buiTasObj in newTasObj.
+
 		setInsIdeStr( buiTasObj.id ); // What: Insert Identifier Stage Call. Why: The new row needs to play its own entrance animation exactly once. How: This sets insIdeStr to the new id.
+
 		setOpeIdeStr( buiTasObj.id ); // What: Open Row Stage Call. Why: The new reminder's own editor should open immediately so the user can fill it in. How: This sets opeIdeStr to the new id.
+
 
 		if ( !secOpeBoo ) actStoObj.togColFun( '__reminders_main', true ); // What: Main Section Expand Guard. Why: The newly-open editor must actually be visible, which requires the main section itself to be expanded. How: This expands the main section only while it was collapsed.
 
@@ -1093,6 +1115,8 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 
 					</span>
 
+
+
 					<span className={ cssModObj.catMaiSpa }>{ /* What: Category Main Span Element. Why: The name and count read together as one unit, distinct from the chevron beside them. How: This wraps the heading and the count span below. */ }
 
 
@@ -1129,7 +1153,6 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 
 					data-element-name-hook='catBodDiv'
 				>{ /* What: Category Body Div Element. Why: The Controls and Items disclosures need to sit together as one body. How: This renders both disclosure toggles and their own ColDisCom-wrapped content below. Its data-element-name-hook is read by the tours and help mode. */ }
-
 
 
 					<DisTogCom
@@ -1331,6 +1354,8 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 
 														</span>
 
+
+
 														<button
 															className={` ${ cssModObj.rowChvBut }   ${ cssModObj.chvDisBut } `}
 
@@ -1398,6 +1423,8 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 
 														</span>
 
+
+
 														<span
 															className={` ${ cssModObj.rowChvSpa }   ${ cssModObj.chvDisSpa } `}
 
@@ -1453,6 +1480,7 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 
 																	hanDraRef.current = draTasObj; // What: Handled Draft Mark. Why: The row's unmount must not keep a draft its own Cancel dropped. How: This records the dropped draft.
 
+
 																	setOpeIdeStr( ( curOpeStr ) => curOpeStr === curTasObj.id ? null : curOpeStr ); // What: Open Row Close Call. Why: Only close if this row is STILL the open one. How: This clears opeIdeStr only when it currently equals this reminder's id.
 
 
@@ -1461,6 +1489,7 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 
 
 																		newAddRef.current = null; // What: New-Item Flag Clear. Why: Nothing "new" is left once its discard is underway. How: This resets newAddRef.
+
 
 																		setTimeout( () => setNewTasObj( null ), durMilFun( 'p02' ) ); // What: Deferred Drop Call. Why: The local reminder must stay until the row's own collapse animation finishes. How: This clears newTasObj after that animation's duration. // Duration Base Plus 2 ~= 277.0ms
 
