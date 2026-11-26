@@ -553,6 +553,7 @@ async function kinLisFun ( curPagObj : Page, conSelStr : string, perKinNum : num
 
 	}, [ conSelStr, perKinNum ] as const ); // What: Kind Argument Pair. Why: The page function reads the selector and the limit from one argument. How: This hands them over as a pair. // What: Type Assertion Note. Why: Without it the array widens to a mixed array, so the page function's argument loses its pairing. How: as const keeps it a tuple of a string and a number.
 
+
 	const marHanArr = await curPagObj.$$( '[data-feedback-probe-mark]' ); // What: Mark Handle Array. Why: Each sampled element is driven through a handle. How: This takes one for every marked element, in page order, which is mark order.
 
 
@@ -609,7 +610,6 @@ async function parMovFun ( curPagObj : Page ) : Promise< void > {
 	}, CON_SEL_STR ); // What: Control Selector Argument. Why: The page function can't read this file's constants. How: This hands it the selector that matches controls.
 
 
-
 	await curPagObj.mouse.move( parPoiArr[ 0 ], parPoiArr[ 1 ] ); // What: Pointer Park Call. Why: The resting look is read with nothing hovered. How: This moves the pointer to the clear spot.
 
 
@@ -657,6 +657,7 @@ async function reaHitFun ( hanCurObj : ElementHandle< Element > ) : Promise< boo
 
 		const hanRecObj = hanCurEle.getBoundingClientRect();                                                                       // What: Handle Rect Object. Why: The hit is tested at the box's center. How: This reads the box.
 		const hitCurEle = document.elementFromPoint( hanRecObj.left + hanRecObj.width / 2, hanRecObj.top + hanRecObj.height / 2 ); // What: Hit Current Element. Why: The pointer lands on whatever is topmost. How: This reads the element at the center.
+
 
 
 		if ( hanRecObj.bottom <= 0 ) return true; // What: Above Screen Guard. Why: The skip link waits above the screen until it's focused. How: This counts it as reachable.

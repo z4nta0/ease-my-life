@@ -106,13 +106,14 @@ const APP_FEA_ARR = [ // What: App Feature Array. Why: Every App Feature tutoria
 	{ // What: Manual Picks Entry. Why: This is the launcher-card and intro-modal content descriptor for the Manual Picks tutorial. How: This is read by ideStr wherever this feature's own card or modal needs its copy.
 
 
-		bodEle : <>This tutorial will show you <b>how to manually run one of your pickers and send its result straight to your todo list</b>, without waiting for the next automatic generation.</>,
 		ideStr : 'feat_manual_pick',
 		labStr : 'Make your first manual pick',
 		pagStr : 'picker',
 		pilArr : [ 'pickers page', 'run a picker', 'manual pick' ],
 		timStr : '1 min',
-		titStr : 'Manual Picks'
+		titStr : 'Manual Picks',
+
+		bodEle : <>This tutorial will show you <b>how to manually run one of your pickers and send its result straight to your todo list</b>, without waiting for the next automatic generation.</>
 
 
 	},
@@ -120,13 +121,14 @@ const APP_FEA_ARR = [ // What: App Feature Array. Why: Every App Feature tutoria
 	{ // What: Editing Items Entry. Why: This is the launcher-card and intro-modal content descriptor for the Editing Items tutorial. How: This is read by ideStr wherever this feature's own card or modal needs its copy.
 
 
-		bodEle : <>This tutorial will show you <b>how to edit one of your own items</b>. You will be able to update names, weights, or other values whenever your needs change.</>,
 		ideStr : 'feat_edit_item',
 		labStr : 'Edit your first item',
 		pagStr : 'data',
 		pilArr : [ 'data page', 'edit item', 'update values' ],
 		timStr : '1 min',
-		titStr : 'Editing Items'
+		titStr : 'Editing Items',
+
+		bodEle : <>This tutorial will show you <b>how to edit one of your own items</b>. You will be able to update names, weights, or other values whenever your needs change.</>
 
 
 	},
@@ -134,13 +136,14 @@ const APP_FEA_ARR = [ // What: App Feature Array. Why: Every App Feature tutoria
 	{ // What: Generator Run Time Entry. Why: This is the launcher-card and intro-modal content descriptor for the Generator Run Time tutorial. How: This is read by ideStr wherever this feature's own card or modal needs its copy.
 
 
-		bodEle : <>This tutorial will show you <b>how to change what time of day your todo list automatically generates</b>, so it is ready exactly when you want it.</>,
 		ideStr : 'feat_run_time',
 		labStr : 'Adjust your generator run time',
 		pagStr : 'settings',
 		pilArr : [ 'settings page', 'daily generator', 'run time' ],
 		timStr : '< 1 min',
-		titStr : 'Generator Run Time'
+		titStr : 'Generator Run Time',
+
+		bodEle : <>This tutorial will show you <b>how to change what time of day your todo list automatically generates</b>, so it is ready exactly when you want it.</>
 
 
 	},
@@ -148,13 +151,14 @@ const APP_FEA_ARR = [ // What: App Feature Array. Why: Every App Feature tutoria
 	{ // What: App Theme Entry. Why: This is the launcher-card and intro-modal content descriptor for the App Theme tutorial. How: This is read by ideStr wherever this feature's own card or modal needs its copy.
 
 
-		bodEle : <>This tutorial will show you <b>how to switch between light and dark mode</b>, or customize the app’s colors to your own taste.</>,
 		ideStr : 'feat_theme',
 		labStr : 'Change your app theme',
 		pagStr : 'settings',
 		pilArr : [ 'settings page', 'appearance', 'theme' ],
 		timStr : '< 1 min',
-		titStr : 'App Theme'
+		titStr : 'App Theme',
+
+		bodEle : <>This tutorial will show you <b>how to switch between light and dark mode</b>, or customize the app’s colors to your own taste.</>
 
 
 	},
@@ -162,13 +166,14 @@ const APP_FEA_ARR = [ // What: App Feature Array. Why: Every App Feature tutoria
 	{ // What: Celebration Animation Entry. Why: This is the launcher-card and intro-modal content descriptor for the Celebration Animation tutorial. How: This is read by ideStr wherever this feature's own card or modal needs its copy.
 
 
-		bodEle : <>This tutorial will show you <b>how to change the animation that plays whenever you complete your entire todo list</b> for the day.</>,
 		ideStr : 'feat_celebration',
 		labStr : 'Change your celebration animation',
 		pagStr : 'settings',
 		pilArr : [ 'settings page', 'appearance', 'animation' ],
 		timStr : '< 1 min',
-		titStr : 'Celebration Animation'
+		titStr : 'Celebration Animation',
+
+		bodEle : <>This tutorial will show you <b>how to change the animation that plays whenever you complete your entire todo list</b> for the day.</>
 
 
 	},
@@ -176,13 +181,14 @@ const APP_FEA_ARR = [ // What: App Feature Array. Why: Every App Feature tutoria
 	{ // What: Picker Animation Entry. Why: This is the launcher-card and intro-modal content descriptor for the Picker Animation tutorial. How: This is read by ideStr wherever this feature's own card or modal needs its copy.
 
 
-		bodEle : <>This tutorial will show you <b>how to change the animation that plays on the Pickers page</b> whenever you manually direct it to select one of its items.</>,
 		ideStr : 'feat_pick_anim',
 		labStr : 'Change your picker animation',
 		pagStr : 'settings',
 		pilArr : [ 'settings page', 'appearance', 'animation' ],
 		timStr : '< 1 min',
-		titStr : 'Picker Animation'
+		titStr : 'Picker Animation',
+
+		bodEle : <>This tutorial will show you <b>how to change the animation that plays on the Pickers page</b> whenever you manually direct it to select one of its items.</>
 
 
 	},
@@ -190,13 +196,14 @@ const APP_FEA_ARR = [ // What: App Feature Array. Why: Every App Feature tutoria
 	{ // What: Highlight Feature Entry. Why: This is the launcher-card and intro-modal content descriptor for the Highlight Feature tutorial. How: This is read by ideStr wherever this feature's own card or modal needs its copy.
 
 
-		bodEle : <>This tutorial will show you <b>how to use the highlight feature</b>, which lets you tap the info icon on any page to get an on demand explanation of everything on screen.</>,
 		ideStr : 'feat_highlights',
 		labStr : 'Use the highlight feature',
 		pagStr : 'today',
 		pilArr : [ 'help highlights', 'on demand', 'any page' ],
 		timStr : '< 1 min',
-		titStr : 'Highlight Feature'
+		titStr : 'Highlight Feature',
+
+		bodEle : <>This tutorial will show you <b>how to use the highlight feature</b>, which lets you tap the info icon on any page to get an on demand explanation of everything on screen.</>
 
 
 	},
@@ -204,13 +211,14 @@ const APP_FEA_ARR = [ // What: App Feature Array. Why: Every App Feature tutoria
 	{ // What: Protect Your Data Entry. Why: This is the launcher-card and intro-modal content descriptor for the Protect Your Data tutorial. How: This is read by ideStr wherever this feature's own card or modal needs its copy.
 
 
-		bodEle : <>This tutorial will show you <b>how to protect your data from being deleted by your browser</b>, and to keep your data even more safe, how to install the app.</>,
 		ideStr : 'feat_protect_data',
 		labStr : 'Protect your data / Install the app',
 		pagStr : 'settings',
 		pilArr : [ 'settings page', 'data control', 'install app' ],
 		timStr : '< 1 min',
-		titStr : 'Protect Your Data'
+		titStr : 'Protect Your Data',
+
+		bodEle : <>This tutorial will show you <b>how to protect your data from being deleted by your browser</b>, and to keep your data even more safe, how to install the app.</>
 
 
 	}
@@ -329,7 +337,6 @@ function bloReaFun ( feaIdeStr : string, staAppObj : StaAppTyp ) : string | null
 
 
 	const iteAllArr = staAppObj.items || []; // What: Item All Array. Why: The eligibility check below needs every real item to count how many belong to each picker. How: This reads staAppObj.items, falling back to an empty array.
-
 	const eliPicBoo = ( staAppObj.pickers || [] ).some( ( curPicObj ) => !curPicObj.hidden && iteAllArr.filter( ( curIteObj ) => curIteObj.pickerId === curPicObj.id ).length >= 2 ); // What: Eligible Picker Boolean. Why: The manual-pick tour needs at least one real, non-hidden picker with 2+ items to run against. How: This checks whether any non-hidden picker has 2 or more of its own items among iteAllArr.
 
 
@@ -419,17 +426,17 @@ const buiTesFun = ( feaIdeStr : string, actStoObj : ActStoTyp, alrProBoo : boole
 			{ // What: Add To Todo List Step. Why: This is the manual-pick tour's own 4th step, the real Send to Today button. How: This lets Re-roll stay usable while blocking Done, so leaving can't discard this step's own target out from under the user.
 
 
-				advDelNum : 1600,                                                                 // What: Advance Delay Number. Why: The "Sent!" confirmation must be visible before this step advances. How: GuiTouCom waits this many milliseconds after the click before advancing.
-				bacBoo    : true,                                                                 // What: Back Boolean. Why: The user should always be able to return to Manual Generation. How: GuiTouCom shows its own Back button whenever this is true.
-				catBoo    : true,                                                                 // What: Coach-At-Top Boolean. Why: picRunDiv is even taller here, with the result and all three action buttons showing. How: GuiTouCom skips its own reserve-space math and scrolls the target to start just below where the coach lands instead.
-				cirBoo    : true,                                                                 // What: Click-Is-Required Boolean. Why: The click itself is the thing being taught, not just a gate. How: GuiTouCom disables Next and only advances once the real target is clicked.
-				cliSelStr : '[data-element-name-hook~="picSenBut"]',                              // What: Click Selector String. Why: The cirBoo guard must stay scoped to Send to Today specifically. How: This is read by the click-guard/cirBoo logic separately from selStr.
-				cptSelStr : '[data-element-name-hook~="picRerBut"]',                              // What: Click-Pass-Through Selector String. Why: Re-roll must stay genuinely usable without also satisfying cirBoo, so the user can re-roll as many times as they like before sending. How: A click matching this selector reaches its own real handler without advancing this step.
-				priStr    : 'Next',                                                               // What: Primary String. Why: This step's own coach card needs a label for its main action button. How: GuiTouCom renders this as the button's own visible text.
-				pulSelStr : '[data-element-name-hook~="picSenBut"]:not([data-pick-sent-active])', // What: Pulse Selector String. Why: There is nothing left to click once the highlight has widened to frame the window, so the pulse should stop there too. How: This matches the same primary alternative as selStr.
+				advDelNum : 1600,                                                                                                        // What: Advance Delay Number. Why: The "Sent!" confirmation must be visible before this step advances. How: GuiTouCom waits this many milliseconds after the click before advancing.
+				bacBoo    : true,                                                                                                        // What: Back Boolean. Why: The user should always be able to return to Manual Generation. How: GuiTouCom shows its own Back button whenever this is true.
+				catBoo    : true,                                                                                                        // What: Coach-At-Top Boolean. Why: picRunDiv is even taller here, with the result and all three action buttons showing. How: GuiTouCom skips its own reserve-space math and scrolls the target to start just below where the coach lands instead.
+				cirBoo    : true,                                                                                                        // What: Click-Is-Required Boolean. Why: The click itself is the thing being taught, not just a gate. How: GuiTouCom disables Next and only advances once the real target is clicked.
+				cliSelStr : '[data-element-name-hook~="picSenBut"]',                                                                     // What: Click Selector String. Why: The cirBoo guard must stay scoped to Send to Today specifically. How: This is read by the click-guard/cirBoo logic separately from selStr.
+				cptSelStr : '[data-element-name-hook~="picRerBut"]',                                                                     // What: Click-Pass-Through Selector String. Why: Re-roll must stay genuinely usable without also satisfying cirBoo, so the user can re-roll as many times as they like before sending. How: A click matching this selector reaches its own real handler without advancing this step.
+				priStr    : 'Next',                                                                                                      // What: Primary String. Why: This step's own coach card needs a label for its main action button. How: GuiTouCom renders this as the button's own visible text.
+				pulSelStr : '[data-element-name-hook~="picSenBut"]:not([data-pick-sent-active])',                                        // What: Pulse Selector String. Why: There is nothing left to click once the highlight has widened to frame the window, so the pulse should stop there too. How: This matches the same primary alternative as selStr.
 				selStr    : '[data-element-name-hook~="picSenBut"]:not([data-pick-sent-active]), [data-element-name-hook~="picRunDiv"]', // What: Selector String. Why: This step highlights the real Send to Today button, falling back to framing the whole stage once it's sent. How: GuiTouCom spotlights the first alternative that matches.
-				tabStr    : 'picker',                                                             // What: Tab String. Why: GuiTouCom needs to know which app tab this step's own target lives on. How: This is read by GuiTouCom's own tab-sync effect.
-				titStr    : 'Add to Todo List',                                                   // What: Title String. Why: This step's own coach card needs a heading naming what it does. How: GuiTouCom renders this as the step's own heading text. // Title copied verbatim and body reworded from the Pickers page tour's own atlObj step, same two-phase highlight too: before the click, picSenBut:not([data-pick-sent-active]) matches the real Send to Today button, so the pulse lands tight on it instead of the whole window. Clicking it flips phase to 'sent' SYNCHRONOUSLY (see senTodFun in picker-view.tsx), which sets data-pick-sent-active immediately, so the fallback to framing picRunDiv kicks in right on click, needed since this step's own advDelNum (below) holds the tour here for 1600ms after the click so the "Sent!" label swap + stage checkmark can play out, and the highlight needs to have already widened to frame that whole confirmation rather than staying pinned to a single button mid-animation. pulSelStr matches the exact same primary alternative as selStr, same reasoning as the previous step. cliSelStr narrows the actual click-guard/cirBoo target down to Send to Today specifically, only that click satisfies this step, matching the page tour's own behavior exactly. Re-roll is a deliberate exception, unlike the page tour (which disables it outright via picker-view.tsx's intSenBoo): cptSelStr lets it reach its own real handler, a genuine re-roll, own animation, WITHOUT also satisfying cirBoo, so the user can re-roll as many times as they like before eventually sending. Done stays blocked (picker-view.tsx's own disDonBoo, gated on this exact touIdeStr plus touSteNum) since leaving would discard the pick AND make this step's own target, the done/sent view itself, vanish, reverting to the pre-pick "Pick One" button the previous step already moved past. catBoo: true, same short-viewport overlap as the previous step (same picRunDiv target, now even taller with the result + all three action buttons showing), see that step's own comment for the full reasoning.
+				tabStr    : 'picker',                                                                                                    // What: Tab String. Why: GuiTouCom needs to know which app tab this step's own target lives on. How: This is read by GuiTouCom's own tab-sync effect.
+				titStr    : 'Add to Todo List',                                                                                          // What: Title String. Why: This step's own coach card needs a heading naming what it does. How: GuiTouCom renders this as the step's own heading text. // Title copied verbatim and body reworded from the Pickers page tour's own atlObj step, same two-phase highlight too: before the click, picSenBut:not([data-pick-sent-active]) matches the real Send to Today button, so the pulse lands tight on it instead of the whole window. Clicking it flips phase to 'sent' SYNCHRONOUSLY (see senTodFun in picker-view.tsx), which sets data-pick-sent-active immediately, so the fallback to framing picRunDiv kicks in right on click, needed since this step's own advDelNum (below) holds the tour here for 1600ms after the click so the "Sent!" label swap + stage checkmark can play out, and the highlight needs to have already widened to frame that whole confirmation rather than staying pinned to a single button mid-animation. pulSelStr matches the exact same primary alternative as selStr, same reasoning as the previous step. cliSelStr narrows the actual click-guard/cirBoo target down to Send to Today specifically, only that click satisfies this step, matching the page tour's own behavior exactly. Re-roll is a deliberate exception, unlike the page tour (which disables it outright via picker-view.tsx's intSenBoo): cptSelStr lets it reach its own real handler, a genuine re-roll, own animation, WITHOUT also satisfying cirBoo, so the user can re-roll as many times as they like before eventually sending. Done stays blocked (picker-view.tsx's own disDonBoo, gated on this exact touIdeStr plus touSteNum) since leaving would discard the pick AND make this step's own target, the done/sent view itself, vanish, reverting to the pre-pick "Pick One" button the previous step already moved past. catBoo: true, same short-viewport overlap as the previous step (same picRunDiv target, now even taller with the result + all three action buttons showing), see that step's own comment for the full reasoning.
 
 				bodEle : <>The "Send to Today" button will <b>add the manually generated pick to your todo list on the Today page</b>. Go ahead and click the "Send to Today" button now to give it a try.</> // What: Body Element. Why: This step's own coach card needs a plain description plus an explicit click instruction. How: GuiTouCom renders this as the step's own descriptive paragraph. // Title copied verbatim and body reworded from the Pickers page tour's own atlObj step, same two-phase highlight too: before the click, picSenBut:not([data-pick-sent-active]) matches the real Send to Today button, so the pulse lands tight on it instead of the whole window. Clicking it flips phase to 'sent' SYNCHRONOUSLY (see senTodFun in picker-view.tsx), which sets data-pick-sent-active immediately, so the fallback to framing picRunDiv kicks in right on click, needed since this step's own advDelNum (below) holds the tour here for 1600ms after the click so the "Sent!" label swap + stage checkmark can play out, and the highlight needs to have already widened to frame that whole confirmation rather than staying pinned to a single button mid-animation. pulSelStr matches the exact same primary alternative as selStr, same reasoning as the previous step. cliSelStr narrows the actual click-guard/cirBoo target down to Send to Today specifically, only that click satisfies this step, matching the page tour's own behavior exactly. Re-roll is a deliberate exception, unlike the page tour (which disables it outright via picker-view.tsx's intSenBoo): cptSelStr lets it reach its own real handler, a genuine re-roll, own animation, WITHOUT also satisfying cirBoo, so the user can re-roll as many times as they like before eventually sending. Done stays blocked (picker-view.tsx's own disDonBoo, gated on this exact touIdeStr plus touSteNum) since leaving would discard the pick AND make this step's own target, the done/sent view itself, vanish, reverting to the pre-pick "Pick One" button the previous step already moved past. catBoo: true, same short-viewport overlap as the previous step (same picRunDiv target, now even taller with the result + all three action buttons showing), see that step's own comment for the full reasoning.
 
@@ -473,7 +480,7 @@ const buiTesFun = ( feaIdeStr : string, actStoObj : ActStoTyp, alrProBoo : boole
 				cirBoo    : true,                                    // What: Click-Is-Required Boolean. Why: The click itself is the thing being taught, not just a gate. How: GuiTouCom disables Next and only advances once the real target is clicked.
 				cliSelStr : '[data-element-name-hook~="catHeaBut"]', // What: Click Selector String. Why: Any one picker header expanding must satisfy this step, matching "click on one of the pickers headers" rather than one specific picker. How: This is read by the click-guard/cirBoo logic separately from selStr.
 				priStr    : 'Next',                                  // What: Primary String. Why: This step's own coach card needs a label for its main action button. How: GuiTouCom renders this as the button's own visible text.
-				pulSelStr : '[data-never-match-target]',                        // What: Pulse Selector String. Why: The default cirBoo pulse must be suppressed in favor of each picker header's own individual pulse. How: This is a selector chosen to never match anything currently on screen. // Suppresses the tour engine's own default cirBoo pulse (one ring around the whole .datLisDiv box), see tab-data.tsx's own hetPicBoo comment for why: each individual picker header pulses on its own (.datCatSec--tour) instead of one big ring around the entire list. pulSelStr just needs to never match anything currently on screen.
+				pulSelStr : '[data-never-match-target]',             // What: Pulse Selector String. Why: The default cirBoo pulse must be suppressed in favor of each picker header's own individual pulse. How: This is a selector chosen to never match anything currently on screen. // Suppresses the tour engine's own default cirBoo pulse (one ring around the whole .datLisDiv box), see tab-data.tsx's own hetPicBoo comment for why: each individual picker header pulses on its own (.datCatSec--tour) instead of one big ring around the entire list. pulSelStr just needs to never match anything currently on screen.
 				selStr    : '[data-element-name-hook~="datLisDiv"]', // What: Selector String. Why: This step highlights ALL of the user's real pickers, since which one they edit is up to them. How: GuiTouCom spotlights whatever this selector matches.
 				tabStr    : 'data',                                  // What: Tab String. Why: GuiTouCom needs to know which app tab this step's own target lives on. How: This is read by GuiTouCom's own tab-sync effect.
 				titStr    : 'Your Pickers',                          // What: Title String. Why: This step's own coach card needs a heading naming what it does. How: GuiTouCom renders this as the step's own heading text.
@@ -493,7 +500,7 @@ const buiTesFun = ( feaIdeStr : string, actStoObj : ActStoTyp, alrProBoo : boole
 
 						const opeHeaEle = document.querySelector< HTMLElement >( '[data-element-name-hook~="datLisDiv"] [data-element-name-hook~="catHeaBut"][aria-expanded="true"]' ); // What: Open Header Element. Why: This must find whichever picker header the user just clicked open. How: This looks up the one .catHeaBut currently marked expanded.
 						const catSecEle = opeHeaEle && opeHeaEle.closest< HTMLElement >( '[data-element-name-hook~="datCatSec"]' );                                                     // What: Category Section Element. Why: The picker's own id and Controls/Items buttons live on its enclosing datCatSec section. How: This walks up from opeHeaEle to its closest datCatSec ancestor.
-						const picIdeStr = catSecEle && catSecEle.dataset.pickerRowIdentifier; // What: Picker Identifier String. Why: actStoObj.togColFun needs this picker's own real id. How: This reads catSecEle's own data-picker-row-identifier attribute.
+						const picIdeStr = catSecEle && catSecEle.dataset.pickerRowIdentifier;                                                                                           // What: Picker Identifier String. Why: actStoObj.togColFun needs this picker's own real id. How: This reads catSecEle's own data-picker-row-identifier attribute.
 						const heaButArr = catSecEle ? [ ...catSecEle.querySelectorAll< HTMLElement >( '[data-element-name-hook~="catTogBut"]' ) ] : [];                                 // What: Header Button Array. Why: The Controls header (index 0) and Items header (index 1) both need checking. How: This collects every .catTogBut button inside catSecEle into a plain array.
 
 						// #endregion Open Picker Lookup
@@ -525,6 +532,7 @@ const buiTesFun = ( feaIdeStr : string, actStoObj : ActStoTyp, alrProBoo : boole
 
 					};
 
+
 					requestAnimationFrame( tryColFun ); // What: Initial Poll Call. Why: The first check must also wait a frame, same as every retry. How: This schedules the first call to tryColFun.
 
 
@@ -536,16 +544,16 @@ const buiTesFun = ( feaIdeStr : string, actStoObj : ActStoTyp, alrProBoo : boole
 			{ // What: Controls Section Step. Why: This is the edit-item tour's own 3rd step. How: This stays on the whole expanded picker's own box while narrowing the click guard to the Controls header alone. // selStr highlights the WHOLE expanded picker's own .datCatSec section (header + its collapsed Controls/Items rows), keeps the user oriented on WHICH picker this is, same "highlight the bigger box, narrow the click" reasoning as the manual-pick tour's own Add to Todo List step (picRunDiv + picSenBut). :has() scopes to whichever picker is currently expanded specifically, unlike .catBodDiv's content, the outer .datCatSec <section>/header render for EVERY picker unconditionally, so a bare .datLisDiv > .datCatSec would highlight every picker's header at once. cliSelStr then narrows the actual click-guard/cirBoo target down to the Controls header alone (same selector help/data-catalog.tsx's own dataPickerControlsHeader entry uses), doubling as a safety net: clicking the picker's own header (inside selStr but outside cliSelStr) is silently blocked by the guard instead of collapsing the section and losing this step's target out from under the user.
 
 
-				bacBoo    : true,               // What: Back Boolean. Why: The user should always be able to return to Your Pickers. How: GuiTouCom shows its own Back button whenever this is true.
-				cirBoo    : true,               // What: Click-Is-Required Boolean. Why: The click itself is the thing being taught, not just a gate. How: GuiTouCom disables Next and only advances once the real target is clicked.
-				cliSelStr : '[data-element-name-hook~="datLisDiv"] > [data-element-name-hook~="datCatSec"] [data-element-name-hook~="catBodDiv"] > button[data-element-name-hook~="catTogBut"]:nth-of-type(1)', // What: Click Selector String. Why: Only the Controls header itself may satisfy this step. How: This is read by the click-guard/cirBoo logic separately from selStr.
-				priStr    : 'Next',             // What: Primary String. Why: This step's own coach card needs a label for its main action button. How: GuiTouCom renders this as the button's own visible text.
-				pulSelStr : '[data-never-match-target]',   // What: Pulse Selector String. Why: The default cirBoo pulse must be suppressed in favor of the Controls header's own individual pulse. How: This is a selector chosen to never match anything currently on screen. // Same pulse suppression as the previous step, the Controls header itself pulses (.catTogBut--tour, tab-data.tsx) instead of a ring around the whole picker card.
-				selStr    : '[data-element-name-hook~="datLisDiv"] > [data-element-name-hook~="datCatSec"]:has([data-element-name-hook~="catHeaBut"][aria-expanded="true"])', // What: Selector String. Why: This step highlights the whole expanded picker's own section, keeping the user oriented on which picker this is. How: GuiTouCom spotlights whatever this selector matches.
-				tabStr    : 'data',             // What: Tab String. Why: GuiTouCom needs to know which app tab this step's own target lives on. How: This is read by GuiTouCom's own tab-sync effect.
-				titStr    : 'Controls Section', // What: Title String. Why: This step's own coach card needs a heading naming what it does. How: GuiTouCom renders this as the step's own heading text.
+				bacBoo    : true,                        // What: Back Boolean. Why: The user should always be able to return to Your Pickers. How: GuiTouCom shows its own Back button whenever this is true.
+				cirBoo    : true,                        // What: Click-Is-Required Boolean. Why: The click itself is the thing being taught, not just a gate. How: GuiTouCom disables Next and only advances once the real target is clicked.
+				priStr    : 'Next',                      // What: Primary String. Why: This step's own coach card needs a label for its main action button. How: GuiTouCom renders this as the button's own visible text.
+				pulSelStr : '[data-never-match-target]', // What: Pulse Selector String. Why: The default cirBoo pulse must be suppressed in favor of the Controls header's own individual pulse. How: This is a selector chosen to never match anything currently on screen. // Same pulse suppression as the previous step, the Controls header itself pulses (.catTogBut--tour, tab-data.tsx) instead of a ring around the whole picker card.
+				tabStr    : 'data',                      // What: Tab String. Why: GuiTouCom needs to know which app tab this step's own target lives on. How: This is read by GuiTouCom's own tab-sync effect.
+				titStr    : 'Controls Section',          // What: Title String. Why: This step's own coach card needs a heading naming what it does. How: GuiTouCom renders this as the step's own heading text.
 
-				bodEle : <>This is where you can <b>view and edit a picker's Controls</b>. This includes its name, group, type, and other settings. Click on the Controls' header now to expand it and continue.</> // What: Body Element. Why: This step's own coach card needs a plain description plus an explicit click instruction. How: GuiTouCom renders this as the step's own descriptive paragraph.
+				bodEle : <>This is where you can <b>view and edit a picker's Controls</b>. This includes its name, group, type, and other settings. Click on the Controls' header now to expand it and continue.</>, // What: Body Element. Why: This step's own coach card needs a plain description plus an explicit click instruction. How: GuiTouCom renders this as the step's own descriptive paragraph.
+				cliSelStr : '[data-element-name-hook~="datLisDiv"] > [data-element-name-hook~="datCatSec"] [data-element-name-hook~="catBodDiv"] > button[data-element-name-hook~="catTogBut"]:nth-of-type(1)', // What: Click Selector String. Why: Only the Controls header itself may satisfy this step. How: This is read by the click-guard/cirBoo logic separately from selStr.
+				selStr : '[data-element-name-hook~="datLisDiv"] > [data-element-name-hook~="datCatSec"]:has([data-element-name-hook~="catHeaBut"][aria-expanded="true"])' // What: Selector String. Why: This step highlights the whole expanded picker's own section, keeping the user oriented on which picker this is. How: GuiTouCom spotlights whatever this selector matches.
 
 
 			},
@@ -553,14 +561,14 @@ const buiTesFun = ( feaIdeStr : string, actStoObj : ActStoTyp, alrProBoo : boole
 			{ // What: Edit Picker Settings Step. Why: This is the edit-item tour's own 4th step. How: This invites free exploration, then collapses Controls again on the way to the Items Section step. // Same selStr as the previous step, still the whole picker box, now with Controls ITSELF expanded (the previous step's own click), so the box has grown to include all of PicConCom's real fields. No cliSelStr this time: every click inside stays genuinely usable (name/group/type fields, weight steppers, the works), "explore and do whatever you want" is the point. The only two things still guarded are the picker's own header and the Items header, both via real `disabled` props in tab-data.tsx (detPicBoo/detIteBoo) rather than the click-guard, since collapsing either would pull this step's own target out from under the user mid-step. catBoo: true, Controls' real field set is easily taller than a short viewport can fit alongside the coach, same "start the section below the coach and let it run off the bottom" treatment as the manual-pick tour's own tall-target steps, see catBoo's own doc comment in onboarding/tour-runner.tsx.
 
 
-				bacBoo : true,   // What: Back Boolean. Why: The user should always be able to return to Controls Section. How: GuiTouCom shows its own Back button whenever this is true.
-				catBoo : true,   // What: Coach-At-Top Boolean. Why: Controls' real field set is easily taller than a short viewport can fit alongside the coach. How: GuiTouCom skips its own reserve-space math and scrolls the target to start just below where the coach lands instead.
-				priStr : 'Next', // What: Primary String. Why: This step's own coach card needs a label for its main action button. How: GuiTouCom renders this as the button's own visible text.
-				selStr : '[data-element-name-hook~="datLisDiv"] > [data-element-name-hook~="datCatSec"]:has([data-element-name-hook~="catHeaBut"][aria-expanded="true"])', // What: Selector String. Why: This step highlights the same whole picker box, now with Controls itself expanded. How: GuiTouCom spotlights whatever this selector matches.
-				tabStr : 'data', // What: Tab String. Why: GuiTouCom needs to know which app tab this step's own target lives on. How: This is read by GuiTouCom's own tab-sync effect.
+				bacBoo : true,                   // What: Back Boolean. Why: The user should always be able to return to Controls Section. How: GuiTouCom shows its own Back button whenever this is true.
+				catBoo : true,                   // What: Coach-At-Top Boolean. Why: Controls' real field set is easily taller than a short viewport can fit alongside the coach. How: GuiTouCom skips its own reserve-space math and scrolls the target to start just below where the coach lands instead.
+				priStr : 'Next',                 // What: Primary String. Why: This step's own coach card needs a label for its main action button. How: GuiTouCom renders this as the button's own visible text.
+				tabStr : 'data',                 // What: Tab String. Why: GuiTouCom needs to know which app tab this step's own target lives on. How: This is read by GuiTouCom's own tab-sync effect.
 				titStr : 'Edit Picker Settings', // What: Title String. Why: This step's own coach card needs a heading naming what it does. How: GuiTouCom renders this as the step's own heading text.
 
 				bodEle : <>Feel free to <b>explore this section and make any changes you'd like</b> to the picker's name, group, type, or other settings. Click Next when you are ready to move on.</>, // What: Body Element. Why: This step's own coach card needs to invite free exploration of Controls' real fields. How: GuiTouCom renders this as the step's own descriptive paragraph.
+				selStr : '[data-element-name-hook~="datLisDiv"] > [data-element-name-hook~="datCatSec"]:has([data-element-name-hook~="catHeaBut"][aria-expanded="true"])', // What: Selector String. Why: This step highlights the same whole picker box, now with Controls itself expanded. How: GuiTouCom spotlights whatever this selector matches.
 
 				runFun : () => { // What: Run Function. Why: The Items Section step's own box must read as uncluttered, with Controls collapsed again. How: This finds the real Controls header, then collapses it only if it's still expanded. // Re-collapses Controls on the way to the Items Section step, same "clean slate" requirement as the previous step's own runFun, that step highlights this same picker box again and needs Controls collapsed for it to look uncluttered. Controls is already mounted here (unlike the Your Pickers step's own case, which had to poll for it), so no async wait is needed, just a direct actStoObj.togColFun call, guarded on aria-expanded so this is a no-op if the user already collapsed it themselves while exploring.
 
@@ -581,16 +589,16 @@ const buiTesFun = ( feaIdeStr : string, actStoObj : ActStoTyp, alrProBoo : boole
 			{ // What: Items Section Step. Why: This is the edit-item tour's own 5th step. How: This mirrors Controls Section but for the Items header instead. // Same shape as Controls Section above, mirrored for Items: cliSelStr narrows to the Items header specifically (:nth-of-type(2)) instead of Controls. Controls itself was just re-collapsed by the previous step's own outgoing runFun, so the highlighted box (same whole-picker selStr as Controls Section/Edit Picker Settings) reads clean again rather than showing Controls still expanded alongside it.
 
 
-				bacBoo    : true,             // What: Back Boolean. Why: The user should always be able to return to Edit Picker Settings. How: GuiTouCom shows its own Back button whenever this is true.
-				cirBoo    : true,             // What: Click-Is-Required Boolean. Why: The click itself is the thing being taught, not just a gate. How: GuiTouCom disables Next and only advances once the real target is clicked.
-				cliSelStr : '[data-element-name-hook~="datLisDiv"] > [data-element-name-hook~="datCatSec"] [data-element-name-hook~="catBodDiv"] > button[data-element-name-hook~="catTogBut"]:nth-of-type(2)', // What: Click Selector String. Why: Only the Items header itself may satisfy this step. How: This is read by the click-guard/cirBoo logic separately from selStr.
-				priStr    : 'Next',           // What: Primary String. Why: This step's own coach card needs a label for its main action button. How: GuiTouCom renders this as the button's own visible text.
+				bacBoo    : true,                        // What: Back Boolean. Why: The user should always be able to return to Edit Picker Settings. How: GuiTouCom shows its own Back button whenever this is true.
+				cirBoo    : true,                        // What: Click-Is-Required Boolean. Why: The click itself is the thing being taught, not just a gate. How: GuiTouCom disables Next and only advances once the real target is clicked.
+				priStr    : 'Next',                      // What: Primary String. Why: This step's own coach card needs a label for its main action button. How: GuiTouCom renders this as the button's own visible text.
 				pulSelStr : '[data-never-match-target]', // What: Pulse Selector String. Why: The default cirBoo pulse must be suppressed in favor of the Items header's own individual pulse. How: This is a selector chosen to never match anything currently on screen. // Same pulse suppression as Controls Section above, the Items header itself pulses (.catTogBut--tour, tab-data.tsx) instead of a ring around the whole picker card.
-				selStr    : '[data-element-name-hook~="datLisDiv"] > [data-element-name-hook~="datCatSec"]:has([data-element-name-hook~="catHeaBut"][aria-expanded="true"])', // What: Selector String. Why: This step highlights the same whole picker box, Controls now re-collapsed by the previous step's own runFun. How: GuiTouCom spotlights whatever this selector matches.
-				tabStr    : 'data',           // What: Tab String. Why: GuiTouCom needs to know which app tab this step's own target lives on. How: This is read by GuiTouCom's own tab-sync effect.
-				titStr    : 'Items Section',  // What: Title String. Why: This step's own coach card needs a heading naming what it does. How: GuiTouCom renders this as the step's own heading text.
+				tabStr    : 'data',                      // What: Tab String. Why: GuiTouCom needs to know which app tab this step's own target lives on. How: This is read by GuiTouCom's own tab-sync effect.
+				titStr    : 'Items Section',             // What: Title String. Why: This step's own coach card needs a heading naming what it does. How: GuiTouCom renders this as the step's own heading text.
 
-				bodEle : <>This is where you can <b>view and edit a picker's Items</b>. This includes each item's name, weight, and other values. Click on the Items' header now to expand it and continue.</> // What: Body Element. Why: This step's own coach card needs a plain description plus an explicit click instruction. How: GuiTouCom renders this as the step's own descriptive paragraph.
+				bodEle : <>This is where you can <b>view and edit a picker's Items</b>. This includes each item's name, weight, and other values. Click on the Items' header now to expand it and continue.</>, // What: Body Element. Why: This step's own coach card needs a plain description plus an explicit click instruction. How: GuiTouCom renders this as the step's own descriptive paragraph.
+				cliSelStr : '[data-element-name-hook~="datLisDiv"] > [data-element-name-hook~="datCatSec"] [data-element-name-hook~="catBodDiv"] > button[data-element-name-hook~="catTogBut"]:nth-of-type(2)', // What: Click Selector String. Why: Only the Items header itself may satisfy this step. How: This is read by the click-guard/cirBoo logic separately from selStr.
+				selStr : '[data-element-name-hook~="datLisDiv"] > [data-element-name-hook~="datCatSec"]:has([data-element-name-hook~="catHeaBut"][aria-expanded="true"])' // What: Selector String. Why: This step highlights the same whole picker box, Controls now re-collapsed by the previous step's own runFun. How: GuiTouCom spotlights whatever this selector matches.
 
 
 			},
@@ -598,17 +606,17 @@ const buiTesFun = ( feaIdeStr : string, actStoObj : ActStoTyp, alrProBoo : boole
 			{ // What: Picker Items Step. Why: This is the edit-item tour's own 6th step. How: This narrows the click guard to any item row while narrating the disabled Add Item button. // Same whole-picker selStr as Controls Section through Items Section, now with Items expanded (the previous step's own click). cliSelStr narrows to any item row, same selector help/data-catalog.tsx's own dataItemRow entry uses (.datLisDiv .lisIteDiv > .lisRowBut), so clicking ANY one of them satisfies this step, not just a specific item. The "+ Add new item" button (.rowAddBut, same scoped selector as help/data-catalog.tsx's own dataAddItem) is disabled for this and the next step (detAddBoo in tab-data.tsx), narrating that it exists is the point, not inviting a brand-new item mid-tutorial. catBoo: true, the item list's own height is unpredictable (depends how many items this picker has), same reasoning as every other "explore" step's own catBoo.
 
 
-				bacBoo    : true,             // What: Back Boolean. Why: The user should always be able to return to Items Section. How: GuiTouCom shows its own Back button whenever this is true.
-				catBoo    : true,             // What: Coach-At-Top Boolean. Why: The item list's own height is unpredictable and can easily exceed a short viewport. How: GuiTouCom skips its own reserve-space math and scrolls the target to start just below where the coach lands instead.
-				cirBoo    : true,             // What: Click-Is-Required Boolean. Why: The click itself is the thing being taught, not just a gate. How: GuiTouCom disables Next and only advances once the real target is clicked.
-				cliSelStr : '[data-element-name-hook~="datLisDiv"] [data-element-name-hook~="lisIteDiv"] > :is([data-element-name-hook~="lisRowBut"], [data-element-name-hook~="lisRowDiv"])', // What: Click Selector String. Why: Any one item row must satisfy this step, not just a specific item. How: This is read by the click-guard/cirBoo logic separately from selStr.
-				priStr    : 'Next',           // What: Primary String. Why: This step's own coach card needs a label for its main action button. How: GuiTouCom renders this as the button's own visible text.
+				bacBoo    : true,                        // What: Back Boolean. Why: The user should always be able to return to Items Section. How: GuiTouCom shows its own Back button whenever this is true.
+				catBoo    : true,                        // What: Coach-At-Top Boolean. Why: The item list's own height is unpredictable and can easily exceed a short viewport. How: GuiTouCom skips its own reserve-space math and scrolls the target to start just below where the coach lands instead.
+				cirBoo    : true,                        // What: Click-Is-Required Boolean. Why: The click itself is the thing being taught, not just a gate. How: GuiTouCom disables Next and only advances once the real target is clicked.
+				priStr    : 'Next',                      // What: Primary String. Why: This step's own coach card needs a label for its main action button. How: GuiTouCom renders this as the button's own visible text.
 				pulSelStr : '[data-never-match-target]', // What: Pulse Selector String. Why: The default cirBoo pulse must be suppressed in favor of each item row's own individual pulse. How: This is a selector chosen to never match anything currently on screen. // Same pulse suppression as every other cirBoo step in this tour above, each item's own row pulses (.lisIteDiv--tour, tab-data.tsx) instead of a ring around the whole picker card.
-				selStr    : '[data-element-name-hook~="datLisDiv"] > [data-element-name-hook~="datCatSec"]:has([data-element-name-hook~="catHeaBut"][aria-expanded="true"])', // What: Selector String. Why: This step highlights the same whole picker box, Items now expanded by the previous step's own click. How: GuiTouCom spotlights whatever this selector matches.
-				tabStr    : 'data',           // What: Tab String. Why: GuiTouCom needs to know which app tab this step's own target lives on. How: This is read by GuiTouCom's own tab-sync effect.
-				titStr    : 'Picker Items',   // What: Title String. Why: This step's own coach card needs a heading naming what it does. How: GuiTouCom renders this as the step's own heading text.
+				tabStr    : 'data',                      // What: Tab String. Why: GuiTouCom needs to know which app tab this step's own target lives on. How: This is read by GuiTouCom's own tab-sync effect.
+				titStr    : 'Picker Items',              // What: Title String. Why: This step's own coach card needs a heading naming what it does. How: GuiTouCom renders this as the step's own heading text.
 
-				bodEle : <>This section contains <b>all of this picker's items</b>, as well as a form for adding new items (though this is disabled for this tutorial). Click on any of the items now to expand it and continue.</> // What: Body Element. Why: This step's own coach card needs a plain description plus an explicit click instruction. How: GuiTouCom renders this as the step's own descriptive paragraph.
+				bodEle : <>This section contains <b>all of this picker's items</b>, as well as a form for adding new items (though this is disabled for this tutorial). Click on any of the items now to expand it and continue.</>, // What: Body Element. Why: This step's own coach card needs a plain description plus an explicit click instruction. How: GuiTouCom renders this as the step's own descriptive paragraph.
+				cliSelStr : '[data-element-name-hook~="datLisDiv"] [data-element-name-hook~="lisIteDiv"] > :is([data-element-name-hook~="lisRowBut"], [data-element-name-hook~="lisRowDiv"])', // What: Click Selector String. Why: Any one item row must satisfy this step, not just a specific item. How: This is read by the click-guard/cirBoo logic separately from selStr.
+				selStr : '[data-element-name-hook~="datLisDiv"] > [data-element-name-hook~="datCatSec"]:has([data-element-name-hook~="catHeaBut"][aria-expanded="true"])' // What: Selector String. Why: This step highlights the same whole picker box, Items now expanded by the previous step's own click. How: GuiTouCom spotlights whatever this selector matches.
 
 
 			},
@@ -616,14 +624,14 @@ const buiTesFun = ( feaIdeStr : string, actStoObj : ActStoTyp, alrProBoo : boole
 			{ // What: Edit Item Settings Step. Why: This is the edit-item tour's own final step. How: This invites free exploration of the already-expanded item's own fields. // Same shape as Edit Picker Settings above, mirrored for Items: free exploration, no cliSelStr, the clicked item already expanded by the previous step's own real click. Last step of this tutorial, priStr 'Done', no outgoing runFun needed since nothing comes after it to keep clean for. catBoo: true, an item list can run just as tall as Controls' own field set once a picker has more than a couple items, same reasoning as Edit Picker Settings' own catBoo.
 
 
-				bacBoo : true,   // What: Back Boolean. Why: The user should always be able to return to Picker Items. How: GuiTouCom shows its own Back button whenever this is true.
-				catBoo : true,   // What: Coach-At-Top Boolean. Why: An item list can run just as tall as Controls' own field set once a picker has more than a couple items. How: GuiTouCom skips its own reserve-space math and scrolls the target to start just below where the coach lands instead.
-				priStr : 'Done', // What: Primary String. Why: This is the edit-item tour's own last step, so its main action finishes the tour instead of advancing. How: GuiTouCom reads a 'Done' priStr as the signal to call onFinTouFun.
-				selStr : '[data-element-name-hook~="datLisDiv"] > [data-element-name-hook~="datCatSec"]:has([data-element-name-hook~="catHeaBut"][aria-expanded="true"])', // What: Selector String. Why: This step highlights the same whole picker box, the clicked item now expanded. How: GuiTouCom spotlights whatever this selector matches.
-				tabStr : 'data', // What: Tab String. Why: GuiTouCom needs to know which app tab this step's own target lives on. How: This is read by GuiTouCom's own tab-sync effect.
+				bacBoo : true,                 // What: Back Boolean. Why: The user should always be able to return to Picker Items. How: GuiTouCom shows its own Back button whenever this is true.
+				catBoo : true,                 // What: Coach-At-Top Boolean. Why: An item list can run just as tall as Controls' own field set once a picker has more than a couple items. How: GuiTouCom skips its own reserve-space math and scrolls the target to start just below where the coach lands instead.
+				priStr : 'Done',               // What: Primary String. Why: This is the edit-item tour's own last step, so its main action finishes the tour instead of advancing. How: GuiTouCom reads a 'Done' priStr as the signal to call onFinTouFun.
+				tabStr : 'data',               // What: Tab String. Why: GuiTouCom needs to know which app tab this step's own target lives on. How: This is read by GuiTouCom's own tab-sync effect.
 				titStr : 'Edit Item Settings', // What: Title String. Why: This step's own coach card needs a heading naming what it does. How: GuiTouCom renders this as the step's own heading text.
 
-				bodEle : <>Feel free to <b>explore this section and make any changes you'd like</b> to an item's name, weight, or other values. This concludes the Edit your first item tutorial, click Done when you are ready.</> // What: Body Element. Why: This step's own coach card needs to invite free exploration plus a closing instruction. How: GuiTouCom renders this as the step's own descriptive paragraph.
+				bodEle : <>Feel free to <b>explore this section and make any changes you'd like</b> to an item's name, weight, or other values. This concludes the Edit your first item tutorial, click Done when you are ready.</>, // What: Body Element. Why: This step's own coach card needs to invite free exploration plus a closing instruction. How: GuiTouCom renders this as the step's own descriptive paragraph.
+				selStr : '[data-element-name-hook~="datLisDiv"] > [data-element-name-hook~="datCatSec"]:has([data-element-name-hook~="catHeaBut"][aria-expanded="true"])' // What: Selector String. Why: This step highlights the same whole picker box, the clicked item now expanded. How: GuiTouCom spotlights whatever this selector matches.
 
 
 			}
@@ -1049,8 +1057,6 @@ function FeaTouCom ( { actIdeStr, actStoObj, feaIdeStr, onCloTouFun, selTabFun, 
 
 		actStoObj.setFeaFun( feaIdeStr, { status : staValStr } ); // What: Set App Feature Item Call. Why: The launcher card on Today reads this to know whether to keep showing itself. How: This updates this feature's own appFeatures entry to staValStr.
 
-
-
 		onCloTouFun(); // What: On Close Call. Why: app.tsx's own actFeaStr must be cleared however this tour ends. How: This calls the onCloTouFun prop passed down from app.tsx.
 
 
@@ -1073,7 +1079,6 @@ function FeaTouCom ( { actIdeStr, actStoObj, feaIdeStr, onCloTouFun, selTabFun, 
 
 
 		);
-
 
 		const intIcoEle = feaIdeStr === 'feat_highlights' ? <span className={ cssModObj.helIcoSpa }>i</span> : pagIcoEle; // What: Intro Icon Element. Why: The highlight feature has no page icon of its own to show, so it shows the help mark instead. How: This picks the help glyph for feat_highlights, otherwise pagIcoEle.
 
@@ -1105,6 +1110,7 @@ function FeaTouCom ( { actIdeStr, actStoObj, feaIdeStr, onCloTouFun, selTabFun, 
 	const extSteArr = buiTesFun( feaIdeStr, actStoObj, alrProBoo ); // What: Extra Step Array. Why: GuiTouCom needs this feature's own full step array beyond Step 1. How: This calls buiTesFun with feaIdeStr, actStoObj, and alrProBoo.
 
 
+
 	const colAllFun = () => { // What: Collapse All Function. Why: Step 2 of the edit-item tour expects every picker to start collapsed. How: This flips only the pickers currently found expanded, leaving already-collapsed ones untouched. // "Edit your first item" wants a clean, all-collapsed Data page the moment it lands there, any picker the user happened to leave expanded from a previous visit would otherwise make the Your Pickers step's "click a header to expand" instruction confusing (that picker's already open). Runs as Step 1's own runFun, which fires at the exact moment its real nav click transitions into Step 2 (see priActFun's own comment in onboarding/tour-runner.tsx), togColFun only ever FLIPS, so this only touches pickers actually found expanded (=== false), rather than blindly toggling every picker and accidentally re-opening ones that were already collapsed.
 
 
@@ -1115,7 +1121,6 @@ function FeaTouCom ( { actIdeStr, actStoObj, feaIdeStr, onCloTouFun, selTabFun, 
 
 
 	};
-
 
 
 	const oneSteObj = buiTs1Fun( feaRcdObj.pagStr, feaIdeStr === 'feat_edit_item' ? colAllFun : undefined, extSteArr.length ? 'Next' : 'Done' ); // What: One Step Object. Why: Every feature but feat_highlights opens on the shared nav-button step. How: This builds it with colAllFun only for feat_edit_item, labeled Done when there are no further steps.
