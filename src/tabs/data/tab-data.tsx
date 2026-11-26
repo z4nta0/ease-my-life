@@ -310,10 +310,14 @@ function CatTogCom ( { colValBoo, disValBoo, kicTexStr, onClick, sumTexStr, touV
 
 				</span>
 
+
+
 				<span className={ cssModObj.togKicSpa }>{ kicTexStr }</span>{ /* What: Toggle Kicker Span Element. Why: This is the disclosure's own plain label. How: This renders kicTexStr. */ }
 
 
 			</span>
+
+
 
 			{ colValBoo && <span className={ cssModObj.togSumSpa }>{ sumTexStr }</span> }{ /* What: Toggle Summary Span Element. Why: A collapsed disclosure still needs a hint of how much content it's hiding. How: This renders sumTexStr only while colValBoo is true. */ }
 
@@ -464,9 +468,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 	const newIteRef = React.useRef< string | null >( null );                               // What: New Item Reference. Why: A brand-new, not-yet-kept item needs to be tracked so Cancel can discard the whole add instead of keeping it. How: This holds whichever new item's own id was just created, cleared once it's kept or discarded.
 	const froIndRef = React.useRef< { ideStr : string, indNum : number } | null >( null ); // What: Frozen Index Reference. Why: freEdiFun needs one shared ref across every picker's own item list (only one item can be open at a time). How: This is passed straight through to freEdiFun below.
-
-
-	const preOpeRef = React.useRef< string | null >( null ); // What: Previous Open Reference. Why: The insert-entrance replay effect below needs to compare against whichever item was open on the PREVIOUS render. How: This starts null and is updated by the effect below on every change.
+	const preOpeRef = React.useRef< string | null >( null );                               // What: Previous Open Reference. Why: The insert-entrance replay effect below needs to compare against whichever item was open on the PREVIOUS render. How: This starts null and is updated by the effect below on every change.
 
 
 	React.useEffect( () => { // What: Insert Replay Effect. Why: Whenever an item's editor closes (Save, Cancel, delete, or the row's own collapse chevron), it should replay the same insert-entrance treatment a freshly-created row gets, instead of silently snapping into its new sorted position. How: This detects the transition and flags the previously-open item's own id for insIteStr.
@@ -492,8 +494,8 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 	React.useEffect( () => { // What: Scroll Into View Effect. Why: A freshly-created item's own form should scroll into view once its ColDisCom has actually finished opening. How: This waits one p02 duration step, the ColDisCom open animation's own length, before a smooth scroll, or scrolls instantly under reduced motion.
 
 
-		const notOpeBoo = !opeIteStr;                      // What: Not Open Boolean. Why: No item is open, so there is nothing to scroll to. How: This negates opeIteStr.
 		const notNewBoo = newIteRef.current !== opeIteStr; // What: Not New Boolean. Why: Only a brand-new item needs this scroll. How: This checks the open item isn't the one newIteRef marks.
+		const notOpeBoo = !opeIteStr;                      // What: Not Open Boolean. Why: No item is open, so there is nothing to scroll to. How: This negates opeIteStr.
 		const notRowBoo = !opeRowRef.current;              // What: Not Row Boolean. Why: The row's node must be mounted before it can scroll. How: This negates opeRowRef.current.
 
 		const skiScrBoo = notOpeBoo || notNewBoo || notRowBoo; // What: Skip Scroll Boolean. Why: Any one missing piece means this effect has nothing to do. How: This ORs the 3 checks above.
@@ -533,6 +535,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 		: [ ...staAppObj.items, ...draIteArr ].find( ( iteCurObj ) => iteCurObj.id === opeIteStr ) || null; // What: Kept Item Branch. Why: Any other open row is a kept item, in the store or in the draft picker's own items. How: This looks the open id up in both, or null.
 
 
+
 	const draActObj : Pick< ActStoTyp, 'delIteFun' | 'renIteFun' | 'setWeiFun' | 'togVacFun' | 'updIteFun' > = { // What: Draft Actions Object. Why: A draft picker's items live in draIteArr rather than the store, so committing or deleting one of them needs store-shaped actions over that array. How: Every method below mirrors the real store action's own name and signature, writing into draIteArr instead.
 
 
@@ -546,11 +549,13 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 	};
 
 
+
 	const draPicBoo = !!opeIteObj && opeIteObj.pickerId === newDraStr; // What: Draft Picker Boolean. Why: An open row inside the draft picker commits into draIteArr, never the store. How: This checks whether the open item belongs to the draft picker.
 
 	const { cmtDraFun, draIteObj, patDraFun } = useIteDraFun( draPicBoo ? draActObj : actStoObj, opeIteObj ); // What: Commit Draft Function. Why: The open row's name input and editor both edit one local draft, committed when the row closes or saves. How: This calls useIteDraFun with the open item, committing through draActObj for a draft picker's item, and keeps its commit. // What: Draft Item Object. Why: The row's controls show the draft. How: This keeps the draft item. // What: Patch Draft Function. Why: Each control edits the draft. How: This keeps the hook's patcher.
 
 	const hanDraRef = React.useRef< IteRcdTyp | null >( null ); // What: Handled Draft Reference. Why: A draft that was already saved or cancelled must not be committed again when its row unmounts afterward. How: This holds the last draft object already committed, dropped, or deleted.
+
 
 
 	// #region keeIteFun
@@ -614,6 +619,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 	// #endregion keeIteFun
 
 
+
 	// #region cloIteFun
 
 	/**
@@ -671,6 +677,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 	const [ rmvPicStr, setRmvPicStr ] = React.useState< string | null >( null ); // What: Removing Picker String And Setter. Why: A deleted picker's own card needs to finish its collapse+fade-out animation before actually being removed. How: This holds whichever picker's own id is currently mid-removal-animation.
 
 
+
 	// #region delPicFun
 
 	/**
@@ -707,7 +714,8 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 
 		setRmvHeiNum( catCurEle ? catCurEle.getBoundingClientRect().height : 0 ); // What: Removing Height Set Call. Why: The collapse should start from the card's real height, open or closed. How: This stores the card's measured height, or 0 when it can't be found, which leaves the keyframes on their fallback.
-		setRmvPicStr( picIdeStr );                                                // What: Removing Set Call. Why: The card plays its removal animation before the store drops it. How: This flags picIdeStr, and the card's onAnimationEnd does the actual removal.
+
+		setRmvPicStr( picIdeStr ); // What: Removing Set Call. Why: The card plays its removal animation before the store drops it. How: This flags picIdeStr, and the card's onAnimationEnd does the actual removal.
 
 
 	};
@@ -739,12 +747,17 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 
 		newIteRef.current = buiIteObj.id; // What: New Item Mark. Why: Cancel must discard this exact item rather than keep it. How: This flags its id as the brand-new, not-yet-kept item.
-		setNewIteObj( buiIteObj );        // What: New Item Set Call. Why: The row renders from this local item until it's kept. How: This stores buiIteObj in newIteObj.
-		setInsIteStr( buiIteObj.id );     // What: Insert Item Set Call. Why: The freshly-created row should play the slide-in entrance. How: This sets insIteStr to the new id.
-		setOpeIteStr( buiIteObj.id );     // What: Open Item Set Call. Why: The freshly-created item's own editor should open immediately. How: This sets opeIteStr to the new id.
+
+
+		setNewIteObj( buiIteObj ); // What: New Item Set Call. Why: The row renders from this local item until it's kept. How: This stores buiIteObj in newIteObj.
+
+		setInsIteStr( buiIteObj.id ); // What: Insert Item Set Call. Why: The freshly-created row should play the slide-in entrance. How: This sets insIteStr to the new id.
+
+		setOpeIteStr( buiIteObj.id ); // What: Open Item Set Call. Why: The freshly-created item's own editor should open immediately. How: This sets opeIteStr to the new id.
 
 
 	}, [ draIteArr, newDraStr, newPicObj, penAutBoo ] ); // What: Effect Dependency Array. Why: This needs to act only once the one-shot flag is set, from the draft as it stands then. How: penAutBoo is the flag this effect's own guard is built around, while draIteArr, newDraStr, and newPicObj are the draft the new item is built from, so a re-run they cause returns at that guard unless the auto-add is pending.
+
 
 
 	// #region patNewFun
@@ -785,6 +798,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 	};
 
 	// #endregion patNewFun
+
 
 
 	// #region staNewFun
@@ -839,13 +853,15 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 		});
 
-		setDraIteArr( [] );    // What: Draft Items Clear Call. Why: A brand-new draft starts with no items. How: This resets draIteArr to an empty array.
+		setDraIteArr( [] ); // What: Draft Items Clear Call. Why: A brand-new draft starts with no items. How: This resets draIteArr to an empty array.
+
 		setDraIteBoo( false ); // What: Draft Items Reset Call. Why: A brand-new draft always starts with its own Items section closed. How: This resets draIteBoo to false.
 
 
 	};
 
 	// #endregion staNewFun
+
 
 
 	// #region canNewFun
@@ -879,22 +895,28 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 			hanDraRef.current = draIteObj; // What: Handled Draft Mark. Why: The row's unmount must not keep this draft. How: This records it as handled.
 			newIteRef.current = null;      // What: New Item Clear. Why: No new item is being added once the draft is gone. How: This clears newIteRef.
-			setNewIteObj( null );          // What: New Item Object Clear. Why: The local new item goes away with its draft picker. How: This clears newIteObj.
-			setOpeIteStr( null );          // What: Open Item Clear. Why: No row stays open. How: This resets opeIteStr to null.
+
+
+			setNewIteObj( null ); // What: New Item Object Clear. Why: The local new item goes away with its draft picker. How: This clears newIteObj.
+
+			setOpeIteStr( null ); // What: Open Item Clear. Why: No row stays open. How: This resets opeIteStr to null.
 
 
 		}
 
 
 
-		setNewPicObj( null );  // What: New Picker Clear Call. Why: The draft card must disappear once cancelled. How: This resets newPicObj to null.
-		setDraIteArr( [] );    // What: Draft Items Clear Call. Why: The draft's items go with it. How: This resets draIteArr to an empty array.
+		setNewPicObj( null ); // What: New Picker Clear Call. Why: The draft card must disappear once cancelled. How: This resets newPicObj to null.
+
+		setDraIteArr( [] ); // What: Draft Items Clear Call. Why: The draft's items go with it. How: This resets draIteArr to an empty array.
+
 		setDraIteBoo( false ); // What: Draft Items Reset Call. Why: A future new draft should start fresh, not carry over this one's Items-open state. How: This resets draIteBoo to false.
 
 
 	};
 
 	// #endregion canNewFun
+
 
 
 	// #region savNewFun
@@ -934,12 +956,9 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 		const draInsBoo = draIteObj?.pickerId === newDraStr; // What: Draft Inside Boolean. Why: Only a row inside the draft picker belongs to this save. How: This compares the open draft's pickerId with the draft picker's id, safely false with no open row.
 		const draUnhBoo = hanDraRef.current !== draIteObj;   // What: Draft Unhandled Boolean. Why: A draft already folded in by the row's own close must not be kept twice. How: This checks the open draft isn't the one hanDraRef already handled.
 
-		const opeDraBoo = draExiBoo && draInsBoo && draUnhBoo; // What: Open Draft Boolean. Why: An item row still open inside the draft keeps its edits along with the picker. How: This is true when the open row's unhandled draft belongs to the draft picker.
-
-
+		const opeDraBoo = draExiBoo && draInsBoo && draUnhBoo;                                                                          // What: Open Draft Boolean. Why: An item row still open inside the draft keeps its edits along with the picker. How: This is true when the open row's unhandled draft belongs to the draft picker.
 		const keeIteArr = opeDraBoo ? [ ...draIteArr.filter( ( curIteObj ) => curIteObj.id !== draIteObj.id ), draIteObj ] : draIteArr; // What: Keep Item Array. Why: The open row's draft replaces (or joins) its item. How: This swaps the open draft into draIteArr when opeDraBoo, else keeps draIteArr.
 		const thrValNum = picArgObj.threshold ?? PIC_NAM_OBJ.THR_VAL_NUM;                                                               // What: Threshold Value Number. Why: A pending Fill all charges each item up to this. How: This reads the draft's threshold, defaulting to THR_VAL_NUM.
-
 
 		const finIteArr = keeIteArr.map( ( curIteObj ) => ( { // What: Final Item Array. Why: Every item is created with its trimmed name, and charged when a Fill all is pending. How: This maps keeIteArr to its final shape.
 
@@ -980,11 +999,17 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 		// #region Draft Reset
 
 		newIteRef.current = null; // What: New Item Clear. Why: No new item is in progress once the draft is saved. How: This clears newIteRef.
-		setNewIteObj( null );     // What: New Item Object Clear. Why: Any local new item went with the draft. How: This clears newIteObj.
-		setNewPicObj( null );     // What: New Picker Clear Call. Why: This is no longer a draft once saved; it's just a normal picker now. How: This resets newPicObj to null.
-		setDraIteArr( [] );       // What: Draft Items Clear Call. Why: The draft's items now live in the store. How: This resets draIteArr to an empty array.
-		setDraIteBoo( false );    // What: Draft Items Reset Call. Why: A future new draft should start fresh. How: This resets draIteBoo to false.
-		setOpeIteStr( null );     // What: Open Item Clear. Why: No draft row stays open. How: This resets opeIteStr to null.
+
+
+		setNewIteObj( null ); // What: New Item Object Clear. Why: Any local new item went with the draft. How: This clears newIteObj.
+
+		setNewPicObj( null ); // What: New Picker Clear Call. Why: This is no longer a draft once saved; it's just a normal picker now. How: This resets newPicObj to null.
+
+		setDraIteArr( [] ); // What: Draft Items Clear Call. Why: The draft's items now live in the store. How: This resets draIteArr to an empty array.
+
+		setDraIteBoo( false ); // What: Draft Items Reset Call. Why: A future new draft should start fresh. How: This resets draIteBoo to false.
+
+		setOpeIteStr( null ); // What: Open Item Clear. Why: No draft row stays open. How: This resets opeIteStr to null.
 
 		// #endregion Draft Reset
 
@@ -1023,6 +1048,8 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 	const IteEdiCom = EntEdiCom; // What: Item Editor Component. Why: This scopes EntEdiCom under a name matching this file's own component-naming convention, without renaming the actual import. How: This is reused so Today and Data stay exact copies, same pattern as the Reminders editor.
 
+
+
 	const colMapObj = colMapFun( staAppObj ); // What: Collapsed Map Object. Why: Every picker card's own open/closed state, plus its nested Controls/Items disclosures, are all persisted through this one map. How: This reads staAppObj.ui.controlsCollapsed, falling back to an empty object.
 
 
@@ -1058,6 +1085,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 	}, [ allPicArr ] ); // What: Memo Dependency Array. Why: This only ever needs recomputing when the picker list itself changes. How: allPicArr is the single value this memo's own recompute is built around.
 
 
+
 	const exiModArr = React.useMemo( () => { // What: Existing Mode Array. Why: The Type filter row needs every distinct mode actually in use, alphabetical by its own display label. How: This walks allPicArr once, collecting each mode the first time it's seen.
 
 
@@ -1078,9 +1106,9 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 	const visPicArr = React.useMemo( () => allPicArr.filter( ( picCurObj ) => { // What: Visible Picker Array. Why: The Show row and every section below need pickers already narrowed by every active filter. How: This filters allPicArr by hidden state and the Group, Conditionals and Type filters together.
 
 
-		const notHidBoo = !picCurObj.hidden;                                            // What: Not Hidden Boolean. Why: A hidden picker (a help or onboarding sample) never lists here. How: This negates picCurObj.hidden.
-		const groMatBoo = filGroStr === 'all' || picCurObj.group === filGroStr;         // What: Group Match Boolean. Why: The Group filter narrows by group. How: This passes every picker while it's 'all', otherwise only a matching group.
 		const conMatBoo = filConStr === 'all' || picCurObj.conditionalId === filConStr; // What: Conditional Match Boolean. Why: The Conditionals filter narrows by attached conditional. How: This passes every picker while it's 'all', otherwise only a matching conditionalId.
+		const groMatBoo = filGroStr === 'all' || picCurObj.group === filGroStr;         // What: Group Match Boolean. Why: The Group filter narrows by group. How: This passes every picker while it's 'all', otherwise only a matching group.
+		const notHidBoo = !picCurObj.hidden;                                            // What: Not Hidden Boolean. Why: A hidden picker (a help or onboarding sample) never lists here. How: This negates picCurObj.hidden.
 		const typMatBoo = filTypStr === 'all' || picCurObj.mode === filTypStr;          // What: Type Match Boolean. Why: The Type filter narrows by mode. How: This passes every picker while it's 'all', otherwise only a matching mode.
 
 		const incPicBoo = notHidBoo && groMatBoo && conMatBoo && typMatBoo; // What: Include Picker Boolean. Why: A picker lists only when every filter passes it. How: This ANDs the 4 checks above.
@@ -1094,8 +1122,12 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 
 
-	const conIteArr = staAppObj.conditionals || [];                                                                                                     // What: Conditional Item Array. Why: Several filter rows and section counts below need the full conditional list. How: This reads staAppObj.conditionals, falling back to an empty array.
+	const conIteArr = staAppObj.conditionals || []; // What: Conditional Item Array. Why: Several filter rows and section counts below need the full conditional list. How: This reads staAppObj.conditionals, falling back to an empty array.
+
+
+
 	const conCouFun = ( conIdeStr : string ) => allPicArr.filter( ( picCurObj ) => picCurObj.conditionalId === conIdeStr && !picCurObj.hidden ).length; // What: Conditional Count Function. Why: The Conditionals filter row's own per-pill count needs how many (non-hidden) pickers use each one. How: This counts the non-hidden pickers whose own conditionalId matches conIdeStr.
+
 
 
 	const shoEntArr = React.useMemo( () => { // What: Show Entry Array. Why: The Show row's own actual rendered order (and "jump to the first card" logic below) both need one shared source of truth. How: This builds Conditionals/Reminders/every visible picker, sorted together, then optionally pins an "All" entry first.
@@ -1112,6 +1144,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 		].sort( ( entOneObj, entTwoObj ) => entOneObj.namStr.localeCompare( entTwoObj.namStr ) ); // What: Entry Sort Call. Why: The boxes list alphabetically by name. How: This sorts the combined entries with localeCompare.
 
 
+
 		const defFilBoo = filGroStr === 'all' && filTypStr === 'all'; // What: Default Filter Boolean. Why: "All" is pinned first whenever the Group and Type filters are both at their defaults, or (see below) when the entries left still number 2 or more. How: This checks both filGroStr and filTypStr are 'all'.
 
 
@@ -1123,6 +1156,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 
 	const shoAllBoo = shoEntArr.some( ( entCurObj ) => entCurObj.scoStr === 'all' ); // What: Show All Boolean. Why: The Show row's own render needs to know whether an "All" card is actually present this render. How: This checks shoEntArr for a 'all' scope entry.
+
 
 
 	const preFilRef = React.useRef( { conStr : filConStr, groStr : filGroStr, typStr : filTypStr } ); // What: Previous Filter Reference. Why: Landing on the Show row's own first card needs to detect an ACTUAL filter change, not just any render. How: This starts at the initial filter values and is updated by the effect below.
@@ -1147,7 +1181,9 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 	}, [ filGroStr, filConStr, filTypStr, shoEntArr, curScoStr ] ); // What: Effect Dependency Array. Why: This must re-run whenever any filter changes, the entry list itself changes, or the current scope changes (so its own no-longer-valid check stays accurate). How: Every one of these 5 values can affect whether curScoStr needs resetting.
 
 
+
 	const selScoFun = ( nexScoStr : string ) => setCurScoStr( nexScoStr ); // What: Select Scope Function. Why: The Show boxes and the Conditionals and Reminders Type pills all select the scope through this one setter. How: This just commits nexScoStr as the new curScoStr.
+
 
 
 	const groRowRef = React.useRef< HTMLDivElement | null >( null ); // What: Group Row Reference. Why: The scroll-edge-fade effect below needs a handle on the Group filter row's own scrollable element. How: This is attached to that row's own ref prop.
@@ -1160,7 +1196,6 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 
 		const rowEleArr = [ groRowRef.current, typRowRef.current, scoRowRef.current, conRowRef.current ].filter( isaTruFun ); // What: Row Element Array. Why: Not every row is always mounted (e.g. a single-group app has no Group row at all). How: This collects only the currently-mounted refs.
-
 
 		const cleFunArr = rowEleArr.map( ( rowCurEle ) => { // What: Cleanup Function Array. Why: Every row needs its own independent wiring and its own independent teardown. How: This maps each row element to its own cleanup function, collected for the effect's own return below.
 
@@ -1210,15 +1245,15 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 	// #region Section List
 
-	const remTypBoo = filTypStr === 'all' || filTypStr === 'reminders'; // What: Reminders Type Boolean. Why: The Type filter must allow reminders. How: This passes 'all' and 'reminders'.
 	const allConBoo = filConStr === 'all';                              // What: All Conditionals Boolean. Why: Reminders and the Conditionals manager both hide while a single conditional is filtered. How: This checks the Conditionals filter is at its default.
 	const remScoBoo = curScoStr === 'all' || curScoStr === 'reminders'; // What: Reminders Scope Boolean. Why: The Show row's scope must include reminders. How: This passes 'all' and 'reminders'.
+	const remTypBoo = filTypStr === 'all' || filTypStr === 'reminders'; // What: Reminders Type Boolean. Why: The Type filter must allow reminders. How: This passes 'all' and 'reminders'.
 
 	const shoRemBoo = remTypBoo && allConBoo && remScoBoo; // What: Show Reminders Boolean. Why: Reminders is its own scope and isn't part of any picker group/mode, so it only appears when the type filter is "All" (or itself), unfiltered by conditional, at the matching scope. How: This combines all 3 conditions with &&.
 
 
-	const conTypBoo = filTypStr === 'all' || filTypStr === 'conditionals'; // What: Conditionals Type Boolean. Why: The Type filter must allow conditionals. How: This passes 'all' and 'conditionals'.
 	const conScoBoo = curScoStr === 'all' || curScoStr === 'conditionals'; // What: Conditionals Scope Boolean. Why: The Show row's scope must include conditionals. How: This passes 'all' and 'conditionals'.
+	const conTypBoo = filTypStr === 'all' || filTypStr === 'conditionals'; // What: Conditionals Type Boolean. Why: The Type filter must allow conditionals. How: This passes 'all' and 'conditionals'.
 
 	const shoConBoo = conTypBoo && allConBoo && conScoBoo; // What: Show Conditionals Boolean. Why: The Conditionals manager is shown even with none created, since it's the only place to create one; gating on existence would make it unreachable from a clean state. How: This combines the same 3-condition shape as shoRemBoo.
 
@@ -1269,6 +1304,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 
 	}, [ shoPicArr, staAppObj.items ] ); // What: Memo Dependency Array. Why: This only ever needs recomputing when the shown pickers or the app's own items change. How: Both values independently affect the computed metadata.
+
 
 
 	const secSorStr = staAppObj.ui?.dataSort?.sections || 'name-asc'; // What: Section Sort String. Why: The top-level section list needs its own persisted sort choice. How: This reads staAppObj.ui.dataSort.sections, falling back to 'name-asc'.
@@ -1331,8 +1367,8 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 			colEntArr.push({ // What: Picker Entry Push. Why: A picker's own entry needs its own name/type/group alongside the precomputed count/active fields. How: This pushes one entry per picCurObj.
 
 
-				actBoo : picMetObj.actBoo,                              // What: Active Boolean. Why: The Active sort needs this section's on/off state. How: This is picMetObj's precomputed state.
-				couNum : picMetObj.couNum,                                 // What: Count Number. Why: The Count sort needs this section's size. How: This is picMetObj's precomputed count.
+				actBoo : picMetObj.actBoo,                                // What: Active Boolean. Why: The Active sort needs this section's on/off state. How: This is picMetObj's precomputed state.
+				couNum : picMetObj.couNum,                                // What: Count Number. Why: The Count sort needs this section's size. How: This is picMetObj's precomputed count.
 				groStr : picCurObj.group || null,                         // What: Group String. Why: The Group sort needs this section's group. How: This is the picker's group, or null.
 				kinStr : 'picker',                                        // What: Kind String. Why: The render below picks a component by kind. How: This is 'picker'.
 				namStr : picCurObj.name,                                  // What: Name String. Why: The Name sort and the section heading need this name. How: This is the picker's name.
@@ -1358,6 +1394,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 	const shoSecArr = draEntObj ? [ ...secEntArr, draEntObj ] : secEntArr; // What: Shown Section Array. Why: The list below needs the sorted sections plus, when present, the draft appended after them. How: This appends draEntObj only when it exists.
 
 
+
 	const notConBoo = !shoConBoo;             // What: Not Conditionals Boolean. Why: The empty state only applies while the Conditionals section is hidden. How: This negates shoConBoo.
 	const notRemBoo = !shoRemBoo;             // What: Not Reminders Boolean. Why: The empty state only applies while the Reminders section is hidden too. How: This negates shoRemBoo.
 	const zerPicBoo = shoPicArr.length === 0; // What: Zero Picker Boolean. Why: The empty state only applies while no picker card shows either. How: This checks shoPicArr is empty.
@@ -1365,9 +1402,9 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 	const shoEmpBoo = notConBoo && notRemBoo && zerPicBoo; // What: Show Empty Boolean. Why: Every filter combined leaving nothing at all needs its own explanatory message. How: This ANDs the 3 checks above.
 
 
-	const notDraBoo = !newDraStr;                   // What: Not Draft Boolean. Why: Only one picker draft can be in progress at a time. How: This negates newDraStr.
 	const nonConBoo = filTypStr !== 'conditionals'; // What: Non Conditionals Boolean. Why: A picker draft has nothing to belong to while Type is filtered to Conditionals. How: This compares filTypStr against 'conditionals'.
 	const nonRemBoo = filTypStr !== 'reminders';    // What: Non Reminders Boolean. Why: A picker draft has nothing to belong to while Type is filtered to Reminders either. How: This compares filTypStr against 'reminders'.
+	const notDraBoo = !newDraStr;                   // What: Not Draft Boolean. Why: Only one picker draft can be in progress at a time. How: This negates newDraStr.
 
 	const shoCreBoo = notDraBoo && nonConBoo && nonRemBoo; // What: Show Create Boolean. Why: The Create Picker button only shows when a new draft makes sense. How: This ANDs the 3 checks above.
 
@@ -1466,6 +1503,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 							</defs>
 
+
 							<g
 								style={{
 									stroke      : 'var(--acc-tin-col)', // Accent Tint Color = oklch( 0.95 0.025 250 )
@@ -1527,6 +1565,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 
 					</button>
+
 
 
 					<div className={ cssModObj.heaTitDiv }>{ /* What: Header Title Div Element. Why: The page's own title needs its own wrapper. How: This wraps the h1 below. */ }
@@ -1716,6 +1755,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 
 					<span className={ cssModObj.filLabSpa }>Show</span>{ /* What: Filter Label Span Element. Why: The row needs its own literal name. How: This renders the literal text "Show". */ }
+
 
 					<div
 						key={ filGroStr + '|' + filTypStr }
@@ -1955,8 +1995,8 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 					// #region New Item Open Check
 
-					const opeSetBoo = opeIteStr != null;                                             // What: Open Set Boolean. Why: Some item has to be open for a new one to be in progress. How: This checks opeIteStr isn't null.
 					const newOpeBoo = newIteRef.current === opeIteStr;                               // What: New Open Boolean. Why: The open item must be the brand-new one. How: This compares newIteRef to opeIteStr.
+					const opeSetBoo = opeIteStr != null;                                             // What: Open Set Boolean. Why: Some item has to be open for a new one to be in progress. How: This checks opeIteStr isn't null.
 					const ownOpeBoo = picIteArr.some( ( iteCurObj ) => iteCurObj.id === opeIteStr ); // What: Own Open Boolean. Why: The new item must belong to this picker. How: This checks picIteArr for the open id.
 
 					const ownNewBoo = opeSetBoo && newOpeBoo && ownOpeBoo; // What: Own New Boolean. Why: PicConCom's footer must know when this picker has an unsaved new item open. How: This ANDs the 3 checks above.
@@ -2020,9 +2060,13 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 
 						newIteRef.current = buiIteObj.id; // What: New Item Mark. Why: Cancel must discard this exact item rather than keep it. How: This flags its id as the brand-new, not-yet-kept item.
-						setNewIteObj( buiIteObj );        // What: New Item Set Call. Why: The row renders from this local item until it's kept. How: This stores buiIteObj in newIteObj.
-						setInsIteStr( buiIteObj.id );     // What: Insert Item Set Call. Why: The freshly-created row should play the slide-in entrance. How: This sets insIteStr to the new id.
-						setOpeIteStr( buiIteObj.id );     // What: Open Item Set Call. Why: The freshly-created item's own editor should open immediately. How: This sets opeIteStr to the new id.
+
+
+						setNewIteObj( buiIteObj ); // What: New Item Set Call. Why: The row renders from this local item until it's kept. How: This stores buiIteObj in newIteObj.
+
+						setInsIteStr( buiIteObj.id ); // What: Insert Item Set Call. Why: The freshly-created row should play the slide-in entrance. How: This sets insIteStr to the new id.
+
+						setOpeIteStr( buiIteObj.id ); // What: Open Item Set Call. Why: The freshly-created item's own editor should open immediately. How: This sets opeIteStr to the new id.
 
 
 					};
@@ -2113,9 +2157,9 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 								onClick={ ( cliEveObj ) => { // What: On Click Handler. Why: Clicking anywhere on the header outside a real button toggles the card. How: This toggles the section unless it's a draft, the tour is guarding the header, or the click landed on a button.
 
 
-									const notDraBoo = !isaDraBoo;                                           // What: Not Draft Boolean. Why: A draft card is always expanded. How: This negates isaDraBoo.
-									const notDetBoo = !detPicBoo;                                           // What: Not Disable-Edit-Tour Boolean. Why: The Edit Items tour guards the header during some steps. How: This negates detPicBoo.
 									const notButBoo = !( cliEveObj.target as Element ).closest( 'button' ); // What: Not Button Boolean. Why: A click on a real button inside the header has its own action. How: This checks the click target isn't inside a button. // What: Type Assertion Note. Why: An event's target is typed as any EventTarget. How: It's read as an element, since a click always lands on one.
+									const notDetBoo = !detPicBoo;                                           // What: Not Disable-Edit-Tour Boolean. Why: The Edit Items tour guards the header during some steps. How: This negates detPicBoo.
+									const notDraBoo = !isaDraBoo;                                           // What: Not Draft Boolean. Why: A draft card is always expanded. How: This negates isaDraBoo.
 
 									const togSecBoo = notDraBoo && notDetBoo && notButBoo; // What: Toggle Section Boolean. Why: The header only toggles when all 3 checks pass. How: This ANDs them.
 
@@ -2156,6 +2200,8 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 									</span>
 
+
+
 									<span className={ cssModObj.catMaiSpa }>{ /* What: Category Main Span Element. Why: The picker's own name and live count belong together. How: This wraps the h2 and the count span below. */ }
 
 
@@ -2178,6 +2224,8 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 
 								</button>
+
+
 
 								<span className={ cssModObj.catRigSpa }>{ /* What: Category Right Span Element. Why: The type/group tags and the active toggle need one grouped slot so that, at 500px wide and below, they stack together in place, freeing width for the name. How: This wraps the tags span and the vacTogBut button below. */ }
 
@@ -2205,6 +2253,8 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 
 									</span>
+
+
 
 									<button
 										className={ cssModObj.vacTogBut }
@@ -2241,6 +2291,8 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 											sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
 										/>{ /* What: Icon SVG Component. Why: The bulk active/inactive toggle needs a recognizable glyph reflecting its own current state. How: This renders 'moon' while allVacBoo, 'sparkle' otherwise. */ }
 
+
+
 										<span
 											key={ allVacBoo ? 'inactive' : 'active' } // What: Label Key. Why: The label fades between its two states. How: This keys the span 'inactive' while allVacBoo is true and 'active' otherwise, so a change remounts it.
 
@@ -2269,7 +2321,6 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 									data-element-name-hook='catBodDiv'
 								>{ /* What: Category Body Div Element. Why: The Controls and Items disclosures both belong in one grouped body. How: This wraps both nested disclosures below. Its data-element-name-hook is read by the tours and help mode. */ }
-
 
 
 									<CatTogCom
@@ -2415,7 +2466,6 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 												const sooValNum = PIC_NAM_OBJ.driDayFun( easMaxNum );                                         // What: Soonest Value Number. Why: The meta text's own day-band needs its own near end. How: This converts easMaxNum into a day count.
 												const latValNum = PIC_NAM_OBJ.driDayFun( easMinNum );                                         // What: Latest Value Number. Why: Same reasoning as sooValNum, for the far end. How: This converts easMinNum into a day count.
 
-
 												const rowSumStr = iteCurObj.vacation // What: Row Summary String. Why: The closed row's own summary line depends entirely on whether the item is on vacation, then on the picker's own mode. How: This picks 'Inactive', an ease-band range, a weight, or "Equal chance".
 													? 'Inactive'                                                                                 // What: Vacation Summary Branch. Why: An item on vacation just says so. How: This returns the literal "Inactive".
 													: isaEasBoo                                                                                  // What: Ease Mode Check. Why: An ease item summarizes its day band instead of a weight. How: This checks isaEasBoo.
@@ -2496,6 +2546,8 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 																</span>
 
+
+
 																<button
 																	className={` ${ cssModObj.rowChvBut }   ${ cssModObj.chvDisBut } `}
 
@@ -2559,6 +2611,8 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 																</span>
 
+
+
 																<span
 																	className={` ${ cssModObj.rowChvSpa }   ${ cssModObj.chvDisSpa } `}
 
@@ -2600,6 +2654,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 																		hanDraRef.current = draIteObj; // What: Handled Draft Mark. Why: The row's unmount must not keep a draft its own Cancel dropped. How: This records the dropped draft.
 
+
 																		setOpeIteStr( ( opeCurStr ) => opeCurStr === iteCurObj.id ? null : opeCurStr ); // What: Open Item Close Guard. Why: Only close if this item is STILL the open one. How: This nulls opeIteStr only when it currently equals iteCurObj.id.
 
 
@@ -2608,6 +2663,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 
 																			newIteRef.current = null; // What: New Item Clear. Why: This item is no longer "brand new and undiscarded" once its own discard is underway. How: This clears newIteRef.
+
 
 																			setTimeout( () => setNewIteObj( null ), durMilFun( 'p02' ) ); // What: Deferred Drop Call. Why: The local item must stay until the row's own collapse animation finishes. How: This clears newIteObj after that animation's duration. // Duration Base Plus 2 ~= 277.0ms
 
@@ -2620,6 +2676,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 
 																		hanDraRef.current = draIteObj; // What: Handled Draft Mark. Why: A deleted item's draft must not be kept by the row's unmount. How: This records the dropped draft.
+
 
 																		setOpeIteStr( ( opeCurStr ) => opeCurStr === iteCurObj.id ? null : opeCurStr ); // What: Open Item Close Guard. Why: Only close if this item is STILL the open one. How: This nulls opeIteStr only when it currently equals iteCurObj.id.
 
