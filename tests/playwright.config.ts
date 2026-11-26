@@ -61,8 +61,6 @@ const ENG_NAM_ARR = [ // What: Engine Name Array. Why: Every suite that drives a
 
 const SER_URL_STR = 'http://localhost:5190'; // What: Server URL String. Why: The browser suites other than security open the app from the dev server. How: This is the address Playwright waits on and the baseURL of every project but the security ones.
 
-
-
 const PLA_CON_OBJ = defineConfig({ // What: Playwright Config Object. Why: Playwright reads its whole setup from this file's default export. How: This holds the shared page settings, the suites' projects, the reporters, and the servers.
 
 
@@ -157,7 +155,7 @@ const PLA_CON_OBJ = defineConfig({ // What: Playwright Config Object. Why: Playw
 
 			name      : `interaction-${ engNamStr }`, // What: Name. Why: A failure has to say which engine it came from. How: This names the project after it.
 			testMatch : 'interaction/**/*.spec.ts',   // What: Test Match. Why: The interaction specs live in their own folder. How: This runs every spec in tests/interaction.
-			timeout   : 300000,    // What: Timeout. Why: Each test walks a flow on real data. How: This gives each test five minutes.
+			timeout   : 300000,                       // What: Timeout. Why: Each test walks a flow on real data. How: This gives each test five minutes.
 
 			use : { // What: Use. Why: The project has to launch its own engine. How: This sets the browser it runs in, and which build of it.
 
@@ -176,7 +174,7 @@ const PLA_CON_OBJ = defineConfig({ // What: Playwright Config Object. Why: Playw
 
 			name      : `onboarding-${ engNamStr }`, // What: Name. Why: A failure has to say which engine it came from. How: This names the project after it.
 			testMatch : 'onboarding/**/*.spec.ts',   // What: Test Match. Why: The onboarding specs live in their own folder. How: This runs every spec in tests/onboarding.
-			timeout   : 600000,     // What: Timeout. Why: A whole tour runs at several widths. How: This gives each test ten minutes.
+			timeout   : 600000,                      // What: Timeout. Why: A whole tour runs at several widths. How: This gives each test ten minutes.
 
 			use : { // What: Use. Why: The project has to launch its own engine. How: This sets the browser it runs in, and which build of it.
 
@@ -195,7 +193,7 @@ const PLA_CON_OBJ = defineConfig({ // What: Playwright Config Object. Why: Playw
 
 			name      : `responsive-${ engNamStr }`, // What: Name. Why: A failure has to say which engine it came from. How: This names the project after it.
 			testMatch : 'responsive/**/*.spec.ts',   // What: Test Match. Why: The responsive specs live in their own folder. How: This runs every spec in tests/responsive.
-			timeout   : 600000,     // What: Timeout. Why: Every tab is measured at several widths. How: This gives each test ten minutes.
+			timeout   : 600000,                      // What: Timeout. Why: Every tab is measured at several widths. How: This gives each test ten minutes.
 
 			use : { // What: Use. Why: The project has to launch its own engine. How: This sets the browser it runs in, and which build of it.
 
@@ -244,12 +242,12 @@ const PLA_CON_OBJ = defineConfig({ // What: Playwright Config Object. Why: Playw
 		{ // What: Dev Server. Why: Every project but the security ones points its baseURL at the app as it's developed. How: This starts the Vite dev server on 5190.
 
 
-			command             : 'npx vite --port 5190 --strictPort', // What: Command. Why: A strict port fails loudly instead of drifting onto another server's port. How: This starts the Vite dev server on 5190.
-			cwd                 : ROO_DIR_STR,                         // What: Current Working Directory. Why: Vite reads its config from the repo root. How: This starts the command there.
+			command             : 'npx vite --port 5190 --strictPort',                                  // What: Command. Why: A strict port fails loudly instead of drifting onto another server's port. How: This starts the Vite dev server on 5190.
+			cwd                 : ROO_DIR_STR,                                                          // What: Current Working Directory. Why: Vite reads its config from the repo root. How: This starts the command there.
 			env                 : { VITE_FIREBASE_EMULATOR : '127.0.0.1', VITE_TIP_URL : TIP_URL_STR }, // What: Environment. Why: The Buy Me a Coffee button needs a tip page address, and the app must reach the Firebase Emulator, never the real project. How: This starts the app with the tip placeholder and the emulator's host.
-			reuseExistingServer : false,                               // What: Reuse Existing Server. Why: A leftover server could be running other code. How: This starts a fresh server, failing the run if the port is taken.
-			timeout             : 60000,                               // What: Timeout. Why: The first start can take a while on a cold cache. How: This waits up to a minute for the server to answer.
-			url                 : SER_URL_STR                          // What: URL. Why: Playwright starts the tests only once the app answers. How: This is the address it polls.
+			reuseExistingServer : false,                                                                // What: Reuse Existing Server. Why: A leftover server could be running other code. How: This starts a fresh server, failing the run if the port is taken.
+			timeout             : 60000,                                                                // What: Timeout. Why: The first start can take a while on a cold cache. How: This waits up to a minute for the server to answer.
+			url                 : SER_URL_STR                                                           // What: URL. Why: Playwright starts the tests only once the app answers. How: This is the address it polls.
 
 
 		},
