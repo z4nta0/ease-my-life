@@ -189,12 +189,13 @@ const steOkaFun = ( steValNum : number | undefined, thrValNum : number, easMaxNu
 
 
 
-	const cycCouNum = thrValNum / steValNum;                                         // What: Cycle Count Number. Why: A step is the threshold split into whole cycles. How: This recovers N.
-	const sooCouNum = Math.max( 1, Math.round( thrValNum / easMaxNum ) );            // What: Soonest Count Number. Why: The shortest cycle the range allows. How: This rounds threshold / easeMax, at least 1.
-	const latCouNum = Math.max( sooCouNum, Math.round( thrValNum / easMinNum ) );    // What: Latest Count Number. Why: The longest cycle the range allows. How: This rounds threshold / easeMin, at least the soonest.
-	const isaWhoBoo = Math.abs( cycCouNum - Math.round( cycCouNum ) ) < EPS_VAL_NUM; // What: Is-A Whole Boolean. Why: The step must split the threshold into whole cycles. How: This checks N is whole within the tolerance.
+	const cycCouNum = thrValNum / steValNum;                                      // What: Cycle Count Number. Why: A step is the threshold split into whole cycles. How: This recovers N.
+	const sooCouNum = Math.max( 1, Math.round( thrValNum / easMaxNum ) );         // What: Soonest Count Number. Why: The shortest cycle the range allows. How: This rounds threshold / easeMax, at least 1.
+	const latCouNum = Math.max( sooCouNum, Math.round( thrValNum / easMinNum ) ); // What: Latest Count Number. Why: The longest cycle the range allows. How: This rounds threshold / easeMin, at least the soonest.
+
 	const aftSooBoo = Math.round( cycCouNum ) >= sooCouNum;                          // What: After Soonest Boolean. Why: The cycle can't be shorter than the range allows. How: This compares N with the soonest count.
 	const befLatBoo = Math.round( cycCouNum ) <= latCouNum;                          // What: Before Latest Boolean. Why: The cycle can't be longer than the range allows. How: This compares N with the latest count.
+	const isaWhoBoo = Math.abs( cycCouNum - Math.round( cycCouNum ) ) < EPS_VAL_NUM; // What: Is-A Whole Boolean. Why: The step must split the threshold into whole cycles. How: This checks N is whole within the tolerance.
 
 	const legSteBoo = isaWhoBoo && aftSooBoo && befLatBoo; // What: Legal Step Boolean. Why: The step must be a whole, in-range split. How: This combines the checks.
 
@@ -287,12 +288,10 @@ const cmpUpdFun = ( expUpdArr : PicUpdTyp[], actUpdArr : PicUpdTyp[], issAddFun 
 	const actUpdMap = updMapFun( actUpdArr ); // What: Actual Update Map. Why: Rows are compared per item. How: This folds the actual rows.
 
 
-
 	for ( const [ iteIdeStr, expRowObj ] of expUpdMap ) { // What: Expected Row Loop. Why: Every expected row must be staged as expected. How: This checks each one against its actual row.
 
 
 		const actRowObj = actUpdMap.get( iteIdeStr ); // What: Actual Row Object. Why: The staged row for the same item. How: This looks it up.
-
 
 
 		if ( !actRowObj ) { issAddFun( `${ labTexStr }: no update staged for item ${ iteIdeStr }` ); continue; } // What: Missing Row Guard. Why: An expected update that wasn't staged is a failure. How: This reports it and moves on.
@@ -401,8 +400,8 @@ const chePicFun = ( picRcdObj : PicRcdTyp, preIteArr : IteRcdTyp[], curEntObj : 
 
 
 		const eliIteArr = pooIteArr.filter( ( curIteObj ) => ( curIteObj.value ?? 0 ) >= thrValNum - 0.5 ); // What: Eligible Item Array. Why: Only items within 0.5 of the threshold can be picked. How: This filters the pool.
-		const chrRowArr : PicUpdTyp[] = [];                                                                 // What: Charge Row Array. Why: The expected updates are built item by item. How: This collects them.
 
+		const chrRowArr : PicUpdTyp[] = []; // What: Charge Row Array. Why: The expected updates are built item by item. How: This collects them.
 
 
 		if ( !eliIteArr.length ) { // What: Charging Branch. Why: With nothing eligible the picker charges instead of picking. How: This expects a charging card staging every item's charge.
@@ -417,7 +416,6 @@ const chePicFun = ( picRcdObj : PicRcdTyp, preIteArr : IteRcdTyp[], curEntObj : 
 
 				const actRowObj = actUpdArr.find( ( updRowObj ) => updRowObj.id === curIteObj.id );                             // What: Actual Row Object. Why: A rolled step is read from what was staged. How: This finds the item's row.
 				const steValNum = ( curIteObj.chargeStep ?? 0 ) > 0 ? curIteObj.chargeStep : actRowObj && actRowObj.chargeStep; // What: Step Value Number. Why: A set step is kept, an unset one is rolled. How: This uses the item's step or the staged roll.
-
 
 
 				if ( !( ( curIteObj.chargeStep ?? 0 ) > 0 ) && !iteSteFun( curIteObj, steValNum ) ) issAddFun( `${ labTexStr }: charging step ${ steValNum } for ${ curIteObj.name } isn't a legal roll` ); // What: Rolled Step Check. Why: A fresh roll must be in range. How: This reports an out-of-range step.
@@ -453,7 +451,6 @@ const chePicFun = ( picRcdObj : PicRcdTyp, preIteArr : IteRcdTyp[], curEntObj : 
 		const expIteObj = eliIteArr.reduce( ( besIteObj, curIteObj ) => ( curIteObj.value > besIteObj.value || ( curIteObj.value === besIteObj.value && ( Date.parse( curIteObj.lastPicked || '' ) || 0 ) < ( Date.parse( besIteObj.lastPicked || '' ) || 0 ) ) ? curIteObj : besIteObj ) ); // What: Expected Item Object. Why: The fullest eligible item wins, the longest-unpicked on a tie. How: This reduces over the eligible items.
 
 
-
 		if ( !curEntObj || curEntObj.itemId !== expIteObj.id ) { issAddFun( `${ labTexStr }: expected ${ expIteObj.name }, got ${ curEntObj ? curEntObj.itemId : 'nothing' }` ); return; } // What: Pick Guard. Why: Ease Up's pick is fully determined. How: This reports and stops when it differs.
 
 
@@ -465,7 +462,6 @@ const chePicFun = ( picRcdObj : PicRcdTyp, preIteArr : IteRcdTyp[], curEntObj : 
 			const isaPicBoo = curIteObj.id === expIteObj.id;                                        // What: Is-A Pick Boolean. Why: The pick rolls a fresh step and resets. How: This marks it.
 			const keeSteBoo = !isaPicBoo && ( curIteObj.chargeStep ?? 0 ) > 0;                      // What: Keep Step Boolean. Why: An unpicked item keeps a set step. How: This is true when it has one.
 			const steValNum = keeSteBoo ? curIteObj.chargeStep : actRowObj && actRowObj.chargeStep; // What: Step Value Number. Why: The step either stays or was rolled. How: This uses the kept or staged step.
-
 
 
 			if ( !keeSteBoo && !iteSteFun( curIteObj, steValNum ) ) issAddFun( `${ labTexStr }: step ${ steValNum } for ${ curIteObj.name } isn't a legal roll` ); // What: Rolled Step Check. Why: A fresh roll must be in range. How: This reports an out-of-range step.
@@ -490,7 +486,6 @@ const chePicFun = ( picRcdObj : PicRcdTyp, preIteArr : IteRcdTyp[], curEntObj : 
 		const oveValArr = chrRowArr.filter( ( updRowObj ) => ( updRowObj.value ?? 0 ) > thrValNum ).map( ( updRowObj ) => ( updRowObj.value ?? 0 ) - thrValNum ); // What: Overshoot Value Array. Why: Several overshooters are pulled back together. How: This lists each overshoot.
 
 
-
 		if ( oveValArr.length > 1 && Math.min( ...oveValArr ) > 0 ) for ( const updRowObj of chrRowArr ) if ( ( updRowObj.value ?? 0 ) > thrValNum ) updRowObj.value = ( updRowObj.value ?? 0 ) - Math.min( ...oveValArr ); // What: Overshoot Compression. Why: More than one overshooter drop by the smallest overshoot. How: This subtracts it from each.
 
 
@@ -504,7 +499,6 @@ const chePicFun = ( picRcdObj : PicRcdTyp, preIteArr : IteRcdTyp[], curEntObj : 
 
 
 		const actIteObj = picRcdObj.activeItemId ? updPooArr.find( ( curIteObj ) => curIteObj.id === picRcdObj.activeItemId && curIteObj.value > 0 ) : undefined; // What: Active Item Object. Why: A streak continues while its item has value left. How: This finds the active item in the full pool.
-
 
 
 		if ( actIteObj && !pooIteArr.includes( actIteObj ) ) { // What: Paused Streak Branch. Why: An active item dropped as a duplicate pauses the streak. How: This expects no entry.
@@ -526,7 +520,6 @@ const chePicFun = ( picRcdObj : PicRcdTyp, preIteArr : IteRcdTyp[], curEntObj : 
 		const picIteObj = curEntObj && choIteArr.find( ( curIteObj ) => curIteObj.id === curEntObj.itemId ); // What: Pick Item Object. Why: The pick must be one of the allowed items. How: This finds the picked item among them.
 
 
-
 		if ( !picIteObj || !curEntObj || !entPenObj ) { issAddFun( `${ labTexStr }: pick ${ curEntObj ? curEntObj.itemId : 'nothing' } isn't an allowed ${ actIteObj ? 'continuation' : 'new streak' }` ); return; } // What: Pick Guard. Why: The pick must be allowed. How: This reports and stops when it isn't.
 
 
@@ -537,7 +530,6 @@ const chePicFun = ( picRcdObj : PicRcdTyp, preIteArr : IteRcdTyp[], curEntObj : 
 		const basValNum = actIteObj ? actIteObj.value : ( picIteObj.value > 0 ? picIteObj.value : thrValNum ); // What: Base Value Number. Why: A new streak on an empty item starts from full. How: This is the value the drain starts from.
 		const nexValNum = Math.max( 0, basValNum - ( steValNum ?? 0 ) );                                       // What: Next Value Number. Why: The item drains by its step. How: This subtracts it, at least 0.
 		const depEndBoo = nexValNum <= 0.5;                                                                    // What: Depleted End Boolean. Why: Within 0.5 of empty, the item is spent. How: This marks it.
-
 
 
 		if ( !keeSteBoo && !iteSteFun( picIteObj, steValNum ) ) issAddFun( `${ labTexStr }: step ${ steValNum } for ${ picIteObj.name } isn't a legal roll` ); // What: Rolled Step Check. Why: A fresh roll must be in range. How: This reports an out-of-range step.
@@ -565,8 +557,6 @@ const chePicFun = ( picRcdObj : PicRcdTyp, preIteArr : IteRcdTyp[], curEntObj : 
 
 
 		});
-
-
 
 		cmpUpdFun( expRowArr, actUpdArr, issAddFun, labTexStr ); // What: Drain Compare Call. Why: The staged updates must match. How: This compares them.
 
@@ -649,8 +639,6 @@ const cheGenFun = ( preStaObj : StaAppTyp, genStaObj : StaAppTyp, dayIsoStr : st
 
 	// #region Check State
 
-	const issMesArr : string[] = [];                                                                                              // What: Issue Message Array. Why: Every problem is reported, not just the first. How: This collects them.
-	const issAddFun = ( issMesStr : string ) => issMesArr.push( `${ dayIsoStr } generation: ${ issMesStr }` );                    // What: Issue Add Function. Why: Every report names the day and phase. How: This prefixes and stores a message.
 	const genConMap = new Map< string, ConRcdTyp >( genStaObj.conditionals.map( ( curConObj ) => [ curConObj.id, curConObj ] ) ); // What: Generate Conditional Map. Why: Gates read the conditionals as resolved for today. How: This keys them by id.
 	const preConMap = new Map< string, ConRcdTyp >( preStaObj.conditionals.map( ( curConObj ) => [ curConObj.id, curConObj ] ) ); // What: Previous Conditional Map. Why: Ease triggers must carry over from before. How: This keys the previous conditionals by id.
 	const entRcdArr = genStaObj.today.entries;                                                                                    // What: Entry Record Array. Why: Every check reads the generated entries. How: This is today's list.
@@ -660,6 +648,11 @@ const cheGenFun = ( preStaObj : StaAppTyp, genStaObj : StaAppTyp, dayIsoStr : st
 	const freIdeSet = new Set< string >();                                                                                        // What: Fresh Identifier Set. Why: Only fresh picks get a new log row. How: This collects their entry ids.
 	const dowValNum = dowValFun( dayIsoStr );                                                                                     // What: Day-Of-Week Value Number. Why: Pickers can be limited to weekdays. How: This reads the day's weekday.
 	const holDayBoo = isaHolFun( genStaObj.holidays, dayIsoStr );                                                                 // What: Holiday Day Boolean. Why: Pickers can skip holidays. How: This checks the day.
+
+	const issMesArr : string[] = []; // What: Issue Message Array. Why: Every problem is reported, not just the first. How: This collects them.
+
+
+	const issAddFun = ( issMesStr : string ) => issMesArr.push( `${ dayIsoStr } generation: ${ issMesStr }` ); // What: Issue Add Function. Why: Every report names the day and phase. How: This prefixes and stores a message.
 
 	// #endregion Check State
 
@@ -676,9 +669,9 @@ const cheGenFun = ( preStaObj : StaAppTyp, genStaObj : StaAppTyp, dayIsoStr : st
 
 
 
-		const isaOffBoo = curConObj.active === false;     // What: Is-An Off Boolean. Why: An inactive conditional doesn't re-roll. How: This checks its active flag.
-		const isaEauBoo = curConObj.mode === 'ease-up';   // What: Is-An Ease-Up Boolean. Why: Ease Up carries its trigger. How: This checks the mode.
 		const isaEadBoo = curConObj.mode === 'ease-down'; // What: Is-An Ease-Down Boolean. Why: Ease Down carries its trigger. How: This checks the mode.
+		const isaEauBoo = curConObj.mode === 'ease-up';   // What: Is-An Ease-Up Boolean. Why: Ease Up carries its trigger. How: This checks the mode.
+		const isaOffBoo = curConObj.active === false;     // What: Is-An Off Boolean. Why: An inactive conditional doesn't re-roll. How: This checks its active flag.
 
 		const carTrgBoo = isaOffBoo || isaEauBoo || isaEadBoo; // What: Carried Trigger Boolean. Why: These conditionals keep their trigger on generate. How: This combines the checks.
 
@@ -707,7 +700,6 @@ const cheGenFun = ( preStaObj : StaAppTyp, genStaObj : StaAppTyp, dayIsoStr : st
 		const perKeyStr = nonDaiBoo ? perStaFun( picRcdObj, dayIsoStr ) : undefined;                                               // What: Period Key String. Why: Non-daily entries carry their period's start. How: This finds it.
 
 
-
 		if ( offDayBoo || ( picRcdObj.skipHolidays && holDayBoo ) ) { // What: Off Day Branch. Why: Weekday and holiday gates come first. How: This expects nothing from the picker.
 
 
@@ -726,7 +718,6 @@ const cheGenFun = ( preStaObj : StaAppTyp, genStaObj : StaAppTyp, dayIsoStr : st
 
 
 			const preEntObj = preStaObj.today.entries.filter( ( curEntObj ) => curEntObj.pickerId === picRcdObj.id && curEntObj.kind !== 'dayoff' ).pop(); // What: Previous Entry Object. Why: An unfinished entry from this period carries over. How: This finds the picker's last entry before today.
-
 
 
 			if ( preEntObj && preEntObj.periodKey === perKeyStr ) { // What: Same Period Branch. Why: An entry from this period either carries or is finished. How: This checks which.
@@ -776,7 +767,6 @@ const cheGenFun = ( preStaObj : StaAppTyp, genStaObj : StaAppTyp, dayIsoStr : st
 		const conRcdObj = picRcdObj.conditionalId ? genConMap.get( picRcdObj.conditionalId ) : undefined; // What: Conditional Record Object. Why: A triggered conditional gives the picker the day off. How: This looks up the picker's gate.
 
 
-
 		if ( conRcdObj && conRcdObj.active !== false && conRcdObj.triggered ) { // What: Day-Off Branch. Why: A triggered gate stands in a day-off card for the pick. How: This expects no pick and records the card.
 
 
@@ -802,7 +792,6 @@ const cheGenFun = ( preStaObj : StaAppTyp, genStaObj : StaAppTyp, dayIsoStr : st
 		const curEntObj = picEntArr[ 0 ]; // What: Current Entry Object. Why: The pick to check. How: This is the picker's entry, if any.
 
 
-
 		chePicFun( picRcdObj, preStaObj.items, curEntObj, picNamSet, issAddFun ); // What: Pick Check Call. Why: The pick must follow the picker's mode. How: This checks it against the items before the day.
 
 
@@ -810,8 +799,8 @@ const cheGenFun = ( preStaObj : StaAppTyp, genStaObj : StaAppTyp, dayIsoStr : st
 		if ( curEntObj ) { // What: Fresh Entry Branch. Why: A fresh entry needs its own shape checked. How: This checks it and records it.
 
 
-			const isaDonBoo = curEntObj.done;                    // What: Is-A Done Boolean. Why: A fresh entry starts undone. How: This reads its done flag.
 			const entRevObj = curEntObj.revert;                  // What: Entry Revert Object. Why: A fresh entry has no undo snapshot. How: This reads it.
+			const isaDonBoo = curEntObj.done;                    // What: Is-A Done Boolean. Why: A fresh entry starts undone. How: This reads its done flag.
 			const perMisBoo = curEntObj.periodKey !== perKeyStr; // What: Period Mismatch Boolean. Why: A fresh entry carries today's period. How: This compares its period key.
 
 			const notCleBoo = Boolean( isaDonBoo || entRevObj || perMisBoo ); // What: Not Clean Boolean. Why: Any of these means the entry isn't fresh. How: This combines them as a real boolean.
@@ -840,12 +829,10 @@ const cheGenFun = ( preStaObj : StaAppTyp, genStaObj : StaAppTyp, dayIsoStr : st
 	const daoEntArr = entRcdArr.filter( ( curEntObj ) => curEntObj.kind === 'dayoff' ); // What: Day-Off Entry Array. Why: Day-off cards are checked as a set. How: This collects them.
 
 
-
 	for ( const daoEntObj of daoEntArr ) { // What: Day-Off Card Loop. Why: Each card must stand for one triggered conditional. How: This checks and accounts for each.
 
 
 		const conRcdObj = genConMap.get( daoEntObj.conditionalId || '' ); // What: Conditional Record Object. Why: The card names its conditional. How: This looks it up.
-
 
 
 		if ( !conRcdObj || !expDaoSet.has( conRcdObj.id ) ) issAddFun( `unexpected day-off card for ${ daoEntObj.condName }` ); // What: Unexpected Card Report. Why: Only triggered gates show cards. How: This reports a card no gate called for.
@@ -853,9 +840,9 @@ const cheGenFun = ( preStaObj : StaAppTyp, genStaObj : StaAppTyp, dayIsoStr : st
 		else { // What: Card Shape Branch. Why: An expected card must be clean. How: This checks its text, pending, and done flag.
 
 
-			const texMisBoo = daoEntObj.cardText !== ( conRcdObj.cardText || conRcdObj.name ); // What: Text Mismatch Boolean. Why: A card shows its conditional's card text or name. How: This compares them.
 			const entPenObj = daoEntObj.pending;                                               // What: Entry Pending Object. Why: A card stages nothing. How: This reads its pending.
 			const isaDonBoo = daoEntObj.done;                                                  // What: Is-A Done Boolean. Why: A card starts undone. How: This reads its done flag.
+			const texMisBoo = daoEntObj.cardText !== ( conRcdObj.cardText || conRcdObj.name ); // What: Text Mismatch Boolean. Why: A card shows its conditional's card text or name. How: This compares them.
 
 			const notCleBoo = Boolean( texMisBoo || entPenObj || isaDonBoo ); // What: Not Clean Boolean. Why: Any of these means the card isn't clean. How: This combines them as a real boolean.
 
@@ -889,12 +876,10 @@ const cheGenFun = ( preStaObj : StaAppTyp, genStaObj : StaAppTyp, dayIsoStr : st
 	const dayRowArr = genStaObj.pickLog.filter( ( logRowObj ) => logRowObj.date === dayIsoStr ); // What: Day Row Array. Why: Today's log rows must match the fresh picks. How: This collects rows dated today.
 
 
-
 	for ( const freIdeStr of freIdeSet ) { // What: Fresh Row Loop. Why: Each fresh pick logs one auto row. How: This checks each pick's row.
 
 
 		const freRowArr = dayRowArr.filter( ( logRowObj ) => logRowObj.eid === freIdeStr ); // What: Fresh Row Array. Why: The pick's rows. How: This filters today's rows by its entry.
-
 
 
 		if ( freRowArr.length !== 1 || freRowArr[ 0 ].source !== 'auto' || freRowArr[ 0 ].done || freRowArr[ 0 ].outcome ) issAddFun( `fresh pick ${ freIdeStr } should have one clean auto log row, has ${ freRowArr.length }` ); // What: Fresh Row Check. Why: A fresh pick logs one undone auto row. How: This reports anything else.
