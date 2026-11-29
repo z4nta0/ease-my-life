@@ -606,7 +606,6 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 		hanDraRef.current = draIteObj; // What: Handled Draft Mark. Why: Any later close of this same draft must not commit it twice. How: This records the draft being committed.
 
 
-
 		if ( newIteObj && newIteObj.id === draIteObj.id ) { // What: New Item Guard. Why: A brand-new item has to exist in the store before its edits can apply. How: This adds it under its own id and clears the local new item.
 
 
