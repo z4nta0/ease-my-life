@@ -694,6 +694,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 	const eliIteArr = picIteArr.filter( ( iteCurObj ) => !iteCurObj.vacation );                       // What: Eligible Item Array. Why: An inactive (vacationing) item still counts toward the pool but never toward what's actually pickable. How: This filters picIteArr down to those not flagged vacation.
 
 
+
 	const todIdeSet = React.useMemo( // What: Today Identifier Set. Why: Item ids already on Today are used to disable per-item Send and to keep the "Pick One" spin from landing on a duplicate. How: This is memoized off state.today.entries, recomputed only when the entries themselves change.
 
 
@@ -703,6 +704,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 
 	);
+
 
 
 	const modInfObj = SED_NAM_OBJ.MOD_DEF_OBJ[ picDatObj.mode ]; // What: Mode Info Object. Why: The header, hint text, and stage all need this picker's own mode's label/hint. How: This looks up picDatObj.mode in the shared SED_NAM_OBJ.MOD_DEF_OBJ table.
@@ -1224,16 +1226,12 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 							<div className={ cssModObj.staNumDiv }>&mdash;</div>{ /* What: Stage Number Div Element. Why: In the empty stage, a dash stands in for "nothing to count" in the same slot the idle count normally uses. How: This renders a literal em dash glyph, the documented display-character exception to the no-em-dash copy rule. */ }
 
 							<div className={ cssModObj.staLabDiv }>{ /* What: Stage Label Div Element. Why: In the empty stage, each mode empties out for a different reason and needs its own explanation. How: This picks one of three fixed sentences based on picDatObj.mode. */ }
-
-
 								{ picDatObj.mode === 'ease-up' // What: Ease Up Check. Why: An ease-up picker empties because nothing has drifted to eligibility yet. How: This picks the ease-up sentence when the mode matches.
 									? 'Nothing eligible yet. Run again to drift items closer.'             // What: Ease Up Message. Why: Nothing in an ease-up pool has drifted to eligibility yet. How: This tells the user to run again.
 									: picDatObj.mode === 'ease-down'                                       // What: Ease Down Check. Why: An ease-down picker empties because everything is depleted. How: This picks the ease-down sentence when the mode matches.
 										? 'Everything is depleted. Refill the picker to bring items back.' // What: Ease Down Message. Why: Every item in an ease-down pool is depleted. How: This points the user at Refill.
 										: 'No items in this picker.'                                       // What: Empty Pool Branch. Why: The other modes never empty out through drift or charge, so their empty stage gives one plain sentence. How: This renders a fixed sentence.
 								}
-
-
 							</div>
 
 
@@ -1292,11 +1290,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 									className={` ${ cssModObj.senLabSpa }   ${ cssModObj.senLabSpaFade } `}
 								>{ /* What: Send Label Span Element. Why: The label itself needs to cross-fade between its two states. How: This is keyed by whether runPhaStr is 'sent', so React remounts it and replays the fade that senLabSpaFade plays when the label changes. */ }
-
-
 									{ runPhaStr === 'sent' ? 'Sent!' : 'Send to Today' }{ /* What: Send Label Expression. Why: The label confirms the send once it happens. How: This reads 'Sent!' while runPhaStr is 'sent', otherwise 'Send to Today'. */ }
-
-
 								</span>
 
 

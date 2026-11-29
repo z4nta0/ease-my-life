@@ -710,11 +710,7 @@ function PagNavCom ( { alwShoBoo = false, curPagNum, onChange, pagSizNum, totIte
 
 
 			<span className={ cssModObj.pagRanSpa }>{ /* What: Pager Range Span Element. Why: The pager needs one combined "1-10 of N items" readout. How: This renders staIteNum, an en dash, endIteNum, "of", totIteNum, and the optional unit word. */ }
-
-
 				{ staIteNum }&ndash;{ endIteNum } <span className={ cssModObj.pagJoiSpa }>of</span> { totIteNum }{ uniWorStr ? ` ${ uniWorStr }` : '' }{ /* What: Range Readout Expression. Why: The pager reads as one line of text. How: This joins the start, end, total, and optional unit word. */ }
-
-
 			</span>
 
 			<div className={ cssModObj.pagArrDiv }>{ /* What: Pager Arrows Div Element. Why: The previous/next controls are grouped together for layout. How: This renders the two arrow buttons side by side. */ }
@@ -1294,6 +1290,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 	}, [ picLisArr ] ); // What: Memo Dependency Array. Why: The group list only ever needs recomputing when the live picker list itself changes. How: picLisArr is the sole source the loop above reads from.
 
 
+
 	const [ staGroStr, setStaGroStr ] = React.useState( 'all' ); // What: Stat Group String And Setter. Why: This is the single source of truth for the active Group filter pill. How: This is read by visPicArr below and written by the Group filter row's own buttons. // staGroStr only scopes which pickers appear in the Show row below; it never filters the stats themselves. The All tab shows only while this and typFilStr are both 'all'. A hidden picker (see store.ts's own hidden flag) never appears here at all.
 
 
@@ -1311,6 +1308,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 	}, [ picLisArr ] ); // What: Memo Dependency Array. Why: The mode list only ever needs recomputing when the live picker list itself changes. How: picLisArr is the sole source the loop above reads from.
+
 
 
 	const [ typFilStr, setTypFilStr ] = React.useState( 'all' ); // What: Type Filter String And Setter. Why: This is the single source of truth for the active Type filter pill, including the Conditionals/Reminders sentinels. How: This is read by visPicArr below and written by the Type filter row's own buttons. // typFilStr also carries the Conditionals/Reminders sentinel values (moved here from staGroStr): a real picker's mode never matches either, so visPicArr naturally excludes every real picker under both, same as any other empty filter value.
@@ -3483,11 +3481,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 												onClick={ () => setConMetStr( conKeyStr ) }
 											>{ /* What: Breakdown Metric Button Element. Why: The user needs a way to switch the breakdown list over to this specific metric. How: This sets conMetStr to this pill's own key when clicked. */ }
-
-
 												{ conLabStr }{ /* What: Metric Label Expression. Why: The pill shows its own metric name. How: This renders conLabStr. */ }
-
-
 											</button>
 
 
@@ -3497,8 +3491,6 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 									</div>
 
 									<p className={ cssModObj.ranNotPar }>{ /* What: Rank Note Paragraph Element. Why: The active metric needs a short explanation of what it actually measures. How: This renders one of five explanatory sentences, chosen by conMetStr. */ }
-
-
 										{ conMetStr === 'rate' // What: Conditional Note Expression. Why: The note paragraph's own text depends on the active metric. How: This picks one of five explanations by conMetStr, testing for the rate pill first.
 											? `How often each conditional fired versus the cycles it was actually evaluated over ${ ranNouStr }. A cycle only counts once a dependent item or the replacement card is completed.` // What: Rate Note Branch. Why: Fire rate needs its denominator explained. How: This explains cycles and when one counts.
 											: conMetStr === 'triggers'                                                               // What: Triggers Note Check. Why: The triggers pill has its own explanation. How: This tests for it next.
@@ -3509,8 +3501,6 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 											? 'Average number of days between subsequent triggers.'                                  // What: Interval Note Branch. Why: The interval needs its unit explained. How: This explains the average day gap.
 											: 'When each conditional last fired.'                                                    // What: Last Note Branch. Why: The last-fired pill is the only one left. How: This explains the date column.
 										}
-
-
 									</p>
 
 
@@ -3933,14 +3923,10 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 								<div className={ cssModObj.staEmpDiv }>{ /* What: Stat Empty Div Element. Why: An empty heatmap needs to explain why there's no grid. How: This renders a scope-specific empty message. */ }
-
-
 									{ isaRemBoo // What: Heatmap Empty Expression. Why: The message names what's missing for the active scope. How: This picks the reminders or picks wording by isaRemBoo.
 										? `No reminders completed in ${ ranNouStr } yet.`                                            // What: Reminders Empty Branch. Why: The Reminders scope counts completions. How: This names reminders and the active range.
 										: `No picks logged in ${ ranNouStr }${ scoValStr !== 'all' ? ' for this picker' : '' } yet.` // What: Picks Empty Branch. Why: A pick scope counts logged picks. How: This names picks and the range, noting a single picker when scoped.
 									}
-
-
 								</div>
 
 
@@ -4299,11 +4285,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 											onClick={ () => setRemMetStr( remKeyStr ) }
 										>{ /* What: Breakdown Metric Button Element. Why: The user needs a way to switch the breakdown list over to this specific metric. How: This sets remMetStr to this pill's own key when clicked. */ }
-
-
 											{ remLabStr }{ /* What: Metric Label Expression. Why: The pill shows its own metric name. How: This renders remLabStr. */ }
-
-
 										</button>
 
 
@@ -4313,16 +4295,12 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 								</div>
 
 								<p className={ cssModObj.ranNotPar }>{ /* What: Rank Note Paragraph Element. Why: The active metric needs a short explanation of what it actually shows. How: This renders one of three explanatory sentences, chosen by remMetStr. */ }
-
-
 									{ remMetStr === 'recent' // What: Reminder Note Expression. Why: The note paragraph's own text depends on the active metric. How: This picks one of three explanations by remMetStr, testing for Recent first.
 										? 'Every Reminder that has been completed. Once you check one off on the Today page, it will show up here.'        // What: Recent Note Branch. Why: Recent lists every completion. How: This explains where rows come from.
 										: remMetStr === 'completions'                                                                                      // What: Completions Note Check. Why: Completions has its own explanation. How: This tests for it next.
 										? 'Total count for the number of times that a Reminders item was completed on the Today page.'                     // What: Completions Note Branch. Why: Completions are per-reminder totals. How: This explains the count.
 										: 'Total count for the number of times that a Reminders item was skipped using the skip button on the Today page.' // What: Skipped Note Branch. Why: Skipped is the only pill left. How: This explains the skip count.
 									}
-
-
 								</p>
 
 
@@ -4403,14 +4381,10 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 									<div className={ cssModObj.sumEmpDiv }>{ /* What: Summary Empty Div Element. Why: An empty breakdown needs to explain why the list is missing, phrased differently for the Skipped metric than the others. How: This renders one of two explanatory messages based on remMetStr. */ }
-
-
 										{ remMetStr === 'skipped' // What: Reminder Empty Expression. Why: The empty message names what's missing for the active metric. How: This picks skip or completion wording by remMetStr.
 											? `No skips in ${ ranNouStr }. Skip one on Today and it lands here.`            // What: No Skips Branch. Why: The Skipped pill counts skips. How: This explains how skips appear.
 											: `No completions in ${ ranNouStr }. Check one off on Today and it lands here.` // What: No Completions Branch. Why: Every other pill counts completions. How: This explains how completions appear.
 										}
-
-
 									</div>
 
 
@@ -4625,11 +4599,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 										onClick={ () => setMetKeyStr( metCurObj.keyStr ) }
 									>{ /* What: Breakdown Metric Button Element. Why: The user needs a way to switch the breakdown list over to this specific metric. How: This sets metKeyStr to this pill's own key when clicked. */ }
-
-
 										{ metCurObj.labStr }{ /* What: Metric Label Expression. Why: The pill shows its own metric name. How: This renders the pill's own labStr. */ }
-
-
 									</button>
 
 
@@ -4885,6 +4855,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 												</span>
 
+
 												<span className={ cssModObj.breValSpa }>{ /* What: Breakdown Value Span Element. Why: The row's own inactive/was-inactive tags and metric-specific value sit together on the opposite side from the name. How: This wraps those tags and whichever metric-specific value block matches effMetStr. */ }
 
 
@@ -4932,6 +4903,8 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 													))}
 
+
+
 													{ effMetStr === 'spent' && ( speDisObj ? ( // What: Spent Value Check. Why: The Spent metric's own value/placeholder display only belongs on this one metric. How: This renders it only while effMetStr is 'spent'.
 
 
@@ -4950,6 +4923,8 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 															N/A{ ' ' }
 
+
+
 															<InfTipCom
 																className={ cssModObj.valHelSpa }
 
@@ -4961,6 +4936,8 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 													))}
+
+
 
 													{ effMetStr === 'last' && ( iteCurObj.lasNum != null ? ( // What: Last Picked Value Check. Why: The Last Picked metric's own value/placeholder display only belongs on this one metric. How: This renders it only while effMetStr is 'last'.
 
