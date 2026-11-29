@@ -181,8 +181,8 @@
 .filPilBut[aria-selected='true'] .filCouSpa { /* What: Filter Count Span In Selected Filter Pill Button. Why: The count follows its pill's accent. How: This tints the capsule in the accent color. */
 
 
-	background : oklch( from var( --acc-mai-col ) l c h / 0.16 );            /* Accent Main Color = oklch( 0.5 0.14 250 ) */
-	color      : var( --acc-dar-col );                                       /* Accent Dark Color = the accent darkened by 0.1 */ /* What: Darkened Accent Text. Why: The plain accent on its own tint falls just short of text contrast at this small size. How: This darkens it by 0.1 in lightness. */
+	background : oklch( from var( --acc-mai-col ) l c h / 0.16 ); /* Accent Main Color = oklch( 0.5 0.14 250 ) */
+	color      : var( --acc-dar-col );                            /* Accent Dark Color = the accent darkened by 0.1 */ /* What: Darkened Accent Text. Why: The plain accent on its own tint falls just short of text contrast at this small size. How: This darkens it by 0.1 in lightness. */
 
 
 }

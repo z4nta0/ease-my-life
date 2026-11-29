@@ -226,7 +226,7 @@ const minShiFun = () : Plugin => { // What: Minify Shipped Function. Why: index.
 			handler : ( htmTexStr ) => { // What: Handler. Why: This is the page step's actual work. How: This minifies the inline styles and JSON-LD, strips comments, and drops indentation and blank lines.
 
 
-				return htmTexStr                                                                               // What: Compacted Page Return. Why: Vite writes whatever this returns as the shipped page. How: This chains each compaction over the page's text.
+				return htmTexStr // What: Compacted Page Return. Why: Vite writes whatever this returns as the shipped page. How: This chains each compaction over the page's text.
 					.replace( /(?<=<style>)[\s\S]*?(?=<\/style>)/g, minCssFun )                                // What: Style Minify. Why: Inline styles would ship with their comments and formatting. How: This minifies each style's text with minCssFun.
 					.replace( /(?<=<script type=["']application\/ld\+json["']>)[\s\S]*?(?=<\/script>)/g, ( jsoTexStr ) => JSON.stringify( JSON.parse( jsoTexStr ) ) ) // What: JSON-LD Minify. Why: The structured data would ship indented. How: This parses and restringifies it without whitespace.
 					.replace( /(<script\b[^>]*\bsrc=[^>]*>)\s*(?:\/\*[\s\S]*?\*\/\s*)+(<\/script>)/g, '$1$2' ) // What: External Script Comment Strip. Why: An external script's only content is its comment. How: This empties the tag.

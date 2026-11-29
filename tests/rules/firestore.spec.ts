@@ -153,7 +153,7 @@ test( 'a manifest or version with an unexpected field is refused', async () => {
 
 
 	await assertFails( setDoc( doc( aliStoObj, 'users/alice' ), { ...MAN_ONE_OBJ, extra : true } ) );                 // What: Extra Manifest Field. Why: The manifest holds only the engine's fields. How: This expects an extra field refused.
-	await assertFails( setDoc( doc( aliStoObj, 'users/alice/docs/core~1a2b3c4d' ), { text : '{}', extra : true } ) ); // What: Extra Version Field. Why: A version holds only its text. How: This expects an extra field refused.
+	await assertFails( setDoc( doc( aliStoObj, 'users/alice/docs/core~1a2b3c4d' ), { extra : true, text : '{}' } ) ); // What: Extra Version Field. Why: A version holds only its text. How: This expects an extra field refused.
 	await assertFails( setDoc( doc( aliStoObj, 'users/alice/docs/core~1a2b3c4d' ), { text : 5 } ) );                  // What: Non-Text Version. Why: A version's text is a string. How: This expects a number refused.
 	await assertSucceeds( setDoc( doc( aliStoObj, 'users/alice/docs/core~1a2b3c4d' ), { text : '{}' } ) );            // What: Valid Version. Why: A version is its JSON text. How: This expects it allowed.
 
