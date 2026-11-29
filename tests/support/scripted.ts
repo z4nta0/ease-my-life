@@ -275,6 +275,7 @@ function stoInfFun () : StoInfTyp | null {
 	// #endregion Active Element Reading
 
 
+
 	if ( walDonBoo ) return null; // What: Walk End Guard. Why: Focus on the body, nowhere, or outside the document means the walk has left the page. How: This returns null to end the walk.
 
 
