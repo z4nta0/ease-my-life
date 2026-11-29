@@ -42,11 +42,11 @@
 
 
 				align-items     : center;
-				background      : var( --bac-pag-col );                                                     /* Background Page Color = oklch( 0.985 0.003 240 ) */
+				background      : var( --bac-pag-col );                /* Background Page Color = oklch( 0.985 0.003 240 ) */
 				box-sizing      : border-box;
 				display         : flex;
 				flex-direction  : column;
-				gap             : calc( var( --ver-rhy-p03 ) * 1rem );                                      /* Vertical Rhythm Base Plus 3 ~= 33.876px */
+				gap             : calc( var( --ver-rhy-p03 ) * 1rem ); /* Vertical Rhythm Base Plus 3 ~= 33.876px */
 				height          : 1200px;
 				justify-content : center;
 				overflow        : hidden;
@@ -136,7 +136,9 @@
 
 				<g style='stroke : var( --acc-tin-col )' fill='none' stroke-width='16'><!-- What: Grid Line Group Element. Why: Every line shares the icon's tint and weight. How: The lines below inherit these. --><!-- Accent Tint Color = oklch( 0.95 0.025 250 ) -->
 
+
 					<path d='M 0 240 H 1200 M 0 480 H 1200 M 0 720 H 1200 M 0 960 H 1200 M 240 0 V 1200 M 480 0 V 1200 M 720 0 V 1200 M 960 0 V 1200' /><!-- What: Grid Line Path Element. Why: This is the grid itself. How: Four horizontal and four vertical lines, 240px apart. -->
+
 
 				</g>
 
@@ -155,6 +157,7 @@
 
 				<g style='stroke : var( --acc-sec-col )' fill='none' stroke-linecap='round' stroke-linejoin='round' stroke-width='18'><!-- What: Sync Arrow Group Element. Why: The arrows say the two devices exchange changes. How: Two arcs with arrowheads in the warm secondary accent. --><!-- Accent Secondary Color = oklch( 0.62 0.13 50 ) -->
 
+
 					<path d='M 150 135 A 210 210 0 0 1 455 125' /><!-- What: Upper Arrow Arc Element. Why: This carries changes from the laptop to the phone. How: An arc over the top. -->
 
 					<path d='M 420 95 L 458 127 L 418 152' /><!-- What: Upper Arrowhead Element. Why: This points the upper arc at the phone. How: A chevron at the arc's end. -->
@@ -162,6 +165,7 @@
 					<path d='M 470 505 A 210 210 0 0 1 165 515' /><!-- What: Lower Arrow Arc Element. Why: This carries changes back from the phone to the laptop. How: An arc under the bottom. -->
 
 					<path d='M 200 545 L 162 513 L 202 488' /><!-- What: Lower Arrowhead Element. Why: This points the lower arc at the laptop. How: A chevron at the arc's end. -->
+
 
 				</g>
 

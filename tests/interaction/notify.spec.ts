@@ -120,9 +120,9 @@ async function notRunFun ( curPagObj : Page, worActBoo : boolean ) : Promise< No
 
 
 
-		Object.defineProperty( window, 'Notification', { configurable : true, value : FakNotCla } );                 // What: Notification Fake. Why: The fallback constructs a page-level notification. How: This swaps in the recording class.
-		Object.defineProperty( document, 'hasFocus', { configurable : true, value : () => false } );                 // What: Focus Fake. Why: genNotFun stays quiet while the app is in front. How: This reports the page as unfocused.
-		Object.defineProperty( navigator.serviceWorker, 'ready', { configurable : true, get : () => regReaPro } );   // What: Ready Fake. Why: The worker path awaits the container's ready promise. How: This hands it regReaPro.
+		Object.defineProperty( window, 'Notification', { configurable : true, value : FakNotCla } );               // What: Notification Fake. Why: The fallback constructs a page-level notification. How: This swaps in the recording class.
+		Object.defineProperty( document, 'hasFocus', { configurable : true, value : () => false } );               // What: Focus Fake. Why: genNotFun stays quiet while the app is in front. How: This reports the page as unfocused.
+		Object.defineProperty( navigator.serviceWorker, 'ready', { configurable : true, get : () => regReaPro } ); // What: Ready Fake. Why: The worker path awaits the container's ready promise. How: This hands it regReaPro.
 
 		localStorage.removeItem( 'easemylife.notifiedday' ); // What: Day Claim Clear. Why: genNotFun notifies once per day, and a load may already have claimed it. How: This removes the claim.
 
@@ -131,6 +131,7 @@ async function notRunFun ( curPagObj : Page, worActBoo : boolean ) : Promise< No
 		const notModObj = await import( modUrlStr );               // What: Notification Module Object. Why: The call lives in the app's own module. How: This imports it from the dev server, which returns the instance the app already runs.
 		const staTimNum = performance.now();                       // What: Start Time Number. Why: The test checks how long the fallback waits. How: This reads the clock before the call.
 		const resValBoo = await notModObj.NOT_NAM_OBJ.genNotFun(); // What: Result Value Boolean. Why: genNotFun reports whether a notification was shown. How: This awaits its result.
+
 
 
 		return { ellMilNum : performance.now() - staTimNum, recLisArr, resValBoo }; // What: Run Return. Why: The test checks what the call did. How: This returns the time it ran, the records, and its result.

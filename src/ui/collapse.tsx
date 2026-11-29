@@ -141,9 +141,9 @@ function ColDisCom ( { children, className = '', isaInsBoo = false, open } : Cdc
 	const onTraEndFun = ( traEndObj : React.TransitionEvent ) => { // What: On Transition End Function. Why: The child can only safely unmount once the close animation has actually finished playing. How: This checks that the event is the grid-row transition finishing on this element itself while closed, then unmounts the child.
 
 
-		const tarSelBoo = traEndObj.target === traEndObj.currentTarget;    // What: Target Self Boolean. Why: A transitionend can bubble up from an unrelated descendant's own transition. How: This confirms the event fired on this element itself, not a child.
-		const rowProBoo = traEndObj.propertyName === 'grid-template-rows'; // What: Row Property Boolean. Why: Other CSS properties on this element could also transition and fire their own events. How: This confirms the specific property that finished is the grid row driving the collapse.
 		const notOpeBoo = !open;                                           // What: Not Open Boolean. Why: Only a genuine close should ever unmount the child. How: This confirms open is currently false.
+		const rowProBoo = traEndObj.propertyName === 'grid-template-rows'; // What: Row Property Boolean. Why: Other CSS properties on this element could also transition and fire their own events. How: This confirms the specific property that finished is the grid row driving the collapse.
+		const tarSelBoo = traEndObj.target === traEndObj.currentTarget;    // What: Target Self Boolean. Why: A transitionend can bubble up from an unrelated descendant's own transition. How: This confirms the event fired on this element itself, not a child.
 
 		const cloEndBoo = tarSelBoo && rowProBoo && notOpeBoo; // What: Close End Boolean. Why: The panel should only unmount once its own row transition has finished closing it. How: This combines the 3 checks above.
 

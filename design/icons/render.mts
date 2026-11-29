@@ -35,9 +35,9 @@ import { writeFileSync } from 'node:fs';           // What: Write File Sync. Why
 
 // #region Constants
 
-const ICO_SIZ_ARR = [ 16, 32, 48 ];                                                                     // What: ICO Size Array. Why: favicon.ico should hold the sizes its head link names. How: Each is rendered and packed in this order.
-const OUT_PAT_STR = fileURLToPath( new URL( '../../public/favicon.ico', import.meta.url ) );           // What: Output Path String. Why: Browsers request the icon from the site's root. How: This resolves public/favicon.ico from the script's own location.
-const SOU_SVG_STR = fileURLToPath( new URL( '../../public/assets/icon.svg', import.meta.url ) );       // What: Source SVG String. Why: The favicon is drawn from the app's own mark. How: This resolves the icon's path.
+const ICO_SIZ_ARR = [ 16, 32, 48 ];                                                              // What: ICO Size Array. Why: favicon.ico should hold the sizes its head link names. How: Each is rendered and packed in this order.
+const OUT_PAT_STR = fileURLToPath( new URL( '../../public/favicon.ico', import.meta.url ) );     // What: Output Path String. Why: Browsers request the icon from the site's root. How: This resolves public/favicon.ico from the script's own location.
+const SOU_SVG_STR = fileURLToPath( new URL( '../../public/assets/icon.svg', import.meta.url ) ); // What: Source SVG String. Why: The favicon is drawn from the app's own mark. How: This resolves the icon's path.
 
 // #endregion Constants
 
@@ -132,7 +132,7 @@ async function renPngFun ( icoSizNum : number ) : Promise< Buffer > {
 
 
 const icoPngArr = await Promise.all( ICO_SIZ_ARR.map( ( icoSizNum ) => renPngFun( icoSizNum ) ) ); // What: ICO PNG Array. Why: favicon.ico packs one PNG per size. How: This renders each of its sizes.
-const icoHeaObj = Buffer.alloc( 6 + 16 * icoPngArr.length );                                      // What: ICO Header Object. Why: An ICO file starts with a header and one directory entry per image. How: This allocates both, zero-filled.
+const icoHeaObj = Buffer.alloc( 6 + 16 * icoPngArr.length );                                       // What: ICO Header Object. Why: An ICO file starts with a header and one directory entry per image. How: This allocates both, zero-filled.
 
 
 icoHeaObj.writeUInt16LE( 1, 2 );                // What: ICO Type Write. Why: The format marks icons with type 1. How: This writes it after the reserved zero.

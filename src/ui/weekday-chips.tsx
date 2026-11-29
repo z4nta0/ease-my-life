@@ -133,6 +133,7 @@ const WeeChiCom = ( { desIdeStr, locDayNum = null, locTipStr = '', onChange, siz
 				const daySelBoo = value.includes( dayIndNum ); // What: Day Selected Boolean. Why: Both chip variants below need to know whether this day is currently selected. How: This checks value's own membership for dayIndNum.
 
 
+
 				if ( dayIndNum === locDayNum ) return ( // What: Locked Day Check. Why: A locked day (e.g. a weekly picker's anchor day) can't be toggled off and needs an explanation instead. How: This renders an InfTipCom chip instead of a button when dayIndNum matches locDayNum.
 
 

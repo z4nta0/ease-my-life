@@ -75,8 +75,7 @@ function BooResCom ( { booValNum, onResBooFun, sufTexStr = '' } : BrcProTyp ) : 
 
 
 	React.useEffect( () => { if ( !aniFraRef.current ) setDisValNum( booValNum ); }, [ booValNum ] ); // What: Value Follow Effect. Why: The shown number should track the real booValNum (e.g. it climbed +1) whenever no reset animation is currently running. How: This applies the real booValNum to disValNum only while aniFraRef holds no active frame id.
-
-	React.useEffect( () => () => cancelAnimationFrame( aniFraRef.current ), [] ); // What: Unmount Cleanup Effect. Why: A tick loop still running when this component unmounts must not keep scheduling frames forever. How: This cancels whatever frame id aniFraRef holds when the component unmounts.
+	React.useEffect( () => () => cancelAnimationFrame( aniFraRef.current ), [] );                     // What: Unmount Cleanup Effect. Why: A tick loop still running when this component unmounts must not keep scheduling frames forever. How: This cancels whatever frame id aniFraRef holds when the component unmounts.
 
 
 	const runResFun = () => { // What: Run Reset Function. Why: Clicking Reset must commit the real booValNum to 0 immediately while animating the shown number ticking down to match. How: This guards against a no-op reset, respects reduced motion, then drives a duration-scaled eased tick loop down to 0.
@@ -136,7 +135,9 @@ function BooResCom ( { booValNum, onResBooFun, sufTexStr = '' } : BrcProTyp ) : 
 
 
 				aniFraRef.current = 0; // What: Animation Frame Clear. Why: No loop is running anymore, so the value-follow effect may resume. How: This resets aniFraRef to 0.
-				setDisValNum( 0 );     // What: Display Value Snap. Why: The countdown must land on exactly 0. How: This sets disValNum to 0.
+
+
+				setDisValNum( 0 ); // What: Display Value Snap. Why: The countdown must land on exactly 0. How: This sets disValNum to 0.
 
 
 			}

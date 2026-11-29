@@ -69,7 +69,6 @@ test( 'every scope and range shows its cards', async ( { page : curPagObj } ) =>
 	const scoTabNum = await scoTabLoc.count();                                      // What: Scope Tab Number. Why: The loop covers every scope. How: This counts them.
 
 
-
 	for ( let scoIndNum = 0; scoIndNum < scoTabNum; scoIndNum++ ) { // What: Scope Loop. Why: Each scope shows different cards. How: This selects each in turn.
 
 
