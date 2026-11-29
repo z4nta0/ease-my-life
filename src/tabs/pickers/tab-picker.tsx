@@ -172,6 +172,7 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 	) );
 
 
+
 	const [ creOpeBoo, setCreOpeBoo ] = React.useState( false ); // What: Create Open Boolean And Setter. Why: This is whether PicForCom is currently showing in place of PicVieCom. How: This is flipped by the Add New Picker tab and cleared once a picker is created or the form is cancelled.
 	const [ groFilStr, setGroFilStr ] = React.useState( 'all' ); // What: Group Filter String And Setter. Why: This is which group pill is currently narrowing the Show row. How: This starts on 'all' and is set by the Group filter row below.
 	const [ typFilStr, setTypFilStr ] = React.useState( 'all' ); // What: Type Filter String And Setter. Why: This is which mode pill is currently narrowing the Show row. How: This starts on 'all' and is set by the Type filter row below.
@@ -277,6 +278,7 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 	}, [ staAppObj.pickers ] ); // What: Memo Dependency Array. Why: The group list only needs recomputing when the pickers list itself changes. How: staAppObj.pickers is what the loop above actually reads.
 
 
+
 	const exiModArr = React.useMemo( () => { // What: Existing Mode Array. Why: Distinct modes actually in use, alphabetical by their own display label, are this page's own Type filter bar pills ("All" is pinned first, same as Group), so Type here is purely a picker-mode filter. How: This walks staAppObj.pickers collecting each visible picker's own mode once, then alphabetizes by SED_NAM_OBJ.MOD_DEF_OBJ's own label.
 
 
@@ -293,11 +295,12 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 	}, [ staAppObj.pickers ] ); // What: Memo Dependency Array. Why: The mode list only needs recomputing when the pickers list itself changes. How: staAppObj.pickers is what the loop above actually reads.
 
 
+
 	const visPicArr = React.useMemo( () => staAppObj.pickers.filter( ( picCurObj ) => { // What: Visible Picker Array. Why: The picker strip is scoped to the selected group AND type, independent filters ("all" on either leaves that axis unfiltered); hidden pickers (see store.ts's `hidden` flag) never appear here. How: This filters staAppObj.pickers against groFilStr/typFilStr, each independently gated by its own "all" check.
 
 
-		const notHidBoo = !picCurObj.hidden;                                    // What: Not Hidden Boolean. Why: A hidden picker (a draft or a help sample) never lists here. How: This negates picCurObj.hidden.
 		const groMatBoo = groFilStr === 'all' || picCurObj.group === groFilStr; // What: Group Match Boolean. Why: The Group filter narrows by group. How: This passes every picker while it's 'all', otherwise only a matching group.
+		const notHidBoo = !picCurObj.hidden;                                    // What: Not Hidden Boolean. Why: A hidden picker (a draft or a help sample) never lists here. How: This negates picCurObj.hidden.
 		const typMatBoo = typFilStr === 'all' || picCurObj.mode === typFilStr;  // What: Type Match Boolean. Why: The Type filter narrows by mode. How: This passes every picker while it's 'all', otherwise only a matching mode.
 
 		const incPicBoo = notHidBoo && groMatBoo && typMatBoo; // What: Include Picker Boolean. Why: A picker lists only when every filter passes it. How: This ANDs the 3 checks above.
@@ -310,6 +313,7 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 	} ), [ staAppObj.pickers, groFilStr, typFilStr ] ); // What: Memo Dependency Array. Why: The visible list only changes when the pickers or either filter change. How: Each of these values independently affects which pickers pass.
 
 
+
 	const sorPicArr = React.useMemo( () => ( // What: Sorted Picker Array. Why: This is the same alphabetical order the Show row itself renders in below, reused so "jump to the first card" always agrees with what's actually shown first, not visPicArr's own storage-array order. How: This sorts a copy of visPicArr by name.
 
 
@@ -317,6 +321,7 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 
 
 	), [ visPicArr ] ); // What: Memo Dependency Array. Why: The sorted list only changes when the visible list does. How: visPicArr is the single value it sorts.
+
 
 
 	const preFilRef = React.useRef( { groStr : groFilStr, typStr : typFilStr } ); // What: Previous Filters Reference. Why: The selection-coherence effect below needs to remember the last-seen filter values across renders to detect an actual filter change, distinct from the picker list itself changing for some unrelated reason. How: This starts at the current filters and is updated by that effect whenever either one changes.
@@ -664,11 +669,11 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 							entIteArr={ exiGroArr.map( ( curGroStr ) => ( { // What: Group Entry Map. Why: Every existing group needs its own selectable filter pill with its own count. How: This maps exiGroArr to one entry per curGroStr.
 
 
-								cliFun : () => setGroFilStr( curGroStr ),                                                                     // What: Click Function. Why: Tapping a group pill should narrow the Show row down to just that group. How: This writes curGroStr into groFilStr.
+								cliFun : () => setGroFilStr( curGroStr ),                                                                        // What: Click Function. Why: Tapping a group pill should narrow the Show row down to just that group. How: This writes curGroStr into groFilStr.
 								couNum : staAppObj.pickers.filter( ( picCurObj ) => picCurObj.group === curGroStr && !picCurObj.hidden ).length, // What: Count Number. Why: Each group pill needs to show how many visible pickers actually belong to it. How: This counts staAppObj.pickers matching both curGroStr and visibility.
-								keyStr : curGroStr,                                                                                            // What: Key String. Why: React needs a stable key per pill. How: This is the group name.
-								namStr : curGroStr,                                                                                            // What: Name String. Why: Every group pill needs its own visible label. How: This is the group name.
-								selBoo : groFilStr === curGroStr                                                                               // What: Selected Boolean. Why: The active pill is highlighted. How: This checks groFilStr against the group.
+								keyStr : curGroStr,                                                                                              // What: Key String. Why: React needs a stable key per pill. How: This is the group name.
+								namStr : curGroStr,                                                                                              // What: Name String. Why: Every group pill needs its own visible label. How: This is the group name.
+								selBoo : groFilStr === curGroStr                                                                                 // What: Selected Boolean. Why: The active pill is highlighted. How: This checks groFilStr against the group.
 
 
 							} ) ) }
@@ -707,11 +712,11 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 							entIteArr={ exiModArr.map( ( curModStr ) => ( { // What: Type Entry Map. Why: Every existing mode needs its own selectable filter pill with its own count. How: This maps exiModArr to one entry per curModStr.
 
 
-								cliFun : () => setTypFilStr( curModStr ),                                                                    // What: Click Function. Why: Tapping a type pill should narrow the Show row down to just that mode. How: This writes curModStr into typFilStr.
+								cliFun : () => setTypFilStr( curModStr ),                                                                       // What: Click Function. Why: Tapping a type pill should narrow the Show row down to just that mode. How: This writes curModStr into typFilStr.
 								couNum : staAppObj.pickers.filter( ( picCurObj ) => picCurObj.mode === curModStr && !picCurObj.hidden ).length, // What: Count Number. Why: Each type pill needs to show how many visible pickers actually use that mode. How: This counts staAppObj.pickers matching both curModStr and visibility.
-								keyStr : curModStr,                                                                                           // What: Key String. Why: React needs a stable key per pill. How: This is the mode id.
-								namStr : SED_NAM_OBJ.MOD_DEF_OBJ[ curModStr ].labStr,                                                         // What: Name String. Why: Every type pill needs its mode's visible label. How: This reads the mode's label.
-								selBoo : typFilStr === curModStr                                                                              // What: Selected Boolean. Why: The active pill is highlighted. How: This checks typFilStr against the mode.
+								keyStr : curModStr,                                                                                             // What: Key String. Why: React needs a stable key per pill. How: This is the mode id.
+								namStr : SED_NAM_OBJ.MOD_DEF_OBJ[ curModStr ].labStr,                                                           // What: Name String. Why: Every type pill needs its mode's visible label. How: This reads the mode's label.
+								selBoo : typFilStr === curModStr                                                                                // What: Selected Boolean. Why: The active pill is highlighted. How: This checks typFilStr against the mode.
 
 
 							} ) ) }
@@ -743,10 +748,8 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 						<span className={ cssModObj.filLabSpa }>Show</span>{ /* What: Filter Label Span Element. Why: The rail below needs a readable label. How: This renders the literal word "Show". */ }
 
 
+
 						<div
-
-
-
 							key={ groFilStr + '|' + typFilStr }
 							ref={ tabRaiRef }
 

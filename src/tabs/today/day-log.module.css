@@ -1232,7 +1232,6 @@
 }
 
 
-
 /* #region rowStaSpa */
 
 .rowStaSpa { /* What: Row Status Span. Why: A row's status chips or pill sit right-aligned in the last column. How: This lines them up in a right-aligned wrapping row, holding one line at 320px. */
@@ -1339,7 +1338,6 @@
 }
 
 /* #endregion rowStaSpa */
-
 
 
 .staNonSpa { /* What: Status None Span. Why: A row with no status shows a faint dash. How: This sets it faint and right-aligned in mono. */
@@ -1522,7 +1520,6 @@
 
 
 }
-
 
 
 /* #region remStaSpa */

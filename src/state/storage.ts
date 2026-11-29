@@ -584,6 +584,7 @@ function wriLocFun ( appStaObj : StaAppTyp, fulWriBoo : boolean ) : boolean {
 
 			const { pickLog : picLogArr, ...resStaObj } = appStaObj; // What: Pick Log Array. Why: pickLog must be pulled out before the remaining fields become the actual mirror payload. How: This pulls pickLog out as picLogArr, discarded below. // What: Rest State Object. Why: The mirror holds everything else. How: This keeps every other field in resStaObj.
 
+
 			payDatObj = { ...resStaObj, __mirrorNoLog : true }; // What: Payload Data Object Rebuild. Why: A later reader (iniStoFun/mirAdoFun) needs to know this specific copy's own pickLog is a stand-in, not real history. How: This spreads resStaObj and adds the __mirrorNoLog marker field.
 
 
@@ -594,14 +595,13 @@ function wriLocFun ( appStaObj : StaAppTyp, fulWriBoo : boolean ) : boolean {
 		const staDatObj = { // What: Stamped Data Object. Why: mirAdoFun needs to know when this copy was saved, and whether its pick log is complete, to decide whether it should replace an older IndexedDB copy. How: This adds the save time, plus a partial-log marker on a full write whose pick log started from the warm mirror.
 
 
-			...payDatObj,                                                // What: Payload Data Spread. Why: Every field being written carries over unchanged. How: This spreads payDatObj before the markers below.
+			...payDatObj,                                                 // What: Payload Data Spread. Why: Every field being written carries over unchanged. How: This spreads payDatObj before the markers below.
 			...( fulWriBoo && logSusBoo ? { __logPartial : true } : {} ), // What: Partial Log Marker Spread. Why: A localStorage session that booted from the warm mirror only holds the picks made since, so its pick log must never replace the full history in IndexedDB. How: This adds __logPartial to a full write while logSusBoo still holds.
 
 			__savedAt : Date.now() // What: Saved At. Why: mirAdoFun compares this against IndexedDB's own stamp. How: This is the current time in milliseconds.
 
 
 		};
-
 
 
 		localStorage.setItem( MIR_KEY_STR, JSON.stringify( staDatObj ) ); // What: Local Storage Set Call. Why: This is the actual mirror write every caller of wriLocFun exists to perform. How: This serializes staDatObj to JSON text and writes it under MIR_KEY_STR.
@@ -927,7 +927,6 @@ async function idbBooFun () : Promise< RawSavTyp > {
 		const verStaObj = await reaDatFun(); // What: Verify State Object. Why: The migration must be confirmed by reading the data back, not merely assumed to have worked because the write call did not throw. How: This awaits reaDatFun again, immediately after the migration write above.
 
 
-
 		if ( !verStaObj || !Array.isArray( verStaObj.pickers ) ) throw new Error( 'idb migration unverified' ); // What: Verify State Guard. Why: A migration that didn't stick must not be trusted, so the session stays on localStorage. How: This rejects, sending iniStoFun to its localStorage fallback.
 
 
@@ -1021,7 +1020,6 @@ async function iniStoFun () : Promise< RawSavTyp > {
 		console.warn( errCatObj ); // What: Error Warning Call. Why: A real failure here should stay visible to anyone debugging. How: This logs the caught error as a console warning.
 
 
-
 		booAbaBoo = true; // What: Boot Abandoned Boolean Assignment. Why: An idbBooFun still running must not use a connection that opens later. How: This flags the boot as abandoned.
 
 
@@ -1029,9 +1027,11 @@ async function iniStoFun () : Promise< RawSavTyp > {
 
 
 
-		datConObj = null;           // What: Database Connection Object Clear. Why: Whatever partial connection state the failed boot sequence above may have left behind must not be reused. How: This clears datConObj back to null.
+		datConObj = null; // What: Database Connection Object Clear. Why: Whatever partial connection state the failed boot sequence above may have left behind must not be reused. How: This clears datConObj back to null.
+
 		curEngStr = 'localStorage'; // What: Current Engine String Fallback. Why: IndexedDB has failed outright, so this whole session must use localStorage as the engine of record instead. How: This sets curEngStr to 'localStorage'.
-		cacStaObj = reaLocFun();    // What: Cached State Object Fallback Read. Why: The app still needs whatever state it can get, and localStorage is the only remaining place to read it from. How: This calls reaLocFun and adopts its own result (or null) as cacStaObj.
+
+		cacStaObj = reaLocFun(); // What: Cached State Object Fallback Read. Why: The app still needs whatever state it can get, and localStorage is the only remaining place to read it from. How: This calls reaLocFun and adopts its own result (or null) as cacStaObj.
 
 
 	}
@@ -1144,7 +1144,8 @@ function savStaFun ( appStaObj : StaAppTyp ) : void {
 
 
 			curEngStr = 'localStorage'; // What: Current Engine String Demotion. Why: A failed IDB write means this session must stop trusting the broken connection. How: This demotes curEngStr to 'localStorage'.
-			datConObj = null;           // What: Database Connection Object Clear. Why: A connection that just failed to write must not be reused by any later call. How: This clears datConObj back to null.
+
+			datConObj = null; // What: Database Connection Object Clear. Why: A connection that just failed to write must not be reused by any later call. How: This clears datConObj back to null.
 
 
 			wriLocFun( appStaObj, true ); // What: Full Local Write Call. Why: A failed IDB write must not silently lose data. How: This calls wriLocFun with fulWriBoo true, writing pickLog along with everything else.
