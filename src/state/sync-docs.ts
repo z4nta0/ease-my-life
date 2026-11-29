@@ -134,9 +134,8 @@ const LOG_SPE_ARR : LogSpeTyp[] = [ // What: Log Specification Array. Why: Split
 
 
 		dayFun : ( logRowObj ) => logRowObj.date,
-		keyStr : 'vacationLog',
-
-		ideFun : ( logRowObj ) => `${ logRowObj.date }|${ logRowObj.itemId }|${ logRowObj.on }`
+		ideFun : ( logRowObj ) => `${ logRowObj.date }|${ logRowObj.itemId }|${ logRowObj.on }`,
+		keyStr : 'vacationLog'
 
 
 	}

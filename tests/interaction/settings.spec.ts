@@ -180,7 +180,6 @@ test( 'an exported backup imports back', async ( { page : curPagObj }, tesInfObj
 	const preStaObj = ( await reaStaFun( curPagObj ) )!; // What: Previous State Object. Why: The import is compared with the export. How: This reads the state. // What: Non-Null Note. Why: The day's list was already saved. How: The ! tells TypeScript a state exists.
 
 
-
 	const [ dowFilObj ] = await Promise.all( [ curPagObj.waitForEvent( 'download' ), curPagObj.locator( '[data-element-name-hook~="expRowDiv"]' ).getByRole( 'button', { name : 'Export' } ).click() ] ); // What: Download File Object. Why: Export downloads a file. How: This clicks Export and catches the download.
 
 	const filPatStr = tesInfObj.outputPath( 'backup.json' ); // What: File Path String. Why: The file is imported next. How: This picks a path in the test's output.
@@ -253,7 +252,6 @@ test( 'the legal panels open and close', async ( { page : curPagObj } ) => { // 
 	const panDiaLoc = curPagObj.locator( '[data-element-name-hook~="legBacDiv"]' ).getByRole( 'dialog', { name : 'Privacy Policy' } ); // What: Panel Dialog Locator. Why: The panel sits in the modal's backdrop, which carries the modal's hook. How: This finds the privacy dialog inside it.
 
 
-
 	await curPagObj.locator( '[data-element-name-hook~="priRowDiv"] button' ).first().click(); // What: Panel Open Call. Why: The privacy row opens its panel. How: This clicks its button.
 
 	await expect( panDiaLoc, 'panel open' ).toBeVisible(); // What: Panel Open Assertion. Why: The panel shows. How: This checks it's visible.
@@ -283,7 +281,6 @@ test( 'cancelling a reset keeps the data', async ( { page : curPagObj } ) => { /
 
 
 	const preStaObj = ( await reaStaFun( curPagObj ) )!; // What: Previous State Object. Why: The data must survive. How: This reads it first. // What: Non-Null Note. Why: The day's list was already saved. How: The ! tells TypeScript a state exists.
-
 
 
 	await curPagObj.locator( '[data-element-name-hook~="resRowDiv"]' ).getByRole( 'button', { exact : true, name : 'Reset' } ).first().click(); // What: Reset Open Call. Why: Reset asks to confirm. How: This opens the confirm.

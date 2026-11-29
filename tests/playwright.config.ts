@@ -226,12 +226,12 @@ const PLA_CON_OBJ = defineConfig({ // What: Playwright Config Object. Why: Playw
 	use : { // What: Use. Why: Every suite shares the same page setup. How: This sets the base URL, timezone, locale, service worker blocking, and failure artifacts.
 
 
-		baseURL        : SER_URL_STR,         // What: Base URL. Why: Specs navigate with short paths. How: This points page.goto at the dev server unless a project sets its own.
-		locale         : 'en-US',             // What: Locale. Why: Date labels and number formats must match from run to run. How: This runs every page in US English.
-		screenshot     : 'only-on-failure',   // What: Screenshot. Why: A failing step is easier to diagnose from what was on screen. How: This saves a screenshot only when a test fails.
-		serviceWorkers : 'block',             // What: Service Workers. Why: The PWA worker could serve cached files instead of the code under test. How: This blocks service worker registration.
-		timezoneId     : TIM_ZON_STR,         // What: Timezone Identifier. Why: Day boundaries decide every simulated day, and the real data was made in this timezone. How: This runs every page in the clock helpers' Chicago timezone.
-		trace          : 'retain-on-failure'  // What: Trace. Why: A failure can be stepped through afterwards. How: This keeps the Playwright trace only for failing tests.
+		baseURL        : SER_URL_STR,        // What: Base URL. Why: Specs navigate with short paths. How: This points page.goto at the dev server unless a project sets its own.
+		locale         : 'en-US',            // What: Locale. Why: Date labels and number formats must match from run to run. How: This runs every page in US English.
+		screenshot     : 'only-on-failure',  // What: Screenshot. Why: A failing step is easier to diagnose from what was on screen. How: This saves a screenshot only when a test fails.
+		serviceWorkers : 'block',            // What: Service Workers. Why: The PWA worker could serve cached files instead of the code under test. How: This blocks service worker registration.
+		timezoneId     : TIM_ZON_STR,        // What: Timezone Identifier. Why: Day boundaries decide every simulated day, and the real data was made in this timezone. How: This runs every page in the clock helpers' Chicago timezone.
+		trace          : 'retain-on-failure' // What: Trace. Why: A failure can be stepped through afterwards. How: This keeps the Playwright trace only for failing tests.
 
 
 	},

@@ -256,7 +256,7 @@ const vitConObj = defineConfig({ // What: Vite Config Object. Why: Vite reads it
 
 
 	css    : { modules : { localsConvention : 'camelCaseOnly' } },                         // What: CSS. Why: CSS modules expose their kebab-case class names as camelCase keys only, so .prog--warm is read as cssModObj.progWarm, per CLAUDE.md's "CSS modules and JS hooks" rules. How: This sets the locals convention.
-	define : { __APP_VERSION__ : JSON.stringify( PAC_JSO_OBJ.version ) },                    // What: Define. Why: The app reports its own version without a hardcoded string. How: This replaces __APP_VERSION__ with the package version at build time.
+	define : { __APP_VERSION__ : JSON.stringify( PAC_JSO_OBJ.version ) },                  // What: Define. Why: The app reports its own version without a hardcoded string. How: This replaces __APP_VERSION__ with the package version at build time.
 	server : { watch : { ignored : [ '**/*.log', '**/dist/**', '**/tests/output/**' ] } }, // What: Server. Why: A test run writes thousands of trace frames into the test output, which kept every dev server watching the project busy (measured 2026-11-13 in tech-geek-cards), and none of those files is source. How: This keeps the dev server's file watcher off logs, the build output, and the test output.
 
 	build : { // What: Build. Why: The production build needs its asset inlining, its pages, and its warning threshold set. How: This lists all three.

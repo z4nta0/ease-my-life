@@ -210,7 +210,7 @@
 	font-weight               : 500;
 	letter-spacing            : -0.01em;
 	text-decoration           : line-through;
-	text-decoration-thickness : 1px; /* What: Literal Strike Thickness. Why: WebKit doesn't snap a decoration's thickness to whole pixels, so the small border width token draws thinner there on dense screens than in the other engines. How: A literal 1px draws the same rows in all three engines. */
+	text-decoration-thickness : 1px;                  /* What: Literal Strike Thickness. Why: WebKit doesn't snap a decoration's thickness to whole pixels, so the small border width token draws thinner there on dense screens than in the other engines. How: A literal 1px draws the same rows in all three engines. */
 	text-wrap                 : pretty;
 
 

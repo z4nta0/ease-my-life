@@ -85,10 +85,10 @@ function busNowFun () : boolean {
 
 	const actDomEle = document.activeElement; // What: Active DOM Element. Why: A focused text field means typing may be under way. How: This reads the focused element.
 
-	const ediOpeBoo = ( window.__escStack || [] ).length > 0;                              // What: Editor Open Boolean. Why: An open inline editor or add form is registered on the Escape stack. How: This checks the stack holds an entry.
-	const supOpeBoo = !!document.querySelector( '[data-element-name-hook~="supForDiv"]' ); // What: Support Open Boolean. Why: The support form doesn't register on the Escape stack. How: This checks its form is in the page.
+	const ediOpeBoo = ( window.__escStack || [] ).length > 0; // What: Editor Open Boolean. Why: An open inline editor or add form is registered on the Escape stack. How: This checks the stack holds an entry.
+	const supOpeBoo = !!document.querySelector( '[data-element-name-hook~="supForDiv"]' );                                                                         // What: Support Open Boolean. Why: The support form doesn't register on the Escape stack. How: This checks its form is in the page.
 	const texFocBoo = actDomEle instanceof HTMLTextAreaElement || ( actDomEle instanceof HTMLInputElement && /^(email|search|text|url)$/.test( actDomEle.type ) ); // What: Text Focus Boolean. Why: A field being typed in may hold text not yet saved. How: This checks the focused element is a text area or a text input.
-	const touActBoo = document.body.hasAttribute( 'data-tour-active' );                    // What: Tour Active Boolean. Why: A reload would end a running tour partway. How: This checks the body's tour attribute.
+	const touActBoo = document.body.hasAttribute( 'data-tour-active' );                                                                                            // What: Tour Active Boolean. Why: A reload would end a running tour partway. How: This checks the body's tour attribute.
 
 	const busNowBoo = ediOpeBoo || supOpeBoo || synBusBoo || texFocBoo || touActBoo; // What: Busy Now Boolean. Why: Any one of these makes a reload unsafe. How: This combines them.
 

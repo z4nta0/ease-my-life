@@ -104,12 +104,12 @@
 .legPanDiv { /* What: Legal Panel Div. Why: The document needs a contained, readable panel whose body scrolls on its own. How: This sizes a rounded column panel to the screen and rises it into place. */
 
 
-	animation      : legPanDivOpenRise var( --dur-ani-p02 ) var( --mot-dec-eas ) both;                                          /* Duration Animation Base Plus 2 ~= 277.0ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
-	background     : var( --bac-sur-col, var( --bac-pag-col ) );                                                                /* Background Surface Color = oklch( 0.975 0.004 240 ), Background Page Color = oklch( 0.985 0.003 240 ) */
-	border         : var( --bor-wid-sma ) solid var( --bor-mai-col );                                                           /* Border Width Small ~= 0.499px, Border Main Color = oklch( 0.91 0.005 240 ) */
-	border-radius  : var( --rad-bor-lar );                                                                                      /* Radius Border Large ~= 14.572px */
-	box-shadow     : var( --ele-xla-sha );                                                                                      /* Elevation Extra Large Shadow ~= 0 25.572px 59.447px -19.304px plus 0 8.304px 19.304px -4.732px */
-	color          : var( --tex-mai-col );                                                                                      /* Text Main Color = oklch( 0.17 0.012 250 ) */
+	animation      : legPanDivOpenRise var( --dur-ani-p02 ) var( --mot-dec-eas ) both; /* Duration Animation Base Plus 2 ~= 277.0ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
+	background     : var( --bac-sur-col, var( --bac-pag-col ) );                       /* Background Surface Color = oklch( 0.975 0.004 240 ), Background Page Color = oklch( 0.985 0.003 240 ) */
+	border         : var( --bor-wid-sma ) solid var( --bor-mai-col );                  /* Border Width Small ~= 0.499px, Border Main Color = oklch( 0.91 0.005 240 ) */
+	border-radius  : var( --rad-bor-lar );                                             /* Radius Border Large ~= 14.572px */
+	box-shadow     : var( --ele-xla-sha );                                             /* Elevation Extra Large Shadow ~= 0 25.572px 59.447px -19.304px plus 0 8.304px 19.304px -4.732px */
+	color          : var( --tex-mai-col );                                             /* Text Main Color = oklch( 0.17 0.012 250 ) */
 	display        : flex;
 	flex-direction : column;
 	max-height     : 85vh;
