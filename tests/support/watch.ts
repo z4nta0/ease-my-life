@@ -72,7 +72,6 @@ const rcdAniFun = async ( curPagObj : Page ) : Promise< void > => curPagObj.eval
 	winAnyObj.__aniRcdArr = []; // What: Record Reset. Why: Only additions from now on count. How: This empties the record.
 
 
-
 	winAnyObj.__aniObsObj = new MutationObserver( ( mutRcdArr ) => { // What: Mutation Observer. Why: Every class and attribute change passes through it. How: This records added classes and set attributes.
 
 
@@ -92,7 +91,6 @@ const rcdAniFun = async ( curPagObj : Page ) : Promise< void > => curPagObj.eval
 
 
 	} );
-
 
 
 	winAnyObj.__aniObsObj.observe( document.documentElement, { attributeOldValue : true, attributes : true, subtree : true } ); // What: Observe Call. Why: Every element's changes must be seen. How: This observes the whole document's attributes.

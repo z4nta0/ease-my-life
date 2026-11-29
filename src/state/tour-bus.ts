@@ -79,7 +79,6 @@ let curBusObj : TouBusTyp = { prePayObj : null, staCreObj : null }; // What: Cur
 const subCalSet = new Set< ( busSnaObj : TouBusTyp ) => void >(); // What: Subscriber Callback Set. Why: Every mounted useEmlTouFun instance needs to be notified when curBusObj changes. How: This collects every currently-subscribed callback, added by subscribe() and removed by the cleanup function it returns.
 
 
-
 const emlTouObj = { // What: Ease-My-Life Tour Object. Why: This is the bus's own whole public API, the single shared object every consuming module reads and writes through. How: This exposes get/set/subscribe, each closing over the module-private curBusObj/subCalSet declared above.
 
 

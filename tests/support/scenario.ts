@@ -62,11 +62,68 @@ const SIM_ITE_ARR : [ string, string ][] = [ // What: Simulation Item Array. Why
 const SIM_PIC_ARR : Partial< PicRcdTyp >[] = [ // What: Simulation Picker Array. Why: These pickers cover the schedules the real data may lack. How: Each row is one picker's own fields.
 
 
-	{ cadence : 'monthly', id : 'pkr_sim_month',   mode : 'ease-up',  name : 'Sim Monthly', anchorDom : 31                                         }, // What: Monthly Picker Row. Why: A 31st anchor must clamp in shorter months. How: This is a monthly Ease Up on the 31st.
-	{ cadence : 'yearly',  id : 'pkr_sim_year',    mode : 'random',   name : 'Sim Yearly',  anchorDay : 2,          anchorMonth : 1                }, // What: Yearly Picker Row. Why: A yearly date schedule must run once a year. How: This is a yearly random picker on January 2.
-	{ cadence : 'weekly',  id : 'pkr_sim_week',    mode : 'weighted', name : 'Sim Weekly',  anchorDow : 3,          daysOfWeek : [ 1, 3, 5 ]       }, // What: Weekly Picker Row. Why: A weekly schedule limited to some weekdays must still run once a week. How: This is a weekly weighted picker anchored on Wednesday.
-	{ cadence : 'daily',   id : 'pkr_sim_holiday', mode : 'dynamic',  name : 'Sim Holiday', skipHolidays : true                                    }, // What: Holiday Picker Row. Why: Holiday skipping must hold. How: This is a daily dynamic picker that skips holidays.
-	{ cadence : 'daily',   id : 'pkr_sim_weekday', mode : 'random',   name : 'Sim Weekday', avoidDuplicates : true, daysOfWeek : [ 1, 2, 3, 4, 5 ] }  // What: Weekday Picker Row. Why: Weekday limits and duplicate avoidance must hold. How: This is a weekday random picker avoiding duplicates.
+	{ // What: Monthly Picker Row. Why: A 31st anchor must clamp in shorter months. How: This is a monthly Ease Up on the 31st.
+
+
+		cadence   : 'monthly',
+		id        : 'pkr_sim_month',
+		mode      : 'ease-up',
+		name      : 'Sim Monthly',
+		anchorDom : 31
+
+
+	},
+
+	{ // What: Yearly Picker Row. Why: A yearly date schedule must run once a year. How: This is a yearly random picker on January 2.
+
+
+		cadence     : 'yearly',
+		id          : 'pkr_sim_year',
+		mode        : 'random',
+		name        : 'Sim Yearly',
+		anchorDay   : 2,
+		anchorMonth : 1
+
+
+	},
+
+	{ // What: Weekly Picker Row. Why: A weekly schedule limited to some weekdays must still run once a week. How: This is a weekly weighted picker anchored on Wednesday.
+
+
+		cadence    : 'weekly',
+		id         : 'pkr_sim_week',
+		mode       : 'weighted',
+		name       : 'Sim Weekly',
+		anchorDow  : 3,
+		daysOfWeek : [ 1, 3, 5 ]
+
+
+	},
+
+	{ // What: Holiday Picker Row. Why: Holiday skipping must hold. How: This is a daily dynamic picker that skips holidays.
+
+
+		cadence      : 'daily',
+		id           : 'pkr_sim_holiday',
+		mode         : 'dynamic',
+		name         : 'Sim Holiday',
+		skipHolidays : true
+
+
+	},
+
+	{ // What: Weekday Picker Row. Why: Weekday limits and duplicate avoidance must hold. How: This is a weekday random picker avoiding duplicates.
+
+
+		cadence         : 'daily',
+		id              : 'pkr_sim_weekday',
+		mode            : 'random',
+		name            : 'Sim Weekday',
+		avoidDuplicates : true,
+		daysOfWeek      : [ 1, 2, 3, 4, 5 ]
+
+
+	}
 
 
 ];
@@ -119,6 +176,8 @@ const addSimFun = ( staAppObj : StaAppTyp ) : StaAppTyp => ( { // What: Add Simu
 
 	...staAppObj, // What: State Spread. Why: Everything else stays as the backup has it. How: This copies the state.
 
+	tasks : [ ...staAppObj.tasks, ...SIM_TAS_ARR.map( ( simTasObj ) => ( { anchor : '2026-09-01', createdAt : '2026-09-01', dateMode : 'date', day : 1, dayOfMonth : 1, daysOfWeek : [ 1 ], hidden : false, interval : 1, lastDone : null, month : 1, nthOrdinal : 1, nthWeekday : 0, skipUntil : null, ...simTasObj } as TasRcdTyp ) ) ], // What: Tasks. Why: The scenario's reminders join the saved ones. How: This appends each, filled from shared defaults. // What: Type Assertion Note. Why: The rows only set what differs from the defaults. How: Each merged row is read as a full reminder record, since the defaults supply every other field.
+
 	daily : { // What: Daily. Why: The added pickers run in the daily list. How: This appends their ids.
 
 
@@ -129,7 +188,28 @@ const addSimFun = ( staAppObj : StaAppTyp ) : StaAppTyp => ( { // What: Add Simu
 
 	},
 
-	items : [ ...staAppObj.items, ...SIM_ITE_ARR.map( ( [ picIdeStr, namTexStr ], iteIndNum ) : IteRcdTyp => ( { id : `it_sim_${ iteIndNum }`, lastPicked : null, name : namTexStr, pickerId : picIdeStr, picks : 0, vacation : false, value : 0, weight : 1 } ) ) ], // What: Items. Why: Each added picker needs its pool. How: This appends complete item records.
+	items : [ // What: Items. Why: Each added picker needs its pool. How: This appends complete item records.
+
+
+		...staAppObj.items, // What: Saved Items Spread. Why: The backup's items stay as they are. How: This copies them first.
+
+		...SIM_ITE_ARR.map( ( [ picIdeStr, namTexStr ], iteIndNum ) : IteRcdTyp => ( { // What: Scenario Items Spread. Why: Each scenario row becomes one complete item record. How: This builds a record for every row of the item array.
+
+
+			id         : `it_sim_${ iteIndNum }`, // What: Item ID String. Why: Each simulated item needs its own stable ID. How: This numbers it from its row's place in the list.
+			lastPicked : null,                    // What: Last Picked Null. Why: A new item has never been picked. How: This is null.
+			name       : namTexStr,               // What: Name String. Why: The item is known by its row's name. How: This reads the row's name.
+			pickerId   : picIdeStr,               // What: Picker ID String. Why: The item belongs to its row's picker. How: This reads the row's picker ID.
+			picks      : 0,                       // What: Picks Number. Why: A new item has no picks yet. How: This is 0.
+			vacation   : false,                   // What: Vacation Boolean. Why: A new item starts off vacation. How: This is false.
+			value      : 0,                       // What: Value Number. Why: A new item starts at no drift. How: This is 0.
+			weight     : 1                        // What: Weight Number. Why: A new item starts at the default weight. How: This is 1.
+
+
+		} ) )
+
+
+	],
 
 	pickers : [ // What: Pickers. Why: The scenario's pickers join the saved ones. How: This appends each, filled from the base.
 
@@ -149,9 +229,7 @@ const addSimFun = ( staAppObj : StaAppTyp ) : StaAppTyp => ( { // What: Add Simu
 		} as PicRcdTyp ) )
 
 
-	],
-
-	tasks : [ ...staAppObj.tasks, ...SIM_TAS_ARR.map( ( simTasObj ) => ( { anchor : '2026-09-01', createdAt : '2026-09-01', dateMode : 'date', day : 1, dayOfMonth : 1, daysOfWeek : [ 1 ], hidden : false, interval : 1, lastDone : null, month : 1, nthOrdinal : 1, nthWeekday : 0, skipUntil : null, ...simTasObj } as TasRcdTyp ) ) ] // What: Tasks. Why: The scenario's reminders join the saved ones. How: This appends each, filled from shared defaults. // What: Type Assertion Note. Why: The rows only set what differs from the defaults. How: Each merged row is read as a full reminder record, since the defaults supply every other field.
+	]
 
 
 } );

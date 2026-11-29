@@ -119,7 +119,6 @@ async function notRunFun ( curPagObj : Page, worActBoo : boolean ) : Promise< No
 		const regReaPro = iniActBoo ? Promise.resolve( { showNotification : async ( titValStr : string ) => { recLisArr.push( 'worker:' + titValStr ); } } ) : new Promise( () => {} ); // What: Registration Ready Promise. Why: The worker path waits on the container's ready promise. How: This resolves with a registration that records its notifications, or never settles for a page with no active worker.
 
 
-
 		Object.defineProperty( window, 'Notification', { configurable : true, value : FakNotCla } );               // What: Notification Fake. Why: The fallback constructs a page-level notification. How: This swaps in the recording class.
 		Object.defineProperty( document, 'hasFocus', { configurable : true, value : () => false } );               // What: Focus Fake. Why: genNotFun stays quiet while the app is in front. How: This reports the page as unfocused.
 		Object.defineProperty( navigator.serviceWorker, 'ready', { configurable : true, get : () => regReaPro } ); // What: Ready Fake. Why: The worker path awaits the container's ready promise. How: This hands it regReaPro.

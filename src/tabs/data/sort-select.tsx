@@ -75,13 +75,7 @@ function SorSelCom ( { labTexStr, onChange, optLisArr, selIdeStr, value } : SscP
 				className={ cssModObj.sorLabLab }
 
 				htmlFor={ selIdeStr }
-			>{ /* What: Sort Label Label Element. Why: The select below needs an associated visible label for accessibility. How: This is linked to the select via htmlFor/id and shows the caller's own labTexStr text. */ }
-
-
-				{ labTexStr }
-
-
-			</label>
+			>{ labTexStr }</label>{ /* What: Sort Label Label Element. Why: The select below needs an associated visible label for accessibility. How: This is linked to the select via htmlFor/id and shows the caller's own labTexStr text. */ }
 
 			<select
 				id={ selIdeStr }
