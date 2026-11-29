@@ -296,7 +296,6 @@
 
 
 	}
-
 	.appTabNav--side[data-rail-open-active] { /* What: Narrow Open App Tab Nav Side. Why: An open drawer slides into view over the content. How: This slides it back on screen with a soft shadow, easing its slide on the decelerating curve. */
 
 
@@ -331,7 +330,6 @@
 
 
 	}
-
 	.appTabNav--entering.appTabNav--bottom,
 	.appTabNav--entering.appTabNav--top,
 	.appTabNav--entering.appTabNav--side { /* What: Still App Tab Nav Entering Bottom, Top, And Side. Why: The new bar should simply be there. How: This turns the entrances off. */
@@ -341,7 +339,6 @@
 
 
 	}
-
 	.appTabNav--side,
 	.appTabNav--side[data-rail-open-active] { /* What: Still App Tab Nav Side. Why: The drawer should simply open and close. How: This turns its slide off. */
 

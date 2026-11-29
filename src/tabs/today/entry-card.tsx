@@ -189,7 +189,8 @@ function LeaConCom ( { ariSubStr, ediModBoo, entRcdObj, onGriDowFun, onTogDonFun
 
 
 						cliEveObj.stopPropagation(); // What: Propagation Stop. Why: The card's own row click handler would otherwise also fire for this click. How: This stops the event from bubbling up to the article.
-						onTogDonFun( entRcdObj );    // What: Check Toggle Call. Why: This button toggles the row's own done state. How: This calls onTogDonFun with the row's own entry.
+
+						onTogDonFun( entRcdObj ); // What: Check Toggle Call. Why: This button toggles the row's own done state. How: This calls onTogDonFun with the row's own entry.
 
 
 					} }
@@ -277,7 +278,8 @@ function SkiButCom ( { entIdeStr, onSkiEntFun } : SbcProTyp ) : React.JSX.Elemen
 
 
 				cliEveObj.stopPropagation(); // What: Propagation Stop. Why: The card's own row click handler would otherwise also fire for this click. How: This stops the event from bubbling up to the article.
-				onSkiEntFun( entIdeStr );    // What: Skip Call. Why: This button skips the row entirely. How: This calls onSkiEntFun with the row's own eid.
+
+				onSkiEntFun( entIdeStr ); // What: Skip Call. Why: This button skips the row entirely. How: This calls onSkiEntFun with the row's own eid.
 
 
 			} }
@@ -441,6 +443,7 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediModBoo, entRcdObj, is
 
 
 							cliEveObj.stopPropagation(); // What: Propagation Stop. Why: The card's own onRowCliFun would otherwise also fire for this click. How: This stops the event from bubbling up to the article.
+
 							onUncTutFun( picRcdObj.id ); // What: Uncheck Tutorial Call. Why: This card's own tutorial should go back to unresolved. How: This calls onUncTutFun with the card's own id.
 
 
@@ -482,7 +485,8 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediModBoo, entRcdObj, is
 						onClick={ ( cliEveObj ) => { // What: Click Handler. Why: This button's own action must not also trigger the card's own row click. How: This stops the click's propagation, then runs the button's own action.
 
 
-							cliEveObj.stopPropagation();           // What: Propagation Stop. Why: The card's own onRowCliFun would otherwise also fire for this click. How: This stops the event from bubbling up to the article.
+							cliEveObj.stopPropagation(); // What: Propagation Stop. Why: The card's own onRowCliFun would otherwise also fire for this click. How: This stops the event from bubbling up to the article.
+
 							onPlaTutFun( 'picker', picRcdObj.id ); // What: Play Tutorial Call. Why: This card's own tutorial should start playing. How: This calls onPlaTutFun with the tutorial kind and id.
 
 
@@ -500,6 +504,7 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediModBoo, entRcdObj, is
 
 
 				) }
+
 
 
 				<div className={ cssModObj.carBodDiv }>{ /* What: Card Body Div Element. Why: The meta row and name row read as one grouped block. How: This wraps the meta row and the name div below. */ }
@@ -530,6 +535,7 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediModBoo, entRcdObj, is
 
 					</div>
 
+
 					<div className={ cssModObj.carNamDiv }>Set up a { picRcdObj.name } picker</div>{ /* What: Card Name Div Element. Why: This is the card's own call-to-action text. How: This renders the fixed phrasing with picRcdObj's own name interpolated. */ }
 
 
@@ -556,7 +562,8 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediModBoo, entRcdObj, is
 							onClick={ ( cliEveObj ) => { // What: Click Handler. Why: This button's own action must not also trigger the card's own row click. How: This stops the click's propagation, then runs the button's own action.
 
 
-								cliEveObj.stopPropagation();                                   // What: Propagation Stop. Why: The card's own onRowCliFun would otherwise also fire for this click. How: This stops the event from bubbling up to the article.
+								cliEveObj.stopPropagation(); // What: Propagation Stop. Why: The card's own onRowCliFun would otherwise also fire for this click. How: This stops the event from bubbling up to the article.
+
 								actStoObj.setCarFun( picRcdObj.id, { status : 'cancelled' } ); // What: Cancel Tutorial Call. Why: The user is dismissing this tutorial card entirely. How: This marks the checklist entry cancelled via actStoObj.setCarFun.
 
 
@@ -684,7 +691,6 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediModBoo, entRcdObj, is
 							icoNamStr='ediEle'
 							labTexStr={ disTipStr }
 						/>{ /* What: Disabled Action Component. Why: A day-off card has no editable name of its own, so this action is explained rather than removed. How: This renders the disabled-looking Edit glyph with disTipStr. */ }
-
 
 
 					</div>
@@ -856,11 +862,10 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediModBoo, entRcdObj, is
 	 *
 	*/
 
-	const entDonBoo = !!entRcdObj.done;             // What: Entry Done Boolean. Why: See the doc comment just above. How: This reads entRcdObj's own done flag.
-	const canRerBoo = eliCouNum >= 2 && !entDonBoo; // What: Can Reroll Boolean. Why: Re-roll is only ever a live control when both enough candidates exist AND the row is not already completed. How: This combines eliCouNum's own floor with the negation of entDonBoo.
-
+	const entDonBoo = !!entRcdObj.done;                                                                              // What: Entry Done Boolean. Why: See the doc comment just above. How: This reads entRcdObj's own done flag.
+	const canRerBoo = eliCouNum >= 2 && !entDonBoo;                                                                  // What: Can Reroll Boolean. Why: Re-roll is only ever a live control when both enough candidates exist AND the row is not already completed. How: This combines eliCouNum's own floor with the negation of entDonBoo.
 	const donRerStr = 'Item is completed and cannot be rolled away. If you want another item added, use the Pickers tab to manually push another item here.'; // What: Done Reroll String. Why: A completed row's own disabled re-roll needs its own specific explanation. How: This is passed as the InfTipCom's own label when entDonBoo blocks re-roll.
-	const donSkiStr = 'Item is completed and cannot be skipped. If you want to remove this item, uncheck it first.';                                          // What: Done Skip String. Why: A completed row's own disabled skip needs its own specific explanation. How: This is passed as the InfTipCom's own label when entDonBoo blocks skip.
+	const donSkiStr = 'Item is completed and cannot be skipped. If you want to remove this item, uncheck it first.'; // What: Done Skip String. Why: A completed row's own disabled skip needs its own specific explanation. How: This is passed as the InfTipCom's own label when entDonBoo blocks skip.
 
 	const rerTipStr = picRcdObj.mode === 'ease-up' // What: Reroll Tip String. Why: A not-yet-completed row with too few candidates still needs an explanation, phrased differently per mode. How: This picks the ease-up-specific wording or the general "only one active item" wording.
 		? 'Only one item is charged and ready, so there’s nothing to re-roll to. Another item becomes available once it reaches full charge.'         // What: Ease-Up Tip Branch. Why: Ease-up's candidates are only the fully charged items. How: This explains waiting for another item to charge.
@@ -989,7 +994,8 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediModBoo, entRcdObj, is
 							onClick={ ( cliEveObj ) => { // What: Click Handler. Why: This button's own action must not also trigger the card's own row click. How: This stops the click's propagation, then runs the button's own action.
 
 
-								cliEveObj.stopPropagation();         // What: Propagation Stop. Why: The card's own onRowCliFun would otherwise also fire for this click. How: This stops the event from bubbling up to the article.
+								cliEveObj.stopPropagation(); // What: Propagation Stop. Why: The card's own onRowCliFun would otherwise also fire for this click. How: This stops the event from bubbling up to the article.
+
 								onRerEntFun( entRcdObj, picRcdObj ); // What: Re-Roll Call. Why: This button swaps the row to a different item. How: This calls onRerEntFun with the row's own entry and picker.
 
 
@@ -1057,7 +1063,8 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediModBoo, entRcdObj, is
 
 
 							cliEveObj.stopPropagation(); // What: Propagation Stop. Why: The card's own onRowCliFun would otherwise also fire for this click. How: This stops the event from bubbling up to the article.
-							onTogEdiFun();               // What: Edit Toggle Call. Why: This button opens or closes the row's own inline editor. How: This calls onTogEdiFun.
+
+							onTogEdiFun(); // What: Edit Toggle Call. Why: This button opens or closes the row's own inline editor. How: This calls onTogEdiFun.
 
 
 						} }

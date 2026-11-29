@@ -413,6 +413,8 @@ function HelOveCom ( { actModBoo, helIteArr, onCloAllFun } : HocProTyp ) : React
 			} )
 			.filter( isaTruFun ); // What: Missing Chrome Filter. Why: Chrome absent from this page must never be clipped against. How: This drops every null from the map above.
 
+
+
 		const chrIteArr = chrMatArr // What: Chrome Item Array. Why: cliChrFun needs each chrome item's own real rect and resolved side, not just its selector. How: This measures every matched chrome element and resolves 'auto' via detEdgFun, since only the tab bar's own placement varies at runtime.
 			.map( ( { chrDomEle, chrSelStr, chrSidStr } ) => { // What: Chrome Measure Callback. Why: Each matched chrome element needs its own live rect and a concrete side. How: This measures chrDomEle and resolves an 'auto' side from that rect.
 
@@ -573,7 +575,7 @@ function HelOveCom ( { actModBoo, helIteArr, onCloAllFun } : HocProTyp ) : React
 			const padHorNum = curIteObj.padXcoNum ?? rhyPixFun( 'm02' ); // What: Pad Horizontal Number. Why: The shape function branch below needs this item's own resolved horizontal pad, not just the flat default. How: This reads curIteObj's own padXcoNum override, or the flat default. // Vertical Rhythm Base Minus 2 ~= 8.304px
 			const padVerNum = curIteObj.padYcoNum ?? rhyPixFun( 'm02' ); // What: Pad Vertical Number. Why: The shape function branch below needs this item's own resolved vertical pad, not just the flat default. How: This reads curIteObj's own padYcoNum override, or the flat default. // Vertical Rhythm Base Minus 2 ~= 8.304px
 
-			const shaRadObj = typeof curIteObj.shaStr === 'function'                                                                               // What: Shape Radius Object. Why: A multi-element union like the nav bar has no single source element's own border-radius to read, so its own shape function (passed the box's own padded dimensions) computes a radius directly instead. How: This calls curIteObj.shaStr when it is a function; otherwise a single-element union still reads a real border-radius via shaRadFun, and anything wider falls back to no shape at all.
+			const shaRadObj = typeof curIteObj.shaStr === 'function' // What: Shape Radius Object. Why: A multi-element union like the nav bar has no single source element's own border-radius to read, so its own shape function (passed the box's own padded dimensions) computes a radius directly instead. How: This calls curIteObj.shaStr when it is a function; otherwise a single-element union still reads a real border-radius via shaRadFun, and anything wider falls back to no shape at all.
 				? curIteObj.shaStr( tarRecObj.width + padHorNum * 2, tarRecObj.height + padVerNum * 2 ) // What: Shape Function Call. Why: A multi-element union computes its own radius from the padded box size. How: This calls curIteObj.shaStr with the padded width and height.
 				: tarEleArr.length === 1                                                                // What: Single Element Check. Why: Only a single element has one real border-radius to read. How: This checks tarEleArr's own length.
 					? shaRadFun( tarEleArr[ 0 ], tarRecObj.width + rhyPixFun( 'm02' ) * 2, tarRecObj.height + rhyPixFun( 'm02' ) * 2, curIteObj.shaStr ) // What: Element Radius Read. Why: A single element's own rounding should carry over to its highlight. How: This calls shaRadFun with the padded box size. // Vertical Rhythm Base Minus 2 ~= 8.304px
@@ -857,9 +859,9 @@ function HelOveCom ( { actModBoo, helIteArr, onCloAllFun } : HocProTyp ) : React
 
 
 
-			cliEveObj.preventDefault();  // What: Default Prevention. Why: A click outside any tagged target must never reach whatever it would have normally activated. How: This prevents the click's own default action.
-			cliEveObj.stopPropagation(); // What: Propagation Stop. Why: Same reasoning as preventDefault above, for any other listener that might otherwise see this click. How: This stops the click from bubbling further.
+			cliEveObj.preventDefault(); // What: Default Prevention. Why: A click outside any tagged target must never reach whatever it would have normally activated. How: This prevents the click's own default action.
 
+			cliEveObj.stopPropagation(); // What: Propagation Stop. Why: Same reasoning as preventDefault above, for any other listener that might otherwise see this click. How: This stops the click from bubbling further.
 
 			setOpeIdeStr( null ); // What: Open Close. Why: An untagged click is also help mode's own signal to close whatever tip happens to be open. How: This clears opeIdeStr back to null.
 
@@ -982,6 +984,7 @@ function HelOveCom ( { actModBoo, helIteArr, onCloAllFun } : HocProTyp ) : React
 
 						return (
 
+
 							<rect
 								key={ curIdeStr }
 
@@ -993,6 +996,7 @@ function HelOveCom ( { actModBoo, helIteArr, onCloAllFun } : HocProTyp ) : React
 								x={ curRecObj.left - padLefNum }
 								y={ curRecObj.top - padTopNum }
 							/> // What: Mask Cutout Rect Element. Why: Every currently-highlighted target needs its own black cutout, shaped and padded to match how it is actually rendered on top. How: This is punched at curRecObj's own padded position/size, using radXcoNum/radYcoNum from its own shape (or the default).
+
 
 						);
 
@@ -1011,6 +1015,7 @@ function HelOveCom ( { actModBoo, helIteArr, onCloAllFun } : HocProTyp ) : React
 							x={ togRecObj.left - rhyPixFun( 'm02' ) } // Vertical Rhythm Base Minus 2 ~= 8.304px
 							y={ togRecObj.top - rhyPixFun( 'm02' ) } // Vertical Rhythm Base Minus 2 ~= 8.304px
 						/> // What: Toggle Cutout Rect Element. Why: The toggle button's own cutout needs the same treatment as every other target, just fully rounded and flatly padded. How: This is punched with rx/ry set to half the padded height at togRecObj's own padded position/size.
+
 
 					) }
 
@@ -1052,6 +1057,7 @@ function HelOveCom ( { actModBoo, helIteArr, onCloAllFun } : HocProTyp ) : React
 
 				return (
 
+
 					<div
 						key={ curIdeStr }
 
@@ -1059,6 +1065,7 @@ function HelOveCom ( { actModBoo, helIteArr, onCloAllFun } : HocProTyp ) : React
 
 						style={ spoStyObj }
 					/> // What: Highlight Spot Div Element. Why: This is the actual visible highlight box drawn around a target, e.g. for its own border styling. How: This is positioned and shaped by spoStyObj, keyed by curIdeStr for React's own list reconciliation.
+
 
 				);
 
@@ -1087,6 +1094,7 @@ function HelOveCom ( { actModBoo, helIteArr, onCloAllFun } : HocProTyp ) : React
 
 
 					return (
+
 
 						<button
 							key={ curIdeStr }
@@ -1145,6 +1153,7 @@ function HelOveCom ( { actModBoo, helIteArr, onCloAllFun } : HocProTyp ) : React
 
 						</button>
 
+
 					);
 
 
@@ -1163,12 +1172,14 @@ function HelOveCom ( { actModBoo, helIteArr, onCloAllFun } : HocProTyp ) : React
 					tipIteObj={ opeIteObj }
 				/> // What: Help Tip Component. Why: The currently-open item's own tip must render on top of everything else once it has both a catalog item and a measured rect to anchor to. How: This renders HelTipCom with opeIteObj/opeRecObj as its own tipIteObj/tarRecObj props.
 
+
 			) }
 
 
 		</div>,
 
 		document.body // What: Document Body Target. Why: The whole overlay must render outside the app's own DOM subtree so ancestor overflow/stacking never clips or buries it. How: This is createPortal's own target container argument.
+
 
 	);
 

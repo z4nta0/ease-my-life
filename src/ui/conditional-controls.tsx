@@ -599,6 +599,7 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 					<legend className={ cssModObj.forLabLeg }>Conditional type</legend>{ /* What: Form Label Legend Element. Why: A fieldset needs its own legend to label the group for assistive tech. How: This renders the literal text "Conditional type". */ }
 
 
+
 					<div className={ isaInlBoo ? '' : cssModObj.modCarDiv }>{ /* What: Mode Card Div Element. Why: The card variant wraps the radio list in its own bordered card, while the inline variant needs no extra wrapper styling. How: This applies the card class only when isaInlBoo is false. */ }
 
 
@@ -652,6 +653,8 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 
 											aria-hidden='true'
 										/>{ /* What: Mode Dot Span Element. Why: This is the small decorative marker showing the option's own on/off state via CSS. How: This renders empty, its ring color and fill keying off its parent label's own data-option-select-active. */ }
+
+
 
 										<span className={ cssModObj.modTexSpa }>{ /* What: Mode Text Span Element. Why: The option's own name and its expandable hint text need to sit together as one unit. How: This wraps the name span and the ColDisCom below. */ }
 
