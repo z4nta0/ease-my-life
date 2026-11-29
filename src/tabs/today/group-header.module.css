@@ -241,8 +241,7 @@
 .groNamBut:active { /* What: Pressed Group Name Button. Why: A text-styled control presses by dimming. How: This drops it to about 75% strength. */
 
 
-	opacity    : var( --cdn-pow-001-rec );                          /* Core-Design-Number to the Power of 1 Reciprocal ~= 0.755 */
-	transition : opacity var( --dur-tra-m01 ) var( --mot-dec-eas ); /* Duration Transition Base Minus 1 ~= 119.2ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
+	opacity : var( --cdn-pow-001-rec ); /* Core-Design-Number to the Power of 1 Reciprocal ~= 0.755 */
 
 
 }
@@ -259,7 +258,8 @@
 .groNamBut:hover .penIcoSvg { /* What: Pencil Icon SVG In Hovered Group Name Button. Why: Hover reveals the edit affordance. How: This fades the pencil in on the decelerating curve. */
 
 
-	opacity : var( --cdn-pow-001-rec ); /* Core-Design-Number to the Power of 1 Reciprocal ~= 0.755 */
+	opacity    : var( --cdn-pow-001-rec );                          /* Core-Design-Number to the Power of 1 Reciprocal ~= 0.755 */
+	transition : opacity var( --dur-tra-m01 ) var( --mot-dec-eas ); /* Duration Transition Base Minus 1 ~= 119.2ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
 
 
 }
