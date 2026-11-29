@@ -77,7 +77,7 @@ const verKeyFun = ( docIdeStr : string, docHasStr : string ) => `${ docIdeStr }~
 const oldVerFun = ( curManObj : CldManTyp | null, manNewObj : SynManTyp, cmtNowBoo : boolean, newKeyArr : string[] ) : string[] => { // What: Old Version Function. Why: Versions nothing lists only cost storage, but one a manifest lists may still be downloaded. How: This picks the candidates for the outcome and drops every one a kept manifest lists.
 
 
-	const keeHasArr = cmtNowBoo ? [ curManObj?.docs, manNewObj.docs ] : [ curManObj?.docs, curManObj?.prior ];                                                                  // What: Keep Hash Array. Why: A commit's new prior is the replaced docs, so the older prior is what it retires, while a lost race retires only its own uploads and must leave what the winner lists. How: This lists the replaced and new hashes after a commit, and the current and prior hashes after a lost race.
+	const keeHasArr = cmtNowBoo ? [ curManObj?.docs, manNewObj.docs ] : [ curManObj?.docs, curManObj?.prior ];                                                                     // What: Keep Hash Array. Why: A commit's new prior is the replaced docs, so the older prior is what it retires, while a lost race retires only its own uploads and must leave what the winner lists. How: This lists the replaced and new hashes after a commit, and the current and prior hashes after a lost race.
 	const keeKeySet = new Set( keeHasArr.flatMap( ( hasMapObj ) => Object.entries( hasMapObj || {} ).map( ( [ docIdeStr, docHasStr ] ) => verKeyFun( docIdeStr, docHasStr ) ) ) ); // What: Keep Key Set. Why: Cleanup must not delete a version still listed. How: This collects their keys.
 
 

@@ -75,6 +75,7 @@ function useModIneFun ( insEleRef : React.RefObject< HTMLElement | null >, isaOp
 
 		let topCurEle : Element | null = insEleRef.current; // What: Top Current Element. Why: The siblings to make inert are those of the modal's own body-level node. How: This starts at the ref's element and climbs below.
 
+
 		while ( topCurEle && topCurEle.parentElement !== document.body ) topCurEle = topCurEle.parentElement; // What: Body Child Climb. Why: The portal's root is the ancestor sitting directly in the body. How: This climbs until the parent is the body, or runs out at null when the modal isn't in the body.
 
 
