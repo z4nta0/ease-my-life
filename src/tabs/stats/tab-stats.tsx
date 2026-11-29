@@ -1294,6 +1294,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 	const [ staGroStr, setStaGroStr ] = React.useState( 'all' ); // What: Stat Group String And Setter. Why: This is the single source of truth for the active Group filter pill. How: This is read by visPicArr below and written by the Group filter row's own buttons. // staGroStr only scopes which pickers appear in the Show row below; it never filters the stats themselves. The All tab shows only while this and typFilStr are both 'all'. A hidden picker (see store.ts's own hidden flag) never appears here at all.
 
 
+
 	const exiModArr = React.useMemo( () => { // What: Existing Mode Array Memo. Why: The Type filter row needs the live, deduplicated set of picker modes actually in use, ordered by their own display label. How: This walks picLisArr once collecting non-hidden modes into a Set, then sorts by SED_NAM_OBJ.MOD_DEF_OBJ's own label text. // Distinct modes actually in use, alphabetical by their own display label: feeds the Type filter row's own picker-mode pills ("All" pinned first, same as Group). Independent of staGroStr, both narrow visPicArr together.
 
 
@@ -1370,6 +1371,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 	), [ visPicArr ] ); // What: Memo Dependency Array. Why: This only ever needs resorting when the visible picker list itself changes. How: visPicArr is the sole source the sort above reads from.
 
 
+
 	const preFilRef = React.useRef( { staGroStr, typFilStr } ); // What: Previous Filter Reference. Why: The repair effect below needs to remember the last-seen filter pair across renders to detect an actual change. How: This starts at the current filter pair and is updated by the effect below on every run. // Keep scoValStr coherent with the Group + Type filters: within a specific group or type, All isn't offered, and within a specific type, Conditionals/Reminders aren't offered either, so if the current scope isn't one of the filtered pickers, fall back to the first one, alphabetically, matching the Show row. Also jumps whenever either filter itself just changed, not only once the OLD scope happens to fall out of view (e.g. switching between two groups that both happen to contain the same picker used to leave the view stranded there instead of jumping to the new filter's own first card).
 
 
@@ -1398,8 +1400,9 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 
-		const allTypBoo = typFilStr === 'all';                                           // What: All Type Boolean. Why: Past the sentinel guard above, the All, Conditionals, and Reminders tabs only appear in the Show row while the Type filter is on All. How: This checks typFilStr for 'all'.
-		const defFilBoo = staGroStr === 'all' && allTypBoo;                              // What: Default Filter Boolean. Why: The All tab only appears while both filters are on All, and that's also when the fallback should land on All. How: This checks staGroStr alongside allTypBoo.
+		const allTypBoo = typFilStr === 'all';              // What: All Type Boolean. Why: Past the sentinel guard above, the All, Conditionals, and Reminders tabs only appear in the Show row while the Type filter is on All. How: This checks typFilStr for 'all'.
+		const defFilBoo = staGroStr === 'all' && allTypBoo; // What: Default Filter Boolean. Why: The All tab only appears while both filters are on All, and that's also when the fallback should land on All. How: This checks staGroStr alongside allTypBoo.
+
 		const allScoBoo = scoValStr === 'all' && defFilBoo;                              // What: All Scope Boolean. Why: The All scope is only valid while its tab is in the Show row. How: This checks scoValStr for 'all' while defFilBoo holds.
 		const conScoBoo = scoValStr === 'conditionals' && allTypBoo && hasConBoo;        // What: Conditional Scope Boolean. Why: The Conditionals scope is only valid while its tab is in the Show row. How: This checks scoValStr for 'conditionals' while the Type filter is on All and a conditional or its logged history exists.
 		const picScoBoo = visPicArr.some( ( picCurObj ) => picCurObj.id === scoValStr ); // What: Picker Scope Boolean. Why: A picker scope is only valid while that picker is still in view. How: This checks visPicArr for scoValStr's id.
@@ -1537,7 +1540,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 	const remRowArr = React.useMemo( () => ( // What: Reminder Row Array Memo. Why: Every reminder-shaped card below shares this one type/hidden/range-filtered view of the reminder completion log. How: This keeps only rows whose own type opts into Stats, whose own task isn't hidden, and whose own completion date is inside the active range. // Reminder rows for the active range.
 
 
-		( staAppObj.reminderLog || [] )                                                                           // What: Reminder Log Source. Why: The chain below starts from the raw completion log. How: This falls back to an empty array for a fresh install.
+		( staAppObj.reminderLog || [] ) // What: Reminder Log Source. Why: The chain below starts from the raw completion log. How: This falls back to an empty array for a fresh install.
 			.filter( ( rowCurObj ) => enaTypArr.includes( rowCurObj.type ) )                                      // What: Enabled Type Filter. Why: Only reminder types opted into Stats count. How: This keeps rows whose own type is in enaTypArr.
 			.filter( ( rowCurObj ) => !hidTasSet.has( rowCurObj.taskId ) )                                        // What: Hidden Task Filter. Why: A hidden task's own history must not surface. How: This drops rows whose task is in hidTasSet.
 			.filter( ( rowCurObj ) => !cutIsoStr || isoDayFun( new Date( rowCurObj.completedAt ) ) >= cutIsoStr ) // What: Range Filter. Why: Only completions inside the active range count. How: This keeps rows completed on or after cutIsoStr, or every row with no cutoff.
@@ -1899,6 +1902,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 	const easDowBoo = isaPicBoo && !!scoPicObj && scoPicObj.mode === 'ease-down';                                  // What: Ease Down Boolean. Why: An ease-down picker swaps the Frequency metric for Spent and measures things differently below. How: This checks the scoped picker's own mode.
 	const easUpwBoo = isaPicBoo && !!scoPicObj && scoPicObj.mode === 'ease-up';                                    // What: Ease Upward Boolean. Why: An ease-up picker's own items show a range suffix the same way an ease-down picker's do. How: This checks the scoped picker's own mode.
 	const useWeiBoo = isaPicBoo && scoPicObj && ( scoPicObj.mode === 'weighted' || scoPicObj.mode === 'dynamic' ); // What: Use Weight Boolean. Why: Only a weighted or dynamic picker's items have a meaningful weight suffix to show. How: This checks the scoped picker's own mode against both weight-driven modes.
+
 
 
 	const vacCheObj = React.useMemo( () => { // What: Vacation Check Object Memo. Why: Several metrics below need to know an item's own active/inactive state on an arbitrary past day, not just its current state. How: This replays staAppObj.vacationLog into a per-item sorted event list, then exposes two small lookup functions closing over it. // Inactive-state replay from the event log: vacCheObj.inaDayFun(itemId, date) answers whether that item was inactive that day; vacCheObj.retAftFun answers whether a deactivation (an 'on' event) happened after that date.
@@ -3032,7 +3036,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 									selBoo : typFilStr === picModStr                                                                        // What: Selected Boolean. Why: The active Type pill is highlighted. How: This compares typFilStr against the mode.
 
 
-								}) ),
+								} ) ),
 
 								...( hasConBoo ? [ { // What: Conditionals Entry Array. Why: The Conditionals sentinel pill only belongs in the list at all once a conditional or its logged history exists. How: This is a one-entry array (or empty) spread into the combined list below.
 
@@ -3864,6 +3868,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 								const yeaIndNum = datYeaArr.indexOf( actYeaNum! ); // What: Year Index Number. Why: Both arrows need to know the active year's own position in datYeaArr to disable themselves at either end. How: This looks actYeaNum up in datYeaArr. // What: Non-Null Note. Why: The pager only renders while yeaPagBoo holds, and actYeaNum is a real year whenever it does. How: The ! tells TypeScript actYeaNum is set here.
 
 
+
 								const jumYeaFun = ( yeaCurNum : number, sliDirStr : string ) => { // What: Jump Year Function. Why: Paging to a different year needs to set the slide direction, the target year, and clear any tapped-cell selection together. How: This updates all three pieces of state in one call.
 
 
@@ -4627,6 +4632,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 									>total picks</button>{ /* What: Note Link Button Element. Why: The user needs a way to switch the Count metric's own percentage denominator to the picker's whole total. How: This sets couModStr to 'total' when clicked. */ }
 
 									{ ' ' }or only{ ' ' }
+
 									<button
 										className={ cssModObj.notLinBut }
 
@@ -4664,6 +4670,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 									>{ calUniStr }</button>{ /* What: Note Link Button Element. Why: The user needs a way to switch the Frequency metric's own unit to literal calendar days/periods. How: This sets freModStr to 'calendar' when clicked. */ }
 
 									{ ' ' }or only{ ' ' }
+
 									<button
 										className={ cssModObj.notLinBut }
 
@@ -4701,6 +4708,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 									>{ calUniStr }</button>{ /* What: Note Link Button Element. Why: The user needs a way to switch the Spent metric's own unit to literal calendar days/periods. How: This sets speModStr to 'calendar' when clicked. */ }
 
 									{ ' ' }or only{ ' ' }
+
 									<button
 										className={ cssModObj.notLinBut }
 
@@ -4770,6 +4778,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 									>{ calUniStr }</button>{ /* What: Note Link Button Element. Why: The user needs a way to switch the Last Picked metric's own unit to literal calendar days/periods. How: This sets lasModStr to 'calendar' when clicked. */ }
 
 									{ ' ' }or only{ ' ' }
+
 									<button
 										className={ cssModObj.notLinBut }
 
@@ -4854,6 +4863,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 												</span>
+
 
 
 												<span className={ cssModObj.breValSpa }>{ /* What: Breakdown Value Span Element. Why: The row's own inactive/was-inactive tags and metric-specific value sit together on the opposite side from the name. How: This wraps those tags and whichever metric-specific value block matches effMetStr. */ }
