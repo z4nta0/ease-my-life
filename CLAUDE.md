@@ -586,6 +586,17 @@ anchor selects) keep the browser's own arrow, which follows the page's color
 scheme. Vite's `assetsInlineLimit : 0` and the policy's lack of `data:` still
 apply.
 
+### Icon tables: grouped by kind
+
+Decided 2026-11-28, in the full audit. The user-level object rules ask for
+one alphabetized run of keys with the long outliers last. The icon lookup
+tables are the exception: `ui/icon.tsx`'s `icoPatObj` keeps its three
+groups (the icon names, then the two element-named entries, then the tab
+ids), and `tabs/today/day-log.tsx`'s `isePatObj` keeps its own, each group
+alphabetized within itself and 1 blank line from the next. The icons are
+grouped by type, so one is easy to find by what kind of icon it is, which
+a single A to Z list mixed with the tab ids would lose.
+
 ### New persisted fields
 
 Decided 2026-10-04. A field newly added to persisted user data (state,
