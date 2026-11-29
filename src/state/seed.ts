@@ -358,8 +358,6 @@ function picLogFun ( allIteArr : IteRcdTyp[], allPicArr : PicRcdTyp[], isaVacFun
 
 	// #region Simulation Setup
 
-	const picRowArr : PclRowTyp[] = []; // What: Pick Row Array. Why: Every row built by logPicFun below needs somewhere to accumulate. How: This starts empty and is pushed into below.
-
 	const todMidObj = new Date(); // What: Today Midnight Object. Why: Every simulated day below is computed relative to this same anchor. How: This is read as "now" and then floored to midnight on the next line.
 
 
@@ -367,6 +365,7 @@ function picLogFun ( allIteArr : IteRcdTyp[], allPicArr : PicRcdTyp[], isaVacFun
 
 
 
+	const picRowArr : PclRowTyp[]                   = []; // What: Pick Row Array. Why: Every row built by logPicFun below needs somewhere to accumulate. How: This starts empty and is pushed into below.
 	const picPooObj : Record< string, IteRcdTyp[] > = {}; // What: Picker Pool Object. Why: The simulation below repeatedly needs "every item belonging to this picker," which would otherwise mean re-filtering allIteArr on every single day simulated. How: This starts empty and is filled once by the loop directly below, then read many times.
 
 

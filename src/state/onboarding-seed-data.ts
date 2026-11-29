@@ -575,7 +575,6 @@ function hydStaFun ( staRawObj : RawStaTyp ) : { pickLog : PclRowTyp[], reminder
 	todMidObj.setHours( 0, 0, 0, 0 ); // What: Today Midnight Hours Reset. Why: Only the calendar day matters for the day-offset arithmetic below, not the current time of day. How: This zeroes out todMidObj's own hours/minutes/seconds/milliseconds in place.
 
 
-
 	const dayAgoFun = ( dayAgoNum : number ) => { // What: Day Ago Function. Why: Every row below needs to turn its own precomputed dayNum offset into a real date. How: This subtracts dayAgoNum days from todMidObj and returns a fresh Date for that day.
 
 
