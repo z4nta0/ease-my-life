@@ -241,21 +241,22 @@
 .groNamBut:active { /* What: Pressed Group Name Button. Why: A text-styled control presses by dimming. How: This drops it to about 75% strength. */
 
 
-	opacity : var( --cdn-pow-001-rec ); /* Core-Design-Number to the Power of 1 Reciprocal ~= 0.755 */
+	opacity    : var( --cdn-pow-001-rec );                          /* Core-Design-Number to the Power of 1 Reciprocal ~= 0.755 */
+	transition : opacity var( --dur-tra-m01 ) var( --mot-dec-eas ); /* Duration Transition Base Minus 1 ~= 119.2ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
 
 
 }
 
-.penIcoSvg { /* What: Pencil Icon SVG. Why: The pencil should only appear on hover, so the name reads normally at rest. How: This hides the muted glyph until hover, fading it in. */
+.penIcoSvg { /* What: Pencil Icon SVG. Why: The pencil should only appear on hover, so the name reads normally at rest. How: This hides the muted glyph until hover, fading it in and back out, leaving on the accelerating curve. */
 
 
 	color      : var( --tex-mut-col );                              /* Text Muted Color = oklch( 0.5 0.012 250 ) */
 	opacity    : 0;
-	transition : opacity var( --dur-tra-m01 ) var( --mot-sta-eas ); /* Duration Transition Base Minus 1 ~= 119.2ms, Motion Standard Easing = ease */
+	transition : opacity var( --dur-tra-m01 ) var( --mot-acc-eas ); /* Duration Transition Base Minus 1 ~= 119.2ms, Motion Accelerate Easing = cubic-bezier( .4, 0, 1, 1 ) */
 
 
 }
-.groNamBut:hover .penIcoSvg { /* What: Pencil Icon SVG In Hovered Group Name Button. Why: Hover reveals the edit affordance. How: This fades the pencil in. */
+.groNamBut:hover .penIcoSvg { /* What: Pencil Icon SVG In Hovered Group Name Button. Why: Hover reveals the edit affordance. How: This fades the pencil in on the decelerating curve. */
 
 
 	opacity : var( --cdn-pow-001-rec ); /* Core-Design-Number to the Power of 1 Reciprocal ~= 0.755 */
@@ -265,7 +266,8 @@
 @media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Pencil Icon SVG. Why: Someone who asked for less motion shouldn't see the pencil fade. How: This applies only when the reduced-motion preference is set. */
 
 
-	.penIcoSvg { /* What: Still Pencil Icon SVG. Why: The pencil should simply appear. How: This turns the fade off. */
+	.penIcoSvg,
+	.groNamBut:hover .penIcoSvg { /* What: Still Pencil Icon SVG. Why: The pencil should simply appear. How: This turns the fade off. */
 
 
 		transition : none;
