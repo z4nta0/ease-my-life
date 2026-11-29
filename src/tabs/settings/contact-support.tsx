@@ -71,11 +71,11 @@ import { scrBehFun   } from '../../utils/motion.ts';     // What: Scroll Behavio
 const BRO_PAT_ARR = [ // What: Browser Pattern Array. Why: This is the ordered list of engines detBroFun can recognize, checked most-specific first. How: This is iterated by detBroFun, matching each entry's own patReg against the user-agent string.
 
 
-	{ namStr : 'Edge',    patReg : /Edg\/([\d.]+)/              }, // What: Edge Pattern Object. Why: Edge's own user-agent also contains "Chrome", so it must be checked first. How: This matches the "Edg/" token and its version.
-	{ namStr : 'Opera',   patReg : /OPR\/([\d.]+)/              }, // What: Opera Pattern Object. Why: Opera's own user-agent also contains "Chrome", so it must be checked before Chrome. How: This matches the "OPR/" token and its version.
-	{ namStr : 'Chrome',  patReg : /Chrome\/([\d.]+)/           }, // What: Chrome Pattern Object. Why: This covers Chrome itself once Edge and Opera have been ruled out. How: This matches the "Chrome/" token and its version.
-	{ namStr : 'Firefox', patReg : /Firefox\/([\d.]+)/          }, // What: Firefox Pattern Object. Why: Firefox uses its own distinct engine and token. How: This matches the "Firefox/" token and its version.
-	{ namStr : 'Safari',  patReg : /Version\/([\d.]+).*Safari/ }   // What: Safari Pattern Object. Why: Safari reports its own version in a separate "Version/" token rather than beside its name. How: This matches "Version/" followed later by "Safari", capturing that version.
+	{ namStr : 'Edge',    patReg : /Edg\/([\d.]+)/             }, // What: Edge Pattern Object. Why: Edge's own user-agent also contains "Chrome", so it must be checked first. How: This matches the "Edg/" token and its version.
+	{ namStr : 'Opera',   patReg : /OPR\/([\d.]+)/             }, // What: Opera Pattern Object. Why: Opera's own user-agent also contains "Chrome", so it must be checked before Chrome. How: This matches the "OPR/" token and its version.
+	{ namStr : 'Chrome',  patReg : /Chrome\/([\d.]+)/          }, // What: Chrome Pattern Object. Why: This covers Chrome itself once Edge and Opera have been ruled out. How: This matches the "Chrome/" token and its version.
+	{ namStr : 'Firefox', patReg : /Firefox\/([\d.]+)/         }, // What: Firefox Pattern Object. Why: Firefox uses its own distinct engine and token. How: This matches the "Firefox/" token and its version.
+	{ namStr : 'Safari',  patReg : /Version\/([\d.]+).*Safari/ }  // What: Safari Pattern Object. Why: Safari reports its own version in a separate "Version/" token rather than beside its name. How: This matches "Version/" followed later by "Safari", capturing that version.
 
 
 ];
