@@ -290,16 +290,16 @@
 		position       : fixed;
 		top            : 0;
 		transform      : translateX( -100% );
-		transition     : transform var( --dur-tra-p02 ) var( --mot-acc-eas );                                                    /* Duration Transition Base Plus 2 ~= 277.0ms, Motion Accelerate Easing = cubic-bezier( .4, 0, 1, 1 ) */
-		width          : calc( var( --ver-rhy-p10 ) * 1rem );                                                                    /* Vertical Rhythm Base Plus 10 ~= 242.522px */
-		z-index        : 18;                                                                                                     /* What: Drawer Stack Level. Why: The open drawer must sit above the scrim that dims everything else, at 17. How: 18 makes it the app shell's highest layer. */
+		transition     : transform var( --dur-tra-p02 ) var( --mot-acc-eas ); /* Duration Transition Base Plus 2 ~= 277.0ms, Motion Accelerate Easing = cubic-bezier( .4, 0, 1, 1 ) */
+		width          : calc( var( --ver-rhy-p10 ) * 1rem );                 /* Vertical Rhythm Base Plus 10 ~= 242.522px */
+		z-index        : 18;                                                  /* What: Drawer Stack Level. Why: The open drawer must sit above the scrim that dims everything else, at 17. How: 18 makes it the app shell's highest layer. */
 
 
 	}
 	.appTabNav--side[data-rail-open-active] { /* What: Narrow Open App Tab Nav Side. Why: An open drawer slides into view over the content. How: This slides it back on screen with a soft shadow, easing its slide on the decelerating curve. */
 
 
-		box-shadow : var( --ele-sid-sha ); /* Elevation Side Shadow ~= 19.304px 0 44.876px -14.572px plus 6.268px 0 14.572px -3.572px */
+		box-shadow : var( --ele-sid-sha );                                /* Elevation Side Shadow ~= 19.304px 0 44.876px -14.572px plus 6.268px 0 14.572px -3.572px */
 		transform  : translateX( 0 );
 		transition : transform var( --dur-tra-p02 ) var( --mot-dec-eas ); /* Duration Transition Base Plus 2 ~= 277.0ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
 
@@ -509,7 +509,7 @@
 .tabBraBut { /* What: Tab Brand Button. Why: The brand is a button back to Today that the placement rules lay out, not a styled native button. How: This strips the button chrome and inherits the text styling. */
 
 
-	-webkit-appearance : none; /* What: WebKit Appearance. Why: This is the prefixed form of appearance. How: This resets the chrome, the same as the standard appearance line below. */
+	-webkit-appearance : none;    /* What: WebKit Appearance. Why: This is the prefixed form of appearance. How: This resets the chrome, the same as the standard appearance line below. */
 	appearance         : none;
 	background         : none;
 	border             : 0;
