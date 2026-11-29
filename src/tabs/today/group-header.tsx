@@ -155,7 +155,6 @@ function GroHeaCom ( { donCouNum, ediModBoo, groNamStr, logOpeBoo = false, merPe
 	}, [ ediOpeBoo ] ); // What: Effect Dependency Array. Why: This effect only ever needs to re-run when ediOpeBoo itself changes. How: ediOpeBoo is the exact transition this effect reacts to.
 
 
-
 	React.useEffect( () => { if ( !ediModBoo ) setEdiOpeBoo( false ); }, [ ediModBoo ] ); // What: Edit Mode Exit Effect. Why: Leaving Edit Mode entirely must cancel any in-progress name edit. How: This forces ediOpeBoo back to false whenever ediModBoo itself goes false.
 
 

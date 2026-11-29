@@ -449,6 +449,7 @@ const PAG_STA_ARR : PagStaTyp[] = [ // What: Page State Array. Why: Four tabs as
 
 			const carSecLoc = curPagObj.locator( '[data-element-name-hook~="datCatSec"][data-picker-row-identifier]' ).first(); // What: Card Section Locator. Why: The first picker card is opened. How: This finds it.
 
+
 			if ( await carSecLoc.locator( '[data-element-name-hook~="catHeaBut"][aria-expanded="false"]' ).count() ) await carSecLoc.locator( '[data-element-name-hook~="catHeaBut"]' ).click(); // What: Card Open Call. Why: A closed card hides its body. How: This opens it when closed.
 
 

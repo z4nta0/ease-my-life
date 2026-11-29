@@ -46,10 +46,7 @@ import type { StaAppTyp } from '../../core/data-model.ts';     // What: State Ap
 // #region Constants
 
 const DAR_THE_ARR = [ 'night', 'moss', 'ember' ]; // What: Dark Theme Array. Why: This is the fixed set of built-in dark-based theme keys the Dark card renders one row per. How: This is mapped in TheSecCom's own Dark card.
-
-
-
-const LIG_THE_ARR = [ 'ink', 'sage', 'sand' ]; // What: Light Theme Array. Why: This is the fixed set of built-in light-based theme keys the Light card renders one row per. How: This is mapped in TheSecCom's own Light card.
+const LIG_THE_ARR = [ 'ink', 'sage', 'sand' ];    // What: Light Theme Array. Why: This is the fixed set of built-in light-based theme keys the Light card renders one row per. How: This is mapped in TheSecCom's own Light card.
 
 // #endregion Constants
 
