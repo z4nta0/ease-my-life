@@ -221,7 +221,8 @@ function cdlAplFun ( curStaObj : StaAppTyp, nexEntArr : TodEntTyp[], togEntObj :
 
 
 		conIdeStr = togEntObj.conditionalId; // What: Conditional ID String Set. Why: A day-off card's own log entry names the exact conditional it belongs to. How: This sets conIdeStr to togEntObj's own conditionalId.
-		trgValBoo = true;                    // What: Trigger Value Boolean Set. Why: A day-off card's own completion always counts as triggered. How: This sets trgValBoo true.
+
+		trgValBoo = true; // What: Trigger Value Boolean Set. Why: A day-off card's own completion always counts as triggered. How: This sets trgValBoo true.
 
 
 	}
@@ -236,7 +237,8 @@ function cdlAplFun ( curStaObj : StaAppTyp, nexEntArr : TodEntTyp[], togEntObj :
 
 
 			conIdeStr = curPicObj.conditionalId; // What: Conditional ID String Set. Why: The log entry needs to know which conditional this dependent picker is actually gated by. How: This sets conIdeStr to curPicObj's own conditionalId.
-			trgValBoo = false;                   // What: Trigger Value Boolean Set. Why: A dependent entry always logs as not-yet-triggered. How: This sets trgValBoo false.
+
+			trgValBoo = false; // What: Trigger Value Boolean Set. Why: A dependent entry always logs as not-yet-triggered. How: This sets trgValBoo false.
 
 
 		}
@@ -544,7 +546,7 @@ function enpAplFun ( curStaObj : StaAppTyp, curEntObj : TodEntTyp ) : EnpResTyp 
 	// #region Staged Update Index
 
 	const touIdeSet = new Set( [ ...( curPenObj.updates || [] ).map( ( curUpdObj ) => curUpdObj.id ), curPenObj.pickedId ].filter( isaTruFun ) ); // What: Touched Identifier Set. Why: Both the revert snapshot and the items map below need to know every item id this pending payload actually touches. How: This unions every updates row's own id with pickedId, dropping falsy entries.
-	const updIdeMap = new Map< string, PicUpdTyp >(); // What: Update Identifier Map. Why: The items map below needs O(1) lookup of a touched item's own staged update. How: This starts empty and is filled by the merge loop below, one entry per item.
+	const updIdeMap = new Map< string, PicUpdTyp >();                                                                                             // What: Update Identifier Map. Why: The items map below needs O(1) lookup of a touched item's own staged update. How: This starts empty and is filled by the merge loop below, one entry per item.
 
 
 	for ( const curUpdObj of curPenObj.updates || [] ) updIdeMap.set( curUpdObj.id, { ...updIdeMap.get( curUpdObj.id ), ...curUpdObj } ); // What: Update Merge Loop. Why: An item can carry more than one row, such as an abandoned Ease Down item's recharge and its fairness weight, and a later row must add to the earlier one rather than replace it. How: This spreads each row over whatever is already stored for its item.
@@ -601,7 +603,8 @@ function enpAplFun ( curStaObj : StaAppTyp, curEntObj : TodEntTyp ) : EnpResTyp 
 
 
 			nexIteObj.picks = ( curIteObj.picks || 0 ) + 1; // What: Picks Increment. Why: The actually-picked item's own pick count must reflect this new pick. How: This increments nexIteObj.picks by 1.
-			nexIteObj.lastPicked = nowIsoStr;               // What: Last Picked Stamp. Why: The actually-picked item's own last-picked timestamp must reflect this new pick. How: This sets nexIteObj.lastPicked to nowIsoStr.
+
+			nexIteObj.lastPicked = nowIsoStr; // What: Last Picked Stamp. Why: The actually-picked item's own last-picked timestamp must reflect this new pick. How: This sets nexIteObj.lastPicked to nowIsoStr.
 
 
 		}

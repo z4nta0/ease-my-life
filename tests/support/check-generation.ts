@@ -731,7 +731,15 @@ const cheGenFun = ( preStaObj : StaAppTyp, genStaObj : StaAppTyp, dayIsoStr : st
 
 
 
-				if ( carEntObj ) { accIdeSet.add( carEntObj.eid ); if ( carEntObj.itemId ) picNamSet.add( ( preStaObj.items.find( ( curIteObj ) => curIteObj.id === carEntObj.itemId )?.name || '' ).toLowerCase() ); } // What: Carried Accounting. Why: A carried pick counts toward duplicates. How: This marks it explained and records its name.
+				if ( carEntObj ) { // What: Carried Accounting. Why: A carried pick counts toward duplicates. How: This marks it explained and records its name.
+
+
+					accIdeSet.add( carEntObj.eid ); // What: Carried Identifier Add. Why: The carried entry's own ID is now explained. How: This adds the entry's eid to accIdeSet.
+
+					if ( carEntObj.itemId ) picNamSet.add( ( preStaObj.items.find( ( curIteObj ) => curIteObj.id === carEntObj.itemId )?.name || '' ).toLowerCase() ); // What: Carried Name Add. Why: A carried pick's item name counts toward duplicates. How: This lowercases the name and adds it to picNamSet.
+
+
+				}
 
 
 
@@ -809,7 +817,14 @@ const cheGenFun = ( preStaObj : StaAppTyp, genStaObj : StaAppTyp, dayIsoStr : st
 
 
 
-			if ( curEntObj.itemId ) { freIdeSet.add( curEntObj.eid ); picNamSet.add( ( preStaObj.items.find( ( curIteObj ) => curIteObj.id === curEntObj.itemId )?.name || '' ).toLowerCase() ); } // What: Fresh Pick Record. Why: Fresh picks get log rows and count toward duplicates. How: This records the entry and its item's name.
+			if ( curEntObj.itemId ) { // What: Fresh Pick Record. Why: Fresh picks get log rows and count toward duplicates. How: This records the entry and its item's name.
+
+
+				freIdeSet.add( curEntObj.eid );                                                                                            // What: Fresh Identifier Add. Why: The fresh entry's own ID counts toward the day's fresh picks. How: This adds the entry's eid to freIdeSet.
+				picNamSet.add( ( preStaObj.items.find( ( curIteObj ) => curIteObj.id === curEntObj.itemId )?.name || '' ).toLowerCase() ); // What: Fresh Name Add. Why: The item's name counts toward duplicates. How: This lowercases the name and adds it to picNamSet.
+
+
+			}
 
 
 		}
