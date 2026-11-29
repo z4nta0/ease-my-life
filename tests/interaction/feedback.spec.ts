@@ -1007,14 +1007,34 @@ async function hovProFun ( curPagObj : Page, redMotBoo : boolean ) : Promise< st
 				const hitCurEle = document.elementFromPoint( tarRecObj.left + tarRecObj.width * xcoFraNum, tarRecObj.top + tarRecObj.height * ycoFraNum ); // What: Hit Current Element. Why: The pointer lands on whatever is topmost. How: This reads the element at the spot.
 
 
-				if ( hitCurEle && tarCurEle.contains( hitCurEle ) && !hitCurEle.closest( conSelStr ) ) return { x : tarRecObj.width * xcoFraNum, y : tarRecObj.height * ycoFraNum }; // What: Clear Spot Return. Why: A spot on the card but on no control hovers just the card. How: This returns the spot, measured from the card's corner.
+				if ( hitCurEle && tarCurEle.contains( hitCurEle ) && !hitCurEle.closest( conSelStr ) ) { // What: Clear Spot Return. Why: A spot on the card but on no control hovers just the card. How: This returns the spot, measured from the card's corner.
+
+
+					return { // What: Spot Object Return. Why: The hover needs a spot to aim at. How: This returns the spot as x and y offsets.
+
+
+						x : tarRecObj.width * xcoFraNum, // What: Spot X Value. Why: The spot sits a fraction of the width across. How: This scales the card's width.
+						y : tarRecObj.height * ycoFraNum // What: Spot Y Value. Why: The spot sits a fraction of the height down. How: This scales the card's height.
+
+
+					};
+
+
+				}
 
 
 			}
 
 
 
-			return { x : tarRecObj.width / 2, y : tarRecObj.height / 2 }; // What: Center Fallback Return. Why: A card covered in controls still has to be hovered somewhere. How: This returns its center.
+			return { // What: Center Fallback Return. Why: A card covered in controls still has to be hovered somewhere. How: This returns its center.
+
+
+				x : tarRecObj.width / 2, // What: Center X Value. Why: The center sits half the width across. How: This halves the card's width.
+				y : tarRecObj.height / 2 // What: Center Y Value. Why: The center sits half the height down. How: This halves the card's height.
+
+
+			};
 
 
 		}, CON_SEL_STR ); // What: Control Selector Argument. Why: The page function can't read this file's constants. How: This hands it the selector that matches controls.

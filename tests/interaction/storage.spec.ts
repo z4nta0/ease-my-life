@@ -202,7 +202,14 @@ const cheSurFun = async ( curPagObj : Page, holNamStr : string, logCouNum : numb
 
 		await selTabFun( curPagObj, 'settings' ); // What: Tab Switch Call. Why: The holiday is listed on the Settings tab. How: This switches to it.
 
-		await expect( curPagObj.getByRole( 'button', { exact : true, name : `Remove ${ holNamStr }` } ) ).toBeVisible(); // What: Listed Holiday Assertion. Why: The holiday must show, not just be stored. How: This expects its Remove button.
+		await expect( curPagObj.getByRole( 'button', { // What: Listed Holiday Assertion. Why: The holiday must show, not just be stored. How: This expects its Remove button.
+
+
+			exact : true,                   // What: Exact Flag. Why: The name must match whole. How: This turns on exact matching.
+			name  : `Remove ${ holNamStr }` // What: Remove Name Value. Why: The button is named for its holiday. How: This builds the name from the holiday's.
+
+
+		} ) ).toBeVisible();
 
 
 	}
@@ -279,7 +286,20 @@ test.beforeEach( async ( { page : curPagObj } ) => { // What: Setup Hook. Why: E
 
 
 
-			if ( modValStr === 'hang' ) Object.defineProperty( opeReqObj, 'onsuccess', { configurable : true, set () {} } ); // What: Hang Check. Why: A hung open never reports success. How: This discards the handler the app sets.
+			if ( modValStr === 'hang' ) { // What: Hang Check. Why: A hung open never reports success. How: This discards the handler the app sets.
+
+
+				Object.defineProperty( opeReqObj, 'onsuccess', { // What: Success Handler Block. Why: A hung open never reports success. How: This swaps in a setter that discards the handler.
+
+
+					configurable : true, // What: Configurable Flag. Why: The test must swap the property in. How: This lets it be redefined.
+					set () {}             // What: Discarding Setter. Why: The app's handler must never run. How: This ignores what the app assigns.
+
+
+				} );
+
+
+			}
 
 			else delSucFun( opeReqObj, 2900 ); // What: Slow Open Branch. Why: A slow open succeeds just inside the app's own 3-second open timeout. How: This delays its success by 2,900ms.
 

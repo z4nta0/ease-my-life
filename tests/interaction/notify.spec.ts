@@ -119,9 +119,25 @@ async function notRunFun ( curPagObj : Page, worActBoo : boolean ) : Promise< No
 		const regReaPro = iniActBoo ? Promise.resolve( { showNotification : async ( titValStr : string ) => { recLisArr.push( 'worker:' + titValStr ); } } ) : new Promise( () => {} ); // What: Registration Ready Promise. Why: The worker path waits on the container's ready promise. How: This resolves with a registration that records its notifications, or never settles for a page with no active worker.
 
 
-		Object.defineProperty( window, 'Notification', { configurable : true, value : FakNotCla } );               // What: Notification Fake. Why: The fallback constructs a page-level notification. How: This swaps in the recording class.
-		Object.defineProperty( document, 'hasFocus', { configurable : true, value : () => false } );               // What: Focus Fake. Why: genNotFun stays quiet while the app is in front. How: This reports the page as unfocused.
-		Object.defineProperty( navigator.serviceWorker, 'ready', { configurable : true, get : () => regReaPro } ); // What: Ready Fake. Why: The worker path awaits the container's ready promise. How: This hands it regReaPro.
+		Object.defineProperty( window, 'Notification', { configurable : true, value : FakNotCla } ); // What: Notification Fake. Why: The fallback constructs a page-level notification. How: This swaps in the recording class.
+
+		Object.defineProperty( document, 'hasFocus', { // What: Focus Fake. Why: genNotFun stays quiet while the app is in front. How: This reports the page as unfocused.
+
+
+			configurable : true,       // What: Configurable Flag. Why: The test must swap the property in. How: This lets it be redefined.
+			value        : () => false // What: Focus Value. Why: The app must read a page without focus. How: This always reports false.
+
+
+		} );
+
+		Object.defineProperty( navigator.serviceWorker, 'ready', { // What: Ready Fake. Why: The worker path awaits the container's ready promise. How: This hands it regReaPro.
+
+
+			configurable : true,           // What: Configurable Flag. Why: The test must swap the property in. How: This lets it be redefined.
+			get          : () => regReaPro // What: Ready Getter. Why: The worker path reads the ready promise. How: This returns regReaPro.
+
+
+		} );
 
 		localStorage.removeItem( 'easemylife.notifiedday' ); // What: Day Claim Clear. Why: genNotFun notifies once per day, and a load may already have claimed it. How: This removes the claim.
 
@@ -133,7 +149,16 @@ async function notRunFun ( curPagObj : Page, worActBoo : boolean ) : Promise< No
 
 
 
-		return { ellMilNum : performance.now() - staTimNum, recLisArr, resValBoo }; // What: Run Return. Why: The test checks what the call did. How: This returns the time it ran, the records, and its result.
+		return { // What: Run Return. Why: The test checks what the call did. How: This returns the time it ran, the records, and its result.
+
+
+			recLisArr, // What: Record List Array. Why: The test checks what the page recorded. How: This returns the records.
+			resValBoo, // What: Result Value Boolean. Why: The test checks what the call reported. How: This returns its result.
+
+			ellMilNum : performance.now() - staTimNum // What: Elapsed Milliseconds Number. Why: The test checks how long the call waited. How: This subtracts the start time from now.
+
+
+		};
 
 
 	}, [ NOT_MOD_STR, worActBoo ] as const ); // What: Run Arguments. Why: The page can't read this file's variables. How: This hands in the module's address and whether a worker becomes active. // What: Type Assertion Note. Why: The page function destructures a pair of a string and a boolean. How: The as const keeps each element's own type.

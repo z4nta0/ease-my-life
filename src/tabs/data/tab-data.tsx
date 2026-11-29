@@ -201,8 +201,22 @@ function pisOptFun ( picModStr : string ) : { keyStr : string, labStr : string }
 		const ranLabStr = picModStr === 'ease-down' ? 'Shortest' : 'Soonest'; // What: Range Label String. Why: The Range sort's own label reads differently for ease-up vs ease-down, matching the item editor's own Soonest/Shortest wording. How: This picks 'Shortest' for ease-down, 'Soonest' otherwise.
 
 
-		sorOptArr.push( { keyStr : 'count-asc', labStr : 'Charge (Low to High)' }, { keyStr : 'count-desc', labStr : 'Charge (High to Low)' } );                 // What: Charge Options Push. Why: Ease modes reuse the generic count field to mean charge. How: This appends both charge sort directions.
-		sorOptArr.push( { keyStr : 'range-asc', labStr : `${ ranLabStr } (Low to High)` }, { keyStr : 'range-desc', labStr : `${ ranLabStr } (High to Low)` } ); // What: Range Options Push. Why: Ease modes also expose their own soonest/latest band as a sortable Range value. How: This appends both range sort directions, labeled per ranLabStr.
+		sorOptArr.push( { keyStr : 'count-asc', labStr : 'Charge (Low to High)' }, { keyStr : 'count-desc', labStr : 'Charge (High to Low)' } ); // What: Charge Options Push. Why: Ease modes reuse the generic count field to mean charge. How: This appends both charge sort directions.
+		sorOptArr.push( { // What: Range Options Push. Why: Ease modes also expose their own soonest/latest band as a sortable Range value. How: This appends both range sort directions, labeled per ranLabStr.
+
+
+			keyStr : 'range-asc',                   // What: Ascending Range Key. Why: The sort needs its own key. How: This names the low-to-high range sort.
+			labStr : `${ ranLabStr } (Low to High)` // What: Ascending Range Label. Why: The list shows the sort by its label. How: This builds it from the range label.
+
+
+		}, { // What: Descending Range Option. Why: The sort also runs high to low. How: This adds the second option object.
+
+
+			keyStr : 'range-desc',                  // What: Descending Range Key. Why: The sort needs its own key. How: This names the high-to-low range sort.
+			labStr : `${ ranLabStr } (High to Low)` // What: Descending Range Label. Why: The list shows the sort by its label. How: This builds it from the range label.
+
+
+		} );
 
 
 	}
