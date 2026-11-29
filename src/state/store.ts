@@ -600,7 +600,17 @@ function undEntFun ( curStaObj : StaAppTyp, entIdeStr : string ) : { curEntObj :
 
 
 
-	return { curEntObj, nexIteArr : curStaObj.items, nexLogArr : curStaObj.pickLog || [], nexPicArr : curStaObj.pickers }; // What: Unchanged Lists Return. Why: An entry that was never completed has nothing to undo. How: This returns the entry with the current items, pick log (defaulting to []), and pickers.
+	return { // What: Unchanged Lists Return. Why: An entry that was never completed has nothing to undo. How: This returns the entry with the current items, pick log (defaulting to []), and pickers.
+
+
+		curEntObj, // What: Current Entry Object. Why: The entry comes back unchanged. How: This returns it as is.
+
+		nexIteArr : curStaObj.items,         // What: Next Item Array. Why: Nothing changed, so the items stay. How: This returns the current items.
+		nexLogArr : curStaObj.pickLog || [], // What: Next Log Array. Why: Nothing changed, so the pick log stays. How: This returns the current pick log, or an empty one.
+		nexPicArr : curStaObj.pickers        // What: Next Picker Array. Why: Nothing changed, so the pickers stay. How: This returns the current pickers.
+
+
+	};
 
 
 }

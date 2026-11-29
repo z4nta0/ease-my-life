@@ -251,7 +251,21 @@ function cldBacFun ( uidValStr : string ) : SynBacTyp {
 				const cmtNowBoo = ( curManObj ? curManObj.rev : 0 ) === basRevNum;           // What: Commit Now Boolean. Why: An upload built on an older revision must not land. How: This is true when the cloud is still at basRevNum.
 
 
-				if ( cmtNowBoo ) traCurObj.set( manRefObj, { ...manNewObj, prior : curManObj ? curManObj.docs : {} } ); // What: Manifest Commit. Why: The new versions become the cloud copy. How: This writes the manifest, keeping the replaced hashes as prior.
+				if ( cmtNowBoo ) { // What: Manifest Commit. Why: The new versions become the cloud copy. How: This writes the manifest, keeping the replaced hashes as prior.
+
+
+					traCurObj.set( manRefObj, { // What: Manifest Set Call. Why: The manifest records the new versions. How: This writes the new manifest with the replaced hashes as prior.
+
+
+						...manNewObj, // What: New Manifest Spread. Why: The manifest starts from the new versions. How: This spreads the new manifest in.
+
+						prior : curManObj ? curManObj.docs : {} // What: Prior Documents Value. Why: Cleanup needs the replaced hashes. How: This keeps the old manifest's documents, or none.
+
+
+					} );
+
+
+				}
 
 
 

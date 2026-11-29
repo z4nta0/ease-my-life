@@ -638,7 +638,26 @@ function WelTouCom ( { actIdeStr, actStoObj, selTabFun, staAppObj } : WtcProTyp 
 
 					selTabFun( 'settings' ); // What: Settings Switch Call. Why: Signing in and importing both live on the Settings tab. How: This switches to it.
 
-					window.requestAnimationFrame( () => window.requestAnimationFrame( () => document.querySelector( '[data-element-name-hook~="setAccSec"]' )?.scrollIntoView( { behavior : scrBehFun(), block : 'start' } ) ) ); // What: Account Scroll Call. Why: The person lands on Sign in, with Import just above. How: This waits two frames for the tab to render, then scrolls the Account section into view, instantly under reduced motion.
+					window.requestAnimationFrame( () => { // What: Account Scroll Call. Why: The person lands on Sign in, with Import just above. How: This waits two frames for the tab to render, then scrolls the Account section into view, instantly under reduced motion.
+
+
+						window.requestAnimationFrame( () => { // What: Inner Frame Call. Why: The tab needs a second frame to finish rendering the Account section. How: This runs the scroll one frame after the first.
+
+
+							document.querySelector( '[data-element-name-hook~="setAccSec"]' )?.scrollIntoView({ // What: Scroll Into View Call. Why: The person lands on Sign in. How: This scrolls the Account section to the top of the view.
+
+
+								behavior : scrBehFun(), // What: Scroll Behavior Value. Why: The scroll jumps instead of gliding under reduced motion. How: This reads the behavior function.
+								block    : 'start'      // What: Scroll Block Value. Why: The section's top should reach the view's top. How: This aligns its start.
+
+
+							});
+
+
+						} );
+
+
+					} );
 
 
 				} }

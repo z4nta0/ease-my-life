@@ -865,7 +865,16 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 
 
 
-		wriMetFun( { ...reaMetFun( accCurRef.current.uidStr ), changedAt : Date.now(), uid : accCurRef.current.uidStr } ); // What: Change Time Save. Why: A conflict goes to the side that changed last. How: This records now as this device's last change.
+		wriMetFun({ // What: Change Time Save. Why: A conflict goes to the side that changed last. How: This records now as this device's last change.
+
+
+			...reaMetFun( accCurRef.current.uidStr ), // What: Meta Spread. Why: The record keeps its other fields. How: This spreads this device's current sync record in.
+
+			changedAt : Date.now(),              // What: Changed At Value. Why: A conflict goes to the side that changed last. How: This stamps now.
+			uid       : accCurRef.current.uidStr // What: Account UID Value. Why: The record belongs to this account only. How: This reads the signed-in account's UID.
+
+
+		});
 
 		idlStaFun(); // What: Wait Start Call. Why: The change syncs two minutes after the last one. How: This restarts the wait and reports it to the update handling.
 
