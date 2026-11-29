@@ -148,7 +148,7 @@
 
 
 	pointer-events : none;
-	z-index        : 16; /* What: Exiting Bar Stack Level. Why: The ghost of the old tab bar plays its exit over the new bar. How: 16 keeps it above the rest of the page where its placement sets no level of its own, since the bottom, top, and narrow side rules set theirs later in the cascade. */
+	z-index        : 16;   /* What: Exiting Bar Stack Level. Why: The ghost of the old tab bar plays its exit over the new bar. How: 16 keeps it above the rest of the page where its placement sets no level of its own, since the bottom, top, and narrow side rules set theirs later in the cascade. */
 
 
 }

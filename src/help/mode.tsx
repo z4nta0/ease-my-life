@@ -426,9 +426,10 @@ function HelOveCom ( { actModBoo, helIteArr, onCloAllFun } : HocProTyp ) : React
 				return { // What: Chrome Item Return. Why: cliChrFun reads every one of these fields per chrome item. How: This carries the element, rect and selector through, resolving the side.
 
 
-					chrDomEle,                                                            // What: Chrome DOM Element. Why: cliChrFun checks whether a target sits inside this element. How: This passes the matched element through unchanged.
-					chrRecObj,                                                            // What: Chrome Rect Object. Why: cliChrFun clips targets against this rect. How: This passes the rect measured above.
-					chrSelStr,                                                            // What: Chrome Selector String. Why: cliChrFun looks this selector up in CHR_PRI_OBJ. How: This passes the selector through unchanged.
+					chrDomEle, // What: Chrome DOM Element. Why: cliChrFun checks whether a target sits inside this element. How: This passes the matched element through unchanged.
+					chrRecObj, // What: Chrome Rect Object. Why: cliChrFun clips targets against this rect. How: This passes the rect measured above.
+					chrSelStr, // What: Chrome Selector String. Why: cliChrFun looks this selector up in CHR_PRI_OBJ. How: This passes the selector through unchanged.
+
 					chrSidStr : chrSidStr === 'auto' ? detEdgFun( chrRecObj ) : chrSidStr // What: Chrome Side String. Why: Only the tab bar's own side varies at runtime. How: This resolves 'auto' via detEdgFun, otherwise keeps the fixed side.
 
 
@@ -1088,7 +1089,6 @@ function HelOveCom ( { actModBoo, helIteArr, onCloAllFun } : HocProTyp ) : React
 
 					const curRecObj = recMapObj[ curIdeStr ];                     // What: Current Rect Object. Why: The badge's own position and its title function (if any) both need this id's own current rect. How: This reads curIdeStr straight out of recMapObj.
 					const badRecObj = badRecFun( curRecObj, !!curIteObj.groStr ); // What: Badge Rect Object. Why: The badge itself renders at its own anchor point, not at the highlighted target's own position. How: This calls badRecFun, centering only when this item is part of a column group.
-
 					const badLabStr = typeof curIteObj.titStr === 'function' ? curIteObj.titStr( curRecObj ) : ( typeof curIteObj.titStr === 'string' ? curIteObj.titStr : 'More info' ); // What: Badge Label String. Why: The badge's own accessible name should reflect a dynamic title (e.g. a row's own live name) when curIteObj.titStr is a function. How: This calls curIteObj.titStr with curRecObj when it is a function, uses it directly when it is a string, otherwise falls back to a generic label.
 
 
@@ -1129,7 +1129,6 @@ function HelOveCom ( { actModBoo, helIteArr, onCloAllFun } : HocProTyp ) : React
 								const offBotBoo = badRecObj.top + badRecObj.height > window.innerHeight; // What: Off Bottom Boolean. Why: A badge below the viewport can't be seen either. How: This checks its bottom edge.
 
 
-
 								if ( !offTopBoo && !offBotBoo ) return; // What: On Screen Guard. Why: A visible badge needs no scrolling. How: This returns early.
 
 
@@ -1145,13 +1144,7 @@ function HelOveCom ( { actModBoo, helIteArr, onCloAllFun } : HocProTyp ) : React
 
 
 							} }
-						>{ /* What: Help Badge Button Element. Why: This is the actual clickable "i" marker opening/closing this target's own tip. How: This marks itself open via data-badge-open-active while opeIdeStr === curIdeStr and toggles opeIdeStr when clicked. Its data-element-name-hook is read by help mode and the test suites. */ }
-
-
-							i
-
-
-						</button>
+						>i</button> // What: Help Badge Button Element. Why: This is the actual clickable "i" marker opening/closing this target's own tip. How: This marks itself open via data-badge-open-active while opeIdeStr === curIdeStr and toggles opeIdeStr when clicked. Its data-element-name-hook is read by help mode and the test suites.
 
 
 					);

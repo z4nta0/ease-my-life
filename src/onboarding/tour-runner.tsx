@@ -1440,7 +1440,6 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 	// #endregion priActFun
 
 
-
 	priActRef.current = priActFun; // What: Primary Action Reference Sync. Why: The click-guard effect above only ever reads priActRef.current, never priActFun directly, so this must stay current every render. How: This assigns the freshly-closed-over priActFun into priActRef.current.
 
 	// #endregion Step Navigation Actions

@@ -447,7 +447,7 @@ const NAM_STE_OBJ = { // What: Name Step Object. Why: This step highlights the c
 	titStr : 'Give it a name', // What: Title String. Why: This step's own coach card needs a heading naming what it does. How: GuiTouCom renders this as the step's own heading text.
 
 	bodEle : <>This is the <b>name of the picker</b> and should be descriptive of the types of items contained in its list of items. We’ve already filled this out for you but feel free to customize it to whatever you’d prefer.</>, // What: Body Element. Why: This step's own coach card needs a plain description of what the Name field is for. How: GuiTouCom renders this as the step's own descriptive paragraph, written as JSX so specific phrases can be bolded.
-	selStr : '[data-element-name-hook~="picFieDiv"] :is([data-element-name-hook~="forFieDiv"], [data-element-name-hook~="forFieFie"]):first-child' // What: Selector String. Why: This step highlights the Name field's whole group. How: GuiTouCom spotlights whatever this selector matches.
+	selStr : '[data-element-name-hook~="picFieDiv"] :is([data-element-name-hook~="forFieDiv"], [data-element-name-hook~="forFieFie"]):first-child'                                                                                     // What: Selector String. Why: This step highlights the Name field's whole group. How: GuiTouCom spotlights whatever this selector matches.
 
 
 };
