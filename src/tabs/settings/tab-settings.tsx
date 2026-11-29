@@ -1050,12 +1050,12 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 
-	const hasPicBoo = ( staAppObj.pickers || [] ).length > 0;        // What: Has Picker Boolean. Why: Any picker is data that Export and Reset can act on. How: This checks staAppObj.pickers for at least 1 entry, treating a missing array as empty.
-	const hasIteBoo = ( staAppObj.items || [] ).length > 0;          // What: Has Item Boolean. Why: Any item is data that Export and Reset can act on. How: This checks staAppObj.items for at least 1 entry, treating a missing array as empty.
-	const hasConBoo = ( staAppObj.conditionals || [] ).length > 0;   // What: Has Conditional Boolean. Why: Any conditional is data that Export and Reset can act on. How: This checks staAppObj.conditionals for at least 1 entry, treating a missing array as empty.
-	const hasTasBoo = ( staAppObj.tasks || [] ).length > 0;          // What: Has Task Boolean. Why: Any reminder is data that Export and Reset can act on. How: This checks staAppObj.tasks for at least 1 entry, treating a missing array as empty.
-	const hasPclBoo = ( staAppObj.pickLog || [] ).length > 0;        // What: Has Pick-Log Boolean. Why: Any pick history is data that Export and Reset can act on. How: This checks staAppObj.pickLog for at least 1 entry, treating a missing array as empty.
 	const hasCdlBoo = ( staAppObj.conditionalLog || [] ).length > 0; // What: Has Conditional-Log Boolean. Why: Any conditional history is data that Export and Reset can act on. How: This checks staAppObj.conditionalLog for at least 1 entry, treating a missing array as empty.
+	const hasConBoo = ( staAppObj.conditionals || [] ).length > 0;   // What: Has Conditional Boolean. Why: Any conditional is data that Export and Reset can act on. How: This checks staAppObj.conditionals for at least 1 entry, treating a missing array as empty.
+	const hasIteBoo = ( staAppObj.items || [] ).length > 0;          // What: Has Item Boolean. Why: Any item is data that Export and Reset can act on. How: This checks staAppObj.items for at least 1 entry, treating a missing array as empty.
+	const hasPclBoo = ( staAppObj.pickLog || [] ).length > 0;        // What: Has Pick-Log Boolean. Why: Any pick history is data that Export and Reset can act on. How: This checks staAppObj.pickLog for at least 1 entry, treating a missing array as empty.
+	const hasPicBoo = ( staAppObj.pickers || [] ).length > 0;        // What: Has Picker Boolean. Why: Any picker is data that Export and Reset can act on. How: This checks staAppObj.pickers for at least 1 entry, treating a missing array as empty.
+	const hasTasBoo = ( staAppObj.tasks || [] ).length > 0;          // What: Has Task Boolean. Why: Any reminder is data that Export and Reset can act on. How: This checks staAppObj.tasks for at least 1 entry, treating a missing array as empty.
 
 	const hasDatBoo = hasPicBoo || hasIteBoo || hasConBoo || hasTasBoo || hasPclBoo || hasCdlBoo; // What: Has Data Boolean. Why: Both the Export and Reset rows need to know whether there is actually anything to export/reset at all. How: This is true whenever any one of the 6 collections above is non-empty. // Something to reset? True if the user has created any pickers, items, conditionals, or reminders, or accrued any pick or conditional history; groups exist only through pickers, so hasPicBoo covers them.
 
@@ -1334,6 +1334,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 				setPenImpObj( null ); // What: Pending Import Clear. Why: A failed parse must not leave a stale pending confirmation around. How: This clears penImpObj back to null.
 
 				setImpMesObj( { okaBoo : false, texStr : 'That file couldn’t be read as a backup.' } ); // What: Import Failure Message. Why: The user needs to know clearly that this specific file did not work. How: This sets impMesObj to a fixed failure message.
+
 
 				if ( impButRef.current ) impButRef.current.focus(); // What: Import Button Focus Call. Why: Focus should return to a real, actionable control after a failed read. How: This focuses impButRef's own current element, if mounted.
 
