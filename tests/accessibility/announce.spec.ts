@@ -229,11 +229,11 @@ test( "the reminder form's status region is empty on load and fills once a remin
 
 	// #region Reminder Add Steps
 
-	await curPagObj.locator( '[data-element-name-hook~="remAddBut"]' ).click();                      // What: Add Open Call. Why: The form opens from the Reminders header. How: This presses its add button.
+	await curPagObj.locator( '[data-element-name-hook~="remAddBut"]' ).click(); // What: Add Open Call. Why: The form opens from the Reminders header. How: This presses its add button.
 
 	await curPagObj.locator( '[data-element-name-hook~="addNamInp"]' ).fill( 'Announced Reminder' ); // What: Name Fill Call. Why: A reminder needs a name to save. How: This types one.
 
-	await curPagObj.locator( '[data-element-name-hook~="remSavBut"]' ).click();                      // What: Add Save Call. Why: The note shows once the reminder is added. How: This saves it.
+	await curPagObj.locator( '[data-element-name-hook~="remSavBut"]' ).click(); // What: Add Save Call. Why: The note shows once the reminder is added. How: This saves it.
 
 	// #endregion Reminder Add Steps
 
