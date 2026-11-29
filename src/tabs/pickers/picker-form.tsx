@@ -69,7 +69,7 @@ import type { PicForTyp } from '../../core/data-model.ts'; // What: Picker Form 
 
 // #region Components
 
-type TwcProTyp = { 'data-element-name-hook' : string, className : string, disHelEle : React.ReactNode, enaHelEle : React.ReactNode, ideValStr : string, labTexStr : string, onClick : () => void, value : boolean }; // What: Toggle-Row-Component Props Type. Why: Each toggle row names its own wrapper, id, label, and help wording, and shows and flips its own setting. How: This types TogRowCom's props.
+type TwcProTyp = { className : string, 'data-element-name-hook' : string, disHelEle : React.ReactNode, enaHelEle : React.ReactNode, ideValStr : string, labTexStr : string, onClick : () => void, value : boolean }; // What: Toggle-Row-Component Props Type. Why: Each toggle row names its own wrapper, id, label, and help wording, and shows and flips its own setting. How: This types TogRowCom's props.
 
 // #region TogRowCom
 
@@ -84,9 +84,9 @@ type TwcProTyp = { 'data-element-name-hook' : string, className : string, disHel
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
+ * @param props.className              - Class Name: The row's own class.
  * @param props.data-element-name-hook - Data Element Name Hook: The row's own
  *                                       identity hook, forwarded onto it.
- * @param props.className              - Class Name: The row's own class.
  * @param props.disHelEle              - Disabled Help Element: The help
  *                                       wording while the setting is off.
  * @param props.enaHelEle              - Enabled Help Element: The help
@@ -108,7 +108,7 @@ type TwcProTyp = { 'data-element-name-hook' : string, className : string, disHel
  *
 */
 
-function TogRowCom ( { 'data-element-name-hook' : hooNamStr, className, disHelEle, enaHelEle, ideValStr, labTexStr, onClick, value } : TwcProTyp ) : React.JSX.Element {
+function TogRowCom ( { className, 'data-element-name-hook' : hooNamStr, disHelEle, enaHelEle, ideValStr, labTexStr, onClick, value } : TwcProTyp ) : React.JSX.Element {
 
 
 	return (
@@ -1283,8 +1283,6 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 					<span className={ cssModObj.steLinSpa } />{ /* What: Step Line Span Element. Why: The two step buttons need a visible connecting line between them. How: This is a purely decorative element, styled entirely via CSS. */ }
 
-
-
 					<button
 						className={ cssModObj.iteSteBut }
 
@@ -1323,14 +1321,10 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 
 					<p className={ cssModObj.steHinPar }>{ /* What: Step Hint Paragraph Element. Why: A first-time user needs a plain-language orientation before the fields below. How: This shows a slightly different phrasing for edit versus create. */ }
-
-
 						{ isaEdiBoo // What: Edit Mode Check. Why: Editing and creating need different intro text. How: This picks one of the two paragraphs below based on isaEdiBoo.
 							? <React.Fragment>Pickers are the heart of the Ease My Life app. They are small machines that each choose one item for you from a list, e.g. a chore to do, a meal to make, a way to wind down. Adjust its name, group, how it should pick and when it should run below.</React.Fragment>                                                                // What: Editing Intro Fragment. Why: An existing picker's own intro reads slightly differently since it's being adjusted rather than created for the first time. How: This renders while isaEdiBoo is true.
 							: <React.Fragment>Pickers are the heart of the Ease My Life app. They are small machines that each choose one item for you from a list, e.g. a chore to do, a meal to make, a way to wind down. Give it a name, attach a group, choose how it should pick and when it should run. You&rsquo;ll fill its list of items in the next step.</React.Fragment> // What: Create Intro Fragment. Why: A brand-new picker's own intro needs to set up the next Items step too. How: This renders while isaEdiBoo is false.
 						}
-
-
 					</p>
 
 
@@ -1418,11 +1412,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 										} }
 									>{ /* What: Group Chip Button Element. Why: Tapping an existing group chip should select it and close the new-group sub-form. How: This clears addGroBoo and writes curGroStr into selGroStr. */ }
-
-
 										{ curGroStr }{ /* What: Chip Name Expression. Why: Every group chip needs its own visible label. How: This renders curGroStr. */ }
-
-
 									</button>
 
 
@@ -2043,16 +2033,12 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 
 					<p className={ cssModObj.steHinPar }>{ /* What: Step Hint Paragraph Element. Why: A first-time user needs to be reminded which picker/mode they're building items for. How: This renders the live-typed name (or a fallback) and the chosen mode's own label. */ }
-
-
 						This is the list of items that your
 						{ ' ' }{ newNamStr.trim() ? `“${ newNamStr.trim() }”` : 'this picker' }{ /* What: Picker Name Phrase. Why: The hint should name the picker being built, with a plain fallback while the name is empty. How: This renders the trimmed name in curly quotes, or "this picker" when it is blank. */ } picker chooses from.
 						Each time it runs it picks one of these items, following the
 						{ ' ' }&ldquo;{ SED_NAM_OBJ.MOD_DEF_OBJ[ selModStr ].labStr }&rdquo; rule that you chose. You will need
 						to add at least 2 items before you can finish creating this picker. You
 						can always add, edit or remove items later.
-
-
 					</p>
 
 					{ selModStr === 'random' && ( // What: Random Note Check. Why: Only Truly Random has literally nothing extra to explain about its own items. How: This renders the note only for that mode.
