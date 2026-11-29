@@ -340,7 +340,6 @@ test( 'a cloud copy saved by a newer schema is left alone', async () => { // Wha
 	const fakBacObj = fakBacFun(); // What: Fake Backend Object. Why: The flow edits the stored manifest. How: This creates one.
 
 
-
 	await synRunFun( fakBacObj, staBuiFun( 'Dishes', [] ), 1000, null, TOD_DAY_STR ); // What: First Upload. Why: The cloud needs a manifest to mark. How: This uploads a state.
 
 
@@ -371,10 +370,7 @@ test( 'a commit deletes the version two revisions old and keeps the versions the
 
 	// #region Revision Syncs
 
-	const fakBacObj = fakBacFun(); // What: Fake Backend Object. Why: The flow reads its stored versions. How: This creates one.
-
-
-
+	const fakBacObj = fakBacFun();                                                                                      // What: Fake Backend Object. Why: The flow reads its stored versions. How: This creates one.
 	const oneResObj = await synRunFun( fakBacObj, staBuiFun( 'Dishes', [] ), 1000, null, TOD_DAY_STR );                 // What: One Result Object. Why: The first revision stores core's first version. How: This syncs it.
 	const oneHasStr = fakBacObj.manCurFun()!.docs.core;                                                                 // What: One Hash String. Why: The first version's key is checked later. How: This reads core's hash from the manifest. // What: Non-Null Note. Why: The first sync committed a manifest. How: The ! tells TypeScript it exists.
 	const oneKeyArr = [ ...fakBacObj.verKeySet ];                                                                       // What: One Key Array. Why: After one revision only core's first version is stored. How: This lists the stored keys.

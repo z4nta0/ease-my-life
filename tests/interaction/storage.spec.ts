@@ -195,13 +195,10 @@ const cheSurFun = async ( curPagObj : Page, holNamStr : string, logCouNum : numb
 		await relAppFun( curPagObj, null ); // What: Healthy Relaunch Call. Why: The lost data used to vanish on a normal launch. How: This relaunches without a fault.
 
 
-
 		const savStaObj = await waiStaFun( curPagObj, ( staAppObj ) => staAppObj.holidays.custom.some( ( cusHolObj ) => cusHolObj.name === holNamStr ), `holiday kept in IndexedDB, launch ${ lauIndNum }` ); // What: Saved State Object. Why: IndexedDB must hold the holiday. How: This waits until its custom list includes holNamStr.
 
 
 		expect( savStaObj.pickLog.length, `pick log kept, launch ${ lauIndNum }` ).toBeGreaterThanOrEqual( logCouNum ); // What: Pick Log Assertion. Why: Recovering the holiday must not cost any Stats history. How: This expects at least the backup's rows.
-
-
 
 		await selTabFun( curPagObj, 'settings' ); // What: Tab Switch Call. Why: The holiday is listed on the Settings tab. How: This switches to it.
 
@@ -341,8 +338,6 @@ test( 'a holiday added while IndexedDB hangs survives the next launches', async 
 
 	await addHolFun( curPagObj, 'Hung Boot Holiday' ); // What: Holiday Add Call. Why: This is the change that used to be lost. How: This adds the holiday and waits for the mirror.
 
-
-
 	await cheSurFun( curPagObj, 'Hung Boot Holiday', logCouNum ); // What: Survival Check Call. Why: The holiday and the history must both survive. How: This relaunches normally twice and checks both.
 
 
@@ -361,8 +356,6 @@ test( 'a holiday added while IndexedDB is slow survives the next launches', asyn
 	await addHolFun( curPagObj, 'Slow Boot Holiday' ); // What: Holiday Add Call. Why: This is the change that used to be lost. How: This adds the holiday and waits for the mirror.
 
 	expect( ( await reaStaFun( curPagObj ) )!.pickLog.length, 'pick log kept during the slow launch' ).toBeGreaterThanOrEqual( logCouNum ); // What: Mid-Session Log Assertion. Why: The late IndexedDB boot used to save the mirror's empty pick log over the history. How: This expects IndexedDB to still hold the backup's rows. // What: Non-Null Note. Why: IndexedDB already holds the backup. How: The ! tells TypeScript a state exists.
-
-
 
 	await cheSurFun( curPagObj, 'Slow Boot Holiday', logCouNum ); // What: Survival Check Call. Why: The holiday and the history must both survive. How: This relaunches normally twice and checks both.
 
@@ -386,7 +379,6 @@ test( 'the persistence prompt key survives the boot sweep of old storage', async
 
 
 	await relAppFun( curPagObj, null ); // What: Healthy Relaunch Call. Why: The sweep runs on a clean IndexedDB boot. How: This relaunches with no fault.
-
 
 
 	const keyValArr = await curPagObj.evaluate( () => [ localStorage.getItem( 'easemylife.persistasked' ), localStorage.getItem( 'easemylife.v1' ) ] ); // What: Key Value Array. Why: Both keys are checked after the sweep. How: This reads the prompt key and the dead key.
@@ -416,9 +408,6 @@ test( 'the notification keys survive the boot sweep of old storage', async ( { p
 
 
 	await relAppFun( curPagObj, null ); // What: Healthy Relaunch Call. Why: The sweep runs on a clean IndexedDB boot. How: This relaunches with no fault.
-
-
-
 
 
 	const keyValArr = await curPagObj.evaluate( () => [ localStorage.getItem( 'easemylife.notifyasked' ), localStorage.getItem( 'easemylife.notifiedday' ), localStorage.getItem( 'easemylife.v1' ) ] ); // What: Key Value Array. Why: All three keys are checked after the sweep. How: This reads both notification keys and the dead key.
