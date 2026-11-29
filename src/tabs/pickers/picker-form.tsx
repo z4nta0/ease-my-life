@@ -126,6 +126,7 @@ function TogRowCom ( { 'data-element-name-hook' : hooNamStr, className, disHelEl
 
 				<label
 					className={ cssModObj.forLabLab }
+
 					htmlFor={ ideValStr }
 				>{ labTexStr }</label>{ /* What: Form Label Label Element. Why: The switch below needs an associated, readable label. How: This is linked to the switch through ideValStr. */ }
 
@@ -327,6 +328,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 	const locDowNum = cadCurObj.cadence === 'weekly' ? cadCurObj.anchorDow : null;                                   // What: Locked Day-Of-Week Number. Why: Weekly cadence pins its anchor day ON in the Days control (and blocks the presets from dropping it), so the two controls can't contradict each other. How: This is the anchor day while weekly, otherwise null.
 
 
+
 	const witLocFun = ( dayInpArr : number[] ) => CAD_NAM_OBJ.enfWeeFun( { ...cadCurObj, daysOfWeek : dayInpArr } ); // What: With Locked Function. Why: Every preset button below needs to apply the same locked-day enforcement the effect below already applies to manual edits. How: This calls the shared CAD_NAM_OBJ helper with the candidate days merged into the current cadence.
 
 
@@ -443,7 +445,8 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 
 			raiCurEle.removeEventListener( 'scroll', updRaiFun ); // What: Scroll Unsubscribe Call. Why: The listener must not outlive this rail. How: This removes updRaiFun from raiCurEle.
-			resObsObj.disconnect();                               // What: Observer Disconnect Call. Why: The observer must not outlive this rail either. How: This disconnects resObsObj.
+
+			resObsObj.disconnect(); // What: Observer Disconnect Call. Why: The observer must not outlive this rail either. How: This disconnects resObsObj.
 
 
 		};
@@ -463,9 +466,9 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 		const raiCurEle = raiNodRef.current; // What: Rail Current Element. Why: The scroll call below needs the actual live DOM node. How: This reads raiNodRef.current once.
 
+		const newSelBoo = conSelStr === 'new'; // What: New Selected Boolean. Why: The 'new' pill already sits at the rail's start. How: This checks conSelStr is 'new'.
 		const notRaiBoo = !raiCurEle;          // What: Not Rail Boolean. Why: An unmounted rail has nothing to scroll. How: This negates raiCurEle.
 		const notSelBoo = conSelStr == null;   // What: Not Selected Boolean. Why: With nothing selected there's no pill to scroll to. How: This checks conSelStr is null or undefined.
-		const newSelBoo = conSelStr === 'new'; // What: New Selected Boolean. Why: The 'new' pill already sits at the rail's start. How: This checks conSelStr is 'new'.
 
 		const skiScrBoo = notRaiBoo || notSelBoo || newSelBoo; // What: Skip Scroll Boolean. Why: Any one of these means there's no real selection to scroll to. How: This ORs the 3 checks above.
 
@@ -1708,6 +1711,8 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 												icoNamStr='pluEle'
 												sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
 											/>{ /* What: Icon SVG Component. Why: The new-conditional pill needs a recognizable "add" glyph. How: This renders the 'pluEle' icon at a fixed size. */ }
+
+
 
 											<span className={ cssModObj.conNamSpa }>Add New Conditional</span>{ /* What: Conditional Name Span Element. Why: The new-conditional pill needs its own visible label. How: This renders the literal text "Add New Conditional". */ }
 

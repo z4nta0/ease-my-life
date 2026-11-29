@@ -644,6 +644,7 @@
 
 
 }
+
 @keyframes titWorSpaSpringBounce { /* What: Title Word Span Spring Bounce Keyframes. Why: The last word bounces into place. How: This lifts, overshoots, and settles its scale. */
 
 
@@ -896,6 +897,7 @@
 
 
 }
+
 @keyframes rinNumSpaCompleteBounce { /* What: Ring Number Span Complete Bounce Keyframes. Why: The count swells bigger for the finished day. How: This overshoots its scale in the accent and settles. */
 
 
@@ -1025,6 +1027,7 @@
 
 
 }
+
 @keyframes rinGloItaCompleteFade { /* What: Ring Glow Italic Complete Fade Keyframes. Why: The glow blooms wider for the finished day. How: This raises its opacity while scaling it well past the ring. */
 
 
@@ -1228,6 +1231,7 @@
 
 
 }
+
 @keyframes ediBanDivCloseFadeOut { /* What: Edit Banner Div Close Fade Out Keyframes. Why: The banner fades and folds its space shut. How: This fades it up while collapsing its height, margin, and padding. */
 
 
@@ -1338,12 +1342,12 @@
 	align-self      : start;
 	display         : flex;
 	flex-direction  : column;
-	gap             : var( --spa-ver-m03 );                                                                                                     /* Spacing Vertical Base Minus 3 ~= 6.268px */
+	gap             : var( --spa-ver-m03 );                                                                     /* Spacing Vertical Base Minus 3 ~= 6.268px */
 	max-height      : calc( 100dvh - var( --tod-hea-hei, calc( var( --ver-rhy-p09 ) * 1rem ) ) - var( --spa-ver-bas ) - var( --spa-ver-p07 ) ); /* Today Header Height, set by its parent, falling back to Vertical Rhythm Base Plus 9 ~= 183.074px, Spacing Vertical Base ~= 14.572px, Spacing Vertical Base Plus 7 ~= 104.323px */ /* What: Rail Maximum Height. Why: The sticky rail should end where the page content's own bottom clearance does, so it stays clear of the floating tab bar. How: This subtracts the header, the rail's gap below it, and the p07 bottom clearance from the viewport height. */
 	overflow-y      : auto;
 	position        : sticky;
 	scrollbar-width : none;
-	top             : calc( var( --tod-hea-hei, calc( var( --ver-rhy-p09 ) * 1rem ) ) + var( --spa-ver-bas ) );                                 /* Today Header Height, set by its parent, falling back to Vertical Rhythm Base Plus 9 ~= 183.074px, Spacing Vertical Base ~= 14.572px */
+	top             : calc( var( --tod-hea-hei, calc( var( --ver-rhy-p09 ) * 1rem ) ) + var( --spa-ver-bas ) ); /* Today Header Height, set by its parent, falling back to Vertical Rhythm Base Plus 9 ~= 183.074px, Spacing Vertical Base ~= 14.572px */
 
 
 }
@@ -1364,22 +1368,22 @@
 		--fad-lef-off : var( --fad-edg-off );                /* Fade Edge Offset ~= 33.876px */ /* What: Fade Left Offset. Why: The left edge fades until the row reaches its start. How: The mask reads this, and the data-scroll-start-active rule below zeroes it. */
 		--fad-rig-off : var( --fad-edg-off );                /* Fade Edge Offset ~= 33.876px */ /* What: Fade Right Offset. Why: The right edge fades until the row reaches its end. How: The mask reads this, and the data-scroll-end-active rule below zeroes it. */
 
-		-webkit-backdrop-filter : blur( calc( var( --ver-rhy-p01 ) * 1rem ) ) saturate( var( --cdn-pow-001 ) );                                                      /* Vertical Rhythm Base Plus 1 ~= 19.304px, Core-Design-Number to the Power of 1 ~= 1.325 */
+		-webkit-backdrop-filter : blur( calc( var( --ver-rhy-p01 ) * 1rem ) ) saturate( var( --cdn-pow-001 ) ); /* Vertical Rhythm Base Plus 1 ~= 19.304px, Core-Design-Number to the Power of 1 ~= 1.325 */
 		-webkit-mask-image      : linear-gradient( to right, transparent 0, #000 var( --fad-lef-off ), #000 calc( 100% - var( --fad-rig-off ) ), transparent 100% ); /* Fade Left Offset ~= 33.876px, Fade Right Offset ~= 33.876px */
-		backdrop-filter         : blur( calc( var( --ver-rhy-p01 ) * 1rem ) ) saturate( var( --cdn-pow-001 ) );                                                      /* Vertical Rhythm Base Plus 1 ~= 19.304px, Core-Design-Number to the Power of 1 ~= 1.325 */
-		background              : oklch( from var( --bac-pag-col ) l c h / 0.92 );              /* Background Page Color = oklch( 0.985 0.003 240 ) */
-		border-bottom           : var( --bor-wid-sma ) solid var( --bor-mai-col );              /* Border Width Small ~= 0.499px, Border Main Color = oklch( 0.91 0.005 240 ) */
+		backdrop-filter         : blur( calc( var( --ver-rhy-p01 ) * 1rem ) ) saturate( var( --cdn-pow-001 ) ); /* Vertical Rhythm Base Plus 1 ~= 19.304px, Core-Design-Number to the Power of 1 ~= 1.325 */
+		background              : oklch( from var( --bac-pag-col ) l c h / 0.92 );                              /* Background Page Color = oklch( 0.985 0.003 240 ) */
+		border-bottom           : var( --bor-wid-sma ) solid var( --bor-mai-col );                              /* Border Width Small ~= 0.499px, Border Main Color = oklch( 0.91 0.005 240 ) */
 		flex-direction          : row;
-		gap                     : var( --spa-hor-m03 );                                         /* Spacing Horizontal Base Minus 3 ~= 6.268px */
-		margin                  : 0 calc( var( --spa-hor-p01 ) * -1 );                          /* Spacing Horizontal Base Plus 1 ~= -19.304px */
+		gap                     : var( --spa-hor-m03 );                                                         /* Spacing Horizontal Base Minus 3 ~= 6.268px */
+		margin                  : 0 calc( var( --spa-hor-p01 ) * -1 );                                          /* Spacing Horizontal Base Plus 1 ~= -19.304px */
 		mask-image              : linear-gradient( to right, transparent 0, #000 var( --fad-lef-off ), #000 calc( 100% - var( --fad-rig-off ) ), transparent 100% ); /* Fade Left Offset ~= 33.876px, Fade Right Offset ~= 33.876px */
 		max-height              : none;
 		overflow-x              : auto;
 		overflow-y              : hidden;
-		padding                 : var( --spa-ver-bas ) var( --spa-hor-p01 );                    /* Spacing Vertical Base ~= 14.572px, Spacing Horizontal Base Plus 1 ~= 19.304px */
+		padding                 : var( --spa-ver-bas ) var( --spa-hor-p01 );                                    /* Spacing Vertical Base ~= 14.572px, Spacing Horizontal Base Plus 1 ~= 19.304px */
 		position                : sticky;
-		top                     : var( --tod-hea-hei, calc( var( --ver-rhy-p09 ) * 1rem ) );    /* Today Header Height, set by its parent, falling back to Vertical Rhythm Base Plus 9 ~= 183.074px */
-		z-index                 : 11;                                                           /* What: Pill Row Stack Level. Why: The sticky row has to stay over the cards but slide under the sticky header at 12. How: 11 sits between them. */
+		top                     : var( --tod-hea-hei, calc( var( --ver-rhy-p09 ) * 1rem ) );                    /* Today Header Height, set by its parent, falling back to Vertical Rhythm Base Plus 9 ~= 183.074px */
+		z-index                 : 11;                                                                           /* What: Pill Row Stack Level. Why: The sticky row has to stay over the cards but slide under the sticky header at 12. How: 11 sits between them. */
 
 
 	}
@@ -2026,7 +2030,7 @@
 	font                      : inherit;
 	padding                   : 0;
 	text-decoration           : underline;
-	text-decoration-thickness : 1px; /* What: Resting Underline Thickness. Why: The hover thickens the underline from this resting thickness. How: This sets it to the base border width. */ /* What: Literal Thickness Note. Why: WebKit doesn't snap an underline's thickness to whole pixels, so the base border width token draws two rows there. How: A literal 1px draws one row in all three engines. */
+	text-decoration-thickness : 1px;                  /* What: Resting Underline Thickness. Why: The hover thickens the underline from this resting thickness. How: This sets it to the base border width. */ /* What: Literal Thickness Note. Why: WebKit doesn't snap an underline's thickness to whole pixels, so the base border width token draws two rows there. How: A literal 1px draws one row in all three engines. */
 	text-underline-offset     : var( --spa-ver-m07 ); /* Spacing Vertical Base Minus 7 ~= 2.035px */
 	transition                : opacity var( --dur-tra-m02 ) var( --mot-sta-eas ), outline-offset var( --dur-tra-bas ) var( --mot-sta-eas ), outline-width var( --dur-tra-bas ) var( --mot-sta-eas ), text-decoration-thickness var( --dur-tra-m01 ) var( --mot-sta-eas ); /* Duration Transition Base Minus 2 ~= 89.9ms, Motion Standard Easing = ease, Duration Transition Base ~= 157.8ms, Duration Transition Base Minus 1 ~= 119.2ms */ /* What: Underline Thickness Transition. Why: The underline thickness has no transform or opacity equivalent. How: This eases text-decoration-thickness directly. */
 
@@ -2085,6 +2089,7 @@
 
 
 }
+
 .onbGenSpa { /* What: Onboarding Generate Span. Why: The onboarding card's Generate stand-in is the card's compact main action. How: This drops its height one rhythm step, shrinks its padding and gap, and fills it with the text color. */
 
 
@@ -2105,6 +2110,7 @@
 
 
 }
+
 .genLisSpa { /* What: Generate List Span. Why: The footer's Regenerate stand-in is an outlined action whose count keeps a steady width. How: This gives it a surface fill, a hairline border, and tabular numerals. */
 
 

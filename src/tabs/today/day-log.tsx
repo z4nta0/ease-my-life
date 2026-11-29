@@ -291,9 +291,9 @@ const forTimFun = ( isoTimStr : string | null ) => { // What: Format Time Functi
 const hasValFun = ( picModStr : string ) => { // What: Has Value Function. Why: PicBloCom needs to know whether a picker's own mode tracks a numeric value at all, since random/weighted modes have nothing to show in the At-generation/After columns. How: This is called with a picker's own mode string.
 
 
-	const easUpwBoo = picModStr === 'ease-up';   // What: Ease Upward Boolean. Why: This mode is one of the 3 that track a numeric value. How: This checks picModStr against the literal 'ease-up' mode key.
-	const easDowBoo = picModStr === 'ease-down'; // What: Ease Down Boolean. Why: This mode is one of the 3 that track a numeric value. How: This checks picModStr against the literal 'ease-down' mode key.
 	const dynModBoo = picModStr === 'dynamic';   // What: Dynamic Mode Boolean. Why: This mode is one of the 3 that track a numeric value. How: This checks picModStr against the literal 'dynamic' mode key.
+	const easDowBoo = picModStr === 'ease-down'; // What: Ease Down Boolean. Why: This mode is one of the 3 that track a numeric value. How: This checks picModStr against the literal 'ease-down' mode key.
+	const easUpwBoo = picModStr === 'ease-up';   // What: Ease Upward Boolean. Why: This mode is one of the 3 that track a numeric value. How: This checks picModStr against the literal 'ease-up' mode key.
 
 	const hasValBoo = easUpwBoo || easDowBoo || dynModBoo; // What: Has Value Boolean. Why: The caller only needs one combined answer, not the 3 individual mode checks. How: This is true whenever any one of the 3 value-tracking modes matched.
 
@@ -1274,6 +1274,8 @@ function PicBloCom ( { dayKeyStr, isaSupBoo, picRcdObj, staAppObj } : PlcProTyp 
 								icoKeyStr='mooEle'
 							/>{ /* What: Icon Set Component. Why: A moon glyph marks the picker as resting today. How: This draws the mooEle shape. */ }
 
+
+
 							Rested
 
 
@@ -1535,6 +1537,7 @@ function GroLogCom ( { groNamStr, onCloLogFun, staAppObj } : GlcProTyp ) : React
 	const dayKeyStr = isoDayFun();                                                                                                    // What: Day Key String. Why: The picker blocks below scope their pick-log lookups to today's own date key. How: This calls isoDayFun with no argument, defaulting to right now.
 	const groPicArr = staAppObj.pickers.filter( ( picRcdObj ) => ( picRcdObj.group || 'Other' ) === groNamStr && !picRcdObj.hidden ); // What: Group Picker Array. Why: This panel only ever shows the pickers actually belonging to this exact group. How: This filters staAppObj's own pickers down to a matching (or defaulted) group, excluding a hidden one.
 	const picOrdArr = ( staAppObj.pickerOrder && staAppObj.pickerOrder[ groNamStr ] ) || [];                                          // What: Picker Order Array. Why: The sort below needs this group's own saved manual order, if any. How: This reads staAppObj's own pickerOrder entry for groNamStr, or an empty array when there is none.
+
 
 	const sorPicArr = groPicArr.slice().sort( ( picOneObj, picTwoObj ) => { // What: Sorted Picker Array. Why: This panel renders pickers in the group's own saved order, not whatever order staAppObj.pickers happens to hold. How: This sorts a defensive copy of groPicArr by each picker's own position in picOrdArr.
 
@@ -1851,6 +1854,8 @@ function LogChiCom ( { onTogLogFun, open } : LccProTyp ) : React.JSX.Element {
 				icoKeyStr='logEle'
 			/>{ /* What: Icon Set Component. Why: The chip needs a small recognizable log glyph next to its own label. How: This renders IcoSetCom's own "log" shape. */ }
 
+
+
 			{ ' Log' }{ /* What: Chip Label Text. Why: The chip needs a plain visible label alongside its own icon. How: This renders the literal text " Log". */ }
 
 
@@ -1909,7 +1914,7 @@ function RemLogCom ( { onCloLogFun, staAppObj } : RlcProTyp ) : React.JSX.Elemen
 	const skiIdeSet = new Set( // What: Skipped Identifier Set. Why: The status below needs to know which tasks were manually skipped specifically today. How: This filters staAppObj's own reminderSkipLog down to today's own rows, then maps to their own taskId.
 
 
-		staAppObj.reminderSkipLog // What: Skip Log Source. Why: Every manual skip ever recorded is a candidate. How: This reads the skip log.
+		staAppObj.reminderSkipLog                                                               // What: Skip Log Source. Why: Every manual skip ever recorded is a candidate. How: This reads the skip log.
 			.filter( ( logRowObj ) => isoDayFun( new Date( logRowObj.skippedAt ) ) === dayKeyStr ) // What: Today Skip Filter. Why: Only a skip made on the anchor day counts. How: This keeps rows whose own skippedAt falls on dayKeyStr.
 			.map( ( logRowObj ) => logRowObj.taskId )                                              // What: Task ID Map. Why: The set only needs the skipped task ids. How: This maps each row to its own taskId.
 
