@@ -60,7 +60,6 @@ test.beforeEach( async ( { page : curPagObj } ) => { // What: Setup Hook. Why: E
 test.afterEach( () => { expect( errMesArr, errMesArr.join( '\n' ) ).toEqual( [] ); } ); // What: Error Check Hook. Why: A flow that logged an error failed even if it finished. How: This expects no errors.
 
 
-
 test( 'every scope and range shows its cards', async ( { page : curPagObj } ) => { // What: Scope And Range Test. Why: Every combination of controls must render. How: This walks each scope and range, checking each is selected and shows its headline cards.
 
 

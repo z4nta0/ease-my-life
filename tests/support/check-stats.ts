@@ -145,7 +145,15 @@ const expStaFun = ( staAppObj : StaAppTyp, todIsoStr : string, ranDayNum : numbe
 	let stkDayNum = 0;                                                                   // What: Streak Day Number. Why: The streak's running count. How: This starts at zero.
 
 
-	while ( ( dayAggMap.get( walDayStr )?.donNum ?? 0 ) > 0 ) { stkDayNum++; walDayStr = addDayFun( walDayStr, -1 ); } // What: Streak Walk Loop. Why: The streak is the run of days with something done. How: This counts back until a day without.
+	while ( ( dayAggMap.get( walDayStr )?.donNum ?? 0 ) > 0 ) { // What: Streak Walk Loop. Why: The streak is the run of days with something done. How: This counts back until a day without.
+
+
+		stkDayNum++; // What: Streak Day Increment. Why: Each counted day adds one to the streak. How: This increments stkDayNum.
+
+		walDayStr = addDayFun( walDayStr, -1 ); // What: Walk Day Step Back. Why: The next day to check is the one before. How: This moves walDayStr back one day.
+
+
+	}
 
 	// #endregion Streak Walk
 
@@ -228,8 +236,8 @@ const expStaFun = ( staAppObj : StaAppTyp, todIsoStr : string, ranDayNum : numbe
 		staStkStr : String( stkDayNum ),                                                             // What: Stats Streak String. Why: The streak is the run of active days. How: This is the walked count.
 
 		mosPicArr : [ ...iteCouMap.values() ].filter( ( couEntObj ) => couEntObj.couNum > 0 ).sort( ( oneEntObj, twoEntObj ) => twoEntObj.couNum - oneEntObj.couNum ).slice( 0, 5 ).map( ( couEntObj ) => `${ couEntObj.namStr } ${ couEntObj.couNum }` ), // What: Most Picked Array. Why: The card lists the five most picked items, ties in first-seen order. How: This sorts the counts stably and keeps the top five.
-		souCouArr : [ 'auto', 'reroll', 'manual' ].map( ( souKeyStr ) => picRowArr.filter( ( logRowObj ) => logRowObj.source === souKeyStr ).length ), // What: Source Count Array. Why: The breakdown counts rows by source. How: This counts auto, re-rolled, and hand-picked rows.
-		staFulStr : String( [ ...dayAggMap.values() ].filter( ( dayAggObj ) => dayAggObj.totNum > 0 && dayAggObj.donNum === dayAggObj.totNum ).length ) // What: Stats Full String. Why: A full day has every row done. How: This counts them.
+		souCouArr : [ 'auto', 'reroll', 'manual' ].map( ( souKeyStr ) => picRowArr.filter( ( logRowObj ) => logRowObj.source === souKeyStr ).length ),                                                                                                     // What: Source Count Array. Why: The breakdown counts rows by source. How: This counts auto, re-rolled, and hand-picked rows.
+		staFulStr : String( [ ...dayAggMap.values() ].filter( ( dayAggObj ) => dayAggObj.totNum > 0 && dayAggObj.donNum === dayAggObj.totNum ).length )                                                                                                    // What: Stats Full String. Why: A full day has every row done. How: This counts them.
 
 
 	};

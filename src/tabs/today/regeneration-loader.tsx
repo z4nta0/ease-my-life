@@ -109,11 +109,7 @@ function LoaReeCom ( { canIteArr } : LrcProTyp ) : React.JSX.Element {
 
 			className={ cssModObj.reeNamSpa }
 		>{ /* What: Reel Name Span Element. Why: The key on curIndNum forces a fresh mount whenever the index changes, replaying the fade-in. How: This renders the current candidate's own name, or a non-breaking space while none exists yet. */ }
-
-
 			{ canIteArr[ curIndNum ]?.name || ' ' }{ /* What: Candidate Name Expression. Why: The reel shows whichever candidate the current index points at. How: This renders that candidate's own name, or a non-breaking space while none exists yet. */ }
-
-
 		</span>
 
 

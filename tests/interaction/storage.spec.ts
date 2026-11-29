@@ -331,7 +331,6 @@ test.beforeEach( async ( { page : curPagObj } ) => { // What: Setup Hook. Why: E
 test.afterEach( () => { expect( errMesArr, errMesArr.join( '\n' ) ).toEqual( [] ); } ); // What: Error Check Hook. Why: A flow that logged an error failed even if it finished. How: This expects no errors.
 
 
-
 test( 'a holiday added while IndexedDB hangs survives the next launches', async ( { page : curPagObj } ) => { // What: Hung Boot Test. Why: A session that ran on localStorage must not lose its changes. How: This adds a holiday in a hung launch, relaunches normally, and checks the holiday and the pick log survive.
 
 

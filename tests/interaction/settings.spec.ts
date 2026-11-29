@@ -65,7 +65,6 @@ test.beforeEach( async ( { page : curPagObj } ) => { // What: Setup Hook. Why: E
 test.afterEach( () => { expect( errMesArr, errMesArr.join( '\n' ) ).toEqual( [] ); } ); // What: Error Check Hook. Why: A flow that logged an error failed even if it finished. How: This expects no errors.
 
 
-
 test( 'a theme choice saves and fades the page', async ( { page : curPagObj } ) => { // What: Theme Test. Why: Themes must save and cross-fade. How: This picks an unchosen light theme, waits for it to save, and checks the page fade.
 
 

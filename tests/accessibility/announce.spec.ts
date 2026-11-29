@@ -150,7 +150,6 @@ async function senFilFun ( curPagObj : Page, resStaNum : number ) : Promise< voi
 test.use( { contextOptions : { reducedMotion : 'reduce' } } ); // What: Reduced Motion Use. Why: The form's collapse and the notes' pops would otherwise still be running when the checks read them. How: This makes each page prefer reduced motion.
 
 
-
 test( 'the status and alert regions are in the page and empty before anything is sent', async ( { page : curPagObj } ) => { // What: Empty Regions Test. Why: A live region added at the moment it speaks is often missed. How: This opens the form and checks both regions hold no text.
 
 

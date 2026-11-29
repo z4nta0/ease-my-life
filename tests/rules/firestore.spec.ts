@@ -121,13 +121,11 @@ test.beforeAll( async () => { // What: Setup Hook. Why: The tests share one emul
 } );
 
 
-
 test.afterAll( () => tesEnvObj.cleanup() ); // What: Teardown Hook. Why: The connection should close with the suite. How: This cleans it up.
 
 
 
 test.beforeEach( () => tesEnvObj.clearFirestore() ); // What: Reset Hook. Why: Each test starts from an empty database. How: This clears it.
-
 
 
 test( 'a paid owner creates its manifest at revision 1 and moves it one revision at a time', async () => { // What: Manifest Revision Test. Why: The server has to enforce the sync's revision check. How: This creates, updates, and tries bad revisions, checking which writes the rules allow.
@@ -196,7 +194,6 @@ test( 'an unpaid owner can read and delete its own copy but not write it, and a 
 	// #region Copy Setup
 
 	await sedManFun(); // What: Manifest Seed. Why: There has to be a copy to delete. How: This writes alice's manifest.
-
 
 
 	const unpStoObj = accStoFun( 'alice', { email_verified : true } ); // What: Unpaid Store Object. Why: Alice before paying, or after a refund. How: This acts as her without the paid claim.

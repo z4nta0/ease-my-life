@@ -1168,7 +1168,6 @@ async function togProFun ( curPagObj : Page, staIdeStr : string, redMotBoo : boo
 test.describe.configure( { mode : 'parallel' } ); // What: Parallel Mode Call. Why: Each test opens its own state in its own page, so none depends on another, and run in sequence this file alone would set the pace of the whole suite. How: This lets the file's tests spread across the workers.
 
 
-
 for ( const redMotBoo of [ false, true ] ) for ( const staRcdObj of FEE_STA_ARR ) { // What: State Test Loop. Why: Every state is checked with motion and again under reduced motion. How: This declares one test per state and motion setting.
 
 

@@ -459,7 +459,6 @@ const lauRunFun = async ( curPagObj : Page, butSelStr : string ) : Promise< void
 test.use( { contextOptions : { reducedMotion : 'reduce' } } ); // What: Page Options Call. Why: Tours wait on animations, which reduced motion shortens. How: This turns on reduced motion.
 
 
-
 for ( const vieWidNum of [ 375, 1280 ] ) test( `the whole onboarding at ${ vieWidNum }px`, async ( { page : curPagObj } ) => { // What: Onboarding Test Loop. Why: Tours lay out differently on phones and desktops. How: This runs the whole onboarding at each width.
 
 

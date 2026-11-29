@@ -213,6 +213,7 @@ function PagTouCom ( { actStoObj, cheExiBoo, onPlaTutFun, onUncTutFun, staAppObj
 
 				</div>
 
+
 				<div className={ cssModObj.carNamDiv }>Take a quick tour of the { touRcdObj.labStr } page</div>{ /* What: Card Name Div Element. Why: This is the card's own call-to-action text. How: This renders the fixed phrasing with touRcdObj's own label interpolated. */ }
 
 
