@@ -848,7 +848,6 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 		hanCloRef.current = true; // What: Handled Close Mark. Why: Any later unmount must not commit this draft twice. How: This flips hanCloRef.
 
 
-
 		const chaPicBoo = JSON.stringify( draPicObj ) !== JSON.stringify( oriPicRef.current ); // What: Changed Picker Boolean. Why: An untouched draft must not rewrite the picker. How: This compares the draft with its starting copy.
 
 
