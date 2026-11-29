@@ -909,6 +909,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 	const helExiFun = React.useCallback( () => setHelModBoo( false ), [] ); // What: Help Exit Function. Why: HelOveCom needs a stable close handler to call when the user dismisses it. How: This forces helModBoo back to false.
 
 
+
 	const staTouBoo = staAppObj.onboarding?.activeTour?.id === 'page-explore_stats'; // What: Stats Tour Boolean. Why: This page's own help-mode sample borrowing must defer to the page tour whenever the tour is the one currently driving the same samples. How: This checks the persisted onboarding state for that exact active tour id, optional-chaining past a missing onboarding object or active tour. // Skipped while the Stats page tour owns these same real samples: this effect also runs on mount (helModBoo starts false), and without this guard it would re-hide the samples the moment the tour navigates onto this page.
 
 
@@ -936,23 +937,19 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 	// #region Scope And Filter State
 
-	const [ scoValStr, setScoValStr ] = React.useState( 'all' ); // What: Scope Value String And Setter. Why: This is the single source of truth for which card set the whole page shows: everything, one picker, Conditionals, or Reminders. How: This is read by many of the memos below and written by the Show/Type filter rows. // scoValStr: 'all' | <pickerId> | 'reminders' | 'conditionals'.
-	const [ ranValStr, setRanValStr ] = React.useState( 'all' ); // What: Range Value String And Setter. Why: Every card on the page needs the same active lookback window. How: This is resolved into ranDefObj/cutIsoStr below and written by the Range filter row.
-
-	const [ sorDirStr, setSorDirStr ] = React.useState( 'desc' );     // What: Sort Direction String And Setter. Why: The Pick breakdown list needs one shared High-to-Low/Low-to-High toggle regardless of which metric is active. How: This is applied inside the breLisArr sort below and flipped by the card's own sort button. // Shared sort direction for the single-picker "Pick breakdown" list, used by every metric pill it can show.
-	const [ metKeyStr, setMetKeyStr ] = React.useState( 'count' );    // What: Metric Key String And Setter. Why: The Pick breakdown card pivots its whole displayed value and sort on this one selection. How: This is read by effMetStr below and written by the breMetDiv pill row. // Which per-item metric the Pick breakdown shows: count | freq | last | auto | manual | rejected | skipped (and 'spent' substitutes for 'freq' on an ease-down picker).
-	const [ lasModStr, setLasModStr ] = React.useState( 'calendar' ); // What: Last Mode String And Setter. Why: "Last picked" can be read either in literal calendar days or in the picker's own eligible run-days. How: This is read wherever lasForFun formats a lasNum value. // Unit for the "Last picked" metric: calendar days vs. the picker's own eligible (run) days, toggled inline in that metric's own explanation.
-	const [ freModStr, setFreModStr ] = React.useState( 'eligible' ); // What: Frequency Mode String And Setter. Why: "Frequency" can be read either in literal calendar days or in the picker's own eligible run-days. How: This selects which of freGapMap's two gap values (calNum/eliNum) is shown. // Same calendar/eligible toggle for the "Frequency" metric's own average gap.
-	const [ speModStr, setSpeModStr ] = React.useState( 'eligible' ); // What: Spent Mode String And Setter. Why: "Spent" can likewise be read in calendar days or the picker's own eligible run-days. How: This selects which of speGapMap's two values (calNum/eliNum) is shown. // And for the ease-down "Spent" metric.
-	const [ couModStr, setCouModStr ] = React.useState( 'total' );    // What: Count Mode String And Setter. Why: The Count metric's own percentage column can read against either the whole picker's total or just this item's own eligible window. How: This is read inside the breLisArr JSX where the Count metric's percent/fraction is rendered. // Count denominator mode: 'total' (share of all picks, sums to 100%) vs. 'eligible' (share of picks made while the item was active).
-
-	const [ remMetStr, setRemMetStr ] = React.useState( 'recent' ); // What: Reminder Metric String And Setter. Why: The Reminders breakdown card can pivot between its recent-completions log and per-reminder completion/skip totals. How: This selects which of remLatArr/remDonArr/remSkiArr feeds remBreArr below. // Reminders "Reminders breakdown" card: which metric it pivots on, its own sort direction, and the current pager page (0-indexed).
-	const [ remSorStr, setRemSorStr ] = React.useState( 'desc' );   // What: Reminder Sort String And Setter. Why: Every one of remMetStr's own shapes still needs a shared High/Low or Newest/Oldest toggle. How: This is applied inside remLatArr/remDonArr/remSkiArr's own sort and flipped by the card's sort button.
-	const [ remIndNum, setRemIndNum ] = React.useState( 0 );        // What: Reminder Index Number And Setter. Why: The Reminders breakdown card's own list is paged, so the current 0-indexed page must be tracked. How: This is clamped into remSafNum below and reset to 0 whenever the underlying list's shape changes.
-
-	const [ conMetStr, setConMetStr ] = React.useState( 'rate' ); // What: Conditional Metric String And Setter. Why: The Conditionals breakdown list can pivot across fire rate, trigger count, cycle count, average interval, or last-fired date. How: This selects the sort key used inside conBreArr below. // Conditionals scope breakdown: which metric its own list pivots on, plus its sort direction.
-	const [ conSorStr, setConSorStr ] = React.useState( 'desc' ); // What: Conditional Sort String And Setter. Why: Every one of conMetStr's own shapes still needs a shared High/Low toggle. How: This is applied inside conBreArr's own sort and flipped by the card's sort button.
-
+	const [ scoValStr, setScoValStr ] = React.useState( 'all' );                 // What: Scope Value String And Setter. Why: This is the single source of truth for which card set the whole page shows: everything, one picker, Conditionals, or Reminders. How: This is read by many of the memos below and written by the Show/Type filter rows. // scoValStr: 'all' | <pickerId> | 'reminders' | 'conditionals'.
+	const [ ranValStr, setRanValStr ] = React.useState( 'all' );                 // What: Range Value String And Setter. Why: Every card on the page needs the same active lookback window. How: This is resolved into ranDefObj/cutIsoStr below and written by the Range filter row.
+	const [ sorDirStr, setSorDirStr ] = React.useState( 'desc' );                // What: Sort Direction String And Setter. Why: The Pick breakdown list needs one shared High-to-Low/Low-to-High toggle regardless of which metric is active. How: This is applied inside the breLisArr sort below and flipped by the card's own sort button. // Shared sort direction for the single-picker "Pick breakdown" list, used by every metric pill it can show.
+	const [ metKeyStr, setMetKeyStr ] = React.useState( 'count' );               // What: Metric Key String And Setter. Why: The Pick breakdown card pivots its whole displayed value and sort on this one selection. How: This is read by effMetStr below and written by the breMetDiv pill row. // Which per-item metric the Pick breakdown shows: count | freq | last | auto | manual | rejected | skipped (and 'spent' substitutes for 'freq' on an ease-down picker).
+	const [ lasModStr, setLasModStr ] = React.useState( 'calendar' );            // What: Last Mode String And Setter. Why: "Last picked" can be read either in literal calendar days or in the picker's own eligible run-days. How: This is read wherever lasForFun formats a lasNum value. // Unit for the "Last picked" metric: calendar days vs. the picker's own eligible (run) days, toggled inline in that metric's own explanation.
+	const [ freModStr, setFreModStr ] = React.useState( 'eligible' );            // What: Frequency Mode String And Setter. Why: "Frequency" can be read either in literal calendar days or in the picker's own eligible run-days. How: This selects which of freGapMap's two gap values (calNum/eliNum) is shown. // Same calendar/eligible toggle for the "Frequency" metric's own average gap.
+	const [ speModStr, setSpeModStr ] = React.useState( 'eligible' );            // What: Spent Mode String And Setter. Why: "Spent" can likewise be read in calendar days or the picker's own eligible run-days. How: This selects which of speGapMap's two values (calNum/eliNum) is shown. // And for the ease-down "Spent" metric.
+	const [ couModStr, setCouModStr ] = React.useState( 'total' );               // What: Count Mode String And Setter. Why: The Count metric's own percentage column can read against either the whole picker's total or just this item's own eligible window. How: This is read inside the breLisArr JSX where the Count metric's percent/fraction is rendered. // Count denominator mode: 'total' (share of all picks, sums to 100%) vs. 'eligible' (share of picks made while the item was active).
+	const [ remMetStr, setRemMetStr ] = React.useState( 'recent' );              // What: Reminder Metric String And Setter. Why: The Reminders breakdown card can pivot between its recent-completions log and per-reminder completion/skip totals. How: This selects which of remLatArr/remDonArr/remSkiArr feeds remBreArr below. // Reminders "Reminders breakdown" card: which metric it pivots on, its own sort direction, and the current pager page (0-indexed).
+	const [ remSorStr, setRemSorStr ] = React.useState( 'desc' );                // What: Reminder Sort String And Setter. Why: Every one of remMetStr's own shapes still needs a shared High/Low or Newest/Oldest toggle. How: This is applied inside remLatArr/remDonArr/remSkiArr's own sort and flipped by the card's sort button.
+	const [ remIndNum, setRemIndNum ] = React.useState( 0 );                     // What: Reminder Index Number And Setter. Why: The Reminders breakdown card's own list is paged, so the current 0-indexed page must be tracked. How: This is clamped into remSafNum below and reset to 0 whenever the underlying list's shape changes.
+	const [ conMetStr, setConMetStr ] = React.useState( 'rate' );                // What: Conditional Metric String And Setter. Why: The Conditionals breakdown list can pivot across fire rate, trigger count, cycle count, average interval, or last-fired date. How: This selects the sort key used inside conBreArr below. // Conditionals scope breakdown: which metric its own list pivots on, plus its sort direction.
+	const [ conSorStr, setConSorStr ] = React.useState( 'desc' );                // What: Conditional Sort String And Setter. Why: Every one of conMetStr's own shapes still needs a shared High/Low toggle. How: This is applied inside conBreArr's own sort and flipped by the card's sort button.
 	const [ heaSelStr, setHeaSelStr ] = React.useState< string | null >( null ); // What: Heat Selected String And Setter. Why: Touch devices have no hover, so a tapped day needs its own persisted selection to show its detail list. How: This holds the tapped day's own date string, or null when nothing is selected. // Heatmap: the day cell the user tapped, whose own detail shows below the grid. Hover still uses the native title tooltip; a tap drives this instead, for touch.
 	const [ heaYeaNum, setHeaYeaNum ] = React.useState< number | null >( null ); // What: Heat Year Number And Setter. Why: An "All time" heatmap spanning several calendar years would otherwise grow unreasonably tall. How: This is clamped into actYeaNum below and changed by the year-pager arrows. // Heatmap year pager, only used when "All time" spans more than one calendar year (keeps the grid bounded to one year at a time). null means "the latest year".
 	const [ heaDirStr, setHeaDirStr ] = React.useState( '' );                    // What: Heat Direction String And Setter. Why: The heatmap's own slide-in animation needs to know which edge to enter from. How: This is set by the year-pager arrows and applied as a className modifier on the grid. // Direction of the last year-page change ('next' | 'prev'), so the grid can slide in from the matching side. It stays '' until the first year page.
@@ -1125,7 +1122,6 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 				conRowObj.firArr.push( rowCurObj.date ); // What: Fire Date Push. Why: The average interval below needs every fire date. How: This appends the row's own date.
-
 
 
 				if ( !conRowObj.lasStr || rowCurObj.date > conRowObj.lasStr ) conRowObj.lasStr = rowCurObj.date; // What: Last Fired Update. Why: Only a later fire date should replace the recorded one. How: This advances lasStr whenever this row is more recent.
@@ -1602,7 +1598,6 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 				dayEntObj.totNum++; // What: Total Increment. Why: Every logged row counts toward the day's total. How: This increments totNum.
 
 
-
 				if ( rowCurObj.done ) dayEntObj.donNum++; // What: Done Increment. Why: Only a completed row counts toward done. How: This increments donNum whenever rowCurObj.done is truthy.
 
 
@@ -1999,6 +1994,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 	}, [ staAppObj.vacationLog ] ); // What: Memo Dependency Array. Why: This only ever needs rebuilding when the raw vacation log itself changes. How: staAppObj.vacationLog is the sole source the grouping loop above reads from.
 
 
+
 	const actDatArr = React.useMemo( () => [ ...new Set( picRowArr.map( ( rowCurObj ) => rowCurObj.date ) ) ].sort(), [ picRowArr ] ); // What: Active Date Array Memo. Why: The Frequency and Last-picked metrics need the distinct set of days the picker actually ran, in order. How: This deduplicates picRowArr's own date field via a Set, then sorts it. // Picker run days in range (distinct active-pick dates).
 
 	// #endregion Single-Picker Breakdown Setup
@@ -2353,7 +2349,6 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 		const namTieFun = ( iteOneObj : PibRowTyp, iteTwoObj : PibRowTyp ) => iteOneObj.namStr.localeCompare( iteTwoObj.namStr ); // What: Name Tie Function. Why: Most null-pinned metrics break a double-null tie alphabetically. How: This compares the two rows' own names.
-
 
 
 		if ( effMetStr === 'freq' ) sorIteArr.sort( nulSorFun( 'gapNum', ( iteOneObj, iteTwoObj ) => ( iteTwoObj.freNum - iteOneObj.freNum ) || namTieFun( iteOneObj, iteTwoObj ) ) ); // What: Frequency Sort Branch. Why: A never-gapped item sinks to the bottom, most-picked first among those. How: This sorts by gapNum, breaking a double-null tie by freNum then name.
@@ -3429,15 +3424,15 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 
-								<CarSurCom
-									data-element-name-hook='conBreDiv'
-								>{ /* What: Card Surface Component. Why: The Conditionals breakdown list shares the same card chrome as every other breakdown card. How: This wraps the sort header, metric pill row, explanatory note, and the list itself. Its data-element-name-hook is read by help mode. */ }
+								<CarSurCom data-element-name-hook='conBreDiv'>{ /* What: Card Surface Component. Why: The Conditionals breakdown list shares the same card chrome as every other breakdown card. How: This wraps the sort header, metric pill row, explanatory note, and the list itself. Its data-element-name-hook is read by help mode. */ }
 
 
 									<div className={ cssModObj.ranHeaDiv }>{ /* What: Rank Header Div Element. Why: The breakdown's own kicker and sort toggle sit together in one row. How: This wraps the kicker div and the sort button. */ }
 
 
 										<div className={ cssModObj.staKicDiv }>Conditionals breakdown</div>{ /* What: Stats Kicker Div Element. Why: This card needs its own small labelled kicker. How: This renders the literal words "Conditionals breakdown". */ }
+
+
 
 										<button
 											className={ cssModObj.ranSorBut }
@@ -3450,6 +3445,8 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 											{ conSorStr === 'desc' ? 'High → Low' : 'Low → High' }{ /* What: Sort Label Expression. Why: The button names the current direction. How: This reads High to Low or Low to High from conSorStr. */ }
 
+
+
 											<IcoSvgCom
 												icoNamStr={ conSorStr === 'desc' ? 'ardEle' : 'aruEle' } // What: Arrow Icon Name. Why: The arrow points the current sort direction. How: This picks the down arrow while conSorStr is 'desc' and the up arrow otherwise.
 												sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
@@ -3460,6 +3457,8 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 									</div>
+
+
 
 									<div
 										ref={ conRowRef }
@@ -3852,9 +3851,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 					{ !isaConBoo && ( // What: Heatmap Visibility Check. Why: The Conditionals scope has no day-by-day heatmap of its own to show. How: This renders the whole heatmap card only while isaConBoo is false.
 
 
-						<CarSurCom
-							data-element-name-hook='heaMapDiv'
-						>{ /* What: Card Surface Component. Why: The heatmap shares the same card chrome as every other stat card. How: This wraps the heat header, the optional year pager, and either the grid+detail or an empty state. Its data-element-name-hook is read by the tours, help mode, and the test suites. */ }
+						<CarSurCom data-element-name-hook='heaMapDiv'>{ /* What: Card Surface Component. Why: The heatmap shares the same card chrome as every other stat card. How: This wraps the heat header, the optional year pager, and either the grid+detail or an empty state. Its data-element-name-hook is read by the tours, help mode, and the test suites. */ }
 
 
 							<div className={ cssModObj.hetHeaDiv }>{ /* What: Heat Header Div Element. Why: The heatmap's own kicker and legend sit together in one row. How: This wraps the kicker div and the HeaLegCom legend. */ }
@@ -3989,10 +3986,10 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 											const namTexArr = ( dayCurObj.iteArr || [] ).map( ( iteCurObj ) => ( // What: Name Text Array. Why: The tooltip's own body needs one bullet line per logged item that day. How: This maps each item to a bullet line of its name, appending a checkmark for a completed pick. // Native (desktop) tooltip lists what was picked/completed that day.
 
 
-													isaRemBoo ? `• ${ iteCurObj.namStr }` : `• ${ iteCurObj.namStr }${ iteCurObj.donBoo ? ' ✓' : '' }` // What: Bullet Line Text. Why: Each logged item gets one tooltip line. How: This prefixes a bullet and, for a completed pick, appends a check.
+												isaRemBoo ? `• ${ iteCurObj.namStr }` : `• ${ iteCurObj.namStr }${ iteCurObj.donBoo ? ' ✓' : '' }` // What: Bullet Line Text. Why: Each logged item gets one tooltip line. How: This prefixes a bullet and, for a completed pick, appends a check.
 
 
-												) );
+											) );
 
 
 											const titTexStr = namTexArr.length ? `${ heaTexStr }\n${ namTexArr.join( '\n' ) }` : heaTexStr;                                                                   // What: Title Text String. Why: The cell's own native tooltip needs the head line plus every bullet line joined together, or just the head line when nothing was logged. How: This joins heaTexStr and namTexArr with newlines, or falls back to heaTexStr alone.
@@ -4240,15 +4237,15 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 
-							<CarSurCom
-								data-element-name-hook='remBreDiv'
-							>{ /* What: Card Surface Component. Why: The Reminders breakdown list shares the same card chrome as every other breakdown card. How: This wraps the sort header, metric pill row, explanatory note, and the paged list itself. Its data-element-name-hook is read by help mode. */ }
+							<CarSurCom data-element-name-hook='remBreDiv'>{ /* What: Card Surface Component. Why: The Reminders breakdown list shares the same card chrome as every other breakdown card. How: This wraps the sort header, metric pill row, explanatory note, and the paged list itself. Its data-element-name-hook is read by help mode. */ }
 
 
 								<div className={ cssModObj.ranHeaDiv }>{ /* What: Rank Header Div Element. Why: The breakdown's own kicker and sort toggle sit together in one row. How: This wraps the kicker div and the sort button. */ }
 
 
 									<div className={ cssModObj.staKicDiv }>Reminders breakdown</div>{ /* What: Stats Kicker Div Element. Why: This card needs its own small labelled kicker. How: This renders the literal words "Reminders breakdown". */ }
+
+
 
 									<button
 										className={ cssModObj.ranSorBut }
@@ -4264,6 +4261,8 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 											: ( remSorStr === 'desc' ? 'High → Low' : 'Low → High' )           // What: Count Label Branch. Why: Completions and Skipped list counts. How: This phrases the direction as high/low.
 										}
 
+
+
 										<IcoSvgCom
 											icoNamStr={ remSorStr === 'desc' ? 'ardEle' : 'aruEle' } // What: Arrow Icon Name. Why: The arrow points the current sort direction. How: This picks the down arrow while remSorStr is 'desc' and the up arrow otherwise.
 											sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
@@ -4274,6 +4273,8 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 								</div>
+
+
 
 								<div
 									ref={ remRowRef }
@@ -4429,9 +4430,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 					{ shoRemBoo && ( // What: Reminders Summary Visibility Check. Why: This compact summary only belongs on the combined All view, and only while reminders are enabled at all. How: This renders it only while shoRemBoo is true.
 
 
-						<CarSurCom
-							data-element-name-hook='remSumDiv'
-						>{ /* What: Card Surface Component. Why: The Reminders summary shares the same card chrome as every other stat card. How: This wraps the summary header and either the summary list or an empty state. Its data-element-name-hook is read by help mode. */ }
+						<CarSurCom data-element-name-hook='remSumDiv'>{ /* What: Card Surface Component. Why: The Reminders summary shares the same card chrome as every other stat card. How: This wraps the summary header and either the summary list or an empty state. Its data-element-name-hook is read by help mode. */ }
 
 
 							<div className={ cssModObj.sumHeaDiv }>{ /* What: Summary Header Div Element. Why: The summary's own kicker and headline numbers sit together in one row, wrapping its numbers under the kicker at about 425px wide and below. How: This wraps the kicker div and the summary numbers div. */ }
@@ -4561,15 +4560,15 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 					{ isaPicBoo && ( // What: Pick Breakdown Visibility Check. Why: This entire card only belongs while a single real picker is the active scope. How: This renders it only while isaPicBoo is true.
 
 
-						<CarSurCom
-							data-element-name-hook='breCarDiv'
-						>{ /* What: Card Surface Component. Why: The Pick breakdown shares the same card chrome as every other breakdown card. How: This wraps the sort header, metric pill row, the active metric's own note, and the sorted list itself. Its data-element-name-hook is read by the tours and help mode. */ }
+						<CarSurCom data-element-name-hook='breCarDiv'>{ /* What: Card Surface Component. Why: The Pick breakdown shares the same card chrome as every other breakdown card. How: This wraps the sort header, metric pill row, the active metric's own note, and the sorted list itself. Its data-element-name-hook is read by the tours and help mode. */ }
 
 
 							<div className={ cssModObj.ranHeaDiv }>{ /* What: Rank Header Div Element. Why: The breakdown's own kicker and sort toggle sit together in one row. How: This wraps the kicker div and the sort button. */ }
 
 
 								<div className={ cssModObj.staKicDiv }>Pick breakdown</div>{ /* What: Stats Kicker Div Element. Why: This card needs its own small labelled kicker. How: This renders the literal words "Pick breakdown". */ }
+
+
 
 								<button
 									className={ cssModObj.ranSorBut }
@@ -4582,6 +4581,8 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 									{ sorDirStr === 'desc' ? 'High → Low' : 'Low → High' }{ /* What: Sort Label Expression. Why: The button names the current direction. How: This reads High to Low or Low to High from sorDirStr. */ }
 
+
+
 									<IcoSvgCom
 										icoNamStr={ sorDirStr === 'desc' ? 'ardEle' : 'aruEle' } // What: Arrow Icon Name. Why: The arrow points the current sort direction. How: This picks the down arrow while sorDirStr is 'desc' and the up arrow otherwise.
 										sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
@@ -4592,6 +4593,8 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 							</div>
+
+
 
 							<div
 								ref={ metRowRef }
