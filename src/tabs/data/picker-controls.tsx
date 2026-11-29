@@ -1416,6 +1416,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 								<span className={` ${ cssModObj.setNamSpa }   ${ cssModObj.setNamSpaHelp } `}>{ /* What: Setting Name Span Element. Why: The row needs its own literal name plus a help tip beside it. How: This renders the text "How often?" followed by the InfTipCom below. */ }How often?
 
 
+
 									<InfTipCom
 										className={ cssModObj.cadHelSpa }
 
@@ -1424,6 +1425,8 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 								</span>
+
+
 
 								<span
 									key={ ( draPicObj.cadence || 'daily' ) + ( draPicObj.anchorDow ?? '' ) + ( draPicObj.anchorDom ?? '' ) + ( draPicObj.anchorMonth ?? '' ) + ( draPicObj.anchorDay ?? '' ) + ( draPicObj.dateMode ?? '' ) + ( draPicObj.nthOrdinal ?? '' ) + ( draPicObj.nthWeekday ?? '' ) } // What: Summary Key. Why: The summary fades whenever any schedule field changes. How: This joins the cadence ('daily' when unset) with every anchor field (blank when unset), so any change remounts the span.
