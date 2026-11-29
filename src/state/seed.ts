@@ -642,7 +642,8 @@ function picLogFun ( allIteArr : IteRcdTyp[], allPicArr : PicRcdTyp[], isaVacFun
 
 
 				actIteObj = picWeiFun( itePooArr ); // What: New Active Item Assignment. Why: With no item currently active, a fresh one must be drawn from this picker's own pool. How: This assigns a weighted pick from itePooArr to actIteObj.
-				chrValNum = thrValNum;              // What: Charge Value Full Reset. Why: A freshly-activated item must start at full charge, matching a real Ease Down pick. How: This sets chrValNum to thrValNum, resolved above.
+
+				chrValNum = thrValNum; // What: Charge Value Full Reset. Why: A freshly-activated item must start at full charge, matching a real Ease Down pick. How: This sets chrValNum to thrValNum, resolved above.
 
 
 			}

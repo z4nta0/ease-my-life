@@ -564,9 +564,10 @@ const cheDonFun = ( preStaObj : StaAppTyp, aftStaObj : StaAppTyp, entIdeStr : st
 
 
 		const newRowObj = aftStaObj.conditionalLog[ aftStaObj.conditionalLog.length - 1 ]; // What: New Row Object. Why: The added row is appended. How: This reads the last row.
-		const conMisBoo = newRowObj.condId !== conIdeStr;                                  // What: Conditional Mismatch Boolean. Why: The row records the conditional. How: This compares its id.
-		const datMisBoo = newRowObj.date !== dayIsoStr;                                    // What: Date Mismatch Boolean. Why: The row records the day. How: This compares its date.
-		const trgMisBoo = newRowObj.triggered !== ( preEntObj.kind === 'dayoff' );         // What: Triggered Mismatch Boolean. Why: The row records whether its card was done. How: This compares its triggered flag with the entry's kind.
+
+		const conMisBoo = newRowObj.condId !== conIdeStr;                          // What: Conditional Mismatch Boolean. Why: The row records the conditional. How: This compares its id.
+		const datMisBoo = newRowObj.date !== dayIsoStr;                            // What: Date Mismatch Boolean. Why: The row records the day. How: This compares its date.
+		const trgMisBoo = newRowObj.triggered !== ( preEntObj.kind === 'dayoff' ); // What: Triggered Mismatch Boolean. Why: The row records whether its card was done. How: This compares its triggered flag with the entry's kind.
 
 		const rowBadBoo = conMisBoo || datMisBoo || trgMisBoo; // What: Row Bad Boolean. Why: Any mismatch means the row doesn't describe the day. How: This combines them.
 

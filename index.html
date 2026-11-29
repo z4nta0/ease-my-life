@@ -22,7 +22,7 @@
 
 		<!-- #region Search -->
 
-		<meta name='author' content='techgeek.dev' />           <!-- What: Author Meta. Why: Search engines and readers can see who built the app. How: This names its developer. -->
+		<meta name='author'      content='techgeek.dev' />      <!-- What: Author Meta. Why: Search engines and readers can see who built the app. How: This names its developer. -->
 		<meta name='description' content='Pick what to do today, without deciding. Your pickers choose for you, on the schedule you set and entirely on your device.' /> <!-- What: Description Meta. Why: Search results show a short summary under the title. How: This gives the app's one-line pitch. -->
 		<link href='https://easemylife.app/' rel='canonical' /> <!-- What: Canonical Link. Why: www, non-www, and query-string variants of the page should be indexed as one. How: This names the one absolute URL search engines should index. --><!-- The URL has to be absolute. -->
 
@@ -56,11 +56,11 @@
 
 
 
-		<link href='assets/icon.svg' rel='icon' type='image/svg+xml' />                 <!-- What: SVG Icon Link. Why: Modern browsers prefer a vector favicon that stays sharp at any tab density. How: This lists the SVG first. -->
-		<link href='assets/favicon-32.png' rel='icon' sizes='32x32' type='image/png' /> <!-- What: Large PNG Icon Link. Why: A browser without SVG favicons needs a raster fallback. How: This offers the 32px PNG. -->
-		<link href='assets/favicon-16.png' rel='icon' sizes='16x16' type='image/png' /> <!-- What: Small PNG Icon Link. Why: Small tab icons look crisper drawn at their own size. How: This offers the 16px PNG. -->
-		<link href='favicon.ico' rel='icon' sizes='48x48 32x32 16x16' />                <!-- What: ICO Icon Link. Why: Older browsers read only a .ico favicon. How: This points at the root favicon.ico, which also answers the request browsers make for it on their own. -->
-		<link href='assets/icon-192.png' rel='icon' sizes='192x192' type='image/png' /> <!-- What: Large PNG App Icon Link. Why: A larger raster icon should be on offer for uses beyond the tab. How: This offers the 192px PNG. -->
+		<link href='assets/icon.svg'       rel='icon' type='image/svg+xml' />             <!-- What: SVG Icon Link. Why: Modern browsers prefer a vector favicon that stays sharp at any tab density. How: This lists the SVG first. -->
+		<link href='assets/favicon-32.png' rel='icon' sizes='32x32'   type='image/png' /> <!-- What: Large PNG Icon Link. Why: A browser without SVG favicons needs a raster fallback. How: This offers the 32px PNG. -->
+		<link href='assets/favicon-16.png' rel='icon' sizes='16x16'   type='image/png' /> <!-- What: Small PNG Icon Link. Why: Small tab icons look crisper drawn at their own size. How: This offers the 16px PNG. -->
+		<link href='favicon.ico'           rel='icon' sizes='48x48 32x32 16x16' />        <!-- What: ICO Icon Link. Why: Older browsers read only a .ico favicon. How: This points at the root favicon.ico, which also answers the request browsers make for it on their own. -->
+		<link href='assets/icon-192.png'   rel='icon' sizes='192x192' type='image/png' /> <!-- What: Large PNG App Icon Link. Why: A larger raster icon should be on offer for uses beyond the tab. How: This offers the 192px PNG. -->
 
 		<!-- #endregion Icons -->
 
@@ -251,7 +251,7 @@
 
 
 				animation       : equTokSpaLoopFade 3.4s ease-in-out infinite; /* What: Token Loop. Why: The equation assembles, holds, and fades on one loop. How: boot-splash.js waits on this loop's timing before it lets the splash fade. */
-				animation-delay : calc( var( --equ-tok-ind ) * .12s );                                                                                                                                                                            /* Equation Token Index, set on each token */ /* What: Token Stagger. Why: The tokens should appear one after another. How: Each token's index times the stagger offsets it, and the offset persists across loops since a delay only shifts the first iteration. */
+				animation-delay : calc( var( --equ-tok-ind ) * .12s );         /* Equation Token Index, set on each token */ /* What: Token Stagger. Why: The tokens should appear one after another. How: Each token's index times the stagger offsets it, and the offset persists across loops since a delay only shifts the first iteration. */
 				opacity         : 0;
 				white-space     : nowrap;
 
@@ -269,7 +269,7 @@
 
 
 				animation       : equTokSpaLoopFade 3.4s ease-in-out infinite, equTokSpaCheckPop 3.4s ease-in-out infinite;
-				animation-delay : calc( var( --equ-tok-ind ) * .12s ); /* Equation Token Index, set on each token */
+				animation-delay : calc( var( --equ-tok-ind ) * .12s );                                                      /* Equation Token Index, set on each token */
 				display         : inline-flex;
 				height          : 1.15em;
 				width           : 1.15em;
@@ -575,7 +575,6 @@
 		<script src='/boot-splash.js'>/* What: Boot Splash Script Element. Why: The splash needs a script to fade it out once the app mounts. How: This loads public/boot-splash.js as its own file, before the app's module. */ /* Kept out of the page as its own file, rather than inline, so the Content-Security-Policy's script-src needs no hash or 'unsafe-inline' for it (see public/_headers). */</script>
 
 
-
 		<noscript><!-- What: No Script Element. Why: Without JavaScript the app can't run, so the page should still say what it is. How: This shows a short description and a request to enable JavaScript only when scripts are off. -->
 
 
@@ -604,7 +603,6 @@
 
 
 		</noscript>
-
 
 
 		<div id='appMouDiv'></div><!-- What: App Mount Div Element. Why: The app needs one element to mount into. How: main.tsx renders AppRooCom into this id. -->

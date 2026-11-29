@@ -466,7 +466,6 @@ function staDraFun ( dowEveObj : Pick< PointerEvent, 'button' | 'clientY' | 'poi
 	// #endregion edgLooFun
 
 
-
 	edgLooNum = requestAnimationFrame( edgLooFun ); // What: Loop Start Schedule. Why: Auto-scroll must be armed from the very start of the gesture, not only once the pointer first moves. How: This schedules edgLooFun's own first run.
 
 	// #endregion Edge Auto-Scroll
