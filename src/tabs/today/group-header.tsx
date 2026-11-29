@@ -355,7 +355,6 @@ function GroHeaCom ( { donCouNum, ediModBoo, groNamStr, logOpeBoo = false, merPe
 								setDraNamStr( chaEveObj.target.value ); // What: Draft Name Update. Why: The field is controlled, so every keystroke must land in draNamStr. How: This copies the input's own current value.
 
 
-
 								if ( namErrStr ) setNamErrStr( '' ); // What: Error Clear Check. Why: A collision error no longer applies once the user starts editing the name again. How: This clears namErrStr only when one is set.
 
 
