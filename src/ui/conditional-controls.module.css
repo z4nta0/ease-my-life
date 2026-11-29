@@ -316,7 +316,6 @@
 
 	--col-inn-del : var( --dur-tra-m03 );              /* Duration Transition Base Minus 3 ~= 67.9ms */
 	--col-inn-dur : var( --dur-tra-p03 );              /* Duration Transition Base Plus 3 ~= 366.9ms */
-	--col-inn-eas : var( --mot-dec-eas );              /* Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
 	--col-inn-off : calc( var( --spa-ver-m02 ) * -1 ); /* Spacing Vertical Base Minus 2 ~= -8.304px */
 	--col-row-dur : var( --dur-tra-p03 );              /* Duration Transition Base Plus 3 ~= 366.9ms */
 
