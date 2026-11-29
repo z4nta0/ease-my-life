@@ -586,7 +586,7 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 
 		setConDraObj( { ...conCurObj } ); // What: Draft Seed Call. Why: The editor works on a copy so edits stay uncommitted until kept. How: This sets conDraObj to a shallow copy of conCurObj.
 
-		setOpeIdeStr( conCurObj.id );     // What: Open Set Call. Why: The chosen row must expand. How: This sets opeIdeStr to conCurObj.id.
+		setOpeIdeStr( conCurObj.id ); // What: Open Set Call. Why: The chosen row must expand. How: This sets opeIdeStr to conCurObj.id.
 
 
 	};
@@ -1214,15 +1214,9 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 											>{ conCurObj.name }</span>{ /* What: Row Name Span Element. Why: Every row needs its own visible name. How: This renders conCurObj's own name. Its data-element-name-hook is read by help mode. */ }
 
 											<span className={ cssModObj.rowSumSpa }>{ /* What: Row Summary Span Element. Why: The closed row's own summary needs mode, usage count, and active state in one line. How: This joins the mode label, the picker count, and an inactive suffix when applicable. */ }
-
-
 												{ ( SED_NAM_OBJ.MOD_DEF_OBJ[ conCurObj.mode ] || {} ).labStr || conCurObj.mode }{ /* What: Mode Label Expression. Why: The summary leads with the conditional's mode. How: This renders the mode's label, falling back to its raw id. */ }
-
 												{ ' · ' }{ picCouNum } { picCouNum === 1 ? 'picker' : 'pickers' }{ /* What: Usage Count Expression. Why: The summary says how many pickers use this conditional. How: This renders picCouNum with a singular or plural noun. */ }
-
 												{ conCurObj.active === false ? ' · inactive' : '' }{ /* What: Inactive Flag Expression. Why: An inactive conditional says so in its summary. How: This appends ' · inactive' only when active is false. */ }
-
-
 											</span>
 
 

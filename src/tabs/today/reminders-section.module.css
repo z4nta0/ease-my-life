@@ -271,7 +271,6 @@
 
 
 	}
-
 	.proDasIta.proDasIta--fresh[data-dash-done-active] { /* What: Filled Progress Dash Italic Fresh. Why: Without its sweep, the dash just done should show its fill at once. How: This gives it the done rule's accent fill, outranking the fresh rule's grey. */
 
 
@@ -279,7 +278,6 @@
 
 
 	}
-
 	.proDasIta.proDasIta--fresh::after { /* What: Hidden Progress Dash Italic Fresh Sweep. Why: Without its sweep the overlay adds nothing. How: This turns the sweep off and hides the overlay. */
 
 
@@ -706,7 +704,6 @@
 
 
 	}
-
 	.todCarArt[data-card-exhale-active] { /* What: Still Exhaling Today Card Article. Why: The halo is only decoration. How: This turns the exhale off and pins the card at rest. */
 
 
@@ -716,7 +713,6 @@
 
 
 	}
-
 	.todCarArt.todCarArt--removing { /* What: Still Today Card Article Removing. Why: The collapse should finish at once rather than leave the card showing until it unmounts. How: This drops the animation and collapses the card to nothing. */
 
 
@@ -731,7 +727,6 @@
 
 
 	}
-
 	.todCarArt--inserting,
 	.todCarArt--deleting,
 	.todCarArt--purging { /* What: Instant Today Card Article Inserting, Deleting, And Purging. Why: The card should arrive and leave at once, while still ending the animations their handlers wait on. How: This shortens each to .01ms instead of turning it off. */
