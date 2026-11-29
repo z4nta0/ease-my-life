@@ -130,7 +130,6 @@ async function renPngFun ( icoSizNum : number ) : Promise< Buffer > {
 // #endregion renPngFun
 
 
-
 const icoPngArr = await Promise.all( ICO_SIZ_ARR.map( ( icoSizNum ) => renPngFun( icoSizNum ) ) ); // What: ICO PNG Array. Why: favicon.ico packs one PNG per size. How: This renders each of its sizes.
 const icoHeaObj = Buffer.alloc( 6 + 16 * icoPngArr.length );                                       // What: ICO Header Object. Why: An ICO file starts with a header and one directory entry per image. How: This allocates both, zero-filled.
 
