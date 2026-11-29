@@ -1100,10 +1100,10 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 
 
-			{ Array.isArray( modInfObj.hinArr ) // What: Hint Content Check. Why: A mode's own hint can be one paragraph or several. How: This maps every paragraph when hint is an array, otherwise renders the single hint.
+			{ Array.isArray( modInfObj.hinArr ) ? ( // What: Hint Content Check. Why: A mode's own hint can be one paragraph or several. How: This maps every paragraph when hint is an array, otherwise renders the single hint.
 
 
-				? modInfObj.hinArr.map( ( parTexStr, parIndNum ) => ( // What: Multi-Paragraph Hint Render. Why: Some modes explain themselves across more than one short paragraph. How: This maps modInfObj.hinArr to one <p> per entry when it's an array.
+				modInfObj.hinArr.map( ( parTexStr, parIndNum ) => ( // What: Multi-Paragraph Hint Render. Why: Some modes explain themselves across more than one short paragraph. How: This maps modInfObj.hinArr to one <p> per entry when it's an array.
 
 
 					<p
@@ -1117,20 +1117,18 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 				) )
 
-				: ( // What: Single-Paragraph Hint Render. Why: Most modes only need one short explanation. How: This renders modInfObj.hinArr directly when it's a plain string.
+
+			) : ( // What: Single-Paragraph Hint Render. Why: Most modes only need one short explanation. How: This renders modInfObj.hinArr directly when it's a plain string.
 
 
-					<p
-						className={ cssModObj.picHinPar }
+				<p
+					className={ cssModObj.picHinPar }
 
-						data-element-name-hook='picHinPar'
-					>{ modInfObj.hinArr }</p> // What: Picker Hint Paragraph Element. Why: A single-paragraph hint renders as one hint line. How: This renders modInfObj.hinArr directly. Its data-element-name-hook is read by help mode.
-
-
-				)
+					data-element-name-hook='picHinPar'
+				>{ modInfObj.hinArr }</p> // What: Picker Hint Paragraph Element. Why: A single-paragraph hint renders as one hint line. How: This renders modInfObj.hinArr directly. Its data-element-name-hook is read by help mode.
 
 
-			}
+			) }
 
 			<p
 				className={ cssModObj.picHinPar }

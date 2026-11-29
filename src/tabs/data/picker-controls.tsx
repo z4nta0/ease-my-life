@@ -1170,10 +1170,10 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 									>{ /* What: Collapse Disclosure Component. Why: The hint expands/collapses on selection change, so the old row's hint folds away while the new one grows. How: This opens only for the currently-selected mode, and a brand-new draft's hint is already open when it first mounts (isaInsBoo). */ }
 
 
-										{ Array.isArray( modValObj.hinArr ) // What: Hint Content Check. Why: A mode's own hint can be either one paragraph or several. How: This maps every paragraph to its own span when hint is an array, otherwise renders the single hint directly.
+										{ Array.isArray( modValObj.hinArr ) ? ( // What: Hint Content Check. Why: A mode's own hint can be either one paragraph or several. How: This maps every paragraph to its own span when hint is an array, otherwise renders the single hint directly.
 
 
-											? modValObj.hinArr.map( ( parCurStr, parIndNum ) => ( // What: Paragraph Hints Branch. Why: A multi-paragraph hint needs one span per paragraph. How: This maps each paragraph string to its own hint span.
+											modValObj.hinArr.map( ( parCurStr, parIndNum ) => ( // What: Paragraph Hints Branch. Why: A multi-paragraph hint needs one span per paragraph. How: This maps each paragraph string to its own hint span.
 
 
 												<span
@@ -1185,10 +1185,14 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 											) )
 
-											: <span className={ cssModObj.modHinSpa }>{ modValObj.hinArr }</span> // What: Mode Hint Span Element. Why: A one-paragraph hint needs just one span. How: This renders modValObj.hinArr directly.
+
+										) : ( // What: Single-String Hint Branch. Why: A one-paragraph hint needs a single hint line instead of a list. How: This renders modValObj.hinArr directly in one hint span.
 
 
-										}
+											<span className={ cssModObj.modHinSpa }>{ modValObj.hinArr }</span> // What: Mode Hint Span Element. Why: A one-paragraph hint needs just one span. How: This renders modValObj.hinArr directly.
+
+
+										) }
 
 
 									</ColDisCom>

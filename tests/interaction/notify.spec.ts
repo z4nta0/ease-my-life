@@ -99,8 +99,8 @@ async function notRunFun ( curPagObj : Page, worActBoo : boolean ) : Promise< No
 
 			static permission = 'granted'; // What: Permission. Why: genNotFun shows nothing without permission. How: This reports it as granted.
 
-
 			onclick : ( () => void ) | null = null; // What: On Click. Why: genNotFun assigns a click handler to the page-level notification. How: This gives it a field to land on.
+
 
 
 			constructor ( titValStr : string ) { // What: Constructor. Why: Making a page-level notification is what the fallback does. How: This records it.

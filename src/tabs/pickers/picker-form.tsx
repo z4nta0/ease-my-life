@@ -1322,15 +1322,19 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 					<p className={ cssModObj.steHinPar }>{ /* What: Step Hint Paragraph Element. Why: A first-time user needs a plain-language orientation before the fields below. How: This shows a slightly different phrasing for edit versus create. */ }
 
 
-						{ isaEdiBoo // What: Edit Mode Check. Why: Editing and creating need different intro text. How: This picks one of the two paragraphs below based on isaEdiBoo.
+						{ isaEdiBoo ? ( // What: Edit Mode Check. Why: Editing and creating need different intro text. How: This picks one of the two paragraphs below based on isaEdiBoo.
 
 
-							? <React.Fragment>Pickers are the heart of the Ease My Life app. They are small machines that each choose one item for you from a list, e.g. a chore to do, a meal to make, a way to wind down. Adjust its name, group, how it should pick and when it should run below.</React.Fragment> // What: Editing Intro Fragment. Why: An existing picker's own intro reads slightly differently since it's being adjusted rather than created for the first time. How: This renders while isaEdiBoo is true.
-
-							: <React.Fragment>Pickers are the heart of the Ease My Life app. They are small machines that each choose one item for you from a list, e.g. a chore to do, a meal to make, a way to wind down. Give it a name, attach a group, choose how it should pick and when it should run. You&rsquo;ll fill its list of items in the next step.</React.Fragment> // What: Create Intro Fragment. Why: A brand-new picker's own intro needs to set up the next Items step too. How: This renders while isaEdiBoo is false.
+							<React.Fragment>Pickers are the heart of the Ease My Life app. They are small machines that each choose one item for you from a list, e.g. a chore to do, a meal to make, a way to wind down. Adjust its name, group, how it should pick and when it should run below.</React.Fragment> // What: Editing Intro Fragment. Why: An existing picker's own intro reads slightly differently since it's being adjusted rather than created for the first time. How: This renders while isaEdiBoo is true.
 
 
-						}
+						) : ( // What: Create Intro Branch. Why: A brand-new picker needs its own intro rather than the editing one. How: This renders the creating intro while isaEdiBoo is false.
+
+
+							<React.Fragment>Pickers are the heart of the Ease My Life app. They are small machines that each choose one item for you from a list, e.g. a chore to do, a meal to make, a way to wind down. Give it a name, attach a group, choose how it should pick and when it should run. You&rsquo;ll fill its list of items in the next step.</React.Fragment> // What: Create Intro Fragment. Why: A brand-new picker's own intro needs to set up the next Items step too. How: This renders while isaEdiBoo is false.
+
+
+						) }
 
 
 					</p>
@@ -1528,10 +1532,10 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 											<div className={ cssModObj.modNamDiv }>{ modInfObj.labStr }</div>{ /* What: Mode Name Div Element. Why: The mode needs its own readable name. How: This renders modInfObj.labStr. */ }
 
-											{ Array.isArray( modInfObj.hinArr ) // What: Hint Content Check. Why: A mode's own hint can be one paragraph or several. How: This maps every paragraph when hint is an array, otherwise renders the single hint.
+											{ Array.isArray( modInfObj.hinArr ) ? ( // What: Hint Content Check. Why: A mode's own hint can be one paragraph or several. How: This maps every paragraph when hint is an array, otherwise renders the single hint.
 
 
-												? modInfObj.hinArr.map( ( parTexStr, parIndNum ) => ( // What: Multi-Paragraph Hint Render. Why: Some modes explain themselves across more than one short paragraph. How: This maps modInfObj.hinArr to one div per entry when it's an array.
+												modInfObj.hinArr.map( ( parTexStr, parIndNum ) => ( // What: Multi-Paragraph Hint Render. Why: Some modes explain themselves across more than one short paragraph. How: This maps modInfObj.hinArr to one div per entry when it's an array.
 
 
 													<div
@@ -1543,10 +1547,14 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 												) )
 
-												: <div className={ cssModObj.modHinDiv }>{ modInfObj.hinArr }</div> // What: Mode Hint Div Element. Why: A mode with a string hint needs one short hint line. How: This renders modInfObj.hinArr directly when it's a plain string.
+
+											) : ( // What: Single-String Hint Branch. Why: A mode whose hint is one string needs a single hint line instead of a list. How: This renders modInfObj.hinArr directly in one hint div.
 
 
-											}
+												<div className={ cssModObj.modHinDiv }>{ modInfObj.hinArr }</div> // What: Mode Hint Div Element. Why: A mode with a string hint needs one short hint line. How: This renders modInfObj.hinArr directly when it's a plain string.
+
+
+											) }
 
 
 										</div>
@@ -2469,19 +2477,25 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 						>{ /* What: Footer Note Div Element. Why: The exact guidance sentence depends on how many committed items exist and whether weight is relevant. How: This branches on enoIteBoo first, then shoWeiBoo, otherwise confirming the minimum is met. Its data-element-name-hook is read by help mode. */ }
 
 
-							{ !enoIteBoo // What: Not Enough Items Check. Why: The footer note either says the minimum of 2 items isn't met yet or says it is met. How: This picks the add-more message first, then the weight or minimum message.
+							{ !enoIteBoo ? ( // What: Not Enough Items Check. Why: The footer note either says the minimum of 2 items isn't met yet or says it is met. How: This picks the add-more message first, then the weight or minimum message.
 
 
-								? `Add at least 2 items to create this picker${ cmtCouNum === 1 ? ' (1 so far)' : '' }.` // What: Add More Message. Why: A picker needs at least 2 items to be a real choice. How: This notes the one item added so far, when there is one.
-
-								: shoWeiBoo // What: Show Weight Check. Why: Weighted pools get a hint about setting weights. How: This checks shoWeiBoo.
-
-								? 'Looks good, set each item’s weight above, or leave them even.' // What: Weight Hint Message. Why: The minimum is met and weights are worth a look. How: This renders a fixed sentence.
-
-								: `Minimum number of items added (${ cmtCouNum } so far). You can always add more items later.` // What: Minimum Met Message. Why: The minimum is met with no weights to set. How: This names the item count so far.
+								`Add at least 2 items to create this picker${ cmtCouNum === 1 ? ' (1 so far)' : '' }.` // What: Add More Message. Why: A picker needs at least 2 items to be a real choice. How: This notes the one item added so far, when there is one.
 
 
-							}
+							) : shoWeiBoo ? ( // What: Show Weight Check. Why: Weighted pools get a hint about setting weights. How: This checks shoWeiBoo.
+
+
+								'Looks good, set each item’s weight above, or leave them even.' // What: Weight Hint Message. Why: The minimum is met and weights are worth a look. How: This renders a fixed sentence.
+
+
+							) : ( // What: Minimum Met Branch. Why: With enough items and no weights to set, the footer only confirms the minimum. How: This renders the minimum-met message.
+
+
+								`Minimum number of items added (${ cmtCouNum } so far). You can always add more items later.` // What: Minimum Met Message. Why: The minimum is met with no weights to set. How: This names the item count so far.
+
+
+							) }
 
 
 						</div>
