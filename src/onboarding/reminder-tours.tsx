@@ -114,7 +114,7 @@ const REP_COP_OBJ : Record< string, { leaStr : string, pluBoo? : boolean, taiStr
 	annual : { // What: Annual Entry. Why: This is the copy content descriptor for the annual recurring-schedule control. How: This is looked up in REP_COP_OBJ by the live draft's own 'annual' repeat kind.
 
 
-		taiStr : '.', // What: Tail String. Why: An annual schedule's own lead clause already reads as a complete sentence. How: This is appended after leaStr in buiFreFun's own bodEle below.
+		taiStr : '.',                      // What: Tail String. Why: An annual schedule's own lead clause already reads as a complete sentence. How: This is appended after leaStr in buiFreFun's own bodEle below.
 		titStr : 'Select day of the year',
 
 		leaStr : 'how often and which day or weekday of the year a recurring reminder will show up in your todo list'
@@ -137,7 +137,7 @@ const REP_COP_OBJ : Record< string, { leaStr : string, pluBoo? : boolean, taiStr
 	monthly : { // What: Monthly Entry. Why: This is the copy content descriptor for the monthly recurring-schedule control. How: This is looked up in REP_COP_OBJ by the live draft's own 'monthly' repeat kind.
 
 
-		taiStr : '.', // What: Tail String. Why: A monthly schedule's own lead clause already reads as a complete sentence. How: This is appended after leaStr in buiFreFun's own bodEle below.
+		taiStr : '.',                       // What: Tail String. Why: A monthly schedule's own lead clause already reads as a complete sentence. How: This is appended after leaStr in buiFreFun's own bodEle below.
 		titStr : 'Select day of the month',
 
 		leaStr : 'how often and which day or weekday of the month a recurring reminder will show up in your todo list'
@@ -199,7 +199,7 @@ const REP_STE_OBJ = { // What: Repeat Step Object. Why: The recurring tour's own
 	titStr : 'Select recurring schedule', // What: Title String. Why: This step's own coach card needs a heading naming what it does. How: GuiTouCom renders this as the step's own heading text.
 
 	bodEle : <>Recurring reminders have multiple options for <b>how often they should show up in your todo list</b>. We’ve already selected "Weekly" for you but feel free to select whichever one you’d prefer.</>, // What: Body Element. Why: This step's own coach card needs a plain description of what the Repeat pills control. How: GuiTouCom renders this as the step's own descriptive paragraph, written as JSX so specific phrases can be bolded.
-	selStr : '[data-element-name-hook~="remAddDiv"] [data-element-name-hook~="segConDiv"][aria-label="Repeat"] [data-element-name-hook~="segConBut"] ~ [data-element-name-hook~="segConBut"]' // What: Selector String. Why: This step highlights every Repeat pill except "Once", scoped narrowly enough to exclude the Monthly/Yearly Date/Weekday toggle below it. How: GuiTouCom spotlights every element this combined selector matches.
+	selStr : '[data-element-name-hook~="remAddDiv"] [data-element-name-hook~="segConDiv"][aria-label="Repeat"] [data-element-name-hook~="segConBut"] ~ [data-element-name-hook~="segConBut"]'                        // What: Selector String. Why: This step highlights every Repeat pill except "Once", scoped narrowly enough to exclude the Monthly/Yearly Date/Weekday toggle below it. How: GuiTouCom spotlights every element this combined selector matches.
 
 
 };
