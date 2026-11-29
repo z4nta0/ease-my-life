@@ -86,9 +86,9 @@ const CHR_PRI_OBJ : Record< string, number > = { '[data-element-name-hook~="appT
  *
  * @param tarRecObj - Target Rect Object: The element's own unclipped
  *                    bounding rect.
- * @param tarDomEle - Target DOM Element: The element
- *                    tarRecObj belongs to, needed to read its own and its
- *                    ancestors' overflow-x styling.
+ * @param tarDomEle - Target DOM Element: The element tarRecObj belongs to,
+ *                    needed to read its own and its ancestors' overflow-x
+ *                    styling.
  *
  * @returns A clipped { bottom, left, right, top } rect, or null once the
  *          element ends up fully clipped away.
@@ -526,7 +526,6 @@ function claPadFun ( tarRecObj : EdgRecTyp, padHorNum : number, padVerNum : numb
 
 
 	};
-
 
 	const cliRecObj = cliChrFun( padRecObj, chrIteArr, tarEleArr ); // What: Clipped Rect Object. Why: The padded box must itself be re-clipped against chrome, or padding on an already-flush side would re-bleed into it. How: This runs padRecObj back through cliChrFun.
 

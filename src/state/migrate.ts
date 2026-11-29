@@ -731,8 +731,13 @@ function migStaFun ( curStaObj : RawSavTyp ) : StaAppTyp {
 
 
 
-			curStaObj.items = curStaObj.items.map( ( curIteObj : RawSavTyp ) => // What: Ease-Down Weight Reset. Why: The active item must sit at weight 0 and every sibling at weight 1, per the design-rationale comment above. How: This rewrites weight only for items owned by curPicObj, leaving every other item untouched.
-				curIteObj.pickerId === curPicObj.id ? { ...curIteObj, weight : curIteObj.id === curPicObj.activeItemId ? 0 : 1 } : curIteObj ); // What: Weight Assignment. Why: Only this picker's own items are affected. How: This gives the active item weight 0, every sibling weight 1, and passes other pickers' items through.
+			curStaObj.items = curStaObj.items.map( ( curIteObj : RawSavTyp ) => ( // What: Ease-Down Weight Reset. Why: The active item must sit at weight 0 and every sibling at weight 1, per the design-rationale comment above. How: This rewrites weight only for items owned by curPicObj, leaving every other item untouched.
+
+
+				curIteObj.pickerId === curPicObj.id ? { ...curIteObj, weight : curIteObj.id === curPicObj.activeItemId ? 0 : 1 } : curIteObj // What: Weight Assignment. Why: Only this picker's own items are affected. How: This gives the active item weight 0, every sibling weight 1, and passes other pickers' items through.
+
+
+			) );
 
 
 		}
@@ -888,6 +893,7 @@ function migStaFun ( curStaObj : RawSavTyp ) : StaAppTyp {
 
 
 					const norKeyStr = norGroFun( curGroStr ) || curGroStr; // What: Normalized Key String. Why: The new pickerOrder must be keyed the same way groupOrder now is. How: This normalizes curGroStr, falling back to itself when the normalizer declines.
+
 
 					rmpOrdObj[ norKeyStr ] = ( rmpOrdObj[ norKeyStr ] || [] ).concat( picIdeArr ); // What: Remapped Bucket Concat. Why: 2 old keys that normalize to the same new key must have their own picker-id lists merged, not overwrite each other. How: This concatenates picIdeArr onto whatever's already filed under norKeyStr.
 

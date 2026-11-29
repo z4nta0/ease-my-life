@@ -206,6 +206,9 @@ function AncLabCom ( { cadNamStr, labTexStr } : AlcProTyp ) : JSX.Element {
 
 
 			{ labTexStr }
+
+
+
 			<InfTipCom
 				className={ cssModObj.helBubSpa }
 
@@ -581,6 +584,9 @@ function CadConCom ( { onChange, value } : CccProTyp ) : JSX.Element {
 
 
 						How often?
+
+
+
 						{ norCadObj.cadence === 'daily' && ( // What: Daily Help Check. Why: Only the daily cadence needs its own inline explanation of how it interacts with a picker's own Days control. How: This renders the InfTipCom only while norCadObj.cadence is 'daily'.
 
 
@@ -595,6 +601,8 @@ function CadConCom ( { onChange, value } : CccProTyp ) : JSX.Element {
 
 
 					</span>
+
+
 
 					<span
 						key={ norCadObj.cadence }

@@ -240,7 +240,6 @@ const updMapFun = ( updRowArr : PicUpdTyp[] ) : Map< string, PicUpdTyp > => { //
 	const iteUpdMap = new Map< string, PicUpdTyp >(); // What: Item Update Map. Why: Each item's rows fold into one. How: This collects them by id.
 
 
-
 	for ( const updRowObj of updRowArr ) iteUpdMap.set( updRowObj.id, { ...iteUpdMap.get( updRowObj.id ), ...updRowObj } ); // What: Row Fold Loop. Why: The app merges an item's rows, a later row adding to the earlier one. How: This spreads each row over any earlier one for its item.
 
 
@@ -368,11 +367,8 @@ const chePicFun = ( picRcdObj : PicRcdTyp, preIteArr : IteRcdTyp[], curEntObj : 
 	const avoDupBoo = picRcdObj.avoidDuplicates;                                                                       // What: Avoid Duplicates Boolean. Why: Only pickers set to avoid duplicates drop names. How: This reads the picker's flag.
 	const namSizNum = picNamSet.size;                                                                                  // What: Name Size Number. Why: There's nothing to avoid until a name was picked. How: This reads how many names were picked.
 	const dedLenNum = dedPooArr.length;                                                                                // What: Deduplicated Length Number. Why: Duplicates are avoided only when something else remains. How: This reads the deduplicated pool's size.
-
-	const takDedBoo = Boolean( avoDupBoo && namSizNum && dedLenNum ); // What: Take Deduplicated Boolean. Why: The deduplicated pool is used only when all three hold. How: This combines them as a real boolean.
-
-
-	const pooIteArr = takDedBoo ? dedPooArr : updPooArr; // What: Pool Item Array. Why: Duplicates are avoided only when something else remains. How: This uses the deduplicated pool when it isn't empty.
+	const takDedBoo = Boolean( avoDupBoo && namSizNum && dedLenNum );                                                  // What: Take Deduplicated Boolean. Why: The deduplicated pool is used only when all three hold. How: This combines them as a real boolean.
+	const pooIteArr = takDedBoo ? dedPooArr : updPooArr;                                                               // What: Pool Item Array. Why: Duplicates are avoided only when something else remains. How: This uses the deduplicated pool when it isn't empty.
 
 	const actUpdArr : PicUpdTyp[] = ( entPenObj && entPenObj.updates ) || []; // What: Actual Update Array. Why: The staged updates are compared with the expected ones. How: This reads them, empty when there are none.
 
@@ -687,7 +683,6 @@ const cheGenFun = ( preStaObj : StaAppTyp, genStaObj : StaAppTyp, dayIsoStr : st
 
 
 		const picRcdObj = genStaObj.pickers.find( ( curPicObj ) => curPicObj.id === picIdeStr ); // What: Picker Record Object. Why: Each id names a picker. How: This looks it up.
-
 
 
 		if ( !picRcdObj || picRcdObj.hidden ) continue; // What: Missing Or Hidden Guard. Why: Missing and hidden pickers never run. How: This skips them.

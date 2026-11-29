@@ -672,7 +672,6 @@ function AppRooCom () : React.JSX.Element {
 		setNavEntBoo( true ); // What: Real Bar Enter Trigger. Why: The real nav bar, now in its new slot, needs to play its staggered enter-from-edge keyframe. How: This flags the real bar as entering, which the JSX applies as a className modifier.
 
 
-
 		const exiEndTim = setTimeout( () => setExiPlaStr( null ), durMilFun( 'p03' ) );                       // What: Exit End Timeout. Why: The ghost bar must be unmounted once its own exit keyframe has actually finished playing. How: This clears exiPlaStr, removing the ghost, after the exit animation's own p03 duration step. // Duration Base Plus 3 ~= 366.9ms
 		const entEndTim = setTimeout( () => setNavEntBoo( false ), durMilFun( 'p03' ) + durMilFun( 'm01' ) ); // What: Enter End Timeout. Why: The entering module class only needs to apply for the duration of the enter keyframe. How: This clears navEntBoo after the enter animation's own p03 duration plus its m01 delay. // Duration Base Plus 3 ~= 366.9ms, Duration Base Minus 1 ~= 119.2ms
 
