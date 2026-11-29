@@ -238,7 +238,6 @@ test.beforeEach( async ( { page : curPagObj } ) => { // What: Setup Hook. Why: E
 		const oriGetFun = IDBObjectStore.prototype.get;                                               // What: Original Get Function. Why: The slow wrapper still reads the real store. How: This is the native get.
 
 
-
 		const delSucFun = ( idbReqObj : IDBRequest, delMilNum : number ) => Object.defineProperty( idbReqObj, 'onsuccess', { // What: Delay Success Function. Why: A slow IndexedDB answers, just late. How: This makes the request's onsuccess handler run delMilNum milliseconds after the real success.
 
 
@@ -403,7 +402,6 @@ test( 'the notification keys survive the boot sweep of old storage', async ( { p
 
 
 	} );
-
 
 
 	await relAppFun( curPagObj, null ); // What: Healthy Relaunch Call. Why: The sweep runs on a clean IndexedDB boot. How: This relaunches with no fault.
