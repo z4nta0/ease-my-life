@@ -269,7 +269,6 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 
 				</div>
 
-
 				<div className={ cssModObj.butIteDiv }>{ /* What: Button Item Div Element. Why: This groups related lines of this help item's own explanatory copy into one visual block. How: This is rendered as-is inside the tip. */ }
 
 
@@ -279,7 +278,6 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 
 
 				</div>
-
 
 				<div className={ cssModObj.butIteDiv }>{ /* What: Button Item Div Element. Why: This groups related lines of this help item's own explanatory copy into one visual block. How: This is rendered as-is inside the tip. */ }
 
@@ -323,7 +321,6 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 
 
 				</div>
-
 
 				<div className={ cssModObj.butIteDiv }>{ /* What: Button Item Div Element. Why: This groups related lines of this help item's own explanatory copy into one visual block. How: This is rendered as-is inside the tip. */ }
 
