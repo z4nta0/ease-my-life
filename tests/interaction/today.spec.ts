@@ -616,7 +616,7 @@ test( 'refilling an Ease Down item keeps its streak going', async ( { page : cur
 
 
 		const decRowBoo = !!curEntObj.pending?.updates.some( ( curUpdObj ) => curUpdObj.id === curEntObj.itemId && ( curUpdObj.chargeStep ?? 0 ) > 0 ); // What: Decay Row Boolean. Why: Only a pick that decays its own item can run it out. How: This looks for the item's row carrying a chargeStep.
-		const easModBoo = fixStaObj.pickers.find( ( curPicObj ) => curPicObj.id === curEntObj.pickerId )?.mode === 'ease-down';                        // What: Ease Mode Boolean. Why: Only Ease Down plans a decay ahead. How: This checks the entry's picker mode.
+		const easModBoo = fixStaObj.pickers.find( ( curPicObj ) => curPicObj.id === curEntObj.pickerId )?.mode === 'ease-down';                         // What: Ease Mode Boolean. Why: Only Ease Down plans a decay ahead. How: This checks the entry's picker mode.
 
 
 
