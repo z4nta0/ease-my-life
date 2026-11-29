@@ -374,20 +374,19 @@ function madConFun ( newConObj : Partial< ConRcdTyp > | null | undefined ) : Con
 	return { // What: Made Conditional Return. Why: The caller needs the full conditional record, with its fresh ID and every default filled in. How: This returns the form's fields with each default filled in.
 
 
-		active       : newConObj.active !== undefined ? newConObj.active : true,                                     // What: Active. Why: A new conditional is enabled unless the form says otherwise. How: This honors newConObj.active when given, else defaults to true.
-		cardText     : newConObj.cardText || 'Day off',                                                              // What: Card Text. Why: The day-off card shown on Today needs its own display text. How: This reads newConObj.cardText, defaulting to 'Day off'.
-		chargedToday : false,                                                                                        // What: Charged Today. Why: A brand-new conditional hasn't charged yet today, so its per-day charge guard starts clear. How: This is false.
-		easeMax      : newConObj.easeMax ?? PIC_NAM_OBJ.DEF_EAS_OBJ.easeMax,                                         // What: Ease Maximum. Why: An ease-mode conditional needs the upper end of its own drift band. How: This reads newConObj.easeMax, defaulting to the pickers' default band, DEF_EAS_OBJ.
-		easeMin      : newConObj.easeMin ?? PIC_NAM_OBJ.DEF_EAS_OBJ.easeMin,                                         // What: Ease Minimum. Why: An ease-mode conditional needs the lower end of its own drift band. How: This reads newConObj.easeMin, defaulting to the pickers' default band, DEF_EAS_OBJ.
-		id           : ranIdeFun( 'cnd_' ),                                                                          // What: ID. Why: Every conditional needs a unique ID that pickers can link to. How: This mints a random 'cnd_' ID.
-		mode         : newConObj.mode || 'random',                                                                   // What: Mode. Why: The mode decides how this conditional rolls or charges each day. How: This reads newConObj.mode, defaulting to 'random'.
-		name         : norConFun( newConObj.name ) || newConObj.name || 'Conditional',                               // What: Name. Why: The conditional needs a tidied display name. How: This title-cases newConObj.name via norConFun, falling back to the raw name, then 'Conditional'.
-		oddsPct      : newConObj.oddsPct ?? CON_NAM_OBJ.DEF_ODD_NUM,                                                 // What: Odds Percent. Why: A probability-mode conditional needs its own daily firing odds. How: This reads newConObj.oddsPct, defaulting to CON_NAM_OBJ.DEF_ODD_NUM.
-		threshold    : newConObj.threshold ?? PIC_NAM_OBJ.THR_VAL_NUM,                                               // What: Threshold. Why: An ease-mode conditional charges toward (or decays from) this value. How: This reads newConObj.threshold, defaulting to PIC_NAM_OBJ.THR_VAL_NUM.
-		triggered    : newConObj.triggered !== undefined ? newConObj.triggered : ( newConObj.mode === 'ease-down' ), // What: Triggered. Why: A new conditional starts firing only when it's ease-down, which starts charged. How: This honors newConObj.triggered when given, else defaults to whether mode is 'ease-down'.
-		weight       : newConObj.weight ?? 1,                                                                        // What: Weight. Why: A weighted conditional needs its own draw weight. How: This reads newConObj.weight, defaulting to 1.
-
-		value : newConObj.mode === 'ease-down' ? ( newConObj.threshold ?? PIC_NAM_OBJ.THR_VAL_NUM ) : ( newConObj.value ?? 0 ) // What: Value. Why: Ease Down starts fully charged at its threshold while every other mode starts from its own given value. How: This is the threshold (default PIC_NAM_OBJ.THR_VAL_NUM) for ease-down, else newConObj.value (default 0).
+		active       : newConObj.active !== undefined ? newConObj.active : true,                                                       // What: Active. Why: A new conditional is enabled unless the form says otherwise. How: This honors newConObj.active when given, else defaults to true.
+		cardText     : newConObj.cardText || 'Day off',                                                                                // What: Card Text. Why: The day-off card shown on Today needs its own display text. How: This reads newConObj.cardText, defaulting to 'Day off'.
+		chargedToday : false,                                                                                                          // What: Charged Today. Why: A brand-new conditional hasn't charged yet today, so its per-day charge guard starts clear. How: This is false.
+		easeMax      : newConObj.easeMax ?? PIC_NAM_OBJ.DEF_EAS_OBJ.easeMax,                                                           // What: Ease Maximum. Why: An ease-mode conditional needs the upper end of its own drift band. How: This reads newConObj.easeMax, defaulting to the pickers' default band, DEF_EAS_OBJ.
+		easeMin      : newConObj.easeMin ?? PIC_NAM_OBJ.DEF_EAS_OBJ.easeMin,                                                           // What: Ease Minimum. Why: An ease-mode conditional needs the lower end of its own drift band. How: This reads newConObj.easeMin, defaulting to the pickers' default band, DEF_EAS_OBJ.
+		id           : ranIdeFun( 'cnd_' ),                                                                                            // What: ID. Why: Every conditional needs a unique ID that pickers can link to. How: This mints a random 'cnd_' ID.
+		mode         : newConObj.mode || 'random',                                                                                     // What: Mode. Why: The mode decides how this conditional rolls or charges each day. How: This reads newConObj.mode, defaulting to 'random'.
+		name         : norConFun( newConObj.name ) || newConObj.name || 'Conditional',                                                 // What: Name. Why: The conditional needs a tidied display name. How: This title-cases newConObj.name via norConFun, falling back to the raw name, then 'Conditional'.
+		oddsPct      : newConObj.oddsPct ?? CON_NAM_OBJ.DEF_ODD_NUM,                                                                   // What: Odds Percent. Why: A probability-mode conditional needs its own daily firing odds. How: This reads newConObj.oddsPct, defaulting to CON_NAM_OBJ.DEF_ODD_NUM.
+		threshold    : newConObj.threshold ?? PIC_NAM_OBJ.THR_VAL_NUM,                                                                 // What: Threshold. Why: An ease-mode conditional charges toward (or decays from) this value. How: This reads newConObj.threshold, defaulting to PIC_NAM_OBJ.THR_VAL_NUM.
+		triggered    : newConObj.triggered !== undefined ? newConObj.triggered : ( newConObj.mode === 'ease-down' ),                   // What: Triggered. Why: A new conditional starts firing only when it's ease-down, which starts charged. How: This honors newConObj.triggered when given, else defaults to whether mode is 'ease-down'.
+		value        : newConObj.mode === 'ease-down' ? ( newConObj.threshold ?? PIC_NAM_OBJ.THR_VAL_NUM ) : ( newConObj.value ?? 0 ), // What: Value. Why: Ease Down starts fully charged at its threshold while every other mode starts from its own given value. How: This is the threshold (default PIC_NAM_OBJ.THR_VAL_NUM) for ease-down, else newConObj.value (default 0).
+		weight       : newConObj.weight ?? 1                                                                                           // What: Weight. Why: A weighted conditional needs its own draw weight. How: This reads newConObj.weight, defaulting to 1.
 
 
 	};
@@ -1992,10 +1991,8 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 
 			const tarIteObj = curStaObj.items.find( ( iteFinObj ) => iteFinObj.id === tarIdeStr ); // What: Target Item Object And Guard. Why: The sibling filter below needs to know this item's own pickerId to scope the collision check correctly. How: This looks up tarIdeStr in curStaObj.items.
-
 			const sibNamArr = curStaObj.items.filter( ( iteFilObj ) => iteFilObj.pickerId === ( tarIteObj && tarIteObj.pickerId ) && iteFilObj.id !== tarIdeStr ).map( ( iteFilObj ) => iteFilObj.name ); // What: Sibling Name Array. Why: A name only needs to be unique among items owned by the SAME picker, excluding the item being renamed itself. How: This filters curStaObj.items to same-picker siblings, then maps to their own names.
-
-			const uniNamStr = uniNamFun( newNamStr, sibNamArr ); // What: Unique Name String. Why: The write below needs the actual de-duplicated name to apply. How: This calls uniNamFun with newNamStr and sibNamArr.
+			const uniNamStr = uniNamFun( newNamStr, sibNamArr );                                   // What: Unique Name String. Why: The write below needs the actual de-duplicated name to apply. How: This calls uniNamFun with newNamStr and sibNamArr.
 
 
 
@@ -2110,6 +2107,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 
 					const thrValNum = curPicObj.threshold ?? PIC_NAM_OBJ.THR_VAL_NUM; // What: Threshold Value Number. Why: An abandoned item must recharge back to this exact threshold, as if it were never touched. How: This reads curPicObj's own threshold, defaulting to PIC_NAM_OBJ.THR_VAL_NUM.
+
 
 					nexPicArr = nexPicArr.map( ( picMapObj ) => picMapObj.id === curPicObj.id ? { ...picMapObj, activeItemId : null } : picMapObj ); // What: Picker Pointer Null. Why: The abandoned picker must no longer point at this item as its own in-progress one. How: This nulls activeItemId on the one matching picker.
 
@@ -2282,12 +2280,10 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 		addTasFun : ( tasArgObj ) => setAppStaObj( ( curStaObj ) => { // What: Add Task Function. Why: Hidden reminders are excluded from the sibling-name check, the same policy as addPicFun's own uniNamFun call, so a hidden reminder never forces a suffix onto a new one. How: This builds a default task via TAS_NAM_OBJ.defTasFun, resolves tasArgObj.replaceId, de-duplicates its own name, then replaces or prepends it.
 
 
-			const newTasObj = TAS_NAM_OBJ.defTasFun( tasArgObj );  // What: New Task Object. Why: TAS_NAM_OBJ itself owns the real default shape for a brand-new task. How: This calls TAS_NAM_OBJ.defTasFun with the given tasArgObj.
-			const tasIdeStr = tasArgObj.replaceId || newTasObj.id; // What: Task Identifier String. Why: A replace keeps the existing id alive; a fresh add uses the one TAS_NAM_OBJ.defTasFun just minted. How: This prefers tasArgObj.replaceId, else newTasObj's own id.
-			const finTasObj = { ...newTasObj, id : tasIdeStr };    // What: Final Task Object. Why: The task actually written must carry tasIdeStr, not necessarily newTasObj's own freshly-minted one. How: This spreads newTasObj with id overridden.
-
+			const newTasObj = TAS_NAM_OBJ.defTasFun( tasArgObj );                                                                                                // What: New Task Object. Why: TAS_NAM_OBJ itself owns the real default shape for a brand-new task. How: This calls TAS_NAM_OBJ.defTasFun with the given tasArgObj.
+			const tasIdeStr = tasArgObj.replaceId || newTasObj.id;                                                                                               // What: Task Identifier String. Why: A replace keeps the existing id alive; a fresh add uses the one TAS_NAM_OBJ.defTasFun just minted. How: This prefers tasArgObj.replaceId, else newTasObj's own id.
+			const finTasObj = { ...newTasObj, id : tasIdeStr };                                                                                                  // What: Final Task Object. Why: The task actually written must carry tasIdeStr, not necessarily newTasObj's own freshly-minted one. How: This spreads newTasObj with id overridden.
 			const sibNamArr = curStaObj.tasks.filter( ( curTasObj ) => curTasObj.id !== tasIdeStr && !curTasObj.hidden ).map( ( curTasObj ) => curTasObj.name ); // What: Sibling Name Array. Why: The de-duplication below must exclude both this task itself and every hidden (invisible) reminder. How: This filters curStaObj.tasks down to visible siblings, then maps to their own names.
-
 
 			const namTasObj = { // What: Named Task Object. Why: The task actually written must carry its own de-duplicated name. How: This spreads finTasObj with name replaced by uniNamFun's own result.
 
@@ -3561,9 +3557,9 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 
 
-			const newEntObj : TodEntTyp = { done : false, eid : entIdeStr, itemId : iteIdeStr, pending : penValObj, pickerId : picIdeStr, revert : null, skipped : false }; // What: New Entry Object. Why: This is the actual Today entry being added, in today.entries' own shape. How: This bundles entIdeStr/picIdeStr/iteIdeStr, under the entry's own persisted eid/pickerId/itemId keys, with a fresh not-done/not-skipped state and penValObj as its own pending.
-
 			const logRowObj = logRowFun( curStaObj, { eid : entIdeStr, itemId : iteIdeStr, pickerId : picIdeStr, source : 'manual' } ); // What: Log Row Object. Why: A manual send must be reflected in the pick log too, denormalized the same way every other pick is. How: This calls logRowFun with source:'manual'.
+
+			const newEntObj : TodEntTyp = { done : false, eid : entIdeStr, itemId : iteIdeStr, pending : penValObj, pickerId : picIdeStr, revert : null, skipped : false }; // What: New Entry Object. Why: This is the actual Today entry being added, in today.entries' own shape. How: This bundles entIdeStr/picIdeStr/iteIdeStr, under the entry's own persisted eid/pickerId/itemId keys, with a fresh not-done/not-skipped state and penValObj as its own pending.
 
 
 
@@ -3669,7 +3665,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 			// #region Entry Merge
 
 			const carEntArr = lisEntArr.filter( ( curDesObj ) => curDesObj.carBoo ).map( ( curDesObj ) => curDesObj.entObj! ); // What: Carried Entry Array. Why: A carried descriptor's own already-formed entry must be kept verbatim, unwrapped from its own carried marker. How: This filters lisEntArr to descriptors with carBoo set and unwraps each one's own entry. // What: Non-Null Note. Why: A descriptor only has carBoo set when it wraps an existing entry. How: The ! tells TypeScript entry is set here.
-			const carIdeSet = new Set< string | null >( carEntArr.map( ( curEntObj ) => curEntObj.eid ) ); // What: Carried Identifier Set. Why: The pick-log purge below must never drop a carried entry's own still-live row. How: This collects every carried entry's own eid.
+			const carIdeSet = new Set< string | null >( carEntArr.map( ( curEntObj ) => curEntObj.eid ) );                     // What: Carried Identifier Set. Why: The pick-log purge below must never drop a carried entry's own still-live row. How: This collects every carried entry's own eid.
 
 			const freEntArr = lisEntArr.filter( ( curDesObj ) => !curDesObj.carBoo ).map( ( curDesObj ) : TodEntTyp => ( { // What: Fresh Entry Array. Why: Every non-carried descriptor becomes a brand-new Today entry with its own fresh eid. How: This maps each descriptor into a full entry, spreading in periodKey/day-off-card fields only when present.
 
