@@ -2926,7 +2926,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 					daysOfWeek : Array.isArray( picArgObj.daysOfWeek ) && picArgObj.daysOfWeek.length ? picArgObj.daysOfWeek : [ 0, 1, 2, 3, 4, 5, 6 ] // What: Days Of Week. Why: An empty or missing selection must mean every day, never no day. How: This uses picArgObj.daysOfWeek when it's a non-empty array, else all 7 days.
 
 
-				} ),
+				}),
 
 				...norCadObj,                                                                                 // What: Normalized Cadence Spread. Why: The surfacing anchor and display unit must be resolved (and defaulted) the same way for every picker. How: This spreads norCadObj's own 8 cadence fields onto the picker.
 				...( picArgObj.createdFromSample ? { createdFromSample : picArgObj.createdFromSample } : {} ) // What: Created-From-Sample Spread. Why: This links back to the sample template a mini-tour-created picker was built from. How: This spreads createdFromSample only when it was actually given.
@@ -3293,7 +3293,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 					daysOfWeek : Array.isArray( picArgObj.daysOfWeek ) && picArgObj.daysOfWeek.length ? picArgObj.daysOfWeek : [ 0, 1, 2, 3, 4, 5, 6 ] // What: Days Of Week. Why: An empty or missing selection must mean every day, never no day. How: This uses picArgObj.daysOfWeek when it's a non-empty array, else all 7 days.
 
 
-				} ),
+				}),
 
 				...norCadObj // What: Normalized Cadence Spread. Why: The surfacing anchor and display unit must be resolved (and defaulted) the same way for every picker. How: This spreads norCadObj's own 8 cadence fields onto the picker.
 

@@ -140,7 +140,7 @@ const sedTasFun = ( staAppObj : StaAppTyp, actStoObj : ActStoTyp, hidTasBoo : bo
 	const dowValNum = new Date().getDay(); // What: Day-Of-Week Value Number. Why: A weekly sample reminder needs a real day of the week to be scheduled on. How: This reads the current local day index (0-6) from a fresh Date.
 
 
-	ONB_TAS_ARR.forEach( ( curTasObj ) => actStoObj.addTasFun( { // What: Sample Task Add Call. Why: Every sample reminder is added as a real, editable task. How: This adds each ONB_TAS_ARR entry with the overrides below.
+	ONB_TAS_ARR.forEach( ( curTasObj ) => actStoObj.addTasFun({ // What: Sample Task Add Call. Why: Every sample reminder is added as a real, editable task. How: This adds each ONB_TAS_ARR entry with the overrides below.
 
 
 		...curTasObj,                                                               // What: Task Spread. Why: Every one of the sample task's own fields is kept as authored. How: This spreads curTasObj's own fields first so the overrides below can still win.
@@ -148,7 +148,7 @@ const sedTasFun = ( staAppObj : StaAppTyp, actStoObj : ActStoTyp, hidTasBoo : bo
 		...( hidTasBoo ? { hidden : true } : {} )                                   // What: Hidden Override. Why: A path with no review moment for these to appear alongside must start them hidden. How: This overrides hidden to true only when hidTasBoo is true.
 
 
-	} ) );
+	}) );
 
 
 };
