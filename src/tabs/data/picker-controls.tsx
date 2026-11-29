@@ -1236,14 +1236,10 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 						<span className={ cssModObj.setNamSpa }>Attach a conditional</span>{ /* What: Setting Name Span Element. Why: The row needs its own literal name. How: This renders the literal text "Attach a conditional". */ }
 
 						<span className={ cssModObj.setSubSpa }>{ /* What: Setting Sub Span Element. Why: The row needs a live one-line explanation of the current state. How: This renders whichever of the 2 explanations below matches whether a conditional is attached. */ }
-
-
 							{ attConObj // What: Attached Conditional Check. Why: The explanation depends on whether a conditional is attached. How: This picks one of the 2 phrases below based on attConObj.
 								? <>triggering rules provided by <strong>{ attConObj.name }</strong> will prevent this picker from running</>             // What: Attached Phrase. Why: With a conditional attached, its own triggering rules can stop this picker. How: This names the attached conditional.
 								: <>picker <strong>will always run</strong>, attaching a conditional will provide a trigger to prevent it from running</> // What: Unattached Phrase. Why: With nothing attached, no conditional can stop the picker, so the phrase suggests attaching one. How: This renders a fixed explanation.
 							}
-
-
 						</span>
 
 
@@ -1376,14 +1372,10 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 							className={` ${ cssModObj.setSubSpa }   ${ cssModObj.setSubSpaFade } `}
 						>{ /* What: Setting Sub Span Element. Why: The row needs a live one-line explanation, cross-faded via its own key change. How: This renders whichever of the 2 explanations below matches draPicObj.includeInDaily. */ }
-
-
 							{ draPicObj.includeInDaily // What: Daily Membership Check. Why: The explanation depends on whether the picker is in the daily generator. How: This picks one of the 2 phrases below based on draPicObj.includeInDaily.
 								? <>will run <strong>every time</strong> the Today page's daily generator is run</> // What: Daily Phrase. Why: A member picker runs every time the generator does. How: This renders a fixed explanation.
 								: <>can only be <strong>run manually</strong> in the Pickers tab</>                 // What: Manual Phrase. Why: A non-member picker can only be run by hand. How: This renders a fixed explanation pointing at the Pickers tab.
 							}
-
-
 						</span>
 
 
@@ -1694,14 +1686,10 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 									className={` ${ cssModObj.setSubSpa }   ${ cssModObj.setSubSpaFade } `}
 								>{ /* What: Setting Sub Span Element. Why: The row needs a live one-line summary of the chosen weekdays, cross-faded via its own key. How: This lists every chosen day, or a prompt when none are chosen. */ }
-
-
 									{ ( draPicObj.daysOfWeek && draPicObj.daysOfWeek.length ) // What: Chosen Days Check. Why: The summary depends on whether any weekday is chosen. How: This picks one of the 2 phrases below based on daysOfWeek having entries.
 										? <>runs in the daily generator every <strong>{ [ ...draPicObj.daysOfWeek ].sort( ( dayOneNum, dayTwoNum ) => dayOneNum - dayTwoNum ).map( ( dayValNum ) => DAY_ABB_ARR[ dayValNum ] ).join( ', ' ) }</strong></> // What: Chosen Days Phrase. Why: At least one day is chosen, so the summary lists them in week order. How: This sorts a copy of daysOfWeek, maps each to its abbreviation, and joins them.
 										: 'pick at least one day' // What: No Days Phrase. Why: With no day chosen there is nothing to list, so the row prompts for one. How: This renders a fixed prompt.
 									}
-
-
 								</span>
 
 
@@ -1740,14 +1728,10 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 									className={` ${ cssModObj.setSubSpa }   ${ cssModObj.setSubSpaFade } `}
 								>{ /* What: Setting Sub Span Element. Why: The row needs a live one-line explanation, cross-faded via its own key change. How: This renders whichever of the 2 explanations below matches draPicObj.skipHolidays. */ }
-
-
 									{ draPicObj.skipHolidays // What: Skip Holidays Check. Why: The explanation depends on the holiday setting. How: This picks one of the 2 phrases below based on skipHolidays.
 										? <><strong>will not run</strong> in the daily generator on holidays</> // What: Skip Holidays Phrase. Why: The picker sits out holidays. How: This renders a fixed explanation.
 										: <><strong>will run</strong> in the daily generator on holidays</>     // What: Run Holidays Phrase. Why: The picker runs on holidays like any other day. How: This renders a fixed explanation.
 									}
-
-
 								</span>
 
 
@@ -1811,14 +1795,10 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 							className={` ${ cssModObj.setSubSpa }   ${ cssModObj.setSubSpaFade } `}
 						>{ /* What: Setting Sub Span Element. Why: The row needs a live one-line explanation, cross-faded via its own key change. How: This renders whichever of the 2 explanations below matches draPicObj.avoidDuplicates. */ }
-
-
 							{ draPicObj.avoidDuplicates // What: Avoid Duplicates Check. Why: The explanation depends on the duplicates setting. How: This picks one of the 2 phrases below based on avoidDuplicates.
 								? <><strong>won't pick</strong> an item whose name is already on today's todo list</>     // What: Avoid Duplicates Phrase. Why: The picker skips items already on today's list. How: This renders a fixed explanation.
 								: <><strong>may pick</strong> an item even if its name is already on today's todo list</> // What: Allow Duplicates Phrase. Why: The picker may repeat an item already on today's list. How: This renders a fixed explanation.
 							}
-
-
 						</span>
 
 
