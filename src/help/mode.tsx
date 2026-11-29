@@ -580,7 +580,7 @@ function HelOveCom ( { actModBoo, helIteArr, onCloAllFun } : HocProTyp ) : React
 				? curIteObj.shaStr( tarRecObj.width + padHorNum * 2, tarRecObj.height + padVerNum * 2 ) // What: Shape Function Call. Why: A multi-element union computes its own radius from the padded box size. How: This calls curIteObj.shaStr with the padded width and height.
 				: tarEleArr.length === 1                                                                // What: Single Element Check. Why: Only a single element has one real border-radius to read. How: This checks tarEleArr's own length.
 					? shaRadFun( tarEleArr[ 0 ], tarRecObj.width + rhyPixFun( 'm02' ) * 2, tarRecObj.height + rhyPixFun( 'm02' ) * 2, curIteObj.shaStr ) // What: Element Radius Read. Why: A single element's own rounding should carry over to its highlight. How: This calls shaRadFun with the padded box size. // Vertical Rhythm Base Minus 2 ~= 8.304px
-					: null; // What: No Shape Fallback. Why: A wider union has no one radius to reuse. How: This leaves the shape null so the default radius applies.
+					: null;                                                                             // What: No Shape Fallback. Why: A wider union has no one radius to reuse. How: This leaves the shape null so the default radius applies.
 
 			const matWidEle = curIteObj.mwsStr ? document.querySelector( curIteObj.mwsStr ) : null; // What: Match Width Element. Why: mwsStr sizes the open tip to a DIFFERENT element's own width than whatever is highlighted, e.g. the nav tip's own .appTabNav container. How: This looks mwsStr up directly, independent of tarEleArr.
 
@@ -1079,8 +1079,8 @@ function HelOveCom ( { actModBoo, helIteArr, onCloAllFun } : HocProTyp ) : React
 				const badIdeArr = curIteObj.mulBoo // What: Badge Identifier Array. Why: mulBoo items have no single recMapObj[id]; one badge per synthesized sub-id instead. How: This filters recMapObj's own keys down to this item's own sub-ids, or falls back to its own single id when it has a rect at all.
 					? Object.keys( recMapObj ).filter( ( curKeyStr ) => curKeyStr.startsWith( `${ curIteObj.ideStr }::` ) ) // What: Sub Identifier Filter. Why: A mulBoo item gets one badge per synthesized sub-id. How: This keeps every recMapObj key prefixed with this item's own id.
 					: recMapObj[ curIteObj.ideStr ]                                                                         // What: Rect Found Check. Why: An ordinary item only gets a badge once it has a rect this frame. How: This looks its own id up in recMapObj.
-						? [ curIteObj.ideStr ] // What: Single Badge Identifier. Why: An ordinary item has exactly one badge. How: This wraps its own id in an array.
-						: [];                  // What: No Badge Fallback. Why: An item with no rect this frame gets no badge. How: This returns an empty array.
+						? [ curIteObj.ideStr ]                                                                              // What: Single Badge Identifier. Why: An ordinary item has exactly one badge. How: This wraps its own id in an array.
+						: [];                                                                                               // What: No Badge Fallback. Why: An item with no rect this frame gets no badge. How: This returns an empty array.
 
 
 
