@@ -572,7 +572,6 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 	const busRepFun = React.useCallback( () => UPD_NAM_OBJ.synBusFun( runActRef.current || idlTimRef.current !== null ), [] ); // What: Busy Report Function. Why: An app update must not reload over a sync uploading a change or one waiting to. How: This tells the update handling whether a sync is running or a change is waiting, reading only refs, so it is built once.
 
 
-
 	const synNowFun = React.useCallback( () => { // What: Sync Now Function. Why: A sync started by a timer may be refused, and the update handling has to hear either way. How: This runs a sync, then reports whether one is running or a change is waiting.
 
 
@@ -1107,7 +1106,6 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 
 			const cheResObj = await fetch( '/.netlify/functions/checkout', { headers : { 'Authorization' : `Bearer ${ ideTokStr }` }, method : 'POST' } ); // What: Checkout Response Object. Why: The function creates the checkout. How: This posts the token to it.
 			const cheBodObj = await cheResObj.json().catch( () => ( {} ) ) as { error? : string, url? : string };                                          // What: Checkout Body Object. Why: The reply is read as holding a url or an error. How: This parses it, or nothing when it isn't JSON. // What: Type Assertion Note. Why: The reply is read as holding a url or an error. How: The as types that shape.
-
 
 
 			if ( !cheResObj.ok || !cheBodObj.url ) { setAccErrStr( cheBodObj.error || "The checkout couldn't be started. Try again in a moment." ); return; } // What: Refused Guard. Why: The function explains its refusals. How: This shows its sentence and stops.
