@@ -473,7 +473,8 @@ function stkSynFun ( curStaObj : StaAppTyp, entArgArr : TodEntTyp[], tasArgArr :
 
 
 		stkValNum = stkValNum + 1; // What: Streak Value Increment. Why: A newly-claimed day banks a new streak point. How: This increments stkValNum by 1.
-		stkClaBoo = true;          // What: Streak Claimed Flip. Why: Today's own claimed state must reflect this new claim. How: This sets stkClaBoo true.
+
+		stkClaBoo = true; // What: Streak Claimed Flip. Why: Today's own claimed state must reflect this new claim. How: This sets stkClaBoo true.
 
 
 	}
@@ -482,7 +483,8 @@ function stkSynFun ( curStaObj : StaAppTyp, entArgArr : TodEntTyp[], tasArgArr :
 
 
 		stkValNum = Math.max( 0, stkValNum - 1 ); // What: Streak Value Decrement. Why: A day that lost its claim must give back the streak point it previously banked, floored at 0. How: This decrements stkValNum by 1, never below 0.
-		stkClaBoo = false;                        // What: Streak Claimed Flip. Why: Today's own claimed state must reflect this lost claim. How: This sets stkClaBoo false.
+
+		stkClaBoo = false; // What: Streak Claimed Flip. Why: Today's own claimed state must reflect this lost claim. How: This sets stkClaBoo false.
 
 
 	}
@@ -724,6 +726,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 		( window.cancelIdleCallback || clearTimeout )( idlTimRef.current ); // What: Pending Cancel Call. Why: Whichever scheduling primitive was actually used to schedule it is the one that can cancel it. How: This calls cancelIdleCallback when available, else clearTimeout, passing idlTimRef's own current handle.
 
+
 		idlTimRef.current = null; // What: Reference Clear. Why: A cancelled handle must not be mistaken for a still-pending one later. How: This resets idlTimRef.current back to null.
 
 
@@ -744,11 +747,11 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 		const schIdlFun = window.requestIdleCallback || ( ( schCalFun ) => setTimeout( schCalFun, 200 ) ); // What: Schedule Idle Function. Why: Not every browser supports requestIdleCallback, so a plain 200ms timeout is the fallback scheduler. How: This picks requestIdleCallback when available, else wraps setTimeout at a fixed 200ms delay.
 
 
-
 		idlTimRef.current = schIdlFun( () => { // What: Idle Save Schedule. Why: The scheduled callback must clear its own handle before saving, and save whatever the LATEST state is by the time it actually runs. How: This calls schIdlFun with a callback that clears idlTimRef.current then calls wriStaFun(latStaRef.current), capped by a 2000ms max wait where requestIdleCallback exists.
 
 
 			idlTimRef.current = null; // What: Idle Timeout Reference Clear. Why: This scheduled run is about to fire, so its own handle must no longer be treated as pending. How: This clears idlTimRef.current back to null.
+
 
 			wriStaFun( latStaRef.current ); // What: Write State Call. Why: The save must use whatever the LATEST state is by the time this callback actually runs, not whatever it was when scheduled. How: This calls wriStaFun with latStaRef's own current value.
 
@@ -908,7 +911,6 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 					await STG_NAM_OBJ.wipDatFun(); // What: Storage Wipe Call. Why: The actual IDB/localStorage clear must happen before anything else below runs. How: This awaits STG_NAM_OBJ.wipDatFun().
 
-
 					STG_NAM_OBJ.logAutFun(); // What: Authoritative-Write Marker Call. Why: The very next save after this wipe must be treated as authoritative, not incremental. How: This calls STG_NAM_OBJ.logAutFun().
 
 
@@ -923,7 +925,9 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 			const cleStaObj = migStaFun( SED_NAM_OBJ.buiCleFun() ); // What: Clean State Object. Why: The freshly-reloaded app needs a real, migrated empty state ready in latStaRef before the page is replaced. How: This builds a fresh SED_NAM_OBJ.buiCleFun() and runs it through migStaFun().
 
+
 			latStaRef.current = cleStaObj; // What: Latest State Reference Update. Why: The flush effect's own pagehide handler must see this clean state, not the stale pre-wipe one, per the design-rationale comment above. How: This assigns cleStaObj directly onto latStaRef.current.
+
 
 			setAppStaObj( cleStaObj ); // What: App State Set. Why: React itself should also reflect the clean state, even though the reload below discards this render anyway. How: This calls setAppStaObj with cleStaObj.
 
@@ -1536,7 +1540,6 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 			const curColObj = colMapFun( curStaObj );                                                    // What: Current Collapsed Object. Why: The flip below needs the live collapse-state map, or an empty fallback. How: This reads curStaObj's own ui.controlsCollapsed, defaulting to {}.
 			const curValBoo = curColObj[ secIdeStr ] === undefined ? defColBoo : curColObj[ secIdeStr ]; // What: Current Value Boolean. Why: A section with no saved value yet starts from its own caller-supplied default, not always false. How: This reads curColObj's own secIdeStr entry, falling back to defColBoo when it's undefined.
 
-
 			const nexColObj = { // What: Next Collapsed Object. Why: Exactly this one section's collapse state must flip. How: This spreads curColObj, negating secIdeStr's own entry.
 
 
@@ -1904,9 +1907,8 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 		delIteFun : ( tarIdeStr ) => setAppStaObj( ( curStaObj ) => { // What: Delete Item Function. Why: Deleting an item must also drop today's own entries pointing at it (keeping the ring/group totals honest), reconcile the streak as a removal would, drop today's own live log rows for it (keeping historical rows for Stats survivability), and clear any picker's own activeItemId pointer at it. How: See the inline comments below for each step.
 
 
-			const nexIteArr = curStaObj.items.filter( ( curIteObj ) => curIteObj.id !== tarIdeStr );                       // What: Next Item Array. Why: The removed item must actually be gone from state.items. How: This filters out the one matching tarIdeStr.
-			const nexEntArr = ( curStaObj.today.entries || [] ).filter( ( curEntObj ) => curEntObj.itemId !== tarIdeStr ); // What: Next Entry Array. Why: A removed item can no longer have a live Today entry pointing at it. How: This filters out every entry whose own itemId matches tarIdeStr.
-
+			const nexIteArr = curStaObj.items.filter( ( curIteObj ) => curIteObj.id !== tarIdeStr );                                                      // What: Next Item Array. Why: The removed item must actually be gone from state.items. How: This filters out the one matching tarIdeStr.
+			const nexEntArr = ( curStaObj.today.entries || [] ).filter( ( curEntObj ) => curEntObj.itemId !== tarIdeStr );                                // What: Next Entry Array. Why: A removed item can no longer have a live Today entry pointing at it. How: This filters out every entry whose own itemId matches tarIdeStr.
 			const curDayStr = isoDayFun(); // What: Current Day String. Why: The pick-log purge below only drops TODAY's own rows, keeping history intact. How: This reads isoDayFun().
 			const nexLogArr = ( curStaObj.pickLog || [] ).filter( ( curRowObj ) => !( curRowObj.itemId === tarIdeStr && curRowObj.date === curDayStr ) ); // What: Next Log Array. Why: Only today's own live rows for this item are dropped; historical rows survive (their own denormalized name preserves past stats, like reminderLog does). How: This filters out rows matching both tarIdeStr and curDayStr.
 
@@ -2110,7 +2112,8 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 					const thrValNum = curPicObj.threshold ?? PIC_NAM_OBJ.THR_VAL_NUM; // What: Threshold Value Number. Why: An abandoned item must recharge back to this exact threshold, as if it were never touched. How: This reads curPicObj's own threshold, defaulting to PIC_NAM_OBJ.THR_VAL_NUM.
 
 					nexPicArr = nexPicArr.map( ( picMapObj ) => picMapObj.id === curPicObj.id ? { ...picMapObj, activeItemId : null } : picMapObj ); // What: Picker Pointer Null. Why: The abandoned picker must no longer point at this item as its own in-progress one. How: This nulls activeItemId on the one matching picker.
-					nexIteArr = nexIteArr.map( ( iteMapObj ) => iteMapObj.id === cuiIdeStr ? { ...iteMapObj, value : thrValNum } : iteMapObj );      // What: Item Recharge. Why: An abandoned streak must recharge to full, never counting toward Spent. How: This sets the one matching item's own value to thrValNum.
+
+					nexIteArr = nexIteArr.map( ( iteMapObj ) => iteMapObj.id === cuiIdeStr ? { ...iteMapObj, value : thrValNum } : iteMapObj ); // What: Item Recharge. Why: An abandoned streak must recharge to full, never counting toward Spent. How: This sets the one matching item's own value to thrValNum.
 
 
 				}
@@ -2958,8 +2961,12 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 				*/
 
 				const finNamStr = !!picArgObj.id && ONB_SPI_ARR.includes( picArgObj.id ) ? ( norPicFun( picArgObj.name ) || picArgObj.name ) : uniNamFun( // What: Final Name String. Why: Onboarding sample pickers keep their exact names; every other picker needs a unique name. How: This tidies the name for a sample picker, else de-duplicates it against the other visible pickers.
+
+
 					norPicFun( picArgObj.name ) || picArgObj.name,                                                                                      // What: Tidied Name Argument. Why: The de-duplication starts from the tidied name. How: This normalizes picArgObj.name, falling back to the raw name.
 					curStaObj.pickers.filter( ( curPicObj ) => !curPicObj.hidden && curPicObj.id !== picIdeStr ).map( ( curPicObj ) => curPicObj.name ) // What: Sibling Names Argument. Why: The new name must not collide with another visible picker. How: This lists every other visible picker's own name.
+
+
 				);
 
 				// #endregion finNamStr
@@ -3232,8 +3239,12 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 
 			const finNamStr = uniNamFun( // What: Final Name String. Why: The committed picker still needs its own name tidied and de-duplicated against every OTHER visible picker. How: This calls uniNamFun with the tidied name against every sibling picker's own name, excluding itself.
+
+
 				norPicFun( picArgObj.name ) || picArgObj.name,                                                                                      // What: Tidied Name Argument. Why: The de-duplication starts from the tidied name. How: This normalizes picArgObj.name, falling back to the raw name.
 				curStaObj.pickers.filter( ( picFilObj ) => !picFilObj.hidden && picFilObj.id !== picIdeStr ).map( ( picFilObj ) => picFilObj.name ) // What: Sibling Names Argument. Why: The edited name must not collide with another visible picker. How: This lists every other visible picker's own name.
+
+
 			);
 
 
@@ -3560,8 +3571,14 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 			const conIdeStr = curPicObj && curPicObj.conditionalId; // What: Conditional Identifier String. Why: The day-off-card check below needs to know which conditional (if any) gates this picker. How: This reads curPicObj's own conditionalId, or stays falsy when curPicObj is missing.
 
-			const hasDaoBoo = Boolean( easDowBoo && conIdeStr && // What: Has Day-Off Boolean. Why: An ease-down picker that's currently suppressed behind its own day-off card must NOT have that card silently replaced by this manual override. How: This is true only when this is ease-down, gated, and today already shows a live day-off card for that same conditional.
-				curStaObj.today.entries.some( ( curEntObj ) => curEntObj.kind === 'dayoff' && curEntObj.conditionalId === conIdeStr ) ); // What: Day-Off Card Test. Why: A live day-off card for this picker's own conditional is what marks it as suppressed today. How: This looks for a day-off entry with conIdeStr.
+			const hasDaoBoo = Boolean( // What: Has Day-Off Boolean. Why: An ease-down picker that's currently suppressed behind its own day-off card must NOT have that card silently replaced by this manual override. How: This is true only when this is ease-down, gated, and today already shows a live day-off card for that same conditional.
+
+
+				easDowBoo && conIdeStr &&
+				curStaObj.today.entries.some( ( curEntObj ) => curEntObj.kind === 'dayoff' && curEntObj.conditionalId === conIdeStr ) // What: Day-Off Card Test. Why: A live day-off card for this picker's own conditional is what marks it as suppressed today. How: This looks for a day-off entry with conIdeStr.
+
+
+			);
 
 			const nexEntArr = ( easDowBoo && !hasDaoBoo ) // What: Next Entry Array. Why: Ease Down normally REPLACES its own picker's existing entry; the day-off-card exception instead ADDS an extra entry alongside the still-showing card. How: This filters out this picker's own prior entry (unless the exception applies) before appending newEntObj.
 				? [ ...curStaObj.today.entries.filter( ( curEntObj ) => curEntObj.pickerId !== picIdeStr ), newEntObj ] // What: Replace Entry Branch. Why: Ease Down replaces its own picker's entry. How: This drops the old entry and appends newEntObj.

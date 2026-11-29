@@ -378,24 +378,18 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 	const touActBoo = touBusObj.touPhaStr === 'tour';                                   // What: Tour Active Boolean. Why: Every tour-driven flag below only applies while a tour is actually running. How: This checks touBusObj.touPhaStr.
 	const expTouBoo = touActBoo && touBusObj.touIdeStr === 'page-explore_data';         // What: Explore Tour Boolean. Why: The disable flags just below belong to the Data page tour. How: This checks the running tour's id.
 	const ediTouBoo = touActBoo && touBusObj.touIdeStr === 'appfeature-feat_edit_item'; // What: Edit Tour Boolean. Why: The detXxx and hetXxx flags below belong to the Edit Items feature tour. How: This checks the running tour's id.
-
-
-	const disGroBoo = expTouBoo && touBusObj.touSteNum === 1; // What: Disable Group Boolean. Why: Narrating what the Group filter does is the point of this tour step; letting it actually change would strand a later step's own target. How: This is true only during page-explore_data's own Step 2 (touSteNum index 1).
-	const disShoBoo = expTouBoo && touBusObj.touSteNum === 3; // What: Disable Show Boolean. Why: Same reasoning as disGroBoo, for the Show filter row. How: This is true only during page-explore_data's own Step 4 (touSteNum index 3).
-	const disCreBoo = expTouBoo && touBusObj.touSteNum === 6; // What: Disable Create Boolean. Why: Step 7 only points at the Create Picker button; actually clicking it would open a whole new draft form the tour knows nothing about and never cleans up. How: This is true only during page-explore_data's own Step 7 (touSteNum index 6).
-
-
-	const detPicBoo = ediTouBoo && [ 3, 5, 6 ].includes( touBusObj.touSteNum! ); // What: Disable-Edit-Tour Picker Boolean. Why: Steps 4/6/7 of the "edit your first item" tour all depend on this exact picker staying expanded as their own target. How: This guards the picker header's own collapse toggle during those 3 steps (touSteNum indexes 3, 5, and 6). // What: Non-Null Note. Why: The tour runner publishes its step before its id, so a matched tour id means the step is set. How: The ! tells TypeScript touSteNum is a number here.
-	const detConBoo = ediTouBoo && [ 5, 6 ].includes( touBusObj.touSteNum! );    // What: Disable-Edit-Tour Control Boolean. Why: Steps 6/7 would let the highlighted box balloon to include Controls, which those steps were never about. How: This guards the Controls header's own toggle during those 2 steps (touSteNum indexes 5 and 6). // What: Non-Null Note. Why: The tour runner publishes its step before its id, so a matched tour id means the step is set. How: The ! tells TypeScript touSteNum is a number here.
-	const detIteBoo = ediTouBoo && [ 3, 5, 6 ].includes( touBusObj.touSteNum! ); // What: Disable-Edit-Tour Items Boolean. Why: Collapsing Items during the last 2 of its 3 guarded steps would hide the item rows/Add button those 2 steps depend on. How: This guards the Items header's own toggle during all 3 steps (touSteNum indexes 3, 5, and 6). // What: Non-Null Note. Why: The tour runner publishes its step before its id, so a matched tour id means the step is set. How: The ! tells TypeScript touSteNum is a number here.
-	const detAddBoo = ediTouBoo && [ 5, 6 ].includes( touBusObj.touSteNum! );    // What: Disable-Edit-Tour Add Boolean. Why: Step 6's own body text says this button is disabled for the tutorial, and a brand-new item would shift every row's position out from under its "click any of these" framing. How: This guards the Add button during those 2 steps (touSteNum indexes 5 and 6). // What: Non-Null Note. Why: The tour runner publishes its step before its id, so a matched tour id means the step is set. How: The ! tells TypeScript touSteNum is a number here.
-
-	const tutProBoo = ONB_CHE_OBJ.tutProFun( staAppObj ); // What: Tutorial Progress Boolean. Why: Several add/edit controls must stay disabled until the Welcome Tour's own checklist finishes. How: This calls the shared ONB_CHE_OBJ helper against the whole app state.
-
-	const hetPicBoo = ediTouBoo && touBusObj.touSteNum === 1; // What: Highlight-Edit-Tour Picker Boolean. Why: Step 2 targets every picker's own datCatSec card; a per-element fade (rather than the tour engine's default single-box pulse) is needed to show "any of these" rather than "this one group". How: This is true only during Step 2 (touSteNum index 1), the step that asks for the click it's preparing for.
-	const hetConBoo = ediTouBoo && touBusObj.touSteNum === 2; // What: Highlight-Edit-Tour Control Boolean. Why: Step 3 targets a single Controls header. How: This is true only during Step 3 (touSteNum index 2).
-	const hetIteBoo = ediTouBoo && touBusObj.touSteNum === 4; // What: Highlight-Edit-Tour Items Boolean. Why: Step 5 targets a single Items header. How: This is true only during Step 5 (touSteNum index 4).
-	const hetRowBoo = ediTouBoo && touBusObj.touSteNum === 5; // What: Highlight-Edit-Tour Row Boolean. Why: Step 6 targets each item row's own lisIteDiv wrapper, using per-side borders rather than a shared outline. How: This is true only during Step 6 (touSteNum index 5).
+	const disGroBoo = expTouBoo && touBusObj.touSteNum === 1;                           // What: Disable Group Boolean. Why: Narrating what the Group filter does is the point of this tour step; letting it actually change would strand a later step's own target. How: This is true only during page-explore_data's own Step 2 (touSteNum index 1).
+	const disShoBoo = expTouBoo && touBusObj.touSteNum === 3;                           // What: Disable Show Boolean. Why: Same reasoning as disGroBoo, for the Show filter row. How: This is true only during page-explore_data's own Step 4 (touSteNum index 3).
+	const disCreBoo = expTouBoo && touBusObj.touSteNum === 6;                           // What: Disable Create Boolean. Why: Step 7 only points at the Create Picker button; actually clicking it would open a whole new draft form the tour knows nothing about and never cleans up. How: This is true only during page-explore_data's own Step 7 (touSteNum index 6).
+	const detPicBoo = ediTouBoo && [ 3, 5, 6 ].includes( touBusObj.touSteNum! );        // What: Disable-Edit-Tour Picker Boolean. Why: Steps 4/6/7 of the "edit your first item" tour all depend on this exact picker staying expanded as their own target. How: This guards the picker header's own collapse toggle during those 3 steps (touSteNum indexes 3, 5, and 6). // What: Non-Null Note. Why: The tour runner publishes its step before its id, so a matched tour id means the step is set. How: The ! tells TypeScript touSteNum is a number here.
+	const detConBoo = ediTouBoo && [ 5, 6 ].includes( touBusObj.touSteNum! );           // What: Disable-Edit-Tour Control Boolean. Why: Steps 6/7 would let the highlighted box balloon to include Controls, which those steps were never about. How: This guards the Controls header's own toggle during those 2 steps (touSteNum indexes 5 and 6). // What: Non-Null Note. Why: The tour runner publishes its step before its id, so a matched tour id means the step is set. How: The ! tells TypeScript touSteNum is a number here.
+	const detIteBoo = ediTouBoo && [ 3, 5, 6 ].includes( touBusObj.touSteNum! );        // What: Disable-Edit-Tour Items Boolean. Why: Collapsing Items during the last 2 of its 3 guarded steps would hide the item rows/Add button those 2 steps depend on. How: This guards the Items header's own toggle during all 3 steps (touSteNum indexes 3, 5, and 6). // What: Non-Null Note. Why: The tour runner publishes its step before its id, so a matched tour id means the step is set. How: The ! tells TypeScript touSteNum is a number here.
+	const detAddBoo = ediTouBoo && [ 5, 6 ].includes( touBusObj.touSteNum! );           // What: Disable-Edit-Tour Add Boolean. Why: Step 6's own body text says this button is disabled for the tutorial, and a brand-new item would shift every row's position out from under its "click any of these" framing. How: This guards the Add button during those 2 steps (touSteNum indexes 5 and 6). // What: Non-Null Note. Why: The tour runner publishes its step before its id, so a matched tour id means the step is set. How: The ! tells TypeScript touSteNum is a number here.
+	const tutProBoo = ONB_CHE_OBJ.tutProFun( staAppObj );                               // What: Tutorial Progress Boolean. Why: Several add/edit controls must stay disabled until the Welcome Tour's own checklist finishes. How: This calls the shared ONB_CHE_OBJ helper against the whole app state.
+	const hetPicBoo = ediTouBoo && touBusObj.touSteNum === 1;                           // What: Highlight-Edit-Tour Picker Boolean. Why: Step 2 targets every picker's own datCatSec card; a per-element fade (rather than the tour engine's default single-box pulse) is needed to show "any of these" rather than "this one group". How: This is true only during Step 2 (touSteNum index 1), the step that asks for the click it's preparing for.
+	const hetConBoo = ediTouBoo && touBusObj.touSteNum === 2;                           // What: Highlight-Edit-Tour Control Boolean. Why: Step 3 targets a single Controls header. How: This is true only during Step 3 (touSteNum index 2).
+	const hetIteBoo = ediTouBoo && touBusObj.touSteNum === 4;                           // What: Highlight-Edit-Tour Items Boolean. Why: Step 5 targets a single Items header. How: This is true only during Step 5 (touSteNum index 4).
+	const hetRowBoo = ediTouBoo && touBusObj.touSteNum === 5;                           // What: Highlight-Edit-Tour Row Boolean. Why: Step 6 targets each item row's own lisIteDiv wrapper, using per-side borders rather than a shared outline. How: This is true only during Step 6 (touSteNum index 5).
 
 	// #endregion Tour Gating
 
@@ -408,6 +402,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 	const helExiFun = React.useCallback( () => setHelOpeBoo( false ), [] ); // What: Help Exit Function. Why: HelOveCom needs a stable close handler that doesn't change identity on every render. How: This just sets helOpeBoo false.
 
 
+
 	React.useEffect( () => { // What: Help Seed Effect. Why: Help mode needs real pickers of every mode and reminders of every recurrence kind to show a representative "view and edit" section, but only while it's actually on. How: This seeds both disposable sample sets on, and clears both off.
 
 
@@ -415,6 +410,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 
 			sedPicFun( staAppObj, actStoObj ); // What: Seed Pickers Call. Why: Help mode needs sample pickers of every mode. How: This adds the hidden sample pickers.
+
 			sedTasFun( staAppObj, actStoObj ); // What: Seed Tasks Call. Why: Help mode needs sample reminders of every recurrence kind. How: This adds the hidden sample reminders.
 
 
@@ -424,6 +420,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 
 			clePicFun( actStoObj ); // What: Clear Pickers Call. Why: The sample pickers must not leak into the real data view. How: This removes them.
+
 			cleTasFun( actStoObj ); // What: Clear Tasks Call. Why: The sample reminders must not leak either. How: This removes them.
 
 
@@ -438,6 +435,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 
 		clePicFun( actStoObj ); // What: Clear Pickers Call. Why: Leaving the tab must not strand sample pickers. How: This removes them on unmount.
+
 		cleTasFun( actStoObj ); // What: Clear Tasks Call. Why: Leaving the tab must not strand sample reminders. How: This removes them on unmount.
 
 
@@ -604,7 +602,9 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 
 			newIteRef.current = null; // What: New Item Clear. Why: A kept item is no longer brand new. How: This clears newIteRef.
-			setNewIteObj( null );     // What: New Item Object Clear. Why: The item now lives with its picker. How: This clears newIteObj.
+
+
+			setNewIteObj( null ); // What: New Item Object Clear. Why: The item now lives with its picker. How: This clears newIteObj.
 
 
 		}
@@ -894,7 +894,8 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 
 			hanDraRef.current = draIteObj; // What: Handled Draft Mark. Why: The row's unmount must not keep this draft. How: This records it as handled.
-			newIteRef.current = null;      // What: New Item Clear. Why: No new item is being added once the draft is gone. How: This clears newIteRef.
+
+			newIteRef.current = null; // What: New Item Clear. Why: No new item is being added once the draft is gone. How: This clears newIteRef.
 
 
 			setNewIteObj( null ); // What: New Item Object Clear. Why: The local new item goes away with its draft picker. How: This clears newIteObj.
@@ -956,7 +957,9 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 		const draInsBoo = draIteObj?.pickerId === newDraStr; // What: Draft Inside Boolean. Why: Only a row inside the draft picker belongs to this save. How: This compares the open draft's pickerId with the draft picker's id, safely false with no open row.
 		const draUnhBoo = hanDraRef.current !== draIteObj;   // What: Draft Unhandled Boolean. Why: A draft already folded in by the row's own close must not be kept twice. How: This checks the open draft isn't the one hanDraRef already handled.
 
-		const opeDraBoo = draExiBoo && draInsBoo && draUnhBoo;                                                                          // What: Open Draft Boolean. Why: An item row still open inside the draft keeps its edits along with the picker. How: This is true when the open row's unhandled draft belongs to the draft picker.
+		const opeDraBoo = draExiBoo && draInsBoo && draUnhBoo; // What: Open Draft Boolean. Why: An item row still open inside the draft keeps its edits along with the picker. How: This is true when the open row's unhandled draft belongs to the draft picker.
+
+
 		const keeIteArr = opeDraBoo ? [ ...draIteArr.filter( ( curIteObj ) => curIteObj.id !== draIteObj.id ), draIteObj ] : draIteArr; // What: Keep Item Array. Why: The open row's draft replaces (or joins) its item. How: This swaps the open draft into draIteArr when opeDraBoo, else keeps draIteArr.
 		const thrValNum = picArgObj.threshold ?? PIC_NAM_OBJ.THR_VAL_NUM;                                                               // What: Threshold Value Number. Why: A pending Fill all charges each item up to this. How: This reads the draft's threshold, defaulting to THR_VAL_NUM.
 
@@ -1197,6 +1200,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 		const rowEleArr = [ groRowRef.current, typRowRef.current, scoRowRef.current, conRowRef.current ].filter( isaTruFun ); // What: Row Element Array. Why: Not every row is always mounted (e.g. a single-group app has no Group row at all). How: This collects only the currently-mounted refs.
 
+
 		const cleFunArr = rowEleArr.map( ( rowCurEle ) => { // What: Cleanup Function Array. Why: Every row needs its own independent wiring and its own independent teardown. How: This maps each row element to its own cleanup function, collected for the effect's own return below.
 
 
@@ -1387,6 +1391,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 
 	}, [ shoConBoo, shoRemBoo, shoPicArr, picSecMap, conIteArr.length, remCouNum, secSorStr ] ); // What: Memo Dependency Array. Why: Any of these changing can add, remove, or reorder a section. How: shoConBoo and shoRemBoo add or drop the Conditionals and Reminders sections, shoPicArr changes which picker sections exist, picSecMap changes each picker section's count and active state, conIteArr.length and remCouNum change the other two sections' counts, and secSorStr changes the sort order itself.
+
 
 
 	const draEntObj : SecEntTyp | null = newPicObj ? { draBoo : true, kinStr : 'picker', namStr : newPicObj.name, picObj : newPicObj as PicRcdTyp } : null; // What: Draft Entry Object. Why: The draft card is deliberately NOT part of secEntArr/its sort, so it always renders last regardless of sort order and never shows up filtered out by an unrelated group/type/conditional filter. How: This is null unless a real draft picker exists. // What: Type Assertion Note. Why: staNewFun builds the draft with every field a picker card reads, so it renders through the same code as a stored picker. How: The as tells TypeScript to treat the draft as a picker record.
@@ -1664,7 +1669,8 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 
 									setFilTypStr( 'conditionals' ); // What: Type Filter Set Call. Why: The pill filters to conditionals. How: This sets filTypStr to 'conditionals'.
-									selScoFun( 'conditionals' );    // What: Scope Select Call. Why: The Show row should land on the Conditionals box too. How: This selects the 'conditionals' scope.
+
+									selScoFun( 'conditionals' ); // What: Scope Select Call. Why: The Show row should land on the Conditionals box too. How: This selects the 'conditionals' scope.
 
 
 								}
@@ -1684,7 +1690,8 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 
 									setFilTypStr( 'reminders' ); // What: Type Filter Set Call. Why: The pill filters to reminders. How: This sets filTypStr to 'reminders'.
-									selScoFun( 'reminders' );    // What: Scope Select Call. Why: The Show row should land on the Reminders box too. How: This selects the 'reminders' scope.
+
+									selScoFun( 'reminders' ); // What: Scope Select Call. Why: The Show row should land on the Reminders box too. How: This selects the 'reminders' scope.
 
 
 								}
@@ -1730,8 +1737,10 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 
 								setFilConStr( conCurObj.id ); // What: Conditional Filter Set Call. Why: The pill narrows the list to pickers using this conditional. How: This sets filConStr to conCurObj.id.
-								setFilGroStr( 'all' );        // What: Group Filter Reset Call. Why: A conditional filter shouldn't stack on an old group filter. How: This resets filGroStr to 'all'.
-								setFilTypStr( 'all' );        // What: Type Filter Reset Call. Why: A conditional filter shouldn't stack on an old type filter either. How: This resets filTypStr to 'all'.
+
+								setFilGroStr( 'all' ); // What: Group Filter Reset Call. Why: A conditional filter shouldn't stack on an old group filter. How: This resets filGroStr to 'all'.
+
+								setFilTypStr( 'all' ); // What: Type Filter Reset Call. Why: A conditional filter shouldn't stack on an old type filter either. How: This resets filTypStr to 'all'.
 
 
 							}
@@ -2124,6 +2133,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 							style={{
 								animationDelay : ( isaDraBoo ? 0 : entIndNum * 45 ) + 'ms',
+
 								...( isaDraBoo ? { scrollMarginTop : 'var( --spa-ver-bas )' } : {} ),                        // Spacing Vertical Base ~= 14.572px
 								...( rmvPicStr === picCurObj.id && rmvHeiNum ? { '--cat-rmv-hei' : rmvHeiNum + 'px' } : {} ) // What: Removing Height Spread. Why: A removing card's collapse must start from its own measured height. How: This sets --cat-rmv-hei for the datCatSecRemoveFold keyframes only while this card is the one being removed.
 							}}
@@ -2139,7 +2149,8 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 
 									actStoObj.delPicFun( picCurObj.id ); // What: Remove Picker Call. Why: This is the actual, final destructive action, deferred until the animation finished. How: This removes picCurObj.id from the store.
-									setRmvPicStr( null );                // What: Removing Clear Call. Why: The removal-animation flag must clear once it's actually done its job. How: This resets rmvPicStr to null.
+
+									setRmvPicStr( null ); // What: Removing Clear Call. Why: The removal-animation flag must clear once it's actually done its job. How: This resets rmvPicStr to null.
 
 
 								}
@@ -2358,6 +2369,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 
 												setDraIteBoo( true ); // What: Draft Items Open Call. Why: The draft's own Items section starts closed and must open here. How: This sets draIteBoo to true.
+
 												setPenAutBoo( true ); // What: Pending Auto Set Call. Why: The first new item should be created once the section finishes opening. How: This sets penAutBoo to true.
 
 
