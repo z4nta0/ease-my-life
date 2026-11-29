@@ -48,7 +48,6 @@ test.beforeEach( async ( { page : curPagObj } ) => { // What: Setup Hook. Why: E
 	errMesArr = watErrFun( curPagObj ); // What: Error Watch Call. Why: Errors are collected from the start. How: This attaches the watcher.
 
 
-
 	await opeFixFun( curPagObj ); // What: App Open Call. Why: Flows start on the fixed day. How: This opens the backup.
 
 	await selTabFun( curPagObj, 'stats' ); // What: Tab Switch Call. Why: Every flow runs on the Stats tab. How: This switches to it.
@@ -128,7 +127,6 @@ test( 'a rail scrolls sideways with the mouse wheel', async ( { page : curPagObj
 
 
 	await raiDivLoc.scrollIntoViewIfNeeded(); // What: Rail Reveal Call. Why: The wheel acts on whatever is under the pointer. How: This brings the rail on screen.
-
 
 
 	const raiBoxObj = ( await raiDivLoc.boundingBox() )!; // What: Rail Box Object. Why: The pointer goes over the rail's center. How: This measures it. // What: Non-Null Note. Why: The rail was just scrolled on screen. How: The ! tells TypeScript it has a box.

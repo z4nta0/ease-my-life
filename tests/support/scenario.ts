@@ -65,11 +65,11 @@ const SIM_PIC_ARR : Partial< PicRcdTyp >[] = [ // What: Simulation Picker Array.
 	{ // What: Monthly Picker Row. Why: A 31st anchor must clamp in shorter months. How: This is a monthly Ease Up on the 31st.
 
 
+		anchorDom : 31,
 		cadence   : 'monthly',
 		id        : 'pkr_sim_month',
 		mode      : 'ease-up',
-		name      : 'Sim Monthly',
-		anchorDom : 31
+		name      : 'Sim Monthly'
 
 
 	},
@@ -77,12 +77,12 @@ const SIM_PIC_ARR : Partial< PicRcdTyp >[] = [ // What: Simulation Picker Array.
 	{ // What: Yearly Picker Row. Why: A yearly date schedule must run once a year. How: This is a yearly random picker on January 2.
 
 
+		anchorDay   : 2,
+		anchorMonth : 1,
 		cadence     : 'yearly',
 		id          : 'pkr_sim_year',
 		mode        : 'random',
-		name        : 'Sim Yearly',
-		anchorDay   : 2,
-		anchorMonth : 1
+		name        : 'Sim Yearly'
 
 
 	},
@@ -90,12 +90,12 @@ const SIM_PIC_ARR : Partial< PicRcdTyp >[] = [ // What: Simulation Picker Array.
 	{ // What: Weekly Picker Row. Why: A weekly schedule limited to some weekdays must still run once a week. How: This is a weekly weighted picker anchored on Wednesday.
 
 
+		anchorDow  : 3,
 		cadence    : 'weekly',
+		daysOfWeek : [ 1, 3, 5 ],
 		id         : 'pkr_sim_week',
 		mode       : 'weighted',
-		name       : 'Sim Weekly',
-		anchorDow  : 3,
-		daysOfWeek : [ 1, 3, 5 ]
+		name       : 'Sim Weekly'
 
 
 	},
@@ -115,12 +115,12 @@ const SIM_PIC_ARR : Partial< PicRcdTyp >[] = [ // What: Simulation Picker Array.
 	{ // What: Weekday Picker Row. Why: Weekday limits and duplicate avoidance must hold. How: This is a weekday random picker avoiding duplicates.
 
 
+		avoidDuplicates : true,
 		cadence         : 'daily',
+		daysOfWeek      : [ 1, 2, 3, 4, 5 ],
 		id              : 'pkr_sim_weekday',
 		mode            : 'random',
-		name            : 'Sim Weekday',
-		avoidDuplicates : true,
-		daysOfWeek      : [ 1, 2, 3, 4, 5 ]
+		name            : 'Sim Weekday'
 
 
 	}
