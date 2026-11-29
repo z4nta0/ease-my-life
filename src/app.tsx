@@ -587,7 +587,6 @@ function AppRooCom () : React.JSX.Element {
 	) );
 
 
-
 	React.useEffect( () => { // What: System Dark Listener Effect. Why: sysDarBoo needs to update live if the OS switches light/dark mode while the app is open, not just on load. How: This subscribes a change listener to the prefers-color-scheme media query and cleans it up on unmount.
 
 
