@@ -1487,7 +1487,6 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 																	setOpeIdeStr( ( curOpeStr ) => curOpeStr === curTasObj.id ? null : curOpeStr ); // What: Open Row Close Call. Why: Only close if this row is STILL the open one. How: This clears opeIdeStr only when it currently equals this reminder's id.
 
 
-
 																	if ( newAddRef.current === curTasObj.id ) { // What: Discard New Guard. Why: A brand-new reminder's Cancel removes it entirely, after the row plays the same collapse-close animation as Save. How: This clears the new-item flag, then drops the local reminder after that animation's duration.
 
 
