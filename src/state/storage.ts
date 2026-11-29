@@ -1045,7 +1045,6 @@ async function iniStoFun () : Promise< RawSavTyp > {
 	logSusBoo = !!( cacStaObj && ( cacStaObj.__logPartial || ( cacStaObj.__mirrorNoLog && !( cacStaObj.pickLog || [] ).length ) ) ); // What: Log Suspect Boolean Seed. Why: A state adopted from localStorage whose pick log is a stand-in must be flagged, so it never overwrites real IDB history and its own full writes stay marked partial. How: This is true for a partial-log copy, or for a warm mirror copy with an empty pickLog.
 
 
-
 	if ( cacStaObj ) { // What: Storage Marker Strip Check. Why: Once read, the storage layer's own markers have done their job and must not ride along into the app's own state. How: This deletes each of them from cacStaObj when there is one.
 
 

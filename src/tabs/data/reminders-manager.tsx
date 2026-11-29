@@ -448,7 +448,6 @@ function OptMatCom ( { actStoObj, onCloConFun, remOptObj } : OmcProTyp ) : React
 		hanCloRef.current = true; // What: Handled Close Mark. Why: Any later unmount must not commit twice. How: This flips hanCloRef.
 
 
-
 		( [ 'once', 'recurring' ] as const ).forEach( ( tasClaStr ) => ( Object.keys( draOptObj[ tasClaStr ] ) as ( keyof RemClaTyp )[] ).forEach( ( optKeyStr ) => { if ( !!draOptObj[ tasClaStr ][ optKeyStr ] !== !!remOptObj[ tasClaStr ][ optKeyStr ] ) actStoObj.setOptFun( tasClaStr, optKeyStr, draOptObj[ tasClaStr ][ optKeyStr ] ); } ) ); // What: Changed Toggles Loop. Why: Only toggles the user actually changed are written. How: This calls setOptFun for every class/setting pair whose draft differs from the live setting. // What: Type Assertion Note. Why: A plain list of names, and the keys Object.keys returns, are both typed as plain strings. How: The class names are held as a constant tuple and each setting key is read as a RemClaTyp key, since both come straight from the reminder options' own shape.
 
 
@@ -847,7 +846,6 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 
 
 		hanDraRef.current = draTasObj; // What: Handled Draft Mark. Why: Any later close of this same draft must not commit it twice. How: This records the draft being committed.
-
 
 
 		if ( newTasObj && newTasObj.id === draTasObj.id ) { // What: New Reminder Guard. Why: A brand-new reminder joins the store as drafted. How: This adds the draft and clears the local new reminder.
@@ -1507,7 +1505,6 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 
 
 																	hanDraRef.current = draTasObj; // What: Handled Draft Mark. Why: A deleted reminder's draft must not be kept by the row's unmount. How: This records the dropped draft.
-
 
 
 																	const tasIdeStr = curTasObj.id; // What: Task Identifier String. Why: The deferred delTasFun call below must not close over curTasObj itself, in case it's captured after a later re-render. How: This copies the id once.
