@@ -322,7 +322,6 @@ async function delCldFun ( uidValStr : string ) : Promise< void > {
 	await deleteDoc( doc( firStoObj, 'users', uidValStr ) ); // What: Manifest Delete Call. Why: Without a manifest, no device reads the copy as present. How: This deletes it.
 
 
-
 	const verSnaObj = await getDocs( collection( firStoObj, 'users', uidValStr, 'docs' ) ); // What: Version Snapshot Object. Why: Every stored version has to go. How: This lists them.
 
 
