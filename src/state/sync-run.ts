@@ -628,7 +628,6 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 		}, IDL_MIL_NUM ); // What: Wait Length. Why: A burst of edits costs one upload. How: This waits IDL_MIL_NUM.
 
 
-
 		busRepFun(); // What: Busy Report Call. Why: A waiting change must hold back an app update. How: This reports the wait.
 
 
@@ -1077,7 +1076,6 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 		await waiConFun( () => !runActRef.current, endTimNum ); // What: Running Sync Wait. Why: The launch sync may already be underway. How: This waits for it to end.
 
 
-
 		if ( Date.now() - synEndRef.current > SYN_FRE_NUM ) await Promise.race( [ synRunRef.current(), waiConFun( () => false, endTimNum ) ] ); // What: Fresh Sync Call. Why: The cloud's list has to be checked unless a sync just did. How: This runs a sync, giving up on waiting for it at the deadline.
 
 
@@ -1104,8 +1102,16 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 
 
 
-			const cheResObj = await fetch( '/.netlify/functions/checkout', { headers : { 'Authorization' : `Bearer ${ ideTokStr }` }, method : 'POST' } ); // What: Checkout Response Object. Why: The function creates the checkout. How: This posts the token to it.
-			const cheBodObj = await cheResObj.json().catch( () => ( {} ) ) as { error? : string, url? : string };                                          // What: Checkout Body Object. Why: The reply is read as holding a url or an error. How: This parses it, or nothing when it isn't JSON. // What: Type Assertion Note. Why: The reply is read as holding a url or an error. How: The as types that shape.
+			const cheResObj = await fetch( '/.netlify/functions/checkout', { // What: Checkout Response Object. Why: The function creates the checkout. How: This posts the token to it.
+
+
+				headers : { 'Authorization' : `Bearer ${ ideTokStr }` }, // What: Authorization Header Group. Why: The checkout function verifies who is buying from the token. How: This sends the signed-in account's own token as a bearer.
+				method  : 'POST'                                         // What: Method String. Why: The function creates a checkout, which a read can't do. How: This posts the request.
+
+
+			} );
+
+			const cheBodObj = await cheResObj.json().catch( () => ( {} ) ) as { error? : string, url? : string }; // What: Checkout Body Object. Why: The reply is read as holding a url or an error. How: This parses it, or nothing when it isn't JSON. // What: Type Assertion Note. Why: The reply is read as holding a url or an error. How: The as types that shape.
 
 
 			if ( !cheResObj.ok || !cheBodObj.url ) { setAccErrStr( cheBodObj.error || "The checkout couldn't be started. Try again in a moment." ); return; } // What: Refused Guard. Why: The function explains its refusals. How: This shows its sentence and stops.
@@ -1295,7 +1301,6 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 
 
 			await ( await staWatFun() ).sigOutFun(); // What: Sign-Out Call. Why: The session ends. How: This signs out.
-
 
 			localStorage.removeItem( STG_NAM_OBJ.SYN_MET_STR ); // What: Record Forget. Why: Signing in again starts a first sync. How: This removes the record.
 
