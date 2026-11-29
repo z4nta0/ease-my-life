@@ -644,33 +644,6 @@
 
 
 }
-@keyframes datCatSecRemoveFold { /* What: Data Category Section Remove Fold Keyframes. Why: The card fades and folds to nothing as it leaves. How: This runs opacity and max-height down to zero while clearing its spacing. */
-
-
-	from {
-
-
-		max-height : var( --cat-rmv-hei, 100dvh ); /* Category Removing Height, set inline on the removing card */ /* What: Measured Ceiling. Why: An open card can be any height, so a fixed ceiling either clips it or delays the fold. How: The delete handler sets the card's measured height, falling back to the viewport height. */ /* What: Layout Collapse. Why: The cards below have to slide up into the removed card's place, which a transform can't make them do. How: This shrinks the card's own box so the list closes the gap as it fades. */
-		opacity    : 1;
-
-
-	}
-
-	to {
-
-
-		margin         : 0; /* What: Layout Collapse. Why: The cards below have to slide up into the removed card's place, which a transform can't make them do. How: This shrinks the card's own box so the list closes the gap as it fades. */
-		max-height     : 0; /* What: Layout Collapse. Why: The cards below have to slide up into the removed card's place, which a transform can't make them do. How: This shrinks the card's own box so the list closes the gap as it fades. */
-		opacity        : 0;
-		padding-bottom : 0; /* What: Layout Collapse. Why: The cards below have to slide up into the removed card's place, which a transform can't make them do. How: This shrinks the card's own box so the list closes the gap as it fades. */
-		padding-top    : 0; /* What: Layout Collapse. Why: The cards below have to slide up into the removed card's place, which a transform can't make them do. How: This shrinks the card's own box so the list closes the gap as it fades. */
-		transform      : translateY( -4px );
-
-
-	}
-
-
-}
 .datCatSec--tour,
 .catTogBut--tour { /* What: Data Category Section Tour And Category Toggle Button Tour. Why: The Edit Item tour points at the specific card or toggle it wants clicked inside its bigger spotlight. How: This draws an accent outline, inset so it never shifts layout, that fades in and out. */
 
@@ -690,6 +663,33 @@
 
 		animation     : none;
 		outline-color : var( --acc-mai-col ); /* Accent Main Color = oklch( 0.5 0.14 250 ) */
+
+
+	}
+
+
+}
+@keyframes datCatSecRemoveFold { /* What: Data Category Section Remove Fold Keyframes. Why: The card fades and folds to nothing as it leaves. How: This runs opacity and max-height down to zero while clearing its spacing. */
+
+
+	from {
+
+
+		max-height : var( --cat-rmv-hei, 100dvh ); /* Category Removing Height, set inline on the removing card */ /* What: Measured Ceiling. Why: An open card can be any height, so a fixed ceiling either clips it or delays the fold. How: The delete handler sets the card's measured height, falling back to the viewport height. */ /* What: Layout Collapse. Why: The cards below have to slide up into the removed card's place, which a transform can't make them do. How: This shrinks the card's own box so the list closes the gap as it fades. */
+		opacity    : 1;
+
+
+	}
+
+	to {
+
+
+		margin         : 0;                  /* What: Layout Collapse. Why: The cards below have to slide up into the removed card's place, which a transform can't make them do. How: This shrinks the card's own box so the list closes the gap as it fades. */
+		max-height     : 0;                  /* What: Layout Collapse. Why: The cards below have to slide up into the removed card's place, which a transform can't make them do. How: This shrinks the card's own box so the list closes the gap as it fades. */
+		opacity        : 0;
+		padding-bottom : 0;                  /* What: Layout Collapse. Why: The cards below have to slide up into the removed card's place, which a transform can't make them do. How: This shrinks the card's own box so the list closes the gap as it fades. */
+		padding-top    : 0;                  /* What: Layout Collapse. Why: The cards below have to slide up into the removed card's place, which a transform can't make them do. How: This shrinks the card's own box so the list closes the gap as it fades. */
+		transform      : translateY( -4px );
 
 
 	}

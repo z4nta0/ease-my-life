@@ -1011,13 +1011,15 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 					curCarEle.removeAttribute( 'data-card-exhale-active' ); // What: Exhale Attribute Remove. Why: The card's own ripple animation is finished. How: This removes data-card-exhale-active.
-					curCarEle.style.removeProperty( '--exh-car-del' );      // What: Exhale Delay Remove. Why: The per-card stagger delay must not linger into the next celebration. How: This removes the --exh-car-del custom property.
+
+					curCarEle.style.removeProperty( '--exh-car-del' ); // What: Exhale Delay Remove. Why: The per-card stagger delay must not linger into the next celebration. How: This removes the --exh-car-del custom property.
 
 
 				} );
 
 
-				setParIteArr( [] );   // What: Particle Clear. Why: The confetti/sparkle nodes are only needed for the length of one celebration. How: This empties parIteArr.
+				setParIteArr( [] ); // What: Particle Clear. Why: The confetti/sparkle nodes are only needed for the length of one celebration. How: This empties parIteArr.
+
 				setCelRecObj( null ); // What: Overlay Rect Clear. Why: The portal overlay should unmount once the particles are gone. How: This resets celRecObj to null.
 
 
@@ -1106,8 +1108,10 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 			stkCurEle.classList.remove( cssModObj.todStkDivBumped ); // What: Stale Class Clear. Why: A CSS animation class must be removed before being re-added, or the browser won't replay it. How: This removes todStkDiv--bumped unconditionally before the reflow forcing line below.
-			void stkCurEle.offsetWidth;                              // What: Reflow Force. Why: Removing then immediately re-adding the same class needs a forced reflow in between. How: Reading offsetWidth forces a synchronous layout pass.
-			stkCurEle.classList.add( cssModObj.todStkDivBumped );    // What: Bumped Class Add. Why: This is the actual CSS trigger for the streak's own pulse animation. How: This adds the todStkDiv--bumped modifier to stkCurEle.
+
+			void stkCurEle.offsetWidth; // What: Reflow Force. Why: Removing then immediately re-adding the same class needs a forced reflow in between. How: Reading offsetWidth forces a synchronous layout pass.
+
+			stkCurEle.classList.add( cssModObj.todStkDivBumped ); // What: Bumped Class Add. Why: This is the actual CSS trigger for the streak's own pulse animation. How: This adds the todStkDiv--bumped modifier to stkCurEle.
 
 
 			const bumEndTim = setTimeout( () => stkCurEle.classList.remove( cssModObj.todStkDivBumped ), durMilFun( 'p06' ) ); // What: Bump End Timeout. Why: The bumped class must clear itself once its own short animation finishes. How: This removes todStkDiv--bumped after the bump's own p06 duration step. // Duration Base Plus 6 ~= 853.0ms
@@ -2038,6 +2042,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 		};
 
+
 		setActEdiStr( null ); // What: Active Editor Close. Why: Entering Edit Mode must collapse any open inline editor first. How: This clears actEdiStr.
 
 		setConGenBoo( false ); // What: Regenerate Confirm Close. Why: A pending regenerate confirm makes no sense once Edit Mode takes over the footer. How: This clears conGenBoo.
@@ -2087,9 +2092,11 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 		ordSnaRef.current = null; // What: Snapshot Clear. Why: The snapshot is no longer needed once this session has fully ended. How: This clears ordSnaRef back to null.
 
+
 		setEdiModBoo( false ); // What: Edit Mode Off. Why: This is the actual mode exit. How: This flips ediModBoo to false.
 
 		setBanCloBoo( true ); // What: Banner Closing Stage. Why: The banner needs to play its own collapse-out before unmounting. How: This flips banCloBoo to true.
+
 
 		if ( redMotFun() ) setBanCloBoo( false ); // What: Reduced Motion Branch. Why: A user who prefers reduced motion should see the banner gone immediately rather than watch a collapse it won't perceive as smooth anyway. How: This clears banCloBoo back to false immediately.
 
@@ -2375,6 +2382,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 			skiSpyRef.current = true; // What: Skip Spy Set. Why: The scroll-spy effect must not fight this programmatic scroll while it is in flight. How: This flags skiSpyRef true for the duration of the scroll below.
 
+
 			const scrBehStr = scrBehFun(); // What: Scroll Behavior String. Why: Reduced-motion users should jump instead of watching a smooth scroll. How: This is 'auto' under reduced motion, otherwise 'smooth'.
 
 
@@ -2385,6 +2393,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 			await new Promise( ( resProFun ) => setTimeout( resProFun, 450 ) ); // What: Settle Wait. Why: The smooth scroll needs time to actually finish before the cascade begins. How: This awaits a fixed 450ms.
+
 
 			skiSpyRef.current = false; // What: Skip Spy Release. Why: The scroll-spy effect may resume once the scroll has settled. How: This clears skiSpyRef back to false.
 
@@ -2411,14 +2420,12 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 		 *
 		*/
 
-		const genNowObj = new Date();                                             // What: Generate Now Object. Why: Every schedule/cadence/holiday check below needs one single, consistent "now" for this whole generation pass. How: This is a fresh Date, read once.
-		const dowTodNum = genNowObj.getDay();                                     // What: Day-Of-Week Today Number. Why: A picker's own daysOfWeek gate is checked against this. How: This reads genNowObj.getDay().
-		const holTodBoo = HOL_NAM_OBJ.holDatFun( staAppObj.holidays, genNowObj ); // What: Holiday Today Boolean. Why: A picker's own skipHolidays gate is checked against this. How: This calls HOL_NAM_OBJ.holDatFun with staAppObj.holidays and genNowObj.
-
+		const genNowObj = new Date();                                                               // What: Generate Now Object. Why: Every schedule/cadence/holiday check below needs one single, consistent "now" for this whole generation pass. How: This is a fresh Date, read once.
+		const dowTodNum = genNowObj.getDay();                                                       // What: Day-Of-Week Today Number. Why: A picker's own daysOfWeek gate is checked against this. How: This reads genNowObj.getDay().
+		const holTodBoo = HOL_NAM_OBJ.holDatFun( staAppObj.holidays, genNowObj );                   // What: Holiday Today Boolean. Why: A picker's own skipHolidays gate is checked against this. How: This calls HOL_NAM_OBJ.holDatFun with staAppObj.holidays and genNowObj.
 		const conAllArr = actStoObj.resConFun() || staAppObj.conditionals;                          // What: Conditional All Array. Why: Phase A resolves every conditional's own `triggered` for today up front, before the per-picker loop below needs to read it. How: This calls actStoObj.resConFun, falling back to staAppObj.conditionals.
 		const conIdeMap = new Map( conAllArr.map( ( curConObj ) => [ curConObj.id, curConObj ] ) ); // What: Conditional Identifier Map. Why: The per-picker loop below needs a fast lookup from a picker's own conditionalId to its resolved conditional. How: This maps conAllArr down to an id-keyed Map.
-
-		const exiPicMap = new Map(); // What: Existing Picker Map. Why: Existing live pick/charging entries are the source of truth for cadence carry/suppress decisions, since they persist across days until a regenerate. How: This is populated by the loop just below.
+		const exiPicMap = new Map();                                                                // What: Existing Picker Map. Why: Existing live pick/charging entries are the source of truth for cadence carry/suppress decisions, since they persist across days until a regenerate. How: This is populated by the loop just below.
 
 
 		for ( const curEntObj of staAppObj.today.entries ) { // What: Existing Entry Index Loop. Why: Every current entry needs indexing by picker before the main per-picker loop below can consult it. How: This walks staAppObj.today.entries, keying exiPicMap by pickerId (day-off cards, which have none, are excluded).
@@ -2431,14 +2438,12 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 
-		const daoCarArr : EntDesTyp[]   = [];        // What: Day-Off Card Array. Why: One card per triggered conditional (first hit wins) is collected here before the commit. How: This is pushed to inside the main loop below.
-		const carShoSet : Set< string > = new Set(); // What: Card Shown Set. Why: Only the FIRST suppressed picker for a given conditional should surface its own day-off card. How: This is checked and added to inside the main loop below.
-		const empEasArr : EntDesTyp[]   = [];        // What: Empty Ease Array. Why: One card per ease-up picker with nothing eligible today is collected here before the commit. How: This is pushed to inside the main loop below.
-
-		const newPicArr : { ideStr : string, perStr : string | null, picStr : string, resObj : PicResTyp }[] = []; // What: New Pick Array. Why: Every fresh pick this generation actually produced is collected here before the commit. How: This is pushed to inside the main loop below.
-
-		const ordSloArr : { infObj : GenSloTyp, picStr : string }[] = []; // What: Ordered Slot Array. Why: Ordered animation slots (encounter order) let day-off/charging cards settle DURING the cascade alongside picks, instead of popping in at the final commit; each slot is keyed by the picker whose list position it occupies during the loader. How: This is pushed to inside the main loop below.
-		const carEntArr : EntDesTyp[]                               = []; // What: Carried Entry Array. Why: A cadence pick persisting from a prior day still needs its own encounter-order slot, wrapped so the commit step below can tell it apart from a fresh pick. How: This is pushed to inside the main loop below.
+		const daoCarArr : EntDesTyp[]                                                                        = [];        // What: Day-Off Card Array. Why: One card per triggered conditional (first hit wins) is collected here before the commit. How: This is pushed to inside the main loop below.
+		const carShoSet : Set< string >                                                                      = new Set(); // What: Card Shown Set. Why: Only the FIRST suppressed picker for a given conditional should surface its own day-off card. How: This is checked and added to inside the main loop below.
+		const empEasArr : EntDesTyp[]                                                                        = [];        // What: Empty Ease Array. Why: One card per ease-up picker with nothing eligible today is collected here before the commit. How: This is pushed to inside the main loop below.
+		const newPicArr : { ideStr : string, perStr : string | null, picStr : string, resObj : PicResTyp }[] = [];        // What: New Pick Array. Why: Every fresh pick this generation actually produced is collected here before the commit. How: This is pushed to inside the main loop below.
+		const ordSloArr : { infObj : GenSloTyp, picStr : string }[]                                          = [];        // What: Ordered Slot Array. Why: Ordered animation slots (encounter order) let day-off/charging cards settle DURING the cascade alongside picks, instead of popping in at the final commit; each slot is keyed by the picker whose list position it occupies during the loader. How: This is pushed to inside the main loop below.
+		const carEntArr : EntDesTyp[]                                                                        = [];        // What: Carried Entry Array. Why: A cadence pick persisting from a prior day still needs its own encounter-order slot, wrapped so the commit step below can tell it apart from a fresh pick. How: This is pushed to inside the main loop below.
 
 		const picNamSet = new Set< string >(); // What: Picked Name Set. Why: Item names already committed to today's list so far (lowercased) are fed to any avoidDuplicates picker below so it won't re-surface an item another picker already put on today's list; seeded with carried-over cadence picks (still "on the list" today, just not freshly picked), then grown as each fresh pick lands, in encounter order, matching "as it is being built" rather than checking against the final list. How: This is read by PIC_NAM_OBJ.picIteFun's own excNamSet option and added to throughout the loop below.
 
@@ -2497,6 +2502,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 					carEntArr.push( { carBoo : true, entObj : exiEntObj } ); // What: Carried Entry Push. Why: A not-yet-done entry from the current period must persist verbatim, locked, rather than being replaced. How: This wraps exiEntObj in a { carBoo, entObj } marker for the commit step below.
 
+
 					const carIteObj = staAppObj.items.find( ( curIteObj ) => curIteObj.id === exiEntObj.itemId ); // What: Carried Item Object. Why: The carried item's own name still needs to join picNamSet, same as a fresh pick would. How: This finds the item matching exiEntObj's own itemId.
 
 
@@ -2544,6 +2550,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 					carShoSet.add( conRcdObj.id ); // What: Card Shown Add. Why: Every LATER picker suppressed by this same conditional must not surface a second card. How: This adds conRcdObj's own id to carShoSet.
+
 
 					const carTexStr = conRcdObj.cardText || conRcdObj.name; // What: Card Text String. Why: The day-off card needs its own display text. How: This reads conRcdObj.cardText, falling back to its own name.
 
@@ -2863,10 +2870,9 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 		const oldDueArr = TAS_NAM_OBJ.visTodFun( staAppObj.tasks, staAppObj.reminderOpts, staAppObj.holidays, remAncObj );              // What: Old Due Array. Why: This is exactly what RemSecCom is showing right now, before this generation's own anchor shift. How: This calls TAS_NAM_OBJ.visTodFun with the PRE-generate remAncObj.
 		const depTasArr = oldDueArr.filter( ( curTasObj ) => TAS_NAM_OBJ.isaFulFun( curTasObj ) ).map( ( curTasObj ) => curTasObj.id ); // What: Departing Task Array. Why: A completed one-time reminder is about to be purged and needs its own exit animation first. How: This filters oldDueArr down to completed-once entries, then maps to just their ids.
-
-		const oldDueSet = new Set( oldDueArr.map( ( curTasObj ) => curTasObj.id ) );                                                // What: Old Due Set. Why: The arrival diff below needs a fast membership check against the PRE-generate visible set. How: This collects every oldDueArr entry's own id.
-		const newDueArr = TAS_NAM_OBJ.visTodFun( staAppObj.tasks, staAppObj.reminderOpts, staAppObj.holidays, genNowObj );          // What: New Due Array. Why: This is what becomes visible under the fresh, post-generate anchor. How: This calls TAS_NAM_OBJ.visTodFun with genNowObj as the anchor.
-		const ariTasArr = newDueArr.filter( ( curTasObj ) => !oldDueSet.has( curTasObj.id ) ).map( ( curTasObj ) => curTasObj.id ); // What: Arriving Task Array. Why: This is exactly which reminders are newly visible and deserve an entrance animation. How: This filters newDueArr down to ids absent from oldDueSet.
+		const oldDueSet = new Set( oldDueArr.map( ( curTasObj ) => curTasObj.id ) );                                                    // What: Old Due Set. Why: The arrival diff below needs a fast membership check against the PRE-generate visible set. How: This collects every oldDueArr entry's own id.
+		const newDueArr = TAS_NAM_OBJ.visTodFun( staAppObj.tasks, staAppObj.reminderOpts, staAppObj.holidays, genNowObj );              // What: New Due Array. Why: This is what becomes visible under the fresh, post-generate anchor. How: This calls TAS_NAM_OBJ.visTodFun with genNowObj as the anchor.
+		const ariTasArr = newDueArr.filter( ( curTasObj ) => !oldDueSet.has( curTasObj.id ) ).map( ( curTasObj ) => curTasObj.id );     // What: Arriving Task Array. Why: This is exactly which reminders are newly visible and deserve an entrance animation. How: This filters newDueArr down to ids absent from oldDueSet.
 
 
 
@@ -2896,6 +2902,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 		actStoObj.marGenFun(); // What: Mark Generated Call. Why: staAppObj.today.generatedAt (and every anchor/count derived from it) needs to reflect this fresh generation. How: This calls actStoObj.marGenFun.
 
+
 		if ( cheDonBoo && APP_FEA_ARR.every( ( curFeaObj ) => feaStaObj[ curFeaObj.ideStr ] ) ) { // What: Feature Section Resolve Guard. Why: The App Features section (see shoFeaBoo's own doc comment above) is only allowed to finally disappear here, at a real generation boundary, not the instant the last tutorial resolves; checked fresh on every genLisFun call (both manual Regenerate and the Daily Generator funnel through this same function) rather than only once, so a generation that happens to land after the very last tutorial finishes is what actually hides it. How: This flips both resolution flags only once every App Feature is already done.
 
 
@@ -2913,6 +2920,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 		setLeaEntSet( new Set() ); // What: Leaving Entry Clear. Why: The commit above already applied, so nothing is departing any more. How: This clears leaEntSet back to empty.
 
 		setLeaTasSet( new Set() ); // What: Leaving Task Clear. Why: Same reasoning as leaving entries, for reminders. How: This clears leaTasSet back to empty.
+
 
 		if ( ariTasArr.length && !( redMotFun() ) ) { // What: Arrival Animation Branch. Why: A newly-visible reminder deserves its own brief entrance flourish instead of popping in silently. How: This stages ariTasSet, then clears it again shortly after.
 
@@ -2934,8 +2942,10 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 		setGenMapObj( null ); // What: Generate Map Clear. Why: No LoaCarCom needs to render any more once the commit has landed. How: This clears genMapObj back to null.
 
+
 		genMapRef.current = null;  // What: Generate Map Reference Clear. Why: The synchronous mirror must clear alongside the state it mirrors. How: This clears genMapRef.
 		genBusRef.current = false; // What: Generate Busy Clear. Why: A future call is now free to proceed. How: This clears genBusRef.
+
 
 		setConGenBoo( false ); // What: Confirm Generate Clear. Why: Any still-open confirm prompt is now moot, since the generation it was confirming has already run. How: This clears conGenBoo.
 
@@ -2951,6 +2961,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 	genLatRef.current = genLisFun; // What: Generate Reference Update. Why: Every render's own fresh genLisFun closure must replace whatever this ref held before. How: This overwrites genLatRef.current unconditionally.
+
 
 	React.useEffect( () => { window.__emlGenerate = () => genLatRef.current && genLatRef.current(); }, [] ); // What: Global Generate Expose Effect. Why: The onboarding tour drives generation through this window global, declared in globals.d.ts. How: This assigns a thin wrapper calling genLatRef's own current function, once on mount.
 
@@ -3038,6 +3049,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 			bouDatObj.setHours( runHouNum, runMinNum, 0, 0 ); // What: Boundary Hours Set. Why: This pins bouDatObj to TODAY's own run time, before the day-back adjustment below. How: This sets bouDatObj's own hours/minutes/seconds/ms.
+
 
 			if ( bouDatObj > cheNowObj ) bouDatObj.setDate( bouDatObj.getDate() - 1 ); // What: Day-Back Adjustment. Why: If today's own run time hasn't happened yet, the most recent occurrence was actually yesterday's. How: This subtracts 1 day from bouDatObj only when it is still in the future relative to cheNowObj.
 
@@ -3203,8 +3215,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	 *
 	*/
 
-	const touBusObj = useEmlTouFun(); // What: Tour Bus Object. Why: Several onboarding-adjacent empty-state/create-flow checks below need to read the shared tour bus's own live fields. How: This calls useEmlTouFun.
-
+	const touBusObj = useEmlTouFun();                               // What: Tour Bus Object. Why: Several onboarding-adjacent empty-state/create-flow checks below need to read the shared tour bus's own live fields. How: This calls useEmlTouFun.
 	const onbDonBoo = ONB_CHE_OBJ.cheStaFun( staAppObj ).fulBoo;    // What: Onboarding Done Boolean. Why: This replaces the old onboarding.dismissed flag (which only ever got set by the now-removed "Get started" checklist, so it was permanently stuck false); derived instead of stored, see onboarding-checklist.ts for what counts as done. How: This calls ONB_CHE_OBJ.cheStaFun and reads its own fulBoo field.
 	const onbCreBoo = !onbDonBoo && staAppObj.pickers.length === 0; // What: Onboarding Create Boolean. Why: While onboarding isn't complete and the user has no pickers yet, the empty-state cards below stay hidden. How: This is true only while onboarding isn't complete AND the user has no pickers at all.
 	const notTouBoo = touBusObj.touPhaStr !== 'tour';               // What: Not Tour Boolean. Why: Every empty state below stays hidden while a guided tour is driving the page. How: This is true unless the tour bus reports the tour phase.
@@ -3295,6 +3306,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 		emlTouObj.set( { staCreObj : { focusName : true, name : 'Chores', step : 1 } } ); // What: Start Create Publish. Why: The Pickers tab opens its create form when it sees this request. How: This asks for step 1, prefilled as Chores, with the name field focused.
+
 
 		if ( onNavTabFun ) onNavTabFun( 'picker' ); // What: Pickers Tab Navigate. Why: Picker creation happens on the Pickers tab. How: This switches tabs when a navigator was supplied.
 
@@ -3621,10 +3633,9 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 		if ( genResBoo && !preResRef.current ) { // What: Fresh Resolve Branch. Why: The whole conclusion sequence only ever plays on a genuine false-to-true transition. How: This checks genResBoo against preResRef's own prior value.
 
 
-			const redMotBoo = redMotFun();                          // What: Reduced Motion Boolean. Why: Every timing below needs to collapse almost to nothing for a user who prefers reduced motion. How: This checks redMotFun once, reused for both delay numbers below.
-			const celDelNum = redMotBoo ? 200 : durMilFun( 'p09' ); // What: Celebration Delay Number. Why: The exit animation must wait for the celebration to actually finish playing first. How: This is a short reduced-motion beat or the p09 duration step that outlasts the whole celebration. // Duration Base Plus 9 ~= 1,983.0ms
-			const exiDelNum = redMotBoo ? 0 : durMilFun( 'p03' );   // What: Exit Delay Number. Why: The checklist's own conclusion must wait for the card-exit animation to finish too. How: This is 0 under reduced motion or the exit animation's own p03 duration step. // Duration Base Plus 3 ~= 366.9ms
-
+			const redMotBoo = redMotFun();                                         // What: Reduced Motion Boolean. Why: Every timing below needs to collapse almost to nothing for a user who prefers reduced motion. How: This checks redMotFun once, reused for both delay numbers below.
+			const celDelNum = redMotBoo ? 200 : durMilFun( 'p09' );                // What: Celebration Delay Number. Why: The exit animation must wait for the celebration to actually finish playing first. How: This is a short reduced-motion beat or the p09 duration step that outlasts the whole celebration. // Duration Base Plus 9 ~= 1,983.0ms
+			const exiDelNum = redMotBoo ? 0 : durMilFun( 'p03' );                  // What: Exit Delay Number. Why: The checklist's own conclusion must wait for the card-exit animation to finish too. How: This is 0 under reduced motion or the exit animation's own p03 duration step. // Duration Base Plus 3 ~= 366.9ms
 			const celTimNum = setTimeout( () => setCheExiBoo( true ), celDelNum ); // What: Celebrate Timeout Number. Why: The exit animation should only start once the celebration has had its own moment first. How: This flips cheExiBoo true after celDelNum.
 
 
@@ -4084,6 +4095,8 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 								sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
 							/>{ /* What: Icon SVG Component. Why: The banner needs a recognizable drag-affordance glyph alongside its own copy. How: This renders the 'griEle' icon at a fixed size. */ }
 
+
+
 							Edit Mode allows you to drag groups and items to rearrange them or to click group names to edit them.
 
 
@@ -4358,6 +4371,8 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 									icoNamStr='griEle'
 									sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
 								/>{ /* What: Icon SVG Component. Why: The toggle needs a recognizable drag-affordance glyph alongside its own label. How: This renders the 'griEle' icon at a fixed size. */ }
+
+
 
 								{ ediModBoo ? 'Done' : 'Edit Mode' }{ /* What: Edit Mode Label Expression. Why: The same rail button enters and leaves Edit Mode. How: This reads "Done" while Edit Mode is on, otherwise "Edit Mode". */ }
 
