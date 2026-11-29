@@ -2457,16 +2457,12 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 							data-element-name-hook='fooNotDiv'
 						>{ /* What: Footer Note Div Element. Why: The exact guidance sentence depends on how many committed items exist and whether weight is relevant. How: This branches on enoIteBoo first, then shoWeiBoo, otherwise confirming the minimum is met. Its data-element-name-hook is read by help mode. */ }
-
-
 							{ !enoIteBoo // What: Not Enough Items Check. Why: The footer note either says the minimum of 2 items isn't met yet or says it is met. How: This picks the add-more message first, then the weight or minimum message.
 								? `Add at least 2 items to create this picker${ cmtCouNum === 1 ? ' (1 so far)' : '' }.`        // What: Add More Message. Why: A picker needs at least 2 items to be a real choice. How: This notes the one item added so far, when there is one.
 								: shoWeiBoo                                                                                     // What: Show Weight Check. Why: Weighted pools get a hint about setting weights. How: This checks shoWeiBoo.
 								? 'Looks good, set each item’s weight above, or leave them even.'                               // What: Weight Hint Message. Why: The minimum is met and weights are worth a look. How: This renders a fixed sentence.
 								: `Minimum number of items added (${ cmtCouNum } so far). You can always add more items later.` // What: Minimum Met Message. Why: The minimum is met with no weights to set. How: This names the item count so far.
 							}
-
-
 						</div>
 
 
