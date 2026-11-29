@@ -682,7 +682,23 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 				data-element-name-hook='accErrPar'
 
 				role='alert'
-			>{ accSynObj.accErrStr && <span key={ accSynObj.accErrStr } className={ cssModObj.accErrSpa }>{ accSynObj.accErrStr }</span> }</p>{ /* What: Account Error Paragraph Element. Why: A failed sign-in or sync has to reach screen readers too. How: This alert region is in the page and empty from the first render, gaining the failure's sentence in a span keyed by it, so each new failure pops in. */ }
+			>{ /* What: Account Error Paragraph Element. Why: A failed sign-in or sync has to reach screen readers too. How: This alert region is in the page and empty from the first render, gaining the failure's sentence in a span keyed by it, so each new failure pops in. */ }
+
+
+				{ accSynObj.accErrStr && ( // What: Account Error Visibility Check. Why: The alert region has to stay empty until a failure exists. How: This renders the span only while accErrStr holds a sentence.
+
+
+					<span
+						key={ accSynObj.accErrStr }
+
+						className={ cssModObj.accErrSpa }
+					>{ accSynObj.accErrStr }</span> // What: Account Error Span Element. Why: Each new failure needs to pop in as its own element. How: This shows the failure's sentence, keyed by it so a new failure remounts the span.
+
+
+				) }
+
+
+			</p>
 
 			<p
 				className={ cssModObj.accStaPar }
