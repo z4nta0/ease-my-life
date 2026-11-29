@@ -89,8 +89,8 @@ function fakBacFun () : FakBacTyp {
 	const getIdeArr : string[][] = []; // What: Get Identifier Array. Why: Downloads are recorded for tests. How: Each entry is one download's ids.
 	const putIdeArr : string[][] = []; // What: Put Identifier Array. Why: Uploads are recorded for tests. How: Each entry is one committed upload's ids.
 
-	let manCurObj : SynManTyp | null = null;       // What: Manifest Current Object. Why: The fake holds one manifest. How: This is null until the first upload.
-	let priHasObj : Record< string, string > = {}; // What: Prior Hash Object. Why: The real manifest lists the replaced revision's hashes as prior, for cleanup. How: This holds them, empty before the first commit.
+	let manCurObj : SynManTyp | null         = null; // What: Manifest Current Object. Why: The fake holds one manifest. How: This is null until the first upload.
+	let priHasObj : Record< string, string > = {};   // What: Prior Hash Object. Why: The real manifest lists the replaced revision's hashes as prior, for cleanup. How: This holds them, empty before the first commit.
 
 
 
