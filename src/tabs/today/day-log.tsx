@@ -1914,7 +1914,7 @@ function RemLogCom ( { onCloLogFun, staAppObj } : RlcProTyp ) : React.JSX.Elemen
 	const skiIdeSet = new Set( // What: Skipped Identifier Set. Why: The status below needs to know which tasks were manually skipped specifically today. How: This filters staAppObj's own reminderSkipLog down to today's own rows, then maps to their own taskId.
 
 
-		staAppObj.reminderSkipLog                                                               // What: Skip Log Source. Why: Every manual skip ever recorded is a candidate. How: This reads the skip log.
+		staAppObj.reminderSkipLog // What: Skip Log Source. Why: Every manual skip ever recorded is a candidate. How: This reads the skip log.
 			.filter( ( logRowObj ) => isoDayFun( new Date( logRowObj.skippedAt ) ) === dayKeyStr ) // What: Today Skip Filter. Why: Only a skip made on the anchor day counts. How: This keeps rows whose own skippedAt falls on dayKeyStr.
 			.map( ( logRowObj ) => logRowObj.taskId )                                              // What: Task ID Map. Why: The set only needs the skipped task ids. How: This maps each row to its own taskId.
 

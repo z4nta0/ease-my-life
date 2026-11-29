@@ -770,6 +770,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 			let dupCouNum = 1; // What: Duplicate Count Number. Why: The loop below needs a running counter to append once the bare name collides. How: This starts at 1 and increments each time the candidate name still collides.
 
 
+
 			newNamStr = basNamStr; // What: Candidate Name Seed. Why: The loop below needs a starting candidate to test. How: This starts as the bare basNamStr before any numbering is applied.
 
 
@@ -1181,7 +1182,6 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 
 			payForObj.easeMin = Math.min( ...pooIteArr.map( ( iteCurObj ) => iteCurObj.easeMin ?? PIC_NAM_OBJ.DEF_EAS_OBJ.easeMin ) ); // What: Legacy Ease Minimum Attach. Why: A summary value is still expected on the created payload. How: This takes the smallest easeMin across every item in pooIteArr, falling back to DEF_EAS_OBJ's own easeMin for an item without one.
-
 			payForObj.easeMax = Math.max( ...pooIteArr.map( ( iteCurObj ) => iteCurObj.easeMax ?? PIC_NAM_OBJ.DEF_EAS_OBJ.easeMax ) ); // What: Legacy Ease Maximum Attach. Why: A summary value is still expected on the created payload. How: This takes the largest easeMax across every item in pooIteArr, falling back to DEF_EAS_OBJ's own easeMax for an item without one.
 
 
