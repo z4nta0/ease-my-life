@@ -338,7 +338,7 @@ test( 'the checkout refuses a missing or unverified sign-in and a deploy without
 
 	// #region Sign-In Refusals
 
-	cheModObj.equal( ( await cheSerFun( cheReqFun( '' ), LIV_COT_OBJ ) ).status, 401 );              // What: No Token Assertion. Why: Someone who isn't signed in can't buy. How: This expects 401.
+	cheModObj.equal( ( await cheSerFun( cheReqFun( '' ), LIV_COT_OBJ ) ).status, 401 );               // What: No Token Assertion. Why: Someone who isn't signed in can't buy. How: This expects 401.
 	cheModObj.equal( ( await cheSerFun( cheReqFun( unvAccObj.tokStr ), LIV_COT_OBJ ) ).status, 403 ); // What: Unverified Assertion. Why: An unverified email couldn't sync anyway. How: This expects 403.
 
 	// #endregion Sign-In Refusals

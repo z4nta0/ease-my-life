@@ -301,7 +301,6 @@ test( 'an upload that loses the race starts over, and gives up as busy after fou
 	fakBacObj.rejCouObj.couNum = 1; // What: One Lost Race. Why: The first upload loses, as if another device committed. How: This refuses one upload.
 
 
-
 	const retResObj = await synRunFun( fakBacObj, staBuiFun( 'Dishes', [] ), 1000, null, TOD_DAY_STR ); // What: Retry Result Object. Why: The sync tries again. How: This runs it.
 
 	// #endregion Retry Race
@@ -311,7 +310,6 @@ test( 'an upload that loses the race starts over, and gives up as busy after fou
 	// #region Busy Race
 
 	fakBacObj.rejCouObj.couNum = 10; // What: Many Lost Races. Why: A sync that keeps losing has to stop. How: This refuses the next ten uploads.
-
 
 
 	const busResObj = await synRunFun( fakBacObj, staBuiFun( 'Laundry', [] ), 2000, retResObj.synMetObj, TOD_DAY_STR ); // What: Busy Result Object. Why: Every try loses. How: This runs the sync.
@@ -344,7 +342,6 @@ test( 'a cloud copy saved by a newer schema is left alone', async () => { // Wha
 
 
 	await synRunFun( fakBacObj, staBuiFun( 'Dishes', [] ), 1000, null, TOD_DAY_STR ); // What: First Upload. Why: The cloud needs a manifest to mark. How: This uploads a state.
-
 
 
 	fakBacObj.manCurFun()!.v = 99; // What: Newer Version Write. Why: The cloud now claims a schema this app doesn't know. How: This raises its version. // What: Non-Null Note. Why: The upload above stored a manifest. How: The ! tells TypeScript it exists.
@@ -391,7 +388,6 @@ test( 'a commit deletes the version two revisions old and keeps the versions the
 
 
 	fakBacObj.rejCouObj.couNum = 1; // What: Lost Race Setup. Why: The next upload loses once, then retries. How: This refuses one upload.
-
 
 
 	await synRunFun( fakBacObj, staBuiFun( 'Kitchen', [] ), 4000, thrResObj.synMetObj, TOD_DAY_STR ); // What: Race Sync Call. Why: The fourth revision uploads once for nothing before it commits. How: This syncs a change through one lost race.

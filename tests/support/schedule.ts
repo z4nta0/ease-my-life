@@ -265,9 +265,15 @@ const remVisFun = ( tasRcdObj : TasRcdTyp, staAppObj : StaAppTyp, dayIsoStr : st
  *
 */
 
-const tdmDayFun = ( picRcdObj : PicRcdTyp, yeaValNum : number, monValNum : number, fieNamStr : 'anchorDay' | 'anchorDom' ) : number => ( picRcdObj.dateMode === 'nthWeekday' // What: Target-Day-Month Day Function. Why: Monthly and yearly anchors are a day number or an nth weekday. How: This resolves the anchor day for a given month.
-	? nthDayFun( yeaValNum, monValNum, picRcdObj.nthOrdinal ?? 1, picRcdObj.nthWeekday ?? 0 )                                                                                // What: Nth Weekday Branch. Why: Nth-weekday mode anchors on a weekday. How: This finds that month's nth weekday.
-	: Math.min( picRcdObj[ fieNamStr ] ?? 1, dimValFun( yeaValNum, monValNum ) ) );                                                                                          // What: Date Branch. Why: A day past the month's end falls on its last day. How: This clamps the anchor day to the month.
+const tdmDayFun = ( picRcdObj : PicRcdTyp, yeaValNum : number, monValNum : number, fieNamStr : 'anchorDay' | 'anchorDom' ) : number => ( // What: Target-Day-Month Day Function. Why: Monthly and yearly anchors are a day number or an nth weekday. How: This resolves the anchor day for a given month.
+
+
+	picRcdObj.dateMode === 'nthWeekday'
+		? nthDayFun( yeaValNum, monValNum, picRcdObj.nthOrdinal ?? 1, picRcdObj.nthWeekday ?? 0 ) // What: Nth Weekday Branch. Why: Nth-weekday mode anchors on a weekday. How: This finds that month's nth weekday.
+		: Math.min( picRcdObj[ fieNamStr ] ?? 1, dimValFun( yeaValNum, monValNum ) )              // What: Date Branch. Why: A day past the month's end falls on its last day. How: This clamps the anchor day to the month.
+
+
+);
 
 // #endregion tdmDayFun
 

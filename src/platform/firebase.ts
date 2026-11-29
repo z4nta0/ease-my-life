@@ -69,7 +69,7 @@ const EMU_HOS_STR = import.meta.env.VITE_FIREBASE_EMULATOR; // What: Emulator Ho
 const FIR_CON_OBJ = { // What: Firebase Config Object. Why: The SDK has to know which project to connect to. How: These are the project's public web app settings.
 
 
-	apiKey            : 'AIzaSyDcRI6zFAKRTHPRKIOiLPirzlKqZ9XYftA',     // What: API Key. Why: It identifies the project to Google's servers, and grants nothing by itself. How: This is the web app's key.
+	apiKey            : 'AIzaSyDcRI6zFAKRTHPRKIOiLPirzlKqZ9XYftA',   // What: API Key. Why: It identifies the project to Google's servers, and grants nothing by itself. How: This is the web app's key.
 	appId             : '1:609730787836:web:b72ce37d2aa361aa869a79', // What: App Identifier. Why: It names this web app within the project. How: This is its id.
 	authDomain        : 'ease-my-life-4ce18.firebaseapp.com',        // What: Authentication Domain. Why: Google sign-in's pop-up runs on a page Firebase serves there. How: This is the project's own domain.
 	messagingSenderId : '609730787836',                              // What: Messaging Sender Identifier. Why: The config always carries it, though nothing here sends messages. How: This is the project's number.

@@ -135,6 +135,7 @@ const relAppFun = async ( curPagObj : Page, fauModStr : string | null ) : Promis
 
 	await curPagObj.goto( '/robots.txt' ); // What: Plain Page Navigation. Why: Leaving the app fires its pagehide flush, and the fault must be set while no app code runs. How: This opens a same-origin file that runs no app code.
 
+
 	await curPagObj.evaluate( ( { modKeyStr, modValStr } ) => { // What: Fault Set Call. Why: The init script reads the fault on the next load. How: This writes fauModStr under IDB_MOD_STR, or removes the key for none, passing both in one object since the script can't see this file's variables.
 
 
@@ -144,6 +145,7 @@ const relAppFun = async ( curPagObj : Page, fauModStr : string | null ) : Promis
 
 
 	}, { modKeyStr : IDB_MOD_STR, modValStr : fauModStr } );
+
 
 	await curPagObj.goto( '/' ); // What: App Load Call. Why: The app boots its storage on load. How: This opens the app's root.
 
@@ -235,12 +237,26 @@ test.beforeEach( async ( { page : curPagObj } ) => { // What: Setup Hook. Why: E
 		// #region Original IDB Handles
 
 		const sucSetFun = Object.getOwnPropertyDescriptor( IDBRequest.prototype, 'onsuccess' )!.set!; // What: Success Setter Function. Why: A delayed request still has to deliver its success to the real handler. How: This is the native onsuccess setter. // What: Non-Null Note. Why: Chromium, Firefox, and WebKit each define onsuccess as an accessor on IDBRequest.prototype. How: The two ! tell TypeScript the descriptor and its setter exist.
-		const oriOpeFun = IDBFactory.prototype.open;                                                   // What: Original Open Function. Why: The wrapper still opens the real database. How: This is the native open, read from IDBFactory's prototype.
-		const oriGetFun = IDBObjectStore.prototype.get;                                                // What: Original Get Function. Why: The slow wrapper still reads the real store. How: This is the native get.
+		const oriOpeFun = IDBFactory.prototype.open;                                                  // What: Original Open Function. Why: The wrapper still opens the real database. How: This is the native open, read from IDBFactory's prototype.
+		const oriGetFun = IDBObjectStore.prototype.get;                                               // What: Original Get Function. Why: The slow wrapper still reads the real store. How: This is the native get.
 
 
 
-		const delSucFun = ( idbReqObj : IDBRequest, delMilNum : number ) => Object.defineProperty( idbReqObj, 'onsuccess', { configurable : true, set ( hanSucFun ) { sucSetFun.call( idbReqObj, ( sucEveObj : Event ) => setTimeout( () => hanSucFun.call( idbReqObj, sucEveObj ), delMilNum ) ); } } ); // What: Delay Success Function. Why: A slow IndexedDB answers, just late. How: This makes the request's onsuccess handler run delMilNum milliseconds after the real success.
+		const delSucFun = ( idbReqObj : IDBRequest, delMilNum : number ) => Object.defineProperty( idbReqObj, 'onsuccess', { // What: Delay Success Function. Why: A slow IndexedDB answers, just late. How: This makes the request's onsuccess handler run delMilNum milliseconds after the real success.
+
+
+			configurable : true, // What: Configurable Flag. Why: The request already has an onsuccess property that must be redefined. How: This lets defineProperty replace it.
+
+			set ( hanSucFun ) { // What: Delayed Success Setter. Why: The app's own assignment of its handler must be the one that waits. How: This wraps the handler in a timeout of delMilNum milliseconds before the real setter stores it.
+
+
+				sucSetFun.call( idbReqObj, ( sucEveObj : Event ) => setTimeout( () => hanSucFun.call( idbReqObj, sucEveObj ), delMilNum ) ); // What: Delayed Handler Install. Why: The real success should reach the handler late. How: This passes the real setter a function that calls the handler after the delay.
+
+
+			}
+
+
+		} );
 
 
 
@@ -323,7 +339,6 @@ test( 'a holiday added while IndexedDB hangs survives the next launches', async 
 	const logCouNum = ( await reaStaFun( curPagObj ) )!.pickLog.length; // What: Log Count Number. Why: The recovery must keep every Stats row. How: This counts the backup's pick log rows. // What: Non-Null Note. Why: The day's list was already saved. How: The ! tells TypeScript a state exists.
 
 
-
 	await relAppFun( curPagObj, 'hang' ); // What: Hung Relaunch Call. Why: IndexedDB's open never answers, so the session runs on localStorage. How: This relaunches with the hang fault.
 
 	await addHolFun( curPagObj, 'Hung Boot Holiday' ); // What: Holiday Add Call. Why: This is the change that used to be lost. How: This adds the holiday and waits for the mirror.
@@ -341,7 +356,6 @@ test( 'a holiday added while IndexedDB is slow survives the next launches', asyn
 
 
 	const logCouNum = ( await reaStaFun( curPagObj ) )!.pickLog.length; // What: Log Count Number. Why: The slow launch must not save an empty pick log over the history. How: This counts the backup's pick log rows. // What: Non-Null Note. Why: The day's list was already saved. How: The ! tells TypeScript a state exists.
-
 
 
 	await relAppFun( curPagObj, 'slow' ); // What: Slow Relaunch Call. Why: IndexedDB answers after the boot deadline. How: This relaunches with the slow fault.
@@ -371,7 +385,6 @@ test( 'the persistence prompt key survives the boot sweep of old storage', async
 
 
 	} );
-
 
 
 	await relAppFun( curPagObj, null ); // What: Healthy Relaunch Call. Why: The sweep runs on a clean IndexedDB boot. How: This relaunches with no fault.
@@ -405,6 +418,8 @@ test( 'the notification keys survive the boot sweep of old storage', async ( { p
 
 
 	await relAppFun( curPagObj, null ); // What: Healthy Relaunch Call. Why: The sweep runs on a clean IndexedDB boot. How: This relaunches with no fault.
+
+
 
 
 
