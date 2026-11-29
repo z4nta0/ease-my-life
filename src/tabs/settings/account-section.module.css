@@ -223,7 +223,7 @@
 	display     : flex;
 	flex-wrap   : wrap;
 	gap         : var( --spa-ver-m02 ) var( --spa-hor-m02 ); /* Spacing Vertical Base Minus 2 ~= 8.304px, Spacing Horizontal Base Minus 2 ~= 8.304px */
-	margin-top  : var( --spa-ver-m03 );                       /* Spacing Vertical Base Minus 3 ~= 6.268px */
+	margin-top  : var( --spa-ver-m03 );                      /* Spacing Vertical Base Minus 3 ~= 6.268px */
 
 
 }

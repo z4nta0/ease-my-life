@@ -95,9 +95,9 @@ async function devSetFun ( curPagObj : Page ) : Promise< { errMesArr : string[],
 
 	// #region Account Setup
 
-	const emaAdrStr = `update-${ Date.now() }@example.com`;                                                                // What: Email Address String. Why: Each run needs its own account. How: This builds a unique address.
-	const errMesArr = watErrFun( curPagObj );                                                                              // What: Error Message Array. Why: The flow fails on a page error before the reload. How: This starts watching.
-	const uidValStr = await creAccFun( emaAdrStr );                                                                        // What: UID Value String. Why: The manifest is read by the account's id. How: This creates the paid account.
+	const emaAdrStr = `update-${ Date.now() }@example.com`;                                                               // What: Email Address String. Why: Each run needs its own account. How: This builds a unique address.
+	const errMesArr = watErrFun( curPagObj );                                                                             // What: Error Message Array. Why: The flow fails on a page error before the reload. How: This starts watching.
+	const uidValStr = await creAccFun( emaAdrStr );                                                                       // What: UID Value String. Why: The manifest is read by the account's id. How: This creates the paid account.
 	const manUrlStr = `${ FIR_EMU_STR }/v1/projects/${ EMU_PRO_STR }/databases/(default)/documents/users/${ uidValStr }`; // What: Manifest URL String. Why: The test reads the emulator's copy directly. How: This is the manifest's REST address.
 
 	// #endregion Account Setup
@@ -240,9 +240,14 @@ async function cmtHolFun ( curPagObj : Page ) : Promise< CmtHolTyp > {
 
 	const { errMesArr, manUrlStr } = await devSetFun( curPagObj ); // What: Error Message Array. Why: The flow fails on a page error before the reload. How: This is the list the setup started. // What: Manifest URL String. Why: The test reads the emulator's copy directly. How: This is the manifest's REST address.
 
+
+
 	let cmtRelFun = () => {}; // What: Commit Release Function. Why: The held commit goes through only once the test lets it. How: The promise below replaces this with its resolver.
 
+
 	const cmtRelPro = new Promise< void >( ( resProFun ) => { cmtRelFun = () => resProFun(); } ); // What: Commit Release Promise. Why: The route holds the commit until the test lets it go. How: This settles once cmtRelFun is called.
+
+
 
 	const begRevNum = await revReaFun( manUrlStr ); // What: Begin Revision Number. Why: The held upload must move the revision past this. How: This reads it after the first upload.
 

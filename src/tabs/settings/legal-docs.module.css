@@ -75,6 +75,7 @@
 
 
 }
+
 @keyframes legBacDivCloseFadeOut { /* What: Legal Backdrop Div Close Fade Out Keyframes. Why: The dim should ease out. How: This fades the backdrop to transparent. */
 
 
@@ -163,6 +164,7 @@
 
 
 }
+
 @keyframes legPanDivCloseDrop { /* What: Legal Panel Div Close Drop Keyframes. Why: The panel should leave the way it came. How: This fades the panel out while it drops slightly and shrinks. */
 
 

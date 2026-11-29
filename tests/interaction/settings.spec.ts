@@ -89,8 +89,7 @@ test( 'a theme choice saves and fades the page', async ( { page : curPagObj } ) 
 test( 'celebration and pick animation choices save', async ( { page : curPagObj } ) => { // What: Animation Choice Test. Why: Both animation choices must save. How: This picks a different option in each and waits for IndexedDB to hold both.
 
 
-	await curPagObj.locator( '[data-element-name-hook~="celStyDiv"]' ).getByText( 'Ripple', { exact : true } ).click(); // What: Celebration Choice Call. Why: Ripple replaces the backup's confetti, and its radio is hidden inside the row's label. How: This clicks the row's name, which checks the radio.
-
+	await curPagObj.locator( '[data-element-name-hook~="celStyDiv"]' ).getByText( 'Ripple', { exact : true } ).click();    // What: Celebration Choice Call. Why: Ripple replaces the backup's confetti, and its radio is hidden inside the row's label. How: This clicks the row's name, which checks the radio.
 	await curPagObj.locator( '[data-element-name-hook~="picAniDiv"]' ).getByText( 'Spotlight', { exact : true } ).click(); // What: Pick Animation Choice Call. Why: Spotlight replaces the backup's reel, and its radio is hidden inside the row's label. How: This clicks the row's name, which checks the radio.
 
 	await waiStaFun( curPagObj, ( staAppObj ) => staAppObj.appearance.completionStyle === 'ripple' && staAppObj.appearance.pickAnim === 'spotlight', 'animation choices saved' ); // What: Choice Save Wait. Why: Both choices must reach storage. How: This waits for them.
@@ -289,8 +288,7 @@ test( 'cancelling a reset keeps the data', async ( { page : curPagObj } ) => { /
 
 
 	await curPagObj.locator( '[data-element-name-hook~="resRowDiv"]' ).getByRole( 'button', { exact : true, name : 'Reset' } ).first().click(); // What: Reset Open Call. Why: Reset asks to confirm. How: This opens the confirm.
-
-	await curPagObj.locator( '[data-element-name-hook~="resRowDiv"]' ).getByRole( 'button', { exact : true, name : 'Cancel' } ).click(); // What: Cancel Click Call. Why: Cancel keeps the data. How: This clicks it.
+	await curPagObj.locator( '[data-element-name-hook~="resRowDiv"]' ).getByRole( 'button', { exact : true, name : 'Cancel' } ).click();        // What: Cancel Click Call. Why: Cancel keeps the data. How: This clicks it.
 
 	await curPagObj.waitForTimeout( 800 ); // What: Settle Wait. Why: A wrong wipe would land quickly. How: This waits past the save delay.
 

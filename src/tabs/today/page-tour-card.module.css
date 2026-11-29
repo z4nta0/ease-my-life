@@ -86,7 +86,6 @@
 
 
 	}
-
 	.todCarArt.todCarArt--removing { /* What: Instant Today Card Article Removing. Why: Reverting the slide-out would leave the card fully visible until it unmounts. How: This skips straight to the collapsed, invisible end state. */
 
 

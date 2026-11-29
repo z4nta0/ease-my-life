@@ -291,7 +291,6 @@
 
 
 	}
-
 	.cusSwaInp::-moz-color-swatch { /* What: Still Custom Swatch Input Firefox Swatch. Why: The color should simply switch. How: This turns the fade off in Firefox. */
 
 
