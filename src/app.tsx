@@ -568,7 +568,6 @@ function AppRooCom () : React.JSX.Element {
 		setRaiOpeBoo( false ); // What: Rail Close Call. Why: Selecting a tab should always close an open rail drawer. How: This forces raiOpeBoo to false regardless of its prior value.
 
 
-
 		if ( maiEleRef.current ) maiEleRef.current.scrollTop = 0; // What: Scroll Reset Guard. Why: The shared main scroller would otherwise keep the previous tab's scroll position. How: This zeroes the scroll position of the main element, if it's currently mounted.
 
 

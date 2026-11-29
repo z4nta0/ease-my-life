@@ -798,7 +798,6 @@ const cheGenFun = ( preStaObj : StaAppTyp, genStaObj : StaAppTyp, dayIsoStr : st
 		chePicFun( picRcdObj, preStaObj.items, curEntObj, picNamSet, issAddFun ); // What: Pick Check Call. Why: The pick must follow the picker's mode. How: This checks it against the items before the day.
 
 
-
 		if ( curEntObj ) { // What: Fresh Entry Branch. Why: A fresh entry needs its own shape checked. How: This checks it and records it.
 
 
