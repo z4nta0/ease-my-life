@@ -340,7 +340,8 @@ const meaLayFun = async ( curPagObj : Page ) : Promise< string[] > => curPagObj.
 
 
 
-		const eleStyObj = getComputedStyle( curDomEle );                                                                                                  // What: Element Style Object. Why: Display and truncation come from the element's styles. How: This reads them.
+		const eleStyObj = getComputedStyle( curDomEle ); // What: Element Style Object. Why: Display and truncation come from the element's styles. How: This reads them.
+
 		const bloDisBoo = eleStyObj.display !== 'inline';                                                                                                 // What: Block Display Boolean. Why: Inline text flows with its line rather than its own box. How: This checks the display.
 		const hasTexBoo = Array.from( curDomEle.childNodes ).some( ( chiNodObj ) => chiNodObj.nodeType === 3 && ( chiNodObj.textContent || '' ).trim() ); // What: Has Text Boolean. Why: Spills are checked on elements holding text. How: This looks for a non-empty text node.
 		const texSpiBoo = curDomEle.scrollWidth > curDomEle.clientWidth + 1;                                                                              // What: Text Spill Boolean. Why: Text wider than its box spills. How: This compares the two widths.
@@ -447,8 +448,6 @@ const PAG_STA_ARR : PagStaTyp[] = [ // What: Page State Array. Why: Four tabs as
 
 
 			const carSecLoc = curPagObj.locator( '[data-element-name-hook~="datCatSec"][data-picker-row-identifier]' ).first(); // What: Card Section Locator. Why: The first picker card is opened. How: This finds it.
-
-
 
 			if ( await carSecLoc.locator( '[data-element-name-hook~="catHeaBut"][aria-expanded="false"]' ).count() ) await carSecLoc.locator( '[data-element-name-hook~="catHeaBut"]' ).click(); // What: Card Open Call. Why: A closed card hides its body. How: This opens it when closed.
 

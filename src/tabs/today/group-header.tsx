@@ -483,12 +483,8 @@ function GroHeaCom ( { donCouNum, ediModBoo, groNamStr, logOpeBoo = false, merPe
 
 
 					<span className={ cssModObj.banMesSpa }>{ /* What: Banner Message Span Element. Why: The user needs to understand exactly what merging will do before confirming it. How: This renders merPenObj's own new and old names inside the fixed explanatory copy. */ }
-
-
 						A group named &ldquo;{ merPenObj.newStr }&rdquo; already exists. Merge
 						&ldquo;{ merPenObj.oldStr }&rdquo;&rsquo;s pickers into it? This can&rsquo;t be undone.
-
-
 					</span>
 
 
