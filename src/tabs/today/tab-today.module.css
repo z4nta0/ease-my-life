@@ -522,11 +522,11 @@
 
 /* #region titStaSpa */
 
-.todTitHea .titStaSpa { /* What: Title State Span In Today Title Heading. Why: Both titles share one cell and cross-fade. How: This places each in the grid's one cell and eases its opacity and position. */
+.todTitHea .titStaSpa { /* What: Title State Span In Today Title Heading. Why: Both titles share one cell and cross-fade. How: This places each in the grid's one cell and eases its opacity and position away on the accelerating curve. */
 
 
 	grid-area  : 1 / 1;
-	transition : opacity var( --dur-tra-p02 ) var( --mot-sta-eas ), transform var( --dur-tra-p02 ) var( --mot-sta-eas ); /* Duration Transition Base Plus 2 ~= 277.0ms, Motion Standard Easing = ease */
+	transition : opacity var( --dur-tra-p02 ) var( --mot-acc-eas ), transform var( --dur-tra-p02 ) var( --mot-acc-eas ); /* Duration Transition Base Plus 2 ~= 277.0ms, Motion Accelerate Easing = cubic-bezier( .4, 0, 1, 1 ) */
 
 
 }
@@ -539,18 +539,20 @@
 
 
 }
-.todTitHea .titStaSpa[aria-hidden='false'] { /* What: Shown Title State Span In Today Title Heading. Why: The active title rests in place. How: This shows it unmoved. */
+.todTitHea .titStaSpa[aria-hidden='false'] { /* What: Shown Title State Span In Today Title Heading. Why: The active title rests in place. How: This shows it unmoved, easing its opacity and position in on the decelerating curve. */
 
 
-	opacity   : 1;
-	transform : none;
+	opacity    : 1;
+	transform  : none;
+	transition : opacity var( --dur-tra-p02 ) var( --mot-dec-eas ), transform var( --dur-tra-p02 ) var( --mot-dec-eas ); /* Duration Transition Base Plus 2 ~= 277.0ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
 
 
 }
 @media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Title State Span. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
 
 
-	.todTitHea .titStaSpa { /* What: Still Title State Span In Today Title Heading. Why: The titles should swap at once. How: This turns their transition off. */
+	.todTitHea .titStaSpa,
+	.todTitHea .titStaSpa[aria-hidden='false'] { /* What: Still Title State Span In Today Title Heading. Why: The titles should swap at once. How: This turns their transition off. */
 
 
 		transition : none;
