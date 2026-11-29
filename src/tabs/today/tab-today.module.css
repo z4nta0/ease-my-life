@@ -2035,7 +2035,7 @@
 .subLinBut:hover { /* What: Hovered Sub Link Button. Why: The link should respond to the pointer. How: This thickens its underline. */
 
 
-	text-decoration-thickness : var( --bor-wid-lar ); /* Border Width Large ~= 2.035px */
+	text-decoration-thickness : 2px; /* What: Literal Underline Thickness. Why: WebKit doesn't snap a decoration's thickness to whole pixels, so the large border width token draws three rows there against two in the other engines. How: A literal 2px draws the same rows in all three engines. */
 
 
 }

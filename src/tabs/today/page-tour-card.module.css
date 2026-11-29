@@ -275,7 +275,7 @@
 	font-size                 : var( --fon-siz-p02 );                            /* Font Size Base Plus 2 ~= 19.304px */
 	font-weight               : 500;
 	letter-spacing            : -0.01em;
-	text-decoration-thickness : var( --bor-wid-sma );                            /* Border Width Small ~= 0.499px */
+	text-decoration-thickness : 1px;                                             /* What: Literal Strike Thickness. Why: WebKit doesn't snap a decoration's thickness to whole pixels, so the small border width token draws thinner there on dense screens than in the other engines. How: A literal 1px draws the same rows in all three engines. */
 	text-wrap                 : pretty;
 	transition                : color var( --dur-tra-bas ) var( --mot-sta-eas ); /* Duration Transition Base ~= 157.8ms, Motion Standard Easing = ease */
 
