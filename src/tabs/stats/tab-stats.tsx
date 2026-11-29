@@ -3617,7 +3617,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 																>{ conRowObj.firNum === 1 ? 'Fired Once' : 'Not Fired' }</span> // What: Metric Value Span Element. Why: The row still needs a dimmed placeholder. How: This says whether it fired once or never, since an interval needs two fires. Its interval modifier fixes its width, so the pill before it holds still.
 
 
-															) ) }
+															))}
 
 															{ conMetStr === 'last' && ( conRowObj.lasStr ? ( // What: Last Value Check. Why: The last-fired metric's own value/placeholder display only belongs on this one metric. How: This renders it only while conMetStr is 'last'.
 
@@ -3635,7 +3635,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 																>Never</span> // What: Metric Value Span Element. Why: The row still needs a dimmed placeholder. How: This renders the fixed word "Never". Its fired modifier fixes its width, so the pill before it holds still.
 
 
-															) ) }
+															))}
 
 
 														</span>
@@ -3647,7 +3647,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 												);
 
 
-											} ) }
+											})}
 
 
 										</ul>
@@ -4022,7 +4022,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 											);
 
 
-										} ) }
+										})}
 
 
 									</div>
@@ -4930,7 +4930,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 														>{ iteCurObj.freNum === 1 ? 'Picked Once' : 'Not Picked' }</span> // What: Metric Value Span Element. Why: The row still needs a dimmed placeholder. How: This says whether it was picked once or never. Its frequency modifier fixes its width, so the tag before it holds still.
 
 
-													) ) }
+													))}
 
 													{ effMetStr === 'spent' && ( speDisObj ? ( // What: Spent Value Check. Why: The Spent metric's own value/placeholder display only belongs on this one metric. How: This renders it only while effMetStr is 'spent'.
 
@@ -4960,7 +4960,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 														</span>
 
 
-													) ) }
+													))}
 
 													{ effMetStr === 'last' && ( iteCurObj.lasNum != null ? ( // What: Last Picked Value Check. Why: The Last Picked metric's own value/placeholder display only belongs on this one metric. How: This renders it only while effMetStr is 'last'.
 
@@ -4978,7 +4978,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 														>Not Picked</span> // What: Metric Value Span Element. Why: The row still needs a dimmed placeholder. How: This renders the fixed words "Not Picked". Its last modifier sets it smaller at a fixed width, so the tag before it holds still.
 
 
-													) ) }
+													))}
 
 													{ metPlaBoo && ( // What: Plain Metric Value Check. Why: These four metrics all show the same plain raw-count shape, just reading a different field. How: This renders the plain-count span only while effMetStr matches one of these four.
 
@@ -4998,7 +4998,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 										);
 
 
-									} ) }
+									})}
 
 
 								</ul>

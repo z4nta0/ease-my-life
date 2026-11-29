@@ -1877,7 +1877,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 								</button>
 
 
-							) ) }
+							))}
 
 
 					</div>
@@ -2728,7 +2728,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 												);
 
 
-											} ) }
+											})}
 
 
 										</React.Fragment>
@@ -2749,7 +2749,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 					);
 
 
-				} ) }
+				})}
 
 
 

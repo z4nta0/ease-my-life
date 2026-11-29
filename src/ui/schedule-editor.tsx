@@ -551,7 +551,7 @@ function MonSelCom ( { desIdeStr, onChange, value } : MecProTyp ) : React.JSX.El
 				>{ monNamStr }</option> // What: Month Option Element. Why: This is one choice in the select. How: This renders its own label, valued by its own value above.
 
 
-			) ) }
+			))}
 
 
 		</select>
@@ -629,7 +629,7 @@ function NthSelCom ( { desIdeStr, dowValNum, onPatTasFun, ordValNum } : NlcProTy
 					>{ ordSufFun( nthOptNum ) }</option> // What: Ordinal Option Element. Why: This is one choice in the select. How: This renders its own label, valued by its own value above.
 
 
-				) ) }
+				))}
 
 
 			</select>
@@ -656,7 +656,7 @@ function NthSelCom ( { desIdeStr, dowValNum, onPatTasFun, ordValNum } : NlcProTy
 					>{ dowNamStr }</option> // What: Weekday Option Element. Why: This is one choice in the select. How: This renders its own label, valued by its own value above.
 
 
-				) ) }
+				))}
 
 
 			</select>
@@ -1312,7 +1312,7 @@ function SchEdiCom ( { aniExtBoo = false, layVarStr, onPatTasFun, staAppObj, tas
 										>{ ordSufFun( domValNum ) }</option> // What: Day-Of-Month Option Element. Why: One option is needed per possible day-of-month. How: This renders domValNum's own ordinal label.
 
 
-									) ) }
+									))}
 
 
 								</select>
@@ -1470,7 +1470,7 @@ function SchEdiCom ( { aniExtBoo = false, layVarStr, onPatTasFun, staAppObj, tas
 										>{ domValNum }</option> // What: Day Option Element. Why: One option is needed per possible day-of-month. How: This renders domValNum's own plain numeric label, unlike the ordinal label the monthly subsection uses.
 
 
-									) ) }
+									))}
 
 
 								</select>

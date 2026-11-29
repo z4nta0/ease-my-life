@@ -144,7 +144,7 @@ function IntModCom ( { begLabStr = 'Get started', icoTopEle, onBegTouFun, onRetU
 					>{ parIteEle }</p> // What: Intro Body Paragraph Element. Why: This renders one paragraph of the modal's own body copy. How: This wraps parIteEle, which may be a plain string or a JSX fragment, directly as the tag's own children.
 
 
-				) ) }
+				))}
 
 				{ pilLabArr && pilLabArr.length > 0 && ( // What: Pills Visibility Check. Why: Not every intro modal has pills to show. How: This renders the chip row only while pilLabArr holds at least one entry.
 
@@ -162,7 +162,7 @@ function IntModCom ( { begLabStr = 'Get started', icoTopEle, onBegTouFun, onRetU
 							>{ pilValStr }</span> // What: Topic Pill Span Element. Why: This is one small chip labeling a topic the tour touches on. How: This renders pilValStr as the chip's own visible text.
 
 
-						) ) }
+						))}
 
 
 					</div>

@@ -1755,7 +1755,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 							);
 
 
-						} ) }
+						})}
 
 
 					</div>

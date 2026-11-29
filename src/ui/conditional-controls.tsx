@@ -703,7 +703,7 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 								);
 
 
-							} ) }
+							})}
 
 
 						</div>

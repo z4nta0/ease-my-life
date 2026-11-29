@@ -841,7 +841,7 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 								</button>
 
 
-							)) }
+							))}
 
 
 						</div>

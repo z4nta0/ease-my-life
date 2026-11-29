@@ -151,7 +151,7 @@ function FilRaiCom ( { allCouNum, allSelBoo, ariLabStr, 'data-element-name-hook'
 					</button>
 
 
-				) ) }
+				))}
 
 
 			</div>

@@ -1298,7 +1298,7 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 						);
 
 
-					} ) }
+					})}
 
 
 				</div>

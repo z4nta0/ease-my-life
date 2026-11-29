@@ -188,7 +188,7 @@ function StyRadCom ( { groLabStr, groNamStr, onChange, onPreStyFun, radOptArr, v
 					);
 
 
-				} ) }
+				})}
 
 
 			</div>

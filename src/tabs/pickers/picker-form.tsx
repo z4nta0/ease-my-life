@@ -1426,7 +1426,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 									</button>
 
 
-								)) }
+								))}
 
 								<button
 									className={` ${ cssModObj.groChiBut }   ${ cssModObj.groChiButNew } `}
@@ -1557,7 +1557,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 									</label>
 
 
-								)) }
+								))}
 
 
 							</div>
@@ -1675,7 +1675,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 											</button>
 
 
-										)) }
+										))}
 
 
 
@@ -2301,7 +2301,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 									);
 
 
-								} ) }
+								})}
 
 
 							</div>

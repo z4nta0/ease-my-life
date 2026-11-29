@@ -120,7 +120,7 @@ function DowSelCom ( { ariLabStr, onChange, value } : DwcProTyp ) : React.JSX.El
 				>{ dayNamStr }</option> // What: Weekday Option Element. Why: Each weekday needs its own selectable option. How: This renders dayNamStr, valued by its weekday index.
 
 
-			) ) }
+			))}
 
 
 		</select>
@@ -188,7 +188,7 @@ function MonSelCom ( { onChange, value } : MlcProTyp ) : React.JSX.Element {
 				>{ monNamStr }</option> // What: Month Option Element. Why: Each month needs its own selectable option. How: This renders monNamStr, valued by its 1-based month number.
 
 
-			) ) }
+			))}
 
 
 		</select>
@@ -261,7 +261,7 @@ function NthSelCom ( { dowValNum, onPatPicFun, ordValNum } : NtcProTyp ) : React
 					>{ CAD_NAM_OBJ.sumCadFun( { anchorDom : ordOptNum, cadence : 'monthly' } ).split( '· ' )[ 1 ] }</option> // What: Ordinal Option Element. Why: Each week-of-month ordinal needs its own selectable option. How: This reuses sumCadFun to spell the ordinal, e.g. "2nd".
 
 
-				) ) }
+				))}
 
 
 			</select>
@@ -984,7 +984,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 							>{ groCurStr }</button> // What: Group Pill Button Element. Why: Clicking a pill selects that group for this picker. How: This marks itself checked when it matches draPicObj.group and commits groCurStr on click. Its data-element-name-hook is read by the re-sort animation code.
 
 
-						) ) }
+						))}
 
 
 
@@ -1207,7 +1207,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 						);
 
 
-					} ) }
+					})}
 
 
 				</div>
@@ -1342,7 +1342,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 									</button>
 
 
-								) ) }
+								))}
 
 
 							</div>
@@ -1598,13 +1598,13 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 											>{ CAD_NAM_OBJ.sumCadFun( { anchorDom : domValNum, cadence : 'monthly' } ).split( '· ' )[ 1 ] }</option> // What: Day Option Element. Why: Each day of the month needs its own selectable option. How: This reuses sumCadFun to spell the ordinal day, e.g. "15th".
 
 
-										) ) }
+										))}
 
 
 									</select>
 
 
-								) ) }
+								))}
 
 
 
@@ -1668,7 +1668,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 												>{ domValNum }</option> // What: Day Option Element. Why: Each day of the month needs its own selectable option. How: This renders domValNum as both label and value.
 
 
-											) ) }
+											))}
 
 
 										</select>
@@ -1677,7 +1677,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 									</React.Fragment>
 
 
-								) ) }
+								))}
 
 
 							</div>

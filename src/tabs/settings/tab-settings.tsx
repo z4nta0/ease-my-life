@@ -1718,7 +1718,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 								</li>
 
 
-							) ) }
+							))}
 
 
 						</ul>

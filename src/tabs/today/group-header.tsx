@@ -466,7 +466,7 @@ function GroHeaCom ( { donCouNum, ediModBoo, groNamStr, logOpeBoo = false, merPe
 						/> // What: Progress Dash Italic Element. Why: This is one single dash in the group's own progress bar. How: This marks itself with data-dash-done-active once its own index falls under donCouNum, and takes the module's proDasItaFresh class while it is the dash freIndNum names.
 
 
-					) ) }
+					))}
 
 
 				</div>

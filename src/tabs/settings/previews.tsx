@@ -368,7 +368,7 @@ function CelPreCom ( { repTokNum, styKeyStr } : CpcProTyp ) : React.JSX.Element 
 					</div>
 
 
-				) ) }
+				))}
 
 
 			</div>
@@ -424,7 +424,7 @@ function CelPreCom ( { repTokNum, styKeyStr } : CpcProTyp ) : React.JSX.Element 
 					)
 
 
-				) ) }
+				))}
 
 
 			</div>

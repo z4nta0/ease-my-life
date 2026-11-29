@@ -739,7 +739,7 @@ function StaChiCom ( { iteFlaObj } : ShcProTyp ) : React.JSX.Element {
 				</span>
 
 
-			) ) }
+			))}
 
 
 		</span>
@@ -1168,7 +1168,7 @@ function ConSecCom ( { picGroArr, staAppObj } : CncProTyp ) : React.JSX.Element 
 					);
 
 
-				} ) }
+				})}
 
 
 			</div>
@@ -1480,7 +1480,7 @@ function PicBloCom ( { dayKeyStr, isaSupBoo, picRcdObj, staAppObj } : PlcProTyp 
 						);
 
 
-					} ) }
+					})}
 
 
 				</div>
@@ -1773,7 +1773,7 @@ function GroLogCom ( { groNamStr, onCloLogFun, staAppObj } : GlcProTyp ) : React
 					/> // What: Picker Block Component. Why: This renders one picker's own full log block for today. How: This is keyed by picRcdObj's own id, passed staAppObj, picRcdObj, dayKeyStr, and cheSupFun's own suppressed check.
 
 
-				) ) }
+				))}
 
 
 			</div>
@@ -2158,7 +2158,7 @@ function RemLogCom ( { onCloLogFun, staAppObj } : RlcProTyp ) : React.JSX.Elemen
 					</div>
 
 
-				) ) }
+				))}
 
 
 			</div>

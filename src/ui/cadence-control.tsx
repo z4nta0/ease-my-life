@@ -283,7 +283,7 @@ function DomSelCom ( { ariLabStr, dayCouNum, onChange, value } : DecProTyp ) : J
 				>{ ordSufFun( dayValNum ) }</option> // What: Day Option Element. Why: One option is needed per day the select offers. How: This renders ordSufFun's own suffixed label, valued by dayValNum.
 
 
-			) ) }
+			))}
 
 
 		</select>
@@ -351,7 +351,7 @@ function DowSelCom ( { ariLabStr, onChange, value } : DscProTyp ) : JSX.Element 
 				>{ dayNamStr }</option> // What: Weekday Option Element. Why: One option is needed per real weekday. How: This renders dayNamStr, valued by its own dowIndNum.
 
 
-			) ) }
+			))}
 
 
 		</select>
@@ -419,7 +419,7 @@ function MonSelCom ( { onChange, value } : MscProTyp ) : JSX.Element {
 				>{ monNamStr }</option> // What: Month Option Element. Why: One option is needed per real month. How: This renders monNamStr, valued by its own monIndNum plus 1, the 1-indexed month number.
 
 
-			) ) }
+			))}
 
 
 		</select>
@@ -492,7 +492,7 @@ function NthSelCom ( { dowValNum, onPatChaFun, ordValNum } : NecProTyp ) : JSX.E
 					>{ ordSufFun( ordOptNum ) }</option> // What: Ordinal Option Element. Why: One option is needed per possible occurrence, 1st through 5th. How: This renders ordSufFun's own suffixed label, valued by ordOptNum.
 
 
-				) ) }
+				))}
 
 
 			</select>

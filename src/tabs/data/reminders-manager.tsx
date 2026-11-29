@@ -589,13 +589,13 @@ function OptMatCom ( { actStoObj, onCloConFun, remOptObj } : OmcProTyp ) : React
 						);
 
 
-					} ) }
+					})}
 
 
 				</div>
 
 
-			) ) }
+			))}
 
 
 
@@ -1547,7 +1547,7 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 										);
 
 
-									} ) }
+									})}
 
 
 								</>

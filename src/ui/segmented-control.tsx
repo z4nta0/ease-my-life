@@ -255,7 +255,7 @@ function SegConCom< T extends string > ( { ariLabStr, desIdeStr, layVarStr, onCh
 				>{ optConObj.labStr }</button> // What: Segment Control Button Element. Why: This is the clickable control for selecting this specific option. How: This marks itself pressed when its own keyStr matches value, and calls onChange with its keyStr when clicked. Its data-element-name-hook is read by the tours and layout code.
 
 
-			) ) }
+			))}
 
 
 		</div>

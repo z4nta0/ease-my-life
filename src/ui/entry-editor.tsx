@@ -856,7 +856,7 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 						>Delete</ButBasCom> // What: Button Base Component. Why: This opens the delete confirm prompt above instead of deleting immediately. How: This sets conDelBoo to true. Its data-element-name-hook is read by help mode.
 
 
-					) ) }
+					))}
 
 
 

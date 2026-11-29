@@ -172,7 +172,7 @@ const WeeChiCom = ( { desIdeStr, locDayNum = null, locTipStr = '', onChange, siz
 				);
 
 
-			} ) }
+			})}
 
 
 		</div>

@@ -189,7 +189,7 @@ const NAV_HEL_OBJ : HelIteTyp = { // What: Nav Help Object. Why: Every page shar
 				</div>
 
 
-			) ) }
+			))}
 
 
 		</>
@@ -1001,7 +1001,7 @@ function HelOveCom ( { actModBoo, helIteArr, onCloAllFun } : HocProTyp ) : React
 						);
 
 
-					} ) }
+					})}
 
 					{ togRecObj && ( // What: Toggle Cutout Check. Why: The page's own toggle button sits inside sticky chrome whose own stacking context traps it below the dim layer's z-index, so it needs a cutout too even though it is never one of allIteArr. How: This renders a padded, fully rounded cutout only while togRecObj holds a measured rect.
 
@@ -1070,7 +1070,7 @@ function HelOveCom ( { actModBoo, helIteArr, onCloAllFun } : HocProTyp ) : React
 				);
 
 
-			} ) }
+			})}
 
 			{ allIteArr.flatMap( ( curIteObj ) => { // What: Badge Flat Map. Why: Every catalog item contributes 0 or more badges, one per mulBoo sub-id or exactly one for the ordinary union case. How: This flat-maps allIteArr into a single flat array of rendered badge buttons.
 
@@ -1160,7 +1160,7 @@ function HelOveCom ( { actModBoo, helIteArr, onCloAllFun } : HocProTyp ) : React
 				} );
 
 
-			} ) }
+			})}
 
 
 

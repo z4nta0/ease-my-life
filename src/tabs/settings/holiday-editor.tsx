@@ -263,7 +263,7 @@ function HolEdiCom ( { actStoObj, staAppObj } : HecProTyp ) : React.JSX.Element 
 					);
 
 
-				} ) }
+				})}
 
 
 
@@ -318,7 +318,7 @@ function HolEdiCom ( { actStoObj, staAppObj } : HecProTyp ) : React.JSX.Element 
 					</li>
 
 
-				) ) }
+				))}
 
 
 			</ul>

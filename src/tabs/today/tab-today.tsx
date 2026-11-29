@@ -4308,7 +4308,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 								);
 
 
-							} ) }
+							})}
 
 
 
@@ -4450,7 +4450,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 									/> // What: Confetti Piece Italic Element. Why: This is one single confetti piece, positioned, rotated, and timed through its inline style, with custom properties carrying its angle, spin, travel, and opacity. How: This renders curParObj's own randomized angle/distance/rotation/opacity/delay.
 
 
-								) ) }
+								))}
 
 								{ celStyStr === 'sparkle' && parIteArr.map( ( curParObj ) => ( // What: Sparkle Particle List Render. Why: One piece is needed per entry in parIteArr, only for the sparkle style. How: This maps parIteArr to one sparkle piece per entry, keyed by its own id, only while celStyStr is 'sparkle'.
 
@@ -4468,7 +4468,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 									>&#10022;</span> // What: Sparkle Piece Span Element. Why: This is one single sparkle piece, positioned/timed entirely via inline style. How: This renders a fixed glyph at curParObj's own randomized position/delay.
 
 
-								) ) }
+								))}
 
 
 							</div>,
@@ -4592,7 +4592,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 													/> // What: Page Tour Component. Why: This is one page tour's own launcher card. How: This is passed curTouObj plus the shared mini-tour dispatchers.
 
 
-												) ) }
+												))}
 
 
 											</div>
@@ -4782,7 +4782,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 												);
 
 
-											} ) }
+											})}
 
 
 
@@ -4797,7 +4797,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 												/> // What: Loader Card Component. Why: A group with no entries yet, but an incoming slot, still needs its own placeholder loader during generation. How: This is passed curPicObj plus its own live genMapObj record.
 
 
-											) ) }
+											))}
 
 
 										</div>
@@ -4809,7 +4809,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 								);
 
 
-							} ) }
+							})}
 
 
 						</div>
@@ -4859,7 +4859,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 										/> // What: App Feature Component. Why: This is one App Feature's own launcher card. How: This is passed curFeaObj plus the shared mini-tour dispatchers.
 
 
-									) ) }
+									))}
 
 
 								</div>
