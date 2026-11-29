@@ -502,7 +502,8 @@ function covHexFun ( cssColStr : string ) : string | null {
 
 
 		__tinProObj.clearRect( 0, 0, 1, 1 ); // What: Pixel Clear Call. Why: A translucent color would otherwise blend with the previous call's pixel. How: This clears the probe's single pixel to transparent first.
-		__tinProObj.fillRect( 0, 0, 1, 1 );  // What: Pixel Fill Call. Why: Modern browsers keep a color like oklch() as-is in fillStyle, so the only reliable way to get sRGB bytes is to actually paint it. How: This paints the probe's single pixel with the assigned color.
+
+		__tinProObj.fillRect( 0, 0, 1, 1 ); // What: Pixel Fill Call. Why: Modern browsers keep a color like oklch() as-is in fillStyle, so the only reliable way to get sRGB bytes is to actually paint it. How: This paints the probe's single pixel with the assigned color.
 
 
 		const [ redValNum, greValNum, bluValNum ] = __tinProObj.getImageData( 0, 0, 1, 1 ).data; // What: Red Value Number. Why: The painted pixel holds the color converted to sRGB, which is what a hex string needs. How: This reads the pixel back and keeps its first channel. // What: Green Value Number. Why: The hex string needs the green channel too. How: This keeps the second channel. // What: Blue Value Number. Why: The hex string needs the blue channel too. How: This keeps the third channel, ignoring alpha after it.

@@ -84,8 +84,8 @@ import type { TodEntTyp } from '../../src/core/data-model.ts'; // What: Today En
 const depCouFun = ( staAppObj : StaAppTyp, conIdeStr : string | null | undefined ) : number => staAppObj.today.entries.filter( ( depEntObj ) => { // What: Dependent Count Function. Why: A conditional charges and logs on the day's first done dependent. How: This counts the done entries, cards aside, whose picker shares conIdeStr.
 
 
-	const notDaoBoo = depEntObj.kind !== 'dayoff';                                                                                 // What: Not Day-Off Boolean. Why: Cards aren't dependents. How: This checks the entry's kind.
 	const isaDonBoo = depEntObj.done;                                                                                              // What: Is-A Done Boolean. Why: Only done dependents count. How: This reads the entry's done flag.
+	const notDaoBoo = depEntObj.kind !== 'dayoff';                                                                                 // What: Not Day-Off Boolean. Why: Cards aren't dependents. How: This checks the entry's kind.
 	const samConBoo = staAppObj.pickers.find( ( curPicObj ) => curPicObj.id === depEntObj.pickerId )?.conditionalId === conIdeStr; // What: Same Conditional Boolean. Why: Only this conditional's dependents count. How: This checks the entry's picker's conditional.
 
 	const isaDepBoo = notDaoBoo && isaDonBoo && samConBoo; // What: Is-A Dependent Boolean. Why: The count needs all three checks. How: This combines them.
@@ -463,12 +463,10 @@ const cheDonFun = ( preStaObj : StaAppTyp, aftStaObj : StaAppTyp, entIdeStr : st
 	const touIdeSet = new Set( [ ...iteUpdMap.keys(), ...( entPenObj && entPenObj.pickedId ? [ entPenObj.pickedId ] : [] ) ] );                                                                                             // What: Touched Identifier Set. Why: Only touched items may change. How: This is the updated ids plus the picked one.
 
 
-
 	for ( const preIteObj of preStaObj.items ) { // What: Item Loop. Why: Every item must change exactly as staged, or not at all. How: This builds each expected item and compares.
 
 
 		const aftIteObj = aftStaObj.items.find( ( curIteObj ) => curIteObj.id === preIteObj.id ); // What: After Item Object. Why: The item after the click. How: This looks it up.
-
 
 
 		if ( !aftIteObj ) { issAddFun( `item ${ preIteObj.name } disappeared` ); continue; } // What: Missing Item Guard. Why: A check-off never deletes items. How: This reports and moves on.
@@ -481,7 +479,6 @@ const cheDonFun = ( preStaObj : StaAppTyp, aftStaObj : StaAppTyp, entIdeStr : st
 
 		const updRowObj = iteUpdMap.get( preIteObj.id );                                              // What: Update Row Object. Why: The staged fields for this item. How: This looks them up.
 		const isaPicBoo = !!entPenObj && entPenObj.pickedId === preIteObj.id && !!entPenObj.bumpPick; // What: Is-A Pick Boolean. Why: The picked item counts one more pick. How: This checks pickedId and bumpPick.
-
 
 
 		for ( const fieNamStr of [ 'chargeStep', 'value', 'weight' ] as const ) { // What: Staged Field Loop. Why: Each staged field lands exactly; unstaged ones stay. How: This compares each field. // What: Type Assertion Note. Why: The field names must stay literal so they index the item's own fields. How: The as const tells TypeScript the names are exactly those three.
@@ -555,8 +552,8 @@ const cheDonFun = ( preStaObj : StaAppTyp, aftStaObj : StaAppTyp, entIdeStr : st
 	const hadRowBoo = preStaObj.conditionalLog.some( ( logRowObj ) => logRowObj.condId === conIdeStr && logRowObj.date === dayIsoStr ); // What: Had Row Boolean. Why: A conditional logs once a day. How: This checks for an earlier row today.
 	const depDonNum = depCouFun( aftStaObj, conIdeStr );                                                                                // What: Dependent Done Number. Why: Only the first dependent logs. How: This counts the conditional's done dependents after the click.
 
-	const notHadBoo = !hadRowBoo;                                     // What: Not Had Boolean. Why: A conditional logs once a day. How: This negates the earlier-row check.
 	const cofEntBoo = preEntObj.kind === 'dayoff' || depDonNum === 1; // What: Card-Or-First Entry Boolean. Why: Only a card or the first dependent logs. How: This checks the entry's kind and the dependent count.
+	const notHadBoo = !hadRowBoo;                                     // What: Not Had Boolean. Why: A conditional logs once a day. How: This negates the earlier-row check.
 
 	const addRowBoo = !!conRcdObj && conRcdObj.active !== false && notHadBoo && cofEntBoo; // What: Add Row Boolean. Why: A row is added for a card or the first dependent, once a day. How: This combines the conditions.
 
@@ -667,13 +664,17 @@ const cheUndFun = ( preStaObj : StaAppTyp, undStaObj : StaAppTyp, entIdeStr : st
 	if ( jsoStrFun( undStaObj.items ) !== jsoStrFun( preStaObj.items ) ) issAddFun( "items weren't restored" ); // What: Item Restore Check. Why: Every item returns to its earlier state. How: This compares them whole.
 
 
+
 	if ( jsoStrFun( undStaObj.pickers ) !== jsoStrFun( preStaObj.pickers ) ) issAddFun( "pickers weren't restored" ); // What: Picker Restore Check. Why: The patch and period mark are undone. How: This compares them whole.
+
 
 
 	if ( undStaObj.conditionals.map( unsConFun ).join() !== preStaObj.conditionals.map( unsConFun ).join() ) issAddFun( "conditionals weren't restored" ); // What: Conditional Restore Check. Why: Charges and card effects are undone. How: This compares them without undo snapshots.
 
 
+
 	if ( jsoStrFun( undStaObj.conditionalLog ) !== jsoStrFun( preStaObj.conditionalLog ) ) issAddFun( "conditional log wasn't restored" ); // What: Conditional Log Restore Check. Why: The day's row is removed again. How: This compares the logs.
+
 
 
 	if ( undStaObj.pickLog.map( rowNorFun ).join() !== preStaObj.pickLog.map( rowNorFun ).join() ) issAddFun( "pick log wasn't restored" ); // What: Pick Log Restore Check. Why: The live row is undone again. How: This compares the logs, treating depletedEnd false as unset.
@@ -681,7 +682,6 @@ const cheUndFun = ( preStaObj : StaAppTyp, undStaObj : StaAppTyp, entIdeStr : st
 
 
 	const undEntObj = undStaObj.today.entries.find( ( curEntObj ) => curEntObj.eid === entIdeStr ); // What: Undo Entry Object. Why: The entry must be undone again. How: This looks it up.
-
 
 
 	if ( !undEntObj || undEntObj.done || undEntObj.revert ) issAddFun( "entry isn't undone cleanly" ); // What: Entry Undone Check. Why: An unchecked entry is undone with no snapshot. How: This reports anything else.
