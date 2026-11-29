@@ -227,7 +227,7 @@
 
 
 }
-.datMaiSpa::after { /* What: Date Main Span Strike Line. Why: Turning a day off should strike its date through, drawn in from the left, which text-decoration can't animate. How: This draws a thin top-border line across the date's middle, scaled to nothing until the day is off, and eases the scale in and out. */
+.datMaiSpa::after { /* What: Date Main Span Strike Line. Why: Turning a day off should strike its date through, drawn in from the left, which text-decoration can't animate. How: This draws a thin top-border line across the date's middle, scaled to nothing until the day is off, and eases the scale back out on the accelerating curve. */
 
 
 	border-top       : var( --bor-wid-bas ) solid currentColor;             /* Border Width Base ~= 1.160px */
@@ -238,22 +238,24 @@
 	top              : 50%;
 	transform        : scaleX( 0 );
 	transform-origin : left center;
-	transition       : transform var( --dur-tra-p02 ) var( --mot-sta-eas ); /* Duration Transition Base Plus 2 ~= 277.0ms, Motion Standard Easing = ease */
+	transition       : transform var( --dur-tra-p02 ) var( --mot-acc-eas ); /* Duration Transition Base Plus 2 ~= 277.0ms, Motion Accelerate Easing = cubic-bezier( .4, 0, 1, 1 ) */
 	width            : 100%;
 
 
 }
-.holRowIte[data-holiday-off-active] .datMaiSpa::after { /* What: Date Main Span Strike Line In Off Holiday Row Item. Why: A turned-off day's date should read as struck through. How: This scales the line to full width. */
+.holRowIte[data-holiday-off-active] .datMaiSpa::after { /* What: Date Main Span Strike Line In Off Holiday Row Item. Why: A turned-off day's date should read as struck through. How: This scales the line to full width, drawing it in on the decelerating curve. */
 
 
-	transform : scaleX( 1 );
+	transform  : scaleX( 1 );
+	transition : transform var( --dur-tra-p02 ) var( --mot-dec-eas ); /* Duration Transition Base Plus 2 ~= 277.0ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
 
 
 }
 @media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Date Main Span Strike Line. Why: Someone who asked for less motion shouldn't see the line draw in. How: This applies only when the reduced-motion preference is set. */
 
 
-	.datMaiSpa::after { /* What: Still Date Main Span Strike Line. Why: The line should simply appear. How: This turns its draw-in off. */
+	.datMaiSpa::after,
+	.holRowIte[data-holiday-off-active] .datMaiSpa::after { /* What: Still Date Main Span Strike Line. Why: The line should simply appear. How: This turns its draw-in off. */
 
 
 		transition : none;
