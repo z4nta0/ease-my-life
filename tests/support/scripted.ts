@@ -381,7 +381,6 @@ function stoInfFun () : StoInfTyp | null {
 	const samCouNum = actCurEle === preStoEle ? ( Number( Reflect.get( window, '__samCouNum' ) ) || 0 ) + 1 : 0;                                                                  // What: Same Count Number. Why: A field with parts holds focus for a few presses in a row without the walk having ended. How: This counts the presses in a row that left focus on the same stop, 0 when it moved.
 
 
-
 	if ( !firStoEle ) Reflect.set( window, '__firStoEle', actCurEle ); // What: First Stop Record. Why: The walk ends if focus comes back to it. How: This remembers the first stop the walk reaches.
 
 
