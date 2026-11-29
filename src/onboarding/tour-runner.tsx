@@ -1383,7 +1383,6 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 		// #endregion advSteFun
 
 
-
 		if ( curSteObj.cirBoo && curSteObj.advSelStr ) { // What: Advance-Selector Poll Guard. Why: The real click just kicked off something ASYNC whose result is the next step's own target, e.g. the Pickers tour's "Manual Generation" step, where clicking Pick One starts a multi-second spin animation and the Send to Today button (the next step's target) does not exist until it resolves. How: Advancing on the usual immediate timer would move the step index forward before that target exists, and the position-tracking effect's own "target not found yet" fallback would render a bare dim with no coach at all for however long that takes, reading as the tour blanking out mid-click; polling here instead means THIS step's own already-resolved coach and highlight just keep sitting there, unbothered, for the whole wait, and the jump to the next step only happens once its target is actually ready to be found immediately.
 
 
@@ -2425,8 +2424,6 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 	const coaWidNum = coaWidFun( vieWidNum );                                                                                     // What: Coach Width Number. Why: The coach card should fit its body text like help mode's tip, within a narrow viewport. How: This asks coaWidFun for the text-based width, capped to the viewport.
 	const priLabStr = curSteObj.priStr + ( ( curSteObj.priStr !== 'Done' && !curSteObj.solBoo ) ? ' ›' : '' );                    // What: Primary Label String. Why: The measurer and both real Next buttons render the same label. How: This appends a trailing arrow glyph to curSteObj.priStr unless the step is 'Done' or solo.
 	const shoPulBoo = Boolean( curSteObj.cirBoo && ( !curSteObj.pulSelStr || !!document.querySelector( curSteObj.pulSelStr ) ) ); // What: Should Pulse Boolean. Why: See pulSelStr's own doc comment in GuiTouCom's own JSDoc above, this defaults to matching cirBoo exactly when unset, so every other cirBoo step pulses for its whole duration same as before. How: This is true whenever the step requires a click and either names no pulSelStr at all, or its own pulSelStr currently matches something.
-
-
 
 	const meaCoaEle = ( // What: Measure Coach Element. Why: This is a hidden clone of the coach, rendered off-screen the moment a step's content is known, BEFORE its target (and so curRecObj) resolves, unlike the real coach below; its only job is to give meaCoaRef's own layout effect something to measure early enough for decResFun (which runs inside the position-tracking effect, as soon as the target is first found, before the real coach exists in the DOM at all) to see this step's REAL height instead of a stale one measured off whatever the previous, possibly shorter, step happened to be. How: This renders a coach card holding the step's content fixed off-screen, so its measured height is ready before the real coach appears.
 
