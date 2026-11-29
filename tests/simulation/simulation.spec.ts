@@ -452,7 +452,7 @@ const runDayFun = async ( curPagObj : Page, dayIsoStr : string, dayIndNum : numb
 	if ( dayIndNum % 13 === 6 ) { // What: Reminder Skip Variation. Why: Skipping a reminder must hide it until its next eligible day. How: This skips the first shown, unchecked recurring reminder.
 
 
-		const skiStaObj = ( await reaStaFun( curPagObj ) )!;                                                                                                                              // What: Skip State Object. Why: The skip is checked around the click. How: This reads the state first. // What: Non-Null Note. Why: The day's list was already saved. How: The ! tells TypeScript a state exists.
+		const skiStaObj = ( await reaStaFun( curPagObj ) )!; // What: Skip State Object. Why: The skip is checked around the click. How: This reads the state first. // What: Non-Null Note. Why: The day's list was already saved. How: The ! tells TypeScript a state exists.
 
 
 		const skiTasObj = skiStaObj.tasks.find( ( curTasObj ) => { // What: Skip Task Object. Why: Only a shown, unchecked recurring reminder is skipped. How: This finds the first.

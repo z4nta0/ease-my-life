@@ -211,7 +211,6 @@ test( 'finishing every card celebrates', async ( { page : curPagObj } ) => { // 
 	const preStaObj = ( await reaStaFun( curPagObj ) )!; // What: Previous State Object. Why: The streak bumps only when this run claims the day. How: This reads whether the day was already claimed. // What: Non-Null Note. Why: The day's list was already saved. How: The ! tells TypeScript a state exists.
 
 
-
 	await rcdAniFun( curPagObj ); // What: Recording Start Call. Why: The celebration is confirmed by its classes. How: This starts recording.
 
 	// #endregion Celebration Setup
@@ -316,7 +315,6 @@ test( 're-rolling and skipping animate and save', async ( { page : curPagObj } )
 	const rolCarObj = ( await picCarFun( curPagObj, [ 'dynamic', 'random', 'weighted' ] ) )!; // What: Roll Card Object. Why: A draw-mode card can re-roll. How: This finds one. // What: Non-Null Note. Why: The backup's fixed day has a draw-mode pick. How: The ! tells TypeScript one was found.
 
 
-
 	await rcdAniFun( curPagObj ); // What: Recording Start Call. Why: The re-roll spin is confirmed. How: This starts recording.
 
 	await rolCarObj.carLoc.locator( '[aria-label="Re-Roll"]' ).click(); // What: Re-Roll Click Call. Why: Re-rolls go through the real button. How: This clicks it.
@@ -332,7 +330,6 @@ test( 're-rolling and skipping animate and save', async ( { page : curPagObj } )
 	// #region Skip
 
 	const skiCarObj = ( await picCarFun( curPagObj, [ 'dynamic', 'ease-down', 'ease-up', 'random', 'weighted' ] ) )!; // What: Skip Card Object. Why: Any pick can be skipped. How: This finds one. // What: Non-Null Note. Why: The fixed day has several picks. How: The ! tells TypeScript one was found.
-
 
 
 	await rcdAniFun( curPagObj ); // What: Recording Restart Call. Why: The skip's slide-out is confirmed separately. How: This restarts recording.
@@ -462,7 +459,6 @@ test( 'edit mode opens and cancels without reordering', async ( { page : curPagO
 	const preStaObj = ( await reaStaFun( curPagObj ) )!; // What: Previous State Object. Why: The order must match afterwards. How: This reads it. // What: Non-Null Note. Why: The day's list was already saved. How: The ! tells TypeScript a state exists.
 
 
-
 	await curPagObj.locator( '[data-element-name-hook~="ediRaiBut"], [data-element-name-hook~="fooEdiBut"]' ).first().click(); // What: Edit Open Call. Why: Edit Mode opens from the rail or the footer. How: This clicks whichever shows first.
 
 	await expect( curPagObj.locator( '[data-element-name-hook~="ediBanDiv"]' ), 'edit banner' ).toBeVisible();        // What: Banner Assertion. Why: Edit Mode shows its banner. How: This checks it's visible.
@@ -506,7 +502,6 @@ test( 'regenerate rebuilds the list', async ( { page : curPagObj } ) => { // Wha
 	// #region Regenerate Request
 
 	const preStaObj = ( await reaStaFun( curPagObj ) )!; // What: Previous State Object. Why: The new list is compared with the old. How: This reads it. // What: Non-Null Note. Why: The day's list was already saved. How: The ! tells TypeScript a state exists.
-
 
 
 	await curPagObj.locator( '[data-element-name-hook~="genLisBut"]' ).click(); // What: Regenerate Open Call. Why: Regenerate asks to confirm first. How: This opens the confirm.
@@ -699,9 +694,9 @@ test( 'refilling an Ease Down item keeps its streak going', async ( { page : cur
 	const easCarLoc = curPagObj.locator( ENT_CAR_STR ).filter( { has : curPagObj.locator( `[aria-label="Mark ${ easIteObj.name } complete"]` ) } ); // What: Ease Card Locator. Why: The refill and check-off happen on this item's card. How: This finds the card by its check button's name.
 
 
-	await easCarLoc.locator( '[aria-label="Edit"]' ).click();                                   // What: Editor Open Call. Why: Refill lives in the item editor. How: This opens it.
-	await curPagObj.getByRole( 'button', { name : 'Refill' } ).click();                         // What: Refill Click Call. Why: The refill fills the item before it runs out. How: This clicks the editor's Refill button by its name.
-	await curPagObj.locator( '[data-element-name-hook~="iteSavBut"]' ).first().click();         // What: Save Click Call. Why: The refill is a draft until saved. How: This clicks Save.
+	await easCarLoc.locator( '[aria-label="Edit"]' ).click();                           // What: Editor Open Call. Why: Refill lives in the item editor. How: This opens it.
+	await curPagObj.getByRole( 'button', { name : 'Refill' } ).click();                 // What: Refill Click Call. Why: The refill fills the item before it runs out. How: This clicks the editor's Refill button by its name.
+	await curPagObj.locator( '[data-element-name-hook~="iteSavBut"]' ).first().click(); // What: Save Click Call. Why: The refill is a draft until saved. How: This clicks Save.
 
 	await waiStaFun( curPagObj, ( staAppObj ) => staAppObj.items.find( ( curIteObj ) => curIteObj.id === easIteObj.id )?.value === thrValNum, 'item refilled' ); // What: Refill Wait. Why: The check-off has to follow the saved refill. How: This waits for the item to reach the threshold.
 

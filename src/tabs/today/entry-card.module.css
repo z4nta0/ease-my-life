@@ -516,13 +516,6 @@
 
 
 }
-.daoConStr { /* What: Day-Off Conditional Strong. Why: The conditional's own name stands out within the title. How: This sets it bold. */
-
-
-	font-weight : 700;
-
-
-}
 .daoTitSpa:hover { /* What: Hovered Day-Off Title Span. Why: A title that explains itself should respond to the pointer. How: This darkens its accent a step. */
 
 
@@ -547,6 +540,14 @@
 
 
 	}
+
+
+}
+
+.daoConStr { /* What: Day-Off Conditional Strong. Why: The conditional's own name stands out within the title. How: This sets it bold. */
+
+
+	font-weight : 700;
 
 
 }
