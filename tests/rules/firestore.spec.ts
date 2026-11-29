@@ -111,8 +111,17 @@ test.beforeAll( async () => { // What: Setup Hook. Why: The tests share one emul
 	tesEnvObj = await initializeTestEnvironment({ // What: Environment Assignment. Why: Every test reaches the emulator through it. How: This connects to the emulator's Firestore under the demo project.
 
 
-		firestore : { host : '127.0.0.1', port : 8080, rules : readFileSync( 'firestore.rules', 'utf8' ) }, // What: Firestore Options. Why: The emulator has to check the real rules. How: This names its default address and reads the rules file.
-		projectId : EMU_PRO_STR                                                                             // What: Project Identifier. Why: The demo project can never reach a real one. How: This names it, the same ID the app uses under the emulator.
+		projectId : EMU_PRO_STR, // What: Project Identifier. Why: The demo project can never reach a real one. How: This names it, the same ID the app uses under the emulator.
+
+		firestore : { // What: Firestore Options. Why: The emulator has to check the real rules. How: This names its default address and reads the rules file.
+
+
+			host  : '127.0.0.1',                                // What: Emulator Host. Why: The emulator runs on this machine. How: This names its loopback address.
+			port  : 8080,                                       // What: Emulator Port. Why: The Firestore emulator listens on one fixed port. How: This names it.
+			rules : readFileSync( 'firestore.rules', 'utf8' )   // What: Rules Text. Why: The emulator has to check the real rules. How: This reads the rules file.
+
+
+		}
 
 
 	});

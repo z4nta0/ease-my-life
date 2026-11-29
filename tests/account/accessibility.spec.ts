@@ -194,7 +194,16 @@ test( 'the first-sync choice passes the accessibility checks', async ( { page : 
 	const uidValStr = await creAccFun( emaAdrStr );              // What: UID Value String. Why: The cloud copy is written under the account's id. How: This creates the paid account.
 
 
-	await fetch( `${ FIR_EMU_STR }/v1/projects/${ EMU_PRO_STR }/databases/(default)/documents/users/${ uidValStr }`, { body : JSON.stringify( { fields : { docs : { mapValue : { fields : {} } }, prior : { mapValue : { fields : {} } }, rev : { integerValue : '1' }, savedAt : { integerValue : '1' }, v : { integerValue : '1' } } } ), headers : { 'Authorization' : 'Bearer owner', 'Content-Type' : 'application/json' }, method : 'PATCH' } ); // What: Cloud Copy Write. Why: The choice only appears when the account already has a copy. How: This writes an empty manifest into the emulator as its owner.
+	await fetch( `${ FIR_EMU_STR }/v1/projects/${ EMU_PRO_STR }/databases/(default)/documents/users/${ uidValStr }`, { // What: Cloud Copy Write. Why: The choice only appears when the account already has a copy. How: This writes an empty manifest into the emulator as its owner.
+
+
+		headers : { 'Authorization' : 'Bearer owner', 'Content-Type' : 'application/json' }, // What: Request Headers. Why: The emulator treats this bearer as its owner. How: This names the owner token and the JSON type.
+		method  : 'PATCH',                                                                   // What: Request Method. Why: The document is patched into place. How: This names the patch verb.
+
+		body : JSON.stringify( { fields : { docs : { mapValue : { fields : {} } }, prior : { mapValue : { fields : {} } }, rev : { integerValue : '1' }, savedAt : { integerValue : '1' }, v : { integerValue : '1' } } } ) // What: Request Body. Why: The manifest has to exist for the choice to appear. How: This serializes an empty manifest.
+
+
+	} );
 
 	// #endregion Choice Account Setup
 
