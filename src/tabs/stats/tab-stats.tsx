@@ -981,6 +981,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 	const todIsoStr = isoDayFun( todDatObj ); // What: Today ISO String. Why: The streak, heatmap, and "last picked" math all need today's own calendar day as a plain string. How: This converts todDatObj via the shared isoDayFun helper.
 
 
+
 	const cutIsoStr = React.useMemo( () => { // What: Cutoff ISO String Memo. Why: Every range-filtered query below needs one shared lower-bound date to compare a row's own date against. How: This computes today minus one day fewer than the active range's own day count (the range includes today), or null for "All time"'s no-cutoff case.
 
 
@@ -1222,6 +1223,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 			: conMetStr === 'last'                                                 // What: Last Check. Why: The last-fired metric compares dates. How: This tests for the last pill next.
 			? ( conRowObj.lasStr ? new Date( conRowObj.lasStr ).getTime() : null ) // What: Last Branch. Why: Dates need a numeric form to compare. How: This converts lasStr to a timestamp, or null when it never fired.
 			: conRowObj.ratNum;                                                    // What: Rate Branch. Why: Fire rate is the default metric. How: This returns ratNum, possibly null.
+
 
 
 		const sorDirNum = conSorStr === 'desc' ? 1 : -1; // What: Sort Direction Number. Why: The comparator below needs a plain +1/-1 multiplier instead of re-checking the string every comparison. How: This is 1 for descending, -1 for ascending.
