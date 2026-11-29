@@ -1233,7 +1233,6 @@ function PicBloCom ( { dayKeyStr, isaSupBoo, picRcdObj, staAppObj } : PlcProTyp 
 	const neuModBoo = picRcdObj.mode === 'weighted' || picRcdObj.mode === 'random';                   // What: Neutral Mode Boolean. Why: These 2 modes get a visually neutral pill instead of a tinted one. How: This checks picRcdObj's own mode against both literal keys.
 
 
-
 	if ( !hasRowBoo && isaSupBoo ) { // What: Suppressed Rest Guard. Why: A picker suppressed today with no pick-log rows of its own today renders as a single static rested row instead of its full table. How: This checks both conditions before returning the rested-row branch below.
 
 
@@ -2111,6 +2110,7 @@ function RemLogCom ( { onCloLogFun, staAppObj } : RlcProTyp ) : React.JSX.Elemen
 
 								</React.Fragment>
 
+
 							) }
 
 
@@ -2144,6 +2144,7 @@ function RemLogCom ( { onCloLogFun, staAppObj } : RlcProTyp ) : React.JSX.Elemen
 
 
 								</React.Fragment>
+
 
 							) }
 

@@ -1712,7 +1712,7 @@
 	overflow       : hidden;
 	pointer-events : none;
 	position       : fixed;
-	z-index        : 10; /* What: Overlay Stack Level. Why: The particles have to fall over the cards but under the sticky pill row at 11 and header at 12. How: 10 sits below both. */
+	z-index        : 10;     /* What: Overlay Stack Level. Why: The particles have to fall over the cards but under the sticky pill row at 11 and header at 12. How: 10 sits below both. */
 
 
 }
