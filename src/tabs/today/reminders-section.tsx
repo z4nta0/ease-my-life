@@ -705,8 +705,8 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 
 		const hidSamBoo = curTasObj.hidden && ONB_STI_ARR.includes( curTasObj.id );                                                                         // What: Hidden Sample Boolean. Why: Only a still-hidden sample reminder can have a launcher card at all. How: This checks the task's own hidden flag and the sample id list.
 		const reaTwiBoo = cheDonBoo && staAppObj.tasks.some( ( othTasObj ) => !ONB_STI_ARR.includes( othTasObj.id ) && othTasObj.name === curTasObj.name ); // What: Real Twin Boolean. Why: Once the checklist concludes, a real reminder with the same name means the user already made their own. How: This searches the non-sample tasks for a matching name, only once cheDonBoo is true.
-
 		const resDonBoo = Boolean( cheDonBoo && ONB_CHE_OBJ.entLooFun( staAppObj, curTasObj.id ) );                                                         // What: Resolved Done Boolean. Why: Once the checklist concludes, a sample whose tutorial entry is already resolved no longer needs its card. How: This looks up the sample's own checklist entry, only once cheDonBoo is true.
+
 		const keeCarBoo = hidSamBoo && !resDonBoo && !reaTwiBoo; // What: Keep Card Boolean. Why: A launcher card stays only for a hidden sample that is neither resolved nor already copied. How: This combines the three checks above.
 
 
@@ -881,7 +881,8 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 
 
 
-		selCloRef.current = false;     // What: Self-Close Flag Reset. Why: This effect's own guard only needs to suppress ITS reaction to the very next addOpeBoo transition our own code caused. How: This clears selCloRef back to false every run.
+		selCloRef.current = false; // What: Self-Close Flag Reset. Why: This effect's own guard only needs to suppress ITS reaction to the very next addOpeBoo transition our own code caused. How: This clears selCloRef back to false every run.
+
 		wasAddRef.current = addOpeBoo; // What: Was-Adding Snapshot Update. Why: The next run of this effect needs to compare against whatever addOpeBoo is right now. How: This overwrites wasAddRef with addOpeBoo's own current value.
 
 
@@ -915,7 +916,14 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 		const touBusObj = emlTouObj.get(); // What: Tour Bus Object. Why: A reminder mini-tour publishes the sample it's walking through here so the real "+" button (which the tour has the user click themselves) opens pre-filled with that sample's data instead of blank. How: This reads the shared tour bus's own current snapshot.
 
 
-		setDraTasObj( TAS_NAM_OBJ.defTasFun( { ...( touBusObj.prePayObj || { repeat : 'once' } ), ...( touBusObj.shoCheBoo ? { hidden : true } : {} ) } ) ); // What: Draft Task Seed. Why: Any reminder created while the mini-tour checklist is up should stay hidden from the real list until it concludes, not just a tour's own reminders. How: This spreads touBusObj's own prefill (or a plain 'once' default) plus a hidden flag whenever touBusObj's own shoCheBoo is set.
+		setDraTasObj( TAS_NAM_OBJ.defTasFun({ // What: Draft Task Seed. Why: Any reminder created while the mini-tour checklist is up should stay hidden from the real list until it concludes, not just a tour's own reminders. How: This spreads touBusObj's own prefill (or a plain 'once' default) plus a hidden flag whenever touBusObj's own shoCheBoo is set.
+
+
+			...( touBusObj.prePayObj || { repeat : 'once' } ),  // What: Prefill Spread. Why: A mini-tour's staged sample should open the form pre-filled, and an ordinary open needs a plain default. How: This spreads touBusObj's own prefill, or a one-time default when there is none.
+			...( touBusObj.shoCheBoo ? { hidden : true } : {} ) // What: Hidden Flag Spread. Why: A reminder made while the mini-tour checklist is up stays out of the real list until it concludes. How: This spreads in hidden only while shoCheBoo is set.
+
+
+		}) );
 
 		setAddCloBoo( false ); // What: Add Closing Flag Reset. Why: A freshly-opened form must not start out mid-close, in case a previous close was still in flight. How: This clears addCloBoo back to false.
 
@@ -1006,6 +1014,7 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 	};
 
 
+
 	const cmtAddFun = () => { // What: Commit Add Function. Why: This is the quick-add form's own Save action, creating the real reminder (or updating an existing one, for a re-run mini-tour) from draTasObj. How: This validates the name, resolves a possible existing sample-linked task, then stages a close animation before committing.
 
 
@@ -1034,7 +1043,17 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 		const finAddFun = () => { // What: Finish Add Function. Why: The actual commit is deferred behind the collapse animation below (or run immediately under reduced motion), so it's centralized here. How: This calls actStoObj.addTasFun, announces the result, stages the entrance animation, ends the quick-add form, and releases the commit flag after 500ms.
 
 
-			actStoObj.addTasFun( { ...draTasObj, name : tasNamStr, ...( exiTasObj ? { replaceId : exiTasObj.id } : {} ) } ); // What: Add Task Call. Why: This is the actual commit, creating a new reminder or, for a re-run mini-tour, replacing the existing sample-linked one via replaceId. How: This spreads draTasObj with the trimmed name and an optional replaceId.
+			actStoObj.addTasFun({ // What: Add Task Call. Why: This is the actual commit, creating a new reminder or, for a re-run mini-tour, replacing the existing sample-linked one via replaceId. How: This spreads draTasObj with the trimmed name and an optional replaceId.
+
+
+				...draTasObj, // What: Draft Task Spread. Why: The committed reminder starts from everything the quick-add form collected. How: This spreads draTasObj in first, so the entries below override it.
+
+				name : tasNamStr, // What: Trimmed Name Override. Why: The committed reminder needs the trimmed name rather than the raw draft text. How: This sets name to tasNamStr, after the spread above.
+
+				...( exiTasObj ? { replaceId : exiTasObj.id } : {} ) // What: Replace Identifier Spread. Why: A re-run mini-tour replaces the existing sample-linked reminder instead of adding a second one. How: This spreads in replaceId only when exiTasObj was found.
+
+
+			});
 
 			annAddFun( { ...draTasObj, name : tasNamStr } ); // What: Announce Add Call. Why: The user needs to know whether the just-added reminder will actually show up today. How: This calls annAddFun against the same committed shape.
 

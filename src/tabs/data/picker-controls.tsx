@@ -489,6 +489,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 			raiCleRef.current(); // What: Previous Cleanup Call. Why: The last attachment's observer and listeners must be torn down first. How: This invokes the stored cleanup function.
 
+
 			raiCleRef.current = null; // What: Cleanup Reference Clear. Why: The same cleanup must never run twice. How: This nulls raiCleRef once it has run.
 
 
@@ -525,7 +526,6 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 			resObsObj.disconnect(); // What: Resize Observer Teardown. Why: This observer must not outlive the attachment that created it. How: This stops watching raiCurEle for size changes.
-
 
 			raiCurEle.removeEventListener( 'scroll', updFadFun ); // What: Rail Scroll Listener Teardown. Why: This matches the addEventListener above so the listener does not outlive this attachment. How: This removes the exact same updFadFun reference that was added.
 			window.removeEventListener( 'resize', updFadFun );    // What: Window Resize Listener Teardown. Why: Same reasoning as the scroll listener, for the window-level one. How: This removes the exact same updFadFun reference that was added.
@@ -1239,13 +1239,8 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 							{ attConObj // What: Attached Conditional Check. Why: The explanation depends on whether a conditional is attached. How: This picks one of the 2 phrases below based on attConObj.
-
-
-								? <>triggering rules provided by <strong>{ attConObj.name }</strong> will prevent this picker from running</> // What: Attached Phrase. Why: With a conditional attached, its own triggering rules can stop this picker. How: This names the attached conditional.
-
+								? <>triggering rules provided by <strong>{ attConObj.name }</strong> will prevent this picker from running</>             // What: Attached Phrase. Why: With a conditional attached, its own triggering rules can stop this picker. How: This names the attached conditional.
 								: <>picker <strong>will always run</strong>, attaching a conditional will provide a trigger to prevent it from running</> // What: Unattached Phrase. Why: With nothing attached, no conditional can stop the picker, so the phrase suggests attaching one. How: This renders a fixed explanation.
-
-
 							}
 
 
@@ -1384,13 +1379,8 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 							{ draPicObj.includeInDaily // What: Daily Membership Check. Why: The explanation depends on whether the picker is in the daily generator. How: This picks one of the 2 phrases below based on draPicObj.includeInDaily.
-
-
 								? <>will run <strong>every time</strong> the Today page's daily generator is run</> // What: Daily Phrase. Why: A member picker runs every time the generator does. How: This renders a fixed explanation.
-
-								: <>can only be <strong>run manually</strong> in the Pickers tab</> // What: Manual Phrase. Why: A non-member picker can only be run by hand. How: This renders a fixed explanation pointing at the Pickers tab.
-
-
+								: <>can only be <strong>run manually</strong> in the Pickers tab</>                 // What: Manual Phrase. Why: A non-member picker can only be run by hand. How: This renders a fixed explanation pointing at the Pickers tab.
 							}
 
 
@@ -1707,13 +1697,8 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 									{ ( draPicObj.daysOfWeek && draPicObj.daysOfWeek.length ) // What: Chosen Days Check. Why: The summary depends on whether any weekday is chosen. How: This picks one of the 2 phrases below based on daysOfWeek having entries.
-
-
 										? <>runs in the daily generator every <strong>{ [ ...draPicObj.daysOfWeek ].sort( ( dayOneNum, dayTwoNum ) => dayOneNum - dayTwoNum ).map( ( dayValNum ) => DAY_ABB_ARR[ dayValNum ] ).join( ', ' ) }</strong></> // What: Chosen Days Phrase. Why: At least one day is chosen, so the summary lists them in week order. How: This sorts a copy of daysOfWeek, maps each to its abbreviation, and joins them.
-
 										: 'pick at least one day' // What: No Days Phrase. Why: With no day chosen there is nothing to list, so the row prompts for one. How: This renders a fixed prompt.
-
-
 									}
 
 
@@ -1758,13 +1743,8 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 									{ draPicObj.skipHolidays // What: Skip Holidays Check. Why: The explanation depends on the holiday setting. How: This picks one of the 2 phrases below based on skipHolidays.
-
-
 										? <><strong>will not run</strong> in the daily generator on holidays</> // What: Skip Holidays Phrase. Why: The picker sits out holidays. How: This renders a fixed explanation.
-
-										: <><strong>will run</strong> in the daily generator on holidays</> // What: Run Holidays Phrase. Why: The picker runs on holidays like any other day. How: This renders a fixed explanation.
-
-
+										: <><strong>will run</strong> in the daily generator on holidays</>     // What: Run Holidays Phrase. Why: The picker runs on holidays like any other day. How: This renders a fixed explanation.
 									}
 
 
@@ -1834,13 +1814,8 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 							{ draPicObj.avoidDuplicates // What: Avoid Duplicates Check. Why: The explanation depends on the duplicates setting. How: This picks one of the 2 phrases below based on avoidDuplicates.
-
-
-								? <><strong>won't pick</strong> an item whose name is already on today's todo list</> // What: Avoid Duplicates Phrase. Why: The picker skips items already on today's list. How: This renders a fixed explanation.
-
+								? <><strong>won't pick</strong> an item whose name is already on today's todo list</>     // What: Avoid Duplicates Phrase. Why: The picker skips items already on today's list. How: This renders a fixed explanation.
 								: <><strong>may pick</strong> an item even if its name is already on today's todo list</> // What: Allow Duplicates Phrase. Why: The picker may repeat an item already on today's list. How: This renders a fixed explanation.
-
-
 							}
 
 
