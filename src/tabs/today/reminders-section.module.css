@@ -762,6 +762,7 @@
 
 
 }
+
 @keyframes todCarArtDeleteFadeOut { /* What: Today Card Article Delete Fade Out Keyframes. Why: The card should fold away rather than vanish. How: This fades it out while collapsing its height, margins, and padding. */
 
 
@@ -789,6 +790,7 @@
 
 
 }
+
 @keyframes todCarArtPurgeSlideOut { /* What: Today Card Article Purge Slide Out Keyframes. Why: A purged card slides up as it leaves. How: This fades it upward while collapsing its height, margin, and padding. */
 
 
@@ -1214,6 +1216,7 @@
 
 
 }
+
 .skiDatStr { /* What: Skip Date Strong. Why: The date the reminder skips to is the answer that matters. How: This sets it bold. */
 
 

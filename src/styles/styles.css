@@ -904,7 +904,7 @@ body[data-tour-active] { /* What: Tour Running. Why: While a tour runs, every ta
 	0% {
 
 
-		opacity   : var( --con-pie-opa, 0.9 ); /* Confetti Piece Opacity = set per confetti piece by JS, falling back to 0.9 */
+		opacity   : var( --con-pie-opa, 0.9 );              /* Confetti Piece Opacity = set per confetti piece by JS, falling back to 0.9 */
 		transform : translate( -50%, -50% ) rotate( 0deg );
 
 
