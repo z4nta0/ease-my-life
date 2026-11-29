@@ -1686,7 +1686,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	React.useEffect( () => { // What: Scroll Spy Effect. Why: See the doc comment just above. How: This computes, on every scroll, which section's own header sits closest to (without crossing) the sticky offset line, honoring any pinned bottom-cluster group first.
 
 
-		const secEntArr = Object.entries( secEleRef.current )                                         // What: Section Entry Array. Why: Sorting by actual document position keeps the first/last entries (used for the top default and the bottomed-out case) matching the real on-screen order, even after groups/Reminders have been reordered in Edit Mode. How: This collects every mounted section ref and sorts by offsetTop.
+		const secEntArr = Object.entries( secEleRef.current ) // What: Section Entry Array. Why: Sorting by actual document position keeps the first/last entries (used for the top default and the bottomed-out case) matching the real on-screen order, even after groups/Reminders have been reordered in Edit Mode. How: This collects every mounted section ref and sorts by offsetTop.
 			.filter( ( secPaiArr ) : secPaiArr is [ string, HTMLElement ] => !!secPaiArr[ 1 ] )       // What: Mounted Section Filter. Why: A section that has unmounted leaves a null ref behind. How: This keeps only entries whose element still exists.
 			.sort( ( entOneArr, entTwoArr ) => entOneArr[ 1 ].offsetTop - entTwoArr[ 1 ].offsetTop ); // What: Document Order Sort. Why: The spy walks sections top to bottom. How: This sorts entries by each element's own offsetTop.
 
@@ -3775,11 +3775,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 							<div className={ cssModObj.pagKicDiv }>{ /* What: Page Kicker Div Element. Why: Today's own date and time read as one small cluster. How: This renders forDatFun and forTimFun against curNowObj. */ }
-
-
 								{ forDatFun( curNowObj.toISOString() ) }{ /* What: Kicker Date Expression. Why: The header leads with today's own date. How: This formats curNowObj, as an ISO string, through forDatFun. */ } <span className={ cssModObj.kicTimSpa }>{ forTimFun( curNowObj.toISOString() ) }</span>{ /* What: Kicker Time Span Element. Why: The current time sits beside the date in its own styled span. How: This formats curNowObj, as an ISO string, through forTimFun, re-rendered every minute by the Live Clock effect. */ }
-
-
 							</div>
 
 
@@ -3955,11 +3951,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 									aria-hidden={ isaFulBoo }
 								>{ /* What: Title State Span Element. Why: This is the everyday hero line, visible whenever the day isn't yet complete. How: This renders the fixed "Your day, eased just for you." copy. */ }
-
-
 									Your day,<br />{ ' ' }<span style={{ color : 'var(--acc-mai-col)' }}>eased</span> just for you.{ /* Accent Main Color = oklch( 0.5 0.14 250 ) */ }
-
-
 								</span>
 
 								<span
@@ -5002,8 +4994,6 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 								<p className={ cssModObj.onbTexPar }>You either have no pickers that are set to run with the auto-generator, or you do have pickers set to run with the auto-generator but they are not set to run on this day.</p>{ /* What: Onboarding Text Paragraph Element. Why: The user needs to understand exactly why nothing shows up today. How: This renders a fixed explanatory sentence. */ }
 
 								<p className={ cssModObj.onbTexPar }>{ /* What: Onboarding Text Paragraph Element. Why: The user still needs an actual path forward, not just an explanation. How: This renders 2 inline tab-switch buttons inside a fixed sentence. */ }
-
-
 									You can either change your pickers&rsquo; settings in the <button
 										className={ cssModObj.subLinBut }
 
@@ -5017,8 +5007,6 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 										onClick={ () => onNavTabFun && onNavTabFun( 'picker' ) } // What: Pickers Tab Link Handler. Why: The link only navigates when a tab change handler was passed. How: This calls onNavTabFun with 'picker' when it exists, and does nothing otherwise.
 									>Pickers tab</button> and then push them here to the Today tab.
-
-
 								</p>
 
 
