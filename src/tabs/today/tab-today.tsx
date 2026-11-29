@@ -1973,8 +1973,8 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	 *
 	*/
 
-	const [ ediModBoo, setEdiModBoo ] = React.useState( false );                                         // What: Edit Mode Boolean And Setter. Why: This is the single source of truth for whether the list is currently in Edit Mode. How: This is toggled by togModFun/opeModFun/cloModFun below.
-	const [ banCloBoo, setBanCloBoo ] = React.useState( false );                                         // What: Banner Closing Boolean And Setter. Why: See the doc comment just above. How: This is set true right when Edit Mode ends and cleared once the collapse animation finishes.
+	const [ ediModBoo, setEdiModBoo ] = React.useState( false );                                               // What: Edit Mode Boolean And Setter. Why: This is the single source of truth for whether the list is currently in Edit Mode. How: This is toggled by togModFun/opeModFun/cloModFun below.
+	const [ banCloBoo, setBanCloBoo ] = React.useState( false );                                               // What: Banner Closing Boolean And Setter. Why: See the doc comment just above. How: This is set true right when Edit Mode ends and cleared once the collapse animation finishes.
 	const [ merProObj, setMerProObj ] = React.useState< { newStr : string, oldStr : string } | null >( null ); // What: Merge Prompt Object And Setter. Why: A pending group-rename that would MERGE into an existing group is held here until the user confirms. How: This is set by reqRenFun below and read by GroHeaCom's own merPenObj prop.
 
 	const groDraRef = React.useRef< HTMLDivElement | null >( null );                                             // What: Group Drag Reference. Why: groDraFun below needs a handle on the groups wrapper to scope the drag container to. How: This is attached to the .groDraDiv div's own ref prop further down.
@@ -2823,7 +2823,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 		*/
 
 		const keeIdeSet = new Set( carEntArr.map( ( curCarObj ) => curCarObj.carBoo ? curCarObj.entObj!.eid : curCarObj.eid ) ); // What: Keep Identifier Set. Why: A carried entry's own eid must never be treated as departing. How: This reads each carEntArr member's own eid (unwrapping the carBoo wrapper where needed). // What: Non-Null Note. Why: The generator only sets carBoo when entObj holds an existing entry. How: The ! tells TypeScript entObj is set here.
-		const nexDaoSet = new Set( daoCarArr.map( ( curDaoObj ) => curDaoObj.conditionalId ) );                                 // What: Next Day-Off Set. Why: A day-off card's own departure is judged by whether its conditional still produces one, not by eid. How: This collects every fresh day-off card's own conditionalId.
+		const nexDaoSet = new Set( daoCarArr.map( ( curDaoObj ) => curDaoObj.conditionalId ) );                                  // What: Next Day-Off Set. Why: A day-off card's own departure is judged by whether its conditional still produces one, not by eid. How: This collects every fresh day-off card's own conditionalId.
 
 
 		const depIdeArr = ( staAppObj.today.entries || [] ) // What: Departing Identifier Array. Why: This is the actual list of eids about to be removed, needing their own exit animation first. How: This filters every current entry down to the ones matching neither exclusion above.
@@ -4686,6 +4686,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 													return (
+
 
 														<LoaCarCom
 															key={ entRcdObj.eid }

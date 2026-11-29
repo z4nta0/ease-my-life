@@ -67,7 +67,7 @@
 	inset          : 0;
 	pointer-events : none;
 	position       : fixed;
-	z-index        : 19; /* What: Help Dim Stack Level. Why: Help mode dims the whole app shell, whose highest layer is the drawer rail at 18. How: This sits one level above it. */
+	z-index        : 19;    /* What: Help Dim Stack Level. Why: Help mode dims the whole app shell, whose highest layer is the drawer rail at 18. How: This sits one level above it. */
 
 
 }
@@ -93,7 +93,6 @@
 }
 
 /* #endregion dimLaySvg */
-
 
 
 .higSpoDiv { /* What: Highlight Spot Div. Why: Each highlighted target needs a visible outline over its hole in the dim layer. How: This draws an accent border around a fixed box that ignores the pointer. */

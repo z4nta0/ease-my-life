@@ -266,7 +266,7 @@
 	font                      : inherit;
 	padding                   : 0;
 	text-decoration           : underline;
-	text-decoration-thickness : 1px;                   /* What: Resting Underline Thickness. Why: A thickness of auto can't ease toward the hover's 2px. How: This sets a length close to the font's own underline, which the hover thickens. */ /* What: Literal Thickness Note. Why: WebKit doesn't snap an underline's thickness to whole pixels, so the base border width token draws two rows there. How: A literal 1px draws one row in all three engines. */
+	text-decoration-thickness : 1px;                  /* What: Resting Underline Thickness. Why: A thickness of auto can't ease toward the hover's 2px. How: This sets a length close to the font's own underline, which the hover thickens. */ /* What: Literal Thickness Note. Why: WebKit doesn't snap an underline's thickness to whole pixels, so the base border width token draws two rows there. How: A literal 1px draws one row in all three engines. */
 	text-underline-offset     : var( --spa-ver-m07 ); /* Spacing Vertical Base Minus 7 ~= 2.035px */
 	transition                : opacity var( --dur-tra-m02 ) var( --mot-sta-eas ), outline-offset var( --dur-tra-bas ) var( --mot-sta-eas ), outline-width var( --dur-tra-bas ) var( --mot-sta-eas ), text-decoration-thickness var( --dur-tra-m01 ) var( --mot-sta-eas ); /* Duration Transition Base Minus 2 ~= 89.9ms, Motion Standard Easing = ease, Duration Transition Base ~= 157.8ms, Duration Transition Base Minus 1 ~= 119.2ms */ /* What: Underline Thickness Transition. Why: The underline thickness has no transform or opacity equivalent. How: This eases text-decoration-thickness directly. */
 
@@ -410,15 +410,15 @@
 
 
 	animation         : global( tabGroupSlideIn ) var( --dur-ani-p02 ) var( --mot-dec-eas ) backwards; /* Duration Animation Base Plus 2 ~= 277.0ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */ /* What: Global tabGroupSlideIn Keyframes. Why: The tabGroupSlideIn keyframes are shared with other modules, so they stay in the global sheet. How: global() keeps CSS modules from renaming the keyframe reference to a scoped name that doesn't exist. */ /* What: Backwards Fill. Why: A fill that held the last frame would hold the tab's transform and keep its press from showing. How: The tab holds the first frame only while it waits to start, and its own styles, which match the last frame, take over once it ends. */
-	background        : var( --bac-sur-col );                                                     /* Background Surface Color = oklch( 0.975 0.004 240 ) */
-	border            : var( --bor-wid-sma ) solid var( --bor-mai-col );                          /* Border Width Small ~= 0.499px, Border Main Color = oklch( 0.91 0.005 240 ) */
-	border-radius     : var( --rad-bor-med );                                                     /* Radius Border Medium = 11px */
+	background        : var( --bac-sur-col );                                                          /* Background Surface Color = oklch( 0.975 0.004 240 ) */
+	border            : var( --bor-wid-sma ) solid var( --bor-mai-col );                               /* Border Width Small ~= 0.499px, Border Main Color = oklch( 0.91 0.005 240 ) */
+	border-radius     : var( --rad-bor-med );                                                          /* Radius Border Medium = 11px */
 	display           : flex;
 	flex-direction    : column;
 	flex-shrink       : 0;
-	gap               : var( --spa-ver-m09 );                                                     /* Spacing Vertical Base Minus 9 ~= 1.160px */
-	min-width         : calc( var( --ver-rhy-p08 ) * 1rem );                                      /* Vertical Rhythm Base Plus 8 ~= 138.199px */
-	padding           : var( --spa-ver-m01 ) var( --spa-hor-bas );                                /* Spacing Vertical Base Minus 1 = 11px, Spacing Horizontal Base ~= 14.572px */
+	gap               : var( --spa-ver-m09 );                                                          /* Spacing Vertical Base Minus 9 ~= 1.160px */
+	min-width         : calc( var( --ver-rhy-p08 ) * 1rem );                                           /* Vertical Rhythm Base Plus 8 ~= 138.199px */
+	padding           : var( --spa-ver-m01 ) var( --spa-hor-bas );                                     /* Spacing Vertical Base Minus 1 = 11px, Spacing Horizontal Base ~= 14.572px */
 	scroll-snap-align : start;
 	text-align        : left;
 	transition        : border-color var( --dur-tra-m01 ) var( --mot-sta-eas ), background var( --dur-tra-m01 ) var( --mot-sta-eas ), transform var( --dur-tra-bas ) var( --mot-dec-eas ), outline-offset var( --dur-tra-bas ) var( --mot-sta-eas ), outline-width var( --dur-tra-bas ) var( --mot-sta-eas ); /* Duration Transition Base Minus 1 ~= 119.2ms, Motion Standard Easing = ease, Duration Transition Base ~= 157.8ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
