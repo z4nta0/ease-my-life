@@ -72,7 +72,20 @@ const DAY_ONE_STR = '2026-10-05'; // What: Day One String. Why: The account flow
  *
 */
 
-const claSetFun = ( uidValStr : string ) : Promise< AdmRepTyp > => admPosFun( `/identitytoolkit.googleapis.com/v1/projects/${ EMU_PRO_STR }/accounts:update`, { customAttributes : JSON.stringify( { paid : true } ), localId : uidValStr } ); // What: Claim Set Function. Why: Tests stand in for the payment webhook. How: This sets an account's paid claim.
+const claSetFun = ( uidValStr : string ) : Promise< AdmRepTyp > => ( // What: Claim Set Function. Why: Tests stand in for the payment webhook. How: This sets an account's paid claim.
+
+
+	admPosFun( `/identitytoolkit.googleapis.com/v1/projects/${ EMU_PRO_STR }/accounts:update`, { // What: Account Update Call. Why: The claim is set through the emulator's account update. How: This posts the claim and the account's ID.
+
+
+		customAttributes : JSON.stringify( { paid : true } ), // What: Custom Attributes Value. Why: The paid claim unlocks sync. How: This serializes the claim.
+		localId          : uidValStr                          // What: Local ID Value. Why: The update targets one account. How: This reads the account's ID.
+
+
+	} )
+
+
+);
 
 // #endregion claSetFun
 

@@ -130,9 +130,32 @@ async function fakWorFun ( curPagObj : Page, conHasBoo : boolean ) : Promise< vo
 
 
 
-		Object.defineProperty( worConObj, 'controller', { configurable : true, get : () => ( iniConBoo ? {} : null ) } );                                                                           // What: Controller Fake. Why: An update is a new worker replacing one that already controlled the page. How: This reports a controller, or none for a first install.
-		Object.defineProperty( worConObj, 'getRegistration', { configurable : true, value : async () => ( { update : async () => { window.__updCheNum = ( window.__updCheNum || 0 ) + 1; } } ) } ); // What: Registration Fake. Why: The update check asks the registration to look for a new version. How: This returns one whose update call adds one to __updCheNum.
-		Object.defineProperty( document, 'visibilityState', { configurable : true, get : () => window.__visStaStr || 'visible' } );                                                                 // What: Visibility Fake. Why: Each spec decides when the app counts as hidden. How: This reports __visStaStr, defaulting to visible.
+		Object.defineProperty( worConObj, 'controller', { // What: Controller Fake. Why: An update is a new worker replacing one that already controlled the page. How: This reports a controller, or none for a first install.
+
+
+			configurable : true,                           // What: Configurable Flag. Why: The test must swap the property in. How: This lets it be redefined.
+			get          : () => ( iniConBoo ? {} : null ) // What: Controller Getter. Why: The page reads whether a worker already controls it. How: This reports a controller, or none for a first install.
+
+
+		} );
+
+		Object.defineProperty( worConObj, 'getRegistration', { // What: Registration Fake. Why: The update check asks the registration to look for a new version. How: This returns one whose update call adds one to __updCheNum.
+
+
+			configurable : true,                                                                                              // What: Configurable Flag. Why: The test must swap the property in. How: This lets it be redefined.
+			value        : async () => ( { update : async () => { window.__updCheNum = ( window.__updCheNum || 0 ) + 1; } } ) // What: Registration Value. Why: The update check asks for the registration. How: This resolves one whose update call adds one to __updCheNum.
+
+
+		} );
+
+		Object.defineProperty( document, 'visibilityState', { // What: Visibility Fake. Why: Each spec decides when the app counts as hidden. How: This reports __visStaStr, defaulting to visible.
+
+
+			configurable : true,                                 // What: Configurable Flag. Why: The test must swap the property in. How: This lets it be redefined.
+			get          : () => window.__visStaStr || 'visible' // What: Visibility Getter. Why: The app reads when it counts as hidden. How: This reports __visStaStr, defaulting to visible.
+
+
+		} );
 
 
 	}, conHasBoo ); // What: Script Argument. Why: The page can't read this file's variables. How: This hands in whether a worker controls the page at load.

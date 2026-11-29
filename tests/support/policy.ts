@@ -72,7 +72,22 @@ async function polSetFun ( curPagObj : Page ) : Promise< void > {
 		const resCurObj = await rouCurObj.fetch(); // What: Response Current Object. Why: The page should get the real file. How: This fetches it from the preview server.
 
 
-		await rouCurObj.fulfill( { headers : { ...resCurObj.headers(), ...heaPatFun( new URL( rouCurObj.request().url() ).pathname ) }, response : resCurObj } ); // What: Fulfill Call. Why: The browser applies the app's policy from a response's headers. How: This answers with the real response and the headers its path is sent with on top.
+		await rouCurObj.fulfill({ // What: Fulfill Call. Why: The browser applies the app's policy from a response's headers. How: This answers with the real response and the headers its path is sent with on top.
+
+
+			response : resCurObj, // What: Response Value. Why: The browser gets the real response. How: This passes it along.
+
+			headers : { // What: Merged Headers Object. Why: The response's own headers stay, with the policy's on top. How: This spreads the real headers, then the path's.
+
+
+				...resCurObj.headers(),                                       // What: Real Headers Spread. Why: The response's own headers stay. How: This spreads them in.
+				...heaPatFun( new URL( rouCurObj.request().url() ).pathname ) // What: Path Headers Spread. Why: The policy's headers go on top. How: This spreads those the request's path is sent with.
+
+
+			}
+
+
+		});
 
 
 	} );

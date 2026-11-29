@@ -398,7 +398,21 @@ function snaEleFun ( eleCurEle : Element, proNamArr : string[] ) : SnaRcdTyp[] {
 	const snaStyFun = ( styCurObj : CSSStyleDeclaration | null ) : SnaRcdTyp => { // What: Snapshot Style Function. Why: Each element and pseudo-element is recorded the same way. How: This reads its probed values and the duration covering each, or an empty record for a pseudo-element that isn't drawn.
 
 
-		if ( !styCurObj ) return { durArr : proNamArr.map( () => 0 ), labStr : '', valArr : proNamArr.map( () => '' ) }; // What: Undrawn Pseudo Guard. Why: A pseudo-element that isn't drawn has no look, but still holds its place so the snapshots line up. How: This returns a record of empty values and zero durations.
+		if ( !styCurObj ) { // What: Undrawn Pseudo Guard. Why: A pseudo-element that isn't drawn has no look, but still holds its place so the snapshots line up. How: This returns a record of empty values and zero durations.
+
+
+			return { // What: Undrawn Record Return. Why: The snapshots still need a record. How: This returns empty values and zero durations.
+
+
+				durArr : proNamArr.map( () => 0 ), // What: Duration Array. Why: Nothing eases on an undrawn pseudo-element. How: This gives each property a zero duration.
+				labStr : '',                       // What: Label String. Why: An undrawn pseudo-element has no look to label. How: This leaves it empty.
+				valArr : proNamArr.map( () => '' ) // What: Value Array. Why: An undrawn pseudo-element has no values. How: This gives each property an empty one.
+
+
+			};
+
+
+		}
 
 
 

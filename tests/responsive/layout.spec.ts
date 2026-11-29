@@ -508,7 +508,14 @@ for ( const vieWidNum of VIE_WID_ARR ) for ( const pagStaObj of PAG_STA_ARR ) te
 	mkdirSync( OUT_DIR_OBJ, { recursive : true } ); // What: Output Folder Call. Why: Screenshots need their folder. How: This creates it.
 
 
-	const imaBufObj = await curPagObj.screenshot( { fullPage : true, path : new URL( `${ pagStaObj.namStr }-${ vieWidNum }.png`, OUT_DIR_OBJ ).pathname } ); // What: Image Buffer Object. Why: Some problems only show to the eye. How: This saves and keeps a full-page screenshot.
+	const imaBufObj = await curPagObj.screenshot({ // What: Image Buffer Object. Why: Some problems only show to the eye. How: This saves and keeps a full-page screenshot.
+
+
+		fullPage : true,                                                                       // What: Full Page Flag. Why: Problems may sit below the fold. How: This captures the whole page.
+		path     : new URL( `${ pagStaObj.namStr }-${ vieWidNum }.png`, OUT_DIR_OBJ ).pathname // What: Screenshot Path Value. Why: Each page and width gets its own file. How: This builds the path from the state name and width.
+
+
+	});
 
 
 	await tesInfObj.attach( 'screenshot', { body : imaBufObj, contentType : 'image/png' } ); // What: Screenshot Attach Call. Why: The report shows each layout. How: This attaches the screenshot.

@@ -81,7 +81,24 @@ function heaBloFun ( filPatStr : string ) : HeaBloTyp[] {
 	for ( const linTexStr of readFileSync( filPatStr, 'utf8' ).split( '\n' ) ) { // What: Line Loop. Why: The file is read line by line. How: This walks every line of the file.
 
 
-		if ( /^[^\s#]/.test( linTexStr ) ) { heaBloArr.push( { heaObj : {}, patStr : linTexStr.trim() } ); continue; } // What: Path Line Guard. Why: An unindented line that isn't a comment names the path the lines below it apply to. How: This starts a new block for it and moves on.
+		if ( /^[^\s#]/.test( linTexStr ) ) { // What: Path Line Guard. Why: An unindented line that isn't a comment names the path the lines below it apply to. How: This starts a new block for it and moves on.
+
+
+			heaBloArr.push({ // What: Block Push Call. Why: The path starts a new block of header lines. How: This adds a block holding the path and no headers yet.
+
+
+				heaObj : {},              // What: Header Object. Why: The lines below fill in the headers. How: This starts it empty.
+				patStr : linTexStr.trim() // What: Path String. Why: The block applies to this path. How: This trims the line.
+
+
+			});
+
+
+
+			continue; // What: Next Line Continue. Why: A path line holds no header. How: This moves to the next line.
+
+
+		}
 
 
 
