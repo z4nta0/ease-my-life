@@ -20,26 +20,28 @@
 
 /* #region colDisDiv */
 
-.colDisDiv { /* What: Collapse Disclosure Div. Why: Opening and closing should glide rather than snap, even though the content's height is unknown. How: This eases a one-row grid from 0fr to 1fr, which animates to the content's natural height. */
+.colDisDiv { /* What: Collapse Disclosure Div. Why: Opening and closing should glide rather than snap, even though the content's height is unknown. How: This eases a one-row grid from 0fr to 1fr, which animates to the content's natural height, leaving on the accelerating curve. */
 
 
 	display            : grid;
 	grid-template-rows : 0fr;
-	transition         : grid-template-rows var( --col-row-dur, var( --dur-tra-p02 ) ) var( --mot-sta-eas ); /* Collapse Row Duration, set by its parent, falling back to Duration Transition Base Plus 2 ~= 277.0ms, Motion Standard Easing = ease */ /* What: Layout Row Transition. Why: The content below has to move as the disclosure grows, which a transform can't do. How: This animates the grid row's own height instead. */
+	transition         : grid-template-rows var( --col-row-dur, var( --dur-tra-p02 ) ) var( --mot-acc-eas ); /* Collapse Row Duration, set by its parent, falling back to Duration Transition Base Plus 2 ~= 277.0ms, Motion Accelerate Easing = cubic-bezier( .4, 0, 1, 1 ) */ /* What: Layout Row Transition. Why: The content below has to move as the disclosure grows, which a transform can't do. How: This animates the grid row's own height instead, shrinking it on the accelerating curve as the disclosure closes. */
 
 
 }
-.colDisDiv[data-collapse-open-active] { /* What: Open Collapse Disclosure Div. Why: An open disclosure shows all of its content. How: This grows the grid's row to its full height. */
+.colDisDiv[data-collapse-open-active] { /* What: Open Collapse Disclosure Div. Why: An open disclosure shows all of its content. How: This grows the grid's row to its full height, arriving on the decelerating curve. */
 
 
 	grid-template-rows : 1fr;
+	transition         : grid-template-rows var( --col-row-dur, var( --dur-tra-p02 ) ) var( --mot-dec-eas ); /* Collapse Row Duration, set by its parent, falling back to Duration Transition Base Plus 2 ~= 277.0ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
 
 
 }
 @media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Collapse Disclosure Div. Why: Someone who asked for less motion shouldn't see the height glide. How: This applies only when the reduced-motion preference is set, and ColDisCom unmounts its content itself since no transitionend fires. */
 
 
-	.colDisDiv { /* What: Instant Collapse Disclosure Div. Why: The disclosure should simply open or close. How: This turns the row transition off. */
+	.colDisDiv,
+	.colDisDiv[data-collapse-open-active] { /* What: Instant Collapse Disclosure Div. Why: The disclosure should simply open or close. How: This turns the row transition off. */
 
 
 		transition : none;
@@ -50,29 +52,31 @@
 
 }
 
-.colInnDiv { /* What: Collapse Inner Div. Why: The content should fade and slide in while the row grows, not just get uncovered. How: This clips the content to the growing row, holds it faded and nudged up until the disclosure opens, and eases its fade and slide. */
+.colInnDiv { /* What: Collapse Inner Div. Why: The content should fade and slide in while the row grows, not just get uncovered. How: This clips the content to the growing row, holds it faded and nudged up until the disclosure opens, and eases its fade and slide, leaving on the accelerating curve. */
 
 
 	min-height : 0;
 	opacity    : 0;
 	overflow   : hidden;
 	transform  : translateY( var( --col-inn-off, -4px ) ); /* Collapse Inner Offset, set by its parent, falling back to -4px */
-	transition : opacity var( --col-inn-dur, var( --dur-tra-p01 ) ) var( --mot-sta-eas ) var( --col-inn-del, 0s ), transform var( --col-inn-dur, var( --dur-tra-p01 ) ) var( --col-inn-eas, var( --mot-sta-eas ) ) var( --col-inn-del, 0s ); /* Collapse Inner Duration, set by its parent, falling back to Duration Transition Base Plus 1 ~= 209.1ms, Motion Standard Easing = ease, Collapse Inner Delay, set by its parent, falling back to 0s, Collapse Inner Easing, set by its parent, falling back to Motion Standard Easing = ease */
+	transition : opacity var( --col-inn-dur, var( --dur-tra-p01 ) ) var( --mot-acc-eas ) var( --col-inn-del, 0s ), transform var( --col-inn-dur, var( --dur-tra-p01 ) ) var( --col-inn-eas, var( --mot-acc-eas ) ) var( --col-inn-del, 0s ); /* Collapse Inner Duration, set by its parent, falling back to Duration Transition Base Plus 1 ~= 209.1ms, Motion Accelerate Easing = cubic-bezier( .4, 0, 1, 1 ), Collapse Inner Delay, set by its parent, falling back to 0s, Collapse Inner Easing, set by its parent, falling back to Motion Accelerate Easing = cubic-bezier( .4, 0, 1, 1 ) */
 
 
 }
-.colDisDiv[data-collapse-open-active] > .colInnDiv { /* What: Collapse Inner Div In Open Collapse Disclosure Div. Why: Open content is fully visible in place. How: This fades it in and settles it at its resting position. */
+.colDisDiv[data-collapse-open-active] > .colInnDiv { /* What: Collapse Inner Div In Open Collapse Disclosure Div. Why: Open content is fully visible in place. How: This fades it in and settles it at its resting position, easing on the decelerating curve unless its parent sets one. */
 
 
-	opacity   : 1;
-	transform : none;
+	opacity    : 1;
+	transform  : none;
+	transition : opacity var( --col-inn-dur, var( --dur-tra-p01 ) ) var( --mot-dec-eas ) var( --col-inn-del, 0s ), transform var( --col-inn-dur, var( --dur-tra-p01 ) ) var( --col-inn-eas, var( --mot-dec-eas ) ) var( --col-inn-del, 0s ); /* Collapse Inner Duration, set by its parent, falling back to Duration Transition Base Plus 1 ~= 209.1ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ), Collapse Inner Delay, set by its parent, falling back to 0s, Collapse Inner Easing, set by its parent, falling back to Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
 
 
 }
 @media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Collapse Inner Div. Why: Someone who asked for less motion shouldn't see the content fade and slide. How: This applies only when the reduced-motion preference is set. */
 
 
-	.colInnDiv { /* What: Instant Collapse Inner Div. Why: The content should simply appear or disappear. How: This turns the fade and slide transition off. */
+	.colInnDiv,
+	.colDisDiv[data-collapse-open-active] > .colInnDiv { /* What: Instant Collapse Inner Div. Why: The content should simply appear or disappear. How: This turns the fade and slide transition off. */
 
 
 		transition : none;
