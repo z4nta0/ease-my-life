@@ -241,7 +241,6 @@ const REA_STA_ARR : StaRcdTyp[] = [ // What: Reachable State Array. Why: A pop-u
 
 
 			await curPagObj.locator( '[data-element-name-hook~="helTogBut"]' ).first().click(); // What: Help Toggle Click. Why: The badges show only in help mode. How: This turns it on.
-
 			await curPagObj.locator( '[data-element-name-hook~="helBadBut"]' ).first().click(); // What: Badge Click. Why: A badge's press opens its tip. How: This presses the first badge.
 
 			await curPagObj.locator( '[data-element-name-hook~="helTipDiv"]' ).waitFor(); // What: Tip Wait. Why: The checks read the page only once the tip shows. How: This waits for it.

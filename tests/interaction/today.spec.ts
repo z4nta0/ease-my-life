@@ -166,7 +166,6 @@ test( 'checking a card saves, animates, and undoes', async ( { page : curPagObj 
 	const butHanObj = ( await butCurLoc.elementHandle() )!;                             // What: Button Handle Object. Why: The undo clicks the same card. How: This holds the button. // What: Non-Null Note. Why: The fixed day has an unchecked card. How: The ! tells TypeScript the handle exists.
 
 
-
 	await rcdAniFun( curPagObj ); // What: Recording Start Call. Why: The check-off's animations are confirmed. How: This starts recording.
 
 	// #endregion Check-Off Setup
