@@ -742,9 +742,9 @@ function VisNotCom ( { kinValStr, notIdeStr, staAppObj, tasRcdObj } : VncProTyp 
 		const setCauArr = visResObj.cauArr.filter( ( curCauStr ) => { // What: Settings Cause Array. Why: This decides which placement (settings vs schedule) the current cause set belongs to. How: This keeps only the 3 settings-based cause values out of visResObj's own cauArr.
 
 
-			const wkdCauBoo = curCauStr === 'weekends';  // What: Weekend Cause Boolean. Why: The weekends setting is one of the 3 settings-based causes. How: This compares curCauStr against 'weekends'.
 			const holCauBoo = curCauStr === 'holidays';  // What: Holiday Cause Boolean. Why: The holidays setting is one of the 3 settings-based causes. How: This compares curCauStr against 'holidays'.
 			const skiCauBoo = curCauStr === 'skipUntil'; // What: Skip Cause Boolean. Why: A skip-until date is one of the 3 settings-based causes. How: This compares curCauStr against 'skipUntil'.
+			const wkdCauBoo = curCauStr === 'weekends';  // What: Weekend Cause Boolean. Why: The weekends setting is one of the 3 settings-based causes. How: This compares curCauStr against 'weekends'.
 
 			const setCauBoo = wkdCauBoo || holCauBoo || skiCauBoo; // What: Settings Cause Boolean. Why: The filter keeps a cause only when it comes from a setting. How: This ORs the 3 checks above.
 

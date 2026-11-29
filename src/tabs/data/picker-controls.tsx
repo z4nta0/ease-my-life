@@ -453,6 +453,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 	const raiNodRef = React.useRef< HTMLElement | null >( null );    // What: Rail Node Reference. Why: The shared reorder animation and the scroll reset effect below need a stable handle on the rail's own live DOM node. How: This is written by raiRefFun below and read by useFliRaiFun and the scroll reset effect.
 
 
+
 	// #region raiRefFun
 
 	/**
@@ -680,7 +681,6 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 		updFadFun(); // What: Initial Fade Call. Why: The fade attributes need to reflect the row's own real layout immediately on mount. How: This invokes updFadFun once, synchronously.
 
-
 		groCurEle.addEventListener( 'scroll', updFadFun, { passive : true } ); // What: Group Scroll Listener. Why: Scrolling the row itself is the most common way its own edges change. How: This re-runs updFadFun on every scroll event, passively so it never blocks the scroll itself.
 		window.addEventListener( 'resize', updFadFun );                        // What: Window Resize Listener. Why: A viewport resize can also change how much of the row is visible. How: This re-runs updFadFun on every window resize event.
 
@@ -744,6 +744,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 	}, [ newGroBoo ] ); // What: Effect Dependency Array. Why: This effect's own focus-and-pin sequence only needs to run when the inline input actually opens. How: newGroBoo is the single value this effect's own guard is built around.
 
 
+
 	const oriGroRef = React.useRef( picDatObj.group ); // What: Original Group Reference. Why: The group choice list below must keep listing the picker's ORIGINAL group even if it's since been moved away mid-edit, so a stray click is recoverable until Save. How: This snapshots picDatObj.group once, on mount, and is never reassigned.
 
 
@@ -772,8 +773,10 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 		setNewGroBoo( false ); // What: New Group Close Call. Why: This unmounts the inline input immediately. How: This sets newGroBoo to false.
-		setNewGroStr( '' );    // What: New Group Text Clear. Why: A future reopen should start from an empty input, not leftover text. How: This resets newGroStr to an empty string.
-		setPilRetBoo( true );  // What: Pill Returning Start. Why: The "+ New Group" pill needs to visibly animate back in, symmetric with how it vanished on open. How: This flags pilRetBoo true, applying the returning class.
+
+		setNewGroStr( '' ); // What: New Group Text Clear. Why: A future reopen should start from an empty input, not leftover text. How: This resets newGroStr to an empty string.
+
+		setPilRetBoo( true ); // What: Pill Returning Start. Why: The "+ New Group" pill needs to visibly animate back in, symmetric with how it vanished on open. How: This flags pilRetBoo true, applying the returning class.
 
 		setTimeout( () => setPilRetBoo( false ), durMilFun( 'p01' ) ); // What: Pill Returning End. Why: The returning class only needs to apply for the duration of its own animation. How: This clears pilRetBoo after that animation's own p01 duration step. // Duration Base Plus 1 ~= 209.1ms
 
@@ -947,6 +950,8 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 					<span className={ cssModObj.basLabSpa }>Group</span>{ /* What: Basics Label Span Element. Why: The group selector needs a visible label beside it. How: This renders the literal text "Group". */ }
 
+
+
 					<div
 						ref={ groPilRef }
 
@@ -980,6 +985,8 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 						) ) }
+
+
 
 						{ newGroBoo ? ( // What: New Group Mode Check. Why: The inline create control replaces the "+ New Group" pill entirely while active. How: This renders the input+confirm+cancel trio while newGroBoo is true, otherwise the trigger pill.
 
@@ -1102,6 +1109,8 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 				<legend className={ cssModObj.conSubLeg }>How it picks</legend>{ /* What: Controls Subhead Legend Element. Why: A fieldset needs its own legend to label the radio group it contains. How: This renders the literal text "How it picks". */ }
+
+
 
 				<div
 					className={ cssModObj.modRadDiv }
@@ -1988,7 +1997,6 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 									hanCloRef.current = true; // What: Handled Close Mark. Why: A deleted picker's draft must never be committed. How: This flips hanCloRef.
-
 
 
 									if ( onReqDelFun ) onReqDelFun(); // What: Request Delete Branch. Why: The caller may animate the removal itself. How: This calls onReqDelFun when supplied.
