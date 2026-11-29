@@ -334,8 +334,6 @@ test( 'an unpaid account buys sync, and the app picks up the paid claim on its o
 
 		await claSetFun( uidValStr ); // What: Webhook Stand-In. Why: The purchase lands while the buyer is away. How: This sets the paid claim.
 
-
-
 		await rouCurObj.fulfill( { json : { url : '/?purchase=sync' } } ); // What: Stub Reply. Why: The app sends the buyer to the checkout's address, here the return itself. How: This answers with it.
 
 
@@ -481,7 +479,6 @@ test( 'resetting a signed-in device can delete the cloud copy too, and signs the
 
 	await bacUplFun( curPagObj, emaAdrStr, reaFixFun() ); // What: Cloud Copy Upload Call. Why: Only a signed-in device has a cloud copy, and it must exist before it's deleted. How: This writes the backup, opens the app, signs in, and waits for the upload.
 
-
 	expect( ( await fetch( manUrlStr, { headers : { 'Authorization' : 'Bearer owner' } } ) ).status ).toBe( 200 ); // What: Copy Exists Assertion. Why: The deletion has something to delete. How: This expects the manifest found.
 
 	// #endregion Cloud Copy Setup
@@ -491,11 +488,9 @@ test( 'resetting a signed-in device can delete the cloud copy too, and signs the
 	// #region Cloud Reset
 
 	await curPagObj.locator( '[data-element-name-hook~="resRowDiv"]' ).getByRole( 'button', { exact : true, name : 'Reset' } ).click(); // What: Reset Open Click. Why: The reset asks for confirmation first. How: This opens it.
-
-	await curPagObj.locator( '[data-element-name-hook~="resCldBut"]' ).click(); // What: Cloud Reset Click. Why: This is the option under test. How: This resets and deletes the cloud copy.
+	await curPagObj.locator( '[data-element-name-hook~="resCldBut"]' ).click();                                                         // What: Cloud Reset Click. Why: This is the option under test. How: This resets and deletes the cloud copy.
 
 	await curPagObj.getByRole( 'dialog', { name : 'Welcome to Ease My Life' } ).waitFor(); // What: Reload Wait. Why: A reset reloads the app onto its welcome modal. How: This waits for it.
-
 
 	expect( ( await fetch( manUrlStr, { headers : { 'Authorization' : 'Bearer owner' } } ) ).status ).toBe( 404 ); // What: Copy Gone Assertion. Why: The cloud copy was deleted. How: This expects the manifest missing.
 

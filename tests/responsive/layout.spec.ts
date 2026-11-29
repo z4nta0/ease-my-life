@@ -93,9 +93,10 @@ const meaLayFun = async ( curPagObj : Page ) : Promise< string[] > => curPagObj.
 
 	// #region Check Setup
 
-	const issMesArr : string[] = [];                                                                             // What: Issue Message Array. Why: Every problem is reported. How: This collects them.
 	const vieWidNum = document.documentElement.clientWidth;                                                      // What: Viewport Width Number. Why: Overflow is measured against the screen's width. How: This reads it.
 	const conSelStr = 'a[href], button, input, select, textarea, [role="button"], [role="radio"], [role="tab"]'; // What: Control Selector String. Why: Overlap matters between things people tap. How: This selects every control.
+
+	const issMesArr : string[] = []; // What: Issue Message Array. Why: Every problem is reported. How: This collects them.
 
 	// #endregion Check Setup
 
@@ -226,14 +227,12 @@ const meaLayFun = async ( curPagObj : Page ) : Promise< string[] > => curPagObj.
 		const cmpStyObj = getComputedStyle( curDomEle ); // What: Computed Style Object. Why: Visibility comes from the element's styles. How: This reads them.
 		const eleRecObj = cliRecFun( curDomEle );        // What: Element Rect Object. Why: Tiny, empty, or clipped-away boxes don't count. How: This measures what shows of the element.
 
-
-
-		const disShoBoo = cmpStyObj.display !== 'none';                 // What: Display Shown Boolean. Why: An element with no display isn't drawn. How: This checks its display.
-		const visShoBoo = cmpStyObj.visibility !== 'hidden';            // What: Visibility Shown Boolean. Why: A hidden element isn't drawn. How: This checks its visibility.
-		const opaShoBoo = Number( cmpStyObj.opacity ) > 0;              // What: Opacity Shown Boolean. Why: A fully transparent element can't be seen. How: This checks its opacity.
 		const ariShoBoo = !curDomEle.closest( '[aria-hidden="true"]' ); // What: ARIA Shown Boolean. Why: Decorative, hidden content isn't part of the layout being judged. How: This checks no ancestor hides it.
-		const widShoBoo = eleRecObj.width > 1;                          // What: Width Shown Boolean. Why: An empty box can't crowd anything. How: This checks its width.
+		const disShoBoo = cmpStyObj.display !== 'none';                 // What: Display Shown Boolean. Why: An element with no display isn't drawn. How: This checks its display.
 		const heiShoBoo = eleRecObj.height > 1;                         // What: Height Shown Boolean. Why: An empty box can't crowd anything. How: This checks its height.
+		const opaShoBoo = Number( cmpStyObj.opacity ) > 0;              // What: Opacity Shown Boolean. Why: A fully transparent element can't be seen. How: This checks its opacity.
+		const visShoBoo = cmpStyObj.visibility !== 'hidden';            // What: Visibility Shown Boolean. Why: A hidden element isn't drawn. How: This checks its visibility.
+		const widShoBoo = eleRecObj.width > 1;                          // What: Width Shown Boolean. Why: An empty box can't crowd anything. How: This checks its width.
 
 		const visEleBoo = disShoBoo && visShoBoo && opaShoBoo && ariShoBoo && widShoBoo && heiShoBoo; // What: Visible Element Boolean. Why: Only shown things are measured. How: This combines the checks.
 
@@ -288,8 +287,8 @@ const meaLayFun = async ( curPagObj : Page ) : Promise< string[] > => curPagObj.
 	const desEleFun = ( curDomEle : Element ) => { // What: Describe Element Function. Why: Each problem must say which element. How: This names it by hook, label, or tag, with its text.
 
 
-		const hooNamStr = curDomEle.getAttribute( 'data-element-name-hook' ); // What: Hook Name String. Why: A hook names an element most clearly. How: This reads it.
 		const ariLabStr = curDomEle.getAttribute( 'aria-label' );             // What: ARIA Label String. Why: A label is the next best name. How: This reads it.
+		const hooNamStr = curDomEle.getAttribute( 'data-element-name-hook' ); // What: Hook Name String. Why: A hook names an element most clearly. How: This reads it.
 		const tagNamStr = curDomEle.tagName.toLowerCase();                    // What: Tag Name String. Why: Every element has a tag to fall back on. How: This reads it.
 
 		const eleNamStr = hooNamStr || ariLabStr || tagNamStr; // What: Element Name String. Why: The report names the element as clearly as it can. How: This takes the hook, then the label, then the tag.
@@ -341,12 +340,12 @@ const meaLayFun = async ( curPagObj : Page ) : Promise< string[] > => curPagObj.
 
 
 
-		const hasTexBoo = Array.from( curDomEle.childNodes ).some( ( chiNodObj ) => chiNodObj.nodeType === 3 && ( chiNodObj.textContent || '' ).trim() ); // What: Has Text Boolean. Why: Spills are checked on elements holding text. How: This looks for a non-empty text node.
 		const eleStyObj = getComputedStyle( curDomEle );                                                                                                  // What: Element Style Object. Why: Display and truncation come from the element's styles. How: This reads them.
 		const bloDisBoo = eleStyObj.display !== 'inline';                                                                                                 // What: Block Display Boolean. Why: Inline text flows with its line rather than its own box. How: This checks the display.
-		const trnEllBoo = eleStyObj.textOverflow === 'ellipsis';                                                                                          // What: Truncated Ellipsis Boolean. Why: Text cut off with an ellipsis is truncated on purpose. How: This checks the text overflow.
-		const widPosBoo = curDomEle.clientWidth > 0;                                                                                                      // What: Width Positive Boolean. Why: A box with no width has nothing to spill from. How: This checks its width.
+		const hasTexBoo = Array.from( curDomEle.childNodes ).some( ( chiNodObj ) => chiNodObj.nodeType === 3 && ( chiNodObj.textContent || '' ).trim() ); // What: Has Text Boolean. Why: Spills are checked on elements holding text. How: This looks for a non-empty text node.
 		const texSpiBoo = curDomEle.scrollWidth > curDomEle.clientWidth + 1;                                                                              // What: Text Spill Boolean. Why: Text wider than its box spills. How: This compares the two widths.
+		const trnEllBoo = eleStyObj.textOverflow === 'ellipsis';                                                                                          // What: Truncated Ellipsis Boolean. Why: Text cut off with an ellipsis is truncated on purpose. How: This checks the text overflow.
+		const widPosBoo = curDomEle.clientWidth > 0; // What: Width Positive Boolean. Why: A box with no width has nothing to spill from. How: This checks its width.
 
 		const spiRepBoo = hasTexBoo && bloDisBoo && !trnEllBoo && widPosBoo && texSpiBoo; // What: Spill Report Boolean. Why: A spill is reported only for a measurable block of text that isn't truncated on purpose. How: This combines the checks.
 
@@ -427,23 +426,41 @@ const PAG_STA_ARR : PagStaTyp[] = [ // What: Page State Array. Why: Four tabs as
 	{ namStr : 'stats',        preFun : nooPreFun, tabStr : 'stats' },    // What: Stats State. Why: Stats holds wide cards and a heatmap. How: This measures Stats as it opens.
 	{ namStr : 'settings',     preFun : nooPreFun, tabStr : 'settings' }, // What: Settings State. Why: Settings holds the option rows. How: This measures Settings as it opens.
 
-	{ namStr : 'today-editor', tabStr : 'today', preFun : async ( curPagObj ) => { await curPagObj.locator( '[data-element-name-hook~="todCarArt"] [aria-label="Edit"]' ).first().click(); } }, // What: Today Editor State. Why: The inline item editor crowds a card. How: This opens the first card's editor.
-
-	{ namStr : 'data-expanded', tabStr : 'data', preFun : async ( curPagObj ) => { // What: Data Expanded State. Why: An open picker card shows its controls and items, a crowded view of the Data tab. How: This opens the first picker's card, controls, and items.
+	{ // What: Today Editor State. Why: The inline item editor crowds a card. How: This opens the first card's editor.
 
 
-		const carSecLoc = curPagObj.locator( '[data-element-name-hook~="datCatSec"][data-picker-row-identifier]' ).first(); // What: Card Section Locator. Why: The first picker card is opened. How: This finds it.
+		namStr : 'today-editor',
+		tabStr : 'today',
+
+		preFun : async ( curPagObj ) => { await curPagObj.locator( '[data-element-name-hook~="todCarArt"] [aria-label="Edit"]' ).first().click(); } // What: Editor Open Function. Why: The state needs the first card's editor open. How: This clicks the Edit button of the first card.
+
+
+	},
+
+	{ // What: Data Expanded State. Why: An open picker card shows its controls and items, a crowded view of the Data tab. How: This opens the first picker's card, controls, and items.
+
+
+		namStr : 'data-expanded',
+		tabStr : 'data',
+
+		preFun : async ( curPagObj ) => { // What: Data Expanded Setup Function. Why: The open picker card needs its controls and items showing. How: This opens the first card and then every closed section toggle in it.
+
+
+			const carSecLoc = curPagObj.locator( '[data-element-name-hook~="datCatSec"][data-picker-row-identifier]' ).first(); // What: Card Section Locator. Why: The first picker card is opened. How: This finds it.
 
 
 
-		if ( await carSecLoc.locator( '[data-element-name-hook~="catHeaBut"][aria-expanded="false"]' ).count() ) await carSecLoc.locator( '[data-element-name-hook~="catHeaBut"]' ).click(); // What: Card Open Call. Why: A closed card hides its body. How: This opens it when closed.
+			if ( await carSecLoc.locator( '[data-element-name-hook~="catHeaBut"][aria-expanded="false"]' ).count() ) await carSecLoc.locator( '[data-element-name-hook~="catHeaBut"]' ).click(); // What: Card Open Call. Why: A closed card hides its body. How: This opens it when closed.
 
 
 
-		for ( const togButLoc of await carSecLoc.locator( '[data-element-name-hook~="catTogBut"]' ).all() ) if ( await togButLoc.getAttribute( 'aria-expanded' ) !== 'true' ) await togButLoc.click(); // What: Section Open Loop. Why: Controls and items open separately. How: This opens each closed one.
+			for ( const togButLoc of await carSecLoc.locator( '[data-element-name-hook~="catTogBut"]' ).all() ) if ( await togButLoc.getAttribute( 'aria-expanded' ) !== 'true' ) await togButLoc.click(); // What: Section Open Loop. Why: Controls and items open separately. How: This opens each closed one.
 
 
-	} }
+		}
+
+
+	}
 
 
 ];
@@ -455,7 +472,6 @@ const PAG_STA_ARR : PagStaTyp[] = [ // What: Page State Array. Why: Four tabs as
 // #region Module Init
 
 test.use( { contextOptions : { reducedMotion : 'reduce' } } ); // What: Page Options Call. Why: Layouts are measured at rest, not mid-animation. How: This turns on reduced motion.
-
 
 
 for ( const vieWidNum of VIE_WID_ARR ) for ( const pagStaObj of PAG_STA_ARR ) test( `${ pagStaObj.namStr } at ${ vieWidNum }px`, async ( { page : curPagObj }, tesInfObj ) => { // What: Layout Test Loop. Why: Every state is checked at every width. How: This declares one test per pair.
@@ -472,11 +488,12 @@ for ( const vieWidNum of VIE_WID_ARR ) for ( const pagStaObj of PAG_STA_ARR ) te
 
 	});
 
-
-
 	await opeFixFun( curPagObj ); // What: App Open Call. Why: Layouts are measured on real data. How: This opens the backup on the fixed day.
 
+
 	if ( pagStaObj.tabStr !== 'today' ) await selTabFun( curPagObj, pagStaObj.tabStr ); // What: Tab Switch Call. Why: Each state lives on a tab. How: This switches to it.
+
+
 
 	await pagStaObj.preFun( curPagObj ); // What: State Setup Call. Why: Some states open editors or sections first. How: This runs the state's setup.
 
@@ -489,7 +506,6 @@ for ( const vieWidNum of VIE_WID_ARR ) for ( const pagStaObj of PAG_STA_ARR ) te
 	// #region Screenshot Capture
 
 	mkdirSync( OUT_DIR_OBJ, { recursive : true } ); // What: Output Folder Call. Why: Screenshots need their folder. How: This creates it.
-
 
 
 	const imaBufObj = await curPagObj.screenshot( { fullPage : true, path : new URL( `${ pagStaObj.namStr }-${ vieWidNum }.png`, OUT_DIR_OBJ ).pathname } ); // What: Image Buffer Object. Why: Some problems only show to the eye. How: This saves and keeps a full-page screenshot.

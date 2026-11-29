@@ -278,6 +278,7 @@ function GroHeaCom ( { donCouNum, ediModBoo, groNamStr, logOpeBoo = false, merPe
 
 
 		setNamErrStr( '' ); // What: Name Error Clear. Why: A cancelled edit must not leave its staged error behind. How: This empties namErrStr.
+
 		finCloFun( false ); // What: Finish Close Call. Why: The field still needs its own out-animation and revert. How: This calls finCloFun with chaValBoo false, so nothing is committed.
 
 
@@ -397,6 +398,8 @@ function GroHeaCom ( { donCouNum, ediModBoo, groNamStr, logOpeBoo = false, merPe
 
 
 							{ groNamStr }
+
+
 
 							<IcoSvgCom
 								className={ cssModObj.penIcoSvg }

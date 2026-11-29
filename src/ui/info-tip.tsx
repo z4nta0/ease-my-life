@@ -225,7 +225,8 @@ const InfTipCom = ( { actNamStr = null, children, className = '', 'data-element-
 		if ( tipTopNum < edgMarNum ) { // What: Top Clip Guard. Why: A tooltip that would clip the top of the viewport must flip to sit below the trigger instead. How: This overwrites both tipPlaStr and tipTopNum together when the above-placement candidate falls too high.
 
 
-			tipPlaStr = 'bottom';                              // What: Bottom Placement Set. Why: The tooltip now sits below the trigger. How: This overwrites tipPlaStr.
+			tipPlaStr = 'bottom'; // What: Bottom Placement Set. Why: The tooltip now sits below the trigger. How: This overwrites tipPlaStr.
+
 			tipTopNum = trgRecObj.bottom + rhyPixFun( 'm02' ); // What: Bottom Top Set. Why: The flipped tooltip needs its own below-trigger vertical position. How: This places it an m02 step below trgRecObj's own bottom edge. // Vertical Rhythm Base Minus 2 ~= 8.304px
 
 
@@ -445,6 +446,7 @@ const InfTipCom = ( { actNamStr = null, children, className = '', 'data-element-
 				</span>,
 
 				document.body // What: Document Body Target. Why: The tooltip must render outside the app's own DOM subtree so ancestor overflow/clipping never affects it. How: This is createPortal's own target container argument.
+
 
 			) }
 

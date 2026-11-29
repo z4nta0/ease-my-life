@@ -264,8 +264,8 @@ function groEntFun ( staAppObj : StaAppTyp ) : TodGroTyp[] {
 	for ( const curPicObj of staAppObj.pickers ) { // What: First-Occurrence Order Pass. Why: A group not yet in the saved order still needs a stable position, taken from wherever it first appears among the user's own pickers. How: This appends any not-yet-collected group the first time a picker names it.
 
 
-		const hasGroBoo = !!curPicObj.group;                      // What: Has Group Boolean. Why: A picker with no group has nothing to append. How: This coerces the picker's own group name to a boolean.
 		const bucHasBoo = groBucMap.has( curPicObj.group );       // What: Bucket Has Boolean. Why: Only a group that actually has rows today belongs in the display order. How: This checks groBucMap for the picker's own group.
+		const hasGroBoo = !!curPicObj.group;                      // What: Has Group Boolean. Why: A picker with no group has nothing to append. How: This coerces the picker's own group name to a boolean.
 		const notOrdBoo = !disOrdArr.includes( curPicObj.group ); // What: Not Ordered Boolean. Why: A group already placed by an earlier pass or picker keeps that first position. How: This checks disOrdArr for the picker's own group.
 
 		const newGroBoo = hasGroBoo && bucHasBoo && notOrdBoo; // What: New Group Boolean. Why: The append below runs only for a real, present group not yet in the order. How: This combines the three checks above.
@@ -308,8 +308,8 @@ function groEntFun ( staAppObj : StaAppTyp ) : TodGroTyp[] {
 
 
 
-			const kinDaoBoo = curRowObj.entRcdObj.kind === 'dayoff';   // What: Kind Day-Off Boolean. Why: A day-off card is one of the special cards that default near the top. How: This compares the row's own entry kind against 'dayoff'.
 			const kinChrBoo = curRowObj.entRcdObj.kind === 'charging'; // What: Kind Charging Boolean. Why: A charging card is one of the special cards that default near the top. How: This compares the row's own entry kind against 'charging'.
+			const kinDaoBoo = curRowObj.entRcdObj.kind === 'dayoff';   // What: Kind Day-Off Boolean. Why: A day-off card is one of the special cards that default near the top. How: This compares the row's own entry kind against 'dayoff'.
 			const kinTutBoo = curRowObj.entRcdObj.kind === 'tutorial'; // What: Kind Tutorial Boolean. Why: A tutorial card is one of the special cards that default near the top. How: This compares the row's own entry kind against 'tutorial'.
 
 			const kinSpeBoo = kinDaoBoo || kinChrBoo || kinTutBoo; // What: Kind Special Boolean. Why: Every special card shares one default position. How: This is true when the row is any of the three special kinds above.
