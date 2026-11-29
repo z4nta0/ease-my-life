@@ -2827,7 +2827,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 		const depIdeArr = ( staAppObj.today.entries || [] ) // What: Departing Identifier Array. Why: This is the actual list of eids about to be removed, needing their own exit animation first. How: This filters every current entry down to the ones matching neither exclusion above.
-			.filter( ( curEntObj ) => {                     // What: Departing Filter. Why: Only entries this generation is about to replace should play an exit animation. How: This drops carried entries, drops still-produced day-off cards, and keeps any other entry whose picker produced no slot this time.
+			.filter( ( curEntObj ) => { // What: Departing Filter. Why: Only entries this generation is about to replace should play an exit animation. How: This drops carried entries, drops still-produced day-off cards, and keeps any other entry whose picker produced no slot this time.
 
 
 				if ( keeIdeSet.has( curEntObj.eid ) ) return false; // What: Kept Entry Guard. Why: A carried entry survives the generation untouched. How: This keeps it out of the departing list.
@@ -2873,7 +2873,6 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 		const oldDueSet = new Set( oldDueArr.map( ( curTasObj ) => curTasObj.id ) );                                                    // What: Old Due Set. Why: The arrival diff below needs a fast membership check against the PRE-generate visible set. How: This collects every oldDueArr entry's own id.
 		const newDueArr = TAS_NAM_OBJ.visTodFun( staAppObj.tasks, staAppObj.reminderOpts, staAppObj.holidays, genNowObj );              // What: New Due Array. Why: This is what becomes visible under the fresh, post-generate anchor. How: This calls TAS_NAM_OBJ.visTodFun with genNowObj as the anchor.
 		const ariTasArr = newDueArr.filter( ( curTasObj ) => !oldDueSet.has( curTasObj.id ) ).map( ( curTasObj ) => curTasObj.id );     // What: Arriving Task Array. Why: This is exactly which reminders are newly visible and deserve an entrance animation. How: This filters newDueArr down to ids absent from oldDueSet.
-
 
 
 		if ( ( depIdeArr.length || depTasArr.length ) && !( redMotFun() ) ) { // What: Departure Animation Branch. Why: A departing row/reminder needs time to actually play its own exit animation before the underlying data changes out from under it. How: This stages both leaving sets, then awaits a fixed settle period.
