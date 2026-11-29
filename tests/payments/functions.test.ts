@@ -90,7 +90,15 @@ async function accNewFun ( verEmaBoo : boolean, staClaObj : object = {} ) : Prom
 	const sigNewObj = await admPosFun( '/identitytoolkit.googleapis.com/v1/accounts:signUp?key=fake-api-key', { email : emaAdrStr, password : 'unused-password', returnSecureToken : true } ); // What: Sign New Object. Why: The account has to exist. How: This creates it.
 
 
-	await admPosFun( `/identitytoolkit.googleapis.com/v1/projects/${ EMU_PRO_STR }/accounts:update`, { customAttributes : JSON.stringify( staClaObj ), emailVerified : verEmaBoo, localId : sigNewObj.localId } ); // What: Account Setup Call. Why: Cases need a chosen verification and starting claims. How: This sets both.
+	await admPosFun( `/identitytoolkit.googleapis.com/v1/projects/${ EMU_PRO_STR }/accounts:update`, { // What: Account Setup Call. Why: Cases need a chosen verification and starting claims. How: This sets both.
+
+
+		customAttributes : JSON.stringify( staClaObj ), // What: Custom Attributes Value. Why: The account starts with chosen claims. How: This serializes the claims object.
+		emailVerified    : verEmaBoo,                   // What: Email Verified Value. Why: Cases need a chosen verification state. How: This passes the flag.
+		localId          : sigNewObj.localId            // What: Local ID Value. Why: The update targets one account. How: This reads the new account's ID.
+
+
+	} );
 
 
 	const sigExiObj = await admPosFun( '/identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=fake-api-key', { email : emaAdrStr, password : 'unused-password', returnSecureToken : true } ); // What: Sign Existing Object. Why: A fresh token carries the new verification. How: This signs in again.
@@ -171,7 +179,24 @@ function webReqFun ( webEveObj : object, sigSecAny : string | Buffer = WEB_SEC_S
 
 
 
-	return new Request( 'https://easemylife.app/.netlify/functions/polar-webhook', { body : bodTexStr, headers : { 'webhook-id' : mesIdeStr, 'webhook-signature' : `v1,${ sigValStr }`, 'webhook-timestamp' : mesTimStr }, method : 'POST' } ); // What: Request Return. Why: The handler takes a Request. How: This builds it with Polar's three headers.
+	return new Request( 'https://easemylife.app/.netlify/functions/polar-webhook', { // What: Request Return. Why: The handler takes a Request. How: This builds it with Polar's three headers.
+
+
+		body   : bodTexStr, // What: Body Value. Why: The handler reads the event text. How: This passes the signed text.
+		method : 'POST',    // What: Method Value. Why: Webhooks arrive as posts. How: This sets POST.
+
+		headers : { // What: Webhook Headers Object. Why: Polar sends three headers. How: This lists them.
+
+
+			'webhook-id'        : mesIdeStr,           // What: Webhook ID Value. Why: The signature covers the message ID. How: This passes it.
+			'webhook-signature' : `v1,${ sigValStr }`, // What: Webhook Signature Value. Why: The handler checks the signature. How: This prefixes the signature with its version.
+			'webhook-timestamp' : mesTimStr            // What: Webhook Timestamp Value. Why: The handler refuses stale events. How: This passes the timestamp.
+
+
+		}
+
+
+	} );
 
 
 }
@@ -330,7 +355,20 @@ test( 'the checkout refuses a missing or unverified sign-in and a deploy without
 
 
 
-	const cheReqFun = ( ideTokStr : string ) => new Request( 'https://easemylife.app/.netlify/functions/checkout', { headers : { 'Authorization' : `Bearer ${ ideTokStr }` }, method : 'POST' } ); // What: Checkout Request Function. Why: Each case posts with a different token. How: This builds the request.
+	const cheReqFun = ( ideTokStr : string ) => ( // What: Checkout Request Function. Why: Each case posts with a different token. How: This builds the request.
+
+
+		new Request( 'https://easemylife.app/.netlify/functions/checkout', { // What: Checkout Request Call. Why: The handler takes a Request. How: This builds a post carrying the token.
+
+
+			headers : { 'Authorization' : `Bearer ${ ideTokStr }` }, // What: Authorization Headers Value. Why: The handler verifies the buyer's token. How: This sends it as a bearer token.
+			method  : 'POST'                                         // What: Method Value. Why: The checkout takes posts. How: This sets POST.
+
+
+		} )
+
+
+	);
 
 	// #endregion Test Accounts
 
@@ -378,7 +416,14 @@ test( "the checkout asks Polar for the sync product tagged with the buyer's acco
 
 
 
-		polReqObj = { bodStr : String( reqOptObj?.body ), urlStr : String( reqAdrAny ) }; // What: Polar Request Record. Why: The test checks it. How: This stores the address and body.
+		polReqObj = { // What: Polar Request Record. Why: The test checks it. How: This stores the address and body.
+
+
+			bodStr : String( reqOptObj?.body ), // What: Body String Value. Why: The test checks what Polar was sent. How: This reads the request's body as text.
+			urlStr : String( reqAdrAny )        // What: URL String Value. Why: The test checks where it was sent. How: This reads the address as text.
+
+
+		};
 
 
 
@@ -392,14 +437,28 @@ test( "the checkout asks Polar for the sync product tagged with the buyer's acco
 	try { // What: Checkout Call Try. Why: The real fetch has to come back even if the checkout fails. How: This calls the function and restores fetch after.
 
 
-		const cheResObj = await cheSerFun( new Request( 'https://easemylife.app/.netlify/functions/checkout', { headers : { 'Authorization' : `Bearer ${ accNewObj.tokStr }` }, method : 'POST' } ), LIV_COT_OBJ ); // What: Checkout Response Object. Why: The checkout is started. How: This calls the handler.
+		const cheResObj = await cheSerFun( new Request( 'https://easemylife.app/.netlify/functions/checkout', { // What: Checkout Response Object. Why: The checkout is started. How: This calls the handler.
+
+
+			headers : { 'Authorization' : `Bearer ${ accNewObj.tokStr }` }, // What: Authorization Headers Value. Why: The handler verifies the buyer's token. How: This sends it as a bearer token.
+			method  : 'POST'                                                // What: Method Value. Why: The checkout takes posts. How: This sets POST.
+
+
+		} ), LIV_COT_OBJ );
 
 
 		cheModObj.deepEqual( await cheResObj.json(), { url : 'https://polar.sh/checkout/test' } ); // What: Address Assertion. Why: The app sends the buyer to Polar's address. How: This expects it returned.
 		cheModObj.equal( polReqObj!.urlStr, 'https://api.polar.sh/v1/checkouts/' );                // What: Endpoint Assertion. Why: Production uses live Polar. How: This checks the address. // What: Non-Null Note. Why: The stub stored the request. How: The ! tells TypeScript it exists.
 		cheModObj.deepEqual( JSON.parse( polReqObj!.bodStr ), { customer_email : accNewObj.emaStr, external_customer_id : accNewObj.uidStr, metadata : { firebaseUid : accNewObj.uidStr }, products : [ PRO_LIV_STR ], success_url : 'https://easemylife.app/?purchase=sync' } ); // What: Body Assertion. Why: The webhook finds the account from these tags. How: This checks every field. // What: Non-Null Note. Why: The stub stored the request. How: The ! tells TypeScript it exists.
 
-		await cheSerFun( new Request( 'https://paid-sync-accounts--ease-my-life.netlify.app/.netlify/functions/checkout', { headers : { 'Authorization' : `Bearer ${ accNewObj.tokStr }` }, method : 'POST' } ), PRE_COT_OBJ ); // What: Preview Checkout Call. Why: A preview must never reach live Polar. How: This starts a checkout as a preview.
+		await cheSerFun( new Request( 'https://paid-sync-accounts--ease-my-life.netlify.app/.netlify/functions/checkout', { // What: Preview Checkout Call. Why: A preview must never reach live Polar. How: This starts a checkout as a preview.
+
+
+			headers : { 'Authorization' : `Bearer ${ accNewObj.tokStr }` }, // What: Authorization Headers Value. Why: The handler verifies the buyer's token. How: This sends it as a bearer token.
+			method  : 'POST'                                                // What: Method Value. Why: The checkout takes posts. How: This sets POST.
+
+
+		} ), PRE_COT_OBJ );
 
 		cheModObj.equal( polReqObj!.urlStr, 'https://sandbox-api.polar.sh/v1/checkouts/' ); // What: Sandbox Endpoint Assertion. Why: Previews use the sandbox. How: This checks the address. // What: Non-Null Note. Why: The stub stored the request. How: The ! tells TypeScript it exists.
 		cheModObj.deepEqual( JSON.parse( polReqObj!.bodStr ).products, [ PRO_SAN_STR ] );   // What: Sandbox Product Assertion. Why: Previews sell the sandbox product. How: This checks it. // What: Non-Null Note. Why: The stub stored the request. How: The ! tells TypeScript it exists.
