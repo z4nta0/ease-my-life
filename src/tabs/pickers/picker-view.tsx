@@ -348,7 +348,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 			patIteObj.easeMin = draIteObj.easeMin; // What: Ease Minimum Copy. Why: An ease item keeps the latest end of its drift band. How: This copies easeMin from the draft.
 			patIteObj.easeMax = draIteObj.easeMax; // What: Ease Maximum Copy. Why: An ease item keeps the soonest end of its drift band. How: This copies easeMax from the draft.
-			patIteObj.value = draIteObj.value;     // What: Value Copy. Why: An ease item keeps its starting charge. How: This copies value from the draft.
+			patIteObj.value   = draIteObj.value;   // What: Value Copy. Why: An ease item keeps its starting charge. How: This copies value from the draft.
 
 
 		}
