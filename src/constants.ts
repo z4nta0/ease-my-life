@@ -51,7 +51,7 @@ const SYN_PRI_STR = '$9.99'; // What: Sync Price String. Why: The sync upgrade's
  * TIP_URL_STR = Tip URL String
  *
  * @summary
- * The address of the Ko-fi page behind the About section's Buy Me a Coffee
+ * The address of the Ko-fi page behind the About section's "Buy Me a Coffee"
  * button. It's read from the VITE_TIP_URL build setting rather than written
  * here, so the button can ship before the page exists and the address can
  * change without a code change. Netlify supplies it to the production build,
@@ -62,7 +62,7 @@ const SYN_PRI_STR = '$9.99'; // What: Sync Price String. Why: The sync upgrade's
  *
 */
 
-const TIP_URL_STR = import.meta.env.VITE_TIP_URL || null; // What: Tip URL String. Why: The Buy Me a Coffee button opens the Ko-fi tip page. How: This reads the VITE_TIP_URL build setting, falling back to null when it isn't set.
+const TIP_URL_STR = import.meta.env.VITE_TIP_URL || null; // What: Tip URL String. Why: The "Buy Me a Coffee" button opens the Ko-fi tip page. How: This reads the VITE_TIP_URL build setting, falling back to null when it isn't set.
 
 // #endregion Constants
 

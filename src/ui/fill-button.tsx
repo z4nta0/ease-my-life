@@ -7,7 +7,7 @@ import cssModObj from './fill-button.module.css'; // What: CSS Module Object. Wh
 import React     from 'react';                    // What: React. Why: FilButCom is built directly on React's own APIs. How: This is used directly (React.useState) instead of importing individual named hooks.
 
 
-import { ButBasCom } from './button.tsx';       // What: Button Base Component. Why: The Fill lever is a ghost-styled shared button. How: This renders the lever with its refresh icon and label.
+import { ButBasCom } from './button.tsx';       // What: Button Base Component. Why: The "Fill" lever is a ghost-styled shared button. How: This renders the lever with its refresh icon and label.
 import { redMotFun } from '../utils/motion.ts'; // What: Reduced Motion Function. Why: The decorative icon spin is skipped for a user who prefers reduced motion. How: This is checked before the spin starts.
 
 // #endregion Imports
@@ -18,8 +18,8 @@ import { redMotFun } from '../utils/motion.ts'; // What: Reduced Motion Function
  * fill-button.tsx = Fill Button
  *
  * @summary
- * The ghost Fill / Refill lever for ease modes. It spins its refresh icon once
- * on click and takes a disabled flag for when the target is already fully
+ * The ghost "Fill" / "Refill" lever for ease modes. It spins its refresh icon
+ * once on click and takes a disabled flag for when the target is already fully
  * charged.
  *
  * Sections:
@@ -42,7 +42,7 @@ type FbcProTyp = { isaDisBoo : boolean, labTexStr : string, onFilActFun : () => 
  * FilButCom = Fill Button Component
  *
  * @summary
- * The ghost lever for an ease mode's Fill or Refill action. Spins its
+ * The ghost lever for an ease mode's "Fill" or "Refill" action. Spins its
  * refresh icon once on click for subtle feedback, and takes a disabled
  * flag so a target already at full charge can't be re-filled.
  *
@@ -117,7 +117,7 @@ function FilButCom ( { isaDisBoo, labTexStr, onFilActFun } : FbcProTyp ) : React
 
 // #region Exports
 
-export { FilButCom }; // What: Named Export. Why: The Fill and Refill lever is one shared component. How: This exports FilButCom by name.
+export { FilButCom }; // What: Named Export. Why: The "Fill" and "Refill" lever is one shared component. How: This exports FilButCom by name.
 
 // #endregion Exports
 

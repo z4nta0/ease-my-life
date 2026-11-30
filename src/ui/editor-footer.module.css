@@ -5,11 +5,11 @@
  * editor-footer.module.css = Editor Footer Module
  *
  * @summary
- * Styles for EdiFooCom, the Delete/Cancel/Save row that ends a reminder
- * editor, and the delete confirm that morphs in place of it: Delete anchored
- * left, Cancel and Save grouped right, and a short slide-in whenever one row
- * swaps for the other. A parent may set the --edi-foo-* custom properties on
- * itself to give the footer a divider, margin, and padding, instead of
+ * Styles for EdiFooCom, the "Delete"/"Cancel"/"Save" row that ends a reminder
+ * editor, and the delete confirm that morphs in place of it: "Delete" anchored
+ * left, "Cancel" and "Save" grouped right, and a short slide-in whenever one
+ * row swaps for the other. A parent may set the --edi-foo-* custom properties
+ * on itself to give the footer a divider, margin, and padding, instead of
  * styling the footer from outside.
  *
  * @author z4nta0 <https://github.com/z4nta0>
@@ -20,7 +20,7 @@
 
 /* #region ediFooDiv */
 
-.ediFooDiv { /* What: Editor Footer Div. Why: Delete sits apart on the left while Cancel and Save pair up on the right, with room above them so a destructive tap is hard to hit by accident. How: This spreads the footer's children across a flex row, reading its spacing and divider from --edi-foo-* properties a parent may set, and slides the row in each time it mounts. */
+.ediFooDiv { /* What: Editor Footer Div. Why: "Delete" sits apart on the left while "Cancel" and "Save" pair up on the right, with room above them so a destructive tap is hard to hit by accident. How: This spreads the footer's children across a flex row, reading its spacing and divider from --edi-foo-* properties a parent may set, and slides the row in each time it mounts. */
 
 
 	animation       : global( footerSwapFadeIn ) var( --dur-ani-bas ) var( --mot-dec-eas ) both; /* Duration Animation Base ~= 157.8ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */ /* What: Global footerSwapFadeIn Keyframes. Why: The footerSwapFadeIn keyframes are shared with other modules, so they stay in the global sheet. How: global() keeps CSS modules from renaming the keyframe reference to a scoped name that doesn't exist. */
@@ -64,7 +64,7 @@
 
 }
 
-.delActDiv { /* What: Delete Actions Div. Why: The confirm's Cancel and Delete buttons stay together at their natural size. How: This lays them out in a row that never grows or shrinks. */
+.delActDiv { /* What: Delete Actions Div. Why: The confirm's "Cancel" and "Delete" buttons stay together at their natural size. How: This lays them out in a row that never grows or shrinks. */
 
 
 	display : flex;
@@ -74,7 +74,7 @@
 
 }
 
-.fooRigDiv { /* What: Footer Right Div. Why: Cancel and Save read as a pair pushed to the right, even when there's no Delete button on the left. How: This lays them out in a fixed-size row and pushes it right with an auto left margin. */
+.fooRigDiv { /* What: Footer Right Div. Why: "Cancel" and "Save" read as a pair pushed to the right, even when there's no "Delete" button on the left. How: This lays them out in a fixed-size row and pushes it right with an auto left margin. */
 
 
 	display     : flex;

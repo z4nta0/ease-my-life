@@ -7,7 +7,7 @@
  * @summary
  * Styles for UpdNotCom: the status region at the top of the open tab, which
  * takes no room while empty, and the note it shows once a new version is
- * ready, a raised panel holding its message and Reload button that pops in.
+ * ready, a raised panel holding its message and "Reload" button that pops in.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -35,7 +35,7 @@
 
 /* #region updRowDiv */
 
-.updRowDiv { /* What: Update Row Div. Why: The note should be noticed without covering the tab bar in any placement. How: This draws a raised panel at the top of the tab, its message above its Reload button, centered and capped at a maximum width, and pops it in. */
+.updRowDiv { /* What: Update Row Div. Why: The note should be noticed without covering the tab bar in any placement. How: This draws a raised panel at the top of the tab, its message above its "Reload" button, centered and capped at a maximum width, and pops it in. */
 
 
 	align-items     : center;

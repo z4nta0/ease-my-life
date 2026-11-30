@@ -7,7 +7,7 @@ import cssModObj from './update-note.module.css'; // What: CSS Module Object. Wh
 import React     from 'react';                    // What: React. Why: The note follows the update module's state. How: This is used directly (React.useSyncExternalStore).
 
 
-import { ButBasCom   } from './button.tsx';          // What: Button Base Component. Why: The Reload action is a shared button like every other. How: This renders it.
+import { ButBasCom   } from './button.tsx';          // What: Button Base Component. Why: The "Reload" action is a shared button like every other. How: This renders it.
 import { UPD_NAM_OBJ } from '../platform/update.ts'; // What: Update Namespace Object. Why: The note shows once an update is ready and reloads on demand. How: This reads the update state and calls its reload.
 
 
@@ -45,7 +45,7 @@ import type { JSX } from 'react'; // What: JSX. Why: The component declares the 
  *
  * @summary
  * Renders a status region that stays empty until a new version is ready, then
- * holds a short message and a Reload button that loads the new version.
+ * holds a short message and a "Reload" button that loads the new version.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *

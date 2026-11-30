@@ -3,7 +3,7 @@
 
 // #region Imports
 
-import { ideMakFun } from '../utils/sequence-id.ts'; // What: Identifier Make Function. Why: Each Today entry ID joins a time stamp and a counter of this file's own. How: This makes newIdeFun once, in Module State.
+import { ideMakFun } from '../utils/sequence-id.ts'; // What: Identifier Make Function. Why: Each Today entry ID joins a timestamp and a counter of this file's own. How: This makes newIdeFun once, in Module State.
 
 // #endregion Imports
 

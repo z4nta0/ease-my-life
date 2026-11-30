@@ -29,7 +29,7 @@ interface ImportMetaEnv { // What: Import Meta Env Interface. Why: Vite's own ty
 
 	readonly VITE_APP_CHECK_DEBUG?   : string; // What: Vite App Check Debug. Why: A dev server reaches the real project only with an App Check debug token registered in the Firebase console. How: This is that token, set in an untracked .env.local, and platform/firebase.ts reads it only in dev.
 	readonly VITE_FIREBASE_EMULATOR? : string; // What: Vite Firebase Emulator. Why: Tests run against the local Firebase Emulator, never the real project. How: This is the emulator's host, set only by the test server.
-	readonly VITE_TIP_URL?           : string; // What: Vite Tip URL. Why: The Buy Me a Coffee button opens a Ko-fi tip page whose address is set per build. How: This is the page's address, read by constants.ts.
+	readonly VITE_TIP_URL?           : string; // What: Vite Tip URL. Why: The "Buy Me a Coffee" button opens a Ko-fi tip page whose address is set per build. How: This is the page's address, read by constants.ts.
 
 
 }
