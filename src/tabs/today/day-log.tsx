@@ -36,7 +36,7 @@ import type { StaAppTyp } from '../../core/data-model.ts'; // What: State App Ty
  * picker, a table of every item's value at generation versus after, plus
  * status icons derived from the pick log (auto-picked, pushed, rolled off,
  * skipped, completed). Conditionals attached to the group's pickers get their
- * own section (same row shape, a Triggered/Not-triggered pill, and a strip
+ * own section (same row shape, a "Triggered"/"Not triggered" pill, and a strip
  * listing the pickers they affect). Reminders get a schedule-based log
  * instead.
  *
@@ -288,7 +288,7 @@ const forTimFun = ( isoTimStr : string | null ) => { // What: Format Time Functi
 
 
 
-const hasValFun = ( picModStr : string ) => { // What: Has Value Function. Why: PicBloCom needs to know whether a picker's own mode tracks a numeric value at all, since random/weighted modes have nothing to show in the At-generation/After columns. How: This is called with a picker's own mode string.
+const hasValFun = ( picModStr : string ) => { // What: Has Value Function. Why: PicBloCom needs to know whether a picker's own mode tracks a numeric value at all, since random/weighted modes have nothing to show in the "At generation" and "After" columns. How: This is called with a picker's own mode string.
 
 
 	const dynModBoo = picModStr === 'dynamic';   // What: Dynamic Mode Boolean. Why: This mode is one of the 3 that track a numeric value. How: This checks picModStr against the literal 'dynamic' mode key.
@@ -901,7 +901,7 @@ type VccProTyp = { aftValNum : number, genValNum : number | null | undefined, ha
 function ValCelCom ( { aftValNum, genValNum, hasValBoo, offValNum = 0 } : VccProTyp ) : React.JSX.Element {
 
 
-	if ( !hasValBoo || genValNum == null ) { // What: No Value Guard. Why: A moded-out row or one with no generation snapshot at all has nothing real to show in any of the 3 cells. How: This renders all 3 as N/A/flat placeholders before computing anything below.
+	if ( !hasValBoo || genValNum == null ) { // What: No Value Guard. Why: A row whose mode tracks no value or one with no generation snapshot at all has nothing real to show in any of the 3 cells. How: This renders all 3 as N/A/flat placeholders before computing anything below.
 
 
 		return (
@@ -994,7 +994,7 @@ type CncProTyp = { picGroArr : PicRcdTyp[], staAppObj : StaAppTyp }; // What: Co
  * @summary
  * The section listing every conditional attached to a visible picker in the
  * current group, one row per conditional (name/mode subline, value cells,
- * Triggered/Not-triggered pill) plus a strip naming which pickers it affects.
+ * "Triggered"/"Not triggered" pill) plus a strip naming which pickers it affects.
  * Renders nothing at all when the group has no attached conditionals.
  *
  * @author z4nta0 <https://github.com/z4nta0>
@@ -1154,7 +1154,7 @@ function ConSecCom ( { picGroArr, staAppObj } : CncProTyp ) : React.JSX.Element 
 
 
 								{ trgFlaBoo // What: Triggered Wording Check. Why: A triggered conditional rests its attached pickers, a not-triggered one lets them run normally. How: This renders one of 2 differently-worded spans depending on trgFlaBoo.
-									? <span>Rested: { attJsxArr }</span>                  // What: Rested Span Element. Why: A triggered conditional rested these pickers. How: This lists them after the word Rested.
+									? <span>Rested: { attJsxArr }</span>                  // What: Rested Span Element. Why: A triggered conditional rested these pickers. How: This lists them after the word "Rested".
 									: <span>Attached: { attJsxArr } (ran normally)</span> // What: Attached Span Element. Why: A quiet conditional left these pickers running. How: This lists them with a ran-normally note.
 								}
 
@@ -1461,7 +1461,7 @@ function PicBloCom ( { dayKeyStr, isaSupBoo, picRcdObj, staAppObj } : PlcProTyp 
 										className={ cssModObj.rowStaSpa }
 
 										data-element-name-hook='logStaSpa'
-									><span className={ cssModObj.vacNotSpa }>Inactive</span>{ /* What: Vacation Note Span Element. Why: A vacationing item has no chips to show. How: This renders the literal text "Inactive". */ }</span> // What: Row Status Span Element. Why: A vacationing item has no chips to show. How: This renders the plain Inactive label in the status column. Its data-element-name-hook is read by help mode.
+									><span className={ cssModObj.vacNotSpa }>Inactive</span>{ /* What: Vacation Note Span Element. Why: A vacationing item has no chips to show. How: This renders the literal text "Inactive". */ }</span> // What: Row Status Span Element. Why: A vacationing item has no chips to show. How: This renders the plain "Inactive" label in the status column. Its data-element-name-hook is read by help mode.
 
 
 								) : ( // What: Status Chip Branch. Why: A non-vacationing item shows its own status chip. How: This renders StaChiCom with iteFlaObj.
@@ -1832,7 +1832,7 @@ function LogChiCom ( { onTogLogFun, open } : LccProTyp ) : React.JSX.Element {
 
 			type='button'
 
-			aria-label={ open ? 'Hide day log' : 'Show day log' } // What: Chip Label Pick. Why: The screen reader label names the action the chip will take. How: This says Hide while open and Show otherwise.
+			aria-label={ open ? 'Hide day log' : 'Show day log' } // What: Chip Label Pick. Why: The screen reader label names the action the chip will take. How: This says "Hide" while open and "Show" otherwise.
 			aria-pressed={ open }
 
 			onClick={ ( cliEveObj ) => { // What: Chip Click Handler. Why: A click on the chip must not reach any click handler on an ancestor element. How: This stops the click from bubbling, then toggles the panel.
@@ -2084,7 +2084,7 @@ function RemLogCom ( { onCloLogFun, staAppObj } : RlcProTyp ) : React.JSX.Elemen
 						>{ /* What: Reminder Status Span Element. Why: The last column shows this row's own current status, differently per rowStaStr. How: This renders one of 4 status variants below, matched on rowStaStr. Its data-element-name-hook is read by help mode. */ }
 
 
-							{ rowStaStr === 'done' && ( // What: Done Status Visibility Check. Why: A done row shows its own check icon plus a Done pill. How: This renders only while rowStaStr is 'done'.
+							{ rowStaStr === 'done' && ( // What: Done Status Visibility Check. Why: A done row shows its own check icon plus a "Done" pill. How: This renders only while rowStaStr is 'done'.
 
 
 								<React.Fragment>{ /* What: Done Status Fragment. Why: The check icon and its own Done pill are true siblings with no shared wrapper of their own. How: This groups both without adding an extra DOM node. */ }
@@ -2115,7 +2115,7 @@ function RemLogCom ( { onCloLogFun, staAppObj } : RlcProTyp ) : React.JSX.Elemen
 
 
 
-							{ rowStaStr === 'due' && <span className={` ${ cssModObj.staPilSpa }   ${ cssModObj.staPilSpaDue } `}>Due today</span> }{ /* What: Due Status Visibility Check. Why: A due-today row shows a plain Due pill. How: This renders only while rowStaStr is 'due'. Its due modifier tints the pill in the soft accent. */ }
+							{ rowStaStr === 'due' && <span className={` ${ cssModObj.staPilSpa }   ${ cssModObj.staPilSpaDue } `}>Due today</span> }{ /* What: Due Status Visibility Check. Why: A due-today row shows a plain "Due today" pill. How: This renders only while rowStaStr is 'due'. Its due modifier tints the pill in the soft accent. */ }
 
 
 

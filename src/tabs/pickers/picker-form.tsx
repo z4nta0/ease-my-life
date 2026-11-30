@@ -1044,7 +1044,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 	 *
 	 * @summary
 	 * Returns the create form from its items step to its details step. It
-	 * discards any in-progress item first, so + Add Item still works
+	 * discards any in-progress item first, so + "Add Item" still works
 	 * afterward.
 	 *
 	 * @author z4nta0 <https://github.com/z4nta0>
@@ -1060,7 +1060,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 	 *
 	*/
 
-	const bacSteFun = () => { // What: Back Step Function. Why: Returning to Step 1 must not leave Step 2 stuck with a stale actNewStr (which would make + Add Item a no-op), so any in-progress item is discarded first. How: This removes the in-progress item, clears the closing flag, and steps back.
+	const bacSteFun = () => { // What: Back Step Function. Why: Returning to Step 1 must not leave Step 2 stuck with a stale actNewStr (which would make + "Add Item" a no-op), so any in-progress item is discarded first. How: This removes the in-progress item, clears the closing flag, and steps back.
 
 
 		if ( actNewStr ) { // What: Discard In-Progress Guard. Why: An unsaved in-progress item must not linger once the user navigates away from it. How: This removes it from pooIteArr and clears actNewStr, only if one was actually open.
@@ -1321,7 +1321,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 					<p className={ cssModObj.steHinPar }>{ /* What: Step Hint Paragraph Element. Why: A first-time user needs a plain-language orientation before the fields below. How: This shows a slightly different phrasing for edit versus create. */ }
 						{ isaEdiBoo // What: Edit Mode Check. Why: Editing and creating need different intro text. How: This picks one of the two paragraphs below based on isaEdiBoo.
 							? <React.Fragment>Pickers are the heart of the Ease My Life app. They are small machines that each choose one item for you from a list, e.g. a chore to do, a meal to make, a way to wind down. Adjust its name, group, how it should pick and when it should run below.</React.Fragment>                                                                // What: Editing Intro Fragment. Why: An existing picker's own intro reads slightly differently since it's being adjusted rather than created for the first time. How: This renders while isaEdiBoo is true.
-							: <React.Fragment>Pickers are the heart of the Ease My Life app. They are small machines that each choose one item for you from a list, e.g. a chore to do, a meal to make, a way to wind down. Give it a name, attach a group, choose how it should pick and when it should run. You&rsquo;ll fill its list of items in the next step.</React.Fragment> // What: Create Intro Fragment. Why: A brand-new picker's own intro needs to set up the next Items step too. How: This renders while isaEdiBoo is false.
+							: <React.Fragment>Pickers are the heart of the Ease My Life app. They are small machines that each choose one item for you from a list, e.g. a chore to do, a meal to make, a way to wind down. Give it a name, attach a group, choose how it should pick and when it should run. You’ll fill its list of items in the next step.</React.Fragment> // What: Create Intro Fragment. Why: A brand-new picker's own intro needs to set up the next Items step too. How: This renders while isaEdiBoo is false.
 						}
 					</p>
 
@@ -1347,7 +1347,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 								htmlFor='picNamInp'
 							>Name</label>{ /* What: Form Label Label Element. Why: The input below needs an associated, readable label. How: This is linked to the input via the shared 'picNamInp' id. */ }
 
-							<p className={ cssModObj.forHelPar }>What you&rsquo;ll see on the picker bar above and on your todo list cards. Short and plain works best, e.g. &ldquo;Daily Chore&rdquo;, &ldquo;Dinner&rdquo;, &ldquo;Coffee Creamer&rdquo;.</p>{ /* What: Form Help Paragraph Element. Why: A first-time user needs guidance on what makes a good picker name. How: This renders a fixed explanatory sentence with a couple of worked examples. */ }
+							<p className={ cssModObj.forHelPar }>What you’ll see on the picker bar above and on your todo list cards. Short and plain works best, e.g. “Daily Chore”, “Dinner”, “Coffee Creamer”.</p>{ /* What: Form Help Paragraph Element. Why: A first-time user needs guidance on what makes a good picker name. How: This renders a fixed explanatory sentence with a couple of worked examples. */ }
 
 							<input
 								ref={ namInpRef }
@@ -1379,7 +1379,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 							<span className={ cssModObj.forLabSpa }>Group</span>{ /* What: Form Label Span Element. Why: The controls below need a readable label. How: This renders the literal word "Group". */ }
 
-							<p className={ cssModObj.forHelPar }>Pickers are clustered into groups on your todo list, like &ldquo;Chores&rdquo; or &ldquo;Food&rdquo;, so that related picks sit together. You may choose an existing group or create a new one.</p>{ /* What: Form Help Paragraph Element. Why: A first-time user needs to understand what a group actually does before choosing one. How: This renders a fixed explanatory sentence. */ }
+							<p className={ cssModObj.forHelPar }>Pickers are clustered into groups on your todo list, like “Chores” or “Food”, so that related picks sit together. You may choose an existing group or create a new one.</p>{ /* What: Form Help Paragraph Element. Why: A first-time user needs to understand what a group actually does before choosing one. How: This renders a fixed explanatory sentence. */ }
 
 
 
@@ -1479,7 +1479,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 							<legend className={ cssModObj.forLabLeg }>Picker type</legend>{ /* What: Form Label Legend Element. Why: A fieldset needs its own accessible legend. How: This renders the literal text "Picker type". */ }
 
-							<p className={ cssModObj.forHelPar }>This is the ruleset that the picker follows each time it runs. &ldquo;Truly Random&rdquo; is the simplest where every item has an equal chance. The others nudge the odds in different ways. Not sure? We recommend the Dynamic Weighted type but you can change a picker&rsquo;s type at any time.</p>{ /* What: Form Help Paragraph Element. Why: A first-time user needs to understand what a "mode" even means before picking one. How: This renders a fixed explanatory sentence with a recommendation. */ }
+							<p className={ cssModObj.forHelPar }>This is the ruleset that the picker follows each time it runs. “Truly Random” is the simplest where every item has an equal chance. The others nudge the odds in different ways. Not sure? We recommend the Dynamic Weighted type but you can change a picker’s type at any time.</p>{ /* What: Form Help Paragraph Element. Why: A first-time user needs to understand what a "mode" even means before picking one. How: This renders a fixed explanatory sentence with a recommendation. */ }
 
 
 
@@ -1627,7 +1627,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 										data-rail-wheel-scroll // What: Rail Wheel Scroll Attribute. Why: A rail that scrolls sideways needs the shared wheel and focus scrolling to reach it. How: This presence-only attribute marks the scroller for the handlers that find it by the attribute.
 										data-scroll-end-active // What: Scroll End Active Attribute. Why: The rail starts with no edge fades until edge-fade.ts first measures it. How: This sets the presence-only attribute that togFadFun later toggles.
 										data-scroll-start-active // What: Scroll Start Active Attribute. Why: The rail starts with no edge fades until edge-fade.ts first measures it. How: This sets the presence-only attribute that togFadFun later toggles.
-									>{ /* What: Conditional Rail Div Element. Why: Every existing conditional plus the "Add New" pill need a horizontally-scrolling rail. How: This wraps one pill per sorted entry in conObjArr, then the fixed "Add New Conditional" pill. Its data-element-name-hook is read by help mode. */ }
+									>{ /* What: Conditional Rail Div Element. Why: Every existing conditional plus the "Add New Conditional" pill need a horizontally-scrolling rail. How: This wraps one pill per sorted entry in conObjArr, then the fixed "Add New Conditional" pill. Its data-element-name-hook is read by help mode. */ }
 
 
 										{ [ ...conObjArr ].sort( ( conOneObj, conTwoObj ) => { // What: Sorted Conditional List Render. Why: The rail needs a stable order with the active selection pinned to the front. How: This sorts alphabetically, except the conditional matching conSelStr is forced to the very front. // What: Conditional Sort Design Note. Why: The rail reads alphabetically, except the currently-selected conditional (once the user has picked one) pins to the front. How: This is the same "selected stays first" convention as the Data tab's own rail.
@@ -1680,7 +1680,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 											type='button'
 
-											onClick={ () => { // What: On Click Handler. Why: Tapping New opens the inline conditional editor with a fresh draft. How: This selects 'new' and seeds conDraObj.
+											onClick={ () => { // What: On Click Handler. Why: Tapping "Add New Conditional" opens the inline conditional editor with a fresh draft. How: This selects 'new' and seeds conDraObj.
 
 
 												setConSelStr( 'new' ); // What: New Conditional Select Call. Why: The new-conditional pill becomes the selected one. How: This writes 'new' into conSelStr.
@@ -1803,7 +1803,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 										<span className={ cssModObj.forLabSpa }>Which days?</span>{ /* What: Form Label Span Element. Why: The weekday picker below needs a readable label. How: This renders the literal text. */ }
 
-										<p className={ cssModObj.forHelPar }>Pick the days that this picker is allowed to run on. Tap a day to turn it off. This is handy for things like chores, that you&rsquo;d rather not see on weekends.</p>{ /* What: Form Help Paragraph Element. Why: A first-time user needs to understand what tapping a day chip actually does. How: This renders a fixed explanatory sentence. */ }
+										<p className={ cssModObj.forHelPar }>Pick the days that this picker is allowed to run on. Tap a day to turn it off. This is handy for things like chores, that you’d rather not see on weekends.</p>{ /* What: Form Help Paragraph Element. Why: A first-time user needs to understand what tapping a day chip actually does. How: This renders a fixed explanatory sentence. */ }
 
 
 
@@ -1824,7 +1824,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 
 
-											<div className={ cssModObj.schPreDiv }>{ /* What: Schedule Presets Div Element. Why: Three common day patterns deserve one-tap shortcuts instead of manual chip-tapping every time. How: This wraps the Every day/Weekdays/Weekends buttons. */ }
+											<div className={ cssModObj.schPreDiv }>{ /* What: Schedule Presets Div Element. Why: Three common day patterns deserve one-tap shortcuts instead of manual chip-tapping every time. How: This wraps the "Every day", "Weekdays", and "Weekends" buttons. */ }
 
 
 												<button
@@ -1886,8 +1886,8 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 										data-element-name-hook='schTogDiv'
 
-										disHelEle={ <React.Fragment>This picker <strong>may pick</strong> an item even if its name is already on today&rsquo;s todo list.</React.Fragment> } // What: Avoid Duplicates Off Fragment. Why: The duplicate-avoidance note needs its own live wording for the disabled state. How: This renders while avoDupBoo is false.
-										enaHelEle={ <React.Fragment>This picker <strong>won&rsquo;t pick</strong> an item whose name is already on today&rsquo;s todo list.</React.Fragment> } // What: Avoid Duplicates On Fragment. Why: The duplicate-avoidance note needs its own live wording for the enabled state. How: This renders while avoDupBoo is true.
+										disHelEle={ <React.Fragment>This picker <strong>may pick</strong> an item even if its name is already on today’s todo list.</React.Fragment> } // What: Avoid Duplicates Off Fragment. Why: The duplicate-avoidance note needs its own live wording for the disabled state. How: This renders while avoDupBoo is false.
+										enaHelEle={ <React.Fragment>This picker <strong>won’t pick</strong> an item whose name is already on today’s todo list.</React.Fragment> } // What: Avoid Duplicates On Fragment. Why: The duplicate-avoidance note needs its own live wording for the enabled state. How: This renders while avoDupBoo is true.
 										labTexStr='Avoid duplicate items'
 										value={ avoDupBoo }
 
@@ -1912,14 +1912,14 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 						className={ cssModObj.detFooDiv }
 
 						data-element-name-hook='detFooDiv'
-					>{ /* What: Details Footer Div Element. Why: The step's own guidance note and its Cancel and Save or Add Items actions sit in one footer row. How: This wraps fooNotDiv and forActDiv. Its data-element-name-hook is read by help mode. */ }
+					>{ /* What: Details Footer Div Element. Why: The step's own guidance note and its "Cancel" and "Save" or "Add Items" actions sit in one footer row. How: This wraps fooNotDiv and forActDiv. Its data-element-name-hook is read by help mode. */ }
 
 
 						<div
 							className={ cssModObj.fooNotDiv }
 
 							data-element-name-hook='fooNotDiv'
-						>{ /* What: Footer Note Div Element. Why: The Step 1 footer explains what's still missing before Add Items works. How: This renders the note text below. Its data-element-name-hook is read by help mode. */ }
+						>{ /* What: Footer Note Div Element. Why: The Step 1 footer explains what's still missing before "Add Items" works. How: This renders the note text below. Its data-element-name-hook is read by help mode. */ }
 
 
 							{ ( () => { // What: Footer Note Render. Why: The exact guidance sentence depends on which required field (if any) is still missing, and whether this is a create or an edit. How: This checks name/group completeness first, branching separately for edit versus create phrasing.
@@ -1963,7 +1963,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 
 
-								return <React.Fragment>Up next, create items to be included in this picker&rsquo;s list.</React.Fragment>; // What: Ready Return. Why: Neither field is missing, so the user is ready to advance to Step 2. How: This is the final fallback once every missing-field case above is ruled out.
+								return <React.Fragment>Up next, create items to be included in this picker’s list.</React.Fragment>; // What: Ready Return. Why: Neither field is missing, so the user is ready to advance to Step 2. How: This is the final fallback once every missing-field case above is ruled out.
 
 
 							} )() }
@@ -1977,7 +1977,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 							className={ cssModObj.forActDiv }
 
 							data-element-name-hook='forActDiv'
-						>{ /* What: Form Actions Div Element. Why: Cancel and the Save/Add Items button sit side by side. How: This wraps those two controls. Its data-element-name-hook is read by help mode. */ }
+						>{ /* What: Form Actions Div Element. Why: "Cancel" and the "Save"/"Add Items" button sit side by side. How: This wraps those two controls. Its data-element-name-hook is read by help mode. */ }
 
 
 							<ButBasCom
@@ -1988,7 +1988,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 
 
-							{ isaEdiBoo ? ( // What: Edit Mode Check. Why: Editing saves right away, while creating still has an Items step. How: This picks the Save or Add Items button based on isaEdiBoo.
+							{ isaEdiBoo ? ( // What: Edit Mode Check. Why: Editing saves right away, while creating still has an Items step. How: This picks the "Save" or "Add Items" button based on isaEdiBoo.
 
 
 								<ButBasCom
@@ -2040,7 +2040,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 						This is the list of items that your
 						{ ' ' }{ newNamStr.trim() ? `“${ newNamStr.trim() }”` : 'this picker' }{ /* What: Picker Name Phrase. Why: The hint should name the picker being built, with a plain fallback while the name is empty. How: This renders the trimmed name in curly quotes, or "this picker" when it is blank. */ } picker chooses from.
 						Each time it runs it picks one of these items, following the
-						{ ' ' }&ldquo;{ SED_NAM_OBJ.MOD_DEF_OBJ[ selModStr ].labStr }&rdquo; rule that you chose. You will need
+						{ ' ' }“{ SED_NAM_OBJ.MOD_DEF_OBJ[ selModStr ].labStr }” rule that you chose. You will need
 						to add at least 2 items before you can finish creating this picker. You
 						can always add, edit or remove items later.
 					</p>
@@ -2048,7 +2048,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 					{ selModStr === 'random' && ( // What: Random Note Check. Why: Only Truly Random has literally nothing extra to explain about its own items. How: This renders the note only for that mode.
 
 
-						<p className={ cssModObj.steHinPar }>Because you chose &ldquo;Truly Random&rdquo;, there are no extra controls to tweak for these items since they all have an equal chance of being picked.</p> // What: Step Hint Paragraph Element. Why: A Truly Random picker has no per-item controls, which is worth saying. How: This renders a fixed explanation.
+						<p className={ cssModObj.steHinPar }>Because you chose “Truly Random”, there are no extra controls to tweak for these items since they all have an equal chance of being picked.</p> // What: Step Hint Paragraph Element. Why: A Truly Random picker has no per-item controls, which is worth saying. How: This renders a fixed explanation.
 
 
 					) }
@@ -2056,7 +2056,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 					{ selModStr === 'weighted' && ( // What: Weighted Note Check. Why: Weighted and Dynamic both introduce the per-item weight concept, worth explaining once items are being added. How: This renders the note only for that mode.
 
 
-						<p className={ cssModObj.steHinPar }>Because you chose &ldquo;Weighted&rdquo;, each item also has a weight. A higher weight means an item has a higher chance of being picked. e.g. a w2 item will be picked about twice as often as a w1. Leave them all at w1 for an even start, you can always change these later.</p> // What: Step Hint Paragraph Element. Why: Weighted items carry a weight the user should understand. How: This renders a fixed explanation.
+						<p className={ cssModObj.steHinPar }>Because you chose “Weighted”, each item also has a weight. A higher weight means an item has a higher chance of being picked. e.g. a w2 item will be picked about twice as often as a w1. Leave them all at w1 for an even start, you can always change these later.</p> // What: Step Hint Paragraph Element. Why: Weighted items carry a weight the user should understand. How: This renders a fixed explanation.
 
 
 					) }
@@ -2064,7 +2064,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 					{ selModStr === 'dynamic' && ( // What: Dynamic Note Check. Why: Same reasoning as the Weighted note above, worded to also quote the mode's own live label. How: This renders the note only for that mode.
 
 
-						<p className={ cssModObj.steHinPar }>Because you chose &ldquo;{ SED_NAM_OBJ.MOD_DEF_OBJ[ selModStr ].labStr }&rdquo;, each item also has a weight. A higher weight means an item has a higher chance of being picked. e.g. a w2 item will be picked about twice as often as a w1. Leave them all at w1 for an even start, you can always change these later.</p> // What: Step Hint Paragraph Element. Why: Dynamic items carry a weight plus a drift bonus the user should understand. How: This renders an explanation naming the chosen mode.
+						<p className={ cssModObj.steHinPar }>Because you chose “{ SED_NAM_OBJ.MOD_DEF_OBJ[ selModStr ].labStr }”, each item also has a weight. A higher weight means an item has a higher chance of being picked. e.g. a w2 item will be picked about twice as often as a w1. Leave them all at w1 for an even start, you can always change these later.</p> // What: Step Hint Paragraph Element. Why: Dynamic items carry a weight plus a drift bonus the user should understand. How: This renders an explanation naming the chosen mode.
 
 
 					) }
@@ -2072,7 +2072,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 					{ selModStr === 'ease-up' && ( // What: Ease Up Note Check. Why: Ease Up/Ease Down both introduce the per-item drift-cadence concept, worth explaining once items are being added. How: This renders the note only for that mode.
 
 
-						<p className={ cssModObj.steHinPar }>Because you chose &ldquo;Ease Up&rdquo;, each item gets its own cadence. This is set per item below, since each item might need a different timeout period. For each one you will need to pick a soonest and a latest value, which will be used to determine its new value as it charges towards becoming eligible again.</p> // What: Step Hint Paragraph Element. Why: Ease Up items each need their own timeout band. How: This renders a fixed explanation.
+						<p className={ cssModObj.steHinPar }>Because you chose “Ease Up”, each item gets its own cadence. This is set per item below, since each item might need a different timeout period. For each one you will need to pick a soonest and a latest value, which will be used to determine its new value as it charges towards becoming eligible again.</p> // What: Step Hint Paragraph Element. Why: Ease Up items each need their own timeout band. How: This renders a fixed explanation.
 
 
 					) }
@@ -2080,7 +2080,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 					{ selModStr === 'ease-down' && ( // What: Ease Down Note Check. Why: Same reasoning as the Ease Up note above, worded for discharging instead of charging. How: This renders the note only for that mode.
 
 
-						<p className={ cssModObj.steHinPar }>Because you chose &ldquo;Ease Down&rdquo;, each item gets its own cadence. This is set per item below, since each item might need a different selection period. For each one you will need to pick a soonest and a latest value, which will be used to determine its new value as it discharges towards deselection.</p> // What: Step Hint Paragraph Element. Why: Ease Down items each need their own selection band. How: This renders a fixed explanation.
+						<p className={ cssModObj.steHinPar }>Because you chose “Ease Down”, each item gets its own cadence. This is set per item below, since each item might need a different selection period. For each one you will need to pick a soonest and a latest value, which will be used to determine its new value as it discharges towards deselection.</p> // What: Step Hint Paragraph Element. Why: Ease Down items each need their own selection band. How: This renders a fixed explanation.
 
 
 					) }
@@ -2093,7 +2093,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 						{ pooIteArr.filter( ( iteCurObj ) => iteCurObj.id !== actNewStr ).length === 0 && !actNewStr && ( // What: Empty Pool Check. Why: A pool with no committed items yet (and nothing currently being added) needs its own placeholder message. How: This renders the placeholder only under both conditions.
 
 
-							<div className={ cssModObj.pooEmpDiv }>Nothing here yet. Add at least 2 items that this picker can choose between, so that there&rsquo;s a real choice to make.</div> // What: Pool Empty Div Element. Why: An empty draft pool needs a nudge toward adding items. How: This renders a fixed message.
+							<div className={ cssModObj.pooEmpDiv }>Nothing here yet. Add at least 2 items that this picker can choose between, so that there’s a real choice to make.</div> // What: Pool Empty Div Element. Why: An empty draft pool needs a nudge toward adding items. How: This renders a fixed message.
 
 
 						) }
@@ -2147,14 +2147,14 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 											{ conDelStr === curIteObj.id ? ( // What: Delete Confirm Check. Why: A row pending delete confirmation replaces its own normal content entirely. How: This renders the confirm row while conDelStr matches this item, otherwise the row's real content below.
 
 
-												<div className={` ${ cssModObj.delConDiv }   ${ conLeaStr === curIteObj.id ? cssModObj.delConDivLeaving : '' } `}>{ /* What: Delete Confirm Div Element. Why: The delete question and its Cancel/Delete buttons form one block. How: This wraps delMesSpa and delActDiv. Its leaving modifier slides it back out once the delete is cancelled. */ }
+												<div className={` ${ cssModObj.delConDiv }   ${ conLeaStr === curIteObj.id ? cssModObj.delConDivLeaving : '' } `}>{ /* What: Delete Confirm Div Element. Why: The delete question and its "Cancel"/"Delete" buttons form one block. How: This wraps delMesSpa and delActDiv. Its leaving modifier slides it back out once the delete is cancelled. */ }
 
 
 													<span className={ cssModObj.delMesSpa }>Delete <strong>{ curIteObj.name }</strong>?</span>{ /* What: Delete Message Span Element. Why: The user must see exactly which item they're about to remove from the draft. How: This renders curIteObj.name inside the fixed question text. */ }
 
 
 
-													<div className={ cssModObj.delActDiv }>{ /* What: Delete Actions Div Element. Why: Cancel and Delete need to sit side by side. How: This wraps those two buttons. */ }
+													<div className={ cssModObj.delActDiv }>{ /* What: Delete Actions Div Element. Why: "Cancel" and "Delete" need to sit side by side. How: This wraps those two buttons. */ }
 
 
 														<ButBasCom
@@ -2200,7 +2200,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 													<div className={ cssModObj.pooMetDiv }>{ /* What: Pool Meta Div Element. Why: The optional cadence summary and the optional weight pill sit side by side. How: This wraps both, each independently gated. */ }
 
 
-														{ isaEasBoo && <span className={ cssModObj.pooEasSpa }>{ sooDayNum }&ndash;{ latDayNum } { CAD_NAM_OBJ.uniWorFun( cadCurObj.cadence, latDayNum ) }</span> }{ /* What: Ease Meta Span Check. Why: Only ease-up/ease-down items have a cadence summary worth showing. How: This renders the soonest-latest range, unit-worded per the picker's own cadence, only while isaEasBoo is true. */ }
+														{ isaEasBoo && <span className={ cssModObj.pooEasSpa }>{ sooDayNum }–{ latDayNum } { CAD_NAM_OBJ.uniWorFun( cadCurObj.cadence, latDayNum ) }</span> }{ /* What: Ease Meta Span Check. Why: Only ease-up/ease-down items have a cadence summary worth showing. How: This renders the soonest-latest range, unit-worded per the picker's own cadence, only while isaEasBoo is true. */ }
 
 														{ shoWeiBoo && <span className={ cssModObj.pooWeiSpa }>w{ curIteObj.weight }</span> }{ /* What: Weight Span Check. Why: Only weighted/dynamic items have a weight worth showing. How: This renders the raw weight only while shoWeiBoo is true. */ }
 

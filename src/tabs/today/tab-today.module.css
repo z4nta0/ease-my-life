@@ -2090,7 +2090,7 @@
 
 }
 
-.onbGenSpa { /* What: Onboarding Generate Span. Why: The onboarding card's Generate stand-in is the card's compact main action. How: This drops its height one rhythm step, shrinks its padding and gap, and fills it with the text color. */
+.onbGenSpa { /* What: Onboarding Generate Span. Why: The onboarding card's "Generate" stand-in is the card's compact main action. How: This drops its height one rhythm step, shrinks its padding and gap, and fills it with the text color. */
 
 
 	background    : var( --tex-mai-col );                /* Text Main Color = oklch( 0.17 0.012 250 ) */
@@ -2111,7 +2111,7 @@
 
 }
 
-.genLisSpa { /* What: Generate List Span. Why: The footer's Regenerate stand-in is an outlined action whose count keeps a steady width. How: This gives it a surface fill, a hairline border, and tabular numerals. */
+.genLisSpa { /* What: Generate List Span. Why: The footer's "Regenerate" stand-in is an outlined action whose count keeps a steady width. How: This gives it a surface fill, a hairline border, and tabular numerals. */
 
 
 	background           : var( --bac-sur-col );                            /* Background Surface Color = oklch( 0.975 0.004 240 ) */
@@ -2214,7 +2214,7 @@
 
 }
 
-.conActDiv { /* What: Confirm Actions Div. Why: Cancel and Continue pair up. How: This lines them up in a row. */
+.conActDiv { /* What: Confirm Actions Div. Why: "Cancel" and "Continue" pair up. How: This lines them up in a row. */
 
 
 	display : flex;
