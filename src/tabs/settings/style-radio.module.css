@@ -8,7 +8,7 @@
  * Styles for StyRadCom, the radio list behind Appearance's Picker animation
  * and Completion celebration pickers. It reuses the look of the Data tab's
  * picker-mode selector: full-bleed rows split by dividers, each with a dot,
- * a name, and an optional Preview button. The selected row gets an accent
+ * a name, and an optional "Preview" button. The selected row gets an accent
  * tint and left bar, and its hint glides open on a slow grid-row transition
  * while it fades and drops in.
  *
@@ -68,7 +68,7 @@
 
 /* #region modOptLab */
 
-.modOptLab { /* What: Mode Option Label. Why: Each option is one clickable full-width row, divided from the next. How: This lays out the dot, text, and Preview button in a padded row with a bottom divider and a background fade, and eases its focus ring in. */
+.modOptLab { /* What: Mode Option Label. Why: Each option is one clickable full-width row, divided from the next. How: This lays out the dot, text, and "Preview" button in a padded row with a bottom divider and a background fade, and eases its focus ring in. */
 
 
 	align-items    : flex-start;

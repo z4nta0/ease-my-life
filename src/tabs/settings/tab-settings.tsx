@@ -249,7 +249,7 @@ type LwcProTyp = { className : string, 'data-element-name-hook' : string, labTex
  *                                       identity hook, forwarded onto it.
  * @param props.labTexStr              - Label Text String: The document's
  *                                       name.
- * @param props.onClick                - On Click: Called when View is pressed.
+ * @param props.onClick                - On Click: Called when "View" is pressed.
  * @param props.subTexStr              - Sub Text String: What the document
  *                                       covers.
  *

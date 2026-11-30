@@ -321,7 +321,7 @@ const sedPicFun = ( staAppObj : StaAppTyp, actStoObj : ActStoTyp ) : void => { /
 		const copIdeStr = helIdeFun( curPicObj.id ); // What: Copy Identifier String. Why: The copy must live in help mode's own hlp_-prefixed ID namespace, never the real onboarding sample's own ID. How: This prefixes curPicObj's own ID via helIdeFun.
 
 
-		if ( staAppObj.pickers.some( ( curExiObj ) => curExiObj.id === copIdeStr ) ) return; // What: Existing Copy Guard. Why: Re-toggling help mode on and off repeatedly must not create duplicate-id pickers. How: This bails out of this entry's own iteration when a picker already carries copIdeStr as its own ID.
+		if ( staAppObj.pickers.some( ( curExiObj ) => curExiObj.id === copIdeStr ) ) return; // What: Existing Copy Guard. Why: Re-toggling help mode on and off repeatedly must not create duplicate-ID pickers. How: This bails out of this entry's own iteration when a picker already carries copIdeStr as its own ID.
 
 
 
@@ -345,7 +345,7 @@ const sedPicFun = ( staAppObj : StaAppTyp, actStoObj : ActStoTyp ) : void => { /
 	[ ...EXT_PIC_ARR, PIC_GAT_OBJ ].forEach( ( curPicObj ) => { // What: Help-Only Picker Loop. Why: The extra picker-mode examples and the conditional-gated example are help-only, with no onboarding-sample counterpart to copy. How: This iterates EXT_PIC_ARR plus PIC_GAT_OBJ, adding each one directly under its own already-hlp_-prefixed ID.
 
 
-		if ( staAppObj.pickers.some( ( curExiObj ) => curExiObj.id === curPicObj.id ) ) return; // What: Existing Picker Guard. Why: Re-toggling help mode on and off repeatedly must not create duplicate-id pickers. How: This bails out of this entry's own iteration when a picker already carries curPicObj's own ID.
+		if ( staAppObj.pickers.some( ( curExiObj ) => curExiObj.id === curPicObj.id ) ) return; // What: Existing Picker Guard. Why: Re-toggling help mode on and off repeatedly must not create duplicate-ID pickers. How: This bails out of this entry's own iteration when a picker already carries curPicObj's own ID.
 
 
 
@@ -391,7 +391,7 @@ const sedTasFun = ( staAppObj : StaAppTyp, actStoObj : ActStoTyp ) : void => { /
 	TAS_SAM_ARR.forEach( ( curTasObj ) => { // What: Task Sample Seed Loop. Why: Every entry in TAS_SAM_ARR needs its own guarded add. How: This iterates TAS_SAM_ARR, adding each entry not already present.
 
 
-		if ( staAppObj.tasks.some( ( curExiObj ) => curExiObj.id === curTasObj.id ) ) return; // What: Existing Task Guard. Why: Re-toggling help mode on and off repeatedly must not create duplicate-id tasks. How: This bails out of this entry's own iteration when a task already carries curTasObj's own ID.
+		if ( staAppObj.tasks.some( ( curExiObj ) => curExiObj.id === curTasObj.id ) ) return; // What: Existing Task Guard. Why: Re-toggling help mode on and off repeatedly must not create duplicate-ID tasks. How: This bails out of this entry's own iteration when a task already carries curTasObj's own ID.
 
 
 

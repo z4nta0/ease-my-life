@@ -244,7 +244,7 @@ function HolEdiCom ( { actStoObj, staAppObj } : HecProTyp ) : React.JSX.Element 
 
 								data-element-name-hook='togSwiBut'
 
-								aria-label={ `${ holEnaBoo ? 'Disable' : 'Enable' } ${ holCurObj.namStr }` } // What: Switch Label. Why: The accessible name should say what pressing the switch does. How: This reads Disable while the holiday is enabled and Enable while it is off.
+								aria-label={ `${ holEnaBoo ? 'Disable' : 'Enable' } ${ holCurObj.namStr }` } // What: Switch Label. Why: The accessible name should say what pressing the switch does. How: This reads "Disable" while the holiday is enabled and "Enable" while it is off.
 								aria-pressed={ holEnaBoo }
 
 								onClick={ () => actStoObj.togHolFun( holCurObj.keyStr ) }
