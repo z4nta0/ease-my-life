@@ -87,8 +87,8 @@ test( 'a theme choice saves and fades the page', async ( { page : curPagObj } ) 
 test( 'celebration and pick animation choices save', async ( { page : curPagObj } ) => { // What: Animation Choice Test. Why: Both animation choices must save. How: This picks a different option in each and waits for IndexedDB to hold both.
 
 
-	await curPagObj.locator( '[data-element-name-hook~="celStyDiv"]' ).getByText( 'Ripple', { exact : true } ).click();    // What: Celebration Choice Call. Why: Ripple replaces the backup's confetti, and its radio is hidden inside the row's label. How: This clicks the row's name, which checks the radio.
-	await curPagObj.locator( '[data-element-name-hook~="picAniDiv"]' ).getByText( 'Spotlight', { exact : true } ).click(); // What: Pick Animation Choice Call. Why: Spotlight replaces the backup's reel, and its radio is hidden inside the row's label. How: This clicks the row's name, which checks the radio.
+	await curPagObj.locator( '[data-element-name-hook~="celStyDiv"]' ).getByText( 'Ripple', { exact : true } ).click();    // What: Celebration Choice Call. Why: "Ripple" replaces the backup's confetti, and its radio is hidden inside the row's label. How: This clicks the row's name, which checks the radio.
+	await curPagObj.locator( '[data-element-name-hook~="picAniDiv"]' ).getByText( 'Spotlight', { exact : true } ).click(); // What: Pick Animation Choice Call. Why: "Spotlight" replaces the backup's reel, and its radio is hidden inside the row's label. How: This clicks the row's name, which checks the radio.
 
 	await waiStaFun( curPagObj, ( staAppObj ) => staAppObj.appearance.completionStyle === 'ripple' && staAppObj.appearance.pickAnim === 'spotlight', 'animation choices saved' ); // What: Choice Save Wait. Why: Both choices must reach storage. How: This waits for them.
 
@@ -100,7 +100,7 @@ test( 'celebration and pick animation choices save', async ( { page : curPagObj 
 test( 'the tab bar moves to the side', async ( { page : curPagObj } ) => { // What: Placement Test. Why: The tab bar's placement must save and apply. How: This picks "Side" and checks the app root's placement and the saved setting.
 
 
-	await curPagObj.locator( '[data-element-name-hook~="segConDiv"][aria-label="Tab bar placement"]' ).getByRole( 'button', { exact : true, name : 'Side' } ).click(); // What: Side Click Call. Why: Side is a different placement. How: This clicks it.
+	await curPagObj.locator( '[data-element-name-hook~="segConDiv"][aria-label="Tab bar placement"]' ).getByRole( 'button', { exact : true, name : 'Side' } ).click(); // What: Side Click Call. Why: "Side" is a different placement. How: This clicks it.
 
 	await waiStaFun( curPagObj, ( staAppObj ) => staAppObj.appearance.tabPlacement === 'side', 'placement saved' ); // What: Placement Save Wait. Why: The placement must reach storage. How: This waits for it.
 
