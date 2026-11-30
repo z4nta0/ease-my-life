@@ -961,7 +961,6 @@
 }
 
 
-
 /* #region appConMai */
 
 .appConMai { /* What: App Content Main. Why: The active tab scrolls in its own area, with side padding each layout can change, clipped horizontally so the background flourish's edge glyphs never scroll it sideways. How: This fills the remaining space, pads it from --mai-hor-pad, scrolls vertically, and eases padding changes between layouts. */
