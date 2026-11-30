@@ -293,7 +293,7 @@ test.beforeEach( async ( { page : curPagObj } ) => { // What: Setup Hook. Why: E
 
 
 					configurable : true, // What: Configurable Flag. Why: The test must swap the property in. How: This lets it be redefined.
-					set () {}             // What: Discarding Setter. Why: The app's handler must never run. How: This ignores what the app assigns.
+					set () {}            // What: Discarding Setter. Why: The app's handler must never run. How: This ignores what the app assigns.
 
 
 				} );
