@@ -517,12 +517,12 @@ type GtcProTyp = { actIdeStr : string, actStoObj : ActStoTyp, onBacTouFun? : ( c
  *   click, this polls (every animation frame) until an element matching this
  *   selector actually appears, then advances. For a click that kicks off
  *   something ASYNC whose result IS the next step's own target, e.g. the
- *   Pickers tour's "Manual Generation" step, where clicking "Pick One" starts a
- *   multi-second spin animation and the "Send to Today" button (the next step's
- *   target) does not exist until it resolves; advancing on the usual immediate
- *   timer would move the step index forward before that target exists, so the
- *   tour would render a bare dim with no coach at all for however long the
- *   wait takes.
+ *   Pickers tour's "Manual Generation" step, where clicking "Pick One" starts
+ *   a multi-second spin animation and the "Send to Today" button (the next
+ *   step's target) does not exist until it resolves; advancing on the usual
+ *   immediate timer would move the step index forward before that target
+ *   exists, so the tour would render a bare dim with no coach at all for
+ *   however long the wait takes.
  *
  * - `bacBoo` (Boolean): Whether to show the Back button.
  *

@@ -175,16 +175,16 @@ type RecBoxTyp = { height : number, width : number, x : number, y : number }; //
  * advSteFun = Advance Step Function
  *
  * @summary
- * Tries to move the current step on: an enabled "Next", "Done", or "Dismiss" button
- * first, then the spotlight's center, then the center of each clickable
+ * Tries to move the current step on: an enabled "Next", "Done", or "Dismiss"
+ * button first, then the spotlight's center, then the center of each clickable
  * element showing inside the spotlight, skipping any covered by something
  * else, such as the coach card. The spotlight follows its target every frame,
- * which can still be moving as a step begins (a form shrinking while an
- * editor collapses), so the rects are measured once the spotlight has held
- * still for three frames with no animation playing, or after two seconds. The
- * button and the center get five seconds each, since a click step can wait on
- * an animation or a new target before advancing, and each further element gets
- * a second and a half. Off-target clicks are blocked by the tour's own click
+ * which can still be moving as a step begins (a form shrinking while an editor
+ * collapses), so the rects are measured once the spotlight has held still for
+ * three frames with no animation playing, or after two seconds. The button and
+ * the center get five seconds each, since a click step can wait on an
+ * animation or a new target before advancing, and each further element gets a
+ * second and a half. Off-target clicks are blocked by the tour's own click
  * guard, so a wrong guess does nothing. Returns whether the step advanced.
  *
  * @author z4nta0 <https://github.com/z4nta0>

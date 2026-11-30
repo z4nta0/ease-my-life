@@ -1523,7 +1523,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 				};
 
 
-				const eliIteArr = staAppObj.items.filter( isaEliFun ).sort( ordIteFun ); // What: Eligible Item Array. Why: This is the actual candidate pool re-roll cycles through; deterministic order (value desc, then oldest lastPicked, then id) is stable since done-gating freezes values between rolls. How: This filters with isaEliFun and sorts with ordIteFun.
+				const eliIteArr = staAppObj.items.filter( isaEliFun ).sort( ordIteFun ); // What: Eligible Item Array. Why: This is the actual candidate pool re-roll cycles through; deterministic order (value desc, then oldest lastPicked, then ID) is stable since done-gating freezes values between rolls. How: This filters with isaEliFun and sorts with ordIteFun.
 
 
 				if ( eliIteArr.length >= 2 ) { // What: Enough Candidates Guard. Why: Fewer than 2 eligible candidates leaves nothing to cycle to, so this is a safe no-op rather than a real error case. How: This only proceeds once eliIteArr has at least 2 entries.
@@ -2424,7 +2424,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 		const dowTodNum = genNowObj.getDay();                                                       // What: Day-Of-Week Today Number. Why: A picker's own daysOfWeek gate is checked against this. How: This reads genNowObj.getDay().
 		const holTodBoo = HOL_NAM_OBJ.holDatFun( staAppObj.holidays, genNowObj );                   // What: Holiday Today Boolean. Why: A picker's own skipHolidays gate is checked against this. How: This calls HOL_NAM_OBJ.holDatFun with staAppObj.holidays and genNowObj.
 		const conAllArr = actStoObj.resConFun() || staAppObj.conditionals;                          // What: Conditional All Array. Why: Phase A resolves every conditional's own `triggered` for today up front, before the per-picker loop below needs to read it. How: This calls actStoObj.resConFun, falling back to staAppObj.conditionals.
-		const conIdeMap = new Map( conAllArr.map( ( curConObj ) => [ curConObj.id, curConObj ] ) ); // What: Conditional Identifier Map. Why: The per-picker loop below needs a fast lookup from a picker's own conditionalId to its resolved conditional. How: This maps conAllArr down to an id-keyed Map.
+		const conIdeMap = new Map( conAllArr.map( ( curConObj ) => [ curConObj.id, curConObj ] ) ); // What: Conditional Identifier Map. Why: The per-picker loop below needs a fast lookup from a picker's own conditionalId to its resolved conditional. How: This maps conAllArr down to an ID-keyed Map.
 		const exiPicMap = new Map();                                                                // What: Existing Picker Map. Why: Existing live pick/charging entries are the source of truth for cadence carry/suppress decisions, since they persist across days until a regenerate. How: This is populated by the loop just below.
 
 

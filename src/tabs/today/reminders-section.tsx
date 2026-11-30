@@ -7,10 +7,10 @@ import cssModObj from './reminders-section.module.css'; // What: CSS Module Obje
 import React     from 'react';                          // What: React. Why: The components use React's own APIs directly (hooks, Fragment, and types). How: This is used directly (React.useEffect, for one) instead of importing individual named hooks.
 
 
-import { ButBasCom    } from '../../ui/button.tsx';                 // What: Button Base Component. Why: The quick-add form and each reminder card's own actions need consistently-styled buttons. How: This is rendered by RemSecCom for its buttons, such as the quick-add form's Add.
+import { ButBasCom    } from '../../ui/button.tsx';                 // What: Button Base Component. Why: The quick-add form and each reminder card's own actions need consistently-styled buttons. How: This is rendered by RemSecCom for its buttons, such as the quick-add form's "Add".
 import { ColDisCom    } from '../../ui/collapse.tsx';               // What: Collapse Disclosure Component. Why: Panels that open and close in place need to animate instead of snapping. How: This wraps the day-log panel, for one, in RemSecCom, driven by its own open state.
 import { durMilFun    } from '../../utils/rhythm.ts';               // What: Duration Millisecond Function. Why: Timers that wait on a CSS animation must end with it. How: This returns a duration step's length in milliseconds, matching the stylesheet's own --dur-* tokens.
-import { EdiFooCom    } from '../../ui/editor-footer.tsx';          // What: Editor Footer Component. Why: A saved reminder's inline editor ends with the shared Delete/Cancel/Save row. How: This is rendered at the bottom of InlEdiCom.
+import { EdiFooCom    } from '../../ui/editor-footer.tsx';          // What: Editor Footer Component. Why: A saved reminder's inline editor ends with the shared "Delete"/"Cancel"/"Save" row. How: This is rendered at the bottom of InlEdiCom.
 import { emlTouObj    } from '../../state/tour-bus.ts';             // What: Ease-My-Life Tour Object. Why: A reminder mini-tour publishes prefill data and reads the live draft's own repeat kind through this shared bus. How: This is read via .get() in staAddFun and written to via .set() below.
 import { IcoSvgCom    } from '../../ui/icon.tsx';                   // What: Icon SVG Component. Why: The reminder cards' and header's icon buttons need recognizable glyphs. How: This is rendered throughout RemCarCom and RemSecCom.
 import { InfTipCom    } from '../../ui/info-tip.tsx';               // What: Info Tip Component. Why: A disabled add control still needs to explain why it can't be clicked while a mini-tour checklist is in progress. How: This stands in for the add button in RemSecCom, wrapping its plus icon, while a tutorial is in progress.
@@ -120,7 +120,7 @@ function InlEdiCom ( { draTasObj, onCloEdiFun, onDelTasFun, onPatTasFun, onSavTa
 				onCanTasFun={ onCloEdiFun }
 				onDelTasFun={ onDelTasFun }
 				onDonTasFun={ onSavTasFun }
-			/>{ /* What: Editor Footer Component. Why: This is the shared Cancel/Save/Delete footer. How: Cancel just closes, dropping the draft; Save commits it through onSavTasFun. */ }
+			/>{ /* What: Editor Footer Component. Why: This is the shared "Cancel"/"Save"/"Delete" footer. How: "Cancel" just closes, dropping the draft; "Save" commits it through onSavTasFun. */ }
 
 
 		</div>
@@ -1015,7 +1015,7 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 
 
 
-	const cmtAddFun = () => { // What: Commit Add Function. Why: This is the quick-add form's own Save action, creating the real reminder (or updating an existing one, for a re-run mini-tour) from draTasObj. How: This validates the name, resolves a possible existing sample-linked task, then stages a close animation before committing.
+	const cmtAddFun = () => { // What: Commit Add Function. Why: This is the quick-add form's own "Add" action, creating the real reminder (or updating an existing one, for a re-run mini-tour) from draTasObj. How: This validates the name, resolves a possible existing sample-linked task, then stages a close animation before committing.
 
 
 		if ( !draTasObj ) return; // What: No Draft Guard. Why: There is nothing to commit while no quick-add draft is open. How: This bails out of the commit when draTasObj is null.
@@ -1400,7 +1400,7 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 							className={ cssModObj.inlEdiDiv }
 
 							data-element-name-hook='inlEdiDiv'
-						>{ /* What: Inline Editor Div Element. Why: The schedule editor and its own footer need to sit together, same layout as InlEdiCom's own root. How: This renders SchEdiCom against draTasObj, then its own Cancel/Add footer. Its data-element-name-hook is read by help mode and the test suites. */ }
+						>{ /* What: Inline Editor Div Element. Why: The schedule editor and its own footer need to sit together, same layout as InlEdiCom's own root. How: This renders SchEdiCom against draTasObj, then its own "Cancel"/"Add" footer. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
 							<SchEdiCom
@@ -1418,7 +1418,7 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 								className={ cssModObj.ediFooDiv }
 
 								data-element-name-hook='ediFooDiv'
-							>{ /* What: Editor Footer Div Element. Why: Cancel and Add read as a pair, matching EdiFooCom's own plain-footer shape. How: This wraps both ButBasCom elements below. Its data-element-name-hook is read by help mode. */ }
+							>{ /* What: Editor Footer Div Element. Why: "Cancel" and "Add" read as a pair, matching EdiFooCom's own plain-footer shape. How: This wraps both ButBasCom elements below. Its data-element-name-hook is read by help mode. */ }
 
 
 								<ButBasCom
@@ -1627,7 +1627,7 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 
 
 
-												<div className={ cssModObj.skiActDiv }>{ /* What: Skip Actions Div Element. Why: Cancel and Confirm read as a pair. How: This wraps both ButBasCom elements below. */ }
+												<div className={ cssModObj.skiActDiv }>{ /* What: Skip Actions Div Element. Why: "Cancel" and "Confirm" read as a pair. How: This wraps both ButBasCom elements below. */ }
 
 
 													<ButBasCom

@@ -61,7 +61,7 @@ type ImcProTyp = { begLabStr? : string, icoTopEle : React.ReactNode, onBegTouFun
  * @author z4nta0 <https://github.com/z4nta0>
  *
  * @param props.begLabStr   - Begin Label String: The primary button's own
- *                            visible text; defaults to 'Get started'.
+ *                            visible text; defaults to "Get started".
  * @param props.icoTopEle   - Icon Top Element: The icon or glyph node rendered
  *                            above the title, typically an <IcoSvgCom /> or an
  *                            inline <svg>.
@@ -83,7 +83,7 @@ type ImcProTyp = { begLabStr? : string, icoTopEle : React.ReactNode, onBegTouFun
  *                            button's own visible text; defaults to "I've
  *                            used Ease My Life before".
  * @param props.skiLabStr   - Skip Label String: The secondary button's own
- *                            visible text; defaults to 'Skip'.
+ *                            visible text; defaults to "Skip".
  * @param props.titHeaStr   - Title Heading String: The modal's own heading
  *                            text, used as both the visible <h2> and the
  *                            dialog's own aria-label.

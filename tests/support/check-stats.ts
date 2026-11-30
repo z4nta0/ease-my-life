@@ -19,7 +19,7 @@ import type { StaAppTyp } from '../../src/core/data-model.ts'; // What: State Ap
  * @summary
  * Recomputes, from the raw logs, the figures the Stats tab shows, so the
  * simulation can compare them with what's on screen. A range keeps rows
- * dated within the last N days, today included, or every row for All Time.
+ * dated within the last N days, today included, or every row for "All Time".
  *
  * Pick figures count the pick log's rows that weren't re-rolled away or
  * skipped, for pickers that aren't hidden, done or not: items done, the
@@ -77,8 +77,8 @@ type ExpStaTyp = { // What: Expected Stats Type. Why: The simulation compares ea
  *
  * @param staAppObj - State App Object: {@link staStaObj}
  * @param todIsoStr - Today ISO String: {@link lasDayStr}
- * @param ranDayNum - Range Day Number: The range in days, or null for All
- *                    Time.
+ * @param ranDayNum - Range Day Number: The range in days, or null for "All
+ *                    Time".
  *
  * @returns The expected figures.
  *
@@ -94,7 +94,7 @@ const expStaFun = ( staAppObj : StaAppTyp, todIsoStr : string, ranDayNum : numbe
 
 	// #region Range Filters And Day Aggregates
 
-	const cutIsoStr = ranDayNum === null ? '' : addDayFun( todIsoStr, -( ranDayNum - 1 ) );                                          // What: Cut ISO String. Why: A range keeps rows from its first day on. How: This is that day, or empty for All Time.
+	const cutIsoStr = ranDayNum === null ? '' : addDayFun( todIsoStr, -( ranDayNum - 1 ) );                                          // What: Cut ISO String. Why: A range keeps rows from its first day on. How: This is that day, or empty for "All Time".
 	const hidPicSet = new Set( staAppObj.pickers.filter( ( curPicObj ) => curPicObj.hidden ).map( ( curPicObj ) => curPicObj.id ) ); // What: Hidden Picker Set. Why: Hidden pickers' rows don't count. How: This collects their IDs.
 	const hidTasSet = new Set( staAppObj.tasks.filter( ( curTasObj ) => curTasObj.hidden ).map( ( curTasObj ) => curTasObj.id ) );   // What: Hidden Task Set. Why: Hidden reminders' completions don't count. How: This collects their IDs.
 	const dayAggMap = new Map< string, { donNum : number, totNum : number } >();                                                     // What: Day Aggregate Map. Why: Full days and the streak are per-day figures. How: This collects each day's done and total counts.

@@ -15,7 +15,7 @@ import { DAY_ABB_ARR  } from '../../utils/date.ts';          // What: Day Abbrev
 import { DAY_FUL_ARR  } from '../../utils/date.ts';          // What: Day Full Array. Why: The weekday selects and the cadence summary name a weekday in full. How: This is mapped to one option per weekday and indexed by a weekday number.
 import { dimCouFun    } from '../../utils/date.ts';          // What: Days-In-Month Count Function. Why: The yearly day select needs the length of its anchor month, counting February as 29 days. How: This is called with a year and 1-based month.
 import { durMilFun    } from '../../utils/rhythm.ts';        // What: Duration Millisecond Function. Why: Timers that wait on a CSS animation must end with it. How: This returns a duration step's length in milliseconds, matching the stylesheet's own --dur-* tokens.
-import { FilButCom    } from '../../ui/fill-button.tsx';     // What: Fill Button Component. Why: An ease-up or ease-down picker's Item Controls need a Fill or Refill-all control. How: This is rendered inside PicConCom's Item Controls group.
+import { FilButCom    } from '../../ui/fill-button.tsx';     // What: Fill Button Component. Why: An ease-up or ease-down picker's Item Controls need a "Fill" or "Refill all" control. How: This is rendered inside PicConCom's Item Controls group.
 import { IcoSvgCom    } from '../../ui/icon.tsx';            // What: Icon SVG Component. Why: PicConCom's own buttons and rows need recognizable glyphs. How: This is rendered throughout PicConCom.
 import { InfTipCom    } from '../../ui/info-tip.tsx';        // What: Info Tip Component. Why: A disabled control or a truncated label still needs to explain itself on demand. How: This wraps those controls throughout PicConCom.
 import { MON_ABB_ARR  } from '../../utils/date.ts';          // What: Month Abbreviation Array. Why: The yearly month selects need a short label per month. How: This is mapped to one option per month.
@@ -23,12 +23,12 @@ import { MON_FUL_ARR  } from '../../utils/date.ts';          // What: Month Full
 import { motEasFun    } from '../../utils/motion.ts';        // What: Motion Easing Function. Why: Element.animate curves should match the stylesheet. How: This reads a --mot-*-eas token as a CSS easing string.
 import { norGroFun    } from '../../core/pickers.ts';        // What: Normalize Group Function. Why: A newly-typed picker group needs the same tidy-casing rule picker names already use. How: This is called when committing PicConCom's own "+ New Group" inline input.
 import { ordSufFun    } from '../../utils/date.ts';          // What: Ordinal Suffix Function. Why: Schedule summaries read days as ordinals like 1st or 22nd. How: This is called with the day number.
-import { PIC_NAM_OBJ  } from '../../core/pickers.ts';        // What: Pickers Namespace Object. Why: The Fill and Refill summary counts items short of the shared full-charge ceiling when the picker has no threshold of its own. How: This reads PIC_NAM_OBJ.THR_VAL_NUM.
+import { PIC_NAM_OBJ  } from '../../core/pickers.ts';        // What: Pickers Namespace Object. Why: The "Fill" and "Refill" summary counts items short of the shared full-charge ceiling when the picker has no threshold of its own. How: This reads PIC_NAM_OBJ.THR_VAL_NUM.
 import { redMotFun    } from '../../utils/motion.ts';        // What: Reduced Motion Function. Why: A user who prefers reduced motion shouldn't see the group pills glide. How: This is checked before the pill tween.
 import { scrBehFun    } from '../../utils/motion.ts';        // What: Scroll Behavior Function. Why: The scrollTo calls here should jump instead of glide for a user who prefers reduced motion. How: This is called for each scrollTo call's behavior.
 import { SED_NAM_OBJ  } from '../../state/seed.ts';          // What: Seed Namespace Object. Why: Every picker mode's own label and hint text comes from this shared catalog. How: This is read (MOD_DEF_OBJ) in PicConCom for the mode radio group.
 import { togFadFun    } from '../../ui/edge-fade.ts';        // What: Toggle Fade Function. Why: Every scrolling rail in this file hides each edge fade once that edge is reached. How: This is called by each rail's own scroll and resize handlers.
-import { UnmWatCom    } from './unmount-watcher.ts';         // What: Unmount Watcher Component. Why: Controls that close without Save still keep their edits. How: This is rendered at the end of PicConCom's body with cmtPicFun.
+import { UnmWatCom    } from './unmount-watcher.ts';         // What: Unmount Watcher Component. Why: Controls that close without "Save" still keep their edits. How: This is rendered at the end of PicConCom's body with cmtPicFun.
 import { useFliRaiFun } from '../../ui/flip-rail.ts';        // What: Use Flip Rail Function. Why: The conditional rail's pinned pill should glide to the front instead of snapping. How: This is called once with the rail ref and a trigger key.
 import { WeeChiCom    } from '../../ui/weekday-chips.tsx';   // What: Weekday Chip Component. Why: PicConCom's own Days control needs a weekday multi-select. How: This is rendered inside PicConCom's "When it runs" group.
 
@@ -52,8 +52,8 @@ import type { PicRcdTyp } from '../../core/data-model.ts'; // What: Picker Recor
  * @summary
  * A Data tab picker card's own Controls body, its groups of settings, such as
  * how the picker picks (its mode). Every field edits a local draft, committed
- * on Save or when Controls closes and dropped on Cancel, and a brand-new draft
- * picker gets a no-Delete footer.
+ * on "Save" or when "Controls" closes and dropped on "Cancel", and a
+ * brand-new draft picker gets a no-"Delete" footer.
  *
  * Sections:
  *  - Components
@@ -299,14 +299,15 @@ type PccProTyp = { actStoObj : ActStoTyp, allGroArr : string[], conIteArr? : Con
  * @summary
  * A picker's own "how it picks / when it runs / item controls" body, rendered
  * only while the Controls disclosure is open. Every field edits a local draft
- * of the picker, plus any pending Fill all, so nothing reaches the picker
- * until Controls is saved or closed: Cancel and Delete drop the draft, while
- * Save, or Controls closing any other way (collapsing, a tab switch), commits
- * it through savEdiFun, the Pickers tab's own edit save, which also resets the
- * items when the type changes. A brand-new draft picker (started by
- * TabDatCom's own "Create Picker" button) swaps the normal Delete/Cancel/Save
- * footer for a no-Delete Cancel/Add-Items-then-Save one, mirrors each change
- * up through onPatNewFun, and hands its draft to onSavNewFun to create.
+ * of the picker, plus any pending "Fill all", so nothing reaches the picker
+ * until "Controls" is saved or closed: "Cancel" and "Delete" drop the draft,
+ * while "Save", or "Controls" closing any other way (collapsing, a tab
+ * switch), commits it through savEdiFun, the Pickers tab's own edit save,
+ * which also resets the items when the type changes. A brand-new draft picker
+ * (started by TabDatCom's own "Create Picker" button) swaps the normal
+ * "Delete"/"Cancel"/"Save" footer for a no-"Delete"
+ * "Cancel"/"Add Items"-then-"Save" one, mirrors each change up through
+ * onPatNewFun, and hands its draft to onSavNewFun to create.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -350,7 +351,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 	// #region Picker Draft
 
 	const [ draPicObj, setDraPicObj ] = React.useState( () => ( { ...picDatObj, includeInDaily : incDaiBoo } ) ); // What: Draft Picker Object And Setter. Why: Every Controls field edits this local copy, so nothing reaches the picker until Controls is saved or closed. How: This starts as a copy of the picker plus its current daily-generator membership.
-	const [ filAllBoo, setFilAllBoo ] = React.useState( false );                                                  // What: Fill All Boolean And Setter. Why: A Fill all or Refill all press is part of the draft too, applied to the items only when the draft is committed. How: This flips true on that press.
+	const [ filAllBoo, setFilAllBoo ] = React.useState( false );                                                  // What: Fill All Boolean And Setter. Why: A "Fill all" or "Refill all" press is part of the draft too, applied to the items only when the draft is committed. How: This flips true on that press.
 
 	const oriPicRef = React.useRef( { ...picDatObj, includeInDaily : incDaiBoo } ); // What: Original Picker Reference. Why: Closing an untouched Controls must not rewrite the picker at all. How: This keeps the draft's starting copy to compare against.
 	const hanCloRef = React.useRef( false );                                        // What: Handled Close Reference. Why: A Controls already saved, cancelled, or deleted must not commit again when it unmounts. How: This flips true on any of those.
@@ -401,7 +402,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 	// #region Fill Summary
 
-	const isaEasBoo = draPicObj.mode === 'ease-up' || draPicObj.mode === 'ease-down';                                                                            // What: Is-An Ease Boolean. Why: Item Controls' own Fill/Refill row below only applies to an ease-mode picker. How: This is true whenever draPicObj.mode is 'ease-up' or 'ease-down'.
+	const isaEasBoo = draPicObj.mode === 'ease-up' || draPicObj.mode === 'ease-down';                                                                            // What: Is-An Ease Boolean. Why: Item Controls' own "Fill"/"Refill" row below only applies to an ease-mode picker. How: This is true whenever draPicObj.mode is 'ease-up' or 'ease-down'.
 	const isaDowBoo = draPicObj.mode === 'ease-down'; // What: Is-A Down Boolean. Why: Ease-up and ease-down share most UI but need opposite Fill/Refill wording. How: This is true only for 'ease-down'.
 	const notFulNum = filAllBoo ? 0 : picIteArr.filter( ( iteCurObj ) => ( iteCurObj.value ?? 0 ) < ( draPicObj.threshold ?? PIC_NAM_OBJ.THR_VAL_NUM ) ).length; // What: Not Full Number. Why: The Fill/Refill row's own summary needs to know how many items still aren't at full charge. How: This counts none once Fill all is pending in the draft, otherwise every item whose own value falls short of the picker's own threshold.
 
@@ -1774,7 +1775,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 
-			<div className={` ${ cssModObj.conGroDiv }   ${ cssModObj.conGroDivItems } `}>{ /* What: Controls Group Div Element. Why: Avoid-duplicates and Fill/Refill both act on this picker's ITEMS rather than its own type or schedule, so they get their own group, which the Items modifier class styles. How: This wraps the subhead, the avoid-duplicates row, and the Fill/Refill row below. */ }
+			<div className={` ${ cssModObj.conGroDiv }   ${ cssModObj.conGroDivItems } `}>{ /* What: Controls Group Div Element. Why: Avoid-duplicates and "Fill"/"Refill" both act on this picker's ITEMS rather than its own type or schedule, so they get their own group, which the Items modifier class styles. How: This wraps the subhead, the avoid-duplicates row, and the "Fill"/"Refill" row below. */ }
 
 
 				<div className={ cssModObj.conSubDiv }>Item Controls</div>{ /* What: Controls Subhead Div Element. Why: Every Controls group needs its own labeled subhead. How: This renders the literal text "Item Controls". */ }
@@ -1831,7 +1832,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 						data-ease-down-active={ isaDowBoo || undefined } // What: Ease Down Active Attribute. Why: Help mode finds this section as the ease-down one without reading its classes. How: This is present only while isaDowBoo is true, since undefined drops the attribute entirely.
 						data-ease-up-active={ !isaDowBoo || undefined } // What: Ease Up Active Attribute. Why: Help mode finds this section as the ease-up one without reading its classes. How: This is present only while isaDowBoo is false, since undefined drops the attribute entirely.
 						data-element-name-hook='easConDiv'
-					>{ /* What: Ease Config Div Element. Why: Help mode gives this section mode-specific copy (Fill vs. Refill), telling the two apart by its ease-up/ease-down state attributes. How: This wraps whichever of the 2 mode-specific rows below matches draPicObj.mode. Its data-element-name-hook is read by help mode. */ }
+					>{ /* What: Ease Config Div Element. Why: Help mode gives this section mode-specific copy ("Fill" vs. "Refill"), telling the two apart by its ease-up/ease-down state attributes. How: This wraps whichever of the 2 mode-specific rows below matches draPicObj.mode. Its data-element-name-hook is read by help mode. */ }
 
 
 						{ draPicObj.mode === 'ease-up' && ( // What: Ease Up Check. Why: Only ease-up gets the "Fill" wording and action. How: This renders the Fill row only while draPicObj.mode is 'ease-up'.
@@ -1921,7 +1922,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 				className={ cssModObj.picFooDiv }
 
 				data-element-name-hook='picFooDiv'
-			>{ /* What: Picker Footer Div Element. Why: Delete/Cancel/Save (or the new-draft Cancel/Add-Items/Save variant) needs its own bottom group. How: This renders whichever of the 3 footer states below matches conDelBoo/isaNewBoo. Its data-element-name-hook is read by help mode and the test suites. */ }
+			>{ /* What: Picker Footer Div Element. Why: "Delete"/"Cancel"/"Save" (or the new-draft "Cancel"/"Add Items"/"Save" variant) needs its own bottom group. How: This renders whichever of the 3 footer states below matches conDelBoo/isaNewBoo. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
 				{ conDelBoo ? ( // What: Confirm Delete Check. Why: A real picker's Delete morphs the footer into an inline confirm before actually deleting. How: This renders the confirm row while conDelBoo is true.
@@ -2027,7 +2028,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 					</div>
 
 
-				) : ( // What: Normal Footer Check. Why: An existing, non-draft picker gets the full Delete/Cancel/Save footer. How: This is the fallback branch once neither conDelBoo nor isaNewBoo applies.
+				) : ( // What: Normal Footer Check. Why: An existing, non-draft picker gets the full "Delete"/"Cancel"/"Save" footer. How: This is the fallback branch once neither conDelBoo nor isaNewBoo applies.
 
 
 					<div

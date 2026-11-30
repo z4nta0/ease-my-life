@@ -6,10 +6,10 @@
  *
  * @summary
  * Styles for the Pickers tab's own frame, from its root and header to the
- * fading wrapper around whichever picker or form is showing, such as the "Show"
- * filter row with its picker tab strip. The "Group" and "Type" rows draw their
- * rails from the shared filter rail's own module. Its states key off
- * presence-only data attributes or the aria attributes its elements carry,
+ * fading wrapper around whichever picker or form is showing, such as the
+ * "Show" filter row with its picker tab strip. The "Group" and "Type" rows
+ * draw their rails from the shared filter rail's own module. Its states key
+ * off presence-only data attributes or the aria attributes its elements carry,
  * such as a selected picker tab's data-tab-select-active, and the root reads
  * --tab-tou-pad, which the body sets while a tour runs.
  *

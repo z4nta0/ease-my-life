@@ -149,7 +149,7 @@ test( 'the form creates a new picker with items', async ( { page : curPagObj } )
 	await curPagObj.locator( '#picNamInp' ).fill( 'Form Picker' ); // What: Name Fill Call. Why: A picker needs a name. How: This types one.
 
 	await curPagObj.locator( '[data-element-name-hook~="forGroDiv"] button' ).first().click();                 // What: Group Choice Call. Why: A picker needs a group. How: This picks the first existing group.
-	await curPagObj.locator( '[data-element-name-hook~="modOptLab"][data-mode-option-key="random"]' ).click(); // What: Mode Choice Call. Why: A picker needs a mode. How: This picks Truly Random.
+	await curPagObj.locator( '[data-element-name-hook~="modOptLab"][data-mode-option-key="random"]' ).click(); // What: Mode Choice Call. Why: A picker needs a mode. How: This picks "Truly Random".
 	await curPagObj.locator( '[data-element-name-hook~="forNexBut"]' ).click();                                // What: Next Click Call. Why: Items come on the second step. How: This moves on.
 
 	// #endregion Picker Details Step

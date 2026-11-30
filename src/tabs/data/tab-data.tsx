@@ -821,8 +821,8 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 	 * staNewFun = Start New Function
 	 *
 	 * @summary
-	 * Starts a new picker draft from the "Create Picker" button. The draft is a
-	 * local picker, kept out of the store until its own Save creates it,
+	 * Starts a new picker draft from the "Create Picker" button. The draft is
+	 * a local picker, kept out of the store until its own Save creates it,
 	 * pre-filled from whichever Group, Type, and Conditionals filters are
 	 * active (a Type filter only counts when it names a real picker mode),
 	 * with no items yet and its Items section closed.
@@ -950,8 +950,8 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 	 *
 	 * @param picArgObj - Picker Argument Object: The Controls draft of the new
 	 *                    picker's fields.
-	 * @param filAllBoo - Fill All Boolean: Whether a "Fill all" or "Refill all" is
-	 *                    pending in that draft.
+	 * @param filAllBoo - Fill All Boolean: Whether a "Fill all" or
+	 *                    "Refill all" is pending in that draft.
 	 *
 	 * @returns This function does not return anything.
 	 *
