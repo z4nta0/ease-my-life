@@ -67,7 +67,7 @@ type StaRcdTyp = { // What: State Record Type. Why: Every check reads the same d
  * @summary
  * The opened states the accessibility and feedback specs add to the shared
  * ones, each a tab with something opened that brings controls the plain tab
- * doesn't show: an item editor on Today, the day log, Today's edit mode, the
+ * doesn't show: an item editor on Today, the Day Log, Today's Edit Mode, the
  * new picker form, and a Data card with its sections and an item row open.
  * Every row shares the {@link StaRcdTyp} shape the shared states use.
  *
@@ -87,12 +87,12 @@ const EXT_STA_ARR : StaRcdTyp[] = [ // What: Extra State Array. Why: An editor o
 		tabStr : 'today',
 		widNum : 375,
 
-		actFun : async ( curPagObj ) => { await curPagObj.locator( '[data-element-name-hook~="todCarArt"] [aria-label="Edit"]' ).first().click(); } // What: Editor Action Function. Why: The state shows an item's editor open. How: This presses the Edit button on Today's first card.
+		actFun : async ( curPagObj ) => { await curPagObj.locator( '[data-element-name-hook~="todCarArt"] [aria-label="Edit"]' ).first().click(); } // What: Editor Action Function. Why: The state shows an item's editor open. How: This presses the "Edit" button on Today's first card.
 
 
 	},
 
-	{ // What: Day Log Desktop State. Why: The day log holds its own chips and rows. How: This opens Today at 1,280px and opens the first group's log.
+	{ // What: Day Log Desktop State. Why: The Day Log holds its own chips and rows. How: This opens Today at 1,280px and opens the first group's log.
 
 
 		fixBoo : true,
@@ -106,7 +106,7 @@ const EXT_STA_ARR : StaRcdTyp[] = [ // What: Extra State Array. Why: An editor o
 
 	},
 
-	{ // What: Edit Mode Desktop State. Why: Edit mode swaps the cards' actions for grips and rename buttons. How: This opens Today at 1,280px and turns edit mode on.
+	{ // What: Edit Mode Desktop State. Why: Edit Mode swaps the cards' actions for grips and rename buttons. How: This opens Today at 1,280px and turns Edit Mode on.
 
 
 		fixBoo : true,
@@ -115,7 +115,7 @@ const EXT_STA_ARR : StaRcdTyp[] = [ // What: Extra State Array. Why: An editor o
 		tabStr : 'today',
 		widNum : 1280,
 
-		actFun : async ( curPagObj ) => { await curPagObj.locator( '[data-element-name-hook~="ediRaiBut"], [data-element-name-hook~="fooEdiBut"]' ).filter( { visible : true } ).first().click(); } // What: Edit Mode Action Function. Why: The rail's Edit Mode button shows on a wide app and the footer's on a narrow one, such as at the reflow check's 320px. How: This clicks whichever of the two is shown.
+		actFun : async ( curPagObj ) => { await curPagObj.locator( '[data-element-name-hook~="ediRaiBut"], [data-element-name-hook~="fooEdiBut"]' ).filter( { visible : true } ).first().click(); } // What: Edit Mode Action Function. Why: The rail's "Edit Mode" button shows on a wide app and the footer's on a narrow one, such as at the reflow check's 320px. How: This clicks whichever of the two is shown.
 
 
 	},
@@ -129,7 +129,7 @@ const EXT_STA_ARR : StaRcdTyp[] = [ // What: Extra State Array. Why: An editor o
 		tabStr : 'picker',
 		widNum : 1280,
 
-		actFun : async ( curPagObj ) => { await curPagObj.locator( '[data-element-name-hook~="picAddBut"]' ).first().click(); } // What: Form Action Function. Why: The state shows the new picker form open. How: This presses the first Add button.
+		actFun : async ( curPagObj ) => { await curPagObj.locator( '[data-element-name-hook~="picAddBut"]' ).first().click(); } // What: Form Action Function. Why: The state shows the new picker form open. How: This presses the first "Add" button.
 
 
 	},
@@ -260,7 +260,7 @@ const REA_STA_ARR : StaRcdTyp[] = [ // What: Reachable State Array. Why: A pop-u
 		tabStr : 'settings',
 		widNum : 1280,
 
-		actFun : async ( curPagObj ) => { await curPagObj.getByRole( 'button', { exact : true, name : 'Contact Support' } ).click(); } // What: Support Form Action Function. Why: The state shows the support form open. How: This presses the Contact Support button.
+		actFun : async ( curPagObj ) => { await curPagObj.getByRole( 'button', { exact : true, name : 'Contact Support' } ).click(); } // What: Support Form Action Function. Why: The state shows the support form open. How: This presses the "Contact Support" button.
 
 
 	}

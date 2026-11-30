@@ -206,7 +206,7 @@ function groEntFun ( staAppObj : StaAppTyp ) : TodGroTyp[] {
 		const isaDonBoo = !!ONB_CHE_OBJ.entLooFun( staAppObj, curPicObj.id ); // What: Is-A Done Boolean. Why: A card's own resolved/unresolved state decides both its own display and whether it should vanish post-checklistDone. How: This checks ONB_CHE_OBJ for an existing entry against this picker's own id.
 
 
-		if ( cheDonBoo && isaDonBoo ) continue; // What: Replay Resolved Guard. Why: Post-checklistDone, a resolved card vanishes for good the moment it resolves instead of sticking around with an Undo toggle, since there is no closing Generate card left to synchronize a batch disappearance against. How: This drops curPicObj's own card once it is both post-checklistDone and already resolved.
+		if ( cheDonBoo && isaDonBoo ) continue; // What: Replay Resolved Guard. Why: Post-checklistDone, a resolved card vanishes for good the moment it resolves instead of sticking around with an "Undo" toggle, since there is no closing Generate card left to synchronize a batch disappearance against. How: This drops curPicObj's own card once it is both post-checklistDone and already resolved.
 
 
 

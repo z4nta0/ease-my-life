@@ -7,7 +7,7 @@ import cssModObj from './group-header.module.css'; // What: CSS Module Object. W
 import React     from 'react';                     // What: React. Why: GroHeaCom is built directly on React's own APIs. How: This is used directly (React.useEffect, for one) instead of importing individual named hooks.
 
 
-import { ButBasCom } from '../../ui/button.tsx';   // What: Button Base Component. Why: The merge confirmation's buttons are shared styled buttons. How: This renders its Merge and Cancel actions.
+import { ButBasCom } from '../../ui/button.tsx';   // What: Button Base Component. Why: The merge confirmation's buttons are shared styled buttons. How: This renders its "Merge" and "Cancel" actions.
 import { durMilFun } from '../../utils/rhythm.ts'; // What: Duration Millisecond Function. Why: Timers that wait on a CSS animation must end with it. How: This returns a duration step's length in milliseconds, matching the stylesheet's own --dur-* tokens.
 import { IcoSvgCom } from '../../ui/icon.tsx';     // What: Icon SVG Component. Why: The header's Edit Mode grip and rename controls show small glyphs. How: This is rendered inside those controls.
 import { LogChiCom } from './day-log.tsx';         // What: Log Chip Component. Why: Each group header toggles its own Day Log panel. How: This is rendered next to the done/total count.
@@ -477,17 +477,17 @@ function GroHeaCom ( { donCouNum, ediModBoo, groNamStr, logOpeBoo = false, merPe
 			{ merPenObj && ( // What: Merge Confirm Visibility Check. Why: The merge-confirm banner only exists while a same-name rename is actually pending. How: This renders the banner only while merPenObj holds a value.
 
 
-				<div className={ cssModObj.merConDiv }>{ /* What: Merge Confirm Div Element. Why: This is the confirm-before-merging prompt's own root. How: This renders the explanatory message plus its own Cancel/Merge actions. */ }
+				<div className={ cssModObj.merConDiv }>{ /* What: Merge Confirm Div Element. Why: This is the confirm-before-merging prompt's own root. How: This renders the explanatory message plus its own "Cancel" and "Merge" actions. */ }
 
 
 					<span className={ cssModObj.banMesSpa }>{ /* What: Banner Message Span Element. Why: The user needs to understand exactly what merging will do before confirming it. How: This renders merPenObj's own new and old names inside the fixed explanatory copy. */ }
-						A group named &ldquo;{ merPenObj.newStr }&rdquo; already exists. Merge
-						&ldquo;{ merPenObj.oldStr }&rdquo;&rsquo;s pickers into it? This can&rsquo;t be undone.
+						A group named “{ merPenObj.newStr }” already exists. Merge
+						“{ merPenObj.oldStr }”’s pickers into it? This can’t be undone.
 					</span>
 
 
 
-					<div className={ cssModObj.conActDiv }>{ /* What: Confirm Actions Div Element. Why: The Cancel/Merge actions read as one paired cluster. How: This wraps both ButBasCom elements below. */ }
+					<div className={ cssModObj.conActDiv }>{ /* What: Confirm Actions Div Element. Why: The "Cancel" and "Merge" actions read as one paired cluster. How: This wraps both ButBasCom elements below. */ }
 
 
 						<ButBasCom

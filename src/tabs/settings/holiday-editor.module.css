@@ -433,7 +433,7 @@
 
 /* #region holAddDiv */
 
-.holAddDiv { /* What: Holiday Add Div. Why: Adding a custom day off sits below the list, divided from it. How: This lays the name field, date field, and Add button out in a wrapping row under a hairline border, wrapping onto two lines at about 530px wide and below. */
+.holAddDiv { /* What: Holiday Add Div. Why: Adding a custom day off sits below the list, divided from it. How: This lays the name field, date field, and "Add" button out in a wrapping row under a hairline border, wrapping onto two lines at about 530px wide and below. */
 
 
 	align-items : center;

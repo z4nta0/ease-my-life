@@ -153,7 +153,7 @@ function HolEdiCom ( { actStoObj, staAppObj } : HecProTyp ) : React.JSX.Element 
 
 
 
-	const addCusFun = () => { // What: Add Custom Function. Why: The "add a holiday" form's own Add button needs to turn its 2 draft fields into a real custom holiday. How: This validates both drafts are filled, parses the date input's own month/day, adds the holiday, then clears both drafts.
+	const addCusFun = () => { // What: Add Custom Function. Why: The "add a holiday" form's own "Add" button needs to turn its 2 draft fields into a real custom holiday. How: This validates both drafts are filled, parses the date input's own month/day, adds the holiday, then clears both drafts.
 
 
 		if ( !draNamStr.trim() || !draDatStr ) return; // What: Draft Validity Guard. Why: Both a name and a date are required before anything can be added. How: This bails out early whenever either draft is still empty/blank.
@@ -227,7 +227,7 @@ function HolEdiCom ( { actStoObj, staAppObj } : HecProTyp ) : React.JSX.Element 
 									{ holCurObj.obsBoo && ( // What: Observed Note Check. Why: A holiday shifted off a weekend needs to also explain which real weekday it falls on. How: This renders the observed-note span only while holCurObj.obsBoo is true.
 
 
-										<span className={ cssModObj.holObsSpa }>observed &middot; { holCurObj.namStr === "New Year's Day" ? 'falls' : 'lands' } on a { reaDayFun( holCurObj.actObj! ) }</span> // What: Holiday Observed Span Element. Why: This is the actual observed-weekday note text. How: This renders "falls"/"lands" (New Year's Day reads more naturally as "falls") followed by the real weekday from reaDayFun. // What: Non-Null Note. Why: Only a rule-based holiday is ever observed on a shifted day, and every rule-based holiday carries its actual date. How: The ! tells TypeScript actObj is set inside the observed check.
+										<span className={ cssModObj.holObsSpa }>observed · { holCurObj.namStr === "New Year's Day" ? 'falls' : 'lands' } on a { reaDayFun( holCurObj.actObj! ) }</span> // What: Holiday Observed Span Element. Why: This is the actual observed-weekday note text. How: This renders "falls"/"lands" (New Year's Day reads more naturally as "falls") followed by the real weekday from reaDayFun. // What: Non-Null Note. Why: Only a rule-based holiday is ever observed on a shifted day, and every rule-based holiday carries its actual date. How: The ! tells TypeScript actObj is set inside the observed check.
 
 
 									) }
@@ -287,7 +287,7 @@ function HolEdiCom ( { actStoObj, staAppObj } : HecProTyp ) : React.JSX.Element 
 
 								<span>{ reuDatFun( cusCurObj.month, cusCurObj.day ) }</span>{ /* What: Recur Label Span Element. Why: A custom row needs a year-agnostic "Month Day" label. How: This renders cusCurObj's own month/day, formatted via reuDatFun. */ }
 
-								<span className={ cssModObj.holReuSpa }>&middot; every year</span>{ /* What: Holiday Recurring Span Element. Why: A custom holiday recurs annually, and that is not otherwise obvious from the date label alone. How: This renders a fixed "every year" note. */ }
+								<span className={ cssModObj.holReuSpa }>· every year</span>{ /* What: Holiday Recurring Span Element. Why: A custom holiday recurs annually, and that is not otherwise obvious from the date label alone. How: This renders a fixed "every year" note. */ }
 
 
 							</span>
@@ -329,7 +329,7 @@ function HolEdiCom ( { actStoObj, staAppObj } : HecProTyp ) : React.JSX.Element 
 				className={ cssModObj.holAddDiv }
 
 				data-element-name-hook='holAddDiv'
-			>{ /* What: Holiday Add Div Element. Why: Adding a custom holiday needs its own small form beneath the list. How: This wraps the name input, date input, and Add button. Its data-element-name-hook is read by help mode and the test suites. */ }
+			>{ /* What: Holiday Add Div Element. Why: Adding a custom holiday needs its own small form beneath the list. How: This wraps the name input, date input, and "Add" button. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
 				<input
@@ -346,7 +346,7 @@ function HolEdiCom ( { actStoObj, staAppObj } : HecProTyp ) : React.JSX.Element 
 					onKeyDown={ ( keyEveObj ) => { // What: Name Key Down Handler. Why: The name field needs keyboard shortcuts for submitting and backing out. How: This submits on Enter and blurs on Escape.
 
 
-						if ( keyEveObj.key === 'Enter' ) addCusFun(); // What: Enter Submit Branch. Why: Enter should submit the typed name the same way clicking Add would. How: This calls addCusFun.
+						if ( keyEveObj.key === 'Enter' ) addCusFun(); // What: Enter Submit Branch. Why: Enter should submit the typed name the same way clicking "Add" would. How: This calls addCusFun.
 
 						else if ( keyEveObj.key === 'Escape' ) keyEveObj.currentTarget.blur(); // What: Escape Blur Branch. Why: Escape should back out of the field without submitting. How: This blurs the input via keyEveObj.currentTarget.
 

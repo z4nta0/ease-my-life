@@ -184,7 +184,7 @@ function TheCusCom ( { actStoObj, actTheBoo, cusColObj, darModBoo, theModStr } :
 					className={ cssModObj.theCheSpa }
 
 					aria-hidden='true'
-				>&#10003;</span> // What: Theme Check Span Element. Why: This is the checkmark glyph confirming the active custom theme. How: This renders a fixed checkmark character, hidden from screen readers as a decorative glyph.
+				>✓</span> // What: Theme Check Span Element. Why: This is the checkmark glyph confirming the active custom theme. How: This renders a fixed checkmark character, hidden from screen readers as a decorative glyph.
 
 
 			) }
@@ -304,7 +304,7 @@ function TheRowCom ( { actTheBoo, darModBoo, onActTheFun, thePalObj } : TrcProTy
 					className={ cssModObj.theCheSpa }
 
 					aria-hidden='true'
-				>&#10003;</span> // What: Theme Check Span Element. Why: This is the checkmark glyph confirming the active theme. How: This renders a fixed checkmark character, hidden from screen readers since aria-checked already conveys this.
+				>✓</span> // What: Theme Check Span Element. Why: This is the checkmark glyph confirming the active theme. How: This renders a fixed checkmark character, hidden from screen readers since aria-checked already conveys this.
 
 
 			) }
@@ -368,11 +368,11 @@ function TheSecCom ( { actStoObj, staAppObj } : TscProTyp ) : React.JSX.Element 
 			>{ /* What: Theme Light Div Element. Why: The Light card needs its own labeled subsection, matching the other Appearance subsections. How: This wraps the subsection heading, its explanatory copy, and the Light theme CarSurCom. Its data-element-name-hook is read by the tours, help mode, and the test suites. */ }
 
 
-				<div className={ cssModObj.subHeaDiv }>Theme &middot; Light</div>{ /* What: Subsection Header Div Element. Why: The Light subsection needs a heading naming it, in the same style as the Appearance section's other subsections. How: This renders the fixed heading "Theme · Light". */ }
+				<div className={ cssModObj.subHeaDiv }>Theme · Light</div>{ /* What: Subsection Header Div Element. Why: The Light subsection needs a heading naming it, in the same style as the Appearance section's other subsections. How: This renders the fixed heading "Theme · Light". */ }
 
 				<p className={ cssModObj.secSubPar }>{ /* What: Section Sub Paragraph Element. Why: The Light theme picker needs explanatory copy above its own card, matching the other subsections. How: This renders fixed copy about picking or creating a light theme. */ }
 					Pick a light based theme below or create your own. If you enable the system
-					preference option, the corresponding dark theme (e.g. Ink &rarr; Night) will be applied
+					preference option, the corresponding dark theme (e.g. Ink → Night) will be applied
 					when applicable.
 				</p>
 
@@ -425,11 +425,11 @@ function TheSecCom ( { actStoObj, staAppObj } : TscProTyp ) : React.JSX.Element 
 			>{ /* What: Theme Dark Div Element. Why: The Dark card needs its own labeled subsection, matching the Light one above. How: This wraps the subsection heading, its explanatory copy, and the Dark theme CarSurCom. Its data-element-name-hook is read by the tours and help mode. */ }
 
 
-				<div className={ cssModObj.subHeaDiv }>Theme &middot; Dark</div>{ /* What: Subsection Header Div Element. Why: The Dark subsection needs a heading naming it, in the same style as the Appearance section's other subsections (the Light one above). How: This renders the fixed heading "Theme · Dark". */ }
+				<div className={ cssModObj.subHeaDiv }>Theme · Dark</div>{ /* What: Subsection Header Div Element. Why: The Dark subsection needs a heading naming it, in the same style as the Appearance section's other subsections (the Light one above). How: This renders the fixed heading "Theme · Dark". */ }
 
 				<p className={ cssModObj.secSubPar }>{ /* What: Section Sub Paragraph Element. Why: The Dark theme picker needs explanatory copy above its own card, matching the Light one above. How: This renders fixed copy about picking or creating a dark theme. */ }
 					Pick a dark based theme below or create your own. If you enable the system
-					preference option, the corresponding light theme (e.g. Night &rarr; Ink) will be applied
+					preference option, the corresponding light theme (e.g. Night → Ink) will be applied
 					when applicable.
 				</p>
 

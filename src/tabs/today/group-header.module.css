@@ -506,7 +506,7 @@
 
 }
 
-.conActDiv { /* What: Confirm Actions Div. Why: The Cancel and Merge buttons stay together at their natural size. How: This lays them out in a row that never grows or shrinks. */
+.conActDiv { /* What: Confirm Actions Div. Why: The "Cancel" and "Merge" buttons stay together at their natural size. How: This lays them out in a row that never grows or shrinks. */
 
 
 	display : flex;

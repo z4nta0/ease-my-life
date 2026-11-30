@@ -17,7 +17,7 @@ import { subMakFun   } from '../utils/subscribers.ts'; // What: Subscriber Make 
  * Local notifications: these fire only while the app is running, whether
  * the tab is in the foreground or backgrounded. The page itself is what
  * decides to show one; delivering to a fully closed app would need Web
- * Push plus a real backend, which this app deliberately doesn't have.
+ * Push plus a push server, which this app deliberately doesn't have.
  *
  * Deliberate constraints: the click handler this module attaches only focuses
  * the existing window, never triggering a second generation. It stays silent

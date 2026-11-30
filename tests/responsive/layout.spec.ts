@@ -308,7 +308,7 @@ const meaLayFun = async ( curPagObj : Page ) : Promise< string[] > => curPagObj.
 
 	// #region Sideways Scroll Checks
 
-	if ( document.documentElement.scrollWidth > vieWidNum + 1 ) issMesArr.push( `page scrolls sideways: ${ document.documentElement.scrollWidth } wide on a ${ vieWidNum } screen` ); // What: Page Scroll Check. Why: The page must never scroll sideways. How: This compares its width with the screen.
+	if ( document.documentElement.scrollWidth > vieWidNum + 1 ) issMesArr.push( `page scrolls sideways: ${ document.documentElement.scrollWidth.toLocaleString( 'en-US' ) } wide on a ${ vieWidNum.toLocaleString( 'en-US' ) } screen` ); // What: Page Scroll Check. Why: The page must never scroll sideways. How: This compares its width with the screen.
 
 
 
@@ -316,7 +316,7 @@ const meaLayFun = async ( curPagObj : Page ) : Promise< string[] > => curPagObj.
 	const maiCliBoo = !!maiConEle && [ 'clip', 'hidden' ].includes( getComputedStyle( maiConEle ).overflowX ); // What: Main Clip Boolean. Why: A main area that clips sideways can't be scrolled sideways, whatever its content's width. How: This reads its horizontal overflow.
 
 
-	if ( maiConEle && !maiCliBoo && maiConEle.scrollWidth > maiConEle.clientWidth + 1 ) issMesArr.push( `main area scrolls sideways: ${ maiConEle.scrollWidth } wide in ${ maiConEle.clientWidth }` ); // What: Main Scroll Check. Why: The main area must not scroll sideways either. How: This compares its widths.
+	if ( maiConEle && !maiCliBoo && maiConEle.scrollWidth > maiConEle.clientWidth + 1 ) issMesArr.push( `main area scrolls sideways: ${ maiConEle.scrollWidth.toLocaleString( 'en-US' ) } wide in ${ maiConEle.clientWidth.toLocaleString( 'en-US' ) }` ); // What: Main Scroll Check. Why: The main area must not scroll sideways either. How: This compares its widths.
 
 	// #endregion Sideways Scroll Checks
 
@@ -336,7 +336,7 @@ const meaLayFun = async ( curPagObj : Page ) : Promise< string[] > => curPagObj.
 		const parOffBoo = !!parRecObj && ( parRecObj.right > vieWidNum + 1 || parRecObj.left < -1 ); // What: Parent Off Boolean. Why: A child of an overflowing parent repeats its report. How: This checks the parent too.
 
 
-		if ( offScrBoo && !parOffBoo ) issMesArr.push( `off screen: ${ desEleFun( curDomEle ) } spans ${ Math.round( eleRecObj.left ) } to ${ Math.round( eleRecObj.right ) } on a ${ vieWidNum } screen` ); // What: Off Screen Report. Why: Content must stay on screen. How: This reports the outermost offender.
+		if ( offScrBoo && !parOffBoo ) issMesArr.push( `off screen: ${ desEleFun( curDomEle ) } spans ${ Math.round( eleRecObj.left ).toLocaleString( 'en-US' ) } to ${ Math.round( eleRecObj.right ).toLocaleString( 'en-US' ) } on a ${ vieWidNum.toLocaleString( 'en-US' ) } screen` ); // What: Off Screen Report. Why: Content must stay on screen. How: This reports the outermost offender.
 
 
 
@@ -351,7 +351,7 @@ const meaLayFun = async ( curPagObj : Page ) : Promise< string[] > => curPagObj.
 		const spiRepBoo = hasTexBoo && bloDisBoo && !trnEllBoo && widPosBoo && texSpiBoo; // What: Spill Report Boolean. Why: A spill is reported only for a measurable block of text that isn't truncated on purpose. How: This combines the checks.
 
 
-		if ( spiRepBoo ) issMesArr.push( `text spills: ${ desEleFun( curDomEle ) } needs ${ curDomEle.scrollWidth } in ${ curDomEle.clientWidth }` ); // What: Text Spill Report. Why: Text must fit its own box. How: This compares the text's width with the box.
+		if ( spiRepBoo ) issMesArr.push( `text spills: ${ desEleFun( curDomEle ) } needs ${ curDomEle.scrollWidth.toLocaleString( 'en-US' ) } in ${ curDomEle.clientWidth.toLocaleString( 'en-US' ) }` ); // What: Text Spill Report. Why: Text must fit its own box. How: This compares the text's width with the box.
 
 
 	}
@@ -474,7 +474,7 @@ const PAG_STA_ARR : PagStaTyp[] = [ // What: Page State Array. Why: Four tabs as
 test.use( { contextOptions : { reducedMotion : 'reduce' } } ); // What: Page Options Call. Why: Layouts are measured at rest, not mid-animation. How: This turns on reduced motion.
 
 
-for ( const vieWidNum of VIE_WID_ARR ) for ( const pagStaObj of PAG_STA_ARR ) test( `${ pagStaObj.namStr } at ${ vieWidNum }px`, async ( { page : curPagObj }, tesInfObj ) => { // What: Layout Test Loop. Why: Every state is checked at every width. How: This declares one test per pair.
+for ( const vieWidNum of VIE_WID_ARR ) for ( const pagStaObj of PAG_STA_ARR ) test( `${ pagStaObj.namStr } at ${ vieWidNum.toLocaleString( 'en-US' ) }px`, async ( { page : curPagObj }, tesInfObj ) => { // What: Layout Test Loop. Why: Every state is checked at every width. How: This declares one test per pair.
 
 
 	// #region Page Setup

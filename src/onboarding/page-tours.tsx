@@ -8,11 +8,11 @@ import React from 'react'; // What: React. Why: This file's own PagTouCom compon
 
 import { buiTesFun   } from './page-steps.tsx';                 // What: Build Tour-Extra-Steps Function. Why: Each page tour's own steps after Step 1 come from that page's catalog. How: This is called with the page id and the shared app actions object.
 import { buiTs1Fun   } from './page-steps.tsx';                 // What: Build Tour-Step-1 Function. Why: Every page tour opens with the same kind of nav step. How: This is called with the page key, its run function, and its button labels.
-import { canRenFun   } from './page-steps.tsx';                 // What: Cancel Rename Function. Why: A Back out of the rename step must discard whatever was typed. How: This is called from the tour's own Back handler.
+import { canRenFun   } from './page-steps.tsx';                 // What: Cancel Rename Function. Why: A "Back" out of the rename step must discard whatever was typed. How: This is called from the tour's own Back handler.
 import { clePicFun   } from './page-samples.ts';                // What: Clear Picker Function. Why: A page tour's disposable picker copies must never linger past the tour. How: This is called when a tour closes.
 import { cleTasFun   } from './page-samples.ts';                // What: Clear Task Function. Why: A page tour's disposable reminder copies must never linger past the tour. How: This is called when a tour closes.
 import { emlTouObj   } from '../state/tour-bus.ts';             // What: Ease-My-Life Tour Object. Why: This publishes/reads bus nonces the Pickers-page onBacTouFun handler uses to reset or redo an in-flight picker-form animation. How: This is read via .get() and written via .set() inside PagTouCom's own onBacTouFun below.
-import { forNamFun   } from './page-steps.tsx';                 // What: Force Name Function. Why: A click racing an open rename input's delayed commit must not lose the tour's group name. How: This is called with the shared app actions object from the Back and Skip handlers, after a click may have blurred an open rename input.
+import { forNamFun   } from './page-steps.tsx';                 // What: Force Name Function. Why: A click racing an open rename input's delayed commit must not lose the tour's group name. How: This is called with the shared app actions object from the "Back" and "Skip" handlers, after a click may have blurred an open rename input.
 import { GuiTouCom   } from './tour-runner.tsx';                // What: Guided Tour Component. Why: This is the generic spotlight-tour engine that actually drives each page mini-tour once its own intro modal is accepted. How: This is rendered while touPhaStr is 'tour', passed this file's own per-page step array.
 import { hidHisFun   } from '../state/sample-history.ts';       // What: Hide History Function. Why: The real sample pickers borrowed by the Stats tour must go back to hidden the moment that tour ends. How: This is called when the Stats tour closes.
 import { IcoSvgCom   } from '../ui/icon.tsx';                   // What: Icon SVG Component. Why: The intro modal needs a recognizable glyph matching the current page. How: This is rendered inside the intro modal's icon prop below.
@@ -249,8 +249,8 @@ function PagTouCom ( { actIdeStr, actStoObj, onCloTouFun, pagIdeStr, selTabFun, 
 	 * @author z4nta0 <https://github.com/z4nta0>
 	 *
 	 * @param staValStr - Status Value String: How the tour ended, one of
-	 *                    'cancelled' (the intro modal's Skip), 'skipped' (the
-	 *                    coach card's Skip, the not-found watchdog, or a step
+	 *                    'cancelled' (the intro modal's "Skip"), 'skipped' (the
+	 *                    coach card's "Skip", the not-found watchdog, or a step
 	 *                    index past the last step), or 'finished'.
 	 *
 	 * @returns This function does not return anything.
@@ -395,7 +395,7 @@ function PagTouCom ( { actIdeStr, actStoObj, onCloTouFun, pagIdeStr, selTabFun, 
 			steObjArr={ steObjArr }
 			touIdeStr={ `page-${ pagIdeStr }` }
 
-			onBacTouFun={ ( tarSteNum ) => { // What: On Back Tour Function. Why: A real, one-way UI transition (the Pickers tour's own pick animation, or Today's own Edit Mode) must be reversed by a real control so a Back finds its target step's own selector again. How: This branches on pagIdeStr first, then on tarSteNum, driving whichever real DOM control or bus nonce reverses that specific transition.
+			onBacTouFun={ ( tarSteNum ) => { // What: On Back Tour Function. Why: A real, one-way UI transition (the Pickers tour's own pick animation, or Today's own Edit Mode) must be reversed by a real control so a "Back" finds its target step's own selector again. How: This branches on pagIdeStr first, then on tarSteNum, driving whichever real DOM control or bus nonce reverses that specific transition.
 
 
 				if ( pagIdeStr === 'explore_pickers' ) { // What: Pickers Back Branch Check. Why: Only the Pickers tour's own steps have this one-way pick-animation state to reverse. How: This branches on pagIdeStr matching 'explore_pickers'.
@@ -420,7 +420,7 @@ function PagTouCom ( { actIdeStr, actStoObj, onCloTouFun, pagIdeStr, selTabFun, 
 
 					}
 
-					else if ( tarSteNum === 6 ) { // What: Add To Todo List Reset Check. Why: Back from Add To Todo List to Manual Generation needs PicVieCom's own local phase reset back to idle, otherwise a leftover 'done'/'sent' phase would let Re-roll/Done show on a step that was never written to expect them. How: This bumps the same reset nonce as the tarSteNum === 5 branch above.
+					else if ( tarSteNum === 6 ) { // What: Add To Todo List Reset Check. Why: Back from Add To Todo List to Manual Generation needs PicVieCom's own local phase reset back to idle, otherwise a leftover 'done'/'sent' phase would let "Re-roll" or "Done" show on a step that was never written to expect them. How: This bumps the same reset nonce as the tarSteNum === 5 branch above.
 
 
 						emlTouObj.set( { resNonNum : ( emlTouObj.get().resNonNum || 0 ) + 1 } ); // What: Reset Nonce Publish. Why: Same reasoning as the tarSteNum === 5 branch above, PicStrCom must unmount so only Pick One shows again. How: This increments the bus's own current resNonNum by 1.
@@ -431,7 +431,7 @@ function PagTouCom ( { actIdeStr, actStoObj, onCloTouFun, pagIdeStr, selTabFun, 
 					else if ( tarSteNum === 7 ) { // What: Picker Items Redo Check. Why: Back from Picker Items to Add To Todo List needs a real 'done' result synthesized, that step's own target (picSenBut) only exists while phase is 'done'/'sent', and by the time this fires the advDelNum wait has already let it revert to idle. How: This bumps a SEPARATE bus nonce telling PicVieCom to synthesize a result directly, skipping the spin animation since this is a revisit.
 
 
-						emlTouObj.set( { redNonNum : ( emlTouObj.get().redNonNum || 0 ) + 1 } ); // What: Redo Nonce Publish. Why: Unlike a plain reset, this step NEEDS a real 'done' result to show Send to Today at all. How: This increments the bus's own current redNonNum by 1.
+						emlTouObj.set( { redNonNum : ( emlTouObj.get().redNonNum || 0 ) + 1 } ); // What: Redo Nonce Publish. Why: Unlike a plain reset, this step NEEDS a real 'done' result to show "Send to Today" at all. How: This increments the bus's own current redNonNum by 1.
 
 
 					}
@@ -452,7 +452,7 @@ function PagTouCom ( { actIdeStr, actStoObj, onCloTouFun, pagIdeStr, selTabFun, 
 				if ( tarSteNum === 3 ) { // What: Edit Mode Toggle Check. Why: Back from Group Grip to Edit Mode must toggle Edit Mode back off via its own real control, since the fooEdiBut target only exists while it's off. How: This clicks whichever real Edit Mode toggle/Cancel control is currently visible.
 
 
-					const butEdmEle = document.querySelector< HTMLElement >( '[data-element-name-hook~="ediRaiBut"][data-edit-mode-active]' ) || document.querySelector< HTMLElement >( '[data-element-name-hook~="fooActDiv"] [data-element-name-hook~="ediCanBut"]' ); // What: Button Edit-Mode Element. Why: The desktop rail's toggle is the control to click only while Edit Mode is on (it carries data-edit-mode-active), and the phone footer swaps fooEdiBut for Cancel/Done buttons. How: This looks up whichever control is currently present.
+					const butEdmEle = document.querySelector< HTMLElement >( '[data-element-name-hook~="ediRaiBut"][data-edit-mode-active]' ) || document.querySelector< HTMLElement >( '[data-element-name-hook~="fooActDiv"] [data-element-name-hook~="ediCanBut"]' ); // What: Button Edit-Mode Element. Why: The desktop rail's toggle is the control to click only while Edit Mode is on (it carries data-edit-mode-active), and the phone footer swaps fooEdiBut for "Cancel" and "Done" buttons. How: This looks up whichever control is currently present.
 
 
 					if ( butEdmEle ) butEdmEle.click(); // What: Edit Mode Button Click. Why: This must only fire when a control actually exists. How: This clicks butEdmEle.
@@ -473,7 +473,7 @@ function PagTouCom ( { actIdeStr, actStoObj, onCloTouFun, pagIdeStr, selTabFun, 
 
 			} }
 			onFinTouFun={ () => cloTouFun( 'finished' ) } // What: On Finish Tour Function. Why: This only fires from a step's own priStr 'Done'. How: This calls cloTouFun with 'finished'.
-			onSkiTouFun={ () => { // What: On Skip Tour Function. Why: Skip can fire mid-Edit-Mode too, so any open rename input and any active Edit Mode session both need reverting before this tour actually closes. How: This forces the real name back if a rename input is open, clicks the real Cancel control if Edit Mode is on, then calls cloTouFun.
+			onSkiTouFun={ () => { // What: On Skip Tour Function. Why: Skip can fire mid-Edit-Mode too, so any open rename input and any active Edit Mode session both need reverting before this tour actually closes. How: This forces the real name back if a rename input is open, clicks the real "Cancel" control if Edit Mode is on, then calls cloTouFun.
 
 
 				if ( document.querySelector( '[data-element-name-hook~="pagTouSec"] [data-element-name-hook~="groNamInp"]' ) ) forNamFun( actStoObj ); // What: Open Rename Guard. Why: The same blur-races-the-click risk as a real Done click applies here too, clicking Skip is ALSO a click on a different element than the input. How: This forces the real name back only when the rename input is actually still open.

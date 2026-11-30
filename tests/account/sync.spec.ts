@@ -17,7 +17,7 @@ import { reaFixFun   } from '../support/fixture.ts';         // What: Read Fixtu
 import { reaStaFun   } from '../support/storage.ts';         // What: Read State Function. Why: The new-day flow compares what each device saved. How: This reads a device's state.
 import { selTabFun   } from '../support/app.ts';             // What: Select Tab Function. Why: Sign-in and holidays are on the Settings tab. How: This switches to it.
 import { subHolFun   } from '../support/app.ts';             // What: Submit Holiday Function. Why: A custom holiday is added through the Settings form. How: This names, dates, and adds it.
-import { synWaiFun   } from '../support/account.ts';         // What: Sync Wait Function. Why: Steps wait for a finished sync. How: This waits for the status to read Synced.
+import { synWaiFun   } from '../support/account.ts';         // What: Sync Wait Function. Why: Steps wait for a finished sync. How: This waits for the status to read "Synced".
 import { test        } from '@playwright/test';              // What: Test. Why: The flow is its own test. How: This declares it.
 import { waiStaFun   } from '../support/storage.ts';         // What: Wait State Function. Why: A synced change lands in IndexedDB a moment later. How: This waits for it.
 import { watErrFun   } from '../support/watch.ts';           // What: Watch Errors Function. Why: The flow fails on any page error. How: This collects them.
@@ -171,7 +171,7 @@ test( 'two devices sign in to one paid account and sync each other', async ( { b
 
 	await waiStaFun( twoPagObj, ( staAppObj ) => staAppObj.holidays.custom.some( ( holCusObj ) => holCusObj.name === HOL_NAM_STR ), 'the holiday saved on the second device' ); // What: Holiday Save Wait. Why: The sync must read the saved change. How: This waits for the holiday in storage.
 
-	await twoPagObj.locator( '[data-element-name-hook~="accNowBut"]' ).click(); // What: Second Sync Click. Why: The change goes up without waiting two minutes. How: This clicks Sync now.
+	await twoPagObj.locator( '[data-element-name-hook~="accNowBut"]' ).click(); // What: Second Sync Click. Why: The change goes up without waiting two minutes. How: This clicks "Sync now".
 
 	await synWaiFun( twoPagObj ); // What: Change Upload Wait. Why: The holiday must reach the cloud. How: This waits for the sync.
 
@@ -181,7 +181,7 @@ test( 'two devices sign in to one paid account and sync each other', async ( { b
 
 	// #region Holiday Pull
 
-	await onePagObj.locator( '[data-element-name-hook~="accNowBut"]' ).click(); // What: First Sync Click. Why: The first device pulls the change. How: This clicks Sync now.
+	await onePagObj.locator( '[data-element-name-hook~="accNowBut"]' ).click(); // What: First Sync Click. Why: The first device pulls the change. How: This clicks "Sync now".
 
 	await waiStaFun( onePagObj, ( staAppObj ) => staAppObj.holidays.custom.some( ( holCusObj ) => holCusObj.name === HOL_NAM_STR ), 'the holiday synced to the first device' ); // What: Holiday Arrival Wait. Why: The second device's change has to reach the first. How: This waits for the holiday in its storage.
 
@@ -253,9 +253,9 @@ test( "a device opened with yesterday's list takes the day's list another device
 	const oneDonObj = await waiStaFun( fouPagObj, ( staAppObj ) => staAppObj.today.entries.filter( ( entCurObj ) => entCurObj.done ).length > donCouNum, 'the check-off saved on the first device' ); // What: One Done Object. Why: The second device has to end up with this exact list. How: This waits for the check-off in storage.
 
 
-	await selTabFun( fouPagObj, 'settings' ); // What: Tab Switch Call. Why: Sync now is on the Settings tab. How: This switches to it.
+	await selTabFun( fouPagObj, 'settings' ); // What: Tab Switch Call. Why: "Sync now" is on the Settings tab. How: This switches to it.
 
-	await fouPagObj.locator( '[data-element-name-hook~="accNowBut"]' ).click(); // What: First Sync Click. Why: Day two's checked-off list goes up without waiting two minutes. How: This clicks Sync now.
+	await fouPagObj.locator( '[data-element-name-hook~="accNowBut"]' ).click(); // What: First Sync Click. Why: Day two's checked-off list goes up without waiting two minutes. How: This clicks "Sync now".
 
 	await synWaiFun( fouPagObj ); // What: Day Two Upload Wait. Why: The list has to reach the cloud before the second device opens. How: This waits for the sync.
 
@@ -289,7 +289,7 @@ test( "a device opened with yesterday's list takes the day's list another device
 
 	// #region First Device Final Check
 
-	await fouPagObj.locator( '[data-element-name-hook~="accNowBut"]' ).click(); // What: Final Sync Click. Why: Anything the second device uploaded would land on the first now. How: This clicks Sync now.
+	await fouPagObj.locator( '[data-element-name-hook~="accNowBut"]' ).click(); // What: Final Sync Click. Why: Anything the second device uploaded would land on the first now. How: This clicks "Sync now".
 
 	await synWaiFun( fouPagObj ); // What: Final Sync Wait. Why: The first device's list is read after the sync. How: This waits for it.
 
@@ -349,11 +349,11 @@ test( 'an unpaid account buys sync, and the app picks up the paid claim on its o
 
 	// #region Purchase
 
-	await curPagObj.locator( '[data-element-name-hook~="accBuyBut"]' ).click(); // What: Unlock Click. Why: This is the purchase. How: This clicks Unlock sync.
+	await curPagObj.locator( '[data-element-name-hook~="accBuyBut"]' ).click(); // What: Unlock Click. Why: This is the purchase. How: This clicks "Unlock sync".
 
 	await selTabFun( curPagObj, 'settings' ); // What: Tab Return Call. Why: The account shows on the Settings tab after the return. How: This switches to it.
 
-	await synWaiFun( curPagObj ); // What: Unlock Wait. Why: The app must notice the claim and sync. How: This waits for the status to read Synced.
+	await synWaiFun( curPagObj ); // What: Unlock Wait. Why: The app must notice the claim and sync. How: This waits for the status to read "Synced".
 
 	// #endregion Purchase
 
@@ -433,7 +433,7 @@ test( 'signing out ends the session and leaves nothing of it in storage', async 
 
 	// #region Sign Out Check
 
-	await curPagObj.locator( '[data-element-name-hook~="accOutBut"]' ).click(); // What: Sign Out Click. Why: This is the action under test. How: This clicks Sign out.
+	await curPagObj.locator( '[data-element-name-hook~="accOutBut"]' ).click(); // What: Sign Out Click. Why: This is the action under test. How: This clicks "Sign out".
 
 	await expect( curPagObj.locator( '[data-element-name-hook~="accGooBut"]' ) ).toBeVisible(); // What: Signed Out Assertion. Why: The account screen has to offer sign-in again. How: This expects the sign-in button back.
 
