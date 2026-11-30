@@ -663,7 +663,7 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediModBoo, entRcdObj, is
 						className={ cssModObj.carActDiv }
 
 						data-element-name-hook='carActDiv'
-					>{ /* What: Card Actions Div Element. Why: A day-off row still shows the full 3-icon action strip for layout parity, but re-roll/edit are disabled since neither concept applies. How: This wraps the disabled Re-Roll InfTipCom, a working Skip button, and the disabled Edit InfTipCom. Its data-element-name-hook is read by help mode and the card click handlers. */ }
+					>{ /* What: Card Actions Div Element. Why: A day-off row still shows the full 3-icon action strip for layout parity, but re-roll/edit are disabled since neither concept applies. How: This wraps the disabled Re-Roll InfTipCom, a working "Skip" button, and the disabled Edit InfTipCom. Its data-element-name-hook is read by help mode and the card click handlers. */ }
 
 
 						<DisActCom

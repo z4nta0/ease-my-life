@@ -403,10 +403,10 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 	// #region Fill Summary
 
 	const isaEasBoo = draPicObj.mode === 'ease-up' || draPicObj.mode === 'ease-down';                                                                            // What: Is-An Ease Boolean. Why: Item Controls' own "Fill"/"Refill" row below only applies to an ease-mode picker. How: This is true whenever draPicObj.mode is 'ease-up' or 'ease-down'.
-	const isaDowBoo = draPicObj.mode === 'ease-down'; // What: Is-A Down Boolean. Why: Ease-up and ease-down share most UI but need opposite Fill/Refill wording. How: This is true only for 'ease-down'.
-	const notFulNum = filAllBoo ? 0 : picIteArr.filter( ( iteCurObj ) => ( iteCurObj.value ?? 0 ) < ( draPicObj.threshold ?? PIC_NAM_OBJ.THR_VAL_NUM ) ).length; // What: Not Full Number. Why: The Fill/Refill row's own summary needs to know how many items still aren't at full charge. How: This counts none once Fill all is pending in the draft, otherwise every item whose own value falls short of the picker's own threshold.
+	const isaDowBoo = draPicObj.mode === 'ease-down'; // What: Is-A Down Boolean. Why: Ease-up and ease-down share most UI but need opposite "Fill"/"Refill" wording. How: This is true only for 'ease-down'.
+	const notFulNum = filAllBoo ? 0 : picIteArr.filter( ( iteCurObj ) => ( iteCurObj.value ?? 0 ) < ( draPicObj.threshold ?? PIC_NAM_OBJ.THR_VAL_NUM ) ).length; // What: Not Full Number. Why: The "Fill"/"Refill" row's own summary needs to know how many items still aren't at full charge. How: This counts none once Fill all is pending in the draft, otherwise every item whose own value falls short of the picker's own threshold.
 
-	const filSubEle = notFulNum === 0 // What: Fill Sub Element. Why: The Item Controls' own Fill/Refill row needs a live one-line summary of how many items still need charging. How: This picks a fully-charged message when notFulNum is 0, otherwise pluralizes the remaining count.
+	const filSubEle = notFulNum === 0 // What: Fill Sub Element. Why: The Item Controls' own "Fill"/"Refill" row needs a live one-line summary of how many items still need charging. How: This picks a fully-charged message when notFulNum is 0, otherwise pluralizes the remaining count.
 		? <><strong>all items</strong> are fully charged</>                                                                                 // What: All Full Branch. Why: Nothing is left to charge. How: This says every item is fully charged.
 		: <><strong>{ notFulNum } { notFulNum === 1 ? 'item' : 'items' }</strong> { notFulNum === 1 ? 'is' : 'are' } not at full charge</>; // What: Some Short Branch. Why: The user needs to know how many items still fall short. How: This names notFulNum, pluralizing item/is to match.
 
@@ -414,7 +414,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 
-	const [ conDelBoo, setConDelBoo ] = React.useState( false ); // What: Confirm Delete Boolean And Setter. Why: Deleting a real picker needs an inline confirm step before it actually happens. How: This is flipped true by the Delete button and read by the footer to swap in the confirm row.
+	const [ conDelBoo, setConDelBoo ] = React.useState( false ); // What: Confirm Delete Boolean And Setter. Why: Deleting a real picker needs an inline confirm step before it actually happens. How: This is flipped true by the "Delete" button and read by the footer to swap in the confirm row.
 
 
 
@@ -1823,7 +1823,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 
-				<ColDisCom open={ isaEasBoo }>{ /* What: Collapse Disclosure Component. Why: Fill/Refill only makes sense for an ease-mode picker. How: This opens only while isaEasBoo is true. */ }
+				<ColDisCom open={ isaEasBoo }>{ /* What: Collapse Disclosure Component. Why: "Fill"/"Refill" only makes sense for an ease-mode picker. How: This opens only while isaEasBoo is true. */ }
 
 
 					<div
@@ -1932,14 +1932,14 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 						key='confirm' // What: Confirm Key. Why: Each footer state should replay the footer swap fade when it appears. How: A new key remounts the row when the footer changes state.
 
 						className={ cssModObj.delConDiv }
-					>{ /* What: Delete Confirm Div Element. Why: The confirm message and its own Cancel/Delete buttons need their own grouped row. How: This wraps the confirm message and the delActDiv row below. */ }
+					>{ /* What: Delete Confirm Div Element. Why: The confirm message and its own "Cancel"/"Delete" buttons need their own grouped row. How: This wraps the confirm message and the delActDiv row below. */ }
 
 
 						<div className={ cssModObj.delMesDiv }>Delete the “{ draPicObj.name }” picker? This will also delete its { picIteArr.length } { picIteArr.length === 1 ? 'item' : 'items' }. This can’t be undone.</div>{ /* What: Delete Message Div Element. Why: A destructive action needs an explicit, specific warning before it happens. How: This names the picker and states exactly how many items will also be deleted. */ }
 
 
 
-						<div className={ cssModObj.delActDiv }>{ /* What: Delete Actions Div Element. Why: The confirm's own Cancel and Delete buttons need their own row. How: This wraps both ButBasCom instances below. */ }
+						<div className={ cssModObj.delActDiv }>{ /* What: Delete Actions Div Element. Why: The confirm's own "Cancel" and "Delete" buttons need their own row. How: This wraps both ButBasCom instances below. */ }
 
 
 							<ButBasCom
@@ -1983,10 +1983,10 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 						key='foot-new' // What: New Footer Key. Why: Each footer state should replay the footer swap fade when it appears. How: A new key remounts the row when the footer changes state.
 
 						className={` ${ cssModObj.fooRowDiv }   ${ cssModObj.fooRowDivNew } `}
-					>{ /* What: Footer Row Div Element. Why: The new-draft footer's own Cancel/Save buttons need their own row, which the New modifier class styles. How: This wraps the fooRigDiv div below. */ }
+					>{ /* What: Footer Row Div Element. Why: The new-draft footer's own "Cancel"/"Save" buttons need their own row, which the New modifier class styles. How: This wraps the fooRigDiv div below. */ }
 
 
-						<div className={ cssModObj.fooRigDiv }>{ /* What: Footer Right Div Element. Why: The Cancel and Save buttons anchor to the footer's own right edge. How: This wraps the ButBasCom and InfTipCom-wrapped ButBasCom below. */ }
+						<div className={ cssModObj.fooRigDiv }>{ /* What: Footer Right Div Element. Why: The "Cancel" and "Save" buttons anchor to the footer's own right edge. How: This wraps the ButBasCom and InfTipCom-wrapped ButBasCom below. */ }
 
 
 							<ButBasCom
@@ -2035,7 +2035,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 						key='foot' // What: Footer Key. Why: Each footer state should replay the footer swap fade when it appears. How: A new key remounts the row when the footer changes state.
 
 						className={ cssModObj.fooRowDiv }
-					>{ /* What: Footer Row Div Element. Why: Delete (left) and Cancel/Save (right) both belong in the same footer row. How: This wraps the Delete ButBasCom and the fooRigDiv div below. */ }
+					>{ /* What: Footer Row Div Element. Why: "Delete" (left) and "Cancel"/"Save" (right) both belong in the same footer row. How: This wraps the Delete ButBasCom and the fooRigDiv div below. */ }
 
 
 						<ButBasCom

@@ -7,11 +7,11 @@ import cssModObj from './reminders-manager.module.css'; // What: CSS Module Obje
 import React     from 'react';                          // What: React. Why: The components in this file are built directly on React's own APIs. How: This is used directly (React.useEffect, for one) instead of importing individual named hooks.
 
 
-import { ButBasCom    } from '../../ui/button.tsx';                 // What: Button Base Component. Why: The matrix's Cancel and Save need consistently-styled buttons. How: This is rendered in OptMatCom's footer.
+import { ButBasCom    } from '../../ui/button.tsx';                 // What: Button Base Component. Why: The matrix's "Cancel" and "Save" need consistently-styled buttons. How: This is rendered in OptMatCom's footer.
 import { ColDisCom    } from '../../ui/collapse.tsx';               // What: Collapse Disclosure Component. Why: The section body, its disclosures, and each reminder's editor need to animate open and closed instead of snapping. How: This wraps each of those bodies, driven by its own open state.
 import { colMapFun    } from '../../state/store.ts';                // What: Collapsed Map Function. Why: The saved section collapse state may be missing on an old save. How: This is called with the app state to read the collapse map, empty when there is none.
 import { durMilFun    } from '../../utils/rhythm.ts';               // What: Duration Millisecond Function. Why: Timers that wait on a CSS animation must end with it. How: This returns a duration step's length in milliseconds, matching the stylesheet's own --dur-* tokens.
-import { EdiFooCom    } from '../../ui/editor-footer.tsx';          // What: Editor Footer Component. Why: Every reminder editor ends with the same Delete/Cancel/Save row. How: This is rendered at the bottom of each reminder editor.
+import { EdiFooCom    } from '../../ui/editor-footer.tsx';          // What: Editor Footer Component. Why: Every reminder editor ends with the same "Delete"/"Cancel"/"Save" row. How: This is rendered at the bottom of each reminder editor.
 import { freEdiFun    } from './list-sorting.ts';                   // What: Freeze Edited Function. Why: The Data tab's reminder list must not visibly reorder out from under an open editor as its own fields change. How: This is called once to compute disTasArr from sorTasArr.
 import { IcoSvgCom    } from '../../ui/icon.tsx';                   // What: Icon SVG Component. Why: The reminder rows and the add control need a recognizable glyph. How: This is rendered for the section's icons, a disclosure chevron for one.
 import { InfTipCom    } from '../../ui/info-tip.tsx';               // What: Info Tip Component. Why: A disabled add control still needs to explain why it can't be clicked while a mini-tour checklist is in progress. How: This wraps the disabled add button in RemManCom.
@@ -21,7 +21,7 @@ import { SchEdiCom    } from '../../ui/schedule-editor.tsx';        // What: Sch
 import { sorEntFun    } from './list-sorting.ts';                   // What: Sort Entries Function. Why: The Data tab's reminder list needs the exact same sort vocabulary as the rest of the Data tab. How: This is called once per comparison inside RemManCom's own sorTasArr sort.
 import { SorSelCom    } from './sort-select.tsx';                   // What: Sort Select Component. Why: The Data tab's reminder Items list needs the same sort control as the other Data tab lists. How: This is rendered in RemManCom, driven by ITE_SOR_ARR.
 import { TAS_NAM_OBJ  } from '../../core/tasks.ts';                 // What: Tasks Namespace Object. Why: A reminder's own summary, next date, and default shape defer to the reminders engine instead of duplicating its logic. How: This namespace object is called throughout RemManCom.
-import { UnmWatCom    } from './unmount-watcher.ts';                // What: Unmount Watcher Component. Why: An open reminder row or the settings matrix that disappears without its own Save still keeps its edits. How: This is rendered inside each, reporting its unmount.
+import { UnmWatCom    } from './unmount-watcher.ts';                // What: Unmount Watcher Component. Why: An open reminder row or the settings matrix that disappears without its own "Save" still keeps its edits. How: This is rendered inside each, reporting its unmount.
 import { useTasDraFun } from '../../ui/record-draft.ts';            // What: Use Task Draft Function. Why: The open reminder row edits a local draft, committed when the row closes. How: This is called once inside RemManCom with the open reminder.
 
 
@@ -44,7 +44,7 @@ import type { TasRcdTyp } from '../../core/data-model.ts'; // What: Task Record 
  * body is the shared schedule editor, with an add button above the list.
  * OptMatCom is the section's own Controls body, the participation matrix of
  * global reminder settings (one row per REM_MAT_ARR entry, whose
- * sub-explanations paiSubFun builds), with its own Cancel/Save.
+ * sub-explanations paiSubFun builds), with its own "Cancel"/"Save".
  *
  * Sections:
  *  - Constants
@@ -375,20 +375,20 @@ type OmcProTyp = { actStoObj : ActStoTyp, onCloConFun : () => void, remOptObj : 
  * @summary
  * Data tab: the Reminders Controls body, the participation matrix.
  * Rendered only while the Controls disclosure is open. Every toggle
- * edits a local draft: Cancel drops it, while Save, or the body closing
+ * edits a local draft: "Cancel" drops it, while "Save", or the body closing
  * any other way, commits the changed toggles. Mirrors the picker
- * Controls' own Cancel/Save (no Delete, since these are global
+ * Controls' own "Cancel"/"Save" (no "Delete", since these are global
  * settings).
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
  * @param props.actStoObj   - Action Store Object: {@link useAppStaFun}
  * @param props.onCloConFun - On Close Control Function: Collapses this
- *                            Controls body, called by both Cancel and Save.
+ * Controls body, called by both "Cancel" and "Save".
  * @param props.remOptObj   - Reminder Option Object: {@link norOptObj}
  *
  * @returns The full participation matrix: its head row, one row per
- *          REM_MAT_ARR entry, and its own Cancel/Save foot.
+ *          REM_MAT_ARR entry, and its own "Cancel"/"Save" foot.
  *
  * @example
  * ```tsx
@@ -460,7 +460,7 @@ function OptMatCom ( { actStoObj, onCloConFun, remOptObj } : OmcProTyp ) : React
 	const canMatFun = () => { // What: Cancel Matrix Function. Why: Cancel drops the draft and closes the body. How: This marks the close handled, then collapses the body.
 
 
-		hanCloRef.current = true; // What: Handled Close Mark. Why: The unmount must not commit a draft Cancel dropped. How: This flips hanCloRef.
+		hanCloRef.current = true; // What: Handled Close Mark. Why: The unmount must not commit a draft "Cancel" dropped. How: This flips hanCloRef.
 
 
 		onCloConFun(); // What: Controls Close Call. Why: A cancelled matrix has nothing left to show. How: This collapses the Controls body.
@@ -473,7 +473,7 @@ function OptMatCom ( { actStoObj, onCloConFun, remOptObj } : OmcProTyp ) : React
 	const savMatFun = () => { // What: Save Matrix Function. Why: Save keeps the draft and closes the body. How: This commits the draft, then collapses the body.
 
 
-		cmtOptFun(); // What: Commit Options Call. Why: Save keeps every toggle. How: This calls cmtOptFun.
+		cmtOptFun(); // What: Commit Options Call. Why: "Save" keeps every toggle. How: This calls cmtOptFun.
 
 		onCloConFun(); // What: Controls Close Call. Why: A saved matrix has nothing left to show. How: This collapses the Controls body.
 
@@ -602,10 +602,10 @@ function OptMatCom ( { actStoObj, onCloConFun, remOptObj } : OmcProTyp ) : React
 				className={ cssModObj.matFooDiv }
 
 				data-element-name-hook='matFooDiv'
-			>{ /* What: Matrix Footer Div Element. Why: The Cancel/Save actions need their own row below every matrix row. How: This wraps the fooRigDiv div below. Its data-element-name-hook is read by help mode and the test suites. */ }
+			>{ /* What: Matrix Footer Div Element. Why: The "Cancel"/"Save" actions need their own row below every matrix row. How: This wraps the fooRigDiv div below. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
-				<div className={ cssModObj.fooRigDiv }>{ /* What: Footer Right Div Element. Why: Cancel and Save read as a pair, right-aligned. How: This wraps both ButBasCom elements below. */ }
+				<div className={ cssModObj.fooRigDiv }>{ /* What: Footer Right Div Element. Why: "Cancel" and "Save" read as a pair, right-aligned. How: This wraps both ButBasCom elements below. */ }
 
 
 					<ButBasCom
@@ -632,7 +632,7 @@ function OptMatCom ( { actStoObj, onCloConFun, remOptObj } : OmcProTyp ) : React
 
 
 
-			<UnmWatCom onUnmWatFun={ cmtOptFun } />{ /* What: Unmount Watcher Component. Why: A matrix closed without Save (collapsing Controls or the Reminders card, a tab switch) still keeps its toggles. How: This calls cmtOptFun when the matrix unmounts, which skips one already saved or cancelled. */ }
+			<UnmWatCom onUnmWatFun={ cmtOptFun } />{ /* What: Unmount Watcher Component. Why: A matrix closed without "Save" (collapsing Controls or the Reminders card, a tab switch) still keeps its toggles. How: This calls cmtOptFun when the matrix unmounts, which skips one already saved or cancelled. */ }
 
 
 		</div>
@@ -715,8 +715,8 @@ type RmcProTyp = { actStoObj : ActStoTyp, staAppObj : StaAppTyp }; // What: Remi
  * The Data tab's full reminder management: a collapsible category holding the
  * participation Controls (OptMatCom) and the sortable Items list, where each
  * row expands into the same schedule editor and footer Today uses, editing a
- * local draft that's kept when the row saves or closes and dropped on Cancel.
- * Rendered by tab-data.tsx.
+ * local draft that's kept when the row saves or closes and dropped on
+ * "Cancel". Rendered by tab-data.tsx.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -743,7 +743,7 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 	const [ insIdeStr, setInsIdeStr ] = React.useState< string | null >( null );    // What: Insert Identifier String And Setter. Why: A just-inserted reminder row needs to play its own slide-in entrance exactly once. How: This is set right when a row is created or an editor closes, cleared on that row's own animation end.
 	const [ newTasObj, setNewTasObj ] = React.useState< TasRcdTyp | null >( null ); // What: New Task Object And Setter. Why: A brand-new reminder stays a local draft, out of the store and storage, until it's kept. How: This holds that reminder, built with TAS_NAM_OBJ.defTasFun's defaults, or null when none is being added.
 
-	const newAddRef = React.useRef< string | null >( null );                               // What: New Added Reference. Why: A reminder just created via "New reminder" hasn't been kept yet; Cancel on such an item discards the whole add rather than keeping it. How: This holds that reminder's own ID until it's kept or discarded.
+	const newAddRef = React.useRef< string | null >( null );                               // What: New Added Reference. Why: A reminder just created via "New reminder" hasn't been kept yet; "Cancel" on such an item discards the whole add rather than keeping it. How: This holds that reminder's own ID until it's kept or discarded.
 	const froIndRef = React.useRef< { ideStr : string, indNum : number } | null >( null ); // What: Frozen Index Reference. Why: freEdiFun needs a place to remember whichever reminder's own render position is currently frozen. How: This is passed straight through to freEdiFun below.
 	const preOpeRef = React.useRef< string | null >( null );                               // What: Previous Open Reference. Why: The effect right below needs opeIdeStr's own PRIOR value to detect a genuine close, not just its current value. How: This is read and overwritten at the end of that same effect.
 	const opeRowRef = React.useRef< HTMLDivElement | null >( null );                       // What: Open Row Reference. Why: A brand-new reminder's own "New reminder" click needs to scroll the resulting form into view, since it opens pinned below the sort control rather than guaranteed to already be on-screen. How: This is attached only to the currently-open row's own DOM node, via its ref prop below.
@@ -751,7 +751,7 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 
 
 
-	React.useEffect( () => { // What: Replay Insert Effect. Why: Whichever reminder's own editor just closed (Save, Cancel, delete, or the row's own collapse chevron) should replay the insert entrance once it settles into its (possibly new, now-unfrozen) sorted position, instead of silently snapping there. How: This detects an opeIdeStr transition away from a real ID, then stages that ID as insIdeStr.
+	React.useEffect( () => { // What: Replay Insert Effect. Why: Whichever reminder's own editor just closed ("Save", "Cancel", delete, or the row's own collapse chevron) should replay the insert entrance once it settles into its (possibly new, now-unfrozen) sorted position, instead of silently snapping there. How: This detects an opeIdeStr transition away from a real ID, then stages that ID as insIdeStr.
 
 
 		const preOpeStr = preOpeRef.current; // What: Previous Open String. Why: This is compared against opeIdeStr below to detect the exact close transition. How: This reads preOpeRef's own remembered prior value.
@@ -809,7 +809,7 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 
 	const { cmtDraFun, draTasObj, patDraFun } = useTasDraFun( actStoObj, opeTasObj ); // What: Commit Draft Function. Why: The open row's name input and schedule editor both edit one local draft, committed when the row closes or saves. How: This calls useTasDraFun with the open reminder and keeps its commit. // What: Draft Task Object. Why: The row's controls show the draft. How: This keeps the draft reminder. // What: Patch Draft Function. Why: Each control edits the draft. How: This keeps the hook's patcher.
 
-	const hanDraRef = React.useRef< TasRcdTyp | null >( null ); // What: Handled Draft Reference. Why: A draft that was already saved or cancelled must not be committed again when its row unmounts afterward. How: This holds the last draft object keeTasFun committed or Cancel dropped.
+	const hanDraRef = React.useRef< TasRcdTyp | null >( null ); // What: Handled Draft Reference. Why: A draft that was already saved or cancelled must not be committed again when its row unmounts afterward. How: This holds the last draft object keeTasFun committed or "Cancel" dropped.
 
 
 
@@ -1009,7 +1009,7 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 	 *
 	 * @summary
 	 * Keeps the open draft, then closes the row only while it is still the
-	 * one named, so the collapse chevron and Save leave the same state. A
+	 * one named, so the collapse chevron and "Save" leave the same state. A
 	 * different row opened in the meantime stays open.
 	 *
 	 * @author z4nta0 <https://github.com/z4nta0>
@@ -1026,10 +1026,10 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 	 *
 	*/
 
-	const keeCloFun = ( tasIdeStr : string ) => { // What: Keep Close Function. Why: The row's own collapse chevron AND EdiFooCom's own Save mean "keep this, I'm done", and both need the exact same cleanup so the chevron can't drift out of sync with what Save already does. How: This keeps the open draft, then closes the row only while it's still this exact one.
+	const keeCloFun = ( tasIdeStr : string ) => { // What: Keep Close Function. Why: The row's own collapse chevron AND EdiFooCom's own "Save" mean "keep this, I'm done", and both need the exact same cleanup so the chevron can't drift out of sync with what "Save" already does. How: This keeps the open draft, then closes the row only while it's still this exact one.
 
 
-		keeTasFun(); // What: Keep Task Call. Why: The collapse chevron and Save both keep the row's edits. How: This commits the open draft, adding a brand-new reminder to the store first.
+		keeTasFun(); // What: Keep Task Call. Why: The collapse chevron and "Save" both keep the row's edits. How: This commits the open draft, adding a brand-new reminder to the store first.
 
 		setOpeIdeStr( ( curOpeStr ) => curOpeStr === tasIdeStr ? null : curOpeStr ); // What: Open Row Close Call. Why: This is the actual collapse, closing the row only while it's still this exact one that was open. How: This clears opeIdeStr only while it still matches tasIdeStr.
 
@@ -1222,7 +1222,7 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 								</InfTipCom>
 
 
-							) : ( // What: Add Button Branch. Why: Outside the guided checklist, the real working Add button belongs here instead. How: This renders the else branch, taken while tutProBoo is false.
+							) : ( // What: Add Button Branch. Why: Outside the guided checklist, the real working "Add" button belongs here instead. How: This renders the else branch, taken while tutProBoo is false.
 
 
 								<button
@@ -1481,13 +1481,13 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 																onCanTasFun={ () => { // What: On Cancel Task Function. Why: Cancelling drops the row's draft, and a brand-new reminder goes away entirely. How: This marks the draft handled and closes the row, then drops a new reminder once the row's collapse animation finishes.
 
 
-																	hanDraRef.current = draTasObj; // What: Handled Draft Mark. Why: The row's unmount must not keep a draft its own Cancel dropped. How: This records the dropped draft.
+																	hanDraRef.current = draTasObj; // What: Handled Draft Mark. Why: The row's unmount must not keep a draft its own "Cancel" dropped. How: This records the dropped draft.
 
 
 																	setOpeIdeStr( ( curOpeStr ) => curOpeStr === curTasObj.id ? null : curOpeStr ); // What: Open Row Close Call. Why: Only close if this row is STILL the open one. How: This clears opeIdeStr only when it currently equals this reminder's ID.
 
 
-																	if ( newAddRef.current === curTasObj.id ) { // What: Discard New Guard. Why: A brand-new reminder's Cancel removes it entirely, after the row plays the same collapse-close animation as Save. How: This clears the new-item flag, then drops the local reminder after that animation's duration.
+																	if ( newAddRef.current === curTasObj.id ) { // What: Discard New Guard. Why: A brand-new reminder's "Cancel" removes it entirely, after the row plays the same collapse-close animation as "Save". How: This clears the new-item flag, then drops the local reminder after that animation's duration.
 
 
 																		newAddRef.current = null; // What: New-Item Flag Clear. Why: Nothing "new" is left once its discard is underway. How: This resets newAddRef.
@@ -1500,7 +1500,7 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 
 
 																} }
-																onDelTasFun={ () => { // What: On Delete Task Function. Why: Deleting this row needs to drop its draft, close the row, and stage the same collapse-then-remove sequence the card-level Delete uses. How: This marks the draft handled, closes the row, then removes the reminder right away under reduced motion or after the collapse otherwise.
+																onDelTasFun={ () => { // What: On Delete Task Function. Why: Deleting this row needs to drop its draft, close the row, and stage the same collapse-then-remove sequence the card-level "Delete" uses. How: This marks the draft handled, closes the row, then removes the reminder right away under reduced motion or after the collapse otherwise.
 
 
 																	hanDraRef.current = draTasObj; // What: Handled Draft Mark. Why: A deleted reminder's draft must not be kept by the row's unmount. How: This records the dropped draft.
@@ -1522,11 +1522,11 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 
 																} }
 																onDonTasFun={ () => keeCloFun( curTasObj.id ) }
-															/>{ /* What: Editor Footer Component. Why: This is the shared Cancel/Save/Delete footer, same component InlEdiCom uses on Today. How: Cancel drops the draft (a new reminder after its collapse), Delete removes the reminder after its collapse, and Save keeps the draft through keeCloFun. */ }
+															/>{ /* What: Editor Footer Component. Why: This is the shared "Cancel"/"Save"/"Delete" footer, same component InlEdiCom uses on Today. How: "Cancel" drops the draft (a new reminder after its collapse), "Delete" removes the reminder after its collapse, and "Save" keeps the draft through keeCloFun. */ }
 
 
 
-															<UnmWatCom onUnmWatFun={ () => { if ( opeIdeStr === curTasObj.id ) cloTasFun(); } } />{ /* What: Unmount Watcher Component. Why: A row that disappears without its own chevron or Save (the Reminders card or its Items section collapsing, a tab switch) still keeps its edits. How: This keeps and closes the row when the watcher unmounts while this row is still the open one. */ }
+															<UnmWatCom onUnmWatFun={ () => { if ( opeIdeStr === curTasObj.id ) cloTasFun(); } } />{ /* What: Unmount Watcher Component. Why: A row that disappears without its own chevron or "Save" (the Reminders card or its Items section collapsing, a tab switch) still keeps its edits. How: This keeps and closes the row when the watcher unmounts while this row is still the open one. */ }
 
 
 														</div>

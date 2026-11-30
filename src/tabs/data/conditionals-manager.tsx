@@ -297,7 +297,7 @@ function ConEdiCom ( { actStoObj, conDraObj, curConObj, isaNewBoo, namErrStr, on
 						</div>
 
 
-					) : ( // What: Plain Foot Branch. Why: With no delete confirmation pending, the normal Delete/Cancel/Save footer belongs here instead. How: This renders the else branch, taken while conDelBoo is false.
+					) : ( // What: Plain Foot Branch. Why: With no delete confirmation pending, the normal "Delete"/"Cancel"/"Save" footer belongs here instead. How: This renders the else branch, taken while conDelBoo is false.
 
 
 						<div

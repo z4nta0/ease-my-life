@@ -18,7 +18,7 @@ import { durMilFun    } from '../../utils/rhythm.ts';               // What: Dur
 import { HelButCom    } from '../../help/button.tsx';               // What: Help Button Component. Why: This tab needs its own toggle for entering/exiting help mode, like every other tab. How: This is rendered in the header, toggling helModBoo.
 import { HelOveCom    } from '../../help/mode.tsx';                 // What: Help Overlay Component. Why: Help mode needs its own dimmed overlay plus tooltips layered above this tab's real content. How: This is rendered once, driven by helModBoo and SET_HEL_ARR.
 import { HolEdiCom    } from './holiday-editor.tsx';                // What: Holiday Editor Component. Why: The Holidays section's own editable list lives in its own file. How: This is rendered once in TabSetCom's Holidays section.
-import { InfTipCom    } from '../../ui/info-tip.tsx';               // What: Info Tip Component. Why: A disabled Export/Reset button still needs to explain why it is disabled. How: This wraps those buttons, given a label prop with the explanation.
+import { InfTipCom    } from '../../ui/info-tip.tsx';               // What: Info Tip Component. Why: A disabled "Export"/"Reset" button still needs to explain why it is disabled. How: This wraps those buttons, given a label prop with the explanation.
 import { LegModCom    } from './legal-docs.tsx';                    // What: Legal Modal Component. Why: The Legal section's "View" buttons need somewhere to actually show the Privacy Policy/Terms of Service text. How: This is rendered once, driven by legDocStr, and closed by clearing that state back to null.
 import { NOT_NAM_OBJ  } from '../../platform/notify.ts';            // What: Notification Namespace Object. Why: The Daily generator's notify-me row needs to read/request the browser's notification permission. How: This is called through its own methods, such as perCheFun().
 import { ONB_SPI_ARR  } from '../../state/onboarding-seed-data.ts'; // What: Onboarding Sample-Picker-Identifiers Array. Why: Replaying the welcome tour needs to tell a real, established account apart from one still holding only seeded sample pickers. How: This is checked against staAppObj.pickers to decide whether to self-heal stale onboarding flags before the tour starts.
@@ -1031,22 +1031,22 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 	// #region Data Control State
 
 	const filInpRef = React.useRef< HTMLInputElement | null >( null );  // What: File Input Reference. Why: The Import button itself is not the real file input; it needs a handle on the real (visually hidden) one to trigger its own click. How: This is attached to the hidden file input's own ref prop below.
-	const expButRef = React.useRef< HTMLButtonElement | null >( null ); // What: Export Button Reference. Why: expDatFun needs a handle on the Export button to restore focus to it after the download link is clicked. How: This is attached to the Export ButBasCom's own ref prop below. // Both actions hand focus away (export clicks a download link, import opens the file dialog), so focus returns to the button that was used and annStaFun speaks through the app-level live region.
-	const impButRef = React.useRef< HTMLButtonElement | null >( null ); // What: Import Button Reference. Why: Both onImpFilFun's own failure path and the focus-restore effect below need a handle on the Import button. How: This is attached to the Import ButBasCom's own ref prop below. // Both actions hand focus away (export clicks a download link, import opens the file dialog), so focus returns to the button that was used and annStaFun speaks through the app-level live region.
-	const impConRef = React.useRef< HTMLButtonElement | null >( null ); // What: Import Confirm Reference. Why: Opening the confirmation should move focus onto its own Import button. How: This is attached to that button's own ref prop below.
-	const impFocRef = React.useRef( false );                            // What: Import Focus Reference. Why: The commit where the real Import button remounts happens after this closing function returns, so a plain synchronous focus call here would be too early. How: This flags that focus should be restored, consumed by the effect below once penImpObj is actually cleared. // Set when a confirm closes; consumed by the effect that runs after the Import button has remounted, so focus doesn't fall to <body>.
-	const resButRef = React.useRef< HTMLButtonElement | null >( null ); // What: Reset Button Reference. Why: Closing the confirmation without resetting should return focus to the row's own Reset button. How: This is attached to that button's own ref prop below. // Same unmount-on-swap problem as the import row: the trigger button is replaced by the confirm pair, so focus has to be moved deliberately in the commit AFTER each swap or it falls to <body>.
-	const resConRef = React.useRef< HTMLButtonElement | null >( null ); // What: Reset Confirm Reference. Why: Opening the confirmation should move focus onto its own Reset button. How: This is attached to that button's own ref prop below. // Same unmount-on-swap problem as the import row: the trigger button is replaced by the confirm pair, so focus has to be moved deliberately in the commit AFTER each swap or it falls to <body>.
-	const resFocRef = React.useRef( false );                            // What: Reset Focus Reference. Why: The commit where the real Reset button remounts happens after the closing function returns, so a plain synchronous focus call here would be too early. How: This flags that focus should be restored, consumed by the effect below once conResBoo is actually cleared.
+	const expButRef = React.useRef< HTMLButtonElement | null >( null ); // What: Export Button Reference. Why: expDatFun needs a handle on the "Export" button to restore focus to it after the download link is clicked. How: This is attached to the Export ButBasCom's own ref prop below. // Both actions hand focus away (export clicks a download link, import opens the file dialog), so focus returns to the button that was used and annStaFun speaks through the app-level live region.
+	const impButRef = React.useRef< HTMLButtonElement | null >( null ); // What: Import Button Reference. Why: Both onImpFilFun's own failure path and the focus-restore effect below need a handle on the "Import" button. How: This is attached to the Import ButBasCom's own ref prop below. // Both actions hand focus away (export clicks a download link, import opens the file dialog), so focus returns to the button that was used and annStaFun speaks through the app-level live region.
+	const impConRef = React.useRef< HTMLButtonElement | null >( null ); // What: Import Confirm Reference. Why: Opening the confirmation should move focus onto its own "Import" button. How: This is attached to that button's own ref prop below.
+	const impFocRef = React.useRef( false );                            // What: Import Focus Reference. Why: The commit where the real "Import" button remounts happens after this closing function returns, so a plain synchronous focus call here would be too early. How: This flags that focus should be restored, consumed by the effect below once penImpObj is actually cleared. // Set when a confirm closes; consumed by the effect that runs after the "Import" button has remounted, so focus doesn't fall to <body>.
+	const resButRef = React.useRef< HTMLButtonElement | null >( null ); // What: Reset Button Reference. Why: Closing the confirmation without resetting should return focus to the row's own "Reset" button. How: This is attached to that button's own ref prop below. // Same unmount-on-swap problem as the import row: the trigger button is replaced by the confirm pair, so focus has to be moved deliberately in the commit AFTER each swap or it falls to <body>.
+	const resConRef = React.useRef< HTMLButtonElement | null >( null ); // What: Reset Confirm Reference. Why: Opening the confirmation should move focus onto its own "Reset" button. How: This is attached to that button's own ref prop below. // Same unmount-on-swap problem as the import row: the trigger button is replaced by the confirm pair, so focus has to be moved deliberately in the commit AFTER each swap or it falls to <body>.
+	const resFocRef = React.useRef( false );                            // What: Reset Focus Reference. Why: The commit where the real "Reset" button remounts happens after the closing function returns, so a plain synchronous focus call here would be too early. How: This flags that focus should be restored, consumed by the effect below once conResBoo is actually cleared.
 
 	const [ impMesObj, setImpMesObj ] = React.useState< StaMesTyp | null >( null );                               // What: Import Message Object And Setter. Why: A completed (or failed) import needs somewhere to report its own outcome once the confirmation itself is gone. How: This is rendered as a status line below the import row.
 	const [ penImpObj, setPenImpObj ] = React.useState< { datObj : RawSavTyp, namStr : string } | null >( null ); // What: Pending Import Object And Setter. Why: A chosen backup file must be confirmed in-app before it actually replaces all data. How: This holds the parsed { datObj, namStr } pair while the confirm row is showing, read by runImpFun. // Parsed-but-unconfirmed backup, confirmed in-app rather than through a native confirm().
 	const [ impLeaBoo, setImpLeaBoo ] = React.useState( false );                                                  // What: Import Leaving Boolean And Setter. Why: Closing the import confirmation should play its own leave animation before actually unmounting. How: This flags the confirm row as leaving for the duration of that animation.
 	const [ expMesObj, setExpMesObj ] = React.useState< { entNum : number, timNum : number } | null >( null );    // What: Export Message Object And Setter. Why: A completed export needs somewhere to report how many history entries it actually included. How: This is rendered as a status line below the export row.
-	const [ conResBoo, setConResBoo ] = React.useState( false );                                                  // What: Confirm Reset Boolean And Setter. Why: The Reset row needs to know whether its own confirm pair is currently showing. How: This swaps the Reset button for the confirm pair below.
+	const [ conResBoo, setConResBoo ] = React.useState( false );                                                  // What: Confirm Reset Boolean And Setter. Why: The Reset row needs to know whether its own confirm pair is currently showing. How: This swaps the "Reset" button for the confirm pair below.
 	const [ resBusBoo, setResBusBoo ] = React.useState( false );                                                  // What: Reset Busy Boolean And Setter. Why: Deleting the cloud copy and signing out take a moment, and the buttons mustn't be pressed twice. How: This is true while a signed-in reset runs.
 	const [ resLeaBoo, setResLeaBoo ] = React.useState( false );                                                  // What: Reset Leaving Boolean And Setter. Why: Closing the reset confirmation should play its own leave animation before actually unmounting. How: This flags the confirm row as leaving for the duration of that animation.
-	const [ resMesStr, setResMesStr ] = React.useState< string | null >( null );                                  // What: Reset Message String And Setter. Why: A completed reset needs somewhere to report its own outcome, once the row's own Reset button has gone away. How: This is rendered as a status line below the reset row.
+	const [ resMesStr, setResMesStr ] = React.useState< string | null >( null );                                  // What: Reset Message String And Setter. Why: A completed reset needs somewhere to report its own outcome, once the row's own "Reset" button has gone away. How: This is rendered as a status line below the reset row.
 
 
 
@@ -1173,10 +1173,10 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 
-	React.useEffect( () => { // What: Reset Focus Effect. Why: Focus must follow the swap between the Reset button and the confirm pair in both directions, since the element under it is unmounted/remounted each time. How: This focuses the confirm's own Reset button on open, or restores focus to the row's own Reset button on a deliberate close.
+	React.useEffect( () => { // What: Reset Focus Effect. Why: Focus must follow the swap between the "Reset" button and the confirm pair in both directions, since the element under it is unmounted/remounted each time. How: This focuses the confirm's own "Reset" button on open, or restores focus to the row's own "Reset" button on a deliberate close.
 
 
-		if ( conResBoo ) { if ( resConRef.current ) resConRef.current.focus(); return; } // What: Confirm Open Focus Guard. Why: Opening the confirm should move focus onto its own, now-visible Reset button. How: This focuses resConRef's own current element and bails out of the rest of the effect whenever conResBoo is true.
+		if ( conResBoo ) { if ( resConRef.current ) resConRef.current.focus(); return; } // What: Confirm Open Focus Guard. Why: Opening the confirm should move focus onto its own, now-visible "Reset" button. How: This focuses resConRef's own current element and bails out of the rest of the effect whenever conResBoo is true.
 
 
 
@@ -1187,7 +1187,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 		resFocRef.current = false; // What: Reset Focus Flag Clear. Why: This restore should only ever fire once per close. How: This clears resFocRef back to false immediately, before the focus call below.
 
 
-		if ( resButRef.current ) resButRef.current.focus(); // What: Reset Button Focus Call. Why: This is the actual focus restoration, back to the row's own Reset button. How: This focuses resButRef's own current element, if it is mounted.
+		if ( resButRef.current ) resButRef.current.focus(); // What: Reset Button Focus Call. Why: This is the actual focus restoration, back to the row's own "Reset" button. How: This focuses resButRef's own current element, if it is mounted.
 
 
 	}, [ conResBoo ] ); // What: Effect Dependency Array. Why: This must re-run every time the confirm pair opens or closes, since each direction needs its own focus move. How: conResBoo is the single value both directions of this effect are built around.
@@ -1326,7 +1326,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 			}
 
-			catch ( errCatObj ) { // What: Backup Parse Failure Handler. Why: A file that isn't a readable backup needs a clear failure, not a silent no-op. How: This clears any pending import, reports the failure on screen and aloud, and returns focus to the Import button.
+			catch ( errCatObj ) { // What: Backup Parse Failure Handler. Why: A file that isn't a readable backup needs a clear failure, not a silent no-op. How: This clears any pending import, reports the failure on screen and aloud, and returns focus to the "Import" button.
 
 
 				console.warn( errCatObj ); // What: Error Warning Call. Why: A real failure here should stay visible to anyone debugging. How: This logs the caught error as a console warning.
@@ -1359,7 +1359,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 	const cloImpFun = () => { // What: Close Import Function. Why: Backing out of (or completing) the import confirmation needs the same leave-then-unmount handling as the reset confirmation. How: This flags focus for restoration, then either closes immediately (reduced motion) or plays the leave animation first.
 
 
-		impFocRef.current = true; // What: Import Focus Flag Set. Why: The focus-restore effect below needs to know this close should restore focus once the real Import button remounts. How: This flags impFocRef true. // Focus restore is driven by a commit-watching effect below, not from here: the Import button is unmounted while the confirm pair shows, and a requestAnimationFrame guess can run before React commits the remount.
+		impFocRef.current = true; // What: Import Focus Flag Set. Why: The focus-restore effect below needs to know this close should restore focus once the real "Import" button remounts. How: This flags impFocRef true. // Focus restore is driven by a commit-watching effect below, not from here: the "Import" button is unmounted while the confirm pair shows, and a requestAnimationFrame guess can run before React commits the remount.
 
 
 
@@ -1435,7 +1435,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 	useEscCanFun( !!penImpObj && !impLeaBoo, canImpFun ); // What: Escape Cancel Function. Why: Every confirmation in this tab backs out on Escape, and the import confirm is no exception. How: This calls useEscCanFun, active only while a backup is staged and not already leaving, invoking canImpFun. // Escape backs out of the import confirmation, like every other confirm here.
 
 
-	React.useEffect( () => { // What: Import Focus Effect. Why: Focus must be restored to the real Import button only in the commit where it has actually remounted back into the tree. How: This checks impFocRef, consuming the flag and focusing impButRef only once penImpObj has actually cleared.
+	React.useEffect( () => { // What: Import Focus Effect. Why: Focus must be restored to the real "Import" button only in the commit where it has actually remounted back into the tree. How: This checks impFocRef, consuming the flag and focusing impButRef only once penImpObj has actually cleared.
 
 
 		if ( penImpObj || !impFocRef.current ) return; // What: No Restore Needed Guard. Why: There is nothing to restore while the confirm is still showing, or if this close never flagged a restore. How: This bails out whenever either condition holds.
@@ -1445,7 +1445,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 		impFocRef.current = false; // What: Import Focus Flag Clear. Why: This restore should only ever fire once per close. How: This clears impFocRef back to false immediately, before the focus call below.
 
 
-		if ( impButRef.current ) impButRef.current.focus(); // What: Import Button Focus Call. Why: This is the actual focus restoration, back to the row's own Import button. How: This focuses impButRef's own current element, if it is mounted.
+		if ( impButRef.current ) impButRef.current.focus(); // What: Import Button Focus Call. Why: This is the actual focus restoration, back to the row's own "Import" button. How: This focuses impButRef's own current element, if it is mounted.
 
 
 	}, [ penImpObj ] ); // What: Effect Dependency Array. Why: This must re-run every time the pending import is set or cleared, since the restore can only happen once the button has actually remounted. How: penImpObj is the single value this effect's own change-detection is built around.
@@ -2546,7 +2546,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 								className={ cssModObj.expRowDiv }
 
 								data-element-name-hook='expRowDiv'
-							>{ /* What: Export Row Div Element. Why: The export label/description and the Export button need to sit in the tab's usual info-plus-action row layout. How: This wraps the info block and the Export control. Its data-element-name-hook is read by help mode and the test suites. */ }
+							>{ /* What: Export Row Div Element. Why: The export label/description and the "Export" button need to sit in the tab's usual info-plus-action row layout. How: This wraps the info block and the Export control. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
 								<div className={ cssModObj.setInfDiv }>{ /* What: Settings Info Div Element. Why: The row's own name, description, and any post-export message all need their own grouping. How: This wraps the name span, the description span, and (conditionally) the export-message span. */ }
@@ -2575,7 +2575,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 
-								{ hasDatBoo ? ( // What: Has Data Check. Why: A working Export trigger only makes sense while there's actually something to export. How: This renders the working Export button while hasDatBoo is true, an explained disabled one otherwise.
+								{ hasDatBoo ? ( // What: Has Data Check. Why: A working "Export" trigger only makes sense while there's actually something to export. How: This renders the working "Export" button while hasDatBoo is true, an explained disabled one otherwise.
 
 
 									<ButBasCom
@@ -2589,14 +2589,14 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 									>Export</ButBasCom> // What: Button Base Component. Why: This is the actual trigger for building and downloading the backup. How: This calls expDatFun when clicked.
 
 
-								) : ( // What: No Data Branch. Why: With no data at all, the Export trigger needs to explain why it's disabled instead of silently doing nothing. How: This renders the else branch, taken while hasDatBoo is false.
+								) : ( // What: No Data Branch. Why: With no data at all, the "Export" trigger needs to explain why it's disabled instead of silently doing nothing. How: This renders the else branch, taken while hasDatBoo is false.
 
 
 									<InfTipCom
 										className={ cssModObj.disTipSpa }
 
 										labTexStr='There is no user data to export.'
-									>{ /* What: Info Tip Component. Why: A disabled Export button still needs to explain, on hover/focus, exactly why it is disabled. How: This wraps a disabled ButBasCom, shown only while hasDatBoo is false. */ }
+									>{ /* What: Info Tip Component. Why: A disabled "Export" button still needs to explain, on hover/focus, exactly why it is disabled. How: This wraps a disabled ButBasCom, shown only while hasDatBoo is false. */ }
 
 
 										<ButBasCom
@@ -2604,7 +2604,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 											icoNamStr='dowEle'
 											kinValStr='secondary'
 											sizValStr='sm'
-										>Export</ButBasCom>{ /* What: Button Base Component. Why: This is the disabled Export button the tip explains. How: This renders with no onClick at all, since it is always disabled. */ }
+										>Export</ButBasCom>{ /* What: Button Base Component. Why: This is the disabled "Export" button the tip explains. How: This renders with no onClick at all, since it is always disabled. */ }
 
 
 									</InfTipCom>
@@ -2676,10 +2676,10 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 
-								{ penImpObj ? ( // What: Pending Import Check. Why: A staged backup awaiting confirmation replaces the plain Import trigger with its own confirm pair. How: This renders the confirm pair while penImpObj holds a value, the plain trigger otherwise.
+								{ penImpObj ? ( // What: Pending Import Check. Why: A staged backup awaiting confirmation replaces the plain "Import" trigger with its own confirm pair. How: This renders the confirm pair while penImpObj holds a value, the plain trigger otherwise.
 
 
-									<div className={` ${ cssModObj.rowConDiv }   ${ impLeaBoo ? cssModObj.rowConDivLeaving : '' } `}>{ /* What: Row Confirm Div Element. Why: The Import/Cancel confirm pair needs its own grouping, replacing the single Import trigger while a backup is staged. How: This wraps the confirm's own Import and Cancel buttons. Its leaving modifier plays the swap-out while the confirm closes, whether the import is cancelled or confirmed. */ }
+									<div className={` ${ cssModObj.rowConDiv }   ${ impLeaBoo ? cssModObj.rowConDivLeaving : '' } `}>{ /* What: Row Confirm Div Element. Why: The "Import"/"Cancel" confirm pair needs its own grouping, replacing the single "Import" trigger while a backup is staged. How: This wraps the confirm's own Import and "Cancel" buttons. Its leaving modifier plays the swap-out while the confirm closes, whether the import is cancelled or confirmed. */ }
 
 
 										<ButBasCom
@@ -2764,10 +2764,10 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 
-								{ conResBoo ? ( // What: Reset Confirm Check. Why: An in-progress reset confirmation replaces the trigger with its own Reset/Cancel pair. How: This renders the confirm pair while conResBoo is true.
+								{ conResBoo ? ( // What: Reset Confirm Check. Why: An in-progress reset confirmation replaces the trigger with its own "Reset"/"Cancel" pair. How: This renders the confirm pair while conResBoo is true.
 
 
-									<div className={` ${ cssModObj.rowConDiv }   ${ resLeaBoo ? cssModObj.rowConDivLeaving : '' } `}>{ /* What: Row Confirm Div Element. Why: The Reset/Cancel confirm pair needs its own grouping, replacing the single Reset trigger while confirmation is pending. How: This wraps the confirm's own Reset and Cancel buttons. Its leaving modifier swaps it back out once the confirm is cancelled. */ }
+									<div className={` ${ cssModObj.rowConDiv }   ${ resLeaBoo ? cssModObj.rowConDivLeaving : '' } `}>{ /* What: Row Confirm Div Element. Why: The "Reset"/"Cancel" confirm pair needs its own grouping, replacing the single "Reset" trigger while confirmation is pending. How: This wraps the confirm's own Reset and "Cancel" buttons. Its leaving modifier swaps it back out once the confirm is cancelled. */ }
 
 
 										<ButBasCom
@@ -2816,7 +2816,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 									</div>
 
 
-								) : hasDatBoo ? ( // What: Has Data Check. Why: A working Reset trigger only makes sense while there's actually something to reset. How: This renders the working Reset button while hasDatBoo is true, an explained disabled one otherwise.
+								) : hasDatBoo ? ( // What: Has Data Check. Why: A working "Reset" trigger only makes sense while there's actually something to reset. How: This renders the working "Reset" button while hasDatBoo is true, an explained disabled one otherwise.
 
 
 									<ButBasCom
@@ -2838,14 +2838,14 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 									>Reset</ButBasCom> // What: Button Base Component. Why: This is the actual trigger that opens the reset confirmation. How: This clears any stale message and opens the confirm pair when clicked.
 
 
-								) : ( // What: No Data Branch. Why: With no data at all, the Reset trigger needs to explain why it's disabled instead of silently doing nothing. How: This renders the else branch, taken while hasDatBoo is false.
+								) : ( // What: No Data Branch. Why: With no data at all, the "Reset" trigger needs to explain why it's disabled instead of silently doing nothing. How: This renders the else branch, taken while hasDatBoo is false.
 
 
 									<InfTipCom
 										className={ cssModObj.disTipSpa }
 
 										labTexStr='There is no user data to reset.'
-									>{ /* What: Info Tip Component. Why: A disabled Reset button still needs to explain, on hover/focus, exactly why it is disabled. How: This wraps a disabled ButBasCom, shown only while there is no data and no confirm pending. */ }
+									>{ /* What: Info Tip Component. Why: A disabled "Reset" button still needs to explain, on hover/focus, exactly why it is disabled. How: This wraps a disabled ButBasCom, shown only while there is no data and no confirm pending. */ }
 
 
 										<ButBasCom
@@ -2853,7 +2853,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 											icoNamStr='refEle'
 											kinValStr='danger'
 											sizValStr='sm'
-										>Reset</ButBasCom>{ /* What: Button Base Component. Why: This is the disabled Reset button the tip explains. How: This renders with no onClick at all, since it is always disabled. */ }
+										>Reset</ButBasCom>{ /* What: Button Base Component. Why: This is the disabled "Reset" button the tip explains. How: This renders with no onClick at all, since it is always disabled. */ }
 
 
 									</InfTipCom>

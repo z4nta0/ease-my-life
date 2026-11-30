@@ -368,7 +368,7 @@ function RemCarCom ( { actStoObj, cheDatObj, draNamStr, extClaStr = '', isaOpeBo
 						className={ cssModObj.carActDiv }
 
 						data-element-name-hook='carActDiv'
-					>{ /* What: Card Actions Div Element. Why: This is the click-isolated actions area onRowCliFun already excludes. How: This wraps the single Cancel button below. Its data-element-name-hook is read by help mode and the card click handlers. */ }
+					>{ /* What: Card Actions Div Element. Why: This is the click-isolated actions area onRowCliFun already excludes. How: This wraps the single "Cancel" button below. Its data-element-name-hook is read by help mode and the card click handlers. */ }
 
 
 						<button
@@ -1264,7 +1264,7 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 							</InfTipCom>
 
 
-						) : ( // What: Add Button Branch. Why: Outside the guided checklist, the real working Add button belongs here instead. How: This renders the else branch, taken while tutProBoo is false.
+						) : ( // What: Add Button Branch. Why: Outside the guided checklist, the real working "Add" button belongs here instead. How: This renders the else branch, taken while tutProBoo is false.
 
 
 							<button
@@ -1536,7 +1536,7 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 
 							} }
 							onRenTasFun={ ( renNamStr ) => patDraFun( { name : renNamStr } ) }
-							onSkiTasFun={ () => { // What: On Skip Task Function. Why: The row's own Skip button needs to toggle its own confirm prompt open/closed and close any open reminder editor at the same time. How: This flips skiIdeStr and clears a matching actEdiStr sentinel.
+							onSkiTasFun={ () => { // What: On Skip Task Function. Why: The row's own "Skip" button needs to toggle its own confirm prompt open/closed and close any open reminder editor at the same time. How: This flips skiIdeStr and clears a matching actEdiStr sentinel.
 
 
 								setSkiIdeStr( ( curSkiStr ) => curSkiStr === curTasObj.id ? null : curTasObj.id ); // What: Skip Confirm Toggle Call. Why: This is the actual open/close toggle for this card's own skip confirm prompt. How: This flips skiIdeStr between null and curTasObj's own ID.

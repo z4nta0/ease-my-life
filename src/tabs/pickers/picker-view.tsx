@@ -24,7 +24,7 @@ import { rhyPixFun    } from '../../utils/rhythm.ts';     // What: Rhythm Pixel 
 import { scrBehFun    } from '../../utils/motion.ts';     // What: Scroll Behavior Function. Why: Script-driven scrolls here should jump instead of glide for a user who prefers reduced motion. How: This is called for each scroll's behavior.
 import { SED_NAM_OBJ  } from '../../state/seed.ts';       // What: Seed Namespace Object. Why: This is the canonical lookup of every picker mode's own label and hint text. How: This is read (MOD_DEF_OBJ) once, to look up the active mode's label and hint.
 import { selAllFun    } from '../../utils/input.ts';      // What: Select All Function. Why: A new pool item opens with a default name that typing should replace outright. How: This is the name field's ref callback, selecting its text once as it mounts.
-import { useDelConFun } from './delete-confirm.ts';       // What: Use Delete Confirm Function. Why: A pool row's inline delete confirmation is shared with the other pool on this tab. How: This is called once for the confirm state and its Cancel handler.
+import { useDelConFun } from './delete-confirm.ts';       // What: Use Delete Confirm Function. Why: A pool row's inline delete confirmation is shared with the other pool on this tab. How: This is called once for the confirm state and its "Cancel" handler.
 import { useEmlTouFun } from '../../state/tour-bus.ts';   // What: Use Ease-My-Life Tour Function. Why: Several behaviors here read the shared tour bus as React state. How: This is called once to subscribe to the tour bus's phase, tour ID, step, and nonces.
 import { useIteDraFun } from '../../ui/record-draft.ts';  // What: Use Item Draft Function. Why: The open item editor edits a local draft, committed only on Save. How: This is called once with whichever item's editor is open.
 
@@ -108,9 +108,9 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 	const intSenBoo = isaTouBoo && touBusObj.touIdeStr === 'page-explore_pickers' && touBusObj.touSteNum === 7;                         // What: Intercept Send Boolean. Why: The Pickers page tour's own "Add to Todo List" step wants the real "Send to Today" -> "Sent!" animation to play, so the user sees what the button actually does, but explicitly does NOT want a real entry landing on Today from it, since this is a tutorial pick on a disposable sample picker, not something the user meant to act on. How: This gates on the exact tour ID and step that step is shown at.
 	const disDonBoo = intSenBoo || ( isaTouBoo && touBusObj.touIdeStr === 'appfeature-feat_manual_pick' && touBusObj.touSteNum === 3 ); // What: Disable Done Boolean. Why: "Done" needs the same visual and functional disabling during App Features' own "Make your first manual pick" tour's equivalent step, since leaving would discard the very pick that tour just walked the user through making, and would also make the step's own target (this whole done/sent view) vanish. How: "Re-Roll" is deliberately NOT included here, unlike intSenBoo above: App Features wants "Re-Roll" to stay genuinely usable without counting as this step's own advancing click; this is deliberately a SEPARATE flag from intSenBoo, since that one also skips the real actions.addEntFun call in senTodFun below, which is correct for the page tour's disposable sample pick but wrong here.
-	const disIteBoo = isaTouBoo && touBusObj.touIdeStr === 'page-explore_pickers' && touBusObj.touSteNum === 8;                         // What: Disable Item Boolean. Why: Step 9 ("Picker Items") highlights the pool's per-item Send to Today/Edit/Delete buttons but explicitly doesn't want any of them actually usable from there, since narrating what they do is the point, not inviting the user to act on a disposable tutorial picker's real items. How: This gates on the exact tour ID and step that step is shown at.
-	const disEdiBoo = disIteBoo || ( isaTouBoo && touBusObj.touIdeStr === 'appfeature-feat_manual_pick' && touBusObj.touSteNum === 4 ); // What: Disable Edit Boolean. Why: App Features' own "Make your first manual pick" tour reaches this same pool at its own Step 5 (index 4), but unlike the page tour above, Send to Today should stay genuinely usable there (real data, a second valid way to land a pick besides Manual Generation), only Edit/Delete stay narrated-not-usable. How: This deliberately only gates the pooEdiBut/pooDelBut buttons below, NOT pooSenBut's own disabled prop (still disIteBoo alone, naturally unaffected/enabled during this tour).
-	const higSenBoo = isaTouBoo && touBusObj.touIdeStr === 'appfeature-feat_manual_pick' && touBusObj.touSteNum === 4;                  // What: Highlight Send Boolean. Why: The same fading-outline pulse (here pooSenBut--tour) tab-data.tsx's own Edit Item tour uses on its own per-element targets draws the eye to the still-genuinely-usable Send to Today buttons specifically, not just the whole pooIteDiv box the step's own coach already frames. How: This is only ever applied to the real, enabled button below, since disIteBoo is false here and this never touches the sent or disabled Send branches.
+	const disIteBoo = isaTouBoo && touBusObj.touIdeStr === 'page-explore_pickers' && touBusObj.touSteNum === 8;                         // What: Disable Item Boolean. Why: Step 9 ("Picker Items") highlights the pool's per-item "Send to Today"/"Edit"/"Delete" buttons but explicitly doesn't want any of them actually usable from there, since narrating what they do is the point, not inviting the user to act on a disposable tutorial picker's real items. How: This gates on the exact tour ID and step that step is shown at.
+	const disEdiBoo = disIteBoo || ( isaTouBoo && touBusObj.touIdeStr === 'appfeature-feat_manual_pick' && touBusObj.touSteNum === 4 ); // What: Disable Edit Boolean. Why: App Features' own "Make your first manual pick" tour reaches this same pool at its own Step 5 (index 4), but unlike the page tour above, Send to Today should stay genuinely usable there (real data, a second valid way to land a pick besides Manual Generation), only "Edit"/"Delete" stay narrated-not-usable. How: This deliberately only gates the pooEdiBut/pooDelBut buttons below, NOT pooSenBut's own disabled prop (still disIteBoo alone, naturally unaffected/enabled during this tour).
+	const higSenBoo = isaTouBoo && touBusObj.touIdeStr === 'appfeature-feat_manual_pick' && touBusObj.touSteNum === 4;                  // What: Highlight Send Boolean. Why: The same fading-outline pulse (here pooSenBut--tour) tab-data.tsx's own Edit Item tour uses on its own per-element targets draws the eye to the still-genuinely-usable "Send to Today" buttons specifically, not just the whole pooIteDiv box the step's own coach already frames. How: This is only ever applied to the real, enabled button below, since disIteBoo is false here and this never touches the sent or disabled Send branches.
 	const disAddBoo = isaTouBoo && touBusObj.touIdeStr === 'page-explore_pickers' && touBusObj.touSteNum === 9;                         // What: Disable Add Boolean. Why: Step 10 ("Add Picker Item") highlights "+ Add Item" but explicitly doesn't want the user opening the real create-item form from a disposable tutorial picker. How: This gates on the exact tour ID and step that step is shown at.
 
 	// #endregion Tour Gating
@@ -1062,7 +1062,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 		>{ /* What: Picker View Div Element. Why: This is PicVieCom's own root, holding the header, the run stage/actions, and the pool. How: This wraps every piece of the selected picker's own live view. Its data-element-name-hook is read by help mode. */ }
 
 
-			<header className={ cssModObj.picHeaHed }>{ /* What: Picker Header Header Element. Why: The picker's own name/mode and its "Edit" button both belong in one header row. How: This wraps the title block and the Edit button. */ }
+			<header className={ cssModObj.picHeaHed }>{ /* What: Picker Header Header Element. Why: The picker's own name/mode and its "Edit" button both belong in one header row. How: This wraps the title block and the "Edit" button. */ }
 
 
 				<div className={ cssModObj.heaTitDiv }>{ /* What: Header Title Div Element. Why: The kicker, name, and mode pill read as one grouped title. How: This wraps those three pieces so the header's own flex layout can place the "Edit" button beside them. */ }
@@ -1263,7 +1263,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 
 
-				<div className={ cssModObj.picActDiv }>{ /* What: Picker Actions Div Element. Why: Exactly one action row (the done/sent trio, or the single Pick One button) shows at a time. How: This wraps whichever branch below currently matches runPhaStr. */ }
+				<div className={ cssModObj.picActDiv }>{ /* What: Picker Actions Div Element. Why: Exactly one action row (the done/sent trio, or the single "Pick One" button) shows at a time. How: This wraps whichever branch below currently matches runPhaStr. */ }
 
 
 					{ ( runPhaStr === 'done' || runPhaStr === 'sent' ) ? ( // What: Done-Or-Sent Actions Check. Why: "Send to Today", "Re-Roll", and "Done" only make sense once a pick has actually settled. How: This renders that trio while runPhaStr is 'done' or 'sent', otherwise the single "Pick One" button below.
@@ -1594,7 +1594,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 
 
-											{ senIdeStr === curIteObj.id ? ( // What: Sent Row Check. Why: A row just sent via its own per-item button needs its own brief confirmation in place of the normal Send button. How: This renders the disabled checkmark button while senIdeStr matches this item.
+											{ senIdeStr === curIteObj.id ? ( // What: Sent Row Check. Why: A row just sent via its own per-item button needs its own brief confirmation in place of the normal "Send" button. How: This renders the disabled checkmark button while senIdeStr matches this item.
 
 
 												<button
@@ -1619,7 +1619,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 												</button>
 
 
-											) : todIdeSet.has( curIteObj.id ) ? ( // What: Already On Today Check. Why: An item already sent to Today can't be sent again and needs an explained disabled state instead. How: This renders the disabled InfTipCom while todIdeSet has this item's own ID, the real Send button otherwise.
+											) : todIdeSet.has( curIteObj.id ) ? ( // What: Already On Today Check. Why: An item already sent to Today can't be sent again and needs an explained disabled state instead. How: This renders the disabled InfTipCom while todIdeSet has this item's own ID, the real "Send" button otherwise.
 
 
 												<InfTipCom
@@ -1640,7 +1640,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 												</InfTipCom>
 
 
-											) : ( // What: Send Button Branch. Why: An item that's neither just-sent nor already on Today gets the real, working Send button. How: This renders the else branch, taken while neither prior condition holds.
+											) : ( // What: Send Button Branch. Why: An item that's neither just-sent nor already on Today gets the real, working "Send" button. How: This renders the else branch, taken while neither prior condition holds.
 
 
 												<button
@@ -1692,7 +1692,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 
 
-											{ picIteArr.length <= 2 ? ( // What: Delete Guard Check. Why: A picker needs at least 2 items, so no row offers a real Delete button while the pool has 2 or fewer. How: This renders a disabled, explanatory InfTipCom instead of a working Delete button whenever the pool is at that floor.
+											{ picIteArr.length <= 2 ? ( // What: Delete Guard Check. Why: A picker needs at least 2 items, so no row offers a real "Delete" button while the pool has 2 or fewer. How: This renders a disabled, explanatory InfTipCom instead of a working "Delete" button whenever the pool is at that floor.
 
 
 												<InfTipCom
@@ -1712,7 +1712,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 												</InfTipCom>
 
 
-											) : ( // What: Delete Button Branch. Why: With more than 2 items in the pool, a real working Delete button belongs here instead. How: This renders the else branch, taken while picIteArr.length is above 2.
+											) : ( // What: Delete Button Branch. Why: With more than 2 items in the pool, a real working "Delete" button belongs here instead. How: This renders the else branch, taken while picIteArr.length is above 2.
 
 
 												<button

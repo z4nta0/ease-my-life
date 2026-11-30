@@ -2087,7 +2087,7 @@ function RemLogCom ( { onCloLogFun, staAppObj } : RlcProTyp ) : React.JSX.Elemen
 							{ rowStaStr === 'done' && ( // What: Done Status Visibility Check. Why: A done row shows its own check icon plus a "Done" pill. How: This renders only while rowStaStr is 'done'.
 
 
-								<React.Fragment>{ /* What: Done Status Fragment. Why: The check icon and its own Done pill are true siblings with no shared wrapper of their own. How: This groups both without adding an extra DOM node. */ }
+								<React.Fragment>{ /* What: Done Status Fragment. Why: The check icon and its own "Done" pill are true siblings with no shared wrapper of their own. How: This groups both without adding an extra DOM node. */ }
 
 
 									<span className={` ${ cssModObj.staIcoSpa }   ${ cssModObj.staIcoSpaDone } `}>{ /* What: Status Icon Span Element. Why: A done row's own status needs a recognizable check glyph before its pill. How: This renders IcoSetCom's own "check" shape. */ }

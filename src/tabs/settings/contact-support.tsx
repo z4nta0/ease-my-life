@@ -472,7 +472,7 @@ function ConSupCom () : React.JSX.Element {
 		senButRef.current?.focus(); // What: Send Focus Call. Why: The person can retry right away. How: This focuses the re-enabled "Send" button.
 
 
-	}, [ isaSenBoo ] ); // What: Effect Dependency Array. Why: The refocus waits for the send to finish. How: isaSenBoo turning false is when the Send button re-enables.
+	}, [ isaSenBoo ] ); // What: Effect Dependency Array. Why: The refocus waits for the send to finish. How: isaSenBoo turning false is when the "Send" button re-enables.
 
 	// #endregion Form Actions
 
