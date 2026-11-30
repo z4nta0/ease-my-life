@@ -53,7 +53,7 @@ import { TAS_NAM_OBJ  } from '../../core/tasks.ts';                 // What: Tas
 import { TOD_HEL_ARR  } from '../../help/today-catalog.tsx';        // What: Today Help Array. Why: Help mode needs this tab's own catalog of coach-mark targets. How: This is passed straight to HelOveCom.
 import { togFadFun    } from '../../ui/edge-fade.ts';               // What: Toggle Fade Function. Why: The group rail's sideways-scrolling pill row hides each edge fade once that edge is reached. How: This is called by the rail's own scroll and resize handlers.
 import { useEmlTouFun } from '../../state/tour-bus.ts';             // What: Use Ease-My-Life Tour Function. Why: The rendered tip/reserved-space fields the tour bus publishes need to be read reactively, not just written to. How: This is called to subscribe to the same bus emlTouObj writes onto.
-import { useIteDraFun } from '../../ui/record-draft.ts';            // What: Use Item Draft Function. Why: The open item editor edits a local draft, committed only on Save. How: This is called once with whichever item's editor is open.
+import { useIteDraFun } from '../../ui/record-draft.ts';            // What: Use Item Draft Function. Why: The open item editor edits a local draft, committed only on "Save". How: This is called once with whichever item's editor is open.
 
 
 import type { ActStoTyp } from '../../state/store.ts';      // What: Action Store Type. Why: The tab changes state through the store's actions. How: This types TocProTyp's actStoObj.
@@ -773,7 +773,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	const ediEntObj = actEdiStr ? staAppObj.today.entries.find( ( curEntObj ) => `item:${ curEntObj.eid }` === actEdiStr ) : null; // What: Editing Entry Object. Why: The open item editor's draft needs to know which entry it belongs to. How: This finds the entry whose own editor key matches actEdiStr, or null when no item editor is open.
 	const ediIteObj = ediEntObj ? staAppObj.items.find( ( curIteObj ) => curIteObj.id === ediEntObj.itemId ) || null : null;       // What: Editing Item Object. Why: The draft is a copy of this entry's own item. How: This looks the item up by the entry's itemId, or null when there's none.
 
-	const { cmtDraFun, draIteObj, patDraFun } = useIteDraFun( actStoObj, ediIteObj ); // What: Commit Draft Function. Why: The open card's name input and its editor both edit one local draft, committed only on Save. How: This calls useIteDraFun with the open item and keeps its commit. // What: Draft Item Object. Why: The card's controls show the draft. How: This keeps the draft item. // What: Patch Draft Function. Why: Each control edits the draft. How: This keeps the hook's patcher.
+	const { cmtDraFun, draIteObj, patDraFun } = useIteDraFun( actStoObj, ediIteObj ); // What: Commit Draft Function. Why: The open card's name input and its editor both edit one local draft, committed only on "Save". How: This calls useIteDraFun with the open item and keeps its commit. // What: Draft Item Object. Why: The card's controls show the draft. How: This keeps the draft item. // What: Patch Draft Function. Why: Each control edits the draft. How: This keeps the hook's patcher.
 
 	// #endregion Item Editor State
 
@@ -831,7 +831,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	 *
 	 * @summary
 	 * Confetti/sparkle particles for the completion celebration
-	 * (Appearance -> Completion celebration). Ripple/Pulse/Cascade are
+	 * (Appearance -> Completion celebration). "Ripple"/"Pulse"/"Cascade" are
 	 * pure CSS variants of the existing rinRipIta/card-exhale elements;
 	 * these two styles use a genuinely different mechanism (small
 	 * generated particles), so they need actual DOM nodes, generated
@@ -957,7 +957,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 			}
 
-			else setParIteArr( [] ); // What: No Particle Style Clear. Why: Ripple/Pulse/Cascade need no particle batch at all. How: This clears parIteArr for every other style.
+			else setParIteArr( [] ); // What: No Particle Style Clear. Why: "Ripple"/"Pulse"/"Cascade" need no particle batch at all. How: This clears parIteArr for every other style.
 
 
 
@@ -981,7 +981,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 			rinCurEle.classList.add( cssModObj.proRinDivCelebrating ); // What: Celebrating Class Add. Why: This is the actual CSS trigger for the ring's own celebration animation. How: This adds the proRinDiv--celebrating modifier to rinCurEle.
 
 
-			const carEleLis : NodeListOf< HTMLElement > | HTMLElement[] = ( celStyStr === 'ripple' && maiScrRef.current ) // What: Card Element List. Why: Only the Ripple style needs the per-card exhale cascade at all. How: This queries every rendered card only under that style, otherwise an empty array.
+			const carEleLis : NodeListOf< HTMLElement > | HTMLElement[] = ( celStyStr === 'ripple' && maiScrRef.current ) // What: Card Element List. Why: Only the "Ripple" style needs the per-card exhale cascade at all. How: This queries every rendered card only under that style, otherwise an empty array.
 				? maiScrRef.current.querySelectorAll< HTMLElement >( '[data-element-name-hook~="todCarArt"]' ) // What: Ripple Branch. Why: The ripple cascades across every rendered card. How: This queries them all from the scroll root.
 				: [];                                                                                          // What: No Ripple Branch. Why: Every other style has no per-card cascade. How: This returns an empty array, so the loop below does nothing.
 
@@ -1285,7 +1285,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	 * tab-today.tsx = Skip Animation
 	 *
 	 * @summary
-	 * Skip removes the entry: first marks it as removing so the card can
+	 * "Skip" removes the entry: first marks it as removing so the card can
 	 * play a collapse animation, then drops it from state. The slide-out
 	 * CSS and the timer below read the same p03 duration step, so the two
 	 * always end together.
@@ -4108,7 +4108,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 								kinValStr='ghost'
 								sizValStr='sm'
 
-								onClick={ () => cloModFun( false ) } // What: On Click Function. Why: Cancel discards every drag made this session. How: This passes false as cmtEdiBoo, so cloModFun restores the order snapshot.
+								onClick={ () => cloModFun( false ) } // What: On Click Function. Why: "Cancel" discards every drag made this session. How: This passes false as cmtEdiBoo, so cloModFun restores the order snapshot.
 							>Cancel</ButBasCom>{ /* What: Button Base Component. Why: This discards every drag made during the current Edit Mode session. How: This calls cloModFun(false). Its data-element-name-hook is read by the tours and the test suites. */ }
 
 
@@ -4118,7 +4118,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 								kinValStr='primary'
 								sizValStr='sm'
 
-								onClick={ () => cloModFun( true ) } // What: On Click Function. Why: Done keeps every drag made this session. How: This passes true as cmtEdiBoo, so cloModFun skips the revert and keeps the new order.
+								onClick={ () => cloModFun( true ) } // What: On Click Function. Why: "Done" keeps every drag made this session. How: This passes true as cmtEdiBoo, so cloModFun skips the revert and keeps the new order.
 							>Done</ButBasCom>{ /* What: Button Base Component. Why: This keeps every drag made during the current Edit Mode session. How: This calls cloModFun(true). */ }
 
 
@@ -4744,13 +4744,13 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 																		picDatObj={ picRcdObj }
 																		picIteArr={ staAppObj.items }
 
-																		onCanEdiFun={ () => setActEdiStr( ( curValStr ) => curValStr === `item:${ entRcdObj.eid }` ? null : curValStr ) } // What: On Cancel Edit Function. Why: Cancel only has to close the editor, since closing drops its draft. How: This clears actEdiStr when it still points at this row.
+																		onCanEdiFun={ () => setActEdiStr( ( curValStr ) => curValStr === `item:${ entRcdObj.eid }` ? null : curValStr ) } // What: On Cancel Edit Function. Why: "Cancel" only has to close the editor, since closing drops its draft. How: This clears actEdiStr when it still points at this row.
 																		onDelIteFun={ () => hanDelFun( entRcdObj.eid, curIteObj.id ) }
 																		onPatIteFun={ patDraFun }
-																		onSavEdiFun={ () => { // What: On Save Edit Function. Why: Save must apply the draft to the real item before the editor closes. How: This commits the draft, then clears actEdiStr when it still points at this row.
+																		onSavEdiFun={ () => { // What: On Save Edit Function. Why: "Save" must apply the draft to the real item before the editor closes. How: This commits the draft, then clears actEdiStr when it still points at this row.
 
 
-																			cmtDraFun(); // What: Commit Draft Call. Why: The draft's edits only reach the item on Save. How: This calls cmtDraFun.
+																			cmtDraFun(); // What: Commit Draft Call. Why: The draft's edits only reach the item on "Save". How: This calls cmtDraFun.
 
 																			setActEdiStr( ( curValStr ) => curValStr === `item:${ entRcdObj.eid }` ? null : curValStr ); // What: Editor Close Call. Why: A saved editor has nothing left to show. How: This clears actEdiStr when it still points at this row.
 
@@ -4836,7 +4836,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 								>{ /* What: Today List Div Element. Why: Every still-relevant feature card shares this one list column. How: This maps the filtered APP_FEA_ARR list to one AppFeaCom per entry. Its data-element-name-hook is read by the drag-to-reorder code. */ }
 
 
-									{ APP_FEA_ARR.filter( ( curFeaObj ) => !( fecDonBoo && feaStaObj[ curFeaObj.ideStr ] ) ).map( ( curFeaObj ) => ( // What: App Feature Card List Render. Why: Every still-relevant feature needs its own card; a resolved one during replay drops out immediately instead of lingering with an Undo toggle. How: This maps APP_FEA_ARR, filtered per the replay note after this comment, to one AppFeaCom per entry, keyed by its own ideStr. // During a replay (fecDonBoo), a resolved card drops out the instant it resolves instead of sticking around with an Undo toggle, same "no closing card to synchronize a batch disappearance against anymore" reasoning as groEntFun's own replay-continuation cards. The ORIGINAL first-time pass is unaffected: every card stays until the whole section resolves together at the next real generation.
+									{ APP_FEA_ARR.filter( ( curFeaObj ) => !( fecDonBoo && feaStaObj[ curFeaObj.ideStr ] ) ).map( ( curFeaObj ) => ( // What: App Feature Card List Render. Why: Every still-relevant feature needs its own card; a resolved one during replay drops out immediately instead of lingering with an "Undo" toggle. How: This maps APP_FEA_ARR, filtered per the replay note after this comment, to one AppFeaCom per entry, keyed by its own ideStr. // During a replay (fecDonBoo), a resolved card drops out the instant it resolves instead of sticking around with an "Undo" toggle, same "no closing card to synchronize a batch disappearance against anymore" reasoning as groEntFun's own replay-continuation cards. The ORIGINAL first-time pass is unaffected: every card stays until the whole section resolves together at the next real generation.
 
 
 										<AppFeaCom
@@ -5077,7 +5077,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 										kinValStr='ghost'
 
-										onClick={ () => cloModFun( false ) } // What: On Click Function. Why: Cancel discards every drag made this session. How: This passes false as cmtEdiBoo, so cloModFun restores the order snapshot.
+										onClick={ () => cloModFun( false ) } // What: On Click Function. Why: "Cancel" discards every drag made this session. How: This passes false as cmtEdiBoo, so cloModFun restores the order snapshot.
 									>Cancel</ButBasCom>{ /* What: Button Base Component. Why: This discards every drag made during the current Edit Mode session. How: This calls cloModFun(false). Its data-element-name-hook is read by the tours and the test suites. */ }
 
 
@@ -5086,7 +5086,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 										icoNamStr='cheEle'
 										kinValStr='primary'
 
-										onClick={ () => cloModFun( true ) } // What: On Click Function. Why: Done keeps every drag made this session. How: This passes true as cmtEdiBoo, so cloModFun skips the revert and keeps the new order.
+										onClick={ () => cloModFun( true ) } // What: On Click Function. Why: "Done" keeps every drag made this session. How: This passes true as cmtEdiBoo, so cloModFun skips the revert and keeps the new order.
 									>Done</ButBasCom>{ /* What: Button Base Component. Why: This keeps every drag made during the current Edit Mode session. How: This calls cloModFun(true). */ }
 
 

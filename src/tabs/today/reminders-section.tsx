@@ -57,7 +57,7 @@ import type { TasRcdTyp } from '../../core/data-model.ts'; // What: Task Record 
 
 // #region Components
 
-type IdcProTyp = { draTasObj : TasRcdTyp, onCloEdiFun : () => void, onDelTasFun : () => void, onPatTasFun : ( patValObj : Partial< TasRcdTyp > ) => void, onSavTasFun : () => void, staAppObj : StaAppTyp }; // What: Inline-Edit-Component Props Type. Why: The inline editor edits a reminder's draft and runs its parent's Cancel, Delete, and Save. How: This types InlEdiCom's props, named Idc since Iec already belongs to IcoSetCom.
+type IdcProTyp = { draTasObj : TasRcdTyp, onCloEdiFun : () => void, onDelTasFun : () => void, onPatTasFun : ( patValObj : Partial< TasRcdTyp > ) => void, onSavTasFun : () => void, staAppObj : StaAppTyp }; // What: Inline-Edit-Component Props Type. Why: The inline editor edits a reminder's draft and runs its parent's "Cancel", "Delete", and "Save". How: This types InlEdiCom's props, named Idc since Iec already belongs to IcoSetCom.
 
 // #region InlEdiCom
 
@@ -827,14 +827,14 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 	const selCloRef = React.useRef( false );                           // What: Self Closing Reference. Why: Our own cancel/commit already starts the exit animation itself; the effect below must not ALSO re-trigger it as if some other editor forced this one closed. How: This is set just before that self-initiated close begins.
 	const cloTimRef = React.useRef< number | undefined >( undefined ); // What: Close Timeout Reference. Why: The scheduled end of an in-progress close animation needs to be cancellable if a fresh open/close interrupts it. How: This holds whichever setTimeout ID is currently pending.
 	const inpEleRef = React.useRef< HTMLInputElement | null >( null ); // What: Input Element Reference. Why: The quick-add form's own name input needs to be focusable programmatically. How: This is attached to that input's own ref prop below.
-	const cmtTasRef = React.useRef( false );                           // What: Commit Task Reference. Why: A rapid double-click on Add must not commit the same draft twice. How: This is checked and set near the top of cmtAddFun below, then cleared 500ms after it commits.
+	const cmtTasRef = React.useRef( false );                           // What: Commit Task Reference. Why: A rapid double-click on "Add" must not commit the same draft twice. How: This is checked and set near the top of cmtAddFun below, then cleared 500ms after it commits.
 
 
 
 	React.useEffect( () => { if ( addOpeBoo && inpEleRef.current ) inpEleRef.current.focus(); }, [ addOpeBoo ] ); // What: Focus Effect. Why: Opening the quick-add form should focus its own name input immediately. How: This focuses inpEleRef's own current node whenever addOpeBoo becomes true.
 
 
-	React.useEffect( () => { // What: Forced Close Effect. Why: Another editor opening elsewhere should force this quick-add form closed, playing the same exit animation Cancel itself uses rather than snapping shut. How: This detects a addOpeBoo transition to false that WASN'T our own doing, then stages the same close sequence canAddFun uses.
+	React.useEffect( () => { // What: Forced Close Effect. Why: Another editor opening elsewhere should force this quick-add form closed, playing the same exit animation "Cancel" itself uses rather than snapping shut. How: This detects a addOpeBoo transition to false that WASN'T our own doing, then stages the same close sequence canAddFun uses.
 
 
 		if ( addOpeBoo ) { setVisForBoo( true ); } // What: Opening Branch. Why: A genuine open transition just needs the form to become visible again. How: This sets visForBoo true while addOpeBoo is true.
@@ -979,7 +979,7 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 
 
 
-	const canAddFun = () => { // What: Cancel Add Function. Why: Cancel (and Escape) both discard the in-progress draft, playing the same collapse animation the forced-close effect above uses. How: This flags selCloRef first, then either discards instantly (reduced motion) or stages the animated close.
+	const canAddFun = () => { // What: Cancel Add Function. Why: "Cancel" (and Escape) both discard the in-progress draft, playing the same collapse animation the forced-close effect above uses. How: This flags selCloRef first, then either discards instantly (reduced motion) or stages the animated close.
 
 
 		selCloRef.current = true; // What: Self-Close Flag Set. Why: The forced-close effect above must not also react to the addOpeBoo transition this cancel is about to cause. How: This flags selCloRef before anything else below runs.
@@ -988,7 +988,7 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 		if ( redMotFun() ) { // What: Reduced Motion Guard. Why: A user who prefers reduced motion should get an instant discard instead of an animated close. How: This clears the draft, closes the editor slot, and returns early.
 
 
-			endAddFun(); // What: End Add Call. Why: Cancel discards the in-progress draft and closes the form. How: This clears the draft, hides the form, and releases the editor slot through endAddFun.
+			endAddFun(); // What: End Add Call. Why: "Cancel" discards the in-progress draft and closes the form. How: This clears the draft, hides the form, and releases the editor slot through endAddFun.
 
 
 
@@ -1005,7 +1005,7 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 		cloTimRef.current = setTimeout( () => { // What: Deferred Discard Call. Why: The actual unmount must wait for the close animation to finish first. How: This schedules the draft clear/editor close, then stores the timeout ID for possible cancellation.
 
 
-			endAddFun(); // What: End Add Call. Why: Cancel discards the in-progress draft and closes the form. How: This clears the draft, hides the form, and releases the editor slot through endAddFun.
+			endAddFun(); // What: End Add Call. Why: "Cancel" discards the in-progress draft and closes the form. How: This clears the draft, hides the form, and releases the editor slot through endAddFun.
 
 
 		}, durMilFun( 'p01' ) ); // What: Close Animation Delay. Why: The cancelled form must finish its close fade before it unmounts. How: This waits the same p01 duration step its closing keyframes play over. // Duration Base Plus 1 ~= 209.1ms
@@ -1577,16 +1577,16 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 
 								} }
 								onPatTasFun={ patDraFun }
-								onSavTasFun={ () => { // What: On Save Task Function. Why: Save applies the draft, name included, to the real reminder before the editor closes. How: This commits the draft, then releases the editor slot when it still belongs to this card.
+								onSavTasFun={ () => { // What: On Save Task Function. Why: "Save" applies the draft, name included, to the real reminder before the editor closes. How: This commits the draft, then releases the editor slot when it still belongs to this card.
 
 
-									cmtDraFun(); // What: Commit Draft Call. Why: The draft's edits only reach the reminder on Save. How: This calls cmtDraFun.
+									cmtDraFun(); // What: Commit Draft Call. Why: The draft's edits only reach the reminder on "Save". How: This calls cmtDraFun.
 
 									setActEdiStr( ( curEdiStr ) => curEdiStr === `reminder:${ curTasObj.id }` ? null : curEdiStr ); // What: Editor Close Call. Why: A saved editor has nothing left to show. How: This releases the shared slot only while it still belongs to this card.
 
 
 								} }
-							/>{ /* What: Inline Edit Component. Why: This is the actual schedule editor for this card, editing the section's draft of it. How: This is passed the draft (or the reminder while closing), committing on Save and closing back via onCloEdiFun. */ }
+							/>{ /* What: Inline Edit Component. Why: This is the actual schedule editor for this card, editing the section's draft of it. How: This is passed the draft (or the reminder while closing), committing on "Save" and closing back via onCloEdiFun. */ }
 
 
 						</ColDisCom>
@@ -1643,7 +1643,7 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 														kinValStr='primary'
 														sizValStr='sm'
 
-														onClick={ () => { // What: Confirm Skip Click Handler. Why: Confirming the skip needs to close the prompt and stage the same collapse-then-skip sequence Delete uses. How: This closes skiIdeStr, then either skips immediately (reduced motion) or defers it behind the collapse-out animation.
+														onClick={ () => { // What: Confirm Skip Click Handler. Why: Confirming the skip needs to close the prompt and stage the same collapse-then-skip sequence "Delete" uses. How: This closes skiIdeStr, then either skips immediately (reduced motion) or defers it behind the collapse-out animation.
 
 
 															setSkiIdeStr( null ); // What: Skip Confirm Close Call. Why: The confirm prompt has now been answered, so it must close. How: This clears skiIdeStr back to null.
@@ -1654,10 +1654,10 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 
 
 
-															rmvActRef.current = () => actStoObj.skiTasFun( curTasObj.id, nexIsoStr! ); // What: Skip Action Stage Call. Why: The card's own collapse-out animation must finish before the actual skip runs. How: This stages a thunk rmvActRef reads on the card's own onAniEndFun, reusing the same removal machinery Delete uses. // What: Non-Null Note. Why: The Skip confirm only renders when skiLabStr found a next eligible day, which also sets nexIsoStr. How: The ! tells TypeScript the day is set here.
+															rmvActRef.current = () => actStoObj.skiTasFun( curTasObj.id, nexIsoStr! ); // What: Skip Action Stage Call. Why: The card's own collapse-out animation must finish before the actual skip runs. How: This stages a thunk rmvActRef reads on the card's own onAniEndFun, reusing the same removal machinery "Delete" uses. // What: Non-Null Note. Why: The Skip confirm only renders when skiLabStr found a next eligible day, which also sets nexIsoStr. How: The ! tells TypeScript the day is set here.
 
 
-															setRmvIdeStr( curTasObj.id ); // What: Removal Stage Call. Why: The card above must play its own collapse-out animation before the deferred skiTasFun call actually runs, on that card's own onAniEndFun. How: This stages curTasObj's own ID as the currently-removing card, reusing the same removal machinery Delete uses.
+															setRmvIdeStr( curTasObj.id ); // What: Removal Stage Call. Why: The card above must play its own collapse-out animation before the deferred skiTasFun call actually runs, on that card's own onAniEndFun. How: This stages curTasObj's own ID as the currently-removing card, reusing the same removal machinery "Delete" uses.
 
 
 														} }

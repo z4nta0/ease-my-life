@@ -15,7 +15,7 @@ import { HelButCom    } from '../../help/button.tsx';         // What: Help Butt
 import { HelOveCom    } from '../../help/mode.tsx';           // What: Help Overlay Component. Why: Help mode needs a dimmed overlay with per-element tooltips layered above the real page. How: This is rendered while helModBoo is true, fed STA_HEL_ARR as its copy source.
 import { hidHisFun    } from '../../state/sample-history.ts'; // What: Hide History Function. Why: The real hidden sample pickers borrowed for help mode must be re-hidden once help mode ends. How: This is called whenever helModBoo turns false, and again on unmount.
 import { IcoSvgCom    } from '../../ui/icon.tsx';             // What: Icon SVG Component. Why: Several small glyphs, such as the streak flame, are needed throughout this page. How: This is rendered with a specific name and size wherever one of those glyphs is shown.
-import { InfTipCom    } from '../../ui/info-tip.tsx';         // What: Info Tip Component. Why: The Spent metric's no-completed-cycle case needs a small inline explanation. How: This renders a "?" bubble with its own label text next to that N/A value.
+import { InfTipCom    } from '../../ui/info-tip.tsx';         // What: Info Tip Component. Why: The "Spent" metric's no-completed-cycle case needs a small inline explanation. How: This renders a "?" bubble with its own label text next to that N/A value.
 import { isaTruFun    } from '../../utils/guard.ts';          // What: Is-A Truthy Function. Why: The scroll-fade rows drop any that aren't mounted. How: This filters them so the rest read as real elements.
 import { isoDayFun    } from '../../utils/date.ts';           // What: ISO Day Function. Why: Dates are stored and compared as local-calendar YYYY-MM-DD keys. How: This formats a Date (or now) as that key.
 import { PIC_NAM_OBJ  } from '../../core/pickers.ts';         // What: Pickers Namespace Object. Why: Ease ranges in this file read as soonest and latest days. How: This is called via PIC_NAM_OBJ.driDayFun wherever a drift-to-days conversion happens, and read for the default drift band, DEF_EAS_OBJ.
@@ -940,7 +940,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 	const [ lasModStr, setLasModStr ] = React.useState( 'calendar' );            // What: Last Mode String And Setter. Why: "Last picked" can be read either in literal calendar days or in the picker's own eligible run-days. How: This is read wherever lasForFun formats a lasNum value. // Unit for the "Last picked" metric: calendar days vs. the picker's own eligible (run) days, toggled inline in that metric's own explanation.
 	const [ freModStr, setFreModStr ] = React.useState( 'eligible' );            // What: Frequency Mode String And Setter. Why: "Frequency" can be read either in literal calendar days or in the picker's own eligible run-days. How: This selects which of freGapMap's two gap values (calNum/eliNum) is shown. // Same calendar/eligible toggle for the "Frequency" metric's own average gap.
 	const [ speModStr, setSpeModStr ] = React.useState( 'eligible' );            // What: Spent Mode String And Setter. Why: "Spent" can likewise be read in calendar days or the picker's own eligible run-days. How: This selects which of speGapMap's two values (calNum/eliNum) is shown. // And for the ease-down "Spent" metric.
-	const [ couModStr, setCouModStr ] = React.useState( 'total' );               // What: Count Mode String And Setter. Why: The Count metric's own percentage column can read against either the whole picker's total or just this item's own eligible window. How: This is read inside the breLisArr JSX where the Count metric's percent/fraction is rendered. // Count denominator mode: 'total' (share of all picks, sums to 100%) vs. 'eligible' (share of picks made while the item was active).
+	const [ couModStr, setCouModStr ] = React.useState( 'total' );               // What: Count Mode String And Setter. Why: The "Count" metric's own percentage column can read against either the whole picker's total or just this item's own eligible window. How: This is read inside the breLisArr JSX where the "Count" metric's percent/fraction is rendered. // Count denominator mode: 'total' (share of all picks, sums to 100%) vs. 'eligible' (share of picks made while the item was active).
 	const [ remMetStr, setRemMetStr ] = React.useState( 'recent' );              // What: Reminder Metric String And Setter. Why: The Reminders breakdown card can pivot between its recent-completions log and per-reminder completion/skip totals. How: This selects which of remLatArr/remDonArr/remSkiArr feeds remBreArr below. // Reminders "Reminders breakdown" card: which metric it pivots on, its own sort direction, and the current pager page (0-indexed).
 	const [ remSorStr, setRemSorStr ] = React.useState( 'desc' );                // What: Reminder Sort String And Setter. Why: Every one of remMetStr's own shapes still needs a shared High/Low or Newest/Oldest toggle. How: This is applied inside remLatArr/remDonArr/remSkiArr's own sort and flipped by the card's sort button.
 	const [ remIndNum, setRemIndNum ] = React.useState( 0 );                     // What: Reminder Index Number And Setter. Why: The Reminders breakdown card's own list is paged, so the current 0-indexed page must be tracked. How: This is clamped into remSafNum below and reset to 0 whenever the underlying list's shape changes.
@@ -1909,7 +1909,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 	const isaPicBoo = notAllBoo && notRemBoo && notConBoo && hasPicBoo; // What: Is-A Picker Boolean. Why: Several blocks below only make sense while a single real picker is the active scope. How: This is true when scoValStr isn't 'all', neither the Reminders nor Conditionals sentinel is active, and the scoped picker exists. // Single-picker breakdown: EVERY item in the picker (including zero-pick and inactive ones), with all per-item metrics on one object. The Pick breakdown card pivots on metKeyStr to choose which value to show and sort by.
 
 
-	const easDowBoo = isaPicBoo && !!scoPicObj && scoPicObj.mode === 'ease-down';                                  // What: Ease Down Boolean. Why: An ease-down picker swaps the Frequency metric for Spent and measures things differently below. How: This checks the scoped picker's own mode.
+	const easDowBoo = isaPicBoo && !!scoPicObj && scoPicObj.mode === 'ease-down';                                  // What: Ease Down Boolean. Why: An ease-down picker swaps the "Frequency" metric for Spent and measures things differently below. How: This checks the scoped picker's own mode.
 	const easUpwBoo = isaPicBoo && !!scoPicObj && scoPicObj.mode === 'ease-up';                                    // What: Ease Upward Boolean. Why: An ease-up picker's own items show a range suffix the same way an ease-down picker's do. How: This checks the scoped picker's own mode.
 	const useWeiBoo = isaPicBoo && scoPicObj && ( scoPicObj.mode === 'weighted' || scoPicObj.mode === 'dynamic' ); // What: Use Weight Boolean. Why: Only a weighted or dynamic picker's items have a meaningful weight suffix to show. How: This checks the scoped picker's own mode against both weight-driven modes.
 
@@ -2015,7 +2015,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 	// #region Per-Item Metric Memos
 
-	const freGapMap = React.useMemo( () => { // What: Frequency Gap Map Memo. Why: The Frequency metric needs a per-item average gap, in both calendar and eligible-day units, between its own consecutive picks. How: This groups picRowArr's own dates per item, then averages consecutive gaps in each unit. // Eligible-day gap per item (used by the Frequency metric). The eligible index is per-item: picker run days MINUS that item's own inactive days, so an inactive stretch can't inflate the gap. Calendar gap stays literal wall-clock time.
+	const freGapMap = React.useMemo( () => { // What: Frequency Gap Map Memo. Why: The "Frequency" metric needs a per-item average gap, in both calendar and eligible-day units, between its own consecutive picks. How: This groups picRowArr's own dates per item, then averages consecutive gaps in each unit. // Eligible-day gap per item (used by the "Frequency" metric). The eligible index is per-item: picker run days MINUS that item's own inactive days, so an inactive stretch can't inflate the gap. Calendar gap stays literal wall-clock time.
 
 
 		const outGapMap = new Map(); // What: Output Gap Map. Why: The per-item gap results need a fresh accumulator to build up as the loop below runs. How: This starts empty and is filled below.
@@ -2080,21 +2080,21 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 
-			outGapMap.set( iteIdeStr, { calNum : gapCalNum, couNum : sorDatArr.length, eliNum : gapEliNum } ); // What: Item Gap Store. Why: The Frequency metric needs both averages plus the item's distinct pick-day count. How: This sets the finished per-item result under its own iteIdeStr key.
+			outGapMap.set( iteIdeStr, { calNum : gapCalNum, couNum : sorDatArr.length, eliNum : gapEliNum } ); // What: Item Gap Store. Why: The "Frequency" metric needs both averages plus the item's distinct pick-day count. How: This sets the finished per-item result under its own iteIdeStr key.
 
 
 		}
 
 
 
-		return outGapMap; // What: Frequency Gap Return. Why: This is the finished per-item gap map the Frequency metric reads from. How: This returns the map built above.
+		return outGapMap; // What: Frequency Gap Return. Why: This is the finished per-item gap map the "Frequency" metric reads from. How: This returns the map built above.
 
 
 	}, [ isaPicBoo, easDowBoo, picRowArr, actDatArr, vacCheObj ] ); // What: Memo Dependency Array. Why: This map only ever needs rebuilding when the picker scope, the ease-down flag, the pick rows, the active dates, or the vacation check object changes. How: Each dependency feeds one part of the grouping/averaging above.
 
 
 
-	const speGapMap = React.useMemo( () => { // What: Spent Gap Map Memo. Why: The ease-down Spent metric needs a per-item average completed-cycle length, in both run-count and calendar-day units. How: This walks picRowArr's own dates in order, grouping consecutive same-item runs and keeping only ones that ended depleted. // Ease Down "Spent": measured from ACTUAL history, the average length of a completed depletion streak (consecutive runs of the same active item that ended when its charge hit 0, flagged depletedEnd). Abandoned streaks (re-roll / inactive / manual) never reach 0, so they're excluded, which is why recharging an abandoned item can't skew this. eliNum = runs; calNum = calendar days spanned. null when the item has no completed cycle in range.
+	const speGapMap = React.useMemo( () => { // What: Spent Gap Map Memo. Why: The ease-down "Spent" metric needs a per-item average completed-cycle length, in both run-count and calendar-day units. How: This walks picRowArr's own dates in order, grouping consecutive same-item runs and keeping only ones that ended depleted. // Ease Down "Spent": measured from ACTUAL history, the average length of a completed depletion streak (consecutive runs of the same active item that ended when its charge hit 0, flagged depletedEnd). Abandoned streaks (re-roll / inactive / manual) never reach 0, so they're excluded, which is why recharging an abandoned item can't skew this. eliNum = runs; calNum = calendar days spanned. null when the item has no completed cycle in range.
 
 
 		const outSpeMap = new Map(); // What: Output Spent Map. Why: The per-item spent results need a fresh accumulator to build up below. How: This starts empty and is filled below.
@@ -2177,7 +2177,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 
-			outSpeMap.set( iteIdeStr, { // What: Item Spent Store. Why: The Spent metric needs both unit averages per item. How: This averages every streak's own calNum/runNum field.
+			outSpeMap.set( iteIdeStr, { // What: Item Spent Store. Why: The "Spent" metric needs both unit averages per item. How: This averages every streak's own calNum/runNum field.
 
 
 				calNum : stkRunArr.reduce( ( sumRunNum, stkRunObj ) => sumRunNum + stkRunObj.calNum, 0 ) / stkRunArr.length, // What: Calendar Number. Why: The calendar-mode Spent value is the average wall-clock span. How: This averages every streak's own calNum.
@@ -2191,14 +2191,14 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 
-		return outSpeMap; // What: Spent Gap Return. Why: This is the finished per-item spent map the Spent metric reads from. How: This returns the map built above.
+		return outSpeMap; // What: Spent Gap Return. Why: This is the finished per-item spent map the "Spent" metric reads from. How: This returns the map built above.
 
 
 	}, [ easDowBoo, picRowArr ] ); // What: Memo Dependency Array. Why: This map only ever needs rebuilding when the ease-down flag or the underlying pick rows change. How: Both feed the run-detection and averaging logic above.
 
 
 
-	const lasPicMap = React.useMemo( () => { // What: Last Pick Map Memo. Why: The Last Picked metric needs each item's own most recent active-pick date. How: This walks picRowArr once, keeping only the latest date seen per item. // Most-recent active pick date per item (used by the "Last picked" metric). Range + scope aware via picRowArr; rejected rows are already excluded there.
+	const lasPicMap = React.useMemo( () => { // What: Last Pick Map Memo. Why: The "Last Picked" metric needs each item's own most recent active-pick date. How: This walks picRowArr once, keeping only the latest date seen per item. // Most-recent active pick date per item (used by the "Last picked" metric). Range + scope aware via picRowArr; rejected rows are already excluded there.
 
 
 		const outDatMap = new Map(); // What: Output Date Map. Why: The per-item latest-date results need a fresh accumulator to build up below. How: This starts empty and is filled by the loop below.
@@ -2217,7 +2217,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 
-		return outDatMap; // What: Last Pick Return. Why: This is the finished per-item latest-date map the Last Picked metric reads from. How: This returns the map built above.
+		return outDatMap; // What: Last Pick Return. Why: This is the finished per-item latest-date map the "Last Picked" metric reads from. How: This returns the map built above.
 
 
 	}, [ picRowArr ] ); // What: Memo Dependency Array. Why: This map only ever needs rebuilding when the underlying pick rows themselves change. How: picRowArr is the sole source the loop above reads from.
@@ -2300,21 +2300,21 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 			return { // What: Breakdown Row Return. Why: This is the single combined object the Pick breakdown card renders one list item from. How: This packages the item's own identity flags alongside every metric value computed above.
 
 
-				autNum : couEntObj.autNum,                   // What: Auto Number. Why: The Auto metric reads this count. How: This passes the auto-sourced pick count.
-				couNum : couEntObj.couNum,                   // What: Count Number. Why: The Count metric reads this total. How: This passes the item's own pick count.
+				autNum : couEntObj.autNum,                   // What: Auto Number. Why: The "Auto" metric reads this count. How: This passes the auto-sourced pick count.
+				couNum : couEntObj.couNum,                   // What: Count Number. Why: The "Count" metric reads this total. How: This passes the item's own pick count.
 				delBoo : !!iteCurObj.delBoo,                 // What: Deleted Boolean. Why: A ghost row gets its own "deleted" tag. How: This reads the ghost's own delBoo marker.
 				denNum : eliDenNum,                          // What: Denominator Number. Why: The eligible-mode Count percentage divides by this. How: This passes eliDenNum.
 				freNum : freEntObj.couNum,                   // What: Frequency Number. Why: A never-gapped item still sorts by how often it was picked. How: This passes freEntObj's own distinct-day count.
-				gapNum : aveGapNum,                          // What: Gap Number. Why: The Frequency metric reads this average gap. How: This passes aveGapNum.
+				gapNum : aveGapNum,                          // What: Gap Number. Why: The "Frequency" metric reads this average gap. How: This passes aveGapNum.
 				ideStr : iteCurObj.id,                       // What: Identifier String. Why: Each row needs a stable React key and raw-item lookup. How: This copies the item's own ID.
-				lasNum : lasDayNum,                          // What: Last Number. Why: The Last Picked metric reads this. How: This passes lasDayNum.
+				lasNum : lasDayNum,                          // What: Last Number. Why: The "Last Picked" metric reads this. How: This passes lasDayNum.
 				manNum : couEntObj.manNum,                   // What: Manual Number. Why: The "Hand Picked" metric reads this count. How: This passes the hand-picked count.
 				namStr : iteCurObj.name,                     // What: Name String. Why: Every row needs a visible name. How: This copies the item's own name.
 				rejNum : rejCouMap.get( iteCurObj.id ) || 0, // What: Rejected Number. Why: The "Re-Rolled Away" metric reads this count. How: This looks the item up in rejCouMap.
-				skiNum : skiCouMap.get( iteCurObj.id ) || 0, // What: Skipped Number. Why: The Skipped metric reads this count. How: This looks the item up in skiCouMap.
-				speNum : speValNum,                          // What: Spent Number. Why: The Spent metric reads this. How: This passes speValNum.
+				skiNum : skiCouMap.get( iteCurObj.id ) || 0, // What: Skipped Number. Why: The "Skipped" metric reads this count. How: This looks the item up in skiCouMap.
+				speNum : speValNum,                          // What: Spent Number. Why: The "Spent" metric reads this. How: This passes speValNum.
 				vacBoo : !!iteCurObj.vacation,               // What: Vacation Boolean. Why: An inactive item gets its own "inactive" tag. How: This reads the item's own vacation flag.
-				wasBoo : wasVacBoo                           // What: Was Boolean. Why: The Last Picked metric flags an item that went inactive after its last pick. How: This passes wasVacBoo.
+				wasBoo : wasVacBoo                           // What: Was Boolean. Why: The "Last Picked" metric flags an item that went inactive after its last pick. How: This passes wasVacBoo.
 
 
 			};
@@ -2463,7 +2463,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 
-	const lasForFun = ( dayCouNum : number, uniModStr : string ) => { // What: Last Format Function. Why: The Last Picked metric's own value column needs a distinct elapsed-time label rather than the plain cadDisFun format. How: This special-cases zero (as "Most recent"), otherwise phrasing a cadence-aware period string for a cadenced picker or a literal "N days" string for a daily one, with exactly one calendar day on a daily picker read as "Yesterday". // Human label for "last picked", in the active unit.
+	const lasForFun = ( dayCouNum : number, uniModStr : string ) => { // What: Last Format Function. Why: The "Last Picked" metric's own value column needs a distinct elapsed-time label rather than the plain cadDisFun format. How: This special-cases zero (as "Most recent"), otherwise phrasing a cadence-aware period string for a cadenced picker or a literal "N days" string for a daily one, with exactly one calendar day on a daily picker read as "Yesterday". // Human label for "last picked", in the active unit.
 
 
 		if ( uniModStr === 'eligible' ) { // What: Eligible Mode Branch. Why: Eligible-mode "last picked" is already a period count, phrased differently from the calendar branch below. How: This special-cases zero, then a cadenced or plain count.
@@ -2509,7 +2509,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 
-	const gapForFun = ( gapValNum : number ) => ( gapValNum >= 10 ? Math.round( gapValNum ) : Math.round( gapValNum * 10 ) / 10 ); // What: Gap Format Function. Why: The Frequency metric's own displayed gap should show one decimal for a small, precise value but round to a whole number once the gap is large enough that a decimal adds no useful precision. How: This rounds to the nearest whole number at or above 10, otherwise to one decimal place.
+	const gapForFun = ( gapValNum : number ) => ( gapValNum >= 10 ? Math.round( gapValNum ) : Math.round( gapValNum * 10 ) / 10 ); // What: Gap Format Function. Why: The "Frequency" metric's own displayed gap should show one decimal for a small, precise value but round to a whole number once the gap is large enough that a decimal adds no useful precision. How: This rounds to the nearest whole number at or above 10, otherwise to one decimal place.
 
 	// #endregion Cadence-Aware Formatting
 
@@ -2517,7 +2517,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 	// #region Suffix Helpers
 
-	const weiSufFun = React.useCallback( ( iteCurObj : Partial< IteRcdTyp > | undefined ) => { // What: Weight Suffix Function. Why: A weighted/dynamic picker's own items need their configured weight shown alongside the Count metric. How: This returns null unless useWeiBoo is true, otherwise a "weight N" string. // Name suffixes, scoped to the metric being shown: - Count -> weight suffix (weighted / dynamic) - Freq/Spent -> range suffix (ease modes), days from the drift band (soonest = 100/easeMax, latest = 100/easeMin) - Last Picked/Auto/Hand Picked/Re-Rolled Away/Skipped -> no suffix ("{name} {count}")
+	const weiSufFun = React.useCallback( ( iteCurObj : Partial< IteRcdTyp > | undefined ) => { // What: Weight Suffix Function. Why: A weighted/dynamic picker's own items need their configured weight shown alongside the "Count" metric. How: This returns null unless useWeiBoo is true, otherwise a "weight N" string. // Name suffixes, scoped to the metric being shown: - Count -> weight suffix (weighted / dynamic) - Freq/Spent -> range suffix (ease modes), days from the drift band (soonest = 100/easeMax, latest = 100/easeMin) - Last Picked/Auto/Hand Picked/Re-Rolled Away/Skipped -> no suffix ("{name} {count}")
 
 
 		if ( !iteCurObj || !useWeiBoo ) return null; // What: Weight Mode Guard. Why: Only a weighted or dynamic picker's items carry a weight worth showing. How: This returns null for every other mode, or a missing item.
@@ -2556,10 +2556,10 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 
-	const actSufFun = React.useCallback( ( iteCurObj : Partial< IteRcdTyp > | undefined ) => { // What: Active Suffix Function. Why: The breakdown list needs one function resolving "whichever suffix applies to the currently active metric", rather than the card checking both individually. How: This dispatches to weiSufFun for the Count metric, ranSufFun for Frequency/Spent, and null otherwise. // Suffix shown for the active metric (count -> weight, freq/spent -> range).
+	const actSufFun = React.useCallback( ( iteCurObj : Partial< IteRcdTyp > | undefined ) => { // What: Active Suffix Function. Why: The breakdown list needs one function resolving "whichever suffix applies to the currently active metric", rather than the card checking both individually. How: This dispatches to weiSufFun for the "Count" metric, ranSufFun for Frequency/Spent, and null otherwise. // Suffix shown for the active metric (count -> weight, freq/spent -> range).
 
 
-		if ( effMetStr === 'count' ) return weiSufFun( iteCurObj ); // What: Count Suffix Branch. Why: The Count metric shows each item's own weight. How: This returns weiSufFun's own result.
+		if ( effMetStr === 'count' ) return weiSufFun( iteCurObj ); // What: Count Suffix Branch. Why: The "Count" metric shows each item's own weight. How: This returns weiSufFun's own result.
 
 
 
@@ -2601,7 +2601,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 		{ keyStr : 'count',    labStr : 'Count'          }, // What: Count Pill Object. Why: Count is the default metric. How: This labels the plain pick-count pill.
-		freSpeObj,                                          // What: Frequency Spent Object. Why: The Frequency or Spent pill sits second in the row. How: This places freSpeObj's own chosen pill object here.
+		freSpeObj,                                          // What: Frequency Spent Object. Why: The "Frequency" or "Spent" pill sits second in the row. How: This places freSpeObj's own chosen pill object here.
 		{ keyStr : 'last',     labStr : 'Last Picked'    }, // What: Last Picked Pill Object. Why: Recency is its own metric. How: This labels the days-since pill.
 		{ keyStr : 'auto',     labStr : 'Auto'           }, // What: Auto Pill Object. Why: Auto-generated picks are their own metric. How: This labels the auto-count pill.
 		{ keyStr : 'manual',   labStr : 'Hand Picked'    }, // What: Manual Pill Object. Why: Hand-picked items are their own metric. How: This labels the manual-count pill.
@@ -2677,7 +2677,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 
-	const remDonArr = React.useMemo( () => { // What: Reminder Done Array Memo. Why: The Completions metric pivot needs one row per reminder with its own total completion count in range. How: This groups remRowArr by taskId, then sorts the grouped totals by remSorStr. // "Reminders breakdown" card data. Per-reminder COMPLETION totals in range (grouped by taskId, denormalized name/type). Includes long-gone one-time reminders, since the log row persists after the task is purged, so its history stays counted.
+	const remDonArr = React.useMemo( () => { // What: Reminder Done Array Memo. Why: The "Completions" metric pivot needs one row per reminder with its own total completion count in range. How: This groups remRowArr by taskId, then sorts the grouped totals by remSorStr. // "Reminders breakdown" card data. Per-reminder COMPLETION totals in range (grouped by taskId, denormalized name/type). Includes long-gone one-time reminders, since the log row persists after the task is purged, so its history stays counted.
 
 
 		if ( !isaRemBoo ) return []; // What: Scope Guard. Why: This grouping only matters while the Reminders scope is active. How: This returns an empty array otherwise.
@@ -2708,7 +2708,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 
-	const remSkiArr = React.useMemo( () => { // What: Reminder Skip Array Memo. Why: The Skipped metric pivot needs one row per reminder with its own total skip count in range. How: This groups staAppObj.reminderSkipLog by taskId, then sorts the grouped totals by remSorStr. // Per-reminder SKIP totals in range (same shape).
+	const remSkiArr = React.useMemo( () => { // What: Reminder Skip Array Memo. Why: The "Skipped" metric pivot needs one row per reminder with its own total skip count in range. How: This groups staAppObj.reminderSkipLog by taskId, then sorts the grouped totals by remSorStr. // Per-reminder SKIP totals in range (same shape).
 
 
 		if ( !isaRemBoo ) return []; // What: Scope Guard. Why: This grouping only matters while the Reminders scope is active. How: This returns an empty array otherwise.
@@ -2751,7 +2751,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 
-	const remLatArr = React.useMemo( () => { // What: Reminder Latest Array Memo. Why: The Recent metric pivot needs the raw completion event log, not a grouped total, sorted by the shared direction toggle. How: This sorts a copy of remRowArr by completedAt, applying remSorStr's own direction. // "Recent" is the chronological completion event log (one row per check-off), sorted by the shared sort direction: desc = newest first. Completions/Skipped are per-reminder aggregate counts: desc = highest first.
+	const remLatArr = React.useMemo( () => { // What: Reminder Latest Array Memo. Why: The "Recent" metric pivot needs the raw completion event log, not a grouped total, sorted by the shared direction toggle. How: This sorts a copy of remRowArr by completedAt, applying remSorStr's own direction. // "Recent" is the chronological completion event log (one row per check-off), sorted by the shared sort direction: desc = newest first. Completions/Skipped are per-reminder aggregate counts: desc = highest first.
 
 
 		const sorDirNum = remSorStr === 'desc' ? -1 : 1; // What: Sort Direction Number. Why: The sort below needs a plain +1/-1 multiplier instead of re-checking the string per comparison. How: This is -1 for descending, 1 for ascending.
@@ -4337,7 +4337,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 												<li
-													key={ remMetStr === 'recent' ? remRowObj.ideStr : rowIndNum } // What: Reminder Row Key. Why: A recent row keeps its identity across pages while a count row has no ID of its own. How: This keys a row by its ideStr on the Recent metric, and by its index otherwise.
+													key={ remMetStr === 'recent' ? remRowObj.ideStr : rowIndNum } // What: Reminder Row Key. Why: A recent row keeps its identity across pages while a count row has no ID of its own. How: This keys a row by its ideStr on the "Recent" metric, and by its index otherwise.
 
 													className={ cssModObj.logIteIte }
 												>{ /* What: Log Item Item Element. Why: Each row needs its own name on one side and its own meta (type + date/count) on the other. How: This renders the name span and the meta span as two siblings. */ }
@@ -4356,7 +4356,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 															<span className={ cssModObj.logWheSpa }>{ relWheFun( remRowObj.timStr ) }</span> // What: Log When Span Element. Why: A recent event shows when it happened. How: This formats timStr via relWheFun.
 
 
-														) : ( // What: Count Value Branch. Why: Completions and Skipped rows show a total. How: This renders the else branch, taken for every non-Recent pill.
+														) : ( // What: Count Value Branch. Why: Completions and Skipped rows show a total. How: This renders the else branch, taken for every non-"Recent" pill.
 
 
 															<span className={ cssModObj.metNumSpa }>{ remRowObj.couNum }</span> // What: Metric Number Span Element. Why: A grouped row shows its own total. How: This renders couNum.
@@ -4383,7 +4383,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 											curPagNum={ remSafNum }
 											pagSizNum={ REM_SIZ_NUM }
 											totIteNum={ remBreArr.length }
-											uniWorStr={ remMetStr === 'skipped' ? 'skipped' : 'completed' } // What: Unit Word String. Why: The pager names what the list counts. How: This is "skipped" for the Skipped metric and "completed" otherwise.
+											uniWorStr={ remMetStr === 'skipped' ? 'skipped' : 'completed' } // What: Unit Word String. Why: The pager names what the list counts. How: This is "skipped" for the "Skipped" metric and "completed" otherwise.
 
 											onChange={ setRemIndNum }
 										/>{ /* What: Pager Navigation Component. Why: A breakdown list longer than one page needs its own pager to move through it. How: This is fed the current safe page/size/total, always showing itself via alwShoBoo, even when the list fits on one page. */ }
@@ -4395,9 +4395,9 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 								) : ( // What: Reminder Empty Branch. Why: An empty breakdown needs its own explanatory message instead of the list and pager. How: This renders the else branch, taken while remBreArr has no rows.
 
 
-									<div className={ cssModObj.sumEmpDiv }>{ /* What: Summary Empty Div Element. Why: An empty breakdown needs to explain why the list is missing, phrased differently for the Skipped metric than the others. How: This renders one of two explanatory messages based on remMetStr. */ }
+									<div className={ cssModObj.sumEmpDiv }>{ /* What: Summary Empty Div Element. Why: An empty breakdown needs to explain why the list is missing, phrased differently for the "Skipped" metric than the others. How: This renders one of two explanatory messages based on remMetStr. */ }
 										{ remMetStr === 'skipped' // What: Reminder Empty Expression. Why: The empty message names what's missing for the active metric. How: This picks skip or completion wording by remMetStr.
-											? `No skips in ${ ranNouStr }. Skip one on Today and it lands here.`            // What: No Skips Branch. Why: The Skipped pill counts skips. How: This explains how skips appear.
+											? `No skips in ${ ranNouStr }. Skip one on Today and it lands here.`            // What: No Skips Branch. Why: The "Skipped" pill counts skips. How: This explains how skips appear.
 											: `No completions in ${ ranNouStr }. Check one off on Today and it lands here.` // What: No Completions Branch. Why: Every other pill counts completions. How: This explains how completions appear.
 										}
 									</div>
@@ -4623,10 +4623,10 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 							</div>
 
-							{ effMetStr === 'count' && ( // What: Count Note Visibility Check. Why: The Count metric's own explanation, including its inline total/eligible toggle, only belongs while it's the active metric. How: This renders it only while effMetStr is 'count'.
+							{ effMetStr === 'count' && ( // What: Count Note Visibility Check. Why: The "Count" metric's own explanation, including its inline total/eligible toggle, only belongs while it's the active metric. How: This renders it only while effMetStr is 'count'.
 
 
-								<p className={ cssModObj.ranNotPar }>{ /* What: Rank Note Paragraph Element. Why: The Count metric needs its own explanation, including its denominator toggle. How: This wraps the text and the total/eligible toggle buttons. */ }
+								<p className={ cssModObj.ranNotPar }>{ /* What: Rank Note Paragraph Element. Why: The "Count" metric needs its own explanation, including its denominator toggle. How: This wraps the text and the total/eligible toggle buttons. */ }
 
 
 									Total count for the number of times that a { scoPicObj.name } item was picked (rejections and skips are not included), counted in{ ' ' }
@@ -4639,7 +4639,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 										type='button'
 
 										onClick={ () => setCouModStr( 'total' ) }
-									>total picks</button>{ /* What: Note Link Button Element. Why: The user needs a way to switch the Count metric's own percentage denominator to the picker's whole total. How: This sets couModStr to 'total' when clicked. */ }
+									>total picks</button>{ /* What: Note Link Button Element. Why: The user needs a way to switch the "Count" metric's own percentage denominator to the picker's whole total. How: This sets couModStr to 'total' when clicked. */ }
 
 									{ ' ' }or only{ ' ' }
 
@@ -4651,7 +4651,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 										type='button'
 
 										onClick={ () => setCouModStr( 'eligible' ) }
-									>eligible picks</button>{ /* What: Note Link Button Element. Why: The user needs a way to switch the Count metric's own percentage denominator to only picks made while each item was active. How: This sets couModStr to 'eligible' when clicked. */ }
+									>eligible picks</button>{ /* What: Note Link Button Element. Why: The user needs a way to switch the "Count" metric's own percentage denominator to only picks made while each item was active. How: This sets couModStr to 'eligible' when clicked. */ }
 
 									{ ' ' }when an item was active.
 
@@ -4661,10 +4661,10 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 							) }
 
-							{ effMetStr === 'freq' && ( // What: Frequency Note Visibility Check. Why: The Frequency metric's own explanation, including its inline calendar/eligible toggle, only belongs while it's the active metric. How: This renders it only while effMetStr is 'freq'.
+							{ effMetStr === 'freq' && ( // What: Frequency Note Visibility Check. Why: The "Frequency" metric's own explanation, including its inline calendar/eligible toggle, only belongs while it's the active metric. How: This renders it only while effMetStr is 'freq'.
 
 
-								<p className={ cssModObj.ranNotPar }>{ /* What: Rank Note Paragraph Element. Why: The Frequency metric needs its own explanation, including its unit toggle. How: This wraps the text and the calendar/eligible toggle buttons. */ }
+								<p className={ cssModObj.ranNotPar }>{ /* What: Rank Note Paragraph Element. Why: The "Frequency" metric needs its own explanation, including its unit toggle. How: This wraps the text and the calendar/eligible toggle buttons. */ }
 
 
 									Average number of days between subsequent picks, counted in total{ ' ' }
@@ -4677,7 +4677,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 										type='button'
 
 										onClick={ () => setFreModStr( 'calendar' ) }
-									>{ calUniStr }</button>{ /* What: Note Link Button Element. Why: The user needs a way to switch the Frequency metric's own unit to literal calendar days/periods. How: This sets freModStr to 'calendar' when clicked. */ }
+									>{ calUniStr }</button>{ /* What: Note Link Button Element. Why: The user needs a way to switch the "Frequency" metric's own unit to literal calendar days/periods. How: This sets freModStr to 'calendar' when clicked. */ }
 
 									{ ' ' }or only{ ' ' }
 
@@ -4689,7 +4689,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 										type='button'
 
 										onClick={ () => setFreModStr( 'eligible' ) }
-									>eligible { eliUniStr }</button>{ /* What: Note Link Button Element. Why: The user needs a way to switch the Frequency metric's own unit to only the picker's own eligible run periods. How: This sets freModStr to 'eligible' when clicked. */ }
+									>eligible { eliUniStr }</button>{ /* What: Note Link Button Element. Why: The user needs a way to switch the "Frequency" metric's own unit to only the picker's own eligible run periods. How: This sets freModStr to 'eligible' when clicked. */ }
 
 									{ ' ' }when the { scoPicObj.name } picker actually runs.
 
@@ -4699,10 +4699,10 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 							) }
 
-							{ effMetStr === 'spent' && ( // What: Spent Note Visibility Check. Why: The Spent metric's own explanation, including its inline calendar/eligible toggle, only belongs while it's the active metric. How: This renders it only while effMetStr is 'spent'.
+							{ effMetStr === 'spent' && ( // What: Spent Note Visibility Check. Why: The "Spent" metric's own explanation, including its inline calendar/eligible toggle, only belongs while it's the active metric. How: This renders it only while effMetStr is 'spent'.
 
 
-								<p className={ cssModObj.ranNotPar }>{ /* What: Rank Note Paragraph Element. Why: The Spent metric needs its own explanation, including its unit toggle. How: This wraps the text and the calendar/eligible toggle buttons. */ }
+								<p className={ cssModObj.ranNotPar }>{ /* What: Rank Note Paragraph Element. Why: The "Spent" metric needs its own explanation, including its unit toggle. How: This wraps the text and the calendar/eligible toggle buttons. */ }
 
 
 									Average number of days before an item’s charge runs out, counted in total{ ' ' }
@@ -4715,7 +4715,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 										type='button'
 
 										onClick={ () => setSpeModStr( 'calendar' ) }
-									>{ calUniStr }</button>{ /* What: Note Link Button Element. Why: The user needs a way to switch the Spent metric's own unit to literal calendar days/periods. How: This sets speModStr to 'calendar' when clicked. */ }
+									>{ calUniStr }</button>{ /* What: Note Link Button Element. Why: The user needs a way to switch the "Spent" metric's own unit to literal calendar days/periods. How: This sets speModStr to 'calendar' when clicked. */ }
 
 									{ ' ' }or only{ ' ' }
 
@@ -4727,7 +4727,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 										type='button'
 
 										onClick={ () => setSpeModStr( 'eligible' ) }
-									>eligible { eliUniStr }</button>{ /* What: Note Link Button Element. Why: The user needs a way to switch the Spent metric's own unit to only the picker's own eligible run periods. How: This sets speModStr to 'eligible' when clicked. */ }
+									>eligible { eliUniStr }</button>{ /* What: Note Link Button Element. Why: The user needs a way to switch the "Spent" metric's own unit to only the picker's own eligible run periods. How: This sets speModStr to 'eligible' when clicked. */ }
 
 									{ ' ' }when the { scoPicObj.name } picker actually runs.
 
@@ -4737,7 +4737,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 							) }
 
-							{ effMetStr === 'auto' && ( // What: Auto Note Visibility Check. Why: The Auto metric needs its own one-line explanation. How: This renders it only while effMetStr is 'auto'.
+							{ effMetStr === 'auto' && ( // What: Auto Note Visibility Check. Why: The "Auto" metric needs its own one-line explanation. How: This renders it only while effMetStr is 'auto'.
 
 
 								<p className={ cssModObj.ranNotPar }>Total count for the number of times that a { scoPicObj.name } item was picked using the auto generator.</p> // What: Rank Note Paragraph Element. Why: This metric needs its own one-line explanation. How: This renders fixed copy naming the scoped picker.
@@ -4761,7 +4761,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 							) }
 
-							{ effMetStr === 'skipped' && ( // What: Skipped Note Visibility Check. Why: The Skipped metric needs its own one-line explanation. How: This renders it only while effMetStr is 'skipped'.
+							{ effMetStr === 'skipped' && ( // What: Skipped Note Visibility Check. Why: The "Skipped" metric needs its own one-line explanation. How: This renders it only while effMetStr is 'skipped'.
 
 
 								<p className={ cssModObj.ranNotPar }>Total count for the number of times that a { scoPicObj.name } item was skipped using the skip button on the Today page.</p> // What: Rank Note Paragraph Element. Why: This metric needs its own one-line explanation. How: This renders fixed copy naming the scoped picker.
@@ -4769,10 +4769,10 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 							) }
 
-							{ effMetStr === 'last' && ( // What: Last Picked Note Visibility Check. Why: The Last Picked metric's own explanation, including its inline calendar/eligible toggle, only belongs while it's the active metric. How: This renders it only while effMetStr is 'last'.
+							{ effMetStr === 'last' && ( // What: Last Picked Note Visibility Check. Why: The "Last Picked" metric's own explanation, including its inline calendar/eligible toggle, only belongs while it's the active metric. How: This renders it only while effMetStr is 'last'.
 
 
-								<p className={ cssModObj.ranNotPar }>{ /* What: Rank Note Paragraph Element. Why: The Last Picked metric needs its own explanation, including its unit toggle. How: This wraps the text and the calendar/eligible toggle buttons. */ }
+								<p className={ cssModObj.ranNotPar }>{ /* What: Rank Note Paragraph Element. Why: The "Last Picked" metric needs its own explanation, including its unit toggle. How: This wraps the text and the calendar/eligible toggle buttons. */ }
 
 
 									Days since each item was last picked, counted in total{ ' ' }
@@ -4785,7 +4785,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 										type='button'
 
 										onClick={ () => setLasModStr( 'calendar' ) }
-									>{ calUniStr }</button>{ /* What: Note Link Button Element. Why: The user needs a way to switch the Last Picked metric's own unit to literal calendar days/periods. How: This sets lasModStr to 'calendar' when clicked. */ }
+									>{ calUniStr }</button>{ /* What: Note Link Button Element. Why: The user needs a way to switch the "Last Picked" metric's own unit to literal calendar days/periods. How: This sets lasModStr to 'calendar' when clicked. */ }
 
 									{ ' ' }or only{ ' ' }
 
@@ -4797,7 +4797,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 										type='button'
 
 										onClick={ () => setLasModStr( 'eligible' ) }
-									>eligible { eliUniStr }</button>{ /* What: Note Link Button Element. Why: The user needs a way to switch the Last Picked metric's own unit to only the picker's own eligible run periods. How: This sets lasModStr to 'eligible' when clicked. */ }
+									>eligible { eliUniStr }</button>{ /* What: Note Link Button Element. Why: The user needs a way to switch the "Last Picked" metric's own unit to only the picker's own eligible run periods. How: This sets lasModStr to 'eligible' when clicked. */ }
 
 									{ ' ' }when the { scoPicObj.name } picker actually runs.
 
@@ -4826,7 +4826,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 										const denValNum = couModStr === 'eligible' ? iteCurObj.denNum : totPosNum;                                                    // What: Denominator Value Number. Why: The Count percentage needs a single resolved denominator, chosen by couModStr. How: This picks iteCurObj.denNum in eligible mode, otherwise the picker's own totPosNum.
 										const freDisObj = iteCurObj.gapNum != null ? cadDisFun( iteCurObj.gapNum, freModStr, gapForFun( iteCurObj.gapNum ) ) : null;  // What: Frequency Display Object. Why: The Frequency value column needs a cadence-aware number and unit word. How: This formats gapNum via cadDisFun, or stays null for a never-gapped item.
 										const speDisObj = iteCurObj.speNum != null ? cadDisFun( iteCurObj.speNum, speModStr, Math.round( iteCurObj.speNum ) ) : null; // What: Spent Display Object. Why: The Spent value column needs a cadence-aware number and unit word. How: This formats speNum via cadDisFun, or stays null when no cycle completed.
-										const metLasBoo = effMetStr === 'last';                                                                                       // What: Metric Last Boolean. Why: The "was inactive" tag only belongs to the Last Picked metric. How: This compares effMetStr against 'last'.
+										const metLasBoo = effMetStr === 'last';                                                                                       // What: Metric Last Boolean. Why: The "was inactive" tag only belongs to the "Last Picked" metric. How: This compares effMetStr against 'last'.
 										const notDelBoo = !iteCurObj.delBoo;                                                                                          // What: Not Deleted Boolean. Why: A deleted item's ghost row never shows the "was inactive" tag. How: This negates the row's own delBoo flag.
 										const notVacBoo = !iteCurObj.vacBoo;                                                                                          // What: Not Vacation Boolean. Why: A currently-inactive item already shows its own "inactive" tag instead. How: This negates the row's own vacBoo flag.
 										const wasInaBoo = iteCurObj.wasBoo;                                                                                           // What: Was Inactive Boolean. Why: The tag only applies to an item that went inactive after its own last pick. How: This reads the row's own wasBoo flag.
@@ -4834,10 +4834,10 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 										const wasTagBoo = notDelBoo && metLasBoo && notVacBoo && wasInaBoo; // What: Was Tag Boolean. Why: The "was inactive" tag below renders only under this exact combination of conditions. How: This combines the four checks above.
 
 
-										const metAutBoo = effMetStr === 'auto';     // What: Metric Auto Boolean. Why: The Auto metric shows a plain raw count. How: This compares effMetStr against 'auto'.
+										const metAutBoo = effMetStr === 'auto';     // What: Metric Auto Boolean. Why: The "Auto" metric shows a plain raw count. How: This compares effMetStr against 'auto'.
 										const metManBoo = effMetStr === 'manual';   // What: Metric Manual Boolean. Why: The "Hand Picked" metric shows a plain raw count. How: This compares effMetStr against 'manual'.
 										const metRejBoo = effMetStr === 'rejected'; // What: Metric Rejected Boolean. Why: The "Re-Rolled Away" metric shows a plain raw count. How: This compares effMetStr against 'rejected'.
-										const metSkiBoo = effMetStr === 'skipped';  // What: Metric Skipped Boolean. Why: The Skipped metric shows a plain raw count. How: This compares effMetStr against 'skipped'.
+										const metSkiBoo = effMetStr === 'skipped';  // What: Metric Skipped Boolean. Why: The "Skipped" metric shows a plain raw count. How: This compares effMetStr against 'skipped'.
 
 										const metPlaBoo = metAutBoo || metManBoo || metRejBoo || metSkiBoo; // What: Metric Plain Boolean. Why: These four metrics all show the same plain raw-count shape, just reading a different field. How: This is true when effMetStr matches any one of them.
 
@@ -4881,7 +4881,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 													{ !iteCurObj.delBoo && iteCurObj.vacBoo && <span className={ cssModObj.staTagSpa }>inactive</span> }{ /* What: Inactive Tag Check. Why: A live but currently-inactive item needs its own visible flag. How: This renders a small "inactive" tag only for a non-deleted item whose own vacation field is true. */ }
 
-													{ wasTagBoo && ( // What: Was Inactive Tag Check. Why: The Last Picked metric specifically wants to flag an item that went inactive after its own last pick and hasn't been picked since returning. How: This renders a small "was inactive" tag only under that exact combination of conditions.
+													{ wasTagBoo && ( // What: Was Inactive Tag Check. Why: The "Last Picked" metric specifically wants to flag an item that went inactive after its own last pick and hasn't been picked since returning. How: This renders a small "was inactive" tag only under that exact combination of conditions.
 
 
 														<span className={` ${ cssModObj.staTagSpa }   ${ cssModObj.staTagSpaWas } `}>was inactive</span> // What: Stats Tag Span Element. Why: This is the actual tag text. How: This renders the fixed words "was inactive".
@@ -4889,15 +4889,15 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 													) }
 
-													{ effMetStr === 'count' && ( // What: Count Value Check. Why: The Count metric's own percentage/fraction display only belongs on this one metric. How: This renders it only while effMetStr is 'count', against the denominator couModStr picks.
+													{ effMetStr === 'count' && ( // What: Count Value Check. Why: The "Count" metric's own percentage/fraction display only belongs on this one metric. How: This renders it only while effMetStr is 'count', against the denominator couModStr picks.
 
 
-														<span className={ cssModObj.ranValSpa }>{ /* What: Rank Value Span Element. Why: The Count metric shows both a percentage and a raw fraction together. How: This wraps the percent span and the fraction span. */ }
+														<span className={ cssModObj.ranValSpa }>{ /* What: Rank Value Span Element. Why: The "Count" metric shows both a percentage and a raw fraction together. How: This wraps the percent span and the fraction span. */ }
 
 
-															<span className={ cssModObj.ranPerSpa }>{ denValNum ? Math.round( ( iteCurObj.couNum / denValNum ) * 100 ) : 0 }%</span>{ /* What: Rank Percent Span Element. Why: The Count metric's own headline value is a percentage of the active denominator. How: This divides iteCurObj.couNum by denValNum, guarding against a zero denominator. */ }
+															<span className={ cssModObj.ranPerSpa }>{ denValNum ? Math.round( ( iteCurObj.couNum / denValNum ) * 100 ) : 0 }%</span>{ /* What: Rank Percent Span Element. Why: The "Count" metric's own headline value is a percentage of the active denominator. How: This divides iteCurObj.couNum by denValNum, guarding against a zero denominator. */ }
 
-															<span className={ cssModObj.ranFraSpa }>{ iteCurObj.couNum } / { denValNum }</span>{ /* What: Rank Fraction Span Element. Why: The Count metric's own supporting detail is the raw picks/denominator fraction. How: This renders iteCurObj.couNum and denValNum joined by a slash. */ }
+															<span className={ cssModObj.ranFraSpa }>{ iteCurObj.couNum } / { denValNum }</span>{ /* What: Rank Fraction Span Element. Why: The "Count" metric's own supporting detail is the raw picks/denominator fraction. How: This renders iteCurObj.couNum and denValNum joined by a slash. */ }
 
 
 														</span>
@@ -4905,7 +4905,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 													) }
 
-													{ effMetStr === 'freq' && ( freDisObj ? ( // What: Frequency Value Check. Why: The Frequency metric's own value/placeholder display only belongs on this one metric. How: This renders it only while effMetStr is 'freq'.
+													{ effMetStr === 'freq' && ( freDisObj ? ( // What: Frequency Value Check. Why: The "Frequency" metric's own value/placeholder display only belongs on this one metric. How: This renders it only while effMetStr is 'freq'.
 
 
 														<span className={` ${ cssModObj.metValSpa }   ${ cssModObj.metValSpaFreq } `}>every { freDisObj.numStr } { freDisObj.worStr }</span> // What: Metric Value Span Element. Why: A gapped item shows its own average gap. How: This renders freDisObj's own number and unit word. Its frequency modifier fixes its width, so the tag before it holds still.
@@ -4925,7 +4925,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 
-													{ effMetStr === 'spent' && ( speDisObj ? ( // What: Spent Value Check. Why: The Spent metric's own value/placeholder display only belongs on this one metric. How: This renders it only while effMetStr is 'spent'.
+													{ effMetStr === 'spent' && ( speDisObj ? ( // What: Spent Value Check. Why: The "Spent" metric's own value/placeholder display only belongs on this one metric. How: This renders it only while effMetStr is 'spent'.
 
 
 														<span className={` ${ cssModObj.metValSpa }   ${ cssModObj.metValSpaFreq } `}>≈ { speDisObj.numStr } { speDisObj.worStr }</span> // What: Metric Value Span Element. Why: An item with a completed cycle shows its own average cycle length. How: This renders speDisObj's own number and unit word, marked approximate. Its frequency modifier fixes its width, so the tag before it holds still.
@@ -4959,7 +4959,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 
-													{ effMetStr === 'last' && ( iteCurObj.lasNum != null ? ( // What: Last Picked Value Check. Why: The Last Picked metric's own value/placeholder display only belongs on this one metric. How: This renders it only while effMetStr is 'last'.
+													{ effMetStr === 'last' && ( iteCurObj.lasNum != null ? ( // What: Last Picked Value Check. Why: The "Last Picked" metric's own value/placeholder display only belongs on this one metric. How: This renders it only while effMetStr is 'last'.
 
 
 														<span className={` ${ cssModObj.metValSpa }   ${ cssModObj.metValSpaLast } `}>{ lasForFun( iteCurObj.lasNum, lasModStr ) }</span> // What: Metric Value Span Element. Why: A picked item shows how long ago it was last picked. How: This formats lasNum via lasForFun in the active unit. Its last modifier sets it smaller at a fixed width, so the tag before it holds still.

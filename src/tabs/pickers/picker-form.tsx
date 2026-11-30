@@ -31,7 +31,7 @@ import { togFadFun    } from '../../ui/edge-fade.ts';             // What: Toggl
 import { useDelConFun } from './delete-confirm.ts';               // What: Use Delete Confirm Function. Why: A pool row's inline delete confirmation is shared with the other pool on this tab. How: This is called once for the confirm state and its "Cancel" handler.
 import { useEmlTouFun } from '../../state/tour-bus.ts';           // What: Use Ease-My-Life Tour Function. Why: Several behaviors here read the shared tour bus as React state. How: This is called once per component to subscribe to the tour bus's phase, staged item name, and reopen nonce.
 import { useFliRaiFun } from '../../ui/flip-rail.ts';             // What: Use Flip Rail Function. Why: The conditional rail's selected pill should glide to the front instead of snapping, matching the Data tab. How: This is called once with the rail ref and a trigger key.
-import { useIteDraFun } from '../../ui/record-draft.ts';          // What: Use Item Draft Function. Why: An added pool item's editor edits a local draft, committed into the pool only on Save. How: This is called once with whichever pool item's editor is open.
+import { useIteDraFun } from '../../ui/record-draft.ts';          // What: Use Item Draft Function. Why: An added pool item's editor edits a local draft, committed into the pool only on "Save". How: This is called once with whichever pool item's editor is open.
 import { WeeChiCom    } from '../../ui/weekday-chips.tsx';        // What: Weekday Chip Component. Why: The daily-schedule block needs a 7-day picker for which weekdays a picker may run on. How: This is rendered in PicForCom's schedule block, wired to the runDowArr state.
 
 
@@ -599,7 +599,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 	const [ actNewStr, setActNewStr ]                       = React.useState< string | null >( null );              // What: Active New String And Setter. Why: This holds the ID of whichever draft item is currently being newly added (as opposed to an already-committed row being edited). How: This is set by addDraFun and cleared once its own closing animation finishes. // What: Reused Item Editor Design Note. Why: This is the same UI as the live Pickers-tab add flow; draft items carry a stable ID so the shared EntEdiCom plus a synthetic actions object (backed by the draft array, not the store) can key off it. How: Adding opens the editor inline at the bottom; "Save"/"Cancel" play the same fade animations as the live flow.
 	const [ actCloStr, setActCloStr ]                       = React.useState< false | 'cancel' | 'save' >( false ); // What: Active Closing String And Setter. Why: The new-item draft's own editor needs to play a closing animation before it's actually torn down. How: This holds 'save', 'cancel', or false, read by the new-item editor's onCloEndFun below. // What: Closing Values Note. Why: The close reason decides whether the draft is kept. How: It is false while open, otherwise 'save' or 'cancel'.
 	const [ insDraStr, setInsDraStr ]                       = React.useState< string | null >( null );              // What: Insert Draft String And Setter. Why: A freshly-committed pool row needs its own insert animation, keyed to its own ID. How: This is set once a new-item draft's own closing animation reports 'save'.
-	const { canConFun, conDelStr, conLeaStr, setConDelStr } = useDelConFun();                                       // What: Cancel Confirm Function. Why: Cancel backs out of a pending delete. How: This plays the confirm row's leaving animation, then clears it. // What: Confirm Delete String. Why: A pool row asks before deleting, in place of its normal content. How: This holds the ID showing its delete-confirm row. // What: Confirm Leaving String. Why: The confirm row plays an out-animation after Cancel. How: This holds the ID playing it. // What: Set Confirm Delete String. Why: The delete button starts a row's confirmation, and the confirmed delete ends it. How: This sets conDelStr.
+	const { canConFun, conDelStr, conLeaStr, setConDelStr } = useDelConFun();                                       // What: Cancel Confirm Function. Why: "Cancel" backs out of a pending delete. How: This plays the confirm row's leaving animation, then clears it. // What: Confirm Delete String. Why: A pool row asks before deleting, in place of its normal content. How: This holds the ID showing its delete-confirm row. // What: Confirm Leaving String. Why: The confirm row plays an out-animation after "Cancel". How: This holds the ID playing it. // What: Set Confirm Delete String. Why: The delete button starts a row's confirmation, and the confirmed delete ends it. How: This sets conDelStr.
 	const [ rmvIdeStr, setRmvIdeStr ]                       = React.useState< string | null >( null );              // What: Removing Identifier String And Setter. Why: A deleted pool row needs its own removal animation to finish before it's actually taken out of pooIteArr. How: This holds the ID currently playing that removal animation.
 
 	const addWraRef = React.useRef< HTMLDivElement | null >( null ); // What: Add Wrap Reference. Why: Both the new-item and edit-item flows render into this same below-the-list slot, which needs a stable handle so it can be scrolled into view. How: This is attached to the iteAddDiv div's own ref prop, below.
@@ -608,7 +608,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 	const [ ediCloBoo, setEdiCloBoo ] = React.useState( false );                 // What: Editing Closing Boolean And Setter. Why: Closing a committed draft item's editor needs its own out-animation before it's actually torn down. How: This is flipped true to start that animation.
 
 	const penEdiRef = React.useRef< string | null >( null );                                  // What: Pending Edit Reference. Why: Switching straight from the new-item form (or a different item's editor) into this one must not silently drop the request. How: This holds the target ID to reopen once whatever's currently closing finishes.
-	const cmtCouNum = pooIteArr.filter( ( iteCurObj ) => iteCurObj.id !== actNewStr ).length; // What: Committed Count Number. Why: The count and the Create button must not react early to a row still being edited, so its own Save hasn't landed yet. How: This counts every pool item except the one still being newly added (actNewStr), so it is declared after actNewStr.
+	const cmtCouNum = pooIteArr.filter( ( iteCurObj ) => iteCurObj.id !== actNewStr ).length; // What: Committed Count Number. Why: The count and the Create button must not react early to a row still being edited, so its own "Save" hasn't landed yet. How: This counts every pool item except the one still being newly added (actNewStr), so it is declared after actNewStr.
 	const enoIteBoo = cmtCouNum >= 2;                                                         // What: Enough Item Boolean. Why: A picker must have at least 2 real, committed items before it can be created. How: This is true once cmtCouNum reaches 2.
 
 
@@ -638,7 +638,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 	const ediOpeObj = ediIteStr && !ediCloBoo ? pooIteArr.find( ( iteCurObj ) => iteCurObj.id === ediIteStr ) || null : null; // What: Editing Open Object. Why: Only an editor that's open, not one playing its closing animation, has a draft. How: This looks up the edited pool item while its editor is open and not closing, else null.
 
-	const { cmtDraFun, draIteObj, patDraFun } = useIteDraFun( draActObj, ediOpeObj ); // What: Commit Draft Function. Why: An already-added pool item's editor edits its own local draft, committed into the pool only on Save, the same as every other item editor. How: This calls useIteDraFun with the open pool item and the pool's own actions, and keeps its commit. // What: Draft Item Object. Why: The editor's controls show the draft. How: This keeps the draft item. // What: Patch Draft Function. Why: Each control edits the draft. How: This keeps the hook's patcher.
+	const { cmtDraFun, draIteObj, patDraFun } = useIteDraFun( draActObj, ediOpeObj ); // What: Commit Draft Function. Why: An already-added pool item's editor edits its own local draft, committed into the pool only on "Save", the same as every other item editor. How: This calls useIteDraFun with the open pool item and the pool's own actions, and keeps its commit. // What: Draft Item Object. Why: The editor's controls show the draft. How: This keeps the draft item. // What: Patch Draft Function. Why: Each control edits the draft. How: This keeps the hook's patcher.
 
 
 
@@ -1011,7 +1011,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 	// #region Step Navigation And Submit
 
-	React.useEffect( () => { // What: Reopen Tour Item Effect. Why: Back from a picker tour's own Step 12 (Create Picker) to Step 11 (Save this task item) needs that item's editor open again, since its own Save already committed it into pooIteArr (there's no separate "draft" vs "committed" state once saved, just actNewStr no longer pointing at it), so Step 11's own target has nothing left to click; there's no real DOM control left that would reverse this, which is why this needs a bus nonce at all. How: This reopens the SAME item, found by matching the tour's own itePreStr name (still sitting on the bus since nothing clears it until the whole tour closes), rather than creating a fresh one, preserving whatever the user actually edited in the earlier steps instead of resetting it.
+	React.useEffect( () => { // What: Reopen Tour Item Effect. Why: Back from a picker tour's own Step 12 (Create Picker) to Step 11 ("Save" this task item) needs that item's editor open again, since its own "Save" already committed it into pooIteArr (there's no separate "draft" vs "committed" state once saved, just actNewStr no longer pointing at it), so Step 11's own target has nothing left to click; there's no real DOM control left that would reverse this, which is why this needs a bus nonce at all. How: This reopens the SAME item, found by matching the tour's own itePreStr name (still sitting on the bus since nothing clears it until the whole tour closes), rather than creating a fresh one, preserving whatever the user actually edited in the earlier steps instead of resetting it.
 
 
 		if ( !touBusObj.reoNonNum ) return; // What: No Bump Guard. Why: A fresh mount's own initial nonce value must not trigger a reopen. How: This bails out unless the nonce is genuinely truthy.
@@ -2334,7 +2334,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 											picDatObj={ draPicObj }
 											picIteArr={ pooIteArr }
 
-											onCanEdiFun={ () => setEdiCloBoo( true ) } // What: On Cancel Edit Function. Why: Cancel only has to close the editor, since closing drops its draft. How: This starts the editor's closing animation.
+											onCanEdiFun={ () => setEdiCloBoo( true ) } // What: On Cancel Edit Function. Why: "Cancel" only has to close the editor, since closing drops its draft. How: This starts the editor's closing animation.
 											onCloEndFun={ () => { // What: On Close End Function. Why: The draft item editor's own close animation must finish before its state clears. How: This clears the closing and open flags, then opens any editor requested meanwhile.
 
 
@@ -2348,10 +2348,10 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 											} }
 											onNamChaFun={ ( namValStr ) => patDraFun( { name : namValStr } ) }
 											onPatIteFun={ patDraFun }
-											onSavEdiFun={ () => { // What: On Save Edit Function. Why: Save must apply the draft to the pool item before the editor closes. How: This commits the draft, then starts the editor's closing animation.
+											onSavEdiFun={ () => { // What: On Save Edit Function. Why: "Save" must apply the draft to the pool item before the editor closes. How: This commits the draft, then starts the editor's closing animation.
 
 
-												cmtDraFun(); // What: Commit Draft Call. Why: The draft's edits only reach the pool item on Save. How: This calls cmtDraFun.
+												cmtDraFun(); // What: Commit Draft Call. Why: The draft's edits only reach the pool item on "Save". How: This calls cmtDraFun.
 
 												setEdiCloBoo( true ); // What: Start Closing Call. Why: A saved editor has nothing left to show. How: This flips ediCloBoo, which plays the closing animation.
 
@@ -2431,7 +2431,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 										} }
 										onNamChaFun={ ( namValStr ) => draActObj.updIteFun( newIteObj.id, { name : namValStr } ) }
 										onNamCmtFun={ ( namValStr ) => draActObj.renIteFun( newIteObj.id, namValStr ) } // What: On Name Commit Function. Why: Leaving the name field commits a tidied name. How: This renames the draft item to the trimmed name.
-										onPatIteFun={ ( patIteObj ) => draActObj.updIteFun( newIteObj.id, patIteObj ) } // What: On Patch Item Function. Why: A brand-new pool item is still unsaved, since Cancel removes it from the pool, so its edits can go straight onto it. How: This merges each change into the new item through the pool's own updIteFun.
+										onPatIteFun={ ( patIteObj ) => draActObj.updIteFun( newIteObj.id, patIteObj ) } // What: On Patch Item Function. Why: A brand-new pool item is still unsaved, since "Cancel" removes it from the pool, so its edits can go straight onto it. How: This merges each change into the new item through the pool's own updIteFun.
 										onSavEdiFun={ () => setActCloStr( 'save' ) }
 									/> // What: Item Card Component. Why: This is the whole new-item draft editor slot, playing its own closing animation before actually keeping or discarding it. How: This is passed the new pool item and the pool-bound handlers, flags the row for its own insert animation only when actCloStr is 'save', otherwise removes it, then reopens whatever staDraFun staged in penEdiRef.
 

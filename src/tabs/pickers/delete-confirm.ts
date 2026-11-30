@@ -41,7 +41,7 @@ import { redMotFun } from '../../utils/motion.ts'; // What: Reduced Motion Funct
  * @summary
  * Holds a pool's delete confirmation. conDelStr is the ID of the row showing
  * its confirm row, set through setConDelStr. conLeaStr is the ID of the
- * row playing its leaving animation after Cancel. canConFun backs out of the
+ * row playing its leaving animation after "Cancel". canConFun backs out of the
  * pending delete: under reduced motion it clears the confirm state at once,
  * and otherwise it marks the row as leaving, then clears both once the
  * leaving animation's base duration step has passed.
