@@ -41,7 +41,7 @@ import type { StaAppTyp } from '../../src/core/data-model.ts'; // What: State Ap
 
 // #region Constants
 
-const TIP_URL_STR = '/robots.txt?tip-page'; // What: Tip URL String. Why: The Buy Me a Coffee button needs a tip page address in tests, and a real one would leave the test server. How: This same-origin placeholder is the test server's VITE_TIP_URL.
+const TIP_URL_STR = '/robots.txt?tip-page'; // What: Tip URL String. Why: The "Buy Me a Coffee" button needs a tip page address in tests, and a real one would leave the test server. How: This same-origin placeholder is the test server's VITE_TIP_URL.
 
 // #endregion Constants
 
@@ -192,7 +192,7 @@ const selTabFun = async ( curPagObj : Page, tabIdeStr : string ) : Promise< void
  *
  * @summary
  * Adds a custom holiday through the Settings tab's form the way a person
- * does: it types the name, sets the date, and presses Add. It expects the
+ * does: it types the name, sets the date, and presses "Add". It expects the
  * Settings tab open, and returns once the click lands, without waiting for
  * the holiday to be saved.
  *
@@ -202,7 +202,7 @@ const selTabFun = async ( curPagObj : Page, tabIdeStr : string ) : Promise< void
  * @param holNamStr - Holiday Name String: The holiday's name.
  * @param holDatStr - Holiday Date String: The holiday's ISO date.
  *
- * @returns A promise that settles once Add is clicked, with no value.
+ * @returns A promise that settles once "Add" is clicked, with no value.
  *
  * @example
  * ```ts
@@ -211,13 +211,13 @@ const selTabFun = async ( curPagObj : Page, tabIdeStr : string ) : Promise< void
  *
 */
 
-const subHolFun = async ( curPagObj : Page, holNamStr : string, holDatStr : string ) : Promise< void > => { // What: Submit Holiday Function. Why: A test adds a custom holiday through the real form as its change. How: This fills the add form and clicks Add.
+const subHolFun = async ( curPagObj : Page, holNamStr : string, holDatStr : string ) : Promise< void > => { // What: Submit Holiday Function. Why: A test adds a custom holiday through the real form as its change. How: This fills the add form and clicks "Add".
 
 
 	await curPagObj.locator( '[aria-label="Name of the day off to add"]' ).fill( holNamStr );                 // What: Name Fill Call. Why: A custom holiday needs a name. How: This types holNamStr.
 	await curPagObj.locator( '[data-element-name-hook~="holAddDiv"] [aria-label="Date"]' ).fill( holDatStr ); // What: Date Fill Call. Why: A custom holiday needs a date. How: This sets holDatStr.
 
-	await curPagObj.locator( '[data-element-name-hook~="holAddDiv"]' ).getByRole( 'button', { exact : true, name : 'Add' } ).click(); // What: Add Click Call. Why: The holiday is added on click. How: This clicks Add.
+	await curPagObj.locator( '[data-element-name-hook~="holAddDiv"]' ).getByRole( 'button', { exact : true, name : 'Add' } ).click(); // What: Add Click Call. Why: The holiday is added on click. How: This clicks "Add".
 
 
 };

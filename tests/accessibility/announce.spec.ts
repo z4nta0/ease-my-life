@@ -24,8 +24,8 @@ import type { Page } from '@playwright/test'; // What: Page. Why: The helpers dr
  * tab's support form. Each form's live regions start out in the page and
  * empty, and each kind of result fills its region or moves focus to what
  * replaces the form, such as a failed send putting the fallback note in the
- * alert region and handing focus back to Send. Adapted from TechGeek.support's
- * own.
+ * alert region and handing focus back to "Send". Adapted from
+ * TechGeek.support's own.
  *
  * Sections:
  *  - Constants
@@ -57,7 +57,7 @@ const STA_LOC_STR = '[class*="senStaSpa"]';                   // What: Status Lo
  *
  * @summary
  * Loads the app with the backup, switches to the Settings tab, and presses
- * Contact Support, waiting until the form's alert region is in the page.
+ * "Contact Support", waiting until the form's alert region is in the page.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -98,7 +98,7 @@ async function opeForFun ( curPagObj : Page ) : Promise< void > {
  * @summary
  * Fills the open form's subject and message, answers the form's POST to the
  * app's root with the given status, or drops the connection when the status
- * is 0, and presses Send.
+ * is 0, and presses "Send".
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -106,7 +106,7 @@ async function opeForFun ( curPagObj : Page ) : Promise< void > {
  * @param resStaNum - Response Status Number: The status to answer with, or 0
  *                    to drop the connection.
  *
- * @returns A promise that settles once Send is pressed, with no value.
+ * @returns A promise that settles once "Send" is pressed, with no value.
  *
  * @example
  * ```ts
@@ -170,7 +170,7 @@ test( 'an empty send puts the validation note in the alert region', async ( { pa
 
 	await opeForFun( curPagObj ); // What: Form Open Call. Why: The form has to be open to send. How: This opens it.
 
-	await curPagObj.getByRole( 'button', { exact : true, name : 'Send' } ).click(); // What: Send Click Call. Why: An empty send is refused. How: This presses Send with nothing typed.
+	await curPagObj.getByRole( 'button', { exact : true, name : 'Send' } ).click(); // What: Send Click Call. Why: An empty send is refused. How: This presses "Send" with nothing typed.
 
 	await expect( curPagObj.locator( ALE_LOC_STR ) ).toHaveText( 'Please fill out both form fields.' ); // What: Validation Alert Assertion. Why: The alert region announces the refusal. How: This checks it holds the validation note.
 	await expect( curPagObj.getByRole( 'button', { exact : true, name : 'Send' } ) ).toBeFocused();     // What: Send Focus Assertion. Why: Focus never falls to the page. How: This checks Send still holds it.
@@ -180,7 +180,7 @@ test( 'an empty send puts the validation note in the alert region', async ( { pa
 
 
 
-test( 'a failed send puts the fallback note in the alert region and hands focus back to Send', async ( { page : curPagObj } ) => { // What: Failed Send Test. Why: Screen reader users have to hear that the message didn't go through. How: This sends with the connection dropped and checks the alert region and the focus.
+test( 'a failed send puts the fallback note in the alert region and hands focus back to "Send"', async ( { page : curPagObj } ) => { // What: Failed Send Test. Why: Screen reader users have to hear that the message didn't go through. How: This sends with the connection dropped and checks the alert region and the focus.
 
 
 	await opeForFun( curPagObj ); // What: Form Open Call. Why: The form has to be open to send. How: This opens it.
@@ -195,7 +195,7 @@ test( 'a failed send puts the fallback note in the alert region and hands focus 
 
 
 
-test( 'a sent message fills the status region and moves focus to Contact Support', async ( { page : curPagObj } ) => { // What: Sent Message Test. Why: The focused Send button leaves with the closing form, and the result must be announced. How: This sends with a 200 answer and checks the status region and the focus.
+test( 'a sent message fills the status region and moves focus to "Contact Support"', async ( { page : curPagObj } ) => { // What: Sent Message Test. Why: The focused "Send" button leaves with the closing form, and the result must be announced. How: This sends with a 200 answer and checks the status region and the focus.
 
 
 	await opeForFun( curPagObj ); // What: Form Open Call. Why: The form has to be open to send. How: This opens it.
@@ -203,7 +203,7 @@ test( 'a sent message fills the status region and moves focus to Contact Support
 	await senFilFun( curPagObj, 200 ); // What: Sent Send Call. Why: The note shows only after a sent message. How: This sends with the root's POST answered by a 200.
 
 	await expect( curPagObj.locator( STA_LOC_STR ) ).toHaveText( 'Message sent, thanks! I’ll be in touch.' );  // What: Sent Status Assertion. Why: The status region announces the send. How: This checks it holds the sent note.
-	await expect( curPagObj.getByRole( 'button', { exact : true, name : 'Contact Support' } ) ).toBeFocused(); // What: Contact Focus Assertion. Why: Focus never falls to the page as the form closes. How: This checks Contact Support holds it.
+	await expect( curPagObj.getByRole( 'button', { exact : true, name : 'Contact Support' } ) ).toBeFocused(); // What: Contact Focus Assertion. Why: Focus never falls to the page as the form closes. How: This checks "Contact Support" holds it.
 
 
 } );

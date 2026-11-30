@@ -21,7 +21,7 @@ import { watErrFun } from '../support/watch.ts';   // What: Watch Errors Functio
  * pickers.spec.ts = Pickers Spec
  *
  * @summary
- * Drives the Pickers tab's flows on real data, such as running Pick One and
+ * Drives the Pickers tab's flows on real data, such as running "Pick One" and
  * sending the result to Today. Every flow checks the saved state in IndexedDB,
  * and fails on any page or console error.
  *
@@ -79,7 +79,7 @@ test( 'pick one and send it to Today', async ( { page : curPagObj } ) => { // Wh
 	const preStaObj = ( await reaStaFun( curPagObj ) )!; // What: Previous State Object. Why: The send adds one entry. How: This reads the state first. // What: Non-Null Note. Why: The day's list was already saved. How: The ! tells TypeScript a state exists.
 
 
-	await curPagObj.locator( '[data-element-name-hook~="picOneBut"]' ).click(); // What: Pick Click Call. Why: Pick One runs the picker. How: This clicks it.
+	await curPagObj.locator( '[data-element-name-hook~="picOneBut"]' ).click(); // What: Pick Click Call. Why: "Pick One" runs the picker. How: This clicks it.
 
 	await expect( curPagObj.locator( '[data-element-name-hook~="picSenBut"]' ), 'send button' ).toBeEnabled( { timeout : 15000 } ); // What: Send Ready Assertion. Why: Send unlocks once the reel settles. How: This waits for it to enable.
 
@@ -89,13 +89,13 @@ test( 'pick one and send it to Today', async ( { page : curPagObj } ) => { // Wh
 
 	// #region Send To Today
 
-	await rcdAniFun( curPagObj ); // What: Recording Start Call. Why: The Sent flash is confirmed. How: This starts recording.
+	await rcdAniFun( curPagObj ); // What: Recording Start Call. Why: The "Sent" flash is confirmed. How: This starts recording.
 
 	await curPagObj.locator( '[data-element-name-hook~="picSenBut"]' ).click(); // What: Send Click Call. Why: Sending adds the pick to Today. How: This clicks it.
 
 	await waiStaFun( curPagObj, ( staAppObj ) => staAppObj.today.entries.length > preStaObj.today.entries.length || staAppObj.pickLog.some( ( logRowObj ) => logRowObj.source === 'manual' && !preStaObj.pickLog.some( ( oldRowObj ) => oldRowObj.id === logRowObj.id ) ), 'manual send saved' ); // What: Send Save Wait. Why: The send must reach storage. How: This waits for a new entry or manual row.
 
-	expect( await seeAniFun( curPagObj, '[data-pick-sent-active]' ), 'sent flash' ).toBe( true ); // What: Sent Flash Assertion. Why: The button flashes Sent. How: This checks its attribute appeared.
+	expect( await seeAniFun( curPagObj, '[data-pick-sent-active]' ), 'sent flash' ).toBe( true ); // What: Sent Flash Assertion. Why: The button flashes "Sent". How: This checks its attribute appeared.
 
 	// #endregion Send To Today
 
@@ -128,7 +128,7 @@ test( 'a pool item can be edited and deleted', async ( { page : curPagObj } ) =>
 	// #region Pool Item Delete
 
 	await curPagObj.locator( `${ POO_DIV_STR } [aria-label="Delete Pool Renamed"]` ).click();                // What: Delete Open Call. Why: Deleting asks to confirm first. How: This opens the confirm.
-	await curPagObj.locator( POO_DIV_STR ).getByRole( 'button', { exact : true, name : 'Delete' } ).click(); // What: Delete Confirm Call. Why: The item is deleted once confirmed. How: This clicks Delete.
+	await curPagObj.locator( POO_DIV_STR ).getByRole( 'button', { exact : true, name : 'Delete' } ).click(); // What: Delete Confirm Call. Why: The item is deleted once confirmed. How: This clicks "Delete".
 
 	await waiStaFun( curPagObj, ( staAppObj ) => staAppObj.items.length === renStaObj.items.length - 1 && !staAppObj.items.some( ( curIteObj ) => curIteObj.name === 'Pool Renamed' ), 'pool delete saved' ); // What: Delete Save Wait. Why: The delete must reach storage. How: This waits for the item to go.
 
@@ -144,7 +144,7 @@ test( 'the form creates a new picker with items', async ( { page : curPagObj } )
 
 	// #region Picker Details Step
 
-	await curPagObj.locator( '[data-element-name-hook~="picAddBut"]' ).click(); // What: Form Open Call. Why: New pickers start from Add New Picker. How: This opens the form.
+	await curPagObj.locator( '[data-element-name-hook~="picAddBut"]' ).click(); // What: Form Open Call. Why: New pickers start from "Add New Picker". How: This opens the form.
 
 	await curPagObj.locator( '#picNamInp' ).fill( 'Form Picker' ); // What: Name Fill Call. Why: A picker needs a name. How: This types one.
 

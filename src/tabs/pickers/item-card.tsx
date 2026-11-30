@@ -53,7 +53,7 @@ type IccProTyp = { ediKeyStr? : string, iteCloBoo : boolean, iteDatObj : IteRcdT
  * field commits its trimmed name through it, unless the name is blank.
  * While iteCloBoo is true the card plays its closing animation, and once that
  * animation (not one of its children's) ends, it calls onCloEndFun. The
- * editor's own footer Delete stays hidden, since deleting an item is the
+ * editor's own footer "Delete" stays hidden, since deleting an item is the
  * pool row's own trash icon and confirm.
  *
  * @author z4nta0 <https://github.com/z4nta0>
@@ -68,7 +68,7 @@ type IccProTyp = { ediKeyStr? : string, iteCloBoo : boolean, iteDatObj : IteRcdT
  *                            for the name field.
  * @param props.namValStr   - Name Value String: The name field's value.
  * @param props.onCanEdiFun - On Cancel Edit Function: Called by the editor's
- *                            Cancel.
+ *                            "Cancel".
  * @param props.onCloEndFun - On Close End Function: Called once the card's
  *                            closing animation ends.
  * @param props.onNamChaFun - On Name Change Function: Called with the name
@@ -79,7 +79,7 @@ type IccProTyp = { ediKeyStr? : string, iteCloBoo : boolean, iteDatObj : IteRcdT
  * @param props.onPatIteFun - On Patch Item Function: Called with each change
  *                            the editor makes.
  * @param props.onSavEdiFun - On Save Edit Function: Called by the editor's
- *                            Save.
+ *                            "Save".
  * @param props.picDatObj   - Picker Data Object: The item's picker.
  * @param props.picIteArr   - Picker Item Array: The optional pool the editor
  *                            averages ease values over.
@@ -178,7 +178,7 @@ function IteCarCom ( { ediKeyStr, iteCloBoo, iteDatObj, namInpRef, namValStr, on
 					onCanEdiFun={ onCanEdiFun }
 					onPatIteFun={ onPatIteFun }
 					onSavEdiFun={ onSavEdiFun }
-				/>{ /* What: Entry Editor Component. Why: Adding or editing a pool item reuses the shared item editor. How: This is passed the item, its picker and pool, and the cancel, patch, and save handlers. */ }{ /* What: No-Ondelete Design Note. Why: EntEdiCom's own footer Delete button is already hidden by the lisIteDiv rule (its --ent-del-dis : none). How: Deleting an item stays solely the pool row's own trash icon + confirm flow, one delete affordance per item instead of two that could disagree with each other, so no onDelIteFun prop is passed. */ }{ /* What: Editor Key Design Note. Why: Without a key keyed to the item's id, switching straight from one item's editor to another can commit in a single React batch with no intervening null render, so this would stay the SAME EntEdiCom instance across the switch, carrying its own delete-confirm state over to the next item. How: The key above, ediKeyStr, forces React to unmount the old instance and mount a fresh one whenever the id changes, even within one commit. */ }
+				/>{ /* What: Entry Editor Component. Why: Adding or editing a pool item reuses the shared item editor. How: This is passed the item, its picker and pool, and the cancel, patch, and save handlers. */ }{ /* What: No-Ondelete Design Note. Why: EntEdiCom's own footer "Delete" button is already hidden by the lisIteDiv rule (its --ent-del-dis : none). How: Deleting an item stays solely the pool row's own trash icon + confirm flow, one delete affordance per item instead of two that could disagree with each other, so no onDelIteFun prop is passed. */ }{ /* What: Editor Key Design Note. Why: Without a key keyed to the item's id, switching straight from one item's editor to another can commit in a single React batch with no intervening null render, so this would stay the SAME EntEdiCom instance across the switch, carrying its own delete-confirm state over to the next item. How: The key above, ediKeyStr, forces React to unmount the old instance and mount a fresh one whenever the id changes, even within one commit. */ }
 
 
 			</div>

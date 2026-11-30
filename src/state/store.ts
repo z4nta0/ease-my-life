@@ -2079,8 +2079,8 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 			 * Abandons the in-progress Ease Down streak of every listed item
 			 * that is some Ease Down picker's activeItemId: the picker's
 			 * pointer is nulled and the item recharges to its picker's
-			 * threshold, so an abandoned streak never counts toward "Spent". Any
-			 * other item passes through untouched.
+			 * threshold, so an abandoned streak never counts toward "Spent".
+			 * Any other item passes through untouched.
 			 *
 			 * @author z4nta0 <https://github.com/z4nta0>
 			 *

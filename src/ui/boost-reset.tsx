@@ -18,8 +18,8 @@ import { redMotFun } from '../utils/motion.ts'; // What: Reduced Motion Function
  * boost-reset.tsx = Boost Reset
  *
  * @summary
- * The dynamic-mode Boost value and its "Reset" lever: clicking "Reset" commits the
- * value to 0 and animates the shown number ticking down to zero.
+ * The dynamic-mode Boost value and its "Reset" lever: clicking "Reset"
+ * commits the value to 0 and animates the shown number ticking down to zero.
  *
  * Sections:
  *  - Components
@@ -56,8 +56,8 @@ type BrcProTyp = { booValNum : number, onResBooFun : () => void, sufTexStr? : st
  *                            the number (e.g. a unit); defaults to an empty
  *                            string.
  *
- * @returns The boost value span and the "Reset" button, as sibling elements with
- *          no shared wrapper.
+ * @returns The boost value span and the "Reset" button, as sibling elements
+ *          with no shared wrapper.
  *
  * @example
  * ```tsx

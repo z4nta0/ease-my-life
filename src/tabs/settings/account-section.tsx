@@ -27,10 +27,11 @@ import type { AccSynTyp } from '../../state/sync-run.ts'; // What: Account Sync 
  * opened in a browser instead of the app. A link opened where it wasn't
  * requested asks for the address it was sent to. Signed in, it names the
  * account and offers sign-out, then either the paid sync upgrade or, once
- * bought, how sync is going and a "Sync now" button. A device's first sync onto
- * an account that already holds data asks which copy to keep. Failures are
- * announced through an alert region, and sign-in, link-sent, and purchase news
- * through a status region, both in the page and empty from the first render.
+ * bought, how sync is going and a "Sync now" button. A device's first sync
+ * onto an account that already holds data asks which copy to keep. Failures
+ * are announced through an alert region, and sign-in, link-sent, and purchase
+ * news through a status region, both in the page and empty from the first
+ * render.
  *
  * Sections:
  *  - Helpers

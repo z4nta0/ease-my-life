@@ -7,7 +7,7 @@ import cssModObj from './editor-footer.module.css'; // What: CSS Module Object. 
 import React     from 'react';                      // What: React. Why: EdiFooCom is built directly on React's own APIs. How: This is used directly (React.useState) instead of importing individual named hooks.
 
 
-import { ButBasCom    } from './button.tsx';       // What: Button Base Component. Why: The footer's own Delete, Cancel, and Save actions need consistently-styled buttons. How: This is rendered throughout EdiFooCom.
+import { ButBasCom    } from './button.tsx';       // What: Button Base Component. Why: The footer's own "Delete", "Cancel", and "Save" actions need consistently-styled buttons. How: This is rendered throughout EdiFooCom.
 import { useEscCanFun } from './escape-cancel.ts'; // What: Use Escape Cancel Function. Why: Escape must back out of the footer's own delete confirm. How: This is called once inside EdiFooCom.
 
 // #endregion Imports
@@ -18,7 +18,7 @@ import { useEscCanFun } from './escape-cancel.ts'; // What: Use Escape Cancel Fu
  * editor-footer.tsx = Editor Footer
  *
  * @summary
- * The Delete/Cancel/Save row that ends a reminder editor.
+ * The "Delete"/"Cancel"/"Save" row that ends a reminder editor.
  *
  * Sections:
  *  - Components
@@ -32,7 +32,7 @@ import { useEscCanFun } from './escape-cancel.ts'; // What: Use Escape Cancel Fu
 
 // #region Components
 
-type EfcProTyp = { isaNewBoo? : boolean, onCanTasFun : () => void, onDelTasFun : () => void, onDonTasFun : () => void }; // What: Editor-Footer-Component Props Type. Why: The footer runs its parent's Cancel, Delete, and Save, and hides Delete for a reminder that isn't kept yet. How: This types EdiFooCom's props.
+type EfcProTyp = { isaNewBoo? : boolean, onCanTasFun : () => void, onDelTasFun : () => void, onDonTasFun : () => void }; // What: Editor-Footer-Component Props Type. Why: The footer runs its parent's "Cancel", "Delete", and "Save", and hides "Delete" for a reminder that isn't kept yet. How: This types EdiFooCom's props.
 
 // #region EdiFooCom
 
@@ -40,21 +40,21 @@ type EfcProTyp = { isaNewBoo? : boolean, onCanTasFun : () => void, onDelTasFun :
  * EdiFooCom = Editor Footer Component
  *
  * @summary
- * The Cancel/Save/Delete footer for a reminder's editor. Delete is
+ * The "Cancel"/"Save"/"Delete" footer for a reminder's editor. "Delete" is
  * confirm-gated inline, morphing just this footer row while the schedule
- * editor above stays intact. Cancel and Save call the handlers the footer is
- * given.
+ * editor above stays intact. "Cancel" and "Save" call the handlers the footer
+ * is given.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
  * @param props.isaNewBoo   - Is-A New Boolean: Whether the task is a
  *                            brand-new, not-yet-kept reminder, which shows no
- *                            Delete button.
- * @param props.onCanTasFun - On Cancel Task Function: Called on Cancel or
+ *                            "Delete" button.
+ * @param props.onCanTasFun - On Cancel Task Function: Called on "Cancel" or
  *                            Escape.
  * @param props.onDelTasFun - On Delete Task Function: Called after a confirmed
- *                            Delete.
- * @param props.onDonTasFun - On Done Task Function: Called on Save.
+ *                            "Delete".
+ * @param props.onDonTasFun - On Done Task Function: Called on "Save".
  *
  * @returns The plain footer, or the delete confirm prompt while it is open.
  *
@@ -68,7 +68,7 @@ type EfcProTyp = { isaNewBoo? : boolean, onCanTasFun : () => void, onDelTasFun :
 function EdiFooCom ( { isaNewBoo, onCanTasFun, onDelTasFun, onDonTasFun } : EfcProTyp ) : React.JSX.Element {
 
 
-	const [ conOpeBoo, setConOpeBoo ] = React.useState( false ); // What: Confirm Open Boolean And Setter. Why: Delete is confirm-gated, morphing this footer into a Delete/Cancel prompt instead of firing immediately. How: This toggles between the plain footer and the confirm prompt.
+	const [ conOpeBoo, setConOpeBoo ] = React.useState( false ); // What: Confirm Open Boolean And Setter. Why: "Delete" is confirm-gated, morphing this footer into a "Delete"/"Cancel" prompt instead of firing immediately. How: This toggles between the plain footer and the confirm prompt.
 
 
 	useEscCanFun( true, () => { // What: Use Escape Cancel Function. Why: Escape should cancel the edit, except while the delete confirm is up, where it should just back out of the confirm instead. How: This closes the confirm prompt when open, otherwise calls onCanTasFun.
@@ -76,7 +76,7 @@ function EdiFooCom ( { isaNewBoo, onCanTasFun, onDelTasFun, onDonTasFun } : EfcP
 
 		if ( conOpeBoo ) setConOpeBoo( false ); // What: Close Confirm Branch. Why: While the delete confirm prompt is up, Escape should just back out of it instead of cancelling the whole edit. How: This closes the confirm by setting conOpeBoo false.
 
-		else onCanTasFun(); // What: Cancel Edits Branch. Why: With no confirm prompt up, Escape should cancel the edit like an explicit Cancel click. How: This calls onCanTasFun.
+		else onCanTasFun(); // What: Cancel Edits Branch. Why: With no confirm prompt up, Escape should cancel the edit like an explicit "Cancel" click. How: This calls onCanTasFun.
 
 
 	} );
@@ -101,7 +101,7 @@ function EdiFooCom ( { isaNewBoo, onCanTasFun, onDelTasFun, onDonTasFun } : EfcP
 
 
 
-				<div className={ cssModObj.delActDiv }>{ /* What: Delete Actions Div Element. Why: The confirm's own Cancel/Delete buttons need to sit together. How: This wraps both ButBasCom elements below. */ }
+				<div className={ cssModObj.delActDiv }>{ /* What: Delete Actions Div Element. Why: The confirm's own "Cancel"/"Delete" buttons need to sit together. How: This wraps both ButBasCom elements below. */ }
 
 
 					<ButBasCom
@@ -145,10 +145,10 @@ function EdiFooCom ( { isaNewBoo, onCanTasFun, onDelTasFun, onDonTasFun } : EfcP
 			className={ cssModObj.ediFooDiv }
 
 			data-element-name-hook='ediFooDiv'
-		>{ /* What: Editor Footer Div Element. Why: This is the normal, non-confirming footer shown whenever conOpeBoo is false. How: This renders an optional Delete button (suppressed for a brand-new reminder) plus the Cancel/Save actions. Its data-element-name-hook is read by help mode. */ }
+		>{ /* What: Editor Footer Div Element. Why: This is the normal, non-confirming footer shown whenever conOpeBoo is false. How: This renders an optional "Delete" button (suppressed for a brand-new reminder) plus the "Cancel"/"Save" actions. Its data-element-name-hook is read by help mode. */ }
 
 
-			{ !isaNewBoo && ( // What: Delete Visibility Check. Why: A brand-new, not-yet-kept reminder has nothing to delete yet, only to discard via Cancel. How: This renders the Delete button only for an already-existing reminder.
+			{ !isaNewBoo && ( // What: Delete Visibility Check. Why: A brand-new, not-yet-kept reminder has nothing to delete yet, only to discard via "Cancel". How: This renders the "Delete" button only for an already-existing reminder.
 
 
 				<ButBasCom
@@ -166,7 +166,7 @@ function EdiFooCom ( { isaNewBoo, onCanTasFun, onDelTasFun, onDonTasFun } : EfcP
 
 
 
-			<div className={ cssModObj.fooRigDiv }>{ /* What: Footer Right Div Element. Why: Cancel and Save read as a pair, right-aligned opposite Delete. How: This wraps both ButBasCom elements below. */ }
+			<div className={ cssModObj.fooRigDiv }>{ /* What: Footer Right Div Element. Why: "Cancel" and "Save" read as a pair, right-aligned opposite "Delete". How: This wraps both ButBasCom elements below. */ }
 
 
 				<ButBasCom

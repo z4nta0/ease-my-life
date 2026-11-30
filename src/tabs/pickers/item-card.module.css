@@ -19,7 +19,7 @@
 
 /* #region lisIteDiv */
 
-.lisIteDiv { /* What: List Item Div. Why: A new or edited item opens as its own card reusing the item editor, which drops its rows' top border and margin here since the name row already divides it, and the pool row already has its own Delete. How: This draws a rounded bordered card that springs in, and sets the --ent-* properties the editor reads. */
+.lisIteDiv { /* What: List Item Div. Why: A new or edited item opens as its own card reusing the item editor, which drops its rows' top border and margin here since the name row already divides it, and the pool row already has its own "Delete". How: This draws a rounded bordered card that springs in, and sets the --ent-* properties the editor reads. */
 
 
 	--ent-del-dis : none;

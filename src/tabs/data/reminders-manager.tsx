@@ -72,12 +72,12 @@ import type { TasRcdTyp } from '../../core/data-model.ts'; // What: Task Record 
  * concept (no enabled/disabled toggle, only a schedule and a
  * today's-completion state, which isn't the same thing) and no Group, so only
  * Name and Type (One-time vs Recurring) apply besides Date, the reminder's own
- * next eligible occurrence (TAS_NAM_OBJ.nexEliFun). Labeled "Soonest" and "Latest"
- * rather than "Low to High"/"High to Low" like the numeric sorts elsewhere,
- * matching the app's own wording for date proximity (e.g. the ease editor's
- * "Soonest" and "Latest"). A reminder with no next occurrence at all (rare,
- * effectively stale, normally purged before it'd ever be seen here) is a
- * genuinely missing value, not an irrelevant field the way Range/Odds/Boost
+ * next eligible occurrence (TAS_NAM_OBJ.nexEliFun). Labeled "Soonest" and
+ * "Latest" rather than "Low to High"/"High to Low" like the numeric sorts
+ * elsewhere, matching the app's own wording for date proximity (e.g. the ease
+ * editor's "Soonest" and "Latest"). A reminder with no next occurrence at all
+ * (rare, effectively stale, normally purged before it'd ever be seen here) is
+ * a genuinely missing value, not an irrelevant field the way Range/Odds/Boost
  * are for a conditional whose mode doesn't use them, so it uses sorEntFun's
  * ordinary top/bottom-by-direction N/A placement rather than always-last.
  *

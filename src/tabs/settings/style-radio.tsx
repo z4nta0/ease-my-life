@@ -59,7 +59,7 @@ type SrcProTyp = { groLabStr : string, groNamStr : string, onChange : ( optValSt
  *                            standard name, left as-is.
  * @param props.onPreStyFun - On Preview Style Function: Plays a live preview
  *                            of one option's own style; omit to hide every
- *                            row's own Preview button entirely.
+ *                            row's own "Preview" button entirely.
  * @param props.radOptArr   - Radio Option Array: The list of { valStr,
  *                            labStr, hinStr } options to render, one row
  *                            each.
@@ -67,7 +67,7 @@ type SrcProTyp = { groLabStr : string, groNamStr : string, onChange : ( optValSt
  *                            value.
  *
  * @returns A fieldset wrapping one radio row per entry in radOptArr, each with
- *          an optional Preview button.
+ *          an optional "Preview" button.
  *
  * @example
  * ```tsx
@@ -159,7 +159,7 @@ function StyRadCom ( { groLabStr, groNamStr, onChange, onPreStyFun, radOptArr, v
 
 
 
-							{ onPreStyFun && ( // What: Preview Button Check. Why: The Preview button is optional. How: This renders the button only while the caller actually passed an onPreStyFun handler.
+							{ onPreStyFun && ( // What: Preview Button Check. Why: The "Preview" button is optional. How: This renders the button only while the caller actually passed an onPreStyFun handler.
 
 
 								<button
@@ -167,10 +167,10 @@ function StyRadCom ( { groLabStr, groNamStr, onChange, onPreStyFun, radOptArr, v
 
 									type='button'
 
-									onClick={ ( cliEveObj ) => { // What: Preview Click Handler. Why: Pressing Preview must play the style and nothing else. How: This cancels the click's default, then plays the style.
+									onClick={ ( cliEveObj ) => { // What: Preview Click Handler. Why: Pressing "Preview" must play the style and nothing else. How: This cancels the click's default, then plays the style.
 
 
-										cliEveObj.preventDefault(); // What: Default Prevention Call. Why: Pressing Preview should only play the style. How: This cancels the click's own default action.
+										cliEveObj.preventDefault(); // What: Default Prevention Call. Why: Pressing "Preview" should only play the style. How: This cancels the click's own default action.
 
 										onPreStyFun( optCurObj.valStr ); // What: Style Preview Call. Why: This is the actual preview trigger. How: This calls onPreStyFun with this option's own valStr.
 

@@ -994,8 +994,8 @@ type CncProTyp = { picGroArr : PicRcdTyp[], staAppObj : StaAppTyp }; // What: Co
  * @summary
  * The section listing every conditional attached to a visible picker in the
  * current group, one row per conditional (name/mode subline, value cells,
- * "Triggered"/"Not triggered" pill) plus a strip naming which pickers it affects.
- * Renders nothing at all when the group has no attached conditionals.
+ * "Triggered"/"Not triggered" pill) plus a strip naming which pickers it
+ * affects. Renders nothing at all when the group has no attached conditionals.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *

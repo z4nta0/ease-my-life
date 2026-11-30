@@ -140,7 +140,7 @@ for ( const legPatStr of LEG_PAT_ARR ) { // What: Legal Page Loop. Why: Both pag
 
 			// #region Result Reporting
 
-			if ( revLinArr.length ) console.log( `[${ tesInfObj.project.name }] ${ legPatStr } at ${ vieWidNum }px needs review:\n  ${ revLinArr.join( '\n  ' ) }` ); // What: Review Log Call. Why: The run should show what needs a look. How: This prints the page's review lines under its project, address, and width.
+			if ( revLinArr.length ) console.log( `[${ tesInfObj.project.name }] ${ legPatStr } at ${ vieWidNum.toLocaleString( 'en-US' ) }px needs review:\n  ${ revLinArr.join( '\n  ' ) }` ); // What: Review Log Call. Why: The run should show what needs a look. How: This prints the page's review lines under its project, address, and width.
 
 
 

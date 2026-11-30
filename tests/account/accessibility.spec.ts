@@ -16,7 +16,7 @@ import { reaFixFun   } from '../support/fixture.ts';         // What: Read Fixtu
 import { REF_WID_NUM } from '../support/accessibility.ts';   // What: Reflow Width Number. Why: WCAG's reflow criterion asks for no sideways scrolling at 320 CSS pixels, as the main suite checks. How: This is the width the reflow check opens each screen at.
 import { sidOveFun   } from '../support/accessibility.ts';   // What: Sideways Overflow Function. Why: The reflow check measures overflow the way the main suite does. How: This reads how far the page reaches past the viewport.
 import { sigLinFun   } from '../support/account.ts';         // What: Sign-In Link Function. Why: Each screen is reached by signing in. How: This signs a device in with an emailed link.
-import { synWaiFun   } from '../support/account.ts';         // What: Sync Wait Function. Why: The paid screens are scanned once synced. How: This waits for the status to read Synced.
+import { synWaiFun   } from '../support/account.ts';         // What: Sync Wait Function. Why: The paid screens are scanned once synced. How: This waits for the status to read "Synced".
 import { test        } from '@playwright/test';              // What: Test. Why: Each screen is its own test. How: This declares them.
 import { vioLinFun   } from '../support/accessibility.ts';   // What: Violation Lines Function. Why: A failure should say what broke and where. How: This lists each violation by rule and target.
 import { watErrFun   } from '../support/watch.ts';           // What: Watch Errors Function. Why: A screen fails on any page error. How: This collects them.
@@ -94,7 +94,7 @@ async function chePagFun ( curPagObj : Page ) : Promise< void > {
 		const axeResObj = await new AxeBuiCla( { page : curPagObj } ).include( '[data-element-name-hook~="setAccSec"]' ).include( '[data-element-name-hook~="resRowDiv"]' ).withTags( AXE_TAG_ARR ).analyze(); // What: Axe Result Object. Why: The scan decides the test, and covers only what signing in changes, since the main suite scans the rest of Settings. How: This runs axe-core with the suite's tags on the Account section and the reset row.
 
 
-		expect( vioLinFun( axeResObj.violations ), `axe at ${ widValNum }px` ).toEqual( [] ); // What: Violation Assertion. Why: A screen passes only with none. How: This lists each by rule and target.
+		expect( vioLinFun( axeResObj.violations ), `axe at ${ widValNum.toLocaleString( 'en-US' ) }px` ).toEqual( [] ); // What: Violation Assertion. Why: A screen passes only with none. How: This lists each by rule and target.
 
 
 	}
@@ -133,11 +133,11 @@ test( 'the signed-in Account screens pass the accessibility checks', async ( { p
 
 	// #region Unpaid Screen
 
-	await creAccFun( unpEmaStr, false ); // What: Unpaid Account Call. Why: The unpaid screen shows Unlock sync. How: This creates the account without the claim.
+	await creAccFun( unpEmaStr, false ); // What: Unpaid Account Call. Why: The unpaid screen shows "Unlock sync". How: This creates the account without the claim.
 
 	await freSigFun( curPagObj, unpEmaStr ); // What: Unpaid Sign-In Call. Why: The screen is signed in, starting on a fresh install. How: This opens the app, skips the welcome tour, and signs in the unpaid account.
 
-	await expect( curPagObj.locator( '[data-element-name-hook~="accBuyBut"]' ) ).toBeVisible(); // What: Unlock Row Wait. Why: The screen is ready once Unlock sync shows. How: This waits for it.
+	await expect( curPagObj.locator( '[data-element-name-hook~="accBuyBut"]' ) ).toBeVisible(); // What: Unlock Row Wait. Why: The screen is ready once "Unlock sync" shows. How: This waits for it.
 
 	await chePagFun( curPagObj ); // What: Unpaid Check Call. Why: The unpaid screen must pass. How: This checks it.
 

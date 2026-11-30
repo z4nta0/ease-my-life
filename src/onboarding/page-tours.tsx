@@ -249,9 +249,9 @@ function PagTouCom ( { actIdeStr, actStoObj, onCloTouFun, pagIdeStr, selTabFun, 
 	 * @author z4nta0 <https://github.com/z4nta0>
 	 *
 	 * @param staValStr - Status Value String: How the tour ended, one of
-	 *                    'cancelled' (the intro modal's "Skip"), 'skipped' (the
-	 *                    coach card's "Skip", the not-found watchdog, or a step
-	 *                    index past the last step), or 'finished'.
+	 *                    'cancelled' (the intro modal's "Skip"), 'skipped'
+	 *                    (the coach card's "Skip", the not-found watchdog, or
+	 *                    a step index past the last step), or 'finished'.
 	 *
 	 * @returns This function does not return anything.
 	 *
