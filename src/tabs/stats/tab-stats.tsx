@@ -2556,14 +2556,14 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 
-	const actSufFun = React.useCallback( ( iteCurObj : Partial< IteRcdTyp > | undefined ) => { // What: Active Suffix Function. Why: The breakdown list needs one function resolving "whichever suffix applies to the currently active metric", rather than the card checking both individually. How: This dispatches to weiSufFun for the "Count" metric, ranSufFun for Frequency/Spent, and null otherwise. // Suffix shown for the active metric (count -> weight, freq/spent -> range).
+	const actSufFun = React.useCallback( ( iteCurObj : Partial< IteRcdTyp > | undefined ) => { // What: Active Suffix Function. Why: The breakdown list needs one function resolving "whichever suffix applies to the currently active metric", rather than the card checking both individually. How: This dispatches to weiSufFun for the "Count" metric, ranSufFun for "Frequency"/"Spent", and null otherwise. // Suffix shown for the active metric (count -> weight, freq/spent -> range).
 
 
 		if ( effMetStr === 'count' ) return weiSufFun( iteCurObj ); // What: Count Suffix Branch. Why: The "Count" metric shows each item's own weight. How: This returns weiSufFun's own result.
 
 
 
-		if ( effMetStr === 'freq' || effMetStr === 'spent' ) return ranSufFun( iteCurObj ); // What: Range Suffix Branch. Why: Frequency and Spent show each item's own drift band. How: This returns ranSufFun's own result.
+		if ( effMetStr === 'freq' || effMetStr === 'spent' ) return ranSufFun( iteCurObj ); // What: Range Suffix Branch. Why: "Frequency" and "Spent" show each item's own drift band. How: This returns ranSufFun's own result.
 
 
 

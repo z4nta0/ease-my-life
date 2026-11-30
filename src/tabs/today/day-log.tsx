@@ -453,7 +453,7 @@ type IecProTyp = { className? : string, icoKeyStr : string, strWidNum? : number 
 function IcoSetCom ( { className, icoKeyStr, strWidNum = 2 } : IecProTyp ) : React.JSX.Element {
 
 
-	const isePatObj : Record< string, React.JSX.Element > = { // What: Icon-Shape-Element Path Object. Why: This is the lookup table mapping every icon key this file uses to its own inline SVG shape markup. How: This is indexed below by icoKeyStr to pick which shape the rendered svg actually draws.
+	const isePatObj : Record< string, React.JSX.Element > = { // What: Icon-Shape-Element Path Object. Why: This is the lookup table mapping every icon key this file uses to its own inline SVG shape markup. How: This is indexed below by icoKeyStr to pick which shape the rendered SVG actually draws.
 
 
 		braEle : <><path d='M4 4v10a4 4 0 0 0 4 4h12' /><path d='m16 14 4 4-4 4' /></>,                                                  // What: Branch Element. Why: This marks the strip listing which pickers a conditional affects. How: This draws a branching arrow shape.
@@ -768,8 +768,8 @@ type ThcProTyp = { heaLabStr? : string }; // What: Table-Head-Component Props Ty
  * @author z4nta0 <https://github.com/z4nta0>
  *
  * @param props.heaLabStr - Header Label String: The first column's own label,
- *                          defaulting to 'Item' (ConSecCom passes
- *                          'Conditional').
+ *                          defaulting to "Item" (ConSecCom passes
+ *                          "Conditional").
  *
  * @returns This table's own single header row.
  *
@@ -1392,7 +1392,7 @@ function PicBloCom ( { dayKeyStr, isaSupBoo, picRcdObj, staAppObj } : PlcProTyp 
 				<div className={ cssModObj.logTabDiv }>{ /* What: Log Table Div Element. Why: This groups the shared header row with every item row below it. How: This renders TabHeaCom followed by one row per picIteArr entry. */ }
 
 
-					<TabHeaCom />{ /* What: Table Head Component. Why: This item table needs the shared column headers. How: This renders with its own default 'Item' first-column label. */ }
+					<TabHeaCom />{ /* What: Table Head Component. Why: This item table needs the shared column headers. How: This renders with its own default "Item" first-column label. */ }
 
 
 

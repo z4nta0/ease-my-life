@@ -450,7 +450,7 @@ test( 'reminders can be added, renamed, and skipped', async ( { page : curPagObj
 
 
 
-test( 'edit mode opens and cancels without reordering', async ( { page : curPagObj } ) => { // What: Edit Mode Test. Why: Cancelling Edit Mode must leave the order alone. How: This opens and cancels it, checking the banner comes and goes, the grips show, and the order is unchanged.
+test( 'Edit Mode opens and cancels without reordering', async ( { page : curPagObj } ) => { // What: Edit Mode Test. Why: Cancelling Edit Mode must leave the order alone. How: This opens and cancels it, checking the banner comes and goes, the grips show, and the order is unchanged.
 
 
 	// #region Edit Mode Open
@@ -495,7 +495,7 @@ test( 'edit mode opens and cancels without reordering', async ( { page : curPagO
 
 
 
-test( 'regenerate rebuilds the list', async ( { page : curPagObj } ) => { // What: Regenerate Test. Why: Regenerate must replace the list. How: This confirms a regenerate and checks the new list.
+test( 'regenerate rebuilds the list', async ( { page : curPagObj } ) => { // What: Regenerate Test. Why: "Regenerate" must replace the list. How: This confirms a regenerate and checks the new list.
 
 
 	// #region Regenerate Request
@@ -503,7 +503,7 @@ test( 'regenerate rebuilds the list', async ( { page : curPagObj } ) => { // Wha
 	const preStaObj = ( await reaStaFun( curPagObj ) )!; // What: Previous State Object. Why: The new list is compared with the old. How: This reads it. // What: Non-Null Note. Why: The day's list was already saved. How: The ! tells TypeScript a state exists.
 
 
-	await curPagObj.locator( '[data-element-name-hook~="genLisBut"]' ).click(); // What: Regenerate Open Call. Why: Regenerate asks to confirm first. How: This opens the confirm.
+	await curPagObj.locator( '[data-element-name-hook~="genLisBut"]' ).click(); // What: Regenerate Open Call. Why: "Regenerate" asks to confirm first. How: This opens the confirm.
 	await curPagObj.locator( '[data-element-name-hook~="genConBut"]' ).click(); // What: Regenerate Confirm Call. Why: The list rebuilds once confirmed. How: This clicks "Continue".
 
 	// #endregion Regenerate Request

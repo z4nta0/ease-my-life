@@ -353,8 +353,8 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 	const falEasObj = picDatObj ? PIC_NAM_OBJ.aveEasFun( picIteArr, picDatObj.id ) : null;        // What: Fallback Ease Object. Why: An item with no ease band of its own (e.g. one added before per-item stamping existed, or from an old imported backup) needs the same fallback the picking engine itself uses. How: This calls PIC_NAM_OBJ.aveEasFun against this picker's own items.
 	const easMinNum = iteDatObj.easeMin ?? falEasObj?.easeMin ?? PIC_NAM_OBJ.DEF_EAS_OBJ.easeMin; // What: Ease Minimum Number. Why: This is the item's own resolved lower drift bound, read once and reused throughout this region. How: This reads item.easeMin, falling back to falEasObj's own easeMin, then PIC_NAM_OBJ.DEF_EAS_OBJ's easeMin, the engine's own default band.
 	const easMaxNum = iteDatObj.easeMax ?? falEasObj?.easeMax ?? PIC_NAM_OBJ.DEF_EAS_OBJ.easeMax; // What: Ease Maximum Number. Why: This is the item's own resolved upper drift bound, read once and reused throughout this region. How: This reads item.easeMax, falling back to falEasObj's own easeMax, then PIC_NAM_OBJ.DEF_EAS_OBJ's easeMax, the engine's own default band.
-	const sooDayNum = PIC_NAM_OBJ.driDayFun( easMaxNum );                                         // What: Soonest Day Number. Why: The Soonest/Shortest row needs this as a plain day count to display and edit. How: This converts easMaxNum via PIC_NAM_OBJ.driDayFun.
-	const latDayNum = PIC_NAM_OBJ.driDayFun( easMinNum );                                         // What: Latest Day Number. Why: The Latest/Longest row needs this as a plain day count to display and edit. How: This converts easMinNum via PIC_NAM_OBJ.driDayFun.
+	const sooDayNum = PIC_NAM_OBJ.driDayFun( easMaxNum );                                         // What: Soonest Day Number. Why: The "Soonest"/"Shortest" row needs this as a plain day count to display and edit. How: This converts easMaxNum via PIC_NAM_OBJ.driDayFun.
+	const latDayNum = PIC_NAM_OBJ.driDayFun( easMinNum );                                         // What: Latest Day Number. Why: The "Latest"/"Longest" row needs this as a plain day count to display and edit. How: This converts easMinNum via PIC_NAM_OBJ.driDayFun.
 
 
 
@@ -370,7 +370,7 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 	 *
 	 * @author z4nta0 <https://github.com/z4nta0>
 	 *
-	 * @param dayCouNum - Day Count Number: The typed Soonest day count.
+	 * @param dayCouNum - Day Count Number: The typed "Soonest" day count.
 	 *
 	 * @returns This function does not return anything.
 	 *
@@ -381,7 +381,7 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 	 *
 	*/
 
-	const setSooFun = ( dayCouNum : number ) => { // What: Set Soonest Function. Why: NumSteCom's own onSetValFun needs a handler that writes a typed Soonest/Shortest day count back onto the item's own easeMax field. How: This clamps dayCouNum, converts it back to a drift value, and writes it into the draft via onPatIteFun.
+	const setSooFun = ( dayCouNum : number ) => { // What: Set Soonest Function. Why: NumSteCom's own onSetValFun needs a handler that writes a typed "Soonest"/"Shortest" day count back onto the item's own easeMax field. How: This clamps dayCouNum, converts it back to a drift value, and writes it into the draft via onPatIteFun.
 
 
 		const newMaxNum = PIC_NAM_OBJ.dayDriFun( Math.max( 1, Math.min( 60, dayCouNum ) ) ); // What: New Maximum Number. Why: The typed day count needs converting back into the drift value item.easeMax actually stores. How: This clamps dayCouNum to [1, 60] then converts it via PIC_NAM_OBJ.dayDriFun.
@@ -415,7 +415,7 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 	 *
 	 * @author z4nta0 <https://github.com/z4nta0>
 	 *
-	 * @param dayCouNum - Day Count Number: The typed Latest day count.
+	 * @param dayCouNum - Day Count Number: The typed "Latest" day count.
 	 *
 	 * @returns This function does not return anything.
 	 *
@@ -426,7 +426,7 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 	 *
 	*/
 
-	const setLatFun = ( dayCouNum : number ) => { // What: Set Latest Function. Why: NumSteCom's own onSetValFun needs a handler that writes a typed Latest/Longest day count back onto the item's own easeMin field. How: This clamps dayCouNum, converts it back to a drift value, and writes it into the draft via onPatIteFun.
+	const setLatFun = ( dayCouNum : number ) => { // What: Set Latest Function. Why: NumSteCom's own onSetValFun needs a handler that writes a typed "Latest"/"Longest" day count back onto the item's own easeMin field. How: This clamps dayCouNum, converts it back to a drift value, and writes it into the draft via onPatIteFun.
 
 
 		const newMinNum = PIC_NAM_OBJ.dayDriFun( Math.max( 1, Math.min( 90, dayCouNum ) ) ); // What: New Minimum Number. Why: The typed day count needs converting back into the drift value item.easeMin actually stores. How: This clamps dayCouNum to [1, 90] then converts it via PIC_NAM_OBJ.dayDriFun.
@@ -448,9 +448,9 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 
 
 
-	const isaDowBoo = picModStr === 'ease-down';          // What: Is-A Down Boolean. Why: Ease-down uses different row labels/phrasing (Shortest/Longest/Refill) than ease-up (Soonest/Latest/Fill). How: This is true only when picModStr is 'ease-down'.
-	const sooLabStr = isaDowBoo ? 'Shortest' : 'Soonest'; // What: Soonest Label String. Why: The Soonest row's own heading text differs by direction. How: This picks 'Shortest' for ease-down, 'Soonest' otherwise.
-	const latLabStr = isaDowBoo ? 'Longest' : 'Latest';   // What: Latest Label String. Why: The Latest row's own heading text differs by direction. How: This picks 'Longest' for ease-down, 'Latest' otherwise.
+	const isaDowBoo = picModStr === 'ease-down';          // What: Is-A Down Boolean. Why: Ease-down uses different row labels/phrasing ("Shortest"/"Longest"/"Refill") than ease-up ("Soonest"/"Latest"/"Fill"). How: This is true only when picModStr is 'ease-down'.
+	const sooLabStr = isaDowBoo ? 'Shortest' : 'Soonest'; // What: Soonest Label String. Why: The "Soonest" row's own heading text differs by direction. How: This picks 'Shortest' for ease-down, 'Soonest' otherwise.
+	const latLabStr = isaDowBoo ? 'Longest' : 'Latest';   // What: Latest Label String. Why: The "Latest" row's own heading text differs by direction. How: This picks 'Longest' for ease-down, 'Latest' otherwise.
 
 
 
@@ -482,7 +482,7 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 			<div className={ cssModObj.ediLisDiv }>{ /* What: Editor List Div Element. Why: Every mode-specific control row shares this one column. How: This renders exactly one of the ease/weight/no-weight branches, plus the optional Boost row and the always-present "Active"/"Inactive" row. */ }
 
 
-				{ isaEasBoo ? ( // What: Ease Rows Branch. Why: Ease-up/ease-down show a cadence range instead of a weight stepper. How: This renders the Soonest/Latest rows while isaEasBoo is true.
+				{ isaEasBoo ? ( // What: Ease Rows Branch. Why: Ease-up/ease-down show a cadence range instead of a weight stepper. How: This renders the "Soonest"/"Latest" rows while isaEasBoo is true.
 
 
 					// #region Ease Direction Split
@@ -495,8 +495,8 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 					 * row) let help mode tell the two directions apart (see
 					 * the help catalogs' itemChargeRangeUp/Down), split by
 					 * direction rather than one shared marker, since
-					 * Soonest/Latest/Fill (ease-up) and
-					 * Shortest/Longest/Refill (ease-down) get entirely
+					 * "Soonest"/"Latest"/"Fill" (ease-up) and
+					 * "Shortest"/"Longest"/"Refill" (ease-down) get entirely
 					 * different tip copy, not just relabeled headings.
 					 * FilButCom (fill-button.tsx) has no identity of its own
 					 * to distinguish it by, and it only renders for ONE
@@ -521,7 +521,7 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 							uniWorStr={ uniWorFun( sooDayNum ) }
 
 							onSetValFun={ setSooFun }
-						/>{ /* What: Ease Row Component. Why: This is the Soonest/Shortest control row. How: This renders the row's own label, subtitle, and day count stepper, clamped to [1, 60]. The row it renders carries a data-element-name-hook that the tours and help mode read. */ }
+						/>{ /* What: Ease Row Component. Why: This is the "Soonest"/"Shortest" control row. How: This renders the row's own label, subtitle, and day count stepper, clamped to [1, 60]. The row it renders carries a data-element-name-hook that the tours and help mode read. */ }
 
 
 
@@ -536,7 +536,7 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 							uniWorStr={ uniWorFun( latDayNum ) }
 
 							onSetValFun={ setLatFun }
-						/>{ /* What: Ease Row Component. Why: This is the Latest/Longest control row. How: This renders the row's own label, subtitle, and day count stepper, clamped to [1, 90]. The row it renders carries a data-element-name-hook that the tours and help mode read. */ }
+						/>{ /* What: Ease Row Component. Why: This is the "Latest"/"Longest" control row. How: This renders the row's own label, subtitle, and day count stepper, clamped to [1, 90]. The row it renders carries a data-element-name-hook that the tours and help mode read. */ }
 
 
 
@@ -748,7 +748,7 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 						aria-pressed={ !iteDatObj.vacation }
 
 						onClick={ () => onPatIteFun( { vacation : !iteDatObj.vacation } ) }
-					>{ /* What: Toggle Switch Button Element. Why: This is the actual Active/Inactive toggle control. How: This flips the draft's vacation flag via onPatIteFun. Its data-element-name-hook is read by help mode and the test suites. */ }
+					>{ /* What: Toggle Switch Button Element. Why: This is the actual "Active"/"Inactive" toggle control. How: This flips the draft's vacation flag via onPatIteFun. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
 						<i className={ cssModObj.swiKnoIta } />{ /* What: Switch Knob Italic Element. Why: This is the switch's own purely decorative sliding knob. How: This renders empty, positioned entirely via CSS off its parent button's own aria-pressed. */ }

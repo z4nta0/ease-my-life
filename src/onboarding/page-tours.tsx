@@ -244,7 +244,7 @@ function PagTouCom ( { actIdeStr, actStoObj, onCloTouFun, pagIdeStr, selTabFun, 
 	 * reminder copies for Data, or the borrowed real sample history for Stats.
 	 * It then updates this page's own launcher card status and calls
 	 * onCloTouFun so app.tsx unmounts the tour. Each cleanup is a harmless
-	 * no-op when nothing was seeded, e.g. a Skip from the intro modal.
+	 * no-op when nothing was seeded, e.g. a "Skip" from the intro modal.
 	 *
 	 * @author z4nta0 <https://github.com/z4nta0>
 	 *
@@ -465,7 +465,7 @@ function PagTouCom ( { actIdeStr, actStoObj, onCloTouFun, pagIdeStr, selTabFun, 
 
 					canRenFun(); // What: Cancel Rename Call. Why: See canRenFun's own doc comment for why this can't just be an Escape keydown. How: This resets the real rename input's value and defers its own blur a frame.
 
-					forNamFun( actStoObj ); // What: Force Name Call. Why: Clicking Back is ALSO a click on a different element than the input, which can blur-and-commit a real rename before this handler even runs. How: This forces the real pgtNamStr back, one p01 duration step (about 209ms) after this fires.
+					forNamFun( actStoObj ); // What: Force Name Call. Why: Clicking "Back" is ALSO a click on a different element than the input, which can blur-and-commit a real rename before this handler even runs. How: This forces the real pgtNamStr back, one p01 duration step (about 209ms) after this fires.
 
 
 				}
@@ -476,7 +476,7 @@ function PagTouCom ( { actIdeStr, actStoObj, onCloTouFun, pagIdeStr, selTabFun, 
 			onSkiTouFun={ () => { // What: On Skip Tour Function. Why: Skip can fire mid-Edit-Mode too, so any open rename input and any active Edit Mode session both need reverting before this tour actually closes. How: This forces the real name back if a rename input is open, clicks the real "Cancel" control if Edit Mode is on, then calls cloTouFun.
 
 
-				if ( document.querySelector( '[data-element-name-hook~="pagTouSec"] [data-element-name-hook~="groNamInp"]' ) ) forNamFun( actStoObj ); // What: Open Rename Guard. Why: The same blur-races-the-click risk as a real "Done" click applies here too, clicking Skip is ALSO a click on a different element than the input. How: This forces the real name back only when the rename input is actually still open.
+				if ( document.querySelector( '[data-element-name-hook~="pagTouSec"] [data-element-name-hook~="groNamInp"]' ) ) forNamFun( actStoObj ); // What: Open Rename Guard. Why: The same blur-races-the-click risk as a real "Done" click applies here too, clicking "Skip" is ALSO a click on a different element than the input. How: This forces the real name back only when the rename input is actually still open.
 
 
 

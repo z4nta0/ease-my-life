@@ -2686,7 +2686,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 
 
-																		if ( newIteRef.current === iteCurObj.id ) { // What: Discard New Guard. Why: A brand-new, unsaved item's own "Cancel" removes it entirely, after the row plays the same collapse-close animation as Save. How: This clears the new-item mark, then drops the local item after that animation's duration.
+																		if ( newIteRef.current === iteCurObj.id ) { // What: Discard New Guard. Why: A brand-new, unsaved item's own "Cancel" removes it entirely, after the row plays the same collapse-close animation as "Save". How: This clears the new-item mark, then drops the local item after that animation's duration.
 
 
 																			newIteRef.current = null; // What: New Item Clear. Why: This item is no longer "brand new and undiscarded" once its own discard is underway. How: This clears newIteRef.
