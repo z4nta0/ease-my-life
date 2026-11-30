@@ -530,7 +530,7 @@ function fulPerFun ( picCadObj : CadFieTyp, picLogArr : PclRowTyp[] | null | und
  * @param dowValNum - Day-Of-Week Value Number: The locked weekday, 0 for
  *                    Sunday through 6 for Saturday.
  * @param souLabStr - Source Label String: The name of the control that set
- *                    the anchor day, defaulting to 'How often?'.
+ *                    the anchor day, defaulting to "How often?".
  *
  * @returns The full tooltip sentence.
  *
@@ -554,7 +554,7 @@ const locTipFun = ( dowValNum : number, souLabStr : string = 'How often?' ) : st
  *
  * @summary
  * Short human label for a picker's cadence, for chips/summaries (e.g.
- * 'Weekly · Tuesday', 'Monthly · 3rd').
+ * "Weekly · Tuesday", "Monthly · 3rd").
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -637,7 +637,7 @@ function sumCadFun ( picCadObj : CadFieTyp ) : string {
  * @param cadValStr - Cadence Value String: The picker's own cadence value,
  *                    treated as 'daily' when missing.
  * @param dayLabStr - Day Label String: The days control's own visible
- *                    name on this surface, defaulting to 'Days'.
+ *                    name on this surface, defaulting to "Days".
  *
  * @returns The tooltip copy for that cadence.
  *

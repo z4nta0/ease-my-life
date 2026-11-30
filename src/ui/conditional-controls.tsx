@@ -33,10 +33,10 @@ import type { ModNamTyp } from '../core/data-model.ts'; // What: Mode Name Type.
  * create-flow and the Data tab's conditional editor. It mirrors the per-item
  * picker controls: a mode radio (sharing its options with the picker editor's
  * mode radio, though its hint copy is its own), then whichever per-mode
- * settings block matches the selected mode (an Odds stepper for
- * weighted/dynamic, a Boost readout for dynamic, Soonest/Latest steppers plus
- * a "Fill"/"Refill" button for the ease modes), plus a name field, the day-off
- * replacement card text, and an Active toggle.
+ * settings block matches the selected mode (an "Odds" stepper for
+ * weighted/dynamic, a Boost readout for dynamic, "Soonest"/"Latest" steppers
+ * plus a "Fill"/"Refill" button for the ease modes), plus a name field, the
+ * day-off replacement card text, and an "Active" toggle.
  *
  * Sections:
  *  - Constants
@@ -356,7 +356,7 @@ type CocProTyp = { conDraObj : Partial< ConRcdTyp >, hidNamBoo? : boolean, layVa
  * See this file's own header comment above for the full picture of
  * what this component renders and where it is reused. In short: a mode
  * radio plus whichever settings block matches the selected mode, plus
- * a name field, the replacement card text, and an Active toggle.
+ * a name field, the replacement card text, and an "Active" toggle.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -376,7 +376,7 @@ type CocProTyp = { conDraObj : Partial< ConRcdTyp >, hidNamBoo? : boolean, layVa
  *
  * @returns The full editor: the name/card-text fields (name optional), the
  *          mode radio, whichever mode-specific settings block matches the
- *          current mode, and the Active toggle.
+ *          current mode, and the "Active" toggle.
  *
  * @example
  * ```tsx
@@ -413,11 +413,11 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 
 	const easMinNum = conDraObj.easeMin ?? PIC_NAM_OBJ.DEF_EAS_OBJ.easeMin; // What: Ease Minimum Number. Why: The ease-mode settings block needs a resolved lower bound of the drift range, defaulting a brand-new conDraObj to the pickers' default band. How: This reads conDraObj.easeMin, falling back to DEF_EAS_OBJ's when it is nullish.
 	const easMaxNum = conDraObj.easeMax ?? PIC_NAM_OBJ.DEF_EAS_OBJ.easeMax; // What: Ease Maximum Number. Why: The ease-mode settings block needs a resolved upper bound of the drift range, defaulting a brand-new conDraObj to the pickers' default band. How: This reads conDraObj.easeMax, falling back to DEF_EAS_OBJ's when it is nullish.
-	const sooDayNum = PIC_NAM_OBJ.driDayFun( easMaxNum );                   // What: Soonest Day Number. Why: The Soonest/Shortest stepper below needs a plain day count, not the raw drift amount it is derived from. How: This calls PIC_NAM_OBJ.driDayFun against easMaxNum.
-	const latDayNum = PIC_NAM_OBJ.driDayFun( easMinNum );                   // What: Latest Day Number. Why: The Latest/Longest stepper below needs a plain day count, not the raw drift amount it is derived from. How: This calls PIC_NAM_OBJ.driDayFun against easMinNum.
+	const sooDayNum = PIC_NAM_OBJ.driDayFun( easMaxNum );                   // What: Soonest Day Number. Why: The "Soonest"/"Shortest" stepper below needs a plain day count, not the raw drift amount it is derived from. How: This calls PIC_NAM_OBJ.driDayFun against easMaxNum.
+	const latDayNum = PIC_NAM_OBJ.driDayFun( easMinNum );                   // What: Latest Day Number. Why: The "Latest"/"Longest" stepper below needs a plain day count, not the raw drift amount it is derived from. How: This calls PIC_NAM_OBJ.driDayFun against easMinNum.
 
 
-	const appSooFun = ( dayCouNum : number ) => { // What: Apply Soonest Function. Why: Editing the Soonest/Shortest stepper must convert its own day count back into a drift amount and commit it. How: This clamps dayCouNum to [1, 100], converts it via PIC_NAM_OBJ.dayDriFun, and patches easeMax, lowering easeMin to match if it would otherwise sit above it.
+	const appSooFun = ( dayCouNum : number ) => { // What: Apply Soonest Function. Why: Editing the "Soonest"/"Shortest" stepper must convert its own day count back into a drift amount and commit it. How: This clamps dayCouNum to [1, 100], converts it via PIC_NAM_OBJ.dayDriFun, and patches easeMax, lowering easeMin to match if it would otherwise sit above it.
 
 
 		const newAmoNum = PIC_NAM_OBJ.dayDriFun( Math.max( 1, Math.min( 100, dayCouNum ) ) ); // What: New Amount Number. Why: The clamped day count must be converted back into the drift amount easeMax actually stores. How: This calls PIC_NAM_OBJ.dayDriFun against dayCouNum, clamped to [1, 100] first.
@@ -437,7 +437,7 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 
 
 
-	const appLatFun = ( dayCouNum : number ) => { // What: Apply Latest Function. Why: Editing the Latest/Longest stepper must convert its own day count back into a drift amount and commit it. How: This clamps dayCouNum to [1, 100], converts it via PIC_NAM_OBJ.dayDriFun, and patches easeMin, raising easeMax to match if it would otherwise fall below it.
+	const appLatFun = ( dayCouNum : number ) => { // What: Apply Latest Function. Why: Editing the "Latest"/"Longest" stepper must convert its own day count back into a drift amount and commit it. How: This clamps dayCouNum to [1, 100], converts it via PIC_NAM_OBJ.dayDriFun, and patches easeMin, raising easeMax to match if it would otherwise fall below it.
 
 
 		const newAmoNum = PIC_NAM_OBJ.dayDriFun( Math.max( 1, Math.min( 100, dayCouNum ) ) ); // What: New Amount Number. Why: The clamped day count must be converted back into the drift amount easeMin actually stores. How: This calls PIC_NAM_OBJ.dayDriFun against dayCouNum, clamped to [1, 100] first.

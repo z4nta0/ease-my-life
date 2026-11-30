@@ -52,7 +52,7 @@ type PscProTyp = { canIteArr : Pick< IteRcdTyp, 'id' | 'name' >[], forMotBoo? : 
  * into the settled end state, since the pick itself is already decided
  * before this component ever mounts. Reused as-is by the Settings tab's
  * own animation-style preview (see tabs/settings/previews.tsx's
- * PicAniCom), which is why `forMotBoo` exists: an explicit Play
+ * PicAniCom), which is why `forMotBoo` exists: an explicit "Preview"
  * press there should still show the animation even under a reduced-
  * motion preference.
  *
@@ -62,8 +62,8 @@ type PscProTyp = { canIteArr : Pick< IteRcdTyp, 'id' | 'name' >[], forMotBoo? : 
  *                            cycled through.
  * @param props.forMotBoo   - Force Motion Boolean: Opts out of the
  *                            reduced-motion skip, for the Settings preview's
- *                            own explicit Play press; defaults to undefined
- *                            (falsy).
+ *                            own explicit "Preview" press; defaults to
+ *                            undefined (falsy).
  * @param props.onCycDonFun - On Cycle Done Function: {@link onAniDonFun};
  *                            optional, since a caller may not need to know
  *                            when the cycle settles.
@@ -93,7 +93,7 @@ function PicStrCom ( { canIteArr, forMotBoo, onCycDonFun, picIteObj, styKeyStr }
 	const indPicNum = ( picIteObj && lenCanNum ) ? canIteArr.findIndex( ( canCurObj ) => canCurObj.id === picIteObj.id ) : 0;    // What: Index Picked Number. Why: The cycle needs to know where the decided outcome sits in the pool so it can land on it. How: This finds picIteObj's own position in canIteArr, or 0 when there's nothing picked yet.
 	const totSteNum = 22; // What: Total Steps Number. Why: This is the fixed number of switches the cycle animation runs through before settling. How: This bounds the schedule loop below and shapes the deceleration curve.
 	const staPosNum = lenCanNum ? ( ( ( ( indPicNum - totSteNum ) % lenCanNum ) + lenCanNum ) % lenCanNum ) + lenCanNum * 2 : 0; // What: Start Position Number. Why: This is the absolute row position the reel starts from and the schedule loop counts up from. How: This is passed as the initial value of rowPosNum below and reused by the schedule loop's own local copy. // What: Start Position Calculation. Why: rowPosNum below is an ABSOLUTE, monotonically-increasing row position, not a modulo index, so advancing it by a constant +1 each step keeps the reel sliding in one direction the whole time (the old approach took the index modulo the list length, snapping backwards a full height every time it wrapped). How: This pre-picks a start offset so that after exactly totSteNum constant steps the reel lands on indPicNum (mod lenCanNum), with a couple of full loops of runway above it.
-	const aniOffBoo = !forMotBoo && !!( redMotFun() );                                                                           // What: Animation Off Boolean. Why: This is whether the cycle is skipped entirely. How: This combines the forMotBoo opt-out with the shared redMotFun() check. // What: Animation Off Boolean. Why: Reduced motion skips the cycle entirely, since the pick is already decided by the caller before this component even mounts, making the reel/spotlight/dissolve purely theatre; freezing the visuals via CSS alone would still leave the totSteNum-step timer running (about 2.9s) before onCycDonFun fires, holding the settled result back behind a static screen with no feedback. How: forMotBoo (set by the Settings preview's own explicit Play press) opts out of this skip even under a system reduced-motion preference.
+	const aniOffBoo = !forMotBoo && !!( redMotFun() );                                                                           // What: Animation Off Boolean. Why: This is whether the cycle is skipped entirely. How: This combines the forMotBoo opt-out with the shared redMotFun() check. // What: Animation Off Boolean. Why: Reduced motion skips the cycle entirely, since the pick is already decided by the caller before this component even mounts, making the reel/spotlight/dissolve purely theatre; freezing the visuals via CSS alone would still leave the totSteNum-step timer running (about 2.9s) before onCycDonFun fires, holding the settled result back behind a static screen with no feedback. How: forMotBoo (set by the Settings preview's own explicit "Preview" press) opts out of this skip even under a system reduced-motion preference.
 
 	const [ rowPosNum, setRowPosNum ] = React.useState( staPosNum );                         // What: Row Position Number And Setter. Why: This is the strip's own current absolute row position, driving every style's rendered frame. How: This starts at staPosNum and is advanced by the schedule loop in the effect below.
 	const [ traDurNum, setTraDurNum ] = React.useState( 0 );                                 // What: Transition Duration Number And Setter. Why: This is the transition duration applied to the track for the current step. How: This starts at 0 and is overwritten by the schedule loop on every step. // What: Per-Step Transition Duration. Why: Each move must animate over the SAME time as the gap until the next move, so transitions are never cut off mid-flight (a fast start) or left sitting idle (a slow end); the motion reads as one continuous, decelerating glide. How: This is recomputed every step by the schedule loop below and applied as the strip's own CSS transition-duration.

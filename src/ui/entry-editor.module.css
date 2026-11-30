@@ -415,7 +415,7 @@
 .ediFooDiv { /* What: Editor Footer Div. Why: "Delete" sits apart on the left while "Cancel" and "Save" pair up on the right, below a divider that doubles against the last row's. How: This spreads the row out, slides it in each time it mounts, and reads its alignment and "Delete" visibility from the parent. */
 
 
-	--but-dan-dis : var( --ent-del-dis ); /* Entry Delete Display, set by its parent */ /* What: Delete Visibility. Why: A parent that already offers its own Delete has no use for this one. How: A parent sets --ent-del-dis to none, which ButBasCom's danger variant reads, and anywhere else this stays unset. */
+	--but-dan-dis : var( --ent-del-dis ); /* Entry "Delete" Display, set by its parent */ /* What: Delete Visibility. Why: A parent that already offers its own "Delete" has no use for this one. How: A parent sets --ent-del-dis to none, which ButBasCom's danger variant reads, and anywhere else this stays unset. */
 
 	animation       : global( footerSwapFadeIn ) var( --dur-ani-bas ) var( --mot-dec-eas ) both; /* Duration Animation Base ~= 157.8ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */ /* What: Global footerSwapFadeIn Keyframes. Why: The footerSwapFadeIn keyframes are shared with other modules, so they stay in the global sheet. How: global() keeps CSS modules from renaming the keyframe reference to a scoped name that doesn't exist. */
 	border-top      : var( --bor-wid-sma ) solid var( --bor-mai-col );                           /* Border Width Small ~= 0.499px, Border Main Color = oklch( 0.91 0.005 240 ) */

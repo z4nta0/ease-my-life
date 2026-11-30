@@ -820,7 +820,7 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 				>{ /* What: Editor Footer Div Element. Why: This is the normal footer, holding an optional "Delete" button (suppressed for a brand-new item) plus the "Cancel"/"Save" actions. A parent can hide the "Delete" button by setting --ent-del-dis, which this footer hands to ButBasCom's danger variant. How: This renders "Delete" (plain, or InfTipCom-wrapped and disabled while minIteBoo) unless isaNewBoo, then the "Cancel"/"Save" pair. Its data-element-name-hook is read by help mode. */ }
 
 
-					{ !isaNewBoo && ( minIteBoo ? ( // What: Delete Visibility Check. Why: A brand-new item has nothing to delete yet, only to discard via Cancel/implicit-close; an existing item at the 2-item floor gets a disabled, explained Delete instead of a working one. How: This hides Delete for a new item, and otherwise shows the blocked-delete tip while minIteBoo holds, or the real "Delete" button.
+					{ !isaNewBoo && ( minIteBoo ? ( // What: Delete Visibility Check. Why: A brand-new item has nothing to delete yet, only to discard via "Cancel"/implicit-close; an existing item at the 2-item floor gets a disabled, explained "Delete" instead of a working one. How: This hides "Delete" for a new item, and otherwise shows the blocked-delete tip while minIteBoo holds, or the real "Delete" button.
 
 
 						<InfTipCom
@@ -837,7 +837,7 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 								icoNamStr='traEle'
 								kinValStr='danger'
 								sizValStr='sm'
-							>Delete</ButBasCom>{ /* What: Button Base Component. Why: This shows the disabled Delete control the wrapping InfTipCom explains. How: This never fires, since disabled is always set in this branch. Its data-element-name-hook is read by help mode. */ }
+							>Delete</ButBasCom>{ /* What: Button Base Component. Why: This shows the disabled "Delete" control the wrapping InfTipCom explains. How: This never fires, since disabled is always set in this branch. Its data-element-name-hook is read by help mode. */ }
 
 
 						</InfTipCom>
