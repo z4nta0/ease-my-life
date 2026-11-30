@@ -641,11 +641,7 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediModBoo, entRcdObj, is
 							labTexStr={ daoTitStr }
 							trnOnlBoo
 						>{ /* What: Info Tip Component. Why: A visually-truncated title still needs its own full text reachable on hover/tap. How: This wraps the visible title text, only ever showing its own tooltip when the text is actually truncated (trnOnlBoo). */ }
-
-
 							{ entRcdObj.pickerName ? <>{ entRcdObj.pickerName } &middot; <strong className={ cssModObj.daoConStr }>{ entRcdObj.condName || 'Day off' }</strong></> : 'Day off' }{ /* What: Day-Off Title Expression. Why: The title names both the suppressed picker and its conditional when the entry carries them. How: This renders the picker name and bold conditional name, or a plain "Day off". */ }
-
-
 						</InfTipCom>
 
 
