@@ -12,7 +12,7 @@ import { ColDisCom   } from './collapse.tsx';          // What: Collapse Disclos
 import { CON_NAM_OBJ } from '../core/conditionals.ts'; // What: Conditionals Namespace Object. Why: The odds stepper and a brand-new draft fall back to the shared default odds. How: This reads CON_NAM_OBJ.DEF_ODD_NUM.
 import { FilButCom   } from './fill-button.tsx';       // What: Fill Button Component. Why: The ease-up and ease-down modes both need a manual full-charge control. How: This is rendered in FilRowCom below, once per direction.
 import { norConFun   } from '../core/pickers.ts';      // What: Normalize Conditional Function. Why: A typed conditional name needs the same tidy-casing rule pickers themselves already use. How: This is called on the name field's own blur and inside conDraFun below.
-import { NumSteCom   } from './number-stepper.tsx';    // What: Number Stepper Component. Why: The ease-up and ease-down modes both need a plain increment/decrement control for their own Soonest/Latest day counts. How: This is rendered in BouRowCom below, once per bound.
+import { NumSteCom   } from './number-stepper.tsx';    // What: Number Stepper Component. Why: The ease-up and ease-down modes both need a plain increment/decrement control for their own "Soonest"/"Latest" day counts. How: This is rendered in BouRowCom below, once per bound.
 import { PIC_NAM_OBJ } from '../core/pickers.ts';      // What: Pickers Namespace Object. Why: The ease steppers show a drift range as days and write typed days back as drift values, against the shared full-charge ceiling. How: This is called for its drift and day conversions, and read for its shared defaults, such as THR_VAL_NUM.
 import { SED_NAM_OBJ } from '../state/seed.ts';        // What: Seed Namespace Object. Why: The mode radio below offers the modes and labels defined in the seed data. How: This is walked (MOD_DEF_OBJ) via Object.entries to render one radio option per mode.
 
@@ -166,10 +166,10 @@ type BocProTyp = { dayValNum : number, isaDowBoo : boolean, labTexStr : string, 
  *
  * @summary
  * Renders one drift bound row of the ease-mode settings, the
- * Soonest/Shortest or Latest/Longest bound: its label, a live subtitle that
- * fades whenever the day count changes, and a day count stepper with its
- * unit word. The row is marked with its ease direction so help mode can
- * tell the two apart.
+ * "Soonest"/"Shortest" or "Latest"/"Longest" bound: its label, a live
+ * subtitle that fades whenever the day count changes, and a day count
+ * stepper with its unit word. The row is marked with its ease direction
+ * so help mode can tell the two apart.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -278,7 +278,7 @@ type FrcProTyp = { chrValNum : number, isaDowBoo : boolean, labTexStr : string, 
  * @param props.chrValNum   - Charge Value Number: The conditional's current
  *                            charge.
  * @param props.isaDowBoo   - Is-A Down Boolean: Whether the row is ease-down's
- *                            Refill row rather than ease-up's Fill row.
+ *                            "Refill" row rather than ease-up's "Fill" row.
  * @param props.labTexStr   - Label Text String: The row's own label, also
  *                            the button's text.
  * @param props.onFilActFun - On Fill Action Function: Called when the button
@@ -303,8 +303,8 @@ function FilRowCom ( { chrValNum, isaDowBoo, labTexStr, onFilActFun, thrValNum }
 		<div
 			className={ cssModObj.ediRowDiv }
 
-			data-ease-down-active={ isaDowBoo || undefined } // What: Ease Down Active Attribute. Why: Help mode finds the Refill row as an ease-down row without reading its classes. How: This is present only while isaDowBoo is true, since undefined drops the attribute entirely.
-			data-ease-up-active={ !isaDowBoo || undefined } // What: Ease Up Active Attribute. Why: Help mode finds the Fill row as an ease-up row without reading its classes. How: This is present only while isaDowBoo is false, since undefined drops the attribute entirely.
+			data-ease-down-active={ isaDowBoo || undefined } // What: Ease Down Active Attribute. Why: Help mode finds the "Refill" row as an ease-down row without reading its classes. How: This is present only while isaDowBoo is true, since undefined drops the attribute entirely.
+			data-ease-up-active={ !isaDowBoo || undefined } // What: Ease Up Active Attribute. Why: Help mode finds the "Fill" row as an ease-up row without reading its classes. How: This is present only while isaDowBoo is false, since undefined drops the attribute entirely.
 			data-element-name-hook='ediRowDiv'
 		>{ /* What: Editor Row Div Element. Why: The conditional's own charge can be jumped straight to full instead of waiting out the drift or a fresh streak. How: This wraps the label block and the FilButCom button below. Its data-element-name-hook is read by the tours and help mode. */ }
 
@@ -460,11 +460,11 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 	const sooLabStr = isaDowBoo ? 'Shortest' : 'Soonest'; // What: Soonest Label String. Why: Ease-down phrases this bound as "Shortest" instead of "Soonest". How: This picks the label based on isaDowBoo.
 	const latLabStr = isaDowBoo ? 'Longest' : 'Latest';   // What: Latest Label String. Why: Ease-down phrases this bound as "Longest" instead of "Latest". How: This picks the label based on isaDowBoo.
 
-	const sooSubStr = isaDowBoo // What: Soonest Sub String. Why: The Soonest/Shortest row's own summary phrase reads differently for each direction. How: This picks the ease-down or ease-up phrase below based on isaDowBoo.
+	const sooSubStr = isaDowBoo // What: Soonest Sub String. Why: The "Soonest"/"Shortest" row's own summary phrase reads differently for each direction. How: This picks the ease-down or ease-up phrase below based on isaDowBoo.
 		? `stays triggered ${ sooDayNum } ${ sooDayNum === 1 ? 'day' : 'days' } minimum` // What: Ease-Down Soonest Phrase. Why: For ease-down this bound is a floor on how long the conditional stays triggered, not a wait before it can trigger. How: This names sooDayNum, pluralizing "day" to match it.
 		: `${ sooDayNum } ${ sooDayNum === 1 ? 'day' : 'days' } until it can trigger`;   // What: Ease-Up Soonest Phrase. Why: For ease-up this bound is a wait before the conditional can first trigger. How: This names sooDayNum, pluralizing "day" to match it.
 
-	const latSubStr = isaDowBoo // What: Latest Sub String. Why: The Latest/Longest row's own summary phrase reads differently for each direction. How: This picks the ease-down or ease-up phrase below based on isaDowBoo.
+	const latSubStr = isaDowBoo // What: Latest Sub String. Why: The "Latest"/"Longest" row's own summary phrase reads differently for each direction. How: This picks the ease-down or ease-up phrase below based on isaDowBoo.
 		? `stays triggered ${ latDayNum } ${ latDayNum === 1 ? 'day' : 'days' } maximum` // What: Ease-Down Latest Phrase. Why: For ease-down this bound is a ceiling on how long the conditional stays triggered. How: This names latDayNum, pluralizing "day" to match it.
 		: `${ latDayNum } ${ latDayNum === 1 ? 'day' : 'days' } until it must trigger`;  // What: Ease-Up Latest Phrase. Why: For ease-up this bound is a deadline before the conditional must trigger. How: This names latDayNum, pluralizing "day" to match it.
 
@@ -914,7 +914,7 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 
 							<FilRowCom
 								chrValNum={ conDraObj.value ?? 0 }
-								isaDowBoo={ false } // What: Is-A Down Boolean. Why: The Fill row belongs to ease-up. How: This is false, marking the row as an ease-up row for help mode.
+								isaDowBoo={ false } // What: Is-A Down Boolean. Why: The "Fill" row belongs to ease-up. How: This is false, marking the row as an ease-up row for help mode.
 								labTexStr='Fill'
 								thrValNum={ thrValNum }
 
@@ -931,7 +931,7 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 
 							<FilRowCom
 								chrValNum={ conDraObj.value ?? 0 }
-								isaDowBoo={ true } // What: Is-A Down Boolean. Why: The Refill row belongs to ease-down. How: This is true, marking the row as an ease-down row for help mode.
+								isaDowBoo={ true } // What: Is-A Down Boolean. Why: The "Refill" row belongs to ease-down. How: This is true, marking the row as an ease-down row for help mode.
 								labTexStr='Refill'
 								thrValNum={ thrValNum }
 

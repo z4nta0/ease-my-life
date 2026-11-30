@@ -65,7 +65,7 @@ type TouSteTyp = { // What: Tour Step Type. Why: Every guided tour is a list of 
 	cirBoo?    : boolean;    // What: Click-Is-Required Boolean. Why: Some steps teach the real control rather than narrate it. How: "Next" is disabled and only a click on the target advances.
 	cliSelStr? : string;     // What: Click Selector String. Why: A highlight can be wider than what should be clicked. How: This narrows what counts as an on-target click, defaulting to selStr.
 	cptSelStr? : string;     // What: Click-Pass-Through Selector String. Why: A repeatable action inside a step must stay usable without advancing it. How: Clicks on this selector reach their own handler untouched.
-	priStr     : string;     // What: Primary String. Why: The primary button's label changes on the last step. How: This is that label, with 'Done' finishing the tour.
+	priStr     : string;     // What: Primary String. Why: The primary button's label changes on the last step. How: This is that label, with "Done" finishing the tour.
 	pulSelStr? : string;     // What: Pulse Selector String. Why: The cirBoo pulse should stop once nothing is left to click. How: The pulse only plays while this selector matches.
 	resBoo?    : boolean;    // What: Resumable Boolean. Why: A step whose target came from an unsaved earlier action can't be resumed after a reload. How: This is false on such a step, keeping it out of the resume checkpoint.
 	rhsBoo?    : boolean;    // What: Row Horizontal Scroll Boolean. Why: A target in a horizontally scrolling row isn't reached by vertical scrolling. How: This scrolls it into view horizontally once found.
@@ -570,10 +570,10 @@ type GtcProTyp = { actIdeStr : string, actStoObj : ActStoTyp, onBacTouFun? : ( c
  *   the click-guard nor treated as satisfying cirBoo/advCliStr, unlike
  *   cliSelStr (which ALSO counts as the step's own advancing click). For a
  *   real, repeatable action inside a cirBoo step that must stay genuinely
- *   usable without also counting as "the" advancing click, e.g. Re-roll inside
- *   the Pickers tour's Manual Generation step.
+ *   usable without also counting as "the" advancing click, e.g. "Re-Roll"
+ *   inside the Pickers tour's Manual Generation step.
  *
- * - `priStr` (String): The primary button's label; 'Done' finishes the tour
+ * - `priStr` (String): The primary button's label; "Done" finishes the tour
  *   instead of advancing.
  *
  * - `pulSelStr` (String): Optional; when set, the cirBoo pulse (the
@@ -893,7 +893,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 	 * elements. A pass-through click reaches its own real handler untouched:
 	 * the click-guard neither blocks it nor treats it as the step's advancing
 	 * click, unlike cliSelStr. Built for App Features' own manual-pick tour,
-	 * where Re-roll must stay genuinely usable without also counting as the
+	 * where "Re-Roll" must stay genuinely usable without also counting as the
 	 * step's own click.
 	 *
 	 * @author z4nta0 <https://github.com/z4nta0>
@@ -911,7 +911,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 	 *
 	*/
 
-	const isaPasFun = ( cliEveObj : MouseEvent ) => { // What: Is-A Pass-Through Function. Why: A step's optional cptSelStr names element(s) that should reach their OWN real click handler normally, unlike cliSelStr (which ALSO satisfies cirBoo and advances the tour): a pass-through click does neither, it is neither blocked nor treated as "the" action. How: This checks whether cliEveObj's own target sits inside any element matched by the current step's own cptSelStr; built for App Features' own manual-pick tour, where Re-roll needs to stay genuinely usable (a real re-roll, its own animation) without also counting as the step's advancing click the way clicking "Send to Today" does.
+	const isaPasFun = ( cliEveObj : MouseEvent ) => { // What: Is-A Pass-Through Function. Why: A step's optional cptSelStr names element(s) that should reach their OWN real click handler normally, unlike cliSelStr (which ALSO satisfies cirBoo and advances the tour): a pass-through click does neither, it is neither blocked nor treated as "the" action. How: This checks whether cliEveObj's own target sits inside any element matched by the current step's own cptSelStr; built for App Features' own manual-pick tour, where "Re-Roll" needs to stay genuinely usable (a real re-roll, its own animation) without also counting as the step's advancing click the way clicking "Send to Today" does.
 
 
 		const livSteObj = curSteRef.current; // What: Live Step Object. Why: The freshest step object must be read off the ref, not a stale render closure. How: This reads curSteRef.current directly.

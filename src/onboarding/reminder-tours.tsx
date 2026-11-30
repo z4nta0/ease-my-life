@@ -28,7 +28,7 @@ import type { TouSteTyp } from './tour-runner.tsx';     // What: Tour Step Type.
  *
  * @summary
  * Content for the two Reminders mini-tours ("Set up a one-time reminder" and
- * "Set up a recurring reminder"), launched by "Play" on their sample launcher
+ * "Set up a recurring reminder"), launched by Play on their sample launcher
  * cards on Today (see reminders-section.tsx's own RemCarCom, whose tutorial
  * card calls onPlaTutFun). Both share the same intro-modal structure and first
  * paragraph (FIR_PAR_ELE below); only the icon, title, and second paragraph

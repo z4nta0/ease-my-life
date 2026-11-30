@@ -347,7 +347,7 @@ function WelTouCom ( { actIdeStr, actStoObj, selTabFun, staAppObj } : WtcProTyp 
 	 *
 	*/
 
-	const skiEndFun = () => { // What: Skip End Function. Why: The intro modal's own Skip and the running tour's own Skip must both land on the tutorial checklist phase. How: This seeds the sample tasks hidden when missing, hides every sample picker and task, then finishes the tour.
+	const skiEndFun = () => { // What: Skip End Function. Why: The intro modal's own "Skip" and the running tour's own "Skip" must both land on the tutorial checklist phase. How: This seeds the sample tasks hidden when missing, hides every sample picker and task, then finishes the tour.
 
 
 		sedTasFun( staAppObj, actStoObj, true ); // What: Sample Tasks Seed Call. Why: A Skip before the Generate step has no sample reminders yet, and no review step remains for them to be visible during. How: This seeds the sample tasks whenever none of them already exist, always hidden.
@@ -531,7 +531,7 @@ function WelTouCom ( { actIdeStr, actStoObj, selTabFun, staAppObj } : WtcProTyp 
 	 * through, not whatever the checklist phase (tutorial cards, Page Tours)
 	 * left behind from having reached the end. Going back to the Generate
 	 * step also removes the sample reminders and clears Today, since that
-	 * step's own runFun adds them again on its next Next.
+	 * step's own runFun adds them again on its next "Next".
 	 *
 	 * Skipped entirely during a replay (onbStaObj.dismissed): those samples
 	 * are the ORIGINAL ones from the user's first-ever onboarding, already
@@ -563,10 +563,10 @@ function WelTouCom ( { actIdeStr, actStoObj, selTabFun, staAppObj } : WtcProTyp 
 
 
 
-		if ( tarSteNum === 1 ) { // What: Generate Step Target Check. Why: Sample REMINDERS do not exist yet the very first time the Generate step shows, since its own runFun only adds them once its Next actually fires. How: This branch fully removes them instead of hiding them, since a hidden sample would make tutProFun (onboarding-checklist.ts) report a tutorial still in progress.
+		if ( tarSteNum === 1 ) { // What: Generate Step Target Check. Why: Sample REMINDERS do not exist yet the very first time the Generate step shows, since its own runFun only adds them once its "Next" actually fires. How: This branch fully removes them instead of hiding them, since a hidden sample would make tutProFun (onboarding-checklist.ts) report a tutorial still in progress.
 
 
-			ONB_TAS_ARR.forEach( ( curTasObj ) => actStoObj.delTasFun( curTasObj.id ) ); // What: Sample Task Remove Call. Why: Safe to fully delete, since the Generate step's own forward runFun re-adds them exactly as before the moment Next fires again. How: This removes every ONB_TAS_ARR entry's own ID from state.tasks.
+			ONB_TAS_ARR.forEach( ( curTasObj ) => actStoObj.delTasFun( curTasObj.id ) ); // What: Sample Task Remove Call. Why: Safe to fully delete, since the Generate step's own forward runFun re-adds them exactly as before the moment "Next" fires again. How: This removes every ONB_TAS_ARR entry's own ID from state.tasks.
 
 			actStoObj.cleEntFun(); // What: Today Entries Clear Call. Why: The picker list should again look like nothing has been generated yet. How: This clears whatever entries currently sit on Today.
 

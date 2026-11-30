@@ -313,7 +313,7 @@ const CRE_STE_OBJ = { // What: Create Step Object. Why: This step highlights the
 
 
 	bacBoo : true,                                    // What: Back Boolean. Why: The user should always be able to return to the previous, Save step. How: GuiTouCom shows its own "Back" button whenever this is true.
-	cirBoo : true,                                    // What: Click-Is-Required Boolean. Why: The real click both creates the picker and ends the tour, so the tour must not advance on its own before that click happens. How: GuiTouCom disables Next and only advances once the real target is clicked.
+	cirBoo : true,                                    // What: Click-Is-Required Boolean. Why: The real click both creates the picker and ends the tour, so the tour must not advance on its own before that click happens. How: GuiTouCom disables "Next" and only advances once the real target is clicked.
 	priStr : 'Done',                                  // What: Primary String. Why: This is every picker tutorial's own last step, so its main action finishes the tour instead of advancing. How: GuiTouCom reads a 'Done' priStr as the signal to call onFinTouFun instead of moving to a next step.
 	resBoo : false,                                   // What: Resumable Boolean. Why: This step's own target only exists because earlier clicks already opened the form, which a reload does not survive. How: GuiTouCom's own resume-persist effect never checkpoints a step whose resBoo is false.
 	selStr : '[data-element-name-hook~="forCreBut"]', // What: Selector String. Why: This step highlights the real "Create Picker" button. How: GuiTouCom spotlights whatever this selector matches.
@@ -389,7 +389,7 @@ const ITE_STE_OBJ = { // What: Items Step Object. Why: This step highlights the 
 
 
 	bacBoo : true,                                    // What: Back Boolean. Why: The user should always be able to return to the previous, mode-selection step. How: GuiTouCom shows its own "Back" button whenever this is true.
-	cirBoo : true,                                    // What: Click-Is-Required Boolean. Why: The click itself is the thing being taught, not just a gate. How: GuiTouCom disables Next and only advances once the real target is clicked.
+	cirBoo : true,                                    // What: Click-Is-Required Boolean. Why: The click itself is the thing being taught, not just a gate. How: GuiTouCom disables "Next" and only advances once the real target is clicked.
 	priStr : 'Next',                                  // What: Primary String. Why: This step's own coach card needs a label for its main action button. How: GuiTouCom renders this as the button's own visible text.
 	resBoo : false,                                   // What: Resumable Boolean. Why: This step's own target only exists because Step 2's own click already opened the form, which a reload does not survive. How: GuiTouCom's own resume-persist effect never checkpoints a step whose resBoo is false.
 	selStr : '[data-element-name-hook~="forNexBut"]', // What: Selector String. Why: This step highlights the real "Add Items" button. How: GuiTouCom spotlights whatever this selector matches.
@@ -463,9 +463,9 @@ const NAM_STE_OBJ = { // What: Name Step Object. Why: This step highlights the c
  *
  * @summary
  * Step 1 is identical for every picker tutorial: just the Pickers nav button
- * itself, cirBoo so Next stays disabled and the user has to actually click the
- * real icon to advance. Body copy is kept in sync with the Pickers page tour's
- * own Step 1 (NAV_TAR_OBJ.picker plus its own buiTs1Fun suffix, see
+ * itself, cirBoo so "Next" stays disabled and the user has to actually click
+ * the real icon to advance. Body copy is kept in sync with the Pickers page
+ * tour's own Step 1 (NAV_TAR_OBJ.picker plus its own buiTs1Fun suffix, see
  * onboarding/page-steps.tsx) by explicit request; the step still has to stay
  * on Today (tabStr: 'today') rather than pre-navigating, so there is something
  * left for the user's own click to do. Only the copy is shared, not the step
@@ -479,7 +479,7 @@ const NAV_STE_OBJ = { // What: Nav Step Object. Why: Every picker tutorial's own
 
 
 	bacBoo : false,                            // What: Back Boolean. Why: This is every picker tutorial's own very first step, so there is nothing to go back to. How: GuiTouCom hides its own "Back" button whenever this is false.
-	cirBoo : true,                             // What: Click-Is-Required Boolean. Why: The click itself is the thing being taught, not just a gate. How: GuiTouCom disables Next and only advances once the real target is clicked.
+	cirBoo : true,                             // What: Click-Is-Required Boolean. Why: The click itself is the thing being taught, not just a gate. How: GuiTouCom disables "Next" and only advances once the real target is clicked.
 	priStr : 'Next',                           // What: Primary String. Why: This step's own coach card needs a label for its main action button. How: GuiTouCom renders this as the button's own visible text.
 	selStr : '[data-tab-button-key="picker"]', // What: Selector String. Why: This step highlights the real Pickers nav button. How: GuiTouCom spotlights whatever this selector matches.
 	tabStr : 'today',                          // What: Tab String. Why: GuiTouCom needs to know which app tab this step's own target lives on. How: This is read by GuiTouCom's own tab-sync effect.
@@ -513,7 +513,7 @@ const SAV_STE_OBJ = { // What: Save Step Object. Why: This step highlights the i
 
 
 	bacBoo : true,                                    // What: Back Boolean. Why: The user should always be able to return to the previous step. How: GuiTouCom shows its own "Back" button whenever this is true.
-	cirBoo : true,                                    // What: Click-Is-Required Boolean. Why: The click itself is the thing being taught, not just a gate. How: GuiTouCom disables Next and only advances once the real target is clicked.
+	cirBoo : true,                                    // What: Click-Is-Required Boolean. Why: The click itself is the thing being taught, not just a gate. How: GuiTouCom disables "Next" and only advances once the real target is clicked.
 	priStr : 'Next',                                  // What: Primary String. Why: This step's own coach card needs a label for its main action button. How: GuiTouCom renders this as the button's own visible text.
 	resBoo : false,                                   // What: Resumable Boolean. Why: This step's own target only exists because earlier clicks already opened the form, its Items sub-step, and this item's own inline editor, which a reload does not survive. How: GuiTouCom's own resume-persist effect never checkpoints a step whose resBoo is false.
 	selStr : '[data-element-name-hook~="iteSavBut"]', // What: Selector String. Why: This step highlights the real "Save" button. How: GuiTouCom spotlights whatever this selector matches.
@@ -606,7 +606,7 @@ const buiAddFun = ( picIdeStr : string ) : TouSteTyp => ({ // What: Build Add Fu
 
 
 	bacBoo : true,                                    // What: Back Boolean. Why: The user should always be able to return to the previous, "Add Items" step. How: GuiTouCom shows its own "Back" button whenever this is true.
-	cirBoo : true,                                    // What: Click-Is-Required Boolean. Why: The click itself is the thing being taught, not just a gate. How: GuiTouCom disables Next and only advances once the real target is clicked.
+	cirBoo : true,                                    // What: Click-Is-Required Boolean. Why: The click itself is the thing being taught, not just a gate. How: GuiTouCom disables "Next" and only advances once the real target is clicked.
 	priStr : 'Next',                                  // What: Primary String. Why: This step's own coach card needs a label for its main action button. How: GuiTouCom renders this as the button's own visible text.
 	resBoo : false,                                   // What: Resumable Boolean. Why: This step's own target only exists because earlier clicks already opened the form and its Items sub-step, which a reload does not survive. How: GuiTouCom's own resume-persist effect never checkpoints a step whose resBoo is false.
 	selStr : '[data-element-name-hook~="iteAddBut"]', // What: Selector String. Why: This step highlights the real "+ Add Item" button. How: GuiTouCom spotlights whatever this selector matches.
@@ -830,7 +830,7 @@ const buiNewFun = ( picIdeStr : string, staAppObj : StaAppTyp ) : TouSteTyp => (
 
 
 	bacBoo : true,                                                                                // What: Back Boolean. Why: The user should always be able to return to the previous, Pickers-nav step. How: GuiTouCom shows its own "Back" button whenever this is true.
-	cirBoo : true,                                                                                // What: Click-Is-Required Boolean. Why: The click itself is the thing being taught, not just a gate. How: GuiTouCom disables Next and only advances once the real target is clicked.
+	cirBoo : true,                                                                                // What: Click-Is-Required Boolean. Why: The click itself is the thing being taught, not just a gate. How: GuiTouCom disables "Next" and only advances once the real target is clicked.
 	priStr : 'Next',                                                                              // What: Primary String. Why: This step's own coach card needs a label for its main action button. How: GuiTouCom renders this as the button's own visible text.
 	selStr : ':is([data-element-name-hook~="picAddBut"], [data-element-name-hook~="picAddSpa"])', // What: Selector String. Why: This step highlights the real "+ Add New Picker" tab. How: GuiTouCom spotlights whatever this selector matches.
 	sttBoo : true,                                                                                // What: Scroll-To-Top Boolean. Why: This step's own target sits at the top of the Pickers page. How: GuiTouCom scrolls all the way to 0 for this step instead of just nudging the target into view.

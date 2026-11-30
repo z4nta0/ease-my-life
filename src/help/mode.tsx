@@ -457,7 +457,7 @@ function HelOveCom ( { actModBoo, helIteArr, onCloAllFun } : HocProTyp ) : React
 
 
 
-			if ( curIteObj.mulBoo ) { // What: Per Element Branch. Why: Some items (every group's own Log button, say) need one badge per matched element instead of unioning them into one. How: This gives each matched element its own synthesized sub-ID and its own independently-clipped rect.
+			if ( curIteObj.mulBoo ) { // What: Per Element Branch. Why: Some items (every group's own "Log" button, say) need one badge per matched element instead of unioning them into one. How: This gives each matched element its own synthesized sub-ID and its own independently-clipped rect.
 
 
 				tarEleArr.forEach( ( curTarEle, curIndNum ) => { // What: Per Element Loop. Why: Every one of this item's own matched elements needs its own rect computed and stored under its own sub-ID. How: This walks tarEleArr, writing one nexMapObj entry per element.

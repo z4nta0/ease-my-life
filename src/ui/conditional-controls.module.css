@@ -11,7 +11,7 @@
  * layVarStr='inline' adds the conConDiv--inline modifier and lays every field
  * out as a full-bleed row with hairline dividers. Its states key off
  * presence-only data attributes or the aria attributes its elements carry,
- * such as the Active switch's aria-checked.
+ * such as the "Active" switch's aria-checked.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -600,7 +600,7 @@
 
 
 }
-.conConDiv--inline > .typGroDiv > .conTypDiv:last-child .ediRowDiv { /* What: Editor Row Div In Last Conditional Type Div In Type Group Div In Conditional Controls Div Inline. Why: The standalone Active row doubles its bottom hairline against the footer's top one, like the other Data editors. How: This adds a bottom hairline. */
+.conConDiv--inline > .typGroDiv > .conTypDiv:last-child .ediRowDiv { /* What: Editor Row Div In Last Conditional Type Div In Type Group Div In Conditional Controls Div Inline. Why: The standalone "Active" row doubles its bottom hairline against the footer's top one, like the other Data editors. How: This adds a bottom hairline. */
 
 
 	border-bottom : var( --bor-wid-sma ) solid var( --bor-mai-col ); /* Border Width Small ~= 0.499px, Border Main Color = oklch( 0.91 0.005 240 ) */

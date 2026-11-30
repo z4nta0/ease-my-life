@@ -149,7 +149,7 @@ test( 'a picker name typed as markup is tidied and shows as text', async ( { pag
 
 	await carSecLoc.locator( '[data-element-name-hook~="basNamInp"]' ).fill( INJ_PAY_STR ); // What: Name Fill Call. Why: The payload is typed where a name goes. How: This fills the name field.
 
-	await carSecLoc.locator( '[data-element-name-hook~="picFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Save' } ).click(); // What: Save Click Call. Why: Save commits the draft. How: This clicks it.
+	await carSecLoc.locator( '[data-element-name-hook~="picFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Save' } ).click(); // What: Save Click Call. Why: "Save" commits the draft. How: This clicks it.
 
 
 	const savStaObj = await waiStaFun( curPagObj, ( staAppObj ) => staAppObj.pickers.some( ( curPicObj ) => /onerror/i.test( curPicObj.name ) ), 'picker name saved' ); // What: Saved State Object. Why: The name is checked once saved, in whatever form the app tidied it to. How: This waits for a picker whose name holds the payload's words.

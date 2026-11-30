@@ -116,7 +116,7 @@ test( 'a pool item can be edited and deleted', async ( { page : curPagObj } ) =>
 
 	await curPagObj.locator( '[data-element-name-hook~="lisIteDiv"] [data-element-name-hook~="rowNamInp"]' ).first().fill( 'Pool Renamed' ); // What: Rename Fill Call. Why: The draft takes the new name. How: This types it.
 
-	await curPagObj.locator( '[data-element-name-hook~="iteSavBut"]' ).first().click(); // What: Save Click Call. Why: Save commits the draft. How: This clicks it.
+	await curPagObj.locator( '[data-element-name-hook~="iteSavBut"]' ).first().click(); // What: Save Click Call. Why: "Save" commits the draft. How: This clicks it.
 
 
 	const renStaObj = await waiStaFun( curPagObj, ( staAppObj ) => staAppObj.items.some( ( curIteObj ) => curIteObj.name === 'Pool Renamed' ), 'pool rename saved' ); // What: Renamed State Object. Why: The rename must reach storage. How: This waits for it.

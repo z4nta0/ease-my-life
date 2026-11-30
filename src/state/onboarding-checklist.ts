@@ -243,9 +243,9 @@ function othRmnFun ( appStaObj : StaAppTyp ) : number { return CHE_IDE_ARR.filte
  *
  * Checks actual EXISTENCE in appStaObj.pickers, not checklist status: a
  * picker's own checklist entry can go from 'finished' back to unresolved (an
- * uncheck) or to 'cancelled'/'skipped' (an X, or Skip on a replay) without the
- * real picker it already created ever being deleted (see store.ts's addPicFun
- * replaceId comment).
+ * uncheck) or to 'cancelled'/'skipped' (an X, or "Skip" on a replay)
+ * without the real picker it already created ever being deleted (see
+ * store.ts's addPicFun replaceId comment).
  *
  * Counts hidden ones too: a picker created while the mini-tour
  * checklist is still up stays hidden only until the closing Generate

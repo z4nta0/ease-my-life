@@ -1393,7 +1393,7 @@ const buiTesFun = ( pagIdeStr : string, actStoObj : ActStoTyp ) : TouSteTyp[] =>
 
 
 
-				forNamFun( actStoObj ); // What: Force Name Call. Why: The click above (and Done's own blur race) might still leave the group's real name overwritten. How: This forces the real pgtNamStr back, one p01 duration step after this fires.
+				forNamFun( actStoObj ); // What: Force Name Call. Why: The click above (and the "Done" button's own blur race) might still leave the group's real name overwritten. How: This forces the real pgtNamStr back, one p01 duration step after this fires.
 
 
 			}
