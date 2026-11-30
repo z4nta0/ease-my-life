@@ -363,7 +363,7 @@ const PIC_HEL_ARR : HelIteTyp[] = [ // What: Picker Help Array. Why: This is the
 
 	},
 
-	{ // What: Cancel / Save Help Item. Why: This is the on-demand help tip for the Cancel / Save element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // Unlike Today/Data, the Delete button is CSS-hidden here (the lisIteDiv wrapper sets --ent-del-dis : none), deleting an existing item stays solely the pool row's own trash icon + confirm flow on this tab, so the copy only covers Cancel/Save.
+	{ // What: Cancel / Save Help Item. Why: This is the on-demand help tip for the Cancel / Save element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // Unlike Today/Data, the "Delete" button is CSS-hidden here (the lisIteDiv wrapper sets --ent-del-dis : none), deleting an existing item stays solely the pool row's own trash icon + confirm flow on this tab, so the copy only covers "Cancel" and "Save".
 
 
 		ideStr : 'itemFoot',

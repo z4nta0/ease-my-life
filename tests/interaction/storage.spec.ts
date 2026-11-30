@@ -89,7 +89,7 @@ let errMesArr : string[] = []; // What: Error Message Array. Why: Each test's pa
  *
 */
 
-const addHolFun = async ( curPagObj : Page, holNamStr : string ) : Promise< void > => { // What: Add Holiday Function. Why: Both flows add a holiday during a faulty launch. How: This fills the add form, clicks Add, and waits for the mirror.
+const addHolFun = async ( curPagObj : Page, holNamStr : string ) : Promise< void > => { // What: Add Holiday Function. Why: Both flows add a holiday during a faulty launch. How: This fills the add form, clicks "Add", and waits for the mirror.
 
 
 	await selTabFun( curPagObj, 'settings' ); // What: Tab Switch Call. Why: The holiday form is on the Settings tab. How: This switches to it.

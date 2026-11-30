@@ -3,7 +3,7 @@
 
 // #region Imports
 
-import { ideMakFun } from '../utils/sequence-id.ts'; // What: Identifier Make Function. Why: Each pick-log row ID joins a time stamp and a counter of this file's own. How: This makes newLogFun once, in Module State.
+import { ideMakFun } from '../utils/sequence-id.ts'; // What: Identifier Make Function. Why: Each pick-log row ID joins a timestamp and a counter of this file's own. How: This makes newLogFun once, in Module State.
 import { isoDayFun } from '../utils/date.ts';        // What: ISO Day Function. Why: Dates are stored and compared as local-calendar YYYY-MM-DD keys. How: This formats a Date (or now) as that key.
 
 

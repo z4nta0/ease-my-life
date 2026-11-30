@@ -645,10 +645,10 @@ const TOD_TAR_OBJ = { // What: Today Target Object. Why: buiTesFun below spreads
  * pgtNamStr = Page-Tours Name String
  *
  * @summary
- * The Page Tours group's real name, captured by the gghObj step's runFun as
- * it opens the rename input the rgiObj step highlights, off the rename
- * button's own aria-label ("Rename group {name}") before it disappears behind
- * the input. Lets a Back to the gghObj step reset the input to a genuine no-op
+ * The Page Tours group's real name, captured by the gghObj step's runFun as it
+ * opens the rename input the rgiObj step highlights, off the rename button's
+ * own aria-label ("Rename group {name}") before it disappears behind the
+ * input. Lets a "Back" to the gghObj step reset the input to a genuine no-op
  * edit (draft === name) rather than an actual rename, without this module
  * otherwise needing to know the live app state (buiTesFun and forNamFun are
  * passed `actStoObj`, not `staAppObj`, for this purpose).
@@ -744,9 +744,9 @@ const buiTs1Fun = ( pagKeyStr : string, runSteFun? : () => void, priButStr : str
  * canRenFun = Cancel Rename Function
  *
  * @summary
- * Discards a typed rename WITHOUT exiting Edit Mode, used only for a Back to
+ * Discards a typed rename WITHOUT exiting Edit Mode, used only for a "Back" to
  * the gghObj step, which needs Edit Mode to stay on (the rgiObj step's own
- * Done doesn't need this at all, see forNamFun below for why). Resets the
+ * "Done" doesn't need this at all, see forNamFun below for why). Resets the
  * input's value back to its real name first so the blur that follows reads as
  * a NO-OP commit (see group-header.tsx's GroHeaCom: cmtEdiFun only calls
  * onRenGroFun when the draft differs from the name prop) instead of an actual
@@ -762,9 +762,9 @@ const buiTs1Fun = ( pagKeyStr : string, runSteFun? : () => void, priButStr : str
  * the pre-reset, still-typed draft, and genuinely renames the group for real.
  * This is not hypothetical: it's exactly how an earlier version of this
  * function (calling blur() synchronously right after dispatch) shipped and
- * broke, Done appeared to discard the rename but actually committed it, then a
- * later run of this same tour could never find "Rename group Page Tours" again
- * since the group's real name no longer matched.
+ * broke, "Done" appeared to discard the rename but actually committed it, then
+ * a later run of this same tour could never find "Rename group Page Tours"
+ * again since the group's real name no longer matched.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -809,9 +809,9 @@ const canRenFun = () : void => { // What: Cancel Rename Function. Why: A Back ou
  * forNamFun = Force Name Function
  *
  * @summary
- * Forces the real Page Tours name back, used wherever a click (Done, Back,
- * Skip) might have blurred a still-open, typed-in rename input a tick earlier,
- * see each call site's own comment for that race. Deferred a full p01
+ * Forces the real Page Tours name back, used wherever a click ("Done", "Back",
+ * "Skip") might have blurred a still-open, typed-in rename input a tick
+ * earlier, see each call site's own comment for that race. Deferred a full p01
  * duration step (about 209ms), NOT just a frame: GroHeaCom's own
  * blur-triggered cmtEdiFun doesn't call onRenGroFun synchronously either, it
  * defers to its OWN setTimeout of its base duration step (about 158ms, the

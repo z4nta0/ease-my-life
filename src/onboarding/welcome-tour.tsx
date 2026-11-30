@@ -16,7 +16,7 @@ import { ONB_SPI_ARR } from '../state/onboarding-seed-data.ts'; // What: Onboard
 import { ONB_STI_ARR } from '../state/onboarding-seed-data.ts'; // What: Onboarding Sample-Task-Identifiers Array. Why: The tour needs to recognize its own sample reminders by ID, so a Replay never seeds duplicates. How: This is checked before ever calling actStoObj.addTasFun below.
 import { ONB_TAS_ARR } from '../state/onboarding-seed-data.ts'; // What: Onboarding Task Array. Why: This is the sample-reminder pool seeded alongside the sample pickers. How: This is spread into actStoObj.addTasFun by sedTasFun, and its IDs are read where the samples are hidden, unhidden, or removed below.
 import { scrBehFun   } from '../utils/motion.ts';               // What: Scroll Behavior Function. Why: The Account section scroll here should jump instead of glide for a user who prefers reduced motion. How: This is called for that scroll's behavior in onRetUsrFun below.
-import { todTopFun   } from './tour-runner.tsx';                // What: Today Top Function. Why: Skipping the Welcome Tour should always land back on a pristine, top-scrolled Today, same as the guided tour's own Skip/Done paths. How: This is called from the intro modal's own onSkiTouFun handler below.
+import { todTopFun   } from './tour-runner.tsx';                // What: Today Top Function. Why: Skipping the Welcome Tour should always land back on a pristine, top-scrolled Today, same as the guided tour's own "Skip" and "Done" paths. How: This is called from the intro modal's own onSkiTouFun handler below.
 
 
 import type { ActStoTyp } from '../state/store.ts';     // What: Action Store Type. Why: The tour changes state through the store's actions. How: This types its actStoObj.
@@ -247,8 +247,8 @@ function WelTouCom ( { actIdeStr, actStoObj, selTabFun, staAppObj } : WtcProTyp 
 	 * finTouFun = Finish Tour Function
 	 *
 	 * @summary
-	 * Ends the Welcome Tour however it ends: Skip on the intro modal, the
-	 * coach card's own Done, or GuiTouCom's not-found watchdog. It flips the
+	 * Ends the Welcome Tour however it ends: "Skip" on the intro modal, the
+	 * coach card's own "Done", or GuiTouCom's not-found watchdog. It flips the
 	 * tour's own phase to 'off', so nothing from this tour renders any more,
 	 * and clears the shared bus's prePayObj field, so a prefill staged by an
 	 * earlier step can never leak into the picker form afterward.
@@ -402,7 +402,7 @@ function WelTouCom ( { actIdeStr, actStoObj, selTabFun, staAppObj } : WtcProTyp 
 		{ // What: Generate Step Object. Why: This is the step that actually produces (or reviews) a real Today list, seeding the sample reminders and running the real generator alongside the tour's own "do it yourself" fallback path. How: This targets whichever of genLisBut, genLisSpa, or genConDiv currently exists, and its own runFun() below both triggers generation and seeds the sample reminders.
 
 
-			advCliStr : '[data-element-name-hook~="genConBut"]', // What: Advance Click String. Why: Confirming the real Regenerate flow (the "do it yourself" path this step's own body text offers) is functionally the same action Next's own runFun() performs below via window.__emlGenerate(), and the real genLisFun call is reentrancy-guarded (see tab-today.tsx's own genBusRef), so whichever of the two fires first wins and the other becomes a harmless no-op. How: A real click landing on genConBut is treated exactly like clicking "Next", runFun() included.
+			advCliStr : '[data-element-name-hook~="genConBut"]', // What: Advance Click String. Why: Confirming the real Regenerate flow (the "do it yourself" path this step's own body text offers) is functionally the same action the "Next" button's own runFun() performs below via window.__emlGenerate(), and the real genLisFun call is reentrancy-guarded (see tab-today.tsx's own genBusRef), so whichever of the two fires first wins and the other becomes a harmless no-op. How: A real click landing on genConBut is treated exactly like clicking "Next", runFun() included.
 			bacBoo    : true,                                    // What: Back Boolean. Why: The user should always be able to return to the previous, Today-orientation step. How: GuiTouCom shows its own Back button whenever this is true.
 			priStr    : 'Next',                                  // What: Primary String. Why: This step's own coach card needs a label for its main action button. How: GuiTouCom renders this as the button's own visible text.
 			tabStr    : 'today',                                 // What: Tab String. Why: GuiTouCom needs to know which app tab this step's own target lives on. How: This is read by GuiTouCom's own tab-sync effect.
@@ -669,7 +669,7 @@ function WelTouCom ( { actIdeStr, actStoObj, selTabFun, staAppObj } : WtcProTyp 
 
 					skiEndFun(); // What: Skip End Call. Why: Skipping from the modal must reach the tutorial checklist phase, the same as skipping from inside the tour. How: This seeds and hides the samples, then finishes the tour.
 
-					todTopFun( actIdeStr, selTabFun ); // What: Today Landing Call. Why: Skipping should always land back on a pristine, top-scrolled Today, same as the guided tour's own Skip/Done paths. How: This switches to Today if needed and scrolls both the app's own scroller and the window to 0.
+					todTopFun( actIdeStr, selTabFun ); // What: Today Landing Call. Why: Skipping should always land back on a pristine, top-scrolled Today, same as the guided tour's own "Skip" and "Done" paths. How: This switches to Today if needed and scrolls both the app's own scroller and the window to 0.
 
 
 				} }

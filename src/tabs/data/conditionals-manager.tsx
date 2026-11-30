@@ -173,7 +173,7 @@ type CecProTyp = { actStoObj : ActStoTyp, conDraObj : Partial< ConRcdTyp >, curC
 function ConEdiCom ( { actStoObj, conDraObj, curConObj, isaNewBoo, namErrStr, onCloEdiFun, onDelConFun, onDisDraFun, onSavNewFun, setConDraObj, tidNamStr } : CecProTyp ) : React.JSX.Element {
 
 
-	const [ conDelBoo, setConDelBoo ] = React.useState( false ); // What: Confirm Delete Boolean And Setter. Why: Deleting an existing conditional needs an inline confirm step before it actually happens. How: This is flipped true by the Delete button and read below to swap in the confirm row.
+	const [ conDelBoo, setConDelBoo ] = React.useState( false ); // What: Confirm Delete Boolean And Setter. Why: Deleting an existing conditional needs an inline confirm step before it actually happens. How: This is flipped true by the "Delete" button and read below to swap in the confirm row.
 
 
 
@@ -307,7 +307,7 @@ function ConEdiCom ( { actStoObj, conDraObj, curConObj, isaNewBoo, namErrStr, on
 						>{ /* What: Footer Row Div Element. Why: "Delete" (left, existing conditionals only) and "Cancel"/"Save" (right) both belong in the same footer row. How: This conditionally renders the "Delete" ButBasCom, then the fooRigDiv div below. */ }
 
 
-							{ !isaNewBoo && ( // What: Existing Conditional Check. Why: A brand-new conditional has nothing saved to delete. How: This renders the Delete button only while isaNewBoo is false.
+							{ !isaNewBoo && ( // What: Existing Conditional Check. Why: A brand-new conditional has nothing saved to delete. How: This renders the "Delete" button only while isaNewBoo is false.
 
 
 								<ButBasCom
@@ -382,7 +382,7 @@ type CmcProTyp = { actStoObj : ActStoTyp, staAppObj : StaAppTyp }; // What: Cond
  *
  * @summary
  * Lists every conditional as a collapsible card whose body is ConEdiCom. Edits
- * stay in a draft until Save (updConFun) or the row's chevron keeps them. A
+ * stay in a draft until "Save" (updConFun) or the row's chevron keeps them. A
  * brand-new conditional is held LOCALLY (not written to the store) until Save,
  * so a reload or tab-switch mid-create discards it, mirroring the "nothing
  * committed until Save" contract of TabDatCom's own new-picker draft flow.
@@ -995,7 +995,7 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 
 							data-element-name-hook='rowAddBut'
 
-							onClick={ () => { // What: On Click Handler. Why: Adding a conditional starts a local-only draft that nothing else sees until Save. How: This builds a draft with a fresh ID, then holds it as pending, as the editor draft, and as the open row.
+							onClick={ () => { // What: On Click Handler. Why: Adding a conditional starts a local-only draft that nothing else sees until "Save". How: This builds a draft with a fresh ID, then holds it as pending, as the editor draft, and as the open row.
 
 
 								if ( penConObj ) return; // What: One Draft Guard. Why: Only one brand-new conditional can be in progress at a time. How: This bails out of the click entirely while penConObj already holds one.
@@ -1014,7 +1014,7 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 
 								// #region Draft State Staging
 
-								setPenConObj( nexDraObj ); // What: Pending Set Call. Why: This is held locally, not written to the store, until Save. How: This sets penConObj to nexDraObj.
+								setPenConObj( nexDraObj ); // What: Pending Set Call. Why: This is held locally, not written to the store, until "Save". How: This sets penConObj to nexDraObj.
 
 								setConDraObj( nexDraObj ); // What: Draft Set Call. Why: The editor below needs the same object as its own in-progress draft. How: This sets conDraObj to the same nexDraObj.
 

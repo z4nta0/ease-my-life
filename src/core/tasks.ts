@@ -383,7 +383,7 @@ const intCouFun = ( tasRcdObj : TasRcdTyp ) : number => Math.max( 1, tasRcdObj.i
  *
 */
 
-function isaDonFun ( tasRcdObj : TasRcdTyp, cheDatObj : Date = new Date() ) : boolean { return !!tasRcdObj.lastDone && tasRcdObj.lastDone === isoDayFun( cheDatObj ); } // What: Is-A Done Body. Why: A single boolean answer is easier to use than lastDone's own raw string. How: This compares tasRcdObj's own lastDone against cheDatObj's own iso string.
+function isaDonFun ( tasRcdObj : TasRcdTyp, cheDatObj : Date = new Date() ) : boolean { return !!tasRcdObj.lastDone && tasRcdObj.lastDone === isoDayFun( cheDatObj ); } // What: Is-A Done Body. Why: A single boolean answer is easier to use than lastDone's own raw string. How: This compares tasRcdObj's own lastDone against cheDatObj's own ISO string.
 
 // #endregion isaDonFun
 
@@ -743,8 +743,8 @@ const isaWkdFun = ( dowSetArr : number[] ) : boolean => { // What: Is-A Weekend 
  * sumTasFun = Summary Task Function
  *
  * @summary
- * Short human label for a task/reminder's own schedule, e.g. 'Every
- * Tuesday', 'Monthly · 3rd'.
+ * Short human label for a task/reminder's own schedule, e.g. "Every
+ * Tuesday", "Monthly · 3rd".
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
