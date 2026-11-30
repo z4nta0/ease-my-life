@@ -53,8 +53,9 @@ type FbcProTyp = { isaDisBoo : boolean, labTexStr : string, onFilActFun : () => 
  *                            charge).
  * @param props.labTexStr   - Label Text String: The button's own visible text
  *                            (e.g. "Refill").
- * @param props.onFilActFun - On Fill Action Function: The real Fill/Refill
- *                            action, called once the disabled guard passes.
+ * @param props.onFilActFun - On Fill Action Function: The real
+ *                            "Fill"/"Refill" action, called once the
+ *                            disabled guard passes.
  *
  * @returns The lever rendered as a ButBasCom, with its own spin-on-click
  *          behavior layered on top.

@@ -470,7 +470,7 @@ function IcoSetCom ( { className, icoKeyStr, strWidNum = 2 } : IecProTyp ) : Rea
 
 	};
 
-	const icoShaEle = isePatObj[ icoKeyStr ]; // What: Icon Shape Element. Why: This is the single shape the svg below actually renders. How: This reads isePatObj's own entry for icoKeyStr.
+	const icoShaEle = isePatObj[ icoKeyStr ]; // What: Icon Shape Element. Why: This is the single shape the SVG below actually renders. How: This reads isePatObj's own entry for icoKeyStr.
 
 
 

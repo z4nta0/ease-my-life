@@ -489,7 +489,7 @@ function PicAniCom ( { repTokNum, styKeyStr } : PacProTyp ) : React.JSX.Element 
 		<div className={ cssModObj.aniStaDiv }>{ /* What: Animation Stage Div Element. Why: This is PicAniCom's own root element, which centers its content in a stage with a fixed minimum height. How: This renders either the live PicStrCom cycle or a static fallback, based on whether "Preview" has been pressed. */ }
 
 
-			{ repTokNum > 0 ? ( // What: Play Pressed Check. Why: The real cycle animation should only mount once the user has actually pressed "Preview" at least once. How: This renders PicStrCom while repTokNum is greater than 0, a static preview of the landing candidate's own name otherwise.
+			{ repTokNum > 0 ? ( // What: Preview Pressed Check. Why: The real cycle animation should only mount once the user has actually pressed "Preview" at least once. How: This renders PicStrCom while repTokNum is greater than 0, a static preview of the landing candidate's own name otherwise.
 
 
 				<PicStrCom

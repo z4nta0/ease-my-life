@@ -6,7 +6,7 @@
  *
  * @summary
  * Styles for the Day Log, the per-group "what did the generator do today"
- * audit panel: the Log chip in a group header, and the panel itself with its
+ * audit panel: the "Log" chip in a group header, and the panel itself with its
  * parts, such as its icon key. The body holds either the reminders table or,
  * for a picker group, a Conditionals block and one block per picker, each a
  * table of items with columns such as the value at generation. Its states key
@@ -24,7 +24,7 @@
 
 /* #region logChiBut */
 
-.logChiBut { /* What: Log Chip Button. Why: The Log toggle sits in a group header as a small mono pill. How: This draws an outlined pill with its icon and label that fades between colors, and eases its press and focus ring. */
+.logChiBut { /* What: Log Chip Button. Why: The "Log" toggle sits in a group header as a small mono pill. How: This draws an outlined pill with its icon and label that fades between colors, and eases its press and focus ring. */
 
 
 	align-items    : center;

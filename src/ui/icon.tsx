@@ -120,7 +120,7 @@ const IcoSvgCom = ( { className, icoNamStr, sizSteStr = 'p01' } : IscProTyp ) : 
 		>{ /* What: Icon SVG Element. Why: This is IcoSvgCom's own single rendered element, sized and stroked identically for every glyph. How: This renders whichever shape icoPatObj[ icoNamStr ] resolves to. */ }
 
 
-			{ icoPatObj[ icoNamStr ] }{ /* What: Icon Shape Lookup. Why: The svg's only content is the one glyph this icon name maps to. How: This reads icoNamStr's own entry out of icoPatObj. */ }
+			{ icoPatObj[ icoNamStr ] }{ /* What: Icon Shape Lookup. Why: The SVG's only content is the one glyph this icon name maps to. How: This reads icoNamStr's own entry out of icoPatObj. */ }
 
 
 		</svg>

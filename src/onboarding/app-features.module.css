@@ -15,7 +15,7 @@
 
 
 
-.helIcoSpa { /* What: Help Icon Span. Why: The highlight tutorial's intro modal needs an icon that reads as the help button, and the modal's icon box only sizes real svg icons. How: This fills the icon box with a circled "i" in the help button's style. */
+.helIcoSpa { /* What: Help Icon Span. Why: The highlight tutorial's intro modal needs an icon that reads as the help button, and the modal's icon box only sizes real SVG icons. How: This fills the icon box with a circled "i" in the help button's style. */
 
 
 	align-items     : center;

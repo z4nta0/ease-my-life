@@ -121,7 +121,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 	const [ busPicBoo, setBusPicBoo ] = React.useState( false );                    // What: Busy Picking Boolean And Setter. Why: The "Pick One" button must disable itself and show a busy label while the cycle animation is actually running. How: This is set true by runPicFun and cleared once onAniDonFun fires.
 	const [ picResObj, setPicResObj ] = React.useState< PicResTyp | null >( null ); // What: Pick Result Object And Setter. Why: The stage and action buttons both need the most recent PIC_NAM_OBJ.picIteFun() outcome to render from. How: This is set by each pick run, replaced by the tour redo effect, cleared when the view returns to idle, and read throughout the render below.
-	const [ runCouNum, setRunCouNum ] = React.useState( 0 );                        // What: Run Count Number And Setter. Why: Every pick run needs a fresh cycle animation, even a Re-Roll that starts straight from a settled pick without passing through idle. How: runPicFun increments it, and the strip is keyed by it so each run remounts it.
+	const [ runCouNum, setRunCouNum ] = React.useState( 0 );                        // What: Run Count Number And Setter. Why: Every pick run needs a fresh cycle animation, even a "Re-Roll" that starts straight from a settled pick without passing through idle. How: runPicFun increments it, and the strip is keyed by it so each run remounts it.
 	const [ runPhaStr, setRunPhaStr ] = React.useState( 'idle' );                   // What: Run Phase String And Setter. Why: Every part of this view's stage and action row renders differently depending on where the current run actually is. How: This starts on 'idle' and is advanced by the run, settle, send, and Done actions and by the tour effects. // What: Run Phase Values Note. Why: The phase drives every stage render, so its possible values are worth listing. How: It is one of 'idle', 'running', 'done', 'sent' or 'empty'.
 
 
@@ -466,7 +466,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 
 
-		const newIdeStr = ranIdeFun( 'it_' ); // What: New Identifier String. Why: The new draft item needs a stable, unique-enough ID before it's ever committed to the store. How: This builds a short random suffix onto the conventional 'it_' item-id prefix.
+		const newIdeStr = ranIdeFun( 'it_' ); // What: New Identifier String. Why: The new draft item needs a stable, unique-enough ID before it's ever committed to the store. How: This builds a short random suffix onto the conventional 'it_' item-ID prefix.
 
 
 		setNewDraObj( { // What: New Draft Seed Call. Why: The freshly-opened editor needs a complete, sensible default item shape to start from. How: This seeds a full charge default for Ease Down (the same starting charge buiIteFun gives a new ease-down item) and a zeroed one otherwise. // What: Type Assertion Note. Why: The draft lacks the fields only a saved item has. How: It's read as an item, since the store fills those in when the draft is committed.
@@ -1174,7 +1174,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 
 						<PicStrCom
-							key={ runCouNum } // What: Key. Why: A Re-Roll starts straight from a settled pick, so the strip would otherwise stay mounted and never replay its cycle. How: Each run bumps runCouNum, which remounts the strip into a fresh cycle.
+							key={ runCouNum } // What: Key. Why: A "Re-Roll" starts straight from a settled pick, so the strip would otherwise stay mounted and never replay its cycle. How: Each run bumps runCouNum, which remounts the strip into a fresh cycle.
 
 							canIteArr={ picResObj.cycArr }
 							picIteObj={ picResObj.picObj }
@@ -1188,7 +1188,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 
 
-					{ runPhaStr === 'sent' && picResObj && picResObj.picObj && ( // What: Sent Stage Check. Why: A brief confirmation replaces the stage right after Send to Today commits. How: This renders only while runPhaStr is 'sent' and a real pick result still exists.
+					{ runPhaStr === 'sent' && picResObj && picResObj.picObj && ( // What: Sent Stage Check. Why: A brief confirmation replaces the stage right after "Send to Today" commits. How: This renders only while runPhaStr is 'sent' and a real pick result still exists.
 
 
 						<div className={ cssModObj.staSenDiv }>{ /* What: Stage Sent Div Element. Why: The checkmark, the sent item's own name, and its caption read as one confirmation block. How: This wraps those three pieces. */ }
@@ -1313,7 +1313,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 								kinValStr='ghost'
 
 								onClick={ () => aftExiFun( rerActFun ) }
-							>Re-Roll</ButBasCom>{ /* What: Button Base Component. Why: The user needs a way to abandon this exact pick and get a fresh one, playing the shared exit animation first. How: This calls aftExiFun(rerActFun), disabled only during the page tour's own intercepted step. */ }{ /* What: Reroll Hook Design Note. Why: The picRerBut hook lets the tours target this specific button without also matching "Send to Today" or "Done". How: disabled and data-tour-disabled-active above still only ever check intSenBoo (the ORIGINAL Pickers page tour), unchanged; App Features leaves Re-Roll fully usable on purpose, see disDonBoo's own comment above. Its data-element-name-hook is read by the tours. */ }
+							>Re-Roll</ButBasCom>{ /* What: Button Base Component. Why: The user needs a way to abandon this exact pick and get a fresh one, playing the shared exit animation first. How: This calls aftExiFun(rerActFun), disabled only during the page tour's own intercepted step. */ }{ /* What: Reroll Hook Design Note. Why: The picRerBut hook lets the tours target this specific button without also matching "Send to Today" or "Done". How: disabled and data-tour-disabled-active above still only ever check intSenBoo (the ORIGINAL Pickers page tour), unchanged; App Features leaves "Re-Roll" fully usable on purpose, see disDonBoo's own comment above. Its data-element-name-hook is read by the tours. */ }
 
 
 

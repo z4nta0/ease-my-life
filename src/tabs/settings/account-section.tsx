@@ -142,7 +142,7 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 	// #region Form State
 
 	const [ emaAdrStr, setEmaAdrStr ] = React.useState( '' );    // What: Email Address String And Setter. Why: The email field is controlled. How: This holds its text.
-	const [ buyActBoo, setBuyActBoo ] = React.useState( false ); // What: Buy Active Boolean And Setter. Why: The Unlock button waits while the checkout opens. How: This is true from the click until the checkout opens or fails.
+	const [ buyActBoo, setBuyActBoo ] = React.useState( false ); // What: Buy Active Boolean And Setter. Why: The "Unlock sync" button waits while the checkout opens. How: This is true from the click until the checkout opens or fails.
 	const [ linSenStr, setLinSenStr ] = React.useState( '' );    // What: Link Sent String And Setter. Why: After sending, the section says where the link went. How: This holds that address.
 	const [ pasUrlStr, setPasUrlStr ] = React.useState( '' );    // What: Pasted URL String And Setter. Why: The paste field is controlled. How: This holds its text.
 
@@ -175,7 +175,7 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 
 
 
-	const buySynFun = () => { // What: Buy Sync Function. Why: The Unlock button starts the purchase. How: This marks the button busy and starts the checkout, clearing the mark if it fails to open.
+	const buySynFun = () => { // What: Buy Sync Function. Why: The "Unlock sync" button starts the purchase. How: This marks the button busy and starts the checkout, clearing the mark if it fails to open.
 
 
 		setBuyActBoo( true ); // What: Busy Mark. Why: A second click mustn't open a second checkout. How: This disables the button.

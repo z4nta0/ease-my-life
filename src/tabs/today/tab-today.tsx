@@ -3375,7 +3375,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	 * staTouFun = Start Tour Function
 	 *
 	 * @summary
-	 * The single dispatcher behind every launcher card's "Play" button and row
+	 * The single dispatcher behind every launcher card's Play button and row
 	 * click. Picker, page and app-feature tours are started at the app level
 	 * through their own props; a reminder mini-tour is staged locally on this
 	 * tab instead.
@@ -3395,7 +3395,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	 *
 	*/
 
-	const staTouFun = ( touKinStr : string, touIdeStr : string ) => { // What: Start Tour Function. Why: Every launcher card's own "Play" button (or row click) funnels through this one dispatcher, since which state it actually starts depends on touKinStr. How: This dispatches picker/pageTour/appFeature tours up to the app level, otherwise stages a local reminder mini-tour.
+	const staTouFun = ( touKinStr : string, touIdeStr : string ) => { // What: Start Tour Function. Why: Every launcher card's own Play button (or row click) funnels through this one dispatcher, since which state it actually starts depends on touKinStr. How: This dispatches picker/pageTour/appFeature tours up to the app level, otherwise stages a local reminder mini-tour.
 
 
 		if ( touKinStr === 'picker' ) onStaPicFun( touIdeStr ); // What: Picker Tour Branch. Why: A picker mini-tour runs at the app level, since its steps leave the Today tab. How: This calls onStaPicFun with the tour's own ID.

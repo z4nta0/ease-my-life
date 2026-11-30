@@ -135,7 +135,7 @@ const SOU_MET_ARR = [ // What: Source Meta Array. Why: This defines how each Tod
 
 	},
 
-	{ // What: Manual Source Object. Why: A hand-picked item was chosen with Pick One on the Pickers page. How: This colors it with the warm tone.
+	{ // What: Manual Source Object. Why: A hand-picked item was chosen with "Pick One" on the Pickers page. How: This colors it with the warm tone.
 
 
 		colStr : 'var(--acc-sec-col)', // Accent Secondary Color = oklch( 0.62 0.13 50 )
@@ -344,7 +344,7 @@ function outCouFun ( outValStr : PclOutTyp, picLogArr : PclRowTyp[], hidPicSet :
 
 
 
-	return outCouMap; // What: Outcome Count Return. Why: This is the finished per-item map the breakdown's Re-Rolled Away or Skipped column reads. How: This returns the map built above.
+	return outCouMap; // What: Outcome Count Return. Why: This is the finished per-item map the breakdown's "Re-Rolled Away" or "Skipped" column reads. How: This returns the map built above.
 
 
 }
@@ -1909,7 +1909,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 	const isaPicBoo = notAllBoo && notRemBoo && notConBoo && hasPicBoo; // What: Is-A Picker Boolean. Why: Several blocks below only make sense while a single real picker is the active scope. How: This is true when scoValStr isn't 'all', neither the Reminders nor Conditionals sentinel is active, and the scoped picker exists. // Single-picker breakdown: EVERY item in the picker (including zero-pick and inactive ones), with all per-item metrics on one object. The Pick breakdown card pivots on metKeyStr to choose which value to show and sort by.
 
 
-	const easDowBoo = isaPicBoo && !!scoPicObj && scoPicObj.mode === 'ease-down';                                  // What: Ease Down Boolean. Why: An ease-down picker swaps the "Frequency" metric for Spent and measures things differently below. How: This checks the scoped picker's own mode.
+	const easDowBoo = isaPicBoo && !!scoPicObj && scoPicObj.mode === 'ease-down';                                  // What: Ease Down Boolean. Why: An ease-down picker swaps the "Frequency" metric for "Spent" and measures things differently below. How: This checks the scoped picker's own mode.
 	const easUpwBoo = isaPicBoo && !!scoPicObj && scoPicObj.mode === 'ease-up';                                    // What: Ease Upward Boolean. Why: An ease-up picker's own items show a range suffix the same way an ease-down picker's do. How: This checks the scoped picker's own mode.
 	const useWeiBoo = isaPicBoo && scoPicObj && ( scoPicObj.mode === 'weighted' || scoPicObj.mode === 'dynamic' ); // What: Use Weight Boolean. Why: Only a weighted or dynamic picker's items have a meaningful weight suffix to show. How: This checks the scoped picker's own mode against both weight-driven modes.
 
@@ -2327,7 +2327,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 
-	const freKeyStr = easDowBoo ? 'spent' : 'freq';                                              // What: Frequency Key String. Why: Which metric key represents "the frequency-like metric" depends on the scoped picker's own mode. How: This resolves to 'spent' for an ease-down picker, 'freq' otherwise. // Active metric for ease-down swaps Frequency to Spent. Guards against a stale 'spent'/'freq' selection lingering when switching picker modes.
+	const freKeyStr = easDowBoo ? 'spent' : 'freq';                                              // What: Frequency Key String. Why: Which metric key represents "the frequency-like metric" depends on the scoped picker's own mode. How: This resolves to 'spent' for an ease-down picker, 'freq' otherwise. // Active metric for ease-down swaps "Frequency" to "Spent". Guards against a stale 'spent'/'freq' selection lingering when switching picker modes.
 	const effMetStr = ( metKeyStr === 'freq' || metKeyStr === 'spent' ) ? freKeyStr : metKeyStr; // What: Effective Metric String. Why: The rest of the card must treat a stale 'freq'/'spent' selection as whichever one actually applies to the current picker's mode. How: This substitutes freKeyStr whenever metKeyStr is either of those two, otherwise passes metKeyStr through unchanged.
 
 
@@ -4516,7 +4516,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 					{ scoValStr === 'all' && ( // What: Rankings Visibility Check. Why: The "Most picked"/"Coldest items" cards only make sense on the combined All view, not a single-picker scope. How: This renders both cards only while scoValStr is 'all'.
 
 
-						<div className={` ${ cssModObj.staRowDiv }   ${ cssModObj.staRowDivTwo } `}>{ /* What: Stat Row Div Element. Why: The two ranking cards sit side by side in their own row above 640px wide and stack in one column at 640px and below. How: This wraps the Most Picked and Coldest items cards. */ }
+						<div className={` ${ cssModObj.staRowDiv }   ${ cssModObj.staRowDivTwo } `}>{ /* What: Stat Row Div Element. Why: The two ranking cards sit side by side in their own row above 640px wide and stack in one column at 640px and below. How: This wraps the "Most picked" and "Coldest items" cards. */ }
 
 
 							<RanCarCom
@@ -4525,7 +4525,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 								empMesStr={ `Nothing picked in ${ ranNouStr } yet.` }
 								kicTexStr='Most picked'
 								ranIteArr={ topPicArr }
-							/>{ /* What: Ranking Card Component. Why: This is the Most Picked ranking, the 5 highest-count items. How: This renders topPicArr, or a message naming the range when nothing was picked. Its data-element-name-hook is read by help mode and the test suites. */ }
+							/>{ /* What: Ranking Card Component. Why: This is the "Most picked" ranking, the 5 highest-count items. How: This renders topPicArr, or a message naming the range when nothing was picked. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
 
@@ -4536,7 +4536,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 								kicTexStr='Coldest items'
 								ranIteArr={ rarIteArr }
 								rarRanBoo
-							/>{ /* What: Ranking Card Component. Why: This is the Coldest items ranking, the 5 lowest-count live items. How: This renders rarIteArr with the rare list's modifier, or a message when the scope has no items. Its data-element-name-hook is read by help mode. */ }
+							/>{ /* What: Ranking Card Component. Why: This is the "Coldest items" ranking, the 5 lowest-count live items. How: This renders rarIteArr with the rare list's modifier, or a message when the scope has no items. Its data-element-name-hook is read by help mode. */ }
 
 
 						</div>
