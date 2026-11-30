@@ -50,7 +50,7 @@ type ExpStaTyp = { // What: Expected Stats Type. Why: The simulation compares ea
 	conCycStr : string;   // What: Conditional Cycles String. Why: The conditionals card shows its cycle count. How: This is that count as text.
 	conFirStr : string;   // What: Conditional Fired String. Why: The conditionals card shows its trigger count. How: This is that count as text.
 	conRatStr : string;   // What: Conditional Rate String. Why: The conditionals card shows its fire rate. How: This is the rounded percent with a % sign.
-	mosPicArr : string[]; // What: Most Picked Array. Why: The Most picked card lists its top five. How: Each entry is an item's name and count.
+	mosPicArr : string[]; // What: Most Picked Array. Why: The "Most picked" card lists its top five. How: Each entry is an item's name and count.
 	remActStr : string;   // What: Reminder Active String. Why: The reminders card shows its active days. How: This is that count as text.
 	remBusStr : string;   // What: Reminder Busiest String. Why: The reminders card shows its busiest day's count. How: This is that count as text.
 	remDonStr : string;   // What: Reminder Done String. Why: The reminders card shows its completions. How: This is that count as text.

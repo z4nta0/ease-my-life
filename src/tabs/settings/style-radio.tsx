@@ -108,7 +108,7 @@ function StyRadCom ( { groLabStr, groNamStr, onChange, onPreStyFun, radOptArr, v
 							className={ cssModObj.modOptLab }
 
 							data-option-select-active={ optSelBoo || undefined } // What: Option Select Active Attribute. Why: The selected row is tinted and marked by its module, and a label has no aria state of its own to key that off. How: This sets the presence-only attribute while optSelBoo is true and removes it otherwise.
-						>{ /* What: Mode Option Label Element. Why: The native radio input, the dot, and the name/hint text all need to sit inside one clickable label. How: This wraps the hidden radio input, the visual dot, the name/hint block, and (optionally) a Preview button. */ }
+						>{ /* What: Mode Option Label Element. Why: The native radio input, the dot, and the name/hint text all need to sit inside one clickable label. How: This wraps the hidden radio input, the visual dot, the name/hint block, and (optionally) a "Preview" button. */ }
 
 
 							<input
