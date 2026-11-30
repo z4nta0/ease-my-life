@@ -171,7 +171,6 @@ async function webSerFun ( reqCurObj : Request, netCotObj : NetCotTyp ) : Promis
 	const refAllBoo = webEveObj.type === 'order.refunded' && webEveObj.data.status === 'refunded'; // What: Refunded All Boolean. Why: Only a full refund takes sync away. How: This is true for a refund that left the order fully refunded.
 
 
-
 	if ( paiNowBoo && !proMatBoo ) console.warn( `Polar order ${ webEveObj.data.id } is for another product` ); // What: Product Mismatch Log. Why: A paid order that unlocks nothing is worth noticing, in case its product was misread. How: This logs the order's id.
 
 
