@@ -231,7 +231,7 @@
 
 /* #region catTogBut */
 
-.catTogBut { /* What: Category Toggle Button. Why: Controls and Items each open and close under their own full-width toggle. How: This strips the button chrome down to a shaded, divided row that spreads its label and summary apart, and eases its hover, press, and focus ring. */
+.catTogBut { /* What: Category Toggle Button. Why: "Controls" and "Items" each open and close under their own full-width toggle. How: This strips the button chrome down to a shaded, divided row that spreads its label and summary apart, and eases its hover, press, and focus ring. */
 
 
 	-webkit-appearance : none;
@@ -338,7 +338,7 @@
 
 /* #region remMatDiv */
 
-.remMatDiv { /* What: Reminder Matrix Div. Why: The reminder settings read as a recessed table under the Controls toggle. How: This shades it and closes it with a hairline. */
+.remMatDiv { /* What: Reminder Matrix Div. Why: The reminder settings read as a recessed table under the "Controls" toggle. How: This shades it and closes it with a hairline. */
 
 
 	background    : var( --bac-wel-col );                            /* Background Well Color = oklch( 0.96 0.004 240 ) */
@@ -557,7 +557,7 @@
 
 /* #region matFooDiv */
 
-.matFooDiv { /* What: Matrix Footer Div. Why: Cancel and Save end the matrix below a divider. How: This pushes them right in a padded row under a hairline. */
+.matFooDiv { /* What: Matrix Footer Div. Why: "Cancel" and "Save" end the matrix below a divider. How: This pushes them right in a padded row under a hairline. */
 
 
 	border-top      : var( --bor-wid-sma ) solid var( --bor-mai-col ); /* Border Width Small ~= 0.499px, Border Main Color = oklch( 0.91 0.005 240 ) */
@@ -571,7 +571,7 @@
 
 /* #region fooRigDiv */
 
-.fooRigDiv { /* What: Footer Right Div. Why: Cancel and Save pair up on the right. How: This lays them out in a fixed-size row pushed right. */
+.fooRigDiv { /* What: Footer Right Div. Why: "Cancel" and "Save" pair up on the right. How: This lays them out in a fixed-size row pushed right. */
 
 
 	display     : flex;

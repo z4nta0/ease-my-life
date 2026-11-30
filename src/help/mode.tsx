@@ -157,7 +157,7 @@ const NAV_HEL_OBJ : HelIteTyp = { // What: Nav Help Object. Why: Every page shar
 
 
 	absStr    : ':is([data-placement="side"], [data-placement="top"]) > [data-element-name-hook~="appTabNav"]', // What: Always-Below-Selector String. Why: On 'side' placement the target can span most of the viewport's height, and on 'top' the fits-below check can flip to above on a short viewport and cover the navbar entirely. How: HelOveCom sets alwBelBoo whenever this selector matches, so plaTipFun always places the tip below.
-	ideStr    : '__nav',                                                                                        // What: Identifier String. Why: This is the item's own unique key. How: HelOveCom compares it against its own open-id state to track which tip is open.
+	ideStr    : '__nav',                                                                                        // What: Identifier String. Why: This is the item's own unique key. How: HelOveCom compares it against its own open-ID state to track which tip is open.
 	mtwBoo    : true,                                                                                           // What: Match-Target-Width Boolean. Why: This tip's own content grew to several paragraphs, and the usual fixed tip width read too cramped. How: HelTipCom sizes the tip to the width mwsStr measures.
 	mwsStr    : '[data-element-name-hook~="appTabNav"]',                                                        // What: Match-Width-Selector String. Why: The tip should be as wide as the navbar itself. How: HelOveCom measures this element's own width on 'bottom' placement.
 	padYcoNum : 7,                                                                                              // What: Pad Y-Coordinate Number. Why: The highlight should sit flush with the tab bar's own outer edge on 'bottom' placement. How: This overrides the flat vertical pad.
@@ -239,7 +239,7 @@ const NAV_HEL_OBJ : HelIteTyp = { // What: Nav Help Object. Why: Every page shar
 const RAI_HAN_OBJ : HelIteTyp = { // What: Rail Handle Object. Why: The side rail's own pull handle needs its own help item on every page. How: HelOveCom prepends this ahead of every page's own catalog, right after NAV_HEL_OBJ.
 
 
-	ideStr : '__railHandle',                          // What: Identifier String. Why: This is the item's own unique key. How: HelOveCom compares it against its own open-id state to track which tip is open.
+	ideStr : '__railHandle',                          // What: Identifier String. Why: This is the item's own unique key. How: HelOveCom compares it against its own open-ID state to track which tip is open.
 	selStr : '[data-element-name-hook~="raiHanBut"]', // What: Selector String. Why: The handle is a single real button. How: finTarFun matches it only while the drawer breakpoint renders it.
 	titStr : 'Sidebar Toggle',                        // What: Title String. Why: This is the tip's own heading text. How: HelTipCom renders it as the tip's title.
 
@@ -457,10 +457,10 @@ function HelOveCom ( { actModBoo, helIteArr, onCloAllFun } : HocProTyp ) : React
 
 
 
-			if ( curIteObj.mulBoo ) { // What: Per Element Branch. Why: Some items (every group's own Log button, say) need one badge per matched element instead of unioning them into one. How: This gives each matched element its own synthesized sub-id and its own independently-clipped rect.
+			if ( curIteObj.mulBoo ) { // What: Per Element Branch. Why: Some items (every group's own Log button, say) need one badge per matched element instead of unioning them into one. How: This gives each matched element its own synthesized sub-ID and its own independently-clipped rect.
 
 
-				tarEleArr.forEach( ( curTarEle, curIndNum ) => { // What: Per Element Loop. Why: Every one of this item's own matched elements needs its own rect computed and stored under its own sub-id. How: This walks tarEleArr, writing one nexMapObj entry per element.
+				tarEleArr.forEach( ( curTarEle, curIndNum ) => { // What: Per Element Loop. Why: Every one of this item's own matched elements needs its own rect computed and stored under its own sub-ID. How: This walks tarEleArr, writing one nexMapObj entry per element.
 
 
 					// #region Element Clipping
@@ -507,7 +507,7 @@ function HelOveCom ( { actModBoo, helIteArr, onCloAllFun } : HocProTyp ) : React
 					const padSurObj = claPadFun( tarRecObj, curIteObj.padXcoNum ?? rhyPixFun( 'm02' ), curIteObj.padYcoNum ?? rhyPixFun( 'm02' ), chrIteArr, [ curTarEle ] ); // What: Pad Surviving Object. Why: This element's own surviving per-side padding must be computed the same way as the ordinary single-union case below. How: This calls claPadFun with curIteObj's own padXcoNum/padYcoNum override, or the flat default. // Vertical Rhythm Base Minus 2 ~= 8.304px
 
 
-					nexMapObj[ `${ curIteObj.ideStr }::${ curIndNum }` ] = { // What: Sub Identifier Map Write. Why: Each mulBoo instance is stored under its own synthesized sub-id, all sharing the parent item's own titStr/bodEle when opened. How: This writes the merged rect/shape/pad/label into nexMapObj.
+					nexMapObj[ `${ curIteObj.ideStr }::${ curIndNum }` ] = { // What: Sub Identifier Map Write. Why: Each mulBoo instance is stored under its own synthesized sub-ID, all sharing the parent item's own titStr/bodEle when opened. How: This writes the merged rect/shape/pad/label into nexMapObj.
 
 
 						...tarRecObj, // What: Clipped Rect Spread. Why: The entry starts from this element's own clipped edges. How: This spreads tarRecObj's own top/left/right/bottom in first.
@@ -846,7 +846,7 @@ function HelOveCom ( { actModBoo, helIteArr, onCloAllFun } : HocProTyp ) : React
 		const cliCapFun = ( cliEveObj : MouseEvent ) => { // What: Click Capture Function. Why: This is the capture-phase guard that blocks a click landing outside every target and exempt region. How: This lets a genuine target click through (re-measuring shortly after), otherwise swallows the click and closes whatever tip is open.
 
 
-			if ( hitTarFun( cliEveObj ) ) { // What: On Target Branch. Why: A click that lands on a real target (e.g. Save/Cancel/Delete closing an editor) must not be blocked, just re-measured. How: This defers to a macrotask so the resulting DOM/React commit has already landed before recomputing.
+			if ( hitTarFun( cliEveObj ) ) { // What: On Target Branch. Why: A click that lands on a real target (e.g. "Save"/"Cancel"/"Delete" closing an editor) must not be blocked, just re-measured. How: This defers to a macrotask so the resulting DOM/React commit has already landed before recomputing.
 
 
 				setTimeout( safMeaFun, 0 ); // What: Deferred Measure Schedule. Why: The click's own resulting DOM/React commit (e.g. an editor closing) needs a tick to actually land before recomputing rects. How: This schedules safMeaFun on a macrotask via a 0ms timeout.
@@ -939,7 +939,7 @@ function HelOveCom ( { actModBoo, helIteArr, onCloAllFun } : HocProTyp ) : React
 	const vieWidNum = window.innerWidth;                                                                    // What: Viewport Width Number. Why: The SVG mask below needs the current viewport width to fully cover the screen. How: This reads window.innerWidth once per render.
 	const vieHeiNum = window.innerHeight;                                                                   // What: Viewport Height Number. Why: The SVG mask below needs the current viewport height to fully cover the screen. How: This reads window.innerHeight once per render.
 	const recEntArr = Object.entries( recMapObj );                                                          // What: Rect Entries Array. Why: Both the mask cutouts and the rendered highlight spots below need to walk every current [id, rect] pair. How: This converts recMapObj into a plain array via Object.entries.
-	const basIdeStr = opeIdeStr ? opeIdeStr.split( '::' )[ 0 ] : null;                                      // What: Base Identifier String. Why: opeIdeStr can be a mulBoo sub-id, so the catalog lookup below needs the ID with any "::N" suffix stripped off. How: This splits opeIdeStr on '::' and keeps just the first segment.
+	const basIdeStr = opeIdeStr ? opeIdeStr.split( '::' )[ 0 ] : null;                                      // What: Base Identifier String. Why: opeIdeStr can be a mulBoo sub-ID, so the catalog lookup below needs the ID with any "::N" suffix stripped off. How: This splits opeIdeStr on '::' and keeps just the first segment.
 	const opeIteObj = basIdeStr ? allIteArr.find( ( curIteObj ) => curIteObj.ideStr === basIdeStr ) : null; // What: Open Item Object. Why: The open tip needs the catalog item whose titStr/bodEle every mulBoo instance shares. How: This finds the one entry in allIteArr whose own ideStr matches basIdeStr.
 	const opeRecObj = opeIdeStr ? recMapObj[ opeIdeStr ] : null;                                            // What: Open Rect Object. Why: The open tip needs the FULL ID's own rect, not the base ID's. How: This looks opeIdeStr straight up in recMapObj.
 
@@ -1073,11 +1073,11 @@ function HelOveCom ( { actModBoo, helIteArr, onCloAllFun } : HocProTyp ) : React
 
 			})}
 
-			{ allIteArr.flatMap( ( curIteObj ) => { // What: Badge Flat Map. Why: Every catalog item contributes 0 or more badges, one per mulBoo sub-id or exactly one for the ordinary union case. How: This flat-maps allIteArr into a single flat array of rendered badge buttons.
+			{ allIteArr.flatMap( ( curIteObj ) => { // What: Badge Flat Map. Why: Every catalog item contributes 0 or more badges, one per mulBoo sub-ID or exactly one for the ordinary union case. How: This flat-maps allIteArr into a single flat array of rendered badge buttons.
 
 
-				const badIdeArr = curIteObj.mulBoo // What: Badge Identifier Array. Why: mulBoo items have no single recMapObj[id]; one badge per synthesized sub-id instead. How: This filters recMapObj's own keys down to this item's own sub-ids, or falls back to its own single id when it has a rect at all.
-					? Object.keys( recMapObj ).filter( ( curKeyStr ) => curKeyStr.startsWith( `${ curIteObj.ideStr }::` ) ) // What: Sub Identifier Filter. Why: A mulBoo item gets one badge per synthesized sub-id. How: This keeps every recMapObj key prefixed with this item's own ID.
+				const badIdeArr = curIteObj.mulBoo // What: Badge Identifier Array. Why: mulBoo items have no single recMapObj[id]; one badge per synthesized sub-ID instead. How: This filters recMapObj's own keys down to this item's own sub-IDs, or falls back to its own single ID when it has a rect at all.
+					? Object.keys( recMapObj ).filter( ( curKeyStr ) => curKeyStr.startsWith( `${ curIteObj.ideStr }::` ) ) // What: Sub Identifier Filter. Why: A mulBoo item gets one badge per synthesized sub-ID. How: This keeps every recMapObj key prefixed with this item's own ID.
 					: recMapObj[ curIteObj.ideStr ]                                                                         // What: Rect Found Check. Why: An ordinary item only gets a badge once it has a rect this frame. How: This looks its own ID up in recMapObj.
 					? [ curIteObj.ideStr ]                                                                                  // What: Single Badge Identifier. Why: An ordinary item has exactly one badge. How: This wraps its own ID in an array.
 					: [];                                                                                                   // What: No Badge Fallback. Why: An item with no rect this frame gets no badge. How: This returns an empty array.

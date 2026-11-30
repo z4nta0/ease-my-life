@@ -388,7 +388,7 @@ type CocProTyp = { conDraObj : Partial< ConRcdTyp >, hidNamBoo? : boolean, layVa
 function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrStr, onChange } : CocProTyp ) : React.JSX.Element {
 
 
-	const insIdeStr = React.useId(); // What: Instance Identifier String. Why: This component is reused in more than one place at once (see the file header comment), so its own field ids and the mode radio's own name must never collide across instances. How: This calls React.useId() once per mount, appended to every id/name below.
+	const insIdeStr = React.useId(); // What: Instance Identifier String. Why: This component is reused in more than one place at once (see the file header comment), so its own field IDs and the mode radio's own name must never collide across instances. How: This calls React.useId() once per mount, appended to every ID/name below.
 
 
 
@@ -877,14 +877,14 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 
 
 
-				<ColDisCom open={ isaEasBoo }>{ /* What: Collapse Disclosure Component. Why: Only the ease-up and ease-down modes have a Soonest/Latest drift range and a Fill/Refill control. How: This animates the whole ease-mode settings block open only while isaEasBoo is true. */ }
+				<ColDisCom open={ isaEasBoo }>{ /* What: Collapse Disclosure Component. Why: Only the ease-up and ease-down modes have a "Soonest"/"Latest" drift range and a "Fill"/"Refill" control. How: This animates the whole ease-mode settings block open only while isaEasBoo is true. */ }
 
 
 					<div
 						className={ cssModObj.conTypDiv }
 
 						data-element-name-hook='conTypDiv'
-					>{ /* What: Conditional Type Div Element. Why: The ease-mode settings need one wrapper for their bound rows and the Fill or Refill row. How: This groups the Soonest/Shortest row, the Latest/Longest row, and the direction-specific Fill/Refill row below. Its data-element-name-hook is read by help mode. */ }
+					>{ /* What: Conditional Type Div Element. Why: The ease-mode settings need one wrapper for their bound rows and the "Fill" or "Refill" row. How: This groups the "Soonest"/"Shortest" row, the "Latest"/"Longest" row, and the direction-specific "Fill"/"Refill" row below. Its data-element-name-hook is read by help mode. */ }
 
 
 						<BouRowCom
@@ -894,7 +894,7 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 							subTexStr={ sooSubStr }
 
 							onSetValFun={ appSooFun }
-						/>{ /* What: Bound Row Component. Why: This is the row for the Soonest bound (Shortest for ease-down), shown in days. How: This renders the row's own label, subtitle, and day count stepper, committing its changes through appSooFun. */ }
+						/>{ /* What: Bound Row Component. Why: This is the row for the "Soonest" bound ("Shortest" for ease-down), shown in days. How: This renders the row's own label, subtitle, and day count stepper, committing its changes through appSooFun. */ }
 
 
 
@@ -905,11 +905,11 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 							subTexStr={ latSubStr }
 
 							onSetValFun={ appLatFun }
-						/>{ /* What: Bound Row Component. Why: This is the row for the Latest bound (Longest for ease-down), shown in days. How: This renders the row's own label, subtitle, and day count stepper, committing its changes through appLatFun. */ }
+						/>{ /* What: Bound Row Component. Why: This is the row for the "Latest" bound ("Longest" for ease-down), shown in days. How: This renders the row's own label, subtitle, and day count stepper, committing its changes through appLatFun. */ }
 
 
 
-						{ !isaDowBoo && ( // What: Fill Row Visibility Check. Why: Only ease-up's own charge can be jumped straight to full via this shortcut. How: This renders the Fill row only while isaDowBoo is false.
+						{ !isaDowBoo && ( // What: Fill Row Visibility Check. Why: Only ease-up's own charge can be jumped straight to full via this shortcut. How: This renders the "Fill" row only while isaDowBoo is false.
 
 
 							<FilRowCom
@@ -926,7 +926,7 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 
 
 
-						{ isaDowBoo && ( // What: Refill Row Visibility Check. Why: Only ease-down's own charge can be jumped straight back to full via this shortcut. How: This renders the Refill row only while isaDowBoo is true.
+						{ isaDowBoo && ( // What: Refill Row Visibility Check. Why: Only ease-down's own charge can be jumped straight back to full via this shortcut. How: This renders the "Refill" row only while isaDowBoo is true.
 
 
 							<FilRowCom
@@ -953,7 +953,7 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 					className={ cssModObj.conTypDiv }
 
 					data-element-name-hook='conTypDiv'
-				>{ /* What: Conditional Type Div Element. Why: The Active toggle applies regardless of mode, so it sits outside every mode-gated ColDisCom above. How: This wraps the one Active editor row below. Its data-element-name-hook is read by help mode. */ }
+				>{ /* What: Conditional Type Div Element. Why: The "Active" toggle applies regardless of mode, so it sits outside every mode-gated ColDisCom above. How: This wraps the one Active editor row below. Its data-element-name-hook is read by help mode. */ }
 
 
 					<div

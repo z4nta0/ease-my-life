@@ -607,7 +607,7 @@
 }
 
 .appTabNav--side .braWorSpa .worMarSpa .worMarSvg,
-.appTabNav--top .braWorSpa .worMarSpa .worMarSvg { /* What: Wordmark Mark SVG In Wordmark Mark Span In Brand Wordmark Span In App Tab Nav Side And Top. Why: The logo should fill its square. How: This sizes the svg to the full box as a block. */
+.appTabNav--top .braWorSpa .worMarSpa .worMarSvg { /* What: Wordmark Mark SVG In Wordmark Mark Span In Brand Wordmark Span In App Tab Nav Side And Top. Why: The logo should fill its square. How: This sizes the SVG to the full box as a block. */
 
 
 	display : block;

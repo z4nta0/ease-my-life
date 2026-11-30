@@ -315,7 +315,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 
 	},
 
-	{ // What: Delete / Cancel / Save Help Item. Why: This is the on-demand help tip for the Delete / Cancel / Save element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // .conEdiDiv scopes this to ConEdiCom's own footer. Delete is only rendered when !isaNewBoo (see conditionals-manager.tsx's ConEdiCom), so :has(delActBut) splits this from dataCondFootNew below rather than always mentioning Delete.
+	{ // What: Delete / Cancel / Save Help Item. Why: This is the on-demand help tip for the Delete / Cancel / Save element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // .conEdiDiv scopes this to ConEdiCom's own footer. "Delete" is only rendered when !isaNewBoo (see conditionals-manager.tsx's ConEdiCom), so :has(delActBut) splits this from dataCondFootNew below rather than always mentioning Delete.
 
 
 		ideStr : 'dataCondFoot',
@@ -389,7 +389,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 
 	},
 
-	// The Controls/Items disclosures share the .catTogBut class (see the matching pair on each picker below), so :nth-of-type splits them, Controls always renders first in .catBodDiv, Items second. // padYcoNum:0, .catTogBut touches its neighbor with only a hairline border, same zero-gap stacking as everywhere else on this page.
+	// The "Controls"/"Items" disclosures share the .catTogBut class (see the matching pair on each picker below), so :nth-of-type splits them, "Controls" always renders first in .catBodDiv, "Items" second. // padYcoNum:0, .catTogBut touches its neighbor with only a hairline border, same zero-gap stacking as everywhere else on this page.
 	{ // What: Reminder Controls Help Item. Why: This is the on-demand help tip for the Reminder Controls element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
@@ -407,7 +407,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 
 
 		ideStr    : 'remControlsMatrix',
-		padYcoNum : 0, // padYcoNum:0, .remMatDiv sits flush against the Controls header above and the Items header below (no .ediBodDiv padding wrapper here, unlike PicConCom), so the default pad bled 8px into both.
+		padYcoNum : 0, // padYcoNum:0, .remMatDiv sits flush against the "Controls" header above and the "Items" header below (no .ediBodDiv padding wrapper here, unlike PicConCom), so the default pad bled 8px into both.
 		selStr    : '[data-element-name-hook~="remMatDiv"]',
 		titStr    : 'Reminders Settings',
 
@@ -416,7 +416,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 
 	},
 
-	{ // What: Cancel / Save Help Item. Why: This is the on-demand help tip for the Cancel / Save element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // No Delete, unlike dataPickerFoot's own Delete/Cancel/Save, these are global settings, not a single deletable picker.
+	{ // What: Cancel / Save Help Item. Why: This is the on-demand help tip for the Cancel / Save element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // No "Delete", unlike dataPickerFoot's own "Delete"/"Cancel"/"Save", these are global settings, not a single deletable picker.
 
 
 		ideStr : 'remControlsFoot',
@@ -543,7 +543,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 
 	},
 
-	{ // What: Delete / Cancel / Save Help Item. Why: This is the on-demand help tip for the Delete / Cancel / Save element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // selStr targets .ediFooDiv (the shared wrapper), not the plain footer alone, see editReminderFoot's own comment (TOD_HEL_ARR) for why: Delete's own confirm prompt swaps in a different sibling class (.ediFooDiv--confirm), which the plain footer alone would miss, leaving its Cancel/Delete buttons genuinely unreachable (no dim-mask hole, blocked by the click-guard) while help mode is on. // Delete is only rendered when !isaNewBoo (see editor-footer.tsx's EdiFooCom), :has() on the delActBut hook splits this from dataReminderFootNew below rather than always mentioning Delete, same fix as dataCondFoot/dataCondFootNew.
+	{ // What: Delete / Cancel / Save Help Item. Why: This is the on-demand help tip for the Delete / Cancel / Save element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // selStr targets .ediFooDiv (the shared wrapper), not the plain footer alone, see editReminderFoot's own comment (TOD_HEL_ARR) for why: Delete's own confirm prompt swaps in a different sibling class (.ediFooDiv--confirm), which the plain footer alone would miss, leaving its "Cancel"/"Delete" buttons genuinely unreachable (no dim-mask hole, blocked by the click-guard) while help mode is on. // "Delete" is only rendered when !isaNewBoo (see editor-footer.tsx's EdiFooCom), :has() on the delActBut hook splits this from dataReminderFootNew below rather than always mentioning Delete, same fix as dataCondFoot/dataCondFootNew.
 
 
 		ideStr : 'dataReminderFoot',
@@ -619,7 +619,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 
 	},
 
-	// mulBoo is true because each expanded picker gets its own Controls/Items pair (more than one can be open at once). Same .catTogBut class and :nth-of-type split as the Reminders manager's own pair above. .catBodDiv is a descendant, not a direct child, of .datCatSec, it's wrapped in its own <ColDisCom> div (unlike .catHeaHed, which isn't). // padYcoNum:0, .catTogBut touches its neighbor with only a hairline border.
+	// mulBoo is true because each expanded picker gets its own "Controls"/"Items" pair (more than one can be open at once). Same .catTogBut class and :nth-of-type split as the Reminders manager's own pair above. .catBodDiv is a descendant, not a direct child, of .datCatSec, it's wrapped in its own <ColDisCom> div (unlike .catHeaHed, which isn't). // padYcoNum:0, .catTogBut touches its neighbor with only a hairline border.
 	{ // What: Picker Controls Help Item. Why: This is the on-demand help tip for the Picker Controls element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
@@ -783,7 +783,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 
 	},
 
-	{ // What: Picker Duplicate Items Toggle Help Item. Why: This is the on-demand help tip for the Picker Duplicate Items Toggle element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // Moved out of "When it runs" into its own "Item Controls" section (alongside Fill/Refill below), avoiding duplicate item names has nothing to do with the Daily generator/schedule that section is about.
+	{ // What: Picker Duplicate Items Toggle Help Item. Why: This is the on-demand help tip for the Picker Duplicate Items Toggle element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // Moved out of "When it runs" into its own "Item Controls" section (alongside "Fill"/"Refill" below), avoiding duplicate item names has nothing to do with the Daily generator/schedule that section is about.
 
 
 		ideStr    : 'dataPickerAvoidDuplicates',
@@ -796,7 +796,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 
 	},
 
-	// Fill/Refill acts on every item in this picker at once (actions.filPicFun), not just one. Moved out of "How it picks" into "Item Controls" alongside Avoid Duplicate Items above (see that entry's own comment), filling every item's charge is an items operation, not part of the picker's own ruleset. // padYcoNum:0, touches Picker Duplicate Items Toggle above with zero gap. // Split by mode (easConDiv's own ease-up/ease-down state, tabs/data/picker-controls.tsx) rather than one combined Fill/Refill entry, same idea as itemChargeRangeUp/Down below (the per-item equivalent, which also covers each item's own Soonest/Latest controls, this picker level no longer has any of its own to prefill new items with; see PIC_NAM_OBJ.aveEasFun in pickers.ts).
+	// "Fill"/"Refill" acts on every item in this picker at once (actions.filPicFun), not just one. Moved out of "How it picks" into "Item Controls" alongside Avoid Duplicate Items above (see that entry's own comment), filling every item's charge is an items operation, not part of the picker's own ruleset. // padYcoNum:0, touches Picker Duplicate Items Toggle above with zero gap. // Split by mode (easConDiv's own ease-up/ease-down state, tabs/data/picker-controls.tsx) rather than one combined "Fill"/"Refill" entry, same idea as itemChargeRangeUp/Down below (the per-item equivalent, which also covers each item's own Soonest/Latest controls, this picker level no longer has any of its own to prefill new items with; see PIC_NAM_OBJ.aveEasFun in pickers.ts).
 	{ // What: Fill All Help Item. Why: This is the on-demand help tip for the Fill All element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
@@ -1072,7 +1072,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 
 	},
 
-	{ // What: Delete / Cancel / Save Help Item. Why: This is the on-demand help tip for the Delete / Cancel / Save element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // selStr targets .ediFooDiv (the shared wrapper), not the plain footer alone, Delete swaps that sibling out for .ediFooDiv--confirm (its own Cancel/Delete pair), which a selector scoped to the plain footer would miss entirely once that swap happens: no dim-mask hole, AND the click-guard would treat its buttons as off-target and block them, making the confirmation genuinely unreachable while help mode is on. // Delete is only rendered when !isaNewBoo (see EntEdiCom in ui/entry-editor.tsx), :has() on the delActBut hook splits this from itemFootNew below rather than always mentioning Delete, same fix as dataCondFoot/dataReminderFoot.
+	{ // What: Delete / Cancel / Save Help Item. Why: This is the on-demand help tip for the Delete / Cancel / Save element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // selStr targets .ediFooDiv (the shared wrapper), not the plain footer alone, "Delete" swaps that sibling out for .ediFooDiv--confirm (its own "Cancel"/"Delete" pair), which a selector scoped to the plain footer would miss entirely once that swap happens: no dim-mask hole, AND the click-guard would treat its buttons as off-target and block them, making the confirmation genuinely unreachable while help mode is on. // "Delete" is only rendered when !isaNewBoo (see EntEdiCom in ui/entry-editor.tsx), :has() on the delActBut hook splits this from itemFootNew below rather than always mentioning Delete, same fix as dataCondFoot/dataReminderFoot.
 
 
 		ideStr : 'itemFoot',
@@ -1100,7 +1100,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 
 	},
 
-	{ // What: Cancel / Save Help Item. Why: This is the on-demand help tip for the Cancel / Save element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // New (unsaved) items never render a Delete button, see EntEdiCom's `!isaNewBoo &&` guard, so this covers that footer state with its own Cancel/Save-only copy.
+	{ // What: Cancel / Save Help Item. Why: This is the on-demand help tip for the Cancel / Save element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // New (unsaved) items never render a Delete button, see EntEdiCom's `!isaNewBoo &&` guard, so this covers that footer state with its own "Cancel"/"Save"-only copy.
 
 
 		ideStr : 'itemFootNew',

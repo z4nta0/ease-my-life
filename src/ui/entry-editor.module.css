@@ -6,7 +6,7 @@
  *
  * @summary
  * Styles for EntEdiCom, the item editor: a column of full-bleed setting rows
- * (labels left, controls right) above either the Delete/Cancel/Save footer or
+ * (labels left, controls right) above either the "Delete"/"Cancel"/"Save" footer or
  * the delete confirm that replaces it. Where the editor sits changes a few
  * values, so it reads them from custom properties its parent sets (an --ent-*
  * property, such as one that strips the card chrome), falling back to the
@@ -412,7 +412,7 @@
 
 /* #region ediFooDiv */
 
-.ediFooDiv { /* What: Editor Footer Div. Why: Delete sits apart on the left while Cancel and Save pair up on the right, below a divider that doubles against the last row's. How: This spreads the row out, slides it in each time it mounts, and reads its alignment and Delete visibility from the parent. */
+.ediFooDiv { /* What: Editor Footer Div. Why: "Delete" sits apart on the left while "Cancel" and "Save" pair up on the right, below a divider that doubles against the last row's. How: This spreads the row out, slides it in each time it mounts, and reads its alignment and "Delete" visibility from the parent. */
 
 
 	--but-dan-dis : var( --ent-del-dis ); /* Entry Delete Display, set by its parent */ /* What: Delete Visibility. Why: A parent that already offers its own Delete has no use for this one. How: A parent sets --ent-del-dis to none, which ButBasCom's danger variant reads, and anywhere else this stays unset. */
@@ -421,7 +421,7 @@
 	border-top      : var( --bor-wid-sma ) solid var( --bor-mai-col );                           /* Border Width Small ~= 0.499px, Border Main Color = oklch( 0.91 0.005 240 ) */
 	display         : flex;
 	gap             : var( --spa-hor-m02 );                                                      /* Spacing Horizontal Base Minus 2 ~= 8.304px */
-	justify-content : var( --ent-foo-jus, space-between );                                       /* Entry Footer Justify, set by its parent, falling back to space-between */ /* What: Footer Alignment. Why: Without Delete, Cancel and Save sit alone on the right. How: A parent sets this to flex-end, falling back to space-between. */
+	justify-content : var( --ent-foo-jus, space-between );                                       /* Entry Footer Justify, set by its parent, falling back to space-between */ /* What: Footer Alignment. Why: Without "Delete", "Cancel" and "Save" sit alone on the right. How: A parent sets this to flex-end, falling back to space-between. */
 	margin          : 0 calc( var( --spa-hor-bas ) * -1 );                                       /* Spacing Horizontal Base ~= -14.572px */
 	padding         : var( --spa-ver-bas ) var( --spa-hor-bas ) 0;                               /* Spacing Vertical Base ~= 14.572px, Spacing Horizontal Base ~= 14.572px */
 
@@ -459,7 +459,7 @@
 
 }
 
-.delActDiv { /* What: Delete Actions Div. Why: The confirm's Cancel and Delete stay together at their natural size. How: This lays them out in a row that never grows or shrinks. */
+.delActDiv { /* What: Delete Actions Div. Why: The confirm's "Cancel" and "Delete" stay together at their natural size. How: This lays them out in a row that never grows or shrinks. */
 
 
 	display : flex;
@@ -477,7 +477,7 @@
 
 }
 
-.fooRigDiv { /* What: Footer Right Div. Why: Cancel and Save pair up on the right, even when there's no Delete. How: This lays them out in a fixed-size row pushed right. */
+.fooRigDiv { /* What: Footer Right Div. Why: "Cancel" and "Save" pair up on the right, even when there's no "Delete". How: This lays them out in a fixed-size row pushed right. */
 
 
 	display     : flex;
