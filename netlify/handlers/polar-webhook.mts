@@ -6,8 +6,8 @@
 import { admAutFun   } from '../lib/admin-auth.mts'; // What: Admin Authentication Function. Why: The webhook sets and clears the paid claim. How: This returns Firebase's admin auth service.
 import { isaLivFun   } from '../lib/polar.mts';      // What: Is-A Live Function. Why: Production listens to live Polar and previews to the sandbox. How: This checks the deploy context.
 import { ordUidFun   } from '../lib/polar.mts';      // What: Order UID Function. Why: An order names its account through the checkout's tags. How: This reads them.
-import { PRO_LIV_STR } from '../lib/polar.mts';      // What: Product Live String. Why: Only the sync product unlocks sync. How: This is the live product's id.
-import { PRO_SAN_STR } from '../lib/polar.mts';      // What: Product Sandbox String. Why: Previews check the sandbox product. How: This is its id.
+import { PRO_LIV_STR } from '../lib/polar.mts';      // What: Product Live String. Why: Only the sync product unlocks sync. How: This is the live product's ID.
+import { PRO_SAN_STR } from '../lib/polar.mts';      // What: Product Sandbox String. Why: Previews check the sandbox product. How: This is its ID.
 import { verWebFun   } from '../lib/polar.mts';      // What: Verify Webhook Function. Why: Only Polar may mark an account paid. How: This checks the signature.
 
 
@@ -59,7 +59,7 @@ import type { PolOrdTyp } from '../lib/polar.mts'; // What: Polar Order Type. Wh
  *
  * @param ordCurObj - Order Current Object: The webhook's order.
  *
- * @returns A promise that resolves with the account's id, or null when no
+ * @returns A promise that resolves with the account's ID, or null when no
  *          account matches.
  * @see {@link tagUidStr}
  *
@@ -171,7 +171,7 @@ async function webSerFun ( reqCurObj : Request, netCotObj : NetCotTyp ) : Promis
 	const refAllBoo = webEveObj.type === 'order.refunded' && webEveObj.data.status === 'refunded'; // What: Refunded All Boolean. Why: Only a full refund takes sync away. How: This is true for a refund that left the order fully refunded.
 
 
-	if ( paiNowBoo && !proMatBoo ) console.warn( `Polar order ${ webEveObj.data.id } is for another product` ); // What: Product Mismatch Log. Why: A paid order that unlocks nothing is worth noticing, in case its product was misread. How: This logs the order's id.
+	if ( paiNowBoo && !proMatBoo ) console.warn( `Polar order ${ webEveObj.data.id } is for another product` ); // What: Product Mismatch Log. Why: A paid order that unlocks nothing is worth noticing, in case its product was misread. How: This logs the order's ID.
 
 
 
@@ -189,7 +189,7 @@ async function webSerFun ( reqCurObj : Request, netCotObj : NetCotTyp ) : Promis
 	if ( !accUidStr ) { // What: No Account Check. Why: A purchase whose account can't be found needs a person's attention, not endless retries. How: This logs the order and acknowledges it.
 
 
-		console.warn( `No Firebase account for Polar order ${ webEveObj.data.id }` ); // What: Unmatched Log. Why: The order can be matched by hand from the log. How: This logs its id.
+		console.warn( `No Firebase account for Polar order ${ webEveObj.data.id }` ); // What: Unmatched Log. Why: The order can be matched by hand from the log. How: This logs its ID.
 
 
 

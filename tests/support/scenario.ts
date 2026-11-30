@@ -39,7 +39,7 @@ const PIC_BAS_OBJ = { activeItemId : null, anchorDay : 1, anchorDom : 1, anchorD
 
 
 
-const SIM_ITE_ARR : [ string, string ][] = [ // What: Simulation Item Array. Why: Each added picker needs items, some sharing names across pickers. How: Each row is a picker id and an item name.
+const SIM_ITE_ARR : [ string, string ][] = [ // What: Simulation Item Array. Why: Each added picker needs items, some sharing names across pickers. How: Each row is a picker ID and an item name.
 
 
 	[ 'pkr_sim_month',   'Sim Deep Clean' ],     // What: Monthly Item One. Why: The monthly picker needs a pool. How: This is its first item.
@@ -178,12 +178,12 @@ const addSimFun = ( staAppObj : StaAppTyp ) : StaAppTyp => ( { // What: Add Simu
 
 	tasks : [ ...staAppObj.tasks, ...SIM_TAS_ARR.map( ( simTasObj ) => ( { anchor : '2026-09-01', createdAt : '2026-09-01', dateMode : 'date', day : 1, dayOfMonth : 1, daysOfWeek : [ 1 ], hidden : false, interval : 1, lastDone : null, month : 1, nthOrdinal : 1, nthWeekday : 0, skipUntil : null, ...simTasObj } as TasRcdTyp ) ) ], // What: Tasks. Why: The scenario's reminders join the saved ones. How: This appends each, filled from shared defaults. // What: Type Assertion Note. Why: The rows only set what differs from the defaults. How: Each merged row is read as a full reminder record, since the defaults supply every other field.
 
-	daily : { // What: Daily. Why: The added pickers run in the daily list. How: This appends their ids.
+	daily : { // What: Daily. Why: The added pickers run in the daily list. How: This appends their IDs.
 
 
 		...staAppObj.daily, // What: Daily Spread. Why: The daily settings stay as the backup has them. How: This copies them.
 
-		pickerIds : [ ...staAppObj.daily.pickerIds, ...SIM_PIC_ARR.map( ( simPicObj ) => simPicObj.id! ) ] // What: Picker Identifiers. Why: The added pickers join the saved daily list. How: This appends their ids. // What: Non-Null Note. Why: Every scenario picker sets its id. How: The ! tells TypeScript it's set.
+		pickerIds : [ ...staAppObj.daily.pickerIds, ...SIM_PIC_ARR.map( ( simPicObj ) => simPicObj.id! ) ] // What: Picker Identifiers. Why: The added pickers join the saved daily list. How: This appends their IDs. // What: Non-Null Note. Why: Every scenario picker sets its ID. How: The ! tells TypeScript it's set.
 
 
 	},

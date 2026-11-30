@@ -61,7 +61,7 @@ const DAY_ONE_STR = '2026-10-05'; // What: Day One String. Why: The account flow
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param uidValStr - UID Value String: The account's id.
+ * @param uidValStr - UID Value String: The account's ID.
  *
  * @returns A promise that resolves with the emulator's reply.
  *
@@ -109,11 +109,11 @@ const claSetFun = ( uidValStr : string ) : Promise< AdmRepTyp > => ( // What: Cl
  * @param paiValBoo - Paid Value Boolean: Whether it starts paid, defaulting
  *                    to true.
  *
- * @returns A promise that resolves with the account's id.
+ * @returns A promise that resolves with the account's ID.
  *
  * @example
  * ```ts
- * await creAccFun('sync@example.com') // => the account's id
+ * await creAccFun('sync@example.com') // => the account's ID
  * ```
  *
 */
@@ -128,7 +128,7 @@ async function creAccFun ( emaAdrStr : string, paiValBoo : boolean = true ) : Pr
 
 
 
-	return sigNewObj.localId; // What: Identifier Return. Why: The account's id names it in later admin calls. How: This returns the account's id.
+	return sigNewObj.localId; // What: Identifier Return. Why: The account's ID names it in later admin calls. How: This returns the account's ID.
 
 
 }

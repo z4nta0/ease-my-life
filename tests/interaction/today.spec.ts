@@ -82,7 +82,7 @@ let errMesArr : string[] = []; // What: Error Message Array. Why: Each test's pa
  * @param curPagObj - Current Page Object: The page to look on.
  * @param modNamArr - Mode Name Array: Which picker modes qualify.
  *
- * @returns A promise that resolves with the card and its entry id, or null.
+ * @returns A promise that resolves with the card and its entry ID, or null.
  *
  * @example
  * ```ts
@@ -114,10 +114,10 @@ const picCarFun = async ( curPagObj : Page, modNamArr : string[] ) => { // What:
 
 
 
-		return { // What: Card Return. Why: The caller clicks within this card. How: This returns the card and its entry id.
+		return { // What: Card Return. Why: The caller clicks within this card. How: This returns the card and its entry ID.
 
 
-			entIdeStr : curEntObj.eid, // What: Entry Identifier String. Why: The caller checks the saved entry afterward. How: This is the entry's id.
+			entIdeStr : curEntObj.eid, // What: Entry Identifier String. Why: The caller checks the saved entry afterward. How: This is the entry's ID.
 
 			carLoc : curPagObj.locator( ENT_CAR_STR ).filter( { has : curPagObj.locator( `[aria-label="Mark ${ namTexStr } complete"]` ) } ) // What: Card Locator. Why: The caller clicks within it. How: This finds the card holding the named check button.
 

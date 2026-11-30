@@ -7,8 +7,8 @@ import { admAutFun   } from '../lib/admin-auth.mts'; // What: Admin Authenticati
 import { API_LIV_STR } from '../lib/polar.mts';      // What: API Live String. Why: Production checkouts are created on live Polar. How: This is its address.
 import { API_SAN_STR } from '../lib/polar.mts';      // What: API Sandbox String. Why: Preview checkouts are created in the sandbox. How: This is its address.
 import { isaLivFun   } from '../lib/polar.mts';      // What: Is-A Live Function. Why: Only production uses live Polar. How: This checks the deploy context.
-import { PRO_LIV_STR } from '../lib/polar.mts';      // What: Product Live String. Why: Production sells the live product. How: This is its id.
-import { PRO_SAN_STR } from '../lib/polar.mts';      // What: Product Sandbox String. Why: Previews sell the sandbox product. How: This is its id.
+import { PRO_LIV_STR } from '../lib/polar.mts';      // What: Product Live String. Why: Production sells the live product. How: This is its ID.
+import { PRO_SAN_STR } from '../lib/polar.mts';      // What: Product Sandbox String. Why: Previews sell the sandbox product. How: This is its ID.
 
 
 import type { NetCotTyp } from '../lib/polar.mts'; // What: Netlify Context Type. Why: The function reads which deploy it runs in. How: This types the one field of Netlify's context it uses.
@@ -24,8 +24,8 @@ import type { NetCotTyp } from '../lib/polar.mts'; // What: Netlify Context Type
  * Starts a purchase of the paid sync upgrade. The app posts here with the
  * signed-in person's Firebase ID token, which this function verifies (and
  * requires a verified email, as the Firestore rules do), then asks Polar
- * for a checkout of the sync product tagged with the account's id, as the
- * customer's external id and in the checkout's metadata, with the email
+ * for a checkout of the sync product tagged with the account's ID, as the
+ * customer's external ID and in the checkout's metadata, with the email
  * filled in. The app sends the person to the checkout's address, and
  * Polar's webhook (polar-webhook.mts) unlocks the account once paid. The
  * production site uses live Polar and every other deploy the sandbox, and a
@@ -89,7 +89,7 @@ async function cheSerFun ( reqCurObj : Request, netCotObj : NetCotTyp ) : Promis
 
 
 
-	let decTokObj; // What: Decoded Token Object. Why: The account's id and email come from the verified token. How: The try below sets it.
+	let decTokObj; // What: Decoded Token Object. Why: The account's ID and email come from the verified token. How: The try below sets it.
 
 
 
@@ -139,8 +139,8 @@ async function cheSerFun ( reqCurObj : Request, netCotObj : NetCotTyp ) : Promis
 
 
 			customer_email       : decTokObj.email,                                      // What: Customer Email. Why: The buyer shouldn't retype it. How: This fills it in from the account.
-			external_customer_id : decTokObj.uid,                                        // What: External Customer Identifier. Why: The webhook finds the account by it. How: This is the account's id.
-			metadata             : { firebaseUid : decTokObj.uid },                      // What: Metadata. Why: The order keeps the account's id even if the customer record changes. How: This copies it in.
+			external_customer_id : decTokObj.uid,                                        // What: External Customer Identifier. Why: The webhook finds the account by it. How: This is the account's ID.
+			metadata             : { firebaseUid : decTokObj.uid },                      // What: Metadata. Why: The order keeps the account's ID even if the customer record changes. How: This copies it in.
 			products             : [ proIdeStr ],                                        // What: Products. Why: The checkout sells the sync product. How: This lists it.
 			success_url          : `${ new URL( reqCurObj.url ).origin }/?purchase=sync` // What: Success URL. Why: The buyer returns to the app marked as a purchase. How: This is the site's own address, marked as a purchase.
 

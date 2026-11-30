@@ -191,7 +191,7 @@ test( 'the first-sync choice passes the accessibility checks', async ( { page : 
 
 	const emaAdrStr = `a11y-choice-${ Date.now() }@example.com`; // What: Email Address String. Why: The screen needs its own account. How: This builds a unique address.
 	const errMesArr = watErrFun( curPagObj );                    // What: Error Message Array. Why: A screen fails on any page error. How: This starts watching.
-	const uidValStr = await creAccFun( emaAdrStr );              // What: UID Value String. Why: The cloud copy is written under the account's id. How: This creates the paid account.
+	const uidValStr = await creAccFun( emaAdrStr );              // What: UID Value String. Why: The cloud copy is written under the account's ID. How: This creates the paid account.
 
 
 	await fetch( `${ FIR_EMU_STR }/v1/projects/${ EMU_PRO_STR }/databases/(default)/documents/users/${ uidValStr }`, { // What: Cloud Copy Write. Why: The choice only appears when the account already has a copy. How: This writes an empty manifest into the emulator as its owner.

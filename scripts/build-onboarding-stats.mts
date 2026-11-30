@@ -9,7 +9,7 @@ import patModObj from 'node:path'; // What: Path Module Object. Why: The output 
 import { fileURLToPath } from 'node:url';                             // What: File URL To Path. Why: ESM modules have no __dirname, so this script reconstructs its own folder. How: This converts import.meta.url for CUR_DIR_STR.
 import { isoDayFun     } from '../src/utils/date.ts';                 // What: ISO Day Function. Why: Today's day index needs the same local-calendar YYYY-MM-DD key the app stores. How: This formats today's date as that key in simDatFun.
 import { ONB_ASP_ARR   } from '../src/state/onboarding-seed-data.ts'; // What: Onboarding All-Sample-Pickers Array. Why: These are the Welcome Tour's sample picker definitions, the first one leading. How: The picker and item records are both built from it.
-import { ONB_TAS_ARR   } from '../src/state/onboarding-seed-data.ts'; // What: Onboarding Task Array. Why: The sample reminder history needs the real "Take trash out for pickup" task definition. How: This is searched by id for TRA_TAS_OBJ.
+import { ONB_TAS_ARR   } from '../src/state/onboarding-seed-data.ts'; // What: Onboarding Task Array. Why: The sample reminder history needs the real "Take trash out for pickup" task definition. How: This is searched by ID for TRA_TAS_OBJ.
 import { SED_NAM_OBJ   } from '../src/state/seed.ts';                 // What: Seed Namespace Object. Why: The sample history should come from the same pick simulator the app's own seeding uses. How: Its picLogFun runs once in simDatFun over a 365-day span.
 import { writeFileSync } from 'node:fs';                              // What: Write File Sync. Why: The generated file has to land on disk. How: This writes buiOutFun's text to OUT_PAT_STR in the module init.
 
@@ -64,7 +64,7 @@ import type { RawStaTyp } from '../src/state/onboarding-seed-data.ts'; // What: 
 
 const CUR_DIR_STR = patModObj.dirname( fileURLToPath( import.meta.url ) );                           // What: Current Directory String. Why: The output path is resolved from this script's own folder, not the folder it's run from. How: This converts import.meta.url to a file path and takes its directory.
 const OUT_PAT_STR = patModObj.join( CUR_DIR_STR, '..', 'src', 'state', 'onboarding-stats-data.ts' ); // What: Output Path String. Why: The generated file always lands in the same place. How: This joins CUR_DIR_STR with the data file's path in src/state.
-const TRA_TAS_OBJ = ONB_TAS_ARR.find( ( curTasObj ) => curTasObj.id === 'tk_ob_trash' )!;            // What: Trash Task Object. Why: Only the weekly "Take trash out for pickup" reminder gets history, since the one-time prescription reminder hasn't been completed on a fresh install. How: This finds its definition by id. // What: Non-Null Note. Why: The onboarding task list includes the weekly trash reminder. How: The ! tells TypeScript the find returns it.
+const TRA_TAS_OBJ = ONB_TAS_ARR.find( ( curTasObj ) => curTasObj.id === 'tk_ob_trash' )!;            // What: Trash Task Object. Why: Only the weekly "Take trash out for pickup" reminder gets history, since the one-time prescription reminder hasn't been completed on a fresh install. How: This finds its definition by ID. // What: Non-Null Note. Why: The onboarding task list includes the weekly trash reminder. How: The ! tells TypeScript the find returns it.
 
 // #endregion Constants
 
@@ -115,12 +115,12 @@ const buiIteFun = () : Partial< IteRcdTyp >[] => ONB_ASP_ARR.flatMap( ( curPicOb
 
 
 
-	return { // What: Item Record Return. Why: This is one item in the record shape addPicFun builds. How: This sets its ids, name, weight, and value, then the drift fields for an ease item.
+	return { // What: Item Record Return. Why: This is one item in the record shape addPicFun builds. How: This sets its IDs, name, weight, and value, then the drift fields for an ease item.
 
 
-		id       : curIteObj.id,                                                        // What: ID. Why: Each item keeps its own id. How: This copies it from the definition.
+		id       : curIteObj.id,                                                        // What: ID. Why: Each item keeps its own ID. How: This copies it from the definition.
 		name     : curIteObj.name,                                                      // What: Name. Why: Each item keeps its own name. How: This copies it from the definition.
-		pickerId : curPicObj.id,                                                        // What: Picker ID. Why: Each item points at its picker. How: This copies the picker's id.
+		pickerId : curPicObj.id,                                                        // What: Picker ID. Why: Each item points at its picker. How: This copies the picker's ID.
 		value    : curIteObj.value != null ? curIteObj.value : ( isaDowBoo ? 100 : 0 ), // What: Value. Why: An item without a set value starts full for ease-down and empty otherwise. How: This keeps the definition's value or falls back by mode.
 		weight   : isaDowBoo ? 1 : ( curIteObj.weight || 1 ),                           // What: Weight. Why: Ease-down items all weigh the same, and others default to 1. How: This forces 1 for ease-down and otherwise keeps the definition's weight.
 
@@ -173,7 +173,7 @@ const buiPicFun = () : Partial< PicRcdTyp >[] => ONB_ASP_ARR.map( ( curPicObj ) 
 	easeMax    : 20,                      // What: Ease Maximum. Why: A new picker without its own latest drift gets the default. How: This mirrors addPicFun's default.
 	easeMin    : 10,                      // What: Ease Minimum. Why: A new picker without its own soonest drift gets the default. How: This mirrors addPicFun's default.
 	group      : curPicObj.group,         // What: Group. Why: Each sample picker keeps its own group. How: This copies it from the definition.
-	id         : curPicObj.id,            // What: ID. Why: Each sample picker keeps its own id, which its items point at. How: This copies it from the definition.
+	id         : curPicObj.id,            // What: ID. Why: Each sample picker keeps its own ID, which its items point at. How: This copies it from the definition.
 	mode       : curPicObj.mode,          // What: Mode. Why: Each sample picker keeps its own picking mode. How: This copies it from the definition.
 	name       : curPicObj.name,          // What: Name. Why: Each sample picker keeps its own name. How: This copies it from the definition.
 	threshold  : 100                      // What: Threshold. Why: A new picker without its own charge threshold gets the default. How: This mirrors addPicFun's default.

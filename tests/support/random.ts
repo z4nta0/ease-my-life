@@ -24,7 +24,7 @@ import type { Page } from '@playwright/test'; // What: Page. Why: The seeding in
  * the same seed and the same clock then make the same picks, which is what
  * lets a simulation on one branch be compared against another. Each page
  * load restarts the generator from the seed mixed with a count of the tab's
- * loads, so no load replays another's draws or ids. It relies on the dev
+ * loads, so no load replays another's draws or IDs. It relies on the dev
  * server, whose stack traces keep each module's source path.
  *
  * Sections:
@@ -48,7 +48,7 @@ import type { Page } from '@playwright/test'; // What: Page. Why: The seeding in
  * Installs the split random stream on a page before any of the app's code
  * runs, so every load of the page starts the seeded generator from a point
  * set by the seed and by how many loads the tab has made before it. The
- * load count keeps a reload from replaying the draws and ids of an earlier
+ * load count keeps a reload from replaying the draws and IDs of an earlier
  * load, and it repeats exactly from run to run. The faked clock can't stand
  * in for it: inside an init script, Date.now() still reads the time the
  * clock was installed at, whatever day the suite has moved it to since. The

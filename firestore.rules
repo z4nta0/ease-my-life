@@ -61,10 +61,10 @@ service cloud.firestore { // What: Firestore Service. Why: These rules cover the
 
 		// #region isaOwnFun
 
-		function isaOwnFun ( uidValStr ) { // What: Is-An Owner Function. Why: Only the account itself may read or delete its copy. How: This is true for a signed-in account with that id and a verified email.
+		function isaOwnFun ( uidValStr ) { // What: Is-An Owner Function. Why: Only the account itself may read or delete its copy. How: This is true for a signed-in account with that ID and a verified email.
 
 
-			return request.auth != null && request.auth.uid == uidValStr && request.auth.token.email_verified == true; // What: Owner Return. Why: A sign-in without a verified email could belong to anyone. How: This checks the account, its id, and its verified email.
+			return request.auth != null && request.auth.uid == uidValStr && request.auth.token.email_verified == true; // What: Owner Return. Why: A sign-in without a verified email could belong to anyone. How: This checks the account, its ID, and its verified email.
 
 
 		}

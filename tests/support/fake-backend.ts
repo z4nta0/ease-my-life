@@ -4,7 +4,7 @@
 // #region Imports
 
 import { oldVerFun } from '../../src/state/sync-versions.ts'; // What: Old Version Function. Why: The fake retires old versions by the real backend's rule. How: This lists the version keys to delete.
-import { verKeyFun } from '../../src/state/sync-versions.ts'; // What: Version Key Function. Why: The fake stores versions under the real backend's names. How: This joins a document's id and hash.
+import { verKeyFun } from '../../src/state/sync-versions.ts'; // What: Version Key Function. Why: The fake stores versions under the real backend's names. How: This joins a document's ID and hash.
 
 
 import type { CldManTyp } from '../../src/state/sync-versions.ts'; // What: Cloud Manifest Type. Why: The fake hands the retirement rule the manifest with its prior, as the real backend does. How: This types it.
@@ -22,7 +22,7 @@ import type { SynManTyp } from '../../src/state/sync-engine.ts';   // What: Sync
  * An in-memory stand-in for the cloud copy, so the sync engine can be tested
  * without Firebase. It keeps one manifest and the documents it lists, commits
  * an upload only when the manifest's revision is still the one the upload was
- * built from, as the real backend's transaction does, and records the ids of
+ * built from, as the real backend's transaction does, and records the IDs of
  * each download and each committed upload, so a test can check what a sync
  * downloaded and uploaded. It also keeps every version beside the old ones
  * and retires them after each upload by the real backend's own rule, so a
@@ -45,13 +45,13 @@ import type { SynManTyp } from '../../src/state/sync-engine.ts';   // What: Sync
 type FakBacTyp = SynBacTyp & { // What: Fake Backend Type. Why: Tests read what the fake holds and how it was called. How: This adds those to the backend's calls.
 
 
-	docTexMap : Map< string, string >,  // What: Document Text Map. Why: Tests read the stored documents. How: This holds each document's JSON text by id.
-	getIdeArr : string[][],             // What: Get Identifier Array. Why: Tests check which documents a sync downloaded. How: This records the ids of each download.
+	docTexMap : Map< string, string >,  // What: Document Text Map. Why: Tests read the stored documents. How: This holds each document's JSON text by ID.
+	getIdeArr : string[][],             // What: Get Identifier Array. Why: Tests check which documents a sync downloaded. How: This records the IDs of each download.
 	manCurFun : () => SynManTyp | null, // What: Manifest Current Function. Why: Tests read the stored manifest. How: This returns it.
 	manDelFun : () => void,             // What: Manifest Delete Function. Why: A test can delete the cloud copy from another device. How: This removes the stored manifest.
-	putIdeArr : string[][],             // What: Put Identifier Array. Why: Tests check which documents a sync uploaded. How: This records the ids of each committed upload.
+	putIdeArr : string[][],             // What: Put Identifier Array. Why: Tests check which documents a sync uploaded. How: This records the IDs of each committed upload.
 	rejCouObj : { couNum : number },    // What: Reject Count Object. Why: A test can make uploads lose the race. How: This counts how many of the next uploads are refused.
-	verKeySet : Set< string >           // What: Version Key Set. Why: Tests check which stored versions remain after cleanup. How: This holds each stored version's key, the document id and hash.
+	verKeySet : Set< string >           // What: Version Key Set. Why: Tests check which stored versions remain after cleanup. How: This holds each stored version's key, the document ID and hash.
 
 
 };
@@ -82,12 +82,12 @@ type FakBacTyp = SynBacTyp & { // What: Fake Backend Type. Why: Tests read what 
 function fakBacFun () : FakBacTyp {
 
 
-	const docTexMap = new Map< string, string >(); // What: Document Text Map. Why: The fake stores documents as the real one does, as JSON text. How: This maps each id to its text.
+	const docTexMap = new Map< string, string >(); // What: Document Text Map. Why: The fake stores documents as the real one does, as JSON text. How: This maps each ID to its text.
 	const rejCouObj = { couNum : 0 };              // What: Reject Count Object. Why: Tests can fake a lost race. How: This counts the uploads still to refuse.
 	const verKeySet = new Set< string >();         // What: Version Key Set. Why: The real backend keeps every version beside the old ones until cleanup deletes it. How: This holds each stored version's key.
 
-	const getIdeArr : string[][] = []; // What: Get Identifier Array. Why: Downloads are recorded for tests. How: Each entry is one download's ids.
-	const putIdeArr : string[][] = []; // What: Put Identifier Array. Why: Uploads are recorded for tests. How: Each entry is one committed upload's ids.
+	const getIdeArr : string[][] = []; // What: Get Identifier Array. Why: Downloads are recorded for tests. How: Each entry is one download's IDs.
+	const putIdeArr : string[][] = []; // What: Put Identifier Array. Why: Uploads are recorded for tests. How: Each entry is one committed upload's IDs.
 
 	let manCurObj : SynManTyp | null         = null; // What: Manifest Current Object. Why: The fake holds one manifest. How: This is null until the first upload.
 	let priHasObj : Record< string, string > = {};   // What: Prior Hash Object. Why: The real manifest lists the replaced revision's hashes as prior, for cleanup. How: This holds them, empty before the first commit.
@@ -107,17 +107,17 @@ function fakBacFun () : FakBacTyp {
 		manCurFun : () => manCurObj,                                       // What: Manifest Current Function. Why: Tests read the stored manifest. How: This returns it.
 		manDelFun : () => { manCurObj = null; },                           // What: Manifest Delete Function. Why: Tests delete the cloud copy. How: This removes the manifest.
 
-		getDocFun : async ( docHasObj ) => { // What: Get Document Function. Why: A sync downloads the documents it needs. How: This records the ids and returns each stored text.
+		getDocFun : async ( docHasObj ) => { // What: Get Document Function. Why: A sync downloads the documents it needs. How: This records the IDs and returns each stored text.
 
 
-			const docIdeArr = Object.keys( docHasObj ); // What: Document Identifier Array. Why: The fake keeps one version per id, so only the ids matter. How: This lists them.
+			const docIdeArr = Object.keys( docHasObj ); // What: Document Identifier Array. Why: The fake keeps one version per ID, so only the IDs matter. How: This lists them.
 
 
-			getIdeArr.push( docIdeArr ); // What: Download Record. Why: Tests check what was downloaded. How: This adds the ids.
+			getIdeArr.push( docIdeArr ); // What: Download Record. Why: Tests check what was downloaded. How: This adds the IDs.
 
 
 
-			return Object.fromEntries( docIdeArr.map( ( docIdeStr ) => [ docIdeStr, docTexMap.get( docIdeStr )! ] ) ); // What: Document Text Return. Why: The engine parses the texts. How: This maps each id to its text. // What: Non-Null Note. Why: A sync is expected to download only ids that are stored. How: The ! tells TypeScript the text exists.
+			return Object.fromEntries( docIdeArr.map( ( docIdeStr ) => [ docIdeStr, docTexMap.get( docIdeStr )! ] ) ); // What: Document Text Return. Why: The engine parses the texts. How: This maps each ID to its text. // What: Non-Null Note. Why: A sync is expected to download only IDs that are stored. How: The ! tells TypeScript the text exists.
 
 
 		},
@@ -182,7 +182,7 @@ function fakBacFun () : FakBacTyp {
 			manCurObj = structuredClone( manNewObj ); // What: Manifest Write. Why: The manifest commits with the documents. How: This stores a copy.
 
 
-			putIdeArr.push( Object.keys( docTexObj ) ); // What: Upload Record. Why: Tests check what was uploaded. How: This adds the ids.
+			putIdeArr.push( Object.keys( docTexObj ) ); // What: Upload Record. Why: Tests check what was uploaded. How: This adds the IDs.
 
 
 

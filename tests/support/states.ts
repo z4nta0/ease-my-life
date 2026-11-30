@@ -47,7 +47,7 @@ type StaRcdTyp = { // What: State Record Type. Why: Every check reads the same d
 	heiNum  : number,                                  // What: Height Number. Why: The viewport's height decides what's on screen. How: This is the viewport height in CSS pixels.
 	ideStr  : string,                                  // What: Identifier String. Why: Each test names the state it checks. How: This becomes part of the test title.
 	popStr? : string,                                  // What: Pop-Up String. Why: A pop-up that doesn't hold focus has to close once focus moves past it, or it could cover the next stop. How: This holds the selector matching the state's open pop-up, which the keyboard walk expects gone after its first stop.
-	tabStr  : string,                                  // What: Tab String. Why: Each state shows one tab. How: This is the tab's navigation id: today, picker, stats, data, or settings.
+	tabStr  : string,                                  // What: Tab String. Why: Each state shows one tab. How: This is the tab's navigation ID: today, picker, stats, data, or settings.
 	widNum  : number                                   // What: Width Number. Why: Layouts change with width. How: This is the viewport width in CSS pixels.
 
 
@@ -298,7 +298,7 @@ const REA_STA_ARR : StaRcdTyp[] = [ // What: Reachable State Array. Why: A pop-u
  * - `popStr` (String): Pop-Up String, the selector matching an open pop-up
  *   the keyboard walk expects to close. None of these rows has one.
  *
- * - `tabStr` (String): Tab String, the tab's navigation id.
+ * - `tabStr` (String): Tab String, the tab's navigation ID.
  *
  * - `widNum` (Number): Width Number, the viewport width in CSS pixels.
  *

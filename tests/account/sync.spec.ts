@@ -474,7 +474,7 @@ test( 'resetting a signed-in device can delete the cloud copy too, and signs the
 
 	const emaAdrStr = `wipe-${ Date.now() }@example.com`;                                                                      // What: Email Address String. Why: Each run needs its own account. How: This builds a unique address.
 	const errMesArr = watErrFun( curPagObj );                                                                                  // What: Error Message Array. Why: The flow fails on any page error. How: This starts watching.
-	const uidValStr = await creAccFun( emaAdrStr );                                                                            // What: UID Value String. Why: The cloud copy is checked by the account's id. How: This creates the paid account.
+	const uidValStr = await creAccFun( emaAdrStr );                                                                            // What: UID Value String. Why: The cloud copy is checked by the account's ID. How: This creates the paid account.
 	const manUrlStr = `${ FIR_EMU_STR }/v1/projects/${ EMU_PRO_STR }/databases/(default)/documents/users/${ uidValStr }`; // What: Manifest URL String. Why: The test reads the emulator's copy directly. How: This is the manifest's REST address.
 
 

@@ -58,7 +58,7 @@ const docKeyFun = ( staAppObj : RawSavTyp ) : string => canJsoFun( splStaFun( st
 
 
 
-const rowBuiFun = ( rowIdeStr : string, datValStr : string ) : RawSavTyp => ({ date : datValStr, id : rowIdeStr }); // What: Row Build Function. Why: Flows add pick log rows on chosen days. How: This builds one with an id and date.
+const rowBuiFun = ( rowIdeStr : string, datValStr : string ) : RawSavTyp => ({ date : datValStr, id : rowIdeStr }); // What: Row Build Function. Why: Flows add pick log rows on chosen days. How: This builds one with an ID and date.
 
 
 

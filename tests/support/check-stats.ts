@@ -95,8 +95,8 @@ const expStaFun = ( staAppObj : StaAppTyp, todIsoStr : string, ranDayNum : numbe
 	// #region Range Filters And Day Aggregates
 
 	const cutIsoStr = ranDayNum === null ? '' : addDayFun( todIsoStr, -( ranDayNum - 1 ) );                                          // What: Cut ISO String. Why: A range keeps rows from its first day on. How: This is that day, or empty for All Time.
-	const hidPicSet = new Set( staAppObj.pickers.filter( ( curPicObj ) => curPicObj.hidden ).map( ( curPicObj ) => curPicObj.id ) ); // What: Hidden Picker Set. Why: Hidden pickers' rows don't count. How: This collects their ids.
-	const hidTasSet = new Set( staAppObj.tasks.filter( ( curTasObj ) => curTasObj.hidden ).map( ( curTasObj ) => curTasObj.id ) );   // What: Hidden Task Set. Why: Hidden reminders' completions don't count. How: This collects their ids.
+	const hidPicSet = new Set( staAppObj.pickers.filter( ( curPicObj ) => curPicObj.hidden ).map( ( curPicObj ) => curPicObj.id ) ); // What: Hidden Picker Set. Why: Hidden pickers' rows don't count. How: This collects their IDs.
+	const hidTasSet = new Set( staAppObj.tasks.filter( ( curTasObj ) => curTasObj.hidden ).map( ( curTasObj ) => curTasObj.id ) );   // What: Hidden Task Set. Why: Hidden reminders' completions don't count. How: This collects their IDs.
 	const dayAggMap = new Map< string, { donNum : number, totNum : number } >();                                                     // What: Day Aggregate Map. Why: Full days and the streak are per-day figures. How: This collects each day's done and total counts.
 
 

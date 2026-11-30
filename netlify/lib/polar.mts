@@ -20,7 +20,7 @@ import { timingSafeEqual } from 'node:crypto'; // What: Timing Safe Equal. Why: 
  * to the sandbox. Each has its own product, API address, and secrets.
  *
  * Polar signs each webhook the Standard Webhooks way: an HMAC-SHA256 of the
- * message id, its timestamp, and its body, keyed by the endpoint's secret
+ * message ID, its timestamp, and its body, keyed by the endpoint's secret
  * (its base64-decoded bytes, for a secret written that way),
  * sent base64-encoded in the webhook-signature header. A webhook whose
  * signature doesn't match, or whose timestamp is more than five minutes
@@ -52,8 +52,8 @@ type PolOrdTyp = { customer? : { email? : string, external_id? : string | null }
 
 const API_LIV_STR = 'https://api.polar.sh';                 // What: API Live String. Why: Production checkouts are created on live Polar. How: This is its API address.
 const API_SAN_STR = 'https://sandbox-api.polar.sh';         // What: API Sandbox String. Why: Previews create checkouts in Polar's sandbox. How: This is its API address.
-const PRO_LIV_STR = '84f9df3f-576a-49be-a989-f7a75fb6b91e'; // What: Product Live String. Why: Production sells the live Ease My Life Sync product. How: This is its id.
-const PRO_SAN_STR = '16fd9863-be3a-4968-8423-53002acaba2f'; // What: Product Sandbox String. Why: Previews sell the sandbox copy of the product. How: This is its id.
+const PRO_LIV_STR = '84f9df3f-576a-49be-a989-f7a75fb6b91e'; // What: Product Live String. Why: Production sells the live Ease My Life Sync product. How: This is its ID.
+const PRO_SAN_STR = '16fd9863-be3a-4968-8423-53002acaba2f'; // What: Product Sandbox String. Why: Previews sell the sandbox copy of the product. How: This is its ID.
 const TIM_TOL_NUM = 300;                                    // What: Time Tolerance Number. Why: A replayed old webhook must be refused. How: This allows five minutes, in seconds, between Polar's timestamp and now.
 
 // #endregion Constants
@@ -97,14 +97,14 @@ const isaLivFun = ( depCotStr : string ) : boolean => depCotStr === 'production'
  *
  * @summary
  * Reads which Firebase account an order belongs to, from the customer's
- * external id or the order's firebaseUid metadata. It returns null for an
+ * external ID or the order's firebaseUid metadata. It returns null for an
  * order that carries neither (a plain checkout link).
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
  * @param ordCurObj - Order Current Object: The webhook's order.
  *
- * @returns The account's id, or null.
+ * @returns The account's ID, or null.
  *
  * @example
  * ```ts
@@ -116,8 +116,8 @@ const isaLivFun = ( depCotStr : string ) : boolean => depCotStr === 'production'
 function ordUidFun ( ordCurObj : PolOrdTyp ) : string | null {
 
 
-	const extIdeStr = ordCurObj.customer?.external_id; // What: External Identifier String. Why: The checkout tags its customer with the account's id. How: This reads it.
-	const metUidAny = ordCurObj.metadata?.firebaseUid; // What: Metadata UID Any. Why: The checkout also copies the id into the order's metadata. How: This reads it.
+	const extIdeStr = ordCurObj.customer?.external_id; // What: External Identifier String. Why: The checkout tags its customer with the account's ID. How: This reads it.
+	const metUidAny = ordCurObj.metadata?.firebaseUid; // What: Metadata UID Any. Why: The checkout also copies the ID into the order's metadata. How: This reads it.
 
 
 
@@ -165,7 +165,7 @@ function verWebFun ( bodTexStr : string, reqHeaObj : Headers, webSecStr : string
 
 	// #region Header Validation
 
-	const mesIdeStr = reqHeaObj.get( 'webhook-id' );        // What: Message Identifier String. Why: The id is part of what's signed. How: This reads its header.
+	const mesIdeStr = reqHeaObj.get( 'webhook-id' );        // What: Message Identifier String. Why: The ID is part of what's signed. How: This reads its header.
 	const mesSigStr = reqHeaObj.get( 'webhook-signature' ); // What: Message Signature String. Why: The signatures to check. How: This reads their header.
 	const mesTimStr = reqHeaObj.get( 'webhook-timestamp' ); // What: Message Timestamp String. Why: The time is signed and checked for freshness. How: This reads its header.
 
@@ -185,7 +185,7 @@ function verWebFun ( bodTexStr : string, reqHeaObj : Headers, webSecStr : string
 	const b64KeyStr = webSecStr.startsWith( 'whsec_' ) ? webSecStr.slice( 6 ) : webSecStr;                                  // What: Base64 Key String. Why: A Standard Webhooks secret may carry a whsec_ prefix before its base64 key. How: This drops it.
 	const b64ValBoo = b64KeyStr.length > 0 && b64KeyStr.length % 4 === 0 && /^[A-Za-z0-9+/]*={0,2}$/.test( b64KeyStr );     // What: Base64 Valid Boolean. Why: Only a valid base64 string is also tried as a decoded key. How: This checks its length and characters.
 	const keyBufArr = [ Buffer.from( webSecStr, 'utf8' ), ...( b64ValBoo ? [ Buffer.from( b64KeyStr, 'base64' ) ] : [] ) ]; // What: Key Buffer Array. Why: A signature may have been made with either key. How: This lists the secret's own bytes and, when valid, its decoded bytes.
-	const sigConStr = `${ mesIdeStr }.${ Math.floor( Number( mesTimStr ) ) }.${ bodTexStr }`;                               // What: Signed Content String. Why: Polar signs the id, the timestamp, and the body joined by dots. How: This builds the same text.
+	const sigConStr = `${ mesIdeStr }.${ Math.floor( Number( mesTimStr ) ) }.${ bodTexStr }`;                               // What: Signed Content String. Why: Polar signs the ID, the timestamp, and the body joined by dots. How: This builds the same text.
 	const expSigArr = keyBufArr.map( ( keyBufObj ) => createHmac( 'sha256', keyBufObj ).update( sigConStr ).digest() );     // What: Expected Signature Array. Why: A genuine signature matches one of these. How: This signs the content with each key.
 
 	// #endregion Expected Signatures

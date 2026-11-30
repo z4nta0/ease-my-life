@@ -150,7 +150,7 @@ test( 'closing the controls commits a toggle', async ( { page : curPagObj } ) =>
 	// #region Card Lookup
 
 	const carSecLoc = picCarFun( curPagObj );                                                                                      // What: Card Section Locator. Why: The first picker is changed. How: This finds its card.
-	const picIdeStr = ( await carSecLoc.getAttribute( 'data-picker-row-identifier' ) )!;                                           // What: Picker Identifier String. Why: The saved picker is checked afterwards. How: This reads the card's picker id. // What: Non-Null Note. Why: The card was selected by that attribute. How: The ! tells TypeScript it's present.
+	const picIdeStr = ( await carSecLoc.getAttribute( 'data-picker-row-identifier' ) )!;                                           // What: Picker Identifier String. Why: The saved picker is checked afterwards. How: This reads the card's picker ID. // What: Non-Null Note. Why: The card was selected by that attribute. How: The ! tells TypeScript it's present.
 	const preSkiBoo = ( await reaStaFun( curPagObj ) )!.pickers.find( ( curPicObj ) => curPicObj.id === picIdeStr )!.skipHolidays; // What: Previous Skip Boolean. Why: The toggle flips it. How: This reads it first. // What: Non-Null Note. Why: The state was saved and the card names a real picker. How: Each ! tells TypeScript the value exists.
 
 	// #endregion Card Lookup
@@ -177,7 +177,7 @@ test( 'the vacation button switches a whole picker off', async ( { page : curPag
 
 
 	const carSecLoc = picCarFun( curPagObj );                                            // What: Card Section Locator. Why: The first picker is switched off. How: This finds its card.
-	const picIdeStr = ( await carSecLoc.getAttribute( 'data-picker-row-identifier' ) )!; // What: Picker Identifier String. Why: Its items are checked afterwards. How: This reads the id. // What: Non-Null Note. Why: The card was selected by that attribute. How: The ! tells TypeScript it's present.
+	const picIdeStr = ( await carSecLoc.getAttribute( 'data-picker-row-identifier' ) )!; // What: Picker Identifier String. Why: Its items are checked afterwards. How: This reads the ID. // What: Non-Null Note. Why: The card was selected by that attribute. How: The ! tells TypeScript it's present.
 
 
 	await carSecLoc.locator( '[aria-label^="Active: all items in"]' ).click(); // What: Vacation Click Call. Why: The button deactivates every item. How: This clicks it while it still reads Active, the name its visible label leads.

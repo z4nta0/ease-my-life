@@ -12,8 +12,8 @@ import { admPosFun   } from '../support/emulator.ts';        // What: Admin Post
 import { before      } from 'node:test';                     // What: Before. Why: The handlers' setup is set once for every case. How: This runs it first.
 import { createHmac  } from 'node:crypto';                   // What: Create HMAC. Why: Test webhooks are signed the way Polar signs them. How: This computes their signatures.
 import { EMU_PRO_STR } from '../../src/emulator-project.ts'; // What: Emulator Project String. Why: Admin calls name the project. How: This is the demo project.
-import { PRO_LIV_STR } from '../../netlify/lib/polar.mts';   // What: Product Live String. Why: Test orders are for the sync product. How: This is its id.
-import { PRO_SAN_STR } from '../../netlify/lib/polar.mts';   // What: Product Sandbox String. Why: A preview's checkout sells the sandbox product. How: This is its id.
+import { PRO_LIV_STR } from '../../netlify/lib/polar.mts';   // What: Product Live String. Why: Test orders are for the sync product. How: This is its ID.
+import { PRO_SAN_STR } from '../../netlify/lib/polar.mts';   // What: Product Sandbox String. Why: A preview's checkout sells the sandbox product. How: This is its ID.
 import { test        } from 'node:test';                     // What: Test. Why: Each case is its own test. How: This declares them.
 
 // #endregion Imports
@@ -105,7 +105,7 @@ async function accNewFun ( verEmaBoo : boolean, staClaObj : object = {} ) : Prom
 
 
 
-	return { emaStr : emaAdrStr, tokStr : sigExiObj.idToken, uidStr : sigNewObj.localId }; // What: Account Return. Why: Cases use the email, token, and id. How: This returns them.
+	return { emaStr : emaAdrStr, tokStr : sigExiObj.idToken, uidStr : sigNewObj.localId }; // What: Account Return. Why: Cases use the email, token, and ID. How: This returns them.
 
 
 }
@@ -173,9 +173,9 @@ function webReqFun ( webEveObj : object, sigSecAny : string | Buffer = WEB_SEC_S
 
 
 	const bodTexStr = JSON.stringify( webEveObj );                           // What: Body Text String. Why: The signature covers the exact text. How: This serializes the event.
-	const mesIdeStr = `msg_${ Date.now() }`;                                 // What: Message Identifier String. Why: Each webhook has an id. How: This builds one.
+	const mesIdeStr = `msg_${ Date.now() }`;                                 // What: Message Identifier String. Why: Each webhook has an ID. How: This builds one.
 	const mesTimStr = String( Math.floor( Date.now() / 1000 ) - ageSecNum ); // What: Message Timestamp String. Why: The timestamp is signed and checked. How: This is now, minus the chosen age.
-	const sigValStr = createHmac( 'sha256', typeof sigSecAny === 'string' ? Buffer.from( sigSecAny, 'utf8' ) : sigSecAny ).update( `${ mesIdeStr }.${ mesTimStr }.${ bodTexStr }` ).digest( 'base64' ); // What: Signature Value String. Why: The webhook is signed as Polar signs it. How: This signs the id, timestamp, and body.
+	const sigValStr = createHmac( 'sha256', typeof sigSecAny === 'string' ? Buffer.from( sigSecAny, 'utf8' ) : sigSecAny ).update( `${ mesIdeStr }.${ mesTimStr }.${ bodTexStr }` ).digest( 'base64' ); // What: Signature Value String. Why: The webhook is signed as Polar signs it. How: This signs the ID, timestamp, and body.
 
 
 

@@ -69,7 +69,7 @@ import type { TodEntTyp } from '../../src/core/data-model.ts'; // What: Today En
  * @author z4nta0 <https://github.com/z4nta0>
  *
  * @param staAppObj - State App Object: The state whose Today list is counted.
- * @param conIdeStr - Conditional Identifier String: The conditional's id, or
+ * @param conIdeStr - Conditional Identifier String: The conditional's ID, or
  *                    nothing when the entry reaches none.
  *
  * @returns The number of done dependents.
@@ -460,7 +460,7 @@ const cheDonFun = ( preStaObj : StaAppTyp, aftStaObj : StaAppTyp, entIdeStr : st
 
 	const entPenObj = preEntObj.pending; // What: Entry Pending Object. Why: The staged effects drive every expectation. How: This reads them.
 	const iteUpdMap = ( ( entPenObj && entPenObj.updates ) || [] ).reduce( ( accUpdMap, updRowObj ) => accUpdMap.set( updRowObj.id, { ...accUpdMap.get( updRowObj.id ), ...updRowObj } ), new Map< string, PicUpdTyp >() ); // What: Item Update Map. Why: An item can carry several rows, and each adds its own fields. How: This folds the staged rows by item, merging a later row over an earlier one.
-	const touIdeSet = new Set( [ ...iteUpdMap.keys(), ...( entPenObj && entPenObj.pickedId ? [ entPenObj.pickedId ] : [] ) ] );                                                                                             // What: Touched Identifier Set. Why: Only touched items may change. How: This is the updated ids plus the picked one.
+	const touIdeSet = new Set( [ ...iteUpdMap.keys(), ...( entPenObj && entPenObj.pickedId ? [ entPenObj.pickedId ] : [] ) ] );                                                                                             // What: Touched Identifier Set. Why: Only touched items may change. How: This is the updated IDs plus the picked one.
 
 
 	for ( const preIteObj of preStaObj.items ) { // What: Item Loop. Why: Every item must change exactly as staged, or not at all. How: This builds each expected item and compares.
@@ -565,7 +565,7 @@ const cheDonFun = ( preStaObj : StaAppTyp, aftStaObj : StaAppTyp, entIdeStr : st
 
 		const newRowObj = aftStaObj.conditionalLog[ aftStaObj.conditionalLog.length - 1 ]; // What: New Row Object. Why: The added row is appended. How: This reads the last row.
 
-		const conMisBoo = newRowObj.condId !== conIdeStr;                          // What: Conditional Mismatch Boolean. Why: The row records the conditional. How: This compares its id.
+		const conMisBoo = newRowObj.condId !== conIdeStr;                          // What: Conditional Mismatch Boolean. Why: The row records the conditional. How: This compares its ID.
 		const datMisBoo = newRowObj.date !== dayIsoStr;                            // What: Date Mismatch Boolean. Why: The row records the day. How: This compares its date.
 		const trgMisBoo = newRowObj.triggered !== ( preEntObj.kind === 'dayoff' ); // What: Triggered Mismatch Boolean. Why: The row records whether its card was done. How: This compares its triggered flag with the entry's kind.
 

@@ -43,7 +43,7 @@ import type { Auth } from 'firebase-admin/auth'; // What: Authentication. Why: C
 
 // #region Constants
 
-const LIV_PRO_STR = 'ease-my-life-4ce18'; // What: Live Project String. Why: Production signs in to the real project. How: This is its id.
+const LIV_PRO_STR = 'ease-my-life-4ce18'; // What: Live Project String. Why: Production signs in to the real project. How: This is its ID.
 
 // #endregion Constants
 
@@ -107,14 +107,14 @@ function admAutFun () : Auth {
 	initializeApp({ // What: Live App Setup. Why: Production reaches the real project. How: This signs in with the service account's key.
 
 
-		projectId : LIV_PRO_STR, // What: Project Identifier. Why: The app names the project it works on. How: This is the real project's id.
+		projectId : LIV_PRO_STR, // What: Project Identifier. Why: The app names the project it works on. How: This is the real project's ID.
 
 		credential : cert({ // What: Credential. Why: The service account proves it may administer the project. How: This builds it from the two secrets.
 
 
 			clientEmail : cliEmaStr,                         // What: Client Email. Why: The account is named by its email. How: This is the secret.
 			privateKey  : priKeyStr.replace( /\\n/g, '\n' ), // What: Private Key. Why: The key's line breaks are stored as \n. How: This turns them back into real line breaks.
-			projectId   : LIV_PRO_STR                        // What: Project Identifier. Why: The key belongs to this project. How: This is its id.
+			projectId   : LIV_PRO_STR                        // What: Project Identifier. Why: The key belongs to this project. How: This is its ID.
 
 
 		})

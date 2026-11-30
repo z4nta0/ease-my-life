@@ -224,7 +224,7 @@ const steOkaFun = ( steValNum : number | undefined, thrValNum : number, easMaxNu
  *
  * @param updRowArr - Update Row Array: The rows to fold.
  *
- * @returns The rows keyed by item id.
+ * @returns The rows keyed by item ID.
  * @see {@link iteUpdMap}
  *
  * @example
@@ -234,10 +234,10 @@ const steOkaFun = ( steValNum : number | undefined, thrValNum : number, easMaxNu
  *
 */
 
-const updMapFun = ( updRowArr : PicUpdTyp[] ) : Map< string, PicUpdTyp > => { // What: Update Map Function. Why: Expected and actual updates are compared per item. How: This keys the rows by item id.
+const updMapFun = ( updRowArr : PicUpdTyp[] ) : Map< string, PicUpdTyp > => { // What: Update Map Function. Why: Expected and actual updates are compared per item. How: This keys the rows by item ID.
 
 
-	const iteUpdMap = new Map< string, PicUpdTyp >(); // What: Item Update Map. Why: Each item's rows fold into one. How: This collects them by id.
+	const iteUpdMap = new Map< string, PicUpdTyp >(); // What: Item Update Map. Why: Each item's rows fold into one. How: This collects them by ID.
 
 
 	for ( const updRowObj of updRowArr ) iteUpdMap.set( updRowObj.id, { ...iteUpdMap.get( updRowObj.id ), ...updRowObj } ); // What: Row Fold Loop. Why: The app merges an item's rows, a later row adding to the earlier one. How: This spreads each row over any earlier one for its item.
@@ -422,7 +422,7 @@ const chePicFun = ( picRcdObj : PicRcdTyp, preIteArr : IteRcdTyp[], curEntObj : 
 
 
 					chargeStep : steValNum,                           // What: Charge Step. Why: The step is kept or rolled. How: This stores the expected step.
-					id         : curIteObj.id,                        // What: Identifier. Why: The row names its item. How: This stores the item's id.
+					id         : curIteObj.id,                        // What: Identifier. Why: The row names its item. How: This stores the item's ID.
 					value      : curIteObj.value + ( steValNum ?? 0 ) // What: Value. Why: The item charges by its step. How: This adds the step to its value.
 
 
@@ -468,7 +468,7 @@ const chePicFun = ( picRcdObj : PicRcdTyp, preIteArr : IteRcdTyp[], curEntObj : 
 
 
 				chargeStep : steValNum,                                           // What: Charge Step. Why: The step is kept or rolled. How: This stores the expected step.
-				id         : curIteObj.id,                                        // What: Identifier. Why: The row names its item. How: This stores the item's id.
+				id         : curIteObj.id,                                        // What: Identifier. Why: The row names its item. How: This stores the item's ID.
 				value      : isaPicBoo ? 0 : curIteObj.value + ( steValNum ?? 0 ) // What: Value. Why: The pick resets to 0 and the rest charge. How: This picks 0 or the charged value.
 
 
@@ -535,7 +535,7 @@ const chePicFun = ( picRcdObj : PicRcdTyp, preIteArr : IteRcdTyp[], curEntObj : 
 		const expRowArr : PicUpdTyp[] = actIteObj ? [] : updPooArr.filter( ( curIteObj ) => curIteObj.id !== picIteObj.id ).map( ( curIteObj ) => ( { // What: Expected Row Array. Why: A new streak raises every other item's weight by 1. How: This starts the expected rows with those raises.
 
 
-			id     : curIteObj.id,                 // What: Identifier. Why: The row names its item. How: This stores the item's id.
+			id     : curIteObj.id,                 // What: Identifier. Why: The row names its item. How: This stores the item's ID.
 			weight : ( curIteObj.weight ?? 1 ) + 1 // What: Weight. Why: A new streak raises the other items' weight. How: This adds 1, from a default of 1.
 
 
@@ -546,7 +546,7 @@ const chePicFun = ( picRcdObj : PicRcdTyp, preIteArr : IteRcdTyp[], curEntObj : 
 
 
 			chargeStep : steValNum,                         // What: Charge Step. Why: The step is kept or rolled. How: This stores the expected step.
-			id         : picIteObj.id,                      // What: Identifier. Why: The row names the pick. How: This stores the pick's id.
+			id         : picIteObj.id,                      // What: Identifier. Why: The row names the pick. How: This stores the pick's ID.
 			value      : depEndBoo ? thrValNum : nexValNum, // What: Value. Why: The pick drains, refilling when spent. How: This picks the threshold or the drained value.
 
 			...( actIteObj ? {} : { weight : 0 } ) // What: New Streak Weight Spread. Why: A new streak zeroes its pick's weight. How: This adds weight 0 only for a new streak.
@@ -577,7 +577,7 @@ const chePicFun = ( picRcdObj : PicRcdTyp, preIteArr : IteRcdTyp[], curEntObj : 
 		const driRowArr = updPooArr.map( ( curIteObj ) => ( { // What: Drift Row Array. Why: Dynamic resets the pick and raises the rest by 1. How: This builds each expected row.
 
 
-			id    : curIteObj.id,                                               // What: Identifier. Why: The row names its item. How: This stores the item's id.
+			id    : curIteObj.id,                                               // What: Identifier. Why: The row names its item. How: This stores the item's ID.
 			value : curIteObj.id === curEntObj.itemId ? 0 : curIteObj.value + 1 // What: Value. Why: The pick resets and the rest drift up. How: This picks 0 or the value plus 1.
 
 
@@ -635,13 +635,13 @@ const cheGenFun = ( preStaObj : StaAppTyp, genStaObj : StaAppTyp, dayIsoStr : st
 
 	// #region Check State
 
-	const genConMap = new Map< string, ConRcdTyp >( genStaObj.conditionals.map( ( curConObj ) => [ curConObj.id, curConObj ] ) ); // What: Generate Conditional Map. Why: Gates read the conditionals as resolved for today. How: This keys them by id.
-	const preConMap = new Map< string, ConRcdTyp >( preStaObj.conditionals.map( ( curConObj ) => [ curConObj.id, curConObj ] ) ); // What: Previous Conditional Map. Why: Ease triggers must carry over from before. How: This keys the previous conditionals by id.
+	const genConMap = new Map< string, ConRcdTyp >( genStaObj.conditionals.map( ( curConObj ) => [ curConObj.id, curConObj ] ) ); // What: Generate Conditional Map. Why: Gates read the conditionals as resolved for today. How: This keys them by ID.
+	const preConMap = new Map< string, ConRcdTyp >( preStaObj.conditionals.map( ( curConObj ) => [ curConObj.id, curConObj ] ) ); // What: Previous Conditional Map. Why: Ease triggers must carry over from before. How: This keys the previous conditionals by ID.
 	const entRcdArr = genStaObj.today.entries;                                                                                    // What: Entry Record Array. Why: Every check reads the generated entries. How: This is today's list.
 	const accIdeSet = new Set< string >();                                                                                        // What: Accounted Identifier Set. Why: Entries no rule called for are failures. How: This collects every entry a rule explained.
-	const expDaoSet = new Set< string >();                                                                                        // What: Expected Day-Off Set. Why: Each triggered conditional shows one day-off card. How: This collects their ids.
+	const expDaoSet = new Set< string >();                                                                                        // What: Expected Day-Off Set. Why: Each triggered conditional shows one day-off card. How: This collects their IDs.
 	const picNamSet = new Set< string >();                                                                                        // What: Pick Name Set. Why: Avoiding duplicates reads the names picked so far. How: This collects them in list order.
-	const freIdeSet = new Set< string >();                                                                                        // What: Fresh Identifier Set. Why: Only fresh picks get a new log row. How: This collects their entry ids.
+	const freIdeSet = new Set< string >();                                                                                        // What: Fresh Identifier Set. Why: Only fresh picks get a new log row. How: This collects their entry IDs.
 	const dowValNum = dowValFun( dayIsoStr );                                                                                     // What: Day-Of-Week Value Number. Why: Pickers can be limited to weekdays. How: This reads the day's weekday.
 	const holDayBoo = isaHolFun( genStaObj.holidays, dayIsoStr );                                                                 // What: Holiday Day Boolean. Why: Pickers can skip holidays. How: This checks the day.
 
@@ -682,7 +682,7 @@ const cheGenFun = ( preStaObj : StaAppTyp, genStaObj : StaAppTyp, dayIsoStr : st
 	for ( const picIdeStr of genStaObj.daily.pickerIds ) { // What: Daily List Loop. Why: Generation walks the daily list in order. How: This applies every gate to each picker.
 
 
-		const picRcdObj = genStaObj.pickers.find( ( curPicObj ) => curPicObj.id === picIdeStr ); // What: Picker Record Object. Why: Each id names a picker. How: This looks it up.
+		const picRcdObj = genStaObj.pickers.find( ( curPicObj ) => curPicObj.id === picIdeStr ); // What: Picker Record Object. Why: Each ID names a picker. How: This looks it up.
 
 
 		if ( !picRcdObj || picRcdObj.hidden ) continue; // What: Missing Or Hidden Guard. Why: Missing and hidden pickers never run. How: This skips them.
@@ -718,7 +718,7 @@ const cheGenFun = ( preStaObj : StaAppTyp, genStaObj : StaAppTyp, dayIsoStr : st
 			if ( preEntObj && preEntObj.periodKey === perKeyStr ) { // What: Same Period Branch. Why: An entry from this period either carries or is finished. How: This checks which.
 
 
-				const carEntObj = picEntArr.find( ( curEntObj ) => curEntObj.eid === preEntObj.eid ); // What: Carried Entry Object. Why: A carried entry keeps its id. How: This finds it today.
+				const carEntObj = picEntArr.find( ( curEntObj ) => curEntObj.eid === preEntObj.eid ); // What: Carried Entry Object. Why: A carried entry keeps its ID. How: This finds it today.
 				const notOneBoo = picEntArr.length !== 1;                                             // What: Not One Boolean. Why: A carried period has exactly one entry. How: This checks the count isn't 1.
 
 

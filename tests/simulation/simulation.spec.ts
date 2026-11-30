@@ -361,9 +361,9 @@ const runDayFun = async ( curPagObj : Page, dayIsoStr : string, dayIndNum : numb
 
 		dayIsoStr, // What: Day ISO String. Why: Days are matched by date. How: This records the simulated day.
 
-		conMapObj : Object.fromEntries( genStaObj.conditionals.map( ( curConObj ) => [ curConObj.id, [ curConObj.triggered, curConObj.value ] ] ) ),                                // What: Conditional Map Object. Why: Each conditional's state is compared. How: This maps each id to its triggered flag and value.
+		conMapObj : Object.fromEntries( genStaObj.conditionals.map( ( curConObj ) => [ curConObj.id, [ curConObj.triggered, curConObj.value ] ] ) ),                                // What: Conditional Map Object. Why: Each conditional's state is compared. How: This maps each ID to its triggered flag and value.
 		entKeyArr : genStaObj.today.entries.map( ( curEntObj ) => `${ curEntObj.kind || 'pick' }:${ curEntObj.pickerId || curEntObj.conditionalId }:${ curEntObj.itemId || '' }` ), // What: Entry Key Array. Why: Each entry is compared by what it is. How: This builds a key from its kind, source, and item.
-		remIdeArr : genStaObj.tasks.filter( ( curTasObj ) => remVisFun( curTasObj, genStaObj, dayIsoStr ) ).map( ( curTasObj ) => curTasObj.id )                                    // What: Reminder Identifier Array. Why: The shown reminders are compared. How: This lists the visible reminders' ids.
+		remIdeArr : genStaObj.tasks.filter( ( curTasObj ) => remVisFun( curTasObj, genStaObj, dayIsoStr ) ).map( ( curTasObj ) => curTasObj.id )                                    // What: Reminder Identifier Array. Why: The shown reminders are compared. How: This lists the visible reminders' IDs.
 
 
 	});
