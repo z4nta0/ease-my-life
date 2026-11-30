@@ -648,8 +648,8 @@ const buiAddFun = ( picIdeStr : string ) : TouSteTyp => ({ // What: Build Add Fu
  *
  * @summary
  * Highlights the "Latest"/"Longest" row, the second .ediRowDiv in the item
- * editor, right after "Soonest"/"Shortest". It has the same mode gating as buiSooFun
- * below: PicTouCom only includes it for an Ease Up/Ease Down sample. Its body
+ * editor, right after "Soonest"/"Shortest". It has the same mode gating as
+ * buiSooFun below: PicTouCom only includes it for an Ease Up/Ease Down sample. Its body
  * is this sample's own picCopObj.latEle when set, falling back to DEF_LAT_ELE.
  *
  * @author z4nta0 <https://github.com/z4nta0>
@@ -872,8 +872,8 @@ const buiNewFun = ( picIdeStr : string, staAppObj : StaAppTyp ) : TouSteTyp => (
  *
  * @summary
  * Highlights the "Soonest"/"Shortest" row, the first .ediRowDiv in the
- * editor's own isaEasBoo branch. Only meaningful for Ease Up/Ease Down samples (the row
- * does not exist at all for Weighted/Dynamic/Random modes, where this same
+ * editor's own isaEasBoo branch. Only meaningful for Ease Up/Ease Down samples
+ * (the row does not exist at all for Weighted/Dynamic/Random modes, where this same
  * .ediRowDiv position is a Weight stepper instead); PicTouCom only includes
  * this step when the sample's own mode is one of the ease modes (see its own
  * isaEasBoo below). The whole body is per-picker (picCopObj.sooEle),
