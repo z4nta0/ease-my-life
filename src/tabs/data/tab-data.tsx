@@ -395,7 +395,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 	const ediTouBoo = touActBoo && touBusObj.touIdeStr === 'appfeature-feat_edit_item'; // What: Edit Tour Boolean. Why: The detXxx and hetXxx flags below belong to the Edit Items feature tour. How: This checks the running tour's ID.
 	const disGroBoo = expTouBoo && touBusObj.touSteNum === 1;                           // What: Disable Group Boolean. Why: Narrating what the Group filter does is the point of this tour step; letting it actually change would strand a later step's own target. How: This is true only during page-explore_data's own Step 2 (touSteNum index 1).
 	const disShoBoo = expTouBoo && touBusObj.touSteNum === 3;                           // What: Disable Show Boolean. Why: Same reasoning as disGroBoo, for the Show filter row. How: This is true only during page-explore_data's own Step 4 (touSteNum index 3).
-	const disCreBoo = expTouBoo && touBusObj.touSteNum === 6;                           // What: Disable Create Boolean. Why: Step 7 only points at the Create Picker button; actually clicking it would open a whole new draft form the tour knows nothing about and never cleans up. How: This is true only during page-explore_data's own Step 7 (touSteNum index 6).
+	const disCreBoo = expTouBoo && touBusObj.touSteNum === 6;                           // What: Disable Create Boolean. Why: Step 7 only points at the "Create Picker" button; actually clicking it would open a whole new draft form the tour knows nothing about and never cleans up. How: This is true only during page-explore_data's own Step 7 (touSteNum index 6).
 	const detPicBoo = ediTouBoo && [ 3, 5, 6 ].includes( touBusObj.touSteNum! );        // What: Disable-Edit-Tour Picker Boolean. Why: Steps 4/6/7 of the "edit your first item" tour all depend on this exact picker staying expanded as their own target. How: This guards the picker header's own collapse toggle during those 3 steps (touSteNum indexes 3, 5, and 6). // What: Non-Null Note. Why: The tour runner publishes its step before its ID, so a matched tour ID means the step is set. How: The ! tells TypeScript touSteNum is a number here.
 	const detConBoo = ediTouBoo && [ 5, 6 ].includes( touBusObj.touSteNum! );           // What: Disable-Edit-Tour Control Boolean. Why: Steps 6/7 would let the highlighted box balloon to include Controls, which those steps were never about. How: This guards the Controls header's own toggle during those 2 steps (touSteNum indexes 5 and 6). // What: Non-Null Note. Why: The tour runner publishes its step before its ID, so a matched tour ID means the step is set. How: The ! tells TypeScript touSteNum is a number here.
 	const detIteBoo = ediTouBoo && [ 3, 5, 6 ].includes( touBusObj.touSteNum! );        // What: Disable-Edit-Tour Items Boolean. Why: Collapsing Items during the last 2 of its 3 guarded steps would hide the item rows/Add button those 2 steps depend on. How: This guards the Items header's own toggle during all 3 steps (touSteNum indexes 3, 5, and 6). // What: Non-Null Note. Why: The tour runner publishes its step before its ID, so a matched tour ID means the step is set. How: The ! tells TypeScript touSteNum is a number here.
@@ -821,7 +821,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 	 * staNewFun = Start New Function
 	 *
 	 * @summary
-	 * Starts a new picker draft from the Create Picker button. The draft is a
+	 * Starts a new picker draft from the "Create Picker" button. The draft is a
 	 * local picker, kept out of the store until its own Save creates it,
 	 * pre-filled from whichever Group, Type, and Conditionals filters are
 	 * active (a Type filter only counts when it names a real picker mode),
@@ -942,7 +942,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 	 * @summary
 	 * Creates the in-progress draft picker, together with its items, in one
 	 * addPicFun call. An item row still open inside the draft is kept with it,
-	 * and a pending Fill all charges every item to the picker's threshold
+	 * and a pending "Fill all" charges every item to the picker's threshold
 	 * first. The picker keeps the ID its draft and items already use, then the
 	 * draft state is cleared.
 	 *
@@ -950,7 +950,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 	 *
 	 * @param picArgObj - Picker Argument Object: The Controls draft of the new
 	 *                    picker's fields.
-	 * @param filAllBoo - Fill All Boolean: Whether a Fill all or Refill all is
+	 * @param filAllBoo - Fill All Boolean: Whether a "Fill all" or "Refill all" is
 	 *                    pending in that draft.
 	 *
 	 * @returns This function does not return anything.
@@ -975,16 +975,16 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 
 		const keeIteArr = opeDraBoo ? [ ...draIteArr.filter( ( curIteObj ) => curIteObj.id !== draIteObj.id ), draIteObj ] : draIteArr; // What: Keep Item Array. Why: The open row's draft replaces (or joins) its item. How: This swaps the open draft into draIteArr when opeDraBoo, else keeps draIteArr.
-		const thrValNum = picArgObj.threshold ?? PIC_NAM_OBJ.THR_VAL_NUM;                                                               // What: Threshold Value Number. Why: A pending Fill all charges each item up to this. How: This reads the draft's threshold, defaulting to THR_VAL_NUM.
+		const thrValNum = picArgObj.threshold ?? PIC_NAM_OBJ.THR_VAL_NUM;                                                               // What: Threshold Value Number. Why: A pending "Fill all" charges each item up to this. How: This reads the draft's threshold, defaulting to THR_VAL_NUM.
 
 
-		const finIteArr = keeIteArr.map( ( curIteObj ) => ( { // What: Final Item Array. Why: Every item is created with its trimmed name, and charged when a Fill all is pending. How: This maps keeIteArr to its final shape.
+		const finIteArr = keeIteArr.map( ( curIteObj ) => ( { // What: Final Item Array. Why: Every item is created with its trimmed name, and charged when a "Fill all" is pending. How: This maps keeIteArr to its final shape.
 
 
 			...curIteObj, // What: Current Item Spread. Why: Every other field carries over as drafted. How: This spreads curIteObj.
 
 			name  : curIteObj.name.trim() || 'New item',                                      // What: Name. Why: A created item never keeps stray spaces or a blank name. How: This trims the name, falling back to 'New item'.
-			value : filAllBoo ? Math.max( curIteObj.value ?? 0, thrValNum ) : curIteObj.value // What: Value. Why: A pending Fill all charges every item. How: This raises the value to thrValNum when filAllBoo, else keeps it.
+			value : filAllBoo ? Math.max( curIteObj.value ?? 0, thrValNum ) : curIteObj.value // What: Value. Why: A pending "Fill all" charges every item. How: This raises the value to thrValNum when filAllBoo, else keeps it.
 
 
 		} ) );
@@ -1200,7 +1200,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 
 
-	const selScoFun = ( nexScoStr : string ) => setCurScoStr( nexScoStr ); // What: Select Scope Function. Why: The Show boxes and the Conditionals and Reminders Type pills all select the scope through this one setter. How: This just commits nexScoStr as the new curScoStr.
+	const selScoFun = ( nexScoStr : string ) => setCurScoStr( nexScoStr ); // What: Select Scope Function. Why: The "Show" boxes and the "Conditionals" and "Reminders" Type pills all select the scope through this one setter. How: This just commits nexScoStr as the new curScoStr.
 
 
 
@@ -1293,7 +1293,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 
 
-	const picSecMap = React.useMemo( () => { // What: Picker Section Map. Why: The section sort needs each shown picker's own item count and active state, computed once rather than per sort comparison. How: This builds an id-keyed map of { actBoo, couNum } for every entry in shoPicArr.
+	const picSecMap = React.useMemo( () => { // What: Picker Section Map. Why: The section sort needs each shown picker's own item count and active state, computed once rather than per sort comparison. How: This builds an ID-keyed map of { actBoo, couNum } for every entry in shoPicArr.
 
 
 		const picMetMap = new Map(); // What: Picker Meta Map. Why: The loop below needs somewhere to collect each picker's own computed metadata. How: This starts empty and is set on below.
@@ -1657,7 +1657,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 						allCouNum={ allPicArr.filter( ( picCurObj ) => !picCurObj.hidden ).length } // What: All Count Number. Why: The "All" pill needs its own live total. How: This counts every non-hidden picker.
 						allSelBoo={ filTypStr === 'all' }
-						entIteArr={ [ // What: Type Entry Build. Why: Conditionals/Reminders sort in alphabetically alongside the real modes instead of being pinned, matching the Show row's own vocabulary. How: This builds one entry per mode plus (when applicable) Conditionals and Reminders, then sorts them below.
+						entIteArr={ [ // What: Type Entry Build. Why: "Conditionals"/"Reminders" sort in alphabetically alongside the real modes instead of being pinned, matching the "Show" row's own vocabulary. How: This builds one entry per mode plus (when applicable) "Conditionals" and "Reminders", then sorts them below.
 
 
 							...exiModArr.map( ( modCurStr ) => ( { // What: Mode Entries Spread. Why: Every mode in use gets its own pill. How: This maps exiModArr to one entry each.
@@ -1672,7 +1672,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 							} ) ),
 
-							...( conIteArr.length > 0 ? [ { // What: Conditionals Entry Spread. Why: The Conditionals pill only shows once a conditional exists. How: This spreads in one entry or nothing.
+							...( conIteArr.length > 0 ? [ { // What: Conditionals Entry Spread. Why: The "Conditionals" pill only shows once a conditional exists. How: This spreads in one entry or nothing.
 
 
 								couNum : conIteArr.length,             // What: Count Number. Why: The pill shows how many conditionals exist. How: This is conIteArr's length.
@@ -1680,7 +1680,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 								namStr : 'Conditionals',               // What: Name String. Why: The pill needs its own label. How: This is the literal "Conditionals".
 								selBoo : filTypStr === 'conditionals', // What: Selected Boolean. Why: The active pill is highlighted. How: This checks filTypStr against 'conditionals'.
 
-								cliFun : () => { // What: Click Function. Why: The Conditionals pill applies its type filter and jumps the Show row to the Conditionals box. How: This sets both in one click.
+								cliFun : () => { // What: Click Function. Why: The "Conditionals" pill applies its type filter and jumps the "Show" row to the "Conditionals" box. How: This sets both in one click.
 
 
 									setFilTypStr( 'conditionals' ); // What: Type Filter Set Call. Why: The pill filters to conditionals. How: This sets filTypStr to 'conditionals'.
@@ -1693,7 +1693,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 							} ] : [] ),
 
-							{ // What: Reminders Entry Object. Why: The Reminders pill always shows. How: This is one entry for the Reminders section.
+							{ // What: Reminders Entry Object. Why: The "Reminders" pill always shows. How: This is one entry for the Reminders section.
 
 
 								couNum : ( staAppObj.tasks || [] ).filter( ( tasCurObj ) => !tasCurObj.hidden ).length, // What: Count Number. Why: The pill shows how many visible reminders exist. How: This counts non-hidden tasks.
@@ -1701,7 +1701,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 								namStr : 'Reminders',                                                                   // What: Name String. Why: The pill needs its own label. How: This is the literal "Reminders".
 								selBoo : filTypStr === 'reminders',                                                     // What: Selected Boolean. Why: The active pill is highlighted. How: This checks filTypStr against 'reminders'.
 
-								cliFun : () => { // What: Click Function. Why: The Reminders pill applies its type filter and jumps the Show row to the Reminders box. How: This sets both in one click.
+								cliFun : () => { // What: Click Function. Why: The "Reminders" pill applies its type filter and jumps the "Show" row to the "Reminders" box. How: This sets both in one click.
 
 
 									setFilTypStr( 'reminders' ); // What: Type Filter Set Call. Why: The pill filters to reminders. How: This sets filTypStr to 'reminders'.
@@ -1823,7 +1823,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 						{ [ // What: Show Entry Build. Why: Everything after "All" sorts together alphabetically by its own displayed name, rather than Conditionals/Reminders being pinned. How: This builds one entry per applicable Conditionals/Reminders/picker, then sorts and maps them below.
 
 
-							...( ( filTypStr === 'all' || filTypStr === 'conditionals' ) && conIteArr.length > 0 ? [ { // What: Conditionals Box Spread. Why: The Conditionals box shows when the Type filter allows it and at least one conditional exists. How: This spreads in one entry or nothing.
+							...( ( filTypStr === 'all' || filTypStr === 'conditionals' ) && conIteArr.length > 0 ? [ { // What: Conditionals Box Spread. Why: The "Conditionals" box shows when the Type filter allows it and at least one conditional exists. How: This spreads in one entry or nothing.
 
 
 								cliFun : () => selScoFun( 'conditionals' ), // What: Click Function. Why: Clicking the box selects the Conditionals scope. How: This calls selScoFun with 'conditionals'.
@@ -1835,7 +1835,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 							} ] : [] ),
 
-							...( filTypStr === 'all' || filTypStr === 'reminders' ? [ { // What: Reminders Box Spread. Why: The Reminders box shows whenever the Type filter allows it. How: This spreads in one entry or nothing.
+							...( filTypStr === 'all' || filTypStr === 'reminders' ? [ { // What: Reminders Box Spread. Why: The "Reminders" box shows whenever the Type filter allows it. How: This spreads in one entry or nothing.
 
 
 								cliFun : () => selScoFun( 'reminders' ), // What: Click Function. Why: Clicking the box selects the Reminders scope. How: This calls selScoFun with 'reminders'.
@@ -1881,7 +1881,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 									type='button'
 
 									onClick={ filEntObj.cliFun }
-								>{ /* What: Scope Tab Button Element. Why: Each box narrows the list to one scope: Conditionals, Reminders, or one picker. How: This marks itself selected when filEntObj.selBoo and runs filEntObj.cliFun. Its data-element-name-hook is read by the tours, help mode, and the test suites. */ }
+								>{ /* What: Scope Tab Button Element. Why: Each box narrows the list to one scope: "Conditionals", "Reminders", or one picker. How: This marks itself selected when filEntObj.selBoo and runs filEntObj.cliFun. Its data-element-name-hook is read by the tours, help mode, and the test suites. */ }
 
 
 									<span className={ cssModObj.scoNamSpa }>{ filEntObj.namStr }</span>{ /* What: Scope Name Span Element. Why: Every box needs its own visible name. How: This renders filEntObj.namStr. */ }
@@ -2285,7 +2285,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 									<button
 										className={ cssModObj.vacTogBut }
 
-										aria-label={ `${ allVacBoo ? 'Inactive' : 'Active' }: all items in ${ picCurObj.name }` } // What: ARIA Label. Why: Speech control users say the words they see, so the name has to start with the visible Active or Inactive, while still saying which picker it covers. How: This leads with the visible word and names the picker after it.
+										aria-label={ `${ allVacBoo ? 'Inactive' : 'Active' }: all items in ${ picCurObj.name }` } // What: ARIA Label. Why: Speech control users say the words they see, so the name has to start with the visible "Active" or "Inactive", while still saying which picker it covers. How: This leads with the visible word and names the picker after it.
 										aria-pressed={ !!allVacBoo }
 										title='Active toggle for all items in this picker'
 

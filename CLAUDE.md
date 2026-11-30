@@ -231,7 +231,7 @@ wipDatFun/staRepFun/...`). Highlights worth knowing before touching it:
   IndexedDB's pick log whenever the mirror's is missing or partial. Before
   this (fixed 2026-10-19), changes made in such a session, custom holidays
   most visibly, were rolled back on the next launch.
-- `wipDatFun()` (Settings → "Delete all data") must clear every key this
+- `wipDatFun()` (Settings → "Reset all data") must clear every key this
   layer has ever written, across legacy naming generations (see
   `OWN_KEY_REG`).
 

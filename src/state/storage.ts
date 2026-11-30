@@ -100,7 +100,7 @@ const SIG_EMA_STR = 'easemylife.signinemail';  // What: Sign-In Email String. Wh
  * @summary
  * The migration snapshot (MIG_SNA_STR) exists purely to roll back a bad
  * migration, not to live forever. A permanent plaintext copy of
- * everything would survive "Delete all data" and break the promise that
+ * everything would survive "Reset all data" and break the promise that
  * data stays on this device unless the account syncs it, so it is dropped
  * once IDB has proven itself over this many clean boots.
  *
@@ -1175,7 +1175,7 @@ function savStaFun ( appStaObj : StaAppTyp ) : void {
  * wipDatFun = Wipe Data Function
  *
  * @summary
- * Full teardown for "Delete all data": clears both IDB object stores when
+ * Full teardown for "Reset all data": clears both IDB object stores when
  * IndexedDB is the engine in use, and every localStorage key this layer owns,
  * including the migration snapshot. Without this, a reset would leave a
  * complete plaintext copy of the user's data behind, contradicting both the
@@ -1525,7 +1525,7 @@ const STG_NAM_OBJ = { // What: Storage Namespace Object. Why: This is this file'
 	SIG_EMA_STR : SIG_EMA_STR, // What: Sign-In Email String. Why: A sign-in link's address is kept under this key, which the boot sweep keeps. How: This exports SIG_EMA_STR under its own matching name.
 	staRepFun   : staRepFun,   // What: Status Report Function. Why: This builds the storage status report. How: This exports staRepFun under its own matching name.
 	SYN_MET_STR : SYN_MET_STR, // What: Sync Meta String. Why: The sync record is kept under this key, which the boot sweep keeps. How: This exports SYN_MET_STR under its own matching name.
-	wipDatFun   : wipDatFun    // What: Wipe Data Function. Why: This tears down every stored copy for "Delete all data". How: This exports wipDatFun under its own matching name.
+	wipDatFun   : wipDatFun    // What: Wipe Data Function. Why: This tears down every stored copy for "Reset all data". How: This exports wipDatFun under its own matching name.
 
 
 };

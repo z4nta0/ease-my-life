@@ -112,7 +112,7 @@ type ActStoTyp = { // What: Action Store Type. Why: Every tab changes state only
 	delIteFun : ( tarIdeStr : string ) => void;                                                           // What: Delete Item Function. Why: Items can be deleted. How: This takes the item's ID.
 	delPicFun : ( picIdeStr : string ) => void;                                                           // What: Delete Picker Function. Why: Pickers can be deleted with their items. How: This takes the picker's ID.
 	delTasFun : ( tarIdeStr : string ) => void;                                                           // What: Delete Task Function. Why: Reminders can be deleted. How: This takes the reminder's ID.
-	filPicFun : ( picIdeStr : string ) => void;                                                           // What: Fill Picker Function. Why: Fill and Refill bring a picker's items back to full charge. How: This takes the picker's ID.
+	filPicFun : ( picIdeStr : string ) => void;                                                           // What: Fill Picker Function. Why: "Fill" and "Refill" bring a picker's items back to full charge. How: This takes the picker's ID.
 	finCheFun : ( donValBoo? : boolean ) => void;                                                         // What: Finish Checklist Function. Why: The setup checklist ends with its Generate card. How: This takes whether it's finished, true by default.
 	impDatFun : ( impRawObj : RawSavTyp ) => void;                                                        // What: Import Data Function. Why: Settings imports a backup file. How: This takes the parsed file, of any age.
 	marGenFun : () => void;                                                                               // What: Mark Generated Function. Why: Generating stamps the time and snapshots values for the Day Log. How: This takes nothing.
@@ -257,7 +257,7 @@ function fluStaFun ( curStaObj : StaAppTyp ) : void {
 
 
 
-		localStorage.setItem( MIR_KEY_STR, JSON.stringify( curStaObj ) ); // What: Localstorage Fallback Write. Why: This only runs when STG_NAM_OBJ itself failed to load at all. How: This writes curStaObj's own JSON string under MIR_KEY_STR.
+		localStorage.setItem( MIR_KEY_STR, JSON.stringify( curStaObj ) ); // What: Local Storage Fallback Write. Why: This only runs when STG_NAM_OBJ itself failed to load at all. How: This writes curStaObj's own JSON string under MIR_KEY_STR.
 
 
 	}
@@ -315,18 +315,18 @@ function loaStaFun () {
 
 
 
-	try { // What: Localstorage Fallback Attempt. Why: This is the last-resort source when STG_NAM_OBJ itself failed to load at all. How: This returns migStaFun() of the parsed localStorage value, when there is one.
+	try { // What: Local Storage Fallback Attempt. Why: This is the last-resort source when STG_NAM_OBJ itself failed to load at all. How: This returns migStaFun() of the parsed localStorage value, when there is one.
 
 
 		const rawJsoStr = localStorage.getItem( MIR_KEY_STR ); // What: Raw JSON String And Guard. Why: There may be nothing stored under this key yet. How: This reads MIR_KEY_STR from localStorage, null when absent.
 
 
-		if ( rawJsoStr ) return migStaFun( JSON.parse( rawJsoStr ) ); // What: Localstorage-Hit Return. Why: A parsed localStorage value is the fallback path's own normal case. How: This returns migStaFun() of the JSON-parsed rawJsoStr as soon as one exists.
+		if ( rawJsoStr ) return migStaFun( JSON.parse( rawJsoStr ) ); // What: Local Storage-Hit Return. Why: A parsed localStorage value is the fallback path's own normal case. How: This returns migStaFun() of the JSON-parsed rawJsoStr as soon as one exists.
 
 
 	}
 
-	catch ( errCatObj ) { console.warn( errCatObj ); } // What: Localstorage Failure Guard. Why: Malformed or inaccessible localStorage must not crash boot. How: This swallows the error and falls through to the clean-state return below. It logs the error as a warning so the failure stays visible in the console.
+	catch ( errCatObj ) { console.warn( errCatObj ); } // What: Local Storage Failure Guard. Why: Malformed or inaccessible localStorage must not crash boot. How: This swallows the error and falls through to the clean-state return below. It logs the error as a warning so the failure stays visible in the console.
 
 
 
@@ -653,7 +653,7 @@ function wriStaFun ( curStaObj : StaAppTyp ) : void {
 
 
 
-		localStorage.setItem( MIR_KEY_STR, JSON.stringify( curStaObj ) ); // What: Localstorage Fallback Write. Why: This only runs when STG_NAM_OBJ itself failed to load at all. How: This writes curStaObj's own JSON string under MIR_KEY_STR.
+		localStorage.setItem( MIR_KEY_STR, JSON.stringify( curStaObj ) ); // What: Local Storage Fallback Write. Why: This only runs when STG_NAM_OBJ itself failed to load at all. How: This writes curStaObj's own JSON string under MIR_KEY_STR.
 
 
 	}
@@ -909,7 +909,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 		 *
 		*/
 
-		wipAppFun : async () => { // What: Wipe App Function. Why: This is the "Delete all data" action, and it must fully clear storage AND reload before anything (including this file's own flush effect) can re-persist stale state. How: See the design-rationale comment directly above.
+		wipAppFun : async () => { // What: Wipe App Function. Why: This is the "Reset all data" action, and it must fully clear storage AND reload before anything (including this file's own flush effect) can re-persist stale state. How: See the design-rationale comment directly above.
 
 
 			try { // What: Wipe Attempt. Why: A storage failure here must not prevent the clean reload below from still happening. How: This awaits STG_NAM_OBJ.wipDatFun() then STG_NAM_OBJ.logAutFun(), only when STG_NAM_OBJ itself exists.
@@ -1452,9 +1452,10 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 		 * @summary
 		 * Stamps the generation time and snapshots every item's and
 		 * conditional's own value at that moment, so the Day Log can show
-		 * "value at generation, then after". It is Today-only and overwritten
-		 * by every Regenerate; because values are done-gated, the live values
-		 * only drift from this snapshot once entries are completed.
+		 * its "At generation" and "After" columns. It is Today-only and
+		 * overwritten by every Regenerate; because values are done-gated, the
+		 * live values only drift from this snapshot once entries are
+		 * completed.
 		 *
 		 * @author z4nta0 <https://github.com/z4nta0>
 		 *
@@ -1469,7 +1470,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 		 *
 		*/
 
-		marGenFun : () => setAppStaObj( ( curStaObj ) => { // What: Mark Generated Function. Why: This stamps the generation time AND snapshots every item's/conditional's own value at that moment, so the Day Log can show "value at generation, then after". Today-only: overwritten on each Regenerate; values are done-gated so the live values only diverge from this snapshot once entries are completed. How: This builds a genLog of {items, conds} keyed by ID, alongside a fresh generatedAt.
+		marGenFun : () => setAppStaObj( ( curStaObj ) => { // What: Mark Generated Function. Why: This stamps the generation time AND snapshots every item's/conditional's own value at that moment, so the Day Log can show its "At generation" and "After" columns. Today-only: overwritten on each Regenerate; values are done-gated so the live values only diverge from this snapshot once entries are completed. How: This builds a genLog of {items, conds} keyed by ID, alongside a fresh generatedAt.
 
 
 			const iteValObj : Record< string, number > = {}; // What: Item Values Object. Why: The Day Log needs every item's own value AS OF right now, keyed by ID. How: This starts empty and is filled by the loop below.
@@ -2454,7 +2455,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 			const skiRowArr : RslRowTyp[] = curTasObj ? [ // What: Skip Row Array. Why: A stale tarIdeStr (already removed) must log no row at all. How: This builds one reminderSkipLog row when curTasObj was found, else stays empty.
 
 
-				{ // What: Skip Row Object. Why: This is the one reminderSkipLog row recording this skip. How: This bundles the task's own id/name/type with a fresh row id and timestamp.
+				{ // What: Skip Row Object. Why: This is the one reminderSkipLog row recording this skip. How: This bundles the task's own id/name/type with a fresh row ID and timestamp.
 
 
 					name      : curTasObj.name,                                           // What: Name. Why: The skip row keeps the reminder's own name, denormalized so history survives a later rename or delete. How: This is curTasObj.name.
@@ -2559,7 +2560,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 					...nexLogArr, // What: Existing Rows Spread. Why: Every earlier completion row must survive. How: This spreads the current nexLogArr first.
 
-					{ // What: Completion Row Object. Why: This is the one reminderLog row recording this completion. How: This bundles the task's own id/name/type with a fresh row id and timestamp.
+					{ // What: Completion Row Object. Why: This is the one reminderLog row recording this completion. How: This bundles the task's own id/name/type with a fresh row ID and timestamp.
 
 
 						completedAt : new Date().toISOString(),                                 // What: Completed At. Why: Stats needs the exact moment of the completion. How: This stamps the current time as an ISO string.
@@ -2877,7 +2878,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 				pickerId   : picIdeStr,                                             // What: Picker ID. Why: Every item belongs to exactly this picker. How: This is picIdeStr.
 				picks      : 0,                                                     // What: Picks. Why: A brand-new item has never been picked. How: This is 0.
 				vacation   : !!curIteObj.vacation,                                  // What: Vacation. Why: A form-set vacation flag must be honored. How: This coerces curIteObj.vacation to a real boolean.
-				value      : curIteObj.value != null ? curIteObj.value : iniValNum, // What: Value Honor-Or-Default. Why: A value the create form already set (e.g. Fill/Refill charging an ease item to threshold) must be honored; otherwise the mode's own default applies. How: This uses curIteObj.value when it isn't null/undefined, else iniValNum.
+				value      : curIteObj.value != null ? curIteObj.value : iniValNum, // What: Value Honor-Or-Default. Why: A value the create form already set (e.g. "Fill all"/"Refill all" charging an ease item to threshold) must be honored; otherwise the mode's own default applies. How: This uses curIteObj.value when it isn't null/undefined, else iniValNum.
 				weight     : isaDowBoo ? 1 : ( curIteObj.weight || 1 ),             // What: Weight. Why: Ease Down forces every item to a uniform starting weight while other modes honor a form-set one. How: This is 1 for ease-down, else curIteObj.weight defaulting to 1.
 
 				...( isaEasBoo ? { // What: Drift Band Spread. Why: Only an ease-mode item carries its own per-item drift band. How: This adds easeMin/easeMax (defaulting to 7/14) only when isaEasBoo is true.
