@@ -1293,7 +1293,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 
-	const [ staGroStr, setStaGroStr ] = React.useState( 'all' ); // What: Stat Group String And Setter. Why: This is the single source of truth for the active Group filter pill. How: This is read by visPicArr below and written by the Group filter row's own buttons. // staGroStr only scopes which pickers appear in the Show row below; it never filters the stats themselves. The All tab shows only while this and typFilStr are both 'all'. A hidden picker (see store.ts's own hidden flag) never appears here at all.
+	const [ staGroStr, setStaGroStr ] = React.useState( 'all' ); // What: Stat Group String And Setter. Why: This is the single source of truth for the active Group filter pill. How: This is read by visPicArr below and written by the Group filter row's own buttons. // staGroStr only scopes which pickers appear in the Show row below; it never filters the stats themselves. The "All" tab shows only while this and typFilStr are both 'all'. A hidden picker (see store.ts's own hidden flag) never appears here at all.
 
 
 
@@ -1402,8 +1402,8 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 
-		const allTypBoo = typFilStr === 'all';              // What: All Type Boolean. Why: Past the sentinel guard above, the All, Conditionals, and Reminders tabs only appear in the Show row while the Type filter is on All. How: This checks typFilStr for 'all'.
-		const defFilBoo = staGroStr === 'all' && allTypBoo; // What: Default Filter Boolean. Why: The All tab only appears while both filters are on All, and that's also when the fallback should land on All. How: This checks staGroStr alongside allTypBoo.
+		const allTypBoo = typFilStr === 'all';              // What: All Type Boolean. Why: Past the sentinel guard above, the "All", "Conditionals", and "Reminders" tabs only appear in the Show row while the Type filter is on All. How: This checks typFilStr for 'all'.
+		const defFilBoo = staGroStr === 'all' && allTypBoo; // What: Default Filter Boolean. Why: The "All" tab only appears while both filters are on "All", and that's also when the fallback should land on All. How: This checks staGroStr alongside allTypBoo.
 
 		const allScoBoo = scoValStr === 'all' && defFilBoo;                              // What: All Scope Boolean. Why: The All scope is only valid while its tab is in the Show row. How: This checks scoValStr for 'all' while defFilBoo holds.
 		const conScoBoo = scoValStr === 'conditionals' && allTypBoo && hasConBoo;        // What: Conditional Scope Boolean. Why: The Conditionals scope is only valid while its tab is in the Show row. How: This checks scoValStr for 'conditionals' while the Type filter is on All and a conditional or its logged history exists.
@@ -2285,8 +2285,8 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 			const lasDayNum = lasModStr === 'eligible' ? lasEliNum : lasCalNum;                                                                               // What: Last Day Number. Why: The row's own displayed "last picked" value depends on which unit mode is currently active. How: This picks whichever of lasEliNum/lasCalNum matches lasModStr.
 			const eliDenNum = picRowArr.reduce( ( sumRunNum, rowCurObj ) => sumRunNum + ( vacCheObj.inaDayFun( iteCurObj.id, rowCurObj.date ) ? 0 : 1 ), 0 ); // What: Eligible Denominator Number. Why: The eligible-mode Count percentage needs a denominator of only the picks made while this item was actually active. How: This sums picRowArr, adding 1 per row unless this item was inactive on that row's own date. // Count denominator: total picks vs. picks made while this item was eligible.
 
-			const notDelBoo = !iteCurObj.delBoo;                                    // What: Not Deleted Boolean. Why: A deleted item's ghost row never gets the was-inactive label. How: This negates the ghost's own delBoo marker.
-			const notVacBoo = !iteCurObj.vacation;                                  // What: Not Vacation Boolean. Why: A currently-inactive item shows its own inactive tag instead of the was-inactive label. How: This negates the item's own vacation flag.
+			const notDelBoo = !iteCurObj.delBoo;                                    // What: Not Deleted Boolean. Why: A deleted item's ghost row never gets the "was inactive" label. How: This negates the ghost's own delBoo marker.
+			const notVacBoo = !iteCurObj.vacation;                                  // What: Not Vacation Boolean. Why: A currently-inactive item shows its own "inactive" tag instead of the "was inactive" label. How: This negates the item's own vacation flag.
 			const retAftBoo = vacCheObj.retAftFun( iteCurObj.id, lasDatStr || '' ); // What: Return After Boolean. Why: The label only applies when the item was deactivated after its own last pick, which with the checks above means it has since returned. How: This calls vacCheObj.retAftFun with the item's ID and lasDatStr, or an empty string for a never-picked item.
 
 			const wasVacBoo = notDelBoo && notVacBoo && retAftBoo; // What: Was Vacation Boolean. Why: This flags an item that went inactive after its own last pick and hasn't been picked again since returning. How: This checks vacCheObj.retAftFun against lasDatStr, only for a live, currently-active item. // Label: not currently inactive, but went inactive after its last pick and hasn't been picked since returning. Never shown for a deleted item.
@@ -3127,10 +3127,10 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 							data-element-name-hook='scoTabDiv'
 							data-rail-wheel-scroll // What: Rail Wheel Scroll Attribute. Why: A rail that scrolls sideways needs the shared wheel and focus scrolling to reach it. How: This presence-only attribute marks the scroller for the handlers that find it by the attribute.
-						>{ /* What: Scope Tab Div Element. Why: This is the actual scrollable row of scope tabs (All, Conditionals, Reminders, and every visible picker). How: This remounts (replaying its tabs' enter animation) whenever the Group/Type filter pair changes. Its data-element-name-hook is read by the tours and help mode. */ }
+						>{ /* What: Scope Tab Div Element. Why: This is the actual scrollable row of scope tabs ("All", "Conditionals", "Reminders", and every visible picker). How: This remounts (replaying its tabs' enter animation) whenever the Group/Type filter pair changes. Its data-element-name-hook is read by the tours and help mode. */ }
 
 
-							{ staGroStr === 'all' && typFilStr === 'all' && ( // What: All Tab Visibility Check. Why: The "All" scope tab only makes sense while neither the Group nor Type filter has narrowed the view. How: This renders the All tab only while both filters are still 'all'.
+							{ staGroStr === 'all' && typFilStr === 'all' && ( // What: All Tab Visibility Check. Why: The "All" scope tab only makes sense while neither the Group nor Type filter has narrowed the view. How: This renders the "All" tab only while both filters are still 'all'.
 
 
 								<button
@@ -3147,9 +3147,9 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 								>{ /* What: Scope Tab Button Element. Why: The user needs a way back to the combined, everything-at-once dashboard. How: This sets scoValStr to 'all' when clicked. Its data-element-name-hook is read by the tours, help mode, and the test suites. */ }
 
 
-									<span className={ cssModObj.scoNamSpa }>All</span>{ /* What: Scope Name Span Element. Why: The All tab needs its own visible name. How: This renders the literal word "All". */ }
+									<span className={ cssModObj.scoNamSpa }>All</span>{ /* What: Scope Name Span Element. Why: The "All" tab needs its own visible name. How: This renders the literal word "All". */ }
 
-									<span className={ cssModObj.scoKinSpa }>Everything</span>{ /* What: Scope Kind Span Element. Why: The All tab needs a small descriptive subline under its name. How: This renders the literal word "Everything". */ }
+									<span className={ cssModObj.scoKinSpa }>Everything</span>{ /* What: Scope Kind Span Element. Why: The "All" tab needs a small descriptive subline under its name. How: This renders the literal word "Everything". */ }
 
 
 								</button>
@@ -4826,12 +4826,12 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 										const denValNum = couModStr === 'eligible' ? iteCurObj.denNum : totPosNum;                                                    // What: Denominator Value Number. Why: The Count percentage needs a single resolved denominator, chosen by couModStr. How: This picks iteCurObj.denNum in eligible mode, otherwise the picker's own totPosNum.
 										const freDisObj = iteCurObj.gapNum != null ? cadDisFun( iteCurObj.gapNum, freModStr, gapForFun( iteCurObj.gapNum ) ) : null;  // What: Frequency Display Object. Why: The Frequency value column needs a cadence-aware number and unit word. How: This formats gapNum via cadDisFun, or stays null for a never-gapped item.
 										const speDisObj = iteCurObj.speNum != null ? cadDisFun( iteCurObj.speNum, speModStr, Math.round( iteCurObj.speNum ) ) : null; // What: Spent Display Object. Why: The Spent value column needs a cadence-aware number and unit word. How: This formats speNum via cadDisFun, or stays null when no cycle completed.
-										const metLasBoo = effMetStr === 'last';                                                                                       // What: Metric Last Boolean. Why: The was-inactive tag only belongs to the Last Picked metric. How: This compares effMetStr against 'last'.
-										const notDelBoo = !iteCurObj.delBoo;                                                                                          // What: Not Deleted Boolean. Why: A deleted item's ghost row never shows the was-inactive tag. How: This negates the row's own delBoo flag.
-										const notVacBoo = !iteCurObj.vacBoo;                                                                                          // What: Not Vacation Boolean. Why: A currently-inactive item already shows its own inactive tag instead. How: This negates the row's own vacBoo flag.
+										const metLasBoo = effMetStr === 'last';                                                                                       // What: Metric Last Boolean. Why: The "was inactive" tag only belongs to the Last Picked metric. How: This compares effMetStr against 'last'.
+										const notDelBoo = !iteCurObj.delBoo;                                                                                          // What: Not Deleted Boolean. Why: A deleted item's ghost row never shows the "was inactive" tag. How: This negates the row's own delBoo flag.
+										const notVacBoo = !iteCurObj.vacBoo;                                                                                          // What: Not Vacation Boolean. Why: A currently-inactive item already shows its own "inactive" tag instead. How: This negates the row's own vacBoo flag.
 										const wasInaBoo = iteCurObj.wasBoo;                                                                                           // What: Was Inactive Boolean. Why: The tag only applies to an item that went inactive after its own last pick. How: This reads the row's own wasBoo flag.
 
-										const wasTagBoo = notDelBoo && metLasBoo && notVacBoo && wasInaBoo; // What: Was Tag Boolean. Why: The was-inactive tag below renders only under this exact combination of conditions. How: This combines the four checks above.
+										const wasTagBoo = notDelBoo && metLasBoo && notVacBoo && wasInaBoo; // What: Was Tag Boolean. Why: The "was inactive" tag below renders only under this exact combination of conditions. How: This combines the four checks above.
 
 
 										const metAutBoo = effMetStr === 'auto';     // What: Metric Auto Boolean. Why: The Auto metric shows a plain raw count. How: This compares effMetStr against 'auto'.

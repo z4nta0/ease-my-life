@@ -17,7 +17,7 @@ import type { StaAppTyp } from '../core/data-model.ts'; // What: State App Type.
  * @summary
  * This is the actual persistence engine backing the whole app: IndexedDB
  * primary, localStorage fallback. Why IndexedDB at all: localStorage is
- * capped around 5MB, which the pick log will eventually reach on its own,
+ * capped around 5 MB, which the pick log will eventually reach on its own,
  * and this file can request persistent storage through
  * navigator.storage.persist(). This file keeps data only on this device
  * and contacts no server; account sync lives in other files.
@@ -1309,10 +1309,10 @@ async function reaPerFun () : Promise< RawSavTyp > {
  * navigator.storage.estimate() cannot answer this on its own: it is
  * origin-wide (IDB, localStorage, and the service worker precache all
  * combined), and browsers deliberately distort it besides, Chromium
- * pads opaque cached responses by roughly 7MB each, and Firefox has
+ * pads opaque cached responses by roughly 7 MB each, and Firefox has
  * been observed returning a usage figure three orders of magnitude
- * above both its own site-data figure and the real bytes (1,838MB
- * reported against 1.3MB actual). Presenting that to a user as "used"
+ * above both its own site-data figure and the real bytes (1,838 MB
+ * reported against 1.3 MB actual). Presenting that to a user as "used"
  * would read as a bug in the app, so this measures what was actually
  * written instead, keeping estimate() only for headroom, where an
  * enforced approximation is the right input.

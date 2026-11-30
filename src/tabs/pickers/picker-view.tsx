@@ -107,7 +107,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 	const isaTouBoo = touBusObj.touPhaStr === 'tour'; // What: Is-A Tour Boolean. Why: Every gate below needs to know a tour is actually running before it even checks which one. How: This is reused as the shared first operand of every tour-gating boolean that follows.
 
 	const intSenBoo = isaTouBoo && touBusObj.touIdeStr === 'page-explore_pickers' && touBusObj.touSteNum === 7;                         // What: Intercept Send Boolean. Why: The Pickers page tour's own "Add to Todo List" step wants the real "Send to Today" -> "Sent!" animation to play, so the user sees what the button actually does, but explicitly does NOT want a real entry landing on Today from it, since this is a tutorial pick on a disposable sample picker, not something the user meant to act on. How: This gates on the exact tour ID and step that step is shown at.
-	const disDonBoo = intSenBoo || ( isaTouBoo && touBusObj.touIdeStr === 'appfeature-feat_manual_pick' && touBusObj.touSteNum === 3 ); // What: Disable Done Boolean. Why: Done needs the same visual and functional disabling during App Features' own "Make your first manual pick" tour's equivalent step, since leaving would discard the very pick that tour just walked the user through making, and would also make the step's own target (this whole done/sent view) vanish. How: Re-roll is deliberately NOT included here, unlike intSenBoo above: App Features wants Re-roll to stay genuinely usable without counting as this step's own advancing click; this is deliberately a SEPARATE flag from intSenBoo, since that one also skips the real actions.addEntFun call in senTodFun below, which is correct for the page tour's disposable sample pick but wrong here.
+	const disDonBoo = intSenBoo || ( isaTouBoo && touBusObj.touIdeStr === 'appfeature-feat_manual_pick' && touBusObj.touSteNum === 3 ); // What: Disable Done Boolean. Why: "Done" needs the same visual and functional disabling during App Features' own "Make your first manual pick" tour's equivalent step, since leaving would discard the very pick that tour just walked the user through making, and would also make the step's own target (this whole done/sent view) vanish. How: "Re-Roll" is deliberately NOT included here, unlike intSenBoo above: App Features wants "Re-Roll" to stay genuinely usable without counting as this step's own advancing click; this is deliberately a SEPARATE flag from intSenBoo, since that one also skips the real actions.addEntFun call in senTodFun below, which is correct for the page tour's disposable sample pick but wrong here.
 	const disIteBoo = isaTouBoo && touBusObj.touIdeStr === 'page-explore_pickers' && touBusObj.touSteNum === 8;                         // What: Disable Item Boolean. Why: Step 9 ("Picker Items") highlights the pool's per-item Send to Today/Edit/Delete buttons but explicitly doesn't want any of them actually usable from there, since narrating what they do is the point, not inviting the user to act on a disposable tutorial picker's real items. How: This gates on the exact tour ID and step that step is shown at.
 	const disEdiBoo = disIteBoo || ( isaTouBoo && touBusObj.touIdeStr === 'appfeature-feat_manual_pick' && touBusObj.touSteNum === 4 ); // What: Disable Edit Boolean. Why: App Features' own "Make your first manual pick" tour reaches this same pool at its own Step 5 (index 4), but unlike the page tour above, Send to Today should stay genuinely usable there (real data, a second valid way to land a pick besides Manual Generation), only Edit/Delete stay narrated-not-usable. How: This deliberately only gates the pooEdiBut/pooDelBut buttons below, NOT pooSenBut's own disabled prop (still disIteBoo alone, naturally unaffected/enabled during this tour).
 	const higSenBoo = isaTouBoo && touBusObj.touIdeStr === 'appfeature-feat_manual_pick' && touBusObj.touSteNum === 4;                  // What: Highlight Send Boolean. Why: The same fading-outline pulse (here pooSenBut--tour) tab-data.tsx's own Edit Item tour uses on its own per-element targets draws the eye to the still-genuinely-usable Send to Today buttons specifically, not just the whole pooIteDiv box the step's own coach already frames. How: This is only ever applied to the real, enabled button below, since disIteBoo is false here and this never touches the sent or disabled Send branches.
@@ -119,13 +119,13 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 	// #region Pick Run State
 
-	const [ busPicBoo, setBusPicBoo ] = React.useState( false );                    // What: Busy Picking Boolean And Setter. Why: The Pick One button must disable itself and show a busy label while the cycle animation is actually running. How: This is set true by runPicFun and cleared once onAniDonFun fires.
+	const [ busPicBoo, setBusPicBoo ] = React.useState( false );                    // What: Busy Picking Boolean And Setter. Why: The "Pick One" button must disable itself and show a busy label while the cycle animation is actually running. How: This is set true by runPicFun and cleared once onAniDonFun fires.
 	const [ picResObj, setPicResObj ] = React.useState< PicResTyp | null >( null ); // What: Pick Result Object And Setter. Why: The stage and action buttons both need the most recent PIC_NAM_OBJ.picIteFun() outcome to render from. How: This is set by each pick run, replaced by the tour redo effect, cleared when the view returns to idle, and read throughout the render below.
 	const [ runCouNum, setRunCouNum ] = React.useState( 0 );                        // What: Run Count Number And Setter. Why: Every pick run needs a fresh cycle animation, even a Re-Roll that starts straight from a settled pick without passing through idle. How: runPicFun increments it, and the strip is keyed by it so each run remounts it.
 	const [ runPhaStr, setRunPhaStr ] = React.useState( 'idle' );                   // What: Run Phase String And Setter. Why: Every part of this view's stage and action row renders differently depending on where the current run actually is. How: This starts on 'idle' and is advanced by the run, settle, send, and Done actions and by the tour effects. // What: Run Phase Values Note. Why: The phase drives every stage render, so its possible values are worth listing. How: It is one of 'idle', 'running', 'done', 'sent' or 'empty'.
 
 
-	React.useEffect( () => { // What: Tour Reset Effect. Why: Resets this view back to idle whenever the Pickers page tour's own onBacTouFun bumps touBusObj.resNonNum: a Back from its "Add to Todo List" step to "Manual Generation" needs Pick One showing again, not whatever real Send to Today/Re-roll/Done state a completed pick left behind. How: This is guarded on truthiness (not just present in the deps array) so the unset/0 starting value doesn't also reset on every fresh mount, only a genuine bump does anything.
+	React.useEffect( () => { // What: Tour Reset Effect. Why: Resets this view back to idle whenever the Pickers page tour's own onBacTouFun bumps touBusObj.resNonNum: a Back from its "Add to Todo List" step to "Manual Generation" needs Pick One showing again, not whatever real "Send to Today"/"Re-Roll"/"Done" state a completed pick left behind. How: This is guarded on truthiness (not just present in the deps array) so the unset/0 starting value doesn't also reset on every fresh mount, only a genuine bump does anything.
 
 
 		if ( !touBusObj.resNonNum ) return; // What: No Bump Guard. Why: A fresh mount's own initial nonce value must not trigger a reset. How: This bails out unless the nonce is genuinely truthy.
@@ -178,7 +178,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 	 *
 	*/
 
-	const aftExiFun = ( runActFun : () => void ) => { // What: After Exit Function. Why: Re-roll/Done need a shared helper that plays the exit animation (unless reduced motion applies) before running whatever the caller actually wants to happen. How: This either runs runActFun immediately, or stages butLeaBoo for the exit's own p01 duration step first.
+	const aftExiFun = ( runActFun : () => void ) => { // What: After Exit Function. Why: "Re-Roll"/"Done" need a shared helper that plays the exit animation (unless reduced motion applies) before running whatever the caller actually wants to happen. How: This either runs runActFun immediately, or stages butLeaBoo for the exit's own p01 duration step first.
 
 
 		if ( redMotFun() ) { runActFun(); return; } // What: Reduced Motion Guard. Why: A user who prefers reduced motion shouldn't wait through a skipped animation. How: This runs the caller's action immediately and returns, skipping the staged delay below.
@@ -212,7 +212,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 	const [ shoDriBoo, setShoDriBoo ]                       = React.useState( picDatObj.mode !== 'random' && picDatObj.mode !== 'weighted' ); // What: Show Drift Boolean And Setter. Why: A non-random/weighted picker's pool rows can reveal each item's drift/readiness bar, which the pool header's own toggle shows or hides. How: This starts true whenever the picker's mode isn't 'random' or 'weighted', and is toggled by the pool header's own "Show/Hide drift" link.
 	const [ newDraObj, setNewDraObj ]                       = React.useState< IteRcdTyp | null >( null );                                     // What: New Draft Object And Setter. Why: Adding a new pool item is held as a LOCAL draft, not committed to the store, until Save, so a reload or tab-switch discards an in-progress item, matching the new-picker create flow. How: This is the editing item; patNewFun (below) edits it locally, and cmtNewFun commits it via the real store actions on Save.
 	const [ insSavStr, setInsSavStr ]                       = React.useState< string | null >( null );                                        // What: Insert Saved String And Setter. Why: A freshly-committed pool row needs its own insert animation, keyed to its own ID. How: This is set by cmtNewFun and cleared once the row's own insert keyframe finishes.
-	const { canConFun, conDelStr, conLeaStr, setConDelStr } = useDelConFun();                                                                 // What: Cancel Confirm Function. Why: Cancel backs out of a pending delete. How: This plays the confirm row's leaving animation, then clears it. // What: Confirm Delete String. Why: A pool row asks before deleting, in place of its normal content. How: This holds the ID showing its delete-confirm row. // What: Confirm Leaving String. Why: The confirm row plays an out-animation after Cancel. How: This holds the ID playing it. // What: Set Confirm Delete String. Why: The delete button starts a row's confirmation, and the confirmed delete ends it. How: This sets conDelStr.
+	const { canConFun, conDelStr, conLeaStr, setConDelStr } = useDelConFun();                                                                 // What: Cancel Confirm Function. Why: "Cancel" backs out of a pending delete. How: This plays the confirm row's leaving animation, then clears it. // What: Confirm Delete String. Why: A pool row asks before deleting, in place of its normal content. How: This holds the ID showing its delete-confirm row. // What: Confirm Leaving String. Why: The confirm row plays an out-animation after "Cancel". How: This holds the ID playing it. // What: Set Confirm Delete String. Why: The delete button starts a row's confirmation, and the confirmed delete ends it. How: This sets conDelStr.
 
 	const penEdiRef = React.useRef< string | null >( null ); // What: Pending Edit Reference. Why: Set by staEdiFun when it has to close an in-progress new-item draft OR another item's open editor out of the way first, this is picked back up once that draft's/editor's own closing animation ends, so the edit opens right after instead of being silently dropped. How: This holds the target item ID to reopen, consumed by opePenFun once a closing editor's onCloEndFun runs.
 
@@ -783,8 +783,8 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 	 * runPicFun = Run Pick Function
 	 *
 	 * @summary
-	 * Runs the Pick One button: it asks the pick engine for a forced-new pick
-	 * that skips items already on Today. An empty result shows the empty
+	 * Runs the "Pick One" button: it asks the pick engine for a forced-new
+	 * pick that skips items already on Today. An empty result shows the empty
 	 * state; otherwise it stores the result and starts the running cycle
 	 * animation. Nothing is written to the store here.
 	 *
@@ -801,7 +801,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 	 *
 	*/
 
-	const runPicFun = () => { // What: Run Pick Function. Why: The Pick One button needs to execute a real, forced-new pick against the engine and stage its result for the cycle animation. How: This calls PIC_NAM_OBJ.picIteFun with forNewBoo and the current Today-excluded IDs, then either shows the empty state or starts the running cycle.
+	const runPicFun = () => { // What: Run Pick Function. Why: The "Pick One" button needs to execute a real, forced-new pick against the engine and stage its result for the cycle animation. How: This calls PIC_NAM_OBJ.picIteFun with forNewBoo and the current Today-excluded IDs, then either shows the empty state or starts the running cycle.
 
 
 		if ( busPicBoo ) return; // What: Already Busy Guard. Why: A second pick must not start while one is already running. How: This bails out entirely while busPicBoo is true.
@@ -834,9 +834,9 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 		// #region Run State Staging
 
-		setPicResObj( runResObj ); // What: Result Store Call. Why: The stage and Send/Re-roll buttons both need this exact outcome once the cycle settles. How: This writes runResObj into picResObj.
+		setPicResObj( runResObj ); // What: Result Store Call. Why: The stage and the "Send to Today" and "Re-Roll" buttons both need this exact outcome once the cycle settles. How: This writes runResObj into picResObj.
 
-		setRunCouNum( ( preCouNum ) => preCouNum + 1 ); // What: Run Count Increment Call. Why: The strip remounts for every run, so a Re-Roll from a settled pick starts a fresh cycle. How: This adds 1 to runCouNum.
+		setRunCouNum( ( preCouNum ) => preCouNum + 1 ); // What: Run Count Increment Call. Why: The strip remounts for every run, so a "Re-Roll" from a settled pick starts a fresh cycle. How: This adds 1 to runCouNum.
 
 		setBusPicBoo( true ); // What: Busy Start Call. Why: The button must disable itself and show a busy label while the cycle plays. How: This flips busPicBoo true.
 
@@ -879,7 +879,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 		setBusPicBoo( false ); // What: Busy Clear Call. Why: The button no longer needs to show a busy state once the cycle has settled. How: This flips busPicBoo false.
 
-		setRunPhaStr( 'done' ); // What: Done Phase Call. Why: The stage must switch to showing the settled pick alongside the Send/Re-roll/Done buttons. How: This writes 'done' into runPhaStr.
+		setRunPhaStr( 'done' ); // What: Done Phase Call. Why: The stage must switch to showing the settled pick alongside the "Send to Today", "Re-Roll", and "Done" buttons. How: This writes 'done' into runPhaStr.
 
 
 	};
@@ -888,10 +888,10 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 
 
-	const seeRedRef = React.useRef( touBusObj.redNonNum ); // What: Seen Redo Reference. Why: Whenever the Pickers page tour's own onBacTouFun bumps touBusObj.redNonNum (Back from its "Picker Items" step to "Add to Todo List"), a fresh 'done' result must be synthesized directly instead of going through runPicFun's own animated 'running' phase, since Step 8's own target (the Send to Today button) needs runPhaStr to genuinely be 'done'/'sent', and by the time this fires the earlier real pick has already run its full course and reverted; skipping the spin is deliberate, this is a revisit. How: Unlike touBusObj.resNonNum above, a plain truthiness guard isn't enough here, since this bus value outlives any one PicVieCom instance (it's a module-level singleton, not component state); tracking the last-seen value (initialized to whatever's already on the bus at mount) makes this only fire on a genuine increment that happens while mounted.
+	const seeRedRef = React.useRef( touBusObj.redNonNum ); // What: Seen Redo Reference. Why: Whenever the Pickers page tour's own onBacTouFun bumps touBusObj.redNonNum (Back from its "Picker Items" step to "Add to Todo List"), a fresh 'done' result must be synthesized directly instead of going through runPicFun's own animated 'running' phase, since Step 8's own target (the "Send to Today" button) needs runPhaStr to genuinely be 'done'/'sent', and by the time this fires the earlier real pick has already run its full course and reverted; skipping the spin is deliberate, this is a revisit. How: Unlike touBusObj.resNonNum above, a plain truthiness guard isn't enough here, since this bus value outlives any one PicVieCom instance (it's a module-level singleton, not component state); tracking the last-seen value (initialized to whatever's already on the bus at mount) makes this only fire on a genuine increment that happens while mounted.
 
 
-	React.useEffect( () => { // What: Tour Redo Effect. Why: Going Back to the tour's Add to Todo List step needs a fresh settled pick to point at. How: This synthesizes a new 'done' pick whenever touBusObj.redNonNum genuinely changes.
+	React.useEffect( () => { // What: Tour Redo Effect. Why: Going Back to the tour's "Add to Todo List" step needs a fresh settled pick to point at. How: This synthesizes a new 'done' pick whenever touBusObj.redNonNum genuinely changes.
 
 
 		if ( touBusObj.redNonNum === seeRedRef.current ) return; // What: No Change Guard. Why: Only a genuine increment counts as a new bump. How: This bails out when the current bus value still matches what was last seen.
@@ -945,7 +945,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 
 
-	const rerActFun = () => runPicFun(); // What: Reroll Action Function. Why: Re-roll needs a fresh pick straight from the settled one, keeping the stage on screen instead of flashing its idle view. How: This calls runPicFun, whose new run count remounts the strip into a fresh cycle.
+	const rerActFun = () => runPicFun(); // What: Reroll Action Function. Why: "Re-Roll" needs a fresh pick straight from the settled one, keeping the stage on screen instead of flashing its idle view. How: This calls runPicFun, whose new run count remounts the strip into a fresh cycle.
 
 
 
@@ -1062,10 +1062,10 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 		>{ /* What: Picker View Div Element. Why: This is PicVieCom's own root, holding the header, the run stage/actions, and the pool. How: This wraps every piece of the selected picker's own live view. Its data-element-name-hook is read by help mode. */ }
 
 
-			<header className={ cssModObj.picHeaHed }>{ /* What: Picker Header Header Element. Why: The picker's own name/mode and its Edit button both belong in one header row. How: This wraps the title block and the Edit button. */ }
+			<header className={ cssModObj.picHeaHed }>{ /* What: Picker Header Header Element. Why: The picker's own name/mode and its "Edit" button both belong in one header row. How: This wraps the title block and the Edit button. */ }
 
 
-				<div className={ cssModObj.heaTitDiv }>{ /* What: Header Title Div Element. Why: The kicker, name, and mode pill read as one grouped title. How: This wraps those three pieces so the header's own flex layout can place the Edit button beside them. */ }
+				<div className={ cssModObj.heaTitDiv }>{ /* What: Header Title Div Element. Why: The kicker, name, and mode pill read as one grouped title. How: This wraps those three pieces so the header's own flex layout can place the "Edit" button beside them. */ }
 
 
 					<div className={ cssModObj.picKicDiv }>Picker</div>{ /* What: Picker Kicker Div Element. Why: A small eyebrow label orients the reader before the picker's own name. How: This renders the literal word "Picker". */ }
@@ -1222,7 +1222,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 					{ runPhaStr === 'empty' && ( // What: Empty Stage Check. Why: A pool with nothing eligible needs its own explanatory state instead of a blank stage. How: This renders only while runPhaStr is 'empty'.
 
 
-						<div className={ cssModObj.staEmpDiv }>{ /* What: Stage Empty Div Element. Why: The placeholder number, its explanation, and (for Ease Down) a Refill button read as one block. How: This wraps those pieces. */ }
+						<div className={ cssModObj.staEmpDiv }>{ /* What: Stage Empty Div Element. Why: The placeholder number, its explanation, and (for Ease Down) a "Refill" button read as one block. How: This wraps those pieces. */ }
 
 
 							<div className={ cssModObj.staNumDiv }>&mdash;</div>{ /* What: Stage Number Div Element. Why: In the empty stage, a dash stands in for "nothing to count" in the same slot the idle count normally uses. How: This renders a literal em dash glyph, the documented display-character exception to the no-em-dash copy rule. */ }
@@ -1231,7 +1231,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 								{ picDatObj.mode === 'ease-up' // What: Ease Up Check. Why: An ease-up picker empties because nothing has drifted to eligibility yet. How: This picks the ease-up sentence when the mode matches.
 									? 'Nothing eligible yet. Run again to drift items closer.'         // What: Ease Up Message. Why: Nothing in an ease-up pool has drifted to eligibility yet. How: This tells the user to run again.
 									: picDatObj.mode === 'ease-down'                                   // What: Ease Down Check. Why: An ease-down picker empties because everything is depleted. How: This picks the ease-down sentence when the mode matches.
-									? 'Everything is depleted. Refill the picker to bring items back.' // What: Ease Down Message. Why: Every item in an ease-down pool is depleted. How: This points the user at Refill.
+									? 'Everything is depleted. Refill the picker to bring items back.' // What: Ease Down Message. Why: Every item in an ease-down pool is depleted. How: This points the user at "Refill".
 									: 'No items in this picker.'                                       // What: Empty Pool Branch. Why: The other modes never empty out through drift or charge, so their empty stage gives one plain sentence. How: This renders a fixed sentence.
 								}
 							</div>
@@ -1306,14 +1306,14 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 								style={{ animationDelay : ( butLeaBoo || runPhaStr === 'sent' ) ? '0ms' : '60ms' }} // What: Animation Delay. Why: The buttons rise in staggered but leave together, so the action never cuts a later button's exit short. How: This keeps the entrance delay, dropping it to 0ms while the buttons leave.
 
 								data-element-name-hook='picRerBut'
-								data-tour-disabled-active={ intSenBoo || undefined } // What: Tour Disabled Active Attribute. Why: While the tour asks for Send to Today, this action must look and act unavailable, since a disabled button alone looks no different. How: This sets the presence-only attribute, which ButBasCom passes to its button, while intSenBoo is true.
+								data-tour-disabled-active={ intSenBoo || undefined } // What: Tour Disabled Active Attribute. Why: While the tour asks for "Send to Today", this action must look and act unavailable, since a disabled button alone looks no different. How: This sets the presence-only attribute, which ButBasCom passes to its button, while intSenBoo is true.
 
 								disabled={ intSenBoo }
 								icoNamStr='refEle'
 								kinValStr='ghost'
 
 								onClick={ () => aftExiFun( rerActFun ) }
-							>Re-Roll</ButBasCom>{ /* What: Button Base Component. Why: The user needs a way to abandon this exact pick and get a fresh one, playing the shared exit animation first. How: This calls aftExiFun(rerActFun), disabled only during the page tour's own intercepted step. */ }{ /* What: Reroll Hook Design Note. Why: The picRerBut hook lets the tours target this specific button without also matching Send to Today or Done. How: disabled and data-tour-disabled-active above still only ever check intSenBoo (the ORIGINAL Pickers page tour), unchanged; App Features leaves Re-Roll fully usable on purpose, see disDonBoo's own comment above. Its data-element-name-hook is read by the tours. */ }
+							>Re-Roll</ButBasCom>{ /* What: Button Base Component. Why: The user needs a way to abandon this exact pick and get a fresh one, playing the shared exit animation first. How: This calls aftExiFun(rerActFun), disabled only during the page tour's own intercepted step. */ }{ /* What: Reroll Hook Design Note. Why: The picRerBut hook lets the tours target this specific button without also matching "Send to Today" or "Done". How: disabled and data-tour-disabled-active above still only ever check intSenBoo (the ORIGINAL Pickers page tour), unchanged; App Features leaves Re-Roll fully usable on purpose, see disDonBoo's own comment above. Its data-element-name-hook is read by the tours. */ }
 
 
 
@@ -1322,7 +1322,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 								style={{ animationDelay : ( butLeaBoo || runPhaStr === 'sent' ) ? '0ms' : '120ms' }} // What: Animation Delay. Why: The buttons rise in staggered but leave together, so the action never cuts a later button's exit short. How: This keeps the entrance delay, dropping it to 0ms while the buttons leave.
 
-								data-tour-disabled-active={ disDonBoo || undefined } // What: Tour Disabled Active Attribute. Why: While a tour step is narrating the settled pick (the page tour's Add to Todo List step or App Features' manual-pick step), this action must look and act unavailable, since a disabled button alone looks no different. How: This sets the presence-only attribute, which ButBasCom passes to its button, while disDonBoo is true.
+								data-tour-disabled-active={ disDonBoo || undefined } // What: Tour Disabled Active Attribute. Why: While a tour step is narrating the settled pick (the page tour's "Add to Todo List" step or App Features' manual-pick step), this action must look and act unavailable, since a disabled button alone looks no different. How: This sets the presence-only attribute, which ButBasCom passes to its button, while disDonBoo is true.
 
 								disabled={ disDonBoo }
 								kinValStr='ghost'
@@ -1480,14 +1480,14 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 									{ conDelStr === curIteObj.id ? ( // What: Delete Confirm Check. Why: A row pending delete confirmation replaces its own normal content entirely. How: This renders the confirm row while conDelStr matches this item, otherwise the row's real content below.
 
 
-										<div className={` ${ cssModObj.delConDiv }   ${ conLeaStr === curIteObj.id ? cssModObj.delConDivLeaving : '' } `}>{ /* What: Delete Confirm Div Element. Why: The delete question and its Cancel/Delete buttons form one block. How: This wraps delMesSpa and delActDiv. Its leaving modifier slides it back out once the delete is cancelled. */ }
+										<div className={` ${ cssModObj.delConDiv }   ${ conLeaStr === curIteObj.id ? cssModObj.delConDivLeaving : '' } `}>{ /* What: Delete Confirm Div Element. Why: The delete question and its "Cancel"/"Delete" buttons form one block. How: This wraps delMesSpa and delActDiv. Its leaving modifier slides it back out once the delete is cancelled. */ }
 
 
 											<span className={ cssModObj.delMesSpa }>Delete <strong>{ curIteObj.name }</strong>?</span>{ /* What: Delete Message Span Element. Why: The user must see exactly which item they're about to delete. How: This renders curIteObj.name inside the fixed question text. */ }
 
 
 
-											<div className={ cssModObj.delActDiv }>{ /* What: Delete Actions Div Element. Why: Cancel and Delete need to sit side by side. How: This wraps those two buttons. */ }
+											<div className={ cssModObj.delActDiv }>{ /* What: Delete Actions Div Element. Why: "Cancel" and "Delete" need to sit side by side. How: This wraps those two buttons. */ }
 
 
 												<ButBasCom
@@ -1793,7 +1793,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 									namValStr={ draIteObj && draIteObj.id === ediLivObj.id ? draIteObj.name : ediLivObj.name } // What: Name Value String. Why: The open editor's name lives in its draft until Save, while a closing editor shows the real name. How: This shows the draft's name when the draft belongs to this item, else the item's own.
 									picDatObj={ picDatObj }
 
-									onCanEdiFun={ () => setEdiCloBoo( true ) } // What: On Cancel Edit Function. Why: Cancel only has to close the editor, since closing drops its draft. How: This starts the editor's closing animation.
+									onCanEdiFun={ () => setEdiCloBoo( true ) } // What: On Cancel Edit Function. Why: "Cancel" only has to close the editor, since closing drops its draft. How: This starts the editor's closing animation.
 									onCloEndFun={ () => { // What: On Close End Function. Why: The item editor's own close animation must finish before its state clears. How: This clears the closing and open flags, then opens any editor requested meanwhile.
 
 

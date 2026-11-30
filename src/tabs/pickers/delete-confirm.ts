@@ -18,8 +18,8 @@ import { redMotFun } from '../../utils/motion.ts'; // What: Reduced Motion Funct
  *
  * @summary
  * The inline delete confirmation state for a pool row: which row is asking
- * to be deleted, which one is playing its leaving animation after Cancel,
- * and the Cancel handler that plays it.
+ * to be deleted, which one is playing its leaving animation after "Cancel",
+ * and the "Cancel" handler that plays it.
  *
  * Sections:
  *  - Hooks
@@ -51,7 +51,7 @@ import { redMotFun } from '../../utils/motion.ts'; // What: Reduced Motion Funct
  * @param void - This function takes no parameters.
  *
  * @returns The confirming and leaving IDs, the confirming ID's setter, and the
- *          Cancel handler.
+ *          "Cancel" handler.
  *
  * @example
  * ```ts
@@ -119,7 +119,7 @@ function useDelConFun () : { canConFun : () => void, conDelStr : string | null, 
 
 
 
-	return { canConFun, conDelStr, conLeaStr, setConDelStr }; // What: Delete Confirm Return. Why: The caller needs the confirm state, its setter, and the Cancel handler. How: This returns canConFun, both IDs, and setConDelStr.
+	return { canConFun, conDelStr, conLeaStr, setConDelStr }; // What: Delete Confirm Return. Why: The caller needs the confirm state, its setter, and the "Cancel" handler. How: This returns canConFun, both IDs, and setConDelStr.
 
 
 }
