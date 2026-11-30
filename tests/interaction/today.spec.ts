@@ -101,8 +101,9 @@ const picCarFun = async ( curPagObj : Page, modNamArr : string[] ) => { // What:
 	for ( const curEntObj of staAppObj.today.entries ) { // What: Entry Loop. Why: The first qualifying entry is used. How: This checks each in turn.
 
 
-		const namTexStr = staAppObj.items.find( ( curIteObj ) => curIteObj.id === curEntObj.itemId )?.name || '';         // What: Name Text String. Why: The card shows its item's name. How: This looks it up.
-		const modNamStr = staAppObj.pickers.find( ( curPicObj ) => curPicObj.id === curEntObj.pickerId )?.mode || '';     // What: Mode Name String. Why: Only some modes qualify. How: This reads the entry's picker mode.
+		const namTexStr = staAppObj.items.find( ( curIteObj ) => curIteObj.id === curEntObj.itemId )?.name || '';     // What: Name Text String. Why: The card shows its item's name. How: This looks it up.
+		const modNamStr = staAppObj.pickers.find( ( curPicObj ) => curPicObj.id === curEntObj.pickerId )?.mode || ''; // What: Mode Name String. Why: Only some modes qualify. How: This reads the entry's picker mode.
+
 		const modMatBoo = modNamArr.includes( modNamStr );                                                                // What: Mode Match Boolean. Why: Only listed modes qualify. How: This checks the entry's mode against the list.
 		const uniLabBoo = namLabArr.filter( ( labTexStr ) => labTexStr === `Mark ${ namTexStr } complete` ).length === 1; // What: Unique Label Boolean. Why: A shared name would make the card ambiguous. How: This checks only one card carries the name.
 

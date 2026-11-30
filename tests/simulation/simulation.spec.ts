@@ -234,9 +234,10 @@ const uniCarFun = async ( curPagObj : Page, staAppObj : StaAppTyp, conTesFun : (
 
 
 		const namTexStr = staAppObj.items.find( ( curIteObj ) => curIteObj.id === curEntObj.itemId )?.name || ''; // What: Name Text String. Why: The card shows its item's name. How: This looks it up.
-		const entKinStr = curEntObj.kind;                                                                         // What: Entry Kind String. Why: Only plain picks qualify. How: This reads the entry's kind, empty for a pick.
-		const isaDonBoo = curEntObj.done;                                                                         // What: Is-A Done Boolean. Why: A checked entry can't be clicked again. How: This reads its done flag.
-		const notUniBoo = namCouMap.get( namTexStr ) !== 1;                                                       // What: Not Unique Boolean. Why: The card is found by its name, which must be unique. How: This checks the name's count isn't 1.
+
+		const entKinStr = curEntObj.kind;                   // What: Entry Kind String. Why: Only plain picks qualify. How: This reads the entry's kind, empty for a pick.
+		const isaDonBoo = curEntObj.done;                   // What: Is-A Done Boolean. Why: A checked entry can't be clicked again. How: This reads its done flag.
+		const notUniBoo = namCouMap.get( namTexStr ) !== 1; // What: Not Unique Boolean. Why: The card is found by its name, which must be unique. How: This checks the name's count isn't 1.
 
 		const skiEntBoo = Boolean( isaDonBoo || entKinStr || !conTesFun( curEntObj ) || notUniBoo ); // What: Skip Entry Boolean. Why: Only an unchecked, uniquely named pick that meets the condition qualifies. How: This combines the checks, testing the condition only on plain unchecked picks.
 
@@ -401,10 +402,11 @@ const runDayFun = async ( curPagObj : Page, dayIsoStr : string, dayIndNum : numb
 
 
 			const aftStaObj = await waiStaFun( curPagObj, ( staAppObj ) => !staAppObj.today.entries.some( ( curEntObj ) => curEntObj.eid === skiCarObj.curEntObj.eid ), 'entry skipped' ); // What: After State Object. Why: The skip is checked once saved. How: This waits for the entry to leave the list.
-			const skiRowArr = aftStaObj.pickLog.filter( ( logRowObj ) => logRowObj.eid === skiCarObj.curEntObj.eid ); // What: Skip Row Array. Why: The entry's log rows record the skip. How: This collects them.
-			const badRowBoo = skiRowArr.some( ( logRowObj ) => logRowObj.outcome !== 'skipped' || logRowObj.done );   // What: Bad Row Boolean. Why: Every row must be marked skipped and undone. How: This checks for one that isn't.
-			const iteChaBoo = JSON.stringify( aftStaObj.items ) !== preIteStr;                                        // What: Item Changed Boolean. Why: A skip touches no item. How: This compares the items with before.
-			const misRowBoo = !skiRowArr.length;                                                                      // What: Missing Row Boolean. Why: A skip must leave rows behind. How: This checks there are none.
+			const skiRowArr = aftStaObj.pickLog.filter( ( logRowObj ) => logRowObj.eid === skiCarObj.curEntObj.eid );                                                                      // What: Skip Row Array. Why: The entry's log rows record the skip. How: This collects them.
+
+			const badRowBoo = skiRowArr.some( ( logRowObj ) => logRowObj.outcome !== 'skipped' || logRowObj.done ); // What: Bad Row Boolean. Why: Every row must be marked skipped and undone. How: This checks for one that isn't.
+			const iteChaBoo = JSON.stringify( aftStaObj.items ) !== preIteStr;                                      // What: Item Changed Boolean. Why: A skip touches no item. How: This compares the items with before.
+			const misRowBoo = !skiRowArr.length;                                                                    // What: Missing Row Boolean. Why: A skip must leave rows behind. How: This checks there are none.
 
 			const skiBadBoo = misRowBoo || badRowBoo || iteChaBoo; // What: Skip Bad Boolean. Why: Any of these means the skip went wrong. How: This combines them.
 
@@ -534,7 +536,6 @@ const runDayFun = async ( curPagObj : Page, dayIsoStr : string, dayIndNum : numb
 			firCliBoo = false; // What: First Click Clear. Why: Only the day's first check-off tests undo. How: This clears the flag.
 
 
-
 			await cliResObj.butHanObj.click(); // What: Undo Click Call. Why: Unchecking goes through the same button. How: This clicks it again.
 
 			issMesArr.push( ...cheUndFun( cliResObj.preStaObj, await waiStaFun( curPagObj, ( staAppObj ) => donCouFun( staAppObj ) === donCouFun( cliResObj.preStaObj ), 'undo saved' ), entIdeStr, dayIsoStr ) ); // What: Undo Check Call. Why: The state must return to before the check. How: This waits for the undo and compares.
@@ -583,8 +584,9 @@ const runDayFun = async ( curPagObj : Page, dayIsoStr : string, dayIndNum : numb
 
 	// #region Streak Check
 
-	const endStaObj = ( await reaStaFun( curPagObj ) )!;                                    // What: End State Object. Why: The streak is checked once the day's clicks are saved. How: This reads the final state. // What: Non-Null Note. Why: The day's list was already saved. How: The ! tells TypeScript a state exists.
+	const endStaObj = ( await reaStaFun( curPagObj ) )!; // What: End State Object. Why: The streak is checked once the day's clicks are saved. How: This reads the final state. // What: Non-Null Note. Why: The day's list was already saved. How: The ! tells TypeScript a state exists.
 	const stkTasArr = endStaObj.tasks.filter( ( curTasObj ) => remVisFun( curTasObj, endStaObj, dayIsoStr ) && ( ( endStaObj.reminderOpts || {} )[ curTasObj.repeat === 'once' ? 'once' : 'recurring' ] || {} ).streak !== false ); // What: Streak Task Array. Why: Shown reminders whose class counts toward the streak must be done too. How: This collects them.
+
 	const entDonBoo = visEntFun( endStaObj ).every( ( curEntObj ) => curEntObj.done );      // What: Entry Done Boolean. Why: Every shown entry must be done. How: This checks each.
 	const hasAnyBoo = visEntFun( endStaObj ).length + stkTasArr.length > 0;                 // What: Has Any Boolean. Why: An empty day doesn't advance the streak. How: This checks something was shown.
 	const tasDonBoo = stkTasArr.every( ( curTasObj ) => curTasObj.lastDone === dayIsoStr ); // What: Task Done Boolean. Why: Every streak reminder must be done today. How: This checks each.
