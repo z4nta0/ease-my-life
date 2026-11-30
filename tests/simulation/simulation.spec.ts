@@ -437,8 +437,9 @@ const runDayFun = async ( curPagObj : Page, dayIsoStr : string, dayIndNum : numb
 			const aftStaObj = await waiStaFun( curPagObj, ( staAppObj ) => staAppObj.pickLog.some( ( logRowObj ) => logRowObj.eid === rolCarObj.curEntObj.eid && logRowObj.source === 'reroll' ), 're-roll saved' ); // What: After State Object. Why: The re-roll is checked once saved. How: This waits for the new row.
 			const rolRowArr = aftStaObj.pickLog.filter( ( logRowObj ) => logRowObj.eid === rolCarObj.curEntObj.eid );                                                                                                // What: Roll Row Array. Why: The entry's rows record the re-roll. How: This collects them.
 			const rolEntObj = aftStaObj.today.entries.find( ( curEntObj ) => curEntObj.eid === rolCarObj.curEntObj.eid );                                                                                            // What: Roll Entry Object. Why: The entry now holds the new pick. How: This looks it up.
-			const rejMisBoo = rolRowArr.filter( ( logRowObj ) => logRowObj.outcome === 'rejected' ).length !== 1;                                                                                                    // What: Rejected Mismatch Boolean. Why: Exactly one row is rejected. How: This checks the rejected count isn't 1.
-			const newMisBoo = rolRowArr.filter( ( logRowObj ) => !logRowObj.outcome && logRowObj.source === 'reroll' ).length !== 1;                                                                                 // What: New Mismatch Boolean. Why: Exactly one new reroll row is live. How: This checks the live reroll count isn't 1.
+
+			const rejMisBoo = rolRowArr.filter( ( logRowObj ) => logRowObj.outcome === 'rejected' ).length !== 1;                    // What: Rejected Mismatch Boolean. Why: Exactly one row is rejected. How: This checks the rejected count isn't 1.
+			const newMisBoo = rolRowArr.filter( ( logRowObj ) => !logRowObj.outcome && logRowObj.source === 'reroll' ).length !== 1; // What: New Mismatch Boolean. Why: Exactly one new reroll row is live. How: This checks the live reroll count isn't 1.
 
 
 			if ( rejMisBoo || newMisBoo || !rolEntObj || rolEntObj.done || !rolEntObj.pending || rolEntObj.pending.pickedId !== rolEntObj.itemId ) issMesArr.push( `${ dayIsoStr } re-roll: rows ${ JSON.stringify( rolRowArr ) }` ); // What: Re-Roll Report. Why: One row is rejected, one new reroll row is live, and the entry holds an undone new pick. How: This reports anything else.
@@ -483,7 +484,8 @@ const runDayFun = async ( curPagObj : Page, dayIsoStr : string, dayIndNum : numb
 
 			const aftStaObj = await waiStaFun( curPagObj, ( staAppObj ) => staAppObj.reminderSkipLog.length === skiStaObj.reminderSkipLog.length + 1, 'reminder skip saved' ); // What: After State Object. Why: The skip is checked once saved. How: This waits for the skip row.
 			const aftTasObj = aftStaObj.tasks.find( ( curTasObj ) => curTasObj.id === skiTasObj.id );                                                                          // What: After Task Object. Why: The reminder now holds a skip date. How: This looks it up.
-			const logMisBoo = aftStaObj.reminderSkipLog[ aftStaObj.reminderSkipLog.length - 1 ].taskId !== skiTasObj.id;                                                       // What: Log Mismatch Boolean. Why: The new skip row names the reminder. How: This compares the last row's reminder.
+
+			const logMisBoo = aftStaObj.reminderSkipLog[ aftStaObj.reminderSkipLog.length - 1 ].taskId !== skiTasObj.id; // What: Log Mismatch Boolean. Why: The new skip row names the reminder. How: This compares the last row's reminder.
 
 
 			if ( !aftTasObj || !aftTasObj.skipUntil || aftTasObj.skipUntil <= dayIsoStr || logMisBoo ) issMesArr.push( `${ dayIsoStr } reminder skip: skipUntil ${ aftTasObj && aftTasObj.skipUntil }` ); // What: Reminder Skip Report. Why: The reminder hides until a later day and logs its skip. How: This reports anything else.

@@ -84,8 +84,9 @@ const wheScrFun = ( wheEveObj : WheelEvent ) : void => { // What: Wheel Scroll F
 	const uniPixNum = [ 1, 16, raiDomEle.clientWidth ][ wheEveObj.deltaMode ] ?? 1; // What: Unit Pixel Number. Why: A wheel can report its turn in pixels, lines, or pages, depending on the browser. How: This picks the pixels in one unit, guessing 16 for a line.
 	const delPixNum = wheEveObj.deltaY * uniPixNum;                                 // What: Delta Pixel Number. Why: The rail scrolls by the wheel's turn in pixels. How: This converts the vertical turn to pixels.
 	const maxScrNum = raiDomEle.scrollWidth - raiDomEle.clientWidth;                // What: Maximum Scroll Number. Why: The rail can only scroll as far as its content overflows. How: This is its overflow width.
-	const staEdgBoo = delPixNum < 0 && raiDomEle.scrollLeft <= 0;                   // What: Start Edge Boolean. Why: A rail already at its first pill can't scroll further back. How: This is true for a backward turn at the start.
-	const endEdgBoo = delPixNum > 0 && raiDomEle.scrollLeft >= maxScrNum - 1;       // What: End Edge Boolean. Why: A rail already at its last pill can't scroll further on, with a pixel of tolerance for subpixel positions. How: This is true for a forward turn at the end.
+
+	const staEdgBoo = delPixNum < 0 && raiDomEle.scrollLeft <= 0;             // What: Start Edge Boolean. Why: A rail already at its first pill can't scroll further back. How: This is true for a backward turn at the start.
+	const endEdgBoo = delPixNum > 0 && raiDomEle.scrollLeft >= maxScrNum - 1; // What: End Edge Boolean. Why: A rail already at its last pill can't scroll further on, with a pixel of tolerance for subpixel positions. How: This is true for a forward turn at the end.
 
 
 	if ( maxScrNum <= 0 || staEdgBoo || endEdgBoo ) return; // What: Rail Edge Guard. Why: A rail with nothing to scroll, or already at the edge the turn points at, hands the turn back to the page. How: This skips it.

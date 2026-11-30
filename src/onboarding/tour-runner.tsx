@@ -2054,7 +2054,8 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 
 			// #region Stability Check
 
-			const tarRecObj = uniRecFun( curEleArr );                                // What: Target Rect Object. Why: The stability check below needs the target's own current union rect. How: This unions curEleArr via uniRecFun.
+			const tarRecObj = uniRecFun( curEleArr ); // What: Target Rect Object. Why: The stability check below needs the target's own current union rect. How: This unions curEleArr via uniRecFun.
+
 			const hasLasBoo = lasHeiNum != null;                                     // What: Has Last Boolean. Why: The very first frame has no previous geometry to compare against. How: This checks lasHeiNum is not null.
 			const heiStaBoo = Math.abs( tarRecObj.height - ( lasHeiNum ?? 0 ) ) < 1; // What: Height Stable Boolean. Why: The target's own height must be unchanged from the previous frame. How: This checks the height delta is under 1px, reading a missing last height as 0 the way plain arithmetic would, since hasLasBoo discards that first frame anyway.
 			const topStaBoo = Math.abs( tarRecObj.top - ( lasTopNum ?? 0 ) ) < 1;    // What: Top Stable Boolean. Why: The target's own top must be unchanged from the previous frame. How: This checks the top delta is under 1px, reading a missing last top as 0 the way plain arithmetic would, since hasLasBoo discards that first frame anyway.

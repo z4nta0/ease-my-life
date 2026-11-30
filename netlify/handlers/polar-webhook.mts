@@ -164,7 +164,8 @@ async function webSerFun ( reqCurObj : Request, netCotObj : NetCotTyp ) : Promis
 
 	const webEveObj : { data : PolOrdTyp, type : string } = JSON.parse( bodTexStr ); // What: Webhook Event Object. Why: The event's type and order decide what happens. How: This parses the body.
 
-	const proIdeStr = isaLivFun( netCotObj.deploy.context ) ? PRO_LIV_STR : PRO_SAN_STR;           // What: Product Identifier String. Why: Only the sync product unlocks sync. How: This picks this deploy's product.
+	const proIdeStr = isaLivFun( netCotObj.deploy.context ) ? PRO_LIV_STR : PRO_SAN_STR; // What: Product Identifier String. Why: Only the sync product unlocks sync. How: This picks this deploy's product.
+
 	const paiNowBoo = webEveObj.type === 'order.paid';                                             // What: Paid Now Boolean. Why: A payment sets the claim. How: This is true for order.paid.
 	const proMatBoo = ( webEveObj.data.product_id || webEveObj.data.product?.id ) === proIdeStr;   // What: Product Match Boolean. Why: Only the sync product unlocks sync. How: This compares the order's product, read from either of the fields Polar sends it in.
 	const refAllBoo = webEveObj.type === 'order.refunded' && webEveObj.data.status === 'refunded'; // What: Refunded All Boolean. Why: Only a full refund takes sync away. How: This is true for a refund that left the order fully refunded.
