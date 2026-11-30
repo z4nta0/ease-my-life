@@ -2170,7 +2170,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 
-		for ( const [ iteIdeStr, stkRunArr ] of iteStkMap ) { // What: Per-Item Average Loop. Why: Every item with at least one completed streak needs its own averaged elig/cal values. How: This averages every recorded streak's own runNum and calNum fields.
+		for ( const [ iteIdeStr, stkRunArr ] of iteStkMap ) { // What: Per-Item Average Loop. Why: Every item with at least one completed streak needs its own averaged eligible and calendar values. How: This averages every recorded streak's own runNum and calNum fields.
 
 
 			if ( !stkRunArr.length ) continue; // What: Empty Guard. Why: An item that never appears in iteStkMap already has no entry, but this guards a theoretical empty array too. How: This skips straight to the next item.
@@ -2308,9 +2308,9 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 				gapNum : aveGapNum,                          // What: Gap Number. Why: The Frequency metric reads this average gap. How: This passes aveGapNum.
 				ideStr : iteCurObj.id,                       // What: Identifier String. Why: Each row needs a stable React key and raw-item lookup. How: This copies the item's own ID.
 				lasNum : lasDayNum,                          // What: Last Number. Why: The Last Picked metric reads this. How: This passes lasDayNum.
-				manNum : couEntObj.manNum,                   // What: Manual Number. Why: The Hand Picked metric reads this count. How: This passes the hand-picked count.
+				manNum : couEntObj.manNum,                   // What: Manual Number. Why: The "Hand Picked" metric reads this count. How: This passes the hand-picked count.
 				namStr : iteCurObj.name,                     // What: Name String. Why: Every row needs a visible name. How: This copies the item's own name.
-				rejNum : rejCouMap.get( iteCurObj.id ) || 0, // What: Rejected Number. Why: The Re-Rolled Away metric reads this count. How: This looks the item up in rejCouMap.
+				rejNum : rejCouMap.get( iteCurObj.id ) || 0, // What: Rejected Number. Why: The "Re-Rolled Away" metric reads this count. How: This looks the item up in rejCouMap.
 				skiNum : skiCouMap.get( iteCurObj.id ) || 0, // What: Skipped Number. Why: The Skipped metric reads this count. How: This looks the item up in skiCouMap.
 				speNum : speValNum,                          // What: Spent Number. Why: The Spent metric reads this. How: This passes speValNum.
 				vacBoo : !!iteCurObj.vacation,               // What: Vacation Boolean. Why: An inactive item gets its own "inactive" tag. How: This reads the item's own vacation flag.
@@ -2584,7 +2584,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 
-		return outIteMap; // What: Item Map Return. Why: This is the finished id-to-item lookup. How: This returns outIteMap.
+		return outIteMap; // What: Item Map Return. Why: This is the finished ID-to-item lookup. How: This returns outIteMap.
 
 
 	}, [ staAppObj.items ] ); // What: Memo Dependency Array. Why: This map only ever needs rebuilding when the live item list itself changes. How: staAppObj.items is the sole source the loop above reads from.
@@ -3455,7 +3455,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 										>{ /* What: Rank Sort Button Element. Why: The user needs a way to flip the breakdown list's own sort direction. How: This flips conSorStr between 'desc' and 'asc' when clicked. */ }
 
 
-											{ conSorStr === 'desc' ? 'High → Low' : 'Low → High' }{ /* What: Sort Label Expression. Why: The button names the current direction. How: This reads High to Low or Low to High from conSorStr. */ }
+											{ conSorStr === 'desc' ? 'High → Low' : 'Low → High' }{ /* What: Sort Label Expression. Why: The button names the current direction. How: This reads "High → Low" or "Low → High" from conSorStr. */ }
 
 
 
@@ -4513,7 +4513,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 
-					{ scoValStr === 'all' && ( // What: Rankings Visibility Check. Why: The Most Picked/Coldest cards only make sense on the combined All view, not a single-picker scope. How: This renders both cards only while scoValStr is 'all'.
+					{ scoValStr === 'all' && ( // What: Rankings Visibility Check. Why: The "Most picked"/"Coldest items" cards only make sense on the combined All view, not a single-picker scope. How: This renders both cards only while scoValStr is 'all'.
 
 
 						<div className={` ${ cssModObj.staRowDiv }   ${ cssModObj.staRowDivTwo } `}>{ /* What: Stat Row Div Element. Why: The two ranking cards sit side by side in their own row above 640px wide and stack in one column at 640px and below. How: This wraps the Most Picked and Coldest items cards. */ }
@@ -4568,7 +4568,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 								>{ /* What: Rank Sort Button Element. Why: The user needs a way to flip the breakdown list's own sort direction. How: This flips sorDirStr between 'desc' and 'asc' when clicked. */ }
 
 
-									{ sorDirStr === 'desc' ? 'High → Low' : 'Low → High' }{ /* What: Sort Label Expression. Why: The button names the current direction. How: This reads High to Low or Low to High from sorDirStr. */ }
+									{ sorDirStr === 'desc' ? 'High → Low' : 'Low → High' }{ /* What: Sort Label Expression. Why: The button names the current direction. How: This reads "High → Low" or "Low → High" from sorDirStr. */ }
 
 
 
@@ -4594,7 +4594,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 								aria-label='Breakdown metric'
 								role='tablist'
-							>{ /* What: Breakdown Metrics Div Element. Why: The user needs a way to pivot the breakdown list across the metrics in metPilArr. How: This renders one pill per entry in metPilArr, where an ease-down picker's second pill reads Spent in place of Frequency. */ }
+							>{ /* What: Breakdown Metrics Div Element. Why: The user needs a way to pivot the breakdown list across the metrics in metPilArr. How: This renders one pill per entry in metPilArr, where an ease-down picker's second pill reads "Spent" in place of "Frequency". */ }
 
 
 								{ metPilArr.map( ( metCurObj ) => ( // What: Metric Pill Render. Why: Every available metric needs its own selectable pill. How: This maps metPilArr to one button per metric.
@@ -4745,7 +4745,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 							) }
 
-							{ effMetStr === 'manual' && ( // What: Manual Note Visibility Check. Why: The Hand Picked metric needs its own one-line explanation. How: This renders it only while effMetStr is 'manual'.
+							{ effMetStr === 'manual' && ( // What: Manual Note Visibility Check. Why: The "Hand Picked" metric needs its own one-line explanation. How: This renders it only while effMetStr is 'manual'.
 
 
 								<p className={ cssModObj.ranNotPar }>Total count for the number of times that a { scoPicObj.name } item was picked manually using the Pick One button on the Pickers page.</p> // What: Rank Note Paragraph Element. Why: This metric needs its own one-line explanation. How: This renders fixed copy naming the scoped picker.
@@ -4753,7 +4753,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 							) }
 
-							{ effMetStr === 'rejected' && ( // What: Rejected Note Visibility Check. Why: The Re-Rolled Away metric needs its own one-line explanation. How: This renders it only while effMetStr is 'rejected'.
+							{ effMetStr === 'rejected' && ( // What: Rejected Note Visibility Check. Why: The "Re-Rolled Away" metric needs its own one-line explanation. How: This renders it only while effMetStr is 'rejected'.
 
 
 								<p className={ cssModObj.ranNotPar }>Total count for the number of times that a { scoPicObj.name } item was rejected using the re-roll button on the Today page.</p> // What: Rank Note Paragraph Element. Why: This metric needs its own one-line explanation. How: This renders fixed copy naming the scoped picker.
@@ -4835,8 +4835,8 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 										const metAutBoo = effMetStr === 'auto';     // What: Metric Auto Boolean. Why: The Auto metric shows a plain raw count. How: This compares effMetStr against 'auto'.
-										const metManBoo = effMetStr === 'manual';   // What: Metric Manual Boolean. Why: The Hand Picked metric shows a plain raw count. How: This compares effMetStr against 'manual'.
-										const metRejBoo = effMetStr === 'rejected'; // What: Metric Rejected Boolean. Why: The Re-Rolled Away metric shows a plain raw count. How: This compares effMetStr against 'rejected'.
+										const metManBoo = effMetStr === 'manual';   // What: Metric Manual Boolean. Why: The "Hand Picked" metric shows a plain raw count. How: This compares effMetStr against 'manual'.
+										const metRejBoo = effMetStr === 'rejected'; // What: Metric Rejected Boolean. Why: The "Re-Rolled Away" metric shows a plain raw count. How: This compares effMetStr against 'rejected'.
 										const metSkiBoo = effMetStr === 'skipped';  // What: Metric Skipped Boolean. Why: The Skipped metric shows a plain raw count. How: This compares effMetStr against 'skipped'.
 
 										const metPlaBoo = metAutBoo || metManBoo || metRejBoo || metSkiBoo; // What: Metric Plain Boolean. Why: These four metrics all show the same plain raw-count shape, just reading a different field. How: This is true when effMetStr matches any one of them.

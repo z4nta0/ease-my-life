@@ -7,7 +7,7 @@ import cssModObj from './picker-view.module.css'; // What: CSS Module Object. Wh
 import React     from 'react';                    // What: React. Why: PicVieCom is built directly on React's own APIs. How: This is used directly (React.useEffect, for one) instead of importing individual named hooks.
 
 
-import { ButBasCom    } from '../../ui/button.tsx';       // What: Button Base Component. Why: The view's action buttons need consistently-styled controls. How: This is rendered for each action button, Pick One for one.
+import { ButBasCom    } from '../../ui/button.tsx';       // What: Button Base Component. Why: The view's action buttons need consistently-styled controls. How: This is rendered for each action button, "Pick One" for one.
 import { durMilFun    } from '../../utils/rhythm.ts';     // What: Duration Millisecond Function. Why: Exit timers must end with the animation they wait on. How: This returns a duration step's length in milliseconds.
 import { IcoSvgCom    } from '../../ui/icon.tsx';         // What: Icon SVG Component. Why: Buttons and status rows throughout this file need a small recognizable glyph. How: This is rendered wherever an icon is needed, given a name and a size.
 import { InfTipCom    } from '../../ui/info-tip.tsx';     // What: Info Tip Component. Why: Several controls need an explanatory tooltip on hover/focus. How: This wraps the tipped element, such as a row's weight pill, given the tooltip's own label text.
@@ -44,7 +44,7 @@ import type { StaAppTyp } from '../../core/data-model.ts'; // What: State App Ty
  *
  * @summary
  * One picker's own view on the Pickers tab: a random Pick One that plays the
- * shared PicStrCom reveal before offering Re-roll or Send to Today, the pool
+ * shared PicStrCom reveal before offering "Re-Roll" or "Send to Today", the pool
  * list with each item's own drift or weight, and per-item send, edit and
  * delete. Several flags narrow specific buttons while a guided tour is walking
  * the user through this screen.
@@ -106,7 +106,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 	const touBusObj = useEmlTouFun();                 // What: Tour Bus Object. Why: Several buttons on this view must narrow or disable themselves while a guided tour is walking through this exact screen. How: This subscribes to the shared tour event bus, read through its own fields below.
 	const isaTouBoo = touBusObj.touPhaStr === 'tour'; // What: Is-A Tour Boolean. Why: Every gate below needs to know a tour is actually running before it even checks which one. How: This is reused as the shared first operand of every tour-gating boolean that follows.
 
-	const intSenBoo = isaTouBoo && touBusObj.touIdeStr === 'page-explore_pickers' && touBusObj.touSteNum === 7;                         // What: Intercept Send Boolean. Why: The Pickers page tour's own "Add to Todo List" step wants the real Send to Today -> Sent! animation to play, so the user sees what the button actually does, but explicitly does NOT want a real entry landing on Today from it, since this is a tutorial pick on a disposable sample picker, not something the user meant to act on. How: This gates on the exact tour ID and step that step is shown at.
+	const intSenBoo = isaTouBoo && touBusObj.touIdeStr === 'page-explore_pickers' && touBusObj.touSteNum === 7;                         // What: Intercept Send Boolean. Why: The Pickers page tour's own "Add to Todo List" step wants the real "Send to Today" -> "Sent!" animation to play, so the user sees what the button actually does, but explicitly does NOT want a real entry landing on Today from it, since this is a tutorial pick on a disposable sample picker, not something the user meant to act on. How: This gates on the exact tour ID and step that step is shown at.
 	const disDonBoo = intSenBoo || ( isaTouBoo && touBusObj.touIdeStr === 'appfeature-feat_manual_pick' && touBusObj.touSteNum === 3 ); // What: Disable Done Boolean. Why: Done needs the same visual and functional disabling during App Features' own "Make your first manual pick" tour's equivalent step, since leaving would discard the very pick that tour just walked the user through making, and would also make the step's own target (this whole done/sent view) vanish. How: Re-roll is deliberately NOT included here, unlike intSenBoo above: App Features wants Re-roll to stay genuinely usable without counting as this step's own advancing click; this is deliberately a SEPARATE flag from intSenBoo, since that one also skips the real actions.addEntFun call in senTodFun below, which is correct for the page tour's disposable sample pick but wrong here.
 	const disIteBoo = isaTouBoo && touBusObj.touIdeStr === 'page-explore_pickers' && touBusObj.touSteNum === 8;                         // What: Disable Item Boolean. Why: Step 9 ("Picker Items") highlights the pool's per-item Send to Today/Edit/Delete buttons but explicitly doesn't want any of them actually usable from there, since narrating what they do is the point, not inviting the user to act on a disposable tutorial picker's real items. How: This gates on the exact tour ID and step that step is shown at.
 	const disEdiBoo = disIteBoo || ( isaTouBoo && touBusObj.touIdeStr === 'appfeature-feat_manual_pick' && touBusObj.touSteNum === 4 ); // What: Disable Edit Boolean. Why: App Features' own "Make your first manual pick" tour reaches this same pool at its own Step 5 (index 4), but unlike the page tour above, Send to Today should stay genuinely usable there (real data, a second valid way to land a pick besides Manual Generation), only Edit/Delete stay narrated-not-usable. How: This deliberately only gates the pooEdiBut/pooDelBut buttons below, NOT pooSenBut's own disabled prop (still disIteBoo alone, naturally unaffected/enabled during this tour).
@@ -147,7 +147,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 	// #region Button Exit Animation
 
-	const [ butLeaBoo, setButLeaBoo ] = React.useState( false ); // What: Button Leaving Boolean And Setter. Why: Re-roll and Done both need their own out-animation to play for a beat before the real state transition happens underneath them. How: This is flipped true by aftExiFun and cleared once the exit's own p01 duration step has passed, right before the real action actually runs.
+	const [ butLeaBoo, setButLeaBoo ] = React.useState( false ); // What: Button Leaving Boolean And Setter. Why: "Re-Roll" and "Done" both need their own out-animation to play for a beat before the real state transition happens underneath them. How: This is flipped true by aftExiFun and cleared once the exit's own p01 duration step has passed, right before the real action actually runs.
 
 
 
@@ -158,7 +158,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 	 *
 	 * @summary
 	 * The shared follow-through for Re-roll and Done. It runs runActFun
-	 * straight away under reduced motion; otherwise it flags Re-roll and Done
+	 * straight away under reduced motion; otherwise it flags "Re-Roll" and "Done"
 	 * as leaving so they play their exit animation, then clears that flag and
 	 * runs runActFun once the exit's own p01 duration step has passed. Those
 	 * two leave together, since the entrance stagger only applies on the way
@@ -858,8 +858,8 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 	 *
 	 * @summary
 	 * PicStrCom calls this once its cycle settles on the decided pick. It
-	 * clears the busy flag and moves the view to its done phase, where Re-roll
-	 * and Done appear.
+	 * clears the busy flag and moves the view to its done phase, where "Re-Roll"
+	 * and "Done" appear.
 	 *
 	 * @author z4nta0 <https://github.com/z4nta0>
 	 *
@@ -957,7 +957,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 	 * @summary
 	 * Confirms the settled pick. Unless the Pickers page tour is intercepting
 	 * this exact step, it adds the Today entry with the pick's staged pending
-	 * change through addEntFun; either way it shows the Sent! confirmation,
+	 * change through addEntFun; either way it shows the "Sent!" confirmation,
 	 * then resets the view to idle 1,500ms later.
 	 *
 	 * @author z4nta0 <https://github.com/z4nta0>
@@ -973,7 +973,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 	 *
 	*/
 
-	const senTodFun = () => { // What: Send Today Function. Why: Committing the settled pick's staged mutation only happens once the user actually confirms it, and this is deliberately skipped when the Pickers page tour is intercepting this exact step. How: This applies the pending update via actions.addEntFun (unless intSenBoo), then plays the Sent! confirmation before resetting back to idle.
+	const senTodFun = () => { // What: Send Today Function. Why: Committing the settled pick's staged mutation only happens once the user actually confirms it, and this is deliberately skipped when the Pickers page tour is intercepting this exact step. How: This applies the pending update via actions.addEntFun (unless intSenBoo), then plays the "Sent!" confirmation before resetting back to idle.
 
 
 		const notDonBoo = runPhaStr !== 'done'; // What: Not Done Boolean. Why: A pick can only be sent once its cycle has settled. How: This checks runPhaStr isn't 'done'.
@@ -983,7 +983,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 
 
-		if ( !intSenBoo ) actStoObj.addEntFun( picDatObj.id, picResObj.picObj.id, { // What: Real Commit Guard. Why: The Pickers page tour's own "Add to Todo List" step wants the Sent! animation to play without a real entry landing on Today, see intSenBoo's own comment above. How: This skips the real store commit only during that exact tour step, otherwise landing the settled pick as a real Today entry.
+		if ( !intSenBoo ) actStoObj.addEntFun( picDatObj.id, picResObj.picObj.id, { // What: Real Commit Guard. Why: The Pickers page tour's own "Add to Todo List" step wants the "Sent!" animation to play without a real entry landing on Today, see intSenBoo's own comment above. How: This skips the real store commit only during that exact tour step, otherwise landing the settled pick as a real Today entry.
 
 
 			bumpPick    : true,                // What: Bump Pick. Why: A run from this view counts as a pick. How: This is always true here.
@@ -1008,7 +1008,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 			setPicResObj( null ); // What: Result Clear Call. Why: The previous pick no longer applies. How: This resets picResObj to null.
 
 
-		}, 1500 ); // What: Sent Confirmation Delay. Why: The Sent! confirmation needs time to be read before the view resets. How: This holds it for 1,500ms.
+		}, 1500 ); // What: Sent Confirmation Delay. Why: The "Sent!" confirmation needs time to be read before the view resets. How: This holds it for 1,500ms.
 
 
 	};
@@ -1238,7 +1238,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 
 
-							{ picDatObj.mode === 'ease-down' && ( // What: Refill Button Check. Why: Only Ease Down can ever be depleted in a way a Refill actually fixes. How: This renders the Refill button only for that mode.
+							{ picDatObj.mode === 'ease-down' && ( // What: Refill Button Check. Why: Only Ease Down can ever be depleted in a way a "Refill" actually fixes. How: This renders the "Refill" button only for that mode.
 
 
 								<ButBasCom
@@ -1266,10 +1266,10 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 				<div className={ cssModObj.picActDiv }>{ /* What: Picker Actions Div Element. Why: Exactly one action row (the done/sent trio, or the single Pick One button) shows at a time. How: This wraps whichever branch below currently matches runPhaStr. */ }
 
 
-					{ ( runPhaStr === 'done' || runPhaStr === 'sent' ) ? ( // What: Done-Or-Sent Actions Check. Why: Send to Today, Re-Roll, and Done only make sense once a pick has actually settled. How: This renders that trio while runPhaStr is 'done' or 'sent', otherwise the single Pick One button below.
+					{ ( runPhaStr === 'done' || runPhaStr === 'sent' ) ? ( // What: Done-Or-Sent Actions Check. Why: "Send to Today", "Re-Roll", and "Done" only make sense once a pick has actually settled. How: This renders that trio while runPhaStr is 'done' or 'sent', otherwise the single "Pick One" button below.
 
 
-						<React.Fragment>{ /* What: Done-Or-Sent Fragment. Why: Send to Today, Re-Roll, and Done are true siblings with no shared wrapper of their own. How: This groups all 3 buttons without adding an extra DOM node. */ }
+						<React.Fragment>{ /* What: Done-Or-Sent Fragment. Why: "Send to Today", "Re-Roll", and "Done" are true siblings with no shared wrapper of their own. How: This groups all 3 buttons without adding an extra DOM node. */ }
 
 
 							<ButBasCom
@@ -1292,7 +1292,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 									className={` ${ cssModObj.senLabSpa }   ${ cssModObj.senLabSpaFade } `}
 								>{ /* What: Send Label Span Element. Why: The label itself needs to cross-fade between its two states. How: This is keyed by whether runPhaStr is 'sent', so React remounts it and replays the fade that senLabSpaFade plays when the label changes. */ }
-									{ runPhaStr === 'sent' ? 'Sent!' : 'Send to Today' }{ /* What: Send Label Expression. Why: The label confirms the send once it happens. How: This reads 'Sent!' while runPhaStr is 'sent', otherwise 'Send to Today'. */ }
+									{ runPhaStr === 'sent' ? 'Sent!' : 'Send to Today' }{ /* What: Send Label Expression. Why: The label confirms the send once it happens. How: This reads "Sent!" while runPhaStr is 'sent', otherwise "Send to Today". */ }
 								</span>
 
 
@@ -1403,7 +1403,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 
 
-								{ shoDriBoo ? 'Hide drift' : 'Show drift' }{ /* What: Drift Label Expression. Why: The toggle's text names what clicking it will do. How: This reads 'Hide drift' while shoDriBoo is on, otherwise 'Show drift'. */ }
+								{ shoDriBoo ? 'Hide drift' : 'Show drift' }{ /* What: Drift Label Expression. Why: The toggle's text names what clicking it will do. How: This reads "Hide drift" while shoDriBoo is on, otherwise "Show drift". */ }
 
 
 							</button>
@@ -1528,7 +1528,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 										<React.Fragment>{ /* What: Row Content Fragment. Why: The name/meta block and the send/edit/delete actions below are true siblings with no shared wrapper of their own. How: This groups all of this row's own real content without adding an extra DOM node. */ }
 
 
-											<div className={ cssModObj.pooNamDiv }>{ /* What: Pool Name Div Element. Why: The item's own name and its status pills (inactive/not yet/spent) belong together. How: This wraps the name span and its conditional pills. */ }
+											<div className={ cssModObj.pooNamDiv }>{ /* What: Pool Name Div Element. Why: The item's own name and its status pills ("inactive", "not yet", or "spent") belong together. How: This wraps the name span and its conditional pills. */ }
 
 
 												<span className={ cssModObj.iteNamSpa }>{ curIteObj.name }</span>{ /* What: Item Name Span Element. Why: Every row needs its own visible item name. How: This renders curIteObj.name. */ }
