@@ -736,6 +736,8 @@ const cheGenFun = ( preStaObj : StaAppTyp, genStaObj : StaAppTyp, dayIsoStr : st
 
 					accIdeSet.add( carEntObj.eid ); // What: Carried Identifier Add. Why: The carried entry's own ID is now explained. How: This adds the entry's eid to accIdeSet.
 
+
+
 					if ( carEntObj.itemId ) picNamSet.add( ( preStaObj.items.find( ( curIteObj ) => curIteObj.id === carEntObj.itemId )?.name || '' ).toLowerCase() ); // What: Carried Name Add. Why: A carried pick's item name counts toward duplicates. How: This lowercases the name and adds it to picNamSet.
 
 
