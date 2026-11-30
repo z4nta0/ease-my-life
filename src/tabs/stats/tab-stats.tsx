@@ -1784,7 +1784,15 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 			const dayKeyStr = isoDayFun( curDatObj ); // What: Day Key String. Why: Both the aggregate lookup and the cell's own date field need this day's own ISO string. How: This converts the current loop cursor via isoDayFun.
 
 
-			outDayArr.push( { datStr : dayKeyStr, ...( dayAggMap.get( dayKeyStr ) || { donNum : 0, iteArr : [], totNum : 0 } ) } ); // What: Day Cell Push. Why: Every cell needs its own date plus whatever aggregate data exists for it, or a zeroed placeholder when nothing was logged. How: This spreads either the real aggregate entry or a zeroed default onto the date field.
+			outDayArr.push({ // What: Day Cell Push. Why: Every cell needs its own date plus whatever aggregate data exists for it, or a zeroed placeholder when nothing was logged. How: This pushes an object holding the date field and the aggregate spread.
+
+
+				datStr : dayKeyStr, // What: Date String. Why: The cell's own date field must name its day. How: This is dayKeyStr, the day's ISO string.
+
+				...( dayAggMap.get( dayKeyStr ) || { donNum : 0, iteArr : [], totNum : 0 } ) // What: Day Aggregate Spread. Why: The cell needs whatever aggregate data exists for its day, or a zeroed placeholder when nothing was logged. How: This spreads either the real aggregate entry or a zeroed default.
+
+
+			});
 
 
 		}
