@@ -1381,6 +1381,8 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 							<p className={ cssModObj.forHelPar }>Pickers are clustered into groups on your todo list, like &ldquo;Chores&rdquo; or &ldquo;Food&rdquo;, so that related picks sit together. You may choose an existing group or create a new one.</p>{ /* What: Form Help Paragraph Element. Why: A first-time user needs to understand what a group actually does before choosing one. How: This renders a fixed explanatory sentence. */ }
 
+
+
 							<div
 								className={ cssModObj.forGroDiv }
 
@@ -1415,6 +1417,8 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 
 								))}
+
+
 
 								<button
 									className={` ${ cssModObj.groChiBut }   ${ cssModObj.groChiButNew } `}
