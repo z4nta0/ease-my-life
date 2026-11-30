@@ -32,7 +32,7 @@ import type { Page } from '@playwright/test'; // What: Page. Why: The driver ste
  * data-tour-active or an intro modal is open, and its coach card hides for a
  * moment between steps (while the tour switches tabs or finds the next
  * target), so a missing card only means the tour ended once neither is left.
- * Each step's card either has an enabled Next, Done, or Dismiss button,
+ * Each step's card either has an enabled "Next", "Done", or "Dismiss" button,
  * which the driver clicks, or wants the highlighted element itself clicked.
  * The tour's dim ignores the pointer and its click guard blocks clicks off
  * the target, so the driver waits for the spotlight to stop moving, then
@@ -175,7 +175,7 @@ type RecBoxTyp = { height : number, width : number, x : number, y : number }; //
  * advSteFun = Advance Step Function
  *
  * @summary
- * Tries to move the current step on: an enabled Next, Done, or Dismiss button
+ * Tries to move the current step on: an enabled "Next", "Done", or "Dismiss" button
  * first, then the spotlight's center, then the center of each clickable
  * element showing inside the spotlight, skipping any covered by something
  * else, such as the coach card. The spotlight follows its target every frame,
@@ -402,7 +402,7 @@ const runTouFun = async ( curPagObj : Page, touNamStr : string ) : Promise< void
  *
  * @summary
  * Plays the first unplayed launcher card matching a selector: clicks its
- * Start button, begins the tour from its intro modal, walks the tour to its
+ * "Start" button, begins the tour from its intro modal, walks the tour to its
  * end, and waits for Today, where every launcher's tour returns. Checklist
  * launchers and App Features cards both work this way.
  *

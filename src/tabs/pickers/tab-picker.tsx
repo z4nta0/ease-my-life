@@ -13,9 +13,9 @@ import { FilRaiCom    } from '../../ui/filter-rail.tsx';            // What: Fil
 import { HelButCom    } from '../../help/button.tsx';               // What: Help Button Component. Why: This page needs its own toggle for entering/exiting help mode. How: This is rendered in the page header, wired to the local helOpeBoo boolean.
 import { HelOveCom    } from '../../help/mode.tsx';                 // What: Help Overlay Component. Why: Help mode needs its own highlighted-tooltip overlay layered above the page. How: This is rendered once, fed this page's own PIC_HEL_ARR.
 import { IcoSvgCom    } from '../../ui/icon.tsx';                   // What: Icon SVG Component. Why: The tab's header and add controls show small glyphs. How: This is rendered inside those controls.
-import { InfTipCom    } from '../../ui/info-tip.tsx';               // What: Info Tip Component. Why: The Add New Picker button is disabled until the tutorials are complete and must say so. How: This wraps that button with the reason as its tip.
+import { InfTipCom    } from '../../ui/info-tip.tsx';               // What: Info Tip Component. Why: The "Add New Picker" button is disabled until the tutorials are complete and must say so. How: This wraps that button with the reason as its tip.
 import { isaTruFun    } from '../../utils/guard.ts';                // What: Is-A Truthy Function. Why: The rail fade skips any filter rail that isn't mounted. How: This filters them so the rest read as real elements.
-import { ONB_CHE_OBJ  } from '../../state/onboarding-checklist.ts'; // What: Onboarding Checklist Object. Why: The Add New Picker button must stay disabled while the guided-tour checklist is still in progress. How: This is checked via ONB_CHE_OBJ.tutProFun against the shared state.
+import { ONB_CHE_OBJ  } from '../../state/onboarding-checklist.ts'; // What: Onboarding Checklist Object. Why: The "Add New Picker" button must stay disabled while the guided-tour checklist is still in progress. How: This is checked via ONB_CHE_OBJ.tutProFun against the shared state.
 import { PIC_HEL_ARR  } from '../../help/pickers-catalog.tsx';      // What: Picker Help Array. Why: Help mode needs this page's own list of highlighted elements and their explanations. How: This is passed straight through to HelOveCom.
 import { PicForCom    } from './picker-form.tsx';                   // What: Picker Form Component. Why: Creating a picker happens in the same slot a picker's view would occupy. How: This is rendered while the create form is open.
 import { PicVieCom    } from './picker-view.tsx';                   // What: Picker View Component. Why: The selected picker's run stage and pool list render below the picker rails. How: This is rendered for the active picker whenever the create form is closed.
@@ -64,7 +64,7 @@ import type { StaAppTyp } from '../../core/data-model.ts'; // What: State App Ty
  * AddLabCom = Add Label Component
  *
  * @summary
- * Renders the Add New Picker tab's own contents, a decorative plus glyph
+ * Renders the "Add New Picker" tab's own contents, a decorative plus glyph
  * followed by its visible label, for the working tab and the disabled one
  * alike.
  *
@@ -131,7 +131,7 @@ type TpcProTyp = { actStoObj : ActStoTyp, aniStyStr : string, onNavHomFun? : () 
  *
  * @summary
  * The whole Pickers page: a header, Group/Type filter rows, a Show row of
- * per-picker tabs (plus an Add New Picker tab), and below it either
+ * per-picker tabs (plus an "Add New Picker" tab), and below it either
  * PicForCom (creating a fresh picker) or PicVieCom (running/editing the
  * selected one). Also owns this page's own help mode (seeding/tearing down
  * a disposable copy set of sample pickers) and the several tour/checklist
@@ -173,7 +173,7 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 
 
 
-	const [ creOpeBoo, setCreOpeBoo ] = React.useState( false ); // What: Create Open Boolean And Setter. Why: This is whether PicForCom is currently showing in place of PicVieCom. How: This is flipped by the Add New Picker tab and cleared once a picker is created or the form is cancelled.
+	const [ creOpeBoo, setCreOpeBoo ] = React.useState( false ); // What: Create Open Boolean And Setter. Why: This is whether PicForCom is currently showing in place of PicVieCom. How: This is flipped by the "Add New Picker" tab and cleared once a picker is created or the form is cancelled.
 	const [ groFilStr, setGroFilStr ] = React.useState( 'all' ); // What: Group Filter String And Setter. Why: This is which group pill is currently narrowing the Show row. How: This starts on 'all' and is set by the Group filter row below.
 	const [ typFilStr, setTypFilStr ] = React.useState( 'all' ); // What: Type Filter String And Setter. Why: This is which mode pill is currently narrowing the Show row. How: This starts on 'all' and is set by the Type filter row below.
 
@@ -214,7 +214,7 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 	const touBusObj = useEmlTouFun();                                                                                      // What: Tour Bus Object. Why: This page needs the shared tour bus to stage a prefilled create form and to gate several buttons during the guided walkthroughs. How: This subscribes via useEmlTouFun, which re-renders the page whenever the bus changes.
 	const isaTouBoo = touBusObj.touPhaStr === 'tour';                                                                      // What: Is-A Tour Boolean. Why: Every gate below needs to know a tour is actually running before it even checks which one. How: This is reused as the shared first operand of every tour-gating boolean that follows.
 	const disAddBoo = isaTouBoo && touBusObj.touIdeStr === 'page-explore_pickers' && touBusObj.touSteNum === 3;            // What: Disable Add Boolean. Why: The Pickers page tour's own Step 4 highlights "Add New Picker" but explicitly doesn't want the user opening the real create form from it, since that flow is what the separate picker mini-tours already cover. How: This is gated on the tour ID, not just step index alone, since some OTHER tour could just as easily be sitting on step index 3 for its own unrelated reason.
-	const picTouBoo = isaTouBoo && typeof touBusObj.touIdeStr === 'string' && touBusObj.touIdeStr.startsWith( 'picker-' ); // What: Picker Tour Boolean. Why: A running picker mini-tour's own Step 2 wants the user to click the real Add New Picker button themselves, not a simulated click, so the tour is exempted from tutProBoo's own gate below for its whole run. How: This checks the shared 'picker-' tour ID prefix convention picker mini-tours use.
+	const picTouBoo = isaTouBoo && typeof touBusObj.touIdeStr === 'string' && touBusObj.touIdeStr.startsWith( 'picker-' ); // What: Picker Tour Boolean. Why: A running picker mini-tour's own Step 2 wants the user to click the real "Add New Picker" button themselves, not a simulated click, so the tour is exempted from tutProBoo's own gate below for its whole run. How: This checks the shared 'picker-' tour ID prefix convention picker mini-tours use.
 	const tutProBoo = ONB_CHE_OBJ.tutProFun( staAppObj ) && !picTouBoo;                                                    // What: Tutorials Progress Boolean. Why: This button is separately disabled anywhere from the Welcome Tour's first step through the closing Generate card's flow completing. How: This is distinct from disAddBoo above (still needed on its own: a Replay of the Pickers page tour runs AFTER the checklist finishes, when this is always false), and is exempted for the whole run of a picker mini-tour via picTouBoo.
 
 	const [ empIniObj, setEmpIniObj ] = React.useState< ( PicArgTyp & { focusName? : boolean } ) | null >( null ); // What: Empty Initial Object And Setter. Why: Prefill staged by Today's empty-state card needs to survive clearing the bus signal that carried it. How: This is set once by the empty-state effect below and consumed as PicForCom's own iniForObj prop.
@@ -522,7 +522,7 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 						aria-label='Ease My Life link to go to the Today page'
 
 						onClick={ onNavHomFun }
-					>{ /* What: Brand Mark Button Element. Why: The logo also works as a shortcut back to the Today tab. How: This wraps the logo svg and calls onNavHomFun on click. Its data-element-name-hook is read by help mode. */ }
+					>{ /* What: Brand Mark Button Element. Why: The logo also works as a shortcut back to the Today tab. How: This wraps the logo SVG and calls onNavHomFun on click. Its data-element-name-hook is read by help mode. */ }
 
 
 						<svg
@@ -680,10 +680,10 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 
 							ariLabStr='Filter pickers by group'
 
-							onAllPilFun={ () => { // What: On All Pill Function. Why: The All pill clears the group filter. How: This resets the filter, closes the create form, and selects the first visible picker.
+							onAllPilFun={ () => { // What: On All Pill Function. Why: The "All" pill clears the group filter. How: This resets the filter, closes the create form, and selects the first visible picker.
 
 
-								setGroFilStr( 'all' ); // What: Group Filter Reset Call. Why: The All pill clears the group filter. How: This writes 'all' into groFilStr.
+								setGroFilStr( 'all' ); // What: Group Filter Reset Call. Why: The "All" pill clears the group filter. How: This writes 'all' into groFilStr.
 
 								setCreOpeBoo( false ); // What: Create Close Call. Why: Choosing a filter or picker closes the create form. How: This resets creOpeBoo to false.
 
@@ -723,10 +723,10 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 
 							ariLabStr='Filter pickers by type'
 
-							onAllPilFun={ () => { // What: On All Pill Function. Why: The All pill clears the type filter. How: This resets the filter, closes the create form, and selects the first visible picker.
+							onAllPilFun={ () => { // What: On All Pill Function. Why: The "All" pill clears the type filter. How: This resets the filter, closes the create form, and selects the first visible picker.
 
 
-								setTypFilStr( 'all' ); // What: Type Filter Reset Call. Why: The All pill clears the type filter. How: This writes 'all' into typFilStr.
+								setTypFilStr( 'all' ); // What: Type Filter Reset Call. Why: The "All" pill clears the type filter. How: This writes 'all' into typFilStr.
 
 								setCreOpeBoo( false ); // What: Create Close Call. Why: Choosing a filter or picker closes the create form. How: This resets creOpeBoo to false.
 
@@ -756,7 +756,7 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 
 							data-element-name-hook='picTabDiv'
 							data-rail-wheel-scroll // What: Rail Wheel Scroll Attribute. Why: A rail that scrolls sideways needs the shared wheel and focus scrolling to reach it. How: This presence-only attribute marks the scroller for the handlers that find it by the attribute.
-						>{ /* What: Picker Tab Div Element. Why: The Add New Picker tab plus one tab per currently-visible picker need a horizontally-scrolling rail; re-keying by the two filters together replays each tab's own stagger-in animation whenever the filtered set changes. How: This wraps the Add New Picker tab and one tab per entry in sorPicArr. Its data-element-name-hook is read by the tours and help mode. */ }
+						>{ /* What: Picker Tab Div Element. Why: The "Add New Picker" tab plus one tab per currently-visible picker need a horizontally-scrolling rail; re-keying by the two filters together replays each tab's own stagger-in animation whenever the filtered set changes. How: This wraps the "Add New Picker" tab and one tab per entry in sorPicArr. Its data-element-name-hook is read by the tours and help mode. */ }
 
 
 							{ tutProBoo ? ( // What: Tutorials In Progress Check. Why: Distinct from disAddBoo below, this tooltip's wording ("until all tutorials are completed") would be misleading during a Replay of the Pickers page tour, which runs AFTER the checklist finishes, when tutProBoo is always false, so that case still falls through to the plain disabled button with no tooltip. How: This renders a disabled, explanatory InfTipCom instead of the real button while the guided checklist is still in progress.
@@ -779,7 +779,7 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 								</InfTipCom>
 
 
-							) : ( // What: Add Button Branch. Why: Outside the guided checklist, the real working Add New Picker button belongs here instead. How: This renders the else branch, taken while tutProBoo is false.
+							) : ( // What: Add Button Branch. Why: Outside the guided checklist, the real working "Add New Picker" button belongs here instead. How: This renders the else branch, taken while tutProBoo is false.
 
 
 								<button

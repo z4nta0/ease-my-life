@@ -6,8 +6,8 @@
  *
  * @summary
  * Styles for the Pickers tab's own frame, from its root and header to the
- * fading wrapper around whichever picker or form is showing, such as the Show
- * filter row with its picker tab strip. The Group and Type rows draw their
+ * fading wrapper around whichever picker or form is showing, such as the "Show"
+ * filter row with its picker tab strip. The "Group" and "Type" rows draw their
  * rails from the shared filter rail's own module. Its states key off
  * presence-only data attributes or the aria attributes its elements carry,
  * such as a selected picker tab's data-tab-select-active, and the root reads
@@ -322,7 +322,7 @@
 
 /* #region pagFilDiv */
 
-.pagFilDiv { /* What: Page Filters Div. Why: The Group, Type, and Show rows form one filter block. How: This stacks them in a column. */
+.pagFilDiv { /* What: Page Filters Div. Why: The "Group", "Type", and "Show" rows form one filter block. How: This stacks them in a column. */
 
 
 	display        : flex;
@@ -335,7 +335,7 @@
 
 /* #region filRowDiv */
 
-.filRowDiv { /* What: Filter Row Div. Why: The Show label sits above its picker tab rail. How: This stacks them in a stretched column. */
+.filRowDiv { /* What: Filter Row Div. Why: The "Show" label sits above its picker tab rail. How: This stacks them in a stretched column. */
 
 
 	align-items    : stretch;
@@ -346,7 +346,7 @@
 
 }
 
-.filLabSpa { /* What: Filter Label Span. Why: The Show rail is labeled in quiet mono type. How: This sets it small, uppercase, and muted, without shrinking. */
+.filLabSpa { /* What: Filter Label Span. Why: The "Show" rail is labeled in quiet mono type. How: This sets it small, uppercase, and muted, without shrinking. */
 
 
 	color          : var( --tex-mut-col );                   /* Text Muted Color = oklch( 0.5 0.012 250 ) */

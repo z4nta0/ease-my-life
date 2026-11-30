@@ -383,7 +383,7 @@ function cmpYeaFun ( yeaValNum : number, couCodStr : string = 'US' ) : HolRcdTyp
 			isoStr : isoDayFun( obsDatObj ),                           // What: ISO String. Why: Callers matching against a specific calendar day need a plain comparable string, not a Date instance. How: This converts obsDatObj via isoDayFun.
 			keyStr : holDefObj.keyStr,                                 // What: Key String. Why: This is the stable identifier callers use to reference this specific holiday, e.g. to disable it. How: This is copied straight from holDefObj.keyStr.
 			namStr : holDefObj.namStr,                                 // What: Name String. Why: This is the human-readable label callers display for this holiday. How: This is copied straight from holDefObj.namStr.
-			obsBoo : isoDayFun( obsDatObj ) !== isoDayFun( actDatObj ) // What: Observed Boolean. Why: A caller needs to know whether the observed and actual dates actually differ, to word itself accordingly. How: This compares the two dates' own iso strings for inequality.
+			obsBoo : isoDayFun( obsDatObj ) !== isoDayFun( actDatObj ) // What: Observed Boolean. Why: A caller needs to know whether the observed and actual dates actually differ, to word itself accordingly. How: This compares the two dates' own ISO strings for inequality.
 
 
 		};
@@ -568,7 +568,7 @@ function holInfFun ( holStaObj : HolStaTyp | null | undefined, cheDatObj : Date 
 	for ( const cheYeaNum of [ curYeaNum - 1, curYeaNum, curYeaNum + 1 ] ) { // What: Neighboring Year Loop. Why: An observed shift can push a holiday across a year boundary, so the year before and after must be checked too, not just curYeaNum itself. How: This walks the prior, current, and next calendar year in turn.
 
 
-		const hitHolObj = actYeaFun( holStaObj, cheYeaNum ).find( ( cmpRcdObj ) => cmpRcdObj.isoStr === tarIsoStr ); // What: Hit Holiday Object. Why: Whichever active record (if any) actually falls on the queried date for this candidate year is what the caller wants. How: This searches cheYeaNum's own active list for a matching iso string.
+		const hitHolObj = actYeaFun( holStaObj, cheYeaNum ).find( ( cmpRcdObj ) => cmpRcdObj.isoStr === tarIsoStr ); // What: Hit Holiday Object. Why: Whichever active record (if any) actually falls on the queried date for this candidate year is what the caller wants. How: This searches cheYeaNum's own active list for a matching ISO string.
 
 
 		if ( hitHolObj ) return hitHolObj; // What: Hit Found Guard. Why: The first matching year's own record is enough; there's no need to keep searching once found. How: This returns the matched full record immediately.
