@@ -39,7 +39,7 @@ import type { ShaRadTyp } from './geometry.ts';     // What: Shape Radius Type. 
  * On-demand "help mode": a per-page toggle that, once on, simultaneously
  * highlights every tagged element on the CURRENT page with a small
  * corner badge; clicking a badge reveals that element's tip (title plus
- * body, no Step N of N / Skip / Back / Next; see
+ * body, no "Step N of N" / "Skip" / "Back" / "Next"; see
  * onboarding/tour-runner.tsx for that, a genuinely different engine).
  * Deliberately not built on top of GuiTouCom, since that engine is
  * sequential/single-spotlight and its dimming trick (one element's own

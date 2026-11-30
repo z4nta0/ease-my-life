@@ -25,7 +25,7 @@ import type { PicRcdTyp } from './data-model.ts'; // What: Picker Record Type. W
  *
  * @summary
  * A per-picker gate controlling WHEN a picker surfaces on Today, and (for
- * display) which unit word the ease Soonest/Latest steppers use. The
+ * display) which unit word the ease "Soonest"/"Latest" steppers use. The
  * cadence field is one of 'daily' (the default), 'weekly', 'monthly', or
  * 'yearly'.
  *
@@ -59,7 +59,7 @@ import type { PicRcdTyp } from './data-model.ts'; // What: Picker Record Type. W
  * pick-log row dated on or after the current period's own start.
  *
  * Charging is per run (done-gated), and a cadence picker runs once per period,
- * so the ease Soonest/Latest stepper number is periods-until-due in the
+ * so the ease "Soonest"/"Latest" stepper number is periods-until-due in the
  * cadence's own unit, not calendar days at all: there is no day conversion
  * anywhere in this file. pickers.ts turns this into each item's drift.
  *
@@ -648,10 +648,10 @@ function sumCadFun ( picCadObj : CadFieTyp ) : string {
  *
 */
 
-const tipMesFun = ( cadValStr : string, dayLabStr : string = 'Days' ) : string => { // What: Tip Message Function. Why: The "?" InfTipCom on each cadence needs copy explaining how that cadence interacts with the Days control, and the control is named differently per surface. How: This switches on cadValStr (defaulted to 'daily'), interpolating dayLabStr into whichever message applies.
+const tipMesFun = ( cadValStr : string, dayLabStr : string = 'Days' ) : string => { // What: Tip Message Function. Why: The "?" InfTipCom on each cadence needs copy explaining how that cadence interacts with the "Days" control, and the control is named differently per surface. How: This switches on cadValStr (defaulted to 'daily'), interpolating dayLabStr into whichever message applies.
 
 
-	switch ( cadValStr || 'daily' ) { // What: Cadence Tip Switch. Why: Each cadence needs its own tip copy explaining how it interacts with the Days control, defaulted to 'daily' when the cadence is missing. How: This branches on cadValStr, falling through the shared monthly/yearly warning and defaulting to a plain hint for daily.
+	switch ( cadValStr || 'daily' ) { // What: Cadence Tip Switch. Why: Each cadence needs its own tip copy explaining how it interacts with the "Days" control, defaulted to 'daily' when the cadence is missing. How: This branches on cadValStr, falling through the shared monthly/yearly warning and defaulting to a plain hint for daily.
 
 
 		case 'weekly': return `WARNING: The day you select here will be auto-selected in the ${ dayLabStr } control below and cannot be deselected.`; // What: Weekly Case Return. Why: A weekly cadence force-selects its own anchor day in the days control below (see enfWeeFun), which the user needs to be warned about. How: This returns a WARNING explaining that lock.
@@ -677,7 +677,7 @@ const tipMesFun = ( cadValStr : string, dayLabStr : string = 'Days' ) : string =
  * uniWorFun = Unit Word Function
  *
  * @summary
- * The unit word for a cadence's ease Soonest/Latest steppers, singular
+ * The unit word for a cadence's ease "Soonest"/"Latest" steppers, singular
  * or plural depending on couValNum.
  *
  * @author z4nta0 <https://github.com/z4nta0>

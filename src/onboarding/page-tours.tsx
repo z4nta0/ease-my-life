@@ -420,7 +420,7 @@ function PagTouCom ( { actIdeStr, actStoObj, onCloTouFun, pagIdeStr, selTabFun, 
 
 					}
 
-					else if ( tarSteNum === 6 ) { // What: Add To Todo List Reset Check. Why: Back from Add To Todo List to Manual Generation needs PicVieCom's own local phase reset back to idle, otherwise a leftover 'done'/'sent' phase would let "Re-roll" or "Done" show on a step that was never written to expect them. How: This bumps the same reset nonce as the tarSteNum === 5 branch above.
+					else if ( tarSteNum === 6 ) { // What: Add To Todo List Reset Check. Why: Back from Add To Todo List to Manual Generation needs PicVieCom's own local phase reset back to idle, otherwise a leftover 'done'/'sent' phase would let "Re-Roll" or "Done" show on a step that was never written to expect them. How: This bumps the same reset nonce as the tarSteNum === 5 branch above.
 
 
 						emlTouObj.set( { resNonNum : ( emlTouObj.get().resNonNum || 0 ) + 1 } ); // What: Reset Nonce Publish. Why: Same reasoning as the tarSteNum === 5 branch above, PicStrCom must unmount so only Pick One shows again. How: This increments the bus's own current resNonNum by 1.

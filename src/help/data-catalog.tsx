@@ -343,7 +343,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 
 	},
 
-	{ // What: Cancel / Save Help Item. Why: This is the on-demand help tip for the Cancel / Save element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // New (unsaved) conditionals never render a Delete button, see ConEdiCom's `!isaNewBoo &&` guard, so this covers that footer state with its own Cancel/Save-only copy.
+	{ // What: Cancel / Save Help Item. Why: This is the on-demand help tip for the Cancel / Save element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // New (unsaved) conditionals never render a "Delete" button, see ConEdiCom's `!isaNewBoo &&` guard, so this covers that footer state with its own "Cancel"/"Save"-only copy.
 
 
 		ideStr : 'dataCondFootNew',
@@ -571,7 +571,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 
 	},
 
-	{ // What: Cancel / Save Help Item. Why: This is the on-demand help tip for the Cancel / Save element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // New (unsaved) reminders never render a Delete button, see EdiFooCom's `!isaNewBoo &&` guard, so this covers that footer state with its own Cancel/Save-only copy.
+	{ // What: Cancel / Save Help Item. Why: This is the on-demand help tip for the Cancel / Save element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // New (unsaved) reminders never render a "Delete" button, see EdiFooCom's `!isaNewBoo &&` guard, so this covers that footer state with its own "Cancel"/"Save"-only copy.
 
 
 		ideStr : 'dataReminderFootNew',
@@ -1100,7 +1100,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 
 	},
 
-	{ // What: Cancel / Save Help Item. Why: This is the on-demand help tip for the Cancel / Save element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // New (unsaved) items never render a Delete button, see EntEdiCom's `!isaNewBoo &&` guard, so this covers that footer state with its own "Cancel"/"Save"-only copy.
+	{ // What: Cancel / Save Help Item. Why: This is the on-demand help tip for the Cancel / Save element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // New (unsaved) items never render a "Delete" button, see EntEdiCom's `!isaNewBoo &&` guard, so this covers that footer state with its own "Cancel"/"Save"-only copy.
 
 
 		ideStr : 'itemFootNew',

@@ -438,11 +438,11 @@ const runDayFun = async ( curPagObj : Page, dayIsoStr : string, dayIndNum : numb
 			const rolRowArr = aftStaObj.pickLog.filter( ( logRowObj ) => logRowObj.eid === rolCarObj.curEntObj.eid );                                                                                                // What: Roll Row Array. Why: The entry's rows record the re-roll. How: This collects them.
 			const rolEntObj = aftStaObj.today.entries.find( ( curEntObj ) => curEntObj.eid === rolCarObj.curEntObj.eid );                                                                                            // What: Roll Entry Object. Why: The entry now holds the new pick. How: This looks it up.
 
-			const newMisBoo = rolRowArr.filter( ( logRowObj ) => !logRowObj.outcome && logRowObj.source === 'reroll' ).length !== 1; // What: New Mismatch Boolean. Why: Exactly one new reroll row is live. How: This checks the live reroll count isn't 1.
+			const newMisBoo = rolRowArr.filter( ( logRowObj ) => !logRowObj.outcome && logRowObj.source === 'reroll' ).length !== 1; // What: New Mismatch Boolean. Why: Exactly one new re-roll row is live. How: This checks the live re-roll count isn't 1.
 			const rejMisBoo = rolRowArr.filter( ( logRowObj ) => logRowObj.outcome === 'rejected' ).length !== 1;                    // What: Rejected Mismatch Boolean. Why: Exactly one row is rejected. How: This checks the rejected count isn't 1.
 
 
-			if ( rejMisBoo || newMisBoo || !rolEntObj || rolEntObj.done || !rolEntObj.pending || rolEntObj.pending.pickedId !== rolEntObj.itemId ) issMesArr.push( `${ dayIsoStr } re-roll: rows ${ JSON.stringify( rolRowArr ) }` ); // What: Re-Roll Report. Why: One row is rejected, one new reroll row is live, and the entry holds an undone new pick. How: This reports anything else.
+			if ( rejMisBoo || newMisBoo || !rolEntObj || rolEntObj.done || !rolEntObj.pending || rolEntObj.pending.pickedId !== rolEntObj.itemId ) issMesArr.push( `${ dayIsoStr } re-roll: rows ${ JSON.stringify( rolRowArr ) }` ); // What: Re-Roll Report. Why: One row is rejected, one new re-roll row is live, and the entry holds an undone new pick. How: This reports anything else.
 
 
 		}

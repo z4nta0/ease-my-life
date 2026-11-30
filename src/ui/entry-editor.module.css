@@ -10,7 +10,7 @@
  * footer or the delete confirm that replaces it. Where the editor sits changes
  * a few values, so it reads them from custom properties its parent sets (an
  * --ent-* property, such as one that strips the card chrome), falling back to
- * the standalone card. The Active switch keys off its own aria-pressed.
+ * the standalone card. The "Active" switch keys off its own aria-pressed.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *

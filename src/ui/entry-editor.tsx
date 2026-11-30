@@ -9,11 +9,11 @@ import React     from 'react';                     // What: React. Why: This is 
 
 import { BooResCom    } from './boost-reset.tsx';    // What: Boost Reset Component. Why: A dynamic-mode item's inline editor needs a control for resetting its boost value back to 0. How: This is rendered inside EntEdiCom's own Boost row.
 import { ButBasCom    } from './button.tsx';         // What: Button Base Component. Why: The editor's own "Save", "Cancel", and "Delete" actions are shared styled buttons. How: This is rendered for each footer action and the delete confirm.
-import { CAD_NAM_OBJ  } from '../core/cadence.ts';   // What: Cadence Namespace Object. Why: An ease item's day range reads in its picker's own cadence unit. How: This is called via CAD_NAM_OBJ.uniWorFun to word the Soonest/Latest range in the picker's own unit (days, weeks, months, or years).
-import { EUR_WAR_STR  } from '../constants.ts';      // What: Ease-Up-Range Warning String. Why: An ease-up item's Soonest/Latest row needs its own explanatory warning text. How: This is passed as an InfTipCom's own label prop inside EasRowCom.
+import { CAD_NAM_OBJ  } from '../core/cadence.ts';   // What: Cadence Namespace Object. Why: An ease item's day range reads in its picker's own cadence unit. How: This is called via CAD_NAM_OBJ.uniWorFun to word the "Soonest"/"Latest" range in the picker's own unit (days, weeks, months, or years).
+import { EUR_WAR_STR  } from '../constants.ts';      // What: Ease-Up-Range Warning String. Why: An ease-up item's "Soonest"/"Latest" row needs its own explanatory warning text. How: This is passed as an InfTipCom's own label prop inside EasRowCom.
 import { FilButCom    } from './fill-button.tsx';    // What: Fill Button Component. Why: Ease-up and ease-down items each need a button that instantly fills the item to its threshold. How: This is rendered inside ChrRowCom's own full-charge row, labeled per direction.
 import { InfTipCom    } from './info-tip.tsx';       // What: Info Tip Component. Why: The ease range rows need an inline explanation of what their values mean. How: This renders an info bubble carrying EUR_WAR_STR next to those rows.
-import { NumSteCom    } from './number-stepper.tsx'; // What: Number Stepper Component. Why: An ease-mode item's Soonest/Latest values need a shared plus/minus numeric control. How: This is rendered inside EasRowCom's own control cluster, once per ease bound.
+import { NumSteCom    } from './number-stepper.tsx'; // What: Number Stepper Component. Why: An ease-mode item's "Soonest"/"Latest" values need a shared plus/minus numeric control. How: This is rendered inside EasRowCom's own control cluster, once per ease bound.
 import { PIC_NAM_OBJ  } from '../core/pickers.ts';   // What: Pickers Namespace Object. Why: An item with no ease band of its own falls back to its picker's average band, and the ease day range converts between drift values and days. How: This is called for the ease band and day conversion helpers (PIC_NAM_OBJ.aveEasFun, for one) and read for the full-charge ceiling and default band constants.
 import { useEscCanFun } from './escape-cancel.ts';   // What: Use Escape Cancel Function. Why: EntEdiCom's own Escape key needs to cancel the edit (or back out of a delete confirm), as the other inline editors do. How: This is called once inside EntEdiCom with a handler that checks conDelBoo first.
 
@@ -143,10 +143,10 @@ type ErcProTyp = { dayValNum : number, isaDowBoo : boolean, iteNamStr : string, 
  * EasRowCom = Ease Row Component
  *
  * @summary
- * Renders one ease range row, the Soonest/Shortest or Latest/Longest bound:
- * its heading, with ease-up's warning tip beside it, a live subtitle that
- * fades whenever the direction, day count, or unit word changes, and a day
- * count stepper with its unit word. The row is marked with its ease
+ * Renders one ease range row, the "Soonest"/"Shortest" or "Latest"/"Longest"
+ * bound: its heading, with ease-up's warning tip beside it, a live subtitle
+ * that fades whenever the direction, day count, or unit word changes, and a
+ * day count stepper with its unit word. The row is marked with its ease
  * direction so help mode can tell the two apart.
  *
  * @author z4nta0 <https://github.com/z4nta0>
@@ -186,7 +186,7 @@ function EasRowCom ( { dayValNum, isaDowBoo, iteNamStr, labTexStr, maxValNum, on
 			data-ease-down-active={ isaDowBoo || undefined } // What: Ease Down Active Attribute. Why: Help mode finds this row as an ease-down row without reading its classes. How: This is present only while isaDowBoo is true, since undefined drops the attribute entirely.
 			data-ease-up-active={ !isaDowBoo || undefined } // What: Ease Up Active Attribute. Why: Help mode finds this row as an ease-up row without reading its classes. How: This is present only while isaDowBoo is false, since undefined drops the attribute entirely.
 			data-element-name-hook='ediRowDiv'
-		>{ /* What: Editor Row Div Element. Why: This is one Soonest/Shortest or Latest/Longest control row. How: This renders the row's own label/InfTipCom/subtitle plus its NumSteCom. Its data-element-name-hook is read by the tours and help mode. */ }
+		>{ /* What: Editor Row Div Element. Why: This is one "Soonest"/"Shortest" or "Latest"/"Longest" control row. How: This renders the row's own label/InfTipCom/subtitle plus its NumSteCom. Its data-element-name-hook is read by the tours and help mode. */ }
 
 
 			<div className={ cssModObj.ediLabDiv }>{ /* What: Editor Label Div Element. Why: The label/InfTipCom pair and the live subtitle read as one stacked cluster. How: This wraps the label row and the subtitle span below. */ }
@@ -275,10 +275,10 @@ type EecProTyp = { isaNewBoo? : boolean, iteCouNum? : number, iteDatObj : IteRcd
  * The shared inline editor for a picker item, shared across tabs so each of
  * them edits an item identically: a weight stepper for weighted/dynamic
  * pickers, a cadence range and a "Fill" or "Refill" row for ease-up/ease-down,
- * a Boost row for dynamic, an "Active"/"Inactive" toggle, and a confirm-gated
- * "Delete". It shows the caller's own draft copy of the item and reports each
- * change through onPatIteFun, so nothing reaches the real item until "Save"
- * hands the draft to the caller to commit.
+ * a "Boost" row for dynamic, an "Active"/"Inactive" toggle, and a
+ * confirm-gated "Delete". It shows the caller's own draft copy of the item and
+ * reports each change through onPatIteFun, so nothing reaches the real item
+ * until "Save" hands the draft to the caller to commit.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -342,7 +342,7 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 	const picModStr = picDatObj ? picDatObj.mode : 'random';                // What: Picker Mode String. Why: Nearly every row below renders differently depending on the picker's own mode. How: This reads picker.mode, falling back to 'random' when no picker was passed at all.
 	const isaEasBoo = picModStr === 'ease-up' || picModStr === 'ease-down'; // What: Is-An Ease Boolean. Why: Ease-up/ease-down show a cadence range instead of a weight stepper, since weight is irrelevant to those modes. How: This is true for either ease mode.
 	const hasWeiBoo = picModStr === 'weighted' || picModStr === 'dynamic';  // What: Has Weight Boolean. Why: Weight is only a real lever for weighted/dynamic; random picks uniformly and ease modes ignore it entirely. How: This is true for either of those two modes.
-	const isaDynBoo = picModStr === 'dynamic';                              // What: Is-A Dynamic Boolean. Why: Only dynamic mode also shows the Boost row beneath its weight stepper. How: This is true only when picModStr is 'dynamic'.
+	const isaDynBoo = picModStr === 'dynamic';                              // What: Is-A Dynamic Boolean. Why: Only dynamic mode also shows the "Boost" row beneath its weight stepper. How: This is true only when picModStr is 'dynamic'.
 
 	// #endregion Mode-Derived Display Values
 
@@ -364,9 +364,9 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 	 * setSooFun = Set Soonest Function
 	 *
 	 * @summary
-	 * NumSteCom's handler for the Soonest (or Shortest) day count. It clamps
-	 * the typed count, converts it back to a drift value and writes it into
-	 * the draft's easeMax field through onPatIteFun.
+	 * NumSteCom's handler for the "Soonest" (or "Shortest") day count. It
+	 * clamps the typed count, converts it back to a drift value and writes it
+	 * into the draft's easeMax field through onPatIteFun.
 	 *
 	 * @author z4nta0 <https://github.com/z4nta0>
 	 *
@@ -409,9 +409,9 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 	 * setLatFun = Set Latest Function
 	 *
 	 * @summary
-	 * NumSteCom's handler for the Latest (or Longest) day count. It clamps the
-	 * typed count, converts it back to a drift value and writes it into the
-	 * draft's easeMin field through onPatIteFun.
+	 * NumSteCom's handler for the "Latest" (or "Longest") day count. It clamps
+	 * the typed count, converts it back to a drift value and writes it into
+	 * the draft's easeMin field through onPatIteFun.
 	 *
 	 * @author z4nta0 <https://github.com/z4nta0>
 	 *
@@ -479,7 +479,7 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 		>{ /* What: Entry Editor Div Element. Why: This is EntEdiCom's own root wrapper. How: This renders the mode-specific rows above a confirm-gated footer. Its data-element-name-hook is read by help mode. */ }
 
 
-			<div className={ cssModObj.ediLisDiv }>{ /* What: Editor List Div Element. Why: Every mode-specific control row shares this one column. How: This renders exactly one of the ease/weight/no-weight branches, plus the optional Boost row and the always-present Active/Inactive row. */ }
+			<div className={ cssModObj.ediLisDiv }>{ /* What: Editor List Div Element. Why: Every mode-specific control row shares this one column. How: This renders exactly one of the ease/weight/no-weight branches, plus the optional Boost row and the always-present "Active"/"Inactive" row. */ }
 
 
 				{ isaEasBoo ? ( // What: Ease Rows Branch. Why: Ease-up/ease-down show a cadence range instead of a weight stepper. How: This renders the Soonest/Latest rows while isaEasBoo is true.
@@ -645,7 +645,7 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 						className={ cssModObj.ediRowDiv }
 
 						data-element-name-hook='ediRowDiv'
-					>{ /* What: Editor Row Div Element. Why: Random mode still needs a Weight row for layout parity, but with no editable control. How: This renders a fixed explanatory subtitle and a plain "No weight" note instead of any stepper. Its data-element-name-hook is read by the tours and help mode. */ }
+					>{ /* What: Editor Row Div Element. Why: Random mode still needs a "Weight" row for layout parity, but with no editable control. How: This renders a fixed explanatory subtitle and a plain "No weight" note instead of any stepper. Its data-element-name-hook is read by the tours and help mode. */ }
 
 
 						<div className={ cssModObj.ediLabDiv }>{ /* What: Editor Label Div Element. Why: The label and its fixed explanatory subtitle read as one stacked cluster. How: This wraps the label span and the subtitle span below. */ }
@@ -668,7 +668,7 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 
 
 
-				{ isaDynBoo && ( // What: Boost Row Visibility Check. Why: Only dynamic mode has a boost value worth showing/resetting. How: This renders the Boost row only while isaDynBoo is true.
+				{ isaDynBoo && ( // What: Boost Row Visibility Check. Why: Only dynamic mode has a boost value worth showing/resetting. How: This renders the "Boost" row only while isaDynBoo is true.
 
 
 					<div
@@ -718,7 +718,7 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 					className={ cssModObj.ediRowDiv }
 
 					data-element-name-hook='ediRowDiv'
-				>{ /* What: Editor Row Div Element. Why: Every mode, regardless of the branches above, still needs the same Active/Inactive toggle row. How: This renders the label/subtitle plus a plain switch button. Its data-element-name-hook is read by the tours and help mode. */ }
+				>{ /* What: Editor Row Div Element. Why: Every mode, regardless of the branches above, still needs the same "Active"/"Inactive" toggle row. How: This renders the label/subtitle plus a plain switch button. Its data-element-name-hook is read by the tours and help mode. */ }
 
 
 					<div className={ cssModObj.ediLabDiv }>{ /* What: Editor Label Div Element. Why: The label and the live active-state subtitle read as one stacked cluster. How: This wraps the label span and the subtitle span below. */ }
