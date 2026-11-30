@@ -638,6 +638,7 @@ function WelTouCom ( { actIdeStr, actStoObj, selTabFun, staAppObj } : WtcProTyp 
 
 					selTabFun( 'settings' ); // What: Settings Switch Call. Why: Signing in and importing both live on the Settings tab. How: This switches to it.
 
+
 					window.requestAnimationFrame( () => { // What: Account Scroll Call. Why: The person lands on Sign in, with Import just above. How: This waits two frames for the tab to render, then scrolls the Account section into view, instantly under reduced motion.
 
 

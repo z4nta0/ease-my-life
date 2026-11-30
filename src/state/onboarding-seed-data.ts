@@ -452,8 +452,8 @@ const ONB_PCT_OBJ : Record< string, string > = { // What: Onboarding Picker-Card
 const ONB_RCT_OBJ : Record< string, { kicStr? : string, namStr : string, timStr : string } > = { // What: Onboarding Reminder-Card-Text Object. Why: This is the mini-tour launcher card copy override table described above, keyed by sample task id. How: This is read by reminders-section.tsx wherever a still-hidden sample task's own launcher card is rendered.
 
 
-	tk_ob_meds  : { namStr : 'Set up a one time reminder',    timStr : '< 1 min', kicStr : 'One-Time' }, // What: One-Time Reminder Entry. Why: This is the one-time sample reminder's own launcher-card copy. How: This is looked up by reminders-section.tsx keyed by tk_ob_meds, this sample task's own id.
-	tk_ob_trash : { namStr : 'Set up a recurring reminder', timStr : '1 min'                          }  // What: Weekly Reminder Entry. Why: This is the recurring sample reminder's own launcher-card copy. How: This is looked up by reminders-section.tsx keyed by tk_ob_trash, this sample task's own id.
+	tk_ob_meds  : { namStr : 'Set up a one time reminder',  timStr : '< 1 min', kicStr : 'One-Time' }, // What: One-Time Reminder Entry. Why: This is the one-time sample reminder's own launcher-card copy. How: This is looked up by reminders-section.tsx keyed by tk_ob_meds, this sample task's own id.
+	tk_ob_trash : { namStr : 'Set up a recurring reminder', timStr : '1 min'                        }  // What: Weekly Reminder Entry. Why: This is the recurring sample reminder's own launcher-card copy. How: This is looked up by reminders-section.tsx keyed by tk_ob_trash, this sample task's own id.
 
 
 };
