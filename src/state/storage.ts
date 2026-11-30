@@ -812,10 +812,10 @@ function mirAdoFun ( idbStaObj : RawSavTyp, mirStaObj : RawSavTyp ) : RawSavTyp 
 	const newLogArr = ( mirStaObj.pickLog || [] ).filter( ( logRowObj : PclRowTyp ) => !idbDatSet.has( logRowObj.date ) ); // What: New Log Array. Why: A partial mirror's rows for days IndexedDB never saw are the fallback session's own history. How: This keeps the mirror rows whose date isn't in idbDatSet.
 
 	const adoLogArr = mirStaObj.__mirrorNoLog // What: Adopted Log Array. Why: The adopted state needs the most complete pick log available. How: This picks IndexedDB's log, IndexedDB's log plus the new days, or the mirror's own log.
-		? idbLogArr                          // What: Warm Mirror Branch. Why: A warm mirror holds no pick log at all. How: This keeps IndexedDB's.
-		: mirStaObj.__logPartial             // What: Partial Log Check. Why: A partial log only holds one fallback session's picks. How: This branches on the marker.
-			? [ ...idbLogArr, ...newLogArr ] // What: Partial Log Branch. Why: The full history must survive, with the session's new days added. How: This appends newLogArr to IndexedDB's log.
-			: mirStaObj.pickLog;             // What: Full Log Branch. Why: An unmarked full write holds the complete log. How: This adopts the mirror's own.
+		? idbLogArr                      // What: Warm Mirror Branch. Why: A warm mirror holds no pick log at all. How: This keeps IndexedDB's.
+		: mirStaObj.__logPartial         // What: Partial Log Check. Why: A partial log only holds one fallback session's picks. How: This branches on the marker.
+		? [ ...idbLogArr, ...newLogArr ] // What: Partial Log Branch. Why: The full history must survive, with the session's new days added. How: This appends newLogArr to IndexedDB's log.
+		: mirStaObj.pickLog;             // What: Full Log Branch. Why: An unmarked full write holds the complete log. How: This adopts the mirror's own.
 
 	// #endregion Pick Log Merge
 

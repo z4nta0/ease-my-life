@@ -192,10 +192,10 @@ async function synRunFun ( synBacObj : SynBacTyp, locStaObj : StaAppTyp, locSavN
 			const rmtDocObj = rmtTexStr === undefined ? undefined : JSON.parse( rmtTexStr ); // What: Remote Document Object. Why: The cloud's content is merged as data. How: This parses the downloaded text.
 
 			const merCurObj = rmtHasStr === locHasStr || rmtHasStr === basHasStr // What: Merged Current Object. Why: A document only one side changed is taken from that side, and one both changed is merged. How: This picks the local copy when the cloud didn't change it, the cloud's when only it did, and merges otherwise.
-				? locDocObj[ docIdeStr ]                                                               // What: Local Branch. Why: The cloud matches this device or hasn't changed since the last sync. How: This keeps the local copy, undefined when this device deleted it.
-				: locHasStr === basHasStr                                                              // What: Remote Only Check. Why: A document this device left alone follows the cloud. How: This checks whether the local copy still matches the last sync.
-					? rmtDocObj                                                                        // What: Remote Branch. Why: Only the cloud changed it. How: This takes the cloud's copy, undefined when the cloud deleted it.
-					: merDocFun( docIdeStr, locDocObj[ docIdeStr ], rmtDocObj, locWinBoo, todDayStr ); // What: Merge Branch. Why: Both sides changed it. How: This merges the two copies.
+				? locDocObj[ docIdeStr ]                                                           // What: Local Branch. Why: The cloud matches this device or hasn't changed since the last sync. How: This keeps the local copy, undefined when this device deleted it.
+				: locHasStr === basHasStr                                                          // What: Remote Only Check. Why: A document this device left alone follows the cloud. How: This checks whether the local copy still matches the last sync.
+				? rmtDocObj                                                                        // What: Remote Branch. Why: Only the cloud changed it. How: This takes the cloud's copy, undefined when the cloud deleted it.
+				: merDocFun( docIdeStr, locDocObj[ docIdeStr ], rmtDocObj, locWinBoo, todDayStr ); // What: Merge Branch. Why: Both sides changed it. How: This merges the two copies.
 
 
 			if ( merCurObj !== undefined && !( Array.isArray( merCurObj ) && !merCurObj.length ) ) merDocObj[ docIdeStr ] = merCurObj; // What: Merged Document Store. Why: A deleted document, or a month left with no rows, isn't kept. How: This stores every other merged document by id.
