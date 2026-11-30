@@ -277,10 +277,11 @@ const advSteFun = async ( curPagObj : Page ) : Promise< boolean > => { // What: 
 		const insEleArr = Array.from( document.querySelectorAll( cliSelStr ) ).filter( ( curDomEle ) => { // What: Inside Element Array. Why: Only elements showing inside the spotlight can be the target. How: This keeps those whose center sits inside it and isn't covered.
 
 
-			const curRecObj = curDomEle.getBoundingClientRect();                         // What: Current Rect Object. Why: An element counts as inside by its center. How: This measures it.
-			const cenXcoNum = curRecObj.left + curRecObj.width / 2;                      // What: Center X-Coordinate Number. Why: The click lands on the center. How: This finds its horizontal center.
-			const cenYcoNum = curRecObj.top + curRecObj.height / 2;                      // What: Center Y-Coordinate Number. Why: The click lands on the center. How: This finds its vertical center.
-			const hitDomEle = document.elementFromPoint( cenXcoNum, cenYcoNum );         // What: Hit DOM Element. Why: A covered element, such as one under the coach card, can't be clicked. How: This finds what a click there would hit.
+			const curRecObj = curDomEle.getBoundingClientRect();                 // What: Current Rect Object. Why: An element counts as inside by its center. How: This measures it.
+			const cenXcoNum = curRecObj.left + curRecObj.width / 2;              // What: Center X-Coordinate Number. Why: The click lands on the center. How: This finds its horizontal center.
+			const cenYcoNum = curRecObj.top + curRecObj.height / 2;              // What: Center Y-Coordinate Number. Why: The click lands on the center. How: This finds its vertical center.
+			const hitDomEle = document.elementFromPoint( cenXcoNum, cenYcoNum ); // What: Hit DOM Element. Why: A covered element, such as one under the coach card, can't be clicked. How: This finds what a click there would hit.
+
 			const insXcoBoo = cenXcoNum > spoRecObj.left && cenXcoNum < spoRecObj.right; // What: Inside X-Coordinate Boolean. Why: The center must sit between the spotlight's sides. How: This compares it with both.
 			const insYcoBoo = cenYcoNum > spoRecObj.top && cenYcoNum < spoRecObj.bottom; // What: Inside Y-Coordinate Boolean. Why: The center must sit between the spotlight's top and bottom. How: This compares it with both.
 			const visHitBoo = !!hitDomEle && curDomEle.contains( hitDomEle );            // What: Visible Hit Boolean. Why: A click must reach the element itself. How: This checks the hit lands on it or inside it.
