@@ -6,7 +6,7 @@
  *
  * @summary
  * Styles for PicConCom, the Controls body of each picker card on the Data tab:
- * its groups of controls, such as the How it picks mode radio, and the footer
+ * its groups of controls, such as the "How it picks" mode radio, and the footer
  * with its delete confirm. Its groups and footer run past the body's padding
  * as full-bleed rows divided by hairlines. A chosen control keys off an aria
  * or data attribute, such as the chosen mode's data-option-select-active.
@@ -1137,7 +1137,7 @@
 
 /* #region conRowDiv */
 
-.conRowDiv { /* What: Conditional Row Div. Why: The conditional pills sit in their own padded row under the Attach switch. How: This pads the row and divides it from the next. */
+.conRowDiv { /* What: Conditional Row Div. Why: The conditional pills sit in their own padded row under the "Attach a conditional" switch. How: This pads the row and divides it from the next. */
 
 
 	border-bottom : var( --bor-wid-sma ) solid var( --bor-mai-col );                /* Border Width Small ~= 0.499px, Border Main Color = oklch( 0.91 0.005 240 ) */
@@ -1371,7 +1371,7 @@
 
 /* #region easConDiv */
 
-.easConDiv { /* What: Ease Config Div. Why: The ease picker's Fill or Refill row sits flush in the Item Controls group. How: This clears its box chrome so its row runs full-bleed. */
+.easConDiv { /* What: Ease Config Div. Why: The ease picker's "Fill" or "Refill" row sits flush in the Item Controls group. How: This clears its box chrome so its row runs full-bleed. */
 
 
 	background    : none;
@@ -1387,7 +1387,7 @@
 
 /* #region ediRowDiv */
 
-.ediRowDiv { /* What: Editor Row Div. Why: Fill or Refill reads like the other setting rows. How: This spreads the label and button across a padded row divided from the next. */
+.ediRowDiv { /* What: Editor Row Div. Why: "Fill" or "Refill" reads like the other setting rows. How: This spreads the label and button across a padded row divided from the next. */
 
 
 	align-items     : center;
@@ -1448,7 +1448,7 @@
 
 /* #region delConDiv */
 
-.delConDiv { /* What: Delete Confirm Div. Why: Delete morphs the footer into a confirm, message left and buttons right, swapping in. How: This spreads them across a full-width row and plays the shared footer swap. */
+.delConDiv { /* What: Delete Confirm Div. Why: "Delete" morphs the footer into a confirm, message left and buttons right, swapping in. How: This spreads them across a full-width row and plays the shared footer swap. */
 
 
 	align-items     : center;
@@ -1487,7 +1487,7 @@
 
 }
 
-.delActDiv { /* What: Delete Actions Div. Why: Cancel and Delete pair up at the row's end. How: This lines them up in a fixed-size row pushed right. */
+.delActDiv { /* What: Delete Actions Div. Why: "Cancel" and "Delete" pair up at the row's end. How: This lines them up in a fixed-size row pushed right. */
 
 
 	display         : flex;
@@ -1504,7 +1504,7 @@
 
 /* #region fooRowDiv */
 
-.fooRowDiv { /* What: Footer Row Div. Why: Delete sits left while Cancel and Save sit right, swapping in when the confirm closes. How: This spreads them across a full-width row and plays the shared footer swap. */
+.fooRowDiv { /* What: Footer Row Div. Why: "Delete" sits left while "Cancel" and "Save" sit right, swapping in when the confirm closes. How: This spreads them across a full-width row and plays the shared footer swap. */
 
 
 	align-items     : center;
@@ -1515,7 +1515,7 @@
 
 
 }
-.fooRowDiv--new { /* What: Footer Row Div New. Why: A draft picker has no Delete, so its buttons sit right. How: This pushes the row's contents to its end. */
+.fooRowDiv--new { /* What: Footer Row Div New. Why: A draft picker has no "Delete", so its buttons sit right. How: This pushes the row's contents to its end. */
 
 
 	justify-content : flex-end;
@@ -1536,7 +1536,7 @@
 
 }
 
-.fooRigDiv { /* What: Footer Right Div. Why: Cancel and Save pair up on the right. How: This lays them out in a fixed-size row pushed right. */
+.fooRigDiv { /* What: Footer Right Div. Why: "Cancel" and "Save" pair up on the right. How: This lays them out in a fixed-size row pushed right. */
 
 
 	display     : flex;

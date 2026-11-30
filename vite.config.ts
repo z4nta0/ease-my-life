@@ -263,7 +263,7 @@ const vitConObj = defineConfig({ // What: Vite Config Object. Why: Vite reads it
 
 
 		assetsInlineLimit     : 0,                                                         // What: Assets Inline Limit. Why: Vite inlines any asset under 4 KB as a data: URI, which the Content-Security-Policy refuses as an image source. How: This turns inlining off, so every imported asset ships as its own file.
-		chunkSizeWarningLimit : 1000,                                                      // What: Chunk Size Warning Limit. Why: The main bundle is past Vite's default 500 kB chunk warning, which would otherwise fire on every build. How: This raises the warning threshold to 1000 kB.
+		chunkSizeWarningLimit : 1000,                                                      // What: Chunk Size Warning Limit. Why: The main bundle is past Vite's default 500 kB chunk warning, which would otherwise fire on every build. How: This raises the warning threshold to 1,000 kB.
 		rolldownOptions       : { input : [ 'index.html', 'privacy.html', 'terms.html' ] } // What: Rolldown Options. Why: The legal pages are built as pages of their own, beside the app. How: This lists every HTML page the build starts from.
 
 

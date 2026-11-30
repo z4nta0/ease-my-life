@@ -174,7 +174,7 @@ async function sigLinFun ( curPagObj : Page, emaAdrStr : string ) : Promise< voi
 
 	await curPagObj.locator( '[data-element-name-hook~="accEmaInp"]' ).fill( emaAdrStr ); // What: Address Fill Call. Why: The link is sent to the account's address. How: This types it.
 
-	await curPagObj.locator( '[data-element-name-hook~="accLinFor"]' ).getByRole( 'button' ).click(); // What: Send Click Call. Why: The link is requested on click. How: This clicks Email me a link.
+	await curPagObj.locator( '[data-element-name-hook~="accLinFor"]' ).getByRole( 'button' ).click(); // What: Send Click Call. Why: The link is requested on click. How: This clicks "Email me a link".
 
 	await expect( curPagObj.locator( '[data-element-name-hook~="accStaPar"]' ) ).toHaveText( /Sign-in link sent/ ); // What: Sent Assertion. Why: The link must have gone out before it's read back. How: This waits for the status region's news.
 
@@ -256,13 +256,13 @@ async function freSigFun ( curPagObj : Page, emaAdrStr : string ) : Promise< voi
  * synWaiFun = Sync Wait Function
  *
  * @summary
- * Waits up to 30 seconds for the account status to read Synced.
+ * Waits up to 30 seconds for the account status to read "Synced".
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
  * @param curPagObj - Current Page Object: The device's page.
  *
- * @returns A promise that settles once the status reads Synced, with no
+ * @returns A promise that settles once the status reads "Synced", with no
  *          value.
  *
  * @example
@@ -272,7 +272,7 @@ async function freSigFun ( curPagObj : Page, emaAdrStr : string ) : Promise< voi
  *
 */
 
-const synWaiFun = ( curPagObj : Page ) : Promise< void > => expect( curPagObj.locator( '[data-element-name-hook~="accStaSpa"]' ) ).toHaveText( /^Synced at/, { timeout : 30000 } ); // What: Sync Wait Function. Why: Each step waits for a finished sync. How: This waits for the status to read Synced.
+const synWaiFun = ( curPagObj : Page ) : Promise< void > => expect( curPagObj.locator( '[data-element-name-hook~="accStaSpa"]' ) ).toHaveText( /^Synced at/, { timeout : 30000 } ); // What: Sync Wait Function. Why: Each step waits for a finished sync. How: This waits for the status to read "Synced".
 
 // #endregion synWaiFun
 

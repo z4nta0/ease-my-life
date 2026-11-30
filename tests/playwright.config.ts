@@ -7,7 +7,7 @@ import { defineConfig } from '@playwright/test';     // What: Define Config. Why
 import { PRE_URL_STR  } from './support/servers.ts'; // What: Preview URL String. Why: The security suite loads the production build, since the dev server injects inline scripts the security policy would block. How: This is the security projects' baseURL and the address Playwright waits on for the preview server.
 import { ROO_DIR_STR  } from './support/servers.ts'; // What: Root Directory String. Why: Both servers must run from the repo root, where vite.config.ts lives. How: This is each server's cwd.
 import { TIM_ZON_STR  } from './support/clock.ts';   // What: Time Zone String. Why: The pages and the clock helpers must agree on the timezone. How: This sets every page's timezoneId.
-import { TIP_URL_STR  } from './support/app.ts';     // What: Tip URL String. Why: The app needs a tip page address to enable its Buy Me a Coffee button. How: This becomes the test server's VITE_TIP_URL.
+import { TIP_URL_STR  } from './support/app.ts';     // What: Tip URL String. Why: The app needs a tip page address to enable its "Buy Me a Coffee" button. How: This becomes the test server's VITE_TIP_URL.
 
 // #endregion Imports
 
@@ -244,7 +244,7 @@ const PLA_CON_OBJ = defineConfig({ // What: Playwright Config Object. Why: Playw
 
 			command             : 'npx vite --port 5190 --strictPort',                                  // What: Command. Why: A strict port fails loudly instead of drifting onto another server's port. How: This starts the Vite dev server on 5190.
 			cwd                 : ROO_DIR_STR,                                                          // What: Current Working Directory. Why: Vite reads its config from the repo root. How: This starts the command there.
-			env                 : { VITE_FIREBASE_EMULATOR : '127.0.0.1', VITE_TIP_URL : TIP_URL_STR }, // What: Environment. Why: The Buy Me a Coffee button needs a tip page address, and the app must reach the Firebase Emulator, never the real project. How: This starts the app with the tip placeholder and the emulator's host.
+			env                 : { VITE_FIREBASE_EMULATOR : '127.0.0.1', VITE_TIP_URL : TIP_URL_STR }, // What: Environment. Why: The "Buy Me a Coffee" button needs a tip page address, and the app must reach the Firebase Emulator, never the real project. How: This starts the app with the tip placeholder and the emulator's host.
 			reuseExistingServer : false,                                                                // What: Reuse Existing Server. Why: A leftover server could be running other code. How: This starts a fresh server, failing the run if the port is taken.
 			timeout             : 60000,                                                                // What: Timeout. Why: The first start can take a while on a cold cache. How: This waits up to a minute for the server to answer.
 			url                 : SER_URL_STR                                                           // What: URL. Why: Playwright starts the tests only once the app answers. How: This is the address it polls.

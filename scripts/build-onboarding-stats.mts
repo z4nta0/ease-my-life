@@ -647,7 +647,7 @@ const outDatObj = REF_MOD_BOO ? ( await import( '../src/state/onboarding-stats-d
 
 writeFileSync( OUT_PAT_STR, buiOutFun( outDatObj ) ); // What: Write File Call. Why: This regenerates onboarding-stats-data.ts on disk. How: This writes the built source text over the old file.
 
-console.log( `Wrote ${ outDatObj.pickLog.length } pickLog rows, ${ outDatObj.reminderLog.length } reminderLog rows, ${ outDatObj.reminderSkipLog.length } reminderSkipLog rows to ${ OUT_PAT_STR }` ); // What: Write Report Log. Why: A manual run needs confirmation of what it did. How: This logs the three row counts and the output path.
+console.log( `Wrote ${ outDatObj.pickLog.length.toLocaleString( 'en-US' ) } pickLog rows, ${ outDatObj.reminderLog.length.toLocaleString( 'en-US' ) } reminderLog rows, ${ outDatObj.reminderSkipLog.length.toLocaleString( 'en-US' ) } reminderSkipLog rows to ${ OUT_PAT_STR }` ); // What: Write Report Log. Why: A manual run needs confirmation of what it did. How: This logs the three row counts and the output path.
 
 // #endregion Module Init
 

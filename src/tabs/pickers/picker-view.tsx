@@ -223,7 +223,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 	// #region Item Removal And Sending
 
 	const [ rmvIdeStr, setRmvIdeStr ] = React.useState< string | null >( null ); // What: Removing Identifier String And Setter. Why: A deleted pool row needs its own removal animation to finish before it's actually taken out of the store. How: This holds the id currently playing that removal animation; the row's own onAnimationEnd handler below both clears it and calls actions.delIteFun.
-	const [ senIdeStr, setSenIdeStr ] = React.useState< string | null >( null ); // What: Sent Identifier String And Setter. Why: A pool item just sent to Today via its own per-row button needs a brief checkmark confirmation on that exact row. How: This holds the id currently showing that confirmation, cleared 1400ms later by senIteFun.
+	const [ senIdeStr, setSenIdeStr ] = React.useState< string | null >( null ); // What: Sent Identifier String And Setter. Why: A pool item just sent to Today via its own per-row button needs a brief checkmark confirmation on that exact row. How: This holds the id currently showing that confirmation, cleared 1,400ms later by senIteFun.
 
 
 
@@ -278,7 +278,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 		setSenIdeStr( iteIdeStr ); // What: Sent Row Flag Call. Why: The exact row just sent needs its own brief confirmation state. How: This writes iteIdeStr into senIdeStr.
 
-		setTimeout( () => setSenIdeStr( ( preIdeStr ) => ( preIdeStr === iteIdeStr ? null : preIdeStr ) ), 1400 ); // What: Sent Row Clear Timeout. Why: The confirmation must not linger forever, but also must not clear a DIFFERENT row's own more recent confirmation. How: This clears senIdeStr 1400ms later, only if it still matches this exact item.
+		setTimeout( () => setSenIdeStr( ( preIdeStr ) => ( preIdeStr === iteIdeStr ? null : preIdeStr ) ), 1400 ); // What: Sent Row Clear Timeout. Why: The confirmation must not linger forever, but also must not clear a DIFFERENT row's own more recent confirmation. How: This clears senIdeStr 1,400ms later, only if it still matches this exact item.
 
 
 	};
@@ -958,7 +958,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 	 * Confirms the settled pick. Unless the Pickers page tour is intercepting
 	 * this exact step, it adds the Today entry with the pick's staged pending
 	 * change through addEntFun; either way it shows the Sent! confirmation,
-	 * then resets the view to idle 1500ms later.
+	 * then resets the view to idle 1,500ms later.
 	 *
 	 * @author z4nta0 <https://github.com/z4nta0>
 	 *
@@ -1000,7 +1000,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 		setRunPhaStr( 'sent' ); // What: Sent Phase Call. Why: The stage and button both need to show their own "sent" confirmation state. How: This writes 'sent' into runPhaStr. // What: Confirmation Beat Note. Why: The stage swaps to an "Added to Today" checkmark and the button morphs to "Sent!", then the picker resets to idle so it's ready for the next pick. How: The setRunPhaStr( 'sent' ) call on this line drives that swap; the timeout below resets everything 1,500ms later.
 
 
-		setTimeout( () => { // What: Delayed Reset Call. Why: The confirmation must not linger forever before the view is ready for another pick. How: This resets both runPhaStr and picResObj 1500ms later.
+		setTimeout( () => { // What: Delayed Reset Call. Why: The confirmation must not linger forever before the view is ready for another pick. How: This resets both runPhaStr and picResObj 1,500ms later.
 
 
 			setRunPhaStr( 'idle' ); // What: Idle Phase Call. Why: The stage returns to its starting state. How: This writes 'idle' into runPhaStr.
@@ -1008,7 +1008,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 			setPicResObj( null ); // What: Result Clear Call. Why: The previous pick no longer applies. How: This resets picResObj to null.
 
 
-		}, 1500 ); // What: Sent Confirmation Delay. Why: The Sent! confirmation needs time to be read before the view resets. How: This holds it for 1500ms.
+		}, 1500 ); // What: Sent Confirmation Delay. Why: The Sent! confirmation needs time to be read before the view resets. How: This holds it for 1,500ms.
 
 
 	};
@@ -1138,7 +1138,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 				className={ cssModObj.picHinPar }
 
 				data-element-name-hook='picHinPar'
-			>Please note that any items in this picker&rsquo;s pool that are already included in the Today tab will be excluded from being selected.</p>{ /* What: Picker Hint Paragraph Element. Why: This one is the exclusion note: the pool's own eligible count can otherwise look wrong to someone who doesn't know Today-listed items are excluded from picking. How: This renders a fixed explanatory sentence under every mode's own hint. Its data-element-name-hook is read by help mode. */ }
+			>Please note that any items in this picker’s pool that are already included in the Today tab will be excluded from being selected.</p>{ /* What: Picker Hint Paragraph Element. Why: This one is the exclusion note: the pool's own eligible count can otherwise look wrong to someone who doesn't know Today-listed items are excluded from picking. How: This renders a fixed explanatory sentence under every mode's own hint. Its data-element-name-hook is read by help mode. */ }
 
 
 
@@ -1382,7 +1382,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 					<div className={ cssModObj.pooHeaDiv }>{ /* What: Pool Header Div Element. Why: The eligible-count kicker and the drift-toggle link sit on one row. How: This wraps those two pieces. */ }
 
 
-						<span className={ cssModObj.pooKicSpa }>Pool &middot; { eliIteArr.filter( ( iteCurObj ) => !todIdeSet.has( iteCurObj.id ) && PIC_NAM_OBJ.modEliFun( iteCurObj, picDatObj ) ).length } of { picIteArr.length } eligible</span>{ /* What: Pool Kicker Span Element. Why: The user needs a quick sense of how many of the pool's own items are actually pickable right now. How: This renders both the mode-eligible-and-not-on-Today count and the pool's own total size. */ }
+						<span className={ cssModObj.pooKicSpa }>Pool · { eliIteArr.filter( ( iteCurObj ) => !todIdeSet.has( iteCurObj.id ) && PIC_NAM_OBJ.modEliFun( iteCurObj, picDatObj ) ).length } of { picIteArr.length } eligible</span>{ /* What: Pool Kicker Span Element. Why: The user needs a quick sense of how many of the pool's own items are actually pickable right now. How: This renders both the mode-eligible-and-not-on-Today count and the pool's own total size. */ }
 
 
 

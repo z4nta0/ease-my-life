@@ -11,7 +11,7 @@
  * demand; the ripple style exhales each card in a cascade. PicAniCom's stage
  * centers either the picked name or the running pick animation.
  *
- * Pressing Play or Preview is an explicit request to see the animation, so
+ * Pressing "Play" or "Preview" is an explicit request to see the animation, so
  * the previewed animations here keep their motion under reduced motion, per
  * the Reduced motion rule's preview exception; the cards' ordinary transitions
  * still turn off. The card declarations are copied from the shared Today card
@@ -286,7 +286,7 @@
 
 }
 
-.aniPicSpa { /* What: Animation Pick Span. Why: Before Play is pressed, the stage shows the picked name on its own. How: This sets it in bold accent mono text. */
+.aniPicSpa { /* What: Animation Pick Span. Why: Before "Play" is pressed, the stage shows the picked name on its own. How: This sets it in bold accent mono text. */
 
 
 	color       : var( --acc-mai-col ); /* Accent Main Color = oklch( 0.5 0.14 250 ) */

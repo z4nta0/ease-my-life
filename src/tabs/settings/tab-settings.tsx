@@ -941,15 +941,15 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 
-		if ( bytCouNum < 1024 ) return bytCouNum + ' B'; // What: Byte Unit Branch. Why: A very small size reads most naturally in plain bytes. How: This returns bytCouNum suffixed with ' B' whenever it is under 1024.
+		if ( bytCouNum < 1024 ) return bytCouNum + ' B'; // What: Byte Unit Branch. Why: A very small size reads most naturally in plain bytes. How: This returns bytCouNum suffixed with ' B' whenever it is under 1,024.
 
 
 
-		if ( bytCouNum < 1024 * 1024 ) return ( bytCouNum / 1024 ).toFixed( 0 ) + ' KB'; // What: Kilobyte Unit Branch. Why: A size under 1MB reads most naturally in whole kilobytes. How: This divides bytCouNum by 1024, rounds to a whole number, and suffixes it with ' KB'.
+		if ( bytCouNum < 1024 * 1024 ) return ( bytCouNum / 1024 ).toFixed( 0 ) + ' KB'; // What: Kilobyte Unit Branch. Why: A size under 1MB reads most naturally in whole kilobytes. How: This divides bytCouNum by 1,024, rounds to a whole number, and suffixes it with ' KB'.
 
 
 
-		return ( bytCouNum / 1048576 ).toFixed( 1 ) + ' MB'; // What: Megabyte Unit Return. Why: Anything larger reads most naturally in megabytes with 1 decimal of precision. How: This divides bytCouNum by 1048576 and suffixes it with ' MB'.
+		return ( bytCouNum / 1048576 ).toFixed( 1 ) + ' MB'; // What: Megabyte Unit Return. Why: Anything larger reads most naturally in megabytes with 1 decimal of precision. How: This divides bytCouNum by 1,048,576 and suffixes it with ' MB'.
 
 
 	};
@@ -1102,7 +1102,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 	 * resRunFun = Reset Run Function
 	 *
 	 * @summary
-	 * Runs a confirmed reset. Signed out, it wipes the device as before.
+	 * Runs a confirmed reset. Signed out, it wipes the device.
 	 * Signed in, it signs out first, deleting the cloud copy too when asked,
 	 * and wipes the device only once that succeeded, so a failure leaves
 	 * everything in place, with the reason shown in the Account section. The
@@ -1272,7 +1272,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 
-			setTimeout( () => URL.revokeObjectURL( expUrlStr ), 1000 ); // What: Object URL Revoke Timeout. Why: The temporary object URL must eventually be released, but not before the browser has had time to actually start the download. How: This revokes expUrlStr 1000ms after the click.
+			setTimeout( () => URL.revokeObjectURL( expUrlStr ), 1000 ); // What: Object URL Revoke Timeout. Why: The temporary object URL must eventually be released, but not before the browser has had time to actually start the download. How: This revokes expUrlStr 1,000ms after the click.
 
 
 		}, 220 ); // What: Announcement Head Start. Why: The screen-reader announcement should land before the download steals focus. How: This waits 220ms before clicking the link.
@@ -1784,7 +1784,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 											{ appCurObj.autoSystem ? ( // What: Auto System Check. Why: The description reads differently depending on whether the system preference is on. How: This renders the automatic copy while appCurObj.autoSystem is truthy, otherwise the manual copy.
 
 
-												<React.Fragment>Your <strong>system</strong> will apply light and dark themes <strong>according to its preferences</strong>. Whichever theme is selected below will apply its counterpart (e.g. Ink &rarr; Night) when applicable.</React.Fragment> // What: Automatic Copy Fragment. Why: This explains what the system preference does while it is on. How: This renders fixed copy with its key phrases in bold.
+												<React.Fragment>Your <strong>system</strong> will apply light and dark themes <strong>according to its preferences</strong>. Whichever theme is selected below will apply its counterpart (e.g. Ink → Night) when applicable.</React.Fragment> // What: Automatic Copy Fragment. Why: This explains what the system preference does while it is on. How: This renders fixed copy with its key phrases in bold.
 
 
 											) : ( // What: Manual Copy Branch. Why: With the system preference off, themes only change by hand. How: This renders the else branch, taken while appCurObj.autoSystem is falsy.
@@ -1898,7 +1898,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 							<div className={ cssModObj.subHeaDiv }>Picker animation</div>{ /* What: Subsection Header Div Element. Why: This subsection names itself with the shared subsection heading style. How: This renders the fixed text "Picker animation". */ }
 
-							<p className={ cssModObj.secSubPar }>Pick which animation will play when the &ldquo;Pick One&rdquo; button is clicked inside of the Pickers page.</p>{ /* What: Section Sub Paragraph Element. Why: This subsection needs its own short intro line beneath its heading. How: This renders the fixed intro copy for the picker-animation picker. */ }
+							<p className={ cssModObj.secSubPar }>Pick which animation will play when the “Pick One” button is clicked inside of the Pickers page.</p>{ /* What: Section Sub Paragraph Element. Why: This subsection needs its own short intro line beneath its heading. How: This renders the fixed intro copy for the picker-animation picker. */ }
 
 							{ motNotFun( 'this animation' ) }{ /* What: Reduced Motion Note Call. Why: A user who prefers reduced motion needs to know this animation won't play on its own, only on demand here. How: This renders motNotFun's own note, naming "this animation", or nothing while redMotBoo is false. */ }
 
@@ -1961,7 +1961,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 							<div className={ cssModObj.subHeaDiv }>Layout</div>{ /* What: Subsection Header Div Element. Why: This subsection names itself with the shared subsection heading style. How: This renders the fixed text "Layout". */ }
 
-							<p className={ cssModObj.secSubPar }>Pick where the app&rsquo;s main navigation links should be located.</p>{ /* What: Section Sub Paragraph Element. Why: This subsection needs its own short intro line beneath its heading. How: This renders the fixed intro copy for the placement control. */ }
+							<p className={ cssModObj.secSubPar }>Pick where the app’s main navigation links should be located.</p>{ /* What: Section Sub Paragraph Element. Why: This subsection needs its own short intro line beneath its heading. How: This renders the fixed intro copy for the placement control. */ }
 
 
 
@@ -2183,13 +2183,13 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 											{ notPerStr === 'granted' ? ( // What: Granted Permission Check. Why: The description depends on the real current notification permission. How: This renders the granted copy while notPerStr is 'granted'.
 
 
-												<React.Fragment>You&rsquo;ll get a notification once your list has been generated but only while the app is open in a tab or window. Notifications for a closed app are coming in a future release.</React.Fragment> // What: Granted Copy Fragment. Why: This explains what a granted permission actually delivers. How: This renders fixed copy about open-app-only notifications.
+												<React.Fragment>You’ll get a notification once your list has been generated but only while the app is open in a tab or window. Notifications for a closed app are coming in a future release.</React.Fragment> // What: Granted Copy Fragment. Why: This explains what a granted permission actually delivers. How: This renders fixed copy about open-app-only notifications.
 
 
 											) : notPerStr === 'denied' ? ( // What: Denied Permission Check. Why: A blocked permission needs its own explanation. How: This renders the denied copy while notPerStr is 'denied'.
 
 
-												<React.Fragment>Notifications are blocked for this site. You&rsquo;ll need to allow them in your browser&rsquo;s site settings.</React.Fragment> // What: Denied Copy Fragment. Why: The app can't re-ask once blocked, so the user needs to know where to fix it. How: This renders fixed copy pointing at the browser's own site settings.
+												<React.Fragment>Notifications are blocked for this site. You’ll need to allow them in your browser’s site settings.</React.Fragment> // What: Denied Copy Fragment. Why: The app can't re-ask once blocked, so the user needs to know where to fix it. How: This renders fixed copy pointing at the browser's own site settings.
 
 
 											) : ( // What: Default Permission Branch. Why: Permission hasn't been decided either way yet. How: This renders the else branch, taken while notPerStr is 'default'.
@@ -2276,7 +2276,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 						</div>
 
-						<p className={ cssModObj.secSubPar }>Any pickers that are set to &ldquo;Skip on holidays&rdquo; will not be run on the days that are toggled on here. Toggle off any that you don&rsquo;t observe, or even add your own! Dates shown are for { new Date().getFullYear() }.</p>{ /* What: Section Sub Paragraph Element. Why: Every section has its own short intro line beneath its heading. How: This renders the fixed intro copy for Holidays, inlining the real current year. */ }
+						<p className={ cssModObj.secSubPar }>Any pickers that are set to “Skip on holidays” will not be run on the days that are toggled on here. Toggle off any that you don’t observe, or even add your own! Dates shown are for { new Date().getFullYear() }.</p>{ /* What: Section Sub Paragraph Element. Why: Every section has its own short intro line beneath its heading. How: This renders the fixed intro copy for Holidays, inlining the real current year. */ }
 
 
 
@@ -2336,13 +2336,13 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 										{ stoStaObj && stoStaObj.engStr === 'idb' ? ( // What: Database Engine Check. Why: The description depends on which storage engine is actually in use. How: This renders the database copy while stoStaObj reports the 'idb' engine.
 
 
-											<React.Fragment>Stored in this browser&rsquo;s database on this device.</React.Fragment> // What: Database Copy Fragment. Why: This confirms the sturdier IndexedDB storage is in use. How: This renders fixed copy.
+											<React.Fragment>Stored in this browser’s database on this device.</React.Fragment> // What: Database Copy Fragment. Why: This confirms the sturdier IndexedDB storage is in use. How: This renders fixed copy.
 
 
 										) : ( // What: Simple Storage Branch. Why: Without IndexedDB, data falls back to the easier-to-clear localStorage. How: This renders the else branch, taken for any other engine or while status is still loading.
 
 
-											<React.Fragment>Stored in this browser&rsquo;s simple storage on this device, which is more likely to be cleared automatically. Exporting a backup is worth doing.</React.Fragment> // What: Simple Storage Copy Fragment. Why: The user should know this storage is more fragile and that exporting helps. How: This renders fixed copy recommending a backup.
+											<React.Fragment>Stored in this browser’s simple storage on this device, which is more likely to be cleared automatically. Exporting a backup is worth doing.</React.Fragment> // What: Simple Storage Copy Fragment. Why: The user should know this storage is more fragile and that exporting helps. How: This renders fixed copy recommending a backup.
 
 
 										) }
@@ -2473,7 +2473,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 										<span className={ cssModObj.setNamSpa }>Already installed on this device</span>{ /* What: Settings Name Span Element. Why: Each row names itself with this span. How: This renders the fixed label "Already installed on this device". */ }
 
-										<span className={ cssModObj.setSubSpa }>You&rsquo;re viewing Ease My Life in a browser tab. Open the installed app from your home screen or app list instead. It&rsquo;s the same data, and the installed copy is the one protected from browser cleanup.</span>{ /* What: Settings Sub Span Element. Why: The user needs a clear, actionable explanation of why they are seeing this note. How: This renders the fixed explanatory copy. */ }
+										<span className={ cssModObj.setSubSpa }>You’re viewing Ease My Life in a browser tab. Open the installed app from your home screen or app list instead. It’s the same data, and the installed copy is the one protected from browser cleanup.</span>{ /* What: Settings Sub Span Element. Why: The user needs a clear, actionable explanation of why they are seeing this note. How: This renders the fixed explanatory copy. */ }
 
 
 									</div>
@@ -2498,9 +2498,9 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 									<div className={ cssModObj.setInfDiv }>{ /* What: Settings Info Div Element. Why: The note's own name and explanation need their own grouping. How: This wraps the name span and the description span. */ }
 
 
-										<span className={ cssModObj.setNamSpa }>Installing from this page isn&rsquo;t available here</span>{ /* What: Settings Name Span Element. Why: Each row names itself with this span. How: This renders the fixed label "Installing from this page isn't available here". */ }
+										<span className={ cssModObj.setNamSpa }>Installing from this page isn’t available here</span>{ /* What: Settings Name Span Element. Why: Each row names itself with this span. How: This renders the fixed label "Installing from this page isn't available here". */ }
 
-										<span className={ cssModObj.setSubSpa }>Some browsers offer <strong>Install app</strong> or <strong>Add to Home screen</strong> in their own menu, so it&rsquo;s worth a look. Others, including Firefox on desktop, can&rsquo;t install web apps at all. There you&rsquo;d need a Chromium based browser such as Chrome or Edge. Either way you can keep using Ease My Life right here, just use the <strong>Protect Data</strong> control above to make this browser far less likely to clear it.</span>{ /* What: Settings Sub Span Element. Why: The user needs a clear explanation of why no install option is showing, plus the next-best alternative. How: This renders the fixed explanatory copy. */ }
+										<span className={ cssModObj.setSubSpa }>Some browsers offer <strong>Install app</strong> or <strong>Add to Home screen</strong> in their own menu, so it’s worth a look. Others, including Firefox on desktop, can’t install web apps at all. There you’d need a Chromium based browser such as Chrome or Edge. Either way you can keep using Ease My Life right here, just use the <strong>Protect Data</strong> control above to make this browser far less likely to clear it.</span>{ /* What: Settings Sub Span Element. Why: The user needs a clear explanation of why no install option is showing, plus the next-best alternative. How: This renders the fixed explanatory copy. */ }
 
 
 									</div>
@@ -2532,7 +2532,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 								<InsRowCom
 									labTexStr='Add to your Dock'
-									steTexEle={ <>On Mac, open Safari&rsquo;s <strong>File</strong> menu and choose <strong>Add to Dock</strong>. Do this and Safari stops clearing your data when the app sits unused. Without it, everything here can be wiped after a period of not opening the app.</> }
+									steTexEle={ <>On Mac, open Safari’s <strong>File</strong> menu and choose <strong>Add to Dock</strong>. Do this and Safari stops clearing your data when the app sits unused. Without it, everything here can be wiped after a period of not opening the app.</> }
 									warTexEle={ <><strong>WARNING:</strong> macOS does not copy over your existing data when installing the app. Please use the Export feature below to export your data and then import your data back in using the Import feature.</> }
 								/> // What: Install Row Component. Why: macOS needs its own install instructions and data-migration warning, in the same info-row shape as every other row here, minus any action. How: This renders the note's name, its steps, and its warning.
 
@@ -2914,7 +2914,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 						</div>
 
-						<p className={ cssModObj.secSubPar }>Ease My Life is a labor of love for me. I have been using a version of this app on my own home server for years, and I have always wanted to turn it into a &ldquo;proper app&rdquo; that I could share with everyone else. I hope there are at least a few people out there that find it as useful as I do. You can find out more information about myself by visiting the link below to my personal website, including links to some of my other projects.</p>{ /* What: Section Sub Paragraph Element. Why: Every section has its own short intro line beneath its heading, and About's own is a longer personal note. How: This renders the fixed first paragraph. */ }
+						<p className={ cssModObj.secSubPar }>Ease My Life is a labor of love for me. I have been using a version of this app on my own home server for years, and I have always wanted to turn it into a “proper app” that I could share with everyone else. I hope there are at least a few people out there that find it as useful as I do. You can find out more information about myself by visiting the link below to my personal website, including links to some of my other projects.</p>{ /* What: Section Sub Paragraph Element. Why: Every section has its own short intro line beneath its heading, and About's own is a longer personal note. How: This renders the fixed first paragraph. */ }
 
 						<p className={ cssModObj.secSubPar }>You will also find the link to this app’s source code on GitHub. Its source is available under the PolyForm Noncommercial License 1.0.0, which allows anyone to freely fork and modify the project’s source code for any noncommercial purpose (so no selling the software or making money off it in any way), as long as the license and its notice come along with it. Please be responsible with the source code, because I am just one person maintaining the project in their free time trying to make a living. This is not some big company with vast resources trying to extract every dollar that they can.</p>{ /* What: Section Sub Paragraph Element. Why: The license terms deserve their own separate paragraph from the personal note above. How: This renders the fixed second paragraph. */ }
 
@@ -3081,7 +3081,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 						</div>
 
-						<p className={ cssModObj.secSubPar }>The documents below outline what you&rsquo;re agreeing to by using Ease My Life.</p>{ /* What: Section Sub Paragraph Element. Why: Every section has its own short intro line beneath its heading. How: This renders the fixed intro copy for Legal. */ }
+						<p className={ cssModObj.secSubPar }>The documents below outline what you’re agreeing to by using Ease My Life.</p>{ /* What: Section Sub Paragraph Element. Why: Every section has its own short intro line beneath its heading. How: This renders the fixed intro copy for Legal. */ }
 
 
 

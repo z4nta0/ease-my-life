@@ -488,7 +488,7 @@ for ( const vieWidNum of [ 375, 1280 ] ) test( `the whole onboarding at ${ vieWi
 
 	// #region Welcome Tour And Checklist
 
-	await begModFun( curPagObj ); // What: Welcome Begin Call. Why: The Welcome tour starts from its modal. How: This clicks Take the quick tour.
+	await begModFun( curPagObj ); // What: Welcome Begin Call. Why: The Welcome tour starts from its modal. How: This clicks "Take the quick tour".
 
 	await runTouFun( curPagObj, 'welcome' ); // What: Welcome Run Call. Why: The Welcome tour must finish. How: This walks it.
 

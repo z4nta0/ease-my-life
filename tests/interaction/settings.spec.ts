@@ -97,7 +97,7 @@ test( 'celebration and pick animation choices save', async ( { page : curPagObj 
 
 
 
-test( 'the tab bar moves to the side', async ( { page : curPagObj } ) => { // What: Placement Test. Why: The tab bar's placement must save and apply. How: This picks Side and checks the app root's placement and the saved setting.
+test( 'the tab bar moves to the side', async ( { page : curPagObj } ) => { // What: Placement Test. Why: The tab bar's placement must save and apply. How: This picks "Side" and checks the app root's placement and the saved setting.
 
 
 	await curPagObj.locator( '[data-element-name-hook~="segConDiv"][aria-label="Tab bar placement"]' ).getByRole( 'button', { exact : true, name : 'Side' } ).click(); // What: Side Click Call. Why: Side is a different placement. How: This clicks it.
@@ -179,7 +179,7 @@ test( 'an exported backup imports back', async ( { page : curPagObj }, tesInfObj
 	const preStaObj = ( await reaStaFun( curPagObj ) )!; // What: Previous State Object. Why: The import is compared with the export. How: This reads the state. // What: Non-Null Note. Why: The day's list was already saved. How: The ! tells TypeScript a state exists.
 
 
-	const [ dowFilObj ] = await Promise.all( [ curPagObj.waitForEvent( 'download' ), curPagObj.locator( '[data-element-name-hook~="expRowDiv"]' ).getByRole( 'button', { name : 'Export' } ).click() ] ); // What: Download File Object. Why: Export downloads a file. How: This clicks Export and catches the download.
+	const [ dowFilObj ] = await Promise.all( [ curPagObj.waitForEvent( 'download' ), curPagObj.locator( '[data-element-name-hook~="expRowDiv"]' ).getByRole( 'button', { name : 'Export' } ).click() ] ); // What: Download File Object. Why: Export downloads a file. How: This clicks "Export" and catches the download.
 
 	const filPatStr = tesInfObj.outputPath( 'backup.json' ); // What: File Path String. Why: The file is imported next. How: This picks a path in the test's output.
 
@@ -194,7 +194,7 @@ test( 'an exported backup imports back', async ( { page : curPagObj }, tesInfObj
 
 	await curPagObj.locator( '[data-element-name-hook~="impRowDiv"] input[type="file"]' ).setInputFiles( filPatStr ); // What: File Choice Call. Why: Import starts from a chosen file. How: This sets it on the input.
 
-	await curPagObj.locator( '[data-element-name-hook~="impRowDiv"]' ).getByRole( 'button', { exact : true, name : 'Import' } ).last().click(); // What: Import Confirm Call. Why: The import replaces the data once confirmed. How: This clicks Import.
+	await curPagObj.locator( '[data-element-name-hook~="impRowDiv"]' ).getByRole( 'button', { exact : true, name : 'Import' } ).last().click(); // What: Import Confirm Call. Why: The import replaces the data once confirmed. How: This clicks "Import".
 
 	await expect( curPagObj.locator( '[data-element-name-hook~="impRowDiv"] [data-message-ok-active]' ), 'import message' ).toBeVisible(); // What: Import Message Assertion. Why: A good import says so. How: This checks the success message.
 
@@ -211,7 +211,7 @@ test( 'an exported backup imports back', async ( { page : curPagObj }, tesInfObj
 
 
 
-test( 'the Buy Me a Coffee button opens the tip page in a new tab', async ( { page : curPagObj } ) => { // What: Tip Page Test. Why: The tip button must reach the tip page without leaving the app. How: This clicks it and checks the new tab and the app's own page.
+test( 'the "Buy Me a Coffee" button opens the tip page in a new tab', async ( { page : curPagObj } ) => { // What: Tip Page Test. Why: The tip button must reach the tip page without leaving the app. How: This clicks it and checks the new tab and the app's own page.
 
 
 	// #region Tip Button Check

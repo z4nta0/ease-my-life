@@ -970,7 +970,7 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 								key={ conDraObj.active !== false ? 'active' : 'inactive' } // What: Active State Key. Why: The title should re-fade only when the toggle flips. How: This keys on active, treating a missing value as active.
 
 								className={` ${ cssModObj.ediNamSpa }   ${ cssModObj.ediNamSpaFade } `}
-							>{ conDraObj.active !== false ? 'Active' : 'Inactive' }</span>{ /* What: Editor Name Span Element. Why: The row's own title should read Active or Inactive to match the current toggle state. How: This re-keys, and so re-fades, whenever conDraObj.active flips, its ediNamSpaFade class playing the fade on each remount. */ }
+							>{ conDraObj.active !== false ? 'Active' : 'Inactive' }</span>{ /* What: Editor Name Span Element. Why: The row's own title should read "Active" or "Inactive" to match the current toggle state. How: This re-keys, and so re-fades, whenever conDraObj.active flips, its ediNamSpaFade class playing the fade on each remount. */ }
 
 							<span
 								key={ conDraObj.active !== false ? ( isaDowBoo ? 'on-down' : 'on' ) : 'off' } // What: Active Summary Key. Why: The summary text changes with both the toggle and the ease-down direction, so either change should re-fade it. How: This keys on active, splitting the active case by isaDowBoo.

@@ -274,7 +274,7 @@ function TabBarCom ( { actIdeStr, className = '', onChange, onTogRaiFun, raiOpeB
 				>{ /* What: Brand Wordmark Span Element. Why: The side and top bars lead with the full "Ease My Life" wordmark, which the top bar cuts to the mark alone when the app is 500px wide or less. How: This wraps a small logo mark and the two text lines below, hidden from screen readers since the button's own label already covers it. */ }
 
 
-					<span className={ cssModObj.worMarSpa }>{ /* What: Wordmark Mark Span Element. Why: The wordmark shows the small logo mark beside the text. How: This wraps a simplified copy of the logo svg. */ }
+					<span className={ cssModObj.worMarSpa }>{ /* What: Wordmark Mark Span Element. Why: The wordmark shows the small logo mark beside the text. How: This wraps a simplified copy of the logo SVG. */ }
 
 
 						<svg
@@ -282,7 +282,7 @@ function TabBarCom ( { actIdeStr, className = '', onChange, onTogRaiFun, raiOpeB
 
 							fill='none'
 							viewBox='8 8 528 528'
-						>{ /* What: Wordmark Mark SVG Element. Why: This draws the small square logo mark that accompanies the wordmark text. How: This is a simplified copy of the tab headers' logo svg, without the grid lines or clipped badge outline. */ }
+						>{ /* What: Wordmark Mark SVG Element. Why: This draws the small square logo mark that accompanies the wordmark text. How: This is a simplified copy of the tab headers' logo SVG, without the grid lines or clipped badge outline. */ }
 
 
 							<path

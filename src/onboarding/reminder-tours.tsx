@@ -27,10 +27,10 @@ import type { TouSteTyp } from './tour-runner.tsx';     // What: Tour Step Type.
  * reminder-tours.tsx = Reminder Tours
  *
  * @summary
- * Content for the two Reminders mini-tours ("Set up a one-time reminder" /"Set
- * up a recurring reminder"), launched by Play on their sample launcher cards
- * on Today (see reminders-section.tsx's own RemCarCom, whose tutorial card
- * calls onPlaTutFun). Both share the same intro-modal structure and first
+ * Content for the two Reminders mini-tours ("Set up a one-time reminder" and
+ * "Set up a recurring reminder"), launched by "Play" on their sample launcher
+ * cards on Today (see reminders-section.tsx's own RemCarCom, whose tutorial
+ * card calls onPlaTutFun). Both share the same intro-modal structure and first
  * paragraph (FIR_PAR_ELE below); only the icon, title, and second paragraph
  * differ by varKeyStr (VAR_COP_OBJ below), matching the two sample reminders
  * seeded by the Welcome Tour (onboarding-seed-data.ts's ONB_TAS_ARR:
@@ -176,11 +176,12 @@ const REP_COP_OBJ : Record< string, { leaStr : string, pluBoo? : boolean, taiStr
  * always lists "Once" first.
  *
  * Also scoped to the segConDiv hook with aria-label="Repeat" specifically, not
- * just 'remAddDiv', since Monthly/Yearly's own Date/Weekday toggle below is a
- * second, nested SegConCom control ('aria-label="Day selection"'); without
- * that extra scoping, finTarFun's own querySelectorAll would match its pills
- * too the moment one of those repeat kinds is selected, unioning the highlight
- * down to include that whole control as well.
+ * just 'remAddDiv', since the "Monthly" and "Yearly" options' own
+ * "Date"/"Weekday" toggle below is a second, nested SegConCom control
+ * ('aria-label="Day selection"'); without that extra scoping, finTarFun's own
+ * querySelectorAll would match its pills too the moment one of those repeat
+ * kinds is selected, unioning the highlight down to include that whole control
+ * as well.
  *
  * No cirBoo: there is no single correct pill to click, the prefilled "Weekly"
  * is just a starting point the user is free to change.
@@ -199,7 +200,7 @@ const REP_STE_OBJ = { // What: Repeat Step Object. Why: The recurring tour's own
 	titStr : 'Select recurring schedule', // What: Title String. Why: This step's own coach card needs a heading naming what it does. How: GuiTouCom renders this as the step's own heading text.
 
 	bodEle : <>Recurring reminders have multiple options for <b>how often they should show up in your todo list</b>. We’ve already selected "Weekly" for you but feel free to select whichever one you’d prefer.</>, // What: Body Element. Why: This step's own coach card needs a plain description of what the Repeat pills control. How: GuiTouCom renders this as the step's own descriptive paragraph, written as JSX so specific phrases can be bolded.
-	selStr : '[data-element-name-hook~="remAddDiv"] [data-element-name-hook~="segConDiv"][aria-label="Repeat"] [data-element-name-hook~="segConBut"] ~ [data-element-name-hook~="segConBut"]'                        // What: Selector String. Why: This step highlights every Repeat pill except "Once", scoped narrowly enough to exclude the Monthly/Yearly Date/Weekday toggle below it. How: GuiTouCom spotlights every element this combined selector matches.
+	selStr : '[data-element-name-hook~="remAddDiv"] [data-element-name-hook~="segConDiv"][aria-label="Repeat"] [data-element-name-hook~="segConBut"] ~ [data-element-name-hook~="segConBut"]'                        // What: Selector String. Why: This step highlights every Repeat pill except "Once", scoped narrowly enough to exclude the "Monthly"/"Yearly" "Date"/"Weekday" toggle below it. How: GuiTouCom spotlights every element this combined selector matches.
 
 
 };

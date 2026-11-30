@@ -710,7 +710,7 @@ function PagNavCom ( { alwShoBoo = false, curPagNum, onChange, pagSizNum, totIte
 
 
 			<span className={ cssModObj.pagRanSpa }>{ /* What: Pager Range Span Element. Why: The pager needs one combined "1-10 of N items" readout. How: This renders staIteNum, an en dash, endIteNum, "of", totIteNum, and the optional unit word. */ }
-				{ staIteNum }&ndash;{ endIteNum } <span className={ cssModObj.pagJoiSpa }>of</span> { totIteNum }{ uniWorStr ? ` ${ uniWorStr }` : '' }{ /* What: Range Readout Expression. Why: The pager reads as one line of text. How: This joins the start, end, total, and optional unit word. */ }
+				{ staIteNum }–{ endIteNum } <span className={ cssModObj.pagJoiSpa }>of</span> { totIteNum }{ uniWorStr ? ` ${ uniWorStr }` : '' }{ /* What: Range Readout Expression. Why: The pager reads as one line of text. How: This joins the start, end, total, and optional unit word. */ }
 			</span>
 
 			<div className={ cssModObj.pagArrDiv }>{ /* What: Pager Arrows Div Element. Why: The previous/next controls are grouped together for layout. How: This renders the two arrow buttons side by side. */ }
@@ -725,7 +725,7 @@ function PagNavCom ( { alwShoBoo = false, curPagNum, onChange, pagSizNum, totIte
 					aria-label='Previous page'
 
 					onClick={ () => onChange( curPagNum - 1 ) }
-				>&lsaquo;</button>{ /* What: Pager Arrow Button Element. Why: The user needs a way to move back one page. How: This is disabled on the first page and otherwise calls onChange with the previous page index. */ }
+				>‹</button>{ /* What: Pager Arrow Button Element. Why: The user needs a way to move back one page. How: This is disabled on the first page and otherwise calls onChange with the previous page index. */ }
 
 				<button
 					className={ cssModObj.pagArrBut }
@@ -736,7 +736,7 @@ function PagNavCom ( { alwShoBoo = false, curPagNum, onChange, pagSizNum, totIte
 					aria-label='Next page'
 
 					onClick={ () => onChange( curPagNum + 1 ) }
-				>&rsaquo;</button>{ /* What: Pager Arrow Button Element. Why: The user needs a way to move forward one page. How: This is disabled on the last page and otherwise calls onChange with the next page index. */ }
+				>›</button>{ /* What: Pager Arrow Button Element. Why: The user needs a way to move forward one page. How: This is disabled on the last page and otherwise calls onChange with the next page index. */ }
 
 
 			</div>
@@ -1011,7 +1011,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 	const picLisArr = staAppObj.pickers; // What: Picker List Array. Why: The Show/Group/Type filter rows and every picker lookup below need the live picker list. How: This reads staAppObj.pickers, which every state carries, so it stays the same array until a picker changes.
 
 
-	const hidPicSet = React.useMemo( () => ( // What: Hidden Picker Set Memo. Why: Excluding a hidden picker's own rows from every rollup needs a fast id lookup, not a repeated array scan. How: This collects every picker flagged hidden into a Set of ids. // Hidden pickers/tasks (see store.ts's own hidden flag) keep their history rows in picLogArr/reminderLog/reminderSkipLog (nothing here is ever deleted), but every rollup below excludes them by id so the numbers reflect only what's currently visible, same as Today/Pickers/ Data.
+	const hidPicSet = React.useMemo( () => ( // What: Hidden Picker Set Memo. Why: Excluding a hidden picker's own rows from every rollup needs a fast id lookup, not a repeated array scan. How: This collects every picker flagged hidden into a Set of ids. // Hidden pickers/tasks (see store.ts's own hidden flag) keep their history rows in picLogArr/reminderLog/reminderSkipLog (nothing here is ever deleted), but every rollup below excludes them by id so the numbers reflect only what's currently visible, same as Today/Pickers/Data.
 
 
 		new Set( picLisArr.filter( ( picCurObj ) => picCurObj.hidden ).map( ( picCurObj ) => picCurObj.id ) ) // What: Hidden Picker ID Set. Why: This is the finished lookup. How: This keeps hidden pickers, maps them to ids, and wraps the ids in a Set.
@@ -1345,7 +1345,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 	// #region Reminder Availability
 
-	const remOptObj = React.useMemo( () => TAS_NAM_OBJ.norOptFun( staAppObj.reminderOpts ), [ staAppObj.reminderOpts ] );                                 // What: Reminder Options Object. Why: Which reminder types opt into Stats is a persisted setting that may be missing/partial on an older save. How: This normalizes the raw persisted reminderOpts via TAS_NAM_OBJ' own helper. It's memoized on the saved options, so it keeps one identity until they change.
+	const remOptObj = React.useMemo( () => TAS_NAM_OBJ.norOptFun( staAppObj.reminderOpts ), [ staAppObj.reminderOpts ] );                                 // What: Reminder Options Object. Why: Which reminder types opt into Stats is a persisted setting that may be missing/partial on an older save. How: This normalizes the raw persisted reminderOpts via TAS_NAM_OBJ's own helper. It's memoized on the saved options, so it keeps one identity until they change.
 	const enaTypArr = React.useMemo( () => ( [ 'once', 'recurring' ] as const ).filter( ( typCurStr ) => remOptObj[ typCurStr ].stats ), [ remOptObj ] ); // What: Enabled Type Array. Why: Every reminder-scoped query below needs to know exactly which of the two types are opted into Stats. How: This keeps whichever of 'once'/'recurring' has its own stats flag turned on, memoized on remOptObj so the dependency arrays below see one stable array until the options change. // What: Type Assertion Note. Why: Each reminder type name indexes the reminder options. How: The two names are read as a constant tuple so each one is a real key of those options.
 	const remEnaBoo = enaTypArr.length > 0; // What: Reminder Enabled Boolean. Why: The whole Reminders scope, and its Type-row pill, should only exist once at least one reminder type opts in. How: This is true when enaTypArr isn't empty.
 
@@ -1576,7 +1576,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 					donBoo : true,                        // What: Done Boolean. Why: A reminder completion row only ever records a finished reminder. How: This is always true here.
-					namStr : rowCurObj.name || 'Reminder' // What: Name String. Why: The detail list shows each reminder by name. How: This reads the row's own denormalized name, falling back to Reminder when it has none.
+					namStr : rowCurObj.name || 'Reminder' // What: Name String. Why: The detail list shows each reminder by name. How: This reads the row's own denormalized name, falling back to "Reminder" when it has none.
 
 
 				});
@@ -1993,7 +1993,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 
-		return { // What: Vacation Check Return. Why: Callers below need both replay functions bundled together, closing over the same grouped/sorted event data. How: This returns the small two-function api object.
+		return { // What: Vacation Check Return. Why: Callers below need both replay functions bundled together, closing over the same grouped/sorted event data. How: This returns the small two-function API object.
 
 
 			inaDayFun : inaDayFun, // What: Inactive Day Function. Why: Metrics ask whether an item was inactive on a given day. How: This exposes inaDayFun under its own name.
@@ -3157,7 +3157,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 							) }
 
-							{ [ // What: Scope Tab Entry Array. Why: The Show row's own tabs combine the Conditionals/Reminders sentinels with every visible picker. How: This spreads all three sources into one array, sorted and rendered by the chain below. // Everything after "All", Conditionals, Reminders, and every visible picker, sorts together alphabetically by its own displayed name, rather than Conditionals/ Reminders being pinned right after All. typFilStr 'conditionals'/'reminders' (set by their own Type-rail pill) narrows this down to just that one card, same as any real group/type narrows to its own pickers.
+							{ [ // What: Scope Tab Entry Array. Why: The Show row's own tabs combine the Conditionals/Reminders sentinels with every visible picker. How: This spreads all three sources into one array, sorted and rendered by the chain below. // Everything after "All", Conditionals, Reminders, and every visible picker, sorts together alphabetically by its own displayed name, rather than Conditionals/Reminders being pinned right after All. typFilStr 'conditionals'/'reminders' (set by their own Type-rail pill) narrows this down to just that one card, same as any real group/type narrows to its own pickers.
 
 
 								...( ( typFilStr === 'all' || typFilStr === 'conditionals' ) && hasConBoo // What: Conditionals Tab Entry Array. Why: The Conditionals scope tab only belongs in the list while it's reachable from the current Type filter and a conditional or its logged history exists. How: This is a one-entry array (or empty) spread into the combined list below.
@@ -3799,7 +3799,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 										<div className={ cssModObj.staNumDiv }>{ fulDayNum }</div>{ /* What: Stat Number Div Element. Why: The headline card needs its own large number. How: This renders fulDayNum. */ }
 
-										<div className={ cssModObj.staLabDiv }>full days &middot; { actDayNum }</div>{ /* What: Stat Label Div Element. Why: The headline number needs its own caption beneath it, plus its own denominator for context. How: This renders the literal words "full days" followed by actDayNum. */ }
+										<div className={ cssModObj.staLabDiv }>full days · { actDayNum }</div>{ /* What: Stat Label Div Element. Why: The headline number needs its own caption beneath it, plus its own denominator for context. How: This renders the literal words "full days" followed by actDayNum. */ }
 
 
 									</CarSurCom>
@@ -3908,7 +3908,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 											aria-label='Previous year'
 
 											onClick={ () => jumYeaFun( datYeaArr[ yeaIndNum - 1 ], 'prev' ) }
-										>&lsaquo;</button>{ /* What: Year Arrow Button Element. Why: The user needs a way to page back one calendar year. How: This is disabled on the earliest year and otherwise pages to the previous entry in datYeaArr. */ }
+										>‹</button>{ /* What: Year Arrow Button Element. Why: The user needs a way to page back one calendar year. How: This is disabled on the earliest year and otherwise pages to the previous entry in datYeaArr. */ }
 
 										<span className={ cssModObj.hetYeaSpa }>{ actYeaNum }</span>{ /* What: Heat Year Span Element. Why: The pager needs its own visible label naming the active year. How: This renders actYeaNum. */ }
 
@@ -3921,7 +3921,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 											aria-label='Next year'
 
 											onClick={ () => jumYeaFun( datYeaArr[ yeaIndNum + 1 ], 'next' ) }
-										>&rsaquo;</button>{ /* What: Year Arrow Button Element. Why: The user needs a way to page forward one calendar year. How: This is disabled on the latest year and otherwise pages to the next entry in datYeaArr. */ }
+										>›</button>{ /* What: Year Arrow Button Element. Why: The user needs a way to page forward one calendar year. How: This is disabled on the latest year and otherwise pages to the next entry in datYeaArr. */ }
 
 
 									</div>
@@ -4516,7 +4516,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 					{ scoValStr === 'all' && ( // What: Rankings Visibility Check. Why: The Most Picked/Coldest cards only make sense on the combined All view, not a single-picker scope. How: This renders both cards only while scoValStr is 'all'.
 
 
-						<div className={` ${ cssModObj.staRowDiv }   ${ cssModObj.staRowDivTwo } `}>{ /* What: Stat Row Div Element. Why: The two ranking cards sit side by side in their own row above 640px wide and stack in one column at 640px and below. How: This wraps the Most Picked and Coldest items Cards. */ }
+						<div className={` ${ cssModObj.staRowDiv }   ${ cssModObj.staRowDivTwo } `}>{ /* What: Stat Row Div Element. Why: The two ranking cards sit side by side in their own row above 640px wide and stack in one column at 640px and below. How: This wraps the Most Picked and Coldest items cards. */ }
 
 
 							<RanCarCom
@@ -4705,7 +4705,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 								<p className={ cssModObj.ranNotPar }>{ /* What: Rank Note Paragraph Element. Why: The Spent metric needs its own explanation, including its unit toggle. How: This wraps the text and the calendar/eligible toggle buttons. */ }
 
 
-									Average number of days before an item&rsquo;s charge runs out, counted in total{ ' ' }
+									Average number of days before an item’s charge runs out, counted in total{ ' ' }
 
 									<button
 										className={ cssModObj.notLinBut }
@@ -4928,7 +4928,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 													{ effMetStr === 'spent' && ( speDisObj ? ( // What: Spent Value Check. Why: The Spent metric's own value/placeholder display only belongs on this one metric. How: This renders it only while effMetStr is 'spent'.
 
 
-														<span className={` ${ cssModObj.metValSpa }   ${ cssModObj.metValSpaFreq } `}>&asymp; { speDisObj.numStr } { speDisObj.worStr }</span> // What: Metric Value Span Element. Why: An item with a completed cycle shows its own average cycle length. How: This renders speDisObj's own number and unit word, marked approximate. Its frequency modifier fixes its width, so the tag before it holds still.
+														<span className={` ${ cssModObj.metValSpa }   ${ cssModObj.metValSpaFreq } `}>≈ { speDisObj.numStr } { speDisObj.worStr }</span> // What: Metric Value Span Element. Why: An item with a completed cycle shows its own average cycle length. How: This renders speDisObj's own number and unit word, marked approximate. Its frequency modifier fixes its width, so the tag before it holds still.
 
 
 													) : ( // What: No Spent Branch. Why: An item with no completed cycle has nothing to average. How: This renders the else branch, taken while speDisObj is null.
@@ -4949,7 +4949,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 																className={ cssModObj.valHelSpa }
 
 																labTexStr='No full cycle has been completed yet'
-															>?</InfTipCom>{ /* What: Info Tip Component. Why: A N/A Spent value needs a small inline explanation of why there's no cycle to measure yet. How: This renders the shared "?" bubble with its own label text. */ }
+															>?</InfTipCom>{ /* What: Info Tip Component. Why: An N/A Spent value needs a small inline explanation of why there's no cycle to measure yet. How: This renders the shared "?" bubble with its own label text. */ }
 
 
 														</span>

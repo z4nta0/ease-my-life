@@ -2467,7 +2467,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 
 						<button className={ cssModObj.touSkiBut }>Skip</button>{ /* What: Tour Skip Button Element. Why: This is the measurer's own inert copy of the real Skip button. How: This has no onClick, since the measurer is never actually interactive. */ }
 
-						{ curSteObj.bacBoo && <button className={ cssModObj.touBacBut }>&lsaquo; Back</button> }{ /* What: Tour Back Button Element. Why: Only a step that opts in via `bacBoo` shows this. How: This is the measurer's own inert copy of the real Back button. */ }
+						{ curSteObj.bacBoo && <button className={ cssModObj.touBacBut }>‹ Back</button> }{ /* What: Tour Back Button Element. Why: Only a step that opts in via `bacBoo` shows this. How: This is the measurer's own inert copy of the real Back button. */ }
 
 
 					</div>
@@ -2619,7 +2619,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 										className={ cssModObj.touBacBut }
 
 										onClick={ bacSteFun }
-									>&lsaquo; Back</button> // What: Tour Back Button Element. Why: Back reverses to the previous step. How: This calls bacSteFun on click.
+									>‹ Back</button> // What: Tour Back Button Element. Why: Back reverses to the previous step. How: This calls bacSteFun on click.
 
 
 								) }

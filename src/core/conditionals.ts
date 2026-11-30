@@ -321,7 +321,7 @@ function resDayFun ( conAllArr : ConRcdTyp[] | null | undefined ) : Record< stri
  * @summary
  * Rolls a TARGET number of charge/discharge cycles uniformly within
  * the conditional's own [soonest, latest] day range (derived from
- * easeMin/easeMax the same way the picker editor's own Soonest/Latest
+ * easeMin/easeMax the same way the picker editor's own "Soonest"/"Latest"
  * labels are, threshold/easeMax and threshold/easeMin), then returns
  * a FIXED step (threshold/N) sized so the cycle resolves in exactly N
  * cycles, giving every duration in the range equal odds. This mirrors
