@@ -109,7 +109,7 @@ test( 'a pool item can be edited and deleted', async ( { page : curPagObj } ) =>
 
 	// #region Pool Item Rename
 
-	const ediButLoc = curPagObj.locator( `${ POO_DIV_STR } [aria-label^="Edit "]` ).first(); // What: Edit Button Locator. Why: The first pool item is edited. How: This finds its Edit button.
+	const ediButLoc = curPagObj.locator( `${ POO_DIV_STR } [aria-label^="Edit "]` ).first(); // What: Edit Button Locator. Why: The first pool item is edited. How: This finds its "Edit" button.
 
 
 	await ediButLoc.click(); // What: Editor Open Call. Why: Renaming happens in the editor. How: This opens it.

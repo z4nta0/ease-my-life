@@ -46,7 +46,7 @@ import type { ReactNode } from 'react'; // What: React Node. Why: Each nav targe
  * as ONB_EPT_ARR's own pagStr field.
  *
  * Each entry holds content only (selStr/titStr/bodEle), no navigation
- * (priStr/bacBoo/runFun), since a guided tour needs Back/Next/Skip and a
+ * (priStr/bacBoo/runFun), since a guided tour needs "Back"/"Next"/"Skip" and a
  * plain help overlay won't. Consumers that need tour-flow-specific
  * framing (e.g. "let's explore this page now") append that themselves rather
  * than have it forced into the shared text; see the steps in

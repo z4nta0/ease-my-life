@@ -129,7 +129,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 
 
 		ideStr    : 'conditionalsManager',
-		padYcoNum : 0, // padYcoNum:0, .catHeaHed has no border/gap of its own below it, but .catBodDiv (wrapping the Add button and every row) sits directly against it with only a hairline border, same zero-gap stacking as the rest of this card. The roughly 19px flex gap above the conCatSec section itself (from .tabPagDiv) easily absorbs losing the default pad on that side too.
+		padYcoNum : 0, // padYcoNum:0, .catHeaHed has no border/gap of its own below it, but .catBodDiv (wrapping the "Add" button and every row) sits directly against it with only a hairline border, same zero-gap stacking as the rest of this card. The roughly 19px flex gap above the conCatSec section itself (from .tabPagDiv) easily absorbs losing the default pad on that side too.
 		selStr    : '[data-element-name-hook~="conCatSec"] [data-element-name-hook~="catHeaHed"]',
 		titStr    : 'Conditionals',
 

@@ -69,7 +69,7 @@ type FbcProTyp = { isaDisBoo : boolean, labTexStr : string, onFilActFun : () => 
 function FilButCom ( { isaDisBoo, labTexStr, onFilActFun } : FbcProTyp ) : React.JSX.Element {
 
 
-	const [ spiAniBoo, setSpiAniBoo ] = React.useState( false ); // What: Spin Animate Boolean And Setter. Why: The refresh icon's own spin is purely decorative feedback, layered on top of the real Fill/Refill action. How: This is started on a live click (unless reduced motion) and cleared once the CSS spin animation finishes.
+	const [ spiAniBoo, setSpiAniBoo ] = React.useState( false ); // What: Spin Animate Boolean And Setter. Why: The refresh icon's own spin is purely decorative feedback, layered on top of the real "Fill"/"Refill" action. How: This is started on a live click (unless reduced motion) and cleared once the CSS spin animation finishes.
 
 
 
@@ -95,7 +95,7 @@ function FilButCom ( { isaDisBoo, labTexStr, onFilActFun } : FbcProTyp ) : React
 
 
 
-				onFilActFun(); // What: On Fill Action Call. Why: This is the actual Fill/Refill action the caller owns. How: This invokes the passed-in onFilActFun handler unconditionally once the guards above pass.
+				onFilActFun(); // What: On Fill Action Call. Why: This is the actual "Fill"/"Refill" action the caller owns. How: This invokes the passed-in onFilActFun handler unconditionally once the guards above pass.
 
 
 			} }

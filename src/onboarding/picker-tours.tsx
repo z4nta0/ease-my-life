@@ -273,7 +273,7 @@ const PIC_SAM_OBJ = Object.fromEntries( ONB_ASP_ARR.map( ( curPicObj ) => [ curP
 const BOO_STE_OBJ = { // What: Boost Step Object. Why: This step highlights the item editor's own Boost row. How: This is spread as-is into a Dynamic sample's own steObjArr below.
 
 
-	bacBoo : true,                                                                                       // What: Back Boolean. Why: The user should always be able to return to the previous, Weight step. How: GuiTouCom shows its own Back button whenever this is true.
+	bacBoo : true,                                                                                       // What: Back Boolean. Why: The user should always be able to return to the previous, Weight step. How: GuiTouCom shows its own "Back" button whenever this is true.
 	priStr : 'Next',                                                                                     // What: Primary String. Why: This step's own coach card needs a label for its main action button. How: GuiTouCom renders this as the button's own visible text.
 	resBoo : false,                                                                                      // What: Resumable Boolean. Why: This step's own target only exists because earlier clicks already opened the form, its Items sub-step, and this item's own inline editor, which a reload does not survive. How: GuiTouCom's own resume-persist effect never checkpoints a step whose resBoo is false.
 	selStr : '[data-element-name-hook~="iteAddDiv"] [data-element-name-hook~="ediRowDiv"]:nth-child(2)', // What: Selector String. Why: This step highlights the Boost row, only present for Dynamic samples. How: GuiTouCom spotlights whatever this selector matches.
@@ -312,11 +312,11 @@ const BOO_STE_OBJ = { // What: Boost Step Object. Why: This step highlights the 
 const CRE_STE_OBJ = { // What: Create Step Object. Why: This step highlights the form's own real "Create Picker" button. How: This is spread as-is into every picker's own steObjArr below.
 
 
-	bacBoo : true,                                    // What: Back Boolean. Why: The user should always be able to return to the previous, Save step. How: GuiTouCom shows its own Back button whenever this is true.
+	bacBoo : true,                                    // What: Back Boolean. Why: The user should always be able to return to the previous, Save step. How: GuiTouCom shows its own "Back" button whenever this is true.
 	cirBoo : true,                                    // What: Click-Is-Required Boolean. Why: The real click both creates the picker and ends the tour, so the tour must not advance on its own before that click happens. How: GuiTouCom disables Next and only advances once the real target is clicked.
 	priStr : 'Done',                                  // What: Primary String. Why: This is every picker tutorial's own last step, so its main action finishes the tour instead of advancing. How: GuiTouCom reads a 'Done' priStr as the signal to call onFinTouFun instead of moving to a next step.
 	resBoo : false,                                   // What: Resumable Boolean. Why: This step's own target only exists because earlier clicks already opened the form, which a reload does not survive. How: GuiTouCom's own resume-persist effect never checkpoints a step whose resBoo is false.
-	selStr : '[data-element-name-hook~="forCreBut"]', // What: Selector String. Why: This step highlights the real Create Picker button. How: GuiTouCom spotlights whatever this selector matches.
+	selStr : '[data-element-name-hook~="forCreBut"]', // What: Selector String. Why: This step highlights the real "Create Picker" button. How: GuiTouCom spotlights whatever this selector matches.
 	tabStr : 'picker',                                // What: Tab String. Why: GuiTouCom needs to know which app tab this step's own target lives on. How: This is read by GuiTouCom's own tab-sync effect.
 	titStr : 'Create this picker',                    // What: Title String. Why: This step's own coach card needs a heading naming what it does. How: GuiTouCom renders this as the step's own heading text.
 
@@ -332,7 +332,7 @@ const CRE_STE_OBJ = { // What: Create Step Object. Why: This step highlights the
 const GRO_STE_OBJ = { // What: Group Step Object. Why: This step highlights the create-picker form's own Group field, the second forFieDiv right after Name. How: This is spread as-is into every picker's own steObjArr below.
 
 
-	bacBoo : true,                // What: Back Boolean. Why: The user should always be able to return to the previous, Name step. How: GuiTouCom shows its own Back button whenever this is true.
+	bacBoo : true,                // What: Back Boolean. Why: The user should always be able to return to the previous, Name step. How: GuiTouCom shows its own "Back" button whenever this is true.
 	priStr : 'Next',              // What: Primary String. Why: This step's own coach card needs a label for its main action button. How: GuiTouCom renders this as the button's own visible text.
 	resBoo : false,               // What: Resumable Boolean. Why: This step's own target only exists because Step 2's own click already opened the form, which a reload does not survive. How: GuiTouCom's own resume-persist effect never checkpoints a step whose resBoo is false.
 	tabStr : 'picker',            // What: Tab String. Why: GuiTouCom needs to know which app tab this step's own target lives on. How: This is read by GuiTouCom's own tab-sync effect.
@@ -388,7 +388,7 @@ const GRO_STE_OBJ = { // What: Group Step Object. Why: This step highlights the 
 const ITE_STE_OBJ = { // What: Items Step Object. Why: This step highlights the "Add Items" button that advances the form to its Items sub-step. How: This is spread as-is into every picker's own steObjArr below.
 
 
-	bacBoo : true,                                    // What: Back Boolean. Why: The user should always be able to return to the previous, mode-selection step. How: GuiTouCom shows its own Back button whenever this is true.
+	bacBoo : true,                                    // What: Back Boolean. Why: The user should always be able to return to the previous, mode-selection step. How: GuiTouCom shows its own "Back" button whenever this is true.
 	cirBoo : true,                                    // What: Click-Is-Required Boolean. Why: The click itself is the thing being taught, not just a gate. How: GuiTouCom disables Next and only advances once the real target is clicked.
 	priStr : 'Next',                                  // What: Primary String. Why: This step's own coach card needs a label for its main action button. How: GuiTouCom renders this as the button's own visible text.
 	resBoo : false,                                   // What: Resumable Boolean. Why: This step's own target only exists because Step 2's own click already opened the form, which a reload does not survive. How: GuiTouCom's own resume-persist effect never checkpoints a step whose resBoo is false.
@@ -440,7 +440,7 @@ const ITE_STE_OBJ = { // What: Items Step Object. Why: This step highlights the 
 const NAM_STE_OBJ = { // What: Name Step Object. Why: This step highlights the create-picker form's own Name field. How: This is spread as-is into every picker's own steObjArr below.
 
 
-	bacBoo : true,             // What: Back Boolean. Why: The user should always be able to return to the previous, "Add New Picker" step. How: GuiTouCom shows its own Back button whenever this is true.
+	bacBoo : true,             // What: Back Boolean. Why: The user should always be able to return to the previous, "Add New Picker" step. How: GuiTouCom shows its own "Back" button whenever this is true.
 	priStr : 'Next',           // What: Primary String. Why: This step's own coach card needs a label for its main action button. How: GuiTouCom renders this as the button's own visible text.
 	resBoo : false,            // What: Resumable Boolean. Why: This step's own target only exists because Step 2's own click already opened the form, which a reload does not survive. How: GuiTouCom's own resume-persist effect never checkpoints a step whose resBoo is false.
 	tabStr : 'picker',         // What: Tab String. Why: GuiTouCom needs to know which app tab this step's own target lives on. How: This is read by GuiTouCom's own tab-sync effect.
@@ -478,7 +478,7 @@ const NAM_STE_OBJ = { // What: Name Step Object. Why: This step highlights the c
 const NAV_STE_OBJ = { // What: Nav Step Object. Why: Every picker tutorial's own Step 1 is this exact same step, highlighting the real Pickers nav button. How: This is spread as-is into every picker's own steObjArr below.
 
 
-	bacBoo : false,                            // What: Back Boolean. Why: This is every picker tutorial's own very first step, so there is nothing to go back to. How: GuiTouCom hides its own Back button whenever this is false.
+	bacBoo : false,                            // What: Back Boolean. Why: This is every picker tutorial's own very first step, so there is nothing to go back to. How: GuiTouCom hides its own "Back" button whenever this is false.
 	cirBoo : true,                             // What: Click-Is-Required Boolean. Why: The click itself is the thing being taught, not just a gate. How: GuiTouCom disables Next and only advances once the real target is clicked.
 	priStr : 'Next',                           // What: Primary String. Why: This step's own coach card needs a label for its main action button. How: GuiTouCom renders this as the button's own visible text.
 	selStr : '[data-tab-button-key="picker"]', // What: Selector String. Why: This step highlights the real Pickers nav button. How: GuiTouCom spotlights whatever this selector matches.
@@ -500,7 +500,7 @@ const NAV_STE_OBJ = { // What: Nav Step Object. Why: Every picker tutorial's own
  * SAV_STE_OBJ = Save Step Object
  *
  * @summary
- * Highlights the item editor's own Save button, found by its iteSavBut hook
+ * Highlights the item editor's own "Save" button, found by its iteSavBut hook
  * (see EntEdiCom in ui/entry-editor.tsx). cirBoo since this closes the editor
  * for good, the same real-interface-teaching pattern as
  * buiNewFun/ITE_STE_OBJ/buiAddFun.
@@ -509,14 +509,14 @@ const NAV_STE_OBJ = { // What: Nav Step Object. Why: Every picker tutorial's own
  *
 */
 
-const SAV_STE_OBJ = { // What: Save Step Object. Why: This step highlights the item editor's own Save button. How: This is spread as-is into every picker's own steObjArr below.
+const SAV_STE_OBJ = { // What: Save Step Object. Why: This step highlights the item editor's own "Save" button. How: This is spread as-is into every picker's own steObjArr below.
 
 
-	bacBoo : true,                                    // What: Back Boolean. Why: The user should always be able to return to the previous step. How: GuiTouCom shows its own Back button whenever this is true.
+	bacBoo : true,                                    // What: Back Boolean. Why: The user should always be able to return to the previous step. How: GuiTouCom shows its own "Back" button whenever this is true.
 	cirBoo : true,                                    // What: Click-Is-Required Boolean. Why: The click itself is the thing being taught, not just a gate. How: GuiTouCom disables Next and only advances once the real target is clicked.
 	priStr : 'Next',                                  // What: Primary String. Why: This step's own coach card needs a label for its main action button. How: GuiTouCom renders this as the button's own visible text.
 	resBoo : false,                                   // What: Resumable Boolean. Why: This step's own target only exists because earlier clicks already opened the form, its Items sub-step, and this item's own inline editor, which a reload does not survive. How: GuiTouCom's own resume-persist effect never checkpoints a step whose resBoo is false.
-	selStr : '[data-element-name-hook~="iteSavBut"]', // What: Selector String. Why: This step highlights the real Save button. How: GuiTouCom spotlights whatever this selector matches.
+	selStr : '[data-element-name-hook~="iteSavBut"]', // What: Selector String. Why: This step highlights the real "Save" button. How: GuiTouCom spotlights whatever this selector matches.
 	tabStr : 'picker',                                // What: Tab String. Why: GuiTouCom needs to know which app tab this step's own target lives on. How: This is read by GuiTouCom's own tab-sync effect.
 	titStr : 'Save this picker item',                 // What: Title String. Why: This step's own coach card needs a heading naming what it does. How: GuiTouCom renders this as the step's own heading text.
 
@@ -552,7 +552,7 @@ const SAV_STE_OBJ = { // What: Save Step Object. Why: This step highlights the i
 const WEI_STE_OBJ = { // What: Weight Step Object. Why: This step highlights the item editor's own Weight stepper row. How: This is spread as-is into a Weighted/Dynamic sample's own steObjArr below.
 
 
-	bacBoo : true,                                                                                      // What: Back Boolean. Why: The user should always be able to return to the previous, name-input step. How: GuiTouCom shows its own Back button whenever this is true.
+	bacBoo : true,                                                                                      // What: Back Boolean. Why: The user should always be able to return to the previous, name-input step. How: GuiTouCom shows its own "Back" button whenever this is true.
 	priStr : 'Next',                                                                                    // What: Primary String. Why: This step's own coach card needs a label for its main action button. How: GuiTouCom renders this as the button's own visible text.
 	resBoo : false,                                                                                     // What: Resumable Boolean. Why: This step's own target only exists because earlier clicks already opened the form, its Items sub-step, and this item's own inline editor, which a reload does not survive. How: GuiTouCom's own resume-persist effect never checkpoints a step whose resBoo is false.
 	selStr : '[data-element-name-hook~="iteAddDiv"] [data-element-name-hook~="ediRowDiv"]:first-child', // What: Selector String. Why: This step highlights the Weight stepper row, only present for Weighted/Dynamic samples. How: GuiTouCom spotlights whatever this selector matches.
@@ -605,7 +605,7 @@ const WEI_STE_OBJ = { // What: Weight Step Object. Why: This step highlights the
 const buiAddFun = ( picIdeStr : string ) : TouSteTyp => ({ // What: Build Add Function. Why: This builds the step that highlights the real "+ Add Item" button and stages this item's own prefill data. How: This returns a step object whose runFun() publishes picCopObj's own item fields onto the shared bus.
 
 
-	bacBoo : true,                                    // What: Back Boolean. Why: The user should always be able to return to the previous, "Add Items" step. How: GuiTouCom shows its own Back button whenever this is true.
+	bacBoo : true,                                    // What: Back Boolean. Why: The user should always be able to return to the previous, "Add Items" step. How: GuiTouCom shows its own "Back" button whenever this is true.
 	cirBoo : true,                                    // What: Click-Is-Required Boolean. Why: The click itself is the thing being taught, not just a gate. How: GuiTouCom disables Next and only advances once the real target is clicked.
 	priStr : 'Next',                                  // What: Primary String. Why: This step's own coach card needs a label for its main action button. How: GuiTouCom renders this as the button's own visible text.
 	resBoo : false,                                   // What: Resumable Boolean. Why: This step's own target only exists because earlier clicks already opened the form and its Items sub-step, which a reload does not survive. How: GuiTouCom's own resume-persist effect never checkpoints a step whose resBoo is false.
@@ -668,7 +668,7 @@ const buiAddFun = ( picIdeStr : string ) : TouSteTyp => ({ // What: Build Add Fu
 const buiLatFun = ( picIdeStr : string ) : TouSteTyp => ({ // What: Build Latest Function. Why: This builds the step that highlights the item editor's own Latest/Longest row, the second .ediRowDiv right after Soonest/Shortest, same mode gating and per-picker override as buiSooFun below. How: This returns a step object whose bodEle reads picIdeStr's own picCopObj, falling back to DEF_LAT_ELE.
 
 
-	bacBoo : true,                                                                                       // What: Back Boolean. Why: The user should always be able to return to the previous, Soonest/Shortest step. How: GuiTouCom shows its own Back button whenever this is true.
+	bacBoo : true,                                                                                       // What: Back Boolean. Why: The user should always be able to return to the previous, Soonest/Shortest step. How: GuiTouCom shows its own "Back" button whenever this is true.
 	priStr : 'Next',                                                                                     // What: Primary String. Why: This step's own coach card needs a label for its main action button. How: GuiTouCom renders this as the button's own visible text.
 	resBoo : false,                                                                                      // What: Resumable Boolean. Why: This step's own target only exists because earlier clicks already opened the form, its Items sub-step, and this item's own inline editor, which a reload does not survive. How: GuiTouCom's own resume-persist effect never checkpoints a step whose resBoo is false.
 	selStr : '[data-element-name-hook~="iteAddDiv"] [data-element-name-hook~="ediRowDiv"]:nth-child(2)', // What: Selector String. Why: This step highlights the Latest/Longest row, only present for ease-mode samples. How: GuiTouCom spotlights whatever this selector matches.
@@ -724,7 +724,7 @@ const buiLatFun = ( picIdeStr : string ) : TouSteTyp => ({ // What: Build Latest
 const buiModFun = ( picIdeStr : string ) : TouSteTyp => ({ // What: Build Mode Function. Why: This builds the mode-selection step, scoped to only this sample's own mode option. How: This returns a step object whose own selector is built from PIC_SAM_OBJ's own mode field.
 
 
-	bacBoo : true,                   // What: Back Boolean. Why: The user should always be able to return to the previous, Group step. How: GuiTouCom shows its own Back button whenever this is true.
+	bacBoo : true,                   // What: Back Boolean. Why: The user should always be able to return to the previous, Group step. How: GuiTouCom shows its own "Back" button whenever this is true.
 	catBoo : true,                   // What: Coach-At-Top Boolean. Why: A mode option's own 2-paragraph description can be tall enough to rival a short mobile viewport's whole height. How: GuiTouCom skips its own reserve-space math for this step and gives it a precise initial scroll target instead.
 	priStr : 'Next',                 // What: Primary String. Why: This step's own coach card needs a label for its main action button. How: GuiTouCom renders this as the button's own visible text.
 	resBoo : false,                  // What: Resumable Boolean. Why: This step's own target only exists because Step 2's own click already opened the form, which a reload does not survive. How: GuiTouCom's own resume-persist effect never checkpoints a step whose resBoo is false.
@@ -768,7 +768,7 @@ const buiModFun = ( picIdeStr : string ) : TouSteTyp => ({ // What: Build Mode F
 const buiNamFun = ( picIdeStr : string ) : TouSteTyp => ({ // What: Build Name Function. Why: This builds the step that highlights the item editor's own name input. How: This returns a step object whose bodEle reads picIdeStr's own picCopObj, falling back to DEF_NAM_ELE.
 
 
-	bacBoo : true,                                                                          // What: Back Boolean. Why: The user should always be able to return to the previous, "Add Item" step. How: GuiTouCom shows its own Back button whenever this is true.
+	bacBoo : true,                                                                          // What: Back Boolean. Why: The user should always be able to return to the previous, "Add Item" step. How: GuiTouCom shows its own "Back" button whenever this is true.
 	priStr : 'Next',                                                                        // What: Primary String. Why: This step's own coach card needs a label for its main action button. How: GuiTouCom renders this as the button's own visible text.
 	resBoo : false,                                                                         // What: Resumable Boolean. Why: This step's own target only exists because earlier clicks already opened the form, its Items sub-step, and this item's own inline editor, which a reload does not survive. How: GuiTouCom's own resume-persist effect never checkpoints a step whose resBoo is false.
 	selStr : '[data-element-name-hook~="iteAddDiv"] [data-element-name-hook~="rowNamInp"]', // What: Selector String. Why: This step highlights the item name input inside the inline editor, scoped under iteAddDiv since the same hook is reused (mutually exclusively at render time) by the existing-picker "add item" flow elsewhere on this tab. How: GuiTouCom spotlights whatever this selector matches.
@@ -829,7 +829,7 @@ const buiNamFun = ( picIdeStr : string ) : TouSteTyp => ({ // What: Build Name F
 const buiNewFun = ( picIdeStr : string, staAppObj : StaAppTyp ) : TouSteTyp => ({ // What: Build New Function. Why: This builds Step 2, the step that highlights the real "+ Add New Picker" tab and stages this sample's own prefill data. How: This returns a step object whose runFun() publishes picIdeStr's own template onto the shared bus before the real click opens the create-picker form.
 
 
-	bacBoo : true,                                                                                // What: Back Boolean. Why: The user should always be able to return to the previous, Pickers-nav step. How: GuiTouCom shows its own Back button whenever this is true.
+	bacBoo : true,                                                                                // What: Back Boolean. Why: The user should always be able to return to the previous, Pickers-nav step. How: GuiTouCom shows its own "Back" button whenever this is true.
 	cirBoo : true,                                                                                // What: Click-Is-Required Boolean. Why: The click itself is the thing being taught, not just a gate. How: GuiTouCom disables Next and only advances once the real target is clicked.
 	priStr : 'Next',                                                                              // What: Primary String. Why: This step's own coach card needs a label for its main action button. How: GuiTouCom renders this as the button's own visible text.
 	selStr : ':is([data-element-name-hook~="picAddBut"], [data-element-name-hook~="picAddSpa"])', // What: Selector String. Why: This step highlights the real "+ Add New Picker" tab. How: GuiTouCom spotlights whatever this selector matches.
@@ -900,7 +900,7 @@ const buiNewFun = ( picIdeStr : string, staAppObj : StaAppTyp ) : TouSteTyp => (
 const buiSooFun = ( picIdeStr : string ) : TouSteTyp => ({ // What: Build Soonest Function. Why: This builds the step that highlights the item editor's own Soonest/Shortest row. How: This returns a step object whose bodEle reads picIdeStr's own picCopObj, falling back to DEF_SOO_ELE.
 
 
-	bacBoo : true,                                                                                      // What: Back Boolean. Why: The user should always be able to return to the previous, name-input step. How: GuiTouCom shows its own Back button whenever this is true.
+	bacBoo : true,                                                                                      // What: Back Boolean. Why: The user should always be able to return to the previous, name-input step. How: GuiTouCom shows its own "Back" button whenever this is true.
 	priStr : 'Next',                                                                                    // What: Primary String. Why: This step's own coach card needs a label for its main action button. How: GuiTouCom renders this as the button's own visible text.
 	resBoo : false,                                                                                     // What: Resumable Boolean. Why: This step's own target only exists because earlier clicks already opened the form, its Items sub-step, and this item's own inline editor, which a reload does not survive. How: GuiTouCom's own resume-persist effect never checkpoints a step whose resBoo is false.
 	selStr : '[data-element-name-hook~="iteAddDiv"] [data-element-name-hook~="ediRowDiv"]:first-child', // What: Selector String. Why: This step highlights the Soonest/Shortest row, only present for ease-mode samples. How: GuiTouCom spotlights whatever this selector matches.
@@ -1083,7 +1083,7 @@ function PicTouCom ( { actIdeStr, actStoObj, onCloTouFun, picIdeStr, selTabFun, 
 		...( isaEasBoo ? [ buiSooFun( picIdeStr ), buiLatFun( picIdeStr ) ] : [] ), // What: Ease Steps Spread. Why: The Soonest/Latest steps only apply to Ease Up/Ease Down samples. How: This spreads in buiSooFun's/buiLatFun's own step objects when isaEasBoo is true, otherwise an empty array.
 		...( useWeiBoo ? [ WEI_STE_OBJ ] : [] ),                                    // What: Weight Step Spread. Why: The Weight step only applies to Weighted/Dynamic samples. How: This spreads in WEI_STE_OBJ when useWeiBoo is true, otherwise an empty array.
 		...( isaDynBoo ? [ BOO_STE_OBJ ] : [] ),                                    // What: Boost Step Spread. Why: The Boost step only applies to Dynamic samples. How: This spreads in BOO_STE_OBJ when isaDynBoo is true, otherwise an empty array.
-		SAV_STE_OBJ,                                                                // What: Save Step Object. Why: This step highlights the item editor's own Save button. How: This is inserted as steObjArr's own next entry.
+		SAV_STE_OBJ,                                                                // What: Save Step Object. Why: This step highlights the item editor's own "Save" button. How: This is inserted as steObjArr's own next entry.
 		CRE_STE_OBJ                                                                 // What: Create Step Object. Why: This step highlights the form's own real "Create Picker" button. How: This is inserted as steObjArr's own final entry.
 
 
@@ -1118,7 +1118,7 @@ function PicTouCom ( { actIdeStr, actStoObj, onCloTouFun, picIdeStr, selTabFun, 
 
 				}
 
-				else if ( tarSteNum === 6 ) { // What: Item Editor Cancel Check. Why: Backing from buiNamFun's own step to buiAddFun's own step must close the inline item editor that buiAddFun's click opened, which is also a one-way transition (no toggle); "Cancel" is the only real-DOM way to close it back to the bare "+ Add Item" button from outside. How: This clicks the item editor's own Cancel button, same reasoning as the tarSteNum === 5 branch above.
+				else if ( tarSteNum === 6 ) { // What: Item Editor Cancel Check. Why: Backing from buiNamFun's own step to buiAddFun's own step must close the inline item editor that buiAddFun's click opened, which is also a one-way transition (no toggle); "Cancel" is the only real-DOM way to close it back to the bare "+ Add Item" button from outside. How: This clicks the item editor's own "Cancel" button, same reasoning as the tarSteNum === 5 branch above.
 
 
 					const canButEle = document.querySelector< HTMLElement >( '[data-element-name-hook~="iteCanBut"]' ); // What: Cancel Button Element. Why: This is the real control that closes the inline item editor back to buiAddFun's own step. How: This looks it up fresh, since it may not exist outside an open item editor.

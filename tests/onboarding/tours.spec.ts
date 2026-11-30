@@ -410,7 +410,7 @@ const runTouFun = async ( curPagObj : Page, touNamStr : string ) : Promise< void
  *
  * @param curPagObj - Current Page Object: The page showing the launchers.
  * @param butSelStr - Button Selector String: Matches the unplayed
- *                    launchers' Start buttons.
+ *                    launchers' "Start" buttons.
  *
  * @returns A promise that settles once the tour has ended back on Today, with
  *          no value.

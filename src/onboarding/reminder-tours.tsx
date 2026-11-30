@@ -57,7 +57,7 @@ const FIR_PAR_ELE = <>Reminders can be thought of as <b>what a normal task would
 const NAM_STE_OBJ = { // What: Name Step Object. Why: Both tour variants share this exact step, highlighting the real name input right after Step 1's click opens the form. How: This is included as-is in both variants' own steObjArr below; resBoo stays false since its own target only exists once the add-reminder form is already open, which a reload does not survive.
 
 
-	bacBoo : true,                                          // What: Back Boolean. Why: The user should always be able to return to the previous, "click the +" step. How: GuiTouCom shows its own Back button whenever this is true.
+	bacBoo : true,                                          // What: Back Boolean. Why: The user should always be able to return to the previous, "click the +" step. How: GuiTouCom shows its own "Back" button whenever this is true.
 	priStr : 'Next',                                        // What: Primary String. Why: This step's own coach card needs a label for its main action button. How: GuiTouCom renders this as the button's own visible text.
 	resBoo : false,                                         // What: Resumable Boolean. Why: This step's own target only exists because Step 1's click already opened the form, which a reload does not survive. How: GuiTouCom's own resume-persist effect never checkpoints a step whose resBoo is false.
 	selStr : '[data-element-name-hook~="remFieDiv"] input', // What: Selector String. Why: This step highlights the real name input inside the now-open add-reminder form. How: GuiTouCom spotlights whatever this selector matches.
@@ -193,7 +193,7 @@ const REP_COP_OBJ : Record< string, { leaStr : string, pluBoo? : boolean, taiStr
 const REP_STE_OBJ = { // What: Repeat Step Object. Why: The recurring tour's own Step 3 needs a single combined highlight over every non-"Once" Repeat pill. How: This is included as-is in the recurring varKeyStr's own steObjArr below.
 
 
-	bacBoo : true,                        // What: Back Boolean. Why: The user should always be able to return to the previous, name-input step. How: GuiTouCom shows its own Back button whenever this is true.
+	bacBoo : true,                        // What: Back Boolean. Why: The user should always be able to return to the previous, name-input step. How: GuiTouCom shows its own "Back" button whenever this is true.
 	priStr : 'Next',                      // What: Primary String. Why: This step's own coach card needs a label for its main action button. How: GuiTouCom renders this as the button's own visible text.
 	resBoo : false,                       // What: Resumable Boolean. Why: This step's own target only exists because the add-reminder form is already open, which a reload does not survive. How: GuiTouCom's own resume-persist effect never checkpoints a step whose resBoo is false.
 	tabStr : 'today',                     // What: Tab String. Why: GuiTouCom needs to know which app tab this step's own target lives on. How: This is read by GuiTouCom's own tab-sync effect.
@@ -293,7 +293,7 @@ const buiAddFun = ( varKeyStr : string, staAppObj : StaAppTyp ) : TouSteTyp => {
 	return { // What: Step Object Return. Why: GuiTouCom needs this step's own selector, copy, and side effect. How: This returns the plain step object read by RemTouCom's own steObjArr below.
 
 
-		bacBoo : false,                                                                               // What: Back Boolean. Why: This is the tour's very first step, so there is nothing to go back to. How: GuiTouCom hides its own Back button whenever this is false.
+		bacBoo : false,                                                                               // What: Back Boolean. Why: This is the tour's very first step, so there is nothing to go back to. How: GuiTouCom hides its own "Back" button whenever this is false.
 		cirBoo : true,                                                                                // What: Click-Is-Required Boolean. Why: The click itself is the thing being taught, not just a gate. How: GuiTouCom disables Next and only advances once the real target is clicked.
 		priStr : 'Next',                                                                              // What: Primary String. Why: This step's own coach card needs a label for its main action button. How: GuiTouCom renders this as the button's own visible text.
 		selStr : ':is([data-element-name-hook~="remAddBut"], [data-element-name-hook~="remAddSpa"])', // What: Selector String. Why: This step highlights the real "+" button that opens the add-reminder form. How: GuiTouCom spotlights whatever this selector matches.
@@ -374,7 +374,7 @@ const buiFreFun = ( repValStr : string | null | undefined ) : TouSteTyp => { // 
 	return { // What: Step Object Return. Why: GuiTouCom needs this step's own selector, copy, and flags. How: This returns the plain step object read by RemTouCom's own steObjArr below.
 
 
-		bacBoo : true,                                                                          // What: Back Boolean. Why: The user should always be able to return to the previous, Repeat-pills step. How: GuiTouCom shows its own Back button whenever this is true.
+		bacBoo : true,                                                                          // What: Back Boolean. Why: The user should always be able to return to the previous, Repeat-pills step. How: GuiTouCom shows its own "Back" button whenever this is true.
 		catBoo : true,                                                                          // What: Coach-At-Top Boolean. Why: A revealed schedule control (the monthly or yearly one especially) can be tall enough to rival a short mobile viewport's whole height. How: GuiTouCom skips its own reserve-space math for this step and gives it a precise initial scroll target instead.
 		priStr : 'Next',                                                                        // What: Primary String. Why: This step's own coach card needs a label for its main action button. How: GuiTouCom renders this as the button's own visible text.
 		resBoo : false,                                                                         // What: Resumable Boolean. Why: This step's own target only exists because the add-reminder form is already open, which a reload does not survive. How: GuiTouCom's own resume-persist effect never checkpoints a step whose resBoo is false.
@@ -423,7 +423,7 @@ const buiFreFun = ( repValStr : string | null | undefined ) : TouSteTyp => { // 
 const buiSubFun = ( varKeyStr : string ) : TouSteTyp => ({ // What: Build Submit Function. Why: This builds both tours' shared closing step on the real "Add" button. How: This returns a step object whose body adds a recurrence-date note for the recurring varKeyStr.
 
 
-	bacBoo : true,                                                                          // What: Back Boolean. Why: The user should always be able to return to the previous step. How: GuiTouCom shows its own Back button whenever this is true.
+	bacBoo : true,                                                                          // What: Back Boolean. Why: The user should always be able to return to the previous step. How: GuiTouCom shows its own "Back" button whenever this is true.
 	cirBoo : true,                                                                          // What: Click-Is-Required Boolean. Why: The real click both saves the reminder and ends the tour, so the tour must not advance on its own before that click happens. How: GuiTouCom disables Next and only advances once the real target is clicked.
 	priStr : 'Done',                                                                        // What: Primary String. Why: This is both tours' own last step, so its main action finishes the tour instead of advancing. How: GuiTouCom reads a 'Done' priStr as the signal to call onFinTouFun instead of moving to a next step.
 	resBoo : false,                                                                         // What: Resumable Boolean. Why: This step's own target only exists because the add-reminder form is already open, which a reload does not survive. How: GuiTouCom's own resume-persist effect never checkpoints a step whose resBoo is false.
@@ -480,7 +480,7 @@ type RtcProTyp = { actStoObj : ActStoTyp, onCloForFun : () => void, onCloTouFun 
  * @param props.actStoObj   - Action Store Object: {@link useAppStaFun}
  * @param props.onCloForFun - On Close Form Function: Closes the real
  *                            add-reminder form on Today, like its own
- *                            Cancel button would.
+ *                            "Cancel" button would.
  * @param props.onCloTouFun - On Close Tour Function: Clears tab-today.tsx's
  *                            own minTouObj, ending this mount.
  * @param props.staAppObj   - State App Object: {@link useAppStaFun}
@@ -618,10 +618,10 @@ function RemTouCom ( { actStoObj, onCloForFun, onCloTouFun, staAppObj, varKeyStr
 
 			onBacTouFun={ ( tarSteNum ) => { if ( tarSteNum === 0 ) onCloForFun(); } } // What: On Back Tour Function. Why: Back to Step 1 re-highlights the "+" button, which toggles the add form open or closed. How: Closing it here keeps Step 1's own click meaning "open the form", instead of closing an already-open one.
 			onFinTouFun={ () => cloTouFun( 'finished' ) } // What: On Finish Tour Function. Why: This only fires from buiSubFun's own cirBoo, after the real click that saves the reminder has already reached the button's own handler. How: This deliberately does not touch the form, since closing it here would discard the save instead of letting it happen.
-			onSkiTouFun={ () => { // What: On Skip Tour Function. Why: Skip discards the in-progress form like its own Cancel button would. How: onCloForFun is a no-op if the form is not even open, for example Skip from Step 1.
+			onSkiTouFun={ () => { // What: On Skip Tour Function. Why: Skip discards the in-progress form like its own "Cancel" button would. How: onCloForFun is a no-op if the form is not even open, for example Skip from Step 1.
 
 
-				onCloForFun(); // What: Close Reminder Form Call. Why: A half-created reminder should not survive behind the scenes just because the user backed out via the tour instead of the form itself. How: This closes the add-reminder form like its own Cancel button would.
+				onCloForFun(); // What: Close Reminder Form Call. Why: A half-created reminder should not survive behind the scenes just because the user backed out via the tour instead of the form itself. How: This closes the add-reminder form like its own "Cancel" button would.
 
 				cloTouFun( 'skipped' ); // What: Close Tour Call. Why: This funnels Skip through the same cleanup the tour's finish uses. How: This clears the bus prefill, updates the checklist to 'skipped', and calls onCloTouFun.
 

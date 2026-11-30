@@ -317,7 +317,7 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 
 	// #region Delete Confirm
 
-	const [ conDelBoo, setConDelBoo ] = React.useState( false ); // What: Confirm Delete Boolean And Setter. Why: Delete is confirm-gated, morphing the footer into a Delete/Cancel prompt instead of firing immediately. How: This toggles between the plain footer and the confirm prompt below.
+	const [ conDelBoo, setConDelBoo ] = React.useState( false ); // What: Confirm Delete Boolean And Setter. Why: Delete is confirm-gated, morphing the footer into a "Delete"/"Cancel" prompt instead of firing immediately. How: This toggles between the plain footer and the confirm prompt below.
 
 	const minIteBoo = iteCouNum != null && iteCouNum <= 2; // What: Minimum Item Boolean. Why: A picker needs at least 2 items for a pick to be a real choice, so this one must be refused if deleting it would drop below that; iteCouNum is the picker's CURRENT total including this item, and a caller that never wires it up (undefined) is treated as unrestricted rather than silently blocking. How: This is true only when iteCouNum is actually known and already at or under 2.
 
@@ -820,14 +820,14 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 				>{ /* What: Editor Footer Div Element. Why: This is the normal footer, holding an optional "Delete" button (suppressed for a brand-new item) plus the "Cancel"/"Save" actions. A parent can hide the "Delete" button by setting --ent-del-dis, which this footer hands to ButBasCom's danger variant. How: This renders "Delete" (plain, or InfTipCom-wrapped and disabled while minIteBoo) unless isaNewBoo, then the "Cancel"/"Save" pair. Its data-element-name-hook is read by help mode. */ }
 
 
-					{ !isaNewBoo && ( minIteBoo ? ( // What: Delete Visibility Check. Why: A brand-new item has nothing to delete yet, only to discard via Cancel/implicit-close; an existing item at the 2-item floor gets a disabled, explained Delete instead of a working one. How: This hides Delete for a new item, and otherwise shows the blocked-delete tip while minIteBoo holds, or the real Delete button.
+					{ !isaNewBoo && ( minIteBoo ? ( // What: Delete Visibility Check. Why: A brand-new item has nothing to delete yet, only to discard via Cancel/implicit-close; an existing item at the 2-item floor gets a disabled, explained Delete instead of a working one. How: This hides Delete for a new item, and otherwise shows the blocked-delete tip while minIteBoo holds, or the real "Delete" button.
 
 
 						<InfTipCom
 							className={ cssModObj.delTipSpa }
 
 							labTexStr='Pickers require at least 2 items in their list, you need to add another item first or delete the entire picker instead.'
-						>{ /* What: Info Tip Component. Why: A blocked delete still needs to explain itself on hover/tap, not just silently refuse. How: This wraps the disabled Delete button with the fixed floor-explanation text. */ }
+						>{ /* What: Info Tip Component. Why: A blocked delete still needs to explain itself on hover/tap, not just silently refuse. How: This wraps the disabled "Delete" button with the fixed floor-explanation text. */ }
 
 
 							<ButBasCom
@@ -843,7 +843,7 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 						</InfTipCom>
 
 
-					) : ( // What: Working Delete Branch. Why: With more than 2 items in the pool, or no count given, a real working Delete button belongs here instead. How: This renders the else branch, taken while minIteBoo is false.
+					) : ( // What: Working Delete Branch. Why: With more than 2 items in the pool, or no count given, a real working "Delete" button belongs here instead. How: This renders the else branch, taken while minIteBoo is false.
 
 
 						<ButBasCom

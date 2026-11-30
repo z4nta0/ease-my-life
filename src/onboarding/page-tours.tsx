@@ -8,7 +8,7 @@ import React from 'react'; // What: React. Why: This file's own PagTouCom compon
 
 import { buiTesFun   } from './page-steps.tsx';                 // What: Build Tour-Extra-Steps Function. Why: Each page tour's own steps after Step 1 come from that page's catalog. How: This is called with the page ID and the shared app actions object.
 import { buiTs1Fun   } from './page-steps.tsx';                 // What: Build Tour-Step-1 Function. Why: Every page tour opens with the same kind of nav step. How: This is called with the page key, its run function, and its button labels.
-import { canRenFun   } from './page-steps.tsx';                 // What: Cancel Rename Function. Why: A "Back" out of the rename step must discard whatever was typed. How: This is called from the tour's own Back handler.
+import { canRenFun   } from './page-steps.tsx';                 // What: Cancel Rename Function. Why: A "Back" out of the rename step must discard whatever was typed. How: This is called from the tour's own "Back" handler.
 import { clePicFun   } from './page-samples.ts';                // What: Clear Picker Function. Why: A page tour's disposable picker copies must never linger past the tour. How: This is called when a tour closes.
 import { cleTasFun   } from './page-samples.ts';                // What: Clear Task Function. Why: A page tour's disposable reminder copies must never linger past the tour. How: This is called when a tour closes.
 import { emlTouObj   } from '../state/tour-bus.ts';             // What: Ease-My-Life Tour Object. Why: This publishes/reads bus nonces the Pickers-page onBacTouFun handler uses to reset or redo an in-flight picker-form animation. How: This is read via .get() and written via .set() inside PagTouCom's own onBacTouFun below.
@@ -476,7 +476,7 @@ function PagTouCom ( { actIdeStr, actStoObj, onCloTouFun, pagIdeStr, selTabFun, 
 			onSkiTouFun={ () => { // What: On Skip Tour Function. Why: Skip can fire mid-Edit-Mode too, so any open rename input and any active Edit Mode session both need reverting before this tour actually closes. How: This forces the real name back if a rename input is open, clicks the real "Cancel" control if Edit Mode is on, then calls cloTouFun.
 
 
-				if ( document.querySelector( '[data-element-name-hook~="pagTouSec"] [data-element-name-hook~="groNamInp"]' ) ) forNamFun( actStoObj ); // What: Open Rename Guard. Why: The same blur-races-the-click risk as a real Done click applies here too, clicking Skip is ALSO a click on a different element than the input. How: This forces the real name back only when the rename input is actually still open.
+				if ( document.querySelector( '[data-element-name-hook~="pagTouSec"] [data-element-name-hook~="groNamInp"]' ) ) forNamFun( actStoObj ); // What: Open Rename Guard. Why: The same blur-races-the-click risk as a real "Done" click applies here too, clicking Skip is ALSO a click on a different element than the input. How: This forces the real name back only when the rename input is actually still open.
 
 
 

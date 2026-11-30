@@ -433,7 +433,7 @@ const PAG_STA_ARR : PagStaTyp[] = [ // What: Page State Array. Why: Four tabs as
 		namStr : 'today-editor',
 		tabStr : 'today',
 
-		preFun : async ( curPagObj ) => { await curPagObj.locator( '[data-element-name-hook~="todCarArt"] [aria-label="Edit"]' ).first().click(); } // What: Editor Open Function. Why: The state needs the first card's editor open. How: This clicks the Edit button of the first card.
+		preFun : async ( curPagObj ) => { await curPagObj.locator( '[data-element-name-hook~="todCarArt"] [aria-label="Edit"]' ).first().click(); } // What: Editor Open Function. Why: The state needs the first card's editor open. How: This clicks the "Edit" button of the first card.
 
 
 	},

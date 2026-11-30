@@ -387,12 +387,12 @@ function WelTouCom ( { actIdeStr, actStoObj, selTabFun, staAppObj } : WtcProTyp 
 	const steObjArr = [ // What: Step Object Array. Why: This is the Welcome Tour's own ordered content, read by <GuiTouCom> below. How: This is passed directly as GuiTouCom's own steObjArr prop.
 
 
-		{ // What: Today Nav Step Object. Why: The tour's very first step orients the user on the Today tab's own nav button. How: This spreads NAV_TAR_OBJ.today's shared selStr/titStr/bodEle onto a step targeting the 'today' tab, with no Back button since it's the first step.
+		{ // What: Today Nav Step Object. Why: The tour's very first step orients the user on the Today tab's own nav button. How: This spreads NAV_TAR_OBJ.today's shared selStr/titStr/bodEle onto a step targeting the 'today' tab, with no "Back" button since it's the first step.
 
 
 			...NAV_TAR_OBJ.today, // What: Today Nav Target Spread. Why: This reuses the shared Today nav-target descriptor instead of duplicating its selStr/titStr/bodEle. How: This spreads NAV_TAR_OBJ.today's own fields onto this step object.
 
-			bacBoo : false,  // What: Back Boolean. Why: This is the tour's very first step, so there is nothing to go back to. How: GuiTouCom hides its own Back button whenever this is false.
+			bacBoo : false,  // What: Back Boolean. Why: This is the tour's very first step, so there is nothing to go back to. How: GuiTouCom hides its own "Back" button whenever this is false.
 			priStr : 'Next', // What: Primary String. Why: This step's own coach card needs a label for its main action button. How: GuiTouCom renders this as the button's own visible text.
 			tabStr : 'today' // What: Tab String. Why: GuiTouCom needs to know which app tab this step's own target lives on. How: This is read by GuiTouCom's own tab-sync effect.
 
@@ -403,7 +403,7 @@ function WelTouCom ( { actIdeStr, actStoObj, selTabFun, staAppObj } : WtcProTyp 
 
 
 			advCliStr : '[data-element-name-hook~="genConBut"]', // What: Advance Click String. Why: Confirming the real Regenerate flow (the "do it yourself" path this step's own body text offers) is functionally the same action the "Next" button's own runFun() performs below via window.__emlGenerate(), and the real genLisFun call is reentrancy-guarded (see tab-today.tsx's own genBusRef), so whichever of the two fires first wins and the other becomes a harmless no-op. How: A real click landing on genConBut is treated exactly like clicking "Next", runFun() included.
-			bacBoo    : true,                                    // What: Back Boolean. Why: The user should always be able to return to the previous, Today-orientation step. How: GuiTouCom shows its own Back button whenever this is true.
+			bacBoo    : true,                                    // What: Back Boolean. Why: The user should always be able to return to the previous, Today-orientation step. How: GuiTouCom shows its own "Back" button whenever this is true.
 			priStr    : 'Next',                                  // What: Primary String. Why: This step's own coach card needs a label for its main action button. How: GuiTouCom renders this as the button's own visible text.
 			tabStr    : 'today',                                 // What: Tab String. Why: GuiTouCom needs to know which app tab this step's own target lives on. How: This is read by GuiTouCom's own tab-sync effect.
 			titStr    : 'Todo list generation',                  // What: Title String. Why: This step's own coach card needs a heading naming what it does. How: GuiTouCom renders this as the step's own heading text.
@@ -435,7 +435,7 @@ function WelTouCom ( { actIdeStr, actStoObj, selTabFun, staAppObj } : WtcProTyp 
 		{ // What: List Review Step Object. Why: This step lets the user see what a real generated todo list looks like before they have created anything of their own. How: This spotlights the whole generated list via todGroSec, scrolled to the top since its own target already starts there.
 
 
-			bacBoo : true,                                    // What: Back Boolean. Why: The user should always be able to return to the previous, Generate step. How: GuiTouCom shows its own Back button whenever this is true.
+			bacBoo : true,                                    // What: Back Boolean. Why: The user should always be able to return to the previous, Generate step. How: GuiTouCom shows its own "Back" button whenever this is true.
 			priStr : 'Next',                                  // What: Primary String. Why: This step's own coach card needs a label for its main action button. How: GuiTouCom renders this as the button's own visible text.
 			selStr : '[data-element-name-hook~="todGroSec"]', // What: Selector String. Why: This step highlights the whole generated list, group sections included. How: GuiTouCom spotlights every element todGroSec matches.
 			sttBoo : true,                                    // What: Scroll-To-Top Boolean. Why: This step's own target starts right at the top of the page anyway. How: GuiTouCom scrolls all the way to 0 instead of just nudging the target into view.
@@ -452,7 +452,7 @@ function WelTouCom ( { actIdeStr, actStoObj, selTabFun, staAppObj } : WtcProTyp 
 
 			...NAV_TAR_OBJ.picker, // What: Picker Nav Target Spread. Why: This reuses the shared Pickers nav-target descriptor instead of duplicating its selStr/titStr/bodEle. How: This spreads NAV_TAR_OBJ.picker's own fields onto this step object.
 
-			bacBoo : true,    // What: Back Boolean. Why: The user should always be able to return to the previous, list-review step. How: GuiTouCom shows its own Back button whenever this is true.
+			bacBoo : true,    // What: Back Boolean. Why: The user should always be able to return to the previous, list-review step. How: GuiTouCom shows its own "Back" button whenever this is true.
 			priStr : 'Next',  // What: Primary String. Why: This step's own coach card needs a label for its main action button. How: GuiTouCom renders this as the button's own visible text.
 			tabStr : 'picker' // What: Tab String. Why: GuiTouCom needs to know which app tab this step's own target lives on. How: This is read by GuiTouCom's own tab-sync effect.
 
@@ -464,7 +464,7 @@ function WelTouCom ( { actIdeStr, actStoObj, selTabFun, staAppObj } : WtcProTyp 
 
 			...NAV_TAR_OBJ.stats, // What: Stats Nav Target Spread. Why: This reuses the shared Stats nav-target descriptor instead of duplicating its selStr/titStr/bodEle. How: This spreads NAV_TAR_OBJ.stats's own fields onto this step object.
 
-			bacBoo : true,   // What: Back Boolean. Why: The user should always be able to return to the previous, Pickers step. How: GuiTouCom shows its own Back button whenever this is true.
+			bacBoo : true,   // What: Back Boolean. Why: The user should always be able to return to the previous, Pickers step. How: GuiTouCom shows its own "Back" button whenever this is true.
 			priStr : 'Next', // What: Primary String. Why: This step's own coach card needs a label for its main action button. How: GuiTouCom renders this as the button's own visible text.
 			tabStr : 'stats' // What: Tab String. Why: GuiTouCom needs to know which app tab this step's own target lives on. How: This is read by GuiTouCom's own tab-sync effect.
 
@@ -476,7 +476,7 @@ function WelTouCom ( { actIdeStr, actStoObj, selTabFun, staAppObj } : WtcProTyp 
 
 			...NAV_TAR_OBJ.data, // What: Data Nav Target Spread. Why: This reuses the shared Data nav-target descriptor instead of duplicating its selStr/titStr/bodEle. How: This spreads NAV_TAR_OBJ.data's own fields onto this step object.
 
-			bacBoo : true,   // What: Back Boolean. Why: The user should always be able to return to the previous, Stats step. How: GuiTouCom shows its own Back button whenever this is true.
+			bacBoo : true,   // What: Back Boolean. Why: The user should always be able to return to the previous, Stats step. How: GuiTouCom shows its own "Back" button whenever this is true.
 			priStr : 'Next', // What: Primary String. Why: This step's own coach card needs a label for its main action button. How: GuiTouCom renders this as the button's own visible text.
 			tabStr : 'data'  // What: Tab String. Why: GuiTouCom needs to know which app tab this step's own target lives on. How: This is read by GuiTouCom's own tab-sync effect.
 
@@ -488,7 +488,7 @@ function WelTouCom ( { actIdeStr, actStoObj, selTabFun, staAppObj } : WtcProTyp 
 
 			...NAV_TAR_OBJ.settings, // What: Settings Nav Target Spread. Why: This reuses the shared Settings nav-target descriptor instead of duplicating its selStr/titStr/bodEle. How: This spreads NAV_TAR_OBJ.settings's own fields onto this step object.
 
-			bacBoo : true,      // What: Back Boolean. Why: The user should always be able to return to the previous, Data step. How: GuiTouCom shows its own Back button whenever this is true.
+			bacBoo : true,      // What: Back Boolean. Why: The user should always be able to return to the previous, Data step. How: GuiTouCom shows its own "Back" button whenever this is true.
 			priStr : 'Next',    // What: Primary String. Why: This step's own coach card needs a label for its main action button. How: GuiTouCom renders this as the button's own visible text.
 			runFun : hidSamFun, // What: Run Function. Why: The sample pickers/reminders are not deleted, since the per-page mini-tours will reuse this exact data (and its precomputed Stats history) later, only tucked out of sight. How: This hides every sample picker and every sample task through hidSamFun.
 			tabStr : 'settings' // What: Tab String. Why: GuiTouCom needs to know which app tab this step's own target lives on. How: This is read by GuiTouCom's own tab-sync effect.
@@ -499,7 +499,7 @@ function WelTouCom ( { actIdeStr, actStoObj, selTabFun, staAppObj } : WtcProTyp 
 		{ // What: Closing Step Object. Why: This is the tour's own last step, closing out the Welcome Tour and pointing at where the per-page mini-tours will appear next. How: This spotlights the groDraDiv element, scrolled to the top, with a 'Done' priStr that finishes the tour instead of advancing.
 
 
-			bacBoo : true,                                    // What: Back Boolean. Why: The user should always be able to return to the previous, Settings step. How: GuiTouCom shows its own Back button whenever this is true.
+			bacBoo : true,                                    // What: Back Boolean. Why: The user should always be able to return to the previous, Settings step. How: GuiTouCom shows its own "Back" button whenever this is true.
 			priStr : 'Done',                                  // What: Primary String. Why: This is the tour's own last step, so its main action finishes the tour instead of advancing. How: GuiTouCom reads a 'Done' priStr as the signal to call onFinTouFun instead of moving to a next step.
 			selStr : '[data-element-name-hook~="groDraDiv"]', // What: Selector String. Why: This closing step highlights the same area the tutorial launcher cards will appear in next. How: GuiTouCom spotlights whatever groDraDiv matches.
 			sttBoo : true,                                    // What: Scroll-To-Top Boolean. Why: This step's own target starts right at the top of the page anyway. How: GuiTouCom scrolls all the way to 0 instead of just nudging the target into view.

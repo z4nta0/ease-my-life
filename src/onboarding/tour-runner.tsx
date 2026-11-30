@@ -10,7 +10,7 @@ import React     from 'react';                    // What: React. Why: This is t
 import { createPortal } from 'react-dom';            // What: Create Portal. Why: The dim layer, spotlight and coach card must render into <body> so they clamp to the viewport instead of being clipped by an ancestor's own overflow. How: This is called with GuiTouCom's own JSX and document.body inside the porBodFun helper below.
 import { emlTouObj    } from '../state/tour-bus.ts'; // What: Ease-My-Life Tour Object. Why: This publishes the running tour's phase, step, and layout fields so other tabs can react without a context provider. How: This is written to via .set() at several points below and never read synchronously here.
 import { finTarFun    } from '../help/geometry.ts';  // What: Find Targets Function. Why: A step's selector list resolves to its visible targets the same way help mode's items do. How: This is called with the step's own selector list, trying each alternative in turn.
-import { InfTipCom    } from '../ui/info-tip.tsx';   // What: Info Tip Component. Why: A cirBoo step's disabled Next button needs a hover/tap hint explaining why it can't be clicked yet. How: This wraps that disabled button in the render output below.
+import { InfTipCom    } from '../ui/info-tip.tsx';   // What: Info Tip Component. Why: A cirBoo step's disabled "Next" button needs a hover/tap hint explaining why it can't be clicked yet. How: This wraps that disabled button in the render output below.
 import { rhyPixFun    } from '../utils/rhythm.ts';   // What: Rhythm Pixel Function. Why: Pixel layout math here needs the same step sizes the stylesheet uses. How: This returns a vertical rhythm step in pixels at the current root font size.
 import { scrBehFun    } from '../utils/motion.ts';   // What: Scroll Behavior Function. Why: Script-driven scrolls here should jump instead of glide for a user who prefers reduced motion. How: This is called for each scroll's behavior.
 import { uniRecFun    } from '../help/geometry.ts';  // What: Union Rect Function. Why: A step's highlight and coach placement are measured against the one box enclosing every target, each clipped against its scrollable rows first. How: This is called with the step's matched elements.
@@ -30,7 +30,7 @@ import type { ReactNode } from 'react';               // What: React Node. Why: 
  *
  * @summary
  * A generic guided-tour engine: sequential single-spotlight steps with a coach
- * card (Step N of N, Skip/Back/Next). Shared by the Welcome Tour
+ * card (Step N of N, "Skip"/"Back"/"Next"). Shared by the Welcome Tour
  * (onboarding/welcome-tour.tsx) and the per-feature mini-tours built on it.
  * This file owns none of any specific tour's content or business logic, only
  * the mechanics, such as spotlight positioning. This is NOT used by the
@@ -59,7 +59,7 @@ type TouSteTyp = { // What: Tour Step Type. Why: Every guided tour is a list of 
 	advCliStr? : string;     // What: Advance Click String. Why: A real click on the narrated control can count as Next. How: A click on this selector advances like the primary button.
 	advDelNum? : number;     // What: Advance Delay Number. Why: A clicked target can play a short confirmation first. How: A cirBoo step waits this many milliseconds before advancing.
 	advSelStr? : string;     // What: Advance Selector String. Why: A click can start something whose result is the next step's target. How: A cirBoo step waits for this selector to appear before advancing.
-	bacBoo?    : boolean;    // What: Back Boolean. Why: Some steps can be revisited. How: This shows the Back button.
+	bacBoo?    : boolean;    // What: Back Boolean. Why: Some steps can be revisited. How: This shows the "Back" button.
 	bodEle     : ReactNode;  // What: Body Element. Why: The coach card explains the step. How: This is its body copy.
 	catBoo?    : boolean;    // What: Coach-At-Top Boolean. Why: A target taller than the viewport can't have the coach reserve space beside it. How: This skips that reserve and scrolls the target to start below the coach.
 	cirBoo?    : boolean;    // What: Click-Is-Required Boolean. Why: Some steps teach the real control rather than narrate it. How: Next is disabled and only a click on the target advances.
@@ -483,11 +483,11 @@ type GtcProTyp = { actIdeStr : string, actStoObj : ActStoTyp, onBacTouFun? : ( c
  * @summary
  * Renders the currently-running guided tour: a full-viewport dim with a single
  * spotlight box around the current step's target(s), darkening the page around
- * it, plus a coach card (title, body, Skip/Back/Next) positioned relative to
- * it. Owns the tour mechanics this file's own header comment describes, such
- * as spotlight tracking; a specific tour's own content lives entirely in its
- * steObjArr prop, authored by a caller such as onboarding/welcome-tour.tsx or
- * one of the mini-tour modules beside it.
+ * it, plus a coach card (title, body, "Skip"/"Back"/"Next") positioned
+ * relative to it. Owns the tour mechanics this file's own header comment
+ * describes, such as spotlight tracking; a specific tour's own content lives
+ * entirely in its steObjArr prop, authored by a caller such as
+ * onboarding/welcome-tour.tsx or one of the mini-tour modules beside it.
  *
  * Each step object in steObjArr carries these fields (every one optional
  * except bodEle, priStr, selStr, and titStr):
@@ -524,7 +524,7 @@ type GtcProTyp = { actIdeStr : string, actStoObj : ActStoTyp, onBacTouFun? : ( c
  *   exists, so the tour would render a bare dim with no coach at all for
  *   however long the wait takes.
  *
- * - `bacBoo` (Boolean): Whether to show the Back button.
+ * - `bacBoo` (Boolean): Whether to show the "Back" button.
  *
  * - `bodEle` (Element): The coach card's body copy.
  *
@@ -621,14 +621,14 @@ type GtcProTyp = { actIdeStr : string, actStoObj : ActStoTyp, onBacTouFun? : ( c
  *   and uses the first that matches anything).
  *
  * - `solBoo` (Boolean): A standalone single-message tip, not a step in a
- *   sequence: this hides the "Step N of N" progress line and the Skip/Back
+ *   sequence: this hides the "Step N of N" progress line and the "Skip"/"Back"
  *   row, and stretches the one remaining button (whatever priStr says, e.g.
  *   "Dismiss") to the full width of that row instead of pairing it against
- *   Skip/Back. Its click always finishes the tour outright regardless of the
- *   button's own label, see advSteFun's own comment for why relying on priStr
- *   === 'Done' would not work here. Built for the App Features intro tip
- *   (onboarding/app-features.tsx), but generic: any tour can use a solo step
- *   anywhere in its sequence, not just as a single-step tour.
+ *   "Skip"/"Back". Its click always finishes the tour outright regardless of
+ *   the button's own label, see advSteFun's own comment for why relying on
+ *   priStr === 'Done' would not work here. Built for the App Features intro
+ *   tip (onboarding/app-features.tsx), but generic: any tour can use a solo
+ *   step anywhere in its sequence, not just as a single-step tour.
  *
  * - `stbBoo` (Boolean): The same idea as sttBoo, inverted: true if this step's
  *   target always sits at the very bottom of its page/form (e.g. a footer
@@ -669,13 +669,13 @@ type GtcProTyp = { actIdeStr : string, actStoObj : ActStoTyp, onBacTouFun? : ( c
  *                            been cleared, and also for every skip when
  *                            onSkiTouFun is omitted.
  * @param props.onSkiTouFun - On Skip Tour Function: Called for everything else
- *                            the tour can end from: the Skip button, a target
- *                            that never resolves (the not-found watchdog), or
- *                            a resumed/advanced step index past the end of
- *                            steObjArr. Optional; omit it to route all of
- *                            these through onFinTouFun instead, for a tour
- *                            with nothing tracking the distinction (e.g. the
- *                            Welcome Tour).
+ *                            the tour can end from: the "Skip" button, a
+ *                            target that never resolves (the not-found
+ *                            watchdog), or a resumed/advanced step index past
+ *                            the end of steObjArr. Optional; omit it to route
+ *                            all of these through onFinTouFun instead, for a
+ *                            tour with nothing tracking the distinction (e.g.
+ *                            the Welcome Tour).
  * @param props.resSteNum   - Resume Step Number: The initial step index. The
  *                            caller decides whether/what to resume (e.g.
  *                            gating on its own intro-modal state); this
@@ -755,7 +755,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 
 
 	React.useEffect( () => { emlTouObj.set( { touSteNum : curSteNum } ); }, [ curSteNum ] ); // What: Step Publish Effect. Why: Other modules read bus.touSteNum to gate behavior on a specific step index (e.g. the Data tab's disabled-control gates). How: This republishes the touSteNum field whenever curSteNum changes. // What: Effect Dependency Array. Why: This must re-run whenever curSteNum itself changes. How: curSteNum is the exact value being published.
-	React.useEffect( () => { emlTouObj.set( { touIdeStr : touIdeStr } ); }, [ touIdeStr ] ); // What: Tour Identifier Publish Effect. Why: This lets a consumer that acts only during one tour's specific step tell tours apart, e.g. the Pickers page tour's Add button gate. How: This is never cleared on unmount, like `touSteNum` itself, since touPhaStr, which is cleared, tells a reader whether any tour is up. // What: Effect Dependency Array. Why: This must re-run whenever the touIdeStr prop itself changes. How: touIdeStr is the exact value being published.
+	React.useEffect( () => { emlTouObj.set( { touIdeStr : touIdeStr } ); }, [ touIdeStr ] ); // What: Tour Identifier Publish Effect. Why: This lets a consumer that acts only during one tour's specific step tell tours apart, e.g. the Pickers page tour's "Add" button gate. How: This is never cleared on unmount, like `touSteNum` itself, since touPhaStr, which is cleared, tells a reader whether any tour is up. // What: Effect Dependency Array. Why: This must re-run whenever the touIdeStr prop itself changes. How: touIdeStr is the exact value being published.
 	React.useEffect( () => { emlTouObj.set( { resTopNum : resTopNum } ); }, [ resTopNum ] ); // What: Reserve Top Publish Effect. Why: This is published on the bus so the active tab (which owns the actual scrollable content) can apply it, since this component only overlays the page and does not own that layout. How: resTopNum itself is set by the position-tracking effect below, decided ONCE per step rather than continuously, see the comment on decResFun there for why. // What: Effect Dependency Array. Why: This must re-run whenever resTopNum itself changes. How: resTopNum is the exact value being published.
 
 
@@ -961,7 +961,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 
 
 
-		if ( ( cliEveObj.target as Element ).closest( '[data-element-name-hook~="coaCarDiv"]' ) ) return false; // What: Coach Exemption Guard. Why: A click anywhere inside the coach card (Skip/Back/Next, or just its own body text) is always legitimate. How: This returns false whenever the event's own target has an ancestor carrying the coaCarDiv hook. // What: Type Assertion Note. Why: A click always involves an element in the page, while the event types its target as any EventTarget. How: The as Element lets it be read as one.
+		if ( ( cliEveObj.target as Element ).closest( '[data-element-name-hook~="coaCarDiv"]' ) ) return false; // What: Coach Exemption Guard. Why: A click anywhere inside the coach card ("Skip"/"Back"/"Next", or just its own body text) is always legitimate. How: This returns false whenever the event's own target has an ancestor carrying the coaCarDiv hook. // What: Type Assertion Note. Why: A click always involves an element in the page, while the event types its target as any EventTarget. How: The as Element lets it be read as one.
 
 
 
@@ -1027,7 +1027,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 			if ( livSteObj && livSteObj.advCliStr && tarHitFun( livSteObj.advCliStr, cliEveObj.target as Node ) ) { // What: Advance-On Check. Why: See advCliStr's own doc comment in GuiTouCom's own JSDoc above, an optional real-action shortcut, NOT a cirBoo step (Next keeps working normally too): the real target's click just also counts as clicking Next. How: This runs the primary action when the click lands inside an advCliStr match, then returns. // What: Type Assertion Note. Why: A click always involves a node in the page, while the event types its target as any EventTarget. How: The as Node lets it be read as one.
 
 
-				priActRef.current(); // What: Primary Action Trigger. Why: An advCliStr click must run the exact same priActFun logic a real Next click would. How: This calls the latest priActFun via its own ref.
+				priActRef.current(); // What: Primary Action Trigger. Why: An advCliStr click must run the exact same priActFun logic a real "Next" click would. How: This calls the latest priActFun via its own ref.
 
 
 
@@ -1038,7 +1038,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 
 
 
-			if ( livSteObj && tarHitFun( livSteObj.cliSelStr || livSteObj.selStr, cliEveObj.target as Node ) ) { // What: Target Click Check. Why: A cirBoo step's target click IS its primary action, since the Next button is disabled, so this is the only way forward. How: This runs the primary action for a cirBoo step, then returns so the target click itself goes through. // What: Type Assertion Note. Why: A click always involves a node in the page, while the event types its target as any EventTarget. How: The as Node lets it be read as one.
+			if ( livSteObj && tarHitFun( livSteObj.cliSelStr || livSteObj.selStr, cliEveObj.target as Node ) ) { // What: Target Click Check. Why: A cirBoo step's target click IS its primary action, since the "Next" button is disabled, so this is the only way forward. How: This runs the primary action for a cirBoo step, then returns so the target click itself goes through. // What: Type Assertion Note. Why: A click always involves a node in the page, while the event types its target as any EventTarget. How: The as Node lets it be read as one.
 
 
 				if ( livSteObj.cirBoo ) priActRef.current(); // What: Require-Click Trigger. Why: Only a cirBoo step treats its own target click as the advancing action. How: This calls the latest priActFun only when the live step actually requires it.
@@ -1071,7 +1071,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 
 
 
-		const focGuaFun = ( focEveObj : FocusEvent ) => { // What: Focusout Guard Function. Why: The mousedown guard above only covers focus loss caused by a press elsewhere on the page; the target can also lose focus with no press behind it, and React then calls the target's own onBlur, e.g. GroHeaCom's own cmtEdiFun, which closes the rename input and makes the step's target vanish. How: This stops propagation of the native 'focusout' in capture phase at the document, above React's delegated onBlur listener at the root, so the target's own onBlur never runs. A focus move INTO the coach (focEveObj.relatedTarget), e.g. Tab-ing to the Next/Done button, is exempt, since it is a deliberate way to leave the target, the same as a click on the coach is under isaOffFun's own coaCarDiv hook exemption.
+		const focGuaFun = ( focEveObj : FocusEvent ) => { // What: Focusout Guard Function. Why: The mousedown guard above only covers focus loss caused by a press elsewhere on the page; the target can also lose focus with no press behind it, and React then calls the target's own onBlur, e.g. GroHeaCom's own cmtEdiFun, which closes the rename input and makes the step's target vanish. How: This stops propagation of the native 'focusout' in capture phase at the document, above React's delegated onBlur listener at the root, so the target's own onBlur never runs. A focus move INTO the coach (focEveObj.relatedTarget), e.g. Tab-ing to the "Next"/"Done" button, is exempt, since it is a deliberate way to leave the target, the same as a click on the coach is under isaOffFun's own coaCarDiv hook exemption.
 
 
 			// #region Early Exemptions
@@ -1208,13 +1208,13 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 	 *
 	*/
 
-	const skiTouFun = () => { // What: Skip Tour Function. Why: Everything that is NOT genuine completion (the Skip button, but also the not-found watchdog and a resumed/advanced step index past the end of `steObjArr`) funnels through here instead of onFinTouFun, since none of these mean the tour's content was actually finished. How: This clears activeTour, calls the caller's own onSkiTouFun (or onFinTouFun when onSkiTouFun was omitted), then lands back on a pristine Today.
+	const skiTouFun = () => { // What: Skip Tour Function. Why: Everything that is NOT genuine completion (the "Skip" button, but also the not-found watchdog and a resumed/advanced step index past the end of `steObjArr`) funnels through here instead of onFinTouFun, since none of these mean the tour's content was actually finished. How: This clears activeTour, calls the caller's own onSkiTouFun (or onFinTouFun when onSkiTouFun was omitted), then lands back on a pristine Today.
 
 
 		actStoObj.setOnbFun( { activeTour : null } ); // What: Active Tour Clear. Why: A skipped tour must not still look resBoo to a future mount. How: This overwrites the persisted checkpoint with null.
 
 
-		supGuaRef.current = true; // What: Guard Suppression. Why: A caller's own onSkiTouFun can drive real synthetic clicks to undo in-progress state (e.g. clicking Edit Mode's real Cancel button), and curSteRef.current still points at the step being left, so without this the guard would read that click as off-target and block it via preventDefault/stopPropagation before the target's own handler ever runs, the same reasoning as bacSteFun's own onBacTouFun call below. How: This flips supGuaRef.current on before calling onSkiTouFun/onFinTouFun.
+		supGuaRef.current = true; // What: Guard Suppression. Why: A caller's own onSkiTouFun can drive real synthetic clicks to undo in-progress state (e.g. clicking Edit Mode's real "Cancel" button), and curSteRef.current still points at the step being left, so without this the guard would read that click as off-target and block it via preventDefault/stopPropagation before the target's own handler ever runs, the same reasoning as bacSteFun's own onBacTouFun call below. How: This flips supGuaRef.current on before calling onSkiTouFun/onFinTouFun.
 
 
 		( onSkiTouFun || onFinTouFun )(); // What: Skip Or Finish Callback. Why: onSkiTouFun is optional; a caller that does not need the distinction (e.g. a tour with nothing to clean up on a Skip) can omit it and everything still funnels through onFinTouFun. How: This calls whichever of the two is actually present.
@@ -1302,10 +1302,10 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 	 * priActFun = Primary Action Function
 	 *
 	 * @summary
-	 * Runs the current step's primary action: the Next/Done button, a cirBoo
-	 * step's target click, or an advCliStr click. The step's own runFun side
-	 * effect runs first, synchronously and with the click-guard suppressed,
-	 * then the tour either finishes or advances through advSteFun.
+	 * Runs the current step's primary action: the "Next"/"Done" button, a
+	 * cirBoo step's target click, or an advCliStr click. The step's own runFun
+	 * side effect runs first, synchronously and with the click-guard
+	 * suppressed, then the tour either finishes or advances through advSteFun.
 	 *
 	 * How it advances depends on the step: a cirBoo step with advSelStr polls
 	 * every frame until that selector matches, one with advDelNum waits that
@@ -1386,7 +1386,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 		if ( curSteObj.cirBoo && curSteObj.advSelStr ) { // What: Advance-Selector Poll Guard. Why: The real click just kicked off something ASYNC whose result is the next step's own target, e.g. the Pickers tour's "Manual Generation" step, where clicking "Pick One" starts a multi-second spin animation and the "Send to Today" button (the next step's target) does not exist until it resolves. How: Advancing on the usual immediate timer would move the step index forward before that target exists, and the position-tracking effect's own "target not found yet" fallback would render a bare dim with no coach at all for however long that takes, reading as the tour blanking out mid-click; polling here instead means THIS step's own already-resolved coach and highlight just keep sitting there, unbothered, for the whole wait, and the jump to the next step only happens once its target is actually ready to be found immediately.
 
 
-			const begSteNum = curSteNum; // What: Began Step Number. Why: The poll below checks the LIVE step number (via steNumRef, not this closure's own curSteNum) on each frame, so if the user goes Back/Skip in the meantime this can notice and bail out instead of firing a stale advance() later. How: This snapshots curSteNum at the moment the poll starts.
+			const begSteNum = curSteNum; // What: Began Step Number. Why: The poll below checks the LIVE step number (via steNumRef, not this closure's own curSteNum) on each frame, so if the user goes "Back"/"Skip" in the meantime this can notice and bail out instead of firing a stale advance() later. How: This snapshots curSteNum at the moment the poll starts.
 
 
 			const polTarFun = () => { // What: Poll Target Function. Why: Each frame needs to check whether the async work has produced its own next-step target yet, without ever running past this component's own unmount or a step change made for some other reason. How: This bails out via mouStaRef/steNumRef, otherwise checks finTarFun(curSteObj.advSelStr) and either advances or schedules another frame.
@@ -1412,7 +1412,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 		else if ( curSteObj.cirBoo && curSteObj.advDelNum ) { // What: Advance-Delay Timer Guard. Why: The real click plays a self-contained confirmation animation with a fixed duration and no lasting DOM trace to poll for, e.g. the Pickers tour's own "Add to Todo List" step, where "Send to Today" swaps its label to "Sent!" for a beat then reverts on its own. How: advSelStr above cannot express "wait for this ANIMATION", only "wait for a target to exist"; advancing on the usual immediate timer would cut that confirmation off before the user ever sees it.
 
 
-			const begSteNum = curSteNum; // What: Began Step Number. Why: Same staleness guard as advSelStr's own poll above, for the same reason (a Back/Skip during the wait should not fire a stale advance() once the timer finally elapses). How: This snapshots curSteNum at the moment the timer starts.
+			const begSteNum = curSteNum; // What: Began Step Number. Why: Same staleness guard as advSelStr's own poll above, for the same reason (a "Back"/"Skip" during the wait should not fire a stale advance() once the timer finally elapses). How: This snapshots curSteNum at the moment the timer starts.
 
 
 			setTimeout( () => { // What: Advance Delay Timer. Why: The confirmation animation's own fixed duration must actually elapse before advancing. How: This waits curSteObj.advDelNum milliseconds, then checks staleness before calling advSteFun.
@@ -2423,7 +2423,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 	const vieWidNum = window.innerWidth;                                                                                          // What: Viewport Width Number. Why: The coach's own sizing below needs the current viewport width. How: This is read fresh from window on every render.
 	const vieHeiNum = window.innerHeight;                                                                                         // What: Viewport Height Number. Why: The coach's own sizing below needs the current viewport height. How: This is read fresh from window on every render.
 	const coaWidNum = coaWidFun( vieWidNum );                                                                                     // What: Coach Width Number. Why: The coach card should fit its body text like help mode's tip, within a narrow viewport. How: This asks coaWidFun for the text-based width, capped to the viewport.
-	const priLabStr = curSteObj.priStr + ( ( curSteObj.priStr !== 'Done' && !curSteObj.solBoo ) ? ' ›' : '' );                    // What: Primary Label String. Why: The measurer and both real Next buttons render the same label. How: This appends a trailing arrow glyph to curSteObj.priStr unless the step is 'Done' or solo.
+	const priLabStr = curSteObj.priStr + ( ( curSteObj.priStr !== 'Done' && !curSteObj.solBoo ) ? ' ›' : '' );                    // What: Primary Label String. Why: The measurer and both real "Next" buttons render the same label. How: This appends a trailing arrow glyph to curSteObj.priStr unless the step is 'Done' or solo.
 	const shoPulBoo = Boolean( curSteObj.cirBoo && ( !curSteObj.pulSelStr || !!document.querySelector( curSteObj.pulSelStr ) ) ); // What: Should Pulse Boolean. Why: See pulSelStr's own doc comment in GuiTouCom's own JSDoc above, this defaults to matching cirBoo exactly when unset, so every other cirBoo step pulses for its whole duration same as before. How: This is true whenever the step requires a click and either names no pulSelStr at all, or its own pulSelStr currently matches something.
 
 	const meaCoaEle = ( // What: Measure Coach Element. Why: This is a hidden clone of the coach, rendered off-screen the moment a step's content is known, BEFORE its target (and so curRecObj) resolves, unlike the real coach below; its only job is to give meaCoaRef's own layout effect something to measure early enough for decResFun (which runs inside the position-tracking effect, as soon as the target is first found, before the real coach exists in the DOM at all) to see this step's REAL height instead of a stale one measured off whatever the previous, possibly shorter, step happened to be. How: This renders a coach card holding the step's content fixed off-screen, so its measured height is ready before the real coach appears.
@@ -2456,18 +2456,18 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 			<p className={ cssModObj.coaBodPar }>{ curSteObj.bodEle }</p>{ /* What: Coach Body Paragraph Element. Why: Every step needs its own explanatory copy. How: This renders curSteObj.bodEle directly. */ }
 
 
-			<div className={` ${ cssModObj.coaRowDiv }   ${ curSteObj.solBoo ? cssModObj.coaRowDivSolo : '' } `}>{ /* What: Coach Row Div Element. Why: This groups the Skip/Back/Next controls into one row, stretched full-width for a solo step. How: This adds the coaRowDiv--solo modifier class whenever curSteObj.solBoo is true. */ }
+			<div className={` ${ cssModObj.coaRowDiv }   ${ curSteObj.solBoo ? cssModObj.coaRowDivSolo : '' } `}>{ /* What: Coach Row Div Element. Why: This groups the "Skip"/"Back"/"Next" controls into one row, stretched full-width for a solo step. How: This adds the coaRowDiv--solo modifier class whenever curSteObj.solBoo is true. */ }
 
 
-				{ !curSteObj.solBoo && ( // What: Left Nav Visibility Check. Why: A solo step hides the Skip/Back row entirely, per solBoo's own doc comment in GuiTouCom's own JSDoc above. How: This renders the left nav only for a non-solo step.
+				{ !curSteObj.solBoo && ( // What: Left Nav Visibility Check. Why: A solo step hides the "Skip"/"Back" row entirely, per solBoo's own doc comment in GuiTouCom's own JSDoc above. How: This renders the left nav only for a non-solo step.
 
 
-					<div className={ cssModObj.lefNavDiv }>{ /* What: Left Nav Div Element. Why: This groups Skip and the optional Back button together on the row's own left side. How: This is only rendered for a non-solo step. */ }
+					<div className={ cssModObj.lefNavDiv }>{ /* What: Left Nav Div Element. Why: This groups Skip and the optional "Back" button together on the row's own left side. How: This is only rendered for a non-solo step. */ }
 
 
-						<button className={ cssModObj.touSkiBut }>Skip</button>{ /* What: Tour Skip Button Element. Why: This is the measurer's own inert copy of the real Skip button. How: This has no onClick, since the measurer is never actually interactive. */ }
+						<button className={ cssModObj.touSkiBut }>Skip</button>{ /* What: Tour Skip Button Element. Why: This is the measurer's own inert copy of the real "Skip" button. How: This has no onClick, since the measurer is never actually interactive. */ }
 
-						{ curSteObj.bacBoo && <button className={ cssModObj.touBacBut }>‹ Back</button> }{ /* What: Tour Back Button Element. Why: Only a step that opts in via `bacBoo` shows this. How: This is the measurer's own inert copy of the real Back button. */ }
+						{ curSteObj.bacBoo && <button className={ cssModObj.touBacBut }>‹ Back</button> }{ /* What: Tour Back Button Element. Why: Only a step that opts in via `bacBoo` shows this. How: This is the measurer's own inert copy of the real "Back" button. */ }
 
 
 					</div>
@@ -2479,7 +2479,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 					className={ cssModObj.touNexBut }
 
 					disabled={ curSteObj.cirBoo }
-				>{ priLabStr }</button>{ /* What: Tour Next Button Element. Why: This is the measurer's own inert copy of the real Next/Done button, disabled exactly when the real one would be. How: This renders priLabStr. */ }
+				>{ priLabStr }</button>{ /* What: Tour Next Button Element. Why: This is the measurer's own inert copy of the real "Next"/"Done" button, disabled exactly when the real one would be. How: This renders priLabStr. */ }
 
 
 			</div>
@@ -2597,13 +2597,13 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 
 
 
-					<div className={` ${ cssModObj.coaRowDiv }   ${ curSteObj.solBoo ? cssModObj.coaRowDivSolo : '' } `}>{ /* What: Coach Row Div Element. Why: This groups the Skip/Back/Next controls into one row, stretched full-width for a solo step. How: This adds the coaRowDiv--solo modifier class whenever curSteObj.solBoo is true. */ }
+					<div className={` ${ cssModObj.coaRowDiv }   ${ curSteObj.solBoo ? cssModObj.coaRowDivSolo : '' } `}>{ /* What: Coach Row Div Element. Why: This groups the "Skip"/"Back"/"Next" controls into one row, stretched full-width for a solo step. How: This adds the coaRowDiv--solo modifier class whenever curSteObj.solBoo is true. */ }
 
 
-						{ !curSteObj.solBoo && ( // What: Left Nav Visibility Check. Why: A solo step hides the Skip/Back row entirely, per solBoo's own doc comment in GuiTouCom's own JSDoc above. How: This renders the left nav only for a non-solo step.
+						{ !curSteObj.solBoo && ( // What: Left Nav Visibility Check. Why: A solo step hides the "Skip"/"Back" row entirely, per solBoo's own doc comment in GuiTouCom's own JSDoc above. How: This renders the left nav only for a non-solo step.
 
 
-							<div className={ cssModObj.lefNavDiv }>{ /* What: Left Nav Div Element. Why: This groups Skip and the optional Back button together on the row's own left side. How: This is only rendered for a non-solo step. */ }
+							<div className={ cssModObj.lefNavDiv }>{ /* What: Left Nav Div Element. Why: This groups Skip and the optional "Back" button together on the row's own left side. How: This is only rendered for a non-solo step. */ }
 
 
 								<button
@@ -2612,7 +2612,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 									onClick={ skiTouFun }
 								>Skip</button>{ /* What: Tour Skip Button Element. Why: This ends the tour as a non-completion, per skiTouFun's own comment above. How: This calls skiTouFun on click. */ }
 
-								{ curSteObj.bacBoo && ( // What: Back Visibility Check. Why: Only a step that opts in via `bacBoo` shows Back. How: This renders the Back button only while curSteObj.bacBoo is true.
+								{ curSteObj.bacBoo && ( // What: Back Visibility Check. Why: Only a step that opts in via `bacBoo` shows Back. How: This renders the "Back" button only while curSteObj.bacBoo is true.
 
 
 									<button
@@ -2632,10 +2632,10 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 
 
 
-						{ curSteObj.cirBoo ? ( // What: Require-Click Check. Why: A cirBoo step needs its Next button disabled and explained instead of the normal clickable one. How: This renders the InfTipCom-wrapped disabled button while curSteObj.cirBoo is true.
+						{ curSteObj.cirBoo ? ( // What: Require-Click Check. Why: A cirBoo step needs its "Next" button disabled and explained instead of the normal clickable one. How: This renders the InfTipCom-wrapped disabled button while curSteObj.cirBoo is true.
 
 
-							<InfTipCom labTexStr='Please click the indicated element in order to advance.'>{ /* What: Info Tip Component. Why: A cirBoo step's Next button is disabled, and the user needs to be told why. How: This wraps the disabled button below with a hover/tap hint. */ }
+							<InfTipCom labTexStr='Please click the indicated element in order to advance.'>{ /* What: Info Tip Component. Why: A cirBoo step's "Next" button is disabled, and the user needs to be told why. How: This wraps the disabled button below with a hover/tap hint. */ }
 
 
 								<button
