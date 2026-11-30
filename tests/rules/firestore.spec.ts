@@ -116,9 +116,9 @@ test.beforeAll( async () => { // What: Setup Hook. Why: The tests share one emul
 		firestore : { // What: Firestore Options. Why: The emulator has to check the real rules. How: This names its default address and reads the rules file.
 
 
-			host  : '127.0.0.1',                                // What: Emulator Host. Why: The emulator runs on this machine. How: This names its loopback address.
-			port  : 8080,                                       // What: Emulator Port. Why: The Firestore emulator listens on one fixed port. How: This names it.
-			rules : readFileSync( 'firestore.rules', 'utf8' )   // What: Rules Text. Why: The emulator has to check the real rules. How: This reads the rules file.
+			host  : '127.0.0.1',                              // What: Emulator Host. Why: The emulator runs on this machine. How: This names its loopback address.
+			port  : 8080,                                     // What: Emulator Port. Why: The Firestore emulator listens on one fixed port. How: This names it.
+			rules : readFileSync( 'firestore.rules', 'utf8' ) // What: Rules Text. Why: The emulator has to check the real rules. How: This reads the rules file.
 
 
 		}

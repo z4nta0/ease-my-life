@@ -28,9 +28,9 @@
 	--ent-lis-mar : 0;
 
 	animation     : lisIteDivOpenFadeIn var( --dur-ani-p02 ) var( --mot-ove-eas ) both; /* Duration Animation Base Plus 2 ~= 277.0ms, Motion Overshoot Easing = cubic-bezier( .34, 1.2, .5, 1 ) */
-	background    : var( --bac-sur-col );                                                       /* Background Surface Color = oklch( 0.975 0.004 240 ) */
-	border        : var( --bor-wid-sma ) solid var( --bor-mai-col );                            /* Border Width Small ~= 0.499px, Border Main Color = oklch( 0.91 0.005 240 ) */
-	border-radius : var( --rad-bor-med );                                                       /* Radius Border Medium = 11px */
+	background    : var( --bac-sur-col );                                               /* Background Surface Color = oklch( 0.975 0.004 240 ) */
+	border        : var( --bor-wid-sma ) solid var( --bor-mai-col );                    /* Border Width Small ~= 0.499px, Border Main Color = oklch( 0.91 0.005 240 ) */
+	border-radius : var( --rad-bor-med );                                               /* Radius Border Medium = 11px */
 	overflow      : hidden;
 
 
