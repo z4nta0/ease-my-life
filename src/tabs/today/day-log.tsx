@@ -441,7 +441,7 @@ type IecProTyp = { className? : string, icoKeyStr : string, strWidNum? : number 
  * @param props.strWidNum - Stroke Width Number: The SVG stroke width,
  *                          defaulting to 2.
  *
- * @returns This component's own single rendered svg element.
+ * @returns This component's own single rendered SVG element.
  *
  * @example
  * ```tsx

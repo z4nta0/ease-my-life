@@ -6,7 +6,7 @@
  *
  * @summary
  * Styles for the Data tab's own markup, from the page header to the dashed
- * Create Picker button, such as each picker's collapsible card with each
+ * "Create Picker" button, such as each picker's collapsible card with each
  * item's row above its inline editor. The rail filter rows, such as the Group
  * row, draw their rails from the shared filter rail's own module. Its states
  * key off presence-only data attributes or the aria attributes its elements
@@ -1649,7 +1649,7 @@
 
 
 }
-.datCreBut:disabled { /* What: Disabled Data Create Button. Why: While the Explore Data tour points at the Create Picker button, a click would open a draft the tour can't follow, so the button should look unavailable. How: This dims it and stops it taking the pointer. */
+.datCreBut:disabled { /* What: Disabled Data Create Button. Why: While the Explore Data tour points at the "Create Picker" button, a click would open a draft the tour can't follow, so the button should look unavailable. How: This dims it and stops it taking the pointer. */
 
 
 	cursor         : default;

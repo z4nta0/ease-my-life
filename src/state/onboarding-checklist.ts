@@ -19,7 +19,7 @@ import type { StaAppTyp } from '../core/data-model.ts'; // What: State App Type.
  *
  * @summary
  * The full "todo list" of mini-tour launcher cards shown on Today after the
- * main Welcome Tour ends, plus the one closing "Generate a real list" card.
+ * main Welcome Tour ends, plus the one closing "Generate your real list" card.
  * Every item's resolution lives in one place, state.onboarding.checklist:
  * { [itemId]: { status } }, where status is 'finished' | 'skipped' |
  * 'cancelled'. It's set instantly by X (cancelled), by skipping mid-mini-tour
@@ -101,7 +101,7 @@ const ONB_EPT_ARR = [ // What: Onboarding Explore-Page-Tours Array. Why: This is
 
 
 
-const ONB_GII_STR = 'ob_generate'; // What: Onboarding Generate-Item-Identifier String. Why: This is the fixed, load-bearing ID for the single closing "Generate a real list" checklist card. How: This is CHE_IDE_ARR's own last entry and the checklist map's own key for that card's resolution.
+const ONB_GII_STR = 'ob_generate'; // What: Onboarding Generate-Item-Identifier String. Why: This is the fixed, load-bearing ID for the single closing "Generate your real list" checklist card. How: This is CHE_IDE_ARR's own last entry and the checklist map's own key for that card's resolution.
 
 const CHE_IDE_ARR = [ // What: Checklist Identifier Array. Why: This is the full, flat manifest of every checklist item ID the app currently knows about (every sample picker, every sample task, every page tour, plus the closing Generate card). How: This concatenates the sample picker IDs, the sample task IDs, the page tour IDs and ONB_GII_STR, in that fixed order.
 

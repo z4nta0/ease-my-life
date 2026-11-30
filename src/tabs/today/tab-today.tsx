@@ -30,7 +30,7 @@ import { HelButCom    } from '../../help/button.tsx';               // What: Hel
 import { HelOveCom    } from '../../help/mode.tsx';                 // What: Help Overlay Component. Why: Help mode needs its own coach-mark overlay driven by this tab's own catalog of targets. How: This is rendered once, passed TOD_HEL_ARR and the helModBoo/helExiFun pair.
 import { HOL_NAM_OBJ  } from '../../core/holidays.ts';              // What: Holidays Namespace Object. Why: Both genLisFun's own skipHolidays gate and the no-run-today empty state need to know if today is an active holiday. How: This is called via HOL_NAM_OBJ.holDatFun against staAppObj.holidays.
 import { IcoSvgCom    } from '../../ui/icon.tsx';                   // What: Icon SVG Component. Why: Nearly every card/button in this file needs a small named glyph alongside its label. How: This is rendered throughout, given a name and a size.
-import { InfTipCom    } from '../../ui/info-tip.tsx';               // What: Info Tip Component. Why: A disabled action (a locked re-roll, a blocked tutorial, a disabled Regenerate) still needs to explain itself on hover/tap. How: This wraps whichever control needs an explanatory label throughout this file.
+import { InfTipCom    } from '../../ui/info-tip.tsx';               // What: Info Tip Component. Why: A disabled action (a locked re-roll, a blocked tutorial, a disabled "Regenerate") still needs to explain itself on hover/tap. How: This wraps whichever control needs an explanatory label throughout this file.
 import { isaTruFun    } from '../../utils/guard.ts';                // What: Is-A Truthy Function. Why: The drag-drop order and the loader's picker set both drop missing IDs. How: This filters them through the shared truthy guard, so TypeScript sees only real IDs.
 import { LoaCarCom    } from './regeneration-loader.tsx';           // What: Loader Card Component. Why: While a list generates, each picker's slot shows a cycling placeholder card. How: This is rendered once per slot until generation settles.
 import { merOrdFun    } from './group-entries.ts';                  // What: Merge Order Function. Why: An Edit Mode drag reorders only the groups or pickers present today. How: This merges that new order back into the full saved order before it is written.
@@ -38,7 +38,7 @@ import { norGroFun    } from '../../core/pickers.ts';               // What: Nor
 import { NOT_NAM_OBJ  } from '../../platform/notify.ts';            // What: Notification Namespace Object. Why: An auto-generated list should still fire a best-effort system notification. How: This is called via NOT_NAM_OBJ.genNotFun() right after an auto run, its result deliberately ignored.
 import { ONB_CHE_OBJ  } from '../../state/onboarding-checklist.ts'; // What: Onboarding Checklist Object. Why: The whole mini-tour checklist phase (launcher cards, readiness, done/total counts) is driven by this shared namespace. How: This is called for the checklist's state, such as its status.
 import { ONB_EPT_ARR  } from '../../state/onboarding-checklist.ts'; // What: Onboarding Explore-Page-Tours Array. Why: The Page Tours section needs its own fixed manifest of tour cards, separate from sample pickers/tasks. How: This is mapped over to render one PagTouCom per entry and to compute that section's own counts.
-import { ONB_GII_STR  } from '../../state/onboarding-checklist.ts'; // What: Onboarding Generate-Item-ID String. Why: The closing "Generate a real list" card needs the checklist's own fixed key for that single card. How: This is passed to ONB_CHE_OBJ.entLooFun and actStoObj.setCarFun wherever that specific card is read or resolved.
+import { ONB_GII_STR  } from '../../state/onboarding-checklist.ts'; // What: Onboarding Generate-Item-ID String. Why: The closing "Generate your real list" card needs the checklist's own fixed key for that single card. How: This is passed to ONB_CHE_OBJ.entLooFun and actStoObj.setCarFun wherever that specific card is read or resolved.
 import { ONB_SPI_ARR  } from '../../state/onboarding-seed-data.ts'; // What: Onboarding Sample-Picker-Identifiers Array. Why: Every count/filter that distinguishes a real picker from a sample one needs this fixed ID list. How: This is checked with .includes throughout TabTodCom's own counts.
 import { ONB_STI_ARR  } from '../../state/onboarding-seed-data.ts'; // What: Onboarding Sample-Task-Identifiers Array. Why: Every count/filter that distinguishes a real reminder from a sample one needs this fixed ID list. How: This is checked with .includes throughout TabTodCom's own tutorial-task counts.
 import { PagTouCom    } from './page-tour-card.tsx';                // What: Page Tour Component. Why: Each page tour gets a launcher card in the Page Tours group. How: This is rendered once per page tour.
@@ -1904,8 +1904,8 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 	// #region Regenerate State
 
-	const [ genActBoo, setGenActBoo ] = React.useState( false ); // What: Generate Active Boolean And Setter. Why: The footer's own Regenerate button, and Edit Mode's own toggle, both need to know whether a generation cascade is currently playing. How: This is set true for genLisFun's own whole duration below.
-	const [ conGenBoo, setConGenBoo ] = React.useState( false ); // What: Confirm Generate Boolean And Setter. Why: Regenerate is confirm-gated, since it replaces any completed items. How: This toggles the footer between its plain actions and the confirm prompt.
+	const [ genActBoo, setGenActBoo ] = React.useState( false ); // What: Generate Active Boolean And Setter. Why: The footer's own "Regenerate" button, and Edit Mode's own toggle, both need to know whether a generation cascade is currently playing. How: This is set true for genLisFun's own whole duration below.
+	const [ conGenBoo, setConGenBoo ] = React.useState( false ); // What: Confirm Generate Boolean And Setter. Why: "Regenerate" is confirm-gated, since it replaces any completed items. How: This toggles the footer between its plain actions and the confirm prompt.
 
 	// #endregion Regenerate State
 
@@ -1966,7 +1966,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	 * @summary
 	 * Toggles the list into a drag-to-reorder state. The banner stays
 	 * mounted through its own collapse-out animation after Edit Mode
-	 * ends, so Cancel/Done reverse the intro instead of vanishing
+	 * ends, so "Cancel"/"Done" reverse the intro instead of vanishing
 	 * instantly.
 	 *
 	 * @author z4nta0 <https://github.com/z4nta0>
@@ -1979,7 +1979,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 	const groDraRef = React.useRef< HTMLDivElement | null >( null );                                             // What: Group Drag Reference. Why: groDraFun below needs a handle on the groups wrapper to scope the drag container to. How: This is attached to the .groDraDiv div's own ref prop further down.
 	const shoOrdRef = React.useRef< string[] >( [] );                                                            // What: Shown Order Reference. Why: Drop indices from REO_NAM_OBJ are DOM positions, so they must resolve against whatever order the content column was LAST rendered from, not the unpadded bloOrdArr. How: This is written just before the return JSX below and read by groDraFun's own onDroOrdFun.
-	const ordSnaRef = React.useRef< { groArr : string[], picObj : Record< string, string[] > } | null >( null ); // What: Order Snapshot Reference. Why: A snapshot taken on entering Edit Mode lets Cancel/Escape discard every drag made during the whole session. How: This is populated by opeModFun and read/cleared by cloModFun.
+	const ordSnaRef = React.useRef< { groArr : string[], picObj : Record< string, string[] > } | null >( null ); // What: Order Snapshot Reference. Why: A snapshot taken on entering Edit Mode lets "Cancel"/Escape discard every drag made during the whole session. How: This is populated by opeModFun and read/cleared by cloModFun.
 
 
 
@@ -2030,10 +2030,10 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 
-	const opeModFun = () => { // What: Open Mode Function. Why: Entering Edit Mode needs to snapshot the current order first, so a later Cancel/Escape has something to revert to, and should close any open editor/confirm along the way. How: This stages ordSnaRef, then clears actEdiStr/conGenBoo before flipping ediModBoo on.
+	const opeModFun = () => { // What: Open Mode Function. Why: Entering Edit Mode needs to snapshot the current order first, so a later "Cancel"/Escape has something to revert to, and should close any open editor/confirm along the way. How: This stages ordSnaRef, then clears actEdiStr/conGenBoo before flipping ediModBoo on.
 
 
-		ordSnaRef.current = { // What: Order Snapshot Store. Why: A later Cancel or Escape must be able to put every drag back exactly as it was. How: This saves independent copies of both saved orders.
+		ordSnaRef.current = { // What: Order Snapshot Store. Why: A later "Cancel" or Escape must be able to put every drag back exactly as it was. How: This saves independent copies of both saved orders.
 
 
 			groArr : ( staAppObj.groupOrder || [] ).slice(),                     // What: Group Array. Why: The group order must be copied, not referenced, so later drags can't mutate the snapshot. How: This slices staAppObj.groupOrder.
@@ -2086,7 +2086,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 
-		if ( !cmtEdiBoo && ordSnaRef.current ) actStoObj.setOrdFun( ordSnaRef.current.groArr, ordSnaRef.current.picObj ); // What: Revert Branch. Why: Cancel/Escape must discard every drag made this session, restoring exactly what was snapshotted on entry. How: This writes ordSnaRef's own snapshot back via actStoObj.setOrdFun, only when cmtEdiBoo is false.
+		if ( !cmtEdiBoo && ordSnaRef.current ) actStoObj.setOrdFun( ordSnaRef.current.groArr, ordSnaRef.current.picObj ); // What: Revert Branch. Why: "Cancel"/Escape must discard every drag made this session, restoring exactly what was snapshotted on entry. How: This writes ordSnaRef's own snapshot back via actStoObj.setOrdFun, only when cmtEdiBoo is false.
 
 
 
@@ -2114,7 +2114,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	React.useLayoutEffect( () => { cloModRef.current = cloModFun; } ); // What: Close Mode Sync Effect. Why: The Escape listener must always call the current render's cloModFun. How: This copies the newest cloModFun into cloModRef after every render.
 
 
-	const togModFun = () => { // What: Toggle Mode Function. Why: The rail's own Edit Mode button needs one handler that does the right thing either direction. How: This calls cloModFun(true) (treated as a commit) while already on, otherwise opeModFun.
+	const togModFun = () => { // What: Toggle Mode Function. Why: The rail's own "Edit Mode" button needs one handler that does the right thing either direction. How: This calls cloModFun(true) (treated as a commit) while already on, otherwise opeModFun.
 
 
 		if ( ediModBoo ) cloModFun( true ); // What: Close Mode Branch. Why: Pressing the button while Edit Mode is on commits and leaves it. How: This calls cloModFun with true, which treats the close as a commit.
@@ -2323,7 +2323,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	 * final pick for each, then commits to state at the end. Its reel steps
 	 * share a fixed total of genTotNum. genOptObj.autBoo is true only when the
 	 * scheduled boundary-check effect below invokes this (never for the manual
-	 * Regenerate button or the onboarding tour's simulated click); it is
+	 * "Regenerate" button or the onboarding tour's simulated click); it is
 	 * threaded straight into actStoObj.setEntFun since only an auto-run resets
 	 * today's own streak claim, see that action's own comment for why.
 	 *
@@ -2365,7 +2365,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 		 *
 		 * @summary
 		 * Scrolls the list back to the top before the reel-cycle animation
-		 * starts, since the Regenerate button sits at the bottom of the list
+		 * starts, since the "Regenerate" button sits at the bottom of the list
 		 * and users would otherwise miss the cascade entirely. Waits briefly
 		 * for the smooth scroll to settle before kicking off the loaders.
 		 *
@@ -2902,7 +2902,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 		actStoObj.marGenFun(); // What: Mark Generated Call. Why: staAppObj.today.generatedAt (and every anchor/count derived from it) needs to reflect this fresh generation. How: This calls actStoObj.marGenFun.
 
 
-		if ( cheDonBoo && APP_FEA_ARR.every( ( curFeaObj ) => feaStaObj[ curFeaObj.ideStr ] ) ) { // What: Feature Section Resolve Guard. Why: The App Features section (see shoFeaBoo's own doc comment above) is only allowed to finally disappear here, at a real generation boundary, not the instant the last tutorial resolves; checked fresh on every genLisFun call (both manual Regenerate and the Daily Generator funnel through this same function) rather than only once, so a generation that happens to land after the very last tutorial finishes is what actually hides it. How: This flips both resolution flags only once every App Feature is already done.
+		if ( cheDonBoo && APP_FEA_ARR.every( ( curFeaObj ) => feaStaObj[ curFeaObj.ideStr ] ) ) { // What: Feature Section Resolve Guard. Why: The App Features section (see shoFeaBoo's own doc comment above) is only allowed to finally disappear here, at a real generation boundary, not the instant the last tutorial resolves; checked fresh on every genLisFun call (both manual "Regenerate" and the Daily Generator funnel through this same function) rather than only once, so a generation that happens to land after the very last tutorial finishes is what actually hides it. How: This flips both resolution flags only once every App Feature is already done.
 
 
 			actStoObj.setOnbFun( { appFeaturesEverCompleted : true, appFeaturesSectionResolved : true } ); // What: Set Onboarding Call. Why: fecDonBoo is the permanent half of this pair, see its own doc comment above for why it must never reset alongside fsrFlaBoo on a Replay Tour. How: This writes both flags true.
@@ -2978,7 +2978,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	 * own at or after the configured run time (default 4:00 AM). This is
 	 * a catch-up check, not a fire-at-exactly-4:00 alarm: opening the app
 	 * any time after the run time on a period that hasn't been generated
-	 * yet triggers it. Uses the same reel animation as manual Regenerate.
+	 * yet triggers it. Uses the same reel animation as manual "Regenerate".
 	 * If the current period's list already exists it does nothing (the
 	 * list simply shows, no animation). Checked on mount and once a
 	 * minute, so an app left open across the run-time boundary still
@@ -3430,7 +3430,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	 * tab-today.tsx = Closing Generate Card
 	 *
 	 * @summary
-	 * The closing "Generate a real list" card, see onboarding-
+	 * The closing "Generate your real list" card, see onboarding-
 	 * checklist.ts. Actionable once every other checklist item is
 	 * resolved AND at least one picker was actually finished
 	 * (onbReaBoo), so there's always something real for the generator to
@@ -3533,7 +3533,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 		 *
 		 * @summary
 		 * A double rAF, not a direct call, since the last checklist item is
-		 * very often resolved by a tour's own Skip/Done, and EVERY tour
+		 * very often resolved by a tour's own "Skip"/"Done", and EVERY tour
 		 * funnels both through onboarding/tour-runner.tsx's todTopFun, which
 		 * forces main.scrollTop back to 0 via its OWN requestAnimationFrame,
 		 * already queued by the time this effect runs. A single rAF here would
@@ -4073,7 +4073,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 						data-element-name-hook='ediBanDiv'
 
 						role='status'
-					>{ /* What: Edit Banner Div Element. Why: This is the explanatory banner shown while Edit Mode is active. How: This renders the fixed explanatory copy plus a Cancel/Done pair. Its closing modifier folds it away as Edit Mode ends. Its data-element-name-hook is read by the tours, help mode, and the test suites. */ }
+					>{ /* What: Edit Banner Div Element. Why: This is the explanatory banner shown while Edit Mode is active. How: This renders the fixed explanatory copy plus a "Cancel"/"Done" pair. Its closing modifier folds it away as Edit Mode ends. Its data-element-name-hook is read by the tours, help mode, and the test suites. */ }
 
 
 						<span className={ cssModObj.banMesSpa }>{ /* What: Banner Message Span Element. Why: The icon and the explanatory text read as one inline cluster. How: This wraps the grip icon and the fixed copy below. */ }
@@ -4099,7 +4099,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 							className={ cssModObj.ediBanSpa }
 
 							data-element-name-hook='ediBanSpa'
-						>{ /* What: Edit Banner Span Element. Why: The Cancel/Done pair reads as one right-aligned cluster. How: This wraps both ButBasCom elements below. Its data-element-name-hook is read by the tours and help mode. */ }
+						>{ /* What: Edit Banner Span Element. Why: The "Cancel"/"Done" pair reads as one right-aligned cluster. How: This wraps both ButBasCom elements below. Its data-element-name-hook is read by the tours and help mode. */ }
 
 
 							<ButBasCom
@@ -4873,7 +4873,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 								className={` ${ cssModObj.onbCarDiv }   ${ cssModObj.onbCarDivGenerate }   ${ cheExiBoo ? cssModObj.onbCarDivRemoving : '' }   ${ onbReaBoo ? cssModObj.onbCarDivPulsing : '' } `}
 
 								data-card-needed-active={ !onbReaBoo || undefined } // What: Card Needed Active Attribute. Why: A Generate card still waiting on its tutorials reads as unfinished. How: This sets the presence-only attribute while onbReaBoo is false.
-							>{ /* What: Onboarding Card Div Element. Why: This is the closing "Generate a real list" checklist card. How: This renders its own icon/heading/explanation plus either a working or a disabled Generate button, depending on onbReaBoo. It also carries onbCarDivGenerate. Its removing modifier slides it away as the checklist concludes, and its pulsing modifier sends a ping out while it is ready. */ }
+							>{ /* What: Onboarding Card Div Element. Why: This is the closing "Generate your real list" checklist card. How: This renders its own icon/heading/explanation plus either a working or a disabled "Generate your list" button, depending on onbReaBoo. It also carries onbCarDivGenerate. Its removing modifier slides it away as the checklist concludes, and its pulsing modifier sends a ping out while it is ready. */ }
 
 
 								<div className={ cssModObj.onbIcoDiv }>{ /* What: Onboarding Icon Div Element. Why: Every onboarding create-style card shares this same icon slot. How: This wraps a fixed check icon. */ }
@@ -4931,7 +4931,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 						{ onbEmpBoo && ( // What: Empty State Visibility Check. Why: This CTA only belongs to a brand-new user with no pickers at all. How: This renders the empty-state card only while onbEmpBoo is true.
 
 
-							<div className={ cssModObj.onbCarDiv }>{ /* What: Onboarding Card Div Element. Why: A brand-new user with no pickers at all needs a plain, non-tour empty-state CTA. How: This renders its own icon/heading/explanation plus a Create-a-picker button. */ }
+							<div className={ cssModObj.onbCarDiv }>{ /* What: Onboarding Card Div Element. Why: A brand-new user with no pickers at all needs a plain, non-tour empty-state CTA. How: This renders its own icon/heading/explanation plus a "Create a picker" button. */ }
 
 
 								<div className={ cssModObj.onbIcoDiv }>{ /* What: Onboarding Icon Div Element. Why: Every onboarding create-style card shares this same icon slot. How: This wraps a fixed plus icon. */ }
@@ -5016,7 +5016,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 
-						<div className={ cssModObj.todFooDiv }>{ /* What: Today Footer Div Element. Why: The footer's own content swaps between the confirm prompt, Edit Mode actions, and the normal Regenerate/generated-on pair. How: This renders exactly one of the 3 branches below. */ }
+						<div className={ cssModObj.todFooDiv }>{ /* What: Today Footer Div Element. Why: The footer's own content swaps between the confirm prompt, Edit Mode actions, and the normal "Regenerate"/generated-on pair. How: This renders exactly one of the 3 branches below. */ }
 
 
 							{ conGenBoo && !genActBoo ? ( // What: Confirm Gated Check. Why: The footer's own content depends on which of 3 mutually-exclusive states currently applies. How: This renders the regenerate-confirm prompt while conGenBoo is true and no generation is in flight, otherwise one of the 2 branches below.
@@ -5026,14 +5026,14 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 									className={ cssModObj.genConDiv }
 
 									data-element-name-hook='genConDiv'
-								>{ /* What: Generate Confirm Div Element. Why: Regenerate is confirm-gated since it replaces any completed items. How: This renders the fixed warning message plus a Cancel/Continue pair. Its data-element-name-hook is read by the tours. */ }
+								>{ /* What: Generate Confirm Div Element. Why: "Regenerate" is confirm-gated since it replaces any completed items. How: This renders the fixed warning message plus a "Cancel"/"Continue" pair. Its data-element-name-hook is read by the tours. */ }
 
 
 									<p className={ cssModObj.conMesPar }>This will replace any items marked as completed and these will not show up in the Stats tab. Continue?</p>{ /* What: Confirm Message Paragraph Element. Why: The user needs to understand the real consequence before confirming. How: This renders a fixed warning sentence. */ }
 
 
 
-									<div className={ cssModObj.conActDiv }>{ /* What: Confirm Actions Div Element. Why: The Cancel/Continue pair reads as one cluster. How: This wraps both ButBasCom elements below. */ }
+									<div className={ cssModObj.conActDiv }>{ /* What: Confirm Actions Div Element. Why: The "Cancel"/"Continue" pair reads as one cluster. How: This wraps both ButBasCom elements below. */ }
 
 
 										<ButBasCom
@@ -5062,14 +5062,14 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 								</div>
 
 
-							) : ediModBoo ? ( // What: Edit Mode Branch. Why: Edit Mode replaces the normal footer with its own Cancel/Done pair. How: This renders the edit-mode actions while ediModBoo is true, the normal footer otherwise.
+							) : ediModBoo ? ( // What: Edit Mode Branch. Why: Edit Mode replaces the normal footer with its own "Cancel"/"Done" pair. How: This renders the edit-mode actions while ediModBoo is true, the normal footer otherwise.
 
 
 								<div
 									className={ cssModObj.fooActDiv }
 
 									data-element-name-hook='fooActDiv ediActDiv'
-								>{ /* What: Footer Actions Div Element. Why: Edit Mode replaces the normal footer actions with its own Cancel/Done pair. How: This wraps both ButBasCom elements below. Its data-element-name-hook is read by the tours and help mode. */ }
+								>{ /* What: Footer Actions Div Element. Why: Edit Mode replaces the normal footer actions with its own "Cancel"/"Done" pair. How: This wraps both ButBasCom elements below. Its data-element-name-hook is read by the tours and help mode. */ }
 
 
 									<ButBasCom
@@ -5093,17 +5093,17 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 								</div>
 
 
-							) : ( // What: Normal Footer Branch. Why: Outside both the confirm prompt and Edit Mode, the normal Regenerate/generated-on footer belongs here instead. How: This renders the else branch, taken while neither prior condition holds.
+							) : ( // What: Normal Footer Branch. Why: Outside both the confirm prompt and Edit Mode, the normal "Regenerate"/generated-on footer belongs here instead. How: This renders the else branch, taken while neither prior condition holds.
 
 
-								<React.Fragment>{ /* What: Normal Footer Fragment. Why: The Edit Mode/Regenerate action row and the generated-on sub-line are true siblings with no shared wrapper of their own. How: This groups both without adding an extra DOM node. */ }
+								<React.Fragment>{ /* What: Normal Footer Fragment. Why: The "Edit Mode"/"Regenerate" action row and the generated-on sub-line are true siblings with no shared wrapper of their own. How: This groups both without adding an extra DOM node. */ }
 
 
 									<div
 										className={ cssModObj.fooActDiv }
 
 										data-element-name-hook='fooActDiv'
-									>{ /* What: Footer Actions Div Element. Why: The Edit Mode and Regenerate buttons read as one row. How: This wraps both controls below. Its data-element-name-hook is read by the tours. */ }
+									>{ /* What: Footer Actions Div Element. Why: The "Edit Mode" and "Regenerate" buttons read as one row. How: This wraps both controls below. Its data-element-name-hook is read by the tours. */ }
 
 
 										<ButBasCom
@@ -5120,7 +5120,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 
-										{ shoCheBoo ? ( // What: Checklist-Gated Regenerate Branch. Why: Every picker (sample AND any real one already created mid-checklist, see the Unhide Real Items summary above) is hidden until the closing Generate card runs, and genLisFun's own picker loop skips anything hidden, so this would always produce an empty list while still updating today.generatedAt, misleadingly showing a fresh "List generated on..." timestamp for a regenerate that couldn't actually draw anything. How: This renders a real, disabled-and-explained Regenerate instead of a working one.
+										{ shoCheBoo ? ( // What: Checklist-Gated Regenerate Branch. Why: Every picker (sample AND any real one already created mid-checklist, see the Unhide Real Items summary above) is hidden until the closing Generate card runs, and genLisFun's own picker loop skips anything hidden, so this would always produce an empty list while still updating today.generatedAt, misleadingly showing a fresh "List generated on..." timestamp for a regenerate that couldn't actually draw anything. How: This renders a real, disabled-and-explained "Regenerate" instead of a working one.
 
 
 											<InfTipCom
@@ -5130,19 +5130,19 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 												actNamStr='Regenerate'
 												labTexStr='Complete every tutorial above and generate your real list first.'
-											>{ /* What: Info Tip Component. Why: A blocked Regenerate still needs to explain itself. How: This wraps a disabled-looking button with a fixed explanation. Its data-element-name-hook is read by the tours and help mode. */ }
+											>{ /* What: Info Tip Component. Why: A blocked "Regenerate" still needs to explain itself. How: This wraps a disabled-looking button with a fixed explanation. Its data-element-name-hook is read by the tours and help mode. */ }
 
 
 												<IcoSvgCom
 													icoNamStr='refEle'
 													sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
-												/>{ /* What: Icon SVG Component. Why: The disabled Regenerate control keeps the same refresh icon as the real button. How: This renders the refresh glyph at the bas rhythm step, followed by the label text. */ }Regenerate
+												/>{ /* What: Icon SVG Component. Why: The disabled "Regenerate" control keeps the same refresh icon as the real button. How: This renders the refresh glyph at the bas rhythm step, followed by the label text. */ }Regenerate
 
 
 											</InfTipCom>
 
 
-										) : ( // What: Working Regenerate Branch. Why: Outside the guided checklist, the real working Regenerate control belongs here instead. How: This renders the else branch, taken while shoCheBoo is false.
+										) : ( // What: Working Regenerate Branch. Why: Outside the guided checklist, the real working "Regenerate" control belongs here instead. How: This renders the else branch, taken while shoCheBoo is false.
 
 
 											<ButBasCom
@@ -5153,7 +5153,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 												kinValStr='secondary'
 
 												onClick={ () => setConGenBoo( true ) }
-											>{ genActBoo ? 'Generating…' : 'Regenerate' }</ButBasCom> // What: Button Base Component. Why: This is the actual working Regenerate trigger, opening the confirm prompt above. How: This sets conGenBoo, disabled and relabeled while a cascade is already in flight. Its data-element-name-hook is read by the tours, help mode, and the test suites.
+											>{ genActBoo ? 'Generating…' : 'Regenerate' }</ButBasCom> // What: Button Base Component. Why: This is the actual working "Regenerate" trigger, opening the confirm prompt above. How: This sets conGenBoo, disabled and relabeled while a cascade is already in flight. Its data-element-name-hook is read by the tours, help mode, and the test suites.
 
 
 										) }
