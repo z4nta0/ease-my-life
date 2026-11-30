@@ -268,7 +268,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 	const [ addGroBoo, setAddGroBoo ] = React.useState( ( iniForObj && iniForObj.group ) ? true : exiGroArr.length === 0 );                   // What: Adding Group Boolean And Setter. Why: The inline "New Group" sub-form is its own mode, distinct from picking an existing chip. How: This starts open when a prefill explicitly stages a new group name, or when there are no existing groups to choose from at all.
 	const [ newGroStr, setNewGroStr ] = React.useState( ( iniForObj && iniForObj.group ) || '' );                                             // What: New Group String And Setter. Why: This is the live-typed value of the inline "New Group" sub-form. How: This starts from a prefilled group name, or empty.
 	const [ selModStr, setSelModStr ] = React.useState( ( iniForObj && iniForObj.mode ) || 'random' );                                        // What: Selected Mode String And Setter. Why: This is which picker mode is currently chosen. How: This starts from a prefilled mode, or 'random'.
-	const [ incDaiBoo, setIncDaiBoo ] = React.useState( ( iniForObj && 'includeInDaily' in iniForObj ) ? !!iniForObj.includeInDaily : true ); // What: Include Daily Boolean And Setter. Why: Whether this picker is included when the user taps Regenerate on Today. How: This defaults on, matching existing behavior for newly-created pickers, unless editing an existing one, which prefills its own current membership.
+	const [ incDaiBoo, setIncDaiBoo ] = React.useState( ( iniForObj && 'includeInDaily' in iniForObj ) ? !!iniForObj.includeInDaily : true ); // What: Include Daily Boolean And Setter. Why: Whether this picker is included when the user taps "Regenerate" on Today. How: This defaults on, matching existing behavior for newly-created pickers, unless editing an existing one, which prefills its own current membership.
 
 	const daiBloRef = React.useRef< HTMLDivElement | null >( null ); // What: Daily Block Reference. Why: The reveal effect right below needs a handle on the schedule block's own DOM node. How: This is attached to the schedule block's own ref prop, below.
 	const daiTogRef = React.useRef( false );                         // What: Daily Toggled Reference. Why: The reveal effect below must only fire when the USER actually flipped the switch, not on an initial prefilled-true render. How: This is set true by the switch's own onClick and read (but never itself triggers a re-render) by the effect below.
@@ -2453,7 +2453,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 						className={ cssModObj.iteFooDiv }
 
 						data-element-name-hook='iteFooDiv'
-					>{ /* What: Items Footer Div Element. Why: The step's own guidance note and its Back/Create actions sit in one footer row. How: This wraps fooNotDiv and forActDiv. Its data-element-name-hook is read by help mode. */ }
+					>{ /* What: Items Footer Div Element. Why: The step's own guidance note and its "Back" and "Create Picker" actions sit in one footer row. How: This wraps fooNotDiv and forActDiv. Its data-element-name-hook is read by help mode. */ }
 
 
 						<div
@@ -2475,7 +2475,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 							className={ cssModObj.forActDiv }
 
 							data-element-name-hook='forActDiv'
-						>{ /* What: Form Actions Div Element. Why: Back and Create Picker sit side by side. How: This wraps those two buttons. Its data-element-name-hook is read by help mode. */ }
+						>{ /* What: Form Actions Div Element. Why: "Back" and "Create Picker" sit side by side. How: This wraps those two buttons. Its data-element-name-hook is read by help mode. */ }
 
 
 							<ButBasCom

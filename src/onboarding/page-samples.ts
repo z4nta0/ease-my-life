@@ -116,7 +116,7 @@ const clePicFun = ( actStoObj : ActStoTyp ) : void => { // What: Clear Picker Fu
  * `pt_`-prefixed ID, so a page tour can edit and delete real pickers without
  * touching the real hidden samples (`pkr_ob_*` / `it_ob_*`). Each copy carries
  * the sample's name, group, and mode, with its items stripped of their own
- * IDs. Guarded by existence so seeding again can't create duplicate-id
+ * IDs. Guarded by existence so seeding again can't create duplicate-ID
  * pickers. clePicFun removes the copies again. Stats doesn't use these, see
  * state/sample-history.ts's unhHisFun.
  *
@@ -143,7 +143,7 @@ const sedPicFun = ( staAppObj : StaAppTyp, actStoObj : ActStoTyp ) : void => { /
 		const copIdeStr = picCopFun( samPicObj.id ); // What: Copy Identifier String. Why: This copy's own ID must never collide with the real hidden picker's own ID. How: This derives it from samPicObj's own ID via picCopFun.
 
 
-		if ( staAppObj.pickers.some( ( exiPicObj ) => exiPicObj.id === copIdeStr ) ) return; // What: Existing Copy Guard. Why: Seeding again must not create a duplicate-id picker. How: This returns early whenever a picker with this exact copy ID already exists.
+		if ( staAppObj.pickers.some( ( exiPicObj ) => exiPicObj.id === copIdeStr ) ) return; // What: Existing Copy Guard. Why: Seeding again must not create a duplicate-ID picker. How: This returns early whenever a picker with this exact copy ID already exists.
 
 
 
@@ -221,7 +221,7 @@ const cleTasFun = ( actStoObj : ActStoTyp ) : void => { // What: Clear Task Func
  * Seeds a disposable copy of every onboarding sample reminder under its own
  * `pt_`-prefixed ID, same as sedPicFun does for pickers, so a tour can edit
  * and delete real reminders without touching the real hidden samples. Guarded
- * by existence so seeding again can't create duplicate-id reminders. A weekly
+ * by existence so seeding again can't create duplicate-ID reminders. A weekly
  * sample's copy is pinned to today's weekday, the same way the Welcome Tour
  * seeds the real one.
  *
@@ -248,7 +248,7 @@ const sedTasFun = ( staAppObj : StaAppTyp, actStoObj : ActStoTyp ) : void => { /
 		const copIdeStr = tasCopFun( samTasObj.id ); // What: Copy Identifier String. Why: This copy's own ID must never collide with the real hidden reminder's own ID. How: This derives it from samTasObj's own ID via tasCopFun.
 
 
-		if ( staAppObj.tasks.some( ( exiTasObj ) => exiTasObj.id === copIdeStr ) ) return; // What: Existing Copy Guard. Why: Seeding again must not create a duplicate-id reminder. How: This returns early whenever a task with this exact copy ID already exists.
+		if ( staAppObj.tasks.some( ( exiTasObj ) => exiTasObj.id === copIdeStr ) ) return; // What: Existing Copy Guard. Why: Seeding again must not create a duplicate-ID reminder. How: This returns early whenever a task with this exact copy ID already exists.
 
 
 

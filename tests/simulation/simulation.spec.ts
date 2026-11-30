@@ -199,9 +199,9 @@ const remDonFun = ( staAppObj : StaAppTyp, dayIsoStr : string ) => staAppObj.tas
  * uniCarFun = Unique Card Function
  *
  * @summary
- * Finds an unchecked entry card, matching a condition, whose name is shown
- * on no other entry card, so a click on its Skip or Re-Roll button lands on
- * a known entry. Returns the card's locator and entry, or null.
+ * Finds an unchecked entry card, matching a condition, whose name is shown on
+ * no other entry card, so a click on its "Skip" or "Re-Roll" button lands on a
+ * known entry. Returns the card's locator and entry, or null.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -220,7 +220,7 @@ const remDonFun = ( staAppObj : StaAppTyp, dayIsoStr : string ) => staAppObj.tas
  *
 */
 
-const uniCarFun = async ( curPagObj : Page, staAppObj : StaAppTyp, conTesFun : ( curEntObj : StaAppTyp[ 'today' ][ 'entries' ][ number ] ) => boolean ) => { // What: Unique Card Function. Why: Skip and Re-Roll need a card tied to a known entry. How: This matches an entry to a card by a name no other card shows.
+const uniCarFun = async ( curPagObj : Page, staAppObj : StaAppTyp, conTesFun : ( curEntObj : StaAppTyp[ 'today' ][ 'entries' ][ number ] ) => boolean ) => { // What: Unique Card Function. Why: "Skip" and "Re-Roll" need a card tied to a known entry. How: This matches an entry to a card by a name no other card shows.
 
 
 	const namCouMap = new Map< string, number >(); // What: Name Count Map. Why: Only a unique name identifies a card. How: This counts each shown name.
@@ -462,7 +462,7 @@ const runDayFun = async ( curPagObj : Page, dayIsoStr : string, dayIndNum : numb
 
 
 			const isaReuBoo = curTasObj.repeat !== 'once';                  // What: Is-A Recurring Boolean. Why: Only recurring reminders can be skipped. How: This checks the repeat rule.
-			const isaVisBoo = remVisFun( curTasObj, skiStaObj, dayIsoStr ); // What: Is-A Visible Boolean. Why: Only a shown reminder has a Skip button. How: This applies the visibility rule.
+			const isaVisBoo = remVisFun( curTasObj, skiStaObj, dayIsoStr ); // What: Is-A Visible Boolean. Why: Only a shown reminder has a "Skip" button. How: This applies the visibility rule.
 			const notDonBoo = curTasObj.lastDone !== dayIsoStr;             // What: Not Done Boolean. Why: A checked reminder isn't skipped. How: This compares its last done day.
 
 			const canSkiBoo = isaReuBoo && isaVisBoo && notDonBoo; // What: Can Skip Boolean. Why: A reminder qualifies only when all three hold. How: This combines them.

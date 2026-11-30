@@ -346,13 +346,13 @@ test( 're-rolling and skipping animate and save', async ( { page : curPagObj } )
 
 
 
-test( 'the item editor saves only on Save', async ( { page : curPagObj } ) => { // What: Item Editor Test. Why: Edits are drafts until saved. How: This cancels one rename and saves another, checking the cancelled name never saves and no item is added or lost.
+test( 'the item editor saves only on "Save"', async ( { page : curPagObj } ) => { // What: Item Editor Test. Why: Edits are drafts until saved. How: This cancels one rename and saves another, checking the cancelled name never saves and no item is added or lost.
 
 
 	// #region Editor Setup
 
 	const ediCarLoc = curPagObj.locator( ENT_CAR_STR ).filter( { has : curPagObj.locator( '[aria-label="Edit"]' ) } ).first(); // What: Edit Card Locator. Why: The first editable card is used. How: This finds it.
-	const preStaObj = ( await reaStaFun( curPagObj ) )!;                                                                       // What: Previous State Object. Why: Cancel must change nothing. How: This reads the state. // What: Non-Null Note. Why: The day's list was already saved. How: The ! tells TypeScript a state exists.
+	const preStaObj = ( await reaStaFun( curPagObj ) )!;                                                                       // What: Previous State Object. Why: "Cancel" must change nothing. How: This reads the state. // What: Non-Null Note. Why: The day's list was already saved. How: The ! tells TypeScript a state exists.
 
 	// #endregion Editor Setup
 
@@ -471,7 +471,7 @@ test( 'edit mode opens and cancels without reordering', async ( { page : curPagO
 
 	await rcdAniFun( curPagObj ); // What: Recording Start Call. Why: The banner's close animation is confirmed. How: This starts recording.
 
-	await curPagObj.locator( '[data-element-name-hook~="ediCanBut"]' ).first().click(); // What: Cancel Click Call. Why: Cancel leaves Edit Mode. How: This clicks it.
+	await curPagObj.locator( '[data-element-name-hook~="ediCanBut"]' ).first().click(); // What: Cancel Click Call. Why: "Cancel" leaves Edit Mode. How: This clicks it.
 
 	expect( await seeAniFun( curPagObj, 'ediBanDiv--closing' ), 'banner close' ).toBe( true ); // What: Close Animation Assertion. Why: The banner slides away. How: This checks its class appeared.
 
@@ -486,7 +486,7 @@ test( 'edit mode opens and cancels without reordering', async ( { page : curPagO
 	const aftStaObj = ( await reaStaFun( curPagObj ) )!; // What: After State Object. Why: The order is compared afterwards. How: This reads it. // What: Non-Null Note. Why: The day's list was already saved. How: The ! tells TypeScript a state exists.
 
 
-	expect( JSON.stringify( [ aftStaObj.groupOrder, aftStaObj.pickerOrder ] ), 'order unchanged' ).toBe( JSON.stringify( [ preStaObj.groupOrder, preStaObj.pickerOrder ] ) ); // What: Order Assertion. Why: Cancel reorders nothing. How: This compares both orders.
+	expect( JSON.stringify( [ aftStaObj.groupOrder, aftStaObj.pickerOrder ] ), 'order unchanged' ).toBe( JSON.stringify( [ preStaObj.groupOrder, preStaObj.pickerOrder ] ) ); // What: Order Assertion. Why: "Cancel" reorders nothing. How: This compares both orders.
 
 	// #endregion Order Check
 
@@ -695,7 +695,7 @@ test( 'refilling an Ease Down item keeps its streak going', async ( { page : cur
 
 	await easCarLoc.locator( '[aria-label="Edit"]' ).click();                           // What: Editor Open Call. Why: Refill lives in the item editor. How: This opens it.
 	await curPagObj.getByRole( 'button', { name : 'Refill' } ).click();                 // What: Refill Click Call. Why: The refill fills the item before it runs out. How: This clicks the editor's "Refill" button by its name.
-	await curPagObj.locator( '[data-element-name-hook~="iteSavBut"]' ).first().click(); // What: Save Click Call. Why: The refill is a draft until saved. How: This clicks Save.
+	await curPagObj.locator( '[data-element-name-hook~="iteSavBut"]' ).first().click(); // What: Save Click Call. Why: The refill is a draft until saved. How: This clicks "Save".
 
 	await waiStaFun( curPagObj, ( staAppObj ) => staAppObj.items.find( ( curIteObj ) => curIteObj.id === easIteObj.id )?.value === thrValNum, 'item refilled' ); // What: Refill Wait. Why: The check-off has to follow the saved refill. How: This waits for the item to reach the threshold.
 

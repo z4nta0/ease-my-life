@@ -897,7 +897,7 @@ function migStaFun ( curStaObj : RawSavTyp ) : StaAppTyp {
 					const norKeyStr = norGroFun( curGroStr ) || curGroStr; // What: Normalized Key String. Why: The new pickerOrder must be keyed the same way groupOrder now is. How: This normalizes curGroStr, falling back to itself when the normalizer declines.
 
 
-					rmpOrdObj[ norKeyStr ] = ( rmpOrdObj[ norKeyStr ] || [] ).concat( picIdeArr ); // What: Remapped Bucket Concat. Why: 2 old keys that normalize to the same new key must have their own picker-id lists merged, not overwrite each other. How: This concatenates picIdeArr onto whatever's already filed under norKeyStr.
+					rmpOrdObj[ norKeyStr ] = ( rmpOrdObj[ norKeyStr ] || [] ).concat( picIdeArr ); // What: Remapped Bucket Concat. Why: 2 old keys that normalize to the same new key must have their own picker-ID lists merged, not overwrite each other. How: This concatenates picIdeArr onto whatever's already filed under norKeyStr.
 
 
 				}

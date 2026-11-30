@@ -38,7 +38,7 @@ import { WelTouCom    } from './onboarding/welcome-tour.tsx';    // What: Welcom
  * app.tsx = App
  *
  * @summary
- * The app's own root component. AppRooCom owns the single active-tab-id in
+ * The app's own root component. AppRooCom owns the single active-tab-ID in
  * React state, calls useAppStaFun() once for the entire state layer, and
  * renders one of the five tabs directly, there is no router. It also owns
  * theme application (resolving and writing the active palette's own CSS custom

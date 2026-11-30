@@ -1370,7 +1370,7 @@ function PicBloCom ( { dayKeyStr, isaSupBoo, picRcdObj, staAppObj } : PlcProTyp 
 
 
 
-							<span>{ donCouNum } done</span>{ /* What: Done Count Span Element. Why: This says how many items are done today. How: This renders donCouNum followed by the word done. */ }
+							<span>{ donCouNum } done</span>{ /* What: Done Count Span Element. Why: This says how many items are done today. How: This renders donCouNum followed by the word "done". */ }
 
 
 						</span>
@@ -1879,7 +1879,7 @@ type RlcProTyp = { onCloLogFun : () => void, staAppObj : StaAppTyp }; // What: R
  *
  * @summary
  * The Reminders section's own log panel, listing every non-hidden
- * task/reminder with its own current status (done/due today/skipped/
+ * task/reminder with its own current status ("Done"/"Due today"/"Skipped"/
  * not yet due) and, for a not-yet-due one, a short relative due label.
  * Pinned to the last generation's own anchor date (TAS_NAM_OBJ.ancDatFun),
  * not live "now", so its statuses match that snapshot.
@@ -2119,10 +2119,10 @@ function RemLogCom ( { onCloLogFun, staAppObj } : RlcProTyp ) : React.JSX.Elemen
 
 
 
-							{ rowStaStr === 'skip' && ( // What: Skip Status Visibility Check. Why: A skipped row shows its own x icon plus a Skipped pill. How: This renders only while rowStaStr is 'skip'.
+							{ rowStaStr === 'skip' && ( // What: Skip Status Visibility Check. Why: A skipped row shows its own x icon plus a "Skipped" pill. How: This renders only while rowStaStr is 'skip'.
 
 
-								<React.Fragment>{ /* What: Skip Status Fragment. Why: The x icon and its own Skipped pill are true siblings with no shared wrapper of their own. How: This groups both without adding an extra DOM node. */ }
+								<React.Fragment>{ /* What: Skip Status Fragment. Why: The x icon and its own "Skipped" pill are true siblings with no shared wrapper of their own. How: This groups both without adding an extra DOM node. */ }
 
 
 									<span className={` ${ cssModObj.staIcoSpa }   ${ cssModObj.staIcoSpaSkip } `}>{ /* What: Status Icon Span Element. Why: A skipped row's own status needs a recognizable x glyph before its pill. How: This renders IcoSetCom's own "x" shape. */ }
