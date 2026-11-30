@@ -19,7 +19,7 @@ import { HelButCom    } from '../../help/button.tsx';               // What: Hel
 import { HelOveCom    } from '../../help/mode.tsx';                 // What: Help Overlay Component. Why: Help mode needs its own dimmed overlay plus tooltips layered above this tab's real content. How: This is rendered once, driven by helModBoo and SET_HEL_ARR.
 import { HolEdiCom    } from './holiday-editor.tsx';                // What: Holiday Editor Component. Why: The Holidays section's own editable list lives in its own file. How: This is rendered once in TabSetCom's Holidays section.
 import { InfTipCom    } from '../../ui/info-tip.tsx';               // What: Info Tip Component. Why: A disabled Export/Reset button still needs to explain why it is disabled. How: This wraps those buttons, given a label prop with the explanation.
-import { LegModCom    } from './legal-docs.tsx';                    // What: Legal Modal Component. Why: The Legal section's View buttons need somewhere to actually show the Privacy Policy/Terms of Service text. How: This is rendered once, driven by legDocStr, and closed by clearing that state back to null.
+import { LegModCom    } from './legal-docs.tsx';                    // What: Legal Modal Component. Why: The Legal section's "View" buttons need somewhere to actually show the Privacy Policy/Terms of Service text. How: This is rendered once, driven by legDocStr, and closed by clearing that state back to null.
 import { NOT_NAM_OBJ  } from '../../platform/notify.ts';            // What: Notification Namespace Object. Why: The Daily generator's notify-me row needs to read/request the browser's notification permission. How: This is called through its own methods, such as perCheFun().
 import { ONB_SPI_ARR  } from '../../state/onboarding-seed-data.ts'; // What: Onboarding Sample-Picker-Identifiers Array. Why: Replaying the welcome tour needs to tell a real, established account apart from one still holding only seeded sample pickers. How: This is checked against staAppObj.pickers to decide whether to self-heal stale onboarding flags before the tour starts.
 import { PicAniCom    } from './previews.tsx';                      // What: Picker Animation Component. Why: The picker-animation style picker needs a live preview the user can play. How: This is rendered inside the Picker Animation card, driven by picPreStr/picTokNum.
@@ -32,7 +32,7 @@ import { SET_HEL_ARR  } from '../../help/settings-catalog.tsx';     // What: Set
 import { STG_NAM_OBJ  } from '../../state/storage.ts';              // What: Storage Namespace Object. Why: The Data Control section reports where data lives and reads the true persisted pick log before exporting. How: This is called through its own methods, such as staRepFun().
 import { StyRadCom    } from './style-radio.tsx';                   // What: Style Radio Component. Why: Appearance's Picker animation and Completion celebration pickers share one radio list. How: This is rendered twice in TabSetCom's Appearance section.
 import { TheSecCom    } from './theme-picker.tsx';                  // What: Theme Section Component. Why: Appearance's own Light and Dark theme cards live in their own file. How: This is rendered once in TabSetCom's Appearance section.
-import { TIP_URL_STR  } from '../../constants.ts';                  // What: Tip URL String. Why: The About section's Buy Me a Coffee button opens the Ko-fi tip page. How: This is opened in a new tab when the button is clicked, and disables the button while unset.
+import { TIP_URL_STR  } from '../../constants.ts';                  // What: Tip URL String. Why: The About section's "Buy Me a Coffee" button opens the Ko-fi tip page. How: This is opened in a new tab when the button is clicked, and disables the button while unset.
 import { togFadFun    } from '../../ui/edge-fade.ts';               // What: Toggle Fade Function. Why: The section rail hides each edge fade once that edge is reached. How: This is called by the rail's own scroll and resize handlers.
 import { useEscCanFun } from '../../ui/escape-cancel.ts';           // What: Use Escape Cancel Function. Why: Both the pending-import and pending-reset confirmations need Escape to back out, like every other confirm in the app. How: This is called once per confirmation, gated on that confirmation's own open boolean.
 
@@ -239,7 +239,7 @@ type LwcProTyp = { className : string, 'data-element-name-hook' : string, labTex
  *
  * @summary
  * Renders one legal document's row in the tab's info-plus-action layout:
- * the document's name and description beside a View button.
+ * the document's name and description beside a "View" button.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -273,7 +273,7 @@ function LegRowCom ( { className, 'data-element-name-hook' : hooNamStr, labTexSt
 			className={ className }
 
 			data-element-name-hook={ hooNamStr }
-		>{ /* What: Legal Row Div Element. Why: The label/description and the View button need to sit in the tab's usual info-plus-action row layout. How: This wraps the info block and the View button. Its data-element-name-hook is read by help mode and the test suites. */ }
+		>{ /* What: Legal Row Div Element. Why: The label/description and the "View" button need to sit in the tab's usual info-plus-action row layout. How: This wraps the info block and the "View" button. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
 			<div className={ cssModObj.setInfDiv }>{ /* What: Settings Info Div Element. Why: The row's own name and description need their own grouping, apart from the button. How: This wraps the name span and the description span. */ }
@@ -349,7 +349,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 
-	const [ legDocStr, setLegDocStr ] = React.useState< 'privacy' | 'terms' | null >( null ); // What: Legal Document String And Setter. Why: The Legal section's own View buttons need somewhere to record which document ('privacy' | 'terms') to show, or null for neither. How: This gates and selects LegModCom's own content below.
+	const [ legDocStr, setLegDocStr ] = React.useState< 'privacy' | 'terms' | null >( null ); // What: Legal Document String And Setter. Why: The Legal section's own "View" buttons need somewhere to record which document ('privacy' | 'terms') to show, or null for neither. How: This gates and selects LegModCom's own content below.
 
 
 
@@ -851,7 +851,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 
-	const enaNotFun = () => { if ( NOT_NAM_OBJ ) NOT_NAM_OBJ.reqPerFun().then( () => setNotPerStr( NOT_NAM_OBJ.perCheFun() ) ); }; // What: Enable Notification Function. Why: The notify-me row's own explicit Enable button needs a direct way to (re-)request permission. How: This calls NOT_NAM_OBJ.reqPerFun, refreshing notPerStr once it resolves.
+	const enaNotFun = () => { if ( NOT_NAM_OBJ ) NOT_NAM_OBJ.reqPerFun().then( () => setNotPerStr( NOT_NAM_OBJ.perCheFun() ) ); }; // What: Enable Notification Function. Why: The notify-me row's own explicit "Enable" button needs a direct way to (re-)request permission. How: This calls NOT_NAM_OBJ.reqPerFun, refreshing notPerStr once it resolves.
 
 	// #endregion Daily Generator Notifications
 
@@ -924,7 +924,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 	// #region App Installation State
 
 	const isaStaBoo = !!( PWA_NAM_OBJ && PWA_NAM_OBJ.isaStaFun() );                                   // What: Is-A Standalone Boolean. Why: Several install-related rows below need to know whether the app is already running installed/standalone. How: This calls PWA_NAM_OBJ.isaStaFun(), guarded against PWA_NAM_OBJ itself being unavailable.
-	const canInsBoo = !!( PWA_NAM_OBJ && PWA_NAM_OBJ.canInsFun() );                                   // What: Can Install Boolean. Why: The Install button itself should only render while an install prompt is actually available. How: This calls PWA_NAM_OBJ.canInsFun(), guarded against PWA_NAM_OBJ itself being unavailable.
+	const canInsBoo = !!( PWA_NAM_OBJ && PWA_NAM_OBJ.canInsFun() );                                   // What: Can Install Boolean. Why: The "Install app" button itself should only render while an install prompt is actually available. How: This calls PWA_NAM_OBJ.canInsFun(), guarded against PWA_NAM_OBJ itself being unavailable.
 	const iosInsBoo = !!( PWA_NAM_OBJ && PWA_NAM_OBJ.isaIosBoo && !isaStaBoo );                       // What: iOS Install Boolean. Why: iOS/iPadOS need their own "Add to Home Screen" instructions instead of the native install prompt. How: This is true only when PWA_NAM_OBJ reports isaIosBoo and the app is not already standalone.
 	const macInsBoo = !!( PWA_NAM_OBJ && PWA_NAM_OBJ.isaMacBoo && !isaStaBoo );                       // What: Mac Install Boolean. Why: macOS Safari needs its own "Add to Dock" instructions instead of the native install prompt. How: This is true only when PWA_NAM_OBJ reports isaMacBoo and the app is not already standalone.
 	const insStaStr = ( PWA_NAM_OBJ && PWA_NAM_OBJ.insStaFun ) ? PWA_NAM_OBJ.insStaFun() : 'pending'; // What: Install State String. Why: The Data Control section's own install-related messaging branches on this exact value. How: This calls PWA_NAM_OBJ.insStaFun(), falling back to 'pending' when that method itself is unavailable. // Feature-detected rather than named-browser: 'unsupported' means no install prompt exists, and 'pending' means support isn't known yet.
@@ -946,7 +946,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 
-		if ( bytCouNum < 1024 * 1024 ) return ( bytCouNum / 1024 ).toFixed( 0 ) + ' KB'; // What: Kilobyte Unit Branch. Why: A size under 1MB reads most naturally in whole kilobytes. How: This divides bytCouNum by 1,024, rounds to a whole number, and suffixes it with ' KB'.
+		if ( bytCouNum < 1024 * 1024 ) return ( bytCouNum / 1024 ).toFixed( 0 ) + ' KB'; // What: Kilobyte Unit Branch. Why: A size under 1 MB reads most naturally in whole kilobytes. How: This divides bytCouNum by 1,024, rounds to a whole number, and suffixes it with ' KB'.
 
 
 
@@ -990,7 +990,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 	// #region Install And Protect Actions
 
-	const onInsAppFun = async () => { // What: On Install App Function. Why: The Install button's own click handler needs to run the real install prompt and report its outcome. How: This awaits PWA_NAM_OBJ.askInsFun() and sets perMesObj based on whether the user accepted or dismissed it.
+	const onInsAppFun = async () => { // What: On Install App Function. Why: The "Install app" button's own click handler needs to run the real install prompt and report its outcome. How: This awaits PWA_NAM_OBJ.askInsFun() and sets perMesObj based on whether the user accepted or dismissed it.
 
 
 		const insResStr = await PWA_NAM_OBJ.askInsFun(); // What: Install Result String. Why: The actual outcome ('accepted' | 'dismissed') decides which message to show. How: This awaits PWA_NAM_OBJ's own askInsFun() call.
@@ -1005,7 +1005,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 
-	const onProDatFun = async () => { // What: On Protect Data Function. Why: The Protect Data button's own click handler needs to run the real persistence request and report its outcome. How: This awaits PWA_NAM_OBJ.askPerFun(), sets perMesObj accordingly, then refreshes the storage status row.
+	const onProDatFun = async () => { // What: On Protect Data Function. Why: The "Protect Data" button's own click handler needs to run the real persistence request and report its outcome. How: This awaits PWA_NAM_OBJ.askPerFun(), sets perMesObj accordingly, then refreshes the storage status row.
 
 
 		const perOkaBoo = await PWA_NAM_OBJ.askPerFun( true ); // What: Persist Okay Boolean. Why: Whether the browser actually granted persistence decides which message to show. How: This awaits PWA_NAM_OBJ's own askPerFun(true) call.
@@ -1468,7 +1468,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 
-	const bmcIdeStr = 'braMarCli--set'; // What: Brand-Mark-ClipPath Identifier String. Why: This header renders the same logo svg as every other tab header, and clipPath IDs must be document-unique. How: This appends a "--set" modifier to the shared braMarCli base ID, keeping it distinct from the nav's own unmodified "braMarCli" and the other tabs' logos.
+	const bmcIdeStr = 'braMarCli--set'; // What: Brand-Mark-ClipPath Identifier String. Why: This header renders the same logo SVG as every other tab header, and clipPath IDs must be document-unique. How: This appends a "--set" modifier to the shared braMarCli base ID, keeping it distinct from the nav's own unmodified "braMarCli" and the other tabs' logos.
 
 
 
@@ -2207,7 +2207,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 
-									{ notPerStr === 'default' && ( // What: Enable Button Check. Why: An Enable button only makes sense while permission has not yet been decided either way. How: This renders the ButBasCom only while notPerStr is 'default'.
+									{ notPerStr === 'default' && ( // What: Enable Button Check. Why: An "Enable" button only makes sense while permission has not yet been decided either way. How: This renders the ButBasCom only while notPerStr is 'default'.
 
 
 										<ButBasCom
@@ -2400,10 +2400,10 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 
-								<div className={ cssModObj.stoActDiv }>{ /* What: Storage Actions Div Element. Why: The Install and Protect Data buttons need their own grouping, apart from the info block. How: This conditionally renders whichever of the 3 buttons currently applies. */ }
+								<div className={ cssModObj.stoActDiv }>{ /* What: Storage Actions Div Element. Why: The "Install app" and "Protect Data" buttons need their own grouping, apart from the info block. How: This conditionally renders whichever of the 3 buttons currently applies. */ }
 
 
-									{ canInsBoo && ( // What: Install Button Check. Why: An Install button should only ever show while a real install prompt is actually available. How: This renders the ButBasCom only while canInsBoo is true.
+									{ canInsBoo && ( // What: Install Button Check. Why: An "Install app" button should only ever show while a real install prompt is actually available. How: This renders the ButBasCom only while canInsBoo is true.
 
 
 										<ButBasCom
@@ -2436,7 +2436,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 
-									{ !( stoStaObj && stoStaObj.perBoo ) && ( // What: Protect Data Button Check. Why: The Protect Data button only makes sense while persistence has not already been granted. How: This renders the ButBasCom only while stoStaObj reports persisted as falsy (or is not yet loaded).
+									{ !( stoStaObj && stoStaObj.perBoo ) && ( // What: Protect Data Button Check. Why: The "Protect Data" button only makes sense while persistence has not already been granted. How: This renders the ButBasCom only while stoStaObj reports persisted as falsy (or is not yet loaded).
 
 
 										<ButBasCom
@@ -2904,7 +2904,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 						className={ cssModObj.setAboSec }
 
 						data-element-name-hook='setAboSec'
-					>{ /* What: Settings About Section Element. Why: This is the About section's own root, registering itself for scroll-spy/jump-to. How: This wraps the section header and the intro copy, plus 4 Cards: the app identity, the Buy Me a Coffee row, the replay-tour row, and ConSupCom. Its data-element-name-hook is read by the tours. */ }
+					>{ /* What: Settings About Section Element. Why: This is the About section's own root, registering itself for scroll-spy/jump-to. How: This wraps the section header and the intro copy, plus 4 Cards: the app identity, the "Buy Me a Coffee" row, the replay-tour row, and ConSupCom. Its data-element-name-hook is read by the tours. */ }
 
 
 						<div className={ cssModObj.secHeaDiv }>{ /* What: Section Header Div Element. Why: Every section names itself with this same small heading style. How: This wraps the section's own kicker span below. */ }
@@ -2960,7 +2960,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 								className={ cssModObj.supProDiv }
 
 								data-element-name-hook='supProDiv'
-							>{ /* What: Support Project Div Element. Why: The label/description and the Buy Me a Coffee button need to sit in the tab's usual info-plus-action row layout. How: This wraps the info block and the ButBasCom. Its data-element-name-hook is read by help mode. */ }
+							>{ /* What: Support Project Div Element. Why: The label/description and the "Buy Me a Coffee" button need to sit in the tab's usual info-plus-action row layout. How: This wraps the info block and the ButBasCom. Its data-element-name-hook is read by help mode. */ }
 
 
 								<div className={ cssModObj.setInfDiv }>{ /* What: Settings Info Div Element. Why: The row's own name and description need their own grouping, apart from the button. How: This wraps the name span and the description span. */ }
@@ -2983,7 +2983,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 									sizValStr='sm'
 
 									onClick={ () => { if ( TIP_URL_STR ) window.open( TIP_URL_STR, '_blank', 'noopener,noreferrer' ); } } // What: Tip Click Handler. Why: The Ko-fi tip page is a separate site, and leaving the app for it would lose the user's place. How: This opens TIP_URL_STR in a new tab, cut off from this page, only while it is set.
-								>{ TIP_URL_STR ? <>Buy Me a Coffee<span data-new-tab-note> (opens Ko-fi in a new tab)</span></> : 'Coming Soon' }</ButBasCom>{ /* What: Button Base Component. Why: This opens the Ko-fi tip page, or stands in disabled while a build has none. How: This reads Buy Me a Coffee while TIP_URL_STR is set, and Coming Soon otherwise. Its data-element-name-hook is read by the test suites. */ }
+								>{ TIP_URL_STR ? <>Buy Me a Coffee<span data-new-tab-note> (opens Ko-fi in a new tab)</span></> : 'Coming Soon' }</ButBasCom>{ /* What: Button Base Component. Why: This opens the Ko-fi tip page, or stands in disabled while a build has none. How: This reads "Buy Me a Coffee" while TIP_URL_STR is set, and "Coming Soon" otherwise. Its data-element-name-hook is read by the test suites. */ }
 
 
 							</div>
@@ -3000,7 +3000,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 								className={ cssModObj.repTouDiv }
 
 								data-element-name-hook='repTouDiv'
-							>{ /* What: Replay Tour Div Element. Why: The label/description and the Replay Tour button need to sit in the tab's usual info-plus-action row layout. How: This wraps the info block and the Replay Tour ButBasCom. Its data-element-name-hook is read by help mode and the test suites. */ }
+							>{ /* What: Replay Tour Div Element. Why: The label/description and the "Replay Tour" button need to sit in the tab's usual info-plus-action row layout. How: This wraps the info block and the "Replay Tour" ButBasCom. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
 								<div className={ cssModObj.setInfDiv }>{ /* What: Settings Info Div Element. Why: The row's own name and description need their own grouping, apart from the button. How: This wraps the name span and the description span. */ }
@@ -3098,7 +3098,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 								subTexStr='How your data is collected, used, and stored.'
 
 								onClick={ () => setLegDocStr( 'privacy' ) }
-							/>{ /* What: Legal Row Component. Why: The Privacy Policy needs the tab's usual info-plus-action row, with a View button. How: This renders the name, its description, and a View button that sets legDocStr to 'privacy'. Its data-element-name-hook is read by help mode and the test suites. */ }
+							/>{ /* What: Legal Row Component. Why: The Privacy Policy needs the tab's usual info-plus-action row, with a "View" button. How: This renders the name, its description, and a "View" button that sets legDocStr to 'privacy'. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
 
@@ -3111,7 +3111,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 								subTexStr='The rules for using Ease My Life, including paid features.'
 
 								onClick={ () => setLegDocStr( 'terms' ) }
-							/>{ /* What: Legal Row Component. Why: The Terms of Service needs the tab's usual info-plus-action row, with a View button. How: This renders the name, its description, and a View button that sets legDocStr to 'terms'. Its data-element-name-hook is read by help mode. */ }
+							/>{ /* What: Legal Row Component. Why: The Terms of Service needs the tab's usual info-plus-action row, with a "View" button. How: This renders the name, its description, and a "View" button that sets legDocStr to 'terms'. Its data-element-name-hook is read by help mode. */ }
 
 
 						</CarSurCom>

@@ -1670,17 +1670,17 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 											</>
 
 
-										) : ( // What: No Eligible Day Branch. Why: With nothing to skip to, the prompt just needs a plain explanatory message and Close button instead. How: This renders the else branch, taken while skiLabStr is null.
+										) : ( // What: No Eligible Day Branch. Why: With nothing to skip to, the prompt just needs a plain explanatory message and "Close" button instead. How: This renders the else branch, taken while skiLabStr is null.
 
 
-											<>{ /* What: No Day Fragment. Why: The explanation and its Close button render together as one branch. How: This groups them with no wrapper element. */ }
+											<>{ /* What: No Day Fragment. Why: The explanation and its "Close" button render together as one branch. How: This groups them with no wrapper element. */ }
 
 
 												<div className={ cssModObj.skiMesDiv }>No upcoming eligible day to skip to.</div>{ /* What: Skip Message Div Element. Why: curTasObj has no eligible day at all to defer to, e.g. every allowed weekday is excluded. How: This renders the plain explanatory text instead of a real confirm question. */ }
 
 
 
-												<div className={ cssModObj.skiActDiv }>{ /* What: Skip Actions Div Element. Why: Even with nothing to confirm, the prompt still needs a way to close. How: This wraps the single Close ButBasCom below. */ }
+												<div className={ cssModObj.skiActDiv }>{ /* What: Skip Actions Div Element. Why: Even with nothing to confirm, the prompt still needs a way to close. How: This wraps the single "Close" ButBasCom below. */ }
 
 
 													<ButBasCom

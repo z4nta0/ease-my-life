@@ -1485,7 +1485,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 						aria-label='Ease My Life link to go to the Today page'
 
 						onClick={ onNavHomFun }
-					>{ /* What: Brand Mark Button Element. Why: The logo/wordmark also works as a shortcut back to the Today tab. How: This wraps the theme-wired logo svg below and jumps to Today on click. Its data-element-name-hook is read by help mode. */ }
+					>{ /* What: Brand Mark Button Element. Why: The logo/wordmark also works as a shortcut back to the Today tab. How: This wraps the theme-wired logo SVG below and jumps to Today on click. Its data-element-name-hook is read by help mode. */ }
 
 
 						<svg
