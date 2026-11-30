@@ -1021,7 +1021,6 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 	};
 
 
-
 	React.useEffect( () => { if ( perMesObj ) annStaFun( perMesObj.texStr ); }, [ perMesObj ] ); // What: Persist Message Announce Effect. Why: An install or protect result has to reach screen reader users, and the app's live region is in the page from load, unlike the message span. How: This announces each new result message once it's set, re-running whenever perMesObj changes.
 
 	// #endregion Install And Protect Actions
