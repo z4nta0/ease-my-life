@@ -2555,7 +2555,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 					const carTexStr = conRcdObj.cardText || conRcdObj.name; // What: Card Text String. Why: The day-off card needs its own display text. How: This reads conRcdObj.cardText, falling back to its own name.
 
 
-					daoCarArr.push({ // What: Dayoff Card Push. Why: This is the actual card the commit step below turns into a real entry. How: This builds the full day-off record, tagging a period key only for a non-daily picker.
+					daoCarArr.push({ // What: Day-Off Card Push. Why: This is the actual card the commit step below turns into a real entry. How: This builds the full day-off record, tagging a period key only for a non-daily picker.
 
 
 						cardText      : carTexStr,                  // What: Card Text. Why: The card shows the conditional's own message. How: This passes carTexStr.
@@ -3152,7 +3152,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 			const curSloObj = genMapObj[ picIdeStr ]; // What: Current Slot Object. Why: The day-off special case below needs this slot's own info. How: This reads genMapObj at picIdeStr.
 
 
-			if ( curSloObj && curSloObj.kinStr === 'dayoff' && havDaoSet.has( curSloObj.conStr ) ) continue; // What: Already Present Dayoff Skip. Why: A day-off card already on screen (by conditional, not picker id) needs no placeholder either. How: This skips picIdeStr when both conditions hold.
+			if ( curSloObj && curSloObj.kinStr === 'dayoff' && havDaoSet.has( curSloObj.conStr ) ) continue; // What: Already Present Day-Off Skip. Why: A day-off card already on screen (by conditional, not picker id) needs no placeholder either. How: This skips picIdeStr when both conditions hold.
 
 
 
@@ -4456,7 +4456,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 											left           : `${ curParObj.posXcoNum }%`,
 											top            : `${ curParObj.posYcoNum }%`
 										}}
-									>&#10022;</span> // What: Sparkle Piece Span Element. Why: This is one single sparkle piece, positioned/timed entirely via inline style. How: This renders a fixed glyph at curParObj's own randomized position/delay.
+									>✦</span> // What: Sparkle Piece Span Element. Why: This is one single sparkle piece, positioned/timed entirely via inline style. How: This renders a fixed glyph at curParObj's own randomized position/delay.
 
 
 								))}
@@ -4993,7 +4993,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 								<p className={ cssModObj.onbTexPar }>You either have no pickers that are set to run with the auto-generator, or you do have pickers set to run with the auto-generator but they are not set to run on this day.</p>{ /* What: Onboarding Text Paragraph Element. Why: The user needs to understand exactly why nothing shows up today. How: This renders a fixed explanatory sentence. */ }
 
 								<p className={ cssModObj.onbTexPar }>{ /* What: Onboarding Text Paragraph Element. Why: The user still needs an actual path forward, not just an explanation. How: This renders 2 inline tab-switch buttons inside a fixed sentence. */ }
-									You can either change your pickers&rsquo; settings in the <button
+									You can either change your pickers’ settings in the <button
 										className={ cssModObj.subLinBut }
 
 										type='button'

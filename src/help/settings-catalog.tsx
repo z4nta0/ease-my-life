@@ -83,7 +83,7 @@ const SET_HEL_ARR : HelIteTyp[] = [ // What: Settings Help Array. Why: This is t
 		selStr : '[data-element-name-hook~="setAppSec"] [data-element-name-hook~="setRowDiv"]:has(button[aria-label="System preference"])',
 		titStr : 'System Theme Preference',
 
-		bodEle : <>When on, the app follows your system's own light/dark setting and automatically switches between your chosen light and dark themes (e.g. Ink &rarr; Night) whenever your system does. When off, only your manually selected theme below applies.</>
+		bodEle : <>When on, the app follows your system's own light/dark setting and automatically switches between your chosen light and dark themes (e.g. Ink → Night) whenever your system does. When off, only your manually selected theme below applies.</>
 
 
 	},

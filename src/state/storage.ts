@@ -1311,7 +1311,7 @@ async function reaPerFun () : Promise< RawSavTyp > {
  * combined), and browsers deliberately distort it besides, Chromium
  * pads opaque cached responses by roughly 7MB each, and Firefox has
  * been observed returning a usage figure three orders of magnitude
- * above both its own site-data figure and the real bytes (1838MB
+ * above both its own site-data figure and the real bytes (1,838MB
  * reported against 1.3MB actual). Presenting that to a user as "used"
  * would read as a bug in the app, so this measures what was actually
  * written instead, keeping estimate() only for headroom, where an

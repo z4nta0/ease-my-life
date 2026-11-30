@@ -596,7 +596,7 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 								key={ iteDatObj.weight }
 
 								className={` ${ cssModObj.ediSubSpa }   ${ cssModObj.ediSubSpaFade } `}
-							>{ iteDatObj.weight === 1 ? <><strong>baseline</strong> pick chance</> : <><strong>{ iteDatObj.weight }&times;</strong> more likely than w1</> }</span>{ /* What: Editor Sub Span Element. Why: The live weight subtitle needs its own fade-replace key so a change visibly refreshes it. How: This renders one of two phrasings depending on whether item.weight is the baseline 1, keyed by weight. */ }
+							>{ iteDatObj.weight === 1 ? <><strong>baseline</strong> pick chance</> : <><strong>{ iteDatObj.weight }×</strong> more likely than w1</> }</span>{ /* What: Editor Sub Span Element. Why: The live weight subtitle needs its own fade-replace key so a change visibly refreshes it. How: This renders one of two phrasings depending on whether item.weight is the baseline 1, keyed by weight. */ }
 
 
 						</div>
@@ -616,7 +616,7 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 								aria-label='Less weight'
 
 								onClick={ () => onPatIteFun( { weight : Math.max( 1, iteDatObj.weight - 1 ) } ) }
-							>&minus;</button>{ /* What: Weight Step Button Element. Why: This is the actual decrement control. How: This clamps the draft's weight down to a minimum of 1 via onPatIteFun. */ }
+							>−</button>{ /* What: Weight Step Button Element. Why: This is the actual decrement control. How: This clamps the draft's weight down to a minimum of 1 via onPatIteFun. */ }
 
 							<span className={ cssModObj.weiValSpa }>w{ iteDatObj.weight }</span>{ /* What: Weight Value Span Element. Why: The current weight needs a plain numeric display between the two buttons. How: This renders the literal "w" prefix plus item.weight. */ }
 

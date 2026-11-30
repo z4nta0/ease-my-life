@@ -810,7 +810,7 @@
 @container appRooDiv ( max-width : 500px ) { /* What: Very Narrow Table Header Div In Log Conditionals Div. Why: At 500px and below the status column shrinks too. How: This applies only when the app is 500px wide or less. */
 
 
-	.logConDiv .tabHeaDiv { /* What: Very Narrow Table Header Div In Log Conditionals Div. Why: The Conditionals header keeps room for its Triggered pills. How: This narrows the three value columns so the wider status column still fits. */
+	.logConDiv .tabHeaDiv { /* What: Very Narrow Table Header Div In Log Conditionals Div. Why: The Conditionals header keeps room for its "Triggered" pills. How: This narrows the three value columns so the wider status column still fits. */
 
 
 		grid-template-columns : 1fr calc( var( --ver-rhy-p03 ) * 1rem ) calc( var( --ver-rhy-p03 ) * 1rem ) calc( var( --ver-rhy-p03 ) * 1rem ) calc( var( --ver-rhy-p06 ) * 1rem ); /* Vertical Rhythm Base Plus 3 ~= 33.876px, Vertical Rhythm Base Plus 6 ~= 78.751px */
@@ -943,7 +943,7 @@
 @container appRooDiv ( max-width : 500px ) { /* What: Very Narrow Conditional Row Div. Why: At 500px and below the status column shrinks too. How: This applies only when the app is 500px wide or less. */
 
 
-	.conRowDiv { /* What: Tightest Conditional Row Div. Why: The row keeps room for its Triggered pill. How: This narrows the three value columns so the wider status column still fits. */
+	.conRowDiv { /* What: Tightest Conditional Row Div. Why: The row keeps room for its "Triggered" pill. How: This narrows the three value columns so the wider status column still fits. */
 
 
 		grid-template-columns : 1fr calc( var( --ver-rhy-p03 ) * 1rem ) calc( var( --ver-rhy-p03 ) * 1rem ) calc( var( --ver-rhy-p03 ) * 1rem ) calc( var( --ver-rhy-p06 ) * 1rem ); /* Vertical Rhythm Base Plus 3 ~= 33.876px, Vertical Rhythm Base Plus 6 ~= 78.751px */

@@ -439,7 +439,7 @@
 
 /* #region forGroDiv */
 
-.forGroDiv { /* What: Form Groups Div. Why: The existing groups and the New Group chip wrap together under the label. How: This lays them out in a wrapping row, wrapping onto two lines at about 545px wide and below for the fixture's groups. */
+.forGroDiv { /* What: Form Groups Div. Why: The existing groups and the "New Group" chip wrap together under the label. How: This lays them out in a wrapping row, wrapping onto two lines at about 545px wide and below for the fixture's groups. */
 
 
 	display    : flex;
@@ -1066,7 +1066,7 @@
 
 /* #region schPreDiv */
 
-.schPreDiv { /* What: Schedule Presets Div. Why: The Every Day, Weekdays, and Weekends shortcuts sit together. How: This lines them up in a wrapping row, holding one line at 320px. */
+.schPreDiv { /* What: Schedule Presets Div. Why: The "Every day", "Weekdays", and "Weekends" shortcuts sit together. How: This lines them up in a wrapping row, holding one line at 320px. */
 
 
 	display   : flex;
@@ -1418,7 +1418,7 @@
 
 }
 
-.delActDiv { /* What: Delete Actions Div. Why: Cancel and Delete stay together at their natural size. How: This lays them out in a row that never grows or shrinks. */
+.delActDiv { /* What: Delete Actions Div. Why: "Cancel" and "Delete" stay together at their natural size. How: This lays them out in a row that never grows or shrinks. */
 
 
 	display : flex;
@@ -1605,7 +1605,7 @@
 
 /* #region iteAddDiv */
 
-.iteAddDiv { /* What: Item Add Div. Why: The new-item row, an open item editor, and the Add Item button share one slot below the pool. How: This stacks them in a spaced column. */
+.iteAddDiv { /* What: Item Add Div. Why: The new-item row, an open item editor, and the "Add Item" button share one slot below the pool. How: This stacks them in a spaced column. */
 
 
 	display        : flex;

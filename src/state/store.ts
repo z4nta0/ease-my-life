@@ -1469,7 +1469,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 		 *
 		*/
 
-		marGenFun : () => setAppStaObj( ( curStaObj ) => { // What: Mark Generated Function. Why: This stamps the generation time AND snapshots every item's/conditional's own value at that moment, so the Day Log can show "value at generation to after". Today-only: overwritten on each Regenerate; values are done-gated so the live values only diverge from this snapshot once entries are completed. How: This builds a genLog of {items, conds} keyed by id, alongside a fresh generatedAt.
+		marGenFun : () => setAppStaObj( ( curStaObj ) => { // What: Mark Generated Function. Why: This stamps the generation time AND snapshots every item's/conditional's own value at that moment, so the Day Log can show "value at generation, then after". Today-only: overwritten on each Regenerate; values are done-gated so the live values only diverge from this snapshot once entries are completed. How: This builds a genLog of {items, conds} keyed by id, alongside a fresh generatedAt.
 
 
 			const iteValObj : Record< string, number > = {}; // What: Item Values Object. Why: The Day Log needs every item's own value AS OF right now, keyed by id. How: This starts empty and is filled by the loop below.
@@ -2045,7 +2045,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 		 * (its own picker's activeItemId) is marked inactive, that streak is
 		 * abandoned: the picker's activeItemId is nulled and the item
 		 * recharges to full, since an abandoned streak never reached 0 and so
-		 * must never count toward Spent.
+		 * must never count toward "Spent".
 		 *
 		 * @author z4nta0 <https://github.com/z4nta0>
 		 *
@@ -2079,7 +2079,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 			 * Abandons the in-progress Ease Down streak of every listed item
 			 * that is some Ease Down picker's activeItemId: the picker's
 			 * pointer is nulled and the item recharges to its picker's
-			 * threshold, so an abandoned streak never counts toward Spent. Any
+			 * threshold, so an abandoned streak never counts toward "Spent". Any
 			 * other item passes through untouched.
 			 *
 			 * @author z4nta0 <https://github.com/z4nta0>

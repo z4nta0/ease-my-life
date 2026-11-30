@@ -56,7 +56,7 @@ const SYN_PRI_STR = '$9.99'; // What: Sync Price String. Why: The sync upgrade's
  * here, so the button can ship before the page exists and the address can
  * change without a code change. Netlify supplies it to the production build,
  * the test suites supply a placeholder, and a build without it shows the
- * button disabled as Coming Soon.
+ * button disabled as "Coming Soon".
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *

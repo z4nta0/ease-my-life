@@ -27,7 +27,7 @@ import type { AccSynTyp } from '../../state/sync-run.ts'; // What: Account Sync 
  * opened in a browser instead of the app. A link opened where it wasn't
  * requested asks for the address it was sent to. Signed in, it names the
  * account and offers sign-out, then either the paid sync upgrade or, once
- * bought, how sync is going and a Sync now button. A device's first sync onto
+ * bought, how sync is going and a "Sync now" button. A device's first sync onto
  * an account that already holds data asks which copy to keep. Failures are
  * announced through an alert region, and sign-in, link-sent, and purchase news
  * through a status region, both in the page and empty from the first render.
@@ -222,7 +222,7 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 		<>{ /* What: Account Section Fragment. Why: The intro, card, and regions sit directly in the section the Settings tab renders. How: This groups them without a wrapper. */ }
 
 
-			<p className={ cssModObj.secSubPar }>Ease My Life runs entirely on this device, with no account needed. Sync across devices is a one-time purchase that keeps your data the same on every device you sign in to. Your theme and display settings stay separate on each device. Restoring from a backup file instead? Use Import in Data control, just above.</p>{ /* What: Section Sub Paragraph Element. Why: The section explains what an account is for before offering one. How: This states that accounts are optional and what sync does, and points a returning person without an account at Import. */ }
+			<p className={ cssModObj.secSubPar }>Ease My Life runs entirely on this device, with no account needed. Sync across devices is a one-time purchase that keeps your data the same on every device you sign in to. Your theme and display settings stay separate on each device. Restoring from a backup file instead? Use Import in Data control, just above.</p>{ /* What: Section Sub Paragraph Element. Why: The section explains what an account is for before offering one. How: This states that accounts are optional and what sync does, and points a returning person without an account at "Import". */ }
 
 
 
@@ -628,7 +628,7 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 						{ accUsrObj.paiBoo && accSynObj.synStaStr !== 'choose' && ( // What: Sync Status Check. Why: A paid account shows how sync is going. How: This shows the status row.
 
 
-							<div className={ cssModObj.setRowDiv }>{ /* What: Settings Row Div Element. Why: The status sits in the tab's usual text-and-control row. How: This holds its text and the Sync now button. */ }
+							<div className={ cssModObj.setRowDiv }>{ /* What: Settings Row Div Element. Why: The status sits in the tab's usual text-and-control row. How: This holds its text and the "Sync now" button. */ }
 
 
 								<div className={ cssModObj.setInfDiv }>{ /* What: Settings Info Div Element. Why: The row's name and description stack together. How: This wraps them. */ }

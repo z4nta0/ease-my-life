@@ -278,9 +278,9 @@ test( 'pushing an item onto a finished day gives the streak back', async ( { pag
 
 	await selTabFun( curPagObj, 'picker' ); // What: Pickers Tab Call. Why: Items are pushed to Today from the Pickers tab. How: This switches to it.
 
-	await curPagObj.locator( '[data-element-name-hook~="picOneBut"]' ).click(); // What: Pick Click Call. Why: Pick One chooses the item to push. How: This clicks it.
+	await curPagObj.locator( '[data-element-name-hook~="picOneBut"]' ).click(); // What: Pick Click Call. Why: "Pick One" chooses the item to push. How: This clicks it.
 
-	await expect( curPagObj.locator( '[data-element-name-hook~="picSenBut"]' ), 'send button' ).toBeEnabled( { timeout : 15000 } ); // What: Send Ready Assertion. Why: Send unlocks once the reel settles. How: This waits for it to enable.
+	await expect( curPagObj.locator( '[data-element-name-hook~="picSenBut"]' ), 'send button' ).toBeEnabled( { timeout : 15000 } ); // What: Send Ready Assertion. Why: "Send" unlocks once the reel settles. How: This waits for it to enable.
 
 	await curPagObj.locator( '[data-element-name-hook~="picSenBut"]' ).click(); // What: Send Click Call. Why: Sending pushes an unchecked item onto Today. How: This clicks it.
 
@@ -364,7 +364,7 @@ test( 'the item editor saves only on Save', async ( { page : curPagObj } ) => { 
 
 	await ediCarLoc.locator( '[data-element-name-hook~="entNamInp"]' ).fill( 'Cancelled Name' ); // What: Draft Rename Call. Why: The draft changes the name on screen only. How: This types a name.
 
-	await curPagObj.locator( '[data-element-name-hook~="iteCanBut"]' ).first().click(); // What: Cancel Click Call. Why: Cancel must drop the draft. How: This clicks Cancel.
+	await curPagObj.locator( '[data-element-name-hook~="iteCanBut"]' ).first().click(); // What: Cancel Click Call. Why: "Cancel" must drop the draft. How: This clicks "Cancel".
 
 	await curPagObj.waitForTimeout( 800 ); // What: Cancel Settle Wait. Why: A wrong write would land within the save delay. How: This waits past it.
 
@@ -380,7 +380,7 @@ test( 'the item editor saves only on Save', async ( { page : curPagObj } ) => { 
 
 	await ediCarLoc.locator( '[data-element-name-hook~="entNamInp"]' ).fill( 'Saved Name' ); // What: Saved Rename Call. Why: This rename should land. How: This types a name.
 
-	await curPagObj.locator( '[data-element-name-hook~="iteSavBut"]' ).first().click(); // What: Save Click Call. Why: Save commits the draft. How: This clicks Save.
+	await curPagObj.locator( '[data-element-name-hook~="iteSavBut"]' ).first().click(); // What: Save Click Call. Why: "Save" commits the draft. How: This clicks "Save".
 
 
 	const savStaObj = await waiStaFun( curPagObj, ( staAppObj ) => staAppObj.items.some( ( curIteObj ) => curIteObj.name === 'Saved Name' ), 'rename saved' ); // What: Saved State Object. Why: The rename must reach storage. How: This waits for an item with the name.
@@ -421,7 +421,7 @@ test( 'reminders can be added, renamed, and skipped', async ( { page : curPagObj
 
 	await remCarLoc.locator( '[data-element-name-hook~="remNamInp"]' ).fill( 'Renamed Reminder' ); // What: Rename Fill Call. Why: The draft takes the new name. How: This types it.
 
-	await curPagObj.locator( '[data-element-name-hook~="inlEdiDiv"]' ).getByRole( 'button', { exact : true, name : 'Save' } ).click(); // What: Rename Save Call. Why: Save commits the draft, and the open editor sits below the card rather than inside it. How: This clicks the open inline editor's Save.
+	await curPagObj.locator( '[data-element-name-hook~="inlEdiDiv"]' ).getByRole( 'button', { exact : true, name : 'Save' } ).click(); // What: Rename Save Call. Why: "Save" commits the draft, and the open editor sits below the card rather than inside it. How: This clicks the open inline editor's "Save".
 
 	await waiStaFun( curPagObj, ( staAppObj ) => staAppObj.tasks.some( ( curTasObj ) => curTasObj.name === 'Renamed Reminder' ), 'reminder renamed' ); // What: Rename Save Wait. Why: The rename must reach storage. How: This waits for it.
 
@@ -504,7 +504,7 @@ test( 'regenerate rebuilds the list', async ( { page : curPagObj } ) => { // Wha
 
 
 	await curPagObj.locator( '[data-element-name-hook~="genLisBut"]' ).click(); // What: Regenerate Open Call. Why: Regenerate asks to confirm first. How: This opens the confirm.
-	await curPagObj.locator( '[data-element-name-hook~="genConBut"]' ).click(); // What: Regenerate Confirm Call. Why: The list rebuilds once confirmed. How: This clicks Continue.
+	await curPagObj.locator( '[data-element-name-hook~="genConBut"]' ).click(); // What: Regenerate Confirm Call. Why: The list rebuilds once confirmed. How: This clicks "Continue".
 
 	// #endregion Regenerate Request
 
@@ -694,7 +694,7 @@ test( 'refilling an Ease Down item keeps its streak going', async ( { page : cur
 
 
 	await easCarLoc.locator( '[aria-label="Edit"]' ).click();                           // What: Editor Open Call. Why: Refill lives in the item editor. How: This opens it.
-	await curPagObj.getByRole( 'button', { name : 'Refill' } ).click();                 // What: Refill Click Call. Why: The refill fills the item before it runs out. How: This clicks the editor's Refill button by its name.
+	await curPagObj.getByRole( 'button', { name : 'Refill' } ).click();                 // What: Refill Click Call. Why: The refill fills the item before it runs out. How: This clicks the editor's "Refill" button by its name.
 	await curPagObj.locator( '[data-element-name-hook~="iteSavBut"]' ).first().click(); // What: Save Click Call. Why: The refill is a draft until saved. How: This clicks Save.
 
 	await waiStaFun( curPagObj, ( staAppObj ) => staAppObj.items.find( ( curIteObj ) => curIteObj.id === easIteObj.id )?.value === thrValNum, 'item refilled' ); // What: Refill Wait. Why: The check-off has to follow the saved refill. How: This waits for the item to reach the threshold.

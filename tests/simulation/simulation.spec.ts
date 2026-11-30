@@ -398,7 +398,7 @@ const runDayFun = async ( curPagObj : Page, dayIsoStr : string, dayIndNum : numb
 			const preIteStr = JSON.stringify( ( await reaStaFun( curPagObj ) )!.items ); // What: Previous Items String. Why: Skipping an undone entry changes no item. How: This records the items. // What: Non-Null Note. Why: The day's list was already saved. How: The ! tells TypeScript a state exists.
 
 
-			await skiCarObj.carLoc.locator( '[aria-label="Skip"]' ).click(); // What: Skip Click Call. Why: Skips go through the real button. How: This clicks the card's Skip.
+			await skiCarObj.carLoc.locator( '[aria-label="Skip"]' ).click(); // What: Skip Click Call. Why: Skips go through the real button. How: This clicks the card's "Skip".
 
 
 			const aftStaObj = await waiStaFun( curPagObj, ( staAppObj ) => !staAppObj.today.entries.some( ( curEntObj ) => curEntObj.eid === skiCarObj.curEntObj.eid ), 'entry skipped' ); // What: After State Object. Why: The skip is checked once saved. How: This waits for the entry to leave the list.
@@ -431,7 +431,7 @@ const runDayFun = async ( curPagObj : Page, dayIsoStr : string, dayIndNum : numb
 		if ( rolCarObj ) { // What: Re-Roll Branch. Why: A day without a qualifying pick re-rolls nothing. How: This runs only when one was found.
 
 
-			await rolCarObj.carLoc.locator( '[aria-label="Re-Roll"]' ).click(); // What: Re-Roll Click Call. Why: Re-rolls go through the real button. How: This clicks the card's Re-Roll.
+			await rolCarObj.carLoc.locator( '[aria-label="Re-Roll"]' ).click(); // What: Re-Roll Click Call. Why: Re-rolls go through the real button. How: This clicks the card's "Re-Roll".
 
 
 			const aftStaObj = await waiStaFun( curPagObj, ( staAppObj ) => staAppObj.pickLog.some( ( logRowObj ) => logRowObj.eid === rolCarObj.curEntObj.eid && logRowObj.source === 'reroll' ), 're-roll saved' ); // What: After State Object. Why: The re-roll is checked once saved. How: This waits for the new row.
@@ -479,7 +479,7 @@ const runDayFun = async ( curPagObj : Page, dayIsoStr : string, dayIndNum : numb
 
 
 			await curPagObj.locator( REM_CAR_STR ).filter( { has : curPagObj.locator( `[aria-label="Mark ${ skiTasObj.name } complete"]` ) } ).first().locator( '[aria-label="Skip reminder"]' ).click(); // What: Skip Open Click. Why: Reminder skips go through the real button. How: This opens the card's skip confirm.
-			await curPagObj.getByRole( 'button', { exact : true, name : 'Confirm' } ).click(); // What: Skip Confirm Click. Why: The skip only lands once confirmed. How: This clicks Confirm.
+			await curPagObj.getByRole( 'button', { exact : true, name : 'Confirm' } ).click(); // What: Skip Confirm Click. Why: The skip only lands once confirmed. How: This clicks "Confirm".
 
 
 			const aftStaObj = await waiStaFun( curPagObj, ( staAppObj ) => staAppObj.reminderSkipLog.length === skiStaObj.reminderSkipLog.length + 1, 'reminder skip saved' ); // What: After State Object. Why: The skip is checked once saved. How: This waits for the skip row.
@@ -740,7 +740,7 @@ test( 'simulated days follow the scheduling rules', async ( { page : curPagObj }
 
 
 
-		await curPagObj.locator( '[data-element-name-hook~="scoTabBut"]' ).first().click(); // What: Scope Reset Click. Why: The next range starts from the All scope. How: This clicks the first scope tab.
+		await curPagObj.locator( '[data-element-name-hook~="scoTabBut"]' ).first().click(); // What: Scope Reset Click. Why: The next range starts from the "All" scope. How: This clicks the first scope tab.
 
 
 	}

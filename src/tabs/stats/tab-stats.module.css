@@ -169,7 +169,7 @@
 
 }
 
-.braMarSvg { /* What: Brand Mark SVG. Why: The logo fills its button. How: This sizes the svg to the full box as a block. */
+.braMarSvg { /* What: Brand Mark SVG. Why: The logo fills its button. How: This sizes the SVG to the full box as a block. */
 
 
 	display : block;
@@ -1027,7 +1027,7 @@
 
 /* #region yeaNavDiv */
 
-.yeaNavDiv { /* What: Year Navigation Div. Why: All time spanning several years pages through them. How: This centers the year between its arrows. */
+.yeaNavDiv { /* What: Year Navigation Div. Why: The "All Time" range spanning several years pages through them. How: This centers the year between its arrows. */
 
 
 	align-items     : center;
@@ -2149,14 +2149,14 @@
 
 
 }
-.metValSpa[data-value-dim-active] { /* What: Dimmed Metric Value Span. Why: A placeholder like Not Picked should read fainter than a real value. How: This fades it, keying off data-value-dim-active. */
+.metValSpa[data-value-dim-active] { /* What: Dimmed Metric Value Span. Why: A placeholder like "Not Picked" should read fainter than a real value. How: This fades it, keying off data-value-dim-active. */
 
 
 	color : oklch( from var( --tex-mut-col ) l c h / var( --cdn-pow-001-rec ) ); /* Text Muted Color = oklch( 0.5 0.012 250 ), Core-Design-Number to the Power of 1 Reciprocal ~= 0.755 */
 
 
 }
-.metValSpa--freq { /* What: Metric Value Span Frequency. Why: Values like every 12.5 weeks and Picked once differ in width, which would shift the tag before them. How: This fixes it at a rhythm step, right-aligned. */
+.metValSpa--freq { /* What: Metric Value Span Frequency. Why: Values like "every 12.5 weeks" and "Picked once" differ in width, which would shift the tag before them. How: This fixes it at a rhythm step, right-aligned. */
 
 
 	text-align : right;
@@ -2164,7 +2164,7 @@
 
 
 }
-.metValSpa--last { /* What: Metric Value Span Last. Why: Values like 12 days and Yesterday differ in width, which would shift the tag before them, and the longest needs a smaller size to fit beside its tag. How: This sets it at the base font size, fixed at a rhythm step, right-aligned. */
+.metValSpa--last { /* What: Metric Value Span Last. Why: Values like "12 days" and "Yesterday" differ in width, which would shift the tag before them, and the longest needs a smaller size to fit beside its tag. How: This sets it at the base font size, fixed at a rhythm step, right-aligned. */
 
 
 	font-size  : var( --fon-siz-bas );                /* Font Size Base = 11px */
@@ -2173,7 +2173,7 @@
 
 
 }
-.metValSpa--interval { /* What: Metric Value Span Interval. Why: Values like every 100 days would shift the pill before them. How: This fixes it at a rhythm step, right-aligned. */
+.metValSpa--interval { /* What: Metric Value Span Interval. Why: Values like "every 100 days" would shift the pill before them. How: This fixes it at a rhythm step, right-aligned. */
 
 
 	text-align : right;
@@ -2181,7 +2181,7 @@
 
 
 }
-.metValSpa--fired { /* What: Metric Value Span Fired. Why: A date like Aug 23 would shift the pill before it. How: This fixes it at a rhythm step, right-aligned. */
+.metValSpa--fired { /* What: Metric Value Span Fired. Why: A date like "Aug 23" would shift the pill before it. How: This fixes it at a rhythm step, right-aligned. */
 
 
 	text-align : right;
@@ -2468,7 +2468,7 @@
 
 }
 
-.valHelSpa { /* What: Value Help Span. Why: A small circled "?" beside an N/A value explains it without competing with it. How: This draws a small muted round badge that fades to the accent colors on hover. */
+.valHelSpa { /* What: Value Help Span. Why: A small circled "?" beside an "N/A" value explains it without competing with it. How: This draws a small muted round badge that fades to the accent colors on hover. */
 
 
 	align-items     : center;

@@ -37,7 +37,7 @@ type IscProTyp = { className? : string, icoNamStr : string, sizSteStr? : string 
  * @author z4nta0 <https://github.com/z4nta0>
  *
  * @param props.className - Class Name: An optional class from the parent's
- *                          own module, set on the svg so the parent can
+ *                          own module, set on the SVG so the parent can
  *                          style this one icon (e.g. animate it).
  * @param props.icoNamStr - Icon Name String: Which icon to draw, a key of the
  *                          icon table.
@@ -57,7 +57,7 @@ type IscProTyp = { className? : string, icoNamStr : string, sizSteStr? : string 
 const IcoSvgCom = ( { className, icoNamStr, sizSteStr = 'p01' } : IscProTyp ) : React.JSX.Element => { // What: Icon SVG Component. Why: The app's buttons, rows, and controls need small recognizable glyphs. How: This looks up icoNamStr in icoPatObj and renders the matching SVG shape at the sizSteStr rhythm step. // Vertical Rhythm Base Plus 1 ~= 19.304px
 
 
-	const icoPatObj : Record< string, React.JSX.Element > = { // What: Icon Path Object. Why: This is the lookup table mapping every icon name to its own inline SVG shape markup. How: This is indexed below by the icoNamStr prop to pick which shape the rendered svg actually draws.
+	const icoPatObj : Record< string, React.JSX.Element > = { // What: Icon Path Object. Why: This is the lookup table mapping every icon name to its own inline SVG shape markup. How: This is indexed below by the icoNamStr prop to pick which shape the rendered SVG actually draws.
 
 
 		ardEle : <><path d='M12 5v14M6 13l6 6 6-6' /></>,                                                                     // What: Arrow-Down Element. Why: This marks a downward move/sort action. How: This draws a vertical line ending in a downward arrowhead.

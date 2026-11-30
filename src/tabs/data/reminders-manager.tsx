@@ -72,10 +72,10 @@ import type { TasRcdTyp } from '../../core/data-model.ts'; // What: Task Record 
  * concept (no enabled/disabled toggle, only a schedule and a
  * today's-completion state, which isn't the same thing) and no Group, so only
  * Name and Type (One-time vs Recurring) apply besides Date, the reminder's own
- * next eligible occurrence (TAS_NAM_OBJ.nexEliFun). Labeled Soonest/Latest
+ * next eligible occurrence (TAS_NAM_OBJ.nexEliFun). Labeled "Soonest" and "Latest"
  * rather than "Low to High"/"High to Low" like the numeric sorts elsewhere,
  * matching the app's own wording for date proximity (e.g. the ease editor's
- * Soonest/Latest). A reminder with no next occurrence at all (rare,
+ * "Soonest" and "Latest"). A reminder with no next occurrence at all (rare,
  * effectively stale, normally purged before it'd ever be seen here) is a
  * genuinely missing value, not an irrelevant field the way Range/Odds/Boost
  * are for a conditional whose mode doesn't use them, so it uses sorEntFun's
@@ -1051,7 +1051,7 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 
 
 
-		const buiTasObj = TAS_NAM_OBJ.defTasFun( { name : 'New reminder', repeat : 'once' } ); // What: Built Task Object. Why: A new reminder starts as a local draft with the same defaults the store would give it. How: This builds a one-time reminder named 'New reminder' with a fresh id.
+		const buiTasObj = TAS_NAM_OBJ.defTasFun( { name : 'New reminder', repeat : 'once' } ); // What: Built Task Object. Why: A new reminder starts as a local draft with the same defaults the store would give it. How: This builds a one-time reminder named "New reminder" with a fresh id.
 
 
 		newAddRef.current = buiTasObj.id; // What: New-Item Flag Set. Why: The freshly-created row needs to know it's "new" for its own isaNewBoo prop. How: This sets newAddRef to its id.

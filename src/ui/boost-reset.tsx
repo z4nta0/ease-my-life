@@ -8,7 +8,7 @@ import React     from 'react';                    // What: React. Why: BooResCom
 
 
 import { durMilFun } from '../utils/rhythm.ts'; // What: Duration Millisecond Function. Why: The Reset tick loop's shortest and longest durations come from the duration scale. How: This returns a duration step's length in milliseconds, matching the stylesheet's own --dur-* tokens.
-import { redMotFun } from '../utils/motion.ts'; // What: Reduced Motion Function. Why: Under reduced motion the boost value drops to 0 at once instead of ticking down. How: This is checked when Reset is pressed.
+import { redMotFun } from '../utils/motion.ts'; // What: Reduced Motion Function. Why: Under reduced motion the boost value drops to 0 at once instead of ticking down. How: This is checked when "Reset" is pressed.
 
 // #endregion Imports
 
@@ -18,7 +18,7 @@ import { redMotFun } from '../utils/motion.ts'; // What: Reduced Motion Function
  * boost-reset.tsx = Boost Reset
  *
  * @summary
- * The dynamic-mode Boost value and its Reset lever: clicking Reset commits the
+ * The dynamic-mode Boost value and its "Reset" lever: clicking "Reset" commits the
  * value to 0 and animates the shown number ticking down to zero.
  *
  * Sections:
@@ -41,8 +41,8 @@ type BrcProTyp = { booValNum : number, onResBooFun : () => void, sufTexStr? : st
  * BooResCom = Boost Reset Component
  *
  * @summary
- * The dynamic-mode "+N" Boost value plus its Reset lever. Clicking
- * Reset commits the value to 0 (via onResBooFun) AND animates the shown
+ * The dynamic-mode "+N" Boost value plus its "Reset" lever. Clicking
+ * "Reset" commits the value to 0 (via onResBooFun) AND animates the shown
  * number ticking down to zero.
  *
  * @author z4nta0 <https://github.com/z4nta0>
@@ -50,13 +50,13 @@ type BrcProTyp = { booValNum : number, onResBooFun : () => void, sufTexStr? : st
  * @param props.booValNum   - Boost Value Number: The current boost value to
  *                            display and reset from.
  * @param props.onResBooFun - On Reset Boost Function: Commits the real value
- *                            to 0; called once, immediately, when Reset is
+ *                            to 0; called once, immediately, when "Reset" is
  *                            clicked.
  * @param props.sufTexStr   - Suffix Text String: Extra text appended after
  *                            the number (e.g. a unit); defaults to an empty
  *                            string.
  *
- * @returns The boost value span and the Reset button, as sibling elements with
+ * @returns The boost value span and the "Reset" button, as sibling elements with
  *          no shared wrapper.
  *
  * @example
@@ -78,7 +78,7 @@ function BooResCom ( { booValNum, onResBooFun, sufTexStr = '' } : BrcProTyp ) : 
 	React.useEffect( () => () => cancelAnimationFrame( aniFraRef.current ), [] );                     // What: Unmount Cleanup Effect. Why: A tick loop still running when this component unmounts must not keep scheduling frames forever. How: This cancels whatever frame id aniFraRef holds when the component unmounts.
 
 
-	const runResFun = () => { // What: Run Reset Function. Why: Clicking Reset must commit the real booValNum to 0 immediately while animating the shown number ticking down to match. How: This guards against a no-op reset, respects reduced motion, then drives a duration-scaled eased tick loop down to 0.
+	const runResFun = () => { // What: Run Reset Function. Why: Clicking "Reset" must commit the real booValNum to 0 immediately while animating the shown number ticking down to match. How: This guards against a no-op reset, respects reduced motion, then drives a duration-scaled eased tick loop down to 0.
 
 
 		if ( !booValNum ) return; // What: No Value Guard. Why: There is nothing to reset when the boost is already at 0. How: This bails out before touching onResBooFun or starting any animation.
