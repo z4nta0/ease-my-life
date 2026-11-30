@@ -15,7 +15,7 @@ import { isaTruFun    } from '../../utils/guard.ts';      // What: Is-A Truthy F
 import { IteCarCom    } from './item-card.tsx';           // What: Item Card Component. Why: Adding or editing a pool item opens the shared item card, holding the same weight/ease editor the Today tab uses. How: This is rendered below the pool list, wired to either the real store actions or the local draft-item actions.
 import { PIC_NAM_OBJ  } from '../../core/pickers.ts';     // What: Pickers Namespace Object. Why: This is the namespace of pure picking-engine functions this file drives each pick through. How: This is called for the pick engine's functions and read for its default values.
 import { PicForCom    } from './picker-form.tsx';         // What: Picker Form Component. Why: Editing a picker's details reuses the create form's Details step. How: This is rendered in place of the view while ediOpeBoo is on.
-import { PicStrCom    } from '../../ui/picker-strip.tsx'; // What: Picker Strip Component. Why: Pick One plays the shared reel, spotlight, or dissolve reveal before showing its result. How: This is rendered in the run stage while a pick is cycling.
+import { PicStrCom    } from '../../ui/picker-strip.tsx'; // What: Picker Strip Component. Why: "Pick One" plays the shared reel, spotlight, or dissolve reveal before showing its result. How: This is rendered in the run stage while a pick is cycling.
 import { PilTagCom    } from '../../ui/pill-tag.tsx';     // What: Pill Tag Component. Why: Small status labels need a consistent pill styling. How: This wraps each label, the picker's mode name for one.
 import { ProBarCom    } from './progress-bar.tsx';        // What: Progress Bar Component. Why: A pool item's drift value needs a visual readiness bar, not just a raw number. How: This is rendered inside the pool row's InfTipCom alongside the raw value.
 import { ranIdeFun    } from '../../utils/random-id.ts';  // What: Random Identifier Function. Why: A new draft item needs a stable ID before it's committed. How: This mints an 'it_' ID.
@@ -43,7 +43,7 @@ import type { StaAppTyp } from '../../core/data-model.ts'; // What: State App Ty
  * picker-view.tsx = Picker View
  *
  * @summary
- * One picker's own view on the Pickers tab: a random Pick One that plays the
+ * One picker's own view on the Pickers tab: a random "Pick One" that plays the
  * shared PicStrCom reveal before offering "Re-Roll" or "Send to Today", the
  * pool list with each item's own drift or weight, and per-item send, edit and
  * delete. Several flags narrow specific buttons while a guided tour is walking
@@ -1328,7 +1328,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 								kinValStr='ghost'
 								sizValStr='sm'
 
-								onClick={ () => aftExiFun( () => { // What: On Click Handler. Why: Done plays the buttons' exit before clearing the pick. How: This runs aftExiFun with a reset of the phase and the result.
+								onClick={ () => aftExiFun( () => { // What: On Click Handler. Why: "Done" plays the buttons' exit before clearing the pick. How: This runs aftExiFun with a reset of the phase and the result.
 
 
 									setRunPhaStr( 'idle' ); // What: Idle Phase Call. Why: The stage returns to its starting state. How: This writes 'idle' into runPhaStr.

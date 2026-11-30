@@ -25,7 +25,7 @@ import { RemLogCom    } from './day-log.tsx';                       // What: Rem
 import { SchEdiCom    } from '../../ui/schedule-editor.tsx';        // What: Schedule Editor Component. Why: A reminder's own repeat and schedule fields are edited with one shared editor. How: This is rendered for the add form and each open reminder.
 import { TAS_NAM_OBJ  } from '../../core/tasks.ts';                 // What: Tasks Namespace Object. Why: Due-ness, visibility, and summary computations for Today's reminder cards defer to the reminders engine instead of duplicating its logic. How: This namespace object is called throughout RemCarCom and RemSecCom.
 import { useEscCanFun } from '../../ui/escape-cancel.ts';           // What: Use Escape Cancel Function. Why: The quick-add form needs Escape to discard its in-progress edits. How: This is called once inside RemSecCom.
-import { useTasDraFun } from '../../ui/record-draft.ts';            // What: Use Task Draft Function. Why: An open reminder's name input and schedule editor share one local draft, committed only on Save. How: This is called once inside RemSecCom with the open reminder.
+import { useTasDraFun } from '../../ui/record-draft.ts';            // What: Use Task Draft Function. Why: An open reminder's name input and schedule editor share one local draft, committed only on "Save". How: This is called once inside RemSecCom with the open reminder.
 
 
 import type { ActStoTyp } from '../../state/store.ts';     // What: Action Store Type. Why: The section and its cards change reminders through the store's actions. How: This types their actStoObj.
@@ -69,7 +69,7 @@ type IdcProTyp = { draTasObj : TasRcdTyp, onCloEdiFun : () => void, onDelTasFun 
  * draft of the reminder (never the store directly), shared with the
  * card's name input, so changing the schedule, e.g. moving a weekly
  * reminder off today, doesn't immediately filter the row out of the live
- * list; every change, the name included, only lands on Save.
+ * list; every change, the name included, only lands on "Save".
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -112,7 +112,7 @@ function InlEdiCom ( { draTasObj, onCloEdiFun, onDelTasFun, onPatTasFun, onSavTa
 				tasRcdObj={ draTasObj }
 
 				onPatTasFun={ onPatTasFun }
-			/>{ /* What: Schedule Editor Component. Why: This is the actual schedule editor, operating on the draft. How: This is passed the draft and its patch function, so every edit stays local until Save. */ }
+			/>{ /* What: Schedule Editor Component. Why: This is the actual schedule editor, operating on the draft. How: This is passed the draft and its patch function, so every edit stays local until "Save". */ }
 
 
 
@@ -535,14 +535,14 @@ function RemCarCom ( { actStoObj, cheDatObj, draNamStr, extClaStr = '', isaOpeBo
 						maxLength={ 60 }
 						placeholder='Reminder name'
 						type='text'
-						value={ draNamStr ?? tasRcdObj.name } // What: Value. Why: The name being typed lives in the editor's draft until Save. How: This shows the draft's name, falling back to the real one.
+						value={ draNamStr ?? tasRcdObj.name } // What: Value. Why: The name being typed lives in the editor's draft until "Save". How: This shows the draft's name, falling back to the real one.
 
 						aria-label='Reminder name'
 
 						onChange={ ( chaEveObj ) => onRenTasFun!( chaEveObj.target.value ) } // What: Non-Null Note. Why: A due-reminder card is rendered with onRenTasFun set. How: The ! tells TypeScript the callback is set here.
 						onClick={ ( cliEveObj ) => cliEveObj.stopPropagation() } // What: Row Click Isolation. Why: Clicking into the name input must not also toggle the row done. How: This stops the click from bubbling to the card.
-						onKeyDown={ ( keyEveObj ) => { if ( keyEveObj.key === 'Enter' ) keyEveObj.currentTarget.blur(); } } // What: Enter Blur Shortcut. Why: Pressing Enter should finish typing the name. How: This blurs the input on Enter, leaving the name in the draft until Save.
-					/> // What: Reminder Name Input Element. Why: While isaOpeBoo, the plain name div below is replaced with a live-editable input. How: This writes every change into the editor's draft through onRenTasFun, trimmed on Save, and blurs itself on Enter. Its data-element-name-hook is read by help mode, the card click handlers, and the test suites.
+						onKeyDown={ ( keyEveObj ) => { if ( keyEveObj.key === 'Enter' ) keyEveObj.currentTarget.blur(); } } // What: Enter Blur Shortcut. Why: Pressing Enter should finish typing the name. How: This blurs the input on Enter, leaving the name in the draft until "Save".
+					/> // What: Reminder Name Input Element. Why: While isaOpeBoo, the plain name div below is replaced with a live-editable input. How: This writes every change into the editor's draft through onRenTasFun, trimmed on "Save", and blurs itself on Enter. Its data-element-name-hook is read by help mode, the card click handlers, and the test suites.
 
 
 				) : ( // What: Plain Name Branch. Why: Outside editing, the plain non-editable name div belongs here instead. How: This renders the else branch, taken while isaOpeBoo is false.
@@ -730,7 +730,7 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 
 	const opeTasObj = opeTasStr ? staAppObj.tasks.find( ( curTasObj ) => curTasObj.id === opeTasStr ) || null : null; // What: Open Task Object. Why: The open editor's draft is a copy of this reminder. How: This looks the open ID up among the tasks, or null when no saved reminder's editor is open.
 
-	const { cmtDraFun, draTasObj : opeDraObj, patDraFun } = useTasDraFun( actStoObj, opeTasObj ); // What: Commit Draft Function. Why: The open card's name input and its schedule editor both edit one local draft, committed only on Save. How: This calls useTasDraFun with the open reminder and keeps its commit. // What: Open Draft Object. Why: The card's controls show the draft. How: This keeps the hook's draTasObj as opeDraObj. // What: Patch Draft Function. Why: Each control edits the draft. How: This keeps the hook's patcher.
+	const { cmtDraFun, draTasObj : opeDraObj, patDraFun } = useTasDraFun( actStoObj, opeTasObj ); // What: Commit Draft Function. Why: The open card's name input and its schedule editor both edit one local draft, committed only on "Save". How: This calls useTasDraFun with the open reminder and keeps its commit. // What: Open Draft Object. Why: The card's controls show the draft. How: This keeps the hook's draTasObj as opeDraObj. // What: Patch Draft Function. Why: Each control edits the draft. How: This keeps the hook's patcher.
 
 	// #endregion Editor Slots
 

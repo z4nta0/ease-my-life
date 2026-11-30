@@ -1419,7 +1419,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 		if ( filChaBoo || !scoLivBoo ) setScoValStr( falScoStr ); // What: Scope Reassignment. Why: A changed filter or a scope whose tab left the Show row both need the same fallback. How: This writes falScoStr into scoValStr.
 
 
-	}, [ hasConBoo, remEnaBoo, scoValStr, sorVisArr, staGroStr, typFilStr, visPicArr ] ); // What: Effect Dependency Array. Why: This must re-run whenever either filter, the resulting visible/sorted lists, the Conditionals and Reminders tabs' availability, or the scope itself changes. How: staGroStr/typFilStr detect a filter change, visPicArr/sorVisArr supply the picker checks and fallback, hasConBoo/remEnaBoo decide whether those two tabs exist, and scoValStr is what's being validated.
+	}, [ hasConBoo, remEnaBoo, scoValStr, sorVisArr, staGroStr, typFilStr, visPicArr ] ); // What: Effect Dependency Array. Why: This must re-run whenever either filter, the resulting visible/sorted lists, the "Conditionals" and "Reminders" tabs' availability, or the scope itself changes. How: staGroStr/typFilStr detect a filter change, visPicArr/sorVisArr supply the picker checks and fallback, hasConBoo/remEnaBoo decide whether those two tabs exist, and scoValStr is what's being validated.
 
 	// #endregion Scope Repair
 
@@ -2331,14 +2331,14 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 	const effMetStr = ( metKeyStr === 'freq' || metKeyStr === 'spent' ) ? freKeyStr : metKeyStr; // What: Effective Metric String. Why: The rest of the card must treat a stale 'freq'/'spent' selection as whichever one actually applies to the current picker's mode. How: This substitutes freKeyStr whenever metKeyStr is either of those two, otherwise passes metKeyStr through unchanged.
 
 
-	const breLisArr = React.useMemo( () => { // What: Breakdown List Array Memo. Why: The Pick breakdown card needs perIteArr resorted by whichever metric/direction is currently active. How: This branches per effMetStr's own shape, since a null-heavy metric needs its own bottom-pinning comparator. // Sort perIteArr by the active metric + direction. Frequency, Last-picked, and Spent pin their "no data" rows (never-picked, or no completed cycle) to the bottom.
+	const breLisArr = React.useMemo( () => { // What: Breakdown List Array Memo. Why: The Pick breakdown card needs perIteArr resorted by whichever metric/direction is currently active. How: This branches per effMetStr's own shape, since a null-heavy metric needs its own bottom-pinning comparator. // Sort perIteArr by the active metric + direction. "Frequency", "Last Picked", and "Spent" pin their "no data" rows (never-picked, or no completed cycle) to the bottom.
 
 
 		const sorDirNum = sorDirStr === 'desc' ? -1 : 1; // What: Sort Direction Number. Why: Every branch below needs a plain +1/-1 multiplier instead of re-checking the string per comparison. How: This is -1 for descending (since the raw subtraction below is ascending-oriented), 1 for ascending.
 		const sorIteArr = perIteArr.slice();             // What: Sorted Item Array. Why: The original perIteArr order must stay stable for other consumers, so a copy is sorted instead. How: This is a shallow copy, sorted in place by whichever branch below runs.
 
 
-		const nulSorFun = ( keyNamStr : 'gapNum' | 'lasNum' | 'speNum', tieBreFun : ( iteOneObj : PibRowTyp, iteTwoObj : PibRowTyp ) => number ) => ( iteOneObj : PibRowTyp, iteTwoObj : PibRowTyp ) => { // What: Null Sort Function. Why: Frequency, Last Picked, and Spent all share the same "missing values sink to the bottom" comparator, differing only in which field they read and how they break a double-null tie. How: This returns a comparator over keyNamStr that pins nulls last and uses tieBreFun when both sides are null.
+		const nulSorFun = ( keyNamStr : 'gapNum' | 'lasNum' | 'speNum', tieBreFun : ( iteOneObj : PibRowTyp, iteTwoObj : PibRowTyp ) => number ) => ( iteOneObj : PibRowTyp, iteTwoObj : PibRowTyp ) => { // What: Null Sort Function. Why: "Frequency", "Last Picked", and "Spent" all share the same "missing values sink to the bottom" comparator, differing only in which field they read and how they break a double-null tie. How: This returns a comparator over keyNamStr that pins nulls last and uses tieBreFun when both sides are null.
 
 
 			if ( iteOneObj[ keyNamStr ] == null && iteTwoObj[ keyNamStr ] == null ) return tieBreFun( iteOneObj, iteTwoObj ); // What: Both Null Guard. Why: Two equally-missing values fall back to the caller's own tie-break. How: This returns tieBreFun's own result.
@@ -2517,7 +2517,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 	// #region Suffix Helpers
 
-	const weiSufFun = React.useCallback( ( iteCurObj : Partial< IteRcdTyp > | undefined ) => { // What: Weight Suffix Function. Why: A weighted/dynamic picker's own items need their configured weight shown alongside the "Count" metric. How: This returns null unless useWeiBoo is true, otherwise a "weight N" string. // Name suffixes, scoped to the metric being shown: - Count -> weight suffix (weighted / dynamic) - Freq/Spent -> range suffix (ease modes), days from the drift band (soonest = 100/easeMax, latest = 100/easeMin) - Last Picked/Auto/Hand Picked/Re-Rolled Away/Skipped -> no suffix ("{name} {count}")
+	const weiSufFun = React.useCallback( ( iteCurObj : Partial< IteRcdTyp > | undefined ) => { // What: Weight Suffix Function. Why: A weighted/dynamic picker's own items need their configured weight shown alongside the "Count" metric. How: This returns null unless useWeiBoo is true, otherwise a "weight N" string. // Name suffixes, scoped to the metric being shown: - "Count" -> weight suffix (weighted / dynamic) - "Frequency"/"Spent" -> range suffix (ease modes), days from the drift band (soonest = 100/easeMax, latest = 100/easeMin) - "Last Picked"/"Auto"/"Hand Picked"/"Re-Rolled Away"/"Skipped" -> no suffix ("{name} {count}")
 
 
 		if ( !iteCurObj || !useWeiBoo ) return null; // What: Weight Mode Guard. Why: Only a weighted or dynamic picker's items carry a weight worth showing. How: This returns null for every other mode, or a missing item.
@@ -3157,7 +3157,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 							) }
 
-							{ [ // What: Scope Tab Entry Array. Why: The Show row's own tabs combine the Conditionals/Reminders sentinels with every visible picker. How: This spreads all three sources into one array, sorted and rendered by the chain below. // Everything after "All", Conditionals, Reminders, and every visible picker, sorts together alphabetically by its own displayed name, rather than Conditionals/Reminders being pinned right after All. typFilStr 'conditionals'/'reminders' (set by their own Type-rail pill) narrows this down to just that one card, same as any real group/type narrows to its own pickers.
+							{ [ // What: Scope Tab Entry Array. Why: The Show row's own tabs combine the Conditionals/Reminders sentinels with every visible picker. How: This spreads all three sources into one array, sorted and rendered by the chain below. // Everything after "All", "Conditionals", "Reminders", and every visible picker, sorts together alphabetically by its own displayed name, rather than Conditionals/Reminders being pinned right after All. typFilStr 'conditionals'/'reminders' (set by their own Type-rail pill) narrows this down to just that one card, same as any real group/type narrows to its own pickers.
 
 
 								...( ( typFilStr === 'all' || typFilStr === 'conditionals' ) && hasConBoo // What: Conditionals Tab Entry Array. Why: The Conditionals scope tab only belongs in the list while it's reachable from the current Type filter and a conditional or its logged history exists. How: This is a one-entry array (or empty) spread into the combined list below.

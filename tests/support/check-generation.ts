@@ -482,7 +482,7 @@ const chePicFun = ( picRcdObj : PicRcdTyp, preIteArr : IteRcdTyp[], curEntObj : 
 		const oveValArr = chrRowArr.filter( ( updRowObj ) => ( updRowObj.value ?? 0 ) > thrValNum ).map( ( updRowObj ) => ( updRowObj.value ?? 0 ) - thrValNum ); // What: Overshoot Value Array. Why: Several overshooters are pulled back together. How: This lists each overshoot.
 
 
-		if ( oveValArr.length > 1 && Math.min( ...oveValArr ) > 0 ) for ( const updRowObj of chrRowArr ) if ( ( updRowObj.value ?? 0 ) > thrValNum ) updRowObj.value = ( updRowObj.value ?? 0 ) - Math.min( ...oveValArr ); // What: Overshoot Compression. Why: More than one overshooter drop by the smallest overshoot. How: This subtracts it from each.
+		if ( oveValArr.length > 1 && Math.min( ...oveValArr ) > 0 ) for ( const updRowObj of chrRowArr ) if ( ( updRowObj.value ?? 0 ) > thrValNum ) updRowObj.value = ( updRowObj.value ?? 0 ) - Math.min( ...oveValArr ); // What: Overshoot Compression. Why: When more than one item overshoots, each drops by the smallest overshoot. How: This subtracts it from each.
 
 
 

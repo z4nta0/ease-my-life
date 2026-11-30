@@ -746,7 +746,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 
-	const oriGroRef = React.useRef( picDatObj.group ); // What: Original Group Reference. Why: The group choice list below must keep listing the picker's ORIGINAL group even if it's since been moved away mid-edit, so a stray click is recoverable until Save. How: This snapshots picDatObj.group once, on mount, and is never reassigned.
+	const oriGroRef = React.useRef( picDatObj.group ); // What: Original Group Reference. Why: The group choice list below must keep listing the picker's ORIGINAL group even if it's since been moved away mid-edit, so a stray click is recoverable until "Save". How: This snapshots picDatObj.group once, on mount, and is never reassigned.
 
 
 	const groChoArr = React.useMemo( () => { // What: Group Choices Array. Why: The Group selector needs every existing group, plus this picker's own current and original group in case either isn't otherwise represented. How: This builds the combined list and sorts the picker's own current group to the front.
@@ -2035,7 +2035,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 						key='foot' // What: Footer Key. Why: Each footer state should replay the footer swap fade when it appears. How: A new key remounts the row when the footer changes state.
 
 						className={ cssModObj.fooRowDiv }
-					>{ /* What: Footer Row Div Element. Why: "Delete" (left) and "Cancel"/"Save" (right) both belong in the same footer row. How: This wraps the Delete ButBasCom and the fooRigDiv div below. */ }
+					>{ /* What: Footer Row Div Element. Why: "Delete" (left) and "Cancel"/"Save" (right) both belong in the same footer row. How: This wraps the "Delete" ButBasCom and the fooRigDiv div below. */ }
 
 
 						<ButBasCom

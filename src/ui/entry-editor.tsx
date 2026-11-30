@@ -108,7 +108,7 @@ function ChrRowCom ( { chrValNum, isaDowBoo, labTexStr, onFilActFun, thrValNum }
 					key={ chrValNum >= PIC_NAM_OBJ.THR_VAL_NUM ? 'full' : 'part' } // What: Charge State Key. Why: The summary should re-fade only when the charge reaches or leaves full, not on every value change. How: This keys on whether chrValNum has reached THR_VAL_NUM.
 
 					className={` ${ cssModObj.ediSubSpa }   ${ cssModObj.ediSubSpaFade } `}
-				>{ chrValNum < PIC_NAM_OBJ.THR_VAL_NUM ? <>item at <strong>{ Math.round( chrValNum ) } charge</strong></> : isaDowBoo ? <>item is <strong>fully charged</strong></> : <>item is <strong>fully charged</strong> at { Math.round( chrValNum ) }</> }</span>{ /* What: Editor Sub Span Element. Why: The live charge subtitle needs its own fade-replace key so crossing the threshold visibly refreshes it. How: This renders the partial phrasing below THR_VAL_NUM, and otherwise the full phrasing, which Fill follows with the charge. */ }
+				>{ chrValNum < PIC_NAM_OBJ.THR_VAL_NUM ? <>item at <strong>{ Math.round( chrValNum ) } charge</strong></> : isaDowBoo ? <>item is <strong>fully charged</strong></> : <>item is <strong>fully charged</strong> at { Math.round( chrValNum ) }</> }</span>{ /* What: Editor Sub Span Element. Why: The live charge subtitle needs its own fade-replace key so crossing the threshold visibly refreshes it. How: This renders the partial phrasing below THR_VAL_NUM, and otherwise the full phrasing, which "Fill" follows with the charge. */ }
 
 
 			</div>
@@ -457,11 +457,11 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 	const uniWorFun = ( valCouNum : number ) => CAD_NAM_OBJ.uniWorFun( picDatObj && picDatObj.cadence, valCouNum ); // What: Unit Word Function. Why: Every day count below needs a correctly-pluralized cadence unit word next to it. How: This calls CAD_NAM_OBJ.uniWorFun with the picker's own cadence and valCouNum.
 
 
-	const sooSubEle = isaDowBoo // What: Soonest Sub Element. Why: The Soonest/Shortest row's own subtitle phrasing differs by direction. How: This renders "stays picked N days minimum" for ease-down, or "N days until pickable again" otherwise.
+	const sooSubEle = isaDowBoo // What: Soonest Sub Element. Why: The "Soonest"/"Shortest" row's own subtitle phrasing differs by direction. How: This renders "stays picked N days minimum" for ease-down, or "N days until pickable again" otherwise.
 		? <>stays picked <strong>{ sooDayNum } { uniWorFun( sooDayNum ) }</strong> minimum</>  // What: Ease-Down Soonest Branch. Why: Ease-down's lower bound is a minimum stay. How: This phrases it as "stays picked N days minimum".
 		: <><strong>{ sooDayNum } { uniWorFun( sooDayNum ) }</strong> until pickable again</>; // What: Ease-Up Soonest Branch. Why: Ease-up's lower bound is a cooldown before the item can return. How: This phrases it as "N days until pickable again".
 
-	const latSubEle = isaDowBoo // What: Latest Sub Element. Why: The Latest/Longest row's own subtitle phrasing differs by direction. How: This renders "stays picked N days maximum" for ease-down, or "N days until pick is mandatory" otherwise.
+	const latSubEle = isaDowBoo // What: Latest Sub Element. Why: The "Latest"/"Longest" row's own subtitle phrasing differs by direction. How: This renders "stays picked N days maximum" for ease-down, or "N days until pick is mandatory" otherwise.
 		? <>stays picked <strong>{ latDayNum } { uniWorFun( latDayNum ) }</strong> maximum</>     // What: Ease-Down Latest Branch. Why: Ease-down's upper bound is a maximum stay. How: This phrases it as "stays picked N days maximum".
 		: <><strong>{ latDayNum } { uniWorFun( latDayNum ) }</strong> until pick is mandatory</>; // What: Ease-Up Latest Branch. Why: Ease-up's upper bound is when the item is forced back in. How: This phrases it as "N days until pick is mandatory".
 

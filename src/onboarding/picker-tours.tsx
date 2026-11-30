@@ -647,8 +647,8 @@ const buiAddFun = ( picIdeStr : string ) : TouSteTyp => ({ // What: Build Add Fu
  * buiLatFun = Build Latest Function
  *
  * @summary
- * Highlights the Latest/Longest row, the second .ediRowDiv in the item editor,
- * right after Soonest/Shortest. It has the same mode gating as buiSooFun
+ * Highlights the "Latest"/"Longest" row, the second .ediRowDiv in the item
+ * editor, right after "Soonest"/"Shortest". It has the same mode gating as buiSooFun
  * below: PicTouCom only includes it for an Ease Up/Ease Down sample. Its body
  * is this sample's own picCopObj.latEle when set, falling back to DEF_LAT_ELE.
  *
@@ -665,17 +665,17 @@ const buiAddFun = ( picIdeStr : string ) : TouSteTyp => ({ // What: Build Add Fu
  *
 */
 
-const buiLatFun = ( picIdeStr : string ) : TouSteTyp => ({ // What: Build Latest Function. Why: This builds the step that highlights the item editor's own Latest/Longest row, the second .ediRowDiv right after Soonest/Shortest, same mode gating and per-picker override as buiSooFun below. How: This returns a step object whose bodEle reads picIdeStr's own picCopObj, falling back to DEF_LAT_ELE.
+const buiLatFun = ( picIdeStr : string ) : TouSteTyp => ({ // What: Build Latest Function. Why: This builds the step that highlights the item editor's own "Latest"/"Longest" row, the second .ediRowDiv right after "Soonest"/"Shortest", same mode gating and per-picker override as buiSooFun below. How: This returns a step object whose bodEle reads picIdeStr's own picCopObj, falling back to DEF_LAT_ELE.
 
 
-	bacBoo : true,                                                                                       // What: Back Boolean. Why: The user should always be able to return to the previous, Soonest/Shortest step. How: GuiTouCom shows its own "Back" button whenever this is true.
+	bacBoo : true,                                                                                       // What: Back Boolean. Why: The user should always be able to return to the previous, "Soonest"/"Shortest" step. How: GuiTouCom shows its own "Back" button whenever this is true.
 	priStr : 'Next',                                                                                     // What: Primary String. Why: This step's own coach card needs a label for its main action button. How: GuiTouCom renders this as the button's own visible text.
 	resBoo : false,                                                                                      // What: Resumable Boolean. Why: This step's own target only exists because earlier clicks already opened the form, its Items sub-step, and this item's own inline editor, which a reload does not survive. How: GuiTouCom's own resume-persist effect never checkpoints a step whose resBoo is false.
-	selStr : '[data-element-name-hook~="iteAddDiv"] [data-element-name-hook~="ediRowDiv"]:nth-child(2)', // What: Selector String. Why: This step highlights the Latest/Longest row, only present for ease-mode samples. How: GuiTouCom spotlights whatever this selector matches.
+	selStr : '[data-element-name-hook~="iteAddDiv"] [data-element-name-hook~="ediRowDiv"]:nth-child(2)', // What: Selector String. Why: This step highlights the "Latest"/"Longest" row, only present for ease-mode samples. How: GuiTouCom spotlights whatever this selector matches.
 	tabStr : 'picker',                                                                                   // What: Tab String. Why: GuiTouCom needs to know which app tab this step's own target lives on. How: This is read by GuiTouCom's own tab-sync effect.
 	titStr : 'Set a maximum wait',                                                                       // What: Title String. Why: This step's own coach card needs a heading naming what it does. How: GuiTouCom renders this as the step's own heading text.
 
-	bodEle : PIC_COP_OBJ[ picIdeStr ].latEle || DEF_LAT_ELE // What: Body Element. Why: This step's own coach card needs a plain description of what the Latest/Longest row is for, either this sample's own or the generic fallback. How: This reads PIC_COP_OBJ's own latEle, falling back to DEF_LAT_ELE.
+	bodEle : PIC_COP_OBJ[ picIdeStr ].latEle || DEF_LAT_ELE // What: Body Element. Why: This step's own coach card needs a plain description of what the "Latest"/"Longest" row is for, either this sample's own or the generic fallback. How: This reads PIC_COP_OBJ's own latEle, falling back to DEF_LAT_ELE.
 
 
 });
@@ -871,8 +871,8 @@ const buiNewFun = ( picIdeStr : string, staAppObj : StaAppTyp ) : TouSteTyp => (
  * buiSooFun = Build Soonest Function
  *
  * @summary
- * Highlights the Soonest/Shortest row, the first .ediRowDiv in the editor's
- * own isaEasBoo branch. Only meaningful for Ease Up/Ease Down samples (the row
+ * Highlights the "Soonest"/"Shortest" row, the first .ediRowDiv in the
+ * editor's own isaEasBoo branch. Only meaningful for Ease Up/Ease Down samples (the row
  * does not exist at all for Weighted/Dynamic/Random modes, where this same
  * .ediRowDiv position is a Weight stepper instead); PicTouCom only includes
  * this step when the sample's own mode is one of the ease modes (see its own
@@ -897,17 +897,17 @@ const buiNewFun = ( picIdeStr : string, staAppObj : StaAppTyp ) : TouSteTyp => (
  *
 */
 
-const buiSooFun = ( picIdeStr : string ) : TouSteTyp => ({ // What: Build Soonest Function. Why: This builds the step that highlights the item editor's own Soonest/Shortest row. How: This returns a step object whose bodEle reads picIdeStr's own picCopObj, falling back to DEF_SOO_ELE.
+const buiSooFun = ( picIdeStr : string ) : TouSteTyp => ({ // What: Build Soonest Function. Why: This builds the step that highlights the item editor's own "Soonest"/"Shortest" row. How: This returns a step object whose bodEle reads picIdeStr's own picCopObj, falling back to DEF_SOO_ELE.
 
 
 	bacBoo : true,                                                                                      // What: Back Boolean. Why: The user should always be able to return to the previous, name-input step. How: GuiTouCom shows its own "Back" button whenever this is true.
 	priStr : 'Next',                                                                                    // What: Primary String. Why: This step's own coach card needs a label for its main action button. How: GuiTouCom renders this as the button's own visible text.
 	resBoo : false,                                                                                     // What: Resumable Boolean. Why: This step's own target only exists because earlier clicks already opened the form, its Items sub-step, and this item's own inline editor, which a reload does not survive. How: GuiTouCom's own resume-persist effect never checkpoints a step whose resBoo is false.
-	selStr : '[data-element-name-hook~="iteAddDiv"] [data-element-name-hook~="ediRowDiv"]:first-child', // What: Selector String. Why: This step highlights the Soonest/Shortest row, only present for ease-mode samples. How: GuiTouCom spotlights whatever this selector matches.
+	selStr : '[data-element-name-hook~="iteAddDiv"] [data-element-name-hook~="ediRowDiv"]:first-child', // What: Selector String. Why: This step highlights the "Soonest"/"Shortest" row, only present for ease-mode samples. How: GuiTouCom spotlights whatever this selector matches.
 	tabStr : 'picker',                                                                                  // What: Tab String. Why: GuiTouCom needs to know which app tab this step's own target lives on. How: This is read by GuiTouCom's own tab-sync effect.
 	titStr : 'Set a timeout',                                                                           // What: Title String. Why: This step's own coach card needs a heading naming what it does. How: GuiTouCom renders this as the step's own heading text.
 
-	bodEle : PIC_COP_OBJ[ picIdeStr ].sooEle || DEF_SOO_ELE // What: Body Element. Why: This step's own coach card needs a plain description of what the Soonest/Shortest row is for, either this sample's own or the generic fallback. How: This reads PIC_COP_OBJ's own sooEle, falling back to DEF_SOO_ELE.
+	bodEle : PIC_COP_OBJ[ picIdeStr ].sooEle || DEF_SOO_ELE // What: Body Element. Why: This step's own coach card needs a plain description of what the "Soonest"/"Shortest" row is for, either this sample's own or the generic fallback. How: This reads PIC_COP_OBJ's own sooEle, falling back to DEF_SOO_ELE.
 
 
 });
