@@ -282,8 +282,8 @@ test( 'cancelling a reset keeps the data', async ( { page : curPagObj } ) => { /
 	const preStaObj = ( await reaStaFun( curPagObj ) )!; // What: Previous State Object. Why: The data must survive. How: This reads it first. // What: Non-Null Note. Why: The day's list was already saved. How: The ! tells TypeScript a state exists.
 
 
-	await curPagObj.locator( '[data-element-name-hook~="resRowDiv"]' ).getByRole( 'button', { exact : true, name : 'Reset' } ).first().click(); // What: Reset Open Call. Why: Reset asks to confirm. How: This opens the confirm.
-	await curPagObj.locator( '[data-element-name-hook~="resRowDiv"]' ).getByRole( 'button', { exact : true, name : 'Cancel' } ).click();        // What: Cancel Click Call. Why: Cancel keeps the data. How: This clicks it.
+	await curPagObj.locator( '[data-element-name-hook~="resRowDiv"]' ).getByRole( 'button', { exact : true, name : 'Reset' } ).first().click(); // What: Reset Open Call. Why: "Reset" asks to confirm. How: This opens the confirm.
+	await curPagObj.locator( '[data-element-name-hook~="resRowDiv"]' ).getByRole( 'button', { exact : true, name : 'Cancel' } ).click();        // What: Cancel Click Call. Why: "Cancel" keeps the data. How: This clicks it.
 
 	await curPagObj.waitForTimeout( 800 ); // What: Settle Wait. Why: A wrong wipe would land quickly. How: This waits past the save delay.
 

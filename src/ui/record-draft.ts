@@ -21,9 +21,9 @@ import type { TasRcdTyp } from '../core/data-model.ts'; // What: Task Record Typ
  * The local working copy behind an item or reminder editor. An editor
  * edits this copy instead of the real record, so nothing reaches the store,
  * or storage, until the editor commits: an unsaved edit simply disappears on
- * Cancel, a tab switch, or a reload. Committing pushes only the fields that
+ * "Cancel", a tab switch, or a reload. Committing pushes only the fields that
  * actually changed, each through the same action that already owns that
- * field, so a rename is still de-duplicated, an item's Active toggle still
+ * field, so a rename is still de-duplicated, an item's "Active" toggle still
  * logs to the vacation log, and an item's value or ease change still clears a
  * stale pending mutation.
  *
@@ -151,7 +151,7 @@ function useIteDraFun ( tarActObj : Pick< ActStoTyp, 'renIteFun' | 'setWeiFun' |
 	 * Writes the draft back to the real item. Each field that differs from the
 	 * item as it was when the draft started is sent through the action that
 	 * owns it: the trimmed name through renIteFun (an emptied name is skipped,
-	 * keeping the old one), the weight through setWeiFun, a changed Active
+	 * keeping the old one), the weight through setWeiFun, a changed "Active"
 	 * state through togVacFun, and the ease band and value together through
 	 * updIteFun. Nothing is sent when nothing changed.
 	 *
@@ -198,7 +198,7 @@ function useIteDraFun ( tarActObj : Pick< ActStoTyp, 'renIteFun' | 'setWeiFun' |
 
 
 
-		if ( !!draRcdObj.vacation !== !!oriRcdObj.vacation ) tarActObj.togVacFun( oriRcdObj.id, 'item' ); // What: Active Guard. Why: A flipped Active state must go through the toggle that also logs it for Stats. How: This calls togVacFun only when the state actually differs.
+		if ( !!draRcdObj.vacation !== !!oriRcdObj.vacation ) tarActObj.togVacFun( oriRcdObj.id, 'item' ); // What: Active Guard. Why: A flipped "Active" state must go through the toggle that also logs it for Stats. How: This calls togVacFun only when the state actually differs.
 
 
 

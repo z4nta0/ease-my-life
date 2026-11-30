@@ -134,7 +134,7 @@ async function devSetFun ( curPagObj : Page ) : Promise< { errMesArr : string[],
  *
  * @summary
  * Adds a custom holiday on the Settings tab the way a person does, naming it,
- * dating it, and pressing Add, then waits for it in storage. The holiday is
+ * dating it, and pressing "Add", then waits for it in storage. The holiday is
  * the change that waits to sync. It expects the Settings tab open.
  *
  * @author z4nta0 <https://github.com/z4nta0>

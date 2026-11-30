@@ -165,7 +165,7 @@ function detBroFun () : string {
  * diagnostic fields (app version + browser) so bug reports arrive with
  * useful context already attached.
  *
- * Send POSTs to Netlify Forms. 2 things this depends on OUTSIDE this
+ * "Send" POSTs to Netlify Forms. 2 things this depends on OUTSIDE this
  * file: (1) the static `<form name="support" netlify hidden>` in
  * index.html, since Netlify detects forms by parsing the built HTML at
  * deploy time and never runs the app itself, so a React-rendered form
@@ -213,7 +213,7 @@ function ConSupCom () : React.JSX.Element {
 	const conSupRef = React.useRef< HTMLButtonElement | null >( null ); // What: Contact Support Reference. Why: A sent form collapses with focus on its "Send" button, so focus needs somewhere to land. How: This is attached to the "Contact Support" button, which a successful send focuses.
 	const refSenRef = React.useRef( false );                            // What: Refocus Send Reference. Why: A failed send ends with the "Send" button still disabled, so it can't take focus until it re-enables. How: The failure sets this, and the Send Refocus effect reads it once sending ends.
 	const senButRef = React.useRef< HTMLButtonElement | null >( null ); // What: Send Button Reference. Why: A failed send should hand focus back to "Send". How: This is attached to the "Send" button, which the Send Refocus effect focuses.
-	const canSenBoo = !!( draSubStr.trim() && draMesStr.trim() );       // What: Can Send Boolean. Why: The Send button's own enabled state, and the validation guard, both depend on both drafts actually holding text. How: This is true only while both draSubStr and draMesStr trim to something non-empty.
+	const canSenBoo = !!( draSubStr.trim() && draMesStr.trim() );       // What: Can Send Boolean. Why: The "Send" button's own enabled state, and the validation guard, both depend on both drafts actually holding text. How: This is true only while both draSubStr and draMesStr trim to something non-empty.
 
 	// #endregion Form State
 
@@ -445,7 +445,7 @@ function ConSupCom () : React.JSX.Element {
 		} ).then( () => { // What: Fetch Finally Handler. Why: Whether the request succeeded or failed, it is no longer in flight. How: This clears isaSenBoo regardless of which branch above ran.
 
 
-			setIsaSenBoo( false ); // What: Sending Flag Clear. Why: The Send button must re-enable once this attempt has actually finished. How: This flips isaSenBoo back to false.
+			setIsaSenBoo( false ); // What: Sending Flag Clear. Why: The "Send" button must re-enable once this attempt has actually finished. How: This flips isaSenBoo back to false.
 
 
 		} );
@@ -459,7 +459,7 @@ function ConSupCom () : React.JSX.Element {
 
 
 
-	React.useEffect( () => { // What: Send Refocus Effect. Why: A failed send disables the Send button while it runs, and focus should come back to it once it can take focus again. How: Once sending ends with a refocus asked for, this clears the request and focuses the button.
+	React.useEffect( () => { // What: Send Refocus Effect. Why: A failed send disables the "Send" button while it runs, and focus should come back to it once it can take focus again. How: Once sending ends with a refocus asked for, this clears the request and focuses the button.
 
 
 		if ( isaSenBoo || !refSenRef.current ) return; // What: Refocus Guard. Why: Nothing should move while a send is running or when no failure asked for it. How: This returns early in either case.

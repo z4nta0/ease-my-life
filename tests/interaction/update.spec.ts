@@ -140,7 +140,7 @@ async function synSetFun ( curPagObj : Page, synBusBoo : boolean ) : Promise< vo
 
 // #region Module Init
 
-test( 'a new version reaching a visible app shows the note, whose Reload button reloads', async ( { page : curPagObj } ) => { // What: Visible Update Test. Why: A person using the app chooses when to load a new version. How: This fires a control change with the app visible, checks the note shows, and waits for its Reload button's reload.
+test( 'a new version reaching a visible app shows the note, whose "Reload" button reloads', async ( { page : curPagObj } ) => { // What: Visible Update Test. Why: A person using the app chooses when to load a new version. How: This fires a control change with the app visible, checks the note shows, and waits for its "Reload" button's reload.
 
 
 	await fakWorFun( curPagObj, true ); // What: Worker Fake Call. Why: The flow needs a controlled page. How: This fakes one.

@@ -8,7 +8,7 @@ import React     from 'react';                     // What: React. Why: This is 
 
 
 import { BooResCom    } from './boost-reset.tsx';    // What: Boost Reset Component. Why: A dynamic-mode item's inline editor needs a control for resetting its boost value back to 0. How: This is rendered inside EntEdiCom's own Boost row.
-import { ButBasCom    } from './button.tsx';         // What: Button Base Component. Why: The editor's own Save, Cancel and Delete actions are shared styled buttons. How: This is rendered for each footer action and the delete confirm.
+import { ButBasCom    } from './button.tsx';         // What: Button Base Component. Why: The editor's own "Save", "Cancel", and "Delete" actions are shared styled buttons. How: This is rendered for each footer action and the delete confirm.
 import { CAD_NAM_OBJ  } from '../core/cadence.ts';   // What: Cadence Namespace Object. Why: An ease item's day range reads in its picker's own cadence unit. How: This is called via CAD_NAM_OBJ.uniWorFun to word the Soonest/Latest range in the picker's own unit (days, weeks, months, or years).
 import { EUR_WAR_STR  } from '../constants.ts';      // What: Ease-Up-Range Warning String. Why: An ease-up item's Soonest/Latest row needs its own explanatory warning text. How: This is passed as an InfTipCom's own label prop inside EasRowCom.
 import { FilButCom    } from './fill-button.tsx';    // What: Fill Button Component. Why: Ease-up and ease-down items each need a button that instantly fills the item to its threshold. How: This is rendered inside ChrRowCom's own full-charge row, labeled per direction.
@@ -55,18 +55,19 @@ type CrcProTyp = { chrValNum : number, isaDowBoo : boolean, labTexStr : string, 
  * ChrRowCom = Charge Row Component
  *
  * @summary
- * Renders an ease item's full-charge row, "Fill" for ease-up and "Refill"
- * for ease-down: its label, a live summary of the item's charge that fades
- * whenever the charge reaches or leaves the shared full-charge ceiling
- * (Fill's full summary also gives the charge), and a button that raises the
- * charge to the picker's own threshold, disabled once it's there. The row
- * is marked with its ease direction so help mode can tell the two apart.
+ * Renders an ease item's full-charge row, "Fill" for ease-up and "Refill" for
+ * ease-down: its label, a live summary of the item's charge that fades
+ * whenever the charge reaches or leaves the shared full-charge ceiling (the
+ * full summary of the "Fill" row also gives the charge), and a button that
+ * raises the charge to the picker's own threshold, disabled once it's there.
+ * The row is marked with its ease direction so help mode can tell the two
+ * apart.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
  * @param props.chrValNum   - Charge Value Number: The item's current charge.
  * @param props.isaDowBoo   - Is-A Down Boolean: Whether the row is ease-down's
- *                            Refill row rather than ease-up's Fill row.
+ *                            "Refill" row rather than ease-up's "Fill" row.
  * @param props.labTexStr   - Label Text String: The row's own label, also
  *                            the button's text.
  * @param props.onFilActFun - On Fill Action Function: Called when the button
@@ -92,8 +93,8 @@ function ChrRowCom ( { chrValNum, isaDowBoo, labTexStr, onFilActFun, thrValNum }
 		<div
 			className={ cssModObj.ediRowDiv }
 
-			data-ease-down-active={ isaDowBoo || undefined } // What: Ease Down Active Attribute. Why: Help mode finds the Refill row as an ease-down row without reading its classes. How: This is present only while isaDowBoo is true, since undefined drops the attribute entirely.
-			data-ease-up-active={ !isaDowBoo || undefined } // What: Ease Up Active Attribute. Why: Help mode finds the Fill row as an ease-up row without reading its classes. How: This is present only while isaDowBoo is false, since undefined drops the attribute entirely.
+			data-ease-down-active={ isaDowBoo || undefined } // What: Ease Down Active Attribute. Why: Help mode finds the "Refill" row as an ease-down row without reading its classes. How: This is present only while isaDowBoo is true, since undefined drops the attribute entirely.
+			data-ease-up-active={ !isaDowBoo || undefined } // What: Ease Up Active Attribute. Why: Help mode finds the "Fill" row as an ease-up row without reading its classes. How: This is present only while isaDowBoo is false, since undefined drops the attribute entirely.
 			data-element-name-hook='ediRowDiv'
 		>{ /* What: Editor Row Div Element. Why: An ease item offers an instant full-charge shortcut. How: This renders the label and subtitle plus its FilButCom. Its data-element-name-hook is read by the tours and help mode. */ }
 
@@ -273,22 +274,22 @@ type EecProTyp = { isaNewBoo? : boolean, iteCouNum? : number, iteDatObj : IteRcd
  * @summary
  * The shared inline editor for a picker item, shared across tabs so each of
  * them edits an item identically: a weight stepper for weighted/dynamic
- * pickers, a cadence range and a Fill or Refill row for ease-up/ease-down, a
- * Boost row for dynamic, an Active/Inactive toggle, and a confirm-gated
- * Delete. It shows the caller's own draft copy of the item and reports each
- * change through onPatIteFun, so nothing reaches the real item until Save
+ * pickers, a cadence range and a "Fill" or "Refill" row for ease-up/ease-down,
+ * a Boost row for dynamic, an "Active"/"Inactive" toggle, and a confirm-gated
+ * "Delete". It shows the caller's own draft copy of the item and reports each
+ * change through onPatIteFun, so nothing reaches the real item until "Save"
  * hands the draft to the caller to commit.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
  * @param props.isaNewBoo   - Is-A New Boolean: Whether the item is a
  *                            brand-new, unsaved draft, which hides the
- *                            Delete button.
+ *                            "Delete" button.
  * @param props.iteCouNum   - Item Count Number: The picker's own current item
  *                            total, used to refuse a delete below 2 items.
  * @param props.iteDatObj   - Item Data Object: The draft item being edited.
  * @param props.onCanEdiFun - On Cancel Edit Function: Drops the draft and
- *                            closes the editor (Cancel and Escape).
+ *                            closes the editor ("Cancel" and Escape).
  * @param props.onDelIteFun - On Delete Item Function: Deletes the real item
  *                            once the delete is confirmed.
  * @param props.onPatIteFun - On Patch Item Function: Merges a changed field
@@ -329,7 +330,7 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 
 		if ( conDelBoo ) setConDelBoo( false ); // What: Close Confirm Branch. Why: While the delete confirm prompt is up, Escape should just back out of it instead of cancelling the whole edit. How: This closes the confirm by setting conDelBoo false.
 
-		else onCanEdiFun(); // What: Cancel Edit Branch. Why: With no confirm prompt up, Escape should cancel the edit like an explicit Cancel click. How: This calls onCanEdiFun.
+		else onCanEdiFun(); // What: Cancel Edit Branch. Why: With no confirm prompt up, Escape should cancel the edit like an explicit "Cancel" click. How: This calls onCanEdiFun.
 
 
 	} );
@@ -506,7 +507,7 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 					 *
 					*/
 
-					<React.Fragment>{ /* What: Ease Rows Fragment. Why: The Soonest/Latest rows plus one direction-specific Fill/Refill row are true siblings with no shared wrapper of their own. How: This groups all 3 without adding an extra DOM node. */ }
+					<React.Fragment>{ /* What: Ease Rows Fragment. Why: The "Soonest"/"Latest" rows plus one direction-specific "Fill"/"Refill" row are true siblings with no shared wrapper of their own. How: This groups all 3 without adding an extra DOM node. */ }
 
 
 						<EasRowCom
@@ -539,34 +540,34 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 
 
 
-						{ picModStr === 'ease-up' && ( // What: Fill Row Visibility Check. Why: Only ease-up offers an instant-fill shortcut for its own charge. How: This renders the Fill row only while picModStr is 'ease-up'.
+						{ picModStr === 'ease-up' && ( // What: Fill Row Visibility Check. Why: Only ease-up offers an instant-fill shortcut for its own charge. How: This renders the "Fill" row only while picModStr is 'ease-up'.
 
 
 							<ChrRowCom
 								chrValNum={ iteDatObj.value ?? 0 }
 								isaDowBoo={ false }
 								labTexStr='Fill'
-								thrValNum={ picDatObj!.threshold ?? PIC_NAM_OBJ.THR_VAL_NUM } // What: Threshold Value Fallback. Why: A picker with no threshold of its own still needs a ceiling for the Fill row to check against. How: This passes the picker's threshold, or THR_VAL_NUM when none is set. // What: Non-Null Note. Why: The ease rows only render for an ease-mode picker, so a picker is always present here. How: The ! tells TypeScript picDatObj is set.
+								thrValNum={ picDatObj!.threshold ?? PIC_NAM_OBJ.THR_VAL_NUM } // What: Threshold Value Fallback. Why: A picker with no threshold of its own still needs a ceiling for the "Fill" row to check against. How: This passes the picker's threshold, or THR_VAL_NUM when none is set. // What: Non-Null Note. Why: The ease rows only render for an ease-mode picker, so a picker is always present here. How: The ! tells TypeScript picDatObj is set.
 
 								onFilActFun={ () => onPatIteFun( { value : Math.max( iteDatObj.value ?? 0, picDatObj!.threshold ?? PIC_NAM_OBJ.THR_VAL_NUM ) } ) } // What: Fill Action Handler. Why: Fill must only raise the charge, never lower it. How: This patches the item's value to the larger of its current charge and the picker's threshold, or THR_VAL_NUM when none is set. // What: Non-Null Note. Why: The ease rows only render for an ease-mode picker, so a picker is always present here. How: The ! tells TypeScript picDatObj is set.
-							/> // What: Charge Row Component. Why: This is ease-up's Fill row. How: This raises the item's charge to its picker's threshold, falling back to the shared ceiling.
+							/> // What: Charge Row Component. Why: This is ease-up's "Fill" row. How: This raises the item's charge to its picker's threshold, falling back to the shared ceiling.
 
 
 						) }
 
 
 
-						{ picModStr === 'ease-down' && ( // What: Refill Row Visibility Check. Why: Only ease-down offers an instant-refill shortcut for its own charge. How: This renders the Refill row only while picModStr is 'ease-down'.
+						{ picModStr === 'ease-down' && ( // What: Refill Row Visibility Check. Why: Only ease-down offers an instant-refill shortcut for its own charge. How: This renders the "Refill" row only while picModStr is 'ease-down'.
 
 
 							<ChrRowCom
 								chrValNum={ iteDatObj.value ?? 0 }
 								isaDowBoo={ true }
 								labTexStr='Refill'
-								thrValNum={ picDatObj!.threshold ?? PIC_NAM_OBJ.THR_VAL_NUM } // What: Threshold Value Fallback. Why: A picker with no threshold of its own still needs a ceiling for the Refill row to check against. How: This passes the picker's threshold, or THR_VAL_NUM when none is set. // What: Non-Null Note. Why: The ease rows only render for an ease-mode picker, so a picker is always present here. How: The ! tells TypeScript picDatObj is set.
+								thrValNum={ picDatObj!.threshold ?? PIC_NAM_OBJ.THR_VAL_NUM } // What: Threshold Value Fallback. Why: A picker with no threshold of its own still needs a ceiling for the "Refill" row to check against. How: This passes the picker's threshold, or THR_VAL_NUM when none is set. // What: Non-Null Note. Why: The ease rows only render for an ease-mode picker, so a picker is always present here. How: The ! tells TypeScript picDatObj is set.
 
 								onFilActFun={ () => onPatIteFun( { value : Math.max( iteDatObj.value ?? 0, picDatObj!.threshold ?? PIC_NAM_OBJ.THR_VAL_NUM ) } ) } // What: Refill Action Handler. Why: Refill must only raise the charge, never lower it. How: This patches the item's value to the larger of its current charge and the picker's threshold, or THR_VAL_NUM when none is set. // What: Non-Null Note. Why: The ease rows only render for an ease-mode picker, so a picker is always present here. How: The ! tells TypeScript picDatObj is set.
-							/> // What: Charge Row Component. Why: This is ease-down's Refill row. How: This raises the item's charge to its picker's threshold, falling back to the shared ceiling.
+							/> // What: Charge Row Component. Why: This is ease-down's "Refill" row. How: This raises the item's charge to its picker's threshold, falling back to the shared ceiling.
 
 
 						) }
@@ -772,14 +773,14 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 					className={` ${ cssModObj.ediFooDiv }   ${ cssModObj.ediFooDivConfirm } `}
 
 					data-element-name-hook='ediFooDiv'
-				>{ /* What: Editor Footer Div Element. Why: This is the delete-confirm prompt's own root, replacing the plain footer row. How: This renders the confirm message and its own Cancel/Delete actions. Its data-element-name-hook is read by help mode. */ }
+				>{ /* What: Editor Footer Div Element. Why: This is the delete-confirm prompt's own root, replacing the plain footer row. How: This renders the confirm message and its own "Cancel"/"Delete" actions. Its data-element-name-hook is read by help mode. */ }
 
 
 					<span className={ cssModObj.delMesSpa }>Delete this item?</span>{ /* What: Delete Message Span Element. Why: This asks the user to confirm before anything is actually removed. How: This renders the literal confirmation question. */ }
 
 
 
-					<div className={ cssModObj.delActDiv }>{ /* What: Delete Actions Div Element. Why: The confirm's own Cancel/Delete buttons need to sit together. How: This wraps both ButBasCom elements below. */ }
+					<div className={ cssModObj.delActDiv }>{ /* What: Delete Actions Div Element. Why: The confirm's own "Cancel"/"Delete" buttons need to sit together. How: This wraps both ButBasCom elements below. */ }
 
 
 						<ButBasCom
@@ -816,7 +817,7 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 					className={ cssModObj.ediFooDiv }
 
 					data-element-name-hook='ediFooDiv'
-				>{ /* What: Editor Footer Div Element. Why: This is the normal footer, holding an optional Delete button (suppressed for a brand-new item) plus the Cancel/Save actions. A parent can hide the Delete button by setting --ent-del-dis, which this footer hands to ButBasCom's danger variant. How: This renders Delete (plain, or InfTipCom-wrapped and disabled while minIteBoo) unless isaNewBoo, then the Cancel/Save pair. Its data-element-name-hook is read by help mode. */ }
+				>{ /* What: Editor Footer Div Element. Why: This is the normal footer, holding an optional "Delete" button (suppressed for a brand-new item) plus the "Cancel"/"Save" actions. A parent can hide the "Delete" button by setting --ent-del-dis, which this footer hands to ButBasCom's danger variant. How: This renders "Delete" (plain, or InfTipCom-wrapped and disabled while minIteBoo) unless isaNewBoo, then the "Cancel"/"Save" pair. Its data-element-name-hook is read by help mode. */ }
 
 
 					{ !isaNewBoo && ( minIteBoo ? ( // What: Delete Visibility Check. Why: A brand-new item has nothing to delete yet, only to discard via Cancel/implicit-close; an existing item at the 2-item floor gets a disabled, explained Delete instead of a working one. How: This hides Delete for a new item, and otherwise shows the blocked-delete tip while minIteBoo holds, or the real Delete button.
@@ -860,7 +861,7 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 
 
 
-					<div className={ cssModObj.fooRigDiv }>{ /* What: Footer Right Div Element. Why: Cancel and Save read as a pair, right-aligned opposite Delete. How: This wraps both ButBasCom elements below. */ }
+					<div className={ cssModObj.fooRigDiv }>{ /* What: Footer Right Div Element. Why: "Cancel" and "Save" read as a pair, right-aligned opposite "Delete". How: This wraps both ButBasCom elements below. */ }
 
 
 						<ButBasCom

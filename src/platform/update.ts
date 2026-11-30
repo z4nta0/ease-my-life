@@ -24,9 +24,9 @@ import { subMakFun } from '../utils/subscribers.ts'; // What: Subscriber Make Fu
  * inline editor or add form open, no support form open, no text field focused,
  * no tour running, and no account sync uploading or waiting to. While
  * something is under way, it marks the update ready instead, for the app to
- * offer a Reload button, and tries again the next time the app is hidden or a
- * sync finishes. A first install, where no worker controlled the page at load,
- * isn't an update and is ignored.
+ * offer a "Reload" button, and tries again the next time the app is hidden or
+ * a sync finishes. A first install, where no worker controlled the page at
+ * load, isn't an update and is ignored.
  *
  * Sections:
  *  - Module State
@@ -47,7 +47,7 @@ let hadConBoo = !!( navigator.serviceWorker && navigator.serviceWorker.controlle
 const { notSubFun, subAddFun } = subMakFun(); // What: Notify Subscribers Function. Why: The update note has to rerender once an update is ready. How: This calls every subscriber, one throwing subscriber never stopping the rest. // What: Subscribe Add Function. Why: The update note listens for an update becoming ready. How: This adds a subscriber and returns the function that removes it.
 
 let synBusBoo = false; // What: Sync Busy Boolean. Why: A reload would cut off an account sync uploading, or about to upload, a change. How: synBusFun sets this while a sync runs or a change waits.
-let updReaBoo = false; // What: Update Ready Boolean. Why: The app shows its Reload note only once a new version has taken over. How: This turns true when that happens.
+let updReaBoo = false; // What: Update Ready Boolean. Why: The app shows its "Reload" note only once a new version has taken over. How: This turns true when that happens.
 
 // #endregion Module State
 
@@ -124,7 +124,7 @@ function busNowFun () : boolean {
  *
 */
 
-const relNowFun = () : void => window.location.reload(); // What: Reload Now Function. Why: The new version runs only once the page reloads. How: This reloads the page, which the Reload note's button calls too.
+const relNowFun = () : void => window.location.reload(); // What: Reload Now Function. Why: The new version runs only once the page reloads. How: This reloads the page, which the "Reload" note's button calls too.
 
 // #endregion relNowFun
 
@@ -138,7 +138,7 @@ const relNowFun = () : void => window.location.reload(); // What: Reload Now Fun
  * @summary
  * Reloads the page only when it is safe to do so quietly: a new version has
  * taken control, the app is hidden, and busNowFun finds nothing under way.
- * Otherwise it does nothing, leaving the update marked ready for the Reload
+ * Otherwise it does nothing, leaving the update marked ready for the "Reload"
  * note.
  *
  * @author z4nta0 <https://github.com/z4nta0>
@@ -269,7 +269,7 @@ document.addEventListener( 'visibilitychange', () => { // What: Visibility Chang
 const UPD_NAM_OBJ = { // What: Update Namespace Object. Why: This gathers the update operations into one namespaced export. How: This maps each name to the function it calls.
 
 
-	relNowFun : relNowFun, // What: Reload Now Function. Why: The note's Reload button applies the update. How: This exports relNowFun under its own name.
+	relNowFun : relNowFun, // What: Reload Now Function. Why: The note's "Reload" button applies the update. How: This exports relNowFun under its own name.
 	subAddFun : subAddFun, // What: Subscribe Add Function. Why: The note listens for an update becoming ready. How: This exports subAddFun under its own name.
 	synBusFun : synBusFun, // What: Sync Busy Function. Why: Sync tells this file when a reload would interrupt it. How: This exports synBusFun under its own name.
 	updReaFun : updReaFun  // What: Update Ready Function. Why: The note reads whether an update is ready. How: This exports updReaFun under its own name.

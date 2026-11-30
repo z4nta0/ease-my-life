@@ -63,7 +63,7 @@
 
 
 }
-.touSpoDiv--pulse::after { /* What: Tour Spotlight Div Pulse Ring. Why: A step that waits for a real click on its target should draw the eye to it while Next stays disabled. How: This draws a separate ring over the spotlight's border that pings outward, so it doesn't fight the dimming shadow. */
+.touSpoDiv--pulse::after { /* What: Tour Spotlight Div Pulse Ring. Why: A step that waits for a real click on its target should draw the eye to it while "Next" stays disabled. How: This draws a separate ring over the spotlight's border that pings outward, so it doesn't fight the dimming shadow. */
 
 
 	animation     : touSpoDivRingPing var( --dur-ani-p09 ) var( --mot-dec-eas ) infinite; /* Duration Animation Base Plus 9 ~= 1,983.0ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
@@ -292,7 +292,7 @@
 
 
 }
-.touNexBut:disabled { /* What: Disabled Tour Next Button. Why: A step waiting on a real click keeps Next unavailable. How: This dims the button and drops the pointer cursor. */
+.touNexBut:disabled { /* What: Disabled Tour Next Button. Why: A step waiting on a real click keeps "Next" unavailable. How: This dims the button and drops the pointer cursor. */
 
 
 	cursor  : default;
@@ -300,7 +300,7 @@
 
 
 }
-.coaRowDiv--solo .touNexBut { /* What: Tour Next Button In Coach Row Div Solo. Why: A solo step drops Skip and Back entirely, and a lone button pinned to one side would read as off-balance. How: This stretches Next across the whole row with its label centered. */
+.coaRowDiv--solo .touNexBut { /* What: Tour Next Button In Coach Row Div Solo. Why: A solo step drops "Skip" and "Back" entirely, and a lone button pinned to one side would read as off-balance. How: This stretches "Next" across the whole row with its label centered. */
 
 
 	text-align : center;
