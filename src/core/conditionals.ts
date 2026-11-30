@@ -258,7 +258,7 @@ function truOddFun ( conCurObj : ConRcdTyp ) : number {
  *
  * @example
  * ```ts
- * resDayFun(conAllArr) // => patch object keyed by conditional id
+ * resDayFun(conAllArr) // => patch object keyed by conditional ID
  * ```
  *
 */
@@ -275,7 +275,7 @@ function resDayFun ( conAllArr : ConRcdTyp[] | null | undefined ) : Record< stri
 		if ( conCurObj.active === false ) { // What: Inactive Guard. Why: A disabled conditional is frozen, with no roll and no change to its triggered state. How: This writes only the charge-guard reset for conCurObj, then skips straight to the next conditional.
 
 
-			patIdeObj[ conCurObj.id ] = { chargedToday : false }; // What: Frozen Patch Write. Why: An inactive conditional still needs its own per-day charge guard cleared, even though nothing else about it changes. How: This writes just chargedToday:false under conCurObj's own id.
+			patIdeObj[ conCurObj.id ] = { chargedToday : false }; // What: Frozen Patch Write. Why: An inactive conditional still needs its own per-day charge guard cleared, even though nothing else about it changes. How: This writes just chargedToday:false under conCurObj's own ID.
 
 
 
@@ -293,14 +293,14 @@ function resDayFun ( conAllArr : ConRcdTyp[] | null | undefined ) : Record< stri
 
 
 
-		patIdeObj[ conCurObj.id ] = { chargedToday : false, triggered : trgValBoo }; // What: Resolved Patch Write. Why: This conditional's own resolved-for-today state must be recorded under its own id, alongside the usual per-day charge-guard reset. How: This writes a cleared chargedToday and trgValBoo under conCurObj's own id.
+		patIdeObj[ conCurObj.id ] = { chargedToday : false, triggered : trgValBoo }; // What: Resolved Patch Write. Why: This conditional's own resolved-for-today state must be recorded under its own ID, alongside the usual per-day charge-guard reset. How: This writes a cleared chargedToday and trgValBoo under conCurObj's own ID.
 
 
 	}
 
 
 
-	return patIdeObj; // What: Patch Identifier Return. Why: The caller needs every conditional's own resolved-for-today patch, keyed by id, to apply before gating. How: This returns the same object written to throughout the loop above.
+	return patIdeObj; // What: Patch Identifier Return. Why: The caller needs every conditional's own resolved-for-today patch, keyed by ID, to apply before gating. How: This returns the same object written to throughout the loop above.
 
 
 }

@@ -12,9 +12,9 @@ import { hydStaFun   } from '../state/onboarding-seed-data.ts'; // What: Hydrate
 import { IntModCom   } from './intro-modal.tsx';                // What: Intro Modal Component. Why: The Welcome Tour opens on this generic intro modal before any spotlight step ever shows. How: This is rendered while onbPhaStr is 'welcome', passed this file's own copy and labels.
 import { NAV_TAR_OBJ } from './targets.tsx';                    // What: Nav Target Object. Why: Five of this tour's steps just spotlight a nav button, sharing the same selector/copy as each page's own future mini-tour. How: This is spread into the Today/Pickers/Stats/Data/Settings step objects below.
 import { ONB_ASP_ARR } from '../state/onboarding-seed-data.ts'; // What: Onboarding All-Sample-Pickers Array. Why: The "Daily Chores" picker and the extra sample pickers make a generated day look like a fuller, more realistic todo list. How: The seeding effect below adds every entry through actStoObj.addPicFun, exactly like a real, user-created picker.
-import { ONB_SPI_ARR } from '../state/onboarding-seed-data.ts'; // What: Onboarding Sample-Picker-Identifiers Array. Why: The tour needs to recognize its own sample pickers by id, to hide/unhide them without touching a user's real ones. How: This is read where the tour checks for, hides, and unhides its sample pickers below.
-import { ONB_STI_ARR } from '../state/onboarding-seed-data.ts'; // What: Onboarding Sample-Task-Identifiers Array. Why: The tour needs to recognize its own sample reminders by id, so a Replay never seeds duplicates. How: This is checked before ever calling actStoObj.addTasFun below.
-import { ONB_TAS_ARR } from '../state/onboarding-seed-data.ts'; // What: Onboarding Task Array. Why: This is the sample-reminder pool seeded alongside the sample pickers. How: This is spread into actStoObj.addTasFun by sedTasFun, and its ids are read where the samples are hidden, unhidden, or removed below.
+import { ONB_SPI_ARR } from '../state/onboarding-seed-data.ts'; // What: Onboarding Sample-Picker-Identifiers Array. Why: The tour needs to recognize its own sample pickers by ID, to hide/unhide them without touching a user's real ones. How: This is read where the tour checks for, hides, and unhides its sample pickers below.
+import { ONB_STI_ARR } from '../state/onboarding-seed-data.ts'; // What: Onboarding Sample-Task-Identifiers Array. Why: The tour needs to recognize its own sample reminders by ID, so a Replay never seeds duplicates. How: This is checked before ever calling actStoObj.addTasFun below.
+import { ONB_TAS_ARR } from '../state/onboarding-seed-data.ts'; // What: Onboarding Task Array. Why: This is the sample-reminder pool seeded alongside the sample pickers. How: This is spread into actStoObj.addTasFun by sedTasFun, and its IDs are read where the samples are hidden, unhidden, or removed below.
 import { scrBehFun   } from '../utils/motion.ts';               // What: Scroll Behavior Function. Why: The Account section scroll here should jump instead of glide for a user who prefers reduced motion. How: This is called for that scroll's behavior in onRetUsrFun below.
 import { todTopFun   } from './tour-runner.tsx';                // What: Today Top Function. Why: Skipping the Welcome Tour should always land back on a pristine, top-scrolled Today, same as the guided tour's own Skip/Done paths. How: This is called from the intro modal's own onSkiTouFun handler below.
 
@@ -133,7 +133,7 @@ const BRA_ICO_ELE = ( // What: Brand Icon Element. Why: The intro modal's own ic
 const sedTasFun = ( staAppObj : StaAppTyp, actStoObj : ActStoTyp, hidTasBoo : boolean ) : void => { // What: Seed Tasks Function. Why: The welcome tour needs its sample reminders seeded once, hidden or visible, without ever duplicating them. How: This adds each ONB_TAS_ARR entry unless one already exists, pinning a weekly one to today and hiding them when hidTasBoo is true.
 
 
-	if ( staAppObj.tasks.some( ( curTasObj ) => ONB_STI_ARR.includes( curTasObj.id ) ) ) return; // What: Sample Tasks Present Guard. Why: A Skip that runs twice, a Replay that already seeded these, or a Back-then-Forward through the Generate step must never duplicate the sample reminders. How: This returns early when any sample task id already exists.
+	if ( staAppObj.tasks.some( ( curTasObj ) => ONB_STI_ARR.includes( curTasObj.id ) ) ) return; // What: Sample Tasks Present Guard. Why: A Skip that runs twice, a Replay that already seeded these, or a Back-then-Forward through the Generate step must never duplicate the sample reminders. How: This returns early when any sample task ID already exists.
 
 
 
@@ -199,7 +199,7 @@ function WelTouCom ( { actIdeStr, actStoObj, selTabFun, staAppObj } : WtcProTyp 
 	// #region Tour Setup
 
 	const onbStaObj = staAppObj.onboarding;                                                                       // What: Onboarding State Object. Why: Every check below reads the onboarding slice, which migStaFun guarantees on every state, a brand-new one included. How: This reads staAppObj.onboarding.
-	const resTouObj = onbStaObj.welcomed && onbStaObj.activeTour?.id === 'welcome' ? onbStaObj.activeTour : null; // What: Resume Tour Object. Why: A tour a reload interrupted should resume exactly where it left off instead of vanishing, since activeTour survives a reload (it's real persisted state) unlike GuiTouCom's own step state, but only once welcomed is already true, so the welcome modal (not yet dismissed) always takes priority. How: This reads onbStaObj.activeTour back out only when its own id matches 'welcome', otherwise null.
+	const resTouObj = onbStaObj.welcomed && onbStaObj.activeTour?.id === 'welcome' ? onbStaObj.activeTour : null; // What: Resume Tour Object. Why: A tour a reload interrupted should resume exactly where it left off instead of vanishing, since activeTour survives a reload (it's real persisted state) unlike GuiTouCom's own step state, but only once welcomed is already true, so the welcome modal (not yet dismissed) always takes priority. How: This reads onbStaObj.activeTour back out only when its own ID matches 'welcome', otherwise null.
 
 	const [ onbPhaStr, setOnbPhaStr ] = React.useState( !onbStaObj.welcomed ? 'welcome' : ( resTouObj ? 'tour' : 'off' ) ); // What: Onboarding Phase String And Setter. Why: This is the tour's own top-level position: 'welcome' (intro modal showing), 'tour' (GuiTouCom running), or 'off' (nothing to show). How: This starts on 'welcome' whenever onbStaObj.welcomed is false, otherwise resumes straight into 'tour' when resTouObj says a tour was left running, else 'off'.
 
@@ -214,10 +214,10 @@ function WelTouCom ( { actIdeStr, actStoObj, selTabFun, staAppObj } : WtcProTyp 
 
 
 
-	React.useEffect( () => { // What: Seed Samples Effect. Why: Every tour step always needs real content to point at and generate from, and this must re-run on every genuine "flag flips" event (a Replay Tour on an already-mounted app), not just once on initial mount, guarded on the sample ids specifically existing (any status, hidden or not) rather than "the user has any picker at all", since a Replay Tour or an imported backup can leave welcomed false while state.pickers already holds the user's own real, sample-unrelated pickers; a plain "has any picker" check would read that as already-seeded and skip forever, leaving the per-page mini-tours with no sample to ever point at. How: This seeds every ONB_ASP_ARR entry as a real picker, then dynamic-imports the ~650KB precomputed Stats history (irrelevant to everyone past their first run, so kept out of the main bundle) and hydrates its day-offsets into real ISO dates relative to today via hydStaFun.
+	React.useEffect( () => { // What: Seed Samples Effect. Why: Every tour step always needs real content to point at and generate from, and this must re-run on every genuine "flag flips" event (a Replay Tour on an already-mounted app), not just once on initial mount, guarded on the sample IDs specifically existing (any status, hidden or not) rather than "the user has any picker at all", since a Replay Tour or an imported backup can leave welcomed false while state.pickers already holds the user's own real, sample-unrelated pickers; a plain "has any picker" check would read that as already-seeded and skip forever, leaving the per-page mini-tours with no sample to ever point at. How: This seeds every ONB_ASP_ARR entry as a real picker, then dynamic-imports the ~650KB precomputed Stats history (irrelevant to everyone past their first run, so kept out of the main bundle) and hydrates its day-offsets into real ISO dates relative to today via hydStaFun.
 
 
-		if ( onbStaObj.welcomed || staAppObj.pickers.some( ( curPicObj ) => ONB_SPI_ARR.includes( curPicObj.id ) ) ) return; // What: Already Seeded Guard. Why: A welcomed-false state whose samples already exist (from an earlier pass, hidden or not) must never be seeded twice. How: This bails out once welcomed is already true, or once any sample picker id is already present among staAppObj.pickers.
+		if ( onbStaObj.welcomed || staAppObj.pickers.some( ( curPicObj ) => ONB_SPI_ARR.includes( curPicObj.id ) ) ) return; // What: Already Seeded Guard. Why: A welcomed-false state whose samples already exist (from an earlier pass, hidden or not) must never be seeded twice. How: This bails out once welcomed is already true, or once any sample picker ID is already present among staAppObj.pickers.
 
 
 
@@ -311,8 +311,8 @@ function WelTouCom ( { actIdeStr, actStoObj, selTabFun, staAppObj } : WtcProTyp 
 	const hidSamFun = () => { // What: Hide Samples Function. Why: The tour's Settings step and a Skip both end with the samples hidden. How: This hides every sample picker and every sample task.
 
 
-		ONB_SPI_ARR.forEach( ( picIdeStr ) => actStoObj.updPicFun( picIdeStr, { hidden : true } ) );    // What: Sample Picker Hide Call. Why: A hidden sample still exists for a later mini-tour to reuse, it just should not clutter Today anymore. How: This updates every sample picker id to hidden:true.
-		ONB_TAS_ARR.forEach( ( curTasObj ) => actStoObj.updTasFun( curTasObj.id, { hidden : true } ) ); // What: Sample Task Hide Call. Why: A hidden sample reminder still exists for its own mini-tour launcher card to read later. How: This updates every ONB_TAS_ARR entry's own id to hidden:true.
+		ONB_SPI_ARR.forEach( ( picIdeStr ) => actStoObj.updPicFun( picIdeStr, { hidden : true } ) );    // What: Sample Picker Hide Call. Why: A hidden sample still exists for a later mini-tour to reuse, it just should not clutter Today anymore. How: This updates every sample picker ID to hidden:true.
+		ONB_TAS_ARR.forEach( ( curTasObj ) => actStoObj.updTasFun( curTasObj.id, { hidden : true } ) ); // What: Sample Task Hide Call. Why: A hidden sample reminder still exists for its own mini-tour launcher card to read later. How: This updates every ONB_TAS_ARR entry's own ID to hidden:true.
 
 
 	};
@@ -559,24 +559,24 @@ function WelTouCom ( { actIdeStr, actStoObj, selTabFun, staAppObj } : WtcProTyp 
 
 
 
-		ONB_SPI_ARR.forEach( ( picIdeStr ) => actStoObj.updPicFun( picIdeStr, { hidden : false } ) ); // What: Sample Picker Unhide Call. Why: Every earlier step's own review of the sample pickers should look exactly as it did the first time through. How: This updates every sample picker id back to hidden:false.
+		ONB_SPI_ARR.forEach( ( picIdeStr ) => actStoObj.updPicFun( picIdeStr, { hidden : false } ) ); // What: Sample Picker Unhide Call. Why: Every earlier step's own review of the sample pickers should look exactly as it did the first time through. How: This updates every sample picker ID back to hidden:false.
 
 
 
 		if ( tarSteNum === 1 ) { // What: Generate Step Target Check. Why: Sample REMINDERS do not exist yet the very first time the Generate step shows, since its own runFun only adds them once its Next actually fires. How: This branch fully removes them instead of hiding them, since a hidden sample would make tutProFun (onboarding-checklist.ts) report a tutorial still in progress.
 
 
-			ONB_TAS_ARR.forEach( ( curTasObj ) => actStoObj.delTasFun( curTasObj.id ) ); // What: Sample Task Remove Call. Why: Safe to fully delete, since the Generate step's own forward runFun re-adds them exactly as before the moment Next fires again. How: This removes every ONB_TAS_ARR entry's own id from state.tasks.
+			ONB_TAS_ARR.forEach( ( curTasObj ) => actStoObj.delTasFun( curTasObj.id ) ); // What: Sample Task Remove Call. Why: Safe to fully delete, since the Generate step's own forward runFun re-adds them exactly as before the moment Next fires again. How: This removes every ONB_TAS_ARR entry's own ID from state.tasks.
 
 			actStoObj.cleEntFun(); // What: Today Entries Clear Call. Why: The picker list should again look like nothing has been generated yet. How: This clears whatever entries currently sit on Today.
 
 
 		}
 
-		else { // What: Other Step Target Branch. Why: Every step besides the Generate step only ever needs the sample tasks unhidden, never removed. How: This updates every ONB_TAS_ARR entry's own id back to hidden:false.
+		else { // What: Other Step Target Branch. Why: Every step besides the Generate step only ever needs the sample tasks unhidden, never removed. How: This updates every ONB_TAS_ARR entry's own ID back to hidden:false.
 
 
-			ONB_TAS_ARR.forEach( ( curTasObj ) => actStoObj.updTasFun( curTasObj.id, { hidden : false } ) ); // What: Sample Task Unhide Call. Why: An earlier step's own review of the sample reminders should look exactly as it did the first time through. How: This updates every ONB_TAS_ARR entry's own id back to hidden:false.
+			ONB_TAS_ARR.forEach( ( curTasObj ) => actStoObj.updTasFun( curTasObj.id, { hidden : false } ) ); // What: Sample Task Unhide Call. Why: An earlier step's own review of the sample reminders should look exactly as it did the first time through. How: This updates every ONB_TAS_ARR entry's own ID back to hidden:false.
 
 
 		}

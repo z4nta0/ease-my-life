@@ -10,7 +10,7 @@ import React     from 'react';                     // What: React. Why: This is 
 import { redMotFun } from '../utils/motion.ts'; // What: Reduced Motion Function. Why: Under reduced motion the strip skips its cycle and mounts straight into the settled end state. How: This is checked on each render unless forMotBoo forces the animation.
 
 
-import type { IteRcdTyp } from '../core/data-model.ts'; // What: Item Record Type. Why: The strip's candidates are items. How: This types PscProTyp's candidates by their id and name.
+import type { IteRcdTyp } from '../core/data-model.ts'; // What: Item Record Type. Why: The strip's candidates are items. How: This types PscProTyp's candidates by their ID and name.
 
 // #endregion Imports
 
@@ -37,7 +37,7 @@ import type { IteRcdTyp } from '../core/data-model.ts'; // What: Item Record Typ
 
 // #region Components
 
-type PscProTyp = { canIteArr : Pick< IteRcdTyp, 'id' | 'name' >[], forMotBoo? : boolean, onCycDonFun? : () => void, picIteObj : Pick< IteRcdTyp, 'id' | 'name' > | null, styKeyStr : string }; // What: Picker-Strip-Component Props Type. Why: The strip animates through candidate names toward an already-picked one, in one of three styles. How: This types PicStrCom's props, reading only each candidate's id and name.
+type PscProTyp = { canIteArr : Pick< IteRcdTyp, 'id' | 'name' >[], forMotBoo? : boolean, onCycDonFun? : () => void, picIteObj : Pick< IteRcdTyp, 'id' | 'name' > | null, styKeyStr : string }; // What: Picker-Strip-Component Props Type. Why: The strip animates through candidate names toward an already-picked one, in one of three styles. How: This types PicStrCom's props, reading only each candidate's ID and name.
 
 // #region PicStrCom
 
@@ -362,7 +362,7 @@ function PicStrCom ( { canIteArr, forMotBoo, onCycDonFun, picIteObj, styKeyStr }
 				className={` ${ cssModObj.picDisDiv }   ${ cycPhaStr === 'settled' ? cssModObj.picDisDivSettled : '' } `}
 
 				data-motion-force-active={ forMotBoo || undefined } // What: Motion Force Active Attribute. Why: An explicit preview request should play the animation even under reduced motion, and the module's reduced-motion rules skip anything under this attribute. How: This sets the presence-only attribute while forMotBoo is true and removes it otherwise.
-			>{ /* What: Picker Dissolve Div Element. Why: This is the dissolve style's own root, wrapping the fading name and its optional settled glow. How: This holds a span keyed by rowPosNum and curCanObj's own id below so React remounts it, replaying the fade, on every change, and its picDisDivSettled class marks the settled phase. */ }
+			>{ /* What: Picker Dissolve Div Element. Why: This is the dissolve style's own root, wrapping the fading name and its optional settled glow. How: This holds a span keyed by rowPosNum and curCanObj's own ID below so React remounts it, replaying the fade, on every change, and its picDisDivSettled class marks the settled phase. */ }
 
 
 				<span

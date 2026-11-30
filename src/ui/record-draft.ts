@@ -74,8 +74,8 @@ function useRcdDraFun< T extends { id : string } > ( rcdDatObj : T | null ) : { 
 
 	const [ draStaObj, setDraStaObj ] = React.useState< { draRcdObj : T | null, oriRcdObj : T | null } >( { draRcdObj : null, oriRcdObj : null } ); // What: Draft State Object And Setter. Why: The draft and the record it started from must change together, in one update. How: This holds both, starting empty.
 
-	const opeIdeStr = rcdDatObj ? rcdDatObj.id : null;                     // What: Open Identifier String. Why: A different open record must start a fresh draft. How: This reads rcdDatObj's own id, or null when nothing is open.
-	const draIdeStr = draStaObj.oriRcdObj ? draStaObj.oriRcdObj.id : null; // What: Draft Identifier String. Why: The current draft must be tied to the record it started from. How: This reads the starting copy's own id, or null when there's no draft.
+	const opeIdeStr = rcdDatObj ? rcdDatObj.id : null;                     // What: Open Identifier String. Why: A different open record must start a fresh draft. How: This reads rcdDatObj's own ID, or null when nothing is open.
+	const draIdeStr = draStaObj.oriRcdObj ? draStaObj.oriRcdObj.id : null; // What: Draft Identifier String. Why: The current draft must be tied to the record it started from. How: This reads the starting copy's own ID, or null when there's no draft.
 
 
 

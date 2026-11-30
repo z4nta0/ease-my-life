@@ -13,7 +13,7 @@ import { splStaFun   } from './sync-docs.ts';  // What: Split State Function. Wh
 
 
 import type { StaAppTyp } from '../core/data-model.ts'; // What: State App Type. Why: Sync starts from, and may return, the whole app state. How: This types both.
-import type { SynDocTyp } from './sync-docs.ts';        // What: Sync Document Type. Why: The merged documents are collected by id. How: This types that map.
+import type { SynDocTyp } from './sync-docs.ts';        // What: Sync Document Type. Why: The merged documents are collected by ID. How: This types that map.
 
 // #endregion Imports
 
@@ -63,7 +63,7 @@ type SynMetTyp = { docs : Record< string, string >, rev : number };             
 type SynBacTyp = { // What: Sync Backend Type. Why: The engine works against any store with these three calls. How: This types them.
 
 
-	getDocFun : ( docHasObj : Record< string, string > ) => Promise< Record< string, string > >,                                 // What: Get Document Function. Why: Changed documents are downloaded by id, and each id's hash names the exact version the manifest lists. How: This takes each id with its hash and resolves with each document's JSON text by id.
+	getDocFun : ( docHasObj : Record< string, string > ) => Promise< Record< string, string > >,                                 // What: Get Document Function. Why: Changed documents are downloaded by ID, and each ID's hash names the exact version the manifest lists. How: This takes each ID with its hash and resolves with each document's JSON text by ID.
 	getManFun : () => Promise< SynManTyp | null >,                                                                               // What: Get Manifest Function. Why: Every sync starts from the cloud's manifest. How: This resolves with it, or null before the first upload.
 	putDocFun : ( basRevNum : number, docTexObj : Record< string, string | null >, manNewObj : SynManTyp ) => Promise< boolean > // What: Put Document Function. Why: An upload has to land whole, and only on the revision it was built from. How: This writes each document's JSON text (null deletes it) and the new manifest together if the cloud is still at basRevNum, resolving false otherwise.
 
@@ -95,9 +95,9 @@ const TRY_MAX_NUM = 4; // What: Try Maximum Number. Why: Losing the upload race 
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param docMapObj - Document Map Object: The documents, keyed by id.
+ * @param docMapObj - Document Map Object: The documents, keyed by ID.
  *
- * @returns Each document's hash, keyed by the same ids.
+ * @returns Each document's hash, keyed by the same IDs.
  *
  * @example
  * ```ts
@@ -106,7 +106,7 @@ const TRY_MAX_NUM = 4; // What: Try Maximum Number. Why: Losing the upload race 
  *
 */
 
-const hasMapFun = ( docMapObj : SynDocTyp ) : Record< string, string > => Object.fromEntries( Object.entries( docMapObj ).map( ( [ docIdeStr, docCurObj ] ) => [ docIdeStr, hasDocFun( docCurObj ) ] ) ); // What: Hash Map Function. Why: Documents are compared by fingerprint. How: This maps each id to its document's hash.
+const hasMapFun = ( docMapObj : SynDocTyp ) : Record< string, string > => Object.fromEntries( Object.entries( docMapObj ).map( ( [ docIdeStr, docCurObj ] ) => [ docIdeStr, hasDocFun( docCurObj ) ] ) ); // What: Hash Map Function. Why: Documents are compared by fingerprint. How: This maps each ID to its document's hash.
 
 // #endregion hasMapFun
 
@@ -168,8 +168,8 @@ async function synRunFun ( synBacObj : SynBacTyp, locStaObj : StaAppTyp, locSavN
 		const basHasObj = synMetObj && rmtManObj ? synMetObj.docs : {};                                   // What: Base Hash Object. Why: A document that still matches the last sync wasn't changed on that side, but a cloud copy that's gone (deleted from another device) must not read as every document deleted, which would wipe this device too. How: This reads the last sync's hashes, or none before the first sync or when the cloud holds nothing, so this device's documents upload again.
 		const rmtHasObj = rmtManObj ? rmtManObj.docs : {};                                                // What: Remote Hash Object. Why: Each cloud document's fingerprint is compared. How: This reads the manifest's hashes, or none before the first upload.
 		const locWinBoo = !!synMetObj && ( !rmtManObj || locSavNum >= rmtManObj.savedAt );                // What: Local Winner Boolean. Why: A document both sides changed follows the side that saved last, and a first sync follows the cloud. How: This is true when this device has synced before and the cloud holds nothing or was saved no later than this device's own state.
-		const docIdeArr = [ ...new Set( [ ...Object.keys( locHasObj ), ...Object.keys( rmtHasObj ) ] ) ]; // What: Document Identifier Array. Why: Every document either side holds is compared. How: This lists both sides' ids once each.
-		const fetIdeArr = docIdeArr.filter( ( docIdeStr ) => rmtHasObj[ docIdeStr ] !== undefined && rmtHasObj[ docIdeStr ] !== locHasObj[ docIdeStr ] && rmtHasObj[ docIdeStr ] !== basHasObj[ docIdeStr ] ); // What: Fetch Identifier Array. Why: Only documents the cloud changed, and that differ here, are downloaded. How: This keeps the ids whose cloud hash differs from both the local and last synced ones.
+		const docIdeArr = [ ...new Set( [ ...Object.keys( locHasObj ), ...Object.keys( rmtHasObj ) ] ) ]; // What: Document Identifier Array. Why: Every document either side holds is compared. How: This lists both sides' IDs once each.
+		const fetIdeArr = docIdeArr.filter( ( docIdeStr ) => rmtHasObj[ docIdeStr ] !== undefined && rmtHasObj[ docIdeStr ] !== locHasObj[ docIdeStr ] && rmtHasObj[ docIdeStr ] !== basHasObj[ docIdeStr ] ); // What: Fetch Identifier Array. Why: Only documents the cloud changed, and that differ here, are downloaded. How: This keeps the IDs whose cloud hash differs from both the local and last synced ones.
 
 		// #endregion Document Comparison
 
@@ -179,10 +179,10 @@ async function synRunFun ( synBacObj : SynBacTyp, locStaObj : StaAppTyp, locSavN
 
 		const rmtTexObj = fetIdeArr.length ? await synBacObj.getDocFun( Object.fromEntries( fetIdeArr.map( ( docIdeStr ) => [ docIdeStr, rmtHasObj[ docIdeStr ] ] ) ) ) : {}; // What: Remote Text Object. Why: Changed cloud documents are needed to adopt or merge them. How: This downloads the versions the manifest lists as JSON text, or skips the call when nothing changed.
 
-		const merDocObj : SynDocTyp = {}; // What: Merged Document Object. Why: The merge result is collected by id. How: The loop below fills it.
+		const merDocObj : SynDocTyp = {}; // What: Merged Document Object. Why: The merge result is collected by ID. How: The loop below fills it.
 
 
-		for ( const docIdeStr of docIdeArr ) { // What: Document Loop. Why: Each document is resolved on its own. How: This walks every id either side holds.
+		for ( const docIdeStr of docIdeArr ) { // What: Document Loop. Why: Each document is resolved on its own. How: This walks every ID either side holds.
 
 
 			const locHasStr = locHasObj[ docIdeStr ];                                        // What: Local Hash String. Why: It tells whether this device changed the document. How: This reads its local hash.
@@ -198,7 +198,7 @@ async function synRunFun ( synBacObj : SynBacTyp, locStaObj : StaAppTyp, locSavN
 				: merDocFun( docIdeStr, locDocObj[ docIdeStr ], rmtDocObj, locWinBoo, todDayStr ); // What: Merge Branch. Why: Both sides changed it. How: This merges the two copies.
 
 
-			if ( merCurObj !== undefined && !( Array.isArray( merCurObj ) && !merCurObj.length ) ) merDocObj[ docIdeStr ] = merCurObj; // What: Merged Document Store. Why: A deleted document, or a month left with no rows, isn't kept. How: This stores every other merged document by id.
+			if ( merCurObj !== undefined && !( Array.isArray( merCurObj ) && !merCurObj.length ) ) merDocObj[ docIdeStr ] = merCurObj; // What: Merged Document Store. Why: A deleted document, or a month left with no rows, isn't kept. How: This stores every other merged document by ID.
 
 
 		}

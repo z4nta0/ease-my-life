@@ -49,7 +49,7 @@ type SscProTyp = { labTexStr : string, onChange : ( keyValStr : string ) => void
  *                          key.
  * @param props.optLisArr - Option List Array: The list of { keyStr, labStr }
  *                          choices to render as options.
- * @param props.selIdeStr - Select Identifier String: The id shared between
+ * @param props.selIdeStr - Select Identifier String: The ID shared between
  *                          the label's htmlFor and the select itself.
  * @param props.value     - Value: The currently-selected option's own key.
  *

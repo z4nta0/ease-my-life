@@ -56,7 +56,7 @@ import type { UserCredential } from 'firebase/auth'; // What: User Credential. W
 
 // #region Types
 
-type AccUsrTyp = { emaStr : string | null, paiBoo : boolean, uidStr : string }; // What: Account User Type. Why: The app only needs to know who is signed in and whether they've paid. How: This holds the email, the paid claim, and the account's id.
+type AccUsrTyp = { emaStr : string | null, paiBoo : boolean, uidStr : string }; // What: Account User Type. Why: The app only needs to know who is signed in and whether they've paid. How: This holds the email, the paid claim, and the account's ID.
 
 // #endregion Types
 
@@ -70,10 +70,10 @@ const FIR_CON_OBJ = { // What: Firebase Config Object. Why: The SDK has to know 
 
 
 	apiKey            : 'AIzaSyDcRI6zFAKRTHPRKIOiLPirzlKqZ9XYftA',   // What: API Key. Why: It identifies the project to Google's servers, and grants nothing by itself. How: This is the web app's key.
-	appId             : '1:609730787836:web:b72ce37d2aa361aa869a79', // What: App Identifier. Why: It names this web app within the project. How: This is its id.
+	appId             : '1:609730787836:web:b72ce37d2aa361aa869a79', // What: App Identifier. Why: It names this web app within the project. How: This is its ID.
 	authDomain        : 'ease-my-life-4ce18.firebaseapp.com',        // What: Authentication Domain. Why: Google sign-in's pop-up runs on a page Firebase serves there. How: This is the project's own domain.
 	messagingSenderId : '609730787836',                              // What: Messaging Sender Identifier. Why: The config always carries it, though nothing here sends messages. How: This is the project's number.
-	projectId         : 'ease-my-life-4ce18',                        // What: Project Identifier. Why: Firestore and auth address the project by it. How: This is its id.
+	projectId         : 'ease-my-life-4ce18',                        // What: Project Identifier. Why: Firestore and auth address the project by it. How: This is its ID.
 	storageBucket     : 'ease-my-life-4ce18.firebasestorage.app'     // What: Storage Bucket. Why: The config always carries it, though nothing here stores files. How: This is the project's bucket name.
 
 
@@ -383,12 +383,12 @@ function watUsrFun ( usrCalFun : ( accUsrObj : AccUsrTyp | null ) => void ) : ()
 		const tokResObj = await firUsrObj.getIdTokenResult(); // What: Token Result Object. Why: The paid claim is read from the token. How: This decodes the current token.
 
 
-		usrCalFun({ // What: Account Report Call. Why: The caller follows the account. How: This reports its email, paid claim, and id.
+		usrCalFun({ // What: Account Report Call. Why: The caller follows the account. How: This reports its email, paid claim, and ID.
 
 
 			emaStr : firUsrObj.email,                // What: Email String. Why: The account screen shows who is signed in. How: This is the account's address, null for none.
 			paiBoo : tokResObj.claims.paid === true, // What: Paid Boolean. Why: Only a paid account syncs. How: This is true when the token carries the paid claim.
-			uidStr : firUsrObj.uid                   // What: User Identifier String. Why: The cloud copy is stored under it. How: This is the account's id.
+			uidStr : firUsrObj.uid                   // What: User Identifier String. Why: The cloud copy is stored under it. How: This is the account's ID.
 
 
 		});

@@ -143,13 +143,13 @@ function migStaFun ( curStaObj : RawSavTyp ) : StaAppTyp {
 	if ( curStaObj && Array.isArray( curStaObj.pickers ) && curStaObj.pickers.some( ( curPicObj : RawSavTyp ) => Array.isArray( curPicObj.itemIds ) ) ) { // What: Category-Collapse Backfill Guard. Why: The old category layer (picker.itemIds + item.categoryId) is collapsed into a direct item.pickerId link; detected by any picker still carrying an itemIds array. How: This rebuilds every item's own pickerId from whichever picker's itemIds listed it, then drops itemIds/categoryId/categories entirely.
 
 
-		const itePicObj : Record< string, string > = {}; // What: Item Picker Object. Why: The item map below needs O(1) lookup of which picker (if any) used to list a given item id. How: This starts empty and is filled by the loop directly below.
+		const itePicObj : Record< string, string > = {}; // What: Item Picker Object. Why: The item map below needs O(1) lookup of which picker (if any) used to list a given item ID. How: This starts empty and is filled by the loop directly below.
 
 
-		for ( const curPicObj of curStaObj.pickers ) { // What: Item-Picker Fill Loop. Why: Every old itemIds list must be inverted into itePicObj before the item map below can use it. How: This iterates every picker, filing each listed id under this picker's own id when it has an itemIds array.
+		for ( const curPicObj of curStaObj.pickers ) { // What: Item-Picker Fill Loop. Why: Every old itemIds list must be inverted into itePicObj before the item map below can use it. How: This iterates every picker, filing each listed ID under this picker's own ID when it has an itemIds array.
 
 
-			if ( Array.isArray( curPicObj.itemIds ) ) for ( const ownIdeStr of curPicObj.itemIds ) itePicObj[ ownIdeStr ] = curPicObj.id; // What: Owned-ID Fill. Why: Every item id this picker used to own must map back to this picker's own id. How: This assigns curPicObj.id under ownIdeStr for every id in curPicObj.itemIds.
+			if ( Array.isArray( curPicObj.itemIds ) ) for ( const ownIdeStr of curPicObj.itemIds ) itePicObj[ ownIdeStr ] = curPicObj.id; // What: Owned-ID Fill. Why: Every item ID this picker used to own must map back to this picker's own ID. How: This assigns curPicObj.id under ownIdeStr for every ID in curPicObj.itemIds.
 
 
 		}
@@ -384,7 +384,7 @@ function migStaFun ( curStaObj : RawSavTyp ) : StaAppTyp {
 			delete conColObj.__sectionsSeeded; // What: Old Sections-Seeded Flag Drop. Why: This flag belonged to the old polarity and has no meaning under the new one. How: This deletes it from conColObj outright.
 
 
-			curStaObj.pickers.forEach( ( curPicObj : RawSavTyp ) => { delete conColObj[ curPicObj.id ]; } ); // What: Old Picker-Card Flags Drop. Why: Every picker's own old inverted flag must be cleared so it loads collapsed under the new polarity. How: This deletes conColObj's own entry for every picker's id.
+			curStaObj.pickers.forEach( ( curPicObj : RawSavTyp ) => { delete conColObj[ curPicObj.id ]; } ); // What: Old Picker-Card Flags Drop. Why: Every picker's own old inverted flag must be cleared so it loads collapsed under the new polarity. How: This deletes conColObj's own entry for every picker's ID.
 
 
 			delete conColObj.__reminders_main; // What: Old Reminders-Main Flag Drop. Why: This flag belonged to the old polarity and has no meaning under the new one. How: This deletes it from conColObj outright.
@@ -466,7 +466,7 @@ function migStaFun ( curStaObj : RawSavTyp ) : StaAppTyp {
 
 
 
-	if ( curStaObj && curStaObj.onboarding && ( !curStaObj.onboarding.checklist || typeof curStaObj.onboarding.checklist !== 'object' ) ) { // What: Onboarding Checklist-Map Backfill. Why: The mini-tour checklist (see onboarding-checklist.ts) maps an item id to its own resolution; an object map needs no per-item backfill of its own, just a manifest entry there. How: This backfills curStaObj.onboarding.checklist to {} when it's missing or not an object.
+	if ( curStaObj && curStaObj.onboarding && ( !curStaObj.onboarding.checklist || typeof curStaObj.onboarding.checklist !== 'object' ) ) { // What: Onboarding Checklist-Map Backfill. Why: The mini-tour checklist (see onboarding-checklist.ts) maps an item ID to its own resolution; an object map needs no per-item backfill of its own, just a manifest entry there. How: This backfills curStaObj.onboarding.checklist to {} when it's missing or not an object.
 
 
 		curStaObj.onboarding.checklist = {}; // What: Checklist Map Set. Why: The checklist manifest itself must exist as a real object before any item resolution can be written into it. How: This sets curStaObj.onboarding.checklist to a fresh empty object.
@@ -804,7 +804,7 @@ function migStaFun ( curStaObj : RawSavTyp ) : StaAppTyp {
 
 
 
-	if ( curStaObj && ( !curStaObj.ui.controlsCollapsed || typeof curStaObj.ui.controlsCollapsed !== 'object' ) ) curStaObj.ui.controlsCollapsed = {}; // What: Controls-Collapsed Object Backfill. Why: controlsCollapsed maps a section id to whether it's collapsed (true) or expanded (false), an absent id taking its section's own default, and was added later. How: This backfills curStaObj.ui.controlsCollapsed to {} when it's missing or not an object.
+	if ( curStaObj && ( !curStaObj.ui.controlsCollapsed || typeof curStaObj.ui.controlsCollapsed !== 'object' ) ) curStaObj.ui.controlsCollapsed = {}; // What: Controls-Collapsed Object Backfill. Why: controlsCollapsed maps a section ID to whether it's collapsed (true) or expanded (false), an absent ID taking its section's own default, and was added later. How: This backfills curStaObj.ui.controlsCollapsed to {} when it's missing or not an object.
 
 	// #endregion UI Backfills
 
@@ -818,7 +818,7 @@ function migStaFun ( curStaObj : RawSavTyp ) : StaAppTyp {
 	 * @summary
 	 * Today ordering (Edit Mode, added later): groupOrder is the
 	 * display order of the picker-based groups on Today; pickerOrder
-	 * maps a group label to the ordered picker ids within it (drives
+	 * maps a group label to the ordered picker IDs within it (drives
 	 * per-row order). Both are backfilled from first-occurrence order
 	 * in state.pickers so nothing shifts on upgrade, and any newly-seen
 	 * group/picker is appended to the end. This block also tidies
@@ -891,7 +891,7 @@ function migStaFun ( curStaObj : RawSavTyp ) : StaAppTyp {
 				const rmpOrdObj : Record< string, string[] > = {}; // What: Remapped Order Object. Why: The loop below needs somewhere to accumulate the re-keyed pickerOrder. How: This starts empty and is filled by the loop directly below.
 
 
-				for ( const [ curGroStr, picIdeArr ] of Object.entries( curStaObj.pickerOrder as Record< string, string[] > ) ) { // What: Picker-Order Remap Loop. Why: Every old group key must be normalized and merged into rmpOrdObj before it replaces curStaObj's own pickerOrder. How: This iterates curStaObj.pickerOrder's own entries, concatenating each onto its own normalized key's bucket. // What: Type Assertion Note. Why: A raw save types pickerOrder loosely. How: The entries are read as group names mapped to picker id lists, the shape every save has stored.
+				for ( const [ curGroStr, picIdeArr ] of Object.entries( curStaObj.pickerOrder as Record< string, string[] > ) ) { // What: Picker-Order Remap Loop. Why: Every old group key must be normalized and merged into rmpOrdObj before it replaces curStaObj's own pickerOrder. How: This iterates curStaObj.pickerOrder's own entries, concatenating each onto its own normalized key's bucket. // What: Type Assertion Note. Why: A raw save types pickerOrder loosely. How: The entries are read as group names mapped to picker ID lists, the shape every save has stored.
 
 
 					const norKeyStr = norGroFun( curGroStr ) || curGroStr; // What: Normalized Key String. Why: The new pickerOrder must be keyed the same way groupOrder now is. How: This normalizes curGroStr, falling back to itself when the normalizer declines.
@@ -915,10 +915,10 @@ function migStaFun ( curStaObj : RawSavTyp ) : StaAppTyp {
 
 
 		const seeGroArr : string[]                   = []; // What: Seen Group Array. Why: The loop below needs to record each group's own first-occurrence order exactly once. How: This starts empty and is pushed into (without duplicates) by the loop directly below.
-		const groIdeObj : Record< string, string[] > = {}; // What: Group Identifier Object. Why: The loop below needs to bucket every picker's own id under its own group. How: This starts empty and is filled by the loop directly below.
+		const groIdeObj : Record< string, string[] > = {}; // What: Group Identifier Object. Why: The loop below needs to bucket every picker's own ID under its own group. How: This starts empty and is filled by the loop directly below.
 
 
-		for ( const curPicObj of curStaObj.pickers ) { // What: Group/Bucket Fill Loop. Why: Every picker must contribute its own group (once) to seeGroArr and its own id to groIdeObj's matching bucket. How: This iterates curStaObj.pickers, updating both structures per picker.
+		for ( const curPicObj of curStaObj.pickers ) { // What: Group/Bucket Fill Loop. Why: Every picker must contribute its own group (once) to seeGroArr and its own ID to groIdeObj's matching bucket. How: This iterates curStaObj.pickers, updating both structures per picker.
 
 
 			const curGroStr = curPicObj.group || 'Other'; // What: Current Group String. Why: A picker with no group at all still needs a real bucket to file under. How: This reads curPicObj's own group, defaulting to 'Other'.
@@ -928,7 +928,7 @@ function migStaFun ( curStaObj : RawSavTyp ) : StaAppTyp {
 
 
 
-			( groIdeObj[ curGroStr ] = groIdeObj[ curGroStr ] || [] ).push( curPicObj.id ); // What: Bucket Push. Why: This picker's own id must join every other picker already filed under the same group. How: This creates curGroStr's own bucket on first use, then pushes curPicObj.id into it.
+			( groIdeObj[ curGroStr ] = groIdeObj[ curGroStr ] || [] ).push( curPicObj.id ); // What: Bucket Push. Why: This picker's own ID must join every other picker already filed under the same group. How: This creates curGroStr's own bucket on first use, then pushes curPicObj.id into it.
 
 
 		}
@@ -949,14 +949,14 @@ function migStaFun ( curStaObj : RawSavTyp ) : StaAppTyp {
 
 
 
-		for ( const curGroStr of seeGroArr ) { // What: Per-Group Order Reconcile Loop. Why: Every seen group needs its own pickerOrder entry reconciled: real picker ids plus any surviving synthetic day-off ids, deduped, with newly-seen pickers appended. How: This rebuilds curStaObj.pickerOrder[curGroStr] for every group in seeGroArr.
+		for ( const curGroStr of seeGroArr ) { // What: Per-Group Order Reconcile Loop. Why: Every seen group needs its own pickerOrder entry reconciled: real picker IDs plus any surviving synthetic day-off IDs, deduped, with newly-seen pickers appended. How: This rebuilds curStaObj.pickerOrder[curGroStr] for every group in seeGroArr.
 
 
-			const valIdeSet = new Set( groIdeObj[ curGroStr ] ); // What: Valid Identifier Set. Why: The filter below needs fast membership checks against this group's own real picker ids. How: This wraps groIdeObj's own bucket for curGroStr in a Set.
+			const valIdeSet = new Set( groIdeObj[ curGroStr ] ); // What: Valid Identifier Set. Why: The filter below needs fast membership checks against this group's own real picker IDs. How: This wraps groIdeObj's own bucket for curGroStr in a Set.
 			const seeIdeSet = new Set();                         // What: Seen Identifier Set. Why: The filter below must defensively dedupe, self-healing any older corrupted order. How: This starts empty and is filled as the filter below runs.
 
-			const exiOrdArr = ( Array.isArray( curStaObj.pickerOrder[ curGroStr ] ) ? curStaObj.pickerOrder[ curGroStr ] : [] ) // What: Existing Order Array. Why: A saved order must be kept when present, dropping anything no longer valid and any duplicate. How: This keeps ids that are either a real current picker or a surviving synthetic 'dayoff_' id, each only once.
-				.filter( ( curIdeStr ) => ( valIdeSet.has( curIdeStr ) || String( curIdeStr ).startsWith( 'dayoff_' ) ) && !seeIdeSet.has( curIdeStr ) && seeIdeSet.add( curIdeStr ) ); // What: Valid Unique Filter. Why: A saved order may hold ids that no longer exist or repeat. How: This keeps valid ids (and day-off cards) the first time each one appears.
+			const exiOrdArr = ( Array.isArray( curStaObj.pickerOrder[ curGroStr ] ) ? curStaObj.pickerOrder[ curGroStr ] : [] ) // What: Existing Order Array. Why: A saved order must be kept when present, dropping anything no longer valid and any duplicate. How: This keeps IDs that are either a real current picker or a surviving synthetic 'dayoff_' ID, each only once.
+				.filter( ( curIdeStr ) => ( valIdeSet.has( curIdeStr ) || String( curIdeStr ).startsWith( 'dayoff_' ) ) && !seeIdeSet.has( curIdeStr ) && seeIdeSet.add( curIdeStr ) ); // What: Valid Unique Filter. Why: A saved order may hold IDs that no longer exist or repeat. How: This keeps valid IDs (and day-off cards) the first time each one appears.
 
 
 			for ( const curIdeStr of groIdeObj[ curGroStr ] ) if ( !exiOrdArr.includes( curIdeStr ) ) exiOrdArr.push( curIdeStr ); // What: Newly-Seen Append. Why: A picker not yet present in the saved order (new since last save) must still be appended at the end. How: This pushes curIdeStr onto exiOrdArr only when it isn't already present.

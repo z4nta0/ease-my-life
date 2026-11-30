@@ -6,7 +6,7 @@
 import React from 'react'; // What: React. Why: This file's own PagTouCom component calls React.useState. How: This is used directly (React.useState) below, instead of importing individual named hooks.
 
 
-import { buiTesFun   } from './page-steps.tsx';                 // What: Build Tour-Extra-Steps Function. Why: Each page tour's own steps after Step 1 come from that page's catalog. How: This is called with the page id and the shared app actions object.
+import { buiTesFun   } from './page-steps.tsx';                 // What: Build Tour-Extra-Steps Function. Why: Each page tour's own steps after Step 1 come from that page's catalog. How: This is called with the page ID and the shared app actions object.
 import { buiTs1Fun   } from './page-steps.tsx';                 // What: Build Tour-Step-1 Function. Why: Every page tour opens with the same kind of nav step. How: This is called with the page key, its run function, and its button labels.
 import { canRenFun   } from './page-steps.tsx';                 // What: Cancel Rename Function. Why: A "Back" out of the rename step must discard whatever was typed. How: This is called from the tour's own Back handler.
 import { clePicFun   } from './page-samples.ts';                // What: Clear Picker Function. Why: A page tour's disposable picker copies must never linger past the tour. How: This is called when a tour closes.
@@ -18,8 +18,8 @@ import { hidHisFun   } from '../state/sample-history.ts';       // What: Hide Hi
 import { IcoSvgCom   } from '../ui/icon.tsx';                   // What: Icon SVG Component. Why: The intro modal needs a recognizable glyph matching the current page. How: This is rendered inside the intro modal's icon prop below.
 import { IntModCom   } from './intro-modal.tsx';                // What: Intro Modal Component. Why: Each page mini-tour opens on this generic intro modal before any spotlight step ever shows. How: This is rendered while touPhaStr is 'intro', passed this page's own icon/title/paragraphs/pills.
 import { NAV_TAR_OBJ } from './targets.tsx';                    // What: Nav Target Object. Why: A page's own intro modal falls back to this shared nav-button catalog's copy. How: This is looked up by a page key inside PagTouCom.
-import { neeCopFun   } from './page-samples.ts';                // What: Needs Copies Function. Why: Only the Pickers and Data tours work on disposable copies. How: This is called with the page id to decide whether to seed or clear them.
-import { ONB_EPT_ARR } from '../state/onboarding-checklist.ts'; // What: Onboarding Explore-Page-Tours Array. Why: PagTouCom below needs this page tour's own id/page/label manifest entry. How: This is searched by pagIdeStr inside PagTouCom below.
+import { neeCopFun   } from './page-samples.ts';                // What: Needs Copies Function. Why: Only the Pickers and Data tours work on disposable copies. How: This is called with the page ID to decide whether to seed or clear them.
+import { ONB_EPT_ARR } from '../state/onboarding-checklist.ts'; // What: Onboarding Explore-Page-Tours Array. Why: PagTouCom below needs this page tour's own ID/page/label manifest entry. How: This is searched by pagIdeStr inside PagTouCom below.
 import { sedPicFun   } from './page-samples.ts';                // What: Seed Picker Function. Why: The Pickers and Data tours need real, disposable picker copies to demonstrate on. How: This is called when one of those tours opens.
 import { sedTasFun   } from './page-samples.ts';                // What: Seed Task Function. Why: The Data tour needs real, disposable reminder copies to demonstrate on. How: This is called when that tour opens.
 import { unhHisFun   } from '../state/sample-history.ts';       // What: Unhide History Function. Why: The Stats tour's own heatmap and breakdown need the real sample pickers and their history. How: This is called when the Stats tour starts.
@@ -82,7 +82,7 @@ import type { StaAppTyp } from '../core/data-model.ts'; // What: State App Type.
  *
  * @summary
  * Each page tour's own intro-modal title/body/pills, keyed by its own
- * checklist id. Falls back to NAV_TAR_OBJ's own per-page titStr/bodEle
+ * checklist ID. Falls back to NAV_TAR_OBJ's own per-page titStr/bodEle
  * (already written to stand alone, with no reference to "this tour" or
  * "the next step" baked in) for any page this object hasn't gotten its
  * own dedicated copy pass yet.
@@ -217,14 +217,14 @@ function PagTouCom ( { actIdeStr, actStoObj, onCloTouFun, pagIdeStr, selTabFun, 
 
 	// #region Tour Setup
 
-	const touRcdObj = ONB_EPT_ARR.find( ( curTouObj ) => curTouObj.ideStr === pagIdeStr )!; // What: Tour Record Object. Why: This page's own real page key/label are read off its own ONB_EPT_ARR manifest entry. How: This searches ONB_EPT_ARR for the entry whose own id matches pagIdeStr. // What: Non-Null Note. Why: A page tour is only opened with an id taken from ONB_EPT_ARR. How: The ! tells TypeScript the find returns its record.
+	const touRcdObj = ONB_EPT_ARR.find( ( curTouObj ) => curTouObj.ideStr === pagIdeStr )!; // What: Tour Record Object. Why: This page's own real page key/label are read off its own ONB_EPT_ARR manifest entry. How: This searches ONB_EPT_ARR for the entry whose own ID matches pagIdeStr. // What: Non-Null Note. Why: A page tour is only opened with an ID taken from ONB_EPT_ARR. How: The ! tells TypeScript the find returns its record.
 	const navTarObj = NAV_TAR_OBJ[ touRcdObj.pagStr ];                                      // What: Nav Target Object. Why: The intro modal's own fallback titStr/bodEle come from the shared nav-button catalog. How: This looks up NAV_TAR_OBJ by touRcdObj's own page.
 	const pagCopObj = PAG_COP_OBJ[ pagIdeStr ];                                             // What: Page Copy Object. Why: The intro modal's own title/body/pills prefer this page's own dedicated copy when it has one. How: This looks up PAG_COP_OBJ by pagIdeStr.
 
 
 
 	const onbStaObj = staAppObj.onboarding;                                                                                    // What: Onboarding State Object. Why: A reload restores the persisted activeTour, so this decides whether to skip the intro modal and which (resBoo) step to land on. How: This reads staAppObj.onboarding, which migStaFun guarantees on every state.
-	const resTouObj = onbStaObj.activeTour && onbStaObj.activeTour.id === `page-${ pagIdeStr }` ? onbStaObj.activeTour : null; // What: Resume Tour Object. Why: See onboarding/tour-runner.tsx's own resBoo field doc comment for why this is a checkpoint, not necessarily the exact step the user was last on. How: This reads onbStaObj.activeTour back out only when its own id matches this page's own tour id, otherwise null.
+	const resTouObj = onbStaObj.activeTour && onbStaObj.activeTour.id === `page-${ pagIdeStr }` ? onbStaObj.activeTour : null; // What: Resume Tour Object. Why: See onboarding/tour-runner.tsx's own resBoo field doc comment for why this is a checkpoint, not necessarily the exact step the user was last on. How: This reads onbStaObj.activeTour back out only when its own ID matches this page's own tour ID, otherwise null.
 
 	const [ touPhaStr, setTouPhaStr ] = React.useState( resTouObj ? 'tour' : 'intro' ); // What: Tour Phase String And Setter. Why: This is the mini-tour's own top-level position, 'intro' (the modal showing) or 'tour' (GuiTouCom running). How: This starts on 'tour' whenever resTouObj says a tour was left running, otherwise 'intro'.
 

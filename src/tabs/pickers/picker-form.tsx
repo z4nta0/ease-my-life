@@ -21,7 +21,7 @@ import { IteCarCom    } from './item-card.tsx';                   // What: Item 
 import { norConFun    } from '../../core/pickers.ts';             // What: Normalize Conditional Function. Why: A new inline conditional's name must be compared against existing ones the same way the store itself normalizes them. How: This is called on the conditional draft's own name before checking it for a collision.
 import { norGroFun    } from '../../core/pickers.ts';             // What: Normalize Group Function. Why: A newly-typed group name must be normalized the same way the store itself normalizes group names. How: This is called on the new-group input's value to compute the picker's effective group.
 import { PIC_NAM_OBJ  } from '../../core/pickers.ts';             // What: Pickers Namespace Object. Why: A newly added item takes the same default drift band and full-charge ceiling the pickers module uses, and its ease band reads as days. How: This is read for those shared defaults, such as DEF_EAS_OBJ, and called to convert the band to days.
-import { ranIdeFun    } from '../../utils/random-id.ts';          // What: Random Identifier Function. Why: A new item needs a stable id from the moment it's added. How: This mints an 'it_' id.
+import { ranIdeFun    } from '../../utils/random-id.ts';          // What: Random Identifier Function. Why: A new item needs a stable ID from the moment it's added. How: This mints an 'it_' ID.
 import { redMotFun    } from '../../utils/motion.ts';             // What: Reduced Motion Function. Why: The Daily section's scroll must not wait on an animation that reduced motion skips. How: This is checked once, to drop the reveal delay to 0 under reduced motion.
 import { rhyPixFun    } from '../../utils/rhythm.ts';             // What: Rhythm Pixel Function. Why: Pixel layout math here needs the same step sizes the stylesheet uses. How: This returns a vertical rhythm step in pixels at the current root font size.
 import { scrBehFun    } from '../../utils/motion.ts';             // What: Scroll Behavior Function. Why: Script-driven scrolls here should jump instead of glide for a user who prefers reduced motion. How: This is called for each scroll's behavior.
@@ -69,7 +69,7 @@ import type { PicForTyp } from '../../core/data-model.ts'; // What: Picker Form 
 
 // #region Components
 
-type TwcProTyp = { className : string, 'data-element-name-hook' : string, disHelEle : React.ReactNode, enaHelEle : React.ReactNode, ideValStr : string, labTexStr : string, onClick : () => void, value : boolean }; // What: Toggle-Row-Component Props Type. Why: Each toggle row names its own wrapper, id, label, and help wording, and shows and flips its own setting. How: This types TogRowCom's props.
+type TwcProTyp = { className : string, 'data-element-name-hook' : string, disHelEle : React.ReactNode, enaHelEle : React.ReactNode, ideValStr : string, labTexStr : string, onClick : () => void, value : boolean }; // What: Toggle-Row-Component Props Type. Why: Each toggle row names its own wrapper, ID, label, and help wording, and shows and flips its own setting. How: This types TogRowCom's props.
 
 // #region TogRowCom
 
@@ -92,7 +92,7 @@ type TwcProTyp = { className : string, 'data-element-name-hook' : string, disHel
  * @param props.enaHelEle              - Enabled Help Element: The help
  *                                       wording while the setting is on.
  * @param props.ideValStr              - Identifier Value String: The switch's
- *                                       id, which the label points at.
+ *                                       ID, which the label points at.
  * @param props.labTexStr              - Label Text String: The toggle's own
  *                                       label.
  * @param props.onClick                - On Click: Called when the switch is
@@ -358,7 +358,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 	// #region Conditional Attachment
 
 	const [ conAttBoo, setConAttBoo ] = React.useState( !!( iniForObj && iniForObj.conditionalId ) );       // What: Conditional Attach Boolean And Setter. Why: An optional conditional gate; when on, the user attaches an existing conditional or creates a fresh inline one. How: This starts on only when the prefill already names an attached conditional.
-	const [ conSelStr, setConSelStr ] = React.useState( ( iniForObj && iniForObj.conditionalId ) || null ); // What: Conditional Selected String And Setter. Why: This holds which conditional is chosen: an existing id, the literal 'new', or null. How: This starts from a prefilled conditionalId, or null.
+	const [ conSelStr, setConSelStr ] = React.useState( ( iniForObj && iniForObj.conditionalId ) || null ); // What: Conditional Selected String And Setter. Why: This holds which conditional is chosen: an existing ID, the literal 'new', or null. How: This starts from a prefilled conditionalId, or null.
 	const [ conDraObj, setConDraObj ] = React.useState( () => conDraFun( '' ) );                            // What: Conditional Draft Object And Setter. Why: Creating a fresh inline conditional needs its own draft shape to edit. How: This starts from the shared default, seeded with an empty name until the user actually opens the "Add New Conditional" pill.
 
 	const conTidStr = norConFun( conDraObj.name ) || ''; // What: Conditional Tidy String. Why: Create-new requires a UNIQUE name; normalizing first, then comparing against existing conditionals (which are stored normalized), is what actually detects a real collision, not just a surface-level text match. How: This runs conDraObj's own name through the shared normalizer.
@@ -473,7 +473,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 		const skiScrBoo = notRaiBoo || notSelBoo || newSelBoo; // What: Skip Scroll Boolean. Why: Any one of these means there's no real selection to scroll to. How: This ORs the 3 checks above.
 
 
-		if ( skiScrBoo ) return; // What: No Real Selection Guard. Why: Only picking a REAL existing conditional should trigger this scroll; neither an unmounted rail nor the 'new' pill (which has nothing to scroll to) should. How: This bails out unless a real element exists and conSelStr is a genuine id.
+		if ( skiScrBoo ) return; // What: No Real Selection Guard. Why: Only picking a REAL existing conditional should trigger this scroll; neither an unmounted rail nor the 'new' pill (which has nothing to scroll to) should. How: This bails out unless a real element exists and conSelStr is a genuine ID.
 
 
 
@@ -596,18 +596,18 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 	// #region Draft Item Editing
 
-	const [ actNewStr, setActNewStr ]                       = React.useState< string | null >( null );              // What: Active New String And Setter. Why: This holds the id of whichever draft item is currently being newly added (as opposed to an already-committed row being edited). How: This is set by addDraFun and cleared once its own closing animation finishes. // What: Reused Item Editor Design Note. Why: This is the same UI as the live Pickers-tab add flow; draft items carry a stable id so the shared EntEdiCom plus a synthetic actions object (backed by the draft array, not the store) can key off it. How: Adding opens the editor inline at the bottom; Save/Cancel play the same fade animations as the live flow.
+	const [ actNewStr, setActNewStr ]                       = React.useState< string | null >( null );              // What: Active New String And Setter. Why: This holds the ID of whichever draft item is currently being newly added (as opposed to an already-committed row being edited). How: This is set by addDraFun and cleared once its own closing animation finishes. // What: Reused Item Editor Design Note. Why: This is the same UI as the live Pickers-tab add flow; draft items carry a stable ID so the shared EntEdiCom plus a synthetic actions object (backed by the draft array, not the store) can key off it. How: Adding opens the editor inline at the bottom; Save/Cancel play the same fade animations as the live flow.
 	const [ actCloStr, setActCloStr ]                       = React.useState< false | 'cancel' | 'save' >( false ); // What: Active Closing String And Setter. Why: The new-item draft's own editor needs to play a closing animation before it's actually torn down. How: This holds 'save', 'cancel', or false, read by the new-item editor's onCloEndFun below. // What: Closing Values Note. Why: The close reason decides whether the draft is kept. How: It is false while open, otherwise 'save' or 'cancel'.
-	const [ insDraStr, setInsDraStr ]                       = React.useState< string | null >( null );              // What: Insert Draft String And Setter. Why: A freshly-committed pool row needs its own insert animation, keyed to its own id. How: This is set once a new-item draft's own closing animation reports 'save'.
-	const { canConFun, conDelStr, conLeaStr, setConDelStr } = useDelConFun();                                       // What: Cancel Confirm Function. Why: Cancel backs out of a pending delete. How: This plays the confirm row's leaving animation, then clears it. // What: Confirm Delete String. Why: A pool row asks before deleting, in place of its normal content. How: This holds the id showing its delete-confirm row. // What: Confirm Leaving String. Why: The confirm row plays an out-animation after Cancel. How: This holds the id playing it. // What: Set Confirm Delete String. Why: The delete button starts a row's confirmation, and the confirmed delete ends it. How: This sets conDelStr.
-	const [ rmvIdeStr, setRmvIdeStr ]                       = React.useState< string | null >( null );              // What: Removing Identifier String And Setter. Why: A deleted pool row needs its own removal animation to finish before it's actually taken out of pooIteArr. How: This holds the id currently playing that removal animation.
+	const [ insDraStr, setInsDraStr ]                       = React.useState< string | null >( null );              // What: Insert Draft String And Setter. Why: A freshly-committed pool row needs its own insert animation, keyed to its own ID. How: This is set once a new-item draft's own closing animation reports 'save'.
+	const { canConFun, conDelStr, conLeaStr, setConDelStr } = useDelConFun();                                       // What: Cancel Confirm Function. Why: Cancel backs out of a pending delete. How: This plays the confirm row's leaving animation, then clears it. // What: Confirm Delete String. Why: A pool row asks before deleting, in place of its normal content. How: This holds the ID showing its delete-confirm row. // What: Confirm Leaving String. Why: The confirm row plays an out-animation after Cancel. How: This holds the ID playing it. // What: Set Confirm Delete String. Why: The delete button starts a row's confirmation, and the confirmed delete ends it. How: This sets conDelStr.
+	const [ rmvIdeStr, setRmvIdeStr ]                       = React.useState< string | null >( null );              // What: Removing Identifier String And Setter. Why: A deleted pool row needs its own removal animation to finish before it's actually taken out of pooIteArr. How: This holds the ID currently playing that removal animation.
 
 	const addWraRef = React.useRef< HTMLDivElement | null >( null ); // What: Add Wrap Reference. Why: Both the new-item and edit-item flows render into this same below-the-list slot, which needs a stable handle so it can be scrolled into view. How: This is attached to the iteAddDiv div's own ref prop, below.
 
-	const [ ediIteStr, setEdiIteStr ] = React.useState< string | null >( null ); // What: Editing Item String And Setter. Why: Editing an already-added draft item mirrors the live Pickers tab's own ediIteStr/opeEdiFun/staEdiFun in picker-view.tsx, just bound to pooIteArr + draActObj instead of the real store. How: This holds the id of whichever committed draft item currently has its editor open, or null.
+	const [ ediIteStr, setEdiIteStr ] = React.useState< string | null >( null ); // What: Editing Item String And Setter. Why: Editing an already-added draft item mirrors the live Pickers tab's own ediIteStr/opeEdiFun/staEdiFun in picker-view.tsx, just bound to pooIteArr + draActObj instead of the real store. How: This holds the ID of whichever committed draft item currently has its editor open, or null.
 	const [ ediCloBoo, setEdiCloBoo ] = React.useState( false );                 // What: Editing Closing Boolean And Setter. Why: Closing a committed draft item's editor needs its own out-animation before it's actually torn down. How: This is flipped true to start that animation.
 
-	const penEdiRef = React.useRef< string | null >( null );                                  // What: Pending Edit Reference. Why: Switching straight from the new-item form (or a different item's editor) into this one must not silently drop the request. How: This holds the target id to reopen once whatever's currently closing finishes.
+	const penEdiRef = React.useRef< string | null >( null );                                  // What: Pending Edit Reference. Why: Switching straight from the new-item form (or a different item's editor) into this one must not silently drop the request. How: This holds the target ID to reopen once whatever's currently closing finishes.
 	const cmtCouNum = pooIteArr.filter( ( iteCurObj ) => iteCurObj.id !== actNewStr ).length; // What: Committed Count Number. Why: The count and the Create button must not react early to a row still being edited, so its own Save hasn't landed yet. How: This counts every pool item except the one still being newly added (actNewStr), so it is declared after actNewStr.
 	const enoIteBoo = cmtCouNum >= 2;                                                         // What: Enough Item Boolean. Why: A picker must have at least 2 real, committed items before it can be created. How: This is true once cmtCouNum reaches 2.
 
@@ -642,7 +642,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 
 
-	const draPicObj = { cadence : cadCurObj.cadence, mode : selModStr, threshold : PIC_NAM_OBJ.THR_VAL_NUM }; // What: Draft Picker Object. Why: EntEdiCom still expects a picker-shaped object to read mode/threshold/cadence off of, even though the real picker doesn't exist yet. How: This carries no id and no easeMin or easeMax, so the shared editor reads each item's own ease band.
+	const draPicObj = { cadence : cadCurObj.cadence, mode : selModStr, threshold : PIC_NAM_OBJ.THR_VAL_NUM }; // What: Draft Picker Object. Why: EntEdiCom still expects a picker-shaped object to read mode/threshold/cadence off of, even though the real picker doesn't exist yet. How: This carries no ID and no easeMin or easeMax, so the shared editor reads each item's own ease band.
 
 
 
@@ -714,7 +714,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 	 * @summary
 	 * Opens a brand-new draft item in the create form's items step. It does
 	 * nothing while another editor is open; otherwise it creates a draft with
-	 * a fresh id and default values, applying any name and ease band a guided
+	 * a fresh ID and default values, applying any name and ease band a guided
 	 * tour has staged, then scrolls the new slot into view.
 	 *
 	 * @author z4nta0 <https://github.com/z4nta0>
@@ -730,7 +730,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 	 *
 	*/
 
-	const addDraFun = () => { // What: Add Draft Function. Why: Starting a brand-new draft item opens the same slot the edit flow uses, seeded with sensible defaults (including any staged tour prefill), then scrolls it into view. How: This bails out if another editor is already open, otherwise generates a fresh id, resolves the tour's own staged name/ease if one applies, then seeds and scrolls the new slot into view.
+	const addDraFun = () => { // What: Add Draft Function. Why: Starting a brand-new draft item opens the same slot the edit flow uses, seeded with sensible defaults (including any staged tour prefill), then scrolls it into view. How: This bails out if another editor is already open, otherwise generates a fresh ID, resolves the tour's own staged name/ease if one applies, then seeds and scrolls the new slot into view.
 
 
 		if ( actNewStr || ediIteStr ) return; // What: One Editor Guard. Why: Only one item editor (new or existing) may be open at a time. How: This bails out if either a new draft or an existing edit is already in progress.
@@ -740,7 +740,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 		setActCloStr( false ); // What: Stale Closing Clear Call. Why: A prior editor's own closing state must not carry over onto this fresh one. How: This clears any stale closing state left behind by whatever was open before.
 
 
-		const newIdeStr = ranIdeFun( 'it_' ); // What: New Identifier String. Why: The new item needs a stable id from the moment it's added, and it keeps that id once the picker is created. How: This builds a short random suffix onto the 'it_' item prefix.
+		const newIdeStr = ranIdeFun( 'it_' ); // What: New Identifier String. Why: The new item needs a stable ID from the moment it's added, and it keeps that ID once the picker is created. How: This builds a short random suffix onto the 'it_' item prefix.
 
 
 
@@ -809,7 +809,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 			{ // What: New Item Object. Why: The new item needs every field resolved above. How: This builds the item the editor opens on. // What: Type Assertion Note. Why: The new item lacks the fields only a saved item has. How: It's read as an item, since the store fills those in when the picker is created.
 
 
-				id     : newIdeStr,                               // What: ID. Why: The pool item needs its own id. How: This uses newIdeStr.
+				id     : newIdeStr,                               // What: ID. Why: The pool item needs its own ID. How: This uses newIdeStr.
 				name   : newNamStr,                               // What: Name. Why: The item starts with its de-duplicated name. How: This uses newNamStr.
 				value  : fulChrBoo ? PIC_NAM_OBJ.THR_VAL_NUM : 0, // What: Value. Why: An item that should start full begins at the threshold, otherwise at 0. How: This uses THR_VAL_NUM when fulChrBoo, otherwise 0.
 				weight : 1,                                       // What: Weight. Why: Every item starts at the baseline weight. How: This is 1.
@@ -853,7 +853,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 	 *
 	 * @author z4nta0 <https://github.com/z4nta0>
 	 *
-	 * @param tarIdeStr - Target Identifier String: The id of the draft item to
+	 * @param tarIdeStr - Target Identifier String: The ID of the draft item to
 	 *                    edit.
 	 *
 	 * @returns This function does not return anything.
@@ -871,7 +871,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 		const fouIteObj = pooIteArr.find( ( iteCurObj ) => iteCurObj.id === tarIdeStr ); // What: Found Item Object. Why: The editor needs the real, current draft item record to open against. How: This looks up tarIdeStr in pooIteArr.
 
 
-		if ( !fouIteObj ) return; // What: Missing Item Guard. Why: A stale id (already deleted) must not open an editor with nothing to show. How: This bails out before touching any state.
+		if ( !fouIteObj ) return; // What: Missing Item Guard. Why: A stale ID (already deleted) must not open an editor with nothing to show. How: This bails out before touching any state.
 
 
 
@@ -945,7 +945,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 	 *
 	 * @author z4nta0 <https://github.com/z4nta0>
 	 *
-	 * @param tarIdeStr - Target Identifier String: The id of the draft item to
+	 * @param tarIdeStr - Target Identifier String: The ID of the draft item to
 	 *                    edit.
 	 *
 	 * @returns This function does not return anything.
@@ -1021,12 +1021,12 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 		const matIteObj = pooIteArr.find( ( iteCurObj ) => iteCurObj.name === touBusObj.itePreStr ); // What: Matched Item Object. Why: The exact item the tour walked the user through creating needs to be found again by name. How: This searches pooIteArr for an entry whose own name matches the bus's own staged itePreStr.
 
 
-		if ( matIteObj ) { // What: Reopen Guard. Why: Only a genuinely-found match should be reopened. How: This clears any stale closing state and writes the matched item's own id into actNewStr.
+		if ( matIteObj ) { // What: Reopen Guard. Why: Only a genuinely-found match should be reopened. How: This clears any stale closing state and writes the matched item's own ID into actNewStr.
 
 
 			setActCloStr( false ); // What: Closing Clear Call. Why: The matched item's editor must not be mid-close. How: This resets actCloStr to false.
 
-			setActNewStr( matIteObj.id ); // What: Active New Set Call. Why: The tour's prefilled item opens in the editor. How: This writes the matched item's id into actNewStr.
+			setActNewStr( matIteObj.id ); // What: Active New Set Call. Why: The tour's prefilled item opens in the editor. How: This writes the matched item's ID into actNewStr.
 
 
 		}
@@ -1158,10 +1158,10 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 		}
 
-		else if ( conAttBoo && conSelStr ) { // What: Existing Conditional Branch. Why: Attaching an existing conditional only needs its id. How: This sets conditionalId to conSelStr.
+		else if ( conAttBoo && conSelStr ) { // What: Existing Conditional Branch. Why: Attaching an existing conditional only needs its ID. How: This sets conditionalId to conSelStr.
 
 
-			payForObj.conditionalId = conSelStr; // What: Existing Conditional Attach. Why: Reusing an existing conditional only needs its own id sent through. How: This writes conSelStr directly onto payForObj.conditionalId.
+			payForObj.conditionalId = conSelStr; // What: Existing Conditional Attach. Why: Reusing an existing conditional only needs its own ID sent through. How: This writes conSelStr directly onto payForObj.conditionalId.
 
 
 		}
@@ -1345,7 +1345,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 								className={ cssModObj.forLabLab }
 
 								htmlFor='picNamInp'
-							>Name</label>{ /* What: Form Label Label Element. Why: The input below needs an associated, readable label. How: This is linked to the input via the shared 'picNamInp' id. */ }
+							>Name</label>{ /* What: Form Label Label Element. Why: The input below needs an associated, readable label. How: This is linked to the input via the shared 'picNamInp' ID. */ }
 
 							<p className={ cssModObj.forHelPar }>What you’ll see on the picker bar above and on your todo list cards. Short and plain works best, e.g. “Daily Chore”, “Dinner”, “Coffee Creamer”.</p>{ /* What: Form Help Paragraph Element. Why: A first-time user needs guidance on what makes a good picker name. How: This renders a fixed explanatory sentence with a couple of worked examples. */ }
 
@@ -1652,7 +1652,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 												className={ cssModObj.conPilBut }
 
-												data-flip-item-key={ curConObj.id } // What: Flip Item Key Attribute. Why: The shared reorder animation slides each pill from its old spot to its new one. How: This gives useFliRaiFun the pill's own conditional id to track it by.
+												data-flip-item-key={ curConObj.id } // What: Flip Item Key Attribute. Why: The shared reorder animation slides each pill from its old spot to its new one. How: This gives useFliRaiFun the pill's own conditional ID to track it by.
 												data-pill-select-active={ conSelStr === curConObj.id || undefined } // What: Pill Select Active Attribute. Why: The conditional to attach should stand out. How: This sets the presence-only attribute while this pill is chosen.
 
 												type='button'
@@ -2132,7 +2132,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 												if ( rmvIdeStr === curIteObj.id && aniEveObj.target === aniEveObj.currentTarget ) { // What: Removal Finished Guard. Why: The item leaves the draft pool only after its own row finishes the removal animation. How: This checks the row is the one being removed and the event came from the row itself.
 
 
-													draActObj.delIteFun( curIteObj.id ); // What: Remove Item Call. Why: The row's removal animation has finished, so the draft pool can drop it. How: This calls delIteFun with this row's id.
+													draActObj.delIteFun( curIteObj.id ); // What: Remove Item Call. Why: The row's removal animation has finished, so the draft pool can drop it. How: This calls delIteFun with this row's ID.
 
 													setRmvIdeStr( null ); // What: Removing Clear Call. Why: The removal is finished. How: This resets rmvIdeStr to null.
 
@@ -2176,7 +2176,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 																setConDelStr( null ); // What: Confirm Clear Call. Why: No row stays in its delete-confirm state. How: This resets conDelStr to null.
 
-																setRmvIdeStr( curIteObj.id ); // What: Removing Set Call. Why: The row plays its removal animation before the item is dropped. How: This writes this row's id into rmvIdeStr.
+																setRmvIdeStr( curIteObj.id ); // What: Removing Set Call. Why: The row plays its removal animation before the item is dropped. How: This writes this row's ID into rmvIdeStr.
 
 
 															} }
@@ -2220,7 +2220,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 														title='Edit'
 
 														onClick={ () => staDraFun( curIteObj.id ) }
-													>{ /* What: Pool Edit Button Element. Why: Every row needs a way to open its own item in the shared editor slot below. How: This calls staDraFun with this row's own item id. */ }
+													>{ /* What: Pool Edit Button Element. Why: Every row needs a way to open its own item in the shared editor slot below. How: This calls staDraFun with this row's own item ID. */ }
 
 
 														<IcoSvgCom
@@ -2412,10 +2412,10 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 										onCloEndFun={ () => { // What: On Close End Function. Why: The new draft item's own close animation must finish before the add is kept or dropped. How: This keeps or discards the draft, clears the add state, then opens any editor requested meanwhile.
 
 
-											const savIdeStr = newIteObj.id; // What: Saved Identifier String. Why: The new item's id is needed after the draft state below is cleared. How: This copies newIteObj.id.
+											const savIdeStr = newIteObj.id; // What: Saved Identifier String. Why: The new item's ID is needed after the draft state below is cleared. How: This copies newIteObj.id.
 
 
-											if ( actCloStr === 'save' ) setInsDraStr( savIdeStr ); // What: Commit Save Branch. Why: A saved new item's row plays its slide-in once, keyed to its own id. How: This calls setInsDraStr with savIdeStr.
+											if ( actCloStr === 'save' ) setInsDraStr( savIdeStr ); // What: Commit Save Branch. Why: A saved new item's row plays its slide-in once, keyed to its own ID. How: This calls setInsDraStr with savIdeStr.
 
 											else draActObj.delIteFun( savIdeStr ); // What: Discard Draft Branch. Why: Any other closing reason (cancel, etc.) should just discard the in-progress draft item entirely. How: This calls draActObj.delIteFun with savIdeStr.
 

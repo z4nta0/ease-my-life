@@ -5,7 +5,7 @@
 
 import { durMilFun   } from '../utils/rhythm.ts';               // What: Duration Millisecond Function. Why: forNamFun must wait one duration step past another component's own delayed commit. How: This returns a duration step's length in milliseconds, matching the stylesheet's own --dur-* tokens.
 import { NAV_TAR_OBJ } from './targets.tsx';                    // What: Nav Target Object. Why: Every page tour's own Step 1 points at the real nav button this shared catalog describes. How: This is looked up by a page key inside buiTs1Fun.
-import { ONB_EXA_OBJ } from '../state/onboarding-seed-data.ts'; // What: Onboarding Example Object. Why: Its own id is the Stats tour's own preselected picker. How: This is read directly for PRE_PIC_STR.
+import { ONB_EXA_OBJ } from '../state/onboarding-seed-data.ts'; // What: Onboarding Example Object. Why: Its own ID is the Stats tour's own preselected picker. How: This is read directly for PRE_PIC_STR.
 
 
 import type { ActStoTyp } from '../state/store.ts'; // What: Action Store Type. Why: The tour changes state through the store's actions. How: This types its actStoObj.
@@ -314,7 +314,7 @@ const PIC_TAR_OBJ = { // What: Pickers Target Object. Why: buiTesFun below sprea
 
 
 
-const PRE_PIC_STR = ONB_EXA_OBJ.id; // What: Preselect Picker String. Why: The Stats tour's own single-picker steps below pre-select this exact real sample, matched by [data-picker-row-identifier] on the tab button (tab-stats.tsx), not by its display name, since nothing stops a user from naming their own picker the same thing. How: This reads ONB_EXA_OBJ's own id straight through.
+const PRE_PIC_STR = ONB_EXA_OBJ.id; // What: Preselect Picker String. Why: The Stats tour's own single-picker steps below pre-select this exact real sample, matched by [data-picker-row-identifier] on the tab button (tab-stats.tsx), not by its display name, since nothing stops a user from naming their own picker the same thing. How: This reads ONB_EXA_OBJ's own ID straight through.
 
 
 
@@ -851,7 +851,7 @@ const forNamFun = ( actStoObj : ActStoTyp ) : void => { // What: Force Name Func
  *
  * @summary
  * Steps beyond Step 1 (the nav-highlight every page tour shares, see buiTs1Fun
- * below), keyed by page tour id, empty for any other page id. Advancing past
+ * below), keyed by page tour ID, empty for any other page ID. Advancing past
  * the last step here falls through GuiTouCom's own "ran off the end" safety
  * net into onSkiTouFun, same as every other mini-tour behaved before its own
  * final Done step existed. A function of `actStoObj` (built fresh per render,
@@ -864,7 +864,7 @@ const forNamFun = ( actStoObj : ActStoTyp ) : void => { // What: Force Name Func
  * @param actStoObj - Action Store Object: {@link useAppStaFun}
  *
  * @returns This page tour's own steps beyond Step 1, as GuiTouCom step
- *          objects, or an empty array for any other page id.
+ *          objects, or an empty array for any other page ID.
  *
  * @example
  * ```ts

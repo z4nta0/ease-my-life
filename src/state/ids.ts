@@ -13,8 +13,8 @@ import { ideMakFun } from '../utils/sequence-id.ts'; // What: Identifier Make Fu
  * ids.ts = Identifiers
  *
  * @summary
- * Mints the unique id every Today entry carries. A counter of this file's
- * own is appended to the timestamp so two ids minted in the same millisecond
+ * Mints the unique ID every Today entry carries. A counter of this file's
+ * own is appended to the timestamp so two IDs minted in the same millisecond
  * still differ.
  *
  * Sections:
@@ -35,7 +35,7 @@ import { ideMakFun } from '../utils/sequence-id.ts'; // What: Identifier Make Fu
  * newIdeFun = New Identifier Function
  *
  * @summary
- * Mints a new, distinct id for one Today entry. Entries are keyed by
+ * Mints a new, distinct ID for one Today entry. Entries are keyed by
  * this (not by pickerId) so the same picker can contribute more than
  * one choice to Today, and check/skip/re-roll can act on exactly one of
  * them.
@@ -44,7 +44,7 @@ import { ideMakFun } from '../utils/sequence-id.ts'; // What: Identifier Make Fu
  *
  * @param void - This function takes no parameters.
  *
- * @returns A new Today-entry id string, prefixed 'e_'.
+ * @returns A new Today-entry ID string, prefixed 'e_'.
  *
  * @example
  * ```ts
@@ -63,7 +63,7 @@ const newIdeFun = ideMakFun( 'e_' ); // What: New Identifier Function. Why: The 
 
 // #region Exports
 
-export { newIdeFun }; // What: Named Export. Why: Entry ids are minted through this one helper. How: This exports newIdeFun by name; its counter stays private to it.
+export { newIdeFun }; // What: Named Export. Why: Entry IDs are minted through this one helper. How: This exports newIdeFun by name; its counter stays private to it.
 
 // #endregion Exports
 

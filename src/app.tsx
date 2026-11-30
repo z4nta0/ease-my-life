@@ -8,13 +8,13 @@ import React     from 'react';            // What: React. Why: This is the UI li
 
 
 import { APP_NAM_OBJ  } from './platform/appearance.ts';         // What: Appearance Namespace Object. Why: The root component resolves and applies the active palette through the appearance module's theme functions. How: This supplies the palette effect's theme and palette resolution and its palette application.
-import { BacFloCom    } from './ui/bg-flourish.tsx';             // What: Background Flourish Component. Why: The decorative background glyphs are rendered behind every non-Today tab. How: This is passed the shared maiInnDiv ref and the current tab id.
+import { BacFloCom    } from './ui/bg-flourish.tsx';             // What: Background Flourish Component. Why: The decorative background glyphs are rendered behind every non-Today tab. How: This is passed the shared maiInnDiv ref and the current tab ID.
 import { durMilFun    } from './utils/rhythm.ts';                // What: Duration Millisecond Function. Why: Timers that wait on a CSS animation must end with it. How: This returns a duration step's length in milliseconds, matching the stylesheet's own --dur-* tokens.
-import { FeaTouCom    } from './onboarding/app-features.tsx';    // What: Feature Tour Component. Why: This drives the App Features tutorial overlay. How: This is rendered while actFeaStr holds a feature id, passed the shared state/actions and a close handler.
+import { FeaTouCom    } from './onboarding/app-features.tsx';    // What: Feature Tour Component. Why: This drives the App Features tutorial overlay. How: This is rendered while actFeaStr holds a feature ID, passed the shared state/actions and a close handler.
 import { IcoSvgCom    } from './ui/icon.tsx';                    // What: Icon SVG Component. Why: Every tab button needs a recognizable glyph alongside its label. How: This is rendered inside TabBarCom with the name from each tab's own icoStr.
 import { modCliFun    } from './utils/click.ts';                 // What: Modified Click Function. Why: The skip link leaves a modified click to the browser. How: This is checked first in the skip link's click handler.
-import { PagTouCom    } from './onboarding/page-tours.tsx';      // What: Page Tour Component. Why: This drives the currently-running "Explore the page" mini-tour. How: This is rendered while actPagStr holds a page id.
-import { PicTouCom    } from './onboarding/picker-tours.tsx';    // What: Picker Tour Component. Why: This drives the currently-running sample-picker mini-tour. How: This is rendered while actPicStr holds a picker id.
+import { PagTouCom    } from './onboarding/page-tours.tsx';      // What: Page Tour Component. Why: This drives the currently-running "Explore the page" mini-tour. How: This is rendered while actPagStr holds a page ID.
+import { PicTouCom    } from './onboarding/picker-tours.tsx';    // What: Picker Tour Component. Why: This drives the currently-running sample-picker mini-tour. How: This is rendered while actPicStr holds a picker ID.
 import { redMotFun    } from './utils/motion.ts';                // What: Reduced Motion Function. Why: A user who prefers reduced motion shouldn't see the ghost/enter animation. How: This is checked inside the animation effect to bail out early when it reports true.
 import { SED_NAM_OBJ  } from './state/seed.ts';                  // What: Seed Namespace Object. Why: The onboarding demo needs a fresh, non-persisted state to run against instead of the user's real data. How: This is called (buiCleFun) to seed useAppStaFun when the onboarding demo flag is set.
 import { TabDatCom    } from './tabs/data/tab-data.tsx';         // What: Tab Data Component. Why: This is the actual Data tab content. How: This is rendered while actIdeStr is 'data', passed the shared state/actions.
@@ -487,11 +487,11 @@ function AppRooCom () : React.JSX.Element {
 	const [ actPicStr, setActPicStr ] = React.useState( () => { // What: Active Picker String And Setter. Why: Tracks which sample picker's mini-tour is running, kept here (not in TabTodCom) since Step 1 navigates away to the Pickers tab and would unmount TabTodCom. How: This seeds itself from a persisted activeTour on first mount so a reload resumes the tour instead of losing it.
 
 
-		const actTouObj = staAppObj.onboarding.activeTour; // What: Active Tour Object. Why: This is the persisted record of whichever onboarding tour (if any) was mid-progress on last save. How: This is read from the app's own onboarding state and checked below for a "picker-" prefixed id.
+		const actTouObj = staAppObj.onboarding.activeTour; // What: Active Tour Object. Why: This is the persisted record of whichever onboarding tour (if any) was mid-progress on last save. How: This is read from the app's own onboarding state and checked below for a "picker-" prefixed ID.
 
 
 
-		return ( actTouObj && typeof actTouObj.id === 'string' && actTouObj.id.startsWith( 'picker-' ) ) ? actTouObj.id.slice( 'picker-'.length ) : null; // What: Resumed Picker ID Return. Why: Only a "picker-" prefixed activeTour id belongs to this state. How: This strips the "picker-" prefix and returns the remaining id, or null if no matching tour was active.
+		return ( actTouObj && typeof actTouObj.id === 'string' && actTouObj.id.startsWith( 'picker-' ) ) ? actTouObj.id.slice( 'picker-'.length ) : null; // What: Resumed Picker ID Return. Why: Only a "picker-" prefixed activeTour ID belongs to this state. How: This strips the "picker-" prefix and returns the remaining ID, or null if no matching tour was active.
 
 
 	} );
@@ -501,11 +501,11 @@ function AppRooCom () : React.JSX.Element {
 	const [ actPagStr, setActPagStr ] = React.useState( () => { // What: Active Page String And Setter. Why: Tracks which "Explore the {page}" page tour is running, kept here for the same reason as actPicStr: some page tours navigate away from Today and would unmount it. How: This seeds itself from a persisted activeTour on first mount so a reload resumes the tour instead of losing it.
 
 
-		const actTouObj = staAppObj.onboarding.activeTour; // What: Active Tour Object. Why: This is the persisted record of whichever onboarding tour (if any) was mid-progress on last save. How: This is read from the app's own onboarding state and checked below for a "page-" prefixed id.
+		const actTouObj = staAppObj.onboarding.activeTour; // What: Active Tour Object. Why: This is the persisted record of whichever onboarding tour (if any) was mid-progress on last save. How: This is read from the app's own onboarding state and checked below for a "page-" prefixed ID.
 
 
 
-		return ( actTouObj && typeof actTouObj.id === 'string' && actTouObj.id.startsWith( 'page-' ) ) ? actTouObj.id.slice( 'page-'.length ) : null; // What: Resumed Page ID Return. Why: Only a "page-" prefixed activeTour id belongs to this state. How: This strips the "page-" prefix and returns the remaining id, or null if no matching tour was active.
+		return ( actTouObj && typeof actTouObj.id === 'string' && actTouObj.id.startsWith( 'page-' ) ) ? actTouObj.id.slice( 'page-'.length ) : null; // What: Resumed Page ID Return. Why: Only a "page-" prefixed activeTour ID belongs to this state. How: This strips the "page-" prefix and returns the remaining ID, or null if no matching tour was active.
 
 
 	} );
@@ -515,11 +515,11 @@ function AppRooCom () : React.JSX.Element {
 	const [ actFeaStr, setActFeaStr ] = React.useState( () => { // What: Active Feature String And Setter. Why: Tracks which App Features tutorial is running, kept here since most of these live on Pickers/Settings, not Today. How: This seeds itself from a persisted activeTour on first mount so a reload resumes the tour instead of losing it.
 
 
-		const actTouObj = staAppObj.onboarding.activeTour; // What: Active Tour Object. Why: This is the persisted record of whichever onboarding tour (if any) was mid-progress on last save. How: This is read from the app's own onboarding state and checked below for an "appfeature-" prefixed id.
+		const actTouObj = staAppObj.onboarding.activeTour; // What: Active Tour Object. Why: This is the persisted record of whichever onboarding tour (if any) was mid-progress on last save. How: This is read from the app's own onboarding state and checked below for an "appfeature-" prefixed ID.
 
 
 
-		return ( actTouObj && typeof actTouObj.id === 'string' && actTouObj.id.startsWith( 'appfeature-' ) ) ? actTouObj.id.slice( 'appfeature-'.length ) : null; // What: Resumed Feature ID Return. Why: Only an "appfeature-" prefixed activeTour id belongs to this state. How: This strips the "appfeature-" prefix and returns the remaining id, or null if no matching tour was active.
+		return ( actTouObj && typeof actTouObj.id === 'string' && actTouObj.id.startsWith( 'appfeature-' ) ) ? actTouObj.id.slice( 'appfeature-'.length ) : null; // What: Resumed Feature ID Return. Why: Only an "appfeature-" prefixed activeTour ID belongs to this state. How: This strips the "appfeature-" prefix and returns the remaining ID, or null if no matching tour was active.
 
 
 	} );
@@ -563,7 +563,7 @@ function AppRooCom () : React.JSX.Element {
 	const selTabFun = React.useCallback( ( tabIdeStr : string ) => { // What: Select Tab Function. Why: Switching tabs should always land at the top of the new tab, not keep the previous tab's scroll position. How: This sets the active tab, closes the rail, and resets the shared main scroller's scrollTop to 0.
 
 
-		setActIdeStr( tabIdeStr ); // What: Active Tab Update Call. Why: This is the actual tab switch. How: This writes the requested tab id into actIdeStr.
+		setActIdeStr( tabIdeStr ); // What: Active Tab Update Call. Why: This is the actual tab switch. How: This writes the requested tab ID into actIdeStr.
 
 		setRaiOpeBoo( false ); // What: Rail Close Call. Why: Selecting a tab should always close an open rail drawer. How: This forces raiOpeBoo to false regardless of its prior value.
 
@@ -787,7 +787,7 @@ function AppRooCom () : React.JSX.Element {
 				data-tab-today-active={ actIdeStr === 'today' || undefined } // What: Tab Today Active Attribute. Why: The Today tab runs edge to edge in the bottom (below 880px) and top placements, so the main area drops its base side padding while it shows. How: This sets the presence-only attribute while actIdeStr is 'today' and removes it otherwise.
 
 				tabIndex={ -1 } // What: Main Tab Index. Why: The skip link moves focus here, but the main area isn't a control. How: A tabIndex of -1 lets it take focus without joining the Tab order.
-			>{ /* What: App Content Main Element. Why: This is the single shared scroll container for whichever tab is currently active, and the skip link's target. How: This renders the update note, then the Today tab directly or every other tab inside a shared maiInnDiv wrapper, based on actIdeStr. Its id is kept plain as the skip link's target, and its data-element-name-hook is read by the tours, help mode, layout, scroll, and drag-to-reorder code, the support form, and the test suites. */ }
+			>{ /* What: App Content Main Element. Why: This is the single shared scroll container for whichever tab is currently active, and the skip link's target. How: This renders the update note, then the Today tab directly or every other tab inside a shared maiInnDiv wrapper, based on actIdeStr. Its ID is kept plain as the skip link's target, and its data-element-name-hook is read by the tours, help mode, layout, scroll, and drag-to-reorder code, the support form, and the test suites. */ }
 
 
 				<UpdNotCom />{ /* What: Update Note Component. Why: A new version that couldn't reload while the app was hidden, since work was still under way, is offered here. How: This renders the note's status region first in the main area, above whichever tab is open. */ }
@@ -839,7 +839,7 @@ function AppRooCom () : React.JSX.Element {
 						<BacFloCom
 							meaEleRef={ maiInnRef }
 							tabIdeStr={ actIdeStr }
-						/>{ /* What: Background Flourish Component. Why: The decorative background glyphs need to know which tab they're behind and where to measure their bounds. How: This is passed the shared maiInnDiv ref and the current tab id. */ }
+						/>{ /* What: Background Flourish Component. Why: The decorative background glyphs need to know which tab they're behind and where to measure their bounds. How: This is passed the shared maiInnDiv ref and the current tab ID. */ }
 
 
 
@@ -927,7 +927,7 @@ function AppRooCom () : React.JSX.Element {
 
 
 
-			{ actPicStr && ( // What: Picker Tour Visibility Check. Why: A picker mini-tour overlay should only exist while one is actually running. How: This renders PicTouCom only while actPicStr holds a picker id.
+			{ actPicStr && ( // What: Picker Tour Visibility Check. Why: A picker mini-tour overlay should only exist while one is actually running. How: This renders PicTouCom only while actPicStr holds a picker ID.
 
 
 				<PicTouCom
@@ -938,14 +938,14 @@ function AppRooCom () : React.JSX.Element {
 					staAppObj={ staAppObj }
 
 					onCloTouFun={ () => setActPicStr( null ) }
-				/> // What: Picker Tour Component. Why: This drives the currently-running sample-picker mini-tour. How: This is passed the specific picker's id, the shared state/actions, the active tab, the tab-switching function, and a close handler that clears actPicStr.
+				/> // What: Picker Tour Component. Why: This drives the currently-running sample-picker mini-tour. How: This is passed the specific picker's ID, the shared state/actions, the active tab, the tab-switching function, and a close handler that clears actPicStr.
 
 
 			) }
 
 
 
-			{ actPagStr && ( // What: Page Tour Visibility Check. Why: A page mini-tour overlay should only exist while one is actually running. How: This renders PagTouCom only while actPagStr holds a page id.
+			{ actPagStr && ( // What: Page Tour Visibility Check. Why: A page mini-tour overlay should only exist while one is actually running. How: This renders PagTouCom only while actPagStr holds a page ID.
 
 
 				<PagTouCom
@@ -956,14 +956,14 @@ function AppRooCom () : React.JSX.Element {
 					staAppObj={ staAppObj }
 
 					onCloTouFun={ () => setActPagStr( null ) }
-				/> // What: Page Tour Component. Why: This drives the currently-running "Explore the page" tour. How: This is passed the specific page's id, the shared state/actions, the active tab, the tab-switching function, and a close handler that clears actPagStr.
+				/> // What: Page Tour Component. Why: This drives the currently-running "Explore the page" tour. How: This is passed the specific page's ID, the shared state/actions, the active tab, the tab-switching function, and a close handler that clears actPagStr.
 
 
 			) }
 
 
 
-			{ actFeaStr && ( // What: App Feature Tour Visibility Check. Why: An App Features tutorial overlay should only exist while one is actually running. How: This renders FeaTouCom only while actFeaStr holds a feature id.
+			{ actFeaStr && ( // What: App Feature Tour Visibility Check. Why: An App Features tutorial overlay should only exist while one is actually running. How: This renders FeaTouCom only while actFeaStr holds a feature ID.
 
 
 				<FeaTouCom
@@ -974,7 +974,7 @@ function AppRooCom () : React.JSX.Element {
 					staAppObj={ staAppObj }
 
 					onCloTouFun={ () => setActFeaStr( null ) }
-				/> // What: Feature Tour Component. Why: This drives the currently-running App Features tutorial. How: This is passed the specific feature's id, the shared state/actions, the active tab, the tab-switching function, and a close handler that clears actFeaStr.
+				/> // What: Feature Tour Component. Why: This drives the currently-running App Features tutorial. How: This is passed the specific feature's ID, the shared state/actions, the active tab, the tab-switching function, and a close handler that clears actFeaStr.
 
 
 			) }

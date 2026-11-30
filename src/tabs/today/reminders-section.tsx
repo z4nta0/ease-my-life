@@ -18,8 +18,8 @@ import { isoDayFun    } from '../../utils/date.ts';                 // What: ISO
 import { LogChiCom    } from './day-log.tsx';                       // What: Log Chip Component. Why: The Reminders section's own header needs a show-today's-log toggle chip. How: This is rendered in RemSecCom's header, gated on onTogLogFun being supplied.
 import { nexDatFun    } from '../../utils/date.ts';                 // What: Next Date Function. Why: A reminder's next occurrence reads as a full prose date. How: This is called with the date and whether the year must always show.
 import { ONB_CHE_OBJ  } from '../../state/onboarding-checklist.ts'; // What: Onboarding Checklist Object. Why: The quick-add entry point must stay disabled while an onboarding tutorial other than a reminder tour is in progress, and a tutorial card needs its own launch state. How: This is read via its own tutProFun and entLooFun helpers.
-import { ONB_RCT_OBJ  } from '../../state/onboarding-seed-data.ts'; // What: Onboarding Reminder-Card-Text Object. Why: A still-hidden sample reminder's own mini-tour launcher card needs copy distinct from its real schedule summary. How: This is looked up by sample task id inside RemCarCom's own isaTutBoo branch.
-import { ONB_STI_ARR  } from '../../state/onboarding-seed-data.ts'; // What: Onboarding Sample-Task-Identifiers Array. Why: Only the Welcome Tour's own seeded sample reminders should ever render as a mini-tour launcher card. How: This is checked against a hidden task's own id inside RemSecCom's tutTasArr filter.
+import { ONB_RCT_OBJ  } from '../../state/onboarding-seed-data.ts'; // What: Onboarding Reminder-Card-Text Object. Why: A still-hidden sample reminder's own mini-tour launcher card needs copy distinct from its real schedule summary. How: This is looked up by sample task ID inside RemCarCom's own isaTutBoo branch.
+import { ONB_STI_ARR  } from '../../state/onboarding-seed-data.ts'; // What: Onboarding Sample-Task-Identifiers Array. Why: Only the Welcome Tour's own seeded sample reminders should ever render as a mini-tour launcher card. How: This is checked against a hidden task's own ID inside RemSecCom's tutTasArr filter.
 import { redMotFun    } from '../../utils/motion.ts';               // What: Reduced Motion Function. Why: A user who prefers reduced motion should get an instant close, skip, or remove instead of a timed animation. How: This is checked before each staged close, skip, or remove in RemSecCom.
 import { RemLogCom    } from './day-log.tsx';                       // What: Reminders Log Component. Why: The Reminders section's own header chip opens this exact audit panel. How: This is rendered inside RemSecCom, gated on logOpeBoo.
 import { SchEdiCom    } from '../../ui/schedule-editor.tsx';        // What: Schedule Editor Component. Why: A reminder's own repeat and schedule fields are edited with one shared editor. How: This is rendered for the add form and each open reminder.
@@ -202,7 +202,7 @@ function RemCarCom ( { actStoObj, cheDatObj, draNamStr, extClaStr = '', isaOpeBo
 	if ( isaTutBoo ) { // What: Tutorial Branch. Why: A still-hidden sample reminder renders as a mini-tour launcher card instead of a real due-reminder row. How: This returns the launcher card's own markup outright, never falling through to the real row below.
 
 
-		const oveTexObj : { kicStr? : string, namStr? : string, timStr? : string } = ONB_RCT_OBJ[ tasRcdObj.id ] || {}; // What: Override Text Object. Why: A sample's own launcher card copy can override the real schedule summary/name/time. How: This looks up tasRcdObj's own id in ONB_RCT_OBJ, falling back to an empty object when there's no override.
+		const oveTexObj : { kicStr? : string, namStr? : string, timStr? : string } = ONB_RCT_OBJ[ tasRcdObj.id ] || {}; // What: Override Text Object. Why: A sample's own launcher card copy can override the real schedule summary/name/time. How: This looks up tasRcdObj's own ID in ONB_RCT_OBJ, falling back to an empty object when there's no override.
 
 		const texDisObj = { // What: Text Display Object. Why: This resolves the 3 pieces of copy the card below actually renders, in one place. How: This falls back to the real schedule summary/name when no override was found, and leaves timStr undefined when none was given.
 
@@ -263,7 +263,7 @@ function RemCarCom ( { actStoObj, cheDatObj, draNamStr, extClaStr = '', isaOpeBo
 
 							cliEveObj.stopPropagation(); // What: Row Click Isolation. Why: The card's own row click must not also fire for this control. How: This stops the click from bubbling to the article.
 
-							onUncTutFun!( tasRcdObj.id ); // What: Tutorial Undo Call. Why: This un-resolves the sample's own mini-tour. How: This calls onUncTutFun with the sample's own id. // What: Non-Null Note. Why: The tutorial card is only rendered with isaTutBoo, which expects onUncTutFun to be set. How: The ! tells TypeScript the callback is set here.
+							onUncTutFun!( tasRcdObj.id ); // What: Tutorial Undo Call. Why: This un-resolves the sample's own mini-tour. How: This calls onUncTutFun with the sample's own ID. // What: Non-Null Note. Why: The tutorial card is only rendered with isaTutBoo, which expects onUncTutFun to be set. How: The ! tells TypeScript the callback is set here.
 
 
 						} }
@@ -306,7 +306,7 @@ function RemCarCom ( { actStoObj, cheDatObj, draNamStr, extClaStr = '', isaOpeBo
 
 							cliEveObj.stopPropagation(); // What: Row Click Isolation. Why: The card's own row click must not also fire for this control. How: This stops the click from bubbling to the article.
 
-							onPlaTutFun!( 'reminder', tasRcdObj.id ); // What: Tutorial Play Call. Why: This starts the sample's own reminder mini-tour. How: This calls onPlaTutFun with the 'reminder' tour kind and the sample's own id. // What: Non-Null Note. Why: The tutorial card is only rendered with isaTutBoo, which expects onPlaTutFun to be set. How: The ! tells TypeScript the callback is set here.
+							onPlaTutFun!( 'reminder', tasRcdObj.id ); // What: Tutorial Play Call. Why: This starts the sample's own reminder mini-tour. How: This calls onPlaTutFun with the 'reminder' tour kind and the sample's own ID. // What: Non-Null Note. Why: The tutorial card is only rendered with isaTutBoo, which expects onPlaTutFun to be set. How: The ! tells TypeScript the callback is set here.
 
 
 						} }
@@ -703,7 +703,7 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 	const tutTasArr = staAppObj.tasks.filter( ( curTasObj ) => { // What: Tutorial Task Array. Why: One mini-tour launcher card is needed per still-hidden, still-relevant sample reminder. How: This keeps a hidden sample task unless it's already resolved post-checklistDone, or a same-named real reminder has since been created post-checklistDone.
 
 
-		const hidSamBoo = curTasObj.hidden && ONB_STI_ARR.includes( curTasObj.id );                                                                         // What: Hidden Sample Boolean. Why: Only a still-hidden sample reminder can have a launcher card at all. How: This checks the task's own hidden flag and the sample id list.
+		const hidSamBoo = curTasObj.hidden && ONB_STI_ARR.includes( curTasObj.id );                                                                         // What: Hidden Sample Boolean. Why: Only a still-hidden sample reminder can have a launcher card at all. How: This checks the task's own hidden flag and the sample ID list.
 		const reaTwiBoo = cheDonBoo && staAppObj.tasks.some( ( othTasObj ) => !ONB_STI_ARR.includes( othTasObj.id ) && othTasObj.name === curTasObj.name ); // What: Real Twin Boolean. Why: Once the checklist concludes, a real reminder with the same name means the user already made their own. How: This searches the non-sample tasks for a matching name, only once cheDonBoo is true.
 		const resDonBoo = Boolean( cheDonBoo && ONB_CHE_OBJ.entLooFun( staAppObj, curTasObj.id ) );                                                         // What: Resolved Done Boolean. Why: Once the checklist concludes, a sample whose tutorial entry is already resolved no longer needs its card. How: This looks up the sample's own checklist entry, only once cheDonBoo is true.
 
@@ -724,11 +724,11 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 
 	const addOpeBoo = actEdiStr === 'reminder-add'; // What: Add Open Boolean. Why: This decides whether the quick-add form's own actEdiStr slot is currently claimed. How: This compares actEdiStr against the literal 'reminder-add' sentinel.
 
-	const opeTasStr = ( typeof actEdiStr === 'string' && actEdiStr.startsWith( 'reminder:' ) ) // What: Open Task String. Why: This is the id of whichever SAVED reminder's own inline editor is currently open, distinct from the quick-add form. How: This strips the 'reminder:' prefix off actEdiStr when it has one, otherwise null.
-		? actEdiStr.slice( 'reminder:'.length ) // What: Prefixed ID Branch. Why: A saved reminder's editor slot is 'reminder:' plus its id. How: This strips the prefix to leave the id.
+	const opeTasStr = ( typeof actEdiStr === 'string' && actEdiStr.startsWith( 'reminder:' ) ) // What: Open Task String. Why: This is the ID of whichever SAVED reminder's own inline editor is currently open, distinct from the quick-add form. How: This strips the 'reminder:' prefix off actEdiStr when it has one, otherwise null.
+		? actEdiStr.slice( 'reminder:'.length ) // What: Prefixed ID Branch. Why: A saved reminder's editor slot is 'reminder:' plus its ID. How: This strips the prefix to leave the ID.
 		: null;                                 // What: No Open Task Branch. Why: Any other slot value means no saved reminder's editor is open. How: This is null.
 
-	const opeTasObj = opeTasStr ? staAppObj.tasks.find( ( curTasObj ) => curTasObj.id === opeTasStr ) || null : null; // What: Open Task Object. Why: The open editor's draft is a copy of this reminder. How: This looks the open id up among the tasks, or null when no saved reminder's editor is open.
+	const opeTasObj = opeTasStr ? staAppObj.tasks.find( ( curTasObj ) => curTasObj.id === opeTasStr ) || null : null; // What: Open Task Object. Why: The open editor's draft is a copy of this reminder. How: This looks the open ID up among the tasks, or null when no saved reminder's editor is open.
 
 	const { cmtDraFun, draTasObj : opeDraObj, patDraFun } = useTasDraFun( actStoObj, opeTasObj ); // What: Commit Draft Function. Why: The open card's name input and its schedule editor both edit one local draft, committed only on Save. How: This calls useTasDraFun with the open reminder and keeps its commit. // What: Open Draft Object. Why: The card's controls show the draft. How: This keeps the hook's draTasObj as opeDraObj. // What: Patch Draft Function. Why: Each control edits the draft. How: This keeps the hook's patcher.
 
@@ -738,7 +738,7 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 
 	// #region Card Transitions
 
-	const [ insIdeStr, setInsIdeStr ] = React.useState< string | null >( null ); // What: Insert Identifier String And Setter. Why: A newly-added card needs to play its own entrance animation exactly once. How: This is set to the new card's own id right when commit finishes, then cleared on that card's own animation end.
+	const [ insIdeStr, setInsIdeStr ] = React.useState< string | null >( null ); // What: Insert Identifier String And Setter. Why: A newly-added card needs to play its own entrance animation exactly once. How: This is set to the new card's own ID right when commit finishes, then cleared on that card's own animation end.
 	const [ rmvIdeStr, setRmvIdeStr ] = React.useState< string | null >( null ); // What: Removing Identifier String And Setter. Why: A card slated for delete/skip needs to play its own collapse-out animation before the underlying task is actually removed. How: This is set right before that animation starts, then cleared once it ends.
 	const [ skiIdeStr, setSkiIdeStr ] = React.useState< string | null >( null ); // What: Skip Identifier String And Setter. Why: A card's own skip confirm is its own independent open/closed slot, separate from actEdiStr. How: This holds whichever task's own skip confirm is currently open.
 	const [ jusCheStr, setJusCheStr ] = React.useState< string | null >( null ); // What: Just Checked String And Setter. Why: A reminder that was JUST checked needs a brief "fresh" flourish, distinct from one that was already done. How: This is set on each fresh check and cleared after the p05 duration step.
@@ -753,15 +753,15 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 		const wasDonBoo = TAS_NAM_OBJ.isaDonFun( curTasObj, ancDatObj ); // What: Was Done Boolean. Why: The fresh flourish must never replay for a reminder that was already checked before this toggle. How: This reads curTasObj's own done state before the toggle below applies.
 
 
-		actStoObj.togTasFun( curTasObj.id ); // What: Toggle Done Call. Why: This is the actual state change the branch below reacts to. How: This calls actStoObj.togTasFun against curTasObj's own id.
+		actStoObj.togTasFun( curTasObj.id ); // What: Toggle Done Call. Why: This is the actual state change the branch below reacts to. How: This calls actStoObj.togTasFun against curTasObj's own ID.
 
 
 		if ( !wasDonBoo ) { // What: Fresh Flourish Guard. Why: Only a genuine 0-to-1 transition should play the flourish. How: This stages and later clears jusCheStr only while wasDonBoo was false.
 
 
-			setJusCheStr( curTasObj.id ); // What: Just-Checked Stage Call. Why: The card needs to know it was JUST checked so it can play its own fresh flourish. How: This sets jusCheStr to curTasObj's own id.
+			setJusCheStr( curTasObj.id ); // What: Just-Checked Stage Call. Why: The card needs to know it was JUST checked so it can play its own fresh flourish. How: This sets jusCheStr to curTasObj's own ID.
 
-			setTimeout( () => setJusCheStr( ( preIdeStr ) => preIdeStr === curTasObj.id ? null : preIdeStr ), durMilFun( 'p05' ) ); // What: Fresh Flourish Clear Call. Why: The flourish must not replay on every future re-render, only the one right after this toggle. How: This clears jusCheStr back to null after the check ripple's own p05 duration step, but only if it still matches curTasObj's own id. // Duration Base Plus 5 ~= 643.9ms
+			setTimeout( () => setJusCheStr( ( preIdeStr ) => preIdeStr === curTasObj.id ? null : preIdeStr ), durMilFun( 'p05' ) ); // What: Fresh Flourish Clear Call. Why: The flourish must not replay on every future re-render, only the one right after this toggle. How: This clears jusCheStr back to null after the check ripple's own p05 duration step, but only if it still matches curTasObj's own ID. // Duration Base Plus 5 ~= 643.9ms
 
 
 		}
@@ -777,10 +777,10 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 
 	const [ addMesObj, setAddMesObj ] = React.useState< { okaBoo : boolean, texStr : string } | null >( null ); // What: Added Message Object And Setter. Why: After a successful add, silence is indistinguishable from a failed save whenever the new reminder won't actually appear today, so this needs an explicit announcement. How: This is populated by annAddFun below and cleared by the timeout annAddFun schedules.
 
-	const addTimRef = React.useRef< number | undefined >( undefined ); // What: Added Timeout Reference. Why: The scheduled clearing of addMesObj needs to be cancellable if a second add happens before the first message times out. How: This holds whichever setTimeout id is currently pending.
+	const addTimRef = React.useRef< number | undefined >( undefined ); // What: Added Timeout Reference. Why: The scheduled clearing of addMesObj needs to be cancellable if a second add happens before the first message times out. How: This holds whichever setTimeout ID is currently pending.
 
 
-	React.useEffect( () => () => clearTimeout( addTimRef.current ), [] ); // What: Added Timer Cleanup Effect. Why: A pending message-clear timeout must not outlive this component. How: This clears addTimRef's own timeout id on unmount.
+	React.useEffect( () => () => clearTimeout( addTimRef.current ), [] ); // What: Added Timer Cleanup Effect. Why: A pending message-clear timeout must not outlive this component. How: This clears addTimRef's own timeout ID on unmount.
 
 
 	const annAddFun = ( curTasObj : TasRcdTyp ) => { // What: Announce Added Function. Why: This decides and stages the actual wording of the post-add announcement. How: This computes curTasObj's own real visibility, then picks a success or a "won't show today" message accordingly.
@@ -803,7 +803,7 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 
 		setAddMesObj( newMesObj ); // What: Add Message Stage Call. Why: This is the actual announcement staged for the timer below to auto-clear. How: This stores newMesObj for the message paragraph to render.
 
-		clearTimeout( addTimRef.current ); // What: Stale Timer Clear. Why: A previous message's own scheduled clear must not fire early and wipe this fresh one. How: This clears whatever timeout id addTimRef currently holds.
+		clearTimeout( addTimRef.current ); // What: Stale Timer Clear. Why: A previous message's own scheduled clear must not fire early and wipe this fresh one. How: This clears whatever timeout ID addTimRef currently holds.
 
 
 		addTimRef.current = setTimeout( () => setAddMesObj( null ), visResObj.visBoo ? 3000 : 9000 ); // What: Message Auto-Clear Call. Why: A hidden-today message is more important and gets more time on screen before it fades. How: This schedules addMesObj back to null after 3s (visible) or 9s (hidden).
@@ -825,7 +825,7 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 
 	const wasAddRef = React.useRef( addOpeBoo );                       // What: Was Adding Reference. Why: The effect below needs to detect an addOpeBoo transition, not just its current value. How: This is read and overwritten at the end of that same effect.
 	const selCloRef = React.useRef( false );                           // What: Self Closing Reference. Why: Our own cancel/commit already starts the exit animation itself; the effect below must not ALSO re-trigger it as if some other editor forced this one closed. How: This is set just before that self-initiated close begins.
-	const cloTimRef = React.useRef< number | undefined >( undefined ); // What: Close Timeout Reference. Why: The scheduled end of an in-progress close animation needs to be cancellable if a fresh open/close interrupts it. How: This holds whichever setTimeout id is currently pending.
+	const cloTimRef = React.useRef< number | undefined >( undefined ); // What: Close Timeout Reference. Why: The scheduled end of an in-progress close animation needs to be cancellable if a fresh open/close interrupts it. How: This holds whichever setTimeout ID is currently pending.
 	const inpEleRef = React.useRef< HTMLInputElement | null >( null ); // What: Input Element Reference. Why: The quick-add form's own name input needs to be focusable programmatically. How: This is attached to that input's own ref prop below.
 	const cmtTasRef = React.useRef( false );                           // What: Commit Task Reference. Why: A rapid double-click on Add must not commit the same draft twice. How: This is checked and set near the top of cmtAddFun below, then cleared 500ms after it commits.
 
@@ -842,7 +842,7 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 		else if ( wasAddRef.current && !selCloRef.current ) { // What: Forced Close Branch. Why: A transition to closed that wasn't flagged as self-initiated means some other editor forced this one shut. How: This stages the same close sequence canAddFun uses, respecting reduced motion.
 
 
-			clearTimeout( cloTimRef.current ); // What: Stale Timer Clear. Why: A close already scheduled a moment ago must not also fire after this fresh forced-close begins. How: This clears whatever timeout id cloTimRef currently holds.
+			clearTimeout( cloTimRef.current ); // What: Stale Timer Clear. Why: A close already scheduled a moment ago must not also fire after this fresh forced-close begins. How: This clears whatever timeout ID cloTimRef currently holds.
 
 
 			if ( redMotFun() ) { // What: Reduced Motion Branch. Why: A user who prefers reduced motion should get an instant discard instead of an animated close. How: This clears the draft and hides the form immediately.
@@ -861,7 +861,7 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 				setAddCloBoo( true ); // What: Add Closing Flag Set. Why: The form needs to stay mounted but visually collapsing while the transition plays. How: This flips addCloBoo true.
 
 
-				cloTimRef.current = setTimeout( () => { // What: Deferred Discard Call. Why: The actual unmount must wait for the close animation to finish first. How: This schedules the draft clear, then stores the timeout id for possible cancellation.
+				cloTimRef.current = setTimeout( () => { // What: Deferred Discard Call. Why: The actual unmount must wait for the close animation to finish first. How: This schedules the draft clear, then stores the timeout ID for possible cancellation.
 
 
 					setDraTasObj( null ); // What: Draft Clear Call. Why: The closed form's draft is spent. How: This resets draTasObj to null.
@@ -910,7 +910,7 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 	const staAddFun = () => { // What: Start Add Function. Why: Opening the quick-add form needs to build a fresh draft task, optionally pre-filled from a running mini-tour's own sample. How: This resolves the tour bus's own prefill (if any), builds a defaulted draft via TAS_NAM_OBJ.defTasFun, and claims the actEdiStr slot.
 
 
-		clearTimeout( cloTimRef.current ); // What: Stale Timer Clear. Why: A pending forced-close discard from a moment ago shouldn't wipe this fresh draft once it lands. How: This clears whatever timeout id cloTimRef currently holds.
+		clearTimeout( cloTimRef.current ); // What: Stale Timer Clear. Why: A pending forced-close discard from a moment ago shouldn't wipe this fresh draft once it lands. How: This clears whatever timeout ID cloTimRef currently holds.
 
 
 		const touBusObj = emlTouObj.get(); // What: Tour Bus Object. Why: A reminder mini-tour publishes the sample it's walking through here so the real "+" button (which the tour has the user click themselves) opens pre-filled with that sample's data instead of blank. How: This reads the shared tour bus's own current snapshot.
@@ -1002,7 +1002,7 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 		setAddCloBoo( true ); // What: Add Closing Flag Set. Why: The form needs to stay mounted but visually collapsing while the transition plays. How: This flips addCloBoo true.
 
 
-		cloTimRef.current = setTimeout( () => { // What: Deferred Discard Call. Why: The actual unmount must wait for the close animation to finish first. How: This schedules the draft clear/editor close, then stores the timeout id for possible cancellation.
+		cloTimRef.current = setTimeout( () => { // What: Deferred Discard Call. Why: The actual unmount must wait for the close animation to finish first. How: This schedules the draft clear/editor close, then stores the timeout ID for possible cancellation.
 
 
 			endAddFun(); // What: End Add Call. Why: Cancel discards the in-progress draft and closes the form. How: This clears the draft, hides the form, and releases the editor slot through endAddFun.
@@ -1034,10 +1034,10 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 
 
 		const exiTasObj = draTasObj.createdFromSample // What: Existing Task Object. Why: A reminder mini-tour replayed after already finishing once should update the SAME real reminder it created before, not spawn a duplicate. How: This looks up staAppObj's own tasks by matching createdFromSample, or null when this draft isn't tour-linked at all.
-			? staAppObj.tasks.find( ( curTasObj ) => curTasObj.createdFromSample === draTasObj.createdFromSample ) // What: Sample Link Lookup. Why: A replayed mini-tour must find the reminder it created before. How: This finds the task sharing the draft's own createdFromSample id.
+			? staAppObj.tasks.find( ( curTasObj ) => curTasObj.createdFromSample === draTasObj.createdFromSample ) // What: Sample Link Lookup. Why: A replayed mini-tour must find the reminder it created before. How: This finds the task sharing the draft's own createdFromSample ID.
 			: null;                                                                                                // What: No Sample Branch. Why: A draft not started from a sample has nothing to replace. How: This is null.
 
-		const newIdeStr = exiTasObj ? exiTasObj.id : draTasObj.id; // What: New Identifier String. Why: The entrance animation below needs to target whichever id the committed reminder actually ends up at. How: This picks exiTasObj's own id when one was found, otherwise draTasObj's own id.
+		const newIdeStr = exiTasObj ? exiTasObj.id : draTasObj.id; // What: New Identifier String. Why: The entrance animation below needs to target whichever ID the committed reminder actually ends up at. How: This picks exiTasObj's own ID when one was found, otherwise draTasObj's own ID.
 
 
 		const finAddFun = () => { // What: Finish Add Function. Why: The actual commit is deferred behind the collapse animation below (or run immediately under reduced motion), so it's centralized here. How: This calls actStoObj.addTasFun, announces the result, stages the entrance animation, ends the quick-add form, and releases the commit flag after 500ms.
@@ -1075,7 +1075,7 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 		setAddCloBoo( true ); // What: Add Closing Flag Set. Why: The form needs to stay mounted but visually collapsing while the transition plays before the real commit lands. How: This flips addCloBoo true.
 
 
-		cloTimRef.current = setTimeout( finAddFun, durMilFun( 'p01' ) ); // What: Deferred Commit Call. Why: The actual commit must wait for the form's close animation to finish first. How: This schedules finAddFun, then stores the timeout id for possible cancellation. // Duration Base Plus 1 ~= 209.1ms
+		cloTimRef.current = setTimeout( finAddFun, durMilFun( 'p01' ) ); // What: Deferred Commit Call. Why: The actual commit must wait for the form's close animation to finish first. How: This schedules finAddFun, then stores the timeout ID for possible cancellation. // Duration Base Plus 1 ~= 209.1ms
 
 
 	};
@@ -1454,7 +1454,7 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 
 
 
-				{ tutTasArr.map( ( curTasObj ) => ( // What: Tutorial Card List Render. Why: One mini-tour launcher card is needed per still-relevant hidden sample. How: This maps tutTasArr to one RemCarCom per entry, keyed by its own id.
+				{ tutTasArr.map( ( curTasObj ) => ( // What: Tutorial Card List Render. Why: One mini-tour launcher card is needed per still-relevant hidden sample. How: This maps tutTasArr to one RemCarCom per entry, keyed by its own ID.
 
 
 					<RemCarCom
@@ -1475,10 +1475,10 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 
 
 
-				{ dueTasArr.map( ( curTasObj ) => ( // What: Due Card List Render. Why: One real reminder row (plus its own inline editors) is needed per currently-due reminder. How: This maps dueTasArr to one RemCarCom, one skip ColDisCom, and one edit ColDisCom per entry, keyed by its own id.
+				{ dueTasArr.map( ( curTasObj ) => ( // What: Due Card List Render. Why: One real reminder row (plus its own inline editors) is needed per currently-due reminder. How: This maps dueTasArr to one RemCarCom, one skip ColDisCom, and one edit ColDisCom per entry, keyed by its own ID.
 
 
-					<React.Fragment key={ curTasObj.id }>{ /* What: Due Card Fragment. Why: Each due reminder renders its card plus its inline editors as siblings. How: This groups them per reminder, keyed by the task's own id. */ }
+					<React.Fragment key={ curTasObj.id }>{ /* What: Due Card Fragment. Why: Each due reminder renders its card plus its inline editors as siblings. How: This groups them per reminder, keyed by the task's own ID. */ }
 
 
 						<RemCarCom
@@ -1506,7 +1506,7 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 
 
 
-								if ( insIdeStr === curTasObj.id ) setInsIdeStr( null ); // What: Insert Flag Clear Guard. Why: The entrance animation must only ever play once. How: This clears insIdeStr only while it still matches curTasObj's own id.
+								if ( insIdeStr === curTasObj.id ) setInsIdeStr( null ); // What: Insert Flag Clear Guard. Why: The entrance animation must only ever play once. How: This clears insIdeStr only while it still matches curTasObj's own ID.
 
 
 
@@ -1539,7 +1539,7 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 							onSkiTasFun={ () => { // What: On Skip Task Function. Why: The row's own Skip button needs to toggle its own confirm prompt open/closed and close any open reminder editor at the same time. How: This flips skiIdeStr and clears a matching actEdiStr sentinel.
 
 
-								setSkiIdeStr( ( curSkiStr ) => curSkiStr === curTasObj.id ? null : curTasObj.id ); // What: Skip Confirm Toggle Call. Why: This is the actual open/close toggle for this card's own skip confirm prompt. How: This flips skiIdeStr between null and curTasObj's own id.
+								setSkiIdeStr( ( curSkiStr ) => curSkiStr === curTasObj.id ? null : curTasObj.id ); // What: Skip Confirm Toggle Call. Why: This is the actual open/close toggle for this card's own skip confirm prompt. How: This flips skiIdeStr between null and curTasObj's own ID.
 
 								setActEdiStr( ( curEdiStr ) => ( typeof curEdiStr === 'string' && curEdiStr.startsWith( 'reminder:' ) ) ? null : curEdiStr ); // What: Reminder Editor Close Call. Why: Opening the skip confirm should close any open inline schedule editor, but must not clobber some unrelated other editor. How: This clears actEdiStr only while it's currently any 'reminder:' editor sentinel.
 
@@ -1550,7 +1550,7 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 
 
 
-						<ColDisCom open={ opeTasStr === curTasObj.id }>{ /* What: Collapse Disclosure Component. Why: The inline schedule editor opens only while this card's own edit affordance is open. How: This animates InlEdiCom open only while opeTasStr matches curTasObj's own id. */ }
+						<ColDisCom open={ opeTasStr === curTasObj.id }>{ /* What: Collapse Disclosure Component. Why: The inline schedule editor opens only while this card's own edit affordance is open. How: This animates InlEdiCom open only while opeTasStr matches curTasObj's own ID. */ }
 
 
 							<InlEdiCom
@@ -1572,7 +1572,7 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 									rmvActRef.current = () => actStoObj.delTasFun( curTasObj.id ); // What: Remove Action Stage Call. Why: The card's own collapse-out animation must finish before the actual removal runs. How: This stages a thunk rmvActRef reads on the card's own onAniEndFun.
 
 
-									setRmvIdeStr( curTasObj.id ); // What: Removal Stage Call. Why: The card above must play its own collapse-out animation before rmvActRef's own thunk actually runs, on that card's own onAniEndFun. How: This stages curTasObj's own id as the currently-removing card.
+									setRmvIdeStr( curTasObj.id ); // What: Removal Stage Call. Why: The card above must play its own collapse-out animation before rmvActRef's own thunk actually runs, on that card's own onAniEndFun. How: This stages curTasObj's own ID as the currently-removing card.
 
 
 								} }
@@ -1593,7 +1593,7 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 
 
 
-						<ColDisCom open={ skiIdeStr === curTasObj.id }>{ /* What: Collapse Disclosure Component. Why: The skip confirm opens only while this card's own skip affordance is open. How: This animates the confirm prompt open only while skiIdeStr matches curTasObj's own id. */ }
+						<ColDisCom open={ skiIdeStr === curTasObj.id }>{ /* What: Collapse Disclosure Component. Why: The skip confirm opens only while this card's own skip affordance is open. How: This animates the confirm prompt open only while skiIdeStr matches curTasObj's own ID. */ }
 
 
 							{ ( () => { // What: Skip Confirm Content Function. Why: The confirm prompt's own wording depends on curTasObj's own next eligible day, computed once as an IIFE rather than inline in the JSX below. How: This resolves that next day, then returns the confirm/no-day-available markup.
@@ -1657,7 +1657,7 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 															rmvActRef.current = () => actStoObj.skiTasFun( curTasObj.id, nexIsoStr! ); // What: Skip Action Stage Call. Why: The card's own collapse-out animation must finish before the actual skip runs. How: This stages a thunk rmvActRef reads on the card's own onAniEndFun, reusing the same removal machinery Delete uses. // What: Non-Null Note. Why: The Skip confirm only renders when skiLabStr found a next eligible day, which also sets nexIsoStr. How: The ! tells TypeScript the day is set here.
 
 
-															setRmvIdeStr( curTasObj.id ); // What: Removal Stage Call. Why: The card above must play its own collapse-out animation before the deferred skiTasFun call actually runs, on that card's own onAniEndFun. How: This stages curTasObj's own id as the currently-removing card, reusing the same removal machinery Delete uses.
+															setRmvIdeStr( curTasObj.id ); // What: Removal Stage Call. Why: The card above must play its own collapse-out animation before the deferred skiTasFun call actually runs, on that card's own onAniEndFun. How: This stages curTasObj's own ID as the currently-removing card, reusing the same removal machinery Delete uses.
 
 
 														} }

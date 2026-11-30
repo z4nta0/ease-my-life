@@ -166,7 +166,7 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 	const [ actPicStr, setActPicStr ] = React.useState< string | undefined >( () => ( // What: Active Picker String And Setter. Why: This defaults to the first picker the Show row itself will display (see sorPicArr below), alphabetical, not pickers' own storage-array order, which the row's own render is sorted by too. How: This duplicates sorPicArr's own filter+sort inline, since that memo isn't declared yet at this point in the component, purely for this one initial value.
 
 
-		[ ...staAppObj.pickers ].filter( ( picCurObj ) => !picCurObj.hidden ).sort( ( picOneObj, picTwoObj ) => picOneObj.name.localeCompare( picTwoObj.name ) )[ 0 ]?.id // What: First Visible Picker Expression. Why: The page opens on the first picker the Show row lists. How: This sorts the visible pickers by name and takes the first id.
+		[ ...staAppObj.pickers ].filter( ( picCurObj ) => !picCurObj.hidden ).sort( ( picOneObj, picTwoObj ) => picOneObj.name.localeCompare( picTwoObj.name ) )[ 0 ]?.id // What: First Visible Picker Expression. Why: The page opens on the first picker the Show row lists. How: This sorts the visible pickers by name and takes the first ID.
 
 
 	) );
@@ -177,7 +177,7 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 	const [ groFilStr, setGroFilStr ] = React.useState( 'all' ); // What: Group Filter String And Setter. Why: This is which group pill is currently narrowing the Show row. How: This starts on 'all' and is set by the Group filter row below.
 	const [ typFilStr, setTypFilStr ] = React.useState( 'all' ); // What: Type Filter String And Setter. Why: This is which mode pill is currently narrowing the Show row. How: This starts on 'all' and is set by the Type filter row below.
 
-	const actPicObj = staAppObj.pickers.find( ( picCurObj ) => picCurObj.id === actPicStr ); // What: Active Picker Object. Why: PicVieCom needs the actual current picker record, not just its id. How: This looks up actPicStr in staAppObj.pickers.
+	const actPicObj = staAppObj.pickers.find( ( picCurObj ) => picCurObj.id === actPicStr ); // What: Active Picker Object. Why: PicVieCom needs the actual current picker record, not just its ID. How: This looks up actPicStr in staAppObj.pickers.
 
 	// #endregion Picker Selection And Filters
 
@@ -203,7 +203,7 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 	}, [ actStoObj, helOpeBoo ] ); // What: Effect Dependency Array. Why: This only needs re-running when help mode itself is toggled. How: helOpeBoo is the trigger, and actStoObj never changes identity.
 
 
-	React.useEffect( () => () => clePicFun( actStoObj ), [ actStoObj ] ); // What: Unmount Cleanup Effect. Why: A tab switch away from Pickers with help mode still on needs its own cleanup, since the effect above only clears the samples when helOpeBoo turns false, not on unmount. How: This is unconditional and harmless if nothing was ever seeded, since clePicFun's own delPicFun/delConFun calls are no-ops against ids that don't exist, and it lists actStoObj, which never changes identity, so it still runs only on unmount.
+	React.useEffect( () => () => clePicFun( actStoObj ), [ actStoObj ] ); // What: Unmount Cleanup Effect. Why: A tab switch away from Pickers with help mode still on needs its own cleanup, since the effect above only clears the samples when helOpeBoo turns false, not on unmount. How: This is unconditional and harmless if nothing was ever seeded, since clePicFun's own delPicFun/delConFun calls are no-ops against IDs that don't exist, and it lists actStoObj, which never changes identity, so it still runs only on unmount.
 
 	// #endregion Help Mode
 
@@ -213,8 +213,8 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 
 	const touBusObj = useEmlTouFun();                                                                                      // What: Tour Bus Object. Why: This page needs the shared tour bus to stage a prefilled create form and to gate several buttons during the guided walkthroughs. How: This subscribes via useEmlTouFun, which re-renders the page whenever the bus changes.
 	const isaTouBoo = touBusObj.touPhaStr === 'tour';                                                                      // What: Is-A Tour Boolean. Why: Every gate below needs to know a tour is actually running before it even checks which one. How: This is reused as the shared first operand of every tour-gating boolean that follows.
-	const disAddBoo = isaTouBoo && touBusObj.touIdeStr === 'page-explore_pickers' && touBusObj.touSteNum === 3;            // What: Disable Add Boolean. Why: The Pickers page tour's own Step 4 highlights "Add New Picker" but explicitly doesn't want the user opening the real create form from it, since that flow is what the separate picker mini-tours already cover. How: This is gated on the tour id, not just step index alone, since some OTHER tour could just as easily be sitting on step index 3 for its own unrelated reason.
-	const picTouBoo = isaTouBoo && typeof touBusObj.touIdeStr === 'string' && touBusObj.touIdeStr.startsWith( 'picker-' ); // What: Picker Tour Boolean. Why: A running picker mini-tour's own Step 2 wants the user to click the real Add New Picker button themselves, not a simulated click, so the tour is exempted from tutProBoo's own gate below for its whole run. How: This checks the shared 'picker-' tour id prefix convention picker mini-tours use.
+	const disAddBoo = isaTouBoo && touBusObj.touIdeStr === 'page-explore_pickers' && touBusObj.touSteNum === 3;            // What: Disable Add Boolean. Why: The Pickers page tour's own Step 4 highlights "Add New Picker" but explicitly doesn't want the user opening the real create form from it, since that flow is what the separate picker mini-tours already cover. How: This is gated on the tour ID, not just step index alone, since some OTHER tour could just as easily be sitting on step index 3 for its own unrelated reason.
+	const picTouBoo = isaTouBoo && typeof touBusObj.touIdeStr === 'string' && touBusObj.touIdeStr.startsWith( 'picker-' ); // What: Picker Tour Boolean. Why: A running picker mini-tour's own Step 2 wants the user to click the real Add New Picker button themselves, not a simulated click, so the tour is exempted from tutProBoo's own gate below for its whole run. How: This checks the shared 'picker-' tour ID prefix convention picker mini-tours use.
 	const tutProBoo = ONB_CHE_OBJ.tutProFun( staAppObj ) && !picTouBoo;                                                    // What: Tutorials Progress Boolean. Why: This button is separately disabled anywhere from the Welcome Tour's first step through the closing Generate card's flow completing. How: This is distinct from disAddBoo above (still needed on its own: a Replay of the Pickers page tour runs AFTER the checklist finishes, when this is always false), and is exempted for the whole run of a picker mini-tour via picTouBoo.
 
 	const [ empIniObj, setEmpIniObj ] = React.useState< ( PicArgTyp & { focusName? : boolean } ) | null >( null ); // What: Empty Initial Object And Setter. Why: Prefill staged by Today's empty-state card needs to survive clearing the bus signal that carried it. How: This is set once by the empty-state effect below and consumed as PicForCom's own iniForObj prop.
@@ -339,7 +339,7 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 		preFilRef.current = { groStr : groFilStr, typStr : typFilStr }; // What: Previous Filters Update. Why: The next run of this effect needs to compare against the filters that are current now. How: This overwrites preFilRef with both current filter values.
 
 
-		if ( filChaBoo || !visPicArr.some( ( picCurObj ) => picCurObj.id === actPicStr ) ) setActPicStr( sorPicArr[ 0 ]?.id ); // What: Jump To First Guard. Why: Either a genuine filter change, or the current selection no longer being visible at all, should land on the new first card. How: This writes sorPicArr's own first entry's id into actPicStr.
+		if ( filChaBoo || !visPicArr.some( ( picCurObj ) => picCurObj.id === actPicStr ) ) setActPicStr( sorPicArr[ 0 ]?.id ); // What: Jump To First Guard. Why: Either a genuine filter change, or the current selection no longer being visible at all, should land on the new first card. How: This writes sorPicArr's own first entry's ID into actPicStr.
 
 
 	}, [ groFilStr, typFilStr, visPicArr, sorPicArr, actPicStr, creOpeBoo ] ); // What: Effect Dependency Array. Why: This must re-check whenever any of these could change what "coherent" means. How: groFilStr/typFilStr are the filters themselves, visPicArr/sorPicArr are what they produce, actPicStr is the current selection, and creOpeBoo gates whether this applies at all.
@@ -535,14 +535,14 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 						>{ /* What: Brand Mark SVG Element. Why: This draws the same small square "Ease My Life" logo mark app.tsx's own TabBarCom uses, so every page's own header reads as one product. How: This is a fixed-viewBox icon composed of a grid, a rounded-square badge outline, and a clipped glyph path. */ }
 
 
-							<defs>{ /* What: Clip Defs Element. Why: An SVG clipPath can only be applied via a defined, referenced id, not inline. How: This holds the one clipPath definition the glyph path below references. */ }
+							<defs>{ /* What: Clip Defs Element. Why: An SVG clipPath can only be applied via a defined, referenced ID, not inline. How: This holds the one clipPath definition the glyph path below references. */ }
 
 
 								<clipPath
 									id='braMarCli--pic'
 
 									clipPathUnits='userSpaceOnUse'
-								>{ /* What: Badge Clippath Element. Why: The glyph path's own curves slightly overshoot the rounded-square badge and need to be masked to it. How: This defines a rounded-square clip region under a fixed id local to this one page's own logo instance. */ }
+								>{ /* What: Badge Clippath Element. Why: The glyph path's own curves slightly overshoot the rounded-square badge and need to be masked to it. How: This defines a rounded-square clip region under a fixed ID local to this one page's own logo instance. */ }
 
 
 									<rect
@@ -687,7 +687,7 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 
 								setCreOpeBoo( false ); // What: Create Close Call. Why: Choosing a filter or picker closes the create form. How: This resets creOpeBoo to false.
 
-								setActPicStr( staAppObj.pickers.find( ( picCurObj ) => !picCurObj.hidden )?.id ); // What: Active Picker Reset Call. Why: The Show row should land on a real picker. How: This selects the first visible picker's id.
+								setActPicStr( staAppObj.pickers.find( ( picCurObj ) => !picCurObj.hidden )?.id ); // What: Active Picker Reset Call. Why: The Show row should land on a real picker. How: This selects the first visible picker's ID.
 
 
 							} }
@@ -713,7 +713,7 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 
 								cliFun : () => setTypFilStr( curModStr ),                                                                       // What: Click Function. Why: Tapping a type pill should narrow the Show row down to just that mode. How: This writes curModStr into typFilStr.
 								couNum : staAppObj.pickers.filter( ( picCurObj ) => picCurObj.mode === curModStr && !picCurObj.hidden ).length, // What: Count Number. Why: Each type pill needs to show how many visible pickers actually use that mode. How: This counts staAppObj.pickers matching both curModStr and visibility.
-								keyStr : curModStr,                                                                                             // What: Key String. Why: React needs a stable key per pill. How: This is the mode id.
+								keyStr : curModStr,                                                                                             // What: Key String. Why: React needs a stable key per pill. How: This is the mode ID.
 								namStr : SED_NAM_OBJ.MOD_DEF_OBJ[ curModStr ].labStr,                                                           // What: Name String. Why: Every type pill needs its mode's visible label. How: This reads the mode's label.
 								selBoo : typFilStr === curModStr                                                                                // What: Selected Boolean. Why: The active pill is highlighted. How: This checks typFilStr against the mode.
 
@@ -730,7 +730,7 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 
 								setCreOpeBoo( false ); // What: Create Close Call. Why: Choosing a filter or picker closes the create form. How: This resets creOpeBoo to false.
 
-								setActPicStr( staAppObj.pickers.find( ( picCurObj ) => !picCurObj.hidden )?.id ); // What: Active Picker Reset Call. Why: The Show row should land on a real picker. How: This selects the first visible picker's id.
+								setActPicStr( staAppObj.pickers.find( ( picCurObj ) => !picCurObj.hidden )?.id ); // What: Active Picker Reset Call. Why: The Show row should land on a real picker. How: This selects the first visible picker's ID.
 
 
 							} }
@@ -854,7 +854,7 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 
 
 				<div
-					key={ creOpeBoo ? '__new' : ( actPicStr || '__none' ) } // What: Fade Key. Why: Each distinct view needs its own mounted instance so the fade replays. How: This keys the wrapper '__new' while the create form is open, otherwise by the active picker's id, or '__none' when nothing is selected.
+					key={ creOpeBoo ? '__new' : ( actPicStr || '__none' ) } // What: Fade Key. Why: Each distinct view needs its own mounted instance so the fade replays. How: This keys the wrapper '__new' while the create form is open, otherwise by the active picker's ID, or '__none' when nothing is selected.
 
 					className={ cssModObj.picFadDiv }
 				>{ /* What: Picker Fade Div Element. Why: Switching between create/view (or between two different pickers) should play a fade transition, and React needs a stable key to treat each as a distinct mounted instance. How: This wraps whichever of PicForCom/PicVieCom currently applies. */ }
@@ -878,17 +878,17 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 
 
 							} }
-							onCrePicFun={ ( payForObj ) => { // What: On Create Picker Function. Why: A successful create must reconcile with whatever the guided-tour checklist expects, then land the user on the freshly-made picker. How: This tags a tour-created picker for later replay matching, then advances the selection once the created id comes back.
+							onCrePicFun={ ( payForObj ) => { // What: On Create Picker Function. Why: A successful create must reconcile with whatever the guided-tour checklist expects, then land the user on the freshly-made picker. How: This tags a tour-created picker for later replay matching, then advances the selection once the created ID comes back.
 
 
-								const newPicStr = actStoObj.addPicFun({ // What: New Picker String. Why: This is the actual created (or replayed-in-place) picker's own id. How: This calls actions.addPicFun with the payload plus the tour-driven fields below.
+								const newPicStr = actStoObj.addPicFun({ // What: New Picker String. Why: This is the actual created (or replayed-in-place) picker's own ID. How: This calls actions.addPicFun with the payload plus the tour-driven fields below.
 
 
 									...payForObj, // What: Payload Spread. Why: Every field the form collected goes into the new picker. How: This spreads in payForObj.
 
 									hidden : !!touBusObj.shoCheBoo, // What: Hidden. Why: A picker made while the tour checklist is up stays out of sight until the tour finishes. How: This is true while the bus shows the checklist. // What: Hidden Field Note. Why: While the mini-tour checklist is up, any picker created here (via a tutorial's own walkthrough or the user clicking this same real button) stays out of the real list until the closing Generate step. How: This is driven by touBusObj.shoCheBoo.
 
-									...( touBusObj.prePayObj ? { createdFromSample : touBusObj.samIdeStr! } : {} ), // What: Sample Tag Spread. Why: A tour-prefilled picker records which sample it came from. How: This adds createdFromSample only while a prefill is active. // What: Non-Null Note. Why: A picker tour sets its prefill and its sample id in the same bus write. How: The ! tells TypeScript samIdeStr is set whenever prePayObj is.
+									...( touBusObj.prePayObj ? { createdFromSample : touBusObj.samIdeStr! } : {} ), // What: Sample Tag Spread. Why: A tour-prefilled picker records which sample it came from. How: This adds createdFromSample only while a prefill is active. // What: Non-Null Note. Why: A picker tour sets its prefill and its sample ID in the same bus write. How: The ! tells TypeScript samIdeStr is set whenever prePayObj is.
 									...( touBusObj.exiIdeStr ? { replaceId : touBusObj.exiIdeStr } : {} )           // What: Replace ID Spread. Why: A tour replay updates its earlier picker in place instead of adding a duplicate. How: This adds replaceId only while the bus names an existing picker. // What: Replay Update Note. Why: A replay updates the SAME picker in place (via replaceId) instead of creating a duplicate, see store.ts's own addPicFun. How: This is gated on touBusObj.exiIdeStr, which names the earlier picker only while a replay runs.
 
 

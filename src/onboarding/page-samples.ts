@@ -47,7 +47,7 @@ import type { StaAppTyp } from '../core/data-model.ts'; // What: State App Type.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param pagIdeStr - Page Identifier String: The page tour's own id, e.g.
+ * @param pagIdeStr - Page Identifier String: The page tour's own ID, e.g.
  *                    'explore_pickers'.
  *
  * @returns Whether the tour needs disposable picker copies.
@@ -59,7 +59,7 @@ import type { StaAppTyp } from '../core/data-model.ts'; // What: State App Type.
  *
 */
 
-const neeCopFun = ( pagIdeStr : string ) : boolean => pagIdeStr === 'explore_pickers' || pagIdeStr === 'explore_data'; // What: Needs Copies Function. Why: Only the Pickers/Data tours seed/clear disposable picker copies at all. How: This checks pagIdeStr against both of those page ids.
+const neeCopFun = ( pagIdeStr : string ) : boolean => pagIdeStr === 'explore_pickers' || pagIdeStr === 'explore_data'; // What: Needs Copies Function. Why: Only the Pickers/Data tours seed/clear disposable picker copies at all. How: This checks pagIdeStr against both of those page IDs.
 
 // #endregion neeCopFun
 
@@ -67,7 +67,7 @@ const neeCopFun = ( pagIdeStr : string ) : boolean => pagIdeStr === 'explore_pic
 
 // #region Picker Copies
 
-const picCopFun = ( samIdeStr : string ) => `pt_${ samIdeStr }`; // What: Picker Copy Function. Why: Every disposable picker copy's own id needs deriving from its real sample's id, consistently. How: This prefixes samIdeStr with 'pt_'.
+const picCopFun = ( samIdeStr : string ) => `pt_${ samIdeStr }`; // What: Picker Copy Function. Why: Every disposable picker copy's own ID needs deriving from its real sample's ID, consistently. How: This prefixes samIdeStr with 'pt_'.
 
 
 
@@ -94,10 +94,10 @@ const picCopFun = ( samIdeStr : string ) => `pt_${ samIdeStr }`; // What: Picker
  *
 */
 
-const clePicFun = ( actStoObj : ActStoTyp ) : void => { // What: Clear Picker Function. Why: A disposable copy must never linger in the user's real picker list once its own tour ends. How: This removes every ONB_ASP_ARR entry's own copy id, a harmless no-op for one never seeded.
+const clePicFun = ( actStoObj : ActStoTyp ) : void => { // What: Clear Picker Function. Why: A disposable copy must never linger in the user's real picker list once its own tour ends. How: This removes every ONB_ASP_ARR entry's own copy ID, a harmless no-op for one never seeded.
 
 
-	ONB_ASP_ARR.forEach( ( samPicObj ) => actStoObj.delPicFun( picCopFun( samPicObj.id ) ) ); // What: Remove Picker Call. Why: Every seeded copy must be discarded, not just some. How: This removes a picker at picCopFun's own derived id for each ONB_ASP_ARR entry.
+	ONB_ASP_ARR.forEach( ( samPicObj ) => actStoObj.delPicFun( picCopFun( samPicObj.id ) ) ); // What: Remove Picker Call. Why: Every seeded copy must be discarded, not just some. How: This removes a picker at picCopFun's own derived ID for each ONB_ASP_ARR entry.
 
 
 };
@@ -113,10 +113,10 @@ const clePicFun = ( actStoObj : ActStoTyp ) : void => { // What: Clear Picker Fu
  *
  * @summary
  * Seeds a disposable copy of every onboarding sample picker under its own
- * `pt_`-prefixed id, so a page tour can edit and delete real pickers without
+ * `pt_`-prefixed ID, so a page tour can edit and delete real pickers without
  * touching the real hidden samples (`pkr_ob_*` / `it_ob_*`). Each copy carries
  * the sample's name, group, and mode, with its items stripped of their own
- * ids. Guarded by existence so seeding again can't create duplicate-id
+ * IDs. Guarded by existence so seeding again can't create duplicate-id
  * pickers. clePicFun removes the copies again. Stats doesn't use these, see
  * state/sample-history.ts's unhHisFun.
  *
@@ -140,10 +140,10 @@ const sedPicFun = ( staAppObj : StaAppTyp, actStoObj : ActStoTyp ) : void => { /
 	ONB_ASP_ARR.forEach( ( samPicObj ) => { // What: Sample Picker Object Loop. Why: Every sample picker's own template needs its own disposable copy. How: This iterates ONB_ASP_ARR, seeding one copy per entry.
 
 
-		const copIdeStr = picCopFun( samPicObj.id ); // What: Copy Identifier String. Why: This copy's own id must never collide with the real hidden picker's own id. How: This derives it from samPicObj's own id via picCopFun.
+		const copIdeStr = picCopFun( samPicObj.id ); // What: Copy Identifier String. Why: This copy's own ID must never collide with the real hidden picker's own ID. How: This derives it from samPicObj's own ID via picCopFun.
 
 
-		if ( staAppObj.pickers.some( ( exiPicObj ) => exiPicObj.id === copIdeStr ) ) return; // What: Existing Copy Guard. Why: Seeding again must not create a duplicate-id picker. How: This returns early whenever a picker with this exact copy id already exists.
+		if ( staAppObj.pickers.some( ( exiPicObj ) => exiPicObj.id === copIdeStr ) ) return; // What: Existing Copy Guard. Why: Seeding again must not create a duplicate-id picker. How: This returns early whenever a picker with this exact copy ID already exists.
 
 
 
@@ -151,8 +151,8 @@ const sedPicFun = ( staAppObj : StaAppTyp, actStoObj : ActStoTyp ) : void => { /
 
 
 			group : samPicObj.group,                                                          // What: Group Field. Why: The disposable copy must sit in the same group as the real sample picker. How: This copies samPicObj's own group verbatim.
-			id    : copIdeStr,                                                                // What: ID Field. Why: This copy's own id must be copIdeStr, not the real sample's own id, so it can never collide with it. How: This uses the already-derived copIdeStr.
-			items : samPicObj.items.map( ( { id : oldIdeStr, ...iteResObj } ) => iteResObj ), // What: Items Field. Why: Items keep their own name/weight/ease fields but must drop their real id, passing the real sample's own item ids through would collide with the real hidden picker's own items in state.items. How: This destructures each item, discarding its own id and keeping the rest.
+			id    : copIdeStr,                                                                // What: ID Field. Why: This copy's own ID must be copIdeStr, not the real sample's own ID, so it can never collide with it. How: This uses the already-derived copIdeStr.
+			items : samPicObj.items.map( ( { id : oldIdeStr, ...iteResObj } ) => iteResObj ), // What: Items Field. Why: Items keep their own name/weight/ease fields but must drop their real ID, passing the real sample's own item IDs through would collide with the real hidden picker's own items in state.items. How: This destructures each item, discarding its own ID and keeping the rest.
 			mode  : samPicObj.mode,                                                           // What: Mode Field. Why: The disposable copy must use the same picker mode as the real sample. How: This copies samPicObj's own mode verbatim.
 			name  : samPicObj.name                                                            // What: Name Field. Why: The disposable copy should display with the real sample's own name. How: This copies samPicObj's own name verbatim.
 
@@ -173,7 +173,7 @@ const sedPicFun = ( staAppObj : StaAppTyp, actStoObj : ActStoTyp ) : void => { /
 
 // #region Reminder Copies
 
-const tasCopFun = ( samIdeStr : string ) => `pt_${ samIdeStr }`; // What: Task Copy Function. Why: Every disposable reminder copy's own id needs deriving from its real sample's id, consistently. How: This prefixes samIdeStr with 'pt_'.
+const tasCopFun = ( samIdeStr : string ) => `pt_${ samIdeStr }`; // What: Task Copy Function. Why: Every disposable reminder copy's own ID needs deriving from its real sample's ID, consistently. How: This prefixes samIdeStr with 'pt_'.
 
 
 
@@ -200,10 +200,10 @@ const tasCopFun = ( samIdeStr : string ) => `pt_${ samIdeStr }`; // What: Task C
  *
 */
 
-const cleTasFun = ( actStoObj : ActStoTyp ) : void => { // What: Clear Task Function. Why: A disposable reminder copy must never linger in the user's real reminder list once its own tour ends. How: This removes every ONB_TAS_ARR entry's own copy id, a harmless no-op for one never seeded.
+const cleTasFun = ( actStoObj : ActStoTyp ) : void => { // What: Clear Task Function. Why: A disposable reminder copy must never linger in the user's real reminder list once its own tour ends. How: This removes every ONB_TAS_ARR entry's own copy ID, a harmless no-op for one never seeded.
 
 
-	ONB_TAS_ARR.forEach( ( samTasObj ) => actStoObj.delTasFun( tasCopFun( samTasObj.id ) ) ); // What: Remove Task Call. Why: Every seeded copy must be discarded, not just some. How: This removes a task at tasCopFun's own derived id for each ONB_TAS_ARR entry.
+	ONB_TAS_ARR.forEach( ( samTasObj ) => actStoObj.delTasFun( tasCopFun( samTasObj.id ) ) ); // What: Remove Task Call. Why: Every seeded copy must be discarded, not just some. How: This removes a task at tasCopFun's own derived ID for each ONB_TAS_ARR entry.
 
 
 };
@@ -219,7 +219,7 @@ const cleTasFun = ( actStoObj : ActStoTyp ) : void => { // What: Clear Task Func
  *
  * @summary
  * Seeds a disposable copy of every onboarding sample reminder under its own
- * `pt_`-prefixed id, same as sedPicFun does for pickers, so a tour can edit
+ * `pt_`-prefixed ID, same as sedPicFun does for pickers, so a tour can edit
  * and delete real reminders without touching the real hidden samples. Guarded
  * by existence so seeding again can't create duplicate-id reminders. A weekly
  * sample's copy is pinned to today's weekday, the same way the Welcome Tour
@@ -245,17 +245,17 @@ const sedTasFun = ( staAppObj : StaAppTyp, actStoObj : ActStoTyp ) : void => { /
 	ONB_TAS_ARR.forEach( ( samTasObj ) => { // What: Sample Task Object Loop. Why: Every sample reminder's own template needs its own disposable copy. How: This iterates ONB_TAS_ARR, seeding one copy per entry.
 
 
-		const copIdeStr = tasCopFun( samTasObj.id ); // What: Copy Identifier String. Why: This copy's own id must never collide with the real hidden reminder's own id. How: This derives it from samTasObj's own id via tasCopFun.
+		const copIdeStr = tasCopFun( samTasObj.id ); // What: Copy Identifier String. Why: This copy's own ID must never collide with the real hidden reminder's own ID. How: This derives it from samTasObj's own ID via tasCopFun.
 
 
-		if ( staAppObj.tasks.some( ( exiTasObj ) => exiTasObj.id === copIdeStr ) ) return; // What: Existing Copy Guard. Why: Seeding again must not create a duplicate-id reminder. How: This returns early whenever a task with this exact copy id already exists.
+		if ( staAppObj.tasks.some( ( exiTasObj ) => exiTasObj.id === copIdeStr ) ) return; // What: Existing Copy Guard. Why: Seeding again must not create a duplicate-id reminder. How: This returns early whenever a task with this exact copy ID already exists.
 
 
 
 		actStoObj.addTasFun({ // What: Add Task Call. Why: This is the real, interactive disposable copy the Data tour's own Reminders step points at. How: This adds a task under copIdeStr, copying samTasObj's own name and repeat, plus today's weekday when the sample repeats weekly.
 
 
-			id     : copIdeStr,        // What: ID Field. Why: This copy's own id must be copIdeStr, not the real sample's own id, so it can never collide with it. How: This uses the already-derived copIdeStr.
+			id     : copIdeStr,        // What: ID Field. Why: This copy's own ID must be copIdeStr, not the real sample's own ID, so it can never collide with it. How: This uses the already-derived copIdeStr.
 			name   : samTasObj.name,   // What: Name Field. Why: The disposable copy should display with the real sample's own name. How: This copies samTasObj's own name verbatim.
 			repeat : samTasObj.repeat, // What: Repeat Field. Why: The disposable copy must use the same repeat schedule as the real sample. How: This copies samTasObj's own repeat verbatim.
 
@@ -280,7 +280,7 @@ const sedTasFun = ( staAppObj : StaAppTyp, actStoObj : ActStoTyp ) : void => { /
 
 // #region Exports
 
-export { clePicFun, cleTasFun, neeCopFun, sedPicFun, sedTasFun }; // What: Named Exports. Why: These five functions seed and clear the disposable sample copies and say which tours need them. How: This exports the seed, clear, and needs-copies functions by name; the id helpers stay private to this file.
+export { clePicFun, cleTasFun, neeCopFun, sedPicFun, sedTasFun }; // What: Named Exports. Why: These five functions seed and clear the disposable sample copies and say which tours need them. How: This exports the seed, clear, and needs-copies functions by name; the ID helpers stay private to this file.
 
 // #endregion Exports
 

@@ -63,7 +63,7 @@ type DmcProTyp = { desIdeStr? : string, onChange : ( modKeyStr : DatModTyp ) => 
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param props.desIdeStr - Describe Identifier String: The optional id of a
+ * @param props.desIdeStr - Describe Identifier String: The optional ID of a
  *                          note describing the toggle.
  * @param props.onChange  - On Change: Called with the clicked date mode's key.
  * @param props.value     - Value: The schedule's own date mode.

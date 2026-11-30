@@ -36,7 +36,7 @@ import type { StaAppTyp } from '../core/data-model.ts'; // What: State App Type.
  *             lastPicked, easeMin?, easeMax? }
  *   picker: { id, group, name, mode, easeMin, easeMax, threshold }
  *           A picker owns its items: its pool is every item whose own
- *           pickerId matches the picker's own id. group is a label
+ *           pickerId matches the picker's own ID. group is a label
  *           that clusters pickers on Today; name is UI display only.
  *           mode is one of 'random', 'weighted', 'dynamic', 'ease-up',
  *           or 'ease-down'.
@@ -312,7 +312,7 @@ function picWeiFun ( itePooArr : IteRcdTyp[] ) : IteRcdTyp {
 
 
 
-type EasStaTyp = Record< string, { activeItemId : string | null, charge : number } >; // What: Ease State Type. Why: The simulation ends with each Ease Down picker's live item and charge, which the sample data carries into the real state. How: This maps each picker id to its active item id (or null) and charge.
+type EasStaTyp = Record< string, { activeItemId : string | null, charge : number } >; // What: Ease State Type. Why: The simulation ends with each Ease Down picker's live item and charge, which the sample data carries into the real state. How: This maps each picker ID to its active item ID (or null) and charge.
 
 // #region picLogFun
 
@@ -373,7 +373,7 @@ function picLogFun ( allIteArr : IteRcdTyp[], allPicArr : PicRcdTyp[], isaVacFun
 
 
 
-	let seqCouNum = 0; // What: Sequence Count Number. Why: Every row needs its own unique id, and nothing else in this scope tracks that count. How: This starts at 0 and is incremented once per row created below.
+	let seqCouNum = 0; // What: Sequence Count Number. Why: Every row needs its own unique ID, and nothing else in this scope tracks that count. How: This starts at 0 and is incremented once per row created below.
 
 
 
@@ -456,9 +456,9 @@ function picLogFun ( allIteArr : IteRcdTyp[], allPicArr : PicRcdTyp[], isaVacFun
 			eid         : null,                                                                       // What: Entry Identifier. Why: A simulated historical row was never a live Today entry, so it has no entry to reference. How: This is always null for a row built by this simulation.
 			group       : curPicObj.group,                                                            // What: Group. Why: Stats groups rows by their own picker's group. How: This is copied straight from curPicObj's own group.
 			id          : 'pls_' + ( seqCouNum++ ).toString( 36 ),                                    // What: ID. Why: Every row needs its own stable, unique identifier. How: This mints one from a running counter, prefixed 'pls_'.
-			itemId      : curIteObj.id,                                                               // What: Item ID. Why: Every row must record which item it belongs to. How: This is copied straight from curIteObj's own id.
+			itemId      : curIteObj.id,                                                               // What: Item ID. Why: Every row must record which item it belongs to. How: This is copied straight from curIteObj's own ID.
 			itemName    : curIteObj.name,                                                             // What: Item Name. Why: This denormalized copy lets the row survive a later rename or deletion of the item itself. How: This is copied straight from curIteObj's own name.
-			pickerId    : curPicObj.id,                                                               // What: Picker ID. Why: Every row must record which picker it belongs to. How: This is copied straight from curPicObj's own id.
+			pickerId    : curPicObj.id,                                                               // What: Picker ID. Why: Every row must record which picker it belongs to. How: This is copied straight from curPicObj's own ID.
 			pickerName  : curPicObj.name,                                                             // What: Picker Name. Why: This denormalized copy lets the row survive a later rename or deletion of the picker itself. How: This is copied straight from curPicObj's own name.
 			source      : souValStr,                                                                  // What: Source. Why: Stats breaks rows down by how the pick was made. How: This is copied straight from souValStr.
 
@@ -668,7 +668,7 @@ function picLogFun ( allIteArr : IteRcdTyp[], allPicArr : PicRcdTyp[], isaVacFun
 
 
 
-		easStaObj[ curPicObj.id ] = actIteObj ? { activeItemId : actIteObj.id, charge : chrValNum } : { activeItemId : null, charge : 0 }; // What: Ease State Assignment. Why: The caller needs this picker's own final in-progress state, whatever it ended on. How: This records actIteObj's own id and charge, or a fully-released empty state when nothing is active.
+		easStaObj[ curPicObj.id ] = actIteObj ? { activeItemId : actIteObj.id, charge : chrValNum } : { activeItemId : null, charge : 0 }; // What: Ease State Assignment. Why: The caller needs this picker's own final in-progress state, whatever it ended on. How: This records actIteObj's own ID and charge, or a fully-released empty state when nothing is active.
 
 
 	}

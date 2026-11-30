@@ -18,7 +18,7 @@ import { DAT_HEL_ARR  } from '../../help/data-catalog.tsx';         // What: Dat
 import { durMilFun    } from '../../utils/rhythm.ts';               // What: Duration Millisecond Function. Why: Timers that wait on a CSS animation must end with it. How: This returns a duration step's length in milliseconds, matching the stylesheet's own --dur-* tokens.
 import { EntEdiCom    } from '../../ui/entry-editor.tsx';           // What: Entry Editor Component. Why: A picker's own item editor must stay an exact copy of Today's, so this file reuses it rather than a second implementation. How: This is aliased to IteEdiCom and rendered once per open item row.
 import { FilRaiCom    } from '../../ui/filter-rail.tsx';            // What: Filter Rail Component. Why: The Group, Type, and Conditionals filter rows share one labeled pill rail. How: This is rendered once for each of those rows, fed its own entries and actions.
-import { freEdiFun    } from './list-sorting.ts';                   // What: Freeze Edited Function. Why: An item mid-edit must not visually jump position if its own sort key changes underneath it. How: This is called once per picker's item list, given the sorted list and the currently-open item id.
+import { freEdiFun    } from './list-sorting.ts';                   // What: Freeze Edited Function. Why: An item mid-edit must not visually jump position if its own sort key changes underneath it. How: This is called once per picker's item list, given the sorted list and the currently-open item ID.
 import { HelButCom    } from '../../help/button.tsx';               // What: Help Button Component. Why: This tab needs the same help-mode toggle every other tab exposes. How: This is rendered in the header, toggling helOpeBoo.
 import { HelOveCom    } from '../../help/mode.tsx';                 // What: Help Overlay Component. Why: This tab needs the same help-mode badge overlay every other tab exposes. How: This is rendered once, driven by helOpeBoo and DAT_HEL_ARR.
 import { IcoSvgCom    } from '../../ui/icon.tsx';                   // What: Icon SVG Component. Why: Nearly every button and row in this tab needs a recognizable glyph. How: This is rendered throughout TabDatCom.
@@ -28,7 +28,7 @@ import { modDefFun    } from '../../state/new-item.ts';             // What: Mod
 import { ONB_CHE_OBJ  } from '../../state/onboarding-checklist.ts'; // What: Onboarding Checklist Object. Why: Several add/edit controls in this tab must stay disabled while the Welcome Tour's own checklist is still in progress. How: This is called once, as tutProFun, to compute tutProBoo.
 import { PIC_NAM_OBJ  } from '../../core/pickers.ts';               // What: Pickers Namespace Object. Why: An ease-mode picker's item list needs the same fallback ease-band math and defaults the picking engine itself uses. How: This is called for the ease band fallback and day conversions, and read for the engine's own default values.
 import { PicConCom    } from './picker-controls.tsx';               // What: Picker Controls Component. Why: Each picker card's Controls disclosure needs its own how-it-picks/when-it-runs/item-controls body. How: This is rendered inside TabDatCom's picker card whenever that card's Controls disclosure is open.
-import { ranIdeFun    } from '../../utils/random-id.ts';            // What: Random Identifier Function. Why: A new draft picker needs a stable id before it's created. How: This mints a 'pkr_' id.
+import { ranIdeFun    } from '../../utils/random-id.ts';            // What: Random Identifier Function. Why: A new draft picker needs a stable ID before it's created. How: This mints a 'pkr_' ID.
 import { redMotFun    } from '../../utils/motion.ts';               // What: Reduced Motion Function. Why: A user who prefers reduced motion should see this tab's script-driven scrolls and removals happen instantly. How: This is checked before the tab's script-driven animated steps.
 import { RemManCom    } from './reminders-manager.tsx';             // What: Reminder Manager Component. Why: The Reminders section of this tab is a full, separately-maintained editor. How: This is rendered once, in place of a picker card, whenever the Reminders scope is shown.
 import { scrBehFun    } from '../../utils/motion.ts';               // What: Scroll Behavior Function. Why: Script-driven scrolls here should jump instead of glide for a user who prefers reduced motion. How: This is called for each scroll's behavior.
@@ -349,7 +349,7 @@ function CatTogCom ( { colValBoo, disValBoo, kicTexStr, onClick, sumTexStr, touV
 
 
 
-type DatScoTyp = { cliFun : () => void, ideStr? : string, keyStr : string, labStr : string, namStr : string, selBoo : boolean };                           // What: Data Scope Type. Why: The Show row mixes the Conditionals and Reminders boxes with one box per picker, and only a picker box carries a picker id. How: This describes one scope box entry.
+type DatScoTyp = { cliFun : () => void, ideStr? : string, keyStr : string, labStr : string, namStr : string, selBoo : boolean };                           // What: Data Scope Type. Why: The Show row mixes the Conditionals and Reminders boxes with one box per picker, and only a picker box carries a picker ID. How: This describes one scope box entry.
 type SecEntTyp = SorRowTyp & { draBoo? : boolean, kinStr : 'conditionals' | 'picker' | 'reminders', picObj? : PicRcdTyp & { includeInDaily? : boolean } }; // What: Section Entry Type. Why: The Data tab sorts its Conditionals, Reminders, and picker sections together, then renders each by kind, with the draft picker appended last. How: This adds the kind, the picker record, and the draft flag to a sortable row.
 type TdcProTyp = { actStoObj : ActStoTyp, onNavHomFun? : () => void, onNavTabFun? : ( tabIdeStr : string ) => void, staAppObj : StaAppTyp };               // What: Tab-Data-Component Props Type. Why: The Data tab reads and edits the whole app state and can navigate to other tabs. How: This types TabDatCom's props.
 
@@ -391,15 +391,15 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 	const touBusObj = useEmlTouFun();                                                   // What: Tour Bus Object. Why: Several controls below must disable themselves or highlight during specific onboarding tour steps. How: This reads the shared tour event bus's own touPhaStr/touIdeStr/touSteNum fields.
 	const touActBoo = touBusObj.touPhaStr === 'tour';                                   // What: Tour Active Boolean. Why: Every tour-driven flag below only applies while a tour is actually running. How: This checks touBusObj.touPhaStr.
-	const expTouBoo = touActBoo && touBusObj.touIdeStr === 'page-explore_data';         // What: Explore Tour Boolean. Why: The disable flags just below belong to the Data page tour. How: This checks the running tour's id.
-	const ediTouBoo = touActBoo && touBusObj.touIdeStr === 'appfeature-feat_edit_item'; // What: Edit Tour Boolean. Why: The detXxx and hetXxx flags below belong to the Edit Items feature tour. How: This checks the running tour's id.
+	const expTouBoo = touActBoo && touBusObj.touIdeStr === 'page-explore_data';         // What: Explore Tour Boolean. Why: The disable flags just below belong to the Data page tour. How: This checks the running tour's ID.
+	const ediTouBoo = touActBoo && touBusObj.touIdeStr === 'appfeature-feat_edit_item'; // What: Edit Tour Boolean. Why: The detXxx and hetXxx flags below belong to the Edit Items feature tour. How: This checks the running tour's ID.
 	const disGroBoo = expTouBoo && touBusObj.touSteNum === 1;                           // What: Disable Group Boolean. Why: Narrating what the Group filter does is the point of this tour step; letting it actually change would strand a later step's own target. How: This is true only during page-explore_data's own Step 2 (touSteNum index 1).
 	const disShoBoo = expTouBoo && touBusObj.touSteNum === 3;                           // What: Disable Show Boolean. Why: Same reasoning as disGroBoo, for the Show filter row. How: This is true only during page-explore_data's own Step 4 (touSteNum index 3).
 	const disCreBoo = expTouBoo && touBusObj.touSteNum === 6;                           // What: Disable Create Boolean. Why: Step 7 only points at the Create Picker button; actually clicking it would open a whole new draft form the tour knows nothing about and never cleans up. How: This is true only during page-explore_data's own Step 7 (touSteNum index 6).
-	const detPicBoo = ediTouBoo && [ 3, 5, 6 ].includes( touBusObj.touSteNum! );        // What: Disable-Edit-Tour Picker Boolean. Why: Steps 4/6/7 of the "edit your first item" tour all depend on this exact picker staying expanded as their own target. How: This guards the picker header's own collapse toggle during those 3 steps (touSteNum indexes 3, 5, and 6). // What: Non-Null Note. Why: The tour runner publishes its step before its id, so a matched tour id means the step is set. How: The ! tells TypeScript touSteNum is a number here.
-	const detConBoo = ediTouBoo && [ 5, 6 ].includes( touBusObj.touSteNum! );           // What: Disable-Edit-Tour Control Boolean. Why: Steps 6/7 would let the highlighted box balloon to include Controls, which those steps were never about. How: This guards the Controls header's own toggle during those 2 steps (touSteNum indexes 5 and 6). // What: Non-Null Note. Why: The tour runner publishes its step before its id, so a matched tour id means the step is set. How: The ! tells TypeScript touSteNum is a number here.
-	const detIteBoo = ediTouBoo && [ 3, 5, 6 ].includes( touBusObj.touSteNum! );        // What: Disable-Edit-Tour Items Boolean. Why: Collapsing Items during the last 2 of its 3 guarded steps would hide the item rows/Add button those 2 steps depend on. How: This guards the Items header's own toggle during all 3 steps (touSteNum indexes 3, 5, and 6). // What: Non-Null Note. Why: The tour runner publishes its step before its id, so a matched tour id means the step is set. How: The ! tells TypeScript touSteNum is a number here.
-	const detAddBoo = ediTouBoo && [ 5, 6 ].includes( touBusObj.touSteNum! );           // What: Disable-Edit-Tour Add Boolean. Why: Step 6's own body text says this button is disabled for the tutorial, and a brand-new item would shift every row's position out from under its "click any of these" framing. How: This guards the Add button during those 2 steps (touSteNum indexes 5 and 6). // What: Non-Null Note. Why: The tour runner publishes its step before its id, so a matched tour id means the step is set. How: The ! tells TypeScript touSteNum is a number here.
+	const detPicBoo = ediTouBoo && [ 3, 5, 6 ].includes( touBusObj.touSteNum! );        // What: Disable-Edit-Tour Picker Boolean. Why: Steps 4/6/7 of the "edit your first item" tour all depend on this exact picker staying expanded as their own target. How: This guards the picker header's own collapse toggle during those 3 steps (touSteNum indexes 3, 5, and 6). // What: Non-Null Note. Why: The tour runner publishes its step before its ID, so a matched tour ID means the step is set. How: The ! tells TypeScript touSteNum is a number here.
+	const detConBoo = ediTouBoo && [ 5, 6 ].includes( touBusObj.touSteNum! );           // What: Disable-Edit-Tour Control Boolean. Why: Steps 6/7 would let the highlighted box balloon to include Controls, which those steps were never about. How: This guards the Controls header's own toggle during those 2 steps (touSteNum indexes 5 and 6). // What: Non-Null Note. Why: The tour runner publishes its step before its ID, so a matched tour ID means the step is set. How: The ! tells TypeScript touSteNum is a number here.
+	const detIteBoo = ediTouBoo && [ 3, 5, 6 ].includes( touBusObj.touSteNum! );        // What: Disable-Edit-Tour Items Boolean. Why: Collapsing Items during the last 2 of its 3 guarded steps would hide the item rows/Add button those 2 steps depend on. How: This guards the Items header's own toggle during all 3 steps (touSteNum indexes 3, 5, and 6). // What: Non-Null Note. Why: The tour runner publishes its step before its ID, so a matched tour ID means the step is set. How: The ! tells TypeScript touSteNum is a number here.
+	const detAddBoo = ediTouBoo && [ 5, 6 ].includes( touBusObj.touSteNum! );           // What: Disable-Edit-Tour Add Boolean. Why: Step 6's own body text says this button is disabled for the tutorial, and a brand-new item would shift every row's position out from under its "click any of these" framing. How: This guards the Add button during those 2 steps (touSteNum indexes 5 and 6). // What: Non-Null Note. Why: The tour runner publishes its step before its ID, so a matched tour ID means the step is set. How: The ! tells TypeScript touSteNum is a number here.
 	const tutProBoo = ONB_CHE_OBJ.tutProFun( staAppObj );                               // What: Tutorial Progress Boolean. Why: Several add/edit controls must stay disabled until the Welcome Tour's own checklist finishes. How: This calls the shared ONB_CHE_OBJ helper against the whole app state.
 	const hetPicBoo = ediTouBoo && touBusObj.touSteNum === 1;                           // What: Highlight-Edit-Tour Picker Boolean. Why: Step 2 targets every picker's own datCatSec card; a per-element fade (rather than the tour engine's default single-box pulse) is needed to show "any of these" rather than "this one group". How: This is true only during Step 2 (touSteNum index 1), the step that asks for the click it's preparing for.
 	const hetConBoo = ediTouBoo && touBusObj.touSteNum === 2;                           // What: Highlight-Edit-Tour Control Boolean. Why: Step 3 targets a single Controls header. How: This is true only during Step 3 (touSteNum index 2).
@@ -468,7 +468,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 	const [ draIteBoo, setDraIteBoo ] = React.useState( false );                                          // What: Draft Items Boolean And Setter. Why: The draft's own Items section starts closed, unlike a real picker's default-open one, since there's nothing to add to yet. How: This is toggled by the footer's "Add Items" button or the Items section's own header.
 	const [ penAutBoo, setPenAutBoo ] = React.useState( false );                                          // What: Pending Auto Boolean And Setter. Why: The footer's first "Add Items" click should ALSO land straight in a ready-to-type new-item form, but the Items ColDisCom below only starts mounting children one render after draIteBoo flips, so this defers the auto-add by one effect tick. How: This is flagged true by onOpeSecFun and consumed by the effect below.
 
-	const newDraStr = newPicObj ? newPicObj.id : null; // What: New Draft String. Why: Most draft checks only need to know which picker id is the draft. How: This reads the draft picker's own id, or null when there's no draft.
+	const newDraStr = newPicObj ? newPicObj.id : null; // What: New Draft String. Why: Most draft checks only need to know which picker ID is the draft. How: This reads the draft picker's own ID, or null when there's no draft.
 
 	// #endregion Draft Picker State
 
@@ -476,16 +476,16 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 	// #region Item Editor State
 
-	const [ opeIteStr, setOpeIteStr ] = React.useState< string | null >( null );    // What: Open Item String And Setter. Why: Only one picker item across the whole page can be expanded for editing at a time, mirroring the Reminders list. How: This holds whichever item's own id is currently open, or null.
-	const [ insIteStr, setInsIteStr ] = React.useState< string | null >( null );    // What: Insert Item String And Setter. Why: A just-inserted row needs to play its own slide-in entrance exactly once. How: This holds whichever item's own id should currently play that entrance.
+	const [ opeIteStr, setOpeIteStr ] = React.useState< string | null >( null );    // What: Open Item String And Setter. Why: Only one picker item across the whole page can be expanded for editing at a time, mirroring the Reminders list. How: This holds whichever item's own ID is currently open, or null.
+	const [ insIteStr, setInsIteStr ] = React.useState< string | null >( null );    // What: Insert Item String And Setter. Why: A just-inserted row needs to play its own slide-in entrance exactly once. How: This holds whichever item's own ID should currently play that entrance.
 	const [ newIteObj, setNewIteObj ] = React.useState< IteRcdTyp | null >( null ); // What: New Item Object And Setter. Why: A brand-new item stays a local draft, out of the store and storage, until it's kept. How: This holds that item, built with buiIteFun's defaults, or null when none is being added.
 
-	const newIteRef = React.useRef< string | null >( null );                               // What: New Item Reference. Why: A brand-new, not-yet-kept item needs to be tracked so Cancel can discard the whole add instead of keeping it. How: This holds whichever new item's own id was just created, cleared once it's kept or discarded.
+	const newIteRef = React.useRef< string | null >( null );                               // What: New Item Reference. Why: A brand-new, not-yet-kept item needs to be tracked so Cancel can discard the whole add instead of keeping it. How: This holds whichever new item's own ID was just created, cleared once it's kept or discarded.
 	const froIndRef = React.useRef< { ideStr : string, indNum : number } | null >( null ); // What: Frozen Index Reference. Why: freEdiFun needs one shared ref across every picker's own item list (only one item can be open at a time). How: This is passed straight through to freEdiFun below.
 	const preOpeRef = React.useRef< string | null >( null );                               // What: Previous Open Reference. Why: The insert-entrance replay effect below needs to compare against whichever item was open on the PREVIOUS render. How: This starts null and is updated by the effect below on every change.
 
 
-	React.useEffect( () => { // What: Insert Replay Effect. Why: Whenever an item's editor closes (Save, Cancel, delete, or the row's own collapse chevron), it should replay the same insert-entrance treatment a freshly-created row gets, instead of silently snapping into its new sorted position. How: This detects the transition and flags the previously-open item's own id for insIteStr.
+	React.useEffect( () => { // What: Insert Replay Effect. Why: Whenever an item's editor closes (Save, Cancel, delete, or the row's own collapse chevron), it should replay the same insert-entrance treatment a freshly-created row gets, instead of silently snapping into its new sorted position. How: This detects the transition and flags the previously-open item's own ID for insIteStr.
 
 
 		const preIteStr = preOpeRef.current; // What: Previous Item String. Why: Detecting an actual close requires comparing against what was open before this render. How: This reads preOpeRef.current once.
@@ -542,11 +542,11 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 
 
-	const opeIteObj = !opeIteStr // What: Open Item Object. Why: The open row's draft is a copy of the local new item, a stored item, or a draft picker's kept item. How: This resolves the open id to whichever item it names, or null.
+	const opeIteObj = !opeIteStr // What: Open Item Object. Why: The open row's draft is a copy of the local new item, a stored item, or a draft picker's kept item. How: This resolves the open ID to whichever item it names, or null.
 		? null                                                                                              // What: Nothing Open Branch. Why: With no row open there's nothing to copy. How: This is null.
 		: newIteObj && newIteObj.id === opeIteStr                                                           // What: New Item Check. Why: The local new item isn't in the store yet. How: This tests whether it's the open one.
 		? newIteObj                                                                                         // What: New Item Branch. Why: The new item's draft starts from the local item. How: This is newIteObj.
-		: [ ...staAppObj.items, ...draIteArr ].find( ( iteCurObj ) => iteCurObj.id === opeIteStr ) || null; // What: Kept Item Branch. Why: Any other open row is a kept item, in the store or in the draft picker's own items. How: This looks the open id up in both, or null.
+		: [ ...staAppObj.items, ...draIteArr ].find( ( iteCurObj ) => iteCurObj.id === opeIteStr ) || null; // What: Kept Item Branch. Why: Any other open row is a kept item, in the store or in the draft picker's own items. How: This looks the open ID up in both, or null.
 
 
 
@@ -580,7 +580,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 	 * @summary
 	 * Commits the open row's draft, once. A brand-new item is first added to
 	 * its picker (the store, or a draft picker's own local items) with the
-	 * same id and defaults its draft started from, so the draft's changes then
+	 * same ID and defaults its draft started from, so the draft's changes then
 	 * apply to it like any other item's. Does nothing when no row is open or
 	 * this exact draft was already committed or cancelled.
 	 *
@@ -607,12 +607,12 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 		hanDraRef.current = draIteObj; // What: Handled Draft Mark. Why: Any later close of this same draft must not commit it twice. How: This records the draft being committed.
 
 
-		if ( newIteObj && newIteObj.id === draIteObj.id ) { // What: New Item Guard. Why: A brand-new item has to exist in the store before its edits can apply. How: This adds it under its own id and clears the local new item.
+		if ( newIteObj && newIteObj.id === draIteObj.id ) { // What: New Item Guard. Why: A brand-new item has to exist in the store before its edits can apply. How: This adds it under its own ID and clears the local new item.
 
 
 			if ( draPicBoo ) setDraIteArr( ( preIteArr ) => [ ...preIteArr, newIteObj ] ); // What: Draft Picker Add Branch. Why: A draft picker's new item joins its local items, not the store. How: This appends the new item to draIteArr.
 
-			else actStoObj.addIteFun( newIteObj.pickerId, newIteObj.name, newIteObj.id ); // What: Store Add Branch. Why: Any other new item joins its picker in the store. How: This adds it with the name and id its draft started from.
+			else actStoObj.addIteFun( newIteObj.pickerId, newIteObj.name, newIteObj.id ); // What: Store Add Branch. Why: Any other new item joins its picker in the store. How: This adds it with the name and ID its draft started from.
 
 
 
@@ -689,7 +689,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 	// #region Picker Removal
 
 	const [ rmvHeiNum, setRmvHeiNum ] = React.useState( 0 );                     // What: Removing Height Number And Setter. Why: A deleted picker's open card can be any height, so its collapse needs its real height as the starting ceiling. How: delPicFun measures the card just before flagging it, and the card passes this to its keyframes as --cat-rmv-hei.
-	const [ rmvPicStr, setRmvPicStr ] = React.useState< string | null >( null ); // What: Removing Picker String And Setter. Why: A deleted picker's own card needs to finish its collapse+fade-out animation before actually being removed. How: This holds whichever picker's own id is currently mid-removal-animation.
+	const [ rmvPicStr, setRmvPicStr ] = React.useState< string | null >( null ); // What: Removing Picker String And Setter. Why: A deleted picker's own card needs to finish its collapse+fade-out animation before actually being removed. How: This holds whichever picker's own ID is currently mid-removal-animation.
 
 
 
@@ -706,7 +706,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 	 *
 	 * @author z4nta0 <https://github.com/z4nta0>
 	 *
-	 * @param picIdeStr - Picker Identifier String: The id of the picker to
+	 * @param picIdeStr - Picker Identifier String: The ID of the picker to
 	 *                    delete.
 	 *
 	 * @returns This function does not return anything.
@@ -725,7 +725,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 
 
-		const catCurEle = document.querySelector( `[data-element-name-hook~="datCatSec"][data-picker-row-identifier="${ picIdeStr }"]` ); // What: Category Current Element. Why: The card's real height has to be read before its removal animation starts. How: This finds the picker's card by its hook and picker id.
+		const catCurEle = document.querySelector( `[data-element-name-hook~="datCatSec"][data-picker-row-identifier="${ picIdeStr }"]` ); // What: Category Current Element. Why: The card's real height has to be read before its removal animation starts. How: This finds the picker's card by its hook and picker ID.
 
 
 		setRmvHeiNum( catCurEle ? catCurEle.getBoundingClientRect().height : 0 ); // What: Removing Height Set Call. Why: The collapse should start from the card's real height, open or closed. How: This stores the card's measured height, or 0 when it can't be found, which leaves the keyframes on their fallback.
@@ -761,14 +761,14 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 		const buiIteObj = buiIteFun( newPicObj!, draIteArr, 'New item' ); // What: Built Item Object. Why: The draft's first item starts as a local draft with the same defaults the store would give it. How: This builds an item named 'New item' for the draft picker. // What: Non-Null Note. Why: newDraStr is only set while a draft picker exists, and the guard above returned without one. How: The ! tells TypeScript newPicObj is set here.
 
 
-		newIteRef.current = buiIteObj.id; // What: New Item Mark. Why: Cancel must discard this exact item rather than keep it. How: This flags its id as the brand-new, not-yet-kept item.
+		newIteRef.current = buiIteObj.id; // What: New Item Mark. Why: Cancel must discard this exact item rather than keep it. How: This flags its ID as the brand-new, not-yet-kept item.
 
 
 		setNewIteObj( buiIteObj ); // What: New Item Set Call. Why: The row renders from this local item until it's kept. How: This stores buiIteObj in newIteObj.
 
-		setInsIteStr( buiIteObj.id ); // What: Insert Item Set Call. Why: The freshly-created row should play the slide-in entrance. How: This sets insIteStr to the new id.
+		setInsIteStr( buiIteObj.id ); // What: Insert Item Set Call. Why: The freshly-created row should play the slide-in entrance. How: This sets insIteStr to the new ID.
 
-		setOpeIteStr( buiIteObj.id ); // What: Open Item Set Call. Why: The freshly-created item's own editor should open immediately. How: This sets opeIteStr to the new id.
+		setOpeIteStr( buiIteObj.id ); // What: Open Item Set Call. Why: The freshly-created item's own editor should open immediately. How: This sets opeIteStr to the new ID.
 
 
 	}, [ draIteArr, newDraStr, newPicObj, penAutBoo ] ); // What: Effect Dependency Array. Why: This needs to act only once the one-shot flag is set, from the draft as it stands then. How: penAutBoo is the flag this effect's own guard is built around, while draIteArr, newDraStr, and newPicObj are the draft the new item is built from, so a re-run they cause returns at that guard unless the auto-add is pending.
@@ -855,7 +855,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 			easeMax         : 20,                                            // What: Ease Maximum. Why: The picker-level drift band is only its items' fallback span. How: This is addPicFun's own default, 20.
 			easeMin         : 10,                                            // What: Ease Minimum. Why: The picker-level drift band is only its items' fallback span. How: This is addPicFun's own default, 10.
 			group           : filGroStr !== 'all' ? filGroStr : '',          // What: Group. Why: An active Group filter pre-fills the group. How: This uses filGroStr unless it's 'all'.
-			id              : ranIdeFun( 'pkr_' ),                           // What: ID. Why: The draft's card and its items need a stable id, kept when the picker is created. How: This mints a random 'pkr_' id.
+			id              : ranIdeFun( 'pkr_' ),                           // What: ID. Why: The draft's card and its items need a stable ID, kept when the picker is created. How: This mints a random 'pkr_' ID.
 			includeInDaily  : true,                                          // What: Include In Daily. Why: A new picker joins the daily generator unless told otherwise. How: This is true.
 			mode            : isaReaBoo ? filTypStr as ModNamTyp : 'random', // What: Mode. Why: An active Type filter pre-fills the mode when it's a real picker mode. How: This uses filTypStr when isaReaBoo, otherwise 'random'. // What: Type Assertion Note. Why: filTypStr is a plain filter string. How: It's read as a mode name only once isaReaBoo has confirmed it is one.
 			name            : '',                                            // What: Name. Why: The draft's name is typed in its own card. How: This starts empty.
@@ -943,7 +943,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 	 * Creates the in-progress draft picker, together with its items, in one
 	 * addPicFun call. An item row still open inside the draft is kept with it,
 	 * and a pending Fill all charges every item to the picker's threshold
-	 * first. The picker keeps the id its draft and items already use, then the
+	 * first. The picker keeps the ID its draft and items already use, then the
 	 * draft state is cleared.
 	 *
 	 * @author z4nta0 <https://github.com/z4nta0>
@@ -968,7 +968,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 		// #region Final Item Build
 
 		const draExiBoo = !!draIteObj;                       // What: Draft Existing Boolean. Why: Only an open row has a draft that could still need keeping. How: This is true whenever an item row is open.
-		const draInsBoo = draIteObj?.pickerId === newDraStr; // What: Draft Inside Boolean. Why: Only a row inside the draft picker belongs to this save. How: This compares the open draft's pickerId with the draft picker's id, safely false with no open row.
+		const draInsBoo = draIteObj?.pickerId === newDraStr; // What: Draft Inside Boolean. Why: Only a row inside the draft picker belongs to this save. How: This compares the open draft's pickerId with the draft picker's ID, safely false with no open row.
 		const draUnhBoo = hanDraRef.current !== draIteObj;   // What: Draft Unhandled Boolean. Why: A draft already folded in by the row's own close must not be kept twice. How: This checks the open draft isn't the one hanDraRef already handled.
 
 		const opeDraBoo = draExiBoo && draInsBoo && draUnhBoo; // What: Open Draft Boolean. Why: An item row still open inside the draft keeps its edits along with the picker. How: This is true when the open row's unhandled draft belongs to the draft picker.
@@ -999,10 +999,10 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 
 
-		actStoObj.addPicFun({ // What: Add Picker Call. Why: This is the moment the draft picker and its items actually join the app. How: This creates them with the draft's own fields, ids included.
+		actStoObj.addPicFun({ // What: Add Picker Call. Why: This is the moment the draft picker and its items actually join the app. How: This creates them with the draft's own fields, IDs included.
 
 
-			...picArgObj, // What: Picker Argument Spread. Why: Every field the Controls draft holds carries over, its id included. How: This spreads picArgObj.
+			...picArgObj, // What: Picker Argument Spread. Why: Every field the Controls draft holds carries over, its ID included. How: This spreads picArgObj.
 
 			items : finIteArr,            // What: Items. Why: The picker is created together with its items. How: This passes finIteArr.
 			name  : picArgObj.name.trim() // What: Name. Why: A created picker never keeps stray spaces around its name. How: This trims the draft's name.
@@ -1305,7 +1305,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 			const ownIteArr = staAppObj.items.filter( ( iteCurObj ) => iteCurObj.pickerId === picCurObj.id ); // What: Owned Item Array. Why: Both fields below depend on this exact picker's own items. How: This filters the whole app's items down to just this picker's own.
 
 
-			picMetMap.set( picCurObj.id, { // What: Map Set Call. Why: This picker's own computed metadata needs to be recorded under its own id. How: This sets couNum to the item count, and actBoo false only when every item (and there's at least one) is on vacation.
+			picMetMap.set( picCurObj.id, { // What: Map Set Call. Why: This picker's own computed metadata needs to be recorded under its own ID. How: This sets couNum to the item count, and actBoo false only when every item (and there's at least one) is on vacation.
 
 
 				actBoo : !( ownIteArr.length > 0 && ownIteArr.every( ( iteCurObj ) => iteCurObj.vacation ) ), // What: Active Boolean. Why: The Active sort treats a picker whose every item is on vacation as inactive. How: This is false only when there are items and all of them are on vacation.
@@ -1498,14 +1498,14 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 						>{ /* What: Brand Mark SVG Element. Why: This draws the small square "Ease My Life" logo mark, matching the Today/Stats headers (currentColor to accent, grid lines to the accent tint) so every tab reads as one product. How: This is a fixed-viewBox icon composed of a grid, a rounded-square badge outline, and a clipped glyph path. */ }
 
 
-							<defs>{ /* What: Clip Defs Element. Why: An SVG clipPath can only be applied via a defined, referenced id, not inline. How: This holds the one clipPath definition the glyph path below references. */ }
+							<defs>{ /* What: Clip Defs Element. Why: An SVG clipPath can only be applied via a defined, referenced ID, not inline. How: This holds the one clipPath definition the glyph path below references. */ }
 
 
 								<clipPath
 									id='braMarCli--dat'
 
 									clipPathUnits='userSpaceOnUse'
-								>{ /* What: Badge Clippath Element. Why: The glyph path's own curves slightly overshoot the rounded-square badge and need to be masked to it. How: This defines a rounded-square clip region, given a unique id so it can be referenced via url(#...). */ }
+								>{ /* What: Badge Clippath Element. Why: The glyph path's own curves slightly overshoot the rounded-square badge and need to be masked to it. How: This defines a rounded-square clip region, given a unique ID so it can be referenced via url(#...). */ }
 
 
 									<rect
@@ -1665,7 +1665,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 								cliFun : () => setFilTypStr( modCurStr ),                                                               // What: Click Function. Why: Clicking the pill applies this type filter. How: This sets filTypStr to modCurStr.
 								couNum : allPicArr.filter( ( picCurObj ) => picCurObj.mode === modCurStr && !picCurObj.hidden ).length, // What: Count Number. Why: The pill shows how many visible pickers use this mode. How: This counts non-hidden pickers with a matching mode.
-								keyStr : modCurStr,                                                                                     // What: Key String. Why: React needs a stable key per pill. How: This is the mode id.
+								keyStr : modCurStr,                                                                                     // What: Key String. Why: React needs a stable key per pill. How: This is the mode ID.
 								namStr : SED_NAM_OBJ.MOD_DEF_OBJ[ modCurStr ].labStr,                                                   // What: Name String. Why: The pill shows the mode's display name. How: This reads the mode's label.
 								selBoo : filTypStr === modCurStr                                                                        // What: Selected Boolean. Why: The active pill is highlighted. How: This checks filTypStr against the mode.
 
@@ -1740,13 +1740,13 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 						allCouNum={ allPicArr.length }
 						allSelBoo={ filConStr === 'all' }
-						entIteArr={ [ ...conIteArr ].sort( ( conOneObj, conTwoObj ) => conOneObj.name.localeCompare( conTwoObj.name ) ).map( ( conCurObj ) => ( { // What: Conditional Entry Map. Why: One pill is needed per existing conditional, alphabetical. How: This maps the sorted list to one entry each, keyed by its own id.
+						entIteArr={ [ ...conIteArr ].sort( ( conOneObj, conTwoObj ) => conOneObj.name.localeCompare( conTwoObj.name ) ).map( ( conCurObj ) => ( { // What: Conditional Entry Map. Why: One pill is needed per existing conditional, alphabetical. How: This maps the sorted list to one entry each, keyed by its own ID.
 
 
 							couNum : conCouFun( conCurObj.id ),  // What: Count Number. Why: Every conditional pill needs its own live usage count. How: This calls conCouFun for conCurObj.id.
-							keyStr : conCurObj.id,               // What: Key String. Why: React needs a stable key per pill. How: This is the conditional's id.
+							keyStr : conCurObj.id,               // What: Key String. Why: React needs a stable key per pill. How: This is the conditional's ID.
 							namStr : conCurObj.name,             // What: Name String. Why: Every conditional pill needs its own visible label. How: This is the conditional's name.
-							selBoo : filConStr === conCurObj.id, // What: Selected Boolean. Why: The active pill is highlighted. How: This checks filConStr against the conditional's id.
+							selBoo : filConStr === conCurObj.id, // What: Selected Boolean. Why: The active pill is highlighted. How: This checks filConStr against the conditional's ID.
 
 							cliFun : () => { // What: Click Function. Why: Picking a conditional pill switches the list to that conditional alone. How: This sets the conditional filter and resets the group and type filters.
 
@@ -1850,12 +1850,12 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 							...visPicArr.map( ( picCurObj ) => ( { // What: Picker Boxes Spread. Why: Every visible picker gets its own box. How: This maps visPicArr to one entry each.
 
 
-								cliFun : () => selScoFun( picCurObj.id ),                  // What: Click Function. Why: Clicking the box selects this picker's scope. How: This calls selScoFun with the picker's id.
-								ideStr : picCurObj.id,                                     // What: Identifier String. Why: The tour finds a picker's box by its data-picker-row-identifier. How: This is the picker's id.
-								keyStr : picCurObj.id,                                     // What: Key String. Why: React needs a stable key per box. How: This is the picker's id.
+								cliFun : () => selScoFun( picCurObj.id ),                  // What: Click Function. Why: Clicking the box selects this picker's scope. How: This calls selScoFun with the picker's ID.
+								ideStr : picCurObj.id,                                     // What: Identifier String. Why: The tour finds a picker's box by its data-picker-row-identifier. How: This is the picker's ID.
+								keyStr : picCurObj.id,                                     // What: Key String. Why: React needs a stable key per box. How: This is the picker's ID.
 								labStr : SED_NAM_OBJ.MOD_DEF_OBJ[ picCurObj.mode ].labStr, // What: Label String. Why: The box's second line names the picker's mode. How: This reads the mode's label.
 								namStr : picCurObj.name,                                   // What: Name String. Why: The box shows the picker's name. How: This reads picCurObj.name.
-								selBoo : curScoStr === picCurObj.id                        // What: Selected Boolean. Why: The active box is highlighted. How: This checks curScoStr against the picker's id.
+								selBoo : curScoStr === picCurObj.id                        // What: Selected Boolean. Why: The active box is highlighted. How: This checks curScoStr against the picker's ID.
 
 
 							} ) )
@@ -2021,7 +2021,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 					const newOpeBoo = newIteRef.current === opeIteStr;                               // What: New Open Boolean. Why: The open item must be the brand-new one. How: This compares newIteRef to opeIteStr.
 					const opeSetBoo = opeIteStr != null;                                             // What: Open Set Boolean. Why: Some item has to be open for a new one to be in progress. How: This checks opeIteStr isn't null.
-					const ownOpeBoo = picIteArr.some( ( iteCurObj ) => iteCurObj.id === opeIteStr ); // What: Own Open Boolean. Why: The new item must belong to this picker. How: This checks picIteArr for the open id.
+					const ownOpeBoo = picIteArr.some( ( iteCurObj ) => iteCurObj.id === opeIteStr ); // What: Own Open Boolean. Why: The new item must belong to this picker. How: This checks picIteArr for the open ID.
 
 					const ownNewBoo = opeSetBoo && newOpeBoo && ownOpeBoo; // What: Own New Boolean. Why: PicConCom's footer must know when this picker has an unsaved new item open. How: This ANDs the 3 checks above.
 
@@ -2031,7 +2031,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 					// #region Item Sorting
 
-					const iteSorStr = staAppObj.ui?.dataSort?.[ picCurObj.id ] || 'name-asc';              // What: Item Sort String. Why: Every picker's own item list needs its own persisted sort choice. How: This reads staAppObj.ui.dataSort at this picker's own id, falling back to 'name-asc'.
+					const iteSorStr = staAppObj.ui?.dataSort?.[ picCurObj.id ] || 'name-asc';              // What: Item Sort String. Why: Every picker's own item list needs its own persisted sort choice. How: This reads staAppObj.ui.dataSort at this picker's own ID, falling back to 'name-asc'.
 					const falEasObj = isaEasBoo ? PIC_NAM_OBJ.aveEasFun( picIteArr, picCurObj.id ) : null; // What: Fallback Ease Object. Why: An item with no ease band of its own falls back to the same average the picking engine itself uses. How: This is computed once per card, shared by both the sort entries and every item row below.
 
 
@@ -2083,14 +2083,14 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 						const buiIteObj = buiIteFun( picCurObj, picIteArr, 'New item' ); // What: Built Item Object. Why: A new item starts as a local draft with the same defaults the store would give it. How: This builds an item named 'New item' for picCurObj from its current items.
 
 
-						newIteRef.current = buiIteObj.id; // What: New Item Mark. Why: Cancel must discard this exact item rather than keep it. How: This flags its id as the brand-new, not-yet-kept item.
+						newIteRef.current = buiIteObj.id; // What: New Item Mark. Why: Cancel must discard this exact item rather than keep it. How: This flags its ID as the brand-new, not-yet-kept item.
 
 
 						setNewIteObj( buiIteObj ); // What: New Item Set Call. Why: The row renders from this local item until it's kept. How: This stores buiIteObj in newIteObj.
 
-						setInsIteStr( buiIteObj.id ); // What: Insert Item Set Call. Why: The freshly-created row should play the slide-in entrance. How: This sets insIteStr to the new id.
+						setInsIteStr( buiIteObj.id ); // What: Insert Item Set Call. Why: The freshly-created row should play the slide-in entrance. How: This sets insIteStr to the new ID.
 
-						setOpeIteStr( buiIteObj.id ); // What: Open Item Set Call. Why: The freshly-created item's own editor should open immediately. How: This sets opeIteStr to the new id.
+						setOpeIteStr( buiIteObj.id ); // What: Open Item Set Call. Why: The freshly-created item's own editor should open immediately. How: This sets opeIteStr to the new ID.
 
 
 					};
@@ -2109,7 +2109,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 					 *
 					 * @author z4nta0 <https://github.com/z4nta0>
 					 *
-					 * @param iteIdeStr - Item Identifier String: The id of the
+					 * @param iteIdeStr - Item Identifier String: The ID of the
 					 *                    item whose row is closing.
 					 *
 					 * @returns This function does not return anything.
@@ -2305,7 +2305,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 											} ) ) );
 
-											else actStoObj.togVacFun( picCurObj.id, 'picker' ); // What: Store Toggle Branch. Why: This is the actual vacation toggle for a stored picker. How: This calls togVacFun with the picker's id and kind.
+											else actStoObj.togVacFun( picCurObj.id, 'picker' ); // What: Store Toggle Branch. Why: This is the actual vacation toggle for a stored picker. How: This calls togVacFun with the picker's ID and kind.
 
 
 										} }
@@ -2617,7 +2617,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 																	keeIteFun(); // What: Keep Item Call. Why: The row giving way keeps its edits. How: This calls keeIteFun, which does nothing when no row is open.
 
-																	setOpeIteStr( iteCurObj.id ); // What: Open Item Set Call. Why: This row's own editor opens. How: This sets opeIteStr to this item's id.
+																	setOpeIteStr( iteCurObj.id ); // What: Open Item Set Call. Why: This row's own editor opens. How: This sets opeIteStr to this item's ID.
 
 
 																} }
@@ -2710,7 +2710,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 
 																		const delActObj = isaDraBoo ? draActObj : actStoObj; // What: Delete Actions Object. Why: A draft picker's item is removed from draIteArr, any other from the store. How: This picks draActObj inside the draft card, else actStoObj.
-																		const rmvIdeStr = iteCurObj.id;                      // What: Remove Identifier String. Why: The (possibly deferred) removal below needs a stable copy of this item's own id. How: This reads iteCurObj.id once.
+																		const rmvIdeStr = iteCurObj.id;                      // What: Remove Identifier String. Why: The (possibly deferred) removal below needs a stable copy of this item's own ID. How: This reads iteCurObj.id once.
 
 
 

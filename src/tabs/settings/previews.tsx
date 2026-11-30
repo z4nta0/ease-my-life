@@ -68,7 +68,7 @@ import { PicStrCom } from '../../ui/picker-strip.tsx'; // What: Picker Strip Com
  *
  * - `id` (String): ID is PicStrCom's own required identifier field
  *   for this mock candidate, compared against the picked candidate's
- *   own id to find its row/position.
+ *   own ID to find its row/position.
  *
  * - `name` (String): Name is the mock candidate's own display text,
  *   rendered as this row's visible label inside PicStrCom.

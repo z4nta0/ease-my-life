@@ -98,42 +98,42 @@ type ActStoTyp = { // What: Action Store Type. Why: Every tab changes state only
 
 
 	addConFun : ( conArgObj : Partial< ConRcdTyp > ) => void;                                             // What: Add Conditional Function. Why: The Data tab creates day-off gates. How: This takes the authoring form's fields.
-	addEntFun : ( picIdeStr : string, iteIdeStr : string, penArgObj? : EntPenTyp | null ) => void;        // What: Add Entry Function. Why: The Pickers tab sends a chosen item to Today. How: This takes the picker and item ids and the pick's staged consequences, if computed.
+	addEntFun : ( picIdeStr : string, iteIdeStr : string, penArgObj? : EntPenTyp | null ) => void;        // What: Add Entry Function. Why: The Pickers tab sends a chosen item to Today. How: This takes the picker and item IDs and the pick's staged consequences, if computed.
 	addHolFun : ( holArgObj : { day : number, month : number, name : string } ) => void;                  // What: Add Holiday Function. Why: A user can add their own holidays. How: This takes the holiday's day, month, and name.
-	addIteFun : ( picIdeStr : string, newNamStr : string, optIdeStr? : string ) => void;                  // What: Add Item Function. Why: A picker's pool gains new items. How: This takes the picker id, the item's name, and an optional id to use.
-	addPicFun : ( picArgObj : PicForTyp ) => string;                                                      // What: Add Picker Function. Why: The Add-Picker flow creates a picker, its items, and any new conditional at once. How: This takes the form's fields and returns the picker's id.
+	addIteFun : ( picIdeStr : string, newNamStr : string, optIdeStr? : string ) => void;                  // What: Add Item Function. Why: A picker's pool gains new items. How: This takes the picker ID, the item's name, and an optional ID to use.
+	addPicFun : ( picArgObj : PicForTyp ) => string;                                                      // What: Add Picker Function. Why: The Add-Picker flow creates a picker, its items, and any new conditional at once. How: This takes the form's fields and returns the picker's ID.
 	addTasFun : ( tasArgObj : TasArgTyp ) => void;                                                        // What: Add Task Function. Why: Reminders are created from the editors and the tours. How: This takes the reminder's fields.
 	cleEntFun : () => void;                                                                               // What: Clear Entries Function. Why: The Welcome Tour backs up to its Generate step. How: This takes nothing.
 	daiModFun : ( daiModStr : string ) => void;                                                           // What: Daily Mode Function. Why: The daily list can generate automatically or on request. How: This takes 'auto' or 'manual'.
-	daiPicFun : ( picIdeArr : string[] ) => void;                                                         // What: Daily Pickers Function. Why: The user chooses which pickers join the daily list. How: This takes their ids.
+	daiPicFun : ( picIdeArr : string[] ) => void;                                                         // What: Daily Pickers Function. Why: The user chooses which pickers join the daily list. How: This takes their IDs.
 	daiTimFun : ( runTimStr : string ) => void;                                                           // What: Daily Time Function. Why: The automatic run happens at a chosen time. How: This takes it as 'HH:MM'.
-	delConFun : ( conIdeStr : string ) => void;                                                           // What: Delete Conditional Function. Why: Conditionals can be deleted. How: This takes the conditional's id.
-	delHolFun : ( tarIdeStr : string ) => void;                                                           // What: Delete Holiday Function. Why: A user's own holidays can be removed. How: This takes the holiday's id.
-	delIteFun : ( tarIdeStr : string ) => void;                                                           // What: Delete Item Function. Why: Items can be deleted. How: This takes the item's id.
-	delPicFun : ( picIdeStr : string ) => void;                                                           // What: Delete Picker Function. Why: Pickers can be deleted with their items. How: This takes the picker's id.
-	delTasFun : ( tarIdeStr : string ) => void;                                                           // What: Delete Task Function. Why: Reminders can be deleted. How: This takes the reminder's id.
-	filPicFun : ( picIdeStr : string ) => void;                                                           // What: Fill Picker Function. Why: Fill and Refill bring a picker's items back to full charge. How: This takes the picker's id.
+	delConFun : ( conIdeStr : string ) => void;                                                           // What: Delete Conditional Function. Why: Conditionals can be deleted. How: This takes the conditional's ID.
+	delHolFun : ( tarIdeStr : string ) => void;                                                           // What: Delete Holiday Function. Why: A user's own holidays can be removed. How: This takes the holiday's ID.
+	delIteFun : ( tarIdeStr : string ) => void;                                                           // What: Delete Item Function. Why: Items can be deleted. How: This takes the item's ID.
+	delPicFun : ( picIdeStr : string ) => void;                                                           // What: Delete Picker Function. Why: Pickers can be deleted with their items. How: This takes the picker's ID.
+	delTasFun : ( tarIdeStr : string ) => void;                                                           // What: Delete Task Function. Why: Reminders can be deleted. How: This takes the reminder's ID.
+	filPicFun : ( picIdeStr : string ) => void;                                                           // What: Fill Picker Function. Why: Fill and Refill bring a picker's items back to full charge. How: This takes the picker's ID.
 	finCheFun : ( donValBoo? : boolean ) => void;                                                         // What: Finish Checklist Function. Why: The setup checklist ends with its Generate card. How: This takes whether it's finished, true by default.
 	impDatFun : ( impRawObj : RawSavTyp ) => void;                                                        // What: Import Data Function. Why: Settings imports a backup file. How: This takes the parsed file, of any age.
 	marGenFun : () => void;                                                                               // What: Mark Generated Function. Why: Generating stamps the time and snapshots values for the Day Log. How: This takes nothing.
-	movIteFun : ( tarIdeStr : string ) => void;                                                           // What: Move Item Function. Why: A just-saved item lands at the bottom of its picker's list. How: This takes the item's id.
+	movIteFun : ( tarIdeStr : string ) => void;                                                           // What: Move Item Function. Why: A just-saved item lands at the bottom of its picker's list. How: This takes the item's ID.
 	renCusFun : ( theModStr : string, newNamStr : string ) => void;                                       // What: Rename Custom Function. Why: A custom theme can be renamed. How: This takes 'light' or 'dark' and the new name.
 	renGroFun : ( oldNamStr : string, rawNamStr : string ) => void;                                       // What: Rename Group Function. Why: A group can be renamed everywhere at once. How: This takes the current name and the new one as typed.
-	renIteFun : ( tarIdeStr : string, newNamStr : string ) => void;                                       // What: Rename Item Function. Why: Items can be renamed. How: This takes the item's id and the name as typed.
-	renPicFun : ( picIdeStr : string, newNamStr : string ) => void;                                       // What: Rename Picker Function. Why: Pickers can be renamed. How: This takes the picker's id and the name as typed.
-	renTasFun : ( tarIdeStr : string, newNamStr : string ) => void;                                       // What: Rename Task Function. Why: Reminders can be renamed. How: This takes the reminder's id and the name as typed.
+	renIteFun : ( tarIdeStr : string, newNamStr : string ) => void;                                       // What: Rename Item Function. Why: Items can be renamed. How: This takes the item's ID and the name as typed.
+	renPicFun : ( picIdeStr : string, newNamStr : string ) => void;                                       // What: Rename Picker Function. Why: Pickers can be renamed. How: This takes the picker's ID and the name as typed.
+	renTasFun : ( tarIdeStr : string, newNamStr : string ) => void;                                       // What: Rename Task Function. Why: Reminders can be renamed. How: This takes the reminder's ID and the name as typed.
 	renTouFun : ( rawNamStr : string ) => void;                                                           // What: Rename Tours Function. Why: The Page Tours group can be renamed. How: This takes the name as typed.
 	reoGroFun : ( ordGroArr : string[] ) => void;                                                         // What: Reorder Groups Function. Why: Edit Mode saves a new group order. How: This takes the group names in order.
-	reoPicFun : ( groNamStr : string, picIdeArr : string[] ) => void;                                     // What: Reorder Pickers Function. Why: Edit Mode saves a new picker order within a group. How: This takes the group name and its picker ids in order.
+	reoPicFun : ( groNamStr : string, picIdeArr : string[] ) => void;                                     // What: Reorder Pickers Function. Why: Edit Mode saves a new picker order within a group. How: This takes the group name and its picker IDs in order.
 	resConFun : () => ConRcdTyp[] | null;                                                                 // What: Resolve Conditionals Function. Why: Generating first settles which day-off gates are active. How: This takes nothing and returns the resolved conditionals, or null when the state updater has not run yet.
-	savEdiFun : ( picIdeStr : string, picArgObj : PicForTyp ) => void;                                    // What: Save Edit Function. Why: The Pickers tab's Edit saves a picker's details in place. How: This takes the picker's id and the form's fields.
+	savEdiFun : ( picIdeStr : string, picArgObj : PicForTyp ) => void;                                    // What: Save Edit Function. Why: The Pickers tab's Edit saves a picker's details in place. How: This takes the picker's ID and the form's fields.
 	sedHisFun : ( hisLogObj : Pick< StaAppTyp, 'pickLog' | 'reminderLog' | 'reminderSkipLog' > ) => void; // What: Seed History Function. Why: The tours seed a year of sample history into Stats. How: This takes the three hydrated logs.
 	setAniFun : ( picAniStr : string ) => void;                                                           // What: Set Animation Function. Why: The user picks the pick-reveal animation. How: This takes its name.
-	setCarFun : ( iteIdeStr : string, patValObj : { status : CheStaTyp } | null ) => void;                // What: Set Card Function. Why: Each checklist card is resolved or reopened. How: This takes the card's id and its resolution, or null to reopen it.
+	setCarFun : ( iteIdeStr : string, patValObj : { status : CheStaTyp } | null ) => void;                // What: Set Card Function. Why: Each checklist card is resolved or reopened. How: This takes the card's ID and its resolution, or null to reopen it.
 	setCelFun : ( celStyStr : string ) => void;                                                           // What: Set Celebration Function. Why: The user picks the completion celebration. How: This takes its name.
 	setCusFun : ( theModStr : string, cusColObj : Pick< CusPalTyp, 'accent' | 'bg' | 'text' > ) => void;  // What: Set Custom Function. Why: A custom theme's colors can be saved. How: This takes 'light' or 'dark' and the three colors.
 	setEntFun : ( lisEntArr : EntDesTyp[], optArgObj? : { resBoo? : boolean } ) => void;                  // What: Set Entries Function. Why: Generating rebuilds the Today list. How: This takes the new entries and whether to reset the streak claim.
-	setFeaFun : ( iteIdeStr : string, patValObj : { status : CheStaTyp } | null ) => void;                // What: Set Feature Function. Why: Each App Features tutorial is resolved or reopened. How: This takes the feature's id and its resolution, or null to reopen it.
+	setFeaFun : ( iteIdeStr : string, patValObj : { status : CheStaTyp } | null ) => void;                // What: Set Feature Function. Why: Each App Features tutorial is resolved or reopened. How: This takes the feature's ID and its resolution, or null to reopen it.
 	setOnbFun : ( patValObj : Partial< OnbStaTyp > ) => void;                                             // What: Set Onboarding Function. Why: The tours flip individual onboarding flags. How: This takes the flags to change.
 	setOptFun : ( tasTypStr : RemKinTyp, optKeyStr : keyof RemClaTyp, optValBoo : boolean ) => void;      // What: Set Option Function. Why: Each reminder class has its own switches. How: This takes the class, the switch, and its new value.
 	setOrdFun : ( ordGroArr : string[], ordPicObj : Record< string, string[] > ) => void;                 // What: Set Order Function. Why: Edit Mode's Cancel restores both orders at once. How: This takes the group order and each group's picker order.
@@ -141,19 +141,19 @@ type ActStoTyp = { // What: Action Store Type. Why: Every tab changes state only
 	setSorFun : ( sorScoStr : string, sorKeyStr : string ) => void;                                       // What: Set Sort Function. Why: Each Data tab list keeps its chosen sort. How: This takes the list's key and the sort key.
 	setSysFun : ( autSysBoo : boolean ) => void;                                                          // What: Set System Function. Why: The theme can follow the device's light or dark mode. How: This takes whether it should.
 	setTheFun : ( theKeyStr : string ) => void;                                                           // What: Set Theme Function. Why: The user picks a theme. How: This takes its key.
-	setWeiFun : ( tarIdeStr : string, weiValNum : number ) => void;                                       // What: Set Weight Function. Why: The Data tab sets an item's weight directly. How: This takes the item's id and its new weight.
-	skiEntFun : ( entIdeStr : string ) => void;                                                           // What: Skip Entry Function. Why: A Today entry can be skipped. How: This takes the entry's id.
-	skiTasFun : ( tarIdeStr : string, untIsoStr : string ) => void;                                       // What: Skip Task Function. Why: A reminder can be skipped until its next eligible day. How: This takes the reminder's id and that day as YYYY-MM-DD.
-	swaIteFun : ( entIdeStr : string, iteIdeStr : string, penArgObj : EntPenTyp ) => void;                // What: Swap Item Function. Why: Re-roll swaps the item a Today entry shows. How: This takes the entry's id, the new item's id, and its staged consequences.
+	setWeiFun : ( tarIdeStr : string, weiValNum : number ) => void;                                       // What: Set Weight Function. Why: The Data tab sets an item's weight directly. How: This takes the item's ID and its new weight.
+	skiEntFun : ( entIdeStr : string ) => void;                                                           // What: Skip Entry Function. Why: A Today entry can be skipped. How: This takes the entry's ID.
+	skiTasFun : ( tarIdeStr : string, untIsoStr : string ) => void;                                       // What: Skip Task Function. Why: A reminder can be skipped until its next eligible day. How: This takes the reminder's ID and that day as YYYY-MM-DD.
+	swaIteFun : ( entIdeStr : string, iteIdeStr : string, penArgObj : EntPenTyp ) => void;                // What: Swap Item Function. Why: Re-roll swaps the item a Today entry shows. How: This takes the entry's ID, the new item's ID, and its staged consequences.
 	togColFun : ( secIdeStr : string, defColBoo? : boolean ) => void;                                     // What: Toggle Collapsed Function. Why: The Data tab's sections stay open or closed as left. How: This takes the section's key and its default, false unless given.
-	togDonFun : ( entIdeStr : string ) => void;                                                           // What: Toggle Done Function. Why: Checking a Today entry applies or reverts its consequences. How: This takes the entry's id.
+	togDonFun : ( entIdeStr : string ) => void;                                                           // What: Toggle Done Function. Why: Checking a Today entry applies or reverts its consequences. How: This takes the entry's ID.
 	togHolFun : ( holKeyStr : string ) => void;                                                           // What: Toggle Holiday Function. Why: Each built-in holiday can be switched off and on. How: This takes its key.
-	togTasFun : ( tarIdeStr : string ) => void;                                                           // What: Toggle Task Function. Why: Checking a reminder updates its log and the streak. How: This takes the reminder's id.
-	togVacFun : ( tarIdeStr : string, tarKinStr : string ) => void;                                       // What: Toggle Vacation Function. Why: Items can be set inactive one at a time or by picker. How: This takes the id and 'item', or anything else for every item of that picker.
-	updConFun : ( conIdeStr : string, patValObj : Partial< ConRcdTyp > ) => void;                         // What: Update Conditional Function. Why: A conditional's fields can be patched. How: This takes its id and the fields to change.
-	updIteFun : ( tarIdeStr : string, patValObj : Partial< IteRcdTyp > ) => void;                         // What: Update Item Function. Why: An item's fields can be patched. How: This takes its id and the fields to change.
-	updPicFun : ( picIdeStr : string, patValObj : Partial< PicRcdTyp > ) => void;                         // What: Update Picker Function. Why: A picker's fields can be patched. How: This takes its id and the fields to change.
-	updTasFun : ( tarIdeStr : string, patValObj : Partial< TasRcdTyp > ) => void;                         // What: Update Task Function. Why: A reminder's fields can be patched. How: This takes its id and the fields to change.
+	togTasFun : ( tarIdeStr : string ) => void;                                                           // What: Toggle Task Function. Why: Checking a reminder updates its log and the streak. How: This takes the reminder's ID.
+	togVacFun : ( tarIdeStr : string, tarKinStr : string ) => void;                                       // What: Toggle Vacation Function. Why: Items can be set inactive one at a time or by picker. How: This takes the ID and 'item', or anything else for every item of that picker.
+	updConFun : ( conIdeStr : string, patValObj : Partial< ConRcdTyp > ) => void;                         // What: Update Conditional Function. Why: A conditional's fields can be patched. How: This takes its ID and the fields to change.
+	updIteFun : ( tarIdeStr : string, patValObj : Partial< IteRcdTyp > ) => void;                         // What: Update Item Function. Why: An item's fields can be patched. How: This takes its ID and the fields to change.
+	updPicFun : ( picIdeStr : string, patValObj : Partial< PicRcdTyp > ) => void;                         // What: Update Picker Function. Why: A picker's fields can be patched. How: This takes its ID and the fields to change.
+	updTasFun : ( tarIdeStr : string, patValObj : Partial< TasRcdTyp > ) => void;                         // What: Update Task Function. Why: A reminder's fields can be patched. How: This takes its ID and the fields to change.
 	wipAppFun : () => Promise< void >;                                                                    // What: Wipe App Function. Why: Settings can delete all data. How: This takes nothing and settles once storage is cleared.
 
 
@@ -180,7 +180,7 @@ type ActStoTyp = { // What: Action Store Type. Why: Every tab changes state only
  *
  * @param staAppObj - State App Object: The app state to read.
  *
- * @returns The section id to collapsed flag map.
+ * @returns The section ID to collapsed flag map.
  *
  * @example
  * ```ts
@@ -346,7 +346,7 @@ function loaStaFun () {
  *
  * @summary
  * Builds the full record for a conditional authored inline in the picker
- * form, minting its fresh id and filling every field the form left out with
+ * form, minting its fresh ID and filling every field the form left out with
  * its default. Ease Down starts fully charged and triggered. It returns null
  * when the form authored no conditional.
  *
@@ -438,7 +438,7 @@ function stkSynFun ( curStaObj : StaAppTyp, entArgArr : TodEntTyp[], tasArgArr :
 
 	// #region Streak Eligibility
 
-	const hidPicSet = new Set( ( curStaObj.pickers || [] ).filter( ( curPicObj ) => curPicObj.hidden ).map( ( curPicObj ) => curPicObj.id ) ); // What: Hidden Picker Set. Why: The visible-entries filter below needs fast membership checks against every hidden picker's own id. How: This collects the id of every picker whose own hidden flag is true.
+	const hidPicSet = new Set( ( curStaObj.pickers || [] ).filter( ( curPicObj ) => curPicObj.hidden ).map( ( curPicObj ) => curPicObj.id ) ); // What: Hidden Picker Set. Why: The visible-entries filter below needs fast membership checks against every hidden picker's own ID. How: This collects the ID of every picker whose own hidden flag is true.
 	const visEntArr = ( entArgArr || [] ).filter( ( curEntObj ) => !curEntObj.pickerId || !hidPicSet.has( curEntObj.pickerId ) );              // What: Visible Entry Array. Why: An entry belonging to a hidden picker must not count toward, or block, the streak. How: This keeps every entry with no pickerId at all, or whose pickerId isn't in hidPicSet.
 	const curAncObj = TAS_NAM_OBJ.ancDatFun( curStaObj.today && curStaObj.today.generatedAt );                                                 // What: Current Anchor Object. Why: Reminder eligibility below must be pinned to the last generation's own day, not live "now". How: This calls TAS_NAM_OBJ.ancDatFun with today's own generatedAt.
 	const visTasArr = TAS_NAM_OBJ.visTodFun( tasArgArr, curStaObj.reminderOpts, curStaObj.holidays, curAncObj );                               // What: Visible Task Array. Why: Only a reminder actually shown today can participate in the streak at all. How: This calls TAS_NAM_OBJ.visTodFun with curAncObj as the anchor.
@@ -1270,7 +1270,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 					chargedToday : false,                                                                                        // What: Charged Today. Why: A brand-new conditional hasn't charged yet today, so its per-day charge guard starts clear. How: This is false.
 					easeMax      : conArgObj.easeMax ?? PIC_NAM_OBJ.DEF_EAS_OBJ.easeMax,                                         // What: Ease Maximum. Why: An ease-mode conditional needs the upper end of its own drift band. How: This reads conArgObj.easeMax, defaulting to the pickers' default band, DEF_EAS_OBJ.
 					easeMin      : conArgObj.easeMin ?? PIC_NAM_OBJ.DEF_EAS_OBJ.easeMin,                                         // What: Ease Minimum. Why: An ease-mode conditional needs the lower end of its own drift band. How: This reads conArgObj.easeMin, defaulting to the pickers' default band, DEF_EAS_OBJ.
-					id           : conArgObj.id || ranIdeFun( 'cnd_' ),                                                          // What: ID. Why: Every conditional needs a stable id pickers can link to. How: This uses conArgObj.id when given, else mints a random 'cnd_' id.
+					id           : conArgObj.id || ranIdeFun( 'cnd_' ),                                                          // What: ID. Why: Every conditional needs a stable ID pickers can link to. How: This uses conArgObj.id when given, else mints a random 'cnd_' ID.
 					mode         : conArgObj.mode || 'ease-up',                                                                  // What: Mode. Why: The mode decides how this conditional rolls or charges each day. How: This reads conArgObj.mode, defaulting to 'ease-up'.
 					name         : conArgObj.name || 'Conditional',                                                              // What: Name. Why: The conditional needs a display name across the Data tab and its own day-off card. How: This reads conArgObj.name, defaulting to 'Conditional'.
 					oddsPct      : conArgObj.oddsPct ?? CON_NAM_OBJ.DEF_ODD_NUM,                                                 // What: Odds Percent. Why: A probability-mode conditional needs its own daily firing odds. How: This reads conArgObj.oddsPct, defaulting to CON_NAM_OBJ.DEF_ODD_NUM.
@@ -1302,7 +1302,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 		 * @summary
 		 * Deletes a conditional and detaches it from every picker it gated, by
 		 * nulling each such picker's own conditionalId, so nothing is left
-		 * pointing at an id that no longer exists.
+		 * pointing at an ID that no longer exists.
 		 *
 		 * @author z4nta0 <https://github.com/z4nta0>
 		 *
@@ -1318,12 +1318,12 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 		 *
 		*/
 
-		delConFun : ( conIdeStr ) => setAppStaObj( ( curStaObj ) => ( { // What: Delete Conditional Function. Why: Deleting a conditional must also detach it from every picker that was gated by it, so nothing references a now-gone id. How: This filters the conditional out, and nulls conditionalId on every picker that pointed at it.
+		delConFun : ( conIdeStr ) => setAppStaObj( ( curStaObj ) => ( { // What: Delete Conditional Function. Why: Deleting a conditional must also detach it from every picker that was gated by it, so nothing references a now-gone ID. How: This filters the conditional out, and nulls conditionalId on every picker that pointed at it.
 
 
 			...curStaObj, // What: Current State Spread. Why: Every field this action doesn't touch must carry over unchanged. How: This spreads curStaObj before the overrides below.
 
-			conditionals : ( curStaObj.conditionals || [] ).filter( ( curConObj ) => curConObj.id !== conIdeStr ),                                              // What: Conditionals. Why: The deleted conditional must actually be gone from state. How: This filters out the one whose own id matches conIdeStr.
+			conditionals : ( curStaObj.conditionals || [] ).filter( ( curConObj ) => curConObj.id !== conIdeStr ),                                              // What: Conditionals. Why: The deleted conditional must actually be gone from state. How: This filters out the one whose own ID matches conIdeStr.
 			pickers      : curStaObj.pickers.map( ( curPicObj ) => curPicObj.conditionalId === conIdeStr ? { ...curPicObj, conditionalId : null } : curPicObj ) // What: Pickers. Why: No picker may keep pointing at a conditional that no longer exists. How: This nulls conditionalId on every picker that pointed at conIdeStr.
 
 
@@ -1369,7 +1369,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 
 				const patIdeObj = CON_NAM_OBJ.resDayFun( curStaObj.conditionals || [] );                                                       // What: Patch Identifier Object. Why: CON_NAM_OBJ itself decides each conditional's own per-day patch (or none). How: This calls CON_NAM_OBJ.resDayFun with curStaObj's own conditionals.
-				const nexConArr = ( curStaObj.conditionals || [] ).map( ( curConObj ) => ( { ...curConObj, ...patIdeObj[ curConObj.id ] } ) ); // What: Next Conditionals Array. Why: Every conditional gets its own matching patch (if any) merged on. How: This maps every conditional, spreading in patIdeObj's own entry for its id.
+				const nexConArr = ( curStaObj.conditionals || [] ).map( ( curConObj ) => ( { ...curConObj, ...patIdeObj[ curConObj.id ] } ) ); // What: Next Conditionals Array. Why: Every conditional gets its own matching patch (if any) merged on. How: This maps every conditional, spreading in patIdeObj's own entry for its ID.
 
 
 				resConArr = nexConArr; // What: Resolved Array Capture. Why: The outer resConArr must be set from inside this updater, the only place nexConArr actually exists. How: This assigns nexConArr onto the closed-over resConArr.
@@ -1392,12 +1392,12 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 
 
-		updConFun : ( conIdeStr, patValObj ) => setAppStaObj( ( curStaObj ) => ( { // What: Update Conditional Function. Why: One existing conditional's fields must be patched in place, without touching any other. How: This merges patValObj onto the one conditional whose own id matches conIdeStr.
+		updConFun : ( conIdeStr, patValObj ) => setAppStaObj( ( curStaObj ) => ( { // What: Update Conditional Function. Why: One existing conditional's fields must be patched in place, without touching any other. How: This merges patValObj onto the one conditional whose own ID matches conIdeStr.
 
 
 			...curStaObj, // What: Current State Spread. Why: Every field this action doesn't touch must carry over unchanged. How: This spreads curStaObj before the overrides below.
 
-			conditionals : ( curStaObj.conditionals || [] ).map( ( curConObj ) => curConObj.id === conIdeStr ? { ...curConObj, ...patValObj } : curConObj ) // What: Conditionals. Why: Only the one matching conditional changes. How: This merges patValObj onto the conditional whose own id matches conIdeStr, leaving every other one as-is.
+			conditionals : ( curStaObj.conditionals || [] ).map( ( curConObj ) => curConObj.id === conIdeStr ? { ...curConObj, ...patValObj } : curConObj ) // What: Conditionals. Why: Only the one matching conditional changes. How: This merges patValObj onto the conditional whose own ID matches conIdeStr, leaving every other one as-is.
 
 
 		} ) ),
@@ -1469,19 +1469,19 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 		 *
 		*/
 
-		marGenFun : () => setAppStaObj( ( curStaObj ) => { // What: Mark Generated Function. Why: This stamps the generation time AND snapshots every item's/conditional's own value at that moment, so the Day Log can show "value at generation, then after". Today-only: overwritten on each Regenerate; values are done-gated so the live values only diverge from this snapshot once entries are completed. How: This builds a genLog of {items, conds} keyed by id, alongside a fresh generatedAt.
+		marGenFun : () => setAppStaObj( ( curStaObj ) => { // What: Mark Generated Function. Why: This stamps the generation time AND snapshots every item's/conditional's own value at that moment, so the Day Log can show "value at generation, then after". Today-only: overwritten on each Regenerate; values are done-gated so the live values only diverge from this snapshot once entries are completed. How: This builds a genLog of {items, conds} keyed by ID, alongside a fresh generatedAt.
 
 
-			const iteValObj : Record< string, number > = {}; // What: Item Values Object. Why: The Day Log needs every item's own value AS OF right now, keyed by id. How: This starts empty and is filled by the loop below.
+			const iteValObj : Record< string, number > = {}; // What: Item Values Object. Why: The Day Log needs every item's own value AS OF right now, keyed by ID. How: This starts empty and is filled by the loop below.
 
 
-			( curStaObj.items || [] ).forEach( ( curIteObj ) => { iteValObj[ curIteObj.id ] = curIteObj.value; } ); // What: Item Value Fill. Why: Every item's own current value must be captured before anything changes it. How: This writes each item's value under its own id.
+			( curStaObj.items || [] ).forEach( ( curIteObj ) => { iteValObj[ curIteObj.id ] = curIteObj.value; } ); // What: Item Value Fill. Why: Every item's own current value must be captured before anything changes it. How: This writes each item's value under its own ID.
 
 
-			const conValObj : Record< string, Partial< ConRcdTyp > > = {}; // What: Conditional Values Object. Why: The Day Log needs every conditional's own value/triggered state AS OF right now, keyed by id. How: This starts empty and is filled by the loop below.
+			const conValObj : Record< string, Partial< ConRcdTyp > > = {}; // What: Conditional Values Object. Why: The Day Log needs every conditional's own value/triggered state AS OF right now, keyed by ID. How: This starts empty and is filled by the loop below.
 
 
-			( curStaObj.conditionals || [] ).forEach( ( curConObj ) => { conValObj[ curConObj.id ] = { triggered : curConObj.triggered, value : curConObj.value }; } ); // What: Conditional Value Fill. Why: Every conditional's own current value and triggered flag must be captured before anything changes them. How: This writes a { value, triggered } pair under each conditional's own id.
+			( curStaObj.conditionals || [] ).forEach( ( curConObj ) => { conValObj[ curConObj.id ] = { triggered : curConObj.triggered, value : curConObj.value }; } ); // What: Conditional Value Fill. Why: Every conditional's own current value and triggered flag must be captured before anything changes them. How: This writes a { value, triggered } pair under each conditional's own ID.
 
 
 
@@ -1515,7 +1515,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 		// #region Data Tab UI
 
-		setSorFun : ( sorScoStr, sorKeyStr ) => setAppStaObj( ( curStaObj ) => ( { // What: Set Sort Function. Why: This is the Data tab's own persisted sort preference; sorScoStr is 'sections' (the top-level Conditionals/Reminders/picker card order) or a picker id/'conditionals'/'reminders' (that section's own item-list order). How: This writes sorKeyStr onto ui.dataSort[sorScoStr].
+		setSorFun : ( sorScoStr, sorKeyStr ) => setAppStaObj( ( curStaObj ) => ( { // What: Set Sort Function. Why: This is the Data tab's own persisted sort preference; sorScoStr is 'sections' (the top-level Conditionals/Reminders/picker card order) or a picker ID/'conditionals'/'reminders' (that section's own item-list order). How: This writes sorKeyStr onto ui.dataSort[sorScoStr].
 
 
 			...curStaObj, // What: Current State Spread. Why: Every field this action doesn't touch must carry over unchanged. How: This spreads curStaObj before the overrides below.
@@ -1644,7 +1644,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 				const exiIdeArr = nexPioObj[ nexNamStr ] || []; // What: Existing Identifier Array. Why: A MERGE must append oldNamStr's own order onto whatever nexNamStr already had, not overwrite it. How: This reads nexPioObj's own current entry for nexNamStr, defaulting to empty.
 
 
-				nexPioObj[ nexNamStr ] = exiIdeArr.concat( nexPioObj[ oldNamStr ].filter( ( curIdeStr ) => !exiIdeArr.includes( curIdeStr ) ) ); // What: Merged Order Write. Why: Every id from oldNamStr's own order must join nexNamStr's own, without duplicating one already present. How: This concatenates exiIdeArr with oldNamStr's own order filtered to non-duplicates.
+				nexPioObj[ nexNamStr ] = exiIdeArr.concat( nexPioObj[ oldNamStr ].filter( ( curIdeStr ) => !exiIdeArr.includes( curIdeStr ) ) ); // What: Merged Order Write. Why: Every ID from oldNamStr's own order must join nexNamStr's own, without duplicating one already present. How: This concatenates exiIdeArr with oldNamStr's own order filtered to non-duplicates.
 
 				delete nexPioObj[ oldNamStr ]; // What: Old Key Drop. Why: oldNamStr no longer exists as a group, so its own pickerOrder key must be removed entirely. How: This deletes nexPioObj's own oldNamStr key.
 
@@ -1725,16 +1725,16 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 		 *
 		*/
 
-		addHolFun : ( { day : dayValNum, month : monValNum, name : holNamStr } ) => setAppStaObj( ( curStaObj ) => { // What: Add Holiday Function. Why: A user's own hand-entered holiday needs its own fresh id before it can be appended. How: This appends a new row to holidays.custom.
+		addHolFun : ( { day : dayValNum, month : monValNum, name : holNamStr } ) => setAppStaObj( ( curStaObj ) => { // What: Add Holiday Function. Why: A user's own hand-entered holiday needs its own fresh ID before it can be appended. How: This appends a new row to holidays.custom.
 
 
 			const curHolObj = HOL_NAM_OBJ.resStaFun( curStaObj.holidays ); // What: Current Holidays Object. Why: The append below needs a real holidays shape even for state that predates this field. How: This reads curStaObj's own holidays, falling back to HOL_NAM_OBJ's own default state.
 
-			const newHolObj = { // What: New Holiday Object. Why: This is the actual custom-holiday row being added. How: This bundles a fresh id with holNamStr/monValNum/dayValNum.
+			const newHolObj = { // What: New Holiday Object. Why: This is the actual custom-holiday row being added. How: This bundles a fresh ID with holNamStr/monValNum/dayValNum.
 
 
 				day   : dayValNum,            // What: Day. Why: The holiday recurs on this day of the month every year. How: This is dayValNum.
-				id    : ranIdeFun( 'h_', 5 ), // What: ID. Why: A custom holiday must be removable by its own unique id. How: This mints a random 'h_' id.
+				id    : ranIdeFun( 'h_', 5 ), // What: ID. Why: A custom holiday must be removable by its own unique ID. How: This mints a random 'h_' ID.
 				month : monValNum,            // What: Month. Why: The holiday recurs in this month every year. How: This is monValNum.
 				name  : holNamStr             // What: Name. Why: The holiday list shows the user's own name for it. How: This is holNamStr.
 
@@ -1768,7 +1768,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 
 
-		delHolFun : ( tarIdeStr ) => setAppStaObj( ( curStaObj ) => { // What: Delete Holiday Function. Why: A user's own hand-entered holiday must be removable by its own id. How: This filters holidays.custom down to every entry but the matching one.
+		delHolFun : ( tarIdeStr ) => setAppStaObj( ( curStaObj ) => { // What: Delete Holiday Function. Why: A user's own hand-entered holiday must be removable by its own ID. How: This filters holidays.custom down to every entry but the matching one.
 
 
 			const curHolObj = HOL_NAM_OBJ.resStaFun( curStaObj.holidays ); // What: Current Holidays Object. Why: The filter below needs a real holidays shape even for state that predates this field. How: This reads curStaObj's own holidays, falling back to HOL_NAM_OBJ's own default state.
@@ -1785,7 +1785,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 					...curHolObj, // What: Current Holidays Spread. Why: Every other holidays field must carry over unchanged. How: This spreads curHolObj before the override below.
 
-					custom : ( curHolObj.custom || [] ).filter( ( curCusObj ) => curCusObj.id !== tarIdeStr ) // What: Custom. Why: The deleted custom holiday must be gone. How: This filters out the one whose own id matches tarIdeStr, defaulting to [].
+					custom : ( curHolObj.custom || [] ).filter( ( curCusObj ) => curCusObj.id !== tarIdeStr ) // What: Custom. Why: The deleted custom holiday must be gone. How: This filters out the one whose own ID matches tarIdeStr, defaulting to [].
 
 
 				}
@@ -1851,7 +1851,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 		 * @param picIdeStr - Picker Identifier String: The picker gaining the
 		 *                    item.
 		 * @param newNamStr - New Name String: The item's name.
-		 * @param optIdeStr - Optional Identifier String: An id to use instead
+		 * @param optIdeStr - Optional Identifier String: An ID to use instead
 		 *                    of minting a random one.
 		 *
 		 * @returns This function does not return anything.
@@ -1866,7 +1866,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 		addIteFun : ( picIdeStr, newNamStr, optIdeStr ) => setAppStaObj( ( curStaObj ) => { // What: Add Item Function. Why: A picker's own pool needs a way to gain a brand-new item with sensible mode-specific defaults. How: This builds the item with buiIteFun from the picker and its existing items, then puts it first in the global items array.
 
 
-			const curPicObj = curStaObj.pickers.find( ( picFinObj ) => picFinObj.id === picIdeStr ) || { id : picIdeStr }; // What: Current Picker Object. Why: The new item's defaults depend on its picker's type and threshold. How: This looks the picker up, falling back to a bare id so a missing one still yields a plain item.
+			const curPicObj = curStaObj.pickers.find( ( picFinObj ) => picFinObj.id === picIdeStr ) || { id : picIdeStr }; // What: Current Picker Object. Why: The new item's defaults depend on its picker's type and threshold. How: This looks the picker up, falling back to a bare ID so a missing one still yields a plain item.
 			const sibIteArr = curStaObj.items.filter( ( curIteObj ) => curIteObj.pickerId === picIdeStr );                 // What: Sibling Item Array. Why: The name de-duplication and the ease-down weight averaging need the picker's existing items. How: This filters the items owned by picIdeStr.
 
 
@@ -2086,7 +2086,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 			 *
 			 * @param picArgArr - Picker Argument Array: {@link nexPicArr}
 			 * @param iteArgArr - Item Argument Array: {@link nexIteArr}
-			 * @param iteIdeArr - Item Identifier Array: The ids of the items
+			 * @param iteIdeArr - Item Identifier Array: The IDs of the items
 			 *                    to check for an abandoned streak.
 			 *
 			 * @returns The patched { items, pickers }.
@@ -2105,13 +2105,13 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 				let nexIteArr = iteArgArr; // What: Next Item Array. Why: The loop below folds its own patch onto this on each iteration that actually finds a match. How: This starts at iteArgArr, the items passed in.
 
 
-				for ( const cuiIdeStr of iteIdeArr ) { // What: Abandon Loop. Why: Every touched item id must be checked for whether it's currently some ease-down picker's own in-progress item. How: This iterates iteIdeArr, patching nexPicArr/nexIteArr only for a genuine match.
+				for ( const cuiIdeStr of iteIdeArr ) { // What: Abandon Loop. Why: Every touched item ID must be checked for whether it's currently some ease-down picker's own in-progress item. How: This iterates iteIdeArr, patching nexPicArr/nexIteArr only for a genuine match.
 
 
 					const curPicObj = nexPicArr.find( ( picFinObj ) => picFinObj.mode === 'ease-down' && picFinObj.activeItemId === cuiIdeStr ); // What: Current Picker Object And Guard. Why: Only an ease-down picker currently working down exactly this item needs anything abandoned. How: This looks for a picker whose own mode is 'ease-down' and activeItemId matches cuiIdeStr.
 
 
-					if ( !curPicObj ) continue; // What: No-Match Skip Guard. Why: An item not currently in progress for any picker needs nothing abandoned. How: This skips to the next id when curPicObj wasn't found.
+					if ( !curPicObj ) continue; // What: No-Match Skip Guard. Why: An item not currently in progress for any picker needs nothing abandoned. How: This skips to the next ID when curPicObj wasn't found.
 
 
 
@@ -2267,7 +2267,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 		 * @summary
 		 * Adds a statically-scheduled reminder to the front of the list, or,
 		 * when tasArgObj.replaceId is given, replaces that existing task in
-		 * place (same id), mirroring addPicFun's own replaceId. A new reminder
+		 * place (same ID), mirroring addPicFun's own replaceId. A new reminder
 		 * due today reopens a fully done day, so the streak is reconciled
 		 * through stkSynFun.
 		 *
@@ -2289,8 +2289,8 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 
 			const newTasObj = TAS_NAM_OBJ.defTasFun( tasArgObj );                                                                                                // What: New Task Object. Why: TAS_NAM_OBJ itself owns the real default shape for a brand-new task. How: This calls TAS_NAM_OBJ.defTasFun with the given tasArgObj.
-			const tasIdeStr = tasArgObj.replaceId || newTasObj.id;                                                                                               // What: Task Identifier String. Why: A replace keeps the existing id alive; a fresh add uses the one TAS_NAM_OBJ.defTasFun just minted. How: This prefers tasArgObj.replaceId, else newTasObj's own id.
-			const finTasObj = { ...newTasObj, id : tasIdeStr };                                                                                                  // What: Final Task Object. Why: The task actually written must carry tasIdeStr, not necessarily newTasObj's own freshly-minted one. How: This spreads newTasObj with id overridden.
+			const tasIdeStr = tasArgObj.replaceId || newTasObj.id;                                                                                               // What: Task Identifier String. Why: A replace keeps the existing ID alive; a fresh add uses the one TAS_NAM_OBJ.defTasFun just minted. How: This prefers tasArgObj.replaceId, else newTasObj's own ID.
+			const finTasObj = { ...newTasObj, id : tasIdeStr };                                                                                                  // What: Final Task Object. Why: The task actually written must carry tasIdeStr, not necessarily newTasObj's own freshly-minted one. How: This spreads newTasObj with ID overridden.
 			const sibNamArr = curStaObj.tasks.filter( ( curTasObj ) => curTasObj.id !== tasIdeStr && !curTasObj.hidden ).map( ( curTasObj ) => curTasObj.name ); // What: Sibling Name Array. Why: The de-duplication below must exclude both this task itself and every hidden (invisible) reminder. How: This filters curStaObj.tasks down to visible siblings, then maps to their own names.
 
 			const namTasObj = { // What: Named Task Object. Why: The task actually written must carry its own de-duplicated name. How: This spreads finTasObj with name replaced by uniNamFun's own result.
@@ -2303,7 +2303,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 			};
 
-			const nexTasArr = tasArgObj.replaceId // What: Next Task Array. Why: A replace updates the one matching task in place; a fresh add prepends the new one. How: This maps in namTasObj for the matching id when tasArgObj.replaceId was given, else prepends namTasObj.
+			const nexTasArr = tasArgObj.replaceId // What: Next Task Array. Why: A replace updates the one matching task in place; a fresh add prepends the new one. How: This maps in namTasObj for the matching ID when tasArgObj.replaceId was given, else prepends namTasObj.
 				? curStaObj.tasks.map( ( curTasObj ) => curTasObj.id === tasIdeStr ? namTasObj : curTasObj ) // What: Replace Branch. Why: An existing task keeps its own place in the list. How: This swaps namTasObj in for the matching task.
 				: [ namTasObj, ...curStaObj.tasks ];                                                         // What: Add Branch. Why: A brand-new task goes first in the list. How: This prepends namTasObj.
 
@@ -2458,7 +2458,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 
 					name      : curTasObj.name,                                           // What: Name. Why: The skip row keeps the reminder's own name, denormalized so history survives a later rename or delete. How: This is curTasObj.name.
-					rowId     : ranIdeFun( 'rs_', 7 ),                                    // What: Row ID. Why: Every log row needs its own unique id. How: This mints a random 'rs_' id.
+					rowId     : ranIdeFun( 'rs_', 7 ),                                    // What: Row ID. Why: Every log row needs its own unique ID. How: This mints a random 'rs_' ID.
 					skippedAt : new Date().toISOString(),                                 // What: Skipped At. Why: Stats needs the exact moment of the skip. How: This stamps the current time as an ISO string.
 					taskId    : tarIdeStr,                                                // What: Task ID. Why: The row must point back at the reminder it belongs to. How: This is tarIdeStr.
 					type      : TAS_NAM_OBJ.isaReuFun( curTasObj ) ? 'recurring' : 'once' // What: Type. Why: Stats tallies skips separately for one-time and recurring reminders. How: This is 'recurring' when TAS_NAM_OBJ.isaReuFun says so, else 'once'.
@@ -2476,7 +2476,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 				...curStaObj, // What: Current State Spread. Why: Every field this action doesn't touch must carry over unchanged. How: This spreads curStaObj before the overrides below.
 
-				reminderSkipLog : [ ...( curStaObj.reminderSkipLog || [] ), ...skiRowArr ],                                                                // What: Reminder Skip Log. Why: Stats needs a row for every skip. How: This appends skiRowArr (empty for a stale id) to the existing log.
+				reminderSkipLog : [ ...( curStaObj.reminderSkipLog || [] ), ...skiRowArr ],                                                                // What: Reminder Skip Log. Why: Stats needs a row for every skip. How: This appends skiRowArr (empty for a stale ID) to the existing log.
 				tasks           : curStaObj.tasks.map( ( tasMapObj ) => tasMapObj.id === tarIdeStr ? { ...tasMapObj, skipUntil : untIsoStr } : tasMapObj ) // What: Tasks. Why: The skipped reminder must stay hidden until its own next eligible day. How: This writes untIsoStr as skipUntil on the task matching tarIdeStr.
 
 
@@ -2564,7 +2564,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 						completedAt : new Date().toISOString(),                                 // What: Completed At. Why: Stats needs the exact moment of the completion. How: This stamps the current time as an ISO string.
 						name        : curTasObj.name,                                           // What: Name. Why: The row keeps the reminder's own name, denormalized so history survives a later rename or delete. How: This is curTasObj.name.
-						rowId       : ranIdeFun( 'rl_', 7 ),                                    // What: Row ID. Why: Every log row needs its own unique id. How: This mints a random 'rl_' id.
+						rowId       : ranIdeFun( 'rl_', 7 ),                                    // What: Row ID. Why: Every log row needs its own unique ID. How: This mints a random 'rl_' ID.
 						taskId      : tarIdeStr,                                                // What: Task ID. Why: The row must point back at the reminder it belongs to. How: This is tarIdeStr.
 						type        : TAS_NAM_OBJ.isaReuFun( curTasObj ) ? 'recurring' : 'once' // What: Type. Why: Stats tallies completions separately for one-time and recurring reminders. How: This is 'recurring' when TAS_NAM_OBJ.isaReuFun says so, else 'once'.
 
@@ -2603,7 +2603,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 
 
-		updTasFun : ( tarIdeStr, patValObj ) => setAppStaObj( ( curStaObj ) => ( { // What: Update Task Function. Why: This patches one existing task's own fields in place, without touching any other. How: This merges patValObj onto the one task whose own id matches tarIdeStr.
+		updTasFun : ( tarIdeStr, patValObj ) => setAppStaObj( ( curStaObj ) => ( { // What: Update Task Function. Why: This patches one existing task's own fields in place, without touching any other. How: This merges patValObj onto the one task whose own ID matches tarIdeStr.
 
 
 			...curStaObj, // What: Current State Spread. Why: Every field this action doesn't touch must carry over unchanged. How: This spreads curStaObj before the overrides below.
@@ -2802,17 +2802,17 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 		 * ease modes each item carries its OWN drift band; the picker-level
 		 * easeMin/easeMax is just a fallback span. Initial drift value depends
 		 * on mode: ease-down items start "charged" at the threshold, else 0.
-		 * replaceId updates THIS existing picker in place (same id) instead of
-		 * appending a new one; keeping the id alive means the pick log and the
+		 * replaceId updates THIS existing picker in place (same ID) instead of
+		 * appending a new one; keeping the ID alive means the pick log and the
 		 * daily generator's membership keep pointing at it. Returns the new
-		 * (or reused) picker id.
+		 * (or reused) picker ID.
 		 *
 		 * @author z4nta0 <https://github.com/z4nta0>
 		 *
 		 * @param picArgObj - Picker Argument Object: The new picker's fields,
 		 *                    items and options.
 		 *
-		 * @returns The created (or replaced) picker's own id.
+		 * @returns The created (or replaced) picker's own ID.
 		 * @see {@link picIdeStr}
 		 *
 		 * @example
@@ -2822,7 +2822,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 		 *
 		*/
 
-		addPicFun : ( picArgObj ) => { // What: Add Picker Function. Why: A picker, its own item pool, and any new conditional must be created together in one step. How: This normalizes the submitted fields, builds the picker and its items, attaches or creates its conditional, updates daily membership, and returns the new (or replaced) picker's id.
+		addPicFun : ( picArgObj ) => { // What: Add Picker Function. Why: A picker, its own item pool, and any new conditional must be created together in one step. How: This normalizes the submitted fields, builds the picker and its items, attaches or creates its conditional, updates daily membership, and returns the new (or replaced) picker's ID.
 
 
 			try { // What: First-Picker Persistence Request Guard. Why: The first picker a user creates is the first data worth protecting from browser storage eviction, so persistence is requested then. How: This calls PWA_NAM_OBJ.askFirFun only when this is genuinely the user's very first picker.
@@ -2842,11 +2842,11 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 			// #region Identifier Resolution
 
-			const exiIdeStr = picArgObj.replaceId; // What: Existing Identifier String. Why: A replace must keep the existing picker's own id alive. How: This reads picArgObj.replaceId, undefined on an ordinary add.
-			const givIdeStr = picArgObj.id;        // What: Given Identifier String. Why: A caller-supplied id, such as an onboarding sample picker's, must be kept. How: This reads picArgObj.id, undefined when none was given.
-			const newIdeStr = ranIdeFun( 'pkr_' ); // What: New Identifier String. Why: A picker with no existing or given id needs a fresh random one. How: This mints a 'pkr_' id from up to 6 random base-36 characters.
+			const exiIdeStr = picArgObj.replaceId; // What: Existing Identifier String. Why: A replace must keep the existing picker's own ID alive. How: This reads picArgObj.replaceId, undefined on an ordinary add.
+			const givIdeStr = picArgObj.id;        // What: Given Identifier String. Why: A caller-supplied ID, such as an onboarding sample picker's, must be kept. How: This reads picArgObj.id, undefined when none was given.
+			const newIdeStr = ranIdeFun( 'pkr_' ); // What: New Identifier String. Why: A picker with no existing or given ID needs a fresh random one. How: This mints a 'pkr_' ID from up to 6 random base-36 characters.
 
-			const picIdeStr = exiIdeStr || givIdeStr || newIdeStr; // What: Picker Identifier String. Why: A replaced or explicitly given id must win over a fresh random one. How: This prefers exiIdeStr, then givIdeStr, else newIdeStr.
+			const picIdeStr = exiIdeStr || givIdeStr || newIdeStr; // What: Picker Identifier String. Why: A replaced or explicitly given ID must win over a fresh random one. How: This prefers exiIdeStr, then givIdeStr, else newIdeStr.
 
 			// #endregion Identifier Resolution
 
@@ -2871,7 +2871,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 			const newIteArr = ( picArgObj.items || [] ).map( ( curIteObj ) : IteRcdTyp => ( { // What: New Item Array. Why: Every typed item in the create form becomes a real item object owned by this picker. How: This maps each raw item into state.items' own shape, honoring a form-set value/vacation and defaulting the rest per mode.
 
 
-				id         : curIteObj.id || ranIdeFun( 'it_' ),                    // What: ID. Why: Every item needs a stable id. How: This keeps curIteObj.id when given, else mints a random 'it_' id.
+				id         : curIteObj.id || ranIdeFun( 'it_' ),                    // What: ID. Why: Every item needs a stable ID. How: This keeps curIteObj.id when given, else mints a random 'it_' ID.
 				lastPicked : null,                                                  // What: Last Picked. Why: A brand-new item has never been picked. How: This is null.
 				name       : curIteObj.name,                                        // What: Name. Why: The item keeps whatever name was typed into the create form. How: This is curIteObj.name.
 				pickerId   : picIdeStr,                                             // What: Picker ID. Why: Every item belongs to exactly this picker. How: This is picIdeStr.
@@ -2894,7 +2894,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 
 
-			const madConObj = madConFun( newConObj ); // What: Made Conditional Object. Why: A brand-new inline conditional authored inline in this same form needs its own fresh id so the picker below can point at it. How: This builds it through madConFun, or null when the form authored none.
+			const madConObj = madConFun( newConObj ); // What: Made Conditional Object. Why: A brand-new inline conditional authored inline in this same form needs its own fresh ID so the picker below can point at it. How: This builds it through madConFun, or null when the form authored none.
 
 			const norCadObj = CAD_NAM_OBJ.norCadFun({ // What: Normalized Cadence Object. Why: The schedule resolve and the cadence spread below both need the same normalized cadence fields. How: This calls CAD_NAM_OBJ.norCadFun once with picArgObj's own 8 cadence fields, reused by both the daysOfWeek resolve and the cadence spread below.
 
@@ -2915,12 +2915,12 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 
 				avoidDuplicates : !!picArgObj.avoidDuplicates,                                    // What: Avoid-Duplicates Flag. Why: This excludes an item from this picker's own pool for the day if its name (case-insensitively) is already present elsewhere on today's list. How: This coerces picArgObj.avoidDuplicates to a real boolean; see pickers.ts's own picIteFun for how it's applied.
-				conditionalId   : madConObj ? madConObj.id : ( picArgObj.conditionalId || null ), // What: Conditional ID Resolve. Why: A freshly-made inline conditional wins over an explicitly-passed existing one. How: This prefers madConObj's own id, else picArgObj.conditionalId, else null.
+				conditionalId   : madConObj ? madConObj.id : ( picArgObj.conditionalId || null ), // What: Conditional ID Resolve. Why: A freshly-made inline conditional wins over an explicitly-passed existing one. How: This prefers madConObj's own ID, else picArgObj.conditionalId, else null.
 				easeMax         : picArgObj.easeMax ?? 20,                                        // What: Ease Maximum. Why: The picker-level drift band is only a fallback span for its items. How: This reads picArgObj.easeMax, defaulting to 20.
 				easeMin         : picArgObj.easeMin ?? 10,                                        // What: Ease Minimum. Why: The picker-level drift band is only a fallback span for its items. How: This reads picArgObj.easeMin, defaulting to 10.
 				group           : picArgObj.group,                                                // What: Group. Why: The picker must land in the group chosen in the form. How: This is picArgObj.group.
 				hidden          : picArgObj.hidden === undefined ? false : picArgObj.hidden,      // What: Hidden Flag. Why: A picker may be created hidden, so it stays out of the real list until it's un-hidden. How: This copies picArgObj.hidden, defaulting to false when it was never given.
-				id              : picIdeStr,                                                      // What: ID. Why: The picker keeps whichever id was resolved above (replaceId, a given id, or a fresh one). How: This is picIdeStr.
+				id              : picIdeStr,                                                      // What: ID. Why: The picker keeps whichever ID was resolved above (replaceId, a given ID, or a fresh one). How: This is picIdeStr.
 				mode            : picArgObj.mode,                                                 // What: Mode. Why: The mode decides which selection algorithm this picker uses. How: This is picArgObj.mode.
 				name            : picArgObj.name,                                                 // What: Name. Why: This is the raw name; the de-duplicated one replaces it below, once state is available. How: This is picArgObj.name.
 				skipHolidays    : !!picArgObj.skipHolidays,                                       // What: Skip Holidays. Why: The generator must know whether this picker sits out public holidays. How: This coerces picArgObj.skipHolidays to a real boolean.
@@ -2961,7 +2961,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 				 * its own prior name. Hidden pickers (onboarding's sample
 				 * pickers) are excluded, since they can't be seen. The name is
 				 * kept verbatim, only tidied, when picArgObj.id is one of
-				 * onboarding's fixed sample ids, so a re-seeded sample keeps
+				 * onboarding's fixed sample IDs, so a re-seeded sample keeps
 				 * its canonical name.
 				 *
 				 * @author z4nta0 <https://github.com/z4nta0>
@@ -2989,7 +2989,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 
 
-				return { // What: Next State Return. Why: The caller needs items/pickers/conditionals/daily all updated together, honoring picArgObj.replaceId's own "recreate but keep the id" semantics when given. How: This spreads curStaObj, replacing or appending each field depending on whether picArgObj.replaceId was given.
+				return { // What: Next State Return. Why: The caller needs items/pickers/conditionals/daily all updated together, honoring picArgObj.replaceId's own "recreate but keep the ID" semantics when given. How: This spreads curStaObj, replacing or appending each field depending on whether picArgObj.replaceId was given.
 
 
 					...curStaObj, // What: Current State Spread. Why: Every field this action doesn't touch must carry over unchanged. How: This spreads curStaObj before the overrides below.
@@ -3001,8 +3001,8 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 						? [ ...curStaObj.items.filter( ( curIteObj ) => curIteObj.pickerId !== picArgObj.replaceId ), ...newIteArr ] // What: Replace Items Branch. Why: A replace rebuilds the picker's items from scratch. How: This drops the old picker's items, then appends the new ones.
 						: [ ...curStaObj.items, ...newIteArr ],                                                                      // What: Append Items Branch. Why: A fresh picker only adds items. How: This appends the new items.
 
-					pickers : picArgObj.replaceId // What: Pickers Replace-Or-Append. Why: On a replace, the picker keeps its own slot and id instead of appearing twice. How: This swaps finPicObj in for the picker matching picArgObj.replaceId, or appends finPicObj when there's no replace.
-						? curStaObj.pickers.map( ( curPicObj ) => curPicObj.id === picArgObj.replaceId ? finPicObj : curPicObj ) // What: Replace Picker Branch. Why: A replace keeps the picker's slot and id. How: This swaps finPicObj in for the matching picker.
+					pickers : picArgObj.replaceId // What: Pickers Replace-Or-Append. Why: On a replace, the picker keeps its own slot and ID instead of appearing twice. How: This swaps finPicObj in for the picker matching picArgObj.replaceId, or appends finPicObj when there's no replace.
+						? curStaObj.pickers.map( ( curPicObj ) => curPicObj.id === picArgObj.replaceId ? finPicObj : curPicObj ) // What: Replace Picker Branch. Why: A replace keeps the picker's slot and ID. How: This swaps finPicObj in for the matching picker.
 						: [ ...curStaObj.pickers, finPicObj ]                                                                    // What: Append Picker Branch. Why: A fresh picker goes at the end. How: This appends finPicObj.
 
 
@@ -3013,7 +3013,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 
 
-			return picIdeStr; // What: Picker ID Return. Why: The new or reused picker's own id is the action's result. How: This returns picIdeStr, resolved above.
+			return picIdeStr; // What: Picker ID Return. Why: The new or reused picker's own ID is the action's result. How: This returns picIdeStr, resolved above.
 
 
 		},
@@ -3066,7 +3066,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 					...curStaObj.daily, // What: Current Daily Spread. Why: Every other daily setting (mode, run time, ...) must carry over unchanged. How: This spreads curStaObj.daily before the pickerIds override below.
 
-					pickerIds : ( curStaObj.daily.pickerIds || [] ).filter( ( curPiiStr ) => curPiiStr !== picIdeStr ) // What: Picker IDs. Why: The deleted picker's id must not linger in the generator's list. How: This filters picIdeStr out of daily.pickerIds, defaulting to [].
+					pickerIds : ( curStaObj.daily.pickerIds || [] ).filter( ( curPiiStr ) => curPiiStr !== picIdeStr ) // What: Picker IDs. Why: The deleted picker's ID must not linger in the generator's list. How: This filters picIdeStr out of daily.pickerIds, defaulting to [].
 
 
 				},
@@ -3207,7 +3207,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 		 * savEdiFun = Save Edit Function
 		 *
 		 * @summary
-		 * Commits edits to one picker's details in place, keeping its id and
+		 * Commits edits to one picker's details in place, keeping its ID and
 		 * history. It leaves the picker's items alone, except that when the
 		 * mode changes it resets every item the picker owns to fresh defaults
 		 * for the new mode, since an item's weight, value, and drift band from
@@ -3231,7 +3231,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 		 *
 		*/
 
-		savEdiFun : ( picIdeStr, picArgObj ) => setAppStaObj( ( curStaObj ) => { // What: Save Edit Function. Why: This saves a picker's edited details in place, keeping its id and history. How: This mirrors addPicFun's own normalization as an in-place update, resetting every owned item to fresh defaults whenever mode actually changes.
+		savEdiFun : ( picIdeStr, picArgObj ) => setAppStaObj( ( curStaObj ) => { // What: Save Edit Function. Why: This saves a picker's edited details in place, keeping its ID and history. How: This mirrors addPicFun's own normalization as an in-place update, resetting every owned item to fresh defaults whenever mode actually changes.
 
 
 			const curPicObj = curStaObj.pickers.find( ( picFinObj ) => picFinObj.id === picIdeStr ); // What: Current Picker Object And Guard. Why: A stale picIdeStr (already removed) must be a no-op. How: This looks up picIdeStr in curStaObj.pickers.
@@ -3259,7 +3259,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 			// #region Inline Conditional And Cadence
 
-			const madConObj = madConFun( newConObj ); // What: Made Conditional Object. Why: A brand-new inline conditional authored inline in this same edit form needs its own fresh id and its defaults filled. How: This builds it through madConFun, or null when the form authored none.
+			const madConObj = madConFun( newConObj ); // What: Made Conditional Object. Why: A brand-new inline conditional authored inline in this same edit form needs its own fresh ID and its defaults filled. How: This builds it through madConFun, or null when the form authored none.
 
 			const norCadObj = CAD_NAM_OBJ.norCadFun({ // What: Normalized Cadence Object. Why: The schedule resolve and the cadence spread below both need the same normalized cadence fields. How: This calls CAD_NAM_OBJ.norCadFun once with picArgObj's own 8 cadence fields, reused by both the daysOfWeek resolve and the cadence spread below.
 
@@ -3286,7 +3286,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 				...curPicObj, // What: Current Picker Spread. Why: Every picker field this edit form can't change (id, threshold, activeItemId, ...) must carry over unchanged. How: This spreads curPicObj before the overrides below.
 
 				avoidDuplicates : !!picArgObj.avoidDuplicates,                                    // What: Avoid Duplicates. Why: The edit form can toggle whether this picker skips items already on today's list. How: This coerces picArgObj.avoidDuplicates to a real boolean.
-				conditionalId   : madConObj ? madConObj.id : ( picArgObj.conditionalId || null ), // What: Conditional ID Resolve. Why: A freshly made inline conditional wins over an explicitly passed one, and a missing one detaches the picker's conditional, so there is no keep-the-old default. How: This prefers madConObj's own id, else the given conditionalId, else null.
+				conditionalId   : madConObj ? madConObj.id : ( picArgObj.conditionalId || null ), // What: Conditional ID Resolve. Why: A freshly made inline conditional wins over an explicitly passed one, and a missing one detaches the picker's conditional, so there is no keep-the-old default. How: This prefers madConObj's own ID, else the given conditionalId, else null.
 				group           : picArgObj.group,                                                // What: Group. Why: The edit form can move the picker to another group. How: This is picArgObj.group.
 				mode            : picArgObj.mode,                                                 // What: Mode. Why: The edit form can switch the picker's selection algorithm. How: This is picArgObj.mode.
 				name            : finNamStr,                                                      // What: Name. Why: The committed name must be tidied and de-duplicated. How: This is finNamStr.
@@ -3381,7 +3381,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 			pickers : curStaObj.pickers.map( ( curPicObj ) => { // What: Pickers. Why: Only the one matching picker is patched, with its weekly anchor day re-enforced. How: This maps pickers, returning every other one unchanged and the matching one patched and re-derived.
 
 
-				if ( curPicObj.id !== picIdeStr ) return curPicObj; // What: Non-Matching Guard. Why: Every other picker is untouched by this patch. How: This returns curPicObj unchanged when its own id doesn't match picIdeStr.
+				if ( curPicObj.id !== picIdeStr ) return curPicObj; // What: Non-Matching Guard. Why: Every other picker is untouched by this patch. How: This returns curPicObj unchanged when its own ID doesn't match picIdeStr.
 
 
 
@@ -3684,7 +3684,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 
 				done     : false,                      // What: Done. Why: A freshly generated entry always starts not-done. How: This is false.
-				eid      : newIdeFun(),                // What: Entry Identifier. Why: Every fresh entry needs its own brand-new id. How: This mints one via newIdeFun.
+				eid      : newIdeFun(),                // What: Entry Identifier. Why: Every fresh entry needs its own brand-new ID. How: This mints one via newIdeFun.
 				itemId   : curDesObj.itemId || null,   // What: Item ID. Why: This is the item the generator picked for this entry, if any. How: This reads curDesObj.itemId, defaulting to null.
 				pending  : curDesObj.pending || null,  // What: Pending. Why: The pick's own value consequences stay staged until the entry is completed. How: This reads curDesObj.pending, defaulting to null.
 				pickerId : curDesObj.pickerId || null, // What: Picker ID. Why: Every entry records which picker produced it. How: This reads curDesObj.pickerId, defaulting to null.
@@ -3850,7 +3850,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 				( logMapObj.eid === entIdeStr && !logMapObj.outcome ) ? { ...logMapObj, outcome : 'rejected' } : logMapObj ); // What: Reject Row Patch. Why: Only this entry's live row is rolled away. How: This marks it rejected and passes every other row through.
 
 
-			if ( picIdeStr ) rejLogArr.push( logRowFun( { ...curStaObj, items : nexIteArr }, { eid : entIdeStr, itemId : iteIdeStr, pickerId : picIdeStr, source : 'reroll' } ) ); // What: Reroll Row Append. Why: Only when a picker id could actually be resolved does a fresh reroll row make sense to log. How: This pushes a new logRowFun row with source:'reroll' onto rejLogArr.
+			if ( picIdeStr ) rejLogArr.push( logRowFun( { ...curStaObj, items : nexIteArr }, { eid : entIdeStr, itemId : iteIdeStr, pickerId : picIdeStr, source : 'reroll' } ) ); // What: Reroll Row Append. Why: Only when a picker ID could actually be resolved does a fresh reroll row make sense to log. How: This pushes a new logRowFun row with source:'reroll' onto rejLogArr.
 
 
 

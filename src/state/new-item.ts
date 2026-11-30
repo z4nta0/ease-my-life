@@ -4,7 +4,7 @@
 // #region Imports
 
 import { PIC_NAM_OBJ } from '../core/pickers.ts';    // What: Pickers Namespace Object. Why: An ease-mode item is stamped with its picker's average drift band, and an ease-down item starts at the shared full-charge ceiling when its picker has no threshold of its own. How: This supplies the ease modes' drift-band and charge-threshold defaults.
-import { ranIdeFun   } from '../utils/random-id.ts'; // What: Random Identifier Function. Why: A new item with no id of its own needs a fresh one. How: This mints an 'it_' id.
+import { ranIdeFun   } from '../utils/random-id.ts'; // What: Random Identifier Function. Why: A new item with no ID of its own needs a fresh one. How: This mints an 'it_' ID.
 import { uniNamFun   } from '../utils/format.ts';    // What: Unique Name Function. Why: Two items in the same picker can't share a name. How: This de-duplicates the new item's name against its siblings.
 
 
@@ -53,11 +53,11 @@ import type { PicRcdTyp } from '../core/data-model.ts'; // What: Picker Record T
  * @author z4nta0 <https://github.com/z4nta0>
  *
  * @param curPicObj - Current Picker Object: The picker gaining the item,
- *                    read for its id, mode, and threshold, or just its id
+ *                    read for its ID, mode, and threshold, or just its ID
  *                    when the picker is gone.
  * @param sibIteArr - Sibling Item Array: The picker's existing items.
  * @param newNamStr - New Name String: The item's name.
- * @param optIdeStr - Optional Identifier String: An id to use instead of
+ * @param optIdeStr - Optional Identifier String: An ID to use instead of
  *                    minting a random one.
  *
  * @returns The new item, in state.items' own shape.
@@ -98,13 +98,13 @@ function buiIteFun ( curPicObj : Pick< PicRcdTyp, 'id' > & Partial< PicRcdTyp >,
 
 
 
-	const newIteObj : IteRcdTyp = { // What: New Item Object. Why: This is the actual item being added, in state.items' own shape. How: This bundles an id, a never-picked item's starting fields, the de-duplicated name, pickerId, the resolved weight and value, and (for ease modes) a fresh drift band.
+	const newIteObj : IteRcdTyp = { // What: New Item Object. Why: This is the actual item being added, in state.items' own shape. How: This bundles an ID, a never-picked item's starting fields, the de-duplicated name, pickerId, the resolved weight and value, and (for ease modes) a fresh drift band.
 
 
-		id         : optIdeStr || ranIdeFun( 'it_' ),                                          // What: ID. Why: Every item needs a stable id. How: This uses optIdeStr when given, else mints a random 'it_' id.
+		id         : optIdeStr || ranIdeFun( 'it_' ),                                          // What: ID. Why: Every item needs a stable ID. How: This uses optIdeStr when given, else mints a random 'it_' ID.
 		lastPicked : null,                                                                     // What: Last Picked. Why: A brand-new item has never been picked. How: This is null.
 		name       : uniNamFun( newNamStr, sibIteArr.map( ( curIteObj ) => curIteObj.name ) ), // What: Name. Why: Two items in the same picker can't share a name. How: This de-duplicates newNamStr against every sibling item's own name via uniNamFun.
-		pickerId   : curPicObj.id,                                                             // What: Picker ID. Why: Every item belongs to exactly one picker. How: This is curPicObj's own id.
+		pickerId   : curPicObj.id,                                                             // What: Picker ID. Why: Every item belongs to exactly one picker. How: This is curPicObj's own ID.
 		picks      : 0,                                                                        // What: Picks. Why: A brand-new item has never been picked. How: This is 0.
 		vacation   : false,                                                                    // What: Vacation. Why: A brand-new item starts active. How: This is false.
 		value      : iniValNum,                                                                // What: Value. Why: Ease Down items start fully charged while every other mode starts empty. How: This is iniValNum, resolved above.

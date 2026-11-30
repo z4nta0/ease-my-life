@@ -19,7 +19,7 @@ import { InfTipCom    } from '../../ui/info-tip.tsx';               // What: Inf
 import { norConFun    } from '../../core/pickers.ts';               // What: Normalize Conditional Function. Why: A newly-typed conditional name needs the same tidy-casing rule pickers themselves already use. How: This is called on ConManCom's own in-progress draft name.
 import { ONB_CHE_OBJ  } from '../../state/onboarding-checklist.ts'; // What: Onboarding Checklist Object. Why: Adding a conditional must stay disabled while the Welcome Tour's own checklist is still in progress. How: This is checked via tutProFun in ConManCom.
 import { PIC_NAM_OBJ  } from '../../core/pickers.ts';               // What: Pickers Namespace Object. Why: A conditional's sortable Range falls back to the shared full-charge ceiling and default drift band. How: This reads PIC_NAM_OBJ.THR_VAL_NUM and DEF_EAS_OBJ in conRanFun.
-import { ranIdeFun    } from '../../utils/random-id.ts';            // What: Random Identifier Function. Why: A brand-new conditional draft needs its own id at once. How: This mints a 'cnd_' id.
+import { ranIdeFun    } from '../../utils/random-id.ts';            // What: Random Identifier Function. Why: A brand-new conditional draft needs its own ID at once. How: This mints a 'cnd_' ID.
 import { redMotFun    } from '../../utils/motion.ts';               // What: Reduced Motion Function. Why: A user who prefers reduced motion should see this section's row close, save, delete, and scroll steps happen at once. How: This is checked at the start of each of those steps in ConManCom.
 import { SED_NAM_OBJ  } from '../../state/seed.ts';                 // What: Seed Namespace Object. Why: Each conditional mode's own label comes from this shared catalog. How: This is read (MOD_DEF_OBJ) in ConManCom for each row's type label.
 import { sorEntFun    } from './list-sorting.ts';                   // What: Sort Entries Function. Why: The conditional list shares the app's own sort-key vocabulary. How: This is called once per comparison inside ConManCom's own sort.
@@ -419,10 +419,10 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 
 	// #region Editor State
 
-	const [ opeIdeStr, setOpeIdeStr ] = React.useState< string | null >( null );                                     // What: Open Identifier String And Setter. Why: Only one conditional's own row can be expanded for editing at a time. How: This holds whichever conditional's own id is currently open, or null.
+	const [ opeIdeStr, setOpeIdeStr ] = React.useState< string | null >( null );                                     // What: Open Identifier String And Setter. Why: Only one conditional's own row can be expanded for editing at a time. How: This holds whichever conditional's own ID is currently open, or null.
 	const [ conDraObj, setConDraObj ] = React.useState< Partial< ConRcdTyp > | null >( null );                       // What: Conditional Draft Object And Setter. Why: The open row's own in-progress, not-yet-committed field values need somewhere to live. How: This is populated by opeEdiFun and cleared by cloEdiFun.
 	const [ penConObj, setPenConObj ] = React.useState< ( Partial< ConRcdTyp > & { id : string } ) | null >( null ); // What: Pending Conditional Object And Setter. Why: A brand-new conditional is held locally, not written to the store, until Save. How: This holds the brand-new conditional's own object while it's still unsaved.
-	const [ cloIdeStr, setCloIdeStr ] = React.useState< string | null >( null );                                     // What: Closing Identifier String And Setter. Why: A deleted conditional's own row must finish its collapse-shut animation before actually being removed. How: This holds whichever conditional's own id is currently mid-delete-animation.
+	const [ cloIdeStr, setCloIdeStr ] = React.useState< string | null >( null );                                     // What: Closing Identifier String And Setter. Why: A deleted conditional's own row must finish its collapse-shut animation before actually being removed. How: This holds whichever conditional's own ID is currently mid-delete-animation.
 
 	// #endregion Editor State
 
@@ -548,7 +548,7 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 			namStr : conOneObj.name,                                                              // What: Name String. Why: The Name sort needs each conditional's name. How: This reads the name directly.
 			oddNum : conOddFun( conOneObj ),                                                      // What: Odds Number. Why: The Odds sort needs a weighted/dynamic conditional's odds. How: This calls conOddFun.
 			ranNum : conRanFun( conOneObj ),                                                      // What: Range Number. Why: The Range sort needs an ease-mode conditional's range. How: This calls conRanFun.
-			typStr : ( SED_NAM_OBJ.MOD_DEF_OBJ[ conOneObj.mode ] || {} ).labStr || conOneObj.mode // What: Type String. Why: The Type sort needs each conditional's mode label. How: This reads the mode's label, falling back to its raw id.
+			typStr : ( SED_NAM_OBJ.MOD_DEF_OBJ[ conOneObj.mode ] || {} ).labStr || conOneObj.mode // What: Type String. Why: The Type sort needs each conditional's mode label. How: This reads the mode's label, falling back to its raw ID.
 
 
 		},
@@ -563,7 +563,7 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 			namStr : conTwoObj.name,                                                              // What: Name String. Why: The Name sort needs each conditional's name. How: This reads the name directly.
 			oddNum : conOddFun( conTwoObj ),                                                      // What: Odds Number. Why: The Odds sort needs a weighted/dynamic conditional's odds. How: This calls conOddFun.
 			ranNum : conRanFun( conTwoObj ),                                                      // What: Range Number. Why: The Range sort needs an ease-mode conditional's range. How: This calls conRanFun.
-			typStr : ( SED_NAM_OBJ.MOD_DEF_OBJ[ conTwoObj.mode ] || {} ).labStr || conTwoObj.mode // What: Type String. Why: The Type sort needs each conditional's mode label. How: This reads the mode's label, falling back to its raw id.
+			typStr : ( SED_NAM_OBJ.MOD_DEF_OBJ[ conTwoObj.mode ] || {} ).labStr || conTwoObj.mode // What: Type String. Why: The Type sort needs each conditional's mode label. How: This reads the mode's label, falling back to its raw ID.
 
 
 		},
@@ -686,7 +686,7 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 	 *
 	 * @author z4nta0 <https://github.com/z4nta0>
 	 *
-	 * @param conIdeStr - Conditional Identifier String: The id of the
+	 * @param conIdeStr - Conditional Identifier String: The ID of the
 	 *                    conditional to delete.
 	 *
 	 * @returns This function does not return anything.
@@ -741,7 +741,7 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 	 *
 	 * @summary
 	 * Commits a brand-new conditional after its row collapses, so the row
-	 * stays in place with the same id and name rather than visibly jumping: it
+	 * stays in place with the same ID and name rather than visibly jumping: it
 	 * closes the row at once, then adds the conditional to the store under its
 	 * tidied final name and clears the draft and pending state once the
 	 * collapse has finished. Under reduced motion it commits immediately.
@@ -995,7 +995,7 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 
 							data-element-name-hook='rowAddBut'
 
-							onClick={ () => { // What: On Click Handler. Why: Adding a conditional starts a local-only draft that nothing else sees until Save. How: This builds a draft with a fresh id, then holds it as pending, as the editor draft, and as the open row.
+							onClick={ () => { // What: On Click Handler. Why: Adding a conditional starts a local-only draft that nothing else sees until Save. How: This builds a draft with a fresh ID, then holds it as pending, as the editor draft, and as the open row.
 
 
 								if ( penConObj ) return; // What: One Draft Guard. Why: Only one brand-new conditional can be in progress at a time. How: This bails out of the click entirely while penConObj already holds one.
@@ -1005,8 +1005,8 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 								// #region Draft Build
 
 								const basDraObj = conDraFun( '', conIteArr.map( ( conCurObj ) => conCurObj.name ) ); // What: Base Draft Object. Why: A brand-new conditional needs a sensible starting draft, with a name that won't collide with any existing one. How: This calls the shared conDraFun helper.
-								const nexIdeStr = ranIdeFun( 'cnd_' );                                               // What: Next Identifier String. Why: The brand-new draft needs its own id immediately, even before it's ever written to the store. How: This generates a short random id with a 'cnd_' prefix.
-								const nexDraObj = { ...basDraObj, id : nexIdeStr };                                  // What: Next Draft Object. Why: The draft object itself needs to carry its own freshly-generated id. How: This spreads basDraObj with id set to nexIdeStr.
+								const nexIdeStr = ranIdeFun( 'cnd_' );                                               // What: Next Identifier String. Why: The brand-new draft needs its own ID immediately, even before it's ever written to the store. How: This generates a short random ID with a 'cnd_' prefix.
+								const nexDraObj = { ...basDraObj, id : nexIdeStr };                                  // What: Next Draft Object. Why: The draft object itself needs to carry its own freshly-generated ID. How: This spreads basDraObj with ID set to nexIdeStr.
 
 								// #endregion Draft Build
 
@@ -1070,7 +1070,7 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 					{ ( penConObj ? [ penConObj as ConRcdTyp, ...sorConArr ] : sorConArr ).map( ( conCurObj ) => { // What: Conditional Row Map. Why: A brand-new pending conditional renders first, ahead of every sorted existing one. How: This maps the combined list to one collapsible row each. // What: Type Assertion Note. Why: A pending draft holds only the fields conDraFun gives a new conditional, but it renders through the same row as a saved one until Save fills in the rest. How: The as ConRcdTyp lets it share that row.
 
 
-						const isaPenBoo = !!penConObj && conCurObj.id === penConObj.id; // What: Is-A Pending Boolean. Why: The pending row needs slightly different editor treatment (isaNewBoo) than an existing one. How: This is true only for the one row matching penConObj's own id.
+						const isaPenBoo = !!penConObj && conCurObj.id === penConObj.id; // What: Is-A Pending Boolean. Why: The pending row needs slightly different editor treatment (isaNewBoo) than an existing one. How: This is true only for the one row matching penConObj's own ID.
 						const isaOpeBoo = opeIdeStr === conCurObj.id;                   // What: Is-An Open Boolean. Why: Every row needs to know whether IT SPECIFICALLY is the currently-open one. How: This compares conCurObj.id against opeIdeStr.
 						const picCouNum = picCouFun( conCurObj.id );                    // What: Picker Count Number. Why: Every row's own closed-state summary shows how many pickers currently use it. How: This calls picCouFun for conCurObj.id.
 
@@ -1214,7 +1214,7 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 											>{ conCurObj.name }</span>{ /* What: Row Name Span Element. Why: Every row needs its own visible name. How: This renders conCurObj's own name. Its data-element-name-hook is read by help mode. */ }
 
 											<span className={ cssModObj.rowSumSpa }>{ /* What: Row Summary Span Element. Why: The closed row's own summary needs mode, usage count, and active state in one line. How: This joins the mode label, the picker count, and an inactive suffix when applicable. */ }
-												{ ( SED_NAM_OBJ.MOD_DEF_OBJ[ conCurObj.mode ] || {} ).labStr || conCurObj.mode }{ /* What: Mode Label Expression. Why: The summary leads with the conditional's mode. How: This renders the mode's label, falling back to its raw id. */ }
+												{ ( SED_NAM_OBJ.MOD_DEF_OBJ[ conCurObj.mode ] || {} ).labStr || conCurObj.mode }{ /* What: Mode Label Expression. Why: The summary leads with the conditional's mode. How: This renders the mode's label, falling back to its raw ID. */ }
 												{ ' · ' }{ picCouNum } { picCouNum === 1 ? 'picker' : 'pickers' }{ /* What: Usage Count Expression. Why: The summary says how many pickers use this conditional. How: This renders picCouNum with a singular or plural noun. */ }
 												{ conCurObj.active === false ? ' · inactive' : '' }{ /* What: Inactive Flag Expression. Why: An inactive conditional says so in its summary. How: This appends ' · inactive' only when active is false. */ }
 											</span>
@@ -1270,10 +1270,10 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 
 											onCloEdiFun={ cloEdiFun }
 											onDelConFun={ () => delAniFun( conCurObj.id ) }
-											onDisDraFun={ isaPenBoo ? cloAniFun : ( () => { // What: On Discard Draft Function. Why: A pending row discards with its collapse animation, while any other row just closes and removes the conditional. How: This passes cloAniFun for a pending row, otherwise an arrow that closes the editor and deletes by id.
+											onDisDraFun={ isaPenBoo ? cloAniFun : ( () => { // What: On Discard Draft Function. Why: A pending row discards with its collapse animation, while any other row just closes and removes the conditional. How: This passes cloAniFun for a pending row, otherwise an arrow that closes the editor and deletes by ID.
 
 
-												const rmvIdeStr = conCurObj.id; // What: Remove Identifier String. Why: The removal below needs a stable copy of this row's id. How: This reads conCurObj.id once.
+												const rmvIdeStr = conCurObj.id; // What: Remove Identifier String. Why: The removal below needs a stable copy of this row's ID. How: This reads conCurObj.id once.
 
 
 												cloEdiFun(); // What: Close Editor Call. Why: The row closes before its conditional goes away. How: This calls cloEdiFun.

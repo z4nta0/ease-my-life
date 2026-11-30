@@ -9,7 +9,7 @@ import React     from 'react';                  // What: React. Why: This is the
 
 import { APP_FEA_ARR  } from '../../onboarding/app-features.tsx';   // What: App Feature Array. Why: This is the fixed catalog of App Features tutorial cards rendered once the checklist concludes. How: This is mapped over to render one AppFeaCom per entry and to compute the section's own done/total counts.
 import { AppFeaCom    } from './app-feature-card.tsx';              // What: App Feature Component. Why: Each app feature gets a launcher card in the App Features group. How: This is rendered once per feature.
-import { BacFloCom    } from '../../ui/bg-flourish.tsx';            // What: Background Flourish Component. Why: The decorative background glyphs render behind Today's own centered column too, same as every other tab. How: This is passed Today's own body ref and the fixed 'today' tab id.
+import { BacFloCom    } from '../../ui/bg-flourish.tsx';            // What: Background Flourish Component. Why: The decorative background glyphs render behind Today's own centered column too, same as every other tab. How: This is passed Today's own body ref and the fixed 'today' tab ID.
 import { ButBasCom    } from '../../ui/button.tsx';                 // What: Button Base Component. Why: Nearly every action button in this file (confirm, cancel, done, generate) is a shared styled button. How: This is used throughout instead of a bare <button> for anything that needs the app's own button styling.
 import { CAD_NAM_OBJ  } from '../../core/cadence.ts';               // What: Cadence Namespace Object. Why: Non-daily pickers need period-key math shared with the rest of the app. How: This is called for perKeyFun/fulPerFun throughout genLisFun and the charging checks.
 import { ColDisCom    } from '../../ui/collapse.tsx';               // What: Collapse Disclosure Component. Why: A group's Day Log panel and an entry's inline editor both need an animated expand/collapse wrapper. How: This wraps GroLogCom and EntEdiCom, gated on whichever key/eid currently owns the open state.
@@ -31,7 +31,7 @@ import { HelOveCom    } from '../../help/mode.tsx';                 // What: Hel
 import { HOL_NAM_OBJ  } from '../../core/holidays.ts';              // What: Holidays Namespace Object. Why: Both genLisFun's own skipHolidays gate and the no-run-today empty state need to know if today is an active holiday. How: This is called via HOL_NAM_OBJ.holDatFun against staAppObj.holidays.
 import { IcoSvgCom    } from '../../ui/icon.tsx';                   // What: Icon SVG Component. Why: Nearly every card/button in this file needs a small named glyph alongside its label. How: This is rendered throughout, given a name and a size.
 import { InfTipCom    } from '../../ui/info-tip.tsx';               // What: Info Tip Component. Why: A disabled action (a locked re-roll, a blocked tutorial, a disabled Regenerate) still needs to explain itself on hover/tap. How: This wraps whichever control needs an explanatory label throughout this file.
-import { isaTruFun    } from '../../utils/guard.ts';                // What: Is-A Truthy Function. Why: The drag-drop order and the loader's picker set both drop missing ids. How: This filters them through the shared truthy guard, so TypeScript sees only real ids.
+import { isaTruFun    } from '../../utils/guard.ts';                // What: Is-A Truthy Function. Why: The drag-drop order and the loader's picker set both drop missing IDs. How: This filters them through the shared truthy guard, so TypeScript sees only real IDs.
 import { LoaCarCom    } from './regeneration-loader.tsx';           // What: Loader Card Component. Why: While a list generates, each picker's slot shows a cycling placeholder card. How: This is rendered once per slot until generation settles.
 import { merOrdFun    } from './group-entries.ts';                  // What: Merge Order Function. Why: An Edit Mode drag reorders only the groups or pickers present today. How: This merges that new order back into the full saved order before it is written.
 import { norGroFun    } from '../../core/pickers.ts';               // What: Normalize Group Function. Why: A typed group rename/Page Tours rename needs the same normalization real picker groups already get. How: This is called inside reqRenFun and pagColFun.
@@ -39,8 +39,8 @@ import { NOT_NAM_OBJ  } from '../../platform/notify.ts';            // What: Not
 import { ONB_CHE_OBJ  } from '../../state/onboarding-checklist.ts'; // What: Onboarding Checklist Object. Why: The whole mini-tour checklist phase (launcher cards, readiness, done/total counts) is driven by this shared namespace. How: This is called for the checklist's state, such as its status.
 import { ONB_EPT_ARR  } from '../../state/onboarding-checklist.ts'; // What: Onboarding Explore-Page-Tours Array. Why: The Page Tours section needs its own fixed manifest of tour cards, separate from sample pickers/tasks. How: This is mapped over to render one PagTouCom per entry and to compute that section's own counts.
 import { ONB_GII_STR  } from '../../state/onboarding-checklist.ts'; // What: Onboarding Generate-Item-ID String. Why: The closing "Generate a real list" card needs the checklist's own fixed key for that single card. How: This is passed to ONB_CHE_OBJ.entLooFun and actStoObj.setCarFun wherever that specific card is read or resolved.
-import { ONB_SPI_ARR  } from '../../state/onboarding-seed-data.ts'; // What: Onboarding Sample-Picker-Identifiers Array. Why: Every count/filter that distinguishes a real picker from a sample one needs this fixed id list. How: This is checked with .includes throughout TabTodCom's own counts.
-import { ONB_STI_ARR  } from '../../state/onboarding-seed-data.ts'; // What: Onboarding Sample-Task-Identifiers Array. Why: Every count/filter that distinguishes a real reminder from a sample one needs this fixed id list. How: This is checked with .includes throughout TabTodCom's own tutorial-task counts.
+import { ONB_SPI_ARR  } from '../../state/onboarding-seed-data.ts'; // What: Onboarding Sample-Picker-Identifiers Array. Why: Every count/filter that distinguishes a real picker from a sample one needs this fixed ID list. How: This is checked with .includes throughout TabTodCom's own counts.
+import { ONB_STI_ARR  } from '../../state/onboarding-seed-data.ts'; // What: Onboarding Sample-Task-Identifiers Array. Why: Every count/filter that distinguishes a real reminder from a sample one needs this fixed ID list. How: This is checked with .includes throughout TabTodCom's own tutorial-task counts.
 import { PagTouCom    } from './page-tour-card.tsx';                // What: Page Tour Component. Why: Each page tour gets a launcher card in the Page Tours group. How: This is rendered once per page tour.
 import { PIC_NAM_OBJ  } from '../../core/pickers.ts';               // What: Pickers Namespace Object. Why: Picking, re-rolling, and ease eligibility all funnel through this shared namespace. How: This is called for its picking and eligibility helpers, such as picIteFun, and read for its full-charge ceiling.
 import { redMotFun    } from '../../utils/motion.ts';               // What: Reduced Motion Function. Why: Nearly every animated sequence in this file (celebration, reel cascade, card flip, scroll) needs to skip or shorten itself for a user who prefers reduced motion. How: This is checked throughout as a plain function call.
@@ -255,9 +255,9 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 
-			seeNamSet.add( curIdeStr ); // What: Seen Record. Why: Every later push of this same id must now read as a repeat. How: This adds curIdeStr to seeNamSet.
+			seeNamSet.add( curIdeStr ); // What: Seen Record. Why: Every later push of this same ID must now read as a repeat. How: This adds curIdeStr to seeNamSet.
 
-			ideOrdArr.push( curIdeStr ); // What: Order Collect. Why: This id's own first push is exactly where it belongs in the order. How: This appends curIdeStr to ideOrdArr.
+			ideOrdArr.push( curIdeStr ); // What: Order Collect. Why: This ID's own first push is exactly where it belongs in the order. How: This appends curIdeStr to ideOrdArr.
 
 
 		};
@@ -275,7 +275,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 		for ( const curOrdStr of savOrdArr ) { // What: Saved Order Pass. Why: Whatever the user has already positioned (Reminders, Page Tours, or a real group) keeps that position. How: This pushes each saved entry that is either a recognized sentinel or a currently-real group name.
 
 
-			if ( curOrdStr === '__reminders' || curOrdStr === '__pageTours' ) pusIdeFun( curOrdStr ); // What: Sentinel Branch. Why: The Reminders and Page Tours blocks are always valid saved-order entries. How: This pushes the sentinel id as-is.
+			if ( curOrdStr === '__reminders' || curOrdStr === '__pageTours' ) pusIdeFun( curOrdStr ); // What: Sentinel Branch. Why: The Reminders and Page Tours blocks are always valid saved-order entries. How: This pushes the sentinel ID as-is.
 
 			else if ( groNamArr.includes( curOrdStr ) ) pusIdeFun( curOrdStr ); // What: Live Group Branch. Why: A saved group name only belongs in the order while that group still exists today. How: This pushes curOrdStr only when groNamArr still holds it.
 
@@ -306,7 +306,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 
-	const groNamObj = React.useMemo( () => { // What: Group Name Object. Why: The content column below needs to resolve a block id straight to its own group record, not re-scan groDisArr on every row. How: This builds a { name: group } lookup once per groDisArr change.
+	const groNamObj = React.useMemo( () => { // What: Group Name Object. Why: The content column below needs to resolve a block ID straight to its own group record, not re-scan groDisArr on every row. How: This builds a { name: group } lookup once per groDisArr change.
 
 
 		const namMapObj : Record< string, TodGroTyp > = {}; // What: Name Map Object. Why: The forEach below needs a plain object to populate. How: This starts empty and is written to just below.
@@ -323,10 +323,10 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 
-	const todEntArr = React.useMemo( () => { // What: Today Entry Array. Why: Every count below needs today's own entries with hidden-picker rows already excluded, matching groEntFun's own exclusion so counts and rendered rows never disagree. How: This filters staAppObj.today.entries against the current hidden-picker id set.
+	const todEntArr = React.useMemo( () => { // What: Today Entry Array. Why: Every count below needs today's own entries with hidden-picker rows already excluded, matching groEntFun's own exclusion so counts and rendered rows never disagree. How: This filters staAppObj.today.entries against the current hidden-picker ID set.
 
 
-		const hidPicSet = new Set( staAppObj.pickers.filter( ( curPicObj ) => curPicObj.hidden ).map( ( curPicObj ) => curPicObj.id ) ); // What: Hidden Picker Set. Why: An entry belonging to a still-hidden picker (see the hidden flag in migrate.ts's migStaFun()) must be excluded from every count here. How: This collects every currently-hidden picker's own id.
+		const hidPicSet = new Set( staAppObj.pickers.filter( ( curPicObj ) => curPicObj.hidden ).map( ( curPicObj ) => curPicObj.id ) ); // What: Hidden Picker Set. Why: An entry belonging to a still-hidden picker (see the hidden flag in migrate.ts's migStaFun()) must be excluded from every count here. How: This collects every currently-hidden picker's own ID.
 
 
 
@@ -601,7 +601,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	 *
 	 * @param rcdCurObj - Record Current Object: The sample picker or task
 	 *                    being checked.
-	 * @param samIdeArr - Sample Identifier Array: The sample ids of that kind,
+	 * @param samIdeArr - Sample Identifier Array: The sample IDs of that kind,
 	 *                    ONB_SPI_ARR or ONB_STI_ARR.
 	 * @param allRcdArr - All Record Array: Every picker or task of that kind.
 	 *
@@ -646,7 +646,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	 *
 	 * @param rcdCurObj - Record Current Object: The sample picker or task
 	 *                    being checked.
-	 * @param samIdeArr - Sample Identifier Array: The sample ids of that kind,
+	 * @param samIdeArr - Sample Identifier Array: The sample IDs of that kind,
 	 *                    ONB_SPI_ARR or ONB_STI_ARR.
 	 *
 	 * @returns Whether the sample's card counts as done.
@@ -1312,7 +1312,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	 *
 	 * @author z4nta0 <https://github.com/z4nta0>
 	 *
-	 * @param entIdeStr - Entry Identifier String: The id of the Today entry to
+	 * @param entIdeStr - Entry Identifier String: The ID of the Today entry to
 	 *                    skip.
 	 *
 	 * @returns This function does not return anything.
@@ -1363,9 +1363,9 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	 *
 	 * @author z4nta0 <https://github.com/z4nta0>
 	 *
-	 * @param entIdeStr - Entry Identifier String: The id of the Today entry
+	 * @param entIdeStr - Entry Identifier String: The ID of the Today entry
 	 *                    showing the item.
-	 * @param iteIdeStr - Item Identifier String: The id of the picker item to
+	 * @param iteIdeStr - Item Identifier String: The ID of the picker item to
 	 *                    delete.
 	 *
 	 * @returns This function does not return anything.
@@ -1506,10 +1506,10 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 
-				const ordIteFun = ( iteOneObj : IteRcdTyp, iteTwoObj : IteRcdTyp ) => { // What: Order Item Function. Why: The cycle below needs a stable, deterministic order. How: This sorts by value descending, then oldest lastPicked, then id.
+				const ordIteFun = ( iteOneObj : IteRcdTyp, iteTwoObj : IteRcdTyp ) => { // What: Order Item Function. Why: The cycle below needs a stable, deterministic order. How: This sorts by value descending, then oldest lastPicked, then ID.
 
 
-					const ideOrdNum = iteOneObj.id < iteTwoObj.id ? -1 : 1;            // What: Identifier Order Number. Why: A final tiebreak keeps the order fully deterministic. How: This compares the two ids.
+					const ideOrdNum = iteOneObj.id < iteTwoObj.id ? -1 : 1;            // What: Identifier Order Number. Why: A final tiebreak keeps the order fully deterministic. How: This compares the two IDs.
 					const lasDifNum = lasTimFun( iteOneObj ) - lasTimFun( iteTwoObj ); // What: Last Difference Number. Why: Among equal values, the item picked longest ago comes first. How: This subtracts the second item's own lastPicked timestamp from the first's.
 					const valDifNum = iteTwoObj.value - iteOneObj.value;               // What: Value Difference Number. Why: Higher-value items come first. How: This subtracts the first item's own value from the second's, so a larger value sorts earlier.
 
@@ -1531,15 +1531,15 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 					const fouIndNum = eliIteArr.findIndex( ( curIteObj ) => curIteObj.id === entRcdObj.itemId );                      // What: Found Index Number. Why: The next candidate is found relative to whichever one is currently picked. How: This finds entRcdObj's own itemId within eliIteArr.
 					const nexIteObj = eliIteArr[ ( fouIndNum + 1 ) % eliIteArr.length ];                                              // What: Next Item Object. Why: This is the actual next candidate to roll to, wrapping back to the front once the end is reached. How: This indexes eliIteArr one past fouIndNum, modulo its own length.
-					const picResObj = PIC_NAM_OBJ.picIteFun( picRcdObj as PicRcdTyp, staAppObj.items, { forIdeStr : nexIteObj.id } ); // What: Pick Result Object. Why: Forcing the specific next item still needs to run through the real picking engine so its own value/pending mutations compute correctly. How: This calls PIC_NAM_OBJ.picIteFun with forIdeStr set to nexIteObj's own id. // What: Type Assertion Note. Why: A row's picker is typed as possibly a stand-in. How: A reroll only ever runs on a real pick card, whose picker is a full record, so it's read as one here.
+					const picResObj = PIC_NAM_OBJ.picIteFun( picRcdObj as PicRcdTyp, staAppObj.items, { forIdeStr : nexIteObj.id } ); // What: Pick Result Object. Why: Forcing the specific next item still needs to run through the real picking engine so its own value/pending mutations compute correctly. How: This calls PIC_NAM_OBJ.picIteFun with forIdeStr set to nexIteObj's own ID. // What: Type Assertion Note. Why: A row's picker is typed as possibly a stand-in. How: A reroll only ever runs on a real pick card, whose picker is a full record, so it's read as one here.
 
 
-					actStoObj.swaIteFun( entRcdObj.eid, nexIteObj.id, { // What: Swap Item Call. Why: This stages the new pick's own value/weight mutation as pending, applied only once the entry is marked done, preserving the "nothing changes until you actually do it" contract. How: This writes nexIteObj's own id plus picResObj's own updArr/patObj/depBoo.
+					actStoObj.swaIteFun( entRcdObj.eid, nexIteObj.id, { // What: Swap Item Call. Why: This stages the new pick's own value/weight mutation as pending, applied only once the entry is marked done, preserving the "nothing changes until you actually do it" contract. How: This writes nexIteObj's own ID plus picResObj's own updArr/patObj/depBoo.
 
 
 						bumpPick    : true,             // What: Bump Pick. Why: A re-roll counts as a fresh pick once the entry is done. How: This asks the store to bump the item's own pick stats on completion.
 						depletedEnd : picResObj.depBoo, // What: Depleted End. Why: An ease-down item may have just run out. How: This passes the pick result's own depletion flag.
-						pickedId    : nexIteObj.id,     // What: Picked ID. Why: The store needs to know which item this pending mutation belongs to. How: This passes the newly picked item's own id.
+						pickedId    : nexIteObj.id,     // What: Picked ID. Why: The store needs to know which item this pending mutation belongs to. How: This passes the newly picked item's own ID.
 						pickerPatch : picResObj.patObj, // What: Picker Patch. Why: Some modes update the picker itself on a pick. How: This passes the pick result's own picker patch.
 						updates     : picResObj.updArr  // What: Updates. Why: The per-item value/weight changes stay pending until the entry is done. How: This passes the pick result's own update list.
 
@@ -1561,12 +1561,12 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 				if ( picResObj.picObj ) { // What: Picked Guard. Why: A pick can legitimately come back empty (no eligible candidates), in which case there is nothing to stage. How: This only proceeds once picResObj.picObj exists.
 
 
-					actStoObj.swaIteFun( entRcdObj.eid, picResObj.picObj.id, { // What: Swap Item Call. Why: Same staging contract as the ease-up branch above: nothing changes until the entry is marked done. How: This writes picResObj.picObj's own id plus picResObj's own updArr/patObj/depBoo.
+					actStoObj.swaIteFun( entRcdObj.eid, picResObj.picObj.id, { // What: Swap Item Call. Why: Same staging contract as the ease-up branch above: nothing changes until the entry is marked done. How: This writes picResObj.picObj's own ID plus picResObj's own updArr/patObj/depBoo.
 
 
 						bumpPick    : true,                // What: Bump Pick. Why: A re-roll counts as a fresh pick once the entry is done. How: This asks the store to bump the item's own pick stats on completion.
 						depletedEnd : picResObj.depBoo,    // What: Depleted End. Why: An ease-down item may have just run out. How: This passes the pick result's own depletion flag.
-						pickedId    : picResObj.picObj.id, // What: Picked ID. Why: The store needs to know which item this pending mutation belongs to. How: This passes the newly picked item's own id.
+						pickedId    : picResObj.picObj.id, // What: Picked ID. Why: The store needs to know which item this pending mutation belongs to. How: This passes the newly picked item's own ID.
 						pickerPatch : picResObj.patObj,    // What: Picker Patch. Why: Some modes update the picker itself on a pick. How: This passes the pick result's own picker patch.
 						updates     : picResObj.updArr     // What: Updates. Why: The per-item value/weight changes stay pending until the entry is done. How: This passes the pick result's own update list.
 
@@ -1758,7 +1758,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 					besDisNum = curDisNum; // What: Best Distance Update. Why: This section is the closest to the bias line so far. How: This records its distance.
-					besGroStr = curNamStr; // What: Best Group Update. Why: The closest section so far becomes the active candidate. How: This records its own group id.
+					besGroStr = curNamStr; // What: Best Group Update. Why: The closest section so far becomes the active candidate. How: This records its own group ID.
 
 
 				}
@@ -1814,7 +1814,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	 *
 	 * @author z4nta0 <https://github.com/z4nta0>
 	 *
-	 * @param groIdeStr - Group Identifier String: The block id to scroll to, a
+	 * @param groIdeStr - Group Identifier String: The block ID to scroll to, a
 	 *                    group name or a sentinel such as '__reminders'.
 	 *
 	 * @returns This function does not return anything.
@@ -2204,7 +2204,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 				const shoOrdArr = shoOrdRef.current || [];                                                      // What: Shown Order Array. Why: A drop index is a DOM position, which only makes sense against whatever order was actually rendered. How: This reads shoOrdRef.current, falling back to an empty array.
-				const newOrdArr = ordNumArr.map( ( curIndNum ) => shoOrdArr[ curIndNum ] ).filter( isaTruFun ); // What: New Order Array. Why: This translates the drop's own numeric indices back into real block ids. How: This maps each index through shoOrdArr, dropping any that resolve to nothing.
+				const newOrdArr = ordNumArr.map( ( curIndNum ) => shoOrdArr[ curIndNum ] ).filter( isaTruFun ); // What: New Order Array. Why: This translates the drop's own numeric indices back into real block IDs. How: This maps each index through shoOrdArr, dropping any that resolve to nothing.
 
 
 				actStoObj.reoGroFun( merOrdFun( staAppObj.groupOrder || [], newOrdArr ) ); // What: Reorder Groups Call. Why: This is the actual persisted write. How: This merges newOrdArr's own new order back into the fuller saved order via merOrdFun.
@@ -2279,7 +2279,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 			onDroOrdFun : ( ordNumArr ) => { // What: On Drop Order Function. Why: The actual persisted per-group picker order needs to be recomputed from the drop's own DOM-position indices. How: This maps ordNumArr back through curGroObj's own current entries, then merges the result into staAppObj.pickerOrder for this group.
 
 
-				const newOrdArr = ordNumArr.map( ( curIndNum ) => curGroObj.entArr[ curIndNum ].picRcdObj.id ); // What: New Order Array. Why: This translates the drop's own numeric indices back into real picker ids. How: This maps each index through curGroObj's own entries array.
+				const newOrdArr = ordNumArr.map( ( curIndNum ) => curGroObj.entArr[ curIndNum ].picRcdObj.id ); // What: New Order Array. Why: This translates the drop's own numeric indices back into real picker IDs. How: This maps each index through curGroObj's own entries array.
 
 
 				actStoObj.reoPicFun( curGroObj.namStr, merOrdFun( ( staAppObj.pickerOrder || {} )[ curGroObj.namStr ] || [], newOrdArr ) ); // What: Reorder Pickers In Group Call. Why: This is the actual persisted write, scoped to this one group. How: This merges newOrdArr's own new order back into this group's own fuller saved order via merOrdFun.
@@ -2411,7 +2411,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 		 *
 		 * @summary
 		 * Picks are computed up front so this function has stable
-		 * candidate pools and final ids before any animation starts. A
+		 * candidate pools and final IDs before any animation starts. A
 		 * picker only runs today if its own schedule allows it: the
 		 * current weekday must be in daysOfWeek, and if skipHolidays is
 		 * on, today must not be an active holiday.
@@ -2431,7 +2431,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 		for ( const curEntObj of staAppObj.today.entries ) { // What: Existing Entry Index Loop. Why: Every current entry needs indexing by picker before the main per-picker loop below can consult it. How: This walks staAppObj.today.entries, keying exiPicMap by pickerId (day-off cards, which have none, are excluded).
 
 
-			if ( curEntObj.pickerId && curEntObj.kind !== 'dayoff' ) exiPicMap.set( curEntObj.pickerId, curEntObj ); // What: Existing Entry Record. Why: A non-daily picker's still-open entry may carry over instead of being re-picked. How: This indexes every real (non-day-off) entry by its own picker id.
+			if ( curEntObj.pickerId && curEntObj.kind !== 'dayoff' ) exiPicMap.set( curEntObj.pickerId, curEntObj ); // What: Existing Entry Record. Why: A non-daily picker's still-open entry may carry over instead of being re-picked. How: This indexes every real (non-day-off) entry by its own picker ID.
 
 
 		}
@@ -2448,10 +2448,10 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 		const picNamSet = new Set< string >(); // What: Picked Name Set. Why: Item names already committed to today's list so far (lowercased) are fed to any avoidDuplicates picker below so it won't re-surface an item another picker already put on today's list; seeded with carried-over cadence picks (still "on the list" today, just not freshly picked), then grown as each fresh pick lands, in encounter order, matching "as it is being built" rather than checking against the final list. How: This is read by PIC_NAM_OBJ.picIteFun's own excNamSet option and added to throughout the loop below.
 
 
-		for ( const picIdeStr of staAppObj.daily.pickerIds ) { // What: Daily Picker Loop. Why: This is the actual per-picker scheduling/picking pass every other collection above feeds from. How: This walks every picker id in staAppObj.daily.pickerIds, gating and picking (or suppressing) each one in turn.
+		for ( const picIdeStr of staAppObj.daily.pickerIds ) { // What: Daily Picker Loop. Why: This is the actual per-picker scheduling/picking pass every other collection above feeds from. How: This walks every picker ID in staAppObj.daily.pickerIds, gating and picking (or suppressing) each one in turn.
 
 
-			const picRcdObj = staAppObj.pickers.find( ( curPicObj ) => curPicObj.id === picIdeStr ); // What: Picker Record Object. Why: Every check below needs the real picker record, not just its id. How: This finds the picker matching picIdeStr.
+			const picRcdObj = staAppObj.pickers.find( ( curPicObj ) => curPicObj.id === picIdeStr ); // What: Picker Record Object. Why: Every check below needs the real picker record, not just its ID. How: This finds the picker matching picIdeStr.
 
 
 			if ( !picRcdObj || picRcdObj.hidden ) continue; // What: Missing Or Hidden Guard. Why: A deleted or still-hidden (mid-onboarding) picker must not run today at all. How: This skips picIdeStr when picRcdObj is missing or flagged hidden.
@@ -2546,10 +2546,10 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 			if ( conRcdObj && CON_NAM_OBJ.supGatFun( conRcdObj ) ) { // What: Suppressed Branch. Why: See the doc comment just above. How: This surfaces (or skips, if already shown) a day-off card, then always continues past the pick attempt below.
 
 
-				if ( !carShoSet.has( conRcdObj.id ) ) { // What: First Hit Guard. Why: Only the first picker suppressed by this exact conditional should surface its own card. How: This runs the push below only the first time conRcdObj's own id is seen.
+				if ( !carShoSet.has( conRcdObj.id ) ) { // What: First Hit Guard. Why: Only the first picker suppressed by this exact conditional should surface its own card. How: This runs the push below only the first time conRcdObj's own ID is seen.
 
 
-					carShoSet.add( conRcdObj.id ); // What: Card Shown Add. Why: Every LATER picker suppressed by this same conditional must not surface a second card. How: This adds conRcdObj's own id to carShoSet.
+					carShoSet.add( conRcdObj.id ); // What: Card Shown Add. Why: Every LATER picker suppressed by this same conditional must not surface a second card. How: This adds conRcdObj's own ID to carShoSet.
 
 
 					const carTexStr = conRcdObj.cardText || conRcdObj.name; // What: Card Text String. Why: The day-off card needs its own display text. How: This reads conRcdObj.cardText, falling back to its own name.
@@ -2559,7 +2559,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 						cardText      : carTexStr,                  // What: Card Text. Why: The card shows the conditional's own message. How: This passes carTexStr.
-						conditionalId : conRcdObj.id,               // What: Conditional ID. Why: The card must know which conditional produced it. How: This passes conRcdObj's own id.
+						conditionalId : conRcdObj.id,               // What: Conditional ID. Why: The card must know which conditional produced it. How: This passes conRcdObj's own ID.
 						condName      : conRcdObj.name,             // What: Condition Name. Why: The card's title names the conditional. How: This passes conRcdObj's own name.
 						group         : picRcdObj.group || 'Other', // What: Group. Why: The card sits in the suppressed picker's own group. How: This passes that group, falling back to Other.
 						kind          : 'dayoff',                   // What: Kind. Why: The entry must render as a day-off card. How: This is the fixed 'dayoff' kind.
@@ -2575,11 +2575,11 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 						picStr : picIdeStr, // What: Picker String. Why: Slots are keyed by the picker that produced them. How: This passes picIdeStr.
 
-						infObj : { // What: Info Object. Why: This is the record LoaCarCom reads for this slot. How: This bundles the slot's own kind, candidates, conditional id, and card text.
+						infObj : { // What: Info Object. Why: This is the record LoaCarCom reads for this slot. How: This bundles the slot's own kind, candidates, conditional ID, and card text.
 
 
 							canArr : [],           // What: Candidate Array. Why: LoaCarCom's reel cycles through these. How: This passes the slot's own candidate list.
-							conStr : conRcdObj.id, // What: Conditional String. Why: A day-off slot already on screen from an earlier generation must be recognized. How: This passes conRcdObj's own id.
+							conStr : conRcdObj.id, // What: Conditional String. Why: A day-off slot already on screen from an earlier generation must be recognized. How: This passes conRcdObj's own ID.
 							kinStr : 'dayoff',     // What: Kind String. Why: LoaCarCom renders each kind differently. How: This is the fixed 'dayoff' kind.
 							texStr : carTexStr     // What: Text String. Why: A settled day-off slot shows the card's own text. How: This passes carTexStr.
 
@@ -2612,12 +2612,12 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 				picNamSet.add( picResObj.picObj.name.toLowerCase() ); // What: Picked Name Add. Why: A LATER avoidDuplicates picker in this same loop must not re-surface this exact name. How: This adds picResObj.picObj's own lowercased name to picNamSet.
 
-				newPicArr.push({ // What: New Pick Push. Why: This is the actual pending-commit record for this fresh pick. How: This bundles the picked item's id, the period key, picIdeStr, and the full picResObj.
+				newPicArr.push({ // What: New Pick Push. Why: This is the actual pending-commit record for this fresh pick. How: This bundles the picked item's ID, the period key, picIdeStr, and the full picResObj.
 
 
-					ideStr : picResObj.picObj.id, // What: Identifier String. Why: The committed entry needs the picked item's own id. How: This passes it.
+					ideStr : picResObj.picObj.id, // What: Identifier String. Why: The committed entry needs the picked item's own ID. How: This passes it.
 					perStr : perKeyStr,           // What: Period String. Why: A non-daily pick is tagged with its own period. How: This passes perKeyStr, null for a daily picker.
-					picStr : picIdeStr,           // What: Picker String. Why: The committed entry needs its own picker's id. How: This passes picIdeStr.
+					picStr : picIdeStr,           // What: Picker String. Why: The committed entry needs its own picker's ID. How: This passes picIdeStr.
 					resObj : picResObj            // What: Result Object. Why: The committed entry's pending mutations come from the pick result. How: This passes the whole picResObj.
 
 
@@ -2628,11 +2628,11 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 					picStr : picIdeStr, // What: Picker String. Why: Slots are keyed by the picker that produced them. How: This passes picIdeStr.
 
-					infObj : { // What: Info Object. Why: This is the record LoaCarCom reads for this slot. How: This bundles the slot's own kind, candidates, and picked id.
+					infObj : { // What: Info Object. Why: This is the record LoaCarCom reads for this slot. How: This bundles the slot's own kind, candidates, and picked ID.
 
 
 						canArr : picResObj.cycArr || [], // What: Candidate Array. Why: LoaCarCom's reel cycles through these. How: This passes the slot's own candidate list.
-						ideStr : picResObj.picObj.id,    // What: Identifier String. Why: A settled pick slot shows the item actually picked. How: This passes the picked item's own id.
+						ideStr : picResObj.picObj.id,    // What: Identifier String. Why: A settled pick slot shows the item actually picked. How: This passes the picked item's own ID.
 						kinStr : 'pick'                  // What: Kind String. Why: LoaCarCom renders each kind differently. How: This is the fixed 'pick' kind.
 
 
@@ -2775,15 +2775,15 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 			...newPicArr.map( ( curPikObj ) => ( { // What: Fresh Entries Spread. Why: Every fresh pick becomes a real entry, with its value/weight changes staged as pending until it is checked off. How: This maps each pick record to an entry-shaped object.
 
 
-				itemId   : curPikObj.ideStr, // What: Item ID. Why: The entry shows the picked item. How: This passes the pick record's own item id.
-				pickerId : curPikObj.picStr, // What: Picker ID. Why: The entry belongs to its picker. How: This passes the pick record's own picker id.
+				itemId   : curPikObj.ideStr, // What: Item ID. Why: The entry shows the picked item. How: This passes the pick record's own item ID.
+				pickerId : curPikObj.picStr, // What: Picker ID. Why: The entry belongs to its picker. How: This passes the pick record's own picker ID.
 
 				pending : { // What: Pending. Why: Nothing about the item changes until the entry is marked done. How: This stages every mutation the pick produced.
 
 
 					bumpPick    : true,                    // What: Bump Pick. Why: A checked-off pick counts toward the item's own pick stats. How: This asks the store to bump them on completion.
 					depletedEnd : curPikObj.resObj.depBoo, // What: Depleted End. Why: An ease-down item may have just run out. How: This passes the pick result's own depletion flag.
-					pickedId    : curPikObj.ideStr,        // What: Picked ID. Why: The store needs to know which item these mutations belong to. How: This passes the picked item's own id.
+					pickedId    : curPikObj.ideStr,        // What: Picked ID. Why: The store needs to know which item these mutations belong to. How: This passes the picked item's own ID.
 					pickerPatch : curPikObj.resObj.patObj, // What: Picker Patch. Why: Some modes update the picker itself on a pick. How: This passes the pick result's own picker patch.
 					updates     : curPikObj.resObj.updArr  // What: Updates. Why: The per-item value/weight changes wait for completion. How: This passes the pick result's own update list.
 
@@ -2815,7 +2815,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 		 * `{ carBoo, entObj }` wrapper) keeps its own eid across the
 		 * commit, so it is NOT departing; a day-off card has no pickerId
 		 * (its own loader slot is registered under the suppressed
-		 * picker's id instead), so it is matched by conditionalId:
+		 * picker's ID instead), so it is matched by conditionalId:
 		 * departing only when the conditional no longer produces a card.
 		 *
 		 * @author z4nta0 <https://github.com/z4nta0>
@@ -2834,7 +2834,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 
-				if ( curEntObj.kind === 'dayoff' ) return !nexDaoSet.has( curEntObj.conditionalId ); // What: Day-Off Departure Check. Why: A day-off card departs only when its conditional no longer produces one. How: This flags it when nexDaoSet lacks its own conditional id.
+				if ( curEntObj.kind === 'dayoff' ) return !nexDaoSet.has( curEntObj.conditionalId ); // What: Day-Off Departure Check. Why: A day-off card departs only when its conditional no longer produces one. How: This flags it when nexDaoSet lacks its own conditional ID.
 
 
 
@@ -2842,7 +2842,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 			} )
-			.map( ( curEntObj ) => curEntObj.eid ); // What: Eid Map. Why: The leaving set is keyed by entry id. How: This maps each departing entry to its own eid.
+			.map( ( curEntObj ) => curEntObj.eid ); // What: Eid Map. Why: The leaving set is keyed by entry ID. How: This maps each departing entry to its own eid.
 
 		// #endregion Departing Row Detection
 
@@ -2861,7 +2861,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 		 * yet), matching what's actually on screen right now. Reminders
 		 * whose day arrived while the generator was overdue weren't shown
 		 * a moment ago under the old anchor, and are about to become
-		 * visible under this genLisFun call's new one; diffing the two id
+		 * visible under this genLisFun call's new one; diffing the two ID
 		 * sets lets them get the entrance animation instead of popping in.
 		 *
 		 * @author z4nta0 <https://github.com/z4nta0>
@@ -2869,10 +2869,10 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 		*/
 
 		const oldDueArr = TAS_NAM_OBJ.visTodFun( staAppObj.tasks, staAppObj.reminderOpts, staAppObj.holidays, remAncObj );              // What: Old Due Array. Why: This is exactly what RemSecCom is showing right now, before this generation's own anchor shift. How: This calls TAS_NAM_OBJ.visTodFun with the PRE-generate remAncObj.
-		const depTasArr = oldDueArr.filter( ( curTasObj ) => TAS_NAM_OBJ.isaFulFun( curTasObj ) ).map( ( curTasObj ) => curTasObj.id ); // What: Departing Task Array. Why: A completed one-time reminder is about to be purged and needs its own exit animation first. How: This filters oldDueArr down to completed-once entries, then maps to just their ids.
-		const oldDueSet = new Set( oldDueArr.map( ( curTasObj ) => curTasObj.id ) );                                                    // What: Old Due Set. Why: The arrival diff below needs a fast membership check against the PRE-generate visible set. How: This collects every oldDueArr entry's own id.
+		const depTasArr = oldDueArr.filter( ( curTasObj ) => TAS_NAM_OBJ.isaFulFun( curTasObj ) ).map( ( curTasObj ) => curTasObj.id ); // What: Departing Task Array. Why: A completed one-time reminder is about to be purged and needs its own exit animation first. How: This filters oldDueArr down to completed-once entries, then maps to just their IDs.
+		const oldDueSet = new Set( oldDueArr.map( ( curTasObj ) => curTasObj.id ) );                                                    // What: Old Due Set. Why: The arrival diff below needs a fast membership check against the PRE-generate visible set. How: This collects every oldDueArr entry's own ID.
 		const newDueArr = TAS_NAM_OBJ.visTodFun( staAppObj.tasks, staAppObj.reminderOpts, staAppObj.holidays, genNowObj );              // What: New Due Array. Why: This is what becomes visible under the fresh, post-generate anchor. How: This calls TAS_NAM_OBJ.visTodFun with genNowObj as the anchor.
-		const ariTasArr = newDueArr.filter( ( curTasObj ) => !oldDueSet.has( curTasObj.id ) ).map( ( curTasObj ) => curTasObj.id );     // What: Arriving Task Array. Why: This is exactly which reminders are newly visible and deserve an entrance animation. How: This filters newDueArr down to ids absent from oldDueSet.
+		const ariTasArr = newDueArr.filter( ( curTasObj ) => !oldDueSet.has( curTasObj.id ) ).map( ( curTasObj ) => curTasObj.id );     // What: Arriving Task Array. Why: This is exactly which reminders are newly visible and deserve an entrance animation. How: This filters newDueArr down to IDs absent from oldDueSet.
 
 
 		if ( ( depIdeArr.length || depTasArr.length ) && !( redMotFun() ) ) { // What: Departure Animation Branch. Why: A departing row/reminder needs time to actually play its own exit animation before the underlying data changes out from under it. How: This stages both leaving sets, then awaits a fixed settle period.
@@ -2924,7 +2924,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 		if ( ariTasArr.length && !( redMotFun() ) ) { // What: Arrival Animation Branch. Why: A newly-visible reminder deserves its own brief entrance flourish instead of popping in silently. How: This stages ariTasSet, then clears it again shortly after.
 
 
-			setAriTasSet( new Set( ariTasArr ) ); // What: Arriving Task Set. Why: Newly-visible reminders play a brief arrival animation. How: This stores their ids in ariTasSet.
+			setAriTasSet( new Set( ariTasArr ) ); // What: Arriving Task Set. Why: Newly-visible reminders play a brief arrival animation. How: This stores their IDs in ariTasSet.
 
 			setTimeout( () => setAriTasSet( new Set() ), durMilFun( 'p03' ) ); // What: Arrival Clear Timeout. Why: The arrival animation only lasts its own p03 duration step. How: This empties ariTasSet once it finishes. // Duration Base Plus 3 ~= 366.9ms
 
@@ -3152,14 +3152,14 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 			const curSloObj = genMapObj[ picIdeStr ]; // What: Current Slot Object. Why: The day-off special case below needs this slot's own info. How: This reads genMapObj at picIdeStr.
 
 
-			if ( curSloObj && curSloObj.kinStr === 'dayoff' && havDaoSet.has( curSloObj.conStr ) ) continue; // What: Already Present Day-Off Skip. Why: A day-off card already on screen (by conditional, not picker id) needs no placeholder either. How: This skips picIdeStr when both conditions hold.
+			if ( curSloObj && curSloObj.kinStr === 'dayoff' && havDaoSet.has( curSloObj.conStr ) ) continue; // What: Already Present Day-Off Skip. Why: A day-off card already on screen (by conditional, not picker ID) needs no placeholder either. How: This skips picIdeStr when both conditions hold.
 
 
 
 			const picRcdObj = ( staAppObj.pickers || [] ).find( ( curPicObj ) => curPicObj.id === picIdeStr ); // What: Picker Record Object. Why: The placeholder itself needs the real picker record to render against. How: This finds the picker matching picIdeStr.
 
 
-			if ( !picRcdObj ) continue; // What: Missing Picker Guard. Why: A picker id with no matching record has nothing to placeholder at all. How: This skips picIdeStr when picRcdObj cannot be found.
+			if ( !picRcdObj ) continue; // What: Missing Picker Guard. Why: A picker ID with no matching record has nothing to placeholder at all. How: This skips picIdeStr when picRcdObj cannot be found.
 
 
 
@@ -3334,7 +3334,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	 * activeTour on first mount (a reload) so the tour resumes instead of
 	 * silently vanishing, mirroring app.tsx's own seeding. activeTour.id
 	 * only encodes the variant ('reminder-once'/'reminder-recurring'),
-	 * not the task id, so it is mapped back via the same taskId pairing
+	 * not the task ID, so it is mapped back via the same taskId pairing
 	 * RemTouCom's own varKeyStr prop uses below.
 	 *
 	 * @author z4nta0 <https://github.com/z4nta0>
@@ -3347,11 +3347,11 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 		const savTouObj = staAppObj.onboarding.activeTour; // What: Saved Tour Object. Why: This is the persisted record of whichever onboarding tour (if any) was mid-progress on last save. How: This reads staAppObj.onboarding.activeTour.
 
 
-		if ( !savTouObj || typeof savTouObj.id !== 'string' || !savTouObj.id.startsWith( 'reminder-' ) ) return null; // What: Non-Reminder Guard. Why: Only a "reminder-" prefixed activeTour id belongs to this state. How: This returns null early unless savTouObj holds a real, "reminder-"-prefixed id.
+		if ( !savTouObj || typeof savTouObj.id !== 'string' || !savTouObj.id.startsWith( 'reminder-' ) ) return null; // What: Non-Reminder Guard. Why: Only a "reminder-" prefixed activeTour ID belongs to this state. How: This returns null early unless savTouObj holds a real, "reminder-"-prefixed ID.
 
 
 
-		const varKeyStr = savTouObj.id.slice( 'reminder-'.length ); // What: Variant Key String. Why: The specific reminder variant (once/recurring) still needs mapping back to a concrete sample task id below. How: This strips the 'reminder-' prefix off savTouObj's own id.
+		const varKeyStr = savTouObj.id.slice( 'reminder-'.length ); // What: Variant Key String. Why: The specific reminder variant (once/recurring) still needs mapping back to a concrete sample task ID below. How: This strips the 'reminder-' prefix off savTouObj's own ID.
 
 
 
@@ -3384,7 +3384,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	 *
 	 * @param touKinStr - Tour Kind String: Which kind of tour to start,
 	 *                    'picker', 'pageTour', 'appFeature', or 'reminder'.
-	 * @param touIdeStr - Tour Identifier String: The id of the tour to start.
+	 * @param touIdeStr - Tour Identifier String: The ID of the tour to start.
 	 *
 	 * @returns This function does not return anything.
 	 *
@@ -3398,13 +3398,13 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	const staTouFun = ( touKinStr : string, touIdeStr : string ) => { // What: Start Tour Function. Why: Every launcher card's own Play button (or row click) funnels through this one dispatcher, since which state it actually starts depends on touKinStr. How: This dispatches picker/pageTour/appFeature tours up to the app level, otherwise stages a local reminder mini-tour.
 
 
-		if ( touKinStr === 'picker' ) onStaPicFun( touIdeStr ); // What: Picker Tour Branch. Why: A picker mini-tour runs at the app level, since its steps leave the Today tab. How: This calls onStaPicFun with the tour's own id.
+		if ( touKinStr === 'picker' ) onStaPicFun( touIdeStr ); // What: Picker Tour Branch. Why: A picker mini-tour runs at the app level, since its steps leave the Today tab. How: This calls onStaPicFun with the tour's own ID.
 
-		else if ( touKinStr === 'pageTour' ) onStaPagFun( touIdeStr ); // What: Page Tour Branch. Why: A page tour also runs at the app level. How: This calls onStaPagFun with the tour's own id.
+		else if ( touKinStr === 'pageTour' ) onStaPagFun( touIdeStr ); // What: Page Tour Branch. Why: A page tour also runs at the app level. How: This calls onStaPagFun with the tour's own ID.
 
-		else if ( touKinStr === 'appFeature' ) onStaFeaFun( touIdeStr ); // What: App Feature Branch. Why: An App Features tutorial also runs at the app level. How: This calls onStaFeaFun with the feature's own id.
+		else if ( touKinStr === 'appFeature' ) onStaFeaFun( touIdeStr ); // What: App Feature Branch. Why: An App Features tutorial also runs at the app level. How: This calls onStaFeaFun with the feature's own ID.
 
-		else setMinTouObj( { ideStr : touIdeStr, kinStr : touKinStr } ); // What: Local Tour Branch. Why: A reminder mini-tour runs inside Today itself. How: This stores the tour's own kind and id in minTouObj, which mounts RemTouCom.
+		else setMinTouObj( { ideStr : touIdeStr, kinStr : touKinStr } ); // What: Local Tour Branch. Why: A reminder mini-tour runs inside Today itself. How: This stores the tour's own kind and ID in minTouObj, which mounts RemTouCom.
 
 
 	};
@@ -3655,7 +3655,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 				 * seeded hidden so it didn't clutter the list alongside the
 				 * still-open launcher cards. Surfaces them all now, right
 				 * before genLisFun actually runs. Excludes the eternal samples
-				 * themselves by id, which stay hidden forever.
+				 * themselves by ID, which stay hidden forever.
 				 *
 				 * @author z4nta0 <https://github.com/z4nta0>
 				 *
@@ -3852,14 +3852,14 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 								>{ /* What: Brand Mark SVG Element. Why: This draws the small square "Ease My Life" logo mark. How: This is a fixed-viewBox icon composed of a grid, a rounded-square badge outline, and a clipped glyph path. */ }
 
 
-									<defs>{ /* What: Clip Defs Element. Why: An SVG clipPath can only be applied via a defined, referenced id, not inline. How: This holds the one clipPath definition the glyph path below references. */ }
+									<defs>{ /* What: Clip Defs Element. Why: An SVG clipPath can only be applied via a defined, referenced ID, not inline. How: This holds the one clipPath definition the glyph path below references. */ }
 
 
 										<clipPath
 											id='braMarCli--tod'
 
 											clipPathUnits='userSpaceOnUse'
-										>{ /* What: Badge Clippath Element. Why: The glyph path's own curves slightly overshoot the rounded-square badge and need to be masked to it. How: This defines a rounded-square clip region, given a unique id so it can be referenced via url(#...). */ }
+										>{ /* What: Badge Clippath Element. Why: The glyph path's own curves slightly overshoot the rounded-square badge and need to be masked to it. How: This defines a rounded-square clip region, given a unique ID so it can be referenced via url(#...). */ }
 
 
 											<rect
@@ -4060,7 +4060,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 				<BacFloCom
 					meaEleRef={ todBodRef }
 					tabIdeStr='today'
-				/>{ /* What: Background Flourish Component. Why: Today needs the same decorative background glyphs every other tab renders behind its own centered column. How: This is passed the fixed 'today' tab id and todBodRef. */ }
+				/>{ /* What: Background Flourish Component. Why: Today needs the same decorative background glyphs every other tab renders behind its own centered column. How: This is passed the fixed 'today' tab ID and todBodRef. */ }
 
 
 
@@ -4155,10 +4155,10 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 
-						<ul className={ cssModObj.raiLisUno }>{ /* What: Rail List Unordered Element. Why: Every rail button is one list item in this shared list. How: This maps bloOrdArr to an <li> for each entry that has a rail button, dispatching by sentinel/real-group id. */ }
+						<ul className={ cssModObj.raiLisUno }>{ /* What: Rail List Unordered Element. Why: Every rail button is one list item in this shared list. How: This maps bloOrdArr to an <li> for each entry that has a rail button, dispatching by sentinel/real-group ID. */ }
 
 
-							{ bloOrdArr.map( ( curIdeStr ) => { // What: Rail Button Map. Why: One rail button is needed per block, dispatched by whichever sentinel or real group id curIdeStr holds. How: This returns the Reminders button, the Page Tours button (when relevant), or a real group's own button.
+							{ bloOrdArr.map( ( curIdeStr ) => { // What: Rail Button Map. Why: One rail button is needed per block, dispatched by whichever sentinel or real group ID curIdeStr holds. How: This returns the Reminders button, the Page Tours button (when relevant), or a real group's own button.
 
 
 								if ( curIdeStr === '__reminders' ) { // What: Reminders Rail Branch. Why: The Reminders block always gets its own rail entry. How: This returns its rail item, counting done reminders plus tutorial task cards.
@@ -4253,10 +4253,10 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 
-								const curGroObj = groNamObj[ curIdeStr ]; // What: Current Group Object. Why: Every other id in bloOrdArr must resolve to a real group. How: This reads groNamObj at curIdeStr.
+								const curGroObj = groNamObj[ curIdeStr ]; // What: Current Group Object. Why: Every other ID in bloOrdArr must resolve to a real group. How: This reads groNamObj at curIdeStr.
 
 
-								if ( !curGroObj ) return null; // What: Missing Group Guard. Why: A stale id with no matching group has nothing to render at all. How: This returns null when curGroObj cannot be found.
+								if ( !curGroObj ) return null; // What: Missing Group Guard. Why: A stale ID with no matching group has nothing to render at all. How: This returns null when curGroObj cannot be found.
 
 
 
@@ -4423,7 +4423,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 							>{ /* What: Celebration Overlay Div Element. Why: This is the actual portaled overlay hosting either style's own particles. How: This renders either the confetti pieces or the sparkle pieces, per celStyStr. */ }
 
 
-								{ celStyStr === 'confetti' && parIteArr.map( ( curParObj ) => ( // What: Confetti Particle List Render. Why: One piece is needed per entry in parIteArr, only for the confetti style. How: This maps parIteArr to one confetti piece per entry, keyed by its own id, only while celStyStr is 'confetti'.
+								{ celStyStr === 'confetti' && parIteArr.map( ( curParObj ) => ( // What: Confetti Particle List Render. Why: One piece is needed per entry in parIteArr, only for the confetti style. How: This maps parIteArr to one confetti piece per entry, keyed by its own ID, only while celStyStr is 'confetti'.
 
 
 									<i
@@ -4443,7 +4443,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 								))}
 
-								{ celStyStr === 'sparkle' && parIteArr.map( ( curParObj ) => ( // What: Sparkle Particle List Render. Why: One piece is needed per entry in parIteArr, only for the sparkle style. How: This maps parIteArr to one sparkle piece per entry, keyed by its own id, only while celStyStr is 'sparkle'.
+								{ celStyStr === 'sparkle' && parIteArr.map( ( curParObj ) => ( // What: Sparkle Particle List Render. Why: One piece is needed per entry in parIteArr, only for the sparkle style. How: This maps parIteArr to one sparkle piece per entry, keyed by its own ID, only while celStyStr is 'sparkle'.
 
 
 									<span
@@ -4482,7 +4482,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 						>{ /* What: Group Drag Div Element. Why: This is the actual drag container REO_NAM_OBJ scopes group drags to. How: This maps genOrdArr to one Reminders/Page-Tours/group section per entry. Its data-element-name-hook is read by the tours. */ }
 
 
-							{ genOrdArr.map( ( curIdeStr ) => { // What: Content Column Map. Why: One section is needed per block, dispatched by whichever sentinel or real group id curIdeStr holds. How: This returns the Reminders section, the Page Tours section (when relevant), or a real group's own section.
+							{ genOrdArr.map( ( curIdeStr ) => { // What: Content Column Map. Why: One section is needed per block, dispatched by whichever sentinel or real group ID curIdeStr holds. How: This returns the Reminders section, the Page Tours section (when relevant), or a real group's own section.
 
 
 								if ( curIdeStr === '__reminders' ) { // What: Reminders Section Branch. Why: The Reminders block renders through RemSecCom rather than a plain group. How: This returns RemSecCom wired to the shared state, Edit Mode, and tutorial handlers.
@@ -4567,7 +4567,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 											>{ /* What: Today List Div Element. Why: Every visible tour card shares this one list column. How: This maps visTouArr to one PagTouCom per entry. Its data-element-name-hook is read by the drag-to-reorder code. */ }
 
 
-												{ visTouArr.map( ( curTouObj ) => ( // What: Page Tour Card List Render. Why: One card is needed per visible page tour. How: This maps visTouArr to one PagTouCom per entry, keyed by its own id.
+												{ visTouArr.map( ( curTouObj ) => ( // What: Page Tour Card List Render. Why: One card is needed per visible page tour. How: This maps visTouArr to one PagTouCom per entry, keyed by its own ID.
 
 
 													<PagTouCom
@@ -4602,7 +4602,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 								const curGroObj = groNamObj[ curIdeStr ] || ( sloGroObj[ curIdeStr ] ? { entArr : [], namStr : curIdeStr } : null ); // What: Current Group Object. Why: A group with no entries yet, mounted only to host an incoming loader card during generation, still needs a { entArr : [], namStr } stand-in. How: This reads groNamObj at curIdeStr, falling back to that stand-in only when sloGroObj has a pending slot for it.
 
 
-								if ( !curGroObj ) return null; // What: Missing Group Guard. Why: A stale id with no matching group and no pending slot has nothing to render at all. How: This returns null when curGroObj cannot be found.
+								if ( !curGroObj ) return null; // What: Missing Group Guard. Why: A stale ID with no matching group and no pending slot has nothing to render at all. How: This returns null when curGroObj cannot be found.
 
 
 

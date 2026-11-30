@@ -109,13 +109,13 @@ function ColDisCom ( { children, className = '', isaInsBoo = false, open } : Cdc
 
 
 
-		let rafTwoNum = 0; // What: Request-Animation-Frame Two Number. Why: The cleanup below must be able to cancel the second frame as well as the first. How: This holds the second frame's request id, set once the first frame runs, and stays 0 until then.
+		let rafTwoNum = 0; // What: Request-Animation-Frame Two Number. Why: The cleanup below must be able to cancel the second frame as well as the first. How: This holds the second frame's request ID, set once the first frame runs, and stays 0 until then.
 
 
-		const rafOneNum = requestAnimationFrame( () => { // What: Request-Animation-Frame One Number. Why: One frame lets the collapsed 0fr state actually paint before the second frame flips it. How: This schedules the second frame request below and stores its id in rafTwoNum.
+		const rafOneNum = requestAnimationFrame( () => { // What: Request-Animation-Frame One Number. Why: One frame lets the collapsed 0fr state actually paint before the second frame flips it. How: This schedules the second frame request below and stores its ID in rafTwoNum.
 
 
-			rafTwoNum = requestAnimationFrame( () => setExpStaBoo( true ) ); // What: Second Frame Request Assignment. Why: This is the actual frame that flips the grid row to 1fr, animating the expand. How: This schedules setExpStaBoo(true) one more frame later and keeps its id for the cleanup.
+			rafTwoNum = requestAnimationFrame( () => setExpStaBoo( true ) ); // What: Second Frame Request Assignment. Why: This is the actual frame that flips the grid row to 1fr, animating the expand. How: This schedules setExpStaBoo(true) one more frame later and keeps its ID for the cleanup.
 
 
 		} );

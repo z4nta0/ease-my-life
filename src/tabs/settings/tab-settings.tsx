@@ -455,7 +455,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 	const [ actSecStr, setActSecStr ] = React.useState( 'daily' ); // What: Active Section String And Setter. Why: Both the rail's own highlighted link and the scroll-spy effect below need one shared source of truth for which section reads as current. How: This is written by the scroll-spy effect during normal scrolling and by jumSecFun when a rail link is clicked. // Mirrors the Today tab's own group rail. The scroll container is the app's main content element (hook appConMai); sections live in the right pane and the sticky rail on the left above 760px wide, with the rail a sticky bar above the sections at 760px and below, tracks and drives position.
 	const [ legMinNum, setLegMinNum ] = React.useState( 0 );       // What: Legal Minimum Number And Setter. Why: Legal is the last section, so without extra room below it the page runs out of scroll before its own top can reach the spy's base line. How: This holds the minimum height the Legal section needs, measured by the Legal spacer effect below and applied as its own minHeight.
 
-	const secMapRef = React.useRef< Record< string, HTMLElement | null > >( {} ); // What: Section Map Reference. Why: Every section below registers itself here via its own ref callback, giving the scroll-spy/jump-to logic a live lookup from section id to DOM element. How: This is written to by each section's own ref prop and read throughout this component.
+	const secMapRef = React.useRef< Record< string, HTMLElement | null > >( {} ); // What: Section Map Reference. Why: Every section below registers itself here via its own ref callback, giving the scroll-spy/jump-to logic a live lookup from section ID to DOM element. How: This is written to by each section's own ref prop and read throughout this component.
 	const raiEleRef = React.useRef< HTMLElement | null >( null );                 // What: Rail Element Reference. Why: stiOffFun and the rail-fade effect both need a handle on the rail's own outer element. How: This is attached to the aside's own ref prop below.
 	const raiScrRef = React.useRef< HTMLDivElement | null >( null );              // What: Rail Scroll Reference. Why: The rail-fade effect needs to read scroll position from the actual scrolling element, distinct from the sticky outer rail the fade attributes are toggled on. How: This is attached to the rail's own inner scroll wrapper below. // The mobile pill bar's own horizontal scroller, separate from raiEleRef; see the fade-edge effect's own comment below for why.
 	const rooEleRef = React.useRef< HTMLDivElement | null >( null );              // What: Root Element Reference. Why: The scroll-spy effect needs a handle on this component's own root to find its nearest appConMai scroll ancestor. How: This is attached to the tab's own outer div below.
@@ -517,7 +517,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 		const scrConEle = rooEleRef.current?.closest( '[data-element-name-hook~="appConMai"]' );   // What: Scroll Container Element. Why: The shared appConMai scroller, not the window, is what actually needs to be measured/listened to in the normal case. How: This walks up from this component's own root to the nearest appConMai ancestor.
-		const spyIdeSet = new Set( [ 'daily', 'holidays', 'data', 'account', 'about', 'legal' ] ); // What: Spy Identifier Set. Why: Every section after the first should be assignable active purely from scroll position. How: This is checked inside the loop below, skipping any section whose id is not a member. // Appearance is left out on purpose: it's the fallback whenever no later section has crossed the base line. Legal can take part like every other section thanks to the Legal spacer effect below, which gives it enough scroll room to reach the base line.
+		const spyIdeSet = new Set( [ 'daily', 'holidays', 'data', 'account', 'about', 'legal' ] ); // What: Spy Identifier Set. Why: Every section after the first should be assignable active purely from scroll position. How: This is checked inside the loop below, skipping any section whose ID is not a member. // Appearance is left out on purpose: it's the fallback whenever no later section has crossed the base line. Legal can take part like every other section thanks to the Legal spacer effect below, which gives it enough scroll room to reach the base line.
 
 
 		const onScrEveFun = () => { // What: On Scroll Event Function. Why: This is the actual scroll-spy computation, re-run on every scroll event. How: This finds the last spy-eligible section whose own top has crossed the base line.
@@ -529,13 +529,13 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 			const basLinNum = ( scrConEle ? scrConEle.getBoundingClientRect().top : 0 ) + stiOffFun() + rhyPixFun( 'm02' ); // What: Base Line Number. Why: A section only counts as "reached" once its own top has scrolled up past this line. How: This adds the sticky offset plus an m02 rhythm step of margin to the scroll container's own top (or 0 for the window case). // Vertical Rhythm Base Minus 2 ~= 8.304px
 
-			let besIdeStr = secEntArr[ 0 ][ 0 ]; // What: Best Identifier String. Why: Some section must always end up active, defaulting to the very first one. How: This starts at the first entry's own id and is overwritten below as later, already-reached sections are found.
+			let besIdeStr = secEntArr[ 0 ][ 0 ]; // What: Best Identifier String. Why: Some section must always end up active, defaulting to the very first one. How: This starts at the first entry's own ID and is overwritten below as later, already-reached sections are found.
 
 
 			for ( const [ secIdeStr, secCurEle ] of secEntArr ) { // What: Section Scan Loop. Why: The last spy-eligible section whose own top has crossed the base line is the one that should read active. How: This iterates every registered section in order, keeping the latest one that qualifies.
 
 
-				if ( !spyIdeSet.has( secIdeStr ) ) continue; // What: Spy Eligibility Guard. Why: Appearance, the fallback section, must never be assigned active by this scan. How: This skips any section id not present in spyIdeSet.
+				if ( !spyIdeSet.has( secIdeStr ) ) continue; // What: Spy Eligibility Guard. Why: Appearance, the fallback section, must never be assigned active by this scan. How: This skips any section ID not present in spyIdeSet.
 
 
 
@@ -670,7 +670,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 		const secCurEle = secMapRef.current[ secIdeStr ]; // What: Section Current Element. Why: There is nothing to jump to if this section has not actually registered a ref. How: This looks up secIdeStr in secMapRef.
 
 
-		if ( !secCurEle ) return; // What: Missing Section Guard. Why: A stale or unregistered section id must not crash the jump. How: This bails out early when secCurEle came back undefined.
+		if ( !secCurEle ) return; // What: Missing Section Guard. Why: A stale or unregistered section ID must not crash the jump. How: This bails out early when secCurEle came back undefined.
 
 
 
@@ -1239,7 +1239,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 		dowLinEle.href     = expUrlStr;                          // What: Download Href Assignment. Why: This is what actually points the anchor at the freshly-built backup blob. How: This sets dowLinEle's own href to expUrlStr.
-		dowLinEle.download = `ease-my-life-${ datStaStr }.json`; // What: Download Filename Assignment. Why: A named download attribute is what gives the saved file a sensible name instead of a random blob id. How: This sets dowLinEle's own download attribute to a dated, app-branded filename.
+		dowLinEle.download = `ease-my-life-${ datStaStr }.json`; // What: Download Filename Assignment. Why: A named download attribute is what gives the saved file a sensible name instead of a random blob ID. How: This sets dowLinEle's own download attribute to a dated, app-branded filename.
 
 		// #endregion File Build
 
@@ -1467,7 +1467,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 
-	const bmcIdeStr = 'braMarCli--set'; // What: Brand-Mark-ClipPath Identifier String. Why: This header renders the same logo svg as every other tab header, and clipPath ids must be document-unique. How: This appends a "--set" modifier to the shared braMarCli base id, keeping it distinct from the nav's own unmodified "braMarCli" and the other tabs' logos.
+	const bmcIdeStr = 'braMarCli--set'; // What: Brand-Mark-ClipPath Identifier String. Why: This header renders the same logo svg as every other tab header, and clipPath IDs must be document-unique. How: This appends a "--set" modifier to the shared braMarCli base ID, keeping it distinct from the nav's own unmodified "braMarCli" and the other tabs' logos.
 
 
 
@@ -1553,14 +1553,14 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 						>{ /* What: Brand Mark SVG Element. Why: This draws the small square "Ease My Life" logo mark. How: This is a fixed-viewBox icon composed of a clip definition, a grid, a rounded-square badge outline, and a clipped glyph path. */ }
 
 
-							<defs>{ /* What: Clip Defs Element. Why: An SVG clipPath can only be applied via a defined, referenced id, not inline. How: This holds the one clipPath definition the glyph path below references. */ }
+							<defs>{ /* What: Clip Defs Element. Why: An SVG clipPath can only be applied via a defined, referenced ID, not inline. How: This holds the one clipPath definition the glyph path below references. */ }
 
 
 								<clipPath
 									id={ bmcIdeStr }
 
 									clipPathUnits='userSpaceOnUse'
-								>{ /* What: Badge Clippath Element. Why: The glyph path's own curves slightly overshoot the rounded-square badge and need to be masked to it. How: This defines a rounded-square clip region, given a unique id so it can be referenced via url(#...). */ }
+								>{ /* What: Badge Clippath Element. Why: The glyph path's own curves slightly overshoot the rounded-square badge and need to be masked to it. How: This defines a rounded-square clip region, given a unique ID so it can be referenced via url(#...). */ }
 
 
 									<rect
@@ -1734,7 +1734,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 					<section
-						ref={ ( secCurEle ) => { secMapRef.current[ 'appearance' ] = secCurEle; } } // What: Section Reference Callback. Why: The rail's scroll tracking and jump links look each section up by its id. How: This writes the section's element into secMapRef under its 'appearance' key.
+						ref={ ( secCurEle ) => { secMapRef.current[ 'appearance' ] = secCurEle; } } // What: Section Reference Callback. Why: The rail's scroll tracking and jump links look each section up by its ID. How: This writes the section's element into secMapRef under its 'appearance' key.
 
 						className={ cssModObj.setAppSec }
 
@@ -2043,7 +2043,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 					<section
-						ref={ ( secCurEle ) => { secMapRef.current[ 'daily' ] = secCurEle; } } // What: Section Reference Callback. Why: The rail's scroll tracking and jump links look each section up by its id. How: This writes the section's element into secMapRef under its 'daily' key.
+						ref={ ( secCurEle ) => { secMapRef.current[ 'daily' ] = secCurEle; } } // What: Section Reference Callback. Why: The rail's scroll tracking and jump links look each section up by its ID. How: This writes the section's element into secMapRef under its 'daily' key.
 
 						className={ cssModObj.setDaiSec }
 
@@ -2260,7 +2260,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 					<section
-						ref={ ( secCurEle ) => { secMapRef.current[ 'holidays' ] = secCurEle; } } // What: Section Reference Callback. Why: The rail's scroll tracking and jump links look each section up by its id. How: This writes the section's element into secMapRef under its 'holidays' key.
+						ref={ ( secCurEle ) => { secMapRef.current[ 'holidays' ] = secCurEle; } } // What: Section Reference Callback. Why: The rail's scroll tracking and jump links look each section up by its ID. How: This writes the section's element into secMapRef under its 'holidays' key.
 
 						className={ cssModObj.setHolSec }
 
@@ -2297,7 +2297,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 					<section
-						ref={ ( secCurEle ) => { secMapRef.current[ 'data' ] = secCurEle; } } // What: Section Reference Callback. Why: The rail's scroll tracking and jump links look each section up by its id. How: This writes the section's element into secMapRef under its 'data' key.
+						ref={ ( secCurEle ) => { secMapRef.current[ 'data' ] = secCurEle; } } // What: Section Reference Callback. Why: The rail's scroll tracking and jump links look each section up by its ID. How: This writes the section's element into secMapRef under its 'data' key.
 
 						className={ cssModObj.setDatSec }
 
@@ -2872,7 +2872,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 					<section
-						ref={ ( secCurEle ) => { secMapRef.current[ 'account' ] = secCurEle; } } // What: Section Reference Callback. Why: The rail's scroll tracking and jump links look each section up by its id. How: This writes the section's element into secMapRef under its 'account' key.
+						ref={ ( secCurEle ) => { secMapRef.current[ 'account' ] = secCurEle; } } // What: Section Reference Callback. Why: The rail's scroll tracking and jump links look each section up by its ID. How: This writes the section's element into secMapRef under its 'account' key.
 
 						className={ cssModObj.setAccSec }
 
@@ -2898,7 +2898,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 					<section
-						ref={ ( secCurEle ) => { secMapRef.current[ 'about' ] = secCurEle; } } // What: Section Reference Callback. Why: The rail's scroll tracking and jump links look each section up by its id. How: This writes the section's element into secMapRef under its 'about' key.
+						ref={ ( secCurEle ) => { secMapRef.current[ 'about' ] = secCurEle; } } // What: Section Reference Callback. Why: The rail's scroll tracking and jump links look each section up by its ID. How: This writes the section's element into secMapRef under its 'about' key.
 
 						className={ cssModObj.setAboSec }
 
@@ -3026,7 +3026,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 
-										const hasReaBoo = staAppObj.pickers.some( ( picCurObj ) => !ONB_SPI_ARR.includes( picCurObj.id ) ); // What: Has Real Boolean. Why: Only a real, established account (one holding at least 1 non-sample picker) needs this self-healing correction applied. How: This is true whenever any of staAppObj.pickers is not one of the seeded sample picker ids. // Self-healing for accounts whose checklistDone and appFeaturesIntroSeen were left false by an old migration gap: an account with a real picker is past onboarding, so both are set true before the replay starts.
+										const hasReaBoo = staAppObj.pickers.some( ( picCurObj ) => !ONB_SPI_ARR.includes( picCurObj.id ) ); // What: Has Real Boolean. Why: Only a real, established account (one holding at least 1 non-sample picker) needs this self-healing correction applied. How: This is true whenever any of staAppObj.pickers is not one of the seeded sample picker IDs. // Self-healing for accounts whose checklistDone and appFeaturesIntroSeen were left false by an old migration gap: an account with a real picker is past onboarding, so both are set true before the replay starts.
 
 
 										actStoObj.setOnbFun({ // What: Set Onboarding Call. Why: This is the actual reset of the tour's own onboarding flags, always clearing the core 5 and conditionally correcting the 2 self-healing ones. How: This spreads in appFeaturesIntroSeen/checklistDone only while hasReaBoo is true.
@@ -3063,7 +3063,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 					<section
-						ref={ ( secCurEle ) => { secMapRef.current[ 'legal' ] = secCurEle; } } // What: Section Reference Callback. Why: The rail's scroll tracking and jump links look each section up by its id. How: This writes the section's element into secMapRef under its 'legal' key.
+						ref={ ( secCurEle ) => { secMapRef.current[ 'legal' ] = secCurEle; } } // What: Section Reference Callback. Why: The rail's scroll tracking and jump links look each section up by its ID. How: This writes the section's element into secMapRef under its 'legal' key.
 
 						className={ cssModObj.setLegSec }
 

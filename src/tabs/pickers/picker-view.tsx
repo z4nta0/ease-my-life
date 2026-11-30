@@ -11,14 +11,14 @@ import { ButBasCom    } from '../../ui/button.tsx';       // What: Button Base C
 import { durMilFun    } from '../../utils/rhythm.ts';     // What: Duration Millisecond Function. Why: Exit timers must end with the animation they wait on. How: This returns a duration step's length in milliseconds.
 import { IcoSvgCom    } from '../../ui/icon.tsx';         // What: Icon SVG Component. Why: Buttons and status rows throughout this file need a small recognizable glyph. How: This is rendered wherever an icon is needed, given a name and a size.
 import { InfTipCom    } from '../../ui/info-tip.tsx';     // What: Info Tip Component. Why: Several controls need an explanatory tooltip on hover/focus. How: This wraps the tipped element, such as a row's weight pill, given the tooltip's own label text.
-import { isaTruFun    } from '../../utils/guard.ts';      // What: Is-A Truthy Function. Why: Entries without an item drop out of the Today id set. How: This filters them so the set holds only real ids.
+import { isaTruFun    } from '../../utils/guard.ts';      // What: Is-A Truthy Function. Why: Entries without an item drop out of the Today ID set. How: This filters them so the set holds only real IDs.
 import { IteCarCom    } from './item-card.tsx';           // What: Item Card Component. Why: Adding or editing a pool item opens the shared item card, holding the same weight/ease editor the Today tab uses. How: This is rendered below the pool list, wired to either the real store actions or the local draft-item actions.
 import { PIC_NAM_OBJ  } from '../../core/pickers.ts';     // What: Pickers Namespace Object. Why: This is the namespace of pure picking-engine functions this file drives each pick through. How: This is called for the pick engine's functions and read for its default values.
 import { PicForCom    } from './picker-form.tsx';         // What: Picker Form Component. Why: Editing a picker's details reuses the create form's Details step. How: This is rendered in place of the view while ediOpeBoo is on.
 import { PicStrCom    } from '../../ui/picker-strip.tsx'; // What: Picker Strip Component. Why: Pick One plays the shared reel, spotlight, or dissolve reveal before showing its result. How: This is rendered in the run stage while a pick is cycling.
 import { PilTagCom    } from '../../ui/pill-tag.tsx';     // What: Pill Tag Component. Why: Small status labels need a consistent pill styling. How: This wraps each label, the picker's mode name for one.
 import { ProBarCom    } from './progress-bar.tsx';        // What: Progress Bar Component. Why: A pool item's drift value needs a visual readiness bar, not just a raw number. How: This is rendered inside the pool row's InfTipCom alongside the raw value.
-import { ranIdeFun    } from '../../utils/random-id.ts';  // What: Random Identifier Function. Why: A new draft item needs a stable id before it's committed. How: This mints an 'it_' id.
+import { ranIdeFun    } from '../../utils/random-id.ts';  // What: Random Identifier Function. Why: A new draft item needs a stable ID before it's committed. How: This mints an 'it_' ID.
 import { redMotFun    } from '../../utils/motion.ts';     // What: Reduced Motion Function. Why: The buttons' exit delay must be skipped for a user who prefers reduced motion. How: This is checked before the exit delay, so the action runs at once.
 import { rhyPixFun    } from '../../utils/rhythm.ts';     // What: Rhythm Pixel Function. Why: Pixel layout math here needs the same step sizes the stylesheet uses. How: This returns a vertical rhythm step in pixels at the current root font size.
 import { scrBehFun    } from '../../utils/motion.ts';     // What: Scroll Behavior Function. Why: Script-driven scrolls here should jump instead of glide for a user who prefers reduced motion. How: This is called for each scroll's behavior.
@@ -106,12 +106,12 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 	const touBusObj = useEmlTouFun();                 // What: Tour Bus Object. Why: Several buttons on this view must narrow or disable themselves while a guided tour is walking through this exact screen. How: This subscribes to the shared tour event bus, read through its own fields below.
 	const isaTouBoo = touBusObj.touPhaStr === 'tour'; // What: Is-A Tour Boolean. Why: Every gate below needs to know a tour is actually running before it even checks which one. How: This is reused as the shared first operand of every tour-gating boolean that follows.
 
-	const intSenBoo = isaTouBoo && touBusObj.touIdeStr === 'page-explore_pickers' && touBusObj.touSteNum === 7;                         // What: Intercept Send Boolean. Why: The Pickers page tour's own "Add to Todo List" step wants the real Send to Today -> Sent! animation to play, so the user sees what the button actually does, but explicitly does NOT want a real entry landing on Today from it, since this is a tutorial pick on a disposable sample picker, not something the user meant to act on. How: This gates on the exact tour id and step that step is shown at.
+	const intSenBoo = isaTouBoo && touBusObj.touIdeStr === 'page-explore_pickers' && touBusObj.touSteNum === 7;                         // What: Intercept Send Boolean. Why: The Pickers page tour's own "Add to Todo List" step wants the real Send to Today -> Sent! animation to play, so the user sees what the button actually does, but explicitly does NOT want a real entry landing on Today from it, since this is a tutorial pick on a disposable sample picker, not something the user meant to act on. How: This gates on the exact tour ID and step that step is shown at.
 	const disDonBoo = intSenBoo || ( isaTouBoo && touBusObj.touIdeStr === 'appfeature-feat_manual_pick' && touBusObj.touSteNum === 3 ); // What: Disable Done Boolean. Why: Done needs the same visual and functional disabling during App Features' own "Make your first manual pick" tour's equivalent step, since leaving would discard the very pick that tour just walked the user through making, and would also make the step's own target (this whole done/sent view) vanish. How: Re-roll is deliberately NOT included here, unlike intSenBoo above: App Features wants Re-roll to stay genuinely usable without counting as this step's own advancing click; this is deliberately a SEPARATE flag from intSenBoo, since that one also skips the real actions.addEntFun call in senTodFun below, which is correct for the page tour's disposable sample pick but wrong here.
-	const disIteBoo = isaTouBoo && touBusObj.touIdeStr === 'page-explore_pickers' && touBusObj.touSteNum === 8;                         // What: Disable Item Boolean. Why: Step 9 ("Picker Items") highlights the pool's per-item Send to Today/Edit/Delete buttons but explicitly doesn't want any of them actually usable from there, since narrating what they do is the point, not inviting the user to act on a disposable tutorial picker's real items. How: This gates on the exact tour id and step that step is shown at.
+	const disIteBoo = isaTouBoo && touBusObj.touIdeStr === 'page-explore_pickers' && touBusObj.touSteNum === 8;                         // What: Disable Item Boolean. Why: Step 9 ("Picker Items") highlights the pool's per-item Send to Today/Edit/Delete buttons but explicitly doesn't want any of them actually usable from there, since narrating what they do is the point, not inviting the user to act on a disposable tutorial picker's real items. How: This gates on the exact tour ID and step that step is shown at.
 	const disEdiBoo = disIteBoo || ( isaTouBoo && touBusObj.touIdeStr === 'appfeature-feat_manual_pick' && touBusObj.touSteNum === 4 ); // What: Disable Edit Boolean. Why: App Features' own "Make your first manual pick" tour reaches this same pool at its own Step 5 (index 4), but unlike the page tour above, Send to Today should stay genuinely usable there (real data, a second valid way to land a pick besides Manual Generation), only Edit/Delete stay narrated-not-usable. How: This deliberately only gates the pooEdiBut/pooDelBut buttons below, NOT pooSenBut's own disabled prop (still disIteBoo alone, naturally unaffected/enabled during this tour).
 	const higSenBoo = isaTouBoo && touBusObj.touIdeStr === 'appfeature-feat_manual_pick' && touBusObj.touSteNum === 4;                  // What: Highlight Send Boolean. Why: The same fading-outline pulse (here pooSenBut--tour) tab-data.tsx's own Edit Item tour uses on its own per-element targets draws the eye to the still-genuinely-usable Send to Today buttons specifically, not just the whole pooIteDiv box the step's own coach already frames. How: This is only ever applied to the real, enabled button below, since disIteBoo is false here and this never touches the sent or disabled Send branches.
-	const disAddBoo = isaTouBoo && touBusObj.touIdeStr === 'page-explore_pickers' && touBusObj.touSteNum === 9;                         // What: Disable Add Boolean. Why: Step 10 ("Add Picker Item") highlights "+ Add Item" but explicitly doesn't want the user opening the real create-item form from a disposable tutorial picker. How: This gates on the exact tour id and step that step is shown at.
+	const disAddBoo = isaTouBoo && touBusObj.touIdeStr === 'page-explore_pickers' && touBusObj.touSteNum === 9;                         // What: Disable Add Boolean. Why: Step 10 ("Add Picker Item") highlights "+ Add Item" but explicitly doesn't want the user opening the real create-item form from a disposable tutorial picker. How: This gates on the exact tour ID and step that step is shown at.
 
 	// #endregion Tour Gating
 
@@ -211,10 +211,10 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 	const [ shoDriBoo, setShoDriBoo ]                       = React.useState( picDatObj.mode !== 'random' && picDatObj.mode !== 'weighted' ); // What: Show Drift Boolean And Setter. Why: A non-random/weighted picker's pool rows can reveal each item's drift/readiness bar, which the pool header's own toggle shows or hides. How: This starts true whenever the picker's mode isn't 'random' or 'weighted', and is toggled by the pool header's own "Show/Hide drift" link.
 	const [ newDraObj, setNewDraObj ]                       = React.useState< IteRcdTyp | null >( null );                                     // What: New Draft Object And Setter. Why: Adding a new pool item is held as a LOCAL draft, not committed to the store, until Save, so a reload or tab-switch discards an in-progress item, matching the new-picker create flow. How: This is the editing item; patNewFun (below) edits it locally, and cmtNewFun commits it via the real store actions on Save.
-	const [ insSavStr, setInsSavStr ]                       = React.useState< string | null >( null );                                        // What: Insert Saved String And Setter. Why: A freshly-committed pool row needs its own insert animation, keyed to its own id. How: This is set by cmtNewFun and cleared once the row's own insert keyframe finishes.
-	const { canConFun, conDelStr, conLeaStr, setConDelStr } = useDelConFun();                                                                 // What: Cancel Confirm Function. Why: Cancel backs out of a pending delete. How: This plays the confirm row's leaving animation, then clears it. // What: Confirm Delete String. Why: A pool row asks before deleting, in place of its normal content. How: This holds the id showing its delete-confirm row. // What: Confirm Leaving String. Why: The confirm row plays an out-animation after Cancel. How: This holds the id playing it. // What: Set Confirm Delete String. Why: The delete button starts a row's confirmation, and the confirmed delete ends it. How: This sets conDelStr.
+	const [ insSavStr, setInsSavStr ]                       = React.useState< string | null >( null );                                        // What: Insert Saved String And Setter. Why: A freshly-committed pool row needs its own insert animation, keyed to its own ID. How: This is set by cmtNewFun and cleared once the row's own insert keyframe finishes.
+	const { canConFun, conDelStr, conLeaStr, setConDelStr } = useDelConFun();                                                                 // What: Cancel Confirm Function. Why: Cancel backs out of a pending delete. How: This plays the confirm row's leaving animation, then clears it. // What: Confirm Delete String. Why: A pool row asks before deleting, in place of its normal content. How: This holds the ID showing its delete-confirm row. // What: Confirm Leaving String. Why: The confirm row plays an out-animation after Cancel. How: This holds the ID playing it. // What: Set Confirm Delete String. Why: The delete button starts a row's confirmation, and the confirmed delete ends it. How: This sets conDelStr.
 
-	const penEdiRef = React.useRef< string | null >( null ); // What: Pending Edit Reference. Why: Set by staEdiFun when it has to close an in-progress new-item draft OR another item's open editor out of the way first, this is picked back up once that draft's/editor's own closing animation ends, so the edit opens right after instead of being silently dropped. How: This holds the target item id to reopen, consumed by opePenFun once a closing editor's onCloEndFun runs.
+	const penEdiRef = React.useRef< string | null >( null ); // What: Pending Edit Reference. Why: Set by staEdiFun when it has to close an in-progress new-item draft OR another item's open editor out of the way first, this is picked back up once that draft's/editor's own closing animation ends, so the edit opens right after instead of being silently dropped. How: This holds the target item ID to reopen, consumed by opePenFun once a closing editor's onCloEndFun runs.
 
 	// #endregion Pool Row State
 
@@ -222,8 +222,8 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 	// #region Item Removal And Sending
 
-	const [ rmvIdeStr, setRmvIdeStr ] = React.useState< string | null >( null ); // What: Removing Identifier String And Setter. Why: A deleted pool row needs its own removal animation to finish before it's actually taken out of the store. How: This holds the id currently playing that removal animation; the row's own onAnimationEnd handler below both clears it and calls actions.delIteFun.
-	const [ senIdeStr, setSenIdeStr ] = React.useState< string | null >( null ); // What: Sent Identifier String And Setter. Why: A pool item just sent to Today via its own per-row button needs a brief checkmark confirmation on that exact row. How: This holds the id currently showing that confirmation, cleared 1,400ms later by senIteFun.
+	const [ rmvIdeStr, setRmvIdeStr ] = React.useState< string | null >( null ); // What: Removing Identifier String And Setter. Why: A deleted pool row needs its own removal animation to finish before it's actually taken out of the store. How: This holds the ID currently playing that removal animation; the row's own onAnimationEnd handler below both clears it and calls actions.delIteFun.
+	const [ senIdeStr, setSenIdeStr ] = React.useState< string | null >( null ); // What: Sent Identifier String And Setter. Why: A pool item just sent to Today via its own per-row button needs a brief checkmark confirmation on that exact row. How: This holds the ID currently showing that confirmation, cleared 1,400ms later by senIteFun.
 
 
 
@@ -242,7 +242,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 	 *
 	 * @author z4nta0 <https://github.com/z4nta0>
 	 *
-	 * @param iteIdeStr - Item Identifier String: The id of the pool item to
+	 * @param iteIdeStr - Item Identifier String: The ID of the pool item to
 	 *                    send.
 	 *
 	 * @returns This function does not return anything.
@@ -264,12 +264,12 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 
 
-		actStoObj.addEntFun( picDatObj.id, senResObj.picObj.id, { // What: Add Today Entry Call. Why: This is the actual commit that lands the forced pick as a real Today entry, staged exactly like a natural pick. How: This passes through every computed update alongside the forced pick's own id.
+		actStoObj.addEntFun( picDatObj.id, senResObj.picObj.id, { // What: Add Today Entry Call. Why: This is the actual commit that lands the forced pick as a real Today entry, staged exactly like a natural pick. How: This passes through every computed update alongside the forced pick's own ID.
 
 
 			bumpPick    : true,                // What: Bump Pick. Why: A manual send still counts as a pick. How: This is always true here.
 			depletedEnd : senResObj.depBoo,    // What: Depleted End. Why: An ease-down pick can empty the pool. How: This passes senResObj.depBoo.
-			pickedId    : senResObj.picObj.id, // What: Picked ID. Why: The entry records which item was chosen. How: This passes the picked item's id.
+			pickedId    : senResObj.picObj.id, // What: Picked ID. Why: The entry records which item was chosen. How: This passes the picked item's ID.
 			pickerPatch : senResObj.patObj,    // What: Picker Patch. Why: Some modes also stage picker-level changes. How: This passes senResObj.patObj.
 			updates     : senResObj.updArr     // What: Updates. Why: The pick's item mutations are staged, not applied yet. How: This passes senResObj.updArr.
 
@@ -330,7 +330,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 	const cmtNewFun = ( draIteObj : IteRcdTyp ) => { // What: Commit New Function. Why: Saving the new-item draft must create the real store item and then carry over every field the draft flow itself edited. How: This calls actions.addIteFun, then patches in vacation/weight/ease fields, moves the new item to the end of the pool, and flags it for its own insert animation.
 
 
-		actStoObj.addIteFun( picDatObj.id, draIteObj.name, draIteObj.id ); // What: Add Item Call. Why: The draft only exists locally until this point; this is what actually creates it in the store. How: This passes the draft's own id through so the created item keeps the same id the draft UI was already using.
+		actStoObj.addIteFun( picDatObj.id, draIteObj.name, draIteObj.id ); // What: Add Item Call. Why: The draft only exists locally until this point; this is what actually creates it in the store. How: This passes the draft's own ID through so the created item keeps the same ID the draft UI was already using.
 
 
 
@@ -363,7 +363,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 		actStoObj.movIteFun( draIteObj.id ); // What: Move To End Call. Why: A newly-added item should land at the end of the pool's own display order, not wherever the store happened to insert it. How: This reorders the freshly-created item to the end.
 
-		setInsSavStr( draIteObj.id ); // What: Insert Saved Flag Call. Why: The freshly-committed row needs its own insert animation. How: This writes the new item's id into insSavStr, consumed by that row's own onAnimationEnd handler.
+		setInsSavStr( draIteObj.id ); // What: Insert Saved Flag Call. Why: The freshly-committed row needs its own insert animation. How: This writes the new item's ID into insSavStr, consumed by that row's own onAnimationEnd handler.
 
 		// #endregion Store Update
 
@@ -443,7 +443,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 	 * @summary
 	 * Opens a brand-new pool item in the same slot the edit flow uses. It does
 	 * nothing while another editor is open; otherwise it creates a draft with
-	 * a fresh id and default values for this picker's mode, then scrolls the
+	 * a fresh ID and default values for this picker's mode, then scrolls the
 	 * new slot into view across two animation frames.
 	 *
 	 * @author z4nta0 <https://github.com/z4nta0>
@@ -459,14 +459,14 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 	 *
 	*/
 
-	const addIteFun = () => { // What: Add Item Function. Why: Starting a brand-new pool item opens the same slot the edit flow uses, seeded with sensible defaults, then scrolls it into view. How: This bails out if another editor is already open, otherwise generates a fresh id and default draft, then scrolls the new slot into view across two animation frames.
+	const addIteFun = () => { // What: Add Item Function. Why: Starting a brand-new pool item opens the same slot the edit flow uses, seeded with sensible defaults, then scrolls it into view. How: This bails out if another editor is already open, otherwise generates a fresh ID and default draft, then scrolls the new slot into view across two animation frames.
 
 
 		if ( newDraObj || ediIteStr ) return; // What: One Editor Guard. Why: Only one item editor (new or existing) may be open at a time. How: This bails out if either a new draft or an existing edit is already in progress.
 
 
 
-		const newIdeStr = ranIdeFun( 'it_' ); // What: New Identifier String. Why: The new draft item needs a stable, unique-enough id before it's ever committed to the store. How: This builds a short random suffix onto the conventional 'it_' item-id prefix.
+		const newIdeStr = ranIdeFun( 'it_' ); // What: New Identifier String. Why: The new draft item needs a stable, unique-enough ID before it's ever committed to the store. How: This builds a short random suffix onto the conventional 'it_' item-id prefix.
 
 
 		setNewDraObj( { // What: New Draft Seed Call. Why: The freshly-opened editor needs a complete, sensible default item shape to start from. How: This seeds a full charge default for Ease Down (the same starting charge buiIteFun gives a new ease-down item) and a zeroed one otherwise. // What: Type Assertion Note. Why: The draft lacks the fields only a saved item has. How: It's read as an item, since the store fills those in when the draft is committed.
@@ -474,7 +474,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 			easeMax  : PIC_NAM_OBJ.DEF_EAS_OBJ.easeMax,                                                         // What: Ease Maximum. Why: Ease items start with a default upper drift, their soonest end. How: This is the pickers' default band's, DEF_EAS_OBJ.
 			easeMin  : PIC_NAM_OBJ.DEF_EAS_OBJ.easeMin,                                                         // What: Ease Minimum. Why: Ease items start with a default lower drift, their latest end. How: This is the pickers' default band's, DEF_EAS_OBJ.
-			id       : newIdeStr,                                                                               // What: ID. Why: The draft needs its own id before it's saved. How: This uses newIdeStr.
+			id       : newIdeStr,                                                                               // What: ID. Why: The draft needs its own ID before it's saved. How: This uses newIdeStr.
 			name     : 'New item',                                                                              // What: Name. Why: The editor opens with a placeholder name. How: This is the literal 'New item'.
 			vacation : false,                                                                                   // What: Vacation. Why: A new item starts active. How: This is false.
 			value    : picDatObj.mode === 'ease-down' ? ( picDatObj.threshold ?? PIC_NAM_OBJ.THR_VAL_NUM ) : 0, // What: Value. Why: An ease-down item starts fully charged, everything else at 0. How: This uses the picker's threshold for ease-down, otherwise 0.
@@ -496,7 +496,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 	// #region Item Editor
 
-	const [ ediIteStr, setEdiIteStr ] = React.useState< string | null >( null ); // What: Editing Item String And Setter. Why: An existing pool item's own edit slot reuses the exact same below-the-list interface as "+ Add Item", just populated from a real item and wired to the REAL actions instead of a draft. How: This holds the id of whichever existing item currently has its editor open, or null.
+	const [ ediIteStr, setEdiIteStr ] = React.useState< string | null >( null ); // What: Editing Item String And Setter. Why: An existing pool item's own edit slot reuses the exact same below-the-list interface as "+ Add Item", just populated from a real item and wired to the REAL actions instead of a draft. How: This holds the ID of whichever existing item currently has its editor open, or null.
 	const [ ediCloBoo, setEdiCloBoo ] = React.useState( false );                 // What: Editing Closing Boolean And Setter. Why: Closing an existing item's editor needs its own out-animation before it's actually torn down. How: This is flipped true to start that animation and consumed by the editor's onCloEndFun handler below.
 
 	const ediOpeObj = ediIteStr && !ediCloBoo ? staAppObj.items.find( ( iteCurObj ) => iteCurObj.id === ediIteStr ) || null : null; // What: Editing Open Object. Why: Only an editor that's open, not one playing its closing animation, has a draft. How: This looks up the edited item while the editor is open and not closing, else null.
@@ -519,7 +519,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 		}
 
 
-	}, [ ediIteStr, staAppObj.items ] ); // What: Effect Dependency Array. Why: This must re-check whenever either the edited id or the items list itself changes. How: ediIteStr identifies which item to check for, and staAppObj.items is what's actually checked against.
+	}, [ ediIteStr, staAppObj.items ] ); // What: Effect Dependency Array. Why: This must re-check whenever either the edited ID or the items list itself changes. How: ediIteStr identifies which item to check for, and staAppObj.items is what's actually checked against.
 
 
 
@@ -535,7 +535,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 	 *
 	 * @author z4nta0 <https://github.com/z4nta0>
 	 *
-	 * @param tarIdeStr - Target Identifier String: The id of the item to edit.
+	 * @param tarIdeStr - Target Identifier String: The ID of the item to edit.
 	 *
 	 * @returns This function does not return anything.
 	 *
@@ -552,7 +552,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 		const fouIteObj = staAppObj.items.find( ( iteCurObj ) => iteCurObj.id === tarIdeStr ); // What: Found Item Object. Why: The editor needs the real, current item record to open against. How: This looks up tarIdeStr in staAppObj.items.
 
 
-		if ( !fouIteObj ) return; // What: Missing Item Guard. Why: A stale id (already deleted) must not open an editor with nothing to show. How: This bails out before touching any state.
+		if ( !fouIteObj ) return; // What: Missing Item Guard. Why: A stale ID (already deleted) must not open an editor with nothing to show. How: This bails out before touching any state.
 
 
 
@@ -625,7 +625,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 	 *
 	 * @author z4nta0 <https://github.com/z4nta0>
 	 *
-	 * @param tarIdeStr - Target Identifier String: The id of the item to edit.
+	 * @param tarIdeStr - Target Identifier String: The ID of the item to edit.
 	 *
 	 * @returns This function does not return anything.
 	 *
@@ -695,7 +695,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 
 
-	const todIdeSet = React.useMemo( // What: Today Identifier Set. Why: Item ids already on Today are used to disable per-item Send and to keep the "Pick One" spin from landing on a duplicate. How: This is memoized off state.today.entries, recomputed only when the entries themselves change.
+	const todIdeSet = React.useMemo( // What: Today Identifier Set. Why: Item IDs already on Today are used to disable per-item Send and to keep the "Pick One" spin from landing on a duplicate. How: This is memoized off state.today.entries, recomputed only when the entries themselves change.
 
 
 		() => new Set( ( staAppObj.today.entries || [] ).map( ( entCurObj ) => entCurObj.itemId ).filter( isaTruFun ) ), // What: Today IDs Build. Why: Only entries actually tied to an item (not a reminder or conditional row) belong in this set. How: This maps every entry to its itemId, then drops the empty ones.
@@ -761,7 +761,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 		conditionalId   : picDatObj.conditionalId || null,                                                     // What: Conditional ID. Why: The attach toggle and rail prefill to the attached conditional. How: This copies picDatObj.conditionalId, or null.
 		dateMode        : picDatObj.dateMode,                                                                  // What: Date Mode. Why: A monthly/yearly picker prefills whether it anchors to a date or an nth weekday. How: This copies picDatObj.dateMode.
 		daysOfWeek      : picDatObj.daysOfWeek,                                                                // What: Days Of Week. Why: The weekday picker prefills to the picker's run days. How: This copies picDatObj.daysOfWeek.
-		includeInDaily  : ( ( staAppObj.daily && staAppObj.daily.pickerIds ) || [] ).includes( picDatObj.id ), // What: Include In Daily. Why: The daily switch prefills to the picker's real membership, which lives outside the picker record. How: This checks the daily generator's own id list.
+		includeInDaily  : ( ( staAppObj.daily && staAppObj.daily.pickerIds ) || [] ).includes( picDatObj.id ), // What: Include In Daily. Why: The daily switch prefills to the picker's real membership, which lives outside the picker record. How: This checks the daily generator's own ID list.
 		mode            : picDatObj.mode,                                                                      // What: Mode. Why: The mode picker prefills to the picker's current mode. How: This copies picDatObj.mode.
 		name            : picDatObj.name,                                                                      // What: Name. Why: The name field prefills to the picker's current name. How: This copies picDatObj.name.
 		nthOrdinal      : picDatObj.nthOrdinal,                                                                // What: Nth Ordinal. Why: An nth-weekday picker prefills its ordinal. How: This copies picDatObj.nthOrdinal.
@@ -801,7 +801,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 	 *
 	*/
 
-	const runPicFun = () => { // What: Run Pick Function. Why: The Pick One button needs to execute a real, forced-new pick against the engine and stage its result for the cycle animation. How: This calls PIC_NAM_OBJ.picIteFun with forNewBoo and the current Today-excluded ids, then either shows the empty state or starts the running cycle.
+	const runPicFun = () => { // What: Run Pick Function. Why: The Pick One button needs to execute a real, forced-new pick against the engine and stage its result for the cycle animation. How: This calls PIC_NAM_OBJ.picIteFun with forNewBoo and the current Today-excluded IDs, then either shows the empty state or starts the running cycle.
 
 
 		if ( busPicBoo ) return; // What: Already Busy Guard. Why: A second pick must not start while one is already running. How: This bails out entirely while busPicBoo is true.
@@ -988,7 +988,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 			bumpPick    : true,                // What: Bump Pick. Why: A run from this view counts as a pick. How: This is always true here.
 			depletedEnd : picResObj.depBoo,    // What: Depleted End. Why: An ease-down pick can empty the pool. How: This passes picResObj.depBoo.
-			pickedId    : picResObj.picObj.id, // What: Picked ID. Why: The entry records which item was chosen. How: This passes the picked item's id.
+			pickedId    : picResObj.picObj.id, // What: Picked ID. Why: The entry records which item was chosen. How: This passes the picked item's ID.
 			pickerPatch : picResObj.patObj,    // What: Picker Patch. Why: Some modes also stage picker-level changes. How: This passes picResObj.patObj.
 			updates     : picResObj.updArr     // What: Updates. Why: The pick's item mutations are staged, not applied yet. How: This passes picResObj.updArr.
 
@@ -1036,7 +1036,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 				onSavEdiFun={ ( payForObj ) => { // What: On Save Edit Function. Why: Saving the edit form commits its fields and closes it. How: This calls savEdiFun, then closes the form.
 
 
-					actStoObj.savEdiFun( picDatObj.id, payForObj ); // What: Save Edit Call. Why: This commits the edited Details fields to the picker. How: This calls savEdiFun with the picker's id and the form payload.
+					actStoObj.savEdiFun( picDatObj.id, payForObj ); // What: Save Edit Call. Why: This commits the edited Details fields to the picker. How: This calls savEdiFun with the picker's ID and the form payload.
 
 					setEdiOpeBoo( false ); // What: Edit Close Call. Why: The edit form closes once saved. How: This resets ediOpeBoo to false.
 
@@ -1247,7 +1247,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 									sizValStr='sm'
 
 									onClick={ () => actStoObj.filPicFun( picDatObj.id ) }
-								>Refill</ButBasCom> // What: Button Base Component. Why: The user needs a direct way to bring every item back to full charge. How: This calls actions.filPicFun with this picker's own id.
+								>Refill</ButBasCom> // What: Button Base Component. Why: The user needs a direct way to bring every item back to full charge. How: This calls actions.filPicFun with this picker's own ID.
 
 
 							) }
@@ -1465,7 +1465,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 										if ( rmvIdeStr === curIteObj.id && aniEveObj.target === aniEveObj.currentTarget ) { // What: Removal Finished Guard. Why: The item leaves the store only after its own row finishes the removal animation. How: This checks the row is the one being removed and the event came from the row itself.
 
 
-											actStoObj.delIteFun( curIteObj.id ); // What: Remove Item Call. Why: The row's removal animation has finished, so the store can drop it. How: This calls delIteFun with this row's id.
+											actStoObj.delIteFun( curIteObj.id ); // What: Remove Item Call. Why: The row's removal animation has finished, so the store can drop it. How: This calls delIteFun with this row's ID.
 
 											setRmvIdeStr( null ); // What: Removing Clear Call. Why: The removal is finished. How: This resets rmvIdeStr to null.
 
@@ -1509,7 +1509,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 														setConDelStr( null ); // What: Confirm Clear Call. Why: No row stays in its delete-confirm state. How: This resets conDelStr to null.
 
-														setRmvIdeStr( curIteObj.id ); // What: Removing Set Call. Why: The row plays its removal animation before the item is dropped. How: This writes this row's id into rmvIdeStr.
+														setRmvIdeStr( curIteObj.id ); // What: Removing Set Call. Why: The row plays its removal animation before the item is dropped. How: This writes this row's ID into rmvIdeStr.
 
 
 													} }
@@ -1619,7 +1619,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 												</button>
 
 
-											) : todIdeSet.has( curIteObj.id ) ? ( // What: Already On Today Check. Why: An item already sent to Today can't be sent again and needs an explained disabled state instead. How: This renders the disabled InfTipCom while todIdeSet has this item's own id, the real Send button otherwise.
+											) : todIdeSet.has( curIteObj.id ) ? ( // What: Already On Today Check. Why: An item already sent to Today can't be sent again and needs an explained disabled state instead. How: This renders the disabled InfTipCom while todIdeSet has this item's own ID, the real Send button otherwise.
 
 
 												<InfTipCom
@@ -1653,7 +1653,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 													title='Send to Today'
 
 													onClick={ () => senIteFun( curIteObj.id ) }
-												>{ /* What: Pool Send Button Element. Why: This is the actual per-item Send to Today action. How: This calls senIteFun with this row's own item id. Its tour modifier draws a fading accent outline while higSenBoo is true. */ }
+												>{ /* What: Pool Send Button Element. Why: This is the actual per-item Send to Today action. How: This calls senIteFun with this row's own item ID. Its tour modifier draws a fading accent outline while higSenBoo is true. */ }
 
 
 													<IcoSvgCom
@@ -1679,7 +1679,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 												title='Edit'
 
 												onClick={ () => staEdiFun( curIteObj.id ) }
-											>{ /* What: Pool Edit Button Element. Why: Every row needs a way to open its own item in the shared editor slot below. How: This calls staEdiFun with this row's own item id. */ }
+											>{ /* What: Pool Edit Button Element. Why: Every row needs a way to open its own item in the shared editor slot below. How: This calls staEdiFun with this row's own item ID. */ }
 
 
 												<IcoSvgCom

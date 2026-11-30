@@ -3,8 +3,8 @@
 
 // #region Imports
 
-import { ONB_SPI_ARR } from './onboarding-seed-data.ts'; // What: Onboarding Sample-Picker-Identifiers Array. Why: This module needs every seeded sample picker's own id to list its own checklist entries below and to tell a real, user-created picker apart from a sample one. How: This is read directly by the checklist helpers below, such as tutProFun, and spread into CHE_IDE_ARR.
-import { ONB_STI_ARR } from './onboarding-seed-data.ts'; // What: Onboarding Sample-Task-Identifiers Array. Why: This module needs every seeded sample task's own id to list its own checklist entries below. How: This is spread into CHE_IDE_ARR below and read by tutProFun.
+import { ONB_SPI_ARR } from './onboarding-seed-data.ts'; // What: Onboarding Sample-Picker-Identifiers Array. Why: This module needs every seeded sample picker's own ID to list its own checklist entries below and to tell a real, user-created picker apart from a sample one. How: This is read directly by the checklist helpers below, such as tutProFun, and spread into CHE_IDE_ARR.
+import { ONB_STI_ARR } from './onboarding-seed-data.ts'; // What: Onboarding Sample-Task-Identifiers Array. Why: This module needs every seeded sample task's own ID to list its own checklist entries below. How: This is spread into CHE_IDE_ARR below and read by tutProFun.
 
 
 import type { CheStaTyp } from '../core/data-model.ts'; // What: Checklist Status Type. Why: Every checklist entry records how its item was resolved. How: This types entLooFun's returned entry.
@@ -38,8 +38,8 @@ import type { StaAppTyp } from '../core/data-model.ts'; // What: State App Type.
  * {page}" tour, not tied to any sample picker/reminder: no data to
  * finish/skip/cancel, just the same checklist bookkeeping. These render in
  * their own "Page Tours" section on Today (see tab-today.tsx). 'generate' is
- * the single closing card, whose fixed id is ONB_GII_STR below. The kinds are
- * conceptual only: CHE_IDE_ARR stores just the item ids, since nothing reads
+ * the single closing card, whose fixed ID is ONB_GII_STR below. The kinds are
+ * conceptual only: CHE_IDE_ARR stores just the item IDs, since nothing reads
  * an item's kind.
  *
  * Sections:
@@ -66,8 +66,8 @@ import type { StaAppTyp } from '../core/data-model.ts'; // What: State App Type.
  * fields' own boilerplate comments on their own lines (see the
  * "Repeated-shape object literals" comment exception in CLAUDE.md):
  *
- * - `ideStr` (String): Identifier String, the tour's own stable id,
- *   matched against a resolved checklist item id in
+ * - `ideStr` (String): Identifier String, the tour's own stable ID,
+ *   matched against a resolved checklist item ID in
  *   state.onboarding.checklist and against activeTour's own "page-"
  *   prefixed suffix.
  *
@@ -88,11 +88,11 @@ import type { StaAppTyp } from '../core/data-model.ts'; // What: State App Type.
 const ONB_EPT_ARR = [ // What: Onboarding Explore-Page-Tours Array. Why: This is the ordered manifest of every "Explore the page" tour. How: This is mapped into CHE_IDE_ARR below.
 
 
-	{ ideStr : 'explore_today',    labStr : 'Today',    pagStr : 'today',    timStr : '1 min'   }, // What: Today Page Tour Row. Why: This is the Today page tour's manifest entry. How: This lists its id, launcher label, nav button key, and time estimate.
-	{ ideStr : 'explore_pickers',  labStr : 'Pickers',  pagStr : 'picker',   timStr : '1.5 min' }, // What: Pickers Page Tour Row. Why: This is the Pickers page tour's manifest entry. How: This lists its id, launcher label, nav button key, and time estimate.
-	{ ideStr : 'explore_stats',    labStr : 'Stats',    pagStr : 'stats',    timStr : '1 min'   }, // What: Stats Page Tour Row. Why: This is the Stats page tour's manifest entry. How: This lists its id, launcher label, nav button key, and time estimate.
-	{ ideStr : 'explore_data',     labStr : 'Data',     pagStr : 'data',     timStr : '< 1 min' }, // What: Data Page Tour Row. Why: This is the Data page tour's manifest entry. How: This lists its id, launcher label, nav button key, and time estimate.
-	{ ideStr : 'explore_settings', labStr : 'Settings', pagStr : 'settings', timStr : '1 min'   }  // What: Settings Page Tour Row. Why: This is the Settings page tour's manifest entry. How: This lists its id, launcher label, nav button key, and time estimate.
+	{ ideStr : 'explore_today',    labStr : 'Today',    pagStr : 'today',    timStr : '1 min'   }, // What: Today Page Tour Row. Why: This is the Today page tour's manifest entry. How: This lists its ID, launcher label, nav button key, and time estimate.
+	{ ideStr : 'explore_pickers',  labStr : 'Pickers',  pagStr : 'picker',   timStr : '1.5 min' }, // What: Pickers Page Tour Row. Why: This is the Pickers page tour's manifest entry. How: This lists its ID, launcher label, nav button key, and time estimate.
+	{ ideStr : 'explore_stats',    labStr : 'Stats',    pagStr : 'stats',    timStr : '1 min'   }, // What: Stats Page Tour Row. Why: This is the Stats page tour's manifest entry. How: This lists its ID, launcher label, nav button key, and time estimate.
+	{ ideStr : 'explore_data',     labStr : 'Data',     pagStr : 'data',     timStr : '< 1 min' }, // What: Data Page Tour Row. Why: This is the Data page tour's manifest entry. How: This lists its ID, launcher label, nav button key, and time estimate.
+	{ ideStr : 'explore_settings', labStr : 'Settings', pagStr : 'settings', timStr : '1 min'   }  // What: Settings Page Tour Row. Why: This is the Settings page tour's manifest entry. How: This lists its ID, launcher label, nav button key, and time estimate.
 
 
 ];
@@ -101,13 +101,13 @@ const ONB_EPT_ARR = [ // What: Onboarding Explore-Page-Tours Array. Why: This is
 
 
 
-const ONB_GII_STR = 'ob_generate'; // What: Onboarding Generate-Item-Identifier String. Why: This is the fixed, load-bearing id for the single closing "Generate a real list" checklist card. How: This is CHE_IDE_ARR's own last entry and the checklist map's own key for that card's resolution.
+const ONB_GII_STR = 'ob_generate'; // What: Onboarding Generate-Item-Identifier String. Why: This is the fixed, load-bearing ID for the single closing "Generate a real list" checklist card. How: This is CHE_IDE_ARR's own last entry and the checklist map's own key for that card's resolution.
 
-const CHE_IDE_ARR = [ // What: Checklist Identifier Array. Why: This is the full, flat manifest of every checklist item id the app currently knows about (every sample picker, every sample task, every page tour, plus the closing Generate card). How: This concatenates the sample picker ids, the sample task ids, the page tour ids and ONB_GII_STR, in that fixed order.
+const CHE_IDE_ARR = [ // What: Checklist Identifier Array. Why: This is the full, flat manifest of every checklist item ID the app currently knows about (every sample picker, every sample task, every page tour, plus the closing Generate card). How: This concatenates the sample picker IDs, the sample task IDs, the page tour IDs and ONB_GII_STR, in that fixed order.
 
 
-	...ONB_SPI_ARR,                                          // What: Sample Picker IDs Spread. Why: Every seeded sample picker has its own checklist entry, resolved independently. How: This spreads ONB_SPI_ARR's own ids.
-	...ONB_STI_ARR,                                          // What: Sample Task IDs Spread. Why: Every seeded sample task has its own checklist entry too. How: This spreads ONB_STI_ARR's own ids.
+	...ONB_SPI_ARR,                                          // What: Sample Picker IDs Spread. Why: Every seeded sample picker has its own checklist entry, resolved independently. How: This spreads ONB_SPI_ARR's own IDs.
+	...ONB_STI_ARR,                                          // What: Sample Task IDs Spread. Why: Every seeded sample task has its own checklist entry too. How: This spreads ONB_STI_ARR's own IDs.
 	...ONB_EPT_ARR.map( ( touConObj ) => touConObj.ideStr ), // What: Page Tour IDs Spread. Why: Every page tour has its own checklist entry, even with no sample data of its own. How: This maps ONB_EPT_ARR down to each tour's own ideStr.
 	ONB_GII_STR                                              // What: Generate Item ID. Why: The single closing Generate card needs its own checklist entry as well. How: This is the fixed ONB_GII_STR.
 
@@ -136,7 +136,7 @@ const CHE_IDE_ARR = [ // What: Checklist Identifier Array. Why: This is the full
  *
  * @param appStaObj - App State Object: The full app state object, read for
  *                    its own onboarding.checklist map.
- * @param iteIdeStr - Item Identifier String: The checklist item's own id.
+ * @param iteIdeStr - Item Identifier String: The checklist item's own ID.
  *
  * @returns The item's own resolution entry, or null when it has none.
  *
@@ -147,7 +147,7 @@ const CHE_IDE_ARR = [ // What: Checklist Identifier Array. Why: This is the full
  *
 */
 
-const entLooFun = ( appStaObj : StaAppTyp, iteIdeStr : string ) : { status : CheStaTyp } | null => ( appStaObj.onboarding && appStaObj.onboarding.checklist || {} )[ iteIdeStr ] || null; // What: Entry Lookup Function. Why: A checklist item's resolution, of any status, has to be readable by its id alone. How: This reads appStaObj.onboarding.checklist (falling back to an empty object when either is missing) and looks up iteIdeStr, defaulting to null when there's no entry yet.
+const entLooFun = ( appStaObj : StaAppTyp, iteIdeStr : string ) : { status : CheStaTyp } | null => ( appStaObj.onboarding && appStaObj.onboarding.checklist || {} )[ iteIdeStr ] || null; // What: Entry Lookup Function. Why: A checklist item's resolution, of any status, has to be readable by its ID alone. How: This reads appStaObj.onboarding.checklist (falling back to an empty object when either is missing) and looks up iteIdeStr, defaulting to null when there's no entry yet.
 
 // #endregion entLooFun
 
@@ -181,7 +181,7 @@ function cheStaFun ( appStaObj : StaAppTyp ) : { donNum : number, fulBoo : boole
 
 
 	const totIteNum = CHE_IDE_ARR.length;                                                                // What: Total Item Number. Why: Every summary needs to know how many checklist items exist at all, as the denominator for "done". How: This is simply CHE_IDE_ARR's own length.
-	const donIteNum = CHE_IDE_ARR.filter( ( iteIdeStr ) => !!entLooFun( appStaObj, iteIdeStr ) ).length; // What: Done Item Number. Why: An item counts as "done" once it has any resolution at all, regardless of which status it resolved to. How: This filters CHE_IDE_ARR down to ids with a truthy entLooFun lookup, then takes the resulting count.
+	const donIteNum = CHE_IDE_ARR.filter( ( iteIdeStr ) => !!entLooFun( appStaObj, iteIdeStr ) ).length; // What: Done Item Number. Why: An item counts as "done" once it has any resolution at all, regardless of which status it resolved to. How: This filters CHE_IDE_ARR down to IDs with a truthy entLooFun lookup, then takes the resulting count.
 
 
 
@@ -227,7 +227,7 @@ function cheStaFun ( appStaObj : StaAppTyp ) : { donNum : number, fulBoo : boole
  *
 */
 
-function othRmnFun ( appStaObj : StaAppTyp ) : number { return CHE_IDE_ARR.filter( ( iteIdeStr ) => iteIdeStr !== ONB_GII_STR && !entLooFun( appStaObj, iteIdeStr ) ).length; } // What: Others Remaining Body. Why: This is a plain count of every non-Generate item that still has no resolution. How: This filters CHE_IDE_ARR down to ids that are neither the Generate card nor already resolved, then takes the resulting count.
+function othRmnFun ( appStaObj : StaAppTyp ) : number { return CHE_IDE_ARR.filter( ( iteIdeStr ) => iteIdeStr !== ONB_GII_STR && !entLooFun( appStaObj, iteIdeStr ) ).length; } // What: Others Remaining Body. Why: This is a plain count of every non-Generate item that still has no resolution. How: This filters CHE_IDE_ARR down to IDs that are neither the Generate card nor already resolved, then takes the resulting count.
 
 // #endregion othRmnFun
 
@@ -267,7 +267,7 @@ function othRmnFun ( appStaObj : StaAppTyp ) : number { return CHE_IDE_ARR.filte
  *
 */
 
-function reaPicFun ( appStaObj : StaAppTyp ) : number { return appStaObj.pickers.filter( ( curPicObj ) => !ONB_SPI_ARR.includes( curPicObj.id ) ).length; } // What: Real Picker Body. Why: This is a plain count of every picker that isn't one of the seeded samples. How: This filters appStaObj.pickers down to ids absent from ONB_SPI_ARR, then takes the resulting count.
+function reaPicFun ( appStaObj : StaAppTyp ) : number { return appStaObj.pickers.filter( ( curPicObj ) => !ONB_SPI_ARR.includes( curPicObj.id ) ).length; } // What: Real Picker Body. Why: This is a plain count of every picker that isn't one of the seeded samples. How: This filters appStaObj.pickers down to IDs absent from ONB_SPI_ARR, then takes the resulting count.
 
 // #endregion reaPicFun
 
@@ -347,8 +347,8 @@ function tutProFun ( appStaObj : StaAppTyp ) : boolean {
 
 
 
-	const picHidBoo = appStaObj.pickers.some( ( curPicObj ) => curPicObj.hidden && ONB_SPI_ARR.includes( curPicObj.id ) );         // What: Picker Hidden Boolean. Why: The mini-tour checklist phase only starts once the Welcome Tour has actually hidden at least one sample picker. How: This checks appStaObj.pickers for any picker that's both hidden and one of the seeded sample ids.
-	const tasHidBoo = ( appStaObj.tasks || [] ).some( ( curTasObj ) => curTasObj.hidden && ONB_STI_ARR.includes( curTasObj.id ) ); // What: Task Hidden Boolean. Why: A hidden sample task counts exactly the same as a hidden sample picker for this check. How: This checks appStaObj.tasks (falling back to an empty array, since old saves may be missing it) for any task that's both hidden and one of the seeded sample ids.
+	const picHidBoo = appStaObj.pickers.some( ( curPicObj ) => curPicObj.hidden && ONB_SPI_ARR.includes( curPicObj.id ) );         // What: Picker Hidden Boolean. Why: The mini-tour checklist phase only starts once the Welcome Tour has actually hidden at least one sample picker. How: This checks appStaObj.pickers for any picker that's both hidden and one of the seeded sample IDs.
+	const tasHidBoo = ( appStaObj.tasks || [] ).some( ( curTasObj ) => curTasObj.hidden && ONB_STI_ARR.includes( curTasObj.id ) ); // What: Task Hidden Boolean. Why: A hidden sample task counts exactly the same as a hidden sample picker for this check. How: This checks appStaObj.tasks (falling back to an empty array, since old saves may be missing it) for any task that's both hidden and one of the seeded sample IDs.
 
 	const maiTouBoo = picHidBoo || tasHidBoo; // What: Main Tour Boolean. Why: The mini-tour checklist phase only starts once the Welcome Tour has actually hidden at least one sample, either kind being enough. How: This is true whenever either picHidBoo or tasHidBoo is true.
 
@@ -382,7 +382,7 @@ const ONB_CHE_OBJ = { // What: Onboarding Checklist Object. Why: This gathers th
 
 
 
-export { ONB_CHE_OBJ, ONB_EPT_ARR, ONB_GII_STR }; // What: Named Exports. Why: The checklist helpers go out through the ONB_CHE_OBJ namespace, alongside the page-tour manifest and the Generate card's id. How: This exports all three by name.
+export { ONB_CHE_OBJ, ONB_EPT_ARR, ONB_GII_STR }; // What: Named Exports. Why: The checklist helpers go out through the ONB_CHE_OBJ namespace, alongside the page-tour manifest and the Generate card's ID. How: This exports all three by name.
 
 // #endregion Exports
 

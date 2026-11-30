@@ -20,7 +20,7 @@ import { redMotFun } from '../utils/motion.ts'; // What: Reduced Motion Function
  * @summary
  * The reorder animation for a pill rail whose pills re-sort when a selection
  * changes, such as a conditional rail where the chosen conditional pins to the
- * front. Each pill that takes part carries its own stable id in
+ * front. Each pill that takes part carries its own stable ID in
  * data-flip-item-key. After a re-sort, useFliRaiFun slides every pill that
  * moved from its old spot to its new one (the FLIP technique: record each
  * pill's First position, let React render its Last, Invert the difference with
@@ -60,7 +60,7 @@ import { redMotFun } from '../utils/motion.ts'; // What: Reduced Motion Function
  * @param raiNodRef - Rail Node Reference: A ref holding the rail's own live
  *                    DOM node, null while the rail isn't mounted.
  * @param trgKeyStr - Trigger Key String: Any string that changes whenever
- *                    the rail re-sorts or remounts, such as the selected id
+ *                    the rail re-sorts or remounts, such as the selected ID
  *                    joined with the rail's visibility and pill count.
  *
  * @returns This function does not return anything.
@@ -105,7 +105,7 @@ function useFliRaiFun ( raiNodRef : React.RefObject< HTMLElement | null >, trgKe
 		pilNodArr.forEach( ( pilCurEle ) => { // What: Pill Animate Loop. Why: Every pill needs its own individual FLIP tween (or fade-in, if new), since each may have moved a different distance. How: This computes each pill's own delta from firPosMap and plays the matching animation.
 
 
-			const pilIdeStr = pilCurEle.dataset.flipItemKey!; // What: Pill Identifier String. Why: firPosMap is keyed by each pill's own stable id, not the DOM node itself. How: This reads the pill's own data-flip-item-key attribute. // What: Non-Null Note. Why: Every pill was selected by its data-flip-item-key attribute, so the key is always present. How: The ! tells TypeScript the key is set here.
+			const pilIdeStr = pilCurEle.dataset.flipItemKey!; // What: Pill Identifier String. Why: firPosMap is keyed by each pill's own stable ID, not the DOM node itself. How: This reads the pill's own data-flip-item-key attribute. // What: Non-Null Note. Why: Every pill was selected by its data-flip-item-key attribute, so the key is always present. How: The ! tells TypeScript the key is set here.
 			const preXcoNum = firPosMap.get( pilIdeStr );     // What: Previous X-Coordinate Number. Why: A FLIP tween needs to know where this exact pill sat before the reorder. How: This looks up pilIdeStr in firPosMap, undefined if this pill is brand new.
 			const newXcoNum = pilCurEle.offsetLeft;           // What: New X-Coordinate Number. Why: The tween's own end point is wherever the pill actually landed after the reorder. How: This reads the pill's own current offsetLeft.
 

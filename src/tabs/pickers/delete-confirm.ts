@@ -39,8 +39,8 @@ import { redMotFun } from '../../utils/motion.ts'; // What: Reduced Motion Funct
  * useDelConFun = Use Delete Confirm Function
  *
  * @summary
- * Holds a pool's delete confirmation. conDelStr is the id of the row showing
- * its confirm row, set through setConDelStr. conLeaStr is the id of the
+ * Holds a pool's delete confirmation. conDelStr is the ID of the row showing
+ * its confirm row, set through setConDelStr. conLeaStr is the ID of the
  * row playing its leaving animation after Cancel. canConFun backs out of the
  * pending delete: under reduced motion it clears the confirm state at once,
  * and otherwise it marks the row as leaving, then clears both once the
@@ -50,7 +50,7 @@ import { redMotFun } from '../../utils/motion.ts'; // What: Reduced Motion Funct
  *
  * @param void - This function takes no parameters.
  *
- * @returns The confirming and leaving ids, the confirming id's setter, and the
+ * @returns The confirming and leaving IDs, the confirming ID's setter, and the
  *          Cancel handler.
  *
  * @example
@@ -63,8 +63,8 @@ import { redMotFun } from '../../utils/motion.ts'; // What: Reduced Motion Funct
 function useDelConFun () : { canConFun : () => void, conDelStr : string | null, conLeaStr : string | null, setConDelStr : ( nexIdeStr : string | null ) => void } {
 
 
-	const [ conDelStr, setConDelStr ] = React.useState< string | null >( null ); // What: Confirm Delete String And Setter. Why: Deleting a pool item asks for confirmation inline, in place of that row's own normal content. How: This holds the id currently showing its own delete-confirm row.
-	const [ conLeaStr, setConLeaStr ] = React.useState< string | null >( null ); // What: Confirm Leaving String And Setter. Why: Cancelling a delete confirmation needs its own out-animation before the row reverts to normal. How: This holds the id currently playing that leaving animation, cleared once it finishes.
+	const [ conDelStr, setConDelStr ] = React.useState< string | null >( null ); // What: Confirm Delete String And Setter. Why: Deleting a pool item asks for confirmation inline, in place of that row's own normal content. How: This holds the ID currently showing its own delete-confirm row.
+	const [ conLeaStr, setConLeaStr ] = React.useState< string | null >( null ); // What: Confirm Leaving String And Setter. Why: Cancelling a delete confirmation needs its own out-animation before the row reverts to normal. How: This holds the ID currently playing that leaving animation, cleared once it finishes.
 
 
 
@@ -119,7 +119,7 @@ function useDelConFun () : { canConFun : () => void, conDelStr : string | null, 
 
 
 
-	return { canConFun, conDelStr, conLeaStr, setConDelStr }; // What: Delete Confirm Return. Why: The caller needs the confirm state, its setter, and the Cancel handler. How: This returns canConFun, both ids, and setConDelStr.
+	return { canConFun, conDelStr, conLeaStr, setConDelStr }; // What: Delete Confirm Return. Why: The caller needs the confirm state, its setter, and the Cancel handler. How: This returns canConFun, both IDs, and setConDelStr.
 
 
 }

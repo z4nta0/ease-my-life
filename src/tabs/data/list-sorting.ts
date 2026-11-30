@@ -58,9 +58,9 @@ type SorRowTyp = { actBoo? : boolean | null, booNum? : number | null, couNum? : 
  *
  * @param sorLisArr - Sort List Array: The list, already sorted by the
  *                    caller's own live sort key.
- * @param opeIdeStr - Open Identifier String: The currently-open row's own id,
+ * @param opeIdeStr - Open Identifier String: The currently-open row's own ID,
  *                    or null/undefined when nothing is open.
- * @param newIdeStr - New Identifier String: The id of a row that was just
+ * @param newIdeStr - New Identifier String: The ID of a row that was just
  *                    created (pins to the top instead of freezing at its live
  *                    index).
  * @param froRowRef - Frozen Row Reference: A ref, owned by the caller, that
@@ -95,7 +95,7 @@ function freEdiFun< T extends { id : string } > ( sorLisArr : T[], opeIdeStr : s
 
 
 
-	const livIndNum = sorLisArr.findIndex( ( curRowObj ) => curRowObj.id === opeIdeStr ); // What: Live Index Number. Why: The frozen position logic below needs to know where the open row currently sits in the live sort. How: This searches sorLisArr for the row whose id matches opeIdeStr.
+	const livIndNum = sorLisArr.findIndex( ( curRowObj ) => curRowObj.id === opeIdeStr ); // What: Live Index Number. Why: The frozen position logic below needs to know where the open row currently sits in the live sort. How: This searches sorLisArr for the row whose `id` matches opeIdeStr.
 
 
 	if ( livIndNum === -1 ) return sorLisArr; // What: Not Found Guard. Why: A list that doesn't contain the currently-open row has nothing to freeze at all. How: This returns sorLisArr unmodified when no matching row was found.
@@ -105,7 +105,7 @@ function freEdiFun< T extends { id : string } > ( sorLisArr : T[], opeIdeStr : s
 	if ( !froRowRef.current || froRowRef.current.ideStr !== opeIdeStr ) { // What: Frozen Record Guard. Why: A frozen position must only be computed once per "this row became the open one" session, not recomputed on every render while it stays open. How: This (re)computes froRowRef only when there's no existing record or it belongs to a different row than the currently-open one.
 
 
-		froRowRef.current = { // What: Frozen Record Set. Why: A brand-new row pins to the very top matching its own "+ Add" button, while an existing row freezes at whatever index it already occupied. How: This records the open row's id plus its own starting index, 0 for a just-created row, livIndNum otherwise.
+		froRowRef.current = { // What: Frozen Record Set. Why: A brand-new row pins to the very top matching its own "+ Add" button, while an existing row freezes at whatever index it already occupied. How: This records the open row's ID plus its own starting index, 0 for a just-created row, livIndNum otherwise.
 
 
 			ideStr : opeIdeStr,                              // What: Identifier String. Why: A later render must be able to tell whether this record still belongs to the open row. How: This stores opeIdeStr.

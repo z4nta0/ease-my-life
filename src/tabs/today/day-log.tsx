@@ -1014,8 +1014,8 @@ type CncProTyp = { picGroArr : PicRcdTyp[], staAppObj : StaAppTyp }; // What: Co
 function ConSecCom ( { picGroArr, staAppObj } : CncProTyp ) : React.JSX.Element | null {
 
 
-	const conIdeArr = [ ...new Set( picGroArr.filter( ( picRcdObj ) => picRcdObj.conditionalId ).map( ( picRcdObj ) => picRcdObj.conditionalId ) ) ]; // What: Conditional Identifier Array. Why: This section only needs the unique conditional ids actually attached to this group's own pickers. How: This maps picGroArr down to its own conditionalId values, deduped via a Set.
-	const conRcdArr = staAppObj.conditionals.filter( ( conRcdObj ) => conIdeArr.includes( conRcdObj.id ) );                                           // What: Conditional Record Array. Why: The table below needs the real conditional records, not just their ids. How: This filters staAppObj's own conditionals down to conIdeArr's own membership.
+	const conIdeArr = [ ...new Set( picGroArr.filter( ( picRcdObj ) => picRcdObj.conditionalId ).map( ( picRcdObj ) => picRcdObj.conditionalId ) ) ]; // What: Conditional Identifier Array. Why: This section only needs the unique conditional IDs actually attached to this group's own pickers. How: This maps picGroArr down to its own conditionalId values, deduped via a Set.
+	const conRcdArr = staAppObj.conditionals.filter( ( conRcdObj ) => conIdeArr.includes( conRcdObj.id ) );                                           // What: Conditional Record Array. Why: The table below needs the real conditional records, not just their IDs. How: This filters staAppObj's own conditionals down to conIdeArr's own membership.
 
 
 	if ( !conRcdArr.length ) return null; // What: No Conditionals Guard. Why: A group with no attached conditionals at all needs no section here. How: This returns null before building any of the table below.
@@ -1058,10 +1058,10 @@ function ConSecCom ( { picGroArr, staAppObj } : CncProTyp ) : React.JSX.Element 
 				{ conRcdArr.map( ( conRcdObj ) => { // What: Conditional Row Map Callback. Why: One row (plus its own affected-pickers strip) is needed per conRcdArr entry. How: This computes each row's own derived values before returning its JSX below.
 
 
-					const attNamArr = staAppObj.pickers.filter( ( picRcdObj ) => picRcdObj.conditionalId === conRcdObj.id && !picRcdObj.hidden ).map( ( picRcdObj ) => picRcdObj.name ); // What: Attached Name Array. Why: The affected-pickers strip below needs just the visible attached pickers' own names. How: This filters staAppObj's own pickers down to this conditional's own id, excluding a hidden one, then maps to their own name.
+					const attNamArr = staAppObj.pickers.filter( ( picRcdObj ) => picRcdObj.conditionalId === conRcdObj.id && !picRcdObj.hidden ).map( ( picRcdObj ) => picRcdObj.name ); // What: Attached Name Array. Why: The affected-pickers strip below needs just the visible attached pickers' own names. How: This filters staAppObj's own pickers down to this conditional's own ID, excluding a hidden one, then maps to their own name.
 					const trgFlaBoo = CON_NAM_OBJ.supGatFun( conRcdObj );                                           // What: Triggered Flag Boolean. Why: Both the pill and the affected-pickers wording below depend on whether this conditional actually fired today. How: This calls CON_NAM_OBJ.supGatFun, the shared active-and-triggered check.
 					const hasValBoo = CON_NAM_OBJ.modValFun( conRcdObj.mode );                                      // What: Has Value Boolean. Why: Some conditional modes track no value at all. How: This asks CON_NAM_OBJ.modValFun for conRcdObj's own mode.
-					const genSnaObj = genConObj[ conRcdObj.id ];                                                    // What: Generation Snapshot Object. Why: The value cells below need this conditional's own at-generation snapshot, if any. How: This reads genConObj's own entry for conRcdObj's own id.
+					const genSnaObj = genConObj[ conRcdObj.id ];                                                    // What: Generation Snapshot Object. Why: The value cells below need this conditional's own at-generation snapshot, if any. How: This reads genConObj's own entry for conRcdObj's own ID.
 					const neuModBoo = conRcdObj.mode === 'weighted' || conRcdObj.mode === 'random';                 // What: Neutral Mode Boolean. Why: These 2 modes get a visually neutral pill instead of a tinted one. How: This checks conRcdObj's own mode against both literal keys.
 					const modLabStr = ( SED_NAM_OBJ.MOD_DEF_OBJ[ conRcdObj.mode ] || {} ).labStr || conRcdObj.mode; // What: Mode Label String. Why: The row's own mode pill needs the final resolved label. How: This reads MOD_DEF_OBJ's own label for conRcdObj's own mode, falling back to the raw mode key for an unknown one.
 					const attJsxArr = attNamArr.map( ( curNamStr, curIndNum ) => <React.Fragment key={ curNamStr }>{ curIndNum ? ', ' : '' }<b className={ cssModObj.affNamBol }>{ curNamStr }</b></React.Fragment> ); // What: Attached JSX Array. Why: Both branches of the affected-pickers strip below need this exact same comma-joined name list. How: This maps attNamArr into one comma-prefixed bold name per entry, computed once for reuse.
@@ -1225,7 +1225,7 @@ function PicBloCom ( { dayKeyStr, isaSupBoo, picRcdObj, staAppObj } : PlcProTyp 
 
 	const [ bloOpeBoo, setBloOpeBoo ] = React.useState( true ); // What: Block Open Boolean And Setter. Why: This picker's own item table starts expanded, but can be collapsed independently of every other picker's own block. How: This is flipped by the header button's own onClick below.
 
-	const picIteArr = staAppObj.items.filter( ( iteRcdObj ) => iteRcdObj.pickerId === picRcdObj.id ); // What: Picker Item Array. Why: Every row below is one of this picker's own items, not the whole app's. How: This filters staAppObj's own items down to picRcdObj's own id.
+	const picIteArr = staAppObj.items.filter( ( iteRcdObj ) => iteRcdObj.pickerId === picRcdObj.id ); // What: Picker Item Array. Why: Every row below is one of this picker's own items, not the whole app's. How: This filters staAppObj's own items down to picRcdObj's own ID.
 	const iteFlaMap = dayFlaFun( staAppObj.pickLog, picRcdObj.id, dayKeyStr );                        // What: Item Flags Map Call. Why: Every item row below needs its own today's-events flags. How: This calls dayFlaFun for this exact picker/day.
 	const genIteObj = ( staAppObj.today.genLog && staAppObj.today.genLog.items ) || {};               // What: Generation Item Object. Why: The value cells below need each item's own at-generation snapshot. How: This reads staAppObj's own today.genLog.items, or an empty object when there is none yet.
 	const hasRowBoo = iteFlaMap.size > 0;                                                             // What: Has Row Boolean. Why: A manual override on an otherwise-suppressed picker must still render its real table, not the static rested row. How: This is true once any item earned at least one flag today.
@@ -1403,7 +1403,7 @@ function PicBloCom ( { dayKeyStr, isaSupBoo, picRcdObj, staAppObj } : PlcProTyp 
 					{ picIteArr.map( ( iteRcdObj ) => { // What: Item Row Map Callback. Why: One row is needed per item in picIteArr. How: This builds each row's own flags, done state and value-mode check before returning its JSX below.
 
 
-						const iteFlaObj = iteFlaMap.get( iteRcdObj.id );                      // What: Item Flags Object. Why: This row's own status chips and done state both read from the same flags object. How: This reads iteFlaMap's own entry for iteRcdObj's own id.
+						const iteFlaObj = iteFlaMap.get( iteRcdObj.id );                      // What: Item Flags Object. Why: This row's own status chips and done state both read from the same flags object. How: This reads iteFlaMap's own entry for iteRcdObj's own ID.
 						const iteDonBoo = Boolean( iteFlaObj && iteFlaObj.donBoo );           // What: Item Done Boolean. Why: A completed item gets its own done row styling. How: This is true only when iteFlaObj exists and its own donBoo flag is set.
 						const hasValBoo = hasValFun( picRcdObj.mode ) && !iteRcdObj.vacation; // What: Has Value Boolean. Why: An item on vacation never shows a value, even under a value-tracking mode. How: This combines hasValFun's own mode check with iteRcdObj's own vacation flag.
 
@@ -1541,8 +1541,8 @@ function GroLogCom ( { groNamStr, onCloLogFun, staAppObj } : GlcProTyp ) : React
 	const sorPicArr = groPicArr.slice().sort( ( picOneObj, picTwoObj ) => { // What: Sorted Picker Array. Why: This panel renders pickers in the group's own saved order, not whatever order staAppObj.pickers happens to hold. How: This sorts a defensive copy of groPicArr by each picker's own position in picOrdArr.
 
 
-		const ordOneNum = picOrdArr.indexOf( picOneObj.id ); // What: Order One Number. Why: The comparison below needs picOneObj's own position in picOrdArr. How: This reads picOrdArr's own indexOf for picOneObj's own id.
-		const ordTwoNum = picOrdArr.indexOf( picTwoObj.id ); // What: Order Two Number. Why: The comparison below needs picTwoObj's own position in picOrdArr. How: This reads picOrdArr's own indexOf for picTwoObj's own id.
+		const ordOneNum = picOrdArr.indexOf( picOneObj.id ); // What: Order One Number. Why: The comparison below needs picOneObj's own position in picOrdArr. How: This reads picOrdArr's own indexOf for picOneObj's own ID.
+		const ordTwoNum = picOrdArr.indexOf( picTwoObj.id ); // What: Order Two Number. Why: The comparison below needs picTwoObj's own position in picOrdArr. How: This reads picOrdArr's own indexOf for picTwoObj's own ID.
 
 
 
@@ -1560,7 +1560,7 @@ function GroLogCom ( { groNamStr, onCloLogFun, staAppObj } : GlcProTyp ) : React
 
 
 
-		const conRcdObj = staAppObj.conditionals.find( ( curConObj ) => curConObj.id === picRcdObj.conditionalId ); // What: Conditional Record Object. Why: The return below needs the real conditional record, not just its id. How: This finds staAppObj's own conditional matching picRcdObj's own conditionalId.
+		const conRcdObj = staAppObj.conditionals.find( ( curConObj ) => curConObj.id === picRcdObj.conditionalId ); // What: Conditional Record Object. Why: The return below needs the real conditional record, not just its ID. How: This finds staAppObj's own conditional matching picRcdObj's own conditionalId.
 
 
 
@@ -1769,7 +1769,7 @@ function GroLogCom ( { groNamStr, onCloLogFun, staAppObj } : GlcProTyp ) : React
 						isaSupBoo={ cheSupFun( picRcdObj ) }
 						picRcdObj={ picRcdObj }
 						staAppObj={ staAppObj }
-					/> // What: Picker Block Component. Why: This renders one picker's own full log block for today. How: This is keyed by picRcdObj's own id, passed staAppObj, picRcdObj, dayKeyStr, and cheSupFun's own suppressed check.
+					/> // What: Picker Block Component. Why: This renders one picker's own full log block for today. How: This is keyed by picRcdObj's own ID, passed staAppObj, picRcdObj, dayKeyStr, and cheSupFun's own suppressed check.
 
 
 				))}
@@ -1908,14 +1908,14 @@ function RemLogCom ( { onCloLogFun, staAppObj } : RlcProTyp ) : React.JSX.Elemen
 	const dayKeyStr = isoDayFun( ancDatObj );                                                                          // What: Day Key String. Why: The skipped-lookup below needs a plain date key to match against, scoped to ancDatObj rather than live "now". How: This calls isoDayFun with ancDatObj.
 	const tasLisArr = staAppObj.tasks.filter( ( curTasObj ) => !curTasObj.hidden );                                    // What: Task List Array. Why: A hidden task/reminder never belongs in this log at all. How: This filters staAppObj's own tasks down to the non-hidden ones.
 	const visTasArr = TAS_NAM_OBJ.visTodFun( staAppObj.tasks, staAppObj.reminderOpts, staAppObj.holidays, ancDatObj ); // What: Visible Task Array. Why: The status below needs to know which tasks are actually due today. How: This calls TAS_NAM_OBJ.visTodFun with staAppObj's own tasks/reminderOpts/holidays and ancDatObj.
-	const visIdeSet = new Set( visTasArr.map( ( curTasObj ) => curTasObj.id ) );                                       // What: Visible Identifier Set. Why: The status below needs a fast membership check, not a repeated array scan. How: This maps visTasArr down to just its own ids.
+	const visIdeSet = new Set( visTasArr.map( ( curTasObj ) => curTasObj.id ) );                                       // What: Visible Identifier Set. Why: The status below needs a fast membership check, not a repeated array scan. How: This maps visTasArr down to just its own IDs.
 
 	const skiIdeSet = new Set( // What: Skipped Identifier Set. Why: The status below needs to know which tasks were manually skipped specifically today. How: This filters staAppObj's own reminderSkipLog down to today's own rows, then maps to their own taskId.
 
 
 		staAppObj.reminderSkipLog // What: Skip Log Source. Why: Every manual skip ever recorded is a candidate. How: This reads the skip log.
 			.filter( ( logRowObj ) => isoDayFun( new Date( logRowObj.skippedAt ) ) === dayKeyStr ) // What: Today Skip Filter. Why: Only a skip made on the anchor day counts. How: This keeps rows whose own skippedAt falls on dayKeyStr.
-			.map( ( logRowObj ) => logRowObj.taskId )                                              // What: Task ID Map. Why: The set only needs the skipped task ids. How: This maps each row to its own taskId.
+			.map( ( logRowObj ) => logRowObj.taskId )                                              // What: Task ID Map. Why: The set only needs the skipped task IDs. How: This maps each row to its own taskId.
 
 
 	);
@@ -1934,9 +1934,9 @@ function RemLogCom ( { onCloLogFun, staAppObj } : RlcProTyp ) : React.JSX.Elemen
 
 		if ( tasDonBoo ) rowStaStr = 'done'; // What: Done Status Check. Why: Done always wins over every other status. How: This sets rowStaStr to 'done' once tasDonBoo is true.
 
-		else if ( skiIdeSet.has( curTasObj.id ) ) rowStaStr = 'skip'; // What: Skip Status Check. Why: A manually-skipped task (that wasn't also done) is its own distinct status. How: This sets rowStaStr to 'skip' once curTasObj's own id is in skiIdeSet.
+		else if ( skiIdeSet.has( curTasObj.id ) ) rowStaStr = 'skip'; // What: Skip Status Check. Why: A manually-skipped task (that wasn't also done) is its own distinct status. How: This sets rowStaStr to 'skip' once curTasObj's own ID is in skiIdeSet.
 
-		else if ( visIdeSet.has( curTasObj.id ) ) rowStaStr = 'due'; // What: Due Status Check. Why: A currently-visible task (neither done nor skipped) is due today. How: This sets rowStaStr to 'due' once curTasObj's own id is in visIdeSet.
+		else if ( visIdeSet.has( curTasObj.id ) ) rowStaStr = 'due'; // What: Due Status Check. Why: A currently-visible task (neither done nor skipped) is due today. How: This sets rowStaStr to 'due' once curTasObj's own ID is in visIdeSet.
 
 
 
@@ -1961,7 +1961,7 @@ function RemLogCom ( { onCloLogFun, staAppObj } : RlcProTyp ) : React.JSX.Elemen
 
 			dueLabStr : dueLabStr,                         // What: Due Label String. Why: A not-yet-due row shows when it next appears. How: This is the forDueFun label, or null.
 			rowStaStr : rowStaStr,                         // What: Row Status String. Why: The row's own status decides its pill and class. How: This is one of done, due, skip or notdue.
-			tasRcdObj : curTasObj,                         // What: Task Record Object. Why: The row renders the task's own name and id. How: This is curTasObj itself.
+			tasRcdObj : curTasObj,                         // What: Task Record Object. Why: The row renders the task's own name and ID. How: This is curTasObj itself.
 			wheSumStr : TAS_NAM_OBJ.sumTasFun( curTasObj ) // What: When Summary String. Why: Every row shows its own schedule in words. How: This calls TAS_NAM_OBJ.sumTasFun for curTasObj.
 
 

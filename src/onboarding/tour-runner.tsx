@@ -428,7 +428,7 @@ const spoPadFun = ( curSteObj : TouSteTyp ) : number => curSteObj.cirBoo ? 0 : r
  * @author z4nta0 <https://github.com/z4nta0>
  *
  * @param actIdeStr - Active Identifier String: The app's own currently active
- *                    tab id.
+ *                    tab ID.
  * @param selTabFun - Select Tab Function: Switches the app's own active tab.
  *
  * @returns This function does not return anything.
@@ -652,7 +652,7 @@ type GtcProTyp = { actIdeStr : string, actStoObj : ActStoTyp, onBacTouFun? : ( c
  * @author z4nta0 <https://github.com/z4nta0>
  *
  * @param props.actIdeStr   - Active Identifier String: The app's own currently
- *                            active tab id, the same app plumbing every tab
+ *                            active tab ID, the same app plumbing every tab
  *                            already gets.
  * @param props.actStoObj   - Action Store Object: The shared app actions
  *                            object, the same app plumbing every tab already
@@ -767,7 +767,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 
 
 
-		actStoObj.setOnbFun( { activeTour : { id : touIdeStr, step : curSteNum } } ); // What: Checkpoint Write. Why: This is the actual persisted resume checkpoint a future mount reads back as resSteNum. How: This writes the tour's own id alongside the literal step field, both required by the shared activeTour shape.
+		actStoObj.setOnbFun( { activeTour : { id : touIdeStr, step : curSteNum } } ); // What: Checkpoint Write. Why: This is the actual persisted resume checkpoint a future mount reads back as resSteNum. How: This writes the tour's own ID alongside the literal step field, both required by the shared activeTour shape.
 
 
 	// eslint-disable-next-line react-hooks/exhaustive-deps -- What: Deliberate Dependency Omission. Why: A checkpoint should be written only when the step moves, while a caller can rebuild steObjArr every render and actStoObj and touIdeStr never change. How: The step array is read from the render where the step changed.

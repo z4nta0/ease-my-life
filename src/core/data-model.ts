@@ -53,7 +53,7 @@ type RawSavTyp = any;                                                          /
 type CdlRowTyp = { // What: Conditional-Log Row Type. Why: Stats charts how often each conditional triggered. How: This describes one entry of state.conditionalLog.
 
 
-	condId    : string;    // What: Conditional ID. Why: A row belongs to one conditional. How: This is its id.
+	condId    : string;    // What: Conditional ID. Why: A row belongs to one conditional. How: This is its ID.
 	date      : string;    // What: Date. Why: Stats groups rows by day. How: This is the 'YYYY-MM-DD' day it was resolved for.
 	id        : string;    // What: ID. Why: Every row needs its own identity. How: This is its unique identifier.
 	mode      : ModNamTyp; // What: Mode. Why: The row has to read correctly after the conditional changes mode. How: This copies its mode at the time.
@@ -123,7 +123,7 @@ type DaiSetTyp = { // What: Daily Settings Type. Why: The daily generator runs c
 
 
 	mode      : string;   // What: Mode. Why: The list can generate automatically or only on request. How: This names which, e.g. 'auto'.
-	pickerIds : string[]; // What: Picker IDs. Why: Only chosen pickers join the daily list. How: This lists their ids.
+	pickerIds : string[]; // What: Picker IDs. Why: Only chosen pickers join the daily list. How: This lists their IDs.
 	runTime   : string;   // What: Run Time. Why: The automatic run happens at a set time. How: This is that time as 'HH:MM'.
 
 
@@ -152,7 +152,7 @@ type IteRcdTyp = { // What: Item Record Type. Why: An item is one choice in a pi
 	id          : string;        // What: ID. Why: Today entries and log rows refer to an item by it. How: This is its stable identifier.
 	lastPicked  : string | null; // What: Last Picked. Why: Ties break toward the item picked longest ago. How: This is the last pick's ISO timestamp, or null if never picked.
 	name        : string;        // What: Name. Why: The item is shown and logged by name. How: This is the user's own label for it.
-	pickerId    : string;        // What: Picker ID. Why: A picker's pool is every item pointing at it. How: This is the owning picker's id.
+	pickerId    : string;        // What: Picker ID. Why: A picker's pool is every item pointing at it. How: This is the owning picker's ID.
 	picks       : number;        // What: Picks. Why: Stats and the pickers count how often an item came up. How: This is its running pick count.
 	vacation    : boolean;       // What: Vacation. Why: A deactivated item stays saved but is never picked. How: This is true while the item is switched off.
 	value       : number;        // What: Value. Why: The dynamic and ease modes track a drifting charge per item. How: This holds that charge.
@@ -167,7 +167,7 @@ type EntRevTyp = { // What: Entry Revert Type. Why: Unchecking a completed entry
 	activeItemId?  : string | null;                                                                          // What: Active Item ID. Why: An applied picker patch may have moved the active item. How: This holds the picker's previous one.
 	items          : Pick< IteRcdTyp, 'chargeStep' | 'id' | 'lastPicked' | 'picks' | 'value' | 'weight' >[]; // What: Items. Why: Every touched item needs its old values back. How: This holds each one's fields as they were.
 	lastRunPeriod? : string | null;                                                                          // What: Last Run Period. Why: A non-daily run records its period on completion. How: This holds the picker's previous one.
-	pickerId       : string | null;                                                                          // What: Picker ID. Why: The undo has to know which picker to restore. How: This is the entry's picker id.
+	pickerId       : string | null;                                                                          // What: Picker ID. Why: The undo has to know which picker to restore. How: This is the entry's picker ID.
 
 
 };
@@ -177,12 +177,12 @@ type EntRevTyp = { // What: Entry Revert Type. Why: Unchecking a completed entry
 type OnbStaTyp = { // What: Onboarding State Type. Why: The tours and setup checklist remember where the user is. How: This describes state.onboarding.
 
 
-	activeTour                  : { id : string, step : number } | null;    // What: Active Tour. Why: A reload resumes a running tour. How: This holds its id and step, or null.
-	appFeatures                 : Record< string, { status : CheStaTyp } >; // What: App Features. Why: Each App Features tutorial is done, skipped, or still open. How: This maps each feature id to its status.
+	activeTour                  : { id : string, step : number } | null;    // What: Active Tour. Why: A reload resumes a running tour. How: This holds its ID and step, or null.
+	appFeatures                 : Record< string, { status : CheStaTyp } >; // What: App Features. Why: Each App Features tutorial is done, skipped, or still open. How: This maps each feature ID to its status.
 	appFeaturesEverCompleted?   : boolean;                                  // What: App Features Ever Completed. Why: The section's celebration plays only once. How: This is true once every feature has been resolved.
 	appFeaturesIntroSeen        : boolean;                                  // What: App Features Intro Seen. Why: The section's intro shows only once. How: This is true once seen.
 	appFeaturesSectionResolved? : boolean;                                  // What: App Features Section Resolved. Why: A finished section leaves Today. How: This is true once it has.
-	checklist                   : Record< string, { status : CheStaTyp } >; // What: Checklist. Why: Each setup step and sample is done, skipped, or still open. How: This maps each step id to its status.
+	checklist                   : Record< string, { status : CheStaTyp } >; // What: Checklist. Why: Each setup step and sample is done, skipped, or still open. How: This maps each step ID to its status.
 	checklistDone               : boolean;                                  // What: Checklist Done. Why: A finished checklist leaves Today. How: This is true once it has.
 	dismissed                   : boolean;                                  // What: Dismissed. Why: The user can wave onboarding away. How: This is true once they have.
 	generateScrollPending       : boolean;                                  // What: Generate Scroll Pending. Why: The first generated list scrolls into view once. How: This is true until it has.
@@ -201,13 +201,13 @@ type PclRowTyp = { // What: Pick-Log Row Type. Why: Stats is built from a flat h
 	date         : string;        // What: Date. Why: Stats groups picks by calendar day. How: This is the pick's 'YYYY-MM-DD' day.
 	depletedEnd? : boolean;       // What: Depleted End. Why: An Ease Down streak ends when its item runs out. How: This is true on the row that ended one.
 	done         : boolean;       // What: Done. Why: Stats separates finished picks from open ones. How: This is true once the pick was checked off.
-	eid          : string | null; // What: Entry Identifier. Why: A row links back to its live Today entry until the day rolls. How: This is that entry's id, or null.
+	eid          : string | null; // What: Entry Identifier. Why: A row links back to its live Today entry until the day rolls. How: This is that entry's ID, or null.
 	group        : string;        // What: Group. Why: Stats filters by group. How: This copies the picker's group at pick time.
 	id           : string;        // What: ID. Why: Every row needs its own identity. How: This is its unique identifier.
-	itemId       : string;        // What: Item ID. Why: Stats groups rows by item. How: This is the picked item's id.
+	itemId       : string;        // What: Item ID. Why: Stats groups rows by item. How: This is the picked item's ID.
 	itemName     : string;        // What: Item Name. Why: The row has to read correctly after the item is renamed or deleted. How: This copies the item's name at pick time.
 	outcome?     : PclOutTyp;     // What: Outcome. Why: A pick that never counted needs its reason. How: This names it, absent on an ordinary pick.
-	pickerId     : string;        // What: Picker ID. Why: Stats groups rows by picker. How: This is the owning picker's id.
+	pickerId     : string;        // What: Picker ID. Why: Stats groups rows by picker. How: This is the owning picker's ID.
 	pickerName   : string;        // What: Picker Name. Why: The row has to read correctly after the picker is renamed or deleted. How: This copies the picker's name at pick time.
 	source       : PclSouTyp;     // What: Source. Why: Stats breaks picks down by how they were made. How: This names the source.
 
@@ -219,15 +219,15 @@ type PclRowTyp = { // What: Pick-Log Row Type. Why: Stats is built from a flat h
 type PicRcdTyp = { // What: Picker Record Type. Why: A picker is a pool of items chosen from on a schedule. How: This describes one entry of state.pickers.
 
 
-	activeItemId?      : string | null; // What: Active Item ID. Why: Ease Down keeps one item active until it runs out. How: This is that item's id, or null between streaks.
+	activeItemId?      : string | null; // What: Active Item ID. Why: Ease Down keeps one item active until it runs out. How: This is that item's ID, or null between streaks.
 	anchorDay          : number;        // What: Anchor Day. Why: A yearly picker runs on one day of the month. How: This is that day, 1 through 31.
 	anchorDom          : number;        // What: Anchor Day-Of-Month. Why: A monthly picker runs on one day of the month. How: This is that day, 1 through 31.
 	anchorDow          : number;        // What: Anchor Day-Of-Week. Why: A weekly picker runs on one weekday. How: This is that weekday, 0 for Sunday.
 	anchorMonth        : number;        // What: Anchor Month. Why: A yearly picker runs in one month. How: This is that month, 1 through 12.
 	avoidDuplicates    : boolean;       // What: Avoid Duplicates. Why: A picker can refuse to pick an item already on today's list. How: This is true when it does.
 	cadence            : CadNamTyp;     // What: Cadence. Why: A picker surfaces on a schedule. How: This names which.
-	conditionalId      : string | null; // What: Conditional ID. Why: A picker can be suppressed by a day-off conditional. How: This is that conditional's id, or null.
-	createdFromSample? : string;        // What: Created From Sample. Why: A tour's replay has to find the picker it made before. How: This is the sample's id, absent on the user's own pickers.
+	conditionalId      : string | null; // What: Conditional ID. Why: A picker can be suppressed by a day-off conditional. How: This is that conditional's ID, or null.
+	createdFromSample? : string;        // What: Created From Sample. Why: A tour's replay has to find the picker it made before. How: This is the sample's ID, absent on the user's own pickers.
 	dateMode?          : DatModTyp;     // What: Date Mode. Why: A monthly or yearly picker falls on a day of the month or on the Nth weekday. How: This names which, absent meaning a day of the month.
 	daysOfWeek         : number[];      // What: Days Of Week. Why: A picker can be limited to certain weekdays. How: This lists them, 0 for Sunday.
 	easeMax            : number;        // What: Ease Maximum. Why: New ease items take the picker's default drift band. How: This is the band's upper bound.
@@ -251,7 +251,7 @@ type EntPenTyp = { // What: Entry Pending Type. Why: A pick's effects wait until
 
 	bumpPick?    : boolean;              // What: Bump Pick. Why: A completed pick counts toward its item's picks and lastPicked. How: This is true when completing should bump them.
 	depletedEnd? : boolean;              // What: Depleted End. Why: An Ease Down streak that runs out is marked on its log row. How: This is true when completing ends one.
-	pickedId?    : string;               // What: Picked ID. Why: The bump applies to the item actually picked. How: This is that item's id.
+	pickedId?    : string;               // What: Picked ID. Why: The bump applies to the item actually picked. How: This is that item's ID.
 	pickerPatch? : Partial< PicRcdTyp >; // What: Picker Patch. Why: Ease Down tracks its active item on the picker. How: This holds that picker update.
 	updates      : PicUpdTyp[];          // What: Updates. Why: A pick can change other items' charge or weight. How: This lists every change to apply on completion.
 
@@ -260,7 +260,7 @@ type EntPenTyp = { // What: Entry Pending Type. Why: A pick's effects wait until
 
 
 
-type PicArgTyp = Partial< PicRcdTyp > & { includeInDaily? : boolean, items? : Partial< IteRcdTyp >[], newConditional? : Partial< ConRcdTyp > | null, replaceId? : string, step? : number }; // What: Picker Argument Type. Why: Adding, editing, or prefilling a picker passes the form's fields, its items, and any new conditional together. How: This is a partial picker plus whether it joins the daily list, its items, a new conditional, the id of a sample it replaces, and the create form step a tour prefill opens on.
+type PicArgTyp = Partial< PicRcdTyp > & { includeInDaily? : boolean, items? : Partial< IteRcdTyp >[], newConditional? : Partial< ConRcdTyp > | null, replaceId? : string, step? : number }; // What: Picker Argument Type. Why: Adding, editing, or prefilling a picker passes the form's fields, its items, and any new conditional together. How: This is a partial picker plus whether it joins the daily list, its items, a new conditional, the ID of a sample it replaces, and the create form step a tour prefill opens on.
 
 type PicForTyp = Omit< PicArgTyp, 'items' > & Pick< PicRcdTyp, 'group' | 'mode' | 'name' > & { items? : ( Partial< IteRcdTyp > & Pick< IteRcdTyp, 'name' > )[] }; // What: Picker Form Type. Why: Adding or saving a picker builds a real picker from the form, which always names it, groups it, and picks its mode. How: This is a picker argument whose group, mode, name, and item names are required.
 
@@ -288,7 +288,7 @@ type RmlRowTyp = { // What: Reminder-Log Row Type. Why: Stats counts completed r
 	completedAt : string;    // What: Completed At. Why: Stats places a completion in time. How: This is its ISO timestamp.
 	name        : string;    // What: Name. Why: The row has to read correctly after a rename or delete. How: This copies the reminder's name at the time.
 	rowId       : string;    // What: Row ID. Why: Every row needs its own identity. How: This is its unique identifier.
-	taskId      : string;    // What: Task ID. Why: A row belongs to one reminder. How: This is its id.
+	taskId      : string;    // What: Task ID. Why: A row belongs to one reminder. How: This is its ID.
 	type        : RemKinTyp; // What: Type. Why: Stats splits one-time from recurring reminders. How: This names which.
 
 
@@ -302,7 +302,7 @@ type RslRowTyp = { // What: Reminder-Skip-Log Row Type. Why: Stats counts skippe
 	name      : string;    // What: Name. Why: The row has to read correctly after a rename or delete. How: This copies the reminder's name at the time.
 	rowId     : string;    // What: Row ID. Why: Every row needs its own identity. How: This is its unique identifier.
 	skippedAt : string;    // What: Skipped At. Why: Stats places a skip in time. How: This is its ISO timestamp.
-	taskId    : string;    // What: Task ID. Why: A row belongs to one reminder. How: This is its id.
+	taskId    : string;    // What: Task ID. Why: A row belongs to one reminder. How: This is its ID.
 	type      : RemKinTyp; // What: Type. Why: Stats splits one-time from recurring reminders. How: This names which.
 
 
@@ -315,7 +315,7 @@ type TasRcdTyp = { // What: Task Record Type. Why: A reminder is a scheduled tas
 
 	anchor             : string;        // What: Anchor. Why: Interval and annual reminders count their repeats from a starting day. How: This is that 'YYYY-MM-DD' day.
 	createdAt          : string;        // What: Created At. Why: A reminder can't be due before it existed. How: This is its creation's ISO timestamp.
-	createdFromSample? : string;        // What: Created From Sample. Why: A tour's replay has to find the reminder it made before. How: This is the sample's id, absent on the user's own reminders.
+	createdFromSample? : string;        // What: Created From Sample. Why: A tour's replay has to find the reminder it made before. How: This is the sample's ID, absent on the user's own reminders.
 	dateMode           : DatModTyp;     // What: Date Mode. Why: A monthly or annual reminder falls on a day of the month or on the Nth weekday. How: This names which.
 	day                : number;        // What: Day. Why: An annual reminder falls on one day of its month. How: This is that day, 1 through 31.
 	dayOfMonth         : number;        // What: Day Of Month. Why: A monthly reminder falls on one day of the month. How: This is that day, 1 through 31.
@@ -335,7 +335,7 @@ type TasRcdTyp = { // What: Task Record Type. Why: A reminder is a scheduled tas
 
 };
 
-type TasArgTyp = Partial< TasRcdTyp > & { replaceId? : string }; // What: Task Argument Type. Why: Adding a reminder passes the editor's fields. How: This is a partial reminder plus the id of a sample it replaces.
+type TasArgTyp = Partial< TasRcdTyp > & { replaceId? : string }; // What: Task Argument Type. Why: Adding a reminder passes the editor's fields. How: This is a partial reminder plus the ID of a sample it replaces.
 
 
 
@@ -343,16 +343,16 @@ type TodEntTyp = { // What: Today Entry Type. Why: Each card on Today is one ent
 
 
 	cardText?      : string;           // What: Card Text. Why: A day-off card shows its conditional's text. How: This is that text, day-off cards only.
-	conditionalId? : string | null;    // What: Conditional ID. Why: Completing a day-off card can reset or discharge its conditional, depending on the conditional's mode. How: This is its id, day-off cards only, or null when the generator gave none.
+	conditionalId? : string | null;    // What: Conditional ID. Why: Completing a day-off card can reset or discharge its conditional, depending on the conditional's mode. How: This is its ID, day-off cards only, or null when the generator gave none.
 	condName?      : string;           // What: Conditional Name. Why: A day-off card names its conditional. How: This copies the name, day-off cards only.
 	done           : boolean;          // What: Done. Why: The card can be checked off. How: This is true once it is.
-	eid            : string;           // What: Entry Identifier. Why: Log rows and edits refer to an entry by it. How: This is its unique id.
+	eid            : string;           // What: Entry Identifier. Why: Log rows and edits refer to an entry by it. How: This is its unique ID.
 	group?         : string;           // What: Group. Why: A card without a picked item still sits in its picker's group. How: This copies the group, on charging and day-off cards.
-	itemId         : string | null;    // What: Item ID. Why: A pick card shows its item. How: This is the item's id, or null on a card without one.
+	itemId         : string | null;    // What: Item ID. Why: A pick card shows its item. How: This is the item's ID, or null on a card without one.
 	kind?          : EntKinTyp;        // What: Kind. Why: Charging and day-off cards render differently from picks. How: This names the kind, absent on an ordinary pick.
 	pending        : EntPenTyp | null; // What: Pending. Why: A pick's effects wait until it's checked off. How: This holds them, or null.
 	periodKey?     : string;           // What: Period Key. Why: A non-daily pick belongs to one period. How: This is that period's start day.
-	pickerId       : string | null;    // What: Picker ID. Why: A card belongs to one picker. How: This is its id, or null on a card without one.
+	pickerId       : string | null;    // What: Picker ID. Why: A card belongs to one picker. How: This is its ID, or null on a card without one.
 	pickerName?    : string;           // What: Picker Name. Why: A day-off card names its picker. How: This copies the name, day-off cards only.
 	revert         : EntRevTyp | null; // What: Revert. Why: Unchecking undoes what checking applied. How: This holds that snapshot, or null.
 	skipped        : boolean;          // What: Skipped. Why: A card can be skipped for the day. How: This is true once it is.
@@ -365,7 +365,7 @@ type TodStaTyp = { // What: Today State Type. Why: Today's list is generated onc
 
 	entries       : TodEntTyp[];                                                                          // What: Entries. Why: The list is made of cards. How: This lists them in order.
 	generatedAt   : string | null;                                                                        // What: Generated At. Why: The list is generated at most once a day. How: This is the last generation's ISO timestamp.
-	genLog?       : { conds : Record< string, Partial< ConRcdTyp > >, items : Record< string, number > }; // What: Generation Log. Why: The Day Log shows each item's and conditional's state at generation. How: This snapshots them, keyed by id.
+	genLog?       : { conds : Record< string, Partial< ConRcdTyp > >, items : Record< string, number > }; // What: Generation Log. Why: The Day Log shows each item's and conditional's state at generation. How: This snapshots them, keyed by `id`.
 	streakClaimed : boolean;                                                                              // What: Streak Claimed. Why: A finished day counts toward the streak once. How: This is true once today has.
 
 
@@ -388,7 +388,7 @@ type VclRowTyp = { // What: Vacation-Log Row Type. Why: Stats leaves days an ite
 
 
 	date   : string;  // What: Date. Why: A switch happens on a day. How: This is that 'YYYY-MM-DD' day.
-	itemId : string;  // What: Item ID. Why: A row belongs to one item. How: This is its id.
+	itemId : string;  // What: Item ID. Why: A row belongs to one item. How: This is its ID.
 	on     : boolean; // What: On. Why: An item can be switched off and back on. How: This is true when it was deactivated.
 
 
@@ -408,7 +408,7 @@ type StaAppTyp = { // What: State App Type. Why: The whole app runs on one saved
 	holidays              : HolStaTyp;                  // What: Holidays. Why: Holiday skipping needs the user's holiday settings. How: This holds them.
 	items                 : IteRcdTyp[];                // What: Items. Why: Every picker's pool lives here. How: This lists every item.
 	onboarding            : OnbStaTyp;                  // What: Onboarding. Why: Tours and the checklist remember progress. How: This holds it.
-	pickerOrder           : Record< string, string[] >; // What: Picker Order. Why: Pickers show in the user's order within each group. How: This maps each group name to its picker ids in order.
+	pickerOrder           : Record< string, string[] >; // What: Picker Order. Why: Pickers show in the user's order within each group. How: This maps each group name to its picker IDs in order.
 	pickers               : PicRcdTyp[];                // What: Pickers. Why: Pickers choose what to do. How: This lists them.
 	pickLog               : PclRowTyp[];                // What: Pick Log. Why: Stats charts picks over time. How: This holds every row.
 	reminderLog           : RmlRowTyp[];                // What: Reminder Log. Why: Stats counts completed reminders. How: This holds every row.

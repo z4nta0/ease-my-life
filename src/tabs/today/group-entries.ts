@@ -39,7 +39,7 @@ import type { TodEntTyp } from '../../core/data-model.ts'; // What: Today Entry 
 
 // #region Types
 
-type TodRowTyp = { entRcdObj : Partial< Omit< TodEntTyp, 'kind' > > & { eid : string, kind? : EntKinTyp | 'tutorial' }, picRcdObj : Partial< PicRcdTyp > & Pick< PicRcdTyp, 'id' > }; // What: Today Row Type. Why: Every Today card pairs an entry with its picker, but day-off and tutorial cards build stand-ins for whichever half they lack. How: This types a row whose entry and picker may each be partial, though the entry always has an eid and the picker an id, and whose kind can also be a tutorial launcher.
+type TodRowTyp = { entRcdObj : Partial< Omit< TodEntTyp, 'kind' > > & { eid : string, kind? : EntKinTyp | 'tutorial' }, picRcdObj : Partial< PicRcdTyp > & Pick< PicRcdTyp, 'id' > }; // What: Today Row Type. Why: Every Today card pairs an entry with its picker, but day-off and tutorial cards build stand-ins for whichever half they lack. How: This types a row whose entry and picker may each be partial, though the entry always has an eid and the picker an ID, and whose kind can also be a tutorial launcher.
 type TodGroTyp = { entArr : TodRowTyp[], namStr : string }; // What: Today Group Type. Why: The Today list renders one header and its rows per group. How: This types a group's name and its sorted rows.
 
 // #endregion Types
@@ -139,7 +139,7 @@ function groEntFun ( staAppObj : StaAppTyp ) : TodGroTyp[] {
 
 
 					group : groNamStr,                           // What: Group. Why: The stand-in sorts into the same group as the card. How: This passes groNamStr.
-					id    : 'dayoff_' + curEntObj.conditionalId, // What: ID. Why: The stand-in needs a stable id that can't collide with a real picker's. How: This prefixes the conditional's own id with dayoff_.
+					id    : 'dayoff_' + curEntObj.conditionalId, // What: ID. Why: The stand-in needs a stable ID that can't collide with a real picker's. How: This prefixes the conditional's own ID with dayoff_.
 					name  : curEntObj.cardText                   // What: Name. Why: The stand-in sorts and labels by the card's own text. How: This passes the entry's own cardText.
 
 
@@ -199,11 +199,11 @@ function groEntFun ( staAppObj : StaAppTyp ) : TodGroTyp[] {
 	for ( const curPicObj of staAppObj.pickers ) { // What: Sample Picker Card Loop. Why: One launcher card is needed per still-hidden, still-relevant sample picker. How: This walks every picker, skipping anything that isn't a currently-hidden sample.
 
 
-		if ( !curPicObj.hidden || !ONB_SPI_ARR.includes( curPicObj.id ) ) continue; // What: Non-Sample Guard. Why: Only a hidden SAMPLE picker gets a launcher card at all. How: This skips any picker that is not hidden, or not one of the fixed sample ids.
+		if ( !curPicObj.hidden || !ONB_SPI_ARR.includes( curPicObj.id ) ) continue; // What: Non-Sample Guard. Why: Only a hidden SAMPLE picker gets a launcher card at all. How: This skips any picker that is not hidden, or not one of the fixed sample IDs.
 
 
 
-		const isaDonBoo = !!ONB_CHE_OBJ.entLooFun( staAppObj, curPicObj.id ); // What: Is-A Done Boolean. Why: A card's own resolved/unresolved state decides both its own display and whether it should vanish post-checklistDone. How: This checks ONB_CHE_OBJ for an existing entry against this picker's own id.
+		const isaDonBoo = !!ONB_CHE_OBJ.entLooFun( staAppObj, curPicObj.id ); // What: Is-A Done Boolean. Why: A card's own resolved/unresolved state decides both its own display and whether it should vanish post-checklistDone. How: This checks ONB_CHE_OBJ for an existing entry against this picker's own ID.
 
 
 		if ( cheDonBoo && isaDonBoo ) continue; // What: Replay Resolved Guard. Why: Post-checklistDone, a resolved card vanishes for good the moment it resolves instead of sticking around with an "Undo" toggle, since there is no closing Generate card left to synchronize a batch disappearance against. How: This drops curPicObj's own card once it is both post-checklistDone and already resolved.
@@ -235,7 +235,7 @@ function groEntFun ( staAppObj : StaAppTyp ) : TodGroTyp[] {
 
 
 				done : isaDonBoo,             // What: Done. Why: A finished mini-tour shows its launcher as resolved. How: This passes isaDonBoo.
-				eid  : 'tut_' + curPicObj.id, // What: Entry Identifier. Why: The stand-in needs a stable key that can't collide with a real entry's. How: This prefixes the picker's own id with tut_.
+				eid  : 'tut_' + curPicObj.id, // What: Entry Identifier. Why: The stand-in needs a stable key that can't collide with a real entry's. How: This prefixes the picker's own ID with tut_.
 				kind : 'tutorial'             // What: Kind. Why: The card must render through its tutorial branch. How: This is the fixed tutorial kind.
 
 
@@ -295,13 +295,13 @@ function groEntFun ( staAppObj : StaAppTyp ) : TodGroTyp[] {
 
 		const groBucObj = groBucMap.get( curGroStr )!; // What: Group Bucket Object. Why: This is the specific bucket being sorted in this iteration. How: This reads curGroStr's own bucket out of groBucMap. // What: Non-Null Note. Why: The filter above kept only groups that have a bucket. How: The ! tells TypeScript the get returns it.
 
-		const posIndObj : Record< string, number > = {}; // What: Position Index Object. Why: A row's own explicit saved position (if any) always wins, so it needs a fast lookup by picker id. How: This is populated just below from savPioObj's own entry for this group.
+		const posIndObj : Record< string, number > = {}; // What: Position Index Object. Why: A row's own explicit saved position (if any) always wins, so it needs a fast lookup by picker ID. How: This is populated just below from savPioObj's own entry for this group.
 
 
-		( savPioObj[ curGroStr ] || [] ).forEach( ( picIdeStr, curIndNum ) => { posIndObj[ picIdeStr ] = curIndNum; } ); // What: Position Index Build. Why: Every saved picker id needs its own saved index recorded before the sort below can use it. How: This walks the saved per-group order, recording each picker id's own index.
+		( savPioObj[ curGroStr ] || [] ).forEach( ( picIdeStr, curIndNum ) => { posIndObj[ picIdeStr ] = curIndNum; } ); // What: Position Index Build. Why: Every saved picker ID needs its own saved index recorded before the sort below can use it. How: This walks the saved per-group order, recording each picker ID's own index.
 
 
-		const posOrdFun = ( curRowObj : TodRowTyp ) => { // What: Position Order Function. Why: Sorting needs one numeric position per row: an explicit saved order always wins, so day-off/charging/tutorial cards can still be dragged anywhere; only a row with no stored position falls back to a default. How: This looks up curRowObj's own picker id in posIndObj first, otherwise defaults day-off/charging/tutorial rows to the top and regular picks to the end.
+		const posOrdFun = ( curRowObj : TodRowTyp ) => { // What: Position Order Function. Why: Sorting needs one numeric position per row: an explicit saved order always wins, so day-off/charging/tutorial cards can still be dragged anywhere; only a row with no stored position falls back to a default. How: This looks up curRowObj's own picker ID in posIndObj first, otherwise defaults day-off/charging/tutorial rows to the top and regular picks to the end.
 
 
 			if ( curRowObj.picRcdObj.id in posIndObj ) return posIndObj[ curRowObj.picRcdObj.id ]; // What: Explicit Position Branch. Why: A row the user has already positioned must sort exactly there. How: This returns its own saved index.
@@ -377,7 +377,7 @@ function merOrdFun ( fulOrdArr : string[] | null | undefined, prsNewArr : string
 
 	// #region Dedupe Present Keys
 
-	const prsKeyArr = [];        // What: Present Key Array. Why: A synthetic day-off/charging id could otherwise be reintroduced twice by prsNewArr; this collects each one only once. How: This is pushed to by the loop below, in first-seen order, which becomes the new order.
+	const prsKeyArr = [];        // What: Present Key Array. Why: A synthetic day-off/charging ID could otherwise be reintroduced twice by prsNewArr; this collects each one only once. How: This is pushed to by the loop below, in first-seen order, which becomes the new order.
 	const seeKeySet = new Set(); // What: Seen Key Set. Why: The loop below needs a fast way to tell whether a key was already collected. How: This is checked and added to by that same loop.
 
 

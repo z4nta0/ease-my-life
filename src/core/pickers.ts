@@ -283,7 +283,7 @@ function norPicFun ( rawNamStr : string | undefined ) : string { return titCasFu
  *
  * @param iteAllArr - Item All Array: The items to average siblings from (only
  *                    entries matching picIdeStr are actually used).
- * @param picIdeStr - Picker Identifier String: The picker id whose own items'
+ * @param picIdeStr - Picker Identifier String: The picker ID whose own items'
  *                    band should be averaged, or undefined for an unsaved
  *                    picker, which matches no items.
  *
@@ -655,7 +655,7 @@ const getSteFun = ( curIteObj : IteRcdTyp, thrValNum : number, falEasObj : Requi
  * @author z4nta0 <https://github.com/z4nta0>
  *
  * @param itePooArr - Item Pool Array: {@link itePooArr}
- * @param forIdeStr - Force Identifier String: The forced item's id, if any.
+ * @param forIdeStr - Force Identifier String: The forced item's ID, if any.
  *
  * @returns The forced item, or undefined.
  *
@@ -751,9 +751,9 @@ function weiPicFun ( itePooArr : IteRcdTyp[], weiGetFun : ( iteRcdObj : IteRcdTy
 type PicOptTyp = { // What: Pick Option Type. Why: A single pick can be steered by the caller. How: This describes picIteFun's options, every one optional.
 
 
-	excIdeSet? : Set< string >; // What: Exclude Identifier Set. Why: A manual spin mustn't land on an item already live on Today. How: This holds those items' ids.
+	excIdeSet? : Set< string >; // What: Exclude Identifier Set. Why: A manual spin mustn't land on an item already live on Today. How: This holds those items' IDs.
 	excNamSet? : Set< string >; // What: Exclude Name Set. Why: An avoidDuplicates picker mustn't repeat a name already on today's list. How: This holds those names, lower-cased.
-	forIdeStr? : string;        // What: Force Identifier String. Why: A manual send targets one specific item. How: This is that item's id, bypassing the draw.
+	forIdeStr? : string;        // What: Force Identifier String. Why: A manual send targets one specific item. How: This is that item's ID, bypassing the draw.
 	forNewBoo? : boolean;       // What: Force New Boolean. Why: An Ease Down re-roll has to abandon the active item. How: This starts a fresh streak when true.
 
 
@@ -789,7 +789,7 @@ type PicOptTyp = { // What: Pick Option Type. Why: A single pick can be steered 
  *                    of the filtered pool, since an abandoned item may no
  *                    longer be eligible.
  * @param optConObj - Option Control Object: Options controlling this specific
- *                    pick: excIdeSet (a Set of item ids already live on
+ *                    pick: excIdeSet (a Set of item IDs already live on
  *                    Today), excNamSet (a Set of lower-cased names already on
  *                    today's list), forIdeStr (a manual, specific pick that
  *                    bypasses the normal draw), and forNewBoo (ease-down only,
@@ -815,10 +815,10 @@ function picIteFun ( picRcdObj : PicRcdTyp, iteAllArr : IteRcdTyp[], optConObj? 
 	const excIdeSet = optConObj && optConObj.excIdeSet; // What: Exclude Identifier Set. Why: A manual "Pick One" spin must not land on an item already live on Today. How: This reads optConObj's own excIdeSet Set, if any was given.
 
 
-	if ( excIdeSet && excIdeSet.size && !( optConObj && optConObj.forIdeStr ) ) { // What: Exclude IDs Check. Why: A direct forIdeStr send bypasses this drop, so a forced item is never filtered out by id. How: This gates the filter below on a real, non-empty excIdeSet and the absence of a forced pick.
+	if ( excIdeSet && excIdeSet.size && !( optConObj && optConObj.forIdeStr ) ) { // What: Exclude IDs Check. Why: A direct forIdeStr send bypasses this drop, so a forced item is never filtered out by ID. How: This gates the filter below on a real, non-empty excIdeSet and the absence of a forced pick.
 
 
-		itePooArr = itePooArr.filter( ( curIteObj ) => !excIdeSet.has( curIteObj.id ) ); // What: Item Pool Exclude-IDs Filter. Why: Every id already live on Today must actually be dropped from the pool a normal draw can land on. How: This keeps only items whose own id is absent from excIdeSet.
+		itePooArr = itePooArr.filter( ( curIteObj ) => !excIdeSet.has( curIteObj.id ) ); // What: Item Pool Exclude-IDs Filter. Why: Every ID already live on Today must actually be dropped from the pool a normal draw can land on. How: This keeps only items whose own ID is absent from excIdeSet.
 
 
 	}
@@ -903,10 +903,10 @@ function picIteFun ( picRcdObj : PicRcdTyp, iteAllArr : IteRcdTyp[], optConObj? 
 				else { // What: Other Item Drift Branch. Why: Every eligible item that wasn't picked should get one step closer to its own next pick. How: This pushes a flat +1 drift update for every other item.
 
 
-					updIteArr.push({ // What: Other Item Drift Push. Why: The caller needs this item's own incremented drift value collected alongside every other update. How: This pushes an update carrying curIteObj's own id and its value incremented by 1.
+					updIteArr.push({ // What: Other Item Drift Push. Why: The caller needs this item's own incremented drift value collected alongside every other update. How: This pushes an update carrying curIteObj's own ID and its value incremented by 1.
 
 
-						id    : curIteObj.id,       // What: ID. Why: The caller needs to know which item this update applies to. How: This carries curIteObj's own id through unchanged.
+						id    : curIteObj.id,       // What: ID. Why: The caller needs to know which item this update applies to. How: This carries curIteObj's own ID through unchanged.
 						value : curIteObj.value + 1 // What: Value. Why: This is the actual drifted value the caller needs to persist. How: This adds a flat +1 onto curIteObj's own current value.
 
 
@@ -964,11 +964,11 @@ function picIteFun ( picRcdObj : PicRcdTyp, iteAllArr : IteRcdTyp[], optConObj? 
 
 
 
-				return { // What: Charge Update Return. Why: The caller needs this item's own newly-charged value and the step that produced it landing together as one update. How: This builds that update from curIteObj's own id, its incremented value, and curSteNum.
+				return { // What: Charge Update Return. Why: The caller needs this item's own newly-charged value and the step that produced it landing together as one update. How: This builds that update from curIteObj's own ID, its incremented value, and curSteNum.
 
 
 					chargeStep : curSteNum,                  // What: Charge Step. Why: Next cycle must keep charging by this exact same step, not roll a new one. How: This carries curSteNum through unchanged for getSteFun to find on the next pass.
-					id         : curIteObj.id,               // What: ID. Why: The caller needs to know which item this update applies to. How: This carries curIteObj's own id through unchanged.
+					id         : curIteObj.id,               // What: ID. Why: The caller needs to know which item this update applies to. How: This carries curIteObj's own ID through unchanged.
 					value      : curIteObj.value + curSteNum // What: Value. Why: This is the actual charged value the caller needs to persist. How: This adds curSteNum onto curIteObj's own current value.
 
 
@@ -1024,11 +1024,11 @@ function picIteFun ( picRcdObj : PicRcdTyp, iteAllArr : IteRcdTyp[], optConObj? 
 
 
 
-			const updIteArr = updPooArr.map( ( curIteObj ) => curIteObj.id === picResObj.id ? { // What: Update Item Array. Why: The picked item must reset to 0 and roll a fresh plan, while every other item charges by its own existing plan, including one skipped only for its name. How: This maps updPooArr, branching per item on whether it matches picResObj's own id.
+			const updIteArr = updPooArr.map( ( curIteObj ) => curIteObj.id === picResObj.id ? { // What: Update Item Array. Why: The picked item must reset to 0 and roll a fresh plan, while every other item charges by its own existing plan, including one skipped only for its name. How: This maps updPooArr, branching per item on whether it matches picResObj's own ID.
 
 
 				chargeStep : rolSteFun( curIteObj, thrValNum, falEasObj ), // What: Charge Step. Why: The picked item resets to a brand new plan, never reusing whatever step it charged under before. How: This rolls a fresh step via rolSteFun.
-				id         : curIteObj.id,                                 // What: ID. Why: The caller needs to know which item this update applies to. How: This carries curIteObj's own id through unchanged.
+				id         : curIteObj.id,                                 // What: ID. Why: The caller needs to know which item this update applies to. How: This carries curIteObj's own ID through unchanged.
 				value      : 0                                             // What: Value. Why: The picked item's own drift resets to 0 the moment it's picked. How: This is a fixed literal 0.
 
 
@@ -1172,7 +1172,7 @@ function picIteFun ( picRcdObj : PicRcdTyp, iteAllArr : IteRcdTyp[], optConObj? 
 
 
 					chargeStep : decValNum,                        // What: Charge Step. Why: Next cycle must keep decaying by this exact same step, not roll a new one. How: This carries decValNum through unchanged for the next pass to find.
-					id         : actIteObj.id,                     // What: ID. Why: The caller needs to know which item this update applies to. How: This carries actIteObj's own id through unchanged.
+					id         : actIteObj.id,                     // What: ID. Why: The caller needs to know which item this update applies to. How: This carries actIteObj's own ID through unchanged.
 					value      : depEndBoo ? thrValNum : newValNum // What: Value. Why: A depleted item auto-recharges to full instead of sitting at (or below) 0. How: This is thrValNum when depEndBoo, otherwise the freshly-decayed newValNum.
 
 
@@ -1185,7 +1185,7 @@ function picIteFun ( picRcdObj : PicRcdTyp, iteAllArr : IteRcdTyp[], optConObj? 
 
 					cycArr : [ actIteObj ],                                      // What: Cycle Array. Why: A continuing streak has no real draw to cycle through, only the one item already active. How: This is a single-element array holding just actIteObj.
 					depBoo : depEndBoo,                                          // What: Depleted Boolean. Why: The caller needs to know whether this decay step just fully emptied the streak. How: This carries depEndBoo through unchanged.
-					patObj : { activeItemId : depEndBoo ? null : actIteObj.id }, // What: Patch Object. Why: The picker's own activeItemId must clear once depleted, or otherwise keep pointing at the still-decaying item. How: This is null when depEndBoo, else actIteObj's own id.
+					patObj : { activeItemId : depEndBoo ? null : actIteObj.id }, // What: Patch Object. Why: The picker's own activeItemId must clear once depleted, or otherwise keep pointing at the still-decaying item. How: This is null when depEndBoo, else actIteObj's own ID.
 					picObj : actIteObj,                                          // What: Picked Object. Why: The still-decaying active item is what the caller renders as this cycle's own pick. How: This carries actIteObj through unchanged.
 					updArr : updIteArr                                           // What: Update Array. Why: The caller needs this cycle's own value/chargeStep change applied. How: This carries updIteArr, built above, through unchanged.
 
@@ -1217,7 +1217,7 @@ function picIteFun ( picRcdObj : PicRcdTyp, iteAllArr : IteRcdTyp[], optConObj? 
 
 
 
-			let canIteArr = itePooArr.filter( ( curIteObj ) => ( curIteObj.weight ?? 1 ) > 0 && curIteObj.id !== abaIdeStr ); // What: Candidate Item Array. Why: The new streak's draw excludes the single most-recently-picked item (weight 0) and the just-abandoned one. How: This keeps items with a positive (or defaulted) weight whose id doesn't match abaIdeStr.
+			let canIteArr = itePooArr.filter( ( curIteObj ) => ( curIteObj.weight ?? 1 ) > 0 && curIteObj.id !== abaIdeStr ); // What: Candidate Item Array. Why: The new streak's draw excludes the single most-recently-picked item (weight 0) and the just-abandoned one. How: This keeps items with a positive (or defaulted) weight whose ID doesn't match abaIdeStr.
 
 
 			if ( !canIteArr.length ) canIteArr = itePooArr.filter( ( curIteObj ) => curIteObj.id !== abaIdeStr ); // What: No Weighted Candidate Fallback. Why: An all-zero-weight pool would otherwise leave nothing to draw from. How: This falls back to every item except the abandoned one, ignoring weight entirely.
@@ -1241,7 +1241,7 @@ function picIteFun ( picRcdObj : PicRcdTyp, iteAllArr : IteRcdTyp[], optConObj? 
 				updIteArr.push({ // What: Other Item Weight Increment Push. Why: Every item not chosen this draw should become steadily more likely on a future one. How: This pushes a weight update one higher than curIteObj's own current (or defaulted) weight.
 
 
-					id     : curIteObj.id,                 // What: ID. Why: The caller needs to know which item this update applies to. How: This carries curIteObj's own id through unchanged.
+					id     : curIteObj.id,                 // What: ID. Why: The caller needs to know which item this update applies to. How: This carries curIteObj's own ID through unchanged.
 					weight : ( curIteObj.weight ?? 1 ) + 1 // What: Weight. Why: Every item not chosen this draw should become steadily more likely on a future one. How: This adds 1 onto curIteObj's own (or defaulted) weight.
 
 
@@ -1262,7 +1262,7 @@ function picIteFun ( picRcdObj : PicRcdTyp, iteAllArr : IteRcdTyp[], optConObj? 
 
 
 				chargeStep : decValNum,                         // What: Charge Step. Why: Next cycle must keep decaying by this exact same step, not roll a new one. How: This carries decValNum through unchanged for the next pass to find.
-				id         : choIteObj.id,                      // What: ID. Why: The caller needs to know which item this update applies to. How: This carries choIteObj's own id through unchanged.
+				id         : choIteObj.id,                      // What: ID. Why: The caller needs to know which item this update applies to. How: This carries choIteObj's own ID through unchanged.
 				value      : depEndBoo ? thrValNum : newValNum, // What: Value. Why: A single-cycle plan could in rare cases empty immediately, so the chosen item still needs the same auto-recharge as the continue branch. How: This is thrValNum when depEndBoo, otherwise the freshly-decayed newValNum.
 				weight     : 0                                  // What: Weight. Why: The just-chosen item must be excluded from the very next draw, the same fairness rule the loop above relies on. How: This is a fixed literal 0.
 
@@ -1276,7 +1276,7 @@ function picIteFun ( picRcdObj : PicRcdTyp, iteAllArr : IteRcdTyp[], optConObj? 
 
 				cycArr : canIteArr,                                          // What: Cycle Array. Why: A new streak's own draw needs the real weighted candidate pool it actually drew from, not just the winner. How: This carries canIteArr through unchanged.
 				depBoo : depEndBoo,                                          // What: Depleted Boolean. Why: The caller needs to know whether this brand-new streak's own first decay step already emptied it. How: This carries depEndBoo through unchanged.
-				patObj : { activeItemId : depEndBoo ? null : choIteObj.id }, // What: Patch Object. Why: The picker's own activeItemId must point at the newly-chosen item, unless its first decay step already depleted it. How: This is null when depEndBoo, else choIteObj's own id.
+				patObj : { activeItemId : depEndBoo ? null : choIteObj.id }, // What: Patch Object. Why: The picker's own activeItemId must point at the newly-chosen item, unless its first decay step already depleted it. How: This is null when depEndBoo, else choIteObj's own ID.
 				picObj : choIteObj,                                          // What: Picked Object. Why: The freshly-chosen item is what the caller renders as this cycle's own pick. How: This carries choIteObj through unchanged.
 				updArr : updIteArr                                           // What: Update Array. Why: The caller needs every item's own weight/value/chargeStep change from this draw applied. How: This carries updIteArr, built above, through unchanged.
 

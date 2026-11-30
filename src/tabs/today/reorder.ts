@@ -150,7 +150,7 @@ function staDraFun ( dowEveObj : Pick< PointerEvent, 'button' | 'clientY' | 'poi
 	dowEveObj.preventDefault(); // What: Pointerdown Default Prevention. Why: The native press behavior (text selection, native drag-start on some elements) would otherwise fight this gesture. How: This suppresses it on the triggering pointerdown event.
 
 
-	const poiIdeNum = dowEveObj.pointerId; // What: Pointer Identifier Number. Why: Both the capture call below and the eventual release inside cleDraFun need the exact same pointer id. How: This is read once from dowEveObj and reused in both places.
+	const poiIdeNum = dowEveObj.pointerId; // What: Pointer Identifier Number. Why: Both the capture call below and the eventual release inside cleDraFun need the exact same pointer ID. How: This is read once from dowEveObj and reused in both places.
 
 	let capSucBoo = false; // What: Capture Success Boolean. Why: cleDraFun must only attempt to release a capture that actually succeeded. How: This starts false and is flipped true only once setPointerCapture below returns without throwing.
 
@@ -161,7 +161,7 @@ function staDraFun ( dowEveObj : Pick< PointerEvent, 'button' | 'clientY' | 'poi
 		try { // What: Pointer Capture Attempt. Why: The capture call can throw, so it and its success flag stay inside this guarded block. How: This wraps the capture call and the success flag update below.
 
 
-			capTarEle.setPointerCapture( poiIdeNum ); // What: Pointer Capture Call. Why: This is the spec-guaranteed mechanism that routes every later pointer event straight to capTarEle, regardless of what is under the cursor. How: This asks the browser to capture the given pointer id on capTarEle.
+			capTarEle.setPointerCapture( poiIdeNum ); // What: Pointer Capture Call. Why: This is the spec-guaranteed mechanism that routes every later pointer event straight to capTarEle, regardless of what is under the cursor. How: This asks the browser to capture the given pointer ID on capTarEle.
 
 
 			capSucBoo = true; // What: Capture Success Boolean Update. Why: The release call inside cleDraFun must know whether this call actually succeeded. How: This is only reached when the call above did not throw.
@@ -202,7 +202,7 @@ function staDraFun ( dowEveObj : Pick< PointerEvent, 'button' | 'clientY' | 'poi
 
 	let delCliNum : number        = 0;         // What: Delta Client Number. Why: This is the gesture's own running vertical offset, driving every shift/target recomputation. How: This starts at 0 and is updated by onMovPoiFun and edgLooFun as the pointer moves and/or the container auto-scrolls.
 	let tarIndNum : number        = oriIndNum; // What: Target Index Number. Why: This is the currently-computed drop target, read by onRelPoiFun once the gesture ends. How: This starts at oriIndNum (no movement yet) and is reassigned by appShiFun on every recomputation.
-	let edgLooNum : number | null = null;      // What: Edge Loop Number. Why: The auto-scroll rAF loop must be cancellable on cleanup. How: This holds the current requestAnimationFrame id, reassigned every frame by edgLooFun itself.
+	let edgLooNum : number | null = null;      // What: Edge Loop Number. Why: The auto-scroll rAF loop must be cancellable on cleanup. How: This holds the current requestAnimationFrame ID, reassigned every frame by edgLooFun itself.
 	let edgDirNum : number        = 0;         // What: Edge Direction Number. Why: edgLooFun needs to know which way (if any) to auto-scroll on its next frame. How: This is -1 for up, +1 for down, or 0 for no auto-scroll, set by onMovPoiFun.
 	let scrOffNum : number        = 0;         // What: Scroll Offset Number. Why: Auto-scroll movement must be folded into delCliNum so the dragged element and its siblings stay visually anchored under the pointer. How: This accumulates every actual scroll movement edgLooFun applies.
 	let cleDonBoo : boolean       = false;     // What: Cleanup Done Boolean. Why: cleDraFun can be reached from more than one path and must not tear things down twice. How: This starts false and is flipped true on cleDraFun's own first run.
@@ -458,7 +458,7 @@ function staDraFun ( dowEveObj : Pick< PointerEvent, 'button' | 'clientY' | 'poi
 
 
 
-		edgLooNum = requestAnimationFrame( edgLooFun ); // What: Next Frame Schedule. Why: This loop must keep running for as long as the gesture is active. How: This reschedules edgLooFun itself for the next animation frame, capturing the new id for cleDraFun to cancel later.
+		edgLooNum = requestAnimationFrame( edgLooFun ); // What: Next Frame Schedule. Why: This loop must keep running for as long as the gesture is active. How: This reschedules edgLooFun itself for the next animation frame, capturing the new ID for cleDraFun to cancel later.
 
 
 	}
@@ -570,7 +570,7 @@ function staDraFun ( dowEveObj : Pick< PointerEvent, 'button' | 'clientY' | 'poi
 
 		// #region Gesture Release
 
-		cancelAnimationFrame( edgLooNum! ); // What: Auto-Scroll Loop Cancel. Why: edgLooFun would otherwise keep rescheduling itself forever. How: This cancels whatever frame id edgLooNum currently holds. // What: Non-Null Note. Why: The loop is scheduled as soon as the gesture starts, before any cleanup can run. How: The ! tells TypeScript a frame id is set here.
+		cancelAnimationFrame( edgLooNum! ); // What: Auto-Scroll Loop Cancel. Why: edgLooFun would otherwise keep rescheduling itself forever. How: This cancels whatever frame ID edgLooNum currently holds. // What: Non-Null Note. Why: The loop is scheduled as soon as the gesture starts, before any cleanup can run. How: The ! tells TypeScript a frame ID is set here.
 
 		document.removeEventListener( 'dragstart', kilDraFun, true ); // What: Dragstart Suppression Unsubscribe. Why: Native drag-and-drop suppression is only needed for this gesture's own duration. How: This removes the exact same kilDraFun/capture-phase pair that staDraFun added earlier.
 

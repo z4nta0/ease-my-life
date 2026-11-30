@@ -10,7 +10,7 @@ import React     from 'react';                   // What: React. Why: EntCarCom 
 import { IcoSvgCom   } from '../../ui/icon.tsx';                   // What: Icon SVG Component. Why: The card's check, grip and action buttons show small glyphs. How: This is rendered inside those controls.
 import { InfTipCom   } from '../../ui/info-tip.tsx';               // What: Info Tip Component. Why: Disabled actions and several card states need an inline explanation. How: This wraps those controls with their explanatory tips.
 import { ONB_CHE_OBJ } from '../../state/onboarding-checklist.ts'; // What: Onboarding Checklist Object. Why: A tutorial card needs attention while no real picker exists yet. How: This is called via ONB_CHE_OBJ.reaPicFun.
-import { ONB_PCT_OBJ } from '../../state/onboarding-seed-data.ts'; // What: Onboarding Picker-Card-Time Object. Why: A sample picker's tutorial card shows an estimated time. How: This is looked up by the card's picker id.
+import { ONB_PCT_OBJ } from '../../state/onboarding-seed-data.ts'; // What: Onboarding Picker-Card-Time Object. Why: A sample picker's tutorial card shows an estimated time. How: This is looked up by the card's picker ID.
 import { PIC_NAM_OBJ } from '../../core/pickers.ts';               // What: Pickers Namespace Object. Why: An ease-up card's Re-roll is only offered while another item is charged. How: This is called via PIC_NAM_OBJ.easEliFun to count the eligible items.
 
 
@@ -403,9 +403,9 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediModBoo, entRcdObj, is
 
 
 
-			if ( tutDonBoo ) onUncTutFun( picRcdObj.id ); // What: Done Dispatch Branch. Why: A finished tutorial card's row click un-resolves it. How: This calls onUncTutFun with the picker's own id.
+			if ( tutDonBoo ) onUncTutFun( picRcdObj.id ); // What: Done Dispatch Branch. Why: A finished tutorial card's row click un-resolves it. How: This calls onUncTutFun with the picker's own ID.
 
-			else onPlaTutFun( 'picker', picRcdObj.id ); // What: Not-Done Dispatch Branch. Why: An unfinished tutorial card's row click starts its mini-tour. How: This calls onPlaTutFun with the picker kind and id.
+			else onPlaTutFun( 'picker', picRcdObj.id ); // What: Not-Done Dispatch Branch. Why: An unfinished tutorial card's row click starts its mini-tour. How: This calls onPlaTutFun with the picker kind and ID.
 
 
 		};
@@ -444,11 +444,11 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediModBoo, entRcdObj, is
 
 							cliEveObj.stopPropagation(); // What: Propagation Stop. Why: The card's own onRowCliFun would otherwise also fire for this click. How: This stops the event from bubbling up to the article.
 
-							onUncTutFun( picRcdObj.id ); // What: Uncheck Tutorial Call. Why: This card's own tutorial should go back to unresolved. How: This calls onUncTutFun with the card's own id.
+							onUncTutFun( picRcdObj.id ); // What: Uncheck Tutorial Call. Why: This card's own tutorial should go back to unresolved. How: This calls onUncTutFun with the card's own ID.
 
 
 						} }
-					>{ /* What: Card Check Button Element. Why: A resolved tutorial card can be un-resolved directly from its own check button, unlike a pending one, which is the Play variant below. How: This calls onUncTutFun with the picker's id. Its data-element-name-hook is read by help mode and the test suites. */ }
+					>{ /* What: Card Check Button Element. Why: A resolved tutorial card can be un-resolved directly from its own check button, unlike a pending one, which is the Play variant below. How: This calls onUncTutFun with the picker's ID. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
 						<span
@@ -487,7 +487,7 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediModBoo, entRcdObj, is
 
 							cliEveObj.stopPropagation(); // What: Propagation Stop. Why: The card's own onRowCliFun would otherwise also fire for this click. How: This stops the event from bubbling up to the article.
 
-							onPlaTutFun( 'picker', picRcdObj.id ); // What: Play Tutorial Call. Why: This card's own tutorial should start playing. How: This calls onPlaTutFun with the tutorial kind and id.
+							onPlaTutFun( 'picker', picRcdObj.id ); // What: Play Tutorial Call. Why: This card's own tutorial should start playing. How: This calls onPlaTutFun with the tutorial kind and ID.
 
 
 						} }
@@ -516,7 +516,7 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediModBoo, entRcdObj, is
 						<span>{ picRcdObj.name }</span>{ /* What: Meta Picker Span Element. Why: The user needs to see which sample picker this card offers. How: This renders picRcdObj's own name. */ }
 
 
-						{ ONB_PCT_OBJ[ picRcdObj.id ] && ( // What: Time Estimate Check. Why: Not every sample picker card has a manually-timed estimate. How: This renders the dot/time pair only while ONB_PCT_OBJ has an entry for picRcdObj's own id.
+						{ ONB_PCT_OBJ[ picRcdObj.id ] && ( // What: Time Estimate Check. Why: Not every sample picker card has a manually-timed estimate. How: This renders the dot/time pair only while ONB_PCT_OBJ has an entry for picRcdObj's own ID.
 
 
 							<React.Fragment>{ /* What: Time Estimate Fragment. Why: The separator dot and the time text are true siblings with no shared wrapper of their own. How: This groups both spans without adding an extra DOM node. */ }
@@ -524,7 +524,7 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediModBoo, entRcdObj, is
 
 								<span className={ cssModObj.metDotSpa }>·</span>{ /* What: Meta Dot Span Element. Why: The picker name and the time estimate need a small visual separator between them. How: This renders a literal middle-dot character. */ }
 
-								<span>{ ONB_PCT_OBJ[ picRcdObj.id ] }</span>{ /* What: Meta Time Span Element. Why: A manually-timed estimate helps the user judge how long this tutorial takes. How: This renders the looked-up estimate for picRcdObj's own id. */ }
+								<span>{ ONB_PCT_OBJ[ picRcdObj.id ] }</span>{ /* What: Meta Time Span Element. Why: A manually-timed estimate helps the user judge how long this tutorial takes. How: This renders the looked-up estimate for picRcdObj's own ID. */ }
 
 
 							</React.Fragment>

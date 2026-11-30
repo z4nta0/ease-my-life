@@ -36,7 +36,7 @@ import type { PicRcdTyp } from '../../core/data-model.ts'; // What: Picker Recor
 
 // #region Types
 
-type GenSloTyp = { canArr? : { id : string, name : string }[], conStr? : string, ideStr? : string | null, kinStr? : 'charging' | 'dayoff' | 'pick', staStr? : 'active' | 'pending' | 'settled', texStr? : string }; // What: Generate Slot Type. Why: Each picker slot in a regeneration shows its candidates cycling, then the item it settled on. How: This types one slot's candidates, day-off conditional id, chosen item id, kind, phase, and day-off text.
+type GenSloTyp = { canArr? : { id : string, name : string }[], conStr? : string, ideStr? : string | null, kinStr? : 'charging' | 'dayoff' | 'pick', staStr? : 'active' | 'pending' | 'settled', texStr? : string }; // What: Generate Slot Type. Why: Each picker slot in a regeneration shows its candidates cycling, then the item it settled on. How: This types one slot's candidates, day-off conditional ID, chosen item ID, kind, phase, and day-off text.
 
 // #endregion Types
 
@@ -83,7 +83,7 @@ function LoaReeCom ( { canIteArr } : LrcProTyp ) : React.JSX.Element {
 
 
 
-		const cycTimNum = setInterval( () => { // What: Cycle Timer Number. Why: This is the actual recurring advance. How: This holds the interval id so the cleanup below can clear it.
+		const cycTimNum = setInterval( () => { // What: Cycle Timer Number. Why: This is the actual recurring advance. How: This holds the interval ID so the cleanup below can clear it.
 
 
 			setCurIndNum( ( preIndNum ) => ( preIndNum + 1 + Math.floor( Math.random() * 2 ) ) % canIteArr.length ); // What: Current Index Advance. Why: Advancing by a random 1 or 2 (rather than a flat 1) reads as a shuffle instead of a mechanical round-robin. How: This computes the next index modulo canIteArr's own length.

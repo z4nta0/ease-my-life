@@ -90,7 +90,7 @@ function HolEdiCom ( { actStoObj, staAppObj } : HecProTyp ) : React.JSX.Element 
 
 	const [ draNamStr, setDraNamStr ] = React.useState( '' );                    // What: Draft Name String And Setter. Why: The "add a holiday" form needs somewhere to hold the name being typed before it is actually added. How: This is bound to the name input below and read by addCusFun.
 	const [ draDatStr, setDraDatStr ] = React.useState( '' );                    // What: Draft Date String And Setter. Why: The "add a holiday" form needs somewhere to hold the date being picked before it is actually added. How: This is bound to the date input below and read by addCusFun.
-	const [ exiIdeStr, setExiIdeStr ] = React.useState< string | null >( null ); // What: Exiting Identifier String And Setter. Why: A removed custom holiday should play its fade-up-and-out exit before the row actually disappears. How: This holds the id currently mid-exit, checked per-row below to apply the module's holRowIteExiting class.
+	const [ exiIdeStr, setExiIdeStr ] = React.useState< string | null >( null ); // What: Exiting Identifier String And Setter. Why: A removed custom holiday should play its fade-up-and-out exit before the row actually disappears. How: This holds the ID currently mid-exit, checked per-row below to apply the module's holRowIteExiting class.
 
 
 
@@ -106,7 +106,7 @@ function HolEdiCom ( { actStoObj, staAppObj } : HecProTyp ) : React.JSX.Element 
 	 *
 	 * @author z4nta0 <https://github.com/z4nta0>
 	 *
-	 * @param cusIdeStr - Custom Identifier String: The id of the custom
+	 * @param cusIdeStr - Custom Identifier String: The ID of the custom
 	 *                    holiday to remove.
 	 *
 	 * @returns This function does not return anything.
@@ -121,13 +121,13 @@ function HolEdiCom ( { actStoObj, staAppObj } : HecProTyp ) : React.JSX.Element 
 	const rmvExiFun = ( cusIdeStr : string ) => { // What: Remove Exit Function. Why: Deleting a custom holiday should not simply vanish the row; it should play its own exit animation first. How: This flags cusIdeStr as exiting, then removes it from the store after the p02 duration step, once that animation has had time to play.
 
 
-		setExiIdeStr( cusIdeStr ); // What: Exiting Identifier Set. Why: This is what actually triggers the row's own exit class below. How: This writes the removed row's own id into exiIdeStr.
+		setExiIdeStr( cusIdeStr ); // What: Exiting Identifier Set. Why: This is what actually triggers the row's own exit class below. How: This writes the removed row's own ID into exiIdeStr.
 
 
 		setTimeout( () => { // What: Delayed Removal Timeout. Why: The store must not drop the row until the fade-up-and-out animation has actually had time to play. How: This waits out the exit's p02 duration step, then removes the holiday from the store and clears exiIdeStr.
 
 
-			actStoObj.delHolFun( cusIdeStr ); // What: Custom Holiday Delete Call. Why: This is the actual store mutation that removes the recurring day off. How: This calls actStoObj.delHolFun with the removed row's own id.
+			actStoObj.delHolFun( cusIdeStr ); // What: Custom Holiday Delete Call. Why: This is the actual store mutation that removes the recurring day off. How: This calls actStoObj.delHolFun with the removed row's own ID.
 
 			setExiIdeStr( null ); // What: Exiting Identifier Clear. Why: The row is gone, so nothing is mid-exit anymore. How: This resets exiIdeStr back to null.
 
@@ -303,7 +303,7 @@ function HolEdiCom ( { actStoObj, staAppObj } : HecProTyp ) : React.JSX.Element 
 							aria-label={ `Remove ${ cusCurObj.name }` }
 
 							onClick={ () => rmvExiFun( cusCurObj.id ) }
-						>{ /* What: Holiday Delete Button Element. Why: A user-added holiday needs its own way to be removed entirely, unlike a computed one which can only be disabled. How: This calls rmvExiFun with this row's own id when clicked. */ }
+						>{ /* What: Holiday Delete Button Element. Why: A user-added holiday needs its own way to be removed entirely, unlike a computed one which can only be disabled. How: This calls rmvExiFun with this row's own ID when clicked. */ }
 
 
 							<IcoSvgCom

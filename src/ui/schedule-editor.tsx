@@ -968,12 +968,12 @@ function SchEdiCom ( { aniExtBoo = false, layVarStr, onPatTasFun, staAppObj, tas
 
 
 
-	// #region Visibility Note Ids
+	// #region Visibility Note IDs
 
 	const schNotStr = `schVisDiv--${ tasRcdObj.id }`; // What: Schedule Note String. Why: The schedule-subsection VisNotCom instance below needs a stable DOM ID so a control can reference it via aria-describedby. How: This is passed as that instance's own notIdeStr prop.
 	const repNotStr = `repVisDiv--${ tasRcdObj.id }`; // What: Repeat Note String. Why: The Repeat row's own VisNotCom instance below needs its own distinct DOM ID for the same reason. How: This is passed as that instance's own notIdeStr prop.
 
-	// #endregion Visibility Note Ids
+	// #endregion Visibility Note IDs
 
 
 
@@ -1007,7 +1007,7 @@ function SchEdiCom ( { aniExtBoo = false, layVarStr, onPatTasFun, staAppObj, tas
 			notIdeStr={ schNotStr }
 			staAppObj={ staAppObj }
 			tasRcdObj={ tasRcdObj }
-		/> // What: Visibility Note Component. Why: This is the schedule-placement advisory, which shows for a schedule-based cause or a never-showing configuration. How: This passes kinValStr 'schedule' and schNotStr as its own note id.
+		/> // What: Visibility Note Component. Why: This is the schedule-placement advisory, which shows for a schedule-based cause or a never-showing configuration. How: This passes kinValStr 'schedule' and schNotStr as its own note ID.
 
 
 	);
@@ -1561,7 +1561,7 @@ function SchEdiCom ( { aniExtBoo = false, layVarStr, onPatTasFun, staAppObj, tas
 						notIdeStr={ repNotStr }
 						staAppObj={ staAppObj }
 						tasRcdObj={ tasRcdObj }
-					/> // What: Visibility Note Component. Why: This is the settings-placement advisory, which only ever shows when a settings-based cause applies. How: This passes kinValStr 'settings' and repNotStr as its own note id.
+					/> // What: Visibility Note Component. Why: This is the settings-placement advisory, which only ever shows when a settings-based cause applies. How: This passes kinValStr 'settings' and repNotStr as its own note ID.
 
 
 				) }

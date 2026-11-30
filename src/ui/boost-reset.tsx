@@ -71,11 +71,11 @@ function BooResCom ( { booValNum, onResBooFun, sufTexStr = '' } : BrcProTyp ) : 
 
 	const [ disValNum, setDisValNum ] = React.useState( booValNum ); // What: Display Value Number And Setter. Why: The shown number needs to animate independently of the real committed booValNum while a reset is ticking down. How: This starts mirroring booValNum and is driven by runResFun's own tick loop while a reset animation is running.
 
-	const aniFraRef = React.useRef( 0 ); // What: Animation Frame Reference. Why: A running tick loop's own requestAnimationFrame id must be cancelable, both mid-animation and on unmount. How: This holds the current frame id, read/cleared by runResFun and the cleanup effect below.
+	const aniFraRef = React.useRef( 0 ); // What: Animation Frame Reference. Why: A running tick loop's own requestAnimationFrame ID must be cancelable, both mid-animation and on unmount. How: This holds the current frame ID, read/cleared by runResFun and the cleanup effect below.
 
 
-	React.useEffect( () => { if ( !aniFraRef.current ) setDisValNum( booValNum ); }, [ booValNum ] ); // What: Value Follow Effect. Why: The shown number should track the real booValNum (e.g. it climbed +1) whenever no reset animation is currently running. How: This applies the real booValNum to disValNum only while aniFraRef holds no active frame id.
-	React.useEffect( () => () => cancelAnimationFrame( aniFraRef.current ), [] );                     // What: Unmount Cleanup Effect. Why: A tick loop still running when this component unmounts must not keep scheduling frames forever. How: This cancels whatever frame id aniFraRef holds when the component unmounts.
+	React.useEffect( () => { if ( !aniFraRef.current ) setDisValNum( booValNum ); }, [ booValNum ] ); // What: Value Follow Effect. Why: The shown number should track the real booValNum (e.g. it climbed +1) whenever no reset animation is currently running. How: This applies the real booValNum to disValNum only while aniFraRef holds no active frame ID.
+	React.useEffect( () => () => cancelAnimationFrame( aniFraRef.current ), [] );                     // What: Unmount Cleanup Effect. Why: A tick loop still running when this component unmounts must not keep scheduling frames forever. How: This cancels whatever frame ID aniFraRef holds when the component unmounts.
 
 
 	const runResFun = () => { // What: Run Reset Function. Why: Clicking "Reset" must commit the real booValNum to 0 immediately while animating the shown number ticking down to match. How: This guards against a no-op reset, respects reduced motion, then drives a duration-scaled eased tick loop down to 0.
@@ -113,7 +113,7 @@ function BooResCom ( { booValNum, onResBooFun, sufTexStr = '' } : BrcProTyp ) : 
 
 		onResBooFun(); // What: On Reset Call. Why: The real committed booValNum must become 0 immediately, independent of however long the shown-number animation takes. How: This calls the caller's own reset handler right away.
 
-		cancelAnimationFrame( aniFraRef.current ); // What: Frame Cancel Call. Why: A rapid repeat click must not let an earlier tick loop keep racing this new one. How: This cancels whatever frame id aniFraRef currently holds before starting a fresh loop.
+		cancelAnimationFrame( aniFraRef.current ); // What: Frame Cancel Call. Why: A rapid repeat click must not let an earlier tick loop keep racing this new one. How: This cancels whatever frame ID aniFraRef currently holds before starting a fresh loop.
 
 
 
@@ -146,7 +146,7 @@ function BooResCom ( { booValNum, onResBooFun, sufTexStr = '' } : BrcProTyp ) : 
 		};
 
 
-		aniFraRef.current = requestAnimationFrame( ticFraFun ); // What: Frame Start Call. Why: The tick loop above needs to actually begin. How: This schedules the first frame and records its id in aniFraRef.
+		aniFraRef.current = requestAnimationFrame( ticFraFun ); // What: Frame Start Call. Why: The tick loop above needs to actually begin. How: This schedules the first frame and records its ID in aniFraRef.
 
 		// #endregion Tick Loop
 

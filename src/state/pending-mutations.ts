@@ -5,7 +5,7 @@
 
 import { CON_NAM_OBJ } from '../core/conditionals.ts'; // What: Conditionals Namespace Object. Why: A day-off card's completion advances or reverts its conditional through this module's own logic. How: This is aliased to conModObj inside cotAplFun.
 import { ideMakFun   } from '../utils/sequence-id.ts'; // What: Identifier Make Function. Why: Each conditional-log row ID joins a time stamp and a counter of this file's own. How: This makes nclIdeFun once, in Module State.
-import { isaTruFun   } from '../utils/guard.ts';       // What: Is-A Truthy Function. Why: The touched-id set drops a missing picked id. How: This filters the ids through the shared truthy guard, so TypeScript sees only real ids.
+import { isaTruFun   } from '../utils/guard.ts';       // What: Is-A Truthy Function. Why: The touched-id set drops a missing picked ID. How: This filters the IDs through the shared truthy guard, so TypeScript sees only real IDs.
 import { isoDayFun   } from '../utils/date.ts';        // What: ISO Day Function. Why: Dates are stored and compared as local-calendar YYYY-MM-DD keys. How: This formats a Date (or now) as that key.
 import { PIC_NAM_OBJ } from '../core/pickers.ts';      // What: Pickers Namespace Object. Why: A reworked decay starts from the shared full-charge ceiling when its picker has no threshold of its own. How: This reads PIC_NAM_OBJ.THR_VAL_NUM in rebPenFun.
 
@@ -84,15 +84,15 @@ type EnpResTyp = { items : IteRcdTyp[], pickers : PicRcdTyp[], pickLog : PclRowT
  * nclIdeFun = New-Conditional-Log Identifier Function
  *
  * @summary
- * Mints a new, distinct id for one state.conditionalLog row, with a
- * counter of this file's own and its own prefix, so its ids can never
+ * Mints a new, distinct ID for one state.conditionalLog row, with a
+ * counter of this file's own and its own prefix, so its IDs can never
  * collide with the pick log's.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
  * @param void - This function takes no parameters.
  *
- * @returns A new conditional-log row id string, prefixed 'cl_'.
+ * @returns A new conditional-log row ID string, prefixed 'cl_'.
  *
  * @example
  * ```ts
@@ -126,7 +126,7 @@ const nclIdeFun = ideMakFun( 'cl_' ); // What: New-Conditional-Log Identifier Fu
  * @param curStaObj - Current State Object: The state whose pickers link each
  *                    entry to its conditional.
  * @param nexEntArr - Next Entry Array: The Today entries after the toggle.
- * @param conIdeStr - Conditional Identifier String: The conditional's id.
+ * @param conIdeStr - Conditional Identifier String: The conditional's ID.
  *
  * @returns The number of done dependent entries.
  *
@@ -263,7 +263,7 @@ function cdlAplFun ( curStaObj : StaAppTyp, nexEntArr : TodEntTyp[], togEntObj :
 
 	// #region Log Update
 
-	const curDayStr = isoDayFun();                                                                                       // What: Current Day String. Why: A conditionalLog row is keyed by conditional id plus this exact calendar day. How: This reads today's own isoDayFun().
+	const curDayStr = isoDayFun();                                                                                       // What: Current Day String. Why: A conditionalLog row is keyed by conditional ID plus this exact calendar day. How: This reads today's own isoDayFun().
 	const exiRowObj = curLogArr.find( ( curRowObj ) => curRowObj.condId === conIdeStr && curRowObj.date === curDayStr ); // What: Existing Row Object And Guard. Why: Only one row per conditional per cycle is ever kept. How: This looks up an existing row sharing conIdeStr and curDayStr.
 
 
@@ -288,7 +288,7 @@ function cdlAplFun ( curStaObj : StaAppTyp, nexEntArr : TodEntTyp[], togEntObj :
 
 				condId    : conIdeStr,      // What: Conditional Identifier. Why: The row must name the conditional it belongs to. How: This is conIdeStr.
 				date      : curDayStr,      // What: Date. Why: The Stats tab groups conditional history by day. How: This is today's own ISO date.
-				id        : nclIdeFun(),    // What: Identifier. Why: Every log row needs its own unique id. How: This draws the next conditional-log id.
+				id        : nclIdeFun(),    // What: Identifier. Why: Every log row needs its own unique ID. How: This draws the next conditional-log ID.
 				mode      : curConObj.mode, // What: Mode. Why: Log rows denormalize the mode so history survives a later mode change. How: This copies the conditional's own mode.
 				name      : curConObj.name, // What: Name. Why: Log rows denormalize the name so history survives a rename. How: This copies the conditional's own name.
 				triggered : trgValBoo       // What: Triggered. Why: This records whether the gate fired this cycle. How: This is trgValBoo.
@@ -377,10 +377,10 @@ function cotAplFun ( curStaObj : StaAppTyp, nexEntArr : TodEntTyp[], togEntObj :
 	if ( togEntObj.kind === 'dayoff' && togEntObj.conditionalId ) { // What: Day-Off Card Branch. Why: A day-off card entry's own completion drives its conditional's carFulFun instead of the dependent-picker charging logic below. How: This maps curConArr, resolving only the one matching conditional.
 
 
-		return curConArr.map( ( curConObj ) => { // What: Card Toggle Conditionals Map. Why: Every conditional except the one matching togEntObj.conditionalId must pass through untouched, while the matching one needs its own day-off completion/reversion resolved. How: This maps curConArr, guarding on id first, then branching on nowDonBoo to apply carFulFun's own patch (completion) or restore the earlier _cardPrev snapshot (reversion).
+		return curConArr.map( ( curConObj ) => { // What: Card Toggle Conditionals Map. Why: Every conditional except the one matching togEntObj.conditionalId must pass through untouched, while the matching one needs its own day-off completion/reversion resolved. How: This maps curConArr, guarding on ID first, then branching on nowDonBoo to apply carFulFun's own patch (completion) or restore the earlier _cardPrev snapshot (reversion).
 
 
-			if ( curConObj.id !== togEntObj.conditionalId ) return curConObj; // What: Non-Matching Guard. Why: Every other conditional is untouched by this card's own toggle. How: This returns curConObj unchanged when its own id doesn't match.
+			if ( curConObj.id !== togEntObj.conditionalId ) return curConObj; // What: Non-Matching Guard. Why: Every other conditional is untouched by this card's own toggle. How: This returns curConObj unchanged when its own ID doesn't match.
 
 
 
@@ -545,7 +545,7 @@ function enpAplFun ( curStaObj : StaAppTyp, curEntObj : TodEntTyp ) : EnpResTyp 
 
 	// #region Staged Update Index
 
-	const touIdeSet = new Set( [ ...( curPenObj.updates || [] ).map( ( curUpdObj ) => curUpdObj.id ), curPenObj.pickedId ].filter( isaTruFun ) ); // What: Touched Identifier Set. Why: Both the revert snapshot and the items map below need to know every item id this pending payload actually touches. How: This unions every updates row's own id with pickedId, dropping falsy entries.
+	const touIdeSet = new Set( [ ...( curPenObj.updates || [] ).map( ( curUpdObj ) => curUpdObj.id ), curPenObj.pickedId ].filter( isaTruFun ) ); // What: Touched Identifier Set. Why: Both the revert snapshot and the items map below need to know every item ID this pending payload actually touches. How: This unions every updates row's own ID with pickedId, dropping falsy entries.
 	const updIdeMap = new Map< string, PicUpdTyp >();                                                                                             // What: Update Identifier Map. Why: The items map below needs O(1) lookup of a touched item's own staged update. How: This starts empty and is filled by the merge loop below, one entry per item.
 
 
@@ -553,10 +553,10 @@ function enpAplFun ( curStaObj : StaAppTyp, curEntObj : TodEntTyp ) : EnpResTyp 
 
 
 
-	const revIteArr = curStaObj.items.filter( ( curIteObj ) => touIdeSet.has( curIteObj.id ) ).map( ( curIteObj ) => ( // What: Revert Item Array. Why: An exact undo later needs each touched item's own pre-apply snapshot. How: This filters to just the touched items and copies their own id, value, weight, picks, lastPicked, and chargeStep.
+	const revIteArr = curStaObj.items.filter( ( curIteObj ) => touIdeSet.has( curIteObj.id ) ).map( ( curIteObj ) => ( // What: Revert Item Array. Why: An exact undo later needs each touched item's own pre-apply snapshot. How: This filters to just the touched items and copies their own ID, value, weight, picks, lastPicked, and chargeStep.
 
 
-		{ chargeStep : curIteObj.chargeStep, id : curIteObj.id, lastPicked : curIteObj.lastPicked, picks : curIteObj.picks, value : curIteObj.value, weight : curIteObj.weight } // What: Item Snapshot Object. Why: The revert needs each touched field exactly as it was. How: This copies the item's own id, value, weight, picks, lastPicked and chargeStep.
+		{ chargeStep : curIteObj.chargeStep, id : curIteObj.id, lastPicked : curIteObj.lastPicked, picks : curIteObj.picks, value : curIteObj.value, weight : curIteObj.weight } // What: Item Snapshot Object. Why: The revert needs each touched field exactly as it was. How: This copies the item's own ID, value, weight, picks, lastPicked and chargeStep.
 
 
 	) );
@@ -577,7 +577,7 @@ function enpAplFun ( curStaObj : StaAppTyp, curEntObj : TodEntTyp ) : EnpResTyp 
 
 
 
-		const matUpdObj = updIdeMap.get( curIteObj.id ); // What: Matched Update Object And Guard. Why: This item may or may not have its own staged value/weight/chargeStep patch. How: This looks up curIteObj's own id in updIdeMap, undefined when only pickedId touched it.
+		const matUpdObj = updIdeMap.get( curIteObj.id ); // What: Matched Update Object And Guard. Why: This item may or may not have its own staged value/weight/chargeStep patch. How: This looks up curIteObj's own ID in updIdeMap, undefined when only pickedId touched it.
 		const nexIteObj = { ...curIteObj };              // What: Next Item Object. Why: The patch below must not mutate curIteObj itself. How: This starts as a shallow copy of curIteObj.
 
 
@@ -735,13 +735,13 @@ function enpRevFun ( curStaObj : StaAppTyp, curEntObj : TodEntTyp ) : EnpResTyp 
 
 	// #region Item Restore
 
-	const revIdeMap = new Map( curRevObj.items.map( ( curSnaObj ) => [ curSnaObj.id, curSnaObj ] ) ); // What: Revert Identifier Map. Why: The items map below needs O(1) lookup of each item's own pre-apply snapshot. How: This maps every curRevObj.items row by its own id.
+	const revIdeMap = new Map( curRevObj.items.map( ( curSnaObj ) => [ curSnaObj.id, curSnaObj ] ) ); // What: Revert Identifier Map. Why: The items map below needs O(1) lookup of each item's own pre-apply snapshot. How: This maps every curRevObj.items row by its own ID.
 
 
 	const nexIteArr = curStaObj.items.map( ( curIteObj ) => { // What: Next Item Array. Why: Every item must be checked for a matching snapshot to restore. How: This maps curStaObj.items, restoring a matched item's own value/weight/picks/lastPicked/chargeStep, else leaving it unchanged.
 
 
-		const matRevObj = revIdeMap.get( curIteObj.id ); // What: Matched Revert Object And Guard. Why: Only items this snapshot actually covers get restored. How: This looks up curIteObj's own id in revIdeMap, undefined when it wasn't touched.
+		const matRevObj = revIdeMap.get( curIteObj.id ); // What: Matched Revert Object And Guard. Why: Only items this snapshot actually covers get restored. How: This looks up curIteObj's own ID in revIdeMap, undefined when it wasn't touched.
 
 
 
@@ -916,15 +916,15 @@ function rebPenFun ( todEntArr : TodEntTyp[], picRcdArr : PicRcdTyp[], iteIdeStr
  * spuDroFun = Stale-Pending-Updates Drop Function
  *
  * @summary
- * Strips any stale updates row for the given item ids from every NOT-YET-DONE
- * entry's own pending, except an entry whose own itemId is one of those ids.
+ * Strips any stale updates row for the given item IDs from every NOT-YET-DONE
+ * entry's own pending, except an entry whose own itemId is one of those IDs.
  * See the design-rationale comment at the top of this file for why this
  * exists.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
  * @param todEntArr - Today Entry Array: The today.entries array to scan.
- * @param iteIdeArr - Item Identifier Array: The item ids whose stale
+ * @param iteIdeArr - Item Identifier Array: The item IDs whose stale
  *                    pending rows should be dropped.
  *
  * @returns The same todEntArr reference when nothing changed, else a new array
@@ -940,7 +940,7 @@ function rebPenFun ( todEntArr : TodEntTyp[], picRcdArr : PicRcdTyp[], iteIdeStr
 function spuDroFun ( todEntArr : TodEntTyp[], iteIdeArr : string[] ) : TodEntTyp[] {
 
 
-	const iteIdeSet = new Set( iteIdeArr ); // What: Item Identifier Set. Why: The scan below needs fast membership checks against the touched ids. How: This wraps iteIdeArr in a Set.
+	const iteIdeSet = new Set( iteIdeArr ); // What: Item Identifier Set. Why: The scan below needs fast membership checks against the touched IDs. How: This wraps iteIdeArr in a Set.
 
 
 	if ( !iteIdeSet.size ) return todEntArr; // What: No-IDs Guard. Why: Nothing was touched, so there's nothing stale to drop. How: This returns todEntArr unchanged when iteIdeSet is empty.
@@ -957,11 +957,11 @@ function spuDroFun ( todEntArr : TodEntTyp[], iteIdeArr : string[] ) : TodEntTyp
 
 
 
-		if ( curEntObj.itemId && iteIdeSet.has( curEntObj.itemId ) ) return curEntObj; // What: Own-Entry Guard. Why: An item's OWN entry must keep its designed completion effect regardless of an interim Fill (see the design-rationale comment above). How: This returns curEntObj unchanged when its own itemId is one of the touched ids.
+		if ( curEntObj.itemId && iteIdeSet.has( curEntObj.itemId ) ) return curEntObj; // What: Own-Entry Guard. Why: An item's OWN entry must keep its designed completion effect regardless of an interim Fill (see the design-rationale comment above). How: This returns curEntObj unchanged when its own itemId is one of the touched IDs.
 
 
 
-		const filUpdArr = curEntObj.pending.updates.filter( ( curUpdObj ) => !iteIdeSet.has( curUpdObj.id ) ); // What: Filtered Updates Array. Why: Only rows for OTHER touched items are the actual stale ones to drop. How: This keeps every update row whose own id isn't in iteIdeSet.
+		const filUpdArr = curEntObj.pending.updates.filter( ( curUpdObj ) => !iteIdeSet.has( curUpdObj.id ) ); // What: Filtered Updates Array. Why: Only rows for OTHER touched items are the actual stale ones to drop. How: This keeps every update row whose own ID isn't in iteIdeSet.
 
 
 		if ( filUpdArr.length === curEntObj.pending.updates.length ) return curEntObj; // What: Unchanged-Length Guard. Why: Nothing was actually dropped for this entry, so its own reference can stay stable. How: This returns curEntObj unchanged when filUpdArr's own length matches the original.
@@ -1008,7 +1008,7 @@ function spuDroFun ( todEntArr : TodEntTyp[], iteIdeArr : string[] ) : TodEntTyp
 
 // #region Exports
 
-export { cdlAplFun, cotAplFun, enpAplFun, enpRevFun, rebPenFun, spuDroFun }; // What: Named Exports. Why: Pending pick consequences are applied, reverted, reworked, and dropped through these. How: This exports the mechanism functions by name; the conditional-log id generator stays private to this file.
+export { cdlAplFun, cotAplFun, enpAplFun, enpRevFun, rebPenFun, spuDroFun }; // What: Named Exports. Why: Pending pick consequences are applied, reverted, reworked, and dropped through these. How: This exports the mechanism functions by name; the conditional-log ID generator stays private to this file.
 
 // #endregion Exports
 

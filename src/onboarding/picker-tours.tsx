@@ -10,7 +10,7 @@ import { emlTouObj   } from '../state/tour-bus.ts';             // What: Ease-My
 import { GuiTouCom   } from './tour-runner.tsx';                // What: Guided Tour Component. Why: This is the generic spotlight-tour engine that actually drives this picker mini-tour once its own intro modal is accepted. How: This is rendered while touPhaStr is 'tour', passed this file's own per-picker step array.
 import { IcoSvgCom   } from '../ui/icon.tsx';                   // What: Icon SVG Component. Why: The intro modal needs a recognizable glyph identifying this as a picker tutorial. How: This is rendered inside the intro modal's icon prop below.
 import { IntModCom   } from './intro-modal.tsx';                // What: Intro Modal Component. Why: Each picker mini-tour opens on this generic intro modal before any spotlight step ever shows. How: This is rendered while touPhaStr is 'intro', passed this picker's own icon/title/paragraphs/pills.
-import { ONB_ASP_ARR } from '../state/onboarding-seed-data.ts'; // What: Onboarding All-Sample-Pickers Array. Why: This is every sample picker's own template, the full set PIC_SAM_OBJ below indexes by id. How: This is PIC_SAM_OBJ's own source array below.
+import { ONB_ASP_ARR } from '../state/onboarding-seed-data.ts'; // What: Onboarding All-Sample-Pickers Array. Why: This is every sample picker's own template, the full set PIC_SAM_OBJ below indexes by ID. How: This is PIC_SAM_OBJ's own source array below.
 import { PIC_NAM_OBJ } from '../core/pickers.ts';               // What: Pickers Namespace Object. Why: A sample's day overrides become the drift values the item editor stores. How: This is called via PIC_NAM_OBJ.dayDriFun.
 import { SED_NAM_OBJ } from '../state/seed.ts';                 // What: Seed Namespace Object. Why: The intro modal's own pill needs this picker's own mode label, not its raw mode key. How: This is looked up (MOD_DEF_OBJ) by picRcdObj's own mode to resolve modLabStr below.
 
@@ -34,7 +34,7 @@ import type { TouSteTyp } from './tour-runner.tsx';     // What: Tour Step Type.
  * calls onPlaTutFun). Every one of these tours shares
  * the exact same intro-modal structure and first paragraph (FIR_PAR_ELE
  * below); only the title (the picker's own name) and the second
- * paragraph differ per picker, keyed by the sample picker's own id (see
+ * paragraph differ per picker, keyed by the sample picker's own ID (see
  * onboarding-seed-data.ts's own ONB_EXA_OBJ/ONB_ESP_ARR).
  *
  * A tour's own step count and shape vary by the sample picker's own
@@ -82,7 +82,7 @@ const FIR_PAR_ELE = <>Pickers are where the magic happens. They have rules for w
  *
  * @summary
  * Content for the picker mini-tours ("Set up a {picker name} picker"), keyed
- * by the sample picker's own id (see onboarding-seed-data.ts's own
+ * by the sample picker's own ID (see onboarding-seed-data.ts's own
  * ONB_EXA_OBJ/ONB_ESP_ARR).
  *
  * Every entry shares this exact shape, and none of the entries below repeat
@@ -129,7 +129,7 @@ const FIR_PAR_ELE = <>Pickers are where the magic happens. They have rules for w
  *
 */
 
-const PIC_COP_OBJ : Record< string, { bodEle : React.ReactNode, latEle? : React.ReactNode, latNum? : number, namEle? : React.ReactNode, preStr : string, sooEle? : React.ReactNode, sooNum? : number } > = { // What: Picker Copy Object. Why: Every picker mini-tour's own second intro paragraph, item prefill, and any per-step body override lives here, one entry per sample picker id. How: This is looked up by picIdeStr everywhere a step or the intro modal needs picker-specific copy.
+const PIC_COP_OBJ : Record< string, { bodEle : React.ReactNode, latEle? : React.ReactNode, latNum? : number, namEle? : React.ReactNode, preStr : string, sooEle? : React.ReactNode, sooNum? : number } > = { // What: Picker Copy Object. Why: Every picker mini-tour's own second intro paragraph, item prefill, and any per-step body override lives here, one entry per sample picker ID. How: This is looked up by picIdeStr everywhere a step or the intro modal needs picker-specific copy.
 
 
 	pkr_ob_coffee : { // What: Coffee Creamer Entry. Why: This is the copy/prefill content descriptor for the Coffee Creamer sample picker's own mini-tour. How: This is looked up by picCopObj via the real 'pkr_ob_coffee' picIdeStr.
@@ -232,7 +232,7 @@ const PIC_ICO_ELE = ( // What: Picker Icon Element. Why: The intro modal's own i
  * PIC_SAM_OBJ = Picker Sample Object
  *
  * @summary
- * Every sample picker's own template data, keyed by id. This IS the exact
+ * Every sample picker's own template data, keyed by ID. This IS the exact
  * shape PicForCom's own iniForObj prop expects (name/group/mode/items/step),
  * and unlike the reminder samples, nothing seeds a picker with per-field
  * overrides at tour time (see onboarding/welcome-tour.tsx's own seeding
@@ -842,13 +842,13 @@ const buiNewFun = ( picIdeStr : string, staAppObj : StaAppTyp ) : TouSteTyp => (
 	runFun : () => { // What: Run Function. Why: This sample's own template needs staging onto the bus before the real click opens the create-picker form. How: This looks up whether this sample was already created before, then publishes the template alongside that lookup's own result.
 
 
-		const exiPicObj = staAppObj.pickers.find( ( curPicObj ) => curPicObj.createdFromSample === picIdeStr ); // What: Existing Picker Object. Why: A previously-finished run of this same tour already left a real picker tagged with this sample's own id. How: This searches staAppObj.pickers for an entry whose own createdFromSample matches picIdeStr.
+		const exiPicObj = staAppObj.pickers.find( ( curPicObj ) => curPicObj.createdFromSample === picIdeStr ); // What: Existing Picker Object. Why: A previously-finished run of this same tour already left a real picker tagged with this sample's own ID. How: This searches staAppObj.pickers for an entry whose own createdFromSample matches picIdeStr.
 
 
 		emlTouObj.set({ // What: Prefill Publish Call. Why: tab-picker.tsx reads this to prefill (or update in place) the real create-picker form. How: This builds the prefill shape from PIC_SAM_OBJ and the resolved exiPicObj above.
 
 
-			exiIdeStr : exiPicObj ? exiPicObj.id : null, // What: Existing Identifier String. Why: A previously-finished run's own real picker must be updated in place, not duplicated. How: This carries exiPicObj's own id through when found, null otherwise.
+			exiIdeStr : exiPicObj ? exiPicObj.id : null, // What: Existing Identifier String. Why: A previously-finished run's own real picker must be updated in place, not duplicated. How: This carries exiPicObj's own ID through when found, null otherwise.
 			prePayObj : PIC_SAM_OBJ[ picIdeStr ],        // What: Prefill Payload Object. Why: The real form's own fields need this sample's own template data. How: This reads PIC_SAM_OBJ by picIdeStr straight through.
 			samIdeStr : picIdeStr                        // What: Sample Identifier String. Why: A future replay of this same tour needs to find this run's own picker. How: This tags the prefill with picIdeStr.
 
@@ -967,14 +967,14 @@ function PicTouCom ( { actIdeStr, actStoObj, onCloTouFun, picIdeStr, selTabFun, 
 
 	// #region Tour Setup
 
-	const picRcdObj = ( staAppObj.pickers || [] ).find( ( curPicObj ) => curPicObj.id === picIdeStr )!;               // What: Picker Record Object. Why: The intro modal and every mode-gating check below need this sample's own live picker record. How: This searches staAppObj.pickers for the entry whose own id matches picIdeStr. // What: Non-Null Note. Why: A picker tour only opens from a sample picker's card, so that picker exists. How: The ! tells TypeScript the find returns its record.
+	const picRcdObj = ( staAppObj.pickers || [] ).find( ( curPicObj ) => curPicObj.id === picIdeStr )!;               // What: Picker Record Object. Why: The intro modal and every mode-gating check below need this sample's own live picker record. How: This searches staAppObj.pickers for the entry whose own ID matches picIdeStr. // What: Non-Null Note. Why: A picker tour only opens from a sample picker's card, so that picker exists. How: The ! tells TypeScript the find returns its record.
 	const picCopObj = PIC_COP_OBJ[ picIdeStr ];                                                                       // What: Picker Copy Object. Why: The intro modal's own second paragraph needs this sample's own copy. How: This looks up PIC_COP_OBJ by picIdeStr.
 	const modLabStr = ( ( SED_NAM_OBJ.MOD_DEF_OBJ[ picRcdObj.mode ] || {} ).labStr || picRcdObj.mode ).toLowerCase(); // What: Mode Label String. Why: The intro modal's own pill needs a human-readable mode label, not the raw mode key. How: This looks up SED_NAM_OBJ.MOD_DEF_OBJ by picRcdObj's own mode, falling back to the raw mode key, then lower-cases the result.
 
 
 
 	const onbStaObj = staAppObj.onboarding;                                                                                      // What: Onboarding State Object. Why: A reload restores the persisted activeTour, so this decides whether to skip the intro modal and which (resBoo) step to land on. How: This reads staAppObj.onboarding, which migStaFun guarantees on every state.
-	const resTouObj = onbStaObj.activeTour && onbStaObj.activeTour.id === `picker-${ picIdeStr }` ? onbStaObj.activeTour : null; // What: Resume Tour Object. Why: See onboarding/tour-runner.tsx's own resBoo field doc comment for why this is a checkpoint, not necessarily the exact step the user was last on. How: This reads onbStaObj.activeTour back out only when its own id matches this picker's own tour id, otherwise null.
+	const resTouObj = onbStaObj.activeTour && onbStaObj.activeTour.id === `picker-${ picIdeStr }` ? onbStaObj.activeTour : null; // What: Resume Tour Object. Why: See onboarding/tour-runner.tsx's own resBoo field doc comment for why this is a checkpoint, not necessarily the exact step the user was last on. How: This reads onbStaObj.activeTour back out only when its own ID matches this picker's own tour ID, otherwise null.
 
 	const [ touPhaStr, setTouPhaStr ] = React.useState( resTouObj ? 'tour' : 'intro' ); // What: Tour Phase String And Setter. Why: This is the mini-tour's own top-level position, 'intro' (the modal showing) or 'tour' (GuiTouCom running). How: This starts on 'tour' whenever resTouObj says a tour was left running, otherwise 'intro'.
 

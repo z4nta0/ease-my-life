@@ -44,7 +44,7 @@ import type { StaAppTyp } from '../core/data-model.ts'; // What: State App Type.
 
 // #region Types
 
-type SynDocTyp = Record< string, RawSavTyp >; // What: Sync Document Type. Why: The cloud copy is a set of named documents. How: This maps each document's id to its content.
+type SynDocTyp = Record< string, RawSavTyp >; // What: Sync Document Type. Why: The cloud copy is a set of named documents. How: This maps each document's ID to its content.
 
 // #endregion Types
 
@@ -52,7 +52,7 @@ type SynDocTyp = Record< string, RawSavTyp >; // What: Sync Document Type. Why: 
 
 // #region Constants
 
-const COR_DOC_STR = 'core'; // What: Core Document String. Why: Everything except the history logs and the per-device settings travels together in one document. How: This is its id.
+const COR_DOC_STR = 'core'; // What: Core Document String. Why: Everything except the history logs and the per-device settings travels together in one document. How: This is its ID.
 
 
 
@@ -78,7 +78,7 @@ type LogSpeTyp = { dayFun : ( logRowObj : RawSavTyp ) => string, ideFun : ( logR
  *   'YYYY-MM-DD' day, which also names its month's document.
  *
  * - `ideFun` (Function): Identifier Function, returning what identifies the
- *   row across devices. A vacation row has no id of its own, so it's
+ *   row across devices. A vacation row has no ID of its own, so it's
  *   identified by its day, item, and direction.
  *
  * - `keyStr` (String): Key String, the state field holding the log.
@@ -90,7 +90,7 @@ type LogSpeTyp = { dayFun : ( logRowObj : RawSavTyp ) => string, ideFun : ( logR
 const LOG_SPE_ARR : LogSpeTyp[] = [ // What: Log Specification Array. Why: Splitting and joining here treat each log the same way, given these three facts about it. How: Each row names a log, its row identity, and its row's day.
 
 
-	{ // What: Conditional Log Row. Why: This row holds a conditional's day-off history. How: Its rows carry an id and a day.
+	{ // What: Conditional Log Row. Why: This row holds a conditional's day-off history. How: Its rows carry an ID and a day.
 
 
 		dayFun : ( logRowObj ) => logRowObj.date,
@@ -100,7 +100,7 @@ const LOG_SPE_ARR : LogSpeTyp[] = [ // What: Log Specification Array. Why: Split
 
 	},
 
-	{ // What: Pick Log Row. Why: This row holds every pick's history. How: Its rows carry an id and a day.
+	{ // What: Pick Log Row. Why: This row holds every pick's history. How: Its rows carry an ID and a day.
 
 
 		dayFun : ( logRowObj ) => logRowObj.date,
@@ -110,7 +110,7 @@ const LOG_SPE_ARR : LogSpeTyp[] = [ // What: Log Specification Array. Why: Split
 
 	},
 
-	{ // What: Reminder Log Row. Why: This row holds every completed reminder. How: Its rows carry a row id and a completion time.
+	{ // What: Reminder Log Row. Why: This row holds every completed reminder. How: Its rows carry a row ID and a completion time.
 
 
 		dayFun : ( logRowObj ) => isoDayFun( new Date( logRowObj.completedAt ) ),
@@ -120,7 +120,7 @@ const LOG_SPE_ARR : LogSpeTyp[] = [ // What: Log Specification Array. Why: Split
 
 	},
 
-	{ // What: Reminder Skip Log Row. Why: This row holds every skipped reminder. How: Its rows carry a row id and a skip time.
+	{ // What: Reminder Skip Log Row. Why: This row holds every skipped reminder. How: Its rows carry a row ID and a skip time.
 
 
 		dayFun : ( logRowObj ) => isoDayFun( new Date( logRowObj.skippedAt ) ),
@@ -130,7 +130,7 @@ const LOG_SPE_ARR : LogSpeTyp[] = [ // What: Log Specification Array. Why: Split
 
 	},
 
-	{ // What: Vacation Log Row. Why: This row holds every switch of an item off or on. How: Its rows carry a day but no id, so the day, item, and direction identify one.
+	{ // What: Vacation Log Row. Why: This row holds every switch of an item off or on. How: Its rows carry a day but no ID, so the day, item, and direction identify one.
 
 
 		dayFun : ( logRowObj ) => logRowObj.date,
@@ -291,7 +291,7 @@ function joiDocFun ( docMapObj : SynDocTyp ) : StaAppTyp {
 		const logPreStr = `${ logSpeObj.keyStr }-`; // What: Log Prefix String. Why: A log's month documents share its name as a prefix. How: This is that prefix.
 
 
-		joiStaObj[ logSpeObj.keyStr ] = Object.keys( docMapObj ).filter( ( docIdeStr ) => docIdeStr.startsWith( logPreStr ) ).sort().flatMap( ( docIdeStr ) => docMapObj[ docIdeStr ] ); // What: Log Rebuild. Why: The log is its months' rows in month order. How: This sorts the log's document ids, which end in 'YYYY-MM', and concatenates their rows.
+		joiStaObj[ logSpeObj.keyStr ] = Object.keys( docMapObj ).filter( ( docIdeStr ) => docIdeStr.startsWith( logPreStr ) ).sort().flatMap( ( docIdeStr ) => docMapObj[ docIdeStr ] ); // What: Log Rebuild. Why: The log is its months' rows in month order. How: This sorts the log's document IDs, which end in 'YYYY-MM', and concatenates their rows.
 
 
 	}
@@ -323,7 +323,7 @@ function joiDocFun ( docMapObj : SynDocTyp ) : StaAppTyp {
  *
  * @param staAppObj - State App Object: {@link begStaObj}
  *
- * @returns The documents, keyed by id.
+ * @returns The documents, keyed by ID.
  * @see {@link docMapObj}
  *
  * @example
@@ -337,7 +337,7 @@ function splStaFun ( staAppObj : StaAppTyp ) : SynDocTyp {
 
 
 	const corDocObj : RawSavTyp = Object.fromEntries( Object.entries( staAppObj ).filter( ( [ keyNamStr ] ) => !keyNamStr.startsWith( '__' ) && !DEV_KEY_ARR.includes( keyNamStr as keyof StaAppTyp ) ) ); // What: Core Document Object. Why: Core is the state minus its logs, its per-device settings, and storage's own markers (__savedAt changes on every save, so it would make core look changed when nothing was). How: This copies every field except those, and the loop below removes each log. // What: Type Assertion Note. Why: includes only accepts a state key, and a key that isn't one simply isn't found. How: The as lets any key be checked.
-	const docMapObj : SynDocTyp = { [ COR_DOC_STR ] : corDocObj }; // What: Document Map Object. Why: Every document is collected under its id. How: This starts with core.
+	const docMapObj : SynDocTyp = { [ COR_DOC_STR ] : corDocObj }; // What: Document Map Object. Why: Every document is collected under its ID. How: This starts with core.
 
 
 	for ( const logSpeObj of LOG_SPE_ARR ) { // What: Log Loop. Why: Each log is split by month. How: This walks the five logs.
@@ -363,7 +363,7 @@ function splStaFun ( staAppObj : StaAppTyp ) : SynDocTyp {
 
 
 
-	return docMapObj; // What: Document Map Return. Why: The caller syncs these documents. How: This returns them keyed by id.
+	return docMapObj; // What: Document Map Return. Why: The caller syncs these documents. How: This returns them keyed by ID.
 
 
 }

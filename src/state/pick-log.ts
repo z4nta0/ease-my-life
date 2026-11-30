@@ -52,15 +52,15 @@ import type { StaAppTyp } from '../core/data-model.ts'; // What: State App Type.
  * newLogFun = New Log Function
  *
  * @summary
- * Mints a new, distinct id for one state.pickLog row, counting with a
- * counter of this file's own so two ids minted in the same millisecond
+ * Mints a new, distinct ID for one state.pickLog row, counting with a
+ * counter of this file's own so two IDs minted in the same millisecond
  * still never collide.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
  * @param void - This function takes no parameters.
  *
- * @returns A new pick-log row id string, prefixed 'pl_'.
+ * @returns A new pick-log row ID string, prefixed 'pl_'.
  *
  * @example
  * ```ts
@@ -156,7 +156,7 @@ function logRowFun ( curStaObj : StaAppTyp, logFieObj : { date? : string, deplet
 
 // #region Exports
 
-export { logRowFun }; // What: Named Export. Why: Pick-log rows are built through this one helper. How: This exports logRowFun by name; the id generator and its counter stay private to this file.
+export { logRowFun }; // What: Named Export. Why: Pick-log rows are built through this one helper. How: This exports logRowFun by name; the ID generator and its counter stay private to this file.
 
 // #endregion Exports
 

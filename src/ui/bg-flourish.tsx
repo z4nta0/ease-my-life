@@ -140,7 +140,7 @@ const MIN_COL_NUM = 2; // What: Minimum Column Number. Why: A gutter too narrow 
 
 // #region Module State
 
-const floCacMap = new Map< string, FloSidTyp >(); // What: Flourish Cache Map. Why: Every generated side must survive switching tabs back and forth within the same session, without regenerating on every visit. How: This is read/written by useFloIteFun below, keyed by tab id.
+const floCacMap = new Map< string, FloSidTyp >(); // What: Flourish Cache Map. Why: Every generated side must survive switching tabs back and forth within the same session, without regenerating on every visit. How: This is read/written by useFloIteFun below, keyed by tab ID.
 
 // #endregion Module State
 
@@ -616,7 +616,7 @@ function genSidFun ( gutWidNum : number, conHeiNum : number ) : FloIteTyp[] {
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param tabIdeStr - Tab Identifier String: The current tab's own id, used as
+ * @param tabIdeStr - Tab Identifier String: The current tab's own ID, used as
  *                    the cache key.
  * @param meaEleRef - Measure Element Reference: A ref pointing at the tab's
  *                    own centered-column container, whose real measured
@@ -681,7 +681,7 @@ function useFloIteFun ( tabIdeStr : string, meaEleRef : React.RefObject< HTMLEle
 		};
 
 
-		floCacMap.set( tabIdeStr, genIteObj ); // What: Flourish Cache Set. Why: This tab must not be regenerated on a later visit within the same session. How: This stores the freshly-generated items under this tab's own id.
+		floCacMap.set( tabIdeStr, genIteObj ); // What: Flourish Cache Set. Why: This tab must not be regenerated on a later visit within the same session. How: This stores the freshly-generated items under this tab's own ID.
 
 		setFloIteObj( genIteObj ); // What: Flourish Item Object Update. Why: The freshly-generated items need to actually render. How: This applies the same object just cached above.
 
@@ -803,7 +803,7 @@ type BfcProTyp = { meaEleRef : React.RefObject< HTMLElement | null >, tabIdeStr 
  *                          tab's own centered-column container, whose real
  *                          measured width/height the grid is generated
  *                          against.
- * @param props.tabIdeStr - Tab Identifier String: The current tab's own id,
+ * @param props.tabIdeStr - Tab Identifier String: The current tab's own ID,
  *                          used as the cache key.
  *
  * @returns Both of this tab's own gutters, each as one FloColCom instance, or

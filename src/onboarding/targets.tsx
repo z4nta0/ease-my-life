@@ -42,7 +42,7 @@ import type { ReactNode } from 'react'; // What: React Node. Why: Each nav targe
  * both by the main Welcome Tour (onboarding/welcome-tour.tsx) and, later, by
  * each page's own "Explore the {page}" mini-tour (see ONB_EPT_ARR in
  * onboarding-checklist.ts) as its opening step. This is kept as one source of
- * truth instead of being duplicated per consumer, keyed by the same page ids
+ * truth instead of being duplicated per consumer, keyed by the same page IDs
  * as ONB_EPT_ARR's own pagStr field.
  *
  * Each entry holds content only (selStr/titStr/bodEle), no navigation
@@ -72,7 +72,7 @@ import type { ReactNode } from 'react'; // What: React Node. Why: Each nav targe
  *
 */
 
-const NAV_TAR_OBJ : Record< string, { bodEle : ReactNode, selStr : string, titStr : string } > = { // What: Nav Target Object. Why: This is the shared onboarding nav-target catalog, kept as one source of truth instead of duplicating each page's selector/title/body per consumer. How: This is a lookup keyed by page id.
+const NAV_TAR_OBJ : Record< string, { bodEle : ReactNode, selStr : string, titStr : string } > = { // What: Nav Target Object. Why: This is the shared onboarding nav-target catalog, kept as one source of truth instead of duplicating each page's selector/title/body per consumer. How: This is a lookup keyed by page ID.
 
 
 	data : { // What: Data Nav Target Object. Why: This is the nav-target descriptor for the Data page's own tab button. How: This is keyed 'data'.

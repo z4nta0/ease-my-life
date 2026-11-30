@@ -3,7 +3,7 @@
 
 // #region Imports
 
-import { COR_DOC_STR } from './sync-docs.ts'; // What: Core Document String. Why: Core is merged by taking one side whole. How: This names its document id.
+import { COR_DOC_STR } from './sync-docs.ts'; // What: Core Document String. Why: Core is merged by taking one side whole. How: This names its document ID.
 import { LOG_SPE_ARR } from './sync-docs.ts'; // What: Log Specification Array. Why: A log month's rows are merged by their identity and day. How: This supplies both for each log.
 
 
@@ -55,7 +55,7 @@ import type { RawSavTyp } from '../core/data-model.ts'; // What: Raw Save Type. 
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param docIdeStr - Document Identifier String: The document's id, such as
+ * @param docIdeStr - Document Identifier String: The document's ID, such as
  *                    core or pickLog-2026-10.
  * @param locDocObj - Local Document Object: This device's content, or
  *                    undefined when it has none.
@@ -78,7 +78,7 @@ function merDocFun ( docIdeStr : string, locDocObj : RawSavTyp, rmtDocObj : RawS
 
 	const winDocObj = locWinBoo ? locDocObj : rmtDocObj;                                                     // What: Winner Document Object. Why: The winner's content leads every merge. How: This picks the local side when it saved last, the cloud's otherwise.
 	const losDocObj = locWinBoo ? rmtDocObj : locDocObj;                                                     // What: Loser Document Object. Why: Only the other side's older rows are added. How: This picks the side that didn't win.
-	const logSpeObj = LOG_SPE_ARR.find( ( speCurObj ) => docIdeStr.startsWith( `${ speCurObj.keyStr }-` ) ); // What: Log Specification Object. Why: Only a log month merges row by row. How: This finds the log whose name prefixes the id, or undefined for core.
+	const logSpeObj = LOG_SPE_ARR.find( ( speCurObj ) => docIdeStr.startsWith( `${ speCurObj.keyStr }-` ) ); // What: Log Specification Object. Why: Only a log month merges row by row. How: This finds the log whose name prefixes the ID, or undefined for core.
 
 
 	if ( docIdeStr === COR_DOC_STR || !logSpeObj ) return winDocObj ?? losDocObj; // What: Whole Document Guard. Why: Core has to stay consistent with itself, so it isn't mixed. How: This returns the winner's copy, or the other side's when the winner has none.

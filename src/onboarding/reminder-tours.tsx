@@ -209,7 +209,7 @@ const REP_STE_OBJ = { // What: Repeat Step Object. Why: The recurring tour's own
 
 
 
-const VAR_COP_OBJ : Record< string, { bodStr : string, icoStr : string, ideStr : string, titStr : string } > = { // What: Variant Copy Object. Why: Each tour varKeyStr needs its own sample task id, icon, title, and second intro paragraph. How: This is looked up by varKeyStr ('once'/'recurring') where a step or the intro modal needs this variant's sample id, icon, title, or second paragraph.
+const VAR_COP_OBJ : Record< string, { bodStr : string, icoStr : string, ideStr : string, titStr : string } > = { // What: Variant Copy Object. Why: Each tour varKeyStr needs its own sample task ID, icon, title, and second intro paragraph. How: This is looked up by varKeyStr ('once'/'recurring') where a step or the intro modal needs this variant's sample ID, icon, title, or second paragraph.
 
 
 	once : { // What: Once Entry. Why: This is the copy content descriptor for the one-time reminder tour variant. How: This is looked up in VAR_COP_OBJ by the real 'once' varKeyStr.
@@ -286,7 +286,7 @@ const VAR_COP_OBJ : Record< string, { bodStr : string, icoStr : string, ideStr :
 const buiAddFun = ( varKeyStr : string, staAppObj : StaAppTyp ) : TouSteTyp => { // What: Build Add Function. Why: This builds both tours' shared step that highlights the real "+" button. How: This returns a step object whose runFun stages the live sample's prefill data onto the bus before the real click opens the add-reminder form.
 
 
-	const varCopObj = VAR_COP_OBJ[ varKeyStr ]; // What: Variant Copy Object. Why: The step's own runFun needs this varKeyStr's own sample task id to look up the live sample. How: This looks up VAR_COP_OBJ by varKeyStr.
+	const varCopObj = VAR_COP_OBJ[ varKeyStr ]; // What: Variant Copy Object. Why: The step's own runFun needs this varKeyStr's own sample task ID to look up the live sample. How: This looks up VAR_COP_OBJ by varKeyStr.
 
 
 
@@ -302,10 +302,10 @@ const buiAddFun = ( varKeyStr : string, staAppObj : StaAppTyp ) : TouSteTyp => {
 
 		bodEle : <>The "+" button is always present on the Today page and will <b>open the interface for creating a Reminder</b>. Go ahead and click the "+" button now.</>, // What: Body Element. Why: This step's own coach card needs a plain description of what the "+" button does. How: GuiTouCom renders this as the step's own descriptive paragraph, written as JSX so specific phrases can be bolded.
 
-		runFun : () => { // What: Run Function. Why: The live sample's own prefill data needs staging onto the bus before the real click opens the form. How: This looks up the live sample task, falling back to ONB_TAS_ARR's own static template, then publishes the sample's id as createdFromSample, its name, its repeat, and (when it has them) its days of the week onto the bus.
+		runFun : () => { // What: Run Function. Why: The live sample's own prefill data needs staging onto the bus before the real click opens the form. How: This looks up the live sample task, falling back to ONB_TAS_ARR's own static template, then publishes the sample's ID as createdFromSample, its name, its repeat, and (when it has them) its days of the week onto the bus.
 
 
-			const samTasObj = ( staAppObj.tasks || [] ).find( ( curTasObj ) => curTasObj.id === varCopObj.ideStr ) || ONB_TAS_ARR.find( ( curTasObj ) => curTasObj.id === varCopObj.ideStr )!; // What: Sample Task Object. Why: The Welcome Tour seeds the recurring sample with today's real weekday (see onboarding/welcome-tour.tsx's own Generate step), which the static ONB_TAS_ARR template does not know, so the live one must win whenever it exists. How: This reads the live sample off staAppObj.tasks first, falling back to ONB_TAS_ARR only when no live one exists yet. // What: Non-Null Note. Why: Every reminder tour's id names a sample in ONB_TAS_ARR, so the fallback always finds it. How: The ! tells TypeScript the find returns its record.
+			const samTasObj = ( staAppObj.tasks || [] ).find( ( curTasObj ) => curTasObj.id === varCopObj.ideStr ) || ONB_TAS_ARR.find( ( curTasObj ) => curTasObj.id === varCopObj.ideStr )!; // What: Sample Task Object. Why: The Welcome Tour seeds the recurring sample with today's real weekday (see onboarding/welcome-tour.tsx's own Generate step), which the static ONB_TAS_ARR template does not know, so the live one must win whenever it exists. How: This reads the live sample off staAppObj.tasks first, falling back to ONB_TAS_ARR only when no live one exists yet. // What: Non-Null Note. Why: Every reminder tour's ID names a sample in ONB_TAS_ARR, so the fallback always finds it. How: The ! tells TypeScript the find returns its record.
 
 
 			emlTouObj.set({ // What: Prefill Publish Call. Why: reminders-section.tsx's own staAddFun reads this to prefill the real add-reminder form. How: This builds the prefill shape from the resolved samTasObj above.
@@ -314,7 +314,7 @@ const buiAddFun = ( varKeyStr : string, staAppObj : StaAppTyp ) : TouSteTyp => {
 				prePayObj : { // What: Prefill Payload Object. Why: reminders-section.tsx's own staAddFun reads this nested shape directly as the real form's own prefill payload. How: This is built from samTasObj's own resolved fields below.
 
 
-					createdFromSample : varCopObj.ideStr, // What: Created From Sample Field. Why: A future Replay needs to find and update this same reminder instead of creating a duplicate. How: This tags the prefill with the sample task's own id.
+					createdFromSample : varCopObj.ideStr, // What: Created From Sample Field. Why: A future Replay needs to find and update this same reminder instead of creating a duplicate. How: This tags the prefill with the sample task's own ID.
 					name              : samTasObj.name,   // What: Name Field. Why: The real form's own name input needs the sample's own name. How: This reads samTasObj.name straight through.
 					repeat            : samTasObj.repeat, // What: Repeat Field. Why: The real form's own Repeat control needs the sample's own schedule kind. How: This reads samTasObj.repeat straight through.
 
@@ -501,9 +501,9 @@ type RtcProTyp = { actStoObj : ActStoTyp, onCloForFun : () => void, onCloTouFun 
 function RemTouCom ( { actStoObj, onCloForFun, onCloTouFun, staAppObj, varKeyStr } : RtcProTyp ) : React.JSX.Element {
 
 
-	const varCopObj = VAR_COP_OBJ[ varKeyStr ];                                                                                    // What: Variant Copy Object. Why: Both the intro modal and cloTouFun below need this varKeyStr's own sample task id, icon, title, and second paragraph. How: This looks up VAR_COP_OBJ by the varKeyStr prop.
+	const varCopObj = VAR_COP_OBJ[ varKeyStr ];                                                                                    // What: Variant Copy Object. Why: Both the intro modal and cloTouFun below need this varKeyStr's own sample task ID, icon, title, and second paragraph. How: This looks up VAR_COP_OBJ by the varKeyStr prop.
 	const onbStaObj = staAppObj.onboarding;                                                                                        // What: Onboarding State Object. Why: A reload can resume a tour left running, so this reads the persisted onboarding state to decide whether to skip the intro modal and which step to resume into. How: This reads staAppObj.onboarding, which migStaFun guarantees on every state.
-	const resTouObj = onbStaObj.activeTour && onbStaObj.activeTour.id === `reminder-${ varKeyStr }` ? onbStaObj.activeTour : null; // What: Resume Tour Object. Why: A reload resumes from the persisted checkpoint, which is not necessarily the exact step the user was last on (see resBoo in onboarding/tour-runner.tsx). How: This reads onbStaObj.activeTour back out only when its own id matches this varKeyStr's own touIdeStr, otherwise null.
+	const resTouObj = onbStaObj.activeTour && onbStaObj.activeTour.id === `reminder-${ varKeyStr }` ? onbStaObj.activeTour : null; // What: Resume Tour Object. Why: A reload resumes from the persisted checkpoint, which is not necessarily the exact step the user was last on (see resBoo in onboarding/tour-runner.tsx). How: This reads onbStaObj.activeTour back out only when its own ID matches this varKeyStr's own touIdeStr, otherwise null.
 
 	const { draRepStr }               = useEmlTouFun();                                 // What: Draft Repeat String. Why: Only the recurring tour's own Step 4 actually depends on this, but the hook itself has to run unconditionally either way. How: This subscribes to the shared bus and reads its own draRepStr field, harmless to read up front even when unused.
 	const [ touPhaStr, setTouPhaStr ] = React.useState( resTouObj ? 'tour' : 'intro' ); // What: Tour Phase String And Setter. Why: This is the mini-tour's own top-level position, 'intro' (the modal showing) or 'tour' (GuiTouCom running). How: This starts on 'tour' whenever resTouObj says a tour was left running, otherwise 'intro'.

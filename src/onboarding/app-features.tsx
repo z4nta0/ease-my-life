@@ -236,7 +236,7 @@ const APP_FEA_ARR = [ // What: App Feature Array. Why: Every App Feature tutoria
  * PAG_LAB_OBJ = Page Label Object
  *
  * @summary
- * Display label per `pagStr` id, the same 5 tabs as app.tsx's own TAB_OBJ_ARR,
+ * Display label per `pagStr` ID, the same 5 tabs as app.tsx's own TAB_OBJ_ARR,
  * which isn't exported, so this stays self-contained rather than reaching into
  * that file for it. It supplies the launcher card's own meta text naming the
  * page each feature's icon/nav-click step belongs to.
@@ -245,7 +245,7 @@ const APP_FEA_ARR = [ // What: App Feature Array. Why: Every App Feature tutoria
  *
 */
 
-const PAG_LAB_OBJ : Record< string, string > = { // What: Page Label Object. Why: app-feature-card.tsx's own AppFeaCom reads this by a feature's own page id for its meta text. How: This is looked up by an APP_FEA_ARR entry's own pagStr wherever the real tab's display name is needed.
+const PAG_LAB_OBJ : Record< string, string > = { // What: Page Label Object. Why: app-feature-card.tsx's own AppFeaCom reads this by a feature's own page ID for its meta text. How: This is looked up by an APP_FEA_ARR entry's own pagStr wherever the real tab's display name is needed.
 
 
 	data     : 'Data',     // What: Data Label. Why: This names the Data tab for any feature whose own page is 'data'. How: This is read back as PAG_LAB_OBJ.data.
@@ -314,7 +314,7 @@ const TIP_STE_OBJ = { // What: Tip Step Object. Why: FeaTipCom's own GuiTouCom n
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param feaIdeStr - Feature Identifier String: The feature id to check for a
+ * @param feaIdeStr - Feature Identifier String: The feature ID to check for a
  *                    blocked reason.
  * @param staAppObj - State App Object: {@link useAppStaFun}
  *
@@ -357,8 +357,8 @@ function bloReaFun ( feaIdeStr : string, staAppObj : StaAppTyp ) : string | null
  *
  * @summary
  * Steps beyond Step 1 (the shared nav-highlight every App Feature tour starts
- * with, built fresh per render below), keyed by feature id, empty for any
- * other feature id. Mirrors onboarding/page-steps.tsx's own buiTesFun (same
+ * with, built fresh per render below), keyed by feature ID, empty for any
+ * other feature ID. Mirrors onboarding/page-steps.tsx's own buiTesFun (same
  * reasoning: filled in incrementally as each tutorial gets its own pass, not
  * all at once). Takes actStoObj (built fresh per render, like that file's own
  * buiTesFun) since feat_edit_item's own Step 2 needs to call
@@ -372,7 +372,7 @@ function bloReaFun ( feaIdeStr : string, staAppObj : StaAppTyp ) : string | null
  * @param alrProBoo - Already Protected Boolean: {@link alrProBoo}
  *
  * @returns This feature's own steps beyond Step 1, as GuiTouCom step objects,
- *          or an empty array for any other feature id.
+ *          or an empty array for any other feature ID.
  *
  * @example
  * ```ts
@@ -499,8 +499,8 @@ const buiTesFun = ( feaIdeStr : string, actStoObj : ActStoTyp, alrProBoo : boole
 						// #region Open Picker Lookup
 
 						const opeHeaEle = document.querySelector< HTMLElement >( '[data-element-name-hook~="datLisDiv"] [data-element-name-hook~="catHeaBut"][aria-expanded="true"]' ); // What: Open Header Element. Why: This must find whichever picker header the user just clicked open. How: This looks up the one .catHeaBut currently marked expanded.
-						const catSecEle = opeHeaEle && opeHeaEle.closest< HTMLElement >( '[data-element-name-hook~="datCatSec"]' );                                                     // What: Category Section Element. Why: The picker's own id and Controls/Items buttons live on its enclosing datCatSec section. How: This walks up from opeHeaEle to its closest datCatSec ancestor.
-						const picIdeStr = catSecEle && catSecEle.dataset.pickerRowIdentifier;                                                                                           // What: Picker Identifier String. Why: actStoObj.togColFun needs this picker's own real id. How: This reads catSecEle's own data-picker-row-identifier attribute.
+						const catSecEle = opeHeaEle && opeHeaEle.closest< HTMLElement >( '[data-element-name-hook~="datCatSec"]' );                                                     // What: Category Section Element. Why: The picker's own ID and Controls/Items buttons live on its enclosing datCatSec section. How: This walks up from opeHeaEle to its closest datCatSec ancestor.
+						const picIdeStr = catSecEle && catSecEle.dataset.pickerRowIdentifier;                                                                                           // What: Picker Identifier String. Why: actStoObj.togColFun needs this picker's own real ID. How: This reads catSecEle's own data-picker-row-identifier attribute.
 						const heaButArr = catSecEle ? [ ...catSecEle.querySelectorAll< HTMLElement >( '[data-element-name-hook~="catTogBut"]' ) ] : [];                                 // What: Header Button Array. Why: The Controls header (index 0) and Items header (index 1) both need checking. How: This collects every .catTogBut button inside catSecEle into a plain array.
 
 						// #endregion Open Picker Lookup
@@ -574,8 +574,8 @@ const buiTesFun = ( feaIdeStr : string, actStoObj : ActStoTyp, alrProBoo : boole
 
 
 					const conHeaEle = document.querySelector< HTMLElement >( '[data-element-name-hook~="datLisDiv"] > [data-element-name-hook~="datCatSec"] [data-element-name-hook~="catBodDiv"] > button[data-element-name-hook~="catTogBut"]:nth-of-type(1)' ); // What: Controls Header Element. Why: This is the real control this step must collapse on the way out. How: This looks it up fresh, since it only exists while a picker is expanded.
-					const catSecEle = conHeaEle && conHeaEle.closest< HTMLElement >( '[data-element-name-hook~="datCatSec"]' ); // What: Category Section Element. Why: The picker's own id lives on its enclosing datCatSec section. How: This walks up from conHeaEle to its closest datCatSec ancestor.
-					const picIdeStr = catSecEle && catSecEle.dataset.pickerRowIdentifier;                                       // What: Picker Identifier String. Why: actStoObj.togColFun needs this picker's own real id. How: This reads catSecEle's own data-picker-row-identifier attribute.
+					const catSecEle = conHeaEle && conHeaEle.closest< HTMLElement >( '[data-element-name-hook~="datCatSec"]' ); // What: Category Section Element. Why: The picker's own ID lives on its enclosing datCatSec section. How: This walks up from conHeaEle to its closest datCatSec ancestor.
+					const picIdeStr = catSecEle && catSecEle.dataset.pickerRowIdentifier;                                       // What: Picker Identifier String. Why: actStoObj.togColFun needs this picker's own real ID. How: This reads catSecEle's own data-picker-row-identifier attribute.
 
 
 					if ( picIdeStr && conHeaEle.getAttribute( 'aria-expanded' ) === 'true' ) actStoObj.togColFun( picIdeStr + ':controls' ); // What: Controls Collapse Call. Why: This must only fire when Controls is still actually expanded. How: This toggles the picker's own ':controls' section closed.
@@ -879,7 +879,7 @@ const buiTesFun = ( feaIdeStr : string, actStoObj : ActStoTyp, alrProBoo : boole
 
 
 
-	return []; // What: Fallback Return. Why: Any feature id not yet handled above has no steps beyond Step 1. How: This returns an empty array whenever feaIdeStr matched none of the branches above.
+	return []; // What: Fallback Return. Why: Any feature ID not yet handled above has no steps beyond Step 1. How: This returns an empty array whenever feaIdeStr matched none of the branches above.
 
 
 };
@@ -902,7 +902,7 @@ type FtcProTyp = { actStoObj : ActStoTyp }; // What: Feature-Tip-Component Props
  * @summary
  * "One Last Thing...", a single, standalone tip pointing at the
  * freshly-appeared App Features section. NOT a per-feature tutorial like
- * FeaTouCom below (no intro modal, no per-feature id): a single `solBoo`
+ * FeaTouCom below (no intro modal, no per-feature ID): a single `solBoo`
  * GuiTouCom step, which hides the step counter and Skip/Back and shows one
  * full-width "Dismiss" button instead. It never navigates to another tab, so
  * it passes actIdeStr='today' and a no-op selTabFun.
@@ -993,9 +993,9 @@ function FeaTouCom ( { actIdeStr, actStoObj, feaIdeStr, onCloTouFun, selTabFun, 
 
 	// #region Tour Setup
 
-	const feaRcdObj = APP_FEA_ARR.find( ( curFeaObj ) => curFeaObj.ideStr === feaIdeStr )!;                                          // What: Feature Record Object. Why: This feature's own pagStr/titStr/bodEle/pilArr/timStr are read off its own APP_FEA_ARR entry. How: This searches APP_FEA_ARR for the entry whose own id matches feaIdeStr. // What: Non-Null Note. Why: App only opens a feature tour with an id taken from APP_FEA_ARR. How: The ! tells TypeScript the find returns its record.
+	const feaRcdObj = APP_FEA_ARR.find( ( curFeaObj ) => curFeaObj.ideStr === feaIdeStr )!;                                          // What: Feature Record Object. Why: This feature's own pagStr/titStr/bodEle/pilArr/timStr are read off its own APP_FEA_ARR entry. How: This searches APP_FEA_ARR for the entry whose own ID matches feaIdeStr. // What: Non-Null Note. Why: App only opens a feature tour with an ID taken from APP_FEA_ARR. How: The ! tells TypeScript the find returns its record.
 	const onbStaObj = staAppObj.onboarding;                                                                                          // What: Onboarding State Object. Why: A reload lands here with app.tsx's own actFeaStr already re-derived from this SAME persisted activeTour, so this just decides whether to skip the intro modal and which (resBoo) step to land on. How: This reads staAppObj.onboarding, which migStaFun guarantees on every state.
-	const resTouObj = onbStaObj.activeTour && onbStaObj.activeTour.id === `appfeature-${ feaIdeStr }` ? onbStaObj.activeTour : null; // What: Resume Tour Object. Why: See onboarding/tour-runner.tsx's own resBoo field doc comment for why this is a checkpoint, not necessarily the exact step the user was last on. How: This reads onbStaObj.activeTour back out only when its own id matches this feature's own touIdeStr, otherwise null.
+	const resTouObj = onbStaObj.activeTour && onbStaObj.activeTour.id === `appfeature-${ feaIdeStr }` ? onbStaObj.activeTour : null; // What: Resume Tour Object. Why: See onboarding/tour-runner.tsx's own resBoo field doc comment for why this is a checkpoint, not necessarily the exact step the user was last on. How: This reads onbStaObj.activeTour back out only when its own ID matches this feature's own touIdeStr, otherwise null.
 
 	const [ touPhaStr, setTouPhaStr ] = React.useState( resTouObj ? 'tour' : 'intro' ); // What: Tour Phase String And Setter. Why: This is the mini-tour's own top-level position, 'intro' (the modal showing) or 'tour' (GuiTouCom running). How: This starts on 'tour' whenever resTouObj says a tour was left running, otherwise 'intro'.
 	const [ alrProBoo, setAlrProBoo ] = React.useState( false );                        // What: Already Protected Boolean And Setter. Why: feat_protect_data's own first step must not exist at all once this browser already has persisted storage. How: This starts false, then resolves once via the effect below. // Whether THIS browser already has persisted storage, checked once up front (not reactively), see buiTesFun's own comment on why feat_protect_data's first step needs to know this. Frozen at whatever it resolves to on mount: a user who actually grants persistence mid-tour (by clicking the real button that step targets) shouldn't have the step list change shape out from under them the same run.
@@ -1180,8 +1180,8 @@ function FeaTouCom ( { actIdeStr, actStoObj, feaIdeStr, onCloTouFun, selTabFun, 
 					else if ( tarSteNum === 4 ) { // What: Items Re-Collapse Check. Why: Back from Picker Items to Items Section must re-collapse Items, undoing that step's own real click that expanded it. How: This collapses Items through a direct action call, since a native click would silently no-op on its own disabled attribute at this exact instant.
 
 
-						const catSecEle = document.querySelector< HTMLElement >( '[data-element-name-hook~="datLisDiv"] > [data-element-name-hook~="datCatSec"]:has([data-element-name-hook~="catHeaBut"][aria-expanded="true"])' ); // What: Category Section Element. Why: The picker's own id and Items header both live on its enclosing datCatSec section. How: This looks up the one currently-expanded picker's own section.
-						const picIdeStr = catSecEle && catSecEle.dataset.pickerRowIdentifier; // What: Picker Identifier String. Why: actStoObj.togColFun needs this picker's own real id. How: This reads catSecEle's own data-picker-row-identifier attribute.
+						const catSecEle = document.querySelector< HTMLElement >( '[data-element-name-hook~="datLisDiv"] > [data-element-name-hook~="datCatSec"]:has([data-element-name-hook~="catHeaBut"][aria-expanded="true"])' ); // What: Category Section Element. Why: The picker's own ID and Items header both live on its enclosing datCatSec section. How: This looks up the one currently-expanded picker's own section.
+						const picIdeStr = catSecEle && catSecEle.dataset.pickerRowIdentifier; // What: Picker Identifier String. Why: actStoObj.togColFun needs this picker's own real ID. How: This reads catSecEle's own data-picker-row-identifier attribute.
 						const iteHeaEle = catSecEle && catSecEle.querySelector< HTMLElement >( '[data-element-name-hook~="catBodDiv"] > button[data-element-name-hook~="catTogBut"]:nth-of-type(2)' );                               // What: Items Header Element. Why: This is the real control whose own aria-expanded state must be read. How: This looks it up fresh, since it only exists while a picker is expanded.
 
 

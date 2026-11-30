@@ -44,7 +44,7 @@ type CscProTyp = ComponentProps< 'div' > & { isaPadBoo? : boolean }; // What: Ca
  * The shared surface/panel wrapper used across the tabs. It adds
  * the card classes (plus inner padding unless turned off) and forwards
  * every other prop to its root div, so a caller can still pass
- * attributes like an id or an aria label.
+ * attributes like an ID or an aria label.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *

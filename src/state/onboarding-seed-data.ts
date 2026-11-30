@@ -26,7 +26,7 @@ import type { TasArgTyp } from '../core/data-model.ts'; // What: Task Argument T
  * imported directly by scripts/build-onboarding-stats.mts: a Node script that
  * precomputes about a year of matching pick/reminder history offline.
  *
- * The ids below are load-bearing: they must exactly match what that
+ * The IDs below are load-bearing: they must exactly match what that
  * script baked into src/state/onboarding-stats-data.ts, or the precomputed
  * history will reference pickers, items, or tasks that no longer exist.
  * That generated file is auto-generated and must never be hand-edited;
@@ -46,8 +46,8 @@ import type { TasArgTyp } from '../core/data-model.ts'; // What: Task Argument T
 
 // #region Types
 
-type RawPicTyp = Omit< PclRowTyp, 'completedAt' | 'date' | 'eid' | 'id' > & { dayNum : number, houNum : number | null, minNum : number | null }; // What: Raw Pick Type. Why: A precomputed pick row stores how many days ago it happened instead of a date, and hydStaFun fills in the rest. How: This is a pick-log row without its completion time, date, entry id, and id, plus the day offset and the completion hour and minute (null when never done).
-type RawRemTyp = Omit< RmlRowTyp, 'completedAt' | 'rowId' > & { dayNum : number, houNum : number, minNum : number };                             // What: Raw Reminder Type. Why: A precomputed reminder row, done or skipped, stores a day offset and time of day instead of a timestamp. How: This is a reminder-log row without its timestamp and row id, plus the day offset and the hour and minute.
+type RawPicTyp = Omit< PclRowTyp, 'completedAt' | 'date' | 'eid' | 'id' > & { dayNum : number, houNum : number | null, minNum : number | null }; // What: Raw Pick Type. Why: A precomputed pick row stores how many days ago it happened instead of a date, and hydStaFun fills in the rest. How: This is a pick-log row without its completion time, date, entry ID, and ID, plus the day offset and the completion hour and minute (null when never done).
+type RawRemTyp = Omit< RmlRowTyp, 'completedAt' | 'rowId' > & { dayNum : number, houNum : number, minNum : number };                             // What: Raw Reminder Type. Why: A precomputed reminder row, done or skipped, stores a day offset and time of day instead of a timestamp. How: This is a reminder-log row without its timestamp and row ID, plus the day offset and the hour and minute.
 
 type RawStaTyp = { pickLog : RawPicTyp[], reminderLog : RawRemTyp[], reminderSkipLog : RawRemTyp[] }; // What: Raw Stats Type. Why: onboarding-stats-data.ts holds the three precomputed logs that hydStaFun turns into real history. How: This is that file's ONB_STA_OBJ shape.
 
@@ -82,7 +82,7 @@ type RawStaTyp = { pickLog : RawPicTyp[], reminderLog : RawRemTyp[], reminderSki
  *   the same topic; read by the grouping/filtering UI exactly like any
  *   real picker's own group.
  *
- * - `id` (String): Id is this sample picker's own stable identifier,
+ * - `id` (String): ID is this sample picker's own stable identifier,
  *   matching what scripts/build-onboarding-stats.mts baked into
  *   onboarding-stats-data.ts and what store.ts and onboarding/welcome-tour.tsx
  *   use to recognize and later hide this sample; a literal, load-bearing
@@ -119,7 +119,7 @@ type RawStaTyp = { pickLog : RawPicTyp[], reminderLog : RawRemTyp[], reminderSki
  *   rate, the lower bound of that same random change; present under the same
  *   condition as easeMax above.
  *
- * - `id` (String): Id is this item's own stable identifier.
+ * - `id` (String): ID is this item's own stable identifier.
  *
  * - `name` (String): Name is this item's own display name.
  *
@@ -291,7 +291,7 @@ const ONB_ESP_ARR : ( PicForTyp & Required< Pick< PicForTyp, 'id' | 'items' > > 
  *   the same topic; read by the grouping/filtering UI exactly like any
  *   real picker's own group.
  *
- * - `id` (String): Id is this sample picker's own stable identifier,
+ * - `id` (String): ID is this sample picker's own stable identifier,
  *   matching what scripts/build-onboarding-stats.mts baked into
  *   onboarding-stats-data.ts and what store.ts and onboarding/welcome-tour.tsx
  *   use to recognize and later hide this sample; a literal, load-bearing
@@ -327,7 +327,7 @@ const ONB_ESP_ARR : ( PicForTyp & Required< Pick< PicForTyp, 'id' | 'items' > > 
  * - `easeMin` (Number): Ease Min is this item's own slowest drift rate,
  *   the lower bound of that same random growth.
  *
- * - `id` (String): Id is this item's own stable identifier.
+ * - `id` (String): ID is this item's own stable identifier.
  *
  * - `name` (String): Name is this item's own display name.
  *
@@ -388,22 +388,22 @@ const ONB_ASP_ARR = [ ONB_EXA_OBJ, ...ONB_ESP_ARR ]; // What: Onboarding All-Sam
  * Same idea as ONB_RCT_OBJ's own timStr field below, but pickers
  * have no equivalent card-text override table to hang it off of, since
  * their own kicker/name are derived directly from the picker rather
- * than overridden. A standalone map keyed by sample picker id instead.
+ * than overridden. A standalone map keyed by sample picker ID instead.
  * Real, user-confirmed estimates, manually timed 2026-08-14.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
 */
 
-const ONB_PCT_OBJ : Record< string, string > = { // What: Onboarding Picker-Card-Time Object. Why: This is the manually-timed card estimate table described above, keyed by sample picker id. How: This is read by whatever component renders a still-hidden sample picker's own mini-tour launcher card.
+const ONB_PCT_OBJ : Record< string, string > = { // What: Onboarding Picker-Card-Time Object. Why: This is the manually-timed card estimate table described above, keyed by sample picker ID. How: This is read by whatever component renders a still-hidden sample picker's own mini-tour launcher card.
 
 
-	pkr_ob_coffee   : '2.5 min', // What: Picker Onboarding Coffee Time String. Why: This is one sample picker's own manually-timed card estimate (see the comment above this object for methodology). How: This is read by that picker's own mini-tour launcher card, keyed by this property's own name matching the picker's own id.
-	pkr_ob_daily    : '2.5 min', // What: Picker Onboarding Daily Time String. Why: This is one sample picker's own manually-timed card estimate (see the comment above this object for methodology). How: This is read by that picker's own mini-tour launcher card, keyed by this property's own name matching the picker's own id.
-	pkr_ob_dinner   : '2.5 min', // What: Picker Onboarding Dinner Time String. Why: This is one sample picker's own manually-timed card estimate (see the comment above this object for methodology). How: This is read by that picker's own mini-tour launcher card, keyed by this property's own name matching the picker's own id.
-	pkr_ob_monthly  : '2.5 min', // What: Picker Onboarding Monthly Time String. Why: This is one sample picker's own manually-timed card estimate (see the comment above this object for methodology). How: This is read by that picker's own mini-tour launcher card, keyed by this property's own name matching the picker's own id.
-	pkr_ob_relax    : '2.5 min', // What: Picker Onboarding Relax Time String. Why: This is one sample picker's own manually-timed card estimate (see the comment above this object for methodology). How: This is read by that picker's own mini-tour launcher card, keyed by this property's own name matching the picker's own id.
-	pkr_ob_workouts : '2.5 min'  // What: Picker Onboarding Workouts Time String. Why: This is one sample picker's own manually-timed card estimate (see the comment above this object for methodology). How: This is read by that picker's own mini-tour launcher card, keyed by this property's own name matching the picker's own id.
+	pkr_ob_coffee   : '2.5 min', // What: Picker Onboarding Coffee Time String. Why: This is one sample picker's own manually-timed card estimate (see the comment above this object for methodology). How: This is read by that picker's own mini-tour launcher card, keyed by this property's own name matching the picker's own ID.
+	pkr_ob_daily    : '2.5 min', // What: Picker Onboarding Daily Time String. Why: This is one sample picker's own manually-timed card estimate (see the comment above this object for methodology). How: This is read by that picker's own mini-tour launcher card, keyed by this property's own name matching the picker's own ID.
+	pkr_ob_dinner   : '2.5 min', // What: Picker Onboarding Dinner Time String. Why: This is one sample picker's own manually-timed card estimate (see the comment above this object for methodology). How: This is read by that picker's own mini-tour launcher card, keyed by this property's own name matching the picker's own ID.
+	pkr_ob_monthly  : '2.5 min', // What: Picker Onboarding Monthly Time String. Why: This is one sample picker's own manually-timed card estimate (see the comment above this object for methodology). How: This is read by that picker's own mini-tour launcher card, keyed by this property's own name matching the picker's own ID.
+	pkr_ob_relax    : '2.5 min', // What: Picker Onboarding Relax Time String. Why: This is one sample picker's own manually-timed card estimate (see the comment above this object for methodology). How: This is read by that picker's own mini-tour launcher card, keyed by this property's own name matching the picker's own ID.
+	pkr_ob_workouts : '2.5 min'  // What: Picker Onboarding Workouts Time String. Why: This is one sample picker's own manually-timed card estimate (see the comment above this object for methodology). How: This is read by that picker's own mini-tour launcher card, keyed by this property's own name matching the picker's own ID.
 
 
 };
@@ -449,11 +449,11 @@ const ONB_PCT_OBJ : Record< string, string > = { // What: Onboarding Picker-Card
  *
 */
 
-const ONB_RCT_OBJ : Record< string, { kicStr? : string, namStr : string, timStr : string } > = { // What: Onboarding Reminder-Card-Text Object. Why: This is the mini-tour launcher card copy override table described above, keyed by sample task id. How: This is read by reminders-section.tsx wherever a still-hidden sample task's own launcher card is rendered.
+const ONB_RCT_OBJ : Record< string, { kicStr? : string, namStr : string, timStr : string } > = { // What: Onboarding Reminder-Card-Text Object. Why: This is the mini-tour launcher card copy override table described above, keyed by sample task ID. How: This is read by reminders-section.tsx wherever a still-hidden sample task's own launcher card is rendered.
 
 
-	tk_ob_meds  : { namStr : 'Set up a one time reminder',  timStr : '< 1 min', kicStr : 'One-Time' }, // What: One-Time Reminder Entry. Why: This is the one-time sample reminder's own launcher-card copy. How: This is looked up by reminders-section.tsx keyed by tk_ob_meds, this sample task's own id.
-	tk_ob_trash : { namStr : 'Set up a recurring reminder', timStr : '1 min'                        }  // What: Weekly Reminder Entry. Why: This is the recurring sample reminder's own launcher-card copy. How: This is looked up by reminders-section.tsx keyed by tk_ob_trash, this sample task's own id.
+	tk_ob_meds  : { namStr : 'Set up a one time reminder',  timStr : '< 1 min', kicStr : 'One-Time' }, // What: One-Time Reminder Entry. Why: This is the one-time sample reminder's own launcher-card copy. How: This is looked up by reminders-section.tsx keyed by tk_ob_meds, this sample task's own ID.
+	tk_ob_trash : { namStr : 'Set up a recurring reminder', timStr : '1 min'                        }  // What: Weekly Reminder Entry. Why: This is the recurring sample reminder's own launcher-card copy. How: This is looked up by reminders-section.tsx keyed by tk_ob_trash, this sample task's own ID.
 
 
 };
@@ -485,7 +485,7 @@ const ONB_RCT_OBJ : Record< string, { kicStr? : string, namStr : string, timStr 
  *   task always reads as due today instead of drifting stale. Absent on
  *   the one-time reminder, which has no weekly schedule at all.
  *
- * - `id` (String): Id is this sample task's own stable identifier,
+ * - `id` (String): ID is this sample task's own stable identifier,
  *   matching what scripts/build-onboarding-stats.mts baked into
  *   onboarding-stats-data.ts and what store.ts and onboarding/welcome-tour.tsx
  *   use to recognize and later hide this sample; a literal, load-bearing
@@ -528,8 +528,8 @@ const ONB_TAS_ARR : ( TasArgTyp & Required< Pick< TasArgTyp, 'id' | 'name' > > )
  *
 */
 
-const ONB_SPI_ARR = ONB_ASP_ARR.map( ( curPicObj ) => curPicObj.id ); // What: Onboarding Sample-Picker-Identifiers Array. Why: This is every seeded sample picker's own id, flattened into one array (see the comment above this declaration). How: This maps every ONB_ASP_ARR entry down to just its own id field.
-const ONB_STI_ARR = ONB_TAS_ARR.map( ( curTasObj ) => curTasObj.id ); // What: Onboarding Sample-Task-Identifiers Array. Why: This is every seeded sample task's own id, flattened into one array (see the comment above ONB_SPI_ARR). How: This maps every ONB_TAS_ARR entry down to just its own id field.
+const ONB_SPI_ARR = ONB_ASP_ARR.map( ( curPicObj ) => curPicObj.id ); // What: Onboarding Sample-Picker-Identifiers Array. Why: This is every seeded sample picker's own ID, flattened into one array (see the comment above this declaration). How: This maps every ONB_ASP_ARR entry down to just its own `id` field.
+const ONB_STI_ARR = ONB_TAS_ARR.map( ( curTasObj ) => curTasObj.id ); // What: Onboarding Sample-Task-Identifiers Array. Why: This is every seeded sample task's own ID, flattened into one array (see the comment above ONB_SPI_ARR). How: This maps every ONB_TAS_ARR entry down to just its own `id` field.
 
 // #endregion Constants
 
@@ -547,7 +547,7 @@ const ONB_STI_ARR = ONB_TAS_ARR.map( ( curTasObj ) => curTasObj.id ); // What: O
  * src/state/onboarding-stats-data.ts and scripts/build-onboarding-stats.mts)
  * into real pickLog / reminderLog / reminderSkipLog rows, dated relative to
  * the ACTUAL current date rather than whenever that file happened to be
- * generated. Beyond copying each row's fields and minting its id, its work is
+ * generated. Beyond copying each row's fields and minting its ID, its work is
  * date arithmetic over the precomputed rows, anchored on the current date.
  *
  * @author z4nta0 <https://github.com/z4nta0>
@@ -596,7 +596,7 @@ function hydStaFun ( staRawObj : RawStaTyp ) : { pickLog : PclRowTyp[], reminder
 
 	// #region Row Hydration
 
-	let seqCouNum = 0; // What: Sequence Count Number. Why: Every hydrated row across all 3 logs needs its own unique id, and none of the source data carries one. How: This starts at 0 and is incremented once per row created below, shared across all 3 maps.
+	let seqCouNum = 0; // What: Sequence Count Number. Why: Every hydrated row across all 3 logs needs its own unique ID, and none of the source data carries one. How: This starts at 0 and is incremented once per row created below, shared across all 3 maps.
 
 
 	const picLogArr = ( staRawObj.pickLog || [] ).map( ( picRowObj ) : PclRowTyp => { // What: Pick Log Array. Why: Every precomputed pick-log row must become a real, dated pickLog row matching state.pickLog's own shape. How: This maps staRawObj's own pickLog array (or an empty array if missing) through the per-row logic below.
@@ -629,7 +629,7 @@ function hydStaFun ( staRawObj : RawStaTyp ) : { pickLog : PclRowTyp[], reminder
 			completedAt : donTimStr,                                  // What: Completed At. Why: state.pickLog's own completedAt field expects an ISO string when the row was actually completed, else null. How: This is donTimStr, resolved above.
 			date        : isoDayFun( rowDatObj ),                     // What: Date. Why: Every pickLog row needs its own real calendar day. How: This converts rowDatObj to an ISO day string via isoDayFun.
 			done        : picRowObj.done,                             // What: Done. Why: The row must record whether this pick was ever actually completed. How: This is copied straight from picRowObj's own done.
-			eid         : null,                                       // What: Entry Identifier. Why: A live pickLog row carries the id of its Today entry, but a precomputed sample row has none. How: This is always null, since no real Today entry ever backed this hydrated row.
+			eid         : null,                                       // What: Entry Identifier. Why: A live pickLog row carries the ID of its Today entry, but a precomputed sample row has none. How: This is always null, since no real Today entry ever backed this hydrated row.
 			group       : picRowObj.group,                            // What: Group. Why: This denormalized copy lets the row survive a later rename or deletion of the picker's own group. How: This is copied straight from picRowObj's own group.
 			id          : 'pls_ob_' + ( seqCouNum++ ).toString( 36 ), // What: ID. Why: Every pickLog row needs its own unique identifier. How: This mints one from the shared seqCouNum counter, prefixed and base-36 encoded.
 			itemId      : picRowObj.itemId,                           // What: Item ID. Why: Stats and other consumers filter/group pickLog rows by the item they belong to. How: This is copied straight from picRowObj's own itemId.

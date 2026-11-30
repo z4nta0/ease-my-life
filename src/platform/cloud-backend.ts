@@ -12,7 +12,7 @@ import { getDocFromServer } from 'firebase/firestore';        // What: Get Doc F
 import { getDocs          } from 'firebase/firestore';        // What: Get Docs. Why: Deleting the copy needs every stored version, listed or left over. How: This reads the whole collection.
 import { oldVerFun        } from '../state/sync-versions.ts'; // What: Old Version Function. Why: What an upload retires is decided apart from Firebase, so the tests apply the same rule. How: This lists the version keys to delete.
 import { runTransaction   } from 'firebase/firestore';        // What: Run Transaction. Why: The manifest only changes when it's still at the revision an upload was built on. How: This reads and writes it atomically.
-import { verKeyFun        } from '../state/sync-versions.ts'; // What: Version Key Function. Why: Each version of a document has its own name. How: This joins a document's id and hash.
+import { verKeyFun        } from '../state/sync-versions.ts'; // What: Version Key Function. Why: Each version of a document has its own name. How: This joins a document's ID and hash.
 import { writeBatch       } from 'firebase/firestore';        // What: Write Batch. Why: Versions are uploaded and cleaned up many at a time. How: This groups writes into one request.
 
 
@@ -79,7 +79,7 @@ const BAT_WRI_NUM = 400;     // What: Batch Writes Number. Why: Firestore caps o
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param uidValStr - UID Value String: The account's id.
+ * @param uidValStr - UID Value String: The account's ID.
  * @param verEntArr - Version Entry Array: Each version's key with its JSON
  *                    text, or null to delete it.
  *
@@ -164,7 +164,7 @@ async function wriBatFun ( uidValStr : string, verEntArr : [ string, string | nu
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param uidValStr - UID Value String: The account's id.
+ * @param uidValStr - UID Value String: The account's ID.
  *
  * @returns The backend.
  *
@@ -188,7 +188,7 @@ function cldBacFun ( uidValStr : string ) : SynBacTyp {
 		getDocFun : async ( docHasObj ) => { // What: Get Document Function. Why: A sync downloads the versions the manifest lists. How: This reads each one, failing when one is missing.
 
 
-			const docEntArr = await Promise.all( Object.entries( docHasObj ).map( async ( [ docIdeStr, docHasStr ] ) => { // What: Document Entry Array. Why: Versions download at once rather than one by one. How: This reads each and pairs it with its id.
+			const docEntArr = await Promise.all( Object.entries( docHasObj ).map( async ( [ docIdeStr, docHasStr ] ) => { // What: Document Entry Array. Why: Versions download at once rather than one by one. How: This reads each and pairs it with its ID.
 
 
 				const verSnaObj = await getDoc( doc( firStoObj, 'users', uidValStr, 'docs', verKeyFun( docIdeStr, docHasStr ) ) ); // What: Version Snapshot Object. Why: The version holds the document's text. How: This reads it.
@@ -198,14 +198,14 @@ function cldBacFun ( uidValStr : string ) : SynBacTyp {
 
 
 
-				return [ docIdeStr, verSnaObj.data().text ]; // What: Entry Return. Why: The engine reads text by id. How: This pairs them.
+				return [ docIdeStr, verSnaObj.data().text ]; // What: Entry Return. Why: The engine reads text by ID. How: This pairs them.
 
 
 			} ) );
 
 
 
-			return Object.fromEntries( docEntArr ); // What: Text Map Return. Why: The engine parses each text. How: This maps each id to its text.
+			return Object.fromEntries( docEntArr ); // What: Text Map Return. Why: The engine parses each text. How: This maps each ID to its text.
 
 
 		},
@@ -319,7 +319,7 @@ function cldBacFun ( uidValStr : string ) : SynBacTyp {
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param uidValStr - UID Value String: The account's id.
+ * @param uidValStr - UID Value String: The account's ID.
  *
  * @returns A promise that settles once the copy is gone, with no value.
  *

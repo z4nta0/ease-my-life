@@ -14,7 +14,7 @@ import type { SynManTyp } from './sync-engine.ts'; // What: Sync Manifest Type. 
  *
  * @summary
  * Names the stored versions of the cloud copy's documents and decides which
- * of them an upload retires. A version is stored under its document's id and
+ * of them an upload retires. A version is stored under its document's ID and
  * hash, so a new version sits beside the old one. This file holds that
  * naming and the retirement rule on their own, with nothing from Firebase, so
  * the real backend and the fake one the tests use apply the same rule.
@@ -40,7 +40,7 @@ type CldManTyp = SynManTyp & { prior : Record< string, string > }; // What: Clou
 
 // #region Helpers
 
-const verKeyFun = ( docIdeStr : string, docHasStr : string ) => `${ docIdeStr }~${ docHasStr }`; // What: Version Key Function. Why: Each version of a document has its own name. How: This joins the document's id and hash.
+const verKeyFun = ( docIdeStr : string, docHasStr : string ) => `${ docIdeStr }~${ docHasStr }`; // What: Version Key Function. Why: Each version of a document has its own name. How: This joins the document's ID and hash.
 
 
 
