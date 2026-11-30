@@ -404,7 +404,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 	const isaEasBoo = draPicObj.mode === 'ease-up' || draPicObj.mode === 'ease-down';                                                                            // What: Is-An Ease Boolean. Why: Item Controls' own "Fill"/"Refill" row below only applies to an ease-mode picker. How: This is true whenever draPicObj.mode is 'ease-up' or 'ease-down'.
 	const isaDowBoo = draPicObj.mode === 'ease-down'; // What: Is-A Down Boolean. Why: Ease-up and ease-down share most UI but need opposite "Fill"/"Refill" wording. How: This is true only for 'ease-down'.
-	const notFulNum = filAllBoo ? 0 : picIteArr.filter( ( iteCurObj ) => ( iteCurObj.value ?? 0 ) < ( draPicObj.threshold ?? PIC_NAM_OBJ.THR_VAL_NUM ) ).length; // What: Not Full Number. Why: The "Fill"/"Refill" row's own summary needs to know how many items still aren't at full charge. How: This counts none once Fill all is pending in the draft, otherwise every item whose own value falls short of the picker's own threshold.
+	const notFulNum = filAllBoo ? 0 : picIteArr.filter( ( iteCurObj ) => ( iteCurObj.value ?? 0 ) < ( draPicObj.threshold ?? PIC_NAM_OBJ.THR_VAL_NUM ) ).length; // What: Not Full Number. Why: The "Fill"/"Refill" row's own summary needs to know how many items still aren't at full charge. How: This counts none once "Fill all" is pending in the draft, otherwise every item whose own value falls short of the picker's own threshold.
 
 	const filSubEle = notFulNum === 0 // What: Fill Sub Element. Why: The Item Controls' own "Fill"/"Refill" row needs a live one-line summary of how many items still need charging. How: This picks a fully-charged message when notFulNum is 0, otherwise pluralizes the remaining count.
 		? <><strong>all items</strong> are fully charged</>                                                                                 // What: All Full Branch. Why: Nothing is left to charge. How: This says every item is fully charged.
@@ -440,7 +440,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 		? 'Everything looks good, click Save to create this picker.'                                  // What: Ready To Save Branch. Why: The picker can be created now. How: This points the user at Save.
 		: 'Everything looks good, click Add Items to continue.';                                      // What: Ready For Items Branch. Why: The details are complete and the Items section comes next. How: This points the user at Add Items.
 
-	const fooActFun = shoSavBoo ? () => onSavNewFun( draPicObj, filAllBoo ) : onOpeSecFun; // What: Footer Action Function. Why: The footer button's own click handler depends on whether it currently reads "Save" or "Add Items". How: This hands the draft and any pending Fill all to onSavNewFun once shoSavBoo is true, onOpeSecFun otherwise.
+	const fooActFun = shoSavBoo ? () => onSavNewFun( draPicObj, filAllBoo ) : onOpeSecFun; // What: Footer Action Function. Why: The footer button's own click handler depends on whether it currently reads "Save" or "Add Items". How: This hands the draft and any pending "Fill all" to onSavNewFun once shoSavBoo is true, onOpeSecFun otherwise.
 
 	// #endregion Footer Button
 
@@ -819,9 +819,9 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 	 * @summary
 	 * Commits an existing picker's draft, once, through the same savEdiFun the
 	 * Pickers tab's own edit form uses, so a type change resets the items to
-	 * the new type's defaults exactly as it does there. A pressed Fill all or
-	 * Refill all then charges the items, even when the draft itself is
-	 * unchanged. Does nothing for a brand-new draft picker (its own Save
+	 * the new type's defaults exactly as it does there. A pressed "Fill all"
+	 * or "Refill all" then charges the items, even when the draft itself is
+	 * unchanged. Does nothing for a brand-new draft picker (its own "Save"
 	 * creates it) or for a Controls already saved, cancelled, or deleted, and
 	 * skips the save when the draft is unchanged. An emptied name keeps the
 	 * old one.
@@ -839,10 +839,10 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 	 *
 	*/
 
-	const cmtPicFun = () => { // What: Commit Picker Function. Why: Saving or closing Controls keeps its edits. How: This sends a changed draft through savEdiFun, then applies a pending Fill all.
+	const cmtPicFun = () => { // What: Commit Picker Function. Why: Saving or closing Controls keeps its edits. How: This sends a changed draft through savEdiFun, then applies a pending "Fill all".
 
 
-		if ( isaNewBoo || hanCloRef.current ) return; // What: Not Applicable Guard. Why: A new draft commits through its own Save, and a handled close has nothing left to commit. How: This bails out in either case.
+		if ( isaNewBoo || hanCloRef.current ) return; // What: Not Applicable Guard. Why: A new draft commits through its own "Save", and a handled close has nothing left to commit. How: This bails out in either case.
 
 
 
@@ -864,7 +864,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 
-		if ( filAllBoo ) actStoObj.filPicFun( picDatObj.id ); // What: Fill All Guard. Why: A pressed Fill all or Refill all charges the items only on commit. How: This calls filPicFun when filAllBoo is set.
+		if ( filAllBoo ) actStoObj.filPicFun( picDatObj.id ); // What: Fill All Guard. Why: A pressed "Fill all" or "Refill all" charges the items only on commit. How: This calls filPicFun when filAllBoo is set.
 
 
 	};
@@ -873,25 +873,25 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 
-	const canConFun = () => { // What: Cancel Controls Function. Why: Cancel drops the draft and closes Controls. How: This marks the close handled, then collapses Controls.
+	const canConFun = () => { // What: Cancel Controls Function. Why: "Cancel" drops the draft and closes Controls. How: This marks the close handled, then collapses Controls.
 
 
-		hanCloRef.current = true; // What: Handled Close Mark. Why: The unmount must not commit a draft Cancel dropped. How: This flips hanCloRef.
+		hanCloRef.current = true; // What: Handled Close Mark. Why: The unmount must not commit a draft "Cancel" dropped. How: This flips hanCloRef.
 
 
-		onColConFun(); // What: Collapse Controls Call. Why: Cancel also closes the Controls disclosure. How: This calls the parent's own collapse callback.
+		onColConFun(); // What: Collapse Controls Call. Why: "Cancel" also closes the Controls disclosure. How: This calls the parent's own collapse callback.
 
 
 	};
 
 
 
-	const savCloFun = () => { // What: Save Close Function. Why: Save keeps the draft and closes Controls. How: This commits the draft, then collapses Controls.
+	const savCloFun = () => { // What: Save Close Function. Why: "Save" keeps the draft and closes Controls. How: This commits the draft, then collapses Controls.
 
 
-		cmtPicFun(); // What: Commit Picker Call. Why: Save keeps every change. How: This calls cmtPicFun.
+		cmtPicFun(); // What: Commit Picker Call. Why: "Save" keeps every change. How: This calls cmtPicFun.
 
-		onColConFun(); // What: Collapse Controls Call. Why: Save closes the Controls disclosure. How: This calls the parent's own collapse callback.
+		onColConFun(); // What: Collapse Controls Call. Why: "Save" closes the Controls disclosure. How: This calls the parent's own collapse callback.
 
 
 	};
@@ -1835,17 +1835,17 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 					>{ /* What: Ease Config Div Element. Why: Help mode gives this section mode-specific copy ("Fill" vs. "Refill"), telling the two apart by its ease-up/ease-down state attributes. How: This wraps whichever of the 2 mode-specific rows below matches draPicObj.mode. Its data-element-name-hook is read by help mode. */ }
 
 
-						{ draPicObj.mode === 'ease-up' && ( // What: Ease Up Check. Why: Only ease-up gets the "Fill" wording and action. How: This renders the Fill row only while draPicObj.mode is 'ease-up'.
+						{ draPicObj.mode === 'ease-up' && ( // What: Ease Up Check. Why: Only ease-up gets the "Fill" wording and action. How: This renders the "Fill" row only while draPicObj.mode is 'ease-up'.
 
 
 							<div
 								className={ cssModObj.ediRowDiv }
 
 								data-element-name-hook='ediRowDiv'
-							>{ /* What: Editor Row Div Element. Why: The Fill label/summary and its button need their own row. How: This wraps the label div and the FilButCom below. */ }
+							>{ /* What: Editor Row Div Element. Why: The "Fill" label/summary and its button need their own row. How: This wraps the label div and the FilButCom below. */ }
 
 
-								<div className={ cssModObj.ediLabDiv }>{ /* What: Editor Label Div Element. Why: The Fill label and its live summary belong together. How: This wraps the name and sub spans below. */ }
+								<div className={ cssModObj.ediLabDiv }>{ /* What: Editor Label Div Element. Why: The "Fill" label and its live summary belong together. How: This wraps the name and sub spans below. */ }
 
 
 									<span className={ cssModObj.ediNamSpa }>Fill</span>{ /* What: Editor Name Span Element. Why: The row needs its own literal name. How: This renders the literal text "Fill". */ }
@@ -1858,11 +1858,11 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 								<FilButCom
-									isaDisBoo={ picIteArr.length > 0 && notFulNum === 0 } // What: Is-A Disabled Boolean. Why: Fill has nothing left to do once every item is charged, or once a Fill all is already pending in the draft. How: This disables the button when the picker has items and notFulNum is 0.
+									isaDisBoo={ picIteArr.length > 0 && notFulNum === 0 } // What: Is-A Disabled Boolean. Why: Fill has nothing left to do once every item is charged, or once a "Fill all" is already pending in the draft. How: This disables the button when the picker has items and notFulNum is 0.
 									labTexStr='Fill all'
 
-									onFilActFun={ () => setFilAllBoo( true ) } // What: On Fill Action Function. Why: Fill all is part of the draft, applied to the items only when Controls is committed. How: This flips filAllBoo.
-								/>{ /* What: Fill Button Component. Why: This is the actual bulk-charge action for an ease-up picker. How: This is disabled once every item is already at threshold or a Fill all is pending, and marks a Fill all in the draft on click. */ }
+									onFilActFun={ () => setFilAllBoo( true ) } // What: On Fill Action Function. Why: "Fill all" is part of the draft, applied to the items only when Controls is committed. How: This flips filAllBoo.
+								/>{ /* What: Fill Button Component. Why: This is the actual bulk-charge action for an ease-up picker. How: This is disabled once every item is already at threshold or a "Fill all" is pending, and marks a "Fill all" in the draft on click. */ }
 
 
 							</div>
@@ -1872,17 +1872,17 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 
-						{ draPicObj.mode === 'ease-down' && ( // What: Ease Down Check. Why: Only ease-down gets the "Refill" wording and action. How: This renders the Refill row only while draPicObj.mode is 'ease-down'.
+						{ draPicObj.mode === 'ease-down' && ( // What: Ease Down Check. Why: Only ease-down gets the "Refill" wording and action. How: This renders the "Refill" row only while draPicObj.mode is 'ease-down'.
 
 
 							<div
 								className={ cssModObj.ediRowDiv }
 
 								data-element-name-hook='ediRowDiv'
-							>{ /* What: Editor Row Div Element. Why: The Refill label/summary and its button need their own row. How: This wraps the label div and the FilButCom below. */ }
+							>{ /* What: Editor Row Div Element. Why: The "Refill" label/summary and its button need their own row. How: This wraps the label div and the FilButCom below. */ }
 
 
-								<div className={ cssModObj.ediLabDiv }>{ /* What: Editor Label Div Element. Why: The Refill label and its live summary belong together. How: This wraps the name and sub spans below. */ }
+								<div className={ cssModObj.ediLabDiv }>{ /* What: Editor Label Div Element. Why: The "Refill" label and its live summary belong together. How: This wraps the name and sub spans below. */ }
 
 
 									<span className={ cssModObj.ediNamSpa }>Refill</span>{ /* What: Editor Name Span Element. Why: The row needs its own literal name. How: This renders the literal text "Refill". */ }
@@ -1895,11 +1895,11 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 								<FilButCom
-									isaDisBoo={ picIteArr.length > 0 && notFulNum === 0 } // What: Is-A Disabled Boolean. Why: Refill has nothing left to do once every item is charged, or once a Refill all is already pending in the draft. How: This disables the button when the picker has items and notFulNum is 0.
+									isaDisBoo={ picIteArr.length > 0 && notFulNum === 0 } // What: Is-A Disabled Boolean. Why: Refill has nothing left to do once every item is charged, or once a "Refill all" is already pending in the draft. How: This disables the button when the picker has items and notFulNum is 0.
 									labTexStr='Refill all'
 
-									onFilActFun={ () => setFilAllBoo( true ) } // What: On Fill Action Function. Why: Refill all is part of the draft, applied to the items only when Controls is committed. How: This flips filAllBoo.
-								/>{ /* What: Fill Button Component. Why: This is the actual bulk-charge action for an ease-down picker. How: This is disabled once every item is already at threshold or a Refill all is pending, and marks a Refill all in the draft on click. */ }
+									onFilActFun={ () => setFilAllBoo( true ) } // What: On Fill Action Function. Why: "Refill all" is part of the draft, applied to the items only when Controls is committed. How: This flips filAllBoo.
+								/>{ /* What: Fill Button Component. Why: This is the actual bulk-charge action for an ease-down picker. How: This is disabled once every item is already at threshold or a "Refill all" is pending, and marks a "Refill all" in the draft on click. */ }
 
 
 							</div>
@@ -1925,7 +1925,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 			>{ /* What: Picker Footer Div Element. Why: "Delete"/"Cancel"/"Save" (or the new-draft "Cancel"/"Add Items"/"Save" variant) needs its own bottom group. How: This renders whichever of the 3 footer states below matches conDelBoo/isaNewBoo. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
-				{ conDelBoo ? ( // What: Confirm Delete Check. Why: A real picker's Delete morphs the footer into an inline confirm before actually deleting. How: This renders the confirm row while conDelBoo is true.
+				{ conDelBoo ? ( // What: Confirm Delete Check. Why: A real picker's "Delete" morphs the footer into an inline confirm before actually deleting. How: This renders the confirm row while conDelBoo is true.
 
 
 					<div
@@ -1976,7 +1976,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 					</div>
 
 
-				) : isaNewBoo ? ( // What: Is-A New Draft Check. Why: A brand-new draft picker gets a no-Delete Cancel/Add-Items-then-Save footer instead of the normal one. How: This renders the new-draft row while isaNewBoo is true (and conDelBoo is false).
+				) : isaNewBoo ? ( // What: Is-A New Draft Check. Why: A brand-new draft picker gets a no-"Delete" "Cancel"/"Add Items"-then-"Save" footer instead of the normal one. How: This renders the new-draft row while isaNewBoo is true (and conDelBoo is false).
 
 
 					<div
@@ -1999,11 +1999,11 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 									hanCloRef.current = true; // What: Handled Close Mark. Why: The unmount must not commit a discarded draft. How: This flips hanCloRef.
 
 
-									onCanNewFun(); // What: Cancel New Call. Why: A brand-new draft's Cancel discards the whole picker. How: This calls the parent's own onCanNewFun.
+									onCanNewFun(); // What: Cancel New Call. Why: A brand-new draft's "Cancel" discards the whole picker. How: This calls the parent's own onCanNewFun.
 
 
 								} }
-							>Cancel</ButBasCom>{ /* What: Button Base Component. Why: A brand-new draft's Cancel discards the whole thing. How: This marks the close handled, then calls onCanNewFun. */ }
+							>Cancel</ButBasCom>{ /* What: Button Base Component. Why: A brand-new draft's "Cancel" discards the whole thing. How: This marks the close handled, then calls onCanNewFun. */ }
 
 
 
@@ -2048,7 +2048,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 
-						<div className={ cssModObj.fooRigDiv }>{ /* What: Footer Right Div Element. Why: Cancel and Save anchor to the footer's own right edge. How: This wraps both ButBasCom instances below. */ }
+						<div className={ cssModObj.fooRigDiv }>{ /* What: Footer Right Div Element. Why: "Cancel" and "Save" anchor to the footer's own right edge. How: This wraps both ButBasCom instances below. */ }
 
 
 							<ButBasCom
@@ -2081,7 +2081,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 
-			<UnmWatCom onUnmWatFun={ cmtPicFun } />{ /* What: Unmount Watcher Component. Why: Controls that unmount without Save still keep their edits. How: This calls cmtPicFun when Controls unmounts, which skips a draft already saved, cancelled, or deleted. */ }
+			<UnmWatCom onUnmWatFun={ cmtPicFun } />{ /* What: Unmount Watcher Component. Why: Controls that unmount without "Save" still keep their edits. How: This calls cmtPicFun when Controls unmounts, which skips a draft already saved, cancelled, or deleted. */ }
 
 
 		</div>

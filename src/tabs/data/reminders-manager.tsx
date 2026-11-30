@@ -1222,7 +1222,7 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 								</InfTipCom>
 
 
-							) : ( // What: Add Button Branch. Why: Outside the guided checklist, the real working "Add" button belongs here instead. How: This renders the else branch, taken while tutProBoo is false.
+							) : ( // What: Add Button Branch. Why: Outside the guided checklist, the real working "New reminder" button belongs here instead. How: This renders the else branch, taken while tutProBoo is false.
 
 
 								<button

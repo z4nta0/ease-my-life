@@ -9,7 +9,7 @@ import React     from 'react';                 // What: React. Why: This is the 
 
 import { durMilFun } from '../../utils/rhythm.ts';     // What: Duration Millisecond Function. Why: Timers that wait on a CSS animation must end with it. How: This returns a duration step's length in milliseconds, matching the stylesheet's own --dur-* tokens.
 import { IcoSvgCom } from '../../ui/icon.tsx';         // What: Icon SVG Component. Why: The celebration preview's mock done-cards need the same check glyph the real Today list uses on a completed card. How: This is rendered inside CelPreCom's mock card rows, given the 'cheEle' icon name.
-import { PicStrCom } from '../../ui/picker-strip.tsx'; // What: Picker Strip Component. Why: The picker-animation preview must show the exact reel/spotlight/dissolve cycle the real Pickers tab renders, not a separate copy of it. How: This is rendered directly inside PicAniCom once the user has pressed Play at least once.
+import { PicStrCom } from '../../ui/picker-strip.tsx'; // What: Picker Strip Component. Why: The picker-animation preview must show the exact reel/spotlight/dissolve cycle the real Pickers tab renders, not a separate copy of it. How: This is rendered directly inside PicAniCom once the user has pressed "Preview" at least once.
 
 // #endregion Imports
 
@@ -27,7 +27,7 @@ import { PicStrCom } from '../../ui/picker-strip.tsx'; // What: Picker Strip Com
  * PicStrCom component (the exact reel/spotlight/dissolve cycle the Pickers tab
  * itself renders) over a small set of mock candidates.
  *
- * Pressing Play is an explicit request to SEE the animation, so both
+ * Pressing "Preview" is an explicit request to SEE the animation, so both
  * stages play even under a system-level prefers-reduced-motion setting:
  * the motion is consented to, labeled, and contained in these stages, whose
  * own module leaves the previewed animations running, and PicStrCom's
@@ -154,7 +154,7 @@ type CpcProTyp = { repTokNum : number, styKeyStr : string }; // What: Celebratio
  * Renders a dedicated preview box, standing in for the Today cards area,
  * that plays the real ripple/confetti/sparkle celebration effect over a
  * small set of mock done-cards. Bumping the repTokNum prop replays the
- * effect; the effect always plays at full motion, since an explicit Play
+ * effect; the effect always plays at full motion, since an explicit "Preview"
  * press is itself the user's own consent to see it, even under a system
  * reduced-motion preference.
  *
@@ -182,10 +182,10 @@ function CelPreCom ( { repTokNum, styKeyStr } : CpcProTyp ) : React.JSX.Element 
 	const [ parIteArr, setParIteArr ] = React.useState< ParIteTyp[] >( [] ); // What: Particle Item Array And Setter. Why: The confetti/sparkle styles need a list of already-rolled particle items to render. How: This starts empty and is populated by the replay effect below whenever repTokNum bumps.
 
 
-	React.useEffect( () => { // What: Replay Effect. Why: Bumping repTokNum is Settings' own explicit "Play" trigger, and this is what actually restarts the ripple exhale cascade and/or rolls a fresh batch of confetti/sparkle particles. How: This skips its own first run on mount, then (depending on styKeyStr) restarts the card exhale animation, rolls new particles, or clears them, always tearing down its own timeouts on cleanup.
+	React.useEffect( () => { // What: Replay Effect. Why: Bumping repTokNum is Settings' own explicit "Preview" trigger, and this is what actually restarts the ripple exhale cascade and/or rolls a fresh batch of confetti/sparkle particles. How: This skips its own first run on mount, then (depending on styKeyStr) restarts the card exhale animation, rolls new particles, or clears them, always tearing down its own timeouts on cleanup.
 
 
-		if ( firMouRef.current ) { firMouRef.current = false; return; } // What: First Mount Guard. Why: The effect must not fire just because the component mounted; only an actual repTokNum bump (a real Play press) should replay anything. How: This flips firMouRef false and bails out, but only on this component's very first effect run.
+		if ( firMouRef.current ) { firMouRef.current = false; return; } // What: First Mount Guard. Why: The effect must not fire just because the component mounted; only an actual repTokNum bump (a real "Preview" press) should replay anything. How: This flips firMouRef false and bails out, but only on this component's very first effect run.
 
 
 
@@ -200,7 +200,7 @@ function CelPreCom ( { repTokNum, styKeyStr } : CpcProTyp ) : React.JSX.Element 
 			carEleArr.forEach( ( carCurEle, iteIndNum ) => { // What: Ripple Start Loop. Why: Every mock card needs its own staggered exhale animation restarted, matching the real Today list's own cascade. How: This iterates carEleArr, giving each card a delay proportional to its own position before re-triggering its exhale class.
 
 
-				carCurEle.classList.remove( cssModObj.preCarDivExhaling ); // What: Exhale Class Reset. Why: A card already mid-animation from a previous Play press must be reset before it can replay. How: This removes the module's preCarDivExhaling class so it can be re-added below to actually restart the CSS animation.
+				carCurEle.classList.remove( cssModObj.preCarDivExhaling ); // What: Exhale Class Reset. Why: A card already mid-animation from a previous "Preview" press must be reset before it can replay. How: This removes the module's preCarDivExhaling class so it can be re-added below to actually restart the CSS animation.
 
 				void carCurEle.offsetWidth; // What: Reflow Force. Why: The class is removed and re-added on the same card, and this read sits between the two changes so the animation can restart. How: Reading offsetWidth makes the browser lay the card out between the remove above and the add below.
 
@@ -289,7 +289,7 @@ function CelPreCom ( { repTokNum, styKeyStr } : CpcProTyp ) : React.JSX.Element 
 
 
 
-		return () => { // What: Effect Cleanup Function. Why: Neither scheduled timeout may outlive this effect run, whether it re-runs on the next Play press or the component unmounts. How: This clears both the particle-clear and ripple-clear timeouts.
+		return () => { // What: Effect Cleanup Function. Why: Neither scheduled timeout may outlive this effect run, whether it re-runs on the next "Preview" press or the component unmounts. How: This clears both the particle-clear and ripple-clear timeouts.
 
 
 			clearTimeout( parCleTim ); // What: Particle Timeout Clear. Why: A stale particle-clear callback firing after a newer run began would incorrectly clear a different run's particles. How: This cancels the scheduled clearing of parIteArr.
@@ -299,8 +299,8 @@ function CelPreCom ( { repTokNum, styKeyStr } : CpcProTyp ) : React.JSX.Element 
 		};
 
 
-	// eslint-disable-next-line react-hooks/exhaustive-deps -- What: Deliberate Dependency Omission. Why: The preview replays only when Play is pressed, never just because a different style was selected. How: styKeyStr is read from the render where repTokNum changed.
-	}, [ repTokNum ] ); // What: Effect Dependency Array. Why: This must only replay when repTokNum itself bumps, a real Play press, never merely because styKeyStr changed on its own, since choosing a different style in the list without pressing Play should not retrigger anything. How: repTokNum is the only value this effect's own change-detection is built around.
+	// eslint-disable-next-line react-hooks/exhaustive-deps -- What: Deliberate Dependency Omission. Why: The preview replays only when "Preview" is pressed, never just because a different style was selected. How: styKeyStr is read from the render where repTokNum changed.
+	}, [ repTokNum ] ); // What: Effect Dependency Array. Why: This must only replay when repTokNum itself bumps, a real "Preview" press, never merely because styKeyStr changed on its own, since choosing a different style in the list without pressing "Preview" should not retrigger anything. How: repTokNum is the only value this effect's own change-detection is built around.
 
 
 
@@ -455,7 +455,7 @@ type PacProTyp = { repTokNum : number, styKeyStr : string }; // What: Picker-Ani
  * candidates. Shows a static fallback (the fixed landing candidate's own
  * name) until the repTokNum prop first becomes greater than 0; bumping
  * it again afterward remounts PicStrCom and replays the cycle. The
- * cycle is always forced to play at full motion, since an explicit Play
+ * cycle is always forced to play at full motion, since an explicit "Preview"
  * press is itself the user's own consent to see it.
  *
  * @author z4nta0 <https://github.com/z4nta0>
@@ -465,7 +465,7 @@ type PacProTyp = { repTokNum : number, styKeyStr : string }; // What: Picker-Ani
  *                          animation styles to preview: 'reel',
  *                          'spotlight', or 'dissolve'.
  *
- * @returns Either the live PicStrCom cycle (once Play has been pressed at
+ * @returns Either the live PicStrCom cycle (once "Preview" has been pressed at
  *          least once) or a static preview of the fixed landing candidate's
  *          own name beforehand.
  *
@@ -486,26 +486,26 @@ function PicAniCom ( { repTokNum, styKeyStr } : PacProTyp ) : React.JSX.Element 
 	return (
 
 
-		<div className={ cssModObj.aniStaDiv }>{ /* What: Animation Stage Div Element. Why: This is PicAniCom's own root element, which centers its content in a stage with a fixed minimum height. How: This renders either the live PicStrCom cycle or a static fallback, based on whether Play has been pressed. */ }
+		<div className={ cssModObj.aniStaDiv }>{ /* What: Animation Stage Div Element. Why: This is PicAniCom's own root element, which centers its content in a stage with a fixed minimum height. How: This renders either the live PicStrCom cycle or a static fallback, based on whether "Preview" has been pressed. */ }
 
 
-			{ repTokNum > 0 ? ( // What: Play Pressed Check. Why: The real cycle animation should only mount once the user has actually pressed Play at least once. How: This renders PicStrCom while repTokNum is greater than 0, a static preview of the landing candidate's own name otherwise.
+			{ repTokNum > 0 ? ( // What: Play Pressed Check. Why: The real cycle animation should only mount once the user has actually pressed "Preview" at least once. How: This renders PicStrCom while repTokNum is greater than 0, a static preview of the landing candidate's own name otherwise.
 
 
 				<PicStrCom
 					key={ repTokNum }
 
 					canIteArr={ PRE_CAN_ARR }
-					forMotBoo // What: Force Motion Boolean. Why: An explicit Play press is consent to see the animation even under reduced motion. How: This bare true flag tells PicStrCom to skip its own reduced-motion shortcut.
+					forMotBoo // What: Force Motion Boolean. Why: An explicit "Preview" press is consent to see the animation even under reduced motion. How: This bare true flag tells PicStrCom to skip its own reduced-motion shortcut.
 					picIteObj={ picCanObj }
 					styKeyStr={ styKeyStr }
-				/> // What: Picker Strip Component. Why: This plays the real reel/spotlight/dissolve cycle so the preview shows the actual animation, not a mockup of it. How: This is remounted (via its own key) on every replay, forced to play even under reduced motion since this is an explicit Play press.
+				/> // What: Picker Strip Component. Why: This plays the real reel/spotlight/dissolve cycle so the preview shows the actual animation, not a mockup of it. How: This is remounted (via its own key) on every replay, forced to play even under reduced motion since this is an explicit "Preview" press.
 
 
-			) : ( // What: Static Pick Branch. Why: Before Play is first pressed, the stage still needs something meaningful to show instead of the cycling strip. How: This renders the else branch, taken while repTokNum is still 0.
+			) : ( // What: Static Pick Branch. Why: Before "Preview" is first pressed, the stage still needs something meaningful to show instead of the cycling strip. How: This renders the else branch, taken while repTokNum is still 0.
 
 
-				<span className={ cssModObj.aniPicSpa }>{ picCanObj.name }</span> // What: Animation Pick Span Element. Why: Before Play is first pressed, the stage still needs to show something meaningful. How: This renders the fixed landing candidate's own name as a static placeholder.
+				<span className={ cssModObj.aniPicSpa }>{ picCanObj.name }</span> // What: Animation Pick Span Element. Why: Before "Preview" is first pressed, the stage still needs to show something meaningful. How: This renders the fixed landing candidate's own name as a static placeholder.
 
 
 			) }

@@ -126,7 +126,7 @@ type ActStoTyp = { // What: Action Store Type. Why: Every tab changes state only
 	reoGroFun : ( ordGroArr : string[] ) => void;                                                         // What: Reorder Groups Function. Why: Edit Mode saves a new group order. How: This takes the group names in order.
 	reoPicFun : ( groNamStr : string, picIdeArr : string[] ) => void;                                     // What: Reorder Pickers Function. Why: Edit Mode saves a new picker order within a group. How: This takes the group name and its picker IDs in order.
 	resConFun : () => ConRcdTyp[] | null;                                                                 // What: Resolve Conditionals Function. Why: Generating first settles which day-off gates are active. How: This takes nothing and returns the resolved conditionals, or null when the state updater has not run yet.
-	savEdiFun : ( picIdeStr : string, picArgObj : PicForTyp ) => void;                                    // What: Save Edit Function. Why: The Pickers tab's Edit saves a picker's details in place. How: This takes the picker's ID and the form's fields.
+	savEdiFun : ( picIdeStr : string, picArgObj : PicForTyp ) => void;                                    // What: Save Edit Function. Why: The Pickers tab's "Edit" saves a picker's details in place. How: This takes the picker's ID and the form's fields.
 	sedHisFun : ( hisLogObj : Pick< StaAppTyp, 'pickLog' | 'reminderLog' | 'reminderSkipLog' > ) => void; // What: Seed History Function. Why: The tours seed a year of sample history into Stats. How: This takes the three hydrated logs.
 	setAniFun : ( picAniStr : string ) => void;                                                           // What: Set Animation Function. Why: The user picks the pick-reveal animation. How: This takes its name.
 	setCarFun : ( iteIdeStr : string, patValObj : { status : CheStaTyp } | null ) => void;                // What: Set Card Function. Why: Each checklist card is resolved or reopened. How: This takes the card's ID and its resolution, or null to reopen it.
@@ -136,7 +136,7 @@ type ActStoTyp = { // What: Action Store Type. Why: Every tab changes state only
 	setFeaFun : ( iteIdeStr : string, patValObj : { status : CheStaTyp } | null ) => void;                // What: Set Feature Function. Why: Each App Features tutorial is resolved or reopened. How: This takes the feature's ID and its resolution, or null to reopen it.
 	setOnbFun : ( patValObj : Partial< OnbStaTyp > ) => void;                                             // What: Set Onboarding Function. Why: The tours flip individual onboarding flags. How: This takes the flags to change.
 	setOptFun : ( tasTypStr : RemKinTyp, optKeyStr : keyof RemClaTyp, optValBoo : boolean ) => void;      // What: Set Option Function. Why: Each reminder class has its own switches. How: This takes the class, the switch, and its new value.
-	setOrdFun : ( ordGroArr : string[], ordPicObj : Record< string, string[] > ) => void;                 // What: Set Order Function. Why: Edit Mode's Cancel restores both orders at once. How: This takes the group order and each group's picker order.
+	setOrdFun : ( ordGroArr : string[], ordPicObj : Record< string, string[] > ) => void;                 // What: Set Order Function. Why: Edit Mode's "Cancel" restores both orders at once. How: This takes the group order and each group's picker order.
 	setPlaFun : ( tabPlaStr : string ) => void;                                                           // What: Set Placement Function. Why: The tab bar can sit at the bottom, side, or top. How: This takes the placement's name.
 	setSorFun : ( sorScoStr : string, sorKeyStr : string ) => void;                                       // What: Set Sort Function. Why: Each Data tab list keeps its chosen sort. How: This takes the list's key and the sort key.
 	setSysFun : ( autSysBoo : boolean ) => void;                                                          // What: Set System Function. Why: The theme can follow the device's light or dark mode. How: This takes whether it should.
@@ -2121,7 +2121,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 					nexPicArr = nexPicArr.map( ( picMapObj ) => picMapObj.id === curPicObj.id ? { ...picMapObj, activeItemId : null } : picMapObj ); // What: Picker Pointer Null. Why: The abandoned picker must no longer point at this item as its own in-progress one. How: This nulls activeItemId on the one matching picker.
 
-					nexIteArr = nexIteArr.map( ( iteMapObj ) => iteMapObj.id === cuiIdeStr ? { ...iteMapObj, value : thrValNum } : iteMapObj ); // What: Item Recharge. Why: An abandoned streak must recharge to full, never counting toward Spent. How: This sets the one matching item's own value to thrValNum.
+					nexIteArr = nexIteArr.map( ( iteMapObj ) => iteMapObj.id === cuiIdeStr ? { ...iteMapObj, value : thrValNum } : iteMapObj ); // What: Item Recharge. Why: An abandoned streak must recharge to full, never counting toward "Spent". How: This sets the one matching item's own value to thrValNum.
 
 
 				}

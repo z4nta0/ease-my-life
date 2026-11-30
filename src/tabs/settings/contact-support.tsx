@@ -426,7 +426,7 @@ function ConSupCom () : React.JSX.Element {
 
 			setDraMesStr( '' ); // What: Draft Message Clear. Why: A successfully sent message should not linger in the form. How: This clears the message draft.
 
-			setSenTimNum( Date.now() ); // What: Sent Time Stamp. Why: The user needs to see a confirmation, replayed on every successful send. How: This stamps senTimNum with the current time.
+			setSenTimNum( Date.now() ); // What: Sent Timestamp. Why: The user needs to see a confirmation, replayed on every successful send. How: This stamps senTimNum with the current time.
 
 			setForOpeBoo( false ); // What: Form Close Call. Why: The form itself no longer needs to stay open once sent. How: This flips forOpeBoo back to false.
 
@@ -491,7 +491,7 @@ function ConSupCom () : React.JSX.Element {
 					className={ cssModObj.supTrgDiv }
 
 					data-element-name-hook='supTrgDiv'
-				>{ /* What: Support Trigger Div Element. Why: The label/description and the trigger button need to sit in the tab's usual info-plus-action row layout. How: This wraps the info block and the Contact Support button. Its data-element-name-hook is read by help mode. */ }
+				>{ /* What: Support Trigger Div Element. Why: The label/description and the trigger button need to sit in the tab's usual info-plus-action row layout. How: This wraps the info block and the "Contact Support" button. Its data-element-name-hook is read by help mode. */ }
 
 
 					<div className={ cssModObj.setInfDiv }>{ /* What: Settings Info Div Element. Why: The row's own name/description/sent-note need their own grouping, apart from the button. How: This wraps the name span, the description span, and the sent status span. */ }

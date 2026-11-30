@@ -396,7 +396,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 	 *
 	*/
 
-	const plaCelFun = ( newStyStr : string ) => { // What: Play Celebration Function. Why: Pressing Preview on a celebration style option needs to both select and immediately replay that style. How: This sets celStyStr to newStyStr, then bumps celTokNum to trigger CelPreCom's own replay effect.
+	const plaCelFun = ( newStyStr : string ) => { // What: Play Celebration Function. Why: Pressing "Preview" on a celebration style option needs to both select and immediately replay that style. How: This sets celStyStr to newStyStr, then bumps celTokNum to trigger CelPreCom's own replay effect.
 
 
 		setCelStyStr( newStyStr ); // What: Celebration Style Set. Why: The stage needs to know which style to play. How: This writes newStyStr into celStyStr.
@@ -435,7 +435,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 	 *
 	*/
 
-	const plaPicFun = ( newStyStr : string ) => { // What: Play Pick Function. Why: Pressing Preview on a picker-animation style option needs to both select and immediately replay that style. How: This sets picPreStr and bumps picTokNum to trigger PicAniCom's own remount. // picPreStr keeps holding the previewed style after the animation ends, so the stage keeps its final frame instead of snapping to another style.
+	const plaPicFun = ( newStyStr : string ) => { // What: Play Pick Function. Why: Pressing "Preview" on a picker-animation style option needs to both select and immediately replay that style. How: This sets picPreStr and bumps picTokNum to trigger PicAniCom's own remount. // picPreStr keeps holding the previewed style after the animation ends, so the stage keeps its final frame instead of snapping to another style.
 
 
 		setPicPreStr( newStyStr ); // What: Picker Preview Set. Why: The stage needs to know which style to play. How: This writes newStyStr into picPreStr.
@@ -1030,7 +1030,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 	// #region Data Control State
 
-	const filInpRef = React.useRef< HTMLInputElement | null >( null );  // What: File Input Reference. Why: The Import button itself is not the real file input; it needs a handle on the real (visually hidden) one to trigger its own click. How: This is attached to the hidden file input's own ref prop below.
+	const filInpRef = React.useRef< HTMLInputElement | null >( null );  // What: File Input Reference. Why: The "Import" button itself is not the real file input; it needs a handle on the real (visually hidden) one to trigger its own click. How: This is attached to the hidden file input's own ref prop below.
 	const expButRef = React.useRef< HTMLButtonElement | null >( null ); // What: Export Button Reference. Why: expDatFun needs a handle on the "Export" button to restore focus to it after the download link is clicked. How: This is attached to the Export ButBasCom's own ref prop below. // Both actions hand focus away (export clicks a download link, import opens the file dialog), so focus returns to the button that was used and annStaFun speaks through the app-level live region.
 	const impButRef = React.useRef< HTMLButtonElement | null >( null ); // What: Import Button Reference. Why: Both onImpFilFun's own failure path and the focus-restore effect below need a handle on the "Import" button. How: This is attached to the Import ButBasCom's own ref prop below. // Both actions hand focus away (export clicks a download link, import opens the file dialog), so focus returns to the button that was used and annStaFun speaks through the app-level live region.
 	const impConRef = React.useRef< HTMLButtonElement | null >( null ); // What: Import Confirm Reference. Why: Opening the confirmation should move focus onto its own "Import" button. How: This is attached to that button's own ref prop below.
@@ -1065,7 +1065,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 	// #region Reset
 
-	const cloResFun = () => { // What: Close Reset Function. Why: Backing out of the reset confirmation (via Cancel or Escape) needs the same leave-then-unmount handling as every other confirm here. How: This flags focus for restoration, then either closes immediately (reduced motion) or plays the leave animation first.
+	const cloResFun = () => { // What: Close Reset Function. Why: Backing out of the reset confirmation (via "Cancel" or Escape) needs the same leave-then-unmount handling as every other confirm here. How: This flags focus for restoration, then either closes immediately (reduced motion) or plays the leave animation first.
 
 
 		resFocRef.current = true; // What: Reset Focus Flag Set. Why: The focus-restore effect below needs to know this specific close was a real "back out" rather than a successful reset. How: This flags resFocRef true, consumed once conResBoo actually flips back to false.
@@ -1180,7 +1180,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 
-		if ( !resFocRef.current ) return; // What: No Pending Restore Guard. Why: A close that happened via a real reset (not a Cancel/Escape) has nowhere to restore focus to. How: This bails out whenever resFocRef was never actually flagged.
+		if ( !resFocRef.current ) return; // What: No Pending Restore Guard. Why: A close that happened via a real reset (not a "Cancel"/Escape) has nowhere to restore focus to. How: This bails out whenever resFocRef was never actually flagged.
 
 
 
@@ -1198,7 +1198,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 	// #region Export
 
-	const expDatFun = async () => { // What: Export Data Function. Why: The Export button needs to build and download a full backup, sourced from the true persisted state rather than only in-memory state. How: This reads the freshest available pick log, builds a JSON blob, announces the result, then triggers the download.
+	const expDatFun = async () => { // What: Export Data Function. Why: The "Export" button needs to build and download a full backup, sourced from the true persisted state rather than only in-memory state. How: This reads the freshest available pick log, builds a JSON blob, announces the result, then triggers the download.
 
 
 		// #region Payload Read
@@ -2679,7 +2679,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 								{ penImpObj ? ( // What: Pending Import Check. Why: A staged backup awaiting confirmation replaces the plain "Import" trigger with its own confirm pair. How: This renders the confirm pair while penImpObj holds a value, the plain trigger otherwise.
 
 
-									<div className={` ${ cssModObj.rowConDiv }   ${ impLeaBoo ? cssModObj.rowConDivLeaving : '' } `}>{ /* What: Row Confirm Div Element. Why: The "Import"/"Cancel" confirm pair needs its own grouping, replacing the single "Import" trigger while a backup is staged. How: This wraps the confirm's own Import and "Cancel" buttons. Its leaving modifier plays the swap-out while the confirm closes, whether the import is cancelled or confirmed. */ }
+									<div className={` ${ cssModObj.rowConDiv }   ${ impLeaBoo ? cssModObj.rowConDivLeaving : '' } `}>{ /* What: Row Confirm Div Element. Why: The "Import"/"Cancel" confirm pair needs its own grouping, replacing the single "Import" trigger while a backup is staged. How: This wraps the confirm's own "Import" and "Cancel" buttons. Its leaving modifier plays the swap-out while the confirm closes, whether the import is cancelled or confirmed. */ }
 
 
 										<ButBasCom
@@ -2767,7 +2767,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 								{ conResBoo ? ( // What: Reset Confirm Check. Why: An in-progress reset confirmation replaces the trigger with its own "Reset"/"Cancel" pair. How: This renders the confirm pair while conResBoo is true.
 
 
-									<div className={` ${ cssModObj.rowConDiv }   ${ resLeaBoo ? cssModObj.rowConDivLeaving : '' } `}>{ /* What: Row Confirm Div Element. Why: The "Reset"/"Cancel" confirm pair needs its own grouping, replacing the single "Reset" trigger while confirmation is pending. How: This wraps the confirm's own Reset and "Cancel" buttons. Its leaving modifier swaps it back out once the confirm is cancelled. */ }
+									<div className={` ${ cssModObj.rowConDiv }   ${ resLeaBoo ? cssModObj.rowConDivLeaving : '' } `}>{ /* What: Row Confirm Div Element. Why: The "Reset"/"Cancel" confirm pair needs its own grouping, replacing the single "Reset" trigger while confirmation is pending. How: This wraps the confirm's own "Reset" and "Cancel" buttons. Its leaving modifier swaps it back out once the confirm is cancelled. */ }
 
 
 										<ButBasCom
@@ -2826,7 +2826,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 										kinValStr='danger'
 										sizValStr='sm'
 
-										onClick={ () => { // What: Reset Open Click Handler. Why: Pressing Reset should open the confirm pair without a stale message lingering beside it. How: This clears resMesStr, then opens the confirmation.
+										onClick={ () => { // What: Reset Open Click Handler. Why: Pressing "Reset" should open the confirm pair without a stale message lingering beside it. How: This clears resMesStr, then opens the confirmation.
 
 
 											setResMesStr( null ); // What: Reset Message Clear. Why: An older confirmation message shouldn't sit beside a fresh confirm. How: This resets resMesStr back to null.

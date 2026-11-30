@@ -1216,7 +1216,7 @@
 
 }
 
-.stoActDiv { /* What: Storage Actions Div. Why: The Install and Protect buttons stack beside the storage info. How: This stacks them in a stretched column that never shrinks. */
+.stoActDiv { /* What: Storage Actions Div. Why: The "Install app" and "Protect Data" buttons stack beside the storage info. How: This stacks them in a stretched column that never shrinks. */
 
 
 	align-items    : stretch;
