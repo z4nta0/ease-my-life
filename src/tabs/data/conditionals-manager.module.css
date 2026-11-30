@@ -666,7 +666,7 @@
 
 /* #region delActDiv */
 
-.delActDiv { /* What: Delete Actions Div. Why: Cancel and Delete stay together at their natural size. How: This lays them out in a row that never grows or shrinks. */
+.delActDiv { /* What: Delete Actions Div. Why: "Cancel" and "Delete" stay together at their natural size. How: This lays them out in a row that never grows or shrinks. */
 
 
 	display : flex;
@@ -684,7 +684,7 @@
 
 /* #region fooRowDiv */
 
-.fooRowDiv { /* What: Footer Row Div. Why: Delete sits on the left while Cancel and Save sit on the right. How: This spreads the row across the footer and slides it in each time it mounts. */
+.fooRowDiv { /* What: Footer Row Div. Why: "Delete" sits on the left while "Cancel" and "Save" sit on the right. How: This spreads the row across the footer and slides it in each time it mounts. */
 
 
 	align-items     : center;
@@ -712,7 +712,7 @@
 
 /* #region fooRigDiv */
 
-.fooRigDiv { /* What: Footer Right Div. Why: Cancel and Save pair up on the right even when there's no Delete. How: This lays them out in a fixed-size row pushed right. */
+.fooRigDiv { /* What: Footer Right Div. Why: "Cancel" and "Save" pair up on the right even when there's no "Delete". How: This lays them out in a fixed-size row pushed right. */
 
 
 	display     : flex;

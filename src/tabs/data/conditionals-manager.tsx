@@ -7,7 +7,7 @@ import cssModObj from './conditionals-manager.module.css'; // What: CSS Module O
 import React     from 'react';                             // What: React. Why: Every component in this file is built directly on React's own APIs. How: This is used directly (React.useEffect, for one) instead of importing individual named hooks.
 
 
-import { ButBasCom    } from '../../ui/button.tsx';                 // What: Button Base Component. Why: ConEdiCom's own Save/Cancel/Delete footer needs consistently-styled buttons. How: This is rendered throughout ConEdiCom below.
+import { ButBasCom    } from '../../ui/button.tsx';                 // What: Button Base Component. Why: ConEdiCom's own "Save"/"Cancel"/"Delete" footer needs consistently-styled buttons. How: This is rendered throughout ConEdiCom below.
 import { CodConCom    } from '../../ui/conditional-controls.tsx';   // What: Conditional Control Component. Why: ConEdiCom reuses the exact same "type + settings" editor the Pickers create-flow uses, so both stay in sync. How: This is rendered directly inside ConEdiCom below.
 import { ColDisCom    } from '../../ui/collapse.tsx';               // What: Collapse Disclosure Component. Why: Each conditional row opens and closes with the same collapse-height animation the app's other disclosures use. How: This wraps each row's editor body, driven by that row's open state.
 import { colMapFun    } from '../../state/store.ts';                // What: Collapsed Map Function. Why: The saved section collapse state may be missing on an old save. How: This is called with the app state to read the collapse map, empty when there is none.
@@ -135,9 +135,9 @@ type CecProTyp = { actStoObj : ActStoTyp, conDraObj : Partial< ConRcdTyp >, curC
  * collapsible row. The draft itself is owned by ConManCom (so the row
  * can host the inline name input the same way a picker item's own row
  * does); this component just renders CodConCom against it and
- * supplies Save/Cancel/Delete. Save normalizes the name (Title Case
+ * supplies "Save"/"Cancel"/"Delete". "Save" normalizes the name (Title Case
  * tidy) and is blocked on a collision, mirroring the Pickers
- * create-flow's own guard. Cancel discards a brand-new conditional or
+ * create-flow's own guard. "Cancel" discards a brand-new conditional or
  * simply closes an existing one.
  *
  * @author z4nta0 <https://github.com/z4nta0>
@@ -214,7 +214,7 @@ function ConEdiCom ( { actStoObj, conDraObj, curConObj, isaNewBoo, namErrStr, on
 
 		if ( conDelBoo ) setConDelBoo( false ); // What: Close Confirm Branch. Why: While the delete confirm prompt is showing, Escape should just back out of it instead of cancelling the whole edit. How: This closes the confirm by setting conDelBoo false.
 
-		else canConFun(); // What: Cancel Edit Branch. Why: With no confirm prompt up, Escape should cancel the edit like canConFun's own explicit Cancel button. How: This calls canConFun.
+		else canConFun(); // What: Cancel Edit Branch. Why: With no confirm prompt up, Escape should cancel the edit like canConFun's own explicit "Cancel" button. How: This calls canConFun.
 
 
 	} );
@@ -252,7 +252,7 @@ function ConEdiCom ( { actStoObj, conDraObj, curConObj, isaNewBoo, namErrStr, on
 					className={ cssModObj.conFooDiv }
 
 					data-element-name-hook='conFooDiv'
-				>{ /* What: Conditional Footer Div Element. Why: Delete/Cancel/Save (or the delete confirm) needs its own bottom group. How: This renders whichever of the 2 footer states below matches conDelBoo. Its data-element-name-hook is read by help mode and the test suites. */ }
+				>{ /* What: Conditional Footer Div Element. Why: "Delete"/"Cancel"/"Save" (or the delete confirm) needs its own bottom group. How: This renders whichever of the 2 footer states below matches conDelBoo. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
 					{ conDelBoo ? ( // What: Confirm Delete Check. Why: Delete morphs the footer into an inline confirm before actually deleting. How: This renders the confirm row while conDelBoo is true.
@@ -262,14 +262,14 @@ function ConEdiCom ( { actStoObj, conDraObj, curConObj, isaNewBoo, namErrStr, on
 							key='confirm' // What: Confirm Key. Why: Each footer state should replay the footer swap fade when it appears. How: A new key remounts the row when the footer changes state.
 
 							className={ cssModObj.delConDiv }
-						>{ /* What: Delete Confirm Div Element. Why: The confirm message and its own Cancel/Delete buttons need their own grouped row. How: This wraps the confirm message and the delActDiv row below. */ }
+						>{ /* What: Delete Confirm Div Element. Why: The confirm message and its own "Cancel"/"Delete" buttons need their own grouped row. How: This wraps the confirm message and the delActDiv row below. */ }
 
 
 							<div className={ cssModObj.delMesDiv }>Delete the “{ curConObj.name }” conditional? Pickers using it will be detached. This can’t be undone.</div>{ /* What: Delete Message Div Element. Why: A destructive action needs an explicit, specific warning before it happens. How: This names the conditional and states that any picker using it will be detached. */ }
 
 
 
-							<div className={ cssModObj.delActDiv }>{ /* What: Delete Actions Div Element. Why: The confirm's own Cancel and Delete buttons need their own row. How: This wraps both ButBasCom instances below. */ }
+							<div className={ cssModObj.delActDiv }>{ /* What: Delete Actions Div Element. Why: The confirm's own "Cancel" and "Delete" buttons need their own row. How: This wraps both ButBasCom instances below. */ }
 
 
 								<ButBasCom
@@ -304,7 +304,7 @@ function ConEdiCom ( { actStoObj, conDraObj, curConObj, isaNewBoo, namErrStr, on
 							key='foot' // What: Footer Key. Why: Each footer state should replay the footer swap fade when it appears. How: A new key remounts the row when the footer changes state.
 
 							className={ cssModObj.fooRowDiv }
-						>{ /* What: Footer Row Div Element. Why: Delete (left, existing conditionals only) and Cancel/Save (right) both belong in the same footer row. How: This conditionally renders the Delete ButBasCom, then the fooRigDiv div below. */ }
+						>{ /* What: Footer Row Div Element. Why: "Delete" (left, existing conditionals only) and "Cancel"/"Save" (right) both belong in the same footer row. How: This conditionally renders the "Delete" ButBasCom, then the fooRigDiv div below. */ }
 
 
 							{ !isaNewBoo && ( // What: Existing Conditional Check. Why: A brand-new conditional has nothing saved to delete. How: This renders the Delete button only while isaNewBoo is false.
@@ -325,7 +325,7 @@ function ConEdiCom ( { actStoObj, conDraObj, curConObj, isaNewBoo, namErrStr, on
 
 
 
-							<div className={ cssModObj.fooRigDiv }>{ /* What: Footer Right Div Element. Why: Cancel and Save anchor to the footer's own right edge. How: This wraps both ButBasCom instances below. */ }
+							<div className={ cssModObj.fooRigDiv }>{ /* What: Footer Right Div Element. Why: "Cancel" and "Save" anchor to the footer's own right edge. How: This wraps both ButBasCom instances below. */ }
 
 
 								<ButBasCom
@@ -759,7 +759,7 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 	 *
 	*/
 
-	const savAniFun = ( finNamStr : string ) => { // What: Save Animated Function. Why: Committing a brand-new conditional to the store should happen after the row's own collapse, so the row stays in place (same id/name) rather than visibly jumping. How: This commits immediately when motion is reduced, otherwise defers the commit by the p02 duration step.
+	const savAniFun = ( finNamStr : string ) => { // What: Save Animated Function. Why: Committing a brand-new conditional to the store should happen after the row's own collapse, so the row stays in place (same ID and name) rather than visibly jumping. How: This commits immediately when motion is reduced, otherwise defers the commit by the p02 duration step.
 
 
 		const finDraObj = { ...conDraObj, name : finNamStr }; // What: Final Draft Object. Why: The committed conditional needs its own name replaced by the freshly-tidied final one. How: This spreads conDraObj with name overridden by finNamStr.

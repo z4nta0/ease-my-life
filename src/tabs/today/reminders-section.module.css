@@ -579,7 +579,7 @@
 
 }
 
-.ediFooDiv { /* What: Editor Footer Div. Why: Cancel and Add end the form below a divider. How: This pushes them right in a padded row under a hairline. */
+.ediFooDiv { /* What: Editor Footer Div. Why: "Cancel" and "Add" end the form below a divider. How: This pushes them right in a padded row under a hairline. */
 
 
 	border-top      : var( --bor-wid-sma ) solid var( --bor-mai-col ); /* Border Width Small ~= 0.499px, Border Main Color = oklch( 0.91 0.005 240 ) */
