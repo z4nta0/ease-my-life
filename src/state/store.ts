@@ -2154,9 +2154,8 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 					...curStaObj, // What: Current State Spread. Why: Every field this branch doesn't touch must carry over unchanged. How: This spreads curStaObj before the overrides below.
 
-					items   : nexIteArr, // What: Items. Why: The one toggled item's own new vacation flag (and any recharge) must land in state. How: This is nexIteArr.
-					pickers : nexPicArr, // What: Pickers. Why: An abandoned streak's own nulled activeItemId must land in state. How: This is nexPicArr.
-
+					items       : nexIteArr,                                                                                       // What: Items. Why: The one toggled item's own new vacation flag (and any recharge) must land in state. How: This is nexIteArr.
+					pickers     : nexPicArr,                                                                                       // What: Pickers. Why: An abandoned streak's own nulled activeItemId must land in state. How: This is nexPicArr.
 					vacationLog : [ ...( curStaObj.vacationLog || [] ), { date : curDayStr, itemId : tarIdeStr, on : nexVacBoo } ] // What: Vacation Log. Why: Stats needs a row recording the day this item went inactive or came back. How: This appends one row for tarIdeStr to the existing log.
 
 
