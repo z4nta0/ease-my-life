@@ -115,8 +115,6 @@ const SNA_KEE_NUM = 3; // What: Snapshot Keep Number. Why: This is how many clea
 const STA_STO_STR = 'state';               // What: State Store String. Why: This is the object store name holding everything except the pick log, under key 'main'. How: This is passed to traStoFun wherever the non-log portion of state is read or written, and to createObjectStore in opeDatFun.
 const SYN_MET_STR = 'easemylife.syncmeta'; // What: Sync Meta String. Why: Each sync compares against what this device last synced, and conflicts need the time of its last change. How: This is the localStorage key that holds that record as JSON.
 
-
-
 const LIV_KEY_ARR = [ ACC_SIG_STR, BOO_KEY_STR, MIR_KEY_STR, MIR_TIM_STR, NOT_ASK_STR, NOT_DAY_STR, PER_ASK_STR, SIG_EMA_STR, SYN_MET_STR ]; // What: Live Key Array. Why: The boot sweep deletes every owned localStorage key from a dead generation, so every key still in use has to be named here or it's deleted too (the persistence prompt's key and the notification keys once were, so the app asked again and notified twice a day). How: The sweep keeps every key in this list.
 
 // #endregion Constants
@@ -382,7 +380,6 @@ async function wriDatFun ( appStaObj : StaAppTyp ) : Promise< void > {
 
 	delete copStaObj.__mirrorNoLog; // What: Mirror Marker Strip. Why: The marker only describes one warm-mirror copy whose pickLog was left out, so IndexedDB must never keep it, not even when that copy is migrated in after a wipe. How: This deletes it from the clone before the write below.
 	delete copStaObj.__logPartial;  // What: Partial Log Marker Strip. Why: The marker only describes a localStorage copy whose pick log may be incomplete, so IndexedDB must never keep it. How: This deletes it from the clone before the write below.
-
 
 	copStaObj.__savedAt = Date.now(); // What: Saved At Stamp. Why: mirAdoFun compares this against the localStorage mirror's own stamp to boot from whichever copy was saved last. How: This stamps the clone with the current time in milliseconds.
 
@@ -888,6 +885,8 @@ async function idbBooFun () : Promise< RawSavTyp > {
 
 
 		opeConObj.close(); // What: Connection Close Call. Why: Nothing will use this connection. How: This closes it.
+
+
 
 		throw new Error( 'idb boot abandoned' ); // What: Abandoned Boot Error. Why: The caller has already moved on to localStorage. How: This rejects the boot.
 
