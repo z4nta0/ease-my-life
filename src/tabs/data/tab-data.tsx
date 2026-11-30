@@ -1863,7 +1863,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 						]
 							.sort( ( entOneObj, entTwoObj ) => entOneObj.namStr.localeCompare( entTwoObj.namStr ) ) // What: Entry Sort Call. Why: The boxes list alphabetically by name. How: This sorts the entries with localeCompare.
-							.map( ( filEntObj : DatScoTyp, filIndNum ) => (                                         // What: Show Box Map. Why: Every entry renders as one box, staggered by its index. How: This maps each sorted entry and its index to a button.
+							.map( ( filEntObj : DatScoTyp, filIndNum ) => ( // What: Show Box Map. Why: Every entry renders as one box, staggered by its index. How: This maps each sorted entry and its index to a button.
 
 
 								<button

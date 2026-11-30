@@ -3184,7 +3184,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 							]
 								.sort( ( entOneObj, entTwoObj ) => entOneObj.namStr.localeCompare( entTwoObj.namStr ) ) // What: Scope Tab Sort. Why: Sentinels and pickers list alphabetically together. How: This compares each entry's own namStr.
-								.map( ( entCurObj : ScoTabTyp, entIndNum ) => (                                         // What: Scope Tab Render. Why: The combined, sorted list of Conditionals/Reminders/pickers needs one button per entry, staggered by its own position. How: This maps the sorted array to one button, each with its own animation delay based on entIndNum.
+								.map( ( entCurObj : ScoTabTyp, entIndNum ) => ( // What: Scope Tab Render. Why: The combined, sorted list of Conditionals/Reminders/pickers needs one button per entry, staggered by its own position. How: This maps the sorted array to one button, each with its own animation delay based on entIndNum.
 
 
 									<button
