@@ -984,7 +984,7 @@ function picIteFun ( picRcdObj : PicRcdTyp, iteAllArr : IteRcdTyp[], optConObj? 
 			// #region Most Overdue Pick
 
 			const eliIteArr = itePooArr.filter( ( curIteObj ) => easEliFun( curIteObj, thrValNum ) ); // What: Eligible Item Array. Why: Only items that have actually charged up to (within tolerance of) thrValNum can be picked naturally. How: This keeps every item in itePooArr that easEliFun reports as eligible.
-			const forIdeStr = optConObj && optConObj.forIdeStr;                                       // What: Force Identifier String. Why: A manual send (Today's Re-roll) may target any item in the pool, bypassing the eligibility gate entirely. How: This reads optConObj's own forIdeStr, if any was given.
+			const forIdeStr = optConObj && optConObj.forIdeStr;                                       // What: Force Identifier String. Why: A manual send (Today's "Re-Roll") may target any item in the pool, bypassing the eligibility gate entirely. How: This reads optConObj's own forIdeStr, if any was given.
 			const forIteObj = forIteFun( itePooArr, forIdeStr );                                      // What: Forced Item Object. Why: A forced pick searches the WHOLE pool, not just eliIteArr, since the user chose this item directly. How: This looks forIdeStr up against itePooArr rather than eliIteArr.
 
 

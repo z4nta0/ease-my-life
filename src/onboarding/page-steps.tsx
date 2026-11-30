@@ -204,12 +204,12 @@ const DAT_TAR_OBJ = { // What: Data Target Object. Why: buiTesFun below spreads 
 const PIC_TAR_OBJ = { // What: Pickers Target Object. Why: buiTesFun below spreads each of these entries into the Pickers tour's own real step objects. How: This is looked up by a fixed key per step inside buiTesFun's own explore_pickers branch.
 
 
-	atlObj : { // What: Add-Todo-List Object. Why: This is the target/content descriptor for the real Send to Today button. How: This is spread into buiTesFun's own Add To Todo List step object.
+	atlObj : { // What: Add-Todo-List Object. Why: This is the target/content descriptor for the real "Send to Today" button. How: This is spread into buiTesFun's own Add To Todo List step object.
 
 
-		cliSelStr : '[data-element-name-hook~="picSenBut"]',                                                                     // What: Click Selector String. Why: The cirBoo guard must stay scoped to Send to Today specifically, not any disabled sibling sharing the widened box. How: This is read by the click-guard/cirBoo logic separately from selStr.
+		cliSelStr : '[data-element-name-hook~="picSenBut"]',                                                                     // What: Click Selector String. Why: The cirBoo guard must stay scoped to "Send to Today" specifically, not any disabled sibling sharing the widened box. How: This is read by the click-guard/cirBoo logic separately from selStr.
 		pulSelStr : '[data-element-name-hook~="picSenBut"]:not([data-pick-sent-active])',
-		selStr    : '[data-element-name-hook~="picSenBut"]:not([data-pick-sent-active]), [data-element-name-hook~="picRunDiv"]', // What: Selector String. Why: This step highlights the real Send to Today button, falling back to framing the whole stage once it's sent. How: GuiTouCom spotlights the first alternative that matches.
+		selStr    : '[data-element-name-hook~="picSenBut"]:not([data-pick-sent-active]), [data-element-name-hook~="picRunDiv"]', // What: Selector String. Why: This step highlights the real "Send to Today" button, falling back to framing the whole stage once it's sent. How: GuiTouCom spotlights the first alternative that matches.
 		titStr    : 'Add to Todo List',
 
 		bodEle : <>The "Send to Today" button will <b>add the manually generated pick to your todo list on the Today page</b>. Go ahead and click the "Send to Today" button now to see how this works.</>
@@ -239,12 +239,12 @@ const PIC_TAR_OBJ = { // What: Pickers Target Object. Why: buiTesFun below sprea
 
 	},
 
-	mpgObj : { // What: Manual-Pick-Generation Object. Why: This is the target/content descriptor for the real Pick One button. How: This is spread into buiTesFun's own Manual Generation step object.
+	mpgObj : { // What: Manual-Pick-Generation Object. Why: This is the target/content descriptor for the real "Pick One" button. How: This is spread into buiTesFun's own Manual Generation step object.
 
 
 		cliSelStr : '[data-element-name-hook~="picOneBut"]',                                                       // What: Click Selector String. Why: The cirBoo guard must stay scoped to the button specifically even once the fallback widens the highlight. How: This is read by the click-guard/cirBoo logic separately from selStr.
 		pulSelStr : '[data-element-name-hook~="picOneBut"]:not(:disabled)',
-		selStr    : '[data-element-name-hook~="picOneBut"]:not(:disabled), [data-element-name-hook~="picRunDiv"]', // What: Selector String. Why: This step highlights the idle Pick One button, falling back to framing the whole stage once it goes busy. How: GuiTouCom spotlights the first alternative that matches.
+		selStr    : '[data-element-name-hook~="picOneBut"]:not(:disabled), [data-element-name-hook~="picRunDiv"]', // What: Selector String. Why: This step highlights the idle "Pick One" button, falling back to framing the whole stage once it goes busy. How: GuiTouCom spotlights the first alternative that matches.
 		titStr    : 'Manual Generation',
 
 		bodEle : <>The "Pick One" button will <b>allow you to run a manual pick generation for your selected picker</b>, so that you do not have to completely rely on the todo list's auto generation feature on the Today page. Click the "Pick One" button now to see how this works.</>
@@ -263,10 +263,10 @@ const PIC_TAR_OBJ = { // What: Pickers Target Object. Why: buiTesFun below sprea
 
 	},
 
-	piaObj : { // What: Picker-Item-Add Object. Why: This is the target/content descriptor for the real Add Item button. How: This is spread into buiTesFun's own Add Picker Item step object.
+	piaObj : { // What: Picker-Item-Add Object. Why: This is the target/content descriptor for the real "Add Item" button. How: This is spread into buiTesFun's own Add Picker Item step object.
 
 
-		selStr : '[data-element-name-hook~="iteAddBut"]', // What: Selector String. Why: This step highlights the real Add Item button. How: GuiTouCom spotlights whatever this selector matches.
+		selStr : '[data-element-name-hook~="iteAddBut"]', // What: Selector String. Why: This step highlights the real "Add Item" button. How: GuiTouCom spotlights whatever this selector matches.
 		titStr : 'Add Picker Item',
 
 		bodEle : <>The "Add Item" button will <b>allow you to add new items to the selected picker's list of items</b>. This button is disabled for this tutorial. This concludes the Pickers page tutorial, click Done when you are ready.</>
@@ -277,7 +277,7 @@ const PIC_TAR_OBJ = { // What: Pickers Target Object. Why: buiTesFun below sprea
 	pivObj : { // What: Picker-Items-View Object. Why: This is the target/content descriptor for the picker's own item pool. How: This is spread into buiTesFun's own Picker Items step object.
 
 
-		selStr : '[data-element-name-hook~="pooIteDiv"]', // What: Selector String. Why: This step highlights the whole item pool, excluding the Add Item button. How: GuiTouCom spotlights whatever this selector matches.
+		selStr : '[data-element-name-hook~="pooIteDiv"]', // What: Selector String. Why: This step highlights the whole item pool, excluding the "Add Item" button. How: GuiTouCom spotlights whatever this selector matches.
 		titStr : 'Picker Items',
 
 		bodEle : <>Here you can <b>view all items in this picker's pool</b>. You can see a given items values, if applicable, as well as the <b>Send to Today, Edit and Delete buttons</b>. These buttons are disabled for this tutorial.</>
@@ -942,14 +942,14 @@ const buiTesFun = ( pagIdeStr : string, actStoObj : ActStoTyp ) : TouSteTyp[] =>
 
 			},
 
-			{ // What: Manual Generation Step. Why: This is the Pickers tour's own 7th step, the real Pick One button. How: This spreads PIC_TAR_OBJ.mpgObj with this flow's own navigation flags plus catBoo, cirBoo, and advSelStr.
+			{ // What: Manual Generation Step. Why: This is the Pickers tour's own 7th step, the real "Pick One" button. How: This spreads PIC_TAR_OBJ.mpgObj with this flow's own navigation flags plus catBoo, cirBoo, and advSelStr.
 
 
 				...PIC_TAR_OBJ.mpgObj, // What: Manual Generation Target Spread. Why: This step reuses the Pickers catalog's own mpgObj entry as its base selector/copy. How: This spreads PIC_TAR_OBJ.mpgObj before this step's own navigation flags.
 
-				advSelStr : PIC_TAR_OBJ.atlObj.cliSelStr, // What: Advance Selector String. Why: This step must hold until the pick actually resolves, not until the next step's own target merely exists. How: GuiTouCom polls for this selector before advancing past this step. Pick One kicks off the multi-second spin animation, its result (the atlObj step's own target) isn't ready the instant the click fires. Stay on THIS step's own already-resolved coach/highlight for the whole wait instead of advancing into a blank "not found yet" dim. Polls for picSenBut specifically (atlObj's own cliSelStr, NOT its selStr), since picRunDiv itself (that step's own selStr) already exists the whole time, spin animation included, so polling for that would advance immediately instead of waiting for the pick to actually resolve.
+				advSelStr : PIC_TAR_OBJ.atlObj.cliSelStr, // What: Advance Selector String. Why: This step must hold until the pick actually resolves, not until the next step's own target merely exists. How: GuiTouCom polls for this selector before advancing past this step. "Pick One" kicks off the multi-second spin animation, its result (the atlObj step's own target) isn't ready the instant the click fires. Stay on THIS step's own already-resolved coach/highlight for the whole wait instead of advancing into a blank "not found yet" dim. Polls for picSenBut specifically (atlObj's own cliSelStr, NOT its selStr), since picRunDiv itself (that step's own selStr) already exists the whole time, spin animation included, so polling for that would advance immediately instead of waiting for the pick to actually resolve.
 				bacBoo    : true,                         // What: Back Boolean. Why: The user should always be able to return to the previous step. How: GuiTouCom shows its own Back button whenever this is true.
-				catBoo    : true,                         // What: Coach-At-Top Boolean. Why: picRunDiv can run taller than a short viewport even before this step's own click. How: GuiTouCom skips its own reserve-space math and scrolls the target to start just below where the coach lands instead. picRunDiv (stage + actions) can run taller than a short viewport on its own, before Re-roll/Done even render alongside it, same "start the target below the coach and let it run off the bottom" reasoning as the Data tour's own tall .datLisDiv step below. Confirmed live: without this, the coach overlapped the real Pick One button on an iPhone SE-sized viewport.
+				catBoo    : true,                         // What: Coach-At-Top Boolean. Why: picRunDiv can run taller than a short viewport even before this step's own click. How: GuiTouCom skips its own reserve-space math and scrolls the target to start just below where the coach lands instead. picRunDiv (stage + actions) can run taller than a short viewport on its own, before "Re-Roll"/"Done" even render alongside it, same "start the target below the coach and let it run off the bottom" reasoning as the Data tour's own tall .datLisDiv step below. Confirmed live: without this, the coach overlapped the real "Pick One" button on an iPhone SE-sized viewport.
 				cirBoo    : true,                         // What: Click-Is-Required Boolean. Why: The click itself is the thing being taught, not just a gate. How: GuiTouCom disables Next and only advances once the real target is clicked.
 				priStr    : 'Next',                       // What: Primary String. Why: This step's own coach card needs a label for its main action button. How: GuiTouCom renders this as the button's own visible text.
 				tabStr    : 'picker'                      // What: Tab String. Why: GuiTouCom needs to know which app tab this step's own target lives on. How: This is read by GuiTouCom's own tab-sync effect.
@@ -957,14 +957,14 @@ const buiTesFun = ( pagIdeStr : string, actStoObj : ActStoTyp ) : TouSteTyp[] =>
 
 			},
 
-			{ // What: Add To Todo List Step. Why: This is the Pickers tour's own 8th step, the real Send to Today button. How: This spreads PIC_TAR_OBJ.atlObj with this flow's own navigation flags plus catBoo, cirBoo, and advDelNum.
+			{ // What: Add To Todo List Step. Why: This is the Pickers tour's own 8th step, the real "Send to Today" button. How: This spreads PIC_TAR_OBJ.atlObj with this flow's own navigation flags plus catBoo, cirBoo, and advDelNum.
 
 
 				...PIC_TAR_OBJ.atlObj, // What: Add To Todo List Target Spread. Why: This step reuses the Pickers catalog's own atlObj entry as its base selector/copy. How: This spreads PIC_TAR_OBJ.atlObj before this step's own navigation flags.
 
-				advDelNum : 1600,    // What: Advance Delay Number. Why: The "Sent!" confirmation must be visible before this step advances. How: GuiTouCom waits this many milliseconds after the click before advancing. Send to Today swaps its own label to "Sent!" for 1,500ms (see senTodFun's own setTimeout in picker-view.tsx) before reverting, advancing immediately would cut that confirmation off before the user ever sees it. 100ms past that own timer as a safety margin.
+				advDelNum : 1600,    // What: Advance Delay Number. Why: The "Sent!" confirmation must be visible before this step advances. How: GuiTouCom waits this many milliseconds after the click before advancing. "Send to Today" swaps its own label to "Sent!" for 1,500ms (see senTodFun's own setTimeout in picker-view.tsx) before reverting, advancing immediately would cut that confirmation off before the user ever sees it. 100ms past that own timer as a safety margin.
 				bacBoo    : true,    // What: Back Boolean. Why: The user should always be able to return to the previous step. How: GuiTouCom shows its own Back button whenever this is true.
-				catBoo    : true,    // What: Coach-At-Top Boolean. Why: picRunDiv is taller still on this step, Re-roll/Done now render alongside the stage. How: GuiTouCom skips its own reserve-space math and scrolls the target to start just below where the coach lands instead. Same short-viewport reasoning as mpgObj just above, picRunDiv is taller still here (Re-roll/Done now render alongside the stage too).
+				catBoo    : true,    // What: Coach-At-Top Boolean. Why: picRunDiv is taller still on this step, "Re-Roll"/"Done" now render alongside the stage. How: GuiTouCom skips its own reserve-space math and scrolls the target to start just below where the coach lands instead. Same short-viewport reasoning as mpgObj just above, picRunDiv is taller still here ("Re-Roll"/"Done" now render alongside the stage too).
 				cirBoo    : true,    // What: Click-Is-Required Boolean. Why: The click itself is the thing being taught, not just a gate. How: GuiTouCom disables Next and only advances once the real target is clicked.
 				priStr    : 'Next',  // What: Primary String. Why: This step's own coach card needs a label for its main action button. How: GuiTouCom renders this as the button's own visible text.
 				tabStr    : 'picker' // What: Tab String. Why: GuiTouCom needs to know which app tab this step's own target lives on. How: This is read by GuiTouCom's own tab-sync effect.
@@ -1383,10 +1383,10 @@ const buiTesFun = ( pagIdeStr : string, actStoObj : ActStoTyp ) : TouSteTyp[] =>
 			resBoo : false,   // What: Resumable Boolean. Why: This step's own target depends on Edit Mode being on and the previous step's own click, neither of which survives a reload. How: GuiTouCom's own resume-persist effect never checkpoints a step whose resBoo is false. Same as the gghObj step's own resBoo:false, this step's target depends on BOTH Edit Mode being on AND that step's own runFun having already clicked the rename button open, neither of which survives a reload.
 			tabStr : 'today', // What: Tab String. Why: GuiTouCom needs to know which app tab this step's own target lives on. How: This is read by GuiTouCom's own tab-sync effect.
 
-			runFun : () => { // What: Run Function. Why: Edit Mode's own real Cancel control alone isn't enough to discard an in-progress rename, since clicking this step's own Done button can itself race-commit a real rename first. How: This clicks the real Cancel control, then forces the real Page Tours name back afterward regardless of what the DOM did.
+			runFun : () => { // What: Run Function. Why: Edit Mode's own real "Cancel" control alone isn't enough to discard an in-progress rename, since clicking this step's own "Done" button can itself race-commit a real rename first. How: This clicks the real "Cancel" control, then forces the real Page Tours name back afterward regardless of what the DOM did.
 
 
-				const canButEle = document.querySelector< HTMLElement >( '[data-element-name-hook~="ediBanSpa"] [data-element-name-hook~="ediCanBut"]' ); // What: Cancel Button Element. Why: This is the real control that discards any group reordering and closes the rename input. How: This looks it up fresh, since it only exists while Edit Mode is on. // Edit Mode's own real Cancel control discards any group reordering AND closes the rename input, GroHeaCom force-closes ediOpeBoo the instant ediModBoo itself goes false. That's still not enough on its own, though: clicking this step's own Done button (a totally different element) blurs the currently-focused rename input FIRST, as an intrinsic part of the click's own focus-change handling, which happens before React's onClick (and therefore this runFun) ever fires, and that blur's own cmtEdiFun genuinely renames the group for real if the user typed something. There's no way to intercept that ordering from here, so this doesn't try to, it just forces the real name back afterward directly, via the same action a real rename commit would have called. A harmless no-op if nothing was ever typed.
+				const canButEle = document.querySelector< HTMLElement >( '[data-element-name-hook~="ediBanSpa"] [data-element-name-hook~="ediCanBut"]' ); // What: Cancel Button Element. Why: This is the real control that discards any group reordering and closes the rename input. How: This looks it up fresh, since it only exists while Edit Mode is on. // Edit Mode's own real "Cancel" control discards any group reordering AND closes the rename input, GroHeaCom force-closes ediOpeBoo the instant ediModBoo itself goes false. That's still not enough on its own, though: clicking this step's own "Done" button (a totally different element) blurs the currently-focused rename input FIRST, as an intrinsic part of the click's own focus-change handling, which happens before React's onClick (and therefore this runFun) ever fires, and that blur's own cmtEdiFun genuinely renames the group for real if the user typed something. There's no way to intercept that ordering from here, so this doesn't try to, it just forces the real name back afterward directly, via the same action a real rename commit would have called. A harmless no-op if nothing was ever typed.
 
 
 				if ( canButEle ) canButEle.click(); // What: Cancel Button Click. Why: This must only fire when the control actually exists. How: This clicks canButEle.

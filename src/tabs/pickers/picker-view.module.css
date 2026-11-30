@@ -7,7 +7,7 @@
  * @summary
  * Styles for PicVieCom, the Pickers tab's view of one picker, from its header
  * and run stage (with the action buttons below it) to the slot below its pool
- * list that holds the Add Item button. The add-item and edit-item cards in
+ * list that holds the "Add Item" button. The add-item and edit-item cards in
  * that slot are styled by the item card's own module. The stage keeps one
  * fixed height across phases so the buttons under it never jump. Its states
  * key off presence-only data attributes or the aria attributes its elements
@@ -36,7 +36,7 @@
 
 /* #region picHeaHed */
 
-.picHeaHed { /* What: Picker Header Header. Why: The name block sits left of the Edit button, aligned to its top. How: This spreads them across a top-aligned row. */
+.picHeaHed { /* What: Picker Header Header. Why: The name block sits left of the "Edit" button, aligned to its top. How: This spreads them across a top-aligned row. */
 
 
 	align-items     : flex-start;
@@ -219,7 +219,7 @@
 
 /* #region staSenDiv */
 
-.staSenDiv { /* What: Stage Sent Div. Why: After Send to Today, the stage briefly confirms what was sent. How: This stacks the check, name, and label in a centered column that rises in. */
+.staSenDiv { /* What: Stage Sent Div. Why: After "Send to Today", the stage briefly confirms what was sent. How: This stacks the check, name, and label in a centered column that rises in. */
 
 
 	align-items    : center;
@@ -375,14 +375,14 @@
 
 }
 .picActDiv .picDonBut--leaving,
-.picActDiv .picRerBut--leaving { /* What: Picker Done Button Leaving And Picker Re-Roll Button Leaving In Picker Actions Div. Why: Re-Roll and Done fall away before their action runs. How: This plays the action exit while the button carries its leaving class. */
+.picActDiv .picRerBut--leaving { /* What: Picker Done Button Leaving And Picker Re-Roll Button Leaving In Picker Actions Div. Why: "Re-Roll" and "Done" fall away before their action runs. How: This plays the action exit while the button carries its leaving class. */
 
 
 	animation : picActButLeaveFadeOut var( --dur-ani-p01 ) var( --mot-acc-eas ) both; /* Duration Animation Base Plus 1 ~= 209.1ms, Motion Accelerate Easing = cubic-bezier( .4, 0, 1, 1 ) */
 
 
 }
-.picActDiv .picSenBut--sent { /* What: Picker Send Button Sent In Picker Actions Div. Why: Send to Today swells once as it confirms, winning over the entrance the other actions play. How: This plays the button pop while it carries its sent class. */
+.picActDiv .picSenBut--sent { /* What: Picker Send Button Sent In Picker Actions Div. Why: "Send to Today" swells once as it confirms, winning over the entrance the other actions play. How: This plays the button pop while it carries its sent class. */
 
 
 	animation : picActButSentPop var( --dur-ani-p03 ) var( --mot-bou-eas ); /* Duration Animation Base Plus 3 ~= 366.9ms, Motion Bounce Easing = cubic-bezier( .34, 1.56, .5, 1 ) */
@@ -392,7 +392,7 @@
 .picDonBut[data-tour-disabled-active],
 .picSenBut[data-tour-disabled-active],
 .picRerBut[data-tour-disabled-active],
-.picOneBut[data-tour-disabled-active] { /* What: Tour-Disabled Picker Done, Send, Re-Roll, And Pick One Buttons. Why: While the tour asks for Send to Today, Re-Roll and Done must look and act unavailable, since a disabled button alone looks no different. How: This dims them and stops them taking the pointer. */
+.picOneBut[data-tour-disabled-active] { /* What: Tour-Disabled Picker Done, Send, Re-Roll, And Pick One Buttons. Why: While the tour asks for "Send to Today", "Re-Roll" and "Done" must look and act unavailable, since a disabled button alone looks no different. How: This dims them and stops them taking the pointer. */
 
 
 	cursor         : default;
@@ -828,7 +828,7 @@
 
 }
 
-.delActDiv { /* What: Delete Actions Div. Why: Cancel and Delete stay together at their natural size. How: This lays them out in a row that never grows or shrinks. */
+.delActDiv { /* What: Delete Actions Div. Why: "Cancel" and "Delete" stay together at their natural size. How: This lays them out in a row that never grows or shrinks. */
 
 
 	display : flex;
@@ -1045,7 +1045,7 @@
 
 
 }
-.pooSenBut--tour { /* What: Pool Send Button Tour. Why: App Features' manual-pick tour points at the Send to Today button inside its bigger spotlight. How: This draws an accent outline, inset so it never shifts layout, that fades in and out. */
+.pooSenBut--tour { /* What: Pool Send Button Tour. Why: App Features' manual-pick tour points at the "Send to Today" button inside its bigger spotlight. How: This draws an accent outline, inset so it never shifts layout, that fades in and out. */
 
 
 	animation      : global( targetTourPulse ) var( --dur-ani-p09 ) var( --mot-sta-eas ) infinite; /* Duration Animation Base Plus 9 ~= 1,983.0ms, Motion Standard Easing = ease */ /* What: Global targetTourPulse Keyframes. Why: The targetTourPulse keyframes are shared with other modules, so they stay in the global sheet. How: global() keeps CSS modules from renaming the keyframe reference to a scoped name that doesn't exist. */
@@ -1257,7 +1257,7 @@
 
 /* #region iteAddDiv */
 
-.iteAddDiv { /* What: Item Add Div. Why: The new-item row, an open item editor, and the Add Item button share one slot below the pool. How: This stacks them in a spaced column. */
+.iteAddDiv { /* What: Item Add Div. Why: The new-item row, an open item editor, and the "Add Item" button share one slot below the pool. How: This stacks them in a spaced column. */
 
 
 	display        : flex;
