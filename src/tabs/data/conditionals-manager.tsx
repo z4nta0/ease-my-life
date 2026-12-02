@@ -383,9 +383,10 @@ type CmcProTyp = { actStoObj : ActStoTyp, staAppObj : StaAppTyp }; // What: Cond
  * @summary
  * Lists every conditional as a collapsible card whose body is ConEdiCom. Edits
  * stay in a draft until "Save" (updConFun) or the row's chevron keeps them. A
- * brand-new conditional is held locally (not written to the store) until "Save",
- * so a reload or tab-switch mid-create discards it, mirroring the "nothing
- * committed until Save" contract of TabDatCom's own new-picker draft flow.
+ * brand-new conditional is held locally (not written to the store) until
+ * "Save", so a reload or tab-switch mid-create discards it, mirroring the
+ * "nothing committed until Save" contract of TabDatCom's own new-picker draft
+ * flow.
  * Delete detaches the conditional from any pickers that reference it, which
  * the store's delConFun handles.
  *

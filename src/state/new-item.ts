@@ -98,7 +98,7 @@ function buiIteFun ( curPicObj : Pick< PicRcdTyp, 'id' > & Partial< PicRcdTyp >,
 
 
 
-	const newIteObj : IteRcdTyp = { // What: New Item Object. Why: This is the actual item being added, in state.items' own shape. How: This bundles an ID, a never-picked item's starting fields, the de-duplicated name, pickerId, the resolved weight and value, and (for ease modes) a fresh drift band.
+	const newIteObj : IteRcdTyp = { // What: New Item Object. Why: This is the actual item being added, in state.items' own shape. How: This bundles an ID, a never-picked item's starting fields, the de-duplicated name, pickerId, the resolved weight, and value, and (for ease modes) a fresh drift band.
 
 
 		id         : optIdeStr || ranIdeFun( 'it_' ),                                          // What: ID. Why: Every item needs a stable ID. How: This uses optIdeStr when given, else mints a random 'it_' ID.

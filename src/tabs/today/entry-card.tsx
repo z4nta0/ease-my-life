@@ -7,7 +7,7 @@ import cssModObj from './entry-card.module.css'; // What: CSS Module Object. Why
 import React     from 'react';                   // What: React. Why: EntCarCom is built directly on React's own APIs. How: This is used directly (React.Fragment) instead of importing individual named hooks.
 
 
-import { IcoSvgCom   } from '../../ui/icon.tsx';                   // What: Icon SVG Component. Why: The card's check, grip and action buttons show small glyphs. How: This is rendered inside those controls.
+import { IcoSvgCom   } from '../../ui/icon.tsx';                   // What: Icon SVG Component. Why: The card's check, grip, and action buttons show small glyphs. How: This is rendered inside those controls.
 import { InfTipCom   } from '../../ui/info-tip.tsx';               // What: Info Tip Component. Why: Disabled actions and several card states need an inline explanation. How: This wraps those controls with their explanatory tips.
 import { ONB_CHE_OBJ } from '../../state/onboarding-checklist.ts'; // What: Onboarding Checklist Object. Why: A tutorial card needs attention while no real picker exists yet. How: This is called via ONB_CHE_OBJ.reaPicFun.
 import { ONB_PCT_OBJ } from '../../state/onboarding-seed-data.ts'; // What: Onboarding Picker-Card-Time Object. Why: A sample picker's tutorial card shows an estimated time. How: This is looked up by the card's picker ID.
@@ -28,7 +28,7 @@ import type { TodRowTyp } from './group-entries.ts';       // What: Today Row Ty
  * @summary
  * One row in the Today list: a real picked item, a mini-tour launcher card, a
  * day-off card, or a charging card, chosen by the entry's kind. It carries the
- * row's done toggle, Re-roll and Skip actions, Edit Mode grip, and an Edit
+ * row's done toggle, Re-roll, and Skip actions, Edit Mode grip, and an Edit
  * toggle with its inline name field.
  *
  * Sections:

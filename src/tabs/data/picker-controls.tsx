@@ -1436,7 +1436,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 								>{ /* What: Setting Sub Span Element. Why: The row needs a live one-line summary of the exact configured schedule, cross-faded via its own composite key. How: This computes and returns the matching summary JSX for the picker's current cadence/anchor fields. */ }
 
 
-									{ ( () => { // What: Cadence Summary Function. Why: The summary depends on cadence, anchor and date mode, which is too much branching for one inline expression. How: This immediately invokes an arrow function that returns the matching phrase.
+									{ ( () => { // What: Cadence Summary Function. Why: The summary depends on cadence, anchor, and date mode, which is too much branching for one inline expression. How: This immediately invokes an arrow function that returns the matching phrase.
 
 
 										const curCadStr = draPicObj.cadence || 'daily';                            // What: Current Cadence String. Why: Every branch below needs the picker's own resolved cadence. How: This reads draPicObj.cadence, defaulting to 'daily'.
@@ -1466,7 +1466,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 										return isaNthBoo // What: Yearly Branch Return. Why: The only remaining cadence is yearly, which also reads differently anchored to a date vs. an nth weekday. How: This returns one of 2 summaries based on isaNthBoo.
-											? <>surfaces once a year, <strong>on the { ordSufFun( draPicObj.nthOrdinal ?? 1 ) } { DAY_FUL_ARR[ draPicObj.nthWeekday ?? 0 ] } of { MON_FUL_ARR[ ( draPicObj.anchorMonth ?? 1 ) - 1 ] }</strong>{ taiEndStr }</> // What: Nth-Weekday Yearly Phrase. Why: An nth-weekday anchor names its ordinal, weekday and month, e.g. "the 2nd Tuesday of June". How: This reads nthOrdinal, nthWeekday and anchorMonth.
+											? <>surfaces once a year, <strong>on the { ordSufFun( draPicObj.nthOrdinal ?? 1 ) } { DAY_FUL_ARR[ draPicObj.nthWeekday ?? 0 ] } of { MON_FUL_ARR[ ( draPicObj.anchorMonth ?? 1 ) - 1 ] }</strong>{ taiEndStr }</> // What: Nth-Weekday Yearly Phrase. Why: An nth-weekday anchor names its ordinal, weekday, and month, e.g. "the 2nd Tuesday of June". How: This reads nthOrdinal, nthWeekday, and anchorMonth.
 											: <>surfaces once a year, <strong>on { MON_FUL_ARR[ ( draPicObj.anchorMonth ?? 1 ) - 1 ] } { ordSufFun( draPicObj.anchorDay ?? 1 ) }</strong>{ taiEndStr }</>;                                                     // What: Date Yearly Phrase. Why: A date anchor names its month and day, e.g. "June 15th". How: This reads anchorMonth and anchorDay.
 
 

@@ -3376,7 +3376,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	 *
 	 * @summary
 	 * The single dispatcher behind every launcher card's Play button and row
-	 * click. Picker, page and app-feature tours are started at the app level
+	 * click. Picker, page, and app-feature tours are started at the app level
 	 * through their own props; a reminder mini-tour is staged locally on this
 	 * tab instead.
 	 *

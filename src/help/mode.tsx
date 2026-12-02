@@ -11,7 +11,7 @@ import { badRecFun    } from './geometry.ts';      // What: Badge Rect Function.
 import { claPadFun    } from './geometry.ts';      // What: Clamp Pad Function. Why: A highlight's padding must not spill past nearby app chrome. How: This is called once per highlighted target.
 import { cliChrFun    } from './geometry.ts';      // What: Clip Chrome Function. Why: A highlight must not paint over fixed app chrome above it. How: This is called once per highlighted target.
 import { cliHorFun    } from './geometry.ts';      // What: Clip Horizontal Function. Why: A highlight inside a horizontal scroller must stop at the scroller's own visible edges. How: This is called once per matched element of a mulBoo item.
-import { createPortal } from 'react-dom';          // What: Create Portal. Why: The dim layer, highlight spots, badges and the open tip must render into <body> so they clamp to the viewport instead of being clipped by an ancestor's own overflow. How: This is called with HelOveCom's own JSX and document.body inside its return.
+import { createPortal } from 'react-dom';          // What: Create Portal. Why: The dim layer, highlight spots, badges, and the open tip must render into <body> so they clamp to the viewport instead of being clipped by an ancestor's own overflow. How: This is called with HelOveCom's own JSX and document.body inside its return.
 import { detEdgFun    } from './geometry.ts';      // What: Detect Edge Function. Why: The tab bar's own clipped edge depends on its placement, so its side is detected from its rect. How: This is called for each chrome item whose side is 'auto'.
 import { finTarFun    } from './geometry.ts';      // What: Find Targets Function. Why: Each help item names its target by selector, which may match several elements. How: This is called once per help item.
 import { HelTipCom    } from './tooltip.tsx';      // What: Help Tip Component. Why: A clicked badge reveals its own target's tip. How: This is rendered once for the open help item, given its target rect and item.
@@ -75,7 +75,7 @@ import type { ShaRadTyp } from './geometry.ts';     // What: Shape Radius Type. 
 const NAV_TAB_ARR = [ // What: Nav Tab Array. Why: The shared nav tip describes each of the 5 tabs in the same icon/label/description form. How: NAV_HEL_OBJ's own bodEle maps every row to one navIteDiv block.
 
 
-	{ // What: Today Tab Row. Why: This describes the Today tab inside the shared nav tip. How: The map below renders its icon, label and description.
+	{ // What: Today Tab Row. Why: This describes the Today tab inside the shared nav tip. How: The map below renders its icon, label, and description.
 
 
 		icoStr : 'today',
@@ -86,7 +86,7 @@ const NAV_TAB_ARR = [ // What: Nav Tab Array. Why: The shared nav tip describes 
 
 	},
 
-	{ // What: Pickers Tab Row. Why: This describes the Pickers tab inside the shared nav tip. How: The map below renders its icon, label and description.
+	{ // What: Pickers Tab Row. Why: This describes the Pickers tab inside the shared nav tip. How: The map below renders its icon, label, and description.
 
 
 		icoStr : 'picker',
@@ -97,7 +97,7 @@ const NAV_TAB_ARR = [ // What: Nav Tab Array. Why: The shared nav tip describes 
 
 	},
 
-	{ // What: Stats Tab Row. Why: This describes the Stats tab inside the shared nav tip. How: The map below renders its icon, label and description.
+	{ // What: Stats Tab Row. Why: This describes the Stats tab inside the shared nav tip. How: The map below renders its icon, label, and description.
 
 
 		icoStr : 'stats',
@@ -108,7 +108,7 @@ const NAV_TAB_ARR = [ // What: Nav Tab Array. Why: The shared nav tip describes 
 
 	},
 
-	{ // What: Data Tab Row. Why: This describes the Data tab inside the shared nav tip. How: The map below renders its icon, label and description.
+	{ // What: Data Tab Row. Why: This describes the Data tab inside the shared nav tip. How: The map below renders its icon, label, and description.
 
 
 		icoStr : 'data',
@@ -119,7 +119,7 @@ const NAV_TAB_ARR = [ // What: Nav Tab Array. Why: The shared nav tip describes 
 
 	},
 
-	{ // What: Settings Tab Row. Why: This describes the Settings tab inside the shared nav tip. How: The map below renders its icon, label and description.
+	{ // What: Settings Tab Row. Why: This describes the Settings tab inside the shared nav tip. How: The map below renders its icon, label, and description.
 
 
 		icoStr : 'settings',
@@ -423,7 +423,7 @@ function HelOveCom ( { actModBoo, helIteArr, onCloAllFun } : HocProTyp ) : React
 
 
 
-				return { // What: Chrome Item Return. Why: cliChrFun reads every one of these fields per chrome item. How: This carries the element, rect and selector through, resolving the side.
+				return { // What: Chrome Item Return. Why: cliChrFun reads every one of these fields per chrome item. How: This carries the element, rect, and selector through, resolving the side.
 
 
 					chrDomEle, // What: Chrome DOM Element. Why: cliChrFun checks whether a target sits inside this element. How: This passes the matched element through unchanged.
@@ -517,7 +517,7 @@ function HelOveCom ( { actModBoo, helIteArr, onCloAllFun } : HocProTyp ) : React
 						shaObj : shaRadObj, // What: Shape Object. Why: The mask and spot round their corners from this. How: This is the radius pair shaRadFun returned.
 						width  : eleWidNum, // What: Width Value. Why: The mask and spot size themselves from this. How: This is the element's own final width.
 
-						...padSurObj // What: Pad Surviving Spread. Why: The mask, spot and badge read each side's own surviving pad. How: This spreads claPadFun's own four pad fields in last, none of which overlap the keys above.
+						...padSurObj // What: Pad Surviving Spread. Why: The mask, spot, and badge read each side's own surviving pad. How: This spreads claPadFun's own four pad fields in last, none of which overlap the keys above.
 
 
 					};
@@ -604,7 +604,7 @@ function HelOveCom ( { actModBoo, helIteArr, onCloAllFun } : HocProTyp ) : React
 				shaObj    : shaRadObj, // What: Shape Object. Why: The mask and spot round their corners from this. How: This is the radius pair resolved above.
 				tipWidNum : tipWidNum, // What: Tip Width Number. Why: HelTipCom sizes a mtwBoo tip to this width. How: This is the mwsStr width resolved above.
 
-				...padSurObj // What: Pad Surviving Spread. Why: The mask, spot and badge read each side's own surviving pad. How: This spreads claPadFun's own four pad fields in last, none of which overlap the keys above.
+				...padSurObj // What: Pad Surviving Spread. Why: The mask, spot, and badge read each side's own surviving pad. How: This spreads claPadFun's own four pad fields in last, none of which overlap the keys above.
 
 
 			};

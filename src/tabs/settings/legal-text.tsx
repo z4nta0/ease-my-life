@@ -38,7 +38,7 @@ import React from 'react'; // What: React. Why: Both documents are React compone
  *
  * @summary
  * Renders the Privacy Policy's own body copy (a title, a run of
- * sections, subsections, paragraphs and lists) as a React.Fragment, so
+ * sections, subsections, paragraphs, and lists) as a React.Fragment, so
  * the Settings modal and the standalone /privacy page can each drop it into
  * a body of their own.
  *
@@ -101,7 +101,7 @@ function PriPolCom () : React.JSX.Element {
 				<li>{ /* What: Body List Item Element. Why: This is one entry in the body list above it. How: This renders as a plain li, styled by the prose rules of whatever container it renders into. */ }
 
 
-					<p><strong>Affiliate</strong>{ /* What: Term Label Strong Element. Why: This bolds the defined term at the start of its own definition entry. How: This wraps the term text in a native strong tag for visual emphasis. */ } means an entity that controls, is controlled by, or is under common control with a party, where “control” means ownership of 50% or more of the shares, equity interest or other securities entitled to vote for election of directors or other managing authority.</p>{ /* What: Bolded Lead-In Paragraph Element. Why: This pairs a bolded lead-in term or phrase with the rest of its own sentence, as one entry in the list above it. How: This wraps the lead-in text in a strong element (rendered beside it) followed by the entry's own continuing text. */ }
+					<p><strong>Affiliate</strong>{ /* What: Term Label Strong Element. Why: This bolds the defined term at the start of its own definition entry. How: This wraps the term text in a native strong tag for visual emphasis. */ } means an entity that controls, is controlled by, or is under common control with a party, where “control” means ownership of 50% or more of the shares, equity interest, or other securities entitled to vote for election of directors or other managing authority.</p>{ /* What: Bolded Lead-In Paragraph Element. Why: This pairs a bolded lead-in term or phrase with the rest of its own sentence, as one entry in the list above it. How: This wraps the lead-in text in a strong element (rendered beside it) followed by the entry's own continuing text. */ }
 
 
 				</li>
@@ -109,7 +109,7 @@ function PriPolCom () : React.JSX.Element {
 				<li>{ /* What: Body List Item Element. Why: This is one entry in the body list above it. How: This renders as a plain li, styled by the prose rules of whatever container it renders into. */ }
 
 
-					<p><strong>Company</strong>{ /* What: Term Label Strong Element. Why: This bolds the defined term at the start of its own definition entry. How: This wraps the term text in a native strong tag for visual emphasis. */ } (referred to as either “the Company”, “We”, “Us” or “Our” in this Privacy Policy) refers to Ease My Life.</p>{ /* What: Bolded Lead-In Paragraph Element. Why: This pairs a bolded lead-in term or phrase with the rest of its own sentence, as one entry in the list above it. How: This wraps the lead-in text in a strong element (rendered beside it) followed by the entry's own continuing text. */ }
+					<p><strong>Company</strong>{ /* What: Term Label Strong Element. Why: This bolds the defined term at the start of its own definition entry. How: This wraps the term text in a native strong tag for visual emphasis. */ } (referred to as either “the Company”, “We”, “Us”, or “Our” in this Privacy Policy) refers to Ease My Life.</p>{ /* What: Bolded Lead-In Paragraph Element. Why: This pairs a bolded lead-in term or phrase with the rest of its own sentence, as one entry in the list above it. How: This wraps the lead-in text in a strong element (rendered beside it) followed by the entry's own continuing text. */ }
 
 
 				</li>
@@ -125,7 +125,7 @@ function PriPolCom () : React.JSX.Element {
 				<li>{ /* What: Body List Item Element. Why: This is one entry in the body list above it. How: This renders as a plain li, styled by the prose rules of whatever container it renders into. */ }
 
 
-					<p><strong>Device</strong>{ /* What: Term Label Strong Element. Why: This bolds the defined term at the start of its own definition entry. How: This wraps the term text in a native strong tag for visual emphasis. */ } means any device that can access the Service, such as a computer, a cell phone or a digital tablet.</p>{ /* What: Bolded Lead-In Paragraph Element. Why: This pairs a bolded lead-in term or phrase with the rest of its own sentence, as one entry in the list above it. How: This wraps the lead-in text in a strong element (rendered beside it) followed by the entry's own continuing text. */ }
+					<p><strong>Device</strong>{ /* What: Term Label Strong Element. Why: This bolds the defined term at the start of its own definition entry. How: This wraps the term text in a native strong tag for visual emphasis. */ } means any device that can access the Service, such as a computer, a cell phone, or a digital tablet.</p>{ /* What: Bolded Lead-In Paragraph Element. Why: This pairs a bolded lead-in term or phrase with the rest of its own sentence, as one entry in the list above it. How: This wraps the lead-in text in a strong element (rendered beside it) followed by the entry's own continuing text. */ }
 
 
 				</li>
@@ -400,7 +400,7 @@ function PriPolCom () : React.JSX.Element {
  *
  * @summary
  * Renders the Terms of Service's own body copy (a title, a run of
- * sections, subsections, paragraphs and lists) as a React.Fragment, so
+ * sections, subsections, paragraphs, and lists) as a React.Fragment, so
  * the Settings modal and the standalone /terms page can each drop it into a
  * body of their own.
  *
@@ -449,7 +449,7 @@ function TerSerCom () : React.JSX.Element {
 				<li>{ /* What: Body List Item Element. Why: This is one entry in the body list above it. How: This renders as a plain li, styled by the prose rules of whatever container it renders into. */ }
 
 
-					<p><strong>Affiliate</strong>{ /* What: Term Label Strong Element. Why: This bolds the defined term at the start of its own definition entry. How: This wraps the term text in a native strong tag for visual emphasis. */ } means an entity that controls, is controlled by, or is under common control with a party, where “control” means ownership of 50% or more of the shares, equity interest or other securities entitled to vote for election of directors or other managing authority.</p>{ /* What: Bolded Lead-In Paragraph Element. Why: This pairs a bolded lead-in term or phrase with the rest of its own sentence, as one entry in the list above it. How: This wraps the lead-in text in a strong element (rendered beside it) followed by the entry's own continuing text. */ }
+					<p><strong>Affiliate</strong>{ /* What: Term Label Strong Element. Why: This bolds the defined term at the start of its own definition entry. How: This wraps the term text in a native strong tag for visual emphasis. */ } means an entity that controls, is controlled by, or is under common control with a party, where “control” means ownership of 50% or more of the shares, equity interest, or other securities entitled to vote for election of directors or other managing authority.</p>{ /* What: Bolded Lead-In Paragraph Element. Why: This pairs a bolded lead-in term or phrase with the rest of its own sentence, as one entry in the list above it. How: This wraps the lead-in text in a strong element (rendered beside it) followed by the entry's own continuing text. */ }
 
 
 				</li>
@@ -465,7 +465,7 @@ function TerSerCom () : React.JSX.Element {
 				<li>{ /* What: Body List Item Element. Why: This is one entry in the body list above it. How: This renders as a plain li, styled by the prose rules of whatever container it renders into. */ }
 
 
-					<p><strong>Company</strong>{ /* What: Term Label Strong Element. Why: This bolds the defined term at the start of its own definition entry. How: This wraps the term text in a native strong tag for visual emphasis. */ } (referred to as either “the Company”, “We”, “Us” or “Our” in these Terms of Service) refers to Ease My Life.</p>{ /* What: Bolded Lead-In Paragraph Element. Why: This pairs a bolded lead-in term or phrase with the rest of its own sentence, as one entry in the list above it. How: This wraps the lead-in text in a strong element (rendered beside it) followed by the entry's own continuing text. */ }
+					<p><strong>Company</strong>{ /* What: Term Label Strong Element. Why: This bolds the defined term at the start of its own definition entry. How: This wraps the term text in a native strong tag for visual emphasis. */ } (referred to as either “the Company”, “We”, “Us”, or “Our” in these Terms of Service) refers to Ease My Life.</p>{ /* What: Bolded Lead-In Paragraph Element. Why: This pairs a bolded lead-in term or phrase with the rest of its own sentence, as one entry in the list above it. How: This wraps the lead-in text in a strong element (rendered beside it) followed by the entry's own continuing text. */ }
 
 
 				</li>
@@ -473,7 +473,7 @@ function TerSerCom () : React.JSX.Element {
 				<li>{ /* What: Body List Item Element. Why: This is one entry in the body list above it. How: This renders as a plain li, styled by the prose rules of whatever container it renders into. */ }
 
 
-					<p><strong>Device</strong>{ /* What: Term Label Strong Element. Why: This bolds the defined term at the start of its own definition entry. How: This wraps the term text in a native strong tag for visual emphasis. */ } means any device that can access the Service, such as a computer, a cell phone or a digital tablet.</p>{ /* What: Bolded Lead-In Paragraph Element. Why: This pairs a bolded lead-in term or phrase with the rest of its own sentence, as one entry in the list above it. How: This wraps the lead-in text in a strong element (rendered beside it) followed by the entry's own continuing text. */ }
+					<p><strong>Device</strong>{ /* What: Term Label Strong Element. Why: This bolds the defined term at the start of its own definition entry. How: This wraps the term text in a native strong tag for visual emphasis. */ } means any device that can access the Service, such as a computer, a cell phone, or a digital tablet.</p>{ /* What: Bolded Lead-In Paragraph Element. Why: This pairs a bolded lead-in term or phrase with the rest of its own sentence, as one entry in the list above it. How: This wraps the lead-in text in a strong element (rendered beside it) followed by the entry's own continuing text. */ }
 
 
 				</li>
@@ -501,7 +501,7 @@ function TerSerCom () : React.JSX.Element {
 				<li>{ /* What: Body List Item Element. Why: This is one entry in the body list above it. How: This renders as a plain li, styled by the prose rules of whatever container it renders into. */ }
 
 
-					<p><strong>Third-Party Social Media Service</strong>{ /* What: Term Label Strong Element. Why: This bolds the defined term at the start of its own definition entry. How: This wraps the term text in a native strong tag for visual emphasis. */ } means any services or content (including data, information, products or services) provided by a third party that is displayed, included, made available, or linked to through the Service.</p>{ /* What: Bolded Lead-In Paragraph Element. Why: This pairs a bolded lead-in term or phrase with the rest of its own sentence, as one entry in the list above it. How: This wraps the lead-in text in a strong element (rendered beside it) followed by the entry's own continuing text. */ }
+					<p><strong>Third-Party Social Media Service</strong>{ /* What: Term Label Strong Element. Why: This bolds the defined term at the start of its own definition entry. How: This wraps the term text in a native strong tag for visual emphasis. */ } means any services or content (including data, information, products, or services) provided by a third party that is displayed, included, made available, or linked to through the Service.</p>{ /* What: Bolded Lead-In Paragraph Element. Why: This pairs a bolded lead-in term or phrase with the rest of its own sentence, as one entry in the list above it. How: This wraps the lead-in text in a strong element (rendered beside it) followed by the entry's own continuing text. */ }
 
 
 				</li>

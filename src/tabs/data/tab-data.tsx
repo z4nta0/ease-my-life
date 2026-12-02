@@ -11,7 +11,7 @@ import { buiIteFun    } from '../../state/new-item.ts';             // What: Bui
 import { CAD_NAM_OBJ  } from '../../core/cadence.ts';               // What: Cadence Namespace Object. Why: A draft picker's cadence defaults and an ease item's unit word come from the shared cadence helpers. How: This is called when a draft picker starts and when an ease item's summary is built.
 import { clePicFun    } from '../../help/sample-data.ts';           // What: Clear Pickers Function. Why: Help mode's disposable sample pickers must not survive past the help session or this tab unmounting. How: This is called whenever helOpeBoo turns off and on TabDatCom's own unmount cleanup.
 import { cleTasFun    } from '../../help/sample-data.ts';           // What: Clear Tasks Function. Why: Help mode's disposable sample reminders must not survive past the help session or this tab unmounting. How: This is called whenever helOpeBoo turns off and on TabDatCom's own unmount cleanup.
-import { ColDisCom    } from '../../ui/collapse.tsx';               // What: Collapse Disclosure Component. Why: Picker cards, their Controls and Items disclosures, and item rows share the same collapse-height animation. How: This wraps each of those bodies, driven by the matching open boolean.
+import { ColDisCom    } from '../../ui/collapse.tsx';               // What: Collapse Disclosure Component. Why: Picker cards, their Controls, and Items disclosures, and item rows share the same collapse-height animation. How: This wraps each of those bodies, driven by the matching open boolean.
 import { colMapFun    } from '../../state/store.ts';                // What: Collapsed Map Function. Why: The saved section collapse state may be missing on an old save. How: This is called with the app state to read the collapse map, empty when there is none.
 import { ConManCom    } from './conditionals-manager.tsx';          // What: Conditionals Manager Component. Why: The Data tab lists every conditional in its own section among the picker cards. How: This is rendered once in TabDatCom whenever the Conditionals scope is shown.
 import { DAT_HEL_ARR  } from '../../help/data-catalog.tsx';         // What: Data Help Array. Why: Help mode needs this tab's own catalog of labeled elements to badge. How: This is passed straight through to HelOveCom's own helIteArr prop.
@@ -1121,7 +1121,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 
 
-	const visPicArr = React.useMemo( () => allPicArr.filter( ( picCurObj ) => { // What: Visible Picker Array. Why: The Show row and every section below need pickers already narrowed by every active filter. How: This filters allPicArr by hidden state and the Group, Conditionals and Type filters together.
+	const visPicArr = React.useMemo( () => allPicArr.filter( ( picCurObj ) => { // What: Visible Picker Array. Why: The Show row and every section below need pickers already narrowed by every active filter. How: This filters allPicArr by hidden state and the Group, Conditionals, and Type filters together.
 
 
 		const conMatBoo = filConStr === 'all' || picCurObj.conditionalId === filConStr; // What: Conditional Match Boolean. Why: The Conditionals filter narrows by attached conditional. How: This passes every picker while it's 'all', otherwise only a matching conditionalId.

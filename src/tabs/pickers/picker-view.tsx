@@ -235,7 +235,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 	 * @summary
 	 * Sends one pool item straight to Today with the same consequence as a
 	 * natural pick: it runs the pick engine forced onto this exact item,
-	 * stages the identical pending drift, weight and pick-count change on a
+	 * stages the identical pending drift, weight, and pick-count change on a
 	 * new Today entry through addEntFun, and flags the row for its Sent
 	 * confirmation. Ease-down replaces the picker's single Today entry, while
 	 * every other mode adds one.
@@ -310,7 +310,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 	 *
 	 * @summary
 	 * Saves the new-item draft as a real item: it creates the item through
-	 * addIteFun, patches in the vacation, weight and ease fields the draft
+	 * addIteFun, patches in the vacation, weight, and ease fields the draft
 	 * editor changed, moves the new item to the end of the pool, and flags it
 	 * for its insert animation.
 	 *

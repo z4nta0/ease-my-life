@@ -400,7 +400,7 @@ function iteSubFun ( picRcdObj : PicRcdTyp, iteRcdObj : IteRcdTyp, booValNum : n
 
 
 
-		return `range ${ sooDayNum }–${ latDayNum } ${ uniWorStr }`; // What: Ease Range Return. Why: The caller needs the final range string back. How: This joins sooDayNum, latDayNum and uniWorStr with an en dash between the two numbers.
+		return `range ${ sooDayNum }–${ latDayNum } ${ uniWorStr }`; // What: Ease Range Return. Why: The caller needs the final range string back. How: This joins sooDayNum, latDayNum, and uniWorStr with an en dash between the two numbers.
 
 
 	}
@@ -950,7 +950,7 @@ function ValCelCom ( { aftValNum, genValNum, hasValBoo, offValNum = 0 } : VccPro
 	return (
 
 
-		<React.Fragment>{ /* What: Value Cells Fragment. Why: This row's own 3 real value cells share no wrapping DOM element. How: This renders the at-generation, delta and after cells in order. */ }
+		<React.Fragment>{ /* What: Value Cells Fragment. Why: This row's own 3 real value cells share no wrapping DOM element. How: This renders the at-generation, delta, and after cells in order. */ }
 
 
 			<span
@@ -1074,14 +1074,14 @@ function ConSecCom ( { picGroArr, staAppObj } : CncProTyp ) : React.JSX.Element 
 						<React.Fragment key={ conRcdObj.id }>{ /* What: Conditional Row Fragment. Why: The row itself and its own affected-pickers strip are siblings, not nested. How: This groups the conRowDiv row and the conAffDiv strip below without an extra wrapping element. */ }
 
 
-							<div className={ cssModObj.conRowDiv }>{ /* What: Conditional Row Div Element. Why: This is one conditional's own full row, spanning name/subline, value cells and its own triggered pill. How: This renders the name/mode span, ValCelCom, and the triggered pill below. */ }
+							<div className={ cssModObj.conRowDiv }>{ /* What: Conditional Row Div Element. Why: This is one conditional's own full row, spanning name/subline, value cells, and its own triggered pill. How: This renders the name/mode span, ValCelCom, and the triggered pill below. */ }
 
 
 								<span
 									className={ cssModObj.rowFirSpa }
 
 									data-element-name-hook='logIteSpa'
-								>{ /* What: Row First Span Element. Why: This groups the conditional's own name, mode pill and subline together. How: This renders conRcdObj's own name/mode row plus its computed subline below. Its data-element-name-hook is read by help mode. */ }
+								>{ /* What: Row First Span Element. Why: This groups the conditional's own name, mode pill, and subline together. How: This renders conRcdObj's own name/mode row plus its computed subline below. Its data-element-name-hook is read by help mode. */ }
 
 
 									<span className={ cssModObj.namRowSpa }>{ /* What: Name Row Span Element. Why: The name and mode pill sit side by side on their own row above the subline. How: This renders conRcdObj's own name plus its modLabStr pill. */ }
@@ -1400,7 +1400,7 @@ function PicBloCom ( { dayKeyStr, isaSupBoo, picRcdObj, staAppObj } : PlcProTyp 
 
 
 
-					{ picIteArr.map( ( iteRcdObj ) => { // What: Item Row Map Callback. Why: One row is needed per item in picIteArr. How: This builds each row's own flags, done state and value-mode check before returning its JSX below.
+					{ picIteArr.map( ( iteRcdObj ) => { // What: Item Row Map Callback. Why: One row is needed per item in picIteArr. How: This builds each row's own flags, done state, and value-mode check before returning its JSX below.
 
 
 						const iteFlaObj = iteFlaMap.get( iteRcdObj.id );                      // What: Item Flags Object. Why: This row's own status chips and done state both read from the same flags object. How: This reads iteFlaMap's own entry for iteRcdObj's own ID.
@@ -1419,7 +1419,7 @@ function PicBloCom ( { dayKeyStr, isaSupBoo, picRcdObj, staAppObj } : PlcProTyp 
 
 								data-row-done-active={ iteDonBoo || undefined } // What: Row Done Active Attribute. Why: A completed item's row reads green. How: This sets the presence-only attribute while iteDonBoo is true.
 								data-row-vacation-active={ iteRcdObj.vacation || undefined } // What: Row Vacation Active Attribute. Why: An item on vacation reads quieter. How: This sets the presence-only attribute while the item is on vacation.
-							>{ /* What: Table Row Div Element. Why: This is one item's own full row, spanning name/subline, value cells and status. How: This marks itself with data-row-done-active/data-row-vacation-active from iteDonBoo/iteRcdObj.vacation. */ }
+							>{ /* What: Table Row Div Element. Why: This is one item's own full row, spanning name/subline, value cells, and status. How: This marks itself with data-row-done-active/data-row-vacation-active from iteDonBoo/iteRcdObj.vacation. */ }
 
 
 								<span
@@ -1956,11 +1956,11 @@ function RemLogCom ( { onCloLogFun, staAppObj } : RlcProTyp ) : React.JSX.Elemen
 
 
 
-		return { // What: Reminder Row Return. Why: The render below destructures exactly these 4 fields per row. How: This bundles curTasObj with its own status, due label and schedule summary.
+		return { // What: Reminder Row Return. Why: The render below destructures exactly these 4 fields per row. How: This bundles curTasObj with its own status, due label, and schedule summary.
 
 
 			dueLabStr : dueLabStr,                         // What: Due Label String. Why: A not-yet-due row shows when it next appears. How: This is the forDueFun label, or null.
-			rowStaStr : rowStaStr,                         // What: Row Status String. Why: The row's own status decides its pill and class. How: This is one of done, due, skip or notdue.
+			rowStaStr : rowStaStr,                         // What: Row Status String. Why: The row's own status decides its pill and class. How: This is one of done, due, skip, or notdue.
 			tasRcdObj : curTasObj,                         // What: Task Record Object. Why: The row renders the task's own name and ID. How: This is curTasObj itself.
 			wheSumStr : TAS_NAM_OBJ.sumTasFun( curTasObj ) // What: When Summary String. Why: Every row shows its own schedule in words. How: This calls TAS_NAM_OBJ.sumTasFun for curTasObj.
 

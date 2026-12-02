@@ -21,7 +21,7 @@ import type { TodEntTyp } from '../../core/data-model.ts'; // What: Today Entry 
  *
  * @summary
  * Builds the Today list's grouped structure. groEntFun buckets today's entries
- * (real picks, day-off cards, charging cards and mini-tour launcher cards) by
+ * (real picks, day-off cards, charging cards, and mini-tour launcher cards) by
  * their picker's group in the user's saved group and picker order, and
  * merOrdFun merges a drag-reordered subset back into a fuller saved ordering
  * without disturbing groups or pickers that have no entries today.

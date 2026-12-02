@@ -8,7 +8,7 @@ import { dimCouFun   } from '../utils/date.ts';  // What: Days-In-Month Count Fu
 import { isaIntFun   } from '../utils/guard.ts'; // What: Is-An Integer Function. Why: Saved anchor fields may be missing, and normalizing them needs TypeScript to know a passing value is a number. How: This replaces Number.isInteger in every anchor check.
 import { isoDayFun   } from '../utils/date.ts';  // What: ISO Day Function. Why: Period keys are local-calendar YYYY-MM-DD strings. How: This formats a Date as that key.
 import { MON_ABB_ARR } from '../utils/date.ts';  // What: Month Abbreviation Array. Why: A yearly nth-weekday summary names its month in short form. How: This is indexed by anchorMonth minus 1.
-import { nwmDayFun   } from '../utils/date.ts';  // What: Nth-Weekday-Month Day Function. Why: An nth-weekday cadence needs the day that weekday falls on. How: This is called with a year, month, nth and weekday.
+import { nwmDayFun   } from '../utils/date.ts';  // What: Nth-Weekday-Month Day Function. Why: An nth-weekday cadence needs the day that weekday falls on. How: This is called with a year, month, nth, and weekday.
 import { ordSufFun   } from '../utils/date.ts';  // What: Ordinal Suffix Function. Why: Cadence summaries read days as ordinals like 1st or 22nd. How: This is called with the day number.
 
 
@@ -494,7 +494,7 @@ function fulPerFun ( picCadObj : CadFieTyp, picLogArr : PclRowTyp[] | null | und
 		const picMatBoo = curRowObj.pickerId === picCadObj.id; // What: Picker Match Boolean. Why: Only a row logged for this picker counts toward its own period. How: This is true when curRowObj's own pickerId equals picCadObj's own ID.
 		const rowDonBoo = curRowObj.done;                      // What: Row Done Boolean. Why: A logged pick that was never completed doesn't count as this period's run. How: This reads curRowObj's own done flag.
 
-		const rowMatBoo = picMatBoo && rowDonBoo && datWitBoo; // What: Row Match Boolean. Why: A row only proves this period ran when all 3 checks above hold at once. How: This combines picMatBoo, rowDonBoo and datWitBoo.
+		const rowMatBoo = picMatBoo && rowDonBoo && datWitBoo; // What: Row Match Boolean. Why: A row only proves this period ran when all 3 checks above hold at once. How: This combines picMatBoo, rowDonBoo, and datWitBoo.
 
 
 

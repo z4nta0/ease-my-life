@@ -23,7 +23,7 @@ import type { Page } from '@playwright/test'; // What: Page. Why: The scan helpe
  * axe.spec.ts = Axe Spec
  *
  * @summary
- * Scans every app state, opened editors and forms and open tips included,
+ * Scans every app state, opened editors and forms, and open tips included,
  * with axe-core against WCAG 2.2 A and AA plus axe's best-practice rules, in
  * whichever engine the project runs, every test in parallel, since each opens
  * its own page. A state passes

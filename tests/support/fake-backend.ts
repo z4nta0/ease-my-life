@@ -51,7 +51,7 @@ type FakBacTyp = SynBacTyp & { // What: Fake Backend Type. Why: Tests read what 
 	manDelFun : () => void,             // What: Manifest Delete Function. Why: A test can delete the cloud copy from another device. How: This removes the stored manifest.
 	putIdeArr : string[][],             // What: Put Identifier Array. Why: Tests check which documents a sync uploaded. How: This records the IDs of each committed upload.
 	rejCouObj : { couNum : number },    // What: Reject Count Object. Why: A test can make uploads lose the race. How: This counts how many of the next uploads are refused.
-	verKeySet : Set< string >           // What: Version Key Set. Why: Tests check which stored versions remain after cleanup. How: This holds each stored version's key, the document ID and hash.
+	verKeySet : Set< string >           // What: Version Key Set. Why: Tests check which stored versions remain after cleanup. How: This holds each stored version's key, the document ID, and hash.
 
 
 };

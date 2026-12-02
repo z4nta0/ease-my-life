@@ -568,7 +568,7 @@ function claPadFun ( tarRecObj : EdgRecTyp, padHorNum : number, padVerNum : numb
  *
  * @param chrRecObj - Chrome Rect Object: {@link chrRecObj}
  *
- * @returns Whichever of 'top', 'bottom', 'left' or 'right' chrRecObj sits
+ * @returns Whichever of 'top', 'bottom', 'left', or 'right' chrRecObj sits
  *          closest to.
  *
  * @example
