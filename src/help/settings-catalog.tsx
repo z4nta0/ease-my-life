@@ -83,7 +83,7 @@ const SET_HEL_ARR : HelIteTyp[] = [ // What: Settings Help Array. Why: This is t
 		selStr : '[data-element-name-hook~="setAppSec"] [data-element-name-hook~="setRowDiv"]:has(button[aria-label="System preference"])',
 		titStr : 'System Theme Preference',
 
-		bodEle : <>When on, the app follows your system's own light/dark setting and automatically switches between your chosen light and dark themes (e.g. Ink → Night) whenever your system does. When off, only your manually selected theme below applies.</>
+		bodEle : <>When on, the app follows your system’s own light/dark setting and automatically switches between your chosen light and dark themes (e.g. Ink → Night) whenever your system does. When off, only your manually selected theme below applies.</>
 
 
 	},
@@ -95,7 +95,7 @@ const SET_HEL_ARR : HelIteTyp[] = [ // What: Settings Help Array. Why: This is t
 		selStr : '[data-element-name-hook~="theLigDiv"]',
 		titStr : 'Light Theme',
 
-		bodEle : <>This is where you choose the theme that's used when the app is in light mode. Pick any of the presets, or use the Custom row to mix your own colors. Custom themes will automatically generate a matching dark theme, which you're then free to edit separately.</>
+		bodEle : <>This is where you choose the theme that’s used when the app is in light mode. Pick any of the presets, or use the Custom row to mix your own colors. Custom themes will automatically generate a matching dark theme, which you’re then free to edit separately.</>
 
 
 	},
@@ -109,7 +109,7 @@ const SET_HEL_ARR : HelIteTyp[] = [ // What: Settings Help Array. Why: This is t
 		selStr    : '[data-element-name-hook~="theDarDiv"]',
 		titStr    : 'Dark Theme',
 
-		bodEle : <>This is where you choose the theme that's used when the app is in dark mode. Pick any of the presets, or use the Custom row to mix your own colors. Custom themes will automatically generate a matching light theme, which you're then free to edit separately.</>
+		bodEle : <>This is where you choose the theme that’s used when the app is in dark mode. Pick any of the presets, or use the Custom row to mix your own colors. Custom themes will automatically generate a matching light theme, which you’re then free to edit separately.</>
 
 
 	},
@@ -148,7 +148,7 @@ const SET_HEL_ARR : HelIteTyp[] = [ // What: Settings Help Array. Why: This is t
 		selStr    : '[data-element-name-hook~="setLayDiv"]',
 		titStr    : 'Tab Bar Placement',
 
-		bodEle : <>This controls where the app's main navigation is positioned on screen: a floating bar at the bottom, a sidebar on the left, or a bar along the top.</>
+		bodEle : <>This controls where the app’s main navigation is positioned on screen: a floating bar at the bottom, a sidebar on the left, or a bar along the top.</>
 
 
 	},
@@ -168,7 +168,7 @@ const SET_HEL_ARR : HelIteTyp[] = [ // What: Settings Help Array. Why: This is t
 		selStr    : '[data-element-name-hook~="setDaiSec"] [data-element-name-hook~="setRowDiv"]:has(button[aria-label="Run the Daily generator automatically"])',
 		titStr    : 'Run Generator Automatically',
 
-		bodEle : <>This toggles whether the Daily generator runs on its own each day. When off, you'll need to run it manually using the Regenerate button at the bottom of the Today page.</>
+		bodEle : <>This toggles whether the Daily generator runs on its own each day. When off, you’ll need to run it manually using the Regenerate button at the bottom of the Today page.</>
 
 
 	},
@@ -227,7 +227,7 @@ const SET_HEL_ARR : HelIteTyp[] = [ // What: Settings Help Array. Why: This is t
 		selStr    : '[data-element-name-hook~="holAddDiv"]',
 		titStr    : 'Add Custom Holiday',
 
-		bodEle : <>This lets you add your own custom holiday, like a birthday or anniversary, which pickers will respect if their "Skip on holidays" toggle is turned on.</>
+		bodEle : <>This lets you add your own custom holiday, like a birthday or anniversary, which pickers will respect if their “Skip on holidays” toggle is turned on.</>
 
 
 	},
@@ -286,7 +286,7 @@ const SET_HEL_ARR : HelIteTyp[] = [ // What: Settings Help Array. Why: This is t
 		selStr    : '[data-element-name-hook~="impRowDiv"]',
 		titStr    : 'Import Your Data',
 
-		bodEle : <>This restores your data from a previously exported backup file. Importing a backup <b>replaces all data</b> currently stored in the app, so make sure that's what you want first.</>
+		bodEle : <>This restores your data from a previously exported backup file. Importing a backup <b>replaces all data</b> currently stored in the app, so make sure that’s what you want first.</>
 
 
 	},
@@ -299,7 +299,7 @@ const SET_HEL_ARR : HelIteTyp[] = [ // What: Settings Help Array. Why: This is t
 		selStr    : '[data-element-name-hook~="resRowDiv"]',
 		titStr    : 'Reset All Data',
 
-		bodEle : <>This wipes everything and restores the app to a clean, first-run state. <b>This can't be undone</b>, so export a backup first if there's any chance you'll want this data again.</>
+		bodEle : <>This wipes everything and restores the app to a clean, first-run state. <b>This can’t be undone</b>, so export a backup first if there’s any chance you’ll want this data again.</>
 
 
 	},
@@ -335,7 +335,7 @@ const SET_HEL_ARR : HelIteTyp[] = [ // What: Settings Help Array. Why: This is t
 		selStr : '[data-element-name-hook~="aboInfDiv"]',
 		titStr : 'App Info',
 
-		bodEle : <>This shows the app's current version, along with links to the creator's website and this app's source code on GitHub.</>
+		bodEle : <>This shows the app’s current version, along with links to the creator’s website and this app’s source code on GitHub.</>
 
 
 	},
@@ -347,7 +347,7 @@ const SET_HEL_ARR : HelIteTyp[] = [ // What: Settings Help Array. Why: This is t
 		selStr : '[data-element-name-hook~="supProDiv"]',
 		titStr : 'Support the Project',
 
-		bodEle : <>A way to support the app's development with a one-time tip of any amount through Ko-fi, which opens in a new tab. No account is needed.</>
+		bodEle : <>A way to support the app’s development with a one-time tip of any amount through Ko-fi, which opens in a new tab. No account is needed.</>
 
 
 	},
@@ -371,7 +371,7 @@ const SET_HEL_ARR : HelIteTyp[] = [ // What: Settings Help Array. Why: This is t
 		selStr : '[data-element-name-hook~="supTrgDiv"]',
 		titStr : 'Contact Support',
 
-		bodEle : <>This opens a short form for sending a message directly to the developer. Your app version and browser are attached automatically, so there's no back-and-forth needed to track those down.</>
+		bodEle : <>This opens a short form for sending a message directly to the developer. Your app version and browser are attached automatically, so there’s no back-and-forth needed to track those down.</>
 
 
 	},
@@ -403,7 +403,7 @@ const SET_HEL_ARR : HelIteTyp[] = [ // What: Settings Help Array. Why: This is t
 
 				<p><b>Cancel:</b> This discards your message and closes the form without sending.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
 
-				<p><b>Send:</b> This sends your message. If it can't go through (for example, if you're offline), you'll be shown an email address to reach out to instead, and your message will be kept so you can try again.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
+				<p><b>Send:</b> This sends your message. If it can’t go through (for example, if you’re offline), you’ll be shown an email address to reach out to instead, and your message will be kept so you can try again.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
 
 
 			</>

@@ -226,7 +226,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 		selStr    : '[data-element-name-hook~="conTypDiv"] [data-element-name-hook~="ediRowDiv"]:has([data-element-name-hook~="weiSteDiv"])',
 		titStr    : 'Conditional Trigger Odds',
 
-		bodEle : <>This adjusts the conditional's chance to trigger each time it runs. A higher percentage makes it more likely to trigger and a lower percentage makes it less likely.</>
+		bodEle : <>This adjusts the conditional’s chance to trigger each time it runs. A higher percentage makes it more likely to trigger and a lower percentage makes it less likely.</>
 
 
 	},
@@ -239,7 +239,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 		selStr    : '[data-element-name-hook~="conTypDiv"] [data-element-name-hook~="ediRowDiv"]:has([data-element-name-hook~="booValSpa"])',
 		titStr    : 'Conditional Boost',
 
-		bodEle : <>This is the conditional's current boost, which climbs by a percentage each time it doesn't trigger and resets to 0 the next time it does. A higher boost makes it more likely to trigger.</>
+		bodEle : <>This is the conditional’s current boost, which climbs by a percentage each time it doesn’t trigger and resets to 0 the next time it does. A higher boost makes it more likely to trigger.</>
 
 
 	},
@@ -262,7 +262,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 
 				<p><b>Latest:</b> This controls the maximum number of days that must pass before the conditional is guaranteed to trigger.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
 
-				<p><b>Fill:</b> This will fill the conditional's charge to 100, making it eligible to trigger.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
+				<p><b>Fill:</b> This will fill the conditional’s charge to 100, making it eligible to trigger.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
 
 
 			</>
@@ -291,7 +291,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 
 				<p><b>Longest:</b> This controls the maximum number of days that the conditional can stay triggered before it must stop.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
 
-				<p><b>Refill:</b> This will refill the conditional's charge back to 100, effectively resetting how long it stays triggered.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
+				<p><b>Refill:</b> This will refill the conditional’s charge back to 100, effectively resetting how long it stays triggered.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
 
 
 			</>
@@ -310,7 +310,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 		selStr    : '[data-element-name-hook~="conConDiv"] [data-element-name-hook~="ediRowDiv"]:has([data-element-name-hook~="togSwiBut"])',
 		titStr    : 'Conditional Active Toggle',
 
-		bodEle : <>This toggles whether this conditional is currently active. Turning it off effectively disables the conditional, so its attached picker will always run regardless of the conditional's own trigger state.</>
+		bodEle : <>This toggles whether this conditional is currently active. Turning it off effectively disables the conditional, so its attached picker will always run regardless of the conditional’s own trigger state.</>
 
 
 	},
@@ -524,7 +524,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 			<>{ /* What: Body Fragment. Why: This tip's own body groups several lines as one element. How: This wraps them without adding a wrapper element to the tip. */ }
 
 
-				<p><b>Once:</b> This reminder stays on your todo list every day until you complete it, then it's gone for good.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
+				<p><b>Once:</b> This reminder stays on your todo list every day until you complete it, then it’s gone for good.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
 
 				<p><b>N Days:</b> This reminder will show up on your todo list every N days, counted from the start date that you select below.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
 
@@ -629,7 +629,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 		selStr    : '[data-element-name-hook~="datLisDiv"] > [data-element-name-hook~="datCatSec"][data-picker-row-identifier] [data-element-name-hook~="catBodDiv"] > [data-element-name-hook~="catTogBut"]:nth-of-type(1)',
 		titStr    : 'Picker Controls',
 
-		bodEle : <>Tap this to expand or collapse this picker's settings. This includes its name, its group, how it picks, its conditional gate and when it runs. Collapsed, it shows how many setting options exist.</>
+		bodEle : <>Tap this to expand or collapse this picker’s settings. This includes its name, its group, how it picks, its conditional gate and when it runs. Collapsed, it shows how many setting options exist.</>
 
 
 	},
@@ -643,7 +643,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 		selStr    : '[data-element-name-hook~="datLisDiv"] > [data-element-name-hook~="datCatSec"][data-picker-row-identifier] [data-element-name-hook~="catBodDiv"] > [data-element-name-hook~="catTogBut"]:nth-of-type(2)',
 		titStr    : 'Picker Items',
 
-		bodEle : <>Tap this to expand or collapse this picker's list of items below. Collapsed, it shows how many items are in the picker.</>
+		bodEle : <>Tap this to expand or collapse this picker’s list of items below. Collapsed, it shows how many items are in the picker.</>
 
 
 	},
@@ -669,7 +669,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 		selStr    : '[data-element-name-hook~="basGroDiv"]',
 		titStr    : 'Picker Group',
 
-		bodEle : <>This lets you choose which group this picker belongs to. Groups cluster related pickers together on your todo list, like "Food" or "Chores". You can select an existing group or create a new one.</>
+		bodEle : <>This lets you choose which group this picker belongs to. Groups cluster related pickers together on your todo list, like “Food” or “Chores”. You can select an existing group or create a new one.</>
 
 
 	},
@@ -695,7 +695,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 		selStr    : '[data-element-name-hook~="setLinDiv"]:has(button[aria-label="Attach a conditional"])',
 		titStr    : 'Picker Conditional',
 
-		bodEle : <>This lets you optionally gate this picker behind a conditional. When you attach a conditional, the picker will only run on days determined by that conditional's own rules. For example, it can give you an occasional day off from chores. You can attach any existing conditional below, but if you want to create a new one you will need to use the Conditionals section above.</>
+		bodEle : <>This lets you optionally gate this picker behind a conditional. When you attach a conditional, the picker will only run on days determined by that conditional’s own rules. For example, it can give you an occasional day off from chores. You can attach any existing conditional below, but if you want to create a new one you will need to use the Conditionals section above.</>
 
 
 	},
@@ -708,7 +708,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 		selStr    : '[data-element-name-hook~="conRowDiv"] [data-element-name-hook~="conRaiDiv"]',
 		titStr    : 'Select a Conditional',
 
-		bodEle : <>This lets you select an existing conditional to attach to this picker. If you don't have one yet, create one in the Conditionals section above.</>
+		bodEle : <>This lets you select an existing conditional to attach to this picker. If you don’t have one yet, create one in the Conditionals section above.</>
 
 
 	},
@@ -721,7 +721,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 		selStr    : '[data-element-name-hook~="setLinDiv"]:has(button[aria-label*="daily generator"])',
 		titStr    : 'Daily Generator Toggle',
 
-		bodEle : <>This determines whether the picker will be included in the app's daily auto-generator. When on, this picker's items will be automatically added to your todo list. When off, the picker won't run automatically, but you can still generate a pick manually from the Pickers tab.</>
+		bodEle : <>This determines whether the picker will be included in the app’s daily auto-generator. When on, this picker’s items will be automatically added to your todo list. When off, the picker won’t run automatically, but you can still generate a pick manually from the Pickers tab.</>
 
 
 	},
@@ -740,7 +740,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 			<>{ /* What: Body Fragment. Why: This tip's own body groups several lines as one element. How: This wraps them without adding a wrapper element to the tip. */ }
 
 
-				<p><b>Daily:</b> This is the picker's default cadence. It surfaces every day that it's scheduled to run, exactly like an ordinary picker.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
+				<p><b>Daily:</b> This is the picker’s default cadence. It surfaces every day that it’s scheduled to run, exactly like an ordinary picker.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
 
 				<p><b>Weekly:</b> This surfaces the picker once a week, on whichever weekday you choose below. Once picked, that item stays on your todo list until you mark it as completed, even if that takes more than one day.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
 
@@ -778,7 +778,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 		selStr    : '[data-element-name-hook~="setLinDiv"]:has(button[aria-label="Skip on holidays"])',
 		titStr    : 'Picker Holidays Toggle',
 
-		bodEle : <>This determines whether this picker skips major U.S. holidays. When on, this picker won't run on those days. You can edit which days count as holidays, or add your own, in Settings.</>
+		bodEle : <>This determines whether this picker skips major U.S. holidays. When on, this picker won’t run on those days. You can edit which days count as holidays, or add your own, in Settings.</>
 
 
 	},
@@ -877,7 +877,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 		selStr    : '[data-element-name-hook~="datLisDiv"] [data-element-name-hook~="datCatSec"][data-picker-row-identifier] :is([data-element-name-hook~="rowAddBut"], [data-element-name-hook~="rowAddSpa"])',
 		titStr    : 'Create New Picker Item',
 
-		bodEle : <>This adds a new item to this picker's pool.</>
+		bodEle : <>This adds a new item to this picker’s pool.</>
 
 
 	},
@@ -931,7 +931,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 		selStr    : '[data-element-name-hook~="datLisDiv"] [data-element-name-hook~="datCatSec"][data-picker-row-identifier] [data-element-name-hook~="lisIteDiv"] > :is([data-element-name-hook~="lisRowBut"], [data-element-name-hook~="lisRowDiv"])',
 		titStr    : 'Picker Item',
 
-		bodEle : <>This is one of this picker's items. Tap it to view and edit its settings.</>
+		bodEle : <>This is one of this picker’s items. Tap it to view and edit its settings.</>
 
 
 	},
@@ -980,7 +980,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 
 					<p><b>Latest:</b> This controls the maximum number of { uniWorStr } that the item must wait before becoming eligible to be picked again.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
 
-					<p><b>Fill:</b> This will fill the item's charge to 100, making it eligible to be picked again.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
+					<p><b>Fill:</b> This will fill the item’s charge to 100, making it eligible to be picked again.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
 
 
 				</>
@@ -1019,7 +1019,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 
 					<p><b>Longest:</b> This controls the maximum number of { uniWorStr } that the item must stay as the active pick, after which a new item will be picked.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
 
-					<p><b>Refill:</b> This will refill the item's charge back to 100, effectively resetting its active pick cadence.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
+					<p><b>Refill:</b> This will refill the item’s charge back to 100, effectively resetting its active pick cadence.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
 
 
 				</>
@@ -1041,7 +1041,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 		selStr    : '[data-element-name-hook~="entEdiDiv"] [data-element-name-hook~="ediRowDiv"]:has([data-element-name-hook~="weiSteDiv"])',
 		titStr    : 'Item Weight',
 
-		bodEle : <>This adjusts this item's pick chance relative to the picker's other items. A higher weight makes it more likely to be picked and a lower weight makes it less likely.</>
+		bodEle : <>This adjusts this item’s pick chance relative to the picker’s other items. A higher weight makes it more likely to be picked and a lower weight makes it less likely.</>
 
 
 	},
@@ -1054,7 +1054,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 		selStr    : '[data-element-name-hook~="entEdiDiv"] [data-element-name-hook~="ediRowDiv"]:has([data-element-name-hook~="booValSpa"])',
 		titStr    : 'Item Boost',
 
-		bodEle : <>This is the item's current boost, which climbs by 1 each time it isn't picked and resets to 0 the next time it is. A higher boost makes it more likely to be picked.</>
+		bodEle : <>This is the item’s current boost, which climbs by 1 each time it isn’t picked and resets to 0 the next time it is. A higher boost makes it more likely to be picked.</>
 
 
 	},
@@ -1067,7 +1067,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 		selStr    : '[data-element-name-hook~="entEdiDiv"] [data-element-name-hook~="ediRowDiv"]:has([data-element-name-hook~="togSwiBut"])',
 		titStr    : 'Item Active Toggle',
 
-		bodEle : <>This toggles whether this item is eligible to be picked. Turning it off marks the item inactive, removing it from the picker's pool until it's turned back on.</>
+		bodEle : <>This toggles whether this item is eligible to be picked. Turning it off marks the item inactive, removing it from the picker’s pool until it’s turned back on.</>
 
 
 	},

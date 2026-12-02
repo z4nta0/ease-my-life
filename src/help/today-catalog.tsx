@@ -53,7 +53,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 		shaStr : 'circle',
 		titStr : 'Progress Ring',
 
-		bodEle : <>This tracks your current progress of completed / total tasks for today's todo list. Once filled completely, your Day Streak will increase and the celebration animations will play.</>
+		bodEle : <>This tracks your current progress of completed / total tasks for today’s todo list. Once filled completely, your Day Streak will increase and the celebration animations will play.</>
 
 
 	},
@@ -77,7 +77,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 		selStr : '[data-element-name-hook~="todStkDiv"]',
 		titStr : 'Day Streak',
 
-		bodEle : <>This counts how many days in a row you've completed everything on your todo list. Missing a day resets it back to zero.</>
+		bodEle : <>This counts how many days in a row you’ve completed everything on your todo list. Missing a day resets it back to zero.</>
 
 
 	},
@@ -89,7 +89,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 		selStr : '[data-element-name-hook~="groRaiAsi"] ul',
 		titStr : 'List Navigation',
 
-		bodEle : <>This is the todo list's navigation, allowing you to jump directly to a group's section. Over time your list can grow quite long and this helps to eliminate any long scrolling.</>
+		bodEle : <>This is the todo list’s navigation, allowing you to jump directly to a group’s section. Over time your list can grow quite long and this helps to eliminate any long scrolling.</>
 
 
 	},
@@ -179,7 +179,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 		selStr    : '[data-element-name-hook~="groGriSpa"]',
 		titStr    : 'Reorder Group',
 
-		bodEle : <>While Edit Mode is on, drag this handle to change this group's position in your todo list.</>
+		bodEle : <>While Edit Mode is on, drag this handle to change this group’s position in your todo list.</>
 
 
 	},
@@ -192,7 +192,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 		selStr : '[data-element-name-hook~="carGriSpa"]',
 		titStr : 'Reorder Item',
 
-		bodEle : <>While Edit Mode is on, drag this handle to change this item's position within its group.</>
+		bodEle : <>While Edit Mode is on, drag this handle to change this item’s position within its group.</>
 
 
 	},
@@ -206,7 +206,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 		selStr    : ':is([data-element-name-hook~="groNamBut"], [data-element-name-hook~="groNamInp"])',
 		titStr    : 'Rename Group',
 
-		bodEle : <>While Edit Mode is on, click a group's name to rename it.</>
+		bodEle : <>While Edit Mode is on, click a group’s name to rename it.</>
 
 
 	},
@@ -231,9 +231,9 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 			<>{ /* What: Body Fragment. Why: This tip's own body groups several lines as one element. How: This wraps them without adding a wrapper element to the tip. */ }
 
 
-				<p>When you click this circle, it marks the item as completed and updates the progress ring's completed count. When all items are completed, your Day Streak increases and the celebration animations will play.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
+				<p>When you click this circle, it marks the item as completed and updates the progress ring’s completed count. When all items are completed, your Day Streak increases and the celebration animations will play.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
 
-				<p>For items that belong to a picker with updatable values, marking as complete will also apply updates to all of the pickers' items. Dynamic Weighted items will have their boost value increased or reset to 0. Ease Up and Ease Down items will have their charge values increased or decreased, respectively.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
+				<p>For items that belong to a picker with updatable values, marking as complete will also apply updates to all of the pickers’ items. Dynamic Weighted items will have their boost value increased or reset to 0. Ease Up and Ease Down items will have their charge values increased or decreased, respectively.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
 
 
 			</>
@@ -274,7 +274,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 
 					<div className={ cssModObj.butLabDiv }><IcoSvgCom className={ cssModObj.butLabSvg } icoNamStr='skiEle' sizSteStr='bas' /><b>Skip:</b></div>{ /* What: Button Label Div Element. Why: This pairs an icon with a bold action name inside its own group. How: This is rendered as-is inside the tip. */ }{ /* Vertical Rhythm Base ~= 14.572px */ }
 
-					<p>This button removes this item from your todo list without completing it and updates the progress ring's total count accordingly.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
+					<p>This button removes this item from your todo list without completing it and updates the progress ring’s total count accordingly.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
 
 
 				</div>
@@ -284,7 +284,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 
 					<div className={ cssModObj.butLabDiv }><IcoSvgCom className={ cssModObj.butLabSvg } icoNamStr='ediEle' sizSteStr='bas' /><b>Edit:</b></div>{ /* What: Button Label Div Element. Why: This pairs an icon with a bold action name inside its own group. How: This is rendered as-is inside the tip. */ }{ /* Vertical Rhythm Base ~= 14.572px */ }
 
-					<p>This button adjusts this item's properties. That includes its name, schedule (reminders only), values (pickers only) and active toggle (pickers only).</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
+					<p>This button adjusts this item’s properties. That includes its name, schedule (reminders only), values (pickers only) and active toggle (pickers only).</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
 
 
 				</div>
@@ -317,7 +317,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 
 					<div className={ cssModObj.butLabDiv }><IcoSvgCom className={ cssModObj.butLabSvg } icoNamStr='skiEle' sizSteStr='bas' /><b>Skip:</b></div>{ /* What: Button Label Div Element. Why: This pairs an icon with a bold action name inside its own group. How: This is rendered as-is inside the tip. */ }{ /* Vertical Rhythm Base ~= 14.572px */ }
 
-					<p>This button removes this item from your todo list without completing it and updates the progress ring's total count accordingly.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
+					<p>This button removes this item from your todo list without completing it and updates the progress ring’s total count accordingly.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
 
 
 				</div>
@@ -327,7 +327,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 
 					<div className={ cssModObj.butLabDiv }><IcoSvgCom className={ cssModObj.butLabSvg } icoNamStr='ediEle' sizSteStr='bas' /><b>Edit:</b></div>{ /* What: Button Label Div Element. Why: This pairs an icon with a bold action name inside its own group. How: This is rendered as-is inside the tip. */ }{ /* Vertical Rhythm Base ~= 14.572px */ }
 
-					<p>This button adjusts this item's properties. That includes its name, schedule (reminders only), values (pickers only) and active toggle (pickers only).</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
+					<p>This button adjusts this item’s properties. That includes its name, schedule (reminders only), values (pickers only) and active toggle (pickers only).</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
 
 
 				</div>
@@ -349,7 +349,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 		selStr : '[data-element-name-hook~="daoCarArt"] [data-element-name-hook~="carActDiv"] button',
 		titStr : 'Skip',
 
-		bodEle : <>This button removes this day off from your todo list without completing it and updates the progress ring's total count accordingly. Re-Roll and Edit are disabled for this type of card.</>
+		bodEle : <>This button removes this day off from your todo list without completing it and updates the progress ring’s total count accordingly. Re-Roll and Edit are disabled for this type of card.</>
 
 
 	},
@@ -398,7 +398,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 
 					<p><b>Latest:</b> This controls the maximum number of { uniWorStr } that the item must wait before becoming eligible to be picked again.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
 
-					<p><b>Fill:</b> This will fill the item's charge to 100, making it eligible to be picked again.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
+					<p><b>Fill:</b> This will fill the item’s charge to 100, making it eligible to be picked again.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
 
 
 				</>
@@ -437,7 +437,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 
 					<p><b>Longest:</b> This controls the maximum number of { uniWorStr } that the item must stay as the active pick, after which a new item will be picked.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
 
-					<p><b>Refill:</b> This will refill the item's charge back to 100, effectively resetting its active pick cadence.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
+					<p><b>Refill:</b> This will refill the item’s charge back to 100, effectively resetting its active pick cadence.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
 
 
 				</>
@@ -459,7 +459,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 		selStr    : '[data-element-name-hook~="entEdiDiv"] [data-element-name-hook~="ediRowDiv"]:has([data-element-name-hook~="weiSteDiv"])',
 		titStr    : 'Item Weight',
 
-		bodEle : <>This adjusts this item's pick chance relative to the picker's other items. A higher weight makes it more likely to be picked and a lower weight makes it less likely.</>
+		bodEle : <>This adjusts this item’s pick chance relative to the picker’s other items. A higher weight makes it more likely to be picked and a lower weight makes it less likely.</>
 
 
 	},
@@ -472,7 +472,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 		selStr    : '[data-element-name-hook~="entEdiDiv"] [data-element-name-hook~="ediRowDiv"]:has([data-element-name-hook~="booValSpa"])',
 		titStr    : 'Item Boost',
 
-		bodEle : <>This is the item's current boost, which climbs by 1 each time it isn't picked and resets to 0 the next time it is. A higher boost makes it more likely to be picked.</>
+		bodEle : <>This is the item’s current boost, which climbs by 1 each time it isn’t picked and resets to 0 the next time it is. A higher boost makes it more likely to be picked.</>
 
 
 	},
@@ -485,7 +485,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 		selStr    : '[data-element-name-hook~="entEdiDiv"] [data-element-name-hook~="ediRowDiv"]:has([data-element-name-hook~="togSwiBut"])',
 		titStr    : 'Item Active Toggle',
 
-		bodEle : <>This toggles whether this item is eligible to be picked. Turning it off marks the item inactive, removing it from the picker's pool until it's turned back on.</>
+		bodEle : <>This toggles whether this item is eligible to be picked. Turning it off marks the item inactive, removing it from the picker’s pool until it’s turned back on.</>
 
 
 	},
@@ -562,7 +562,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 			<>{ /* What: Body Fragment. Why: This tip's own body groups several lines as one element. How: This wraps them without adding a wrapper element to the tip. */ }
 
 
-				<p><b>Once:</b> This reminder stays on your todo list every day until you complete it, then it's gone for good.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
+				<p><b>Once:</b> This reminder stays on your todo list every day until you complete it, then it’s gone for good.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
 
 				<p><b>N Days:</b> This reminder will show up on your todo list every N days, counted from the start date that you select below.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
 
@@ -640,7 +640,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 			<>{ /* What: Body Fragment. Why: This tip's own body groups several lines as one element. How: This wraps them without adding a wrapper element to the tip. */ }
 
 
-				<p><b>Once:</b> This reminder stays on your todo list every day until you complete it, then it's gone for good.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
+				<p><b>Once:</b> This reminder stays on your todo list every day until you complete it, then it’s gone for good.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
 
 				<p><b>N Days:</b> This reminder will show up on your todo list every N days, counted from the start date that you select below.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
 
@@ -726,7 +726,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 		selStr    : ':is([data-element-name-hook~="genLisBut"], [data-element-name-hook~="genLisSpa"])',
 		titStr    : 'Regenerate',
 
-		bodEle : <>This re-runs the daily generator manually, replacing your todo list. Anything already marked complete will be replaced too and won't show up in the Stats tab.</>
+		bodEle : <>This re-runs the daily generator manually, replacing your todo list. Anything already marked complete will be replaced too and won’t show up in the Stats tab.</>
 
 
 	},
@@ -746,7 +746,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 		selStr : '[data-element-name-hook~="remNamSpa"]',
 		titStr : 'Reminder Column',
 
-		bodEle : <>This lists every reminder you've created, whether it's due today or not.</>
+		bodEle : <>This lists every reminder you’ve created, whether it’s due today or not.</>
 
 
 	},
@@ -759,7 +759,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 		selStr : '[data-element-name-hook~="remWheSpa"]',
 		titStr : 'When Column',
 
-		bodEle : <>This shows each reminder's schedule. That includes how often it repeats, or if it's only a one-time reminder.</>
+		bodEle : <>This shows each reminder’s schedule. That includes how often it repeats, or if it’s only a one-time reminder.</>
 
 
 	},
@@ -826,7 +826,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 		selStr : '[data-element-name-hook~="logBloDiv"] [data-element-name-hook~="logIteSpa"]',
 		titStr : 'Item Column',
 
-		bodEle : <>This lists every item in this picker's pool. It also shows its weight (Weighted), weight + boost (Dynamic Weighted) or eligible range (Ease Up or Ease Down), depending on the picker's mode.</>
+		bodEle : <>This lists every item in this picker’s pool. It also shows its weight (Weighted), weight + boost (Dynamic Weighted) or eligible range (Ease Up or Ease Down), depending on the picker’s mode.</>
 
 
 	},
@@ -839,7 +839,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 		selStr : '[data-element-name-hook~="logBloDiv"] [data-element-name-hook~="logGenSpa"]',
 		titStr : 'At Gen Column',
 
-		bodEle : <>This lists the item's value at the moment your todo list was generated. This only applies to Dynamic Weighted, Ease Up and Ease Down picker items, it shows N/A otherwise.</>
+		bodEle : <>This lists the item’s value at the moment your todo list was generated. This only applies to Dynamic Weighted, Ease Up and Ease Down picker items, it shows N/A otherwise.</>
 
 
 	},
@@ -852,7 +852,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 		selStr : '[data-element-name-hook~="logBloDiv"] [data-element-name-hook~="logDelSpa"]',
 		titStr : 'Δ Column',
 
-		bodEle : <>This shows how much this item's value changed since your todo list was generated. This only applies to Dynamic Weighted, Ease Up and Ease Down picker items.</>
+		bodEle : <>This shows how much this item’s value changed since your todo list was generated. This only applies to Dynamic Weighted, Ease Up and Ease Down picker items.</>
 
 
 	},
@@ -865,7 +865,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 		selStr : '[data-element-name-hook~="logBloDiv"] [data-element-name-hook~="logAftSpa"]',
 		titStr : 'After Column',
 
-		bodEle : <>This shows the item's current value, reflecting updated values due to the current item being marked as completed in your todo list.</>
+		bodEle : <>This shows the item’s current value, reflecting updated values due to the current item being marked as completed in your todo list.</>
 
 
 	},
@@ -904,7 +904,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 		selStr : '[data-element-name-hook~="logConDiv"] [data-element-name-hook~="logGenSpa"]',
 		titStr : 'At Gen Column',
 
-		bodEle : <>This lists the conditional's value at the moment your todo list was generated. This only applies to Dynamic Weighted, Ease Up and Ease Down conditionals, it shows N/A otherwise.</>
+		bodEle : <>This lists the conditional’s value at the moment your todo list was generated. This only applies to Dynamic Weighted, Ease Up and Ease Down conditionals, it shows N/A otherwise.</>
 
 
 	},
@@ -917,7 +917,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 		selStr : '[data-element-name-hook~="logConDiv"] [data-element-name-hook~="logDelSpa"]',
 		titStr : 'Δ Column',
 
-		bodEle : <>This shows how much this conditional's value changed since your todo list was generated. This only applies to Dynamic Weighted, Ease Up and Ease Down conditionals.</>
+		bodEle : <>This shows how much this conditional’s value changed since your todo list was generated. This only applies to Dynamic Weighted, Ease Up and Ease Down conditionals.</>
 
 
 	},
@@ -930,7 +930,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 		selStr : '[data-element-name-hook~="logConDiv"] [data-element-name-hook~="logAftSpa"]',
 		titStr : 'After Column',
 
-		bodEle : <>This shows the conditional's current value, reflecting any change from a dependent picker's item being marked as completed in your todo list.</>
+		bodEle : <>This shows the conditional’s current value, reflecting any change from a dependent picker’s item being marked as completed in your todo list.</>
 
 
 	},

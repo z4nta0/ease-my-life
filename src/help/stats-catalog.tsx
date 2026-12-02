@@ -121,7 +121,7 @@ const STA_HEL_ARR : HelIteTyp[] = [ // What: Stats Help Array. Why: This is the 
 		selStr    : '[data-element-name-hook~="staStkDiv"]:not([data-picker-scope-active])',
 		titStr    : 'Day Streak',
 
-		bodEle : <>This shows your current streak of consecutive days where you've completed all items in your todo list.</>
+		bodEle : <>This shows your current streak of consecutive days where you’ve completed all items in your todo list.</>
 
 
 	},
@@ -149,7 +149,7 @@ const STA_HEL_ARR : HelIteTyp[] = [ // What: Stats Help Array. Why: This is the 
 		selStr    : '[data-element-name-hook~="staDonDiv"]:not([data-picker-scope-active])',
 		titStr    : 'Items Done',
 
-		bodEle : <>This shows the total number of items you've completed in this range.</>
+		bodEle : <>This shows the total number of items you’ve completed in this range.</>
 
 
 	},
@@ -163,7 +163,7 @@ const STA_HEL_ARR : HelIteTyp[] = [ // What: Stats Help Array. Why: This is the 
 		selStr    : '[data-element-name-hook~="staRatDiv"]:not([data-picker-scope-active])',
 		titStr    : 'Completion Rate',
 
-		bodEle : <>This shows the percentage of items you've completed, out of every item that was in your todo list in this range.</>
+		bodEle : <>This shows the percentage of items you’ve completed, out of every item that was in your todo list in this range.</>
 
 
 	},
@@ -177,7 +177,7 @@ const STA_HEL_ARR : HelIteTyp[] = [ // What: Stats Help Array. Why: This is the 
 		selStr    : '[data-element-name-hook~="staStkDiv"][data-picker-scope-active]',
 		titStr    : 'Picker Day Streak',
 
-		bodEle : <>This shows your current streak of consecutive days where you've completed all items in your todo list.</>
+		bodEle : <>This shows your current streak of consecutive days where you’ve completed all items in your todo list.</>
 
 
 	},
@@ -191,7 +191,7 @@ const STA_HEL_ARR : HelIteTyp[] = [ // What: Stats Help Array. Why: This is the 
 		selStr    : '[data-element-name-hook~="staFulDiv"][data-picker-scope-active]',
 		titStr    : 'Picker Full Days',
 
-		bodEle : <>This shows the number of days where you've completed everything in your todo list for that day, compared to the number of total active days shown next to it.</>
+		bodEle : <>This shows the number of days where you’ve completed everything in your todo list for that day, compared to the number of total active days shown next to it.</>
 
 
 	},
@@ -205,7 +205,7 @@ const STA_HEL_ARR : HelIteTyp[] = [ // What: Stats Help Array. Why: This is the 
 		selStr    : '[data-element-name-hook~="staDonDiv"][data-picker-scope-active]',
 		titStr    : 'Picker Items Done',
 
-		bodEle : <>This shows the total number of items that you've completed for your selected range.</>
+		bodEle : <>This shows the total number of items that you’ve completed for your selected range.</>
 
 
 	},
@@ -219,7 +219,7 @@ const STA_HEL_ARR : HelIteTyp[] = [ // What: Stats Help Array. Why: This is the 
 		selStr    : '[data-element-name-hook~="staRatDiv"][data-picker-scope-active]',
 		titStr    : 'Picker Completion Rate',
 
-		bodEle : <>This shows the percentage of items that you've completed, out of every item that was in your todo list.</>
+		bodEle : <>This shows the percentage of items that you’ve completed, out of every item that was in your todo list.</>
 
 
 	},
@@ -234,7 +234,7 @@ const STA_HEL_ARR : HelIteTyp[] = [ // What: Stats Help Array. Why: This is the 
 		selStr    : '[data-element-name-hook~="remDonDiv"]',
 		titStr    : 'Reminders Completed',
 
-		bodEle : <>This shows the total number of reminders that you've completed for your selected range.</>
+		bodEle : <>This shows the total number of reminders that you’ve completed for your selected range.</>
 
 
 	},
@@ -248,7 +248,7 @@ const STA_HEL_ARR : HelIteTyp[] = [ // What: Stats Help Array. Why: This is the 
 		selStr    : '[data-element-name-hook~="remWeeDiv"]',
 		titStr    : 'Reminders This Week',
 
-		bodEle : <>This shows the number of reminders that you've completed in the last 7 days, regardless of your selected range.</>
+		bodEle : <>This shows the number of reminders that you’ve completed in the last 7 days, regardless of your selected range.</>
 
 
 	},
@@ -262,7 +262,7 @@ const STA_HEL_ARR : HelIteTyp[] = [ // What: Stats Help Array. Why: This is the 
 		selStr    : '[data-element-name-hook~="remActDiv"]',
 		titStr    : 'Reminders Active Days',
 
-		bodEle : <>This shows the total number of days for your selected range where you've completed at least one reminder.</>
+		bodEle : <>This shows the total number of days for your selected range where you’ve completed at least one reminder.</>
 
 
 	},
@@ -276,7 +276,7 @@ const STA_HEL_ARR : HelIteTyp[] = [ // What: Stats Help Array. Why: This is the 
 		selStr    : '[data-element-name-hook~="remBusDiv"]',
 		titStr    : 'Reminders Busiest Day',
 
-		bodEle : <>This shows the highest number of reminders that you've completed in a single day for your selected range.</>
+		bodEle : <>This shows the highest number of reminders that you’ve completed in a single day for your selected range.</>
 
 
 	},
@@ -363,7 +363,7 @@ const STA_HEL_ARR : HelIteTyp[] = [ // What: Stats Help Array. Why: This is the 
 		selStr : '[data-element-name-hook~="conSumDiv"]',
 		titStr : 'Conditional Statistics',
 
-		bodEle : <>This summarizes your conditionals' activity for your selected range. It includes how many times they've triggered, their overall fire rate, and a per-conditional breakdown. It will only show if you have at least one conditional.</>
+		bodEle : <>This summarizes your conditionals’ activity for your selected range. It includes how many times they’ve triggered, their overall fire rate, and a per-conditional breakdown. It will only show if you have at least one conditional.</>
 
 
 	},
@@ -375,7 +375,7 @@ const STA_HEL_ARR : HelIteTyp[] = [ // What: Stats Help Array. Why: This is the 
 		selStr : '[data-element-name-hook~="remSumDiv"]',
 		titStr : 'Reminders Statistics',
 
-		bodEle : <>This summarizes your completed reminders' activity for your selected range, along with a short recent-activity list. It will only show if you have the "Include in Stats" toggle enabled for reminders.</>
+		bodEle : <>This summarizes your completed reminders’ activity for your selected range, along with a short recent-activity list. It will only show if you have the “Include in Stats” toggle enabled for reminders.</>
 
 
 	},
@@ -496,7 +496,7 @@ const STA_HEL_ARR : HelIteTyp[] = [ // What: Stats Help Array. Why: This is the 
 		selStr    : '[data-element-name-hook~="picIdeDiv"] [data-element-name-hook~="modPilSpa"]',
 		titStr    : 'Picker Type',
 
-		bodEle : <>This shows the currently selected picker's type (Truly Random, Weighted, Dynamic Weighted, Ease Up, or Ease Down).</>
+		bodEle : <>This shows the currently selected picker’s type (Truly Random, Weighted, Dynamic Weighted, Ease Up, or Ease Down).</>
 
 
 	},
@@ -508,7 +508,7 @@ const STA_HEL_ARR : HelIteTyp[] = [ // What: Stats Help Array. Why: This is the 
 		selStr : '[data-element-name-hook~="picIdeDiv"] [data-element-name-hook~="picHinPar"]',
 		titStr : 'Picker Explanation',
 
-		bodEle : <>This explains the currently selected picker's ruleset, including how it chooses an item and why you might pick this type over another.</>
+		bodEle : <>This explains the currently selected picker’s ruleset, including how it chooses an item and why you might pick this type over another.</>
 
 
 	},

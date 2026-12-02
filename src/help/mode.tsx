@@ -92,7 +92,7 @@ const NAV_TAB_ARR = [ // What: Nav Tab Array. Why: The shared nav tip describes 
 		icoStr : 'picker',
 		labStr : 'Pickers',
 
-		desStr : "This is where you can manually run a picker to generate a task and then push it to the Today page's todo list. This is also where you can create new pickers and their items."
+		desStr : 'This is where you can manually run a picker to generate a task and then push it to the Today page’s todo list. This is also where you can create new pickers and their items.'
 
 
 	},
@@ -103,7 +103,7 @@ const NAV_TAB_ARR = [ // What: Nav Tab Array. Why: The shared nav tip describes 
 		icoStr : 'stats',
 		labStr : 'Stats',
 
-		desStr : "This is where you can view all of the statistics for everything that you have created. That includes conditionals, reminder items, pickers and picker items. You can see how many times an item has been picked, items' pick frequency, and much more."
+		desStr : 'This is where you can view all of the statistics for everything that you have created. That includes conditionals, reminder items, pickers and picker items. You can see how many times an item has been picked, items’ pick frequency, and much more.'
 
 
 	},
@@ -243,7 +243,7 @@ const RAI_HAN_OBJ : HelIteTyp = { // What: Rail Handle Object. Why: The side rai
 	selStr : '[data-element-name-hook~="raiHanBut"]', // What: Selector String. Why: The handle is a single real button. How: finTarFun matches it only while the drawer breakpoint renders it.
 	titStr : 'Sidebar Toggle',                        // What: Title String. Why: This is the tip's own heading text. How: HelTipCom renders it as the tip's title.
 
-	bodEle : <>This button will open the app's navigation, allowing you to navigate to the app's other pages.</> // What: Body Element. Why: This is the tip's own explanatory text. How: HelTipCom renders it as the tip's body.
+	bodEle : <>This button will open the app’s navigation, allowing you to navigate to the app’s other pages.</> // What: Body Element. Why: This is the tip's own explanatory text. How: HelTipCom renders it as the tip's body.
 
 
 };
