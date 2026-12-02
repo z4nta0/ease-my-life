@@ -1596,7 +1596,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 		 *
 		 * @summary
 		 * Renames a group everywhere: every member picker's own group, the
-		 * groupOrder slot and the pickerOrder key. If the new name matches an
+		 * groupOrder slot, and the pickerOrder key. If the new name matches an
 		 * existing group (case-insensitively), this becomes a merge that folds
 		 * the 2 groups together, so a merge must be confirmed before calling
 		 * it.
@@ -3892,7 +3892,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 		 * @summary
 		 * The central done and undone mutation for a Today entry. From one
 		 * toggle it applies (or reverts) the entry's staged pending, resolves
-		 * the conditional consequences, updates the entry's live pick-log row
+		 * the conditional consequences, updates the entry's live pick-log row,
 		 * and reconciles the streak.
 		 *
 		 * @author z4nta0 <https://github.com/z4nta0>

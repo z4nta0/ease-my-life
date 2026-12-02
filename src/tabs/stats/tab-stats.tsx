@@ -868,7 +868,7 @@ type TtcProTyp = { actStoObj : ActStoTyp, onNavHomFun? : () => void, onNavTabFun
  * stats storage of its own, so the Show and Range rows narrow every card below
  * them (the heatmap, for one) from the same logs, while the Group and Type
  * rows choose which pickers the Show row offers, and the Type row's
- * Conditionals and Reminders pills also switch the whole scope to that
+ * "Conditionals" and "Reminders" pills also switch the whole scope to that
  * dashboard. Reminders and Conditionals each get their own dedicated scope
  * that swaps the whole dashboard over to their own shaped metrics instead of a
  * picker's.

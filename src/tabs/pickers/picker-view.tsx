@@ -45,7 +45,7 @@ import type { StaAppTyp } from '../../core/data-model.ts'; // What: State App Ty
  * @summary
  * One picker's own view on the Pickers tab: a random "Pick One" that plays the
  * shared PicStrCom reveal before offering "Re-Roll" or "Send to Today", the
- * pool list with each item's own drift or weight, and per-item send, edit and
+ * pool list with each item's own drift or weight, and per-item send, edit, and
  * delete. Several flags narrow specific buttons while a guided tour is walking
  * the user through this screen.
  *

@@ -2156,7 +2156,7 @@
 
 
 }
-.metValSpa--freq { /* What: Metric Value Span Frequency. Why: Values like "every 12.5 weeks" and "Picked once" differ in width, which would shift the tag before them. How: This fixes it at a rhythm step, right-aligned. */
+.metValSpa--freq { /* What: Metric Value Span Frequency. Why: Values like "every 12.5 weeks" and "Picked Once" differ in width, which would shift the tag before them. How: This fixes it at a rhythm step, right-aligned. */
 
 
 	text-align : right;

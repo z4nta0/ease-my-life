@@ -180,7 +180,7 @@ function ConEdiCom ( { actStoObj, conDraObj, curConObj, isaNewBoo, namErrStr, on
 	const savConFun = () => { // What: Save Conditional Function. Why: "Save" must normalize the name and route through whichever commit path applies (a brand-new conditional vs. an existing one). How: This blocks on a name error, delegates to onSavNewFun for a brand-new conditional, otherwise updates the existing one directly.
 
 
-		if ( namErrStr ) return; // What: Name Error Guard. Why: An invalid or colliding name must never be committed. How: This bails out of Save entirely while namErrStr holds a message.
+		if ( namErrStr ) return; // What: Name Error Guard. Why: An invalid or colliding name must never be committed. How: This bails out of "Save" entirely while namErrStr holds a message.
 
 
 
@@ -255,7 +255,7 @@ function ConEdiCom ( { actStoObj, conDraObj, curConObj, isaNewBoo, namErrStr, on
 				>{ /* What: Conditional Footer Div Element. Why: "Delete"/"Cancel"/"Save" (or the delete confirm) needs its own bottom group. How: This renders whichever of the 2 footer states below matches conDelBoo. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
-					{ conDelBoo ? ( // What: Confirm Delete Check. Why: Delete morphs the footer into an inline confirm before actually deleting. How: This renders the confirm row while conDelBoo is true.
+					{ conDelBoo ? ( // What: Confirm Delete Check. Why: "Delete" morphs the footer into an inline confirm before actually deleting. How: This renders the confirm row while conDelBoo is true.
 
 
 						<div
@@ -387,7 +387,7 @@ type CmcProTyp = { actStoObj : ActStoTyp, staAppObj : StaAppTyp }; // What: Cond
  * "Save", so a reload or tab-switch mid-create discards it, mirroring the
  * "nothing committed until Save" contract of TabDatCom's own new-picker draft
  * flow.
- * Delete detaches the conditional from any pickers that reference it, which
+ * "Delete" detaches the conditional from any pickers that reference it, which
  * the store's delConFun handles.
  *
  * @author z4nta0 <https://github.com/z4nta0>
@@ -1068,7 +1068,7 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 
 
 
-					{ ( penConObj ? [ penConObj as ConRcdTyp, ...sorConArr ] : sorConArr ).map( ( conCurObj ) => { // What: Conditional Row Map. Why: A brand-new pending conditional renders first, ahead of every sorted existing one. How: This maps the combined list to one collapsible row each. // What: Type Assertion Note. Why: A pending draft holds only the fields conDraFun gives a new conditional, but it renders through the same row as a saved one until Save fills in the rest. How: The as ConRcdTyp lets it share that row.
+					{ ( penConObj ? [ penConObj as ConRcdTyp, ...sorConArr ] : sorConArr ).map( ( conCurObj ) => { // What: Conditional Row Map. Why: A brand-new pending conditional renders first, ahead of every sorted existing one. How: This maps the combined list to one collapsible row each. // What: Type Assertion Note. Why: A pending draft holds only the fields conDraFun gives a new conditional, but it renders through the same row as a saved one until "Save" fills in the rest. How: The as ConRcdTyp lets it share that row.
 
 
 						const isaPenBoo = !!penConObj && conCurObj.id === penConObj.id; // What: Is-A Pending Boolean. Why: The pending row needs slightly different editor treatment (isaNewBoo) than an existing one. How: This is true only for the one row matching penConObj's own ID.

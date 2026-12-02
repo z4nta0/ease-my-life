@@ -392,7 +392,7 @@
 .picDonBut[data-tour-disabled-active],
 .picSenBut[data-tour-disabled-active],
 .picRerBut[data-tour-disabled-active],
-.picOneBut[data-tour-disabled-active] { /* What: Tour-Disabled Picker Done, Send, Re-Roll, And Pick One Buttons. Why: While the tour asks for "Send to Today", "Re-Roll" and "Done" must look and act unavailable, since a disabled button alone looks no different. How: This dims them and stops them taking the pointer. */
+.picOneBut[data-tour-disabled-active] { /* What: Tour-Disabled Picker Done, Send, Re-Roll, And Pick One Buttons. Why: While the tour asks for "Send to Today", the "Re-Roll" and "Done" buttons must look and act unavailable, since a disabled button alone looks no different. How: This dims them and stops them taking the pointer. */
 
 
 	cursor         : default;
