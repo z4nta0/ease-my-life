@@ -395,7 +395,7 @@ function isaDonFun ( tasRcdObj : TasRcdTyp, cheDatObj : Date = new Date() ) : bo
  * isaFulFun = Is-A Full Function
  *
  * @summary
- * A completed one-time task, on any day including today. Unlike isaStaFun,
+ * A completed one-time task, on any day including today, unlike isaStaFun,
  * which only catches a prior day's completion.
  *
  * @author z4nta0 <https://github.com/z4nta0>

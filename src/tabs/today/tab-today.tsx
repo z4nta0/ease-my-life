@@ -741,7 +741,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 			ticCloFun(); // What: Aligned Tick Call. Why: The clock should update right on the minute boundary it just reached. How: This calls ticCloFun once.
 
 
-			ticIntNum = setInterval( ticCloFun, 60000 ); // What: Minute Interval Start. Why: Every later minute should tick on its own. How: This starts a 60 second interval, stored in ticIntNum for the cleanup below.
+			ticIntNum = setInterval( ticCloFun, 60000 ); // What: Minute Interval Start. Why: Every later minute should tick on its own. How: This starts a 60-second interval, stored in ticIntNum for the cleanup below.
 
 
 		}, minDelNum ); // What: Align Delay. Why: The first clock tick lands on the next minute boundary. How: This waits minDelNum before the regular cadence starts.

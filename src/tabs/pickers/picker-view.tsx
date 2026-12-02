@@ -26,7 +26,7 @@ import { SED_NAM_OBJ  } from '../../state/seed.ts';       // What: Seed Namespac
 import { selAllFun    } from '../../utils/input.ts';      // What: Select All Function. Why: A new pool item opens with a default name that typing should replace outright. How: This is the name field's ref callback, selecting its text once as it mounts.
 import { useDelConFun } from './delete-confirm.ts';       // What: Use Delete Confirm Function. Why: A pool row's inline delete confirmation is shared with the other pool on this tab. How: This is called once for the confirm state and its "Cancel" handler.
 import { useEmlTouFun } from '../../state/tour-bus.ts';   // What: Use Ease-My-Life Tour Function. Why: Several behaviors here read the shared tour bus as React state. How: This is called once to subscribe to the tour bus's phase, tour ID, step, and nonces.
-import { useIteDraFun } from '../../ui/record-draft.ts';  // What: Use Item Draft Function. Why: The open item editor edits a local draft, committed only on Save. How: This is called once with whichever item's editor is open.
+import { useIteDraFun } from '../../ui/record-draft.ts';  // What: Use Item Draft Function. Why: The open item editor edits a local draft, committed only on "Save". How: This is called once with whichever item's editor is open.
 
 
 import type { ActStoTyp } from '../../state/store.ts';     // What: Action Store Type. Why: The view changes state through the store's actions. How: This types PvcProTyp's actStoObj.
@@ -122,7 +122,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 	const [ busPicBoo, setBusPicBoo ] = React.useState( false );                    // What: Busy Picking Boolean And Setter. Why: The "Pick One" button must disable itself and show a busy label while the cycle animation is actually running. How: This is set true by runPicFun and cleared once onAniDonFun fires.
 	const [ picResObj, setPicResObj ] = React.useState< PicResTyp | null >( null ); // What: Pick Result Object And Setter. Why: The stage and action buttons both need the most recent PIC_NAM_OBJ.picIteFun() outcome to render from. How: This is set by each pick run, replaced by the tour redo effect, cleared when the view returns to idle, and read throughout the render below.
 	const [ runCouNum, setRunCouNum ] = React.useState( 0 );                        // What: Run Count Number And Setter. Why: Every pick run needs a fresh cycle animation, even a "Re-Roll" that starts straight from a settled pick without passing through idle. How: runPicFun increments it, and the strip is keyed by it so each run remounts it.
-	const [ runPhaStr, setRunPhaStr ] = React.useState( 'idle' );                   // What: Run Phase String And Setter. Why: Every part of this view's stage and action row renders differently depending on where the current run actually is. How: This starts on 'idle' and is advanced by the run, settle, send, and Done actions and by the tour effects. // What: Run Phase Values Note. Why: The phase drives every stage render, so its possible values are worth listing. How: It is one of 'idle', 'running', 'done', 'sent' or 'empty'.
+	const [ runPhaStr, setRunPhaStr ] = React.useState( 'idle' );                   // What: Run Phase String And Setter. Why: Every part of this view's stage and action row renders differently depending on where the current run actually is. How: This starts on 'idle' and is advanced by the run, settle, send, and "Done" actions and by the tour effects. // What: Run Phase Values Note. Why: The phase drives every stage render, so its possible values are worth listing. How: It is one of 'idle', 'running', 'done', 'sent', or 'empty'.
 
 
 	React.useEffect( () => { // What: Tour Reset Effect. Why: Resets this view back to idle whenever the Pickers page tour's own onBacTouFun bumps touBusObj.resNonNum: a Back from its "Add to Todo List" step to "Manual Generation" needs "Pick One" showing again, not whatever real "Send to Today"/"Re-Roll"/"Done" state a completed pick left behind. How: This is guarded on truthiness (not just present in the deps array) so the unset/0 starting value doesn't also reset on every fresh mount, only a genuine bump does anything.
@@ -210,7 +210,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 	// #region Pool Row State
 
 	const [ shoDriBoo, setShoDriBoo ]                       = React.useState( picDatObj.mode !== 'random' && picDatObj.mode !== 'weighted' ); // What: Show Drift Boolean And Setter. Why: A non-random/weighted picker's pool rows can reveal each item's drift/readiness bar, which the pool header's own toggle shows or hides. How: This starts true whenever the picker's mode isn't 'random' or 'weighted', and is toggled by the pool header's own "Show/Hide drift" link.
-	const [ newDraObj, setNewDraObj ]                       = React.useState< IteRcdTyp | null >( null );                                     // What: New Draft Object And Setter. Why: Adding a new pool item is held as a local draft, not committed to the store, until Save, so a reload or tab-switch discards an in-progress item, matching the new-picker create flow. How: This is the editing item; patNewFun (below) edits it locally, and cmtNewFun commits it via the real store actions on Save.
+	const [ newDraObj, setNewDraObj ]                       = React.useState< IteRcdTyp | null >( null );                                     // What: New Draft Object And Setter. Why: Adding a new pool item is held as a local draft, not committed to the store, until "Save", so a reload or tab-switch discards an in-progress item, matching the new-picker create flow. How: This is the editing item; patNewFun (below) edits it locally, and cmtNewFun commits it via the real store actions on "Save".
 	const [ insSavStr, setInsSavStr ]                       = React.useState< string | null >( null );                                        // What: Insert Saved String And Setter. Why: A freshly-committed pool row needs its own insert animation, keyed to its own ID. How: This is set by cmtNewFun and cleared once the row's own insert keyframe finishes.
 	const { canConFun, conDelStr, conLeaStr, setConDelStr } = useDelConFun();                                                                 // What: Cancel Confirm Function. Why: "Cancel" backs out of a pending delete. How: This plays the confirm row's leaving animation, then clears it. // What: Confirm Delete String. Why: A pool row asks before deleting, in place of its normal content. How: This holds the ID showing its delete-confirm row. // What: Confirm Leaving String. Why: The confirm row plays an out-animation after "Cancel". How: This holds the ID playing it. // What: Set Confirm Delete String. Why: The delete button starts a row's confirmation, and the confirmed delete ends it. How: This sets conDelStr.
 
@@ -254,7 +254,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 	 *
 	*/
 
-	const senIteFun = ( iteIdeStr : string ) => { // What: Send Item Function. Why: This is full parity with "Pick One" -> Send: it runs the engine forcing this exact item, then stages the identical pending mutation (drift/weight plus bumpPick) so marking it done has the same consequence as a natural pick. How: Ease Down replaces the picker's single entry; other modes add one, both handled inside actions.addEntFun.
+	const senIteFun = ( iteIdeStr : string ) => { // What: Send Item Function. Why: This is full parity with "Pick One" -> "Send to Today": it runs the engine forcing this exact item, then stages the identical pending mutation (drift/weight plus bumpPick) so marking it done has the same consequence as a natural pick. How: Ease Down replaces the picker's single entry; other modes add one, both handled inside actions.addEntFun.
 
 
 		const senResObj = PIC_NAM_OBJ.picIteFun( picDatObj, staAppObj.items, { forIdeStr : iteIdeStr } ); // What: Send Result Object. Why: Forcing the pick engine onto this exact item still needs to compute the same pending updates a natural pick would. How: This calls PIC_NAM_OBJ.picIteFun with forIdeStr set to the item being sent.
@@ -291,7 +291,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 	// #region New Item Draft
 
-	const [ newCloStr, setNewCloStr ] = React.useState< false | 'cancel' | 'save' >( false ); // What: New Closing String And Setter. Why: The new-item draft's own editor needs to play a closing animation before it's actually torn down, distinguishing a Save close from a Cancel close. How: This holds 'save', 'cancel', or false, consumed by the new-item editor's onCloEndFun handler below.
+	const [ newCloStr, setNewCloStr ] = React.useState< false | 'cancel' | 'save' >( false ); // What: New Closing String And Setter. Why: The new-item draft's own editor needs to play a closing animation before it's actually torn down, distinguishing a "Save" close from a "Cancel" close. How: This holds 'save', 'cancel', or false, consumed by the new-item editor's onCloEndFun handler below.
 
 	const addWraRef = React.useRef< HTMLDivElement | null >( null );                  // What: Add Wrap Reference. Why: Both the new-item and edit-item flows render into this same below-the-list slot, which needs a stable handle so it can be scrolled into view. How: This is attached to the iteAddDiv div's own ref prop, below.
 	const useWeiBoo = picDatObj.mode === 'weighted' || picDatObj.mode === 'dynamic';  // What: Use Weight Boolean. Why: Only these two modes treat an item's weight as a real lever; the others ignore it entirely. How: This gates whether weight fields are carried over/shown throughout this view.
@@ -501,7 +501,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 	const ediOpeObj = ediIteStr && !ediCloBoo ? staAppObj.items.find( ( iteCurObj ) => iteCurObj.id === ediIteStr ) || null : null; // What: Editing Open Object. Why: Only an editor that's open, not one playing its closing animation, has a draft. How: This looks up the edited item while the editor is open and not closing, else null.
 
-	const { cmtDraFun, draIteObj, patDraFun } = useIteDraFun( actStoObj, ediOpeObj ); // What: Commit Draft Function. Why: The open editor's name input and controls edit one local draft, committed only on Save. How: This calls useIteDraFun with the open item and keeps its commit. // What: Draft Item Object. Why: The editor's controls show the draft. How: This keeps the draft item. // What: Patch Draft Function. Why: Each control edits the draft. How: This keeps the hook's patcher.
+	const { cmtDraFun, draIteObj, patDraFun } = useIteDraFun( actStoObj, ediOpeObj ); // What: Commit Draft Function. Why: The open editor's name input and controls edit one local draft, committed only on "Save". How: This calls useIteDraFun with the open item and keeps its commit. // What: Draft Item Object. Why: The editor's controls show the draft. How: This keeps the draft item. // What: Patch Draft Function. Why: Each control edits the draft. How: This keeps the hook's patcher.
 
 
 
@@ -749,7 +749,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 
 
-	const ediIniObj = { // What: Edit Initial Object. Why: PicForCom's own edit mode needs this picker's current settings prefilled, so Save can round-trip them through savEdiFun unchanged unless the user actually edits a field. How: This maps the picker's fields onto the same shape PicForCom's own initial prop expects. // What: Deliberately Omitted Group Field. Why: `group` specifically means "prefill the inline add-a-new-group sub-form" (see PicForCom's own addGroBoo/newGroStr state), which would be wrong here: this picker's group already exists (it's necessarily in ediGroArr, since that list is derived from staAppObj.pickers including this picker itself), so it should land on that existing pill instead. How: iniGroStr (passed at the return below) is the prop that does that, same as the create flow's own group-filter prefill.
+	const ediIniObj = { // What: Edit Initial Object. Why: PicForCom's own edit mode needs this picker's current settings prefilled, so "Save" can round-trip them through savEdiFun unchanged unless the user actually edits a field. How: This maps the picker's fields onto the same shape PicForCom's own initial prop expects. // What: Deliberately Omitted Group Field. Why: `group` specifically means "prefill the inline add-a-new-group sub-form" (see PicForCom's own addGroBoo/newGroStr state), which would be wrong here: this picker's group already exists (it's necessarily in ediGroArr, since that list is derived from staAppObj.pickers including this picker itself), so it should land on that existing pill instead. How: iniGroStr (passed at the return below) is the prop that does that, same as the create flow's own group-filter prefill.
 
 
 		anchorDay       : picDatObj.anchorDay,                                                                 // What: Anchor Day. Why: A yearly date-mode picker prefills its day. How: This copies picDatObj.anchorDay.
@@ -1042,7 +1042,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 
 				} }
-			/> // What: Picker Form Component. Why: Editing reuses PicForCom's own Details step instead of a separate edit form. How: This is passed this picker's own current settings as ediIniObj, and routes Save through actions.savEdiFun.
+			/> // What: Picker Form Component. Why: Editing reuses PicForCom's own Details step instead of a separate edit form. How: This is passed this picker's own current settings as ediIniObj, and routes "Save" through actions.savEdiFun.
 
 
 		);
@@ -1807,7 +1807,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 									} }
 									onNamChaFun={ ( namValStr ) => patDraFun( { name : namValStr } ) }
 									onPatIteFun={ patDraFun }
-									onSavEdiFun={ () => { // What: On Save Edit Function. Why: Save must apply the draft to the real item before the editor closes. How: This commits the draft, then starts the editor's closing animation.
+									onSavEdiFun={ () => { // What: On Save Edit Function. Why: "Save" must apply the draft to the real item before the editor closes. How: This commits the draft, then starts the editor's closing animation.
 
 
 										cmtDraFun(); // What: Commit Draft Call. Why: The draft's edits only reach the item on Save. How: This calls cmtDraFun.

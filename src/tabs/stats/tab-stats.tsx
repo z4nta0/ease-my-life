@@ -1522,7 +1522,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 	const rejCouMap = React.useMemo( () => { // What: Rejected Count Map Memo. Why: The Pick breakdown's own "Re-Rolled Away" metric needs a per-item rejection count under the same scope/range rules as picRowArr. How: This counts, through outCouFun, only 'rejected'-outcome rows matching the active filters. // Per-item count of re-rolled-away (rejected) rows, range + scope aware.
 
 
-		return outCouFun( 'rejected', picLogArr, hidPicSet, scoValStr, cutIsoStr, isaRemBoo ); // What: Rejected Count Return. Why: The breakdown's Re-Rolled Away column reads this per-item map. How: This counts the 'rejected' rows through outCouFun.
+		return outCouFun( 'rejected', picLogArr, hidPicSet, scoValStr, cutIsoStr, isaRemBoo ); // What: Rejected Count Return. Why: The breakdown's "Re-Rolled Away" column reads this per-item map. How: This counts the 'rejected' rows through outCouFun.
 
 
 	}, [ picLogArr, scoValStr, cutIsoStr, isaRemBoo, hidPicSet ] ); // What: Memo Dependency Array. Why: This map only ever needs rebuilding when the raw log, the active scope, the range cutoff, the Reminders-scope flag, or the hidden-picker set changes. How: picLogArr is the log outCouFun counts, hidPicSet, scoValStr, and cutIsoStr feed its hidden, scope, and range checks, and isaRemBoo makes it return an empty map.
@@ -1532,7 +1532,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 	const skiCouMap = React.useMemo( () => { // What: Skipped Count Map Memo. Why: The Pick breakdown's own "Skipped" metric needs a per-item skip count under the same scope/range rules as picRowArr. How: This counts, through outCouFun, only 'skipped'-outcome rows matching the active filters. // Per-item count of skipped rows, range + scope aware.
 
 
-		return outCouFun( 'skipped', picLogArr, hidPicSet, scoValStr, cutIsoStr, isaRemBoo ); // What: Skipped Count Return. Why: The breakdown's Skipped column reads this per-item map. How: This counts the 'skipped' rows through outCouFun.
+		return outCouFun( 'skipped', picLogArr, hidPicSet, scoValStr, cutIsoStr, isaRemBoo ); // What: Skipped Count Return. Why: The breakdown's "Skipped" column reads this per-item map. How: This counts the 'skipped' rows through outCouFun.
 
 
 	}, [ picLogArr, scoValStr, cutIsoStr, isaRemBoo, hidPicSet ] ); // What: Memo Dependency Array. Why: This map only ever needs rebuilding when the raw log, the active scope, the range cutoff, the Reminders-scope flag, or the hidden-picker set changes. How: picLogArr is the log outCouFun counts, hidPicSet, scoValStr, and cutIsoStr feed its hidden, scope, and range checks, and isaRemBoo makes it return an empty map.
@@ -3356,7 +3356,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 					{ isaConBoo && ( () => { // What: Conditionals Body Visibility Check. Why: This entire block only renders while the Conditionals scope is active. How: This IIFE computes one small local formatter once, then returns the headline cards and breakdown list together.
 
 
-						const conDayFun = ( datIsoStr : string ) => new Date( datIsoStr + 'T00:00:00' ).toLocaleDateString( undefined, { day : 'numeric', month : 'short' } ); // What: Conditional Day Function. Why: Both the headline "last fired" card and the breakdown's own Last Fired column need the same short date label. How: This formats an ISO date string as a locale "month day" label.
+						const conDayFun = ( datIsoStr : string ) => new Date( datIsoStr + 'T00:00:00' ).toLocaleDateString( undefined, { day : 'numeric', month : 'short' } ); // What: Conditional Day Function. Why: Both the headline "last fired" card and the breakdown's own "Last Fired" column need the same short date label. How: This formats an ISO date string as a locale "month day" label.
 
 
 
@@ -4259,7 +4259,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 										{ remMetStr === 'recent' // What: Reminder Sort Label Expression. Why: The sort button's own label reads differently for dated events versus counts. How: This picks date wording for "Recent" and count wording otherwise.
 											? ( remSorStr === 'desc' ? 'Newest → Oldest' : 'Oldest → Newest' ) // What: Date Label Branch. Why: "Recent" lists dated events. How: This phrases the direction as newest/oldest.
-											: ( remSorStr === 'desc' ? 'High → Low' : 'Low → High' )           // What: Count Label Branch. Why: Completions and Skipped list counts. How: This phrases the direction as high/low.
+											: ( remSorStr === 'desc' ? 'High → Low' : 'Low → High' )           // What: Count Label Branch. Why: "Completions" and "Skipped" list counts. How: This phrases the direction as high/low.
 										}
 
 

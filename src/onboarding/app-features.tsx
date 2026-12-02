@@ -306,7 +306,7 @@ const TIP_STE_OBJ = { // What: Tip Step Object. Why: FeaTipCom's own GuiTouCom n
  * @summary
  * "Make your first manual pick" needs a real target to run the tour against: a
  * real (non-hidden), non-sample picker with at least 2 items. 2, not 1:
- * "Re-Roll" stays usable on the Add To Todo List step, and with a single item
+ * "Re-Roll" stays usable on the Add to Todo List step, and with a single item
  * it would deterministically return the same result every time, making it
  * pointless. This blocks the card: there's no partial tour to offer without a
  * real picker to run one on. No other App Feature has a requirement yet, so
@@ -603,7 +603,7 @@ const buiTesFun = ( feaIdeStr : string, actStoObj : ActStoTyp, alrProBoo : boole
 
 			},
 
-			{ // What: Picker Items Step. Why: This is the edit-item tour's own 6th step. How: This narrows the click guard to any item row while narrating the disabled "Add Item" button. // Same whole-picker selStr as Controls Section through Items Section, now with Items expanded (the previous step's own click). cliSelStr narrows to any item row, same selector help/data-catalog.tsx's own dataItemRow entry uses (.datLisDiv .lisIteDiv > .lisRowBut), so clicking any one of them satisfies this step, not just a specific item. The "Add to X" button (.rowAddBut, same scoped selector as help/data-catalog.tsx's own dataAddItem) is disabled for this and the next step (detAddBoo in tab-data.tsx), narrating that it exists is the point, not inviting a brand-new item mid-tutorial. catBoo: true, the item list's own height is unpredictable (depends how many items this picker has), same reasoning as every other "explore" step's own catBoo.
+			{ // What: Picker Items Step. Why: This is the edit-item tour's own 6th step. How: This narrows the click guard to any item row while narrating the disabled "Add to X" button. // Same whole-picker selStr as Controls Section through Items Section, now with Items expanded (the previous step's own click). cliSelStr narrows to any item row, same selector help/data-catalog.tsx's own dataItemRow entry uses (.datLisDiv .lisIteDiv > .lisRowBut), so clicking any one of them satisfies this step, not just a specific item. The "Add to X" button (.rowAddBut, same scoped selector as help/data-catalog.tsx's own dataAddItem) is disabled for this and the next step (detAddBoo in tab-data.tsx), narrating that it exists is the point, not inviting a brand-new item mid-tutorial. catBoo: true, the item list's own height is unpredictable (depends how many items this picker has), same reasoning as every other "explore" step's own catBoo.
 
 
 				bacBoo    : true,                        // What: Back Boolean. Why: The user should always be able to return to Items Section. How: GuiTouCom shows its own "Back" button whenever this is true.
