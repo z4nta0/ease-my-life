@@ -19,7 +19,7 @@ import { durMilFun    } from '../../utils/rhythm.ts';               // What: Dur
 import { emlTouObj    } from '../../state/tour-bus.ts';             // What: Ease-My-Life Tour Object. Why: Several onboarding-adjacent features (checklist visibility, drag-hiding the tour coach, starting a create-picker flow) need to publish onto the shared tour event bus. How: This is written to directly (never read here) via its own .set method.
 import { EntCarCom    } from './entry-card.tsx';                    // What: Entry Card Component. Why: Every Today entry renders as one card row. How: This is rendered once per entry inside its group.
 import { EntEdiCom    } from '../../ui/entry-editor.tsx';           // What: Entry Editor Component. Why: A Today card's own item editor is the same shared editor the Pickers and Data tabs use. How: This is rendered inline under the card being edited.
-import { FeaTipCom    } from '../../onboarding/app-features.tsx';   // What: Feature Tip Component. Why: The App Features section needs a one-time "One Last Thing..." intro the first time it is shown. How: This is rendered once shoIntBoo is true, passed actStoObj so it can mark itself seen.
+import { FeaTipCom    } from '../../onboarding/app-features.tsx';   // What: Feature Tip Component. Why: The App Features section needs a one-time "One Last Thing…" intro the first time it is shown. How: This is rendered once shoIntBoo is true, passed actStoObj so it can mark itself seen.
 import { forDatFun    } from '../../utils/date.ts';                 // What: Format Date Function. Why: The header's own kicker line needs today's date in the app's shared display format. How: This formats the live now clock value shown next to the streak.
 import { forLonFun    } from '../../utils/date.ts';                 // What: Format Long Function. Why: The footer's "List generated on..." line needs the long-form date of the last generation. How: This formats staAppObj.today.generatedAt for that footer line.
 import { forTimFun    } from '../../utils/date.ts';                 // What: Format Time Function. Why: Both the header's kicker line and the footer's generated-on line need a formatted time of day. How: This formats the live now clock and staAppObj.today.generatedAt respectively.
@@ -5205,7 +5205,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 			{ shoIntBoo && ( // What: App Features Intro Check. Why: The one-time intro tip only belongs once, right when it first becomes relevant. How: This renders FeaTipCom only while shoIntBoo is true.
 
 
-				<FeaTipCom actStoObj={ actStoObj } /> // What: Feature Tip Component. Why: The App Features section needs its own one-time "One Last Thing..." intro. How: This renders only while shoIntBoo is true.
+				<FeaTipCom actStoObj={ actStoObj } /> // What: Feature Tip Component. Why: The App Features section needs its own one-time "One Last Thing…" intro. How: This renders only while shoIntBoo is true.
 
 
 			) }

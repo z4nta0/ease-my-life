@@ -581,7 +581,7 @@ function migStaFun ( curStaObj : RawSavTyp ) : StaAppTyp {
 	 * migrate.ts = App-Features Intro-Seen Backfill
 	 *
 	 * @summary
-	 * Whether the "One Last Thing..." App Features intro tip has been seen. An
+	 * Whether the "One Last Thing…" App Features intro tip has been seen. An
 	 * existing user whose checklist was already done has passed that moment,
 	 * so they backfill to "already seen"; a new save, or one still
 	 * mid-checklist, keeps the default (false).

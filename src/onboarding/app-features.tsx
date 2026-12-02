@@ -283,7 +283,7 @@ const TIP_STE_OBJ = { // What: Tip Step Object. Why: FeaTipCom's own GuiTouCom n
 	selStr : '[data-element-name-hook~="appFeaSec"]', // What: Selector String. Why: This step highlights the freshly-appeared App Features section. How: GuiTouCom spotlights whatever this selector matches.
 	solBoo : true,                                    // What: Solo Boolean. Why: This single step has no step counter, "Skip", or "Back", just one full-width "Dismiss" button. How: GuiTouCom hides its own step counter and "Skip"/"Back" whenever this is true.
 	tabStr : 'today',                                 // What: Tab String. Why: GuiTouCom needs to know which app tab this step's own target lives on. How: This is read by GuiTouCom's own tab-sync effect.
-	titStr : 'One Last Thing...',                     // What: Title String. Why: This step's own coach card needs a heading naming what it does. How: GuiTouCom renders this as the step's own heading text.
+	titStr : 'One Last Thing…',                       // What: Title String. Why: This step's own coach card needs a heading naming what it does. How: GuiTouCom renders this as the step's own heading text.
 
 	bodEle : <>Here are some more tutorials that will let you interact with your real, live data as well as adjust some of the app’s settings. You are all set up and ready to go. <b>Have fun and enjoy your new eased life!</b></> // What: Body Element. Why: This step's own coach card needs a plain closing description. How: GuiTouCom renders this as the step's own descriptive paragraph.
 
@@ -900,7 +900,7 @@ type FtcProTyp = { actStoObj : ActStoTyp }; // What: Feature-Tip-Component Props
  * FeaTipCom = Feature Tip Component
  *
  * @summary
- * "One Last Thing...", a single, standalone tip pointing at the
+ * "One Last Thing…", a single, standalone tip pointing at the
  * freshly-appeared App Features section. Not a per-feature tutorial like
  * FeaTouCom below (no intro modal, no per-feature ID): a single `solBoo`
  * GuiTouCom step, which hides the step counter and "Skip"/"Back" and shows one
