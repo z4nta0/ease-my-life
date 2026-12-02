@@ -868,7 +868,7 @@ type VccProTyp = { aftValNum : number, genValNum : number | null | undefined, ha
  * an item row and a conditional row, showing "N/A" in the at-generation and
  * after cells and a flat dash placeholder in the delta cell when the mode has
  * no value at all or there is no generation snapshot yet. offValNum (dynamic
- * items only) is the item's own base weight, added to BOTH the at-generation
+ * items only) is the item's own base weight, added to both the at-generation
  * and after cells so they read as effective pick weight (weight + boost)
  * rather than the bare boost, since that is the number that actually drove the
  * roll. It is added to both, not just after, so the columns stay

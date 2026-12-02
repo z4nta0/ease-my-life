@@ -63,7 +63,7 @@ type TccProTyp = { actStoObj : ActStoTyp, actTheBoo : boolean, cusColObj : CusPa
  *
  * @summary
  * The "Custom…" row, styled like the preset rows (the same height,
- * border-radius, and bottom-left name label) except its 3 segments ARE live
+ * border-radius, and bottom-left name label) except its 3 segments are live
  * `<input type="color">` swatches (a flexible background segment, a 34%
  * accent segment, and a 12% text segment) rather than a static preview.
  * Changing a swatch saves it; clicking a swatch or focusing the name field
@@ -102,7 +102,7 @@ function TheCusCom ( { actStoObj, actTheBoo, cusColObj, darModBoo, theModStr } :
 		: { accent : '#3360a8', bg : '#fcfbf9', text : '#242629' } ); // What: Light Starting Palette. Why: The Light card's own custom row needs light starting colors. How: This supplies a light background with dark text.
 
 
-	const setColFun = ( colKeyStr : string, colValStr : string ) => actStoObj.setCusFun( theModStr, { ...draColObj, [ colKeyStr ] : colValStr } ); // What: Set Color Function. Why: Changing any one swatch must save the FULL custom color set back to the store, not just the one changed key. How: This spreads draColObj and overwrites just the one changed key before saving.
+	const setColFun = ( colKeyStr : string, colValStr : string ) => actStoObj.setCusFun( theModStr, { ...draColObj, [ colKeyStr ] : colValStr } ); // What: Set Color Function. Why: Changing any one swatch must save the full custom color set back to the store, not just the one changed key. How: This spreads draColObj and overwrites just the one changed key before saving.
 
 
 

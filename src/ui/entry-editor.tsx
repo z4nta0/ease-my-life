@@ -319,7 +319,7 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 
 	const [ conDelBoo, setConDelBoo ] = React.useState( false ); // What: Confirm Delete Boolean And Setter. Why: Delete is confirm-gated, morphing the footer into a "Delete"/"Cancel" prompt instead of firing immediately. How: This toggles between the plain footer and the confirm prompt below.
 
-	const minIteBoo = iteCouNum != null && iteCouNum <= 2; // What: Minimum Item Boolean. Why: A picker needs at least 2 items for a pick to be a real choice, so this one must be refused if deleting it would drop below that; iteCouNum is the picker's CURRENT total including this item, and a caller that never wires it up (undefined) is treated as unrestricted rather than silently blocking. How: This is true only when iteCouNum is actually known and already at or under 2.
+	const minIteBoo = iteCouNum != null && iteCouNum <= 2; // What: Minimum Item Boolean. Why: A picker needs at least 2 items for a pick to be a real choice, so this one must be refused if deleting it would drop below that; iteCouNum is the picker's current total including this item, and a caller that never wires it up (undefined) is treated as unrestricted rather than silently blocking. How: This is true only when iteCouNum is actually known and already at or under 2.
 
 	// #endregion Delete Confirm
 
@@ -499,7 +499,7 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 					 * "Shortest"/"Longest"/"Refill" (ease-down) get entirely
 					 * different tip copy, not just relabeled headings.
 					 * FilButCom (fill-button.tsx) has no identity of its own
-					 * to distinguish it by, and it only renders for ONE
+					 * to distinguish it by, and it only renders for one
 					 * direction at a time, so nothing else marks exactly "this
 					 * direction's ease rows".
 					 *
@@ -658,7 +658,7 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 
 						</div>
 
-						<span className={ cssModObj.weiNonSpa }>No weight</span>{ /* What: Weight None Span Element. Why: This row still needs SOME visible content where a control would otherwise sit. How: This renders the literal phrase "No weight". */ }
+						<span className={ cssModObj.weiNonSpa }>No weight</span>{ /* What: Weight None Span Element. Why: This row still needs some visible content where a control would otherwise sit. How: This renders the literal phrase "No weight". */ }
 
 
 					</div>

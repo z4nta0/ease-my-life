@@ -33,7 +33,7 @@ import type { ReactNode } from 'react';               // What: React Node. Why: 
  * card (Step N of N, "Skip"/"Back"/"Next"). Shared by the Welcome Tour
  * (onboarding/welcome-tour.tsx) and the per-feature mini-tours built on it.
  * This file owns none of any specific tour's content or business logic, only
- * the mechanics, such as spotlight positioning. This is NOT used by the
+ * the mechanics, such as spotlight positioning. This is not used by the
  * on-demand help mode (see help/mode.tsx): that is simultaneous
  * multi-highlight with no dimming that blocks clicks and no sequential coach,
  * a genuinely different engine.
@@ -196,7 +196,7 @@ const isaDocFun = ( curScrEle : Element ) : boolean => curScrEle === document.sc
  *
  * @summary
  * The highest screen-y a spotlight/coach can safely reach without landing
- * UNDER the floating bottom tab bar (tabPlacement 'bottom' only; the other two
+ * under the floating bottom tab bar (tabPlacement 'bottom' only; the other two
  * placements do not occupy this edge, so there is nothing to clamp against and
  * this returns the viewport height, i.e. no constraint). Mirrors safTopFun's
  * own job for the opposite edge.
@@ -215,7 +215,7 @@ const isaDocFun = ( curScrEle : Element ) : boolean => curScrEle === document.sc
  *
 */
 
-const safBotFun = () : number => { // What: Safe Bottom Function. Why: A bottom-anchored tab bar is the one piece of chrome that clips from the BOTTOM of the viewport instead of the top. How: This returns the bar's own top edge when present, otherwise the full viewport height.
+const safBotFun = () : number => { // What: Safe Bottom Function. Why: A bottom-anchored tab bar is the one piece of chrome that clips from the bottom of the viewport instead of the top. How: This returns the bar's own top edge when present, otherwise the full viewport height.
 
 
 	const barCurEle = document.querySelector( '[data-placement="bottom"] > [data-element-name-hook~="appTabNav"]' ); // What: Bar Current Element. Why: Only a bottom-placed tab bar occupies this edge at all. How: This looks up the bar element fresh on every call.
@@ -237,19 +237,19 @@ const safBotFun = () : number => { // What: Safe Bottom Function. Why: A bottom-
  * safTopFun = Safe Top Function
  *
  * @summary
- * The lowest screen-y a SPOTLIGHT/TARGET can safely sit without landing under
+ * The lowest screen-y a spotlight/TARGET can safely sit without landing under
  * fixed/sticky Today-tab chrome: the sticky header, plus, on mobile, where the
  * groups rail flips from a side column to a horizontal pill bar stacked below
  * the header, that rail too, plus the Edit Mode banner (present whenever
  * editMode is on, at any width; see tab-today.tsx's ediBanDiv, which sits
  * sticky just below the header and, despite being in normal flow, does not
  * actually push .todLayDiv's content down to clear it). A target scrolled up
- * underneath any of these would be genuinely HIDDEN (they are sticky, so they
+ * underneath any of these would be genuinely hidden (they are sticky, so they
  * keep painting on top of whatever scrolls beneath them), not just visually
  * crowded; this floor exists to stop that, and applies when placing a target
  * or spotlight.
  *
- * The COACH card is a different story: it renders inside .touOveDiv, a z-index
+ * The coach card is a different story: it renders inside .touOveDiv, a z-index
  * 20 overlay well above any of this chrome (header, rail, and the Edit Mode
  * banner alike), so it can sit wherever it likes on screen without ever being
  * physically obscured by any of it. Passing forCoaBoo:true (all of the coach's
@@ -495,7 +495,7 @@ type GtcProTyp = { actIdeStr : string, actStoObj : ActStoTyp, onBacTouFun? : ( c
  * - `advCliStr` (String): An optional CSS selector, independent of cirBoo:
  *   "Next" stays enabled and works as normal (this step narrates, it does not
  *   force the real interaction), but a real click landing on this selector is
- *   ALSO treated as clicking "Next", the same priActFun call, runFun included.
+ *   also treated as clicking "Next", the same priActFun call, runFun included.
  *   For a step whose body copy already tells the user "we'll do this for you,
  *   or do it yourself via the real button", the real button's own click should
  *   count as having advanced, not leave the user still needing to also click
@@ -516,7 +516,7 @@ type GtcProTyp = { actIdeStr : string, actStoObj : ActStoTyp, onBacTouFun? : ( c
  *   cirBoo: instead of advancing immediately after a cirBoo step's target
  *   click, this polls (every animation frame) until an element matching this
  *   selector actually appears, then advances. For a click that kicks off
- *   something ASYNC whose result IS the next step's own target, e.g. the
+ *   something async whose result is the next step's own target, e.g. the
  *   Pickers tour's "Manual Generation" step, where clicking "Pick One" starts
  *   a multi-second spin animation and the "Send to Today" button (the next
  *   step's target) does not exist until it resolves; advancing on the usual
@@ -528,7 +528,7 @@ type GtcProTyp = { actIdeStr : string, actStoObj : ActStoTyp, onBacTouFun? : ( c
  *
  * - `bodEle` (Element): The coach card's body copy.
  *
- * - `catBoo` (Boolean): True if this step's target can be TALLER than the
+ * - `catBoo` (Boolean): True if this step's target can be taller than the
  *   viewport itself (e.g. a highlighted region that is most of a mobile
  *   screen's height). The normal reserve-space logic (decResFun) only solves
  *   "does the coach fit adjacent to the target": it pads the target further
@@ -539,7 +539,7 @@ type GtcProTyp = { actIdeStr : string, actStoObj : ActStoTyp, onBacTouFun? : ( c
  *   initial scroll target (the target starts right below where the coach will
  *   land) instead of the general pad/padBotNum math, which does not reliably
  *   land a too-tall target anywhere useful on the very first frame. The
- *   coach's own ONGOING position needs no special case at all beyond that: the
+ *   coach's own ongoing position needs no special case at all beyond that: the
  *   normal below/above placement logic already reacts to the tracked rect
  *   (clamped to the safe viewport area, not the target's full height), so it
  *   naturally sits above the target while most of it is still below the fold,
@@ -556,7 +556,7 @@ type GtcProTyp = { actIdeStr : string, actStoObj : ActStoTyp, onBacTouFun? : ( c
  * - `cliSelStr` (String): An optional override for what counts as "on
  *   target" for the click-guard/cirBoo logic specifically (the spotlight
  *   tracking and scroll-into-view still key off selStr). It defaults to
- *   selStr, and is only needed when a step highlights a BIGGER box than what
+ *   selStr, and is only needed when a step highlights a bigger box than what
  *   it actually wants clicked, e.g. the whole picker stage plus actions area
  *   with multiple buttons in it, only one of which should count. Without this,
  *   any click landing anywhere inside selStr (a disabled sibling button
@@ -566,9 +566,9 @@ type GtcProTyp = { actIdeStr : string, actStoObj : ActStoTyp, onBacTouFun? : ( c
  *   author actually wants from a highlight wider than its real target.
  *
  * - `cptSelStr` (String): An optional CSS selector naming element(s) whose
- *   click should reach their OWN real handler untouched: neither blocked by
+ *   click should reach their own real handler untouched: neither blocked by
  *   the click-guard nor treated as satisfying cirBoo/advCliStr, unlike
- *   cliSelStr (which ALSO counts as the step's own advancing click). For a
+ *   cliSelStr (which also counts as the step's own advancing click). For a
  *   real, repeatable action inside a cirBoo step that must stay genuinely
  *   usable without also counting as "the" advancing click, e.g. "Re-Roll"
  *   inside the Pickers tour's Manual Generation step.
@@ -588,7 +588,7 @@ type GtcProTyp = { actIdeStr : string, actStoObj : ActStoTyp, onBacTouFun? : ( c
  *
  * - `resBoo` (Boolean): Defaults to true (a step whose target is already
  *   rendered and durable qualifies). Set false on a step
- *   whose target only exists because an EARLIER step's un-persisted side
+ *   whose target only exists because an earlier step's un-persisted side
  *   effect put it there (e.g. a form opened by a previous click): a reload
  *   wipes that side effect, so resuming directly into such a step would
  *   highlight nothing and just trip the not-found watchdog a few seconds
@@ -598,7 +598,7 @@ type GtcProTyp = { actIdeStr : string, actStoObj : ActStoTyp, onBacTouFun? : ( c
  *   back to the intro.
  *
  * - `rhsBoo` (Boolean): True if this step's target lives in a row that scrolls
- *   HORIZONTALLY (e.g. a tab strip), rather than being reachable through the
+ *   horizontally (e.g. a tab strip), rather than being reachable through the
  *   normal vertical scroll the rest of briTarFun's own math handles (that
  *   math, and getScrFun, which only ever looks for a vertically-overflowing
  *   ancestor, has no horizontal equivalent, so a target sitting off the
@@ -607,7 +607,7 @@ type GtcProTyp = { actIdeStr : string, actStoObj : ActStoTyp, onBacTouFun? : ( c
  *   start of each briTarFun call, once the target is found. It is not
  *   currently used by any step (the picker mini-tour's own "+Add" step used to
  *   need this, see buiNewFun's own comment in onboarding/picker-tours.tsx for
- *   why moving that tab to the FRONT of its strip retired it), but the flag
+ *   why moving that tab to the front of its strip retired it), but the flag
  *   itself stays generic for the next horizontally-scrolling row a step needs
  *   to reach into.
  *
@@ -715,7 +715,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 	const spoEleRef = React.useRef< HTMLDivElement | null >( null ); // What: Spotlight Element Reference. Why: The spotlight is positioned imperatively every frame (no React lag) rather than through React state alone. How: This is attached to the rendered touSpoDiv div below.
 	const meaCoaRef = React.useRef< HTMLDivElement | null >( null ); // What: Measure Coach Reference. Why: A hidden, off-screen coach clone needs a handle so its real rendered height can be measured. How: This is attached to the hidden measurer JSX below.
 	const reaCoaRef = React.useRef< HTMLDivElement | null >( null ); // What: Real Coach Reference. Why: The real, visible coach is also positioned imperatively every frame, same as the spotlight. How: This is attached to the rendered .coaCarDiv div below and written to by plaTarFun.
-	const coaHeiRef = React.useRef( coaHeiNum );                     // What: Coach Height Reference. Why: The position-tracking effect below reads this ref rather than coaHeiNum directly, since that effect's own deps are [curSelStr, curSteNum]: whenever React re-renders without those changing (exactly what happens right after the layout effect below corrects coaHeiNum for a step whose coach differs in height from the one before it), React reuses that effect's ORIGINAL closure rather than the fresher one, permanently freezing whatever coaHeiNum was still stale at that render. How: This is written to on every render, so decResFun always reads the latest measured height regardless of which closure is still live; most visible navigating Back into a step whose coach is taller than the one it is coming from.
+	const coaHeiRef = React.useRef( coaHeiNum );                     // What: Coach Height Reference. Why: The position-tracking effect below reads this ref rather than coaHeiNum directly, since that effect's own deps are [curSelStr, curSteNum]: whenever React re-renders without those changing (exactly what happens right after the layout effect below corrects coaHeiNum for a step whose coach differs in height from the one before it), React reuses that effect's original closure rather than the fresher one, permanently freezing whatever coaHeiNum was still stale at that render. How: This is written to on every render, so decResFun always reads the latest measured height regardless of which closure is still live; most visible navigating Back into a step whose coach is taller than the one it is coming from.
 
 
 	coaHeiRef.current = coaHeiNum; // What: Coach Height Reference Sync. Why: This must happen on every render, not just inside an effect, so the very next synchronous read (even before any effect runs) already sees the latest value. How: This assigns coaHeiNum straight into coaHeiRef.current.
@@ -740,7 +740,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 
 	// #region Bus And Resume Publishing Effects
 
-	React.useEffect( () => { // What: Bus Phase Effect. Why: Other tabs read bus.touPhaStr === 'tour' to know a guided tour of SOME kind is active, without caring which one (e.g. the Today tab's empty states stay hidden while it is). How: This is published for the duration this component is mounted and cleared back to 'off' on unmount, however that happens.
+	React.useEffect( () => { // What: Bus Phase Effect. Why: Other tabs read bus.touPhaStr === 'tour' to know a guided tour of some kind is active, without caring which one (e.g. the Today tab's empty states stay hidden while it is). How: This is published for the duration this component is mounted and cleared back to 'off' on unmount, however that happens.
 
 
 		emlTouObj.set( { touPhaStr : 'tour' } ); // What: Phase Publish. Why: Other modules gating on "is any tour running" needs this flipped on the instant this component mounts. How: This writes touPhaStr : 'tour' onto the shared bus.
@@ -756,11 +756,11 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 
 	React.useEffect( () => { emlTouObj.set( { touSteNum : curSteNum } ); }, [ curSteNum ] ); // What: Step Publish Effect. Why: Other modules read bus.touSteNum to gate behavior on a specific step index (e.g. the Data tab's disabled-control gates). How: This republishes the touSteNum field whenever curSteNum changes. // What: Effect Dependency Array. Why: This must re-run whenever curSteNum itself changes. How: curSteNum is the exact value being published.
 	React.useEffect( () => { emlTouObj.set( { touIdeStr : touIdeStr } ); }, [ touIdeStr ] ); // What: Tour Identifier Publish Effect. Why: This lets a consumer that acts only during one tour's specific step tell tours apart, e.g. the Pickers page tour's "Add" button gate. How: This is never cleared on unmount, like `touSteNum` itself, since touPhaStr, which is cleared, tells a reader whether any tour is up. // What: Effect Dependency Array. Why: This must re-run whenever the touIdeStr prop itself changes. How: touIdeStr is the exact value being published.
-	React.useEffect( () => { emlTouObj.set( { resTopNum : resTopNum } ); }, [ resTopNum ] ); // What: Reserve Top Publish Effect. Why: This is published on the bus so the active tab (which owns the actual scrollable content) can apply it, since this component only overlays the page and does not own that layout. How: resTopNum itself is set by the position-tracking effect below, decided ONCE per step rather than continuously, see the comment on decResFun there for why. // What: Effect Dependency Array. Why: This must re-run whenever resTopNum itself changes. How: resTopNum is the exact value being published.
+	React.useEffect( () => { emlTouObj.set( { resTopNum : resTopNum } ); }, [ resTopNum ] ); // What: Reserve Top Publish Effect. Why: This is published on the bus so the active tab (which owns the actual scrollable content) can apply it, since this component only overlays the page and does not own that layout. How: resTopNum itself is set by the position-tracking effect below, decided once per step rather than continuously, see the comment on decResFun there for why. // What: Effect Dependency Array. Why: This must re-run whenever resTopNum itself changes. How: resTopNum is the exact value being published.
 
 
 
-	React.useEffect( () => { // What: Resume Persist Effect. Why: A reload should be able to resume this tour from wherever it left off; this effect writes the checkpoint that resSteNum later restores, and expects a single mounted tour. How: This only actually persists a step marked resBoo (default true, see that field's own doc comment above), so a reload always resumes at the latest SAFE step rather than a step whose target only exists because of an earlier, un-persisted side effect.
+	React.useEffect( () => { // What: Resume Persist Effect. Why: A reload should be able to resume this tour from wherever it left off; this effect writes the checkpoint that resSteNum later restores, and expects a single mounted tour. How: This only actually persists a step marked resBoo (default true, see that field's own doc comment above), so a reload always resumes at the latest safe step rather than a step whose target only exists because of an earlier, un-persisted side effect.
 
 
 		if ( steObjArr[ curSteNum ] && steObjArr[ curSteNum ].resBoo === false ) return; // What: Non-Resumable Guard. Why: Landing on a non-resBoo step, forward or back, must leave the last persisted checkpoint alone. How: This bails out before writing anything whenever the current step explicitly opts out.
@@ -825,14 +825,14 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 	const curSteRef = React.useRef( curSteObj ); // What: Current Step Reference. Why: Blocking every click during a tour except the coach card and the current step's own highlighted target(s) needs a listener that only needs to exist for as long as this component is mounted, without re-attaching per step. How: This is read fresh on every click rather than closed over stale, since curSteObj is re-evaluated fresh on every render.
 
 
-	curSteRef.current = curSteObj; // What: Current Step Reference Sync. Why: The click-guard effect below reads this ref on every real click, so it must always reflect the LATEST render's curSteObj, not a stale closure. How: This assigns curSteObj into curSteRef.current on every render.
+	curSteRef.current = curSteObj; // What: Current Step Reference Sync. Why: The click-guard effect below reads this ref on every real click, so it must always reflect the latest render's curSteObj, not a stale closure. How: This assigns curSteObj into curSteRef.current on every render.
 
 
 
-	const steNumRef = React.useRef( curSteNum ); // What: Step Number Reference. Why: This mirrors curSteRef, but for the raw step NUMBER rather than the step object, used by priActFun's own advSelStr poll below, which needs to notice a step change made for some OTHER reason (Back, Skip) while it was still waiting. How: curSteObj itself is not reliable for that same check, since steps are rebuilt as fresh objects on every render, so curSteRef.current would read as "changed" on the very next unrelated re-render even when the step index never actually moved.
+	const steNumRef = React.useRef( curSteNum ); // What: Step Number Reference. Why: This mirrors curSteRef, but for the raw step number rather than the step object, used by priActFun's own advSelStr poll below, which needs to notice a step change made for some other reason (Back, Skip) while it was still waiting. How: curSteObj itself is not reliable for that same check, since steps are rebuilt as fresh objects on every render, so curSteRef.current would read as "changed" on the very next unrelated re-render even when the step index never actually moved.
 
 
-	steNumRef.current = curSteNum; // What: Step Number Reference Sync. Why: This must always reflect the LATEST render's curSteNum. How: This assigns curSteNum into steNumRef.current on every render.
+	steNumRef.current = curSteNum; // What: Step Number Reference Sync. Why: This must always reflect the latest render's curSteNum. How: This assigns curSteNum into steNumRef.current on every render.
 
 
 
@@ -911,7 +911,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 	 *
 	*/
 
-	const isaPasFun = ( cliEveObj : MouseEvent ) => { // What: Is-A Pass-Through Function. Why: A step's optional cptSelStr names element(s) that should reach their OWN real click handler normally, unlike cliSelStr (which ALSO satisfies cirBoo and advances the tour): a pass-through click does neither, it is neither blocked nor treated as "the" action. How: This checks whether cliEveObj's own target sits inside any element matched by the current step's own cptSelStr; built for App Features' own manual-pick tour, where "Re-Roll" needs to stay genuinely usable (a real re-roll, its own animation) without also counting as the step's advancing click the way clicking "Send to Today" does.
+	const isaPasFun = ( cliEveObj : MouseEvent ) => { // What: Is-A Pass-Through Function. Why: A step's optional cptSelStr names element(s) that should reach their own real click handler normally, unlike cliSelStr (which also satisfies cirBoo and advances the tour): a pass-through click does neither, it is neither blocked nor treated as "the" action. How: This checks whether cliEveObj's own target sits inside any element matched by the current step's own cptSelStr; built for App Features' own manual-pick tour, where "Re-Roll" needs to stay genuinely usable (a real re-roll, its own animation) without also counting as the step's advancing click the way clicking "Send to Today" does.
 
 
 		const livSteObj = curSteRef.current; // What: Live Step Object. Why: The freshest step object must be read off the ref, not a stale render closure. How: This reads curSteRef.current directly.
@@ -1024,7 +1024,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 
 			// #region Target Click Checks
 
-			if ( livSteObj && livSteObj.advCliStr && tarHitFun( livSteObj.advCliStr, cliEveObj.target as Node ) ) { // What: Advance-On Check. Why: See advCliStr's own doc comment in GuiTouCom's own JSDoc above, an optional real-action shortcut, NOT a cirBoo step ("Next" keeps working normally too): the real target's click just also counts as clicking "Next". How: This runs the primary action when the click lands inside an advCliStr match, then returns. // What: Type Assertion Note. Why: A click always involves a node in the page, while the event types its target as any EventTarget. How: The as Node lets it be read as one.
+			if ( livSteObj && livSteObj.advCliStr && tarHitFun( livSteObj.advCliStr, cliEveObj.target as Node ) ) { // What: Advance-On Check. Why: See advCliStr's own doc comment in GuiTouCom's own JSDoc above, an optional real-action shortcut, not a cirBoo step ("Next" keeps working normally too): the real target's click just also counts as clicking "Next". How: This runs the primary action when the click lands inside an advCliStr match, then returns. // What: Type Assertion Note. Why: A click always involves a node in the page, while the event types its target as any EventTarget. How: The as Node lets it be read as one.
 
 
 				priActRef.current(); // What: Primary Action Trigger. Why: An advCliStr click must run the exact same priActFun logic a real "Next" click would. How: This calls the latest priActFun via its own ref.
@@ -1038,7 +1038,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 
 
 
-			if ( livSteObj && tarHitFun( livSteObj.cliSelStr || livSteObj.selStr, cliEveObj.target as Node ) ) { // What: Target Click Check. Why: A cirBoo step's target click IS its primary action, since the "Next" button is disabled, so this is the only way forward. How: This runs the primary action for a cirBoo step, then returns so the target click itself goes through. // What: Type Assertion Note. Why: A click always involves a node in the page, while the event types its target as any EventTarget. How: The as Node lets it be read as one.
+			if ( livSteObj && tarHitFun( livSteObj.cliSelStr || livSteObj.selStr, cliEveObj.target as Node ) ) { // What: Target Click Check. Why: A cirBoo step's target click is its primary action, since the "Next" button is disabled, so this is the only way forward. How: This runs the primary action for a cirBoo step, then returns so the target click itself goes through. // What: Type Assertion Note. Why: A click always involves a node in the page, while the event types its target as any EventTarget. How: The as Node lets it be read as one.
 
 
 				if ( livSteObj.cirBoo ) priActRef.current(); // What: Require-Click Trigger. Why: Only a cirBoo step treats its own target click as the advancing action. How: This calls the latest priActFun only when the live step actually requires it.
@@ -1071,7 +1071,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 
 
 
-		const focGuaFun = ( focEveObj : FocusEvent ) => { // What: Focusout Guard Function. Why: The mousedown guard above only covers focus loss caused by a press elsewhere on the page; the target can also lose focus with no press behind it, and React then calls the target's own onBlur, e.g. GroHeaCom's own cmtEdiFun, which closes the rename input and makes the step's target vanish. How: This stops propagation of the native 'focusout' in capture phase at the document, above React's delegated onBlur listener at the root, so the target's own onBlur never runs. A focus move INTO the coach (focEveObj.relatedTarget), e.g. Tab-ing to the "Next"/"Done" button, is exempt, since it is a deliberate way to leave the target, the same as a click on the coach is under isaOffFun's own coaCarDiv hook exemption.
+		const focGuaFun = ( focEveObj : FocusEvent ) => { // What: Focusout Guard Function. Why: The mousedown guard above only covers focus loss caused by a press elsewhere on the page; the target can also lose focus with no press behind it, and React then calls the target's own onBlur, e.g. GroHeaCom's own cmtEdiFun, which closes the rename input and makes the step's target vanish. How: This stops propagation of the native 'focusout' in capture phase at the document, above React's delegated onBlur listener at the root, so the target's own onBlur never runs. A focus move into the coach (focEveObj.relatedTarget), e.g. Tab-ing to the "Next"/"Done" button, is exempt, since it is a deliberate way to leave the target, the same as a click on the coach is under isaOffFun's own coaCarDiv hook exemption.
 
 
 			// #region Early Exemptions
@@ -1095,7 +1095,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 
 
 
-			if ( !tarHitFun( livSteObj.cliSelStr || livSteObj.selStr, focEveObj.target as Node ) ) return; // What: On-Target Guard. Why: Only a focus loss FROM the current step's own target needs protecting. How: This returns whenever the event's own target does not sit inside any element the step's own cliSelStr/selStr currently matches. // What: Type Assertion Note. Why: A focus move always involves a node in the page, while the event types its target as any EventTarget. How: The as Node lets it be read as one.
+			if ( !tarHitFun( livSteObj.cliSelStr || livSteObj.selStr, focEveObj.target as Node ) ) return; // What: On-Target Guard. Why: Only a focus loss from the current step's own target needs protecting. How: This returns whenever the event's own target does not sit inside any element the step's own cliSelStr/selStr currently matches. // What: Type Assertion Note. Why: A focus move always involves a node in the page, while the event types its target as any EventTarget. How: The as Node lets it be read as one.
 
 			// #endregion Target Checks
 
@@ -1208,7 +1208,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 	 *
 	*/
 
-	const skiTouFun = () => { // What: Skip Tour Function. Why: Everything that is NOT genuine completion (the "Skip" button, but also the not-found watchdog and a resumed/advanced step index past the end of `steObjArr`) funnels through here instead of onFinTouFun, since none of these mean the tour's content was actually finished. How: This clears activeTour, calls the caller's own onSkiTouFun (or onFinTouFun when onSkiTouFun was omitted), then lands back on a pristine Today.
+	const skiTouFun = () => { // What: Skip Tour Function. Why: Everything that is not genuine completion (the "Skip" button, but also the not-found watchdog and a resumed/advanced step index past the end of `steObjArr`) funnels through here instead of onFinTouFun, since none of these mean the tour's content was actually finished. How: This clears activeTour, calls the caller's own onSkiTouFun (or onFinTouFun when onSkiTouFun was omitted), then lands back on a pristine Today.
 
 
 		actStoObj.setOnbFun( { activeTour : null } ); // What: Active Tour Clear. Why: A skipped tour must not still look resBoo to a future mount. How: This overwrites the persisted checkpoint with null.
@@ -1327,13 +1327,13 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 	 *
 	*/
 
-	const priActFun = () => { // What: Primary Action Function. Why: The primary button's side effect (if any) runs first, then either finishes the tour ('Done') or advances to the next step; step authors never call navSteFun/selTabFun themselves, keeping runFun() a pure side effect and navigation fully generic. How: For a cirBoo step, this fires from the click-guard's CAPTURE-phase handling of the real target's click, the same event as the target's own native (bubble-phase) handler, which has not run yet; runFun() has to stay synchronous here (some steps' own prefill staging depends on landing before that native handler reads it), but advancing/finishing must NOT, since a 'Done' step's finTouFun calls selTabFun away and unmounts this tour, and doing that synchronously here can remove the target from the DOM before its own bubble-phase handler ever fires, observed concretely on the Picker tour's "Create Picker" step, where the real submit() got skipped entirely because finTouFun tore down the page mid-click; deferring the advance/finish by a tick lets the browser finish dispatching the native click (including the target's own handler) first, since a cirBoo step's target is real UI the user just interacted with, so nothing in `steObjArr` should be reading tour curSteNum synchronously off this same click.
+	const priActFun = () => { // What: Primary Action Function. Why: The primary button's side effect (if any) runs first, then either finishes the tour ('Done') or advances to the next step; step authors never call navSteFun/selTabFun themselves, keeping runFun() a pure side effect and navigation fully generic. How: For a cirBoo step, this fires from the click-guard's CAPTURE-phase handling of the real target's click, the same event as the target's own native (bubble-phase) handler, which has not run yet; runFun() has to stay synchronous here (some steps' own prefill staging depends on landing before that native handler reads it), but advancing/finishing must not, since a 'Done' step's finTouFun calls selTabFun away and unmounts this tour, and doing that synchronously here can remove the target from the DOM before its own bubble-phase handler ever fires, observed concretely on the Picker tour's "Create Picker" step, where the real submit() got skipped entirely because finTouFun tore down the page mid-click; deferring the advance/finish by a tick lets the browser finish dispatching the native click (including the target's own handler) first, since a cirBoo step's target is real UI the user just interacted with, so nothing in `steObjArr` should be reading tour curSteNum synchronously off this same click.
 
 
 		if ( curSteObj.runFun ) { // What: Run Side Effect Guard. Why: Not every step supplies a side effect. How: This only runs the suppressed curSteObj.runFun() call when the current step actually names one.
 
 
-			supGuaRef.current = true; // What: Guard Suppression. Why: A runFun() that drives a real click on something outside the CURRENT step's own target (e.g. staging the NEXT step's target on a different part of the page) would otherwise get blocked by the same document-level guard that stops the USER clicking off-target, since curSteRef.current still points at this step (the index has not advanced yet), so a synthetic click landing anywhere else would read as off-target and get preventDefault/stopPropagation'd before its own handler ever runs. How: This flips supGuaRef.current on before calling curSteObj.runFun().
+			supGuaRef.current = true; // What: Guard Suppression. Why: A runFun() that drives a real click on something outside the current step's own target (e.g. staging the next step's target on a different part of the page) would otherwise get blocked by the same document-level guard that stops the user clicking off-target, since curSteRef.current still points at this step (the index has not advanced yet), so a synthetic click landing anywhere else would read as off-target and get preventDefault/stopPropagation'd before its own handler ever runs. How: This flips supGuaRef.current on before calling curSteObj.runFun().
 
 
 			curSteObj.runFun(); // What: Run Callback. Why: The step's own declared side effect must actually execute. How: This calls curSteObj.runFun() with no arguments.
@@ -1383,10 +1383,10 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 		// #endregion advSteFun
 
 
-		if ( curSteObj.cirBoo && curSteObj.advSelStr ) { // What: Advance-Selector Poll Guard. Why: The real click just kicked off something ASYNC whose result is the next step's own target, e.g. the Pickers tour's "Manual Generation" step, where clicking "Pick One" starts a multi-second spin animation and the "Send to Today" button (the next step's target) does not exist until it resolves. How: Advancing on the usual immediate timer would move the step index forward before that target exists, and the position-tracking effect's own "target not found yet" fallback would render a bare dim with no coach at all for however long that takes, reading as the tour blanking out mid-click; polling here instead means THIS step's own already-resolved coach and highlight just keep sitting there, unbothered, for the whole wait, and the jump to the next step only happens once its target is actually ready to be found immediately.
+		if ( curSteObj.cirBoo && curSteObj.advSelStr ) { // What: Advance-Selector Poll Guard. Why: The real click just kicked off something async whose result is the next step's own target, e.g. the Pickers tour's "Manual Generation" step, where clicking "Pick One" starts a multi-second spin animation and the "Send to Today" button (the next step's target) does not exist until it resolves. How: Advancing on the usual immediate timer would move the step index forward before that target exists, and the position-tracking effect's own "target not found yet" fallback would render a bare dim with no coach at all for however long that takes, reading as the tour blanking out mid-click; polling here instead means this step's own already-resolved coach and highlight just keep sitting there, unbothered, for the whole wait, and the jump to the next step only happens once its target is actually ready to be found immediately.
 
 
-			const begSteNum = curSteNum; // What: Began Step Number. Why: The poll below checks the LIVE step number (via steNumRef, not this closure's own curSteNum) on each frame, so if the user goes "Back"/"Skip" in the meantime this can notice and bail out instead of firing a stale advance() later. How: This snapshots curSteNum at the moment the poll starts.
+			const begSteNum = curSteNum; // What: Began Step Number. Why: The poll below checks the live step number (via steNumRef, not this closure's own curSteNum) on each frame, so if the user goes "Back"/"Skip" in the meantime this can notice and bail out instead of firing a stale advance() later. How: This snapshots curSteNum at the moment the poll starts.
 
 
 			const polTarFun = () => { // What: Poll Target Function. Why: Each frame needs to check whether the async work has produced its own next-step target yet, without ever running past this component's own unmount or a step change made for some other reason. How: This bails out via mouStaRef/steNumRef, otherwise checks finTarFun(curSteObj.advSelStr) and either advances or schedules another frame.
@@ -1481,7 +1481,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 		// #region Tracking Flags
 
 		let isaCanBoo = false; // What: Is-A Cancelled Boolean. Why: This is the flag the frame loop and the bring retry check before doing anything. How: This starts false and is only ever written inside this effect's own closures.
-		let resDecBoo = false; // What: Reserve Decided Boolean. Why: Whether THIS step's target needs top-space reserved above it is declared here (not down by decResFun's own definition, where it conceptually belongs) because briTarFun now needs to read/set it on its very first call, before decResFun's own code further down has even run. How: See decResFun's own comment for the full reasoning on what this tracks and why the decision only ever happens once per step.
+		let resDecBoo = false; // What: Reserve Decided Boolean. Why: Whether this step's target needs top-space reserved above it is declared here (not down by decResFun's own definition, where it conceptually belongs) because briTarFun now needs to read/set it on its very first call, before decResFun's own code further down has even run. How: See decResFun's own comment for the full reasoning on what this tracks and why the decision only ever happens once per step.
 		let resAmoNum = 0;     // What: Reserve Amount Number. Why: Same reasoning as resDecBoo above, hoisted here so briTarFun can read/set it before decResFun's own code has run. How: See decResFun's own comment for the full reasoning on what this tracks.
 
 		let rafIdeNum : number; // What: Request-Animation-Frame Identifier Number. Why: This holds the current requestAnimationFrame handle so the cleanup below can cancel it. How: This starts uninitialized and is only ever written inside this effect's own closures.
@@ -1520,7 +1520,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 		 *
 		*/
 
-		const getScrFun = ( curTarEle : Element ) => { // What: Get Scroller Function. Why: The ACTUAL scrolling ancestor of the target must be resolved, since the target's scroller is not always the appConMai element (an inner panel can scroll instead, or nothing overflows and the page itself is the scroller), and a hardcoded appConMai would leave the target below the fold with the coach and spot off-screen, the dim-only "no highlight" state. How: This walks up from the target's parent to the first ancestor that actually scrolls, falling back to the document's own scroller.
+		const getScrFun = ( curTarEle : Element ) => { // What: Get Scroller Function. Why: The actual scrolling ancestor of the target must be resolved, since the target's scroller is not always the appConMai element (an inner panel can scroll instead, or nothing overflows and the page itself is the scroller), and a hardcoded appConMai would leave the target below the fold with the coach and spot off-screen, the dim-only "no highlight" state. How: This walks up from the target's parent to the first ancestor that actually scrolls, falling back to the document's own scroller.
 
 
 			let ancCurEle = curTarEle && curTarEle.parentElement; // What: Ancestor Current Element And Walker. Why: The walk needs to start from the target's own parent. How: This starts at curTarEle's own parentElement, or at curTarEle's own falsy value when it is missing.
@@ -1715,7 +1715,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 
 
 
-			if ( curSteObj.catBoo ) { // What: Coach-At-Top Guard. Why: See catBoo's own doc comment in GuiTouCom's own JSDoc above, scrolls so the target starts right where the coach (pinned to safTopNum) leaves off, instead of trying to fit the target's WHOLE height within the normal pad/padBotNum window below, which a too-tall target cannot do. How: This scrolls by the distance between the target's top and the spot just below the coach, then returns.
+			if ( curSteObj.catBoo ) { // What: Coach-At-Top Guard. Why: See catBoo's own doc comment in GuiTouCom's own JSDoc above, scrolls so the target starts right where the coach (pinned to safTopNum) leaves off, instead of trying to fit the target's whole height within the normal pad/padBotNum window below, which a too-tall target cannot do. How: This scrolls by the distance between the target's top and the spot just below the coach, then returns.
 
 
 				const desTopNum = safTopFun( { forCoaBoo : true } ) + rhyPixFun( 'm01' ) + coaHeiRef.current + rhyPixFun( 'bas' ); // What: Desired Top Number. Why: This is exactly where the target's own top edge should land. How: This adds the coach's own floor, its small-step margin, its current measured height, and a base-step gap. // Vertical Rhythm Base Minus 1 = 11px, Vertical Rhythm Base ~= 14.572px
@@ -1738,7 +1738,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 			const padBotNum = rhyPixFun( 'p08' );                                                      // What: Pad Bottom Number. Why: Same reasoning as padTopNum above, for the bottom margin. How: This is the vertical rhythm's p08 step in pixels at the current root font size, so it scales with the page's text size. // Vertical Rhythm Base Plus 8 ~= 138.199px
 			const minTopNum = Math.max( scrRecObj.top + padTopNum, safTopFun() + rhyPixFun( 'm01' ) ); // What: Minimum Top Number. Why: The top boundary also cannot sit above safTopFun(), since a fixed pad alone assumes Today's own sticky header (plus, when present, the Edit Mode banner) is shorter than it actually is, which on a short enough viewport (or once the banner adds its own height) lets a target that "fits" by the pad's math alone still land partly behind that chrome, with briTarFun then seeing no need to scroll further. How: This takes whichever floor is higher between the plain pad math and the safe-chrome floor. // Vertical Rhythm Base Minus 1 = 11px
 
-			let prdTopNum = null; // What: Predicted Top Number. Why: A target too tall to fit alongside the coach no matter where it is scrolled to needs reserve space, decided HERE using a PREDICTED landing position (wherever the branch just below is about to place it) rather than an OBSERVED post-scroll one, so it can be applied before this step's very first scroll instead of discovered only after that scroll already settled. How: prdTopNum mirrors whichever of the two branches below will actually fire; null (no scroll needed at all) is deliberately left unhandled, since a target that already fits without scrolling was never going to need reserve either.
+			let prdTopNum = null; // What: Predicted Top Number. Why: A target too tall to fit alongside the coach no matter where it is scrolled to needs reserve space, decided here using a predicted landing position (wherever the branch just below is about to place it) rather than an observed post-scroll one, so it can be applied before this step's very first scroll instead of discovered only after that scroll already settled. How: prdTopNum mirrors whichever of the two branches below will actually fire; null (no scroll needed at all) is deliberately left unhandled, since a target that already fits without scrolling was never going to need reserve either.
 
 
 			if ( tarRecObj.top < minTopNum ) prdTopNum = minTopNum; // What: Predicted Top From Above. Why: A target starting above the safe floor will be scrolled down to exactly minTopNum. How: This sets prdTopNum to minTopNum whenever the target's own top sits above it.
@@ -1844,7 +1844,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 		 *
 		*/
 
-		const claChrFun = ( curRecObj : BoxRecTyp, curEleArr : Element[] ) => { // What: Clamp Chrome Function. Why: Today's own sticky header (and, on mobile, the groups rail stacked below it) plus a floating bottom tab bar (tabPlacement 'bottom') both sit at a higher z-index than the surrounding content but a LOWER one than this tour overlay, so a highlighted rect reaching past either one's edge would expose it through the spotlight's cutout (a box-shadow "hole") instead of dimming it, reading as if that chrome were part of the highlighted target. How: This clamps the rect actually drawn (not the one briTarFun scrolls by, which needs the real position) so the spotlight stops short of either safe zone; targets that live INSIDE the nav bar, the group rail, or Today's own header are exempt, since clamping those against their own containing chrome can squash the highlight down to a sliver sitting below/past the actual target instead of on it.
+		const claChrFun = ( curRecObj : BoxRecTyp, curEleArr : Element[] ) => { // What: Clamp Chrome Function. Why: Today's own sticky header (and, on mobile, the groups rail stacked below it) plus a floating bottom tab bar (tabPlacement 'bottom') both sit at a higher z-index than the surrounding content but a lower one than this tour overlay, so a highlighted rect reaching past either one's edge would expose it through the spotlight's cutout (a box-shadow "hole") instead of dimming it, reading as if that chrome were part of the highlighted target. How: This clamps the rect actually drawn (not the one briTarFun scrolls by, which needs the real position) so the spotlight stops short of either safe zone; targets that live inside the nav bar, the group rail, or Today's own header are exempt, since clamping those against their own containing chrome can squash the highlight down to a sliver sitting below/past the actual target instead of on it.
 
 
 			if ( curEleArr.some( ( curIteEle ) => curIteEle.closest( '[data-element-name-hook~="appTabNav"], [data-element-name-hook~="groRaiAsi"], [data-element-name-hook~="todPagHed"]' ) ) ) return curRecObj; // What: Chrome Membership Exemption. Why: A target that is itself part of the nav bar, the group rail, or Today's own header must never be clamped against that same chrome. How: This returns curRecObj untouched whenever any matched element sits inside one of those 3 containers, matched with one selector list.
@@ -1965,7 +1965,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 
 
 
-			if ( reaCoaRef.current ) { // What: Real Coach Ref Guard. Why: Same reasoning as the render function's own coach position: during briTarFun's (now smooth) scroll, the render function's OWN coach position (driven by the curRecObj React state set below, once per animation frame) lags a render/commit cycle behind the browser's own scroll animation and visibly stutters instead of gliding. How: Writing directly to the DOM here keeps the coach locked to the highlight, frame for frame; the render function still computes the same layout as a fallback for the coach's first paint each step (before this has run at all) and as the eventual React-driven value once it catches up.
+			if ( reaCoaRef.current ) { // What: Real Coach Ref Guard. Why: Same reasoning as the render function's own coach position: during briTarFun's (now smooth) scroll, the render function's own coach position (driven by the curRecObj React state set below, once per animation frame) lags a render/commit cycle behind the browser's own scroll animation and visibly stutters instead of gliding. How: Writing directly to the DOM here keeps the coach locked to the highlight, frame for frame; the render function still computes the same layout as a fallback for the coach's first paint each step (before this has run at all) and as the eventual React-driven value once it catches up.
 
 
 				const vieWidNum = window.innerWidth;                                                          // What: Viewport Width Number. Why: The layout math below needs the current viewport width. How: This is read fresh from window on every call.
@@ -2037,7 +2037,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 		 *
 		*/
 
-		const decResFun = ( curEleArr : HTMLElement[] ) => { // What: Decide Reserve Function. Why: This decides how much top-space (if any) THIS step's target needs reserved above it, ONCE, the very first time the target's own geometry has settled, rather than continuously on every frame. How: A continuous decision looks right on Today (its highlight is tall enough that scrolling never changes the verdict) but flips mid-scroll on shorter pages like Pickers, where scrolling the header over the target can cross the "fits above" threshold WHILE THE USER IS STILL SCROLLING, jumping the layout under them; deciding once and locking it for the step's duration reads like a person who sized up the space up front, not one who keeps rearranging things as you scroll.
+		const decResFun = ( curEleArr : HTMLElement[] ) => { // What: Decide Reserve Function. Why: This decides how much top-space (if any) this step's target needs reserved above it, once, the very first time the target's own geometry has settled, rather than continuously on every frame. How: A continuous decision looks right on Today (its highlight is tall enough that scrolling never changes the verdict) but flips mid-scroll on shorter pages like Pickers, where scrolling the header over the target can cross the "fits above" threshold while the user is still scrolling, jumping the layout under them; deciding once and locking it for the step's duration reads like a person who sized up the space up front, not one who keeps rearranging things as you scroll.
 
 
 			// #region Decision Guards
@@ -2136,7 +2136,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 					const desTopNum = safTopFun( { forCoaBoo : true } ) + rhyPixFun( 'm01' ) + coaHeiNum + rhyPixFun( 'bas' ); // What: Desired Top Number. Why: This scrolls so the target lands the coach's own height plus a base step and a small-step margin below the safe floor, the same threshold the "fits above" check above uses, and what the coach's own render-time placement needs to seat it flush above the target instead of overlapping it. How: This adds the safe floor, its small-step margin, the coach's own height, and a base-step gap. // Vertical Rhythm Base Minus 1 = 11px, Vertical Rhythm Base ~= 14.572px
 
 
-					scrAmoFun( freScrEle, freTopNum - desTopNum ); // What: Scroll By Desired Delta. Why: This is deliberately NOT a scroll that compensates for the padding just added (e.g. scrolling by +resAmoNum), since that would fully cancel the reserve's own effect, undoing the room it just opened up and leaving the coach exactly as short on space as before any reserve existed. How: This calls scrAmoFun with the gap between the target's own fresh top and its desired top.
+					scrAmoFun( freScrEle, freTopNum - desTopNum ); // What: Scroll By Desired Delta. Why: This is deliberately not a scroll that compensates for the padding just added (e.g. scrolling by +resAmoNum), since that would fully cancel the reserve's own effect, undoing the room it just opened up and leaving the coach exactly as short on space as before any reserve existed. How: This calls scrAmoFun with the gap between the target's own fresh top and its desired top.
 
 					// #endregion Scroll Compensation
 
@@ -2183,7 +2183,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 		let broScrNum : number | null = null;  // What: Brought Scroll Number. Why: The content-grew check below compares against the scroll height the target was last brought at, not just the previous frame's, so an expand animation growing a little each frame still adds up to one re-bring. How: This is set to the scroll height on the first bring and again after every content-grew re-bring.
 		let hasBroBoo : boolean       = false; // What: Has Brought Boolean. Why: briTarFun above should only run once as soon as the target actually exists, not on every frame; the loop below flips this once that first call has happened. How: This starts false and is set true the first time the target is found inside the loop.
 		let notFouNum : number | null = null;  // What: Not Found Number. Why: The watchdog below needs to track how long the target has been missing, not just whether it currently is. How: This starts null (never yet missing) and is set to a timestamp the first time the loop below finds nothing.
-		let preScrNum : number | null = null;  // What: Previous Scroll Number. Why: This tracks the scrollable content's total height so a step whose target stays put (no tab/step change) but whose SURROUNDING content grows or shrinks, e.g. the user does the step's own action themselves without ever clicking the coach's "Next", can still get nudged back into view. How: Ordinary scrolling never changes this value, so it does not fight the user scrolling around on purpose; only an actual content-size change re-triggers briTarFun; measured with resAmoNum subtracted out, otherwise decResFun's own CSS padding (added specifically to make room for the coach above a highlight too tall to fit either way) reads as "content grew", re-triggers briTarFun, and briTarFun scrolls the target right back up to its usual pad-from-top position, undoing the reserve and putting the coach right back on top of it.
+		let preScrNum : number | null = null;  // What: Previous Scroll Number. Why: This tracks the scrollable content's total height so a step whose target stays put (no tab/step change) but whose surrounding content grows or shrinks, e.g. the user does the step's own action themselves without ever clicking the coach's "Next", can still get nudged back into view. How: Ordinary scrolling never changes this value, so it does not fight the user scrolling around on purpose; only an actual content-size change re-triggers briTarFun; measured with resAmoNum subtracted out, otherwise decResFun's own CSS padding (added specifically to make room for the coach above a highlight too tall to fit either way) reads as "content grew", re-triggers briTarFun, and briTarFun scrolls the target right back up to its usual pad-from-top position, undoing the reserve and putting the coach right back on top of it.
 
 
 
@@ -2426,7 +2426,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 	const priLabStr = curSteObj.priStr + ( ( curSteObj.priStr !== 'Done' && !curSteObj.solBoo ) ? ' ›' : '' );                    // What: Primary Label String. Why: The measurer and both real "Next" buttons render the same label. How: This appends a trailing arrow glyph to curSteObj.priStr unless the step is 'Done' or solo.
 	const shoPulBoo = Boolean( curSteObj.cirBoo && ( !curSteObj.pulSelStr || !!document.querySelector( curSteObj.pulSelStr ) ) ); // What: Should Pulse Boolean. Why: See pulSelStr's own doc comment in GuiTouCom's own JSDoc above, this defaults to matching cirBoo exactly when unset, so every other cirBoo step pulses for its whole duration same as before. How: This is true whenever the step requires a click and either names no pulSelStr at all, or its own pulSelStr currently matches something.
 
-	const meaCoaEle = ( // What: Measure Coach Element. Why: This is a hidden clone of the coach, rendered off-screen the moment a step's content is known, BEFORE its target (and so curRecObj) resolves, unlike the real coach below; its only job is to give meaCoaRef's own layout effect something to measure early enough for decResFun (which runs inside the position-tracking effect, as soon as the target is first found, before the real coach exists in the DOM at all) to see this step's REAL height instead of a stale one measured off whatever the previous, possibly shorter, step happened to be. How: This renders a coach card holding the step's content fixed off-screen, so its measured height is ready before the real coach appears.
+	const meaCoaEle = ( // What: Measure Coach Element. Why: This is a hidden clone of the coach, rendered off-screen the moment a step's content is known, before its target (and so curRecObj) resolves, unlike the real coach below; its only job is to give meaCoaRef's own layout effect something to measure early enough for decResFun (which runs inside the position-tracking effect, as soon as the target is first found, before the real coach exists in the DOM at all) to see this step's real height instead of a stale one measured off whatever the previous, possibly shorter, step happened to be. How: This renders a coach card holding the step's content fixed off-screen, so its measured height is ready before the real coach appears.
 
 
 		<div
@@ -2494,7 +2494,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 
 
 
-	if ( !curRecObj ) { // What: No Rect Render Guard. Why: The target has not resolved yet (mid-navigation). How: This shows only the dim; the visible coach appears once its target resolves, so no stale/centered flash, but the hidden measurer still needs to be here so its height is ready by the time the target IS found.
+	if ( !curRecObj ) { // What: No Rect Render Guard. Why: The target has not resolved yet (mid-navigation). How: This shows only the dim; the visible coach appears once its target resolves, so no stale/centered flash, but the hidden measurer still needs to be here so its height is ready by the time the target is found.
 
 
 		return porBodFun( // What: Dim And Measurer Portal Return. Why: Until the target resolves, the page stays dimmed while the hidden measurer sizes the coach. How: This portals the dim and meaCoaEle onto document.body.
@@ -2529,7 +2529,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 	// #region Coach Layout Values
 
 	const spoPadNum = spoPadFun( curSteObj );                                             // What: Spotlight Pad Number. Why: See the position-tracking effect's own spoPadNum comment above, this is the render-time twin of that same value. How: This is 0 for a cirBoo step, otherwise the normal m02 step.
-	const coaLayObj = coaLayFun( curRecObj, coaHeiNum, coaWidNum, vieWidNum, vieHeiNum ); // What: Coach Layout Object. Why: This is the same shared math plaTarFun uses imperatively every frame, kept here too as the coach's own first-paint value each step and the eventual React-driven fallback once it catches up. How: This calls coaLayFun with the current curRecObj, coaHeiNum, and the current viewport/coach sizes; catBoo needs no special branch here at all any more, letting it fall through to the exact same below/above logic every other step already uses is what lets the coach flip to sit BELOW the target (arrow up) once there is room, instead of only ever attaching above it, since catBoo's own remaining job is upstream of this (skipping decResFun's own padding and giving briTarFun a precise initial scroll target).
+	const coaLayObj = coaLayFun( curRecObj, coaHeiNum, coaWidNum, vieWidNum, vieHeiNum ); // What: Coach Layout Object. Why: This is the same shared math plaTarFun uses imperatively every frame, kept here too as the coach's own first-paint value each step and the eventual React-driven fallback once it catches up. How: This calls coaLayFun with the current curRecObj, coaHeiNum, and the current viewport/coach sizes; catBoo needs no special branch here at all any more, letting it fall through to the exact same below/above logic every other step already uses is what lets the coach flip to sit below the target (arrow up) once there is room, instead of only ever attaching above it, since catBoo's own remaining job is upstream of this (skipping decResFun's own padding and giving briTarFun a precise initial scroll target).
 	const arrHorNum = arrHorFun( curRecObj, coaLayObj.left, coaWidNum );                  // What: Arrow Horizontal Number. Why: The real, visible coach's own render-time arrow position needs the same math plaTarFun uses imperatively. How: This calls arrHorFun with the current curRecObj and coaLayObj's own left.
 
 	// #endregion Coach Layout Values
@@ -2566,7 +2566,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 				}}
 
 				data-spot-drag-active={ draActBoo || undefined } // What: Spot Drag Active Attribute. Why: The spotlight drops its dimming shadow while a group or item is dragged, so the page underneath stays visible. How: This sets the presence-only attribute while draActBoo is true and removes it otherwise, since undefined leaves it off.
-			/>{ /* What: Tour Spotlight Div Element. Why: This is the actual highlight box drawn around the target. How: This pads curRecObj outward by spoPadNum on every side, disables any CSS transition since plaTarFun already moves it imperatively every frame, and marks its drag state with data-spot-drag-active and its pulse with a module class. */ }{ /* The highlight border itself stays during a drag (still marks the section being dragged); only its box-shadow, which is what dims the REST of the page (the touSpoDiv trick: a giant shadow darkens everything outside its own bounds), drops out, via the data-spot-drag-active override. Otherwise the darkened background would make it hard to see exactly where the group is landing. */ }
+			/>{ /* What: Tour Spotlight Div Element. Why: This is the actual highlight box drawn around the target. How: This pads curRecObj outward by spoPadNum on every side, disables any CSS transition since plaTarFun already moves it imperatively every frame, and marks its drag state with data-spot-drag-active and its pulse with a module class. */ }{ /* The highlight border itself stays during a drag (still marks the section being dragged); only its box-shadow, which is what dims the rest of the page (the touSpoDiv trick: a giant shadow darkens everything outside its own bounds), drops out, via the data-spot-drag-active override. Otherwise the darkened background would make it hard to see exactly where the group is landing. */ }
 
 
 

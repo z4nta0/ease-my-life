@@ -209,7 +209,7 @@ function cheStaFun ( appStaObj : StaAppTyp ) : { donNum : number, fulBoo : boole
  * othRmnFun = Others Remaining Function
  *
  * @summary
- * How many checklist items OTHER than the Generate card itself are still
+ * How many checklist items other than the Generate card itself are still
  * unresolved.
  *
  * @author z4nta0 <https://github.com/z4nta0>
@@ -241,7 +241,7 @@ function othRmnFun ( appStaObj : StaAppTyp ) : number { return CHE_IDE_ARR.filte
  * @summary
  * How many real (non-sample) pickers currently exist.
  *
- * Checks actual EXISTENCE in appStaObj.pickers, not checklist status: a
+ * Checks actual existence in appStaObj.pickers, not checklist status: a
  * picker's own checklist entry can go from 'finished' back to unresolved (an
  * uncheck) or to 'cancelled'/'skipped' (an X, or "Skip" on a replay)
  * without the real picker it already created ever being deleted (see
@@ -279,8 +279,8 @@ function reaPicFun ( appStaObj : StaAppTyp ) : number { return appStaObj.pickers
  * reaGenFun = Ready Generate Function
  *
  * @summary
- * The Generate card is actionable once every OTHER item is resolved (ready to
- * generate) AND at least one real picker exists (see reaPicFun above).
+ * The Generate card is actionable once every other item is resolved (ready to
+ * generate) and at least one real picker exists (see reaPicFun above).
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *

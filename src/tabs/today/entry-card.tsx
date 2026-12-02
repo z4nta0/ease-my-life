@@ -599,7 +599,7 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediModBoo, entRcdObj, is
 	if ( entRcdObj.kind === 'dayoff' ) { // What: Day-Off Branch. Why: A triggered conditional's own day-off card renders like a completable row, but with no item, no re-roll, and no editable name. How: This returns a dedicated article and skips every other branch below.
 
 
-		const daoFreBoo = Boolean( jusCheStr === entRcdObj.eid && entRcdObj.done );                                             // What: Day-Off Fresh Boolean. Why: This row's own brief "fresh" cue only plays right after IT specifically was just checked done. How: This compares jusCheStr against entRcdObj's own eid, and requires done to already be true.
+		const daoFreBoo = Boolean( jusCheStr === entRcdObj.eid && entRcdObj.done );                                             // What: Day-Off Fresh Boolean. Why: This row's own brief "fresh" cue only plays right after it specifically was just checked done. How: This compares jusCheStr against entRcdObj's own eid, and requires done to already be true.
 		const daoTitStr = entRcdObj.pickerName ? `${ entRcdObj.pickerName }, ${ entRcdObj.condName || 'Day off' }` : 'Day off'; // What: Day-Off Title String. Why: The truncatable title's tooltip and its screen-reader name need the full "{picker}, {conditional}" text even when the visible row itself wraps or truncates it. How: This combines entRcdObj's own pickerName and condName with a comma rather than the visible middle dot, falling back to a plain "Day off" when no picker name is recorded.
 
 
@@ -678,7 +678,7 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediModBoo, entRcdObj, is
 							entIdeStr={ entRcdObj.eid }
 
 							onSkiEntFun={ onSkiEntFun }
-						/>{ /* What: Skip Button Component. Why: Skip is the one action that DOES still apply to a day-off row. How: This calls onSkiEntFun with entRcdObj's own eid. */ }
+						/>{ /* What: Skip Button Component. Why: Skip is the one action that does still apply to a day-off row. How: This calls onSkiEntFun with entRcdObj's own eid. */ }
 
 
 
@@ -708,7 +708,7 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediModBoo, entRcdObj, is
 	if ( entRcdObj.kind === 'charging' ) { // What: Charging Branch. Why: An ease-up picker with nothing charged to its own threshold today still needs a completable placeholder row that applies the day's drift once checked. How: This returns a dedicated article and skips the real-pick branch below.
 
 
-		const chrFreBoo = Boolean( jusCheStr === entRcdObj.eid && entRcdObj.done ); // What: Charging Fresh Boolean. Why: This row's own brief "fresh" cue only plays right after IT specifically was just checked done. How: This compares jusCheStr against entRcdObj's own eid, and requires done to already be true.
+		const chrFreBoo = Boolean( jusCheStr === entRcdObj.eid && entRcdObj.done ); // What: Charging Fresh Boolean. Why: This row's own brief "fresh" cue only plays right after it specifically was just checked done. How: This compares jusCheStr against entRcdObj's own eid, and requires done to already be true.
 
 
 
@@ -811,7 +811,7 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediModBoo, entRcdObj, is
 
 
 
-	const isaFreBoo = Boolean( jusCheStr === entRcdObj.eid && entRcdObj.done ); // What: Is-A Fresh Boolean. Why: This row's own brief "fresh" cue only plays right after IT specifically was just checked done. How: This compares jusCheStr against entRcdObj's own eid, and requires done to already be true.
+	const isaFreBoo = Boolean( jusCheStr === entRcdObj.eid && entRcdObj.done ); // What: Is-A Fresh Boolean. Why: This row's own brief "fresh" cue only plays right after it specifically was just checked done. How: This compares jusCheStr against entRcdObj's own eid, and requires done to already be true.
 
 
 
@@ -821,7 +821,7 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediModBoo, entRcdObj, is
 	 * entry-card.tsx = Reroll Eligibility
 	 *
 	 * @summary
-	 * Re-roll needs at least two candidates to land on a DIFFERENT item;
+	 * Re-roll needs at least two candidates to land on a different item;
 	 * with only one, the button is disabled and shows a tip (hover on
 	 * desktop, tap on mobile). What counts as a candidate is per-mode:
 	 * ease-up cycles items charged to the threshold, every other mode
@@ -859,7 +859,7 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediModBoo, entRcdObj, is
 	*/
 
 	const entDonBoo = !!entRcdObj.done;                                                                              // What: Entry Done Boolean. Why: See the doc comment just above. How: This reads entRcdObj's own done flag.
-	const canRerBoo = eliCouNum >= 2 && !entDonBoo;                                                                  // What: Can Reroll Boolean. Why: Re-roll is only ever a live control when both enough candidates exist AND the row is not already completed. How: This combines eliCouNum's own floor with the negation of entDonBoo.
+	const canRerBoo = eliCouNum >= 2 && !entDonBoo;                                                                  // What: Can Reroll Boolean. Why: Re-roll is only ever a live control when both enough candidates exist and the row is not already completed. How: This combines eliCouNum's own floor with the negation of entDonBoo.
 	const donRerStr = 'Item is completed and cannot be rolled away. If you want another item added, use the Pickers tab to manually push another item here.'; // What: Done Reroll String. Why: A completed row's own disabled re-roll needs its own specific explanation. How: This is passed as the InfTipCom's own label when entDonBoo blocks re-roll.
 	const donSkiStr = 'Item is completed and cannot be skipped. If you want to remove this item, uncheck it first.'; // What: Done Skip String. Why: A completed row's own disabled skip needs its own specific explanation. How: This is passed as the InfTipCom's own label when entDonBoo blocks skip.
 

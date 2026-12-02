@@ -20,14 +20,14 @@ import { PicStrCom } from '../../ui/picker-strip.tsx'; // What: Picker Strip Com
  *
  * @summary
  * Renders the Settings tab's Appearance preview stages: two components that
- * let the user PLAY the selected effect directly inside Settings rather than
+ * let the user play the selected effect directly inside Settings rather than
  * only read about it. CelPreCom is a dedicated padded well, standing in for
  * the Today cards area, that fires the real ripple/confetti/sparkle
  * celebration over a small set of mock done-cards. PicAniCom reuses the real
  * PicStrCom component (the exact reel/spotlight/dissolve cycle the Pickers tab
  * itself renders) over a small set of mock candidates.
  *
- * Pressing "Preview" is an explicit request to SEE the animation, so both
+ * Pressing "Preview" is an explicit request to see the animation, so both
  * stages play even under a system-level prefers-reduced-motion setting:
  * the motion is consented to, labeled, and contained in these stages, whose
  * own module leaves the previewed animations running, and PicStrCom's

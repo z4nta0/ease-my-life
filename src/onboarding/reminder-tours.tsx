@@ -259,7 +259,7 @@ const VAR_COP_OBJ : Record< string, { bodStr : string, icoStr : string, ideStr :
  * bubble-phase handler, using the same ordering trick as the Picker tour's own
  * Step 2.
  *
- * This is deliberately NOT set any earlier (for example the intro modal's
+ * This is deliberately not set any earlier (for example the intro modal's
  * onBegTouFun, where an earlier version of this tour published it), since
  * resuming skips the intro modal entirely (see RemTouCom's own resTouObj
  * handling below), and a resumed session still reaches this step via a real
@@ -402,7 +402,7 @@ const buiFreFun = ( repValStr : string | null | undefined ) : TouSteTyp => { // 
  * @summary
  * Both tours' closing step: the real "Add" button. cirBoo plus priStr:'Done'
  * together mean "Next" stays disabled and clicking the button itself both
- * saves the reminder AND ends the tour (GuiTouCom's own finTouFun, not just an
+ * saves the reminder and ends the tour (GuiTouCom's own finTouFun, not just an
  * advance, see onboarding/tour-runner.tsx's own priActFun). The recurring
  * varKeyStr gets one extra sentence about the recurrence date.
  *

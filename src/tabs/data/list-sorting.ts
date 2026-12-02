@@ -150,7 +150,7 @@ function freEdiFun< T extends { id : string } > ( sorLisArr : T[], opeIdeStr : s
  * direction and the bottom for the reverse, rather than being forced
  * into a fake value. ranNum/oddNum/booNum are different: null on a row
  * means the field is irrelevant to that row's own mode, so those always
- * sort to the bottom in EITHER direction, rather than flipping to the
+ * sort to the bottom in either direction, rather than flipping to the
  * top on a reverse sort the way a genuinely missing value would. Ties
  * always fall back to name (A-Z); a reverse sort only flips the primary
  * field's comparison, never that tie-break.
@@ -250,7 +250,7 @@ function sorEntFun ( rowOneObj : SorRowTyp, rowTwoObj : SorRowTyp, sorKeyStr : s
 
 
 
-	const lasNulFun = ( cmpOneAny : unknown, cmpTwoAny : unknown ) => { // What: Last Null Function. Why: A field that's irrelevant to a row (not missing, just N/A for its own mode) should always sort last in EITHER direction, unlike a genuinely missing value. How: This is the same idea as dirNulFun, except a row with only one side N/A gets a fixed "goes last" result regardless of revSorBoo, and two N/A rows fall back to the name tie-break.
+	const lasNulFun = ( cmpOneAny : unknown, cmpTwoAny : unknown ) => { // What: Last Null Function. Why: A field that's irrelevant to a row (not missing, just N/A for its own mode) should always sort last in either direction, unlike a genuinely missing value. How: This is the same idea as dirNulFun, except a row with only one side N/A gets a fixed "goes last" result regardless of revSorBoo, and two N/A rows fall back to the name tie-break.
 
 
 		const nulOneBoo = cmpOneAny == null; // What: Null One Boolean. Why: The outcomes below all depend on which side (if any) is actually N/A. How: This checks cmpOneAny with a loose null comparison, matching undefined too.

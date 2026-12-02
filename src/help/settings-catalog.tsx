@@ -22,7 +22,7 @@ import type { HelIteTyp } from './catalog-item.ts'; // What: Help Item Type. Why
  * for this tutorial") stripped out, since a help-mode tip has no steps to
  * advance through and no tutorial disables anything it points at.
  *
- * One item per DISTINCT piece of functionality, not one per DOM element, so
+ * One item per distinct piece of functionality, not one per DOM element, so
  * a row of related controls gets one tip explaining what the whole row does
  * rather than one per control. Every item is a HelIteTyp, whose fields are
  * documented once on the type in catalog-item.ts, so no item repeats their

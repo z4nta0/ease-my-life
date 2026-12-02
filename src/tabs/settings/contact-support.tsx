@@ -165,11 +165,11 @@ function detBroFun () : string {
  * diagnostic fields (app version + browser) so bug reports arrive with
  * useful context already attached.
  *
- * "Send" POSTs to Netlify Forms. 2 things this depends on OUTSIDE this
+ * "Send" POSTs to Netlify Forms. 2 things this depends on outside this
  * file: (1) the static `<form name="support" netlify hidden>` in
  * index.html, since Netlify detects forms by parsing the built HTML at
  * deploy time and never runs the app itself, so a React-rendered form
- * alone is invisible to it (the field names there MUST match the keys
+ * alone is invisible to it (the field names there must match the keys
  * posted below); (2) Netlify's Forms feature being enabled for the site,
  * with a notification email configured, so submissions actually reach an
  * inbox rather than only the Netlify dashboard.

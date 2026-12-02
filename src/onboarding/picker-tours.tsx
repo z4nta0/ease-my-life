@@ -232,7 +232,7 @@ const PIC_ICO_ELE = ( // What: Picker Icon Element. Why: The intro modal's own i
  * PIC_SAM_OBJ = Picker Sample Object
  *
  * @summary
- * Every sample picker's own template data, keyed by ID. This IS the exact
+ * Every sample picker's own template data, keyed by ID. This is the exact
  * shape PicForCom's own iniForObj prop expects (name/group/mode/items/step),
  * and unlike the reminder samples, nothing seeds a picker with per-field
  * overrides at tour time (see onboarding/welcome-tour.tsx's own seeding
@@ -297,7 +297,7 @@ const BOO_STE_OBJ = { // What: Boost Step Object. Why: This step highlights the 
  * @summary
  * Highlights the form's own real "Create Picker" button, found by its
  * forCreBut hook in picker-form.tsx's footer. cirBoo plus priStr:'Done'
- * together mean this is the ONE step where the real target's own native click
+ * together mean this is the one step where the real target's own native click
  * handler (subForFun, which actually calls actStoObj.addPicFun) has to survive
  * finTouFun's own side effects (selTabFun away from Pickers, unmounting this
  * whole tour); GuiTouCom's own priActFun defers the 'Done'/advance half of a
@@ -361,7 +361,7 @@ const GRO_STE_OBJ = { // What: Group Step Object. Why: This step highlights the 
  * position carried over means nothing).
  *
  * The click this runFun() accompanies swaps the form from Details to its own
- * (much shorter) Items sub-step IN PLACE, within the same scrollable
+ * (much shorter) Items sub-step in place, within the same scrollable
  * container, not a real navigation, so briTarFun never gets a chance to
  * animate anything: the instant the shorter content mounts, the browser
  * auto-clamps the still-scrolled-to-the-bottom-of-the-old-content scroll
@@ -372,7 +372,7 @@ const GRO_STE_OBJ = { // What: Group Step Object. Why: This step highlights the 
  * own briTarFun checks, the "+ Add Item" target is usually already sitting
  * wherever that clamp landed, so no scroll fires and the whole transition
  * reads as an unexplained jump instead of the tour visibly navigating there.
- * Resetting to the top HERE, before the native click's own handler swaps the
+ * Resetting to the top here, before the native click's own handler swaps the
  * content, sidesteps the clamp entirely (0 is always a valid scroll position,
  * whatever the new content's own height turns out to be) and leaves a real gap
  * for buiAddFun's own briTarFun to smoothly scroll across instead. This reset
@@ -691,7 +691,7 @@ const buiLatFun = ( picIdeStr : string ) : TouSteTyp => ({ // What: Build Latest
  * buiModFun = Build Mode Function
  *
  * @summary
- * Highlights ONLY the sample's own mode option,
+ * Highlights only the sample's own mode option,
  * modOptLab[data-mode-option-key="..."] (the data-mode-option-key attribute
  * lets the selector single out one option), rather than the whole modRadDiv
  * list. Deliberately narrow: the click-guard blocks clicks outside a step's
@@ -799,7 +799,7 @@ const buiNamFun = ( picIdeStr : string ) : TouSteTyp => ({ // What: Build Name F
  * PicForCom with it already applied. See the design-rationale comment on
  * PicTouCom below for why this specific ordering matters.
  *
- * "+Add" is the FIRST tab in the strip (tab-picker.tsx), not the last; no
+ * "+Add" is the first tab in the strip (tab-picker.tsx), not the last; no
  * rhsBoo is needed here. It used to sit last, which broke a Replay Tour once
  * enough real pickers accumulated to push it off the scrollable end with no
  * horizontal-scroll handling anywhere to reveal it (briTarFun's own scroll
@@ -810,7 +810,7 @@ const buiNamFun = ( picIdeStr : string ) : TouSteTyp => ({ // What: Build Name F
  * exiIdeStr/samIdeStr let a finished-before run of this same tour update its
  * own already-created picker in place (via addPicFun's own replaceId) instead
  * of creating a name-colliding duplicate. samIdeStr is republished regardless
- * (even on a genuine first run) so THIS run's own picker is tagged for any
+ * (even on a genuine first run) so this run's own picker is tagged for any
  * future replay to find.
  *
  * @author z4nta0 <https://github.com/z4nta0>

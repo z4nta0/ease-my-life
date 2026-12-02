@@ -745,7 +745,7 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 
 	const newAddRef = React.useRef< string | null >( null );                               // What: New Added Reference. Why: A reminder just created via "New reminder" hasn't been kept yet; "Cancel" on such an item discards the whole add rather than keeping it. How: This holds that reminder's own ID until it's kept or discarded.
 	const froIndRef = React.useRef< { ideStr : string, indNum : number } | null >( null ); // What: Frozen Index Reference. Why: freEdiFun needs a place to remember whichever reminder's own render position is currently frozen. How: This is passed straight through to freEdiFun below.
-	const preOpeRef = React.useRef< string | null >( null );                               // What: Previous Open Reference. Why: The effect right below needs opeIdeStr's own PRIOR value to detect a genuine close, not just its current value. How: This is read and overwritten at the end of that same effect.
+	const preOpeRef = React.useRef< string | null >( null );                               // What: Previous Open Reference. Why: The effect right below needs opeIdeStr's own prior value to detect a genuine close, not just its current value. How: This is read and overwritten at the end of that same effect.
 	const opeRowRef = React.useRef< HTMLDivElement | null >( null );                       // What: Open Row Reference. Why: A brand-new reminder's own "New reminder" click needs to scroll the resulting form into view, since it opens pinned below the sort control rather than guaranteed to already be on-screen. How: This is attached only to the currently-open row's own DOM node, via its ref prop below.
 	const focInpRef = React.useRef< HTMLInputElement | null >( null );                     // What: Focus Input Reference. Why: The open row's own name input focuses itself via a ref callback below instead of plain autoFocus, suppressing the browser's own instant focus-scroll so it doesn't fight the deliberate smooth scroll above. How: This is attached via that input's own ref callback in the render below.
 
@@ -983,7 +983,7 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 	// #region Category State
 
 	const colMaiMap = colMapFun( staAppObj );                    // What: Collapsed Main Map. Why: The main section's own collapse state persists (like the pickers), so it survives tab switches. How: This reads staAppObj's own ui.controlsCollapsed, falling back to an empty object.
-	const secOpeBoo = colMaiMap[ '__reminders_main' ] === false; // What: Section Open Boolean. Why: This reserved key defaults COLLAPSED, so absent means collapsed and an explicit false means expanded. How: This checks colMaiMap's own '__reminders_main' entry against exactly false.
+	const secOpeBoo = colMaiMap[ '__reminders_main' ] === false; // What: Section Open Boolean. Why: This reserved key defaults collapsed, so absent means collapsed and an explicit false means expanded. How: This checks colMaiMap's own '__reminders_main' entry against exactly false.
 
 
 	const togMaiFun = () => actStoObj.togColFun( '__reminders_main', true ); // What: Toggle Main Function. Why: The header's own clickable area needs a single call to flip the main section's own collapse state. How: This calls actStoObj.togColFun against the same reserved key.
@@ -991,7 +991,7 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 
 
 	const colSubMap = colMapFun( staAppObj );                          // What: Collapsed Sub Map. Why: The Controls and Items sub-panels each remember their own collapse state independently of the main section and of each other. How: This reads the same staAppObj's own ui.controlsCollapsed, kept as a separate read for its own 2 sub-keys below.
-	const conColBoo = !!colSubMap[ '__reminders' ];                    // What: Controls Collapsed Boolean. Why: The Controls disclosure defaults OPEN, so absent means open. How: This checks colSubMap's own '__reminders' entry.
+	const conColBoo = !!colSubMap[ '__reminders' ];                    // What: Controls Collapsed Boolean. Why: The Controls disclosure defaults open, so absent means open. How: This checks colSubMap's own '__reminders' entry.
 	const iteColBoo = !!colSubMap[ '__reminders:items' ];              // What: Items Collapsed Boolean. Why: The Items disclosure likewise defaults open. How: This checks colSubMap's own '__reminders:items' entry.
 	const norOptObj = TAS_NAM_OBJ.norOptFun( staAppObj.reminderOpts ); // What: Normalized Options Object. Why: OptMatCom needs a fully-shaped { once, recurring } object even from an older or partial saved staAppObj. How: This calls TAS_NAM_OBJ.norOptFun against staAppObj's own reminderOpts.
 	const tutProBoo = ONB_CHE_OBJ.tutProFun( staAppObj );              // What: Tutorial Progress Boolean. Why: "New reminder" is a second, independent path to a real reminder, reachable from this page, and must stay disabled during any onboarding tutorial the same way RemSecCom's own add button does. How: This calls ONB_CHE_OBJ.tutProFun against staAppObj.
@@ -1026,7 +1026,7 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 	 *
 	*/
 
-	const keeCloFun = ( tasIdeStr : string ) => { // What: Keep Close Function. Why: The row's own collapse chevron AND EdiFooCom's own "Save" mean "keep this, I'm done", and both need the exact same cleanup so the chevron can't drift out of sync with what "Save" already does. How: This keeps the open draft, then closes the row only while it's still this exact one.
+	const keeCloFun = ( tasIdeStr : string ) => { // What: Keep Close Function. Why: The row's own collapse chevron and EdiFooCom's own "Save" mean "keep this, I'm done", and both need the exact same cleanup so the chevron can't drift out of sync with what "Save" already does. How: This keeps the open draft, then closes the row only while it's still this exact one.
 
 
 		keeTasFun(); // What: Keep Task Call. Why: The collapse chevron and "Save" both keep the row's edits. How: This commits the open draft, adding a brand-new reminder to the store first.
@@ -1040,7 +1040,7 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 
 
 
-	const addEdiFun = () => { // What: Add Edit Function. Why: "New reminder" needs to start a local draft reminder AND immediately open its own editor, ensuring the main section is open too. How: This keeps any open row, builds the draft, then opens its row.
+	const addEdiFun = () => { // What: Add Edit Function. Why: "New reminder" needs to start a local draft reminder and immediately open its own editor, ensuring the main section is open too. How: This keeps any open row, builds the draft, then opens its row.
 
 
 		if ( newAddRef.current ) return; // What: Guard: Ignore Rapid Double-Click. Why: A second "New reminder" click while the first add hasn't been kept yet would spawn a stray extra reminder. How: This bails out while newAddRef already holds an ID.
@@ -1484,7 +1484,7 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 																	hanDraRef.current = draTasObj; // What: Handled Draft Mark. Why: The row's unmount must not keep a draft its own "Cancel" dropped. How: This records the dropped draft.
 
 
-																	setOpeIdeStr( ( curOpeStr ) => curOpeStr === curTasObj.id ? null : curOpeStr ); // What: Open Row Close Call. Why: Only close if this row is STILL the open one. How: This clears opeIdeStr only when it currently equals this reminder's ID.
+																	setOpeIdeStr( ( curOpeStr ) => curOpeStr === curTasObj.id ? null : curOpeStr ); // What: Open Row Close Call. Why: Only close if this row is still the open one. How: This clears opeIdeStr only when it currently equals this reminder's ID.
 
 
 																	if ( newAddRef.current === curTasObj.id ) { // What: Discard New Guard. Why: A brand-new reminder's "Cancel" removes it entirely, after the row plays the same collapse-close animation as "Save". How: This clears the new-item flag, then drops the local reminder after that animation's duration.

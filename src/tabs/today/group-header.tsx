@@ -92,7 +92,7 @@ function GroHeaCom ( { donCouNum, ediModBoo, groNamStr, logOpeBoo = false, merPe
 
 	const preDonRef = React.useRef( donCouNum ); // What: Previous Done Reference. Why: The effect below needs last render's own donCouNum to detect a genuine increase, not just react to any change. How: This starts at the initial donCouNum and is overwritten at the end of that same effect.
 
-	const [ freIndNum, setFreIndNum ] = React.useState( -1 ); // What: Fresh Index Number And Setter. Why: The dash that JUST turned on needs a brief animated cue, keyed by its own index. How: This is set by the effect below and read by the dash-row map further down.
+	const [ freIndNum, setFreIndNum ] = React.useState( -1 ); // What: Fresh Index Number And Setter. Why: The dash that just turned on needs a brief animated cue, keyed by its own index. How: This is set by the effect below and read by the dash-row map further down.
 
 
 	React.useEffect( () => { // What: Cascade Dash Effect. Why: A group's own done count climbing needs to animate the specific dash that just turned on, not the whole row at once. How: This detects donCouNum rising past preDonRef's own last value, flags the newly-lit dash, then clears that flag shortly after.
@@ -331,7 +331,7 @@ function GroHeaCom ( { donCouNum, ediModBoo, groNamStr, logOpeBoo = false, merPe
 
 
 
-					{ ediModBoo && ediOpeBoo ? ( // What: Editing Field Branch. Why: While Edit Mode is on AND the field is open, the group's own name renders as an editable input instead of plain text or the rename button. How: This renders the inline input, wired to draNamStr/cmtEdiFun/canEdiFun.
+					{ ediModBoo && ediOpeBoo ? ( // What: Editing Field Branch. Why: While Edit Mode is on and the field is open, the group's own name renders as an editable input instead of plain text or the rename button. How: This renders the inline input, wired to draNamStr/cmtEdiFun/canEdiFun.
 
 
 						<input
@@ -517,7 +517,7 @@ function GroHeaCom ( { donCouNum, ediModBoo, groNamStr, logOpeBoo = false, merPe
 
 
 
-			{ ediOpeBoo && namErrStr && ( // What: Name Error Visibility Check. Why: The collision banner only exists while the field is open AND an error is actually staged. How: This renders the banner only while both conditions hold.
+			{ ediOpeBoo && namErrStr && ( // What: Name Error Visibility Check. Why: The collision banner only exists while the field is open and an error is actually staged. How: This renders the banner only while both conditions hold.
 
 
 				<div className={ cssModObj.namConDiv }>{ /* What: Name Conflict Div Element. Why: A rename collision needs the same visual treatment as the merge-confirm banner above. How: This renders namErrStr as the banner's own message. */ }

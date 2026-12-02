@@ -43,7 +43,7 @@ import type { PicRcdTyp } from '../core/data-model.ts'; // What: Picker Record T
  * @summary
  * Builds one brand-new item for curPicObj's own pool. Ease Down items start
  * fully charged (value at threshold) and join the fairness rotation at the
- * AVERAGE weight of existing items (excluding the weight-0 active item, so a
+ * average weight of existing items (excluding the weight-0 active item, so a
  * fresh streak's own zero can't drag the newcomer down), rounded and floored
  * at 1 so it's never a second weight-0; with no peers yet, weight defaults to
  * 1. An ease-mode item is also stamped with this picker's own current average

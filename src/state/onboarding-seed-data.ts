@@ -546,7 +546,7 @@ const ONB_STI_ARR = ONB_TAS_ARR.map( ( curTasObj ) => curTasObj.id ); // What: O
  * Converts the precomputed, day-offset-based ONB_STA_OBJ (see
  * src/state/onboarding-stats-data.ts and scripts/build-onboarding-stats.mts)
  * into real pickLog / reminderLog / reminderSkipLog rows, dated relative to
- * the ACTUAL current date rather than whenever that file happened to be
+ * the actual current date rather than whenever that file happened to be
  * generated. Beyond copying each row's fields and minting its ID, its work is
  * date arithmetic over the precomputed rows, anchored on the current date.
  *

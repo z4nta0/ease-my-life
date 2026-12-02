@@ -50,7 +50,7 @@ window.__escStack = window.__escStack || []; // What: Escape Stack Global. Why: 
  * Escape cancels the innermost open inline editor/add-form. Registered
  * on a stack so only the deepest active editor reacts, and skipped
  * while a tooltip or modal scrim is showing (those own Escape first).
- * Escape is NOT bound to collapsible sections: the ARIA disclosure
+ * Escape is not bound to collapsible sections: the ARIA disclosure
  * pattern doesn't use it, their state is persisted, and they nest.
  * Document-level rather than an input's onKeyDown so it still fires
  * after focus has moved to a control inside the editor.

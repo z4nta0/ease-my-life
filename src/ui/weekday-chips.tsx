@@ -58,7 +58,7 @@ type WccProTyp = { desIdeStr? : string, locDayNum? : number | null, locTipStr? :
  * one day must stay selected, so the last remaining chip can't be
  * turned off.
  *
- * locDayNum (0-6, or null) pins one day ON: a weekly-cadence picker's
+ * locDayNum (0-6, or null) pins one day on: a weekly-cadence picker's
  * anchor day must stay selected, so that chip renders as an InfTipCom
  * instead of a toggle. It still looks selected, but tapping explains
  * why it can't be turned off rather than silently doing nothing.

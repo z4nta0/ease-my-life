@@ -22,7 +22,7 @@ import type { HelIteTyp } from './catalog-item.ts'; // What: Help Item Type. Why
  * The on-demand help catalog for the Today tab, which help mode (see
  * help/mode.tsx) highlights and explains one item at a time.
  *
- * One item per DISTINCT piece of functionality, not one per DOM element, so
+ * One item per distinct piece of functionality, not one per DOM element, so
  * a row of related controls gets one tip explaining what the whole row does
  * rather than one per control. Every item is a HelIteTyp, whose fields are
  * documented once on the type in catalog-item.ts, so no item repeats their
@@ -107,16 +107,16 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 		padXcoNum : 4, // padXcoNum: 4 exists because fooEdiBut sits right next to genLisBut ("Regenerate") with only an 11px gap between them, and the default 8px pad on each side would overlap by 5px.
 		selStr    : '[data-element-name-hook~="ediRaiBut"], [data-element-name-hook~="fooEdiBut"]',
 
-		titStr : () => document.querySelector( '[data-element-name-hook~="ediRaiBut"]' )?.hasAttribute( 'data-edit-mode-active' ) ? 'Done Button' : 'Edit Mode', // title/body are functions (see help/tooltip.tsx's HelTipCom for this pattern, e.g. the Charge Controls items) because ediRaiBut is the SAME button throughout, relabeled "Done" once Edit Mode is on rather than being swapped for a different element, so a static "Edit Mode" tip would otherwise keep showing even after the button (and its real behavior) had already become "Done"; fooEdiBut only ever matches while NOT editing (it unmounts entirely once editMode is true, see the editModeFootActions item below for what replaces it), so reading ediRaiBut's own data-edit-mode-active attribute here correctly reflects either case regardless of which of the two elements actually got matched.
+		titStr : () => document.querySelector( '[data-element-name-hook~="ediRaiBut"]' )?.hasAttribute( 'data-edit-mode-active' ) ? 'Done Button' : 'Edit Mode', // title/body are functions (see help/tooltip.tsx's HelTipCom for this pattern, e.g. the Charge Controls items) because ediRaiBut is the same button throughout, relabeled "Done" once Edit Mode is on rather than being swapped for a different element, so a static "Edit Mode" tip would otherwise keep showing even after the button (and its real behavior) had already become "Done"; fooEdiBut only ever matches while not editing (it unmounts entirely once editMode is true, see the editModeFootActions item below for what replaces it), so reading ediRaiBut's own data-edit-mode-active attribute here correctly reflects either case regardless of which of the two elements actually got matched.
 
-		bodEle : () => document.querySelector( '[data-element-name-hook~="ediRaiBut"]' )?.hasAttribute( 'data-edit-mode-active' ) // title/body are functions (see help/tooltip.tsx's HelTipCom for this pattern, e.g. the Charge Controls items) because ediRaiBut is the SAME button throughout, relabeled "Done" once Edit Mode is on rather than being swapped for a different element, so a static "Edit Mode" tip would otherwise keep showing even after the button (and its real behavior) had already become "Done"; fooEdiBut only ever matches while NOT editing (it unmounts entirely once editMode is true, see the editModeFootActions item below for what replaces it), so reading ediRaiBut's own data-edit-mode-active attribute here correctly reflects either case regardless of which of the two elements actually got matched.
+		bodEle : () => document.querySelector( '[data-element-name-hook~="ediRaiBut"]' )?.hasAttribute( 'data-edit-mode-active' ) // title/body are functions (see help/tooltip.tsx's HelTipCom for this pattern, e.g. the Charge Controls items) because ediRaiBut is the same button throughout, relabeled "Done" once Edit Mode is on rather than being swapped for a different element, so a static "Edit Mode" tip would otherwise keep showing even after the button (and its real behavior) had already become "Done"; fooEdiBut only ever matches while not editing (it unmounts entirely once editMode is true, see the editModeFootActions item below for what replaces it), so reading ediRaiBut's own data-edit-mode-active attribute here correctly reflects either case regardless of which of the two elements actually got matched.
 			? <>This button saves any edits that you have made and exits Edit Mode.</>                          // What: Done Body Branch. Why: With Edit Mode on, this same button saves and exits instead. How: This renders the Done copy.
 			: <>This lets you rearrange the positions of the groups and items, as well as rename the groups.</> // What: Edit Mode Body Branch. Why: With Edit Mode off, this button opens it. How: This renders the Edit Mode copy.
 
 
 	},
 
-	// ediBanSpa is the "Cancel"/"Done" pair in Edit Mode's own sticky banner. ediActDiv (tab-today.tsx) is the identical pair repeated in the footer, distinguished from the OTHER (non-editing) footer actions row that shares fooActDiv with it, finTarFun's comma syntax is fallback-only (see groupNameEdit's own comment in this file for why that distinction matters), so this needs its own hook rather than reusing the shared one, and can't be combined with ediBanSpa into one selStr either, for the same reason (both are always present together while Edit Mode is on, so the first one found would always win).
+	// ediBanSpa is the "Cancel"/"Done" pair in Edit Mode's own sticky banner. ediActDiv (tab-today.tsx) is the identical pair repeated in the footer, distinguished from the other (non-editing) footer actions row that shares fooActDiv with it, finTarFun's comma syntax is fallback-only (see groupNameEdit's own comment in this file for why that distinction matters), so this needs its own hook rather than reusing the shared one, and can't be combined with ediBanSpa into one selStr either, for the same reason (both are always present together while Edit Mode is on, so the first one found would always win).
 	{ // What: Cancel / Done Help Item. Why: This is the on-demand help tip for the Cancel / Done element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
@@ -197,7 +197,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 
 	},
 
-	{ // What: Rename Group Help Item. Why: This is the on-demand help tip for the Rename Group element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // :is() joins the button (idle) and the input (mid-edit), since finTarFun's comma syntax is fallback-only (try the first selector, only try the next if it matched NOTHING at all), not a union, so '.groNamBut, .groNamInp' silently dropped whichever group was actively being edited the moment any OTHER group's plain button still matched. Matching both at once sidesteps that entirely: clicking a name to rename it used to make this exact highlight vanish and leave the now-visible input hidden behind the dimmer, right when a user is actually interacting with it.
+	{ // What: Rename Group Help Item. Why: This is the on-demand help tip for the Rename Group element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // :is() joins the button (idle) and the input (mid-edit), since finTarFun's comma syntax is fallback-only (try the first selector, only try the next if it matched nothing at all), not a union, so '.groNamBut, .groNamInp' silently dropped whichever group was actively being edited the moment any other group's plain button still matched. Matching both at once sidesteps that entirely: clicking a name to rename it used to make this exact highlight vanish and leave the now-visible input hidden behind the dimmer, right when a user is actually interacting with it.
 
 
 		ideStr    : 'groupNameEdit',
@@ -244,7 +244,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 
 	},
 
-	// Reminders and picker-generated entries share the same carActDiv markup but not the same buttons (reminders have no "Re-Roll", there's nothing to re-roll TO, it's a fixed task, not a random pick), so this needs two separate items rather than one shared description. Also excludes day-off and charging cards, both render a carActDiv row too, but with "Re-Roll" and/or "Edit" genuinely disabled (the app's own InfTipCom there says "This action is disabled for this type of item"), which this tip's copy doesn't describe. mulBoo is true on both because every OTHER card gets its own badge; a single shared one could land on a card whose buttons happen to be in an unusual state, or just not be near wherever the user actually scrolled to.
+	// Reminders and picker-generated entries share the same carActDiv markup but not the same buttons (reminders have no "Re-Roll", there's nothing to re-roll to, it's a fixed task, not a random pick), so this needs two separate items rather than one shared description. Also excludes day-off and charging cards, both render a carActDiv row too, but with "Re-Roll" and/or "Edit" genuinely disabled (the app's own InfTipCom there says "This action is disabled for this type of item"), which this tip's copy doesn't describe. mulBoo is true on both because every other card gets its own badge; a single shared one could land on a card whose buttons happen to be in an unusual state, or just not be near wherever the user actually scrolled to.
 	{ // What: Card Actions Help Item. Why: This is the on-demand help tip for the Card Actions element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
@@ -341,7 +341,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 
 	},
 
-	{ // What: Skip Help Item. Why: This is the on-demand help tip for the Skip element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // A day-off card (a conditional's triggered "rest" state) is excluded from cardActionsPicker above since it doesn't have the normal 3-button set, but unlike a charging card (where "Re-Roll"/"Skip"/"Edit" are ALL genuinely disabled, nothing real to highlight), a day-off card's own "Skip" IS a real, working button, only "Re-Roll" and "Edit" are disabled there. `button` (not actIcoBut generally) specifically targets that one real button, the disabled "Re-Roll"/"Edit" are InfTipCom's own <span> root, not a <button>, so this selector can't accidentally catch them.
+	{ // What: Skip Help Item. Why: This is the on-demand help tip for the Skip element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // A day-off card (a conditional's triggered "rest" state) is excluded from cardActionsPicker above since it doesn't have the normal 3-button set, but unlike a charging card (where "Re-Roll"/"Skip"/"Edit" are all genuinely disabled, nothing real to highlight), a day-off card's own "Skip" is a real, working button, only "Re-Roll" and "Edit" are disabled there. `button` (not actIcoBut generally) specifically targets that one real button, the disabled "Re-Roll"/"Edit" are InfTipCom's own <span> root, not a <button>, so this selector can't accidentally catch them.
 
 
 		ideStr : 'cardActionsDayOff',
@@ -490,7 +490,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 
 	},
 
-	{ // What: Delete / Cancel / Save Help Item. Why: This is the on-demand help tip for the Delete / Cancel / Save element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // selStr targets .ediFooDiv (the shared wrapper), not the plain footer alone, "Delete" swaps that sibling out for .ediFooDiv--confirm (its own "Cancel"/"Delete" pair), which a selector scoped to the plain footer would miss entirely once that swap happens: no dim-mask hole, AND the click-guard would treat its buttons as off-target and block them, making the confirmation genuinely unreachable while help mode is on.
+	{ // What: Delete / Cancel / Save Help Item. Why: This is the on-demand help tip for the Delete / Cancel / Save element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // selStr targets .ediFooDiv (the shared wrapper), not the plain footer alone, "Delete" swaps that sibling out for .ediFooDiv--confirm (its own "Cancel"/"Delete" pair), which a selector scoped to the plain footer would miss entirely once that swap happens: no dim-mask hole, and the click-guard would treat its buttons as off-target and block them, making the confirmation genuinely unreachable while help mode is on.
 
 
 		ideStr : 'itemFoot',
@@ -536,7 +536,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 
 	},
 
-	{ // What: Reminder Name Help Item. Why: This is the on-demand help tip for the Reminder Name element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // Scoped to remFieDiv specifically, NOT the wider remAddDiv, since addNamInp's old shared class was reused by the Repeat editor's own extra fields (the Every N Days number input, the Monthly/Yearly selects), so the wider scope was unioning the name field with whichever of those happened to be visible, stretching this highlight down into the Repeat section.
+	{ // What: Reminder Name Help Item. Why: This is the on-demand help tip for the Reminder Name element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // Scoped to remFieDiv specifically, not the wider remAddDiv, since addNamInp's old shared class was reused by the Repeat editor's own extra fields (the Every N Days number input, the Monthly/Yearly selects), so the wider scope was unioning the name field with whichever of those happened to be visible, stretching this highlight down into the Repeat section.
 
 
 		ideStr : 'addReminderName',
@@ -548,7 +548,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 
 	},
 
-	{ // What: Reminder Schedule Help Item. Why: This is the on-demand help tip for the Reminder Schedule element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // .schEdiDiv (not just segConDiv, the pill row) so this always covers whatever extra fields the current selection reveals below the pills (the weekday chips for "Weekly", the day/date pickers for the others), every option's own extra fields, not just whichever ones happened to share a class with the Reminder Name field above. No pinning to a separate element here (unlike a first attempt at this), the highlighted rect IS .schEdiDiv itself, so the tip's normal "below the target" placement already tracks its own bottom edge as it grows/shrinks with the selection, without needing to pin to some other, unrelated element.
+	{ // What: Reminder Schedule Help Item. Why: This is the on-demand help tip for the Reminder Schedule element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // .schEdiDiv (not just segConDiv, the pill row) so this always covers whatever extra fields the current selection reveals below the pills (the weekday chips for "Weekly", the day/date pickers for the others), every option's own extra fields, not just whichever ones happened to share a class with the Reminder Name field above. No pinning to a separate element here (unlike a first attempt at this), the highlighted rect is .schEdiDiv itself, so the tip's normal "below the target" placement already tracks its own bottom edge as it grows/shrinks with the selection, without needing to pin to some other, unrelated element.
 
 
 		ideStr : 'addReminderRepeat',
@@ -705,11 +705,11 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 
 	},
 
-	{ // What: Section Log Help Item. Why: This is the on-demand help tip for the Section Log element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // Every OTHER group section (Chores, say) gets the same "Log" chip as Reminders, :not(remGroSec):not(pagTouSec) excludes Reminders itself (already covered above) and the Page Tours onboarding section.
+	{ // What: Section Log Help Item. Why: This is the on-demand help tip for the Section Log element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // Every other group section (Chores, say) gets the same "Log" chip as Reminders, :not(remGroSec):not(pagTouSec) excludes Reminders itself (already covered above) and the Page Tours onboarding section.
 
 
 		ideStr : 'dayLogPicker',
-		mulBoo : true, // mulBoo is true (see help/mode.tsx) so each group's OWN "Log" button gets its own badge, since the user could be scrolled to any one of them.
+		mulBoo : true, // mulBoo is true (see help/mode.tsx) so each group's own "Log" button gets its own badge, since the user could be scrolled to any one of them.
 		selStr : '[data-element-name-hook~="todGroSec"]:not([data-element-name-hook~="remGroSec"]):not([data-element-name-hook~="pagTouSec"]) [data-element-name-hook~="logChiBut"]',
 		titStr : 'Section Log',
 
@@ -783,7 +783,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 
 	// #region Picker/Conditional Log Panel
 
-	// day-log.tsx's GroLogCom, these column hooks work the same way. Deliberately TWO separate column groups (picker item rows vs. Conditionals section rows) rather than one shared set: the Conditionals section has its own full-width "Rested: .../Attached: ..." line between rows, which a single highlight spanning BOTH sections would otherwise stretch across, making it look like that unrelated text was part of the column.
+	// day-log.tsx's GroLogCom, these column hooks work the same way. Deliberately two separate column groups (picker item rows vs. Conditionals section rows) rather than one shared set: the Conditionals section has its own full-width "Rested: .../Attached: ..." line between rows, which a single highlight spanning both sections would otherwise stretch across, making it look like that unrelated text was part of the column.
 	{ // What: Key Help Item. Why: This is the on-demand help tip for the Key element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 

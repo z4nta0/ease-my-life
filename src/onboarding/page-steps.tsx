@@ -45,12 +45,12 @@ import type { TouSteTyp } from './tour-runner.tsx'; // What: Tour Step Type. Why
  * DAT_TAR_OBJ = Data Target Object
  *
  * @summary
- * Target and description catalog for the Data page's OWN interior elements,
+ * Target and description catalog for the Data page's own interior elements,
  * same shape/reasoning as STA_TAR_OBJ below. pgfObj/pfsObj are both disabled
  * while their own step is up (tab-data.tsx's own disGroBoo/disShoBoo, the same
  * touIdeStr plus touSteNum gating pattern as tab-picker.tsx), narrating what
  * they do is the point, and changing filGroStr/curScoStr mid-tour would
- * otherwise leave a LATER step's own target (rmsObj, which shows at scope
+ * otherwise leave a later step's own target (rmsObj, which shows at scope
  * 'all' or 'reminders') unable to find anything, since nothing here resets it
  * back afterward.
  *
@@ -58,7 +58,7 @@ import type { TouSteTyp } from './tour-runner.tsx'; // What: Tour Step Type. Why
  * wherever they appear, so none of the entries below repeat it on
  * their own lines (see the "Repeated-shape object literals" comment
  * exception in CLAUDE.md). `selStr` still gets its own bullet
- * explaining what the field is FOR in general, but keeps its own
+ * explaining what the field is for in general, but keeps its own
  * per-entry inline comment too, since each entry's own Why genuinely
  * differs, describing that entry's own specific target:
  *
@@ -159,7 +159,7 @@ const DAT_TAR_OBJ = { // What: Data Target Object. Why: buiTesFun below spreads 
  * PIC_TAR_OBJ = Pickers Target Object
  *
  * @summary
- * Target and description catalog for the Pickers page's OWN interior
+ * Target and description catalog for the Pickers page's own interior
  * elements, content only (selStr/titStr/bodEle, plus cliSelStr/pulSelStr
  * where a two-phase highlight is needed), no navigation fields, the same
  * shape/reasoning as TOD_TAR_OBJ below. buiTesFun spreads these entries
@@ -170,7 +170,7 @@ const DAT_TAR_OBJ = { // What: Data Target Object. Why: buiTesFun below spreads 
  * the entries below repeat it on their own lines (see the "Repeated-
  * shape object literals" comment exception in CLAUDE.md). `selStr` and
  * `cliSelStr` still get their own bullet explaining what the field is
- * FOR in general, but keep their own per-entry inline comment too,
+ * for in general, but keep their own per-entry inline comment too,
  * since each entry's own Why genuinely differs, describing that
  * entry's own specific target:
  *
@@ -324,7 +324,7 @@ const PRE_PIC_STR = ONB_EXA_OBJ.id; // What: Preselect Picker String. Why: The S
  * SET_TAR_OBJ = Settings Target Object
  *
  * @summary
- * Target and description catalog for the Settings page's OWN interior
+ * Target and description catalog for the Settings page's own interior
  * elements, same shape/reasoning as PIC_TAR_OBJ above. One step per
  * covered section, each a fixed-content reference blurb (no interaction to
  * drive, unlike the Pickers tour), so GuiTouCom's own scroll-into-view
@@ -334,7 +334,7 @@ const PRE_PIC_STR = ONB_EXA_OBJ.id; // What: Preselect Picker String. Why: The S
  * wherever they appear, so none of the entries below repeat it on
  * their own lines (see the "Repeated-shape object literals" comment
  * exception in CLAUDE.md). `selStr` still gets its own bullet
- * explaining what the field is FOR in general, but keeps its own
+ * explaining what the field is for in general, but keeps its own
  * per-entry inline comment too, since each entry's own Why genuinely
  * differs, describing that entry's own specific target:
  *
@@ -435,14 +435,14 @@ const SET_TAR_OBJ = { // What: Settings Target Object. Why: buiTesFun below spre
  * STA_TAR_OBJ = Stats Target Object
  *
  * @summary
- * Target and description catalog for the Stats page's OWN interior elements,
+ * Target and description catalog for the Stats page's own interior elements,
  * same shape/reasoning as PIC_TAR_OBJ above.
  *
  * 2 of these fields carry the exact same boilerplate What/Why/How
  * wherever they appear, so none of the entries below repeat it on
  * their own lines (see the "Repeated-shape object literals" comment
  * exception in CLAUDE.md). `selStr` still gets its own bullet
- * explaining what the field is FOR in general, but keeps its own
+ * explaining what the field is for in general, but keeps its own
  * per-entry inline comment too, since each entry's own Why genuinely
  * differs, describing that entry's own specific target:
  *
@@ -543,7 +543,7 @@ const STA_TAR_OBJ = { // What: Stats Target Object. Why: buiTesFun below spreads
  * TOD_TAR_OBJ = Today Target Object
  *
  * @summary
- * Target and description catalog for the Today page's OWN interior
+ * Target and description catalog for the Today page's own interior
  * elements (as opposed to NAV_TAR_OBJ, which only covers the nav bar
  * buttons), same shape/reasoning as PIC_TAR_OBJ above. Kept here
  * rather than in onboarding/targets.tsx, since nothing outside this
@@ -553,7 +553,7 @@ const STA_TAR_OBJ = { // What: Stats Target Object. Why: buiTesFun below spreads
  * wherever they appear, so none of the entries below repeat it on
  * their own lines (see the "Repeated-shape object literals" comment
  * exception in CLAUDE.md). `selStr` still gets its own bullet
- * explaining what the field is FOR in general, but keeps its own
+ * explaining what the field is for in general, but keeps its own
  * per-entry inline comment too, since each entry's own Why genuinely
  * differs, describing that entry's own specific target:
  *
@@ -744,19 +744,19 @@ const buiTs1Fun = ( pagKeyStr : string, runSteFun? : () => void, priButStr : str
  * canRenFun = Cancel Rename Function
  *
  * @summary
- * Discards a typed rename WITHOUT exiting Edit Mode, used only for a "Back" to
+ * Discards a typed rename without exiting Edit Mode, used only for a "Back" to
  * the gghObj step, which needs Edit Mode to stay on (the rgiObj step's own
  * "Done" doesn't need this at all, see forNamFun below for why). Resets the
  * input's value back to its real name first so the blur that follows reads as
  * a NO-OP commit (see group-header.tsx's GroHeaCom: cmtEdiFun only calls
  * onRenGroFun when the draft differs from the name prop) instead of an actual
- * rename. Deliberately NOT Escape: GroHeaCom's own Escape handling is exactly
+ * rename. Deliberately not Escape: GroHeaCom's own Escape handling is exactly
  * this (see its canEdiFun), but a real Escape keydown also bubbles to
- * tab-today.tsx's OWN global window listener, which exits Edit Mode entirely.
+ * tab-today.tsx's own global window listener, which exits Edit Mode entirely.
  *
- * The blur is deferred a frame, NOT a cosmetic choice. Dispatching the reset
+ * The blur is deferred a frame, not a cosmetic choice. Dispatching the reset
  * 'input' event calls React's onChange (setDraNamStr) synchronously, but that
- * only SCHEDULES the re-render, draft's actual value inside the
+ * only schedules the re-render, draft's actual value inside the
  * ALREADY-DEFINED cmtEdiFun closure doesn't update until React re-renders.
  * Calling blur() in the same tick invokes that same (stale) cmtEdiFun, reading
  * the pre-reset, still-typed draft, and genuinely renames the group for real.
@@ -812,11 +812,11 @@ const canRenFun = () : void => { // What: Cancel Rename Function. Why: A Back ou
  * Forces the real Page Tours name back, used wherever a click ("Done", "Back",
  * "Skip") might have blurred a still-open, typed-in rename input a tick
  * earlier, see each call site's own comment for that race. Deferred a full p01
- * duration step (about 209ms), NOT just a frame: GroHeaCom's own
+ * duration step (about 209ms), not just a frame: GroHeaCom's own
  * blur-triggered cmtEdiFun doesn't call onRenGroFun synchronously either, it
- * defers to its OWN setTimeout of its base duration step (about 158ms, the
+ * defers to its own setTimeout of its base duration step (about 158ms, the
  * closing-animation delay in finCloFun), so calling this immediately would
- * fire BEFORE that delayed commit and get overwritten right back to the typed
+ * fire before that delayed commit and get overwritten right back to the typed
  * value that long later. The p01 step leaves a safety margin past it.
  *
  * @author z4nta0 <https://github.com/z4nta0>
@@ -947,7 +947,7 @@ const buiTesFun = ( pagIdeStr : string, actStoObj : ActStoTyp ) : TouSteTyp[] =>
 
 				...PIC_TAR_OBJ.mpgObj, // What: Manual Generation Target Spread. Why: This step reuses the Pickers catalog's own mpgObj entry as its base selector/copy. How: This spreads PIC_TAR_OBJ.mpgObj before this step's own navigation flags.
 
-				advSelStr : PIC_TAR_OBJ.atlObj.cliSelStr, // What: Advance Selector String. Why: This step must hold until the pick actually resolves, not until the next step's own target merely exists. How: GuiTouCom polls for this selector before advancing past this step. "Pick One" kicks off the multi-second spin animation, its result (the atlObj step's own target) isn't ready the instant the click fires. Stay on THIS step's own already-resolved coach/highlight for the whole wait instead of advancing into a blank "not found yet" dim. Polls for picSenBut specifically (atlObj's own cliSelStr, NOT its selStr), since picRunDiv itself (that step's own selStr) already exists the whole time, spin animation included, so polling for that would advance immediately instead of waiting for the pick to actually resolve.
+				advSelStr : PIC_TAR_OBJ.atlObj.cliSelStr, // What: Advance Selector String. Why: This step must hold until the pick actually resolves, not until the next step's own target merely exists. How: GuiTouCom polls for this selector before advancing past this step. "Pick One" kicks off the multi-second spin animation, its result (the atlObj step's own target) isn't ready the instant the click fires. Stay on this step's own already-resolved coach/highlight for the whole wait instead of advancing into a blank "not found yet" dim. Polls for picSenBut specifically (atlObj's own cliSelStr, not its selStr), since picRunDiv itself (that step's own selStr) already exists the whole time, spin animation included, so polling for that would advance immediately instead of waiting for the pick to actually resolve.
 				bacBoo    : true,                         // What: Back Boolean. Why: The user should always be able to return to the previous step. How: GuiTouCom shows its own "Back" button whenever this is true.
 				catBoo    : true,                         // What: Coach-At-Top Boolean. Why: picRunDiv can run taller than a short viewport even before this step's own click. How: GuiTouCom skips its own reserve-space math and scrolls the target to start just below where the coach lands instead. picRunDiv (stage + actions) can run taller than a short viewport on its own, before "Re-Roll"/"Done" even render alongside it, same "start the target below the coach and let it run off the bottom" reasoning as the Data tour's own tall .datLisDiv step below. Confirmed live: without this, the coach overlapped the real "Pick One" button on an iPhone SE-sized viewport.
 				cirBoo    : true,                         // What: Click-Is-Required Boolean. Why: The click itself is the thing being taught, not just a gate. How: GuiTouCom disables Next and only advances once the real target is clicked.
@@ -978,7 +978,7 @@ const buiTesFun = ( pagIdeStr : string, actStoObj : ActStoTyp ) : TouSteTyp[] =>
 				...PIC_TAR_OBJ.pivObj, // What: Picker Items Target Spread. Why: This step reuses the Pickers catalog's own pivObj entry as its base selector/copy. How: This spreads PIC_TAR_OBJ.pivObj before this step's own navigation flags.
 
 				bacBoo : true,    // What: Back Boolean. Why: The user should always be able to return to the previous step. How: GuiTouCom shows its own "Back" button whenever this is true.
-				catBoo : true,    // What: Coach-At-Top Boolean. Why: pooIteDiv grows with the picker's own item count and can run well past a short viewport. How: GuiTouCom skips its own reserve-space math and scrolls the target to start just below where the coach lands instead. pooIteDiv grows with the picker's own item count and can run WAY past a short viewport's height, same reasoning as mpgObj above.
+				catBoo : true,    // What: Coach-At-Top Boolean. Why: pooIteDiv grows with the picker's own item count and can run well past a short viewport. How: GuiTouCom skips its own reserve-space math and scrolls the target to start just below where the coach lands instead. pooIteDiv grows with the picker's own item count and can run way past a short viewport's height, same reasoning as mpgObj above.
 				priStr : 'Next',  // What: Primary String. Why: This step's own coach card needs a label for its main action button. How: GuiTouCom renders this as the button's own visible text.
 				tabStr : 'picker' // What: Tab String. Why: GuiTouCom needs to know which app tab this step's own target lives on. How: This is read by GuiTouCom's own tab-sync effect.
 
@@ -1065,7 +1065,7 @@ const buiTesFun = ( pagIdeStr : string, actStoObj : ActStoTyp ) : TouSteTyp[] =>
 				...STA_TAR_OBJ.hemObj, // What: Heatmap Target Spread. Why: This step reuses the Stats catalog's own hemObj entry as its base selector/copy. How: This spreads STA_TAR_OBJ.hemObj before this step's own navigation flags.
 
 				bacBoo : true,    // What: Back Boolean. Why: The user should always be able to return to the previous step. How: GuiTouCom shows its own "Back" button whenever this is true.
-				catBoo : true,    // What: Coach-At-Top Boolean. Why: The heaMapDiv card renders a full year's worth of cells and can run far past a short viewport. How: GuiTouCom skips its own reserve-space math and scrolls the target to start just below where the coach lands instead. The heaMapDiv card renders a full year's worth of cells and can run FAR past a short viewport's height, same "start the target below the coach and let it run off the bottom" reasoning as the Data tour's own tall .datLisDiv step and this tour's own pbvObj step below. Confirmed live: without this, the coach overlapped the top of the heatmap on an iPhone SE-sized viewport.
+				catBoo : true,    // What: Coach-At-Top Boolean. Why: The heaMapDiv card renders a full year's worth of cells and can run far past a short viewport. How: GuiTouCom skips its own reserve-space math and scrolls the target to start just below where the coach lands instead. The heaMapDiv card renders a full year's worth of cells and can run far past a short viewport's height, same "start the target below the coach and let it run off the bottom" reasoning as the Data tour's own tall .datLisDiv step and this tour's own pbvObj step below. Confirmed live: without this, the coach overlapped the top of the heatmap on an iPhone SE-sized viewport.
 				priStr : 'Next',  // What: Primary String. Why: This step's own coach card needs a label for its main action button. How: GuiTouCom renders this as the button's own visible text.
 				tabStr : 'stats', // What: Tab String. Why: GuiTouCom needs to know which app tab this step's own target lives on. How: This is read by GuiTouCom's own tab-sync effect.
 
@@ -1091,7 +1091,7 @@ const buiTesFun = ( pagIdeStr : string, actStoObj : ActStoTyp ) : TouSteTyp[] =>
 				bacBoo : true,   // What: Back Boolean. Why: The user should always be able to return to the previous step. How: GuiTouCom shows its own "Back" button whenever this is true.
 				catBoo : true,   // What: Coach-At-Top Boolean. Why: The breCarDiv card lists every item in the picker's pool and can run past a short viewport. How: GuiTouCom skips its own reserve-space math and scrolls the target to start just below where the coach lands instead. The breCarDiv card lists every item in the picker's pool and can run well past a short viewport's height, same as the hemObj step just above. Confirmed live: without this, the coach clipped the top of its own body text and overlapped the card on an iPhone SE-sized viewport.
 				priStr : 'Done', // What: Primary String. Why: This step's own coach card needs a label for its main action button. How: GuiTouCom renders this as the button's own visible text.
-				resBoo : false,  // What: Resumable Boolean. Why: This step's own target only exists because the hemObj step's own runFun already selected a scope, which a reload does not survive. How: GuiTouCom's own resume-persist effect never checkpoints a step whose resBoo is false. `scoValStr` (tab-stats.tsx's own local useState, choosing which picker is active) is NOT persisted, a reload always lands back at 'all', so this step's own target wouldn't exist to resume into even though the real sample picker itself stays unhidden (a real, persisted field) across the reload. A reload mid this step falls back to the hemObj step, which is always safe to land on and re-runs the selection on its own next "Next" click.
+				resBoo : false,  // What: Resumable Boolean. Why: This step's own target only exists because the hemObj step's own runFun already selected a scope, which a reload does not survive. How: GuiTouCom's own resume-persist effect never checkpoints a step whose resBoo is false. `scoValStr` (tab-stats.tsx's own local useState, choosing which picker is active) is not persisted, a reload always lands back at 'all', so this step's own target wouldn't exist to resume into even though the real sample picker itself stays unhidden (a real, persisted field) across the reload. A reload mid this step falls back to the hemObj step, which is always safe to land on and re-runs the selection on its own next "Next" click.
 				tabStr : 'stats' // What: Tab String. Why: GuiTouCom needs to know which app tab this step's own target lives on. How: This is read by GuiTouCom's own tab-sync effect.
 
 
@@ -1380,13 +1380,13 @@ const buiTesFun = ( pagIdeStr : string, actStoObj : ActStoTyp ) : TouSteTyp[] =>
 
 			bacBoo : true,    // What: Back Boolean. Why: The user should always be able to return to the previous step. How: GuiTouCom shows its own "Back" button whenever this is true.
 			priStr : 'Done',  // What: Primary String. Why: This step's own coach card needs a label for its main action button. How: GuiTouCom renders this as the button's own visible text.
-			resBoo : false,   // What: Resumable Boolean. Why: This step's own target depends on Edit Mode being on and the previous step's own click, neither of which survives a reload. How: GuiTouCom's own resume-persist effect never checkpoints a step whose resBoo is false. Same as the gghObj step's own resBoo:false, this step's target depends on BOTH Edit Mode being on AND that step's own runFun having already clicked the rename button open, neither of which survives a reload.
+			resBoo : false,   // What: Resumable Boolean. Why: This step's own target depends on Edit Mode being on and the previous step's own click, neither of which survives a reload. How: GuiTouCom's own resume-persist effect never checkpoints a step whose resBoo is false. Same as the gghObj step's own resBoo:false, this step's target depends on both Edit Mode being on and that step's own runFun having already clicked the rename button open, neither of which survives a reload.
 			tabStr : 'today', // What: Tab String. Why: GuiTouCom needs to know which app tab this step's own target lives on. How: This is read by GuiTouCom's own tab-sync effect.
 
 			runFun : () => { // What: Run Function. Why: Edit Mode's own real "Cancel" control alone isn't enough to discard an in-progress rename, since clicking this step's own "Done" button can itself race-commit a real rename first. How: This clicks the real "Cancel" control, then forces the real Page Tours name back afterward regardless of what the DOM did.
 
 
-				const canButEle = document.querySelector< HTMLElement >( '[data-element-name-hook~="ediBanSpa"] [data-element-name-hook~="ediCanBut"]' ); // What: Cancel Button Element. Why: This is the real control that discards any group reordering and closes the rename input. How: This looks it up fresh, since it only exists while Edit Mode is on. // Edit Mode's own real "Cancel" control discards any group reordering AND closes the rename input, GroHeaCom force-closes ediOpeBoo the instant ediModBoo itself goes false. That's still not enough on its own, though: clicking this step's own "Done" button (a totally different element) blurs the currently-focused rename input FIRST, as an intrinsic part of the click's own focus-change handling, which happens before React's onClick (and therefore this runFun) ever fires, and that blur's own cmtEdiFun genuinely renames the group for real if the user typed something. There's no way to intercept that ordering from here, so this doesn't try to, it just forces the real name back afterward directly, via the same action a real rename commit would have called. A harmless no-op if nothing was ever typed.
+				const canButEle = document.querySelector< HTMLElement >( '[data-element-name-hook~="ediBanSpa"] [data-element-name-hook~="ediCanBut"]' ); // What: Cancel Button Element. Why: This is the real control that discards any group reordering and closes the rename input. How: This looks it up fresh, since it only exists while Edit Mode is on. // Edit Mode's own real "Cancel" control discards any group reordering and closes the rename input, GroHeaCom force-closes ediOpeBoo the instant ediModBoo itself goes false. That's still not enough on its own, though: clicking this step's own "Done" button (a totally different element) blurs the currently-focused rename input first, as an intrinsic part of the click's own focus-change handling, which happens before React's onClick (and therefore this runFun) ever fires, and that blur's own cmtEdiFun genuinely renames the group for real if the user typed something. There's no way to intercept that ordering from here, so this doesn't try to, it just forces the real name back afterward directly, via the same action a real rename commit would have called. A harmless no-op if nothing was ever typed.
 
 
 				if ( canButEle ) canButEle.click(); // What: Cancel Button Click. Why: This must only fire when the control actually exists. How: This clicks canButEle.

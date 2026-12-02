@@ -23,7 +23,7 @@ import type { StaAppTyp } from '../core/data-model.ts'; // What: State App Type.
  * and contacts no server; account sync lives in other files.
  *
  * The async/sync seam this file maintains: iniStoFun (exposed publicly
- * as STG_NAM_OBJ.iniStoFun) runs BEFORE React mounts and parks the
+ * as STG_NAM_OBJ.iniStoFun) runs before React mounts and parks the
  * loaded state in memory, so store.ts's own loaStaFun() can stay
  * synchronous and no component ever had to become async just to read
  * persisted state. Writes made after that point are fire-and-forget

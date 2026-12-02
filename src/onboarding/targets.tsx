@@ -57,7 +57,7 @@ import type { ReactNode } from 'react'; // What: React Node. Why: Each nav targe
  * "Repeated-shape object literals" comment exception in CLAUDE.md):
  *
  * - `bodEle` (Element): Body Element is a plain description of what the
- *   page IS, written to stand alone with no reference to "this tour" or
+ *   page is, written to stand alone with no reference to "this tour" or
  *   "the next step" baked in, so it reads fine wherever it's reused; it is
  *   written as JSX so specific phrases can be bolded.
  *

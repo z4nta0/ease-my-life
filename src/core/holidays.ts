@@ -98,7 +98,7 @@ const THU_DAY_NUM = 4; // What: Thursday Day Number. Why: Same reasoning as MON_
  * entry carries exactly one of 3 rule shapes: fixArr ([month, day]) for
  * a fixed calendar date, nthArr ([month, weekday, n]) meaning the n-th
  * occurrence of that weekday in that month, or lasArr ([month,
- * weekday]) meaning the LAST occurrence of that weekday in that month.
+ * weekday]) meaning the last occurrence of that weekday in that month.
  * weekday itself matches Date.getDay()'s own encoding (Sun = 0 ... Sat
  * = 6), which is why MON_DAY_NUM/THU_DAY_NUM above exist, rather than
  * spelling out the raw numbers inline below.
@@ -145,7 +145,7 @@ const REG_DEF_OBJ : Record< string, { defArr : HolDefTyp[] } > = { US : { defArr
  * lasDayFun = Last Day Function
  *
  * @summary
- * Resolves the actual calendar date of the LAST occurrence of a given
+ * Resolves the actual calendar date of the last occurrence of a given
  * weekday within a month, e.g. the last Monday of May.
  *
  * @author z4nta0 <https://github.com/z4nta0>
@@ -168,8 +168,8 @@ const REG_DEF_OBJ : Record< string, { defArr : HolDefTyp[] } > = { US : { defArr
 function lasDayFun ( yeaValNum : number, monOneNum : number, dayIndNum : number ) : Date {
 
 
-	const lasDatObj = new Date( yeaValNum, monOneNum, 0 );        // What: Last Date Object. Why: Day 0 of the NEXT month is JavaScript's own idiom for the last day of THIS month, which every offset below is computed from. How: This constructs a Date one month ahead with a day value of 0, which Date normalizes back to the prior month's final day.
-	const shiDayNum = ( lasDatObj.getDay() - dayIndNum + 7 ) % 7; // What: Shift Day Number. Why: The number of days to subtract from the month's last day to reach the LAST occurrence of the target weekday must always be a non-negative offset. How: This computes ( actual - target + 7 ) % 7, wrapping a negative difference back into 0-6.
+	const lasDatObj = new Date( yeaValNum, monOneNum, 0 );        // What: Last Date Object. Why: Day 0 of the next month is JavaScript's own idiom for the last day of this month, which every offset below is computed from. How: This constructs a Date one month ahead with a day value of 0, which Date normalizes back to the prior month's final day.
+	const shiDayNum = ( lasDatObj.getDay() - dayIndNum + 7 ) % 7; // What: Shift Day Number. Why: The number of days to subtract from the month's last day to reach the last occurrence of the target weekday must always be a non-negative offset. How: This computes ( actual - target + 7 ) % 7, wrapping a negative difference back into 0-6.
 
 
 
@@ -214,7 +214,7 @@ function nthDayFun ( yeaValNum : number, monOneNum : number, dayIndNum : number,
 
 
 	const firDatObj = new Date( yeaValNum, monOneNum - 1, 1 );    // What: First Date Object. Why: The month's own first day is the anchor every weekday-offset calculation below is computed from. How: This constructs a Date for day 1 of the given month/year.
-	const shiDayNum = ( dayIndNum - firDatObj.getDay() + 7 ) % 7; // What: Shift Day Number. Why: The number of days to add to the 1st of the month to reach the FIRST occurrence of the target weekday must always be a non-negative offset. How: This computes ( target - actual + 7 ) % 7, wrapping a negative difference back into 0-6.
+	const shiDayNum = ( dayIndNum - firDatObj.getDay() + 7 ) % 7; // What: Shift Day Number. Why: The number of days to add to the 1st of the month to reach the first occurrence of the target weekday must always be a non-negative offset. How: This computes ( target - actual + 7 ) % 7, wrapping a negative difference back into 0-6.
 
 
 
@@ -339,7 +339,7 @@ function datDefFun ( holDefObj : HolDefTyp, yeaValNum : number ) : Date | null {
  * @summary
  * Resolves every defined holiday for a country in a given year into a
  * concrete calendar record. datObj and isoStr on each returned record are the
- * OBSERVED day (what people actually get off); actObj is the true
+ * observed day (what people actually get off); actObj is the true
  * calendar day, and obsBoo flags whether the two differ.
  *
  * @author z4nta0 <https://github.com/z4nta0>
@@ -379,7 +379,7 @@ function cmpYeaFun ( yeaValNum : number, couCodStr : string = 'US' ) : HolRcdTyp
 
 
 			actObj : actDatObj,                                        // What: Actual Object. Why: A caller wording itself around an observed shift needs the true calendar date too. How: This is actDatObj, resolved above.
-			datObj : obsDatObj,                                        // What: Date Object. Why: This is the OBSERVED day, what people actually get off, which is what most callers care about. How: This is obsDatObj, resolved above.
+			datObj : obsDatObj,                                        // What: Date Object. Why: This is the observed day, what people actually get off, which is what most callers care about. How: This is obsDatObj, resolved above.
 			isoStr : isoDayFun( obsDatObj ),                           // What: ISO String. Why: Callers matching against a specific calendar day need a plain comparable string, not a Date instance. How: This converts obsDatObj via isoDayFun.
 			keyStr : holDefObj.keyStr,                                 // What: Key String. Why: This is the stable identifier callers use to reference this specific holiday, e.g. to disable it. How: This is copied straight from holDefObj.keyStr.
 			namStr : holDefObj.namStr,                                 // What: Name String. Why: This is the human-readable label callers display for this holiday. How: This is copied straight from holDefObj.namStr.
@@ -462,7 +462,7 @@ function resStaFun ( holStaObj : HolStaTyp | null | undefined ) : HolStaTyp { re
  * actYeaFun = Active Year Function
  *
  * @summary
- * Resolves the ACTIVE days off in a year: every computed holiday the
+ * Resolves the active days off in a year: every computed holiday the
  * user hasn't disabled, plus their own custom recurring days resolved
  * to this specific year, as one combined, flat list.
  *

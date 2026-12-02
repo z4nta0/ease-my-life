@@ -42,7 +42,7 @@ type BrcProTyp = { booValNum : number, onResBooFun : () => void, sufTexStr? : st
  *
  * @summary
  * The dynamic-mode "+N" Boost value plus its "Reset" lever. Clicking
- * "Reset" commits the value to 0 (via onResBooFun) AND animates the shown
+ * "Reset" commits the value to 0 (via onResBooFun) and animates the shown
  * number ticking down to zero.
  *
  * @author z4nta0 <https://github.com/z4nta0>

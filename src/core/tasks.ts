@@ -28,11 +28,11 @@ import type { TasRcdTyp } from './data-model.ts'; // What: Task Record Type. Why
  *
  * @summary
  * Manual, statically-scheduled tasks that live alongside the random
- * pickers. Unlike a picker (which chooses ONE item from many), a
+ * pickers. Unlike a picker (which chooses one item from many), a
  * reminder is an explicit task the user either does once or on a fixed
  * schedule.
  *
- * A reminder shows on Today only when it's DUE today, and completing it
+ * A reminder shows on Today only when it's due today, and completing it
  * sets lastDone to today's date. Recurring reminders come back fresh on
  * their next scheduled day; a one-time reminder is done for good (and
  * gets purged the next day).
@@ -115,7 +115,7 @@ type TodVisTyp = { // What: Today Visibility Type. Why: The schedule editor expl
  * driven: a reminder due on a new day shouldn't appear until the daily
  * generator (auto or manual "Regenerate") actually runs on/after that
  * day, exactly like picker entries only change on generation. Callers
- * computing what's CURRENTLY shown on Today (visibility, done-state,
+ * computing what's currently shown on Today (visibility, done-state,
  * streak) should pass this as their date instead of letting it default
  * to live new Date(); callers doing schedule advisories (Data tab,
  * "will this show today" notes) should keep using the real current
@@ -396,7 +396,7 @@ function isaDonFun ( tasRcdObj : TasRcdTyp, cheDatObj : Date = new Date() ) : bo
  *
  * @summary
  * A completed one-time task, on any day including today. Unlike isaStaFun,
- * which only catches a PRIOR day's completion.
+ * which only catches a prior day's completion.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -1058,13 +1058,13 @@ function optForFun ( tasRcdObj : TasRcdTyp, remOptObj : RemOptTyp | null | undef
  *
  * @summary
  * The first date on/after tomorrow when tasRcdObj would naturally
- * appear again, honoring both its own schedule AND its class's
+ * appear again, honoring both its own schedule and its class's
  * weekend/holiday exclusions. Powers the "Skip until ..." action.
  * resSkiBoo, when true, also skips any day before an already-active
- * skipUntil; it's OFF by default since the "Skip until ..." action
- * calls this to find the next natural occurrence to skip TO, where the
+ * skipUntil; it's off by default since the "Skip until ..." action
+ * calls this to find the next natural occurrence to skip to, where the
  * current skipUntil must be ignored or it could never advance. A
- * caller describing when tasRcdObj will actually REAPPEAR must pass true.
+ * caller describing when tasRcdObj will actually reappear must pass true.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -1111,7 +1111,7 @@ function nexEliFun ( tasRcdObj : TasRcdTyp, remOptObj : RemOptTyp | null | undef
 	const horValNum = Math.max( 1100, horDayNum ); // What: Horizon Value Number. Why: The loop below needs a single floored-at-1,100 day count to actually iterate up to. How: This floors horDayNum at 1,100.
 
 
-	for ( let dayOffNum = 1; dayOffNum <= horValNum; dayOffNum++ ) { // What: Search Loop. Why: Every candidate day from tomorrow through the horizon must be checked in order, so the FIRST one that qualifies is genuinely the next eligible one. How: This walks basDatObj forward one day at a time via dayOffNum.
+	for ( let dayOffNum = 1; dayOffNum <= horValNum; dayOffNum++ ) { // What: Search Loop. Why: Every candidate day from tomorrow through the horizon must be checked in order, so the first one that qualifies is genuinely the next eligible one. How: This walks basDatObj forward one day at a time via dayOffNum.
 
 
 		const curDatObj = new Date( basDatObj ); // What: Current Date Object. Why: Each iteration needs its own fresh Date to step forward, without mutating basDatObj itself. How: This copies basDatObj.
@@ -1162,15 +1162,15 @@ function nexEliFun ( tasRcdObj : TasRcdTyp, remOptObj : RemOptTyp | null | undef
  * todVisFun = Today Visibility Function
  *
  * @summary
- * Will tasRcdObj show on Today, and if not, WHY and when will it?
+ * Will tasRcdObj show on Today, and if not, why and when will it?
  * Tells its causes apart because they mean different things to the user:
  * 'schedule' means the repeat rule simply doesn't land on today, and
  * nothing is wrong, it will appear on its own day; 'weekends'/
- * 'holidays' means tasRcdObj IS due today but its own class's
+ * 'holidays' means tasRcdObj is due today but its own class's
  * participation switch hides it, which is surprising, especially for
  * a one-time task with no later occurrence of its own; 'skipUntil'
  * means the user manually skipped it. The returned nexObj is the first
- * day tasRcdObj will actually appear (schedule AND exclusions
+ * day tasRcdObj will actually appear (schedule and exclusions
  * honored), or null if nothing qualifies within nexEliFun's own search
  * horizon.
  *
@@ -1267,7 +1267,7 @@ function todVisFun ( tasRcdObj : TasRcdTyp, remOptObj : RemOptTyp | null | undef
  * visTodFun = Visible Today Function
  *
  * @summary
- * Every task/reminder that should actually SHOW on Today: due, minus
+ * Every task/reminder that should actually show on Today: due, minus
  * any excluded by its own class's weekend/holiday switches or an
  * active manual skip.
  *

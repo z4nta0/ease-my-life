@@ -166,7 +166,7 @@ function AppFeaCom ( { actStoObj, feaRcdObj, onPlaTutFun, onUncFeaFun, staAppObj
 
 					actNamStr={ `Start the ${ feaRcdObj.labStr } tutorial` }
 					labTexStr={ bloReaStr }
-				>{ /* What: Card Check Span Info Tip Component. Why: A blocked feature's own disabled check button still needs to explain WHY it is blocked. How: This wraps a disabled-looking play icon with bloReaStr. Its data-element-name-hook is read by help mode. */ }
+				>{ /* What: Card Check Span Info Tip Component. Why: A blocked feature's own disabled check button still needs to explain why it is blocked. How: This wraps a disabled-looking play icon with bloReaStr. Its data-element-name-hook is read by help mode. */ }
 
 
 					<IcoSvgCom

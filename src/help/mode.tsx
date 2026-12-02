@@ -37,7 +37,7 @@ import type { ShaRadTyp } from './geometry.ts';     // What: Shape Radius Type. 
  *
  * @summary
  * On-demand "help mode": a per-page toggle that, once on, simultaneously
- * highlights every tagged element on the CURRENT page with a small
+ * highlights every tagged element on the current page with a small
  * corner badge; clicking a badge reveals that element's tip (title plus
  * body, no "Step N of N" / "Skip" / "Back" / "Next"; see
  * onboarding/tour-runner.tsx for that, a genuinely different engine).
@@ -582,7 +582,7 @@ function HelOveCom ( { actModBoo, helIteArr, onCloAllFun } : HocProTyp ) : React
 				? shaRadFun( tarEleArr[ 0 ], tarRecObj.width + rhyPixFun( 'm02' ) * 2, tarRecObj.height + rhyPixFun( 'm02' ) * 2, curIteObj.shaStr ) // What: Element Radius Read. Why: A single element's own rounding should carry over to its highlight. How: This calls shaRadFun with the padded box size. // Vertical Rhythm Base Minus 2 ~= 8.304px
 				: null;                                                                                 // What: No Shape Fallback. Why: A wider union has no one radius to reuse. How: This leaves the shape null so the default radius applies.
 
-			const matWidEle = curIteObj.mwsStr ? document.querySelector( curIteObj.mwsStr ) : null; // What: Match Width Element. Why: mwsStr sizes the open tip to a DIFFERENT element's own width than whatever is highlighted, e.g. the nav tip's own .appTabNav container. How: This looks mwsStr up directly, independent of tarEleArr.
+			const matWidEle = curIteObj.mwsStr ? document.querySelector( curIteObj.mwsStr ) : null; // What: Match Width Element. Why: mwsStr sizes the open tip to a different element's own width than whatever is highlighted, e.g. the nav tip's own .appTabNav container. How: This looks mwsStr up directly, independent of tarEleArr.
 
 			const tipWidNum = matWidEle && matWidEle.matches( '[data-placement="bottom"] > [data-element-name-hook~="appTabNav"]' ) // What: Tip Width Number. Why: "As wide as the navbar itself" is only sane on 'bottom' placement, where the container really is a reasonably-sized pill; 'top'/'side' would either run off-screen or force the tip's own text into an extremely tall narrow column. How: This reads matWidEle's own real width only while it sits directly under a [data-placement="bottom"] parent, otherwise leaves this undefined.
 				? matWidEle.getBoundingClientRect().width // What: Navbar Width Read. Why: On 'bottom' placement the tip matches the navbar's own width. How: This reads matWidEle's own current width.
@@ -619,7 +619,7 @@ function HelOveCom ( { actModBoo, helIteArr, onCloAllFun } : HocProTyp ) : React
 		const groMapObj : Record< string, string[] > = {}; // What: Group Map Object. Why: column group items (the Day Log panel's per-column highlights) need their own siblings gathered together before they can be snapped edge-to-edge below. How: This starts empty and is filled by the loop directly below.
 
 
-		allIteArr.forEach( ( curIteObj ) => { // What: Group Gather Loop. Why: Only an item that both declares a column group AND actually has a rect this frame belongs in a group. How: This pushes curIteObj's own ideStr into groMapObj under its own groStr key.
+		allIteArr.forEach( ( curIteObj ) => { // What: Group Gather Loop. Why: Only an item that both declares a column group and actually has a rect this frame belongs in a group. How: This pushes curIteObj's own ideStr into groMapObj under its own groStr key.
 
 
 			if ( !curIteObj.groStr || !nexMapObj[ curIteObj.ideStr ] ) return; // What: Not Grouped Guard. Why: An item with no groStr, or one that found nothing this frame, contributes to no group at all. How: This skips this item once either condition fails.
@@ -820,7 +820,7 @@ function HelOveCom ( { actModBoo, helIteArr, onCloAllFun } : HocProTyp ) : React
 
 
 
-	React.useEffect( () => { // What: Click Guard Effect. Why: Anything NOT currently tagged (or part of help mode's own UI) must be blocked from interaction while active, the same capture-phase idea as the guided tour's own click-guard. How: This registers a capture-phase click listener, a keydown listener, and a focusin listener that closes an open tip once focus moves past its badge, all cleaned up together.
+	React.useEffect( () => { // What: Click Guard Effect. Why: Anything not currently tagged (or part of help mode's own UI) must be blocked from interaction while active, the same capture-phase idea as the guided tour's own click-guard. How: This registers a capture-phase click listener, a keydown listener, and a focusin listener that closes an open tip once focus moves past its badge, all cleaned up together.
 
 
 		if ( !actModBoo ) return; // What: Inactive Guard. Why: There is nothing to guard while help mode itself is off. How: This skips registering the listeners while actModBoo is false.
@@ -941,7 +941,7 @@ function HelOveCom ( { actModBoo, helIteArr, onCloAllFun } : HocProTyp ) : React
 	const recEntArr = Object.entries( recMapObj );                                                          // What: Rect Entries Array. Why: Both the mask cutouts and the rendered highlight spots below need to walk every current [id, rect] pair. How: This converts recMapObj into a plain array via Object.entries.
 	const basIdeStr = opeIdeStr ? opeIdeStr.split( '::' )[ 0 ] : null;                                      // What: Base Identifier String. Why: opeIdeStr can be a mulBoo sub-ID, so the catalog lookup below needs the ID with any "::N" suffix stripped off. How: This splits opeIdeStr on '::' and keeps just the first segment.
 	const opeIteObj = basIdeStr ? allIteArr.find( ( curIteObj ) => curIteObj.ideStr === basIdeStr ) : null; // What: Open Item Object. Why: The open tip needs the catalog item whose titStr/bodEle every mulBoo instance shares. How: This finds the one entry in allIteArr whose own ideStr matches basIdeStr.
-	const opeRecObj = opeIdeStr ? recMapObj[ opeIdeStr ] : null;                                            // What: Open Rect Object. Why: The open tip needs the FULL ID's own rect, not the base ID's. How: This looks opeIdeStr straight up in recMapObj.
+	const opeRecObj = opeIdeStr ? recMapObj[ opeIdeStr ] : null;                                            // What: Open Rect Object. Why: The open tip needs the full ID's own rect, not the base ID's. How: This looks opeIdeStr straight up in recMapObj.
 
 	// #endregion Derived Render Values
 

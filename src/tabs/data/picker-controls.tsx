@@ -638,7 +638,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 
-		const nexPosMap = new Map(); // What: Next Position Map. Why: The NEXT run of this effect needs this run's own final positions as its own "previous" baseline. How: This starts empty and is filled by the loop just below.
+		const nexPosMap = new Map(); // What: Next Position Map. Why: The next run of this effect needs this run's own final positions as its own "previous" baseline. How: This starts empty and is filled by the loop just below.
 
 
 		pilNodArr.forEach( ( pilCurEle ) => nexPosMap.set( pilCurEle.dataset.groupPillName, pilCurEle.offsetLeft ) ); // What: Next Map Populate. Why: Every pill's own current position must be recorded for next time. How: This records each pill's own current offsetLeft, keyed by its own group name.
@@ -723,7 +723,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 		const staTimNum = performance.now(); // What: Start Time Number. Why: The pin loop must stop after a fixed duration that outlasts the input's growth animation, not run forever. How: This records the loop's own start time to compare against on every frame.
 
 
-		const pinScrFun = ( curTimNum : number ) => { // What: Pin Scroll Function. Why: The existing pills must slide left IN SYNC with the input's own growth, one continuous motion, instead of a jump once the animation finishes. How: This re-scrolls the row to its own full width every frame for 280ms.
+		const pinScrFun = ( curTimNum : number ) => { // What: Pin Scroll Function. Why: The existing pills must slide left in sync with the input's own growth, one continuous motion, instead of a jump once the animation finishes. How: This re-scrolls the row to its own full width every frame for 280ms.
 
 
 			groCurEle.scrollLeft = groCurEle.scrollWidth; // What: Scroll Pin Write. Why: This is the actual pin: keeping the row scrolled all the way to its own end. How: This sets scrollLeft to scrollWidth every frame.
@@ -746,7 +746,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 
-	const oriGroRef = React.useRef( picDatObj.group ); // What: Original Group Reference. Why: The group choice list below must keep listing the picker's ORIGINAL group even if it's since been moved away mid-edit, so a stray click is recoverable until "Save". How: This snapshots picDatObj.group once, on mount, and is never reassigned.
+	const oriGroRef = React.useRef( picDatObj.group ); // What: Original Group Reference. Why: The group choice list below must keep listing the picker's original group even if it's since been moved away mid-edit, so a stray click is recoverable until "Save". How: This snapshots picDatObj.group once, on mount, and is never reassigned.
 
 
 	const groChoArr = React.useMemo( () => { // What: Group Choices Array. Why: The Group selector needs every existing group, plus this picker's own current and original group in case either isn't otherwise represented. How: This builds the combined list and sorts the picker's own current group to the front.
@@ -759,7 +759,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 
-		if ( oriGroRef.current && !allChoArr.includes( oriGroRef.current ) ) allChoArr.push( oriGroRef.current ); // What: Original Group Guard. Why: The picker's ORIGINAL group must stay listed even if this (its only member) has been moved away mid-edit. How: This appends oriGroRef.current when it's set and not already present.
+		if ( oriGroRef.current && !allChoArr.includes( oriGroRef.current ) ) allChoArr.push( oriGroRef.current ); // What: Original Group Guard. Why: The picker's original group must stay listed even if this (its only member) has been moved away mid-edit. How: This appends oriGroRef.current when it's set and not already present.
 
 
 
@@ -1762,7 +1762,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 
-				<ColDisCom open={ !draPicObj.includeInDaily }>{ /* What: Collapse Disclosure Component. Why: The "runs on demand only" note only makes sense while this picker is NOT in the daily generator. How: This opens only while draPicObj.includeInDaily is false. */ }
+				<ColDisCom open={ !draPicObj.includeInDaily }>{ /* What: Collapse Disclosure Component. Why: The "runs on demand only" note only makes sense while this picker is not in the daily generator. How: This opens only while draPicObj.includeInDaily is false. */ }
 
 
 					<div className={ cssModObj.offNotDiv }>Runs on demand only, not in the daily generator.</div>{ /* What: Off Note Div Element. Why: A picker outside the daily generator gets a short reminder that it only runs by hand. How: This renders a fixed note. */ }
@@ -1775,7 +1775,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 
-			<div className={` ${ cssModObj.conGroDiv }   ${ cssModObj.conGroDivItems } `}>{ /* What: Controls Group Div Element. Why: Avoid-duplicates and "Fill"/"Refill" both act on this picker's ITEMS rather than its own type or schedule, so they get their own group, which the Items modifier class styles. How: This wraps the subhead, the avoid-duplicates row, and the "Fill"/"Refill" row below. */ }
+			<div className={` ${ cssModObj.conGroDiv }   ${ cssModObj.conGroDivItems } `}>{ /* What: Controls Group Div Element. Why: Avoid-duplicates and "Fill"/"Refill" both act on this picker's items rather than its own type or schedule, so they get their own group, which the Items modifier class styles. How: This wraps the subhead, the avoid-duplicates row, and the "Fill"/"Refill" row below. */ }
 
 
 				<div className={ cssModObj.conSubDiv }>Item Controls</div>{ /* What: Controls Subhead Div Element. Why: Every Controls group needs its own labeled subhead. How: This renders the literal text "Item Controls". */ }

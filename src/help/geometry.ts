@@ -53,7 +53,7 @@ type HelRecTyp = BoxRecTyp & Partial< PadSidTyp > & { alwBelBoo? : boolean, badA
 
 // #region Constants
 
-const CHR_PRI_OBJ : Record< string, number > = { '[data-element-name-hook~="appTabNav"]' : 2, '[data-element-name-hook~="ediBanDiv"]' : 2, '[data-element-name-hook~="groRaiAsi"]' : 1, '[data-element-name-hook~="setRaiAsi"]' : 1, '[data-element-name-hook~="todPagHed"]' : 1 }; // What: Chrome Priority Object. Why: A target that is part of one chrome item (e.g. the nav bar's own [data-tab-button-key] buttons, "part of" the appTabNav hook element) must still be clippable against a DIFFERENT chrome item it visually sits behind, but never against one it sits IN FRONT OF. How: This maps a chrome selector to a plain priority number; a higher number visually wins, and cliChrFun below skips clipping a target against any chrome item whose priority its own home chrome matches or beats (its own home chrome included). The ediBanDiv banner outranks the groRaiAsi rail specifically because on narrow viewports both become independently position:sticky near the same top offset, and the banner visually covers the rail wherever they overlap.
+const CHR_PRI_OBJ : Record< string, number > = { '[data-element-name-hook~="appTabNav"]' : 2, '[data-element-name-hook~="ediBanDiv"]' : 2, '[data-element-name-hook~="groRaiAsi"]' : 1, '[data-element-name-hook~="setRaiAsi"]' : 1, '[data-element-name-hook~="todPagHed"]' : 1 }; // What: Chrome Priority Object. Why: A target that is part of one chrome item (e.g. the nav bar's own [data-tab-button-key] buttons, "part of" the appTabNav hook element) must still be clippable against a different chrome item it visually sits behind, but never against one it sits in front of. How: This maps a chrome selector to a plain priority number; a higher number visually wins, and cliChrFun below skips clipping a target against any chrome item whose priority its own home chrome matches or beats (its own home chrome included). The ediBanDiv banner outranks the groRaiAsi rail specifically because on narrow viewports both become independently position:sticky near the same top offset, and the banner visually covers the rail wherever they overlap.
 
 // #endregion Constants
 
@@ -141,7 +141,7 @@ function cliHorFun ( tarRecObj : EdgRecTyp, tarDomEle : HTMLElement ) : EdgRecTy
 
 	// #region Ancestor Walk
 
-	let curAncEle = tarDomEle.parentElement; // What: Current Ancestor Element. Why: A target nested inside a DIFFERENT scrollable ancestor also needs clipping against that ancestor's own visible bounds. How: This starts at tarDomEle's own parent and is reassigned by the loop below.
+	let curAncEle = tarDomEle.parentElement; // What: Current Ancestor Element. Why: A target nested inside a different scrollable ancestor also needs clipping against that ancestor's own visible bounds. How: This starts at tarDomEle's own parent and is reassigned by the loop below.
 
 
 	while ( curAncEle && curAncEle !== document.body ) { // What: Ancestor Walk Loop. Why: Every scrollable ancestor between tarDomEle and the document body can further clip the working rect. How: This walks upward one parentElement at a time until it reaches document.body or runs out of ancestors.
@@ -357,7 +357,7 @@ function uniRecFun ( tarEleArr : HTMLElement[] ) : BoxRecTyp {
  * itself part of one chrome item is exempted from clipping against
  * that same item (or against any other chrome item whose priority it
  * matches or beats; see {@link CHR_PRI_OBJ}), but stays clippable against a
- * DIFFERENT, unrelated chrome item it happens to visually overlap.
+ * different, unrelated chrome item it happens to visually overlap.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -487,7 +487,7 @@ function cliChrFun ( tarRecObj : EdgRecTyp, chrIteArr : ChrIteTyp[], tarEleArr :
  * bar's own top) would otherwise still get that same padding tacked on
  * afterward with no awareness of the boundary it had just been pulled
  * back from, re-bleeding the pad amount right back into the chrome.
- * This runs cliChrFun a second time on the PADDED box and reports how
+ * This runs cliChrFun a second time on the padded box and reports how
  * much pad actually survived per side: full pad on sides with no
  * chrome to hit, less (down to 0) on a side that runs into one.
  *
@@ -696,7 +696,7 @@ function badRecFun ( tarRecObj : BoxRecTyp & Partial< PadSidTyp >, cenBadBoo : b
 
 	const padTopNum = tarRecObj.padTopNum ?? rhyPixFun( 'm02' );                                               // What: Pad Top Number. Why: The badge's own vertical anchor must match whatever pad actually survived clipping on this target's own top side, not the flat default. How: This reads tarRecObj's own padTopNum, falling back to the flat pad margin. // Vertical Rhythm Base Minus 2 ~= 8.304px
 	const rawTopNum = tarRecObj.top - padTopNum - rhyPixFun( 'p02' ) / 2;                                      // What: Raw Top Number. Why: The badge's own natural vertical position overlaps up into the highlight box's own top-right corner. How: This subtracts the pad and half the badge's own size from the target's own top edge. // Vertical Rhythm Base Plus 2 ~= 25.572px
-	const topBadNum = rawTopNum < -rhyPixFun( 'p02' ) ? rawTopNum : Math.max( rhyPixFun( 'm05' ), rawTopNum ); // What: Top Badge Number. Why: A badge only ALMOST on screen (within one badge-height of the top edge) should nudge down to stay visible, but a badge genuinely scrolled far above the viewport must not get dragged all the way down to that same floor. How: This only applies the small top floor once rawTopNum is no further than one badge-height above 0. // Vertical Rhythm Base Plus 2 ~= 25.572px, Vertical Rhythm Base Minus 5 ~= 3.572px
+	const topBadNum = rawTopNum < -rhyPixFun( 'p02' ) ? rawTopNum : Math.max( rhyPixFun( 'm05' ), rawTopNum ); // What: Top Badge Number. Why: A badge only almost on screen (within one badge-height of the top edge) should nudge down to stay visible, but a badge genuinely scrolled far above the viewport must not get dragged all the way down to that same floor. How: This only applies the small top floor once rawTopNum is no further than one badge-height above 0. // Vertical Rhythm Base Plus 2 ~= 25.572px, Vertical Rhythm Base Minus 5 ~= 3.572px
 
 	// #endregion Vertical Position
 
@@ -786,7 +786,7 @@ function defRadFun () : ShaRadTyp {
  * shaRadFun = Shape Radius Function
  *
  * @summary
- * Only meaningful for a SINGLE matched element. Reads the element's
+ * Only meaningful for a single matched element. Reads the element's
  * own computed border-radius and reproduces it at the padded box's own
  * size: a percentage (almost always 50%, i.e. "fully round") scales
  * with the padded width/height the exact way CSS's own

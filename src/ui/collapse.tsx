@@ -45,7 +45,7 @@ type CdcProTyp = { children : React.ReactNode, className? : string, isaInsBoo? :
  * Animated disclosure. Wraps children in a grid whose single row
  * transitions 0fr<->1fr, so it eases height to/from auto without
  * hardcoded max-heights, plus a fade+slide on the inner content.
- * Crucially it UNMOUNTS children after the close animation and
+ * Crucially it unmounts children after the close animation and
  * remounts them on open, which gives editors inside a fresh snapshot
  * each time they open.
  *

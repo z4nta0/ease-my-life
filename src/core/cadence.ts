@@ -24,7 +24,7 @@ import type { PicRcdTyp } from './data-model.ts'; // What: Picker Record Type. W
  * cadence.ts = Picker Cadence
  *
  * @summary
- * A per-picker gate controlling WHEN a picker surfaces on Today, and (for
+ * A per-picker gate controlling when a picker surfaces on Today, and (for
  * display) which unit word the ease "Soonest"/"Latest" steppers use. The
  * cadence field is one of 'daily' (the default), 'weekly', 'monthly', or
  * 'yearly'.
@@ -448,7 +448,7 @@ function perKeyFun ( picCadObj : CadFieTyp, cheDatObj : Date = new Date() ) : st
  * fulPerFun = Full Period Function
  *
  * @summary
- * Has an item from picCadObj been COMPLETED within the current period?
+ * Has an item from picCadObj been completed within the current period?
  * picLogArr rows carry { pickerId, date (ISO), done }. Skips/rejects
  * don't count. A completed charging card counts too: it writes no
  * pick-log row, since there is no item, so completing any non-daily
@@ -487,7 +487,7 @@ function fulPerFun ( picCadObj : CadFieTyp, picLogArr : PclRowTyp[] | null | und
 
 
 
-	return ( picLogArr || [] ).some( ( curRowObj ) => { // What: Completed Period Return. Why: The caller needs to know whether ANY matching row satisfies all 3 conditions at once. How: This searches picLogArr (or an empty array when missing) for a row matching picCadObj's own ID, marked done, dated on or after staIsoStr.
+	return ( picLogArr || [] ).some( ( curRowObj ) => { // What: Completed Period Return. Why: The caller needs to know whether any matching row satisfies all 3 conditions at once. How: This searches picLogArr (or an empty array when missing) for a row matching picCadObj's own ID, marked done, dated on or after staIsoStr.
 
 
 		const datWitBoo = curRowObj.date >= staIsoStr;         // What: Date Within Boolean. Why: Only a row from the current period counts, not one from an earlier period. How: This is true when curRowObj's own date is on or after staIsoStr.
@@ -654,12 +654,12 @@ const tipMesFun = ( cadValStr : string, dayLabStr : string = 'Days' ) : string =
 	switch ( cadValStr || 'daily' ) { // What: Cadence Tip Switch. Why: Each cadence needs its own tip copy explaining how it interacts with the "Days" control, defaulted to 'daily' when the cadence is missing. How: This branches on cadValStr, falling through the shared monthly/yearly warning and defaulting to a plain hint for daily.
 
 
-		case 'weekly': return `WARNING: The day you select here will be auto-selected in the ${ dayLabStr } control below and cannot be deselected.`; // What: Weekly Case Return. Why: A weekly cadence force-selects its own anchor day in the days control below (see enfWeeFun), which the user needs to be warned about. How: This returns a WARNING explaining that lock.
+		case 'weekly': return `WARNING: The day you select here will be auto-selected in the ${ dayLabStr } control below and cannot be deselected.`; // What: Weekly Case Return. Why: A weekly cadence force-selects its own anchor day in the days control below (see enfWeeFun), which the user needs to be warned about. How: This returns a warning explaining that lock.
 
 		case 'monthly': // What: Monthly Case. Why: A monthly or yearly anchor landing on an excluded day is silently deferred rather than dropped, which the user needs to be warned about. How: This falls through to the shared 'yearly' return just below.
-		case 'yearly': return `WARNING: If the day that you select here falls on a day that is not selected in the ${ dayLabStr } control below, the picker will be deferred until the next eligible day.`; // What: Yearly Case Return. Why: Same warning as monthly, since both cadences share this exact deferral behavior. How: This returns the shared WARNING message.
+		case 'yearly': return `WARNING: If the day that you select here falls on a day that is not selected in the ${ dayLabStr } control below, the picker will be deferred until the next eligible day.`; // What: Yearly Case Return. Why: Same warning as monthly, since both cadences share this exact deferral behavior. How: This returns the shared warning message.
 
-		default: return `HINT: You can select which days it will run using the ${ dayLabStr } control below.`; // What: Default Case Return. Why: A daily cadence has no anchor at all, so the days control is just a plain filter, not something that can conflict with it. How: This returns a plain HINT instead of a WARNING.
+		default: return `HINT: You can select which days it will run using the ${ dayLabStr } control below.`; // What: Default Case Return. Why: A daily cadence has no anchor at all, so the days control is just a plain filter, not something that can conflict with it. How: This returns a plain hint instead of a warning.
 
 
 	}

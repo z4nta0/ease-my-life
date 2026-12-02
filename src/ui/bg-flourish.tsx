@@ -467,7 +467,7 @@ function plaGriFun ( colCouNum : number, rowCouNum : number ) : { colIndNum : nu
 			const canBigBoo = rowOpeBoo && rowFitBoo && colFitBoo && rigOpeBoo && botOpeBoo && diaOpeBoo; // What: Can Big Boolean. Why: A 2x2 glyph can only be placed here when the row still has budget for one and all 4 of its own cells are free. How: This combines all 6 individual checks with &&, true only when every one of them holds.
 
 
-			const isaBigBoo = canBigBoo && Math.random() < BIG_CHA_NUM; // What: Is-A Big Boolean. Why: Even when a big glyph COULD fit here, it should only actually happen sometimes. How: This rolls against BIG_CHA_NUM, only when canBigBoo already allows it.
+			const isaBigBoo = canBigBoo && Math.random() < BIG_CHA_NUM; // What: Is-A Big Boolean. Why: Even when a big glyph could fit here, it should only actually happen sometimes. How: This rolls against BIG_CHA_NUM, only when canBigBoo already allows it.
 
 
 			plaIteArr.push( { colIndNum, isaBigBoo, rowIndNum } ); // What: Placement Push. Why: This is the actual glyph placement this iteration produces. How: This records the chosen cell and whether it claimed a big footprint.
@@ -606,7 +606,7 @@ function genSidFun ( gutWidNum : number, conHeiNum : number ) : FloIteTyp[] {
  * Loads (from floCacMap) or generates this tab's own left/right flourish
  * items, caching the result once generated. Uses a plain useEffect
  * rather than useLayoutEffect deliberately: meaEleRef points at this
- * component's own PARENT (.maiInnDiv / .todBodDiv), and React attaches
+ * component's own parent (.maiInnDiv / .todBodDiv), and React attaches
  * refs and fires layout effects bottom-up within the same commit, so a
  * child's useLayoutEffect would run before its ancestor's own ref has
  * even been attached, leaving meaEleRef.current still null. A plain

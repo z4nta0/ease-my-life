@@ -28,10 +28,10 @@ import type { TodEntTyp } from '../core/data-model.ts'; // What: Today Entry Typ
  * pending-mutations.ts = Pending Mutations
  *
  * @summary
- * A pick's own VALUE consequences (item value/weight changes, an activeItemId
+ * A pick's own value consequences (item value/weight changes, an activeItemId
  * patch, a non-daily run's lastRunPeriod, picks/lastPicked bumps, depletedEnd
  * on the log) are not applied when an entry is generated, re-rolled, or sent
- * to Today; only when the entry is marked DONE. Until then nothing about item
+ * to Today; only when the entry is marked done. Until then nothing about item
  * state changes, so an untouched item keeps its own charge and keeps
  * resurfacing. The staged mutation rides on the entry as entry.pending;
  * applying it records an entry.revert snapshot so unchecking restores exactly:
@@ -42,14 +42,14 @@ import type { TodEntTyp } from '../core/data-model.ts'; // What: Today Entry Typ
  * living on entry-editor.tsx's EntEdiCom, patched via store.ts's own
  * updIteFun) is meant to win immediately, so it deliberately bypasses this
  * staging. But picIteFun calls in ease-up/dynamic mode stash an updates row
- * for EVERY pool item on each not-yet-done entry's own pending, not just the
+ * for every pool item on each not-yet-done entry's own pending, not just the
  * one actually picked (see picIteFun's own ease-up/dynamic cases in
  * pickers.ts), snapshotted from value at generation time. Left alone, later
- * completing a SIBLING entry for the same picker would silently overwrite the
+ * completing a sibling entry for the same picker would silently overwrite the
  * fresh direct edit with that stale snapshot via enpAplFun below, which is the
  * actual bug spuDroFun exists to prevent (items looked like they "lost" a
  * manual "Fill", "Refill", or "Reset"). spuDroFun strips the touched item's
- * own stale row from every OTHER entry's pending; an item's OWN entry is left
+ * own stale row from every other entry's pending; an item's own entry is left
  * alone on purpose, since its completion is still supposed to perform its
  * designed effect regardless of an interim Fill. The one exception is Ease
  * Down, whose designed effect is one decay step: its planned value was worked
@@ -169,10 +169,10 @@ function depDonFun ( curStaObj : StaAppTyp, nexEntArr : TodEntTyp[], conIdeStr :
  * cdlAplFun = Conditional-Log Apply Function
  *
  * @summary
- * Mirrors cotAplFun's own completion edges, but records ONE row per
+ * Mirrors cotAplFun's own completion edges, but records one row per
  * conditional per cycle (keyed condId + ISO day) in state.conditionalLog
- * instead of mutating the conditional itself. A day-off CARD completion logs
- * triggered:true when its cycle has no row yet; the FIRST dependent completion
+ * instead of mutating the conditional itself. A day-off card completion logs
+ * triggered:true when its cycle has no row yet; the first dependent completion
  * of an untriggered cycle logs triggered:false (the "evaluated but didn't
  * fire" denominator). An inactive conditional (active:false) logs nothing.
  * Undo removes the cycle's own row once the confirming completion is gone.
@@ -182,7 +182,7 @@ function depDonFun ( curStaObj : StaAppTyp, nexEntArr : TodEntTyp[], conIdeStr :
  *
  * @param curStaObj - Current State Object: The current state, read (not
  *                    mutated) for its own pickers/conditionals/conditionalLog.
- * @param nexEntArr - Next Entry Array: today.entries AFTER this toggle has
+ * @param nexEntArr - Next Entry Array: today.entries after this toggle has
  *                    already been applied to it, used to count dependent
  *                    completions.
  * @param togEntObj - Toggle Entry Object: The entry that was just toggled.
@@ -274,7 +274,7 @@ function cdlAplFun ( curStaObj : StaAppTyp, nexEntArr : TodEntTyp[], togEntObj :
 
 
 
-		if ( !trgValBoo && depDonFun( curStaObj, nexEntArr, conIdeStr ) !== 1 ) return curLogArr; // What: First-Dependent Guard. Why: An untriggered cycle only logs on its FIRST dependent completion, not every subsequent one. How: This returns curLogArr unchanged when trgValBoo is false and depDonFun's count isn't exactly 1.
+		if ( !trgValBoo && depDonFun( curStaObj, nexEntArr, conIdeStr ) !== 1 ) return curLogArr; // What: First-Dependent Guard. Why: An untriggered cycle only logs on its first dependent completion, not every subsequent one. How: This returns curLogArr unchanged when trgValBoo is false and depDonFun's count isn't exactly 1.
 
 
 
@@ -330,11 +330,11 @@ function cdlAplFun ( curStaObj : StaAppTyp, nexEntArr : TodEntTyp[], togEntObj :
  *
  * @summary
  * Resolves the conditional consequences of toggling one Today entry
- * done/undone. A day-off CARD entry (kind:'dayoff') drives its own
+ * done/undone. A day-off card entry (kind:'dayoff') drives its own
  * conditional's carFulFun (ease-up/dynamic reset, ease-down
- * discharge) with an undo snapshot in _cardPrev. A dependent PICKER
+ * discharge) with an undo snapshot in _cardPrev. A dependent picker
  * entry (whose own picker.conditionalId is set) advances its
- * conditional's own value on the FIRST dependent completion of the day
+ * conditional's own value on the first dependent completion of the day
  * (the 0-to-1 count edge), and reverts when the count returns to 0,
  * with an undo snapshot in _chargePrev. _cardPrev/_chargePrev are real
  * persisted fields on the conditional, not local bookkeeping.
@@ -343,7 +343,7 @@ function cdlAplFun ( curStaObj : StaAppTyp, nexEntArr : TodEntTyp[], togEntObj :
  *
  * @param curStaObj - Current State Object: The current state, read (not
  *                    mutated) for its own pickers/conditionals.
- * @param nexEntArr - Next Entry Array: today.entries AFTER this toggle has
+ * @param nexEntArr - Next Entry Array: today.entries after this toggle has
  *                    already been applied to it, used to count dependent
  *                    completions.
  * @param togEntObj - Toggle Entry Object: The entry that was just toggled.
@@ -430,7 +430,7 @@ function cotAplFun ( curStaObj : StaAppTyp, nexEntArr : TodEntTyp[], togEntObj :
 
 
 
-	const depDonNum = depDonFun( curStaObj, nexEntArr, conIdeStr ); // What: Dependent Done Number. Why: The charging edge below only fires on the FIRST dependent completion of the day, so the done dependent entries for this same conditional must be counted. How: This counts them through depDonFun.
+	const depDonNum = depDonFun( curStaObj, nexEntArr, conIdeStr ); // What: Dependent Done Number. Why: The charging edge below only fires on the first dependent completion of the day, so the done dependent entries for this same conditional must be counted. How: This counts them through depDonFun.
 
 
 
@@ -441,7 +441,7 @@ function cotAplFun ( curStaObj : StaAppTyp, nexEntArr : TodEntTyp[], togEntObj :
 
 
 
-		if ( nowDonBoo && depDonNum === 1 && !curConObj.chargedToday ) { // What: Charging-Edge Branch. Why: The FIRST dependent completion of an as-yet-uncharged day is what actually advances the conditional's own value. How: This calls advValFun and snapshots the pre-effect fields into _chargePrev before applying its own patch.
+		if ( nowDonBoo && depDonNum === 1 && !curConObj.chargedToday ) { // What: Charging-Edge Branch. Why: The first dependent completion of an as-yet-uncharged day is what actually advances the conditional's own value. How: This calls advValFun and snapshots the pre-effect fields into _chargePrev before applying its own patch.
 
 
 			const patValObj = conModObj.advValFun( curConObj ); // What: Patch Value Object And Guard. Why: Some modes may decline to advance at all. How: This calls conModObj's own advValFun on curConObj.
@@ -458,14 +458,14 @@ function cotAplFun ( curStaObj : StaAppTyp, nexEntArr : TodEntTyp[], togEntObj :
 
 
 
-		const depZerBoo = depDonNum === 0;         // What: Dependents Zero Boolean. Why: The charge only reverts once the LAST dependent completion of the day is un-done. How: This is true when depDonNum is 0.
+		const depZerBoo = depDonNum === 0;         // What: Dependents Zero Boolean. Why: The charge only reverts once the last dependent completion of the day is un-done. How: This is true when depDonNum is 0.
 		const hasPreBoo = !!curConObj._chargePrev; // What: Has Previous Boolean. Why: There's nothing to restore unless the charge left its own snapshot. How: This is true when curConObj carries its own _chargePrev.
 		const nowUndBoo = !nowDonBoo;              // What: Now Undone Boolean. Why: Only an un-done toggle can revert an earlier charge. How: This negates nowDonBoo.
 
 		const revEdgBoo = nowUndBoo && depZerBoo && hasPreBoo; // What: Reverting Edge Boolean. Why: The earlier charge must be undone only when all three checks above hold at once. How: This combines nowUndBoo, depZerBoo and hasPreBoo.
 
 
-		if ( revEdgBoo ) { // What: Reverting-Edge Branch. Why: Once the LAST dependent completion of the day is un-done, the earlier charge must be undone too. How: This restores curConObj's own pre-charge fields from _chargePrev.
+		if ( revEdgBoo ) { // What: Reverting-Edge Branch. Why: Once the last dependent completion of the day is un-done, the earlier charge must be undone too. How: This restores curConObj's own pre-charge fields from _chargePrev.
 
 
 			const preSnaObj = curConObj._chargePrev!; // What: Previous Snapshot Object. Why: The restoration below needs the exact pre-charge fields recorded earlier. How: This reads curConObj's own _chargePrev field. // What: Non-Null Note. Why: This branch only runs when hasPreBoo found a snapshot. How: The ! tells TypeScript _chargePrev is set here.
@@ -625,9 +625,9 @@ function enpAplFun ( curStaObj : StaAppTyp, curEntObj : TodEntTyp ) : EnpResTyp 
 	const hasPipBoo = !!curPenObj.pickerPatch;                                        // What: Has Picker-Patch Boolean. Why: The previous-active lookup below only snapshots activeItemId when a pickerPatch is actually being applied. How: This coerces curPenObj's own pickerPatch to a real boolean.
 	const perRunStr = ( curEntObj.kind !== 'dayoff' && curEntObj.periodKey ) || null; // What: Period Run String. Why: Completing a non-daily pick or charging card is this picker's run for the period, which the cadence check must see even when no pick-log row exists. How: This is the entry's own periodKey, or null for a daily entry or a day-off card, whose completion never counts as a run.
 
-	const curPicObj : Partial< PicRcdTyp > = curStaObj.pickers.find( ( picFinObj ) => picFinObj.id === curEntObj.pickerId ) || {}; // What: Current Picker Object. Why: Both revert snapshots below need the entry's own picker as it stands BEFORE this apply. How: This finds the picker by the entry's own pickerId, else an empty object.
+	const curPicObj : Partial< PicRcdTyp > = curStaObj.pickers.find( ( picFinObj ) => picFinObj.id === curEntObj.pickerId ) || {}; // What: Current Picker Object. Why: Both revert snapshots below need the entry's own picker as it stands before this apply. How: This finds the picker by the entry's own pickerId, else an empty object.
 
-	const praIdeStr = hasPipBoo // What: Previous-Active Identifier String. Why: The revert snapshot needs the picker's own activeItemId as it stood BEFORE this apply, but only when a pickerPatch is actually being applied. How: This looks up curEntObj's own picker and reads its current activeItemId, else stays undefined.
+	const praIdeStr = hasPipBoo // What: Previous-Active Identifier String. Why: The revert snapshot needs the picker's own activeItemId as it stood before this apply, but only when a pickerPatch is actually being applied. How: This looks up curEntObj's own picker and reads its current activeItemId, else stays undefined.
 		? curPicObj.activeItemId // What: Picker Active Item Branch. Why: A pickerPatch is about to overwrite activeItemId, so its old value must be kept. How: This reads the entry's own picker's current activeItemId.
 		: undefined;             // What: No Patch Branch. Why: Without a pickerPatch nothing about the picker changes. How: This leaves the value undefined, which enpRevFun reads as nothing to restore.
 
@@ -957,11 +957,11 @@ function spuDroFun ( todEntArr : TodEntTyp[], iteIdeArr : string[] ) : TodEntTyp
 
 
 
-		if ( curEntObj.itemId && iteIdeSet.has( curEntObj.itemId ) ) return curEntObj; // What: Own-Entry Guard. Why: An item's OWN entry must keep its designed completion effect regardless of an interim "Fill" (see the design-rationale comment above). How: This returns curEntObj unchanged when its own itemId is one of the touched IDs.
+		if ( curEntObj.itemId && iteIdeSet.has( curEntObj.itemId ) ) return curEntObj; // What: Own-Entry Guard. Why: An item's own entry must keep its designed completion effect regardless of an interim "Fill" (see the design-rationale comment above). How: This returns curEntObj unchanged when its own itemId is one of the touched IDs.
 
 
 
-		const filUpdArr = curEntObj.pending.updates.filter( ( curUpdObj ) => !iteIdeSet.has( curUpdObj.id ) ); // What: Filtered Updates Array. Why: Only rows for OTHER touched items are the actual stale ones to drop. How: This keeps every update row whose own ID isn't in iteIdeSet.
+		const filUpdArr = curEntObj.pending.updates.filter( ( curUpdObj ) => !iteIdeSet.has( curUpdObj.id ) ); // What: Filtered Updates Array. Why: Only rows for other touched items are the actual stale ones to drop. How: This keeps every update row whose own ID isn't in iteIdeSet.
 
 
 		if ( filUpdArr.length === curEntObj.pending.updates.length ) return curEntObj; // What: Unchanged-Length Guard. Why: Nothing was actually dropped for this entry, so its own reference can stay stable. How: This returns curEntObj unchanged when filUpdArr's own length matches the original.

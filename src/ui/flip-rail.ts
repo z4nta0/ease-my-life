@@ -75,7 +75,7 @@ import { redMotFun } from '../utils/motion.ts'; // What: Reduced Motion Function
 function useFliRaiFun ( raiNodRef : React.RefObject< HTMLElement | null >, trgKeyStr : string ) : void {
 
 
-	const fliFirRef = React.useRef( new Map< string, number >() ); // What: Flip First Reference. Why: Each pill's PREVIOUS x position is needed to compute how far it moved. How: This starts as an empty map and is repopulated at the end of each effect run that finds the rail.
+	const fliFirRef = React.useRef( new Map< string, number >() ); // What: Flip First Reference. Why: Each pill's previous x position is needed to compute how far it moved. How: This starts as an empty map and is repopulated at the end of each effect run that finds the rail.
 
 
 	React.useLayoutEffect( () => { // What: Rail Flip Effect. Why: A re-sorted pill would otherwise snap to its new spot; this plays a FLIP tween instead. How: This measures each pill's new x, inverts it back to its recorded old x, and plays the transform to none.
@@ -157,7 +157,7 @@ function useFliRaiFun ( raiNodRef : React.RefObject< HTMLElement | null >, trgKe
 
 		firPosMap.clear(); // What: First Position Map Clear. Why: The map must not accumulate stale positions from a pill that no longer exists. How: This empties firPosMap before it's repopulated just below.
 
-		pilNodArr.forEach( ( pilCurEle ) => firPosMap.set( pilCurEle.dataset.flipItemKey!, pilCurEle.offsetLeft ) ); // What: First Position Map Populate. Why: The NEXT reorder's own FLIP tween needs this run's final positions as its own "previous" baseline. How: This records every pill's own current offsetLeft, keyed by its own data-flip-item-key. // What: Non-Null Note. Why: Every pill was selected by its data-flip-item-key attribute, so the key is always present. How: The ! tells TypeScript the key is set here.
+		pilNodArr.forEach( ( pilCurEle ) => firPosMap.set( pilCurEle.dataset.flipItemKey!, pilCurEle.offsetLeft ) ); // What: First Position Map Populate. Why: The next reorder's own FLIP tween needs this run's final positions as its own "previous" baseline. How: This records every pill's own current offsetLeft, keyed by its own data-flip-item-key. // What: Non-Null Note. Why: Every pill was selected by its data-flip-item-key attribute, so the key is always present. How: The ! tells TypeScript the key is set here.
 
 		// #endregion First Position Map Refresh
 

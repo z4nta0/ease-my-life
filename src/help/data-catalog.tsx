@@ -23,7 +23,7 @@ import type { HelIteTyp } from './catalog-item.ts'; // What: Help Item Type. Why
  * steps to advance through and nothing it points at is disabled for a
  * tutorial.
  *
- * One item per DISTINCT piece of functionality, not one per DOM element, so
+ * One item per distinct piece of functionality, not one per DOM element, so
  * a row of related controls gets one tip explaining what the whole row does
  * rather than one per control. Every item is a HelIteTyp, whose fields are
  * documented once on the type in catalog-item.ts, so no item repeats their
@@ -124,7 +124,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 
 	// #region Conditionals Manager
 
-	// Each conditional gets its own highlight/tooltip, not just the section as a whole. The per-type controls (Type/Weight/Odds/Boost/Charge Controls/Active) reuse the EXACT same selectors as the Pickers-page create-flow verbatim: CodConCom is the same shared component either way (this tab passes layVarStr='inline' instead of the default 'card', but that only swaps a wrapper class neither selector touches), so there was nothing to re-derive, see PIC_HEL_ARR's own newCondName through newCondActive entries for the original comments on each of these.
+	// Each conditional gets its own highlight/tooltip, not just the section as a whole. The per-type controls (Type/Weight/Odds/Boost/Charge Controls/Active) reuse the exact same selectors as the Pickers-page create-flow verbatim: CodConCom is the same shared component either way (this tab passes layVarStr='inline' instead of the default 'card', but that only swaps a wrapper class neither selector touches), so there was nothing to re-derive, see PIC_HEL_ARR's own newCondName through newCondActive entries for the original comments on each of these.
 	{ // What: Conditionals Help Item. Why: This is the on-demand help tip for the Conditionals element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
@@ -166,7 +166,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 
 	},
 
-	{ // What: Conditional Name Help Item. Why: This is the on-demand help tip for the Conditional Name element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // hidNamBoo is set on CodConCom here, so the name field lives on the ROW itself (same .rowNamInp shape as a picker item's own row), not inside the shared controls component.
+	{ // What: Conditional Name Help Item. Why: This is the on-demand help tip for the Conditional Name element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // hidNamBoo is set on CodConCom here, so the name field lives on the row itself (same .rowNamInp shape as a picker item's own row), not inside the shared controls component.
 
 
 		ideStr    : 'dataCondName',
@@ -770,7 +770,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 
 	},
 
-	{ // What: Picker Holidays Toggle Help Item. Why: This is the on-demand help tip for the Picker Holidays Toggle element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // This is the LAST "When it runs" row now, "Avoid Duplicate Items" moved out to its own "Item Controls" section below (see that entry's own comment), so nothing follows this one here.
+	{ // What: Picker Holidays Toggle Help Item. Why: This is the on-demand help tip for the Picker Holidays Toggle element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // This is the last "When it runs" row now, "Avoid Duplicate Items" moved out to its own "Item Controls" section below (see that entry's own comment), so nothing follows this one here.
 
 
 		ideStr    : 'dataPickerSkipHolidays',
@@ -942,8 +942,8 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 
 	// #region Editing A Picker Item
 
-	// EntEdiCom, the shared item editor from ui/entry-editor.tsx, is reused here. Which of these actually renders depends on the OWNING PICKER's mode, so most items below only ever show up for some modes: Charge Range (Ease Up/Ease Down only), Weight (Weighted/Dynamic Weighted), Boost (Dynamic Weighted only). Active and the footer always render regardless of mode.
-	{ // What: Item Name Help Item. Why: This is the on-demand help tip for the Item Name element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // .rowNamInp is also used by the Conditionals section's own name field (same .lisIteDiv wrapper shape), :has(.entEdiDiv) picks out only a .lisIteDiv that's actually an ITEM editor, since .entEdiDiv is unique to EntEdiCom and never rendered for a conditional.
+	// EntEdiCom, the shared item editor from ui/entry-editor.tsx, is reused here. Which of these actually renders depends on the owning PICKER's mode, so most items below only ever show up for some modes: Charge Range (Ease Up/Ease Down only), Weight (Weighted/Dynamic Weighted), Boost (Dynamic Weighted only). Active and the footer always render regardless of mode.
+	{ // What: Item Name Help Item. Why: This is the on-demand help tip for the Item Name element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // .rowNamInp is also used by the Conditionals section's own name field (same .lisIteDiv wrapper shape), :has(.entEdiDiv) picks out only a .lisIteDiv that's actually an item editor, since .entEdiDiv is unique to EntEdiCom and never rendered for a conditional.
 
 
 		ideStr : 'itemName',
@@ -1072,7 +1072,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 
 	},
 
-	{ // What: Delete / Cancel / Save Help Item. Why: This is the on-demand help tip for the Delete / Cancel / Save element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // selStr targets .ediFooDiv (the shared wrapper), not the plain footer alone, "Delete" swaps that sibling out for .ediFooDiv--confirm (its own "Cancel"/"Delete" pair), which a selector scoped to the plain footer would miss entirely once that swap happens: no dim-mask hole, AND the click-guard would treat its buttons as off-target and block them, making the confirmation genuinely unreachable while help mode is on. // "Delete" is only rendered when !isaNewBoo (see EntEdiCom in ui/entry-editor.tsx), :has() on the delActBut hook splits this from itemFootNew below rather than always mentioning "Delete", same fix as dataCondFoot/dataReminderFoot.
+	{ // What: Delete / Cancel / Save Help Item. Why: This is the on-demand help tip for the Delete / Cancel / Save element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // selStr targets .ediFooDiv (the shared wrapper), not the plain footer alone, "Delete" swaps that sibling out for .ediFooDiv--confirm (its own "Cancel"/"Delete" pair), which a selector scoped to the plain footer would miss entirely once that swap happens: no dim-mask hole, and the click-guard would treat its buttons as off-target and block them, making the confirmation genuinely unreachable while help mode is on. // "Delete" is only rendered when !isaNewBoo (see EntEdiCom in ui/entry-editor.tsx), :has() on the delActBut hook splits this from itemFootNew below rather than always mentioning "Delete", same fix as dataCondFoot/dataReminderFoot.
 
 
 		ideStr : 'itemFoot',

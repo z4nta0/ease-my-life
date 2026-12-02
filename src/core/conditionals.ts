@@ -46,7 +46,7 @@ import type { ConRcdTyp } from './data-model.ts'; // What: Conditional Record Ty
  * ease-down, dynamic) is completion-driven instead: value only
  * advances on the first completion of an item from a dependent picker
  * each day. Ease-up climbs value to threshold, which triggers on the
- * NEXT generate; completing its card resets it (value 0, triggered
+ * next generate; completing its card resets it (value 0, triggered
  * false). Ease-down starts triggered (value at threshold), shows its
  * card daily, and each card completion discharges value by the ease
  * amount until it empties (triggered false); this is one-shot, since a
@@ -158,7 +158,7 @@ const modValFun = ( modKeyStr : string | undefined ) : boolean => !!modKeyStr &&
  * @summary
  * A dependent picker is suppressed today if and only if its own
  * conditional is enabled (active, since a disabled one never
- * suppresses) AND currently triggered.
+ * suppresses) and currently triggered.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -189,7 +189,7 @@ function supGatFun ( conCurObj : ConRcdTyp | null | undefined ) : boolean { retu
  * truOddFun = True Odds Function
  *
  * @summary
- * Odds that a probability/dynamic conditional resolves TRUE this run,
+ * Odds that a probability/dynamic conditional resolves true this run,
  * as a direct percentage. random = fixed 50%. weighted = oddsPct (10
  * to 90, by 10). dynamic = oddsPct + boost value (+10 per miss),
  * clamped to 100%.
@@ -319,15 +319,15 @@ function resDayFun ( conAllArr : ConRcdTyp[] | null | undefined ) : Record< stri
  * rolSteFun = Roll Step Function
  *
  * @summary
- * Rolls a TARGET number of charge/discharge cycles uniformly within
+ * Rolls a target number of charge/discharge cycles uniformly within
  * the conditional's own [soonest, latest] day range (derived from
  * easeMin/easeMax the same way the picker editor's own "Soonest"/"Latest"
  * labels are, threshold/easeMax and threshold/easeMin), then returns
- * a FIXED step (threshold/N) sized so the cycle resolves in exactly N
+ * a fixed step (threshold/N) sized so the cycle resolves in exactly N
  * cycles, giving every duration in the range equal odds. This mirrors
  * pickers.ts's own decay-step roll (see its own comment for
  * why a fresh random step every cycle, the previous approach here, is
- * biased: duration = threshold/step, so a uniform step does NOT give
+ * biased: duration = threshold/step, so a uniform step does not give
  * a uniform duration). steResFun below keeps reusing a step already
  * rolled; a legacy conditional with none rolls one here instead.
  *

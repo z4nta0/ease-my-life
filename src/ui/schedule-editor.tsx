@@ -682,7 +682,7 @@ type VncProTyp = { kinValStr : string, notIdeStr : string, staAppObj : StaAppTyp
  * VisNotCom = Visibility Note Component
  *
  * @summary
- * A live "will this show today?" advisory, computed from the DRAFT as the user
+ * A live "will this show today?" advisory, computed from the draft as the user
  * edits, so the answer is visible before the reminder is created rather than
  * after it silently fails to appear. It renders in two placements, since the
  * two causes belong next to different controls: a settings-based cause
@@ -693,7 +693,7 @@ type VncProTyp = { kinValStr : string, notIdeStr : string, staAppObj : StaAppTyp
  * Each mounted instance shows its note only when its own kinValStr matches the
  * placement that currently applies, so the note appears beside the Repeat row
  * or beside the schedule subsections, never both. It names the next day the
- * reminder WILL appear whenever one is known: for a schedule mismatch that is
+ * reminder will appear whenever one is known: for a schedule mismatch that is
  * reassurance (the reminder is still working), and for an exclusion it is the
  * answer the user actually wants.
  *
@@ -757,7 +757,7 @@ function VisNotCom ( { kinValStr, notIdeStr, staAppObj, tasRcdObj } : VncProTyp 
 
 
 		const froSetBoo = !nevShoBoo && setCauArr.length > 0;  // What: From Settings Boolean. Why: A dead (never-showing) configuration always routes to the schedule subsection instead, regardless of which causes are present. How: This is true only when not nevShoBoo and at least one settings-based cause applies.
-		const notPlaStr = froSetBoo ? 'settings' : 'schedule'; // What: Note Placement String. Why: This is compared against this instance's own kinValStr to decide whether IT is the one that should render the note. How: This picks 'settings' or 'schedule' based on froSetBoo.
+		const notPlaStr = froSetBoo ? 'settings' : 'schedule'; // What: Note Placement String. Why: This is compared against this instance's own kinValStr to decide whether it is the one that should render the note. How: This picks 'settings' or 'schedule' based on froSetBoo.
 
 
 		if ( kinValStr !== notPlaStr ) return null; // What: Wrong Placement Guard. Why: Only one of the several mounted instances per task should ever render the note. How: This returns null for every instance whose own kinValStr doesn't match notPlaStr.
@@ -791,7 +791,7 @@ function VisNotCom ( { kinValStr, notIdeStr, staAppObj, tasRcdObj } : VncProTyp 
 
 		// #region Advisory Text
 
-		const nexLabStr = nexDatFun( visResObj.nexObj, tasRcdObj.repeat === 'annual' );  // What: Next Label String. Why: The advisory renders the next day the reminder WILL appear, whenever one is known. How: This calls nexDatFun against visResObj's own nexObj date, always including the year for an annual reminder.
+		const nexLabStr = nexDatFun( visResObj.nexObj, tasRcdObj.repeat === 'annual' );  // What: Next Label String. Why: The advisory renders the next day the reminder will appear, whenever one is known. How: This calls nexDatFun against visResObj's own nexObj date, always including the year for an annual reminder.
 		const kinWorStr = TAS_NAM_OBJ.isaReuFun( tasRcdObj ) ? 'recurring' : 'one-time'; // What: Kind Word String. Why: The settings-cause branch below needs to name whether it's talking about a recurring or one-time item. How: This picks the word based on TAS_NAM_OBJ.isaReuFun.
 
 		let bodTexEle; // What: Body Text Element. Why: The actual advisory sentence depends on which of the 3 branches below applies, assigned in exactly one of them. How: This is declared here and read by the shared return at the end of this branch.

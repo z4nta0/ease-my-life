@@ -482,7 +482,7 @@ function eliPooFun ( iteSouArr : IteRcdTyp[] ) : IteRcdTyp[] { return iteSouArr.
  *
 */
 
-const modEliFun = ( iteRcdObj : IteRcdTyp, picRcdObj : PicRcdTyp | null | undefined ) : boolean => { // What: Mode Eligible Function. Why: Some callers need to know whether an item could be picked RIGHT NOW under its own picker's mode, independent of whether the item is active/inactive. How: This branches on picRcdObj's own mode, delegating ease-up to easEliFun and treating ease-down/dynamic/random/weighted by their own simpler rules.
+const modEliFun = ( iteRcdObj : IteRcdTyp, picRcdObj : PicRcdTyp | null | undefined ) : boolean => { // What: Mode Eligible Function. Why: Some callers need to know whether an item could be picked right now under its own picker's mode, independent of whether the item is active/inactive. How: This branches on picRcdObj's own mode, delegating ease-up to easEliFun and treating ease-down/dynamic/random/weighted by their own simpler rules.
 
 
 	if ( !picRcdObj ) return true; // What: No Picker Guard. Why: With no picker to check a mode against, nothing can be ruled ineligible. How: This returns true early when picRcdObj is missing.
@@ -783,7 +783,7 @@ type PicOptTyp = { // What: Pick Option Type. Why: A single pick can be steered 
  * @param picRcdObj - Picker Record Object: The picker record this pick runs
  *                    against (mode, threshold, activeItemId, avoidDuplicates,
  *                    ...).
- * @param iteAllArr - Item All Array: The FULL items snapshot, not yet filtered
+ * @param iteAllArr - Item All Array: The full items snapshot, not yet filtered
  *                    down to this picker's own pool; ease-down's
  *                    abandoned-item lookup deliberately searches this instead
  *                    of the filtered pool, since an abandoned item may no
@@ -935,16 +935,16 @@ function picIteFun ( picRcdObj : PicRcdTyp, iteAllArr : IteRcdTyp[], optConObj? 
 			 *
 			 * @summary
 			 * "Most overdue wins." Instead of a fresh random drift each
-			 * run, each item rolls a TARGET number of cycles uniformly in
+			 * run, each item rolls a target number of cycles uniformly in
 			 * its own [soonest, latest] range when it resets to 0, then
-			 * charges by a FIXED step (threshold/N) so it lands in
+			 * charges by a fixed step (threshold/N) so it lands in
 			 * exactly N cycles, giving every duration in the range equal
 			 * odds (the reciprocal drift-band collapse a naive per-cycle
 			 * random step would have is gone). chargeStep persists that
 			 * plan across cycles; a legacy item with none lazily rolls
-			 * one via getSteFun. Among eligible items, the MOST
+			 * one via getSteFun. Among eligible items, the most
 			 * overdue one wins (highest value); ties break on oldest
-			 * lastPicked. Weight is deliberately NOT used at all here,
+			 * lastPicked. Weight is deliberately not used at all here,
 			 * since ease-up is a cadence system, not a preference one.
 			 *
 			 * @author z4nta0 <https://github.com/z4nta0>
@@ -985,7 +985,7 @@ function picIteFun ( picRcdObj : PicRcdTyp, iteAllArr : IteRcdTyp[], optConObj? 
 
 			const eliIteArr = itePooArr.filter( ( curIteObj ) => easEliFun( curIteObj, thrValNum ) ); // What: Eligible Item Array. Why: Only items that have actually charged up to (within tolerance of) thrValNum can be picked naturally. How: This keeps every item in itePooArr that easEliFun reports as eligible.
 			const forIdeStr = optConObj && optConObj.forIdeStr;                                       // What: Force Identifier String. Why: A manual send (Today's "Re-Roll") may target any item in the pool, bypassing the eligibility gate entirely. How: This reads optConObj's own forIdeStr, if any was given.
-			const forIteObj = forIteFun( itePooArr, forIdeStr );                                      // What: Forced Item Object. Why: A forced pick searches the WHOLE pool, not just eliIteArr, since the user chose this item directly. How: This looks forIdeStr up against itePooArr rather than eliIteArr.
+			const forIteObj = forIteFun( itePooArr, forIdeStr );                                      // What: Forced Item Object. Why: A forced pick searches the whole pool, not just eliIteArr, since the user chose this item directly. How: This looks forIdeStr up against itePooArr rather than eliIteArr.
 
 
 			if ( !eliIteArr.length && !forIteObj ) { // What: No Eligible Item Guard. Why: With nothing eligible and no forced target, this cycle can only charge every waiting item, not actually pick one. How: This gates the early-return charge-only branch below.
@@ -1047,7 +1047,7 @@ function picIteFun ( picRcdObj : PicRcdTyp, iteAllArr : IteRcdTyp[], optConObj? 
 			 * Values overshoot thrValNum while waiting, and with many
 			 * items that overshoot can drift into the hundreds over
 			 * time. This compresses it by pulling every still-waiting
-			 * item (value > thrValNum) down by the SMALLEST overshoot in
+			 * item (value > thrValNum) down by the smallest overshoot in
 			 * that group, so the least-overdue waiter lands back at
 			 * exactly thrValNum and the rest keep their own relative
 			 * order. Sub-threshold charging items are untouched, so each
@@ -1071,7 +1071,7 @@ function picIteFun ( picRcdObj : PicRcdTyp, iteAllArr : IteRcdTyp[], optConObj? 
 			if ( oveShoArr.length > 1 ) { // What: Multiple Overshoot Guard. Why: Compressing relative to the smallest overshoot only means something with at least 2 overshooting items; with only one, it degenerates into clamping that lone item back to exactly thrValNum every cycle. How: This gates the compression block below on there being more than one overshooting item.
 
 
-				const minOveNum = Math.min( ...oveShoArr ); // What: Minimum Overshoot Number. Why: Pulling every overshooting item down by the SMALLEST overshoot preserves their relative order while removing the shared unbounded slack. How: This finds the smallest value in oveShoArr.
+				const minOveNum = Math.min( ...oveShoArr ); // What: Minimum Overshoot Number. Why: Pulling every overshooting item down by the smallest overshoot preserves their relative order while removing the shared unbounded slack. How: This finds the smallest value in oveShoArr.
 
 
 				if ( minOveNum > 0 ) { // What: Positive Minimum Guard. Why: A zero minimum overshoot means nothing to compress at all. How: This gates the actual subtraction loop below on minOveNum being genuinely positive.
@@ -1106,14 +1106,14 @@ function picIteFun ( picRcdObj : PicRcdTyp, iteAllArr : IteRcdTyp[], optConObj? 
 			 *
 			 * @summary
 			 * Perpetual fair-rotation model. Two things drive it, tracked
-			 * separately. value is the active item's own remaining CHARGE: it
+			 * separately. value is the active item's own remaining charge: it
 			 * decays each run while active, and at or below half a unit (0.5)
 			 * the item auto-recharges to full and is released back into the
 			 * pool, never depleting permanently. weight is a system-managed
-			 * FAIRNESS counter (NOT a user preference, not surfaced in the
-			 * UI): it changes ONLY when a NEW active item is chosen, never on
+			 * fairness counter (not a user preference, not surfaced in the
+			 * UI): it changes only when a new active item is chosen, never on
 			 * the intermediate decay runs. At that moment the chosen item
-			 * resets to 0 and every OTHER item gains +1. A weight of 0 is
+			 * resets to 0 and every other item gains +1. A weight of 0 is
 			 * excluded from selection, so exactly one item (the
 			 * most-recently-picked) is barred from being re-picked on the very
 			 * next draw; it re-enters at weight 1 on the following pick.
@@ -1134,7 +1134,7 @@ function picIteFun ( picRcdObj : PicRcdTyp, iteAllArr : IteRcdTyp[], optConObj? 
 			const thrValNum = picRcdObj.threshold ?? THR_VAL_NUM;                                                                // What: Threshold Value Number. Why: Every charge/decay calculation below is relative to this picker's own threshold. How: This reads picRcdObj's own threshold, defaulting to THR_VAL_NUM for older pickers with none set.
 			const falEasObj = aveEasFun( updPooArr, picRcdObj.id );                                                              // What: Fallback Ease Object. Why: An item with no easeMin/easeMax of its own still needs a decay band to roll a target cycle count from. How: This computes the sibling-average fallback band via aveEasFun.
 			const forIdeStr = optConObj && optConObj.forIdeStr;                                                                  // What: Force Identifier String. Why: A manual send may target a specific item directly. How: This reads optConObj's own forIdeStr, if any was given.
-			const forNewBoo = !!( optConObj && optConObj.forNewBoo ) || !!( forIdeStr && forIdeStr !== picRcdObj.activeItemId ); // What: Force New Boolean. Why: A manual send of a DIFFERENT item than the current active one must start a fresh streak, same as an explicit re-roll. How: This is true when optConObj.forNewBoo was given directly, or when forIdeStr names an item other than picRcdObj's own current activeItemId.
+			const forNewBoo = !!( optConObj && optConObj.forNewBoo ) || !!( forIdeStr && forIdeStr !== picRcdObj.activeItemId ); // What: Force New Boolean. Why: A manual send of a different item than the current active one must start a fresh streak, same as an explicit re-roll. How: This is true when optConObj.forNewBoo was given directly, or when forIdeStr names an item other than picRcdObj's own current activeItemId.
 			const updIteArr = [];                                                                                                // What: Update Item Array. Why: Both branches below (continue vs. start new) need a shared place to collect their own item-state changes. How: This starts empty and is pushed to by whichever branch below actually runs.
 
 			// #endregion Streak Setup
@@ -1146,7 +1146,7 @@ function picIteFun ( picRcdObj : PicRcdTyp, iteAllArr : IteRcdTyp[], optConObj? 
 			let actIteObj = null; // What: Active Item Object. Why: The continue-branch below needs to know whether there is a real, still-charged active item to keep decaying. How: This starts null and is only assigned when picRcdObj's own activeItemId resolves to a real, still-positive item.
 
 
-			if ( picRcdObj.activeItemId && !forNewBoo ) { // What: Active Item Lookup Check. Why: A streak can only continue when this picker actually has an active item AND this draw isn't forcing a new one. How: This gates the lookup below on both conditions holding.
+			if ( picRcdObj.activeItemId && !forNewBoo ) { // What: Active Item Lookup Check. Why: A streak can only continue when this picker actually has an active item and this draw isn't forcing a new one. How: This gates the lookup below on both conditions holding.
 
 
 				actIteObj = updPooArr.find( ( curIteObj ) => curIteObj.id === picRcdObj.activeItemId && curIteObj.value > 0 ); // What: Active Item Object Assignment. Why: An active item that has already fully depleted (value at or below 0) doesn't count as still active, while one skipped only for its name still is. How: This searches updPooArr for the item matching picRcdObj's own activeItemId with a positive value remaining.
@@ -1207,7 +1207,7 @@ function picIteFun ( picRcdObj : PicRcdTyp, iteAllArr : IteRcdTyp[], optConObj? 
 			if ( abaIdeStr ) { // What: Abandoned Item Check. Why: An abandoned item needs recharging back to full charge, just like a naturally-released one. How: This gates the lookup-and-recharge block below on there actually being an abandoned item.
 
 
-				const oldIteObj = iteAllArr.find( ( curIteObj ) => curIteObj.id === abaIdeStr ); // What: Old Item Object. Why: The abandoned item may no longer be eligible (or even still exist), so this must search the FULL snapshot, not just itePooArr. How: This searches iteAllArr for the item matching abaIdeStr.
+				const oldIteObj = iteAllArr.find( ( curIteObj ) => curIteObj.id === abaIdeStr ); // What: Old Item Object. Why: The abandoned item may no longer be eligible (or even still exist), so this must search the full snapshot, not just itePooArr. How: This searches iteAllArr for the item matching abaIdeStr.
 
 
 				if ( oldIteObj ) updIteArr.push( { id : oldIteObj.id, value : thrValNum } ); // What: Abandoned Item Recharge Push. Why: The abandoned item must recharge to full even though this draw is choosing a different one. How: This pushes a value:thrValNum update for oldIteObj, only when it was actually found.
@@ -1231,7 +1231,7 @@ function picIteFun ( picRcdObj : PicRcdTyp, iteAllArr : IteRcdTyp[], optConObj? 
 			const choIteObj = ( forIteFun( itePooArr, forIdeStr ) || weiPicFun( canIteArr, ( curIteObj ) => Math.max( 0, curIteObj.weight ?? 1 ) ) )!; // What: Chosen Item Object. Why: A forced target wins outright when given and actually found; otherwise the new streak draws weighted by fairness weight. How: This tries the forced lookup first, falling back to weiPicFun against canIteArr. // What: Non-Null Note. Why: weiPicFun returns null only for an empty pool. How: canIteArr falls back to the whole non-empty pool, so the weighted draw always lands on an item.
 
 
-			for ( const curIteObj of updPooArr ) { // What: Fairness Bookkeeping Loop. Why: Every OTHER item's own fairness weight must climb by 1, including one skipped only for its name, and this happens only here, on a new-streak draw. How: This walks updPooArr, skipping the chosen item and pushing a weight+1 update for every other one.
+			for ( const curIteObj of updPooArr ) { // What: Fairness Bookkeeping Loop. Why: Every other item's own fairness weight must climb by 1, including one skipped only for its name, and this happens only here, on a new-streak draw. How: This walks updPooArr, skipping the chosen item and pushing a weight+1 update for every other one.
 
 
 				if ( curIteObj.id === choIteObj.id ) continue; // What: Chosen Item Skip. Why: The chosen item's own weight resets to 0 below instead, not +1 here. How: This skips straight to the next item when curIteObj is the one just chosen.

@@ -73,7 +73,7 @@ const SCH_VER_NUM = 1; // What: Schema Version Number. Why: migStaFun() stamps t
  * loaded from disk, and every imported backup, passes through here so
  * a missing field gets backfilled one `if` block at a time instead of
  * the rest of the app seeing "Invalid Date" or a missing key. Every
- * check below tests/writes a REAL persisted field by its own exact
+ * check below tests/writes a real persisted field by its own exact
  * property name; those names are the actual schema and must never be
  * "helpfully" renamed, only their surrounding code reformatted. New
  * migrations get added here as the state shape grows; state.v is
@@ -102,7 +102,7 @@ function migStaFun ( curStaObj : RawSavTyp ) : StaAppTyp {
 
 	// #region Today Backfills
 
-	if ( curStaObj && curStaObj.today && !curStaObj.today.generatedAt ) { // What: Generated-At Backfill Guard. Why: Old state predates today.generatedAt entirely, and the footer needs SOME timestamp to read sensibly until the next regen. How: This backfills to "this morning" (7:12am) when today exists but generatedAt is missing.
+	if ( curStaObj && curStaObj.today && !curStaObj.today.generatedAt ) { // What: Generated-At Backfill Guard. Why: Old state predates today.generatedAt entirely, and the footer needs some timestamp to read sensibly until the next regen. How: This backfills to "this morning" (7:12am) when today exists but generatedAt is missing.
 
 
 		const defDatObj = new Date(); // What: Default Date Object. Why: A plausible "already generated this morning" moment is friendlier than an obviously-fake placeholder. How: This takes the current date as a starting point, pinned to 7:12am below.
@@ -307,7 +307,7 @@ function migStaFun ( curStaObj : RawSavTyp ) : StaAppTyp {
 	 * carries a real interval:2, completely unused until this migration
 	 * existed. Without this reset, every one of them would silently start
 	 * meaning "every 2 weeks/months/years" the moment this shipped. This must
-	 * run only ONCE: after a user deliberately sets an interval via the new
+	 * run only once: after a user deliberately sets an interval via the new
 	 * controls, this reset must never fire again and clobber it, hence the
 	 * _taskIntervalReset guard flag.
 	 *
@@ -357,10 +357,10 @@ function migStaFun ( curStaObj : RawSavTyp ) : StaAppTyp {
 	 *
 	 * @summary
 	 * The Data tab's main sections (Conditionals, Reminders, each
-	 * picker card) all default COLLAPSED and are read via `=== false`
+	 * picker card) all default collapsed and are read via `=== false`
 	 * for expanded, so no seeding is normally needed (see
 	 * togColFun's own defColBoo argument). But
-	 * values saved by the OLD, inverted picker-card flag must be
+	 * values saved by the old, inverted picker-card flag must be
 	 * dropped once, so those cards don't load pre-expanded under the
 	 * new polarity; the __collapseDefaultsV2 flag guards this so it
 	 * only ever strips old values one time.
@@ -373,7 +373,7 @@ function migStaFun ( curStaObj : RawSavTyp ) : StaAppTyp {
 
 
 		const curUsiObj = curStaObj.ui || {};                           // What: Current User-Interface Object. Why: The collapse-state copy below needs curStaObj's own ui object, or an empty fallback. How: This reads curStaObj.ui, defaulting to {}.
-		const conColObj = { ...( curUsiObj.controlsCollapsed || {} ) }; // What: Controls Collapsed Object. Why: The old flags must be stripped from a COPY, never the live object directly. How: This shallow-copies curUsiObj's own controlsCollapsed, defaulting to {}.
+		const conColObj = { ...( curUsiObj.controlsCollapsed || {} ) }; // What: Controls Collapsed Object. Why: The old flags must be stripped from a copy, never the live object directly. How: This shallow-copies curUsiObj's own controlsCollapsed, defaulting to {}.
 
 
 		if ( !conColObj.__collapseDefaultsV2 ) { // What: One-Shot Strip Guard. Why: This must only ever run once per save, per the design-rationale comment above. How: This strips every old per-picker/section flag and sets the guard, only when it hasn't run yet.
@@ -441,9 +441,9 @@ function migStaFun ( curStaObj : RawSavTyp ) : StaAppTyp {
 	 * migrate.ts = Onboarding Backfill
 	 *
 	 * @summary
-	 * Onboarding was added later; existing users must NOT be re-
+	 * Onboarding was added later; existing users must not be re-
 	 * onboarded, so any state that lacks the field is treated as
-	 * already welcomed/dismissed AND already past the mini-tour
+	 * already welcomed/dismissed and already past the mini-tour
 	 * checklist (checklistDone:true), since this data predates the
 	 * checklist system entirely and unambiguously belongs to an
 	 * established account, not a first-time one.
@@ -483,7 +483,7 @@ function migStaFun ( curStaObj : RawSavTyp ) : StaAppTyp {
 	 *
 	 * @summary
 	 * The same reasoning as the missing-onboarding branch above applies
-	 * here too: an account whose onboarding object ALREADY existed
+	 * here too: an account whose onboarding object already existed
 	 * (from an even older build, before checklistDone was ever added as
 	 * a field) is just as established as one missing onboarding
 	 * entirely, since it predates the checklist system either way.
@@ -937,7 +937,7 @@ function migStaFun ( curStaObj : RawSavTyp ) : StaAppTyp {
 
 		if ( !Array.isArray( curStaObj.groupOrder ) ) curStaObj.groupOrder = seeGroArr.slice(); // What: Group-Order Seed. Why: State with no groupOrder at all starts from the natural first-occurrence order computed above. How: This assigns a fresh copy of seeGroArr.
 
-		else for ( const curGroStr of seeGroArr ) if ( !curStaObj.groupOrder.includes( curGroStr ) ) curStaObj.groupOrder.push( curGroStr ); // What: Group-Order Append. Why: An EXISTING groupOrder must keep its own saved order, only gaining any newly-seen group at the end. How: This appends curGroStr only when it isn't already present.
+		else for ( const curGroStr of seeGroArr ) if ( !curStaObj.groupOrder.includes( curGroStr ) ) curStaObj.groupOrder.push( curGroStr ); // What: Group-Order Append. Why: An existing groupOrder must keep its own saved order, only gaining any newly-seen group at the end. How: This appends curGroStr only when it isn't already present.
 
 
 

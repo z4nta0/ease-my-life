@@ -1374,7 +1374,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 
-	const preFilRef = React.useRef( { staGroStr, typFilStr } ); // What: Previous Filter Reference. Why: The repair effect below needs to remember the last-seen filter pair across renders to detect an actual change. How: This starts at the current filter pair and is updated by the effect below on every run. // Keep scoValStr coherent with the Group + Type filters: within a specific group or type, All isn't offered, and within a specific type, Conditionals/Reminders aren't offered either, so if the current scope isn't one of the filtered pickers, fall back to the first one, alphabetically, matching the Show row. Also jumps whenever either filter itself just changed, not only once the OLD scope happens to fall out of view (e.g. switching between two groups that both happen to contain the same picker used to leave the view stranded there instead of jumping to the new filter's own first card).
+	const preFilRef = React.useRef( { staGroStr, typFilStr } ); // What: Previous Filter Reference. Why: The repair effect below needs to remember the last-seen filter pair across renders to detect an actual change. How: This starts at the current filter pair and is updated by the effect below on every run. // Keep scoValStr coherent with the Group + Type filters: within a specific group or type, All isn't offered, and within a specific type, Conditionals/Reminders aren't offered either, so if the current scope isn't one of the filtered pickers, fall back to the first one, alphabetically, matching the Show row. Also jumps whenever either filter itself just changed, not only once the old scope happens to fall out of view (e.g. switching between two groups that both happen to contain the same picker used to leave the view stranded there instead of jumping to the new filter's own first card).
 
 
 
@@ -1857,7 +1857,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 
-	const rarIteArr = React.useMemo( () => { // What: Rare Item Array Memo. Why: The "Coldest items" card needs the 5 lowest-count LIVE items (not deleted ones), including ones never picked at all. How: This starts from staAppObj.items rather than picCouMap, so a zero-pick item still appears.
+	const rarIteArr = React.useMemo( () => { // What: Rare Item Array Memo. Why: The "Coldest items" card needs the 5 lowest-count live items (not deleted ones), including ones never picked at all. How: This starts from staAppObj.items rather than picCouMap, so a zero-pick item still appears.
 
 
 		const livIteArr = ( staAppObj.items || [] ).filter( ( iteCurObj ) => { // What: Live Item Array. Why: Only an item that's actually live, in scope, and not on vacation belongs in this ranking. How: This filters staAppObj.items by hidden-picker exclusion, scope, and its own vacation flag.
@@ -1906,7 +1906,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 	const notConBoo = !isaConBoo;          // What: Not Conditional Boolean. Why: The Conditionals scope narrows the view without being a real picker either. How: This negates isaConBoo.
 	const notRemBoo = !isaRemBoo;          // What: Not Reminder Boolean. Why: The Reminders scope narrows the view without being a real picker. How: This negates isaRemBoo.
 
-	const isaPicBoo = notAllBoo && notRemBoo && notConBoo && hasPicBoo; // What: Is-A Picker Boolean. Why: Several blocks below only make sense while a single real picker is the active scope. How: This is true when scoValStr isn't 'all', neither the Reminders nor Conditionals sentinel is active, and the scoped picker exists. // Single-picker breakdown: EVERY item in the picker (including zero-pick and inactive ones), with all per-item metrics on one object. The Pick breakdown card pivots on metKeyStr to choose which value to show and sort by.
+	const isaPicBoo = notAllBoo && notRemBoo && notConBoo && hasPicBoo; // What: Is-A Picker Boolean. Why: Several blocks below only make sense while a single real picker is the active scope. How: This is true when scoValStr isn't 'all', neither the Reminders nor Conditionals sentinel is active, and the scoped picker exists. // Single-picker breakdown: every item in the picker (including zero-pick and inactive ones), with all per-item metrics on one object. The Pick breakdown card pivots on metKeyStr to choose which value to show and sort by.
 
 
 	const easDowBoo = isaPicBoo && !!scoPicObj && scoPicObj.mode === 'ease-down';                                  // What: Ease Down Boolean. Why: An ease-down picker swaps the "Frequency" metric for "Spent" and measures things differently below. How: This checks the scoped picker's own mode.
@@ -2015,7 +2015,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 	// #region Per-Item Metric Memos
 
-	const freGapMap = React.useMemo( () => { // What: Frequency Gap Map Memo. Why: The "Frequency" metric needs a per-item average gap, in both calendar and eligible-day units, between its own consecutive picks. How: This groups picRowArr's own dates per item, then averages consecutive gaps in each unit. // Eligible-day gap per item (used by the "Frequency" metric). The eligible index is per-item: picker run days MINUS that item's own inactive days, so an inactive stretch can't inflate the gap. Calendar gap stays literal wall-clock time.
+	const freGapMap = React.useMemo( () => { // What: Frequency Gap Map Memo. Why: The "Frequency" metric needs a per-item average gap, in both calendar and eligible-day units, between its own consecutive picks. How: This groups picRowArr's own dates per item, then averages consecutive gaps in each unit. // Eligible-day gap per item (used by the "Frequency" metric). The eligible index is per-item: picker run days minus that item's own inactive days, so an inactive stretch can't inflate the gap. Calendar gap stays literal wall-clock time.
 
 
 		const outGapMap = new Map(); // What: Output Gap Map. Why: The per-item gap results need a fresh accumulator to build up as the loop below runs. How: This starts empty and is filled below.
@@ -2094,7 +2094,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 
-	const speGapMap = React.useMemo( () => { // What: Spent Gap Map Memo. Why: The ease-down "Spent" metric needs a per-item average completed-cycle length, in both run-count and calendar-day units. How: This walks picRowArr's own dates in order, grouping consecutive same-item runs and keeping only ones that ended depleted. // Ease Down "Spent": measured from ACTUAL history, the average length of a completed depletion streak (consecutive runs of the same active item that ended when its charge hit 0, flagged depletedEnd). Abandoned streaks (re-roll / inactive / manual) never reach 0, so they're excluded, which is why recharging an abandoned item can't skew this. eliNum = runs; calNum = calendar days spanned. null when the item has no completed cycle in range.
+	const speGapMap = React.useMemo( () => { // What: Spent Gap Map Memo. Why: The ease-down "Spent" metric needs a per-item average completed-cycle length, in both run-count and calendar-day units. How: This walks picRowArr's own dates in order, grouping consecutive same-item runs and keeping only ones that ended depleted. // Ease Down "Spent": measured from actual history, the average length of a completed depletion streak (consecutive runs of the same active item that ended when its charge hit 0, flagged depletedEnd). Abandoned streaks (re-roll / inactive / manual) never reach 0, so they're excluded, which is why recharging an abandoned item can't skew this. eliNum = runs; calNum = calendar days spanned. null when the item has no completed cycle in range.
 
 
 		const outSpeMap = new Map(); // What: Output Spent Map. Why: The per-item spent results need a fresh accumulator to build up below. How: This starts empty and is filled below.
@@ -2278,7 +2278,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 			const freEntObj = freGapMap.get( iteCurObj.id ) || { calNum : null, couNum : 0, eliNum : null };                                                  // What: Frequency Entry Object. Why: An item with no frequency data at all still needs a null-filled entry to read from. How: This looks iteCurObj's own ID up in freGapMap, falling back to nulls.
 			const aveGapNum = freModStr === 'calendar' ? freEntObj.calNum : freEntObj.eliNum;                                                                 // What: Average Gap Number. Why: The row's own displayed gap depends on which unit mode is currently active. How: This picks whichever of freEntObj's two fields matches freModStr.
 			const lasDatStr = lasPicMap.get( iteCurObj.id ) || null;                                                                                          // What: Last Date String. Why: The row needs this item's own most recent pick date, or null if it's never been picked. How: This looks iteCurObj's own ID up in lasPicMap.
-			const lasCalNum = lasDatStr ? Math.round( ( new Date( todIsoStr ).getTime() - new Date( lasDatStr ).getTime() ) / 86400000 ) : null;              // What: Last Calendar Number. Why: The calendar-mode "days ago" reading needs a literal wall-clock day count. How: This divides the millisecond difference between today and lasDatStr by a day's own millisecond count. // Calendar days ago vs. eligible days ago; eligible excludes days the picker itself didn't run AND days this item was inactive.
+			const lasCalNum = lasDatStr ? Math.round( ( new Date( todIsoStr ).getTime() - new Date( lasDatStr ).getTime() ) / 86400000 ) : null;              // What: Last Calendar Number. Why: The calendar-mode "days ago" reading needs a literal wall-clock day count. How: This divides the millisecond difference between today and lasDatStr by a day's own millisecond count. // Calendar days ago vs. eligible days ago; eligible excludes days the picker itself didn't run and days this item was inactive.
 			const eliDatArr = actDatArr.filter( ( dayIsoStr ) => !vacCheObj.inaDayFun( iteCurObj.id, dayIsoStr ) );                                           // What: Eligible Date Array. Why: The eligible-mode reading needs this item's own subset of run days, excluding its inactive stretches. How: This filters actDatArr down to days vacCheObj.inaDayFun reports as active for this item.
 			const eliIndNum = eliDatArr.indexOf( lasDatStr );                                                                                                 // What: Eligible Index Number. Why: The eligible-mode reading needs to know this pick's own position among eligible days. How: This finds lasDatStr's own position in eliDatArr, or -1 if it isn't present at all.
 			const lasEliNum = ( lasDatStr != null && eliIndNum >= 0 ) ? ( eliDatArr.length - 1 - eliIndNum ) : null;                                          // What: Last Eligible Number. Why: The eligible-mode reading needs "how many eligible days ago", not the raw index. How: This subtracts the pick's own position from the last eligible index.
@@ -2384,7 +2384,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 	// #region Cadence-Aware Formatting
 
-	const staCadStr = ( scoPicObj && scoPicObj.cadence ) || 'daily';              // What: Stat Cadence String. Why: Every unit-formatting helper below needs to know the scoped picker's own cadence. How: This reads scoPicObj.cadence, falling back to 'daily' for a picker with none set. // Cadence-aware unit words. A cadence picker runs once per period, so its own "eligible" (run-count) values ARE period counts, shown as weeks, months, or years, and calendar mode converts its literal days into periods by perDayNum.
+	const staCadStr = ( scoPicObj && scoPicObj.cadence ) || 'daily';              // What: Stat Cadence String. Why: Every unit-formatting helper below needs to know the scoped picker's own cadence. How: This reads scoPicObj.cadence, falling back to 'daily' for a picker with none set. // Cadence-aware unit words. A cadence picker runs once per period, so its own "eligible" (run-count) values are period counts, shown as weeks, months, or years, and calendar mode converts its literal days into periods by perDayNum.
 	const isaCadBoo = staCadStr !== 'daily';                                      // What: Is-A Cadenced Boolean. Why: A daily picker's own values never need relabeling into a different unit word. How: This is true whenever staCadStr isn't the 'daily' default.
 	const perDayNum = PER_DAY_OBJ[ staCadStr ] || 1;                              // What: Period Day Number. Why: cadDisFun below needs this scoped picker's own approximate days-per-period value. How: This looks staCadStr up in PER_DAY_OBJ, falling back to 1 for a daily picker.
 	const eliUniStr = isaCadBoo ? CAD_NAM_OBJ.uniWorFun( staCadStr, 2 ) : 'days'; // What: Eligible Unit String. Why: The eligible-mode toggle button's own label needs a plural unit word matching the picker's cadence. How: This asks CAD_NAM_OBJ.uniWorFun for the plural form (using 2 as a representative plural count), or falls back to 'days'. // Plural unit word for the eligible-mode toggle labels (weeks/months/years).
@@ -2677,7 +2677,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 
-	const remDonArr = React.useMemo( () => { // What: Reminder Done Array Memo. Why: The "Completions" metric pivot needs one row per reminder with its own total completion count in range. How: This groups remRowArr by taskId, then sorts the grouped totals by remSorStr. // "Reminders breakdown" card data. Per-reminder COMPLETION totals in range (grouped by taskId, denormalized name/type). Includes long-gone one-time reminders, since the log row persists after the task is purged, so its history stays counted.
+	const remDonArr = React.useMemo( () => { // What: Reminder Done Array Memo. Why: The "Completions" metric pivot needs one row per reminder with its own total completion count in range. How: This groups remRowArr by taskId, then sorts the grouped totals by remSorStr. // "Reminders breakdown" card data. Per-reminder completion totals in range (grouped by taskId, denormalized name/type). Includes long-gone one-time reminders, since the log row persists after the task is purged, so its history stays counted.
 
 
 		if ( !isaRemBoo ) return []; // What: Scope Guard. Why: This grouping only matters while the Reminders scope is active. How: This returns an empty array otherwise.
@@ -2708,7 +2708,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 
-	const remSkiArr = React.useMemo( () => { // What: Reminder Skip Array Memo. Why: The "Skipped" metric pivot needs one row per reminder with its own total skip count in range. How: This groups staAppObj.reminderSkipLog by taskId, then sorts the grouped totals by remSorStr. // Per-reminder SKIP totals in range (same shape).
+	const remSkiArr = React.useMemo( () => { // What: Reminder Skip Array Memo. Why: The "Skipped" metric pivot needs one row per reminder with its own total skip count in range. How: This groups staAppObj.reminderSkipLog by taskId, then sorts the grouped totals by remSorStr. // Per-reminder skip totals in range (same shape).
 
 
 		if ( !isaRemBoo ) return []; // What: Scope Guard. Why: This grouping only matters while the Reminders scope is active. How: This returns an empty array otherwise.

@@ -199,7 +199,7 @@ function groEntFun ( staAppObj : StaAppTyp ) : TodGroTyp[] {
 	for ( const curPicObj of staAppObj.pickers ) { // What: Sample Picker Card Loop. Why: One launcher card is needed per still-hidden, still-relevant sample picker. How: This walks every picker, skipping anything that isn't a currently-hidden sample.
 
 
-		if ( !curPicObj.hidden || !ONB_SPI_ARR.includes( curPicObj.id ) ) continue; // What: Non-Sample Guard. Why: Only a hidden SAMPLE picker gets a launcher card at all. How: This skips any picker that is not hidden, or not one of the fixed sample IDs.
+		if ( !curPicObj.hidden || !ONB_SPI_ARR.includes( curPicObj.id ) ) continue; // What: Non-Sample Guard. Why: Only a hidden sample picker gets a launcher card at all. How: This skips any picker that is not hidden, or not one of the fixed sample IDs.
 
 
 
@@ -210,7 +210,7 @@ function groEntFun ( staAppObj : StaAppTyp ) : TodGroTyp[] {
 
 
 
-		if ( cheDonBoo ) { // What: Replay Collision Branch. Why: Only matters post-checklistDone; during the ORIGINAL first-time checklist this must stay a no-op, since finishing this exact tutorial deliberately creates a real picker sharing the sample's own name (addPicFun's own dedup skips hidden pickers for this reason, see store.ts), and running this check then would immediately "collide" with its own result. How: This checks for a same-named real picker and drops the card if one already exists.
+		if ( cheDonBoo ) { // What: Replay Collision Branch. Why: Only matters post-checklistDone; during the original first-time checklist this must stay a no-op, since finishing this exact tutorial deliberately creates a real picker sharing the sample's own name (addPicFun's own dedup skips hidden pickers for this reason, see store.ts), and running this check then would immediately "collide" with its own result. How: This checks for a same-named real picker and drops the card if one already exists.
 
 
 			const namTakBoo = staAppObj.pickers.some( ( othPicObj ) => !ONB_SPI_ARR.includes( othPicObj.id ) && othPicObj.name === curPicObj.name ); // What: Name Taken Boolean. Why: A real picker sharing this sample's exact name means re-prompting it would be redundant. How: This checks every non-sample picker's own name against curPicObj's own name.
@@ -424,13 +424,13 @@ function merOrdFun ( fulOrdArr : string[] | null | undefined, prsNewArr : string
 
 
 
-		let ancKeyStr = null; // What: Anchor Key String. Why: An absent key is restored relative to the nearest PRESENT key before it in the saved order, not an absolute index. How: This starts null (meaning "insert at the very front") and is set by the backward walk just below.
+		let ancKeyStr = null; // What: Anchor Key String. Why: An absent key is restored relative to the nearest present key before it in the saved order, not an absolute index. How: This starts null (meaning "insert at the very front") and is set by the backward walk just below.
 
 
 		for ( let bacIndNum = curIndNum - 1; bacIndNum >= 0; bacIndNum-- ) { // What: Anchor Search Loop. Why: The nearest preceding present key is found by walking backward from this position. How: This walks bacIndNum down from curIndNum - 1 until a present key is found or the start is reached.
 
 
-			if ( !prsKeySet.has( fulDefArr[ bacIndNum ] ) ) continue; // What: Non-Present Skip Guard. Why: Only a PRESENT key can serve as an anchor. How: This keeps walking backward past any key that isn't in prsKeySet.
+			if ( !prsKeySet.has( fulDefArr[ bacIndNum ] ) ) continue; // What: Non-Present Skip Guard. Why: Only a present key can serve as an anchor. How: This keeps walking backward past any key that isn't in prsKeySet.
 
 
 
@@ -438,7 +438,7 @@ function merOrdFun ( fulOrdArr : string[] | null | undefined, prsNewArr : string
 
 
 
-			break; // What: Anchor Search Break. Why: Only the NEAREST anchor matters, so the walk stops as soon as one is found. How: This exits the backward loop immediately.
+			break; // What: Anchor Search Break. Why: Only the nearest anchor matters, so the walk stops as soon as one is found. How: This exits the backward loop immediately.
 
 
 		}
@@ -454,7 +454,7 @@ function merOrdFun ( fulOrdArr : string[] | null | undefined, prsNewArr : string
 
 
 
-		offAncMap.set( ancKeyStr, curOffNum + 1 ); // What: Offset Advance. Why: The NEXT sibling sharing this same anchor must land one slot further along still. How: This overwrites offAncMap's own entry for ancKeyStr with curOffNum plus 1.
+		offAncMap.set( ancKeyStr, curOffNum + 1 ); // What: Offset Advance. Why: The next sibling sharing this same anchor must land one slot further along still. How: This overwrites offAncMap's own entry for ancKeyStr with curOffNum plus 1.
 
 
 	}

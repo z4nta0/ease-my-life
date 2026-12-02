@@ -48,11 +48,11 @@ import type { StaAppTyp } from '../core/data-model.ts'; // What: State App Type.
  *
  * The Pickers/Data tours need real pickers on screen to point at, but both
  * expose real edit/delete controls, so they seed disposable `pt_`-prefixed
- * COPIES of the Welcome Tour's own hidden samples (page-samples.ts) rather
+ * copies of the Welcome Tour's own hidden samples (page-samples.ts) rather
  * than risk the user's own interaction here corrupting that shared reference
  * data; the Data tour does the same for reminders, and both clean their copies
  * up the moment their own tour ends. The Stats tour has no edit/delete
- * controls at all, so it instead borrows the REAL hidden samples for its own
+ * controls at all, so it instead borrows the real hidden samples for its own
  * duration through state/sample-history.ts, hiding them again on exit.
  *
  * Each page's own interior elements are described in a small "content only"
@@ -428,10 +428,10 @@ function PagTouCom ( { actIdeStr, actStoObj, onCloTouFun, pagIdeStr, selTabFun, 
 
 					}
 
-					else if ( tarSteNum === 7 ) { // What: Picker Items Redo Check. Why: Back from Picker Items to Add To Todo List needs a real 'done' result synthesized, that step's own target (picSenBut) only exists while phase is 'done'/'sent', and by the time this fires the advDelNum wait has already let it revert to idle. How: This bumps a SEPARATE bus nonce telling PicVieCom to synthesize a result directly, skipping the spin animation since this is a revisit.
+					else if ( tarSteNum === 7 ) { // What: Picker Items Redo Check. Why: Back from Picker Items to Add To Todo List needs a real 'done' result synthesized, that step's own target (picSenBut) only exists while phase is 'done'/'sent', and by the time this fires the advDelNum wait has already let it revert to idle. How: This bumps a separate bus nonce telling PicVieCom to synthesize a result directly, skipping the spin animation since this is a revisit.
 
 
-						emlTouObj.set( { redNonNum : ( emlTouObj.get().redNonNum || 0 ) + 1 } ); // What: Redo Nonce Publish. Why: Unlike a plain reset, this step NEEDS a real 'done' result to show "Send to Today" at all. How: This increments the bus's own current redNonNum by 1.
+						emlTouObj.set( { redNonNum : ( emlTouObj.get().redNonNum || 0 ) + 1 } ); // What: Redo Nonce Publish. Why: Unlike a plain reset, this step needs a real 'done' result to show "Send to Today" at all. How: This increments the bus's own current redNonNum by 1.
 
 
 					}
@@ -460,12 +460,12 @@ function PagTouCom ( { actIdeStr, actStoObj, onCloTouFun, pagIdeStr, selTabFun, 
 
 				}
 
-				else if ( tarSteNum === 4 ) { // What: Rename Cancel Check. Why: Back from Rename Group to Group Grip must discard the in-progress rename WITHOUT exiting Edit Mode. How: This calls canRenFun, then forces the real name back afterward regardless of what the DOM did.
+				else if ( tarSteNum === 4 ) { // What: Rename Cancel Check. Why: Back from Rename Group to Group Grip must discard the in-progress rename without exiting Edit Mode. How: This calls canRenFun, then forces the real name back afterward regardless of what the DOM did.
 
 
 					canRenFun(); // What: Cancel Rename Call. Why: See canRenFun's own doc comment for why this can't just be an Escape keydown. How: This resets the real rename input's value and defers its own blur a frame.
 
-					forNamFun( actStoObj ); // What: Force Name Call. Why: Clicking "Back" is ALSO a click on a different element than the input, which can blur-and-commit a real rename before this handler even runs. How: This forces the real pgtNamStr back, one p01 duration step (about 209ms) after this fires.
+					forNamFun( actStoObj ); // What: Force Name Call. Why: Clicking "Back" is also a click on a different element than the input, which can blur-and-commit a real rename before this handler even runs. How: This forces the real pgtNamStr back, one p01 duration step (about 209ms) after this fires.
 
 
 				}
@@ -476,7 +476,7 @@ function PagTouCom ( { actIdeStr, actStoObj, onCloTouFun, pagIdeStr, selTabFun, 
 			onSkiTouFun={ () => { // What: On Skip Tour Function. Why: Skip can fire mid-Edit-Mode too, so any open rename input and any active Edit Mode session both need reverting before this tour actually closes. How: This forces the real name back if a rename input is open, clicks the real "Cancel" control if Edit Mode is on, then calls cloTouFun.
 
 
-				if ( document.querySelector( '[data-element-name-hook~="pagTouSec"] [data-element-name-hook~="groNamInp"]' ) ) forNamFun( actStoObj ); // What: Open Rename Guard. Why: The same blur-races-the-click risk as a real "Done" click applies here too, clicking "Skip" is ALSO a click on a different element than the input. How: This forces the real name back only when the rename input is actually still open.
+				if ( document.querySelector( '[data-element-name-hook~="pagTouSec"] [data-element-name-hook~="groNamInp"]' ) ) forNamFun( actStoObj ); // What: Open Rename Guard. Why: The same blur-races-the-click risk as a real "Done" click applies here too, clicking "Skip" is also a click on a different element than the input. How: This forces the real name back only when the rename input is actually still open.
 
 
 
