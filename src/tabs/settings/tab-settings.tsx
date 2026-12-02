@@ -2314,7 +2314,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 						</div>
 
-						<p className={ cssModObj.secSubPar }>All of your data is stored locally, on this device, to do with it as you will, unless you turn on sync in the Account section, which also keeps a copy in your account. Without sync, using this app on a different device means exporting your data here and then using the import feature on the other device. Exporting your data is also a good way to backup your data, just in case something were to happen either to your device or to the browser and its stored data.</p>{ /* What: Section Sub Paragraph Element. Why: Every section has its own short intro line beneath its heading. How: This renders the fixed intro copy for Data control. */ }
+						<p className={ cssModObj.secSubPar }>All of your data is stored locally, on this device, to do with it as you will, unless you turn on sync in the Account section, which also keeps a copy in your account. Without sync, using this app on a different device means exporting your data here and then using the import feature on the other device. Exporting your data is also a good way to back up your data, just in case something were to happen either to your device or to the browser and its stored data.</p>{ /* What: Section Sub Paragraph Element. Why: Every section has its own short intro line beneath its heading. How: This renders the fixed intro copy for Data control. */ }
 
 
 

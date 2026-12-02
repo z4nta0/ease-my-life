@@ -86,7 +86,7 @@ const DAT_TAR_OBJ = { // What: Data Target Object. Why: buiTesFun below spreads 
 		selStr : '[data-element-name-hook~="datCreBut"]', // What: Selector String. Why: This step highlights the real "Create Picker" button at the bottom of the list. How: GuiTouCom spotlights whatever this selector matches.
 		titStr : 'Create New Picker',
 
-		bodEle : <>This creates a new picker directly from this list, respecting the group, type and conditional filters if they are used. This concludes the Data page tutorial, click “Done” when you are ready.</>
+		bodEle : <>This creates a new picker directly from this list, respecting the group, type and conditional filters if they are used. This concludes the Data page tutorial. Click “Done” when you are ready.</>
 
 
 	},
@@ -269,7 +269,7 @@ const PIC_TAR_OBJ = { // What: Pickers Target Object. Why: buiTesFun below sprea
 		selStr : '[data-element-name-hook~="iteAddBut"]', // What: Selector String. Why: This step highlights the real "Add Item" button. How: GuiTouCom spotlights whatever this selector matches.
 		titStr : 'Add Picker Item',
 
-		bodEle : <>The “Add Item” button will <b>allow you to add new items to the selected picker’s list of items</b>. This button is disabled for this tutorial. This concludes the Pickers page tutorial, click “Done” when you are ready.</>
+		bodEle : <>The “Add Item” button will <b>allow you to add new items to the selected picker’s list of items</b>. This button is disabled for this tutorial. This concludes the Pickers page tutorial. Click “Done” when you are ready.</>
 
 
 	},
@@ -417,7 +417,7 @@ const SET_TAR_OBJ = { // What: Settings Target Object. Why: buiTesFun below spre
 		selStr : '[data-element-name-hook~="setLegSec"]', // What: Selector String. Why: This step highlights the whole Legal section. How: GuiTouCom spotlights whatever this selector matches.
 		titStr : 'Legal Information',
 
-		bodEle : <>This is where you can <b>view the Privacy Policy and Terms of Service</b>. This concludes the Settings page tutorial, click “Done” when you are ready.</>
+		bodEle : <>This is where you can <b>view the Privacy Policy and Terms of Service</b>. This concludes the Settings page tutorial. Click “Done” when you are ready.</>
 
 
 	}
@@ -481,7 +481,7 @@ const STA_TAR_OBJ = { // What: Stats Target Object. Why: buiTesFun below spreads
 		selStr : '[data-element-name-hook~="breCarDiv"]', // What: Selector String. Why: This step highlights the whole picker breakdown card. How: GuiTouCom spotlights whatever this selector matches.
 		titStr : 'Picker Breakdown',
 
-		bodEle : <>Once a specific picker is selected, its individual items are broken down here. You can <b>view things like pick count, pick frequency, last picked date</b> and others. This concludes the Stats page tutorial, click “Done” when you are ready.</>
+		bodEle : <>Once a specific picker is selected, its individual items are broken down here. You can <b>view things like pick count, pick frequency, last picked date</b> and others. This concludes the Stats page tutorial. Click “Done” when you are ready.</>
 
 
 	},
@@ -625,7 +625,7 @@ const TOD_TAR_OBJ = { // What: Today Target Object. Why: buiTesFun below spreads
 		selStr : '[data-element-name-hook~="pagTouSec"] [data-element-name-hook~="groNamInp"]', // What: Selector String. Why: This step highlights the Page Tours group's own rename input. How: GuiTouCom spotlights whatever this selector matches.
 		titStr : 'Rename Group',
 
-		bodEle : <>This will <b>allow you to change a group’s name</b>. You can go ahead and try it yourself, but once you exit this tutorial the changes will be reverted. This concludes the Today page tutorial, click “Done” when you are ready.</>
+		bodEle : <>This will <b>allow you to change a group’s name</b>. You can go ahead and try it yourself, but once you exit this tutorial the changes will be reverted. This concludes the Today page tutorial. Click “Done” when you are ready.</>
 
 
 	}
