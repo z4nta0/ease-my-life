@@ -109,7 +109,7 @@ const BRA_ICO_ELE = ( // What: Brand Icon Element. Why: The intro modal's own ic
  *
  * @summary
  * Seeds the Welcome Tour's own sample reminders (ONB_TAS_ARR) unless any of
- * them already exist, so a repeated Skip, a Replay, or stepping back and
+ * them already exist, so a repeated "Skip", a Replay, or stepping back and
  * forward again can never duplicate them. A weekly sample is pinned to
  * today's own weekday so it actually shows up today. They start hidden when
  * hidTasBoo is true.

@@ -250,14 +250,14 @@ function AppFeaCom ( { actStoObj, feaRcdObj, onPlaTutFun, onUncFeaFun, staAppObj
 
 
 
-			{ !tutDonBoo && ( // What: Cancel Action Visibility Check. Why: A resolved card has nothing left to cancel. How: This renders the Cancel action only while tutDonBoo is false.
+			{ !tutDonBoo && ( // What: Cancel Action Visibility Check. Why: A resolved card has nothing left to cancel. How: This renders the "Cancel" action only while tutDonBoo is false.
 
 
 				<div
 					className={ cssModObj.carActDiv }
 
 					data-element-name-hook='carActDiv'
-				>{ /* What: Card Actions Div Element. Why: A pending card offers a Cancel action distinct from resolving it. How: This wraps the single Cancel icon-button below. Its data-element-name-hook is read by help mode and the card click handlers. */ }
+				>{ /* What: Card Actions Div Element. Why: A pending card offers a "Cancel" action distinct from resolving it. How: This wraps the single "Cancel" icon-button below. Its data-element-name-hook is read by help mode and the card click handlers. */ }
 
 
 					<button

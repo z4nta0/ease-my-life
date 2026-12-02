@@ -7,7 +7,7 @@ import cssModObj from './page-tour-card.module.css'; // What: CSS Module Object.
 import React     from 'react';                       // What: React. Why: PagTouCom is built directly on React's own APIs. How: This is used directly (React.Fragment) instead of importing individual named hooks.
 
 
-import { IcoSvgCom   } from '../../ui/icon.tsx';                   // What: Icon SVG Component. Why: The card's check and Cancel controls show glyphs. How: This is rendered inside those buttons.
+import { IcoSvgCom   } from '../../ui/icon.tsx';                   // What: Icon SVG Component. Why: The card's check and "Cancel" controls show glyphs. How: This is rendered inside those buttons.
 import { ONB_CHE_OBJ } from '../../state/onboarding-checklist.ts'; // What: Onboarding Checklist Object. Why: A page tour's card shows whether that tour is already done. How: This is called via ONB_CHE_OBJ.entLooFun.
 
 
@@ -23,8 +23,8 @@ import type { StaAppTyp } from '../../core/data-model.ts'; // What: State App Ty
  *
  * @summary
  * The Today tab's Page Tours launcher card: a persistent checklist-style row
- * that starts one page tour, with Play, uncheck, and Cancel controls and only
- * the checklist bookkeeping behind it.
+ * that starts one page tour, with Play, uncheck, and "Cancel" controls and
+ * only the checklist bookkeeping behind it.
  *
  * Sections:
  *  - Components
@@ -221,14 +221,14 @@ function PagTouCom ( { actStoObj, cheExiBoo, onPlaTutFun, onUncTutFun, staAppObj
 
 
 
-			{ !tutDonBoo && ( // What: Cancel Action Visibility Check. Why: A resolved card has nothing left to cancel. How: This renders the Cancel action only while tutDonBoo is false.
+			{ !tutDonBoo && ( // What: Cancel Action Visibility Check. Why: A resolved card has nothing left to cancel. How: This renders the "Cancel" action only while tutDonBoo is false.
 
 
 				<div
 					className={ cssModObj.carActDiv }
 
 					data-element-name-hook='carActDiv'
-				>{ /* What: Card Actions Div Element. Why: A pending card offers a Cancel action distinct from resolving it. How: This wraps the single Cancel icon-button below. Its data-element-name-hook is read by help mode and the card click handlers. */ }
+				>{ /* What: Card Actions Div Element. Why: A pending card offers a "Cancel" action distinct from resolving it. How: This wraps the single "Cancel" icon-button below. Its data-element-name-hook is read by help mode and the card click handlers. */ }
 
 
 					<button

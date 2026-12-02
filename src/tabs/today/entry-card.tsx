@@ -28,7 +28,7 @@ import type { TodRowTyp } from './group-entries.ts';       // What: Today Row Ty
  * @summary
  * One row in the Today list: a real picked item, a mini-tour launcher card, a
  * day-off card, or a charging card, chosen by the entry's kind. It carries the
- * row's done toggle, Re-roll and Skip actions, Edit Mode grip, and an Edit
+ * row's done toggle, Re-roll and "Skip" actions, Edit Mode grip, and an Edit
  * toggle with its inline name field.
  *
  * Sections:
@@ -245,7 +245,7 @@ type SbcProTyp = { entIdeStr : string, onSkiEntFun : ( entIdeStr : string ) => v
  * SkiButCom = Skip Button Component
  *
  * @summary
- * Renders a card's working Skip action, which skips the row without also
+ * Renders a card's working "Skip" action, which skips the row without also
  * clicking the card.
  *
  * @author z4nta0 <https://github.com/z4nta0>
@@ -543,14 +543,14 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediModBoo, entRcdObj, is
 
 
 
-				{ !tutDonBoo && ( // What: Cancel Action Visibility Check. Why: A resolved card has nothing left to cancel. How: This renders the Cancel action only while tutDonBoo is false.
+				{ !tutDonBoo && ( // What: Cancel Action Visibility Check. Why: A resolved card has nothing left to cancel. How: This renders the "Cancel" action only while tutDonBoo is false.
 
 
 					<div
 						className={ cssModObj.carActDiv }
 
 						data-element-name-hook='carActDiv'
-					>{ /* What: Card Actions Div Element. Why: A pending card offers a Cancel action distinct from resolving it. How: This wraps the single Cancel icon-button below. Its data-element-name-hook is read by help mode and the card click handlers. */ }
+					>{ /* What: Card Actions Div Element. Why: A pending card offers a "Cancel" action distinct from resolving it. How: This wraps the single "Cancel" icon-button below. Its data-element-name-hook is read by help mode and the card click handlers. */ }
 
 
 						<button
@@ -568,7 +568,7 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediModBoo, entRcdObj, is
 
 
 							} }
-						>{ /* What: Action Icon Button Element. Why: This is the Cancel action, which marks this card resolved without actually finishing its tutorial. How: This calls actStoObj.setCarFun with a 'cancelled' status. */ }
+						>{ /* What: Action Icon Button Element. Why: This is the "Cancel" action, which marks this card resolved without actually finishing its tutorial. How: This calls actStoObj.setCarFun with a 'cancelled' status. */ }
 
 
 							<IcoSvgCom
@@ -615,7 +615,7 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediModBoo, entRcdObj, is
 				data-element-name-hook='todCarArt daoCarArt'
 
 				onClick={ onPlaCliFun }
-			>{ /* What: Today Card Article Element. Why: This is EntCarCom's own root for a day-off row, which also carries the day-off variant class. How: This renders a grip (Edit Mode) or check button, the meta/name body, and (outside Edit Mode) a disabled re-roll/edit plus a working Skip. Its fresh and removing modifiers play its check ripple and its slide-out. Its data-element-name-hook is read by help mode, the ripple and drag-to-reorder code, and the test suites. */ }
+			>{ /* What: Today Card Article Element. Why: This is EntCarCom's own root for a day-off row, which also carries the day-off variant class. How: This renders a grip (Edit Mode) or check button, the meta/name body, and (outside Edit Mode) a disabled re-roll/edit plus a working "Skip". Its fresh and removing modifiers play its check ripple and its slide-out. Its data-element-name-hook is read by help mode, the ripple and drag-to-reorder code, and the test suites. */ }
 
 
 				<LeaConCom
@@ -663,14 +663,14 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediModBoo, entRcdObj, is
 						className={ cssModObj.carActDiv }
 
 						data-element-name-hook='carActDiv'
-					>{ /* What: Card Actions Div Element. Why: A day-off row still shows the full 3-icon action strip for layout parity, but re-roll/edit are disabled since neither concept applies. How: This wraps the disabled Re-Roll InfTipCom, a working "Skip" button, and the disabled Edit InfTipCom. Its data-element-name-hook is read by help mode and the card click handlers. */ }
+					>{ /* What: Card Actions Div Element. Why: A day-off row still shows the full 3-icon action strip for layout parity, but re-roll/edit are disabled since neither concept applies. How: This wraps the disabled "Re-Roll" InfTipCom, a working "Skip" button, and the disabled Edit InfTipCom. Its data-element-name-hook is read by help mode and the card click handlers. */ }
 
 
 						<DisActCom
 							actNamStr='Re-Roll'
 							icoNamStr='refEle'
 							labTexStr={ disTipStr }
-						/>{ /* What: Disabled Action Component. Why: A day-off card has no items to re-roll between, so this action is explained rather than removed. How: This renders the disabled-looking Re-Roll glyph with disTipStr. */ }
+						/>{ /* What: Disabled Action Component. Why: A day-off card has no items to re-roll between, so this action is explained rather than removed. How: This renders the disabled-looking "Re-Roll" glyph with disTipStr. */ }
 
 
 
@@ -769,7 +769,7 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediModBoo, entRcdObj, is
 							actNamStr='Re-Roll'
 							icoNamStr='refEle'
 							labTexStr={ disTipStr }
-						/>{ /* What: Disabled Action Component. Why: A charging card has no items to re-roll between yet. How: This renders the disabled-looking Re-Roll glyph with disTipStr. */ }
+						/>{ /* What: Disabled Action Component. Why: A charging card has no items to re-roll between yet. How: This renders the disabled-looking "Re-Roll" glyph with disTipStr. */ }
 
 
 
@@ -777,7 +777,7 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediModBoo, entRcdObj, is
 							actNamStr='Skip'
 							icoNamStr='skiEle'
 							labTexStr={ disTipStr }
-						/>{ /* What: Disabled Action Component. Why: Skipping a charging card would discard the day's own staged drift instead of applying it. How: This renders the disabled-looking Skip glyph with disTipStr. */ }
+						/>{ /* What: Disabled Action Component. Why: Skipping a charging card would discard the day's own staged drift instead of applying it. How: This renders the disabled-looking "Skip" glyph with disTipStr. */ }
 
 
 
@@ -945,7 +945,7 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediModBoo, entRcdObj, is
 						maxLength={ 60 }
 						placeholder='Item name'
 						type='text'
-						value={ draNamStr ?? curIteObj.name } // What: Value. Why: The name being typed lives in the editor's draft until Save. How: This shows the draft's name, falling back to the real one.
+						value={ draNamStr ?? curIteObj.name } // What: Value. Why: The name being typed lives in the editor's draft until "Save". How: This shows the draft's name, falling back to the real one.
 
 						aria-label='Item name'
 
@@ -975,7 +975,7 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediModBoo, entRcdObj, is
 					className={ cssModObj.carActDiv }
 
 					data-element-name-hook='carActDiv'
-				>{ /* What: Card Actions Div Element. Why: An ordinary pick row's own re-roll/skip/edit controls sit together. How: This wraps a working-or-disabled Re-Roll, a working-or-disabled Skip, and an always-working Edit toggle. Its data-element-name-hook is read by help mode and the card click handlers. */ }
+				>{ /* What: Card Actions Div Element. Why: An ordinary pick row's own re-roll/skip/edit controls sit together. How: This wraps a working-or-disabled "Re-Roll", a working-or-disabled "Skip", and an always-working Edit toggle. Its data-element-name-hook is read by help mode and the card click handlers. */ }
 
 
 					{ canRerBoo ? ( // What: Reroll Availability Check. Why: Re-Roll's own working control only makes sense while canRerBoo actually allows it. How: This renders the working button while canRerBoo is true, an explained disabled one otherwise.
@@ -1017,24 +1017,24 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediModBoo, entRcdObj, is
 							actNamStr='Re-Roll'
 							icoNamStr='refEle'
 							labTexStr={ actRerStr }
-						/> // What: Disabled Action Component. Why: A blocked re-roll (too few candidates, or already completed) still needs to explain itself. How: This renders the disabled-looking Re-Roll glyph with actRerStr.
+						/> // What: Disabled Action Component. Why: A blocked re-roll (too few candidates, or already completed) still needs to explain itself. How: This renders the disabled-looking "Re-Roll" glyph with actRerStr.
 
 
 					) }
 
 
 
-					{ entDonBoo ? ( // What: Entry Done Check. Why: Skip only makes sense while the row isn't already completed. How: This renders an explained disabled Skip while entDonBoo is true, the working button otherwise.
+					{ entDonBoo ? ( // What: Entry Done Check. Why: "Skip" only makes sense while the row isn't already completed. How: This renders an explained disabled "Skip" while entDonBoo is true, the working button otherwise.
 
 
 						<DisActCom
 							actNamStr='Skip'
 							icoNamStr='skiEle'
 							labTexStr={ donSkiStr }
-						/> // What: Disabled Action Component. Why: A completed row's own skip is explained rather than removed, matching re-roll's own lockout above. How: This renders the disabled-looking Skip glyph with donSkiStr.
+						/> // What: Disabled Action Component. Why: A completed row's own skip is explained rather than removed, matching re-roll's own lockout above. How: This renders the disabled-looking "Skip" glyph with donSkiStr.
 
 
-					) : ( // What: Working Skip Branch. Why: An uncompleted row needs its own real, working Skip control instead. How: This renders the else branch, taken while entDonBoo is false.
+					) : ( // What: Working Skip Branch. Why: An uncompleted row needs its own real, working "Skip" control instead. How: This renders the else branch, taken while entDonBoo is false.
 
 
 						<SkiButCom

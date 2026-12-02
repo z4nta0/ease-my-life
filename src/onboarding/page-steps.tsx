@@ -854,9 +854,9 @@ const forNamFun = ( actStoObj : ActStoTyp ) : void => { // What: Force Name Func
  * below), keyed by page tour ID, empty for any other page ID. Advancing past
  * the last step here falls through GuiTouCom's own "ran off the end" safety
  * net into onSkiTouFun, same as every other mini-tour behaved before its own
- * final Done step existed. A function of `actStoObj` (built fresh per render,
- * like buiTs1Fun), not a static object, the Today branch's own last step needs
- * to call actStoObj.renTouFun directly (see forNamFun above).
+ * final "Done" step existed. A function of `actStoObj` (built fresh per
+ * render, like buiTs1Fun), not a static object, the Today branch's own last
+ * step needs to call actStoObj.renTouFun directly (see forNamFun above).
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *

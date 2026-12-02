@@ -361,7 +361,7 @@ function RemCarCom ( { actStoObj, cheDatObj, draNamStr, extClaStr = '', isaOpeBo
 
 
 
-				{ !tutDonBoo && ( // What: Cancel Visibility Check. Why: A resolved sample has nothing left to cancel. How: This renders the Cancel action only while the sample is still unresolved.
+				{ !tutDonBoo && ( // What: Cancel Visibility Check. Why: A resolved sample has nothing left to cancel. How: This renders the "Cancel" action only while the sample is still unresolved.
 
 
 					<div
@@ -392,7 +392,7 @@ function RemCarCom ( { actStoObj, cheDatObj, draNamStr, extClaStr = '', isaOpeBo
 							<IcoSvgCom
 								icoNamStr='croEle'
 								sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
-							/>{ /* What: Icon SVG Component. Why: This is the Cancel action's own glyph. How: This renders the 'croEle' icon. */ }
+							/>{ /* What: Icon SVG Component. Why: This is the "Cancel" action's own glyph. How: This renders the 'croEle' icon. */ }
 
 
 						</button>
@@ -586,7 +586,7 @@ function RemCarCom ( { actStoObj, cheDatObj, draNamStr, extClaStr = '', isaOpeBo
 					<IcoSvgCom
 						icoNamStr='skiEle'
 						sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
-					/>{ /* What: Icon SVG Component. Why: This is the Skip action's own glyph. How: This renders the 'skiEle' icon. */ }
+					/>{ /* What: Icon SVG Component. Why: This is the "Skip" action's own glyph. How: This renders the 'skiEle' icon. */ }
 
 
 				</button>
@@ -1513,7 +1513,7 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 								if ( rmvIdeStr === curTasObj.id ) { // What: Removal Finish Guard. Why: The card's own collapse-out animation ending is exactly when the deferred delete/skip action should actually run. How: This invokes rmvActRef's own thunk (or a plain delTasFun fallback), then clears both rmvActRef and rmvIdeStr.
 
 
-									( rmvActRef.current || ( () => actStoObj.delTasFun( curTasObj.id ) ) )(); // What: Deferred Action Call. Why: Delete and Skip each stage a different thunk here; a missing thunk still falls back to a plain remove. How: This invokes rmvActRef's own current thunk, or a plain delTasFun call when none was staged.
+									( rmvActRef.current || ( () => actStoObj.delTasFun( curTasObj.id ) ) )(); // What: Deferred Action Call. Why: "Delete" and "Skip" each stage a different thunk here; a missing thunk still falls back to a plain remove. How: This invokes rmvActRef's own current thunk, or a plain delTasFun call when none was staged.
 
 
 									rmvActRef.current = null; // What: Action Reference Clear. Why: A stale thunk must not accidentally run again on some later animation end. How: This resets rmvActRef back to null.
@@ -1599,7 +1599,7 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 							{ ( () => { // What: Skip Confirm Content Function. Why: The confirm prompt's own wording depends on curTasObj's own next eligible day, computed once as an IIFE rather than inline in the JSX below. How: This resolves that next day, then returns the confirm/no-day-available markup.
 
 
-								const nexEliObj = TAS_NAM_OBJ.nexEliFun( curTasObj, staAppObj.reminderOpts, staAppObj.holidays ); // What: Next Eligible Object. Why: This is the actual date the Skip action would defer curTasObj to. How: This calls TAS_NAM_OBJ.nexEliFun against curTasObj.
+								const nexEliObj = TAS_NAM_OBJ.nexEliFun( curTasObj, staAppObj.reminderOpts, staAppObj.holidays ); // What: Next Eligible Object. Why: This is the actual date the "Skip" action would defer curTasObj to. How: This calls TAS_NAM_OBJ.nexEliFun against curTasObj.
 								const tomIsoStr = isoDayFun( new Date( Date.now() + 86400000 ) );                                 // What: Tomorrow ISO String. Why: The label below reads "tomorrow" instead of a full date when that's literally what nexEliObj resolves to. How: This computes tomorrow's own ISO string from right now plus one day in milliseconds.
 								const nexIsoStr = nexEliObj ? isoDayFun( nexEliObj ) : null;                                      // What: Next ISO String. Why: This is compared against tomIsoStr to decide the label below. How: This calls isoDayFun against nexEliObj, or null when there's no eligible day at all.
 

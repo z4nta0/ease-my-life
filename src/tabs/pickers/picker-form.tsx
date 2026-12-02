@@ -2241,7 +2241,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 															actNamStr='Delete'
 															labTexStr='Pickers require at least 2 items in their list. Add another item first, or delete the entire picker instead.'
-														>{ /* What: Info Tip Component. Why: The user should understand why Delete is unavailable rather than it just silently not working. How: This wraps the trash glyph with the explanatory tooltip above. */ }
+														>{ /* What: Info Tip Component. Why: The user should understand why "Delete" is unavailable rather than it just silently not working. How: This wraps the trash glyph with the explanatory tooltip above. */ }
 
 
 															<IcoSvgCom

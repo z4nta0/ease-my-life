@@ -110,7 +110,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 	const disDonBoo = intSenBoo || ( isaTouBoo && touBusObj.touIdeStr === 'appfeature-feat_manual_pick' && touBusObj.touSteNum === 3 ); // What: Disable Done Boolean. Why: "Done" needs the same visual and functional disabling during App Features' own "Make your first manual pick" tour's equivalent step, since leaving would discard the very pick that tour just walked the user through making, and would also make the step's own target (this whole done/sent view) vanish. How: "Re-Roll" is deliberately not included here, unlike intSenBoo above: App Features wants "Re-Roll" to stay genuinely usable without counting as this step's own advancing click; this is deliberately a separate flag from intSenBoo, since that one also skips the real actions.addEntFun call in senTodFun below, which is correct for the page tour's disposable sample pick but wrong here.
 	const disIteBoo = isaTouBoo && touBusObj.touIdeStr === 'page-explore_pickers' && touBusObj.touSteNum === 8;                         // What: Disable Item Boolean. Why: Step 9 ("Picker Items") highlights the pool's per-item "Send to Today"/"Edit"/"Delete" buttons but explicitly doesn't want any of them actually usable from there, since narrating what they do is the point, not inviting the user to act on a disposable tutorial picker's real items. How: This gates on the exact tour ID and step that step is shown at.
 	const disEdiBoo = disIteBoo || ( isaTouBoo && touBusObj.touIdeStr === 'appfeature-feat_manual_pick' && touBusObj.touSteNum === 4 ); // What: Disable Edit Boolean. Why: App Features' own "Make your first manual pick" tour reaches this same pool at its own Step 5 (index 4), but unlike the page tour above, "Send to Today" should stay genuinely usable there (real data, a second valid way to land a pick besides Manual Generation), only "Edit"/"Delete" stay narrated-not-usable. How: This deliberately only gates the pooEdiBut/pooDelBut buttons below, not pooSenBut's own disabled prop (still disIteBoo alone, naturally unaffected/enabled during this tour).
-	const higSenBoo = isaTouBoo && touBusObj.touIdeStr === 'appfeature-feat_manual_pick' && touBusObj.touSteNum === 4;                  // What: Highlight Send Boolean. Why: The same fading-outline pulse (here pooSenBut--tour) tab-data.tsx's own Edit Item tour uses on its own per-element targets draws the eye to the still-genuinely-usable "Send to Today" buttons specifically, not just the whole pooIteDiv box the step's own coach already frames. How: This is only ever applied to the real, enabled button below, since disIteBoo is false here and this never touches the sent or disabled Send branches.
+	const higSenBoo = isaTouBoo && touBusObj.touIdeStr === 'appfeature-feat_manual_pick' && touBusObj.touSteNum === 4;                  // What: Highlight Send Boolean. Why: The same fading-outline pulse (here pooSenBut--tour) tab-data.tsx's own Edit Item tour uses on its own per-element targets draws the eye to the still-genuinely-usable "Send to Today" buttons specifically, not just the whole pooIteDiv box the step's own coach already frames. How: This is only ever applied to the real, enabled button below, since disIteBoo is false here and this never touches the sent or disabled "Send to Today" branches.
 	const disAddBoo = isaTouBoo && touBusObj.touIdeStr === 'page-explore_pickers' && touBusObj.touSteNum === 9;                         // What: Disable Add Boolean. Why: Step 10 ("Add Picker Item") highlights "Add Item" but explicitly doesn't want the user opening the real create-item form from a disposable tutorial picker. How: This gates on the exact tour ID and step that step is shown at.
 
 	// #endregion Tour Gating
@@ -695,7 +695,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 
 
-	const todIdeSet = React.useMemo( // What: Today Identifier Set. Why: Item IDs already on Today are used to disable per-item Send and to keep the "Pick One" spin from landing on a duplicate. How: This is memoized off state.today.entries, recomputed only when the entries themselves change.
+	const todIdeSet = React.useMemo( // What: Today Identifier Set. Why: Item IDs already on Today are used to disable per-item "Send to Today" and to keep the "Pick One" spin from landing on a duplicate. How: This is memoized off state.today.entries, recomputed only when the entries themselves change.
 
 
 		() => new Set( ( staAppObj.today.entries || [] ).map( ( entCurObj ) => entCurObj.itemId ).filter( isaTruFun ) ), // What: Today IDs Build. Why: Only entries actually tied to an item (not a reminder or conditional row) belong in this set. How: This maps every entry to its itemId, then drops the empty ones.
@@ -1625,7 +1625,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 												<InfTipCom
 													className={ cssModObj.pooSenSpa }
 
-													data-action-disabled-active // What: Action Disabled Active Attribute. Why: An item already on Today can't be sent again, so the tip standing in for Send always looks unavailable. How: This sets the presence-only attribute, which InfTipCom forwards to its trigger.
+													data-action-disabled-active // What: Action Disabled Active Attribute. Why: An item already on Today can't be sent again, so the tip standing in for "Send to Today" always looks unavailable. How: This sets the presence-only attribute, which InfTipCom forwards to its trigger.
 
 													labTexStr='This item is already included in the Today tab.'
 												>{ /* What: Info Tip Component. Why: An item already on Today can't be sent again, and the user should know why the button is inert. How: This wraps the calendar glyph with an explanatory tooltip instead of a real button. */ }
@@ -1653,7 +1653,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 													title='Send to Today'
 
 													onClick={ () => senIteFun( curIteObj.id ) }
-												>{ /* What: Pool Send Button Element. Why: This is the actual per-item Send to Today action. How: This calls senIteFun with this row's own item ID. Its tour modifier draws a fading accent outline while higSenBoo is true. */ }
+												>{ /* What: Pool Send Button Element. Why: This is the actual per-item "Send to Today" action. How: This calls senIteFun with this row's own item ID. Its tour modifier draws a fading accent outline while higSenBoo is true. */ }
 
 
 													<IcoSvgCom
@@ -1700,7 +1700,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 													actNamStr='Delete'
 													labTexStr='Pickers require at least 2 items in their list. Add another item first, or delete the entire picker instead.'
-												>{ /* What: Info Tip Component. Why: The user should understand why Delete is unavailable rather than it just silently not working. How: This wraps the trash glyph with the explanatory tooltip above. */ }
+												>{ /* What: Info Tip Component. Why: The user should understand why "Delete" is unavailable rather than it just silently not working. How: This wraps the trash glyph with the explanatory tooltip above. */ }
 
 
 													<IcoSvgCom
@@ -1790,7 +1790,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 									ediKeyStr={ ediLivObj.id }
 									iteCloBoo={ ediCloBoo }
 									iteDatObj={ draIteObj && draIteObj.id === ediLivObj.id ? draIteObj : ediLivObj } // What: Item Data Object. Why: The open editor shows its draft, while a closing one shows the real item. How: This picks the draft only when it belongs to this item.
-									namValStr={ draIteObj && draIteObj.id === ediLivObj.id ? draIteObj.name : ediLivObj.name } // What: Name Value String. Why: The open editor's name lives in its draft until Save, while a closing editor shows the real name. How: This shows the draft's name when the draft belongs to this item, else the item's own.
+									namValStr={ draIteObj && draIteObj.id === ediLivObj.id ? draIteObj.name : ediLivObj.name } // What: Name Value String. Why: The open editor's name lives in its draft until "Save", while a closing editor shows the real name. How: This shows the draft's name when the draft belongs to this item, else the item's own.
 									picDatObj={ picDatObj }
 
 									onCanEdiFun={ () => setEdiCloBoo( true ) } // What: On Cancel Edit Function. Why: "Cancel" only has to close the editor, since closing drops its draft. How: This starts the editor's closing animation.
@@ -1810,7 +1810,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 									onSavEdiFun={ () => { // What: On Save Edit Function. Why: "Save" must apply the draft to the real item before the editor closes. How: This commits the draft, then starts the editor's closing animation.
 
 
-										cmtDraFun(); // What: Commit Draft Call. Why: The draft's edits only reach the item on Save. How: This calls cmtDraFun.
+										cmtDraFun(); // What: Commit Draft Call. Why: The draft's edits only reach the item on "Save". How: This calls cmtDraFun.
 
 										setEdiCloBoo( true ); // What: Start Closing Call. Why: A saved editor has nothing left to show. How: This flips ediCloBoo, which plays the closing animation.
 
