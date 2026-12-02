@@ -5029,7 +5029,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 								>{ /* What: Generate Confirm Div Element. Why: "Regenerate" is confirm-gated since it replaces any completed items. How: This renders the fixed warning message plus a "Cancel"/"Continue" pair. Its data-element-name-hook is read by the tours. */ }
 
 
-									<p className={ cssModObj.conMesPar }>This will replace any items marked as completed and these will not show up in the Stats tab. Continue?</p>{ /* What: Confirm Message Paragraph Element. Why: The user needs to understand the real consequence before confirming. How: This renders a fixed warning sentence. */ }
+									<p className={ cssModObj.conMesPar }>This will replace any items marked as completed, and these will not show up in the Stats tab. Continue?</p>{ /* What: Confirm Message Paragraph Element. Why: The user needs to understand the real consequence before confirming. How: This renders a fixed warning sentence. */ }
 
 
 

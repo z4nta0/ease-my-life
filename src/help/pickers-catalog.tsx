@@ -184,7 +184,7 @@ const PIC_HEL_ARR : HelIteTyp[] = [ // What: Picker Help Array. Why: This is the
 
 				<p>The “Pick One” button runs a manual pick generation for the selected picker, so that you don’t have to completely rely on your todo list’s auto-generation.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
 
-				<p>Once it resolves and generates a pick, it is replaced by the “Send to Today” button, which will add the selected pick to your todo list. The “Re-Roll” button will run the process again and the “Done” button will end the process without doing anything.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
+				<p>Once it resolves and generates a pick, it is replaced by the “Send to Today” button, which will add the selected pick to your todo list. The “Re-Roll” button will run the process again, and the “Done” button will end the process without doing anything.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
 
 
 			</>
@@ -212,7 +212,7 @@ const PIC_HEL_ARR : HelIteTyp[] = [ // What: Picker Help Array. Why: This is the
 		bodEle : (
 
 
-			<>This lists all of the items that are in this picker’s pool, including their values (if applicable). The <span className={ cssModObj.inlIcoSpa }><IcoSvgCom className={ cssModObj.inlIcoSvg } icoNamStr='calEle' sizSteStr='bas' /></span> “Send to Today” button will send the item to your todo list on the Today page, the <span className={ cssModObj.inlIcoSpa }><IcoSvgCom className={ cssModObj.inlIcoSvg } icoNamStr='ediEle' sizSteStr='bas' /></span> “Edit” button will allow you to edit the item’s properties and the <span className={ cssModObj.inlIcoSpa }><IcoSvgCom className={ cssModObj.inlIcoSvg } icoNamStr='traEle' sizSteStr='bas' /></span> “Delete” button will delete the item after asking for confirmation.</> // What: Body Fragment. Why: This tip's own body mixes text with inline icons. How: This wraps the whole run as one element. // Vertical Rhythm Base ~= 14.572px
+			<>This lists all of the items that are in this picker’s pool, including their values (if applicable). The <span className={ cssModObj.inlIcoSpa }><IcoSvgCom className={ cssModObj.inlIcoSvg } icoNamStr='calEle' sizSteStr='bas' /></span> “Send to Today” button will send the item to your todo list on the Today page, the <span className={ cssModObj.inlIcoSpa }><IcoSvgCom className={ cssModObj.inlIcoSvg } icoNamStr='ediEle' sizSteStr='bas' /></span> “Edit” button will allow you to edit the item’s properties, and the <span className={ cssModObj.inlIcoSpa }><IcoSvgCom className={ cssModObj.inlIcoSvg } icoNamStr='traEle' sizSteStr='bas' /></span> “Delete” button will delete the item after asking for confirmation.</> // What: Body Fragment. Why: This tip's own body mixes text with inline icons. How: This wraps the whole run as one element. // Vertical Rhythm Base ~= 14.572px
 
 
 		)
@@ -514,7 +514,7 @@ const PIC_HEL_ARR : HelIteTyp[] = [ // What: Picker Help Array. Why: This is the
 		selStr    : '[data-element-name-hook~="conTypDiv"] [data-element-name-hook~="ediRowDiv"]:has([data-element-name-hook~="weiSteDiv"])',
 		titStr    : 'Conditional Trigger Odds',
 
-		bodEle : <>This adjusts the conditional’s chance to trigger each time it runs. A higher percentage makes it more likely to trigger and a lower percentage makes it less likely.</>
+		bodEle : <>This adjusts the conditional’s chance to trigger each time it runs. A higher percentage makes it more likely to trigger, and a lower percentage makes it less likely.</>
 
 
 	},
@@ -677,7 +677,7 @@ const PIC_HEL_ARR : HelIteTyp[] = [ // What: Picker Help Array. Why: This is the
 		selStr : '[data-element-name-hook~="schTogDiv"]:has(#avoDupBut)',
 		titStr : 'Picker Duplicate Items Toggle',
 
-		bodEle : <>This determines whether the picker is allowed to choose an item when another item with the same name already exists elsewhere in the generated daily todo list. If all items are ineligible due to duplication, then this setting is ignored and an item is chosen normally.</>
+		bodEle : <>This determines whether the picker is allowed to choose an item when another item with the same name already exists elsewhere in the generated daily todo list. If all items are ineligible due to duplication, then this setting is ignored, and an item is chosen normally.</>
 
 
 	},

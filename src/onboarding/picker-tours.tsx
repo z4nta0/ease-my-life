@@ -732,7 +732,7 @@ const buiModFun = ( picIdeStr : string ) : TouSteTyp => ({ // What: Build Mode F
 	tabStr : 'picker',               // What: Tab String. Why: GuiTouCom needs to know which app tab this step's own target lives on. How: This is read by GuiTouCom's own tab-sync effect.
 	titStr : 'Select a picker type', // What: Title String. Why: This step's own coach card needs a heading naming what it does. How: GuiTouCom renders this as the step's own heading text.
 
-	bodEle : <>These are the different types of pickers. They are the <b>main control for how pickers work</b> and each type has its own pros and cons. We have already selected the appropriate type for you. Click “Next” when you are ready to move on.</>, // What: Body Element. Why: This step's own coach card needs a plain description of what the mode options are. How: GuiTouCom renders this as the step's own descriptive paragraph, written as JSX so specific phrases can be bolded.
+	bodEle : <>These are the different types of pickers. They are the <b>main control for how pickers work</b>, and each type has its own pros and cons. We have already selected the appropriate type for you. Click “Next” when you are ready to move on.</>, // What: Body Element. Why: This step's own coach card needs a plain description of what the mode options are. How: GuiTouCom renders this as the step's own descriptive paragraph, written as JSX so specific phrases can be bolded.
 	selStr : `[data-element-name-hook~="picFieDiv"] [data-element-name-hook~="modOptLab"][data-mode-option-key="${ PIC_SAM_OBJ[ picIdeStr ].mode }"]` // What: Selector String. Why: This step highlights only this sample's own mode option, never the whole list. How: GuiTouCom spotlights whatever this selector matches.
 
 

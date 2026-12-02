@@ -53,7 +53,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 		shaStr : 'circle',
 		titStr : 'Progress Ring',
 
-		bodEle : <>This tracks your current progress of completed / total tasks for today’s todo list. Once filled completely, your Day Streak will increase and the celebration animations will play.</>
+		bodEle : <>This tracks your current progress of completed / total tasks for today’s todo list. Once filled completely, your Day Streak will increase, and the celebration animations will play.</>
 
 
 	},
@@ -89,7 +89,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 		selStr : '[data-element-name-hook~="groRaiAsi"] ul',
 		titStr : 'List Navigation',
 
-		bodEle : <>This is the todo list’s navigation, allowing you to jump directly to a group’s section. Over time your list can grow quite long and this helps to eliminate any long scrolling.</>
+		bodEle : <>This is the todo list’s navigation, allowing you to jump directly to a group’s section. Over time your list can grow quite long, and this helps to eliminate any long scrolling.</>
 
 
 	},
@@ -231,7 +231,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 			<>{ /* What: Body Fragment. Why: This tip's own body groups several lines as one element. How: This wraps them without adding a wrapper element to the tip. */ }
 
 
-				<p>When you click this circle, it marks the item as completed and updates the progress ring’s completed count. When all items are completed, your Day Streak increases and the celebration animations will play.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
+				<p>When you click this circle, it marks the item as completed and updates the progress ring’s completed count. When all items are completed, your Day Streak increases, and the celebration animations will play.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
 
 				<p>For items that belong to a picker with updatable values, marking as complete will also apply updates to all of that picker’s items. Dynamic Weighted items will have their boost value increased or reset to 0. Ease Up and Ease Down items will have their charge values increased or decreased, respectively.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
 
@@ -459,7 +459,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 		selStr    : '[data-element-name-hook~="entEdiDiv"] [data-element-name-hook~="ediRowDiv"]:has([data-element-name-hook~="weiSteDiv"])',
 		titStr    : 'Item Weight',
 
-		bodEle : <>This adjusts this item’s pick chance relative to the picker’s other items. A higher weight makes it more likely to be picked and a lower weight makes it less likely.</>
+		bodEle : <>This adjusts this item’s pick chance relative to the picker’s other items. A higher weight makes it more likely to be picked, and a lower weight makes it less likely.</>
 
 
 	},
