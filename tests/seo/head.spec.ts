@@ -105,7 +105,7 @@ const PAG_HEA_ARR = [ // What: Page Head Array. Why: Every indexed page's head i
 		patStr : '/terms',
 		titStr : 'Ease My Life Terms of Service',
 
-		desStr : 'The Ease My Life Terms and Conditions: the agreement that governs your use of the app, its limits, and what each side owes.'
+		desStr : 'The Ease My Life Terms of Service: the agreement that governs your use of the app, its limits, and what each party owes.'
 
 
 	}
