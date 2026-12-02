@@ -777,7 +777,7 @@ function VisNotCom ( { kinValStr, notIdeStr, staAppObj, tasRcdObj } : VncProTyp 
 
 
 				<p className={` ${ cssModObj.visNotPar }   ${ cssModObj.visNotParNever } `}>{ /* What: Visibility Note Paragraph Element. Why: This is the red dead-configuration warning shown only in kinValStr 'schedule'. How: This holds the warning label, the reason sentence, and the bolded word "never". Its visNotParNever class turns the note red. */ }
-					<strong>Warning:</strong>{ /* What: Warning Label Element. Why: This flags the paragraph's own severity ahead of the explanation. How: This renders the literal bolded word "WARNING:". */ } Because of the values that you are using and because { whyTexEle }, this
+					<strong>Warning:</strong>{ /* What: Warning Label Element. Why: This flags the paragraph's own severity ahead of the explanation. How: This renders the literal bolded word "Warning:". */ } Because of the values that you are using and because { whyTexEle }, this
 					item will <strong>never</strong>{ /* What: Never Emphasis Element. Why: This is the paragraph's own key word, bolded for emphasis. How: This renders the literal bolded word "never". */ } show up in your todo list.
 				</p>
 

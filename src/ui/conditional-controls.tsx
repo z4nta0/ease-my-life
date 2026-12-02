@@ -401,8 +401,8 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 	const curModStr = conDraObj.mode || 'random';                           // What: Current Mode String. Why: The mode flags and the per-mode settings blocks below read the conditional's own currently-selected mode. How: This falls back to 'random' for a brand-new conDraObj with no mode set yet.
 	const isaEasBoo = curModStr === 'ease-up' || curModStr === 'ease-down'; // What: Is-An Ease Boolean. Why: The ease-up and ease-down modes share one settings block, distinct from the probability-family modes. How: This is true only for those 2 mode keys.
 	const isaDowBoo = curModStr === 'ease-down';                            // What: Is-A Down Boolean. Why: Ease-up and ease-down share most of their own settings block but differ in a few labels and directions. How: This is true only for the 'ease-down' mode key.
-	const useWeiBoo = curModStr === 'weighted' || curModStr === 'dynamic';  // What: Use Weight Boolean. Why: The weighted and dynamic modes share one Odds settings block, distinct from random and the ease modes. How: This is true only for those 2 mode keys.
-	const isaDynBoo = curModStr === 'dynamic';                              // What: Is-A Dynamic Boolean. Why: Only the dynamic mode also shows its own Boost row inside the shared Odds block. How: This is true only for the 'dynamic' mode key.
+	const useWeiBoo = curModStr === 'weighted' || curModStr === 'dynamic';  // What: Use Weight Boolean. Why: The weighted and dynamic modes share one "Odds" settings block, distinct from random and the ease modes. How: This is true only for those 2 mode keys.
+	const isaDynBoo = curModStr === 'dynamic';                              // What: Is-A Dynamic Boolean. Why: Only the dynamic mode also shows its own "Boost" row inside the shared "Odds" block. How: This is true only for the 'dynamic' mode key.
 	const isaInlBoo = layVarStr === 'inline';                               // What: Is-An Inline Boolean. Why: The inline variant needs a tighter layout than the card variant. How: This is true only when the caller passed layVarStr='inline'.
 
 	// #endregion Mode Flags
@@ -586,7 +586,7 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 
 
 
-			<div className={ cssModObj.typGroDiv }>{ /* What: Type Group Div Element. Why: The mode radio and every per-mode settings block below need one shared wrapping element for layout. How: This wraps, in order, the mode fieldset, the random mode's 50/50 note, the Odds block, and the ease-mode settings block, each of those three in its own ColDisCom, then the Active row. */ }
+			<div className={ cssModObj.typGroDiv }>{ /* What: Type Group Div Element. Why: The mode radio and every per-mode settings block below need one shared wrapping element for layout. How: This wraps, in order, the mode fieldset, the random mode's 50/50 note, the "Odds" block, and the ease-mode settings block, each of those three in its own ColDisCom, then the "Active" row. */ }
 
 
 				<fieldset
@@ -760,14 +760,14 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 
 
 
-				<ColDisCom open={ useWeiBoo }>{ /* What: Collapse Disclosure Component. Why: Only the weighted and dynamic modes have an adjustable odds percentage. How: This animates the Odds row, and for dynamic the nested Boost row, open only while useWeiBoo is true. */ }
+				<ColDisCom open={ useWeiBoo }>{ /* What: Collapse Disclosure Component. Why: Only the weighted and dynamic modes have an adjustable odds percentage. How: This animates the "Odds" row, and for dynamic the nested "Boost" row, open only while useWeiBoo is true. */ }
 
 
 					<div
 						className={ cssModObj.conTypDiv }
 
 						data-element-name-hook='conTypDiv'
-					>{ /* What: Conditional Type Div Element. Why: This groups the weighted and dynamic modes' Odds row and the dynamic-only Boost row using the shared editor row layout. How: This wraps the Odds editor row and the nested Boost ColDisCom below. Its data-element-name-hook is read by help mode. */ }
+					>{ /* What: Conditional Type Div Element. Why: This groups the weighted and dynamic modes' "Odds" row and the dynamic-only "Boost" row using the shared editor row layout. How: This wraps the "Odds" editor row and the nested "Boost" ColDisCom below. Its data-element-name-hook is read by help mode. */ }
 
 
 						<div
@@ -824,7 +824,7 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 
 
 
-						<ColDisCom open={ isaDynBoo }>{ /* What: Collapse Disclosure Component. Why: Only the dynamic mode has an accrued miss-boost to show and reset. How: This animates the Boost row open only while isaDynBoo is true. */ }
+						<ColDisCom open={ isaDynBoo }>{ /* What: Collapse Disclosure Component. Why: Only the dynamic mode has an accrued miss-boost to show and reset. How: This animates the "Boost" row open only while isaDynBoo is true. */ }
 
 
 							<div
@@ -953,7 +953,7 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 					className={ cssModObj.conTypDiv }
 
 					data-element-name-hook='conTypDiv'
-				>{ /* What: Conditional Type Div Element. Why: The "Active" toggle applies regardless of mode, so it sits outside every mode-gated ColDisCom above. How: This wraps the one Active editor row below. Its data-element-name-hook is read by help mode. */ }
+				>{ /* What: Conditional Type Div Element. Why: The "Active" toggle applies regardless of mode, so it sits outside every mode-gated ColDisCom above. How: This wraps the one "Active" editor row below. Its data-element-name-hook is read by help mode. */ }
 
 
 					<div

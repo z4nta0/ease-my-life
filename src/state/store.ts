@@ -1453,7 +1453,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 		 * Stamps the generation time and snapshots every item's and
 		 * conditional's own value at that moment, so the Day Log can show
 		 * its "At generation" and "After" columns. It is Today-only and
-		 * overwritten by every Regenerate; because values are done-gated, the
+		 * overwritten by every "Regenerate"; because values are done-gated, the
 		 * live values only drift from this snapshot once entries are
 		 * completed.
 		 *
@@ -1470,7 +1470,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 		 *
 		*/
 
-		marGenFun : () => setAppStaObj( ( curStaObj ) => { // What: Mark Generated Function. Why: This stamps the generation time and snapshots every item's/conditional's own value at that moment, so the Day Log can show its "At generation" and "After" columns. Today-only: overwritten on each Regenerate; values are done-gated so the live values only diverge from this snapshot once entries are completed. How: This builds a genLog of {items, conds} keyed by ID, alongside a fresh generatedAt.
+		marGenFun : () => setAppStaObj( ( curStaObj ) => { // What: Mark Generated Function. Why: This stamps the generation time and snapshots every item's/conditional's own value at that moment, so the Day Log can show its "At generation" and "After" columns. Today-only: overwritten on each "Regenerate"; values are done-gated so the live values only diverge from this snapshot once entries are completed. How: This builds a genLog of {items, conds} keyed by ID, alongside a fresh generatedAt.
 
 
 			const iteValObj : Record< string, number > = {}; // What: Item Values Object. Why: The Day Log needs every item's own value as of right now, keyed by ID. How: This starts empty and is filled by the loop below.
@@ -3098,7 +3098,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 		 * filPicFun = Fill Picker Function
 		 *
 		 * @summary
-		 * Fill raises to the threshold; it must never pull a value down.
+		 * "Fill" raises to the threshold; it must never pull a value down.
 		 * Ease Up items keep charging past the threshold while they wait,
 		 * and that overshoot is what orders them (highest value is picked
 		 * first, and re-roll cycles highest-to-lowest); assigning the

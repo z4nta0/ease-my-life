@@ -852,7 +852,7 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediModBoo, entRcdObj, is
 	 * it applied (and leave a log row that is both done and rejected),
 	 * and skip would discard the completion outright. Both are
 	 * expressible without the footgun (push another item manually, or
-	 * un-check first), so the buttons explain rather than act.
+	 * uncheck first), so the buttons explain rather than act.
 	 *
 	 * @author z4nta0 <https://github.com/z4nta0>
 	 *

@@ -743,7 +743,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 	React.useEffect( () => { // What: Bus Phase Effect. Why: Other tabs read bus.touPhaStr === 'tour' to know a guided tour of some kind is active, without caring which one (e.g. the Today tab's empty states stay hidden while it is). How: This is published for the duration this component is mounted and cleared back to 'off' on unmount, however that happens.
 
 
-		emlTouObj.set( { touPhaStr : 'tour' } ); // What: Phase Publish. Why: Other modules gating on "is any tour running" needs this flipped on the instant this component mounts. How: This writes touPhaStr : 'tour' onto the shared bus.
+		emlTouObj.set( { touPhaStr : 'tour' } ); // What: Phase Publish. Why: Other modules gating on "is any tour running" need this flipped on the instant this component mounts. How: This writes touPhaStr : 'tour' onto the shared bus.
 
 
 

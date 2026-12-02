@@ -1858,7 +1858,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 								<FilButCom
-									isaDisBoo={ picIteArr.length > 0 && notFulNum === 0 } // What: Is-A Disabled Boolean. Why: Fill has nothing left to do once every item is charged, or once a "Fill all" is already pending in the draft. How: This disables the button when the picker has items and notFulNum is 0.
+									isaDisBoo={ picIteArr.length > 0 && notFulNum === 0 } // What: Is-A Disabled Boolean. Why: "Fill all" has nothing left to do once every item is charged, or once a "Fill all" is already pending in the draft. How: This disables the button when the picker has items and notFulNum is 0.
 									labTexStr='Fill all'
 
 									onFilActFun={ () => setFilAllBoo( true ) } // What: On Fill Action Function. Why: "Fill all" is part of the draft, applied to the items only when Controls is committed. How: This flips filAllBoo.
@@ -1895,7 +1895,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 								<FilButCom
-									isaDisBoo={ picIteArr.length > 0 && notFulNum === 0 } // What: Is-A Disabled Boolean. Why: Refill has nothing left to do once every item is charged, or once a "Refill all" is already pending in the draft. How: This disables the button when the picker has items and notFulNum is 0.
+									isaDisBoo={ picIteArr.length > 0 && notFulNum === 0 } // What: Is-A Disabled Boolean. Why: "Refill all" has nothing left to do once every item is charged, or once a "Refill all" is already pending in the draft. How: This disables the button when the picker has items and notFulNum is 0.
 									labTexStr='Refill all'
 
 									onFilActFun={ () => setFilAllBoo( true ) } // What: On Fill Action Function. Why: "Refill all" is part of the draft, applied to the items only when Controls is committed. How: This flips filAllBoo.

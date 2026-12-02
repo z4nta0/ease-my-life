@@ -748,7 +748,7 @@ const buiTs1Fun = ( pagKeyStr : string, runSteFun? : () => void, priButStr : str
  * the gghObj step, which needs Edit Mode to stay on (the rgiObj step's own
  * "Done" doesn't need this at all, see forNamFun below for why). Resets the
  * input's value back to its real name first so the blur that follows reads as
- * a NO-OP commit (see group-header.tsx's GroHeaCom: cmtEdiFun only calls
+ * a no-op commit (see group-header.tsx's GroHeaCom: cmtEdiFun only calls
  * onRenGroFun when the draft differs from the name prop) instead of an actual
  * rename. Deliberately not Escape: GroHeaCom's own Escape handling is exactly
  * this (see its canEdiFun), but a real Escape keydown also bubbles to

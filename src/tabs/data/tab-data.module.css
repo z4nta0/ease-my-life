@@ -1080,7 +1080,7 @@
 
 /* #region catTogBut */
 
-.catTogBut { /* What: Category Toggle Button. Why: Controls and Items each open and close under their own full-width toggle. How: This strips the button chrome down to a shaded, divided row that spreads its label and summary apart, and eases its hover, press, and focus ring. */
+.catTogBut { /* What: Category Toggle Button. Why: "Controls" and "Items" each open and close under their own full-width toggle. How: This strips the button chrome down to a shaded, divided row that spreads its label and summary apart, and eases its hover, press, and focus ring. */
 
 
 	-webkit-appearance : none;

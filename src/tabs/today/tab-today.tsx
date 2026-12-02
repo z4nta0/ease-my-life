@@ -2974,7 +2974,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	 * tab-today.tsx = Daily Auto-Generator Effect
 	 *
 	 * @summary
-	 * When the Daily generator is in 'auto' mode, builds the day on its
+	 * When the Daily Generator is in 'auto' mode, builds the day on its
 	 * own at or after the configured run time (default 4:00 AM). This is
 	 * a catch-up check, not a fire-at-exactly-4:00 alarm: opening the app
 	 * any time after the run time on a period that hasn't been generated
@@ -3252,7 +3252,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	 * @summary
 	 * The second empty state: the user has pickers, but none of them can
 	 * put anything here today, either because none are in the Daily
-	 * generator at all, or the ones that are aren't scheduled for this
+	 * Generator at all, or the ones that are aren't scheduled for this
 	 * weekday (or sit out today's holiday). Same two gates the generator
 	 * itself applies, evaluated for the current day. Only surfaces when
 	 * the Today entry list is genuinely empty; reminders may still be
