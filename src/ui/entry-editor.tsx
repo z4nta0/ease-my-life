@@ -826,7 +826,7 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 						<InfTipCom
 							className={ cssModObj.delTipSpa }
 
-							labTexStr='Pickers require at least 2 items in their list, you need to add another item first or delete the entire picker instead.'
+							labTexStr='Pickers require at least 2 items in their list. Add another item first, or delete the entire picker instead.'
 						>{ /* What: Info Tip Component. Why: A blocked delete still needs to explain itself on hover/tap, not just silently refuse. How: This wraps the disabled "Delete" button with the fixed floor-explanation text. */ }
 
 

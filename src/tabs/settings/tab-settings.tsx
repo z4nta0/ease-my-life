@@ -1538,7 +1538,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 						type='button'
 
-						aria-label='Ease My Life link to go to the Today page'
+						aria-label='Ease My Life, go to the Today page'
 
 						onClick={ onNavHomFun }
 					>{ /* What: Brand Mark Button Element. Why: The logo doubles as a shortcut back to the Today tab, same as every other header. How: This calls onNavHomFun when clicked. Its data-element-name-hook is read by help mode. */ }
@@ -1751,7 +1751,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 						</div>
 
-						<p className={ cssModObj.secSubPar }>Control the appearance of Ease My life, including colors, animations and tab placement.</p>{ /* What: Section Sub Paragraph Element. Why: Every section has its own short intro line beneath its heading. How: This renders the fixed intro copy for Appearance. */ }
+						<p className={ cssModObj.secSubPar }>Control the appearance of Ease My Life, including colors, animations and tab placement.</p>{ /* What: Section Sub Paragraph Element. Why: Every section has its own short intro line beneath its heading. How: This renders the fixed intro copy for Appearance. */ }
 
 
 
@@ -2141,7 +2141,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 										className={` ${ cssModObj.setSubSpa }   ${ cssModObj.setSubSpaFade } `}
 									>{ /* What: Settings Sub Span Element. Why: This row's own description changes meaning based on the mode, and should fade between versions. How: This remounts (via its own mode key) and renders one of 2 explanatory sentences depending on daiModStr. */ }
-										{ daiModStr === 'auto' ? 'A quiet, early hour works best so that your list is ready for you first thing in the morning.' : 'Auto generation is turned off, turn it on to modify this setting.' }{ /* What: Run Time Copy Expression. Why: The run-time row explains itself differently depending on whether it is editable. How: This renders a scheduling tip while daiModStr is 'auto', otherwise a note that the setting is disabled. */ }
+										{ daiModStr === 'auto' ? 'A quiet, early hour works best so that your list is ready for you first thing in the morning.' : 'Auto generation is turned off. Turn it on to modify this setting.' }{ /* What: Run Time Copy Expression. Why: The run-time row explains itself differently depending on whether it is editable. How: This renders a scheduling tip while daiModStr is 'auto', otherwise a note that the setting is disabled. */ }
 									</span>
 
 
@@ -2184,7 +2184,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 											{ notPerStr === 'granted' ? ( // What: Granted Permission Check. Why: The description depends on the real current notification permission. How: This renders the granted copy while notPerStr is 'granted'.
 
 
-												<React.Fragment>You’ll get a notification once your list has been generated but only while the app is open in a tab or window. Notifications for a closed app are coming in a future release.</React.Fragment> // What: Granted Copy Fragment. Why: This explains what a granted permission actually delivers. How: This renders fixed copy about open-app-only notifications.
+												<React.Fragment>You’ll get a notification once your list has been generated, but only while the app is open in a tab or window.</React.Fragment> // What: Granted Copy Fragment. Why: This explains what a granted permission actually delivers. How: This renders fixed copy about open-app-only notifications.
 
 
 											) : notPerStr === 'denied' ? ( // What: Denied Permission Check. Why: A blocked permission needs its own explanation. How: This renders the denied copy while notPerStr is 'denied'.
@@ -2314,7 +2314,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 						</div>
 
-						<p className={ cssModObj.secSubPar }>All of your data is stored locally, on this device to do with it as you will. Unfortunately, this also means that if you want to use this app on a different device then you will need to export your data here, and then use the import feature on the other device. Exporting your data is also a good way to backup your data, just in case something were to happen either to your device or to the browser and its stored data.</p>{ /* What: Section Sub Paragraph Element. Why: Every section has its own short intro line beneath its heading. How: This renders the fixed intro copy for Data control. */ }
+						<p className={ cssModObj.secSubPar }>All of your data is stored locally, on this device, to do with it as you will, unless you turn on sync in the Account section, which also keeps a copy in your account. Without sync, using this app on a different device means exporting your data here and then using the import feature on the other device. Exporting your data is also a good way to backup your data, just in case something were to happen either to your device or to the browser and its stored data.</p>{ /* What: Section Sub Paragraph Element. Why: Every section has its own short intro line beneath its heading. How: This renders the fixed intro copy for Data control. */ }
 
 
 
@@ -2501,7 +2501,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 										<span className={ cssModObj.setNamSpa }>Installing from this page isn’t available here</span>{ /* What: Settings Name Span Element. Why: Each row names itself with this span. How: This renders the fixed label "Installing from this page isn't available here". */ }
 
-										<span className={ cssModObj.setSubSpa }>Some browsers offer <strong>Install app</strong> or <strong>Add to Home screen</strong> in their own menu, so it’s worth a look. Others, including Firefox on desktop, can’t install web apps at all. There you’d need a Chromium based browser such as Chrome or Edge. Either way you can keep using Ease My Life right here, just use the <strong>Protect Data</strong> control above to make this browser far less likely to clear it.</span>{ /* What: Settings Sub Span Element. Why: The user needs a clear explanation of why no install option is showing, plus the next-best alternative. How: This renders the fixed explanatory copy. */ }
+										<span className={ cssModObj.setSubSpa }>Some browsers offer <strong>Install app</strong> or <strong>Add to Home screen</strong> in their own menu, so it’s worth a look. Others can’t install web apps at all. There you’d need a Chromium-based browser such as Chrome or Edge. Either way you can keep using Ease My Life right here, just use the <strong>Protect Data</strong> control above to make this browser far less likely to clear it.</span>{ /* What: Settings Sub Span Element. Why: The user needs a clear explanation of why no install option is showing, plus the next-best alternative. How: This renders the fixed explanatory copy. */ }
 
 
 									</div>
@@ -2554,7 +2554,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 									<span className={ cssModObj.setNamSpa }>Export a backup</span>{ /* What: Settings Name Span Element. Why: Each row names itself with this span. How: This renders the fixed label "Export a backup". */ }
 
-									<span className={ cssModObj.setSubSpa }>Downloads a JSON file of everything, this includes <strong>{ picCouNum }</strong> pickers, <strong>{ iteCouNum }</strong> items, <strong>{ remCouNum }</strong> reminders and <strong>all app settings</strong>.</span>{ /* What: Settings Sub Span Element. Why: The row's own description should say what a backup would include right now. How: This renders the fixed description, inlining the live picCouNum/iteCouNum/remCouNum counts. */ }
+									<span className={ cssModObj.setSubSpa }>Downloads a JSON file of everything. This includes <strong>{ picCouNum }</strong> pickers, <strong>{ iteCouNum }</strong> items, <strong>{ remCouNum }</strong> reminders and <strong>all app settings</strong>.</span>{ /* What: Settings Sub Span Element. Why: The row's own description should say what a backup would include right now. How: This renders the fixed description, inlining the live picCouNum/iteCouNum/remCouNum counts. */ }
 
 									{ expMesObj && ( // What: Export Message Check. Why: A message should only exist right after an actual export just happened. How: This renders the message span only while expMesObj holds a value.
 
@@ -3008,7 +3008,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 									<span className={ cssModObj.setNamSpa }>Replay the welcome tour</span>{ /* What: Settings Name Span Element. Why: Each row names itself with this span. How: This renders the fixed label "Replay the welcome tour". */ }
 
-									<span className={ cssModObj.setSubSpa }>Runs the first-run walkthrough again. Including the welcome message, a guided tour of pickers, generating your day, and reminders.</span>{ /* What: Settings Sub Span Element. Why: The row needs to explain what pressing this button actually does. How: This renders the fixed description. */ }
+									<span className={ cssModObj.setSubSpa }>Runs the first-run walkthrough again, including the welcome message, a guided tour of pickers, generating your day, and reminders.</span>{ /* What: Settings Sub Span Element. Why: The row needs to explain what pressing this button actually does. How: This renders the fixed description. */ }
 
 
 								</div>

@@ -519,7 +519,7 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 
 						type='button'
 
-						aria-label='Ease My Life link to go to the Today page'
+						aria-label='Ease My Life, go to the Today page'
 
 						onClick={ onNavHomFun }
 					>{ /* What: Brand Mark Button Element. Why: The logo also works as a shortcut back to the Today tab. How: This wraps the logo SVG and calls onNavHomFun on click. Its data-element-name-hook is read by help mode. */ }

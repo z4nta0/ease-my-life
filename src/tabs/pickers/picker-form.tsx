@@ -1479,7 +1479,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 							<legend className={ cssModObj.forLabLeg }>Picker type</legend>{ /* What: Form Label Legend Element. Why: A fieldset needs its own accessible legend. How: This renders the literal text "Picker type". */ }
 
-							<p className={ cssModObj.forHelPar }>This is the ruleset that the picker follows each time it runs. “Truly Random” is the simplest where every item has an equal chance. The others nudge the odds in different ways. Not sure? We recommend the Dynamic Weighted type but you can change a picker’s type at any time.</p>{ /* What: Form Help Paragraph Element. Why: A first-time user needs to understand what a "mode" even means before picking one. How: This renders a fixed explanatory sentence with a recommendation. */ }
+							<p className={ cssModObj.forHelPar }>This is the ruleset that the picker follows each time it runs. “Truly Random” is the simplest where every item has an equal chance. The others nudge the odds in different ways. Not sure? We recommend the Dynamic Weighted type, but you can change a picker’s type at any time.</p>{ /* What: Form Help Paragraph Element. Why: A first-time user needs to understand what a "mode" even means before picking one. How: This renders a fixed explanatory sentence with a recommendation. */ }
 
 
 
@@ -1803,7 +1803,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 										<span className={ cssModObj.forLabSpa }>Which days?</span>{ /* What: Form Label Span Element. Why: The weekday picker below needs a readable label. How: This renders the literal text. */ }
 
-										<p className={ cssModObj.forHelPar }>Pick the days that this picker is allowed to run on. Tap a day to turn it off. This is handy for things like chores, that you’d rather not see on weekends.</p>{ /* What: Form Help Paragraph Element. Why: A first-time user needs to understand what tapping a day chip actually does. How: This renders a fixed explanatory sentence. */ }
+										<p className={ cssModObj.forHelPar }>Pick the days that this picker is allowed to run on. Tap a day to turn it off. This is handy for things like chores that you’d rather not see on weekends.</p>{ /* What: Form Help Paragraph Element. Why: A first-time user needs to understand what tapping a day chip actually does. How: This renders a fixed explanatory sentence. */ }
 
 
 
@@ -1944,7 +1944,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 
 
-									return 'Everything looks good, click Save to save this picker’s new settings.'; // What: Ready Return. Why: Neither field is missing, so the user is ready to save. How: This is the final fallback once every missing-field case above is ruled out.
+									return 'Everything looks good. Click “Save” to save this picker’s new settings.'; // What: Ready Return. Why: Neither field is missing, so the user is ready to save. How: This is the final fallback once every missing-field case above is ruled out.
 
 
 								}
@@ -2056,7 +2056,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 					{ selModStr === 'weighted' && ( // What: Weighted Note Check. Why: Weighted and Dynamic both introduce the per-item weight concept, worth explaining once items are being added. How: This renders the note only for that mode.
 
 
-						<p className={ cssModObj.steHinPar }>Because you chose “Weighted”, each item also has a weight. A higher weight means an item has a higher chance of being picked. e.g. a w2 item will be picked about twice as often as a w1. Leave them all at w1 for an even start, you can always change these later.</p> // What: Step Hint Paragraph Element. Why: Weighted items carry a weight the user should understand. How: This renders a fixed explanation.
+						<p className={ cssModObj.steHinPar }>Because you chose “Weighted”, each item also has a weight. A higher weight means an item has a higher chance of being picked. e.g. a w2 item will be picked about twice as often as a w1. Leave them all at w1 for an even start. You can always change these later.</p> // What: Step Hint Paragraph Element. Why: Weighted items carry a weight the user should understand. How: This renders a fixed explanation.
 
 
 					) }
@@ -2064,7 +2064,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 					{ selModStr === 'dynamic' && ( // What: Dynamic Note Check. Why: Same reasoning as the Weighted note above, worded to also quote the mode's own live label. How: This renders the note only for that mode.
 
 
-						<p className={ cssModObj.steHinPar }>Because you chose “{ SED_NAM_OBJ.MOD_DEF_OBJ[ selModStr ].labStr }”, each item also has a weight. A higher weight means an item has a higher chance of being picked. e.g. a w2 item will be picked about twice as often as a w1. Leave them all at w1 for an even start, you can always change these later.</p> // What: Step Hint Paragraph Element. Why: Dynamic items carry a weight plus a drift bonus the user should understand. How: This renders an explanation naming the chosen mode.
+						<p className={ cssModObj.steHinPar }>Because you chose “{ SED_NAM_OBJ.MOD_DEF_OBJ[ selModStr ].labStr }”, each item also has a weight. A higher weight means an item has a higher chance of being picked. e.g. a w2 item will be picked about twice as often as a w1. Leave them all at w1 for an even start. You can always change these later.</p> // What: Step Hint Paragraph Element. Why: Dynamic items carry a weight plus a drift bonus the user should understand. How: This renders an explanation naming the chosen mode.
 
 
 					) }
@@ -2240,7 +2240,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 															className={ cssModObj.pooDelSpa }
 
 															actNamStr='Delete'
-															labTexStr='Pickers require at least 2 items in their list, you need to add another item first or delete the entire picker instead.'
+															labTexStr='Pickers require at least 2 items in their list. Add another item first, or delete the entire picker instead.'
 														>{ /* What: Info Tip Component. Why: The user should understand why Delete is unavailable rather than it just silently not working. How: This wraps the trash glyph with the explanatory tooltip above. */ }
 
 
@@ -2464,7 +2464,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 							{ !enoIteBoo // What: Not Enough Items Check. Why: The footer note either says the minimum of 2 items isn't met yet or says it is met. How: This picks the add-more message first, then the weight or minimum message.
 								? `Add at least 2 items to create this picker${ cmtCouNum === 1 ? ' (1 so far)' : '' }.`        // What: Add More Message. Why: A picker needs at least 2 items to be a real choice. How: This notes the one item added so far, when there is one.
 								: shoWeiBoo                                                                                     // What: Show Weight Check. Why: Weighted pools get a hint about setting weights. How: This checks shoWeiBoo.
-								? 'Looks good, set each item’s weight above, or leave them even.'                               // What: Weight Hint Message. Why: The minimum is met and weights are worth a look. How: This renders a fixed sentence.
+								? 'Looks good. Set each item’s weight above, or leave them even.'                               // What: Weight Hint Message. Why: The minimum is met and weights are worth a look. How: This renders a fixed sentence.
 								: `Minimum number of items added (${ cmtCouNum } so far). You can always add more items later.` // What: Minimum Met Message. Why: The minimum is met with no weights to set. How: This names the item count so far.
 							}
 						</div>

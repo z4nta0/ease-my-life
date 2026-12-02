@@ -284,6 +284,7 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 									className={ cssModObj.accEmaInp }
 
 									autoComplete='email'
+									placeholder='you@example.com'
 									required
 									type='email'
 									value={ emaAdrStr }
@@ -392,6 +393,7 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 											data-element-name-hook='accEmaInp'
 
 											autoComplete='email'
+											placeholder='you@example.com'
 											required
 											type='email'
 											value={ emaAdrStr }
@@ -462,6 +464,7 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 
 											data-element-name-hook='accPasInp'
 
+											placeholder='Paste the link here'
 											required
 											type='url'
 											value={ pasUrlStr }

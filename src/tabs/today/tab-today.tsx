@@ -3474,8 +3474,8 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	const picClaStr = neePicBoo ? 'at least 1 picker' : null;                                                    // What: Picker Clause String. Why: This is the picker half of the combined sentence. How: This is a fixed phrase, or null when a real picker already exists.
 	const joiClaStr = tutClaStr && picClaStr ? `${ tutClaStr } and ${ picClaStr }` : ( tutClaStr || picClaStr ); // What: Joined Clause String. Why: Both halves may be missing at once, needing "and" to join them, or only one may be. How: This joins both clauses when both exist, otherwise falls back to whichever one does.
 
-	const genExpStr = onbReaBoo // What: Generate Explanation String. Why: The Generate card's own body text depends on whether the checklist is finished. How: This picks the ready message or the "still missing" sentence.
-		? 'Everything is completed! Click this button to generate your first, real todo list.'                   // What: Ready Branch. Why: Every requirement is met. How: This invites the user to generate.
+	const genExpStr = onbReaBoo                                                                              // What: Generate Explanation String. Why: The Generate card's own body text depends on whether the checklist is finished. How: This picks the ready message or the "still missing" sentence.
+		? 'Everything is complete! Click this button to generate your first, real todo list.'                   // What: Ready Branch. Why: Every requirement is met. How: This invites the user to generate.
 		: `Finish ${ joiClaStr } to enable this functionality and create your first, real generated todo list.`; // What: Not Ready Branch. Why: The Generate card must say exactly what is still missing. How: This interpolates joiClaStr into the fixed template.
 
 	// #endregion Generate Card Explanation
@@ -3836,7 +3836,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 								type='button'
 
-								aria-label='Ease My Life link to go to the Today page'
+								aria-label='Ease My Life, go to the Today page'
 
 								onClick={ onNavHomFun }
 							>{ /* What: Brand Mark Button Element. Why: The logo also works as a shortcut back to the top of Today. How: This calls onNavHomFun on click. Logo colors are wired to the UI theme: the border and easing-checkmark use currentColor, which braMarBut sets to var(--acc-mai-col); the grid lines use var(--acc-tin-col), the accent tint color. Its data-element-name-hook is read by help mode. */ }

@@ -261,7 +261,7 @@ function TabBarCom ( { actIdeStr, className = '', onChange, onTogRaiFun, raiOpeB
 
 				type='button'
 
-				aria-label='Ease My Life link to go to the Today page'
+				aria-label='Ease My Life, go to the Today page'
 
 				onClick={ () => onChange( 'today' ) }
 			>{ /* What: Tab Brand Button Element. Why: The logo/wordmark should also work as a shortcut back to the Today tab, except in the bottom placement, which hides the brand button. How: This wraps the wordmark span in a real button and jumps to 'today' on click. */ }

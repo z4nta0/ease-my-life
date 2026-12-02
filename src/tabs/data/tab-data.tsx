@@ -1482,7 +1482,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 						type='button'
 
-						aria-label='Ease My Life link to go to the Today page'
+						aria-label='Ease My Life, go to the Today page'
 
 						onClick={ onNavHomFun }
 					>{ /* What: Brand Mark Button Element. Why: The logo/wordmark also works as a shortcut back to the Today tab. How: This wraps the theme-wired logo SVG below and jumps to Today on click. Its data-element-name-hook is read by help mode. */ }
@@ -1591,7 +1591,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 					<div className={ cssModObj.heaTitDiv }>{ /* What: Header Title Div Element. Why: The page's own title needs its own wrapper. How: This wraps the h1 below. */ }
 
 
-						<h1 className={ cssModObj.pagTitHea }>The knobs and levers, that <span className={ cssModObj.titAccSpa }>ease</span> your life.</h1>{ /* What: Page Title Heading Element. Why: Every tab needs its own page title. How: This renders the literal title text, with "ease" set off in its own accent span. */ }
+						<h1 className={ cssModObj.pagTitHea }>The knobs and levers that <span className={ cssModObj.titAccSpa }>ease</span> your life.</h1>{ /* What: Page Title Heading Element. Why: Every tab needs its own page title. How: This renders the literal title text, with "ease" set off in its own accent span. */ }
 
 
 					</div>
@@ -1943,7 +1943,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 						<p className={ cssModObj.empTitPar }>Nothing matches these filters</p>{ /* What: Empty Title Paragraph Element. Why: The empty state needs its own short headline. How: This renders the literal text. */ }
 
-						<p className={ cssModObj.empSubPar }>No items match the current Group, Conditionals, and Show selections. Try widening a filter to “All”.</p>{ /* What: Empty Sub Paragraph Element. Why: The empty state also needs a suggested next action. How: This renders the literal text. */ }
+						<p className={ cssModObj.empSubPar }>No items match the current Group, Type, Conditionals, and Show selections. Try widening a filter to “All”.</p>{ /* What: Empty Sub Paragraph Element. Why: The empty state also needs a suggested next action. How: This renders the literal text. */ }
 
 
 					</div>
@@ -2403,7 +2403,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 										colValBoo={ iteColBoo }
 										disValBoo={ detIteBoo }
 										kicTexStr='Items'
-										sumTexStr={ `${ picIteArr.length } items` }
+										sumTexStr={ `${ picIteArr.length } ${ picIteArr.length === 1 ? 'item' : 'items' }` }
 										touValBoo={ hetIteBoo }
 
 										onClick={ () => isaDraBoo ? setDraIteBoo( ( preOpeBoo ) => !preOpeBoo ) : actStoObj.togColFun( picCurObj.id + ':items' ) } // What: Items Toggle Click. Why: A fresh draft has no persisted entry to toggle yet. How: This flips draIteBoo for a draft, otherwise the persisted ':items' entry.

@@ -1186,7 +1186,7 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 					<DisTogCom
 						colValBoo={ iteColBoo }
 						kicTexStr='Items'
-						sumTexStr={ `${ visTasArr.length } items` }
+						sumTexStr={ `${ visTasArr.length } ${ visTasArr.length === 1 ? 'item' : 'items' }` }
 
 						onClick={ () => actStoObj.togColFun( '__reminders:items' ) }
 					/>{ /* What: Disclosure Toggle Component. Why: Items is a nested collapsible, open by default, remembered per section. How: This toggles iteColBoo via actStoObj.togColFun, hinting at how many reminders it holds while collapsed. */ }

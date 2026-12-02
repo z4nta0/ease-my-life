@@ -371,7 +371,7 @@ function TheSecCom ( { actStoObj, staAppObj } : TscProTyp ) : React.JSX.Element 
 				<div className={ cssModObj.subHeaDiv }>Theme · Light</div>{ /* What: Subsection Header Div Element. Why: The Light subsection needs a heading naming it, in the same style as the Appearance section's other subsections. How: This renders the fixed heading "Theme · Light". */ }
 
 				<p className={ cssModObj.secSubPar }>{ /* What: Section Sub Paragraph Element. Why: The Light theme picker needs explanatory copy above its own card, matching the other subsections. How: This renders fixed copy about picking or creating a light theme. */ }
-					Pick a light based theme below or create your own. If you enable the system
+					Pick a light-based theme below or create your own. If you enable the system
 					preference option, the corresponding dark theme (e.g. Ink → Night) will be applied
 					when applicable.
 				</p>
@@ -428,7 +428,7 @@ function TheSecCom ( { actStoObj, staAppObj } : TscProTyp ) : React.JSX.Element 
 				<div className={ cssModObj.subHeaDiv }>Theme · Dark</div>{ /* What: Subsection Header Div Element. Why: The Dark subsection needs a heading naming it, in the same style as the Appearance section's other subsections (the Light one above). How: This renders the fixed heading "Theme · Dark". */ }
 
 				<p className={ cssModObj.secSubPar }>{ /* What: Section Sub Paragraph Element. Why: The Dark theme picker needs explanatory copy above its own card, matching the Light one above. How: This renders fixed copy about picking or creating a dark theme. */ }
-					Pick a dark based theme below or create your own. If you enable the system
+					Pick a dark-based theme below or create your own. If you enable the system
 					preference option, the corresponding light theme (e.g. Night → Ink) will be applied
 					when applicable.
 				</p>

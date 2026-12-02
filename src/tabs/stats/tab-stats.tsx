@@ -2830,7 +2830,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 						type='button'
 
-						aria-label='Ease My Life link to go to the Today page'
+						aria-label='Ease My Life, go to the Today page'
 
 						onClick={ onNavHomFun }
 					>{ /* What: Brand Mark Button Element. Why: The logo mark also works as a shortcut back to the Today tab. How: This wraps the logo svg in a real button and calls onNavHomFun on click. Its data-element-name-hook is read by help mode. */ }
@@ -4311,10 +4311,10 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 								<p className={ cssModObj.ranNotPar }>{ /* What: Rank Note Paragraph Element. Why: The active metric needs a short explanation of what it actually shows. How: This renders one of three explanatory sentences, chosen by remMetStr. */ }
 									{ remMetStr === 'recent' // What: Reminder Note Expression. Why: The note paragraph's own text depends on the active metric. How: This picks one of three explanations by remMetStr, testing for Recent first.
-										? 'Every Reminder that has been completed. Once you check one off on the Today page, it will show up here.'        // What: Recent Note Branch. Why: Recent lists every completion. How: This explains where rows come from.
-										: remMetStr === 'completions'                                                                                      // What: Completions Note Check. Why: Completions has its own explanation. How: This tests for it next.
-										? 'Total count for the number of times that a Reminders item was completed on the Today page.'                     // What: Completions Note Branch. Why: Completions are per-reminder totals. How: This explains the count.
-										: 'Total count for the number of times that a Reminders item was skipped using the skip button on the Today page.' // What: Skipped Note Branch. Why: Skipped is the only pill left. How: This explains the skip count.
+										? 'Every reminder that has been completed. Once you check one off on the Today page, it will show up here.'         // What: Recent Note Branch. Why: Recent lists every completion. How: This explains where rows come from.
+										: remMetStr === 'completions'                                                                                       // What: Completions Note Check. Why: Completions has its own explanation. How: This tests for it next.
+										? 'Total count for the number of times that a Reminder item was completed on the Today page.'                       // What: Completions Note Branch. Why: Completions are per-reminder totals. How: This explains the count.
+										: 'Total count for the number of times that a Reminder item was skipped using the “Skip” button on the Today page.' // What: Skipped Note Branch. Why: Skipped is the only pill left. How: This explains the skip count.
 									}
 								</p>
 
@@ -4756,7 +4756,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 							{ effMetStr === 'rejected' && ( // What: Rejected Note Visibility Check. Why: The "Re-Rolled Away" metric needs its own one-line explanation. How: This renders it only while effMetStr is 'rejected'.
 
 
-								<p className={ cssModObj.ranNotPar }>Total count for the number of times that a { scoPicObj.name } item was rejected using the re-roll button on the Today page.</p> // What: Rank Note Paragraph Element. Why: This metric needs its own one-line explanation. How: This renders fixed copy naming the scoped picker.
+								<p className={ cssModObj.ranNotPar }>Total count for the number of times that a { scoPicObj.name } item was rejected using the “Re-Roll” button on the Today page.</p> // What: Rank Note Paragraph Element. Why: This metric needs its own one-line explanation. How: This renders fixed copy naming the scoped picker.
 
 
 							) }
@@ -4764,7 +4764,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 							{ effMetStr === 'skipped' && ( // What: Skipped Note Visibility Check. Why: The "Skipped" metric needs its own one-line explanation. How: This renders it only while effMetStr is 'skipped'.
 
 
-								<p className={ cssModObj.ranNotPar }>Total count for the number of times that a { scoPicObj.name } item was skipped using the skip button on the Today page.</p> // What: Rank Note Paragraph Element. Why: This metric needs its own one-line explanation. How: This renders fixed copy naming the scoped picker.
+								<p className={ cssModObj.ranNotPar }>Total count for the number of times that a { scoPicObj.name } item was skipped using the “Skip” button on the Today page.</p> // What: Rank Note Paragraph Element. Why: This metric needs its own one-line explanation. How: This renders fixed copy naming the scoped picker.
 
 
 							) }

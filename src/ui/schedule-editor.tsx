@@ -769,7 +769,7 @@ function VisNotCom ( { kinValStr, notIdeStr, staAppObj, tasRcdObj } : VncProTyp 
 		if ( nevShoBoo ) { // What: Dead Configuration Branch. Why: No eligible day ever is worth a red warning rather than the calm advisory below. How: This builds and returns the "never" warning paragraph.
 
 
-			const whyTexEle = <>Reminders items are currently set to <strong>not show on { reaPhrFun( visResObj ) || 'weekends' }</strong></>; // What: Why Text Element. Why: The warning needs to name the specific settings-based reason, falling back to 'weekends' if none resolved. How: This calls reaPhrFun against visResObj.
+			const whyTexEle = <>Reminder items are currently set to <strong>not show on { reaPhrFun( visResObj ) || 'weekends' }</strong></>; // What: Why Text Element. Why: The warning needs to name the specific settings-based reason, falling back to 'weekends' if none resolved. How: This calls reaPhrFun against visResObj.
 
 
 
@@ -1158,7 +1158,7 @@ function SchEdiCom ( { aniExtBoo = false, layVarStr, onPatTasFun, staAppObj, tas
 
 							<span className={ cssModObj.fieLabSpa }>Frequency</span>{ /* What: Field Label Span Element. Why: This is the subsection's own plain label. How: This renders the literal text "Frequency". */ }
 
-							<span className={ cssModObj.fieSubSpa }>shows on the Today page <strong>every { tasRcdObj.interval || 1 } days</strong></span>{ /* What: Field Subtitle Span Element. Why: This is the plain cadence summary; interval has no alternate phrasing to fade between. How: This names tasRcdObj's own interval directly. */ }
+							<span className={ cssModObj.fieSubSpa }>shows on the Today page <strong>{ ( tasRcdObj.interval || 1 ) === 1 ? 'every day' : `every ${ tasRcdObj.interval } days` }</strong></span>{ /* What: Field Subtitle Span Element. Why: This is the plain cadence summary; interval has no alternate phrasing to fade between. How: This names tasRcdObj's own interval directly, or says every day for 1. */ }
 
 
 						</div>
@@ -1167,7 +1167,7 @@ function SchEdiCom ( { aniExtBoo = false, layVarStr, onPatTasFun, staAppObj, tas
 
 						<IntRowCom
 							maxValStr='365'
-							uniLabStr='days'
+							uniLabStr={ ( tasRcdObj.interval || 1 ) === 1 ? 'day' : 'days' } // What: Unit Label Choice. Why: The unit word has to agree with the interval. How: This picks the singular word when the interval reads as 1 and the plural otherwise.
 							value={ tasRcdObj.interval }
 
 							ariLabStr='Interval in days'
