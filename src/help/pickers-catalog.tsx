@@ -82,7 +82,7 @@ const PIC_HEL_ARR : HelIteTyp[] = [ // What: Picker Help Array. Why: This is the
 		selStr : '[data-element-name-hook~="typFilDiv"] [data-element-name-hook~="filPilBut"]',
 		titStr : 'Type Filter',
 
-		bodEle : <>This filters the pickers row below by picker type (Truly Random, Weighted, Dynamic Weighted, Ease Up, Ease Down), independent of the Group filter above with both narrowing the row together.</>
+		bodEle : <>This filters the pickers row below by picker type (Truly Random, Weighted, Dynamic Weighted, Ease Up, Ease Down), independent of the Group filter above, with both narrowing the row together.</>
 
 
 	},

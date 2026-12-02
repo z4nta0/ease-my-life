@@ -976,7 +976,7 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 								key={ conDraObj.active !== false ? ( isaDowBoo ? 'on-down' : 'on' ) : 'off' } // What: Active Summary Key. Why: The summary text changes with both the toggle and the ease-down direction, so either change should re-fade it. How: This keys on active, splitting the active case by isaDowBoo.
 
 								className={` ${ cssModObj.ediSubSpa }   ${ cssModObj.ediSubSpaFade } `}
-							>{ conDraObj.active !== false ? ( isaDowBoo ? <>conditional <strong>is active</strong>, picker will not run until conditional fully discharges</> : <>conditional <strong>is active</strong>; if triggered, the picker will not run for one cycle</> ) : <>conditional is <strong>inactive</strong>, picker will always run</> }</span>{ /* What: Editor Sub Span Element. Why: The user needs a plain-English read of what the current toggle state actually does, which differs for ease-down. How: This re-keys, and so re-fades, whenever the active/direction combination changes, its ediSubSpaFade class playing the fade on each remount. */ }
+							>{ conDraObj.active !== false ? ( isaDowBoo ? <>conditional <strong>is active</strong>; the picker will not run until the conditional fully discharges</> : <>conditional <strong>is active</strong>; if triggered, the picker will not run for one cycle</> ) : <>conditional is <strong>inactive</strong>; the picker will always run</> }</span>{ /* What: Editor Sub Span Element. Why: The user needs a plain-English read of what the current toggle state actually does, which differs for ease-down. How: This re-keys, and so re-fades, whenever the active/direction combination changes, its ediSubSpaFade class playing the fade on each remount. */ }
 
 
 						</div>
