@@ -47,7 +47,7 @@ type SorRowTyp = { actBoo? : boolean | null, booNum? : number | null, couNum? : 
  * Keeps whichever row is currently open for editing from jumping
  * around a live sort: a brand-new row (still being named for the first
  * time, id === newIdeStr) pins to the very top, matching where its own
- * "+ Add" button sits, rather than wherever its still-default values
+ * "Add to X" button sits, rather than wherever its still-default values
  * would otherwise sort it; an existing row being edited freezes at
  * whatever index it already occupied when editing began, instead of
  * chasing its live-typed values through the sort. froRowRef is a ref
@@ -105,7 +105,7 @@ function freEdiFun< T extends { id : string } > ( sorLisArr : T[], opeIdeStr : s
 	if ( !froRowRef.current || froRowRef.current.ideStr !== opeIdeStr ) { // What: Frozen Record Guard. Why: A frozen position must only be computed once per "this row became the open one" session, not recomputed on every render while it stays open. How: This (re)computes froRowRef only when there's no existing record or it belongs to a different row than the currently-open one.
 
 
-		froRowRef.current = { // What: Frozen Record Set. Why: A brand-new row pins to the very top matching its own "+ Add" button, while an existing row freezes at whatever index it already occupied. How: This records the open row's ID plus its own starting index, 0 for a just-created row, livIndNum otherwise.
+		froRowRef.current = { // What: Frozen Record Set. Why: A brand-new row pins to the very top matching its own "Add to X" button, while an existing row freezes at whatever index it already occupied. How: This records the open row's ID plus its own starting index, 0 for a just-created row, livIndNum otherwise.
 
 
 			ideStr : opeIdeStr,                              // What: Identifier String. Why: A later render must be able to tell whether this record still belongs to the open row. How: This stores opeIdeStr.

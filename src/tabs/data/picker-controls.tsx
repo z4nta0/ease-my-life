@@ -21,7 +21,7 @@ import { InfTipCom    } from '../../ui/info-tip.tsx';        // What: Info Tip C
 import { MON_ABB_ARR  } from '../../utils/date.ts';          // What: Month Abbreviation Array. Why: The yearly month selects need a short label per month. How: This is mapped to one option per month.
 import { MON_FUL_ARR  } from '../../utils/date.ts';          // What: Month Full Array. Why: The yearly cadence summary names its month in full. How: This is indexed by anchorMonth minus 1.
 import { motEasFun    } from '../../utils/motion.ts';        // What: Motion Easing Function. Why: Element.animate curves should match the stylesheet. How: This reads a --mot-*-eas token as a CSS easing string.
-import { norGroFun    } from '../../core/pickers.ts';        // What: Normalize Group Function. Why: A newly-typed picker group needs the same tidy-casing rule picker names already use. How: This is called when committing PicConCom's own "+ New Group" inline input.
+import { norGroFun    } from '../../core/pickers.ts';        // What: Normalize Group Function. Why: A newly-typed picker group needs the same tidy-casing rule picker names already use. How: This is called when committing PicConCom's own "New Group" inline input.
 import { ordSufFun    } from '../../utils/date.ts';          // What: Ordinal Suffix Function. Why: Schedule summaries read days as ordinals like 1st or 22nd. How: This is called with the day number.
 import { PIC_NAM_OBJ  } from '../../core/pickers.ts';        // What: Pickers Namespace Object. Why: The "Fill" and "Refill" summary counts items short of the shared full-charge ceiling when the picker has no threshold of its own. How: This reads PIC_NAM_OBJ.THR_VAL_NUM.
 import { redMotFun    } from '../../utils/motion.ts';        // What: Reduced Motion Function. Why: A user who prefers reduced motion shouldn't see the group pills glide. How: This is checked before the pill tween.
@@ -582,8 +582,8 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 	// #region Group Picker
 
-	const [ newGroBoo, setNewGroBoo ] = React.useState( false ); // What: New Group Boolean And Setter. Why: The Group selector's own inline "+ New Group" create mode needs an on/off flag. How: This is flipped true by the "+ New Group" pill and closed by cloGroFun below.
-	const [ pilRetBoo, setPilRetBoo ] = React.useState( false ); // What: Pill Returning Boolean And Setter. Why: The "+ New Group" pill needs to know when it's mid-return-animation after the input closes. How: This is set true by cloGroFun and cleared one p01 duration step later.
+	const [ newGroBoo, setNewGroBoo ] = React.useState( false ); // What: New Group Boolean And Setter. Why: The Group selector's own inline "New Group" create mode needs an on/off flag. How: This is flipped true by the "New Group" pill and closed by cloGroFun below.
+	const [ pilRetBoo, setPilRetBoo ] = React.useState( false ); // What: Pill Returning Boolean And Setter. Why: The "New Group" pill needs to know when it's mid-return-animation after the input closes. How: This is set true by cloGroFun and cleared one p01 duration step later.
 	const [ newGroStr, setNewGroStr ] = React.useState( '' );    // What: New Group String And Setter. Why: The inline input needs its own in-progress text, separate from any real group name. How: This is read on Enter or the checkmark press and normalized into a real group by cmtGroFun.
 
 	const newGroRef = React.useRef< HTMLInputElement | null >( null );      // What: New Group Reference. Why: The inline input must be focused the instant it mounts. How: This is attached to the input's own ref prop and focused by the effect below.
@@ -611,7 +611,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 			pilNodArr.forEach( ( pilCurEle ) => { // What: Pill Animate Loop. Why: Every pill needs its own individual tween, since each may have moved a different distance (or none at all). How: This computes each pill's own delta from prePosMap and plays a matching transform.
 
 
-				const oldXcoNum = prePosMap.get( pilCurEle.dataset.groupPillName! ); // What: Old X-Coordinate Number. Why: This pill's own previous position is keyed by its own group name. How: This looks up the pill's own data-group-pill-name attribute in prePosMap. // What: Non-Null Note. Why: Every group choice pill renders its own data-group-pill-name group name, and the "+ New Group" pill, which has none, is looked up and recorded under the key undefined. How: The ! tells TypeScript the key is set; the one pill without it reads and writes its position under undefined.
+				const oldXcoNum = prePosMap.get( pilCurEle.dataset.groupPillName! ); // What: Old X-Coordinate Number. Why: This pill's own previous position is keyed by its own group name. How: This looks up the pill's own data-group-pill-name attribute in prePosMap. // What: Non-Null Note. Why: Every group choice pill renders its own data-group-pill-name group name, and the "New Group" pill, which has none, is looked up and recorded under the key undefined. How: The ! tells TypeScript the key is set; the one pill without it reads and writes its position under undefined.
 
 
 				if ( oldXcoNum == null ) return; // What: New Pill Guard. Why: A pill with no recorded previous position is brand new and has nothing to tween from. How: This skips straight to the next pill.
@@ -701,7 +701,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 
-	React.useEffect( () => { // What: New Group Focus Effect. Why: The inline "+ New Group" input must be focused the instant it appears, and the growing row must stay scrolled to its own end throughout the unfurl animation. How: This focuses newGroRef and, while newGroBoo is true, re-pins the row's own scrollLeft on every animation frame for 280ms.
+	React.useEffect( () => { // What: New Group Focus Effect. Why: The inline "New Group" input must be focused the instant it appears, and the growing row must stay scrolled to its own end throughout the unfurl animation. How: This focuses newGroRef and, while newGroBoo is true, re-pins the row's own scrollLeft on every animation frame for 280ms.
 
 
 		if ( !newGroBoo || !newGroRef.current ) return; // What: Not Open Guard. Why: There is nothing to focus or pin while the inline input isn't showing. How: This bails out of the effect early whenever newGroBoo is false or the input hasn't mounted yet.
@@ -770,14 +770,14 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 
-	const cloGroFun = () => { // What: Close Group Function. Why: Both a commit and a cancel need the exact same teardown: unmount the input, clear its text, and play the "+ New Group" pill's own return animation. How: This closes newGroBoo, clears newGroStr, and flags pilRetBoo for one p01 duration step.
+	const cloGroFun = () => { // What: Close Group Function. Why: Both a commit and a cancel need the exact same teardown: unmount the input, clear its text, and play the "New Group" pill's own return animation. How: This closes newGroBoo, clears newGroStr, and flags pilRetBoo for one p01 duration step.
 
 
 		setNewGroBoo( false ); // What: New Group Close Call. Why: This unmounts the inline input immediately. How: This sets newGroBoo to false.
 
 		setNewGroStr( '' ); // What: New Group Text Clear. Why: A future reopen should start from an empty input, not leftover text. How: This resets newGroStr to an empty string.
 
-		setPilRetBoo( true ); // What: Pill Returning Start. Why: The "+ New Group" pill needs to visibly animate back in, symmetric with how it vanished on open. How: This flags pilRetBoo true, applying the returning class.
+		setPilRetBoo( true ); // What: Pill Returning Start. Why: The "New Group" pill needs to visibly animate back in, symmetric with how it vanished on open. How: This flags pilRetBoo true, applying the returning class.
 
 		setTimeout( () => setPilRetBoo( false ), durMilFun( 'p01' ) ); // What: Pill Returning End. Why: The returning class only needs to apply for the duration of its own animation. How: This clears pilRetBoo after that animation's own p01 duration step. // Duration Base Plus 1 ~= 209.1ms
 
@@ -961,7 +961,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 						aria-label='Picker group'
 						role='radiogroup'
-					>{ /* What: Group Pill Div Element. Why: This is the actual radiogroup of every existing group plus the inline "+ New Group" control. How: This maps groChoArr to one pill each, then either the inline input or the "+ New Group" pill. */ }
+					>{ /* What: Group Pill Div Element. Why: This is the actual radiogroup of every existing group plus the inline "New Group" control. How: This maps groChoArr to one pill each, then either the inline input or the "New Group" pill. */ }
 
 
 						{ groChoArr.map( ( groCurStr ) => ( // What: Group Choice Map. Why: One pill is needed per existing group choice. How: This maps groChoArr to one radio-role button each, keyed by its own name.
@@ -988,7 +988,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 
-						{ newGroBoo ? ( // What: New Group Mode Check. Why: The inline create control replaces the "+ New Group" pill entirely while active. How: This renders the input+confirm+cancel trio while newGroBoo is true, otherwise the trigger pill.
+						{ newGroBoo ? ( // What: New Group Mode Check. Why: The inline create control replaces the "New Group" pill entirely while active. How: This renders the input+confirm+cancel trio while newGroBoo is true, otherwise the trigger pill.
 
 
 							<span className={ cssModObj.groNewSpa }>{ /* What: Group New Span Element. Why: The inline input and its 2 icon buttons need one wrapper to lay out together. How: This groups the text input with its own confirm and cancel buttons. */ }

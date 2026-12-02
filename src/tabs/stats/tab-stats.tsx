@@ -395,7 +395,7 @@ function relWheFun ( wheIsoStr : string ) : string {
 
 
 
-type RemTotTyp = { couNum : number, namStr : string, typStr : RemKinTyp }; // What: Reminder Total Type. Why: The Completions and Skipped pivots total each reminder under its latest name and type. How: This describes one reminder's running total.
+type RemTotTyp = { couNum : number, namStr : string, typStr : RemKinTyp }; // What: Reminder Total Type. Why: The "Completions" and "Skipped" pivots total each reminder under its latest name and type. How: This describes one reminder's running total.
 
 // #region remTalFun
 
@@ -1812,7 +1812,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 	// #region Rankings
 
-	const picCouMap = React.useMemo( () => { // What: Pick Count Map Memo. Why: The Most Picked/Coldest rankings and the single-picker breakdown all need one shared per-item pick count, joined with its own source split. How: This walks picRowArr once, accumulating a count plus a per-source tally per itemId.
+	const picCouMap = React.useMemo( () => { // What: Pick Count Map Memo. Why: The "Most picked" and "Coldest items" rankings and the single-picker breakdown all need one shared per-item pick count, joined with its own source split. How: This walks picRowArr once, accumulating a count plus a per-source tally per itemId.
 
 
 		const outCouMap = new Map(); // What: Output Count Map. Why: The per-item counts need a fresh accumulator to build up as the loop below runs. How: This starts empty and is filled by the loop.
@@ -2007,7 +2007,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 
-	const actDatArr = React.useMemo( () => [ ...new Set( picRowArr.map( ( rowCurObj ) => rowCurObj.date ) ) ].sort(), [ picRowArr ] ); // What: Active Date Array Memo. Why: The Frequency and Last-picked metrics need the distinct set of days the picker actually ran, in order. How: This deduplicates picRowArr's own date field via a Set, then sorts it. // Picker run days in range (distinct active-pick dates).
+	const actDatArr = React.useMemo( () => [ ...new Set( picRowArr.map( ( rowCurObj ) => rowCurObj.date ) ) ].sort(), [ picRowArr ] ); // What: Active Date Array Memo. Why: The "Frequency" and "Last Picked" metrics need the distinct set of days the picker actually ran, in order. How: This deduplicates picRowArr's own date field via a Set, then sorts it. // Picker run days in range (distinct active-pick dates).
 
 	// #endregion Single-Picker Breakdown Setup
 
@@ -2022,7 +2022,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 
-		if ( !isaPicBoo || easDowBoo ) return outGapMap; // What: Scope Guard. Why: Frequency only applies to a single-picker, non-ease-down scope; an ease-down picker uses Spent instead. How: This returns the still-empty map otherwise.
+		if ( !isaPicBoo || easDowBoo ) return outGapMap; // What: Scope Guard. Why: "Frequency" only applies to a single-picker, non-ease-down scope; an ease-down picker uses "Spent" instead. How: This returns the still-empty map otherwise.
 
 
 
@@ -2403,7 +2403,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 	 * cadDisFun = Cadence Display Function
 	 *
 	 * @summary
-	 * Formats a raw day count for the Frequency and Spent value columns,
+	 * Formats a raw day count for the "Frequency" and "Spent" value columns,
 	 * returning its number and unit word. A daily picker shows daiDayNum
 	 * unchanged, with a singular or plural day word. A cadenced picker always
 	 * shows one forced decimal, so eligible and calendar values line up, and
@@ -2429,7 +2429,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 	 *
 	*/
 
-	const cadDisFun = ( rawDayNum : number, uniModStr : string, daiDayNum : number ) => { // What: Cadence Display Function. Why: The Frequency and Spent value columns need this same conversion, so it's centralized once instead of repeated per metric. How: This converts rawDayNum into cadence periods for a cadenced picker, otherwise passing daiDayNum straight through.
+	const cadDisFun = ( rawDayNum : number, uniModStr : string, daiDayNum : number ) => { // What: Cadence Display Function. Why: The "Frequency" and "Spent" value columns need this same conversion, so it's centralized once instead of repeated per metric. How: This converts rawDayNum into cadence periods for a cadenced picker, otherwise passing daiDayNum straight through.
 
 
 		if ( !isaCadBoo ) return { // What: Daily Return. Why: A daily picker's value needs no period conversion. How: This returns daiDayNum as-is, with a simple singular/plural "day"/"days" word.
@@ -2595,12 +2595,12 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 	// #region Metric Pills
 
-	const freSpeObj = easDowBoo ? { keyStr : 'spent', labStr : 'Spent' } : { keyStr : 'freq', labStr : 'Frequency' }; // What: Frequency Spent Object. Why: An ease-down picker measures Spent in place of Frequency, and pulling this choice out of metPilArr keeps that array's plain rows aligned. How: This picks whichever pill object fits the scoped picker's own mode.
+	const freSpeObj = easDowBoo ? { keyStr : 'spent', labStr : 'Spent' } : { keyStr : 'freq', labStr : 'Frequency' }; // What: Frequency Spent Object. Why: An ease-down picker measures "Spent" in place of "Frequency", and pulling this choice out of metPilArr keeps that array's plain rows aligned. How: This picks whichever pill object fits the scoped picker's own mode.
 
-	const metPilArr = [ // What: Metric Pill Array. Why: This defines the fixed set of pill buttons the Pick breakdown card's own metric row renders. How: This is mapped over in that row's JSX, each entry's own key compared against effMetStr for active-state styling. // Metric pills for the Pick breakdown card (an ease-down picker swaps Frequency for Spent).
+	const metPilArr = [ // What: Metric Pill Array. Why: This defines the fixed set of pill buttons the Pick breakdown card's own metric row renders. How: This is mapped over in that row's JSX, each entry's own key compared against effMetStr for active-state styling. // Metric pills for the Pick breakdown card (an ease-down picker swaps "Frequency" for "Spent").
 
 
-		{ keyStr : 'count',    labStr : 'Count'          }, // What: Count Pill Object. Why: Count is the default metric. How: This labels the plain pick-count pill.
+		{ keyStr : 'count',    labStr : 'Count'          }, // What: Count Pill Object. Why: "Count" is the default metric. How: This labels the plain pick-count pill.
 		freSpeObj,                                          // What: Frequency Spent Object. Why: The "Frequency" or "Spent" pill sits second in the row. How: This places freSpeObj's own chosen pill object here.
 		{ keyStr : 'last',     labStr : 'Last Picked'    }, // What: Last Picked Pill Object. Why: Recency is its own metric. How: This labels the days-since pill.
 		{ keyStr : 'auto',     labStr : 'Auto'           }, // What: Auto Pill Object. Why: Auto-generated picks are their own metric. How: This labels the auto-count pill.
@@ -2701,7 +2701,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 
-		return [ ...remTotMap.values() ].sort( ( remOneObj, remTwoObj ) => sorDirNum * ( remOneObj.couNum - remTwoObj.couNum ) || remOneObj.namStr.localeCompare( remTwoObj.namStr ) ); // What: Completion Totals Return. Why: This is the finished, sorted per-reminder completion list the Completions pivot renders. How: This sorts the grouped totals by couNum, tie-breaking alphabetically.
+		return [ ...remTotMap.values() ].sort( ( remOneObj, remTwoObj ) => sorDirNum * ( remOneObj.couNum - remTwoObj.couNum ) || remOneObj.namStr.localeCompare( remTwoObj.namStr ) ); // What: Completion Totals Return. Why: This is the finished, sorted per-reminder completion list the "Completions" pivot renders. How: This sorts the grouped totals by couNum, tie-breaking alphabetically.
 
 
 	}, [ isaRemBoo, remRowArr, remSorStr ] ); // What: Memo Dependency Array. Why: This list only ever needs rebuilding when the Reminders-scope flag, the underlying rows, or the sort direction changes. How: Each feeds one part of the grouping/sorting above.
@@ -2744,21 +2744,21 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 
-		return [ ...remTotMap.values() ].sort( ( remOneObj, remTwoObj ) => sorDirNum * ( remOneObj.couNum - remTwoObj.couNum ) || remOneObj.namStr.localeCompare( remTwoObj.namStr ) ); // What: Skip Totals Return. Why: This is the finished, sorted per-reminder skip list the Skipped pivot renders. How: This sorts the grouped totals by couNum, tie-breaking alphabetically.
+		return [ ...remTotMap.values() ].sort( ( remOneObj, remTwoObj ) => sorDirNum * ( remOneObj.couNum - remTwoObj.couNum ) || remOneObj.namStr.localeCompare( remTwoObj.namStr ) ); // What: Skip Totals Return. Why: This is the finished, sorted per-reminder skip list the "Skipped" pivot renders. How: This sorts the grouped totals by couNum, tie-breaking alphabetically.
 
 
 	}, [ cutIsoStr, enaTypArr, hidTasSet, isaRemBoo, remSorStr, staAppObj.reminderSkipLog ] ); // What: Memo Dependency Array. Why: This list only ever needs rebuilding when the Reminders-scope flag, the raw skip log, the enabled types, the range cutoff, the sort direction, or the hidden-task set changes. How: Each feeds one part of the filter/grouping/sorting above.
 
 
 
-	const remLatArr = React.useMemo( () => { // What: Reminder Latest Array Memo. Why: The "Recent" metric pivot needs the raw completion event log, not a grouped total, sorted by the shared direction toggle. How: This sorts a copy of remRowArr by completedAt, applying remSorStr's own direction. // "Recent" is the chronological completion event log (one row per check-off), sorted by the shared sort direction: desc = newest first. Completions/Skipped are per-reminder aggregate counts: desc = highest first.
+	const remLatArr = React.useMemo( () => { // What: Reminder Latest Array Memo. Why: The "Recent" metric pivot needs the raw completion event log, not a grouped total, sorted by the shared direction toggle. How: This sorts a copy of remRowArr by completedAt, applying remSorStr's own direction. // "Recent" is the chronological completion event log (one row per check-off), sorted by the shared sort direction: desc = newest first. "Completions" and "Skipped" are per-reminder aggregate counts: desc = highest first.
 
 
 		const sorDirNum = remSorStr === 'desc' ? -1 : 1; // What: Sort Direction Number. Why: The sort below needs a plain +1/-1 multiplier instead of re-checking the string per comparison. How: This is -1 for descending, 1 for ascending.
 
 
 
-		return remRowArr.slice().sort( ( rowOneObj, rowTwoObj ) => ( rowOneObj.completedAt < rowTwoObj.completedAt ? -1 : rowOneObj.completedAt > rowTwoObj.completedAt ? 1 : 0 ) * sorDirNum ).map( ( rowCurObj ) => ( { ideStr : rowCurObj.rowId, namStr : rowCurObj.name, timStr : rowCurObj.completedAt, typStr : rowCurObj.type } ) ); // What: Recent Sort Return. Why: The Recent pivot lists raw completion events in the chosen direction, under the same field names as the Completions/Skipped totals it shares a renderer with. How: This sorts a copy of remRowArr by completedAt, flipped by sorDirNum, then copies each row's saved fields into ideStr/namStr/timStr/typStr.
+		return remRowArr.slice().sort( ( rowOneObj, rowTwoObj ) => ( rowOneObj.completedAt < rowTwoObj.completedAt ? -1 : rowOneObj.completedAt > rowTwoObj.completedAt ? 1 : 0 ) * sorDirNum ).map( ( rowCurObj ) => ( { ideStr : rowCurObj.rowId, namStr : rowCurObj.name, timStr : rowCurObj.completedAt, typStr : rowCurObj.type } ) ); // What: Recent Sort Return. Why: The "Recent" pivot lists raw completion events in the chosen direction, under the same field names as the "Completions" and "Skipped" totals it shares a renderer with. How: This sorts a copy of remRowArr by completedAt, flipped by sorDirNum, then copies each row's saved fields into ideStr/namStr/timStr/typStr.
 
 
 	}, [ remRowArr, remSorStr ] ); // What: Memo Dependency Array. Why: This only ever needs resorting when the underlying reminder rows or the sort direction changes. How: Both feed the sort comparator above.

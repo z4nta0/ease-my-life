@@ -605,7 +605,7 @@ type GtcProTyp = { actIdeStr : string, actStoObj : ActStoTyp, onBacTouFun? : ( c
  *   scrollable end of such a row would otherwise never actually come into
  *   view). This is a native scrollIntoView({ inline : 'end' }) run at the
  *   start of each briTarFun call, once the target is found. It is not
- *   currently used by any step (the picker mini-tour's own "+Add" step used to
+ *   currently used by any step (the picker mini-tour's own "Add New Picker" step used to
  *   need this, see buiNewFun's own comment in onboarding/picker-tours.tsx for
  *   why moving that tab to the front of its strip retired it), but the flag
  *   itself stays generic for the next horizontally-scrolling row a step needs

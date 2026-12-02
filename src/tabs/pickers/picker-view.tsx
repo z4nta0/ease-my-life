@@ -111,7 +111,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 	const disIteBoo = isaTouBoo && touBusObj.touIdeStr === 'page-explore_pickers' && touBusObj.touSteNum === 8;                         // What: Disable Item Boolean. Why: Step 9 ("Picker Items") highlights the pool's per-item "Send to Today"/"Edit"/"Delete" buttons but explicitly doesn't want any of them actually usable from there, since narrating what they do is the point, not inviting the user to act on a disposable tutorial picker's real items. How: This gates on the exact tour ID and step that step is shown at.
 	const disEdiBoo = disIteBoo || ( isaTouBoo && touBusObj.touIdeStr === 'appfeature-feat_manual_pick' && touBusObj.touSteNum === 4 ); // What: Disable Edit Boolean. Why: App Features' own "Make your first manual pick" tour reaches this same pool at its own Step 5 (index 4), but unlike the page tour above, "Send to Today" should stay genuinely usable there (real data, a second valid way to land a pick besides Manual Generation), only "Edit"/"Delete" stay narrated-not-usable. How: This deliberately only gates the pooEdiBut/pooDelBut buttons below, not pooSenBut's own disabled prop (still disIteBoo alone, naturally unaffected/enabled during this tour).
 	const higSenBoo = isaTouBoo && touBusObj.touIdeStr === 'appfeature-feat_manual_pick' && touBusObj.touSteNum === 4;                  // What: Highlight Send Boolean. Why: The same fading-outline pulse (here pooSenBut--tour) tab-data.tsx's own Edit Item tour uses on its own per-element targets draws the eye to the still-genuinely-usable "Send to Today" buttons specifically, not just the whole pooIteDiv box the step's own coach already frames. How: This is only ever applied to the real, enabled button below, since disIteBoo is false here and this never touches the sent or disabled Send branches.
-	const disAddBoo = isaTouBoo && touBusObj.touIdeStr === 'page-explore_pickers' && touBusObj.touSteNum === 9;                         // What: Disable Add Boolean. Why: Step 10 ("Add Picker Item") highlights "+ Add Item" but explicitly doesn't want the user opening the real create-item form from a disposable tutorial picker. How: This gates on the exact tour ID and step that step is shown at.
+	const disAddBoo = isaTouBoo && touBusObj.touIdeStr === 'page-explore_pickers' && touBusObj.touSteNum === 9;                         // What: Disable Add Boolean. Why: Step 10 ("Add Picker Item") highlights "Add Item" but explicitly doesn't want the user opening the real create-item form from a disposable tutorial picker. How: This gates on the exact tour ID and step that step is shown at.
 
 	// #endregion Tour Gating
 
@@ -496,7 +496,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 	// #region Item Editor
 
-	const [ ediIteStr, setEdiIteStr ] = React.useState< string | null >( null ); // What: Editing Item String And Setter. Why: An existing pool item's own edit slot reuses the exact same below-the-list interface as "+ Add Item", just populated from a real item and wired to the real actions instead of a draft. How: This holds the ID of whichever existing item currently has its editor open, or null.
+	const [ ediIteStr, setEdiIteStr ] = React.useState< string | null >( null ); // What: Editing Item String And Setter. Why: An existing pool item's own edit slot reuses the exact same below-the-list interface as "Add Item", just populated from a real item and wired to the real actions instead of a draft. How: This holds the ID of whichever existing item currently has its editor open, or null.
 	const [ ediCloBoo, setEdiCloBoo ] = React.useState( false );                 // What: Editing Closing Boolean And Setter. Why: Closing an existing item's editor needs its own out-animation before it's actually torn down. How: This is flipped true to start that animation and consumed by the editor's onCloEndFun handler below.
 
 	const ediOpeObj = ediIteStr && !ediCloBoo ? staAppObj.items.find( ( iteCurObj ) => iteCurObj.id === ediIteStr ) || null : null; // What: Editing Open Object. Why: Only an editor that's open, not one playing its closing animation, has a draft. How: This looks up the edited item while the editor is open and not closing, else null.
@@ -660,7 +660,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 
 
-		if ( newDraObj ) { // What: New Draft Open Branch. Why: A new-item draft is in progress and must be closed (without saving) instead of silently no-oping, since the reverse never needs this: the "+ Add Item" button that starts a new draft isn't rendered while an existing item's edit form is open. How: This stages tarIdeStr and starts the draft's own closing animation.
+		if ( newDraObj ) { // What: New Draft Open Branch. Why: A new-item draft is in progress and must be closed (without saving) instead of silently no-oping, since the reverse never needs this: the "Add Item" button that starts a new draft isn't rendered while an existing item's edit form is open. How: This stages tarIdeStr and starts the draft's own closing animation.
 
 
 			penEdiRef.current = tarIdeStr; // What: Stage Reopen Call. Why: The requested edit must still open once the draft finishes closing. How: This stores tarIdeStr for opePenFun to pick up once the draft's onCloEndFun runs.
@@ -1376,7 +1376,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 					className={ cssModObj.pooIteDiv }
 
 					data-element-name-hook='pooIteDiv'
-				>{ /* What: Pool Items Div Element. Why: The pool's own header and its list of rows need one shared box the tour can highlight together. How: This wraps pooHeaDiv and pooLisDiv. */ }{ /* What: Pool Items Wrap Design Note. Why: This wrapper is purely structural, letting the Pickers page tour highlight the header + item list as one combined box without also catching "+ Add Item" below (a step of its own, see iteAddDiv further down). How: This mirrors picPooDiv's own flex/gap so wrapping these two doesn't change their spacing. Its data-element-name-hook is read by the tours, help mode, and the test suites. */ }
+				>{ /* What: Pool Items Div Element. Why: The pool's own header and its list of rows need one shared box the tour can highlight together. How: This wraps pooHeaDiv and pooLisDiv. */ }{ /* What: Pool Items Wrap Design Note. Why: This wrapper is purely structural, letting the Pickers page tour highlight the header + item list as one combined box without also catching "Add Item" below (a step of its own, see iteAddDiv further down). How: This mirrors picPooDiv's own flex/gap so wrapping these two doesn't change their spacing. Its data-element-name-hook is read by the tours, help mode, and the test suites. */ }
 
 
 					<div className={ cssModObj.pooHeaDiv }>{ /* What: Pool Header Div Element. Why: The eligible-count kicker and the drift-toggle link sit on one row. How: This wraps those two pieces. */ }
@@ -1767,7 +1767,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 					className={ cssModObj.iteAddDiv }
 
 					data-element-name-hook='iteAddDiv'
-				>{ /* What: Item Add Div Element. Why: The new-item form, the existing-item editor, and the plain "+ Add Item" button all share this one below-the-list slot. How: This wraps whichever of those three the IIFE below currently resolves to. Its data-element-name-hook is read by the tours. */ }
+				>{ /* What: Item Add Div Element. Why: The new-item form, the existing-item editor, and the plain "Add Item" button all share this one below-the-list slot. How: This wraps whichever of those three the IIFE below currently resolves to. Its data-element-name-hook is read by the tours. */ }
 
 
 					{ ( () => { // What: Add Item Slot Render. Why: Exactly one of three things belongs in this slot at a time (an open existing-item editor, an open new-item draft editor, or the plain add button), and that choice is easier to express as a small function than as a nested ternary. How: This checks ediIteStr first, then newDraObj, falling back to the plain button.
@@ -1829,7 +1829,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 						const newIteObj = newDraObj; // What: New Item Object. Why: The branch below needs a stable local alias to check and render from. How: This is just newDraObj, read once for this render.
 
 
-						if ( !newIteObj ) return ( // What: No Draft Branch. Why: When neither an existing edit nor a new draft is open, the plain add button belongs in this slot. How: This returns the "+ Add Item" button directly.
+						if ( !newIteObj ) return ( // What: No Draft Branch. Why: When neither an existing edit nor a new draft is open, the plain add button belongs in this slot. How: This returns the "Add Item" button directly.
 
 
 							<button

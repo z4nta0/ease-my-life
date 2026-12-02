@@ -369,7 +369,7 @@ const GRO_STE_OBJ = { // What: Group Step Object. Why: This step highlights the 
  * unanimatably, before buiAddFun's own tour effect ever runs (confirmed live:
  * appConMai's scrollTop dropped from roughly 2,960 to 1,060 within 50ms of the
  * click, with zero scroll calls of ours in between). By the time buiAddFun's
- * own briTarFun checks, the "+ Add Item" target is usually already sitting
+ * own briTarFun checks, the "Add Item" target is usually already sitting
  * wherever that clamp landed, so no scroll fires and the whole transition
  * reads as an unexplained jump instead of the tour visibly navigating there.
  * Resetting to the top here, before the native click's own handler swaps the
@@ -580,7 +580,7 @@ const WEI_STE_OBJ = { // What: Weight Step Object. Why: This step highlights the
  * buiAddFun = Build Add Function
  *
  * @summary
- * Highlights the "+ Add Item" button on the now-showing Items sub-step
+ * Highlights the "Add Item" button on the now-showing Items sub-step
  * (reached via ITE_STE_OBJ's own click), iteAddBut. runFun() stages the
  * item's own name (and, if this sample overrides them, its Soonest/Latest days
  * too, see pkr_ob_monthly's own sooNum/latNum) on the bus, the same timing
@@ -602,14 +602,14 @@ const WEI_STE_OBJ = { // What: Weight Step Object. Why: This step highlights the
  *
 */
 
-const buiAddFun = ( picIdeStr : string ) : TouSteTyp => ({ // What: Build Add Function. Why: This builds the step that highlights the real "+ Add Item" button and stages this item's own prefill data. How: This returns a step object whose runFun() publishes picCopObj's own item fields onto the shared bus.
+const buiAddFun = ( picIdeStr : string ) : TouSteTyp => ({ // What: Build Add Function. Why: This builds the step that highlights the real "Add Item" button and stages this item's own prefill data. How: This returns a step object whose runFun() publishes picCopObj's own item fields onto the shared bus.
 
 
 	bacBoo : true,                                    // What: Back Boolean. Why: The user should always be able to return to the previous, "Add Items" step. How: GuiTouCom shows its own "Back" button whenever this is true.
 	cirBoo : true,                                    // What: Click-Is-Required Boolean. Why: The click itself is the thing being taught, not just a gate. How: GuiTouCom disables "Next" and only advances once the real target is clicked.
 	priStr : 'Next',                                  // What: Primary String. Why: This step's own coach card needs a label for its main action button. How: GuiTouCom renders this as the button's own visible text.
 	resBoo : false,                                   // What: Resumable Boolean. Why: This step's own target only exists because earlier clicks already opened the form and its Items sub-step, which a reload does not survive. How: GuiTouCom's own resume-persist effect never checkpoints a step whose resBoo is false.
-	selStr : '[data-element-name-hook~="iteAddBut"]', // What: Selector String. Why: This step highlights the real "+ Add Item" button. How: GuiTouCom spotlights whatever this selector matches.
+	selStr : '[data-element-name-hook~="iteAddBut"]', // What: Selector String. Why: This step highlights the real "Add Item" button. How: GuiTouCom spotlights whatever this selector matches.
 	tabStr : 'picker',                                // What: Tab String. Why: GuiTouCom needs to know which app tab this step's own target lives on. How: This is read by GuiTouCom's own tab-sync effect.
 	titStr : 'Add an item to the picker’s list',      // What: Title String. Why: This step's own coach card needs a heading naming what it does. How: GuiTouCom renders this as the step's own heading text.
 
@@ -791,7 +791,7 @@ const buiNamFun = ( picIdeStr : string ) : TouSteTyp => ({ // What: Build Name F
  * buiNewFun = Build New Function
  *
  * @summary
- * Lands at the top of the Pickers page (sttBoo) and highlights the real "+ Add
+ * Lands at the top of the Pickers page (sttBoo) and highlights the real "Add
  * New Picker" tab, cirBoo again, the same teaching-the-real-interface pattern
  * as NAV_STE_OBJ above. runFun() publishes the sample's own data as the
  * emlTouObj bus's prefill, timed so the real click (which natively opens the
@@ -799,13 +799,13 @@ const buiNamFun = ( picIdeStr : string ) : TouSteTyp => ({ // What: Build Name F
  * PicForCom with it already applied. See the design-rationale comment on
  * PicTouCom below for why this specific ordering matters.
  *
- * "+Add" is the first tab in the strip (tab-picker.tsx), not the last; no
- * rhsBoo is needed here. It used to sit last, which broke a Replay Tour once
- * enough real pickers accumulated to push it off the scrollable end with no
- * horizontal-scroll handling anywhere to reveal it (briTarFun's own scroll
- * math is vertical-only). Moving it to the front of the strip (users had
- * trouble finding it there at all) fixed that same problem for real usage too,
- * not just this tour.
+ * "Add New Picker" is the first tab in the strip (tab-picker.tsx), not the
+ * last; no rhsBoo is needed here. It used to sit last, which broke a Replay
+ * Tour once enough real pickers accumulated to push it off the scrollable end
+ * with no horizontal-scroll handling anywhere to reveal it (briTarFun's own
+ * scroll math is vertical-only). Moving it to the front of the strip (users
+ * had trouble finding it there at all) fixed that same problem for real usage
+ * too, not just this tour.
  *
  * exiIdeStr/samIdeStr let a finished-before run of this same tour update its
  * own already-created picker in place (via addPicFun's own replaceId) instead
@@ -827,13 +827,13 @@ const buiNamFun = ( picIdeStr : string ) : TouSteTyp => ({ // What: Build Name F
  *
 */
 
-const buiNewFun = ( picIdeStr : string, staAppObj : StaAppTyp ) : TouSteTyp => ({ // What: Build New Function. Why: This builds Step 2, the step that highlights the real "+ Add New Picker" tab and stages this sample's own prefill data. How: This returns a step object whose runFun() publishes picIdeStr's own template onto the shared bus before the real click opens the create-picker form.
+const buiNewFun = ( picIdeStr : string, staAppObj : StaAppTyp ) : TouSteTyp => ({ // What: Build New Function. Why: This builds Step 2, the step that highlights the real "Add New Picker" tab and stages this sample's own prefill data. How: This returns a step object whose runFun() publishes picIdeStr's own template onto the shared bus before the real click opens the create-picker form.
 
 
 	bacBoo : true,                                                                                // What: Back Boolean. Why: The user should always be able to return to the previous, Pickers-nav step. How: GuiTouCom shows its own "Back" button whenever this is true.
 	cirBoo : true,                                                                                // What: Click-Is-Required Boolean. Why: The click itself is the thing being taught, not just a gate. How: GuiTouCom disables "Next" and only advances once the real target is clicked.
 	priStr : 'Next',                                                                              // What: Primary String. Why: This step's own coach card needs a label for its main action button. How: GuiTouCom renders this as the button's own visible text.
-	selStr : ':is([data-element-name-hook~="picAddBut"], [data-element-name-hook~="picAddSpa"])', // What: Selector String. Why: This step highlights the real "+ Add New Picker" tab. How: GuiTouCom spotlights whatever this selector matches.
+	selStr : ':is([data-element-name-hook~="picAddBut"], [data-element-name-hook~="picAddSpa"])', // What: Selector String. Why: This step highlights the real "Add New Picker" tab. How: GuiTouCom spotlights whatever this selector matches.
 	sttBoo : true,                                                                                // What: Scroll-To-Top Boolean. Why: This step's own target sits at the top of the Pickers page. How: GuiTouCom scrolls all the way to 0 for this step instead of just nudging the target into view.
 	tabStr : 'picker',                                                                            // What: Tab String. Why: GuiTouCom needs to know which app tab this step's own target lives on. How: This is read by GuiTouCom's own tab-sync effect.
 	titStr : 'Create a new picker',                                                               // What: Title String. Why: This step's own coach card needs a heading naming what it does. How: GuiTouCom renders this as the step's own heading text.
@@ -937,7 +937,7 @@ type PucProTyp = { actIdeStr : string, actStoObj : ActStoTyp, onCloTouFun : () =
  * actIdeStr/selTabFun are therefore the real app-wide ones, not stubs.
  *
  * Why buiNewFun's own runFun() is where the prefill gets published: it fires
- * in the click guard's own capture-phase handling of the "+ Add New Picker"
+ * in the click guard's own capture-phase handling of the "Add New Picker"
  * click, before the button's own bubble-phase onClick opens the form, so
  * PicForCom mounts with the sample's data already on the bus as its
  * iniForObj.
@@ -1074,12 +1074,12 @@ function PicTouCom ( { actIdeStr, actStoObj, onCloTouFun, picIdeStr, selTabFun, 
 
 
 		NAV_STE_OBJ,                                                                // What: Nav Step Object. Why: This is every picker tutorial's own shared Step 1, highlighting the real Pickers nav button. How: This is inserted as steObjArr's own first entry.
-		buiNewFun( picIdeStr, staAppObj ),                                          // What: Build New Function Call. Why: This is Step 2, highlighting the real "+ Add New Picker" tab and staging this sample's own prefill data. How: This calls buiNewFun with picIdeStr and staAppObj.
+		buiNewFun( picIdeStr, staAppObj ),                                          // What: Build New Function Call. Why: This is Step 2, highlighting the real "Add New Picker" tab and staging this sample's own prefill data. How: This calls buiNewFun with picIdeStr and staAppObj.
 		NAM_STE_OBJ,                                                                // What: Name Step Object. Why: This step highlights the create-picker form's own Name field. How: This is inserted as steObjArr's own next entry.
 		GRO_STE_OBJ,                                                                // What: Group Step Object. Why: This step highlights the create-picker form's own Group field. How: This is inserted as steObjArr's own next entry.
 		buiModFun( picIdeStr ),                                                     // What: Build Mode Function Call. Why: This step highlights only this sample's own mode option. How: This calls buiModFun with picIdeStr.
 		ITE_STE_OBJ,                                                                // What: Items Step Object. Why: This step highlights the "Add Items" button that advances the form to its Items sub-step. How: This is inserted as steObjArr's own next entry.
-		buiAddFun( picIdeStr ),                                                     // What: Build Add Function Call. Why: This step highlights the real "+ Add Item" button and stages this item's own prefill data. How: This calls buiAddFun with picIdeStr.
+		buiAddFun( picIdeStr ),                                                     // What: Build Add Function Call. Why: This step highlights the real "Add Item" button and stages this item's own prefill data. How: This calls buiAddFun with picIdeStr.
 		buiNamFun( picIdeStr ),                                                     // What: Build Name Function Call. Why: This step highlights the item editor's own name input. How: This calls buiNamFun with picIdeStr.
 		...( isaEasBoo ? [ buiSooFun( picIdeStr ), buiLatFun( picIdeStr ) ] : [] ), // What: Ease Steps Spread. Why: The Soonest/Latest steps only apply to Ease Up/Ease Down samples. How: This spreads in buiSooFun's/buiLatFun's own step objects when isaEasBoo is true, otherwise an empty array.
 		...( useWeiBoo ? [ WEI_STE_OBJ ] : [] ),                                    // What: Weight Step Spread. Why: The Weight step only applies to Weighted/Dynamic samples. How: This spreads in WEI_STE_OBJ when useWeiBoo is true, otherwise an empty array.
@@ -1105,7 +1105,7 @@ function PicTouCom ( { actIdeStr, actStoObj, onCloTouFun, picIdeStr, selTabFun, 
 			steObjArr={ steObjArr }
 			touIdeStr={ `picker-${ picIdeStr }` }
 
-			onBacTouFun={ ( tarSteNum ) => { // What: On Back Tour Function. Why: Back from buiAddFun's own step (index 6, the Items sub-step's "+ Add Item" button) to ITE_STE_OBJ's own step (index 5, "Add Items") needs the form pushed back to its Details sub-step first; unlike the Reminders tours' own "+" button, the forNexBut hook's own click is a one-way step change inside PicForCom, not a toggle, so without this ITE_STE_OBJ's own target stays gone (the form is still showing Items) and the tour has nothing to highlight. How: This branches on tarSteNum, clicking the real DOM control that reverses whichever one-way transition the tour is backing out of.
+			onBacTouFun={ ( tarSteNum ) => { // What: On Back Tour Function. Why: Back from buiAddFun's own step (index 6, the Items sub-step's "Add Item" button) to ITE_STE_OBJ's own step (index 5, "Add Items") needs the form pushed back to its Details sub-step first; unlike the Reminders tours' own "+" button, the forNexBut hook's own click is a one-way step change inside PicForCom, not a toggle, so without this ITE_STE_OBJ's own target stays gone (the form is still showing Items) and the tour has nothing to highlight. How: This branches on tarSteNum, clicking the real DOM control that reverses whichever one-way transition the tour is backing out of.
 
 
 				if ( tarSteNum === 5 ) { // What: Details Step Back Check. Why: Reversing buiAddFun's own step needs the form pushed back to Details. How: This clicks the form's own "Details" step-indicator tab, the only way to reverse this from outside the form, which owns that step state locally.
@@ -1119,7 +1119,7 @@ function PicTouCom ( { actIdeStr, actStoObj, onCloTouFun, picIdeStr, selTabFun, 
 
 				}
 
-				else if ( tarSteNum === 6 ) { // What: Item Editor Cancel Check. Why: Backing from buiNamFun's own step to buiAddFun's own step must close the inline item editor that buiAddFun's click opened, which is also a one-way transition (no toggle); "Cancel" is the only real-DOM way to close it back to the bare "+ Add Item" button from outside. How: This clicks the item editor's own "Cancel" button, same reasoning as the tarSteNum === 5 branch above.
+				else if ( tarSteNum === 6 ) { // What: Item Editor Cancel Check. Why: Backing from buiNamFun's own step to buiAddFun's own step must close the inline item editor that buiAddFun's click opened, which is also a one-way transition (no toggle); "Cancel" is the only real-DOM way to close it back to the bare "Add Item" button from outside. How: This clicks the item editor's own "Cancel" button, same reasoning as the tarSteNum === 5 branch above.
 
 
 					const canButEle = document.querySelector< HTMLElement >( '[data-element-name-hook~="iteCanBut"]' ); // What: Cancel Button Element. Why: This is the real control that closes the inline item editor back to buiAddFun's own step. How: This looks it up fresh, since it may not exist outside an open item editor.

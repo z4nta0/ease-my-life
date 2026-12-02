@@ -5,8 +5,8 @@
  * style-radio.module.css = Style Radio Module
  *
  * @summary
- * Styles for StyRadCom, the radio list behind Appearance's Picker animation
- * and Completion celebration pickers. It reuses the look of the Data tab's
+ * Styles for StyRadCom, the radio list behind Appearance's "Picker animation"
+ * and "Completion celebration" pickers. It reuses the look of the Data tab's
  * picker-mode selector: full-bleed rows split by dividers, each with a dot,
  * a name, and an optional "Preview" button. The selected row gets an accent
  * tint and left bar, and its hint glides open on a slow grid-row transition

@@ -161,7 +161,7 @@ const expStaFun = ( staAppObj : StaAppTyp, todIsoStr : string, ranDayNum : numbe
 
 	// #region Item Counts
 
-	const iteCouMap = new Map< string, { couNum : number, namStr : string } >(); // What: Item Count Map. Why: Most picked counts rows per item, in first-seen order. How: This tallies each item's rows and keeps its latest name.
+	const iteCouMap = new Map< string, { couNum : number, namStr : string } >(); // What: Item Count Map. Why: The "Most picked" card counts rows per item, in first-seen order. How: This tallies each item's rows and keeps its latest name.
 
 
 	for ( const logRowObj of picRowArr ) { // What: Item Count Loop. Why: Each row counts for its item. How: This raises the item's count and records its name.
