@@ -386,7 +386,7 @@ function relWheFun ( wheIsoStr : string ) : string {
 
 
 
-	return wheDatObj.toLocaleDateString( 'en-US', { day : 'numeric', month : 'short', weekday : 'short' } ); // What: Short Label Return. Why: The Reminders breakdown's Recent rows and the Reminders summary's rows each need one compact, consistently-shaped date label. How: This formats wheDatObj as "weekday, month day" using the locale formatter.
+	return wheDatObj.toLocaleDateString( 'en-US', { day : 'numeric', month : 'short', weekday : 'short' } ); // What: Short Label Return. Why: The Reminders breakdown's "Recent" rows and the Reminders summary's rows each need one compact, consistently-shaped date label. How: This formats wheDatObj as "weekday, month day" using the locale formatter.
 
 
 }
@@ -937,7 +937,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 	const [ ranValStr, setRanValStr ] = React.useState( 'all' );                 // What: Range Value String And Setter. Why: Every card on the page needs the same active lookback window. How: This is resolved into ranDefObj/cutIsoStr below and written by the Range filter row.
 	const [ sorDirStr, setSorDirStr ] = React.useState( 'desc' );                // What: Sort Direction String And Setter. Why: The Pick breakdown list needs one shared High-to-Low/Low-to-High toggle regardless of which metric is active. How: This is applied inside the breLisArr sort below and flipped by the card's own sort button. // Shared sort direction for the single-picker "Pick breakdown" list, used by every metric pill it can show.
 	const [ metKeyStr, setMetKeyStr ] = React.useState( 'count' );               // What: Metric Key String And Setter. Why: The Pick breakdown card pivots its whole displayed value and sort on this one selection. How: This is read by effMetStr below and written by the breMetDiv pill row. // Which per-item metric the Pick breakdown shows: count | freq | last | auto | manual | rejected | skipped (and 'spent' substitutes for 'freq' on an ease-down picker).
-	const [ lasModStr, setLasModStr ] = React.useState( 'calendar' );            // What: Last Mode String And Setter. Why: "Last picked" can be read either in literal calendar days or in the picker's own eligible run-days. How: This is read wherever lasForFun formats a lasNum value. // Unit for the "Last picked" metric: calendar days vs. the picker's own eligible (run) days, toggled inline in that metric's own explanation.
+	const [ lasModStr, setLasModStr ] = React.useState( 'calendar' );            // What: Last Mode String And Setter. Why: "Last Picked" can be read either in literal calendar days or in the picker's own eligible run-days. How: This is read wherever lasForFun formats a lasNum value. // Unit for the "Last Picked" metric: calendar days vs. the picker's own eligible (run) days, toggled inline in that metric's own explanation.
 	const [ freModStr, setFreModStr ] = React.useState( 'eligible' );            // What: Frequency Mode String And Setter. Why: "Frequency" can be read either in literal calendar days or in the picker's own eligible run-days. How: This selects which of freGapMap's two gap values (calNum/eliNum) is shown. // Same calendar/eligible toggle for the "Frequency" metric's own average gap.
 	const [ speModStr, setSpeModStr ] = React.useState( 'eligible' );            // What: Spent Mode String And Setter. Why: "Spent" can likewise be read in calendar days or the picker's own eligible run-days. How: This selects which of speGapMap's two values (calNum/eliNum) is shown. // And for the ease-down "Spent" metric.
 	const [ couModStr, setCouModStr ] = React.useState( 'total' );               // What: Count Mode String And Setter. Why: The "Count" metric's own percentage column can read against either the whole picker's total or just this item's own eligible window. How: This is read inside the breLisArr JSX where the "Count" metric's percent/fraction is rendered. // Count denominator mode: 'total' (share of all picks, sums to 100%) vs. 'eligible' (share of picks made while the item was active).
@@ -1374,7 +1374,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 
-	const preFilRef = React.useRef( { staGroStr, typFilStr } ); // What: Previous Filter Reference. Why: The repair effect below needs to remember the last-seen filter pair across renders to detect an actual change. How: This starts at the current filter pair and is updated by the effect below on every run. // Keep scoValStr coherent with the Group + Type filters: within a specific group or type, All isn't offered, and within a specific type, Conditionals/Reminders aren't offered either, so if the current scope isn't one of the filtered pickers, fall back to the first one, alphabetically, matching the Show row. Also jumps whenever either filter itself just changed, not only once the old scope happens to fall out of view (e.g. switching between two groups that both happen to contain the same picker used to leave the view stranded there instead of jumping to the new filter's own first card).
+	const preFilRef = React.useRef( { staGroStr, typFilStr } ); // What: Previous Filter Reference. Why: The repair effect below needs to remember the last-seen filter pair across renders to detect an actual change. How: This starts at the current filter pair and is updated by the effect below on every run. // Keep scoValStr coherent with the Group + Type filters: within a specific group or type, "All" isn't offered, and within a specific type, Conditionals/Reminders aren't offered either, so if the current scope isn't one of the filtered pickers, fall back to the first one, alphabetically, matching the Show row. Also jumps whenever either filter itself just changed, not only once the old scope happens to fall out of view (e.g. switching between two groups that both happen to contain the same picker used to leave the view stranded there instead of jumping to the new filter's own first card).
 
 
 
@@ -2198,7 +2198,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 
-	const lasPicMap = React.useMemo( () => { // What: Last Pick Map Memo. Why: The "Last Picked" metric needs each item's own most recent active-pick date. How: This walks picRowArr once, keeping only the latest date seen per item. // Most-recent active pick date per item (used by the "Last picked" metric). Range + scope aware via picRowArr; rejected rows are already excluded there.
+	const lasPicMap = React.useMemo( () => { // What: Last Pick Map Memo. Why: The "Last Picked" metric needs each item's own most recent active-pick date. How: This walks picRowArr once, keeping only the latest date seen per item. // Most-recent active pick date per item (used by the "Last Picked" metric). Range + scope aware via picRowArr; rejected rows are already excluded there.
 
 
 		const outDatMap = new Map(); // What: Output Date Map. Why: The per-item latest-date results need a fresh accumulator to build up below. How: This starts empty and is filled by the loop below.
@@ -2990,7 +2990,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 							data-element-name-hook='groFilDiv'
 
-							allCouNum={ picLisArr.filter( ( picCurObj ) => !picCurObj.hidden ).length } // What: All Count Number. Why: The All pill needs its own total picker count. How: This counts every non-hidden picker regardless of group.
+							allCouNum={ picLisArr.filter( ( picCurObj ) => !picCurObj.hidden ).length } // What: All Count Number. Why: The "All" pill needs its own total picker count. How: This counts every non-hidden picker regardless of group.
 							allSelBoo={ staGroStr === 'all' }
 							entIteArr={ exiGroArr.map( ( groCurStr ) => ( { // What: Group Entry Map. Why: Every distinct group needs its own selectable pill. How: This maps exiGroArr to one entry per group name.
 
@@ -3007,10 +3007,10 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 							ariLabStr='Filter pickers by group'
 
-							onAllPilFun={ () => { // What: On All Pill Function. Why: Returning to All must also reset the scope, since a narrowed scope may no longer be visible. How: This resets both staGroStr and scoValStr to 'all'.
+							onAllPilFun={ () => { // What: On All Pill Function. Why: Returning to "All" must also reset the scope, since a narrowed scope may no longer be visible. How: This resets both staGroStr and scoValStr to 'all'.
 
 
-								setStaGroStr( 'all' ); // What: Group Filter Reset. Why: The Group row should highlight All again. How: This writes 'all' into staGroStr.
+								setStaGroStr( 'all' ); // What: Group Filter Reset. Why: The Group row should highlight "All" again. How: This writes 'all' into staGroStr.
 
 								setScoValStr( 'all' ); // What: Scope Reset. Why: The page should show the combined dashboard again. How: This writes 'all' into scoValStr.
 
@@ -3031,7 +3031,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 							data-element-name-hook='typFilDiv'
 
-							allCouNum={ picLisArr.filter( ( picCurObj ) => !picCurObj.hidden ).length } // What: All Count Number. Why: The All pill needs its own total picker count. How: This counts every non-hidden picker regardless of mode.
+							allCouNum={ picLisArr.filter( ( picCurObj ) => !picCurObj.hidden ).length } // What: All Count Number. Why: The "All" pill needs its own total picker count. How: This counts every non-hidden picker regardless of mode.
 							allSelBoo={ typFilStr === 'all' }
 							entIteArr={ [ // What: Type Pill Entry Array. Why: The Type row's own pills combine every real mode with the Conditionals/Reminders sentinels. How: This spreads all three sources into one array, sorted below. // Conditionals/Reminders sort in alphabetically alongside the real modes, rather than being pinned, so they're easy to find now that both this rail and the Show rail below sort that way. typFilStr doubles as their own scope value ('conditionals' / 'reminders', not a real picker mode) so the Show row below can narrow to just that one card instead of the full "All" list, visPicArr's own mode match naturally excludes every real picker under either value, same as any other empty mode.
 
@@ -3097,10 +3097,10 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 							ariLabStr='Filter pickers by type'
 
-							onAllPilFun={ () => { // What: On All Pill Function. Why: Returning to All must also reset the scope, since a narrowed scope may no longer be visible. How: This resets both typFilStr and scoValStr to 'all'.
+							onAllPilFun={ () => { // What: On All Pill Function. Why: Returning to "All" must also reset the scope, since a narrowed scope may no longer be visible. How: This resets both typFilStr and scoValStr to 'all'.
 
 
-								setTypFilStr( 'all' ); // What: Type Filter Reset. Why: The Type row should highlight All again. How: This writes 'all' into typFilStr.
+								setTypFilStr( 'all' ); // What: Type Filter Reset. Why: The Type row should highlight "All" again. How: This writes 'all' into typFilStr.
 
 								setScoValStr( 'all' ); // What: Scope Reset. Why: The page should show the combined dashboard again. How: This writes 'all' into scoValStr.
 
@@ -4257,8 +4257,8 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 									>{ /* What: Rank Sort Button Element. Why: The user needs a way to flip the breakdown list's own sort direction. How: This flips remSorStr between 'desc' and 'asc' when clicked. */ }
 
 
-										{ remMetStr === 'recent' // What: Reminder Sort Label Expression. Why: The sort button's own label reads differently for dated events versus counts. How: This picks date wording for Recent and count wording otherwise.
-											? ( remSorStr === 'desc' ? 'Newest → Oldest' : 'Oldest → Newest' ) // What: Date Label Branch. Why: Recent lists dated events. How: This phrases the direction as newest/oldest.
+										{ remMetStr === 'recent' // What: Reminder Sort Label Expression. Why: The sort button's own label reads differently for dated events versus counts. How: This picks date wording for "Recent" and count wording otherwise.
+											? ( remSorStr === 'desc' ? 'Newest → Oldest' : 'Oldest → Newest' ) // What: Date Label Branch. Why: "Recent" lists dated events. How: This phrases the direction as newest/oldest.
 											: ( remSorStr === 'desc' ? 'High → Low' : 'Low → High' )           // What: Count Label Branch. Why: Completions and Skipped list counts. How: This phrases the direction as high/low.
 										}
 

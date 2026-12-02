@@ -1265,10 +1265,10 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 	 *
 	*/
 
-	const bacSteFun = () => { // What: Back Step Function. Why: Back reverses navigation so the previous target exists again. How: Any tour-specific side effects (undoing something a later step did) are the caller's job via onBacTouFun, called with the destination step before it actually changes, with the click-guard suppressed for its duration, see supGuaRef's own comment for why.
+	const bacSteFun = () => { // What: Back Step Function. Why: "Back" reverses navigation so the previous target exists again. How: Any tour-specific side effects (undoing something a later step did) are the caller's job via onBacTouFun, called with the destination step before it actually changes, with the click-guard suppressed for its duration, see supGuaRef's own comment for why.
 
 
-		const claSteNum = Math.max( 0, curSteNum - 1 ); // What: Clamp Step Number. Why: Back can never go below the first step. How: This clamps curSteNum - 1 to a floor of 0.
+		const claSteNum = Math.max( 0, curSteNum - 1 ); // What: Clamp Step Number. Why: "Back" can never go below the first step. How: This clamps curSteNum - 1 to a floor of 0.
 
 
 		if ( onBacTouFun ) { // What: On-Go-Back Guard. Why: Not every caller supplies undo side effects. How: This only runs the suppressed onBacTouFun call when the prop is actually present.

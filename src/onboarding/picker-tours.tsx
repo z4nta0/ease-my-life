@@ -1130,7 +1130,7 @@ function PicTouCom ( { actIdeStr, actStoObj, onCloTouFun, picIdeStr, selTabFun, 
 
 				}
 
-				else if ( tarSteNum === steObjArr.length - 2 ) { // What: Reopen Item Nonce Check. Why: Back from CRE_STE_OBJ's own step to SAV_STE_OBJ's own step has no real DOM control, since SAV_STE_OBJ's own Save already committed the item into the real list for good (see picker-form.tsx's own Reopen Tour Item Effect comment); steObjArr.length - 2 rather than a hardcoded index, since how many steps come before these last two varies by picker mode, but SAV_STE_OBJ's own step is always exactly 2 before the end. How: This publishes a bus nonce, the same reasoning as the Pickers page tour's own onBacTouFun uses for its own no-real-control Back cases.
+				else if ( tarSteNum === steObjArr.length - 2 ) { // What: Reopen Item Nonce Check. Why: Back from CRE_STE_OBJ's own step to SAV_STE_OBJ's own step has no real DOM control, since SAV_STE_OBJ's own "Save" already committed the item into the real list for good (see picker-form.tsx's own Reopen Tour Item Effect comment); steObjArr.length - 2 rather than a hardcoded index, since how many steps come before these last two varies by picker mode, but SAV_STE_OBJ's own step is always exactly 2 before the end. How: This publishes a bus nonce, the same reasoning as the Pickers page tour's own onBacTouFun uses for its own no-real-control Back cases.
 
 
 					emlTouObj.set( { reoNonNum : ( emlTouObj.get().reoNonNum || 0 ) + 1 } ); // What: Reopen Item Nonce Publish. Why: picker-form.tsx's own effect watches this field to reopen the just-saved item's own editor. How: This increments the bus's own current reoNonNum by 1.

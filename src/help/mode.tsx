@@ -771,7 +771,7 @@ function HelOveCom ( { actModBoo, helIteArr, onCloAllFun } : HocProTyp ) : React
 
 
 
-			return; // What: Inactive Return. Why: Nothing below (the raf loop setup) should run at all while help mode is off. How: This exits the effect immediately after the cleanup above.
+			return; // What: Inactive Return. Why: Nothing below (the rAF loop setup) should run at all while help mode is off. How: This exits the effect immediately after the cleanup above.
 
 
 		}
