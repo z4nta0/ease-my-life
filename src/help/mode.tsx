@@ -114,7 +114,7 @@ const NAV_TAB_ARR = [ // What: Nav Tab Array. Why: The shared nav tip describes 
 		icoStr : 'data',
 		labStr : 'Data',
 
-		desStr : 'This is where you can view and edit everything that you have created. You can also create new conditionals, new reminders items and new picker items.'
+		desStr : 'This is where you can view and edit everything that you have created. You can also create new conditionals, new reminder items and new picker items.'
 
 
 	},

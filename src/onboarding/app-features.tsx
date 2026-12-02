@@ -199,11 +199,11 @@ const APP_FEA_ARR = [ // What: App Feature Array. Why: Every App Feature tutoria
 		ideStr : 'feat_highlights',
 		labStr : 'Use the highlight feature',
 		pagStr : 'today',
-		pilArr : [ 'help highlights', 'on demand', 'any page' ],
+		pilArr : [ 'help highlights', 'on-demand', 'any page' ],
 		timStr : '< 1 min',
 		titStr : 'Highlight Feature',
 
-		bodEle : <>This tutorial will show you <b>how to use the highlight feature</b>, which lets you tap the info icon on any page to get an on demand explanation of everything on screen.</>
+		bodEle : <>This tutorial will show you <b>how to use the highlight feature</b>, which lets you tap the info icon on any page to get an on-demand explanation of everything on screen.</>
 
 
 	},
@@ -285,7 +285,7 @@ const TIP_STE_OBJ = { // What: Tip Step Object. Why: FeaTipCom's own GuiTouCom n
 	tabStr : 'today',                                 // What: Tab String. Why: GuiTouCom needs to know which app tab this step's own target lives on. How: This is read by GuiTouCom's own tab-sync effect.
 	titStr : 'One Last Thing...',                     // What: Title String. Why: This step's own coach card needs a heading naming what it does. How: GuiTouCom renders this as the step's own heading text.
 
-	bodEle : <>Here are some more tutorials that will let you interact with your real, live data as well adjust some of the app's settings. You are all set up and ready to go. <b>Have fun and enjoy your new eased life!</b></> // What: Body Element. Why: This step's own coach card needs a plain closing description. How: GuiTouCom renders this as the step's own descriptive paragraph.
+	bodEle : <>Here are some more tutorials that will let you interact with your real, live data as well as adjust some of the app's settings. You are all set up and ready to go. <b>Have fun and enjoy your new eased life!</b></> // What: Body Element. Why: This step's own coach card needs a plain closing description. How: GuiTouCom renders this as the step's own descriptive paragraph.
 
 
 };
@@ -660,7 +660,7 @@ const buiTesFun = ( feaIdeStr : string, actStoObj : ActStoTyp, alrProBoo : boole
 				tabStr : 'settings',                              // What: Tab String. Why: GuiTouCom needs to know which app tab this step's own target lives on. How: This is read by GuiTouCom's own tab-sync effect.
 				titStr : 'Daily Generator Settings',              // What: Title String. Why: This step's own coach card needs a heading naming what it does. How: GuiTouCom renders this as the step's own heading text.
 
-				bodEle : <>This is where you can <b>control the daily generator</b>: turn auto generation on or off, what time it runs, and enabling notifications for when it does. This concludes the Adjust your daily generator run time tutorial, click Done when you are ready.</> // What: Body Element. Why: This step's own coach card needs a plain description plus a closing instruction. How: GuiTouCom renders this as the step's own descriptive paragraph.
+				bodEle : <>This is where you can <b>control the daily generator</b>: turn auto generation on or off, choose what time it runs, and enable notifications for when it does. This concludes the Adjust your generator run time tutorial. Click “Done” when you are ready.</> // What: Body Element. Why: This step's own coach card needs a plain description plus a closing instruction. How: GuiTouCom renders this as the step's own descriptive paragraph.
 
 
 			}
@@ -704,7 +704,7 @@ const buiTesFun = ( feaIdeStr : string, actStoObj : ActStoTyp, alrProBoo : boole
 				tabStr : 'settings',                              // What: Tab String. Why: GuiTouCom needs to know which app tab this step's own target lives on. How: This is read by GuiTouCom's own tab-sync effect.
 				titStr : 'Light Theme Settings',                  // What: Title String. Why: This step's own coach card needs a heading naming what it does. How: GuiTouCom renders this as the step's own heading text.
 
-				bodEle : <>This is where you can <b>pick a light based theme</b>, or create your own custom one.</> // What: Body Element. Why: This step's own coach card needs a plain description of what this section does. How: GuiTouCom renders this as the step's own descriptive paragraph.
+				bodEle : <>This is where you can <b>pick a light-based theme</b>, or create your own custom one.</> // What: Body Element. Why: This step's own coach card needs a plain description of what this section does. How: GuiTouCom renders this as the step's own descriptive paragraph.
 
 
 			},
@@ -719,7 +719,7 @@ const buiTesFun = ( feaIdeStr : string, actStoObj : ActStoTyp, alrProBoo : boole
 				tabStr : 'settings',                              // What: Tab String. Why: GuiTouCom needs to know which app tab this step's own target lives on. How: This is read by GuiTouCom's own tab-sync effect.
 				titStr : 'Dark Theme Settings',                   // What: Title String. Why: This step's own coach card needs a heading naming what it does. How: GuiTouCom renders this as the step's own heading text.
 
-				bodEle : <>This is where you can <b>pick a dark based theme</b>, or create your own custom one. This concludes the App Theme tutorial, click Done when you are ready.</> // What: Body Element. Why: This step's own coach card needs a plain description plus a closing instruction. How: GuiTouCom renders this as the step's own descriptive paragraph.
+				bodEle : <>This is where you can <b>pick a dark-based theme</b>, or create your own custom one. This concludes the App Theme tutorial, click “Done” when you are ready.</> // What: Body Element. Why: This step's own coach card needs a plain description plus a closing instruction. How: GuiTouCom renders this as the step's own descriptive paragraph.
 
 
 			}
@@ -851,7 +851,7 @@ const buiTesFun = ( feaIdeStr : string, actStoObj : ActStoTyp, alrProBoo : boole
 				tabStr : 'settings',                              // What: Tab String. Why: GuiTouCom needs to know which app tab this step's own target lives on. How: This is read by GuiTouCom's own tab-sync effect.
 				titStr : 'Protect Your Data',                     // What: Title String. Why: This step's own coach card needs a heading naming what it does. How: GuiTouCom renders this as the step's own heading text.
 
-				bodEle : <>The “Protect Data” button helps <b>protect your data from being cleared by your browser's own storage clean up</b>. Click the “Protect Data” button now to enable this.</> // What: Body Element. Why: This step's own coach card needs a plain description plus an explicit click instruction. How: GuiTouCom renders this as the step's own descriptive paragraph.
+				bodEle : <>The “Protect Data” button helps <b>protect your data from being cleared by your browser’s own storage cleanup</b>. Click the “Protect Data” button now to enable this.</> // What: Body Element. Why: This step's own coach card needs a plain description plus an explicit click instruction. How: GuiTouCom renders this as the step's own descriptive paragraph.
 
 
 			} ] ),

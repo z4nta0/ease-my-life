@@ -333,7 +333,7 @@ const STA_HEL_ARR : HelIteTyp[] = [ // What: Stats Help Array. Why: This is the 
 		selStr    : '[data-element-name-hook~="conLasDiv"]',
 		titStr    : 'Conditionals Last Fired',
 
-		bodEle : <>This shows the most recent data that any conditional in your selected range was triggered.</>
+		bodEle : <>This shows the most recent date that any conditional in your selected range was triggered.</>
 
 
 	},

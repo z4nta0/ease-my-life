@@ -122,7 +122,7 @@ const SET_HEL_ARR : HelIteTyp[] = [ // What: Settings Help Array. Why: This is t
 		selStr    : '[data-element-name-hook~="celStyDiv"]',
 		titStr    : 'Completion Celebration',
 
-		bodEle : <>This is where you choose which animation plays in the Today page when every item in your todo list is marked as done. Use Preview to watch any of them play out before picking one.</>
+		bodEle : <>This is where you choose which animation plays in the Today page when every item in your todo list is marked as done. Use “Preview” to watch any of them play out before picking one.</>
 
 
 	},
@@ -135,7 +135,7 @@ const SET_HEL_ARR : HelIteTyp[] = [ // What: Settings Help Array. Why: This is t
 		selStr    : '[data-element-name-hook~="picAniDiv"]',
 		titStr    : 'Picker Animation',
 
-		bodEle : <>This is where you choose which animation plays in the Pickers tab when the manual picker functionality is triggered via the "Pick One" button. Use Preview to watch any of them play out before picking one.</>
+		bodEle : <>This is where you choose which animation plays in the Pickers tab when the manual picker functionality is triggered via the “Pick One” button. Use “Preview” to watch any of them play out before picking one.</>
 
 
 	},
@@ -194,7 +194,7 @@ const SET_HEL_ARR : HelIteTyp[] = [ // What: Settings Help Array. Why: This is t
 		selStr    : '[data-element-name-hook~="notRowDiv"]',
 		titStr    : 'Run Generator Notification',
 
-		bodEle : <>This lets you get a notification once your todo list has been generated for the day. This is the only notification the app will ever send and only once a day. It only works while the app is open in a tab or window, but always push notifications are coming in a future release.</>
+		bodEle : <>This lets you get a notification once your todo list has been generated for the day. This is the only notification the app will ever send, and only once a day. It only works while the app is open in a tab or window.</>
 
 
 	},
@@ -214,7 +214,7 @@ const SET_HEL_ARR : HelIteTyp[] = [ // What: Settings Help Array. Why: This is t
 		selStr    : '[data-element-name-hook~="holLisUno"]',
 		titStr    : 'Edit Observed Holidays',
 
-		bodEle : <>This lists every computed holiday for the current year. Toggle any of them off if you don't observe it, any picker set to "Skip on holidays" will respect these settings.</>
+		bodEle : <>This lists every computed holiday for the current year. Toggle off any holiday you don’t observe, and any picker set to “Skip on holidays” will respect these settings.</>
 
 
 	},
@@ -273,7 +273,7 @@ const SET_HEL_ARR : HelIteTyp[] = [ // What: Settings Help Array. Why: This is t
 		selStr    : '[data-element-name-hook~="expRowDiv"]',
 		titStr    : 'Export Your Data',
 
-		bodEle : <>This downloads a file containing all of your data: pickers, items, reminders, history and app settings. Since all app data lives on your device, you alone are responsible for taking care of it. It is also handy for moving your data to a new, or second, device.</>
+		bodEle : <>This downloads a file containing all of your data: pickers, items, reminders, history and app settings. Since your app data lives on your device unless you turn on sync, you alone are responsible for taking care of it. It is also handy for moving your data to a new, or second, device.</>
 
 
 	},

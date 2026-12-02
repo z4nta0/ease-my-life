@@ -210,7 +210,7 @@ const ONB_ESP_ARR : ( PicForTyp & Required< Pick< PicForTyp, 'id' | 'items' > > 
 			{ easeMax : 20,      easeMin : 12.5,    id : 'it_ob_pizza',        name : 'Pizza',                   value : 100, weight : 1 }, // What: Pizza Item Entry. Why: This is one of the Dinner picker's items. How: Its fields follow the shape block above.
 			{ easeMax : 11.1111, easeMin : 7.6923,  id : 'it_ob_steak',        name : 'Steak and potatoes',      value : 100, weight : 1 }, // What: Steak And Potatoes Item Entry. Why: This is one of the Dinner picker's items. How: Its fields follow the shape block above.
 			{ easeMax : 12.5,    easeMin : 9.0909,  id : 'it_ob_burger',       name : 'Burger and fries',        value : 100, weight : 1 }, // What: Burger And Fries Item Entry. Why: This is one of the Dinner picker's items. How: Its fields follow the shape block above.
-			{ easeMax : 14.2857, easeMin : 7.1429,  id : 'it_ob_lemonchicken', name : 'Lemon Chicken',           value : 100, weight : 1 }, // What: Lemon Chicken Item Entry. Why: This is one of the Dinner picker's items. How: Its fields follow the shape block above.
+			{ easeMax : 14.2857, easeMin : 7.1429,  id : 'it_ob_lemonchicken', name : 'Lemon chicken',           value : 100, weight : 1 }, // What: Lemon Chicken Item Entry. Why: This is one of the Dinner picker's items. How: Its fields follow the shape block above.
 			{ easeMax : 16.6667, easeMin : 11.1111, id : 'it_ob_friedchicken', name : 'Fried chicken',           value : 100, weight : 1 }  // What: Fried Chicken Item Entry. Why: This is one of the Dinner picker's items. How: Its fields follow the shape block above.
 
 
@@ -452,7 +452,7 @@ const ONB_PCT_OBJ : Record< string, string > = { // What: Onboarding Picker-Card
 const ONB_RCT_OBJ : Record< string, { kicStr? : string, namStr : string, timStr : string } > = { // What: Onboarding Reminder-Card-Text Object. Why: This is the mini-tour launcher card copy override table described above, keyed by sample task ID. How: This is read by reminders-section.tsx wherever a still-hidden sample task's own launcher card is rendered.
 
 
-	tk_ob_meds  : { namStr : 'Set up a one time reminder',  timStr : '< 1 min', kicStr : 'One-Time' }, // What: One-Time Reminder Entry. Why: This is the one-time sample reminder's own launcher-card copy. How: This is looked up by reminders-section.tsx keyed by tk_ob_meds, this sample task's own ID.
+	tk_ob_meds  : { namStr : 'Set up a one-time reminder',  timStr : '< 1 min', kicStr : 'One-Time' }, // What: One-Time Reminder Entry. Why: This is the one-time sample reminder's own launcher-card copy. How: This is looked up by reminders-section.tsx keyed by tk_ob_meds, this sample task's own ID.
 	tk_ob_trash : { namStr : 'Set up a recurring reminder', timStr : '1 min'                        }  // What: Weekly Reminder Entry. Why: This is the recurring sample reminder's own launcher-card copy. How: This is looked up by reminders-section.tsx keyed by tk_ob_trash, this sample task's own ID.
 
 

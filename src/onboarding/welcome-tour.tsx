@@ -608,7 +608,7 @@ function WelTouCom ( { actIdeStr, actStoObj, selTabFun, staAppObj } : WtcProTyp 
 
 					<>Decide less and add some variety to your life! <b>Ease My Life is a todo app that automatically generates a daily list of tasks</b> from lists of items that you create and according to the rules that you set.</>, // What: Intro Paragraph Fragment. Why: The modal's own body needs an opening paragraph explaining what the app does. How: This is rendered as the modal's own first paragraph, written as JSX so specific phrases can be bolded.
 
-					'Ease My Life requires no account to use, works completely offline, stores all data on your device and is ad free!', // What: Privacy Paragraph String. Why: The modal's own body needs a paragraph addressing privacy/account concerns up front. How: This is rendered as the modal's own second paragraph.
+					'Ease My Life requires no account to use, works completely offline, stores your data on your device unless you turn on optional sync, and is ad free!', // What: Privacy Paragraph String. Why: The modal's own body needs a paragraph addressing privacy/account concerns up front. How: This is rendered as the modal's own second paragraph.
 
 					'This welcome tour will show you the layout of the app and help you understand how it works. After it finishes, there will be a few small tutorials that will guide you through setting up everything you need in order to generate your first todo list. Let’s get started!' // What: Tour Preview Paragraph String. Why: The modal's own body needs a closing paragraph setting expectations for what comes next. How: This is rendered as the modal's own third and final paragraph.
 

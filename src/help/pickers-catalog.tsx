@@ -241,7 +241,7 @@ const PIC_HEL_ARR : HelIteTyp[] = [ // What: Picker Help Array. Why: This is the
 		selStr : '[data-element-name-hook~="lisIteDiv"]:has([data-element-name-hook~="entEdiDiv"]) [data-element-name-hook~="rowNamInp"]',
 		titStr : 'Item Name',
 
-		bodEle : <>This is the name field for your new item, give it a short, descriptive name. This is what will show up on your todo list.</>
+		bodEle : <>This is the name field for your new item. Give it a short, descriptive name. This is what will show up on your todo list.</>
 
 
 	},
@@ -438,7 +438,7 @@ const PIC_HEL_ARR : HelIteTyp[] = [ // What: Picker Help Array. Why: This is the
 		selStr : '[data-element-name-hook~="conTogDiv"]',
 		titStr : 'Picker Conditional',
 
-		bodEle : <>This lets you optionally gate this picker behind a conditional. When you attach a conditional, the picker will only run on days determined by that conditional's own rules. For example, giving yourself an occasional day off from chores. You can attach an existing conditional or create a new one.</>
+		bodEle : <>This lets you optionally gate this picker behind a conditional. When you attach a conditional, the picker will only run on days determined by that conditional's own rules. For example, it can give you an occasional day off from chores. You can attach an existing conditional or create a new one.</>
 
 
 	},

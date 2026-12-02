@@ -174,7 +174,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 		selStr    : '[data-element-name-hook~="conCatSec"] [data-element-name-hook~="lisIteDiv"] [data-element-name-hook~="rowNamInp"]',
 		titStr    : 'Conditional Name',
 
-		bodEle : <>This is the name field for this conditional, you can rename it here.</>
+		bodEle : <>This is the name field for this conditional. You can rename it here.</>
 
 
 	},
@@ -504,7 +504,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 		selStr : '[data-element-name-hook~="remCatSec"] [data-element-name-hook~="rowNamInp"]',
 		titStr : 'Reminder Name',
 
-		bodEle : <>This is the name field for your reminder, give it a short, descriptive name. This is what will show up on your todo list.</>
+		bodEle : <>This is the name field for your reminder. Give it a short, descriptive name. This is what will show up on your todo list.</>
 
 
 	},
@@ -656,7 +656,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 		selStr    : '[data-element-name-hook~="basRowDiv"]:has([data-element-name-hook~="basNamInp"])',
 		titStr    : 'Picker Name',
 
-		bodEle : <>This is the name field for this picker, you can rename it here.</>
+		bodEle : <>This is the name field for this picker. You can rename it here.</>
 
 
 	},
@@ -695,7 +695,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 		selStr    : '[data-element-name-hook~="setLinDiv"]:has(button[aria-label="Attach a conditional"])',
 		titStr    : 'Picker Conditional',
 
-		bodEle : <>This lets you optionally gate this picker behind a conditional. When you attach a conditional, the picker will only run on days determined by that conditional's own rules. For example, giving yourself an occasional day off from chores. You can attach any existing conditional below, but if you want to create a new one you will need to use the Conditionals section above.</>
+		bodEle : <>This lets you optionally gate this picker behind a conditional. When you attach a conditional, the picker will only run on days determined by that conditional's own rules. For example, it can give you an occasional day off from chores. You can attach any existing conditional below, but if you want to create a new one you will need to use the Conditionals section above.</>
 
 
 	},
@@ -950,7 +950,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 		selStr : '[data-element-name-hook~="lisIteDiv"]:has([data-element-name-hook~="entEdiDiv"]) [data-element-name-hook~="rowNamInp"]',
 		titStr : 'Item Name',
 
-		bodEle : <>This is the name field for this item, you can rename it here.</>
+		bodEle : <>This is the name field for this item. You can rename it here.</>
 
 
 	},

@@ -130,7 +130,7 @@ const DAT_TAR_OBJ = { // What: Data Target Object. Why: buiTesFun below spreads 
 		selStr : '[data-element-name-hook~="typFilDiv"] [data-element-name-hook~="filPilBut"]', // What: Selector String. Why: This step highlights the Type Filter pills specifically. How: GuiTouCom spotlights whatever this selector matches.
 		titStr : 'Type Filter',
 
-		bodEle : <>This will allow you to <b>further filter the show row below by their type</b>, which combines with the group filter and is extremely useful if you have created a lot of pickers.</>
+		bodEle : <>This will allow you to <b>further filter the Show row below by type</b>, which combines with the group filter and is extremely useful if you have created a lot of pickers.</>
 
 
 	},
@@ -280,7 +280,7 @@ const PIC_TAR_OBJ = { // What: Pickers Target Object. Why: buiTesFun below sprea
 		selStr : '[data-element-name-hook~="pooIteDiv"]', // What: Selector String. Why: This step highlights the whole item pool, excluding the "Add Item" button. How: GuiTouCom spotlights whatever this selector matches.
 		titStr : 'Picker Items',
 
-		bodEle : <>Here you can <b>view all items in this picker's pool</b>. You can see a given items values, if applicable, as well as the <b>Send to Today, Edit and Delete buttons</b>. These buttons are disabled for this tutorial.</>
+		bodEle : <>Here you can <b>view all items in this picker's pool</b>. You can see a given item’s values, if applicable, as well as the <b>Send to Today, Edit and Delete buttons</b>. These buttons are disabled for this tutorial.</>
 
 
 	},
@@ -384,7 +384,7 @@ const SET_TAR_OBJ = { // What: Settings Target Object. Why: buiTesFun below spre
 		selStr : '[data-element-name-hook~="setDaiSec"]', // What: Selector String. Why: This step highlights the whole Daily Generator section. How: GuiTouCom spotlights whatever this selector matches.
 		titStr : 'Daily Generator',
 
-		bodEle : <>This is where you can <b>control the daily generator</b>: turn auto generation on or off, what time it runs, and enabling notifications for when it does.</>
+		bodEle : <>This is where you can <b>control the daily generator</b>: turn auto generation on or off, choose what time it runs, and enable notifications for when it does.</>
 
 
 	},
@@ -514,7 +514,7 @@ const STA_TAR_OBJ = { // What: Stats Target Object. Why: buiTesFun below spreads
 		selStr : '[data-element-name-hook~="typFilDiv"] [data-element-name-hook~="filPilBut"]', // What: Selector String. Why: This step highlights the Type Filter pills specifically. How: GuiTouCom spotlights whatever this selector matches.
 		titStr : 'Type Filter',
 
-		bodEle : <>This will allow you to <b>further filter the show row below by their type</b>, which combines with the previous group filter and is extremely useful if you have created a lot of pickers.</>
+		bodEle : <>This will allow you to <b>further filter the Show row below by type</b>, which combines with the previous group filter and is extremely useful if you have created a lot of pickers.</>
 
 
 	},

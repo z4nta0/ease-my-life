@@ -71,7 +71,7 @@ const DEF_SOO_ELE = <>This controls the <b>minimum number of days that a task it
 
 
 
-const FIR_PAR_ELE = <>Pickers are where the magic happens. They have rules for when and how they should pick from its list of items. There are 5 basic types of pickers: Truly Random, Weighted, Dynamic Weighted, Ease Up and Ease Down. Don’t worry too much about the details right now, as you start to use the app it will become more clear.</>; // What: First Paragraph Element. Why: This is the intro modal's shared opening paragraph, identical for every picker mini-tour. How: This is passed as the first entry of IntModCom's own parEleArr prop in the render below.
+const FIR_PAR_ELE = <>Pickers are where the magic happens. They have rules for when and how they should pick from their lists of items. There are 5 basic types of pickers: Truly Random, Weighted, Dynamic Weighted, Ease Up and Ease Down. Don’t worry too much about the details right now, as you start to use the app it will become more clear.</>; // What: First Paragraph Element. Why: This is the intro modal's shared opening paragraph, identical for every picker mini-tour. How: This is passed as the first entry of IntModCom's own parEleArr prop in the render below.
 
 
 
@@ -613,7 +613,7 @@ const buiAddFun = ( picIdeStr : string ) : TouSteTyp => ({ // What: Build Add Fu
 	tabStr : 'picker',                                // What: Tab String. Why: GuiTouCom needs to know which app tab this step's own target lives on. How: This is read by GuiTouCom's own tab-sync effect.
 	titStr : 'Add an item to the picker’s list',      // What: Title String. Why: This step's own coach card needs a heading naming what it does. How: GuiTouCom renders this as the step's own heading text.
 
-	bodEle : <>Pickers need a <b>list of items to choose from</b> when it is run, whether manually or via the auto generation feature. Go ahead and click the "Add Item" button now to add a new item to this picker's list of items.</>, // What: Body Element. Why: This step's own coach card needs a plain description of what the button does. How: GuiTouCom renders this as the step's own descriptive paragraph, written as JSX so specific phrases can be bolded.
+	bodEle : <>Pickers need a <b>list of items to choose from</b> when they are run, whether manually or via the auto generation feature. Go ahead and click the “Add Item” button now to add a new item to this picker’s list of items.</>, // What: Body Element. Why: This step's own coach card needs a plain description of what the button does. How: GuiTouCom renders this as the step's own descriptive paragraph, written as JSX so specific phrases can be bolded.
 
 	runFun : () => { // What: Run Function. Why: This item's own prefill data needs staging onto the bus before the real click opens the inline item editor. How: This looks up this sample's own copy, then converts its own sooNum/latNum days into the drift values the item editor expects.
 
@@ -732,7 +732,7 @@ const buiModFun = ( picIdeStr : string ) : TouSteTyp => ({ // What: Build Mode F
 	tabStr : 'picker',               // What: Tab String. Why: GuiTouCom needs to know which app tab this step's own target lives on. How: This is read by GuiTouCom's own tab-sync effect.
 	titStr : 'Select a picker type', // What: Title String. Why: This step's own coach card needs a heading naming what it does. How: GuiTouCom renders this as the step's own heading text.
 
-	bodEle : <>These are the different types of pickers. They are the <b>main control for how pickers work</b> and each type has its own pros and cons. We have already selected the appropriate type for you. Click next when you are ready to move on.</>, // What: Body Element. Why: This step's own coach card needs a plain description of what the mode options are. How: GuiTouCom renders this as the step's own descriptive paragraph, written as JSX so specific phrases can be bolded.
+	bodEle : <>These are the different types of pickers. They are the <b>main control for how pickers work</b> and each type has its own pros and cons. We have already selected the appropriate type for you. Click “Next” when you are ready to move on.</>, // What: Body Element. Why: This step's own coach card needs a plain description of what the mode options are. How: GuiTouCom renders this as the step's own descriptive paragraph, written as JSX so specific phrases can be bolded.
 	selStr : `[data-element-name-hook~="picFieDiv"] [data-element-name-hook~="modOptLab"][data-mode-option-key="${ PIC_SAM_OBJ[ picIdeStr ].mode }"]` // What: Selector String. Why: This step highlights only this sample's own mode option, never the whole list. How: GuiTouCom spotlights whatever this selector matches.
 
 
