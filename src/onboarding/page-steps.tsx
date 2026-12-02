@@ -406,7 +406,7 @@ const SET_TAR_OBJ = { // What: Settings Target Object. Why: buiTesFun below spre
 		selStr : '[data-element-name-hook~="setHolSec"]', // What: Selector String. Why: This step highlights the whole Holiday Controls section. How: GuiTouCom spotlights whatever this selector matches.
 		titStr : 'Holiday Controls',
 
-		bodEle : <>This is where you can <b>toggle which holiday observances that the pickers and reminders option uses</b>. You can even add your own custom holidays, like your birthday!</>
+		bodEle : <>This is where you can <b>toggle which holiday observances the pickers and reminders use</b>. You can even add your own custom holidays, like your birthday!</>
 
 
 	},
