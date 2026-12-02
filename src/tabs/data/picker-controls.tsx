@@ -437,8 +437,8 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 		: ( iteSecBoo && hasNewBoo )                                                                  // What: Unsaved Item Check. Why: A brand-new item row may still be open and unsaved. How: This tests hasNewBoo once the section is open.
 		? 'Finish saving this item first.'                                                            // What: Unsaved Item Branch. Why: Saving the picker would drop that unsaved item. How: This asks the user to finish it first.
 		: shoSavBoo                                                                                   // What: Ready To Save Check. Why: Every prerequisite may already be met. How: This tests shoSavBoo.
-		? 'Everything looks good. Click “Save” to create this picker.'                                // What: Ready To Save Branch. Why: The picker can be created now. How: This points the user at Save.
-		: 'Everything looks good. Click “Add Items” to continue.';                                    // What: Ready For Items Branch. Why: The details are complete and the Items section comes next. How: This points the user at Add Items.
+		? 'Everything looks good. Click “Save” to create this picker.'                                // What: Ready To Save Branch. Why: The picker can be created now. How: This points the user at "Save".
+		: 'Everything looks good. Click “Add Items” to continue.';                                    // What: Ready For Items Branch. Why: The details are complete and the Items section comes next. How: This points the user at "Add Items".
 
 	const fooActFun = shoSavBoo ? () => onSavNewFun( draPicObj, filAllBoo ) : onOpeSecFun; // What: Footer Action Function. Why: The footer button's own click handler depends on whether it currently reads "Save" or "Add Items". How: This hands the draft and any pending "Fill all" to onSavNewFun once shoSavBoo is true, onOpeSecFun otherwise.
 

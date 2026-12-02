@@ -663,7 +663,7 @@ function badBoxFun ( lefBadNum : number, topBadNum : number ) : BadRecTyp {
  * tip anchored to it should point: a p02-step circle overlapping the
  * highlighted box's own top-right corner (matching the "small corner marker"
  * design, distinct from InfTipCom's own inline-trigger placement). This falls
- * back to the top-LEFT corner instead when the top-right placement would run
+ * back to the top-left corner instead when the top-right placement would run
  * the badge past the viewport's right edge, e.g. a target whose right edge
  * sits at or near the viewport's edge. cenBadBoo, true for groStr items,
  * centers the badge over the column's own top edge instead, since a column

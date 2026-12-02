@@ -26,7 +26,7 @@
  * uniNamFun = Unique Name Function
  *
  * @summary
- * Makes name unique among siblings (an array of existing sibling
+ * Makes a name unique among siblings (an array of existing sibling
  * names) by appending " (2)", " (3)", ... as needed. Compares
  * case-insensitively so "vacuum"/"Vacuum" collide.
  *

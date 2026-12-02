@@ -659,7 +659,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 
 	},
 
-	{ // What: Delete / Cancel / Save Help Item. Why: This is the on-demand help tip for the Delete / Cancel / Save element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // selStr targets the ediFooDiv hook (the shared wrapper), not the plain footer alone: "Delete"'s confirm prompt swaps in a different footer (with the .ediFooDiv--confirm modifier), which a selector scoped to the plain footer would miss, leaving no dim-mask hole and letting the click-guard block its "Cancel"/"Delete" buttons while help mode is on. // :not([data-element-name-hook~="remAddDiv"] *) excludes the Add Reminder quick-add form, which uses the same inlEdiDiv > ediFooDiv structure for its own Cancel/Add buttons, so widening to the shared wrapper would otherwise duplicate this badge.
+	{ // What: Delete / Cancel / Save Help Item. Why: This is the on-demand help tip for the Delete / Cancel / Save element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // selStr targets the ediFooDiv hook (the shared wrapper), not the plain footer alone: "Delete"'s confirm prompt swaps in a different footer (with the .ediFooDiv--confirm modifier), which a selector scoped to the plain footer would miss, leaving no dim-mask hole and letting the click-guard block its "Cancel"/"Delete" buttons while help mode is on. // :not([data-element-name-hook~="remAddDiv"] *) excludes the Add Reminder quick-add form, which uses the same inlEdiDiv > ediFooDiv structure for its own "Cancel"/"Add" buttons, so widening to the shared wrapper would otherwise duplicate this badge.
 
 
 		ideStr : 'editReminderFoot',

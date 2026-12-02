@@ -423,7 +423,7 @@ function PagTouCom ( { actIdeStr, actStoObj, onCloTouFun, pagIdeStr, selTabFun, 
 					else if ( tarSteNum === 6 ) { // What: Add To Todo List Reset Check. Why: Back from Add To Todo List to Manual Generation needs PicVieCom's own local phase reset back to idle, otherwise a leftover 'done'/'sent' phase would let "Re-Roll" or "Done" show on a step that was never written to expect them. How: This bumps the same reset nonce as the tarSteNum === 5 branch above.
 
 
-						emlTouObj.set( { resNonNum : ( emlTouObj.get().resNonNum || 0 ) + 1 } ); // What: Reset Nonce Publish. Why: Same reasoning as the tarSteNum === 5 branch above, PicStrCom must unmount so only Pick One shows again. How: This increments the bus's own current resNonNum by 1.
+						emlTouObj.set( { resNonNum : ( emlTouObj.get().resNonNum || 0 ) + 1 } ); // What: Reset Nonce Publish. Why: Same reasoning as the tarSteNum === 5 branch above, PicStrCom must unmount so only "Pick One" shows again. How: This increments the bus's own current resNonNum by 1.
 
 
 					}
@@ -449,7 +449,7 @@ function PagTouCom ( { actIdeStr, actStoObj, onCloTouFun, pagIdeStr, selTabFun, 
 
 
 
-				if ( tarSteNum === 3 ) { // What: Edit Mode Toggle Check. Why: Back from Group Grip to Edit Mode must toggle Edit Mode back off via its own real control, since the fooEdiBut target only exists while it's off. How: This clicks whichever real Edit Mode toggle/Cancel control is currently visible.
+				if ( tarSteNum === 3 ) { // What: Edit Mode Toggle Check. Why: Back from Group Grip to Edit Mode must toggle Edit Mode back off via its own real control, since the fooEdiBut target only exists while it's off. How: This clicks whichever real Edit Mode toggle/"Cancel" control is currently visible.
 
 
 					const butEdmEle = document.querySelector< HTMLElement >( '[data-element-name-hook~="ediRaiBut"][data-edit-mode-active]' ) || document.querySelector< HTMLElement >( '[data-element-name-hook~="fooActDiv"] [data-element-name-hook~="ediCanBut"]' ); // What: Button Edit-Mode Element. Why: The desktop rail's toggle is the control to click only while Edit Mode is on (it carries data-edit-mode-active), and the phone footer swaps fooEdiBut for "Cancel" and "Done" buttons. How: This looks up whichever control is currently present.

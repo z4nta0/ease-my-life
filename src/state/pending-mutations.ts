@@ -51,7 +51,7 @@ import type { TodEntTyp } from '../core/data-model.ts'; // What: Today Entry Typ
  * manual "Fill", "Refill", or "Reset"). spuDroFun strips the touched item's
  * own stale row from every other entry's pending; an item's own entry is left
  * alone on purpose, since its completion is still supposed to perform its
- * designed effect regardless of an interim Fill. The one exception is Ease
+ * designed effect regardless of an interim "Fill". The one exception is Ease
  * Down, whose designed effect is one decay step: its planned value was worked
  * out from the value at pick time, so rebPenFun reworks it to start from the
  * new value, keeping a refilled item active.

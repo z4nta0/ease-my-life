@@ -1120,7 +1120,7 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 
 			} );
 
-			const cheBodObj = await cheResObj.json().catch( () => ( {} ) ) as { error? : string, url? : string }; // What: Checkout Body Object. Why: The reply is read as holding a url or an error. How: This parses it, or nothing when it isn't JSON. // What: Type Assertion Note. Why: The reply is read as holding a url or an error. How: The as types that shape.
+			const cheBodObj = await cheResObj.json().catch( () => ( {} ) ) as { error? : string, url? : string }; // What: Checkout Body Object. Why: The reply is read as holding a URL or an error. How: This parses it, or nothing when it isn't JSON. // What: Type Assertion Note. Why: The reply is read as holding a URL or an error. How: The as types that shape.
 
 
 			if ( !cheResObj.ok || !cheBodObj.url ) { setAccErrStr( cheBodObj.error || 'The checkout couldn’t be started. Try again in a moment.' ); return; } // What: Refused Guard. Why: The function explains its refusals. How: This shows its sentence and stops.
