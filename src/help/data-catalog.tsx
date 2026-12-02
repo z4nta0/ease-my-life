@@ -858,7 +858,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 		selStr : '[data-element-name-hook~="datCreBut"]',
 		titStr : 'Create New Picker',
 
-		bodEle : <>This creates a new picker directly from this list, respecting the group, type and conditional filters if they are used. Fill in its name and group, then use the Add Items button to add at least two items. Once it has them, the Save button adds it to the list with all other pickers.</>
+		bodEle : <>This creates a new picker directly from this list, respecting the group, type and conditional filters if they are used. Fill in its name and group, then use the “Add Items” button to add at least two items. Once it has them, the “Save” button adds it to the list with all other pickers.</>
 
 
 	},

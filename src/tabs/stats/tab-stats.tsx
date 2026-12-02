@@ -4748,7 +4748,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 							{ effMetStr === 'manual' && ( // What: Manual Note Visibility Check. Why: The "Hand Picked" metric needs its own one-line explanation. How: This renders it only while effMetStr is 'manual'.
 
 
-								<p className={ cssModObj.ranNotPar }>Total count for the number of times that a { scoPicObj.name } item was picked manually using the Pick One button on the Pickers page.</p> // What: Rank Note Paragraph Element. Why: This metric needs its own one-line explanation. How: This renders fixed copy naming the scoped picker.
+								<p className={ cssModObj.ranNotPar }>Total count for the number of times that a { scoPicObj.name } item was picked manually using the “Pick One” button on the Pickers page.</p> // What: Rank Note Paragraph Element. Why: This metric needs its own one-line explanation. How: This renders fixed copy naming the scoped picker.
 
 
 							) }

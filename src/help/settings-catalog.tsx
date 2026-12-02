@@ -168,7 +168,7 @@ const SET_HEL_ARR : HelIteTyp[] = [ // What: Settings Help Array. Why: This is t
 		selStr    : '[data-element-name-hook~="setDaiSec"] [data-element-name-hook~="setRowDiv"]:has(button[aria-label="Run the Daily generator automatically"])',
 		titStr    : 'Run Generator Automatically',
 
-		bodEle : <>This toggles whether the Daily generator runs on its own each day. When off, you’ll need to run it manually using the Regenerate button at the bottom of the Today page.</>
+		bodEle : <>This toggles whether the Daily generator runs on its own each day. When off, you’ll need to run it manually using the “Regenerate” button at the bottom of the Today page.</>
 
 
 	},

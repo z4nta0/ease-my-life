@@ -349,7 +349,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 		selStr : '[data-element-name-hook~="daoCarArt"] [data-element-name-hook~="carActDiv"] button',
 		titStr : 'Skip',
 
-		bodEle : <>This button removes this day off from your todo list without completing it and updates the progress ring’s total count accordingly. Re-Roll and Edit are disabled for this type of card.</>
+		bodEle : <>This button removes this day off from your todo list without completing it and updates the progress ring’s total count accordingly. “Re-Roll” and “Edit” are disabled for this type of card.</>
 
 
 	},
@@ -803,9 +803,9 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 
 				<p><b>Pushed:</b> This indicates that an item was pushed onto your todo list manually from the Pickers page.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
 
-				<p><b>Rolled off:</b> This indicates that an item was on your todo list but was then replaced by another item via the Re-Roll button.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
+				<p><b>Rolled off:</b> This indicates that an item was on your todo list but was then replaced by another item via the “Re-Roll” button.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
 
-				<p><b>Skipped:</b> This indicates that an item was on your todo list but was then removed via the Skip button.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
+				<p><b>Skipped:</b> This indicates that an item was on your todo list but was then removed via the “Skip” button.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
 
 				<p><b>Completed:</b> This indicates that the item is on your todo list and has been marked as completed.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
 

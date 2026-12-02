@@ -1748,7 +1748,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 								data-element-name-hook='daiTogDiv'
 
 								disHelEle={ <React.Fragment>This picker <strong>will not run</strong> automatically, but you can still run it manually from this tab.</React.Fragment> } // What: Daily Disabled Fragment. Why: The daily-generator note needs its own live wording for the disabled state. How: This renders while incDaiBoo is false.
-								enaHelEle={ <React.Fragment>This picker <strong>will run</strong> automatically as part of your daily list or whenever you tap Regenerate in the Today tab.</React.Fragment> } // What: Daily Enabled Fragment. Why: The daily-generator note needs its own live wording for the enabled state. How: This renders while incDaiBoo is true.
+								enaHelEle={ <React.Fragment>This picker <strong>will run</strong> automatically as part of your daily list or whenever you tap “Regenerate” in the Today tab.</React.Fragment> } // What: Daily Enabled Fragment. Why: The daily-generator note needs its own live wording for the enabled state. How: This renders while incDaiBoo is true.
 								labTexStr='Include in the daily generator'
 								value={ incDaiBoo }
 
