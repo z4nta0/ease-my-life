@@ -4740,7 +4740,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 							{ effMetStr === 'auto' && ( // What: Auto Note Visibility Check. Why: The "Auto" metric needs its own one-line explanation. How: This renders it only while effMetStr is 'auto'.
 
 
-								<p className={ cssModObj.ranNotPar }>Total count for the number of times that a { scoPicObj.name } item was picked using the auto generator.</p> // What: Rank Note Paragraph Element. Why: This metric needs its own one-line explanation. How: This renders fixed copy naming the scoped picker.
+								<p className={ cssModObj.ranNotPar }>Total count for the number of times that a { scoPicObj.name } item was picked using the auto-generator.</p> // What: Rank Note Paragraph Element. Why: This metric needs its own one-line explanation. How: This renders fixed copy naming the scoped picker.
 
 
 							) }
@@ -4948,7 +4948,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 															<InfTipCom
 																className={ cssModObj.valHelSpa }
 
-																labTexStr='No full cycle has been completed yet'
+																labTexStr='No full cycle has been completed yet.'
 															>?</InfTipCom>{ /* What: Info Tip Component. Why: An N/A Spent value needs a small inline explanation of why there's no cycle to measure yet. How: This renders the shared "?" bubble with its own label text. */ }
 
 

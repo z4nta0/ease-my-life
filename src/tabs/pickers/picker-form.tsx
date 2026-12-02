@@ -1580,7 +1580,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 									<span className={ cssModObj.forLabSpa }>Attach a conditional</span>{ /* What: Form Label Span Element. Why: The toggle below needs a readable label. How: This renders the literal text. */ }
 
-									<p className={ cssModObj.forHelPar }>Conditionals can be attached to a picker that will determine whether a picker should be run on any given day during the auto generator phase for the Today page. Run eligibility can be determined using the same rules that the pickers use, e.g. Truly Random, Weighted, Dynamic Weighted, Ease Up and Ease Down.</p>{ /* What: Form Help Paragraph Element. Why: A first-time user needs to understand what a conditional even does. How: This renders a fixed explanatory sentence. */ }
+									<p className={ cssModObj.forHelPar }>Conditionals can be attached to a picker to determine whether it should run on any given day during the Today page’s auto-generator phase. Run eligibility can be determined using the same rules that the pickers use, e.g. Truly Random, Weighted, Dynamic Weighted, Ease Up and Ease Down.</p>{ /* What: Form Help Paragraph Element. Why: A first-time user needs to understand what a conditional even does. How: This renders a fixed explanatory sentence. */ }
 
 									<p className={ cssModObj.forHelPar }>Example: You have a Daily Chore picker that you attach a Weighted conditional to in order to determine whether a Day Off should be triggered and therefore no chores should be chosen for that day.</p>{ /* What: Form Help Paragraph Element. Why: A concrete example lands faster than the abstract explanation above alone. How: This renders a fixed worked example sentence. */ }
 
@@ -2038,7 +2038,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 					<p className={ cssModObj.steHinPar }>{ /* What: Step Hint Paragraph Element. Why: A first-time user needs to be reminded which picker/mode they're building items for. How: This renders the live-typed name (or a fallback) and the chosen mode's own label. */ }
 						This is the list of items that your
-						{ ' ' }{ newNamStr.trim() ? `“${ newNamStr.trim() }”` : 'this picker' }{ /* What: Picker Name Phrase. Why: The hint should name the picker being built, with a plain fallback while the name is empty. How: This renders the trimmed name in curly quotes, or "this picker" when it is blank. */ } picker chooses from.
+						{ newNamStr.trim() ? ` “${ newNamStr.trim() }”` : '' }{ /* What: Picker Name Phrase. Why: The hint should name the picker being built, with nothing added while the name is empty. How: This renders a space and the trimmed name in curly quotes, or nothing when it is blank. */ } picker chooses from.
 						Each time it runs it picks one of these items, following the
 						{ ' ' }“{ SED_NAM_OBJ.MOD_DEF_OBJ[ selModStr ].labStr }” rule that you chose. You will need
 						to add at least 2 items before you can finish creating this picker. You

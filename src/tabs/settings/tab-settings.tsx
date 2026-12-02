@@ -2141,7 +2141,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 										className={` ${ cssModObj.setSubSpa }   ${ cssModObj.setSubSpaFade } `}
 									>{ /* What: Settings Sub Span Element. Why: This row's own description changes meaning based on the mode, and should fade between versions. How: This remounts (via its own mode key) and renders one of 2 explanatory sentences depending on daiModStr. */ }
-										{ daiModStr === 'auto' ? 'A quiet, early hour works best so that your list is ready for you first thing in the morning.' : 'Auto generation is turned off. Turn it on to modify this setting.' }{ /* What: Run Time Copy Expression. Why: The run-time row explains itself differently depending on whether it is editable. How: This renders a scheduling tip while daiModStr is 'auto', otherwise a note that the setting is disabled. */ }
+										{ daiModStr === 'auto' ? 'A quiet, early hour works best so that your list is ready for you first thing in the morning.' : 'Auto-generation is turned off. Turn it on to modify this setting.' }{ /* What: Run Time Copy Expression. Why: The run-time row explains itself differently depending on whether it is editable. How: This renders a scheduling tip while daiModStr is 'auto', otherwise a note that the setting is disabled. */ }
 									</span>
 
 
@@ -2501,7 +2501,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 										<span className={ cssModObj.setNamSpa }>Installing from this page isn’t available here</span>{ /* What: Settings Name Span Element. Why: Each row names itself with this span. How: This renders the fixed label "Installing from this page isn't available here". */ }
 
-										<span className={ cssModObj.setSubSpa }>Some browsers offer <strong>Install app</strong> or <strong>Add to Home screen</strong> in their own menu, so it’s worth a look. Others can’t install web apps at all. There you’d need a Chromium-based browser such as Chrome or Edge. Either way you can keep using Ease My Life right here, just use the <strong>Protect Data</strong> control above to make this browser far less likely to clear it.</span>{ /* What: Settings Sub Span Element. Why: The user needs a clear explanation of why no install option is showing, plus the next-best alternative. How: This renders the fixed explanatory copy. */ }
+										<span className={ cssModObj.setSubSpa }>Some browsers offer <strong>Install app</strong> or <strong>Add to Home screen</strong> in their own menu, so it’s worth a look. Others can’t install web apps at all. There you’d need a Chromium-based browser such as Chrome or Edge. Either way you can keep using Ease My Life right here. Just use the <strong>Protect Data</strong> control above to make this browser far less likely to clear it.</span>{ /* What: Settings Sub Span Element. Why: The user needs a clear explanation of why no install option is showing, plus the next-best alternative. How: This renders the fixed explanatory copy. */ }
 
 
 									</div>
@@ -2520,7 +2520,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 								<InsRowCom
 									labTexStr='Add to your Home Screen'
 									steTexEle={ <>On iPhone and iPad, tap <strong>Share</strong> then <strong>Add to Home Screen</strong>. Do this and Safari stops clearing your data when the app sits unused. Without it, everything here can be wiped after a period of not opening the app.</> }
-									warTexEle={ <><strong>WARNING:</strong> iOS and iPadOS do not copy over your existing data when installing the app. Please use the Export feature below to export your data and then import your data back in using the Import feature.</> }
+									warTexEle={ <><strong>Warning:</strong> iOS and iPadOS do not copy over your existing data when installing the app. Please use the Export feature below to export your data and then import your data back in using the Import feature.</> }
 								/> // What: Install Row Component. Why: iOS needs its own install instructions and data-migration warning, in the same info-row shape as every other row here, minus any action. How: This renders the note's name, its steps, and its warning.
 
 
@@ -2534,7 +2534,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 								<InsRowCom
 									labTexStr='Add to your Dock'
 									steTexEle={ <>On Mac, open Safari’s <strong>File</strong> menu and choose <strong>Add to Dock</strong>. Do this and Safari stops clearing your data when the app sits unused. Without it, everything here can be wiped after a period of not opening the app.</> }
-									warTexEle={ <><strong>WARNING:</strong> macOS does not copy over your existing data when installing the app. Please use the Export feature below to export your data and then import your data back in using the Import feature.</> }
+									warTexEle={ <><strong>Warning:</strong> macOS does not copy over your existing data when installing the app. Please use the Export feature below to export your data and then import your data back in using the Import feature.</> }
 								/> // What: Install Row Component. Why: macOS needs its own install instructions and data-migration warning, in the same info-row shape as every other row here, minus any action. How: This renders the note's name, its steps, and its warning.
 
 

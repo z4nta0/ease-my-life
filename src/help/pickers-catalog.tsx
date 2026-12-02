@@ -182,9 +182,9 @@ const PIC_HEL_ARR : HelIteTyp[] = [ // What: Picker Help Array. Why: This is the
 			<>{ /* What: Body Fragment. Why: This tip's own body groups several lines as one element. How: This wraps them without adding a wrapper element to the tip. */ }
 
 
-				<p>The “Pick One” button runs a manual pick generation for the selected picker, so that you don’t have to completely rely on your todo list’s auto generation.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
+				<p>The “Pick One” button runs a manual pick generation for the selected picker, so that you don’t have to completely rely on your todo list’s auto-generation.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
 
-				<p>Once it resolves and generates a pick it is replaced by the “Send to Today” button, which will add the selected pick to your todo list. The “Re-Roll” button will run the process again and the “Done” button will end the process without doing anything.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
+				<p>Once it resolves and generates a pick, it is replaced by the “Send to Today” button, which will add the selected pick to your todo list. The “Re-Roll” button will run the process again and the “Done” button will end the process without doing anything.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
 
 
 			</>

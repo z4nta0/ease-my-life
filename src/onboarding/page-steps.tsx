@@ -247,7 +247,7 @@ const PIC_TAR_OBJ = { // What: Pickers Target Object. Why: buiTesFun below sprea
 		selStr    : '[data-element-name-hook~="picOneBut"]:not(:disabled), [data-element-name-hook~="picRunDiv"]', // What: Selector String. Why: This step highlights the idle "Pick One" button, falling back to framing the whole stage once it goes busy. How: GuiTouCom spotlights the first alternative that matches.
 		titStr    : 'Manual Generation',
 
-		bodEle : <>The “Pick One” button will <b>allow you to run a manual pick generation for your selected picker</b>, so that you do not have to completely rely on the todo list’s auto generation feature on the Today page. Click the “Pick One” button now to see how this works.</>
+		bodEle : <>The “Pick One” button will <b>allow you to run a manual pick generation for your selected picker</b>, so that you do not have to completely rely on the todo list’s auto-generation feature on the Today page. Click the “Pick One” button now to see how this works.</>
 
 
 	},
@@ -384,7 +384,7 @@ const SET_TAR_OBJ = { // What: Settings Target Object. Why: buiTesFun below spre
 		selStr : '[data-element-name-hook~="setDaiSec"]', // What: Selector String. Why: This step highlights the whole Daily Generator section. How: GuiTouCom spotlights whatever this selector matches.
 		titStr : 'Daily Generator',
 
-		bodEle : <>This is where you can <b>control the daily generator</b>: turn auto generation on or off, choose what time it runs, and enable notifications for when it does.</>
+		bodEle : <>This is where you can <b>control the daily generator</b>: turn auto-generation on or off, choose what time it runs, and enable notifications for when it does.</>
 
 
 	},

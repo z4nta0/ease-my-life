@@ -878,7 +878,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 		selStr : '[data-element-name-hook~="logBloDiv"] [data-element-name-hook~="logStaSpa"]',
 		titStr : 'Status Column',
 
-		bodEle : <>This shows any relevant icons that reflect what has happened to this item today. Please see the KEY row above for what each icon means.</>
+		bodEle : <>This shows any relevant icons that reflect what has happened to this item today. Please see the Key row above for what each icon means.</>
 
 
 	},
