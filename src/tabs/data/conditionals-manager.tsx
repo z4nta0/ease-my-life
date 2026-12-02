@@ -177,7 +177,7 @@ function ConEdiCom ( { actStoObj, conDraObj, curConObj, isaNewBoo, namErrStr, on
 
 
 
-	const savConFun = () => { // What: Save Conditional Function. Why: Save must normalize the name and route through whichever commit path applies (a brand-new conditional vs. an existing one). How: This blocks on a name error, delegates to onSavNewFun for a brand-new conditional, otherwise updates the existing one directly.
+	const savConFun = () => { // What: Save Conditional Function. Why: "Save" must normalize the name and route through whichever commit path applies (a brand-new conditional vs. an existing one). How: This blocks on a name error, delegates to onSavNewFun for a brand-new conditional, otherwise updates the existing one directly.
 
 
 		if ( namErrStr ) return; // What: Name Error Guard. Why: An invalid or colliding name must never be committed. How: This bails out of Save entirely while namErrStr holds a message.
@@ -383,7 +383,7 @@ type CmcProTyp = { actStoObj : ActStoTyp, staAppObj : StaAppTyp }; // What: Cond
  * @summary
  * Lists every conditional as a collapsible card whose body is ConEdiCom. Edits
  * stay in a draft until "Save" (updConFun) or the row's chevron keeps them. A
- * brand-new conditional is held locally (not written to the store) until Save,
+ * brand-new conditional is held locally (not written to the store) until "Save",
  * so a reload or tab-switch mid-create discards it, mirroring the "nothing
  * committed until Save" contract of TabDatCom's own new-picker draft flow.
  * Delete detaches the conditional from any pickers that reference it, which
@@ -421,7 +421,7 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 
 	const [ opeIdeStr, setOpeIdeStr ] = React.useState< string | null >( null );                                     // What: Open Identifier String And Setter. Why: Only one conditional's own row can be expanded for editing at a time. How: This holds whichever conditional's own ID is currently open, or null.
 	const [ conDraObj, setConDraObj ] = React.useState< Partial< ConRcdTyp > | null >( null );                       // What: Conditional Draft Object And Setter. Why: The open row's own in-progress, not-yet-committed field values need somewhere to live. How: This is populated by opeEdiFun and cleared by cloEdiFun.
-	const [ penConObj, setPenConObj ] = React.useState< ( Partial< ConRcdTyp > & { id : string } ) | null >( null ); // What: Pending Conditional Object And Setter. Why: A brand-new conditional is held locally, not written to the store, until Save. How: This holds the brand-new conditional's own object while it's still unsaved.
+	const [ penConObj, setPenConObj ] = React.useState< ( Partial< ConRcdTyp > & { id : string } ) | null >( null ); // What: Pending Conditional Object And Setter. Why: A brand-new conditional is held locally, not written to the store, until "Save". How: This holds the brand-new conditional's own object while it's still unsaved.
 	const [ cloIdeStr, setCloIdeStr ] = React.useState< string | null >( null );                                     // What: Closing Identifier String And Setter. Why: A deleted conditional's own row must finish its collapse-shut animation before actually being removed. How: This holds whichever conditional's own ID is currently mid-delete-animation.
 
 	// #endregion Editor State

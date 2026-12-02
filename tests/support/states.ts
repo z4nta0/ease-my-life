@@ -129,7 +129,7 @@ const EXT_STA_ARR : StaRcdTyp[] = [ // What: Extra State Array. Why: An editor o
 		tabStr : 'picker',
 		widNum : 1280,
 
-		actFun : async ( curPagObj ) => { await curPagObj.locator( '[data-element-name-hook~="picAddBut"]' ).first().click(); } // What: Form Action Function. Why: The state shows the new picker form open. How: This presses the first "Add" button.
+		actFun : async ( curPagObj ) => { await curPagObj.locator( '[data-element-name-hook~="picAddBut"]' ).first().click(); } // What: Form Action Function. Why: The state shows the new picker form open. How: This presses the first "Add New Picker" tab.
 
 
 	},

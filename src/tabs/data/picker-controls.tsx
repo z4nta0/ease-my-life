@@ -297,10 +297,11 @@ type PccProTyp = { actStoObj : ActStoTyp, allGroArr : string[], conIteArr? : Con
  * PicConCom = Picker Controls Component
  *
  * @summary
- * A picker's own "how it picks / when it runs / item controls" body, rendered
- * only while the Controls disclosure is open. Every field edits a local draft
- * of the picker, plus any pending "Fill all", so nothing reaches the picker
- * until "Controls" is saved or closed: "Cancel" and "Delete" drop the draft,
+ * A picker's own "How it picks", "When it runs", and "Item Controls" body,
+ * rendered only while the Controls disclosure is open. Every field edits a
+ * local draft of the picker, plus any pending "Fill all", so nothing reaches
+ * the picker until "Controls" is saved or closed: "Cancel" and "Delete" drop
+ * the draft,
  * while "Save", or "Controls" closing any other way (collapsing, a tab
  * switch), commits it through savEdiFun, the Pickers tab's own edit save,
  * which also resets the items when the type changes. A brand-new draft picker
@@ -1217,7 +1218,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 
-			<div className={` ${ cssModObj.conGroDiv }   ${ cssModObj.conGroDivSched } `}>{ /* What: Controls Group Div Element. Why: Every row in this group (the conditional attachment, daily-generator membership, cadence, weekdays, and holiday skip) describes "when it runs", which the Schedule modifier class styles. How: This wraps the subhead and the schedule rows below. */ }
+			<div className={` ${ cssModObj.conGroDiv }   ${ cssModObj.conGroDivSched } `}>{ /* What: Controls Group Div Element. Why: Every row in this group (the conditional attachment, daily-generator membership, cadence, weekdays, and holiday skip) describes "When it runs", which the Schedule modifier class styles. How: This wraps the subhead and the schedule rows below. */ }
 
 
 				<div className={ cssModObj.conSubDiv }>When it runs</div>{ /* What: Controls Subhead Div Element. Why: Every Controls group needs its own labeled subhead. How: This renders the literal text "When it runs". */ }

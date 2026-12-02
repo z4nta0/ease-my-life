@@ -250,7 +250,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 			namInpRef.current.focus(); // What: Focus Call. Why: The cursor needs to land in the name field. How: This calls the native focus() on the input DOM node.
 
-			namInpRef.current.select(); // What: Select Call. Why: A pre-filled placeholder value (if any) should be fully selected, ready to be typed over. How: This calls the native select() on the input DOM node.
+			namInpRef.current.select(); // What: Select Call. Why: A prefilled placeholder value (if any) should be fully selected, ready to be typed over. How: This calls the native select() on the input DOM node.
 
 
 		}
@@ -1689,7 +1689,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 
 											} }
-										>{ /* What: Conditional Pill Button Element. Why: The user needs an explicit way to open the inline new-conditional editor. How: This selects the 'new' pill and seeds conDraObj from the shared default, pre-filled with this picker's own name, and its New modifier dashes it as a placeholder. */ }
+										>{ /* What: Conditional Pill Button Element. Why: The user needs an explicit way to open the inline new-conditional editor. How: This selects the 'new' pill and seeds conDraObj from the shared default, prefilled with this picker's own name, and its New modifier dashes it as a placeholder. */ }
 
 
 											<IcoSvgCom

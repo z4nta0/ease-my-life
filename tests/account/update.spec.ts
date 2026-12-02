@@ -338,7 +338,7 @@ test( 'a hidden app holds a new version back while a change syncs, then reloads 
 
 
 
-test( 'a hidden app reloads once a rerun uploads a change made during a sync, without waiting out its two minutes', async ( { page : curPagObj } ) => { // What: Rerun Update Test. Why: A sync uploads every change made before it starts, so the two-minute wait a change made during the last sync started must not hold the reload once the rerun has uploaded it. How: This hides the app with the first upload's commit held, makes a second change, then lets the commits through and waits for the reload well inside two minutes.
+test( 'a hidden app reloads once a rerun uploads a change made during a sync, without waiting out its two minutes', async ( { page : curPagObj } ) => { // What: Rerun Update Test. Why: A sync uploads every change made before it starts, so the two-minute wait that a change made during the last sync started must not hold the reload once the rerun has uploaded it. How: This hides the app with the first upload's commit held, makes a second change, then lets the commits through and waits for the reload well inside two minutes.
 
 
 	const { begRevNum, cmtRelFun, errMesArr, manUrlStr } = await cmtHolFun( curPagObj ); // What: Begin Revision Number. Why: Both uploads must move the revision past this. How: This is the revision after the first upload. // What: Commit Release Function. Why: The held commit goes through only once the second change is made. How: This releases it. // What: Error Message Array. Why: The flow fails on a page error before the reload. How: This is the list the setup started. // What: Manifest URL String. Why: The test reads the emulator's copy directly. How: This is the manifest's REST address.

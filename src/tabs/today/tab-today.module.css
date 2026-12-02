@@ -10,7 +10,7 @@
  * below. An animation trigger (a pulse, bump, or closing class) is a module
  * class the tab adds itself, while a state keys off an aria or data
  * attribute, such as a selected rail button's data-rail-select-active. The
- * footer's Edit Mode button hides through --but-bas-dis, which ButBasCom
+ * footer's "Edit Mode" button hides through --but-bas-dis, which ButBasCom
  * reads.
  *
  * @author z4nta0 <https://github.com/z4nta0>
