@@ -300,7 +300,7 @@ const buiAddFun = ( varKeyStr : string, staAppObj : StaAppTyp ) : TouSteTyp => {
 		tabStr : 'today',                                                                             // What: Tab String. Why: GuiTouCom needs to know which app tab this step's own target lives on. How: This is read by GuiTouCom's own tab-sync effect.
 		titStr : 'Create a Reminder',                                                                 // What: Title String. Why: This step's own coach card needs a heading naming what it does. How: GuiTouCom renders this as the step's own heading text.
 
-		bodEle : <>The “+” button is always present on the Today page and will <b>open the interface for creating a Reminder</b>. Go ahead and click the “+” button now.</>, // What: Body Element. Why: This step's own coach card needs a plain description of what the "+" button does. How: GuiTouCom renders this as the step's own descriptive paragraph, written as JSX so specific phrases can be bolded.
+		bodEle : <>The “+” button is always present on the Today page and will <b>open the interface for creating a reminder</b>. Go ahead and click the “+” button now.</>, // What: Body Element. Why: This step's own coach card needs a plain description of what the "+" button does. How: GuiTouCom renders this as the step's own descriptive paragraph, written as JSX so specific phrases can be bolded.
 
 		runFun : () => { // What: Run Function. Why: The live sample's own prefill data needs staging onto the bus before the real click opens the form. How: This looks up the live sample task, falling back to ONB_TAS_ARR's own static template, then publishes the sample's ID as createdFromSample, its name, its repeat, and (when it has them) its days of the week onto the bus.
 
@@ -434,7 +434,7 @@ const buiSubFun = ( varKeyStr : string ) : TouSteTyp => ({ // What: Build Submit
 	bodEle : varKeyStr === 'recurring' ? ( // What: Body Element. Why: The recurring varKeyStr needs an extra sentence about the recurrence date the one-time varKeyStr does not. How: This ternary picks between 2 JSX bodies based on varKeyStr.
 
 
-		<>We’re all done creating this reminder item. Go ahead and click the “Add” button now to <b>add it to your todo list</b>. NOTE: if you selected a day other than today as the recurrence date, then this item will not show up in your todo list until it is due.</> // What: Recurring Body Branch. Why: A recurring reminder dated later than today will not show up until it is due. How: This adds a note saying so after the shared instruction.
+		<>We’re all done creating this reminder item. Go ahead and click the “Add” button now to <b>add it to your todo list</b>. Note: if you selected a day other than today as the recurrence date, this item won’t show up in your todo list until it is due.</> // What: Recurring Body Branch. Why: A recurring reminder dated later than today will not show up until it is due. How: This adds a note saying so after the shared instruction.
 
 
 	) : ( // What: One-Time Body Branch Wrapper. Why: A one-time reminder needs only the shared instruction. How: This renders the instruction alone while varKeyStr is not recurring.

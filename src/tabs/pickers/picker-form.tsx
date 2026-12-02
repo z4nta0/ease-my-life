@@ -2056,7 +2056,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 					{ selModStr === 'weighted' && ( // What: Weighted Note Check. Why: Weighted and Dynamic both introduce the per-item weight concept, worth explaining once items are being added. How: This renders the note only for that mode.
 
 
-						<p className={ cssModObj.steHinPar }>Because you chose “Weighted”, each item also has a weight. A higher weight means an item has a higher chance of being picked. e.g. a w2 item will be picked about twice as often as a w1. Leave them all at w1 for an even start. You can always change these later.</p> // What: Step Hint Paragraph Element. Why: Weighted items carry a weight the user should understand. How: This renders a fixed explanation.
+						<p className={ cssModObj.steHinPar }>Because you chose “Weighted”, each item also has a weight. A higher weight means an item has a higher chance of being picked. For example, a w2 item will be picked about twice as often as a w1. Leave them all at w1 for an even start. You can always change these later.</p> // What: Step Hint Paragraph Element. Why: Weighted items carry a weight the user should understand. How: This renders a fixed explanation.
 
 
 					) }
@@ -2064,7 +2064,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 					{ selModStr === 'dynamic' && ( // What: Dynamic Note Check. Why: Same reasoning as the Weighted note above, worded to also quote the mode's own live label. How: This renders the note only for that mode.
 
 
-						<p className={ cssModObj.steHinPar }>Because you chose “{ SED_NAM_OBJ.MOD_DEF_OBJ[ selModStr ].labStr }”, each item also has a weight. A higher weight means an item has a higher chance of being picked. e.g. a w2 item will be picked about twice as often as a w1. Leave them all at w1 for an even start. You can always change these later.</p> // What: Step Hint Paragraph Element. Why: Dynamic items carry a weight plus a drift bonus the user should understand. How: This renders an explanation naming the chosen mode.
+						<p className={ cssModObj.steHinPar }>Because you chose “{ SED_NAM_OBJ.MOD_DEF_OBJ[ selModStr ].labStr }”, each item also has a weight. A higher weight means an item has a higher chance of being picked. For example, a w2 item will be picked about twice as often as a w1. Leave them all at w1 for an even start. You can always change these later.</p> // What: Step Hint Paragraph Element. Why: Dynamic items carry a weight plus a drift bonus the user should understand. How: This renders an explanation naming the chosen mode.
 
 
 					) }

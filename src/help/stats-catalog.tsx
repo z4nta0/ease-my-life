@@ -76,7 +76,7 @@ const STA_HEL_ARR : HelIteTyp[] = [ // What: Stats Help Array. Why: This is the 
 		selStr : '[data-element-name-hook~="typFilDiv"] [data-element-name-hook~="filPilBut"]',
 		titStr : 'Type Filter',
 
-		bodEle : <>This filters the pickers row below by type. You can select picker mode (Truly Random, Weighted, Dynamic Weighted, Ease Up, Ease Down), Conditionals or Reminders, independent of the Group filter above with both narrowing the row together.</>
+		bodEle : <>This filters the pickers row below by type. You can select a picker mode (Truly Random, Weighted, Dynamic Weighted, Ease Up, or Ease Down), Conditionals, or Reminders. It works independently of the Group filter above, and both narrow the row together.</>
 
 
 	},
@@ -387,7 +387,7 @@ const STA_HEL_ARR : HelIteTyp[] = [ // What: Stats Help Array. Why: This is the 
 		selStr : '[data-element-name-hook~="souBreDiv"]',
 		titStr : 'Picker Items Chosen Type',
 
-		bodEle : <>This breaks down how your picker items made it onto your todo list. This includes auto-generated, re-rolled or hand-picked from the Pickers tab.</>
+		bodEle : <>This breaks down how your picker items made it onto your todo list. This includes items that were auto-generated, re-rolled, or hand-picked from the Pickers tab.</>
 
 
 	},

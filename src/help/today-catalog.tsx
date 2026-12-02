@@ -839,7 +839,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 		selStr : '[data-element-name-hook~="logBloDiv"] [data-element-name-hook~="logGenSpa"]',
 		titStr : 'At Gen Column',
 
-		bodEle : <>This lists the item’s value at the moment your todo list was generated. This only applies to Dynamic Weighted, Ease Up and Ease Down picker items, it shows N/A otherwise.</>
+		bodEle : <>This lists the item’s value at the moment your todo list was generated. This only applies to Dynamic Weighted, Ease Up, and Ease Down picker items; others show N/A.</>
 
 
 	},
@@ -904,7 +904,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 		selStr : '[data-element-name-hook~="logConDiv"] [data-element-name-hook~="logGenSpa"]',
 		titStr : 'At Gen Column',
 
-		bodEle : <>This lists the conditional’s value at the moment your todo list was generated. This only applies to Dynamic Weighted, Ease Up and Ease Down conditionals, it shows N/A otherwise.</>
+		bodEle : <>This lists the conditional’s value at the moment your todo list was generated. This only applies to Dynamic Weighted, Ease Up, and Ease Down conditionals; others show N/A.</>
 
 
 	},

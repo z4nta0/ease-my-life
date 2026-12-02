@@ -202,7 +202,7 @@ function PriPolCom () : React.JSX.Element {
 
 			<h4>Data That Stays on Your Device</h4>{ /* What: Sub-Subsection Heading Element. Why: This marks the start of a narrower subsection under the h3 above it. How: This renders as a plain h4, styled by the prose rules of whatever container it renders into. */ }
 
-			<p>Everything You create in Ease My Life, including Your pickers, items, reminders, history, and settings, is stored in Your browser’s own storage on Your Device. It is not sent to Us, and We cannot see it, unless You buy sync, as described under Accounts, Sync, and Payments. If You sign in, Your sign-in session is kept in the same storage. Clearing Your browser’s data for the Website, or choosing Reset in Settings under Data control, removes it.</p>{ /* What: Body Paragraph Element. Why: This is one paragraph of the document's own body copy. How: This is plain static text. */ }
+			<p>Everything You create in Ease My Life, including Your pickers, items, reminders, history, and settings, is stored in Your browser’s own storage on Your Device. It is not sent to Us, and We cannot see it, unless You buy sync, as described under Accounts, Sync, and Payments. If You sign in, Your sign-in session is kept in the same storage. Clearing Your browser’s data for the Website, or choosing “Reset” in Settings, under Data control, removes it.</p>{ /* What: Body Paragraph Element. Why: This is one paragraph of the document's own body copy. How: This is plain static text. */ }
 
 			<h4>Personal Data</h4>{ /* What: Sub-Subsection Heading Element. Why: This marks the start of a narrower subsection under the h3 above it. How: This renders as a plain h4, styled by the prose rules of whatever container it renders into. */ }
 
@@ -284,7 +284,7 @@ function PriPolCom () : React.JSX.Element {
 
 			<p>You have the right to delete or request that We assist in deleting the Personal Data that We have collected about You.</p>{ /* What: Body Paragraph Element. Why: This is one paragraph of the document's own body copy. How: This is plain static text. */ }
 
-			<p>You can delete everything stored on Your Device at any time by choosing Reset in Settings, under Data control. You can delete Your cloud copy as described under Deleting Your Cloud Copy. To delete Your Account, or any other Personal Data We hold, such as a support message, contact Us.</p>{ /* What: Body Paragraph Element. Why: This is one paragraph of the document's own body copy. How: This is plain static text. */ }
+			<p>You can delete everything stored on Your Device at any time by choosing “Reset” in Settings, under Data control. You can delete Your cloud copy as described under Deleting Your Cloud Copy. To delete Your Account, or any other Personal Data We hold, such as a support message, contact Us.</p>{ /* What: Body Paragraph Element. Why: This is one paragraph of the document's own body copy. How: This is plain static text. */ }
 
 			<p>Please note, however, that We may need to retain certain information when We have a legal obligation or lawful basis to do so.</p>{ /* What: Body Paragraph Element. Why: This is one paragraph of the document's own body copy. How: This is plain static text. */ }
 
@@ -346,7 +346,7 @@ function PriPolCom () : React.JSX.Element {
 
 			<h3>Deleting Your Cloud Copy</h3>{ /* What: Subsection Heading Element. Why: This marks the start of a subsection under the section above it. How: This renders as a plain h3, styled by the prose rules of whatever container it renders into. */ }
 
-			<p>You can delete Your cloud copy at any time in Settings, under Data control, by choosing Reset and then Reset and delete cloud copy. That removes Your data from Firestore and signs the device out. A device that is still signed in to Your Account will upload its own data again the next time it syncs, so sign out of Your other devices first, or reset them too. Signing out keeps everything on the device. To delete Your Account itself, contact Us.</p>{ /* What: Body Paragraph Element. Why: This is one paragraph of the document's own body copy. How: This is plain static text. */ }
+			<p>You can delete Your cloud copy at any time in Settings, under Data control, by choosing “Reset” and then “Reset and delete cloud copy”. That removes Your data from Firestore and signs the device out. A device that is still signed in to Your Account will upload its own data again the next time it syncs, so sign out of Your other devices first, or reset them too. Signing out keeps everything on the device. To delete Your Account itself, contact Us.</p>{ /* What: Body Paragraph Element. Why: This is one paragraph of the document's own body copy. How: This is plain static text. */ }
 
 			<h2>Children’s and Minors’ Privacy</h2>{ /* What: Top-Level Section Heading Element. Why: This marks the start of one of the document's own major sections. How: This renders as a plain h2, styled by the prose rules of whatever container it renders into. */ }
 
