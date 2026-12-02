@@ -1453,8 +1453,8 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 		 * Stamps the generation time and snapshots every item's and
 		 * conditional's own value at that moment, so the Day Log can show
 		 * its "At generation" and "After" columns. It is Today-only and
-		 * overwritten by every "Regenerate"; because values are done-gated, the
-		 * live values only drift from this snapshot once entries are
+		 * overwritten by every "Regenerate"; because values are done-gated,
+		 * the live values only drift from this snapshot once entries are
 		 * completed.
 		 *
 		 * @author z4nta0 <https://github.com/z4nta0>
