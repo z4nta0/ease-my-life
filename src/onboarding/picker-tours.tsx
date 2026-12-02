@@ -66,7 +66,7 @@ import type { TouSteTyp } from './tour-runner.tsx';     // What: Tour Step Type.
 // #region Intro And Copy Content
 
 const DEF_LAT_ELE = <>This controls the <b>maximum number of days that a task item must wait before it should be picked again</b>. This is also useful since most chores need to be done again within a certain timeframe.</>;                        // What: Default Latest Element. Why: This is buiLatFun's own fallback body, used whenever a sample's own picCopObj has no latEle override. How: This is read as `picCopObj.latEle || DEF_LAT_ELE` inside buiLatFun below.
-const DEF_NAM_ELE = <>This is the name of the task item and is <b>what will show up in your todo list if it is picked</b>. We’ve already filled this out for you but feel free to customize it to whatever you’d prefer.</>;                          // What: Default Name Element. Why: This is buiNamFun's own fallback body, used whenever a sample's own picCopObj has no namEle override. How: This is read as `picCopObj.namEle || DEF_NAM_ELE` inside buiNamFun below.
+const DEF_NAM_ELE = <>This is the name of the task item and is <b>what will show up in your todo list if it is picked</b>. We’ve already filled this out for you, but feel free to customize it to whatever you’d prefer.</>;                          // What: Default Name Element. Why: This is buiNamFun's own fallback body, used whenever a sample's own picCopObj has no namEle override. How: This is read as `picCopObj.namEle || DEF_NAM_ELE` inside buiNamFun below.
 const DEF_SOO_ELE = <>This controls the <b>minimum number of days that a task item must wait before it becomes eligible to be picked again</b>. This is useful since most chores do not usually need to be done again within a certain timeframe.</>; // What: Default Soonest Element. Why: This is buiSooFun's own fallback body, used whenever a sample's own picCopObj has no sooEle override. How: This is read as `picCopObj.sooEle || DEF_SOO_ELE` inside buiSooFun below.
 
 
@@ -159,7 +159,7 @@ const PIC_COP_OBJ : Record< string, { bodEle : React.ReactNode, latEle? : React.
 
 		bodEle : <>This tutorial will guide you through creating a Dinner picker. This type of picker is an Ease Up and is <b>perfect for something like meals where you don’t want an item to be picked twice within, say, 1 week</b>. For example, once it picks “Spaghetti and meatballs”, you don’t want that meal picked again for at least 1 week but also no later than 2 weeks. Let’s create one of these now.</>,
 		latEle : <>This controls the <b>maximum number of days that a meal item must wait before it should be picked again</b>. This is also useful since you usually want a meal to be picked again within a certain timeframe.</>,
-		namEle : <>This is the name of the meal item and is <b>what will show up in your todo list if it is picked</b>. We’ve already filled this out for you but feel free to customize it to whatever you’d prefer.</>,
+		namEle : <>This is the name of the meal item and is <b>what will show up in your todo list if it is picked</b>. We’ve already filled this out for you, but feel free to customize it to whatever you’d prefer.</>,
 		sooEle : <>This controls the <b>minimum number of days that a meal item must wait before it becomes eligible to be picked again</b>. This is useful since you do not usually want the same meal to be chosen again within a certain timeframe.</>
 
 
@@ -187,7 +187,7 @@ const PIC_COP_OBJ : Record< string, { bodEle : React.ReactNode, latEle? : React.
 
 		bodEle : <>This tutorial will guide you through creating a Relax picker. This type of picker is an Ease Down and is <b>perfect for activities you want to stick with for a few days at a time instead of changing every day</b>. For example, once it picks “Read a book”, that activity will stay as the picked item for at least 5 days but no more than a week before a new activity is chosen. Let’s create one of these now.</>,
 		latEle : <>This controls the <b>maximum number of days that an activity item will stay picked before it discharges</b> and another item is picked. This is also useful since most activities you don’t want to stay picked past a certain timeframe.</>,
-		namEle : <>This is the name of the activity item and is <b>what will show up in your todo list if it is picked</b>. We’ve already filled this out for you but feel free to customize it to whatever you’d prefer.</>,
+		namEle : <>This is the name of the activity item and is <b>what will show up in your todo list if it is picked</b>. We’ve already filled this out for you, but feel free to customize it to whatever you’d prefer.</>,
 		sooEle : <>This controls the <b>minimum number of days that an activity item will stay picked before it discharges</b> and another item is picked. This is useful since most activities you want to stick with for a certain timeframe instead of changing every day.</>
 
 
@@ -202,7 +202,7 @@ const PIC_COP_OBJ : Record< string, { bodEle : React.ReactNode, latEle? : React.
 
 		bodEle : <>This tutorial will guide you through creating a Workouts picker. This type of picker is an Ease Up and is <b>perfect for something like workouts where you don’t want the same workout to be picked twice within, say, a few days</b>. For example, once it picks “Chest”, you don’t want that workout item picked again for at least 5 days but also no later than a week. Let’s create one of these now.</>,
 		latEle : <>This controls the <b>maximum number of days that a workout item must wait before it should be picked again</b>. This is also useful since you usually want a workout to be picked again within a certain timeframe.</>,
-		namEle : <>This is the name of the workout item and is <b>what will show up in your todo list if it is picked</b>. We’ve already filled this out for you but feel free to customize it to whatever you’d prefer.</>,
+		namEle : <>This is the name of the workout item and is <b>what will show up in your todo list if it is picked</b>. We’ve already filled this out for you, but feel free to customize it to whatever you’d prefer.</>,
 		sooEle : <>This controls the <b>minimum number of days that a workout item must wait before it becomes eligible to be picked again</b>. This is useful since you do not usually want the same workout to be chosen again within a certain timeframe.</>
 
 
@@ -338,7 +338,7 @@ const GRO_STE_OBJ = { // What: Group Step Object. Why: This step highlights the 
 	tabStr : 'picker',            // What: Tab String. Why: GuiTouCom needs to know which app tab this step's own target lives on. How: This is read by GuiTouCom's own tab-sync effect.
 	titStr : 'Attach to a group', // What: Title String. Why: This step's own coach card needs a heading naming what it does. How: GuiTouCom renders this as the step's own heading text.
 
-	bodEle : <>This is the group that the picker will be attached to and <b>controls how pickers are organized on the Today page</b>. You can either select an existing group or create a new one. We’ve already filled this out for you but feel free to customize it to whatever you’d prefer.</>, // What: Body Element. Why: This step's own coach card needs a plain description of what the Group field is for. How: GuiTouCom renders this as the step's own descriptive paragraph, written as JSX so specific phrases can be bolded.
+	bodEle : <>This is the group that the picker will be attached to and <b>controls how pickers are organized on the Today page</b>. You can either select an existing group or create a new one. We’ve already filled this out for you, but feel free to customize it to whatever you’d prefer.</>, // What: Body Element. Why: This step's own coach card needs a plain description of what the Group field is for. How: GuiTouCom renders this as the step's own descriptive paragraph, written as JSX so specific phrases can be bolded.
 	selStr : '[data-element-name-hook~="picFieDiv"] :is([data-element-name-hook~="forFieDiv"], [data-element-name-hook~="forFieFie"]):nth-child(2)' // What: Selector String. Why: This step highlights the Group field's whole group. How: GuiTouCom spotlights whatever this selector matches.
 
 
@@ -446,7 +446,7 @@ const NAM_STE_OBJ = { // What: Name Step Object. Why: This step highlights the c
 	tabStr : 'picker',         // What: Tab String. Why: GuiTouCom needs to know which app tab this step's own target lives on. How: This is read by GuiTouCom's own tab-sync effect.
 	titStr : 'Give it a name', // What: Title String. Why: This step's own coach card needs a heading naming what it does. How: GuiTouCom renders this as the step's own heading text.
 
-	bodEle : <>This is the <b>name of the picker</b> and should be descriptive of the types of items contained in its list of items. We’ve already filled this out for you but feel free to customize it to whatever you’d prefer.</>, // What: Body Element. Why: This step's own coach card needs a plain description of what the Name field is for. How: GuiTouCom renders this as the step's own descriptive paragraph, written as JSX so specific phrases can be bolded.
+	bodEle : <>This is the <b>name of the picker</b> and should be descriptive of the types of items contained in its list of items. We’ve already filled this out for you, but feel free to customize it to whatever you’d prefer.</>, // What: Body Element. Why: This step's own coach card needs a plain description of what the Name field is for. How: GuiTouCom renders this as the step's own descriptive paragraph, written as JSX so specific phrases can be bolded.
 	selStr : '[data-element-name-hook~="picFieDiv"] :is([data-element-name-hook~="forFieDiv"], [data-element-name-hook~="forFieFie"]):first-child'                                                                                     // What: Selector String. Why: This step highlights the Name field's whole group. How: GuiTouCom spotlights whatever this selector matches.
 
 

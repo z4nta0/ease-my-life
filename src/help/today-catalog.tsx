@@ -233,7 +233,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 
 				<p>When you click this circle, it marks the item as completed and updates the progress ring’s completed count. When all items are completed, your Day Streak increases and the celebration animations will play.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
 
-				<p>For items that belong to a picker with updatable values, marking as complete will also apply updates to all of the pickers’ items. Dynamic Weighted items will have their boost value increased or reset to 0. Ease Up and Ease Down items will have their charge values increased or decreased, respectively.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
+				<p>For items that belong to a picker with updatable values, marking as complete will also apply updates to all of that picker’s items. Dynamic Weighted items will have their boost value increased or reset to 0. Ease Up and Ease Down items will have their charge values increased or decreased, respectively.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
 
 
 			</>

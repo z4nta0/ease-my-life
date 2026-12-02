@@ -244,7 +244,7 @@ function dayFlaFun ( picLogArr : PclRowTyp[], picIdeStr : string, dayKeyStr : st
 function forDueFun ( dueDatObj : Date | null, dayKeyStr : string ) : string {
 
 
-	if ( !dueDatObj ) return 'No upcoming'; // What: No Upcoming Guard. Why: A reminder with no real next occurrence at all needs its own plain label. How: This returns immediately when dueDatObj is falsy.
+	if ( !dueDatObj ) return 'Not due again'; // What: Not Due Again Guard. Why: A reminder with no real next occurrence at all needs its own plain label. How: This returns immediately when dueDatObj is falsy.
 
 
 

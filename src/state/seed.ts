@@ -145,7 +145,7 @@ const MOD_DEF_OBJ : Record< string, { hinArr : string[], labStr : string } > = {
 
 			'Ruleset: This picker’s ruleset is exactly the same as the Weighted picker, but it also adds a second per-item value that increments the weighted value every time an item is not picked and then resets its value every time that it is.',
 
-			'Explanation: This is a good choice for mitigating almost all of the Truly Random drawbacks by tuning individual items’ % chance to make them more (or less) likely to be picked. Furthermore, by adding a dynamic per-item value it makes it increasingly likely to be picked when it isn’t and less likely when it is. For example, it can still pick the exact same item multiple times in a row or an item can go a long time without being picked, although it is much less likely to do so.'
+			'Explanation: This is a good choice for mitigating almost all of the Truly Random drawbacks by tuning individual items’ % chance to make them more (or less) likely to be picked. Furthermore, its dynamic per-item value makes an item increasingly likely to be picked each time it isn’t, and resets once it is. For example, it can still pick the exact same item multiple times in a row or an item can go a long time without being picked, although it is much less likely to do so.'
 
 
 		]

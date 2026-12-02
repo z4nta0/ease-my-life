@@ -4313,8 +4313,8 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 									{ remMetStr === 'recent' // What: Reminder Note Expression. Why: The note paragraph's own text depends on the active metric. How: This picks one of three explanations by remMetStr, testing for Recent first.
 										? 'Every reminder that has been completed. Once you check one off on the Today page, it will show up here.'         // What: Recent Note Branch. Why: Recent lists every completion. How: This explains where rows come from.
 										: remMetStr === 'completions'                                                                                       // What: Completions Note Check. Why: Completions has its own explanation. How: This tests for it next.
-										? 'Total count for the number of times that a Reminder item was completed on the Today page.'                       // What: Completions Note Branch. Why: Completions are per-reminder totals. How: This explains the count.
-										: 'Total count for the number of times that a Reminder item was skipped using the “Skip” button on the Today page.' // What: Skipped Note Branch. Why: Skipped is the only pill left. How: This explains the skip count.
+										? 'Total count for the number of times that a reminder item was completed on the Today page.'                       // What: Completions Note Branch. Why: Completions are per-reminder totals. How: This explains the count.
+										: 'Total count for the number of times that a reminder item was skipped using the “Skip” button on the Today page.' // What: Skipped Note Branch. Why: Skipped is the only pill left. How: This explains the skip count.
 									}
 								</p>
 
