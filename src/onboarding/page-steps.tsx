@@ -481,7 +481,7 @@ const STA_TAR_OBJ = { // What: Stats Target Object. Why: buiTesFun below spreads
 		selStr : '[data-element-name-hook~="breCarDiv"]', // What: Selector String. Why: This step highlights the whole picker breakdown card. How: GuiTouCom spotlights whatever this selector matches.
 		titStr : 'Picker Breakdown',
 
-		bodEle : <>Once a specific picker is selected, its individual items are broken down here. You can <b>view things like pick count, pick frequency, last picked date</b> and others. This concludes the Stats page tutorial. Click “Done” when you are ready.</>
+		bodEle : <>Once a specific picker is selected, its individual items are broken down here. You can <b>view things like pick count, pick frequency, last picked date</b>, and others. This concludes the Stats page tutorial. Click “Done” when you are ready.</>
 
 
 	},

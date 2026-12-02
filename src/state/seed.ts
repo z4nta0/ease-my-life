@@ -125,7 +125,7 @@ const MOD_DEF_OBJ : Record< string, { hinArr : string[], labStr : string } > = {
 		hinArr : [
 
 
-			'Ruleset: This picker’s ruleset uses adjustable, weighted per-item values that can make them more (or less) likely to be picked.',
+			'Ruleset: This picker’s ruleset uses adjustable, weighted per-item values that can make an item more (or less) likely to be picked.',
 
 			'Explanation: This is a good choice for mitigating some of the Truly Random drawbacks by tuning individual items’ % chance to make them more (or less) likely to be picked. For example, it can still pick the exact same item multiple times in a row, or an item can go a long time without being picked, although it is less likely to do so.'
 
