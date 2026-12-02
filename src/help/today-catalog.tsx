@@ -284,7 +284,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 
 					<div className={ cssModObj.butLabDiv }><IcoSvgCom className={ cssModObj.butLabSvg } icoNamStr='ediEle' sizSteStr='bas' /><b>Edit:</b></div>{ /* What: Button Label Div Element. Why: This pairs an icon with a bold action name inside its own group. How: This is rendered as-is inside the tip. */ }{ /* Vertical Rhythm Base ~= 14.572px */ }
 
-					<p>This button adjusts this item’s properties. That includes its name, schedule (reminders only), values (pickers only) and active toggle (pickers only).</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
+					<p>This button adjusts this item’s properties. That includes its name, schedule (reminders only), values (pickers only), and active toggle (pickers only).</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
 
 
 				</div>
@@ -327,7 +327,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 
 					<div className={ cssModObj.butLabDiv }><IcoSvgCom className={ cssModObj.butLabSvg } icoNamStr='ediEle' sizSteStr='bas' /><b>Edit:</b></div>{ /* What: Button Label Div Element. Why: This pairs an icon with a bold action name inside its own group. How: This is rendered as-is inside the tip. */ }{ /* Vertical Rhythm Base ~= 14.572px */ }
 
-					<p>This button adjusts this item’s properties. That includes its name, schedule (reminders only), values (pickers only) and active toggle (pickers only).</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
+					<p>This button adjusts this item’s properties. That includes its name, schedule (reminders only), values (pickers only), and active toggle (pickers only).</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
 
 
 				</div>
@@ -826,7 +826,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 		selStr : '[data-element-name-hook~="logBloDiv"] [data-element-name-hook~="logIteSpa"]',
 		titStr : 'Item Column',
 
-		bodEle : <>This lists every item in this picker’s pool. It also shows its weight (Weighted), weight + boost (Dynamic Weighted) or eligible range (Ease Up or Ease Down), depending on the picker’s mode.</>
+		bodEle : <>This lists every item in this picker’s pool. It also shows its weight (Weighted), weight + boost (Dynamic Weighted), or eligible range (Ease Up or Ease Down), depending on the picker’s mode.</>
 
 
 	},
