@@ -1373,7 +1373,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 							className={` ${ cssModObj.setSubSpa }   ${ cssModObj.setSubSpaFade } `}
 						>{ /* What: Setting Sub Span Element. Why: The row needs a live one-line explanation, cross-faded via its own key change. How: This renders whichever of the 2 explanations below matches draPicObj.includeInDaily. */ }
 							{ draPicObj.includeInDaily // What: Daily Membership Check. Why: The explanation depends on whether the picker is in the daily generator. How: This picks one of the 2 phrases below based on draPicObj.includeInDaily.
-								? <>will run <strong>every time</strong> the Today page's daily generator is run</> // What: Daily Phrase. Why: A member picker runs every time the generator does. How: This renders a fixed explanation.
+								? <>will run <strong>every time</strong> the Today page’s daily generator is run</> // What: Daily Phrase. Why: A member picker runs every time the generator does. How: This renders a fixed explanation.
 								: <>can only be <strong>run manually</strong> in the Pickers tab</>                 // What: Manual Phrase. Why: A non-member picker can only be run by hand. How: This renders a fixed explanation pointing at the Pickers tab.
 							}
 						</span>
@@ -1799,8 +1799,8 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 							className={` ${ cssModObj.setSubSpa }   ${ cssModObj.setSubSpaFade } `}
 						>{ /* What: Setting Sub Span Element. Why: The row needs a live one-line explanation, cross-faded via its own key change. How: This renders whichever of the 2 explanations below matches draPicObj.avoidDuplicates. */ }
 							{ draPicObj.avoidDuplicates // What: Avoid Duplicates Check. Why: The explanation depends on the duplicates setting. How: This picks one of the 2 phrases below based on avoidDuplicates.
-								? <><strong>won't pick</strong> an item whose name is already on today's todo list</>     // What: Avoid Duplicates Phrase. Why: The picker skips items already on today's list. How: This renders a fixed explanation.
-								: <><strong>may pick</strong> an item even if its name is already on today's todo list</> // What: Allow Duplicates Phrase. Why: The picker may repeat an item already on today's list. How: This renders a fixed explanation.
+								? <><strong>won’t pick</strong> an item whose name is already on today’s todo list</>     // What: Avoid Duplicates Phrase. Why: The picker skips items already on today's list. How: This renders a fixed explanation.
+								: <><strong>may pick</strong> an item even if its name is already on today’s todo list</> // What: Allow Duplicates Phrase. Why: The picker may repeat an item already on today's list. How: This renders a fixed explanation.
 							}
 						</span>
 

@@ -83,11 +83,11 @@ function synTexFun ( accSynObj : AccSynTyp ) : string {
 
 
 
-	if ( accSynObj.synStaStr === 'offline' ) return "You're offline. Changes are saved on this device and will sync when you're back online."; // What: Offline Return. Why: Being offline loses nothing. How: This reassures.
+	if ( accSynObj.synStaStr === 'offline' ) return 'You’re offline. Changes are saved on this device and will sync when you’re back online.'; // What: Offline Return. Why: Being offline loses nothing. How: This reassures.
 
 
 
-	if ( accSynObj.synStaStr === 'error' ) return "The last sync didn't finish. It will try again the next time something changes, or you can sync now."; // What: Error Return. Why: A failed sync retries. How: This explains when.
+	if ( accSynObj.synStaStr === 'error' ) return 'The last sync didn’t finish. It will try again the next time something changes, or you can sync now.'; // What: Error Return. Why: A failed sync retries. How: This explains when.
 
 
 
@@ -378,7 +378,7 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 										id='accEmaSpa'
 
 										className={` ${ cssModObj.setSubSpa }   ${ cssModObj.setSubSpaFade } `}
-									>{ linSenStr ? `A sign-in link is on its way to ${ linSenStr }. Open it on this device to finish.` : "We'll email you a link that signs you in, with no password to remember." }</span>{ /* What: Settings Sub Span Element. Why: The row explains the link before sending it and where it went after. How: This picks its sentence by whether a link was sent, fading the new one in through its second class, setSubSpaFade, and describes the field. */ }
+									>{ linSenStr ? `A sign-in link is on its way to ${ linSenStr }. Open it on this device to finish.` : 'We’ll email you a link that signs you in, with no password to remember.' }</span>{ /* What: Settings Sub Span Element. Why: The row explains the link before sending it and where it went after. How: This picks its sentence by whether a link was sent, fading the new one in through its second class, setSubSpaFade, and describes the field. */ }
 
 
 
@@ -450,7 +450,7 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 										id='accPasSpa'
 
 										className={ cssModObj.setSubSpa }
-									>Using the installed app? If the link opened in your browser instead, copy that page's address and paste it here.</span>{ /* What: Settings Sub Span Element. Why: A link that opened somewhere other than this app needs another way to finish. How: This explains the workaround, and describes the field. */ }
+									>Using the installed app? If the link opened in your browser instead, copy that page’s address and paste it here.</span>{ /* What: Settings Sub Span Element. Why: A link that opened somewhere other than this app needs another way to finish. How: This explains the workaround, and describes the field. */ }
 
 
 
@@ -552,7 +552,7 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 										key={ String( accSynObj.purPenBoo ) } // What: Pending Key. Why: The swap between the price and the wait should fade. How: A new key remounts the span when the purchase starts or ends, replaying its fade.
 
 										className={` ${ cssModObj.setSubSpa }   ${ cssModObj.setSubSpaFade } `}
-									>{ accSynObj.purPenBoo ? 'Finishing your purchase. This usually takes a few seconds.' : `A one-time purchase of ${ SYN_PRI_STR }, not a subscription. Once it's unlocked, this account keeps your data the same on every device you sign in to.` }</span>{ /* What: Settings Sub Span Element. Why: The price model matters to the decision, and a returning buyer should know the unlock is on its way. How: This states the price and model, or the wait, fading between them through its second class, setSubSpaFade. */ }
+									>{ accSynObj.purPenBoo ? 'Finishing your purchase. This usually takes a few seconds.' : `A one-time purchase of ${ SYN_PRI_STR }, not a subscription. Once it’s unlocked, this account keeps your data the same on every device you sign in to.` }</span>{ /* What: Settings Sub Span Element. Why: The price model matters to the decision, and a returning buyer should know the unlock is on its way. How: This states the price and model, or the wait, fading between them through its second class, setSubSpaFade. */ }
 
 
 								</div>
@@ -588,7 +588,7 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 
 									<span className={ cssModObj.setNamSpa }>Which data should this account keep?</span>{ /* What: Settings Name Span Element. Why: The row asks its question. How: This renders it. */ }
 
-									<span className={ cssModObj.setSubSpa }>Your account already holds data from another device, and this device has its own. Keeping the account's data replaces this device's pickers and reminders, though its past history is kept. Keeping this device's data replaces the account's copy on every device.</span>{ /* What: Settings Sub Span Element. Why: Either choice replaces something, so each consequence is spelled out. How: This explains both. */ }
+									<span className={ cssModObj.setSubSpa }>Your account already holds data from another device, and this device has its own. Keeping the account’s data replaces this device’s pickers and reminders, though its past history is kept. Keeping this device’s data replaces the account’s copy on every device.</span>{ /* What: Settings Sub Span Element. Why: Either choice replaces something, so each consequence is spelled out. How: This explains both. */ }
 
 
 								</div>
@@ -605,7 +605,7 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 										sizValStr='sm'
 
 										onClick={ accSynObj.choAccFun }
-									>Keep the account's data</ButBasCom>{ /* What: Button Base Component. Why: This is one of the two first-sync choices, and the one set as the primary button. How: This runs the first sync keeping the account's data. Its data-element-name-hook is read by the test suites. */ }
+									>Keep the account’s data</ButBasCom>{ /* What: Button Base Component. Why: This is one of the two first-sync choices, and the one set as the primary button. How: This runs the first sync keeping the account's data. Its data-element-name-hook is read by the test suites. */ }
 
 
 
@@ -616,7 +616,7 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 										sizValStr='sm'
 
 										onClick={ accSynObj.choDevFun }
-									>Keep this device's data</ButBasCom>{ /* What: Button Base Component. Why: This device's data may be the newer one. How: This runs the first sync keeping it. */ }
+									>Keep this device’s data</ButBasCom>{ /* What: Button Base Component. Why: This device's data may be the newer one. How: This runs the first sync keeping it. */ }
 
 
 								</div>

@@ -2962,7 +2962,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 						onClick={ () => onNavTabFun && onNavTabFun( 'data' ) } // What: Data Tab Navigation Click. Why: The subtitle link must not fail when no navigation callback was passed. How: This calls onNavTabFun with 'data' only when onNavTabFun is set.
 					>Data page</button>{ /* What: Sub Link Button Element. Why: The subtitle's own explanation needs a working shortcut to the Data tab. How: This calls onNavTabFun with 'data' when clicked, guarding against a missing onNavTabFun prop. */ }
 
-					, so that you can view the statistics here in order to see if your created items' numbers line up with your expectations and then tweak them in the Data page if they do not.
+					, so that you can view the statistics here in order to see if your created items’ numbers line up with your expectations and then tweak them in the Data page if they do not.
 
 
 				</p>

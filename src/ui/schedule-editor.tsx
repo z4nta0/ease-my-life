@@ -1029,7 +1029,7 @@ function SchEdiCom ( { aniExtBoo = false, layVarStr, onPatTasFun, staAppObj, tas
 					className={` ${ cssModObj.fieSubSpa }   ${ cssModObj.fieSubSpaFading } `}
 				>{ /* What: Field Subtitle Span Element. Why: This is the live summary of when the reminder will actually start showing. How: This re-keys (and so re-fades) whenever oncFutBoo flips, rendering one of the 2 branches below. Its fieSubSpaFading class plays the fade. */ }
 					{ oncFutBoo // What: Start Phrase Pick. Why: A future start date defers the reminder, while a today-or-past one shows at once. How: This picks the phrase below based on oncFutBoo.
-						? <>won't show on the Today page until <strong>{ oncLabStr }</strong></> // What: Future Start Phrase. Why: A future start date genuinely defers the reminder, so the summary must say so. How: This names oncLabStr as the date it will start showing.
+						? <>won’t show on the Today page until <strong>{ oncLabStr }</strong></> // What: Future Start Phrase. Why: A future start date genuinely defers the reminder, so the summary must say so. How: This names oncLabStr as the date it will start showing.
 						: <>shows on the Today page <strong>right away</strong></>               // What: Immediate Start Phrase. Why: The default (today-or-past) start date needs no extra explanation. How: This renders the plain reassurance phrase.
 					}
 				</span>

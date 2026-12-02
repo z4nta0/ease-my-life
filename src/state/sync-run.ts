@@ -479,7 +479,7 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 			const firModObj = await staWatFun(); // What: Firebase Module Object. Why: The sign-in goes through Firebase. How: This loads and watches.
 
 
-			if ( !firModObj.isaLinFun( linCurStr ) ) { setAccErrStr( "That isn't a sign-in link from Ease My Life." ); return; } // What: Wrong Link Guard. Why: A pasted address might not be a sign-in link at all. How: This explains and stops.
+			if ( !firModObj.isaLinFun( linCurStr ) ) { setAccErrStr( 'That isn’t a sign-in link from Ease My Life.' ); return; } // What: Wrong Link Guard. Why: A pasted address might not be a sign-in link at all. How: This explains and stops.
 
 
 
@@ -943,7 +943,7 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 
 				setPurPenBoo( false ); // What: Pending Clear. Why: The wait is over. How: This ends it.
 
-				setAccErrStr( "Your purchase hasn't come through yet. It can take a few minutes, so reload the app to check again, or contact support if it doesn't." ); // What: Delay Message. Why: The person paid and deserves to know what's next. How: This explains.
+				setAccErrStr( 'Your purchase hasn’t come through yet. It can take a few minutes, so reload the app to check again, or contact support if it doesn’t.' ); // What: Delay Message. Why: The person paid and deserves to know what's next. How: This explains.
 
 
 
@@ -1123,7 +1123,7 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 			const cheBodObj = await cheResObj.json().catch( () => ( {} ) ) as { error? : string, url? : string }; // What: Checkout Body Object. Why: The reply is read as holding a url or an error. How: This parses it, or nothing when it isn't JSON. // What: Type Assertion Note. Why: The reply is read as holding a url or an error. How: The as types that shape.
 
 
-			if ( !cheResObj.ok || !cheBodObj.url ) { setAccErrStr( cheBodObj.error || "The checkout couldn't be started. Try again in a moment." ); return; } // What: Refused Guard. Why: The function explains its refusals. How: This shows its sentence and stops.
+			if ( !cheResObj.ok || !cheBodObj.url ) { setAccErrStr( cheBodObj.error || 'The checkout couldn’t be started. Try again in a moment.' ); return; } // What: Refused Guard. Why: The function explains its refusals. How: This shows its sentence and stops.
 
 
 
@@ -1137,7 +1137,7 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 
 			console.warn( errCatObj ); // What: Failure Log. Why: The cause stays visible to anyone debugging. How: This logs it.
 
-			setAccErrStr( "The checkout couldn't be started. Check your connection, then try again." ); // What: Failure Message. Why: The person can check their connection and try again. How: This says so.
+			setAccErrStr( 'The checkout couldn’t be started. Check your connection, then try again.' ); // What: Failure Message. Why: The person can check their connection and try again. How: This says so.
 
 
 		}
@@ -1214,7 +1214,7 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 				wipActRef.current = false; // What: Sync Unblock. Why: The reset didn't happen, so syncing carries on. How: This clears the mark.
 
 
-				setAccErrStr( cldDelBoo ? "Your cloud copy couldn't be deleted, so nothing was reset. Check your connection, then try again." : "Signing out didn't finish, so nothing was reset. Try again." ); // What: Failure Message. Why: The person can simply retry. How: This says what failed.
+				setAccErrStr( cldDelBoo ? 'Your cloud copy couldn’t be deleted, so nothing was reset. Check your connection, then try again.' : 'Signing out didn’t finish, so nothing was reset. Try again.' ); // What: Failure Message. Why: The person can simply retry. How: This says what failed.
 
 
 
@@ -1255,7 +1255,7 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 
 			console.warn( errCatObj ); // What: Failure Log. Why: The cause stays visible to anyone debugging. How: This logs it.
 
-			setAccErrStr( "Google sign-in didn't finish. Check that pop-ups are allowed, then try again." ); // What: Failure Message. Why: A blocked pop-up is a cause the person can fix, so the message names it. How: This says so.
+			setAccErrStr( 'Google sign-in didn’t finish. Check that pop-ups are allowed, then try again.' ); // What: Failure Message. Why: A blocked pop-up is a cause the person can fix, so the message names it. How: This says so.
 
 
 		}
@@ -1289,7 +1289,7 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 
 			console.warn( errCatObj ); // What: Failure Log. Why: The cause stays visible to anyone debugging. How: This logs it.
 
-			setAccErrStr( "The sign-in link couldn't be sent. Check the address, then try again." ); // What: Failure Message. Why: A mistyped address is a cause the person can fix, so the message names it. How: This says so.
+			setAccErrStr( 'The sign-in link couldn’t be sent. Check the address, then try again.' ); // What: Failure Message. Why: A mistyped address is a cause the person can fix, so the message names it. How: This says so.
 
 
 
@@ -1323,7 +1323,7 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 
 			console.warn( errCatObj ); // What: Failure Log. Why: The cause stays visible to anyone debugging. How: This logs it.
 
-			setAccErrStr( "Signing out didn't finish. Try again." ); // What: Failure Message. Why: The person can try again. How: This says so.
+			setAccErrStr( 'Signing out didn’t finish. Try again.' ); // What: Failure Message. Why: The person can try again. How: This says so.
 
 
 		}

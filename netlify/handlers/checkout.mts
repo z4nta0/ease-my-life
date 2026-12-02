@@ -122,7 +122,7 @@ async function cheSerFun ( reqCurObj : Request, netCotObj : NetCotTyp ) : Promis
 	const proIdeStr = isaLivBoo ? PRO_LIV_STR : PRO_SAN_STR; // What: Product Identifier String. Why: Each Polar has its own copy of the product. How: This picks this deploy's.
 
 
-	if ( !polTokStr || !proIdeStr ) return errResFun( "Checkout isn't set up on this version of the site yet.", 503 ); // What: Setup Guard. Why: A preview without the sandbox set up can't sell anything. How: This says so.
+	if ( !polTokStr || !proIdeStr ) return errResFun( 'Checkout isn’t set up on this version of the site yet.', 503 ); // What: Setup Guard. Why: A preview without the sandbox set up can't sell anything. How: This says so.
 
 	// #endregion Polar Setup
 
@@ -167,7 +167,7 @@ async function cheSerFun ( reqCurObj : Request, netCotObj : NetCotTyp ) : Promis
 
 
 
-		return errResFun( "The checkout couldn't be started. Try again in a moment.", 502 ); // What: Failure Return. Why: The buyer needs to know the checkout didn't start. How: This says so.
+		return errResFun( 'The checkout couldn’t be started. Try again in a moment.', 502 ); // What: Failure Return. Why: The buyer needs to know the checkout didn't start. How: This says so.
 
 
 	}

@@ -792,8 +792,8 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 		const nexLabStr = nexDatFun( visResObj.nexObj, curTasObj.repeat === 'annual' );                   // What: Next Label String. Why: A hidden-today message should still say when the reminder will next appear, when known. How: This calls nexDatFun against visResObj's own nexObj date.
 
 		const newMesObj = visResObj.visBoo // What: New Message Object. Why: The announcement differs for an add that shows today versus one that doesn't. How: This picks the success or hidden-today message object based on visResObj's own visBoo flag.
-			? { okaBoo : true, texStr : `"${ curTasObj.name }" added.` } // What: Success Message Object. Why: A visible-today add just needs a short confirmation. How: This names curTasObj's own name in the confirmation text.
-			: { okaBoo : false, texStr : `"${ curTasObj.name }" added, but it will not show up in today's todo list.${ nexLabStr ? ` It will next appear on ${ nexLabStr }.` : '' }` }; // What: Hidden Message Object. Why: A not-visible-today add needs the fuller explanation, plus the next-appearance date when known. How: This names curTasObj's own name and appends nexLabStr's own sentence when it resolved to something.
+			? { okaBoo : true, texStr : `“${ curTasObj.name }” added.` } // What: Success Message Object. Why: A visible-today add just needs a short confirmation. How: This names curTasObj's own name in the confirmation text.
+			: { okaBoo : false, texStr : `“${ curTasObj.name }” added, but it will not show up in today’s todo list.${ nexLabStr ? ` It will next appear on ${ nexLabStr }.` : '' }` }; // What: Hidden Message Object. Why: A not-visible-today add needs the fuller explanation, plus the next-appearance date when known. How: This names curTasObj's own name and appends nexLabStr's own sentence when it resolved to something.
 
 		// #endregion Message Build
 
