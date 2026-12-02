@@ -25,7 +25,7 @@ import type { TodEntTyp } from '../../src/core/data-model.ts'; // What: Today En
  * Checks what a single check-off did to the saved state, comparing the
  * state just before the click with the state just after it. Completing an
  * entry applies exactly what it staged: each update row's value, weight,
- * and charge step, one more pick, and a fresh lastPicked on the picked item,
+ * and charge step, one more pick and a fresh lastPicked on the picked item,
  * the picker patch, and for a non-daily entry the period it ran. Nothing
  * else may change, apart from the entry itself, its pick-log row, the
  * streak, and the conditional and conditional log effects below.

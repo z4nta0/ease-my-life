@@ -114,7 +114,7 @@ const PIC_HEL_ARR : HelIteTyp[] = [ // What: Picker Help Array. Why: This is the
 		selStr    : ':is([data-element-name-hook~="picAddBut"], [data-element-name-hook~="picAddSpa"])',
 		titStr    : 'Create New Pickers',
 
-		bodEle : <>This is where you can create new pickers. This button will open up a full page form with 2 parts, picker settings, and picker items.</>
+		bodEle : <>This is where you can create new pickers. This button will open up a full page form with 2 parts, picker settings and picker items.</>
 
 
 	},

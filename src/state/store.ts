@@ -3213,7 +3213,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 		 * mode changes it resets every item the picker owns to fresh defaults
 		 * for the new mode, since an item's weight, value, and drift band from
 		 * the old mode have no meaning in the new one. Mirrors addPicFun's
-		 * field normalization (name de-duplication, cadence, and days,
+		 * field normalization (name de-duplication, cadence and days, and
 		 * conditional attach).
 		 *
 		 * @author z4nta0 <https://github.com/z4nta0>

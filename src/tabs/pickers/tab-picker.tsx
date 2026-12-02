@@ -920,7 +920,7 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 
 
 							} }
-						/> // What: Picker Form Component. Why: Creating a picker uses the full two-step form. How: This is passed the prefill, the existing groups, and conditionals, and the create/cancel handlers.
+						/> // What: Picker Form Component. Why: Creating a picker uses the full two-step form. How: This is passed the prefill, the existing groups and conditionals, and the create/cancel handlers.
 
 
 					) : actPicObj ? ( // What: Picker View Check. Why: With the form closed, the selected picker's own view shows, when there is one. How: This renders PicVieCom only while actPicObj exists.
