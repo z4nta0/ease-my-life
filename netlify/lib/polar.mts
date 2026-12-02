@@ -166,7 +166,7 @@ function verWebFun ( bodTexStr : string, reqHeaObj : Headers, webSecStr : string
 	// #region Header Validation
 
 	const mesIdeStr = reqHeaObj.get( 'webhook-id' );        // What: Message Identifier String. Why: The ID is part of what's signed. How: This reads its header.
-	const mesSigStr = reqHeaObj.get( 'webhook-signature' ); // What: Message Signature String. Why: The signatures to check. How: This reads their header.
+	const mesSigStr = reqHeaObj.get( 'webhook-signature' ); // What: Message Signature String. Why: These are the signatures to check. How: This reads their header.
 	const mesTimStr = reqHeaObj.get( 'webhook-timestamp' ); // What: Message Timestamp String. Why: The time is signed and checked for freshness. How: This reads its header.
 
 

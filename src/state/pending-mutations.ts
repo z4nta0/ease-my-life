@@ -916,7 +916,7 @@ function rebPenFun ( todEntArr : TodEntTyp[], picRcdArr : PicRcdTyp[], iteIdeStr
  * spuDroFun = Stale-Pending-Updates Drop Function
  *
  * @summary
- * Strips any stale updates row for the given item IDs from every NOT-YET-DONE
+ * Strips any stale updates row for the given item IDs from every not-yet-done
  * entry's own pending, except an entry whose own itemId is one of those IDs.
  * See the design-rationale comment at the top of this file for why this
  * exists.

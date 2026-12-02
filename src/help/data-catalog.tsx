@@ -942,7 +942,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 
 	// #region Editing A Picker Item
 
-	// EntEdiCom, the shared item editor from ui/entry-editor.tsx, is reused here. Which of these actually renders depends on the owning PICKER's mode, so most items below only ever show up for some modes: Charge Range (Ease Up/Ease Down only), Weight (Weighted/Dynamic Weighted), Boost (Dynamic Weighted only). Active and the footer always render regardless of mode.
+	// EntEdiCom, the shared item editor from ui/entry-editor.tsx, is reused here. Which of these actually renders depends on the owning picker's mode, so most items below only ever show up for some modes: Charge Range (Ease Up/Ease Down only), Weight (Weighted/Dynamic Weighted), Boost (Dynamic Weighted only). Active and the footer always render regardless of mode.
 	{ // What: Item Name Help Item. Why: This is the on-demand help tip for the Item Name element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // .rowNamInp is also used by the Conditionals section's own name field (same .lisIteDiv wrapper shape), :has(.entEdiDiv) picks out only a .lisIteDiv that's actually an item editor, since .entEdiDiv is unique to EntEdiCom and never rendered for a conditional.
 
 

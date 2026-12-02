@@ -757,7 +757,7 @@ const buiTs1Fun = ( pagKeyStr : string, runSteFun? : () => void, priButStr : str
  * The blur is deferred a frame, not a cosmetic choice. Dispatching the reset
  * 'input' event calls React's onChange (setDraNamStr) synchronously, but that
  * only schedules the re-render, draft's actual value inside the
- * ALREADY-DEFINED cmtEdiFun closure doesn't update until React re-renders.
+ * already-defined cmtEdiFun closure doesn't update until React re-renders.
  * Calling blur() in the same tick invokes that same (stale) cmtEdiFun, reading
  * the pre-reset, still-typed draft, and genuinely renames the group for real.
  * This is not hypothetical: it's exactly how an earlier version of this
@@ -794,7 +794,7 @@ const canRenFun = () : void => { // What: Cancel Rename Function. Why: A Back ou
 
 	renInpEle.dispatchEvent( new Event( 'input', { bubbles : true } ) ); // What: Input Event Dispatch. Why: React's own onChange (setDraNamStr) must see this reset value to update its own draft state. How: This dispatches a bubbling native 'input' event off renInpEle.
 
-	requestAnimationFrame( () => renInpEle.blur() ); // What: Deferred Blur Call. Why: Blurring in the same tick would read the ALREADY-DEFINED cmtEdiFun closure's own stale, pre-reset draft and genuinely rename the group. How: This defers the blur a frame, after React's own re-render has updated draft to the reset value.
+	requestAnimationFrame( () => renInpEle.blur() ); // What: Deferred Blur Call. Why: Blurring in the same tick would read the already-defined cmtEdiFun closure's own stale, pre-reset draft and genuinely rename the group. How: This defers the blur a frame, after React's own re-render has updated draft to the reset value.
 
 
 };

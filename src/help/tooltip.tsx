@@ -48,7 +48,7 @@ import type { HelRecTyp } from './geometry.ts';     // What: Help Rect Type. Why
  * Where the open tip should sit relative to the target it describes, the same
  * "prefer below, flip above if it would clip, clamp horizontally" idea as both
  * InfTipCom's own plaTipFun and the tour's own coach placement. Both axes are
- * TARGET-relative (the badge only marks where to click), except that a column
+ * target-relative (the badge only marks where to click), except that a column
  * group member's above placement anchors to its badge (badAncNum), since that
  * badge sits well above the member's own rect: vertically it clears the
  * target's own rect so a big target cannot have "below" still land inside its

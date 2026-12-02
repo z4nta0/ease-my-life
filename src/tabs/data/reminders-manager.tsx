@@ -457,7 +457,7 @@ function OptMatCom ( { actStoObj, onCloConFun, remOptObj } : OmcProTyp ) : React
 
 
 
-	const canMatFun = () => { // What: Cancel Matrix Function. Why: Cancel drops the draft and closes the body. How: This marks the close handled, then collapses the body.
+	const canMatFun = () => { // What: Cancel Matrix Function. Why: "Cancel" drops the draft and closes the body. How: This marks the close handled, then collapses the body.
 
 
 		hanCloRef.current = true; // What: Handled Close Mark. Why: The unmount must not commit a draft "Cancel" dropped. How: This flips hanCloRef.
@@ -470,7 +470,7 @@ function OptMatCom ( { actStoObj, onCloConFun, remOptObj } : OmcProTyp ) : React
 
 
 
-	const savMatFun = () => { // What: Save Matrix Function. Why: Save keeps the draft and closes the body. How: This commits the draft, then collapses the body.
+	const savMatFun = () => { // What: Save Matrix Function. Why: "Save" keeps the draft and closes the body. How: This commits the draft, then collapses the body.
 
 
 		cmtOptFun(); // What: Commit Options Call. Why: "Save" keeps every toggle. How: This calls cmtOptFun.
@@ -768,7 +768,7 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 
 
 
-	React.useEffect( () => { // What: Scroll Into View Effect. Why: Only a BRAND-NEW reminder's own editor opening should auto-scroll; reopening an existing reminder's editor should not yank the viewport. How: This guards on newAddRef still matching opeIdeStr, then scrolls opeRowRef's own current node into view, waiting for the ColDisCom open animation to finish first (unless reduced motion).
+	React.useEffect( () => { // What: Scroll Into View Effect. Why: Only a brand-new reminder's own editor opening should auto-scroll; reopening an existing reminder's editor should not yank the viewport. How: This guards on newAddRef still matching opeIdeStr, then scrolls opeRowRef's own current node into view, waiting for the ColDisCom open animation to finish first (unless reduced motion).
 
 
 		const notNewBoo = newAddRef.current !== opeIdeStr; // What: Not New Boolean. Why: Reopening an existing reminder must not scroll. How: This checks newAddRef's own current ID doesn't match opeIdeStr.

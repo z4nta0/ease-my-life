@@ -224,7 +224,7 @@ before( () => { // What: Setup Hook. Why: The handlers read their setup from the
 test( 'a signed order.paid for the sync product sets the paid claim and keeps other claims', async () => { // What: Paid Order Test. Why: A purchase must unlock its account. How: This sends a tagged order and reads the claims.
 
 
-	const accNewObj = await accNewFun( true, { beta : true } ); // What: Account New Object. Why: The buyer's account, with another claim to keep. How: This creates it.
+	const accNewObj = await accNewFun( true, { beta : true } ); // What: Account New Object. Why: This is the buyer's account, with another claim to keep. How: This creates it.
 	const webResObj = await webSerFun( webReqFun( { data : { customer : { external_id : accNewObj.uidStr }, id : 'ord1', product_id : PRO_LIV_STR, status : 'paid' }, type : 'order.paid' } ), LIV_COT_OBJ ); // What: Webhook Response Object. Why: The order is delivered. How: This calls the handler.
 
 
@@ -239,7 +239,7 @@ test( 'a signed order.paid for the sync product sets the paid claim and keeps ot
 test( 'a webhook with a bad signature or an old timestamp is refused and changes nothing', async () => { // What: Signature Test. Why: Nobody but Polar may unlock an account. How: This sends forged and stale orders.
 
 
-	const accNewObj = await accNewFun( true ); // What: Account New Object. Why: The target of the forged order. How: This creates it.
+	const accNewObj = await accNewFun( true ); // What: Account New Object. Why: This is the target of the forged order. How: This creates it.
 	const ordEveObj = { data : { customer : { external_id : accNewObj.uidStr }, id : 'ord2', product_id : PRO_LIV_STR, status : 'paid' }, type : 'order.paid' }; // What: Order Event Object. Why: Both attempts send the same order. How: This builds it.
 
 
@@ -258,7 +258,7 @@ test( 'a whsec_ secret signs with its decoded key, as Polar signs', async () => 
 	// #region Signed Delivery Setup
 
 	const keyRawObj = Buffer.from( 'polar-test-signing-key-bytes-0001' ); // What: Key Raw Object. Why: The signature is made with the raw key. How: This is a known key.
-	const accNewObj = await accNewFun( true );                            // What: Account New Object. Why: The buyer's account. How: This creates it.
+	const accNewObj = await accNewFun( true );                            // What: Account New Object. Why: This is the buyer's account. How: This creates it.
 
 
 	process.env.POLAR_WEBHOOK_SECRET = `whsec_${ keyRawObj.toString( 'base64' ) }`; // What: Base64 Secret Setting. Why: This is the shape of a Polar secret. How: This writes the key as whsec_ plus base64.
@@ -295,7 +295,7 @@ test( 'an untagged order finds its account by email, and only a full refund clea
 
 	// #region Paid Delivery
 
-	const accNewObj = await accNewFun( true );                                                                                // What: Account New Object. Why: The buyer's account. How: This creates it.
+	const accNewObj = await accNewFun( true );                                                                                // What: Account New Object. Why: This is the buyer's account. How: This creates it.
 	const ordDatObj = { customer : { email : accNewObj.emaStr, external_id : null }, id : 'ord3', product_id : PRO_LIV_STR }; // What: Order Data Object. Why: The order names its buyer by email alone. How: This builds it.
 
 
@@ -333,7 +333,7 @@ test( 'an untagged order finds its account by email, and only a full refund clea
 test( 'an order for another product is acknowledged and unlocks nothing', async () => { // What: Other Product Test. Why: Only the sync product unlocks sync. How: This sends an order for another product.
 
 
-	const accNewObj = await accNewFun( true ); // What: Account New Object. Why: The buyer's account. How: This creates it.
+	const accNewObj = await accNewFun( true ); // What: Account New Object. Why: This is the buyer's account. How: This creates it.
 	const webResObj = await webSerFun( webReqFun( { data : { customer : { external_id : accNewObj.uidStr }, id : 'ord4', product_id : 'another-product', status : 'paid' }, type : 'order.paid' } ), LIV_COT_OBJ ); // What: Webhook Response Object. Why: The order is delivered. How: This calls the handler.
 
 
@@ -350,8 +350,8 @@ test( 'the checkout refuses a missing or unverified sign-in and a deploy without
 
 	// #region Test Accounts
 
-	const unvAccObj = await accNewFun( false ); // What: Unverified Account Object. Why: An account without a verified email. How: This creates it.
-	const verAccObj = await accNewFun( true );  // What: Verified Account Object. Why: A verified account, refused only where the token is missing. How: This creates it.
+	const unvAccObj = await accNewFun( false ); // What: Unverified Account Object. Why: This is an account without a verified email. How: This creates it.
+	const verAccObj = await accNewFun( true );  // What: Verified Account Object. Why: This is a verified account, refused only where the token is missing. How: This creates it.
 
 
 
@@ -403,7 +403,7 @@ test( 'the checkout refuses a missing or unverified sign-in and a deploy without
 test( "the checkout asks Polar for the sync product tagged with the buyer's account, and a preview asks the sandbox", async () => { // What: Checkout Request Test. Why: The webhook relies on the checkout's tags. How: This stubs Polar's API and reads what the function sent.
 
 
-	const accNewObj = await accNewFun( true ); // What: Account New Object. Why: The buyer's account. How: This creates it.
+	const accNewObj = await accNewFun( true ); // What: Account New Object. Why: This is the buyer's account. How: This creates it.
 	const oriFetFun = globalThis.fetch;        // What: Original Fetch Function. Why: The stub must hand everything but Polar back to the real fetch. How: This keeps it.
 
 	let polReqObj : { bodStr : string, urlStr : string } | null = null; // What: Polar Request Object. Why: The test reads what the function sent Polar. How: The stub stores it.

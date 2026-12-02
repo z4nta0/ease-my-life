@@ -451,7 +451,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 	const feaStaObj = staAppObj.onboarding.appFeatures;                  // What: Feature State Object. Why: Every App Features check below needs this same map. How: This reads staAppObj.onboarding.appFeatures.
 	const fsrFlaBoo = !!staAppObj.onboarding.appFeaturesSectionResolved; // What: Feature-Section-Resolved Flag Boolean. Why: A persisted snapshot, only ever flipped true inside genLisFun itself, deliberately not a live check during the user's original first-ever pass, so finishing the last of the 8 tutorials doesn't yank the whole section out from under them mid-session with no natural boundary; it stays visible, fully checked, until their next real generation. How: This reads staAppObj.onboarding.appFeaturesSectionResolved.
-	const fecDonBoo = !!staAppObj.onboarding.appFeaturesEverCompleted;   // What: Feature-Ever-Completed Done Boolean. Why: Unlike fsrFlaBoo, this is never reset by Replay Tour, set once alongside it and staying true forever after, same "permanent, one-way" semantics as cheDonBoo itself; it distinguishes "this is the user's original, first-ever pass" from "this is a REPLAY", since both share the identical feaStaObj shape otherwise. How: This reads staAppObj.onboarding.appFeaturesEverCompleted.
+	const fecDonBoo = !!staAppObj.onboarding.appFeaturesEverCompleted;   // What: Feature-Ever-Completed Done Boolean. Why: Unlike fsrFlaBoo, this is never reset by Replay Tour, set once alongside it and staying true forever after, same "permanent, one-way" semantics as cheDonBoo itself; it distinguishes "this is the user's original, first-ever pass" from "this is a replay", since both share the identical feaStaObj shape otherwise. How: This reads staAppObj.onboarding.appFeaturesEverCompleted.
 
 	// #endregion App Features Gates
 
@@ -997,7 +997,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 			} );
 
 
-			const celTotNum = carEleLis.length * durMilFun( 'm03' ) + durMilFun( 'p07' ); // What: Celebration Total Number. Why: The cleanup below must wait for the LONGEST-running piece of the celebration, whichever style is active. How: This adds the cascade's own total stagger to the card exhale's own p07 duration step. // Duration Base Minus 3 ~= 67.9ms, Duration Base Plus 7 ~= 1,130.0ms
+			const celTotNum = carEleLis.length * durMilFun( 'm03' ) + durMilFun( 'p07' ); // What: Celebration Total Number. Why: The cleanup below must wait for the longest-running piece of the celebration, whichever style is active. How: This adds the cascade's own total stagger to the card exhale's own p07 duration step. // Duration Base Minus 3 ~= 67.9ms, Duration Base Plus 7 ~= 1,130.0ms
 
 
 			const celEndTim = setTimeout( () => { // What: Celebration End Timeout. Why: Every celebration effect (ring class, per-card exhale, particles) must clean itself up once its own animation has actually finished. How: This runs after the longer of a fixed floor or celTotNum, clearing every piece of state/CSS this branch set.
@@ -1256,7 +1256,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	const hanCheFun = ( entRcdObj : TodRowTyp[ 'entRcdObj' ] ) => { // What: Handle Check Function. Why: Toggling done also needs to stage the brief "fresh" cue, but only on a genuine not-done-to-done transition, never on an uncheck. How: This calls actStoObj.togDonFun, then stages jusCheStr only when wasDonBoo was false.
 
 
-		const wasDonBoo = entRcdObj.done; // What: Was Done Boolean. Why: The fresh-cue guard below needs to know the PRE-toggle state. How: This reads entRcdObj.done before actStoObj.togDonFun below flips it.
+		const wasDonBoo = entRcdObj.done; // What: Was Done Boolean. Why: The fresh-cue guard below needs to know the pre-toggle state. How: This reads entRcdObj.done before actStoObj.togDonFun below flips it.
 
 
 		actStoObj.togDonFun( entRcdObj.eid ); // What: Toggle Done Call. Why: This is the actual completion toggle, applying (or reverting) this entry's own pending mutation. How: This calls actStoObj.togDonFun with entRcdObj's own eid.
@@ -2856,7 +2856,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 		 * @summary
 		 * Completed one-time reminders are purged by
 		 * actStoObj.setEntFun below; playing their exit animation
-		 * first, rather than letting them vanish instantly, uses the PRE-
+		 * first, rather than letting them vanish instantly, uses the pre-
 		 * generate anchor (this genLisFun call hasn't bumped generatedAt
 		 * yet), matching what's actually on screen right now. Reminders
 		 * whose day arrived while the generator was overdue weren't shown
@@ -2868,9 +2868,9 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 		 *
 		*/
 
-		const oldDueArr = TAS_NAM_OBJ.visTodFun( staAppObj.tasks, staAppObj.reminderOpts, staAppObj.holidays, remAncObj );              // What: Old Due Array. Why: This is exactly what RemSecCom is showing right now, before this generation's own anchor shift. How: This calls TAS_NAM_OBJ.visTodFun with the PRE-generate remAncObj.
+		const oldDueArr = TAS_NAM_OBJ.visTodFun( staAppObj.tasks, staAppObj.reminderOpts, staAppObj.holidays, remAncObj );              // What: Old Due Array. Why: This is exactly what RemSecCom is showing right now, before this generation's own anchor shift. How: This calls TAS_NAM_OBJ.visTodFun with the pre-generate remAncObj.
 		const depTasArr = oldDueArr.filter( ( curTasObj ) => TAS_NAM_OBJ.isaFulFun( curTasObj ) ).map( ( curTasObj ) => curTasObj.id ); // What: Departing Task Array. Why: A completed one-time reminder is about to be purged and needs its own exit animation first. How: This filters oldDueArr down to completed-once entries, then maps to just their IDs.
-		const oldDueSet = new Set( oldDueArr.map( ( curTasObj ) => curTasObj.id ) );                                                    // What: Old Due Set. Why: The arrival diff below needs a fast membership check against the PRE-generate visible set. How: This collects every oldDueArr entry's own ID.
+		const oldDueSet = new Set( oldDueArr.map( ( curTasObj ) => curTasObj.id ) );                                                    // What: Old Due Set. Why: The arrival diff below needs a fast membership check against the pre-generate visible set. How: This collects every oldDueArr entry's own ID.
 		const newDueArr = TAS_NAM_OBJ.visTodFun( staAppObj.tasks, staAppObj.reminderOpts, staAppObj.holidays, genNowObj );              // What: New Due Array. Why: This is what becomes visible under the fresh, post-generate anchor. How: This calls TAS_NAM_OBJ.visTodFun with genNowObj as the anchor.
 		const ariTasArr = newDueArr.filter( ( curTasObj ) => !oldDueSet.has( curTasObj.id ) ).map( ( curTasObj ) => curTasObj.id );     // What: Arriving Task Array. Why: This is exactly which reminders are newly visible and deserve an entrance animation. How: This filters newDueArr down to IDs absent from oldDueSet.
 
@@ -3047,7 +3047,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 			const bouDatObj = new Date( cheNowObj ); // What: Boundary Date Object. Why: The most recent occurrence of the run time needs its own mutable Date to adjust below. How: This starts as a copy of cheNowObj.
 
 
-			bouDatObj.setHours( runHouNum, runMinNum, 0, 0 ); // What: Boundary Hours Set. Why: This pins bouDatObj to TODAY's own run time, before the day-back adjustment below. How: This sets bouDatObj's own hours/minutes/seconds/ms.
+			bouDatObj.setHours( runHouNum, runMinNum, 0, 0 ); // What: Boundary Hours Set. Why: This pins bouDatObj to today's own run time, before the day-back adjustment below. How: This sets bouDatObj's own hours/minutes/seconds/ms.
 
 
 			if ( bouDatObj > cheNowObj ) bouDatObj.setDate( bouDatObj.getDate() - 1 ); // What: Day-Back Adjustment. Why: If today's own run time hasn't happened yet, the most recent occurrence was actually yesterday's. How: This subtracts 1 day from bouDatObj only when it is still in the future relative to cheNowObj.
