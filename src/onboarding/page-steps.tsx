@@ -86,7 +86,7 @@ const DAT_TAR_OBJ = { // What: Data Target Object. Why: buiTesFun below spreads 
 		selStr : '[data-element-name-hook~="datCreBut"]', // What: Selector String. Why: This step highlights the real "Create Picker" button at the bottom of the list. How: GuiTouCom spotlights whatever this selector matches.
 		titStr : 'Create New Picker',
 
-		bodEle : <>This creates a new picker directly from this list, respecting the group, type and conditional filters if they are used. This concludes the Data page tutorial. Click “Done” when you are ready.</>
+		bodEle : <>This creates a new picker directly from this list, respecting the group, type, and conditional filters if they are used. This concludes the Data page tutorial. Click “Done” when you are ready.</>
 
 
 	},
@@ -280,7 +280,7 @@ const PIC_TAR_OBJ = { // What: Pickers Target Object. Why: buiTesFun below sprea
 		selStr : '[data-element-name-hook~="pooIteDiv"]', // What: Selector String. Why: This step highlights the whole item pool, excluding the "Add Item" button. How: GuiTouCom spotlights whatever this selector matches.
 		titStr : 'Picker Items',
 
-		bodEle : <>Here you can <b>view all items in this picker’s pool</b>. You can see a given item’s values, if applicable, as well as the <b>Send to Today, Edit and Delete buttons</b>. These buttons are disabled for this tutorial.</>
+		bodEle : <>Here you can <b>view all items in this picker’s pool</b>. You can see a given item’s values, if applicable, as well as the <b>Send to Today, Edit, and Delete buttons</b>. These buttons are disabled for this tutorial.</>
 
 
 	},
@@ -373,7 +373,7 @@ const SET_TAR_OBJ = { // What: Settings Target Object. Why: buiTesFun below spre
 		selStr : '[data-element-name-hook~="setAppSec"]', // What: Selector String. Why: This step highlights the whole Appearance section. How: GuiTouCom spotlights whatever this selector matches.
 		titStr : 'App Customization',
 
-		bodEle : <>This is where you can <b>customize the app’s look and feel</b>: light, dark and custom theme colors, completion celebration animations, picker pick animations, and tab bar placement.</>
+		bodEle : <>This is where you can <b>customize the app’s look and feel</b>: light, dark, and custom theme colors, completion celebration animations, picker pick animations, and tab bar placement.</>
 
 
 	},
@@ -492,7 +492,7 @@ const STA_TAR_OBJ = { // What: Stats Target Object. Why: buiTesFun below spreads
 		selStr : '[data-element-name-hook~="scoTabDiv"] [data-element-name-hook~="scoTabBut"]', // What: Selector String. Why: This step highlights the whole scope-tabs row. How: GuiTouCom spotlights whatever this selector matches.
 		titStr : 'Show Filter',
 
-		bodEle : <>This will allow you to <b>narrow your selection to specific pickers, reminders or conditionals</b>, or you can view everything all at once.</>
+		bodEle : <>This will allow you to <b>narrow your selection to specific pickers, reminders, or conditionals</b>, or you can view everything all at once.</>
 
 
 	},
@@ -592,7 +592,7 @@ const TOD_TAR_OBJ = { // What: Today Target Object. Why: buiTesFun below spreads
 		selStr : '[data-element-name-hook~="remGroSec"] [data-element-name-hook~="groGriSpa"]', // What: Selector String. Why: This step highlights the Reminders section's own drag handle specifically. How: GuiTouCom spotlights whatever this selector matches.
 		titStr : 'Movable Icon',
 
-		bodEle : <>This will <b>allow you to move an entire group section to a different position in the todo list or move item positions within a group’s section</b>. Just click or press on it, hold it and move it up or down. You can try it yourself now. Click “Next” when you are ready to move on.</>
+		bodEle : <>This will <b>allow you to move an entire group section to a different position in the todo list or move item positions within a group’s section</b>. Just click or press on it, hold it, and move it up or down. You can try it yourself now. Click “Next” when you are ready to move on.</>
 
 
 	},

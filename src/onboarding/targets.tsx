@@ -81,7 +81,7 @@ const NAV_TAR_OBJ : Record< string, { bodEle : ReactNode, selStr : string, titSt
 		selStr : '[data-tab-button-key="data"]',
 		titStr : 'The Data Page',
 
-		bodEle : <>The Data page is <b>where you can view and edit all of your created data</b> and can be found using the database storage icon indicated here. The Data page content includes all of your reminders, pickers and their associated items.</>
+		bodEle : <>The Data page is <b>where you can view and edit all of your created data</b> and can be found using the database storage icon indicated here. The Data page content includes all of your reminders, pickers, and their associated items.</>
 
 
 	},

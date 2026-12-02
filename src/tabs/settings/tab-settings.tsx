@@ -1657,7 +1657,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 
-				<p className={ cssModObj.pagSubPar }>All app-wide settings can be found here: the app’s appearance, the Daily Generator, holiday preferences, importing, exporting, and resetting your data, your account, and the About and Legal sections. All conditionals, reminders, pickers and their items’ settings can be found in the <button className={ cssModObj.subLinBut } type='button' onClick={ () => onNavTabFun && onNavTabFun( 'data' ) }>Data page</button>.</p>{ /* What: Page Sub Paragraph Element. Why: The header ends with this short intro paragraph. How: This renders the fixed intro copy, with a link to the Data tab via onNavTabFun. */ }
+				<p className={ cssModObj.pagSubPar }>All app-wide settings can be found here: the app’s appearance, the Daily Generator, holiday preferences, importing, exporting, and resetting your data, your account, and the About and Legal sections. All conditionals, reminders, pickers, and their items’ settings can be found in the <button className={ cssModObj.subLinBut } type='button' onClick={ () => onNavTabFun && onNavTabFun( 'data' ) }>Data page</button>.</p>{ /* What: Page Sub Paragraph Element. Why: The header ends with this short intro paragraph. How: This renders the fixed intro copy, with a link to the Data tab via onNavTabFun. */ }
 
 
 			</header>
@@ -1751,7 +1751,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 						</div>
 
-						<p className={ cssModObj.secSubPar }>Control the appearance of Ease My Life, including colors, animations and tab placement.</p>{ /* What: Section Sub Paragraph Element. Why: Every section has its own short intro line beneath its heading. How: This renders the fixed intro copy for Appearance. */ }
+						<p className={ cssModObj.secSubPar }>Control the appearance of Ease My Life, including colors, animations, and tab placement.</p>{ /* What: Section Sub Paragraph Element. Why: Every section has its own short intro line beneath its heading. How: This renders the fixed intro copy for Appearance. */ }
 
 
 

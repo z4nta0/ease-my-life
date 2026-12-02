@@ -71,7 +71,7 @@ const DEF_SOO_ELE = <>This controls the <b>minimum number of days that a task it
 
 
 
-const FIR_PAR_ELE = <>Pickers are where the magic happens. They have rules for when and how they should pick from their lists of items. There are 5 basic types of pickers: Truly Random, Weighted, Dynamic Weighted, Ease Up and Ease Down. Don’t worry too much about the details right now. As you start to use the app, it will become clearer.</>; // What: First Paragraph Element. Why: This is the intro modal's shared opening paragraph, identical for every picker mini-tour. How: This is passed as the first entry of IntModCom's own parEleArr prop in the render below.
+const FIR_PAR_ELE = <>Pickers are where the magic happens. They have rules for when and how they should pick from their lists of items. There are 5 basic types of pickers: Truly Random, Weighted, Dynamic Weighted, Ease Up, and Ease Down. Don’t worry too much about the details right now. As you start to use the app, it will become clearer.</>; // What: First Paragraph Element. Why: This is the intro modal's shared opening paragraph, identical for every picker mini-tour. How: This is passed as the first entry of IntModCom's own parEleArr prop in the render below.
 
 
 

@@ -1320,7 +1320,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 					<p className={ cssModObj.steHinPar }>{ /* What: Step Hint Paragraph Element. Why: A first-time user needs a plain-language orientation before the fields below. How: This shows a slightly different phrasing for edit versus create. */ }
 						{ isaEdiBoo // What: Edit Mode Check. Why: Editing and creating need different intro text. How: This picks one of the two paragraphs below based on isaEdiBoo.
-							? <React.Fragment>Pickers are the heart of the Ease My Life app. They are small machines that each choose one item for you from a list, e.g. a chore to do, a meal to make, a way to wind down. Adjust its name, group, how it should pick and when it should run below.</React.Fragment>                                                                // What: Editing Intro Fragment. Why: An existing picker's own intro reads slightly differently since it's being adjusted rather than created for the first time. How: This renders while isaEdiBoo is true.
+							? <React.Fragment>Pickers are the heart of the Ease My Life app. They are small machines that each choose one item for you from a list, e.g. a chore to do, a meal to make, a way to wind down. Adjust its name, group, how it should pick, and when it should run below.</React.Fragment>                                                                // What: Editing Intro Fragment. Why: An existing picker's own intro reads slightly differently since it's being adjusted rather than created for the first time. How: This renders while isaEdiBoo is true.
 							: <React.Fragment>Pickers are the heart of the Ease My Life app. They are small machines that each choose one item for you from a list, e.g. a chore to do, a meal to make, a way to wind down. Give it a name, attach a group, choose how it should pick and when it should run. You’ll fill its list of items in the next step.</React.Fragment> // What: Create Intro Fragment. Why: A brand-new picker's own intro needs to set up the next Items step too. How: This renders while isaEdiBoo is false.
 						}
 					</p>
@@ -1580,7 +1580,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 									<span className={ cssModObj.forLabSpa }>Attach a conditional</span>{ /* What: Form Label Span Element. Why: The toggle below needs a readable label. How: This renders the literal text. */ }
 
-									<p className={ cssModObj.forHelPar }>Conditionals can be attached to a picker to determine whether it should run on any given day during the Today page’s auto-generator phase. Run eligibility can be determined using the same rules that the pickers use, e.g. Truly Random, Weighted, Dynamic Weighted, Ease Up and Ease Down.</p>{ /* What: Form Help Paragraph Element. Why: A first-time user needs to understand what a conditional even does. How: This renders a fixed explanatory sentence. */ }
+									<p className={ cssModObj.forHelPar }>Conditionals can be attached to a picker to determine whether it should run on any given day during the Today page’s auto-generator phase. Run eligibility can be determined using the same rules that the pickers use, e.g. Truly Random, Weighted, Dynamic Weighted, Ease Up, and Ease Down.</p>{ /* What: Form Help Paragraph Element. Why: A first-time user needs to understand what a conditional even does. How: This renders a fixed explanatory sentence. */ }
 
 									<p className={ cssModObj.forHelPar }>Example: You have a Daily Chore picker that you attach a Weighted conditional to in order to determine whether a Day Off should be triggered and therefore no chores should be chosen for that day.</p>{ /* What: Form Help Paragraph Element. Why: A concrete example lands faster than the abstract explanation above alone. How: This renders a fixed worked example sentence. */ }
 
@@ -2042,7 +2042,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 						Each time it runs it picks one of these items, following the
 						{ ' ' }“{ SED_NAM_OBJ.MOD_DEF_OBJ[ selModStr ].labStr }” rule that you chose. You will need
 						to add at least 2 items before you can finish creating this picker. You
-						can always add, edit or remove items later.
+						can always add, edit, or remove items later.
 					</p>
 
 					{ selModStr === 'random' && ( // What: Random Note Check. Why: Only Truly Random has literally nothing extra to explain about its own items. How: This renders the note only for that mode.

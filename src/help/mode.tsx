@@ -103,7 +103,7 @@ const NAV_TAB_ARR = [ // What: Nav Tab Array. Why: The shared nav tip describes 
 		icoStr : 'stats',
 		labStr : 'Stats',
 
-		desStr : 'This is where you can view all of the statistics for everything that you have created. That includes conditionals, reminder items, pickers and picker items. You can see how many times an item has been picked, items’ pick frequency, and much more.'
+		desStr : 'This is where you can view all of the statistics for everything that you have created. That includes conditionals, reminder items, pickers, and picker items. You can see how many times an item has been picked, items’ pick frequency, and much more.'
 
 
 	},
@@ -114,7 +114,7 @@ const NAV_TAB_ARR = [ // What: Nav Tab Array. Why: The shared nav tip describes 
 		icoStr : 'data',
 		labStr : 'Data',
 
-		desStr : 'This is where you can view and edit everything that you have created. You can also create new conditionals, new reminder items and new picker items.'
+		desStr : 'This is where you can view and edit everything that you have created. You can also create new conditionals, new reminder items, and new picker items.'
 
 
 	},
@@ -125,7 +125,7 @@ const NAV_TAB_ARR = [ // What: Nav Tab Array. Why: The shared nav tip describes 
 		icoStr : 'settings',
 		labStr : 'Settings',
 
-		desStr : 'This is where you can customize the app, adjust the daily generator, edit which holidays are observed, control your data, install the app, get app information and view legal documents.'
+		desStr : 'This is where you can customize the app, adjust the daily generator, edit which holidays are observed, control your data, install the app, get app information, and view legal documents.'
 
 
 	}

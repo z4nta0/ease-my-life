@@ -273,7 +273,7 @@ const SET_HEL_ARR : HelIteTyp[] = [ // What: Settings Help Array. Why: This is t
 		selStr    : '[data-element-name-hook~="expRowDiv"]',
 		titStr    : 'Export Your Data',
 
-		bodEle : <>This downloads a file containing all of your data: pickers, items, reminders, history and app settings. Since your app data lives on your device unless you turn on sync, you alone are responsible for taking care of it. It is also handy for moving your data to a new, or second, device.</>
+		bodEle : <>This downloads a file containing all of your data: pickers, items, reminders, history, and app settings. Since your app data lives on your device unless you turn on sync, you alone are responsible for taking care of it. It is also handy for moving your data to a new, or second, device.</>
 
 
 	},

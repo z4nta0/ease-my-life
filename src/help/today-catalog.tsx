@@ -852,7 +852,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 		selStr : '[data-element-name-hook~="logBloDiv"] [data-element-name-hook~="logDelSpa"]',
 		titStr : 'Δ Column',
 
-		bodEle : <>This shows how much this item’s value changed since your todo list was generated. This only applies to Dynamic Weighted, Ease Up and Ease Down picker items.</>
+		bodEle : <>This shows how much this item’s value changed since your todo list was generated. This only applies to Dynamic Weighted, Ease Up, and Ease Down picker items.</>
 
 
 	},
@@ -917,7 +917,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 		selStr : '[data-element-name-hook~="logConDiv"] [data-element-name-hook~="logDelSpa"]',
 		titStr : 'Δ Column',
 
-		bodEle : <>This shows how much this conditional’s value changed since your todo list was generated. This only applies to Dynamic Weighted, Ease Up and Ease Down conditionals.</>
+		bodEle : <>This shows how much this conditional’s value changed since your todo list was generated. This only applies to Dynamic Weighted, Ease Up, and Ease Down conditionals.</>
 
 
 	},

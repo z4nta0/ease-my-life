@@ -433,7 +433,7 @@ const STA_HEL_ARR : HelIteTyp[] = [ // What: Stats Help Array. Why: This is the 
 		selStr : '[data-element-name-hook~="conBreDiv"]',
 		titStr : 'Conditionals Breakdown',
 
-		bodEle : <>This breaks down every conditional for your selected range individually. You can switch between fire rate, triggers, cycles, interval and last fired to see each conditional from a different angle.</>
+		bodEle : <>This breaks down every conditional for your selected range individually. You can switch between fire rate, triggers, cycles, interval, and last fired to see each conditional from a different angle.</>
 
 
 	},
@@ -463,7 +463,7 @@ const STA_HEL_ARR : HelIteTyp[] = [ // What: Stats Help Array. Why: This is the 
 		selStr : '[data-element-name-hook~="remBreDiv"]',
 		titStr : 'Reminders Breakdown',
 
-		bodEle : <>This breaks down every reminder for your selected range individually. You can switch between recent completions, total completions and skips to see each reminder from a different angle.</>
+		bodEle : <>This breaks down every reminder for your selected range individually. You can switch between recent completions, total completions, and skips to see each reminder from a different angle.</>
 
 
 	},
@@ -520,7 +520,7 @@ const STA_HEL_ARR : HelIteTyp[] = [ // What: Stats Help Array. Why: This is the 
 		selStr : '[data-element-name-hook~="breCarDiv"]',
 		titStr : 'Picker Breakdown',
 
-		bodEle : <>This breaks down every picker item for your selected range individually. You can switch between pick count, pick frequency, last picked date and more to see each picker item from a different angle.</>
+		bodEle : <>This breaks down every picker item for your selected range individually. You can switch between pick count, pick frequency, last picked date, and more to see each picker item from a different angle.</>
 
 
 	}

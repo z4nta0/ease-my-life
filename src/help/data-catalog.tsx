@@ -113,7 +113,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 		selStr : '[data-element-name-hook~="sorBarDiv"] [data-element-name-hook~="sorDroSel"]',
 		titStr : 'Section Sort',
 
-		bodEle : <>This changes the order that Conditionals, Reminders and your pickers are listed in below.</>
+		bodEle : <>This changes the order that Conditionals, Reminders, and your pickers are listed in below.</>
 
 
 	},
@@ -411,7 +411,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 		selStr    : '[data-element-name-hook~="remMatDiv"]',
 		titStr    : 'Reminders Settings',
 
-		bodEle : <>This controls whether one-time and recurring reminders are included in the day streak, completion ring or the Stats page. There are also controls to exclude those same types from weekends or holidays. Each type of reminder can be toggled independently.</>
+		bodEle : <>This controls whether one-time and recurring reminders are included in the day streak, completion ring, or the Stats page. There are also controls to exclude those same types from weekends or holidays. Each type of reminder can be toggled independently.</>
 
 
 	},
@@ -629,7 +629,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 		selStr    : '[data-element-name-hook~="datLisDiv"] > [data-element-name-hook~="datCatSec"][data-picker-row-identifier] [data-element-name-hook~="catBodDiv"] > [data-element-name-hook~="catTogBut"]:nth-of-type(1)',
 		titStr    : 'Picker Controls',
 
-		bodEle : <>Tap this to expand or collapse this picker’s settings. This includes its name, its group, how it picks, its conditional gate and when it runs. Collapsed, it shows how many setting options exist.</>
+		bodEle : <>Tap this to expand or collapse this picker’s settings. This includes its name, its group, how it picks, its conditional gate, and when it runs. Collapsed, it shows how many setting options exist.</>
 
 
 	},
@@ -858,7 +858,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 		selStr : '[data-element-name-hook~="datCreBut"]',
 		titStr : 'Create New Picker',
 
-		bodEle : <>This creates a new picker directly from this list, respecting the group, type and conditional filters if they are used. Fill in its name and group, then use the “Add Items” button to add at least two items. Once it has them, the “Save” button adds it to the list with all other pickers.</>
+		bodEle : <>This creates a new picker directly from this list, respecting the group, type, and conditional filters if they are used. Fill in its name and group, then use the “Add Items” button to add at least two items. Once it has them, the “Save” button adds it to the list with all other pickers.</>
 
 
 	},
