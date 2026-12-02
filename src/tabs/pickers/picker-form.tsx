@@ -1358,7 +1358,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 								autoComplete='off'
 								maxLength={ 40 }
-								placeholder='e.g. Daily Chore'
+								placeholder='Daily Chore'
 								type='text'
 								value={ newNamStr }
 

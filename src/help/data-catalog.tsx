@@ -77,7 +77,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 		selStr : '[data-element-name-hook~="typFilDiv"] [data-element-name-hook~="filPilBut"]',
 		titStr : 'Type Filter',
 
-		bodEle : <>This filters the pickers row below by type. You can select picker mode (Truly Random, Weighted, Dynamic Weighted, Ease Up, Ease Down), Conditionals or Reminders, independent of the Group and Conditional filters with all three narrowing the row together.</>
+		bodEle : <>This filters the pickers row below by type. You can select a picker mode (Truly Random, Weighted, Dynamic Weighted, Ease Up, or Ease Down), Conditionals, or Reminders. It works independently of the Group and Conditional filters, and all three narrow the row together.</>
 
 
 	},

@@ -67,7 +67,7 @@ const CON_GAT_STR = 'cnd_hlp_restday'; // What: Conditional Gate String. Why: PI
 const CON_GAT_OBJ : Partial< ConRcdTyp > = { // What: Conditional Gate Object. Why: This is the day-off gate example described above; PIC_GAT_OBJ depends on it via conditionalId. How: This is added by sedPicFun/removed by clePicFun exactly like any real, user-created conditional.
 
 
-	cardText : 'Take a rest day, no yard work today!', // What: Card Text String. Why: This is the message shown on Today whenever this conditional actually gates PIC_GAT_OBJ off for the day. How: This is read wherever a gated-off picker's own card text needs displaying.
+	cardText : 'Take a rest day. No yard work today!', // What: Card Text String. Why: This is the message shown on Today whenever this conditional actually gates PIC_GAT_OBJ off for the day. How: This is read wherever a gated-off picker's own card text needs displaying.
 	id       : CON_GAT_STR,                            // What: ID String. Why: This must match the ID PIC_GAT_OBJ's own conditionalId points at. How: This is CON_GAT_STR, the identifier string declared just above.
 	mode     : 'ease-up',                              // What: Mode String. Why: This selects which of conditionals.ts's own gating modes (probability/ease-up/ease-down/dynamic) this sample conditional uses. How: This is read by the conditional engine exactly like any real conditional's own mode.
 	name     : 'Rest Day'                              // What: Name String. Why: This is the conditional's own display name shown throughout the app. How: This is read wherever a conditional's name needs displaying, exactly like any real, user-created conditional.

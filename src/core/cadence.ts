@@ -659,7 +659,7 @@ const tipMesFun = ( cadValStr : string, dayLabStr : string = 'Days' ) : string =
 		case 'monthly': // What: Monthly Case. Why: A monthly or yearly anchor landing on an excluded day is silently deferred rather than dropped, which the user needs to be warned about. How: This falls through to the shared 'yearly' return just below.
 		case 'yearly': return `Warning: If the day that you select here falls on a day that is not selected in the ${ dayLabStr } control below, the picker will be deferred until the next eligible day.`; // What: Yearly Case Return. Why: Same warning as monthly, since both cadences share this exact deferral behavior. How: This returns the shared warning message.
 
-		default: return `HINT: You can select which days it will run using the ${ dayLabStr } control below.`; // What: Default Case Return. Why: A daily cadence has no anchor at all, so the days control is just a plain filter, not something that can conflict with it. How: This returns a plain hint instead of a warning.
+		default: return `Hint: You can select which days it will run using the ${ dayLabStr } control below.`; // What: Default Case Return. Why: A daily cadence has no anchor at all, so the days control is just a plain filter, not something that can conflict with it. How: This returns a plain hint instead of a warning.
 
 
 	}
