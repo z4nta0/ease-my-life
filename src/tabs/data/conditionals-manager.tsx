@@ -396,7 +396,7 @@ type CmcProTyp = { actStoObj : ActStoTyp, staAppObj : StaAppTyp }; // What: Cond
  * @param props.staAppObj - State App Object: {@link useAppStaFun}
  *
  * @returns The Conditionals section: its own header and, while it is
- *          expanded, its controls (the add control, for one) and every
+ *          expanded, its controls (the add control, for one), and every
  *          conditional's own collapsible row.
  *
  * @example

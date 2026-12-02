@@ -751,7 +751,7 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 
 
 
-	React.useEffect( () => { // What: Replay Insert Effect. Why: Whichever reminder's own editor just closed ("Save", "Cancel", delete, or the row's own collapse chevron) should replay the insert entrance once it settles into its (possibly new, now-unfrozen) sorted position, instead of silently snapping there. How: This detects an opeIdeStr transition away from a real ID, then stages that ID as insIdeStr.
+	React.useEffect( () => { // What: Replay Insert Effect. Why: Whichever reminder's own editor just closed ("Save", "Cancel", "Delete", or the row's own collapse chevron) should replay the insert entrance once it settles into its (possibly new, now-unfrozen) sorted position, instead of silently snapping there. How: This detects an opeIdeStr transition away from a real ID, then stages that ID as insIdeStr.
 
 
 		const preOpeStr = preOpeRef.current; // What: Previous Open String. Why: This is compared against opeIdeStr below to detect the exact close transition. How: This reads preOpeRef's own remembered prior value.

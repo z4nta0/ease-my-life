@@ -352,7 +352,7 @@ function ConSupCom () : React.JSX.Element {
 	 * Submits the support form to Netlify Forms. It ignores a second press
 	 * while a request is in flight and shows the validation message when
 	 * either field is empty. On a successful response it clears both drafts,
-	 * stamps the sent confirmation and closes the form; on any failure it
+	 * stamps the sent confirmation, and closes the form; on any failure it
 	 * keeps the drafts and shows the fallback email row instead.
 	 *
 	 * @author z4nta0 <https://github.com/z4nta0>

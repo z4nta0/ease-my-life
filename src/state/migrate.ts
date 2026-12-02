@@ -325,7 +325,7 @@ function migStaFun ( curStaObj : RawSavTyp ) : StaAppTyp {
 			const isaMonBoo = curTasObj.repeat === 'monthly'; // What: Is-A Monthly Boolean. Why: A monthly task is one of the three kinds that inherited the stale interval:2. How: This is true when curTasObj's own repeat is 'monthly'.
 			const isaWeeBoo = curTasObj.repeat === 'weekly';  // What: Is-A Weekly Boolean. Why: A weekly task is one of the three kinds that inherited the stale interval:2. How: This is true when curTasObj's own repeat is 'weekly'.
 
-			const intResBoo = isaWeeBoo || isaMonBoo || isaAnnBoo; // What: Interval Reset Boolean. Why: Only the three kinds that inherited the stale interval need resetting. How: This is true when curTasObj is weekly, monthly or annual.
+			const intResBoo = isaWeeBoo || isaMonBoo || isaAnnBoo; // What: Interval Reset Boolean. Why: Only the three kinds that inherited the stale interval need resetting. How: This is true when curTasObj is weekly, monthly, or annual.
 
 
 

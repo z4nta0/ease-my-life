@@ -189,7 +189,7 @@ const curIsoFun = () : string => isoDayFun( new Date() ); // What: Current ISO F
  * @author z4nta0 <https://github.com/z4nta0>
  *
  * @param nthValNum - Nth Value Number: {@link intCouNum}
- * @param uniCouNum - Unit Count Number: Whole weeks, months or years since
+ * @param uniCouNum - Unit Count Number: Whole weeks, months, or years since
  *                    the anchor.
  *
  * @returns Whether this unit is one of the every-Nth units.

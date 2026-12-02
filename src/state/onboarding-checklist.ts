@@ -103,7 +103,7 @@ const ONB_EPT_ARR = [ // What: Onboarding Explore-Page-Tours Array. Why: This is
 
 const ONB_GII_STR = 'ob_generate'; // What: Onboarding Generate-Item-Identifier String. Why: This is the fixed, load-bearing ID for the single closing "Generate your real list" checklist card. How: This is CHE_IDE_ARR's own last entry and the checklist map's own key for that card's resolution.
 
-const CHE_IDE_ARR = [ // What: Checklist Identifier Array. Why: This is the full, flat manifest of every checklist item ID the app currently knows about (every sample picker, every sample task, every page tour, plus the closing Generate card). How: This concatenates the sample picker IDs, the sample task IDs, the page tour IDs and ONB_GII_STR, in that fixed order.
+const CHE_IDE_ARR = [ // What: Checklist Identifier Array. Why: This is the full, flat manifest of every checklist item ID the app currently knows about (every sample picker, every sample task, every page tour, plus the closing Generate card). How: This concatenates the sample picker IDs, the sample task IDs, the page tour IDs, and ONB_GII_STR, in that fixed order.
 
 
 	...ONB_SPI_ARR,                                          // What: Sample Picker IDs Spread. Why: Every seeded sample picker has its own checklist entry, resolved independently. How: This spreads ONB_SPI_ARR's own IDs.
@@ -128,7 +128,7 @@ const CHE_IDE_ARR = [ // What: Checklist Identifier Array. Why: This is the full
  * @summary
  * Looks up one checklist item's own resolution entry, { status }, in
  * state.onboarding.checklist. A truthy result means the
- * item is resolved in any of the 3 ways (finished, skipped or
+ * item is resolved in any of the 3 ways (finished, skipped, or
  * cancelled); null means it is still open. Tolerates a save with no
  * onboarding state at all.
  *
