@@ -186,7 +186,7 @@ function reaPhrFun ( visResObj : TodVisTyp ) : string {
 	const reaParArr = []; // What: Reason Part Array. Why: Every applicable settings-based cause below is collected here before being joined into one phrase. How: This is pushed onto by both branches below and joined at the very end.
 
 
-	if ( visResObj.cauArr.includes( 'weekends' ) ) reaParArr.push( 'weekends' ); // What: Weekends Cause Guard. Why: Weekend exclusion is one of the possible settings-based reasons. How: This pushes the plain word onto reaParArr when visResObj's own cauArr include 'weekends'.
+	if ( visResObj.cauArr.includes( 'weekends' ) ) reaParArr.push( 'weekends' ); // What: Weekends Cause Guard. Why: Weekend exclusion is one of the possible settings-based reasons. How: This pushes the plain word onto reaParArr when visResObj's own cauArr includes 'weekends'.
 
 
 

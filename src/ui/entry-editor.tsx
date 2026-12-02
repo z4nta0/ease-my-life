@@ -7,7 +7,7 @@ import cssModObj from './entry-editor.module.css'; // What: CSS Module Object. W
 import React     from 'react';                     // What: React. Why: This is the UI library EntEdiCom is built on. How: This is used directly (React.Fragment, for one) instead of importing individual named hooks.
 
 
-import { BooResCom    } from './boost-reset.tsx';    // What: Boost Reset Component. Why: A dynamic-mode item's inline editor needs a control for resetting its boost value back to 0. How: This is rendered inside EntEdiCom's own Boost row.
+import { BooResCom    } from './boost-reset.tsx';    // What: Boost Reset Component. Why: A dynamic-mode item's inline editor needs a control for resetting its boost value back to 0. How: This is rendered inside EntEdiCom's own "Boost" row.
 import { ButBasCom    } from './button.tsx';         // What: Button Base Component. Why: The editor's own "Save", "Cancel", and "Delete" actions are shared styled buttons. How: This is rendered for each footer action and the delete confirm.
 import { CAD_NAM_OBJ  } from '../core/cadence.ts';   // What: Cadence Namespace Object. Why: An ease item's day range reads in its picker's own cadence unit. How: This is called via CAD_NAM_OBJ.uniWorFun to word the "Soonest"/"Latest" range in the picker's own unit (days, weeks, months, or years).
 import { EUR_WAR_STR  } from '../constants.ts';      // What: Ease-Up-Range Warning String. Why: An ease-up item's "Soonest"/"Latest" row needs its own explanatory warning text. How: This is passed as an InfTipCom's own label prop inside EasRowCom.
@@ -479,7 +479,7 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 		>{ /* What: Entry Editor Div Element. Why: This is EntEdiCom's own root wrapper. How: This renders the mode-specific rows above a confirm-gated footer. Its data-element-name-hook is read by help mode. */ }
 
 
-			<div className={ cssModObj.ediLisDiv }>{ /* What: Editor List Div Element. Why: Every mode-specific control row shares this one column. How: This renders exactly one of the ease/weight/no-weight branches, plus the optional Boost row and the always-present "Active"/"Inactive" row. */ }
+			<div className={ cssModObj.ediLisDiv }>{ /* What: Editor List Div Element. Why: Every mode-specific control row shares this one column. How: This renders exactly one of the ease/weight/no-weight branches, plus the optional "Boost" row and the always-present "Active"/"Inactive" row. */ }
 
 
 				{ isaEasBoo ? ( // What: Ease Rows Branch. Why: Ease-up/ease-down show a cadence range instead of a weight stepper. How: This renders the "Soonest"/"Latest" rows while isaEasBoo is true.

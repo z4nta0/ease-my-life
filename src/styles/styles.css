@@ -1142,7 +1142,7 @@ body[data-tour-active] { /* What: Tour Running. Why: While a tour runs, every ta
 
 }
 
-@keyframes tabGroupSlideIn { /* What: Tab Group Slide In Keyframes. Why: When the group changes, the Show tabs should slide in rather than pop. How: This fades each tab in while sliding it in from one m01 spacing step to the left. */
+@keyframes tabGroupSlideIn { /* What: Tab Group Slide In Keyframes. Why: When the group changes, the "Show" tabs should slide in rather than pop. How: This fades each tab in while sliding it in from one m01 spacing step to the left. */
 
 
 	from {

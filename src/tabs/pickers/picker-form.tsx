@@ -1044,7 +1044,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 	 *
 	 * @summary
 	 * Returns the create form from its items step to its details step. It
-	 * discards any in-progress item first, so + "Add Item" still works
+	 * discards any in-progress item first, so "Add Item" still works
 	 * afterward.
 	 *
 	 * @author z4nta0 <https://github.com/z4nta0>
@@ -1060,7 +1060,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 	 *
 	*/
 
-	const bacSteFun = () => { // What: Back Step Function. Why: Returning to Step 1 must not leave Step 2 stuck with a stale actNewStr (which would make + "Add Item" a no-op), so any in-progress item is discarded first. How: This removes the in-progress item, clears the closing flag, and steps back.
+	const bacSteFun = () => { // What: Back Step Function. Why: Returning to Step 1 must not leave Step 2 stuck with a stale actNewStr (which would make "Add Item" a no-op), so any in-progress item is discarded first. How: This removes the in-progress item, clears the closing flag, and steps back.
 
 
 		if ( actNewStr ) { // What: Discard In-Progress Guard. Why: An unsaved in-progress item must not linger once the user navigates away from it. How: This removes it from pooIteArr and clears actNewStr, only if one was actually open.
@@ -2307,7 +2307,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 							className={ cssModObj.iteAddDiv }
 
 							data-element-name-hook='iteAddDiv'
-						>{ /* What: Item Add Div Element. Why: The new-item form, an already-committed item's editor, and the plain "+ Add Item" button all share this one below-the-list slot. How: This wraps whichever of those three the IIFE below currently resolves to. Its data-element-name-hook is read by the tours. */ }
+						>{ /* What: Item Add Div Element. Why: The new-item form, an already-committed item's editor, and the plain "Add Item" button all share this one below-the-list slot. How: This wraps whichever of those three the IIFE below currently resolves to. Its data-element-name-hook is read by the tours. */ }
 
 
 							{ ( () => { // What: Add Item Slot Render. Why: Exactly one of three things belongs in this slot at a time, easier to express as a small function than as a nested ternary. How: This checks ediIteStr first, then actNewStr, falling back to the plain button.
@@ -2370,7 +2370,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 								const newIteObj = pooIteArr.find( ( iteCurObj ) => iteCurObj.id === actNewStr ); // What: New Item Object. Why: The branch below needs a stable local alias to check and render from. How: This looks up actNewStr in pooIteArr.
 
 
-								if ( !newIteObj ) return ( // What: No Draft Branch. Why: When neither a committed edit nor a new draft is open, the plain add button belongs in this slot. How: This returns the "+ Add Item" button directly.
+								if ( !newIteObj ) return ( // What: No Draft Branch. Why: When neither a committed edit nor a new draft is open, the plain add button belongs in this slot. How: This returns the "Add Item" button directly.
 
 
 									<button
