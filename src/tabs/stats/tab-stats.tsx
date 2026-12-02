@@ -120,7 +120,7 @@ const SOU_MET_ARR = [ // What: Source Meta Array. Why: This defines how each Tod
 
 		colStr : 'var(--acc-mai-col)', // Accent Main Color = oklch( 0.5 0.14 250 )
 		keyStr : 'auto',
-		labStr : 'Auto Generated'
+		labStr : 'Auto-Generated'
 
 
 	},
