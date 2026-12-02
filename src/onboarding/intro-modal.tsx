@@ -97,7 +97,7 @@ type ImcProTyp = { begLabStr? : string, icoTopEle : React.ReactNode, onBegTouFun
  *
 */
 
-function IntModCom ( { begLabStr = 'Get started', icoTopEle, onBegTouFun, onRetUsrFun, onSkiTouFun, parEleArr, pilLabArr, retLabStr = "I've used Ease My Life before", skiLabStr = 'Skip', titHeaStr } : ImcProTyp ) : React.ReactPortal {
+function IntModCom ( { begLabStr = 'Get started', icoTopEle, onBegTouFun, onRetUsrFun, onSkiTouFun, parEleArr, pilLabArr, retLabStr = 'I’ve used Ease My Life before', skiLabStr = 'Skip', titHeaStr } : ImcProTyp ) : React.ReactPortal {
 
 
 	const redMotBoo = redMotFun(); // What: Reduced Motion Boolean. Why: The card's own slide-in entrance animation should be skipped when the user prefers reduced motion. How: This calls the shared redMotFun() check once per render.

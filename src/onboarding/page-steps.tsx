@@ -212,7 +212,7 @@ const PIC_TAR_OBJ = { // What: Pickers Target Object. Why: buiTesFun below sprea
 		selStr    : '[data-element-name-hook~="picSenBut"]:not([data-pick-sent-active]), [data-element-name-hook~="picRunDiv"]', // What: Selector String. Why: This step highlights the real "Send to Today" button, falling back to framing the whole stage once it's sent. How: GuiTouCom spotlights the first alternative that matches.
 		titStr    : 'Add to Todo List',
 
-		bodEle : <>The "Send to Today" button will <b>add the manually generated pick to your todo list on the Today page</b>. Go ahead and click the "Send to Today" button now to see how this works.</>
+		bodEle : <>The “Send to Today” button will <b>add the manually generated pick to your todo list on the Today page</b>. Go ahead and click the “Send to Today” button now to see how this works.</>
 
 
 	},
@@ -223,7 +223,7 @@ const PIC_TAR_OBJ = { // What: Pickers Target Object. Why: buiTesFun below sprea
 		selStr : ':is([data-element-name-hook~="picAddBut"], [data-element-name-hook~="picAddSpa"])', // What: Selector String. Why: This step highlights the real "Add New Picker" tab. How: GuiTouCom spotlights whatever this selector matches.
 		titStr : 'Create New Pickers',
 
-		bodEle : <>The "Add New Picker" button will <b>open up a form that allows you to create new pickers</b>. This will not be included as part of the tutorial, but if you want to learn more then please do any one of the picker tutorials after this is finished.</>
+		bodEle : <>The “Add New Picker” button will <b>open up a form that allows you to create new pickers</b>. This will not be included as part of the tutorial, but if you want to learn more then please do any one of the picker tutorials after this is finished.</>
 
 
 	},
@@ -234,7 +234,7 @@ const PIC_TAR_OBJ = { // What: Pickers Target Object. Why: buiTesFun below sprea
 		selStr : '[data-element-name-hook~="picEdiBut"]', // What: Selector String. Why: This step highlights the real Edit Picker button. How: GuiTouCom spotlights whatever this selector matches.
 		titStr : 'Edit Picker',
 
-		bodEle : <>This opens the same form used to create a picker, pre-filled with this picker's current settings. You can <b>adjust its name, group, type, daily generator schedule, or conditional attachment</b>. Its items aren’t edited here, but you can use this picker's own item list below or the Data tab for that.</>
+		bodEle : <>This opens the same form used to create a picker, pre-filled with this picker’s current settings. You can <b>adjust its name, group, type, daily generator schedule, or conditional attachment</b>. Its items aren’t edited here, but you can use this picker’s own item list below or the Data tab for that.</>
 
 
 	},
@@ -247,7 +247,7 @@ const PIC_TAR_OBJ = { // What: Pickers Target Object. Why: buiTesFun below sprea
 		selStr    : '[data-element-name-hook~="picOneBut"]:not(:disabled), [data-element-name-hook~="picRunDiv"]', // What: Selector String. Why: This step highlights the idle "Pick One" button, falling back to framing the whole stage once it goes busy. How: GuiTouCom spotlights the first alternative that matches.
 		titStr    : 'Manual Generation',
 
-		bodEle : <>The "Pick One" button will <b>allow you to run a manual pick generation for your selected picker</b>, so that you do not have to completely rely on the todo list's auto generation feature on the Today page. Click the "Pick One" button now to see how this works.</>
+		bodEle : <>The “Pick One” button will <b>allow you to run a manual pick generation for your selected picker</b>, so that you do not have to completely rely on the todo list’s auto generation feature on the Today page. Click the “Pick One” button now to see how this works.</>
 
 
 	},
@@ -269,7 +269,7 @@ const PIC_TAR_OBJ = { // What: Pickers Target Object. Why: buiTesFun below sprea
 		selStr : '[data-element-name-hook~="iteAddBut"]', // What: Selector String. Why: This step highlights the real "Add Item" button. How: GuiTouCom spotlights whatever this selector matches.
 		titStr : 'Add Picker Item',
 
-		bodEle : <>The "Add Item" button will <b>allow you to add new items to the selected picker's list of items</b>. This button is disabled for this tutorial. This concludes the Pickers page tutorial, click Done when you are ready.</>
+		bodEle : <>The “Add Item” button will <b>allow you to add new items to the selected picker’s list of items</b>. This button is disabled for this tutorial. This concludes the Pickers page tutorial, click Done when you are ready.</>
 
 
 	},
@@ -280,7 +280,7 @@ const PIC_TAR_OBJ = { // What: Pickers Target Object. Why: buiTesFun below sprea
 		selStr : '[data-element-name-hook~="pooIteDiv"]', // What: Selector String. Why: This step highlights the whole item pool, excluding the "Add Item" button. How: GuiTouCom spotlights whatever this selector matches.
 		titStr : 'Picker Items',
 
-		bodEle : <>Here you can <b>view all items in this picker's pool</b>. You can see a given item’s values, if applicable, as well as the <b>Send to Today, Edit and Delete buttons</b>. These buttons are disabled for this tutorial.</>
+		bodEle : <>Here you can <b>view all items in this picker’s pool</b>. You can see a given item’s values, if applicable, as well as the <b>Send to Today, Edit and Delete buttons</b>. These buttons are disabled for this tutorial.</>
 
 
 	},
@@ -373,7 +373,7 @@ const SET_TAR_OBJ = { // What: Settings Target Object. Why: buiTesFun below spre
 		selStr : '[data-element-name-hook~="setAppSec"]', // What: Selector String. Why: This step highlights the whole Appearance section. How: GuiTouCom spotlights whatever this selector matches.
 		titStr : 'App Customization',
 
-		bodEle : <>This is where you can <b>customize the app's look and feel</b>: light, dark and custom theme colors, completion celebration animations, picker pick animations, and tab bar placement.</>
+		bodEle : <>This is where you can <b>customize the app’s look and feel</b>: light, dark and custom theme colors, completion celebration animations, picker pick animations, and tab bar placement.</>
 
 
 	},
@@ -581,7 +581,7 @@ const TOD_TAR_OBJ = { // What: Today Target Object. Why: buiTesFun below spreads
 		selStr : '[data-element-name-hook~="ediRaiBut"], [data-element-name-hook~="fooEdiBut"]', // What: Selector String. Why: This step highlights whichever Edit Mode control is actually visible at the current width. How: GuiTouCom spotlights the first alternative that matches.
 		titStr : 'Edit Mode',
 
-		bodEle : <>The "Edit Mode" button will allow you to both <b>rearrange the positions of the groups and items, as well as rename the groups</b>. Go ahead and click the "Edit Mode" button now.</>
+		bodEle : <>The “Edit Mode” button will allow you to both <b>rearrange the positions of the groups and items, as well as rename the groups</b>. Go ahead and click the “Edit Mode” button now.</>
 
 
 	},
@@ -724,7 +724,7 @@ const buiTs1Fun = ( pagKeyStr : string, runSteFun? : () => void, priButStr : str
 		priStr : priButStr, // What: Primary String. Why: This step's own coach card needs a label for its main action button, 'Next' by default but overridable by a caller like the App Features tours. How: GuiTouCom renders this as the button's own visible text.
 		tabStr : 'today',   // What: Tab String. Why: This step must stay on Today so the real nav click is what does the navigating, not this step itself. How: GuiTouCom's own tab-sync effect reads this.
 
-		bodEle : <>{ navTarObj.bodEle } Go ahead and click { butLabStr ? <>the "{ butLabStr }" page's button</> : 'it' } now.</>, // What: Body Element. Why: This step's own coach card needs navTarObj's own description plus an explicit click instruction. How: This appends a click sentence after navTarObj's own bodEle, naming the button when butLabStr is given.
+		bodEle : <>{ navTarObj.bodEle } Go ahead and click { butLabStr ? <>the “{ butLabStr }” page’s button</> : 'it' } now.</>, // What: Body Element. Why: This step's own coach card needs navTarObj's own description plus an explicit click instruction. How: This appends a click sentence after navTarObj's own bodEle, naming the button when butLabStr is given.
 
 		...( runSteFun ? { runFun : runSteFun } : {} ) // What: Run Spread. Why: A caller may need a side effect fired alongside this step's own click. How: This spreads a runFun field in only when runSteFun was actually passed.
 
