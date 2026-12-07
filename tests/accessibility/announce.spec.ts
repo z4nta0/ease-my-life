@@ -393,6 +393,13 @@ test( 'a deleted Data tab reminder is announced through the shared live region',
 
 
 
+	const iteTogLoc = remSecLoc.locator( '[data-element-name-hook~="catTogBut"]' ).filter( { hasText : 'Items' } ); // What: Items Toggle Locator. Why: The reminder rows live inside Items. How: This finds the toggle.
+
+
+	if ( await iteTogLoc.getAttribute( 'aria-expanded' ) !== 'true' ) await iteTogLoc.click(); // What: Items Open Guard. Why: A closed section hides its rows. How: This opens Items when it reads closed.
+
+
+
 	await remSecLoc.locator( '[data-element-name-hook~="lisRowBut"]' ).first().click(); // What: Row Open Call. Why: The editor holds the delete. How: This opens the first reminder's row.
 
 
