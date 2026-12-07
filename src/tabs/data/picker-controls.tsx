@@ -8,7 +8,7 @@ import React     from 'react';                        // What: React. Why: PicCo
 
 
 import { ButBasCom    } from '../../ui/button.tsx';          // What: Button Base Component. Why: PicConCom's own footer and inline actions need consistently-styled buttons. How: This is rendered throughout PicConCom.
-import { CAD_NAM_OBJ  } from '../../core/cadence.ts';        // What: Cadence Namespace Object. Why: PicConCom needs the shared cadence math/summary helpers to render its own "how often" tip and select options. How: This is called throughout PicConCom for its cadence tip, summary, and weekday tip text.
+import { CAD_NAM_OBJ  } from '../../core/cadence.ts';        // What: Cadence Namespace Object. Why: PicConCom needs the shared cadence math/summary helpers to render its own "How often?" tip and select options. How: This is called throughout PicConCom for its cadence tip, summary, and weekday tip text.
 import { CAD_OPT_ARR  } from '../../ui/cadence-control.tsx'; // What: Cadence Options Array. Why: PicConCom's own daily-cadence summary needs the daily cadence's sub-explanation. How: This is looked up by key 'daily' inside PicConCom's cadence-summary block.
 import { ColDisCom    } from '../../ui/collapse.tsx';        // What: Collapse Disclosure Component. Why: PicConCom's own sub-sections open and close with the collapse-height animation. How: This wraps each of those bodies, driven by the matching open boolean.
 import { DAY_ABB_ARR  } from '../../utils/date.ts';          // What: Day Abbreviation Array. Why: The Days summary lists the chosen weekdays in short form. How: This is indexed by each daysOfWeek entry.
@@ -1491,7 +1491,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 									aria-label='Cadence'
 
 									onChange={ ( chaEveObj ) => patPicFun( { cadence : chaEveObj.target.value as CadNamTyp } ) } // What: On Change Handler. Why: Choosing a cadence option sets the draft's cadence. How: This patches cadence with the select's value. // What: Type Assertion Note. Why: A select's value is typed as a plain string. How: It's read as a cadence name, since every option the select offers is one.
-								>{ /* What: Cadence Option Select Element. Why: This is the top-level "how often" choice. How: This commits its own value directly as the picker's own cadence field. */ }
+								>{ /* What: Cadence Option Select Element. Why: This is the top-level "How often?" choice. How: This commits its own value directly as the picker's own cadence field. */ }
 
 
 									<option value='daily'>Daily</option>{ /* What: Daily Option Element. Why: This choice means the picker surfaces once a day. How: Selecting it commits 'daily'. */ }
