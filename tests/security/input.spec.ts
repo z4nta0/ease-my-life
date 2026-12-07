@@ -14,7 +14,8 @@ import { waiStaFun } from '../support/storage.ts'; // What: Wait State Function.
 import { watErrFun } from '../support/watch.ts';   // What: Watch Errors Function. Why: A page error during a check is a failure even when the check itself passes. How: This collects page and console errors.
 
 
-import type { Page } from '@playwright/test'; // What: Page. Why: The text check reads a Playwright page. How: This types its page parameter.
+import type { Locator } from '@playwright/test'; // What: Locator. Why: The text check can take the element that should show the name. How: This types its optional locator parameter.
+import type { Page    } from '@playwright/test'; // What: Page. Why: The text check reads a Playwright page. How: This types its page parameter.
 
 // #endregion Imports
 
@@ -79,6 +80,9 @@ let errMesArr : string[] = []; // What: Error Message Array. Why: Each test's pa
  * @param curPagObj - Current Page Object: The page to check.
  * @param savNamStr - Saved Name String: The name as the app saved it, the
  *                    payload itself unless the field tidies what it's given.
+ * @param shoLocObj - Shown Locator Object: The element that should show the
+ *                    name, for one that adds more text beside it, such as a
+ *                    count; defaults to an element reading exactly the name.
  *
  * @returns A promise that settles once every check has passed, with no
  *          value.
@@ -90,10 +94,10 @@ let errMesArr : string[] = []; // What: Error Message Array. Why: Each test's pa
  *
 */
 
-async function texCheFun ( curPagObj : Page, savNamStr : string ) : Promise< void > {
+async function texCheFun ( curPagObj : Page, savNamStr : string, shoLocObj? : Locator ) : Promise< void > {
 
 
-	await expect( curPagObj.getByText( savNamStr, { exact : true } ).first() ).toBeVisible(); // What: Shown As Text Assertion. Why: The name should read back exactly as saved. How: This checks an element whose text is the saved name is on screen.
+	await expect( shoLocObj || curPagObj.getByText( savNamStr, { exact : true } ).first() ).toBeVisible(); // What: Shown As Text Assertion. Why: The name should read back exactly as saved. How: This checks an element whose text is the saved name is on screen.
 
 	expect( await curPagObj.locator( 'img[src="x"]' ).count() ).toBe( 0 );             // What: No Image Assertion. Why: Markup rendered as HTML would add the payload's image. How: This checks the page holds none.
 	expect( await curPagObj.evaluate( () => '__xssRanNum' in window ) ).toBe( false ); // What: No Flag Assertion. Why: A handler that ran would set its flag. How: This checks the window has none.
@@ -200,6 +204,188 @@ test( 'a holiday name typed as markup shows as text', async ( { page : curPagObj
 	await waiStaFun( curPagObj, ( staAppObj ) => staAppObj.holidays.custom.some( ( holCusObj ) => holCusObj.name === INJ_PAY_STR ), 'holiday added' ); // What: Name Save Wait. Why: The name is checked once saved. How: This waits for it in IndexedDB.
 
 	await texCheFun( curPagObj, INJ_PAY_STR ); // What: Text Check Call. Why: The saved name shows in the holiday list. How: This checks it shows as text and ran nothing.
+
+
+} );
+
+test( 'a conditional name typed as markup shows as text', async ( { page : curPagObj } ) => { // What: Conditional Name Test. Why: A conditional's name shows again in its Data tab row. How: This adds a conditional on Data, saves it, and checks the name shows as text.
+
+
+	// #region Conditional Add
+
+	await selTabFun( curPagObj, 'data' ); // What: Tab Switch Call. Why: Conditionals are added on the Data tab. How: This switches to it.
+
+
+	const conSecLoc = curPagObj.locator( '[data-element-name-hook~="conCatSec"]' ); // What: Conditional Section Locator. Why: Conditionals have their own card. How: This finds it.
+
+
+	await conSecLoc.locator( '[data-element-name-hook~="catHeaBut"]' ).click(); // What: Section Open Click. Why: The add button lives in the open card. How: This opens it.
+
+	await conSecLoc.locator( '[data-element-name-hook~="rowAddBut"]' ).click(); // What: Add Click Call. Why: New conditionals start from the add button. How: This opens a new row.
+
+	await conSecLoc.locator( '[data-element-name-hook~="rowNamInp"]' ).last().fill( INJ_PAY_STR ); // What: Name Fill Call. Why: The payload is typed where a name goes. How: This fills the name field.
+
+	await conSecLoc.locator( '[data-element-name-hook~="conFooDiv"]' ).last().getByRole( 'button', { exact : true, name : 'Save' } ).click(); // What: Save Click Call. Why: The conditional is created on save. How: This clicks it.
+
+
+	const savStaObj = await waiStaFun( curPagObj, ( staAppObj ) => staAppObj.conditionals.some( ( curConObj ) => /onerror/i.test( curConObj.name ) ), 'conditional added' ); // What: Saved State Object. Why: The name is checked once saved, in whatever form the field tidies it to. How: This waits for it in IndexedDB.
+	const savNamStr = savStaObj.conditionals.find( ( curConObj ) => /onerror/i.test( curConObj.name ) )!.name;                                                               // What: Saved Name String. Why: The tidied name is what the row shows. How: This reads it from the saved state. // What: Non-Null Note. Why: The wait above only resolves once a conditional matches. How: The ! tells TypeScript the find succeeded.
+
+	// #endregion Conditional Add
+
+
+
+	await texCheFun( curPagObj, savNamStr ); // What: Text Check Call. Why: The saved name shows again in the conditional's row. How: This checks it shows as text and ran nothing.
+
+
+} );
+
+
+
+test( 'a group name typed as markup in the Today header shows as text', async ( { page : curPagObj } ) => { // What: Group Header Name Test. Why: A group's name shows again in its Today header. How: This renames the first group in Edit Mode and checks the name shows as text.
+
+
+	await curPagObj.locator( '[data-element-name-hook~="ediRaiBut"], [data-element-name-hook~="fooEdiBut"]' ).first().click(); // What: Edit Open Call. Why: A group's name only becomes a rename button in Edit Mode. How: This opens Edit Mode.
+
+	await curPagObj.locator( '[data-element-name-hook~="groNamBut"]' ).first().click(); // What: Rename Open Call. Why: Renaming happens in the field. How: This opens it.
+
+	await curPagObj.locator( '[data-element-name-hook~="groNamInp"]' ).fill( INJ_PAY_STR ); // What: Name Fill Call. Why: The payload is typed where a name goes. How: This fills the name field.
+
+	await curPagObj.locator( '[data-element-name-hook~="groNamInp"]' ).press( 'Enter' ); // What: Rename Commit Call. Why: Enter commits the rename. How: This presses it.
+
+
+	const savStaObj = await waiStaFun( curPagObj, ( staAppObj ) => staAppObj.pickers.some( ( curPicObj ) => /onerror/i.test( curPicObj.group ) ), 'group renamed' ); // What: Saved State Object. Why: The name is checked once saved, in whatever form the app tidies it to. How: This waits for it in IndexedDB.
+	const savNamStr = savStaObj.pickers.find( ( curPicObj ) => /onerror/i.test( curPicObj.group ) )!.group;                                                          // What: Saved Name String. Why: The tidied name is what the header shows. How: This reads it from the saved state. // What: Non-Null Note. Why: The wait above only resolves once a picker matches. How: The ! tells TypeScript the find succeeded.
+
+
+	await texCheFun( curPagObj, savNamStr ); // What: Text Check Call. Why: The saved name shows again in the group's header. How: This checks it shows as text and ran nothing.
+
+
+} );
+
+
+
+test( 'a group name typed as markup in the picker controls shows as text', async ( { page : curPagObj } ) => { // What: Controls Group Name Test. Why: A picker's group shows again on its Data tab card. How: This creates a group in the first card's controls, saves, and checks the name shows as text.
+
+
+	await selTabFun( curPagObj, 'data' ); // What: Tab Switch Call. Why: Groups are made in a picker's controls on the Data tab. How: This switches to it.
+
+
+	const carSecLoc = curPagObj.locator( '[data-element-name-hook~="datCatSec"][data-picker-row-identifier]' ).first(); // What: Card Section Locator. Why: The first picker is regrouped. How: This finds its card.
+
+
+	await carSecLoc.locator( '[data-element-name-hook~="catHeaBut"]' ).first().click(); // What: Card Open Click. Why: A closed card hides its controls. How: This opens it.
+	await carSecLoc.locator( '[data-element-name-hook~="catTogBut"]' ).first().click(); // What: Controls Open Click. Why: The group lives in the controls. How: This opens them.
+
+	await carSecLoc.locator( '[data-element-name-hook~="basGroDiv"]' ).getByRole( 'button', { name : 'New Group' } ).click(); // What: New Group Click. Why: A new group starts from its own pill. How: This opens the inline field.
+
+	await carSecLoc.locator( '[data-element-name-hook~="basGroDiv"] input[aria-label="Group name"]' ).fill( INJ_PAY_STR ); // What: Group Fill Call. Why: The payload is typed where a group's name goes. How: This fills the field.
+
+	await carSecLoc.locator( '[data-element-name-hook~="basGroDiv"]' ).getByRole( 'button', { name : 'Create group' } ).click(); // What: Group Create Click. Why: The new group is chosen for the picker. How: This confirms it.
+
+	await carSecLoc.locator( '[data-element-name-hook~="picFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Save' } ).click(); // What: Save Click Call. Why: "Save" commits the draft. How: This clicks it.
+
+
+	const savStaObj = await waiStaFun( curPagObj, ( staAppObj ) => staAppObj.pickers.some( ( curPicObj ) => /onerror/i.test( curPicObj.group ) ), 'group saved' ); // What: Saved State Object. Why: The name is checked once saved, in whatever form the app tidies it to. How: This waits for it in IndexedDB.
+	const savNamStr = savStaObj.pickers.find( ( curPicObj ) => /onerror/i.test( curPicObj.group ) )!.group;                                                        // What: Saved Name String. Why: The tidied name is what the card shows. How: This reads it from the saved state. // What: Non-Null Note. Why: The wait above only resolves once a picker matches. How: The ! tells TypeScript the find succeeded.
+
+
+	await texCheFun( curPagObj, savNamStr ); // What: Text Check Call. Why: The saved name shows again on the card and its group rail. How: This checks it shows as text and ran nothing.
+
+
+} );
+
+
+
+test( 'a new group name typed as markup in the picker form shows as text', async ( { page : curPagObj } ) => { // What: Form Group Name Test. Why: A new picker's group shows again in the Pickers tab's group rail. How: This creates a picker in a new group through the form and checks the name shows as text.
+
+
+	await selTabFun( curPagObj, 'picker' ); // What: Tab Switch Call. Why: The form lives on the Pickers tab. How: This switches to it.
+
+
+	await curPagObj.locator( '[data-element-name-hook~="picAddBut"]' ).click(); // What: Form Open Call. Why: New pickers start from "Add New Picker". How: This opens the form.
+
+	await curPagObj.locator( '#picNamInp' ).fill( 'Markup Group Picker' ); // What: Name Fill Call. Why: A picker needs a name. How: This types one.
+
+	await curPagObj.locator( '[data-element-name-hook~="forGroDiv"]' ).getByRole( 'button', { name : 'New Group' } ).click(); // What: New Group Click. Why: A new group starts from its own chip. How: This opens the inline field.
+
+	await curPagObj.locator( 'input[aria-label="New group name"]' ).fill( INJ_PAY_STR ); // What: Group Fill Call. Why: The payload is typed where a new group's name goes. How: This fills the field.
+
+	await curPagObj.locator( '[data-element-name-hook~="modOptLab"][data-mode-option-key="random"]' ).click(); // What: Mode Choice Call. Why: A picker needs a mode. How: This picks "Truly Random".
+	await curPagObj.locator( '[data-element-name-hook~="forNexBut"]' ).click();                                // What: Next Click Call. Why: Items come on the second step. How: This moves on.
+
+
+	for ( const iteNamStr of [ 'Markup Item A', 'Markup Item B' ] ) { // What: Item Add Loop. Why: A picker needs two items to be created. How: This adds each in turn.
+
+
+		await curPagObj.locator( '[data-element-name-hook~="iteAddBut"]' ).click(); // What: Item Add Call. Why: Each item starts from the add button. How: This opens a new row.
+
+		await curPagObj.locator( '[data-element-name-hook~="rowNamInp"]' ).last().fill( iteNamStr ); // What: Item Name Call. Why: Each item needs a name. How: This types it.
+
+		await curPagObj.locator( '[data-element-name-hook~="iteSavBut"]' ).last().click(); // What: Item Save Call. Why: The item joins the form's pool. How: This saves it.
+
+		await curPagObj.waitForTimeout( 600 ); // What: Row Settle Wait. Why: A saved row commits after its close animation. How: This waits for it.
+
+
+	}
+
+
+	await curPagObj.locator( '[data-element-name-hook~="forCreBut"]' ).click(); // What: Create Click Call. Why: "Create Picker" saves the picker in its new group. How: This clicks it.
+
+
+	const savStaObj = await waiStaFun( curPagObj, ( staAppObj ) => staAppObj.pickers.some( ( curPicObj ) => /onerror/i.test( curPicObj.group ) ), 'picker created' ); // What: Saved State Object. Why: The name is checked once saved, in whatever form the app tidies it to. How: This waits for it in IndexedDB.
+	const savNamStr = savStaObj.pickers.find( ( curPicObj ) => /onerror/i.test( curPicObj.group ) )!.group;                                                           // What: Saved Name String. Why: The tidied name is what the group rail shows. How: This reads it from the saved state. // What: Non-Null Note. Why: The wait above only resolves once a picker matches. How: The ! tells TypeScript the find succeeded.
+
+
+	await texCheFun( curPagObj, savNamStr, curPagObj.getByRole( 'tab', { name : `${ savNamStr } 1` } ) ); // What: Text Check Call. Why: The saved name shows again in the Pickers tab's group rail, beside its picker count. How: This checks the group's tab reads the name and its count of one, and the name ran nothing.
+
+
+} );
+
+
+
+test( 'an item name typed as markup on the Pickers item card shows as text', async ( { page : curPagObj } ) => { // What: Pickers Item Name Test. Why: An item's name shows again in its picker's pool on the Pickers tab. How: This renames the first pool item and checks the name shows as text.
+
+
+	await selTabFun( curPagObj, 'picker' ); // What: Tab Switch Call. Why: Pool items are on the Pickers tab. How: This switches to it.
+
+
+	await curPagObj.locator( '[data-element-name-hook~="pooIteDiv"] [aria-label^="Edit "]' ).first().click(); // What: Editor Open Call. Why: Renaming happens in the editor. How: This opens it.
+
+	await curPagObj.locator( '[data-element-name-hook~="lisIteDiv"] [data-element-name-hook~="rowNamInp"]' ).first().fill( INJ_PAY_STR ); // What: Name Fill Call. Why: The payload is typed where a name goes. How: This fills the name field.
+
+	await curPagObj.locator( '[data-element-name-hook~="iteSavBut"]' ).first().click(); // What: Save Click Call. Why: "Save" commits the draft. How: This clicks it.
+
+
+	const savStaObj = await waiStaFun( curPagObj, ( staAppObj ) => staAppObj.items.some( ( curIteObj ) => /onerror/i.test( curIteObj.name ) ), 'item renamed' ); // What: Saved State Object. Why: The name is checked once saved, in whatever form the app tidies it to. How: This waits for it in IndexedDB.
+	const savNamStr = savStaObj.items.find( ( curIteObj ) => /onerror/i.test( curIteObj.name ) )!.name;                                                          // What: Saved Name String. Why: The tidied name is what the pool shows. How: This reads it from the saved state. // What: Non-Null Note. Why: The wait above only resolves once an item matches. How: The ! tells TypeScript the find succeeded.
+
+
+	await texCheFun( curPagObj, savNamStr ); // What: Text Check Call. Why: The saved name shows again in the pool. How: This checks it shows as text and ran nothing.
+
+
+} );
+
+
+
+test( 'an item name typed as markup on the Today entry card shows as text', async ( { page : curPagObj } ) => { // What: Entry Item Name Test. Why: An item's name shows again on its Today card. How: This renames the first editable card's item in its editor and checks the name shows as text.
+
+
+	const ediCarLoc = curPagObj.locator( '[data-element-name-hook~="todCarArt"]:not([data-element-name-hook~="remCarArt"]):not([data-element-name-hook~="tutCarArt"])' ).filter( { has : curPagObj.locator( '[aria-label="Edit"]' ) } ).first(); // What: Edit Card Locator. Why: The first editable card is used. How: This finds a picker entry card with an "Edit" button.
+
+
+	await ediCarLoc.locator( '[aria-label="Edit"]' ).click(); // What: Editor Open Call. Why: Renaming happens in the editor. How: This opens it.
+
+	await ediCarLoc.locator( '[data-element-name-hook~="entNamInp"]' ).fill( INJ_PAY_STR ); // What: Name Fill Call. Why: The payload is typed where a name goes. How: This fills the name field.
+
+	await curPagObj.locator( '[data-element-name-hook~="iteSavBut"]' ).first().click(); // What: Save Click Call. Why: "Save" commits the draft. How: This clicks it.
+
+
+	const savStaObj = await waiStaFun( curPagObj, ( staAppObj ) => staAppObj.items.some( ( curIteObj ) => /onerror/i.test( curIteObj.name ) ), 'item renamed' ); // What: Saved State Object. Why: The name is checked once saved, in whatever form the app tidies it to. How: This waits for it in IndexedDB.
+	const savNamStr = savStaObj.items.find( ( curIteObj ) => /onerror/i.test( curIteObj.name ) )!.name;                                                          // What: Saved Name String. Why: The tidied name is what the card shows. How: This reads it from the saved state. // What: Non-Null Note. Why: The wait above only resolves once an item matches. How: The ! tells TypeScript the find succeeded.
+
+
+	await texCheFun( curPagObj, savNamStr ); // What: Text Check Call. Why: The saved name shows again on the card. How: This checks it shows as text and ran nothing.
 
 
 } );
