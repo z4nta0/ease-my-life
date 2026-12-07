@@ -247,7 +247,7 @@ const SET_HEL_ARR : HelIteTyp[] = [ // What: Settings Help Array. Why: This is t
 		selStr    : '[data-element-name-hook~="stoRowDiv"]',
 		titStr    : 'Protect Your Data',
 
-		bodEle : <>This shows how your data is currently being stored, whether the browser has promised not to clear it, and roughly how much data you are storing in the app. Installing the app or granting persistent storage both help protect it from being cleared automatically.</>
+		bodEle : <>This shows how your data is currently being stored, whether the browser has promised not to clear it, and roughly how much data you are storing in the app. Installing the app and granting persistent storage both help protect it from being cleared automatically.</>
 
 
 	},

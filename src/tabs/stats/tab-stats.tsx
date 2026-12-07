@@ -959,6 +959,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 	const ranDefObj = STA_RAN_ARR.find( ( ranCurObj ) => ranCurObj.keyStr === ranValStr ) || STA_RAN_ARR[ 0 ]; // What: Range Definition Object. Why: Every card below needs the active range's own label and day count, not just its key. How: This looks up ranValStr in STA_RAN_ARR, falling back to "All Time".
 	const ranLowStr = ranDefObj.labStr.toLowerCase().replace( /^1 /, '' );                                     // What: Range Lowercase String. Why: The range phrases below read the active range's label mid-sentence, where "1 Year" should read as "year" alone. How: This lowercases ranDefObj's own label and drops a leading "1 ", so "the last 1 year" reads "the last year".
 	const ranNouStr = ranValStr === 'all' ? 'all time' : `the last ${ ranLowStr }`;                            // What: Range Noun String. Why: Several empty-state and explanatory sentences need the active range phrased as a noun clause. How: This special-cases "all time" and otherwise puts ranLowStr into a "the last X" phrase.
+	const ranInsStr = ranValStr === 'all' ? '' : ` in the last ${ ranLowStr }`;                                // What: Range Inside String. Why: The empty-state sentences name the range only when it is not all time, since "in all time" reads oddly. How: This is empty for "all time" and otherwise a leading-space "in the last X" phrase built from ranLowStr.
 	const ranKicStr = ranValStr === 'all' ? 'All time' : `Last ${ ranLowStr }`;                                // What: Range Kicker String. Why: The heatmap card's own kicker needs the active range phrased as a short heading instead of a noun clause. How: This special-cases "All time" and otherwise puts ranLowStr into a "Last X" phrase.
 
 
@@ -3662,7 +3663,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 									) : ( // What: Empty State Branch. Why: With nothing to list, the card needs its own message instead. How: This renders the else branch.
 
 
-										<div className={ cssModObj.staEmpDiv }>No conditional activity in { ranNouStr } yet.</div> // What: Stat Empty Div Element. Why: An empty breakdown needs to explain why the list is missing instead of showing nothing at all. How: This renders only while conBreArr is empty.
+										<div className={ cssModObj.staEmpDiv }>No conditional activity{ ranInsStr } yet.</div> // What: Stat Empty Div Element. Why: An empty breakdown needs to explain why the list is missing instead of showing nothing at all. How: This renders only while conBreArr is empty.
 
 
 									) }
@@ -3941,8 +3942,8 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 								<div className={ cssModObj.staEmpDiv }>{ /* What: Stat Empty Div Element. Why: An empty heatmap needs to explain why there's no grid. How: This renders a scope-specific empty message. */ }
 									{ isaRemBoo // What: Heatmap Empty Expression. Why: The message names what's missing for the active scope. How: This picks the reminders or picks wording by isaRemBoo.
-										? `No reminders completed in ${ ranNouStr } yet.`                                            // What: Reminders Empty Branch. Why: The Reminders scope counts completions. How: This names reminders and the active range.
-										: `No picks logged in ${ ranNouStr }${ scoValStr !== 'all' ? ' for this picker' : '' } yet.` // What: Picks Empty Branch. Why: A pick scope counts logged picks. How: This names picks and the range, noting a single picker when scoped.
+										? `No reminders completed${ ranInsStr } yet.`                                            // What: Reminders Empty Branch. Why: The Reminders scope counts completions. How: This names reminders and the active range.
+										: `No picks logged${ ranInsStr }${ scoValStr !== 'all' ? ' for this picker' : '' } yet.` // What: Picks Empty Branch. Why: A pick scope counts logged picks. How: This names picks and the range, noting a single picker when scoped.
 									}
 								</div>
 
@@ -4210,7 +4211,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 							) : ( // What: Empty State Branch. Why: With nothing to list, the card needs its own message instead. How: This renders the else branch.
 
 
-								<div className={ cssModObj.sumEmpDiv }>No conditional activity in { ranNouStr } yet.</div> // What: Summary Empty Div Element. Why: An empty summary needs to explain why the list is missing instead of showing nothing at all. How: This renders only while conStaArr is empty.
+								<div className={ cssModObj.sumEmpDiv }>No conditional activity{ ranInsStr } yet.</div> // What: Summary Empty Div Element. Why: An empty summary needs to explain why the list is missing instead of showing nothing at all. How: This renders only while conStaArr is empty.
 
 
 							) }
@@ -4232,7 +4233,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 							<BreBarCom
 								data-element-name-hook='remTypDiv'
 
-								empMesStr={ `No reminders completed in ${ ranNouStr } yet.` }
+								empMesStr={ `No reminders completed${ ranInsStr } yet.` }
 								kicTexStr='By reminder type'
 								segDatArr={ typSegArr }
 								totCouNum={ totDonNum }
@@ -4399,8 +4400,8 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 									<div className={ cssModObj.sumEmpDiv }>{ /* What: Summary Empty Div Element. Why: An empty breakdown needs to explain why the list is missing, phrased differently for the "Skipped" metric than the others. How: This renders one of two explanatory messages based on remMetStr. */ }
 										{ remMetStr === 'skipped' // What: Reminder Empty Expression. Why: The empty message names what's missing for the active metric. How: This picks skip or completion wording by remMetStr.
-											? `No skips in ${ ranNouStr }. Skip one on Today and it lands here.`            // What: No Skips Branch. Why: The "Skipped" pill counts skips. How: This explains how skips appear.
-											: `No completions in ${ ranNouStr }. Check one off on Today and it lands here.` // What: No Completions Branch. Why: Every other pill counts completions. How: This explains how completions appear.
+											? `No skips${ ranInsStr }. Skip one on Today and it lands here.`            // What: No Skips Branch. Why: The "Skipped" pill counts skips. How: This explains how skips appear.
+											: `No completions${ ranInsStr }. Check one off on Today and it lands here.` // What: No Completions Branch. Why: Every other pill counts completions. How: This explains how completions appear.
 										}
 									</div>
 
@@ -4485,7 +4486,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 							) : ( // What: Rem Stats Empty Branch. Why: An empty summary needs its own fixed message instead of the real list. How: This renders the else branch, taken while remLogArr is empty.
 
 
-								<div className={ cssModObj.sumEmpDiv }>No completions in { ranNouStr }. Check one off on Today and it lands here.</div> // What: Summary Empty Div Element. Why: An empty summary needs to explain why the list is missing. How: This renders a fixed message naming the active range.
+								<div className={ cssModObj.sumEmpDiv }>No completions{ ranInsStr }. Check one off on Today and it lands here.</div> // What: Summary Empty Div Element. Why: An empty summary needs to explain why the list is missing. How: This renders a fixed message naming the active range.
 
 
 							) }
@@ -4504,7 +4505,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 						<BreBarCom
 							data-element-name-hook='souBreDiv'
 
-							empMesStr={ `Nothing picked in ${ ranNouStr } yet.` }
+							empMesStr={ `Nothing picked${ ranInsStr } yet.` }
 							kicTexStr='How picks were chosen'
 							segDatArr={ souSegArr }
 							totCouNum={ totPosNum }
@@ -4524,7 +4525,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 							<RanCarCom
 								data-element-name-hook='mosPicDiv'
 
-								empMesStr={ `Nothing picked in ${ ranNouStr } yet.` }
+								empMesStr={ `Nothing picked${ ranInsStr } yet.` }
 								kicTexStr='Most picked'
 								ranIteArr={ topPicArr }
 							/>{ /* What: Ranking Card Component. Why: This is the "Most picked" ranking, the 5 highest-count items. How: This renders topPicArr, or a message naming the range when nothing was picked. Its data-element-name-hook is read by help mode and the test suites. */ }
