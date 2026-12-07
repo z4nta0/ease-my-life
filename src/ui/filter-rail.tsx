@@ -31,7 +31,7 @@ import cssModObj from './filter-rail.module.css'; // What: CSS Module Object. Wh
 
 // #region Components
 
-type FacProTyp = { allCouNum : number, allSelBoo : boolean, ariLabStr : string, 'data-element-name-hook' : string, entIteArr : { cliFun : () => void, couNum : number, keyStr : string, namStr : string, selBoo : boolean }[], isaDisBoo? : boolean, labTexStr : string, onAllPilFun : () => void, ref : React.Ref< HTMLDivElement >, stiSelBoo? : boolean }; // What: Filter-Rail-Component Props Type. Why: A rail names itself, counts and marks its "All" pill and each choice, can be disabled, can keep its chosen pill still, and hands each pill its own action. How: This types FilRaiCom's props, named Fac since Frc already belongs to FilRowCom.
+type FacProTyp = { allCouNum : number, allSelBoo : boolean, ariLabStr : string, 'data-element-name-hook' : string, entIteArr : { cliFun : () => void, couNum : number, keyStr : string, livBoo? : boolean, namStr : string, selBoo : boolean }[], isaDisBoo? : boolean, labTexStr : string, onAllPilFun : () => void, ref : React.Ref< HTMLDivElement >, stiSelBoo? : boolean }; // What: Filter-Rail-Component Props Type. Why: A rail names itself, counts and marks its "All" pill and each choice, can be disabled, can keep its chosen pill still, and hands each pill its own action. How: This types FilRaiCom's props, named Fac since Frc already belongs to FilRowCom.
 
 // #region FilRaiCom
 
@@ -56,8 +56,12 @@ type FacProTyp = { allCouNum : number, allSelBoo : boolean, ariLabStr : string, 
  * @param props.data-element-name-hook - Data Element Name Hook: The rail's
  *                                       identity hook.
  * @param props.entIteArr              - Entry Item Array: One { cliFun,
- *                                       couNum, keyStr, namStr, selBoo }
- *                                       entry per pill after "All".
+ *                                       couNum, keyStr, livBoo?, namStr,
+ *                                       selBoo } entry per pill after
+ *                                       "All". A livBoo entry keeps its
+ *                                       hover look while chosen, on a rail
+ *                                       marked still, since its click still
+ *                                       changes something.
  * @param props.isaDisBoo              - Is-A Disabled Boolean: Whether every
  *                                       pill is disabled.
  * @param props.labTexStr              - Label Text String: The row's
@@ -137,6 +141,7 @@ function FilRaiCom ( { allCouNum, allSelBoo, ariLabStr, 'data-element-name-hook'
 						className={ cssModObj.filPilBut }
 
 						data-element-name-hook='filPilBut'
+						data-pill-live-active={ entCurObj.livBoo || undefined } // What: Pill Live Active Attribute. Why: A chosen pill on a rail marked still can have a click that still changes something, so it keeps its hover look. How: This sets the presence-only attribute while the entry's livBoo is true.
 
 						disabled={ isaDisBoo }
 						type='button'

@@ -108,7 +108,7 @@ test( 'a Data tab Controls "Cancel" and the "New Group" close leave focus on a c
 
 
 
-test( 'removing a custom holiday moves focus to the add form\'s name field', async ( { page : curPagObj } ) => { // What: Holiday Removed Test. Why: The "Remove" button leaves with its row, and focus must not fall to the page. How: This adds one holiday, removes it by keyboard, and checks focus.
+test( "removing a custom holiday moves focus to the add form's name field", async ( { page : curPagObj } ) => { // What: Holiday Removed Test. Why: The "Remove" button leaves with its row, and focus must not fall to the page. How: This adds one holiday, removes it by keyboard, and checks focus.
 
 
 	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The Settings tab needs the app loaded with data. How: This loads the backup and opens the app.
@@ -127,3 +127,5 @@ test( 'removing a custom holiday moves focus to the add form\'s name field', asy
 } );
 
 // #endregion Module Init
+
+

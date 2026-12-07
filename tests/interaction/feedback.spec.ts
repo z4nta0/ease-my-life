@@ -124,7 +124,10 @@ type TogTarTyp = { // What: Toggle Target Type. Why: Each kind of element with a
  *   by the class name Vite keeps inside each hashed module class.
  *
  * - `staArr` (Array): State Array, the states, by their names, where at
- *   least one element of the kind has to be found and flipped.
+ *   least one element of the kind has to be found and flipped. The kind is
+ *   probed in no other state, since an element can sit in a state where its
+ *   look doesn't change (the Settings rail's fades, which only show while
+ *   the rail is a scrolling row).
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -779,9 +782,10 @@ async function reaHitFun ( hanCurObj : ElementHandle< Element > ) : Promise< boo
  * marked selected (a data-*-select-active attribute), and a radio already
  * checked, whose click chooses what's already chosen, may skip the hover
  * look, as may the chosen segment of a segmented control and the chosen pill
- * of a filter rail marked still (data-rail-still-active), and so may a card
- * flagged as needed (a data-*-needed-active attribute), whose click returns
- * at once while it is blocked. A control
+ * of a filter rail marked still (data-rail-still-active) unless the pill
+ * carries data-pill-live-active, whose click still changes something, and
+ * so may a card flagged as needed (a data-*-needed-active attribute), whose
+ * click returns at once while it is blocked. A control
  * that is disabled through aria-disabled or a data-*-disabled-active
  * attribute, such as an info tip trigger standing in
  * for a disabled button, may skip both looks; one that only holds a disabled
@@ -815,7 +819,7 @@ function stiConFun ( conCurEle : Element, conSelStr : string ) : { dowBoo : bool
 	const poiOffBoo = !conCurEle.matches( conSelStr ) && getComputedStyle( conCurEle ).cursor !== 'pointer'; // What: Pointer Off Boolean. Why: A card that isn't a control and shows no pointer cursor, such as an open row's header, does nothing on a click, so it stays still per the user's decision of 2026-11-18. How: This is true for a non-control whose computed cursor isn't the pointer.
 	const segChoBoo = conCurEle.matches( '[data-element-name-hook~="segConBut"][aria-pressed="true"]' ); // What: Segment Chosen Boolean. Why: The user decided on 2026-12-07 that the chosen segment of a segmented control stays still on hover, since a click on it does nothing, while other pressed controls, a help or filter toggle, still toggle off. How: This is true for a segmented control button marked pressed, matched by its hook so no other aria-pressed control is freed.
 	const selMarBoo = [ ...conCurEle.attributes ].some( ( attCurObj ) => /^data-[a-z-]+-select-active$/.test( attCurObj.name ) ); // What: Selected Marked Boolean. Why: The user decided on 2026-11-19 that a selected tab, range pill, or chip whose click re-selects what is already selected stays still. How: This is true for an element carrying a data-*-select-active attribute, such as the Stats tab's selected range pill.
-	const stiPilBoo = conCurEle.matches( '[aria-selected="true"]' ) && !!conCurEle.closest( '[data-rail-still-active]' ); // What: Still Pill Boolean. Why: The user decided on 2026-12-07 that the chosen pill of a filter rail marked still stays still on hover, while a Pickers rail's chosen pill keeps its hover, since a click there can still close the create form. How: This is true for a selected element inside a rail carrying data-rail-still-active.
+	const stiPilBoo = conCurEle.matches( '[aria-selected="true"]' ) && !!conCurEle.closest( '[data-rail-still-active]' ) && !conCurEle.hasAttribute( 'data-pill-live-active' ); // What: Still Pill Boolean. Why: The user decided on 2026-12-07 that the chosen pill of a filter rail marked still stays still on hover, while a Pickers rail's chosen pill keeps its hover, since a click there can still close the create form, and so do the Type rail's "Conditionals" and "Reminders" pills, whose click also jumps the Show row. How: This is true for a selected element inside a rail carrying data-rail-still-active, unless it carries data-pill-live-active.
 
 
 
@@ -1208,6 +1212,10 @@ async function togProFun ( curPagObj : Page, staIdeStr : string, redMotBoo : boo
 
 
 	for ( const togTarObj of TOG_TAR_ARR ) { // What: Toggle Kind Loop. Why: Every switched state has to show and ease. How: This flips the first reachable element of each kind off, on, and off again.
+
+
+		if ( !togTarObj.staArr.includes( staIdeStr ) ) continue; // What: State Guard. Why: A kind is probed only in the states its row names, since the same element can sit in another state where its look doesn't change. How: This skips the kind for any other state.
+
 
 
 		const togCurObj = ( await kinLisFun( curPagObj, togTarObj.selStr, 1 ) ).flat()[ 0 ]; // What: Toggle Current Object. Why: One element stands for its kind. How: This takes the first reachable one, or undefined when none is.

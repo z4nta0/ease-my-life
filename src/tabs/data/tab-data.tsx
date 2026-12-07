@@ -1746,6 +1746,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 								couNum : conIteArr.length,             // What: Count Number. Why: The pill shows how many conditionals exist. How: This is conIteArr's length.
 								keyStr : 'conditionals',               // What: Key String. Why: React needs a stable key per pill. How: This is the literal 'conditionals'.
+								livBoo : true,                         // What: Live Boolean. Why: This pill's click also jumps the Show row, so a chosen one still changes something and keeps its hover look. How: This is true, which marks the pill live on its rail.
 								namStr : 'Conditionals',               // What: Name String. Why: The pill needs its own label. How: This is the literal "Conditionals".
 								selBoo : filTypStr === 'conditionals', // What: Selected Boolean. Why: The active pill is highlighted. How: This checks filTypStr against 'conditionals'.
 
@@ -1767,6 +1768,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 								couNum : ( staAppObj.tasks || [] ).filter( ( tasCurObj ) => !tasCurObj.hidden ).length, // What: Count Number. Why: The pill shows how many visible reminders exist. How: This counts non-hidden tasks.
 								keyStr : 'reminders',                                                                   // What: Key String. Why: React needs a stable key per pill. How: This is the literal 'reminders'.
+								livBoo : true,                                                                          // What: Live Boolean. Why: This pill's click also jumps the Show row, so a chosen one still changes something and keeps its hover look. How: This is true, which marks the pill live on its rail.
 								namStr : 'Reminders',                                                                   // What: Name String. Why: The pill needs its own label. How: This is the literal "Reminders".
 								selBoo : filTypStr === 'reminders',                                                     // What: Selected Boolean. Why: The active pill is highlighted. How: This checks filTypStr against 'reminders'.
 
@@ -1834,7 +1836,6 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 						} ) ) }
 						isaDisBoo={ disGroBoo }
 						labTexStr='Conditionals'
-						stiSelBoo // What: Still Selected Boolean. Why: This rail's chosen pill takes no hover look, per the user's decision of 2026-12-07. How: This passes the true flag, which marks the rail still.
 
 						ariLabStr='Filter pickers by conditional'
 
