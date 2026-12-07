@@ -139,6 +139,56 @@ const neaUsaFun = ( eleObj : HTMLElement ) : HTMLElement | null => { // What: Ne
 
 // #endregion neaUsaFun
 
+
+
+// #region undTarFun
+
+/**
+ * undTarFun = Undo Target Function
+ *
+ * @summary
+ * Builds the focus lookup for a tutorial card's "Cancel tutorial" button,
+ * which unmounts with its actions area once the card turns cancelled. The
+ * lookup returns the card's own undo check once it mounts, else the control
+ * nearest the button, found before the press changes anything and returned
+ * only while it is still mounted.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param butEle - Button Element: The "Cancel tutorial" button being pressed.
+ *
+ * @returns A lookup for a focus request, returning null while neither choice
+ *          is usable.
+ *
+ * @example
+ * ```ts
+ * reqFocFun(undTarFun(butEle)) // => the card's undo check takes focus
+ * ```
+ *
+*/
+
+const undTarFun = ( butEle : HTMLElement ) : ( () => HTMLElement | null ) => { // What: Undo Target Function. Why: See the doc comment just above. How: This reads the card and the nearest usable control now, then returns a lookup trying the card's undo check before that control.
+
+
+	const artEleObj = butEle.closest( 'article' ); // What: Article Element Object. Why: The undo check is found inside the same card, never another one's. How: This reads the card holding the button.
+
+	const falEleObj = neaUsaFun( butEle );         // What: Fallback Element Object. Why: Focus needs a landing place if the card goes away. How: This reads the control nearest the button before it unmounts.
+
+
+	return firTarFun( // What: Lookup Return. Why: The request tries the undo check first and the fallback second. How: This combines both candidates in that order.
+
+
+		() => artEleObj?.querySelector< HTMLElement >( 'button[aria-label^="Undo "]' ) ?? null, // What: Undo Check Lookup. Why: The cancelled card mounts an undo check where the play check was. How: This finds a button named "Undo ..." in the card.
+		() => falEleObj?.isConnected ? falEleObj : null                                         // What: Fallback Lookup. Why: A card that left the page has no undo check. How: This returns the fallback control while it is still mounted.
+
+
+	);
+
+
+};
+
+// #endregion undTarFun
+
 // #endregion Helpers
 
 
@@ -287,7 +337,7 @@ function useTrgMapFun () : TrgMapTyp {
 
 // #region Exports
 
-export { firTarFun, neaUsaFun, useFocHanFun, useTrgMapFun }; // What: Named Exports. Why: Closing controls across the app share this handoff. How: This exports firTarFun, neaUsaFun, useFocHanFun, and useTrgMapFun by name.
+export { firTarFun, neaUsaFun, undTarFun, useFocHanFun, useTrgMapFun }; // What: Named Exports. Why: Closing controls across the app share this handoff. How: This exports firTarFun, neaUsaFun, undTarFun, useFocHanFun, and useTrgMapFun by name.
 
 // #endregion Exports
 

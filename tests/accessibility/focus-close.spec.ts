@@ -3,11 +3,13 @@
 
 // #region Imports
 
-import { expect    } from '@playwright/test';  // What: Expect. Why: Each check passes only when focus lands on the control that takes over. How: This asserts on what each check reads.
-import { opeFixFun } from '../support/app.ts'; // What: Open Fixture Function. Why: Each tab needs the app loaded with data. How: This loads the backup and opens the app.
-import { selTabFun } from '../support/app.ts'; // What: Select Tab Function. Why: Each control lives on its own tab. How: This switches to it.
-import { subHolFun } from '../support/app.ts'; // What: Submit Holiday Function. Why: The removal check needs a custom holiday added through the real form. How: This fills the form and presses "Add".
-import { test      } from '@playwright/test';  // What: Test. Why: Each check is its own test. How: This declares them.
+import { ALL_STA_ARR } from '../support/states.ts'; // What: All State Array. Why: The checklist state is found in the shared list. How: This is searched by its identifier.
+import { expect      } from '@playwright/test';     // What: Expect. Why: Each check passes only when focus lands on the control that takes over. How: This asserts on what each check reads.
+import { opeFixFun   } from '../support/app.ts';    // What: Open Fixture Function. Why: Each tab needs the app loaded with data. How: This loads the backup and opens the app.
+import { opeStaFun   } from '../support/states.ts'; // What: Open State Function. Why: The tutorial cards only show on an empty install, which a state opens. How: This opens the checklist state.
+import { selTabFun   } from '../support/app.ts';    // What: Select Tab Function. Why: Each control lives on its own tab. How: This switches to it.
+import { subHolFun   } from '../support/app.ts';    // What: Submit Holiday Function. Why: The removal check needs a custom holiday added through the real form. How: This fills the form and presses "Add".
+import { test        } from '@playwright/test';     // What: Test. Why: Each check is its own test. How: This declares them.
 
 // #endregion Imports
 
@@ -411,5 +413,25 @@ test( 'leaving help mode with Escape hands focus from a badge to the help toggle
 
 
 // #endregion Module Init
+
+
+
+test( 'cancelling a tutorial card hands focus to its undo check', async ( { page : curPagObj } ) => { // What: Tutorial Cancel Test. Why: The "Cancel tutorial" button leaves with its actions area once the card turns cancelled, and focus must not fall to the page. How: This opens the checklist, presses Cancel from the keyboard, and checks the same card's undo check holds focus.
+
+
+	const staRcdObj = ALL_STA_ARR.find( ( curStaObj ) => curStaObj.ideStr === 'checklist-desktop' )!; // What: State Record Object. Why: The empty install's checklist holds the tutorial cards. How: This finds that state. // What: Non-Null Note. Why: The state list always holds it. How: The lookup cannot miss.
+
+	await opeStaFun( curPagObj, staRcdObj ); // What: State Open Call. Why: The cards show once the Welcome Tour is skipped. How: This opens the state.
+
+	const canButLoc = curPagObj.getByRole( 'button', { exact : true, name : 'Cancel tutorial' } ).first(); // What: Cancel Locator. Why: The first card's Cancel is where focus starts. How: This finds the button.
+
+
+	await canButLoc.focus();                   // What: Cancel Focus Call. Why: A keyboard user reaches the button by Tab. How: This focuses it.
+	await curPagObj.keyboard.press( 'Enter' ); // What: Cancel Press Call. Why: The press cancels the card. How: This presses Enter on the button.
+
+	await expect( curPagObj.locator( ':focus' ) ).toHaveAttribute( 'aria-label', /^Undo / ); // What: Undo Focus Assertion. Why: The Cancel button left the page, so focus lands on the card's undo check, the one button named "Undo" in the checklist. How: This checks the focused element's name starts with "Undo".
+
+
+} );
 
 
