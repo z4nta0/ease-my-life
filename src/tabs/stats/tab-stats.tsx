@@ -4036,7 +4036,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 										const selDayObj = heaSelStr && heaDayArr.find( ( dayCurObj ) => dayCurObj.datStr === heaSelStr ); // What: Selected Day Object. Why: The detail panel below needs the actual aggregate entry for whichever day is selected, not just its date string. How: This finds the matching entry in heaDayArr, or stays falsy when nothing is selected.
 
 
-										if ( !selDayObj ) return <p className={ cssModObj.tapHinPar }>Tap a day to see what was picked.</p>; // What: No Selection Guard. Why: With nothing tapped yet, a plain hint replaces the detail panel entirely. How: This returns the hint paragraph and skips the rest of this IIFE.
+										if ( !selDayObj ) return <p className={ cssModObj.tapHinPar }>Tap a day to see what was { isaRemBoo ? 'completed' : 'picked' }.</p>; // What: No Selection Guard. Why: With nothing tapped yet, a plain hint replaces the detail panel entirely. How: This returns the hint paragraph, which says completed or picked by scope, and skips the rest of this IIFE.
 
 
 

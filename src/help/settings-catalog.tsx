@@ -347,7 +347,7 @@ const SET_HEL_ARR : HelIteTyp[] = [ // What: Settings Help Array. Why: This is t
 		selStr : '[data-element-name-hook~="supProDiv"]',
 		titStr : 'Support the Project',
 
-		bodEle : <>A way to support the app’s development with a one-time tip of any amount through Ko-fi, which opens in a new tab. No account is needed.</>
+		bodEle : <>This is a way to support the app’s development with a one-time tip of any amount through Ko-fi, which opens in a new tab. No account is needed.</>
 
 
 	},

@@ -300,7 +300,7 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 									kinValStr='primary'
 									sizValStr='sm'
 									type='submit'
-								>Finish sign in</ButBasCom>{ /* What: Button Base Component. Why: The form needs its action. How: This submits it. */ }
+								>Finish sign-in</ButBasCom>{ /* What: Button Base Component. Why: The form needs its action. How: This submits it. */ }
 
 
 							</div>
@@ -480,7 +480,7 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 											kinValStr='secondary'
 											sizValStr='sm'
 											type='submit'
-										>Finish sign in</ButBasCom>{ /* What: Button Base Component. Why: The form needs its action. How: This submits it. */ }
+										>Finish sign-in</ButBasCom>{ /* What: Button Base Component. Why: The form needs its action. How: This submits it. */ }
 
 
 									</div>
