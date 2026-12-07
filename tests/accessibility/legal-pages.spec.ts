@@ -11,12 +11,10 @@ import { expect      } from '@playwright/test';            // What: Expect. Why:
 import { keyProFun   } from '../support/scripted.ts';      // What: Keyboard Problems Function. Why: The pages have to be usable without a mouse, as the app is. How: This walks the page with Tab and returns every problem it meets.
 import { LEG_PAT_ARR } from '../support/states.ts';        // What: Legal Path Array. Why: Both legal pages get the same checks. How: This lists their addresses.
 import { namProFun   } from '../support/scripted.ts';      // What: Name Problems Function. Why: Every link must be announced by a clean name, a new tab link's note included. How: This reads the accessibility tree and returns every badly named link or button.
+import { opeLegFun   } from '../support/states.ts';        // What: Open Legal Function. Why: Each check reads a legal page opened and settled. How: This sizes the viewport, opens the page, and waits for it to be still.
 import { REF_WID_NUM } from '../support/accessibility.ts'; // What: Reflow Width Number. Why: WCAG's reflow criterion asks for no sideways scrolling at 320 CSS pixels. How: This is the width the reflow check opens each page at.
 import { test        } from '@playwright/test';            // What: Test. Why: Each check of each legal page is its own test. How: This declares them.
 import { vioLinFun   } from '../support/accessibility.ts'; // What: Violation Lines Function. Why: A failure should say what broke and where. How: This names each violation with its help text and the elements it found.
-
-
-import type { Page } from '@playwright/test'; // What: Page. Why: The open helper drives a Playwright page. How: This types its page parameter.
 
 // #endregion Imports
 
@@ -36,7 +34,6 @@ import type { Page } from '@playwright/test'; // What: Page. Why: The open helpe
  *
  * Sections:
  *  - Constants
- *  - Helpers
  *  - Module Init
  *
  * @author z4nta0 <https://github.com/z4nta0>
@@ -50,63 +47,6 @@ import type { Page } from '@playwright/test'; // What: Page. Why: The open helpe
 const WID_NUM_ARR = [ 375, 1280 ]; // What: Width Number Array. Why: The pages are scanned at a phone and a desktop width, as the app is. How: This lists the two viewport widths.
 
 // #endregion Constants
-
-
-
-// #region Helpers
-
-// #region opePagFun
-
-/**
- * opePagFun = Open Page Function
- *
- * @summary
- * Sizes the viewport, opens a legal page, and waits until its fonts have
- * loaded and every animation and transition has finished, so no check reads
- * the page mid-load. Under the dev server the stylesheets arrive by script,
- * which sets their links' rings and colors easing in from unstyled, so the
- * wait matters there.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param curPagObj - Current Page Object: The page to open it in.
- * @param legPatStr - Legal Path String: The legal page's address.
- * @param vieWidNum - Viewport Width Number: The viewport width in CSS pixels.
- *
- * @returns A promise that settles once the page is open and still, with no
- *          value.
- *
- * @example
- * ```ts
- * opePagFun(page, '/privacy', 375) // => Promise<void>
- * ```
- *
-*/
-
-async function opePagFun ( curPagObj : Page, legPatStr : string, vieWidNum : number ) : Promise< void > {
-
-
-	await curPagObj.setViewportSize( { height : 800, width : vieWidNum } ); // What: Viewport Size Call. Why: Layouts change with width. How: This sizes the viewport before the page loads.
-
-	await curPagObj.goto( legPatStr ); // What: Page Open Call. Why: The checks read the page itself. How: This opens its address.
-
-
-	await curPagObj.evaluate( async () => { // What: Settle Wait Call. Why: Fonts and transitions still running would change what the checks read. How: This waits for the fonts, then for every running animation to finish.
-
-
-		await document.fonts.ready; // What: Fonts Ready Wait. Why: Text measured before its font loads takes a different size. How: This waits for every font the page uses.
-
-		await Promise.all( document.getAnimations().map( ( aniCurObj ) => aniCurObj.finished ) ); // What: Animations Finished Wait. Why: A ring or color still easing in would be read halfway. How: This waits for every running animation and transition to finish.
-
-
-	} );
-
-
-}
-
-// #endregion opePagFun
-
-// #endregion Helpers
 
 
 
@@ -124,7 +64,7 @@ for ( const legPatStr of LEG_PAT_ARR ) { // What: Legal Page Loop. Why: Both pag
 		test( `${ legPatStr } at ${ vieWidNum.toLocaleString( 'en-US' ) }px has no axe violations`, async ( { page : curPagObj }, tesInfObj ) => { // What: Axe Test. Why: The page passes only with zero axe violations. How: This opens the page, scans it, reports anything needing review, and fails on any violation.
 
 
-			await opePagFun( curPagObj, legPatStr, vieWidNum ); // What: Page Open Call. Why: The scan should see the page settled. How: This opens and settles it.
+			await opeLegFun( curPagObj, legPatStr, vieWidNum ); // What: Page Open Call. Why: The scan should see the page settled. How: This opens and settles it.
 
 
 
@@ -156,7 +96,7 @@ for ( const legPatStr of LEG_PAT_ARR ) { // What: Legal Page Loop. Why: Both pag
 		test( `${ legPatStr } at ${ vieWidNum.toLocaleString( 'en-US' ) }px names every link cleanly`, async ( { page : curPagObj } ) => { // What: Names Test. Why: Every link must be announced by a clean name, and a new tab link has to say so. How: This opens the page and checks its accessibility tree.
 
 
-			await opePagFun( curPagObj, legPatStr, vieWidNum ); // What: Page Open Call. Why: The tree should be read with the page settled. How: This opens and settles it.
+			await opeLegFun( curPagObj, legPatStr, vieWidNum ); // What: Page Open Call. Why: The tree should be read with the page settled. How: This opens and settles it.
 
 			expect( await namProFun( curPagObj ) ).toEqual( [] ); // What: No Name Problems Assertion. Why: The page passes only with clean names. How: This compares the problems with an empty list, so a failure prints each one.
 
@@ -170,7 +110,7 @@ for ( const legPatStr of LEG_PAT_ARR ) { // What: Legal Page Loop. Why: Both pag
 
 			await curPagObj.emulateMedia( { reducedMotion : 'reduce' } ); // What: Reduced Motion Emulation. Why: A smooth scroll or a focus transition still running would be measured halfway. How: This makes the page match prefers-reduced-motion, which turns both off.
 
-			await opePagFun( curPagObj, legPatStr, vieWidNum ); // What: Page Open Call. Why: The walk should start from the page settled. How: This opens and settles it.
+			await opeLegFun( curPagObj, legPatStr, vieWidNum ); // What: Page Open Call. Why: The walk should start from the page settled. How: This opens and settles it.
 
 			expect( await keyProFun( curPagObj, engNamStr, null ) ).toEqual( [] ); // What: No Keyboard Problems Assertion. Why: The page passes only when its keyboard walk finds no problems. How: This compares the walk's problems with an empty list, so a failure prints each one, the null saying the page has no pop-up open.
 
@@ -185,7 +125,7 @@ for ( const legPatStr of LEG_PAT_ARR ) { // What: Legal Page Loop. Why: Both pag
 	test( `${ legPatStr } opens with a skip link to its main content`, async ( { page : curPagObj } ) => { // What: Skip Link Test. Why: A keyboard user's first stop should lead straight to the document. How: This presses Tab, checks the skip link has focus on screen, clicks it, and checks the main has focus with the address unchanged.
 
 
-		await opePagFun( curPagObj, legPatStr, 375 ); // What: Page Open Call. Why: The link is checked at a phone width, where room is tightest. How: This opens and settles the page at 375px.
+		await opeLegFun( curPagObj, legPatStr, 375 ); // What: Page Open Call. Why: The link is checked at a phone width, where room is tightest. How: This opens and settles the page at 375px.
 
 
 
@@ -223,7 +163,7 @@ for ( const legPatStr of LEG_PAT_ARR ) { // What: Legal Page Loop. Why: Both pag
 	test( `${ legPatStr } reflows at ${ REF_WID_NUM }px without scrolling sideways`, async ( { page : curPagObj } ) => { // What: Reflow Test. Why: Zoomed-in visitors read in one column without scrolling sideways. How: This opens the page at the reflow width and compares the root's and the body's content widths with their visible widths.
 
 
-		await opePagFun( curPagObj, legPatStr, REF_WID_NUM ); // What: Page Open Call. Why: The check reads the page at the reflow width. How: This opens and settles it at 320px.
+		await opeLegFun( curPagObj, legPatStr, REF_WID_NUM ); // What: Page Open Call. Why: The check reads the page at the reflow width. How: This opens and settles it at 320px.
 
 
 		const oveWidArr = await curPagObj.evaluate( () => [ document.documentElement, document.body ].map( ( rooCurEle ) => rooCurEle.scrollWidth - rooCurEle.clientWidth ) ); // What: Overflow Width Array. Why: Sideways overflow could show on the root or on the body. How: This reads how far each one's content reaches past its visible width.
@@ -241,7 +181,7 @@ for ( const legPatStr of LEG_PAT_ARR ) { // What: Legal Page Loop. Why: Both pag
 
 		await curPagObj.emulateMedia( { reducedMotion : 'reduce' } ); // What: Reduced Motion Emulation. Why: The preference has to be set before the page loads. How: This makes the page match prefers-reduced-motion: reduce.
 
-		await opePagFun( curPagObj, legPatStr, 375 ); // What: Page Open Call. Why: The check reads the page once it has loaded. How: This opens and settles it.
+		await opeLegFun( curPagObj, legPatStr, 375 ); // What: Page Open Call. Why: The check reads the page once it has loaded. How: This opens and settles it.
 
 		await curPagObj.keyboard.press( 'Tab' ); // What: First Tab Press. Why: Focusing the skip link is the motion this check reads. How: This moves focus onto it.
 

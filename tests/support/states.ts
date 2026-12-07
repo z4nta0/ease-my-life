@@ -464,6 +464,59 @@ const ALL_STA_ARR = [ ...STA_RCD_ARR, ...EXT_STA_ARR, ...REA_STA_ARR ]; // What:
 
 // #region Helpers
 
+// #region opeLegFun
+
+/**
+ * opeLegFun = Open Legal Function
+ *
+ * @summary
+ * Sizes the viewport, opens a legal page, and waits until its fonts have
+ * loaded and every animation and transition has finished, so no check reads
+ * the page mid-load. Under the dev server the stylesheets arrive by script,
+ * which sets their links' rings and colors easing in from unstyled, so the
+ * wait matters there.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The page to open it in.
+ * @param legPatStr - Legal Path String: The legal page's address.
+ * @param vieWidNum - Viewport Width Number: The viewport width in CSS pixels.
+ *
+ * @returns A promise that settles once the page is open and still, with no
+ *          value.
+ *
+ * @example
+ * ```ts
+ * opeLegFun(page, '/privacy', 375) // => Promise<void>
+ * ```
+ *
+*/
+
+async function opeLegFun ( curPagObj : Page, legPatStr : string, vieWidNum : number ) : Promise< void > {
+
+
+	await curPagObj.setViewportSize( { height : 800, width : vieWidNum } ); // What: Viewport Size Call. Why: Layouts change with width. How: This sizes the viewport before the page loads.
+
+	await curPagObj.goto( legPatStr ); // What: Page Open Call. Why: The checks read the page itself. How: This opens its address.
+
+
+	await curPagObj.evaluate( async () => { // What: Settle Wait Call. Why: Fonts and transitions still running would change what the checks read. How: This waits for the fonts, then for every running animation to finish.
+
+
+		await document.fonts.ready; // What: Fonts Ready Wait. Why: Text measured before its font loads takes a different size. How: This waits for every font the page uses.
+
+		await Promise.all( document.getAnimations().map( ( aniCurObj ) => aniCurObj.finished ) ); // What: Animations Finished Wait. Why: A ring or color still easing in would be read halfway. How: This waits for every running animation and transition to finish.
+
+
+	} );
+
+
+}
+
+// #endregion opeLegFun
+
+
+
 // #region opeStaFun
 
 /**
@@ -569,7 +622,7 @@ async function opeStaFun ( curPagObj : Page, staRcdObj : StaRcdTyp ) : Promise< 
 
 // #region Exports
 
-export { ALL_STA_ARR, EXT_STA_ARR, LEG_PAT_ARR, opeStaFun, STA_RCD_ARR }; // What: Named Exports. Why: These are the shared states, the legal pages' addresses, and the state opener. How: This exports the state lists, the legal paths, and the opener by name.
+export { ALL_STA_ARR, EXT_STA_ARR, LEG_PAT_ARR, opeLegFun, opeStaFun, STA_RCD_ARR }; // What: Named Exports. Why: These are the shared states, the legal pages' addresses, and the state opener. How: This exports the state lists, the legal paths, and the opener by name.
 
 // #endregion Exports
 

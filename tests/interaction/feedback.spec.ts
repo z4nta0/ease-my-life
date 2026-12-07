@@ -9,8 +9,10 @@ import { CON_PRO_ARR } from '../support/feedback.ts'; // What: Control Property 
 import { expect      } from '@playwright/test';       // What: Expect. Why: Each state passes only when every probed control and toggle responds. How: This asserts on what each check reads, such as that its problem list is empty.
 import { EXT_STA_ARR } from '../support/states.ts';   // What: Extra State Array. Why: An editor or a form holds controls the plain tabs don't. How: This lists the opened states, such as an item editor, that the shared states module keeps.
 import { FOC_PRO_ARR } from '../support/feedback.ts'; // What: Focus Property Array. Why: A focus look is compared over the control properties and the ring's outline. How: This lists them.
+import { LEG_PAT_ARR } from '../support/states.ts';   // What: Legal Path Array. Why: The privacy policy and terms are static pages of their own, outside the app's states, and get the same probe. How: This lists their addresses.
 import { MIN_DUR_NUM } from '../support/feedback.ts'; // What: Minimum Duration Number. Why: A .01ms reduced-motion duration switches at once. How: This is the longest duration that still counts as none.
 import { movProFun   } from '../support/feedback.ts'; // What: Moving Problems Function. Why: Under reduced motion a change has to switch rather than ease. How: This turns two snapshots into a problem for each eased change.
+import { opeLegFun   } from '../support/states.ts';   // What: Open Legal Function. Why: Each legal page is probed once opened and settled. How: This sizes the viewport, opens the page, and waits for it to be still.
 import { opeStaFun   } from '../support/states.ts';   // What: Open State Function. Why: Each check opens and settles its state first. How: This loads it and waits for it.
 import { snaEleFun   } from '../support/feedback.ts'; // What: Snapshot Element Function. Why: Each look is recorded with whether each part of it would ease. How: This runs inside the page to read it.
 import { snaProFun   } from '../support/feedback.ts'; // What: Snap Problems Function. Why: A change has to ease rather than snap. How: This turns two snapshots into a problem for each snapped change.
@@ -51,8 +53,9 @@ import type { Page          } from '@playwright/test'; // What: Page. Why: The h
  * screen until it's focused, the skip link, is focused before it's hovered,
  * and on the plain tab states the probe fails when it isn't found. A control
  * whose click changes nothing, such as the current tab, may stay still on
- * hover, per the user's decision of 2026-11-18. Under reduced motion every
- * change stays but switches at once. Real clicks are blocked during the
+ * hover, per the user's decision of 2026-11-18. The legal pages, /privacy and
+ * /terms, are probed the same way, at a desktop width. Under reduced motion
+ * every change stays but switches at once. Real clicks are blocked during the
  * checks, so a press doesn't run a control's click action. The snapshot and
  * comparison helpers live in tests/support/feedback.ts. Adapted from
  * TechGeek.support's own.
@@ -79,7 +82,7 @@ const DAT_IDE_ARR = IDE_LIS_ARR.filter( ( ideCurStr ) => ideCurStr.startsWith( '
 const PIC_IDE_ARR = IDE_LIS_ARR.filter( ( ideCurStr ) => ideCurStr.startsWith( 'picker' ) );                                                                         // What: Pickers Identifier Array. Why: The Pickers tab's picker tabs and add button show on its states, the form's included. How: This lists the Pickers states' names.
 const PIL_IDE_ARR = IDE_LIS_ARR.filter( ( ideCurStr ) => /^(data|picker|stats)-?/.test( ideCurStr ) );                                                               // What: Pill Identifier Array. Why: The filter rails' pills show on the Data, Pickers, and Stats states. How: This lists those states' names.
 const SET_IDE_ARR = IDE_LIS_ARR.filter( ( ideCurStr ) => ideCurStr.startsWith( 'settings-' ) );                                                                      // What: Settings Identifier Array. Why: The Settings tab's rail and its toggled controls, such as the theme rows, show on its states. How: This lists the Settings states' names.
-const SKI_STA_ARR = [ 'today-desktop', 'today-phone', 'pickers-desktop', 'pickers-phone', 'stats-desktop', 'stats-phone', 'data-desktop', 'data-phone', 'settings-desktop', 'settings-phone' ]; // What: Skip State Array. Why: The skip link waits above the screen on every plain tab, while an open modal or help mode makes it unreachable. How: This names the states where the probe has to find it.
+const SKI_STA_ARR = [ 'today-desktop', 'today-phone', 'pickers-desktop', 'pickers-phone', 'stats-desktop', 'stats-phone', 'data-desktop', 'data-phone', 'settings-desktop', 'settings-phone', ...LEG_PAT_ARR ]; // What: Skip State Array. Why: The skip link waits above the screen on every plain tab and every legal page, while an open modal or help mode makes it unreachable. How: This names the states where the probe has to find it, the legal pages by their paths.
 const STA_IDE_ARR = IDE_LIS_ARR.filter( ( ideCurStr ) => ideCurStr.startsWith( 'stats-' ) );                                                                         // What: Stats Identifier Array. Why: The Stats tab's scope tabs, range pills, and heat cells show on its states. How: This lists the Stats states' names.
 const TAB_IDE_ARR = FEE_STA_ARR.filter( ( staRcdObj ) => staRcdObj.fixBoo && !staRcdObj.ideStr.startsWith( 'privacy' ) ).map( ( staRcdObj ) => staRcdObj.ideStr );   // What: Tab Identifier Array. Why: The tab bar and its help button show on every state with the backup loaded, except under the Privacy panel, which covers them. How: This lists those states' names.
 const TOD_IDE_ARR = FEE_STA_ARR.filter( ( staRcdObj ) => staRcdObj.fixBoo && staRcdObj.tabStr === 'today' ).map( ( staRcdObj ) => staRcdObj.ideStr );                // What: Today Identifier Array. Why: Today's cards, rail, and log chips show on every Today state with the backup loaded. How: This lists those states' names.
@@ -1232,6 +1235,42 @@ for ( const redMotBoo of [ false, true ] ) for ( const staRcdObj of FEE_STA_ARR 
 		expect( [ ...togProArr, ...feeResObj.proArr, ...hovProArr ] ).toEqual( [] ); // What: No Feedback Problems Assertion. Why: The state passes only when every probe finds nothing. How: This compares the problems with an empty list, so a failure prints each one.
 
 		// #endregion Probe Reporting
+
+
+	} );
+
+
+}
+
+
+
+for ( const redMotBoo of [ false, true ] ) for ( const legPatStr of LEG_PAT_ARR ) { // What: Legal Page Test Loop. Why: The legal pages hold links of their own, and each has to respond with motion and again under reduced motion. How: This declares one test per page and motion setting.
+
+
+	test( `${ legPatStr } gives each kind of link hover, press, and focus feedback${ redMotBoo ? ', without motion under reduced motion' : '' }`, async ( { page : curPagObj } ) => { // What: Legal Feedback Test. Why: Every interaction should visibly register on the static pages too, and still run without motion when asked. How: This opens the page and probes each kind of link on it.
+
+
+		test.setTimeout( 600000 ); // What: Test Timeout Call. Why: Probing each kind's hover, press, and focus waits out each look's motion. How: This gives the test ten minutes.
+
+
+		if ( redMotBoo ) await curPagObj.emulateMedia( { reducedMotion : 'reduce' } ); // What: Reduced Motion Emulation. Why: The preference has to be set before the page loads. How: On the reduced-motion pass, this makes the page match prefers-reduced-motion: reduce.
+
+
+
+		await opeLegFun( curPagObj, legPatStr, 1280 ); // What: Legal Open Call. Why: The links are probed with the page settled. How: This opens and settles it at a desktop width.
+
+		await curPagObj.evaluate( cliBloFun ); // What: Click Block Call. Why: Pressing a link shouldn't navigate away mid-check. How: This cancels every click from here on.
+
+
+
+		const feeResObj = await feeProFun( curPagObj, legPatStr, redMotBoo ); // What: Feedback Result Object. Why: Every kind of link has to respond. How: This probes them, collecting problems and notes.
+
+
+		for ( const notCurStr of feeResObj.notArr ) test.info().annotations.push( { description : notCurStr, type : 'unreached' } ); // What: Note Record Loop. Why: A kind the pointer couldn't reach should be visible in the report without failing the test. How: This adds each note as an annotation.
+
+
+
+		expect( feeResObj.proArr ).toEqual( [] ); // What: No Feedback Problems Assertion. Why: The page passes only when the probe finds nothing. How: This compares the problems with an empty list, so a failure prints each one.
 
 
 	} );
