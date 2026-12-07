@@ -14,6 +14,7 @@ import { MIN_DUR_NUM } from '../support/feedback.ts'; // What: Minimum Duration 
 import { movProFun   } from '../support/feedback.ts'; // What: Moving Problems Function. Why: Under reduced motion a change has to switch rather than ease. How: This turns two snapshots into a problem for each eased change.
 import { opeLegFun   } from '../support/states.ts';   // What: Open Legal Function. Why: Each legal page is probed once opened and settled. How: This sizes the viewport, opens the page, and waits for it to be still.
 import { opeStaFun   } from '../support/states.ts';   // What: Open State Function. Why: Each check opens and settles its state first. How: This loads it and waits for it.
+import { REA_STA_ARR } from '../support/states.ts';   // What: Reachable State Array. Why: The picker form's step buttons and conditional pills show only in states a visitor opens by hand. How: This lists those states, of which the feedback probe takes the ones its toggle rows name.
 import { snaEleFun   } from '../support/feedback.ts'; // What: Snapshot Element Function. Why: Each look is recorded with whether each part of it would ease. How: This runs inside the page to read it.
 import { snaProFun   } from '../support/feedback.ts'; // What: Snap Problems Function. Why: A change has to ease rather than snap. How: This turns two snapshots into a problem for each snapped change.
 import { STA_RCD_ARR } from '../support/states.ts';   // What: State Record Array. Why: The shared app states are each checked. How: This lists them.
@@ -74,7 +75,8 @@ import type { Page          } from '@playwright/test'; // What: Page. Why: The h
 // #region Constants
 
 const CON_SEL_STR = 'a[href], button, input:not([type="hidden"]), select, textarea, [role="button"], [role="radio"], [role="switch"], [role="tab"], [tabindex="0"]'; // What: Control Selector String. Why: Every element a person can press or focus is an interaction, the theme rows' radios and the info tips' trigger spans included. How: This matches the links, buttons, form fields, and focusable roles.
-const FEE_STA_ARR = [ ...STA_RCD_ARR, ...EXT_STA_ARR ]; // What: Feedback State Array. Why: Every shared state is checked, and so is each opened one, since each holds controls the plain tabs don't. How: This lists the shared states first, then the opened ones.
+const FEE_REA_ARR = [ 'data-card-conditional-desktop', 'picker-form-conditional-desktop', 'picker-form-items-desktop' ];                                             // What: Feedback Reachable Array. Why: The toggled states of the picker form's step buttons and conditional pills exist only in the states that open them. How: This names the reachable states the feedback probe adds.
+const FEE_STA_ARR = [ ...STA_RCD_ARR, ...EXT_STA_ARR, ...REA_STA_ARR.filter( ( staRcdObj ) => FEE_REA_ARR.includes( staRcdObj.ideStr ) ) ]; // What: Feedback State Array. Why: Every shared state is checked, and so is each opened one, since each holds controls the plain tabs don't. How: This lists the shared states first, then the opened ones, then the reachable ones the toggle rows name.
 const FIE_SEL_STR = 'input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select, textarea';                                                         // What: Field Selector String. Why: A text field has no hover or press look of its own, since pressing one only focuses it. How: This matches the fields, which the probe reads for focus alone.
 const HOV_TAR_STR = '[class*="todCarArt"], [class*="preCarDiv"], [class*="lisRowDiv"]';                                                                              // What: Hover Target String. Why: Cards and rows, such as a Today card, respond to hover without being controls, so the control probe doesn't reach them. How: This matches each kind by its CSS module class, whose name Vite keeps inside the hashed class.
 const IDE_LIS_ARR = FEE_STA_ARR.map( ( staRcdObj ) => staRcdObj.ideStr );                                                                                            // What: Identifier List Array. Why: Each toggle row names the states it has to be found in, and most rows name every state of a tab. How: This lists every checked state's name, for the tab lists below.
@@ -492,6 +494,114 @@ const TOG_TAR_ARR : TogTarTyp[] = [ // What: Toggle Target Array. Why: A switche
 		inaStr : null,
 		selStr : '[class*="pooRowDiv"]',
 		staArr : [ 'pickers-desktop', 'pickers-phone' ]
+
+
+	},
+
+	{ // What: Current Details Step Row. Why: The picker form's Details step button reads as current while that step is being filled in. How: This flips its data-step-current-active.
+
+
+		actStr : '',
+		attStr : 'data-step-current-active',
+		inaStr : null,
+		selStr : '[class*="detSteBut"]',
+		staArr : [ 'picker-form-desktop' ]
+
+
+	},
+
+	{ // What: Finished Details Step Row. Why: The picker form's Details step button reads as finished once the form is past it. How: This flips its data-step-done-active.
+
+
+		actStr : '',
+		attStr : 'data-step-done-active',
+		inaStr : null,
+		selStr : '[class*="detSteBut"]',
+		staArr : [ 'picker-form-desktop' ]
+
+
+	},
+
+	{ // What: Current Items Step Row. Why: The picker form's Items step button reads as current while that step is being filled in. How: This flips its data-step-current-active.
+
+
+		actStr : '',
+		attStr : 'data-step-current-active',
+		inaStr : null,
+		selStr : '[class*="iteSteBut"]',
+		staArr : [ 'picker-form-items-desktop' ]
+
+
+	},
+
+	{ // What: Finished Items Step Row. Why: The picker form's Items step button reads as finished once its step is done. How: This flips its data-step-done-active.
+
+
+		actStr : '',
+		attStr : 'data-step-done-active',
+		inaStr : null,
+		selStr : '[class*="iteSteBut"]',
+		staArr : [ 'picker-form-items-desktop' ]
+
+
+	},
+
+	{ // What: Chosen New Group Chip Row. Why: The picker form's dashed new-group chip fills while its name field is open, and its border only changes color. How: This flips its data-chip-select-active.
+
+
+		actStr : '',
+		attStr : 'data-chip-select-active',
+		inaStr : null,
+		selStr : '[class*="groChiBut--new"]',
+		staArr : [ 'picker-form-desktop' ]
+
+
+	},
+
+	{ // What: Chosen Conditional Pill Row. Why: A conditional pill marks the conditional attached to the picker, in the picker form and in the Data tab's picker controls. How: This flips each pill's data-pill-select-active.
+
+
+		actStr : '',
+		attStr : 'data-pill-select-active',
+		inaStr : null,
+		selStr : '[class*="conPilBut"]:not( [class*="conPilBut--new"] )',
+		staArr : [ 'data-card-conditional-desktop', 'picker-form-conditional-desktop' ]
+
+
+	},
+
+	{ // What: Chosen New Conditional Pill Row. Why: The picker form's dashed new-conditional pill fills while its editor is open, and its border only changes color. How: This flips its data-pill-select-active.
+
+
+		actStr : '',
+		attStr : 'data-pill-select-active',
+		inaStr : null,
+		selStr : '[class*="conPilBut--new"]',
+		staArr : [ 'picker-form-conditional-desktop' ]
+
+
+	},
+
+	{ // What: Open Data Item Row. Why: A Data item row's header stops reacting like a button while its editor is open. How: This flips each row's data-row-edit-active.
+
+
+		actStr : '',
+		attStr : 'data-row-edit-active',
+		inaStr : null,
+		selStr : '[class*="lisIteDiv"]',
+		staArr : [ 'data-card-desktop' ]
+
+
+	},
+
+	{ // What: Disabled Run Time Row. Why: Settings' run time row dims while the generator runs manually. How: This flips its data-row-disabled-active.
+
+
+		actStr : '',
+		attStr : 'data-row-disabled-active',
+		inaStr : null,
+		selStr : '[class*="runTimDiv--sub"]',
+		staArr : SET_IDE_ARR
 
 
 	}

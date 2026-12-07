@@ -139,6 +139,14 @@
 
 
 }
+.detSteBut[data-step-done-active]:hover,
+.iteSteBut[data-step-done-active]:hover { /* What: Hovered Finished Details Step Button And Items Step Button. Why: A finished step jumps back to it on a click, so its hover has to differ from its body color. How: This shifts it to the accent. */
+
+
+	color : var( --acc-mai-col ); /* Accent Main Color = oklch( 0.5 0.14 250 ) */
+
+
+}
 .detSteBut:active,
 .iteSteBut:active { /* What: Pressed Details Step Button And Items Step Button. Why: A text-styled control presses by dimming. How: This drops it to about 75% strength. */
 
@@ -943,7 +951,7 @@
 	min-width       : calc( var( --ver-rhy-p08 ) * 1rem );             /* Vertical Rhythm Base Plus 8 ~= 138.199px */
 	padding         : var( --spa-ver-m02 ) var( --spa-hor-bas );       /* Spacing Vertical Base Minus 2 ~= 8.304px, Spacing Horizontal Base ~= 14.572px */
 	text-align      : left;
-	transition      : border-color var( --dur-tra-p02 ) var( --mot-sta-eas ), background var( --dur-tra-p02 ) var( --mot-sta-eas ), box-shadow var( --dur-tra-p02 ) var( --mot-sta-eas ), transform var( --dur-tra-bas ) var( --mot-dec-eas ), outline-offset var( --dur-tra-bas ) var( --mot-sta-eas ), outline-width var( --dur-tra-bas ) var( --mot-sta-eas ); /* Duration Transition Base Plus 2 ~= 277.0ms, Motion Standard Easing = ease, Duration Transition Base ~= 157.8ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */ /* What: Selection Ring Transition. Why: The inset ring that appears with a selection has no transform or opacity version, and it repaints only the one control. How: This eases box-shadow directly. */
+	transition      : color var( --dur-tra-p02 ) var( --mot-sta-eas ), border-color var( --dur-tra-p02 ) var( --mot-sta-eas ), background var( --dur-tra-p02 ) var( --mot-sta-eas ), box-shadow var( --dur-tra-p02 ) var( --mot-sta-eas ), transform var( --dur-tra-bas ) var( --mot-dec-eas ), outline-offset var( --dur-tra-bas ) var( --mot-sta-eas ), outline-width var( --dur-tra-bas ) var( --mot-sta-eas ); /* Duration Transition Base Plus 2 ~= 277.0ms, Motion Standard Easing = ease, Duration Transition Base ~= 157.8ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */ /* What: Selection Ring Transition. Why: The inset ring that appears with a selection has no transform or opacity version, and it repaints only the one control. How: This eases box-shadow directly. */
 
 
 }
@@ -1002,12 +1010,13 @@
 
 }
 
-.conNamSpa { /* What: Conditional Name Span. Why: The conditional's name leads its pill. How: This sets it in medium weight body color. */
+.conNamSpa { /* What: Conditional Name Span. Why: The conditional's name leads its pill. How: This sets it in medium weight body color and eases its color as its pill's state changes. */
 
 
 	color       : var( --tex-mai-col ); /* Text Main Color = oklch( 0.17 0.012 250 ) */
 	font-size   : var( --fon-siz-p01 ); /* Font Size Base Plus 1 ~= 14.572px */
 	font-weight : 500;
+	transition  : color var( --dur-tra-p02 ) var( --mot-sta-eas ); /* Duration Transition Base Plus 2 ~= 277.0ms, Motion Standard Easing = ease */
 
 
 }
@@ -1023,6 +1032,19 @@
 
 
 	color : var( --acc-mai-col ); /* Accent Main Color = oklch( 0.5 0.14 250 ) */
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Conditional Name Span. Why: Someone who asked for less motion shouldn't see the name's color fade. How: This applies only when the reduced-motion preference is set. */
+
+
+	.conNamSpa { /* What: Still Conditional Name Span. Why: The color should switch at once. How: This turns its transition off. */
+
+
+		transition : none;
+
+
+	}
 
 
 }
