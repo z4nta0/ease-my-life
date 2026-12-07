@@ -337,7 +337,7 @@
 .datInlInp { /* What: Date Link Button And Inline Input. Why: The link and the input swap on click, and the swap should ease instead of snapping. How: This plays a short fade-and-settle from their left edge each time either mounts. */
 
 
-	animation        : dateSwapFadeIn var( --dur-ani-p01 ) var( --mot-ove-eas ) both; /* Duration Animation Base Plus 1 ~= 209.1ms, Motion Overshoot Easing = cubic-bezier( .34, 1.2, .5, 1 ) */
+	animation        : dateSwapFadeIn var( --dur-ani-p01 ) var( --mot-ove-eas ) backwards; /* Duration Animation Base Plus 1 ~= 209.1ms, Motion Overshoot Easing = cubic-bezier( .34, 1.2, .5, 1 ) */ /* What: Backwards Fill. Why: A both fill would hold the end frame's full opacity after the swap, hiding the hover and press dims. How: backwards starts from the first keyframe, then hands opacity back to the control's own rules once the swap ends. */
 	transform-origin : left center;
 
 

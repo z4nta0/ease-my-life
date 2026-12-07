@@ -68,6 +68,13 @@
 
 
 }
+.todCarArt[data-card-done-active]:active { /* What: Pressed Done Today Card Article. Why: A click on a finished tutorial card un-resolves it, so the press should show, and the done look would otherwise tie with the plain pressed rule and win. How: This shades the card with the pressed surface. */
+
+
+	background : var( --bac-pre-col ); /* Background Pressed Color = oklch( 0.965 0.004 240 ) */
+
+
+}
 .todCarArt[data-card-needed-active] { /* What: Needed Today Card Article. Why: A tutorial that can't run yet is flagged as unfinished, warm rather than red, since nothing is wrong. How: This tints the card's border and surface with the warm color, and must stay after the hover and pressed rules so it wins. */
 
 

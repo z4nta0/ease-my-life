@@ -98,6 +98,13 @@
 
 
 }
+.todCarArt[data-card-done-active]:active:not( [data-card-reorder-active] ) { /* What: Pressed Done Today Card Article. Why: A click on a done card un-resolves it, so the press should show, and the done look would otherwise tie with the plain pressed rule and win. How: This shades the card with the pressed surface, except in Edit Mode, where a press starts a drag. */
+
+
+	background : var( --bac-pre-col ); /* Background Pressed Color = oklch( 0.965 0.004 240 ) */
+
+
+}
 .todCarArt[data-card-edit-active] { /* What: Editing Today Card Article. Why: While its editor is open, the card stops looking clickable. How: This resets the cursor. */
 
 
@@ -154,6 +161,13 @@
 
 
 	border-color : oklch( from var( --acc-sec-col ) l c h / var( --cdn-pow-001-rec ) ); /* Accent Secondary Color = oklch( 0.62 0.13 50 ), Core-Design-Number to the Power of 1 Reciprocal ~= 0.755 */
+
+
+}
+.todCarArt--tutorial[data-card-needed-active]:active { /* What: Pressed Needed Today Card Article Tutorial. Why: A click on the flagged card still starts its mini-tour, and its warm tint would otherwise tie with the plain pressed rule and win. How: This shades the card with the pressed surface. */
+
+
+	background : var( --bac-pre-col ); /* Background Pressed Color = oklch( 0.965 0.004 240 ) */
 
 
 }

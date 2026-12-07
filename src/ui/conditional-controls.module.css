@@ -368,6 +368,14 @@
 
 
 }
+.modOptLab:active,
+.modOptLab[data-option-select-active]:active { /* What: Pressed Mode Option Label. Why: A press on a full-width row should register, and a scale would jostle the row, so it tints instead; the chosen row takes the same tint, since its hover rule would otherwise hold the accent. How: This shades it with the pressed surface, which its background transition eases. */
+
+
+	background : var( --bac-pre-col ); /* Background Pressed Color = oklch( 0.965 0.004 240 ) */
+
+
+}
 .modOptLab::before { /* What: Mode Option Label Bar. Why: A bar on the edge marks the chosen type. How: This draws a thin accent strip down the option's left side, hidden until the option is chosen, and fades it out on the accelerating curve. */
 
 
