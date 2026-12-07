@@ -890,12 +890,12 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 	 * isaPasFun = Is-A Pass-Through Function
 	 *
 	 * @summary
-	 * Reports whether a click lands on one of the current step's own cptSelStr
-	 * elements. A pass-through click reaches its own real handler untouched:
-	 * the click-guard neither blocks it nor treats it as the step's advancing
-	 * click, unlike cliSelStr. Built for App Features' own manual-pick tour,
-	 * where "Re-Roll" must stay genuinely usable without also counting as the
-	 * step's own click.
+	 * Reports whether a click lands on the skip link, or on one of the current
+	 * step's own cptSelStr elements. A pass-through click reaches its own
+	 * real handler untouched: the click-guard neither blocks it nor treats it
+	 * as the step's advancing click, unlike cliSelStr. Built for App
+	 * Features' own manual-pick tour, where "Re-Roll" must stay genuinely
+	 * usable without also counting as the step's own click.
 	 *
 	 * @author z4nta0 <https://github.com/z4nta0>
 	 *
@@ -916,6 +916,10 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 
 
 		const livSteObj = curSteRef.current; // What: Live Step Object. Why: The freshest step object must be read off the ref, not a stale render closure. How: This reads curSteRef.current directly.
+
+
+
+		if ( ( cliEveObj.target as Element ).closest( '[data-element-name-hook~="skiLinAnc"]' ) ) return true; // What: Skip Link Pass-Through Guard. Why: The skip link has to keep working during a tour, for a keyboard user's Enter as much as a click, and its own handler only moves focus to the main area, which can't desync the tour. How: This returns true whenever the event's own target sits inside the skip link, so the guards leave it alone. // What: Type Assertion Note. Why: A click always involves an element in the page, while the event types its target as any EventTarget. How: The as Element lets it be read as one.
 
 
 
