@@ -506,7 +506,7 @@
 
 /* #region tabBraBut */
 
-.tabBraBut { /* What: Tab Brand Button. Why: The brand is a button back to Today that the placement rules lay out, not a styled native button. How: This strips the button chrome and inherits the text styling. */
+.tabBraBut { /* What: Tab Brand Button. Why: The brand is a button back to Today that the placement rules lay out, not a styled native button. How: This strips the button chrome and inherits the text styling, easing its hover dim, press dim, and focus ring. */
 
 
 	-webkit-appearance : none;    /* What: WebKit Appearance. Why: This is the prefixed form of appearance. How: This resets the chrome, the same as the standard appearance line below. */
@@ -517,6 +517,34 @@
 	cursor             : pointer;
 	font               : inherit;
 	text-align         : left;
+	transition         : opacity var( --dur-tra-m01 ) var( --mot-sta-eas ), outline-offset var( --dur-tra-bas ) var( --mot-sta-eas ), outline-width var( --dur-tra-bas ) var( --mot-sta-eas ); /* Duration Transition Base Minus 1 ~= 119.2ms, Motion Standard Easing = ease, Duration Transition Base ~= 157.8ms */
+
+
+}
+.tabBraBut:hover { /* What: Hovered Tab Brand Button. Why: The brand shortcut should respond to the pointer, and the wordmark's parts set their own colors, so a color shift on the button wouldn't show. How: This dims the whole brand slightly. */
+
+
+	opacity : var( --cdn-pow-001-rec ); /* Core-Design-Number to the Power of 1 Reciprocal ~= 0.755 */
+
+
+}
+.tabBraBut:active { /* What: Pressed Tab Brand Button. Why: A brand mark presses by dimming rather than scaling. How: This drops it to about 57% strength, past its hover dim. */
+
+
+	opacity : var( --cdn-pow-002-rec ); /* Core-Design-Number to the Power of 2 Reciprocal ~= 0.570 */
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Tab Brand Button. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
+
+
+	.tabBraBut { /* What: Still Tab Brand Button. Why: The change should happen at once, the press still applying. How: This turns its transition off. */
+
+
+		transition : none;
+
+
+	}
 
 
 }
