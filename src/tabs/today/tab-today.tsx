@@ -2956,7 +2956,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	// #endregion genLisFun
 
 
-	const genLatRef = React.useRef( genLisFun ); // What: Generate Latest Reference. Why: The onboarding tour's own "Generate now" step needs to call the latest genLisFun closure directly, skipping the footer's own replace-confirmation dialog. How: This is kept in sync by the line just below on every render.
+	const genLatRef = React.useRef( genLisFun ); // What: Generate Latest Reference. Why: The Welcome Tour's own "Todo list generation" step needs to call the latest genLisFun closure directly, skipping the footer's own replace-confirmation dialog. How: This is kept in sync by the line just below on every render.
 
 
 	genLatRef.current = genLisFun; // What: Generate Reference Update. Why: Every render's own fresh genLisFun closure must replace whatever this ref held before. How: This overwrites genLatRef.current unconditionally.

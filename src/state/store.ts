@@ -3356,8 +3356,8 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 		 *
 		 * @summary
 		 * Merges a patch onto one picker, then re-derives its daysOfWeek
-		 * through the weekly-day rule, so switching to Weekly (or changing its
-		 * day) selects that day in the Days control automatically.
+		 * through the weekly-day rule, so switching to "Weekly" (or changing
+		 * its day) selects that day in the Days control automatically.
 		 *
 		 * @author z4nta0 <https://github.com/z4nta0>
 		 *
@@ -3374,7 +3374,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 		 *
 		*/
 
-		updPicFun : ( picIdeStr, patValObj ) => setAppStaObj( ( curStaObj ) => ( { // What: Update Picker Function. Why: Any patch touching cadence/anchorDow/daysOfWeek must be re-run through CAD_NAM_OBJ.enfWeeFun, so switching to Weekly (or changing its own day) selects that day in the Days control automatically. How: This merges patValObj onto the one matching picker, then re-derives daysOfWeek.
+		updPicFun : ( picIdeStr, patValObj ) => setAppStaObj( ( curStaObj ) => ( { // What: Update Picker Function. Why: Any patch touching cadence/anchorDow/daysOfWeek must be re-run through CAD_NAM_OBJ.enfWeeFun, so switching to "Weekly" (or changing its own day) selects that day in the Days control automatically. How: This merges patValObj onto the one matching picker, then re-derives daysOfWeek.
 
 
 			...curStaObj, // What: Current State Spread. Why: Every field this action doesn't touch must carry over unchanged. How: This spreads curStaObj before the overrides below.

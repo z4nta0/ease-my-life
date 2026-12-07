@@ -861,7 +861,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 	const [ stoStaObj, setStoStaObj ] = React.useState< StoRepTyp | null >( null ); // What: Storage Status Object And Setter. Why: The Data Control section's "Where your data lives" row needs the real, live storage status to render at all. How: This is populated by the effect below and read throughout the Data Control section. // Reports where the data actually lives, whether the browser has promised not to evict it, and how fresh the fallback copy is. Refreshed on mount and whenever the PWA layer changes (install, persistence grant).
 	const [ , setPwaTicNum ]          = React.useState( 0 );                        // What: Progressive-Web-App Tick Number Setter. Why: A PWA-layer change (install, persistence grant) needs to force a re-render even though it doesn't directly change any other piece of state here. How: This is incremented by the effect below whenever PWA_NAM_OBJ.subscribe fires; the tick value itself is never read, so only the setter is bound.
-	const [ perMesObj, setPerMesObj ] = React.useState< StaMesTyp | null >( null ); // What: Persist Message Object And Setter. Why: Both the Install and Protect Data actions need somewhere to report their own outcome. How: This is set by onInsAppFun/onProDatFun and rendered as a status line in the storage row.
+	const [ perMesObj, setPerMesObj ] = React.useState< StaMesTyp | null >( null ); // What: Persist Message Object And Setter. Why: Both the "Install app" and "Protect Data" actions need somewhere to report their own outcome. How: This is set by onInsAppFun/onProDatFun and rendered as a status line in the storage row.
 
 
 	React.useEffect( () => { // What: Storage Status Effect. Why: The storage row needs to read real, live status on mount and stay in sync with any later PWA-layer change. How: This reads STG_NAM_OBJ.staRepFun() once immediately, then again every time PWA reports a change, guarding against a result landing after unmount.
@@ -1031,8 +1031,8 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 	// #region Data Control State
 
 	const filInpRef = React.useRef< HTMLInputElement | null >( null );  // What: File Input Reference. Why: The "Import" button itself is not the real file input; it needs a handle on the real (visually hidden) one to trigger its own click. How: This is attached to the hidden file input's own ref prop below.
-	const expButRef = React.useRef< HTMLButtonElement | null >( null ); // What: Export Button Reference. Why: expDatFun needs a handle on the "Export" button to restore focus to it after the download link is clicked. How: This is attached to the Export ButBasCom's own ref prop below. // Both actions hand focus away (export clicks a download link, import opens the file dialog), so focus returns to the button that was used and annStaFun speaks through the app-level live region.
-	const impButRef = React.useRef< HTMLButtonElement | null >( null ); // What: Import Button Reference. Why: Both onImpFilFun's own failure path and the focus-restore effect below need a handle on the "Import" button. How: This is attached to the Import ButBasCom's own ref prop below. // Both actions hand focus away (export clicks a download link, import opens the file dialog), so focus returns to the button that was used and annStaFun speaks through the app-level live region.
+	const expButRef = React.useRef< HTMLButtonElement | null >( null ); // What: Export Button Reference. Why: expDatFun needs a handle on the "Export" button to restore focus to it after the download link is clicked. How: This is attached to the "Export" ButBasCom's own ref prop below. // Both actions hand focus away (export clicks a download link, import opens the file dialog), so focus returns to the button that was used and annStaFun speaks through the app-level live region.
+	const impButRef = React.useRef< HTMLButtonElement | null >( null ); // What: Import Button Reference. Why: Both onImpFilFun's own failure path and the focus-restore effect below need a handle on the "Import" button. How: This is attached to the "Import" ButBasCom's own ref prop below. // Both actions hand focus away (export clicks a download link, import opens the file dialog), so focus returns to the button that was used and annStaFun speaks through the app-level live region.
 	const impConRef = React.useRef< HTMLButtonElement | null >( null ); // What: Import Confirm Reference. Why: Opening the confirmation should move focus onto its own "Import" button. How: This is attached to that button's own ref prop below.
 	const impFocRef = React.useRef( false );                            // What: Import Focus Reference. Why: The commit where the real "Import" button remounts happens after this closing function returns, so a plain synchronous focus call here would be too early. How: This flags that focus should be restored, consumed by the effect below once penImpObj is actually cleared. // Set when a confirm closes; consumed by the effect that runs after the "Import" button has remounted, so focus doesn't fall to <body>.
 	const resButRef = React.useRef< HTMLButtonElement | null >( null ); // What: Reset Button Reference. Why: Closing the confirmation without resetting should return focus to the row's own "Reset" button. How: This is attached to that button's own ref prop below. // Same unmount-on-swap problem as the import row: the trigger button is replaced by the confirm pair, so focus has to be moved deliberately in the commit after each swap or it falls to <body>.
@@ -2382,7 +2382,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 									</span>
 
-									{ perMesObj && ( // What: Persist Message Check. Why: A message should only exist right after an actual Install/Protect Data attempt. How: This renders the message span only while perMesObj holds a value.
+									{ perMesObj && ( // What: Persist Message Check. Why: A message should only exist right after an actual "Install app"/"Protect Data" attempt. How: This renders the message span only while perMesObj holds a value.
 
 
 										<span
@@ -2390,7 +2390,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 											data-message-error-active={ !perMesObj.okaBoo || undefined } // What: Message Error Active Attribute. Why: A failed attempt reads red. How: This is present only while perMesObj.okaBoo is false.
 											data-message-ok-active={ perMesObj.okaBoo || undefined } // What: Message Ok Active Attribute. Why: A successful attempt reads in the accent. How: This is present only while perMesObj.okaBoo is true.
-										>{ perMesObj.texStr }</span> // What: Settings Message Span Element. Why: This is the actual outcome text from the last Install/Protect Data attempt. How: This renders perMesObj's own text field, styled ok/err based on its own ok field.
+										>{ perMesObj.texStr }</span> // What: Settings Message Span Element. Why: This is the actual outcome text from the last "Install app"/"Protect Data" attempt. How: This renders perMesObj's own text field, styled ok/err based on its own ok field.
 
 
 									) }
@@ -2546,7 +2546,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 								className={ cssModObj.expRowDiv }
 
 								data-element-name-hook='expRowDiv'
-							>{ /* What: Export Row Div Element. Why: The export label/description and the "Export" button need to sit in the tab's usual info-plus-action row layout. How: This wraps the info block and the Export control. Its data-element-name-hook is read by help mode and the test suites. */ }
+							>{ /* What: Export Row Div Element. Why: The export label/description and the "Export" button need to sit in the tab's usual info-plus-action row layout. How: This wraps the info block and the "Export" control. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
 								<div className={ cssModObj.setInfDiv }>{ /* What: Settings Info Div Element. Why: The row's own name, description, and any post-export message all need their own grouping. How: This wraps the name span, the description span, and (conditionally) the export-message span. */ }
@@ -2621,7 +2621,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 								className={ cssModObj.impRowDiv }
 
 								data-element-name-hook='impRowDiv'
-							>{ /* What: Import Row Div Element. Why: The import label/description and the Import control (or its confirm pair) need to sit in the tab's usual info-plus-action row layout. How: This wraps the info block, the hidden file input, and whichever of the trigger/confirm controls currently applies. Its data-element-name-hook is read by help mode and the test suites. */ }
+							>{ /* What: Import Row Div Element. Why: The import label/description and the "Import" control (or its confirm pair) need to sit in the tab's usual info-plus-action row layout. How: This wraps the info block, the hidden file input, and whichever of the trigger/confirm controls currently applies. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
 								<div className={ cssModObj.setInfDiv }>{ /* What: Settings Info Div Element. Why: The row's own name, description, and any pending/completed message all need their own grouping. How: This wraps the name span, the description span, and whichever message span currently applies. */ }
@@ -2672,7 +2672,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 									aria-label='Import a backup file'
 
 									onChange={ onImpFilFun }
-								/>{ /* What: File Input Element. Why: A real, native file picker is required to choose a backup file; it stays hidden since the Import ButBasCom below is what the user actually sees. How: This is triggered indirectly via filInpRef.current.click() and handled by onImpFilFun. */ }
+								/>{ /* What: File Input Element. Why: A real, native file picker is required to choose a backup file; it stays hidden since the "Import" ButBasCom below is what the user actually sees. How: This is triggered indirectly via filInpRef.current.click() and handled by onImpFilFun. */ }
 
 
 
@@ -2731,7 +2731,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 								className={` ${ cssModObj.resRowDiv }   ${ cssModObj.resRowDivDanger } `}
 
 								data-element-name-hook='resRowDiv'
-							>{ /* What: Reset Row Div Element. Why: The reset label/description and the Reset control (or its confirm pair) need to sit in the tab's usual info-plus-action row layout, flagged as a dangerous action. How: This wraps the info block and whichever of the trigger/confirm/disabled controls currently applies. Its data-element-name-hook is read by help mode and the test suites. */ }
+							>{ /* What: Reset Row Div Element. Why: The reset label/description and the "Reset" control (or its confirm pair) need to sit in the tab's usual info-plus-action row layout, flagged as a dangerous action. How: This wraps the info block and whichever of the trigger/confirm/disabled controls currently applies. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
 								<div className={ cssModObj.setInfDiv }>{ /* What: Settings Info Div Element. Why: The row's own name, description, and any post-reset message all need their own grouping. How: This wraps the name span, the description span, and (conditionally) the reset-message span. */ }

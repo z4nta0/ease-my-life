@@ -336,7 +336,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 		// #region Patch Build
 
-		const patIteObj : Partial< IteRcdTyp > = { vacation : draIteObj.vacation }; // What: Patch Item Object. Why: actions.addIteFun always creates the item active, so the draft's own Active toggle must be carried over too, not just weight/ease fields, or turning it off is silently lost. How: This starts from just the vacation field and gains weight/ease fields below when relevant.
+		const patIteObj : Partial< IteRcdTyp > = { vacation : draIteObj.vacation }; // What: Patch Item Object. Why: actions.addIteFun always creates the item active, so the draft's own "Active" toggle must be carried over too, not just weight/ease fields, or turning it off is silently lost. How: This starts from just the vacation field and gains weight/ease fields below when relevant.
 
 
 		if ( useWeiBoo ) patIteObj.weight = draIteObj.weight; // What: Weight Patch Guard. Why: Weight only matters for weighted/dynamic modes. How: This adds the draft's own weight into patIteObj only when useWeiBoo is true.
@@ -1594,7 +1594,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 
 
-											{ senIdeStr === curIteObj.id ? ( // What: Sent Row Check. Why: A row just sent via its own per-item button needs its own brief confirmation in place of the normal "Send" button. How: This renders the disabled checkmark button while senIdeStr matches this item.
+											{ senIdeStr === curIteObj.id ? ( // What: Sent Row Check. Why: A row just sent via its own per-item button needs its own brief confirmation in place of the normal "Send to Today" button. How: This renders the disabled checkmark button while senIdeStr matches this item.
 
 
 												<button
@@ -1619,7 +1619,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 												</button>
 
 
-											) : todIdeSet.has( curIteObj.id ) ? ( // What: Already On Today Check. Why: An item already sent to Today can't be sent again and needs an explained disabled state instead. How: This renders the disabled InfTipCom while todIdeSet has this item's own ID, the real "Send" button otherwise.
+											) : todIdeSet.has( curIteObj.id ) ? ( // What: Already On Today Check. Why: An item already sent to Today can't be sent again and needs an explained disabled state instead. How: This renders the disabled InfTipCom while todIdeSet has this item's own ID, the real "Send to Today" button otherwise.
 
 
 												<InfTipCom
@@ -1640,7 +1640,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 												</InfTipCom>
 
 
-											) : ( // What: Send Button Branch. Why: An item that's neither just-sent nor already on Today gets the real, working "Send" button. How: This renders the else branch, taken while neither prior condition holds.
+											) : ( // What: Send Button Branch. Why: An item that's neither just-sent nor already on Today gets the real, working "Send to Today" button. How: This renders the else branch, taken while neither prior condition holds.
 
 
 												<button

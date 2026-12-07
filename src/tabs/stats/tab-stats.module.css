@@ -2290,7 +2290,7 @@
 
 }
 
-.logMetSpa .kinTagSpa { /* What: Kind Tag Span In Log Meta Span. Why: "One-time" and "recurring" pills should be the same size. How: This fixes it at a rhythm step with its label centered. */
+.logMetSpa .kinTagSpa { /* What: Kind Tag Span In Log Meta Span. Why: The "one-time" and "recurring" pills should be the same size. How: This fixes it at a rhythm step with its label centered. */
 
 
 	text-align : center;

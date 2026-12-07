@@ -853,7 +853,7 @@ function RanCarCom ( { 'data-element-name-hook' : hooNamStr, empMesStr, kicTexSt
 
 
 type PibRowTyp = { autNum : number, couNum : number, delBoo : boolean, denNum : number, freNum : number, gapNum : number | null, ideStr : string, lasNum : number | null, manNum : number, namStr : string, rejNum : number, skiNum : number, speNum : number | null, vacBoo : boolean, wasBoo : boolean }; // What: Pick-Breakdown Row Type. Why: The Pick breakdown card renders, sorts, and labels one combined row per item, live or deleted. How: This types that row's identity flags and every metric it can show, with the gap, last-picked, and spent values null when an item has none.
-type ScoTabTyp = { cliFun : () => void, keyStr : string, labStr : string, namStr : string, picStr? : string, selBoo : boolean };             // What: Scope Tab Type. Why: The Show row mixes the Conditionals and Reminders tabs with one tab per picker, and only a picker tab carries a picker ID. How: This describes one scope tab entry.
+type ScoTabTyp = { cliFun : () => void, keyStr : string, labStr : string, namStr : string, picStr? : string, selBoo : boolean };             // What: Scope Tab Type. Why: The Show row mixes the "Conditionals" and "Reminders" tabs with one tab per picker, and only a picker tab carries a picker ID. How: This describes one scope tab entry.
 type TtcProTyp = { actStoObj : ActStoTyp, onNavHomFun? : () => void, onNavTabFun? : ( tabIdeStr : string ) => void, staAppObj : StaAppTyp }; // What: Tab-Stats-Component Props Type. Why: The Stats tab reads the whole app state, filters it, and can navigate to other tabs. How: This types TabStaCom's props, named Ttc since Tsc already belongs to TheSecCom.
 
 // #region TabStaCom
@@ -978,7 +978,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 	}, [] ); // What: Memo Dependency Array. Why: Today only needs computing once, on mount. How: An empty array means it never recomputes.
 
 
-	const todIsoStr = isoDayFun( todDatObj ); // What: Today ISO String. Why: The streak, heatmap, and "last picked" math all need today's own calendar day as a plain string. How: This converts todDatObj via the shared isoDayFun helper.
+	const todIsoStr = isoDayFun( todDatObj ); // What: Today ISO String. Why: The streak, heatmap, and "Last Picked" math all need today's own calendar day as a plain string. How: This converts todDatObj via the shared isoDayFun helper.
 
 
 
@@ -1037,7 +1037,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 	const conDefArr = staAppObj.conditionals;                       // What: Conditional Definition Array. Why: The Conditionals scope needs the live definitions to join against their own trigger history. How: This reads staAppObj.conditionals, which migStaFun guarantees, so it stays the same array until a conditional changes.
 	const conLogArr = staAppObj.conditionalLog;                     // What: Conditional Log Array. Why: This flat, append-only log holds every historical trigger evaluation, including ones for now-deleted conditionals. How: This reads staAppObj.conditionalLog, which migStaFun guarantees, so it stays the same array until the log changes.
-	const hasConBoo = conDefArr.length > 0 || conLogArr.length > 0; // What: Has Conditional Boolean. Why: The Conditionals pill and scope should only appear at all once there's something to show. How: This is true when either a live definition or a logged history row exists.
+	const hasConBoo = conDefArr.length > 0 || conLogArr.length > 0; // What: Has Conditional Boolean. Why: The "Conditionals" pill and its scope should only appear at all once there's something to show. How: This is true when either a live definition or a logged history row exists.
 	const isaConBoo = scoValStr === 'conditionals';                 // What: Is-A Conditional Boolean. Why: Several blocks below need a quick check for whether the Conditionals scope is the active one. How: This compares scoValStr against the 'conditionals' sentinel value.
 
 
@@ -1829,7 +1829,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 			iteEntObj.namStr = rowCurObj.itemName; // What: Item Name Refresh. Why: The item may have been renamed between log entries. How: This overwrites namStr from the current row.
 
 
-			if ( SOU_FIE_OBJ[ rowCurObj.source ] ) iteEntObj[ SOU_FIE_OBJ[ rowCurObj.source ] ]++; // What: Source Tally Update. Why: The Auto/Hand Picked/Re-Rolled breakdown needs a per-source count alongside the plain total. How: SOU_FIE_OBJ translates the row's saved source value into its tally field, then increments that field.
+			if ( SOU_FIE_OBJ[ rowCurObj.source ] ) iteEntObj[ SOU_FIE_OBJ[ rowCurObj.source ] ]++; // What: Source Tally Update. Why: The "Auto-Generated", "Re-Rolled", and "Hand Picked" breakdown needs a per-source count alongside the plain total. How: SOU_FIE_OBJ translates the row's saved source value into its tally field, then increments that field.
 
 
 
@@ -2282,7 +2282,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 			const eliDatArr = actDatArr.filter( ( dayIsoStr ) => !vacCheObj.inaDayFun( iteCurObj.id, dayIsoStr ) );                                           // What: Eligible Date Array. Why: The eligible-mode reading needs this item's own subset of run days, excluding its inactive stretches. How: This filters actDatArr down to days vacCheObj.inaDayFun reports as active for this item.
 			const eliIndNum = eliDatArr.indexOf( lasDatStr );                                                                                                 // What: Eligible Index Number. Why: The eligible-mode reading needs to know this pick's own position among eligible days. How: This finds lasDatStr's own position in eliDatArr, or -1 if it isn't present at all.
 			const lasEliNum = ( lasDatStr != null && eliIndNum >= 0 ) ? ( eliDatArr.length - 1 - eliIndNum ) : null;                                          // What: Last Eligible Number. Why: The eligible-mode reading needs "how many eligible days ago", not the raw index. How: This subtracts the pick's own position from the last eligible index.
-			const lasDayNum = lasModStr === 'eligible' ? lasEliNum : lasCalNum;                                                                               // What: Last Day Number. Why: The row's own displayed "last picked" value depends on which unit mode is currently active. How: This picks whichever of lasEliNum/lasCalNum matches lasModStr.
+			const lasDayNum = lasModStr === 'eligible' ? lasEliNum : lasCalNum;                                                                               // What: Last Day Number. Why: The row's own displayed "Last Picked" value depends on which unit mode is currently active. How: This picks whichever of lasEliNum/lasCalNum matches lasModStr.
 			const eliDenNum = picRowArr.reduce( ( sumRunNum, rowCurObj ) => sumRunNum + ( vacCheObj.inaDayFun( iteCurObj.id, rowCurObj.date ) ? 0 : 1 ), 0 ); // What: Eligible Denominator Number. Why: The eligible-mode "Count" percentage needs a denominator of only the picks made while this item was actually active. How: This sums picRowArr, adding 1 per row unless this item was inactive on that row's own date. // "Count" denominator: total picks vs. picks made while this item was eligible.
 
 			const notDelBoo = !iteCurObj.delBoo;                                    // What: Not Deleted Boolean. Why: A deleted item's ghost row never gets the "was inactive" label. How: This negates the ghost's own delBoo marker.
@@ -2463,10 +2463,10 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 
-	const lasForFun = ( dayCouNum : number, uniModStr : string ) => { // What: Last Format Function. Why: The "Last Picked" metric's own value column needs a distinct elapsed-time label rather than the plain cadDisFun format. How: This special-cases zero (as "Most recent"), otherwise phrasing a cadence-aware period string for a cadenced picker or a literal "N days" string for a daily one, with exactly one calendar day on a daily picker read as "Yesterday". // Human label for "last picked", in the active unit.
+	const lasForFun = ( dayCouNum : number, uniModStr : string ) => { // What: Last Format Function. Why: The "Last Picked" metric's own value column needs a distinct elapsed-time label rather than the plain cadDisFun format. How: This special-cases zero (as "Most recent"), otherwise phrasing a cadence-aware period string for a cadenced picker or a literal "N days" string for a daily one, with exactly one calendar day on a daily picker read as "Yesterday". // Human label for "Last Picked", in the active unit.
 
 
-		if ( uniModStr === 'eligible' ) { // What: Eligible Mode Branch. Why: Eligible-mode "last picked" is already a period count, phrased differently from the calendar branch below. How: This special-cases zero, then a cadenced or plain count.
+		if ( uniModStr === 'eligible' ) { // What: Eligible Mode Branch. Why: Eligible-mode "Last Picked" is already a period count, phrased differently from the calendar branch below. How: This special-cases zero, then a cadenced or plain count.
 
 
 			if ( dayCouNum === 0 ) return 'Most recent'; // What: Eligible Zero Case. Why: A pick on the latest run reads more naturally as "Most recent". How: This short-circuits before the phrased branches below.

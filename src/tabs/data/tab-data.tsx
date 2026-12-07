@@ -198,7 +198,7 @@ function pisOptFun ( picModStr : string ) : { keyStr : string, labStr : string }
 	if ( picModStr === 'ease-up' || picModStr === 'ease-down' ) { // What: Ease Modes Branch. Why: Ease modes sort by charge and by their own soonest/shortest band. How: This pushes the Charge and Range options.
 
 
-		const ranLabStr = picModStr === 'ease-down' ? 'Shortest' : 'Soonest'; // What: Range Label String. Why: The Range sort's own label reads differently for ease-up vs ease-down, matching the item editor's own Soonest/Shortest wording. How: This picks 'Shortest' for ease-down, 'Soonest' otherwise.
+		const ranLabStr = picModStr === 'ease-down' ? 'Shortest' : 'Soonest'; // What: Range Label String. Why: The Range sort's own label reads differently for ease-up vs ease-down, matching the item editor's own "Soonest"/"Shortest" wording. How: This picks 'Shortest' for ease-down, 'Soonest' otherwise.
 
 
 		sorOptArr.push( { keyStr : 'count-asc', labStr : 'Charge (Low to High)' }, { keyStr : 'count-desc', labStr : 'Charge (High to Low)' } ); // What: Charge Options Push. Why: Ease modes reuse the generic count field to mean charge. How: This appends both charge sort directions.
@@ -1173,7 +1173,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 	}, [ filGroStr, filTypStr, conIteArr.length, visPicArr ] ); // What: Memo Dependency Array. Why: This only ever needs recomputing when the Group or Type filter, the conditionals count, or the visible pickers change. How: filGroStr and filTypStr decide whether "All" is pinned, filTypStr and conIteArr.length decide the Conditionals and Reminders entries, and visPicArr supplies the picker entries.
 
 
-	const shoAllBoo = shoEntArr.some( ( entCurObj ) => entCurObj.scoStr === 'all' ); // What: Show All Boolean. Why: The Show row's own render needs to know whether an "All" card is actually present this render. How: This checks shoEntArr for a 'all' scope entry.
+	const shoAllBoo = shoEntArr.some( ( entCurObj ) => entCurObj.scoStr === 'all' ); // What: Show All Boolean. Why: The Show row's own render needs to know whether an "All" card is actually present this render. How: This checks shoEntArr for an 'all' scope entry.
 
 
 
@@ -1640,7 +1640,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 						ariLabStr='Filter pickers by group'
 
 						onAllPilFun={ () => setFilGroStr( 'all' ) }
-					/> // What: Filter Rail Component. Why: The Group label and its own pill rail narrow the list by group. How: This renders the shared rail with an "All" pill and one pill per entry in exiGroArr, disabled during the matching tour step. Its data-element-name-hook is read by the tours and help mode.
+					/> // What: Filter Rail Component. Why: The "Group" label and its own pill rail narrow the list by group. How: This renders the shared rail with an "All" pill and one pill per entry in exiGroArr, disabled during the matching tour step. Its data-element-name-hook is read by the tours and help mode.
 
 
 				) }
@@ -1723,7 +1723,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 						ariLabStr='Filter pickers by type'
 
 						onAllPilFun={ () => setFilTypStr( 'all' ) }
-					/> // What: Filter Rail Component. Why: The Type label and its own pill rail narrow the list by type. How: This renders the shared rail with an "All" pill, then every mode, Conditionals, and Reminders entry sorted together by name, disabled during the tour's Group filter step, which disGroBoo marks. Its data-element-name-hook is read by the tours and help mode.
+					/> // What: Filter Rail Component. Why: The "Type" label and its own pill rail narrow the list by type. How: This renders the shared rail with an "All" pill, then every mode, Conditionals, and Reminders entry sorted together by name, disabled during the tour's Group filter step, which disGroBoo marks. Its data-element-name-hook is read by the tours and help mode.
 
 
 				) }
@@ -1768,14 +1768,14 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 						ariLabStr='Filter pickers by conditional'
 
 						onAllPilFun={ () => setFilConStr( 'all' ) }
-					/> // What: Filter Rail Component. Why: The Conditionals label and its own pill rail narrow the list to pickers gated by one conditional. How: This renders the shared rail with an "All" pill and one pill per conditional, disabled during the tour's Group filter step, which disGroBoo marks. Its data-element-name-hook is read by help mode.
+					/> // What: Filter Rail Component. Why: The "Conditionals" label and its own pill rail narrow the list to pickers gated by one conditional. How: This renders the shared rail with an "All" pill and one pill per conditional, disabled during the tour's Group filter step, which disGroBoo marks. Its data-element-name-hook is read by help mode.
 
 
 				) }
 
 
 
-				<div className={ cssModObj.filRowDiv }>{ /* What: Filter Row Div Element. Why: The Show label and its own box rail belong together. How: This wraps the label span and the box rail below. */ }
+				<div className={ cssModObj.filRowDiv }>{ /* What: Filter Row Div Element. Why: The "Show" label and its own box rail belong together. How: This wraps the label span and the box rail below. */ }
 
 
 					<span className={ cssModObj.filLabSpa }>Show</span>{ /* What: Filter Label Span Element. Why: The row needs its own literal name. How: This renders the literal text "Show". */ }
