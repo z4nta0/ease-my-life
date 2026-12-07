@@ -189,7 +189,8 @@ test( "the reminder form's status region is empty on load and fills once a remin
 
 
 
-	await expect( curPagObj.locator( ADD_LOC_STR ) ).not.toBeEmpty(); // What: Filled Region Assertion. Why: The region announces where the reminder went. How: This checks it now holds the note.
+	await expect( curPagObj.locator( ADD_LOC_STR ) ).not.toBeEmpty();                                // What: Filled Region Assertion. Why: The region announces where the reminder went. How: This checks it now holds the note.
+	await expect( curPagObj.locator( '[data-element-name-hook~="remAddBut"]' ) ).toBeFocused(); // What: Add Focus Assertion. Why: Focus never falls to the page as the quick-add form closes. How: This checks the "Add a Reminder" button holds focus.
 
 
 } );
