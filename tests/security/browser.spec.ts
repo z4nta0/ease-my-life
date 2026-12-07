@@ -156,10 +156,7 @@ for ( const legPatStr of LEG_PAT_ARR ) { // What: Legal Page Loop. Why: The lega
 
 
 
-		const unePagArr = errMesArr.filter( ( errCurStr ) => staRcdObj.ideStr !== 'support-failed-desktop' || !/Failed to load resource|NetworkError|Load failed|Failed to fetch/.test( errCurStr ) ); // What: Unexpected Error Page Array. Why: The failed-send state drops its connection on purpose, so the browser logs that one refused request, which isn't a policy problem. How: This drops a failed-request message from that one state's errors, keeping every other message.
-
-
-		expect( unePagArr, unePagArr.join( '\n' ) ).toEqual( [] ); // What: Error Assertion. Why: A page that logged an error failed even if it loaded. How: This expects no errors beyond the failed send's own.
+		expect( errMesArr, errMesArr.join( '\n' ) ).toEqual( [] ); // What: Error Assertion. Why: A page that logged an error failed even if it loaded. How: This expects no errors.
 
 
 	} );
