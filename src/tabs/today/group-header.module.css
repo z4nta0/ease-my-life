@@ -94,7 +94,7 @@
 
 }
 
-.groNamInp { /* What: Group Name Input. Why: Renaming happens in place, in a field that matches the name it replaces. How: This styles an accent-framed field in the name's own type and slides it in from the left. */
+.groNamInp { /* What: Group Name Input. Why: Renaming happens in place, in a field that matches the name it replaces. How: This styles an accent-framed field in the name's own type, slides it in from the left, and eases its frame color. */
 
 
 	animation        : groNamInpOpenFadeIn var( --dur-ani-bas ) var( --mot-dec-eas ) both; /* Duration Animation Base ~= 157.8ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
@@ -113,6 +113,7 @@
 	outline          : none;
 	padding          : 0 var( --spa-hor-m02 );                                             /* Spacing Horizontal Base Minus 2 ~= 8.304px */
 	transform-origin : left center;
+	transition       : border-color var( --dur-tra-m01 ) var( --mot-sta-eas );             /* Duration Transition Base Minus 1 ~= 119.2ms, Motion Standard Easing = ease */
 	width            : auto;
 
 
@@ -135,10 +136,11 @@
 
 
 	.groNamInp,
-	.groNamInp.groNamInp--closing { /* What: Still Group Name Input And Group Name Input Closing. Why: The field should simply appear and disappear. How: This turns both slides off. */
+	.groNamInp.groNamInp--closing { /* What: Still Group Name Input And Group Name Input Closing. Why: The field should simply appear and disappear, and its frame color switch at once. How: This turns both slides and the frame fade off. */
 
 
-		animation : none;
+		animation  : none;
+		transition : none;
 
 
 	}
