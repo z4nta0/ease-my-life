@@ -754,7 +754,7 @@ async function opeLegFun ( curPagObj : Page, legPatStr : string, vieWidNum : num
 
 		await document.fonts.ready; // What: Fonts Ready Wait. Why: Text measured before its font loads takes a different size. How: This waits for every font the page uses.
 
-		await Promise.all( document.getAnimations().map( ( aniCurObj ) => aniCurObj.finished ) ); // What: Animations Finished Wait. Why: A ring or color still easing in would be read halfway. How: This waits for every running animation and transition to finish.
+		await Promise.all( document.getAnimations().map( ( aniCurObj ) => aniCurObj.finished.catch( () => undefined ) ) ); // What: Animations Finished Wait. Why: A ring or color still easing in would be read halfway. How: This waits for every running animation and transition to finish, counting one cut short as finished, since a canceled animation rejects its promise.
 
 
 	} );
