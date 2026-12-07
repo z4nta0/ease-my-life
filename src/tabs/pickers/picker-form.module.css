@@ -116,7 +116,7 @@
 
 }
 .detSteBut:hover,
-.iteSteBut:hover { /* What: Hovered Details Step Button And Items Step Button. Why: A step should respond to the pointer. How: This darkens it to body color, which the current and finished steps already read in. */
+.iteSteBut:hover:not( :disabled ) { /* What: Hovered Details Step Button And Items Step Button. Why: A step should respond to the pointer, except the Items step while it is disabled. How: This darkens it to body color, which the current and finished steps already read in. */
 
 
 	color : var( --tex-mai-col ); /* Text Main Color = oklch( 0.17 0.012 250 ) */

@@ -248,8 +248,7 @@
 
 
 }
-.rowAddSpa:hover,
-.rowAddBut:hover { /* What: Hovered Row Add Span And Button. Why: The control should respond to the pointer. How: This tints it in the accent color. */
+.rowAddBut:hover { /* What: Hovered Row Add Button. Why: The live button should respond to the pointer, which the disabled span beside it never does. How: This tints it in the accent color. */
 
 
 	color : var( --acc-mai-col ); /* Accent Main Color = oklch( 0.5 0.14 250 ) */

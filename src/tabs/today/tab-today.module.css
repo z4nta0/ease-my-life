@@ -2146,6 +2146,13 @@
 
 
 }
+.genLisSpa[aria-disabled='true']:hover { /* What: Hovered Disabled Generate List Span. Why: A disabled stand-in's border shouldn't darken on hover. How: This holds the border at its resting color. */
+
+
+	border-color : var( --bor-mai-col ); /* Border Main Color = oklch( 0.91 0.005 240 ) */
+
+
+}
 @media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Onboarding Generate Span And Generate List Span. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
 
 

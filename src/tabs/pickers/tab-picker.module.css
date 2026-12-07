@@ -486,7 +486,7 @@
 
 }
 .picAddBut:hover:not( [data-tab-select-active] ),
-.picAddSpa:hover:not( [data-tab-select-active] ) { /* What: Hovered Picker Add Button And Span. Why: The tab should respond to the pointer, except while the create form is open, since a click then changes nothing. How: This turns every one but the selected one the accent color. */
+.picAddSpa:hover:not( [data-tab-select-active], [aria-disabled='true'] ) { /* What: Hovered Picker Add Button And Span. Why: The tab should respond to the pointer, except while the create form is open, since a click then changes nothing, and except the disabled stand-in. How: This turns every one but those the accent color. */
 
 
 	border-color : var( --acc-mai-col ); /* Accent Main Color = oklch( 0.5 0.14 250 ) */
