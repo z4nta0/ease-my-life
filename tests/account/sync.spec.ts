@@ -436,6 +436,8 @@ test( 'signing out ends the session and leaves nothing of it in storage', async 
 	await curPagObj.locator( '[data-element-name-hook~="accOutBut"]' ).click(); // What: Sign Out Click. Why: This is the action under test. How: This clicks "Sign out".
 
 	await expect( curPagObj.locator( '[data-element-name-hook~="accGooBut"]' ) ).toBeVisible(); // What: Signed Out Assertion. Why: The account screen has to offer sign-in again. How: This expects the sign-in button back.
+	await expect( curPagObj.locator( '[data-element-name-hook~="accGooBut"]' ) ).toBeFocused(); // What: Focus Assertion. Why: The "Sign out" button left the page, and focus must land on the row that replaced it, not on the page. How: This expects the sign-in button focused.
+	await expect( curPagObj.locator( '.livRegDiv' ) ).toHaveText( 'Signed out.' );              // What: Announcement Assertion. Why: A screen-reader user has to hear the account changed. How: This expects the live region's message.
 
 
 	const outKeyArr = await curPagObj.evaluate( () => Object.keys( localStorage ) ); // What: Out Key Array. Why: The app's account flags must go with the session. How: This reads local storage's keys.

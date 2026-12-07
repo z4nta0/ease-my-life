@@ -7,6 +7,7 @@ import cssModObj from './account-section.module.css'; // What: CSS Module Object
 import React     from 'react';                        // What: React. Why: The section keeps its own form state. How: This is used directly (React.useState).
 
 
+import { annStaFun   } from '../../ui/announce.ts';      // What: Announce Status Function. Why: A sign-in or sign-out needs to tell screen reader users the account changed. How: This is called once the signed-in state flips.
 import { ButBasCom   } from '../../ui/button.tsx';       // What: Button Base Component. Why: Every action here is a shared button. How: This renders them.
 import { CarSurCom   } from '../../ui/card-surface.tsx'; // What: Card Surface Component. Why: The section's rows sit on a card like every other section's. How: This wraps them.
 import { SYN_PRI_STR } from '../../constants.ts';        // What: Sync Price String. Why: The upgrade row names its price. How: This is the one-time price.
@@ -214,6 +215,44 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 	};
 
 	// #endregion Form Actions
+
+
+
+	// #region Account Change Focus
+
+	const hasUsrBoo = !!accUsrObj;                                                   // What: Has User Boolean. Why: The focus effect below only cares whether someone is signed in, not who. How: This coerces the account to a boolean.
+	const preUsrRef = React.useRef( { accLoaBoo : accSynObj.accLoaBoo, hasUsrBoo } ); // What: Previous User Reference. Why: The effect below must tell a real sign-in or sign-out from the first load of the account. How: This holds the loading and signed-in values the last run saw.
+
+
+
+	React.useEffect( () => { // What: Account Change Focus Effect. Why: Signing in or out swaps the signed-out rows for the signed-in ones, and the focused control goes with them, so focus must land on what replaces it instead of falling to the page. How: This announces the change, then focuses the replacing rows' first control when focus had fallen to the page.
+
+
+		const preObj = preUsrRef.current; // What: Previous Values Object. Why: This run compares the current values with the last run's. How: This reads the reference before it is updated.
+
+
+		preUsrRef.current = { accLoaBoo : accSynObj.accLoaBoo, hasUsrBoo }; // What: Previous Values Update. Why: The next run needs this run's values. How: This stores them.
+
+
+
+		if ( accSynObj.accLoaBoo || preObj.accLoaBoo || preObj.hasUsrBoo === hasUsrBoo ) return; // What: No Change Guard. Why: Loading the account at launch, or any run where nobody signed in or out, moves nothing. How: This returns unless the account just changed after loading finished.
+
+
+
+		annStaFun( hasUsrBoo ? 'Signed in.' : 'Signed out.' ); // What: Account Change Announce Call. Why: A screen-reader user needs to hear the account changed, since the rows were replaced. How: This announces a fixed message for the new state.
+
+
+
+		if ( document.activeElement && document.activeElement !== document.body ) return; // What: Focus Kept Guard. Why: A visitor working elsewhere, such as when another tab finishes the sign-in, shouldn't have focus taken. How: This returns unless focus fell to the page when the replaced control left.
+
+
+
+		document.querySelector< HTMLElement >( hasUsrBoo ? '[data-element-name-hook~="accOutBut"]' : '[data-element-name-hook~="accGooBut"]' )?.focus(); // What: Replacement Focus Call. Why: The first control of the replacing rows is where the visitor continues. How: This focuses "Sign out" once signed in, or "Sign in with Google" once signed out, found by their hooks.
+
+
+	}, [ accSynObj.accLoaBoo, hasUsrBoo ] ); // What: Effect Dependency Array. Why: This effect must check again whenever the account finishes loading or someone signs in or out. How: accLoaBoo and hasUsrBoo are the two values it compares.
+
+	// #endregion Account Change Focus
 
 
 
