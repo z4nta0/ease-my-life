@@ -3586,7 +3586,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 															{ !conRowObj.delBoo && conRowObj.actBoo === false && <span className={ cssModObj.staTagSpa }>inactive</span> }{ /* What: Inactive Tag Check. Why: A live but currently-disabled conditional needs its own visible flag. How: This renders a small "inactive" tag only for a non-deleted conditional whose own active field is false. */ }
 
-															<span className={ cssModObj.kinTagSpa }>{ ( conRowObj.modStr || '' ).replace( '-', '‑' ) }</span>{ /* What: Kind Tag Span Element. Why: Every row needs its own small mode label. How: This renders the conditional's own mode, with a non-breaking hyphen swapped in for a literal hyphen. */ }
+															<span className={ cssModObj.kinTagSpa }>{ ( conRowObj.modStr || '' ).replace( '-', '\u2011' ) }</span>{ /* What: Kind Tag Span Element. Why: Every row needs its own small mode label. How: This renders the conditional's own mode, with a non-breaking hyphen swapped in for a literal hyphen. */ }
 
 															{ conMetStr === 'rate' && ( // What: Rate Value Check. Why: The rate-specific percentage/fraction display only belongs on this one metric. How: This renders it only while conMetStr is 'rate'.
 
@@ -4189,7 +4189,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 											<span className={ cssModObj.sumMetSpa }>{ /* What: Summary Meta Span Element. Why: The conditional's own mode, fraction, and rate are grouped on the opposite side from the name. How: This wraps those three spans. */ }
 
 
-												<span className={ cssModObj.kinTagSpa }>{ ( conRowObj.modStr || '' ).replace( '-', '‑' ) }</span>{ /* What: Kind Tag Span Element. Why: Every row needs its own small mode label. How: This renders the conditional's own mode, with a non-breaking hyphen swapped in for a literal hyphen. */ }
+												<span className={ cssModObj.kinTagSpa }>{ ( conRowObj.modStr || '' ).replace( '-', '\u2011' ) }</span>{ /* What: Kind Tag Span Element. Why: Every row needs its own small mode label. How: This renders the conditional's own mode, with a non-breaking hyphen swapped in for a literal hyphen. */ }
 
 												<span className={ cssModObj.sumFraSpa }>{ conRowObj.firNum.toLocaleString( 'en-US' ) } / { conRowObj.totNum.toLocaleString( 'en-US' ) }</span>{ /* What: Summary Fraction Span Element. Why: The summary needs its own raw fired/total fraction. How: This renders conRowObj.firNum and conRowObj.totNum joined by a slash. */ }
 
