@@ -314,7 +314,7 @@ test( "the checkout asks Polar for the sync product tagged with the buyer's acco
 	const accNewObj = await accNewFun( true ); // What: Account New Object. Why: The buyer's account. How: This creates it.
 	const oriFetFun = globalThis.fetch;        // What: Original Fetch Function. Why: The stub must hand everything but Polar back to the real fetch. How: This keeps it.
 
-	let polReqObj : { body : string, url : string } | null = null; // What: Polar Request Object. Why: The test reads what the function sent Polar. How: The stub stores it.
+	let polReqObj : { body : string, url : string, verStr : string | null } | null = null; // What: Polar Request Object. Why: The test reads what the function sent Polar. How: The stub stores it.
 
 
 
@@ -325,7 +325,7 @@ test( "the checkout asks Polar for the sync product tagged with the buyer's acco
 
 
 
-		polReqObj = { body : String( reqOptObj?.body ), url : String( reqAdrAny ) }; // What: Polar Request Record. Why: The test checks it. How: This stores the address and body.
+		polReqObj = { body : String( reqOptObj?.body ), url : String( reqAdrAny ), verStr : new Headers( reqOptObj?.headers ).get( 'Polar-Version' ) }; // What: Polar Request Record. Why: The test checks it. How: This stores the address, the body, and the API version header.
 
 
 
@@ -345,6 +345,7 @@ test( "the checkout asks Polar for the sync product tagged with the buyer's acco
 
 		assert.deepEqual( await cheResObj.json(), { url : 'https://polar.sh/checkout/test' } ); // What: Address Assertion. Why: The app sends the buyer to Polar's address. How: This expects it returned.
 		assert.equal( polReqObj!.url, 'https://api.polar.sh/v1/checkouts/' );                   // What: Endpoint Assertion. Why: Production uses live Polar. How: This checks the address. // What: Non-Null Note. Why: The stub stored the request. How: The ! tells TypeScript it exists.
+		assert.equal( polReqObj!.verStr, '2026-10' );                                           // What: Version Assertion. Why: An unpinned checkout would move to Polar's next default version on its own. How: This checks the Polar-Version header. // What: Non-Null Note. Why: The stub stored the request. How: The ! tells TypeScript it exists.
 		assert.deepEqual( JSON.parse( polReqObj!.body ), { customer_email : accNewObj.emaStr, external_customer_id : accNewObj.uidStr, metadata : { firebaseUid : accNewObj.uidStr }, products : [ PRO_LIV_STR ], success_url : 'https://easemylife.app/?purchase=sync' } ); // What: Body Assertion. Why: The webhook finds the account from these tags. How: This checks every field. // What: Non-Null Note. Why: The stub stored the request. How: The ! tells TypeScript it exists.
 
 
@@ -353,6 +354,7 @@ test( "the checkout asks Polar for the sync product tagged with the buyer's acco
 
 
 		assert.equal( polReqObj!.url, 'https://sandbox-api.polar.sh/v1/checkouts/' ); // What: Sandbox Endpoint Assertion. Why: Previews use the sandbox. How: This checks the address. // What: Non-Null Note. Why: The stub stored the request. How: The ! tells TypeScript it exists.
+		assert.equal( polReqObj!.verStr, '2026-10' );                                 // What: Sandbox Version Assertion. Why: The sandbox must answer in the same version production does. How: This checks the Polar-Version header. // What: Non-Null Note. Why: The stub stored the request. How: The ! tells TypeScript it exists.
 		assert.deepEqual( JSON.parse( polReqObj!.body ).products, [ PRO_SAN_STR ] );  // What: Sandbox Product Assertion. Why: Previews sell the sandbox product. How: This checks it. // What: Non-Null Note. Why: The stub stored the request. How: The ! tells TypeScript it exists.
 
 

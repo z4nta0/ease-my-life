@@ -6,6 +6,7 @@
 import { admAutFun   } from '../lib/admin-auth.mts'; // What: Admin Auth Function. Why: Only a verified sign-in may start a checkout. How: This verifies the caller's token.
 import { API_LIV_STR } from '../lib/polar.mts';      // What: API Live String. Why: Production checkouts are created on live Polar. How: This is its address.
 import { API_SAN_STR } from '../lib/polar.mts';      // What: API Sandbox String. Why: Preview checkouts are created in the sandbox. How: This is its address.
+import { API_VER_STR } from '../lib/polar.mts';      // What: API Version String. Why: Polar's default API version changes on its own. How: The checkout pins this one.
 import { isaLivFun   } from '../lib/polar.mts';      // What: Is-A Live Function. Why: Only production uses live Polar. How: This checks the deploy context.
 import { PRO_LIV_STR } from '../lib/polar.mts';      // What: Product Live String. Why: Production sells the live product. How: This is its id.
 import { PRO_SAN_STR } from '../lib/polar.mts';      // What: Product Sandbox String. Why: Previews sell the sandbox product. How: This is its id.
@@ -140,11 +141,12 @@ async function cheSerFun ( reqCurObj : Request, netCotObj : NetCotTyp ) : Promis
 
 		}),
 
-		headers : { // What: Headers. Why: Polar needs the token and the body's type. How: This sets both.
+		headers : { // What: Headers. Why: Polar needs the token, the body's type, and the API version the checkout is built for. How: This sets all three.
 
 
 			'Authorization' : `Bearer ${ polTokStr }`, // What: Authorization. Why: Polar's API needs the organization's token. How: This sends it as a bearer token.
-			'Content-Type'  : 'application/json'       // What: Content Type. Why: The body is JSON. How: This says so.
+			'Content-Type'  : 'application/json',      // What: Content Type. Why: The body is JSON. How: This says so.
+			'Polar-Version' : API_VER_STR              // What: Polar Version. Why: Without it Polar answers in its default version, which becomes 2027-01 on January 11, 2027. How: This pins the version the checkout was built and tested against.
 
 
 		}
