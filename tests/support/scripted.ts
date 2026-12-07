@@ -512,10 +512,10 @@ function stoInfFun () : StoInfTyp | null {
  * but the checked one in its group, or but the first when none is checked), a
  * color field when colSkiBoo says the engine is WebKit, what sits outside an
  * open modal dialog, what comes before the walk's first stop, and every stop
- * {@link stoInfFun} recorded, along with what sits inside a live region, since
- * help mode's overlay is one that replaces its badges with copies as it places
- * them. Each one is described the way stoInfFun describes a stop. Passed to
- * Playwright's evaluate, so it can't read anything from this file.
+ * {@link stoInfFun} recorded, along with what sits inside help mode's
+ * overlay, which replaces its badges with copies as it places them. Each one
+ * is described the way stoInfFun describes a stop. Passed to Playwright's
+ * evaluate, so it can't read anything from this file.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
