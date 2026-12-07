@@ -34,7 +34,7 @@ import { redMotFun } from '../utils/motion.ts'; // What: Reduced Motion Function
 
 // #region Components
 
-type CdcProTyp = { children : React.ReactNode, className? : string, isaInsBoo? : boolean, open : boolean }; // What: Collapse-Disclosure-Component Props Type. Why: A disclosure shows or hides its content, optionally without animating. How: This types ColDisCom's props.
+type CdcProTyp = { children : React.ReactNode, className? : string, isaInsBoo? : boolean, open : boolean, trgEleFun? : () => HTMLElement | null }; // What: Collapse-Disclosure-Component Props Type. Why: A disclosure shows or hides its content, optionally without animating, and can hand focus to its trigger when it closes. How: This types ColDisCom's props.
 
 // #region ColDisCom
 
@@ -60,24 +60,35 @@ type CdcProTyp = { children : React.ReactNode, className? : string, isaInsBoo? :
  *                          instead (e.g. a freshly-created draft picker's
  *                          Controls section); defaults to false.
  * @param props.open      - Open: Whether this section should be expanded.
+ * @param props.trgEleFun - Trigger Element Function: Returns the control that
+ *                          opens this section. When the section closes while
+ *                          focus is inside it, focus moves to that control
+ *                          instead of falling to the page; omitted when
+ *                          nothing opens it.
  *
  * @returns The section's own animated wrapper and its children, or null while
  *          fully closed and unmounted.
  *
  * @example
  * ```tsx
- * ColDisCom({ children, className, isaInsBoo, open }) // => <ColDisCom />
+ * ColDisCom({ children, className, isaInsBoo, open, ... }) // => <ColDisCom />
  * ```
  *
 */
 
-function ColDisCom ( { children, className = '', isaInsBoo = false, open } : CdcProTyp ) : React.JSX.Element | null {
+function ColDisCom ( { children, className = '', isaInsBoo = false, open, trgEleFun } : CdcProTyp ) : React.JSX.Element | null {
 
 
 	// #region Collapse State
 
 	const [ chiMouBoo, setChiMouBoo ] = React.useState( open );              // What: Child Mounted Boolean And Setter. Why: Children must stay in the DOM through the close animation and unmount only once it finishes. How: This starts matching the initial open value and is flipped by the effects below.
 	const [ expStaBoo, setExpStaBoo ] = React.useState( isaInsBoo && open ); // What: Expand State Boolean And Setter. Why: This drives the 0fr/1fr grid row, starting collapsed even when open so a fresh mount-while-open still animates open instead of snapping. How: isaInsBoo opts a specific mount out of that behavior by starting already expanded.
+
+	const rooEleRef = React.useRef< HTMLDivElement | null >( null ); // What: Root Element Reference. Why: A close must tell whether focus sits inside this section before its content goes. How: This is attached to the section's own root div below.
+	const trgFunRef = React.useRef( trgEleFun );                     // What: Trigger Function Reference. Why: The close guard must call the caller's latest trigger lookup without re-running the effect whenever a caller passes a fresh function. How: This is overwritten on every render below.
+
+
+	trgFunRef.current = trgEleFun; // What: Trigger Function Update. Why: A lookup captured on mount could go stale across re-renders. How: This keeps trgFunRef pointed at the caller's own current trgEleFun on every render.
 
 	// #endregion Collapse State
 
@@ -92,13 +103,17 @@ function ColDisCom ( { children, className = '', isaInsBoo = false, open } : Cdc
 
 
 
+		if ( trgFunRef.current && rooEleRef.current?.contains( document.activeElement ) ) trgFunRef.current()?.focus( { preventScroll : true } ); // What: Focus Handoff Guard. Why: A control inside this section that closes it (a "Cancel", a row's own close) would otherwise drop focus to the page when its content unmounts. How: This focuses the trigger when one was given and focus is inside the section as it starts to close.
+
+
+
 		setExpStaBoo( false ); // What: Expand State Clear Call. Why: Closing must animate the grid row back to 0fr before anything unmounts. How: This flips expStaBoo false, which the JSX below reflects by dropping its data-collapse-open-active attribute.
 
 
 		if ( redMotFun() ) setChiMouBoo( false ); // What: Reduced Motion Unmount Guard. Why: transitionend never fires without a real transition, so nothing else would ever unmount the child. How: This unmounts the child immediately when the user prefers reduced motion.
 
 
-	}, [ open ] ); // What: Effect Dependency Array. Why: This effect only needs to re-run when the open prop itself changes. How: open is read directly inside the guard above.
+	}, [ open ] ); // What: Effect Dependency Array. Why: This effect only needs to re-run when the open prop itself changes. How: open is read directly inside the guards above, and the trigger lookup is read through trgFunRef at the moment of a close.
 
 
 
@@ -163,6 +178,8 @@ function ColDisCom ( { children, className = '', isaInsBoo = false, open } : Cdc
 
 
 		<div
+			ref={ rooEleRef }
+
 			className={` ${ cssModObj.colDisDiv }   ${ className } `}
 
 			data-collapse-open-active={ expStaBoo || undefined } // What: Collapse Open Active Attribute. Why: The disclosure's open state drives its CSS row and fade transitions. How: This is present only while expStaBoo is true, since undefined drops the attribute entirely.

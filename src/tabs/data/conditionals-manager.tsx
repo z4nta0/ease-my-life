@@ -25,6 +25,8 @@ import { SED_NAM_OBJ  } from '../../state/seed.ts';                 // What: See
 import { sorEntFun    } from './list-sorting.ts';                   // What: Sort Entries Function. Why: The conditional list shares the app's own sort-key vocabulary. How: This is called once per comparison inside ConManCom's own sort.
 import { SorSelCom    } from './sort-select.tsx';                   // What: Sort Select Component. Why: The conditional list needs the same sort control every other list uses. How: This is rendered in ConManCom's body with CIS_OPT_ARR as its options.
 import { useEscCanFun } from '../../ui/escape-cancel.ts';           // What: Use Escape Cancel Function. Why: ConEdiCom's Escape key must cancel the current edit (or back out of a delete confirm) the same way every other editor in the app does. How: This is called once inside ConEdiCom.
+import { useFocHanFun } from '../../ui/focus-handoff.ts';           // What: Use Focus Handoff Function. Why: A row's collapse button must hand focus on when it closes the row. How: This is called once inside ConManCom.
+import { useTrgMapFun } from '../../ui/focus-handoff.ts';           // What: Use Trigger Map Function. Why: Each row needs its opening button found again when it closes. How: This is called once inside ConManCom.
 
 
 import type { ActStoTyp } from '../../state/store.ts';     // What: Action Store Type. Why: The component changes state through the store's actions. How: This types its actStoObj.
@@ -884,6 +886,8 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 
 
 	const focInpRef = React.useRef< HTMLInputElement | null >( null ); // What: Focused Input Reference. Why: The name input focuses itself via a ref callback (below, inline) instead of the plain autoFocus attribute, so it can pass preventScroll and avoid fighting the deliberate smooth scroll above. How: This is guarded by node identity so a later re-render of the same input doesn't refocus it repeatedly.
+	const reqFocFun = useFocHanFun();                                  // What: Request Focus Function. Why: The open row's collapse chevron is replaced by the closed row's button, and focus must land on it. How: This is called by the chevron's click handler, naming the control that takes its place.
+	const trgMapObj = useTrgMapFun();                                  // What: Trigger Map Object. Why: Each row hands focus back to the button that opened it when it closes. How: This keeps those buttons by conditional ID for the row disclosures' own lookups.
 
 
 
@@ -1162,7 +1166,7 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 
 											aria-label='Collapse'
 
-											onClick={ keeCloFun }
+											onClick={ () => { reqFocFun( trgMapObj.getFun( conCurObj.id ) ); keeCloFun(); } } // What: Collapse Click. Why: The chevron button is replaced by the closed row's button, so focus must move there instead of falling to the page. How: This asks for focus on that row button, then keeps and closes the row.
 										>{ /* What: Row Chevron Button Element. Why: The chevron is its own real button (not a decoration) since the row itself can no longer be one while editing. How: This calls keeCloFun, which commits the draft unless its name is invalid. */ }
 
 
@@ -1192,6 +1196,8 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 
 
 									<button
+										ref={ trgMapObj.setFun( conCurObj.id ) }
+
 										className={ cssModObj.lisRowBut }
 
 										data-element-name-hook='lisRowBut'
@@ -1261,7 +1267,10 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 
 
 
-								<ColDisCom open={ isaOpeBoo }>{ /* What: Collapse Disclosure Component. Why: This row's own editor only needs to exist while it's actually open (or animating shut). How: This opens only while isaOpeBoo is true. */ }
+								<ColDisCom
+									open={ isaOpeBoo }
+									trgEleFun={ trgMapObj.getFun( conCurObj.id ) }
+								>{ /* What: Collapse Disclosure Component. Why: This row's own editor only needs to exist while it's actually open (or animating shut). How: This opens only while isaOpeBoo is true. */ }
 
 
 									{ conDraObj && ( isaOpeBoo || isaPenBoo || cloIdeStr === conCurObj.id ) && ( // What: Editor Mount Check. Why: The editor must also stay mounted while pending or mid-delete-animation, not only while strictly open. How: This renders ConEdiCom only while a draft exists and one of the 3 conditions holds.

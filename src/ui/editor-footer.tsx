@@ -9,6 +9,7 @@ import React     from 'react';                      // What: React. Why: EdiFooC
 
 import { ButBasCom    } from './button.tsx';       // What: Button Base Component. Why: The footer's own "Delete", "Cancel", and "Save" actions need consistently-styled buttons. How: This is rendered throughout EdiFooCom.
 import { useEscCanFun } from './escape-cancel.ts'; // What: Use Escape Cancel Function. Why: Escape must back out of the footer's own delete confirm. How: This is called once inside EdiFooCom.
+import { useFocHanFun } from './focus-handoff.ts'; // What: Use Focus Handoff Function. Why: A footer swap must not drop focus to the page. How: This is called once inside EdiFooCom.
 
 // #endregion Imports
 
@@ -70,11 +71,16 @@ function EdiFooCom ( { isaNewBoo, onCanTasFun, onDelTasFun, onDonTasFun } : EfcP
 
 	const [ conOpeBoo, setConOpeBoo ] = React.useState( false ); // What: Confirm Open Boolean And Setter. Why: "Delete" is confirm-gated, morphing this footer into a "Delete"/"Cancel" prompt instead of firing immediately. How: This toggles between the plain footer and the confirm prompt.
 
+	const conCanRef = React.useRef< HTMLButtonElement | null >( null ); // What: Confirm Cancel Reference. Why: Opening the delete confirm removes the focused "Delete" button, so focus needs the confirm's "Cancel" to land on. How: This is attached to the confirm's "Cancel" button below.
+	const delButRef = React.useRef< HTMLButtonElement | null >( null ); // What: Delete Button Reference. Why: Closing the delete confirm removes the focused "Cancel" button, so focus needs the footer's "Delete" to return to. How: This is attached to the footer's "Delete" button below.
+
+	const reqFocFun = useFocHanFun(); // What: Request Focus Function. Why: A closing footer row must name where focus goes before the focused button unmounts. How: This is called by each handler that swaps the footer, naming the button that takes its place.
+
 
 	useEscCanFun( true, () => { // What: Use Escape Cancel Function. Why: Escape should cancel the edit, except while the delete confirm is up, where it should just back out of the confirm instead. How: This closes the confirm prompt when open, otherwise calls onCanTasFun.
 
 
-		if ( conOpeBoo ) setConOpeBoo( false ); // What: Close Confirm Branch. Why: While the delete confirm prompt is up, Escape should just back out of it instead of cancelling the whole edit. How: This closes the confirm by setting conOpeBoo false.
+		if ( conOpeBoo ) { reqFocFun( delButRef ); setConOpeBoo( false ); } // What: Close Confirm Branch. Why: While the delete confirm prompt is up, Escape should just back out of it instead of cancelling the whole edit. How: This closes the confirm by setting conOpeBoo false.
 
 		else onCanTasFun(); // What: Cancel Edits Branch. Why: With no confirm prompt up, Escape should cancel the edit like an explicit "Cancel" click. How: This calls onCanTasFun.
 
@@ -105,10 +111,12 @@ function EdiFooCom ( { isaNewBoo, onCanTasFun, onDelTasFun, onDonTasFun } : EfcP
 
 
 					<ButBasCom
+						ref={ conCanRef }
+
 						kinValStr='ghost'
 						sizValStr='sm'
 
-						onClick={ () => setConOpeBoo( false ) }
+						onClick={ () => { reqFocFun( delButRef ); setConOpeBoo( false ); } } // What: Close Confirm Click. Why: Backing out must leave focus on the footer's "Delete", where the person started. How: This asks for focus on delButRef, then closes the confirm.
 					>Cancel</ButBasCom>{ /* What: Button Base Component. Why: This backs out of the delete confirm without changing anything. How: This closes conOpeBoo, returning to the plain footer. */ }
 
 
@@ -152,13 +160,15 @@ function EdiFooCom ( { isaNewBoo, onCanTasFun, onDelTasFun, onDonTasFun } : EfcP
 
 
 				<ButBasCom
+					ref={ delButRef }
+
 					data-element-name-hook='delActBut'
 
 					icoNamStr='traEle'
 					kinValStr='danger'
 					sizValStr='sm'
 
-					onClick={ () => setConOpeBoo( true ) }
+					onClick={ () => { reqFocFun( conCanRef ); setConOpeBoo( true ); } } // What: Open Confirm Click. Why: The "Delete" button leaves the page when the confirm opens, so focus must move to the confirm's "Cancel". How: This asks for focus on conCanRef, then opens the confirm.
 				>Delete</ButBasCom> // What: Button Base Component. Why: This opens the delete confirm prompt above instead of deleting immediately. How: This sets conOpeBoo to true. Its data-element-name-hook is read by help mode.
 
 

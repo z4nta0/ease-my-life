@@ -22,7 +22,9 @@ import { sorEntFun    } from './list-sorting.ts';                   // What: Sor
 import { SorSelCom    } from './sort-select.tsx';                   // What: Sort Select Component. Why: The Data tab's reminder Items list needs the same sort control as the other Data tab lists. How: This is rendered in RemManCom, driven by ITE_SOR_ARR.
 import { TAS_NAM_OBJ  } from '../../core/tasks.ts';                 // What: Tasks Namespace Object. Why: A reminder's own summary, next date, and default shape defer to the reminders engine instead of duplicating its logic. How: This namespace object is called throughout RemManCom.
 import { UnmWatCom    } from './unmount-watcher.ts';                // What: Unmount Watcher Component. Why: An open reminder row or the settings matrix that disappears without its own "Save" still keeps its edits. How: This is rendered inside each, reporting its unmount.
+import { useFocHanFun } from '../../ui/focus-handoff.ts';           // What: Use Focus Handoff Function. Why: A row's collapse button must hand focus on when it closes the row. How: This is called once inside RemManCom.
 import { useTasDraFun } from '../../ui/record-draft.ts';            // What: Use Task Draft Function. Why: The open reminder row edits a local draft, committed when the row closes. How: This is called once inside RemManCom with the open reminder.
+import { useTrgMapFun } from '../../ui/focus-handoff.ts';           // What: Use Trigger Map Function. Why: The Controls disclosure and each row need their opening control found again when they close. How: This is called once inside RemManCom.
 
 
 import type { ActStoTyp } from '../../state/store.ts';     // What: Action Store Type. Why: The component changes state through the store's actions. How: This types its actStoObj.
@@ -274,7 +276,7 @@ const REM_MAT_ARR : { dynFun : ( oncEnaBoo : boolean, reuEnaBoo : boolean ) => R
 
 // #region Components
 
-type DtcProTyp = { colValBoo : boolean, kicTexStr : string, onClick : () => void, sumTexStr : string }; // What: Disclosure-Toggle-Component Props Type. Why: Each nested disclosure names itself, shows whether it's collapsed, and hints at what it hides. How: This types DisTogCom's props.
+type DtcProTyp = { colValBoo : boolean, kicTexStr : string, onClick : () => void, ref? : React.Ref< HTMLButtonElement >, sumTexStr : string }; // What: Disclosure-Toggle-Component Props Type. Why: Each nested disclosure names itself, shows whether it's collapsed, and hints at what it hides. How: This types DisTogCom's props.
 
 // #region DisTogCom
 
@@ -292,6 +294,9 @@ type DtcProTyp = { colValBoo : boolean, kicTexStr : string, onClick : () => void
  *                          is collapsed.
  * @param props.kicTexStr - Kicker Text String: The disclosure's own label.
  * @param props.onClick   - On Click: Called when the toggle is pressed.
+ * @param props.ref       - Reference: The caller's own ref, attached to the
+ *                          toggle button so the disclosure can hand focus
+ *                          back to it.
  * @param props.sumTexStr - Summary Text String: The hint shown while
  *                          collapsed.
  *
@@ -304,13 +309,15 @@ type DtcProTyp = { colValBoo : boolean, kicTexStr : string, onClick : () => void
  *
 */
 
-function DisTogCom ( { colValBoo, kicTexStr, onClick, sumTexStr } : DtcProTyp ) : React.JSX.Element {
+function DisTogCom ( { colValBoo, kicTexStr, onClick, ref, sumTexStr } : DtcProTyp ) : React.JSX.Element {
 
 
 	return (
 
 
 		<button
+			ref={ ref }
+
 			className={ cssModObj.catTogBut }
 
 			data-element-name-hook='catTogBut'
@@ -748,6 +755,8 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 	const preOpeRef = React.useRef< string | null >( null );                               // What: Previous Open Reference. Why: The effect right below needs opeIdeStr's own prior value to detect a genuine close, not just its current value. How: This is read and overwritten at the end of that same effect.
 	const opeRowRef = React.useRef< HTMLDivElement | null >( null );                       // What: Open Row Reference. Why: A brand-new reminder's own "New reminder" click needs to scroll the resulting form into view, since it opens pinned below the sort control rather than guaranteed to already be on-screen. How: This is attached only to the currently-open row's own DOM node, via its ref prop below.
 	const focInpRef = React.useRef< HTMLInputElement | null >( null );                     // What: Focus Input Reference. Why: The open row's own name input focuses itself via a ref callback below instead of plain autoFocus, suppressing the browser's own instant focus-scroll so it doesn't fight the deliberate smooth scroll above. How: This is attached via that input's own ref callback in the render below.
+	const reqFocFun = useFocHanFun();                                  // What: Request Focus Function. Why: The open row's collapse chevron is replaced by the closed row's button, and focus must land on it. How: This is called by the chevron's click handler, naming the control that takes its place.
+	const trgMapObj = useTrgMapFun();                                  // What: Trigger Map Object. Why: The Controls disclosure and each row hand focus back to the control that opened them when they close. How: This keeps those controls by key for the disclosures' own lookups.
 
 
 
@@ -1159,6 +1168,8 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 
 
 					<DisTogCom
+						ref={ trgMapObj.setFun( 'controls' ) }
+
 						colValBoo={ conColBoo }
 						kicTexStr='Controls'
 						sumTexStr={ `${ REM_MAT_ARR.length } settings` }
@@ -1168,7 +1179,10 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 
 
 
-					<ColDisCom open={ !conColBoo }>{ /* What: Collapse Disclosure Component. Why: OptMatCom's own matrix only exists while the Controls disclosure is open. How: This animates OptMatCom open/closed based on conColBoo. */ }
+					<ColDisCom
+						open={ !conColBoo }
+						trgEleFun={ trgMapObj.getFun( 'controls' ) }
+					>{ /* What: Collapse Disclosure Component. Why: OptMatCom's own matrix only exists while the Controls disclosure is open. How: This animates OptMatCom open/closed based on conColBoo. */ }
 
 
 						<OptMatCom
@@ -1368,7 +1382,7 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 
 															aria-label='Collapse'
 
-															onClick={ () => keeCloFun( curTasObj.id ) }
+															onClick={ () => { reqFocFun( trgMapObj.getFun( curTasObj.id ) ); keeCloFun( curTasObj.id ); } } // What: Collapse Click. Why: The chevron button is replaced by the closed row's button, so focus must move there instead of falling to the page. How: This asks for focus on that row button, then keeps and closes the row.
 														>{ /* What: Row Chevron Button Element. Why: This is the row's own real, separate close affordance (see the row-editing div's own comment above for why it can't be the button itself). How: This calls keeCloFun, which marks the editor kept before closing it. It also carries chvDisBut, the shared disclosure chevron look. */ }
 
 
@@ -1388,6 +1402,8 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 
 
 													<button
+														ref={ trgMapObj.setFun( curTasObj.id ) }
+
 														className={ cssModObj.lisRowBut }
 
 														data-element-name-hook='lisRowBut'
@@ -1451,7 +1467,10 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 
 
 
-												<ColDisCom open={ carOpeBoo }>{ /* What: Collapse Disclosure Component. Why: The schedule editor and its own footer only exist while this exact row is open. How: This animates the editor div below open/closed based on carOpeBoo. */ }
+												<ColDisCom
+													open={ carOpeBoo }
+													trgEleFun={ trgMapObj.getFun( curTasObj.id ) }
+												>{ /* What: Collapse Disclosure Component. Why: The schedule editor and its own footer only exist while this exact row is open. How: This animates the editor div below open/closed based on carOpeBoo. */ }
 
 
 													<div className={ cssModObj.remEdiDiv }>{ /* What: Reminder Editor Div Element. Why: The editor needs its own padding/framing distinct from the plain row above it. How: This wraps the shared inlEdiDiv div below. */ }

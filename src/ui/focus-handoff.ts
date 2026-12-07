@@ -1,0 +1,180 @@
+
+
+
+// #region Imports
+
+import React from 'react'; // What: React. Why: useFocHanFun is built on React's own ref and layout-effect hooks. How: This is used directly (React.useRef, for one) instead of importing individual named hooks.
+
+// #endregion Imports
+
+
+
+/**
+ * focus-handoff.ts = Focus Handoff
+ *
+ * @summary
+ * Keeps keyboard focus on the page when a control closes its own footer, row,
+ * or inline editor. The control asks for focus on the control that takes its
+ * place, or on the one that opened what it closed, and the hook gives it
+ * there as soon as that control is mounted, so focus never falls to the page
+ * when the focused control unmounts.
+ *
+ * Sections:
+ *  - Hooks
+ *  - Exports
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+*/
+
+
+
+// #region Hooks
+
+type FocTarTyp = React.RefObject< HTMLElement | null > | ( () => HTMLElement | null ); // What: Focus Target Type. Why: A request names its control either by a reference or, for a control in a list, by a lookup function. How: This types both forms useFocHanFun accepts.
+
+type FocPenTyp = { stamNum : number, tarAny : FocTarTyp }; // What: Focus Pending Type. Why: A pending request needs the control to focus and when it was made. How: This types the one request useFocHanFun holds.
+
+
+// #region useFocHanFun
+
+/**
+ * useFocHanFun = Use Focus Handoff Function
+ *
+ * @summary
+ * Returns the function a closing control calls, in its own click or key
+ * handler, to name the control that should take focus. The hook then focuses
+ * that control after the render that mounts it, trying again on later renders
+ * for up to 600ms, since a control inside a disclosure only mounts once the
+ * disclosure has opened. A request still unmet after that is dropped, so a
+ * late render never takes focus from where the person has moved on to. A new
+ * request replaces an older one.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param void - This function takes no parameters.
+ *
+ * @returns The request function: it takes a reference to the control that
+ *          should take focus, or a function that looks it up.
+ *
+ * @example
+ * ```ts
+ * useFocHanFun() // => reqFocFun( tarAny )
+ * ```
+ *
+*/
+
+function useFocHanFun () : ( tarAny : FocTarTyp ) => void {
+
+
+	const penObjRef = React.useRef< FocPenTyp | null >( null ); // What: Pending Object Reference. Why: The request must survive until the render that mounts its control. How: This holds the one pending request, or null when nothing waits.
+
+
+	React.useLayoutEffect( () => { // What: Focus Handoff Effect. Why: A requested control can only take focus once it is mounted. How: This runs after every render, focusing the pending control when it exists and dropping the request once it is met or 600ms old, without focusing in the latter case.
+
+
+		const penCurObj = penObjRef.current; // What: Pending Current Object. Why: The checks below read the request more than once. How: This is read once from penObjRef.
+
+
+		if ( !penCurObj ) return; // What: Nothing Pending Guard. Why: Most renders carry no request. How: This skips the rest of the effect while nothing waits.
+
+
+
+		if ( performance.now() - penCurObj.stamNum > 600 ) { // What: Stale Request Branch. Why: A request that waited past 600ms means the person has moved on, so a late render must not take focus from them. How: This drops the request without focusing anything.
+
+
+			penObjRef.current = null; // What: Request Clear. Why: A stale request must not linger. How: This empties penObjRef.
+
+
+			return; // What: Stale Return. Why: A dropped request has nothing left to focus. How: This exits the effect.
+
+
+		}
+
+
+
+		const tarCurEle = typeof penCurObj.tarAny === 'function' ? penCurObj.tarAny() : penCurObj.tarAny.current; // What: Target Current Element. Why: The control is only there once its render has mounted it. How: This calls the requested lookup, or reads the requested reference's own current element.
+
+
+		if ( tarCurEle ) { // What: Mounted Branch. Why: A mounted control can take focus now. How: This focuses it without scrolling and drops the request.
+
+
+			penObjRef.current = null; // What: Request Clear. Why: A met request must not focus again on a later render. How: This empties penObjRef.
+
+			tarCurEle.focus( { preventScroll : true } ); // What: Focus Call. Why: This is the handoff itself. How: This focuses the control without moving the page.
+
+
+		}
+
+
+	} );
+
+
+
+	return ( tarAny ) => { penObjRef.current = { stamNum : performance.now(), tarAny }; }; // What: Request Function Return. Why: A closing control needs one call to name where focus goes next. How: This stores the control's reference or lookup with the time of the request, replacing any older one.
+
+
+}
+
+// #endregion useFocHanFun
+
+
+
+type TrgMapTyp = { getFun : ( keyStr : string ) => () => HTMLElement | null, setFun : ( keyStr : string ) => ( eleCur : HTMLElement | null ) => void }; // What: Trigger-Map Type. Why: A list of rows needs a callback ref and a lookup per row key. How: This types what useTrgMapFun returns.
+
+// #region useTrgMapFun
+
+/**
+ * useTrgMapFun = Use Trigger Map Function
+ *
+ * @summary
+ * Tracks the controls that open each row of a list, keyed by the row's own
+ * ID, for a disclosure per row that hands focus back to its row's control
+ * when it closes. setFun(keyStr) is the callback ref for a row's control, and
+ * getFun(keyStr) is the lookup the row's ColDisCom takes as trgEleFun.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param void - This function takes no parameters.
+ *
+ * @returns { getFun, setFun }: the lookup and the callback ref, each taking
+ *          a row's key.
+ *
+ * @example
+ * ```ts
+ * useTrgMapFun() // => { getFun, setFun }
+ * ```
+ *
+*/
+
+function useTrgMapFun () : TrgMapTyp {
+
+
+	const [ trgMapObj ] = React.useState( () => new Map< string, HTMLElement | null >() ); // What: Trigger Map Object And Setter. Why: Each row's control must be found again when its disclosure closes. How: This holds the controls by row key, created once and never replaced.
+
+
+	return { // What: Trigger Map Return. Why: A row needs a way to record its control and a way to look it up. How: This returns both functions over the same map.
+
+
+		getFun : ( keyStr ) => () => trgMapObj.get( keyStr ) ?? null,           // What: Get Function. Why: A row's ColDisCom reads its control only when it closes. How: This returns the lookup for one key.
+		setFun : ( keyStr ) => ( eleCur ) => { trgMapObj.set( keyStr, eleCur ); } // What: Set Function. Why: React reports a control's element, or null once it unmounts, through its callback ref. How: This returns the callback ref for one key.
+
+
+	};
+
+
+}
+
+// #endregion useTrgMapFun
+
+// #endregion Hooks
+
+
+
+// #region Exports
+
+export { useFocHanFun, useTrgMapFun }; // What: Named Exports. Why: Closing controls across the app share this handoff. How: This exports useFocHanFun and useTrgMapFun by name.
+
+// #endregion Exports
+
+

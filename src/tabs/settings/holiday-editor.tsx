@@ -7,11 +7,13 @@ import cssModObj from './holiday-editor.module.css'; // What: CSS Module Object.
 import React     from 'react';                       // What: React. Why: HolEdiCom is built directly on React's own APIs. How: This is used directly (React.useState, for one) instead of importing individual named hooks.
 
 
-import { annStaFun   } from '../../ui/announce.ts';   // What: Announce Status Function. Why: An added holiday needs to tell screen reader users the form's result. How: This is called once the holiday is added.
-import { ButBasCom   } from '../../ui/button.tsx';    // What: Button Base Component. Why: Adding a custom holiday needs a consistently-styled button. How: This is rendered in HolEdiCom's own add form.
-import { durMilFun   } from '../../utils/rhythm.ts';  // What: Duration Millisecond Function. Why: The row's exit timer must end with its exit animation. How: This returns a duration step's length in milliseconds.
-import { HOL_NAM_OBJ } from '../../core/holidays.ts'; // What: Holidays Namespace Object. Why: The Holidays section needs a holidays state even on an old save without one, and the computed U.S. holiday list for the current year. How: This is called via HOL_NAM_OBJ.resStaFun() and HOL_NAM_OBJ.cmpYeaFun() inside HolEdiCom.
-import { IcoSvgCom   } from '../../ui/icon.tsx';      // What: Icon SVG Component. Why: The custom-holiday delete button needs a small trash glyph. How: This is rendered with a specific name/size prop.
+import { annStaFun    } from '../../ui/announce.ts';      // What: Announce Status Function. Why: An added holiday needs to tell screen reader users the form's result. How: This is called once the holiday is added.
+import { ButBasCom    } from '../../ui/button.tsx';       // What: Button Base Component. Why: Adding a custom holiday needs a consistently-styled button. How: This is rendered in HolEdiCom's own add form.
+import { durMilFun    } from '../../utils/rhythm.ts';     // What: Duration Millisecond Function. Why: The row's exit timer must end with its exit animation. How: This returns a duration step's length in milliseconds.
+import { HOL_NAM_OBJ  } from '../../core/holidays.ts';    // What: Holidays Namespace Object. Why: The Holidays section needs a holidays state even on an old save without one, and the computed U.S. holiday list for the current year. How: This is called via HOL_NAM_OBJ.resStaFun() and HOL_NAM_OBJ.cmpYeaFun() inside HolEdiCom.
+import { IcoSvgCom    } from '../../ui/icon.tsx';         // What: Icon SVG Component. Why: The custom-holiday delete button needs a small trash glyph. How: This is rendered with a specific name/size prop.
+import { useFocHanFun } from '../../ui/focus-handoff.ts'; // What: Use Focus Handoff Function. Why: Removing a custom holiday must not drop focus to the page. How: This is called once inside HolEdiCom.
+import { useTrgMapFun } from '../../ui/focus-handoff.ts'; // What: Use Trigger Map Function. Why: Each custom row's "Remove" button needs finding by its row. How: This is called once inside HolEdiCom.
 
 
 import type { ActStoTyp } from '../../state/store.ts';     // What: Action Store Type. Why: The component changes state through the store's actions. How: This types its actStoObj.
@@ -94,6 +96,8 @@ function HolEdiCom ( { actStoObj, staAppObj } : HecProTyp ) : React.JSX.Element 
 	const [ exiIdeStr, setExiIdeStr ] = React.useState< string | null >( null ); // What: Exiting Identifier String And Setter. Why: A removed custom holiday should play its fade-up-and-out exit before the row actually disappears. How: This holds the ID currently mid-exit, checked per-row below to apply the module's holRowIteExiting class.
 
 	const namInpRef = React.useRef< HTMLInputElement | null >( null ); // What: Name Input Reference. Why: Adding a holiday disables the focused "Add" button, so addCusFun needs a handle on the name field to hand focus to. How: This is attached to the name input and holds it while the form shows.
+	const reqFocFun = useFocHanFun();                                  // What: Request Focus Function. Why: Removing a custom holiday removes its focused "Remove" button, and focus must land on the control that takes its place. How: This is called by rmvExiFun, naming the next row's "Remove" or the name input.
+	const trgMapObj = useTrgMapFun();                                  // What: Trigger Map Object. Why: A removed row's focus goes to the next row's "Remove" button, which must be found by its row. How: This keeps each custom row's "Remove" button by the row's ID.
 
 
 
@@ -122,6 +126,13 @@ function HolEdiCom ( { actStoObj, staAppObj } : HecProTyp ) : React.JSX.Element 
 	*/
 
 	const rmvExiFun = ( cusIdeStr : string ) => { // What: Remove Exit Function. Why: Deleting a custom holiday should not simply vanish the row; it should play its own exit animation first. How: This flags cusIdeStr as exiting, then removes it from the store after the p02 duration step, once that animation has had time to play.
+
+
+		const nexRowObj = cusHolArr[ cusHolArr.findIndex( ( cusCurObj ) => cusCurObj.id === cusIdeStr ) + 1 ]; // What: Next Row Object. Why: Focus leaves the removed row, and the next custom row's "Remove" is the closest control left. How: This reads the custom holiday after the removed one, undefined when it was the last.
+
+
+		reqFocFun( nexRowObj ? trgMapObj.getFun( nexRowObj.id ) : namInpRef ); // What: Focus Request Call. Why: The focused "Remove" button unmounts with its row, so focus must not fall to the page. How: This asks for focus on the next row's "Remove", or the add form's name input when none follows.
+
 
 
 		setExiIdeStr( cusIdeStr ); // What: Exiting Identifier Set. Why: This is what actually triggers the row's own exit class below. How: This writes the removed row's own ID into exiIdeStr.
@@ -309,6 +320,8 @@ function HolEdiCom ( { actStoObj, staAppObj } : HecProTyp ) : React.JSX.Element 
 
 
 						<button
+							ref={ trgMapObj.setFun( cusCurObj.id ) }
+
 							className={ cssModObj.holDelBut }
 
 							aria-label={ `Remove ${ cusCurObj.name }` }

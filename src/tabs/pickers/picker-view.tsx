@@ -27,7 +27,9 @@ import { SED_NAM_OBJ  } from '../../state/seed.ts';       // What: Seed Namespac
 import { selAllFun    } from '../../utils/input.ts';      // What: Select All Function. Why: A new pool item opens with a default name that typing should replace outright. How: This is the name field's ref callback, selecting its text once as it mounts.
 import { useDelConFun } from './delete-confirm.ts';       // What: Use Delete Confirm Function. Why: A pool row's inline delete confirmation is shared with the other pool on this tab. How: This is called once for the confirm state and its "Cancel" handler.
 import { useEmlTouFun } from '../../state/tour-bus.ts';   // What: Use Ease-My-Life Tour Function. Why: Several behaviors here read the shared tour bus as React state. How: This is called once to subscribe to the tour bus's phase, tour ID, step, and nonces.
+import { useFocHanFun } from '../../ui/focus-handoff.ts'; // What: Use Focus Handoff Function. Why: A pool row's delete confirm must not drop focus to the page. How: This is called once inside PicVieCom.
 import { useIteDraFun } from '../../ui/record-draft.ts';  // What: Use Item Draft Function. Why: The open item editor edits a local draft, committed only on "Save". How: This is called once with whichever item's editor is open.
+import { useTrgMapFun } from '../../ui/focus-handoff.ts'; // What: Use Trigger Map Function. Why: Each pool row's delete controls need finding again when the row swaps them. How: This is called once inside PicVieCom.
 
 
 import type { ActStoTyp } from '../../state/store.ts';     // What: Action Store Type. Why: The view changes state through the store's actions. How: This types PvcProTyp's actStoObj.
@@ -215,6 +217,8 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 	const [ insSavStr, setInsSavStr ]                       = React.useState< string | null >( null );                                        // What: Insert Saved String And Setter. Why: A freshly-committed pool row needs its own insert animation, keyed to its own ID. How: This is set by cmtNewFun and cleared once the row's own insert keyframe finishes.
 	const { canConFun, conDelStr, conLeaStr, setConDelStr } = useDelConFun();                                                                 // What: Cancel Confirm Function. Why: "Cancel" backs out of a pending delete. How: This plays the confirm row's leaving animation, then clears it. // What: Confirm Delete String. Why: A pool row asks before deleting, in place of its normal content. How: This holds the ID showing its delete-confirm row. // What: Confirm Leaving String. Why: The confirm row plays an out-animation after "Cancel". How: This holds the ID playing it. // What: Set Confirm Delete String. Why: The delete button starts a row's confirmation, and the confirmed delete ends it. How: This sets conDelStr.
 
+	const reqFocFun = useFocHanFun();                        // What: Request Focus Function. Why: A pool row's delete confirm removes the focused button, and focus must land on the control that takes its place. How: This is called by the row's "Delete" and its confirm's "Cancel", naming the control that stays.
+	const trgMapObj = useTrgMapFun();                        // What: Trigger Map Object. Why: Each pool row's "Delete" and its confirm's "Cancel" take focus from one another. How: This keeps those buttons by key for the focus requests.
 	const penEdiRef = React.useRef< string | null >( null ); // What: Pending Edit Reference. Why: Set by staEdiFun when it has to close an in-progress new-item draft or another item's open editor out of the way first, this is picked back up once that draft's/editor's own closing animation ends, so the edit opens right after instead of being silently dropped. How: This holds the target item ID to reopen, consumed by opePenFun once a closing editor's onCloEndFun runs.
 
 	// #endregion Pool Row State
@@ -1522,10 +1526,12 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 
 												<ButBasCom
+													ref={ trgMapObj.setFun( `can:${ curIteObj.id }` ) }
+
 													kinValStr='ghost'
 													sizValStr='sm'
 
-													onClick={ canConFun }
+													onClick={ () => { reqFocFun( trgMapObj.getFun( `del:${ curIteObj.id }` ) ); canConFun(); } } // What: Cancel Delete Click. Why: The confirm's "Cancel" is replaced by the row's own buttons, so focus must return to its "Delete". How: This asks for focus on this row's "Delete", then backs out of the confirm.
 												>Cancel</ButBasCom>{ /* What: Button Base Component. Why: The user needs a clear way to back out of a delete they didn't mean to start. How: This calls canConFun. */ }
 
 
@@ -1701,6 +1707,8 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 
 											<button
+												ref={ trgMapObj.setFun( `edi:${ curIteObj.id }` ) }
+
 												className={ cssModObj.pooEdiBut }
 
 												disabled={ disEdiBoo }
@@ -1747,6 +1755,8 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 
 												<button
+													ref={ trgMapObj.setFun( `del:${ curIteObj.id }` ) }
+
 													className={ cssModObj.pooDelBut }
 
 													disabled={ disEdiBoo }
@@ -1754,7 +1764,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 													aria-label={ `Delete ${ curIteObj.name }` }
 
-													onClick={ () => setConDelStr( curIteObj.id ) }
+													onClick={ () => { reqFocFun( trgMapObj.getFun( `can:${ curIteObj.id }` ) ); setConDelStr( curIteObj.id ); } } // What: Open Confirm Click. Why: The row's "Delete" is replaced by its confirm, so focus must move to the confirm's "Cancel". How: This asks for focus on this row's "Cancel", then opens the confirm.
 												>{ /* What: Pool Delete Button Element. Why: This starts this row's own delete-confirm flow. How: This writes curIteObj.id into conDelStr. */ }
 
 
@@ -1824,7 +1834,15 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 									namValStr={ draIteObj && draIteObj.id === ediLivObj.id ? draIteObj.name : ediLivObj.name } // What: Name Value String. Why: The open editor's name lives in its draft until "Save", while a closing editor shows the real name. How: This shows the draft's name when the draft belongs to this item, else the item's own.
 									picDatObj={ picDatObj }
 
-									onCanEdiFun={ () => setEdiCloBoo( true ) } // What: On Cancel Edit Function. Why: "Cancel" only has to close the editor, since closing drops its draft. How: This starts the editor's closing animation.
+									onCanEdiFun={ () => { // What: On Cancel Edit Function. Why: "Cancel" only has to close the editor, since closing drops its draft, and the editor's focused button goes with it. How: This asks for focus on the item's own "Edit" button, then starts the editor's closing animation.
+
+
+										reqFocFun( trgMapObj.getFun( `edi:${ ediLivObj.id }` ) ); // What: Focus Request Call. Why: Focus would fall to the page once the closed editor unmounts. How: This asks for focus on the "Edit" button that opened the editor.
+
+										setEdiCloBoo( true ); // What: Start Closing Call. Why: A cancelled editor has nothing left to show. How: This flips ediCloBoo, which plays the closing animation.
+
+
+									} }
 									onCloEndFun={ () => { // What: On Close End Function. Why: The item editor's own close animation must finish before its state clears. How: This clears the closing and open flags, then opens any editor requested meanwhile.
 
 
@@ -1842,6 +1860,8 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 
 										cmtDraFun(); // What: Commit Draft Call. Why: The draft's edits only reach the item on "Save". How: This calls cmtDraFun.
+
+										reqFocFun( trgMapObj.getFun( `edi:${ ediLivObj.id }` ) ); // What: Focus Request Call. Why: Focus would fall to the page once the saved editor unmounts. How: This asks for focus on the "Edit" button that opened the editor.
 
 										setEdiCloBoo( true ); // What: Start Closing Call. Why: A saved editor has nothing left to show. How: This flips ediCloBoo, which plays the closing animation.
 

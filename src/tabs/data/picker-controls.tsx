@@ -30,6 +30,7 @@ import { SED_NAM_OBJ  } from '../../state/seed.ts';          // What: Seed Names
 import { togFadFun    } from '../../ui/edge-fade.ts';        // What: Toggle Fade Function. Why: Every scrolling rail in this file hides each edge fade once that edge is reached. How: This is called by each rail's own scroll and resize handlers.
 import { UnmWatCom    } from './unmount-watcher.ts';         // What: Unmount Watcher Component. Why: Controls that close without "Save" still keep their edits. How: This is rendered at the end of PicConCom's body with cmtPicFun.
 import { useFliRaiFun } from '../../ui/flip-rail.ts';        // What: Use Flip Rail Function. Why: The conditional rail's pinned pill should glide to the front instead of snapping. How: This is called once with the rail ref and a trigger key.
+import { useFocHanFun } from '../../ui/focus-handoff.ts';    // What: Use Focus Handoff Function. Why: A footer swap must not drop focus to the page. How: This is called once inside PicConCom.
 import { WeeChiCom    } from '../../ui/weekday-chips.tsx';   // What: Weekday Chip Component. Why: PicConCom's own Days control needs a weekday multi-select. How: This is rendered inside PicConCom's "When it runs" group.
 
 
@@ -417,6 +418,11 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 	const [ conDelBoo, setConDelBoo ] = React.useState( false ); // What: Confirm Delete Boolean And Setter. Why: Deleting a real picker needs an inline confirm step before it actually happens. How: This is flipped true by the "Delete" button and read by the footer to swap in the confirm row.
 
+	const conCanRef = React.useRef< HTMLButtonElement | null >( null ); // What: Confirm Cancel Reference. Why: Opening the delete confirm removes the focused "Delete" button, so focus needs the confirm's "Cancel" to land on. How: This is attached to the confirm's "Cancel" button below.
+	const delButRef = React.useRef< HTMLButtonElement | null >( null ); // What: Delete Button Reference. Why: Closing the delete confirm removes the focused "Cancel" button, so focus needs the footer's "Delete" to return to. How: This is attached to the footer's "Delete" button below.
+
+	const reqFocFun = useFocHanFun(); // What: Request Focus Function. Why: A closing footer row must name where focus goes before the focused button unmounts. How: This is called by each handler that swaps the footer, naming the button that takes its place.
+
 
 
 	// #region Footer Button
@@ -590,6 +596,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 	const newGroRef = React.useRef< HTMLInputElement | null >( null );      // What: New Group Reference. Why: The inline input must be focused the instant it mounts. How: This is attached to the input's own ref prop and focused by the effect below.
 	const groPilRef = React.useRef< HTMLDivElement | null >( null );        // What: Group Pill Reference. Why: The effects below that animate, fade, and scroll the group pill row need its live element. How: This is attached to the pill row's own ref prop.
 	const groFliRef = React.useRef< Map< string, number > | null >( null ); // What: Group Flip Reference. Why: Selecting a group re-sorts its pill to the front, and this needs each pill's own previous x to animate that shuffle instead of snapping. How: This starts null and is populated by the layout effect below.
+	const newPilRef = React.useRef< HTMLButtonElement | null >( null );     // What: New Group Pill Reference. Why: Closing the inline create control removes its focused button, so focus needs the "New Group" pill that takes its place. How: This is attached to the pill's own ref prop below.
 
 
 	React.useLayoutEffect( () => { // What: Group Pills Flip Effect. Why: Re-sorting the group pills on selection should glide, not snap, matching the conditional rail's own FLIP treatment. How: This is guarded against measuring while the panel is hidden, then tweens each pill by its own previous-to-new x delta.
@@ -777,6 +784,8 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 		setNewGroBoo( false ); // What: New Group Close Call. Why: This unmounts the inline input immediately. How: This sets newGroBoo to false.
 
 		setNewGroStr( '' ); // What: New Group Text Clear. Why: A future reopen should start from an empty input, not leftover text. How: This resets newGroStr to an empty string.
+
+		reqFocFun( newPilRef ); // What: Focus Request Call. Why: The focused input or button unmounts with the control, so focus must move to the "New Group" pill that returns. How: This asks for focus on newPilRef once it has mounted.
 
 		setPilRetBoo( true ); // What: Pill Returning Start. Why: The "New Group" pill needs to visibly animate back in, symmetric with how it vanished on open. How: This flags pilRetBoo true, applying the returning class.
 
@@ -1070,6 +1079,8 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 							<button
+								ref={ newPilRef }
+
 								className={` ${ cssModObj.groPilBut }   ${ cssModObj.groPilButNew }   ${ pilRetBoo ? cssModObj.groPilButReturning : '' } `}
 
 								data-element-name-hook='groPilBut'
@@ -1944,10 +1955,12 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 							<ButBasCom
+								ref={ conCanRef }
+
 								kinValStr='ghost'
 								sizValStr='sm'
 
-								onClick={ () => setConDelBoo( false ) }
+								onClick={ () => { reqFocFun( delButRef ); setConDelBoo( false ); } } // What: Close Confirm Click. Why: Backing out must leave focus on the footer's "Delete", where the person started. How: This asks for focus on delButRef, then closes the confirm.
 							>Cancel</ButBasCom>{ /* What: Button Base Component. Why: Backing out of the confirm should not delete anything. How: This just closes the confirm row. */ }
 
 
@@ -2040,11 +2053,13 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 						<ButBasCom
+							ref={ delButRef }
+
 							icoNamStr='traEle'
 							kinValStr='danger'
 							sizValStr='sm'
 
-							onClick={ () => setConDelBoo( true ) }
+							onClick={ () => { reqFocFun( conCanRef ); setConDelBoo( true ); } } // What: Open Confirm Click. Why: The "Delete" button leaves the page when the confirm opens, so focus must move to the confirm's "Cancel". How: This asks for focus on conCanRef, then opens the confirm.
 						>Delete</ButBasCom>{ /* What: Button Base Component. Why: This opens the inline delete confirm rather than deleting immediately. How: This sets conDelBoo true on click. */ }
 
 

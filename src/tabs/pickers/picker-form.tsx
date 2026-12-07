@@ -31,7 +31,9 @@ import { togFadFun    } from '../../ui/edge-fade.ts';             // What: Toggl
 import { useDelConFun } from './delete-confirm.ts';               // What: Use Delete Confirm Function. Why: A pool row's inline delete confirmation is shared with the other pool on this tab. How: This is called once for the confirm state and its "Cancel" handler.
 import { useEmlTouFun } from '../../state/tour-bus.ts';           // What: Use Ease-My-Life Tour Function. Why: Several behaviors here read the shared tour bus as React state. How: This is called once per component to subscribe to the tour bus's phase, staged item name, and reopen nonce.
 import { useFliRaiFun } from '../../ui/flip-rail.ts';             // What: Use Flip Rail Function. Why: The conditional rail's selected pill should glide to the front instead of snapping, matching the Data tab. How: This is called once with the rail ref and a trigger key.
+import { useFocHanFun } from '../../ui/focus-handoff.ts';         // What: Use Focus Handoff Function. Why: A step change or a delete confirm must not drop focus to the page. How: This is called once inside PicForCom.
 import { useIteDraFun } from '../../ui/record-draft.ts';          // What: Use Item Draft Function. Why: An added pool item's editor edits a local draft, committed into the pool only on "Save". How: This is called once with whichever pool item's editor is open.
+import { useTrgMapFun } from '../../ui/focus-handoff.ts';         // What: Use Trigger Map Function. Why: Each pool row's delete controls need finding again when the row swaps them. How: This is called once inside PicForCom.
 import { WeeChiCom    } from '../../ui/weekday-chips.tsx';        // What: Weekday Chip Component. Why: The daily-schedule block needs a 7-day picker for which weekdays a picker may run on. How: This is rendered in PicForCom's schedule block, wired to the runDowArr state.
 
 
@@ -497,7 +499,11 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 	const [ pooIteArr, setPooIteArr ] = React.useState< IteRcdTyp[] >( ( ( iniForObj && iniForObj.items ) || [] ) as IteRcdTyp[] ); // What: Pool Item Array And Setter. Why: Step 2's own pool; each item carries a name and a weight among its other fields, weight only mattering for weighted/dynamic modes and only editable inline then. How: This is a fresh pool (Option B, not a pick-from-library), starting from a prefilled items list, or empty; other defaults (drift value, ease knobs) are applied at commit time. // What: Type Assertion Note. Why: A prefilled form item may lack fields a stored item has. How: The pool is read as items, since the shared item editors read only the fields every pool item already carries.
 
-	const forWraRef = React.useRef< HTMLDivElement | null >( null ); // What: Form Wrap Reference. Why: advSteFun needs a handle on this form's own root so it can walk up to whichever ancestor actually scrolls. How: This is attached to the form's own root div, below.
+	const forWraRef = React.useRef< HTMLDivElement | null >( null );    // What: Form Wrap Reference. Why: advSteFun needs a handle on this form's own root so it can walk up to whichever ancestor actually scrolls. How: This is attached to the form's own root div, below.
+	const detSteRef = React.useRef< HTMLButtonElement | null >( null ); // What: Details Step Reference. Why: Going back to Step 1 removes the focused "Back" button, so focus needs the Details step button that stays. How: This is attached to the Details step button's own ref prop below.
+	const iteSteRef = React.useRef< HTMLButtonElement | null >( null ); // What: Items Step Reference. Why: Moving to Step 2 removes the focused "Add Items" button, so focus needs the Items step button that stays. How: This is attached to the Items step button's own ref prop below.
+	const reqFocFun = useFocHanFun();                                   // What: Request Focus Function. Why: A step change or a pool row's delete confirm removes the focused button, and focus must land on the control that takes its place. How: This is called by each click handler that closes part of the form, naming the control that stays.
+	const trgMapObj = useTrgMapFun();                                   // What: Trigger Map Object. Why: Each pool row's "Delete" and its confirm's "Cancel" take focus from one another. How: This keeps those buttons by key for the focus requests.
 
 
 	const advSteFun = () => { // What: Advance Step Function. Why: Moving to Step 2 from the bottom-of-form button leaves the user scrolled down; the form's own scroll container should be pulled back to the top so the add-item field is in view without a manual scroll. How: This always steps to Step 2, and skips the scroll-to-top while a guided tour is active, since a tour's next step may highlight something further down the Items step.
@@ -1235,6 +1241,8 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 
 					<button
+						ref={ detSteRef }
+
 						className={ cssModObj.detSteBut }
 
 						data-element-name-hook='detSteBut'
@@ -1282,6 +1290,8 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 					<span className={ cssModObj.steLinSpa } />{ /* What: Step Line Span Element. Why: The two step buttons need a visible connecting line between them. How: This is a purely decorative element, styled entirely via CSS. */ }
 
 					<button
+						ref={ iteSteRef }
+
 						className={ cssModObj.iteSteBut }
 
 						data-step-current-active={ forSteNum === 2 || undefined } // What: Step Current Active Attribute. Why: The step being filled in reads as current. How: This sets the presence-only attribute while forSteNum is 2.
@@ -2010,7 +2020,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 									icoNamStr='chvEle'
 									kinValStr='primary'
 
-									onClick={ advSteFun }
+									onClick={ () => { reqFocFun( iteSteRef ); advSteFun(); } } // What: Add Items Click. Why: Step 1's footer, "Add Items" included, unmounts on the step change, so focus must move to the Items step button. How: This asks for focus on iteSteRef, then advances.
 								>Add Items</ButBasCom> // What: Button Base Component. Why: Creating still has an Items step to fill in. How: This calls advSteFun to advance, disabled under the same conditions as the edit "Save" button above. Its data-element-name-hook is read by the tours and the test suites.
 
 
@@ -2158,10 +2168,12 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 
 														<ButBasCom
+															ref={ trgMapObj.setFun( `can:${ curIteObj.id }` ) }
+
 															kinValStr='ghost'
 															sizValStr='sm'
 
-															onClick={ canConFun }
+															onClick={ () => { reqFocFun( trgMapObj.getFun( `del:${ curIteObj.id }` ) ); canConFun(); } } // What: Cancel Delete Click. Why: The confirm's "Cancel" is replaced by the row's own buttons, so focus must return to its "Delete". How: This asks for focus on this row's "Delete", then backs out of the confirm.
 														>Cancel</ButBasCom>{ /* What: Button Base Component. Why: The user needs a clear way to back out of a delete they didn't mean to start. How: This calls canConFun. */ }
 
 
@@ -2257,13 +2269,15 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 
 														<button
+															ref={ trgMapObj.setFun( `del:${ curIteObj.id }` ) }
+
 															className={ cssModObj.pooDelBut }
 
 															type='button'
 
 															aria-label={ `Delete ${ curIteObj.name }` }
 
-															onClick={ () => setConDelStr( curIteObj.id ) }
+															onClick={ () => { reqFocFun( trgMapObj.getFun( `can:${ curIteObj.id }` ) ); setConDelStr( curIteObj.id ); } } // What: Open Confirm Click. Why: The row's "Delete" is replaced by its confirm, so focus must move to the confirm's "Cancel". How: This asks for focus on this row's "Cancel", then opens the confirm.
 														>{ /* What: Pool Delete Button Element. Why: This starts this row's own delete-confirm flow. How: This writes curIteObj.id into conDelStr. */ }
 
 
@@ -2481,7 +2495,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 							<ButBasCom
 								kinValStr='ghost'
 
-								onClick={ bacSteFun }
+								onClick={ () => { reqFocFun( detSteRef ); bacSteFun(); } } // What: Back Click. Why: Step 2's footer, "Back" included, unmounts on the step change, so focus must move to the Details step button. How: This asks for focus on detSteRef, then goes back.
 							>Back</ButBasCom>{ /* What: Button Base Component. Why: The user needs a way to return to Step 1 without losing the items already added. How: This calls bacSteFun. */ }
 
 

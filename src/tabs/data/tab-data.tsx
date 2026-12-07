@@ -41,7 +41,9 @@ import { SorSelCom    } from './sort-select.tsx';                   // What: Sor
 import { togFadFun    } from '../../ui/edge-fade.ts';               // What: Toggle Fade Function. Why: Every scrolling rail in this file hides each edge fade once that edge is reached. How: This is called by each rail's own scroll and resize handlers.
 import { UnmWatCom    } from './unmount-watcher.ts';                // What: Unmount Watcher Component. Why: An open row that disappears some other way than its own chevron or "Save" still keeps its edits. How: This is rendered inside the open row's editor.
 import { useEmlTouFun } from '../../state/tour-bus.ts';             // What: Use Ease-My-Life Tour Function. Why: Several controls in this file must disable themselves or highlight during specific onboarding tour steps. How: This is called once to read the shared tour event bus's fields, such as touPhaStr.
+import { useFocHanFun } from '../../ui/focus-handoff.ts';           // What: Use Focus Handoff Function. Why: A row's own collapse button must hand focus on when it closes the row. How: This is called once inside the Data tab's component.
 import { useIteDraFun } from '../../ui/record-draft.ts';            // What: Use Item Draft Function. Why: The open item row edits a local draft, committed when the row closes. How: This is called once with whichever item's row is open.
+import { useTrgMapFun } from '../../ui/focus-handoff.ts';           // What: Use Trigger Map Function. Why: Each picker's Controls and each item's row need their opening control found again when they close. How: This is called once inside the Data tab's component.
 
 
 import type { ActStoTyp } from '../../state/store.ts';     // What: Action Store Type. Why: The component changes state through the store's actions. How: This types its actStoObj.
@@ -253,7 +255,7 @@ function pisOptFun ( picModStr : string ) : { keyStr : string, labStr : string }
 
 // #region Components
 
-type CtcProTyp = { colValBoo : boolean, disValBoo : boolean, kicTexStr : string, onClick : () => void, sumTexStr : string, touValBoo : boolean }; // What: Category-Toggle-Component Props Type. Why: Each nested disclosure names itself, shows whether it's collapsed, and hints at what it hides. How: This types CatTogCom's props.
+type CtcProTyp = { colValBoo : boolean, disValBoo : boolean, kicTexStr : string, onClick : () => void, ref? : React.Ref< HTMLButtonElement >, sumTexStr : string, touValBoo : boolean }; // What: Category-Toggle-Component Props Type. Why: Each nested disclosure names itself, shows whether it's collapsed, hints at what it hides, and can hand its button to the disclosure's focus handoff. How: This types CatTogCom's props.
 
 // #region CatTogCom
 
@@ -274,6 +276,9 @@ type CtcProTyp = { colValBoo : boolean, disValBoo : boolean, kicTexStr : string,
  *                          disabled.
  * @param props.kicTexStr - Kicker Text String: The disclosure's own label.
  * @param props.onClick   - On Click: Called when the toggle is pressed.
+ * @param props.ref       - Reference: The caller's own ref, attached to the
+ *                          toggle button so the disclosure can hand focus
+ *                          back to it.
  * @param props.sumTexStr - Summary Text String: The hint shown while
  *                          collapsed.
  * @param props.touValBoo - Tour Value Boolean: Whether a tour is pointing
@@ -288,13 +293,15 @@ type CtcProTyp = { colValBoo : boolean, disValBoo : boolean, kicTexStr : string,
  *
 */
 
-function CatTogCom ( { colValBoo, disValBoo, kicTexStr, onClick, sumTexStr, touValBoo } : CtcProTyp ) : React.JSX.Element {
+function CatTogCom ( { colValBoo, disValBoo, kicTexStr, onClick, ref, sumTexStr, touValBoo } : CtcProTyp ) : React.JSX.Element {
 
 
 	return (
 
 
 		<button
+			ref={ ref }
+
 			className={` ${ cssModObj.catTogBut }   ${ touValBoo ? cssModObj.catTogButTour : '' } `}
 
 			data-element-name-hook='catTogBut'
@@ -671,6 +678,15 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 	// #endregion cloIteFun
 
 	// #endregion Item Editor State
+
+
+
+	// #region Focus Handoff
+
+	const reqFocFun = useFocHanFun(); // What: Request Focus Function. Why: A row's own collapse button disappears when it closes the row, and focus must land on the row's new control. How: This is called by the collapse button's click handler, naming the control that takes its place.
+	const trgMapObj = useTrgMapFun(); // What: Trigger Map Object. Why: Each picker's Controls and each item's row hand focus back to the control that opened them when they close. How: This keeps those controls by key for the disclosures' own lookups.
+
+	// #endregion Focus Handoff
 
 
 
@@ -2405,6 +2421,8 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 
 									<CatTogCom
+										ref={ trgMapObj.setFun( picCurObj.id + ':controls' ) }
+
 										colValBoo={ conColBoo }
 										disValBoo={ detConBoo }
 										kicTexStr='Controls'
@@ -2419,6 +2437,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 									<ColDisCom
 										isaInsBoo={ isaDraBoo }
 										open={ !conColBoo }
+										trgEleFun={ trgMapObj.getFun( picCurObj.id + ':controls' ) }
 									>{ /* What: Collapse Disclosure Component. Why: PicConCom only needs to exist while the Controls disclosure is actually open. How: This opens per !conColBoo. */ }
 
 
@@ -2639,7 +2658,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 																	aria-label='Collapse'
 
-																	onClick={ () => keeCloFun( iteCurObj.id ) }
+																	onClick={ () => { reqFocFun( trgMapObj.getFun( iteCurObj.id ) ); keeCloFun( iteCurObj.id ); } } // What: Collapse Click. Why: The chevron button is replaced by the closed row's button, so focus must move there instead of falling to the page. How: This asks for focus on that row button, then keeps and closes the row.
 																>{ /* What: Row Chevron Button Element. Why: The chevron is its own real button (not a decoration) since the row itself can no longer be one while editing. How: This calls keeCloFun, the same handler onSavEdiFun runs below. It also carries chvDisBut, the shared disclosure chevron look. */ }
 
 
@@ -2659,6 +2678,8 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 
 															<button
+																ref={ trgMapObj.setFun( iteCurObj.id ) }
+
 																className={ cssModObj.lisRowBut }
 
 																data-element-name-hook='lisRowBut'
@@ -2718,7 +2739,10 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 
 
-														<ColDisCom open={ iteOpeBoo }>{ /* What: Collapse Disclosure Component. Why: This row's own editor only needs to exist while it's actually open. How: This opens only while iteOpeBoo is true. */ }
+														<ColDisCom
+															open={ iteOpeBoo }
+															trgEleFun={ trgMapObj.getFun( iteCurObj.id ) }
+														>{ /* What: Collapse Disclosure Component. Why: This row's own editor only needs to exist while it's actually open. How: This opens only while iteOpeBoo is true. */ }
 
 
 															<div className={ cssModObj.iteEdiDiv }>{ /* What: Item Editor Div Element. Why: IteEdiCom needs its own wrapper matching every other editor body in this file. How: This wraps IteEdiCom below. */ }
