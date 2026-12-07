@@ -7,6 +7,7 @@ import cssModObj from './holiday-editor.module.css'; // What: CSS Module Object.
 import React     from 'react';                       // What: React. Why: HolEdiCom is built directly on React's own APIs. How: This is used directly (React.useState, for one) instead of importing individual named hooks.
 
 
+import { annStaFun   } from '../../ui/announce.ts';   // What: Announce Status Function. Why: An added holiday needs to tell screen reader users the form's result. How: This is called once the holiday is added.
 import { ButBasCom   } from '../../ui/button.tsx';    // What: Button Base Component. Why: Adding a custom holiday needs a consistently-styled button. How: This is rendered in HolEdiCom's own add form.
 import { durMilFun   } from '../../utils/rhythm.ts';  // What: Duration Millisecond Function. Why: The row's exit timer must end with its exit animation. How: This returns a duration step's length in milliseconds.
 import { HOL_NAM_OBJ } from '../../core/holidays.ts'; // What: Holidays Namespace Object. Why: The Holidays section needs a holidays state even on an old save without one, and the computed U.S. holiday list for the current year. How: This is called via HOL_NAM_OBJ.resStaFun() and HOL_NAM_OBJ.cmpYeaFun() inside HolEdiCom.
@@ -92,6 +93,8 @@ function HolEdiCom ( { actStoObj, staAppObj } : HecProTyp ) : React.JSX.Element 
 	const [ draDatStr, setDraDatStr ] = React.useState( '' );                    // What: Draft Date String And Setter. Why: The "add a holiday" form needs somewhere to hold the date being picked before it is actually added. How: This is bound to the date input below and read by addCusFun.
 	const [ exiIdeStr, setExiIdeStr ] = React.useState< string | null >( null ); // What: Exiting Identifier String And Setter. Why: A removed custom holiday should play its fade-up-and-out exit before the row actually disappears. How: This holds the ID currently mid-exit, checked per-row below to apply the module's holRowIteExiting class.
 
+	const namInpRef = React.useRef< HTMLInputElement | null >( null ); // What: Name Input Reference. Why: Adding a holiday disables the focused "Add" button, so addCusFun needs a handle on the name field to hand focus to. How: This is attached to the name input and holds it while the form shows.
+
 
 
 	// #region rmvExiFun
@@ -172,6 +175,14 @@ function HolEdiCom ( { actStoObj, staAppObj } : HecProTyp ) : React.JSX.Element 
 
 
 		});
+
+		if ( namInpRef.current ) namInpRef.current.focus(); // What: Name Focus Call. Why: The cleared draft disables the focused "Add" button, so focus must move on to the name field, ready for the next holiday. How: This focuses the name input before the next render disables the button.
+
+
+
+		annStaFun( `Added ${ draNamStr.trim() }.` ); // What: Holiday Added Announce Call. Why: A screen-reader user needs to hear the holiday was added, since the form just emptied. How: This announces the added holiday's trimmed name.
+
+
 
 		setDraNamStr( '' ); // What: Draft Name Reset. Why: A successfully added holiday should leave the form empty and ready for the next one. How: This clears the name draft back to an empty string.
 
@@ -333,6 +344,8 @@ function HolEdiCom ( { actStoObj, staAppObj } : HecProTyp ) : React.JSX.Element 
 
 
 				<input
+					ref={ namInpRef }
+
 					className={ cssModObj.holNamInp }
 
 					autoComplete='off'

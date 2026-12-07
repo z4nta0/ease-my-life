@@ -7,6 +7,7 @@ import cssModObj from './contact-support.module.css'; // What: CSS Module Object
 import React     from 'react';                        // What: React. Why: ConSupCom is built directly on React's own APIs. How: This is used directly (React.useState, for one) instead of importing individual named hooks.
 
 
+import { annStaFun   } from '../../ui/announce.ts';      // What: Announce Status Function. Why: A copied address needs to tell screen reader users the button's result. How: This is called once the copy succeeds.
 import { APP_VER_STR } from '../../constants.ts';        // What: App Version String. Why: A bug report should arrive with the real build version attached. How: This fills the form's own read-only version field and is posted with the message.
 import { ButBasCom   } from '../../ui/button.tsx';       // What: Button Base Component. Why: The form's actions need consistently-styled buttons. How: This is rendered throughout ConSupCom.
 import { CarSurCom   } from '../../ui/card-surface.tsx'; // What: Card Surface Component. Why: The support form sits inside the shared bordered container. How: This wraps the form's own fields inside ConSupCom.
@@ -320,6 +321,8 @@ function ConSupCom () : React.JSX.Element {
 
 
 			setAdrCopBoo( true ); // What: Address Copied Set. Why: This shows the "Copied" confirmation on the button. How: This flips adrCopBoo true.
+
+			annStaFun( 'Address copied.' ); // What: Address Copied Announce Call. Why: The button's label swap to "Copied" isn't announced while the button holds focus. How: This announces a fixed confirmation through the shared live region.
 
 			setTimeout( () => setAdrCopBoo( false ), 2400 ); // What: Address Copied Revert Timeout. Why: The confirmation should only show briefly. How: This flips adrCopBoo back to false 2,400ms later.
 

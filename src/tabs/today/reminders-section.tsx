@@ -1061,6 +1061,8 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 
 			endAddFun(); // What: End Add Call. Why: The quick-add form's own draft is fully spent once committed. How: This clears the draft, hides the form, and releases the editor slot through endAddFun.
 
+			document.querySelector< HTMLElement >( '[data-element-name-hook~="remAddBut"]' )?.focus(); // What: Add Button Focus Call. Why: The quick-add form's own "Add" button is about to disappear with the form, so focus must move to the section's "Add a Reminder" button, which stays. How: This focuses that button, found by its hook, which is absent while a tutorial stands in for it.
+
 			setTimeout( () => { cmtTasRef.current = false; }, 500 ); // What: Commit Flag Release Call. Why: A later, genuinely new commit must be allowed once this one has fully settled. How: This clears cmtTasRef back to false after 500ms.
 
 
