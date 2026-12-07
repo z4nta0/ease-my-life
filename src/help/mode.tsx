@@ -883,6 +883,10 @@ function HelOveCom ( { actModBoo, helIteArr, onCloAllFun } : HocProTyp ) : React
 
 
 
+			if ( document.activeElement?.closest( '[data-element-name-hook~="modOveDiv"]' ) ) document.querySelector< HTMLElement >( '[data-element-name-hook~="helTogBut"]' )?.focus( { preventScroll : true } ); // What: Focus Handoff Guard. Why: Leaving help mode unmounts the overlay's badges, so a focused badge would drop focus to the page. How: This focuses the page's help toggle first when focus sits inside the overlay.
+
+
+
 			onCloAllFun(); // What: Exit Call. Why: A second Escape (with no tip open) is what actually leaves help mode entirely. How: This calls the caller's own onCloAllFun, which flips its own active state back off.
 
 
@@ -962,8 +966,8 @@ function HelOveCom ( { actModBoo, helIteArr, onCloAllFun } : HocProTyp ) : React
 		<div
 			className={ cssModObj.modOveDiv }
 
-			aria-live='polite'
-		>{ /* What: Mode Overlay Div Element. Why: This is HelOveCom's own root portaled element. How: This wraps the dim-layer SVG, the rendered highlight spots, every badge, and at most one open tip below. */ }
+			data-element-name-hook='modOveDiv'
+		>{ /* What: Mode Overlay Div Element. Why: This is HelOveCom's own root portaled element. How: This wraps the dim-layer SVG, the rendered highlight spots, every badge, and at most one open tip below. Its data-element-name-hook is read by the Escape handler to tell whether focus is inside the overlay. */ }
 
 
 			<svg
