@@ -15,7 +15,7 @@ import { redMotFun } from '../../utils/motion.ts'; // What: Reduced Motion Funct
  * reorder.ts = Reorder
  *
  * @summary
- * Hand-rolled pointer drag-to-reorder for the Today "Edit Mode", with no
+ * Hand-rolled pointer drag-to-reorder for Today's Edit Mode, with no
  * external DnD library, built to work with variable-height rows. One entry
  * point, staDraFun (exported as REO_NAM_OBJ.staDraFun), takes a grip handle's
  * pointerdown event and manages the whole gesture with document-level

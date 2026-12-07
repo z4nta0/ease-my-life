@@ -247,7 +247,7 @@ function WelTouCom ( { actIdeStr, actStoObj, selTabFun, staAppObj } : WtcProTyp 
 	 * finTouFun = Finish Tour Function
 	 *
 	 * @summary
-	 * Ends the Welcome Tour however it ends: "Skip" on the intro modal, the
+	 * Ends the Welcome Tour however it ends: a skip from the intro modal, the
 	 * coach card's own "Done", or GuiTouCom's not-found watchdog. It flips the
 	 * tour's own phase to 'off', so nothing from this tour renders any more,
 	 * and clears the shared bus's prePayObj field, so a prefill staged by an
@@ -347,7 +347,7 @@ function WelTouCom ( { actIdeStr, actStoObj, selTabFun, staAppObj } : WtcProTyp 
 	 *
 	*/
 
-	const skiEndFun = () => { // What: Skip End Function. Why: The intro modal's own "Skip" and the running tour's own "Skip" must both land on the tutorial checklist phase. How: This seeds the sample tasks hidden when missing, hides every sample picker and task, then finishes the tour.
+	const skiEndFun = () => { // What: Skip End Function. Why: The intro modal's own "I'll explore myself" button and the running tour's own "Skip" must both land on the tutorial checklist phase. How: This seeds the sample tasks hidden when missing, hides every sample picker and task, then finishes the tour.
 
 
 		sedTasFun( staAppObj, actStoObj, true ); // What: Sample Tasks Seed Call. Why: A Skip before the Generate step has no sample reminders yet, and no review step remains for them to be visible during. How: This seeds the sample tasks whenever none of them already exist, always hidden.

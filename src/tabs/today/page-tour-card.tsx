@@ -46,7 +46,7 @@ type PrcProTyp = { actStoObj : ActStoTyp, cheExiBoo : boolean, onPlaTutFun : ( t
  * PagTouCom = Page Tour Component
  *
  * @summary
- * A "Page Tours" launcher card: same shape/behavior as a picker's
+ * A Page Tours launcher card: same shape/behavior as a picker's
  * tutorial card (persistent, checked/unchecked toggle, Play/X, like
  * EntCarCom's tutorial branch), just with no sample picker/task backing it:
  * no data to finish or skip, only the checklist bookkeeping itself.

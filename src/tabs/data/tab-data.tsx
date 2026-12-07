@@ -349,7 +349,7 @@ function CatTogCom ( { colValBoo, disValBoo, kicTexStr, onClick, sumTexStr, touV
 
 
 
-type DatScoTyp = { cliFun : () => void, ideStr? : string, keyStr : string, labStr : string, namStr : string, selBoo : boolean };                           // What: Data Scope Type. Why: The Show row mixes the Conditionals and Reminders boxes with one box per picker, and only a picker box carries a picker ID. How: This describes one scope box entry.
+type DatScoTyp = { cliFun : () => void, ideStr? : string, keyStr : string, labStr : string, namStr : string, selBoo : boolean };                           // What: Data Scope Type. Why: The Show row mixes the "Conditionals" and "Reminders" boxes with one box per picker, and only a picker box carries a picker ID. How: This describes one scope box entry.
 type SecEntTyp = SorRowTyp & { draBoo? : boolean, kinStr : 'conditionals' | 'picker' | 'reminders', picObj? : PicRcdTyp & { includeInDaily? : boolean } }; // What: Section Entry Type. Why: The Data tab sorts its Conditionals, Reminders, and picker sections together, then renders each by kind, with the draft picker appended last. How: This adds the kind, the picker record, and the draft flag to a sortable row.
 type TdcProTyp = { actStoObj : ActStoTyp, onNavHomFun? : () => void, onNavTabFun? : ( tabIdeStr : string ) => void, staAppObj : StaAppTyp };               // What: Tab-Data-Component Props Type. Why: The Data tab reads and edits the whole app state and can navigate to other tabs. How: This types TabDatCom's props.
 
@@ -1154,8 +1154,8 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 		const resEntArr = [ // What: Rest Entry Array. Why: Conditionals/Reminders/every visible picker all sort together alphabetically, after any pinned "All" entry. How: This spreads in a Conditionals entry, a Reminders entry, and every visPicArr entry, each only when applicable, then sorts the combined list.
 
 
-			...( ( filTypStr === 'all' || filTypStr === 'conditionals' ) && conIteArr.length > 0 ? [ { namStr : 'Conditionals', scoStr : 'conditionals' } ] : [] ), // What: Conditionals Entry Spread. Why: The Conditionals box shows when the Type filter allows it and at least one conditional exists. How: This spreads in one entry or nothing.
-			...( filTypStr === 'all' || filTypStr === 'reminders' ? [ { namStr : 'Reminders', scoStr : 'reminders' } ] : [] ),                                      // What: Reminders Entry Spread. Why: The Reminders box shows whenever the Type filter allows it. How: This spreads in one entry or nothing.
+			...( ( filTypStr === 'all' || filTypStr === 'conditionals' ) && conIteArr.length > 0 ? [ { namStr : 'Conditionals', scoStr : 'conditionals' } ] : [] ), // What: Conditionals Entry Spread. Why: The "Conditionals" box shows when the Type filter allows it and at least one conditional exists. How: This spreads in one entry or nothing.
+			...( filTypStr === 'all' || filTypStr === 'reminders' ? [ { namStr : 'Reminders', scoStr : 'reminders' } ] : [] ),                                      // What: Reminders Entry Spread. Why: The "Reminders" box shows whenever the Type filter allows it. How: This spreads in one entry or nothing.
 			...visPicArr.map( ( picCurObj ) => ( { namStr : picCurObj.name, scoStr : picCurObj.id } ) )                                                             // What: Picker Entries Spread. Why: Every visible picker gets its own box. How: This maps visPicArr to one name/scope entry each.
 
 

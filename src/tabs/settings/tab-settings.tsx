@@ -1468,7 +1468,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 
-	const bmcIdeStr = 'braMarCli--set'; // What: Brand-Mark-ClipPath Identifier String. Why: This header renders the same logo SVG as every other tab header, and clipPath IDs must be document-unique. How: This appends a "--set" modifier to the shared braMarCli base ID, keeping it distinct from the nav's own unmodified "braMarCli" and the other tabs' logos.
+	const bmcIdeStr = 'braMarCli--set'; // What: Brand-Mark-ClipPath Identifier String. Why: This header renders the same logo SVG as every other tab header, and clipPath IDs must be document-unique. How: This appends a `--set` modifier to the shared braMarCli base ID, keeping it distinct from the nav's own unmodified `braMarCli` and the other tabs' logos.
 
 
 
@@ -2904,7 +2904,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 						className={ cssModObj.setAboSec }
 
 						data-element-name-hook='setAboSec'
-					>{ /* What: Settings About Section Element. Why: This is the About section's own root, registering itself for scroll-spy/jump-to. How: This wraps the section header and the intro copy, plus 4 cards: the app identity, the Buy Me a Coffee row, the replay-tour row, and ConSupCom. Its data-element-name-hook is read by the tours. */ }
+					>{ /* What: Settings About Section Element. Why: This is the About section's own root, registering itself for scroll-spy/jump-to. How: This wraps the section header and the intro copy, plus 4 cards: the app identity, the "Buy Me a Coffee" row, the replay-tour row, and ConSupCom. Its data-element-name-hook is read by the tours. */ }
 
 
 						<div className={ cssModObj.secHeaDiv }>{ /* What: Section Header Div Element. Why: Every section names itself with this same small heading style. How: This wraps the section's own kicker span below. */ }
@@ -2953,7 +2953,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 
-						<CarSurCom>{ /* What: Card Surface Component. Why: The "support the project" row needs the same bordered container as every other row in this tab. How: This wraps the support-project row below. */ }
+						<CarSurCom>{ /* What: Card Surface Component. Why: The "Support the project" row needs the same bordered container as every other row in this tab. How: This wraps the support-project row below. */ }
 
 
 							<div
@@ -2993,7 +2993,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 
-						<CarSurCom>{ /* What: Card Surface Component. Why: The "replay the welcome tour" row needs the same bordered container as every other row in this tab. How: This wraps the replay-tour row below. */ }
+						<CarSurCom>{ /* What: Card Surface Component. Why: The "Replay the welcome tour" row needs the same bordered container as every other row in this tab. How: This wraps the replay-tour row below. */ }
 
 
 							<div

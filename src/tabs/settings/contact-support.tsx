@@ -585,7 +585,7 @@ function ConSupCom () : React.JSX.Element {
 								className={ cssModObj.supLabLab }
 
 								htmlFor='supMesTex--app'
-							>Message</label>{ /* What: Support Label Label Element. Why: The message textarea needs a visible, properly-associated label. How: This points at the textarea below via its own distinct ID. */ }{ /* The ID is supMesTex--app, not supMesTex, since index.html's hidden static Netlify form already uses supMesTex and an ID must be unique on the page. */ }
+							>Message</label>{ /* What: Support Label Label Element. Why: The message textarea needs a visible, properly-associated label. How: This points at the textarea below via its own distinct ID. */ }{ /* The ID is `supMesTex--app`, not `supMesTex`, since index.html's hidden static Netlify form already uses `supMesTex` and an ID must be unique on the page. */ }
 
 							<textarea
 								id='supMesTex--app'

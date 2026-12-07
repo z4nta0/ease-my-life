@@ -13,10 +13,11 @@ import cssModObj from './style-radio.module.css'; // What: CSS Module Object. Wh
  * style-radio.tsx = Style Radio
  *
  * @summary
- * A named-style radio list shared by Appearance's Picker animation and
- * Completion celebration pickers: StyRadCom mirrors the Data tab's full-bleed
- * radio rows (a dot, a name, and a hint that expands only on the selected
- * row), so these style pickers look and behave like the rest of the app.
+ * A named-style radio list shared by Appearance's "Picker animation" and
+ * "Completion celebration" pickers: StyRadCom mirrors the Data tab's
+ * full-bleed radio rows (a dot, a name, and a hint that expands only on the
+ * selected row), so these style pickers look and behave like the rest of the
+ * app.
  *
  * Sections:
  *  - Components
@@ -38,10 +39,10 @@ type SrcProTyp = { groLabStr : string, groNamStr : string, onChange : ( optValSt
  * StyRadCom = Style Radio Component
  *
  * @summary
- * A named-style radio list (used for both the Picker animation and Completion
- * celebration pickers), mirroring the full-bleed radio rows the Data tab's
- * picker-mode selector uses (a dot, a name, and a hint that expands only on
- * the selected row), so Appearance's style pickers look and behave
+ * A named-style radio list (used for both the "Picker animation" and
+ * "Completion celebration" pickers), mirroring the full-bleed radio rows the
+ * Data tab's picker-mode selector uses (a dot, a name, and a hint that expands
+ * only on the selected row), so Appearance's style pickers look and behave
  * consistently with the rest of the app rather than introducing a new control
  * pattern.
  *

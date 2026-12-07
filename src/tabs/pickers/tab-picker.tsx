@@ -295,7 +295,7 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 
 
 
-	const visPicArr = React.useMemo( () => staAppObj.pickers.filter( ( picCurObj ) => { // What: Visible Picker Array. Why: The picker strip is scoped to the selected group and type, independent filters ("all" on either leaves that axis unfiltered); hidden pickers (see store.ts's `hidden` flag) never appear here. How: This filters staAppObj.pickers against groFilStr/typFilStr, each independently gated by its own "all" check.
+	const visPicArr = React.useMemo( () => staAppObj.pickers.filter( ( picCurObj ) => { // What: Visible Picker Array. Why: The picker strip is scoped to the selected group and type, independent filters (`all` on either leaves that axis unfiltered); hidden pickers (see store.ts's `hidden` flag) never appear here. How: This filters staAppObj.pickers against groFilStr/typFilStr, each independently gated by its own `all` check.
 
 
 		const groMatBoo = groFilStr === 'all' || picCurObj.group === groFilStr; // What: Group Match Boolean. Why: The Group filter narrows by group. How: This passes every picker while it's 'all', otherwise only a matching group.

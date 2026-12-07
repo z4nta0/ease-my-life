@@ -95,7 +95,7 @@ function invColFun ( hexColStr : string ) : string {
 
 
 
-		const linOklFun = ( [ linRedNum, linGreNum, linBluNum ] : number[] ) => { // What: Linear Oklab Function. Why: Lightness must be inverted in OKLab space, not raw RGB, for a perceptually sane result. How: This applies Ottosson's own linear-RGB-to-OKLab matrix multiplication and cube roots.
+		const linOklFun = ( [ linRedNum, linGreNum, linBluNum ] : number[] ) => { // What: Linear OKLab Function. Why: Lightness must be inverted in OKLab space, not raw RGB, for a perceptually sane result. How: This applies Ottosson's own linear-RGB-to-OKLab matrix multiplication and cube roots.
 
 
 			const lmsLonNum = 0.4122214708 * linRedNum + 0.5363325363 * linGreNum + 0.0514459929 * linBluNum; // What: Long-Medium-Short Long Number. Why: OKLab's own Long/Medium/Short cone response must be computed before the cube root below. How: This is the Long-cone row of Ottosson's linear-RGB-to-LMS matrix.
@@ -107,12 +107,12 @@ function invColFun ( hexColStr : string ) : string {
 
 
 
-			return [ // What: Oklab Triple Return. Why: The caller needs the L/a/b triple OKLab itself defines. How: This applies Ottosson's own LMS-to-OKLab matrix to the cube-rooted values above.
+			return [ // What: OKLab Triple Return. Why: The caller needs the L/a/b triple OKLab itself defines. How: This applies Ottosson's own LMS-to-OKLab matrix to the cube-rooted values above.
 
 
-				0.2104542553 * cbrLonNum + 0.7936177850 * cbrMedNum - 0.0040720468 * cbrShoNum, // What: Oklab Lightness Component. Why: This is OKLab's own L channel, the value the rest of this function actually inverts. How: This applies Ottosson's own LMS-to-OKLab matrix's L row to the cube-rooted Long/Medium/Short values.
-				1.9779984951 * cbrLonNum - 2.4285922050 * cbrMedNum + 0.4505937099 * cbrShoNum, // What: Oklab A Component. Why: This is OKLab's own a channel, the green-red chroma axis. How: This applies Ottosson's own LMS-to-OKLab matrix's a row to the cube-rooted Long/Medium/Short values.
-				0.0259040371 * cbrLonNum + 0.7827717662 * cbrMedNum - 0.8086757660 * cbrShoNum  // What: Oklab B Component. Why: This is OKLab's own b channel, the blue-yellow chroma axis. How: This applies Ottosson's own LMS-to-OKLab matrix's b row to the cube-rooted Long/Medium/Short values.
+				0.2104542553 * cbrLonNum + 0.7936177850 * cbrMedNum - 0.0040720468 * cbrShoNum, // What: OKLab Lightness Component. Why: This is OKLab's own L channel, the value the rest of this function actually inverts. How: This applies Ottosson's own LMS-to-OKLab matrix's L row to the cube-rooted Long/Medium/Short values.
+				1.9779984951 * cbrLonNum - 2.4285922050 * cbrMedNum + 0.4505937099 * cbrShoNum, // What: OKLab A Component. Why: This is OKLab's own a channel, the green-red chroma axis. How: This applies Ottosson's own LMS-to-OKLab matrix's a row to the cube-rooted Long/Medium/Short values.
+				0.0259040371 * cbrLonNum + 0.7827717662 * cbrMedNum - 0.8086757660 * cbrShoNum  // What: OKLab B Component. Why: This is OKLab's own b channel, the blue-yellow chroma axis. How: This applies Ottosson's own LMS-to-OKLab matrix's b row to the cube-rooted Long/Medium/Short values.
 
 
 			];
@@ -122,7 +122,7 @@ function invColFun ( hexColStr : string ) : string {
 
 
 
-		const oklLinFun = ( [ oklLigNum, oklAaxNum, oklBaxNum ] : number[] ) => { // What: Oklab Linear Function. Why: Once lightness is inverted in OKLab, the result must be converted back to linear RGB before re-encoding. How: This applies Ottosson's own inverse OKLab-to-LMS matrix, cubes each term, then his inverse LMS-to-linear-RGB matrix.
+		const oklLinFun = ( [ oklLigNum, oklAaxNum, oklBaxNum ] : number[] ) => { // What: OKLab Linear Function. Why: Once lightness is inverted in OKLab, the result must be converted back to linear RGB before re-encoding. How: This applies Ottosson's own inverse OKLab-to-LMS matrix, cubes each term, then his inverse LMS-to-linear-RGB matrix.
 
 
 			const lmsLonPriNum = oklLigNum + 0.3963377774 * oklAaxNum + 0.2158037573 * oklBaxNum; // What: Long-Medium-Short Long Prime Number. Why: OKLab's own inverse must first reconstruct the cube-rooted LMS terms before cubing them back. How: This is the Long-term row of Ottosson's inverse OKLab-to-LMS matrix.
@@ -150,14 +150,14 @@ function invColFun ( hexColStr : string ) : string {
 
 
 
-		let [ oklLigNum, oklAaxNum, oklBaxNum ] = linOklFun( rgbZeoArr.map( srgLinFun ) ); // What: Oklab Lightness Number. Why: The rest of this function inverts and re-encodes this exact triple. How: This converts rgbZeoArr through the linear-light/Oklab pipeline built above and keeps the lightness. // What: Oklab A-Axis Number. Why: The same triple's green-red axis is re-encoded too. How: This keeps the second value. // What: Oklab B-Axis Number. Why: The same triple's blue-yellow axis is re-encoded too. How: This keeps the third value.
+		let [ oklLigNum, oklAaxNum, oklBaxNum ] = linOklFun( rgbZeoArr.map( srgLinFun ) ); // What: OKLab Lightness Number. Why: The rest of this function inverts and re-encodes this exact triple. How: This converts rgbZeoArr through the linear-light/OKLab pipeline built above and keeps the lightness. // What: OKLab A-Axis Number. Why: The same triple's green-red axis is re-encoded too. How: This keeps the second value. // What: OKLab B-Axis Number. Why: The same triple's blue-yellow axis is re-encoded too. How: This keeps the third value.
 
 
 		if ( Math.hypot( oklAaxNum, oklBaxNum ) < 0.02 ) { // What: Chroma Near-Zero Guard. Why: Near-neutral colors carry a tiny residual a/b from floating-point noise in the forward conversion, which gets amplified when inverting an extreme lightness (e.g. a near-white background would invert to a visibly red-tinted near-black instead of neutral). How: This clamps a/b to true zero whenever their combined magnitude is below a small threshold.
 
 
-			oklAaxNum = 0; // What: Oklab A-Axis Number Clamp. Why: This channel's own tiny residual must not survive the inversion below. How: This zeroes oklAaxNum.
-			oklBaxNum = 0; // What: Oklab B-Axis Number Clamp. Why: This channel's own tiny residual must not survive the inversion below. How: This zeroes oklBaxNum.
+			oklAaxNum = 0; // What: OKLab A-Axis Number Clamp. Why: This channel's own tiny residual must not survive the inversion below. How: This zeroes oklAaxNum.
+			oklBaxNum = 0; // What: OKLab B-Axis Number Clamp. Why: This channel's own tiny residual must not survive the inversion below. How: This zeroes oklBaxNum.
 
 
 		}

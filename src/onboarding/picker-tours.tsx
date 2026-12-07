@@ -648,7 +648,7 @@ const buiAddFun = ( picIdeStr : string ) : TouSteTyp => ({ // What: Build Add Fu
  *
  * @summary
  * Highlights the Latest/Longest row, the second .ediRowDiv in the item
- * editor, right after "Soonest"/"Shortest". It has the same mode gating as
+ * editor, right after Soonest/Shortest. It has the same mode gating as
  * buiSooFun below: PicTouCom only includes it for an Ease Up/Ease Down sample.
  * Its body is this sample's own picCopObj.latEle when set, falling back to
  * DEF_LAT_ELE.
@@ -669,7 +669,7 @@ const buiAddFun = ( picIdeStr : string ) : TouSteTyp => ({ // What: Build Add Fu
 const buiLatFun = ( picIdeStr : string ) : TouSteTyp => ({ // What: Build Latest Function. Why: This builds the step that highlights the item editor's own Latest/Longest row, the second .ediRowDiv right after Soonest/Shortest, same mode gating and per-picker override as buiSooFun below. How: This returns a step object whose bodEle reads picIdeStr's own picCopObj, falling back to DEF_LAT_ELE.
 
 
-	bacBoo : true,                                                                                       // What: Back Boolean. Why: The user should always be able to return to the previous, "Soonest"/"Shortest" step. How: GuiTouCom shows its own "Back" button whenever this is true.
+	bacBoo : true,                                                                                       // What: Back Boolean. Why: The user should always be able to return to the previous, Soonest/Shortest step. How: GuiTouCom shows its own "Back" button whenever this is true.
 	priStr : 'Next',                                                                                     // What: Primary String. Why: This step's own coach card needs a label for its main action button. How: GuiTouCom renders this as the button's own visible text.
 	resBoo : false,                                                                                      // What: Resumable Boolean. Why: This step's own target only exists because earlier clicks already opened the form, its Items sub-step, and this item's own inline editor, which a reload does not survive. How: GuiTouCom's own resume-persist effect never checkpoints a step whose resBoo is false.
 	selStr : '[data-element-name-hook~="iteAddDiv"] [data-element-name-hook~="ediRowDiv"]:nth-child(2)', // What: Selector String. Why: This step highlights the Latest/Longest row, only present for ease-mode samples. How: GuiTouCom spotlights whatever this selector matches.
@@ -1049,7 +1049,7 @@ function PicTouCom ( { actIdeStr, actStoObj, onCloTouFun, picIdeStr, selTabFun, 
 			<IntModCom
 				icoTopEle={ PIC_ICO_ELE }
 				parEleArr={ [ FIR_PAR_ELE, picCopObj.bodEle ] }
-				pilLabArr={ [ 'pickers', modLabStr, ( picRcdObj.group || '' ).toLowerCase() ] } // What: Pill Label Array Attribute. Why: A picker without a group still needs a valid pill entry. How: This lists the pickers pill, the mode label, and the lower-cased group, falling back to an empty string.
+				pilLabArr={ [ 'pickers', modLabStr, ( picRcdObj.group || '' ).toLowerCase() ] } // What: Pill Label Array Attribute. Why: A picker without a group still needs a valid pill entry. How: This lists the "pickers" pill, the mode label, and the lower-cased group, falling back to an empty string.
 				titHeaStr={ `${ picRcdObj.name } Picker` }
 
 				onBegTouFun={ () => setTouPhaStr( 'tour' ) } // What: On Begin Tour Function. Why: Accepting the intro modal must start the spotlight tour. How: This sets touPhaStr to 'tour'.

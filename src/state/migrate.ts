@@ -212,7 +212,7 @@ function migStaFun ( curStaObj : RawSavTyp ) : StaAppTyp {
 
 
 
-	if ( curStaObj && curStaObj.appearance && curStaObj.appearance.autoSystem === undefined ) curStaObj.appearance.autoSystem = false; // What: Appearance Auto-System Backfill. Why: The "match system dark mode" toggle was added after appearance itself existed for some users. How: This backfills autoSystem to false when curStaObj.appearance exists but lacks it.
+	if ( curStaObj && curStaObj.appearance && curStaObj.appearance.autoSystem === undefined ) curStaObj.appearance.autoSystem = false; // What: Appearance Auto-System Backfill. Why: The "System preference" toggle was added after appearance itself existed for some users. How: This backfills autoSystem to false when curStaObj.appearance exists but lacks it.
 
 
 

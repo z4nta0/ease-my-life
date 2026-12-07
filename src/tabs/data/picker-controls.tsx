@@ -1763,7 +1763,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 
-				<ColDisCom open={ !draPicObj.includeInDaily }>{ /* What: Collapse Disclosure Component. Why: The "runs on demand only" note only makes sense while this picker is not in the daily generator. How: This opens only while draPicObj.includeInDaily is false. */ }
+				<ColDisCom open={ !draPicObj.includeInDaily }>{ /* What: Collapse Disclosure Component. Why: The "Runs on demand only" note only makes sense while this picker is not in the daily generator. How: This opens only while draPicObj.includeInDaily is false. */ }
 
 
 					<div className={ cssModObj.offNotDiv }>Runs on demand only, not in the daily generator.</div>{ /* What: Off Note Div Element. Why: A picker outside the daily generator gets a short reminder that it only runs by hand. How: This renders a fixed note. */ }

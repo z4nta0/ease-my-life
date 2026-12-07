@@ -48,7 +48,7 @@ type AfcProTyp = { actStoObj : ActStoTyp, feaRcdObj : { ideStr : string, labStr 
  * AppFeaCom = App Feature Component
  *
  * @summary
- * An "App Features" launcher card: it starts one app-feature tour through
+ * An App Features launcher card: it starts one app-feature tour through
  * onPlaTutFun, reads whether that tour is done from the onboarding appFeatures
  * map in staAppObj, offers Play and uncheck controls, and shows an explanation
  * when the tour is blocked.

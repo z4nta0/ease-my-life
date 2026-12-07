@@ -56,7 +56,7 @@ import type { RawSavTyp } from '../core/data-model.ts'; // What: Raw Save Type. 
  * @author z4nta0 <https://github.com/z4nta0>
  *
  * @param docIdeStr - Document Identifier String: The document's ID, such as
- *                    core or pickLog-2026-10.
+ *                    `core` or `pickLog-2026-10`.
  * @param locDocObj - Local Document Object: This device's content, or
  *                    undefined when it has none.
  * @param rmtDocObj - Remote Document Object: {@link rmtDocObj}

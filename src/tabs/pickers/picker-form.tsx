@@ -712,7 +712,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 	 * addDraFun = Add Draft Function
 	 *
 	 * @summary
-	 * Opens a brand-new draft item in the create form's items step. It does
+	 * Opens a brand-new draft item in the create form's Items step. It does
 	 * nothing while another editor is open; otherwise it creates a draft with
 	 * a fresh ID and default values, applying any name and ease band a guided
 	 * tour has staged, then scrolls the new slot into view.
@@ -1043,7 +1043,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 	 * bacSteFun = Back Step Function
 	 *
 	 * @summary
-	 * Returns the create form from its items step to its details step. It
+	 * Returns the create form from its Items step to its Details step. It
 	 * discards any in-progress item first, so "Add Item" still works
 	 * afterward.
 	 *

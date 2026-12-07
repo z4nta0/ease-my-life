@@ -2436,7 +2436,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 			numStr : String( daiDayNum ),                 // What: Number String. Why: The value column renders its number as text. How: This converts daiDayNum to a string unchanged.
-			worStr : ( daiDayNum === 1 ? 'day' : 'days' ) // What: Word String. Why: The value needs a matching singular or plural unit word. How: This picks day for exactly 1 and days otherwise.
+			worStr : ( daiDayNum === 1 ? 'day' : 'days' ) // What: Word String. Why: The value needs a matching singular or plural unit word. How: This picks "day" for exactly 1 and "days" otherwise.
 
 
 		};
@@ -4036,7 +4036,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 										const selDayObj = heaSelStr && heaDayArr.find( ( dayCurObj ) => dayCurObj.datStr === heaSelStr ); // What: Selected Day Object. Why: The detail panel below needs the actual aggregate entry for whichever day is selected, not just its date string. How: This finds the matching entry in heaDayArr, or stays falsy when nothing is selected.
 
 
-										if ( !selDayObj ) return <p className={ cssModObj.tapHinPar }>Tap a day to see what was { isaRemBoo ? 'completed' : 'picked' }.</p>; // What: No Selection Guard. Why: With nothing tapped yet, a plain hint replaces the detail panel entirely. How: This returns the hint paragraph, which says completed or picked by scope, and skips the rest of this IIFE.
+										if ( !selDayObj ) return <p className={ cssModObj.tapHinPar }>Tap a day to see what was { isaRemBoo ? 'completed' : 'picked' }.</p>; // What: No Selection Guard. Why: With nothing tapped yet, a plain hint replaces the detail panel entirely. How: This returns the hint paragraph, which says "completed" or "picked" by scope, and skips the rest of this IIFE.
 
 
 

@@ -348,7 +348,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	 * Manual reminders due today join the picker entries in the ring +
 	 * rail totals (they count toward completion + streak, but never
 	 * toward Stats). Visibility honors each type's weekend/holiday
-	 * exclusions; the ring only counts reminders whose type has "include
+	 * exclusions; the ring only counts reminders whose type has "Include
 	 * in completion ring" on. Pinned to the last generation (not live
 	 * "now"), via TAS_NAM_OBJ.ancDatFun, so these totals always agree with
 	 * what RemSecCom is actually showing.
@@ -361,7 +361,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	const remAncObj = React.useMemo( () => TAS_NAM_OBJ.ancDatFun( genTimStr ), [ genTimStr ] );                             // What: Reminders Anchor Object. Why: See the doc comment just above. How: This calls TAS_NAM_OBJ.ancDatFun with genTimStr.
 	const dueTasArr = React.useMemo( () => TAS_NAM_OBJ.visTodFun( staAppObj.tasks, staAppObj.reminderOpts, staAppObj.holidays, remAncObj ), [ staAppObj.tasks, staAppObj.reminderOpts, staAppObj.holidays, remAncObj ] ); // What: Due Task Array. Why: This is the real, currently-visible reminder list. How: This calls TAS_NAM_OBJ.visTodFun against remAncObj.
 	const visDonNum = dueTasArr.filter( ( curTasObj ) => TAS_NAM_OBJ.isaDonFun( curTasObj, remAncObj ) ).length;            // What: Visible Done Number. Why: The rail's own Reminders pill needs a done count covering every visible due reminder, ring-eligible or not. How: This counts dueTasArr entries that TAS_NAM_OBJ.isaDonFun already reports done.
-	const rinTasArr = dueTasArr.filter( ( curTasObj ) => TAS_NAM_OBJ.optForFun( curTasObj, staAppObj.reminderOpts ).ring ); // What: Ring Task Array. Why: Only a reminder type with "include in completion ring" on should ever affect the ring itself. How: This filters dueTasArr down to just those.
+	const rinTasArr = dueTasArr.filter( ( curTasObj ) => TAS_NAM_OBJ.optForFun( curTasObj, staAppObj.reminderOpts ).ring ); // What: Ring Task Array. Why: Only a reminder type with "Include in completion ring" on should ever affect the ring itself. How: This filters dueTasArr down to just those.
 	const remDonNum = rinTasArr.filter( ( curTasObj ) => TAS_NAM_OBJ.isaDonFun( curTasObj, remAncObj ) ).length;            // What: Reminders Done Number. Why: The completion ring itself only ever counts ring-eligible reminders. How: This counts rinTasArr entries that TAS_NAM_OBJ.isaDonFun already reports done.
 
 	// #endregion Reminder Ring Counts
@@ -4635,7 +4635,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 											onConMerFun={ () => { // What: On Confirm Merge Function. Why: Confirming both performs the merge and dismisses its own prompt. How: This renames the group into the existing one, then clears merProObj.
 
 
-												actStoObj.renGroFun( merProObj!.oldStr, merProObj!.newStr ); // What: Merge Rename Call. Why: Confirming the merge performs the rename into the existing group. How: This calls actStoObj.renGroFun with the prompt's own old and new names. // What: Non-Null Note. Why: The merge prompt and its "Confirm" button only render while merProObj holds a pending merge. How: The ! tells TypeScript the merge is set here.
+												actStoObj.renGroFun( merProObj!.oldStr, merProObj!.newStr ); // What: Merge Rename Call. Why: Confirming the merge performs the rename into the existing group. How: This calls actStoObj.renGroFun with the prompt's own old and new names. // What: Non-Null Note. Why: The merge prompt and its "Merge" button only render while merProObj holds a pending merge. How: The ! tells TypeScript the merge is set here.
 
 												setMerProObj( null ); // What: Merge Prompt Clear. Why: The prompt is resolved. How: This clears merProObj.
 

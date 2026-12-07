@@ -718,7 +718,7 @@ test( 'simulated days follow the scheduling rules', async ( { page : curPagObj }
 
 
 
-		for ( const [ scoLabStr, cheRowArr ] of [ [ 'Reminders', [ [ 'remDonDiv', expStaObj.remDonStr ], [ 'remActDiv', expStaObj.remActStr ], [ 'remBusDiv', expStaObj.remBusStr ] ] ], [ 'Conditionals', [ [ 'conFirDiv', expStaObj.conFirStr ], [ 'conCycDiv', expStaObj.conCycStr ], [ 'conRatDiv', expStaObj.conRatStr ] ] ] ] as const ) { // What: Scope Loop. Why: The reminders and conditionals views have their own cards. How: This switches scope and compares each card. // What: Type Assertion Note. Why: The scope labels, hooks, and expected texts must stay literal values. How: The as const tells TypeScript the rows are fixed tuples.
+		for ( const [ scoLabStr, cheRowArr ] of [ [ 'Reminders', [ [ 'remDonDiv', expStaObj.remDonStr ], [ 'remActDiv', expStaObj.remActStr ], [ 'remBusDiv', expStaObj.remBusStr ] ] ], [ 'Conditionals', [ [ 'conFirDiv', expStaObj.conFirStr ], [ 'conCycDiv', expStaObj.conCycStr ], [ 'conRatDiv', expStaObj.conRatStr ] ] ] ] as const ) { // What: Scope Loop. Why: The Reminders and Conditionals views have their own cards. How: This switches scope and compares each card. // What: Type Assertion Note. Why: The scope labels, hooks, and expected texts must stay literal values. How: The as const tells TypeScript the rows are fixed tuples.
 
 
 			await curPagObj.locator( '[data-element-name-hook~="scoTabBut"]' ).filter( { hasText : scoLabStr } ).first().click(); // What: Scope Click Call. Why: Each view is shown through its scope tab. How: This clicks it.

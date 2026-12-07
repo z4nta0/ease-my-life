@@ -408,7 +408,7 @@ type FfcProTyp = { ancHinEle : React.ReactNode, ariLabStr : string, desIdeStr : 
  * FreFieCom = Frequency Field Component
  *
  * @summary
- * Draws a "Frequency" subsection of the schedule editor: its label, a live
+ * Draws a Frequency subsection of the schedule editor: its label, a live
  * summary of how often the reminder shows that fades whenever the interval
  * changes, the every-N row, and the counted-from hint, which opens only
  * once the interval is above 1. An unset interval reads as 1.
@@ -979,7 +979,7 @@ function SchEdiCom ( { aniExtBoo = false, layVarStr, onPatTasFun, staAppObj, tas
 
 	// #region Schedule Field Elements
 
-	const ancHinEle = ( // What: Anchor Hint Element. Why: Every interval-based subsection shares this same "counted from" hint. How: This renders either a live date link or an inline date input, based on ancEdiBoo.
+	const ancHinEle = ( // What: Anchor Hint Element. Why: Every interval-based subsection shares this same "Counted from" hint. How: This renders either a live date link or an inline date input, based on ancEdiBoo.
 
 
 		<p className={ cssModObj.fieHinPar }>{ /* What: Field Hint Paragraph Element. Why: This is the shared hint every interval-based schedule below reuses unmodified. How: This renders the counted-from sentence, swapping in a live link or an inline input based on ancEdiBoo. */ }
@@ -1037,7 +1037,7 @@ function SchEdiCom ( { aniExtBoo = false, layVarStr, onPatTasFun, staAppObj, tas
 
 			</div>
 
-			<p className={ cssModObj.fieHinPar }>{ /* What: Field Hint Paragraph Element. Why: This is the same "starting on" link/input pattern ancHinEle uses, for the once-specific start date field. How: This renders the live link or inline input based on oncEdiBoo. */ }
+			<p className={ cssModObj.fieHinPar }>{ /* What: Field Hint Paragraph Element. Why: This is the same "Starting on" link/input pattern ancHinEle uses, for the once-specific start date field. How: This renders the live link or inline input based on oncEdiBoo. */ }
 				Starting on{ ' ' }
 				<DatLinCom
 					ediValBoo={ oncEdiBoo }
@@ -1178,7 +1178,7 @@ function SchEdiCom ( { aniExtBoo = false, layVarStr, onPatTasFun, staAppObj, tas
 
 
 
-						{ ancHinEle }{ /* What: Anchor Hint Render. Why: The every-N-days interval subsection reuses the same shared "counted from" hint every other interval-based subsection does. How: This renders ancHinEle, already fully built above, directly as a JSX child, unlike the weekly/monthly/annual subsections which additionally wrap it in a fade div. */ }
+						{ ancHinEle }{ /* What: Anchor Hint Render. Why: The every-N-days interval subsection reuses the same shared "Counted from" hint every other interval-based subsection does. How: This renders ancHinEle, already fully built above, directly as a JSX child, unlike the weekly/monthly/annual subsections which additionally wrap it in a fade div. */ }
 
 
 

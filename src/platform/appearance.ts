@@ -27,8 +27,9 @@ import type { CusPalTyp } from '../core/data-model.ts'; // What: Custom Palette 
  * CSS custom properties, animating the cross-fade unless the user prefers
  * reduced motion. resCusFun derives a full palette from the three colors a
  * user picks for a custom theme (background, text, accent), and resTheFun
- * resolves which theme key is actually active, including "system"
- * auto-switching via THE_PAI_OBJ's own light/dark theme pairings.
+ * resolves which theme key is actually active, including "System
+ * preference" auto-switching via THE_PAI_OBJ's own light/dark theme
+ * pairings.
  *
  * Sections:
  *  - Types
