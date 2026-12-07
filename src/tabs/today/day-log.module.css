@@ -435,6 +435,40 @@
 
 
 }
+.bloHeaBut { /* What: Block Header Button. Why: The toggle is a real button that should answer a pointer, a press, and keyboard focus. How: This eases its hover tint, press dim, and focus ring, which its div twin has no use for. */
+
+
+	transition : opacity var( --dur-tra-m02 ) var( --mot-sta-eas ), outline-offset var( --dur-tra-bas ) var( --mot-sta-eas ), outline-width var( --dur-tra-bas ) var( --mot-sta-eas ), background var( --dur-tra-m01 ) var( --mot-sta-eas ); /* Duration Transition Base Minus 2 ~= 89.9ms, Motion Standard Easing = ease, Duration Transition Base ~= 157.8ms, Duration Transition Base Minus 1 ~= 119.2ms */
+
+
+}
+.bloHeaBut:hover { /* What: Hovered Block Header Button. Why: The control should respond to the pointer. How: This shades it with the shared hover tint. */
+
+
+	background : var( --bac-hov-col ); /* Background Hover Color ~= oklch( 0 0 0 ) @ 0.045 opacity */
+
+
+}
+.bloHeaBut:active { /* What: Pressed Block Header Button. Why: A text-styled control presses by dimming. How: This drops it to about 75% strength. */
+
+
+	opacity : var( --cdn-pow-001-rec ); /* Core-Design-Number to the Power of 1 Reciprocal ~= 0.755 */
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Block Header Button. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
+
+
+	.bloHeaBut { /* What: Still Block Header Button. Why: The change should happen at once, the press still applying. How: This turns its transition off. */
+
+
+		transition : none;
+
+
+	}
+
+
+}
 .bloHeaDiv { /* What: Block Header Div. Why: A header that doesn't toggle shouldn't look clickable. How: This resets the cursor. */
 
 

@@ -245,7 +245,7 @@
 
 }
 
-.touSkiBut { /* What: Tour Skip Button. Why: "Skip" leaves the tour but shouldn't compete with "Next". How: This styles a borderless text button in small muted type. */
+.touSkiBut { /* What: Tour Skip Button. Why: "Skip" leaves the tour but shouldn't compete with "Next". How: This styles a borderless text button in small muted type, easing its hover color, press dim, and focus ring. */
 
 
 	background  : 0;
@@ -255,11 +255,39 @@
 	font-family : inherit;
 	font-size   : var( --fon-siz-bas );                      /* Font Size Base = 11px */
 	padding     : var( --spa-ver-m05 ) var( --spa-hor-m07 ); /* Spacing Vertical Base Minus 5 ~= 3.572px, Spacing Horizontal Base Minus 7 ~= 2.035px */
+	transition  : color var( --dur-tra-m01 ) var( --mot-sta-eas ), opacity var( --dur-tra-m02 ) var( --mot-sta-eas ), outline-offset var( --dur-tra-bas ) var( --mot-sta-eas ), outline-width var( --dur-tra-bas ) var( --mot-sta-eas ); /* Duration Transition Base Minus 1 ~= 119.2ms, Motion Standard Easing = ease, Duration Transition Base Minus 2 ~= 89.9ms, Duration Transition Base ~= 157.8ms */
+
+
+}
+.touSkiBut:hover { /* What: Hovered Tour Skip Button. Why: The button should respond to the pointer. How: This darkens its text to the main text color. */
+
+
+	color : var( --tex-mai-col ); /* Text Main Color = oklch( 0.17 0.012 250 ) */
+
+
+}
+.touSkiBut:active { /* What: Pressed Tour Skip Button. Why: A text-styled control presses by dimming. How: This drops it to about 75% strength. */
+
+
+	opacity : var( --cdn-pow-001-rec ); /* Core-Design-Number to the Power of 1 Reciprocal ~= 0.755 */
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Tour Skip Button. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
+
+
+	.touSkiBut { /* What: Still Tour Skip Button. Why: The change should happen at once, the press still applying. How: This turns its transition off. */
+
+
+		transition : none;
+
+
+	}
 
 
 }
 
-.touBacBut { /* What: Tour Back Button. Why: A step that allows going back offers it as a quiet link. How: This styles a borderless text button in the accent color. */
+.touBacBut { /* What: Tour Back Button. Why: A step that allows going back offers it as a quiet link. How: This styles a borderless text button in the accent color, easing its hover color, press dim, and focus ring. */
 
 
 	background  : 0;
@@ -270,14 +298,43 @@
 	font-size   : var( --fon-siz-bas );                      /* Font Size Base = 11px */
 	font-weight : 500;
 	padding     : var( --spa-ver-m05 ) var( --spa-hor-m07 ); /* Spacing Vertical Base Minus 5 ~= 3.572px, Spacing Horizontal Base Minus 7 ~= 2.035px */
+	transition  : color var( --dur-tra-m01 ) var( --mot-sta-eas ), opacity var( --dur-tra-m02 ) var( --mot-sta-eas ), outline-offset var( --dur-tra-bas ) var( --mot-sta-eas ), outline-width var( --dur-tra-bas ) var( --mot-sta-eas ); /* Duration Transition Base Minus 1 ~= 119.2ms, Motion Standard Easing = ease, Duration Transition Base Minus 2 ~= 89.9ms, Duration Transition Base ~= 157.8ms */
+
+
+}
+.touBacBut:hover { /* What: Hovered Tour Back Button. Why: The button should respond to the pointer. How: This darkens its accent text a step. */
+
+
+	color : var( --acc-dar-col ); /* Accent Dark Color = the accent darkened by 0.1 */
+
+
+}
+.touBacBut:active { /* What: Pressed Tour Back Button. Why: A text-styled control presses by dimming. How: This drops it to about 75% strength. */
+
+
+	opacity : var( --cdn-pow-001-rec ); /* Core-Design-Number to the Power of 1 Reciprocal ~= 0.755 */
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Tour Back Button. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
+
+
+	.touBacBut { /* What: Still Tour Back Button. Why: The change should happen at once, the press still applying. How: This turns its transition off. */
+
+
+		transition : none;
+
+
+	}
 
 
 }
 
+
 /* #endregion lefNavDiv */
 
 
-.touNexBut { /* What: Tour Next Button. Why: Moving on is the step's main action. How: This styles a filled accent pill with white text. */
+.touNexBut { /* What: Tour Next Button. Why: Moving on is the step's main action. How: This styles a filled accent pill with white text, easing its hover fill and lift, press, and focus ring. */
 
 
 	background    : var( --acc-mai-col );                            /* Accent Main Color = oklch( 0.5 0.14 250 ) */
@@ -289,9 +346,40 @@
 	font-size     : var( --fon-siz-bas );                            /* Font Size Base = 11px */
 	font-weight   : 600;
 	padding       : var( --spa-ver-m02 ) var( --spa-hor-bas );       /* Spacing Vertical Base Minus 2 ~= 8.304px, Spacing Horizontal Base ~= 14.572px */
+	transition    : background var( --dur-tra-m01 ) var( --mot-sta-eas ), border-color var( --dur-tra-m01 ) var( --mot-sta-eas ), transform var( --dur-tra-bas ) var( --mot-dec-eas ), outline-offset var( --dur-tra-bas ) var( --mot-sta-eas ), outline-width var( --dur-tra-bas ) var( --mot-sta-eas ); /* Duration Transition Base Minus 1 ~= 119.2ms, Motion Standard Easing = ease, Duration Transition Base ~= 157.8ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
 
 
 }
+.touNexBut:hover:not( :disabled ) { /* What: Hovered Tour Next Button. Why: The main action should respond to the pointer, except while it waits on a real click. How: This darkens its accent fill a step and lifts it a hair. */
+
+
+	background   : var( --acc-dar-col );                            /* Accent Dark Color = the accent darkened by 0.1 */
+	border-color : var( --acc-dar-col );                            /* Accent Dark Color = the accent darkened by 0.1 */
+	transform    : translateY( calc( var( --spa-ver-m07 ) * -1 ) ); /* Spacing Vertical Base Minus 7 ~= -2.035px */
+
+
+}
+.touNexBut:active:not( :disabled ) { /* What: Pressed Tour Next Button. Why: A press should register before anything else happens. How: This presses it in slightly, undoing the hover lift. */
+
+
+	transform : scale( 0.97 ); /* What: Press Scale. Why: A press should register before anything else happens. How: This shrinks the control by 3%, a literal, since the only step within 10% is 1, which would undo the press. */
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Tour Next Button. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
+
+
+	.touNexBut { /* What: Still Tour Next Button. Why: The change should happen at once, the press still applying. How: This turns its transition off. */
+
+
+		transition : none;
+
+
+	}
+
+
+}
+
 .touNexBut:disabled { /* What: Disabled Tour Next Button. Why: A step waiting on a real click keeps "Next" unavailable. How: This dims the button and drops the pointer cursor. */
 
 

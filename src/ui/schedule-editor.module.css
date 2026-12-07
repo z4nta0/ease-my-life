@@ -256,7 +256,7 @@
 
 }
 
-.datLinBut { /* What: Date Link Button. Why: The anchor date inside the hint should read as something to click and change. How: This styles a bare button as a bold, underlined accent link. */
+.datLinBut { /* What: Date Link Button. Why: The anchor date inside the hint should read as something to click and change. How: This styles a bare button as a bold, underlined accent link, and eases its hover dim, press dim, and focus ring. */
 
 
 	background                : none;
@@ -269,6 +269,7 @@
 	text-decoration           : underline;
 	text-decoration-thickness : 1px;                  /* What: Literal Underline Thickness. Why: WebKit doesn't snap an underline's thickness to whole pixels, so the base border width token draws two rows there. How: A literal 1px draws one row in all three engines. */
 	text-underline-offset     : var( --spa-ver-m07 ); /* Spacing Vertical Base Minus 7 ~= 2.035px */
+	transition                : opacity var( --dur-tra-m02 ) var( --mot-sta-eas ), outline-offset var( --dur-tra-bas ) var( --mot-sta-eas ), outline-width var( --dur-tra-bas ) var( --mot-sta-eas ); /* Duration Transition Base Minus 2 ~= 89.9ms, Motion Standard Easing = ease, Duration Transition Base ~= 157.8ms */
 
 
 }
@@ -279,12 +280,32 @@
 
 
 }
+.datLinBut:active { /* What: Pressed Date Link Button. Why: A text-styled control presses by dimming, past its hover dim. How: This drops it to about 57% strength. */
+
+
+	opacity : var( --cdn-pow-002-rec ); /* Core-Design-Number to the Power of 2 Reciprocal ~= 0.570 */
+
+
+}
 .datLinBut:focus-visible { /* What: Focused Date Link Button. Why: A keyboard user needs to see the link has focus. How: This draws the accent outline around it. */
 
 
 	border-radius  : var( --rad-bor-xsm );                            /* Radius Border Extra Small ~= 3.572px */
 	outline        : var( --bor-wid-lar ) solid var( --acc-mai-col ); /* Border Width Large ~= 2.035px, Accent Main Color = oklch( 0.5 0.14 250 ) */
 	outline-offset : var( --bor-wid-lar );                            /* Border Width Large ~= 2.035px */
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Date Link Button. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
+
+
+	.datLinBut { /* What: Still Date Link Button. Why: The change should happen at once, the press still applying. How: This turns its transition off. */
+
+
+		transition : none;
+
+
+	}
 
 
 }
