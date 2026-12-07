@@ -428,7 +428,7 @@
 
 
 	}
-	.remAddDiv.remAddDiv--closing { /* What: Still Reminder Add Div Closing. Why: The form should close at once, and its both fill holds the end state at opacity 0 while the close timer runs, which turning the animation off would lose. How: This shortens its fade to .01ms instead of turning it off. */
+	.remAddDiv.remAddDiv--closing { /* What: Still Reminder Add Div Closing. Why: The form should close at once, and its both fill mode holds the end state at opacity 0 while the close timer runs, which turning the animation off would lose. How: This shortens its fade to .01ms instead of turning it off. */
 
 
 		animation-duration : .01ms;
