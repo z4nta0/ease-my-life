@@ -316,7 +316,7 @@
 
 }
 .remAddBut:hover,
-.remAddSpa:hover { /* What: Hovered Reminder Add Button And Span. Why: The button should respond to the pointer. How: This tints it in the accent color. */
+.remAddSpa:hover:not( [aria-disabled='true'] ) { /* What: Hovered Reminder Add Button And Span. Why: The button should respond to the pointer, except the disabled stand-in, which can't add anything. How: This tints every one but the stand-in in the accent color. */
 
 
 	background   : oklch( from var( --acc-tin-col ) l c h / 0.5 ); /* Accent Tint Color = oklch( 0.95 0.025 250 ) */
