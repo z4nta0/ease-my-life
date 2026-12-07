@@ -2479,7 +2479,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 
-			return `${ dayCouNum } ${ uniForFun( dayCouNum ) }`; // What: Eligible Daily Return. Why: A daily picker's own eligible reading is a plain run count. How: This phrases it with uniForFun's own unit word.
+			return `${ dayCouNum.toLocaleString( 'en-US' ) } ${ uniForFun( dayCouNum ) }`; // What: Eligible Daily Return. Why: A daily picker's own eligible reading is a plain run count. How: This phrases the count, with thousands separators, with uniForFun's own unit word.
 
 
 		}
@@ -2504,7 +2504,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 
-		return dayCouNum === 1 ? 'Yesterday' : `${ dayCouNum } days`; // What: Calendar Daily Case. Why: A plain daily picker's own calendar-mode reading is just literal days. How: This special-cases exactly one day as "Yesterday", otherwise a plain "N days" string.
+		return dayCouNum === 1 ? 'Yesterday' : `${ dayCouNum.toLocaleString( 'en-US' ) } days`; // What: Calendar Daily Case. Why: A plain daily picker's own calendar-mode reading is just literal days. How: This special-cases exactly one day as "Yesterday", otherwise a plain "N days" string, its count with thousands separators.
 
 
 	};
@@ -4982,7 +4982,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 													{ metPlaBoo && ( // What: Plain Metric Value Check. Why: These four metrics all show the same plain raw-count shape, just reading a different field. How: This renders the plain-count span only while effMetStr matches one of these four.
 
 
-														<span className={ cssModObj.metNumSpa }>{ iteCurObj[ MET_FIE_OBJ[ effMetStr ] ] }</span> // What: Metric Number Span Element. Why: These four metrics each show one raw count. How: This reads the row field MET_FIE_OBJ maps effMetStr to.
+														<span className={ cssModObj.metNumSpa }>{ iteCurObj[ MET_FIE_OBJ[ effMetStr ] ].toLocaleString( 'en-US' ) }</span> // What: Metric Number Span Element. Why: These four metrics each show one raw count. How: This reads the row field MET_FIE_OBJ maps effMetStr to and prints it with thousands separators.
 
 
 													) }
