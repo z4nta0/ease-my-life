@@ -1581,7 +1581,7 @@
 
 }
 
-.remNamSpa { /* What: Reminder Name Span. Why: The reminder's name leads its row on one line. How: This sets it in medium weight, ending in an ellipsis. */
+.remNamSpa { /* What: Reminder Name Span. Why: The reminder's name leads its row on one line. How: This sets it in medium weight, ending in an ellipsis, and eases its color when the row turns upcoming. */
 
 
 	font-size     : var( --fon-siz-p01 ); /* Font Size Base Plus 1 ~= 14.572px */
@@ -1589,6 +1589,7 @@
 	min-width     : 0;
 	overflow      : hidden;
 	text-overflow : ellipsis;
+	transition    : color var( --dur-tra-p01 ) var( --mot-sta-eas ); /* Duration Transition Base Plus 1 ~= 209.1ms, Motion Standard Easing = ease */
 	white-space   : nowrap;
 
 
@@ -1597,6 +1598,19 @@
 
 
 	color : var( --tex-mut-col ); /* Text Muted Color = oklch( 0.5 0.012 250 ) */
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Reminder Name Span. Why: Someone who asked for less motion shouldn't see the name's color fade. How: This applies only when the reduced-motion preference is set. */
+
+
+	.remNamSpa { /* What: Still Reminder Name Span. Why: The color should simply switch. How: This turns its transition off. */
+
+
+		transition : none;
+
+
+	}
 
 
 }
