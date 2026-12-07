@@ -11,7 +11,7 @@ import { IcoSvgCom   } from '../../ui/icon.tsx';                   // What: Icon
 import { InfTipCom   } from '../../ui/info-tip.tsx';               // What: Info Tip Component. Why: Disabled actions and several card states need an inline explanation. How: This wraps those controls with their explanatory tips.
 import { ONB_CHE_OBJ } from '../../state/onboarding-checklist.ts'; // What: Onboarding Checklist Object. Why: A tutorial card needs attention while no real picker exists yet. How: This is called via ONB_CHE_OBJ.reaPicFun.
 import { ONB_PCT_OBJ } from '../../state/onboarding-seed-data.ts'; // What: Onboarding Picker-Card-Time Object. Why: A sample picker's tutorial card shows an estimated time. How: This is looked up by the card's picker ID.
-import { PIC_NAM_OBJ } from '../../core/pickers.ts';               // What: Pickers Namespace Object. Why: An ease-up card's Re-roll is only offered while another item is charged. How: This is called via PIC_NAM_OBJ.easEliFun to count the eligible items.
+import { PIC_NAM_OBJ } from '../../core/pickers.ts';               // What: Pickers Namespace Object. Why: An ease-up card's "Re-Roll" is only offered while another item is charged. How: This is called via PIC_NAM_OBJ.easEliFun to count the eligible items.
 
 
 import type { ActStoTyp } from '../../state/store.ts';     // What: Action Store Type. Why: The card changes state through the store's actions. How: This types EccProTyp's actStoObj.
@@ -28,8 +28,8 @@ import type { TodRowTyp } from './group-entries.ts';       // What: Today Row Ty
  * @summary
  * One row in the Today list: a real picked item, a mini-tour launcher card, a
  * day-off card, or a charging card, chosen by the entry's kind. It carries the
- * row's done toggle, Re-roll and "Skip" actions, Edit Mode grip, and an Edit
- * toggle with its inline name field.
+ * row's done toggle, "Re-Roll" and "Skip" actions, Edit Mode grip, and an
+ * Edit toggle with its inline name field.
  *
  * Sections:
  *  - Components
