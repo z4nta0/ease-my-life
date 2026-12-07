@@ -10,6 +10,7 @@ import React     from 'react';                        // What: React. Why: The s
 import { annStaFun   } from '../../ui/announce.ts';      // What: Announce Status Function. Why: A sign-in or sign-out needs to tell screen reader users the account changed. How: This is called once the signed-in state flips.
 import { ButBasCom   } from '../../ui/button.tsx';       // What: Button Base Component. Why: Every action here is a shared button. How: This renders them.
 import { CarSurCom   } from '../../ui/card-surface.tsx'; // What: Card Surface Component. Why: The section's rows sit on a card like every other section's. How: This wraps them.
+import { neaUsaFun   } from '../../ui/focus-handoff.ts'; // What: Nearest Usable Function. Why: A choice button that unmounts must hand focus to a control that still works. How: This finds the control nearest the choice row.
 import { SYN_PRI_STR } from '../../constants.ts';        // What: Sync Price String. Why: The upgrade row names its price. How: This is the one-time price.
 
 
@@ -267,6 +268,7 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 	const buyFocRef = React.useRef( false );                                                  // What: Buy Focus Reference. Why: Only a press that held focus gives it back. How: This holds whether "Unlock sync" held focus when pressed.
 	const nowButRef = React.useRef< HTMLButtonElement | null >( null );                       // What: Now Button Reference. Why: "Sync now" must get focus back once it re-enables. How: This is attached to that button.
 	const nowPenRef = React.useRef< { focBoo : boolean, seeBoo : boolean } | null >( null );  // What: Now Pending Reference. Why: The result is announced only for a sync a person asked for, not for each background one. How: This holds whether "Sync now" held focus when pressed and whether the run has been seen, or null when none was asked for.
+	const choFocRef = React.useRef< { falEle : HTMLElement | null, movBoo : boolean } | null >( null ); // What: Choice Focus Reference. Why: The first-sync choice row unmounts once a choice is made, and a press that held focus must hand it on. How: This holds the nearest usable control outside the row and whether focus has moved on to "Sync now", or null when no press held focus.
 
 	const nowFun = () => { // What: Now Function. Why: "Sync now" starts a sync a person asked for, whose result must be announced and whose button must get focus back. How: This records the press, then runs the sync.
 
@@ -276,6 +278,27 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 
 
 		accSynObj.synNowFun(); // What: Sync Call. Why: The press syncs at once. How: This runs one.
+
+
+	};
+
+
+
+	const choPreFun = ( runFun : () => void ) => ( cliEveObj : React.MouseEvent< HTMLButtonElement > ) => { // What: Choice Press Function. Why: A first-sync choice removes its own row, so a press that held focus must record where focus can land. How: This records the nearest usable control outside the row when the pressed button held focus, then runs the choice.
+
+
+		const rowEleObj = cliEveObj.currentTarget.parentElement; // What: Row Element Object. Why: The nearest control must lie outside the row, which unmounts. How: This reads the div holding both choices.
+
+		let falEleObj : HTMLElement | null = neaUsaFun( cliEveObj.currentTarget ); // What: Fallback Element Object. Why: Focus needs a landing place when "Sync now" is disabled or missing. How: This starts with the control nearest the pressed button.
+
+		if ( falEleObj && rowEleObj?.contains( falEleObj ) ) falEleObj = neaUsaFun( falEleObj ); // What: Outside Row Branch. Why: The other choice unmounts too, so it can't be the landing place. How: This looks again from the other choice, which gives the control after the row.
+
+		if ( falEleObj && rowEleObj?.contains( falEleObj ) ) falEleObj = null; // What: Outside Row Guard. Why: A control still inside the row would unmount. How: This drops it.
+
+		choFocRef.current = document.activeElement === cliEveObj.currentTarget ? { falEle : falEleObj, movBoo : false } : null; // What: Choice Focus Record. Why: Only a press that held focus hands it on. How: This stores the fallback when the button held focus, else null.
+
+
+		runFun(); // What: Choice Run Call. Why: The press still makes its choice. How: This runs the first sync the chosen way.
 
 
 	};
@@ -325,6 +348,49 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 
 
 	}, [ accSynObj ] ); // What: Effect Dependency Array. Why: This effect must run for each status change. How: accSynObj holds the status and the sync time.
+
+	React.useEffect( () => { // What: Choice Focus Effect. Why: The choice row unmounts once sync leaves "choose", and focus would fall to the page. How: This focuses "Sync now" once it is usable, else the nearest control outside the row, and moves from that control to "Sync now" when the sync ends.
+
+
+		const focObj = choFocRef.current; // What: Focus Record Object. Why: The effect only acts after a press that held focus. How: This reads the record.
+
+
+
+		if ( !focObj || accSynObj.synStaStr === 'choose' ) return; // What: Not Ready Guard. Why: The row is still showing, or no press held focus. How: This returns until the row is gone.
+
+
+
+		const nowEleObj = nowButRef.current; // What: Now Element Object. Why: "Sync now" is the control that takes the row's place. How: This reads the button, null while it is unmounted.
+
+
+		if ( nowEleObj && !nowEleObj.disabled ) { // What: Now Usable Branch. Why: "Sync now" can take focus once its sync ends. How: This focuses it and clears the record.
+
+
+			choFocRef.current = null; // What: Record Clear. Why: One press hands focus on once. How: This empties the record.
+
+			const actEleObj = document.activeElement; // What: Active Element Object. Why: A person who moved focus elsewhere during the sync must not have it taken. How: This reads the focused element.
+
+			if ( !actEleObj || actEleObj === document.body || actEleObj === focObj.falEle ) nowEleObj.focus( { preventScroll : true } ); // What: Now Focus Call. Why: This is the handoff. How: This focuses the button when focus sits on the page or on the stand-in.
+
+
+		}
+
+		else if ( !focObj.movBoo ) { // What: Fallback Branch. Why: "Sync now" is disabled while the sync runs, so focus needs a stand-in. How: This focuses the nearest control outside the row once.
+
+
+			focObj.movBoo = true; // What: Moved Mark. Why: The stand-in is focused once. How: This sets the flag.
+
+			if ( focObj.falEle?.isConnected ) focObj.falEle.focus( { preventScroll : true } ); // What: Fallback Focus Call. Why: Focus must not sit on the page while the sync runs. How: This focuses the control when it is still mounted.
+
+			if ( !nowEleObj ) choFocRef.current = null; // What: No Now Button Clear. Why: With no "Sync now" to move to, the stand-in is final. How: This empties the record.
+
+
+		}
+
+
+	}, [ accSynObj ] ); // What: Effect Dependency Array. Why: This effect must run for each status change. How: accSynObj holds the status and the sync time.
+
+
 
 	// #endregion Button Result Handoff
 
@@ -719,7 +785,7 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 										kinValStr='primary'
 										sizValStr='sm'
 
-										onClick={ accSynObj.choAccFun }
+										onClick={ choPreFun( accSynObj.choAccFun ) }
 									>Keep the account’s data</ButBasCom>{ /* What: Button Base Component. Why: This is one of the two first-sync choices, and the one set as the primary button. How: This runs the first sync keeping the account's data. Its data-element-name-hook is read by the test suites. */ }
 
 
@@ -730,7 +796,7 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 										kinValStr='secondary'
 										sizValStr='sm'
 
-										onClick={ accSynObj.choDevFun }
+										onClick={ choPreFun( accSynObj.choDevFun ) }
 									>Keep this device’s data</ButBasCom>{ /* What: Button Base Component. Why: This device's data may be the newer one. How: This runs the first sync keeping it. */ }
 
 

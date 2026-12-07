@@ -184,7 +184,7 @@ test( 'the signed-in Account screens pass the accessibility checks', async ( { p
 
 
 
-test( 'the first-sync choice passes the accessibility checks', async ( { page : curPagObj } ) => { // What: Choice Screen Test. Why: A device with its own data joining an account with a cloud copy asks which to keep. How: This sets that up and checks the choice.
+test( 'the first-sync choice passes the accessibility checks and hands focus on', async ( { page : curPagObj } ) => { // What: Choice Screen Test. Why: A device with its own data joining an account with a cloud copy asks which to keep. How: This sets that up and checks the choice.
 
 
 	// #region Choice Account Setup
@@ -222,6 +222,18 @@ test( 'the first-sync choice passes the accessibility checks', async ( { page : 
 	await chePagFun( curPagObj ); // What: Choice Check Call. Why: The choice must pass. How: This checks it.
 
 	// #endregion First Sync Choice
+
+
+
+	// #region Choice Focus
+
+	await curPagObj.locator( '[data-element-name-hook~="accChoBut"]' ).focus(); // What: Choice Focus Call. Why: A keyboard user presses the choice with focus on it. How: This focuses the first choice button.
+
+	await curPagObj.keyboard.press( 'Enter' ); // What: Choice Press Call. Why: The press removes the choice row. How: This presses Enter on the focused button.
+
+	await expect( curPagObj.locator( '[data-element-name-hook~="accNowBut"]' ), 'focus lands on "Sync now" once the choice row is gone' ).toBeFocused(); // What: Handoff Assertion. Why: Focus must not fall to the page when the choice row unmounts. How: This waits for "Sync now" to hold focus once its sync ends.
+
+	// #endregion Choice Focus
 
 
 
