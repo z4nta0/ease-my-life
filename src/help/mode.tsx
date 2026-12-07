@@ -147,7 +147,7 @@ const NAV_TAB_ARR = [ // What: Nav Tab Array. Why: The shared nav tip describes 
  * label) worth explaining everywhere rather than something each page's own
  * catalog has to remember to add. One shared badge/tip covers the whole bar
  * rather than one per button, the same reasoning behind clustering e.g. a
- * card's Re-roll/Skip/Edit under one badge.
+ * card's "Re-Roll", "Skip", and "Edit" buttons under one badge.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
