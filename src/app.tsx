@@ -777,6 +777,7 @@ function AppRooCom () : React.JSX.Element {
 				data-element-name-hook='skiLinAnc'
 
 				href='#main'
+				inert={ modLayBoo || undefined } // What: Skip Link Inert Attribute. Why: An open drawer layer inerts the main area the link targets, so the link goes inert with the rest of the page. How: This sets the boolean attribute while modLayBoo is true and removes it otherwise.
 
 				onClick={ ( cliEveObj ) => { // What: Skip Link Click Handler. Why: The skip link should move focus past the tab bar to the open tab without leaving a hash in the address. How: This leaves a modified click to the browser, then cancels the jump and focuses the main area.
 

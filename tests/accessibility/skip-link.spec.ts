@@ -20,8 +20,8 @@ import { test        } from '@playwright/test';     // What: Test. Why: Each sta
  * with an editor, a form, or a tip opened on one, in whichever engine the
  * project runs: the first Tab has to land on the link, wholly on screen, and a
  * plain click on it has to move focus to the main area without adding a hash
- * to the address. States that open a modal layer over the tab (the welcome
- * modal and the Privacy panel) are left out, since the layer makes the page
+ * to the address. States that open a modal layer over the tab (the Privacy
+ * panel and the rail drawer) are left out, since the layer makes the page
  * behind it, the link included, inert on purpose, and so is help mode, whose
  * click guard blocks every control it doesn't explain.
  *
@@ -37,7 +37,7 @@ import { test        } from '@playwright/test';     // What: Test. Why: Each sta
 
 // #region Constants
 
-const SKI_STA_ARR = ALL_STA_ARR.filter( ( staRcdObj ) => staRcdObj.fixBoo && !/^(help|privacy)-/.test( staRcdObj.ideStr ) ); // What: Skip State Array. Why: The link is the first stop wherever nothing modal covers the tab, while the Privacy panel makes it inert and help mode's click guard blocks it. How: This keeps the states on real data, leaving out the Privacy panel and the help mode states by name.
+const SKI_STA_ARR = ALL_STA_ARR.filter( ( staRcdObj ) => staRcdObj.fixBoo && !/^(help|privacy|rail-drawer)-/.test( staRcdObj.ideStr ) ); // What: Skip State Array. Why: The link is the first stop wherever nothing modal covers the tab, while the Privacy panel and the rail drawer make it inert and help mode's click guard blocks it. How: This keeps the states on real data, leaving out the Privacy panel, the rail drawer, and the help mode states by name.
 
 // #endregion Constants
 
