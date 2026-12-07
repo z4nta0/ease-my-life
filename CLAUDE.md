@@ -420,6 +420,14 @@ background.
   The price ($9.99) lives in three places that must agree: the Polar
   product, `SYN_PRI_STR` in `constants.ts` (shown on the Unlock row), and
   the second offer in `index.html`'s JSON-LD.
+- **Polar's API version** (pinned 2026-12-07): the checkout sends
+  `Polar-Version: 2026-10` (`API_VER_STR` in `netlify/lib/polar.mts`), since
+  a request without it takes Polar's default, which becomes 2027-01 on
+  January 11, 2027, with breaking changes. The webhook endpoints' payloads
+  follow each endpoint's own API version setting in Polar's dashboard, live
+  and sandbox, which is kept on the same version. Moving to a newer version
+  means testing the checkout and the webhook against it in the sandbox
+  first, then changing the constant and both endpoints together.
 - **Function bundling**: the function sources live in `netlify/handlers/`,
   and `npm run build` ends with `build:functions`, which bundles each one with
   esbuild into `netlify/functions/` (git-ignored), where Netlify finds them.
