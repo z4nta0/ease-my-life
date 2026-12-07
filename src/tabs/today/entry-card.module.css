@@ -35,7 +35,7 @@
 	margin-bottom         : var( --spa-ver-m01 );                            /* Spacing Vertical Base Minus 1 = 11px */
 	padding               : var( --spa-ver-bas ) var( --spa-hor-p01 );       /* Spacing Vertical Base ~= 14.572px, Spacing Horizontal Base Plus 1 ~= 19.304px */
 	perspective           : calc( var( --ver-rhy-p14 ) * 1rem );             /* Vertical Rhythm Base Plus 14 ~= 746.868px */
-	transition            : background var( --dur-tra-bas ) var( --mot-sta-eas ), opacity var( --dur-tra-p01 ) var( --mot-sta-eas ), border-color var( --dur-tra-m01 ) var( --mot-sta-eas ); /* Duration Transition Base ~= 157.8ms, Motion Standard Easing = ease, Duration Transition Base Plus 1 ~= 209.1ms, Duration Transition Base Minus 1 ~= 119.2ms */
+	transition            : background var( --dur-tra-bas ) var( --mot-sta-eas ), opacity var( --dur-tra-p01 ) var( --mot-sta-eas ), border-color var( --dur-tra-m01 ) var( --mot-sta-eas ), box-shadow var( --dur-tra-bas ) var( --mot-acc-eas ); /* Duration Transition Base ~= 157.8ms, Motion Standard Easing = ease, Duration Transition Base Plus 1 ~= 209.1ms, Duration Transition Base Minus 1 ~= 119.2ms, Motion Accelerate Easing = cubic-bezier( .4, 0, 1, 1 ) */
 	user-select           : none;
 
 
@@ -138,14 +138,13 @@
 
 
 }
-.todCarArt[data-item-drag-active] { /* What: Dragged Today Card Article. Why: The card under the pointer lifts above the rest. How: This solidifies its border, shadows it, and scales it up slightly. */
+.todCarArt[data-item-drag-active] { /* What: Dragged Today Card Article. Why: The card under the pointer lifts above the rest. How: This deepens its dashed border's color and shadows it, easing both in on the decelerating curve, since the lift is the shadow and the border, and the card itself moves by the inline translate reorder.ts writes. */
 
 
 	border-color : oklch( from var( --acc-mai-col ) l c h / var( --cdn-pow-002-rec ) ); /* Accent Main Color = oklch( 0.5 0.14 250 ), Core-Design-Number to the Power of 2 Reciprocal ~= 0.570 */
-	border-style : solid;
-	box-shadow   : var( --ele-lar-sha );                                                /* Elevation Large Shadow ~= 0 19.304px 44.876px -14.572px plus 0 6.268px 14.572px -3.572px */
+	box-shadow   : var( --ele-lar-sha );                                                /* Elevation Large Shadow ~= 0 19.304px 44.876px -14.572px plus 0 6.268px 14.572px -3.572px */ /* What: Directly Eased Shadow. Why: A shadow spread is a heavy paint property, but it changes once per drag, so it repaints once rather than per frame. How: This eases the shadow itself instead of cross-fading layers. */
 	cursor       : grabbing;
-	transform    : scale( 1.015 );                                                      /* What: Drag Lift Scale Note. Why: The dragged card should look slightly lifted off the page. How: This scale is a literal, since the only step within 10% is 1, which would undo the drag lift enlargement. */
+	transition   : background var( --dur-tra-bas ) var( --mot-sta-eas ), opacity var( --dur-tra-p01 ) var( --mot-sta-eas ), border-color var( --dur-tra-bas ) var( --mot-dec-eas ), box-shadow var( --dur-tra-bas ) var( --mot-dec-eas ); /* Duration Transition Base ~= 157.8ms, Motion Standard Easing = ease, Duration Transition Base Plus 1 ~= 209.1ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
 
 
 }
@@ -174,7 +173,8 @@
 @media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Today Card Article. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
 
 
-	.todCarArt { /* What: Still Today Card Article. Why: The card should switch states at once. How: This turns its transitions off. */
+	.todCarArt,
+	.todCarArt[data-item-drag-active] { /* What: Still Today Card Article And Dragged Today Card Article. Why: The card should switch states at once, and the drag lift should land at once. How: This turns their transitions off. */
 
 
 		transition : none;

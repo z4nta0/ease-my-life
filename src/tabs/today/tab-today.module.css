@@ -1819,13 +1819,14 @@
 
 /* #region todGroSec */
 
-.todGroSec { /* What: Today Group Section. Why: Each group's header and cards stack, and a jump to it lands clear of the sticky header and rail. How: This stacks them and offsets its scroll margin by --sti-top-hei, which the tab root sets. */
+.todGroSec { /* What: Today Group Section. Why: Each group's header and cards stack, and a jump to it lands clear of the sticky header and rail. How: This stacks them, offsets its scroll margin by --sti-top-hei, which the tab root sets, and eases the drag lift away on the accelerating curve. */
 
 
 	display           : flex;
 	flex-direction    : column;
 	gap               : var( --spa-ver-m01 );                                                                     /* Spacing Vertical Base Minus 1 = 11px */
 	scroll-margin-top : calc( var( --sti-top-hei, calc( var( --ver-rhy-p09 ) * 1rem ) ) + var( --spa-ver-bas ) ); /* Sticky Top Height, set by its parent, falling back to Vertical Rhythm Base Plus 9 ~= 183.074px, Spacing Vertical Base ~= 14.572px */
+	transition        : background var( --dur-tra-bas ) var( --mot-acc-eas ), border-radius var( --dur-tra-bas ) var( --mot-acc-eas ), box-shadow var( --dur-tra-bas ) var( --mot-acc-eas ); /* Duration Transition Base ~= 157.8ms, Motion Accelerate Easing = cubic-bezier( .4, 0, 1, 1 ) */
 
 
 }
@@ -1850,14 +1851,29 @@
 
 
 }
-.groDraDiv > .todGroSec[data-item-drag-active] { /* What: Dragged Today Group Section In Group Drag Div. Why: A section being dragged lifts off the page as a card, without its divider. How: This raises it on a shadowed surface card and drops its divider and top padding, which reorder.ts marks with data-item-drag-active, matching the following-section rule's specificity and sitting after its narrow-width variant so it wins by order. */
+.groDraDiv > .todGroSec[data-item-drag-active] { /* What: Dragged Today Group Section In Group Drag Div. Why: A section being dragged lifts off the page as a card, without its divider. How: This raises it on a shadowed surface card and drops its divider and top padding, easing the surface, corners, and shadow in on the decelerating curve. reorder.ts marks it with data-item-drag-active, matching the following-section rule's specificity and sitting after its narrow-width variant so it wins by order. */
 
 
 	background    : var( --bac-sur-col ); /* Background Surface Color = oklch( 0.975 0.004 240 ) */
 	border-radius : var( --rad-bor-lar ); /* Radius Border Large ~= 14.572px */
 	border-top    : 0;
-	box-shadow    : var( --ele-lar-sha ); /* Elevation Large Shadow ~= 0 19.304px 44.876px -14.572px plus 0 6.268px 14.572px -3.572px */
+	box-shadow    : var( --ele-lar-sha ); /* Elevation Large Shadow ~= 0 19.304px 44.876px -14.572px plus 0 6.268px 14.572px -3.572px */ /* What: Directly Eased Shadow. Why: A shadow spread is a heavy paint property, but it changes once per drag, so it repaints once rather than per frame. How: This eases the shadow itself instead of cross-fading layers. */
 	padding-top   : 0;
+	transition    : background var( --dur-tra-bas ) var( --mot-dec-eas ), border-radius var( --dur-tra-bas ) var( --mot-dec-eas ), box-shadow var( --dur-tra-bas ) var( --mot-dec-eas ); /* Duration Transition Base ~= 157.8ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Today Group Section And Dragged Today Group Section. Why: Someone who asked for less motion shouldn't see the drag lift fade in or out. How: This applies only when the reduced-motion preference is set. */
+
+
+	.todGroSec,
+	.groDraDiv > .todGroSec[data-item-drag-active] { /* What: Still Today Group Section And Dragged Today Group Section. Why: The lift should land and lift off at once. How: This turns both transitions off. */
+
+
+		transition : none;
+
+
+	}
 
 
 }
