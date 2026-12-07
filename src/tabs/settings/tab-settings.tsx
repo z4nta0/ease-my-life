@@ -942,11 +942,11 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 
-		if ( bytCouNum < 1024 ) return bytCouNum + ' B'; // What: Byte Unit Branch. Why: A very small size reads most naturally in plain bytes. How: This returns bytCouNum suffixed with ' B' whenever it is under 1,024.
+		if ( bytCouNum < 1024 ) return bytCouNum.toLocaleString( 'en-US' ) + ' B'; // What: Byte Unit Branch. Why: A very small size reads most naturally in plain bytes. How: This returns bytCouNum suffixed with ' B' whenever it is under 1,024.
 
 
 
-		if ( bytCouNum < 1024 * 1024 ) return ( bytCouNum / 1024 ).toFixed( 0 ) + ' KB'; // What: Kilobyte Unit Branch. Why: A size under 1 MB reads most naturally in whole kilobytes. How: This divides bytCouNum by 1,024, rounds to a whole number, and suffixes it with ' KB'.
+		if ( bytCouNum < 1024 * 1024 ) return Math.round( bytCouNum / 1024 ).toLocaleString( 'en-US' ) + ' KB'; // What: Kilobyte Unit Branch. Why: A size under 1 MB reads most naturally in whole kilobytes. How: This divides bytCouNum by 1,024, rounds to a whole number, and suffixes it with ' KB'.
 
 
 
@@ -1257,7 +1257,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 		});
 
-		annStaFun( `Backup exported, including ${ entCouNum } history ${ entCouNum === 1 ? 'entry' : 'entries' }.`, { assBoo : true } ); // What: Export Announce Call. Why: A screen-reader user needs to hear the export actually happened, including how much history it carried. How: This announces the entry count assertively, pluralized correctly for exactly 1 entry. // Announce before firing the download, assertively, so the speech is already under way when the link is clicked. The file is fully built by this point, so "exported" is true when it is said.
+		annStaFun( `Backup exported, including ${ entCouNum.toLocaleString( 'en-US' ) } history ${ entCouNum === 1 ? 'entry' : 'entries' }.`, { assBoo : true } ); // What: Export Announce Call. Why: A screen-reader user needs to hear the export actually happened, including how much history it carried. How: This announces the entry count assertively, pluralized correctly for exactly 1 entry. // Announce before firing the download, assertively, so the speech is already under way when the link is clicked. The file is fully built by this point, so "exported" is true when it is said.
 
 		// #endregion Export Report
 
@@ -2554,7 +2554,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 									<span className={ cssModObj.setNamSpa }>Export a backup</span>{ /* What: Settings Name Span Element. Why: Each row names itself with this span. How: This renders the fixed label "Export a backup". */ }
 
-									<span className={ cssModObj.setSubSpa }>Downloads a JSON file of everything. This includes <strong>{ picCouNum }</strong> pickers, <strong>{ iteCouNum }</strong> items, <strong>{ remCouNum }</strong> reminders, and <strong>all app settings</strong>.</span>{ /* What: Settings Sub Span Element. Why: The row's own description should say what a backup would include right now. How: This renders the fixed description, inlining the live picCouNum/iteCouNum/remCouNum counts. */ }
+									<span className={ cssModObj.setSubSpa }>Downloads a JSON file of everything. This includes <strong>{ picCouNum.toLocaleString( 'en-US' ) }</strong> pickers, <strong>{ iteCouNum.toLocaleString( 'en-US' ) }</strong> items, <strong>{ remCouNum.toLocaleString( 'en-US' ) }</strong> reminders, and <strong>all app settings</strong>.</span>{ /* What: Settings Sub Span Element. Why: The row's own description should say what a backup would include right now. How: This renders the fixed description, inlining the live picCouNum/iteCouNum/remCouNum counts. */ }
 
 									{ expMesObj && ( // What: Export Message Check. Why: A message should only exist right after an actual export just happened. How: This renders the message span only while expMesObj holds a value.
 
@@ -2565,7 +2565,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 											className={ cssModObj.setMesSpa }
 
 											data-message-ok-active
-										>Backup exported, including <strong>{ expMesObj.entNum }</strong> history { expMesObj.entNum === 1 ? 'entry' : 'entries' }.</span> // What: Settings Message Span Element. Why: This is the actual confirmation text from the last export. How: This renders expMesObj's own entries count, pluralized correctly for exactly 1 entry.
+										>Backup exported, including <strong>{ expMesObj.entNum.toLocaleString( 'en-US' ) }</strong> history { expMesObj.entNum === 1 ? 'entry' : 'entries' }.</span> // What: Settings Message Span Element. Why: This is the actual confirmation text from the last export. How: This renders expMesObj's own entries count, pluralized correctly for exactly 1 entry.
 
 
 									) }

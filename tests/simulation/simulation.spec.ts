@@ -707,7 +707,7 @@ test( 'simulated days follow the scheduling rules', async ( { page : curPagObj }
 		const souTexArr = await curPagObj.locator( '[data-element-name-hook~="souBreDiv"] [class*="legValSpa"]' ).allInnerTexts(); // What: Source Text Array. Why: The breakdown shows each source's count. How: This reads them in order.
 
 
-		if ( souTexArr.map( Number ).join() !== expStaObj.souCouArr.join() ) issMesArr.push( `stats ${ ranLabStr } sources: shown ${ souTexArr }, expected ${ expStaObj.souCouArr }` ); // What: Source Report. Why: A wrong count is a failure. How: This reports it.
+		if ( souTexArr.join( '|' ) !== expStaObj.souCouArr.map( ( souCouNum ) => souCouNum.toLocaleString( 'en-US' ) ).join( '|' ) ) issMesArr.push( `stats ${ ranLabStr } sources: shown ${ souTexArr }, expected ${ expStaObj.souCouArr }` ); // What: Source Report. Why: A wrong count is a failure. How: This reports it.
 
 
 

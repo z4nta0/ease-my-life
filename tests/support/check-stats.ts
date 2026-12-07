@@ -225,19 +225,19 @@ const expStaFun = ( staAppObj : StaAppTyp, todIsoStr : string, ranDayNum : numbe
 	return { // What: Expected Figures Return. Why: Each figure is compared as the tab's text. How: This formats every figure.
 
 
-		conCycStr : String( conRowArr.length ),                                                      // What: Conditional Cycles String. Why: Every row is a cycle. How: This is the row count.
-		conFirStr : String( conFirNum ),                                                             // What: Conditional Fired String. Why: Triggered rows are fires. How: This is their count.
+		conCycStr : conRowArr.length.toLocaleString( 'en-US' ),                                      // What: Conditional Cycles String. Why: Every row is a cycle. How: This is the row count.
+		conFirStr : conFirNum.toLocaleString( 'en-US' ),                                             // What: Conditional Fired String. Why: Triggered rows are fires. How: This is their count.
 		conRatStr : `${ conRowArr.length ? Math.round( conFirNum / conRowArr.length * 100 ) : 0 }%`, // What: Conditional Rate String. Why: The fire rate is fires over cycles. How: This is the rounded percent.
-		remActStr : String( remDayMap.size ),                                                        // What: Reminder Active String. Why: Active days have a completion. How: This is the day count.
+		remActStr : remDayMap.size.toLocaleString( 'en-US' ),                                        // What: Reminder Active String. Why: Active days have a completion. How: This is the day count.
 		remBusStr : String( Math.max( 0, ...remDayMap.values() ) ),                                  // What: Reminder Busiest String. Why: The busiest day has the most completions. How: This is the largest day count.
-		remDonStr : String( remRowArr.length ),                                                      // What: Reminder Done String. Why: Every completion counts. How: This is the row count.
-		staDonStr : String( totDonNum ),                                                             // What: Stats Done String. Why: Items done counts done rows. How: This is that count.
+		remDonStr : remRowArr.length.toLocaleString( 'en-US' ),                                      // What: Reminder Done String. Why: Every completion counts. How: This is the row count.
+		staDonStr : totDonNum.toLocaleString( 'en-US' ),                                             // What: Stats Done String. Why: Items done counts done rows. How: This is that count.
 		staRatStr : `${ Math.round( totDonNum / Math.max( 1, picRowArr.length ) * 100 ) }%`,         // What: Stats Rate String. Why: The completion rate is done over all rows. How: This is the rounded percent.
-		staStkStr : String( stkDayNum ),                                                             // What: Stats Streak String. Why: The streak is the run of active days. How: This is the walked count.
+		staStkStr : stkDayNum.toLocaleString( 'en-US' ),                                             // What: Stats Streak String. Why: The streak is the run of active days. How: This is the walked count.
 
-		mosPicArr : [ ...iteCouMap.values() ].filter( ( couEntObj ) => couEntObj.couNum > 0 ).sort( ( oneEntObj, twoEntObj ) => twoEntObj.couNum - oneEntObj.couNum ).slice( 0, 5 ).map( ( couEntObj ) => `${ couEntObj.namStr } ${ couEntObj.couNum }` ), // What: Most Picked Array. Why: The card lists the five most picked items, ties in first-seen order. How: This sorts the counts stably and keeps the top five.
-		souCouArr : [ 'auto', 'reroll', 'manual' ].map( ( souKeyStr ) => picRowArr.filter( ( logRowObj ) => logRowObj.source === souKeyStr ).length ),                                                                                                     // What: Source Count Array. Why: The breakdown counts rows by source. How: This counts auto, re-rolled, and hand-picked rows.
-		staFulStr : String( [ ...dayAggMap.values() ].filter( ( dayAggObj ) => dayAggObj.totNum > 0 && dayAggObj.donNum === dayAggObj.totNum ).length )                                                                                                    // What: Stats Full String. Why: A full day has every row done. How: This counts them.
+		mosPicArr : [ ...iteCouMap.values() ].filter( ( couEntObj ) => couEntObj.couNum > 0 ).sort( ( oneEntObj, twoEntObj ) => twoEntObj.couNum - oneEntObj.couNum ).slice( 0, 5 ).map( ( couEntObj ) => `${ couEntObj.namStr } ${ couEntObj.couNum.toLocaleString( 'en-US' ) }` ), // What: Most Picked Array. Why: The card lists the five most picked items, ties in first-seen order. How: This sorts the counts stably and keeps the top five.
+		souCouArr : [ 'auto', 'reroll', 'manual' ].map( ( souKeyStr ) => picRowArr.filter( ( logRowObj ) => logRowObj.source === souKeyStr ).length ),                                                                                                                               // What: Source Count Array. Why: The breakdown counts rows by source. How: This counts auto, re-rolled, and hand-picked rows.
+		staFulStr : [ ...dayAggMap.values() ].filter( ( dayAggObj ) => dayAggObj.totNum > 0 && dayAggObj.donNum === dayAggObj.totNum ).length.toLocaleString( 'en-US' )                                                                                                              // What: Stats Full String. Why: A full day has every row done. How: This counts them.
 
 
 	};

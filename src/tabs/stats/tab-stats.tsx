@@ -524,7 +524,7 @@ function BreBarCom ( { 'data-element-name-hook' : hooNamStr, empMesStr, kicTexSt
 									width      : `${ ( segCurObj.couNum / totCouNum ) * 100 }%`
 								}}
 
-								title={ `${ segCurObj.labStr }: ${ segCurObj.couNum }` }
+								title={ `${ segCurObj.labStr }: ${ segCurObj.couNum.toLocaleString( 'en-US' ) }` }
 							/> // What: Bar Segment Span Element. Why: Each stacked segment needs its own width, color, and a hover tooltip with the raw count. How: This is sized to the segment's own share of totCouNum and colored via its own colStr.
 
 
@@ -555,7 +555,7 @@ function BreBarCom ( { 'data-element-name-hook' : hooNamStr, empMesStr, kicTexSt
 
 								<span className={ cssModObj.legLabSpa }>{ segCurObj.labStr }</span>{ /* What: Legend Label Span Element. Why: The legend row needs the segment's own name. How: This renders segCurObj.labStr. */ }
 
-								<span className={ cssModObj.legValSpa }>{ segCurObj.couNum }</span>{ /* What: Legend Value Span Element. Why: The legend row needs the segment's own raw count. How: This renders segCurObj.couNum. */ }
+								<span className={ cssModObj.legValSpa }>{ segCurObj.couNum.toLocaleString( 'en-US' ) }</span>{ /* What: Legend Value Span Element. Why: The legend row needs the segment's own raw count. How: This renders segCurObj.couNum. */ }
 
 								<span className={ cssModObj.legPerSpa }>{ totCouNum ? Math.round( ( segCurObj.couNum / totCouNum ) * 100 ) : 0 }%</span>{ /* What: Legend Percent Span Element. Why: The legend row needs the segment's own share of the total. How: This computes segCurObj.couNum as a percentage of totCouNum, guarding against a zero totCouNum. */ }
 
@@ -710,7 +710,7 @@ function PagNavCom ( { alwShoBoo = false, curPagNum, onChange, pagSizNum, totIte
 
 
 			<span className={ cssModObj.pagRanSpa }>{ /* What: Pager Range Span Element. Why: The pager needs one combined "1-10 of N items" readout. How: This renders staIteNum, an en dash, endIteNum, "of", totIteNum, and the optional unit word. */ }
-				{ staIteNum }–{ endIteNum } <span className={ cssModObj.pagJoiSpa }>of</span> { totIteNum }{ uniWorStr ? ` ${ uniWorStr }` : '' }{ /* What: Range Readout Expression. Why: The pager reads as one line of text. How: This joins the start, end, total, and optional unit word. */ }
+				{ staIteNum.toLocaleString( 'en-US' ) }–{ endIteNum.toLocaleString( 'en-US' ) } <span className={ cssModObj.pagJoiSpa }>of</span> { totIteNum.toLocaleString( 'en-US' ) }{ uniWorStr ? ` ${ uniWorStr }` : '' }{ /* What: Range Readout Expression. Why: The pager reads as one line of text. How: This joins the start, end, total, and optional unit word. */ }
 			</span>
 
 			<div className={ cssModObj.pagArrDiv }>{ /* What: Pager Arrows Div Element. Why: The previous/next controls are grouped together for layout. How: This renders the two arrow buttons side by side. */ }
@@ -819,7 +819,7 @@ function RanCarCom ( { 'data-element-name-hook' : hooNamStr, empMesStr, kicTexSt
 
 							<span>{ iteCurObj.namStr }</span>{ /* What: Item Name Span Element. Why: The row needs its own visible item name. How: This renders iteCurObj.namStr. */ }
 
-							<span className={ cssModObj.ranNumSpa }>{ iteCurObj.couNum }</span>{ /* What: Rank Number Span Element. Why: The row needs its own visible pick count. How: This renders iteCurObj.couNum. */ }
+							<span className={ cssModObj.ranNumSpa }>{ iteCurObj.couNum.toLocaleString( 'en-US' ) }</span>{ /* What: Rank Number Span Element. Why: The row needs its own visible pick count. How: This renders iteCurObj.couNum. */ }
 
 
 						</li>
@@ -3378,7 +3378,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 									>{ /* What: Card Surface Component. Why: Every headline number shares the same card chrome. How: This wraps the "triggered" total. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
-										<div className={ cssModObj.staNumDiv }>{ conTotObj.firNum }</div>{ /* What: Stat Number Div Element. Why: The headline card needs its own large number. How: This renders conTotObj.firNum. */ }
+										<div className={ cssModObj.staNumDiv }>{ conTotObj.firNum.toLocaleString( 'en-US' ) }</div>{ /* What: Stat Number Div Element. Why: The headline card needs its own large number. How: This renders conTotObj.firNum. */ }
 
 										<div className={ cssModObj.staLabDiv }>triggered</div>{ /* What: Stat Label Div Element. Why: The headline number needs its own caption beneath it. How: This renders the literal word "triggered". */ }
 
@@ -3394,7 +3394,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 									>{ /* What: Card Surface Component. Why: Every headline number shares the same card chrome. How: This wraps the "cycles" total. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
-										<div className={ cssModObj.staNumDiv }>{ conTotObj.totNum }</div>{ /* What: Stat Number Div Element. Why: The headline card needs its own large number. How: This renders conTotObj.totNum. */ }
+										<div className={ cssModObj.staNumDiv }>{ conTotObj.totNum.toLocaleString( 'en-US' ) }</div>{ /* What: Stat Number Div Element. Why: The headline card needs its own large number. How: This renders conTotObj.totNum. */ }
 
 										<div className={ cssModObj.staLabDiv }>cycles</div>{ /* What: Stat Label Div Element. Why: The headline number needs its own caption beneath it. How: This renders the literal word "cycles". */ }
 
@@ -3595,7 +3595,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 																	<span className={ cssModObj.ranPerSpa }>{ conRowObj.ratNum == null ? '—' : conRowObj.ratNum + '%' }</span>{ /* What: Rank Percent Span Element. Why: The rate metric's own headline value is a percentage, or a placeholder glyph when there's no rate at all. How: This renders conRowObj.ratNum as a percentage, or the em-dash placeholder when it's null. */ }
 
-																	<span className={ cssModObj.ranFraSpa }>{ conRowObj.firNum } / { conRowObj.totNum }</span>{ /* What: Rank Fraction Span Element. Why: The rate metric's own supporting detail is the raw fired/total fraction. How: This renders conRowObj.firNum and conRowObj.totNum joined by a slash. */ }
+																	<span className={ cssModObj.ranFraSpa }>{ conRowObj.firNum.toLocaleString( 'en-US' ) } / { conRowObj.totNum.toLocaleString( 'en-US' ) }</span>{ /* What: Rank Fraction Span Element. Why: The rate metric's own supporting detail is the raw fired/total fraction. How: This renders conRowObj.firNum and conRowObj.totNum joined by a slash. */ }
 
 
 																</span>
@@ -3603,9 +3603,9 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 															) }
 
-															{ conMetStr === 'triggers' && <span className={ cssModObj.metNumSpa }>{ conRowObj.firNum }</span> }{ /* What: Triggers Value Check. Why: The triggers metric shows a single raw count. How: This renders conRowObj.firNum only while conMetStr is 'triggers'. */ }
+															{ conMetStr === 'triggers' && <span className={ cssModObj.metNumSpa }>{ conRowObj.firNum.toLocaleString( 'en-US' ) }</span> }{ /* What: Triggers Value Check. Why: The triggers metric shows a single raw count. How: This renders conRowObj.firNum only while conMetStr is 'triggers'. */ }
 
-															{ conMetStr === 'cycles' && <span className={ cssModObj.metNumSpa }>{ conRowObj.totNum }</span> }{ /* What: Cycles Value Check. Why: The cycles metric shows a single raw count. How: This renders conRowObj.totNum only while conMetStr is 'cycles'. */ }
+															{ conMetStr === 'cycles' && <span className={ cssModObj.metNumSpa }>{ conRowObj.totNum.toLocaleString( 'en-US' ) }</span> }{ /* What: Cycles Value Check. Why: The cycles metric shows a single raw count. How: This renders conRowObj.totNum only while conMetStr is 'cycles'. */ }
 
 															{ conMetStr === 'interval' && ( conRowObj.intNum != null ? ( // What: Interval Value Check. Why: The interval metric's own value/placeholder display only belongs on this one metric. How: This renders it only while conMetStr is 'interval'.
 
@@ -3700,7 +3700,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 									>{ /* What: Card Surface Component. Why: Every headline number shares the same card chrome. How: This wraps the "completed" total. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
-										<div className={ cssModObj.staNumDiv }>{ totDonNum }</div>{ /* What: Stat Number Div Element. Why: The headline card needs its own large number. How: This renders totDonNum. */ }
+										<div className={ cssModObj.staNumDiv }>{ totDonNum.toLocaleString( 'en-US' ) }</div>{ /* What: Stat Number Div Element. Why: The headline card needs its own large number. How: This renders totDonNum. */ }
 
 										<div className={ cssModObj.staLabDiv }>completed</div>{ /* What: Stat Label Div Element. Why: The headline number needs its own caption beneath it. How: This renders the literal word "completed". */ }
 
@@ -3732,7 +3732,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 									>{ /* What: Card Surface Component. Why: Every headline number shares the same card chrome. How: This wraps the "active days" total. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
-										<div className={ cssModObj.staNumDiv }>{ actDayNum }</div>{ /* What: Stat Number Div Element. Why: The headline card needs its own large number. How: This renders actDayNum. */ }
+										<div className={ cssModObj.staNumDiv }>{ actDayNum.toLocaleString( 'en-US' ) }</div>{ /* What: Stat Number Div Element. Why: The headline card needs its own large number. How: This renders actDayNum. */ }
 
 										<div className={ cssModObj.staLabDiv }>active days</div>{ /* What: Stat Label Div Element. Why: The headline number needs its own caption beneath it. How: This renders the literal words "active days". */ }
 
@@ -3773,7 +3773,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 									>{ /* What: Card Surface Component. Why: Every headline number shares the same card chrome. How: This wraps the "day streak" total, tagged with data-picker-scope-active so help mode can tell the two scopes apart. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
-										<div className={ cssModObj.staNumDiv }>{ stkDayNum }</div>{ /* What: Stat Number Div Element. Why: The headline card needs its own large number. How: This renders stkDayNum. */ }
+										<div className={ cssModObj.staNumDiv }>{ stkDayNum.toLocaleString( 'en-US' ) }</div>{ /* What: Stat Number Div Element. Why: The headline card needs its own large number. How: This renders stkDayNum. */ }
 
 										<div className={ cssModObj.staLabDiv }>day streak</div>{ /* What: Stat Label Div Element. Why: The headline number needs its own caption beneath it. How: This renders the literal words "day streak". */ }
 
@@ -3799,9 +3799,9 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 									>{ /* What: Card Surface Component. Why: Every headline number shares the same card chrome. How: This wraps the "full days" total, tagged with data-picker-scope-active so help mode can tell the two scopes apart. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
-										<div className={ cssModObj.staNumDiv }>{ fulDayNum }</div>{ /* What: Stat Number Div Element. Why: The headline card needs its own large number. How: This renders fulDayNum. */ }
+										<div className={ cssModObj.staNumDiv }>{ fulDayNum.toLocaleString( 'en-US' ) }</div>{ /* What: Stat Number Div Element. Why: The headline card needs its own large number. How: This renders fulDayNum. */ }
 
-										<div className={ cssModObj.staLabDiv }>full days · { actDayNum }</div>{ /* What: Stat Label Div Element. Why: The headline number needs its own caption beneath it, plus its own denominator for context. How: This renders the literal words "full days" followed by actDayNum. */ }
+										<div className={ cssModObj.staLabDiv }>full days · { actDayNum.toLocaleString( 'en-US' ) }</div>{ /* What: Stat Label Div Element. Why: The headline number needs its own caption beneath it, plus its own denominator for context. How: This renders the literal words "full days" followed by actDayNum. */ }
 
 
 									</CarSurCom>
@@ -3816,7 +3816,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 									>{ /* What: Card Surface Component. Why: Every headline number shares the same card chrome. How: This wraps the "items done" total, tagged with data-picker-scope-active so help mode can tell the two scopes apart. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
-										<div className={ cssModObj.staNumDiv }>{ totDonNum }</div>{ /* What: Stat Number Div Element. Why: The headline card needs its own large number. How: This renders totDonNum. */ }
+										<div className={ cssModObj.staNumDiv }>{ totDonNum.toLocaleString( 'en-US' ) }</div>{ /* What: Stat Number Div Element. Why: The headline card needs its own large number. How: This renders totDonNum. */ }
 
 										<div className={ cssModObj.staLabDiv }>items done</div>{ /* What: Stat Label Div Element. Why: The headline number needs its own caption beneath it. How: This renders the literal words "items done". */ }
 
@@ -4145,7 +4145,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 								<div className={ cssModObj.sumNumDiv }>{ /* What: Summary Numbers Div Element. Why: The two inline headline stats sit side by side. How: This wraps the two sumStaSpa spans. */ }
 
 
-									<span className={ cssModObj.sumStaSpa }><strong className={ cssModObj.staNumStr }>{ conTotObj.firNum }</strong>&nbsp;triggered</span>{ /* What: Summary Stat Span Element. Why: The summary needs one inline "N triggered" readout. How: This renders conTotObj.firNum in bold, followed by the word "triggered". */ }
+									<span className={ cssModObj.sumStaSpa }><strong className={ cssModObj.staNumStr }>{ conTotObj.firNum.toLocaleString( 'en-US' ) }</strong>&nbsp;triggered</span>{ /* What: Summary Stat Span Element. Why: The summary needs one inline "N triggered" readout. How: This renders conTotObj.firNum in bold, followed by the word "triggered". */ }
 
 									<span className={ cssModObj.sumStaSpa }><strong className={ cssModObj.staNumStr }>{ conTotObj.ratNum }%</strong>&nbsp;fire rate</span>{ /* What: Summary Stat Span Element. Why: The summary needs one inline "N% fire rate" readout. How: This renders conTotObj.ratNum in bold as a percentage, followed by "fire rate". */ }
 
@@ -4190,7 +4190,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 												<span className={ cssModObj.kinTagSpa }>{ ( conRowObj.modStr || '' ).replace( '-', '‑' ) }</span>{ /* What: Kind Tag Span Element. Why: Every row needs its own small mode label. How: This renders the conditional's own mode, with a non-breaking hyphen swapped in for a literal hyphen. */ }
 
-												<span className={ cssModObj.sumFraSpa }>{ conRowObj.firNum } / { conRowObj.totNum }</span>{ /* What: Summary Fraction Span Element. Why: The summary needs its own raw fired/total fraction. How: This renders conRowObj.firNum and conRowObj.totNum joined by a slash. */ }
+												<span className={ cssModObj.sumFraSpa }>{ conRowObj.firNum.toLocaleString( 'en-US' ) } / { conRowObj.totNum.toLocaleString( 'en-US' ) }</span>{ /* What: Summary Fraction Span Element. Why: The summary needs its own raw fired/total fraction. How: This renders conRowObj.firNum and conRowObj.totNum joined by a slash. */ }
 
 												<span className={ cssModObj.sumRatSpa }>{ conRowObj.ratNum == null ? '—' : conRowObj.ratNum + '%' }</span>{ /* What: Summary Rate Span Element. Why: The summary needs its own rate percentage, or a placeholder glyph when there's no rate at all. How: This renders conRowObj.ratNum as a percentage, or the em-dash placeholder when it's null. */ }
 
@@ -4361,7 +4361,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 														) : ( // What: Count Value Branch. Why: "Completions" and "Skipped" rows show a total. How: This renders the else branch, taken for every non-"Recent" pill.
 
 
-															<span className={ cssModObj.metNumSpa }>{ remRowObj.couNum }</span> // What: Metric Number Span Element. Why: A grouped row shows its own total. How: This renders couNum.
+															<span className={ cssModObj.metNumSpa }>{ remRowObj.couNum.toLocaleString( 'en-US' ) }</span> // What: Metric Number Span Element. Why: A grouped row shows its own total. How: This renders couNum.
 
 
 														) }
@@ -4432,7 +4432,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 								<div className={ cssModObj.sumNumDiv }>{ /* What: Summary Numbers Div Element. Why: The two inline headline stats sit side by side. How: This wraps the two sumStaSpa spans. */ }
 
 
-									<span className={ cssModObj.sumStaSpa }><strong className={ cssModObj.staNumStr }>{ remRowArr.length }</strong>&nbsp;{ ranValStr === 'all' ? 'all time' : 'in range' }</span>{ /* What: Summary Stat Span Element. Why: The summary needs one inline total readout, phrased for the active range. How: This renders remRowArr.length in bold, followed by "all time" or "in range". */ }
+									<span className={ cssModObj.sumStaSpa }><strong className={ cssModObj.staNumStr }>{ remRowArr.length.toLocaleString( 'en-US' ) }</strong>&nbsp;{ ranValStr === 'all' ? 'all time' : 'in range' }</span>{ /* What: Summary Stat Span Element. Why: The summary needs one inline total readout, phrased for the active range. How: This renders remRowArr.length in bold, followed by "all time" or "in range". */ }
 
 									<span className={ cssModObj.sumStaSpa }><strong className={ cssModObj.staNumStr }>{ remWeeNum }</strong>&nbsp;this week</span>{ /* What: Summary Stat Span Element. Why: The summary needs one inline "N this week" readout. How: This renders remWeeNum in bold, followed by "this week". */ }
 
@@ -4899,7 +4899,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 															<span className={ cssModObj.ranPerSpa }>{ denValNum ? Math.round( ( iteCurObj.couNum / denValNum ) * 100 ) : 0 }%</span>{ /* What: Rank Percent Span Element. Why: The "Count" metric's own headline value is a percentage of the active denominator. How: This divides iteCurObj.couNum by denValNum, guarding against a zero denominator. */ }
 
-															<span className={ cssModObj.ranFraSpa }>{ iteCurObj.couNum } / { denValNum }</span>{ /* What: Rank Fraction Span Element. Why: The "Count" metric's own supporting detail is the raw picks/denominator fraction. How: This renders iteCurObj.couNum and denValNum joined by a slash. */ }
+															<span className={ cssModObj.ranFraSpa }>{ iteCurObj.couNum.toLocaleString( 'en-US' ) } / { denValNum.toLocaleString( 'en-US' ) }</span>{ /* What: Rank Fraction Span Element. Why: The "Count" metric's own supporting detail is the raw picks/denominator fraction. How: This renders iteCurObj.couNum and denValNum joined by a slash. */ }
 
 
 														</span>

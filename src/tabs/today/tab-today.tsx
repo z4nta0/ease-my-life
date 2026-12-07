@@ -3801,7 +3801,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 
-									<span className={ cssModObj.stkCouSpa }>{ staAppObj.streak }-day streak</span>{ /* What: Streak Count Span Element. Why: The streak count needs its own plain text alongside the flame icon. How: This renders staAppObj.streak interpolated into the fixed phrase. */ }
+									<span className={ cssModObj.stkCouSpa }>{ staAppObj.streak.toLocaleString( 'en-US' ) }-day streak</span>{ /* What: Streak Count Span Element. Why: The streak count needs its own plain text alongside the flame icon. How: This renders staAppObj.streak interpolated into the fixed phrase. */ }
 
 
 								</div>
