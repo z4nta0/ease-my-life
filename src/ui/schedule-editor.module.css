@@ -310,7 +310,7 @@
 
 }
 
-.datInlInp { /* What: Date Inline Input. Why: Clicking the link swaps it for a small date input that should sit in the sentence like the link did. How: This styles a compact mono field aligned to the text's baseline. */
+.datInlInp { /* What: Date Inline Input. Why: Clicking the link swaps it for a small date input that should sit in the sentence like the link did. How: This styles a compact mono field aligned to the text's baseline, and eases its focus border color. */
 
 
 	background     : var( --bac-pag-col );                            /* Background Page Color = oklch( 0.985 0.003 240 ) */
@@ -320,6 +320,7 @@
 	font-family    : var( --fon-fam-sec );                            /* Font Family Secondary = 'Geist Mono', ui-monospace, SFMono-Regular, monospace */
 	font-size      : var( --fon-siz-bas );                            /* Font Size Base = 11px */
 	padding        : var( --spa-ver-m07 ) var( --spa-hor-m03 );       /* Spacing Vertical Base Minus 7 ~= 2.035px, Spacing Horizontal Base Minus 3 ~= 6.268px */
+	transition     : border-color var( --dur-tra-m01 ) var( --mot-sta-eas ); /* Duration Transition Base Minus 1 ~= 119.2ms, Motion Standard Easing = ease */
 	vertical-align : baseline;
 
 
@@ -350,6 +351,13 @@
 
 
 		animation : none;
+
+
+	}
+	.datInlInp { /* What: Still Date Inline Input. Why: The focus border color should simply switch. How: This turns its transition off. */
+
+
+		transition : none;
 
 
 	}

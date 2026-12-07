@@ -657,7 +657,7 @@
 
 /* #region pooRowDiv */
 
-.pooRowDiv { /* What: Pool Row Div. Why: Each item is one row: name, meta, and three buttons. How: This lays them out on a five-column grid, divided from the next row. */
+.pooRowDiv { /* What: Pool Row Div. Why: Each item is one row: name, meta, and three buttons. How: This lays them out on a five-column grid, divided from the next row, and eases the fade of an inactive or ineligible row. */
 
 
 	align-items           : center;
@@ -666,6 +666,7 @@
 	gap                   : var( --spa-ver-bas ) var( --spa-hor-bas );       /* Spacing Vertical Base ~= 14.572px, Spacing Horizontal Base ~= 14.572px */
 	grid-template-columns : 1fr auto auto auto auto;
 	padding               : var( --spa-ver-p01 ) var( --spa-hor-bas );       /* Spacing Vertical Base Plus 1 ~= 19.304px, Spacing Horizontal Base ~= 14.572px */
+	transition            : opacity var( --dur-tra-p01 ) var( --mot-sta-eas ); /* Duration Transition Base Plus 1 ~= 209.1ms, Motion Standard Easing = ease */
 
 
 }
@@ -713,7 +714,7 @@
 .pooRowDiv--insert { /* What: Pool Row Div Insert. Why: A just-saved item glides into place at the bottom of the pool. How: This plays the insert, cleared by the row's own animationend handler. */
 
 
-	animation : pooRowDivInsertFadeIn var( --dur-ani-p02 ) var( --mot-ove-eas ) both; /* Duration Animation Base Plus 2 ~= 277.0ms, Motion Overshoot Easing = cubic-bezier( .34, 1.2, .5, 1 ) */
+	animation : pooRowDivInsertFadeIn var( --dur-ani-p02 ) var( --mot-ove-eas ) backwards; /* Duration Animation Base Plus 2 ~= 277.0ms, Motion Overshoot Easing = cubic-bezier( .34, 1.2, .5, 1 ) */ /* What: Backwards Fill. Why: A fill that held the last frame would hold its full opacity and keep an inactive or ineligible row's dim from showing. How: The row holds the first frame only while it waits to start, and its own styles, which match the last frame, take over once it ends. */
 
 
 }
@@ -725,9 +726,16 @@
 
 
 }
-@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Pool Row Div Insert And Pool Row Div Removing. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Pool Row Div. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
 
 
+	.pooRowDiv { /* What: Still Pool Row Div. Why: The dim should simply switch. How: This turns the row's transition off. */
+
+
+		transition : none;
+
+
+	}
 	.pooRowDiv--insert,
 	.pooRowDiv--removing { /* What: Instant Pool Row Div Insert And Pool Row Div Removing. Why: The row should arrive and leave at once, while still ending the animations its handler waits on. How: This shortens both to .01ms. */
 
