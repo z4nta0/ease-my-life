@@ -190,6 +190,16 @@ test( 'two devices sign in to one paid account and sync each other', async ( { b
 
 
 
+	// #region Sync Result Handoff
+
+	await expect( onePagObj.locator( '.livRegDiv' ) ).toHaveText( /^Synced at / ); // What: Result Announcement Assertion. Why: The sentence after "Sync now" has to reach screen readers through the live region. How: This checks the shared region holds the "Synced at" sentence.
+
+	await expect( onePagObj.locator( '[data-element-name-hook~="accNowBut"]' ) ).toBeFocused(); // What: Button Focus Assertion. Why: The button disabled while syncing, and the press held focus, so focus must be back on it. How: This checks "Sync now" holds focus.
+
+	// #endregion Sync Result Handoff
+
+
+
 	expect( [ ...oneErrArr, ...twoErrArr ], [ ...oneErrArr, ...twoErrArr ].join( '\n' ) ).toEqual( [] ); // What: Error Assertion. Why: A flow that logged an error failed even if it finished. How: This expects no errors on either device.
 
 

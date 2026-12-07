@@ -179,6 +179,10 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 	const buySynFun = () => { // What: Buy Sync Function. Why: The "Unlock sync" button starts the purchase. How: This marks the button busy and starts the checkout, clearing the mark if it fails to open.
 
 
+		buyFocRef.current = document.activeElement === buyButRef.current; // What: Buy Focus Record. Why: The button disables while the checkout opens, which drops focus, so a press that held it must give it back. How: This records whether the button held focus when pressed.
+
+
+
 		setBuyActBoo( true ); // What: Busy Mark. Why: A second click mustn't open a second checkout. How: This disables the button.
 
 		void accSynObj.buySynFun().finally( () => setBuyActBoo( false ) ); // What: Checkout Start Call. Why: The checkout opens on Polar's page, or fails with a message. How: This starts it and clears the mark once it settles.
@@ -253,6 +257,75 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 	}, [ accSynObj.accLoaBoo, hasUsrBoo ] ); // What: Effect Dependency Array. Why: This effect must check again whenever the account finishes loading or someone signs in or out. How: accLoaBoo and hasUsrBoo are the two values it compares.
 
 	// #endregion Account Change Focus
+
+
+
+	// #region Button Result Handoff
+
+	const buyButRef = React.useRef< HTMLButtonElement | null >( null );                       // What: Buy Button Reference. Why: "Unlock sync" must get focus back once it re-enables. How: This is attached to that button.
+	const buyFocRef = React.useRef( false );                                                  // What: Buy Focus Reference. Why: Only a press that held focus gives it back. How: This holds whether "Unlock sync" held focus when pressed.
+	const nowButRef = React.useRef< HTMLButtonElement | null >( null );                       // What: Now Button Reference. Why: "Sync now" must get focus back once it re-enables. How: This is attached to that button.
+	const nowPenRef = React.useRef< { focBoo : boolean, seeBoo : boolean } | null >( null );  // What: Now Pending Reference. Why: The result is announced only for a sync a person asked for, not for each background one. How: This holds whether "Sync now" held focus when pressed and whether the run has been seen, or null when none was asked for.
+
+	const nowFun = () => { // What: Now Function. Why: "Sync now" starts a sync a person asked for, whose result must be announced and whose button must get focus back. How: This records the press, then runs the sync.
+
+
+		nowPenRef.current = { focBoo : document.activeElement === nowButRef.current, seeBoo : false }; // What: Press Record. Why: The effect below needs to know a sync was asked for and whether the button held focus. How: This stores both.
+
+
+
+		accSynObj.synNowFun(); // What: Sync Call. Why: The press syncs at once. How: This runs one.
+
+
+	};
+
+
+
+	React.useEffect( () => { // What: Buy Focus Effect. Why: "Unlock sync" disables while the checkout opens, and a press that held focus must find it back on the button. How: This focuses the button once it re-enables.
+
+
+		if ( buyActBoo || !buyFocRef.current ) return; // What: Not Ready Guard. Why: Only a finished press that held focus hands it back. How: This returns while the checkout is opening or when focus was elsewhere.
+
+
+
+		buyFocRef.current = false; // What: Focus Record Clear. Why: One press hands focus back once. How: This clears the record.
+
+		buyButRef.current?.focus( { preventScroll : true } ); // What: Button Focus Call. Why: The button re-enabled and the person was on it. How: This focuses it.
+
+
+	}, [ buyActBoo ] ); // What: Effect Dependency Array. Why: This effect must check again when the checkout finishes opening. How: buyActBoo changes when the button disables and re-enables.
+
+
+
+	React.useEffect( () => { // What: Sync Result Effect. Why: A sync a person asked for ends in a sentence that screen readers must hear, and its disabled button must get focus back. How: This announces the sentence and focuses "Sync now" once the run ends.
+
+
+		const penObj = nowPenRef.current; // What: Pending Object. Why: The effect only acts on a sync a person asked for. How: This reads the record.
+
+
+
+		if ( !penObj ) return; // What: No Request Guard. Why: Background syncs announce nothing. How: This returns.
+
+
+
+		if ( accSynObj.synStaStr === 'syncing' ) { penObj.seeBoo = true; return; } // What: Run Seen Branch. Why: The result comes once the run that was asked for has been seen ending. How: This marks the run seen and waits.
+
+
+
+		if ( !penObj.seeBoo ) return; // What: Not Started Guard. Why: A status from before the press isn't the result. How: This returns until the run has started.
+
+
+
+		nowPenRef.current = null; // What: Request Clear. Why: One press is announced once. How: This clears the record.
+
+		annStaFun( synTexFun( accSynObj ) ); // What: Result Announce Call. Why: The sentence that follows the press must reach screen readers. How: This announces the status sentence.
+
+		if ( penObj.focBoo ) nowButRef.current?.focus( { preventScroll : true } ); // What: Button Focus Call. Why: The button disabled while syncing, so focus must come back to it. How: This focuses it when it held focus at the press.
+
+
+	}, [ accSynObj ] ); // What: Effect Dependency Array. Why: This effect must run for each status change. How: accSynObj holds the status and the sync time.
+
+	// #endregion Button Result Handoff
 
 
 
@@ -599,6 +672,8 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 
 
 								<ButBasCom
+									ref={ buyButRef }
+
 									data-element-name-hook='accBuyBut'
 
 									disabled={ buyActBoo || accSynObj.purPenBoo } // What: Unlock Disabled Check. Why: A second press mustn't start another checkout. How: This disables the button while buyActBoo shows the checkout opening, and while purPenBoo waits for the purchase to land.
@@ -693,13 +768,15 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 
 
 								<ButBasCom
+									ref={ nowButRef }
+
 									data-element-name-hook='accNowBut'
 
 									disabled={ accSynObj.synStaStr === 'syncing' }
 									kinValStr='secondary'
 									sizValStr='sm'
 
-									onClick={ accSynObj.synNowFun }
+									onClick={ nowFun }
 								>Sync now</ButBasCom>{ /* What: Button Base Component. Why: Someone may not want to wait. How: This syncs at once, disabled while a sync runs. Its data-element-name-hook is read by the test suites. */ }
 
 
