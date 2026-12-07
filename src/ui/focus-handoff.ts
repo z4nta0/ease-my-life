@@ -81,6 +81,64 @@ const firTarFun = ( ...canFunArr : Array< () => HTMLElement | null > ) : ( () =>
 
 // #endregion firTarFun
 
+
+
+// #region neaUsaFun
+
+/**
+ * neaUsaFun = Nearest Usable Function
+ *
+ * @summary
+ * Finds the usable control nearest a control that is about to disable or
+ * remove itself: the next focusable control after it in page order, or the
+ * one before it when it is the last. A control counts as usable when it is
+ * drawn, enabled, and not inert. It returns null when the page has no other
+ * one.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param eleObj - Element Object: The control that is about to go.
+ *
+ * @returns The nearest usable control, or null.
+ *
+ * @example
+ * ```ts
+ * neaUsaFun(butEle) // => HTMLElement | null
+ * ```
+ *
+*/
+
+const neaUsaFun = ( eleObj : HTMLElement ) : HTMLElement | null => { // What: Nearest Usable Function. Why: See the doc comment just above. How: This lists the page's focusable, enabled, drawn controls in order and picks the one after eleObj, else the one before it.
+
+
+	const usaEleArr = [ ...document.querySelectorAll< HTMLElement >( 'a[href], button, input, select, textarea, [tabindex]' ) ].filter( ( curEleObj ) => { // What: Usable Element Array. Why: Only a control that can take focus now is a landing place. How: This keeps the controls that are enabled, drawn, outside an inert part, and not removed from the Tab order, plus eleObj itself as the place to count from.
+
+
+		if ( curEleObj === eleObj ) return true; // What: Origin Guard. Why: eleObj is still disabled in the page, but it marks where to count from. How: This keeps it in the list.
+
+
+
+		const notDisBoo = !curEleObj.matches( ':disabled' );                    // What: Not Disabled Boolean. Why: A disabled control cannot take focus. How: This checks the control is not disabled.
+		const notIneBoo = !curEleObj.closest( '[inert]' );                      // What: Not Inert Boolean. Why: An inert part of the page cannot take focus. How: This checks no inert ancestor holds the control.
+		const staTabBoo = curEleObj.getAttribute( 'tabindex' ) !== '-1';        // What: Stays In Tab Order Boolean. Why: A control taken out of the Tab order is not a neighbor. How: This checks its tabindex is not -1.
+		const draBoo    = curEleObj.getClientRects().length > 0;                // What: Drawn Boolean. Why: A hidden control cannot take focus. How: This checks the control has a box on the page.
+
+
+		return notDisBoo && notIneBoo && staTabBoo && draBoo; // What: Usable Return. Why: The filter needs the final keep decision. How: This combines the four checks above.
+
+
+	} );
+
+	const oriIndNum = usaEleArr.indexOf( eleObj ); // What: Origin Index Number. Why: The neighbors are counted from eleObj's own place. How: This reads eleObj's position in usaEleArr.
+
+
+	return usaEleArr[ oriIndNum + 1 ] ?? usaEleArr[ oriIndNum - 1 ] ?? null; // What: Nearest Return. Why: Focus prefers the control after eleObj, then the one before it. How: This returns the next control, else the previous, else null.
+
+
+};
+
+// #endregion neaUsaFun
+
 // #endregion Helpers
 
 
@@ -229,7 +287,7 @@ function useTrgMapFun () : TrgMapTyp {
 
 // #region Exports
 
-export { firTarFun, useFocHanFun, useTrgMapFun }; // What: Named Exports. Why: Closing controls across the app share this handoff. How: This exports firTarFun, useFocHanFun, and useTrgMapFun by name.
+export { firTarFun, neaUsaFun, useFocHanFun, useTrgMapFun }; // What: Named Exports. Why: Closing controls across the app share this handoff. How: This exports firTarFun, neaUsaFun, useFocHanFun, and useTrgMapFun by name.
 
 // #endregion Exports
 

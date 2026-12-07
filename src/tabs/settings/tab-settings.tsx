@@ -15,6 +15,7 @@ import { CarSurCom    } from '../../ui/card-surface.tsx';           // What: Car
 import { CelPreCom    } from './previews.tsx';                      // What: Celebration Preview Component. Why: The completion-celebration style picker needs a live preview the user can play. How: This is rendered inside the "Completion celebration" card, driven by celStyStr/celTokNum.
 import { ConSupCom    } from './contact-support.tsx';               // What: Contact Support Component. Why: The About section's support form lives in its own file. How: This is rendered once in TabSetCom's About section.
 import { durMilFun    } from '../../utils/rhythm.ts';               // What: Duration Millisecond Function. Why: Exit timers must end with the animation they wait on. How: This returns a duration step's length in milliseconds.
+import { firTarFun    } from '../../ui/focus-handoff.ts';           // What: First Target Function. Why: A removed storage button must name the row's other button, then its label, as one lookup. How: This is called in the storage button focus effect.
 import { HelButCom    } from '../../help/button.tsx';               // What: Help Button Component. Why: This tab needs its own toggle for entering/exiting help mode, like every other tab. How: This is rendered in the header, toggling helModBoo.
 import { HelOveCom    } from '../../help/mode.tsx';                 // What: Help Overlay Component. Why: Help mode needs its own dimmed overlay plus tooltips layered above this tab's real content. How: This is rendered once, driven by helModBoo and SET_HEL_ARR.
 import { HolEdiCom    } from './holiday-editor.tsx';                // What: Holiday Editor Component. Why: The Holidays section's own editable list lives in its own file. How: This is rendered once in TabSetCom's Holidays section.
@@ -35,6 +36,7 @@ import { TheSecCom    } from './theme-picker.tsx';                  // What: The
 import { TIP_URL_STR  } from '../../constants.ts';                  // What: Tip URL String. Why: The About section's "Buy Me a Coffee" button opens the Ko-fi tip page. How: This is opened in a new tab when the button is clicked, and disables the button while unset.
 import { togFadFun    } from '../../ui/edge-fade.ts';               // What: Toggle Fade Function. Why: The section rail hides each edge fade once that edge is reached. How: This is called by the rail's own scroll and resize handlers.
 import { useEscCanFun } from '../../ui/escape-cancel.ts';           // What: Use Escape Cancel Function. Why: Both the pending-import and pending-reset confirmations need Escape to back out, like every other confirm in the app. How: This is called once per confirmation, gated on that confirmation's own open boolean.
+import { useFocHanFun } from '../../ui/focus-handoff.ts';           // What: Use Focus Handoff Function. Why: A failed reset must hand focus back to the pressed button once it is enabled. How: This is called once inside TabSetCom.
 
 
 import type { AccSynTyp } from '../../state/sync-run.ts';  // What: Account Sync Type. Why: The Account section shows and acts on the account and its sync. How: This types its prop.
@@ -1028,6 +1030,63 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 
+	// #region Vanishing Button Focus
+
+	const notNamRef    = React.useRef< HTMLSpanElement | null >( null ); // What: Notify Name Reference. Why: A granted or blocked permission removes the "Enable" button, so focus needs the row's own label to land on. How: This is attached to the notify-me row's name span.
+	const stoNamRef    = React.useRef< HTMLSpanElement | null >( null ); // What: Storage Name Reference. Why: A finished install or persistence request removes its button, so focus needs the row's own label when no other button is left. How: This is attached to the storage row's name span.
+	const resConDivRef = React.useRef< HTMLDivElement | null >( null );  // What: Reset Confirm Div Reference. Why: The reset buttons disable while a reset runs, so focus needs somewhere steady to wait. How: This is attached to the confirm pair's own wrapper.
+	const preKeyRef    = React.useRef< string | null >( null );          // What: Pressed Key Reference. Why: Only a button the person pressed should hand focus on when it goes, never one removed by the browser's own state changing. How: This holds 'ena', 'ins', or 'pro' from the press until its button goes.
+
+	const reqFocFun = useFocHanFun(); // What: Request Focus Function. Why: A failed reset re-enables its buttons, and focus must return to the one pressed once they are enabled. How: This names that button after the render that enables it.
+
+
+	React.useEffect( () => { // What: Enable Focus Effect. Why: Once permission is granted or blocked the focused "Enable" button is gone and focus falls to the page. How: This moves focus to the notify-me row's label when the press was on "Enable" and focus has fallen.
+
+
+		if ( preKeyRef.current !== 'ena' || notPerStr === 'default' ) return; // What: Not Pressed Guard. Why: Only the press on "Enable" and a decided permission matter here. How: This skips the effect until both hold.
+
+
+
+		preKeyRef.current = null; // What: Press Clear. Why: The handoff happens once per press. How: This resets preKeyRef.
+
+
+		if ( document.activeElement && document.activeElement !== document.body ) return; // What: Focus Held Guard. Why: Focus that is already somewhere on the page must stay there. How: This skips the move unless focus has fallen to the page.
+
+
+
+		notNamRef.current?.focus( { preventScroll : true } ); // What: Label Focus Call. Why: The row has no other control to take focus. How: This focuses the notify-me row's name span.
+
+
+	}, [ notPerStr ] ); // What: Effect Dependency Array. Why: This effect only needs to run when the permission state changes. How: notPerStr is the value the guards above read.
+
+
+
+	React.useEffect( () => { // What: Storage Button Focus Effect. Why: Once an install or persistence request finishes, its focused button is gone and focus falls to the page. How: This moves focus to the row's other button, else its label, when the press was on one of the two and focus has fallen.
+
+
+		const goneBoo = preKeyRef.current === 'ins' ? !canInsBoo : preKeyRef.current === 'pro' ? !!( stoStaObj && stoStaObj.perBoo ) : false; // What: Pressed Button Gone Boolean. Why: Only a button that really left the page needs its focus handed on. How: This checks the pressed button's own showing condition no longer holds.
+
+
+		if ( !goneBoo ) return; // What: Still Showing Guard. Why: A button that stayed keeps its own focus. How: This skips the effect while the pressed button still shows.
+
+
+
+		preKeyRef.current = null; // What: Press Clear. Why: The handoff happens once per press. How: This resets preKeyRef.
+
+
+		if ( document.activeElement && document.activeElement !== document.body ) return; // What: Focus Held Guard. Why: Focus that is already somewhere on the page must stay there. How: This skips the move unless focus has fallen to the page.
+
+
+
+		firTarFun( () => document.querySelector< HTMLElement >( '[data-element-name-hook~="proDatBut"]' ), () => document.querySelector< HTMLElement >( '[data-element-name-hook~="insAppBut"]' ), () => stoNamRef.current )()?.focus( { preventScroll : true } ); // What: Row Focus Call. Why: Focus should stay in the row, on its other button when one is left. How: This focuses the "Protect Data" button, else the "Install app" button, else the row's name span.
+
+
+	}, [ canInsBoo, stoStaObj ] ); // What: Effect Dependency Array. Why: This effect only needs to run when a button's showing condition changes. How: canInsBoo and stoStaObj are the values the guards above read.
+
+	// #endregion Vanishing Button Focus
+
+
+
 	// #region Data Control State
 
 	const filInpRef = React.useRef< HTMLInputElement | null >( null );  // What: File Input Reference. Why: The "Import" button itself is not the real file input; it needs a handle on the real (visually hidden) one to trigger its own click. How: This is attached to the hidden file input's own ref prop below.
@@ -1130,7 +1189,12 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 		// #region Account Wipe
 
+		const preEleObj = document.activeElement instanceof HTMLElement ? document.activeElement : null; // What: Pressed Element Object. Why: A failed reset must give focus back to the button that was pressed. How: This reads the focused element, which is the pressed button.
+
+
 		setResBusBoo( true ); // What: Busy Mark. Why: The buttons wait while the account part runs. How: This disables them.
+
+		resConDivRef.current?.focus( { preventScroll : true } ); // What: Busy Focus Call. Why: A focused button that disables itself leaves focus on nothing usable. How: This holds focus on the confirm pair's wrapper while the buttons are disabled.
 
 
 		const accOkaBoo = await accSynObj.wipAccFun( cldDelBoo ); // What: Account Okay Boolean. Why: A failed sign-out or deletion means nothing should be reset. How: This runs the account part and reads whether it worked.
@@ -1142,7 +1206,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 
-		if ( !accOkaBoo ) return; // What: Failed Reset Guard. Why: Nothing was reset, and the Account section explains why. How: This stops here.
+		if ( !accOkaBoo ) { reqFocFun( () => preEleObj ); return; } // What: Failed Reset Guard. Why: Nothing was reset, and the Account section explains why, and the re-enabled buttons should have focus back. How: This asks for focus on the pressed button once it is enabled, then stops here.
 
 
 
@@ -2178,7 +2242,13 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 									<div className={ cssModObj.setInfDiv }>{ /* What: Settings Info Div Element. Why: The row's own name and its permission-dependent description need their own grouping, apart from the control. How: This wraps the name span and the description span. */ }
 
 
-										<span className={ cssModObj.setNamSpa }>Notify me when it runs</span>{ /* What: Settings Name Span Element. Why: Each row names itself with this span. How: This renders the fixed label "Notify me when it runs". */ }
+										<span
+											ref={ notNamRef }
+
+											className={ cssModObj.setNamSpa }
+
+											tabIndex={ -1 }
+										>Notify me when it runs</span>{ /* What: Settings Name Span Element. Why: Each row names itself with this span, and this one takes focus by script when "Enable" goes. How: This renders the fixed label "Notify me when it runs", out of the Tab order. */ }
 
 										<span className={ cssModObj.setSubSpa }>{ /* What: Settings Sub Span Element. Why: This row's own description depends on the real current notification permission. How: This renders one of 3 explanatory sentences depending on notPerStr. */ }
 											{ notPerStr === 'granted' ? ( // What: Granted Permission Check. Why: The description depends on the real current notification permission. How: This renders the granted copy while notPerStr is 'granted'.
@@ -2214,7 +2284,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 											kinValStr='secondary'
 											sizValStr='sm'
 
-											onClick={ enaNotFun }
+											onClick={ () => { preKeyRef.current = 'ena'; enaNotFun(); } } // What: Enable Click Handler. Why: A grant or a block removes this button, so the focus effect below needs to know it was the one pressed. How: This marks the press in preKeyRef, then requests the permission.
 										>Enable</ButBasCom> // What: Button Base Component. Why: This is the actual explicit request for notification permission. How: This calls enaNotFun when clicked.
 
 
@@ -2331,7 +2401,13 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 								<div className={ cssModObj.setInfDiv }>{ /* What: Settings Info Div Element. Why: The row's own name, description, fact chips, and any persist-result message all need their own grouping. How: This wraps the name span, the description span, the facts span, and (conditionally) the persist-message span. */ }
 
 
-									<span className={ cssModObj.setNamSpa }>Where your data lives</span>{ /* What: Settings Name Span Element. Why: Each row names itself with this span. How: This renders the fixed label "Where your data lives". */ }
+									<span
+										ref={ stoNamRef }
+
+										className={ cssModObj.setNamSpa }
+
+										tabIndex={ -1 }
+									>Where your data lives</span>{ /* What: Settings Name Span Element. Why: Each row names itself with this span, and this one takes focus by script when "Install app" or "Protect Data" goes. How: This renders the fixed label "Where your data lives", out of the Tab order. */ }
 
 									<span className={ cssModObj.setSubSpa }>{ /* What: Settings Sub Span Element. Why: This row's own description depends on which storage engine is actually in use. How: This renders one of 2 explanatory sentences depending on stoStaObj's own engine field. */ }
 										{ stoStaObj && stoStaObj.engStr === 'idb' ? ( // What: Database Engine Check. Why: The description depends on which storage engine is actually in use. How: This renders the database copy while stoStaObj reports the 'idb' engine.
@@ -2413,7 +2489,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 											kinValStr='primary'
 											sizValStr='sm'
 
-											onClick={ onInsAppFun }
+											onClick={ () => { preKeyRef.current = 'ins'; void onInsAppFun(); } } // What: Install Click Handler. Why: An accepted install removes this button, so the focus effect below needs to know it was the one pressed. How: This marks the press in preKeyRef, then runs the install prompt.
 										>Install app</ButBasCom> // What: Button Base Component. Why: This is the actual trigger for the native install prompt. How: This calls onInsAppFun when clicked. Its data-element-name-hook is read by the tours.
 
 
@@ -2445,7 +2521,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 											kinValStr='secondary'
 											sizValStr='sm'
 
-											onClick={ onProDatFun }
+											onClick={ () => { preKeyRef.current = 'pro'; void onProDatFun(); } } // What: Protect Click Handler. Why: A granted request removes this button, so the focus effect below needs to know it was the one pressed. How: This marks the press in preKeyRef, then runs the persistence request.
 										>Protect Data</ButBasCom> // What: Button Base Component. Why: This is the actual trigger for the storage-persistence request. How: This calls onProDatFun when clicked. Its data-element-name-hook is read by the tours.
 
 
@@ -2767,7 +2843,13 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 								{ conResBoo ? ( // What: Reset Confirm Check. Why: An in-progress reset confirmation replaces the trigger with its own "Reset"/"Cancel" pair. How: This renders the confirm pair while conResBoo is true.
 
 
-									<div className={` ${ cssModObj.rowConDiv }   ${ resLeaBoo ? cssModObj.rowConDivLeaving : '' } `}>{ /* What: Row Confirm Div Element. Why: The "Reset"/"Cancel" confirm pair needs its own grouping, replacing the single "Reset" trigger while confirmation is pending. How: This wraps the confirm's own "Reset" and "Cancel" buttons. Its leaving modifier swaps it back out once the confirm is cancelled. */ }
+									<div
+										ref={ resConDivRef }
+
+										className={` ${ cssModObj.rowConDiv }   ${ resLeaBoo ? cssModObj.rowConDivLeaving : '' } `}
+
+										tabIndex={ -1 }
+									>{ /* What: Row Confirm Div Element. Why: The "Reset"/"Cancel" confirm pair needs its own grouping, replacing the single "Reset" trigger while confirmation is pending. How: This wraps the confirm's own "Reset" and "Cancel" buttons. Its leaving modifier swaps it back out once the confirm is cancelled, and it takes focus by script while a reset runs, so it sits out of the Tab order. */ }
 
 
 										<ButBasCom

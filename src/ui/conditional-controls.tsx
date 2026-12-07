@@ -388,6 +388,9 @@ type CocProTyp = { conDraObj : Partial< ConRcdTyp >, hidNamBoo? : boolean, layVa
 function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrStr, onChange } : CocProTyp ) : React.JSX.Element {
 
 
+	const lowButRef = React.useRef< HTMLButtonElement | null >( null ); // What: Lower Button Reference. Why: The odds stepper's raise button disables itself at the ceiling, so focus needs this other button to move to. How: This is attached to the "Lower odds" button below.
+	const raiButRef = React.useRef< HTMLButtonElement | null >( null ); // What: Raise Button Reference. Why: The odds stepper's lower button disables itself at the floor, so focus needs this other button to move to. How: This is attached to the "Raise odds" button below.
+
 	const insIdeStr = React.useId(); // What: Instance Identifier String. Why: This component is reused in more than one place at once (see the file header comment), so its own field IDs and the mode radio's own name must never collide across instances. How: This calls React.useId() once per mount, appended to every ID/name below.
 
 
@@ -796,25 +799,55 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 
 
 								<button
+									ref={ lowButRef }
+
 									className={ cssModObj.weiSteBut }
 
 									disabled={ ( conDraObj.oddsPct ?? CON_NAM_OBJ.DEF_ODD_NUM ) <= 10 }
 
 									aria-label='Lower odds'
 
-									onClick={ () => patSetFun( { oddsPct : Math.max( 10, ( conDraObj.oddsPct ?? CON_NAM_OBJ.DEF_ODD_NUM ) - 10 ) } ) } // What: Odds Step Down. Why: Odds move in 10-point steps and never drop below 10%. How: This lowers the resolved oddsPct by 10, clamped at 10.
+									onClick={ () => { // What: Odds Step Down Click. Why: The press that reaches the 10% floor disables this button, so focus must move to the raise button before it goes. How: This focuses the raise button when the new value is the floor, then lowers the odds.
+
+
+										const nexOddNum = Math.max( 10, ( conDraObj.oddsPct ?? CON_NAM_OBJ.DEF_ODD_NUM ) - 10 ); // What: Next Odds Number. Why: Whether this press reaches the floor decides where focus goes. How: This lowers the resolved oddsPct by 10, clamped at 10.
+
+
+										if ( nexOddNum <= 10 ) raiButRef.current?.focus( { preventScroll : true } ); // What: Floor Focus Guard. Why: Focus on a button that disables itself falls to the page. How: This focuses the raise button, which stays usable at the floor.
+
+
+
+										patSetFun( { oddsPct : nexOddNum } ); // What: Odds Step Down. Why: Odds move in 10-point steps and never drop below 10%. How: This writes the lowered odds.
+
+
+									} }
 								>−</button>{ /* What: Weight Step Button Element. Why: This is the actual control for decreasing the odds percentage. How: This steps oddsPct down by 10, disabling itself at the 10 floor. */ }
 
 								<span className={ cssModObj.weiValSpa }>{ conDraObj.oddsPct ?? CON_NAM_OBJ.DEF_ODD_NUM }%</span>{ /* What: Weight Value Span Element. Why: The stepper needs its own plain numeric readout between the two buttons. How: This renders the resolved oddsPct directly. */ }
 
 								<button
+									ref={ raiButRef }
+
 									className={ cssModObj.weiSteBut }
 
 									disabled={ ( conDraObj.oddsPct ?? CON_NAM_OBJ.DEF_ODD_NUM ) >= 90 }
 
 									aria-label='Raise odds'
 
-									onClick={ () => patSetFun( { oddsPct : Math.min( 90, ( conDraObj.oddsPct ?? CON_NAM_OBJ.DEF_ODD_NUM ) + 10 ) } ) } // What: Odds Step Up. Why: Odds move in 10-point steps and never rise above 90%. How: This raises the resolved oddsPct by 10, clamped at 90.
+									onClick={ () => { // What: Odds Step Up Click. Why: The press that reaches the 90% ceiling disables this button, so focus must move to the lower button before it goes. How: This focuses the lower button when the new value is the ceiling, then raises the odds.
+
+
+										const nexOddNum = Math.min( 90, ( conDraObj.oddsPct ?? CON_NAM_OBJ.DEF_ODD_NUM ) + 10 ); // What: Next Odds Number. Why: Whether this press reaches the ceiling decides where focus goes. How: This raises the resolved oddsPct by 10, clamped at 90.
+
+
+										if ( nexOddNum >= 90 ) lowButRef.current?.focus( { preventScroll : true } ); // What: Ceiling Focus Guard. Why: Focus on a button that disables itself falls to the page. How: This focuses the lower button, which stays usable at the ceiling.
+
+
+
+										patSetFun( { oddsPct : nexOddNum } ); // What: Odds Step Up. Why: Odds move in 10-point steps and never rise above 90%. How: This writes the raised odds.
+
+
+									} }
 								>+</button>{ /* What: Weight Step Button Element. Why: This is the actual control for increasing the odds percentage. How: This steps oddsPct up by 10, disabling itself at the 90 ceiling. */ }
 
 

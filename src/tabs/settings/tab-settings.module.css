@@ -864,6 +864,13 @@
 
 
 }
+.setNamSpa:focus { /* What: Focused Settings Name Span. Why: A name span takes focus by script when the button beside it goes, as a landing place rather than a control. How: This drops its focus ring, the same as the main area, since a ring around plain text would only confuse. */
+
+
+	outline : none;
+
+
+}
 .resRowDiv--danger .setNamSpa { /* What: Settings Name Span In Reset Row Div Danger. Why: A destructive row names itself in red. How: This colors it. */
 
 
@@ -1201,6 +1208,13 @@
 	display   : flex;
 	flex      : 0 0 auto;
 	gap       : var( --spa-hor-m02 );                                                      /* Spacing Horizontal Base Minus 2 ~= 8.304px */
+
+
+}
+.rowConDiv:focus { /* What: Focused Row Confirm Div. Why: The confirm pair's wrapper takes focus by script while a reset runs, as a steady place for focus rather than a control. How: This drops its focus ring, since a ring around the whole pair would only confuse. */
+
+
+	outline : none;
 
 
 }
