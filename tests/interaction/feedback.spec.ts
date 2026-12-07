@@ -407,6 +407,54 @@ const TOG_TAR_ARR : TogTarTyp[] = [ // What: Toggle Target Array. Why: A switche
 		staArr : DAT_IDE_ARR
 
 
+	},
+
+	{ // What: Vacationing Card Row. Why: A Data card fades back while every item of its picker is on vacation. How: This flips each card's data-card-vacation-active.
+
+
+		actStr : '',
+		attStr : 'data-card-vacation-active',
+		inaStr : null,
+		selStr : '[class*="datCatSec"]',
+		staArr : DAT_IDE_ARR
+
+
+	},
+
+	{ // What: Vacationing List Row. Why: A Data item row mutes its name while the item is on vacation. How: This flips each row's data-row-vacation-active.
+
+
+		actStr : '',
+		attStr : 'data-row-vacation-active',
+		inaStr : null,
+		selStr : '[class*="lisIteDiv"]:not( [data-row-edit-active] )',
+		staArr : [ 'data-card-desktop' ]
+
+
+	},
+
+	{ // What: Vacationing Pool Row. Why: A pool row fades back while its item is on vacation. How: This flips each row's data-row-vacation-active.
+
+
+		actStr : '',
+		attStr : 'data-row-vacation-active',
+		inaStr : null,
+		selStr : '[class*="pooRowDiv"]',
+		staArr : [ 'pickers-desktop', 'pickers-phone' ]
+
+
+	},
+
+	{ // What: Ineligible Pool Row. Why: A pool row fades back while its item can't be picked. How: This flips each row's data-row-ineligible-active.
+
+
+		actStr : '',
+		attStr : 'data-row-ineligible-active',
+		inaStr : null,
+		selStr : '[class*="pooRowDiv"]',
+		staArr : [ 'pickers-desktop', 'pickers-phone' ]
+
+
 	}
 
 
