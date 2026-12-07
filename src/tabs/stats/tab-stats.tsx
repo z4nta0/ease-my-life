@@ -2836,7 +2836,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 						aria-label='Ease My Life, go to the Today page'
 
 						onClick={ onNavHomFun }
-					>{ /* What: Brand Mark Button Element. Why: The logo mark also works as a shortcut back to the Today tab. How: This wraps the logo svg in a real button and calls onNavHomFun on click. Its data-element-name-hook is read by help mode. */ }
+					>{ /* What: Brand Mark Button Element. Why: The logo mark also works as a shortcut back to the Today tab. How: This wraps the logo SVG in a real button and calls onNavHomFun on click. Its data-element-name-hook is read by help mode. */ }
 
 
 						<svg
