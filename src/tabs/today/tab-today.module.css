@@ -2106,8 +2106,8 @@
 
 
 }
-.onbGenSpa:active,
-.genLisSpa:active { /* What: Pressed Onboarding Generate Span And Generate List Span. Why: A press should register before anything else happens. How: This presses it in slightly. */
+.onbGenSpa:active:not( [aria-disabled='true'] ),
+.genLisSpa:active:not( [aria-disabled='true'] ) { /* What: Pressed Onboarding Generate Span And Generate List Span. Why: A press should register before anything else happens, except on the disabled stand-in, whose action can't run. How: This presses in slightly every one but the stand-in. */
 
 
 	transform : scale( 0.97 ); /* What: Press Scale. Why: A press should register before anything else happens. How: This shrinks the control by 3%, a literal, since the only step within 10% is 1, which would undo the press. */
@@ -2128,7 +2128,7 @@
 
 
 }
-.onbGenSpa:hover { /* What: Hovered Onboarding Generate Span. Why: The main action should respond to the pointer. How: This lightens its fill slightly. */
+.onbGenSpa:hover:not( [aria-disabled='true'] ) { /* What: Hovered Onboarding Generate Span. Why: The main action should respond to the pointer, except while it is the disabled stand-in. How: This lightens its fill slightly. */
 
 
 	background : oklch( from var( --tex-mai-col ) calc( l + 0.06 ) c h ); /* Text Main Color = oklch( 0.17 0.012 250 ) */
@@ -2146,7 +2146,7 @@
 
 
 }
-.genLisSpa:hover { /* What: Hovered Generate List Span. Why: An outlined button should respond to the pointer. How: This darkens its border. */
+.genLisSpa:hover:not( [aria-disabled='true'] ) { /* What: Hovered Generate List Span. Why: An outlined button should respond to the pointer, except while it is the disabled stand-in. How: This darkens its border. */
 
 
 	border-color : var( --tex-mut-col ); /* Text Muted Color = oklch( 0.5 0.012 250 ) */
@@ -2159,22 +2159,6 @@
 
 	cursor  : default;
 	opacity : var( --cdn-pow-003-rec ); /* Core-Design-Number to the Power of 3 Reciprocal ~= 0.430 */
-
-
-}
-.onbGenSpa[aria-disabled='true']:hover,
-.genLisSpa[aria-disabled='true']:hover { /* What: Hovered Disabled Onboarding Generate Span And Generate List Span. Why: A disabled stand-in shouldn't light up on hover. How: This sets a flat page-background fill and an inherited text color. */
-
-
-	background : var( --bac-pag-col ); /* Background Page Color = oklch( 0.985 0.003 240 ) */
-	color      : inherit;
-
-
-}
-.genLisSpa[aria-disabled='true']:hover { /* What: Hovered Disabled Generate List Span. Why: A disabled stand-in's border shouldn't darken on hover. How: This holds the border at its resting color. */
-
-
-	border-color : var( --bor-mai-col ); /* Border Main Color = oklch( 0.91 0.005 240 ) */
 
 
 }
