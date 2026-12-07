@@ -1265,7 +1265,7 @@
 .hetCelBut:hover { /* What: Hovered Heat Cell Button. Why: The cell should respond to the pointer. How: This grows it slightly. */
 
 
-	transform : scale( 1.08 ); /* What: Heat Cell Hover Scale Note. Why: The hovered cell should grow slightly. How: This scale is a literal, since the only step within 10% is 1, which would undo the hover growth. */
+	transform : scale( 1.04 ); /* What: Heat Cell Hover Scale Note. Why: The hovered cell should grow slightly. How: This scale is a literal, since the only step within 10% is 1, which would undo the hover growth. */
 
 
 }
