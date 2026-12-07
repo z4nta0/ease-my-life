@@ -93,7 +93,7 @@ const EXT_STA_ARR : StaRcdTyp[] = [ // What: Extra State Array. Why: An editor o
 
 	},
 
-	{ // What: Day Log Desktop State. Why: The Day Log holds its own chips and rows. How: This opens Today at 1,280px and opens the first group's log.
+	{ // What: Day Log Desktop State. Why: The Day Log holds its own chips and rows. How: This opens Today at 1,280px and opens the first two groups' logs.
 
 
 		fixBoo : true,
@@ -102,7 +102,14 @@ const EXT_STA_ARR : StaRcdTyp[] = [ // What: Extra State Array. Why: An editor o
 		tabStr : 'today',
 		widNum : 1280,
 
-		actFun : async ( curPagObj ) => { await curPagObj.locator( '[data-element-name-hook~="logChiBut"]' ).first().dispatchEvent( 'click' ); } // What: Day Log Action Function. Why: At the reflow check's 320px the group header's progress dashes overlap the chip, so a pointer click would land on them. How: This sends the chip its click event directly, which opens the log at any width.
+		actFun : async ( curPagObj ) => { // What: Day Log Action Function. Why: At the reflow check's 320px the group header's progress dashes overlap the chip, so a pointer click would land on them, and the first group's log holds reminder rows while the second's holds item rows. How: This sends the first two chips their click events directly, which opens both logs at any width.
+
+
+			await curPagObj.locator( '[data-element-name-hook~="logChiBut"]' ).first().dispatchEvent( 'click' );   // What: First Chip Click Call. Why: The first group's log holds the reminder rows. How: This sends its chip a click event.
+			await curPagObj.locator( '[data-element-name-hook~="logChiBut"]' ).nth( 1 ).dispatchEvent( 'click' ); // What: Second Chip Click Call. Why: The second group's log holds item rows. How: This sends its chip a click event.
+
+
+		}
 
 
 	},

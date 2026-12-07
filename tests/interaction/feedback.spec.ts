@@ -445,6 +445,18 @@ const TOG_TAR_ARR : TogTarTyp[] = [ // What: Toggle Target Array. Why: A switche
 
 	},
 
+	{ // What: Vacationing Day Log Row. Why: A Day Log item row mutes its name while the item is on vacation, and the name stands as a tip trigger. How: This flips each row's data-row-vacation-active.
+
+
+		actStr : '',
+		attStr : 'data-row-vacation-active',
+		inaStr : null,
+		selStr : '[class*="tabRowDiv"]',
+		staArr : [ 'day-log-desktop' ]
+
+
+	},
+
 	{ // What: Scrolled Start Rail Row. Why: The Settings pill rail's left edge fade eases out once the row is scrolled to its start. How: This flips the rail's data-scroll-start-active.
 
 
