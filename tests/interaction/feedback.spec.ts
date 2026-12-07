@@ -74,20 +74,20 @@ import type { Page          } from '@playwright/test'; // What: Page. Why: The h
 
 // #region Constants
 
-const CON_SEL_STR = 'a[href], button, input:not([type="hidden"]), select, textarea, [role="button"], [role="radio"], [role="switch"], [role="tab"], [tabindex="0"]'; // What: Control Selector String. Why: Every element a person can press or focus is an interaction, the theme rows' radios and the info tips' trigger spans included. How: This matches the links, buttons, form fields, and focusable roles.
-const FEE_REA_ARR = [ 'data-card-conditional-desktop', 'picker-form-conditional-desktop', 'picker-form-items-desktop' ];                                             // What: Feedback Reachable Array. Why: The toggled states of the picker form's step buttons and conditional pills exist only in the states that open them. How: This names the reachable states the feedback probe adds.
+const CON_SEL_STR = 'a[href], button, input:not([type="hidden"]), select, textarea, [role="button"], [role="radio"], [role="switch"], [role="tab"], [tabindex="0"]';                    // What: Control Selector String. Why: Every element a person can press or focus is an interaction, the theme rows' radios and the info tips' trigger spans included. How: This matches the links, buttons, form fields, and focusable roles.
+const FEE_REA_ARR = [ 'checklist-desktop', 'data-card-conditional-desktop', 'picker-form-conditional-desktop', 'picker-form-items-desktop', 'reminders-log-desktop' ];                  // What: Feedback Reachable Array. Why: The toggled states of the picker form's step buttons and conditional pills exist only in the states that open them. How: This names the reachable states the feedback probe adds.
 const FEE_STA_ARR = [ ...STA_RCD_ARR, ...EXT_STA_ARR, ...REA_STA_ARR.filter( ( staRcdObj ) => FEE_REA_ARR.includes( staRcdObj.ideStr ) ) ]; // What: Feedback State Array. Why: Every shared state is checked, and so is each opened one, since each holds controls the plain tabs don't. How: This lists the shared states first, then the opened ones, then the reachable ones the toggle rows name.
-const FIE_SEL_STR = 'input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select, textarea';                                                         // What: Field Selector String. Why: A text field has no hover or press look of its own, since pressing one only focuses it. How: This matches the fields, which the probe reads for focus alone.
-const HOV_TAR_STR = '[class*="todCarArt"], [class*="preCarDiv"], [class*="lisRowDiv"]';                                                                              // What: Hover Target String. Why: Cards and rows, such as a Today card, respond to hover without being controls, so the control probe doesn't reach them. How: This matches each kind by its CSS module class, whose name Vite keeps inside the hashed class.
-const IDE_LIS_ARR = FEE_STA_ARR.map( ( staRcdObj ) => staRcdObj.ideStr );                                                                                            // What: Identifier List Array. Why: Each toggle row names the states it has to be found in, and most rows name every state of a tab. How: This lists every checked state's name, for the tab lists below.
-const DAT_IDE_ARR = IDE_LIS_ARR.filter( ( ideCurStr ) => ideCurStr.startsWith( 'data-' ) );                                                                          // What: Data Identifier Array. Why: The Data tab's chevrons, scope tabs, and vacation buttons show on its states. How: This lists the Data states' names.
-const PIC_IDE_ARR = IDE_LIS_ARR.filter( ( ideCurStr ) => ideCurStr.startsWith( 'picker' ) );                                                                         // What: Pickers Identifier Array. Why: The Pickers tab's picker tabs and add button show on its states, the form's included. How: This lists the Pickers states' names.
-const PIL_IDE_ARR = IDE_LIS_ARR.filter( ( ideCurStr ) => /^(data|picker|stats)-?/.test( ideCurStr ) );                                                               // What: Pill Identifier Array. Why: The filter rails' pills show on the Data, Pickers, and Stats states. How: This lists those states' names.
-const SET_IDE_ARR = IDE_LIS_ARR.filter( ( ideCurStr ) => ideCurStr.startsWith( 'settings-' ) );                                                                      // What: Settings Identifier Array. Why: The Settings tab's rail and its toggled controls, such as the theme rows, show on its states. How: This lists the Settings states' names.
+const FIE_SEL_STR = 'input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select, textarea';                                                                            // What: Field Selector String. Why: A text field has no hover or press look of its own, since pressing one only focuses it. How: This matches the fields, which the probe reads for focus alone.
+const HOV_TAR_STR = '[class*="todCarArt"], [class*="preCarDiv"], [class*="lisRowDiv"]';                                                                                                 // What: Hover Target String. Why: Cards and rows, such as a Today card, respond to hover without being controls, so the control probe doesn't reach them. How: This matches each kind by its CSS module class, whose name Vite keeps inside the hashed class.
+const IDE_LIS_ARR = FEE_STA_ARR.map( ( staRcdObj ) => staRcdObj.ideStr );                                                                                                               // What: Identifier List Array. Why: Each toggle row names the states it has to be found in, and most rows name every state of a tab. How: This lists every checked state's name, for the tab lists below.
+const DAT_IDE_ARR = IDE_LIS_ARR.filter( ( ideCurStr ) => ideCurStr.startsWith( 'data-' ) );                                                                                             // What: Data Identifier Array. Why: The Data tab's chevrons, scope tabs, and vacation buttons show on its states. How: This lists the Data states' names.
+const PIC_IDE_ARR = IDE_LIS_ARR.filter( ( ideCurStr ) => ideCurStr.startsWith( 'picker' ) );                                                                                            // What: Pickers Identifier Array. Why: The Pickers tab's picker tabs and add button show on its states, the form's included. How: This lists the Pickers states' names.
+const PIL_IDE_ARR = IDE_LIS_ARR.filter( ( ideCurStr ) => /^(data|picker|stats)-?/.test( ideCurStr ) );                                                                                  // What: Pill Identifier Array. Why: The filter rails' pills show on the Data, Pickers, and Stats states. How: This lists those states' names.
+const SET_IDE_ARR = IDE_LIS_ARR.filter( ( ideCurStr ) => ideCurStr.startsWith( 'settings-' ) );                                                                                         // What: Settings Identifier Array. Why: The Settings tab's rail and its toggled controls, such as the theme rows, show on its states. How: This lists the Settings states' names.
 const SKI_STA_ARR = [ 'today-desktop', 'today-phone', 'pickers-desktop', 'pickers-phone', 'stats-desktop', 'stats-phone', 'data-desktop', 'data-phone', 'settings-desktop', 'settings-phone', ...LEG_PAT_ARR ]; // What: Skip State Array. Why: The skip link waits above the screen on every plain tab and every legal page, while an open modal or help mode makes it unreachable. How: This names the states where the probe has to find it, the legal pages by their paths.
-const STA_IDE_ARR = IDE_LIS_ARR.filter( ( ideCurStr ) => ideCurStr.startsWith( 'stats-' ) );                                                                         // What: Stats Identifier Array. Why: The Stats tab's scope tabs, range pills, and heat cells show on its states. How: This lists the Stats states' names.
-const TAB_IDE_ARR = FEE_STA_ARR.filter( ( staRcdObj ) => staRcdObj.fixBoo && !staRcdObj.ideStr.startsWith( 'privacy' ) ).map( ( staRcdObj ) => staRcdObj.ideStr );   // What: Tab Identifier Array. Why: The tab bar and its help button show on every state with the backup loaded, except under the Privacy panel, which covers them. How: This lists those states' names.
-const TOD_IDE_ARR = FEE_STA_ARR.filter( ( staRcdObj ) => staRcdObj.fixBoo && staRcdObj.tabStr === 'today' ).map( ( staRcdObj ) => staRcdObj.ideStr );                // What: Today Identifier Array. Why: Today's cards, rail, and log chips show on every Today state with the backup loaded. How: This lists those states' names.
+const STA_IDE_ARR = IDE_LIS_ARR.filter( ( ideCurStr ) => ideCurStr.startsWith( 'stats-' ) );                                                                                            // What: Stats Identifier Array. Why: The Stats tab's scope tabs, range pills, and heat cells show on its states. How: This lists the Stats states' names.
+const TAB_IDE_ARR = FEE_STA_ARR.filter( ( staRcdObj ) => staRcdObj.fixBoo && !staRcdObj.ideStr.startsWith( 'privacy' ) ).map( ( staRcdObj ) => staRcdObj.ideStr );                      // What: Tab Identifier Array. Why: The tab bar and its help button show on every state with the backup loaded, except under the Privacy panel, which covers them. How: This lists those states' names.
+const TOD_IDE_ARR = FEE_STA_ARR.filter( ( staRcdObj ) => staRcdObj.fixBoo && staRcdObj.tabStr === 'today' ).map( ( staRcdObj ) => staRcdObj.ideStr );                                   // What: Today Identifier Array. Why: Today's cards, rail, and log chips show on every Today state with the backup loaded. How: This lists those states' names.
 
 
 
@@ -601,6 +601,102 @@ const TOG_TAR_ARR : TogTarTyp[] = [ // What: Toggle Target Array. Why: A switche
 		attStr : 'data-row-disabled-active',
 		inaStr : null,
 		selStr : '[class*="runTimDiv--sub"]',
+		staArr : SET_IDE_ARR
+
+
+	},
+
+	{ // What: Needed Generate Card Row. Why: The Generate card takes a warm fill and border while its tutorials are still needed. How: This flips its data-card-needed-active.
+
+
+		actStr : '',
+		attStr : 'data-card-needed-active',
+		inaStr : null,
+		selStr : '[class*="onbCarDiv--generate"]',
+		staArr : [ 'checklist-desktop' ]
+
+
+	},
+
+	{ // What: Done Day Log Row. Why: A Day Log item row reads green once the item is done. How: This flips each row's data-row-done-active.
+
+
+		actStr : '',
+		attStr : 'data-row-done-active',
+		inaStr : null,
+		selStr : '[class*="tabRowDiv"]',
+		staArr : [ 'day-log-desktop' ]
+
+
+	},
+
+	{ // What: Done Reminders Row. Why: A Day Log reminder row reads green once the reminder is done. How: This flips each row's data-row-done-active.
+
+
+		actStr : '',
+		attStr : 'data-row-done-active',
+		inaStr : null,
+		selStr : '[class*="remRowDiv"]:not( [data-row-due-active] )',
+		staArr : [ 'reminders-log-desktop' ]
+
+
+	},
+
+	{ // What: Due Reminders Row. Why: A Day Log reminder row reads in the accent while the reminder is due. How: This flips each row's data-row-due-active.
+
+
+		actStr : '',
+		attStr : 'data-row-due-active',
+		inaStr : null,
+		selStr : '[class*="remRowDiv"]',
+		staArr : [ 'reminders-log-desktop' ]
+
+
+	},
+
+	{ // What: Good Settings Chip Row. Why: A Settings fact chip reads green when the fact is good news. How: This flips the first chip's data-chip-ok-active.
+
+
+		actStr : '',
+		attStr : 'data-chip-ok-active',
+		inaStr : null,
+		selStr : '[class*="setChiSpa"]:not( [data-chip-warn-active] )',
+		staArr : SET_IDE_ARR
+
+
+	},
+
+	{ // What: Warning Settings Chip Row. Why: A Settings fact chip reads warm when the fact is worth acting on. How: This flips the first chip's data-chip-warn-active.
+
+
+		actStr : '',
+		attStr : 'data-chip-warn-active',
+		inaStr : null,
+		selStr : '[class*="setChiSpa"]:not( [data-chip-ok-active] )',
+		staArr : SET_IDE_ARR
+
+
+	},
+
+	{ // What: Chosen Custom Theme Row. Why: The custom theme's row frames itself once chosen, and its dashed border only changes color. How: This flips its data-option-select-active.
+
+
+		actStr : '',
+		attStr : 'data-option-select-active',
+		inaStr : null,
+		selStr : '[class*="theRowDiv--custom"]',
+		staArr : SET_IDE_ARR
+
+
+	},
+
+	{ // What: Off Holiday Row. Why: A turned-off holiday mutes its name and strikes its date. How: This flips the first row's data-holiday-off-active.
+
+
+		actStr : '',
+		attStr : 'data-holiday-off-active',
+		inaStr : null,
+		selStr : '[class*="holRowIte"]',
 		staArr : SET_IDE_ARR
 
 

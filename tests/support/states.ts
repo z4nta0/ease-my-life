@@ -801,6 +801,48 @@ const REA_STA_ARR : StaRcdTyp[] = [ // What: Reachable State Array. Why: A pop-u
 		}
 
 
+	},
+
+	{ // What: Checklist Desktop State. Why: Skipping the Welcome Tour on an empty install leaves the tutorial checklist and its Generate card on Today, which the backup's list never shows. How: This opens an empty install at 1,280px, presses the welcome modal's "I'll explore myself" button, and waits for the Generate card.
+
+
+		fixBoo : false,
+		heiNum : 800,
+		ideStr : 'checklist-desktop',
+		tabStr : 'today',
+		widNum : 1280,
+
+		actFun : async ( curPagObj ) => { // What: Checklist Desktop Action Function. Why: The state shows the checklist phase the skipped tour leaves. How: This presses the welcome dialog's skip button and waits for the Generate card.
+
+
+			await curPagObj.getByRole( 'dialog' ).first().getByRole( 'button', { name : 'I’ll explore myself' } ).click(); // What: Skip Click Call. Why: The skip button ends the Welcome Tour on the checklist. How: This presses "I'll explore myself" in the welcome dialog.
+
+			await curPagObj.locator( '[class*="onbCarDiv--generate"]' ).waitFor(); // What: Generate Card Wait. Why: The checks read the page once the card shows. How: This waits for the Generate card.
+
+
+		}
+
+	},
+
+	{ // What: Reminders Log Desktop State. Why: Only one group's Day Log opens at a time, so the Reminders group's log, with its reminder rows, is a look of its own beside the item log. How: This opens Today at 1,280px and opens the first group's log.
+
+
+		fixBoo : true,
+		heiNum : 800,
+		ideStr : 'reminders-log-desktop',
+		tabStr : 'today',
+		widNum : 1280,
+
+		actFun : async ( curPagObj ) => { // What: Reminders Log Desktop Action Function. Why: The state shows the Reminders group's log open. How: This sends the first group's log chip a click event, as the Day Log state does, and waits for the first reminder row.
+
+
+			await curPagObj.locator( '[data-element-name-hook~="logChiBut"]' ).first().dispatchEvent( 'click' ); // What: Log Chip Click Call. Why: The first group's log holds the reminder rows. How: This sends its chip a click event.
+
+			await curPagObj.locator( '[class*="remRowDiv"]' ).first().waitFor(); // What: Reminder Row Wait. Why: The checks read the page once the rows show. How: This waits for the first reminder row.
+
+
+		}
+
 	}
 
 
