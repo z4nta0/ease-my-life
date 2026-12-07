@@ -706,6 +706,9 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 	);
 
 
+	const pooCouNum = eliIteArr.filter( ( iteCurObj ) => !todIdeSet.has( iteCurObj.id ) ).length; // What: Pool Count Number. Why: The idle stage shows how many eligible items aren't already on Today, and its caption agrees with that count. How: This counts the eligible items whose IDs aren't in todIdeSet.
+
+
 
 	const modInfObj = SED_NAM_OBJ.MOD_DEF_OBJ[ picDatObj.mode ]; // What: Mode Info Object. Why: The header, hint text, and stage all need this picker's own mode's label/hint. How: This looks up picDatObj.mode in the shared SED_NAM_OBJ.MOD_DEF_OBJ table.
 
@@ -1158,9 +1161,9 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 						<div className={ cssModObj.staIdlDiv }>{ /* What: Stage Idle Div Element. Why: This groups the eligible count and its own label. How: This wraps staNumDiv and staLabDiv. */ }
 
 
-							<div className={ cssModObj.staNumDiv }>{ eliIteArr.filter( ( iteCurObj ) => !todIdeSet.has( iteCurObj.id ) ).length }</div>{ /* What: Stage Number Div Element. Why: In the idle stage, the user needs to see how many items are actually eligible right now. How: This counts eliIteArr minus whatever's already on Today. */ }
+							<div className={ cssModObj.staNumDiv }>{ pooCouNum }</div>{ /* What: Stage Number Div Element. Why: In the idle stage, the user needs to see how many items are actually eligible right now. How: This renders pooCouNum, the eligible items not already on Today. */ }
 
-							<div className={ cssModObj.staLabDiv }>items in the pool</div>{ /* What: Stage Label Div Element. Why: In the idle stage, the bare number above needs a caption. How: This renders the fixed literal text. */ }
+							<div className={ cssModObj.staLabDiv }>{ pooCouNum === 1 ? 'item' : 'items' } in the pool</div>{ /* What: Stage Label Div Element. Why: In the idle stage, the bare number above needs a caption. How: This renders "item in the pool" for a count of 1 and "items in the pool" otherwise. */ }
 
 
 						</div>
