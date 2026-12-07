@@ -439,7 +439,7 @@
 
 
 }
-.picTabBut:hover { /* What: Hovered Picker Tab Button. Why: The tab should respond to the pointer. How: This darkens its border. */
+.picTabBut:hover:not( [data-tab-select-active] ) { /* What: Hovered Picker Tab Button. Why: The tab should respond to the pointer, except the selected one, which a click leaves as it is. How: This darkens the border of every tab but the selected one. */
 
 
 	border-color : var( --tex-mut-col ); /* Text Muted Color = oklch( 0.5 0.012 250 ) */
@@ -451,13 +451,6 @@
 
 	background   : var( --acc-tin-col ); /* Accent Tint Color = oklch( 0.95 0.025 250 ) */
 	border-color : var( --acc-mai-col ); /* Accent Main Color = oklch( 0.5 0.14 250 ) */
-
-
-}
-.picTabBut[data-tab-select-active]:hover { /* What: Hovered Selected Picker Tab Button. Why: A chosen control a person can still click should still answer the pointer. How: This darkens its accent border a step. */
-
-
-	border-color : var( --acc-dar-col ); /* Accent Dark Color = the accent darkened by 0.1 */
 
 
 }
@@ -492,8 +485,8 @@
 
 
 }
-.picAddBut:hover,
-.picAddSpa:hover { /* What: Hovered Picker Add Button And Span. Why: The tab should respond to the pointer. How: This turns it the accent color. */
+.picAddBut:hover:not( [data-tab-select-active] ),
+.picAddSpa:hover:not( [data-tab-select-active] ) { /* What: Hovered Picker Add Button And Span. Why: The tab should respond to the pointer, except while the create form is open, since a click then changes nothing. How: This turns every one but the selected one the accent color. */
 
 
 	border-color : var( --acc-mai-col ); /* Accent Main Color = oklch( 0.5 0.14 250 ) */
@@ -509,14 +502,6 @@
 	border-color : var( --acc-mai-col ); /* Accent Main Color = oklch( 0.5 0.14 250 ) */
 	border-style : solid;
 	color        : var( --acc-mai-col ); /* Accent Main Color = oklch( 0.5 0.14 250 ) */
-
-
-}
-.picAddBut[data-tab-select-active]:hover { /* What: Hovered Selected Picker Add Button. Why: A chosen control a person can still click should still answer the pointer. How: This darkens its accent a step. */
-
-
-	border-color : var( --acc-dar-col ); /* Accent Dark Color = the accent darkened by 0.1 */
-	color        : var( --acc-dar-col ); /* Accent Dark Color = the accent darkened by 0.1 */
 
 
 }
