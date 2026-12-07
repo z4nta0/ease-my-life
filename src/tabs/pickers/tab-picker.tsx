@@ -7,6 +7,7 @@ import cssModObj from './tab-picker.module.css'; // What: CSS Module Object. Why
 import React     from 'react';                   // What: React. Why: TabPicCom is built directly on React's own APIs. How: This is used directly (React.useCallback, for one) instead of importing individual named hooks.
 
 
+import { annStaFun    } from '../../ui/announce.ts';                // What: Announce Status Function. Why: A created picker needs to tell screen reader users the form's result. How: This is called once the create succeeds.
 import { clePicFun    } from '../../help/sample-data.ts';           // What: Clear Pickers Function. Why: Help mode's disposable sample pickers/conditionals must be torn down the moment help mode turns off or this tab unmounts. How: This is called from TabPicCom's own help-mode effect and its unmount cleanup.
 import { emlTouObj    } from '../../state/tour-bus.ts';             // What: Ease-My-Life Tour Object. Why: A staged empty-state prefill must be cleared synchronously once consumed, not through React state. How: This is written via emlTouObj.set() to clear a staged empty-state prefill.
 import { FilRaiCom    } from '../../ui/filter-rail.tsx';            // What: Filter Rail Component. Why: The Group and Type filter rows share one labeled pill rail. How: This is rendered once for each of those rows, fed its own entries and actions.
@@ -345,6 +346,31 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 	}, [ groFilStr, typFilStr, visPicArr, sorPicArr, actPicStr, creOpeBoo ] ); // What: Effect Dependency Array. Why: This must re-check whenever any of these could change what "coherent" means. How: groFilStr/typFilStr are the filters themselves, visPicArr/sorPicArr are what they produce, actPicStr is the current selection, and creOpeBoo gates whether this applies at all.
 
 	// #endregion Filter Rows
+
+
+
+	// #region Created Picker Focus
+
+
+	const creFocRef = React.useRef( false ); // What: Created Focus Reference. Why: Focus should move to the new picker's heading only after a create closes the form, not after a cancel or a tab pick. How: This is set true by the create handler and cleared by the focus effect below.
+
+
+
+	React.useEffect( () => { // What: Created Picker Focus Effect. Why: The create form disappears on save, so focus must land on what replaces it instead of falling to the page. How: This focuses the new picker's heading once the form has closed after a create.
+
+
+		if ( creOpeBoo || !creFocRef.current ) return; // What: Not Created Guard. Why: A cancel, or the form still being open, has nothing to move focus to. How: This returns unless the form just closed after a create.
+
+
+
+		creFocRef.current = false; // What: Created Flag Clear. Why: The focus move happens once per create. How: This resets the flag.
+
+		document.querySelector< HTMLElement >( '[data-element-name-hook~="picTitHea"]' )?.focus(); // What: Heading Focus Call. Why: A screen reader announces the new picker's name when focus lands on its heading. How: This focuses the picker view's heading, found by its hook, which takes tabIndex -1 so script can focus it.
+
+
+	}, [ creOpeBoo ] ); // What: Effect Dependency Array. Why: This effect must check again whenever the create form opens or closes. How: creOpeBoo changing is the only moment the form can have just closed.
+
+	// #endregion Created Picker Focus
 
 
 
@@ -897,6 +923,8 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 
 								setEmpIniObj( null ); // What: Empty Prefill Clear Call. Why: A consumed empty-state prefill must not linger for the next time this form opens. How: This resets empIniObj to null.
 
+								annStaFun( 'Picker created.' ); // What: Picker Created Announce Call. Why: A screen-reader user needs to hear that the create worked, since the form is about to disappear. How: This announces a fixed confirmation.
+
 
 								const finAniFun = () => { // What: Finish Animation Function. Why: Both the reduced-motion and animated paths below need the same final state change. How: This closes the form and selects the freshly-created picker.
 
@@ -904,6 +932,8 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 									setCreOpeBoo( false ); // What: Create Close Call. Why: A successful create closes the form. How: This resets creOpeBoo to false.
 
 									setActPicStr( newPicStr ); // What: Active Picker Set Call. Why: The newly created picker becomes the shown one. How: This writes newPicStr into actPicStr.
+
+									creFocRef.current = true; // What: Created Flag Set. Why: The focus effect should move focus only after a create. How: This sets the flag the effect reads when the form closes.
 
 
 								};

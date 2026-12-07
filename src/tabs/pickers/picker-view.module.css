@@ -84,6 +84,14 @@
 
 }
 
+.picTitHea:focus { /* What: Focused Picker Title Heading. Why: The heading takes focus by script after a save, to be announced rather than used as a control, so a ring around it would only confuse. How: This removes its focus outline. */
+
+
+	outline : none;
+
+
+}
+
 /* #endregion heaTitDiv */
 
 /* #endregion picHeaHed */

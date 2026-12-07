@@ -7,6 +7,7 @@ import cssModObj from './tab-data.module.css'; // What: CSS Module Object. Why: 
 import React     from 'react';                 // What: React. Why: TabDatCom is built directly on React's own APIs. How: This is used directly (React.useState, for one) instead of importing individual named hooks.
 
 
+import { annStaFun    } from '../../ui/announce.ts';                // What: Announce Status Function. Why: A created picker needs to tell screen reader users the draft's result. How: This is called once the draft saves.
 import { buiIteFun    } from '../../state/new-item.ts';             // What: Build Item Function. Why: A new item's local draft starts from the same defaults the store would give it. How: This is called when a row adds a new item.
 import { CAD_NAM_OBJ  } from '../../core/cadence.ts';               // What: Cadence Namespace Object. Why: A draft picker's cadence defaults and an ease item's unit word come from the shared cadence helpers. How: This is called when a draft picker starts and when an ease item's summary is built.
 import { clePicFun    } from '../../help/sample-data.ts';           // What: Clear Pickers Function. Why: Help mode's disposable sample pickers must not survive past the help session or this tab unmounting. How: This is called whenever helOpeBoo turns off and on TabDatCom's own unmount cleanup.
@@ -743,6 +744,11 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 	// #region Picker Draft
 
+	const canFocRef = React.useRef( false );                 // What: Cancel Focus Reference. Why: Focus should return to "Create Picker" only after a cancel, not whenever the draft goes away. How: This is set true by canNewFun and cleared by the focus effect below.
+	const savFocRef = React.useRef< string | null >( null ); // What: Save Focus Reference. Why: Focus should land on the new card's header button only after a save, and the effect needs to know which card. How: This holds the saved picker's ID, set by savNewFun and cleared by the focus effect below.
+
+
+
 	React.useEffect( () => { // What: Pending Auto Add Effect. Why: Deferring the auto-add by one render lets both the reveal and the new item's own open state land in the same next render, instead of racing the ColDisCom's own child-mount delay. How: This creates a brand-new item and opens it, exactly once per penAutBoo flip.
 
 
@@ -921,6 +927,8 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 
 
+		canFocRef.current = true; // What: Cancel Flag Set. Why: The focus effect should move focus back to "Create Picker" only after a cancel. How: This sets the flag the effect reads once the draft has gone.
+
 		setNewPicObj( null ); // What: New Picker Clear Call. Why: The draft card must disappear once cancelled. How: This resets newPicObj to null.
 
 		setDraIteArr( [] ); // What: Draft Items Clear Call. Why: The draft's items go with it. How: This resets draIteArr to an empty array.
@@ -1029,6 +1037,12 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 		setOpeIteStr( null ); // What: Open Item Clear. Why: No draft row stays open. How: This resets opeIteStr to null.
 
+
+		savFocRef.current = newDraStr; // What: Save Flag Set. Why: The focus effect should move focus to the new card only after a save. How: This records the saved picker's ID for the effect to read once the draft has gone.
+
+
+		annStaFun( 'Picker created.' ); // What: Picker Created Announce Call. Why: A screen-reader user needs to hear that the create worked, since the draft's controls disappear. How: This announces a fixed confirmation.
+
 		// #endregion Draft Reset
 
 
@@ -1058,7 +1072,45 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 		});
 
 
+
+		draCarRef.current.querySelector< HTMLElement >( '[data-element-name-hook~="basNamInp"]' )?.focus( { preventScroll : true } ); // What: Draft Name Focus Call. Why: The "Create Picker" button disappears as the draft opens, so focus must land on the draft's name field, where typing starts. How: This focuses the draft card's name input, found by its hook, leaving the scroll above to place the card.
+
+
 	}, [ newDraStr ] ); // What: Effect Dependency Array. Why: This only ever needs to run when a brand-new draft actually appears. How: newDraStr is the single value this effect's own guard is built around.
+
+
+
+	React.useEffect( () => { // What: Draft Closed Focus Effect. Why: The draft's controls disappear on cancel or save, so focus must land on what replaces them instead of falling to the page. How: This focuses "Create Picker" after a cancel, or the new card's header button after a save, once the draft has gone.
+
+
+		if ( newDraStr ) return; // What: Draft Open Guard. Why: Focus only moves once the draft has gone. How: This returns while a draft is still showing.
+
+
+
+		if ( canFocRef.current ) { // What: Cancelled Branch. Why: After a cancel, the "Create Picker" button is what replaces the draft. How: This focuses that button, found by its hook.
+
+
+			canFocRef.current = false; // What: Cancel Flag Clear. Why: The focus move happens once per cancel. How: This resets the flag.
+
+			document.querySelector< HTMLElement >( '[data-element-name-hook~="datCreBut"]' )?.focus(); // What: Create Button Focus Call. Why: The keyboard user keeps their place at the control that started the draft. How: This focuses the button.
+
+
+		}
+
+
+
+		if ( savFocRef.current ) { // What: Saved Branch. Why: After a save, the new picker's own card replaces the draft. How: This focuses that card's header button, found by the picker's ID and its hook.
+
+
+			document.querySelector< HTMLElement >( `[data-picker-row-identifier="${ savFocRef.current }"] [data-element-name-hook~="catHeaBut"]` )?.focus(); // What: Header Button Focus Call. Why: The keyboard user lands on the card that was just created. How: This focuses its header button.
+
+			savFocRef.current = null; // What: Save Flag Clear. Why: The focus move happens once per save. How: This clears the saved picker's ID.
+
+
+		}
+
+
+	}, [ newDraStr ] ); // What: Effect Dependency Array. Why: This effect must check again whenever the draft appears or goes away. How: newDraStr changing is the only moment the draft can have just closed.
 
 	// #endregion Picker Draft
 

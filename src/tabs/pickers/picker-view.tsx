@@ -7,6 +7,7 @@ import cssModObj from './picker-view.module.css'; // What: CSS Module Object. Wh
 import React     from 'react';                    // What: React. Why: PicVieCom is built directly on React's own APIs. How: This is used directly (React.useEffect, for one) instead of importing individual named hooks.
 
 
+import { annStaFun    } from '../../ui/announce.ts';      // What: Announce Status Function. Why: A saved edit needs to tell screen reader users the form's result. How: This is called once the edit saves.
 import { ButBasCom    } from '../../ui/button.tsx';       // What: Button Base Component. Why: The view's action buttons need consistently-styled controls. How: This is rendered for each action button, "Pick One" for one.
 import { durMilFun    } from '../../utils/rhythm.ts';     // What: Duration Millisecond Function. Why: Exit timers must end with the animation they wait on. How: This returns a duration step's length in milliseconds.
 import { IcoSvgCom    } from '../../ui/icon.tsx';         // What: Icon SVG Component. Why: Buttons and status rows throughout this file need a small recognizable glyph. How: This is rendered wherever an icon is needed, given a name and a size.
@@ -720,6 +721,25 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 	const [ ediOpeBoo, setEdiOpeBoo ] = React.useState( false ); // What: Editing Open Boolean And Setter. Why: Editing this picker's own Details reuses PicForCom's Details step, pre-filled from its current settings, in place of the normal run/pool view. How: The branch that returns PicForCom sits after every hook call in this component, so every hook still runs each render whatever ediOpeBoo is.
 
+	const ediSavRef = React.useRef( false );                             // What: Edit Saved Reference. Why: Focus should move to the heading only after a save closes the form, not after a cancel. How: This is set true by the save handler and cleared by the focus effect below.
+	const titHeaRef = React.useRef< HTMLHeadingElement | null >( null ); // What: Title Heading Reference. Why: The focus effect below needs the picker's heading element. How: This is attached to the heading and holds it while the view shows.
+
+
+
+	React.useEffect( () => { // What: Saved Edit Focus Effect. Why: The edit form disappears on save, so focus must land on what replaces it instead of falling to the page. How: This focuses the picker's heading once the form has closed after a save.
+
+
+		if ( ediOpeBoo || !ediSavRef.current ) return; // What: Not Saved Guard. Why: A cancel, or the form still being open, has nothing to move focus to. How: This returns unless the form just closed after a save.
+
+
+
+		ediSavRef.current = false; // What: Saved Flag Clear. Why: The focus move happens once per save. How: This resets the flag.
+
+		if ( titHeaRef.current ) titHeaRef.current.focus(); // What: Heading Focus Call. Why: A screen reader announces the picker's name when focus lands on it. How: This focuses the heading, which takes tabIndex -1 so script can focus it.
+
+
+	}, [ ediOpeBoo ] ); // What: Effect Dependency Array. Why: This effect must check again whenever the edit form opens or closes. How: ediOpeBoo changing is the only moment the form can have just closed.
+
 
 
 	const ediGroArr = React.useMemo( () => { // What: Edit Group Array. Why: This is the same distinct-groups memo TabPicCom itself computes, duplicated here rather than threaded down as a prop, since it's only needed while this one picker's own edit form is open. How: This walks staAppObj.pickers collecting each visible picker's own group name once, then alphabetizes them.
@@ -1043,6 +1063,10 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 					setEdiOpeBoo( false ); // What: Edit Close Call. Why: The edit form closes once saved. How: This resets ediOpeBoo to false.
 
+					ediSavRef.current = true; // What: Edit Saved Flag. Why: The focus effect should move focus only after a save. How: This sets the flag the effect reads when the form closes.
+
+					annStaFun( 'Picker saved.' ); // What: Picker Saved Announce Call. Why: A screen-reader user needs to hear that the save worked, since the form just disappeared. How: This announces a fixed confirmation.
+
 
 				} }
 			/> // What: Picker Form Component. Why: Editing reuses PicForCom's own Details step instead of a separate edit form. How: This is passed this picker's own current settings as ediIniObj, and routes "Save" through actions.savEdiFun.
@@ -1074,9 +1098,13 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 					<div className={ cssModObj.picKicDiv }>Picker</div>{ /* What: Picker Kicker Div Element. Why: A small eyebrow label orients the reader before the picker's own name. How: This renders the literal word "Picker". */ }
 
 					<h2
+						ref={ titHeaRef }
+
 						className={ cssModObj.picTitHea }
 
 						data-element-name-hook='picTitHea'
+
+						tabIndex={ -1 }
 					>{ picDatObj.name }</h2>{ /* What: Picker Title Heading Element. Why: The picker's own name is this view's main heading. How: This renders picker.name. Its data-element-name-hook is read by help mode. */ }
 
 
