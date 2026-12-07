@@ -26,7 +26,8 @@ import type { StaAppTyp } from '../../src/core/data-model.ts'; // What: State Ap
  * chosen Chicago day, which moves the fake clock, loads the page fresh so the
  * Today tab runs its own new-day check, and waits for that day's list to be
  * saved. It also holds the placeholder tip page address the test server builds
- * the app with.
+ * the app with, and the helpers that drive a form the way a person does, such
+ * as sending the support form with the server's answer faked.
  *
  * Sections:
  *  - Constants
@@ -186,6 +187,59 @@ const selTabFun = async ( curPagObj : Page, tabIdeStr : string ) : Promise< void
 
 
 
+// #region senFilFun
+
+/**
+ * senFilFun = Send Filled Function
+ *
+ * @summary
+ * Fills the open form's subject and message, answers the form's POST to the
+ * app's root with the given status, or drops the connection when the status
+ * is 0, and presses "Send".
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The page whose form is open.
+ * @param resStaNum - Response Status Number: The status to answer with, or 0
+ *                    to drop the connection.
+ *
+ * @returns A promise that settles once "Send" is pressed, with no value.
+ *
+ * @example
+ * ```ts
+ * await senFilFun(page, 200) // => Promise<void>
+ * ```
+ *
+*/
+
+async function senFilFun ( curPagObj : Page, resStaNum : number ) : Promise< void > {
+
+
+	await curPagObj.route( '**/', ( rouReqObj ) => { // What: Post Route Call. Why: The send has to reach no real server, with its answer chosen by the test. How: This answers the root's POST, and lets every other request through.
+
+
+		if ( rouReqObj.request().method() !== 'POST' ) return rouReqObj.fallback(); // What: Non-Post Guard. Why: The page itself loads from the same address. How: This passes any other request on.
+
+
+
+		return resStaNum ? rouReqObj.fulfill( { status : resStaNum } ) : rouReqObj.abort(); // What: Post Answer Return. Why: Each test fakes one server answer. How: This answers with the status, or drops the connection for 0.
+
+
+	} );
+
+
+	await curPagObj.getByPlaceholder( 'What’s going on?' ).fill( 'Audit check' );                   // What: Subject Fill Call. Why: Both fields are needed to send. How: This types a subject.
+	await curPagObj.getByPlaceholder( 'The more detail, the better.' ).fill( 'Testing the form.' ); // What: Message Fill Call. Why: Both fields are needed to send. How: This types a message.
+
+	await curPagObj.getByRole( 'button', { exact : true, name : 'Send' } ).click(); // What: Send Click Call. Why: The form sends from its "Send" button. How: This presses it.
+
+
+}
+
+// #endregion senFilFun
+
+
+
 // #region subHolFun
 
 /**
@@ -231,7 +285,7 @@ const subHolFun = async ( curPagObj : Page, holNamStr : string, holDatStr : stri
 
 // #region Exports
 
-export { opeDayFun, opeFixFun, selTabFun, subHolFun, TIP_URL_STR }; // What: Named Exports. Why: Days are opened, the backup loaded, tabs switched, holidays added, and the tip placeholder read through these. How: This exports opeDayFun, opeFixFun, selTabFun, subHolFun, and TIP_URL_STR by name.
+export { opeDayFun, opeFixFun, selTabFun, senFilFun, subHolFun, TIP_URL_STR }; // What: Named Exports. Why: Days are opened, the backup loaded, tabs switched, holidays added, and the tip placeholder read through these. How: This exports opeDayFun, opeFixFun, selTabFun, subHolFun, and TIP_URL_STR by name.
 
 // #endregion Exports
 

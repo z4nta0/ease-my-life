@@ -6,6 +6,7 @@
 import { insClcFun } from './clock.ts'; // What: Install Clock Function. Why: A fresh install still opens on the suites' fixed day. How: This installs the fake clock.
 import { opeFixFun } from './app.ts';   // What: Open Fixture Function. Why: Most states run on real data. How: This loads the backup on its fixed day.
 import { selTabFun } from './app.ts';   // What: Select Tab Function. Why: Each state opens one tab. How: This switches to it through the navigation.
+import { senFilFun } from './app.ts';   // What: Send Filled Function. Why: The support form's result states need a send with the server's answer faked. How: This fills the open form, fakes the answer, and presses "Send".
 
 
 import type { Page } from '@playwright/test'; // What: Page. Why: Opening a state drives a Playwright page. How: This types opeStaFun's page parameter.
@@ -192,10 +193,11 @@ const LEG_PAT_ARR = [ '/privacy', '/terms' ]; // What: Legal Path Array. Why: Th
  * @summary
  * The states only the accessibility specs add, each a look a visitor reaches
  * through a control and can stay on: an info tip opened from the keyboard on
- * Today, a help mode badge's tip opened on a phone, and the support form open
- * on Settings. The two tip rows name their open pop-up, which the keyboard
- * walk expects to close once focus moves past it. Every row shares the
- * {@link StaRcdTyp} shape the shared states use.
+ * Today, a help mode badge's tip opened on a phone, the support form open on
+ * Settings and again after each kind of result it gives, and the rail drawer
+ * open on a phone. The two tip rows name their open pop-up, which the
+ * keyboard walk expects to close once focus moves past it. Every row shares
+ * the {@link StaRcdTyp} shape the shared states use.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -261,6 +263,78 @@ const REA_STA_ARR : StaRcdTyp[] = [ // What: Reachable State Array. Why: A pop-u
 		widNum : 1280,
 
 		actFun : async ( curPagObj ) => { await curPagObj.getByRole( 'button', { exact : true, name : 'Contact Support' } ).click(); } // What: Support Form Action Function. Why: The state shows the support form open. How: This presses the "Contact Support" button.
+
+
+	},
+
+	{ // What: Support Failed Desktop State. Why: A failed send leaves the fallback note, the address, and the copy button beside the form's fields. How: This opens Settings at 1,280px, opens the form, and sends it with the connection dropped.
+
+
+		fixBoo : true,
+		heiNum : 800,
+		ideStr : 'support-failed-desktop',
+		tabStr : 'settings',
+		widNum : 1280,
+
+		actFun : async ( curPagObj ) => { // What: Support Failed Action Function. Why: The state shows the form after a send that didn't go through. How: This opens the form, sends it with the connection dropped, and waits for the fallback note.
+
+
+			await curPagObj.getByRole( 'button', { exact : true, name : 'Contact Support' } ).click(); // What: Support Form Open Click. Why: The form opens from its row. How: This presses the button.
+
+			await senFilFun( curPagObj, 0 ); // What: Failed Send Call. Why: The fallback note shows only after a failed send. How: This sends with the connection dropped.
+
+			await curPagObj.getByRole( 'button', { exact : true, name : 'Copy address' } ).waitFor(); // What: Fallback Wait. Why: The checks read the page once the note shows. How: This waits for the copy button beside it.
+
+
+		}
+
+
+	},
+
+	{ // What: Support Sent Desktop State. Why: A sent message closes the form and leaves a thank-you note in its place. How: This opens Settings at 1,280px, opens the form, and sends it with the server answering 200.
+
+
+		fixBoo : true,
+		heiNum : 800,
+		ideStr : 'support-sent-desktop',
+		tabStr : 'settings',
+		widNum : 1280,
+
+		actFun : async ( curPagObj ) => { // What: Support Sent Action Function. Why: The state shows the thank-you note after a sent message. How: This opens the form, sends it with a 200 answer, and waits for the note.
+
+
+			await curPagObj.getByRole( 'button', { exact : true, name : 'Contact Support' } ).click(); // What: Support Form Open Click. Why: The form opens from its row. How: This presses the button.
+
+			await senFilFun( curPagObj, 200 ); // What: Sent Send Call. Why: The thank-you note shows only after a sent message. How: This sends with the server answering 200.
+
+			await curPagObj.getByText( 'Message sent, thanks!' ).waitFor(); // What: Thank-You Wait. Why: The checks read the page once the note shows. How: This waits for its text.
+
+
+		}
+
+
+	},
+
+	{ // What: Support Invalid Desktop State. Why: An empty send leaves the validation note beside the form's fields. How: This opens Settings at 1,280px, opens the form, and presses "Send" with both fields empty.
+
+
+		fixBoo : true,
+		heiNum : 800,
+		ideStr : 'support-invalid-desktop',
+		tabStr : 'settings',
+		widNum : 1280,
+
+		actFun : async ( curPagObj ) => { // What: Support Invalid Action Function. Why: The state shows the form after a send it refused. How: This opens the form, presses "Send" empty, and waits for the validation note.
+
+
+			await curPagObj.getByRole( 'button', { exact : true, name : 'Contact Support' } ).click(); // What: Support Form Open Click. Why: The form opens from its row. How: This presses the button.
+
+			await curPagObj.getByRole( 'button', { exact : true, name : 'Send' } ).click(); // What: Empty Send Click. Why: An empty send is refused. How: This presses "Send" with nothing typed.
+
+			await curPagObj.getByText( 'Please fill out both form fields.' ).waitFor(); // What: Validation Wait. Why: The checks read the page once the note shows. How: This waits for its text.
+
+
+		}
 
 
 	},

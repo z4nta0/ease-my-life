@@ -6,6 +6,7 @@
 import { expect    } from '@playwright/test';  // What: Expect. Why: Each check passes only when the result is announced and focus lands where it should. How: This asserts on what each check reads.
 import { opeFixFun } from '../support/app.ts'; // What: Open Fixture Function. Why: The Settings tab needs the app loaded with data. How: This loads the backup and opens the app.
 import { selTabFun } from '../support/app.ts'; // What: Select Tab Function. Why: Each form lives on its own tab. How: This switches to it.
+import { senFilFun } from '../support/app.ts'; // What: Send Filled Function. Why: The failed, sent, and copied checks send the form with the server's answer faked. How: This fills the open form, fakes the answer, and presses "Send".
 import { subHolFun } from '../support/app.ts'; // What: Submit Holiday Function. Why: The holiday result needs a holiday added through the real form. How: This fills the form and presses "Add".
 import { test      } from '@playwright/test';  // What: Test. Why: Each check is its own test. How: This declares them.
 
@@ -90,59 +91,6 @@ async function opeForFun ( curPagObj : Page ) : Promise< void > {
 }
 
 // #endregion opeForFun
-
-
-
-// #region senFilFun
-
-/**
- * senFilFun = Send Filled Function
- *
- * @summary
- * Fills the open form's subject and message, answers the form's POST to the
- * app's root with the given status, or drops the connection when the status
- * is 0, and presses "Send".
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param curPagObj - Current Page Object: The page whose form is open.
- * @param resStaNum - Response Status Number: The status to answer with, or 0
- *                    to drop the connection.
- *
- * @returns A promise that settles once "Send" is pressed, with no value.
- *
- * @example
- * ```ts
- * await senFilFun(page, 200) // => Promise<void>
- * ```
- *
-*/
-
-async function senFilFun ( curPagObj : Page, resStaNum : number ) : Promise< void > {
-
-
-	await curPagObj.route( '**/', ( rouReqObj ) => { // What: Post Route Call. Why: The send has to reach no real server, with its answer chosen by the test. How: This answers the root's POST, and lets every other request through.
-
-
-		if ( rouReqObj.request().method() !== 'POST' ) return rouReqObj.fallback(); // What: Non-Post Guard. Why: The page itself loads from the same address. How: This passes any other request on.
-
-
-
-		return resStaNum ? rouReqObj.fulfill( { status : resStaNum } ) : rouReqObj.abort(); // What: Post Answer Return. Why: Each test fakes one server answer. How: This answers with the status, or drops the connection for 0.
-
-
-	} );
-
-
-	await curPagObj.getByPlaceholder( 'What’s going on?' ).fill( 'Audit check' );                   // What: Subject Fill Call. Why: Both fields are needed to send. How: This types a subject.
-	await curPagObj.getByPlaceholder( 'The more detail, the better.' ).fill( 'Testing the form.' ); // What: Message Fill Call. Why: Both fields are needed to send. How: This types a message.
-
-	await curPagObj.getByRole( 'button', { exact : true, name : 'Send' } ).click(); // What: Send Click Call. Why: The form sends from its "Send" button. How: This presses it.
-
-
-}
-
-// #endregion senFilFun
 
 // #endregion Helpers
 
