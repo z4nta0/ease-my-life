@@ -202,7 +202,7 @@ function migStaFun ( curStaObj : RawSavTyp ) : StaAppTyp {
 
 
 
-	if ( curStaObj && curStaObj.daily && !curStaObj.daily.runTime ) curStaObj.daily.runTime = '04:00'; // What: Daily Run-Time Backfill. Why: The Daily generator's own auto-run time was added later, defaulting to 4:00am. How: This backfills curStaObj.daily.runTime when curStaObj.daily exists but lacks one.
+	if ( curStaObj && curStaObj.daily && !curStaObj.daily.runTime ) curStaObj.daily.runTime = '04:00'; // What: Daily Run-Time Backfill. Why: The Daily Generator's own auto-run time was added later, defaulting to 4:00am. How: This backfills curStaObj.daily.runTime when curStaObj.daily exists but lacks one.
 
 
 
@@ -230,7 +230,7 @@ function migStaFun ( curStaObj : RawSavTyp ) : StaAppTyp {
 
 
 
-	if ( curStaObj && curStaObj.daily && !curStaObj.daily.mode ) curStaObj.daily.mode = 'auto'; // What: Daily Mode Backfill. Why: Whether the Daily generator runs on its own or only manually was added later, defaulting to 'auto'. How: This backfills curStaObj.daily.mode when curStaObj.daily exists but lacks one.
+	if ( curStaObj && curStaObj.daily && !curStaObj.daily.mode ) curStaObj.daily.mode = 'auto'; // What: Daily Mode Backfill. Why: Whether the Daily Generator runs on its own or only manually was added later, defaulting to 'auto'. How: This backfills curStaObj.daily.mode when curStaObj.daily exists but lacks one.
 
 
 

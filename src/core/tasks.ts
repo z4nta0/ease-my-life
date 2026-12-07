@@ -112,8 +112,8 @@ type TodVisTyp = { // What: Today Visibility Type. Why: The schedule editor expl
  *
  * @summary
  * The Today tab's reminders list is generator-driven, not calendar-
- * driven: a reminder due on a new day shouldn't appear until the daily
- * generator (auto or manual "Regenerate") actually runs on/after that
+ * driven: a reminder due on a new day shouldn't appear until the Daily
+ * Generator (auto or manual "Regenerate") actually runs on/after that
  * day, exactly like picker entries only change on generation. Callers
  * computing what's currently shown on Today (visibility, done-state,
  * streak) should pass this as their date instead of letting it default

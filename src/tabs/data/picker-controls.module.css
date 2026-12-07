@@ -1346,7 +1346,7 @@
 
 
 
-.offNotDiv { /* What: Off Note Div. Why: A picker left out of the daily generator says it only runs on demand, where its schedule rows would be. How: This sets a small italic muted note sized like a row, with its text vertically centered. */
+.offNotDiv { /* What: Off Note Div. Why: A picker left out of the Daily Generator says it only runs on demand, where its schedule rows would be. How: This sets a small italic muted note sized like a row, with its text vertically centered. */
 
 
 	align-content : center;

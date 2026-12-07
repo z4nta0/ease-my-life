@@ -726,7 +726,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 		selStr    : ':is([data-element-name-hook~="genLisBut"], [data-element-name-hook~="genLisSpa"])',
 		titStr    : 'Regenerate',
 
-		bodEle : <>This re-runs the daily generator manually, replacing your todo list. Anything already marked complete will be replaced too and won’t show up in the Stats tab.</>
+		bodEle : <>This re-runs the Daily Generator manually, replacing your todo list. Anything already marked complete will be replaced too and won’t show up in the Stats tab.</>
 
 
 	},
@@ -799,7 +799,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 
 				<p>This explains the icons that are used in the Status column below.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
 
-				<p><b>Auto-picked:</b> This indicates that an item was chosen automatically by the daily generator.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
+				<p><b>Auto-picked:</b> This indicates that an item was chosen automatically by the Daily Generator.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
 
 				<p><b>Pushed:</b> This indicates that an item was pushed onto your todo list manually from the Pickers page.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
 

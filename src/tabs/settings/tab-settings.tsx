@@ -20,7 +20,7 @@ import { HelOveCom    } from '../../help/mode.tsx';                 // What: Hel
 import { HolEdiCom    } from './holiday-editor.tsx';                // What: Holiday Editor Component. Why: The Holidays section's own editable list lives in its own file. How: This is rendered once in TabSetCom's Holidays section.
 import { InfTipCom    } from '../../ui/info-tip.tsx';               // What: Info Tip Component. Why: A disabled "Export"/"Reset" button still needs to explain why it is disabled. How: This wraps those buttons, given a label prop with the explanation.
 import { LegModCom    } from './legal-docs.tsx';                    // What: Legal Modal Component. Why: The Legal section's "View" buttons need somewhere to actually show the Privacy Policy/Terms of Service text. How: This is rendered once, driven by legDocStr, and closed by clearing that state back to null.
-import { NOT_NAM_OBJ  } from '../../platform/notify.ts';            // What: Notification Namespace Object. Why: The Daily generator's notify-me row needs to read/request the browser's notification permission. How: This is called through its own methods, such as perCheFun().
+import { NOT_NAM_OBJ  } from '../../platform/notify.ts';            // What: Notification Namespace Object. Why: The Daily Generator's notify-me row needs to read/request the browser's notification permission. How: This is called through its own methods, such as perCheFun().
 import { ONB_SPI_ARR  } from '../../state/onboarding-seed-data.ts'; // What: Onboarding Sample-Picker-Identifiers Array. Why: Replaying the welcome tour needs to tell a real, established account apart from one still holding only seeded sample pickers. How: This is checked against staAppObj.pickers to decide whether to self-heal stale onboarding flags before the tour starts.
 import { PicAniCom    } from './previews.tsx';                      // What: Picker Animation Component. Why: The picker-animation style picker needs a live preview the user can play. How: This is rendered inside the Picker Animation card, driven by picPreStr/picTokNum.
 import { PWA_NAM_OBJ  } from '../../platform/pwa.ts';               // What: Progressive Web App Namespace Object. Why: The Data Control section reports install/persistence state and drives the install prompt. How: This is called through its own methods, such as isaStaFun().
@@ -100,7 +100,7 @@ const SET_SEC_ARR = [ // What: Settings Section Array. Why: This drives both the
 
 
 	{ ideStr : 'appearance', labStr : 'Appearance'      }, // What: Appearance Section Object. Why: Theme, animation, and layout controls live here. How: This is the first rail link and the tab's own top section.
-	{ ideStr : 'daily',      labStr : 'Daily generator' }, // What: Daily Section Object. Why: The generator's own schedule and notifications live here. How: This is the second rail link.
+	{ ideStr : 'daily',      labStr : 'Daily Generator' }, // What: Daily Section Object. Why: The generator's own schedule and notifications live here. How: This is the second rail link.
 	{ ideStr : 'holidays',   labStr : 'Holidays'        }, // What: Holidays Section Object. Why: The holiday and days-off editor lives here. How: This is the third rail link.
 	{ ideStr : 'data',       labStr : 'Data control'    }, // What: Data Section Object. Why: Storage status, install, export, import, and reset live here. How: This is the fourth rail link.
 	{ ideStr : 'account',    labStr : 'Account'         }, // What: Account Section Object. Why: Sign-in and sync live here. How: This is the fifth rail link.
@@ -125,8 +125,8 @@ const SET_SEC_ARR = [ // What: Settings Section Array. Why: This drives both the
  *
  * @summary
  * Formats a 24-hour "HH:MM" run-time string, as persisted for the Daily
- * generator's automatic run time, into a friendly 12-hour clock label
- * such as "4:00 AM" for the Daily generator section's own copy.
+ * Generator's automatic run time, into a friendly 12-hour clock label
+ * such as "4:00 AM" for the Daily Generator section's own copy.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -318,9 +318,9 @@ type TecProTyp = { accSynObj : AccSynTyp, actStoObj : ActStoTyp, onNavHomFun? : 
  * @summary
  * Renders the whole Settings tab: a left-hand section rail (above the sections
  * at 760px wide and below, where it becomes a sticky pill bar) beside a
- * right-hand pane holding every section in order (Appearance, Daily generator,
+ * right-hand pane holding every section in order (Appearance, Daily Generator,
  * Holidays, Data control, Account, About, Legal). Owns the Appearance preview
- * stages, the Daily generator's notification permission flow, the Data Control
+ * stages, the Daily Generator's notification permission flow, the Data Control
  * section's install/persist/export/import/reset flows, and the Legal modal.
  *
  * @author z4nta0 <https://github.com/z4nta0>
@@ -841,7 +841,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 	const onRunChaFun = ( newTimStr : string ) => { // What: On Run Change Function. Why: Changing the run-time is a deliberate gesture this section can ask notification permission from. How: This saves the new run time, then (if supported) calls askOncFun, which prompts only until the user has answered.
 
 
-		actStoObj.daiTimFun( newTimStr ); // What: Run Time Save Call. Why: This is the actual persisted setting the Daily generator reads to know when to run. How: This calls actStoObj.daiTimFun with newTimStr.
+		actStoObj.daiTimFun( newTimStr ); // What: Run Time Save Call. Why: This is the actual persisted setting the Daily Generator reads to know when to run. How: This calls actStoObj.daiTimFun with newTimStr.
 
 
 		if ( NOT_NAM_OBJ ) NOT_NAM_OBJ.askOncFun().then( () => setNotPerStr( NOT_NAM_OBJ.perCheFun() ) ); // What: Ask Once Call. Why: This specific gesture is the one moment this app ever asks for notification permission unprompted. How: This calls NOT_NAM_OBJ.askOncFun, refreshing notPerStr once it resolves.
@@ -1462,7 +1462,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 
-	const daiModStr = ( staAppObj.daily && staAppObj.daily.mode ) || 'auto'; // What: Daily Mode String. Why: The Daily generator section's own copy and controls all branch on whether the generator runs automatically or manually. How: This reads staAppObj.daily's own mode, defaulting to 'auto'.
+	const daiModStr = ( staAppObj.daily && staAppObj.daily.mode ) || 'auto'; // What: Daily Mode String. Why: The Daily Generator section's own copy and controls all branch on whether the generator runs automatically or manually. How: This reads staAppObj.daily's own mode, defaulting to 'auto'.
 
 	// #endregion Row Summary Values
 
@@ -2049,18 +2049,18 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 						className={ cssModObj.setDaiSec }
 
 						data-element-name-hook='setDaiSec'
-					>{ /* What: Settings Daily Section Element. Why: This is the Daily generator section's own root, registering itself for scroll-spy/jump-to. How: This wraps the section header, the intro copy, and the generator's own settings CarSurCom. Its data-element-name-hook is read by the tours and help mode. */ }
+					>{ /* What: Settings Daily Section Element. Why: This is the Daily Generator section's own root, registering itself for scroll-spy/jump-to. How: This wraps the section header, the intro copy, and the generator's own settings CarSurCom. Its data-element-name-hook is read by the tours and help mode. */ }
 
 
 						<div className={ cssModObj.secHeaDiv }>{ /* What: Section Header Div Element. Why: Every section names itself with this same small heading style. How: This wraps the section's own kicker span below. */ }
 
 
-							<span className={ cssModObj.secKicSpa }>Daily generator</span>{ /* What: Section Kicker Span Element. Why: The section's own name uses the shared small kicker style. How: This renders the fixed text "Daily generator". */ }
+							<span className={ cssModObj.secKicSpa }>Daily Generator</span>{ /* What: Section Kicker Span Element. Why: The section's own name uses the shared small kicker style. How: This renders the fixed text "Daily Generator". */ }
 
 
 						</div>
 
-						<p className={ cssModObj.secSubPar }>The Daily generator can always be run manually from the Today page regardless of this setting. Which pickers are included in the Daily generator can be found with their own settings in the Data page.</p>{ /* What: Section Sub Paragraph Element. Why: Every section has its own short intro line beneath its heading. How: This renders the fixed intro copy for the Daily generator. */ }
+						<p className={ cssModObj.secSubPar }>The Daily Generator can always be run manually from the Today page regardless of this setting. Which pickers are included in the Daily Generator can be found with their own settings in the Data page.</p>{ /* What: Section Sub Paragraph Element. Why: Every section has its own short intro line beneath its heading. How: This renders the fixed intro copy for the Daily Generator. */ }
 
 
 
@@ -2087,13 +2087,13 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 										{ daiModStr === 'auto' ? ( // What: Auto Mode Check. Why: The description reads differently depending on whether the generator runs on its own. How: This renders the scheduled copy while daiModStr is 'auto', otherwise the manual copy.
 
 
-											<React.Fragment>Daily generator will run automatically every day at <strong>{ forRunFun( ( staAppObj.daily && staAppObj.daily.runTime ) || '04:00' ) }</strong>.</React.Fragment> // What: Scheduled Copy Fragment. Why: This tells the user exactly when the generator will next run. How: This renders the formatted run time in bold via forRunFun.
+											<React.Fragment>Daily Generator will run automatically every day at <strong>{ forRunFun( ( staAppObj.daily && staAppObj.daily.runTime ) || '04:00' ) }</strong>.</React.Fragment> // What: Scheduled Copy Fragment. Why: This tells the user exactly when the generator will next run. How: This renders the formatted run time in bold via forRunFun.
 
 
 										) : ( // What: Manual Mode Branch. Why: With auto mode off, the generator only runs by hand. How: This renders the else branch, taken while daiModStr is 'manual'.
 
 
-											<React.Fragment>Daily generator can only be run <strong>manually</strong> via the generator button at the bottom of the Today page.</React.Fragment> // What: Manual Copy Fragment. Why: This points the user at the manual generator button instead. How: This renders fixed copy with "manually" in bold.
+											<React.Fragment>Daily Generator can only be run <strong>manually</strong> via the generator button at the bottom of the Today page.</React.Fragment> // What: Manual Copy Fragment. Why: This points the user at the manual generator button instead. How: This renders fixed copy with "manually" in bold.
 
 
 										) }
@@ -2107,7 +2107,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 									data-element-name-hook='togSwiBut'
 
-									aria-label='Run the Daily generator automatically'
+									aria-label='Run the Daily Generator automatically'
 									aria-pressed={ daiModStr === 'auto' }
 
 									onClick={ () => actStoObj.daiModFun( daiModStr === 'auto' ? 'manual' : 'auto' ) } // What: Mode Toggle Handler. Why: Each press flips the generator between its two modes. How: This saves 'manual' while daiModStr is 'auto' and 'auto' otherwise.
@@ -2154,7 +2154,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 									type='time'
 									value={ ( staAppObj.daily && staAppObj.daily.runTime ) || '04:00' } // What: Run Time Value. Why: The time field needs a time to show even when none is saved. How: This reads the saved runTime, or '04:00' when daily or runTime is missing.
 
-									aria-label='Daily generator run time'
+									aria-label='Daily Generator run time'
 
 									onChange={ ( chaEveObj ) => onRunChaFun( chaEveObj.target.value ) }
 									onKeyDown={ ( keyEveObj ) => { if ( keyEveObj.key === 'Escape' ) keyEveObj.currentTarget.blur(); } } // What: Run Time Key Down Handler. Why: Escape should leave the time field so keyboard focus is not held in it. How: This blurs the input only when the pressed key is Escape and ignores every other key.

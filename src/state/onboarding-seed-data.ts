@@ -67,7 +67,7 @@ type RawStaTyp = { pickLog : RawPicTyp[], reminderLog : RawRemTyp[], reminderSki
  * make a generated day look like a fuller, more realistic todo list
  * instead of a single lonely item. Each one uses the create-a-picker
  * form's own defaults (daily cadence, every day of the week, holidays
- * not skipped, included in the daily generator) aside from what is
+ * not skipped, included in the Daily Generator) aside from what is
  * specified here. Seeded alongside ONB_EXA_OBJ.
  *
  * Every entry below shares this exact shape, and none of them repeat

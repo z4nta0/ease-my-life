@@ -139,7 +139,7 @@ const APP_FEA_ARR = [ // What: App Feature Array. Why: Every App Feature tutoria
 		ideStr : 'feat_run_time',
 		labStr : 'Adjust your generator run time',
 		pagStr : 'settings',
-		pilArr : [ 'settings page', 'daily generator', 'run time' ],
+		pilArr : [ 'settings page', 'Daily Generator', 'run time' ],
 		timStr : '< 1 min',
 		titStr : 'Generator Run Time',
 
@@ -660,7 +660,7 @@ const buiTesFun = ( feaIdeStr : string, actStoObj : ActStoTyp, alrProBoo : boole
 				tabStr : 'settings',                              // What: Tab String. Why: GuiTouCom needs to know which app tab this step's own target lives on. How: This is read by GuiTouCom's own tab-sync effect.
 				titStr : 'Daily Generator Settings',              // What: Title String. Why: This step's own coach card needs a heading naming what it does. How: GuiTouCom renders this as the step's own heading text.
 
-				bodEle : <>This is where you can <b>control the daily generator</b>: turn auto-generation on or off, choose what time it runs, and enable notifications for when it does. This concludes the “Adjust your generator run time” tutorial. Click “Done” when you are ready.</> // What: Body Element. Why: This step's own coach card needs a plain description plus a closing instruction. How: GuiTouCom renders this as the step's own descriptive paragraph.
+				bodEle : <>This is where you can <b>control the Daily Generator</b>: turn auto-generation on or off, choose what time it runs, and enable notifications for when it does. This concludes the “Adjust your generator run time” tutorial. Click “Done” when you are ready.</> // What: Body Element. Why: This step's own coach card needs a plain description plus a closing instruction. How: GuiTouCom renders this as the step's own descriptive paragraph.
 
 
 			}

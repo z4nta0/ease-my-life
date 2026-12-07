@@ -233,7 +233,7 @@ function buiCleFun () : CleStaTyp {
 
 		conditionalLog  : [],                                                          // What: Conditional Log. Why: A brand-new user has no conditional trigger history at all. How: This is an empty array.
 		conditionals    : [],                                                          // What: Conditionals. Why: A brand-new user has no conditionals at all. How: This is an empty array.
-		daily           : { mode : 'auto', pickerIds : [], runTime : '04:00' },        // What: Daily. Why: The Daily generator needs a valid, empty configuration to start from. How: This is an empty pickerIds list paired with the app's own default runTime/mode.
+		daily           : { mode : 'auto', pickerIds : [], runTime : '04:00' },        // What: Daily. Why: The Daily Generator needs a valid, empty configuration to start from. How: This is an empty pickerIds list paired with the app's own default runTime/mode.
 		holidays        : HOL_NAM_OBJ.defStaFun(),                                     // What: Holidays. Why: A brand-new user still needs a real, canonical holidays-state shape. How: This calls HOL_NAM_OBJ's own defStaFun.
 		items           : [],                                                          // What: Items. Why: A brand-new user has no items at all. How: This is an empty array.
 		onboarding      : { dismissed : false, welcomed : false },                     // What: Onboarding. Why: A brand-new user must actually see onboarding (the welcome modal, tour, and checklist). How: This marks onboarding as neither welcomed nor dismissed.
@@ -568,7 +568,7 @@ function picLogFun ( allIteArr : IteRcdTyp[], allPicArr : PicRcdTyp[], isaVacFun
 
 			const isaDonBoo = Math.random() < 0.82;                                               // What: Is-A Done Boolean. Why: A real generated pick is usually, but not always, actually completed. How: This rolls an 82% chance of having been completed.
 			const souRolNum = Math.random();                                                      // What: Source Roll Number. Why: The source mix below needs one shared random roll to pick from. How: This rolls once, reused by souValStr's own ternary chain directly below.
-			const souValStr = souRolNum < 0.10 ? 'manual' : souRolNum < 0.16 ? 'reroll' : 'auto'; // What: Source Value String. Why: Most picks come from the daily generator, with a smaller mix of hand-pushed and rerolled picks. How: This resolves souRolNum into 'manual' (10%), 'reroll' (6%), or 'auto' (the remaining 84%).
+			const souValStr = souRolNum < 0.10 ? 'manual' : souRolNum < 0.16 ? 'reroll' : 'auto'; // What: Source Value String. Why: Most picks come from the Daily Generator, with a smaller mix of hand-pushed and rerolled picks. How: This resolves souRolNum into 'manual' (10%), 'reroll' (6%), or 'auto' (the remaining 84%).
 
 
 

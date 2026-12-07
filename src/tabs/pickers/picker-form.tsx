@@ -1127,7 +1127,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 			avoidDuplicates : avoDupBoo,                     // What: Avoid Duplicates. Why: The picker saves the duplicates toggle. How: This passes avoDupBoo.
 			daysOfWeek      : runDowArr,                     // What: Days Of Week. Why: The picker saves its chosen run days. How: This passes runDowArr.
 			group           : effGroStr,                     // What: Group. Why: The picker saves its chosen or newly-typed group. How: This passes effGroStr.
-			includeInDaily  : incDaiBoo,                     // What: Include In Daily. Why: The store adds or removes the picker from the daily generator. How: This passes incDaiBoo.
+			includeInDaily  : incDaiBoo,                     // What: Include In Daily. Why: The store adds or removes the picker from the Daily Generator. How: This passes incDaiBoo.
 			mode            : selModStr,                     // What: Mode. Why: The picker saves its chosen mode. How: This passes selModStr.
 			name            : capStrFun( newNamStr.trim() ), // What: Name. Why: The picker saves a tidied, capitalized name. How: This trims newNamStr and capitalizes it.
 			skipHolidays    : skiHolBoo,                     // What: Skip Holidays. Why: The picker saves the holiday toggle. How: This passes skiHolBoo.
@@ -1749,7 +1749,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 								disHelEle={ <React.Fragment>This picker <strong>will not run</strong> automatically, but you can still run it manually from this tab.</React.Fragment> } // What: Daily Disabled Fragment. Why: The daily-generator note needs its own live wording for the disabled state. How: This renders while incDaiBoo is false.
 								enaHelEle={ <React.Fragment>This picker <strong>will run</strong> automatically as part of your daily list or whenever you tap “Regenerate” in the Today tab.</React.Fragment> } // What: Daily Enabled Fragment. Why: The daily-generator note needs its own live wording for the enabled state. How: This renders while incDaiBoo is true.
-								labTexStr='Include in the daily generator'
+								labTexStr='Include in the Daily Generator'
 								value={ incDaiBoo }
 
 								onClick={ () => { // What: On Click Handler. Why: The daily switch should also let the schedule scroll into view. How: This marks the toggle as user-driven, then flips incDaiBoo.

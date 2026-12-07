@@ -1025,7 +1025,7 @@
 
 /* #region schSetDiv */
 
-.schSetDiv { /* What: Schedule Settings Div. Why: The daily generator's cadence, days, holidays, and duplicates settings stack under its toggle. How: This stacks them in a widely spaced column. */
+.schSetDiv { /* What: Schedule Settings Div. Why: The Daily Generator's cadence, days, holidays, and duplicates settings stack under its toggle. How: This stacks them in a widely spaced column. */
 
 
 	display        : flex;

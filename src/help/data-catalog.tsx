@@ -718,7 +718,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 
 		ideStr    : 'dataPickerDailyToggle',
 		padYcoNum : 0, // padYcoNum:0, same .setLinDiv zero-gap stacking, touching Picker Cadence below.
-		selStr    : '[data-element-name-hook~="setLinDiv"]:has(button[aria-label*="daily generator"])',
+		selStr    : '[data-element-name-hook~="setLinDiv"]:has(button[aria-label*="Daily Generator"])',
 		titStr    : 'Daily Generator Toggle',
 
 		bodEle : <>This determines whether the picker will be included in the app’s daily auto-generator. When on, this picker’s items will be automatically added to your todo list. When off, the picker won’t run automatically, but you can still generate a pick manually from the Pickers tab.</>
@@ -783,7 +783,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 
 	},
 
-	{ // What: Picker Duplicate Items Toggle Help Item. Why: This is the on-demand help tip for the Picker Duplicate Items Toggle element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // Moved out of "When it runs" into its own Item Controls section (alongside "Fill"/"Refill" below), avoiding duplicate item names has nothing to do with the Daily generator/schedule that section is about.
+	{ // What: Picker Duplicate Items Toggle Help Item. Why: This is the on-demand help tip for the Picker Duplicate Items Toggle element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // Moved out of "When it runs" into its own Item Controls section (alongside "Fill"/"Refill" below), avoiding duplicate item names has nothing to do with the Daily Generator/schedule that section is about.
 
 
 		ideStr    : 'dataPickerAvoidDuplicates',

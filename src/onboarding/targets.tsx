@@ -103,7 +103,7 @@ const NAV_TAR_OBJ : Record< string, { bodEle : ReactNode, selStr : string, titSt
 		selStr : '[data-tab-button-key="settings"]',
 		titStr : 'The Settings Page',
 
-		bodEle : <>The Settings page is where you can customize various aspects of the app and can be found using the gear icon indicated here. The Settings page allows you to change the app’s theme and animations, adjust the daily generator, customize holiday observances, <b>install the app</b>, export or import your data, and contact the developer.</>
+		bodEle : <>The Settings page is where you can customize various aspects of the app and can be found using the gear icon indicated here. The Settings page allows you to change the app’s theme and animations, adjust the Daily Generator, customize holiday observances, <b>install the app</b>, export or import your data, and contact the developer.</>
 
 
 	},

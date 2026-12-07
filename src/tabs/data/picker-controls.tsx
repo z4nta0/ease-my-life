@@ -1366,15 +1366,15 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 					<span className={ cssModObj.setLabSpa }>{ /* What: Setting Label Span Element. Why: The toggle's own name and live explanation belong together. How: This wraps the name and sub spans below. */ }
 
 
-						<span className={ cssModObj.setNamSpa }>In the daily generator</span>{ /* What: Setting Name Span Element. Why: The row needs its own literal name. How: This renders the literal text "In the daily generator". */ }
+						<span className={ cssModObj.setNamSpa }>In the Daily Generator</span>{ /* What: Setting Name Span Element. Why: The row needs its own literal name. How: This renders the literal text "In the Daily Generator". */ }
 
 						<span
 							key={ draPicObj.includeInDaily ? 'on' : 'off' } // What: Explanation Key. Why: The explanation fades between its two versions. How: This keys the span 'on' while includeInDaily is true and 'off' otherwise, so a change remounts it.
 
 							className={` ${ cssModObj.setSubSpa }   ${ cssModObj.setSubSpaFade } `}
 						>{ /* What: Setting Sub Span Element. Why: The row needs a live one-line explanation, cross-faded via its own key change. How: This renders whichever of the 2 explanations below matches draPicObj.includeInDaily. */ }
-							{ draPicObj.includeInDaily // What: Daily Membership Check. Why: The explanation depends on whether the picker is in the daily generator. How: This picks one of the 2 phrases below based on draPicObj.includeInDaily.
-								? <>will run <strong>every time</strong> the Today page’s daily generator is run</> // What: Daily Phrase. Why: A member picker runs every time the generator does. How: This renders a fixed explanation.
+							{ draPicObj.includeInDaily // What: Daily Membership Check. Why: The explanation depends on whether the picker is in the Daily Generator. How: This picks one of the 2 phrases below based on draPicObj.includeInDaily.
+								? <>will run <strong>every time</strong> the Today page’s Daily Generator is run</> // What: Daily Phrase. Why: A member picker runs every time the generator does. How: This renders a fixed explanation.
 								: <>can only be <strong>run manually</strong> in the Pickers tab</>                 // What: Manual Phrase. Why: A non-member picker can only be run by hand. How: This renders a fixed explanation pointing at the Pickers tab.
 							}
 						</span>
@@ -1387,10 +1387,10 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 						data-element-name-hook='togSwiBut'
 
-						aria-label={ `${ draPicObj.includeInDaily ? 'Remove from' : 'Add to' } the daily generator` } // What: Switch Label. Why: The accessible name should say what pressing the switch does. How: This reads "Remove from the daily generator" while the picker is in the daily generator and "Add to the daily generator" while it isn't.
+						aria-label={ `${ draPicObj.includeInDaily ? 'Remove from' : 'Add to' } the Daily Generator` } // What: Switch Label. Why: The accessible name should say what pressing the switch does. How: This reads "Remove from the Daily Generator" while the picker is in the Daily Generator and "Add to the Daily Generator" while it isn't.
 						aria-pressed={ draPicObj.includeInDaily }
 
-						onClick={ () => patPicFun( { includeInDaily : !draPicObj.includeInDaily } ) } // What: On Click Handler. Why: The switch adds or removes this picker from the daily generator, as part of the draft. How: This flips the draft's includeInDaily.
+						onClick={ () => patPicFun( { includeInDaily : !draPicObj.includeInDaily } ) } // What: On Click Handler. Why: The switch adds or removes this picker from the Daily Generator, as part of the draft. How: This flips the draft's includeInDaily.
 					><i className={ cssModObj.swiKnoIta } />{ /* What: Switch Knob Italic Element. Why: This is the switch's own purely decorative sliding knob. How: This renders empty, positioned entirely via CSS off its parent button's own aria-checked or aria-pressed. */ }</button>{ /* What: Toggle Switch Button Element. Why: This is the actual on/off control for daily-generator membership. How: This flips the draft's includeInDaily on click. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
@@ -1398,7 +1398,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 
-				<ColDisCom open={ draPicObj.includeInDaily }>{ /* What: Collapse Disclosure Component. Why: The full cadence/days/holiday schedule only makes sense while this picker is actually in the daily generator. How: This opens only while draPicObj.includeInDaily is true. */ }
+				<ColDisCom open={ draPicObj.includeInDaily }>{ /* What: Collapse Disclosure Component. Why: The full cadence/days/holiday schedule only makes sense while this picker is actually in the Daily Generator. How: This opens only while draPicObj.includeInDaily is true. */ }
 
 
 					<React.Fragment>{ /* What: Schedule Fragment. Why: The 3 schedule rows below are true siblings with no shared wrapper of their own. How: This groups the cadence, days, and holiday rows without adding an extra DOM node. */ }
@@ -1691,7 +1691,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 									className={` ${ cssModObj.setSubSpa }   ${ cssModObj.setSubSpaFade } `}
 								>{ /* What: Setting Sub Span Element. Why: The row needs a live one-line summary of the chosen weekdays, cross-faded via its own key. How: This lists every chosen day, or a prompt when none are chosen. */ }
 									{ ( draPicObj.daysOfWeek && draPicObj.daysOfWeek.length ) // What: Chosen Days Check. Why: The summary depends on whether any weekday is chosen. How: This picks one of the 2 phrases below based on daysOfWeek having entries.
-										? <>runs in the daily generator every <strong>{ [ ...draPicObj.daysOfWeek ].sort( ( dayOneNum, dayTwoNum ) => dayOneNum - dayTwoNum ).map( ( dayValNum ) => DAY_ABB_ARR[ dayValNum ] ).join( ', ' ) }</strong></> // What: Chosen Days Phrase. Why: At least one day is chosen, so the summary lists them in week order. How: This sorts a copy of daysOfWeek, maps each to its abbreviation, and joins them.
+										? <>runs in the Daily Generator every <strong>{ [ ...draPicObj.daysOfWeek ].sort( ( dayOneNum, dayTwoNum ) => dayOneNum - dayTwoNum ).map( ( dayValNum ) => DAY_ABB_ARR[ dayValNum ] ).join( ', ' ) }</strong></> // What: Chosen Days Phrase. Why: At least one day is chosen, so the summary lists them in week order. How: This sorts a copy of daysOfWeek, maps each to its abbreviation, and joins them.
 										: 'pick at least one day' // What: No Days Phrase. Why: With no day chosen there is nothing to list, so the row prompts for one. How: This renders a fixed prompt.
 									}
 								</span>
@@ -1733,8 +1733,8 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 									className={` ${ cssModObj.setSubSpa }   ${ cssModObj.setSubSpaFade } `}
 								>{ /* What: Setting Sub Span Element. Why: The row needs a live one-line explanation, cross-faded via its own key change. How: This renders whichever of the 2 explanations below matches draPicObj.skipHolidays. */ }
 									{ draPicObj.skipHolidays // What: Skip Holidays Check. Why: The explanation depends on the holiday setting. How: This picks one of the 2 phrases below based on skipHolidays.
-										? <><strong>will not run</strong> in the daily generator on holidays</> // What: Skip Holidays Phrase. Why: The picker sits out holidays. How: This renders a fixed explanation.
-										: <><strong>will run</strong> in the daily generator on holidays</>     // What: Run Holidays Phrase. Why: The picker runs on holidays like any other day. How: This renders a fixed explanation.
+										? <><strong>will not run</strong> in the Daily Generator on holidays</> // What: Skip Holidays Phrase. Why: The picker sits out holidays. How: This renders a fixed explanation.
+										: <><strong>will run</strong> in the Daily Generator on holidays</>     // What: Run Holidays Phrase. Why: The picker runs on holidays like any other day. How: This renders a fixed explanation.
 									}
 								</span>
 
@@ -1763,10 +1763,10 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 
-				<ColDisCom open={ !draPicObj.includeInDaily }>{ /* What: Collapse Disclosure Component. Why: The "Runs on demand only" note only makes sense while this picker is not in the daily generator. How: This opens only while draPicObj.includeInDaily is false. */ }
+				<ColDisCom open={ !draPicObj.includeInDaily }>{ /* What: Collapse Disclosure Component. Why: The "Runs on demand only" note only makes sense while this picker is not in the Daily Generator. How: This opens only while draPicObj.includeInDaily is false. */ }
 
 
-					<div className={ cssModObj.offNotDiv }>Runs on demand only, not in the daily generator.</div>{ /* What: Off Note Div Element. Why: A picker outside the daily generator gets a short reminder that it only runs by hand. How: This renders a fixed note. */ }
+					<div className={ cssModObj.offNotDiv }>Runs on demand only, not in the Daily Generator.</div>{ /* What: Off Note Div Element. Why: A picker outside the Daily Generator gets a short reminder that it only runs by hand. How: This renders a fixed note. */ }
 
 
 				</ColDisCom>

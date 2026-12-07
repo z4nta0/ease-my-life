@@ -165,10 +165,10 @@ const SET_HEL_ARR : HelIteTyp[] = [ // What: Settings Help Array. Why: This is t
 
 		ideStr    : 'dailyAutoToggle',
 		padYcoNum : 0,
-		selStr    : '[data-element-name-hook~="setDaiSec"] [data-element-name-hook~="setRowDiv"]:has(button[aria-label="Run the Daily generator automatically"])',
+		selStr    : '[data-element-name-hook~="setDaiSec"] [data-element-name-hook~="setRowDiv"]:has(button[aria-label="Run the Daily Generator automatically"])',
 		titStr    : 'Run Generator Automatically',
 
-		bodEle : <>This toggles whether the Daily generator runs on its own each day. When off, you’ll need to run it manually using the “Regenerate” button at the bottom of the Today page.</>
+		bodEle : <>This toggles whether the Daily Generator runs on its own each day. When off, you’ll need to run it manually using the “Regenerate” button at the bottom of the Today page.</>
 
 
 	},
@@ -181,7 +181,7 @@ const SET_HEL_ARR : HelIteTyp[] = [ // What: Settings Help Array. Why: This is t
 		selStr    : '[data-element-name-hook~="setDaiSec"] [data-element-name-hook~="runTimDiv"]',
 		titStr    : 'Run Generator Time',
 
-		bodEle : <>This sets what time of day the Daily generator runs automatically. A quiet, early hour works best so your list is ready first thing in the morning.</>
+		bodEle : <>This sets what time of day the Daily Generator runs automatically. A quiet, early hour works best so your list is ready first thing in the morning.</>
 
 
 	},
@@ -238,7 +238,7 @@ const SET_HEL_ARR : HelIteTyp[] = [ // What: Settings Help Array. Why: This is t
 
 	// #region Data Control
 
-	// padYcoNum:0 on the whole group below, same zero-gap setRowDiv stacking as Daily generator above.
+	// padYcoNum:0 on the whole group below, same zero-gap setRowDiv stacking as Daily Generator above.
 	{ // What: Protect Your Data Help Item. Why: This is the on-demand help tip for the Protect Your Data element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 

@@ -3025,7 +3025,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 		const daiRcdObj : Partial< DaiSetTyp > = staAppObj.daily || {}; // What: Daily Record Object. Why: Every check below reads this same resolved daily-generator config. How: This reads staAppObj.daily, falling back to an empty object.
 
 
-		if ( ( daiRcdObj.mode || 'auto' ) !== 'auto' ) return; // What: Not Auto Mode Guard. Why: A manual-only daily generator must never run itself. How: This bails out of the effect entirely unless daiRcdObj.mode resolves to 'auto'.
+		if ( ( daiRcdObj.mode || 'auto' ) !== 'auto' ) return; // What: Not Auto Mode Guard. Why: A manual-only Daily Generator must never run itself. How: This bails out of the effect entirely unless daiRcdObj.mode resolves to 'auto'.
 
 
 
@@ -3275,11 +3275,11 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 
-		return !staAppObj.pickers.some( ( curPicObj ) => { // What: Runnable Picker Check. Why: A single picker able to run today means this empty state doesn't apply. How: This tests pickers one by one against the four gates below until one passes, and the leading ! makes this true only when none of them passes all 4 conditions (visible, in the daily generator, scheduled today, not sitting out today's holiday).
+		return !staAppObj.pickers.some( ( curPicObj ) => { // What: Runnable Picker Check. Why: A single picker able to run today means this empty state doesn't apply. How: This tests pickers one by one against the four gates below until one passes, and the leading ! makes this true only when none of them passes all 4 conditions (visible, in the Daily Generator, scheduled today, not sitting out today's holiday).
 
 
 			const holOkaBoo = !( curPicObj.skipHolidays && holNowBoo );                                             // What: Holiday Okay Boolean. Why: A picker set to skip holidays doesn't run on one. How: This is false only when the picker skips holidays and today is one.
-			const isaDaiBoo = staAppObj.daily.pickerIds.includes( curPicObj.id );                                   // What: Is-A Daily Boolean. Why: Only pickers in the daily generator run on their own. How: This checks the daily picker list.
+			const isaDaiBoo = staAppObj.daily.pickerIds.includes( curPicObj.id );                                   // What: Is-A Daily Boolean. Why: Only pickers in the Daily Generator run on their own. How: This checks the daily picker list.
 			const isaVisBoo = !curPicObj.hidden;                                                                    // What: Is-A Visible Boolean. Why: A still-hidden sample picker never runs. How: This negates the hidden flag.
 			const schTodBoo = !Array.isArray( curPicObj.daysOfWeek ) || curPicObj.daysOfWeek.includes( dowTodNum ); // What: Scheduled Today Boolean. Why: A picker limited to certain weekdays skips the others. How: This is true with no weekday list, or when today is in it.
 

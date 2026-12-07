@@ -234,7 +234,7 @@ const PIC_TAR_OBJ = { // What: Pickers Target Object. Why: buiTesFun below sprea
 		selStr : '[data-element-name-hook~="picEdiBut"]', // What: Selector String. Why: This step highlights the real Edit Picker button. How: GuiTouCom spotlights whatever this selector matches.
 		titStr : 'Edit Picker',
 
-		bodEle : <>This opens the same form used to create a picker, pre-filled with this picker’s current settings. You can <b>adjust its name, group, type, daily generator schedule, or conditional attachment</b>. Its items aren’t edited here, but you can use this picker’s own item list below or the Data tab for that.</>
+		bodEle : <>This opens the same form used to create a picker, pre-filled with this picker’s current settings. You can <b>adjust its name, group, type, Daily Generator schedule, or conditional attachment</b>. Its items aren’t edited here, but you can use this picker’s own item list below or the Data tab for that.</>
 
 
 	},
@@ -384,7 +384,7 @@ const SET_TAR_OBJ = { // What: Settings Target Object. Why: buiTesFun below spre
 		selStr : '[data-element-name-hook~="setDaiSec"]', // What: Selector String. Why: This step highlights the whole Daily Generator section. How: GuiTouCom spotlights whatever this selector matches.
 		titStr : 'Daily Generator',
 
-		bodEle : <>This is where you can <b>control the daily generator</b>: turn auto-generation on or off, choose what time it runs, and enable notifications for when it does.</>
+		bodEle : <>This is where you can <b>control the Daily Generator</b>: turn auto-generation on or off, choose what time it runs, and enable notifications for when it does.</>
 
 
 	},

@@ -111,16 +111,16 @@ test( 'the tab bar moves to the side', async ( { page : curPagObj } ) => { // Wh
 
 
 
-test( 'the daily generator switch and run time save', async ( { page : curPagObj } ) => { // What: Daily Generator Test. Why: Both generator settings must save. How: This changes the time, then the switch, waiting for IndexedDB to hold each.
+test( 'the Daily Generator switch and run time save', async ( { page : curPagObj } ) => { // What: Daily Generator Test. Why: Both generator settings must save. How: This changes the time, then the switch, waiting for IndexedDB to hold each.
 
 
-	await curPagObj.locator( '[aria-label="Daily generator run time"]' ).fill( '07:30' ); // What: Time Fill Call. Why: A new run time is set. How: This types it.
+	await curPagObj.locator( '[aria-label="Daily Generator run time"]' ).fill( '07:30' ); // What: Time Fill Call. Why: A new run time is set. How: This types it.
 
-	await curPagObj.locator( '[aria-label="Daily generator run time"]' ).blur(); // What: Time Commit Call. Why: Leaving the field ends the edit the way a person would. How: This moves focus out of it.
+	await curPagObj.locator( '[aria-label="Daily Generator run time"]' ).blur(); // What: Time Commit Call. Why: Leaving the field ends the edit the way a person would. How: This moves focus out of it.
 
 	await waiStaFun( curPagObj, ( staAppObj ) => staAppObj.daily.runTime === '07:30', 'run time saved' ); // What: Time Save Wait. Why: The time must reach storage. How: This waits for it.
 
-	await curPagObj.locator( '[aria-label="Run the Daily generator automatically"]' ).click(); // What: Switch Click Call. Why: The generator is switched to manual. How: This clicks the switch.
+	await curPagObj.locator( '[aria-label="Run the Daily Generator automatically"]' ).click(); // What: Switch Click Call. Why: The generator is switched to manual. How: This clicks the switch.
 
 	await waiStaFun( curPagObj, ( staAppObj ) => staAppObj.daily.mode !== 'auto', 'generator mode saved' ); // What: Mode Save Wait. Why: The mode must reach storage. How: This waits for it to leave auto.
 

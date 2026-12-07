@@ -125,7 +125,7 @@ const NAV_TAB_ARR = [ // What: Nav Tab Array. Why: The shared nav tip describes 
 		icoStr : 'settings',
 		labStr : 'Settings',
 
-		desStr : 'This is where you can customize the app, adjust the daily generator, edit which holidays are observed, control your data, install the app, get app information, and view legal documents.'
+		desStr : 'This is where you can customize the app, adjust the Daily Generator, edit which holidays are observed, control your data, install the app, get app information, and view legal documents.'
 
 
 	}

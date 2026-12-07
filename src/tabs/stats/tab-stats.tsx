@@ -115,7 +115,7 @@ const SOU_FIE_OBJ = { auto : 'autNum', manual : 'manNum', reroll : 'rerNum' }; /
 const SOU_MET_ARR = [ // What: Source Meta Array. Why: This defines how each Today pick came to be. How: This is joined with each source's own live count for the "How picks were chosen" BreBarCom card.
 
 
-	{ // What: Auto Source Object. Why: Auto-generated picks come from the Daily generator. How: This colors them with the plain accent.
+	{ // What: Auto Source Object. Why: Auto-generated picks come from the Daily Generator. How: This colors them with the plain accent.
 
 
 		colStr : 'var(--acc-mai-col)', // Accent Main Color = oklch( 0.5 0.14 250 )

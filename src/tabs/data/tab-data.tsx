@@ -856,7 +856,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 			easeMin         : 10,                                            // What: Ease Minimum. Why: The picker-level drift band is only its items' fallback span. How: This is addPicFun's own default, 10.
 			group           : filGroStr !== 'all' ? filGroStr : '',          // What: Group. Why: An active Group filter pre-fills the group. How: This uses filGroStr unless it's 'all'.
 			id              : ranIdeFun( 'pkr_' ),                           // What: ID. Why: The draft's card and its items need a stable ID, kept when the picker is created. How: This mints a random 'pkr_' ID.
-			includeInDaily  : true,                                          // What: Include In Daily. Why: A new picker joins the daily generator unless told otherwise. How: This is true.
+			includeInDaily  : true,                                          // What: Include In Daily. Why: A new picker joins the Daily Generator unless told otherwise. How: This is true.
 			mode            : isaReaBoo ? filTypStr as ModNamTyp : 'random', // What: Mode. Why: An active Type filter pre-fills the mode when it's a real picker mode. How: This uses filTypStr when isaReaBoo, otherwise 'random'. // What: Type Assertion Note. Why: filTypStr is a plain filter string. How: It's read as a mode name only once isaReaBoo has confirmed it is one.
 			name            : '',                                            // What: Name. Why: The draft's name is typed in its own card. How: This starts empty.
 			skipHolidays    : false,                                         // What: Skip Holidays. Why: A new picker runs on holidays until told otherwise. How: This is false.

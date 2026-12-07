@@ -27,7 +27,7 @@ import type { StaAppTyp } from '../core/data-model.ts'; // What: State App Type.
  *     done, completedAt, source, outcome?, depletedEnd? }
  * date is the 'YYYY-MM-DD' the pick was placed on Today; eid links to a live
  * today.entries row (null once the day rolls); source is 'auto' (placed by the
- * Daily generator), 'manual' (sent from the Pickers tab), or 'reroll'.
+ * Daily Generator), 'manual' (sent from the Pickers tab), or 'reroll'.
  * itemName/pickerName/group are denormalized so the log survives an
  * item/picker rename or delete, the same trick reminderLog uses. The old
  * per-day aggregate `history` is gone: Stats derives daily totals, rankings,

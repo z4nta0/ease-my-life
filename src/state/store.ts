@@ -1408,7 +1408,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 		// #region Daily Generator
 
-		daiModFun : ( daiModStr ) => setAppStaObj( ( curStaObj ) => ( { // What: Daily Mode Function. Why: This decides whether the Daily generator runs on its own each day, or only when the user triggers it ('auto' | 'manual'). How: This writes daiModStr as mode onto daily.
+		daiModFun : ( daiModStr ) => setAppStaObj( ( curStaObj ) => ( { // What: Daily Mode Function. Why: This decides whether the Daily Generator runs on its own each day, or only when the user triggers it ('auto' | 'manual'). How: This writes daiModStr as mode onto daily.
 
 
 			...curStaObj, // What: Current State Spread. Why: Every field this action doesn't touch must carry over unchanged. How: This spreads curStaObj before the overrides below.
@@ -1420,7 +1420,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 
 
-		daiPicFun : ( picIdeArr ) => setAppStaObj( ( curStaObj ) => ( { // What: Daily Pickers Function. Why: This is the Daily generator's own picker membership list. How: This writes picIdeArr as pickerIds onto daily.
+		daiPicFun : ( picIdeArr ) => setAppStaObj( ( curStaObj ) => ( { // What: Daily Pickers Function. Why: This is the Daily Generator's own picker membership list. How: This writes picIdeArr as pickerIds onto daily.
 
 
 			...curStaObj, // What: Current State Spread. Why: Every field this action doesn't touch must carry over unchanged. How: This spreads curStaObj before the overrides below.
@@ -1432,7 +1432,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 
 
-		daiTimFun : ( runTimStr ) => setAppStaObj( ( curStaObj ) => ( { // What: Daily Time Function. Why: This is the time of day (HH:MM, 24h) the Daily generator auto-runs. How: This writes runTimStr as runTime onto daily.
+		daiTimFun : ( runTimStr ) => setAppStaObj( ( curStaObj ) => ( { // What: Daily Time Function. Why: This is the time of day (HH:MM, 24h) the Daily Generator auto-runs. How: This writes runTimStr as runTime onto daily.
 
 
 			...curStaObj, // What: Current State Spread. Why: Every field this action doesn't touch must carry over unchanged. How: This spreads curStaObj before the overrides below.
@@ -2805,7 +2805,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 		 * on mode: ease-down items start "charged" at the threshold, else 0.
 		 * replaceId updates this existing picker in place (same ID) instead of
 		 * appending a new one; keeping the ID alive means the pick log and the
-		 * daily generator's membership keep pointing at it. Returns the new
+		 * Daily Generator's membership keep pointing at it. Returns the new
 		 * (or reused) picker ID.
 		 *
 		 * @author z4nta0 <https://github.com/z4nta0>
@@ -2984,9 +2984,9 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 				const finPicObj = { ...newPicObj, name : finNamStr }; // What: Final Picker Object. Why: The picker actually written to state must carry the de-duplicated name, not the raw one. How: This spreads newPicObj with name replaced by finNamStr.
 
-				const nexPiiArr = ( picArgObj.includeInDaily === undefined ? true : picArgObj.includeInDaily ) // What: Next Picker-Identifier Array. Why: picArgObj.includeInDaily (defaulting to true) decides whether this picker joins or leaves the Daily generator's own membership list. How: This adds picIdeStr when it's included and it isn't already present, else removes it.
-					? ( curStaObj.daily.pickerIds.includes( picIdeStr ) ? curStaObj.daily.pickerIds : [ ...curStaObj.daily.pickerIds, picIdeStr ] ) // What: Include Branch. Why: The picker joins the Daily generator. How: This appends picIdeStr unless it's already listed.
-					: curStaObj.daily.pickerIds.filter( ( curPiiStr ) => curPiiStr !== picIdeStr );                                                 // What: Exclude Branch. Why: The picker leaves the Daily generator. How: This filters picIdeStr out.
+				const nexPiiArr = ( picArgObj.includeInDaily === undefined ? true : picArgObj.includeInDaily ) // What: Next Picker-Identifier Array. Why: picArgObj.includeInDaily (defaulting to true) decides whether this picker joins or leaves the Daily Generator's own membership list. How: This adds picIdeStr when it's included and it isn't already present, else removes it.
+					? ( curStaObj.daily.pickerIds.includes( picIdeStr ) ? curStaObj.daily.pickerIds : [ ...curStaObj.daily.pickerIds, picIdeStr ] ) // What: Include Branch. Why: The picker joins the Daily Generator. How: This appends picIdeStr unless it's already listed.
+					: curStaObj.daily.pickerIds.filter( ( curPiiStr ) => curPiiStr !== picIdeStr );                                                 // What: Exclude Branch. Why: The picker leaves the Daily Generator. How: This filters picIdeStr out.
 
 
 
@@ -3030,7 +3030,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 		 *
 		 * @summary
 		 * Deletes a picker together with every item it owns, and unhooks it
-		 * from the Daily generator and from Today. Only today's own live log
+		 * from the Daily Generator and from Today. Only today's own live log
 		 * rows are purged, so the picker's history stays in Stats.
 		 *
 		 * @author z4nta0 <https://github.com/z4nta0>
@@ -3046,7 +3046,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 		 *
 		*/
 
-		delPicFun : ( picIdeStr ) => setAppStaObj( ( curStaObj ) => { // What: Delete Picker Function. Why: Deleting a picker must also delete every item it owns (items are tied to one picker), and unhook it from both the daily generator and today's list. How: This filters items/pickers/entries/pickerIds, and purges only today's own live pick-log rows (keeping history intact).
+		delPicFun : ( picIdeStr ) => setAppStaObj( ( curStaObj ) => { // What: Delete Picker Function. Why: Deleting a picker must also delete every item it owns (items are tied to one picker), and unhook it from both the Daily Generator and today's list. How: This filters items/pickers/entries/pickerIds, and purges only today's own live pick-log rows (keeping history intact).
 
 
 			const curDayStr = isoDayFun(); // What: Current Day String. Why: The pick-log purge below only drops today's own rows, keeping history intact. How: This reads isoDayFun().
@@ -3062,7 +3062,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 				pickers : curStaObj.pickers.filter( ( curPicObj ) => curPicObj.id !== picIdeStr ),                                                      // What: Pickers. Why: The deleted picker must actually be gone from state. How: This filters out the picker matching picIdeStr.
 				pickLog : ( curStaObj.pickLog || [] ).filter( ( curRowObj ) => !( curRowObj.pickerId === picIdeStr && curRowObj.date === curDayStr ) ), // What: Pick-Log Purge. Why: Historical rows are kept (denormalized survivability); only today's own live ones for this picker are dropped. How: This filters out rows matching both pickerId and curDayStr.
 
-				daily : { // What: Daily. Why: The deleted picker must leave the daily generator's own membership list. How: This rebuilds daily with only its pickerIds replaced.
+				daily : { // What: Daily. Why: The deleted picker must leave the Daily Generator's own membership list. How: This rebuilds daily with only its pickerIds replaced.
 
 
 					...curStaObj.daily, // What: Current Daily Spread. Why: Every other daily setting (mode, run time, ...) must carry over unchanged. How: This spreads curStaObj.daily before the pickerIds override below.
@@ -3323,9 +3323,9 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 
 
-			const nexPiiArr = picArgObj.includeInDaily // What: Next Picker-Identifier Array. Why: picArgObj.includeInDaily decides whether this picker joins or leaves the Daily generator's own membership list. How: This adds picIdeStr when it's included and it isn't already present, else removes it.
-				? ( curStaObj.daily.pickerIds.includes( picIdeStr ) ? curStaObj.daily.pickerIds : [ ...curStaObj.daily.pickerIds, picIdeStr ] ) // What: Include Branch. Why: The picker joins the Daily generator. How: This appends picIdeStr unless it's already listed.
-				: curStaObj.daily.pickerIds.filter( ( curPiiStr ) => curPiiStr !== picIdeStr );                                                 // What: Exclude Branch. Why: The picker leaves the Daily generator. How: This filters picIdeStr out.
+			const nexPiiArr = picArgObj.includeInDaily // What: Next Picker-Identifier Array. Why: picArgObj.includeInDaily decides whether this picker joins or leaves the Daily Generator's own membership list. How: This adds picIdeStr when it's included and it isn't already present, else removes it.
+				? ( curStaObj.daily.pickerIds.includes( picIdeStr ) ? curStaObj.daily.pickerIds : [ ...curStaObj.daily.pickerIds, picIdeStr ] ) // What: Include Branch. Why: The picker joins the Daily Generator. How: This appends picIdeStr unless it's already listed.
+				: curStaObj.daily.pickerIds.filter( ( curPiiStr ) => curPiiStr !== picIdeStr );                                                 // What: Exclude Branch. Why: The picker leaves the Daily Generator. How: This filters picIdeStr out.
 
 
 

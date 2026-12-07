@@ -119,7 +119,7 @@ type AppSetTyp = { // What: Appearance Settings Type. Why: The theme, animations
 
 
 
-type DaiSetTyp = { // What: Daily Settings Type. Why: The daily generator runs chosen pickers at a chosen time. How: This describes state.daily.
+type DaiSetTyp = { // What: Daily Settings Type. Why: The Daily Generator runs chosen pickers at a chosen time. How: This describes state.daily.
 
 
 	mode      : string;   // What: Mode. Why: The list can generate automatically or only on request. How: This names which, e.g. 'auto'.
