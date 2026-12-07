@@ -7,6 +7,7 @@ import cssModObj from './conditionals-manager.module.css'; // What: CSS Module O
 import React     from 'react';                             // What: React. Why: Every component in this file is built directly on React's own APIs. How: This is used directly (React.useEffect, for one) instead of importing individual named hooks.
 
 
+import { annStaFun    } from '../../ui/announce.ts';                // What: Announce Status Function. Why: A confirmed delete removes its row, which a screen reader user must still hear happened. How: This is called with a short confirmation once the delete is chosen.
 import { ButBasCom    } from '../../ui/button.tsx';                 // What: Button Base Component. Why: ConEdiCom's own "Save"/"Cancel"/"Delete" footer needs consistently-styled buttons. How: This is rendered throughout ConEdiCom below.
 import { CodConCom    } from '../../ui/conditional-controls.tsx';   // What: Conditional Control Component. Why: ConEdiCom reuses the exact same "type + settings" editor the Pickers create-flow uses, so both stay in sync. How: This is rendered directly inside ConEdiCom below.
 import { ColDisCom    } from '../../ui/collapse.tsx';               // What: Collapse Disclosure Component. Why: Each conditional row opens and closes with the same collapse-height animation the app's other disclosures use. How: This wraps each row's editor body, driven by that row's open state.
@@ -1349,6 +1350,8 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 
 
 												focNexFun( conCurObj.id ); // What: Focus Next Call. Why: Focus would fall to the page once the row goes. How: This asks for focus on the next row's button, else the add button.
+
+												annStaFun( 'Conditional deleted.' ); // What: Conditional Deleted Announce Call. Why: A screen-reader user needs to hear that the delete worked, since the row goes away. How: This announces a fixed confirmation.
 
 												delAniFun( conCurObj.id ); // What: Animated Delete Call. Why: The row collapses before the conditional is removed. How: This calls delAniFun with this row's ID.
 
