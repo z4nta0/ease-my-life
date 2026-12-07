@@ -4635,6 +4635,8 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 											onConMerFun={ () => { // What: On Confirm Merge Function. Why: Confirming both performs the merge and dismisses its own prompt. How: This renames the group into the existing one, then clears merProObj.
 
 
+												secEleRef.current[ merProObj!.newStr ]?.querySelector< HTMLElement >( '[data-element-name-hook~="groNamBut"]' )?.focus( { preventScroll : true } ); // What: Merged Group Focus Call. Why: The merged group's section, and the "Merge" button in it, goes away, so focus must land on the rename button of the group it merged into. How: This focuses that group's rename button, found by its hook inside its section, before the rename runs. // What: Non-Null Note. Why: A confirm can only run while a prompt is pending. How: The ! tells TypeScript merProObj is set.
+
 												actStoObj.renGroFun( merProObj!.oldStr, merProObj!.newStr ); // What: Merge Rename Call. Why: Confirming the merge performs the rename into the existing group. How: This calls actStoObj.renGroFun with the prompt's own old and new names. // What: Non-Null Note. Why: The merge prompt and its "Merge" button only render while merProObj holds a pending merge. How: The ! tells TypeScript the merge is set here.
 
 												setMerProObj( null ); // What: Merge Prompt Clear. Why: The prompt is resolved. How: This clears merProObj.

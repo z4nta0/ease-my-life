@@ -7,11 +7,12 @@ import cssModObj from './group-header.module.css'; // What: CSS Module Object. W
 import React     from 'react';                     // What: React. Why: GroHeaCom is built directly on React's own APIs. How: This is used directly (React.useEffect, for one) instead of importing individual named hooks.
 
 
-import { ButBasCom    } from '../../ui/button.tsx';     // What: Button Base Component. Why: The merge confirmation's buttons are shared styled buttons. How: This renders its "Merge" and "Cancel" actions.
-import { durMilFun    } from '../../utils/rhythm.ts';   // What: Duration Millisecond Function. Why: Timers that wait on a CSS animation must end with it. How: This returns a duration step's length in milliseconds, matching the stylesheet's own --dur-* tokens.
-import { IcoSvgCom    } from '../../ui/icon.tsx';       // What: Icon SVG Component. Why: The header's Edit Mode grip and rename controls show small glyphs. How: This is rendered inside those controls.
-import { LogChiCom    } from './day-log.tsx';           // What: Log Chip Component. Why: Each group header toggles its own Day Log panel. How: This is rendered next to the done/total count.
-import { useLeaMouFun } from '../../ui/leave-mount.ts'; // What: Use Leave Mount Function. Why: The merge and name-error banners play a leave before they unmount. How: This is called once per banner to keep its last value mounted through the leave.
+import { ButBasCom    } from '../../ui/button.tsx';       // What: Button Base Component. Why: The merge confirmation's buttons are shared styled buttons. How: This renders its "Merge" and "Cancel" actions.
+import { durMilFun    } from '../../utils/rhythm.ts';     // What: Duration Millisecond Function. Why: Timers that wait on a CSS animation must end with it. How: This returns a duration step's length in milliseconds, matching the stylesheet's own --dur-* tokens.
+import { IcoSvgCom    } from '../../ui/icon.tsx';         // What: Icon SVG Component. Why: The header's Edit Mode grip and rename controls show small glyphs. How: This is rendered inside those controls.
+import { LogChiCom    } from './day-log.tsx';             // What: Log Chip Component. Why: Each group header toggles its own Day Log panel. How: This is rendered next to the done/total count.
+import { useFocHanFun } from '../../ui/focus-handoff.ts'; // What: Use Focus Handoff Function. Why: A name editor closed by Enter or Escape must hand focus to the rename button that replaces it. How: This is called once inside GroHeaCom.
+import { useLeaMouFun } from '../../ui/leave-mount.ts';   // What: Use Leave Mount Function. Why: The merge and name-error banners play a leave before they unmount. How: This is called once per banner to keep its last value mounted through the leave.
 
 // #endregion Imports
 
@@ -140,6 +141,11 @@ function GroHeaCom ( { donCouNum, ediModBoo, groNamStr, logOpeBoo = false, merPe
 
 	const namInpRef = React.useRef< HTMLInputElement | null >( null ); // What: Name Input Reference. Why: Opening the field needs to both focus and select its own text. How: This is attached to the input's own ref prop below.
 
+	const namButRef = React.useRef< HTMLButtonElement | null >( null ); // What: Name Button Reference. Why: Closing the name field by key or cancelling the merge prompt must hand focus to the rename button. How: This is attached to the rename button's own ref prop below.
+	const keyCloRef = React.useRef( false );                            // What: Key Close Reference. Why: Only a close started from the keyboard hands focus on, since a pointer blur onto another control must keep that control's focus. How: This is set by the name input's Enter and Escape handlers and read when the field closes.
+
+	const reqFocFun = useFocHanFun(); // What: Request Focus Function. Why: The rename button only mounts once the field has unmounted, so focus can only move after that render. How: This names the control that should take focus after the render that mounts it.
+
 	const aleIdeStr = React.useId(); // What: Alert Identifier String. Why: The name input points at the collision alert through aria-describedby, and each group's header on the page needs its own ID. How: This asks React for an ID unique to this header instance.
 
 
@@ -214,6 +220,10 @@ function GroHeaCom ( { donCouNum, ediModBoo, groNamStr, logOpeBoo = false, merPe
 
 			setCloOutBoo( false ); // What: Closing Flag Clear. Why: The out-animation flag must not persist once the field is already gone. How: This flips cloOutBoo back to false.
 
+			if ( keyCloRef.current ) reqFocFun( namButRef ); // What: Rename Button Focus Request. Why: The focused field unmounts with this close, so focus must move to the rename button that replaces it when Enter or Escape ended it. How: This asks for focus on that button once it mounts, and skips a close that a pointer blur started.
+
+			keyCloRef.current = false; // What: Key Close Clear. Why: A later pointer close must not inherit this key close. How: This resets keyCloRef.
+
 
 			if ( chaValBoo ) onRenGroFun!( newValStr! ); // What: Commit Branch. Why: A real, confirmed change needs to actually rename the group. How: This calls onRenGroFun with newValStr. // What: Non-Null Note. Why: GroHeaCom expects onRenGroFun whenever ediModBoo is true, which is when the rename field can open, and a real change comes with its new name. How: The ! tells TypeScript both are set here.
 
@@ -250,6 +260,8 @@ function GroHeaCom ( { donCouNum, ediModBoo, groNamStr, logOpeBoo = false, merPe
 
 
 				setNamErrStr( errMesStr ); // What: Name Error Stage. Why: The banner beneath the header needs this exact message to display. How: This publishes errMesStr into namErrStr.
+
+				keyCloRef.current = false; // What: Key Close Clear. Why: A collision keeps the field open, so no focus handoff is owed. How: This resets keyCloRef.
 
 				namInpRef.current?.focus(); // What: Focus Reclaim. Why: cmtEdiFun runs from onBlur (Enter blurs the input), so focus may already be gone; reclaiming it lets the user just keep typing to fix the collision. How: This focuses namInpRef's own current node, if it still exists.
 
@@ -376,12 +388,22 @@ function GroHeaCom ( { donCouNum, ediModBoo, groNamStr, logOpeBoo = false, merPe
 							onKeyDown={ ( keyEveObj ) => { // What: Key Down Handler. Why: Enter should commit (via a blur) and Escape should cancel. How: This blurs the input on Enter and calls canEdiFun on Escape.
 
 
-								if ( keyEveObj.key === 'Enter' ) keyEveObj.currentTarget.blur(); // What: Enter Branch. Why: Enter commits the rename, which happens through the input's own onBlur. How: This blurs the input, firing cmtEdiFun.
+								if ( keyEveObj.key === 'Enter' ) { // What: Enter Branch. Why: Enter commits the rename, which happens through the input's own onBlur, and the keyboard owes focus a landing place. How: This marks the close as a key close, then blurs the input, firing cmtEdiFun.
+
+
+									keyCloRef.current = true; // What: Key Close Set. Why: The close that follows must hand focus to the rename button. How: This flips keyCloRef true.
+
+									keyEveObj.currentTarget.blur(); // What: Input Blur Call. Why: The blur is what commits the rename. How: This blurs the input, firing cmtEdiFun.
+
+
+								}
 
 								else if ( keyEveObj.key === 'Escape' ) { // What: Escape Branch. Why: Escape cancels the rename. How: This stops the key's default behavior, then calls canEdiFun.
 
 
 									keyEveObj.preventDefault(); // What: Default Prevention. Why: Escape is handled here, so its default action is suppressed. How: This calls preventDefault on the key event.
+
+									keyCloRef.current = true; // What: Key Close Set. Why: The close that follows must hand focus to the rename button. How: This flips keyCloRef true.
 
 									canEdiFun(); // What: Cancel Edit Call. Why: This is the actual cancel. How: This calls canEdiFun.
 
@@ -397,6 +419,8 @@ function GroHeaCom ( { donCouNum, ediModBoo, groNamStr, logOpeBoo = false, merPe
 
 
 						<button
+							ref={ namButRef }
+
 							className={ cssModObj.groNamBut }
 
 							data-element-name-hook='groNamBut'
@@ -521,8 +545,16 @@ function GroHeaCom ( { donCouNum, ediModBoo, groNamStr, logOpeBoo = false, merPe
 								kinValStr='ghost'
 								sizValStr='sm'
 
-								onClick={ onCanMerFun }
-							>Cancel</ButBasCom>{ /* What: Button Base Component. Why: This backs out of the pending merge without changing anything. How: This calls onCanMerFun. */ }
+								onClick={ () => { // What: Merge Cancel Click Handler. Why: The banner leaves with its focused "Cancel", so focus must move to the group's rename button, which stays. How: This focuses that button, then cancels the pending merge.
+
+
+									namButRef.current?.focus( { preventScroll : true } ); // What: Rename Button Focus Call. Why: Focus must not fall to the page when the banner leaves. How: This focuses the rename button, which is mounted while the prompt shows.
+
+									onCanMerFun?.(); // What: Merge Cancel Call. Why: The pending merge must be dropped. How: This calls onCanMerFun when the caller gave one.
+
+
+								} }
+							>Cancel</ButBasCom>{ /* What: Button Base Component. Why: This backs out of the pending merge without changing anything. How: This hands focus to the rename button, then calls onCanMerFun. */ }
 
 
 
