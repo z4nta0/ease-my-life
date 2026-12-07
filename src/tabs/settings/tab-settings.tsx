@@ -808,7 +808,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 	const motNotFun = ( namTexStr : string ) => redMotBoo ? ( // What: Motion Note Function. Why: Both style-picker sections need the exact same reduced-motion note, differing only in what they name. How: This returns the note paragraph while redMotBoo is true, or null to render nothing.
 
 
-		<p className={` ${ cssModObj.secSubPar }   ${ cssModObj.secSubParMotion } `}>Your system is set to reduce motion, so { namTexStr } will not play in the app. You can still preview each one here.</p> // What: Section Sub Paragraph Element. Why: This is the actual note copy, naming whichever feature the caller passed in. How: This carries the secSubParMotion modifier and renders namTexStr inline inside the fixed surrounding sentence.
+		<p className={` ${ cssModObj.secSubPar }   ${ cssModObj.secSubParMotion } `}>Your system is set to reduce motion, so { namTexStr } will not play in the app. You can still preview each style here.</p> // What: Section Sub Paragraph Element. Why: This is the actual note copy, naming whichever feature the caller passed in. How: This carries the secSubParMotion modifier and renders namTexStr inline inside the fixed surrounding sentence.
 
 
 	) : null; // What: No Note Branch. Why: Nothing needs saying while motion is allowed. How: This returns null so the caller renders nothing.
