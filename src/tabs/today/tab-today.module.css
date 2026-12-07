@@ -1670,12 +1670,11 @@
 
 
 }
-.ediRaiBut[data-edit-mode-active] { /* What: Active Edit Rail Button. Why: While Edit Mode is on, its toggle reads as on. How: This solidifies its accent border over the soft accent fill, keying off data-edit-mode-active. */
+.ediRaiBut[data-edit-mode-active] { /* What: Active Edit Rail Button. Why: While Edit Mode is on, its toggle reads as on. How: This sets its accent border color over the soft accent fill, keeping the dashed border so only colors change, keying off data-edit-mode-active. */
 
 
 	background   : var( --acc-tin-col ); /* Accent Tint Color = oklch( 0.95 0.025 250 ) */
 	border-color : var( --acc-mai-col ); /* Accent Main Color = oklch( 0.5 0.14 250 ) */
-	border-style : solid;
 	color        : var( --acc-mai-col ); /* Accent Main Color = oklch( 0.5 0.14 250 ) */
 
 
