@@ -3,6 +3,7 @@
 
 // #region Imports
 
+import { admPosFun   } from '../support/emulator.ts';        // What: Admin Post Function. Why: The revoked-session test deletes its account through the emulator. How: This posts to the admin API.
 import { bacUplFun   } from '../support/account.ts';         // What: Backup Upload Function. Why: Devices holding data sign in and upload. How: This writes the state, opens the app, signs in, and waits for the sync.
 import { claSetFun   } from '../support/account.ts';         // What: Claim Set Function. Why: The purchase test sets the paid claim as the webhook would. How: This sets it.
 import { creAccFun   } from '../support/account.ts';         // What: Create Account Function. Why: Each flow needs its own emulator account. How: This creates one.
@@ -463,6 +464,45 @@ test( 'signing out ends the session and leaves nothing of it in storage', async 
 
 
 	expect( errMesArr, errMesArr.join( '\n' ) ).toEqual( [] ); // What: Error Assertion. Why: A flow that logged an error failed even if it finished. How: This expects no errors.
+
+
+} );
+
+
+
+test( 'a deleted account sends the visitor back to sign in', async ( { page : curPagObj } ) => { // What: Revoked Session Test. Why: A session the server no longer honors has to end on the device too, or the visitor would sit in a signed-in screen that can't sync. How: This signs in and syncs, deletes the account in the emulator, reloads, and checks the Account section is signed out with the sign-in button back and no "Sign out" button.
+
+
+	// #region Signed In Setup
+
+	const emaAdrStr = `revoked-${ Date.now() }@example.com`; // What: Email Address String. Why: Each run needs its own account. How: This builds a unique address.
+	const errMesArr = watErrFun( curPagObj );                 // What: Error Message Array. Why: The flow tolerates the expected sign-in failure only through its own filter below. How: This starts watching.
+
+
+	const uidValStr = await creAccFun( emaAdrStr ); // What: Account Create Call. Why: Only a paid account syncs. How: This creates one and keeps its ID for the deletion.
+
+	await bacUplFun( curPagObj, emaAdrStr, reaFixFun() ); // What: Signed-In Upload Call. Why: The device needs a live session to lose. How: This writes the backup, opens the app, signs in, and waits for the sync.
+
+	// #endregion Signed In Setup
+
+
+
+	// #region Revoked Session Check
+
+	await admPosFun( `/identitytoolkit.googleapis.com/v1/projects/${ EMU_PRO_STR }/accounts:delete`, { localId : uidValStr } ); // What: Account Delete Call. Why: This ends the session on the server, as a revoked or deleted account would. How: This deletes the account through the emulator's admin API.
+
+	await curPagObj.reload(); // What: Reload Call. Why: The sign-in library checks its saved user with the server as the app loads. How: This reloads the app.
+
+	await selTabFun( curPagObj, 'settings' ); // What: Tab Switch Call. Why: The account shows on the Settings tab. How: This switches to it.
+
+	await expect( curPagObj.locator( '[data-element-name-hook~="accGooBut"]' ) ).toBeVisible(); // What: Signed Out Assertion. Why: The visitor has to be offered sign-in again. How: This expects the sign-in button.
+	await expect( curPagObj.locator( '[data-element-name-hook~="accOutBut"]' ) ).toHaveCount( 0 ); // What: No Sign-Out Assertion. Why: The signed-in rows must be gone. How: This expects no "Sign out" button.
+
+	// #endregion Revoked Session Check
+
+
+
+	expect( errMesArr.filter( ( errMesStr ) => !/auth\/|400|user-not-found|user-token-expired/i.test( errMesStr ) ), errMesArr.join( '\n' ) ).toEqual( [] ); // What: Error Assertion. Why: The rejected session logs the library's own failure, and nothing else may fail. How: This expects no other errors.
 
 
 } );
