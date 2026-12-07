@@ -76,7 +76,7 @@ import type { TodVisTyp } from '../core/tasks.ts';      // What: Today Visibilit
  *   button's own text content.
  *
  * - `subEle` (Element): Sub Element is the live sub-explanation shown under
- *   the Repeat label, above the control, while this entry's own keyStr is
+ *   the "Repeat" label, above the control, while this entry's own keyStr is
  *   selected; SchEdiCom looks this up by task.repeat and renders it directly.
  *
  * @author z4nta0 <https://github.com/z4nta0>
@@ -1514,7 +1514,7 @@ function SchEdiCom ( { aniExtBoo = false, layVarStr, onPatTasFun, staAppObj, tas
 		>{ /* What: Schedule Editor Div Element. Why: This is SchEdiCom's own root element, holding the Repeat row and whichever detail subsection currently applies. How: This renders the Repeat row, then the once fields (shown only while repeat is 'once') and the extra fields (hidden while repeat is 'once' only in the animated layout), and its schEdiDivStacked or schEdiDivRows class sets the layout from layVarStr. Its data-element-name-hook is read by help mode. */ }
 
 
-			<div className={ cssModObj.forFieDiv }>{ /* What: Form Field Div Element. Why: The Repeat control is its own schedule subsection, always shown regardless of which kind is selected. How: This renders the label block (the Repeat label and its live summary), the segmented control, and its own visibility note while staAppObj is passed. */ }
+			<div className={ cssModObj.forFieDiv }>{ /* What: Form Field Div Element. Why: The Repeat control is its own schedule subsection, always shown regardless of which kind is selected. How: This renders the label block (the "Repeat" label and its live summary), the segmented control, and its own visibility note while staAppObj is passed. */ }
 
 
 				<div className={ cssModObj.fieLabDiv }>{ /* What: Field Label Div Element. Why: The subsection's own label and live summary need to sit together. How: This wraps the plain label span and the fading summary span below. */ }

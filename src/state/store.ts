@@ -2811,7 +2811,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 		 * @author z4nta0 <https://github.com/z4nta0>
 		 *
 		 * @param picArgObj - Picker Argument Object: The new picker's fields,
-		 *                    items and options.
+		 *                    items, and options.
 		 *
 		 * @returns The created (or replaced) picker's own ID.
 		 * @see {@link picIdeStr}

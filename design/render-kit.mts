@@ -182,7 +182,7 @@ async function renCarFun ( carDirStr : string, outPatStr : string ) : Promise< v
 
 
 
-	console.log( `Wrote ${ outPatStr } (${ Math.round( statSync( outPatStr ).size / 1024 ) } KB)` ); // What: Result Log Call. Why: The size is worth knowing before uploading. How: This prints the path and size in KB.
+	console.log( `Wrote ${ outPatStr } (${ Math.round( statSync( outPatStr ).size / 1024 ).toLocaleString( 'en-US' ) } KB)` ); // What: Result Log Call. Why: The size is worth knowing before uploading. How: This prints the path and size in KB.
 
 
 }

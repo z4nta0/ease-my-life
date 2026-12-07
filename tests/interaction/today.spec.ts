@@ -50,7 +50,7 @@ import type { StaAppTyp } from '../../src/core/data-model.ts'; // What: State Ap
 
 // #region Constants
 
-const PIC_GRO_STR = '[data-element-name-hook~="todGroSec"]:not([data-element-name-hook~="appFeaSec"]):not([data-element-name-hook~="pagTouSec"]):not([data-element-name-hook~="remGroSec"])'; // What: Picker Group String. Why: Picker group sections exclude the Reminders, page tours, and app features groups. How: This selects real picker group sections.
+const PIC_GRO_STR = '[data-element-name-hook~="todGroSec"]:not([data-element-name-hook~="appFeaSec"]):not([data-element-name-hook~="pagTouSec"]):not([data-element-name-hook~="remGroSec"])'; // What: Picker Group String. Why: Picker group sections exclude the Reminders, Page Tours, and App Features groups. How: This selects real picker group sections.
 const UNC_BUT_STR = '[data-element-name-hook~="carCheBut"][aria-pressed="false"]'; // What: Unchecked Button String. Why: Check-offs click unchecked buttons. How: This selects them.
 
 // #endregion Constants
@@ -280,7 +280,7 @@ test( 'pushing an item onto a finished day gives the streak back', async ( { pag
 
 	await curPagObj.locator( '[data-element-name-hook~="picOneBut"]' ).click(); // What: Pick Click Call. Why: "Pick One" chooses the item to push. How: This clicks it.
 
-	await expect( curPagObj.locator( '[data-element-name-hook~="picSenBut"]' ), 'send button' ).toBeEnabled( { timeout : 15000 } ); // What: Send Ready Assertion. Why: "Send" unlocks once the reel settles. How: This waits for it to enable.
+	await expect( curPagObj.locator( '[data-element-name-hook~="picSenBut"]' ), 'send button' ).toBeEnabled( { timeout : 15000 } ); // What: Send Ready Assertion. Why: "Send to Today" unlocks once the reel settles. How: This waits for it to enable.
 
 	await curPagObj.locator( '[data-element-name-hook~="picSenBut"]' ).click(); // What: Send Click Call. Why: Sending pushes an unchecked item onto Today. How: This clicks it.
 

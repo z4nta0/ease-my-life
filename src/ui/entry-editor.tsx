@@ -365,7 +365,7 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 	 *
 	 * @summary
 	 * NumSteCom's handler for the "Soonest" (or "Shortest") day count. It
-	 * clamps the typed count, converts it back to a drift value and writes it
+	 * clamps the typed count, converts it back to a drift value, and writes it
 	 * into the draft's easeMax field through onPatIteFun.
 	 *
 	 * @author z4nta0 <https://github.com/z4nta0>
@@ -410,7 +410,7 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 	 *
 	 * @summary
 	 * NumSteCom's handler for the "Latest" (or "Longest") day count. It clamps
-	 * the typed count, converts it back to a drift value and writes it into
+	 * the typed count, converts it back to a drift value, and writes it into
 	 * the draft's easeMin field through onPatIteFun.
 	 *
 	 * @author z4nta0 <https://github.com/z4nta0>
@@ -549,7 +549,7 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 								labTexStr='Fill'
 								thrValNum={ picDatObj!.threshold ?? PIC_NAM_OBJ.THR_VAL_NUM } // What: Threshold Value Fallback. Why: A picker with no threshold of its own still needs a ceiling for the "Fill" row to check against. How: This passes the picker's threshold, or THR_VAL_NUM when none is set. // What: Non-Null Note. Why: The ease rows only render for an ease-mode picker, so a picker is always present here. How: The ! tells TypeScript picDatObj is set.
 
-								onFilActFun={ () => onPatIteFun( { value : Math.max( iteDatObj.value ?? 0, picDatObj!.threshold ?? PIC_NAM_OBJ.THR_VAL_NUM ) } ) } // What: Fill Action Handler. Why: Fill must only raise the charge, never lower it. How: This patches the item's value to the larger of its current charge and the picker's threshold, or THR_VAL_NUM when none is set. // What: Non-Null Note. Why: The ease rows only render for an ease-mode picker, so a picker is always present here. How: The ! tells TypeScript picDatObj is set.
+								onFilActFun={ () => onPatIteFun( { value : Math.max( iteDatObj.value ?? 0, picDatObj!.threshold ?? PIC_NAM_OBJ.THR_VAL_NUM ) } ) } // What: Fill Action Handler. Why: "Fill" must only raise the charge, never lower it. How: This patches the item's value to the larger of its current charge and the picker's threshold, or THR_VAL_NUM when none is set. // What: Non-Null Note. Why: The ease rows only render for an ease-mode picker, so a picker is always present here. How: The ! tells TypeScript picDatObj is set.
 							/> // What: Charge Row Component. Why: This is ease-up's "Fill" row. How: This raises the item's charge to its picker's threshold, falling back to the shared ceiling.
 
 
@@ -566,7 +566,7 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 								labTexStr='Refill'
 								thrValNum={ picDatObj!.threshold ?? PIC_NAM_OBJ.THR_VAL_NUM } // What: Threshold Value Fallback. Why: A picker with no threshold of its own still needs a ceiling for the "Refill" row to check against. How: This passes the picker's threshold, or THR_VAL_NUM when none is set. // What: Non-Null Note. Why: The ease rows only render for an ease-mode picker, so a picker is always present here. How: The ! tells TypeScript picDatObj is set.
 
-								onFilActFun={ () => onPatIteFun( { value : Math.max( iteDatObj.value ?? 0, picDatObj!.threshold ?? PIC_NAM_OBJ.THR_VAL_NUM ) } ) } // What: Refill Action Handler. Why: Refill must only raise the charge, never lower it. How: This patches the item's value to the larger of its current charge and the picker's threshold, or THR_VAL_NUM when none is set. // What: Non-Null Note. Why: The ease rows only render for an ease-mode picker, so a picker is always present here. How: The ! tells TypeScript picDatObj is set.
+								onFilActFun={ () => onPatIteFun( { value : Math.max( iteDatObj.value ?? 0, picDatObj!.threshold ?? PIC_NAM_OBJ.THR_VAL_NUM ) } ) } // What: Refill Action Handler. Why: "Refill" must only raise the charge, never lower it. How: This patches the item's value to the larger of its current charge and the picker's threshold, or THR_VAL_NUM when none is set. // What: Non-Null Note. Why: The ease rows only render for an ease-mode picker, so a picker is always present here. How: The ! tells TypeScript picDatObj is set.
 							/> // What: Charge Row Component. Why: This is ease-down's "Refill" row. How: This raises the item's charge to its picker's threshold, falling back to the shared ceiling.
 
 

@@ -174,7 +174,7 @@ test( 'the form creates a new picker with items', async ( { page : curPagObj } )
 
 	// #region Picker Creation Check
 
-	await curPagObj.locator( '[data-element-name-hook~="forCreBut"]' ).click(); // What: Create Click Call. Why: Create saves the picker and its items. How: This clicks it.
+	await curPagObj.locator( '[data-element-name-hook~="forCreBut"]' ).click(); // What: Create Click Call. Why: "Create Picker" saves the picker and its items. How: This clicks it.
 
 
 	const creStaObj = await waiStaFun( curPagObj, ( staAppObj ) => staAppObj.pickers.some( ( curPicObj ) => curPicObj.name === 'Form Picker' ), 'picker created' ); // What: Created State Object. Why: The picker must reach storage. How: This waits for it.

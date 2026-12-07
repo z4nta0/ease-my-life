@@ -76,7 +76,7 @@ import type { TodRowTyp } from './group-entries.ts';        // What: Today Row T
  *
  * @summary
  * The Today tab: the auto-generated daily list itself, grouped and reorderable
- * through Edit Mode's own drag system, with each entry's pick, skip, re-roll
+ * through Edit Mode's own drag system, with each entry's pick, skip, re-roll,
  * and edit lifecycle, the loading state while a new list is generated, and the
  * checklist launcher cards for every onboarding tour kind.
  *
@@ -3304,7 +3304,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	const begCreFun = () => { // What: Begin Create Function. Why: The empty-state's own CTA needs to jump to Pickers with the create form already open and prefilled. How: This publishes a staCreObj request onto the shared tour bus, then navigates to the Pickers tab.
 
 
-		emlTouObj.set( { staCreObj : { focusName : true, name : 'Chores', step : 1 } } ); // What: Start Create Publish. Why: The Pickers tab opens its create form when it sees this request. How: This asks for step 1, prefilled as Chores, with the name field focused.
+		emlTouObj.set( { staCreObj : { focusName : true, name : 'Chores', step : 1 } } ); // What: Start Create Publish. Why: The Pickers tab opens its create form when it sees this request. How: This asks for step 1, prefilled as "Chores", with the name field focused.
 
 
 		if ( onNavTabFun ) onNavTabFun( 'picker' ); // What: Pickers Tab Navigate. Why: Picker creation happens on the Pickers tab. How: This switches tabs when a navigator was supplied.

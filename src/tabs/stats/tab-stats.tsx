@@ -1374,7 +1374,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 
-	const preFilRef = React.useRef( { staGroStr, typFilStr } ); // What: Previous Filter Reference. Why: The repair effect below needs to remember the last-seen filter pair across renders to detect an actual change. How: This starts at the current filter pair and is updated by the effect below on every run. // Keep scoValStr coherent with the Group + Type filters: within a specific group or type, "All" isn't offered, and within a specific type, Conditionals/Reminders aren't offered either, so if the current scope isn't one of the filtered pickers, fall back to the first one, alphabetically, matching the Show row. Also jumps whenever either filter itself just changed, not only once the old scope happens to fall out of view (e.g. switching between two groups that both happen to contain the same picker used to leave the view stranded there instead of jumping to the new filter's own first card).
+	const preFilRef = React.useRef( { staGroStr, typFilStr } ); // What: Previous Filter Reference. Why: The repair effect below needs to remember the last-seen filter pair across renders to detect an actual change. How: This starts at the current filter pair and is updated by the effect below on every run. // Keep scoValStr coherent with the Group + Type filters: within a specific group or type, "All" isn't offered, and within a specific type, "Conditionals" and "Reminders" aren't offered either, so if the current scope isn't one of the filtered pickers, fall back to the first one, alphabetically, matching the Show row. Also jumps whenever either filter itself just changed, not only once the old scope happens to fall out of view (e.g. switching between two groups that both happen to contain the same picker used to leave the view stranded there instead of jumping to the new filter's own first card).
 
 
 
@@ -1388,7 +1388,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 
-	React.useEffect( () => { // What: Scope Repair Effect. Why: A stale or now-unreachable scope must be corrected, to All while both filters are on All, otherwise to the new filter's own first alphabetical picker. How: This detects a filter change or an out-of-view scope and reassigns scoValStr accordingly.
+	React.useEffect( () => { // What: Scope Repair Effect. Why: A stale or now-unreachable scope must be corrected, to "All" while both filters are on "All", otherwise to the new filter's own first alphabetical picker. How: This detects a filter change or an out-of-view scope and reassigns scoValStr accordingly.
 
 
 		const filChaBoo = preFilRef.current.staGroStr !== staGroStr || preFilRef.current.typFilStr !== typFilStr; // What: Filters Changed Boolean. Why: The repair below must run both on a filter change and on a stale scope, not only the latter. How: This compares the previous filter pair against the current one.
@@ -1402,18 +1402,18 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 
-		const allTypBoo = typFilStr === 'all';              // What: All Type Boolean. Why: Past the sentinel guard above, the "All", "Conditionals", and "Reminders" tabs only appear in the Show row while the Type filter is on All. How: This checks typFilStr for 'all'.
+		const allTypBoo = typFilStr === 'all';              // What: All Type Boolean. Why: Past the sentinel guard above, the "All", "Conditionals", and "Reminders" tabs only appear in the Show row while the Type filter is on "All". How: This checks typFilStr for 'all'.
 		const defFilBoo = staGroStr === 'all' && allTypBoo; // What: Default Filter Boolean. Why: The "All" tab only appears while both filters are on "All", and that's also when the fallback should land on All. How: This checks staGroStr alongside allTypBoo.
 
 		const allScoBoo = scoValStr === 'all' && defFilBoo;                              // What: All Scope Boolean. Why: The All scope is only valid while its tab is in the Show row. How: This checks scoValStr for 'all' while defFilBoo holds.
-		const conScoBoo = scoValStr === 'conditionals' && allTypBoo && hasConBoo;        // What: Conditional Scope Boolean. Why: The Conditionals scope is only valid while its tab is in the Show row. How: This checks scoValStr for 'conditionals' while the Type filter is on All and a conditional or its logged history exists.
+		const conScoBoo = scoValStr === 'conditionals' && allTypBoo && hasConBoo;        // What: Conditional Scope Boolean. Why: The Conditionals scope is only valid while its tab is in the Show row. How: This checks scoValStr for 'conditionals' while the Type filter is on "All" and a conditional or its logged history exists.
 		const picScoBoo = visPicArr.some( ( picCurObj ) => picCurObj.id === scoValStr ); // What: Picker Scope Boolean. Why: A picker scope is only valid while that picker is still in view. How: This checks visPicArr for scoValStr's ID.
-		const remScoBoo = scoValStr === 'reminders' && allTypBoo && remEnaBoo;           // What: Reminder Scope Boolean. Why: The Reminders scope is only valid while its tab is in the Show row. How: This checks scoValStr for 'reminders' while the Type filter is on All and a reminder type is enabled.
+		const remScoBoo = scoValStr === 'reminders' && allTypBoo && remEnaBoo;           // What: Reminder Scope Boolean. Why: The Reminders scope is only valid while its tab is in the Show row. How: This checks scoValStr for 'reminders' while the Type filter is on "All" and a reminder type is enabled.
 
 		const scoLivBoo = allScoBoo || conScoBoo || picScoBoo || remScoBoo; // What: Scope Live Boolean. Why: The repair only needs to move a scope whose tab is no longer in the Show row. How: This combines the four scope checks above.
 
 
-		const falScoStr = defFilBoo ? 'all' : ( sorVisArr[ 0 ] ? sorVisArr[ 0 ].id : 'all' ); // What: Fallback Scope String. Why: With both filters on All the page should show the combined dashboard, the same as the Group and Type All pills ask for, while a narrowed filter lands on its first picker. How: This picks 'all' while defFilBoo holds, else the first sorted visible picker, else 'all'.
+		const falScoStr = defFilBoo ? 'all' : ( sorVisArr[ 0 ] ? sorVisArr[ 0 ].id : 'all' ); // What: Fallback Scope String. Why: With both filters on "All" the page should show the combined dashboard, the same as the Group and Type "All" pills ask for, while a narrowed filter lands on its first picker. How: This picks 'all' while defFilBoo holds, else the first sorted visible picker, else 'all'.
 
 
 		if ( filChaBoo || !scoLivBoo ) setScoValStr( falScoStr ); // What: Scope Reassignment. Why: A changed filter or a scope whose tab left the Show row both need the same fallback. How: This writes falScoStr into scoValStr.
@@ -2101,7 +2101,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 
-		if ( !easDowBoo ) return outSpeMap; // What: Ease Down Guard. Why: Spent only applies to an ease-down picker. How: This returns the still-empty map otherwise.
+		if ( !easDowBoo ) return outSpeMap; // What: Ease Down Guard. Why: "Spent" only applies to an ease-down picker. How: This returns the still-empty map otherwise.
 
 
 
@@ -2180,8 +2180,8 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 			outSpeMap.set( iteIdeStr, { // What: Item Spent Store. Why: The "Spent" metric needs both unit averages per item. How: This averages every streak's own calNum/runNum field.
 
 
-				calNum : stkRunArr.reduce( ( sumRunNum, stkRunObj ) => sumRunNum + stkRunObj.calNum, 0 ) / stkRunArr.length, // What: Calendar Number. Why: The calendar-mode Spent value is the average wall-clock span. How: This averages every streak's own calNum.
-				eliNum : stkRunArr.reduce( ( sumRunNum, stkRunObj ) => sumRunNum + stkRunObj.runNum, 0 ) / stkRunArr.length  // What: Eligible Number. Why: The eligible-mode Spent value is the average run length. How: This averages every streak's own runNum.
+				calNum : stkRunArr.reduce( ( sumRunNum, stkRunObj ) => sumRunNum + stkRunObj.calNum, 0 ) / stkRunArr.length, // What: Calendar Number. Why: The calendar-mode "Spent" value is the average wall-clock span. How: This averages every streak's own calNum.
+				eliNum : stkRunArr.reduce( ( sumRunNum, stkRunObj ) => sumRunNum + stkRunObj.runNum, 0 ) / stkRunArr.length  // What: Eligible Number. Why: The eligible-mode "Spent" value is the average run length. How: This averages every streak's own runNum.
 
 
 			} );
@@ -2283,7 +2283,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 			const eliIndNum = eliDatArr.indexOf( lasDatStr );                                                                                                 // What: Eligible Index Number. Why: The eligible-mode reading needs to know this pick's own position among eligible days. How: This finds lasDatStr's own position in eliDatArr, or -1 if it isn't present at all.
 			const lasEliNum = ( lasDatStr != null && eliIndNum >= 0 ) ? ( eliDatArr.length - 1 - eliIndNum ) : null;                                          // What: Last Eligible Number. Why: The eligible-mode reading needs "how many eligible days ago", not the raw index. How: This subtracts the pick's own position from the last eligible index.
 			const lasDayNum = lasModStr === 'eligible' ? lasEliNum : lasCalNum;                                                                               // What: Last Day Number. Why: The row's own displayed "last picked" value depends on which unit mode is currently active. How: This picks whichever of lasEliNum/lasCalNum matches lasModStr.
-			const eliDenNum = picRowArr.reduce( ( sumRunNum, rowCurObj ) => sumRunNum + ( vacCheObj.inaDayFun( iteCurObj.id, rowCurObj.date ) ? 0 : 1 ), 0 ); // What: Eligible Denominator Number. Why: The eligible-mode Count percentage needs a denominator of only the picks made while this item was actually active. How: This sums picRowArr, adding 1 per row unless this item was inactive on that row's own date. // Count denominator: total picks vs. picks made while this item was eligible.
+			const eliDenNum = picRowArr.reduce( ( sumRunNum, rowCurObj ) => sumRunNum + ( vacCheObj.inaDayFun( iteCurObj.id, rowCurObj.date ) ? 0 : 1 ), 0 ); // What: Eligible Denominator Number. Why: The eligible-mode "Count" percentage needs a denominator of only the picks made while this item was actually active. How: This sums picRowArr, adding 1 per row unless this item was inactive on that row's own date. // "Count" denominator: total picks vs. picks made while this item was eligible.
 
 			const notDelBoo = !iteCurObj.delBoo;                                    // What: Not Deleted Boolean. Why: A deleted item's ghost row never gets the "was inactive" label. How: This negates the ghost's own delBoo marker.
 			const notVacBoo = !iteCurObj.vacation;                                  // What: Not Vacation Boolean. Why: A currently-inactive item shows its own "inactive" tag instead of the "was inactive" label. How: This negates the item's own vacation flag.
@@ -2292,8 +2292,8 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 			const wasVacBoo = notDelBoo && notVacBoo && retAftBoo; // What: Was Vacation Boolean. Why: This flags an item that went inactive after its own last pick and hasn't been picked again since returning. How: This checks vacCheObj.retAftFun against lasDatStr, only for a live, currently-active item. // Label: not currently inactive, but went inactive after its last pick and hasn't been picked since returning. Never shown for a deleted item.
 
 
-			const speEntObj = speGapMap.get( iteCurObj.id );                                                          // What: Spent Entry Object. Why: The Spent field reads this item's own completed-cycle averages, when it has any. How: This looks iteCurObj's own ID up in speGapMap.
-			const speValNum = !speEntObj ? null : ( speModStr === 'calendar' ? speEntObj.calNum : speEntObj.eliNum ); // What: Spent Value Number. Why: The Spent field needs the same calendar/eligible unit switch as the gap above, sourced from speGapMap instead. How: This returns null when the item has no completed cycle, otherwise the mode-selected average.
+			const speEntObj = speGapMap.get( iteCurObj.id );                                                          // What: Spent Entry Object. Why: The "Spent" field reads this item's own completed-cycle averages, when it has any. How: This looks iteCurObj's own ID up in speGapMap.
+			const speValNum = !speEntObj ? null : ( speModStr === 'calendar' ? speEntObj.calNum : speEntObj.eliNum ); // What: Spent Value Number. Why: The "Spent" field needs the same calendar/eligible unit switch as the gap above, sourced from speGapMap instead. How: This returns null when the item has no completed cycle, otherwise the mode-selected average.
 
 
 
@@ -2303,7 +2303,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 				autNum : couEntObj.autNum,                   // What: Auto Number. Why: The "Auto" metric reads this count. How: This passes the auto-sourced pick count.
 				couNum : couEntObj.couNum,                   // What: Count Number. Why: The "Count" metric reads this total. How: This passes the item's own pick count.
 				delBoo : !!iteCurObj.delBoo,                 // What: Deleted Boolean. Why: A ghost row gets its own "deleted" tag. How: This reads the ghost's own delBoo marker.
-				denNum : eliDenNum,                          // What: Denominator Number. Why: The eligible-mode Count percentage divides by this. How: This passes eliDenNum.
+				denNum : eliDenNum,                          // What: Denominator Number. Why: The eligible-mode "Count" percentage divides by this. How: This passes eliDenNum.
 				freNum : freEntObj.couNum,                   // What: Frequency Number. Why: A never-gapped item still sorts by how often it was picked. How: This passes freEntObj's own distinct-day count.
 				gapNum : aveGapNum,                          // What: Gap Number. Why: The "Frequency" metric reads this average gap. How: This passes aveGapNum.
 				ideStr : iteCurObj.id,                       // What: Identifier String. Why: Each row needs a stable React key and raw-item lookup. How: This copies the item's own ID.
@@ -3157,7 +3157,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 							) }
 
-							{ [ // What: Scope Tab Entry Array. Why: The Show row's own tabs combine the Conditionals/Reminders sentinels with every visible picker. How: This spreads all three sources into one array, sorted and rendered by the chain below. // Everything after "All", "Conditionals", "Reminders", and every visible picker, sorts together alphabetically by its own displayed name, rather than Conditionals/Reminders being pinned right after All. typFilStr 'conditionals'/'reminders' (set by their own Type-rail pill) narrows this down to just that one card, same as any real group/type narrows to its own pickers.
+							{ [ // What: Scope Tab Entry Array. Why: The Show row's own tabs combine the Conditionals/Reminders sentinels with every visible picker. How: This spreads all three sources into one array, sorted and rendered by the chain below. // Everything after "All", "Conditionals", "Reminders", and every visible picker, sorts together alphabetically by its own displayed name, rather than "Conditionals" and "Reminders" being pinned right after "All". typFilStr 'conditionals'/'reminders' (set by their own Type-rail pill) narrows this down to just that one card, same as any real group/type narrows to its own pickers.
 
 
 								...( ( typFilStr === 'all' || typFilStr === 'conditionals' ) && hasConBoo // What: Conditionals Tab Entry Array. Why: The Conditionals scope tab only belongs in the list while it's reachable from the current Type filter and a conditional or its logged history exists. How: This is a one-entry array (or empty) spread into the combined list below.
@@ -4310,11 +4310,11 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 								</div>
 
 								<p className={ cssModObj.ranNotPar }>{ /* What: Rank Note Paragraph Element. Why: The active metric needs a short explanation of what it actually shows. How: This renders one of three explanatory sentences, chosen by remMetStr. */ }
-									{ remMetStr === 'recent' // What: Reminder Note Expression. Why: The note paragraph's own text depends on the active metric. How: This picks one of three explanations by remMetStr, testing for Recent first.
-										? 'Every reminder that has been completed. Once you check one off on the Today page, it will show up here.'         // What: Recent Note Branch. Why: Recent lists every completion. How: This explains where rows come from.
-										: remMetStr === 'completions'                                                                                       // What: Completions Note Check. Why: Completions has its own explanation. How: This tests for it next.
+									{ remMetStr === 'recent' // What: Reminder Note Expression. Why: The note paragraph's own text depends on the active metric. How: This picks one of three explanations by remMetStr, testing for "Recent" first.
+										? 'Every reminder that has been completed. Once you check one off on the Today page, it will show up here.'         // What: Recent Note Branch. Why: "Recent" lists every completion. How: This explains where rows come from.
+										: remMetStr === 'completions'                                                                                       // What: Completions Note Check. Why: "Completions" has its own explanation. How: This tests for it next.
 										? 'Total count for the number of times that a reminder item was completed on the Today page.'                       // What: Completions Note Branch. Why: Completions are per-reminder totals. How: This explains the count.
-										: 'Total count for the number of times that a reminder item was skipped using the “Skip” button on the Today page.' // What: Skipped Note Branch. Why: Skipped is the only pill left. How: This explains the skip count.
+										: 'Total count for the number of times that a reminder item was skipped using the “Skip” button on the Today page.' // What: Skipped Note Branch. Why: "Skipped" is the only pill left. How: This explains the skip count.
 									}
 								</p>
 
@@ -4333,7 +4333,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 										>{ /* What: Reminder Log Unordered Element. Why: This is the actual rendered breakdown list, remounting (and replaying its own fade) whenever the metric, sort, or page changes. How: This maps remIteArr to one list item per reminder row. */ }
 
 
-											{ remIteArr.map( ( remRowObj, rowIndNum ) => ( // What: Reminder Row Render. Why: Every row on the current page needs its own list item showing its name, type tag, and either a dated label or a raw count. How: This maps remIteArr to one list item, keyed by its own ideStr when in Recent mode (each row is a distinct event) or by its own index otherwise (each row is a distinct reminder).
+											{ remIteArr.map( ( remRowObj, rowIndNum ) => ( // What: Reminder Row Render. Why: Every row on the current page needs its own list item showing its name, type tag, and either a dated label or a raw count. How: This maps remIteArr to one list item, keyed by its own ideStr when in "Recent" mode (each row is a distinct event) or by its own index otherwise (each row is a distinct reminder).
 
 
 												<li
@@ -4350,13 +4350,13 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 														<span className={` ${ cssModObj.kinTagSpa }   ${ remRowObj.typStr === 'recurring' ? cssModObj.kinTagSpaRecurring : '' } `}>{ remRowObj.typStr === 'once' ? 'one-time' : 'recurring' }</span>{ /* What: Kind Tag Span Element. Why: Every row needs its own small type label. How: This renders "one-time" or "recurring" based on remRowObj.typStr. */ }
 
-														{ remMetStr === 'recent' ? ( // What: Recent Value Check. Why: Recent rows are dated events, while the other pills show counts. How: This renders a dated label while remMetStr is 'recent', otherwise the count.
+														{ remMetStr === 'recent' ? ( // What: Recent Value Check. Why: "Recent" rows are dated events, while the other pills show counts. How: This renders a dated label while remMetStr is 'recent', otherwise the count.
 
 
 															<span className={ cssModObj.logWheSpa }>{ relWheFun( remRowObj.timStr ) }</span> // What: Log When Span Element. Why: A recent event shows when it happened. How: This formats timStr via relWheFun.
 
 
-														) : ( // What: Count Value Branch. Why: Completions and Skipped rows show a total. How: This renders the else branch, taken for every non-"Recent" pill.
+														) : ( // What: Count Value Branch. Why: "Completions" and "Skipped" rows show a total. How: This renders the else branch, taken for every non-"Recent" pill.
 
 
 															<span className={ cssModObj.metNumSpa }>{ remRowObj.couNum }</span> // What: Metric Number Span Element. Why: A grouped row shows its own total. How: This renders couNum.
@@ -4823,9 +4823,9 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 										const sufValStr = actSufFun( iteObjMap.get( iteCurObj.ideStr ) );                                                             // What: Suffix Value String. Why: The row's own name-suffix depends on both the active metric and the item's own raw weight/ease fields, resolved via the shared suffix helper. How: This calls actSufFun with the raw item looked up from iteObjMap.
-										const denValNum = couModStr === 'eligible' ? iteCurObj.denNum : totPosNum;                                                    // What: Denominator Value Number. Why: The Count percentage needs a single resolved denominator, chosen by couModStr. How: This picks iteCurObj.denNum in eligible mode, otherwise the picker's own totPosNum.
-										const freDisObj = iteCurObj.gapNum != null ? cadDisFun( iteCurObj.gapNum, freModStr, gapForFun( iteCurObj.gapNum ) ) : null;  // What: Frequency Display Object. Why: The Frequency value column needs a cadence-aware number and unit word. How: This formats gapNum via cadDisFun, or stays null for a never-gapped item.
-										const speDisObj = iteCurObj.speNum != null ? cadDisFun( iteCurObj.speNum, speModStr, Math.round( iteCurObj.speNum ) ) : null; // What: Spent Display Object. Why: The Spent value column needs a cadence-aware number and unit word. How: This formats speNum via cadDisFun, or stays null when no cycle completed.
+										const denValNum = couModStr === 'eligible' ? iteCurObj.denNum : totPosNum;                                                    // What: Denominator Value Number. Why: The "Count" percentage needs a single resolved denominator, chosen by couModStr. How: This picks iteCurObj.denNum in eligible mode, otherwise the picker's own totPosNum.
+										const freDisObj = iteCurObj.gapNum != null ? cadDisFun( iteCurObj.gapNum, freModStr, gapForFun( iteCurObj.gapNum ) ) : null;  // What: Frequency Display Object. Why: The "Frequency" value column needs a cadence-aware number and unit word. How: This formats gapNum via cadDisFun, or stays null for a never-gapped item.
+										const speDisObj = iteCurObj.speNum != null ? cadDisFun( iteCurObj.speNum, speModStr, Math.round( iteCurObj.speNum ) ) : null; // What: Spent Display Object. Why: The "Spent" value column needs a cadence-aware number and unit word. How: This formats speNum via cadDisFun, or stays null when no cycle completed.
 										const metLasBoo = effMetStr === 'last';                                                                                       // What: Metric Last Boolean. Why: The "was inactive" tag only belongs to the "Last Picked" metric. How: This compares effMetStr against 'last'.
 										const notDelBoo = !iteCurObj.delBoo;                                                                                          // What: Not Deleted Boolean. Why: A deleted item's ghost row never shows the "was inactive" tag. How: This negates the row's own delBoo flag.
 										const notVacBoo = !iteCurObj.vacBoo;                                                                                          // What: Not Vacation Boolean. Why: A currently-inactive item already shows its own "inactive" tag instead. How: This negates the row's own vacBoo flag.
@@ -4949,7 +4949,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 																className={ cssModObj.valHelSpa }
 
 																labTexStr='No full cycle has been completed yet.'
-															>?</InfTipCom>{ /* What: Info Tip Component. Why: An N/A Spent value needs a small inline explanation of why there's no cycle to measure yet. How: This renders the shared "?" bubble with its own label text. */ }
+															>?</InfTipCom>{ /* What: Info Tip Component. Why: An N/A "Spent" value needs a small inline explanation of why there's no cycle to measure yet. How: This renders the shared "?" bubble with its own label text. */ }
 
 
 														</span>

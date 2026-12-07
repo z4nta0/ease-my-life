@@ -84,7 +84,7 @@ function DatModCom ( { desIdeStr, onChange, value } : DmcProTyp ) : React.JSX.El
 
 
 		<SegConCom
-			layVarStr='snug' // What: Layout Variant String. Why: The two Day selection options should sit snug at their content's width instead of spreading across the field. How: SegConCom applies its snug layout for this value.
+			layVarStr='snug' // What: Layout Variant String. Why: The two "Day selection" options should sit snug at their content's width instead of spreading across the field. How: SegConCom applies its snug layout for this value.
 			optIteArr={ DAT_MOD_ARR }
 			value={ value === 'nthWeekday' ? 'nthWeekday' : 'date' } // What: Date Mode Value. Why: An older schedule may carry no dateMode at all, which should read as the plain date mode. How: This maps anything other than 'nthWeekday' to 'date'.
 

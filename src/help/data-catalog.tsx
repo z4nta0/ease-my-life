@@ -129,7 +129,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 
 
 		ideStr    : 'conditionalsManager',
-		padYcoNum : 0, // padYcoNum:0, .catHeaHed has no border/gap of its own below it, but .catBodDiv (wrapping the "Add" button and every row) sits directly against it with only a hairline border, same zero-gap stacking as the rest of this card. The roughly 19px flex gap above the conCatSec section itself (from .tabPagDiv) easily absorbs losing the default pad on that side too.
+		padYcoNum : 0, // padYcoNum:0, .catHeaHed has no border/gap of its own below it, but .catBodDiv (wrapping the "Add a conditional" button and every row) sits directly against it with only a hairline border, same zero-gap stacking as the rest of this card. The roughly 19px flex gap above the conCatSec section itself (from .tabPagDiv) easily absorbs losing the default pad on that side too.
 		selStr    : '[data-element-name-hook~="conCatSec"] [data-element-name-hook~="catHeaHed"]',
 		titStr    : 'Conditionals',
 
@@ -770,7 +770,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 
 	},
 
-	{ // What: Picker Holidays Toggle Help Item. Why: This is the on-demand help tip for the Picker Holidays Toggle element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // This is the last "When it runs" row now, "Avoid Duplicate Items" moved out to its own "Item Controls" section below (see that entry's own comment), so nothing follows this one here.
+	{ // What: Picker Holidays Toggle Help Item. Why: This is the on-demand help tip for the Picker Holidays Toggle element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // This is the last "When it runs" row now, "Avoid duplicate items" moved out to its own "Item Controls" section below (see that entry's own comment), so nothing follows this one here.
 
 
 		ideStr    : 'dataPickerSkipHolidays',
@@ -796,7 +796,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 
 	},
 
-	// "Fill"/"Refill" acts on every item in this picker at once (actions.filPicFun), not just one. Moved out of "How it picks" into "Item Controls" alongside "Avoid Duplicate Items" above (see that entry's own comment), filling every item's charge is an items operation, not part of the picker's own ruleset. // padYcoNum:0, touches Picker Duplicate Items Toggle above with zero gap. // Split by mode (easConDiv's own ease-up/ease-down state, tabs/data/picker-controls.tsx) rather than one combined "Fill"/"Refill" entry, same idea as itemChargeRangeUp/Down below (the per-item equivalent, which also covers each item's own "Soonest"/"Latest" controls, this picker level no longer has any of its own to prefill new items with; see PIC_NAM_OBJ.aveEasFun in pickers.ts).
+	// "Fill"/"Refill" acts on every item in this picker at once (actions.filPicFun), not just one. Moved out of "How it picks" into "Item Controls" alongside "Avoid duplicate items" above (see that entry's own comment), filling every item's charge is an items operation, not part of the picker's own ruleset. // padYcoNum:0, touches Picker Duplicate Items Toggle above with zero gap. // Split by mode (easConDiv's own ease-up/ease-down state, tabs/data/picker-controls.tsx) rather than one combined "Fill"/"Refill" entry, same idea as itemChargeRangeUp/Down below (the per-item equivalent, which also covers each item's own "Soonest"/"Latest" controls, this picker level no longer has any of its own to prefill new items with; see PIC_NAM_OBJ.aveEasFun in pickers.ts).
 	{ // What: Fill All Help Item. Why: This is the on-demand help tip for the Fill All element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
@@ -869,7 +869,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 
 	// #region Item Rows / Sorting
 
-	{ // What: Create New Picker Item Help Item. Why: This is the on-demand help tip for the Create New Picker Item element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // Scoped to a picker card (its own data-picker-row-identifier) so this doesn't also match the Conditionals/Reminders managers' own "Add" buttons, which share the rowAddBut hook and render in the same list.
+	{ // What: Create New Picker Item Help Item. Why: This is the on-demand help tip for the Create New Picker Item element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // Scoped to a picker card (its own data-picker-row-identifier) so this doesn't also match the Conditionals/Reminders managers' own add buttons, which share the rowAddBut hook and render in the same list.
 
 
 		ideStr    : 'dataAddItem',

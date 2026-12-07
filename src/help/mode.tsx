@@ -802,7 +802,7 @@ function HelOveCom ( { actModBoo, helIteArr, onCloAllFun } : HocProTyp ) : React
 
 
 
-		return () => { // What: Loop Cleanup Return. Why: The raf loop must stop the instant this effect re-runs or the component unmounts. How: This returns a cleanup function that flips looCanBoo and cancels the pending frame.
+		return () => { // What: Loop Cleanup Return. Why: The rAF loop must stop the instant this effect re-runs or the component unmounts. How: This returns a cleanup function that flips looCanBoo and cancels the pending frame.
 
 
 			looCanBoo = true; // What: Loop Cancel Flag. Why: A frame already in flight when cleanup runs must still check this before doing any work. How: This flips looCanBoo true.

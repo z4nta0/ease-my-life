@@ -25,8 +25,8 @@ import { redMotFun } from '../utils/motion.ts'; // What: Reduced Motion Function
  * moved from its old spot to its new one (the FLIP technique: record each
  * pill's First position, let React render its Last, Invert the difference with
  * a transform, then Play it back to none), and fades in any pill it has not
- * seen before. A pill without the attribute, such as a fixed "New" pill, is
- * left alone.
+ * seen before. A pill without the attribute, such as a fixed "Add New
+ * Conditional" pill, is left alone.
  *
  * Sections:
  *  - Hooks

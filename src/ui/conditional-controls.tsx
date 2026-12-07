@@ -7,7 +7,7 @@ import cssModObj from './conditional-controls.module.css'; // What: CSS Module O
 import React     from 'react';                             // What: React. Why: This file's components use React's own APIs and types. How: This is used directly (React.useId, for one).
 
 
-import { BooResCom   } from './boost-reset.tsx';       // What: Boost Reset Component. Why: The dynamic mode's own accrued miss-boost needs a display plus a manual reset control. How: This is rendered in the dynamic-mode Boost row below.
+import { BooResCom   } from './boost-reset.tsx';       // What: Boost Reset Component. Why: The dynamic mode's own accrued miss-boost needs a display plus a manual reset control. How: This is rendered in the dynamic-mode "Boost" row below.
 import { ColDisCom   } from './collapse.tsx';          // What: Collapse Disclosure Component. Why: The mode hints and the per-mode settings blocks need to animate open and closed as the selected mode changes. How: This wraps each mode's hint text and each per-mode settings block in this file.
 import { CON_NAM_OBJ } from '../core/conditionals.ts'; // What: Conditionals Namespace Object. Why: The odds stepper and a brand-new draft fall back to the shared default odds. How: This reads CON_NAM_OBJ.DEF_ODD_NUM.
 import { FilButCom   } from './fill-button.tsx';       // What: Fill Button Component. Why: The ease-up and ease-down modes both need a manual full-charge control. How: This is rendered in FilRowCom below, once per direction.
@@ -34,7 +34,7 @@ import type { ModNamTyp } from '../core/data-model.ts'; // What: Mode Name Type.
  * picker controls: a mode radio (sharing its options with the picker editor's
  * mode radio, though its hint copy is its own), then whichever per-mode
  * settings block matches the selected mode (an "Odds" stepper for
- * weighted/dynamic, a Boost readout for dynamic, "Soonest"/"Latest" steppers
+ * weighted/dynamic, a "Boost" readout for dynamic, "Soonest"/"Latest" steppers
  * plus a "Fill"/"Refill" button for the ease modes), plus a name field, the
  * day-off replacement card text, and an "Active" toggle.
  *
@@ -66,7 +66,7 @@ const CON_HIN_OBJ : Record< string, string[] > = { // What: Conditional Hint Obj
 
 
 
-const RAN_NOT_STR = 'Truly Random conditionals have no options and function like a coin flip. For example, it is 50/50 whether it gets triggered or not.'; // What: Random Note String. Why: The random mode's own settings block has no adjustable control at all, just this fixed explanation. How: This is rendered as the sub-line text of the random-mode Weight row in the ColDisCom below.
+const RAN_NOT_STR = 'Truly Random conditionals have no options and function like a coin flip. For example, it is 50/50 whether it gets triggered or not.'; // What: Random Note String. Why: The random mode's own settings block has no adjustable control at all, just this fixed explanation. How: This is rendered as the sub-line text of the random-mode "Weight" row in the ColDisCom below.
 
 // #endregion Constants
 

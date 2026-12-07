@@ -217,7 +217,7 @@ const PIC_TAR_OBJ = { // What: Pickers Target Object. Why: buiTesFun below sprea
 
 	},
 
-	cnpObj : { // What: Create-New-Pickers Object. Why: This is the target/content descriptor for the real Add New Picker tab. How: This is spread into buiTesFun's own Create New Pickers step object.
+	cnpObj : { // What: Create-New-Pickers Object. Why: This is the target/content descriptor for the real "Add New Picker" tab. How: This is spread into buiTesFun's own Create New Pickers step object.
 
 
 		selStr : ':is([data-element-name-hook~="picAddBut"], [data-element-name-hook~="picAddSpa"])', // What: Selector String. Why: This step highlights the real "Add New Picker" tab. How: GuiTouCom spotlights whatever this selector matches.
@@ -720,7 +720,7 @@ const buiTs1Fun = ( pagKeyStr : string, runSteFun? : () => void, priButStr : str
 		...navTarObj, // What: Nav Target Spread. Why: This step's own selStr/titStr/bodEle default to navTarObj's own content, only some of which get overridden below. How: This spreads navTarObj first so the explicit properties below can still win.
 
 		bacBoo : false,     // What: Back Boolean. Why: This is every page tour's own very first step, so there is nothing to go back to. How: GuiTouCom hides its own "Back" button whenever this is false.
-		cirBoo : true,      // What: Click-Is-Required Boolean. Why: The click itself is the thing being taught, not just a gate. How: GuiTouCom disables Next and only advances once the real target is clicked.
+		cirBoo : true,      // What: Click-Is-Required Boolean. Why: The click itself is the thing being taught, not just a gate. How: GuiTouCom disables "Next" and only advances once the real target is clicked.
 		priStr : priButStr, // What: Primary String. Why: This step's own coach card needs a label for its main action button, 'Next' by default but overridable by a caller like the App Features tours. How: GuiTouCom renders this as the button's own visible text.
 		tabStr : 'today',   // What: Tab String. Why: This step must stay on Today so the real nav click is what does the navigating, not this step itself. How: GuiTouCom's own tab-sync effect reads this.
 
@@ -779,13 +779,13 @@ const buiTs1Fun = ( pagKeyStr : string, runSteFun? : () => void, priButStr : str
  *
 */
 
-const canRenFun = () : void => { // What: Cancel Rename Function. Why: A Back out of the rgiObj step must discard whatever was typed without exiting Edit Mode. How: This resets the real input's value to pgtNamStr, then blurs it a frame later so the blur's own commit reads as a no-op.
+const canRenFun = () : void => { // What: Cancel Rename Function. Why: A "Back" out of the rgiObj step must discard whatever was typed without exiting Edit Mode. How: This resets the real input's value to pgtNamStr, then blurs it a frame later so the blur's own commit reads as a no-op.
 
 
 	const renInpEle = document.querySelector< HTMLInputElement >( '[data-element-name-hook~="pagTouSec"] [data-element-name-hook~="groNamInp"]' ); // What: Rename Input Element. Why: This must only act on the real, currently-open rename input. How: This looks it up fresh, since it may not exist outside Edit Mode.
 
 
-	if ( !renInpEle ) return; // What: Missing Input Guard. Why: A Back that lands here with the input already gone (never opened, or already closed) has nothing to reset. How: This returns early whenever renInpEle was not found.
+	if ( !renInpEle ) return; // What: Missing Input Guard. Why: A "Back" that lands here with the input already gone (never opened, or already closed) has nothing to reset. How: This returns early whenever renInpEle was not found.
 
 
 
@@ -950,7 +950,7 @@ const buiTesFun = ( pagIdeStr : string, actStoObj : ActStoTyp ) : TouSteTyp[] =>
 				advSelStr : PIC_TAR_OBJ.atlObj.cliSelStr, // What: Advance Selector String. Why: This step must hold until the pick actually resolves, not until the next step's own target merely exists. How: GuiTouCom polls for this selector before advancing past this step. "Pick One" kicks off the multi-second spin animation, its result (the atlObj step's own target) isn't ready the instant the click fires. Stay on this step's own already-resolved coach/highlight for the whole wait instead of advancing into a blank "not found yet" dim. Polls for picSenBut specifically (atlObj's own cliSelStr, not its selStr), since picRunDiv itself (that step's own selStr) already exists the whole time, spin animation included, so polling for that would advance immediately instead of waiting for the pick to actually resolve.
 				bacBoo    : true,                         // What: Back Boolean. Why: The user should always be able to return to the previous step. How: GuiTouCom shows its own "Back" button whenever this is true.
 				catBoo    : true,                         // What: Coach-At-Top Boolean. Why: picRunDiv can run taller than a short viewport even before this step's own click. How: GuiTouCom skips its own reserve-space math and scrolls the target to start just below where the coach lands instead. picRunDiv (stage + actions) can run taller than a short viewport on its own, before "Re-Roll"/"Done" even render alongside it, same "start the target below the coach and let it run off the bottom" reasoning as the Data tour's own tall .datLisDiv step below. Confirmed live: without this, the coach overlapped the real "Pick One" button on an iPhone SE-sized viewport.
-				cirBoo    : true,                         // What: Click-Is-Required Boolean. Why: The click itself is the thing being taught, not just a gate. How: GuiTouCom disables Next and only advances once the real target is clicked.
+				cirBoo    : true,                         // What: Click-Is-Required Boolean. Why: The click itself is the thing being taught, not just a gate. How: GuiTouCom disables "Next" and only advances once the real target is clicked.
 				priStr    : 'Next',                       // What: Primary String. Why: This step's own coach card needs a label for its main action button. How: GuiTouCom renders this as the button's own visible text.
 				tabStr    : 'picker'                      // What: Tab String. Why: GuiTouCom needs to know which app tab this step's own target lives on. How: This is read by GuiTouCom's own tab-sync effect.
 
@@ -965,7 +965,7 @@ const buiTesFun = ( pagIdeStr : string, actStoObj : ActStoTyp ) : TouSteTyp[] =>
 				advDelNum : 1600,    // What: Advance Delay Number. Why: The "Sent!" confirmation must be visible before this step advances. How: GuiTouCom waits this many milliseconds after the click before advancing. "Send to Today" swaps its own label to "Sent!" for 1,500ms (see senTodFun's own setTimeout in picker-view.tsx) before reverting, advancing immediately would cut that confirmation off before the user ever sees it. 100ms past that own timer as a safety margin.
 				bacBoo    : true,    // What: Back Boolean. Why: The user should always be able to return to the previous step. How: GuiTouCom shows its own "Back" button whenever this is true.
 				catBoo    : true,    // What: Coach-At-Top Boolean. Why: picRunDiv is taller still on this step, "Re-Roll"/"Done" now render alongside the stage. How: GuiTouCom skips its own reserve-space math and scrolls the target to start just below where the coach lands instead. Same short-viewport reasoning as mpgObj just above, picRunDiv is taller still here ("Re-Roll"/"Done" now render alongside the stage too).
-				cirBoo    : true,    // What: Click-Is-Required Boolean. Why: The click itself is the thing being taught, not just a gate. How: GuiTouCom disables Next and only advances once the real target is clicked.
+				cirBoo    : true,    // What: Click-Is-Required Boolean. Why: The click itself is the thing being taught, not just a gate. How: GuiTouCom disables "Next" and only advances once the real target is clicked.
 				priStr    : 'Next',  // What: Primary String. Why: This step's own coach card needs a label for its main action button. How: GuiTouCom renders this as the button's own visible text.
 				tabStr    : 'picker' // What: Tab String. Why: GuiTouCom needs to know which app tab this step's own target lives on. How: This is read by GuiTouCom's own tab-sync effect.
 
@@ -1320,7 +1320,7 @@ const buiTesFun = ( pagIdeStr : string, actStoObj : ActStoTyp ) : TouSteTyp[] =>
 			...TOD_TAR_OBJ.emfObj, // What: Edit Mode Target Spread. Why: This step reuses the Today catalog's own emfObj entry as its base selector/copy. How: This spreads TOD_TAR_OBJ.emfObj before this step's own navigation flags.
 
 			bacBoo : true,   // What: Back Boolean. Why: The user should always be able to return to the previous step. How: GuiTouCom shows its own "Back" button whenever this is true.
-			cirBoo : true,   // What: Click-Is-Required Boolean. Why: The click itself is the thing being taught, not just a gate. How: GuiTouCom disables Next and only advances once the real target is clicked.
+			cirBoo : true,   // What: Click-Is-Required Boolean. Why: The click itself is the thing being taught, not just a gate. How: GuiTouCom disables "Next" and only advances once the real target is clicked.
 			priStr : 'Next', // What: Primary String. Why: This step's own coach card needs a label for its main action button. How: GuiTouCom renders this as the button's own visible text.
 			tabStr : 'today' // What: Tab String. Why: GuiTouCom needs to know which app tab this step's own target lives on. How: This is read by GuiTouCom's own tab-sync effect.
 

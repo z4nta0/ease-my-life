@@ -79,7 +79,7 @@ import type { JSX       } from 'react';                 // What: JSX. Why: The c
 const CAD_OPT_ARR : { keyStr : CadNamTyp, labStr : string, subEle : JSX.Element }[] = [ // What: Cadence Options Array. Why: The top-level cadence picker below needs one option per cadence, each carrying its own live sub-explanation. How: This is passed as the top SegConCom's own optIteArr prop below.
 
 
-	{ // What: Daily Cadence Option. Why: A picker that surfaces every day it runs, the default needs its own option. How: This pairs the 'daily' key with its label and live explanation.
+	{ // What: Daily Cadence Option. Why: A picker that surfaces every day it runs, the default, needs its own option. How: This pairs the 'daily' key with its label and live explanation.
 
 
 		keyStr : 'daily',

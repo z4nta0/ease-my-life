@@ -13,7 +13,7 @@ import { initializeAppCheck          } from 'firebase/app-check';     // What: I
 import { initializeFirestore         } from 'firebase/firestore';     // What: Initialize Firestore. Why: The cloud copy lives in Firestore. How: This creates the database instance.
 import { isSignInWithEmailLink       } from 'firebase/auth';          // What: Is Sign In With Email Link. Why: The app has to notice when it was opened from a sign-in email. How: This checks an address for the link's code.
 import { onIdTokenChanged            } from 'firebase/auth';          // What: On ID Token Changed. Why: The app follows sign-ins, sign-outs, and a token gaining the paid claim. How: This calls back on each.
-import { ReCaptchaEnterpriseProvider } from 'firebase/app-check';     // What: ReCaptcha Enterprise Provider. Why: On the web, App Check proves the app is genuine through reCAPTCHA Enterprise. How: This is created with the project's site key and handed to initializeAppCheck.
+import { ReCaptchaEnterpriseProvider } from 'firebase/app-check';     // What: reCAPTCHA Enterprise Provider. Why: On the web, App Check proves the app is genuine through reCAPTCHA Enterprise. How: This is created with the project's site key and handed to initializeAppCheck.
 import { sendSignInLinkToEmail       } from 'firebase/auth';          // What: Send Sign In Link To Email. Why: Email sign-in works without a password. How: This emails a one-time link.
 import { signInWithEmailLink         } from 'firebase/auth';          // What: Sign In With Email Link. Why: Opening the emailed link finishes signing in. How: This signs in with its code.
 import { signInWithPopup             } from 'firebase/auth';          // What: Sign In With Popup. Why: Google sign-in runs in its own window. How: This opens it and waits.
@@ -79,7 +79,7 @@ const FIR_CON_OBJ = { // What: Firebase Config Object. Why: The SDK has to know 
 
 };
 
-const REC_SIT_STR = '6Ld3-gEuAAAAAOjgeHsfUH17av5IeQqNXyZASjtz'; // What: ReCaptcha Site String. Why: App Check proves the app is genuine through the project's reCAPTCHA Enterprise key. How: This is the key's public site key, registered for easemylife.app.
+const REC_SIT_STR = '6Ld3-gEuAAAAAOjgeHsfUH17av5IeQqNXyZASjtz'; // What: reCAPTCHA Site String. Why: App Check proves the app is genuine through the project's reCAPTCHA Enterprise key. How: This is the key's public site key, registered for easemylife.app.
 
 // #endregion Constants
 

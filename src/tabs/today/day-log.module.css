@@ -542,7 +542,7 @@
 }
 
 .bloNamSpa,
-.conTitSpa { /* What: Block Name Span And Conditionals Title Span. Why: Each block leads with its picker's name, or Conditionals. How: This sets it in semibold. */
+.conTitSpa { /* What: Block Name Span And Conditionals Title Span. Why: Each block leads with its picker's name, or "Conditionals". How: This sets it in semibold. */
 
 
 	font-size      : var( --fon-siz-p01 ); /* Font Size Base Plus 1 ~= 14.572px */
@@ -569,7 +569,7 @@
 
 .conCouSpa,
 .picModSpa,
-.conModSpa { /* What: Conditionals Count Span And Picker Mode Span And Conditional Mode Span. Why: A picker's mode, or the Conditionals count, reads as a small accent pill. How: This sets small uppercase mono text on a soft accent pill. */
+.conModSpa { /* What: Conditionals Count Span, Picker Mode Span, And Conditional Mode Span. Why: A picker's mode, or the Conditionals count, reads as a small accent pill. How: This sets small uppercase mono text on a soft accent pill. */
 
 
 	background     : var( --acc-tin-col );                      /* Accent Tint Color = oklch( 0.95 0.025 250 ) */
@@ -753,7 +753,7 @@
 
 .tabHeaDiv,
 .tabRowDiv,
-.conRowDiv { /* What: Table Header Div And Table Row Div And Conditional Row Div. Why: The header and every row share the table's five columns. How: This lays them out on a five-column grid. */
+.conRowDiv { /* What: Table Header Div, Table Row Div, And Conditional Row Div. Why: The header and every row share the table's five columns. How: This lays them out on a five-column grid. */
 
 
 	align-items           : center;

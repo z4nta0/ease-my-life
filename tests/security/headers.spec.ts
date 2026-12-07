@@ -52,7 +52,7 @@ const ALO_HOS_ARR = [ // What: Allowed Host Array. Why: The only other origins t
 	'ease-my-life-4ce18.firebaseapp.com',      // What: Authentication Domain Host. Why: The project's own auth domain runs Google sign-in's hidden frame. How: This allows it in frame-src.
 	'firestore.googleapis.com',                // What: Firestore Host. Why: The cloud copy lives in Firestore. How: This allows it in connect-src.
 	'identitytoolkit.googleapis.com',          // What: Identity Toolkit Host. Why: Firebase Auth signs in through it. How: This allows it in connect-src.
-	'recaptcha.google.com',                    // What: ReCaptcha Host. Why: reCAPTCHA's challenge frames load from here. How: This allows it in frame-src.
+	'recaptcha.google.com',                    // What: reCAPTCHA Host. Why: reCAPTCHA's challenge frames load from here. How: This allows it in frame-src.
 	'securetoken.googleapis.com',              // What: Secure Token Host. Why: Firebase Auth renews its tokens here. How: This allows it in connect-src.
 	'www.google.com',                          // What: Google Host. Why: reCAPTCHA's script, frames, and requests live under its /recaptcha/ path. How: This allows it in connect-src, frame-src, and script-src.
 	'www.gstatic.com'                          // What: Google Static Host. Why: reCAPTCHA's script files are served from here. How: This allows it in script-src.
@@ -92,7 +92,7 @@ const ALO_KEY_ARR = [ // What: Allowed Key Array. Why: The Firebase web config's
 
 
 	FIR_TEX_STR.match( /apiKey\s*:\s*'([^']+)'/ )?.[ 1 ] ?? '',     // What: Firebase API Key. Why: It identifies the project to Google's servers, and the security rules, not the key, guard the data. How: This reads the config's apiKey.
-	FIR_TEX_STR.match( /REC_SIT_STR\s*=\s*'([^']+)'/ )?.[ 1 ] ?? '' // What: ReCaptcha Site Key. Why: A site key is public, registered for easemylife.app only. How: This reads REC_SIT_STR.
+	FIR_TEX_STR.match( /REC_SIT_STR\s*=\s*'([^']+)'/ )?.[ 1 ] ?? '' // What: reCAPTCHA Site Key. Why: A site key is public, registered for easemylife.app only. How: This reads REC_SIT_STR.
 
 
 ];

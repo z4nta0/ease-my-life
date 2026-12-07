@@ -913,7 +913,7 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 		clearTimeout( cloTimRef.current ); // What: Stale Timer Clear. Why: A pending forced-close discard from a moment ago shouldn't wipe this fresh draft once it lands. How: This clears whatever timeout ID cloTimRef currently holds.
 
 
-		const touBusObj = emlTouObj.get(); // What: Tour Bus Object. Why: A reminder mini-tour publishes the sample it's walking through here so the real "+" button (which the tour has the user click themselves) opens pre-filled with that sample's data instead of blank. How: This reads the shared tour bus's own current snapshot.
+		const touBusObj = emlTouObj.get(); // What: Tour Bus Object. Why: A reminder mini-tour publishes the sample it's walking through here so the real add button (which the tour has the user click themselves) opens pre-filled with that sample's data instead of blank. How: This reads the shared tour bus's own current snapshot.
 
 
 		setDraTasObj( TAS_NAM_OBJ.defTasFun({ // What: Draft Task Seed. Why: Any reminder created while the mini-tour checklist is up should stay hidden from the real list until it concludes, not just a tour's own reminders. How: This spreads touBusObj's own prefill (or a plain 'once' default) plus a hidden flag whenever touBusObj's own shoCheBoo is set.
@@ -1264,7 +1264,7 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 							</InfTipCom>
 
 
-						) : ( // What: Add Button Branch. Why: Outside the guided checklist, the real working "Add" button belongs here instead. How: This renders the else branch, taken while tutProBoo is false.
+						) : ( // What: Add Button Branch. Why: Outside the guided checklist, the real working add button belongs here instead. How: This renders the else branch, taken while tutProBoo is false.
 
 
 							<button
@@ -1607,7 +1607,7 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 									? null                                                                                             // What: No Day Branch. Why: With no next eligible day there is nothing to name. How: This is null.
 									: nexIsoStr === tomIsoStr                                                                          // What: Tomorrow Check. Why: A next day of tomorrow reads better as the word itself. How: This compares nexIsoStr against tomIsoStr.
 									? 'tomorrow'                                                                                       // What: Tomorrow Branch. Why: This is the plain word used when the next day is tomorrow. How: This is the literal 'tomorrow'.
-									: nexEliObj.toLocaleDateString( 'en-US', { day : 'numeric', month : 'short', weekday : 'long' } ); // What: Full Date Branch. Why: Any later day needs its real date named. How: This formats nexEliObj as a weekday, short month and day.
+									: nexEliObj.toLocaleDateString( 'en-US', { day : 'numeric', month : 'short', weekday : 'long' } ); // What: Full Date Branch. Why: Any later day needs its real date named. How: This formats nexEliObj as a weekday, short month, and day.
 
 
 

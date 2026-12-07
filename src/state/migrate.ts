@@ -82,7 +82,7 @@ const SCH_VER_NUM = 1; // What: Schema Version Number. Why: migStaFun() stamps t
  * @author z4nta0 <https://github.com/z4nta0>
  *
  * @param curStaObj - Current State Object: The raw, possibly-old-shaped state
- *                    to migStaFun in place. It's typed RawSavTyp, since a
+ *                    to migrate in place. It's typed RawSavTyp, since a
  *                    save from any app version, or an imported file, can
  *                    hold anything.
  *

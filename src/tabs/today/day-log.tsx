@@ -117,7 +117,7 @@ function conSubFun ( conRcdObj : ConRcdTyp ) : string {
 
 
 
-	return '50% odds'; // What: Random Mode Return. Why: Random mode always runs at a flat 50/50. How: This is the final fallback once neither the ease, dynamic nor weighted branches above matched.
+	return '50% odds'; // What: Random Mode Return. Why: Random mode always runs at a flat 50/50. How: This is the final fallback once neither the ease, dynamic, nor weighted branches above matched.
 
 
 }
@@ -407,7 +407,7 @@ function iteSubFun ( picRcdObj : PicRcdTyp, iteRcdObj : IteRcdTyp, booValNum : n
 
 
 
-	return 'no weight'; // What: No Weight Return. Why: Random mode has no weight or range to show at all. How: This is the final fallback once neither the dynamic, weighted nor ease branches above matched.
+	return 'no weight'; // What: No Weight Return. Why: Random mode has no weight or range to show at all. How: This is the final fallback once neither the dynamic, weighted, nor ease branches above matched.
 
 
 }
@@ -1197,7 +1197,7 @@ type PlcProTyp = { dayKeyStr : string, isaSupBoo : boolean, picRcdObj : PicRcdTy
  * One picker's own collapsible table within a group's log panel: a
  * header (name, mode pill, item/done summary or expand chevron) plus,
  * while expanded, one row per item showing its own subline, value
- * cells and status chips. A picker suppressed today by a triggered
+ * cells, and status chips. A picker suppressed today by a triggered
  * conditional (and with no pick-log rows of its own today) instead
  * renders as a single static "Rested" row.
  *

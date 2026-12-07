@@ -94,7 +94,7 @@ const accStoFun = ( uidValStr : string, tokClaObj : TokenOptions ) => tesEnvObj.
 
 
 
-const sedManFun = () => tesEnvObj.withSecurityRulesDisabled( ( cotAdmObj ) => setDoc( doc( cotAdmObj.firestore(), 'users/alice' ), MAN_ONE_OBJ ) ); // What: Seed Manifest Function. Why: Update and read tests need a manifest already there. How: This writes alice's first manifest with the rules switched off.
+const sedManFun = () => tesEnvObj.withSecurityRulesDisabled( ( cotAdmObj ) => setDoc( doc( cotAdmObj.firestore(), 'users/alice' ), MAN_ONE_OBJ ) ); // What: Seed Manifest Function. Why: Update and read tests need a manifest already there. How: This writes Alice's first manifest with the rules switched off.
 
 // #endregion Helpers
 
@@ -174,10 +174,10 @@ test( 'a manifest or version with an unexpected field is refused', async () => {
 test( 'nobody else, and no unverified or signed-out account, can read or write a copy', async () => { // What: Access Test. Why: A copy belongs to its owner alone. How: This tries a stranger, an unverified account, and an anonymous visitor, and checks each read and write fails.
 
 
-	await sedManFun(); // What: Manifest Seed. Why: Reads need a copy to read. How: This writes alice's manifest.
+	await sedManFun(); // What: Manifest Seed. Why: Reads need a copy to read. How: This writes Alice's manifest.
 
 
-	const bobStoObj = accStoFun( 'bob', PAI_TOK_OBJ );                               // What: Bob Store Object. Why: Bob is a paid stranger to alice's copy. How: This acts as him.
+	const bobStoObj = accStoFun( 'bob', PAI_TOK_OBJ );                               // What: Bob Store Object. Why: Bob is a paid stranger to Alice's copy. How: This acts as him.
 	const unvStoObj = accStoFun( 'alice', { email_verified : false, paid : true } ); // What: Unverified Store Object. Why: A paid claim on an unverified email. How: This acts as that account.
 	const anoStoObj = tesEnvObj.unauthenticatedContext().firestore();                // What: Anonymous Store Object. Why: Nobody signed in. How: This acts as no account.
 
@@ -202,7 +202,7 @@ test( 'an unpaid owner can read and delete its own copy but not write it, and a 
 
 	// #region Copy Setup
 
-	await sedManFun(); // What: Manifest Seed. Why: There has to be a copy to delete. How: This writes alice's manifest.
+	await sedManFun(); // What: Manifest Seed. Why: There has to be a copy to delete. How: This writes Alice's manifest.
 
 
 	const unpStoObj = accStoFun( 'alice', { email_verified : true } ); // What: Unpaid Store Object. Why: Alice before paying, or after a refund. How: This acts as her without the paid claim.
@@ -215,7 +215,7 @@ test( 'an unpaid owner can read and delete its own copy but not write it, and a 
 
 	await assertSucceeds( getDoc( doc( unpStoObj, 'users/alice' ) ) );                           // What: Unpaid Read. Why: Alice can see her own copy. How: This expects the read allowed.
 	await assertFails( setDoc( doc( unpStoObj, 'users/alice' ), { ...MAN_ONE_OBJ, rev : 2 } ) ); // What: Unpaid Write. Why: Writing is the paid feature. How: This expects the write refused.
-	await assertFails( deleteDoc( doc( accStoFun( 'bob', PAI_TOK_OBJ ), 'users/alice' ) ) );     // What: Stranger Delete. Why: Bob can't delete alice's copy. How: This expects it refused.
+	await assertFails( deleteDoc( doc( accStoFun( 'bob', PAI_TOK_OBJ ), 'users/alice' ) ) );     // What: Stranger Delete. Why: Bob can't delete Alice's copy. How: This expects it refused.
 	await assertSucceeds( deleteDoc( doc( unpStoObj, 'users/alice' ) ) );                        // What: Owner Delete. Why: Alice can delete her own copy without paying. How: This expects it allowed.
 
 	// #endregion Unpaid Owner Checks

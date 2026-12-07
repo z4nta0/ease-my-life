@@ -1282,7 +1282,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 		( curScoStr === 'reminders' || curScoStr === 'conditionals' ) // What: Special Scope Check. Why: The Reminders and Conditionals scopes show no picker cards. How: This checks curScoStr against both.
 			? []                                                                                                    // What: Special Scope Branch. Why: The Reminders or Conditionals scope shows no picker cards. How: This returns an empty array.
-			: ( curScoStr === 'all' ? visPicArr : visPicArr.filter( ( picCurObj ) => picCurObj.id === curScoStr ) ) // What: Picker Scope Branch. Why: The All scope shows every visible picker, a picker scope shows just that one. How: This returns visPicArr or its single matching picker.
+			: ( curScoStr === 'all' ? visPicArr : visPicArr.filter( ( picCurObj ) => picCurObj.id === curScoStr ) ) // What: Picker Scope Branch. Why: The "All" scope shows every visible picker, a picker scope shows just that one. How: This returns visPicArr or its single matching picker.
 
 
 	), [ curScoStr, visPicArr ] ); // What: Memo Dependency Array. Why: The shown cards only change when the scope or the visible pickers do. How: Memoizing on both keeps one array identity for every hook that reads shoPicArr until one of them changes.
@@ -1792,7 +1792,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 					>{ /* What: Scope Tab Div Element. Why: This is the actual box rail, re-keyed when the Group or Type filter changes so its own entrance animation replays. How: This renders the "All" box (when present), then one box per Conditionals, Reminders, and visible picker entry built inline below. Its data-element-name-hook is read by the tours and help mode. */ }
 
 
-						{ shoAllBoo && ( // What: All Box Check. Why: "All" only renders when shoEntArr itself decided to include it. How: This renders the All box only while shoAllBoo is true.
+						{ shoAllBoo && ( // What: All Box Check. Why: "All" only renders when shoEntArr itself decided to include it. How: This renders the "All" box only while shoAllBoo is true.
 
 
 							<button

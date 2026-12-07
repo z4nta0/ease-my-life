@@ -698,7 +698,7 @@ const cheGenFun = ( preStaObj : StaAppTyp, genStaObj : StaAppTyp, dayIsoStr : st
 		if ( offDayBoo || ( picRcdObj.skipHolidays && holDayBoo ) ) { // What: Off Day Branch. Why: Weekday and holiday gates come first. How: This expects nothing from the picker.
 
 
-			if ( picEntArr.length ) issAddFun( `${ picRcdObj.name } ran on an ${ offDayBoo ? 'off weekday' : 'holiday' }` ); // What: Off Day Report. Why: A gated picker produces nothing. How: This reports any entry.
+			if ( picEntArr.length ) issAddFun( `${ picRcdObj.name } ran on ${ offDayBoo ? 'an off weekday' : 'a holiday' }` ); // What: Off Day Report. Why: A gated picker produces nothing. How: This reports any entry.
 
 
 

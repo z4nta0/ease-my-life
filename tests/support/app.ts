@@ -151,8 +151,9 @@ const opeFixFun = async ( curPagObj : Page, dayIsoStr : string = '2026-10-05' ) 
  *
  * @summary
  * Switches to a tab through its navigation button and waits until the
- * button reports itself as the current page. The tab IDs are today,
- * picker, stats, data, and settings; the Pickers tab is picker, singular.
+ * button reports itself as the current page. The tab IDs are `today`,
+ * `picker`, `stats`, `data`, and `settings`; the Pickers tab is `picker`,
+ * singular.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *

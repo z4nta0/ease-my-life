@@ -15,7 +15,7 @@
  * custom properties on itself (such as a max width) instead of styling the
  * control from outside. A control whose layout changes structure takes the
  * layVarStr prop: 'grid' lines Repeat's wrapping options up in columns, and
- * 'snug' keeps Day selection to its content's width.
+ * 'snug' keeps "Day selection" to its content's width.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -53,7 +53,7 @@
 
 
 }
-.segConDiv--snug { /* What: Segment Control Div Snug. Why: Day selection's two short options would otherwise stretch across a column flex field and land at opposite edges. How: This keeps the control to its content's width with the buttons snug together. */
+.segConDiv--snug { /* What: Segment Control Div Snug. Why: The two short options of "Day selection" would otherwise stretch across a column flex field and land at opposite edges. How: This keeps the control to its content's width with the buttons snug together. */
 
 
 	align-self      : flex-start;

@@ -402,7 +402,7 @@ const runTouFun = async ( curPagObj : Page, touNamStr : string ) : Promise< void
  *
  * @summary
  * Plays the first unplayed launcher card matching a selector: clicks its
- * "Start" button, begins the tour from its intro modal, walks the tour to its
+ * Start button, begins the tour from its intro modal, walks the tour to its
  * end, and waits for Today, where every launcher's tour returns. Checklist
  * launchers and App Features cards both work this way.
  *
@@ -410,7 +410,7 @@ const runTouFun = async ( curPagObj : Page, touNamStr : string ) : Promise< void
  *
  * @param curPagObj - Current Page Object: The page showing the launchers.
  * @param butSelStr - Button Selector String: Matches the unplayed
- *                    launchers' "Start" buttons.
+ *                    launchers' Start buttons.
  *
  * @returns A promise that settles once the tour has ended back on Today, with
  *          no value.
@@ -460,7 +460,7 @@ const lauRunFun = async ( curPagObj : Page, butSelStr : string ) : Promise< void
 test.use( { contextOptions : { reducedMotion : 'reduce' } } ); // What: Page Options Call. Why: Tours wait on animations, which reduced motion shortens. How: This turns on reduced motion.
 
 
-for ( const vieWidNum of [ 375, 1280 ] ) test( `the whole onboarding at ${ vieWidNum }px`, async ( { page : curPagObj } ) => { // What: Onboarding Test Loop. Why: Tours lay out differently on phones and desktops. How: This runs the whole onboarding at each width.
+for ( const vieWidNum of [ 375, 1280 ] ) test( `the whole onboarding at ${ vieWidNum.toLocaleString( 'en-US' ) }px`, async ( { page : curPagObj } ) => { // What: Onboarding Test Loop. Why: Tours lay out differently on phones and desktops. How: This runs the whole onboarding at each width.
 
 
 	const errMesArr = watErrFun( curPagObj ); // What: Error Message Array. Why: Any page error fails the run. How: This collects them.

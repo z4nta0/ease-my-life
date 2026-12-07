@@ -52,7 +52,7 @@ import type { PicForTyp } from '../../core/data-model.ts'; // What: Picker Form 
  * @summary
  * The two-step create form for a brand-new picker, and the Details-only editor
  * for an existing one. Step 1 (Details) covers the name, group, mode,
- * conditional and daily schedule; Step 2 (Items) builds the first pool by
+ * conditional, and daily schedule; Step 2 (Items) builds the first pool by
  * typing item names. Editing shows only Step 1, since an existing picker's
  * items are edited in its own pool or on the Data tab. On submit it calls
  * onCrePicFun for a new picker or onSavEdiFun for an edit.

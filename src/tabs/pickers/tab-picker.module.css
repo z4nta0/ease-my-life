@@ -420,7 +420,7 @@
 
 .picTabBut,
 .picAddBut,
-.picAddSpa { /* What: Picker Tab Button And Add Button And Span. Why: Each picker is a card-like tab in the Show strip, sliding in as it mounts. How: This draws a bordered, snapping card with the name over the mode, and eases its hover and selected colors, press, and focus ring. */
+.picAddSpa { /* What: Picker Tab Button, Picker Add Button, And Picker Add Span. Why: Each picker is a card-like tab in the "Show" strip, sliding in as it mounts. How: This draws a bordered, snapping card with the name over the mode, and eases its hover and selected colors, press, and focus ring. */
 
 
 	animation         : global( tabGroupSlideIn ) var( --dur-ani-p02 ) var( --mot-dec-eas ) backwards; /* Duration Animation Base Plus 2 ~= 277.0ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */ /* What: Global tabGroupSlideIn Keyframes. Why: The tabGroupSlideIn keyframes are shared with other modules, so they stay in the global sheet. How: global() keeps CSS modules from renaming the keyframe reference to a scoped name that doesn't exist. */ /* What: Backwards Fill. Why: A fill that held the last frame would hold the tab's transform and keep its press from showing. How: The tab holds the first frame only while it waits to start, and its own styles, which match the last frame, take over once it ends. */
@@ -461,12 +461,12 @@
 
 
 }
-@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Picker Tab Button And Add Button And Span. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Picker Tab Button, Picker Add Button, And Picker Add Span. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
 
 
 	.picTabBut,
 	.picAddBut,
-	.picAddSpa { /* What: Still Picker Tab Button And Add Button And Span. Why: The change should happen at once. How: This turns its animation and transition off. */
+	.picAddSpa { /* What: Still Picker Tab Button, Picker Add Button, And Picker Add Span. Why: The change should happen at once. How: This turns its animation and transition off. */
 
 
 		animation  : none;

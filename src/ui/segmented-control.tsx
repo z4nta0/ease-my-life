@@ -55,7 +55,7 @@ type SccProTyp< T extends string > = { ariLabStr : string, desIdeStr? : string, 
  * @param props.layVarStr - Layout Variant String: An optional layout, 'grid'
  *                          for a control whose many options wrap into
  *                          aligned columns (Repeat), or 'snug' for one kept
- *                          to its content's width (Day selection).
+ *                          to its content's width ("Day selection").
  * @param props.onChange  - On Change: Called with the clicked entry's own key.
  * @param props.optIteArr - Option Item Array: The array of { keyStr, labStr }
  *                          entries this control renders one button per.
@@ -110,7 +110,7 @@ function SegConCom< T extends string > ( { ariLabStr, desIdeStr, layVarStr, onCh
 
 		const curIndNum = optIteArr.findIndex( ( optConObj ) => optConObj.keyStr === value );                   // What: Current Index Number. Why: This is compared against the previous index to decide which direction the thumb is moving. How: This looks up the currently-selected entry's own position in optIteArr.
 		const movDirNum = curIndNum - preIndRef.current;                                                        // What: Move Direction Number. Why: A positive value means the selection moved right, negative means left, deciding which edge of the thumb leads. How: This subtracts the previous index from curIndNum.
-		const redMotBoo = window.matchMedia && window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches; // What: Reduced Motion Boolean. Why: A user who prefers reduced motion shouldn't see the thumb glide between optIteArr. How: This safely checks matchMedia support before querying the prefers-reduced-motion media query's current match state.
+		const redMotBoo = window.matchMedia && window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches; // What: Reduced Motion Boolean. Why: A user who prefers reduced motion shouldn't see the thumb glide between options. How: This safely checks matchMedia support before querying the prefers-reduced-motion media query's current match state.
 
 		// #endregion Move Values
 

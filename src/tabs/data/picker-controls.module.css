@@ -520,7 +520,7 @@
 
 
 		opacity : var( --cdn-pow-004-rec );            /* Core-Design-Number to the Power of 4 Reciprocal ~= 0.325 */
-		width   : calc( var( --ver-rhy-p03 ) * 1rem ); /* Vertical Rhythm Base Plus 3 ~= 33.876px */ /* What: Layout Grow. Why: The "OK" and "Cancel" buttons beside the field have to move along as it opens, and a scaleX would also squash its pill ends and text. How: This widens the field's own box from a width equal to the pill's height. */
+		width   : calc( var( --ver-rhy-p03 ) * 1rem ); /* Vertical Rhythm Base Plus 3 ~= 33.876px */ /* What: Layout Grow. Why: The confirm and cancel buttons beside the field have to move along as it opens, and a scaleX would also squash its pill ends and text. How: This widens the field's own box from a width equal to the pill's height. */
 
 
 	}
@@ -529,7 +529,7 @@
 
 
 		opacity : 1;
-		width   : calc( var( --ver-rhy-p08 ) * 1rem ); /* Vertical Rhythm Base Plus 8 ~= 138.199px */ /* What: Layout Grow. Why: The "OK" and "Cancel" buttons beside the field have to move along as it opens, and a scaleX would also squash its pill ends and text. How: This widens the field's own box from a width equal to the pill's height. */
+		width   : calc( var( --ver-rhy-p08 ) * 1rem ); /* Vertical Rhythm Base Plus 8 ~= 138.199px */ /* What: Layout Grow. Why: The confirm and cancel buttons beside the field have to move along as it opens, and a scaleX would also squash its pill ends and text. How: This widens the field's own box from a width equal to the pill's height. */
 
 
 	}

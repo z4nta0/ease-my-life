@@ -111,7 +111,7 @@ const STA_HEL_ARR : HelIteTyp[] = [ // What: Stats Help Array. Why: This is the 
 
 	// #region Headline Numbers
 
-	// Three different card sets share the same position (between the Range filter and the heatmap/breakdown below), one per scope: All/a specific picker, Reminders, and Conditionals. Each card carries its own hook and class in tab-stats.tsx, so each can be told apart from the others. // padXcoNum/padYcoNum: 4, these 4 cards sit in a CSS grid with an 11px gap (both row-gap and column-gap, since it's a single `gap` on .staRowDiv), so the default 8px pad on each side would overlap a neighbor's own pad by 5px, on whichever edge is shared (right/left in the desktop single-row layout, all four edges in the 2x2 grid at 640px and below). 4+4=8 leaves 3px of daylight in the 11px gap instead. // All and a specific picker scope both render these same cards, so each gets its own entry below, told apart by the data-picker-scope-active attribute, with its own title/copy.
+	// Three different card sets share the same position (between the Range filter and the heatmap/breakdown below), one per scope: "All"/a specific picker, "Reminders", and "Conditionals". Each card carries its own hook and class in tab-stats.tsx, so each can be told apart from the others. // padXcoNum/padYcoNum: 4, these 4 cards sit in a CSS grid with an 11px gap (both row-gap and column-gap, since it's a single `gap` on .staRowDiv), so the default 8px pad on each side would overlap a neighbor's own pad by 5px, on whichever edge is shared (right/left in the desktop single-row layout, all four edges in the 2x2 grid at 640px and below). 4+4=8 leaves 3px of daylight in the 11px gap instead. // The "All" scope and a specific picker's scope both render these same cards, so each gets its own entry below, told apart by the data-picker-scope-active attribute, with its own title/copy.
 	{ // What: Day Streak Help Item. Why: This is the on-demand help tip for the Day Streak element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
@@ -474,7 +474,7 @@ const STA_HEL_ARR : HelIteTyp[] = [ // What: Stats Help Array. Why: This is the 
 
 	// #region Single-Picker Scope Only
 
-	// Same 3-way split as the Pickers page's own Picker Name/Picker Type/Picker Explanation (see those entries' own comments), not a single combined highlight, Conditionals/Reminders scope has no equivalent block, so there's nothing to split there.
+	// Same 3-way split as the Pickers page's own Picker Name/Picker Type/Picker Explanation (see those entries' own comments), not a single combined highlight, the "Conditionals" and "Reminders" scopes have no equivalent block, so there's nothing to split there.
 	{ // What: Picker Name Help Item. Why: This is the on-demand help tip for the Picker Name element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 

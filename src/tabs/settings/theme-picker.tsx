@@ -62,7 +62,7 @@ type TccProTyp = { actStoObj : ActStoTyp, actTheBoo : boolean, cusColObj : CusPa
  * TheCusCom = Theme Custom Component
  *
  * @summary
- * The "Custom…" row, styled like the preset rows (the same height,
+ * The "Custom" row, styled like the preset rows (the same height,
  * border-radius, and bottom-left name label) except its 3 segments are live
  * `<input type="color">` swatches (a flexible background segment, a 34%
  * accent segment, and a 12% text segment) rather than a static preview.
