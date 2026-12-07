@@ -27,6 +27,7 @@ import { sorEntFun    } from './list-sorting.ts';                   // What: Sor
 import { SorSelCom    } from './sort-select.tsx';                   // What: Sort Select Component. Why: The conditional list needs the same sort control every other list uses. How: This is rendered in ConManCom's body with CIS_OPT_ARR as its options.
 import { useEscCanFun } from '../../ui/escape-cancel.ts';           // What: Use Escape Cancel Function. Why: ConEdiCom's Escape key must cancel the current edit (or back out of a delete confirm) the same way every other editor in the app does. How: This is called once inside ConEdiCom.
 import { useFocHanFun } from '../../ui/focus-handoff.ts';           // What: Use Focus Handoff Function. Why: A row's collapse button must hand focus on when it closes the row. How: This is called once inside ConManCom.
+import { useLeaMouFun } from '../../ui/leave-mount.ts';             // What: Use Leave Mount Function. Why: The name error keeps its last message mounted while it fades out. How: This is called once in ConEdiCom to hold namErrStr through its leave.
 import { useTrgMapFun } from '../../ui/focus-handoff.ts';           // What: Use Trigger Map Function. Why: Each row needs its opening button found again when it closes. How: This is called once inside ConManCom.
 
 
@@ -183,6 +184,8 @@ function ConEdiCom ( { actStoObj, conDraObj, curConObj, isaNewBoo, namErrStr, on
 
 	const reqFocFun = useFocHanFun(); // What: Request Focus Function. Why: A footer swap must name where focus goes before the focused button unmounts. How: This is called by each handler that swaps the footer, naming the button that takes its place.
 
+	const namLeaObj = useLeaMouFun( namErrStr ); // What: Name Leave Object. Why: The name error must stay mounted through its fade out after the error clears. How: This keeps the last namErrStr in the paragraph until the leave animation ends, or null when none was shown.
+
 
 
 	const savConFun = () => { // What: Save Conditional Function. Why: "Save" must normalize the name and route through whichever commit path applies (a brand-new conditional vs. an existing one). How: This blocks on a name error, delegates to onSavNewFun for a brand-new conditional, otherwise updates the existing one directly.
@@ -247,8 +250,12 @@ function ConEdiCom ( { actStoObj, conDraObj, curConObj, isaNewBoo, namErrStr, on
 
 					className={ cssModObj.namErrPar }
 
+					data-error-leave-active={ namLeaObj.cloBoo || undefined }
+
 					role='alert'
-				>{ namErrStr }</p>{ /* What: Name Error Paragraph Element. Why: An invalid/colliding name needs an inline warning right above the fields, and an alert region has to be in the page, empty, from the first render to be announced when its message arrives. How: This renders namErrStr, and sits out of the layout while empty. The row's name input describes itself through it. */ }
+
+					onAnimationEnd={ namLeaObj.onLeaEndFun }
+				>{ namLeaObj.valAny }</p>{ /* What: Name Error Paragraph Element. Why: An invalid/colliding name needs an inline warning right above the fields, and an alert region has to be in the page, empty, from the first render to be announced when its message arrives. How: This renders the message from namLeaObj, which holds the last one through its fade out, and sits out of the layout while empty. The row's name input describes itself through it. */ }
 
 
 

@@ -611,6 +611,84 @@
 
 
 }
+.namErrPar:not( :empty ) { /* What: Filled Name Error Paragraph. Why: A message that appears should ease in rather than snap. How: This fades the text in on the decelerating curve as the region gains it. */
+
+
+	animation : namErrParOpenFadeIn var( --dur-ani-bas ) var( --mot-dec-eas ) both; /* Duration Animation Base ~= 157.8ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
+
+
+}
+.namErrPar[data-error-leave-active] { /* What: Leaving Name Error Paragraph. Why: A message that is done should ease away rather than vanish. How: This fades the text out on the accelerating curve once the error clears, keeping it mounted until the animation ends. */
+
+
+	animation : namErrParCloseFadeOut var( --dur-ani-bas ) var( --mot-acc-eas ) both; /* Duration Animation Base ~= 157.8ms, Motion Accelerate Easing = cubic-bezier( .4, 0, 1, 1 ) */
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Name Error Paragraph. Why: Someone who asked for less motion shouldn't see the message fade. How: This applies only when the reduced-motion preference is set. */
+
+
+	.namErrPar:not( :empty ) { /* What: Still Filled Name Error Paragraph. Why: The message should simply appear. How: This turns the fade in off. */
+
+
+		animation : none;
+
+
+	}
+
+	.namErrPar[data-error-leave-active] { /* What: Still Leaving Name Error Paragraph. Why: The message should simply go, yet its leave still has to end for the text to unmount. How: This shortens the leave to .01ms instead of turning it off, so its end event still fires. */
+
+
+		animation-duration : .01ms;
+
+
+	}
+
+
+}
+@keyframes namErrParOpenFadeIn { /* What: Name Error Paragraph Open Fade In Keyframes. Why: The message should fade in. How: This takes the text from clear to fully shown. */
+
+
+	from {
+
+
+		opacity : 0;
+
+
+	}
+
+	to {
+
+
+		opacity : 1;
+
+
+	}
+
+
+}
+
+@keyframes namErrParCloseFadeOut { /* What: Name Error Paragraph Close Fade Out Keyframes. Why: The message should fade out. How: This takes the text from fully shown to clear. */
+
+
+	from {
+
+
+		opacity : 1;
+
+
+	}
+
+	to {
+
+
+		opacity : 0;
+
+
+	}
+
+
+}
 
 
 
