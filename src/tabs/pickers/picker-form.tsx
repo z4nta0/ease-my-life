@@ -2187,9 +2187,9 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 															onClick={ () => { // What: On Click Handler. Why: Confirming a delete starts the row's removal animation, and the focused "Delete" goes with the confirm. How: This asks for focus on the next row's control, clears the confirm state, and marks the row as removing.
 
 
-																const comRowArr = pooIteArr.filter( ( iteCurObj ) => iteCurObj.id !== actNewStr ); // What: Committed Row Array. Why: The next row is the one after this row among the rows drawn. How: This lists the committed items, the same list the rows are drawn from.
+																const comRowArr = pooIteArr.filter( ( iteCurObj ) => iteCurObj.id !== actNewStr );                            // What: Committed Row Array. Why: The next row is the one after this row among the rows drawn. How: This lists the committed items, the same list the rows are drawn from.
 																const nexIdeStr = comRowArr[ comRowArr.findIndex( ( iteCurObj ) => iteCurObj.id === curIteObj.id ) + 1 ]?.id; // What: Next Identifier String. Why: Focus should land on the row that takes this one's place. How: This reads the ID of the row after this one, undefined for the last row.
-																const nexDelBoo = comRowArr.length - 1 > 2; // What: Next Delete Boolean. Why: Once 2 items remain, every row's "Delete" gives way to the explanatory tip, so it cannot hold focus. How: This is true while more than 2 items remain after this delete.
+																const nexDelBoo = comRowArr.length - 1 > 2;                                                                   // What: Next Delete Boolean. Why: Once 2 items remain, every row's "Delete" gives way to the explanatory tip, so it cannot hold focus. How: This is true while more than 2 items remain after this delete.
 
 
 																reqFocFun( firTarFun( ...( nexDelBoo ? [ trgMapObj.getFun( `del:${ nexIdeStr }` ) ] : [] ), trgMapObj.getFun( `edi:${ nexIdeStr }` ), trgMapObj.getFun( 'iteAdd' ) ) ); // What: Focus Request Call. Why: Focus would fall to the page once the removed row unmounts. How: This asks for the next row's "Delete" when it will stay, else its "Edit", else the "Add Item" button.

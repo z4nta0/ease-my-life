@@ -12,6 +12,7 @@ import { ColDisCom    } from '../../ui/collapse.tsx';               // What: Col
 import { colMapFun    } from '../../state/store.ts';                // What: Collapsed Map Function. Why: The saved section collapse state may be missing on an old save. How: This is called with the app state to read the collapse map, empty when there is none.
 import { durMilFun    } from '../../utils/rhythm.ts';               // What: Duration Millisecond Function. Why: Timers that wait on a CSS animation must end with it. How: This returns a duration step's length in milliseconds, matching the stylesheet's own --dur-* tokens.
 import { EdiFooCom    } from '../../ui/editor-footer.tsx';          // What: Editor Footer Component. Why: Every reminder editor ends with the same "Delete"/"Cancel"/"Save" row. How: This is rendered at the bottom of each reminder editor.
+import { firTarFun    } from '../../ui/focus-handoff.ts';           // What: First Target Function. Why: A deleted row must name the next row's button, then the add button, as one lookup. How: This is called in the footer's delete handler.
 import { freEdiFun    } from './list-sorting.ts';                   // What: Freeze Edited Function. Why: The Data tab's reminder list must not visibly reorder out from under an open editor as its own fields change. How: This is called once to compute disTasArr from sorTasArr.
 import { IcoSvgCom    } from '../../ui/icon.tsx';                   // What: Icon SVG Component. Why: The reminder rows and the add control need a recognizable glyph. How: This is rendered for the section's icons, a disclosure chevron for one.
 import { InfTipCom    } from '../../ui/info-tip.tsx';               // What: Info Tip Component. Why: A disabled add control still needs to explain why it can't be clicked while a mini-tour checklist is in progress. How: This wraps the disabled add button in RemManCom.
@@ -1240,6 +1241,8 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 
 
 								<button
+									ref={ trgMapObj.setFun( 'add' ) }
+
 									className={ cssModObj.rowAddBut }
 
 									data-element-name-hook='rowAddBut'
@@ -1509,6 +1512,8 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 																	if ( newAddRef.current === curTasObj.id ) { // What: Discard New Guard. Why: A brand-new reminder's "Cancel" removes it entirely, after the row plays the same collapse-close animation as "Save". How: This clears the new-item flag, then drops the local reminder after that animation's duration.
 
 
+																		reqFocFun( trgMapObj.getFun( 'add' ) ); // What: Focus Request Call. Why: The discarded row's own "Cancel" goes with the row, so focus would fall to the page. How: This asks for focus on the "New reminder" button that opened it.
+
 																		newAddRef.current = null; // What: New-Item Flag Clear. Why: Nothing "new" is left once its discard is underway. How: This resets newAddRef.
 
 
@@ -1525,7 +1530,11 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 																	hanDraRef.current = draTasObj; // What: Handled Draft Mark. Why: A deleted reminder's draft must not be kept by the row's unmount. How: This records the dropped draft.
 
 
-																	const tasIdeStr = curTasObj.id; // What: Task Identifier String. Why: The deferred delTasFun call below must not close over curTasObj itself, in case it's captured after a later re-render. How: This copies the ID once.
+																	const tasIdeStr = curTasObj.id;                                                                            // What: Task Identifier String. Why: The deferred delTasFun call below must not close over curTasObj itself, in case it's captured after a later re-render. How: This copies the ID once.
+																	const nexIdeStr = disTasArr[ disTasArr.findIndex( ( tasCurObj ) => tasCurObj.id === tasIdeStr ) + 1 ]?.id; // What: Next Identifier String. Why: Focus should land on the row that takes this one's place. How: This reads the ID of the displayed row after this one, undefined for the last row.
+
+
+																	reqFocFun( firTarFun( trgMapObj.getFun( nexIdeStr ?? '' ), trgMapObj.getFun( 'add' ) ) ); // What: Focus Request Call. Why: The deleted row's own "Delete" goes with the row, so focus would fall to the page. How: This asks for the next row's button, else the "New reminder" button.
 
 
 																	setOpeIdeStr( ( curOpeStr ) => curOpeStr === curTasObj.id ? null : curOpeStr ); // What: Open Row Close Call. Why: The row must collapse right away rather than wait for the deferred remove below. How: This clears opeIdeStr only when it currently equals this reminder's ID.

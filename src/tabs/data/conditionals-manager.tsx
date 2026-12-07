@@ -14,6 +14,7 @@ import { colMapFun    } from '../../state/store.ts';                // What: Col
 import { CON_NAM_OBJ  } from '../../core/conditionals.ts';          // What: Conditionals Namespace Object. Why: A conditional's sortable Odds falls back to the shared default odds. How: This reads CON_NAM_OBJ.DEF_ODD_NUM in conOddFun.
 import { conDraFun    } from '../../ui/conditional-controls.tsx';   // What: Conditional Draft Function. Why: A brand-new conditional started from ConManCom needs the same sensible starting draft the Pickers create-flow uses. How: This is called once when the "Add a conditional" button is clicked.
 import { durMilFun    } from '../../utils/rhythm.ts';               // What: Duration Millisecond Function. Why: Timers that wait on a CSS animation must end with it. How: This returns a duration step's length in milliseconds, matching the stylesheet's own --dur-* tokens.
+import { firTarFun    } from '../../ui/focus-handoff.ts';           // What: First Target Function. Why: A removed row must name the next row's button, then the add button, as one lookup. How: This is called inside focNexFun.
 import { IcoSvgCom    } from '../../ui/icon.tsx';                   // What: Icon SVG Component. Why: The chevrons and the add control need recognizable glyphs. How: This is rendered throughout ConManCom below.
 import { InfTipCom    } from '../../ui/info-tip.tsx';               // What: Info Tip Component. Why: A disabled add control still needs to explain itself on demand. How: This wraps that control in ConManCom.
 import { norConFun    } from '../../core/pickers.ts';               // What: Normalize Conditional Function. Why: A newly-typed conditional name needs the same tidy-casing rule pickers themselves already use. How: This is called on ConManCom's own in-progress draft name.
@@ -177,6 +178,11 @@ function ConEdiCom ( { actStoObj, conDraObj, curConObj, isaNewBoo, namErrStr, on
 
 	const [ conDelBoo, setConDelBoo ] = React.useState( false ); // What: Confirm Delete Boolean And Setter. Why: Deleting an existing conditional needs an inline confirm step before it actually happens. How: This is flipped true by the "Delete" button and read below to swap in the confirm row.
 
+	const conCanRef = React.useRef< HTMLButtonElement | null >( null ); // What: Confirm Cancel Reference. Why: Opening the delete confirm removes the focused "Delete" button, so focus needs the confirm's "Cancel" to land on. How: This is attached to the confirm's "Cancel" button below.
+	const delButRef = React.useRef< HTMLButtonElement | null >( null ); // What: Delete Button Reference. Why: Closing the delete confirm removes the focused "Cancel" button, so focus needs the footer's "Delete" to return to. How: This is attached to the footer's "Delete" button below.
+
+	const reqFocFun = useFocHanFun(); // What: Request Focus Function. Why: A footer swap must name where focus goes before the focused button unmounts. How: This is called by each handler that swaps the footer, naming the button that takes its place.
+
 
 
 	const savConFun = () => { // What: Save Conditional Function. Why: "Save" must normalize the name and route through whichever commit path applies (a brand-new conditional vs. an existing one). How: This blocks on a name error, delegates to onSavNewFun for a brand-new conditional, otherwise updates the existing one directly.
@@ -214,7 +220,7 @@ function ConEdiCom ( { actStoObj, conDraObj, curConObj, isaNewBoo, namErrStr, on
 	useEscCanFun( true, () => { // What: Use Escape Cancel Function. Why: Escape should back out of the delete confirm if it's showing, otherwise cancel the edit itself. How: This is always active while this row is mounted.
 
 
-		if ( conDelBoo ) setConDelBoo( false ); // What: Close Confirm Branch. Why: While the delete confirm prompt is showing, Escape should just back out of it instead of cancelling the whole edit. How: This closes the confirm by setting conDelBoo false.
+		if ( conDelBoo ) { reqFocFun( delButRef ); setConDelBoo( false ); } // What: Close Confirm Branch. Why: While the delete confirm prompt is showing, Escape should just back out of it instead of cancelling the whole edit, and the focused confirm button goes with the prompt. How: This asks for focus on the footer's "Delete", then closes the confirm by setting conDelBoo false.
 
 		else canConFun(); // What: Cancel Edit Branch. Why: With no confirm prompt up, Escape should cancel the edit like canConFun's own explicit "Cancel" button. How: This calls canConFun.
 
@@ -281,11 +287,13 @@ function ConEdiCom ( { actStoObj, conDraObj, curConObj, isaNewBoo, namErrStr, on
 
 
 								<ButBasCom
+									ref={ conCanRef }
+
 									kinValStr='ghost'
 									sizValStr='sm'
 
-									onClick={ () => setConDelBoo( false ) }
-								>Cancel</ButBasCom>{ /* What: Button Base Component. Why: Backing out of the confirm should not delete anything. How: This just closes the confirm row. */ }
+									onClick={ () => { reqFocFun( delButRef ); setConDelBoo( false ); } } // What: Close Confirm Click. Why: Backing out must leave focus on the footer's "Delete", where the person started. How: This asks for focus on delButRef, then closes the confirm.
+								>Cancel</ButBasCom>{ /* What: Button Base Component. Why: Backing out of the confirm should not delete anything. How: This closes the confirm row. */ }
 
 
 
@@ -319,13 +327,15 @@ function ConEdiCom ( { actStoObj, conDraObj, curConObj, isaNewBoo, namErrStr, on
 
 
 								<ButBasCom
+									ref={ delButRef }
+
 									data-element-name-hook='delActBut'
 
 									icoNamStr='traEle'
 									kinValStr='danger'
 									sizValStr='sm'
 
-									onClick={ () => setConDelBoo( true ) }
+									onClick={ () => { reqFocFun( conCanRef ); setConDelBoo( true ); } } // What: Open Confirm Click. Why: The "Delete" button leaves the page when the confirm opens, so focus must move to the confirm's "Cancel". How: This asks for focus on conCanRef, then opens the confirm.
 								>Delete</ButBasCom> // What: Button Base Component. Why: A brand-new, not-yet-saved conditional has nothing to delete yet. How: This opens the inline delete confirm, rendered only while isaNewBoo is false. Its data-element-name-hook is read by help mode.
 
 
@@ -891,6 +901,46 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 
 
 
+	// #region focNexFun
+
+	/**
+	 * focNexFun = Focus Next Function
+	 *
+	 * @summary
+	 * Asks the focus handoff to land on the row after a conditional that is
+	 * about to be removed, or on the "Add a conditional" button when it is the
+	 * last row, so focus never falls to the page when the removed row's own
+	 * button goes.
+	 *
+	 * @author z4nta0 <https://github.com/z4nta0>
+	 *
+	 * @param conIdeStr - Conditional Identifier String: The ID of the
+	 *                    conditional about to be removed.
+	 *
+	 * @returns This function does not return anything.
+	 *
+	 * @example
+	 * ```ts
+	 * focNexFun(conIdeStr) // => void
+	 * ```
+	 *
+	*/
+
+	const focNexFun = ( conIdeStr : string ) => { // What: Focus Next Function. Why: See the doc comment just above. How: This looks up the sorted row after conIdeStr and asks for focus on its closed-row button, falling back to the add button.
+
+
+		const nexIdeStr = sorConArr[ sorConArr.findIndex( ( conCurObj ) => conCurObj.id === conIdeStr ) + 1 ]?.id; // What: Next Identifier String. Why: Focus should land on the row that takes this one's place. How: This reads the ID of the sorted row after conIdeStr, undefined for the last row.
+
+
+		reqFocFun( firTarFun( trgMapObj.getFun( nexIdeStr ?? '' ), trgMapObj.getFun( 'add' ) ) ); // What: Focus Request Call. Why: Focus would fall to the page once the removed row's button unmounts. How: This asks for the next row's button, else the "Add a conditional" button.
+
+
+	};
+
+	// #endregion focNexFun
+
+
+
 	return (
 
 
@@ -1002,6 +1052,8 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 
 
 						<button
+							ref={ trgMapObj.setFun( 'add' ) }
+
 							className={ cssModObj.rowAddBut }
 
 							data-element-name-hook='rowAddBut'
@@ -1286,12 +1338,30 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 											tidNamStr={ tidNamStr }
 
 											onCloEdiFun={ cloEdiFun }
-											onDelConFun={ () => delAniFun( conCurObj.id ) }
-											onDisDraFun={ isaPenBoo ? cloAniFun : ( () => { // What: On Discard Draft Function. Why: A pending row discards with its collapse animation, while any other row just closes and removes the conditional. How: This passes cloAniFun for a pending row, otherwise an arrow that closes the editor and deletes by ID.
+											onDelConFun={ () => { // What: On Delete Conditional Function. Why: A confirmed delete removes the focused "Delete" along with the row. How: This asks for focus on the next row's button, then starts the animated delete.
+
+
+												focNexFun( conCurObj.id ); // What: Focus Next Call. Why: Focus would fall to the page once the row goes. How: This asks for focus on the next row's button, else the add button.
+
+												delAniFun( conCurObj.id ); // What: Animated Delete Call. Why: The row collapses before the conditional is removed. How: This calls delAniFun with this row's ID.
+
+
+											} }
+											onDisDraFun={ isaPenBoo ? ( () => { // What: On Discard Draft Function. Why: A cancelled new conditional's row goes away, and the focused "Cancel" goes with it. How: This asks for focus on the "Add a conditional" button that opened it, then starts the animated close.
+
+
+												reqFocFun( trgMapObj.getFun( 'add' ) ); // What: Focus Request Call. Why: Focus would fall to the page once the discarded row goes. How: This asks for focus on the add button.
+
+												cloAniFun(); // What: Animated Close Call. Why: The row collapses before the draft is dropped. How: This calls cloAniFun.
+
+
+											} ) : ( () => { // What: On Discard Draft Function. Why: A pending row discards with its collapse animation, while any other row just closes and removes the conditional. How: This passes cloAniFun for a pending row, otherwise an arrow that closes the editor and deletes by ID.
 
 
 												const rmvIdeStr = conCurObj.id; // What: Remove Identifier String. Why: The removal below needs a stable copy of this row's ID. How: This reads conCurObj.id once.
 
+
+												focNexFun( rmvIdeStr ); // What: Focus Next Call. Why: Focus would fall to the page once the row goes. How: This asks for focus on the next row's button, else the add button.
 
 												cloEdiFun(); // What: Close Editor Call. Why: The row closes before its conditional goes away. How: This calls cloEdiFun.
 
