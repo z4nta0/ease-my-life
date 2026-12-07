@@ -198,14 +198,14 @@ const LEG_PAT_ARR = [ '/privacy', '/terms' ]; // What: Legal Path Array. Why: Th
  * REA_STA_ARR = Reachable State Array
  *
  * @summary
- * The states only the accessibility specs add, each a look a visitor reaches
- * through a control and can stay on: an info tip opened from the keyboard on
- * Today, a help mode badge's tip opened on a phone, the support form open on
- * Settings and again after each kind of result it gives, a step of a guided
- * tour at each width, and the rail drawer open on a phone. The two tip rows
- * name their open pop-up, which the keyboard walk expects to close once focus
- * moves past it. Every row shares the {@link StaRcdTyp} shape the shared
- * states use.
+ * The states the specs add beyond the shared ones, each a look a visitor
+ * reaches through a control and can stay on: a pop-up open (an info tip
+ * opened from the keyboard), a form or editor open (the support form, the
+ * Reminders quick-add form, the picker form at each step), a layer over the
+ * page (a guided tour step), or a widget opened beside the controls (a
+ * conditional rail). The pop-up rows name their open pop-up, which the
+ * keyboard walk expects to close once focus moves past it. Every row shares
+ * the {@link StaRcdTyp} shape the shared states use.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -414,6 +414,198 @@ const REA_STA_ARR : StaRcdTyp[] = [ // What: Reachable State Array. Why: A pop-u
 			await curPagObj.locator( '[data-element-name-hook~="raiHanBut"]' ).first().click(); // What: Handle Click. Why: The handle opens the drawer. How: This presses the first handle, the real bar's.
 
 			await curPagObj.locator( '[data-element-name-hook~="appConMai"][inert]' ).waitFor(); // What: Drawer Open Wait. Why: The checks read the page once the drawer holds the layer. How: This waits for the main area to turn inert.
+
+
+		}
+
+
+	},
+
+	{ // What: Reminder Add Desktop State. Why: The quick-add form drops its name field and the schedule editor in under the Reminders header. How: This opens Today at 1,280px and opens the quick-add form.
+
+
+		fixBoo : true,
+		heiNum : 800,
+		ideStr : 'reminder-add-desktop',
+		tabStr : 'today',
+		widNum : 1280,
+
+		actFun : async ( curPagObj ) => { // What: Reminder Add Desktop Action Function. Why: The state shows the form opened as its name says. How: This presses "Add a Reminder" and waits for the name field.
+
+
+			await curPagObj.locator( '[data-element-name-hook~="remAddBut"]' ).first().click(); // What: Add Open Click. Why: The form opens from the Reminders header's add button. How: This presses the first one.
+
+			await curPagObj.locator( '[data-element-name-hook~="addNamInp"]' ).waitFor(); // What: Name Field Wait. Why: The checks read the page once the form shows. How: This waits for its name field.
+
+
+		}
+
+
+	},
+
+	{ // What: Reminder Add Phone State. Why: The quick-add form drops its name field and the schedule editor in under the Reminders header. How: This opens Today at 375px and opens the quick-add form.
+
+
+		fixBoo : true,
+		heiNum : 812,
+		ideStr : 'reminder-add-phone',
+		tabStr : 'today',
+		widNum : 375,
+
+		actFun : async ( curPagObj ) => { // What: Reminder Add Phone Action Function. Why: The state shows the form opened as its name says. How: This presses "Add a Reminder" and waits for the name field.
+
+
+			await curPagObj.locator( '[data-element-name-hook~="remAddBut"]' ).first().click(); // What: Add Open Click. Why: The form opens from the Reminders header's add button. How: This presses the first one.
+
+			await curPagObj.locator( '[data-element-name-hook~="addNamInp"]' ).waitFor(); // What: Name Field Wait. Why: The checks read the page once the form shows. How: This waits for its name field.
+
+
+		}
+
+
+	},
+
+	{ // What: Picker Form Group Desktop State. Why: The picker form's New Group input opens beside the group chips. How: This opens Pickers at 1,280px, opens the form, and presses "New Group".
+
+
+		fixBoo : true,
+		heiNum : 800,
+		ideStr : 'picker-form-group-desktop',
+		tabStr : 'picker',
+		widNum : 1280,
+
+		actFun : async ( curPagObj ) => { // What: Picker Form Group Desktop Action Function. Why: The state shows the form opened as its name says. How: This opens the form, presses "New Group", and waits for the input.
+
+
+			await curPagObj.locator( '[data-element-name-hook~="picAddBut"]' ).first().click(); // What: Form Open Click. Why: The picker form opens from the add tab. How: This presses the first "Add New Picker" tab.
+
+			await curPagObj.locator( '[data-element-name-hook~="forGroDiv"] button' ).filter( { hasText : 'New Group' } ).click(); // What: New Group Click. Why: The input opens from the dashed chip. How: This presses the "New Group" chip.
+
+			await curPagObj.getByLabel( 'New group name' ).waitFor(); // What: Input Wait. Why: The checks read the page once the input shows. How: This waits for the new group's name field.
+
+
+		}
+
+
+	},
+
+	{ // What: Picker Form Group Phone State. Why: The picker form's New Group input opens beside the group chips. How: This opens Pickers at 375px, opens the form, and presses "New Group".
+
+
+		fixBoo : true,
+		heiNum : 812,
+		ideStr : 'picker-form-group-phone',
+		tabStr : 'picker',
+		widNum : 375,
+
+		actFun : async ( curPagObj ) => { // What: Picker Form Group Phone Action Function. Why: The state shows the form opened as its name says. How: This opens the form, presses "New Group", and waits for the input.
+
+
+			await curPagObj.locator( '[data-element-name-hook~="picAddBut"]' ).first().click(); // What: Form Open Click. Why: The picker form opens from the add tab. How: This presses the first "Add New Picker" tab.
+
+			await curPagObj.locator( '[data-element-name-hook~="forGroDiv"] button' ).filter( { hasText : 'New Group' } ).click(); // What: New Group Click. Why: The input opens from the dashed chip. How: This presses the "New Group" chip.
+
+			await curPagObj.getByLabel( 'New group name' ).waitFor(); // What: Input Wait. Why: The checks read the page once the input shows. How: This waits for the new group's name field.
+
+
+		}
+
+
+	},
+
+	{ // What: Picker Form Items Desktop State. Why: The picker form's second step holds its item fields in place of the details. How: This opens Pickers at 1,280px, opens the form, names the picker, and presses "Add Items".
+
+
+		fixBoo : true,
+		heiNum : 800,
+		ideStr : 'picker-form-items-desktop',
+		tabStr : 'picker',
+		widNum : 1280,
+
+		actFun : async ( curPagObj ) => { // What: Picker Form Items Desktop Action Function. Why: The state shows the form opened as its name says. How: This opens the form, types a name, presses "Add Items", and waits for the Items step to read as current.
+
+
+			await curPagObj.locator( '[data-element-name-hook~="picAddBut"]' ).first().click(); // What: Form Open Click. Why: The picker form opens from the add tab. How: This presses the first "Add New Picker" tab.
+
+			await curPagObj.getByPlaceholder( 'Daily Chore' ).fill( 'Audit Chore' ); // What: Name Fill Call. Why: The Items step opens only once the details are complete. How: This types a name.
+
+			await curPagObj.getByRole( 'button', { exact : true, name : 'Add Items' } ).click(); // What: Add Items Click. Why: The step opens from the Details footer. How: This presses "Add Items".
+
+			await curPagObj.locator( '[data-element-name-hook~="iteAddDiv"]' ).waitFor(); // What: Items Wait. Why: The checks read the page once the step shows. How: This waits for the step's add row.
+
+
+		}
+
+
+	},
+
+	{ // What: Picker Form Items Phone State. Why: The picker form's second step holds its item fields in place of the details. How: This opens Pickers at 375px, opens the form, names the picker, and presses "Add Items".
+
+
+		fixBoo : true,
+		heiNum : 812,
+		ideStr : 'picker-form-items-phone',
+		tabStr : 'picker',
+		widNum : 375,
+
+		actFun : async ( curPagObj ) => { // What: Picker Form Items Phone Action Function. Why: The state shows the form opened as its name says. How: This opens the form, types a name, presses "Add Items", and waits for the Items step to read as current.
+
+
+			await curPagObj.locator( '[data-element-name-hook~="picAddBut"]' ).first().click(); // What: Form Open Click. Why: The picker form opens from the add tab. How: This presses the first "Add New Picker" tab.
+
+			await curPagObj.getByPlaceholder( 'Daily Chore' ).fill( 'Audit Chore' ); // What: Name Fill Call. Why: The Items step opens only once the details are complete. How: This types a name.
+
+			await curPagObj.getByRole( 'button', { exact : true, name : 'Add Items' } ).click(); // What: Add Items Click. Why: The step opens from the Details footer. How: This presses "Add Items".
+
+			await curPagObj.locator( '[data-element-name-hook~="iteAddDiv"]' ).waitFor(); // What: Items Wait. Why: The checks read the page once the step shows. How: This waits for the step's add row.
+
+
+		}
+
+
+	},
+
+	{ // What: Picker Form Conditional Desktop State. Why: The picker form's conditional rail opens once a conditional is to be attached. How: This opens Pickers at 1,280px, opens the form, and turns "Attach a conditional" on.
+
+
+		fixBoo : true,
+		heiNum : 800,
+		ideStr : 'picker-form-conditional-desktop',
+		tabStr : 'picker',
+		widNum : 1280,
+
+		actFun : async ( curPagObj ) => { // What: Picker Form Conditional Desktop Action Function. Why: The state shows the form opened as its name says. How: This opens the form, turns the switch on, and waits for the rail.
+
+
+			await curPagObj.locator( '[data-element-name-hook~="picAddBut"]' ).first().click(); // What: Form Open Click. Why: The picker form opens from the add tab. How: This presses the first "Add New Picker" tab.
+
+			await curPagObj.getByRole( 'switch', { name : /conditional/i } ).first().click(); // What: Attach Switch Click. Why: The rail opens from the attach switch. How: This turns the first conditional switch on.
+
+			await curPagObj.locator( '[data-element-name-hook~="conRaiDiv"]' ).waitFor(); // What: Rail Wait. Why: The checks read the page once the rail shows. How: This waits for the conditional rail.
+
+
+		}
+
+
+	},
+
+	{ // What: Data Card Conditional Desktop State. Why: A Data card's conditional rail opens once a conditional is to be attached. How: This opens the Data card state and turns "Attach a conditional" on.
+
+
+		fixBoo : true,
+		heiNum : 800,
+		ideStr : 'data-card-conditional-desktop',
+		tabStr : 'data',
+		widNum : 1280,
+
+		actFun : async ( curPagObj ) => { // What: Data Card Conditional Action Function. Why: The state shows the card's conditional rail open. How: This opens the Data card, turns the switch on, and waits for the rail.
+
+
+			await EXT_STA_ARR.find( ( staRcdObj ) => staRcdObj.ideStr === 'data-card-desktop' )?.actFun?.( curPagObj ); // What: Data Card Open Call. Why: The switch sits in an open card's controls. How: This runs the Data card state's own action, when that state exists.
+
+			await curPagObj.getByRole( 'switch', { name : 'Attach a conditional' } ).first().click(); // What: Attach Switch Click. Why: The rail opens from the attach switch. How: This turns the first one on.
+
+			await curPagObj.locator( '[data-element-name-hook~="conRaiDiv"]' ).first().waitFor(); // What: Rail Wait. Why: The checks read the page once the rail shows. How: This waits for the conditional rail.
 
 
 		}
@@ -679,7 +871,7 @@ async function opeStaFun ( curPagObj : Page, staRcdObj : StaRcdTyp ) : Promise< 
 
 // #region Exports
 
-export { ALL_STA_ARR, EXT_STA_ARR, LEG_PAT_ARR, opeLegFun, opeStaFun, STA_RCD_ARR }; // What: Named Exports. Why: These are the shared states, the legal pages' addresses, and the state opener. How: This exports the state lists, the legal paths, and the opener by name.
+export { ALL_STA_ARR, EXT_STA_ARR, LEG_PAT_ARR, opeLegFun, opeStaFun, REA_STA_ARR, STA_RCD_ARR }; // What: Named Exports. Why: These are the shared states, the reachable ones, the legal pages' addresses, and the state opener. How: This exports the state lists, the legal paths, and the opener by name.
 
 // #endregion Exports
 
