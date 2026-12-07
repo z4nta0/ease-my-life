@@ -19,6 +19,7 @@ import { DAT_HEL_ARR  } from '../../help/data-catalog.tsx';         // What: Dat
 import { durMilFun    } from '../../utils/rhythm.ts';               // What: Duration Millisecond Function. Why: Timers that wait on a CSS animation must end with it. How: This returns a duration step's length in milliseconds, matching the stylesheet's own --dur-* tokens.
 import { EntEdiCom    } from '../../ui/entry-editor.tsx';           // What: Entry Editor Component. Why: A picker's own item editor must stay an exact copy of Today's, so this file reuses it rather than a second implementation. How: This is aliased to IteEdiCom and rendered once per open item row.
 import { FilRaiCom    } from '../../ui/filter-rail.tsx';            // What: Filter Rail Component. Why: The Group, Type, and Conditionals filter rows share one labeled pill rail. How: This is rendered once for each of those rows, fed its own entries and actions.
+import { firTarFun    } from '../../ui/focus-handoff.ts';           // What: First Target Function. Why: A deleted item row must name the next row's button, then the add button, as one lookup. How: This is called in the item editor's delete handler.
 import { freEdiFun    } from './list-sorting.ts';                   // What: Freeze Edited Function. Why: An item mid-edit must not visually jump position if its own sort key changes underneath it. How: This is called once per picker's item list, given the sorted list and the currently-open item ID.
 import { HelButCom    } from '../../help/button.tsx';               // What: Help Button Component. Why: This tab needs the same help-mode toggle every other tab exposes. How: This is rendered in the header, toggling helOpeBoo.
 import { HelOveCom    } from '../../help/mode.tsx';                 // What: Help Overlay Component. Why: This tab needs the same help-mode badge overlay every other tab exposes. How: This is rendered once, driven by helOpeBoo and DAT_HEL_ARR.
@@ -735,7 +736,17 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 	 *
 	*/
 
-	const delPicFun = ( picIdeStr : string ) => { // What: Delete Picker Function. Why: A user who prefers reduced motion should see the removal happen instantly instead of animating. How: This removes the picker directly under reduced motion, otherwise just flags it for the animated removal (finished by the card's own onAnimationEnd below).
+	const delPicFun = ( picIdeStr : string ) => { // What: Delete Picker Function. Why: A user who prefers reduced motion should see the removal happen instantly instead of animating, and the card's focused "Delete" goes with it. How: This moves focus to the next card, announces the delete, then removes the picker directly under reduced motion, otherwise just flags it for the animated removal (finished by the card's own onAnimationEnd below).
+
+
+		const secEleArr = [ ...document.querySelectorAll< HTMLElement >( '[data-element-name-hook~="datCatSec"]' ) ];                   // What: Section Element Array. Why: The next card is the one after the deleted picker's own card in the list. How: This lists every picker card in page order.
+		const nexSecEle = secEleArr[ secEleArr.findIndex( ( secCurEle ) => secCurEle.dataset.pickerRowIdentifier === picIdeStr ) + 1 ]; // What: Next Section Element. Why: Focus should land on the card that takes the deleted one's place. How: This reads the card after the deleted picker's own, undefined for the last card.
+
+
+		( nexSecEle?.querySelector< HTMLElement >( '[data-element-name-hook~="catHeaBut"]' ) ?? document.querySelector< HTMLElement >( '[data-element-name-hook~="datCreBut"]' ) )?.focus( { preventScroll : true } ); // What: Next Card Focus Call. Why: The "Delete" that holds focus goes with its card, so focus would fall to the page. How: This focuses the next card's header button, else "Create Picker" when it shows.
+
+		annStaFun( 'Picker deleted.' ); // What: Picker Deleted Announce Call. Why: A screen-reader user needs to hear that the delete worked, since the card goes away. How: This announces a fixed confirmation.
+
 
 
 		if ( redMotFun() ) { actStoObj.delPicFun( picIdeStr ); return; } // What: Reduced Motion Guard. Why: A user who prefers reduced motion should see the picker disappear instantly. How: This removes it right away and returns.
@@ -2519,6 +2530,8 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 
 												<button
+													ref={ trgMapObj.setFun( picCurObj.id + ':add' ) }
+
 													className={ cssModObj.rowAddBut }
 
 													data-element-name-hook='rowAddBut'
@@ -2791,6 +2804,13 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 																		const delActObj = isaDraBoo ? draActObj : actStoObj; // What: Delete Actions Object. Why: A draft picker's item is removed from draIteArr, any other from the store. How: This picks draActObj inside the draft card, else actStoObj.
 																		const rmvIdeStr = iteCurObj.id;                      // What: Remove Identifier String. Why: The (possibly deferred) removal below needs a stable copy of this item's own ID. How: This reads iteCurObj.id once.
+
+																		const nexIdeStr = disIteArr[ disIteArr.findIndex( ( rowCurObj ) => rowCurObj.id === rmvIdeStr ) + 1 ]?.id; // What: Next Identifier String. Why: Focus should land on the row that takes this one's place. How: This reads the ID of the displayed row after this one, undefined for the last row.
+
+
+																		reqFocFun( firTarFun( trgMapObj.getFun( nexIdeStr ?? '' ), trgMapObj.getFun( picCurObj.id + ':add' ) ) ); // What: Focus Request Call. Why: The deleted row's own "Delete" goes with the row, so focus would fall to the page. How: This asks for the next row's button, else the "Add to" button.
+
+																		annStaFun( 'Item deleted.' ); // What: Item Deleted Announce Call. Why: A screen-reader user needs to hear that the delete worked, since the row goes away. How: This announces a fixed confirmation.
 
 
 
