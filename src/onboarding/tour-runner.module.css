@@ -330,7 +330,6 @@
 
 }
 
-
 /* #endregion lefNavDiv */
 
 
@@ -379,7 +378,6 @@
 
 
 }
-
 .touNexBut:disabled { /* What: Disabled Tour Next Button. Why: A step waiting on a real click keeps "Next" unavailable. How: This dims the button and drops the pointer cursor. */
 
 
