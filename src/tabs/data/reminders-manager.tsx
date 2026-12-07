@@ -1441,7 +1441,7 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 																data-element-name-hook='rowNamSpa'
 															>{ curTasObj.name }</span>{ /* What: Row Name Span Element. Why: This is the row's own primary text. How: This renders curTasObj's own name. Its data-element-name-hook is read by help mode. */ }
 
-															<span className={ cssModObj.rowSumSpa }>{ TAS_NAM_OBJ.sumTasFun( curTasObj ) }</span>{ /* What: Row Summary Span Element. Why: This is the row's own secondary, schedule-summary text. How: This calls TAS_NAM_OBJ.sumTasFun against curTasObj. */ }
+															<span className={ cssModObj.rowSumSpa }>{ TAS_NAM_OBJ.sumTasFun( curTasObj ).split( ' · ' ).map( ( sumParStr, sumIndNum ) => <React.Fragment key={ sumIndNum }>{ sumIndNum > 0 && <>{ ' ' }<span aria-hidden='true'>·</span>{ ' ' }</> }{ sumParStr }</React.Fragment> ) }</span>{ /* What: Row Summary Span Element. Why: This is the row's own secondary, schedule-summary text, whose middle dots would otherwise be read aloud in the row button's name. How: This splits TAS_NAM_OBJ.sumTasFun's summary at its dots and renders each part with a hidden dot between them. */ }
 
 
 														</span>
