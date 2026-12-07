@@ -146,6 +146,14 @@
 
 
 }
+.helBadBut[data-badge-open-active]:hover { /* What: Hovered Open Help Badge Button. Why: A click on the open badge closes its tip, so it should still answer the pointer. How: This darkens its accent fill a step. */
+
+
+	background   : var( --acc-dar-col ); /* Accent Dark Color = the accent darkened by 0.1 */
+	border-color : var( --acc-dar-col ); /* Accent Dark Color = the accent darkened by 0.1 */
+
+
+}
 @media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Help Badge Button. Why: Someone who asked for less motion shouldn't see the badge fade between colors. How: This applies only when the reduced-motion preference is set. */
 
 
