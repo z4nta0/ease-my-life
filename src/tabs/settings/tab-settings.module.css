@@ -372,7 +372,7 @@
 
 	}
 	.setRaiAsi::before,
-	.setRaiAsi::after { /* What: Narrow Settings Rail Aside Edge Fades. Why: Pills cut off at an edge should fade out rather than stop hard. How: This pins a narrow overlay to each side of the rail, which never scrolls itself. */
+	.setRaiAsi::after { /* What: Narrow Settings Rail Aside Edge Fades. Why: Pills cut off at an edge should fade out rather than stop hard. How: This pins a narrow overlay to each side of the rail, which never scrolls itself, and eases each fade in as it returns. */
 
 
 		bottom         : 0;
@@ -380,8 +380,9 @@
 		pointer-events : none;
 		position       : absolute;
 		top            : 0;
-		width          : calc( var( --ver-rhy-p02 ) * 1rem ); /* Vertical Rhythm Base Plus 2 ~= 25.572px */
-		z-index        : 1;                                   /* What: Edge Fade Stack Level. Why: The fades have to sit over the pills they fade. How: This raises them one level above the pills. */
+		transition     : opacity var( --dur-tra-p01 ) var( --mot-dec-eas ); /* Duration Transition Base Plus 1 ~= 209.1ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
+		width          : calc( var( --ver-rhy-p02 ) * 1rem );               /* Vertical Rhythm Base Plus 2 ~= 25.572px */
+		z-index        : 1;                                                 /* What: Edge Fade Stack Level. Why: The fades have to sit over the pills they fade. How: This raises them one level above the pills. */
 
 
 	}
@@ -401,17 +402,35 @@
 
 
 	}
-	.setRaiAsi[data-scroll-start-active]::before { /* What: Narrow Scrolled Start Settings Rail Aside Left Fade. Why: Nothing is cut off once the row is scrolled to its start. How: This hides the left fade, keying off data-scroll-start-active. */
+	.setRaiAsi[data-scroll-start-active]::before { /* What: Narrow Scrolled Start Settings Rail Aside Left Fade. Why: Nothing is cut off once the row is scrolled to its start. How: This hides the left fade, keying off data-scroll-start-active, and eases it out on the accelerating curve. */
 
 
-		opacity : 0;
+		opacity                    : 0;
+		transition-timing-function : var( --mot-acc-eas ); /* Motion Accelerate Easing = cubic-bezier( .4, 0, 1, 1 ) */
 
 
 	}
-	.setRaiAsi[data-scroll-end-active]::after { /* What: Narrow Scrolled End Settings Rail Aside Right Fade. Why: Nothing is cut off once the row is scrolled to its end. How: This hides the right fade, keying off data-scroll-end-active. */
+	.setRaiAsi[data-scroll-end-active]::after { /* What: Narrow Scrolled End Settings Rail Aside Right Fade. Why: Nothing is cut off once the row is scrolled to its end. How: This hides the right fade, keying off data-scroll-end-active, and eases it out on the accelerating curve. */
 
 
-		opacity : 0;
+		opacity                    : 0;
+		transition-timing-function : var( --mot-acc-eas ); /* Motion Accelerate Easing = cubic-bezier( .4, 0, 1, 1 ) */
+
+
+	}
+	@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Narrow Settings Rail Aside Edge Fades. Why: Someone who asked for less motion shouldn't see the fades ease. How: This applies only when the reduced-motion preference is set. */
+
+
+		.setRaiAsi::before,
+		.setRaiAsi::after,
+		.setRaiAsi[data-scroll-start-active]::before,
+		.setRaiAsi[data-scroll-end-active]::after { /* What: Motionless Narrow Settings Rail Aside Edge Fades. Why: Each fade should simply switch. How: This turns the transition off, naming the hidden-state rules too, since they outrank the base. */
+
+
+			transition : none;
+
+
+		}
 
 
 	}

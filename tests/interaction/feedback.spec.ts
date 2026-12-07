@@ -445,6 +445,30 @@ const TOG_TAR_ARR : TogTarTyp[] = [ // What: Toggle Target Array. Why: A switche
 
 	},
 
+	{ // What: Scrolled Start Rail Row. Why: The Settings pill rail's left edge fade eases out once the row is scrolled to its start. How: This flips the rail's data-scroll-start-active.
+
+
+		actStr : '',
+		attStr : 'data-scroll-start-active',
+		inaStr : null,
+		selStr : '[class*="setRaiAsi"]',
+		staArr : [ 'settings-phone' ]
+
+
+	},
+
+	{ // What: Scrolled End Rail Row. Why: The Settings pill rail's right edge fade eases out once the row is scrolled to its end. How: This flips the rail's data-scroll-end-active.
+
+
+		actStr : '',
+		attStr : 'data-scroll-end-active',
+		inaStr : null,
+		selStr : '[class*="setRaiAsi"]',
+		staArr : [ 'settings-phone' ]
+
+
+	},
+
 	{ // What: Ineligible Pool Row. Why: A pool row fades back while its item can't be picked. How: This flips each row's data-row-ineligible-active.
 
 
