@@ -804,7 +804,7 @@ const buiTesFun = ( feaIdeStr : string, actStoObj : ActStoTyp, alrProBoo : boole
 				priStr : 'Next',                                  // What: Primary String. Why: This step's own coach card needs a label for its main action button. How: GuiTouCom renders this as the button's own visible text.
 				selStr : '[data-element-name-hook~="helTogBut"]', // What: Selector String. Why: This step highlights the real help-highlight toggle. How: GuiTouCom spotlights whatever this selector matches.
 				tabStr : 'today',                                 // What: Tab String. Why: GuiTouCom needs to know which app tab this step's own target lives on. How: This is read by GuiTouCom's own tab-sync effect.
-				titStr : 'Highlights Feature',                    // What: Title String. Why: This step's own coach card needs a heading naming what it does. How: GuiTouCom renders this as the step's own heading text.
+				titStr : 'Highlight Feature',                     // What: Title String. Why: This step's own coach card needs a heading naming what it does. How: GuiTouCom renders this as the step's own heading text.
 
 				bodEle : <>The “i” button can be <b>found in the top right corner of every page</b>. Click the “i” button now to see how this works.</> // What: Body Element. Why: This step's own coach card needs a plain description plus an explicit click instruction. How: GuiTouCom renders this as the step's own descriptive paragraph.
 
@@ -819,7 +819,7 @@ const buiTesFun = ( feaIdeStr : string, actStoObj : ActStoTyp, alrProBoo : boole
 				priStr : 'Done',                                  // What: Primary String. Why: This is the highlights tour's own last step, so its main action finishes the tour instead of advancing. How: GuiTouCom reads a 'Done' priStr as the signal to call onFinTouFun.
 				selStr : '[data-element-name-hook~="helTogBut"]', // What: Selector String. Why: This step highlights the exact same, still-pinned help-highlight toggle. How: GuiTouCom spotlights whatever this selector matches.
 				tabStr : 'today',                                 // What: Tab String. Why: GuiTouCom needs to know which app tab this step's own target lives on. How: This is read by GuiTouCom's own tab-sync effect.
-				titStr : 'Highlights Feature',                    // What: Title String. Why: This step's own coach card needs the same heading as the previous step, since the target hasn't moved. How: GuiTouCom renders this as the step's own heading text.
+				titStr : 'Highlight Feature',                     // What: Title String. Why: This step's own coach card needs the same heading as the previous step, since the target hasn't moved. How: GuiTouCom renders this as the step's own heading text.
 
 				bodEle : <><b>Important elements on the page are highlighted, each with their own button</b> that will bring up a tooltip with more information. Click the “i” button again to turn the feature back off and conclude the “Use the highlight feature” tutorial.</> // What: Body Element. Why: This step's own coach card needs to explain the now-visible highlights plus a closing instruction. How: GuiTouCom renders this as the step's own descriptive paragraph.
 
