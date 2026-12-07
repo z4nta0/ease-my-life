@@ -548,7 +548,7 @@ function ConSupCom () : React.JSX.Element {
 
 
 
-			<ColDisCom open={ forOpeBoo }>{ /* What: Collapse Disclosure Component. Why: The support form itself should stay collapsed until the trigger above is pressed. How: This mounts/expands its own CarSurCom below, gated on forOpeBoo. */ }
+			<ColDisCom open={ forOpeBoo } trgEleFun={ () => conSupRef.current }>{ /* What: Collapse Disclosure Component. Why: The support form itself should stay collapsed until the trigger above is pressed. How: This mounts/expands its own CarSurCom below, gated on forOpeBoo, and hands focus to the "Contact Support" button when it closes with focus inside. */ }
 
 
 				<CarSurCom>{ /* What: Card Surface Component. Why: The form's fields need the same bordered container as the other cards in this tab. How: This wraps the whole supForDiv div below. */ }
