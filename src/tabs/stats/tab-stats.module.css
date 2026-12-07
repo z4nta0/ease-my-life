@@ -361,7 +361,7 @@
 
 /* #region scoTabDiv */
 
-.scoTabDiv { /* What: Scope Tab Div. Why: The rail scrolls sideways when its tabs outgrow the row, with its edges faded as a cue. How: This lays them out in a scrolling flex row that takes the row's width, with its scrollbar hidden and a gradient mask on each end. */
+.scoTabDiv { /* What: Scope Tab Div. Why: The rail scrolls sideways when its tabs outgrow the row, with its edges faded as a cue. How: This lays them out in a scrolling flex row that takes the row's width, with its scrollbar hidden and a gradient mask on each end, and eases each fade in as it returns. */
 
 
 	--fad-edg-off : calc( var( --ver-rhy-p03 ) * 1rem ); /* Vertical Rhythm Base Plus 3 ~= 33.876px */ /* What: Fade Edge Offset. Why: This is how far each edge fade reaches into the rail. How: --fad-lef-off and --fad-rig-off start from it. */
@@ -377,6 +377,7 @@
 	overflow-x         : auto;
 	scroll-snap-type   : x mandatory;
 	scrollbar-width    : none;
+	transition         : --fad-lef-off var( --dur-tra-p01 ) var( --mot-dec-eas ), --fad-rig-off var( --dur-tra-p01 ) var( --mot-dec-eas );                  /* Duration Transition Base Plus 1 ~= 209.1ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */ /* What: Edge Fade Transition. Why: An edge fade arriving as the rail scrolls away from its end should ease in rather than snap, and the mask has no compositor version, since a gradient's stops can't be moved by a transform. How: This eases both fade offsets, which the data-scroll-start-active and data-scroll-end-active rules below give the accelerating curve for the fade going away. */
 
 
 }
@@ -387,17 +388,41 @@
 
 
 }
-.scoTabDiv[data-scroll-start-active] { /* What: Scrolled Start Scope Tab Div. Why: No content hides past the left edge. How: This zeroes the left fade. */
+.scoTabDiv[data-scroll-start-active] { /* What: Scrolled Start Scope Tab Div. Why: No content hides past the left edge. How: This zeroes the left fade, easing it out on the accelerating curve. */
 
 
 	--fad-lef-off : 0px;
 
+	transition-timing-function : var( --mot-acc-eas ), var( --mot-dec-eas ); /* Motion Accelerate Easing = cubic-bezier( .4, 0, 1, 1 ), Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
+
 
 }
-.scoTabDiv[data-scroll-end-active] { /* What: Scrolled End Scope Tab Div. Why: No content hides past the right edge. How: This zeroes the right fade. */
+.scoTabDiv[data-scroll-end-active] { /* What: Scrolled End Scope Tab Div. Why: No content hides past the right edge. How: This zeroes the right fade, easing it out on the accelerating curve. */
 
 
 	--fad-rig-off : 0px;
+
+	transition-timing-function : var( --mot-dec-eas ), var( --mot-acc-eas ); /* Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ), Motion Accelerate Easing = cubic-bezier( .4, 0, 1, 1 ) */
+
+
+}
+.scoTabDiv[data-scroll-start-active][data-scroll-end-active] { /* What: Fully Shown Scope Tab Div. Why: When every pill fits, neither edge hides any. How: This eases both fades out on the accelerating curve, since the two edge rules above each pick one curve. */
+
+
+	transition-timing-function : var( --mot-acc-eas ); /* Motion Accelerate Easing = cubic-bezier( .4, 0, 1, 1 ) */
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Scope Tab Div. Why: Someone who asked for less motion shouldn't see the fades ease. How: This applies only when the reduced-motion preference is set. */
+
+
+	.scoTabDiv { /* What: Motionless Scope Tab Div. Why: Each fade should simply switch. How: This turns the transition off, which the edge rules can't turn back on, since they set only its curves. */
+
+
+		transition : none;
+
+
+	}
 
 
 }
@@ -525,7 +550,7 @@
 
 /* #region ranPilDiv */
 
-.ranPilDiv { /* What: Range Pills Div. Why: The range pills wrap on a wide app and scroll sideways with faded edges on a narrow one. How: This lays them out in a wrapping flex row, with its scrollbar hidden and its edges masked. */
+.ranPilDiv { /* What: Range Pills Div. Why: The range pills wrap on a wide app and scroll sideways with faded edges on a narrow one. How: This lays them out in a wrapping flex row, with its scrollbar hidden and its edges masked, and eases each fade in as it returns. */
 
 
 	--fad-edg-off : calc( var( --ver-rhy-p02 ) * 1rem ); /* Vertical Rhythm Base Plus 2 ~= 25.572px */ /* What: Fade Edge Offset. Why: This is how far each edge fade reaches into the row. How: --fad-lef-off and --fad-rig-off start from it. */
@@ -535,12 +560,13 @@
 	-webkit-mask-image : linear-gradient( to right, transparent 0, #000 var( --fad-lef-off ), #000 calc( 100% - var( --fad-rig-off ) ), transparent 100% ); /* Fade Left Offset ~= 25.572px, Fade Right Offset ~= 25.572px */
 	display            : flex;
 	flex-wrap          : wrap;
-	gap                : var( --spa-ver-m03 ) var( --spa-hor-m03 ); /* Spacing Vertical Base Minus 3 ~= 6.268px, Spacing Horizontal Base Minus 3 ~= 6.268px */
+	gap                : var( --spa-ver-m03 ) var( --spa-hor-m03 );                                                                                         /* Spacing Vertical Base Minus 3 ~= 6.268px, Spacing Horizontal Base Minus 3 ~= 6.268px */
 	mask-image         : linear-gradient( to right, transparent 0, #000 var( --fad-lef-off ), #000 calc( 100% - var( --fad-rig-off ) ), transparent 100% ); /* Fade Left Offset ~= 25.572px, Fade Right Offset ~= 25.572px */
 	min-width          : 0;
 	overflow-x         : auto;
-	padding-bottom     : var( --spa-ver-m07 );                      /* Spacing Vertical Base Minus 7 ~= 2.035px */
+	padding-bottom     : var( --spa-ver-m07 ); /* Spacing Vertical Base Minus 7 ~= 2.035px */
 	scrollbar-width    : none;
+	transition         : --fad-lef-off var( --dur-tra-p01 ) var( --mot-dec-eas ), --fad-rig-off var( --dur-tra-p01 ) var( --mot-dec-eas );                  /* Duration Transition Base Plus 1 ~= 209.1ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */ /* What: Edge Fade Transition. Why: An edge fade arriving as the rail scrolls away from its end should ease in rather than snap, and the mask has no compositor version, since a gradient's stops can't be moved by a transform. How: This eases both fade offsets, which the data-scroll-start-active and data-scroll-end-active rules below give the accelerating curve for the fade going away. */
 
 
 }
@@ -551,17 +577,41 @@
 
 
 }
-.ranPilDiv[data-scroll-start-active] { /* What: Scrolled Start Range Pills Div. Why: No content hides past the left edge. How: This zeroes the left fade. */
+.ranPilDiv[data-scroll-start-active] { /* What: Scrolled Start Range Pills Div. Why: No content hides past the left edge. How: This zeroes the left fade, easing it out on the accelerating curve. */
 
 
 	--fad-lef-off : 0px;
 
+	transition-timing-function : var( --mot-acc-eas ), var( --mot-dec-eas ); /* Motion Accelerate Easing = cubic-bezier( .4, 0, 1, 1 ), Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
+
 
 }
-.ranPilDiv[data-scroll-end-active] { /* What: Scrolled End Range Pills Div. Why: No content hides past the right edge. How: This zeroes the right fade. */
+.ranPilDiv[data-scroll-end-active] { /* What: Scrolled End Range Pills Div. Why: No content hides past the right edge. How: This zeroes the right fade, easing it out on the accelerating curve. */
 
 
 	--fad-rig-off : 0px;
+
+	transition-timing-function : var( --mot-dec-eas ), var( --mot-acc-eas ); /* Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ), Motion Accelerate Easing = cubic-bezier( .4, 0, 1, 1 ) */
+
+
+}
+.ranPilDiv[data-scroll-start-active][data-scroll-end-active] { /* What: Fully Shown Range Pills Div. Why: When every pill fits, neither edge hides any. How: This eases both fades out on the accelerating curve, since the two edge rules above each pick one curve. */
+
+
+	transition-timing-function : var( --mot-acc-eas ); /* Motion Accelerate Easing = cubic-bezier( .4, 0, 1, 1 ) */
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Range Pills Div. Why: Someone who asked for less motion shouldn't see the fades ease. How: This applies only when the reduced-motion preference is set. */
+
+
+	.ranPilDiv { /* What: Motionless Range Pills Div. Why: Each fade should simply switch. How: This turns the transition off, which the edge rules can't turn back on, since they set only its curves. */
+
+
+		transition : none;
+
+
+	}
 
 
 }
@@ -1702,7 +1752,7 @@
 
 /* #region breMetDiv */
 
-.breMetDiv { /* What: Breakdown Metrics Div. Why: The breakdown's metrics sit in one side-scrolling row with faded edges. How: This lays them out in an unwrapped scrolling flex row, with its scrollbar hidden and its edges masked. */
+.breMetDiv { /* What: Breakdown Metrics Div. Why: The breakdown's metrics sit in one side-scrolling row with faded edges. How: This lays them out in an unwrapped scrolling flex row, with its scrollbar hidden and its edges masked, and eases each fade in as it returns. */
 
 
 	--fad-edg-off : calc( var( --ver-rhy-p02 ) * 1rem ); /* Vertical Rhythm Base Plus 2 ~= 25.572px */ /* What: Fade Edge Offset. Why: This is how far each edge fade reaches into the row. How: --fad-lef-off and --fad-rig-off start from it. */
@@ -1712,13 +1762,14 @@
 	-webkit-mask-image : linear-gradient( to right, transparent 0, #000 var( --fad-lef-off ), #000 calc( 100% - var( --fad-rig-off ) ), transparent 100% ); /* Fade Left Offset ~= 25.572px, Fade Right Offset ~= 25.572px */
 	display            : flex;
 	flex-wrap          : nowrap;
-	gap                : var( --spa-hor-m03 );                        /* Spacing Horizontal Base Minus 3 ~= 6.268px */
-	margin             : var( --spa-ver-m01 ) 0 var( --spa-ver-m05 ); /* Spacing Vertical Base Minus 1 = 11px, Spacing Vertical Base Minus 5 ~= 3.572px */
+	gap                : var( --spa-hor-m03 ); /* Spacing Horizontal Base Minus 3 ~= 6.268px */
+	margin             : var( --spa-ver-m01 ) 0 var( --spa-ver-m05 );                                                                                       /* Spacing Vertical Base Minus 1 = 11px, Spacing Vertical Base Minus 5 ~= 3.572px */
 	mask-image         : linear-gradient( to right, transparent 0, #000 var( --fad-lef-off ), #000 calc( 100% - var( --fad-rig-off ) ), transparent 100% ); /* Fade Left Offset ~= 25.572px, Fade Right Offset ~= 25.572px */
 	min-width          : 0;
 	overflow-x         : auto;
-	padding-bottom     : var( --spa-ver-m07 );                        /* Spacing Vertical Base Minus 7 ~= 2.035px */
+	padding-bottom     : var( --spa-ver-m07 ); /* Spacing Vertical Base Minus 7 ~= 2.035px */
 	scrollbar-width    : none;
+	transition         : --fad-lef-off var( --dur-tra-p01 ) var( --mot-dec-eas ), --fad-rig-off var( --dur-tra-p01 ) var( --mot-dec-eas );                  /* Duration Transition Base Plus 1 ~= 209.1ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */ /* What: Edge Fade Transition. Why: An edge fade arriving as the rail scrolls away from its end should ease in rather than snap, and the mask has no compositor version, since a gradient's stops can't be moved by a transform. How: This eases both fade offsets, which the data-scroll-start-active and data-scroll-end-active rules below give the accelerating curve for the fade going away. */
 
 
 }
@@ -1729,17 +1780,41 @@
 
 
 }
-.breMetDiv[data-scroll-start-active] { /* What: Scrolled Start Breakdown Metrics Div. Why: No content hides past the left edge. How: This zeroes the left fade. */
+.breMetDiv[data-scroll-start-active] { /* What: Scrolled Start Breakdown Metrics Div. Why: No content hides past the left edge. How: This zeroes the left fade, easing it out on the accelerating curve. */
 
 
 	--fad-lef-off : 0px;
 
+	transition-timing-function : var( --mot-acc-eas ), var( --mot-dec-eas ); /* Motion Accelerate Easing = cubic-bezier( .4, 0, 1, 1 ), Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
+
 
 }
-.breMetDiv[data-scroll-end-active] { /* What: Scrolled End Breakdown Metrics Div. Why: No content hides past the right edge. How: This zeroes the right fade. */
+.breMetDiv[data-scroll-end-active] { /* What: Scrolled End Breakdown Metrics Div. Why: No content hides past the right edge. How: This zeroes the right fade, easing it out on the accelerating curve. */
 
 
 	--fad-rig-off : 0px;
+
+	transition-timing-function : var( --mot-dec-eas ), var( --mot-acc-eas ); /* Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ), Motion Accelerate Easing = cubic-bezier( .4, 0, 1, 1 ) */
+
+
+}
+.breMetDiv[data-scroll-start-active][data-scroll-end-active] { /* What: Fully Shown Breakdown Metrics Div. Why: When every pill fits, neither edge hides any. How: This eases both fades out on the accelerating curve, since the two edge rules above each pick one curve. */
+
+
+	transition-timing-function : var( --mot-acc-eas ); /* Motion Accelerate Easing = cubic-bezier( .4, 0, 1, 1 ) */
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Breakdown Metrics Div. Why: Someone who asked for less motion shouldn't see the fades ease. How: This applies only when the reduced-motion preference is set. */
+
+
+	.breMetDiv { /* What: Motionless Breakdown Metrics Div. Why: Each fade should simply switch. How: This turns the transition off, which the edge rules can't turn back on, since they set only its curves. */
+
+
+		transition : none;
+
+
+	}
 
 
 }

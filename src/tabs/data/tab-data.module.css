@@ -349,7 +349,7 @@
 
 /* #region scoTabDiv */
 
-.scoTabDiv { /* What: Scope Tab Div. Why: The rail scrolls sideways when its tabs outgrow the row, with its edges faded as a cue. How: This lays them out in a scrolling flex row that takes the row's width, with its scrollbar hidden and a gradient mask on each end. */
+.scoTabDiv { /* What: Scope Tab Div. Why: The rail scrolls sideways when its tabs outgrow the row, with its edges faded as a cue. How: This lays them out in a scrolling flex row that takes the row's width, with its scrollbar hidden and a gradient mask on each end, and eases each fade in as it returns. */
 
 
 	--fad-edg-off : calc( var( --ver-rhy-p03 ) * 1rem ); /* Vertical Rhythm Base Plus 3 ~= 33.876px */ /* What: Fade Edge Offset. Why: This is how far each edge fade reaches into the rail. How: --fad-lef-off and --fad-rig-off start from it. */
@@ -365,6 +365,7 @@
 	overflow-x         : auto;
 	scroll-snap-type   : x mandatory;
 	scrollbar-width    : none;
+	transition         : --fad-lef-off var( --dur-tra-p01 ) var( --mot-dec-eas ), --fad-rig-off var( --dur-tra-p01 ) var( --mot-dec-eas );                  /* Duration Transition Base Plus 1 ~= 209.1ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */ /* What: Edge Fade Transition. Why: An edge fade arriving as the rail scrolls away from its end should ease in rather than snap, and the mask has no compositor version, since a gradient's stops can't be moved by a transform. How: This eases both fade offsets, which the data-scroll-start-active and data-scroll-end-active rules below give the accelerating curve for the fade going away. */
 
 
 }
@@ -375,17 +376,41 @@
 
 
 }
-.scoTabDiv[data-scroll-start-active] { /* What: Scrolled Start Scope Tab Div. Why: No content hides past the left edge. How: This zeroes the left fade. */
+.scoTabDiv[data-scroll-start-active] { /* What: Scrolled Start Scope Tab Div. Why: No content hides past the left edge. How: This zeroes the left fade, easing it out on the accelerating curve. */
 
 
 	--fad-lef-off : 0px;
 
+	transition-timing-function : var( --mot-acc-eas ), var( --mot-dec-eas ); /* Motion Accelerate Easing = cubic-bezier( .4, 0, 1, 1 ), Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
+
 
 }
-.scoTabDiv[data-scroll-end-active] { /* What: Scrolled End Scope Tab Div. Why: No content hides past the right edge. How: This zeroes the right fade. */
+.scoTabDiv[data-scroll-end-active] { /* What: Scrolled End Scope Tab Div. Why: No content hides past the right edge. How: This zeroes the right fade, easing it out on the accelerating curve. */
 
 
 	--fad-rig-off : 0px;
+
+	transition-timing-function : var( --mot-dec-eas ), var( --mot-acc-eas ); /* Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ), Motion Accelerate Easing = cubic-bezier( .4, 0, 1, 1 ) */
+
+
+}
+.scoTabDiv[data-scroll-start-active][data-scroll-end-active] { /* What: Fully Shown Scope Tab Div. Why: When every pill fits, neither edge hides any. How: This eases both fades out on the accelerating curve, since the two edge rules above each pick one curve. */
+
+
+	transition-timing-function : var( --mot-acc-eas ); /* Motion Accelerate Easing = cubic-bezier( .4, 0, 1, 1 ) */
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Scope Tab Div. Why: Someone who asked for less motion shouldn't see the fades ease. How: This applies only when the reduced-motion preference is set. */
+
+
+	.scoTabDiv { /* What: Motionless Scope Tab Div. Why: Each fade should simply switch. How: This turns the transition off, which the edge rules can't turn back on, since they set only its curves. */
+
+
+		transition : none;
+
+
+	}
 
 
 }

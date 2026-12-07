@@ -1361,43 +1361,68 @@
 @container appRooDiv ( max-width : 760px ) { /* What: Narrow Group Rail Aside. Why: On a narrow app the rail becomes a pill row under the header and the layout collapses to one column. How: This applies only when the app is 760px wide or less. */
 
 
-	.groRaiAsi { /* What: Pill Row Group Rail Aside. Why: The rail becomes a frosted, sticky pill row under the header that scrolls sideways, its edges faded as a cue. How: This turns it into a full-bleed scrolling row with a blurred translucent background and a gradient mask on each end. */
+	.groRaiAsi { /* What: Pill Row Group Rail Aside. Why: The rail becomes a frosted, sticky pill row under the header that scrolls sideways, its edges faded as a cue. How: This turns it into a full-bleed scrolling row with a blurred translucent background and a gradient mask on each end, and eases each fade in as it returns. */
 
 
 		--fad-edg-off : calc( var( --ver-rhy-p03 ) * 1rem ); /* Vertical Rhythm Base Plus 3 ~= 33.876px */ /* What: Fade Edge Offset. Why: This is how far each edge fade reaches into the row. How: --fad-lef-off and --fad-rig-off start from it. */
 		--fad-lef-off : var( --fad-edg-off );                /* Fade Edge Offset ~= 33.876px */ /* What: Fade Left Offset. Why: The left edge fades until the row reaches its start. How: The mask reads this, and the data-scroll-start-active rule below zeroes it. */
 		--fad-rig-off : var( --fad-edg-off );                /* Fade Edge Offset ~= 33.876px */ /* What: Fade Right Offset. Why: The right edge fades until the row reaches its end. How: The mask reads this, and the data-scroll-end-active rule below zeroes it. */
 
-		-webkit-backdrop-filter : blur( calc( var( --ver-rhy-p01 ) * 1rem ) ) saturate( var( --cdn-pow-001 ) ); /* Vertical Rhythm Base Plus 1 ~= 19.304px, Core-Design-Number to the Power of 1 ~= 1.325 */
+		-webkit-backdrop-filter : blur( calc( var( --ver-rhy-p01 ) * 1rem ) ) saturate( var( --cdn-pow-001 ) );                                                      /* Vertical Rhythm Base Plus 1 ~= 19.304px, Core-Design-Number to the Power of 1 ~= 1.325 */
 		-webkit-mask-image      : linear-gradient( to right, transparent 0, #000 var( --fad-lef-off ), #000 calc( 100% - var( --fad-rig-off ) ), transparent 100% ); /* Fade Left Offset ~= 33.876px, Fade Right Offset ~= 33.876px */
-		backdrop-filter         : blur( calc( var( --ver-rhy-p01 ) * 1rem ) ) saturate( var( --cdn-pow-001 ) ); /* Vertical Rhythm Base Plus 1 ~= 19.304px, Core-Design-Number to the Power of 1 ~= 1.325 */
-		background              : oklch( from var( --bac-pag-col ) l c h / 0.92 );                              /* Background Page Color = oklch( 0.985 0.003 240 ) */
-		border-bottom           : var( --bor-wid-sma ) solid var( --bor-mai-col );                              /* Border Width Small ~= 0.499px, Border Main Color = oklch( 0.91 0.005 240 ) */
+		backdrop-filter         : blur( calc( var( --ver-rhy-p01 ) * 1rem ) ) saturate( var( --cdn-pow-001 ) );                                                      /* Vertical Rhythm Base Plus 1 ~= 19.304px, Core-Design-Number to the Power of 1 ~= 1.325 */
+		background              : oklch( from var( --bac-pag-col ) l c h / 0.92 );                                                                                   /* Background Page Color = oklch( 0.985 0.003 240 ) */
+		border-bottom           : var( --bor-wid-sma ) solid var( --bor-mai-col );                                                                                   /* Border Width Small ~= 0.499px, Border Main Color = oklch( 0.91 0.005 240 ) */
 		flex-direction          : row;
-		gap                     : var( --spa-hor-m03 );                                                         /* Spacing Horizontal Base Minus 3 ~= 6.268px */
-		margin                  : 0 calc( var( --spa-hor-p01 ) * -1 );                                          /* Spacing Horizontal Base Plus 1 ~= -19.304px */
+		gap                     : var( --spa-hor-m03 ); /* Spacing Horizontal Base Minus 3 ~= 6.268px */
+		margin                  : 0 calc( var( --spa-hor-p01 ) * -1 );                                                                                               /* Spacing Horizontal Base Plus 1 ~= -19.304px */
 		mask-image              : linear-gradient( to right, transparent 0, #000 var( --fad-lef-off ), #000 calc( 100% - var( --fad-rig-off ) ), transparent 100% ); /* Fade Left Offset ~= 33.876px, Fade Right Offset ~= 33.876px */
 		max-height              : none;
 		overflow-x              : auto;
 		overflow-y              : hidden;
-		padding                 : var( --spa-ver-bas ) var( --spa-hor-p01 );                                    /* Spacing Vertical Base ~= 14.572px, Spacing Horizontal Base Plus 1 ~= 19.304px */
+		padding                 : var( --spa-ver-bas ) var( --spa-hor-p01 );                                                                                         /* Spacing Vertical Base ~= 14.572px, Spacing Horizontal Base Plus 1 ~= 19.304px */
 		position                : sticky;
-		top                     : var( --tod-hea-hei, calc( var( --ver-rhy-p09 ) * 1rem ) );                    /* Today Header Height, set by its parent, falling back to Vertical Rhythm Base Plus 9 ~= 183.074px */
-		z-index                 : 11;                                                                           /* What: Pill Row Stack Level. Why: The sticky row has to stay over the cards but slide under the sticky header at 12. How: 11 sits between them. */
+		top                     : var( --tod-hea-hei, calc( var( --ver-rhy-p09 ) * 1rem ) );                                                                         /* Today Header Height, set by its parent, falling back to Vertical Rhythm Base Plus 9 ~= 183.074px */
+		transition              : --fad-lef-off var( --dur-tra-p01 ) var( --mot-dec-eas ), --fad-rig-off var( --dur-tra-p01 ) var( --mot-dec-eas );                  /* Duration Transition Base Plus 1 ~= 209.1ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */ /* What: Edge Fade Transition. Why: An edge fade arriving as the rail scrolls away from its end should ease in rather than snap, and the mask has no compositor version, since a gradient's stops can't be moved by a transform. How: This eases both fade offsets, which the data-scroll-start-active and data-scroll-end-active rules below give the accelerating curve for the fade going away. */
+		z-index                 : 11; /* What: Pill Row Stack Level. Why: The sticky row has to stay over the cards but slide under the sticky header at 12. How: 11 sits between them. */
 
 
 	}
-	.groRaiAsi[data-scroll-start-active] { /* What: Narrow Scrolled Start Group Rail Aside. Why: No content hides past the left edge. How: This zeroes the left fade. */
+	.groRaiAsi[data-scroll-start-active] { /* What: Narrow Scrolled Start Group Rail Aside. Why: No content hides past the left edge. How: This zeroes the left fade, easing it out on the accelerating curve. */
 
 
 		--fad-lef-off : 0px;
 
+		transition-timing-function : var( --mot-acc-eas ), var( --mot-dec-eas ); /* Motion Accelerate Easing = cubic-bezier( .4, 0, 1, 1 ), Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
+
 
 	}
-	.groRaiAsi[data-scroll-end-active] { /* What: Narrow Scrolled End Group Rail Aside. Why: No content hides past the right edge. How: This zeroes the right fade. */
+	.groRaiAsi[data-scroll-end-active] { /* What: Narrow Scrolled End Group Rail Aside. Why: No content hides past the right edge. How: This zeroes the right fade, easing it out on the accelerating curve. */
 
 
 		--fad-rig-off : 0px;
+
+		transition-timing-function : var( --mot-dec-eas ), var( --mot-acc-eas ); /* Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ), Motion Accelerate Easing = cubic-bezier( .4, 0, 1, 1 ) */
+
+
+	}
+	.groRaiAsi[data-scroll-start-active][data-scroll-end-active] { /* What: Narrow Fully Shown Group Rail Aside. Why: When every pill fits, neither edge hides any. How: This eases both fades out on the accelerating curve, since the two edge rules above each pick one curve. */
+
+
+		transition-timing-function : var( --mot-acc-eas ); /* Motion Accelerate Easing = cubic-bezier( .4, 0, 1, 1 ) */
+
+
+	}
+	@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Group Rail Aside. Why: Someone who asked for less motion shouldn't see the fades ease. How: This applies only when the reduced-motion preference is set. */
+
+
+		.groRaiAsi { /* What: Motionless Group Rail Aside. Why: Each fade should simply switch. How: This turns the transition off, which the edge rules can't turn back on, since they set only its curves. */
+
+
+			transition : none;
+
+
+		}
 
 
 	}
