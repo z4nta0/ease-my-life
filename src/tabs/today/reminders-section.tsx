@@ -29,6 +29,7 @@ import { TAS_NAM_OBJ  } from '../../core/tasks.ts';                 // What: Tas
 import { undTarFun    } from '../../ui/focus-handoff.ts';           // What: Undo Target Function. Why: A cancelled tutorial card's own Cancel button unmounts, and focus must land on what takes its place. How: This is passed to the focus request when Cancel is pressed.
 import { useEscCanFun } from '../../ui/escape-cancel.ts';           // What: Use Escape Cancel Function. Why: The quick-add form needs Escape to discard its in-progress edits. How: This is called once inside RemSecCom.
 import { useFocHanFun } from '../../ui/focus-handoff.ts';           // What: Use Focus Handoff Function. Why: A card that leaves with its focused button must hand focus to a control that stays. How: This is called once in the section to get the function that requests the new focus.
+import { useLeaMouFun } from '../../ui/leave-mount.ts';             // What: Use Leave Mount Function. Why: The added-message note plays a leave before it unmounts. How: This is called once to keep the last message mounted through the leave.
 import { useTasDraFun } from '../../ui/record-draft.ts';            // What: Use Task Draft Function. Why: An open reminder's name input and schedule editor share one local draft, committed only on "Save". How: This is called once inside RemSecCom with the open reminder.
 import { useTrgMapFun } from '../../ui/focus-handoff.ts';           // What: Use Trigger Map Function. Why: Each card's Edit and Skip buttons must be found again when their disclosures close. How: This is called once inside RemSecCom.
 
@@ -852,6 +853,7 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 	const [ addMesObj, setAddMesObj ] = React.useState< { okaBoo : boolean, texStr : string } | null >( null ); // What: Added Message Object And Setter. Why: After a successful add, silence is indistinguishable from a failed save whenever the new reminder won't actually appear today, so this needs an explicit announcement. How: This is populated by annAddFun below and cleared by the timeout annAddFun schedules.
 
 	const addTimRef = React.useRef< number | undefined >( undefined ); // What: Added Timeout Reference. Why: The scheduled clearing of addMesObj needs to be cancellable if a second add happens before the first message times out. How: This holds whichever setTimeout ID is currently pending.
+	const addLeaObj = useLeaMouFun( addMesObj );                       // What: Added Leave Object. Why: The added-message note must stay mounted through its leave after addMesObj clears. How: This keeps the last message mounted until the leave animation ends.
 
 
 	React.useEffect( () => () => clearTimeout( addTimRef.current ), [] ); // What: Added Timer Cleanup Effect. Why: A pending message-clear timeout must not outlive this component. How: This clears addTimRef's own timeout ID on unmount.
@@ -1417,14 +1419,17 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 				<div role='status'>{ /* What: Added Status Div Element. Why: The note after adding a reminder has to reach screen reader users, and a region added at the moment it speaks is often missed. How: This stays in the list from the first render, empty until a reminder is added. */ }
 
 
-					{ addMesObj && ( // What: Added Message Visibility Check. Why: The post-add announcement only exists right after a successful commit. How: This renders the message paragraph only while addMesObj holds a value.
+					{ addLeaObj.valAny && ( // What: Added Message Visibility Check. Why: The post-add announcement exists right after a successful commit, and through its leave after that. How: This renders the message paragraph only while addLeaObj holds a value.
 
 
 						<p
 							className={ cssModObj.addMesPar }
 
-							data-message-ok-active={ addMesObj.okaBoo || undefined } // What: Message Ok Active Attribute. Why: A reminder that lands in today's list reads as a success, anything else as a warning. How: This sets the presence-only attribute while addMesObj's okaBoo is true.
-						>{ addMesObj.texStr }</p> // What: Added Message Paragraph Element. Why: This is the live-announced confirmation or warning text itself. How: This reads as a success while data-message-ok-active is set, and as a warning otherwise.
+							data-banner-leave-active={ addLeaObj.cloBoo || undefined } // What: Banner Leave Active Attribute. Why: The note eases away once addMesObj clears. How: This sets the presence-only attribute while the leave plays.
+							data-message-ok-active={ addLeaObj.valAny.okaBoo || undefined } // What: Message Ok Active Attribute. Why: A reminder that lands in today's list reads as a success, anything else as a warning. How: This sets the presence-only attribute while the shown message's okaBoo is true.
+
+							onAnimationEnd={ addLeaObj.onLeaEndFun }
+						>{ addLeaObj.valAny.texStr }</p> // What: Added Message Paragraph Element. Why: This is the live-announced confirmation or warning text itself. How: This reads as a success while data-message-ok-active is set, and as a warning otherwise.
 
 
 					) }

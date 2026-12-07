@@ -25,13 +25,14 @@
 
 /* #region todGroSec */
 
-.todGroSec { /* What: Today Group Section. Why: The Reminders block is one of Today's group sections, landing below the sticky header when scrolled to. How: This stacks its header and list in a column with a scroll margin that clears the header. */
+.todGroSec { /* What: Today Group Section. Why: The Reminders block is one of Today's group sections, landing below the sticky header when scrolled to. How: This stacks its header and list in a column with a scroll margin that clears the header, and eases the drag lift away on the accelerating curve. */
 
 
 	display           : flex;
 	flex-direction    : column;
 	gap               : var( --spa-ver-m01 );                                                                     /* Spacing Vertical Base Minus 1 = 11px */
 	scroll-margin-top : calc( var( --sti-top-hei, calc( var( --ver-rhy-p09 ) * 1rem ) ) + var( --spa-ver-bas ) ); /* Sticky Top Height, set by its parent, falling back to Vertical Rhythm Base Plus 9 ~= 183.074px, Spacing Vertical Base ~= 14.572px */
+	transition        : background var( --dur-tra-bas ) var( --mot-acc-eas ), border-radius var( --dur-tra-bas ) var( --mot-acc-eas ), box-shadow var( --dur-tra-bas ) var( --mot-acc-eas ); /* Duration Transition Base ~= 157.8ms, Motion Accelerate Easing = cubic-bezier( .4, 0, 1, 1 ) */
 
 
 }
@@ -56,14 +57,29 @@
 
 
 }
-.todGroSec[data-item-drag-active] { /* What: Dragged Today Group Section. Why: A section being dragged lifts above the rest, without its divider. How: This floats it on a shadowed surface and drops its top divider and padding, sitting after the narrow-width rule so it wins by order. */
+.todGroSec[data-item-drag-active] { /* What: Dragged Today Group Section. Why: A section being dragged lifts above the rest, without its divider. How: This floats it on a shadowed surface and drops its top divider and padding, easing the surface, corners, and shadow in on the decelerating curve, and sits after the narrow-width rule so it wins by order. */
 
 
 	background    : var( --bac-sur-col ); /* Background Surface Color = oklch( 0.975 0.004 240 ) */
 	border-radius : var( --rad-bor-lar ); /* Radius Border Large ~= 14.572px */
 	border-top    : 0;
-	box-shadow    : var( --ele-lar-sha ); /* Elevation Large Shadow ~= 0 19.304px 44.876px -14.572px plus 0 6.268px 14.572px -3.572px */
+	box-shadow    : var( --ele-lar-sha ); /* Elevation Large Shadow ~= 0 19.304px 44.876px -14.572px plus 0 6.268px 14.572px -3.572px */ /* What: Directly Eased Shadow. Why: A shadow spread is a heavy paint property, but it changes once per drag, so it repaints once rather than per frame. How: This eases the shadow itself instead of cross-fading layers. */
 	padding-top   : 0;
+	transition    : background var( --dur-tra-bas ) var( --mot-dec-eas ), border-radius var( --dur-tra-bas ) var( --mot-dec-eas ), box-shadow var( --dur-tra-bas ) var( --mot-dec-eas ); /* Duration Transition Base ~= 157.8ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Today Group Section And Dragged Today Group Section. Why: Someone who asked for less motion shouldn't see the drag lift fade in or out. How: This applies only when the reduced-motion preference is set. */
+
+
+	.todGroSec,
+	.todGroSec[data-item-drag-active] { /* What: Still Today Group Section And Dragged Today Group Section. Why: The lift should land and lift off at once. How: This turns both transitions off. */
+
+
+		transition : none;
+
+
+	}
 
 
 }
@@ -374,9 +390,10 @@
 
 }
 
-.addMesPar { /* What: Added Message Paragraph. Why: After adding, a short note says where the new reminder went, in a warning tone unless it lands today. How: This draws a small bordered note tinted warm. */
+.addMesPar { /* What: Added Message Paragraph. Why: After adding, a short note says where the new reminder went, in a warning tone unless it lands today. How: This draws a small bordered note tinted warm, dropping it in on the decelerating curve. */
 
 
+	animation     : addMesParOpenFadeIn var( --dur-ani-bas ) var( --mot-dec-eas );       /* Duration Animation Base ~= 157.8ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
 	background    : oklch( from var( --acc-sec-col ) l c h / var( --cdn-pow-009-rec ) ); /* Accent Secondary Color = oklch( 0.62 0.13 50 ), Core-Design-Number to the Power of 9 Reciprocal ~= 0.080 */
 	border        : var( --bor-wid-sma ) solid var( --bor-mai-col );                     /* Border Width Small ~= 0.499px, Border Main Color = oklch( 0.91 0.005 240 ) */
 	border-color  : oklch( from var( --acc-sec-col ) l c h / var( --cdn-pow-004-rec ) ); /* Accent Secondary Color = oklch( 0.62 0.13 50 ), Core-Design-Number to the Power of 4 Reciprocal ~= 0.325 */
@@ -395,6 +412,83 @@
 	background   : oklch( from var( --suc-mai-col ) l c h / var( --cdn-pow-010-rec ) ); /* Success Main Color = oklch( 0.5 0.11 155 ), Core-Design-Number to the Power of 10 Reciprocal ~= 0.060 */
 	border-color : oklch( from var( --suc-mai-col ) l c h / var( --cdn-pow-004-rec ) ); /* Success Main Color = oklch( 0.5 0.11 155 ), Core-Design-Number to the Power of 4 Reciprocal ~= 0.325 */
 	color        : var( --suc-dar-col );                                                /* Success Dark Color = oklch( 0.42 0.1 155 ) */
+
+
+}
+
+.addMesPar[data-banner-leave-active] { /* What: Leaving Added Message Paragraph. Why: A note that has timed out should ease away rather than vanish. How: This plays the addMesParCloseFadeOut leave on the accelerating curve once the message clears, and lets clicks pass through while it goes. */
+
+
+	animation      : addMesParCloseFadeOut var( --dur-ani-bas ) var( --mot-acc-eas ) both; /* Duration Animation Base ~= 157.8ms, Motion Accelerate Easing = cubic-bezier( .4, 0, 1, 1 ) */
+	pointer-events : none;
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Added Message Paragraph. Why: Someone who asked for less motion shouldn't see the note drop in or fade out. How: This applies only when the reduced-motion preference is set. */
+
+
+	.addMesPar { /* What: Still Added Message Paragraph. Why: The note should simply appear. How: This turns the drop-in off. */
+
+
+		animation : none;
+
+
+	}
+
+	.addMesPar[data-banner-leave-active] { /* What: Still Leaving Added Message Paragraph. Why: The note should simply go, yet its leave still has to end for the note to unmount. How: This shortens the leave to .01ms instead of turning it off, so its end event still fires. */
+
+
+		animation-duration : .01ms;
+
+
+	}
+
+
+}
+@keyframes addMesParOpenFadeIn { /* What: Added Message Paragraph Open Fade In Keyframes. Why: A short drop reads as the note arriving. How: This fades the note in from slightly above. */
+
+
+	from {
+
+
+		opacity   : 0;
+		transform : translateY( -4px );
+
+
+	}
+
+	to {
+
+
+		opacity   : 1;
+		transform : none;
+
+
+	}
+
+
+}
+
+@keyframes addMesParCloseFadeOut { /* What: Added Message Paragraph Close Fade Out Keyframes. Why: The note should leave the way it came. How: This fades the note out while lifting it slightly. */
+
+
+	from {
+
+
+		opacity   : 1;
+		transform : none;
+
+
+	}
+
+	to {
+
+
+		opacity   : 0;
+		transform : translateY( -4px );
+
+
+	}
 
 
 }
@@ -633,14 +727,14 @@
 
 
 }
-.todCarArt:hover { /* What: Hovered Today Card Article. Why: The card should respond to the pointer. How: This darkens its border. */
+.todCarArt:hover:where( :not( [data-card-edit-active] ) ) { /* What: Hovered Today Card Article. Why: The card should respond to the pointer. How: This darkens its border while its editor is closed, since a click does nothing to a card being edited. The :where wrapper keeps the rule's specificity, so the done and reorder rules still win by order. */
 
 
 	border-color : var( --bor-hov-col ); /* Border Hover Color = oklch( 0.83 0.005 240 ) */
 
 
 }
-.todCarArt:active { /* What: Pressed Today Card Article. Why: A press should register before the toggle lands. How: This shades the card. */
+.todCarArt:active:where( :not( [data-card-edit-active] ) ) { /* What: Pressed Today Card Article. Why: A press should register before the toggle lands. How: This shades the card while its editor is closed, since a click does nothing to a card being edited. The :where wrapper keeps the rule's specificity, so the done and reorder rules still win by order. */
 
 
 	background : var( --bac-pre-col ); /* Background Pressed Color = oklch( 0.965 0.004 240 ) */
