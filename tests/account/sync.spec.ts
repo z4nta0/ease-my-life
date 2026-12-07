@@ -502,7 +502,7 @@ test( 'a deleted account sends the visitor back to sign in', async ( { page : cu
 
 
 
-	expect( errMesArr.filter( ( errMesStr ) => !/auth\/|400|user-not-found|user-token-expired/i.test( errMesStr ) ), errMesArr.join( '\n' ) ).toEqual( [] ); // What: Error Assertion. Why: The rejected session logs the library's own failure, and nothing else may fail. How: This expects no other errors.
+	expect( errMesArr.filter( ( errMesStr ) => !/auth\/|400|user-not-found|user-token-expired|\/google\.firestore\.v1\.Firestore\/(Listen|Write)\/channel.* due to access control checks\./i.test( errMesStr ) ), errMesArr.join( '\n' ) ).toEqual( [] ); // What: Error Assertion. Why: The rejected session logs the library's own failure, and the reload aborts Firestore's Listen and Write long-polling requests, which WebKit reports as page errors ending "due to access control checks." (measured 2026-11-19), and nothing else may fail. How: This expects no other errors.
 
 
 } );
