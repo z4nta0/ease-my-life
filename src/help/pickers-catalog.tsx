@@ -459,7 +459,7 @@ const PIC_HEL_ARR : HelIteTyp[] = [ // What: Picker Help Array. Why: This is the
 
 
 		ideStr : 'newCondName',
-		selStr : '[data-element-name-hook~="conConDiv"] :is([data-element-name-hook~="forFieDiv"], [data-element-name-hook~="forFieFie"]):has(input[placeholder="Conditional name"])',
+		selStr : '[data-element-name-hook~="conConDiv"] :is([data-element-name-hook~="forFieDiv"], [data-element-name-hook~="forFieFie"]):has(input[placeholder="Skip on rainy days"])',
 		titStr : 'Conditional Name',
 
 		bodEle : <>This is the name field for your new conditional, and it should have a short, descriptive name.</>

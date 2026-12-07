@@ -1001,7 +1001,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 									className={ cssModObj.groNewInp }
 
 									maxLength={ 30 }
-									placeholder='Group name'
+									placeholder='Kitchen'
 									type='text'
 									value={ newGroStr }
 

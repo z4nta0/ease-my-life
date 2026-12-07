@@ -2087,13 +2087,13 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 										{ daiModStr === 'auto' ? ( // What: Auto Mode Check. Why: The description reads differently depending on whether the generator runs on its own. How: This renders the scheduled copy while daiModStr is 'auto', otherwise the manual copy.
 
 
-											<React.Fragment>Daily Generator will run automatically every day at <strong>{ forRunFun( ( staAppObj.daily && staAppObj.daily.runTime ) || '04:00' ) }</strong>.</React.Fragment> // What: Scheduled Copy Fragment. Why: This tells the user exactly when the generator will next run. How: This renders the formatted run time in bold via forRunFun.
+											<React.Fragment>The Daily Generator will run automatically every day at <strong>{ forRunFun( ( staAppObj.daily && staAppObj.daily.runTime ) || '04:00' ) }</strong>.</React.Fragment> // What: Scheduled Copy Fragment. Why: This tells the user exactly when the generator will next run. How: This renders the formatted run time in bold via forRunFun.
 
 
 										) : ( // What: Manual Mode Branch. Why: With auto mode off, the generator only runs by hand. How: This renders the else branch, taken while daiModStr is 'manual'.
 
 
-											<React.Fragment>Daily Generator can only be run <strong>manually</strong> via the generator button at the bottom of the Today page.</React.Fragment> // What: Manual Copy Fragment. Why: This points the user at the manual generator button instead. How: This renders fixed copy with "manually" in bold.
+											<React.Fragment>The Daily Generator can only be run <strong>manually</strong> via the generator button at the bottom of the Today page.</React.Fragment> // What: Manual Copy Fragment. Why: This points the user at the manual generator button instead. How: This renders fixed copy with "manually" in bold.
 
 
 										) }

@@ -508,7 +508,7 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 						className={ cssModObj.forTexInp }
 
 						maxLength={ 40 }
-						placeholder='Conditional name'
+						placeholder='Skip on rainy days'
 						type='text'
 						value={ conDraObj.name }
 

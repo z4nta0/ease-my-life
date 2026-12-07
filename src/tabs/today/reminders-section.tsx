@@ -533,7 +533,7 @@ function RemCarCom ( { actStoObj, cheDatObj, draNamStr, extClaStr = '', isaOpeBo
 						autoComplete='off'
 						autoFocus
 						maxLength={ 60 }
-						placeholder='Reminder name'
+						placeholder='Take out the trash'
 						type='text'
 						value={ draNamStr ?? tasRcdObj.name } // What: Value. Why: The name being typed lives in the editor's draft until "Save". How: This shows the draft's name, falling back to the real one.
 

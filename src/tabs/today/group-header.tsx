@@ -345,7 +345,7 @@ function GroHeaCom ( { donCouNum, ediModBoo, groNamStr, logOpeBoo = false, merPe
 							data-name-invalid-active={ !!namErrStr || undefined } // What: Name Invalid Active Attribute. Why: A name that collides with another group gets a warm frame from its module. How: This sets the presence-only attribute while namErrStr holds an error and removes it otherwise.
 
 							maxLength={ 30 }
-							placeholder='Group name'
+							placeholder='Kitchen'
 							type='text'
 							value={ draNamStr }
 

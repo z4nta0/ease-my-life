@@ -1137,7 +1137,7 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 												data-element-name-hook='rowNamInp'
 
 												maxLength={ 40 }
-												placeholder='Conditional name'
+												placeholder='Skip on rainy days'
 												type='text'
 												value={ conDraObj.name }
 
