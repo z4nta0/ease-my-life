@@ -958,7 +958,7 @@
 
 }
 
-.setChiSpa { /* What: Settings Chip Span. Why: Each fact is a small neutral chip. How: This draws a bordered mono pill that never wraps. */
+.setChiSpa { /* What: Settings Chip Span. Why: Each fact is a small neutral chip. How: This draws a bordered mono pill that never wraps, and eases the fill, border, and text color its good and warning states switch to. */
 
 
 	align-items    : center;
@@ -973,6 +973,7 @@
 	height         : calc( var( --ver-rhy-p01 ) * 1rem );             /* Vertical Rhythm Base Plus 1 ~= 19.304px */
 	letter-spacing : 0.01em;
 	padding        : 0 var( --spa-hor-m02 );                          /* Spacing Horizontal Base Minus 2 ~= 8.304px */
+	transition     : background var( --dur-tra-bas ) var( --mot-sta-eas ), border-color var( --dur-tra-bas ) var( --mot-sta-eas ), color var( --dur-tra-bas ) var( --mot-sta-eas ); /* Duration Transition Base ~= 157.8ms, Motion Standard Easing = ease */
 	white-space    : nowrap;
 
 
@@ -992,6 +993,19 @@
 	background   : oklch( from var( --acc-sec-col ) l c h / var( --cdn-pow-009-rec ) ); /* Accent Secondary Color = oklch( 0.62 0.13 50 ), Core-Design-Number to the Power of 9 Reciprocal ~= 0.080 */
 	border-color : oklch( from var( --acc-sec-col ) l c h / var( --cdn-pow-003-rec ) ); /* Accent Secondary Color = oklch( 0.62 0.13 50 ), Core-Design-Number to the Power of 3 Reciprocal ~= 0.430 */
 	color        : var( --war-dar-col );                                                /* Warning Dark Color = oklch( 0.45 0.13 50 ) */
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Settings Chip Span. Why: Someone who asked for less motion shouldn't see the chip's colors fade. How: This applies only when the reduced-motion preference is set. */
+
+
+	.setChiSpa { /* What: Still Settings Chip Span. Why: The chip's state colors should simply switch. How: This turns the color fade off. */
+
+
+		transition : none;
+
+
+	}
 
 
 }
