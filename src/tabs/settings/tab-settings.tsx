@@ -37,6 +37,7 @@ import { TIP_URL_STR  } from '../../constants.ts';                  // What: Tip
 import { togFadFun    } from '../../ui/edge-fade.ts';               // What: Toggle Fade Function. Why: The section rail hides each edge fade once that edge is reached. How: This is called by the rail's own scroll and resize handlers.
 import { useEscCanFun } from '../../ui/escape-cancel.ts';           // What: Use Escape Cancel Function. Why: Both the pending-import and pending-reset confirmations need Escape to back out, like every other confirm in the app. How: This is called once per confirmation, gated on that confirmation's own open boolean.
 import { useFocHanFun } from '../../ui/focus-handoff.ts';           // What: Use Focus Handoff Function. Why: A failed reset must hand focus back to the pressed button once it is enabled. How: This is called once inside TabSetCom.
+import { useTrgMapFun } from '../../ui/focus-handoff.ts';           // What: Use Trigger Map Function. Why: The Legal section's two "View" buttons must be found again when their window closes. How: This is called once in the tab to keep each button by document key.
 
 
 import type { AccSynTyp } from '../../state/sync-run.ts';  // What: Account Sync Type. Why: The Account section shows and acts on the account and its sync. How: This types its prop.
@@ -232,7 +233,7 @@ function InsRowCom ( { labTexStr, steTexEle, warTexEle } : IocProTyp ) : React.J
 
 
 
-type LwcProTyp = { className : string, 'data-element-name-hook' : string, labTexStr : string, onClick : () => void, subTexStr : string }; // What: Legal-Row-Component Props Type. Why: Each legal document row names its document and opens it. How: This types LegRowCom's props.
+type LwcProTyp = { butRefFun : ( eleCur : HTMLElement | null ) => void, className : string, 'data-element-name-hook' : string, labTexStr : string, onClick : () => void, subTexStr : string }; // What: Legal-Row-Component Props Type. Why: Each legal document row names its document and opens it. How: This types LegRowCom's props.
 
 // #region LegRowCom
 
@@ -245,6 +246,10 @@ type LwcProTyp = { className : string, 'data-element-name-hook' : string, labTex
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
+ * @param props.butRefFun              - Button Reference Function: The
+ *                                       callback ref that records the "View"
+ *                                       button, so closing the document can
+ *                                       hand focus back to it.
  * @param props.className              - Class Name: The row's own class, named
  *                                       for its hook.
  * @param props.data-element-name-hook - Data Element Name Hook: The row's own
@@ -265,7 +270,7 @@ type LwcProTyp = { className : string, 'data-element-name-hook' : string, labTex
  *
 */
 
-function LegRowCom ( { className, 'data-element-name-hook' : hooNamStr, labTexStr, onClick, subTexStr } : LwcProTyp ) : React.JSX.Element {
+function LegRowCom ( { butRefFun, className, 'data-element-name-hook' : hooNamStr, labTexStr, onClick, subTexStr } : LwcProTyp ) : React.JSX.Element {
 
 
 	return (
@@ -289,6 +294,8 @@ function LegRowCom ( { className, 'data-element-name-hook' : hooNamStr, labTexSt
 			</div>
 
 			<button
+				ref={ butRefFun }
+
 				className={ cssModObj.docOpeBut }
 
 				type='button'
@@ -352,6 +359,30 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 	const [ legDocStr, setLegDocStr ] = React.useState< 'privacy' | 'terms' | null >( null ); // What: Legal Document String And Setter. Why: The Legal section's own "View" buttons need somewhere to record which document ('privacy' | 'terms') to show, or null for neither. How: This gates and selects LegModCom's own content below.
+
+	const trgMapObj = useTrgMapFun();                                     // What: Trigger Map Object. Why: Each legal document's "View" button must be found again when its window closes. How: This keeps the two buttons by document key for the focus return effect below.
+	const opeLegRef = React.useRef< 'privacy' | 'terms' | null >( null ); // What: Opener Legal Reference. Why: The effect below must know which document's window just closed to return focus to its "View" button. How: This holds the document while its window is open, and is cleared once focus has returned.
+
+
+
+	React.useEffect( () => { // What: Legal Focus Return Effect. Why: Closing the window unmounts the focused control, and focus would fall to the page. How: This remembers the open document, and once it closes, focuses that document's "View" button after the modal's inert state has lifted.
+
+
+		if ( legDocStr ) { opeLegRef.current = legDocStr; return; } // What: Open Document Guard. Why: While a window is open the effect only has to remember which one. How: This records the document and returns.
+
+
+
+		if ( !opeLegRef.current ) return; // What: Nothing Closed Guard. Why: Most runs follow no close. How: This returns when no document was open.
+
+
+
+		trgMapObj.getFun( opeLegRef.current )()?.focus( { preventScroll : true } ); // What: View Button Focus Call. Why: This is the handoff itself, run after the modal's own cleanup has made the page focusable again. How: This focuses the closed document's "View" button without moving the page.
+
+
+		opeLegRef.current = null; // What: Opener Clear. Why: A later render must not take focus again. How: This empties opeLegRef.
+
+
+	}, [ legDocStr, trgMapObj ] ); // What: Effect Dependency Array. Why: This effect must run when a window opens or closes. How: legDocStr changing means a window opened or closed, and trgMapObj is the lookup the effect reads.
 
 
 
@@ -3172,6 +3203,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 							<LegRowCom
+								butRefFun={ trgMapObj.setFun( 'privacy' ) }
 								className={ cssModObj.priRowDiv }
 
 								data-element-name-hook='priRowDiv'
@@ -3185,6 +3217,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 							<LegRowCom
+								butRefFun={ trgMapObj.setFun( 'terms' ) }
 								className={ cssModObj.terRowDiv }
 
 								data-element-name-hook='terRowDiv'
