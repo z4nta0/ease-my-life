@@ -513,6 +513,47 @@ test( 'every icon the head links to is served at its size', async ( { page : cur
 
 
 
+for ( const heaRowObj of PAG_HEA_ARR.slice( 1 ) ) { // What: Legal Icon Loop. Why: Each legal page is a document of its own, so its head carries the icon links itself. How: This declares one test per legal page.
+
+
+	test( `the ${ heaRowObj.patStr } page links the favicons and the touch icon, each served`, async ( { page : curPagObj, request : reqCotObj } ) => { // What: Legal Icon Test. Why: A browser tab or a home screen shortcut on a legal page draws its icon from that page's own head. How: This reads the page's icon links and fetches each one.
+
+
+		// #region Icon Link Reading
+
+		await curPagObj.goto( heaRowObj.patStr ); // What: Legal Load Call. Why: The icon links live in the page's head. How: This opens the page.
+
+
+		const icoHreArr = await curPagObj.locator( 'link[rel="icon"], link[rel="apple-touch-icon"]' ).evaluateAll( ( linEleArr ) => linEleArr.map( ( linCurEle ) => linCurEle.getAttribute( 'href' ) || '' ) ); // What: Icon Href Array. Why: Each icon is checked against its own link. How: This reads every icon link's address.
+
+		// #endregion Icon Link Reading
+
+
+
+		// #region Icon List Checks
+
+		expect( icoHreArr ).toEqual( expect.arrayContaining( [ '/assets/apple-touch-icon.png', '/assets/favicon-16.png', '/assets/favicon-32.png', '/assets/icon.svg', '/favicon.ico' ] ) ); // What: Icon Links Assertion. Why: The page links the same vector, raster, ICO, and touch icons the app does. How: This checks each is among its icon links.
+
+		// #endregion Icon List Checks
+
+
+
+		for ( const icoHreStr of icoHreArr ) { // What: Icon Served Loop. Why: Every linked icon has to be real. How: This fetches each one in turn.
+
+
+			expect( [ icoHreStr, ( await reqCotObj.get( icoHreStr ) ).ok() ] ).toEqual( [ icoHreStr, true ] ); // What: Icon Served Assertion. Why: A missing icon falls through to the app's HTML. How: This checks the file is served, naming it on failure.
+
+
+		}
+
+
+	} );
+
+
+}
+
+
+
 test( 'the link preview image is 1,200x630 and under 300 KB', async ( { request : reqCotObj } ) => { // What: Preview Image Test. Why: The tags promise the image's size, and the Social Previews rule keeps the image under 300 KB. How: This fetches the image from the build and checks its type, its 1,200 by 630 size, and its bytes against the limit.
 
 

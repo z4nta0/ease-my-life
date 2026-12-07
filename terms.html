@@ -46,6 +46,13 @@
 		<!-- #endregion Icons -->
 
 
+		<!-- #region Home Screen -->
+
+		<link href='/assets/apple-touch-icon.png' rel='apple-touch-icon' /> <!-- What: Apple Touch Icon Link. Why: iOS draws the home screen icon from this link, not the manifest. How: This points at the 180px touch icon. -->
+
+		<!-- #endregion Home Screen -->
+
+
 		<!-- #region Open Graph -->
 
 		<meta property='og:description'  content='The Ease My Life Terms of Service: the agreement that governs your use of the app, its limits, and what each party owes.' /> <!-- What: Open Graph Description Meta. Why: A shared link's preview shows a short summary. How: This gives the page's own description. -->
@@ -55,7 +62,7 @@
 		<meta property='og:image:type'   content='image/png' />                                               <!-- What: Open Graph Image Type Meta. Why: A scraper can check the image format before fetching it. How: This names the PNG type. -->
 		<meta property='og:image:width'  content='1200' />                                                    <!-- What: Open Graph Image Width Meta. Why: A scraper can lay the preview out before fetching the image. How: This gives its width in pixels. -->
 		<meta property='og:locale'       content='en_US' />                                                   <!-- What: Open Graph Locale Meta. Why: Previews should know the page's language. How: This names US English. -->
-		<meta property='og:site_name'    content='Ease My Life' />                                            <!-- What: Open Graph Site Name Meta. Why: A preview names the site the link belongs to. How: This gives the page's own title. -->
+		<meta property='og:site_name'    content='Ease My Life' />                                            <!-- What: Open Graph Site Name Meta. Why: A preview names the site the link belongs to. How: This gives the app's name. -->
 		<meta property='og:title'        content='Ease My Life Terms of Service' />                           <!-- What: Open Graph Title Meta. Why: A preview leads with a title. How: This gives the page's own title. -->
 		<meta property='og:type'         content='website' />                                                 <!-- What: Open Graph Type Meta. Why: Scrapers lay a preview out by the kind of page it is. How: This marks the page as a website. -->
 		<meta property='og:url'          content='https://easemylife.app/terms' />                            <!-- What: Open Graph URL Meta. Why: Every share of the page should resolve to one address. How: This gives the page's own canonical URL. --><!-- og:url and og:image must be absolute URLs, since social scrapers do not resolve relative paths. -->
