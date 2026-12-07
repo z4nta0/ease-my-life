@@ -60,10 +60,17 @@
 
 
 }
-.todCarArt[data-card-done-active] { /* What: Done Today Card Article. Why: A finished tour should read as done, like a checked-off card. How: This dims the card's surface slightly, and must stay after the pressed rule so it wins. */
+.todCarArt[data-card-done-active] { /* What: Done Today Card Article. Why: A finished tour should read as done, like a checked-off card. How: This dims the card's surface slightly, and has to be matched by its own pressed rule below, since it would otherwise tie with the plain pressed rule and win. */
 
 
 	background : var( --bac-sun-col ); /* Background Sunken Color = oklch( 0.969 0.004 240 ) */
+
+
+}
+.todCarArt[data-card-done-active]:active { /* What: Pressed Done Today Card Article. Why: A click on a finished tour card un-resolves it, so the press should show, and the done look would otherwise tie with the plain pressed rule and win. How: This shades the card with the pressed surface. */
+
+
+	background : var( --bac-pre-col ); /* Background Pressed Color = oklch( 0.965 0.004 240 ) */
 
 
 }
