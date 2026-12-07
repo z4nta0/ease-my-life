@@ -75,7 +75,7 @@ test( 'every scope and range shows its cards', async ( { page : curPagObj } ) =>
 
 
 
-		for ( const ranLabStr of [ 'All Time', '1 year', '6 months', '3 months', 'Month', 'Week' ] ) { // What: Range Loop. Why: Each range filters the figures. How: This selects each in turn.
+		for ( const ranLabStr of [ 'All Time', '1 Year', '6 Months', '3 Months', 'Month', 'Week' ] ) { // What: Range Loop. Why: Each range filters the figures. How: This selects each in turn.
 
 
 			const ranButLoc = curPagObj.locator( '[data-element-name-hook~="ranPilBut"]' ).getByText( ranLabStr, { exact : true } ); // What: Range Button Locator. Why: Each range has its own pill. How: This finds it by text.

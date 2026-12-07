@@ -183,9 +183,9 @@ const STA_RAN_ARR = [ // What: Stat Range Array. Why: This defines the fixed set
 
 
 	{ dayNum : Infinity, keyStr : 'all',   labStr : 'All Time' }, // What: All Time Range Object. Why: This is the default, unbounded view. How: This sets no cutoff at all.
-	{ dayNum : 365,      keyStr : 'year',  labStr : '1 year'   }, // What: Year Range Object. Why: This covers the last full year. How: This looks back 365 days.
-	{ dayNum : 182,      keyStr : '6m',    labStr : '6 months' }, // What: Six Month Range Object. Why: This covers the last half year. How: This looks back 182 days.
-	{ dayNum : 90,       keyStr : '3m',    labStr : '3 months' }, // What: Three Month Range Object. Why: This covers the last quarter. How: This looks back 90 days.
+	{ dayNum : 365,      keyStr : 'year',  labStr : '1 Year'   }, // What: Year Range Object. Why: This covers the last full year. How: This looks back 365 days.
+	{ dayNum : 182,      keyStr : '6m',    labStr : '6 Months' }, // What: Six Month Range Object. Why: This covers the last half year. How: This looks back 182 days.
+	{ dayNum : 90,       keyStr : '3m',    labStr : '3 Months' }, // What: Three Month Range Object. Why: This covers the last quarter. How: This looks back 90 days.
 	{ dayNum : 30,       keyStr : 'month', labStr : 'Month'    }, // What: Month Range Object. Why: This covers the last month. How: This looks back 30 days.
 	{ dayNum : 7,        keyStr : 'week',  labStr : 'Week'     }  // What: Week Range Object. Why: This covers the last week. How: This looks back 7 days.
 
@@ -957,8 +957,9 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 	// #region Range And Date Derivation
 
 	const ranDefObj = STA_RAN_ARR.find( ( ranCurObj ) => ranCurObj.keyStr === ranValStr ) || STA_RAN_ARR[ 0 ]; // What: Range Definition Object. Why: Every card below needs the active range's own label and day count, not just its key. How: This looks up ranValStr in STA_RAN_ARR, falling back to "All Time".
-	const ranNouStr = ranValStr === 'all' ? 'all time' : `the last ${ ranDefObj.labStr.toLowerCase() }`;       // What: Range Noun String. Why: Several empty-state and explanatory sentences need the active range phrased as a noun clause. How: This special-cases "all time" and otherwise lowercases ranDefObj's own label into a "the last X" phrase.
-	const ranKicStr = ranValStr === 'all' ? 'All time' : `Last ${ ranDefObj.labStr.toLowerCase() }`;           // What: Range Kicker String. Why: The heatmap card's own kicker needs the active range phrased as a short heading instead of a noun clause. How: This special-cases "All time" and otherwise capitalizes a "Last X" phrase from ranDefObj's own label.
+	const ranLowStr = ranDefObj.labStr.toLowerCase().replace( /^1 /, '' );                                     // What: Range Lowercase String. Why: The range phrases below read the active range's label mid-sentence, where "1 Year" should read as "year" alone. How: This lowercases ranDefObj's own label and drops a leading "1 ", so "the last 1 year" reads "the last year".
+	const ranNouStr = ranValStr === 'all' ? 'all time' : `the last ${ ranLowStr }`;                            // What: Range Noun String. Why: Several empty-state and explanatory sentences need the active range phrased as a noun clause. How: This special-cases "all time" and otherwise puts ranLowStr into a "the last X" phrase.
+	const ranKicStr = ranValStr === 'all' ? 'All time' : `Last ${ ranLowStr }`;                                // What: Range Kicker String. Why: The heatmap card's own kicker needs the active range phrased as a short heading instead of a noun clause. How: This special-cases "All time" and otherwise puts ranLowStr into a "Last X" phrase.
 
 
 
@@ -2387,7 +2388,8 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 	const staCadStr = ( scoPicObj && scoPicObj.cadence ) || 'daily';              // What: Stat Cadence String. Why: Every unit-formatting helper below needs to know the scoped picker's own cadence. How: This reads scoPicObj.cadence, falling back to 'daily' for a picker with none set. // Cadence-aware unit words. A cadence picker runs once per period, so its own "eligible" (run-count) values are period counts, shown as weeks, months, or years, and calendar mode converts its literal days into periods by perDayNum.
 	const isaCadBoo = staCadStr !== 'daily';                                      // What: Is-A Cadenced Boolean. Why: A daily picker's own values never need relabeling into a different unit word. How: This is true whenever staCadStr isn't the 'daily' default.
 	const perDayNum = PER_DAY_OBJ[ staCadStr ] || 1;                              // What: Period Day Number. Why: cadDisFun below needs this scoped picker's own approximate days-per-period value. How: This looks staCadStr up in PER_DAY_OBJ, falling back to 1 for a daily picker.
-	const eliUniStr = isaCadBoo ? CAD_NAM_OBJ.uniWorFun( staCadStr, 2 ) : 'days'; // What: Eligible Unit String. Why: The eligible-mode toggle button's own label needs a plural unit word matching the picker's cadence. How: This asks CAD_NAM_OBJ.uniWorFun for the plural form (using 2 as a representative plural count), or falls back to 'days'. // Plural unit word for the eligible-mode toggle labels (weeks/months/years).
+	const eliUniStr = isaCadBoo ? CAD_NAM_OBJ.uniWorFun( staCadStr, 2 ) : 'days'; // What: Eligible Unit String. Why: The metric notes and the eligible-mode toggle button's own label need a plural unit word matching the picker's cadence. How: This asks CAD_NAM_OBJ.uniWorFun for the plural form (using 2 as a representative plural count), or falls back to 'days'. // Plural unit word for the metric notes and the eligible-mode toggle labels (days/weeks/months/years).
+	const capUniStr = eliUniStr.charAt( 0 ).toUpperCase() + eliUniStr.slice( 1 ); // What: Capitalized Unit String. Why: The "Last Picked" note opens its sentence with the unit word, which needs a capital there. How: This uppercases eliUniStr's first letter and keeps the rest.
 	const calUniStr = isaCadBoo ? `calendar ${ eliUniStr }` : 'calendar days';    // What: Calendar Unit String. Why: The calendar-mode toggle button's own label needs the same cadence-aware relabeling as the eligible one. How: This prefixes eliUniStr with "calendar", or falls back to the literal "calendar days". // Toggle-button label for calendar mode (relabelled to the cadence unit).
 
 
@@ -4667,7 +4669,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 								<p className={ cssModObj.ranNotPar }>{ /* What: Rank Note Paragraph Element. Why: The "Frequency" metric needs its own explanation, including its unit toggle. How: This wraps the text and the calendar/eligible toggle buttons. */ }
 
 
-									Average number of days between subsequent picks, counted in total{ ' ' }
+									Average number of { eliUniStr } between subsequent picks, counted in total{ ' ' }
 
 									<button
 										className={ cssModObj.notLinBut }
@@ -4705,7 +4707,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 								<p className={ cssModObj.ranNotPar }>{ /* What: Rank Note Paragraph Element. Why: The "Spent" metric needs its own explanation, including its unit toggle. How: This wraps the text and the calendar/eligible toggle buttons. */ }
 
 
-									Average number of days before an item’s charge runs out, counted in total{ ' ' }
+									Average number of { eliUniStr } before an item’s charge runs out, counted in total{ ' ' }
 
 									<button
 										className={ cssModObj.notLinBut }
@@ -4775,7 +4777,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 								<p className={ cssModObj.ranNotPar }>{ /* What: Rank Note Paragraph Element. Why: The "Last Picked" metric needs its own explanation, including its unit toggle. How: This wraps the text and the calendar/eligible toggle buttons. */ }
 
 
-									Days since each item was last picked, counted in total{ ' ' }
+									{ capUniStr } since each item was last picked, counted in total{ ' ' }
 
 									<button
 										className={ cssModObj.notLinBut }

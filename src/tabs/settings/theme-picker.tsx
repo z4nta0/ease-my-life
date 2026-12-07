@@ -377,7 +377,7 @@ function TheSecCom ( { actStoObj, staAppObj } : TscProTyp ) : React.JSX.Element 
 				</p>
 
 				<p className={ cssModObj.secSubPar }>{ /* What: Section Sub Paragraph Element. Why: The custom-theme behavior deserves its own explanatory paragraph, separate from the general picker copy above. How: This renders fixed copy about the auto-generated inverse dark theme. */ }
-					If you create a custom light theme then the app will automatically create an
+					If you create a custom light theme, the app will automatically create an
 					inverse dark theme from those colors, which you are then free to edit afterwards.
 				</p>
 
@@ -434,7 +434,7 @@ function TheSecCom ( { actStoObj, staAppObj } : TscProTyp ) : React.JSX.Element 
 				</p>
 
 				<p className={ cssModObj.secSubPar }>{ /* What: Section Sub Paragraph Element. Why: The custom-theme behavior deserves its own explanatory paragraph here too, separate from the general picker copy above. How: This renders fixed copy about the auto-generated inverse light theme. */ }
-					If you create a custom dark theme then the app will automatically create an
+					If you create a custom dark theme, the app will automatically create an
 					inverse light theme from those colors, which you are then free to edit afterwards.
 				</p>
 
