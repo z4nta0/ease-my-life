@@ -1909,7 +1909,7 @@
 
 /* #region onbCarDiv */
 
-.onbCarDiv { /* What: Onboarding Card Div. Why: The Generate and empty-state cards read as dashed accent prompts in the list. How: This draws a centered dashed soft-accent card stacking its icon, heading, text, and action. */
+.onbCarDiv { /* What: Onboarding Card Div. Why: The Generate and empty-state cards read as dashed accent prompts in the list. How: This draws a centered dashed soft-accent card stacking its icon, heading, text, and action, and eases the fill and border color it takes when its tutorials are still needed. */
 
 
 	align-items    : center;
@@ -1922,6 +1922,7 @@
 	margin-bottom  : var( --spa-ver-bas );                                                       /* Spacing Vertical Base ~= 14.572px */
 	padding        : var( --spa-ver-p01 ) var( --spa-hor-bas );                                  /* Spacing Vertical Base Plus 1 ~= 19.304px, Spacing Horizontal Base ~= 14.572px */
 	text-align     : center;
+	transition     : background var( --dur-tra-bas ) var( --mot-sta-eas ), border-color var( --dur-tra-bas ) var( --mot-sta-eas ); /* Duration Transition Base ~= 157.8ms, Motion Standard Easing = ease */
 
 
 }
@@ -1930,6 +1931,19 @@
 
 	background   : oklch( from var( --acc-sec-col ) l c h / var( --cdn-pow-009-rec ) ); /* Accent Secondary Color = oklch( 0.62 0.13 50 ), Core-Design-Number to the Power of 9 Reciprocal ~= 0.080 */
 	border-color : oklch( from var( --acc-sec-col ) l c h / var( --cdn-pow-002-rec ) ); /* Accent Secondary Color = oklch( 0.62 0.13 50 ), Core-Design-Number to the Power of 2 Reciprocal ~= 0.570 */
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Onboarding Card Div. Why: Someone who asked for less motion shouldn't see the card's colors fade. How: This applies only when the reduced-motion preference is set. */
+
+
+	.onbCarDiv { /* What: Still Onboarding Card Div. Why: The needed-state colors should simply switch. How: This turns the color fade off. */
+
+
+		transition : none;
+
+
+	}
 
 
 }
