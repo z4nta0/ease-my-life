@@ -1892,7 +1892,7 @@
 
 
 }
-.onbCarDiv.onbCarDiv--removing { /* What: Onboarding Card Div Removing. Why: The Generate card slides away as the checklist concludes after "Generate" is chosen. How: This plays the shared card slide-out. */
+.onbCarDiv.onbCarDiv--removing { /* What: Onboarding Card Div Removing. Why: The Generate card slides away as the checklist concludes after "Generate your list" is chosen. How: This plays the shared card slide-out. */
 
 
 	animation : global( cardRemoveSlideOut ) var( --dur-ani-p03 ) var( --mot-acc-eas ) forwards; /* Duration Animation Base Plus 3 ~= 366.9ms, Motion Accelerate Easing = cubic-bezier( .4, 0, 1, 1 ) */ /* What: Global cardRemoveSlideOut Keyframes. Why: The cardRemoveSlideOut keyframes are shared with other modules, so they stay in the global sheet. How: global() keeps CSS modules from renaming the keyframe reference to a scoped name that doesn't exist. */
@@ -2090,7 +2090,7 @@
 
 }
 
-.onbGenSpa { /* What: Onboarding Generate Span. Why: The onboarding card's "Generate" stand-in is the card's compact main action. How: This drops its height one rhythm step, shrinks its padding and gap, and fills it with the text color. */
+.onbGenSpa { /* What: Onboarding Generate Span. Why: The onboarding card's "Generate your list" stand-in is the card's compact main action. How: This drops its height one rhythm step, shrinks its padding and gap, and fills it with the text color. */
 
 
 	background    : var( --tex-mai-col );                /* Text Main Color = oklch( 0.17 0.012 250 ) */

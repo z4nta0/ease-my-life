@@ -1223,7 +1223,7 @@
 
 
 }
-.celAftSpa--empty { /* What: Cell After Span Empty. Why: With no value, the N/A placeholder shouldn't read semibold. How: This returns the cell to its row's own weight. */
+.celAftSpa--empty { /* What: Cell After Span Empty. Why: With no value, the "N/A" placeholder shouldn't read semibold. How: This returns the cell to its row's own weight. */
 
 
 	font-weight : inherit;

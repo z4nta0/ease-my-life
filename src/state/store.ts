@@ -3816,8 +3816,8 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 		 * was rejected), and a fresh 'reroll' row is appended for the item
 		 * landed on. Consecutive re-rolls leave a chain of rejected rows
 		 * plus one live row, all sharing the same eid. Rejected rows never
-		 * count toward day totals; they power the per-item "re-rolled
-		 * away" metric.
+		 * count toward day totals; they power the per-item "Re-Rolled
+		 * Away" metric.
 		 *
 		 * @author z4nta0 <https://github.com/z4nta0>
 		 *

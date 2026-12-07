@@ -831,7 +831,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	 *
 	 * @summary
 	 * Confetti/sparkle particles for the completion celebration
-	 * (Appearance -> Completion celebration). "Ripple"/"Pulse"/"Cascade" are
+	 * (Appearance -> "Completion celebration"). "Ripple"/"Pulse"/"Cascade" are
 	 * pure CSS variants of the existing rinRipIta/card-exhale elements;
 	 * these two styles use a genuinely different mechanism (small
 	 * generated particles), so they need actual DOM nodes, generated

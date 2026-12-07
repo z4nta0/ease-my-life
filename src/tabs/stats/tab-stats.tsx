@@ -983,10 +983,10 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 
-	const cutIsoStr = React.useMemo( () => { // What: Cutoff ISO String Memo. Why: Every range-filtered query below needs one shared lower-bound date to compare a row's own date against. How: This computes today minus one day fewer than the active range's own day count (the range includes today), or null for "All time"'s no-cutoff case.
+	const cutIsoStr = React.useMemo( () => { // What: Cutoff ISO String Memo. Why: Every range-filtered query below needs one shared lower-bound date to compare a row's own date against. How: This computes today minus one day fewer than the active range's own day count (the range includes today), or null for "All Time"'s no-cutoff case.
 
 
-		if ( ranDefObj.dayNum === Infinity ) return null; // What: No Cutoff Guard. Why: "All time" has no lower bound at all. How: This returns null, which every range-filtered query below treats as "include everything".
+		if ( ranDefObj.dayNum === Infinity ) return null; // What: No Cutoff Guard. Why: "All Time" has no lower bound at all. How: This returns null, which every range-filtered query below treats as "include everything".
 
 
 
@@ -1718,7 +1718,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 	}, [ dayAggMap, todDatObj ] ); // What: Memo Dependency Array. Why: The year list only ever needs recomputing when the day aggregate or today's own date changes. How: dayAggMap supplies the earliest logged day, todDatObj supplies the current year ceiling.
 
 
-	const yeaPagBoo = ranValStr === 'all' && datYeaArr.length > 1; // What: Year Paging Boolean. Why: The year-pager arrows should only render when "All time" is active and actually spans more than one calendar year. How: This checks both conditions together.
+	const yeaPagBoo = ranValStr === 'all' && datYeaArr.length > 1; // What: Year Paging Boolean. Why: The year-pager arrows should only render when "All Time" is active and actually spans more than one calendar year. How: This checks both conditions together.
 
 	const actYeaNum = yeaPagBoo // What: Active Year Number. Why: The heatmap's own bounds below need one concrete active year whenever paging is in effect. How: This uses heaYeaNum if it's still a valid year, otherwise falls back to the latest one, or null when paging isn't active at all. // Clamp the (possibly stale) selected year to what's available; default to the latest.
 		? ( heaYeaNum !== null && datYeaArr.includes( heaYeaNum ) ? heaYeaNum : datYeaArr[ datYeaArr.length - 1 ] ) // What: Paged Year Branch. Why: A stale heaYeaNum must fall back to a real year. How: This keeps heaYeaNum when it's still valid, otherwise the latest year.
@@ -1730,10 +1730,10 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 		// #region Start Bound
 
-		let staIsoStr = cutIsoStr; // What: Start ISO String. Why: The grid's own first day defaults to the active range's own cutoff. How: This starts from cutIsoStr and may be overridden below for an "All time" view with no cutoff at all.
+		let staIsoStr = cutIsoStr; // What: Start ISO String. Why: The grid's own first day defaults to the active range's own cutoff. How: This starts from cutIsoStr and may be overridden below for an "All Time" view with no cutoff at all.
 
 
-		if ( !staIsoStr ) { // What: No Cutoff Check. Why: "All time" has no cutIsoStr to start from, so the earliest logged day must be found instead. How: This falls back to the earliest key in dayAggMap, or today when nothing has been logged at all.
+		if ( !staIsoStr ) { // What: No Cutoff Check. Why: "All Time" has no cutIsoStr to start from, so the earliest logged day must be found instead. How: This falls back to the earliest key in dayAggMap, or today when nothing has been logged at all.
 
 
 			const dayKeyArr = [ ...dayAggMap.keys() ]; // What: Day Key Array. Why: The earliest logged day needs to be found from the actual keys present. How: This spreads dayAggMap's own keys into a plain array.

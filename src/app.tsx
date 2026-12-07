@@ -149,7 +149,7 @@ function TabBarCom ( { actIdeStr, className = '', onChange, onTogRaiFun, raiOpeB
 
 
 
-			const butActEle = navCurEle.querySelector( '[data-element-name-hook~="navTabBut"][aria-current="page"]' ); // What: Button Active Element. Why: This is the specific tab button the indicator needs to sit under. How: This is found by querying the nav for the tab button whose aria-current is "page".
+			const butActEle = navCurEle.querySelector( '[data-element-name-hook~="navTabBut"][aria-current="page"]' ); // What: Button Active Element. Why: This is the specific tab button the indicator needs to sit under. How: This is found by querying the nav for the tab button whose aria-current is `page`.
 
 
 			if ( !butActEle ) { setIndRecObj( null ); return; } // What: No Active Button Guard. Why: No tab is currently marked active, such as mid-transition. How: This clears the indicator to hide it and bails out of the rest of the measurement.
@@ -487,11 +487,11 @@ function AppRooCom () : React.JSX.Element {
 	const [ actPicStr, setActPicStr ] = React.useState( () => { // What: Active Picker String And Setter. Why: Tracks which sample picker's mini-tour is running, kept here (not in TabTodCom) since Step 1 navigates away to the Pickers tab and would unmount TabTodCom. How: This seeds itself from a persisted activeTour on first mount so a reload resumes the tour instead of losing it.
 
 
-		const actTouObj = staAppObj.onboarding.activeTour; // What: Active Tour Object. Why: This is the persisted record of whichever onboarding tour (if any) was mid-progress on last save. How: This is read from the app's own onboarding state and checked below for a "picker-" prefixed ID.
+		const actTouObj = staAppObj.onboarding.activeTour; // What: Active Tour Object. Why: This is the persisted record of whichever onboarding tour (if any) was mid-progress on last save. How: This is read from the app's own onboarding state and checked below for a `picker-` prefixed ID.
 
 
 
-		return ( actTouObj && typeof actTouObj.id === 'string' && actTouObj.id.startsWith( 'picker-' ) ) ? actTouObj.id.slice( 'picker-'.length ) : null; // What: Resumed Picker ID Return. Why: Only a "picker-" prefixed activeTour ID belongs to this state. How: This strips the "picker-" prefix and returns the remaining ID, or null if no matching tour was active.
+		return ( actTouObj && typeof actTouObj.id === 'string' && actTouObj.id.startsWith( 'picker-' ) ) ? actTouObj.id.slice( 'picker-'.length ) : null; // What: Resumed Picker ID Return. Why: Only a `picker-` prefixed activeTour ID belongs to this state. How: This strips the `picker-` prefix and returns the remaining ID, or null if no matching tour was active.
 
 
 	} );
@@ -501,11 +501,11 @@ function AppRooCom () : React.JSX.Element {
 	const [ actPagStr, setActPagStr ] = React.useState( () => { // What: Active Page String And Setter. Why: Tracks which "Explore the {page}" page tour is running, kept here for the same reason as actPicStr: some page tours navigate away from Today and would unmount it. How: This seeds itself from a persisted activeTour on first mount so a reload resumes the tour instead of losing it.
 
 
-		const actTouObj = staAppObj.onboarding.activeTour; // What: Active Tour Object. Why: This is the persisted record of whichever onboarding tour (if any) was mid-progress on last save. How: This is read from the app's own onboarding state and checked below for a "page-" prefixed ID.
+		const actTouObj = staAppObj.onboarding.activeTour; // What: Active Tour Object. Why: This is the persisted record of whichever onboarding tour (if any) was mid-progress on last save. How: This is read from the app's own onboarding state and checked below for a `page-` prefixed ID.
 
 
 
-		return ( actTouObj && typeof actTouObj.id === 'string' && actTouObj.id.startsWith( 'page-' ) ) ? actTouObj.id.slice( 'page-'.length ) : null; // What: Resumed Page ID Return. Why: Only a "page-" prefixed activeTour ID belongs to this state. How: This strips the "page-" prefix and returns the remaining ID, or null if no matching tour was active.
+		return ( actTouObj && typeof actTouObj.id === 'string' && actTouObj.id.startsWith( 'page-' ) ) ? actTouObj.id.slice( 'page-'.length ) : null; // What: Resumed Page ID Return. Why: Only a `page-` prefixed activeTour ID belongs to this state. How: This strips the `page-` prefix and returns the remaining ID, or null if no matching tour was active.
 
 
 	} );
@@ -515,11 +515,11 @@ function AppRooCom () : React.JSX.Element {
 	const [ actFeaStr, setActFeaStr ] = React.useState( () => { // What: Active Feature String And Setter. Why: Tracks which App Features tutorial is running, kept here since most of these live on Pickers/Settings, not Today. How: This seeds itself from a persisted activeTour on first mount so a reload resumes the tour instead of losing it.
 
 
-		const actTouObj = staAppObj.onboarding.activeTour; // What: Active Tour Object. Why: This is the persisted record of whichever onboarding tour (if any) was mid-progress on last save. How: This is read from the app's own onboarding state and checked below for an "appfeature-" prefixed ID.
+		const actTouObj = staAppObj.onboarding.activeTour; // What: Active Tour Object. Why: This is the persisted record of whichever onboarding tour (if any) was mid-progress on last save. How: This is read from the app's own onboarding state and checked below for an `appfeature-` prefixed ID.
 
 
 
-		return ( actTouObj && typeof actTouObj.id === 'string' && actTouObj.id.startsWith( 'appfeature-' ) ) ? actTouObj.id.slice( 'appfeature-'.length ) : null; // What: Resumed Feature ID Return. Why: Only an "appfeature-" prefixed activeTour ID belongs to this state. How: This strips the "appfeature-" prefix and returns the remaining ID, or null if no matching tour was active.
+		return ( actTouObj && typeof actTouObj.id === 'string' && actTouObj.id.startsWith( 'appfeature-' ) ) ? actTouObj.id.slice( 'appfeature-'.length ) : null; // What: Resumed Feature ID Return. Why: Only an `appfeature-` prefixed activeTour ID belongs to this state. How: This strips the `appfeature-` prefix and returns the remaining ID, or null if no matching tour was active.
 
 
 	} );
