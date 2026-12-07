@@ -941,12 +941,13 @@
 /* #region tabRowDiv */
 
 .tabRowDiv,
-.conRowDiv { /* What: Table Row Div And Conditional Row Div. Why: Each item is a padded row divided from the next. How: This pads it with a faint hairline and rounded corners. */
+.conRowDiv { /* What: Table Row Div And Conditional Row Div. Why: Each item is a padded row divided from the next. How: This pads it with a faint hairline and rounded corners, and eases the fill its state tints it with. */
 
 
 	border-bottom : var( --bor-wid-sma ) solid oklch( from var( --bor-mai-col ) l c h / var( --cdn-pow-002-rec ) ); /* Border Width Small ~= 0.499px, Border Main Color = oklch( 0.91 0.005 240 ), Core-Design-Number to the Power of 2 Reciprocal ~= 0.570 */
 	border-radius : var( --rad-bor-sma );                                                                           /* Radius Border Small ~= 8.304px */
 	padding       : var( --spa-ver-m02 ) var( --spa-hor-m01 );                                                      /* Spacing Vertical Base Minus 2 ~= 8.304px, Spacing Horizontal Base Minus 1 = 11px */
+	transition    : background var( --dur-tra-bas ) var( --mot-sta-eas );                                           /* Duration Transition Base ~= 157.8ms, Motion Standard Easing = ease */
 
 
 }
@@ -962,6 +963,20 @@
 
 
 	background : var( --suc-tin-col ); /* Success Tint Color = oklch( 0.95 0.035 155 ) */
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Table Row Div And Conditional Row Div. Why: Someone who asked for less motion shouldn't see the row's fill fade. How: This applies only when the reduced-motion preference is set. */
+
+
+	.tabRowDiv,
+	.conRowDiv { /* What: Still Table Row Div And Conditional Row Div. Why: The row's fill should simply switch. How: This turns the fill fade off. */
+
+
+		transition : none;
+
+
+	}
 
 
 }
@@ -1521,12 +1536,13 @@
 
 /* #region remRowDiv */
 
-.remRowDiv { /* What: Reminders Row Div. Why: Each reminder is a padded row divided from the next. How: This pads it with a faint hairline and rounded corners. */
+.remRowDiv { /* What: Reminders Row Div. Why: Each reminder is a padded row divided from the next. How: This pads it with a faint hairline and rounded corners, and eases the fill its state tints it with. */
 
 
 	border-bottom : var( --bor-wid-sma ) solid oklch( from var( --bor-mai-col ) l c h / var( --cdn-pow-002-rec ) ); /* Border Width Small ~= 0.499px, Border Main Color = oklch( 0.91 0.005 240 ), Core-Design-Number to the Power of 2 Reciprocal ~= 0.570 */
 	border-radius : var( --rad-bor-sma );                                                                           /* Radius Border Small ~= 8.304px */
 	padding       : var( --spa-ver-m02 ) var( --spa-hor-m01 );                                                      /* Spacing Vertical Base Minus 2 ~= 8.304px, Spacing Horizontal Base Minus 1 = 11px */
+	transition    : background var( --dur-tra-bas ) var( --mot-sta-eas );                                           /* Duration Transition Base ~= 157.8ms, Motion Standard Easing = ease */
 
 
 }
@@ -1548,6 +1564,19 @@
 
 
 	background : var( --acc-tin-col ); /* Accent Tint Color = oklch( 0.95 0.025 250 ) */
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Reminders Row Div. Why: Someone who asked for less motion shouldn't see the row's fill fade. How: This applies only when the reduced-motion preference is set. */
+
+
+	.remRowDiv { /* What: Still Reminders Row Div. Why: The row's fill should simply switch. How: This turns the fill fade off. */
+
+
+		transition : none;
+
+
+	}
 
 
 }
