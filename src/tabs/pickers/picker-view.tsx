@@ -10,6 +10,7 @@ import React     from 'react';                    // What: React. Why: PicVieCom
 import { annStaFun    } from '../../ui/announce.ts';      // What: Announce Status Function. Why: A saved edit needs to tell screen reader users the form's result. How: This is called once the edit saves.
 import { ButBasCom    } from '../../ui/button.tsx';       // What: Button Base Component. Why: The view's action buttons need consistently-styled controls. How: This is rendered for each action button, "Pick One" for one.
 import { durMilFun    } from '../../utils/rhythm.ts';     // What: Duration Millisecond Function. Why: Exit timers must end with the animation they wait on. How: This returns a duration step's length in milliseconds.
+import { firTarFun    } from '../../ui/focus-handoff.ts'; // What: First Target Function. Why: A confirmed pool row delete must name the next row's control, then the add button, as one lookup. How: This is called once in the row's Delete click.
 import { IcoSvgCom    } from '../../ui/icon.tsx';         // What: Icon SVG Component. Why: Buttons and status rows throughout this file need a small recognizable glyph. How: This is rendered wherever an icon is needed, given a name and a size.
 import { InfTipCom    } from '../../ui/info-tip.tsx';     // What: Info Tip Component. Why: Several controls need an explanatory tooltip on hover/focus. How: This wraps the tipped element, such as a row's weight pill, given the tooltip's own label text.
 import { isaTruFun    } from '../../utils/guard.ts';      // What: Is-A Truthy Function. Why: Entries without an item drop out of the Today ID set. How: This filters them so the set holds only real IDs.
@@ -1541,8 +1542,14 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 													kinValStr='danger'
 													sizValStr='sm'
 
-													onClick={ () => { // What: On Click Handler. Why: Confirming a delete starts the row's removal animation. How: This clears the confirm state and marks the row as removing.
+													onClick={ () => { // What: On Click Handler. Why: Confirming a delete starts the row's removal animation, and the focused "Delete" goes with the confirm. How: This asks for focus on the next row's control, clears the confirm state, and marks the row as removing.
 
+
+														const nexIdeStr = picIteArr[ picIteArr.findIndex( ( iteCurObj ) => iteCurObj.id === curIteObj.id ) + 1 ]?.id; // What: Next Identifier String. Why: Focus should land on the row that takes this one's place. How: This reads the ID of the row after this one, undefined for the last row.
+														const nexDelBoo = picIteArr.length - 1 > 2;                                                                    // What: Next Delete Boolean. Why: Once 2 items remain, every row's "Delete" gives way to the explanatory tip, so it cannot hold focus. How: This is true while more than 2 items remain after this delete.
+
+
+														reqFocFun( firTarFun( ...( nexDelBoo ? [ trgMapObj.getFun( `del:${ nexIdeStr }` ) ] : [] ), trgMapObj.getFun( `edi:${ nexIdeStr }` ), trgMapObj.getFun( 'iteAdd' ) ) ); // What: Focus Request Call. Why: Focus would fall to the page once the removed row unmounts. How: This asks for the next row's "Delete" when it will stay, else its "Edit", else the "Add Item" button.
 
 														setConDelStr( null ); // What: Confirm Clear Call. Why: No row stays in its delete-confirm state. How: This resets conDelStr to null.
 
@@ -1884,6 +1891,8 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 
 							<button
+								ref={ trgMapObj.setFun( 'iteAdd' ) }
+
 								className={ cssModObj.iteAddBut }
 
 								data-element-name-hook='iteAddBut'
@@ -1918,7 +1927,15 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 								namValStr={ newIteObj.name }
 								picDatObj={ picDatObj }
 
-								onCanEdiFun={ () => setNewCloStr( 'cancel' ) }
+								onCanEdiFun={ () => { // What: On Cancel Edit Function. Why: "Cancel" discards the new item, and the editor's focused button goes with it. How: This asks for focus on the "Add Item" button, then starts the editor's closing animation as a cancel.
+
+
+									reqFocFun( trgMapObj.getFun( 'iteAdd' ) ); // What: Focus Request Call. Why: Focus would fall to the page once the closed editor unmounts. How: This asks for focus on the "Add Item" button that takes the slot back.
+
+									setNewCloStr( 'cancel' ); // What: Cancel Close Call. Why: A cancelled new item plays its closing animation, then is dropped. How: This sets newCloStr to 'cancel'.
+
+
+								} }
 								onCloEndFun={ () => { // What: On Close End Function. Why: The new-item editor's own close animation must finish before the add is committed or dropped. How: This commits a saved draft, clears the draft state, then opens any editor requested meanwhile.
 
 
@@ -1937,7 +1954,15 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 								onNamChaFun={ ( namValStr ) => patNewFun( { name : namValStr } ) }
 								onNamCmtFun={ ( namValStr ) => patNewFun( { name : namValStr } ) } // What: On Name Commit Function. Why: Leaving the name field commits its final name. How: This writes the committed name into the draft through patNewFun.
 								onPatIteFun={ patNewFun }
-								onSavEdiFun={ () => setNewCloStr( 'save' ) }
+								onSavEdiFun={ () => { // What: On Save Edit Function. Why: "Save" keeps the new item, and the editor's focused button goes with it. How: This asks for focus on the "Add Item" button, then starts the editor's closing animation as a save.
+
+
+									reqFocFun( trgMapObj.getFun( 'iteAdd' ) ); // What: Focus Request Call. Why: Focus would fall to the page once the saved editor unmounts. How: This asks for focus on the "Add Item" button that takes the slot back.
+
+									setNewCloStr( 'save' ); // What: Save Close Call. Why: A saved new item plays its closing animation, then becomes a row. How: This sets newCloStr to 'save'.
+
+
+								} }
 							/> // What: Item Card Component. Why: This is the whole new-item draft editor slot, playing its own closing animation before actually committing or discarding. How: This is passed the draft and its local patch function, commits the draft via cmtNewFun only when newCloStr is 'save', then reopens whatever staEdiFun staged in penEdiRef.
 
 

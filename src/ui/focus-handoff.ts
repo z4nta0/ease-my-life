@@ -20,12 +20,68 @@ import React from 'react'; // What: React. Why: useFocHanFun is built on React's
  * when the focused control unmounts.
  *
  * Sections:
+ *  - Helpers
  *  - Hooks
  *  - Exports
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
 */
+
+
+
+// #region Helpers
+
+// #region firTarFun
+
+/**
+ * firTarFun = First Target Function
+ *
+ * @summary
+ * Combines several candidate controls into one lookup for a focus request.
+ * The lookup tries each candidate in order and returns the first one that is
+ * mounted and not disabled, or null when none is, so a closing control can
+ * name its first choice and the fallbacks behind it (the next row's button,
+ * then the section's add button).
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param ...canFunArr - Candidate Function Array: The lookups to try, most
+ *                       wanted first, each returning a control or null.
+ *
+ * @returns A lookup returning the first usable candidate, or null.
+ *
+ * @example
+ * ```ts
+ * firTarFun(getNexFun, getAddFun) // => () => HTMLElement | null
+ * ```
+ *
+*/
+
+const firTarFun = ( ...canFunArr : Array< () => HTMLElement | null > ) : ( () => HTMLElement | null ) => () => { // What: First Target Function. Why: See the doc comment just above. How: This returns a lookup that walks the candidates in order and stops at the first mounted, enabled control.
+
+
+	for ( const canFunVal of canFunArr ) { // What: Candidate Loop. Why: Each candidate is tried in order of preference. How: This visits each lookup in canFunArr.
+
+
+		const canEleObj = canFunVal(); // What: Candidate Element Object. Why: The usability check below needs the control itself. How: This calls the lookup, which gives null while its control is unmounted.
+
+
+		if ( canEleObj && !canEleObj.matches( ':disabled' ) ) return canEleObj; // What: Usable Candidate Guard. Why: A disabled control cannot take focus, so the next choice must be tried. How: This returns the first control that is mounted and not disabled.
+
+
+	}
+
+
+
+	return null; // What: No Candidate Return. Why: A request with nothing usable should simply find nothing. How: This returns null when every candidate was missing or disabled.
+
+
+};
+
+// #endregion firTarFun
+
+// #endregion Helpers
 
 
 
@@ -173,7 +229,7 @@ function useTrgMapFun () : TrgMapTyp {
 
 // #region Exports
 
-export { useFocHanFun, useTrgMapFun }; // What: Named Exports. Why: Closing controls across the app share this handoff. How: This exports useFocHanFun and useTrgMapFun by name.
+export { firTarFun, useFocHanFun, useTrgMapFun }; // What: Named Exports. Why: Closing controls across the app share this handoff. How: This exports firTarFun, useFocHanFun, and useTrgMapFun by name.
 
 // #endregion Exports
 

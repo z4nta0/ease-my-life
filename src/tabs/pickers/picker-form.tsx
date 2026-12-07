@@ -15,6 +15,7 @@ import { ColDisCom    } from '../../ui/collapse.tsx';             // What: Colla
 import { conDraFun    } from '../../ui/conditional-controls.tsx'; // What: Conditional Draft Function. Why: Starting a new inline conditional needs a sensible starting draft shape. How: This builds the initial draft at mount and again whenever the user opens the "Add New Conditional" pill, seeded from the picker's own name.
 import { durMilFun    } from '../../utils/rhythm.ts';             // What: Duration Millisecond Function. Why: Timers that wait on a CSS animation must end with it. How: This returns a duration step's length in milliseconds, matching the stylesheet's own --dur-* tokens.
 import { emlTouObj    } from '../../state/tour-bus.ts';           // What: Ease-My-Life Tour Object. Why: A new draft item's tour prefill needs the shared tour bus's current value synchronously, not through React state. How: This is read via emlTouObj.get() when staging a new draft item's tour prefill.
+import { firTarFun    } from '../../ui/focus-handoff.ts';         // What: First Target Function. Why: A confirmed pool row delete must name the next row's control, then the add button, as one lookup. How: This is called once in the row's Delete click.
 import { IcoSvgCom    } from '../../ui/icon.tsx';                 // What: Icon SVG Component. Why: Buttons and status rows throughout this file need a small recognizable glyph. How: This is rendered wherever an icon is needed, given a name and a size.
 import { InfTipCom    } from '../../ui/info-tip.tsx';             // What: Info Tip Component. Why: A pool row's Delete must explain why it is unavailable once the pool is at its 2-item floor. How: This wraps that row's trash glyph with the requirement as its tip.
 import { IteCarCom    } from './item-card.tsx';                   // What: Item Card Component. Why: Adding or editing a pool item opens the shared item card, holding the same weight/ease editor the Today tab uses. How: This is rendered below the pool list, wired to the local draft-item actions.
@@ -2183,8 +2184,15 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 															kinValStr='danger'
 															sizValStr='sm'
 
-															onClick={ () => { // What: On Click Handler. Why: Confirming a delete starts the row's removal animation. How: This clears the confirm state and marks the row as removing.
+															onClick={ () => { // What: On Click Handler. Why: Confirming a delete starts the row's removal animation, and the focused "Delete" goes with the confirm. How: This asks for focus on the next row's control, clears the confirm state, and marks the row as removing.
 
+
+																const comRowArr = pooIteArr.filter( ( iteCurObj ) => iteCurObj.id !== actNewStr ); // What: Committed Row Array. Why: The next row is the one after this row among the rows drawn. How: This lists the committed items, the same list the rows are drawn from.
+																const nexIdeStr = comRowArr[ comRowArr.findIndex( ( iteCurObj ) => iteCurObj.id === curIteObj.id ) + 1 ]?.id; // What: Next Identifier String. Why: Focus should land on the row that takes this one's place. How: This reads the ID of the row after this one, undefined for the last row.
+																const nexDelBoo = comRowArr.length - 1 > 2; // What: Next Delete Boolean. Why: Once 2 items remain, every row's "Delete" gives way to the explanatory tip, so it cannot hold focus. How: This is true while more than 2 items remain after this delete.
+
+
+																reqFocFun( firTarFun( ...( nexDelBoo ? [ trgMapObj.getFun( `del:${ nexIdeStr }` ) ] : [] ), trgMapObj.getFun( `edi:${ nexIdeStr }` ), trgMapObj.getFun( 'iteAdd' ) ) ); // What: Focus Request Call. Why: Focus would fall to the page once the removed row unmounts. How: This asks for the next row's "Delete" when it will stay, else its "Edit", else the "Add Item" button.
 
 																setConDelStr( null ); // What: Confirm Clear Call. Why: No row stays in its delete-confirm state. How: This resets conDelStr to null.
 
@@ -2224,6 +2232,8 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 
 													<button
+														ref={ trgMapObj.setFun( `edi:${ curIteObj.id }` ) }
+
 														className={ cssModObj.pooEdiBut }
 
 														type='button'
@@ -2348,7 +2358,15 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 											picDatObj={ draPicObj }
 											picIteArr={ pooIteArr }
 
-											onCanEdiFun={ () => setEdiCloBoo( true ) } // What: On Cancel Edit Function. Why: "Cancel" only has to close the editor, since closing drops its draft. How: This starts the editor's closing animation.
+											onCanEdiFun={ () => { // What: On Cancel Edit Function. Why: "Cancel" only has to close the editor, since closing drops its draft, and the editor's focused button goes with it. How: This asks for focus on the item's own "Edit" button, then starts the editor's closing animation.
+
+
+												reqFocFun( trgMapObj.getFun( `edi:${ ediLivObj.id }` ) ); // What: Focus Request Call. Why: Focus would fall to the page once the closed editor unmounts. How: This asks for focus on the "Edit" button that opened the editor.
+
+												setEdiCloBoo( true ); // What: Start Closing Call. Why: A cancelled editor has nothing left to show. How: This flips ediCloBoo, which plays the closing animation.
+
+
+											} }
 											onCloEndFun={ () => { // What: On Close End Function. Why: The draft item editor's own close animation must finish before its state clears. How: This clears the closing and open flags, then opens any editor requested meanwhile.
 
 
@@ -2366,6 +2384,8 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 
 												cmtDraFun(); // What: Commit Draft Call. Why: The draft's edits only reach the pool item on "Save". How: This calls cmtDraFun.
+
+												reqFocFun( trgMapObj.getFun( `edi:${ ediLivObj.id }` ) ); // What: Focus Request Call. Why: Focus would fall to the page once the saved editor unmounts. How: This asks for focus on the "Edit" button that opened the editor.
 
 												setEdiCloBoo( true ); // What: Start Closing Call. Why: A saved editor has nothing left to show. How: This flips ediCloBoo, which plays the closing animation.
 
@@ -2388,6 +2408,8 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 
 									<button
+										ref={ trgMapObj.setFun( 'iteAdd' ) }
+
 										className={ cssModObj.iteAddBut }
 
 										data-element-name-hook='iteAddBut'
@@ -2422,7 +2444,15 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 										picDatObj={ draPicObj }
 										picIteArr={ pooIteArr }
 
-										onCanEdiFun={ () => setActCloStr( 'cancel' ) }
+										onCanEdiFun={ () => { // What: On Cancel Edit Function. Why: "Cancel" discards the new item, and the editor's focused button goes with it. How: This asks for focus on the "Add Item" button, then starts the editor's closing animation as a cancel.
+
+
+											reqFocFun( trgMapObj.getFun( 'iteAdd' ) ); // What: Focus Request Call. Why: Focus would fall to the page once the closed editor unmounts. How: This asks for focus on the "Add Item" button that takes the slot back.
+
+											setActCloStr( 'cancel' ); // What: Cancel Close Call. Why: A cancelled new item plays its closing animation, then is dropped. How: This sets actCloStr to 'cancel'.
+
+
+										} }
 										onCloEndFun={ () => { // What: On Close End Function. Why: The new draft item's own close animation must finish before the add is kept or dropped. How: This keeps or discards the draft, clears the add state, then opens any editor requested meanwhile.
 
 
@@ -2446,7 +2476,15 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 										onNamChaFun={ ( namValStr ) => draActObj.updIteFun( newIteObj.id, { name : namValStr } ) }
 										onNamCmtFun={ ( namValStr ) => draActObj.renIteFun( newIteObj.id, namValStr ) } // What: On Name Commit Function. Why: Leaving the name field commits a tidied name. How: This renames the draft item to the trimmed name.
 										onPatIteFun={ ( patIteObj ) => draActObj.updIteFun( newIteObj.id, patIteObj ) } // What: On Patch Item Function. Why: A brand-new pool item is still unsaved, since "Cancel" removes it from the pool, so its edits can go straight onto it. How: This merges each change into the new item through the pool's own updIteFun.
-										onSavEdiFun={ () => setActCloStr( 'save' ) }
+										onSavEdiFun={ () => { // What: On Save Edit Function. Why: "Save" keeps the new item, and the editor's focused button goes with it. How: This asks for focus on the "Add Item" button, then starts the editor's closing animation as a save.
+
+
+											reqFocFun( trgMapObj.getFun( 'iteAdd' ) ); // What: Focus Request Call. Why: Focus would fall to the page once the saved editor unmounts. How: This asks for focus on the "Add Item" button that takes the slot back.
+
+											setActCloStr( 'save' ); // What: Save Close Call. Why: A saved new item plays its closing animation, then becomes a row. How: This sets actCloStr to 'save'.
+
+
+										} }
 									/> // What: Item Card Component. Why: This is the whole new-item draft editor slot, playing its own closing animation before actually keeping or discarding it. How: This is passed the new pool item and the pool-bound handlers, flags the row for its own insert animation only when actCloStr is 'save', otherwise removes it, then reopens whatever staDraFun staged in penEdiRef.
 
 
