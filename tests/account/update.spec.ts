@@ -159,6 +159,8 @@ async function holAddFun ( curPagObj : Page, holNamStr : string, holDatStr : str
 
 	await waiStaFun( curPagObj, ( staAppObj ) => staAppObj.holidays.custom.some( ( holCusObj ) => holCusObj.name === holNamStr ), 'the holiday saved on the device' ); // What: Holiday Save Wait. Why: The change has to be saved and waiting. How: This waits for the holiday in storage.
 
+	await curPagObj.evaluate( () => ( document.activeElement as HTMLElement ).blur() ); // What: Field Blur Call. Why: The form leaves focus in the empty holiday name field, and the app holds a reload while a text field has focus, which a person has moved off before hiding the app. How: This blurs the focused element, so the hidden app can reload. // What: Type Assertion Note. Why: activeElement types as Element, which has no blur. How: Every element that can hold focus in this app is an HTMLElement.
+
 
 }
 
