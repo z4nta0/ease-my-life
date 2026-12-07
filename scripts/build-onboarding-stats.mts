@@ -570,7 +570,7 @@ import type { RawStaTyp } from './onboarding-seed-data.ts'; // What: Raw Stats T
  * hand-edit. Regenerate with \`node scripts/build-onboarding-stats.mts\`
  * whenever src/state/onboarding-seed-data.ts changes, or rewrite the
  * existing data in the script's current template with \`--reformat\`; see
- * that script for why this data is precomputed and stored as day-offsets
+ * that script for why this data is precomputed and stored as day offsets
  * rather than absolute dates.
  *
  * Sections:
