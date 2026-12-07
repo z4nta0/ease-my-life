@@ -108,14 +108,6 @@
 
 
 }
-.theRowDiv--custom[data-option-select-active] { /* What: Selected Theme Row Div Custom. Why: A selected custom row should drop its dashed frame for the same solid one the presets get. How: This makes its frame solid in the text color. */
-
-
-	border-color : var( --tex-mai-col ); /* Text Main Color = oklch( 0.17 0.012 250 ) */
-	border-style : solid;
-
-
-}
 .theRowDiv + .theRowDiv { /* What: Theme Row Div Following. Why: Stacked rows need a little space between them. How: This adds top margin to every row after the first. */
 
 

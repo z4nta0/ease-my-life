@@ -501,11 +501,10 @@
 
 
 }
-.groChiBut--new[data-chip-select-active] { /* What: Open Group Chip Button New. Why: While its name field is open, the chip reads as chosen. How: This solidifies it in the accent. */
+.groChiBut--new[data-chip-select-active] { /* What: Open Group Chip Button New. Why: While its name field is open, the chip reads as chosen. How: This colors its text in the accent and keeps its dashed border. */
 
 
-	border-style : solid;
-	color        : var( --acc-mai-col ); /* Accent Main Color = oklch( 0.5 0.14 250 ) */
+	color : var( --acc-mai-col ); /* Accent Main Color = oklch( 0.5 0.14 250 ) */
 
 
 }

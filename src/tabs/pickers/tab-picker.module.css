@@ -520,12 +520,11 @@
 
 }
 .picAddBut[data-tab-select-active],
-.picAddSpa[data-tab-select-active] { /* What: Selected Picker Add Button And Span. Why: While the create form is open, its tab reads as selected. How: This solidifies the border and fills it in the soft accent. */
+.picAddSpa[data-tab-select-active] { /* What: Selected Picker Add Button And Span. Why: While the create form is open, its tab reads as selected. How: This colors the border and text and fills it in the soft accent, keeping its dashed border style. */
 
 
 	background   : var( --acc-tin-col ); /* Accent Tint Color = oklch( 0.95 0.025 250 ) */
 	border-color : var( --acc-mai-col ); /* Accent Main Color = oklch( 0.5 0.14 250 ) */
-	border-style : solid;
 	color        : var( --acc-mai-col ); /* Accent Main Color = oklch( 0.5 0.14 250 ) */
 
 
