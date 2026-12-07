@@ -4990,7 +4990,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 								<b className={ cssModObj.onbTitBol }>There are no items to display</b>{ /* What: Onboarding Title Bold Element. Why: This is the card's own fixed heading. How: This renders the literal phrase directly. */ }
 
-								<p className={ cssModObj.onbTexPar }>You either have no pickers that are set to run with the auto-generator, or you do have pickers set to run with the auto-generator but they are not set to run on this day.</p>{ /* What: Onboarding Text Paragraph Element. Why: The user needs to understand exactly why nothing shows up today. How: This renders a fixed explanatory sentence. */ }
+								<p className={ cssModObj.onbTexPar }>You either have no pickers that are set to run with the auto-generator, or you do have pickers set to run with the auto-generator, but they are not set to run on this day.</p>{ /* What: Onboarding Text Paragraph Element. Why: The user needs to understand exactly why nothing shows up today. How: This renders a fixed explanatory sentence. */ }
 
 								<p className={ cssModObj.onbTexPar }>{ /* What: Onboarding Text Paragraph Element. Why: The user still needs an actual path forward, not just an explanation. How: This renders 2 inline tab-switch buttons inside a fixed sentence. */ }
 									You can either change your pickers’ settings in the <button
