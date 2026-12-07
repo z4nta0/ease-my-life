@@ -984,14 +984,79 @@
 
 
 
-.raiScrDiv { /* What: Rail Scrim Div. Why: An open drawer dims the content behind it, and only exists on a small screen. How: This covers the viewport with a translucent layer below the drawer, hidden until the narrow-screen query shows it. */
+.raiScrDiv { /* What: Rail Scrim Div. Why: An open drawer dims the content behind it, and only exists on a small screen. How: This covers the viewport with a translucent layer below the drawer, hidden until the narrow-screen query shows it, and fades it in as the drawer opens. */
 
 
+	animation  : raiScrDivOpenFadeIn var( --dur-ani-p02 ) var( --mot-dec-eas ) both;     /* Duration Animation Base Plus 2 ~= 277.0ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
 	background : oklch( from var( --tex-mai-col ) l c h / var( --cdn-pow-004-rec ) ); /* Text Main Color = oklch( 0.17 0.012 250 ), Core-Design-Number to the Power of 4 Reciprocal ~= 0.325 */
 	display    : none;
 	inset      : 0;
 	position   : fixed;
 	z-index    : 17;                                                                  /* What: Scrim Stack Level. Why: The scrim has to dim the tab bars at 15, but not the drawer at 18. How: 17 sits between them. */
+
+
+}
+.raiScrDiv[data-scrim-closing-active] { /* What: Closing Rail Scrim Div. Why: Once the drawer closes, the scrim fades out on the accelerating curve before it leaves the page, and shouldn't catch a tap meanwhile. How: This swaps in the fade-out and stops it taking pointer events. */
+
+
+	animation      : raiScrDivCloseFadeOut var( --dur-ani-p02 ) var( --mot-acc-eas ) both; /* Duration Animation Base Plus 2 ~= 277.0ms, Motion Accelerate Easing = cubic-bezier( .4, 0, 1, 1 ) */
+	pointer-events : none;
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Rail Scrim Div. Why: Someone who asked for less motion shouldn't see the scrim fade, though the page waits on its end event to drop it. How: This applies only when the reduced-motion preference is set. */
+
+
+	.raiScrDiv,
+	.raiScrDiv[data-scrim-closing-active] { /* What: Still Rail Scrim Div. Why: The scrim should appear and leave at once. How: This shortens both fades to .01ms, so the end event still fires. */
+
+
+		animation-duration : .01ms;
+
+
+	}
+
+
+}
+@keyframes raiScrDivOpenFadeIn { /* What: Rail Scrim Div Open Fade In Keyframes. Why: The scrim should dim the page in rather than snap on. How: This fades it in from nothing. */
+
+
+	from {
+
+
+		opacity : 0;
+
+
+	}
+
+	to {
+
+
+		opacity : 1;
+
+
+	}
+
+
+}
+@keyframes raiScrDivCloseFadeOut { /* What: Rail Scrim Div Close Fade Out Keyframes. Why: The scrim should lift off the page rather than snap away. How: This fades it out to nothing. */
+
+
+	from {
+
+
+		opacity : 1;
+
+
+	}
+
+	to {
+
+
+		opacity : 0;
+
+
+	}
 
 
 }

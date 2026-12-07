@@ -111,6 +111,41 @@ test( 'the tab bar moves to the side', async ( { page : curPagObj } ) => { // Wh
 
 
 
+test( 'the narrow rail drawer holds the page, closes on Escape or a tap on its scrim, and returns focus to its handle', async ( { page : curPagObj } ) => { // What: Rail Drawer Test. Why: At 720px and below the side rail is a modal layer that dims the page. How: This opens the drawer at a phone width and checks the inert main area, Escape, the scrim, and where focus lands.
+
+
+	const handleLoc = curPagObj.locator( '[data-element-name-hook~="raiHanBut"]' ).first(); // What: Handle Locator. Why: The drawer opens and closes from its handle, and focus returns there. How: This finds the real bar's handle.
+	const mainLoc   = curPagObj.locator( '[data-element-name-hook~="appConMai"]' );          // What: Main Locator. Why: The main area is what the open drawer makes inert. How: This finds it.
+
+
+	await curPagObj.setViewportSize( { height : 812, width : 375 } ); // What: Phone Viewport Call. Why: The drawer only exists at 720px wide and below. How: This resizes the page to a phone.
+
+	await curPagObj.locator( '[data-element-name-hook~="segConDiv"][aria-label="Tab bar placement"]' ).getByRole( 'button', { exact : true, name : 'Side' } ).click(); // What: Side Click Call. Why: The drawer is the side placement at a phone width. How: This clicks "Side".
+
+
+	await handleLoc.click(); // What: Drawer Open Call. Why: This is the layer under test. How: This presses the handle.
+
+	await expect( mainLoc, 'main area while the drawer is open' ).toHaveAttribute( 'inert', '' ); // What: Main Inert Assertion. Why: An open drawer holds the visitor in itself. How: This expects the main area inert.
+
+
+	await curPagObj.keyboard.press( 'Escape' ); // What: Escape Press Call. Why: Escape closes any layer. How: This presses it.
+
+	await expect( mainLoc, 'main area after Escape' ).not.toHaveAttribute( 'inert', '' ); // What: Main Live Assertion. Why: Closing the drawer gives the page back. How: This expects the main area no longer inert.
+	await expect( handleLoc, 'handle after Escape' ).toBeFocused();                      // What: Handle Focus Assertion. Why: Focus must come back to the control that opened the drawer. How: This expects the handle focused.
+	await expect( curPagObj.locator( '[data-element-name-hook~="appTabNav"]' ).first(), 'rail after Escape' ).not.toHaveAttribute( 'data-rail-open-active', '' ); // What: Rail Closed Assertion. Why: Escape closes the drawer itself. How: This expects the rail no longer open.
+
+
+	await handleLoc.click(); // What: Drawer Reopen Call. Why: The scrim is checked on its own opening. How: This presses the handle again.
+
+	await curPagObj.locator( 'div[aria-hidden="true"][class*="raiScrDiv"]' ).click( { position : { x : 340, y : 400 } } ); // What: Scrim Tap Call. Why: A tap on the dimmed area closes the drawer. How: This clicks the scrim's right edge, clear of the drawer that covers its left side.
+
+	await expect( handleLoc, 'handle after the scrim tap' ).toBeFocused(); // What: Scrim Focus Assertion. Why: Focus returns to the handle on this close too. How: This expects the handle focused.
+
+
+} );
+
+
+
 test( 'the Daily Generator switch and run time save', async ( { page : curPagObj } ) => { // What: Daily Generator Test. Why: Both generator settings must save. How: This changes the time, then the switch, waiting for IndexedDB to hold each.
 
 

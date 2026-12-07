@@ -263,6 +263,32 @@ const REA_STA_ARR : StaRcdTyp[] = [ // What: Reachable State Array. Why: A pop-u
 		actFun : async ( curPagObj ) => { await curPagObj.getByRole( 'button', { exact : true, name : 'Contact Support' } ).click(); } // What: Support Form Action Function. Why: The state shows the support form open. How: This presses the "Contact Support" button.
 
 
+	},
+
+	{ // What: Rail Drawer Phone State. Why: With the side placement at 720px and below, the open rail is a drawer that dims the page and holds the visitor in it. How: This opens Settings at 375px, moves the tab bar to the side, and opens the drawer with its handle.
+
+
+		fixBoo : true,
+		heiNum : 812,
+		ideStr : 'rail-drawer-phone',
+		tabStr : 'settings',
+		widNum : 375,
+
+		actFun : async ( curPagObj ) => { // What: Rail Drawer Action Function. Why: The state shows the drawer open over a tab. How: This picks the side placement, waits for it to apply, and presses the handle.
+
+
+			await curPagObj.locator( '[data-element-name-hook~="segConDiv"][aria-label="Tab bar placement"]' ).getByRole( 'button', { exact : true, name : 'Side' } ).click(); // What: Side Placement Click. Why: The drawer only exists in the side placement. How: This presses "Side" in the placement control.
+
+			await curPagObj.locator( '[data-placement="side"]' ).waitFor(); // What: Placement Wait. Why: The handle only shows once the side layout has applied. How: This waits for the app root's placement attribute.
+
+			await curPagObj.locator( '[data-element-name-hook~="raiHanBut"]' ).first().click(); // What: Handle Click. Why: The handle opens the drawer. How: This presses the first handle, the real bar's.
+
+			await curPagObj.locator( '[data-element-name-hook~="appConMai"][inert]' ).waitFor(); // What: Drawer Open Wait. Why: The checks read the page once the drawer holds the layer. How: This waits for the main area to turn inert.
+
+
+		}
+
+
 	}
 
 

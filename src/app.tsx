@@ -25,6 +25,7 @@ import { TabTodCom    } from './tabs/today/tab-today.tsx';       // What: Tab To
 import { UpdNotCom    } from './ui/update-note.tsx';             // What: Update Note Component. Why: A new version waiting on work still under way is offered at the top of the open tab. How: This renders the note inside the main area.
 import { useAppStaFun } from './state/store.ts';                 // What: Use App State Function. Why: This is the entire state layer, the app's persisted state and the actions that mutate it. How: This is called once, seeded with a clean non-persisted state during the onboarding demo, otherwise loading the real persisted state.
 import { useEmlTouFun } from './state/tour-bus.ts';              // What: Use Ease-My-Life Tour Function. Why: The Welcome Tour needs to auto-open/close the rail while running, outside the user's own manual toggling. How: This is called once to subscribe to the shared tour event bus.
+import { useEscCanFun } from './ui/escape-cancel.ts';            // What: Use Escape Cancel Function. Why: The open rail drawer closes on Escape like every other layer. How: This registers the close handler on the shared escape stack.
 import { useRaiFocFun } from './ui/rail-focus.ts';               // What: Use Rail Focus Function. Why: A keyboard-focused pill at a rail's edge would stay half clipped. How: This is called once below to keep focused rail controls in view.
 import { useRaiWheFun } from './ui/rail-wheel.ts';               // What: Use Rail Wheel Function. Why: The pill rails scroll sideways, which a mouse wheel can't do on its own. How: This is called once in AppRooCom.
 import { useSynRunFun } from './state/sync-run.ts';              // What: Use Sync Run Function. Why: Paid sync runs from the app root, beside the state it syncs. How: This is called once, after useAppStaFun.
@@ -309,6 +310,8 @@ function TabBarCom ( { actIdeStr, className = '', onChange, onTogRaiFun, raiOpeB
 
 						<span className={ cssModObj.worEasSpa }>Ease</span>{ /* What: Wordmark Ease Span Element. Why: This is the wordmark's first line of text. How: This renders the literal word "Ease" on its own line. */ }
 
+						{ ' ' }{ /* What: Wordmark Space Text. Why: The two stacked lines read as "Ease My Life" to anything that joins the visible text, and an accessible name must contain that text. How: This renders a space that takes no room, since the lines sit in a flex column that ignores whitespace between its items. */ }
+
 						<span className={ cssModObj.worLifSpa }>My Life</span>{ /* What: Wordmark Life Span Element. Why: This is the wordmark's second line of text. How: This renders the literal words "My Life" on their own line. */ }
 
 
@@ -545,6 +548,71 @@ function AppRooCom () : React.JSX.Element {
 
 
 
+	// #region Rail Drawer Layer
+
+	const [ draLayBoo, setDraLayBoo ] = React.useState( false ); // What: Drawer Layer Boolean And Setter. Why: The rail is only a dimming drawer at 720px wide and below in the side placement, and the keyboard and inert behavior below belong to that layer alone. How: This holds whether the scrim is drawn, measured by the effect below.
+	const [ scrMouBoo, setScrMouBoo ] = React.useState( false ); // What: Scrim Mounted Boolean And Setter. Why: The scrim has to stay in the page while it fades out after the drawer closes. How: This turns true as the drawer opens and false once the fade-out ends.
+
+	const scrEleRef = React.useRef< HTMLDivElement | null >( null ); // What: Scrim Element Reference. Why: The effect below reads whether the scrim is drawn, and so whether the rail is acting as a drawer. How: This is attached to the scrim.
+
+	const modLayBoo = raiOpeBoo && draLayBoo && onbEveObj.touPhaStr !== 'tour'; // What: Modal Layer Boolean. Why: An open drawer dims the page and holds the visitor in it, but a running tour opens the rail itself and drives it. How: This is true while the drawer is open as a layer and no tour is running.
+
+
+
+	React.useEffect( () => { // What: Drawer Measure Effect. Why: Whether the scrim is drawn depends on the app's width and the tab placement, which a resize can change while the drawer is open. How: This reads the scrim's display now and again on every resize while the drawer is open.
+
+
+		const meaDraFun = () => setDraLayBoo( !!scrEleRef.current && getComputedStyle( scrEleRef.current ).display !== 'none' ); // What: Measure Drawer Function. Why: Both the first run and each resize need the same reading. How: This sets draLayBoo to whether the scrim, when mounted, is drawn.
+
+
+		meaDraFun(); // What: First Measure Call. Why: The drawer's state is known as soon as it opens or closes. How: This takes a reading now.
+
+
+
+		if ( !raiOpeBoo ) return; // What: Closed Drawer Guard. Why: Only an open drawer can be resized into or out of its layer. How: This skips the resize listener while the rail is closed.
+
+
+
+		window.addEventListener( 'resize', meaDraFun ); // What: Resize Listener Add Call. Why: Widening the window turns the drawer into an ordinary rail. How: This measures again on every resize.
+
+
+		return () => window.removeEventListener( 'resize', meaDraFun ); // What: Resize Listener Cleanup. Why: A closed drawer needs no listener. How: This removes it.
+
+
+	}, [ raiOpeBoo, staAppObj.appearance.tabPlacement ] ); // What: Effect Dependency Array. Why: This must measure again whenever the rail opens or closes or the placement changes. How: raiOpeBoo and the placement are the two values the scrim's display follows.
+
+
+
+	React.useEffect( () => { // What: Scrim Mount Effect. Why: The scrim has to exist while the drawer is open and until its fade-out has played. How: This mounts it as the rail opens, and drops it at once when it isn't drawn.
+
+
+		if ( raiOpeBoo ) setScrMouBoo( true ); // What: Open Branch. Why: An open rail always has its scrim in the page. How: This mounts it.
+
+		else if ( !draLayBoo ) setScrMouBoo( false ); // What: Undrawn Branch. Why: A scrim that isn't drawn plays no fade-out to wait for. How: This unmounts it at once.
+
+
+	}, [ raiOpeBoo, draLayBoo ] ); // What: Effect Dependency Array. Why: This must check again whenever the rail opens or closes or the scrim's drawn state is measured. How: raiOpeBoo and draLayBoo are the two values it reads.
+
+
+
+	const cloRaiFun = () => { // What: Close Rail Function. Why: Escape and a tap on the scrim both close the drawer, and focus has to come back to the handle that opened it. How: This closes the rail, then focuses its handle.
+
+
+		setRaiOpeBoo( false ); // What: Rail Close Call. Why: The drawer closes. How: This resets raiOpeBoo to false.
+
+		document.querySelector< HTMLElement >( '[data-element-name-hook~="raiHanBut"]' )?.focus(); // What: Handle Focus Call. Why: The visitor should land where the drawer was opened from instead of on the page. How: This focuses the rail's handle, found by its hook, the first one in the page being the real bar's.
+
+
+	};
+
+
+
+	useEscCanFun( modLayBoo, cloRaiFun ); // What: Use Escape Cancel Function Call. Why: Escape should close the open drawer layer, as it closes any other modal layer. How: This registers cloRaiFun on the escape stack while modLayBoo is true.
+
+	// #endregion Rail Drawer Layer
+
+
+
 	const maiEleRef = React.useRef< HTMLElement | null >( null ); // What: Main Element Reference. Why: selTabFun resets the shared main scroller's position on tab switch, and the skip link moves focus to it. How: This is attached to main's own ref prop below.
 
 
@@ -760,15 +828,20 @@ function AppRooCom () : React.JSX.Element {
 
 
 
-			{ raiOpeBoo && ( // What: Rail Scrim Visibility Check. Why: A dimming scrim behind the rail should only exist while the rail is actually open. How: This renders the scrim only while raiOpeBoo is true, otherwise nothing.
+			{ ( raiOpeBoo || scrMouBoo ) && ( // What: Rail Scrim Visibility Check. Why: A dimming scrim behind the rail should exist while the rail is open and until its fade-out has played. How: This renders the scrim while raiOpeBoo or scrMouBoo is true, otherwise nothing.
 
 
 				<div
+					ref={ scrEleRef }
+
 					className={ cssModObj.raiScrDiv }
+
+					data-scrim-closing-active={ !raiOpeBoo || undefined } // What: Scrim Closing Active Attribute. Why: Once the rail has closed, the scrim fades out instead of fading in. How: This sets the presence-only attribute while raiOpeBoo is false.
 
 					aria-hidden='true'
 
-					onClick={ () => setRaiOpeBoo( false ) }
+					onAnimationEnd={ () => { if ( !raiOpeBoo ) setScrMouBoo( false ); } } // What: Scrim Animation End Handler. Why: The scrim can only leave the page once its fade-out has played. How: This unmounts it when an animation ends while the rail is closed.
+					onClick={ cloRaiFun }
 				/> // What: Rail Scrim Div Element. Why: A tap on the dimmed area outside an open rail drawer should close it. How: This renders a full-screen overlay that closes the rail when clicked, drawn only in the side placement when the app is 720px wide or less, and hidden from screen readers since it's purely a visual/interaction affordance.
 
 
@@ -785,6 +858,8 @@ function AppRooCom () : React.JSX.Element {
 
 				data-element-name-hook='appConMai'
 				data-tab-today-active={ actIdeStr === 'today' || undefined } // What: Tab Today Active Attribute. Why: The Today tab runs edge to edge in the bottom (below 880px) and top placements, so the main area drops its base side padding while it shows. How: This sets the presence-only attribute while actIdeStr is 'today' and removes it otherwise.
+
+				inert={ modLayBoo || undefined } // What: Main Inert Attribute. Why: An open drawer layer holds the visitor in itself, so the content behind its dimmed scrim can't take focus or be read. How: This sets the boolean attribute while modLayBoo is true and removes it otherwise.
 
 				tabIndex={ -1 } // What: Main Tab Index. Why: The skip link moves focus here, but the main area isn't a control. How: A tabIndex of -1 lets it take focus without joining the Tab order.
 			>{ /* What: App Content Main Element. Why: This is the single shared scroll container for whichever tab is currently active, and the skip link's target. How: This renders the update note, then the Today tab directly or every other tab inside a shared maiInnDiv wrapper, based on actIdeStr. Its ID is kept plain as the skip link's target, and its data-element-name-hook is read by the tours, help mode, layout, scroll, and drag-to-reorder code, the support form, and the test suites. */ }
