@@ -2927,7 +2927,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 				skipHolidays    : !!picArgObj.skipHolidays,                                       // What: Skip Holidays. Why: The generator must know whether this picker sits out public holidays. How: This coerces picArgObj.skipHolidays to a real boolean.
 				threshold       : 100,                                                            // What: Threshold. Why: Every new picker starts with the standard full-charge threshold. How: This is 100.
 
-				daysOfWeek : CAD_NAM_OBJ.enfWeeFun({ // What: Daily-Generator Schedule. Why: Which weekdays this picker may run on must be resolved before the generator can use it. How: This calls CAD_NAM_OBJ.enfWeeFun over norCadObj plus an explicit daysOfWeek, defaulting to every day.
+				daysOfWeek : CAD_NAM_OBJ.enfWeeFun({ // What: Daily Generator Schedule. Why: Which weekdays this picker may run on must be resolved before the generator can use it. How: This calls CAD_NAM_OBJ.enfWeeFun over norCadObj plus an explicit daysOfWeek, defaulting to every day.
 
 
 					...norCadObj, // What: Normalized Cadence Spread. Why: enfWeeFun needs the picker's own resolved cadence and anchor to force a weekly picker's anchor day into its days. How: This spreads norCadObj before the daysOfWeek override below.
@@ -2996,7 +2996,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 					...curStaObj, // What: Current State Spread. Why: Every field this action doesn't touch must carry over unchanged. How: This spreads curStaObj before the overrides below.
 
 					conditionals : madConObj ? [ ...( curStaObj.conditionals || [] ), madConObj ] : ( curStaObj.conditionals || [] ), // What: Conditionals. Why: A freshly-made inline conditional must be saved alongside the picker that uses it. How: This appends madConObj when there is one, else keeps the existing list.
-					daily        : { ...curStaObj.daily, pickerIds : nexPiiArr },                                                     // What: Daily. Why: The picker's own daily-generator membership must be updated. How: This spreads curStaObj.daily with pickerIds replaced by nexPiiArr.
+					daily        : { ...curStaObj.daily, pickerIds : nexPiiArr },                                                     // What: Daily. Why: The picker's own Daily Generator membership must be updated. How: This spreads curStaObj.daily with pickerIds replaced by nexPiiArr.
 
 					items : picArgObj.replaceId // What: Items Replace-Or-Append. Why: On a replace, the picker's own old items are dropped wholesale and rebuilt from this run's own payload, not merged with whatever was there before. How: This drops picArgObj.replaceId's own old items then appends newIteArr, or simply appends newIteArr when there's no picArgObj.replaceId.
 						? [ ...curStaObj.items.filter( ( curIteObj ) => curIteObj.pickerId !== picArgObj.replaceId ), ...newIteArr ] // What: Replace Items Branch. Why: A replace rebuilds the picker's items from scratch. How: This drops the old picker's items, then appends the new ones.
@@ -3293,7 +3293,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 				name            : finNamStr,                                                      // What: Name. Why: The committed name must be tidied and de-duplicated. How: This is finNamStr.
 				skipHolidays    : !!picArgObj.skipHolidays,                                       // What: Skip Holidays. Why: The edit form can toggle whether this picker sits out public holidays. How: This coerces picArgObj.skipHolidays to a real boolean.
 
-				daysOfWeek : CAD_NAM_OBJ.enfWeeFun({ // What: Daily-Generator Schedule. Why: The schedule must be re-resolved the same way addPicFun itself resolves it. How: This calls CAD_NAM_OBJ.enfWeeFun over norCadObj plus an explicit daysOfWeek, defaulting to every day.
+				daysOfWeek : CAD_NAM_OBJ.enfWeeFun({ // What: Daily Generator Schedule. Why: The schedule must be re-resolved the same way addPicFun itself resolves it. How: This calls CAD_NAM_OBJ.enfWeeFun over norCadObj plus an explicit daysOfWeek, defaulting to every day.
 
 
 					...norCadObj, // What: Normalized Cadence Spread. Why: enfWeeFun needs the picker's own resolved cadence and anchor to force a weekly picker's anchor day into its days. How: This spreads norCadObj before the daysOfWeek override below.
@@ -3335,7 +3335,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 				...curStaObj, // What: Current State Spread. Why: Every field this action doesn't touch must carry over unchanged. How: This spreads curStaObj before the overrides below.
 
 				conditionals : madConObj ? [ ...( curStaObj.conditionals || [] ), madConObj ] : ( curStaObj.conditionals || [] ), // What: Conditionals. Why: A freshly-made inline conditional must be saved alongside the picker that uses it. How: This appends madConObj when there is one, else keeps the existing list.
-				daily        : { ...curStaObj.daily, pickerIds : nexPiiArr },                                                     // What: Daily. Why: The picker's own daily-generator membership must be updated. How: This spreads curStaObj.daily with pickerIds replaced by nexPiiArr.
+				daily        : { ...curStaObj.daily, pickerIds : nexPiiArr },                                                     // What: Daily. Why: The picker's own Daily Generator membership must be updated. How: This spreads curStaObj.daily with pickerIds replaced by nexPiiArr.
 				items        : nexIteArr,                                                                                         // What: Items. Why: A mode change resets this picker's own items. How: This is nexIteArr.
 				pickers      : curStaObj.pickers.map( ( picMapObj ) => picMapObj.id === picIdeStr ? finPicObj : picMapObj )       // What: Pickers. Why: Only the edited picker is replaced. How: This swaps finPicObj in for the picker matching picIdeStr.
 

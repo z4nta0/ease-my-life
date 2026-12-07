@@ -1737,7 +1737,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 							className={` ${ cssModObj.forFieDiv }   ${ cssModObj.forFieDivDaily } `}
 
 							data-element-name-hook='forFieDiv'
-						>{ /* What: Form Field Div Element. Why: The daily-generator toggle and its own collapsible schedule content form one field unit. How: This wraps daiTogDiv and the ColDisCom below it, and its Daily modifier tightens the gap between them. Its data-element-name-hook is read by the tours and help mode. */ }
+						>{ /* What: Form Field Div Element. Why: The Daily Generator toggle and its own collapsible schedule content form one field unit. How: This wraps daiTogDiv and the ColDisCom below it, and its Daily modifier tightens the gap between them. Its data-element-name-hook is read by the tours and help mode. */ }
 
 
 							<TogRowCom
@@ -1747,8 +1747,8 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 								data-element-name-hook='daiTogDiv'
 
-								disHelEle={ <React.Fragment>This picker <strong>will not run</strong> automatically, but you can still run it manually from this tab.</React.Fragment> } // What: Daily Disabled Fragment. Why: The daily-generator note needs its own live wording for the disabled state. How: This renders while incDaiBoo is false.
-								enaHelEle={ <React.Fragment>This picker <strong>will run</strong> automatically as part of your daily list or whenever you tap “Regenerate” in the Today tab.</React.Fragment> } // What: Daily Enabled Fragment. Why: The daily-generator note needs its own live wording for the enabled state. How: This renders while incDaiBoo is true.
+								disHelEle={ <React.Fragment>This picker <strong>will not run</strong> automatically, but you can still run it manually from this tab.</React.Fragment> } // What: Daily Disabled Fragment. Why: The Daily Generator note needs its own live wording for the disabled state. How: This renders while incDaiBoo is false.
+								enaHelEle={ <React.Fragment>This picker <strong>will run</strong> automatically as part of your daily list or whenever you tap “Regenerate” in the Today tab.</React.Fragment> } // What: Daily Enabled Fragment. Why: The Daily Generator note needs its own live wording for the enabled state. How: This renders while incDaiBoo is true.
 								labTexStr='Include in the Daily Generator'
 								value={ incDaiBoo }
 
@@ -1758,7 +1758,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 									daiTogRef.current = true; // What: Daily Toggled Mark. Why: The schedule's scroll-into-view should only follow a real user toggle. How: This flags daiTogRef.
 
 
-									setIncDaiBoo( ( preValBoo ) => !preValBoo ); // What: Daily Toggle Call. Why: This is the actual daily-generator switch. How: This flips incDaiBoo.
+									setIncDaiBoo( ( preValBoo ) => !preValBoo ); // What: Daily Toggle Call. Why: This is the actual Daily Generator switch. How: This flips incDaiBoo.
 
 
 								} }

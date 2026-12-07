@@ -3022,7 +3022,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	React.useEffect( () => { // What: Daily Auto-Generator Effect. Why: See the doc comment just above. How: This checks the run-time boundary immediately and then once a minute, generating a fresh list whenever the last generation predates it.
 
 
-		const daiRcdObj : Partial< DaiSetTyp > = staAppObj.daily || {}; // What: Daily Record Object. Why: Every check below reads this same resolved daily-generator config. How: This reads staAppObj.daily, falling back to an empty object.
+		const daiRcdObj : Partial< DaiSetTyp > = staAppObj.daily || {}; // What: Daily Record Object. Why: Every check below reads this same resolved Daily Generator config. How: This reads staAppObj.daily, falling back to an empty object.
 
 
 		if ( ( daiRcdObj.mode || 'auto' ) !== 'auto' ) return; // What: Not Auto Mode Guard. Why: A manual-only Daily Generator must never run itself. How: This bails out of the effect entirely unless daiRcdObj.mode resolves to 'auto'.
@@ -3120,7 +3120,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 		return () => clearInterval( cheIntNum ); // What: Effect Cleanup Return. Why: The interval must not outlive this effect run. How: This clears cheIntNum.
 
 
-	}, [ genTimStr, picLenNum, staAppObj.daily, synCheNum ] ); // What: Effect Dependency Array. Why: A changed daily-generator config, a fresh generation, the picker count itself, or a finished wait for sync all need this effect to re-evaluate. How: Each of these 4 can change whether or when the next auto-run should fire.
+	}, [ genTimStr, picLenNum, staAppObj.daily, synCheNum ] ); // What: Effect Dependency Array. Why: A changed Daily Generator config, a fresh generation, the picker count itself, or a finished wait for sync all need this effect to re-evaluate. How: Each of these 4 can change whether or when the next auto-run should fire.
 
 	// #endregion Daily Auto-Generator Effect
 

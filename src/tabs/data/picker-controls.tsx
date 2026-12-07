@@ -351,7 +351,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 	// #region Picker Draft
 
-	const [ draPicObj, setDraPicObj ] = React.useState( () => ( { ...picDatObj, includeInDaily : incDaiBoo } ) ); // What: Draft Picker Object And Setter. Why: Every Controls field edits this local copy, so nothing reaches the picker until Controls is saved or closed. How: This starts as a copy of the picker plus its current daily-generator membership.
+	const [ draPicObj, setDraPicObj ] = React.useState( () => ( { ...picDatObj, includeInDaily : incDaiBoo } ) ); // What: Draft Picker Object And Setter. Why: Every Controls field edits this local copy, so nothing reaches the picker until Controls is saved or closed. How: This starts as a copy of the picker plus its current Daily Generator membership.
 	const [ filAllBoo, setFilAllBoo ] = React.useState( false );                                                  // What: Fill All Boolean And Setter. Why: A "Fill all" or "Refill all" press is part of the draft too, applied to the items only when the draft is committed. How: This flips true on that press.
 
 	const oriPicRef = React.useRef( { ...picDatObj, includeInDaily : incDaiBoo } ); // What: Original Picker Reference. Why: Closing an untouched Controls must not rewrite the picker at all. How: This keeps the draft's starting copy to compare against.
@@ -1218,7 +1218,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 
-			<div className={` ${ cssModObj.conGroDiv }   ${ cssModObj.conGroDivSched } `}>{ /* What: Controls Group Div Element. Why: Every row in this group (the conditional attachment, daily-generator membership, cadence, weekdays, and holiday skip) describes "When it runs", which the Schedule modifier class styles. How: This wraps the subhead and the schedule rows below. */ }
+			<div className={` ${ cssModObj.conGroDiv }   ${ cssModObj.conGroDivSched } `}>{ /* What: Controls Group Div Element. Why: Every row in this group (the conditional attachment, Daily Generator membership, cadence, weekdays, and holiday skip) describes "When it runs", which the Schedule modifier class styles. How: This wraps the subhead and the schedule rows below. */ }
 
 
 				<div className={ cssModObj.conSubDiv }>When it runs</div>{ /* What: Controls Subhead Div Element. Why: Every Controls group needs its own labeled subhead. How: This renders the literal text "When it runs". */ }
@@ -1360,7 +1360,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 					className={ cssModObj.setLinDiv }
 
 					data-element-name-hook='setLinDiv'
-				>{ /* What: Setting Line Div Element. Why: The daily-generator membership toggle needs its own labeled row. How: This wraps the label/sub text and the switch button below. Its data-element-name-hook is read by help mode. */ }
+				>{ /* What: Setting Line Div Element. Why: The Daily Generator membership toggle needs its own labeled row. How: This wraps the label/sub text and the switch button below. Its data-element-name-hook is read by help mode. */ }
 
 
 					<span className={ cssModObj.setLabSpa }>{ /* What: Setting Label Span Element. Why: The toggle's own name and live explanation belong together. How: This wraps the name and sub spans below. */ }
@@ -1391,7 +1391,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 						aria-pressed={ draPicObj.includeInDaily }
 
 						onClick={ () => patPicFun( { includeInDaily : !draPicObj.includeInDaily } ) } // What: On Click Handler. Why: The switch adds or removes this picker from the Daily Generator, as part of the draft. How: This flips the draft's includeInDaily.
-					><i className={ cssModObj.swiKnoIta } />{ /* What: Switch Knob Italic Element. Why: This is the switch's own purely decorative sliding knob. How: This renders empty, positioned entirely via CSS off its parent button's own aria-checked or aria-pressed. */ }</button>{ /* What: Toggle Switch Button Element. Why: This is the actual on/off control for daily-generator membership. How: This flips the draft's includeInDaily on click. Its data-element-name-hook is read by help mode and the test suites. */ }
+					><i className={ cssModObj.swiKnoIta } />{ /* What: Switch Knob Italic Element. Why: This is the switch's own purely decorative sliding knob. How: This renders empty, positioned entirely via CSS off its parent button's own aria-checked or aria-pressed. */ }</button>{ /* What: Toggle Switch Button Element. Why: This is the actual on/off control for Daily Generator membership. How: This flips the draft's includeInDaily on click. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
 				</div>
