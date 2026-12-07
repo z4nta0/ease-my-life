@@ -207,9 +207,28 @@ const PLA_CON_OBJ = defineConfig({ // What: Playwright Config Object. Why: Playw
 
 		})),
 
-		{ name : 'rules',       testMatch : 'rules/**/*.spec.ts',       timeout : 60000   }, // What: Rules Project. Why: The Firestore security rules are checked in the local emulator, which test:rules starts around it. How: This runs tests/rules with a minute per test.
-		{ name : 'simulation',  testMatch : 'simulation/**/*.spec.ts',  timeout : 7200000 }, // What: Simulation Project. Why: Weeks of simulated days take a long time on real data, and they check the scheduling rules the app computes rather than how a page renders, so they run in Chromium only. How: This runs tests/simulation with two hours per test, in Playwright's default Chromium.
-		{ name : 'sync',        testMatch : 'sync/**/*.spec.ts',        timeout : 60000   }  // What: Sync Project. Why: The sync engine is checked in Node against a fake cloud copy, with no browser. How: This runs tests/sync with a minute per test.
+		{ name : 'rules', testMatch : 'rules/**/*.spec.ts', timeout : 60000 }, // What: Rules Project. Why: The Firestore security rules are checked in the local emulator, which test:rules starts around it. How: This runs tests/rules with a minute per test.
+
+		{ // What: Simulation Project. Why: Weeks of simulated days take a long time on real data, and they check the scheduling rules the app computes rather than how a page renders, so they run in Chromium only. How: This runs tests/simulation with two hours per test, in Chromium.
+
+
+			name      : 'simulation',              // What: Name. Why: The script picks this project by name. How: This names it.
+			testMatch : 'simulation/**/*.spec.ts', // What: Test Match. Why: The simulation specs live in their own folder. How: This runs every spec in tests/simulation.
+			timeout   : 7200000,                   // What: Timeout. Why: Weeks of simulated days take a long time on real data. How: This gives each test two hours.
+
+			use : { // What: Use. Why: The project has to launch its own engine. How: This sets the browser it runs in, and which build of it.
+
+
+				browserName : 'chromium', // What: Browser Name. Why: The simulation runs in one engine. How: This names it.
+				channel     : 'chromium'  // What: Channel. Why: Chromium runs as full headless Chrome, as every per-engine project does. How: This picks it.
+
+
+			}
+
+
+		},
+
+		{ name : 'sync', testMatch : 'sync/**/*.spec.ts', timeout : 60000 } // What: Sync Project. Why: The sync engine is checked in Node against a fake cloud copy, with no browser. How: This runs tests/sync with a minute per test.
 
 
 	],

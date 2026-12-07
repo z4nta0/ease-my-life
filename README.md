@@ -92,7 +92,7 @@ first, so a type error stops a build.
 
 ## Tests
 
-Seven [Playwright](https://playwright.dev/) suites live in `tests/`, plus one
+Ten [Playwright](https://playwright.dev/) suites live in `tests/`, plus one
 for Node's own test runner, and they're run before merging a large change.
 The browser suites each start their own development server on port 5190, so
 run them one at a time. `npm run test` runs them all inside the Firebase
@@ -117,6 +117,13 @@ Emulator.
   Firebase Emulator and syncs them with each other, buys sync with the
   checkout stubbed, resets a device along with its cloud copy, and scans the
   signed-in Account screens for accessibility, in all three engines.
+- `npm run test:security` checks the headers policy, the hardening headers,
+  the build for secrets, and `npm audit`, then loads every state under that
+  policy in all three engines with no violation, and checks that markup typed
+  into a name shows as text and that local storage holds nothing secret.
+- `npm run test:seo` checks, in all three engines, that each page's title,
+  description, canonical address, link preview tags, and preview image are
+  right, and that `robots.txt` and the sitemap list exactly the three pages.
 - `npm run test:rules` checks the Firestore security rules in the emulator.
 - `npm run test:payments` checks the checkout and webhook functions against
   the emulator, with Polar stubbed.
