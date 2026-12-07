@@ -231,7 +231,7 @@ const VAR_COP_OBJ : Record< string, { bodStr : string, icoStr : string, ideStr :
 		ideStr : 'tk_ob_trash',         // What: Identifier String. Why: This ties the 'recurring' varKeyStr to its own sample reminder. How: This is read back against state.tasks/ONB_TAS_ARR by buiAddFun's runFun below and against the checklist by cloTouFun.
 		titStr : 'Recurring Reminders', // What: Title String. Why: The intro modal needs a heading naming this varKeyStr. How: This is rendered as IntModCom's own titHeaStr prop.
 
-		bodStr : 'Recurring tasks are things that need to get done on a set schedule, such as taking the trash out for pickup (weekly) or getting the mail (daily). Let’s create one of these now.' // What: Body String. Why: This varKeyStr's own second intro paragraph explains what a recurring reminder is. How: This is rendered as the second entry of IntModCom's own parEleArr prop.
+		bodStr : 'Recurring reminders are things that need to get done on a set schedule, such as taking the trash out for pickup (weekly) or getting the mail (daily). Let’s create one of these now.' // What: Body String. Why: This varKeyStr's own second intro paragraph explains what a recurring reminder is. How: This is rendered as the second entry of IntModCom's own parEleArr prop.
 
 
 	}

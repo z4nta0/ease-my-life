@@ -541,7 +541,7 @@ function fulPerFun ( picCadObj : CadFieTyp, picLogArr : PclRowTyp[] | null | und
  *
 */
 
-const locTipFun = ( dowValNum : number, souLabStr : string = 'How often?' ) : string => `Because you selected ${ DAY_FUL_ARR[ dowValNum ] || 'that day' } in the ${ souLabStr } control, this day cannot be turned off.`; // What: Locked Tip Function. Why: The tip shown when a user tries to turn off the locked weekly anchor day names both the day and the control that set it. How: This looks dowValNum up in DAY_FUL_ARR and interpolates it alongside souLabStr into the message.
+const locTipFun = ( dowValNum : number, souLabStr : string = 'How often?' ) : string => `Because you selected ${ DAY_FUL_ARR[ dowValNum ] || 'that day' } in the “${ souLabStr }” control, this day cannot be turned off.`; // What: Locked Tip Function. Why: The tip shown when a user tries to turn off the locked weekly anchor day names both the day and the control that set it. How: This looks dowValNum up in DAY_FUL_ARR and interpolates it alongside souLabStr into the message.
 
 // #endregion locTipFun
 
@@ -654,12 +654,12 @@ const tipMesFun = ( cadValStr : string, dayLabStr : string = 'Days' ) : string =
 	switch ( cadValStr || 'daily' ) { // What: Cadence Tip Switch. Why: Each cadence needs its own tip copy explaining how it interacts with the Days control, defaulted to 'daily' when the cadence is missing. How: This branches on cadValStr, falling through the shared monthly/yearly warning and defaulting to a plain hint for daily.
 
 
-		case 'weekly': return `Warning: The day you select here will be auto-selected in the ${ dayLabStr } control below and cannot be deselected.`; // What: Weekly Case Return. Why: A weekly cadence force-selects its own anchor day in the days control below (see enfWeeFun), which the user needs to be warned about. How: This returns a warning explaining that lock.
+		case 'weekly': return `Warning: The day you select here will be auto-selected in the “${ dayLabStr }” control below and cannot be deselected.`; // What: Weekly Case Return. Why: A weekly cadence force-selects its own anchor day in the days control below (see enfWeeFun), which the user needs to be warned about. How: This returns a warning explaining that lock.
 
 		case 'monthly': // What: Monthly Case. Why: A monthly or yearly anchor landing on an excluded day is silently deferred rather than dropped, which the user needs to be warned about. How: This falls through to the shared 'yearly' return just below.
-		case 'yearly': return `Warning: If the day that you select here falls on a day that is not selected in the ${ dayLabStr } control below, the picker will be deferred until the next eligible day.`; // What: Yearly Case Return. Why: Same warning as monthly, since both cadences share this exact deferral behavior. How: This returns the shared warning message.
+		case 'yearly': return `Warning: If the day that you select here falls on a day that is not selected in the “${ dayLabStr }” control below, the picker will be deferred until the next eligible day.`; // What: Yearly Case Return. Why: Same warning as monthly, since both cadences share this exact deferral behavior. How: This returns the shared warning message.
 
-		default: return `Hint: You can select which days it will run using the ${ dayLabStr } control below.`; // What: Default Case Return. Why: A daily cadence has no anchor at all, so the days control is just a plain filter, not something that can conflict with it. How: This returns a plain hint instead of a warning.
+		default: return `Hint: You can select which days it will run using the “${ dayLabStr }” control below.`; // What: Default Case Return. Why: A daily cadence has no anchor at all, so the days control is just a plain filter, not something that can conflict with it. How: This returns a plain hint instead of a warning.
 
 
 	}
