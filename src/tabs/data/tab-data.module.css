@@ -1652,7 +1652,7 @@
 
 
 
-.datCreBut { /* What: Data Create Button. Why: Creating a picker reads as a dashed placeholder at the end of the list. How: This draws a dashed button the size of a collapsed row, stretched across the list, with a centered icon and label that fades to the accent on hover, and eases its press and focus ring. */
+.datCreBut { /* What: Data Create Button. Why: Creating a picker reads as a dashed placeholder at the end of the list. How: This draws a dashed button the size of a collapsed row, stretched across the list, with a centered icon and label that fades to the accent on hover, and eases its disabled dimming, press, and focus ring. */
 
 
 	align-items     : center;
@@ -1669,7 +1669,7 @@
 	height          : calc( var( --ver-rhy-p05 ) * 1rem );              /* Vertical Rhythm Base Plus 5 ~= 59.447px */
 	justify-content : center;
 	padding         : 0 var( --spa-hor-bas );                           /* Spacing Horizontal Base ~= 14.572px */
-	transition      : color var( --dur-tra-bas ) var( --mot-sta-eas ), border-color var( --dur-tra-bas ) var( --mot-sta-eas ), background var( --dur-tra-bas ) var( --mot-sta-eas ), transform var( --dur-tra-bas ) var( --mot-dec-eas ), outline-offset var( --dur-tra-bas ) var( --mot-sta-eas ), outline-width var( --dur-tra-bas ) var( --mot-sta-eas ); /* Duration Transition Base ~= 157.8ms, Motion Standard Easing = ease, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
+	transition      : color var( --dur-tra-bas ) var( --mot-sta-eas ), border-color var( --dur-tra-bas ) var( --mot-sta-eas ), background var( --dur-tra-bas ) var( --mot-sta-eas ), opacity var( --dur-tra-bas ) var( --mot-sta-eas ), transform var( --dur-tra-bas ) var( --mot-dec-eas ), outline-offset var( --dur-tra-bas ) var( --mot-sta-eas ), outline-width var( --dur-tra-bas ) var( --mot-sta-eas ); /* Duration Transition Base ~= 157.8ms, Motion Standard Easing = ease, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
 
 
 }
