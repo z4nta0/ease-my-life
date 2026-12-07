@@ -607,6 +607,24 @@ can be renamed together in the planned migration-layer pass. E.g. a
 picker's own `lastRunPeriod`, the period start of its last completed
 non-daily run.
 
+### Modal, help tip, and field label decisions
+
+Decided 2026-12-07, in the full audit.
+
+- **The first-run welcome modal closes only through its buttons** (Q87): not
+  on Escape and not on a tap of the dimmer, so a stray tap can't skip the
+  onboarding. This is an exception to the modal layer rule, which closes a
+  layer on both.
+- **An open help tip stays open on another click** (Q88): a click on another
+  tagged element opens that element's tip in its place, and a click on the
+  tab bar or the help toggle leaves the tip open. This is intended.
+- **An in-place edit field is labelled by its row** (Q89): the inline fields
+  that edit a row where it sits (a group, an item, and the Data tab's row
+  names) take their name from that row, and a Settings field (the holiday add
+  form's name and date, the custom theme name, and the run time) from its
+  section's heading. Each carries an `aria-label` and no visible label of its
+  own.
+
 ### Project-scoped naming overrides
 
 Each of these resolves a naming collision that only exists in this
