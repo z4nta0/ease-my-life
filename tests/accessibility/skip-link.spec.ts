@@ -21,9 +21,9 @@ import { test        } from '@playwright/test';     // What: Test. Why: Each sta
  * project runs: the first Tab has to land on the link, wholly on screen, and a
  * plain click on it has to move focus to the main area without adding a hash
  * to the address. States that open a modal layer over the tab (the Privacy
- * panel and the rail drawer) are left out, since the layer makes the page
- * behind it, the link included, inert on purpose, and so is help mode, whose
- * click guard blocks every control it doesn't explain.
+ * panel, the rail drawer, and the welcome modal) are left out, since the layer
+ * makes the page behind it, the link included, inert on purpose, and so is
+ * help mode, whose click guard blocks every control it doesn't explain.
  *
  * Sections:
  *  - Constants

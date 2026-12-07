@@ -26,7 +26,9 @@ import { test        } from '@playwright/test';            // What: Test. Why: E
  * project runs. Names and keyboard: the checks in tests/support/scripted.ts,
  * which list the badly named links and buttons, and the problems a Tab walk
  * meets, from a stop off screen or covered to one it doesn't reach, or a
- * pop-up left open once focus moves past it. Reflow: at 320px wide, WCAG's
+ * pop-up left open once focus moves past it. Text fields: the check in
+ * tests/support/scripted.ts that lists each shown field missing a label or
+ * placeholder text. Reflow: at 320px wide, WCAG's
  * narrowest reflow width, nothing scrolls sideways. Motion: with reduced
  * motion requested, no animation or transition longer than 1ms starts while
  * the state opens, or is still held once it has. The motion check lists each

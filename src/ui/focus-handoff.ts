@@ -92,8 +92,8 @@ const firTarFun = ( ...canFunArr : Array< () => HTMLElement | null > ) : ( () =>
  * Finds the usable control nearest a control that is about to disable or
  * remove itself: the next focusable control after it in page order, or the
  * one before it when it is the last. A control counts as usable when it is
- * drawn, enabled, and not inert. It returns null when the page has no other
- * one.
+ * drawn, enabled, not inert, and still in the Tab order (its tabindex is not
+ * -1). It returns null when the page has no other one.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
