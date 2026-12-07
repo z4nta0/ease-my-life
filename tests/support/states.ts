@@ -194,10 +194,11 @@ const LEG_PAT_ARR = [ '/privacy', '/terms' ]; // What: Legal Path Array. Why: Th
  * The states only the accessibility specs add, each a look a visitor reaches
  * through a control and can stay on: an info tip opened from the keyboard on
  * Today, a help mode badge's tip opened on a phone, the support form open on
- * Settings and again after each kind of result it gives, and the rail drawer
- * open on a phone. The two tip rows name their open pop-up, which the
- * keyboard walk expects to close once focus moves past it. Every row shares
- * the {@link StaRcdTyp} shape the shared states use.
+ * Settings and again after each kind of result it gives, a step of a guided
+ * tour at each width, and the rail drawer open on a phone. The two tip rows
+ * name their open pop-up, which the keyboard walk expects to close once focus
+ * moves past it. Every row shares the {@link StaRcdTyp} shape the shared
+ * states use.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -339,6 +340,54 @@ const REA_STA_ARR : StaRcdTyp[] = [ // What: Reachable State Array. Why: A pop-u
 
 	},
 
+	{ // What: Tour Desktop State. Why: A guided tour's coach card and dim sit over the tab and hold controls of their own. How: This opens Settings at 1,280px, starts the replayed Welcome tour, and waits for its first coach card.
+
+
+		fixBoo : true,
+		heiNum : 800,
+		ideStr : 'tour-desktop',
+		tabStr : 'settings',
+		widNum : 1280,
+
+		actFun : async ( curPagObj ) => { // What: Tour Action Function. Why: The state shows a tour step with its card and dim settled. How: This presses "Replay Tour", begins the tour from its intro modal, and waits for the coach card.
+
+
+			await curPagObj.locator( '[data-element-name-hook~="repTouDiv"]' ).getByRole( 'button', { name : 'Replay Tour' } ).click(); // What: Replay Click Call. Why: Replay restarts the Welcome tour. How: This presses "Replay Tour" in Settings.
+
+			await curPagObj.locator( '[data-element-name-hook~="intScrDiv"][role="dialog"]' ).getByRole( 'button' ).first().click(); // What: Begin Click Call. Why: The tour starts from its intro modal. How: This presses the dialog's first button, its primary one.
+
+			await curPagObj.locator( '[data-element-name-hook~="coaCarDiv"]:not([aria-hidden="true"])' ).waitFor(); // What: Coach Card Wait. Why: The checks read the page once the card shows. How: This waits for the visible coach card.
+
+
+		}
+
+
+	},
+
+	{ // What: Tour Phone State. Why: A guided tour's coach card and dim sit over the tab and hold controls of their own. How: This opens Settings at 375px, starts the replayed Welcome tour, and waits for its first coach card.
+
+
+		fixBoo : true,
+		heiNum : 812,
+		ideStr : 'tour-phone',
+		tabStr : 'settings',
+		widNum : 375,
+
+		actFun : async ( curPagObj ) => { // What: Tour Action Function. Why: The state shows a tour step with its card and dim settled. How: This presses "Replay Tour", begins the tour from its intro modal, and waits for the coach card.
+
+
+			await curPagObj.locator( '[data-element-name-hook~="repTouDiv"]' ).getByRole( 'button', { name : 'Replay Tour' } ).click(); // What: Replay Click Call. Why: Replay restarts the Welcome tour. How: This presses "Replay Tour" in Settings.
+
+			await curPagObj.locator( '[data-element-name-hook~="intScrDiv"][role="dialog"]' ).getByRole( 'button' ).first().click(); // What: Begin Click Call. Why: The tour starts from its intro modal. How: This presses the dialog's first button, its primary one.
+
+			await curPagObj.locator( '[data-element-name-hook~="coaCarDiv"]:not([aria-hidden="true"])' ).waitFor(); // What: Coach Card Wait. Why: The checks read the page once the card shows. How: This waits for the visible coach card.
+
+
+		}
+
+
+	},
+
 	{ // What: Rail Drawer Phone State. Why: With the side placement at 720px and below, the open rail is a drawer that dims the page and holds the visitor in it. How: This opens Settings at 375px, moves the tab bar to the side, and opens the drawer with its handle.
 
 
@@ -381,9 +430,9 @@ const REA_STA_ARR : StaRcdTyp[] = [ // What: Reachable State Array. Why: A pop-u
  * The shared states the checks visit: each tab on the real-data backup at a
  * phone width (375px) and a desktop width (1,280px), help mode turned on over
  * Today, the Privacy Policy panel open over Settings, and the welcome modal a
- * fresh install opens with. Every row shares the {@link StaRcdTyp} shape, so
- * its fields carry no comments of their own, apart from each action function's
- * own note:
+ * fresh install opens with at each width. Every row shares the
+ * {@link StaRcdTyp} shape, so its fields carry no comments of their own, apart
+ * from each action function's own note:
  *
  * - `actFun` (Function): Action Function, run after the tab shows to open
  *   something on it. Only the help mode and privacy rows have one.
@@ -419,6 +468,7 @@ const STA_RCD_ARR : StaRcdTyp[] = [ // What: State Record Array. Why: The checks
 	{ fixBoo : true,  heiNum : 812, ideStr : 'data-phone',       tabStr : 'data',     widNum : 375  }, // What: Data Phone State. Why: The section cards stack on a phone. How: This opens Data at 375px.
 	{ fixBoo : true,  heiNum : 800, ideStr : 'settings-desktop', tabStr : 'settings', widNum : 1280 }, // What: Settings Desktop State. Why: The settings and the support form live here. How: This opens Settings at 1,280px.
 	{ fixBoo : true,  heiNum : 812, ideStr : 'settings-phone',   tabStr : 'settings', widNum : 375  }, // What: Settings Phone State. Why: The section rail scrolls sideways on a phone. How: This opens Settings at 375px.
+	{ fixBoo : false, heiNum : 800, ideStr : 'welcome-desktop',  tabStr : 'today',    widNum : 1280 }, // What: Welcome Desktop State. Why: The welcome modal is laid out differently on a wide screen. How: This opens an empty install at 1,280px.
 	{ fixBoo : false, heiNum : 812, ideStr : 'welcome-phone',    tabStr : 'today',    widNum : 375  }, // What: Welcome Phone State. Why: A first visit opens with the welcome modal. How: This opens an empty install at 375px.
 
 	{ // What: Help Mode Phone State. Why: Help mode dims the tab and adds a badge to every explained control. How: This opens Today at 375px and turns help mode on.
