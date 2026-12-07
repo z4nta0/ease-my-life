@@ -611,6 +611,196 @@ const REA_STA_ARR : StaRcdTyp[] = [ // What: Reachable State Array. Why: A pop-u
 		}
 
 
+	},
+
+	{ // What: Group Name Editor Desktop State. Why: Today's group name field opens in place of the rename button once Edit Mode is on. How: This opens Today at 1,280px and turns Edit Mode on and presses the first group's rename button.
+
+
+		fixBoo : true,
+		heiNum : 800,
+		ideStr : 'group-name-editor-desktop',
+		tabStr : 'today',
+		widNum : 1280,
+
+		actFun : async ( curPagObj ) => { // What: Group Name Editor Desktop Action Function. Why: The state shows the field opened as its name says. How: This turns Edit Mode on, presses the first group's rename button, and waits for its name field.
+
+
+			await curPagObj.locator( '[data-element-name-hook~="ediRaiBut"], [data-element-name-hook~="fooEdiBut"]' ).filter( { visible : true } ).first().click(); // What: Edit Mode Click. Why: The rename buttons show only in Edit Mode. How: This presses whichever Edit Mode button is shown.
+
+			await curPagObj.locator( '[data-element-name-hook~="groNamBut"]' ).first().click(); // What: Rename Click. Why: The name field opens from the group's rename button. How: This presses the first one.
+
+			await curPagObj.locator( '[data-element-name-hook~="groNamInp"]' ).first().waitFor(); // What: Name Field Wait. Why: The checks read the page once the field shows. How: This waits for the group name field.
+
+
+		}
+
+
+	},
+
+	{ // What: Group Name Editor Phone State. Why: Today's group name field opens in place of the rename button once Edit Mode is on. How: This opens Today at 375px and turns Edit Mode on and presses the first group's rename button.
+
+
+		fixBoo : true,
+		heiNum : 812,
+		ideStr : 'group-name-editor-phone',
+		tabStr : 'today',
+		widNum : 375,
+
+		actFun : async ( curPagObj ) => { // What: Group Name Editor Phone Action Function. Why: The state shows the field opened as its name says. How: This turns Edit Mode on, presses the first group's rename button, and waits for its name field.
+
+
+			await curPagObj.locator( '[data-element-name-hook~="ediRaiBut"], [data-element-name-hook~="fooEdiBut"]' ).filter( { visible : true } ).first().click(); // What: Edit Mode Click. Why: The rename buttons show only in Edit Mode. How: This presses whichever Edit Mode button is shown.
+
+			await curPagObj.locator( '[data-element-name-hook~="groNamBut"]' ).first().click(); // What: Rename Click. Why: The name field opens from the group's rename button. How: This presses the first one.
+
+			await curPagObj.locator( '[data-element-name-hook~="groNamInp"]' ).first().waitFor(); // What: Name Field Wait. Why: The checks read the page once the field shows. How: This waits for the group name field.
+
+
+		}
+
+
+	},
+
+	{ // What: Conditional Name Row Desktop State. Why: The Data tab's new conditional opens a row with its name field. How: This opens Data at 1,280px and presses "Add a conditional".
+
+
+		fixBoo : true,
+		heiNum : 800,
+		ideStr : 'conditional-name-row-desktop',
+		tabStr : 'data',
+		widNum : 1280,
+
+		actFun : async ( curPagObj ) => { // What: Conditional Name Row Desktop Action Function. Why: The state shows the field opened as its name says. How: This presses "Add a conditional" and waits for the new row's name field.
+
+
+			const catSecLoc = curPagObj.locator( '[data-element-name-hook~="conCatSec"]' ); // What: Section Locator. Why: Every step works inside this one section's card. How: This finds it.
+
+
+			const heaButLoc = catSecLoc.locator( '[data-element-name-hook~="catHeaBut"]' ).first(); // What: Header Button Locator. Why: The header opens the card. How: This finds it.
+
+
+			if ( await heaButLoc.getAttribute( 'aria-expanded' ) !== 'true' ) await heaButLoc.click(); // What: Card Open Guard. Why: A closed card hides its add button. How: This opens it when closed.
+
+
+
+			await catSecLoc.getByRole( 'button', { name : 'Add a conditional' } ).first().click(); // What: Add Click. Why: The new row opens from the Conditionals section's add button. How: This presses the first "Add a conditional" button.
+
+			await curPagObj.locator( '[data-element-name-hook~="rowNamInp"]' ).first().waitFor(); // What: Name Field Wait. Why: The checks read the page once the row shows. How: This waits for the new row's name field.
+
+
+		}
+
+
+	},
+
+	{ // What: Conditional Name Row Phone State. Why: The Data tab's new conditional opens a row with its name field. How: This opens Data at 375px and presses "Add a conditional".
+
+
+		fixBoo : true,
+		heiNum : 812,
+		ideStr : 'conditional-name-row-phone',
+		tabStr : 'data',
+		widNum : 375,
+
+		actFun : async ( curPagObj ) => { // What: Conditional Name Row Phone Action Function. Why: The state shows the field opened as its name says. How: This presses "Add a conditional" and waits for the new row's name field.
+
+
+			const catSecLoc = curPagObj.locator( '[data-element-name-hook~="conCatSec"]' ); // What: Section Locator. Why: Every step works inside this one section's card. How: This finds it.
+
+
+			const heaButLoc = catSecLoc.locator( '[data-element-name-hook~="catHeaBut"]' ).first(); // What: Header Button Locator. Why: The header opens the card. How: This finds it.
+
+
+			if ( await heaButLoc.getAttribute( 'aria-expanded' ) !== 'true' ) await heaButLoc.click(); // What: Card Open Guard. Why: A closed card hides its add button. How: This opens it when closed.
+
+
+
+			await catSecLoc.getByRole( 'button', { name : 'Add a conditional' } ).first().click(); // What: Add Click. Why: The new row opens from the Conditionals section's add button. How: This presses the first "Add a conditional" button.
+
+			await curPagObj.locator( '[data-element-name-hook~="rowNamInp"]' ).first().waitFor(); // What: Name Field Wait. Why: The checks read the page once the row shows. How: This waits for the new row's name field.
+
+
+		}
+
+
+	},
+
+	{ // What: Reminder Name Row Desktop State. Why: The Data tab's new reminder opens a row with its name field. How: This opens Data at 1,280px and presses "New reminder".
+
+
+		fixBoo : true,
+		heiNum : 800,
+		ideStr : 'reminder-name-row-desktop',
+		tabStr : 'data',
+		widNum : 1280,
+
+		actFun : async ( curPagObj ) => { // What: Reminder Name Row Desktop Action Function. Why: The state shows the field opened as its name says. How: This presses "New reminder" and waits for the new row's name field.
+
+
+			const catSecLoc = curPagObj.locator( '[data-element-name-hook~="remCatSec"]' ); // What: Section Locator. Why: Every step works inside this one section's card. How: This finds it.
+
+
+			const heaButLoc = catSecLoc.locator( '[data-element-name-hook~="catHeaBut"]' ).first(); // What: Header Button Locator. Why: The header opens the card. How: This finds it.
+
+
+			if ( await heaButLoc.getAttribute( 'aria-expanded' ) !== 'true' ) await heaButLoc.click(); // What: Card Open Guard. Why: A closed card hides its add button. How: This opens it when closed.
+
+
+
+			const iteTogLoc = catSecLoc.locator( '[data-element-name-hook~="catTogBut"]' ).filter( { hasText : 'Items' } ); // What: Items Toggle Locator. Why: The add button lives inside Items. How: This finds the toggle.
+
+
+			if ( await iteTogLoc.getAttribute( 'aria-expanded' ) !== 'true' ) await iteTogLoc.click(); // What: Items Open Guard. Why: A closed section hides its add button. How: This opens Items when it reads closed.
+
+
+
+			await catSecLoc.getByRole( 'button', { name : 'New reminder' } ).first().click(); // What: Add Click. Why: The new row opens from the Reminders section's add button. How: This presses the first "New reminder" button.
+
+			await curPagObj.locator( '[data-element-name-hook~="rowNamInp"]' ).first().waitFor(); // What: Name Field Wait. Why: The checks read the page once the row shows. How: This waits for the new row's name field.
+
+
+		}
+
+
+	},
+
+	{ // What: Reminder Name Row Phone State. Why: The Data tab's new reminder opens a row with its name field. How: This opens Data at 375px and presses "New reminder".
+
+
+		fixBoo : true,
+		heiNum : 812,
+		ideStr : 'reminder-name-row-phone',
+		tabStr : 'data',
+		widNum : 375,
+
+		actFun : async ( curPagObj ) => { // What: Reminder Name Row Phone Action Function. Why: The state shows the field opened as its name says. How: This presses "New reminder" and waits for the new row's name field.
+
+
+			const catSecLoc = curPagObj.locator( '[data-element-name-hook~="remCatSec"]' ); // What: Section Locator. Why: Every step works inside this one section's card. How: This finds it.
+
+
+			const heaButLoc = catSecLoc.locator( '[data-element-name-hook~="catHeaBut"]' ).first(); // What: Header Button Locator. Why: The header opens the card. How: This finds it.
+
+
+			if ( await heaButLoc.getAttribute( 'aria-expanded' ) !== 'true' ) await heaButLoc.click(); // What: Card Open Guard. Why: A closed card hides its add button. How: This opens it when closed.
+
+
+
+			const iteTogLoc = catSecLoc.locator( '[data-element-name-hook~="catTogBut"]' ).filter( { hasText : 'Items' } ); // What: Items Toggle Locator. Why: The add button lives inside Items. How: This finds the toggle.
+
+
+			if ( await iteTogLoc.getAttribute( 'aria-expanded' ) !== 'true' ) await iteTogLoc.click(); // What: Items Open Guard. Why: A closed section hides its add button. How: This opens Items when it reads closed.
+
+
+
+			await catSecLoc.getByRole( 'button', { name : 'New reminder' } ).first().click(); // What: Add Click. Why: The new row opens from the Reminders section's add button. How: This presses the first "New reminder" button.
+
+			await curPagObj.locator( '[data-element-name-hook~="rowNamInp"]' ).first().waitFor(); // What: Name Field Wait. Why: The checks read the page once the row shows. How: This waits for the new row's name field.
+
+
+		}
+
+
 	}
 
 
