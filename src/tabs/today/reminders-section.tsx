@@ -26,6 +26,7 @@ import { SchEdiCom    } from '../../ui/schedule-editor.tsx';        // What: Sch
 import { TAS_NAM_OBJ  } from '../../core/tasks.ts';                 // What: Tasks Namespace Object. Why: Due-ness, visibility, and summary computations for Today's reminder cards defer to the reminders engine instead of duplicating its logic. How: This namespace object is called throughout RemCarCom and RemSecCom.
 import { useEscCanFun } from '../../ui/escape-cancel.ts';           // What: Use Escape Cancel Function. Why: The quick-add form needs Escape to discard its in-progress edits. How: This is called once inside RemSecCom.
 import { useTasDraFun } from '../../ui/record-draft.ts';            // What: Use Task Draft Function. Why: An open reminder's name input and schedule editor share one local draft, committed only on "Save". How: This is called once inside RemSecCom with the open reminder.
+import { useTrgMapFun } from '../../ui/focus-handoff.ts';           // What: Use Trigger Map Function. Why: Each card's Edit and Skip buttons must be found again when their disclosures close. How: This is called once inside RemSecCom.
 
 
 import type { ActStoTyp } from '../../state/store.ts';     // What: Action Store Type. Why: The section and its cards change reminders through the store's actions. How: This types their actStoObj.
@@ -135,7 +136,7 @@ function InlEdiCom ( { draTasObj, onCloEdiFun, onDelTasFun, onPatTasFun, onSavTa
 
 
 
-type RccProTyp = { actStoObj : ActStoTyp, cheDatObj? : Date, draNamStr? : string, extClaStr? : string, isaOpeBoo? : boolean, isaTutBoo? : boolean, jusCheStr? : string | null, onAniEndFun? : ( aniEveObj : React.AnimationEvent ) => void, onEdiTasFun? : () => void, onPlaTutFun? : ( touKinStr : string, touIdeStr : string ) => void, onRenTasFun? : ( renNamStr : string ) => void, onSkiTasFun? : () => void, onTogTasFun? : ( tasRcdObj : TasRcdTyp ) => void, onUncTutFun? : ( touIdeStr : string ) => void, tasRcdObj : TasRcdTyp, tutDonBoo? : boolean }; // What: Reminder-Card-Component Props Type. Why: A reminder card renders either a due reminder with its check, edit, rename, and skip actions, or a sample's tutorial launcher, which passes only a few of them. How: This types RemCarCom's props, with everything beyond the actions bag and the reminder optional.
+type RccProTyp = { actStoObj : ActStoTyp, cheDatObj? : Date, draNamStr? : string, ediRefFun? : ( eleCur : HTMLElement | null ) => void, extClaStr? : string, isaOpeBoo? : boolean, isaTutBoo? : boolean, jusCheStr? : string | null, onAniEndFun? : ( aniEveObj : React.AnimationEvent ) => void, onEdiTasFun? : () => void, onPlaTutFun? : ( touKinStr : string, touIdeStr : string ) => void, onRenTasFun? : ( renNamStr : string ) => void, onSkiTasFun? : () => void, onTogTasFun? : ( tasRcdObj : TasRcdTyp ) => void, onUncTutFun? : ( touIdeStr : string ) => void, skiRefFun? : ( eleCur : HTMLElement | null ) => void, tasRcdObj : TasRcdTyp, tutDonBoo? : boolean }; // What: Reminder-Card-Component Props Type. Why: A reminder card renders either a due reminder with its check, edit, rename, and skip actions, or a sample's tutorial launcher, which passes only a few of them. How: This types RemCarCom's props, with everything beyond the actions bag and the reminder optional.
 
 // #region RemCarCom
 
@@ -157,6 +158,9 @@ type RccProTyp = { actStoObj : ActStoTyp, cheDatObj? : Date, draNamStr? : string
  * @param props.draNamStr   - Draft Name String: The open editor's draft name,
  *                            shown in the name input instead of the real one,
  *                            or undefined when this card isn't being edited.
+ * @param props.ediRefFun   - Edit Reference Function: The callback ref that
+ *                            records this card's "Edit" button, so its editor
+ *                            hands focus back to it when it closes.
  * @param props.extClaStr   - Extra Class String: Extra module class name(s)
  *                            driving the card's own insert/remove/purge
  *                            animations, defaulting to an empty string.
@@ -179,6 +183,9 @@ type RccProTyp = { actStoObj : ActStoTyp, cheDatObj? : Date, draNamStr? : string
  * @param props.onTogTasFun - On Toggle Task Function: {@link onTogDonFun}
  * @param props.onUncTutFun - On Uncheck Tutorial Function: Un-resolves this
  *                            sample's own mini-tour.
+ * @param props.skiRefFun   - Skip Reference Function: The callback ref that
+ *                            records this card's "Skip" button, so its skip
+ *                            confirm hands focus back to it when it closes.
  * @param props.tasRcdObj   - Task Record Object: The reminder/task record this
  *                            card renders, real or (while isaTutBoo) a
  *                            still-hidden sample.
@@ -196,7 +203,7 @@ type RccProTyp = { actStoObj : ActStoTyp, cheDatObj? : Date, draNamStr? : string
  *
 */
 
-function RemCarCom ( { actStoObj, cheDatObj, draNamStr, extClaStr = '', isaOpeBoo, isaTutBoo, jusCheStr, onAniEndFun, onEdiTasFun, onPlaTutFun, onRenTasFun, onSkiTasFun, onTogTasFun, onUncTutFun, tasRcdObj, tutDonBoo } : RccProTyp ) : React.JSX.Element {
+function RemCarCom ( { actStoObj, cheDatObj, draNamStr, ediRefFun, extClaStr = '', isaOpeBoo, isaTutBoo, jusCheStr, onAniEndFun, onEdiTasFun, onPlaTutFun, onRenTasFun, onSkiTasFun, onTogTasFun, onUncTutFun, skiRefFun, tasRcdObj, tutDonBoo } : RccProTyp ) : React.JSX.Element {
 
 
 	if ( isaTutBoo ) { // What: Tutorial Branch. Why: A still-hidden sample reminder renders as a mini-tour launcher card instead of a real due-reminder row. How: This returns the launcher card's own markup outright, never falling through to the real row below.
@@ -566,6 +573,8 @@ function RemCarCom ( { actStoObj, cheDatObj, draNamStr, extClaStr = '', isaOpeBo
 
 
 				<button
+					ref={ skiRefFun }
+
 					className={ cssModObj.actIcoBut }
 
 					aria-label='Skip reminder'
@@ -594,6 +603,8 @@ function RemCarCom ( { actStoObj, cheDatObj, draNamStr, extClaStr = '', isaOpeBo
 
 
 				<button
+					ref={ ediRefFun }
+
 					className={ cssModObj.actIcoBut }
 
 					aria-expanded={ isaOpeBoo }
@@ -742,6 +753,8 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 	const [ rmvIdeStr, setRmvIdeStr ] = React.useState< string | null >( null ); // What: Removing Identifier String And Setter. Why: A card slated for delete/skip needs to play its own collapse-out animation before the underlying task is actually removed. How: This is set right before that animation starts, then cleared once it ends.
 	const [ skiIdeStr, setSkiIdeStr ] = React.useState< string | null >( null ); // What: Skip Identifier String And Setter. Why: A card's own skip confirm is its own independent open/closed slot, separate from actEdiStr. How: This holds whichever task's own skip confirm is currently open.
 	const [ jusCheStr, setJusCheStr ] = React.useState< string | null >( null ); // What: Just Checked String And Setter. Why: A reminder that was just checked needs a brief "fresh" flourish, distinct from one that was already done. How: This is set on each fresh check and cleared after the p05 duration step.
+
+	const trgMapObj = useTrgMapFun(); // What: Trigger Map Object. Why: Each card's editor and skip confirm hand focus back to the button that opened them when they close. How: This keeps each card's "Edit" and "Skip" buttons by key for the two ColDisCom elements below.
 
 	const rmvActRef = React.useRef< ( () => void ) | null >( null ); // What: Remove Action Reference. Why: "Delete" and "Skip" share the same collapse-out animation, but each needs its own action to run once it finishes. How: This holds whichever thunk should run on the removing card's own animation end.
 
@@ -983,6 +996,8 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 
 
 		selCloRef.current = true; // What: Self-Close Flag Set. Why: The forced-close effect above must not also react to the addOpeBoo transition this cancel is about to cause. How: This flags selCloRef before anything else below runs.
+
+		if ( document.activeElement?.closest( '[data-element-name-hook~="remAddDiv"]' ) ) document.querySelector< HTMLElement >( '[data-element-name-hook~="remAddBut"]' )?.focus( { preventScroll : true } ); // What: Add Button Focus Handoff. Why: The form's "Cancel" (or the focus Escape was pressed in) is about to unmount with the form, so focus must move to the section's "Add a Reminder" button, which stays. How: This focuses that button, found by its hook, only while focus is inside the form, and does nothing while a tutorial stands in for the button.
 
 
 		if ( redMotFun() ) { // What: Reduced Motion Guard. Why: A user who prefers reduced motion should get an instant discard instead of an animated close. How: This clears the draft, closes the editor slot, and returns early.
@@ -1487,6 +1502,7 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 							actStoObj={ actStoObj }
 							cheDatObj={ ancDatObj }
 							draNamStr={ opeDraObj && opeDraObj.id === curTasObj.id ? opeDraObj.name : undefined } // What: Draft Name String. Why: While this card's editor is open, its name input edits the draft's name instead of the real one. How: This passes the draft's name only when the draft belongs to this reminder.
+							ediRefFun={ trgMapObj.setFun( 'edi:' + curTasObj.id ) }
 							extClaStr={ insIdeStr === curTasObj.id // What: Card Class Pick. Why: A card plays at most one entrance or exit animation, picked by which transition it is currently in. How: This checks each transition in priority order below, falling back to no class.
 								? cssModObj.todCarArtInserting                   // What: Just Added Class. Why: A newly added card plays its entrance animation. How: This applies while insIdeStr matches this card.
 								: rmvIdeStr === curTasObj.id                     // What: Removing Check. Why: A card being deleted plays its exit animation next in priority. How: This compares rmvIdeStr against this card.
@@ -1499,6 +1515,7 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 							}
 							isaOpeBoo={ opeTasStr === curTasObj.id }
 							jusCheStr={ jusCheStr }
+							skiRefFun={ trgMapObj.setFun( 'ski:' + curTasObj.id ) }
 							tasRcdObj={ curTasObj }
 
 							onAniEndFun={ ( aniEveObj ) => { // What: On Animate End Function. Why: This card's own collapse-in/out animations must clear their own staged flags, and only for the card's own outer element, not a bubbled child animation. How: This guards on the real target first, then clears insIdeStr and/or runs the deferred remove/skip action.
@@ -1552,7 +1569,7 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 
 
 
-						<ColDisCom open={ opeTasStr === curTasObj.id }>{ /* What: Collapse Disclosure Component. Why: The inline schedule editor opens only while this card's own edit affordance is open. How: This animates InlEdiCom open only while opeTasStr matches curTasObj's own ID. */ }
+						<ColDisCom open={ opeTasStr === curTasObj.id } trgEleFun={ trgMapObj.getFun( 'edi:' + curTasObj.id ) }>{ /* What: Collapse Disclosure Component. Why: The inline schedule editor opens only while this card's own edit affordance is open. How: This animates InlEdiCom open only while opeTasStr matches curTasObj's own ID, and hands focus to the card's "Edit" button when it closes with focus inside. */ }
 
 
 							<InlEdiCom
@@ -1595,7 +1612,7 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 
 
 
-						<ColDisCom open={ skiIdeStr === curTasObj.id }>{ /* What: Collapse Disclosure Component. Why: The skip confirm opens only while this card's own skip affordance is open. How: This animates the confirm prompt open only while skiIdeStr matches curTasObj's own ID. */ }
+						<ColDisCom open={ skiIdeStr === curTasObj.id } trgEleFun={ trgMapObj.getFun( 'ski:' + curTasObj.id ) }>{ /* What: Collapse Disclosure Component. Why: The skip confirm opens only while this card's own skip affordance is open. How: This animates the confirm prompt open only while skiIdeStr matches curTasObj's own ID, and hands focus to the card's "Skip" button when it closes with focus inside. */ }
 
 
 							{ ( () => { // What: Skip Confirm Content Function. Why: The confirm prompt's own wording depends on curTasObj's own next eligible day, computed once as an IIFE rather than inline in the JSX below. How: This resolves that next day, then returns the confirm/no-day-available markup.
