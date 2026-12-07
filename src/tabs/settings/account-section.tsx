@@ -31,8 +31,9 @@ import type { AccSynTyp } from '../../state/sync-run.ts'; // What: Account Sync 
  * bought, how sync is going and a "Sync now" button. A device's first sync
  * onto an account that already holds data asks which copy to keep. Failures
  * are announced through an alert region, and sign-in, link-sent, and purchase
- * news through a status region, both in the page and empty from the first
- * render.
+ * news through a status region, both in the page from the first render. The
+ * alert region is empty until a failure, while the status region already holds
+ * its sentence when the section opens signed in.
  *
  * Sections:
  *  - Helpers
@@ -826,7 +827,7 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 				data-element-name-hook='accStaPar'
 
 				role='status'
-			>{ accSynObj.purPenBoo ? 'Finishing your purchase.' : accUsrObj ? `Signed in as ${ accUsrObj.emaStr || 'your account' }.` : linSenStr ? `Sign-in link sent to ${ linSenStr }.` : '' }</p>{ /* What: Account Status Paragraph Element. Why: Signing in and sending a link change the section without moving focus, so screen readers need to hear it. How: This visually hidden status region is in the page and empty from the first render, gaining each result's sentence, the purchase finishing included. Its data-element-name-hook is read by the test suites. */ }
+			>{ accSynObj.purPenBoo ? 'Finishing your purchase.' : accUsrObj ? `Signed in as ${ accUsrObj.emaStr || 'your account' }.` : linSenStr ? `Sign-in link sent to ${ linSenStr }.` : '' }</p>{ /* What: Account Status Paragraph Element. Why: Signing in and sending a link change the section without moving focus, so screen readers need to hear it. How: This visually hidden status region is in the page from the first render and holds the sentence for the state the section is in, empty while signed out with nothing pending and already reading "Signed in as" the address when the section opens signed in, the purchase finishing included. Its data-element-name-hook is read by the test suites. */ }
 
 
 		</>
