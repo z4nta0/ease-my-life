@@ -3,13 +3,13 @@
 
 // #region Imports
 
+import { ALL_STA_ARR } from '../support/states.ts'; // What: All State Array. Why: The policy has to hold in each state the suites visit, the ones opened by hand included. How: This lists the shared, opened, and reachable states to load.
 import { expect      } from '@playwright/test';     // What: Expect. Why: Each check passes only when the policy is enforced and the page breaks none of its rules. How: This asserts on what each check collects from the page.
 import { LEG_PAT_ARR } from '../support/states.ts'; // What: Legal Path Array. Why: The privacy policy and terms are static pages of their own, outside the app's states. How: This lists their addresses.
 import { opeStaFun   } from '../support/states.ts'; // What: Open State Function. Why: Each state is opened the way the accessibility suite opens it. How: This loads the state and waits until it's settled.
 import { polSetFun   } from '../support/policy.ts'; // What: Policy Setup Function. Why: Every page loads under the headers Netlify really sends. How: This adds the headers and the violation listener.
 import { polVioFun   } from '../support/policy.ts'; // What: Policy Violation Function. Why: Each check reads what the browser refused. How: This reads the recorded violations.
 import { relCheFun   } from '../support/policy.ts'; // What: Relationship Check Function. Why: Every new tab link has to be closed off. How: This checks each carries noopener and noreferrer.
-import { STA_RCD_ARR } from '../support/states.ts'; // What: State Record Array. Why: The policy has to hold in each state the suites visit. How: This lists the states to load.
 import { test        } from '@playwright/test';     // What: Test. Why: Each state is its own test. How: This declares them.
 import { watErrFun   } from '../support/watch.ts';  // What: Watch Errors Function. Why: A page error under the policy is a failure even when nothing was refused. How: This collects page and console errors.
 
@@ -27,8 +27,8 @@ import { watErrFun   } from '../support/watch.ts';  // What: Watch Errors Functi
  * policy would block. Neither server reads Netlify's headers file, so every
  * response is given the headers the built dist/_headers sends with its path.
  * Its checks cover the policy and the protections the pages keep under it,
- * such as every state in the shared list the suites visit loading with no
- * policy violation.
+ * such as every shared, opened, and reachable state the suites visit loading
+ * with no policy violation.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -83,7 +83,7 @@ test( 'the policy refuses an injected inline script', async ( { page : curPagObj
 
 
 
-for ( const staRcdObj of STA_RCD_ARR ) { // What: State Loop. Why: Every state in the shared list has to work under the policy. How: This declares one test per state.
+for ( const staRcdObj of ALL_STA_ARR ) { // What: State Loop. Why: Every state the suites visit has to work under the policy, the opened and reachable ones included. How: This declares one test per state.
 
 
 	test( `${ staRcdObj.ideStr } breaks no rule of the security policy and closes off every new tab link`, async ( { page : curPagObj } ) => { // What: State Policy Test. Why: A blocked resource, such as a font, would break the app once deployed, and the policy can't be loosened to hide it. How: This opens the state under the policy and checks nothing was refused and every new tab link is closed off.
@@ -112,7 +112,10 @@ for ( const staRcdObj of STA_RCD_ARR ) { // What: State Loop. Why: Every state i
 
 
 
-		expect( errMesArr, errMesArr.join( '\n' ) ).toEqual( [] ); // What: Error Assertion. Why: A page that logged an error failed even if it loaded. How: This expects no errors.
+		const unePagArr = errMesArr.filter( ( errCurStr ) => staRcdObj.ideStr !== 'support-failed-desktop' || !/Failed to load resource|NetworkError|Load failed|Failed to fetch/.test( errCurStr ) ); // What: Unexpected Error Page Array. Why: The failed-send state drops its connection on purpose, so the browser logs that one refused request, which isn't a policy problem. How: This drops a failed-request message from that one state's errors, keeping every other message.
+
+
+		expect( unePagArr, unePagArr.join( '\n' ) ).toEqual( [] ); // What: Error Assertion. Why: A page that logged an error failed even if it loaded. How: This expects no errors beyond the failed send's own.
 
 
 	} );
@@ -153,7 +156,10 @@ for ( const legPatStr of LEG_PAT_ARR ) { // What: Legal Page Loop. Why: The lega
 
 
 
-		expect( errMesArr, errMesArr.join( '\n' ) ).toEqual( [] ); // What: Error Assertion. Why: A page that logged an error failed even if it loaded. How: This expects no errors.
+		const unePagArr = errMesArr.filter( ( errCurStr ) => staRcdObj.ideStr !== 'support-failed-desktop' || !/Failed to load resource|NetworkError|Load failed|Failed to fetch/.test( errCurStr ) ); // What: Unexpected Error Page Array. Why: The failed-send state drops its connection on purpose, so the browser logs that one refused request, which isn't a policy problem. How: This drops a failed-request message from that one state's errors, keeping every other message.
+
+
+		expect( unePagArr, unePagArr.join( '\n' ) ).toEqual( [] ); // What: Error Assertion. Why: A page that logged an error failed even if it loaded. How: This expects no errors beyond the failed send's own.
 
 
 	} );
