@@ -742,8 +742,10 @@ async function reaHitFun ( hanCurObj : ElementHandle< Element > ) : Promise< boo
  * marked current (aria-current, or a data-*-current-active attribute), one
  * marked selected (a data-*-select-active attribute), and a radio already
  * checked, whose click chooses what's already chosen, may skip the hover
- * look. A control that is disabled through aria-disabled or a
- * data-*-disabled-active attribute, such as an info tip trigger standing in
+ * look, and so may a card flagged as needed (a data-*-needed-active
+ * attribute), whose click returns at once while it is blocked. A control
+ * that is disabled through aria-disabled or a data-*-disabled-active
+ * attribute, such as an info tip trigger standing in
  * for a disabled button, may skip both looks; one that only holds a disabled
  * control doesn't. A hover card that isn't a control and whose cursor isn't
  * the pointer, such as an open row's header, may skip the hover look too.
@@ -771,6 +773,7 @@ function stiConFun ( conCurEle : Element, conSelStr : string ) : { dowBoo : bool
 	const cheRadBoo = conCurEle.matches( '[role="radio"][aria-checked="true"], input[type="radio"]:checked' ); // What: Checked Radio Boolean. Why: The user decided on 2026-11-18 that a chosen theme row or mode card stays still, since clicking it re-chooses the same one. How: This is true for a radio role marked checked or a native radio that is.
 	const curMarBoo = ( conCurEle.hasAttribute( 'aria-current' ) && conCurEle.getAttribute( 'aria-current' ) !== 'false' ) || [ ...conCurEle.attributes ].some( ( attCurObj ) => /^data-[a-z-]+-current-active$/.test( attCurObj.name ) ); // What: Current Marked Boolean. Why: The user decided on 2026-11-18 that a control marked current, such as the current tab, stays still, since clicking it opens what's already open. How: This is true for an element carrying aria-current, or a data-*-current-active attribute such as the picker form's current step.
 	const disWraBoo = conCurEle.matches( '[aria-disabled="true"]' ) || [ ...conCurEle.attributes ].some( ( attCurObj ) => /^data-[a-z-]+-disabled-active$/.test( attCurObj.name ) );             // What: Disabled Wrap Boolean. Why: The user decided on 2026-11-18 that an info tip trigger around a disabled control stays still on hover and on press, since its action can't run. How: This is true for an element marked aria-disabled or by a data-*-disabled-active attribute, such as the tip on the already-included \"Send to Today\" button, and never for a control that merely holds a disabled one.
+	const neeMarBoo = [ ...conCurEle.attributes ].some( ( attCurObj ) => /^data-[a-z-]+-needed-active$/.test( attCurObj.name ) ); // What: Needed Marked Boolean. Why: A tutorial card flagged as needed ignores a click while it is blocked, so it stays still on hover. How: This is true for an element carrying a data-*-needed-active attribute.
 	const poiOffBoo = !conCurEle.matches( conSelStr ) && getComputedStyle( conCurEle ).cursor !== 'pointer'; // What: Pointer Off Boolean. Why: A card that isn't a control and shows no pointer cursor, such as an open row's header, does nothing on a click, so it stays still per the user's decision of 2026-11-18. How: This is true for a non-control whose computed cursor isn't the pointer.
 	const selMarBoo = [ ...conCurEle.attributes ].some( ( attCurObj ) => /^data-[a-z-]+-select-active$/.test( attCurObj.name ) ); // What: Selected Marked Boolean. Why: The user decided on 2026-11-19 that a selected tab, range pill, or chip whose click re-selects what is already selected stays still. How: This is true for an element carrying a data-*-select-active attribute, such as the Stats tab's selected range pill.
 
@@ -779,8 +782,8 @@ function stiConFun ( conCurEle : Element, conSelStr : string ) : { dowBoo : bool
 	return { // What: Still Verdict Return. Why: The probe skips only the look the decision exempts. How: This frees the hover look for every still case and the press look for a disabled wrapper alone.
 
 
-		dowBoo : disWraBoo,                                                   // What: Down Boolean. Why: Only a control whose action can't run may skip the press look too. How: This is true for a disabled wrapper.
-		hovBoo : cheRadBoo || curMarBoo || disWraBoo || poiOffBoo || selMarBoo // What: Hover Boolean. Why: Every still case may skip the hover look. How: This is true when any of the five holds.
+		dowBoo : disWraBoo,                                                                // What: Down Boolean. Why: Only a control whose action can't run may skip the press look too. How: This is true for a disabled wrapper.
+		hovBoo : cheRadBoo || curMarBoo || disWraBoo || neeMarBoo || poiOffBoo || selMarBoo // What: Hover Boolean. Why: Every still case may skip the hover look. How: This is true when any of the six holds.
 
 
 	};

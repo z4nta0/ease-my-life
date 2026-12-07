@@ -47,7 +47,7 @@
 
 
 }
-.todCarArt:hover { /* What: Hovered Today Card Article. Why: The card should respond to the pointer. How: This darkens its border slightly. */
+.todCarArt:hover:not( [data-card-needed-active] ) { /* What: Hovered Today Card Article. Why: The card should respond to the pointer, except while it is flagged as needed, since a click on it then does nothing. How: This darkens the border of every card but a needed one slightly. */
 
 
 	border-color : var( --bor-hov-col ); /* Border Hover Color = oklch( 0.83 0.005 240 ) */
@@ -75,18 +75,11 @@
 
 
 }
-.todCarArt[data-card-needed-active] { /* What: Needed Today Card Article. Why: A tutorial that can't run yet is flagged as unfinished, warm rather than red, since nothing is wrong. How: This tints the card's border and surface with the warm color, and must stay after the hover and pressed rules so it wins. */
+.todCarArt[data-card-needed-active] { /* What: Needed Today Card Article. Why: A tutorial that can't run yet is flagged as unfinished, warm rather than red, since nothing is wrong. How: This tints the card's border and surface with the warm color, and must stay after the pressed rule so it wins. */
 
 
 	background   : oklch( from var( --acc-sec-col ) l c h / var( --cdn-pow-010-rec ) ); /* Accent Secondary Color = oklch( 0.62 0.13 50 ), Core-Design-Number to the Power of 10 Reciprocal ~= 0.060 */
 	border-color : oklch( from var( --acc-sec-col ) l c h / var( --cdn-pow-002-rec ) ); /* Accent Secondary Color = oklch( 0.62 0.13 50 ), Core-Design-Number to the Power of 2 Reciprocal ~= 0.570 */
-
-
-}
-.todCarArt[data-card-needed-active]:hover { /* What: Hovered Needed Today Card Article. Why: The flagged card should still respond to the pointer. How: This deepens its warm border. */
-
-
-	border-color : oklch( from var( --acc-sec-col ) l c h / var( --cdn-pow-001-rec ) ); /* Accent Secondary Color = oklch( 0.62 0.13 50 ), Core-Design-Number to the Power of 1 Reciprocal ~= 0.755 */
 
 
 }
