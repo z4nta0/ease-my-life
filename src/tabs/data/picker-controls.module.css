@@ -1372,7 +1372,7 @@
 
 /* #region easConDiv */
 
-.easConDiv { /* What: Ease Config Div. Why: The ease picker's "Fill" or "Refill" row sits flush in the Item Controls group. How: This clears its box chrome so its row runs full-bleed. */
+.easConDiv { /* What: Ease Config Div. Why: The ease picker's Fill or Refill row sits flush in the Item Controls group. How: This clears its box chrome so its row runs full-bleed. */
 
 
 	background    : none;

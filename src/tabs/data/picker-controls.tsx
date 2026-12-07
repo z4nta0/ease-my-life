@@ -403,11 +403,11 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 	// #region Fill Summary
 
-	const isaEasBoo = draPicObj.mode === 'ease-up' || draPicObj.mode === 'ease-down';                                                                            // What: Is-An Ease Boolean. Why: Item Controls' own "Fill"/"Refill" row below only applies to an ease-mode picker. How: This is true whenever draPicObj.mode is 'ease-up' or 'ease-down'.
+	const isaEasBoo = draPicObj.mode === 'ease-up' || draPicObj.mode === 'ease-down';                                                                            // What: Is-An Ease Boolean. Why: Item Controls' own Fill/Refill row below only applies to an ease-mode picker. How: This is true whenever draPicObj.mode is 'ease-up' or 'ease-down'.
 	const isaDowBoo = draPicObj.mode === 'ease-down'; // What: Is-A Down Boolean. Why: Ease-up and ease-down share most UI but need opposite "Fill"/"Refill" wording. How: This is true only for 'ease-down'.
-	const notFulNum = filAllBoo ? 0 : picIteArr.filter( ( iteCurObj ) => ( iteCurObj.value ?? 0 ) < ( draPicObj.threshold ?? PIC_NAM_OBJ.THR_VAL_NUM ) ).length; // What: Not Full Number. Why: The "Fill"/"Refill" row's own summary needs to know how many items still aren't at full charge. How: This counts none once "Fill all" is pending in the draft, otherwise every item whose own value falls short of the picker's own threshold.
+	const notFulNum = filAllBoo ? 0 : picIteArr.filter( ( iteCurObj ) => ( iteCurObj.value ?? 0 ) < ( draPicObj.threshold ?? PIC_NAM_OBJ.THR_VAL_NUM ) ).length; // What: Not Full Number. Why: The Fill/Refill row's own summary needs to know how many items still aren't at full charge. How: This counts none once "Fill all" is pending in the draft, otherwise every item whose own value falls short of the picker's own threshold.
 
-	const filSubEle = notFulNum === 0 // What: Fill Sub Element. Why: The Item Controls' own "Fill"/"Refill" row needs a live one-line summary of how many items still need charging. How: This picks a fully-charged message when notFulNum is 0, otherwise pluralizes the remaining count.
+	const filSubEle = notFulNum === 0 // What: Fill Sub Element. Why: The Item Controls' own Fill/Refill row needs a live one-line summary of how many items still need charging. How: This picks a fully-charged message when notFulNum is 0, otherwise pluralizes the remaining count.
 		? <><strong>all items</strong> are fully charged</>                                                                                 // What: All Full Branch. Why: Nothing is left to charge. How: This says every item is fully charged.
 		: <><strong>{ notFulNum } { notFulNum === 1 ? 'item' : 'items' }</strong> { notFulNum === 1 ? 'is' : 'are' } not at full charge</>; // What: Some Short Branch. Why: The user needs to know how many items still fall short. How: This names notFulNum, pluralizing item/is to match.
 
@@ -1776,7 +1776,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 
-			<div className={` ${ cssModObj.conGroDiv }   ${ cssModObj.conGroDivItems } `}>{ /* What: Controls Group Div Element. Why: Avoid-duplicates and "Fill"/"Refill" both act on this picker's items rather than its own type or schedule, so they get their own group, which the Items modifier class styles. How: This wraps the subhead, the avoid-duplicates row, and the "Fill"/"Refill" row below. */ }
+			<div className={` ${ cssModObj.conGroDiv }   ${ cssModObj.conGroDivItems } `}>{ /* What: Controls Group Div Element. Why: Avoid-duplicates and "Fill"/"Refill" both act on this picker's items rather than its own type or schedule, so they get their own group, which the Items modifier class styles. How: This wraps the subhead, the avoid-duplicates row, and the Fill/Refill row below. */ }
 
 
 				<div className={ cssModObj.conSubDiv }>Item Controls</div>{ /* What: Controls Subhead Div Element. Why: Every Controls group needs its own labeled subhead. How: This renders the literal text "Item Controls". */ }
@@ -1836,7 +1836,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 					>{ /* What: Ease Config Div Element. Why: Help mode gives this section mode-specific copy ("Fill" vs. "Refill"), telling the two apart by its ease-up/ease-down state attributes. How: This wraps whichever of the 2 mode-specific rows below matches draPicObj.mode. Its data-element-name-hook is read by help mode. */ }
 
 
-						{ draPicObj.mode === 'ease-up' && ( // What: Ease Up Check. Why: Only ease-up gets the "Fill" wording and action. How: This renders the "Fill" row only while draPicObj.mode is 'ease-up'.
+						{ draPicObj.mode === 'ease-up' && ( // What: Ease Up Check. Why: Only ease-up gets the "Fill" wording and action. How: This renders the Fill row only while draPicObj.mode is 'ease-up'.
 
 
 							<div
@@ -1873,7 +1873,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 
-						{ draPicObj.mode === 'ease-down' && ( // What: Ease Down Check. Why: Only ease-down gets the "Refill" wording and action. How: This renders the "Refill" row only while draPicObj.mode is 'ease-down'.
+						{ draPicObj.mode === 'ease-down' && ( // What: Ease Down Check. Why: Only ease-down gets the "Refill" wording and action. How: This renders the Refill row only while draPicObj.mode is 'ease-down'.
 
 
 							<div

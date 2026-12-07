@@ -7,7 +7,7 @@ import cssModObj from './conditional-controls.module.css'; // What: CSS Module O
 import React     from 'react';                             // What: React. Why: This file's components use React's own APIs and types. How: This is used directly (React.useId, for one).
 
 
-import { BooResCom   } from './boost-reset.tsx';       // What: Boost Reset Component. Why: The dynamic mode's own accrued miss-boost needs a display plus a manual reset control. How: This is rendered in the dynamic-mode "Boost" row below.
+import { BooResCom   } from './boost-reset.tsx';       // What: Boost Reset Component. Why: The dynamic mode's own accrued miss-boost needs a display plus a manual reset control. How: This is rendered in the dynamic-mode Boost row below.
 import { ColDisCom   } from './collapse.tsx';          // What: Collapse Disclosure Component. Why: The mode hints and the per-mode settings blocks need to animate open and closed as the selected mode changes. How: This wraps each mode's hint text and each per-mode settings block in this file.
 import { CON_NAM_OBJ } from '../core/conditionals.ts'; // What: Conditionals Namespace Object. Why: The odds stepper and a brand-new draft fall back to the shared default odds. How: This reads CON_NAM_OBJ.DEF_ODD_NUM.
 import { FilButCom   } from './fill-button.tsx';       // What: Fill Button Component. Why: The ease-up and ease-down modes both need a manual full-charge control. How: This is rendered in FilRowCom below, once per direction.
@@ -33,8 +33,8 @@ import type { ModNamTyp } from '../core/data-model.ts'; // What: Mode Name Type.
  * create-flow and the Data tab's conditional editor. It mirrors the per-item
  * picker controls: a mode radio (sharing its options with the picker editor's
  * mode radio, though its hint copy is its own), then whichever per-mode
- * settings block matches the selected mode (an "Odds" stepper for
- * weighted/dynamic, a "Boost" readout for dynamic, "Soonest"/"Latest" steppers
+ * settings block matches the selected mode (an Odds stepper for
+ * weighted/dynamic, a Boost readout for dynamic, Soonest/Latest steppers
  * plus a "Fill"/"Refill" button for the ease modes), plus a name field, the
  * day-off replacement card text, and an "Active" toggle.
  *
@@ -66,7 +66,7 @@ const CON_HIN_OBJ : Record< string, string[] > = { // What: Conditional Hint Obj
 
 
 
-const RAN_NOT_STR = 'Truly Random conditionals have no options and function like a coin flip. For example, it is 50/50 whether it gets triggered or not.'; // What: Random Note String. Why: The random mode's own settings block has no adjustable control at all, just this fixed explanation. How: This is rendered as the sub-line text of the random-mode "Weight" row in the ColDisCom below.
+const RAN_NOT_STR = 'Truly Random conditionals have no options and function like a coin flip. For example, it is 50/50 whether it gets triggered or not.'; // What: Random Note String. Why: The random mode's own settings block has no adjustable control at all, just this fixed explanation. How: This is rendered as the sub-line text of the random-mode Weight row in the ColDisCom below.
 
 // #endregion Constants
 
@@ -278,7 +278,7 @@ type FrcProTyp = { chrValNum : number, isaDowBoo : boolean, labTexStr : string, 
  * @param props.chrValNum   - Charge Value Number: The conditional's current
  *                            charge.
  * @param props.isaDowBoo   - Is-A Down Boolean: Whether the row is ease-down's
- *                            "Refill" row rather than ease-up's "Fill" row.
+ *                            Refill row rather than ease-up's Fill row.
  * @param props.labTexStr   - Label Text String: The row's own label, also
  *                            the button's text.
  * @param props.onFilActFun - On Fill Action Function: Called when the button
@@ -303,8 +303,8 @@ function FilRowCom ( { chrValNum, isaDowBoo, labTexStr, onFilActFun, thrValNum }
 		<div
 			className={ cssModObj.ediRowDiv }
 
-			data-ease-down-active={ isaDowBoo || undefined } // What: Ease Down Active Attribute. Why: Help mode finds the "Refill" row as an ease-down row without reading its classes. How: This is present only while isaDowBoo is true, since undefined drops the attribute entirely.
-			data-ease-up-active={ !isaDowBoo || undefined } // What: Ease Up Active Attribute. Why: Help mode finds the "Fill" row as an ease-up row without reading its classes. How: This is present only while isaDowBoo is false, since undefined drops the attribute entirely.
+			data-ease-down-active={ isaDowBoo || undefined } // What: Ease Down Active Attribute. Why: Help mode finds the Refill row as an ease-down row without reading its classes. How: This is present only while isaDowBoo is true, since undefined drops the attribute entirely.
+			data-ease-up-active={ !isaDowBoo || undefined } // What: Ease Up Active Attribute. Why: Help mode finds the Fill row as an ease-up row without reading its classes. How: This is present only while isaDowBoo is false, since undefined drops the attribute entirely.
 			data-element-name-hook='ediRowDiv'
 		>{ /* What: Editor Row Div Element. Why: The conditional's own charge can be jumped straight to full instead of waiting out the drift or a fresh streak. How: This wraps the label block and the FilButCom button below. Its data-element-name-hook is read by the tours and help mode. */ }
 
@@ -401,8 +401,8 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 	const curModStr = conDraObj.mode || 'random';                           // What: Current Mode String. Why: The mode flags and the per-mode settings blocks below read the conditional's own currently-selected mode. How: This falls back to 'random' for a brand-new conDraObj with no mode set yet.
 	const isaEasBoo = curModStr === 'ease-up' || curModStr === 'ease-down'; // What: Is-An Ease Boolean. Why: The ease-up and ease-down modes share one settings block, distinct from the probability-family modes. How: This is true only for those 2 mode keys.
 	const isaDowBoo = curModStr === 'ease-down';                            // What: Is-A Down Boolean. Why: Ease-up and ease-down share most of their own settings block but differ in a few labels and directions. How: This is true only for the 'ease-down' mode key.
-	const useWeiBoo = curModStr === 'weighted' || curModStr === 'dynamic';  // What: Use Weight Boolean. Why: The weighted and dynamic modes share one "Odds" settings block, distinct from random and the ease modes. How: This is true only for those 2 mode keys.
-	const isaDynBoo = curModStr === 'dynamic';                              // What: Is-A Dynamic Boolean. Why: Only the dynamic mode also shows its own "Boost" row inside the shared "Odds" block. How: This is true only for the 'dynamic' mode key.
+	const useWeiBoo = curModStr === 'weighted' || curModStr === 'dynamic';  // What: Use Weight Boolean. Why: The weighted and dynamic modes share one Odds settings block, distinct from random and the ease modes. How: This is true only for those 2 mode keys.
+	const isaDynBoo = curModStr === 'dynamic';                              // What: Is-A Dynamic Boolean. Why: Only the dynamic mode also shows its own Boost row inside the shared Odds block. How: This is true only for the 'dynamic' mode key.
 	const isaInlBoo = layVarStr === 'inline';                               // What: Is-An Inline Boolean. Why: The inline variant needs a tighter layout than the card variant. How: This is true only when the caller passed layVarStr='inline'.
 
 	// #endregion Mode Flags
@@ -413,11 +413,11 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 
 	const easMinNum = conDraObj.easeMin ?? PIC_NAM_OBJ.DEF_EAS_OBJ.easeMin; // What: Ease Minimum Number. Why: The ease-mode settings block needs a resolved lower bound of the drift range, defaulting a brand-new conDraObj to the pickers' default band. How: This reads conDraObj.easeMin, falling back to DEF_EAS_OBJ's when it is nullish.
 	const easMaxNum = conDraObj.easeMax ?? PIC_NAM_OBJ.DEF_EAS_OBJ.easeMax; // What: Ease Maximum Number. Why: The ease-mode settings block needs a resolved upper bound of the drift range, defaulting a brand-new conDraObj to the pickers' default band. How: This reads conDraObj.easeMax, falling back to DEF_EAS_OBJ's when it is nullish.
-	const sooDayNum = PIC_NAM_OBJ.driDayFun( easMaxNum );                   // What: Soonest Day Number. Why: The "Soonest"/"Shortest" stepper below needs a plain day count, not the raw drift amount it is derived from. How: This calls PIC_NAM_OBJ.driDayFun against easMaxNum.
-	const latDayNum = PIC_NAM_OBJ.driDayFun( easMinNum );                   // What: Latest Day Number. Why: The "Latest"/"Longest" stepper below needs a plain day count, not the raw drift amount it is derived from. How: This calls PIC_NAM_OBJ.driDayFun against easMinNum.
+	const sooDayNum = PIC_NAM_OBJ.driDayFun( easMaxNum );                   // What: Soonest Day Number. Why: The Soonest/Shortest stepper below needs a plain day count, not the raw drift amount it is derived from. How: This calls PIC_NAM_OBJ.driDayFun against easMaxNum.
+	const latDayNum = PIC_NAM_OBJ.driDayFun( easMinNum );                   // What: Latest Day Number. Why: The Latest/Longest stepper below needs a plain day count, not the raw drift amount it is derived from. How: This calls PIC_NAM_OBJ.driDayFun against easMinNum.
 
 
-	const appSooFun = ( dayCouNum : number ) => { // What: Apply Soonest Function. Why: Editing the "Soonest"/"Shortest" stepper must convert its own day count back into a drift amount and commit it. How: This clamps dayCouNum to [1, 100], converts it via PIC_NAM_OBJ.dayDriFun, and patches easeMax, lowering easeMin to match if it would otherwise sit above it.
+	const appSooFun = ( dayCouNum : number ) => { // What: Apply Soonest Function. Why: Editing the Soonest/Shortest stepper must convert its own day count back into a drift amount and commit it. How: This clamps dayCouNum to [1, 100], converts it via PIC_NAM_OBJ.dayDriFun, and patches easeMax, lowering easeMin to match if it would otherwise sit above it.
 
 
 		const newAmoNum = PIC_NAM_OBJ.dayDriFun( Math.max( 1, Math.min( 100, dayCouNum ) ) ); // What: New Amount Number. Why: The clamped day count must be converted back into the drift amount easeMax actually stores. How: This calls PIC_NAM_OBJ.dayDriFun against dayCouNum, clamped to [1, 100] first.
@@ -437,7 +437,7 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 
 
 
-	const appLatFun = ( dayCouNum : number ) => { // What: Apply Latest Function. Why: Editing the "Latest"/"Longest" stepper must convert its own day count back into a drift amount and commit it. How: This clamps dayCouNum to [1, 100], converts it via PIC_NAM_OBJ.dayDriFun, and patches easeMin, raising easeMax to match if it would otherwise fall below it.
+	const appLatFun = ( dayCouNum : number ) => { // What: Apply Latest Function. Why: Editing the Latest/Longest stepper must convert its own day count back into a drift amount and commit it. How: This clamps dayCouNum to [1, 100], converts it via PIC_NAM_OBJ.dayDriFun, and patches easeMin, raising easeMax to match if it would otherwise fall below it.
 
 
 		const newAmoNum = PIC_NAM_OBJ.dayDriFun( Math.max( 1, Math.min( 100, dayCouNum ) ) ); // What: New Amount Number. Why: The clamped day count must be converted back into the drift amount easeMin actually stores. How: This calls PIC_NAM_OBJ.dayDriFun against dayCouNum, clamped to [1, 100] first.
@@ -460,11 +460,11 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 	const sooLabStr = isaDowBoo ? 'Shortest' : 'Soonest'; // What: Soonest Label String. Why: Ease-down phrases this bound as "Shortest" instead of "Soonest". How: This picks the label based on isaDowBoo.
 	const latLabStr = isaDowBoo ? 'Longest' : 'Latest';   // What: Latest Label String. Why: Ease-down phrases this bound as "Longest" instead of "Latest". How: This picks the label based on isaDowBoo.
 
-	const sooSubStr = isaDowBoo // What: Soonest Sub String. Why: The "Soonest"/"Shortest" row's own summary phrase reads differently for each direction. How: This picks the ease-down or ease-up phrase below based on isaDowBoo.
+	const sooSubStr = isaDowBoo // What: Soonest Sub String. Why: The Soonest/Shortest row's own summary phrase reads differently for each direction. How: This picks the ease-down or ease-up phrase below based on isaDowBoo.
 		? `stays triggered ${ sooDayNum } ${ sooDayNum === 1 ? 'day' : 'days' } minimum` // What: Ease-Down Soonest Phrase. Why: For ease-down this bound is a floor on how long the conditional stays triggered, not a wait before it can trigger. How: This names sooDayNum, pluralizing "day" to match it.
 		: `${ sooDayNum } ${ sooDayNum === 1 ? 'day' : 'days' } until it can trigger`;   // What: Ease-Up Soonest Phrase. Why: For ease-up this bound is a wait before the conditional can first trigger. How: This names sooDayNum, pluralizing "day" to match it.
 
-	const latSubStr = isaDowBoo // What: Latest Sub String. Why: The "Latest"/"Longest" row's own summary phrase reads differently for each direction. How: This picks the ease-down or ease-up phrase below based on isaDowBoo.
+	const latSubStr = isaDowBoo // What: Latest Sub String. Why: The Latest/Longest row's own summary phrase reads differently for each direction. How: This picks the ease-down or ease-up phrase below based on isaDowBoo.
 		? `stays triggered ${ latDayNum } ${ latDayNum === 1 ? 'day' : 'days' } maximum` // What: Ease-Down Latest Phrase. Why: For ease-down this bound is a ceiling on how long the conditional stays triggered. How: This names latDayNum, pluralizing "day" to match it.
 		: `${ latDayNum } ${ latDayNum === 1 ? 'day' : 'days' } until it must trigger`;  // What: Ease-Up Latest Phrase. Why: For ease-up this bound is a deadline before the conditional must trigger. How: This names latDayNum, pluralizing "day" to match it.
 
@@ -472,7 +472,7 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 
 
 
-	const thrValNum = conDraObj.threshold ?? PIC_NAM_OBJ.THR_VAL_NUM; // What: Threshold Value Number. Why: The "Fill"/"Refill" row below needs the conditional's own resolved charge ceiling to know when it is already full. How: This reads conDraObj.threshold, falling back to THR_VAL_NUM when it is nullish.
+	const thrValNum = conDraObj.threshold ?? PIC_NAM_OBJ.THR_VAL_NUM; // What: Threshold Value Number. Why: The Fill/Refill row below needs the conditional's own resolved charge ceiling to know when it is already full. How: This reads conDraObj.threshold, falling back to THR_VAL_NUM when it is nullish.
 
 
 
@@ -586,7 +586,7 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 
 
 
-			<div className={ cssModObj.typGroDiv }>{ /* What: Type Group Div Element. Why: The mode radio and every per-mode settings block below need one shared wrapping element for layout. How: This wraps, in order, the mode fieldset, the random mode's 50/50 note, the "Odds" block, and the ease-mode settings block, each of those three in its own ColDisCom, then the "Active" row. */ }
+			<div className={ cssModObj.typGroDiv }>{ /* What: Type Group Div Element. Why: The mode radio and every per-mode settings block below need one shared wrapping element for layout. How: This wraps, in order, the mode fieldset, the random mode's 50/50 note, the Odds block, and the ease-mode settings block, each of those three in its own ColDisCom, then the Active row. */ }
 
 
 				<fieldset
@@ -760,14 +760,14 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 
 
 
-				<ColDisCom open={ useWeiBoo }>{ /* What: Collapse Disclosure Component. Why: Only the weighted and dynamic modes have an adjustable odds percentage. How: This animates the "Odds" row, and for dynamic the nested "Boost" row, open only while useWeiBoo is true. */ }
+				<ColDisCom open={ useWeiBoo }>{ /* What: Collapse Disclosure Component. Why: Only the weighted and dynamic modes have an adjustable odds percentage. How: This animates the Odds row, and for dynamic the nested Boost row, open only while useWeiBoo is true. */ }
 
 
 					<div
 						className={ cssModObj.conTypDiv }
 
 						data-element-name-hook='conTypDiv'
-					>{ /* What: Conditional Type Div Element. Why: This groups the weighted and dynamic modes' "Odds" row and the dynamic-only "Boost" row using the shared editor row layout. How: This wraps the "Odds" editor row and the nested "Boost" ColDisCom below. Its data-element-name-hook is read by help mode. */ }
+					>{ /* What: Conditional Type Div Element. Why: This groups the weighted and dynamic modes' Odds row and the dynamic-only Boost row using the shared editor row layout. How: This wraps the Odds editor row and the nested Boost ColDisCom below. Its data-element-name-hook is read by help mode. */ }
 
 
 						<div
@@ -824,7 +824,7 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 
 
 
-						<ColDisCom open={ isaDynBoo }>{ /* What: Collapse Disclosure Component. Why: Only the dynamic mode has an accrued miss-boost to show and reset. How: This animates the "Boost" row open only while isaDynBoo is true. */ }
+						<ColDisCom open={ isaDynBoo }>{ /* What: Collapse Disclosure Component. Why: Only the dynamic mode has an accrued miss-boost to show and reset. How: This animates the Boost row open only while isaDynBoo is true. */ }
 
 
 							<div
@@ -884,7 +884,7 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 						className={ cssModObj.conTypDiv }
 
 						data-element-name-hook='conTypDiv'
-					>{ /* What: Conditional Type Div Element. Why: The ease-mode settings need one wrapper for their bound rows and the "Fill" or "Refill" row. How: This groups the "Soonest"/"Shortest" row, the "Latest"/"Longest" row, and the direction-specific "Fill"/"Refill" row below. Its data-element-name-hook is read by help mode. */ }
+					>{ /* What: Conditional Type Div Element. Why: The ease-mode settings need one wrapper for their bound rows and the Fill or Refill row. How: This groups the Soonest/Shortest row, the Latest/Longest row, and the direction-specific Fill/Refill row below. Its data-element-name-hook is read by help mode. */ }
 
 
 						<BouRowCom
@@ -909,34 +909,34 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 
 
 
-						{ !isaDowBoo && ( // What: Fill Row Visibility Check. Why: Only ease-up's own charge can be jumped straight to full via this shortcut. How: This renders the "Fill" row only while isaDowBoo is false.
+						{ !isaDowBoo && ( // What: Fill Row Visibility Check. Why: Only ease-up's own charge can be jumped straight to full via this shortcut. How: This renders the Fill row only while isaDowBoo is false.
 
 
 							<FilRowCom
 								chrValNum={ conDraObj.value ?? 0 }
-								isaDowBoo={ false } // What: Is-A Down Boolean. Why: The "Fill" row belongs to ease-up. How: This is false, marking the row as an ease-up row for help mode.
+								isaDowBoo={ false } // What: Is-A Down Boolean. Why: The Fill row belongs to ease-up. How: This is false, marking the row as an ease-up row for help mode.
 								labTexStr='Fill'
 								thrValNum={ thrValNum }
 
 								onFilActFun={ () => patSetFun( { triggered : true, value : thrValNum } ) } // What: On Fill Action Function. Why: A fully charged conditional is triggered in both ease directions, so filling must set both fields together. How: This sets value to thrValNum and triggered to true.
-							/> // What: Fill Row Component. Why: Ease-up's own charge can be jumped straight to full instead of waiting out the drift. How: This renders the "Fill" row, marked as an ease-up row.
+							/> // What: Fill Row Component. Why: Ease-up's own charge can be jumped straight to full instead of waiting out the drift. How: This renders the Fill row, marked as an ease-up row.
 
 
 						) }
 
 
 
-						{ isaDowBoo && ( // What: Refill Row Visibility Check. Why: Only ease-down's own charge can be jumped straight back to full via this shortcut. How: This renders the "Refill" row only while isaDowBoo is true.
+						{ isaDowBoo && ( // What: Refill Row Visibility Check. Why: Only ease-down's own charge can be jumped straight back to full via this shortcut. How: This renders the Refill row only while isaDowBoo is true.
 
 
 							<FilRowCom
 								chrValNum={ conDraObj.value ?? 0 }
-								isaDowBoo={ true } // What: Is-A Down Boolean. Why: The "Refill" row belongs to ease-down. How: This is true, marking the row as an ease-down row for help mode.
+								isaDowBoo={ true } // What: Is-A Down Boolean. Why: The Refill row belongs to ease-down. How: This is true, marking the row as an ease-down row for help mode.
 								labTexStr='Refill'
 								thrValNum={ thrValNum }
 
 								onFilActFun={ () => patSetFun( { triggered : true, value : thrValNum } ) } // What: On Fill Action Function. Why: A fully charged conditional is triggered in both ease directions, so filling must set both fields together. How: This sets value to thrValNum and triggered to true.
-							/> // What: Fill Row Component. Why: Ease-down's own charge can be jumped straight back to full instead of waiting out a fresh streak. How: This renders the "Refill" row, marked as an ease-down row.
+							/> // What: Fill Row Component. Why: Ease-down's own charge can be jumped straight back to full instead of waiting out a fresh streak. How: This renders the Refill row, marked as an ease-down row.
 
 
 						) }
@@ -953,7 +953,7 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 					className={ cssModObj.conTypDiv }
 
 					data-element-name-hook='conTypDiv'
-				>{ /* What: Conditional Type Div Element. Why: The "Active" toggle applies regardless of mode, so it sits outside every mode-gated ColDisCom above. How: This wraps the one "Active" editor row below. Its data-element-name-hook is read by help mode. */ }
+				>{ /* What: Conditional Type Div Element. Why: The "Active" toggle applies regardless of mode, so it sits outside every mode-gated ColDisCom above. How: This wraps the one Active editor row below. Its data-element-name-hook is read by help mode. */ }
 
 
 					<div

@@ -770,7 +770,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 
 	},
 
-	{ // What: Picker Holidays Toggle Help Item. Why: This is the on-demand help tip for the Picker Holidays Toggle element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // This is the last "When it runs" row now, "Avoid duplicate items" moved out to its own "Item Controls" section below (see that entry's own comment), so nothing follows this one here.
+	{ // What: Picker Holidays Toggle Help Item. Why: This is the on-demand help tip for the Picker Holidays Toggle element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // This is the last "When it runs" row now, "Avoid duplicate items" moved out to its own Item Controls section below (see that entry's own comment), so nothing follows this one here.
 
 
 		ideStr    : 'dataPickerSkipHolidays',
@@ -783,7 +783,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 
 	},
 
-	{ // What: Picker Duplicate Items Toggle Help Item. Why: This is the on-demand help tip for the Picker Duplicate Items Toggle element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // Moved out of "When it runs" into its own "Item Controls" section (alongside "Fill"/"Refill" below), avoiding duplicate item names has nothing to do with the Daily generator/schedule that section is about.
+	{ // What: Picker Duplicate Items Toggle Help Item. Why: This is the on-demand help tip for the Picker Duplicate Items Toggle element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // Moved out of "When it runs" into its own Item Controls section (alongside "Fill"/"Refill" below), avoiding duplicate item names has nothing to do with the Daily generator/schedule that section is about.
 
 
 		ideStr    : 'dataPickerAvoidDuplicates',
@@ -796,7 +796,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 
 	},
 
-	// "Fill"/"Refill" acts on every item in this picker at once (actions.filPicFun), not just one. Moved out of "How it picks" into "Item Controls" alongside "Avoid duplicate items" above (see that entry's own comment), filling every item's charge is an items operation, not part of the picker's own ruleset. // padYcoNum:0, touches Picker Duplicate Items Toggle above with zero gap. // Split by mode (easConDiv's own ease-up/ease-down state, tabs/data/picker-controls.tsx) rather than one combined "Fill"/"Refill" entry, same idea as itemChargeRangeUp/Down below (the per-item equivalent, which also covers each item's own "Soonest"/"Latest" controls, this picker level no longer has any of its own to prefill new items with; see PIC_NAM_OBJ.aveEasFun in pickers.ts).
+	// "Fill"/"Refill" acts on every item in this picker at once (actions.filPicFun), not just one. Moved out of "How it picks" into "Item Controls" alongside "Avoid duplicate items" above (see that entry's own comment), filling every item's charge is an items operation, not part of the picker's own ruleset. // padYcoNum:0, touches Picker Duplicate Items Toggle above with zero gap. // Split by mode (easConDiv's own ease-up/ease-down state, tabs/data/picker-controls.tsx) rather than one combined "Fill"/"Refill" entry, same idea as itemChargeRangeUp/Down below (the per-item equivalent, which also covers each item's own Soonest/Latest controls, this picker level no longer has any of its own to prefill new items with; see PIC_NAM_OBJ.aveEasFun in pickers.ts).
 	{ // What: Fill All Help Item. Why: This is the on-demand help tip for the Fill All element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 

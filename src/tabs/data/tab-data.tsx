@@ -1200,7 +1200,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 
 
-	const selScoFun = ( nexScoStr : string ) => setCurScoStr( nexScoStr ); // What: Select Scope Function. Why: The "Show" boxes and the "Conditionals" and "Reminders" Type pills all select the scope through this one setter. How: This just commits nexScoStr as the new curScoStr.
+	const selScoFun = ( nexScoStr : string ) => setCurScoStr( nexScoStr ); // What: Select Scope Function. Why: The Show boxes and the "Conditionals" and "Reminders" Type pills all select the scope through this one setter. How: This just commits nexScoStr as the new curScoStr.
 
 
 
@@ -1657,7 +1657,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 						allCouNum={ allPicArr.filter( ( picCurObj ) => !picCurObj.hidden ).length } // What: All Count Number. Why: The "All" pill needs its own live total. How: This counts every non-hidden picker.
 						allSelBoo={ filTypStr === 'all' }
-						entIteArr={ [ // What: Type Entry Build. Why: "Conditionals"/"Reminders" sort in alphabetically alongside the real modes instead of being pinned, matching the "Show" row's own vocabulary. How: This builds one entry per mode plus (when applicable) "Conditionals" and "Reminders", then sorts them below.
+						entIteArr={ [ // What: Type Entry Build. Why: "Conditionals"/"Reminders" sort in alphabetically alongside the real modes instead of being pinned, matching the Show row's own vocabulary. How: This builds one entry per mode plus (when applicable) "Conditionals" and "Reminders", then sorts them below.
 
 
 							...exiModArr.map( ( modCurStr ) => ( { // What: Mode Entries Spread. Why: Every mode in use gets its own pill. How: This maps exiModArr to one entry each.
@@ -1680,7 +1680,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 								namStr : 'Conditionals',               // What: Name String. Why: The pill needs its own label. How: This is the literal "Conditionals".
 								selBoo : filTypStr === 'conditionals', // What: Selected Boolean. Why: The active pill is highlighted. How: This checks filTypStr against 'conditionals'.
 
-								cliFun : () => { // What: Click Function. Why: The "Conditionals" pill applies its type filter and jumps the "Show" row to the "Conditionals" box. How: This sets both in one click.
+								cliFun : () => { // What: Click Function. Why: The "Conditionals" pill applies its type filter and jumps the Show row to the "Conditionals" box. How: This sets both in one click.
 
 
 									setFilTypStr( 'conditionals' ); // What: Type Filter Set Call. Why: The pill filters to conditionals. How: This sets filTypStr to 'conditionals'.
@@ -1701,7 +1701,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 								namStr : 'Reminders',                                                                   // What: Name String. Why: The pill needs its own label. How: This is the literal "Reminders".
 								selBoo : filTypStr === 'reminders',                                                     // What: Selected Boolean. Why: The active pill is highlighted. How: This checks filTypStr against 'reminders'.
 
-								cliFun : () => { // What: Click Function. Why: The "Reminders" pill applies its type filter and jumps the "Show" row to the "Reminders" box. How: This sets both in one click.
+								cliFun : () => { // What: Click Function. Why: The "Reminders" pill applies its type filter and jumps the Show row to the "Reminders" box. How: This sets both in one click.
 
 
 									setFilTypStr( 'reminders' ); // What: Type Filter Set Call. Why: The pill filters to reminders. How: This sets filTypStr to 'reminders'.

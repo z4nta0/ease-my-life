@@ -600,7 +600,7 @@
 
 
 }
-.conConDiv--inline > .typGroDiv > .conTypDiv:last-child .ediRowDiv { /* What: Editor Row Div In Last Conditional Type Div In Type Group Div In Conditional Controls Div Inline. Why: The standalone "Active" row doubles its bottom hairline against the footer's top one, like the other Data editors. How: This adds a bottom hairline. */
+.conConDiv--inline > .typGroDiv > .conTypDiv:last-child .ediRowDiv { /* What: Editor Row Div In Last Conditional Type Div In Type Group Div In Conditional Controls Div Inline. Why: The standalone Active row doubles its bottom hairline against the footer's top one, like the other Data editors. How: This adds a bottom hairline. */
 
 
 	border-bottom : var( --bor-wid-sma ) solid var( --bor-mai-col ); /* Border Width Small ~= 0.499px, Border Main Color = oklch( 0.91 0.005 240 ) */

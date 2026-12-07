@@ -37,7 +37,7 @@ import type { StaAppTyp } from '../core/data-model.ts'; // What: State App Type.
  * so a new sample card needs no changes here. 'pageTour' is an "Explore the
  * {page}" tour, not tied to any sample picker/reminder: no data to
  * finish/skip/cancel, just the same checklist bookkeeping. These render in
- * their own "Page Tours" section on Today (see tab-today.tsx). 'generate' is
+ * their own Page Tours section on Today (see tab-today.tsx). 'generate' is
  * the single closing card, whose fixed ID is ONB_GII_STR below. The kinds are
  * conceptual only: CHE_IDE_ARR stores just the item IDs, since nothing reads
  * an item's kind.
