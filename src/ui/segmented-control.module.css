@@ -105,7 +105,7 @@
 
 
 }
-.segConBut:hover { /* What: Hovered Segment Control Button. Why: An option should respond to the pointer. How: This darkens its text. */
+.segConBut:hover:not( [aria-pressed='true'] ) { /* What: Hovered Unpressed Segment Control Button. Why: An option a click would choose should respond to the pointer, while the chosen one stays still, since a click on it does nothing. How: This darkens its text, leaving out the option marked pressed. */
 
 
 	color : var( --tex-mai-col ); /* Text Main Color = oklch( 0.17 0.012 250 ) */
@@ -116,13 +116,6 @@
 
 
 	color : var( --bac-pag-col ); /* Background Page Color = oklch( 0.985 0.003 240 ) */
-
-
-}
-.segConBut[aria-pressed='true']:hover { /* What: Hovered Pressed Segment Control Button. Why: A chosen segment a person can still click should still answer the pointer, while its text has to stay light against the thumb. How: This dims its light text a step rather than darkening it to the hover text color. */
-
-
-	color : oklch( from var( --bac-pag-col ) calc( l - 0.1 ) c h ); /* Background Page Color = oklch( 0.985 0.003 240 ), darkened by 0.1 */
 
 
 }

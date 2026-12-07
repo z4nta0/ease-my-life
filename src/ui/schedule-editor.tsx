@@ -1548,14 +1548,24 @@ function SchEdiCom ( { aniExtBoo = false, layVarStr, onPatTasFun, staAppObj, tas
 					ariLabStr='Repeat'
 					desIdeStr={ repNotStr }
 
-					onChange={ ( modKeyStr ) => onPatTasFun({ // What: Repeat Change Handler. Why: interval is shared across interval/weekly/monthly/annual (each its own "every N ___"), so switching kind resets it to that kind's own sensible default instead of carrying over a number that meant something else a moment ago. How: This commits the new repeat kind plus a matching default interval.
+					onChange={ ( modKeyStr ) => { // What: Repeat Change Handler. Why: interval is shared across interval/weekly/monthly/annual (each its own "every N ___"), so switching kind resets it to that kind's own sensible default instead of carrying over a number that meant something else a moment ago. How: This commits the new repeat kind plus a matching default interval.
 
 
-						interval : modKeyStr === 'interval' ? 2 : 1, // What: Interval. Why: Every N days defaults to every 2, since every 1 day would just be daily. How: This picks 2 for the interval kind and 1 for every other kind.
-						repeat   : modKeyStr                         // What: Repeat. Why: This is the newly selected repeat kind. How: This is modKeyStr.
+						if ( modKeyStr === tasRcdObj.repeat ) return; // What: Same Kind Guard. Why: A click on the kind already chosen should change nothing, so it must not reset the interval. How: This returns before the patch when modKeyStr is the current repeat kind.
 
 
-					}) }
+
+						onPatTasFun({ // What: Repeat Patch Call. Why: Switching kind commits both the new kind and its own default interval. How: This passes the patch object below to onPatTasFun.
+
+
+							interval : modKeyStr === 'interval' ? 2 : 1, // What: Interval. Why: Every N days defaults to every 2, since every 1 day would just be daily. How: This picks 2 for the interval kind and 1 for every other kind.
+							repeat   : modKeyStr                         // What: Repeat. Why: This is the newly selected repeat kind. How: This is modKeyStr.
+
+
+						});
+
+
+					} }
 				/>{ /* What: Segment Control Component. Why: This is the actual Repeat kind picker. How: This renders one button per REP_OPT_ARR entry, committing both repeat and a reset interval on change. */ }
 
 
