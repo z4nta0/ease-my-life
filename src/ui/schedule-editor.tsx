@@ -7,17 +7,18 @@ import cssModObj from './schedule-editor.module.css'; // What: CSS Module Object
 import React     from 'react';                        // What: React. Why: SchEdiCom's refs, state, and fragments come from React's own APIs. How: This is used directly (React.useRef, for one) instead of importing individual named hooks.
 
 
-import { ColDisCom   } from './collapse.tsx';          // What: Collapse Disclosure Component. Why: The editor's own schedule subsections need to animate open and closed instead of snapping. How: This wraps the anchor hint and each repeat kind's own fields in SchEdiCom and FreFieCom.
-import { DatModCom   } from './date-mode.tsx';         // What: Date Mode Component. Why: The monthly and annual subsections offer the same Date-vs-Weekday toggle the cadence editor does. How: This is rendered once inside each of those subsections.
-import { DAY_ABB_ARR } from '../utils/date.ts';        // What: Day Abbreviation Array. Why: The weekly summary names a multi-day list in short form. How: This is indexed by each daysOfWeek entry.
-import { DAY_FUL_ARR } from '../utils/date.ts';        // What: Day Full Array. Why: The weekday select and the nth-weekday summaries name a weekday in full. How: This is mapped to one option per weekday and indexed by a weekday number.
-import { MON_ABB_ARR } from '../utils/date.ts';        // What: Month Abbreviation Array. Why: The annual schedule's month selects need a short label per month. How: This is mapped to one option per month.
-import { MON_FUL_ARR } from '../utils/date.ts';        // What: Month Full Array. Why: The annual schedule's live summary names its month in full. How: This is indexed by tasRcdObj.month minus 1.
-import { nexDatFun   } from '../utils/date.ts';        // What: Next Date Function. Why: A reminder's next occurrence reads as a full prose date. How: This is called with the date and whether the year must always show.
-import { ordSufFun   } from '../utils/date.ts';        // What: Ordinal Suffix Function. Why: Monthly and yearly schedules read days as ordinals like 1st or 22nd. How: This is called with the day number.
-import { SegConCom   } from './segmented-control.tsx'; // What: Segment Control Component. Why: The schedule editor's own repeat choices use the shared segmented control. How: This is rendered once, as the Repeat kind picker.
-import { TAS_NAM_OBJ } from '../core/tasks.ts';        // What: Tasks Namespace Object. Why: The editor's own summaries, visibility notes, and schedule defaults defer to the reminders engine instead of duplicating its logic. How: This namespace object is called throughout SchEdiCom and VisNotCom.
-import { WeeChiCom   } from './weekday-chips.tsx';     // What: Weekday Chip Component. Why: A weekly schedule needs a multi-select control for its own chosen days. How: This is rendered inside SchEdiCom's own weekly schedule subsection.
+import { ColDisCom    } from './collapse.tsx';          // What: Collapse Disclosure Component. Why: The editor's own schedule subsections need to animate open and closed instead of snapping. How: This wraps the anchor hint and each repeat kind's own fields in SchEdiCom and FreFieCom.
+import { DatModCom    } from './date-mode.tsx';         // What: Date Mode Component. Why: The monthly and annual subsections offer the same Date-vs-Weekday toggle the cadence editor does. How: This is rendered once inside each of those subsections.
+import { DAY_ABB_ARR  } from '../utils/date.ts';        // What: Day Abbreviation Array. Why: The weekly summary names a multi-day list in short form. How: This is indexed by each daysOfWeek entry.
+import { DAY_FUL_ARR  } from '../utils/date.ts';        // What: Day Full Array. Why: The weekday select and the nth-weekday summaries name a weekday in full. How: This is mapped to one option per weekday and indexed by a weekday number.
+import { MON_ABB_ARR  } from '../utils/date.ts';        // What: Month Abbreviation Array. Why: The annual schedule's month selects need a short label per month. How: This is mapped to one option per month.
+import { MON_FUL_ARR  } from '../utils/date.ts';        // What: Month Full Array. Why: The annual schedule's live summary names its month in full. How: This is indexed by tasRcdObj.month minus 1.
+import { nexDatFun    } from '../utils/date.ts';        // What: Next Date Function. Why: A reminder's next occurrence reads as a full prose date. How: This is called with the date and whether the year must always show.
+import { ordSufFun    } from '../utils/date.ts';        // What: Ordinal Suffix Function. Why: Monthly and yearly schedules read days as ordinals like 1st or 22nd. How: This is called with the day number.
+import { SegConCom    } from './segmented-control.tsx'; // What: Segment Control Component. Why: The schedule editor's own repeat choices use the shared segmented control. How: This is rendered once, as the Repeat kind picker.
+import { TAS_NAM_OBJ  } from '../core/tasks.ts';        // What: Tasks Namespace Object. Why: The editor's own summaries, visibility notes, and schedule defaults defer to the reminders engine instead of duplicating its logic. How: This namespace object is called throughout SchEdiCom and VisNotCom.
+import { useFocHanFun } from './focus-handoff.ts';      // What: Use Focus Handoff Function. Why: Closing the inline date input must hand focus back to the date link that opened it. How: This is called once inside DatLinCom.
+import { WeeChiCom    } from './weekday-chips.tsx';     // What: Weekday Chip Component. Why: A weekly schedule needs a multi-select control for its own chosen days. How: This is rendered inside SchEdiCom's own weekly schedule subsection.
 
 
 import type { RepNamTyp } from '../core/data-model.ts'; // What: Repeat Name Type. Why: Each repeat option's key is one of the fixed repeat kinds. How: This types REP_OPT_ARR's keys, so the Repeat picker hands back a real kind.
@@ -230,7 +231,9 @@ type DlcProTyp = { ariLabStr : string, desIdeStr : string, ediValBoo : boolean, 
  * being edited, as an inline date input in its place. Clicking the link
  * starts editing, and leaving the input or pressing Enter or Escape ends
  * it. Each non-empty date the input takes is handed back as it changes,
- * while clearing the input commits nothing.
+ * while clearing the input commits nothing. Closing by Enter or Escape hands
+ * focus to the date link, while leaving the input by blur keeps focus where
+ * it went.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -256,6 +259,11 @@ type DlcProTyp = { ariLabStr : string, desIdeStr : string, ediValBoo : boolean, 
 */
 
 function DatLinCom ( { ariLabStr, desIdeStr, ediValBoo, isoValStr, labTexStr, minIsoStr, onChange, onEdiSetFun } : DlcProTyp ) : React.JSX.Element {
+
+
+	const linEleRef = React.useRef< HTMLButtonElement | null >( null ); // What: Link Element Reference. Why: Enter and Escape close the input, so focus must find the date link that takes its place. How: This is attached to the date link button below.
+
+	const reqFocFun = useFocHanFun(); // What: Request Focus Function. Why: The date link only mounts after the input unmounts, so focus can only move once it is there. How: This names the control that should take focus after the render that mounts it.
 
 
 	return (
@@ -287,6 +295,8 @@ function DatLinCom ( { ariLabStr, desIdeStr, ediValBoo, isoValStr, labTexStr, mi
 
 							keyEveObj.preventDefault(); // What: Default Prevent Call. Why: The native date input shouldn't perform its own default Enter/Escape behavior on top of this handler's own close. How: This calls keyEveObj's own preventDefault.
 
+							reqFocFun( linEleRef ); // What: Link Focus Request. Why: The focused input unmounts with the close, so focus must move to the date link that replaces it. How: This asks for focus on the link once it mounts, unlike a blur, which leaves focus where the person moved it.
+
 							onEdiSetFun( false ); // What: Edit Close Call. Why: Both keys should close the inline input back to the plain link. How: This ends editing.
 
 
@@ -304,6 +314,8 @@ function DatLinCom ( { ariLabStr, desIdeStr, ediValBoo, isoValStr, labTexStr, mi
 
 
 					<button
+						ref={ linEleRef }
+
 						className={ cssModObj.datLinBut }
 
 						type='button'
