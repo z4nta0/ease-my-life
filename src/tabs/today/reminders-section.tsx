@@ -7,11 +7,13 @@ import cssModObj from './reminders-section.module.css'; // What: CSS Module Obje
 import React     from 'react';                          // What: React. Why: The components use React's own APIs directly (hooks, Fragment, and types). How: This is used directly (React.useEffect, for one) instead of importing individual named hooks.
 
 
+import { annStaFun    } from '../../ui/announce.ts';                // What: Announce Status Function. Why: A confirmed delete or skip removes its card, which a screen reader user must still hear happened. How: This is called with a short confirmation once the delete or skip is chosen.
 import { ButBasCom    } from '../../ui/button.tsx';                 // What: Button Base Component. Why: The quick-add form and each reminder card's own actions need consistently-styled buttons. How: This is rendered by RemSecCom for its buttons, such as the quick-add form's "Add".
 import { ColDisCom    } from '../../ui/collapse.tsx';               // What: Collapse Disclosure Component. Why: Panels that open and close in place need to animate instead of snapping. How: This wraps the day-log panel, for one, in RemSecCom, driven by its own open state.
 import { durMilFun    } from '../../utils/rhythm.ts';               // What: Duration Millisecond Function. Why: Timers that wait on a CSS animation must end with it. How: This returns a duration step's length in milliseconds, matching the stylesheet's own --dur-* tokens.
 import { EdiFooCom    } from '../../ui/editor-footer.tsx';          // What: Editor Footer Component. Why: A saved reminder's inline editor ends with the shared "Delete"/"Cancel"/"Save" row. How: This is rendered at the bottom of InlEdiCom.
 import { emlTouObj    } from '../../state/tour-bus.ts';             // What: Ease-My-Life Tour Object. Why: A reminder mini-tour publishes prefill data and reads the live draft's own repeat kind through this shared bus. How: This is read via .get() in staAddFun and written to via .set() below.
+import { firTarFun    } from '../../ui/focus-handoff.ts';           // What: First Target Function. Why: Focus after a card leaves goes to the first usable control among several choices. How: This is called with the next card's check button, the previous card's, and the add button.
 import { IcoSvgCom    } from '../../ui/icon.tsx';                   // What: Icon SVG Component. Why: The reminder cards' and header's icon buttons need recognizable glyphs. How: This is rendered throughout RemCarCom and RemSecCom.
 import { InfTipCom    } from '../../ui/info-tip.tsx';               // What: Info Tip Component. Why: A disabled add control still needs to explain why it can't be clicked while a mini-tour checklist is in progress. How: This stands in for the add button in RemSecCom, wrapping its plus icon, while a tutorial is in progress.
 import { isoDayFun    } from '../../utils/date.ts';                 // What: ISO Day Function. Why: Dates are stored and compared as local-calendar YYYY-MM-DD keys. How: This formats a Date (or now) as that key.
@@ -25,6 +27,7 @@ import { RemLogCom    } from './day-log.tsx';                       // What: Rem
 import { SchEdiCom    } from '../../ui/schedule-editor.tsx';        // What: Schedule Editor Component. Why: A reminder's own repeat and schedule fields are edited with one shared editor. How: This is rendered for the add form and each open reminder.
 import { TAS_NAM_OBJ  } from '../../core/tasks.ts';                 // What: Tasks Namespace Object. Why: Due-ness, visibility, and summary computations for Today's reminder cards defer to the reminders engine instead of duplicating its logic. How: This namespace object is called throughout RemCarCom and RemSecCom.
 import { useEscCanFun } from '../../ui/escape-cancel.ts';           // What: Use Escape Cancel Function. Why: The quick-add form needs Escape to discard its in-progress edits. How: This is called once inside RemSecCom.
+import { useFocHanFun } from '../../ui/focus-handoff.ts';           // What: Use Focus Handoff Function. Why: A card that leaves with its focused button must hand focus to a control that stays. How: This is called once in the section to get the function that requests the new focus.
 import { useTasDraFun } from '../../ui/record-draft.ts';            // What: Use Task Draft Function. Why: An open reminder's name input and schedule editor share one local draft, committed only on "Save". How: This is called once inside RemSecCom with the open reminder.
 import { useTrgMapFun } from '../../ui/focus-handoff.ts';           // What: Use Trigger Map Function. Why: Each card's Edit and Skip buttons must be found again when their disclosures close. How: This is called once inside RemSecCom.
 
@@ -136,7 +139,7 @@ function InlEdiCom ( { draTasObj, onCloEdiFun, onDelTasFun, onPatTasFun, onSavTa
 
 
 
-type RccProTyp = { actStoObj : ActStoTyp, cheDatObj? : Date, draNamStr? : string, ediRefFun? : ( eleCur : HTMLElement | null ) => void, extClaStr? : string, isaOpeBoo? : boolean, isaTutBoo? : boolean, jusCheStr? : string | null, onAniEndFun? : ( aniEveObj : React.AnimationEvent ) => void, onEdiTasFun? : () => void, onPlaTutFun? : ( touKinStr : string, touIdeStr : string ) => void, onRenTasFun? : ( renNamStr : string ) => void, onSkiTasFun? : () => void, onTogTasFun? : ( tasRcdObj : TasRcdTyp ) => void, onUncTutFun? : ( touIdeStr : string ) => void, skiRefFun? : ( eleCur : HTMLElement | null ) => void, tasRcdObj : TasRcdTyp, tutDonBoo? : boolean }; // What: Reminder-Card-Component Props Type. Why: A reminder card renders either a due reminder with its check, edit, rename, and skip actions, or a sample's tutorial launcher, which passes only a few of them. How: This types RemCarCom's props, with everything beyond the actions bag and the reminder optional.
+type RccProTyp = { actStoObj : ActStoTyp, cheDatObj? : Date, cheRefFun? : ( eleCur : HTMLElement | null ) => void, draNamStr? : string, ediRefFun? : ( eleCur : HTMLElement | null ) => void, extClaStr? : string, isaOpeBoo? : boolean, isaTutBoo? : boolean, jusCheStr? : string | null, onAniEndFun? : ( aniEveObj : React.AnimationEvent ) => void, onEdiTasFun? : () => void, onPlaTutFun? : ( touKinStr : string, touIdeStr : string ) => void, onRenTasFun? : ( renNamStr : string ) => void, onSkiTasFun? : () => void, onTogTasFun? : ( tasRcdObj : TasRcdTyp ) => void, onUncTutFun? : ( touIdeStr : string ) => void, skiRefFun? : ( eleCur : HTMLElement | null ) => void, tasRcdObj : TasRcdTyp, tutDonBoo? : boolean }; // What: Reminder-Card-Component Props Type. Why: A reminder card renders either a due reminder with its check, edit, rename, and skip actions, or a sample's tutorial launcher, which passes only a few of them. How: This types RemCarCom's props, with everything beyond the actions bag and the reminder optional.
 
 // #region RemCarCom
 
@@ -155,6 +158,9 @@ type RccProTyp = { actStoObj : ActStoTyp, cheDatObj? : Date, draNamStr? : string
  *
  * @param props.actStoObj   - Action Store Object: {@link useAppStaFun}
  * @param props.cheDatObj   - Check Date Object: {@link ancDatObj}
+ * @param props.cheRefFun   - Check Reference Function: The callback ref that
+ *                            records this card's check button, so a neighbor's
+ *                            delete or skip can hand focus to it.
  * @param props.draNamStr   - Draft Name String: The open editor's draft name,
  *                            shown in the name input instead of the real one,
  *                            or undefined when this card isn't being edited.
@@ -203,7 +209,7 @@ type RccProTyp = { actStoObj : ActStoTyp, cheDatObj? : Date, draNamStr? : string
  *
 */
 
-function RemCarCom ( { actStoObj, cheDatObj, draNamStr, ediRefFun, extClaStr = '', isaOpeBoo, isaTutBoo, jusCheStr, onAniEndFun, onEdiTasFun, onPlaTutFun, onRenTasFun, onSkiTasFun, onTogTasFun, onUncTutFun, skiRefFun, tasRcdObj, tutDonBoo } : RccProTyp ) : React.JSX.Element {
+function RemCarCom ( { actStoObj, cheDatObj, cheRefFun, draNamStr, ediRefFun, extClaStr = '', isaOpeBoo, isaTutBoo, jusCheStr, onAniEndFun, onEdiTasFun, onPlaTutFun, onRenTasFun, onSkiTasFun, onTogTasFun, onUncTutFun, skiRefFun, tasRcdObj, tutDonBoo } : RccProTyp ) : React.JSX.Element {
 
 
 	if ( isaTutBoo ) { // What: Tutorial Branch. Why: A still-hidden sample reminder renders as a mini-tour launcher card instead of a real due-reminder row. How: This returns the launcher card's own markup outright, never falling through to the real row below.
@@ -460,6 +466,8 @@ function RemCarCom ( { actStoObj, cheDatObj, draNamStr, ediRefFun, extClaStr = '
 
 
 			<button
+				ref={ cheRefFun }
+
 				className={ cssModObj.carCheBut }
 
 				data-element-name-hook='carCheBut'
@@ -754,7 +762,8 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 	const [ skiIdeStr, setSkiIdeStr ] = React.useState< string | null >( null ); // What: Skip Identifier String And Setter. Why: A card's own skip confirm is its own independent open/closed slot, separate from actEdiStr. How: This holds whichever task's own skip confirm is currently open.
 	const [ jusCheStr, setJusCheStr ] = React.useState< string | null >( null ); // What: Just Checked String And Setter. Why: A reminder that was just checked needs a brief "fresh" flourish, distinct from one that was already done. How: This is set on each fresh check and cleared after the p05 duration step.
 
-	const trgMapObj = useTrgMapFun(); // What: Trigger Map Object. Why: Each card's editor and skip confirm hand focus back to the button that opened them when they close. How: This keeps each card's "Edit" and "Skip" buttons by key for the two ColDisCom elements below.
+	const trgMapObj = useTrgMapFun(); // What: Trigger Map Object. Why: Each card's editor and skip confirm hand focus back to the button that opened them when they close. How: This keeps each card's "Edit" and "Skip" buttons by key for the two ColDisCom elements below, and its check button for a neighbor's delete or skip.
+	const reqFocFun = useFocHanFun(); // What: Request Focus Function. Why: A deleted or skipped card takes its focused button with it, and focus must land on a control that stays. How: This is called by the delete and skip handlers, naming the control that takes focus.
 
 	const rmvActRef = React.useRef< ( () => void ) | null >( null ); // What: Remove Action Reference. Why: "Delete" and "Skip" share the same collapse-out animation, but each needs its own action to run once it finishes. How: This holds whichever thunk should run on the removing card's own animation end.
 
@@ -781,6 +790,52 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 
 
 	};
+
+
+
+
+	// #region leaCarFun
+
+	/**
+	 * leaCarFun = Leaving Card Function
+	 *
+	 * @summary
+	 * Hands keyboard focus on for a due reminder card that is about to leave
+	 * through a delete or a skip, since the button holding focus goes with it.
+	 * Focus goes to the check button of the next due card, else the previous
+	 * one's, else the "Add a Reminder" button, whichever is mounted and
+	 * enabled first.
+	 *
+	 * @author z4nta0 <https://github.com/z4nta0>
+	 *
+	 * @param leaTasObj - Leaving Task Object: The reminder whose card leaves.
+	 *
+	 * @returns This function does not return anything.
+	 *
+	 * @example
+	 * ```ts
+	 * leaCarFun(curTasObj) // => void
+	 * ```
+	 *
+	*/
+
+	const leaCarFun = ( leaTasObj : TasRcdTyp ) => { // What: Leaving Card Function. Why: See the doc comment just above. How: This finds the leaving card's neighbors in dueTasArr and requests focus on the first usable control among their check buttons and the add button.
+
+
+		const leaIndNum = dueTasArr.findIndex( ( rowTasObj ) => rowTasObj.id === leaTasObj.id ); // What: Leaving Index Number. Why: The neighbors are counted from the leaving card's place. How: This reads its position in dueTasArr.
+
+		const nexIdeStr = dueTasArr[ leaIndNum + 1 ]?.id ?? ''; // What: Next Identifier String. Why: The card after the leaving one is the first choice. How: This reads its ID, or an empty string, which finds no button, for the last card.
+		const preIdeStr = dueTasArr[ leaIndNum - 1 ]?.id ?? ''; // What: Previous Identifier String. Why: The card before the leaving one is the second choice. How: This reads its ID, or an empty string for the first card.
+
+
+		reqFocFun( firTarFun( trgMapObj.getFun( 'che:' + nexIdeStr ), trgMapObj.getFun( 'che:' + preIdeStr ), () => document.querySelector< HTMLElement >( '[data-element-name-hook~="remAddBut"]' ) ) ); // What: Focus Request Call. Why: The leaving card's focused button goes with it, so focus would fall to the page. How: This asks for the next card's check button, else the previous one's, else the add button.
+
+
+	};
+
+	// #endregion leaCarFun
+
+
 
 	// #endregion Card Transitions
 
@@ -1501,6 +1556,7 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 						<RemCarCom
 							actStoObj={ actStoObj }
 							cheDatObj={ ancDatObj }
+							cheRefFun={ trgMapObj.setFun( 'che:' + curTasObj.id ) }
 							draNamStr={ opeDraObj && opeDraObj.id === curTasObj.id ? opeDraObj.name : undefined } // What: Draft Name String. Why: While this card's editor is open, its name input edits the draft's name instead of the real one. How: This passes the draft's name only when the draft belongs to this reminder.
 							ediRefFun={ trgMapObj.setFun( 'edi:' + curTasObj.id ) }
 							extClaStr={ insIdeStr === curTasObj.id // What: Card Class Pick. Why: A card plays at most one entrance or exit animation, picked by which transition it is currently in. How: This checks each transition in priority order below, falling back to no class.
@@ -1581,6 +1637,10 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 
 
 									setActEdiStr( ( curEdiStr ) => curEdiStr === `reminder:${ curTasObj.id }` ? null : curEdiStr ); // What: Reminder Editor Close Call. Why: Deleting this reminder must also close its own now-stale inline editor. How: This clears actEdiStr only while it still equals this exact card's own sentinel.
+
+									leaCarFun( curTasObj ); // What: Focus Handoff Call. Why: The card leaves with its focused "Edit" button. How: This hands focus to a neighboring card's check button or the add button.
+
+									annStaFun( 'Reminder deleted.' ); // What: Reminder Deleted Announce Call. Why: A screen-reader user needs to hear that the delete worked, since the card goes away. How: This announces a fixed confirmation.
 
 
 
@@ -1666,6 +1726,10 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 
 
 															setSkiIdeStr( null ); // What: Skip Confirm Close Call. Why: The confirm prompt has now been answered, so it must close. How: This clears skiIdeStr back to null.
+
+															leaCarFun( curTasObj ); // What: Focus Handoff Call. Why: The card leaves with its focused "Skip" button. How: This hands focus to a neighboring card's check button or the add button.
+
+															annStaFun( 'Reminder skipped.' ); // What: Reminder Skipped Announce Call. Why: A screen-reader user needs to hear that the skip worked, since the card goes away. How: This announces a fixed confirmation.
 
 
 

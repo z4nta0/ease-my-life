@@ -2779,11 +2779,13 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 
 
-																		if ( newIteRef.current === iteCurObj.id ) { // What: Discard New Guard. Why: A brand-new, unsaved item's own "Cancel" removes it entirely, after the row plays the same collapse-close animation as "Save". How: This clears the new-item mark, then drops the local item after that animation's duration.
+																		if ( newIteRef.current === iteCurObj.id ) { // What: Discard New Guard. Why: A brand-new, unsaved item's own "Cancel" removes it entirely, after the row plays the same collapse-close animation as "Save". How: This clears the new-item mark and hands focus to the "Add to" button, then drops the local item after that animation's duration.
 
 
 																			newIteRef.current = null; // What: New Item Clear. Why: This item is no longer "brand new and undiscarded" once its own discard is underway. How: This clears newIteRef.
 
+
+																			reqFocFun( trgMapObj.getFun( picCurObj.id + ':add' ) ); // What: Focus Request Call. Why: The dropped row goes with its focused "Cancel", so focus would fall to the page. How: This asks for the "Add to" button that opened the row.
 
 																			setTimeout( () => setNewIteObj( null ), durMilFun( 'p02' ) ); // What: Deferred Drop Call. Why: The local item must stay until the row's own collapse animation finishes. How: This clears newIteObj after that animation's duration. // Duration Base Plus 2 ~= 277.0ms
 
