@@ -5,7 +5,8 @@
 
 import { expect    } from '@playwright/test';  // What: Expect. Why: Each check passes only when the result is announced and focus lands where it should. How: This asserts on what each check reads.
 import { opeFixFun } from '../support/app.ts'; // What: Open Fixture Function. Why: The Settings tab needs the app loaded with data. How: This loads the backup and opens the app.
-import { selTabFun } from '../support/app.ts'; // What: Select Tab Function. Why: The support form lives on the Settings tab. How: This switches to it.
+import { selTabFun } from '../support/app.ts'; // What: Select Tab Function. Why: Each form lives on its own tab. How: This switches to it.
+import { subHolFun } from '../support/app.ts'; // What: Submit Holiday Function. Why: The holiday result needs a holiday added through the real form. How: This fills the form and presses "Add".
 import { test      } from '@playwright/test';  // What: Test. Why: Each check is its own test. How: This declares them.
 
 
@@ -19,13 +20,14 @@ import type { Page } from '@playwright/test'; // What: Page. Why: The helpers dr
  * announce.spec.ts = Announce Spec
  *
  * @summary
- * Checks that the app's forms tell screen reader users what happened once
- * they're sent, in whichever engine the project runs, such as the Settings
- * tab's support form. Each form's live regions start out in the page and
- * empty, and each kind of result fills its region or moves focus to what
- * replaces the form, such as a failed send putting the fallback note in the
- * alert region and handing focus back to "Send". Adapted from
- * TechGeek.support's own.
+ * Checks that the app's forms and buttons tell screen reader users what
+ * happened once they're used, in whichever engine the project runs. The
+ * shared live region starts out in the page and empty, each form's own
+ * regions start out the same way, and each kind of result fills its region
+ * or the shared one, and moves focus to what replaces the control it came
+ * from where that control goes away, such as a failed send putting the
+ * fallback note in the alert region and handing focus back to "Send".
+ * Adapted from TechGeek.support's own.
  *
  * Sections:
  *  - Constants
@@ -42,6 +44,7 @@ import type { Page } from '@playwright/test'; // What: Page. Why: The helpers dr
 
 const ADD_LOC_STR = '[class*="todLisDiv"] > [role="status"]'; // What: Added Locator String. Why: The reminder form's note sits in its own classless region at the top of the Reminders list. How: This matches that status region by its place in the list.
 const ALE_LOC_STR = '[class*="supAleSpa"]';                   // What: Alert Locator String. Why: The tab holds other alert and status regions, so the form's own is found by its class. How: This matches the alert region's module class, which the dev server keeps in the hashed name.
+const LIV_LOC_STR = '.livRegDiv';                              // What: Live Locator String. Why: The shared live region is created by the app's own script, outside any component. How: This matches its plain class.
 const STA_LOC_STR = '[class*="senStaSpa"]';                   // What: Status Locator String. Why: The sent note's region sits in the support row, beside the tab's other status regions. How: This matches its module class.
 
 // #endregion Constants
@@ -239,6 +242,185 @@ test( "the reminder form's status region is empty on load and fills once a remin
 
 
 	await expect( curPagObj.locator( ADD_LOC_STR ) ).not.toBeEmpty(); // What: Filled Region Assertion. Why: The region announces where the reminder went. How: This checks it now holds the note.
+
+
+} );
+
+
+
+test( 'the shared live region is in the page and empty on load', async ( { page : curPagObj } ) => { // What: Shared Region Test. Why: A live region added at the moment it speaks is often missed. How: This opens the app and checks the shared region's role and that it holds no text.
+
+
+	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The region has to be there from a normal launch. How: This loads the backup and opens the app.
+
+	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveCount( 1 );                  // What: One Region Assertion. Why: Two regions would announce twice. How: This checks exactly one is there.
+	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveAttribute( 'role', 'status' ); // What: Region Role Assertion. Why: The region has to announce politely. How: This checks its role.
+	await expect( curPagObj.locator( LIV_LOC_STR ) ).toBeEmpty();                         // What: Empty Region Assertion. Why: Nothing has been announced yet. How: This checks it holds no text.
+
+
+} );
+
+
+
+test( 'a created picker is announced and focus moves to its heading', async ( { page : curPagObj } ) => { // What: Picker Created Test. Why: The create form disappears on save, so the result has to be announced and focus has to land on what replaces it. How: This creates a picker on the Pickers tab and checks the shared region and the focus.
+
+
+	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The Pickers tab needs real groups to choose from. How: This loads the backup and opens the app.
+
+	await selTabFun( curPagObj, 'picker' ); // What: Pickers Tab Call. Why: The form lives there. How: This switches to the tab.
+
+
+
+	// #region Picker Create Steps
+
+	await curPagObj.locator( '[data-element-name-hook~="picAddBut"]' ).click(); // What: Form Open Call. Why: New pickers start from "Add New Picker". How: This opens the form.
+
+	await curPagObj.locator( '#picNamInp' ).fill( 'Announced Picker' ); // What: Name Fill Call. Why: A picker needs a name. How: This types one.
+
+	await curPagObj.locator( '[data-element-name-hook~="forGroDiv"] button' ).first().click();                 // What: Group Choice Call. Why: A picker needs a group. How: This picks the first existing group.
+	await curPagObj.locator( '[data-element-name-hook~="modOptLab"][data-mode-option-key="random"]' ).click(); // What: Mode Choice Call. Why: A picker needs a mode. How: This picks "Truly Random".
+	await curPagObj.locator( '[data-element-name-hook~="forNexBut"]' ).click();                                // What: Next Click Call. Why: Items come on the second step. How: This moves on.
+
+
+	for ( const iteNamStr of [ 'Announced Item A', 'Announced Item B' ] ) { // What: Item Add Loop. Why: A new picker needs two items. How: This adds each in turn.
+
+
+		await curPagObj.locator( '[data-element-name-hook~="iteAddBut"]' ).click(); // What: Item Add Call. Why: Each item starts from the add button. How: This opens a new row.
+
+		await curPagObj.locator( '[data-element-name-hook~="rowNamInp"]' ).last().fill( iteNamStr ); // What: Item Name Call. Why: Each item needs a name. How: This types it.
+
+		await curPagObj.locator( '[data-element-name-hook~="iteSavBut"]' ).last().click(); // What: Item Save Call. Why: The item joins the form's pool. How: This saves it.
+
+		await curPagObj.waitForTimeout( 600 ); // What: Row Settle Wait. Why: A saved row commits after its close animation. How: This waits for it.
+
+
+	}
+
+
+	await curPagObj.locator( '[data-element-name-hook~="forCreBut"]' ).click(); // What: Create Click Call. Why: "Create Picker" saves the picker. How: This clicks it.
+
+	// #endregion Picker Create Steps
+
+
+
+	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Picker created.' );                         // What: Created Announcement Assertion. Why: The shared region announces the create. How: This checks it holds the note.
+	await expect( curPagObj.locator( '[data-element-name-hook~="picTitHea"]' ) ).toBeFocused();             // What: Heading Focus Assertion. Why: Focus never falls to the page as the form closes. How: This checks the new picker's heading holds it.
+
+
+} );
+
+
+
+test( 'a saved picker edit is announced and focus moves to its heading', async ( { page : curPagObj } ) => { // What: Picker Saved Test. Why: The edit form disappears on save, so the result has to be announced and focus has to land on what replaces it. How: This saves an edit on the Pickers tab and checks the shared region and the focus.
+
+
+	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The Pickers tab needs a real picker to edit. How: This loads the backup and opens the app.
+
+	await selTabFun( curPagObj, 'picker' ); // What: Pickers Tab Call. Why: The edit button lives there. How: This switches to the tab.
+
+	await curPagObj.locator( '[data-element-name-hook~="picEdiBut"]' ).click(); // What: Edit Open Call. Why: The edit form opens from the picker's own button. How: This presses it.
+
+	await curPagObj.locator( '[data-element-name-hook~="forActDiv"]' ).getByRole( 'button', { exact : true, name : 'Save' } ).click(); // What: Edit Save Click Call. Why: Saving closes the form. How: This presses "Save" with the details as they were.
+
+
+	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Picker saved.' );                   // What: Saved Announcement Assertion. Why: The shared region announces the save. How: This checks it holds the note.
+	await expect( curPagObj.locator( '[data-element-name-hook~="picTitHea"]' ) ).toBeFocused();     // What: Heading Focus Assertion. Why: Focus never falls to the page as the form closes. How: This checks the picker's heading holds it.
+
+
+} );
+
+
+
+test( 'a created Data tab picker is announced and focus moves to its card', async ( { page : curPagObj } ) => { // What: Data Picker Created Test. Why: The draft's controls disappear on save, so the result has to be announced and focus has to land on what replaces them. How: This saves a draft on the Data tab and checks the shared region and the focus.
+
+
+	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The Data tab needs real groups to choose from. How: This loads the backup and opens the app.
+
+	await selTabFun( curPagObj, 'data' ); // What: Data Tab Call. Why: The draft lives there. How: This switches to the tab.
+
+
+
+	// #region Draft Create Steps
+
+	await curPagObj.locator( '[data-element-name-hook~="datCreBut"]' ).click(); // What: Draft Open Call. Why: The draft opens from "Create Picker". How: This presses it.
+
+	const draLoc = curPagObj.locator( '[data-picker-row-identifier]:has( [data-element-name-hook~="basNamInp"] )' ); // What: Draft Locator. Why: Every step works inside the draft's own card. How: This finds the card holding the name field.
+
+
+	await draLoc.locator( '[data-element-name-hook~="basNamInp"]' ).fill( 'Announced Draft' ); // What: Name Fill Call. Why: A picker needs a name. How: This types one.
+
+	await draLoc.locator( '[data-element-name-hook~="groPilBut"]' ).first().click(); // What: Group Choice Call. Why: A picker needs a group before its items. How: This picks the first existing group.
+
+	await draLoc.locator( '[data-element-name-hook~="picFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Add Items' } ).click(); // What: Add Items Click Call. Why: The Items section has to open before a draft can save. How: This presses "Add Items".
+
+
+	for ( const iteNamStr of [ 'Draft Item A', 'Draft Item B' ] ) { // What: Item Add Loop. Why: A draft needs two items. How: This adds each in turn.
+
+
+		await draLoc.locator( '[data-element-name-hook~="rowAddBut"]' ).click(); // What: Item Add Call. Why: Each item starts from the add button. How: This opens a new row.
+
+		await draLoc.locator( '[data-element-name-hook~="rowNamInp"]' ).last().fill( iteNamStr ); // What: Item Name Call. Why: Each item needs a name. How: This types it.
+
+		await draLoc.locator( '[data-element-name-hook~="iteSavBut"]' ).last().click(); // What: Item Save Call. Why: The item joins the draft. How: This saves it.
+
+		await curPagObj.waitForTimeout( 600 ); // What: Row Settle Wait. Why: A saved row commits after its close animation. How: This waits for it.
+
+
+	}
+
+
+	await draLoc.locator( '[data-element-name-hook~="picFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Save' } ).click(); // What: Draft Save Click Call. Why: "Save" creates the picker. How: This presses it.
+
+	// #endregion Draft Create Steps
+
+
+
+	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Picker created.' ); // What: Created Announcement Assertion. Why: The shared region announces the create. How: This checks it holds the note.
+	await expect( curPagObj.locator( '[data-element-name-hook~="catHeaBut"]' ).filter( { hasText : 'Announced Draft' } ) ).toBeFocused(); // What: Card Focus Assertion. Why: Focus never falls to the page as the draft closes. How: This checks the new card's header button holds it.
+
+
+} );
+
+
+
+test( 'an added holiday is announced and focus stays in the name field', async ( { page : curPagObj } ) => { // What: Holiday Added Test. Why: Adding a holiday disables the focused "Add" button, so the result has to be announced and focus has to move on. How: This adds a holiday on the Settings tab and checks the shared region and the focus.
+
+
+	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The Settings tab needs the app loaded with data. How: This loads the backup and opens the app.
+
+	await selTabFun( curPagObj, 'settings' ); // What: Settings Tab Call. Why: The holiday form lives there. How: This switches to the tab.
+
+	await subHolFun( curPagObj, 'Announced Holiday', '2026-11-03' ); // What: Holiday Submit Call. Why: The note shows once a holiday is added. How: This names, dates, and adds one.
+
+
+	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Added Announced Holiday.' );              // What: Added Announcement Assertion. Why: The shared region announces the holiday. How: This checks it holds the note.
+	await expect( curPagObj.locator( '[aria-label="Name of the day off to add"]' ) ).toBeFocused();       // What: Name Focus Assertion. Why: Focus never falls to the page as the "Add" button disables. How: This checks the name field holds it.
+
+
+} );
+
+
+
+test( 'a copied address is announced through the shared live region', async ( { page : curPagObj } ) => { // What: Address Copied Test. Why: The button's label swap to "Copied" isn't announced while the button holds focus. How: This fails a send, copies the address with the clipboard faked, and checks the shared region.
+
+
+	await opeForFun( curPagObj ); // What: Form Open Call. Why: The copy button shows after a failed send. How: This opens the form.
+
+	await curPagObj.evaluate( () => { // What: Clipboard Fake Call. Why: A headless engine may refuse the real clipboard, and the copy has to succeed for the note to show. How: This replaces the clipboard's write with one that always succeeds.
+
+
+		Object.defineProperty( navigator, 'clipboard', { configurable : true, value : { writeText : () => Promise.resolve() } } ); // What: Clipboard Define Call. Why: The app writes the address through this call. How: This swaps in the fake.
+
+
+	} );
+
+	await senFilFun( curPagObj, 0 ); // What: Failed Send Call. Why: The copy button only shows beside the fallback note. How: This sends with the connection dropped.
+
+	await curPagObj.getByRole( 'button', { exact : true, name : 'Copy address' } ).click(); // What: Copy Click Call. Why: The copy is what gets announced. How: This presses the button.
+
+
+	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Address copied.' );                                       // What: Copied Announcement Assertion. Why: The shared region announces the copy. How: This checks it holds the note.
+	await expect( curPagObj.getByRole( 'button', { exact : true, name : 'Copied' } ) ).toBeFocused(); // What: Copy Focus Assertion. Why: Focus stays on the button whose label changed. How: This checks it still holds focus.
 
 
 } );
