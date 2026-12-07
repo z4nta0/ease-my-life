@@ -936,7 +936,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 						data-element-name-hook='basNamInp'
 
 						maxLength={ 40 }
-						placeholder='Picker name'
+						placeholder='Daily Chore'
 						type='text'
 						value={ draPicObj.name }
 

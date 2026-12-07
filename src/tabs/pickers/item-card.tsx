@@ -137,7 +137,7 @@ function IteCarCom ( { ediKeyStr, iteCloBoo, iteDatObj, namInpRef, namValStr, on
 
 						autoFocus
 						maxLength={ 60 }
-						placeholder='Item name'
+						placeholder='Vacuum'
 						type='text'
 						value={ namValStr }
 

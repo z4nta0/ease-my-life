@@ -943,7 +943,7 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediModBoo, entRcdObj, is
 						autoComplete='off'
 						autoFocus
 						maxLength={ 60 }
-						placeholder='Item name'
+						placeholder='Vacuum'
 						type='text'
 						value={ draNamStr ?? curIteObj.name } // What: Value. Why: The name being typed lives in the editor's draft until "Save". How: This shows the draft's name, falling back to the real one.
 

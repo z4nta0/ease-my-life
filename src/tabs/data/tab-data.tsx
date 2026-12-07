@@ -2648,7 +2648,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 																		data-element-name-hook='rowNamInp'
 
 																		maxLength={ 60 }
-																		placeholder='Item name'
+																		placeholder='Vacuum'
 																		type='text'
 																		value={ draIteObj && draIteObj.id === iteCurObj.id ? draIteObj.name : iteCurObj.name } // What: Value. Why: The open row's name lives in its draft until the row is kept. How: This shows the draft's name when the draft belongs to this item, else the item's own.
 
