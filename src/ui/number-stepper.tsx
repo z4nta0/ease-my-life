@@ -119,6 +119,7 @@ function NumSteCom ( { ariLabStr, maxValNum = 99, minValNum = 1, onSetValFun, va
 				className={ cssModObj.numSteInp }
 
 				inputMode='numeric'
+				placeholder='3'
 				type='text'
 				value={ texValStr }
 

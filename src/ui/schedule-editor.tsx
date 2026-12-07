@@ -218,7 +218,7 @@ function reaPhrFun ( visResObj : TodVisTyp ) : string {
 
 // #region Components
 
-type DlcProTyp = { desIdeStr : string, ediValBoo : boolean, isoValStr : string, labTexStr : string, minIsoStr? : string, onChange : ( datIsoStr : string ) => void, onEdiSetFun : ( ediValBoo : boolean ) => void }; // What: Date-Link-Component Props Type. Why: Each date link shows its own date and editing state and hands back each change. How: This types DatLinCom's props.
+type DlcProTyp = { ariLabStr : string, desIdeStr : string, ediValBoo : boolean, isoValStr : string, labTexStr : string, minIsoStr? : string, onChange : ( datIsoStr : string ) => void, onEdiSetFun : ( ediValBoo : boolean ) => void }; // What: Date-Link-Component Props Type. Why: Each date link shows its own date and editing state and hands back each change. How: This types DatLinCom's props.
 
 // #region DatLinCom
 
@@ -234,6 +234,8 @@ type DlcProTyp = { desIdeStr : string, ediValBoo : boolean, isoValStr : string, 
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
+ * @param props.ariLabStr   - ARIA Label String: The inline date input's
+ *                            accessible name.
  * @param props.desIdeStr   - Describe Identifier String: {@link schNotStr}
  * @param props.ediValBoo   - Edit Value Boolean: Whether the input shows.
  * @param props.isoValStr   - ISO Value String: The date, as an ISO day.
@@ -248,12 +250,12 @@ type DlcProTyp = { desIdeStr : string, ediValBoo : boolean, isoValStr : string, 
  *
  * @example
  * ```tsx
- * DatLinCom({ desIdeStr, ediValBoo, isoValStr, ... }) // => <DatLinCom />
+ * DatLinCom({ ariLabStr, desIdeStr, ediValBoo, ... }) // => <DatLinCom />
  * ```
  *
 */
 
-function DatLinCom ( { desIdeStr, ediValBoo, isoValStr, labTexStr, minIsoStr, onChange, onEdiSetFun } : DlcProTyp ) : React.JSX.Element {
+function DatLinCom ( { ariLabStr, desIdeStr, ediValBoo, isoValStr, labTexStr, minIsoStr, onChange, onEdiSetFun } : DlcProTyp ) : React.JSX.Element {
 
 
 	return (
@@ -272,6 +274,8 @@ function DatLinCom ( { desIdeStr, ediValBoo, isoValStr, labTexStr, minIsoStr, on
 					min={ minIsoStr }
 					type='date'
 					value={ isoValStr }
+
+					aria-label={ ariLabStr }
 
 					onBlur={ () => onEdiSetFun( false ) } // What: On Blur Function. Why: Leaving the input ends editing. How: This passes false, so the plain date link shows again.
 					onChange={ ( chaEveObj ) => { if ( chaEveObj.target.value ) onChange( chaEveObj.target.value ); } } // What: Date Change Guard. Why: Clearing the native date input must not commit an empty date. How: This hands on only a non-empty value.
@@ -376,6 +380,7 @@ function IntRowCom ( { ariLabStr, desIdeStr, maxValStr, onChange, uniLabStr, val
 
 				max={ maxValStr }
 				min='1'
+				placeholder='2'
 				type='number'
 				value={ value || 1 } // What: Interval Value Fallback. Why: The number input needs an interval to show before one is set. How: This shows value, or 1 when it's missing or 0.
 
@@ -989,6 +994,7 @@ function SchEdiCom ( { aniExtBoo = false, layVarStr, onPatTasFun, staAppObj, tas
 				isoValStr={ ancIsoStr }
 				labTexStr={ ancLabStr }
 
+				ariLabStr='Counted from date'
 				desIdeStr={ schNotStr }
 
 				onChange={ ( datIsoStr ) => onPatTasFun( { anchor : datIsoStr } ) }
@@ -1045,6 +1051,7 @@ function SchEdiCom ( { aniExtBoo = false, layVarStr, onPatTasFun, staAppObj, tas
 					labTexStr={ oncLabStr }
 					minIsoStr={ TAS_NAM_OBJ.curIsoFun() }
 
+					ariLabStr='Start date'
 					desIdeStr={ schNotStr }
 
 					onChange={ ( datIsoStr ) => onPatTasFun( { onceDate : datIsoStr < TAS_NAM_OBJ.curIsoFun() ? TAS_NAM_OBJ.curIsoFun() : datIsoStr } ) } // What: Clamped Once Date Commit. Why: A date earlier than today must never be committed as the start date. How: This commits the date, clamped up to today when it's earlier.

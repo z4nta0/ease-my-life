@@ -139,6 +139,8 @@ function GroHeaCom ( { donCouNum, ediModBoo, groNamStr, logOpeBoo = false, merPe
 
 	const namInpRef = React.useRef< HTMLInputElement | null >( null ); // What: Name Input Reference. Why: Opening the field needs to both focus and select its own text. How: This is attached to the input's own ref prop below.
 
+	const aleIdeStr = React.useId(); // What: Alert Identifier String. Why: The name input points at the collision alert through aria-describedby, and each group's header on the page needs its own ID. How: This asks React for an ID unique to this header instance.
+
 
 	React.useEffect( () => { // What: Explicit Focus Effect. Why: The field must take focus without the page scrolling to it. How: This focuses namInpRef with preventScroll instead of relying on autoFocus, then selects its text.
 
@@ -343,9 +345,11 @@ function GroHeaCom ( { donCouNum, ediModBoo, groNamStr, logOpeBoo = false, merPe
 							data-name-invalid-active={ !!namErrStr || undefined } // What: Name Invalid Active Attribute. Why: A name that collides with another group gets a warm frame from its module. How: This sets the presence-only attribute while namErrStr holds an error and removes it otherwise.
 
 							maxLength={ 30 }
+							placeholder='Group name'
 							type='text'
 							value={ draNamStr }
 
+							aria-describedby={ aleIdeStr }
 							aria-label='Group name'
 
 							onBlur={ cmtEdiFun }
@@ -474,62 +478,84 @@ function GroHeaCom ( { donCouNum, ediModBoo, groNamStr, logOpeBoo = false, merPe
 
 
 
-			{ merPenObj && ( // What: Merge Confirm Visibility Check. Why: The merge-confirm banner only exists while a same-name rename is actually pending. How: This renders the banner only while merPenObj holds a value.
+			<div
+				className={ cssModObj.banAleDiv }
+
+				role='status'
+			>{ /* What: Banner Alert Div Element. Why: A status region has to be in the page, empty, from the first render to be announced when its message arrives. How: This holds the merge-confirm banner below while a merge is pending, and sits out of the layout while empty. */ }
 
 
-				<div className={ cssModObj.merConDiv }>{ /* What: Merge Confirm Div Element. Why: This is the confirm-before-merging prompt's own root. How: This renders the explanatory message plus its own "Cancel" and "Merge" actions. */ }
+				{ merPenObj && ( // What: Merge Confirm Visibility Check. Why: The merge-confirm banner only exists while a same-name rename is actually pending. How: This renders the banner only while merPenObj holds a value.
 
 
-					<span className={ cssModObj.banMesSpa }>{ /* What: Banner Message Span Element. Why: The user needs to understand exactly what merging will do before confirming it. How: This renders merPenObj's own new and old names inside the fixed explanatory copy. */ }
-						A group named “{ merPenObj.newStr }” already exists. Merge
-						“{ merPenObj.oldStr }”’s pickers into it? This can’t be undone.
-					</span>
+					<div className={ cssModObj.merConDiv }>{ /* What: Merge Confirm Div Element. Why: This is the confirm-before-merging prompt's own root. How: This renders the explanatory message plus its own "Cancel" and "Merge" actions. */ }
 
 
-
-					<div className={ cssModObj.conActDiv }>{ /* What: Confirm Actions Div Element. Why: The "Cancel" and "Merge" actions read as one paired cluster. How: This wraps both ButBasCom elements below. */ }
-
-
-						<ButBasCom
-							kinValStr='ghost'
-							sizValStr='sm'
-
-							onClick={ onCanMerFun }
-						>Cancel</ButBasCom>{ /* What: Button Base Component. Why: This backs out of the pending merge without changing anything. How: This calls onCanMerFun. */ }
+						<span className={ cssModObj.banMesSpa }>{ /* What: Banner Message Span Element. Why: The user needs to understand exactly what merging will do before confirming it. How: This renders merPenObj's own new and old names inside the fixed explanatory copy. */ }
+							A group named “{ merPenObj.newStr }” already exists. Merge
+							“{ merPenObj.oldStr }”’s pickers into it? This can’t be undone.
+						</span>
 
 
 
-						<ButBasCom
-							kinValStr='primary'
-							sizValStr='sm'
+						<div className={ cssModObj.conActDiv }>{ /* What: Confirm Actions Div Element. Why: The "Cancel" and "Merge" actions read as one paired cluster. How: This wraps both ButBasCom elements below. */ }
 
-							onClick={ onConMerFun }
-						>Merge</ButBasCom>{ /* What: Button Base Component. Why: This is the actual, confirmed merge trigger. How: This calls onConMerFun. */ }
+
+							<ButBasCom
+								kinValStr='ghost'
+								sizValStr='sm'
+
+								onClick={ onCanMerFun }
+							>Cancel</ButBasCom>{ /* What: Button Base Component. Why: This backs out of the pending merge without changing anything. How: This calls onCanMerFun. */ }
+
+
+
+							<ButBasCom
+								kinValStr='primary'
+								sizValStr='sm'
+
+								onClick={ onConMerFun }
+							>Merge</ButBasCom>{ /* What: Button Base Component. Why: This is the actual, confirmed merge trigger. How: This calls onConMerFun. */ }
+
+
+						</div>
 
 
 					</div>
 
 
-				</div>
+				) }
 
 
-			) }
+			</div>
 
 
 
-			{ ediOpeBoo && namErrStr && ( // What: Name Error Visibility Check. Why: The collision banner only exists while the field is open and an error is actually staged. How: This renders the banner only while both conditions hold.
+			<div
+				id={ aleIdeStr }
+
+				className={ cssModObj.banAleDiv }
+
+				role='alert'
+			>{ /* What: Banner Alert Div Element. Why: An alert region has to be in the page, empty, from the first render to be announced when its message arrives, and the name input describes itself through it. How: This holds the name-collision banner below while one is staged, and sits out of the layout while empty. */ }
 
 
-				<div className={ cssModObj.namConDiv }>{ /* What: Name Conflict Div Element. Why: A rename collision needs the same visual treatment as the merge-confirm banner above. How: This renders namErrStr as the banner's own message. */ }
+				{ ediOpeBoo && namErrStr && ( // What: Name Error Visibility Check. Why: The collision banner only exists while the field is open and an error is actually staged. How: This renders the banner only while both conditions hold.
 
 
-					<span className={ cssModObj.banMesSpa }>{ namErrStr }</span>{ /* What: Banner Message Span Element. Why: This is the actual collision message text. How: This renders namErrStr directly. */ }
+					<div className={ cssModObj.namConDiv }>{ /* What: Name Conflict Div Element. Why: A rename collision needs the same visual treatment as the merge-confirm banner above. How: This renders namErrStr as the banner's own message. */ }
 
 
-				</div>
+						<span className={ cssModObj.banMesSpa }>{ namErrStr }</span>{ /* What: Banner Message Span Element. Why: This is the actual collision message text. How: This renders namErrStr directly. */ }
 
 
-			) }
+					</div>
+
+
+				) }
+
+
+			</div>
 
 
 		</React.Fragment>

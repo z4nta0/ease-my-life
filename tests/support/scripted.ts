@@ -41,6 +41,90 @@ const TAB_MAX_NUM = 300;                                    // What: Tab Maximum
 
 // #region Helpers
 
+// #region fieProFun
+
+/**
+ * fieProFun = Field Problems Function
+ *
+ * @summary
+ * Reads every shown text field on the page, meaning a text, email, URL,
+ * number, search, or telephone input or a text area that is drawn and not
+ * hidden from assistive technology (which leaves out a spam honeypot), and
+ * returns a problem for each one with no label (a visible label, an
+ * aria-label, or an aria-labelledby that names it) or with empty placeholder
+ * text. Other input types, such as a checkbox, a radio button, a date, or a
+ * hidden field, take no placeholder and are left out.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The page to read.
+ *
+ * @returns A promise that resolves with every field problem found.
+ * @see {@link proLisArr}
+ *
+ * @example
+ * ```ts
+ * fieProFun(page) // => [ 'input "basNamInp" has no placeholder text' ]
+ * ```
+ *
+*/
+
+async function fieProFun ( curPagObj : Page ) : Promise< string[] > {
+
+
+	return curPagObj.evaluate( () => { // What: Page Evaluate Return. Why: A field's label, placeholder, and drawn size are only known inside the page. How: This runs the check in the page and hands back its problem list.
+
+
+		const fieTypArr = [ 'email', 'number', 'search', 'tel', 'text', 'url' ]; // What: Field Type Array. Why: Only these input types show typed text that a placeholder can hint. How: This lists them, a text area being matched by its own tag.
+
+		const proLisArr : string[] = []; // What: Problem List Array. Why: Every problem should be reported, not just the first. How: This collects them.
+
+
+		const fieEleArr = Array.from( document.querySelectorAll< HTMLInputElement | HTMLTextAreaElement >( 'input, textarea' ) ); // What: Field Element Array. Why: Every input and text area is a candidate. How: This lists them, the loop below keeping only the shown text fields.
+
+
+		for ( const fieCurEle of fieEleArr ) { // What: Field Loop. Why: Each shown text field is judged on its own. How: This skips the ones that aren't text fields or aren't shown, then checks the label and the placeholder.
+
+
+			const isaTexBoo = fieCurEle.tagName === 'TEXTAREA' || fieTypArr.includes( ( fieCurEle as HTMLInputElement ).type ); // What: Is-A Text Boolean. Why: A checkbox, a date, or a hidden field takes no placeholder. How: This is true for a text area or an input of a text type. // What: Type Assertion Note. Why: The tag check on the left proves an input is the only other element here, which TypeScript can't see. How: The cast reads its type.
+			const isaDraBoo = fieCurEle.getClientRects().length > 0 && getComputedStyle( fieCurEle ).visibility !== 'hidden';   // What: Is-A Drawn Boolean. Why: A field that isn't drawn isn't shown. How: This is true when the field has a box and isn't invisible.
+			const isaHonBoo = !!fieCurEle.closest( '[aria-hidden="true"]' ) && fieCurEle.tabIndex < 0;                          // What: Is-A Honeypot Boolean. Why: A spam honeypot is hidden from assistive technology, such as by its wrapper, and from keyboards, and takes no label or placeholder. How: This is true for a field inside an aria-hidden element that Tab skips.
+
+
+			if ( !isaTexBoo || !isaDraBoo || isaHonBoo ) continue; // What: Not Checked Guard. Why: Only a shown text field that isn't a honeypot is judged. How: This skips every other element.
+
+
+
+			const labIdeStr = fieCurEle.getAttribute( 'aria-labelledby' ) || '';                                                      // What: Label Identifier String. Why: A field can be named by another element's text. How: This reads the attribute, or an empty string.
+			const labTexStr = ( fieCurEle.getAttribute( 'aria-label' ) || '' ).trim();                                                // What: Label Text String. Why: A field can carry its own accessible name. How: This reads the aria-label, trimmed.
+			const namEleArr = labIdeStr.split( ' ' ).map( ( curIdeStr ) => document.getElementById( curIdeStr ) );                    // What: Name Element Array. Why: Each ID in aria-labelledby points at one element whose text names the field. How: This looks each one up.
+			const visLabArr = Array.from( fieCurEle.labels || [] ).filter( ( labCurEle ) => ( labCurEle.textContent || '' ).trim() ); // What: Visible Label Array. Why: A label element tied to the field names it. How: This keeps the field's labels that hold text.
+
+			const hasLabBoo = !!labTexStr || visLabArr.length > 0 || namEleArr.some( ( namCurEle ) => ( namCurEle?.textContent || '' ).trim() );                                                                                // What: Has Label Boolean. Why: A field needs a name from at least one of the three sources. How: This is true when any of them holds text.
+			const fieNamStr = fieCurEle.getAttribute( 'data-element-name-hook' ) || fieCurEle.id || fieCurEle.className || `in ${ fieCurEle.closest( '[data-element-name-hook]' )?.getAttribute( 'data-element-name-hook' ) }`; // What: Field Name String. Why: A problem should name the field a person would recognize. How: This reads its hook, its ID, its class, or the hook of the element it sits in, whichever comes first.
+
+
+			if ( !hasLabBoo ) proLisArr.push( `${ fieCurEle.tagName.toLowerCase() } "${ fieNamStr }" has no label` ); // What: Missing Label Check. Why: A text field with no name is announced as just its role. How: This records the field when no source names it.
+
+			if ( !fieCurEle.placeholder.trim() ) proLisArr.push( `${ fieCurEle.tagName.toLowerCase() } "${ fieNamStr }" has no placeholder text` ); // What: Missing Placeholder Check. Why: An empty box should show what it expects. How: This records the field when its placeholder is empty.
+
+
+		}
+
+
+
+		return proLisArr; // What: Problem List Return. Why: The recorded problems are the check's result. How: This hands back every problem found.
+
+
+	} );
+
+
+}
+
+// #endregion fieProFun
+
+
+
 // #region namProFun
 
 /**
@@ -637,7 +721,7 @@ async function keyProFun ( curPagObj : Page, engNamStr : string, popSelStr : str
 
 // #region Exports
 
-export { keyProFun, namProFun }; // What: Named Exports. Why: The name and keyboard checks are written once, here. How: This exports both checks by name.
+export { fieProFun, keyProFun, namProFun }; // What: Named Exports. Why: The field, name, and keyboard checks are written once, here. How: This exports each check by name.
 
 // #endregion Exports
 

@@ -198,6 +198,14 @@
 
 }
 
+.forErrPar:empty { /* What: Empty Form Error Paragraph. Why: The alert region sits in the field's column from the first render, and an empty one would add its top margin as a gap. How: This takes the region out of the layout while it holds no message, leaving it in the accessibility tree. */
+
+
+	position : absolute;
+
+
+}
+
 /* #endregion forFieDiv */
 
 

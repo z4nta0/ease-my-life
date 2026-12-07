@@ -604,6 +604,14 @@
 
 }
 
+.namErrPar:empty { /* What: Empty Name Error Paragraph. Why: The alert region sits above the fields from the first render, and an empty one would add its bottom margin as a gap. How: This takes the region out of the layout while it holds no message, leaving it in the accessibility tree. */
+
+
+	position : absolute;
+
+
+}
+
 
 
 /* #region conFooDiv */

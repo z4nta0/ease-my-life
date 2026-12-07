@@ -5,6 +5,7 @@
 
 import { ALL_STA_ARR } from '../support/states.ts';        // What: All State Array. Why: Every shared state is checked, and so is each opened or reachable one, since each holds a look the plain tabs don't. How: This lists them.
 import { expect      } from '@playwright/test';            // What: Expect. Why: Each check passes only with no problems found. How: This asserts on what each check reads.
+import { fieProFun   } from '../support/scripted.ts';      // What: Field Problems Function. Why: Each shown text field needs a label and placeholder text. How: This reads every field and returns the problems.
 import { keyProFun   } from '../support/scripted.ts';      // What: Keyboard Problems Function. Why: Everything has to be usable without a mouse. How: This walks the page with Tab and returns the problems it meets.
 import { namProFun   } from '../support/scripted.ts';      // What: Name Problems Function. Why: Each link and button must be announced by a clean name. How: This reads the accessibility tree and returns the badly named links and buttons it finds.
 import { opeStaFun   } from '../support/states.ts';        // What: Open State Function. Why: Each check opens and settles its state first. How: This loads it and waits for it.
@@ -156,6 +157,18 @@ for ( const staRcdObj of ALL_STA_ARR ) { // What: State Test Loop. Why: Every ch
 		await opeStaFun( curPagObj, staRcdObj ); // What: State Open Call. Why: The tree should be read with the state settled. How: This loads and settles it.
 
 		expect( await namProFun( curPagObj ) ).toEqual( [] ); // What: No Name Problems Assertion. Why: The state passes only with clean names. How: This compares the problems with an empty list, so a failure prints each one.
+
+
+	} );
+
+
+
+	test( `${ staRcdObj.ideStr } labels every text field and gives it placeholder text`, async ( { page : curPagObj } ) => { // What: Fields Test. Why: A text field needs a name and a hint of what goes in it. How: This opens the state and checks every shown text field.
+
+
+		await opeStaFun( curPagObj, staRcdObj ); // What: State Open Call. Why: The fields should be read with the state settled. How: This loads and settles it.
+
+		expect( await fieProFun( curPagObj ) ).toEqual( [] ); // What: No Field Problems Assertion. Why: The state passes only when every shown text field has a label and placeholder text. How: This compares the problems with an empty list, so a failure prints each one.
 
 
 	} );

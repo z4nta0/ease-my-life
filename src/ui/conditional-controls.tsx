@@ -512,6 +512,7 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 						type='text'
 						value={ conDraObj.name }
 
+						aria-describedby={ `conNamErr--${ insIdeStr }` }
 						aria-invalid={ !!namErrStr }
 
 						onBlur={ ( bluEveObj ) => { // What: Name Blur Handler. Why: A typed name should be tidied once the user leaves the field, not on every keystroke. How: This normalizes the value via norConFun and patches it back when non-empty.
@@ -528,13 +529,13 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 						onKeyDown={ ( keyEveObj ) => { if ( keyEveObj.key === 'Enter' ) keyEveObj.currentTarget.blur(); } } // What: Enter Blur Shortcut. Why: Pressing Enter should finish the name the same way leaving the field does. How: This blurs the input on Enter, which runs onBlur's own tidy step.
 					/>{ /* What: Form Text Input Element. Why: This is the actual editable conditional-name field. How: This commits every keystroke to conDraObj.name directly, tidies the value on blur, and treats Enter as a blur shortcut. */ }
 
-					{ namErrStr && ( // What: Name Error Visibility Check. Why: The error message should only show once a real validation problem exists. How: This renders the error paragraph only while namErrStr holds a value.
+					<p
+						id={ `conNamErr--${ insIdeStr }` }
 
+						className={ cssModObj.forErrPar }
 
-						<p className={ cssModObj.forErrPar }>{ namErrStr }</p> // What: Form Error Paragraph Element. Why: A colliding or otherwise invalid typed name needs a visible reason why. How: This renders the caller-supplied namErrStr message only while one is present.
-
-
-					) }
+						role='alert'
+					>{ namErrStr }</p>{ /* What: Form Error Paragraph Element. Why: A colliding or otherwise invalid typed name needs a visible reason why, and an alert region has to be in the page, empty, from the first render to be announced when its message arrives. How: This renders the caller-supplied namErrStr message, and sits out of the layout while empty. The name input describes itself through it. */ }
 
 
 				</div>

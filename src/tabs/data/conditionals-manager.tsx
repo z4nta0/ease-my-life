@@ -234,7 +234,13 @@ function ConEdiCom ( { actStoObj, conDraObj, curConObj, isaNewBoo, namErrStr, on
 			<div className={ cssModObj.ediBodDiv }>{ /* What: Editor Body Div Element. Why: The name error, the shared Controls fields, and the footer all belong in one grouped body. How: This wraps the 3 pieces below. */ }
 
 
-				{ namErrStr && <p className={ cssModObj.namErrPar }>{ namErrStr }</p> }{ /* What: Name Error Check. Why: An invalid/colliding name needs an inline warning right above the fields. How: This renders the message only while namErrStr holds one. */ }
+				<p
+					id={ `conNamErr--${ curConObj.id }` }
+
+					className={ cssModObj.namErrPar }
+
+					role='alert'
+				>{ namErrStr }</p>{ /* What: Name Error Paragraph Element. Why: An invalid/colliding name needs an inline warning right above the fields, and an alert region has to be in the page, empty, from the first render to be announced when its message arrives. How: This renders namErrStr, and sits out of the layout while empty. The row's name input describes itself through it. */ }
 
 
 
@@ -1135,6 +1141,7 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 												type='text'
 												value={ conDraObj.name }
 
+												aria-describedby={ `conNamErr--${ conCurObj.id }` }
 												aria-invalid={ !!namErrStr }
 												aria-label='Conditional name'
 
