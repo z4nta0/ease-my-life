@@ -403,6 +403,41 @@ test( 'the raw home page carries its full link preview', async ( { request : req
 
 
 
+for ( const heaRowObj of PAG_HEA_ARR.slice( 1 ) ) { // What: Legal Preview Loop. Why: Each legal page is shared on its own, so its raw head carries a full card too. How: This declares one test per legal page.
+
+
+	test( `the raw ${ heaRowObj.patStr } page carries its full link preview`, async ( { request : reqCotObj } ) => { // What: Legal Preview Test. Why: Link scrapers never run the page's script, so the raw page alone decides the card a shared link shows. How: This fetches the built page's HTML and checks each tag.
+
+
+		// #region Raw Tags Reading
+
+		const rawHtmStr = await ( await reqCotObj.get( `${ PRE_URL_STR }${ heaRowObj.patStr }` ) ).text(); // What: Raw HTML String. Why: The tags are read the way a scraper reads what ships. How: This fetches the built page's HTML without a browser.
+		const socTagObj = Object.fromEntries( metTagFun( rawHtmStr ) );                                    // What: Social Tag Object. Why: Each tag is looked up by its name or property. How: This keys the page's meta tags.
+		const expImaStr = `${ LIV_URL_STR }assets/og-image-3.png`;                                         // What: Expected Image String. Why: The card shows the app's preview image. How: This is its absolute address.
+
+		// #endregion Raw Tags Reading
+
+
+
+		// #region Preview Tag Checks
+
+		expect( SOC_KEY_ARR.filter( ( socKeyStr ) => !socTagObj[ socKeyStr ] ) ).toEqual( [] );                                                                           // What: Complete Tags Assertion. Why: An app shows a bare link when a tag it needs is missing. How: This lists any required tag the page lacks.
+		expect( [ socTagObj[ 'og:url' ], socTagObj[ 'og:image' ], socTagObj[ 'twitter:image' ] ] ).toEqual( [ heaRowObj.canStr, expImaStr, expImaStr ] );                  // What: Address Assertion. Why: Scrapers need absolute HTTPS addresses for the page and its image. How: This checks each against the page's own address and the shared image.
+		expect( [ socTagObj[ 'og:title' ], socTagObj[ 'twitter:title' ] ] ).toEqual( [ heaRowObj.titStr, heaRowObj.titStr ] );                                             // What: Title Assertion. Why: The card's title is the page's own. How: This checks both copies against the row's title.
+		expect( [ socTagObj[ 'og:description' ], socTagObj[ 'twitter:description' ] ] ).toEqual( [ heaRowObj.desStr, heaRowObj.desStr ] );                                 // What: Description Assertion. Why: The card's summary matches the page's own description. How: This checks both copies against the row's text.
+		expect( socTagObj[ 'twitter:image:alt' ] ).toBe( socTagObj[ 'og:image:alt' ] );                                                                                    // What: Image Text Assertion. Why: The image's alternative text reads the same under Open Graph and Twitter. How: This checks the two match.
+		expect( [ socTagObj[ 'og:image:type' ], socTagObj[ 'og:image:width' ], socTagObj[ 'og:image:height' ], socTagObj[ 'og:type' ], socTagObj[ 'twitter:card' ], socTagObj[ 'og:locale' ] ] ).toEqual( [ 'image/png', '1200', '630', 'website', 'summary_large_image', 'en_US' ] ); // What: Fixed Tags Assertion. Why: The image's format and size and the card's kind never change by page. How: This checks them together.
+
+		// #endregion Preview Tag Checks
+
+
+	} );
+
+
+}
+
+
+
 test( 'every icon the head links to is served at its size', async ( { page : curPagObj, request : reqCotObj } ) => { // What: Icons Test. Why: Browsers and apps fetch the icons the head names, and some show them beside a link's card, so a missing or wrong-sized one shows a blank or blurry mark. How: This reads every icon link and checks each file is served, the SVG as an SVG, the ICO as an icon file, and each PNG at the size its link promises.
 
 
