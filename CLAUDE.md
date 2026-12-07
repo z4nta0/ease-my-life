@@ -458,7 +458,9 @@ background.
   `netlify/handlers/polar-webhook.mts` checks Polar's signature and sets the
   `paid` claim on `order.paid` (clearing it on a full refund). The production
   site uses live Polar and every other deploy the sandbox (`netlify/lib/
-  polar.mts` holds both products).
+  polar.mts` holds both products). The five-minute timestamp window is the
+  replay guard: a repeated event within it only sets the same claim again,
+  which the payments suite checks, so event IDs aren't stored.
   Netlify holds `FIREBASE_CLIENT_EMAIL`, `FIREBASE_PRIVATE_KEY`,
   `POLAR_ACCESS_TOKEN`, and `POLAR_WEBHOOK_SECRET` as secrets, the Polar ones
   per deploy context. Back from the checkout (`?purchase=sync`), the app

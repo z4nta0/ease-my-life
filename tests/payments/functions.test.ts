@@ -236,6 +236,49 @@ test( 'a signed order.paid for the sync product sets the paid claim and keeps ot
 
 
 
+test( 'the same signed event delivered twice inside the timestamp window leaves the claim as the first delivery did', async () => { // What: Repeated Delivery Test. Why: The five-minute timestamp window is the replay guard, so a repeated event must only set the same claim again. How: This sends one signed order.paid twice, then one signed full refund twice, and reads the claims.
+
+
+	// #region Repeated Paid Delivery
+
+	const accNewObj = await accNewFun( true, { beta : true } ); // What: Account New Object. Why: This is the buyer's account, with another claim to keep. How: This creates it.
+	const paiReqObj = webReqFun( { data : { customer : { external_id : accNewObj.uidStr }, id : 'ord5', product_id : PRO_LIV_STR, status : 'paid' }, type : 'order.paid' } ); // What: Paid Request Object. Why: One signed request is delivered twice, the way a replay would arrive. How: This signs one order.paid.
+
+
+	const firResObj = await webSerFun( paiReqObj.clone(), LIV_COT_OBJ ); // What: First Response Object. Why: The first delivery sets the claim. How: This sends a copy of the request.
+
+	cheModObj.equal( firResObj.status, 200 );                                                 // What: First Status Assertion. Why: The first delivery was handled. How: This expects 200.
+	cheModObj.deepEqual( await claReaFun( accNewObj.uidStr ), { beta : true, paid : true } ); // What: First Claim Assertion. Why: The account is paid. How: This reads both claims.
+
+
+	const repResObj = await webSerFun( paiReqObj.clone(), LIV_COT_OBJ ); // What: Repeat Response Object. Why: The same event arrives again inside the window. How: This sends another copy of the request.
+
+	cheModObj.equal( repResObj.status, 200 );                                                 // What: Repeat Status Assertion. Why: The repeat raises no error. How: This expects 200.
+	cheModObj.deepEqual( await claReaFun( accNewObj.uidStr ), { beta : true, paid : true } ); // What: Repeat Claim Assertion. Why: The claim is the same as after the first delivery. How: This reads both claims.
+
+	// #endregion Repeated Paid Delivery
+
+
+
+	// #region Repeated Full Refund
+
+	const refReqObj = webReqFun( { data : { customer : { external_id : accNewObj.uidStr }, id : 'ord5', product_id : PRO_LIV_STR, status : 'refunded' }, type : 'order.refunded' } ); // What: Refund Request Object. Why: One signed refund is delivered twice. How: This signs one full refund.
+
+
+	cheModObj.equal( ( await webSerFun( refReqObj.clone(), LIV_COT_OBJ ) ).status, 200 );       // What: First Refund Status Assertion. Why: The first refund was handled. How: This sends a copy and expects 200.
+	cheModObj.deepEqual( await claReaFun( accNewObj.uidStr ), { beta : true, paid : false } );  // What: First Refund Claim Assertion. Why: The claim is cleared. How: This reads both claims.
+
+
+	cheModObj.equal( ( await webSerFun( refReqObj.clone(), LIV_COT_OBJ ) ).status, 200 );       // What: Repeat Refund Status Assertion. Why: The repeat raises no error. How: This sends another copy and expects 200.
+	cheModObj.deepEqual( await claReaFun( accNewObj.uidStr ), { beta : true, paid : false } );  // What: Repeat Refund Claim Assertion. Why: The claim stays cleared. How: This reads both claims.
+
+	// #endregion Repeated Full Refund
+
+
+} );
+
+
+
 test( 'a webhook with a bad signature or an old timestamp is refused and changes nothing', async () => { // What: Signature Test. Why: Nobody but Polar may unlock an account. How: This sends forged and stale orders.
 
 
