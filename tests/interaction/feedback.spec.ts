@@ -778,7 +778,8 @@ async function reaHitFun ( hanCurObj : ElementHandle< Element > ) : Promise< boo
  * marked current (aria-current, or a data-*-current-active attribute), one
  * marked selected (a data-*-select-active attribute), and a radio already
  * checked, whose click chooses what's already chosen, may skip the hover
- * look, as may the chosen segment of a segmented control, and so may a card
+ * look, as may the chosen segment of a segmented control and the chosen pill
+ * of a filter rail marked still (data-rail-still-active), and so may a card
  * flagged as needed (a data-*-needed-active attribute), whose click returns
  * at once while it is blocked. A control
  * that is disabled through aria-disabled or a data-*-disabled-active
@@ -814,6 +815,7 @@ function stiConFun ( conCurEle : Element, conSelStr : string ) : { dowBoo : bool
 	const poiOffBoo = !conCurEle.matches( conSelStr ) && getComputedStyle( conCurEle ).cursor !== 'pointer'; // What: Pointer Off Boolean. Why: A card that isn't a control and shows no pointer cursor, such as an open row's header, does nothing on a click, so it stays still per the user's decision of 2026-11-18. How: This is true for a non-control whose computed cursor isn't the pointer.
 	const segChoBoo = conCurEle.matches( '[data-element-name-hook~="segConBut"][aria-pressed="true"]' ); // What: Segment Chosen Boolean. Why: The user decided on 2026-12-07 that the chosen segment of a segmented control stays still on hover, since a click on it does nothing, while other pressed controls, a help or filter toggle, still toggle off. How: This is true for a segmented control button marked pressed, matched by its hook so no other aria-pressed control is freed.
 	const selMarBoo = [ ...conCurEle.attributes ].some( ( attCurObj ) => /^data-[a-z-]+-select-active$/.test( attCurObj.name ) ); // What: Selected Marked Boolean. Why: The user decided on 2026-11-19 that a selected tab, range pill, or chip whose click re-selects what is already selected stays still. How: This is true for an element carrying a data-*-select-active attribute, such as the Stats tab's selected range pill.
+	const stiPilBoo = conCurEle.matches( '[aria-selected="true"]' ) && !!conCurEle.closest( '[data-rail-still-active]' ); // What: Still Pill Boolean. Why: The user decided on 2026-12-07 that the chosen pill of a filter rail marked still stays still on hover, while a Pickers rail's chosen pill keeps its hover, since a click there can still close the create form. How: This is true for a selected element inside a rail carrying data-rail-still-active.
 
 
 
@@ -821,7 +823,7 @@ function stiConFun ( conCurEle : Element, conSelStr : string ) : { dowBoo : bool
 
 
 		dowBoo : disWraBoo,                                                                // What: Down Boolean. Why: Only a control whose action can't run may skip the press look too. How: This is true for a disabled wrapper.
-		hovBoo : cheRadBoo || curMarBoo || disWraBoo || neeMarBoo || poiOffBoo || segChoBoo || selMarBoo // What: Hover Boolean. Why: Every still case may skip the hover look. How: This is true when any of the seven holds.
+		hovBoo : cheRadBoo || curMarBoo || disWraBoo || neeMarBoo || poiOffBoo || segChoBoo || selMarBoo || stiPilBoo // What: Hover Boolean. Why: Every still case may skip the hover look. How: This is true when any of the eight holds.
 
 
 	};

@@ -3007,6 +3007,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 							} ) ) }
 							labTexStr='Group'
+							stiSelBoo // What: Still Selected Boolean. Why: This rail's chosen pill takes no hover look, per the user's decision of 2026-12-07. How: This passes the true flag, which marks the rail still.
 
 							ariLabStr='Filter pickers by group'
 
@@ -3097,6 +3098,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 							]
 								.sort( ( entOneObj, entTwoObj ) => entOneObj.namStr.localeCompare( entTwoObj.namStr ) ) } // What: Type Pill Sort. Why: Modes and sentinels list alphabetically together. How: This compares each entry's own namStr.
 							labTexStr='Type'
+							stiSelBoo // What: Still Selected Boolean. Why: This rail's chosen pill takes no hover look, per the user's decision of 2026-12-07. How: This passes the true flag, which marks the rail still.
 
 							ariLabStr='Filter pickers by type'
 

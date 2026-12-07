@@ -31,7 +31,7 @@ import cssModObj from './filter-rail.module.css'; // What: CSS Module Object. Wh
 
 // #region Components
 
-type FacProTyp = { allCouNum : number, allSelBoo : boolean, ariLabStr : string, 'data-element-name-hook' : string, entIteArr : { cliFun : () => void, couNum : number, keyStr : string, namStr : string, selBoo : boolean }[], isaDisBoo? : boolean, labTexStr : string, onAllPilFun : () => void, ref : React.Ref< HTMLDivElement > }; // What: Filter-Rail-Component Props Type. Why: A rail names itself, counts and marks its "All" pill and each choice, can be disabled, and hands each pill its own action. How: This types FilRaiCom's props, named Fac since Frc already belongs to FilRowCom.
+type FacProTyp = { allCouNum : number, allSelBoo : boolean, ariLabStr : string, 'data-element-name-hook' : string, entIteArr : { cliFun : () => void, couNum : number, keyStr : string, namStr : string, selBoo : boolean }[], isaDisBoo? : boolean, labTexStr : string, onAllPilFun : () => void, ref : React.Ref< HTMLDivElement >, stiSelBoo? : boolean }; // What: Filter-Rail-Component Props Type. Why: A rail names itself, counts and marks its "All" pill and each choice, can be disabled, can keep its chosen pill still, and hands each pill its own action. How: This types FilRaiCom's props, named Fac since Frc already belongs to FilRowCom.
 
 // #region FilRaiCom
 
@@ -66,6 +66,10 @@ type FacProTyp = { allCouNum : number, allSelBoo : boolean, ariLabStr : string, 
  *                                       the "All" pill is clicked.
  * @param props.ref                    - Reference: Attached to the rail
  *                                       element.
+ * @param props.stiSelBoo              - Still Selected Boolean: Whether the
+ *                                       chosen pill takes no hover look, for
+ *                                       a rail where a click on it does
+ *                                       nothing. Defaults to false.
  *
  * @returns The filter row.
  *
@@ -76,7 +80,7 @@ type FacProTyp = { allCouNum : number, allSelBoo : boolean, ariLabStr : string, 
  *
 */
 
-function FilRaiCom ( { allCouNum, allSelBoo, ariLabStr, 'data-element-name-hook' : hooNamStr, entIteArr, isaDisBoo, labTexStr, onAllPilFun, ref } : FacProTyp ) : React.JSX.Element {
+function FilRaiCom ( { allCouNum, allSelBoo, ariLabStr, 'data-element-name-hook' : hooNamStr, entIteArr, isaDisBoo, labTexStr, onAllPilFun, ref, stiSelBoo } : FacProTyp ) : React.JSX.Element {
 
 
 	return (
@@ -94,6 +98,7 @@ function FilRaiCom ( { allCouNum, allSelBoo, ariLabStr, 'data-element-name-hook'
 				className={ cssModObj.filRaiDiv }
 
 				data-element-name-hook={ hooNamStr }
+				data-rail-still-active={ stiSelBoo || undefined } // What: Rail Still Active Attribute. Why: A rail whose chosen pill does nothing when clicked holds back that pill's hover look. How: This sets the presence-only attribute while stiSelBoo is true, which the chosen pill's hover rule checks for.
 				data-rail-wheel-scroll // What: Rail Wheel Scroll Attribute. Why: A rail that scrolls sideways needs the shared wheel and focus scrolling to reach it. How: This presence-only attribute marks the scroller for the handlers that find it by the attribute.
 
 				aria-label={ ariLabStr }

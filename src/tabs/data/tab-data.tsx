@@ -1688,6 +1688,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 						} ) ) }
 						isaDisBoo={ disGroBoo }
 						labTexStr='Group'
+						stiSelBoo // What: Still Selected Boolean. Why: This rail's chosen pill takes no hover look, per the user's decision of 2026-12-07. How: This passes the true flag, which marks the rail still.
 
 						ariLabStr='Filter pickers by group'
 
@@ -1771,6 +1772,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 							.sort( ( entOneObj, entTwoObj ) => entOneObj.namStr.localeCompare( entTwoObj.namStr ) ) } // What: Entry Sort Call. Why: The pills list alphabetically by name. How: This sorts the entries with localeCompare.
 						isaDisBoo={ disGroBoo }
 						labTexStr='Type'
+						stiSelBoo // What: Still Selected Boolean. Why: This rail's chosen pill takes no hover look, per the user's decision of 2026-12-07. How: This passes the true flag, which marks the rail still.
 
 						ariLabStr='Filter pickers by type'
 
@@ -1816,6 +1818,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 						} ) ) }
 						isaDisBoo={ disGroBoo }
 						labTexStr='Conditionals'
+						stiSelBoo // What: Still Selected Boolean. Why: This rail's chosen pill takes no hover look, per the user's decision of 2026-12-07. How: This passes the true flag, which marks the rail still.
 
 						ariLabStr='Filter pickers by conditional'
 
