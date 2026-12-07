@@ -660,11 +660,11 @@ async function keyProFun ( curPagObj : Page, engNamStr : string, popSelStr : str
 	for ( let tabCouNum = 0; tabCouNum < TAB_MAX_NUM; tabCouNum++ ) { // What: Tab Walk Loop. Why: Every stop is checked in the order a keyboard user meets it. How: This presses Tab once per pass, up to the cap.
 
 
-		if ( tabCouNum === 0 && staFocBoo ) await curPagObj.keyboard.press( tabKeyStr ); // What: Focused Start Step. Why: A control focused by a click shows no focus ring, so the walk has to reach it by keyboard. How: On the first pass only, this tabs one stop past it, so the press below can come back.
+		if ( tabCouNum === 0 && staFocBoo ) await curPagObj.keyboard.press( `Shift+${ tabKeyStr }` ); // What: Focused Start Step. Why: A control focused by a click shows no focus ring, so the walk has to reach it by keyboard, and stepping forward past the last stop would leave the page, where WebKit can't step back in. How: On the first pass only, this tabs one stop back from it, so the press below can come forward onto it.
 
 
 
-		await curPagObj.keyboard.press( tabCouNum === 0 && staFocBoo ? `Shift+${ tabKeyStr }` : tabKeyStr ); // What: Tab Press Call. Why: Each pass moves focus to the next stop. How: This presses the engine's Tab key, or on a focused start's first pass, Shift with it, landing back on the control the action left focused.
+		await curPagObj.keyboard.press( tabKeyStr ); // What: Tab Press Call. Why: Each pass moves focus to the next stop. How: This presses the engine's Tab key, which on a focused start's first pass lands back on the control the action left focused.
 
 		await curPagObj.evaluate( scrSetFun ); // What: Scroll Settled Wait. Why: A stop is measured only once the page has stopped scrolling. How: This waits until the page has stopped scrolling.
 
