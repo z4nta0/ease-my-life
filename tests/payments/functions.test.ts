@@ -252,6 +252,23 @@ test( 'a webhook with a bad signature or an old timestamp is refused and changes
 
 
 
+test( 'an unsigned webhook with none of the signature headers is refused and changes nothing', async () => { // What: Unsigned Test. Why: A request that skips the signature headers altogether must never unlock an account. How: This posts a valid-looking order with no webhook headers and reads the claims.
+
+
+	const accNewObj = await accNewFun( true );                                                                                                                   // What: Account New Object. Why: This is the target of the unsigned order. How: This creates it.
+	const ordEveObj = { data : { customer : { external_id : accNewObj.uidStr }, id : 'ord3', product_id : PRO_LIV_STR, status : 'paid' }, type : 'order.paid' }; // What: Order Event Object. Why: The unsigned post carries an order that would unlock the account if it were trusted. How: This builds it.
+
+	const unsReqObj = new Request( 'https://easemylife.app/.netlify/functions/polar-webhook', { body : JSON.stringify( ordEveObj ), method : 'POST' } ); // What: Unsigned Request Object. Why: The handler takes a Request, and this one has no webhook-id, webhook-signature, or webhook-timestamp header. How: This builds a plain post with the order as its body.
+
+
+	cheModObj.equal( ( await webSerFun( unsReqObj, LIV_COT_OBJ ) ).status, 403 ); // What: Unsigned Assertion. Why: A post with no signature is refused. How: This expects 403.
+	cheModObj.deepEqual( await claReaFun( accNewObj.uidStr ), {} );                // What: Unchanged Assertion. Why: The unsigned order unlocked nothing. How: This expects no claims.
+
+
+} );
+
+
+
 test( 'a whsec_ secret signs with its decoded key, as Polar signs', async () => { // What: Base64 Secret Test. Why: Polar's current secrets are base64 keys, which the first version of the check missed, refusing real deliveries. How: This sets a whsec_ secret and signs with its decoded bytes.
 
 
