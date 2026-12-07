@@ -967,7 +967,10 @@ function HelOveCom ( { actModBoo, helIteArr, onCloAllFun } : HocProTyp ) : React
 			className={ cssModObj.modOveDiv }
 
 			data-element-name-hook='modOveDiv'
-		>{ /* What: Mode Overlay Div Element. Why: This is HelOveCom's own root portaled element. How: This wraps the dim-layer SVG, the rendered highlight spots, every badge, and at most one open tip below. Its data-element-name-hook is read by the Escape handler to tell whether focus is inside the overlay. */ }
+
+			aria-label='Help mode'
+			role='region'
+		>{ /* What: Mode Overlay Div Element. Why: This is HelOveCom's own root portaled element, a labelled region so the tips and badges sit inside a landmark. How: This wraps the dim-layer SVG, the rendered highlight spots, every badge, and at most one open tip below. Its data-element-name-hook is read by the Escape handler to tell whether focus is inside the overlay. */ }
 
 
 			<svg
