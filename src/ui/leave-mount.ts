@@ -1,0 +1,112 @@
+
+
+
+// #region Imports
+
+import React from 'react'; // What: React. Why: useLeaMouFun is built on React's own state, ref, and effect hooks. How: This is used directly (React.useState, for one) instead of importing individual named hooks.
+
+// #endregion Imports
+
+
+
+/**
+ * leave-mount.ts = Leave Mount
+ *
+ * @summary
+ * The shared leave for a pop-up that mounts only while it has a value to show
+ * (a banner, a bubble, a tip). useLeaMouFun keeps the last value mounted
+ * after the real one clears, so the pop-up can play its own leave animation,
+ * and unmounts it once that animation ends.
+ *
+ * Sections:
+ *  - Hooks
+ *  - Exports
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+*/
+
+
+
+// #region Hooks
+
+type LeaMouTyp< T > = { cloBoo : boolean, onLeaEndFun : ( aniEveObj : React.AnimationEvent ) => void, valAny : T | null }; // What: Leave-Mount Type. Why: A pop-up needs the value to render, whether it is leaving, and the handler that ends the leave. How: This types what useLeaMouFun returns.
+
+// #region useLeaMouFun
+
+/**
+ * useLeaMouFun = Use Leave Mount Function
+ *
+ * @summary
+ * Holds a pop-up mounted through its leave. While curValAny holds a value,
+ * valAny is that value. Once it clears to null, valAny stays the last value
+ * and cloBoo is true until the leave animation's end event reaches
+ * onLeaEndFun, which the pop-up's element takes as its onAnimationEnd. The
+ * pop-up's stylesheet plays the leave while cloBoo is true, and its
+ * reduced-motion variant shortens that animation to .01ms rather than
+ * turning it off, so the end event still fires. A value that returns during
+ * the leave takes over at once.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curValAny - Current Value Any: The value to show, or null while
+ *                    nothing is shown.
+ *
+ * @returns { cloBoo, onLeaEndFun, valAny }: whether the pop-up is leaving,
+ *          the end handler for its animation, and the value to render, null
+ *          once the leave has ended.
+ *
+ * @example
+ * ```ts
+ * useLeaMouFun(merPenObj) // => { cloBoo, onLeaEndFun, valAny }
+ * ```
+ *
+*/
+
+function useLeaMouFun< T > ( curValAny : T | null ) : LeaMouTyp< T > {
+
+
+	const [ finBoo, setFinBoo ] = React.useState( false ); // What: Finished Boolean And Setter. Why: Once the leave animation has ended, the pop-up must unmount. How: This is set true by the end handler and cleared whenever a value is shown again.
+
+	const lasValRef = React.useRef< T | null >( curValAny ); // What: Last Value Reference. Why: The pop-up needs the last value it showed to keep drawing it through the leave. How: This is overwritten by the layout effect below whenever curValAny holds a value.
+
+	const nulBoo = curValAny === null; // What: Null Boolean. Why: The effects below only care whether a value is held, and a value's identity can change on every render. How: This is true while curValAny is null.
+
+
+	React.useLayoutEffect( () => { if ( curValAny !== null ) lasValRef.current = curValAny; } ); // What: Last Value Effect. Why: The latest shown value must be kept for the leave that follows it. How: This copies curValAny into lasValRef after every render that holds one.
+
+
+	React.useEffect( () => { if ( !nulBoo ) setFinBoo( false ); }, [ nulBoo ] ); // What: Leave Reset Effect. Why: A pop-up shown again after a leave must be able to leave once more. How: This clears finBoo whenever a value is shown. // What: Effect Dependency Array. Why: This effect only needs to re-run when the value appears or clears. How: nulBoo is read directly inside the effect.
+
+
+	const cloBoo = nulBoo && lasValRef.current !== null && !finBoo; // What: Closing Boolean. Why: The pop-up leaves while its value is cleared, a last value exists, and the leave has not ended. How: This combines those three checks.
+
+
+	const onLeaEndFun = ( aniEveObj : React.AnimationEvent ) => { // What: On Leave End Function. Why: The pop-up can only unmount once its own leave animation has finished. How: This marks the leave finished when the animation ending is the pop-up's own, while it is leaving.
+
+
+		if ( cloBoo && aniEveObj.target === aniEveObj.currentTarget ) setFinBoo( true ); // What: Own Leave End Guard. Why: A child's animation ending, or an animation ending outside a leave, must not unmount the pop-up. How: This sets finBoo only while cloBoo is true and the event fired on the pop-up itself.
+
+
+	};
+
+
+
+	return { cloBoo, onLeaEndFun, valAny : curValAny ?? ( cloBoo ? lasValRef.current : null ) }; // What: Leave Mount Return. Why: The pop-up needs the value to draw, whether it is leaving, and the end handler. How: This returns the live value, else the last one while leaving, else null.
+
+
+}
+
+// #endregion useLeaMouFun
+
+// #endregion Hooks
+
+
+
+// #region Exports
+
+export { useLeaMouFun, type LeaMouTyp }; // What: Named Exports. Why: Pop-ups across the app share this leave. How: This exports useLeaMouFun and its return type by name.
+
+// #endregion Exports
+
+

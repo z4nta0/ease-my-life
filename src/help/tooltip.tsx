@@ -166,7 +166,7 @@ function plaTipFun ( tarRecObj : HelRecTyp, tipWidNum : number, tipHeiNum : numb
 
 // #region Components
 
-type HtcProTyp = { tarRecObj : HelRecTyp, tipIteObj : HelIteTyp }; // What: Help-Tip-Component Props Type. Why: A tip renders its catalog item's copy anchored to that item's measured rect. How: This types HelTipCom's props.
+type HtcProTyp = { isaCloBoo : boolean, onLeaEndFun : ( aniEveObj : React.AnimationEvent ) => void, tarRecObj : HelRecTyp, tipIteObj : HelIteTyp }; // What: Help-Tip-Component Props Type. Why: A tip renders its catalog item's copy anchored to that item's measured rect, and leaves before it unmounts. How: This types HelTipCom's props.
 
 // #region HelTipCom
 
@@ -188,19 +188,24 @@ type HtcProTyp = { tarRecObj : HelRecTyp, tipIteObj : HelIteTyp }; // What: Help
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param props.tarRecObj - Target Rect Object: {@link opeRecObj}
- * @param props.tipIteObj - Tip Item Object: {@link opeIteObj}
+ * @param props.isaCloBoo  - Is-A Closing Boolean: Whether the tip is playing
+ *                            its leave, after its item closed.
+ * @param props.onLeaEndFun - On Leave End Function: Called when an animation
+ *                            on the tip ends, which unmounts the tip once its
+ *                            leave is the one that ended.
+ * @param props.tarRecObj   - Target Rect Object: {@link opeRecObj}
+ * @param props.tipIteObj   - Tip Item Object: {@link opeIteObj}
  *
  * @returns The tip's own positioned coach bubble.
  *
  * @example
  * ```tsx
- * HelTipCom({ tarRecObj, tipIteObj }) // => <HelTipCom />
+ * HelTipCom({ isaCloBoo, onLeaEndFun, ... }) // => <HelTipCom />
  * ```
  *
 */
 
-function HelTipCom ( { tarRecObj, tipIteObj } : HtcProTyp ) : React.JSX.Element {
+function HelTipCom ( { isaCloBoo, onLeaEndFun, tarRecObj, tipIteObj } : HtcProTyp ) : React.JSX.Element {
 
 
 	const tipEleRef = React.useRef< HTMLDivElement | null >( null );                                            // What: Tip Element Reference. Why: The layout effect below needs a handle on the real tip DOM node to measure and position it. How: This is attached to the root coach div's own ref prop below.
@@ -270,9 +275,12 @@ function HelTipCom ( { tarRecObj, tipIteObj } : HtcProTyp ) : React.JSX.Element 
 			}}
 
 			data-element-name-hook='helTipDiv coaCarDiv'
+			data-tip-leave-active={ isaCloBoo || undefined }
 
 			role='tooltip'
-		>{ /* What: Help Tip Div Element. Why: This is HelTipCom's own root rendered element, positioned via tipStyObj/widStyObj and pointed via arrClaStr. How: This wraps the inner scroll-capped content below. Its data-element-name-hook is read by the tours, help mode, and the test suites. */ }
+
+			onAnimationEnd={ onLeaEndFun }
+		>{ /* What: Help Tip Div Element. Why: This is HelTipCom's own root rendered element, positioned via tipStyObj/widStyObj and pointed via arrClaStr. How: This wraps the inner scroll-capped content below, and flags its leave while isaCloBoo holds. Its data-element-name-hook is read by the tours, help mode, and the test suites. */ }
 
 
 			<div style={ innStyObj }>{ /* What: Inner Scroll Div Element. Why: The scroll cap must live on an inner wrapper so it never clips the outer box's own arrow. How: This applies innStyObj only while this item is scrollable and a cap has been computed. */ }

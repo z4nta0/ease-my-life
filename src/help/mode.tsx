@@ -7,20 +7,21 @@ import cssModObj from './mode.module.css'; // What: CSS Module Object. Why: This
 import React     from 'react';             // What: React. Why: HelOveCom is built directly on React's own APIs. How: This is used directly (React.useCallback, for one) instead of importing individual named hooks.
 
 
-import { badRecFun    } from './geometry.ts';      // What: Badge Rect Function. Why: Each highlighted target's badge is positioned against its own rect. How: This is called once per highlighted target.
-import { claPadFun    } from './geometry.ts';      // What: Clamp Pad Function. Why: A highlight's padding must not spill past nearby app chrome. How: This is called once per highlighted target.
-import { cliChrFun    } from './geometry.ts';      // What: Clip Chrome Function. Why: A highlight must not paint over fixed app chrome above it. How: This is called once per highlighted target.
-import { cliHorFun    } from './geometry.ts';      // What: Clip Horizontal Function. Why: A highlight inside a horizontal scroller must stop at the scroller's own visible edges. How: This is called once per matched element of a mulBoo item.
-import { createPortal } from 'react-dom';          // What: Create Portal. Why: The dim layer, highlight spots, badges, and the open tip must render into <body> so they clamp to the viewport instead of being clipped by an ancestor's own overflow. How: This is called with HelOveCom's own JSX and document.body inside its return.
-import { detEdgFun    } from './geometry.ts';      // What: Detect Edge Function. Why: The tab bar's own clipped edge depends on its placement, so its side is detected from its rect. How: This is called for each chrome item whose side is 'auto'.
-import { finTarFun    } from './geometry.ts';      // What: Find Targets Function. Why: Each help item names its target by selector, which may match several elements. How: This is called once per help item.
-import { HelTipCom    } from './tooltip.tsx';      // What: Help Tip Component. Why: A clicked badge reveals its own target's tip. How: This is rendered once for the open help item, given its target rect and item.
-import { IcoSvgCom    } from '../ui/icon.tsx';     // What: Icon SVG Component. Why: The navigation help item's own bodEle renders each tab's real nav icon next to its label. How: This is rendered once per tab entry inside NAV_HEL_OBJ's own bodEle JSX.
-import { isaTruFun    } from '../utils/guard.ts';  // What: Is-A Truthy Function. Why: The chrome matches drop their misses before being measured. How: This filters them so the rest read as real matches.
-import { rhyPixFun    } from '../utils/rhythm.ts'; // What: Rhythm Pixel Function. Why: Pixel layout math here needs the same step sizes the stylesheet uses. How: This returns a vertical rhythm step in pixels at the current root font size.
-import { scrBehFun    } from '../utils/motion.ts'; // What: Scroll Behavior Function. Why: Script-driven scrolls here should jump instead of glide for a user who prefers reduced motion. How: This is called for each scroll's behavior.
-import { shaRadFun    } from './geometry.ts';      // What: Shape Radius Function. Why: Each highlight cutout roughly matches its own target's border radius. How: This is called once per highlighted target.
-import { uniRecFun    } from './geometry.ts';      // What: Union Rect Function. Why: A help item covering several elements highlights them as one box. How: This is called once per matched item that is not a mulBoo item.
+import { badRecFun    } from './geometry.ts';        // What: Badge Rect Function. Why: Each highlighted target's badge is positioned against its own rect. How: This is called once per highlighted target.
+import { claPadFun    } from './geometry.ts';        // What: Clamp Pad Function. Why: A highlight's padding must not spill past nearby app chrome. How: This is called once per highlighted target.
+import { cliChrFun    } from './geometry.ts';        // What: Clip Chrome Function. Why: A highlight must not paint over fixed app chrome above it. How: This is called once per highlighted target.
+import { cliHorFun    } from './geometry.ts';        // What: Clip Horizontal Function. Why: A highlight inside a horizontal scroller must stop at the scroller's own visible edges. How: This is called once per matched element of a mulBoo item.
+import { createPortal } from 'react-dom';            // What: Create Portal. Why: The dim layer, highlight spots, badges, and the open tip must render into <body> so they clamp to the viewport instead of being clipped by an ancestor's own overflow. How: This is called with HelOveCom's own JSX and document.body inside its return.
+import { detEdgFun    } from './geometry.ts';        // What: Detect Edge Function. Why: The tab bar's own clipped edge depends on its placement, so its side is detected from its rect. How: This is called for each chrome item whose side is 'auto'.
+import { finTarFun    } from './geometry.ts';        // What: Find Targets Function. Why: Each help item names its target by selector, which may match several elements. How: This is called once per help item.
+import { HelTipCom    } from './tooltip.tsx';        // What: Help Tip Component. Why: A clicked badge reveals its own target's tip. How: This is rendered once for the open help item, given its target rect and item.
+import { IcoSvgCom    } from '../ui/icon.tsx';       // What: Icon SVG Component. Why: The navigation help item's own bodEle renders each tab's real nav icon next to its label. How: This is rendered once per tab entry inside NAV_HEL_OBJ's own bodEle JSX.
+import { isaTruFun    } from '../utils/guard.ts';    // What: Is-A Truthy Function. Why: The chrome matches drop their misses before being measured. How: This filters them so the rest read as real matches.
+import { rhyPixFun    } from '../utils/rhythm.ts';   // What: Rhythm Pixel Function. Why: Pixel layout math here needs the same step sizes the stylesheet uses. How: This returns a vertical rhythm step in pixels at the current root font size.
+import { scrBehFun    } from '../utils/motion.ts';   // What: Scroll Behavior Function. Why: Script-driven scrolls here should jump instead of glide for a user who prefers reduced motion. How: This is called for each scroll's behavior.
+import { shaRadFun    } from './geometry.ts';        // What: Shape Radius Function. Why: Each highlight cutout roughly matches its own target's border radius. How: This is called once per highlighted target.
+import { uniRecFun    } from './geometry.ts';        // What: Union Rect Function. Why: A help item covering several elements highlights them as one box. How: This is called once per matched item that is not a mulBoo item.
+import { useLeaMouFun } from '../ui/leave-mount.ts'; // What: Use Leave Mount Function. Why: The open help tip plays a leave before it unmounts. How: This is called once to keep the last open tip mounted through the leave.
 
 
 import type { HelIteTyp } from './catalog-item.ts'; // What: Help Item Type. Why: The overlay renders its page's catalog items plus the shared nav and rail handle items. How: This types those items and HocProTyp's catalog.
@@ -930,18 +931,26 @@ function HelOveCom ( { actModBoo, helIteArr, onCloAllFun } : HocProTyp ) : React
 
 
 
+	// #region Open Tip Leave
+
+	const basIdeStr = opeIdeStr ? opeIdeStr.split( '::' )[ 0 ] : null;                                            // What: Base Identifier String. Why: opeIdeStr can be a mulBoo sub-ID, so the catalog lookup below needs the ID with any "::N" suffix stripped off. How: This splits opeIdeStr on '::' and keeps just the first segment.
+	const opeIteObj = basIdeStr ? allIteArr.find( ( curIteObj ) => curIteObj.ideStr === basIdeStr ) : null;       // What: Open Item Object. Why: The open tip needs the catalog item whose titStr/bodEle every mulBoo instance shares. How: This finds the one entry in allIteArr whose own ideStr matches basIdeStr.
+	const opeRecObj = opeIdeStr ? recMapObj[ opeIdeStr ] : null;                                                  // What: Open Rect Object. Why: The open tip needs the full ID's own rect, not the base ID's. How: This looks opeIdeStr straight up in recMapObj.
+	const tipLeaObj = useLeaMouFun( opeIteObj && opeRecObj ? { iteObj : opeIteObj, recObj : opeRecObj } : null ); // What: Tip Leave Object. Why: The open tip must stay mounted through its leave after it closes. How: This keeps the last open item and rect mounted until the leave animation ends, or null when none was ever open.
+
+	// #endregion Open Tip Leave
+
+
+
 	if ( !actModBoo ) return null; // What: Inactive Guard. Why: Nothing at all should render while help mode itself is off. How: This returns null before building any of the JSX below.
 
 
 
 	// #region Derived Render Values
 
-	const vieWidNum = window.innerWidth;                                                                    // What: Viewport Width Number. Why: The SVG mask below needs the current viewport width to fully cover the screen. How: This reads window.innerWidth once per render.
-	const vieHeiNum = window.innerHeight;                                                                   // What: Viewport Height Number. Why: The SVG mask below needs the current viewport height to fully cover the screen. How: This reads window.innerHeight once per render.
-	const recEntArr = Object.entries( recMapObj );                                                          // What: Rect Entries Array. Why: Both the mask cutouts and the rendered highlight spots below need to walk every current [id, rect] pair. How: This converts recMapObj into a plain array via Object.entries.
-	const basIdeStr = opeIdeStr ? opeIdeStr.split( '::' )[ 0 ] : null;                                      // What: Base Identifier String. Why: opeIdeStr can be a mulBoo sub-ID, so the catalog lookup below needs the ID with any "::N" suffix stripped off. How: This splits opeIdeStr on '::' and keeps just the first segment.
-	const opeIteObj = basIdeStr ? allIteArr.find( ( curIteObj ) => curIteObj.ideStr === basIdeStr ) : null; // What: Open Item Object. Why: The open tip needs the catalog item whose titStr/bodEle every mulBoo instance shares. How: This finds the one entry in allIteArr whose own ideStr matches basIdeStr.
-	const opeRecObj = opeIdeStr ? recMapObj[ opeIdeStr ] : null;                                            // What: Open Rect Object. Why: The open tip needs the full ID's own rect, not the base ID's. How: This looks opeIdeStr straight up in recMapObj.
+	const vieWidNum = window.innerWidth;           // What: Viewport Width Number. Why: The SVG mask below needs the current viewport width to fully cover the screen. How: This reads window.innerWidth once per render.
+	const vieHeiNum = window.innerHeight;          // What: Viewport Height Number. Why: The SVG mask below needs the current viewport height to fully cover the screen. How: This reads window.innerHeight once per render.
+	const recEntArr = Object.entries( recMapObj ); // What: Rect Entries Array. Why: Both the mask cutouts and the rendered highlight spots below need to walk every current [id, rect] pair. How: This converts recMapObj into a plain array via Object.entries.
 
 	// #endregion Derived Render Values
 
@@ -1157,13 +1166,16 @@ function HelOveCom ( { actModBoo, helIteArr, onCloAllFun } : HocProTyp ) : React
 
 
 
-			{ opeIteObj && opeRecObj && ( // What: Open Tip Check. Why: At most one tip is ever rendered at a time, and only once both its own catalog item and its own current rect are known. How: This renders HelTipCom only while both opeIteObj and opeRecObj are truthy.
+			{ tipLeaObj.valAny && ( // What: Open Tip Check. Why: At most one tip is ever rendered at a time, and only once both its own catalog item and its own current rect are known, and it stays through its leave. How: This renders HelTipCom only while tipLeaObj holds an item and rect.
 
 
 				<HelTipCom
-					tarRecObj={ opeRecObj }
-					tipIteObj={ opeIteObj }
-				/> // What: Help Tip Component. Why: The currently-open item's own tip must render on top of everything else once it has both a catalog item and a measured rect to anchor to. How: This renders HelTipCom with opeIteObj/opeRecObj as its own tipIteObj/tarRecObj props.
+					isaCloBoo={ tipLeaObj.cloBoo }
+					tarRecObj={ tipLeaObj.valAny.recObj }
+					tipIteObj={ tipLeaObj.valAny.iteObj }
+
+					onLeaEndFun={ tipLeaObj.onLeaEndFun }
+				/> // What: Help Tip Component. Why: The currently-open item's own tip must render on top of everything else once it has both a catalog item and a measured rect to anchor to. How: This renders HelTipCom with tipLeaObj's item and rect as its own tipIteObj/tarRecObj props, flagging the leave and handing over the end handler.
 
 
 			) }

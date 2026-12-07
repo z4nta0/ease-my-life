@@ -34,7 +34,14 @@
 
 
 }
-@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Intro Scrim Div. Why: Someone who asked for less motion shouldn't see the backdrop fade in. How: This applies only when the reduced-motion preference is set. */
+.intScrDiv[data-modal-leave-active] { /* What: Leaving Intro Scrim Div. Why: A modal whose button was chosen should fade away rather than vanish. How: This plays the intScrDivCloseFadeOut leave in place of the fade-in. */
+
+
+	animation : intScrDivCloseFadeOut var( --dur-ani-bas ) var( --mot-acc-eas ) both; /* Duration Animation Base ~= 157.8ms, Motion Accelerate Easing = cubic-bezier( .4, 0, 1, 1 ) */
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Intro Scrim Div. Why: Someone who asked for less motion shouldn't see the backdrop fade in or out. How: This applies only when the reduced-motion preference is set. */
 
 
 	.intScrDiv { /* What: Motionless Intro Scrim Div. Why: The backdrop should simply appear. How: This turns its fade and transitions off. */
@@ -42,6 +49,35 @@
 
 		animation  : none;
 		transition : none;
+
+
+	}
+
+	.intScrDiv[data-modal-leave-active] { /* What: Motionless Leaving Intro Scrim Div. Why: The backdrop should simply go, yet its leave still has to end for the modal to unmount. How: This shortens the leave to .01ms instead of turning it off, so its end event still fires. */
+
+
+		animation-duration : .01ms;
+
+
+	}
+
+
+}
+@keyframes intScrDivCloseFadeOut { /* What: Intro Scrim Div Close Fade Out Keyframes. Why: The backdrop should leave the way it came. How: This fades the backdrop out. */
+
+
+	from {
+
+
+		opacity : 1;
+
+
+	}
+
+	to {
+
+
+		opacity : 0;
 
 
 	}
@@ -74,10 +110,18 @@
 
 
 }
+.intCarDiv[data-modal-leave-active] { /* What: Leaving Intro Card Div. Why: The card should sink away as the backdrop fades. How: This plays the intCarDivCloseFall leave in place of the rise. */
+
+
+	animation : intCarDivCloseFall var( --dur-ani-bas ) var( --mot-acc-eas ) both; /* Duration Animation Base ~= 157.8ms, Motion Accelerate Easing = cubic-bezier( .4, 0, 1, 1 ) */
+
+
+}
 @media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Intro Card Div. Why: Someone who asked for less motion shouldn't see the card animate. How: This applies only when the reduced-motion preference is set. */
 
 
-	.intCarDiv { /* What: Motionless Intro Card Div. Why: The card should simply appear. How: This turns its animation and transitions off. */
+	.intCarDiv,
+	.intCarDiv[data-modal-leave-active] { /* What: Motionless Intro Card Div And Leaving Intro Card Div. Why: The card should simply appear and go. How: This turns its animation and transitions off. */
 
 
 		animation  : none;
@@ -105,6 +149,30 @@
 
 		opacity   : 1;
 		transform : none;
+
+
+	}
+
+
+}
+
+@keyframes intCarDivCloseFall { /* What: Intro Card Div Close Fall Keyframes. Why: The card should leave the way it came. How: This fades the card out while it sinks and shrinks slightly. */
+
+
+	from {
+
+
+		opacity   : 1;
+		transform : none;
+
+
+	}
+
+	to {
+
+
+		opacity   : 0;
+		transform : translateY( var( --spa-ver-m01 ) ) scale( .98 ); /* Spacing Vertical Base Minus 1 = 11px */ /* What: Card Close End Scale Note. Why: The card ends slightly smaller than its resting size. How: This scale is a literal, since the only step within 10% is 1, which would undo the card shrink-out. */
 
 
 	}

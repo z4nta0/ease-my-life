@@ -9,6 +9,7 @@ import React     from 'react';                 // What: React. Why: InfTipCom is
 
 import { createPortal } from 'react-dom';          // What: Create Portal. Why: InfTipCom's floating tooltip must render into <body> so it is clamped to the viewport instead of being clipped by an ancestor's own overflow. How: This is called with the tooltip's JSX and document.body inside InfTipCom's return.
 import { rhyPixFun    } from '../utils/rhythm.ts'; // What: Rhythm Pixel Function. Why: Pixel layout math here needs the same step sizes the stylesheet uses. How: This returns a vertical rhythm step in pixels at the current root font size.
+import { useLeaMouFun } from './leave-mount.ts';   // What: Use Leave Mount Function. Why: The tip bubble plays a leave before it unmounts. How: This is called once to keep the last tip position mounted through the leave.
 
 // #endregion Imports
 
@@ -120,6 +121,7 @@ const InfTipCom = ( { actNamStr = null, children, className = '', 'data-element-
 	const tipEleRef = React.useRef< HTMLSpanElement | null >( null ); // What: Tip Element Reference. Why: The positioning math needs to measure the portaled tooltip's own rendered size. How: This is attached to the portaled tooltip span's own ref prop below.
 	const lasPoiRef = React.useRef( 'mouse' );                        // What: Last Pointer Reference. Why: The click handler needs to know whether the interaction so far has been mouse-driven (where clicks are ignored) or touch/pen-driven (where a tap should toggle). How: This is updated on every pointerdown and read by the click handler below.
 	const actTipBoo = trnOnlBoo ? texTrnBoo : true;                   // What: Active Tip Boolean. Why: The rest of this component needs one single answer for whether the tip should behave as a real, focusable, interactive trigger at all. How: This is texTrnBoo itself under trnOnlBoo, otherwise always true.
+	const tipLeaObj = useLeaMouFun( tipOpeBoo ? tipPosObj : null );   // What: Tip Leave Object. Why: The bubble must stay mounted through its leave after the tip closes. How: This keeps the last tip position mounted until the leave animation ends, or null when the tip was never open.
 
 	// #endregion Tip State
 
@@ -421,23 +423,26 @@ const InfTipCom = ( { actNamStr = null, children, className = '', 'data-element-
 
 			{ children }{ /* What: Trigger Content. Why: InfTipCom wraps whatever the caller wants the tip attached to (a word, an icon, a chip). How: This renders the caller's own children inside the interactive trigger. */ }
 
-			{ tipOpeBoo && createPortal( // What: Portal Visibility Check. Why: The floating tooltip itself should only exist in the DOM while actually open. How: This portals the tooltip span into document.body only while tipOpeBoo is true.
+			{ tipLeaObj.valAny && createPortal( // What: Portal Visibility Check. Why: The floating tooltip itself should only exist in the DOM while open, and through its leave after that. How: This portals the tooltip span into document.body only while tipLeaObj holds a position.
 
 
 				<span
 					ref={ tipEleRef }
 
-					className={` ${ cssModObj.infTipSpa }   ${ tipPosObj.plaStr === 'top' ? cssModObj.infTipSpaTop : '' }   ${ tipPosObj.plaStr === 'bottom' ? cssModObj.infTipSpaBottom : '' } `}
+					className={` ${ cssModObj.infTipSpa }   ${ tipLeaObj.valAny.plaStr === 'top' ? cssModObj.infTipSpaTop : '' }   ${ tipLeaObj.valAny.plaStr === 'bottom' ? cssModObj.infTipSpaBottom : '' } `}
 
 					style={{
-						left : tipPosObj.lefNum,
-						top  : tipPosObj.topNum
+						left : tipLeaObj.valAny.lefNum,
+						top  : tipLeaObj.valAny.topNum
 					}}
 
 					data-element-name-hook='infTipSpa'
+					data-tip-leave-active={ tipLeaObj.cloBoo || undefined }
 
 					aria-hidden='true' // What: Hidden Bubble Flag. Why: The trigger's own name already carries labTexStr, so a screen reader would hear the text twice, and the bubble, portaled into the body, would sit outside every landmark. How: This hides the bubble from assistive technology, leaving it a sighted reader's copy of the trigger's name.
-				>{ /* What: Info Tip Span Element. Why: This is the actual floating tooltip bubble, positioned via tipPosObj. How: This renders the caller's own labTexStr text, placed per its own infTipSpa--top or infTipSpa--bottom modifier class, and stays out of the accessibility tree, since the trigger's name already says it. Its data-element-name-hook is read by the Escape-key handler and the test suites. */ }
+
+					onAnimationEnd={ tipLeaObj.onLeaEndFun }
+				>{ /* What: Info Tip Span Element. Why: This is the actual floating tooltip bubble, positioned via tipPosObj. How: This renders the caller's own labTexStr text, placed per its own infTipSpa--top or infTipSpa--bottom modifier class, flags its leave while tipLeaObj says it is closing, and stays out of the accessibility tree, since the trigger's name already says it. Its data-element-name-hook is read by the Escape-key handler and the test suites. */ }
 					{ labTexStr }
 				</span>,
 

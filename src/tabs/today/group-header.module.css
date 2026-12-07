@@ -456,7 +456,16 @@
 
 
 }
-@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Merge Confirm Div And Name Conflict Div. Why: Someone who asked for less motion shouldn't see the bar drop in. How: This applies only when the reduced-motion preference is set. */
+.merConDiv[data-banner-leave-active],
+.namConDiv[data-banner-leave-active] { /* What: Leaving Merge Confirm Div And Name Conflict Div. Why: A bar that is done should ease away rather than vanish, and its buttons must not take a press while it goes. How: This plays the bannerCloseFadeOut leave once the bar's own state clears and lets clicks pass through it. */
+
+
+	animation      : bannerCloseFadeOut var( --dur-ani-bas ) var( --mot-acc-eas ) both; /* Duration Animation Base ~= 157.8ms, Motion Accelerate Easing = cubic-bezier( .4, 0, 1, 1 ) */
+	pointer-events : none;
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Merge Confirm Div And Name Conflict Div. Why: Someone who asked for less motion shouldn't see the bar drop in or fade out. How: This applies only when the reduced-motion preference is set. */
 
 
 	.merConDiv,
@@ -464,6 +473,15 @@
 
 
 		animation : none;
+
+
+	}
+
+	.merConDiv[data-banner-leave-active],
+	.namConDiv[data-banner-leave-active] { /* What: Still Leaving Merge Confirm Div And Name Conflict Div. Why: The bar should simply go, yet its leave still has to end for the bar to unmount. How: This shortens the leave to .01ms instead of turning it off, so its end event still fires. */
+
+
+		animation-duration : .01ms;
 
 
 	}
@@ -487,6 +505,30 @@
 
 		opacity   : 1;
 		transform : none;
+
+
+	}
+
+
+}
+
+@keyframes bannerCloseFadeOut { /* What: Banner Close Fade Out Keyframes. Why: The bar should leave the way it came. How: This fades the bar out while lifting it slightly. */
+
+
+	from {
+
+
+		opacity   : 1;
+		transform : none;
+
+
+	}
+
+	to {
+
+
+		opacity   : 0;
+		transform : translateY( -4px );
 
 
 	}

@@ -104,12 +104,18 @@ function IntModCom ( { begLabStr = 'Get started', icoTopEle, onBegTouFun, onRetU
 
 
 
+	const [ leaFunObj, setLeaFunObj ] = React.useState< { runFun : () => void } | null >( null ); // What: Leave Function Object And Setter. Why: A chosen button must let the modal play its leave before the caller's own handler unmounts it. How: This holds the chosen button's handler while the leave plays, null otherwise, and is run by the scrim's animation end below.
+
 	const priButRef = React.useRef< HTMLButtonElement | null >( null ); // What: Primary Button Reference. Why: The primary action button needs a stable handle so it can be focused on mount. How: This starts null and is attached to the primary button's own ref prop below.
 
 
 	React.useEffect( () => { if ( priButRef.current ) priButRef.current.focus( { preventScroll : true } ); }, [] ); // What: Primary Focus Effect. Why: The primary button should be focused on mount so pressing Enter starts the tour right away, without scrolling the modal down to it. How: This focuses priButRef's current button with preventScroll, once, on mount only, guarded so it no-ops if the ref isn't attached yet.
 
 	useModIneFun( priButRef, true ); // What: Modal Inert Call. Why: Tab must stay inside the modal instead of reaching the app behind it. How: This makes everything outside the modal inert for as long as it's mounted, which is only while it's open.
+
+
+
+	const staLeaFun = ( runFun : () => void ) => () => { if ( !leaFunObj ) setLeaFunObj( { runFun } ); }; // What: Start Leave Function. Why: Each button must start the leave first and hand its own handler on once the leave ends, and a second press during the leave must not queue another. How: This returns a click handler that stores runFun in leaFunObj only while no leave is already playing.
 
 
 
@@ -120,14 +126,21 @@ function IntModCom ( { begLabStr = 'Get started', icoTopEle, onBegTouFun, onRetU
 			className={ cssModObj.intScrDiv }
 
 			data-element-name-hook='intScrDiv'
+			data-modal-leave-active={ leaFunObj ? true : undefined }
 
 			aria-label={ titHeaStr }
 			aria-modal='true'
 			role='dialog'
+
+			onAnimationEnd={ ( aniEveObj ) => { if ( leaFunObj && aniEveObj.target === aniEveObj.currentTarget ) leaFunObj.runFun(); } } // What: Leave End Handler. Why: The chosen button's handler must wait for the scrim's own leave to finish, not a child's animation ending. How: This runs the stored handler once, only when the animation that ended is the scrim's own and a leave is playing.
 		>{ /* What: Intro Scrim Div Element. Why: This is the modal's own full-viewport, scrollable backdrop. How: This wraps the intro card below and marks itself as an accessible dialog named by titHeaStr. Its data-element-name-hook is read by the Escape-key handler and the test suites. */ }
 
 
-			<div className={` ${ cssModObj.intCarDiv }   ${ redMotBoo ? '' : cssModObj.intCarDivRise } `}>{ /* What: Intro Card Div Element. Why: This is the actual visible card, separate from the scrim so only it plays the slide-in entrance animation. How: This applies the rise entrance modifier class unless redMotBoo reports the user prefers reduced motion. */ }
+			<div
+				className={` ${ cssModObj.intCarDiv }   ${ redMotBoo ? '' : cssModObj.intCarDivRise } `}
+
+				data-modal-leave-active={ leaFunObj ? true : undefined }
+			>{ /* What: Intro Card Div Element. Why: This is the actual visible card, separate from the scrim so only it plays the slide-in entrance animation. How: This applies the rise entrance modifier class unless redMotBoo reports the user prefers reduced motion, and flags the leave while one plays. */ }
 
 
 				<div className={ cssModObj.icoMarDiv }>{ icoTopEle }</div>{ /* What: Icon Mark Div Element. Why: Every intro modal shows a recognizable glyph above its own title. How: This renders whatever icon node the caller passed in. */ }
@@ -178,14 +191,14 @@ function IntModCom ( { begLabStr = 'Get started', icoTopEle, onBegTouFun, onRetU
 
 						className={` ${ cssModObj.intActBut }   ${ cssModObj.intActButPrimary } `}
 
-						onClick={ onBegTouFun }
-					>{ begLabStr }</button>{ /* What: Intro Action Button Element. Why: This is the tour's own main call to action, styled as the primary button. How: This is focused on mount via priButRef and calls onBegTouFun when clicked. */ }
+						onClick={ staLeaFun( onBegTouFun ) }
+					>{ begLabStr }</button>{ /* What: Intro Action Button Element. Why: This is the tour's own main call to action, styled as the primary button. How: This is focused on mount via priButRef and calls onBegTouFun once the leave ends after a click. */ }
 
 					<button
 						className={` ${ cssModObj.intActBut }   ${ cssModObj.intActButGhost } `}
 
-						onClick={ onSkiTouFun }
-					>{ skiLabStr }</button>{ /* What: Intro Action Button Element. Why: A user must always be able to decline a tour instead of taking it, so this is styled as the quieter ghost button. How: This calls onSkiTouFun when clicked. */ }
+						onClick={ staLeaFun( onSkiTouFun ) }
+					>{ skiLabStr }</button>{ /* What: Intro Action Button Element. Why: A user must always be able to decline a tour instead of taking it, so this is styled as the quieter ghost button. How: This calls onSkiTouFun once the leave ends after a click. */ }
 
 					{ onRetUsrFun && ( // What: Returning User Check. Why: Not every intro modal offers a way past onboarding for someone who has used the app before. How: This shows the text button when the caller passes its handler.
 
@@ -195,8 +208,8 @@ function IntModCom ( { begLabStr = 'Get started', icoTopEle, onBegTouFun, onRetU
 
 							data-element-name-hook='intRetBut'
 
-							onClick={ onRetUsrFun }
-						>{ retLabStr }</button> // What: Intro Return Button Element. Why: Someone restoring a backup or signing in to sync doesn't need onboarding. How: This calls onRetUsrFun when clicked. Its data-element-name-hook is read by the test suites.
+							onClick={ staLeaFun( onRetUsrFun ) }
+						>{ retLabStr }</button> // What: Intro Return Button Element. Why: Someone restoring a backup or signing in to sync doesn't need onboarding. How: This calls onRetUsrFun once the leave ends after a click. Its data-element-name-hook is read by the test suites.
 
 
 					) }

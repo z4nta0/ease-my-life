@@ -7,10 +7,11 @@ import cssModObj from './group-header.module.css'; // What: CSS Module Object. W
 import React     from 'react';                     // What: React. Why: GroHeaCom is built directly on React's own APIs. How: This is used directly (React.useEffect, for one) instead of importing individual named hooks.
 
 
-import { ButBasCom } from '../../ui/button.tsx';   // What: Button Base Component. Why: The merge confirmation's buttons are shared styled buttons. How: This renders its "Merge" and "Cancel" actions.
-import { durMilFun } from '../../utils/rhythm.ts'; // What: Duration Millisecond Function. Why: Timers that wait on a CSS animation must end with it. How: This returns a duration step's length in milliseconds, matching the stylesheet's own --dur-* tokens.
-import { IcoSvgCom } from '../../ui/icon.tsx';     // What: Icon SVG Component. Why: The header's Edit Mode grip and rename controls show small glyphs. How: This is rendered inside those controls.
-import { LogChiCom } from './day-log.tsx';         // What: Log Chip Component. Why: Each group header toggles its own Day Log panel. How: This is rendered next to the done/total count.
+import { ButBasCom    } from '../../ui/button.tsx';     // What: Button Base Component. Why: The merge confirmation's buttons are shared styled buttons. How: This renders its "Merge" and "Cancel" actions.
+import { durMilFun    } from '../../utils/rhythm.ts';   // What: Duration Millisecond Function. Why: Timers that wait on a CSS animation must end with it. How: This returns a duration step's length in milliseconds, matching the stylesheet's own --dur-* tokens.
+import { IcoSvgCom    } from '../../ui/icon.tsx';       // What: Icon SVG Component. Why: The header's Edit Mode grip and rename controls show small glyphs. How: This is rendered inside those controls.
+import { LogChiCom    } from './day-log.tsx';           // What: Log Chip Component. Why: Each group header toggles its own Day Log panel. How: This is rendered next to the done/total count.
+import { useLeaMouFun } from '../../ui/leave-mount.ts'; // What: Use Leave Mount Function. Why: The merge and name-error banners play a leave before they unmount. How: This is called once per banner to keep its last value mounted through the leave.
 
 // #endregion Imports
 
@@ -289,6 +290,15 @@ function GroHeaCom ( { donCouNum, ediModBoo, groNamStr, logOpeBoo = false, merPe
 
 
 
+	// #region Banner Leave
+
+	const merLeaObj = useLeaMouFun( merPenObj ?? null );                         // What: Merge Leave Object. Why: The merge-confirm banner must stay mounted through its leave after the pending merge clears. How: This keeps the last merPenObj mounted until the leave animation ends, or null when none was ever pending.
+	const namLeaObj = useLeaMouFun( ediOpeBoo && namErrStr ? namErrStr : null ); // What: Name Leave Object. Why: The name-collision banner must stay mounted through its leave after the error clears. How: This keeps the last staged error message mounted until the leave animation ends, or null when none was shown.
+
+	// #endregion Banner Leave
+
+
+
 	return (
 
 
@@ -485,15 +495,21 @@ function GroHeaCom ( { donCouNum, ediModBoo, groNamStr, logOpeBoo = false, merPe
 			>{ /* What: Banner Alert Div Element. Why: A status region has to be in the page, empty, from the first render to be announced when its message arrives. How: This holds the merge-confirm banner below while a merge is pending, and sits out of the layout while empty. */ }
 
 
-				{ merPenObj && ( // What: Merge Confirm Visibility Check. Why: The merge-confirm banner only exists while a same-name rename is actually pending. How: This renders the banner only while merPenObj holds a value.
+				{ merLeaObj.valAny && ( // What: Merge Confirm Visibility Check. Why: The merge-confirm banner exists while a same-name rename is pending, and through its leave after that. How: This renders the banner only while merLeaObj holds a value.
 
 
-					<div className={ cssModObj.merConDiv }>{ /* What: Merge Confirm Div Element. Why: This is the confirm-before-merging prompt's own root. How: This renders the explanatory message plus its own "Cancel" and "Merge" actions. */ }
+					<div
+						className={ cssModObj.merConDiv }
+
+						data-banner-leave-active={ merLeaObj.cloBoo || undefined }
+
+						onAnimationEnd={ merLeaObj.onLeaEndFun }
+					>{ /* What: Merge Confirm Div Element. Why: This is the confirm-before-merging prompt's own root. How: This renders the explanatory message plus its own "Cancel" and "Merge" actions, and leaves on its own animation's end once the merge clears. */ }
 
 
-						<span className={ cssModObj.banMesSpa }>{ /* What: Banner Message Span Element. Why: The user needs to understand exactly what merging will do before confirming it. How: This renders merPenObj's own new and old names inside the fixed explanatory copy. */ }
-							A group named “{ merPenObj.newStr }” already exists. Merge
-							“{ merPenObj.oldStr }”’s pickers into it? This can’t be undone.
+						<span className={ cssModObj.banMesSpa }>{ /* What: Banner Message Span Element. Why: The user needs to understand exactly what merging will do before confirming it. How: This renders merLeaObj's own new and old names inside the fixed explanatory copy. */ }
+							A group named “{ merLeaObj.valAny.newStr }” already exists. Merge
+							“{ merLeaObj.valAny.oldStr }”’s pickers into it? This can’t be undone.
 						</span>
 
 
@@ -540,13 +556,19 @@ function GroHeaCom ( { donCouNum, ediModBoo, groNamStr, logOpeBoo = false, merPe
 			>{ /* What: Banner Alert Div Element. Why: An alert region has to be in the page, empty, from the first render to be announced when its message arrives, and the name input describes itself through it. How: This holds the name-collision banner below while one is staged, and sits out of the layout while empty. */ }
 
 
-				{ ediOpeBoo && namErrStr && ( // What: Name Error Visibility Check. Why: The collision banner only exists while the field is open and an error is actually staged. How: This renders the banner only while both conditions hold.
+				{ namLeaObj.valAny && ( // What: Name Error Visibility Check. Why: The collision banner exists while the field is open and an error is staged, and through its leave after that. How: This renders the banner only while namLeaObj holds a message.
 
 
-					<div className={ cssModObj.namConDiv }>{ /* What: Name Conflict Div Element. Why: A rename collision needs the same visual treatment as the merge-confirm banner above. How: This renders namErrStr as the banner's own message. */ }
+					<div
+						className={ cssModObj.namConDiv }
+
+						data-banner-leave-active={ namLeaObj.cloBoo || undefined }
+
+						onAnimationEnd={ namLeaObj.onLeaEndFun }
+					>{ /* What: Name Conflict Div Element. Why: A rename collision needs the same visual treatment as the merge-confirm banner above. How: This renders the staged error as the banner's own message, and leaves on its own animation's end once the error clears. */ }
 
 
-						<span className={ cssModObj.banMesSpa }>{ namErrStr }</span>{ /* What: Banner Message Span Element. Why: This is the actual collision message text. How: This renders namErrStr directly. */ }
+						<span className={ cssModObj.banMesSpa }>{ namLeaObj.valAny }</span>{ /* What: Banner Message Span Element. Why: This is the actual collision message text. How: This renders the banner's own message directly. */ }
 
 
 					</div>

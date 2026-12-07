@@ -90,13 +90,28 @@
 
 
 }
-@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Info Tip Span. Why: Someone who asked for less motion shouldn't see tips slide in. How: This applies only when the reduced-motion preference is set. */
+.infTipSpa[data-tip-leave-active] { /* What: Leaving Info Tip Span. Why: A tip that closes should slide back toward its trigger rather than vanish. How: This plays the infTipSpaCloseFadeOut leave in place of the entrance. */
+
+
+	animation : infTipSpaCloseFadeOut var( --dur-ani-m01 ) var( --mot-acc-eas ) both; /* Duration Animation Base Minus 1 ~= 119.2ms, Motion Accelerate Easing = cubic-bezier( .4, 0, 1, 1 ) */
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Info Tip Span. Why: Someone who asked for less motion shouldn't see tips slide in or out. How: This applies only when the reduced-motion preference is set. */
 
 
 	.infTipSpa { /* What: Motionless Info Tip Span. Why: The tip should simply appear. How: This turns the entrance animation off. */
 
 
 		animation : none;
+
+
+	}
+
+	.infTipSpa[data-tip-leave-active] { /* What: Motionless Leaving Info Tip Span. Why: The tip should simply go, yet its leave still has to end for the bubble to unmount. How: This shortens the leave to .01ms instead of turning it off, so its end event still fires. */
+
+
+		animation-duration : .01ms;
 
 
 	}
@@ -120,6 +135,30 @@
 
 		opacity   : 1;
 		transform : none;
+
+
+	}
+
+
+}
+
+@keyframes infTipSpaCloseFadeOut { /* What: Info Tip Span Close Fade Out Keyframes. Why: A tip that fades and slides back reads as returning to its trigger. How: This fades to transparent and slides to the --inf-tip-off offset. */
+
+
+	from {
+
+
+		opacity   : 1;
+		transform : none;
+
+
+	}
+
+	to {
+
+
+		opacity   : 0;
+		transform : translateY( var( --inf-tip-off, 4px ) ) scale( 0.98 ); /* Info Tip Offset, set by its modifier, falling back to 4px */ /* What: Tip Exit Scale Note. Why: The tip ends slightly smaller than its resting size. How: This scale is a literal, since the only step within 10% is 1, which would undo the tip shrink-out. */
 
 
 	}
