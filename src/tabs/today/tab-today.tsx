@@ -2148,6 +2148,62 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 
+	// #region staReoFun
+
+	/**
+	 * staReoFun = Start Reorder Function
+	 *
+	 * @summary
+	 * Starts the shared pointer-drag from a grip in Edit Mode: it hands
+	 * REO_NAM_OBJ.staDraFun the container, handle, and row selector it is
+	 * given, the tour bus callbacks that hide the mini-tour coach for the
+	 * gesture, and the scroll container Today scrolls in. Its caller keeps
+	 * its own guards and its own drop callback.
+	 *
+	 * @author z4nta0 <https://github.com/z4nta0>
+	 *
+	 * @param poiEveObj   - Pointer Event Object: The grip's pointerdown event.
+	 * @param conLisEle   - Container List Element: The element whose
+	 *                      children are reordered.
+	 * @param hanDraEle   - Handle Drag Element: The whole row that moves.
+	 * @param iteSelStr   - Item Selector String: Which children count as
+	 *                      reorderable rows.
+	 * @param onDroOrdFun - On Drop Order Function: Receives the drop's
+	 *                      DOM-position order and persists it.
+	 *
+	 * @returns This function does not return anything.
+	 *
+	 * @example
+	 * ```ts
+	 * staReoFun(poiEveObj, conLisEle, ...) // => void
+	 * ```
+	 *
+	*/
+
+	const staReoFun = ( poiEveObj : React.PointerEvent< HTMLElement >, conLisEle : HTMLElement, hanDraEle : HTMLElement, iteSelStr : string, onDroOrdFun : ( ordNumArr : number[] ) => void ) => { // What: Start Reorder Function. Why: The group and card grips start the same drag and differ only in container, handle, row selector, and drop. How: This calls REO_NAM_OBJ.staDraFun with those, the tour bus callbacks, and the scroll container.
+
+
+		REO_NAM_OBJ.staDraFun( poiEveObj, { // What: Start Drag Call. Why: This is the actual shared pointer-drag mechanism every reorderable list in the app uses. How: This is passed the container/handle plus the callbacks below.
+
+
+			conLisEle   : conLisEle,                                                             // What: Container List Element. Why: The drag needs the element whose children are being reordered. How: This passes conLisEle.
+			griIcoEle   : poiEveObj.currentTarget,                                               // What: Grip Icon Element. Why: The drag starts from the grip that received the pointerdown. How: This passes the event's current target.
+			hanDraEle   : hanDraEle,                                                             // What: Handle Drag Element. Why: The whole row moves, not just its grip. How: This passes hanDraEle.
+			iteSelStr   : iteSelStr,                                                             // What: Item Selector String. Why: The drag needs to know which children count as reorderable rows. How: This passes iteSelStr.
+			onDroOrdFun : onDroOrdFun,                                                           // What: On Drop Order Function. Why: The caller persists its own order from the drop. How: This passes onDroOrdFun.
+			onEndDraFun : () => emlTouObj.set( { draActBoo : false } ),                          // What: On End Drag Function. Why: The coach must reappear once the gesture ends. How: This publishes draActBoo : false onto the shared tour bus.
+			onStaDraFun : () => emlTouObj.set( { draActBoo : true } ),                           // What: On Start Drag Function. Why: Dragging should hide the mini-tour coach for the gesture's own duration, since its tooltip card can sit right over the row being dragged. How: This publishes draActBoo : true onto the shared tour bus, a harmless no-op when no tour is mounted.
+			scrConEle   : maiScrRef.current?.closest( '[data-element-name-hook~="appConMai"]' ), // What: Scroll Container Element. Why: Dragging near an edge should auto-scroll the real scroll container. How: This passes the nearest appConMai hook ancestor.
+
+		} );
+
+
+	};
+
+	// #endregion staReoFun
+
+
+
 	// #region groDraFun
 
 	/**
@@ -2190,18 +2246,8 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 
-		REO_NAM_OBJ.staDraFun( poiEveObj, { // What: Start Drag Call. Why: This is the actual shared pointer-drag mechanism every reorderable list in the app uses. How: This is passed the container/handle plus 3 callbacks below.
-
-
-			conLisEle   : wraCurEle,                                                             // What: Container List Element. Why: The drag needs the element whose children are being reordered. How: This passes wraCurEle.
-			griIcoEle   : griCurEle,                                                             // What: Grip Icon Element. Why: The drag starts from the grip that received the pointerdown. How: This passes griCurEle.
-			hanDraEle   : secCurEle,                                                             // What: Handle Drag Element. Why: The whole row moves, not just its grip. How: This passes secCurEle.
-			iteSelStr   : '[data-element-name-hook~="todGroSec"]',                               // What: Item Selector String. Why: The drag needs to know which children count as reorderable rows. How: This passes the todGroSec hook selector.
-			onEndDraFun : () => emlTouObj.set( { draActBoo : false } ),                          // What: On End Drag Function. Why: The coach must reappear once the gesture ends. How: This publishes draActBoo : false onto the shared tour bus.
-			onStaDraFun : () => emlTouObj.set( { draActBoo : true } ),                           // What: On Start Drag Function. Why: Dragging a group should hide the mini-tour coach for the gesture's own duration (see Today's own "Movable Icon" tour step), since its tooltip card can sit right over the group being dragged. How: This publishes draActBoo : true onto the shared tour bus, a harmless no-op when no tour is mounted.
-			scrConEle   : maiScrRef.current?.closest( '[data-element-name-hook~="appConMai"]' ), // What: Scroll Container Element. Why: Dragging near an edge should auto-scroll the real scroll container. How: This passes the nearest appConMai hook ancestor.
-
-			onDroOrdFun : ( ordNumArr ) => { // What: On Drop Order Function. Why: The actual persisted group order needs to be recomputed from the drop's own DOM-position indices. How: This maps ordNumArr back through shoOrdRef's own shown order, then merges the result into staAppObj.groupOrder.
+		staReoFun( poiEveObj, wraCurEle, secCurEle, '[data-element-name-hook~="todGroSec"]', // What: Start Reorder Call. Why: This hands the group drag to the shared helper with this group's container, handle, and row selector. How: This passes the grip event, the container, the handle, and the row selector, then the drop callback below.
+			( ordNumArr ) => { // What: On Drop Order Function. Why: The actual persisted group order needs to be recomputed from the drop's own DOM-position indices. How: This maps ordNumArr back through shoOrdRef's own shown order, then merges the result into staAppObj.groupOrder.
 
 
 				const shoOrdArr = shoOrdRef.current || [];                                                      // What: Shown Order Array. Why: A drop index is a DOM position, which only makes sense against whatever order was actually rendered. How: This reads shoOrdRef.current, falling back to an empty array.
@@ -2212,9 +2258,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 			}
-
-
-		} );
+		);
 
 
 	};
@@ -2266,18 +2310,8 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 
-		REO_NAM_OBJ.staDraFun( poiEveObj, { // What: Start Drag Call. Why: This is the actual shared pointer-drag mechanism every reorderable list in the app uses. How: This is passed the container/handle plus 3 callbacks below.
-
-
-			conLisEle   : lisCurEle,                                                             // What: Container List Element. Why: The drag needs the element whose children are being reordered. How: This passes lisCurEle.
-			griIcoEle   : griCurEle,                                                             // What: Grip Icon Element. Why: The drag starts from the grip that received the pointerdown. How: This passes griCurEle.
-			hanDraEle   : carCurEle,                                                             // What: Handle Drag Element. Why: The whole row moves, not just its grip. How: This passes carCurEle.
-			iteSelStr   : '[data-element-name-hook~="todCarArt"]',                               // What: Item Selector String. Why: The drag needs to know which children count as reorderable rows. How: This passes the todCarArt hook selector.
-			onEndDraFun : () => emlTouObj.set( { draActBoo : false } ),                          // What: On End Drag Function. Why: Same reasoning as groDraFun's own onEndDraFun above. How: This publishes draActBoo : false onto the shared tour bus.
-			onStaDraFun : () => emlTouObj.set( { draActBoo : true } ),                           // What: On Start Drag Function. Why: Same reasoning as groDraFun's own onStaDraFun above. How: This publishes draActBoo : true onto the shared tour bus.
-			scrConEle   : maiScrRef.current?.closest( '[data-element-name-hook~="appConMai"]' ), // What: Scroll Container Element. Why: Dragging near an edge should auto-scroll the real scroll container. How: This passes the nearest appConMai hook ancestor.
-
-			onDroOrdFun : ( ordNumArr ) => { // What: On Drop Order Function. Why: The actual persisted per-group picker order needs to be recomputed from the drop's own DOM-position indices. How: This maps ordNumArr back through curGroObj's own current entries, then merges the result into staAppObj.pickerOrder for this group.
+		staReoFun( poiEveObj, lisCurEle, carCurEle, '[data-element-name-hook~="todCarArt"]', // What: Start Reorder Call. Why: This hands the card drag to the shared helper with this card's container, handle, and row selector. How: This passes the grip event, the container, the handle, and the row selector, then the drop callback below.
+			( ordNumArr ) => { // What: On Drop Order Function. Why: The actual persisted per-group picker order needs to be recomputed from the drop's own DOM-position indices. How: This maps ordNumArr back through curGroObj's own current entries, then merges the result into staAppObj.pickerOrder for this group.
 
 
 				const newOrdArr = ordNumArr.map( ( curIndNum ) => curGroObj.entArr[ curIndNum ].picRcdObj.id ); // What: New Order Array. Why: This translates the drop's own numeric indices back into real picker IDs. How: This maps each index through curGroObj's own entries array.
@@ -2287,9 +2321,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 			}
-
-
-		} );
+		);
 
 
 	};
