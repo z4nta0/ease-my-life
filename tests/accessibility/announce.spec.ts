@@ -417,6 +417,42 @@ test( 'a deleted Data tab reminder is announced through the shared live region',
 
 } );
 
+for ( const ansStr of [ 'granted', 'denied' ] ) { // What: Notification Answer Loop. Why: A grant and a block have their own announcements. How: This declares one test per answer.
+
+
+	test( `a ${ ansStr } notification prompt is announced through the shared live region`, async ( { page : curPagObj } ) => { // What: Notification Answer Test. Why: Pressing "Enable" swaps the button for a chip, which a screen reader user doesn't hear. How: This fakes an undecided permission that the prompt answers, presses "Enable", and checks the shared region announces the answer.
+
+
+		await curPagObj.addInitScript( ( fakAnsStr ) => { // What: Permission Fake Call. Why: A headless engine's real permission can't be set to undecided and answered on cue. How: This replaces the permission with one that starts undecided and takes the prompt's answer.
+
+
+			let perStr = 'default'; // What: Fake Permission String. Why: The app reads the permission after the prompt settles. How: This starts undecided.
+
+
+			Object.defineProperty( window.Notification, 'permission', { configurable : true, get : () => perStr } ); // What: Permission Define Call. Why: The app reads the permission through this property. How: This returns the fake.
+
+			Object.defineProperty( window.Notification, 'requestPermission', { configurable : true, value : () => { perStr = fakAnsStr; return Promise.resolve( fakAnsStr ); } } ); // What: Request Define Call. Why: The prompt can't be answered by hand in a test. How: This settles the fake with the answer.
+
+
+		}, ansStr );
+
+
+
+		await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The Settings tab needs the app loaded with data. How: This loads the backup and opens the app.
+
+		await selTabFun( curPagObj, 'settings' ); // What: Settings Tab Call. Why: The notify-me row lives there. How: This switches to the tab.
+
+		await curPagObj.getByRole( 'button', { exact : true, name : 'Enable' } ).click(); // What: Enable Click Call. Why: The press raises the prompt. How: This presses "Enable".
+
+
+		await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( ansStr === 'granted' ? 'Notifications on.' : 'Notifications are blocked for this site.' ); // What: Permission Announcement Assertion. Why: The shared region announces the answer. How: This checks it holds the note for this answer.
+
+
+	} );
+
+
+}
+
 
 // #endregion Module Init
 

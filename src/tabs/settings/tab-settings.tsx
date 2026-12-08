@@ -871,20 +871,47 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 
-	const onRunChaFun = ( newTimStr : string ) => { // What: On Run Change Function. Why: Changing the run-time is a deliberate gesture this section can ask notification permission from. How: This saves the new run time, then (if supported) calls askOncFun, which prompts only until the user has answered.
+	const perSetFun = () => { // What: Permission Set Function. Why: A settled prompt has to reach screen reader users too, since the "Enable" button or the chip that replaces it is the only other sign. How: This reads the permission, stores it in notPerStr, and announces a grant or a block when it changed, staying silent for a dismissed prompt or an answer given earlier.
 
 
-		actStoObj.daiTimFun( newTimStr ); // What: Run Time Save Call. Why: This is the actual persisted setting the Daily Generator reads to know when to run. How: This calls actStoObj.daiTimFun with newTimStr.
+		if ( !NOT_NAM_OBJ ) return; // What: No Notification Support Guard. Why: Without notification support there is no permission to read. How: This returns when NOT_NAM_OBJ is unavailable.
 
 
-		if ( NOT_NAM_OBJ ) NOT_NAM_OBJ.askOncFun().then( () => setNotPerStr( NOT_NAM_OBJ.perCheFun() ) ); // What: Ask Once Call. Why: This specific gesture is the one moment this app ever asks for notification permission unprompted. How: This calls NOT_NAM_OBJ.askOncFun, refreshing notPerStr once it resolves.
+
+		const nowPerStr = NOT_NAM_OBJ.perCheFun(); // What: Now Permission String. Why: The announcement depends on what the prompt settled on. How: This reads the browser's current permission.
+
+
+		setNotPerStr( nowPerStr ); // What: Permission State Set Call. Why: The notify-me row shows its state from notPerStr. How: This stores the permission just read.
+
+
+
+		if ( nowPerStr === notPerStr ) return; // What: Unchanged Guard. Why: A run time change after the prompt was answered asks nothing, so there is nothing new to announce. How: This returns when the permission matches what the row already showed.
+
+
+
+		if ( nowPerStr === 'granted' ) annStaFun( 'Notifications on.' ); // What: Granted Announce Call. Why: A screen reader user has to hear that the prompt was allowed. How: This announces a fixed confirmation.
+
+		else if ( nowPerStr === 'denied' ) annStaFun( 'Notifications are blocked for this site.' ); // What: Denied Announce Call. Why: A screen reader user has to hear that the prompt was refused. How: This announces a fixed note.
 
 
 	};
 
 
 
-	const enaNotFun = () => { if ( NOT_NAM_OBJ ) NOT_NAM_OBJ.reqPerFun().then( () => setNotPerStr( NOT_NAM_OBJ.perCheFun() ) ); }; // What: Enable Notification Function. Why: The notify-me row's own explicit "Enable" button needs a direct way to (re-)request permission. How: This calls NOT_NAM_OBJ.reqPerFun, refreshing notPerStr once it resolves.
+	const onRunChaFun = ( newTimStr : string ) => { // What: On Run Change Function. Why: Changing the run-time is a deliberate gesture this section can ask notification permission from. How: This saves the new run time, then (if supported) calls askOncFun, which prompts only until the user has answered.
+
+
+		actStoObj.daiTimFun( newTimStr ); // What: Run Time Save Call. Why: This is the actual persisted setting the Daily Generator reads to know when to run. How: This calls actStoObj.daiTimFun with newTimStr.
+
+
+		if ( NOT_NAM_OBJ ) NOT_NAM_OBJ.askOncFun().then( () => perSetFun() ); // What: Ask Once Call. Why: This specific gesture is the one moment this app ever asks for notification permission unprompted. How: This calls NOT_NAM_OBJ.askOncFun, then perSetFun refreshes notPerStr and announces a changed answer once it resolves.
+
+
+	};
+
+
+
+	const enaNotFun = () => { if ( NOT_NAM_OBJ ) NOT_NAM_OBJ.reqPerFun().then( () => perSetFun() ); }; // What: Enable Notification Function. Why: The notify-me row's own explicit "Enable" button needs a direct way to (re-)request permission. How: This calls NOT_NAM_OBJ.reqPerFun, then perSetFun refreshes notPerStr and announces the answer once it resolves.
 
 	// #endregion Daily Generator Notifications
 
