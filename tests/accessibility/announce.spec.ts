@@ -4,6 +4,7 @@
 // #region Imports
 
 import { addRemFun } from '../support/app.ts'; // What: Add Reminder Function. Why: The reminder results need a reminder added through the real form. How: This opens the quick-add form, types the name, and saves it.
+import { conDelFun } from '../support/app.ts'; // What: Confirm Delete Function. Why: Each delete is confirmed from the keyboard through the footer's button and the confirm's own. How: This focuses and presses each in turn.
 import { expect    } from '@playwright/test';  // What: Expect. Why: Each check passes only when the result is announced and focus lands where it should. How: This asserts on what each check reads.
 import { opeCarFun } from '../support/app.ts'; // What: Open Card Function. Why: A closed Data card hides the rows each result needs. How: This opens the card's header when it reads closed.
 import { opeDisFun } from '../support/app.ts'; // What: Open Disclosure Function. Why: A closed Data section hides the rows each result needs. How: This presses the button when it reads closed.
@@ -388,11 +389,7 @@ test( 'a deleted Data tab reminder is announced through the shared live region',
 	const delButLoc = remSecLoc.locator( '[data-element-name-hook~="ediFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Delete' } ); // What: Delete Locator. Why: The footer's "Delete" opens the confirm, whose own "Delete" removes the reminder. How: This finds the button.
 
 
-	await delButLoc.focus();                   // What: Delete Focus Call. Why: A keyboard user reaches the button by Tab. How: This focuses it.
-	await curPagObj.keyboard.press( 'Enter' ); // What: Delete Press Call. Why: The confirm opens from the button. How: This presses Enter on it.
-
-	await delButLoc.focus();                   // What: Confirm Focus Call. Why: The confirm's own "Delete" sits where the footer's did. How: This focuses it.
-	await curPagObj.keyboard.press( 'Enter' ); // What: Confirm Press Call. Why: This is the confirmed delete. How: This presses Enter on it.
+	await conDelFun( curPagObj, delButLoc ); // What: Delete Confirm Call. Why: The footer's "Delete" opens the confirm, whose own "Delete" sits where the footer's did and removes the row. How: This focuses and presses each of the two buttons from the keyboard.
 
 	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Reminder deleted.' ); // What: Deleted Announcement Assertion. Why: A screen-reader user must hear the delete worked. How: This checks the shared region holds the note.
 
@@ -481,11 +478,7 @@ test( 'a deleted Data tab item is announced through the shared live region', asy
 	const delButLoc = picLoc.locator( '[data-element-name-hook~="ediFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Delete' } ); // What: Delete Locator. Why: The footer's "Delete" opens the confirm, whose own "Delete" removes the item. How: This finds the button.
 
 
-	await delButLoc.focus();                   // What: Delete Focus Call. Why: A keyboard user reaches the button by Tab. How: This focuses it.
-	await curPagObj.keyboard.press( 'Enter' ); // What: Delete Press Call. Why: The confirm opens from the button. How: This presses Enter on it.
-
-	await delButLoc.focus();                   // What: Confirm Focus Call. Why: The confirm's own "Delete" sits where the footer's did. How: This focuses it.
-	await curPagObj.keyboard.press( 'Enter' ); // What: Confirm Press Call. Why: This is the confirmed delete. How: This presses Enter on it.
+	await conDelFun( curPagObj, delButLoc ); // What: Delete Confirm Call. Why: The footer's "Delete" opens the confirm, whose own "Delete" sits where the footer's did and removes the row. How: This focuses and presses each of the two buttons from the keyboard.
 
 	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Item deleted.' ); // What: Deleted Announcement Assertion. Why: A screen-reader user must hear the delete worked. How: This checks the shared region holds the note.
 
@@ -514,11 +507,7 @@ test( 'a deleted Data tab conditional is announced through the shared live regio
 	const delButLoc = conSecLoc.locator( '[data-element-name-hook~="conFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Delete' } ); // What: Delete Locator. Why: The footer's "Delete" opens the confirm, whose own "Delete" removes the conditional. How: This finds the button.
 
 
-	await delButLoc.focus();                   // What: Delete Focus Call. Why: A keyboard user reaches the button by Tab. How: This focuses it.
-	await curPagObj.keyboard.press( 'Enter' ); // What: Delete Press Call. Why: The confirm opens from the button. How: This presses Enter on it.
-
-	await delButLoc.focus();                   // What: Confirm Focus Call. Why: The confirm's own "Delete" sits where the footer's did. How: This focuses it.
-	await curPagObj.keyboard.press( 'Enter' ); // What: Confirm Press Call. Why: This is the confirmed delete. How: This presses Enter on it.
+	await conDelFun( curPagObj, delButLoc ); // What: Delete Confirm Call. Why: The footer's "Delete" opens the confirm, whose own "Delete" sits where the footer's did and removes the row. How: This focuses and presses each of the two buttons from the keyboard.
 
 	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Conditional deleted.' ); // What: Deleted Announcement Assertion. Why: A screen-reader user must hear the delete worked. How: This checks the shared region holds the note.
 

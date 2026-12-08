@@ -92,6 +92,48 @@ const addRemFun = async ( curPagObj : Page, remNamStr : string ) : Promise< void
 
 
 
+// #region conDelFun
+
+/**
+ * conDelFun = Confirm Delete Function
+ *
+ * @summary
+ * Confirms a delete from the keyboard: focuses the footer's "Delete" button
+ * and presses Enter to open the confirm, then focuses the button again, since
+ * the confirm's own "Delete" sits where the footer's did, and presses Enter
+ * to remove the row. It expects the button's editor open.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The page running the app.
+ * @param delButLoc - Delete Button Locator: The footer's "Delete" button,
+ *                    where the confirm's own button takes its place.
+ *
+ * @returns A promise that settles once the second press lands, with no value.
+ *
+ * @example
+ * ```ts
+ * await conDelFun(curPagObj, delButLoc) // => Promise<void>
+ * ```
+ *
+*/
+
+const conDelFun = async ( curPagObj : Page, delButLoc : Locator ) : Promise< void > => { // What: Confirm Delete Function. Why: Several suites confirm a delete from the keyboard. How: This focuses and presses the button, then focuses and presses it again.
+
+
+	await delButLoc.focus();                   // What: Delete Focus Call. Why: A keyboard user reaches the button by Tab. How: This focuses it.
+	await curPagObj.keyboard.press( 'Enter' ); // What: Delete Press Call. Why: The confirm opens from the button. How: This presses Enter on it.
+
+	await delButLoc.focus();                   // What: Confirm Focus Call. Why: The confirm's own "Delete" sits where the footer's did. How: This focuses it.
+	await curPagObj.keyboard.press( 'Enter' ); // What: Confirm Press Call. Why: This is the confirmed delete. How: This presses Enter on it.
+
+
+};
+
+// #endregion conDelFun
+
+
+
 // #region opeDayFun
 
 /**
@@ -396,7 +438,7 @@ const subHolFun = async ( curPagObj : Page, holNamStr : string, holDatStr : stri
 
 // #region Exports
 
-export { addRemFun, opeCarFun, opeDayFun, opeDisFun, opeFixFun, selTabFun, senFilFun, subHolFun, TIP_URL_STR }; // What: Named Exports. Why: Suites open days and Data cards, load the backup, switch tabs, and add reminders and holidays through these helpers, and read the tip placeholder. How: This exports the helpers and the tip placeholder by name.
+export { addRemFun, conDelFun, opeCarFun, opeDayFun, opeDisFun, opeFixFun, selTabFun, senFilFun, subHolFun, TIP_URL_STR }; // What: Named Exports. Why: Suites open days and Data cards, load the backup, switch tabs, and add reminders and holidays through these helpers, and read the tip placeholder. How: This exports the helpers and the tip placeholder by name.
 
 // #endregion Exports
 
