@@ -432,6 +432,10 @@
 
 }
 
+
+
+/* #region merConDiv */
+
 .merConDiv,
 .namConDiv { /* What: Merge Confirm Div And Name Conflict Div. Why: Merging two groups needs a confirmation bar right under the header. How: This lays out the message and actions in a wrapping accent-tinted bar that drops in, wrapping the merge prompt's actions under its message at about 405px wide and below for the fixture's group names. */
 
@@ -447,14 +451,6 @@
 	justify-content : space-between;
 	margin-top      : var( --spa-ver-m05 );                                                                           /* Spacing Vertical Base Minus 5 ~= 3.572px */
 	padding         : var( --spa-ver-m01 ) var( --spa-hor-bas );                                                      /* Spacing Vertical Base Minus 1 = 11px, Spacing Horizontal Base ~= 14.572px */
-
-
-}
-.namConDiv { /* What: Name Conflict Div. Why: A rename that collides with an existing name has nothing to confirm, only an error to fix. How: This recolors the same bar in warm tones. */
-
-
-	background   : oklch( from var( --acc-sec-col ) l c h / var( --cdn-pow-009-rec ) ); /* Accent Secondary Color = oklch( 0.62 0.13 50 ), Core-Design-Number to the Power of 9 Reciprocal ~= 0.080 */
-	border-color : oklch( from var( --acc-sec-col ) l c h / var( --cdn-pow-004-rec ) ); /* Accent Secondary Color = oklch( 0.62 0.13 50 ), Core-Design-Number to the Power of 4 Reciprocal ~= 0.325 */
 
 
 }
@@ -567,6 +563,26 @@
 
 
 }
+
+/* #endregion merConDiv */
+
+
+
+/* #region namConDiv */
+
+/* What: Name Conflict Div Pointer. Why: The name conflict bar shares its base, leave, and reduced-motion rules with the merge confirm bar. How: Those rules sit in the merConDiv region, and the rule below only tints this bar's warning look. */
+.namConDiv { /* What: Name Conflict Div. Why: A rename that collides with an existing name has nothing to confirm, only an error to fix. How: This recolors the same bar in warm tones. */
+
+
+	background   : oklch( from var( --acc-sec-col ) l c h / var( --cdn-pow-009-rec ) ); /* Accent Secondary Color = oklch( 0.62 0.13 50 ), Core-Design-Number to the Power of 9 Reciprocal ~= 0.080 */
+	border-color : oklch( from var( --acc-sec-col ) l c h / var( --cdn-pow-004-rec ) ); /* Accent Secondary Color = oklch( 0.62 0.13 50 ), Core-Design-Number to the Power of 4 Reciprocal ~= 0.325 */
+
+
+}
+
+/* What: Banner Message Span Pointer. Why: The conflict message shares its base rule with the merge confirm message. How: That rule sits in the merConDiv region, with this bar's warning color variant directly under it. */
+
+/* #endregion namConDiv */
 
 /* #endregion banAleDiv */
 

@@ -214,6 +214,21 @@
 
 
 }
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Reel Name Span. Why: Someone who asked for less motion should see each name directly, with no drop. How: This applies only when the reduced-motion preference is set. */
+
+
+	.reeNamSpa { /* What: Still Reel Name Span. Why: The name should simply be there. How: This turns the animation off and holds the name fully visible in place. */
+
+
+		animation : none;
+		opacity   : 1;
+		transform : none;
+
+
+	}
+
+
+}
 @keyframes reeNamSpaTickFadeIn { /* What: Reel Name Span Tick Fade In Keyframes. Why: A short drop reads as the reel ticking to the next name. How: This fades a name in from slightly above. */
 
 
@@ -247,6 +262,21 @@
 
 
 }
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Settled Name Span. Why: Someone who asked for less motion should see the settled name directly, with no landing bounce. How: This applies only when the reduced-motion preference is set. */
+
+
+	.setNamSpa { /* What: Still Settled Name Span. Why: The settled name should simply be there, staying in the accent color. How: This turns the animation off and holds the name fully visible in place. */
+
+
+		animation : none;
+		opacity   : 1;
+		transform : none;
+
+
+	}
+
+
+}
 @keyframes setNamSpaLandBounce { /* What: Settled Name Span Land Bounce Keyframes. Why: A rise, a slight overshoot, and a color ease read as the pick locking in. How: This lifts the name in, scales it past and back to size, and fades its color from accent to text. */
 
 
@@ -275,22 +305,6 @@
 
 		color     : var( --tex-mai-col ); /* Text Main Color = oklch( 0.17 0.012 250 ) */
 		transform : scale( 1 );
-
-
-	}
-
-
-}
-@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Reel Name Span And Settled Name Span. Why: Someone who asked for less motion should see the settled name directly, with no drop or landing bounce. How: This applies only when the reduced-motion preference is set. */
-
-
-	.reeNamSpa,
-	.setNamSpa { /* What: Still Reel Name Span And Settled Name Span. Why: The names should simply be there, the settled name staying in the accent color. How: This turns the animations off and holds each name fully visible in place. */
-
-
-		animation : none;
-		opacity   : 1;
-		transform : none;
 
 
 	}

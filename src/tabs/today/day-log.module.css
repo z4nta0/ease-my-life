@@ -907,6 +907,8 @@
 
 }
 
+/* What: Visually Hidden Span Pointer. Why: The header delta span holds an icon-only label that still needs a name for screen readers. How: Its rule sits in the heaGenSpa region. */
+
 /* #endregion heaDelSpa */
 
 
@@ -921,6 +923,8 @@
 
 
 }
+
+/* What: Visually Hidden Span Pointer. Why: The header after span holds an icon-only label that still needs a name for screen readers. How: Its rule sits in the heaGenSpa region. */
 
 /* #endregion heaAftSpa */
 
@@ -1030,6 +1034,34 @@
 
 
 }
+@container appRooDiv ( min-width : 761px ) and ( max-width : 880px ) { /* What: Mid-Width Name Row Span In Conditional Row Div. Why: Just above the 760px layout switch, the Conditionals rows run out of room for the name beside its mode. How: This applies only when the app is in that range. */
+
+
+	.conRowDiv .namRowSpa { /* What: Wrapped Name Row Span In Conditional Row Div. Why: The name and its mode pill stack instead of squeezing. How: This lets the row wrap with a tighter gap. */
+
+
+		flex-wrap : wrap;
+		gap       : var( --spa-ver-m05 ) var( --spa-hor-m05 ); /* Spacing Vertical Base Minus 5 ~= 3.572px, Spacing Horizontal Base Minus 5 ~= 3.572px */
+
+
+	}
+
+
+}
+@container appRooDiv ( max-width : 640px ) { /* What: Narrow Name Row Span In Conditional Row Div. Why: At 640px and below the Conditionals rows run out of room for the name beside its mode. How: This applies only when the app is 640px wide or less. */
+
+
+	.conRowDiv .namRowSpa { /* What: Wrapped Name Row Span In Conditional Row Div. Why: The name and its mode pill stack instead of squeezing. How: This lets the row wrap with a tighter gap. */
+
+
+		flex-wrap : wrap;
+		gap       : var( --spa-ver-m05 ) var( --spa-hor-m05 ); /* Spacing Vertical Base Minus 5 ~= 3.572px, Spacing Horizontal Base Minus 5 ~= 3.572px */
+
+
+	}
+
+
+}
 
 .rowNamSpa { /* What: Row Name Span. Why: The item or conditional name leads the row on one line. How: This sets it in medium weight, ending in an ellipsis, and eases its hover color, press dim, and its tip trigger's focus ring. */
 
@@ -1085,17 +1117,8 @@
 
 
 }
-@container appRooDiv ( min-width : 761px ) and ( max-width : 880px ) { /* What: Mid-Width Name Row Span And Row Name Span In Conditional Row Div. Why: Just above the 760px layout switch, the Conditionals rows run out of room for the name beside its mode. How: This applies only when the app is in that range. */
+@container appRooDiv ( min-width : 761px ) and ( max-width : 880px ) { /* What: Mid-Width Row Name Span In Conditional Row Div. Why: Just above the 760px layout switch, the Conditionals rows run out of room for the name beside its mode. How: This applies only when the app is in that range. */
 
-
-	.conRowDiv .namRowSpa { /* What: Wrapped Name Row Span In Conditional Row Div. Why: The name and its mode pill stack instead of squeezing. How: This lets the row wrap with a tighter gap. */
-
-
-		flex-wrap : wrap;
-		gap       : var( --spa-ver-m05 ) var( --spa-hor-m05 ); /* Spacing Vertical Base Minus 5 ~= 3.572px, Spacing Horizontal Base Minus 5 ~= 3.572px */
-
-
-	}
 
 	.conRowDiv .rowNamSpa { /* What: Full-Width Row Name Span In Conditional Row Div. Why: The name takes its own line above the pill. How: This makes it span the whole row. */
 
@@ -1108,17 +1131,8 @@
 
 
 }
-@container appRooDiv ( max-width : 640px ) { /* What: Narrow Name Row Span And Row Name Span In Conditional Row Div. Why: At 640px and below the Conditionals rows run out of room for the name beside its mode. How: This applies only when the app is 640px wide or less. */
+@container appRooDiv ( max-width : 640px ) { /* What: Narrow Row Name Span In Conditional Row Div. Why: At 640px and below the Conditionals rows run out of room for the name beside its mode. How: This applies only when the app is 640px wide or less. */
 
-
-	.conRowDiv .namRowSpa { /* What: Wrapped Name Row Span In Conditional Row Div. Why: The name and its mode pill stack instead of squeezing. How: This lets the row wrap with a tighter gap. */
-
-
-		flex-wrap : wrap;
-		gap       : var( --spa-ver-m05 ) var( --spa-hor-m05 ); /* Spacing Vertical Base Minus 5 ~= 3.572px, Spacing Horizontal Base Minus 5 ~= 3.572px */
-
-
-	}
 
 	.conRowDiv .rowNamSpa { /* What: Full-Width Row Name Span In Conditional Row Div. Why: The name takes its own line above the pill. How: This makes it span the whole row. */
 

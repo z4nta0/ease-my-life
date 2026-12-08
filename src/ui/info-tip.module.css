@@ -15,6 +15,8 @@
 
 
 
+/* #region infTrgSpa */
+
 .infTrgSpa { /* What: Info Trigger Span. Why: Whatever a tip is attached to should hint that it explains something. How: This shows the help cursor over the trigger, and eases its focus ring in. */
 
 
@@ -54,6 +56,10 @@
 
 
 }
+
+/* #endregion infTrgSpa */
+
+
 
 .infTipSpa { /* What: Info Tip Span. Why: The tip is a small floating bubble that must stay readable over everything else on screen. How: This styles the bubble, keeps it out of pointer hit-testing, and plays its entrance animation. */
 
