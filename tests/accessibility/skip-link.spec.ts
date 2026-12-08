@@ -3,7 +3,7 @@
 
 // #region Imports
 
-import { ALL_STA_ARR } from '../support/states.ts'; // What: All State Array. Why: The check runs on the app's plain, opened, and reachable states. How: This lists them, and the spec keeps the ones on the backup with no modal layer.
+import { ALL_STA_ARR } from '../support/states.ts'; // What: All State Array. Why: The check runs on the app's plain, opened, and reachable states. How: This lists them, and the spec keeps the ones with no modal layer.
 import { expect      } from '@playwright/test';     // What: Expect. Why: Each check asserts on what it reads from the page. How: This compares each reading with what the app should show.
 import { opeStaFun   } from '../support/states.ts'; // What: Open State Function. Why: Each state has to be opened and settled before its first Tab press. How: This loads it and waits for it.
 import { test        } from '@playwright/test';     // What: Test. Why: Each state's check is its own test. How: This declares them.
@@ -20,8 +20,8 @@ import { test        } from '@playwright/test';     // What: Test. Why: Each sta
  * with an editor, a form, or a tip opened on one, in whichever engine the
  * project runs: the first Tab has to land on the link, wholly on screen, and a
  * plain click on it has to move focus to the main area without adding a hash
- * to the address. States that open a modal layer over the tab (the Privacy
- * panel, the rail drawer, and the welcome modal) are left out, since the layer
+ * to the address. States that open a modal layer over the tab, such as the
+ * welcome modal, are left out, since the layer
  * makes the page behind it, the link included, inert on purpose. Help mode is
  * covered, since its click guard lets the link through.
  *
@@ -37,7 +37,7 @@ import { test        } from '@playwright/test';     // What: Test. Why: Each sta
 
 // #region Constants
 
-const SKI_STA_ARR = ALL_STA_ARR.filter( ( staRcdObj ) => staRcdObj.fixBoo && !/^(privacy|rail-drawer)-/.test( staRcdObj.ideStr ) ); // What: Skip State Array. Why: The link is the first stop wherever nothing modal covers the tab, while the Privacy panel and the rail drawer make it inert. How: This keeps the states on real data, leaving out the Privacy panel and the rail drawer by name.
+const SKI_STA_ARR = ALL_STA_ARR.filter( ( staRcdObj ) => !/^(privacy|rail-drawer|welcome)-/.test( staRcdObj.ideStr ) ); // What: Skip State Array. Why: The link is the first stop wherever nothing modal covers the tab, while the Privacy panel, the rail drawer, and the welcome modal make it inert. How: This keeps every state, empty installs included, leaving out those three by name.
 
 // #endregion Constants
 
