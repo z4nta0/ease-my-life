@@ -30,8 +30,8 @@ import type { Page } from '@playwright/test'; // What: Page. Why: Opening a stat
  *
  * Sections:
  *  - Types
- *  - Constants
  *  - Helpers
+ *  - Constants
  *  - Exports
  *
  * @author z4nta0 <https://github.com/z4nta0>
@@ -57,6 +57,605 @@ type StaRcdTyp = { // What: State Record Type. Why: Every check reads the same d
 };
 
 // #endregion Types
+
+
+
+// #region Helpers
+
+// #region opeAddFun
+
+/**
+ * opeAddFun = Open Add Function
+ *
+ * @summary
+ * Opens the Today tab's quick-add form from the Reminders header's add button
+ * and waits for its name field, so a check reads the form settled. It expects
+ * the Today tab open.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The page to open it on.
+ *
+ * @returns A promise that settles once the name field shows, with no value.
+ *
+ * @example
+ * ```ts
+ * opeAddFun(page) // => Promise<void>
+ * ```
+ *
+*/
+
+async function opeAddFun ( curPagObj : Page ) : Promise< void > {
+
+
+	await curPagObj.locator( '[data-element-name-hook~="remAddBut"]' ).first().click(); // What: Add Open Click. Why: The form opens from the Reminders header's add button. How: This presses the first one.
+
+	await curPagObj.locator( '[data-element-name-hook~="addNamInp"]' ).waitFor(); // What: Name Field Wait. Why: The checks read the page once the form shows. How: This waits for its name field.
+
+
+}
+
+// #endregion opeAddFun
+
+
+
+// #region opeConFun
+
+/**
+ * opeConFun = Open Conditional Function
+ *
+ * @summary
+ * Opens the Data tab's Conditionals card if it's closed, presses "Add a
+ * conditional", and waits for the new row's name field, so a check reads the
+ * row settled. It expects the Data tab open.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The page to open it on.
+ *
+ * @returns A promise that settles once the new row's name field shows, with no
+ *          value.
+ *
+ * @example
+ * ```ts
+ * opeConFun(page) // => Promise<void>
+ * ```
+ *
+*/
+
+async function opeConFun ( curPagObj : Page ) : Promise< void > {
+
+
+	const catSecLoc = curPagObj.locator( '[data-element-name-hook~="conCatSec"]' ); // What: Section Locator. Why: Every step works inside this one section's card. How: This finds it.
+
+
+	await opeCarFun( catSecLoc ); // What: Card Open Call. Why: A closed card hides its add button. How: This opens it when closed.
+
+
+
+	await catSecLoc.getByRole( 'button', { name : 'Add a conditional' } ).first().click(); // What: Add Click. Why: The new row opens from the Conditionals section's add button. How: This presses the first "Add a conditional" button.
+
+	await curPagObj.locator( '[data-element-name-hook~="rowNamInp"]' ).first().waitFor(); // What: Name Field Wait. Why: The checks read the page once the row shows. How: This waits for the new row's name field.
+
+
+}
+
+// #endregion opeConFun
+
+
+
+// #region opeEdiFun
+
+/**
+ * opeEdiFun = Open Edit Function
+ *
+ * @summary
+ * Turns Today's Edit Mode on by pressing whichever Edit Mode button is shown,
+ * the rail's on a wide app or the footer's on a narrow one. It expects the
+ * Today tab open.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The page to open it on.
+ *
+ * @returns A promise that settles once the button is pressed, with no value.
+ *
+ * @example
+ * ```ts
+ * opeEdiFun(page) // => Promise<void>
+ * ```
+ *
+*/
+
+async function opeEdiFun ( curPagObj : Page ) : Promise< void > {
+
+
+	await curPagObj.locator( '[data-element-name-hook~="ediRaiBut"], [data-element-name-hook~="fooEdiBut"]' ).filter( { visible : true } ).first().click(); // What: Edit Mode Click. Why: The rename buttons show only in Edit Mode, and the rail's button shows on a wide app while the footer's shows on a narrow one. How: This presses whichever Edit Mode button is shown.
+
+
+}
+
+// #endregion opeEdiFun
+
+
+
+// #region opeForFun
+
+/**
+ * opeForFun = Open Form Function
+ *
+ * @summary
+ * Opens the new picker form by pressing the first "Add New Picker" tab. It
+ * expects the Pickers tab open.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The page to open it on.
+ *
+ * @returns A promise that settles once the tab is pressed, with no value.
+ *
+ * @example
+ * ```ts
+ * opeForFun(page) // => Promise<void>
+ * ```
+ *
+*/
+
+async function opeForFun ( curPagObj : Page ) : Promise< void > {
+
+
+	await curPagObj.locator( '[data-element-name-hook~="picAddBut"]' ).first().click(); // What: Form Open Click. Why: The picker form opens from the add tab. How: This presses the first "Add New Picker" tab.
+
+
+}
+
+// #endregion opeForFun
+
+
+
+// #region opeGroFun
+
+/**
+ * opeGroFun = Open Group Function
+ *
+ * @summary
+ * Opens the new picker form, presses its "New Group" chip, and waits for the
+ * new group's name input, so a check reads the input settled. It expects the
+ * Pickers tab open.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The page to open it on.
+ *
+ * @returns A promise that settles once the input shows, with no value.
+ *
+ * @example
+ * ```ts
+ * opeGroFun(page) // => Promise<void>
+ * ```
+ *
+*/
+
+async function opeGroFun ( curPagObj : Page ) : Promise< void > {
+
+
+	await opeForFun( curPagObj ); // What: Form Open Call. Why: The picker form opens from the add tab. How: This opens the form.
+
+	await curPagObj.locator( '[data-element-name-hook~="forGroDiv"] button' ).filter( { hasText : 'New Group' } ).click(); // What: New Group Click. Why: The input opens from the dashed chip. How: This presses the "New Group" chip.
+
+	await curPagObj.getByLabel( 'New group name' ).waitFor(); // What: Input Wait. Why: The checks read the page once the input shows. How: This waits for the new group's name field.
+
+
+}
+
+// #endregion opeGroFun
+
+
+
+// #region opeImpFun
+
+/**
+ * opeImpFun = Open Import Function
+ *
+ * @summary
+ * Exports the page's own backup, sets the downloaded file on the import row's
+ * file input, and waits for the replace warning and for focus to land on the
+ * confirm button, so a check reads the confirm row settled. It expects the
+ * signed-out Settings tab open.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The page to open it on.
+ *
+ * @returns A promise that settles once the confirm row is settled, with no
+ *          value.
+ *
+ * @example
+ * ```ts
+ * opeImpFun(page) // => Promise<void>
+ * ```
+ *
+*/
+
+async function opeImpFun ( curPagObj : Page ) : Promise< void > {
+
+
+	const [ dowFilObj ] = await Promise.all( [ curPagObj.waitForEvent( 'download' ), curPagObj.locator( '[data-element-name-hook~="expRowDiv"]' ).getByRole( 'button', { name : 'Export' } ).click() ] ); // What: Download File Object. Why: Export gives a real backup file to choose. How: This starts the export click and waits for the download together.
+
+	await curPagObj.locator( '[data-element-name-hook~="impRowDiv"] input[type="file"]' ).setInputFiles( await dowFilObj.path() ); // What: File Choice Call. Why: Import starts from a chosen file. How: This sets the downloaded backup on the input.
+
+	await curPagObj.locator( '#impConSpa' ).waitFor(); // What: Replace Warning Wait. Why: The checks read the page once the confirm row shows. How: This waits for the row's replace warning, the span the confirm pair describes.
+
+	await curPagObj.waitForFunction( () => document.activeElement?.getAttribute( 'aria-describedby' ) === 'impConSpa' ); // What: Confirm Focus Wait. Why: The page moves focus onto the confirm "Import" button a moment after the pair shows, and a keyboard walk begun before that would have its first Tab pulled back. How: This waits for focus to land on the button the warning describes.
+
+
+}
+
+// #endregion opeImpFun
+
+
+
+// #region opeIteFun
+
+/**
+ * opeIteFun = Open Items Function
+ *
+ * @summary
+ * Opens the new picker form, types a name, presses "Add Items", and waits for
+ * the Items step to show, so a check reads the step settled. It expects the
+ * Pickers tab open.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The page to open it on.
+ *
+ * @returns A promise that settles once the Items step shows, with no value.
+ *
+ * @example
+ * ```ts
+ * opeIteFun(page) // => Promise<void>
+ * ```
+ *
+*/
+
+async function opeIteFun ( curPagObj : Page ) : Promise< void > {
+
+
+	await opeForFun( curPagObj ); // What: Form Open Call. Why: The picker form opens from the add tab. How: This opens the form.
+
+	await curPagObj.getByPlaceholder( 'Daily Chore' ).fill( 'Audit Chore' ); // What: Name Fill Call. Why: The Items step opens only once the details are complete. How: This types a name.
+
+	await curPagObj.getByRole( 'button', { exact : true, name : 'Add Items' } ).click(); // What: Add Items Click. Why: The step opens from the Details footer. How: This presses "Add Items".
+
+	await curPagObj.locator( '[data-element-name-hook~="iteAddDiv"]' ).waitFor(); // What: Items Wait. Why: The checks read the page once the step shows. How: This waits for the step's add row.
+
+
+}
+
+// #endregion opeIteFun
+
+
+
+// #region opeLegFun
+
+/**
+ * opeLegFun = Open Legal Function
+ *
+ * @summary
+ * Sizes the viewport, opens a legal page, and waits until its fonts have
+ * loaded and every animation and transition has finished, so no check reads
+ * the page mid-load. Under the dev server the stylesheets arrive by script,
+ * which sets their links' rings and colors easing in from unstyled, so the
+ * wait matters there.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The page to open it in.
+ * @param legPatStr - Legal Path String: The legal page's address.
+ * @param vieWidNum - Viewport Width Number: The viewport width in CSS pixels.
+ *
+ * @returns A promise that settles once the page is open and still, with no
+ *          value.
+ *
+ * @example
+ * ```ts
+ * opeLegFun(page, '/privacy', 375) // => Promise<void>
+ * ```
+ *
+*/
+
+async function opeLegFun ( curPagObj : Page, legPatStr : string, vieWidNum : number ) : Promise< void > {
+
+
+	await curPagObj.setViewportSize( { height : 800, width : vieWidNum } ); // What: Viewport Size Call. Why: Layouts change with width. How: This sizes the viewport before the page loads.
+
+	await curPagObj.goto( legPatStr ); // What: Page Open Call. Why: The checks read the page itself. How: This opens its address.
+
+
+	await curPagObj.evaluate( async () => { // What: Settle Wait Call. Why: Fonts and transitions still running would change what the checks read. How: This waits for the fonts, then for every running animation to finish.
+
+
+		await document.fonts.ready; // What: Fonts Ready Wait. Why: Text measured before its font loads takes a different size. How: This waits for every font the page uses.
+
+		await Promise.all( document.getAnimations().map( ( aniCurObj ) => aniCurObj.finished.catch( () => undefined ) ) ); // What: Animations Finished Wait. Why: A ring or color still easing in would be read halfway. How: This waits for every running animation and transition to finish, counting one cut short as finished, since a canceled animation rejects its promise.
+
+
+	} );
+
+
+}
+
+// #endregion opeLegFun
+
+
+
+// #region opeNamFun
+
+/**
+ * opeNamFun = Open Name Function
+ *
+ * @summary
+ * Turns Today's Edit Mode on, presses the first group's rename button, and
+ * waits for its name field, so a check reads the field settled. It expects the
+ * Today tab open.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The page to open it on.
+ *
+ * @returns A promise that settles once the name field shows, with no value.
+ *
+ * @example
+ * ```ts
+ * opeNamFun(page) // => Promise<void>
+ * ```
+ *
+*/
+
+async function opeNamFun ( curPagObj : Page ) : Promise< void > {
+
+
+	await opeEdiFun( curPagObj ); // What: Edit Mode Call. Why: The rename buttons show only in Edit Mode. How: This turns it on.
+
+	await curPagObj.locator( '[data-element-name-hook~="groNamBut"]' ).first().click(); // What: Rename Click. Why: The name field opens from the group's rename button. How: This presses the first one.
+
+	await curPagObj.locator( '[data-element-name-hook~="groNamInp"]' ).first().waitFor(); // What: Name Field Wait. Why: The checks read the page once the field shows. How: This waits for the group name field.
+
+
+}
+
+// #endregion opeNamFun
+
+
+
+// #region opeRemFun
+
+/**
+ * opeRemFun = Open Reminder Function
+ *
+ * @summary
+ * Opens the Data tab's Reminders card and its Items section if they're closed,
+ * presses "New reminder", and waits for the new row's name field, so a check
+ * reads the row settled. It expects the Data tab open.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The page to open it on.
+ *
+ * @returns A promise that settles once the new row's name field shows, with no
+ *          value.
+ *
+ * @example
+ * ```ts
+ * opeRemFun(page) // => Promise<void>
+ * ```
+ *
+*/
+
+async function opeRemFun ( curPagObj : Page ) : Promise< void > {
+
+
+	const catSecLoc = curPagObj.locator( '[data-element-name-hook~="remCatSec"]' ); // What: Section Locator. Why: Every step works inside this one section's card. How: This finds it.
+
+
+	await opeCarFun( catSecLoc ); // What: Card Open Call. Why: A closed card hides its add button. How: This opens it when closed.
+
+
+
+	const iteTogLoc = catSecLoc.locator( '[data-element-name-hook~="catTogBut"]' ).filter( { hasText : 'Items' } ); // What: Items Toggle Locator. Why: The add button lives inside Items. How: This finds the toggle.
+
+
+	await opeDisFun( iteTogLoc ); // What: Items Open Call. Why: A closed section hides its add button. How: This opens Items when it reads closed.
+
+
+
+	await catSecLoc.getByRole( 'button', { name : 'New reminder' } ).first().click(); // What: Add Click. Why: The new row opens from the Reminders section's add button. How: This presses the first "New reminder" button.
+
+	await curPagObj.locator( '[data-element-name-hook~="rowNamInp"]' ).first().waitFor(); // What: Name Field Wait. Why: The checks read the page once the row shows. How: This waits for the new row's name field.
+
+
+}
+
+// #endregion opeRemFun
+
+
+
+// #region opeResFun
+
+/**
+ * opeResFun = Open Reset Function
+ *
+ * @summary
+ * Presses "Reset" in the reset row and waits for the confirm pair's "Cancel"
+ * button, so a check reads the pair settled. It expects the signed-out
+ * Settings tab open.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The page to open it on.
+ *
+ * @returns A promise that settles once the confirm pair shows, with no value.
+ *
+ * @example
+ * ```ts
+ * opeResFun(page) // => Promise<void>
+ * ```
+ *
+*/
+
+async function opeResFun ( curPagObj : Page ) : Promise< void > {
+
+
+	await curPagObj.locator( '[data-element-name-hook~="resRowDiv"]' ).getByRole( 'button', { exact : true, name : 'Reset' } ).click(); // What: Reset Click Call. Why: Pressing "Reset" opens the confirm pair. How: This presses the row's "Reset" button.
+
+	await curPagObj.locator( '[data-element-name-hook~="resRowDiv"]' ).getByRole( 'button', { exact : true, name : 'Cancel' } ).waitFor(); // What: Cancel Wait. Why: The checks read the page once the pair shows. How: This waits for the pair's "Cancel" button.
+
+
+}
+
+// #endregion opeResFun
+
+
+
+// #region opeStaFun
+
+/**
+ * opeStaFun = Open State Function
+ *
+ * @summary
+ * Opens one state on a page and waits until it's settled: sizes the viewport,
+ * loads the real-data backup on the suites' fixed day, switches to the state's
+ * tab, and moves the Tab starting point back to the top of the page (or loads
+ * an empty install on that day and waits for its welcome dialog), waits for
+ * the web fonts and for the boot splash to leave, runs the state's action if
+ * it has one, then waits until no finite animation is still running, so a
+ * check never measures a card halfway through its entrance. An endless
+ * animation (a looping boot or badge effect) can't settle, so it's left out of
+ * the wait, and the wait fails the check after 5 seconds rather than hanging.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The page to open the state on.
+ * @param staRcdObj - State Record Object: {@link StaRcdTyp}
+ *
+ * @returns A promise that settles once the state is open and settled, with no
+ *          value.
+ *
+ * @example
+ * ```ts
+ * opeStaFun(page, staRcdObj) // => Promise<void>
+ * ```
+ *
+*/
+
+async function opeStaFun ( curPagObj : Page, staRcdObj : StaRcdTyp ) : Promise< void > {
+
+
+	// #region State Load
+
+	await curPagObj.setViewportSize( { height : staRcdObj.heiNum, width : staRcdObj.widNum } ); // What: Viewport Size Call. Why: The state's layout depends on its width. How: This sizes the page before it loads, so breakpoints apply from the first paint.
+
+
+	if ( staRcdObj.fixBoo ) { // What: Fixture Check. Why: Most states need real data, which opens on Today once the day's list is saved. How: This loads the backup and switches tabs.
+
+
+		await opeFixFun( curPagObj ); // What: Backup Open Call. Why: Real names and lists show real layouts. How: This loads the backup on the fixed day and waits for its list.
+
+		await selTabFun( curPagObj, staRcdObj.tabStr ); // What: Tab Switch Call. Why: The state shows one tab. How: This switches to it through the navigation.
+
+
+		await curPagObj.evaluate( () => { // What: Tab Start Reset Call. Why: Switching tabs clicks a button in the tab bar, which moves the browser's Tab starting point there, past the skip link and the bar's earlier buttons. How: This focuses the root element for a moment, which puts the starting point at the top of the page.
+
+
+			document.documentElement.tabIndex = -1; // What: Root Tab Index Set. Why: Only a focusable element can take focus from a script. How: This makes the root focusable without adding it to the Tab order.
+
+
+			document.documentElement.focus(); // What: Root Focus Call. Why: Focusing an element moves the Tab starting point to it. How: This focuses the root.
+
+			document.documentElement.removeAttribute( 'tabindex' ); // What: Root Tab Index Removal. Why: The root shouldn't stay focusable after the reset. How: This removes the attribute again.
+
+
+		} );
+
+
+	}
+
+	else { // What: Fresh Install Branch. Why: The welcome modal only shows on an empty install. How: This installs the clock and loads the app with nothing saved.
+
+
+		await insClcFun( curPagObj, '2026-10-05', 10 ); // What: Clock Install Call. Why: A fresh install should still open on the suites' fixed day. How: This installs the fake clock there.
+
+		await curPagObj.goto( '/' ); // What: App Load Call. Why: The empty install boots the app. How: This opens the app's root.
+
+		await curPagObj.getByRole( 'dialog' ).first().waitFor(); // What: Welcome Modal Wait. Why: The state is the modal. How: This waits for it to show.
+
+
+	}
+
+	// #endregion State Load
+
+
+
+	// #region Settling Waits
+
+	await curPagObj.evaluate( () => document.fonts.ready.then( () => undefined ) ); // What: Fonts Ready Wait. Why: Text measured before its web font loads would have the wrong size and wrapping. How: This waits until the page's fonts have finished loading.
+
+	await curPagObj.locator( '[data-element-name-hook~="booSplDiv"]' ).waitFor( { state : 'detached' } ); // What: Boot Splash Wait. Why: The splash fades out after the app mounts, and until it leaves it covers whatever is under it. How: This waits until it's gone from the page.
+
+
+	if ( staRcdObj.actFun ) await staRcdObj.actFun( curPagObj ); // What: State Action Call. Why: Some states need something opened first. How: This runs the state's action, if it has one.
+
+
+
+	await curPagObj.waitForFunction( () => document.getAnimations().every( ( aniCurObj ) => aniCurObj.playState !== 'running' || aniCurObj.effect?.getTiming().iterations === Infinity ), undefined, { timeout : 5000 } ); // What: Animations Settled Wait. Why: A check should see the state at rest, not mid-fade. How: This waits until every finite animation and transition has finished, failing after 5 seconds.
+
+	// #endregion Settling Waits
+
+
+}
+
+// #endregion opeStaFun
+
+
+
+// #region opeTouFun
+
+/**
+ * opeTouFun = Open Tour Function
+ *
+ * @summary
+ * Presses "Replay Tour" in Settings, begins the tour from its intro modal, and
+ * waits for the coach card, so a check reads a tour step with its card
+ * settled. It expects the Settings tab open.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The page to open it on.
+ *
+ * @returns A promise that settles once the coach card shows, with no value.
+ *
+ * @example
+ * ```ts
+ * opeTouFun(page) // => Promise<void>
+ * ```
+ *
+*/
+
+async function opeTouFun ( curPagObj : Page ) : Promise< void > {
+
+
+	await curPagObj.locator( '[data-element-name-hook~="repTouDiv"]' ).getByRole( 'button', { name : 'Replay Tour' } ).click(); // What: Replay Click Call. Why: Replay restarts the Welcome tour. How: This presses "Replay Tour" in Settings.
+
+	await curPagObj.locator( '[data-element-name-hook~="intScrDiv"][role="dialog"]' ).getByRole( 'button' ).first().click(); // What: Begin Click Call. Why: The tour starts from its intro modal. How: This presses the dialog's first button, its primary one.
+
+	await curPagObj.locator( '[data-element-name-hook~="coaCarDiv"]:not([aria-hidden="true"])' ).waitFor(); // What: Coach Card Wait. Why: The checks read the page once the card shows. How: This waits for the visible coach card.
+
+
+}
+
+// #endregion opeTouFun
+
+// #endregion Helpers
 
 
 
@@ -149,13 +748,12 @@ const EXT_STA_ARR : StaRcdTyp[] = [ // What: Extra State Array. Why: An editor o
 	{ // What: Edit Mode Desktop State. Why: Edit Mode swaps the cards' actions for grips and rename buttons. How: This opens Today at 1,280px and turns Edit Mode on.
 
 
+		actFun : opeEdiFun,
 		fixBoo : true,
 		heiNum : 800,
 		ideStr : 'edit-mode-desktop',
 		tabStr : 'today',
-		widNum : 1280,
-
-		actFun : async ( curPagObj ) => { await curPagObj.locator( '[data-element-name-hook~="ediRaiBut"], [data-element-name-hook~="fooEdiBut"]' ).filter( { visible : true } ).first().click(); } // What: Edit Mode Action Function. Why: The rail's "Edit Mode" button shows on a wide app and the footer's on a narrow one, such as at the reflow check's 320px. How: This clicks whichever of the two is shown.
+		widNum : 1280
 
 
 	},
@@ -163,13 +761,12 @@ const EXT_STA_ARR : StaRcdTyp[] = [ // What: Extra State Array. Why: An editor o
 	{ // What: Picker Form Desktop State. Why: The new picker form holds its steps, mode cards, and group chips. How: This opens Pickers at 1,280px and opens the form.
 
 
+		actFun : opeForFun,
 		fixBoo : true,
 		heiNum : 800,
 		ideStr : 'picker-form-desktop',
 		tabStr : 'picker',
-		widNum : 1280,
-
-		actFun : async ( curPagObj ) => { await curPagObj.locator( '[data-element-name-hook~="picAddBut"]' ).first().click(); } // What: Form Action Function. Why: The state shows the new picker form open. How: This presses the first "Add New Picker" tab.
+		widNum : 1280
 
 
 	},
@@ -382,23 +979,12 @@ const REA_STA_ARR : StaRcdTyp[] = [ // What: Reachable State Array. Why: A pop-u
 	{ // What: Tour Desktop State. Why: A guided tour's coach card and dim sit over the tab and hold controls of their own. How: This opens Settings at 1,280px, starts the replayed Welcome tour, and waits for its first coach card.
 
 
+		actFun : opeTouFun,
 		fixBoo : true,
 		heiNum : 800,
 		ideStr : 'tour-desktop',
 		tabStr : 'settings',
-		widNum : 1280,
-
-		actFun : async ( curPagObj ) => { // What: Tour Action Function. Why: The state shows a tour step with its card and dim settled. How: This presses "Replay Tour", begins the tour from its intro modal, and waits for the coach card.
-
-
-			await curPagObj.locator( '[data-element-name-hook~="repTouDiv"]' ).getByRole( 'button', { name : 'Replay Tour' } ).click(); // What: Replay Click Call. Why: Replay restarts the Welcome tour. How: This presses "Replay Tour" in Settings.
-
-			await curPagObj.locator( '[data-element-name-hook~="intScrDiv"][role="dialog"]' ).getByRole( 'button' ).first().click(); // What: Begin Click Call. Why: The tour starts from its intro modal. How: This presses the dialog's first button, its primary one.
-
-			await curPagObj.locator( '[data-element-name-hook~="coaCarDiv"]:not([aria-hidden="true"])' ).waitFor(); // What: Coach Card Wait. Why: The checks read the page once the card shows. How: This waits for the visible coach card.
-
-
-		}
+		widNum : 1280
 
 
 	},
@@ -406,23 +992,12 @@ const REA_STA_ARR : StaRcdTyp[] = [ // What: Reachable State Array. Why: A pop-u
 	{ // What: Tour Phone State. Why: A guided tour's coach card and dim sit over the tab and hold controls of their own. How: This opens Settings at 375px, starts the replayed Welcome tour, and waits for its first coach card.
 
 
+		actFun : opeTouFun,
 		fixBoo : true,
 		heiNum : 812,
 		ideStr : 'tour-phone',
 		tabStr : 'settings',
-		widNum : 375,
-
-		actFun : async ( curPagObj ) => { // What: Tour Action Function. Why: The state shows a tour step with its card and dim settled. How: This presses "Replay Tour", begins the tour from its intro modal, and waits for the coach card.
-
-
-			await curPagObj.locator( '[data-element-name-hook~="repTouDiv"]' ).getByRole( 'button', { name : 'Replay Tour' } ).click(); // What: Replay Click Call. Why: Replay restarts the Welcome tour. How: This presses "Replay Tour" in Settings.
-
-			await curPagObj.locator( '[data-element-name-hook~="intScrDiv"][role="dialog"]' ).getByRole( 'button' ).first().click(); // What: Begin Click Call. Why: The tour starts from its intro modal. How: This presses the dialog's first button, its primary one.
-
-			await curPagObj.locator( '[data-element-name-hook~="coaCarDiv"]:not([aria-hidden="true"])' ).waitFor(); // What: Coach Card Wait. Why: The checks read the page once the card shows. How: This waits for the visible coach card.
-
-
-		}
+		widNum : 375
 
 
 	},
@@ -456,21 +1031,12 @@ const REA_STA_ARR : StaRcdTyp[] = [ // What: Reachable State Array. Why: A pop-u
 	{ // What: Reminder Add Desktop State. Why: The quick-add form drops its name field and the schedule editor in under the Reminders header. How: This opens Today at 1,280px and opens the quick-add form.
 
 
+		actFun : opeAddFun,
 		fixBoo : true,
 		heiNum : 800,
 		ideStr : 'reminder-add-desktop',
 		tabStr : 'today',
-		widNum : 1280,
-
-		actFun : async ( curPagObj ) => { // What: Reminder Add Desktop Action Function. Why: The state shows the form opened as its name says. How: This presses "Add a Reminder" and waits for the name field.
-
-
-			await curPagObj.locator( '[data-element-name-hook~="remAddBut"]' ).first().click(); // What: Add Open Click. Why: The form opens from the Reminders header's add button. How: This presses the first one.
-
-			await curPagObj.locator( '[data-element-name-hook~="addNamInp"]' ).waitFor(); // What: Name Field Wait. Why: The checks read the page once the form shows. How: This waits for its name field.
-
-
-		}
+		widNum : 1280
 
 
 	},
@@ -478,21 +1044,12 @@ const REA_STA_ARR : StaRcdTyp[] = [ // What: Reachable State Array. Why: A pop-u
 	{ // What: Reminder Add Phone State. Why: The quick-add form drops its name field and the schedule editor in under the Reminders header. How: This opens Today at 375px and opens the quick-add form.
 
 
+		actFun : opeAddFun,
 		fixBoo : true,
 		heiNum : 812,
 		ideStr : 'reminder-add-phone',
 		tabStr : 'today',
-		widNum : 375,
-
-		actFun : async ( curPagObj ) => { // What: Reminder Add Phone Action Function. Why: The state shows the form opened as its name says. How: This presses "Add a Reminder" and waits for the name field.
-
-
-			await curPagObj.locator( '[data-element-name-hook~="remAddBut"]' ).first().click(); // What: Add Open Click. Why: The form opens from the Reminders header's add button. How: This presses the first one.
-
-			await curPagObj.locator( '[data-element-name-hook~="addNamInp"]' ).waitFor(); // What: Name Field Wait. Why: The checks read the page once the form shows. How: This waits for its name field.
-
-
-		}
+		widNum : 375
 
 
 	},
@@ -500,23 +1057,12 @@ const REA_STA_ARR : StaRcdTyp[] = [ // What: Reachable State Array. Why: A pop-u
 	{ // What: Picker Form Group Desktop State. Why: The picker form's New Group input opens beside the group chips. How: This opens Pickers at 1,280px, opens the form, and presses "New Group".
 
 
+		actFun : opeGroFun,
 		fixBoo : true,
 		heiNum : 800,
 		ideStr : 'picker-form-group-desktop',
 		tabStr : 'picker',
-		widNum : 1280,
-
-		actFun : async ( curPagObj ) => { // What: Picker Form Group Desktop Action Function. Why: The state shows the form opened as its name says. How: This opens the form, presses "New Group", and waits for the input.
-
-
-			await curPagObj.locator( '[data-element-name-hook~="picAddBut"]' ).first().click(); // What: Form Open Click. Why: The picker form opens from the add tab. How: This presses the first "Add New Picker" tab.
-
-			await curPagObj.locator( '[data-element-name-hook~="forGroDiv"] button' ).filter( { hasText : 'New Group' } ).click(); // What: New Group Click. Why: The input opens from the dashed chip. How: This presses the "New Group" chip.
-
-			await curPagObj.getByLabel( 'New group name' ).waitFor(); // What: Input Wait. Why: The checks read the page once the input shows. How: This waits for the new group's name field.
-
-
-		}
+		widNum : 1280
 
 
 	},
@@ -524,23 +1070,12 @@ const REA_STA_ARR : StaRcdTyp[] = [ // What: Reachable State Array. Why: A pop-u
 	{ // What: Picker Form Group Phone State. Why: The picker form's New Group input opens beside the group chips. How: This opens Pickers at 375px, opens the form, and presses "New Group".
 
 
+		actFun : opeGroFun,
 		fixBoo : true,
 		heiNum : 812,
 		ideStr : 'picker-form-group-phone',
 		tabStr : 'picker',
-		widNum : 375,
-
-		actFun : async ( curPagObj ) => { // What: Picker Form Group Phone Action Function. Why: The state shows the form opened as its name says. How: This opens the form, presses "New Group", and waits for the input.
-
-
-			await curPagObj.locator( '[data-element-name-hook~="picAddBut"]' ).first().click(); // What: Form Open Click. Why: The picker form opens from the add tab. How: This presses the first "Add New Picker" tab.
-
-			await curPagObj.locator( '[data-element-name-hook~="forGroDiv"] button' ).filter( { hasText : 'New Group' } ).click(); // What: New Group Click. Why: The input opens from the dashed chip. How: This presses the "New Group" chip.
-
-			await curPagObj.getByLabel( 'New group name' ).waitFor(); // What: Input Wait. Why: The checks read the page once the input shows. How: This waits for the new group's name field.
-
-
-		}
+		widNum : 375
 
 
 	},
@@ -548,25 +1083,12 @@ const REA_STA_ARR : StaRcdTyp[] = [ // What: Reachable State Array. Why: A pop-u
 	{ // What: Picker Form Items Desktop State. Why: The picker form's second step holds its item fields in place of the details. How: This opens Pickers at 1,280px, opens the form, names the picker, and presses "Add Items".
 
 
+		actFun : opeIteFun,
 		fixBoo : true,
 		heiNum : 800,
 		ideStr : 'picker-form-items-desktop',
 		tabStr : 'picker',
-		widNum : 1280,
-
-		actFun : async ( curPagObj ) => { // What: Picker Form Items Desktop Action Function. Why: The state shows the form opened as its name says. How: This opens the form, types a name, presses "Add Items", and waits for the Items step to read as current.
-
-
-			await curPagObj.locator( '[data-element-name-hook~="picAddBut"]' ).first().click(); // What: Form Open Click. Why: The picker form opens from the add tab. How: This presses the first "Add New Picker" tab.
-
-			await curPagObj.getByPlaceholder( 'Daily Chore' ).fill( 'Audit Chore' ); // What: Name Fill Call. Why: The Items step opens only once the details are complete. How: This types a name.
-
-			await curPagObj.getByRole( 'button', { exact : true, name : 'Add Items' } ).click(); // What: Add Items Click. Why: The step opens from the Details footer. How: This presses "Add Items".
-
-			await curPagObj.locator( '[data-element-name-hook~="iteAddDiv"]' ).waitFor(); // What: Items Wait. Why: The checks read the page once the step shows. How: This waits for the step's add row.
-
-
-		}
+		widNum : 1280
 
 
 	},
@@ -574,25 +1096,12 @@ const REA_STA_ARR : StaRcdTyp[] = [ // What: Reachable State Array. Why: A pop-u
 	{ // What: Picker Form Items Phone State. Why: The picker form's second step holds its item fields in place of the details. How: This opens Pickers at 375px, opens the form, names the picker, and presses "Add Items".
 
 
+		actFun : opeIteFun,
 		fixBoo : true,
 		heiNum : 812,
 		ideStr : 'picker-form-items-phone',
 		tabStr : 'picker',
-		widNum : 375,
-
-		actFun : async ( curPagObj ) => { // What: Picker Form Items Phone Action Function. Why: The state shows the form opened as its name says. How: This opens the form, types a name, presses "Add Items", and waits for the Items step to read as current.
-
-
-			await curPagObj.locator( '[data-element-name-hook~="picAddBut"]' ).first().click(); // What: Form Open Click. Why: The picker form opens from the add tab. How: This presses the first "Add New Picker" tab.
-
-			await curPagObj.getByPlaceholder( 'Daily Chore' ).fill( 'Audit Chore' ); // What: Name Fill Call. Why: The Items step opens only once the details are complete. How: This types a name.
-
-			await curPagObj.getByRole( 'button', { exact : true, name : 'Add Items' } ).click(); // What: Add Items Click. Why: The step opens from the Details footer. How: This presses "Add Items".
-
-			await curPagObj.locator( '[data-element-name-hook~="iteAddDiv"]' ).waitFor(); // What: Items Wait. Why: The checks read the page once the step shows. How: This waits for the step's add row.
-
-
-		}
+		widNum : 375
 
 
 	},
@@ -609,7 +1118,7 @@ const REA_STA_ARR : StaRcdTyp[] = [ // What: Reachable State Array. Why: A pop-u
 		actFun : async ( curPagObj ) => { // What: Picker Form Conditional Desktop Action Function. Why: The state shows the form opened as its name says. How: This opens the form, turns the switch on, and waits for the rail.
 
 
-			await curPagObj.locator( '[data-element-name-hook~="picAddBut"]' ).first().click(); // What: Form Open Click. Why: The picker form opens from the add tab. How: This presses the first "Add New Picker" tab.
+					await opeForFun( curPagObj ); // What: Form Open Call. Why: The picker form opens from the add tab. How: This opens the form.
 
 			await curPagObj.getByRole( 'switch', { name : /conditional/i } ).first().click(); // What: Attach Switch Click. Why: The rail opens from the attach switch. How: This turns the first conditional switch on.
 
@@ -648,23 +1157,12 @@ const REA_STA_ARR : StaRcdTyp[] = [ // What: Reachable State Array. Why: A pop-u
 	{ // What: Group Name Editor Desktop State. Why: Today's group name field opens in place of the rename button once Edit Mode is on. How: This opens Today at 1,280px and turns Edit Mode on and presses the first group's rename button.
 
 
+		actFun : opeNamFun,
 		fixBoo : true,
 		heiNum : 800,
 		ideStr : 'group-name-editor-desktop',
 		tabStr : 'today',
-		widNum : 1280,
-
-		actFun : async ( curPagObj ) => { // What: Group Name Editor Desktop Action Function. Why: The state shows the field opened as its name says. How: This turns Edit Mode on, presses the first group's rename button, and waits for its name field.
-
-
-			await curPagObj.locator( '[data-element-name-hook~="ediRaiBut"], [data-element-name-hook~="fooEdiBut"]' ).filter( { visible : true } ).first().click(); // What: Edit Mode Click. Why: The rename buttons show only in Edit Mode. How: This presses whichever Edit Mode button is shown.
-
-			await curPagObj.locator( '[data-element-name-hook~="groNamBut"]' ).first().click(); // What: Rename Click. Why: The name field opens from the group's rename button. How: This presses the first one.
-
-			await curPagObj.locator( '[data-element-name-hook~="groNamInp"]' ).first().waitFor(); // What: Name Field Wait. Why: The checks read the page once the field shows. How: This waits for the group name field.
-
-
-		}
+		widNum : 1280
 
 
 	},
@@ -672,23 +1170,12 @@ const REA_STA_ARR : StaRcdTyp[] = [ // What: Reachable State Array. Why: A pop-u
 	{ // What: Group Name Editor Phone State. Why: Today's group name field opens in place of the rename button once Edit Mode is on. How: This opens Today at 375px and turns Edit Mode on and presses the first group's rename button.
 
 
+		actFun : opeNamFun,
 		fixBoo : true,
 		heiNum : 812,
 		ideStr : 'group-name-editor-phone',
 		tabStr : 'today',
-		widNum : 375,
-
-		actFun : async ( curPagObj ) => { // What: Group Name Editor Phone Action Function. Why: The state shows the field opened as its name says. How: This turns Edit Mode on, presses the first group's rename button, and waits for its name field.
-
-
-			await curPagObj.locator( '[data-element-name-hook~="ediRaiBut"], [data-element-name-hook~="fooEdiBut"]' ).filter( { visible : true } ).first().click(); // What: Edit Mode Click. Why: The rename buttons show only in Edit Mode. How: This presses whichever Edit Mode button is shown.
-
-			await curPagObj.locator( '[data-element-name-hook~="groNamBut"]' ).first().click(); // What: Rename Click. Why: The name field opens from the group's rename button. How: This presses the first one.
-
-			await curPagObj.locator( '[data-element-name-hook~="groNamInp"]' ).first().waitFor(); // What: Name Field Wait. Why: The checks read the page once the field shows. How: This waits for the group name field.
-
-
-		}
+		widNum : 375
 
 
 	},
@@ -696,28 +1183,12 @@ const REA_STA_ARR : StaRcdTyp[] = [ // What: Reachable State Array. Why: A pop-u
 	{ // What: Conditional Name Row Desktop State. Why: The Data tab's new conditional opens a row with its name field. How: This opens Data at 1,280px and presses "Add a conditional".
 
 
+		actFun : opeConFun,
 		fixBoo : true,
 		heiNum : 800,
 		ideStr : 'conditional-name-row-desktop',
 		tabStr : 'data',
-		widNum : 1280,
-
-		actFun : async ( curPagObj ) => { // What: Conditional Name Row Desktop Action Function. Why: The state shows the field opened as its name says. How: This presses "Add a conditional" and waits for the new row's name field.
-
-
-			const catSecLoc = curPagObj.locator( '[data-element-name-hook~="conCatSec"]' ); // What: Section Locator. Why: Every step works inside this one section's card. How: This finds it.
-
-
-			await opeCarFun( catSecLoc ); // What: Card Open Call. Why: A closed card hides its add button. How: This opens it when closed.
-
-
-
-			await catSecLoc.getByRole( 'button', { name : 'Add a conditional' } ).first().click(); // What: Add Click. Why: The new row opens from the Conditionals section's add button. How: This presses the first "Add a conditional" button.
-
-			await curPagObj.locator( '[data-element-name-hook~="rowNamInp"]' ).first().waitFor(); // What: Name Field Wait. Why: The checks read the page once the row shows. How: This waits for the new row's name field.
-
-
-		}
+		widNum : 1280
 
 
 	},
@@ -725,28 +1196,12 @@ const REA_STA_ARR : StaRcdTyp[] = [ // What: Reachable State Array. Why: A pop-u
 	{ // What: Conditional Name Row Phone State. Why: The Data tab's new conditional opens a row with its name field. How: This opens Data at 375px and presses "Add a conditional".
 
 
+		actFun : opeConFun,
 		fixBoo : true,
 		heiNum : 812,
 		ideStr : 'conditional-name-row-phone',
 		tabStr : 'data',
-		widNum : 375,
-
-		actFun : async ( curPagObj ) => { // What: Conditional Name Row Phone Action Function. Why: The state shows the field opened as its name says. How: This presses "Add a conditional" and waits for the new row's name field.
-
-
-			const catSecLoc = curPagObj.locator( '[data-element-name-hook~="conCatSec"]' ); // What: Section Locator. Why: Every step works inside this one section's card. How: This finds it.
-
-
-			await opeCarFun( catSecLoc ); // What: Card Open Call. Why: A closed card hides its add button. How: This opens it when closed.
-
-
-
-			await catSecLoc.getByRole( 'button', { name : 'Add a conditional' } ).first().click(); // What: Add Click. Why: The new row opens from the Conditionals section's add button. How: This presses the first "Add a conditional" button.
-
-			await curPagObj.locator( '[data-element-name-hook~="rowNamInp"]' ).first().waitFor(); // What: Name Field Wait. Why: The checks read the page once the row shows. How: This waits for the new row's name field.
-
-
-		}
+		widNum : 375
 
 
 	},
@@ -754,35 +1209,12 @@ const REA_STA_ARR : StaRcdTyp[] = [ // What: Reachable State Array. Why: A pop-u
 	{ // What: Reminder Name Row Desktop State. Why: The Data tab's new reminder opens a row with its name field. How: This opens Data at 1,280px and presses "New reminder".
 
 
+		actFun : opeRemFun,
 		fixBoo : true,
 		heiNum : 800,
 		ideStr : 'reminder-name-row-desktop',
 		tabStr : 'data',
-		widNum : 1280,
-
-		actFun : async ( curPagObj ) => { // What: Reminder Name Row Desktop Action Function. Why: The state shows the field opened as its name says. How: This presses "New reminder" and waits for the new row's name field.
-
-
-			const catSecLoc = curPagObj.locator( '[data-element-name-hook~="remCatSec"]' ); // What: Section Locator. Why: Every step works inside this one section's card. How: This finds it.
-
-
-			await opeCarFun( catSecLoc ); // What: Card Open Call. Why: A closed card hides its add button. How: This opens it when closed.
-
-
-
-			const iteTogLoc = catSecLoc.locator( '[data-element-name-hook~="catTogBut"]' ).filter( { hasText : 'Items' } ); // What: Items Toggle Locator. Why: The add button lives inside Items. How: This finds the toggle.
-
-
-			await opeDisFun( iteTogLoc ); // What: Items Open Call. Why: A closed section hides its add button. How: This opens Items when it reads closed.
-
-
-
-			await catSecLoc.getByRole( 'button', { name : 'New reminder' } ).first().click(); // What: Add Click. Why: The new row opens from the Reminders section's add button. How: This presses the first "New reminder" button.
-
-			await curPagObj.locator( '[data-element-name-hook~="rowNamInp"]' ).first().waitFor(); // What: Name Field Wait. Why: The checks read the page once the row shows. How: This waits for the new row's name field.
-
-
-		}
+		widNum : 1280
 
 
 	},
@@ -790,35 +1222,12 @@ const REA_STA_ARR : StaRcdTyp[] = [ // What: Reachable State Array. Why: A pop-u
 	{ // What: Reminder Name Row Phone State. Why: The Data tab's new reminder opens a row with its name field. How: This opens Data at 375px and presses "New reminder".
 
 
+		actFun : opeRemFun,
 		fixBoo : true,
 		heiNum : 812,
 		ideStr : 'reminder-name-row-phone',
 		tabStr : 'data',
-		widNum : 375,
-
-		actFun : async ( curPagObj ) => { // What: Reminder Name Row Phone Action Function. Why: The state shows the field opened as its name says. How: This presses "New reminder" and waits for the new row's name field.
-
-
-			const catSecLoc = curPagObj.locator( '[data-element-name-hook~="remCatSec"]' ); // What: Section Locator. Why: Every step works inside this one section's card. How: This finds it.
-
-
-			await opeCarFun( catSecLoc ); // What: Card Open Call. Why: A closed card hides its add button. How: This opens it when closed.
-
-
-
-			const iteTogLoc = catSecLoc.locator( '[data-element-name-hook~="catTogBut"]' ).filter( { hasText : 'Items' } ); // What: Items Toggle Locator. Why: The add button lives inside Items. How: This finds the toggle.
-
-
-			await opeDisFun( iteTogLoc ); // What: Items Open Call. Why: A closed section hides its add button. How: This opens Items when it reads closed.
-
-
-
-			await catSecLoc.getByRole( 'button', { name : 'New reminder' } ).first().click(); // What: Add Click. Why: The new row opens from the Reminders section's add button. How: This presses the first "New reminder" button.
-
-			await curPagObj.locator( '[data-element-name-hook~="rowNamInp"]' ).first().waitFor(); // What: Name Field Wait. Why: The checks read the page once the row shows. How: This waits for the new row's name field.
-
-
-		}
+		widNum : 375
 
 
 	},
@@ -868,92 +1277,52 @@ const REA_STA_ARR : StaRcdTyp[] = [ // What: Reachable State Array. Why: A pop-u
 	{ // What: Reset Confirm Desktop State. Why: Pressing "Reset all data" swaps the row's button for a "Reset" and "Cancel" confirm pair, a look of its own in the signed-out Settings tab. How: This opens Settings at 1,280px and presses the row's "Reset".
 
 
+		actFun : opeResFun,
 		fixBoo : true,
 		heiNum : 800,
 		ideStr : 'reset-confirm-desktop',
 		tabStr : 'settings',
-		widNum : 1280,
+		widNum : 1280
 
-		actFun : async ( curPagObj ) => { // What: Reset Confirm Desktop Action Function. Why: The state shows the confirm pair settled. How: This presses "Reset" in the reset row and waits for the pair's "Cancel" button.
-
-
-			await curPagObj.locator( '[data-element-name-hook~="resRowDiv"]' ).getByRole( 'button', { exact : true, name : 'Reset' } ).click(); // What: Reset Click Call. Why: Pressing "Reset" opens the confirm pair. How: This presses the row's "Reset" button.
-
-			await curPagObj.locator( '[data-element-name-hook~="resRowDiv"]' ).getByRole( 'button', { exact : true, name : 'Cancel' } ).waitFor(); // What: Cancel Wait. Why: The checks read the page once the pair shows. How: This waits for the pair's "Cancel" button.
-
-
-		}
 
 	},
 
 	{ // What: Reset Confirm Phone State. Why: Pressing "Reset all data" swaps the row's button for a "Reset" and "Cancel" confirm pair, a look of its own in the signed-out Settings tab. How: This opens Settings at 375px and presses the row's "Reset".
 
 
+		actFun : opeResFun,
 		fixBoo : true,
 		heiNum : 812,
 		ideStr : 'reset-confirm-phone',
 		tabStr : 'settings',
-		widNum : 375,
+		widNum : 375
 
-		actFun : async ( curPagObj ) => { // What: Reset Confirm Phone Action Function. Why: The state shows the confirm pair settled. How: This presses "Reset" in the reset row and waits for the pair's "Cancel" button.
-
-
-			await curPagObj.locator( '[data-element-name-hook~="resRowDiv"]' ).getByRole( 'button', { exact : true, name : 'Reset' } ).click(); // What: Reset Click Call. Why: Pressing "Reset" opens the confirm pair. How: This presses the row's "Reset" button.
-
-			await curPagObj.locator( '[data-element-name-hook~="resRowDiv"]' ).getByRole( 'button', { exact : true, name : 'Cancel' } ).waitFor(); // What: Cancel Wait. Why: The checks read the page once the pair shows. How: This waits for the pair's "Cancel" button.
-
-
-		}
 
 	},
 
 	{ // What: Import Confirm Desktop State. Why: Choosing a backup file swaps the import row's button for a confirm pair and a "replaces all data" warning, a look of its own in the signed-out Settings tab. How: This opens Settings at 1,280px, exports the page's own backup, and chooses it on the import row's file input.
 
 
+		actFun : opeImpFun,
 		fixBoo : true,
 		heiNum : 800,
 		ideStr : 'import-confirm-desktop',
 		tabStr : 'settings',
-		widNum : 1280,
+		widNum : 1280
 
-		actFun : async ( curPagObj ) => { // What: Import Confirm Desktop Action Function. Why: The state shows the import confirm row settled. How: This exports the backup, takes the downloaded file, sets it on the import row's file input, and waits for the replace warning and the focus move.
-
-
-			const [ dowFilObj ] = await Promise.all( [ curPagObj.waitForEvent( 'download' ), curPagObj.locator( '[data-element-name-hook~="expRowDiv"]' ).getByRole( 'button', { name : 'Export' } ).click() ] ); // What: Download File Object. Why: Export gives a real backup file to choose. How: This starts the export click and waits for the download together.
-
-			await curPagObj.locator( '[data-element-name-hook~="impRowDiv"] input[type="file"]' ).setInputFiles( await dowFilObj.path() ); // What: File Choice Call. Why: Import starts from a chosen file. How: This sets the downloaded backup on the input.
-
-			await curPagObj.locator( '#impConSpa' ).waitFor(); // What: Replace Warning Wait. Why: The checks read the page once the confirm row shows. How: This waits for the row's replace warning, the span the confirm pair describes.
-
-			await curPagObj.waitForFunction( () => document.activeElement?.getAttribute( 'aria-describedby' ) === 'impConSpa' ); // What: Confirm Focus Wait. Why: The page moves focus onto the confirm "Import" button a moment after the pair shows, and a keyboard walk begun before that would have its first Tab pulled back. How: This waits for focus to land on the button the warning describes.
-
-
-		}
 
 	},
 
 	{ // What: Import Confirm Phone State. Why: Choosing a backup file swaps the import row's button for a confirm pair and a "replaces all data" warning, a look of its own in the signed-out Settings tab. How: This opens Settings at 375px, exports the page's own backup, and chooses it on the import row's file input.
 
 
+		actFun : opeImpFun,
 		fixBoo : true,
 		heiNum : 812,
 		ideStr : 'import-confirm-phone',
 		tabStr : 'settings',
-		widNum : 375,
+		widNum : 375
 
-		actFun : async ( curPagObj ) => { // What: Import Confirm Phone Action Function. Why: The state shows the import confirm row settled. How: This exports the backup, takes the downloaded file, sets it on the import row's file input, and waits for the replace warning and the focus move.
-
-
-			const [ dowFilObj ] = await Promise.all( [ curPagObj.waitForEvent( 'download' ), curPagObj.locator( '[data-element-name-hook~="expRowDiv"]' ).getByRole( 'button', { name : 'Export' } ).click() ] ); // What: Download File Object. Why: Export gives a real backup file to choose. How: This starts the export click and waits for the download together.
-
-			await curPagObj.locator( '[data-element-name-hook~="impRowDiv"] input[type="file"]' ).setInputFiles( await dowFilObj.path() ); // What: File Choice Call. Why: Import starts from a chosen file. How: This sets the downloaded backup on the input.
-
-			await curPagObj.locator( '#impConSpa' ).waitFor(); // What: Replace Warning Wait. Why: The checks read the page once the confirm row shows. How: This waits for the row's replace warning, the span the confirm pair describes.
-
-			await curPagObj.waitForFunction( () => document.activeElement?.getAttribute( 'aria-describedby' ) === 'impConSpa' ); // What: Confirm Focus Wait. Why: The page moves focus onto the confirm "Import" button a moment after the pair shows, and a keyboard walk begun before that would have its first Tab pulled back. How: This waits for focus to land on the button the warning describes.
-
-
-		}
 
 	}
 
@@ -1120,164 +1489,6 @@ const STA_RCD_ARR : StaRcdTyp[] = [ // What: State Record Array. Why: The checks
 const ALL_STA_ARR = [ ...STA_RCD_ARR, ...EXT_STA_ARR, ...REA_STA_ARR ]; // What: All State Array. Why: Every shared state is checked, and so is each opened or reachable one, since each holds a look the plain tabs don't. How: This lists the shared states first, then the opened ones, then the reachable ones.
 
 // #endregion Constants
-
-
-
-// #region Helpers
-
-// #region opeLegFun
-
-/**
- * opeLegFun = Open Legal Function
- *
- * @summary
- * Sizes the viewport, opens a legal page, and waits until its fonts have
- * loaded and every animation and transition has finished, so no check reads
- * the page mid-load. Under the dev server the stylesheets arrive by script,
- * which sets their links' rings and colors easing in from unstyled, so the
- * wait matters there.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param curPagObj - Current Page Object: The page to open it in.
- * @param legPatStr - Legal Path String: The legal page's address.
- * @param vieWidNum - Viewport Width Number: The viewport width in CSS pixels.
- *
- * @returns A promise that settles once the page is open and still, with no
- *          value.
- *
- * @example
- * ```ts
- * opeLegFun(page, '/privacy', 375) // => Promise<void>
- * ```
- *
-*/
-
-async function opeLegFun ( curPagObj : Page, legPatStr : string, vieWidNum : number ) : Promise< void > {
-
-
-	await curPagObj.setViewportSize( { height : 800, width : vieWidNum } ); // What: Viewport Size Call. Why: Layouts change with width. How: This sizes the viewport before the page loads.
-
-	await curPagObj.goto( legPatStr ); // What: Page Open Call. Why: The checks read the page itself. How: This opens its address.
-
-
-	await curPagObj.evaluate( async () => { // What: Settle Wait Call. Why: Fonts and transitions still running would change what the checks read. How: This waits for the fonts, then for every running animation to finish.
-
-
-		await document.fonts.ready; // What: Fonts Ready Wait. Why: Text measured before its font loads takes a different size. How: This waits for every font the page uses.
-
-		await Promise.all( document.getAnimations().map( ( aniCurObj ) => aniCurObj.finished.catch( () => undefined ) ) ); // What: Animations Finished Wait. Why: A ring or color still easing in would be read halfway. How: This waits for every running animation and transition to finish, counting one cut short as finished, since a canceled animation rejects its promise.
-
-
-	} );
-
-
-}
-
-// #endregion opeLegFun
-
-
-
-// #region opeStaFun
-
-/**
- * opeStaFun = Open State Function
- *
- * @summary
- * Opens one state on a page and waits until it's settled: sizes the viewport,
- * loads the real-data backup on the suites' fixed day, switches to the state's
- * tab, and moves the Tab starting point back to the top of the page (or loads
- * an empty install on that day and waits for its welcome dialog), waits for
- * the web fonts and for the boot splash to leave, runs the state's action if
- * it has one, then waits until no finite animation is still running, so a
- * check never measures a card halfway through its entrance. An endless
- * animation (a looping boot or badge effect) can't settle, so it's left out of
- * the wait, and the wait fails the check after 5 seconds rather than hanging.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param curPagObj - Current Page Object: The page to open the state on.
- * @param staRcdObj - State Record Object: {@link StaRcdTyp}
- *
- * @returns A promise that settles once the state is open and settled, with no
- *          value.
- *
- * @example
- * ```ts
- * opeStaFun(page, staRcdObj) // => Promise<void>
- * ```
- *
-*/
-
-async function opeStaFun ( curPagObj : Page, staRcdObj : StaRcdTyp ) : Promise< void > {
-
-
-	// #region State Load
-
-	await curPagObj.setViewportSize( { height : staRcdObj.heiNum, width : staRcdObj.widNum } ); // What: Viewport Size Call. Why: The state's layout depends on its width. How: This sizes the page before it loads, so breakpoints apply from the first paint.
-
-
-	if ( staRcdObj.fixBoo ) { // What: Fixture Check. Why: Most states need real data, which opens on Today once the day's list is saved. How: This loads the backup and switches tabs.
-
-
-		await opeFixFun( curPagObj ); // What: Backup Open Call. Why: Real names and lists show real layouts. How: This loads the backup on the fixed day and waits for its list.
-
-		await selTabFun( curPagObj, staRcdObj.tabStr ); // What: Tab Switch Call. Why: The state shows one tab. How: This switches to it through the navigation.
-
-
-		await curPagObj.evaluate( () => { // What: Tab Start Reset Call. Why: Switching tabs clicks a button in the tab bar, which moves the browser's Tab starting point there, past the skip link and the bar's earlier buttons. How: This focuses the root element for a moment, which puts the starting point at the top of the page.
-
-
-			document.documentElement.tabIndex = -1; // What: Root Tab Index Set. Why: Only a focusable element can take focus from a script. How: This makes the root focusable without adding it to the Tab order.
-
-
-			document.documentElement.focus(); // What: Root Focus Call. Why: Focusing an element moves the Tab starting point to it. How: This focuses the root.
-
-			document.documentElement.removeAttribute( 'tabindex' ); // What: Root Tab Index Removal. Why: The root shouldn't stay focusable after the reset. How: This removes the attribute again.
-
-
-		} );
-
-
-	}
-
-	else { // What: Fresh Install Branch. Why: The welcome modal only shows on an empty install. How: This installs the clock and loads the app with nothing saved.
-
-
-		await insClcFun( curPagObj, '2026-10-05', 10 ); // What: Clock Install Call. Why: A fresh install should still open on the suites' fixed day. How: This installs the fake clock there.
-
-		await curPagObj.goto( '/' ); // What: App Load Call. Why: The empty install boots the app. How: This opens the app's root.
-
-		await curPagObj.getByRole( 'dialog' ).first().waitFor(); // What: Welcome Modal Wait. Why: The state is the modal. How: This waits for it to show.
-
-
-	}
-
-	// #endregion State Load
-
-
-
-	// #region Settling Waits
-
-	await curPagObj.evaluate( () => document.fonts.ready.then( () => undefined ) ); // What: Fonts Ready Wait. Why: Text measured before its web font loads would have the wrong size and wrapping. How: This waits until the page's fonts have finished loading.
-
-	await curPagObj.locator( '[data-element-name-hook~="booSplDiv"]' ).waitFor( { state : 'detached' } ); // What: Boot Splash Wait. Why: The splash fades out after the app mounts, and until it leaves it covers whatever is under it. How: This waits until it's gone from the page.
-
-
-	if ( staRcdObj.actFun ) await staRcdObj.actFun( curPagObj ); // What: State Action Call. Why: Some states need something opened first. How: This runs the state's action, if it has one.
-
-
-
-	await curPagObj.waitForFunction( () => document.getAnimations().every( ( aniCurObj ) => aniCurObj.playState !== 'running' || aniCurObj.effect?.getTiming().iterations === Infinity ), undefined, { timeout : 5000 } ); // What: Animations Settled Wait. Why: A check should see the state at rest, not mid-fade. How: This waits until every finite animation and transition has finished, failing after 5 seconds.
-
-	// #endregion Settling Waits
-
-
-}
-
-// #endregion opeStaFun
-
-// #endregion Helpers
 
 
 
