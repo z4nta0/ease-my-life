@@ -333,7 +333,7 @@
 /* #endregion lefNavDiv */
 
 
-.touNexBut { /* What: Tour Next Button. Why: Moving on is the step's main action. How: This styles a filled accent pill with white text, easing its hover fill and lift, press, and focus ring. */
+.touNexBut { /* What: Tour Next Button. Why: Moving on is the step's main action. How: This styles a filled accent pill with white text, easing its hover fill and lift, press, disabled dimming, and focus ring. */
 
 
 	background    : var( --acc-mai-col );                            /* Accent Main Color = oklch( 0.5 0.14 250 ) */
@@ -345,7 +345,7 @@
 	font-size     : var( --fon-siz-bas );                            /* Font Size Base = 11px */
 	font-weight   : 600;
 	padding       : var( --spa-ver-m02 ) var( --spa-hor-bas );       /* Spacing Vertical Base Minus 2 ~= 8.304px, Spacing Horizontal Base ~= 14.572px */
-	transition    : background var( --dur-tra-m01 ) var( --mot-sta-eas ), border-color var( --dur-tra-m01 ) var( --mot-sta-eas ), transform var( --dur-tra-bas ) var( --mot-dec-eas ), outline-offset var( --dur-tra-bas ) var( --mot-sta-eas ), outline-width var( --dur-tra-bas ) var( --mot-sta-eas ); /* Duration Transition Base Minus 1 ~= 119.2ms, Motion Standard Easing = ease, Duration Transition Base ~= 157.8ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
+	transition    : background var( --dur-tra-m01 ) var( --mot-sta-eas ), border-color var( --dur-tra-m01 ) var( --mot-sta-eas ), opacity var( --dur-tra-m01 ) var( --mot-sta-eas ), transform var( --dur-tra-bas ) var( --mot-dec-eas ), outline-offset var( --dur-tra-bas ) var( --mot-sta-eas ), outline-width var( --dur-tra-bas ) var( --mot-sta-eas ); /* Duration Transition Base Minus 1 ~= 119.2ms, Motion Standard Easing = ease, Duration Transition Base ~= 157.8ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
 
 
 }
