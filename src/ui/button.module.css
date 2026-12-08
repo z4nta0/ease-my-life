@@ -36,7 +36,7 @@
 
 
 }
-.butBasBut:active { /* What: Pressed Button Base Button. Why: A press should register before anything else happens. How: This presses it in slightly. */
+.butBasBut:where( :not( :disabled ) ):active { /* What: Pressed Button Base Button. Why: A press should register before anything else happens, and a disabled button takes no press. How: This presses an enabled button in slightly, with :where keeping the rule's specificity the same as :active alone. */
 
 
 	transform : scale( 0.97 ); /* What: Press Scale. Why: A press should register before anything else happens. How: This shrinks the control by 3%, a literal, since the only step within 10% is 1, which would undo the press. */
@@ -83,7 +83,7 @@
 
 
 }
-.butBasBut--primary:hover { /* What: Hovered Button Base Button Primary. Why: The main action should respond to the pointer. How: This lightens its fill slightly. */
+.butBasBut--primary:where( :not( :disabled ) ):hover { /* What: Hovered Button Base Button Primary. Why: The main action should respond to the pointer. How: This lightens its fill slightly on an enabled button only, since a disabled one takes no hover, and :where keeps the rule's specificity the same as :hover alone. */
 
 
 	background : oklch( from var( --tex-mai-col ) calc( l + 0.06 ) c h ); /* Text Main Color = oklch( 0.17 0.012 250 ) */
@@ -97,7 +97,7 @@
 
 
 }
-.butBasBut--ghost:hover { /* What: Hovered Button Base Button Ghost. Why: A quiet button still needs to respond to the pointer. How: This gives it a surface fill and the full text color. */
+.butBasBut--ghost:where( :not( :disabled ) ):hover { /* What: Hovered Button Base Button Ghost. Why: A quiet button still needs to respond to the pointer. How: This gives it a surface fill and the full text color on an enabled button only, since a disabled one takes no hover, and :where keeps the rule's specificity the same as :hover alone. */
 
 
 	background : var( --bac-sur-col ); /* Background Surface Color = oklch( 0.975 0.004 240 ) */
@@ -115,7 +115,7 @@
 
 
 }
-.butBasBut--danger:hover { /* What: Hovered Button Base Button Danger. Why: The destructive action should respond to the pointer. How: This gives it a faint red fill. */
+.butBasBut--danger:where( :not( :disabled ) ):hover { /* What: Hovered Button Base Button Danger. Why: The destructive action should respond to the pointer. How: This gives it a faint red fill on an enabled button only, since a disabled one takes no hover, and :where keeps the rule's specificity the same as :hover alone. */
 
 
 	background : var( --err-tin-col ); /* Error Tint Color = oklch( 0.955 0.02 25 ) */
@@ -131,7 +131,7 @@
 
 
 }
-.butBasBut--secondary:hover { /* What: Hovered Button Base Button Secondary. Why: An outlined button should respond to the pointer. How: This darkens its border to the muted color. */
+.butBasBut--secondary:where( :not( :disabled ) ):hover { /* What: Hovered Button Base Button Secondary. Why: An outlined button should respond to the pointer. How: This darkens its border to the muted color on an enabled button only, since a disabled one takes no hover, and :where keeps the rule's specificity the same as :hover alone. */
 
 
 	border-color : var( --tex-mut-col ); /* Text Muted Color = oklch( 0.5 0.012 250 ) */
