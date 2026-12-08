@@ -222,6 +222,72 @@ function chaValFun ( proNamStr : string, froValStr : string, tarValStr : string 
 
 
 
+// #region chaProFun
+
+/**
+ * chaProFun = Change Problems Function
+ *
+ * @summary
+ * The comparison the snap and motion probes share: walks two snapshots of the
+ * same element, taken before and after a change, and finds each probed
+ * property that changed on the element or anything inside it while the later
+ * snapshot's duration for it passes the given test. A property that does so on
+ * several inner elements is one problem, naming the first part it did so on.
+ * Each problem is worded by the message function it's given.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param froRcdArr - From Record Array: The snapshot before the change.
+ * @param tarRcdArr - Target Record Array: The snapshot after the change.
+ * @param proNamArr - Property Name Array: The probed property names, in the
+ *                    snapshots' order.
+ * @param durChkFun - Duration Check Function: Tells whether a later duration
+ *                    makes a changed property a problem.
+ * @param mesFun    - Message Function: Words one problem from the property's
+ *                    name and the label of the part it first changed on.
+ *
+ * @returns One problem per changed property that fails the duration test.
+ *
+ * @example
+ * ```ts
+ * chaProFun(froSnaArr, tarSnaArr, CON_PRO_ARR, (durNum) => durNum <= 0.5,
+ *   (proNamStr) => `snaps its ${ proNamStr }`) // => []
+ * ```
+ *
+*/
+
+function chaProFun ( froRcdArr : SnaRcdTyp[], tarRcdArr : SnaRcdTyp[], proNamArr : string[], durChkFun : ( durNum : number ) => boolean, mesFun : ( proNamStr : string, parLabStr : string ) => string ) : string[] {
+
+
+	const chaNamMap = new Map< string, string >(); // What: Changed Name Map. Why: A property that changes on several inner elements is one problem, named by the first part it changed on. How: This maps each problem property's name to that part's label.
+
+
+	for ( const [ rcdIndNum, tarCurObj ] of tarRcdArr.entries() ) { // What: Record Compare Loop. Why: Every element of the snapshot has to handle its own probed changes. How: This compares each later record with the earlier one in its place.
+
+
+		const froCurObj = froRcdArr[ rcdIndNum ]; // What: From Current Object. Why: The change is read against the same element's earlier record. How: This finds it by place.
+
+
+		if ( !froCurObj ) continue; // What: Missing Record Guard. Why: An element that appeared with the change has nothing to compare with. How: This skips it.
+
+
+
+		for ( const [ proIndNum, proNamStr ] of proNamArr.entries() ) if ( chaValFun( proNamStr, froCurObj.valArr[ proIndNum ], tarCurObj.valArr[ proIndNum ] ) && durChkFun( tarCurObj.durArr[ proIndNum ] ) && !chaNamMap.has( proNamStr ) ) chaNamMap.set( proNamStr, tarCurObj.labStr ); // What: Property Compare Loop. Why: A property whose value changed and whose later duration fails the test is a problem. How: This records each one with the label of the first part it changed on.
+
+
+	}
+
+
+
+	return [ ...chaNamMap ].map( ( [ proNamStr, parLabStr ] ) => mesFun( proNamStr, parLabStr ) ); // What: Change Problems Return. Why: Each problem should be worded by the probe that asked. How: This turns each name and part label into a message.
+
+
+}
+
+// #endregion chaProFun
+
+
+
 // #region cliBloFun
 
 /**
@@ -306,27 +372,7 @@ function cliBloFun () : void {
 function movProFun ( froRcdArr : SnaRcdTyp[], tarRcdArr : SnaRcdTyp[], proNamArr : string[], desLabStr : string, staNamStr : string ) : string[] {
 
 
-	const movNamMap = new Map< string, string >(); // What: Moving Name Map. Why: A property that eases on several inner elements is one problem, named by the first part it eased on. How: This maps each eased property's name to that part's label.
-
-
-	for ( const [ rcdIndNum, tarCurObj ] of tarRcdArr.entries() ) { // What: Record Compare Loop. Why: Every element of the snapshot has to switch its changes at once. How: This compares each later record with the earlier one in its place.
-
-
-		const froCurObj = froRcdArr[ rcdIndNum ]; // What: From Current Object. Why: The change is read against the same element's earlier record. How: This finds it by place.
-
-
-		if ( !froCurObj ) continue; // What: Missing Record Guard. Why: An element that appeared with the change has nothing to compare with. How: This skips it.
-
-
-
-		for ( const [ proIndNum, proNamStr ] of proNamArr.entries() ) if ( chaValFun( proNamStr, froCurObj.valArr[ proIndNum ], tarCurObj.valArr[ proIndNum ] ) && tarCurObj.durArr[ proIndNum ] > MIN_DUR_NUM && !movNamMap.has( proNamStr ) ) movNamMap.set( proNamStr, tarCurObj.labStr ); // What: Property Compare Loop. Why: Under reduced motion a change should switch rather than ease. How: This records each one whose value changed while its later duration runs longer than the minimum, with the label of the first part it eased on.
-
-
-	}
-
-
-
-	return [ ...movNamMap ].map( ( [ proNamStr, parLabStr ] ) => `${ desLabStr } eases its ${ proNamStr }${ parLabStr ? ` on its ${ parLabStr }` : '' } ${ staNamStr } under reduced motion` ); // What: Motion Problems Return. Why: Each eased property should be reported plainly, with the part it eased on when that's inside the control. How: This turns each name into a problem line.
+	return chaProFun( froRcdArr, tarRcdArr, proNamArr, ( durNum ) => durNum > MIN_DUR_NUM, ( proNamStr, parLabStr ) => `${ desLabStr } eases its ${ proNamStr }${ parLabStr ? ` on its ${ parLabStr }` : '' } ${ staNamStr } under reduced motion` ); // What: Motion Problems Return. Why: Each eased property should be reported plainly, with the part it eased on when that's inside the control. How: This has chaProFun find each changed property and words each as a problem line.
 
 
 }
@@ -584,27 +630,7 @@ function snaEleFun ( eleCurEle : Element, proNamArr : string[] ) : SnaRcdTyp[] {
 function snaProFun ( froRcdArr : SnaRcdTyp[], tarRcdArr : SnaRcdTyp[], proNamArr : string[], desLabStr : string, staNamStr : string ) : string[] {
 
 
-	const snaNamMap = new Map< string, string >(); // What: Snapped Name Map. Why: A property that snaps on several inner elements is one problem, named by the first part it snapped on. How: This maps each snapped property's name to that part's label.
-
-
-	for ( const [ rcdIndNum, tarCurObj ] of tarRcdArr.entries() ) { // What: Record Compare Loop. Why: Every element of the snapshot has to ease its own probed changes. How: This compares each later record with the earlier one in its place.
-
-
-		const froCurObj = froRcdArr[ rcdIndNum ]; // What: From Current Object. Why: The change is read against the same element's earlier record. How: This finds it by place.
-
-
-		if ( !froCurObj ) continue; // What: Missing Record Guard. Why: An element that appeared with the change has nothing to compare with. How: This skips it.
-
-
-
-		for ( const [ proIndNum, proNamStr ] of proNamArr.entries() ) if ( chaValFun( proNamStr, froCurObj.valArr[ proIndNum ], tarCurObj.valArr[ proIndNum ] ) && tarCurObj.durArr[ proIndNum ] <= MIN_DUR_NUM && !snaNamMap.has( proNamStr ) ) snaNamMap.set( proNamStr, tarCurObj.labStr ); // What: Property Compare Loop. Why: A property that changed with nothing to ease it snaps. How: This records each one whose value changed while its later duration is no longer than the minimum, with the label of the first part it snapped on.
-
-
-	}
-
-
-
-	return [ ...snaNamMap ].map( ( [ proNamStr, parLabStr ] ) => `${ desLabStr } snaps its ${ proNamStr }${ parLabStr ? ` on its ${ parLabStr }` : '' } ${ staNamStr }` ); // What: Snap Problems Return. Why: Each snapped property should be reported plainly, with the part it snapped on when that's inside the control. How: This turns each name into a problem line.
+	return chaProFun( froRcdArr, tarRcdArr, proNamArr, ( durNum ) => durNum <= MIN_DUR_NUM, ( proNamStr, parLabStr ) => `${ desLabStr } snaps its ${ proNamStr }${ parLabStr ? ` on its ${ parLabStr }` : '' } ${ staNamStr }` ); // What: Snap Problems Return. Why: Each snapped property should be reported plainly, with the part it snapped on when that's inside the control. How: This has chaProFun find each changed property and words each as a problem line.
 
 
 }
