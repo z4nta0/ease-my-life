@@ -479,6 +479,146 @@ test( 'a saved Data tab conditional is announced through the shared live region'
 
 } );
 
+test( 'a deleted Data tab item is announced through the shared live region', async ( { page : curPagObj } ) => { // What: Item Deleted Test. Why: A confirmed delete removes the row with the focused "Delete", so the result has to be announced. How: This opens the first picker card's first item row, confirms its delete from the keyboard, and checks the shared region holds the note.
+
+
+	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The Data tab needs the app loaded with data. How: This loads the backup and opens the app.
+
+	await selTabFun( curPagObj, 'data' ); // What: Data Tab Call. Why: The Items live there. How: This switches to the tab.
+
+	const picLoc = curPagObj.locator( '[data-element-name-hook~="datCatSec"][data-picker-row-identifier]' ).first(); // What: Picker Locator. Why: Every step works inside one picker's own card. How: This finds the first picker card.
+
+
+	await picLoc.locator( '[data-element-name-hook~="catHeaBut"]' ).click(); // What: Card Open Call. Why: The card's disclosures sit inside it once it's open. How: This presses the card's header.
+
+
+	const iteTogLoc = picLoc.locator( '[data-element-name-hook~="catTogBut"]' ).filter( { hasText : 'Items' } ); // What: Items Toggle Locator. Why: The item rows live inside Items. How: This finds the toggle.
+
+
+	if ( await iteTogLoc.getAttribute( 'aria-expanded' ) !== 'true' ) await iteTogLoc.click(); // What: Items Open Guard. Why: A closed section hides its rows. How: This opens Items when it reads closed.
+
+
+
+	await picLoc.locator( '[data-element-name-hook~="lisRowBut"]' ).first().click(); // What: Row Open Call. Why: The editor holds the delete. How: This opens the first item's row.
+
+
+	const delButLoc = picLoc.locator( '[data-element-name-hook~="ediFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Delete' } ); // What: Delete Locator. Why: The footer's "Delete" opens the confirm, whose own "Delete" removes the item. How: This finds the button.
+
+
+	await delButLoc.focus();                   // What: Delete Focus Call. Why: A keyboard user reaches the button by Tab. How: This focuses it.
+	await curPagObj.keyboard.press( 'Enter' ); // What: Delete Press Call. Why: The confirm opens from the button. How: This presses Enter on it.
+
+	await delButLoc.focus();                   // What: Confirm Focus Call. Why: The confirm's own "Delete" sits where the footer's did. How: This focuses it.
+	await curPagObj.keyboard.press( 'Enter' ); // What: Confirm Press Call. Why: This is the confirmed delete. How: This presses Enter on it.
+
+	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Item deleted.' ); // What: Deleted Announcement Assertion. Why: A screen-reader user must hear the delete worked. How: This checks the shared region holds the note.
+
+
+} );
+
+
+
+test( 'a deleted Data tab conditional is announced through the shared live region', async ( { page : curPagObj } ) => { // What: Conditional Deleted Test. Why: A confirmed delete removes the row with the focused "Delete", so the result has to be announced. How: This opens the first conditional's row, confirms its delete from the keyboard, and checks the shared region holds the note.
+
+
+	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The Data tab needs the app loaded with data. How: This loads the backup and opens the app.
+
+	await selTabFun( curPagObj, 'data' ); // What: Data Tab Call. Why: The Conditionals section lives there. How: This switches to the tab.
+
+	const conSecLoc = curPagObj.locator( '[data-element-name-hook~="conCatSec"]' ); // What: Conditional Section Locator. Why: Every step works inside the Conditionals card. How: This finds it.
+
+
+	const heaButLoc = conSecLoc.locator( '[data-element-name-hook~="catHeaBut"]' ).first(); // What: Header Button Locator. Why: The header opens the card. How: This finds it.
+
+
+	if ( await heaButLoc.getAttribute( 'aria-expanded' ) !== 'true' ) await heaButLoc.click(); // What: Card Open Guard. Why: A closed card hides its rows. How: This opens it when closed.
+
+
+
+	await conSecLoc.locator( '[data-element-name-hook~="lisRowBut"]' ).first().click(); // What: Row Open Call. Why: The editor holds the delete. How: This opens the first conditional's row.
+
+
+	const delButLoc = conSecLoc.locator( '[data-element-name-hook~="conFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Delete' } ); // What: Delete Locator. Why: The footer's "Delete" opens the confirm, whose own "Delete" removes the conditional. How: This finds the button.
+
+
+	await delButLoc.focus();                   // What: Delete Focus Call. Why: A keyboard user reaches the button by Tab. How: This focuses it.
+	await curPagObj.keyboard.press( 'Enter' ); // What: Delete Press Call. Why: The confirm opens from the button. How: This presses Enter on it.
+
+	await delButLoc.focus();                   // What: Confirm Focus Call. Why: The confirm's own "Delete" sits where the footer's did. How: This focuses it.
+	await curPagObj.keyboard.press( 'Enter' ); // What: Confirm Press Call. Why: This is the confirmed delete. How: This presses Enter on it.
+
+	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Conditional deleted.' ); // What: Deleted Announcement Assertion. Why: A screen-reader user must hear the delete worked. How: This checks the shared region holds the note.
+
+
+} );
+
+
+
+test( 'a saved Data tab reminders Controls matrix is announced through the shared live region', async ( { page : curPagObj } ) => { // What: Reminders Settings Saved Test. Why: "Save" closes the Controls body with the focused button, so the result has to be announced. How: This opens the Reminders card's Controls and presses its "Save", then checks the shared region.
+
+
+	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The Data tab needs the app loaded with data. How: This loads the backup and opens the app.
+
+	await selTabFun( curPagObj, 'data' ); // What: Data Tab Call. Why: The Reminders section lives there. How: This switches to the tab.
+
+	const remSecLoc = curPagObj.locator( '[data-element-name-hook~="remCatSec"]' ); // What: Reminder Section Locator. Why: Every step works inside the Reminders card. How: This finds it.
+
+
+	const heaButLoc = remSecLoc.locator( '[data-element-name-hook~="catHeaBut"]' ).first(); // What: Header Button Locator. Why: The header opens the card. How: This finds it.
+
+
+	if ( await heaButLoc.getAttribute( 'aria-expanded' ) !== 'true' ) await heaButLoc.click(); // What: Card Open Guard. Why: A closed card hides its Controls. How: This opens it when closed.
+
+
+
+	const conTogLoc = remSecLoc.locator( '[data-element-name-hook~="catTogBut"]' ).filter( { hasText : 'Controls' } ); // What: Controls Toggle Locator. Why: The matrix and its "Save" live inside Controls. How: This finds the toggle.
+
+
+	if ( await conTogLoc.getAttribute( 'aria-expanded' ) !== 'true' ) await conTogLoc.click(); // What: Controls Open Guard. Why: A closed section hides the matrix. How: This opens Controls when it reads closed.
+
+
+
+	await remSecLoc.getByRole( 'button', { exact : true, name : 'Save' } ).click(); // What: Save Click Call. Why: This is the commit under test. How: This presses the matrix's "Save".
+
+	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Reminders settings saved.' ); // What: Saved Announcement Assertion. Why: A screen-reader user must hear the save worked. How: This checks the shared region holds the note.
+
+
+} );
+
+
+
+test( 'a skipped Today reminder is announced through the shared live region', async ( { page : curPagObj } ) => { // What: Reminder Skipped Test. Why: A confirmed skip removes the card with the focused "Skip", so the result has to be announced. How: This adds a reminder, confirms its skip from the keyboard, and checks the shared region holds the note.
+
+
+	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The Reminders list lives on the Today tab, which opens first. How: This loads the backup and opens the app.
+
+
+	await curPagObj.locator( '[data-element-name-hook~="remAddBut"]' ).click(); // What: Add Open Call. Why: The quick-add form opens from the Reminders header. How: This presses its add button.
+
+	await curPagObj.locator( '[data-element-name-hook~="addNamInp"]' ).fill( 'Skipped Reminder' ); // What: Name Fill Call. Why: A reminder needs a name to save. How: This types one.
+
+	await curPagObj.locator( '[data-element-name-hook~="remSavBut"]' ).click(); // What: Add Save Call. Why: The card appears once the reminder is added. How: This saves it.
+
+
+	const carLoc = curPagObj.locator( '[data-element-name-hook~="remCarArt"]:not( [data-element-name-hook~="tutCarArt"] )' ).filter( { has : curPagObj.getByRole( 'button', { name : /Skipped Reminder/ } ) } ); // What: Card Locator. Why: The skip works on the new reminder's own card. How: This finds the real reminder card whose check button names it.
+
+
+	await carLoc.getByRole( 'button', { name : 'Skip reminder' } ).click(); // What: Skip Open Call. Why: "Skip reminder" opens the confirm. How: This presses it.
+
+
+	const conButLoc = curPagObj.getByRole( 'button', { exact : true, name : 'Confirm' } ); // What: Confirm Locator. Why: The confirm sits below the card, outside it, and its "Confirm" is the skip itself. How: This finds the only such button.
+
+
+	await conButLoc.focus();                   // What: Confirm Focus Call. Why: A keyboard user reaches the button by Tab. How: This focuses it.
+	await curPagObj.keyboard.press( 'Enter' ); // What: Confirm Press Call. Why: This is the confirmed skip. How: This presses Enter on it.
+
+	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Reminder skipped.' ); // What: Skipped Announcement Assertion. Why: A screen-reader user must hear the skip worked. How: This checks the shared region holds the note.
+
+
+} );
+
+
+
 for ( const ansStr of [ 'granted', 'denied' ] ) { // What: Notification Answer Loop. Why: A grant and a block have their own announcements. How: This declares one test per answer.
 
 

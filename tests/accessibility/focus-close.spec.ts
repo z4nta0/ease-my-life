@@ -372,6 +372,145 @@ test( 'deleting a Today reminder announces it and focuses a neighboring check bu
 
 
 
+test( 'deleting a Data tab item announces it and focuses the next row', async ( { page : curPagObj } ) => { // What: Item Delete Focus Test. Why: A confirmed delete removed the focused "Delete" with its row, and focus must not fall to the page. How: This confirms a delete on a picker card's first item and checks the announcement and that the next row's header button holds focus.
+
+
+	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The Data tab needs real pickers. How: This loads the backup and opens the app.
+
+	await selTabFun( curPagObj, 'data' ); // What: Data Tab Call. Why: The Items live there. How: This switches to the tab.
+
+	const picLoc = curPagObj.locator( '[data-element-name-hook~="datCatSec"][data-picker-row-identifier]' ).first(); // What: Picker Locator. Why: Every step works inside one picker's own card. How: This finds the first picker card.
+
+	await picLoc.locator( '[data-element-name-hook~="catHeaBut"]' ).click(); // What: Card Open Call. Why: The card's disclosures sit inside it once it's open. How: This presses the card's header.
+
+
+	const iteTogLoc = picLoc.locator( '[data-element-name-hook~="catTogBut"]' ).filter( { hasText : 'Items' } ); // What: Items Toggle Locator. Why: The item rows live inside Items. How: This finds the toggle.
+
+
+	if ( await iteTogLoc.getAttribute( 'aria-expanded' ) !== 'true' ) await iteTogLoc.click(); // What: Items Open Guard. Why: A closed section hides its rows. How: This opens Items when it reads closed.
+
+
+
+	const rowLoc = picLoc.locator( '[data-element-name-hook~="lisRowBut"]' ); // What: Row Button Locator. Why: The next row is whichever row follows the deleted one. How: This finds every item row's header button in the card.
+
+
+	await expect( rowLoc.nth( 1 ) ).toBeVisible(); // What: Next Row Assertion. Why: Focus can only land on a next row if the card holds a second one. How: This checks the second row is there.
+
+
+	await rowLoc.first().click(); // What: Row Open Call. Why: The editor holds the delete. How: This opens the first item's row.
+
+
+	const delButLoc = picLoc.locator( '[data-element-name-hook~="ediFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Delete' } ); // What: Delete Locator. Why: The footer's "Delete" opens the confirm, whose own "Delete" removes the item. How: This finds the button.
+
+
+	await delButLoc.focus();                   // What: Delete Focus Call. Why: A keyboard user reaches the button by Tab. How: This focuses it.
+	await curPagObj.keyboard.press( 'Enter' ); // What: Delete Press Call. Why: The confirm opens from the button. How: This presses Enter on it.
+
+	await delButLoc.focus();                   // What: Confirm Focus Call. Why: The confirm's own "Delete" sits where the footer's did. How: This focuses it.
+	await curPagObj.keyboard.press( 'Enter' ); // What: Confirm Press Call. Why: This is the confirmed delete. How: This presses Enter on it.
+
+	await expect( curPagObj.locator( '.livRegDiv' ) ).toHaveText( 'Item deleted.' );                           // What: Deleted Announcement Assertion. Why: A screen-reader user must hear the delete worked. How: This checks the shared live region.
+	await expect( rowLoc.first() ).toBeFocused(); // What: Next Row Focus Assertion. Why: The deleted row left the page, so focus lands on the next row's header button, which is now the first. How: This checks that button holds it.
+
+
+} );
+
+
+
+test( 'deleting a Data tab conditional announces it and focuses the next row', async ( { page : curPagObj } ) => { // What: Conditional Delete Focus Test. Why: A confirmed delete removed the focused "Delete" with its row, and focus must not fall to the page. How: This confirms a delete on the first conditional and checks the announcement and that the next row's header button holds focus.
+
+
+	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The Data tab needs real conditionals. How: This loads the backup and opens the app.
+
+	await selTabFun( curPagObj, 'data' ); // What: Data Tab Call. Why: The Conditionals live there. How: This switches to the tab.
+
+	const conSecLoc = curPagObj.locator( '[data-element-name-hook~="conCatSec"]' ); // What: Conditional Section Locator. Why: Every step works inside the Conditionals card. How: This finds it.
+
+
+	const heaButLoc = conSecLoc.locator( '[data-element-name-hook~="catHeaBut"]' ).first(); // What: Header Button Locator. Why: The header opens the card. How: This finds it.
+
+
+	if ( await heaButLoc.getAttribute( 'aria-expanded' ) !== 'true' ) await heaButLoc.click(); // What: Card Open Guard. Why: A closed card hides its rows. How: This opens it when closed.
+
+
+
+	const rowLoc = conSecLoc.locator( '[data-element-name-hook~="lisRowBut"]' ); // What: Row Button Locator. Why: The next row is whichever row follows the deleted one. How: This finds every conditional row's header button.
+
+
+	await expect( rowLoc.nth( 1 ) ).toBeVisible(); // What: Next Row Assertion. Why: Focus can only land on a next row if the section holds a second one. How: This checks the second row is there.
+
+
+	await rowLoc.first().click(); // What: Row Open Call. Why: The editor holds the delete. How: This opens the first conditional's row.
+
+
+	const delButLoc = conSecLoc.locator( '[data-element-name-hook~="conFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Delete' } ); // What: Delete Locator. Why: The footer's "Delete" opens the confirm, whose own "Delete" removes the conditional. How: This finds the button.
+
+
+	await delButLoc.focus();                   // What: Delete Focus Call. Why: A keyboard user reaches the button by Tab. How: This focuses it.
+	await curPagObj.keyboard.press( 'Enter' ); // What: Delete Press Call. Why: The confirm opens from the button. How: This presses Enter on it.
+
+	await delButLoc.focus();                   // What: Confirm Focus Call. Why: The confirm's own "Delete" sits where the footer's did. How: This focuses it.
+	await curPagObj.keyboard.press( 'Enter' ); // What: Confirm Press Call. Why: This is the confirmed delete. How: This presses Enter on it.
+
+	await expect( curPagObj.locator( '.livRegDiv' ) ).toHaveText( 'Conditional deleted.' );                              // What: Deleted Announcement Assertion. Why: A screen-reader user must hear the delete worked. How: This checks the shared live region.
+	await expect( rowLoc.first() ).toBeFocused(); // What: Next Row Focus Assertion. Why: The deleted row left the page, so focus lands on the next row's header button, which is now the first. How: This checks that button holds it.
+
+
+} );
+
+
+
+test( 'skipping a Today reminder announces it and focuses a neighboring check button', async ( { page : curPagObj } ) => { // What: Reminder Skip Test. Why: A confirmed skip removed the focused "Confirm" with its card, and focus must not fall to the page. How: This adds two reminders, skips one from the keyboard, and checks the announcement and that a neighbor's check button holds focus.
+
+
+	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The Reminders list lives on the Today tab, which opens first. How: This loads the backup and opens the app.
+
+
+
+	// #region Reminder Add Steps
+
+	for ( const namStr of [ 'Focus Skip A', 'Focus Skip B' ] ) { // What: Reminder Add Loop. Why: A skipped card needs a neighbor on at least one side. How: This adds each reminder through the quick-add form.
+
+
+		await curPagObj.locator( '[data-element-name-hook~="remAddBut"]' ).click(); // What: Add Open Call. Why: The quick-add form opens from the Reminders header. How: This presses its add button.
+
+		await curPagObj.locator( '[data-element-name-hook~="addNamInp"]' ).fill( namStr ); // What: Name Fill Call. Why: A reminder needs a name to save. How: This types one.
+
+		await curPagObj.locator( '[data-element-name-hook~="remSavBut"]' ).click(); // What: Add Save Call. Why: The card appears once the reminder is added. How: This saves it.
+
+
+	}
+
+	// #endregion Reminder Add Steps
+
+
+
+	const allCarLoc = curPagObj.locator( '[data-element-name-hook~="remCarArt"]:not( [data-element-name-hook~="tutCarArt"] )' ); // What: Due Card Locator. Why: The neighbor is whichever due card follows or precedes the skipped one. How: This finds every real reminder card in page order.
+
+	const namArr = await allCarLoc.evaluateAll( ( eleArr ) => eleArr.map( ( eleCur ) => eleCur.querySelector( '[data-element-name-hook~="carCheBut"]' )?.getAttribute( 'aria-label' ) ?? '' ) ); // What: Check Label Array. Why: Each card's check button is named for its reminder, which finds it again after the skip. How: This reads every card's check button label in page order.
+
+	const skiIndNum = namArr.findIndex( ( labStr ) => labStr.includes( 'Focus Skip A' ) ); // What: Skip Index Number. Why: The neighbor is counted from the skipped card's place. How: This finds the first new reminder's card.
+
+	const neiLabStr = namArr[ skiIndNum + 1 ] ?? namArr[ skiIndNum - 1 ]; // What: Neighbor Label String. Why: Focus goes to the next card's check button, else the previous one's. How: This reads the label after the skipped card's, else the one before.
+
+
+	await allCarLoc.nth( skiIndNum ).getByRole( 'button', { name : 'Skip reminder' } ).click(); // What: Skip Open Call. Why: "Skip reminder" opens the confirm. How: This presses the card's button.
+
+
+	const conButLoc = curPagObj.getByRole( 'button', { exact : true, name : 'Confirm' } ); // What: Confirm Locator. Why: The confirm sits below the card, outside it, and its "Confirm" is the skip itself. How: This finds the only such button.
+
+
+	await conButLoc.focus();                   // What: Confirm Focus Call. Why: A keyboard user reaches the button by Tab. How: This focuses it.
+	await curPagObj.keyboard.press( 'Enter' ); // What: Confirm Press Call. Why: This is the confirmed skip. How: This presses Enter on it.
+
+	await expect( curPagObj.locator( '.livRegDiv' ) ).toHaveText( 'Reminder skipped.' );                  // What: Skipped Announcement Assertion. Why: A screen-reader user must hear the skip worked. How: This checks the shared live region.
+	await expect( curPagObj.getByRole( 'button', { exact : true, name : neiLabStr } ) ).toBeFocused(); // What: Neighbor Focus Assertion. Why: The skipped card left the page, so focus lands on a neighboring card's check button. How: This checks that button holds focus.
+
+
+} );
+
+
+
 test( 'closing the Privacy or Terms window hands focus back to its "View" button', async ( { page : curPagObj } ) => { // What: Legal Window Close Test. Why: The window unmounts with its focused control, and focus must not fall to the page. How: This opens each document, closes one with Escape and one with "Close", and checks its "View" button holds focus.
 
 
