@@ -31,7 +31,7 @@
 	font-family  : 'Geist';
 	font-style   : normal;
 	font-weight  : 100 900;
-	src          : url( '../assets/fonts/Geist-VariableFont_wght.woff2' ) format( 'woff2' );
+	src          : url( '../assets/fonts/geist-variable-font-wght.woff2' ) format( 'woff2' );
 
 
 }
@@ -43,7 +43,7 @@
 	font-family  : 'Geist Mono';
 	font-style   : normal;
 	font-weight  : 100 900;
-	src          : url( '../assets/fonts/GeistMono-VariableFont_wght.woff2' ) format( 'woff2' );
+	src          : url( '../assets/fonts/geist-mono-variable-font-wght.woff2' ) format( 'woff2' );
 
 
 }
@@ -55,7 +55,7 @@
 	font-family  : 'Quicksand';
 	font-style   : normal;
 	font-weight  : 300 700;
-	src          : url( '../assets/fonts/Quicksand-VariableFont_wght.woff2' ) format( 'woff2' );
+	src          : url( '../assets/fonts/quicksand-variable-font-wght.woff2' ) format( 'woff2' );
 
 
 }
@@ -67,7 +67,7 @@
 	font-family  : 'Shantell Sans';
 	font-style   : normal;
 	font-weight  : 300 800;
-	src          : url( '../assets/fonts/ShantellSans-VariableFont_wght.woff2' ) format( 'woff2' );
+	src          : url( '../assets/fonts/shantell-sans-variable-font-wght.woff2' ) format( 'woff2' );
 
 
 }
