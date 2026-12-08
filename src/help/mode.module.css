@@ -72,13 +72,49 @@
 
 
 }
-@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Mode Overlay Div. Why: Someone who asked for less motion shouldn't see the overlay fade in. How: This applies only when the reduced-motion preference is set. */
+.modOveDiv[data-mode-leave-active] { /* What: Leaving Mode Overlay Div. Why: The overlay should ease away when help mode turns off rather than vanish. How: This fades it out on the accelerating curve, keeping it mounted until the animation ends. */
 
 
-	.modOveDiv { /* What: Motionless Mode Overlay Div. Why: The overlay should simply appear. How: This turns its fade off. */
+	animation : modOveDivCloseFadeOut var( --dur-ani-p01 ) var( --mot-acc-eas ) both; /* Duration Animation Base Plus 1 ~= 209.1ms, Motion Accelerate Easing = cubic-bezier( .4, 0, 1, 1 ) */
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Mode Overlay Div. Why: Someone who asked for less motion shouldn't see the overlay fade. How: This applies only when the reduced-motion preference is set. */
+
+
+	.modOveDiv { /* What: Motionless Mode Overlay Div. Why: The overlay should simply appear. How: This turns its fade in off. */
 
 
 		animation : none;
+
+
+	}
+
+	.modOveDiv[data-mode-leave-active] { /* What: Still Leaving Mode Overlay Div. Why: The overlay should simply go, yet its leave still has to end for it to unmount. How: This shortens the leave to .01ms instead of turning it off, so its end event still fires. */
+
+
+		animation-duration : .01ms;
+
+
+	}
+
+
+}
+@keyframes modOveDivCloseFadeOut { /* What: Mode Overlay Div Close Fade Out Keyframes. Why: The overlay should fade out. How: This takes the layer from fully shown to clear. */
+
+
+	from {
+
+
+		opacity : 1;
+
+
+	}
+
+	to {
+
+
+		opacity : 0;
 
 
 	}

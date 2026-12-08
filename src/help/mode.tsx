@@ -761,21 +761,7 @@ function HelOveCom ( { actModBoo, helIteArr, onCloAllFun } : HocProTyp ) : React
 	React.useEffect( () => { // What: Request-Animation-Frame Tracking Effect. Why: Every tagged element's own rect must be recomputed every animation frame while help mode is active, to stay correct under scrolling/reflow. How: This starts a self-rescheduling requestAnimationFrame loop on activation and cancels it on cleanup.
 
 
-		if ( !actModBoo ) { // What: Inactive Cleanup Branch. Why: Turning help mode off must clear every piece of rendered state, not just stop the loop below. How: This resets the rect map, open tip, and toggle rect, then bails out before scheduling any frame.
-
-
-			setRecMapObj( {} ); // What: Rect Map Clear. Why: No rect should stay considered on-screen once help mode is off. How: This resets recMapObj back to its own empty default.
-
-			setOpeIdeStr( null ); // What: Open ID Clear. Why: No tip should stay marked open once help mode is off. How: This resets opeIdeStr back to null.
-
-			setTogRecObj( null ); // What: Toggle Rect Clear. Why: The toggle button's own cutout must disappear along with everything else. How: This resets togRecObj back to null.
-
-
-
-			return; // What: Inactive Return. Why: Nothing below (the rAF loop setup) should run at all while help mode is off. How: This exits the effect immediately after the cleanup above.
-
-
-		}
+		if ( !actModBoo ) return; // What: Inactive Guard. Why: The measuring loop below runs only while help mode is on, and the overlay's own state is cleared once its leave ends, not here. How: This bails out before scheduling any frame.
 
 
 
@@ -946,7 +932,32 @@ function HelOveCom ( { actModBoo, helIteArr, onCloAllFun } : HocProTyp ) : React
 
 
 
-	if ( !actModBoo ) return null; // What: Inactive Guard. Why: Nothing at all should render while help mode itself is off. How: This returns null before building any of the JSX below.
+	// #region Overlay Leave
+
+	const ovlLeaObj = useLeaMouFun< boolean >( actModBoo ? true : null ); // What: Overlay Leave Object. Why: The overlay must stay mounted through its fade out after help mode turns off. How: This holds the overlay through its leave, until its fade out's end event unmounts it.
+
+
+	React.useEffect( () => { // What: Overlay State Clear Effect. Why: No rect, open tip, or toggle cutout should stay considered on-screen once help mode is off, but the leaving overlay still draws them until its fade out ends. How: This resets the rect map, open tip, and toggle rect once help mode is off and its leave is over, leaving each as it is when already empty.
+
+
+		if ( actModBoo || ovlLeaObj.cloBoo ) return; // What: Still Shown Guard. Why: Clearing must wait for help mode to be off and its leave to be over. How: This bails out while help mode is on or the overlay is still leaving.
+
+
+
+		setRecMapObj( ( curMapObj ) => Object.keys( curMapObj ).length ? {} : curMapObj ); // What: Rect Map Clear. Why: No rect should stay considered on-screen once help mode is off. How: This resets recMapObj to its empty default, keeping the same object when it is already empty.
+
+		setOpeIdeStr( null ); // What: Open ID Clear. Why: No tip should stay marked open once help mode is off. How: This resets opeIdeStr back to null.
+
+		setTogRecObj( null ); // What: Toggle Rect Clear. Why: The toggle button's own cutout must disappear along with everything else. How: This resets togRecObj back to null.
+
+
+	}, [ actModBoo, ovlLeaObj.cloBoo ] ); // What: Effect Dependency Array. Why: This effect must re-run when help mode toggles or its leave ends. How: actModBoo and the leave's closing flag are both read by the guard above.
+
+	// #endregion Overlay Leave
+
+
+
+	if ( !actModBoo && !ovlLeaObj.cloBoo ) return null; // What: Inactive Guard. Why: Nothing at all should render once help mode itself is off and its leave is over. How: This returns null before building any of the JSX below, unless the overlay is still fading out.
 
 
 
@@ -967,10 +978,15 @@ function HelOveCom ( { actModBoo, helIteArr, onCloAllFun } : HocProTyp ) : React
 			className={ cssModObj.modOveDiv }
 
 			data-element-name-hook='modOveDiv'
+			data-mode-leave-active={ ovlLeaObj.cloBoo || undefined }
+
+			inert={ ovlLeaObj.cloBoo } // What: Leaving Inert Flag. Why: A fading overlay's badges must take no click and no focus. How: This makes the whole overlay inert only while it is leaving.
 
 			aria-label='Help mode'
 			role='region'
-		>{ /* What: Mode Overlay Div Element. Why: This is HelOveCom's own root portaled element, a labelled region so the tips and badges sit inside a landmark. How: This wraps the dim-layer SVG, the rendered highlight spots, every badge, and at most one open tip below. Its data-element-name-hook is read by the Escape handler to tell whether focus is inside the overlay. */ }
+
+			onAnimationEnd={ ovlLeaObj.onLeaEndFun }
+		>{ /* What: Mode Overlay Div Element. Why: This is HelOveCom's own root portaled element, a labelled region so the tips and badges sit inside a landmark. How: This wraps the dim-layer SVG, the rendered highlight spots, every badge, and at most one open tip below, and stays mounted and inert through its own fade out once help mode turns off. Its data-element-name-hook is read by the Escape handler to tell whether focus is inside the overlay. */ }
 
 
 			<svg
