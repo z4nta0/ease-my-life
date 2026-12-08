@@ -120,7 +120,8 @@ type TogTarTyp = { // What: Toggle Target Type. Why: Each kind of element with a
  * - `attStr` (String): Attribute String, the attribute that marks the state.
  *
  * - `inaStr` (String or null): Inactive String, the value that marks it off,
- *   or null to remove the attribute.
+ *   or null to remove the attribute. A row for a control's `disabled`
+ *   attribute finds a control that is enabled, then flips it on and off.
  *
  * - `selStr` (String): Selector String, the selector that finds the element,
  *   by the class name Vite keeps inside each hashed module class.
@@ -698,6 +699,90 @@ const TOG_TAR_ARR : TogTarTyp[] = [ // What: Toggle Target Array. Why: A switche
 		inaStr : null,
 		selStr : '[class*="holRowIte"]',
 		staArr : SET_IDE_ARR
+
+
+	},
+
+	{ // What: Upcoming Reminders Row. Why: A Day Log reminder's name reads quieter while the reminder isn't due yet. How: This flips each row's data-row-upcoming-active.
+
+
+		actStr : '',
+		attStr : 'data-row-upcoming-active',
+		inaStr : null,
+		selStr : '[class*="remRowDiv"]',
+		staArr : [ 'reminders-log-desktop' ]
+
+
+	},
+
+	{ // What: Edit Mode Rail Button Row. Why: The Edit Mode button fills and recolors its dashed border while Edit Mode is on. How: This flips its data-edit-mode-active.
+
+
+		actStr : '',
+		attStr : 'data-edit-mode-active',
+		inaStr : null,
+		selStr : '[class*="ediRaiBut"]',
+		staArr : [ 'today-desktop' ]
+
+
+	},
+
+	{ // What: Disabled Base Button Row. Why: A base button dims while it is disabled. How: This flips the first enabled one's disabled attribute.
+
+
+		actStr : '',
+		attStr : 'disabled',
+		inaStr : null,
+		selStr : '[class*="butBasBut"]',
+		staArr : SET_IDE_ARR
+
+
+	},
+
+	{ // What: Disabled Create Picker Button Row. Why: The Data tab's Create Picker button dims while the Explore Data tour holds it. How: This flips its disabled attribute.
+
+
+		actStr : '',
+		attStr : 'disabled',
+		inaStr : null,
+		selStr : '[class*="datCreBut"]',
+		staArr : [ 'data-desktop', 'data-phone' ]
+
+
+	},
+
+	{ // What: Disabled Boost Reset Button Row. Why: The boost reset dims while there is no boost to reset. How: This flips its disabled attribute.
+
+
+		actStr : '',
+		attStr : 'disabled',
+		inaStr : null,
+		selStr : '[class*="booResBut"]',
+		staArr : [ 'editor-phone' ]
+
+
+	},
+
+	{ // What: Disabled Number Step Button Row. Why: A number stepper's button dims at its limit. How: This flips the first enabled one's disabled attribute.
+
+
+		actStr : '',
+		attStr : 'disabled',
+		inaStr : null,
+		selStr : '[class*="numSteBut"]',
+		staArr : [ 'data-card-conditional-desktop', 'data-card-desktop' ]
+
+
+	},
+
+	{ // What: Disabled Weight Step Button Row. Why: A weight stepper's button dims at its limit. How: This flips the first enabled one's disabled attribute.
+
+
+		actStr : '',
+		attStr : 'disabled',
+		inaStr : null,
+		selStr : '[class*="weiSteBut"]',
+		staArr : [ 'editor-phone' ]
 
 
 	}
