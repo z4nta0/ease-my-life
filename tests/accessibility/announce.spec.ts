@@ -417,6 +417,68 @@ test( 'a deleted Data tab reminder is announced through the shared live region',
 
 } );
 
+
+test( 'a saved Data tab reminder is announced through the shared live region', async ( { page : curPagObj } ) => { // What: Reminder Saved Test. Why: "Save" closes the row with the focused button, so the result has to be announced. How: This opens the first reminder's row and presses its "Save", then checks the shared region.
+
+
+	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The Data tab needs the app loaded with data. How: This loads the backup and opens the app.
+
+	await selTabFun( curPagObj, 'data' ); // What: Data Tab Call. Why: The Reminders section lives there. How: This switches to the tab.
+
+	const remSecLoc = curPagObj.locator( '[data-element-name-hook~="remCatSec"]' ); // What: Reminder Section Locator. Why: Every step works inside the Reminders card. How: This finds it.
+
+
+	const heaButLoc = remSecLoc.locator( '[data-element-name-hook~="catHeaBut"]' ).first(); // What: Header Button Locator. Why: The header opens the card. How: This finds it.
+
+
+	if ( await heaButLoc.getAttribute( 'aria-expanded' ) !== 'true' ) await heaButLoc.click(); // What: Card Open Guard. Why: A closed card hides its rows. How: This opens it when closed.
+
+
+
+	const iteTogLoc = remSecLoc.locator( '[data-element-name-hook~="catTogBut"]' ).filter( { hasText : 'Items' } ); // What: Items Toggle Locator. Why: The reminder rows live inside Items. How: This finds the toggle.
+
+
+	if ( await iteTogLoc.getAttribute( 'aria-expanded' ) !== 'true' ) await iteTogLoc.click(); // What: Items Open Guard. Why: A closed section hides its rows. How: This opens Items when it reads closed.
+
+
+
+	await remSecLoc.locator( '[data-element-name-hook~="lisRowBut"]' ).first().click(); // What: Row Open Call. Why: The editor holds the "Save". How: This opens the first reminder's row.
+
+	await remSecLoc.locator( '[data-element-name-hook~="ediFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Save' } ).click(); // What: Save Click Call. Why: This is the commit under test. How: This presses the footer's "Save".
+
+	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Reminder saved.' ); // What: Saved Announcement Assertion. Why: A screen-reader user must hear the save worked. How: This checks the shared region holds the note.
+
+
+} );
+
+
+
+test( 'a saved Data tab conditional is announced through the shared live region', async ( { page : curPagObj } ) => { // What: Conditional Saved Test. Why: "Save" closes the row with the focused button, so the result has to be announced. How: This opens the first conditional's row and presses its "Save", then checks the shared region.
+
+
+	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The Data tab needs the app loaded with data. How: This loads the backup and opens the app.
+
+	await selTabFun( curPagObj, 'data' ); // What: Data Tab Call. Why: The Conditionals section lives there. How: This switches to the tab.
+
+	const conSecLoc = curPagObj.locator( '[data-element-name-hook~="conCatSec"]' ); // What: Conditional Section Locator. Why: Every step works inside the Conditionals card. How: This finds it.
+
+
+	const heaButLoc = conSecLoc.locator( '[data-element-name-hook~="catHeaBut"]' ).first(); // What: Header Button Locator. Why: The header opens the card. How: This finds it.
+
+
+	if ( await heaButLoc.getAttribute( 'aria-expanded' ) !== 'true' ) await heaButLoc.click(); // What: Card Open Guard. Why: A closed card hides its rows. How: This opens it when closed.
+
+
+
+	await conSecLoc.locator( '[data-element-name-hook~="lisRowBut"]' ).first().click(); // What: Row Open Call. Why: The editor holds the "Save". How: This opens the first conditional's row.
+
+	await conSecLoc.locator( '[data-element-name-hook~="conFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Save' } ).click(); // What: Save Click Call. Why: This is the commit under test. How: This presses the footer's "Save".
+
+	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Conditional saved.' ); // What: Saved Announcement Assertion. Why: A screen-reader user must hear the save worked. How: This checks the shared region holds the note.
+
+
+} );
+
 for ( const ansStr of [ 'granted', 'denied' ] ) { // What: Notification Answer Loop. Why: A grant and a block have their own announcements. How: This declares one test per answer.
 
 

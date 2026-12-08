@@ -196,6 +196,10 @@ function ConEdiCom ( { actStoObj, conDraObj, curConObj, isaNewBoo, namErrStr, on
 
 
 
+		annStaFun( 'Conditional saved.' ); // What: Conditional Saved Announce Call. Why: A screen-reader user needs to hear that the save worked, since the editor closes and nothing else changes at the focused button. How: This announces a fixed confirmation once the name passed its guard, ahead of either commit path below.
+
+
+
 		if ( onSavNewFun ) { onSavNewFun(); return; } // What: New Save Guard. Why: A brand-new conditional's own commit (including its animated collapse+add) is owned by ConManCom, not this component. How: This delegates to onSavNewFun and returns early when it's set.
 
 

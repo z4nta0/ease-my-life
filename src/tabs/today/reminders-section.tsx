@@ -1674,6 +1674,8 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 
 									setActEdiStr( ( curEdiStr ) => curEdiStr === `reminder:${ curTasObj.id }` ? null : curEdiStr ); // What: Editor Close Call. Why: A saved editor has nothing left to show. How: This releases the shared slot only while it still belongs to this card.
 
+									annStaFun( 'Reminder saved.' ); // What: Reminder Saved Announce Call. Why: A screen-reader user needs to hear that the save worked, since the editor closes. How: This announces a fixed confirmation.
+
 
 								} }
 							/>{ /* What: Inline Edit Component. Why: This is the actual schedule editor for this card, editing the section's draft of it. How: This is passed the draft (or the reminder while closing), committing on "Save" and closing back via onCloEdiFun. */ }

@@ -486,6 +486,8 @@ function OptMatCom ( { actStoObj, onCloConFun, remOptObj } : OmcProTyp ) : React
 
 		onCloConFun(); // What: Controls Close Call. Why: A saved matrix has nothing left to show. How: This collapses the Controls body.
 
+		annStaFun( 'Reminders settings saved.' ); // What: Reminders Settings Saved Announce Call. Why: A screen-reader user needs to hear that the save worked, since the Controls body closes. How: This announces a fixed confirmation.
+
 
 	};
 
@@ -1552,7 +1554,15 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 
 
 																} }
-																onDonTasFun={ () => keeCloFun( curTasObj.id ) }
+																onDonTasFun={ () => { // What: On Done Task Function. Why: "Save" keeps the row's edits, closes it, and has to tell screen reader users the save worked. How: This keeps and closes the row, then announces a fixed confirmation.
+
+
+																	keeCloFun( curTasObj.id ); // What: Keep Close Call. Why: Save commits the open draft and closes the row. How: This calls keeCloFun with this reminder's ID.
+
+																	annStaFun( 'Reminder saved.' ); // What: Reminder Saved Announce Call. Why: A screen-reader user needs to hear that the save worked, since the row closes. How: This announces a fixed confirmation.
+
+
+																} }
 															/>{ /* What: Editor Footer Component. Why: This is the shared "Cancel"/"Save"/"Delete" footer, same component InlEdiCom uses on Today. How: "Cancel" drops the draft (a new reminder after its collapse), "Delete" removes the reminder after its collapse, and "Save" keeps the draft through keeCloFun. */ }
 
 
