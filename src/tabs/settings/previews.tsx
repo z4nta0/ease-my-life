@@ -142,7 +142,6 @@ const PRE_CAR_ARR = [ // What: Preview Card Array. Why: The celebration preview 
 // #region Components
 
 type ParIteTyp = { angNum : number, delNum : number, disNum : number, ideStr : string, kinStr : 'confetti', opaNum : number, rotStr : string } | { delNum : number, ideStr : string, kinStr : 'sparkle', lefNum : number, topNum : number }; // What: Particle Item Type. Why: The confetti and sparkle previews roll pieces of two different shapes into one list. How: This is either a confetti piece, flying out at an angle, or a sparkle, placed at a point, told apart by kinStr.
-
 type CpcProTyp = { repTokNum : number, styKeyStr : string }; // What: Celebration-Preview-Component Props Type. Why: The preview replays one celebration style each time its token changes. How: This types CelPreCom's props.
 
 // #region CelPreCom
