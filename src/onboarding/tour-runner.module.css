@@ -56,7 +56,7 @@
 
 
 }
-.touSpoDiv[data-spot-drag-active] { /* What: Dragging Tour Spotlight Div. Why: While a group or item is dragged, the user needs to see the whole page to judge where it lands. How: This drops the dimming shadow and keeps the border so the target stays marked. */
+.touSpoDiv[data-spot-drag-active] { /* What: Dragging Tour Spotlight Div. Why: While a group or item is dragged, the user needs to see the whole page to judge where it lands. How: This drops the dimming shadow at once, since a shadow this wide is heavy to repaint on every frame of a drag (the spotlight's inline transition of none likewise keeps its per-frame position instant), and it keeps the border so the target stays marked. */
 
 
 	box-shadow : none;
