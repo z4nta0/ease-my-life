@@ -147,8 +147,8 @@
 
 
 }
-.detSteBut:active,
-.iteSteBut:active { /* What: Pressed Details Step Button And Items Step Button. Why: A text-styled control presses by dimming. How: This drops it to about 75% strength. */
+.detSteBut:where( :not( :disabled ) ):active,
+.iteSteBut:where( :not( :disabled ) ):active { /* What: Pressed Details Step Button And Items Step Button. Why: A text-styled control presses by dimming, and a disabled button takes no press. How: This drops an enabled button to about 75% strength, with :where keeping the rules' specificity the same as :active alone. */
 
 
 	opacity : var( --cdn-pow-001-rec ); /* Core-Design-Number to the Power of 1 Reciprocal ~= 0.755 */
