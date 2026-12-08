@@ -564,6 +564,20 @@ function CadConCom ( { onChange, value } : CccProTyp ) : JSX.Element {
 
 
 
+	const datModEle = ( // What: Date Mode Element. Why: The monthly and yearly subsections show the same Date-vs-Weekday picker, so it's built once here. How: This renders DatModCom, committing the clicked date-mode key straight through setPatFun.
+
+
+		<DatModCom
+			value={ norCadObj.dateMode }
+
+			onChange={ ( modKeyStr ) => setPatFun( { dateMode : modKeyStr } ) }
+		/> // What: Date Mode Component. Why: This is the Date-vs-Weekday picker shared by the monthly and yearly subsections. How: This commits the clicked date-mode key straight through setPatFun.
+
+
+	);
+
+
+
 	return (
 
 
@@ -715,11 +729,7 @@ function CadConCom ( { onChange, value } : CccProTyp ) : JSX.Element {
 
 
 
-							<DatModCom
-								value={ norCadObj.dateMode }
-
-								onChange={ ( modKeyStr ) => setPatFun( { dateMode : modKeyStr } ) }
-							/>{ /* What: Date Mode Component. Why: This is the Date-vs-Weekday picker shared by the monthly and yearly subsections. How: This commits the clicked date-mode key straight through setPatFun. */ }
+							{ datModEle }
 
 
 
@@ -811,11 +821,7 @@ function CadConCom ( { onChange, value } : CccProTyp ) : JSX.Element {
 
 
 
-							<DatModCom
-								value={ norCadObj.dateMode }
-
-								onChange={ ( modKeyStr ) => setPatFun( { dateMode : modKeyStr } ) }
-							/>{ /* What: Date Mode Component. Why: This is the Date-vs-Weekday picker shared by the monthly and yearly subsections. How: This commits the clicked date-mode key straight through setPatFun. */ }
+							{ datModEle }
 
 
 

@@ -1046,6 +1046,49 @@ function SchEdiCom ( { aniExtBoo = false, layVarStr, onPatTasFun, staAppObj, tas
 
 	);
 
+	const datModEle = ( // What: Date Mode Element. Why: The monthly and yearly subsections show the same Date-vs-Weekday targeting toggle, so it's built once here. How: This renders DatModCom, committing the clicked option's own key as tasRcdObj's new dateMode.
+
+
+		<DatModCom
+			value={ tasRcdObj.dateMode }
+
+			desIdeStr={ schNotStr }
+
+			onChange={ ( modKeyStr ) => onPatTasFun( { dateMode : modKeyStr } ) }
+		/> // What: Date Mode Component. Why: This is the Date-vs-Weekday targeting mode toggle. How: This commits the clicked option's own key as tasRcdObj's new dateMode.
+
+
+	);
+
+	const monSelEle = ( // What: Month Select Element. Why: The yearly subsection shows the same target-month picker in both of its date modes, so it's built once here. How: This renders MonSelCom, committing the chosen month's own number as tasRcdObj's new month.
+
+
+		<MonSelCom
+			value={ tasRcdObj.month }
+
+			desIdeStr={ schNotStr }
+
+			onChange={ ( monValNum ) => onPatTasFun( { month : monValNum } ) }
+		/> // What: Month Select Component. Why: This is the target-month picker. How: This commits the chosen month's own 1-indexed number as tasRcdObj's new month.
+
+
+	);
+
+	const nthSelEle = ( // What: Nth Select Element. Why: The monthly and yearly subsections show the same occurrence and weekday pickers, so they're built once here. How: This renders NthSelCom, committing each change through onPatTasFun.
+
+
+		<NthSelCom
+			dowValNum={ tasRcdObj.nthWeekday }
+			ordValNum={ tasRcdObj.nthOrdinal }
+
+			desIdeStr={ schNotStr }
+
+			onPatTasFun={ onPatTasFun }
+		/> // What: Nth Select Component. Why: These are the occurrence and weekday pickers for the Nth-weekday mode. How: This renders both selects, committing each change through onPatTasFun.
+
+
+	);
+
 	const oncFieEle = ( // What: Once Fields Element. Why: A one-time reminder is due immediately by default, and this subsection lets picking a later start date defer that. How: This renders the start-date label plus the same live link/inline-input pattern as ancHinEle.
 
 
@@ -1274,13 +1317,7 @@ function SchEdiCom ( { aniExtBoo = false, layVarStr, onPatTasFun, staAppObj, tas
 
 
 
-						<DatModCom
-							value={ tasRcdObj.dateMode }
-
-							desIdeStr={ schNotStr }
-
-							onChange={ ( modKeyStr ) => onPatTasFun( { dateMode : modKeyStr } ) }
-						/>{ /* What: Date Mode Component. Why: This is the Date-vs-Weekday targeting mode toggle. How: This commits the clicked option's own key as tasRcdObj's new dateMode. */ }
+						{ datModEle }
 
 
 
@@ -1294,14 +1331,7 @@ function SchEdiCom ( { aniExtBoo = false, layVarStr, onPatTasFun, staAppObj, tas
 
 
 
-								<NthSelCom
-									dowValNum={ tasRcdObj.nthWeekday }
-									ordValNum={ tasRcdObj.nthOrdinal }
-
-									desIdeStr={ schNotStr }
-
-									onPatTasFun={ onPatTasFun }
-								/>{ /* What: Nth Select Component. Why: These are the occurrence and weekday pickers for the Nth-weekday mode. How: This renders both selects, committing each change through onPatTasFun. */ }
+								{ nthSelEle }
 
 
 							</div>
@@ -1414,13 +1444,7 @@ function SchEdiCom ( { aniExtBoo = false, layVarStr, onPatTasFun, staAppObj, tas
 
 
 
-						<DatModCom
-							value={ tasRcdObj.dateMode }
-
-							desIdeStr={ schNotStr }
-
-							onChange={ ( modKeyStr ) => onPatTasFun( { dateMode : modKeyStr } ) }
-						/>{ /* What: Date Mode Component. Why: This is the Date-vs-Weekday targeting mode toggle. How: This commits the clicked option's own key as tasRcdObj's new dateMode. */ }
+						{ datModEle }
 
 
 
@@ -1430,14 +1454,7 @@ function SchEdiCom ( { aniExtBoo = false, layVarStr, onPatTasFun, staAppObj, tas
 							<div className={ cssModObj.fieRowDiv }>{ /* What: Field Row Div Element. Why: This mode needs 3 selects (ordinal, weekday, month) read together as one sentence. How: This wraps the ordinal and weekday selects, the "of" word, and the month select below. */ }
 
 
-								<NthSelCom
-									dowValNum={ tasRcdObj.nthWeekday }
-									ordValNum={ tasRcdObj.nthOrdinal }
-
-									desIdeStr={ schNotStr }
-
-									onPatTasFun={ onPatTasFun }
-								/>{ /* What: Nth Select Component. Why: These are the occurrence and weekday pickers for the Nth-weekday mode. How: This renders both selects, committing each change through onPatTasFun. */ }
+								{ nthSelEle }
 
 
 
@@ -1445,13 +1462,7 @@ function SchEdiCom ( { aniExtBoo = false, layVarStr, onPatTasFun, staAppObj, tas
 
 
 
-								<MonSelCom
-									value={ tasRcdObj.month }
-
-									desIdeStr={ schNotStr }
-
-									onChange={ ( monValNum ) => onPatTasFun( { month : monValNum } ) }
-								/>{ /* What: Month Select Component. Why: This is the target-month picker. How: This commits the chosen month's own 1-indexed number as tasRcdObj's new month. */ }
+								{ monSelEle }
 
 
 							</div>
@@ -1463,13 +1474,7 @@ function SchEdiCom ( { aniExtBoo = false, layVarStr, onPatTasFun, staAppObj, tas
 							<div className={ cssModObj.fieRowDiv }>{ /* What: Field Row Div Element. Why: The default mode needs a month select and a day select read together. How: This wraps both selects below. */ }
 
 
-								<MonSelCom
-									value={ tasRcdObj.month }
-
-									desIdeStr={ schNotStr }
-
-									onChange={ ( monValNum ) => onPatTasFun( { month : monValNum } ) }
-								/>{ /* What: Month Select Component. Why: This is the target-month picker. How: This commits the chosen month's own 1-indexed number as tasRcdObj's new month. */ }
+								{ monSelEle }
 
 
 
