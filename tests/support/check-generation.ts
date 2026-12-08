@@ -126,6 +126,51 @@ const aveEasFun = ( iteRcdArr : IteRcdTyp[] ) : { easMaxNum : number, easMinNum 
 
 
 
+// #region issFacFun
+
+/**
+ * issFacFun = Issue Factory Function
+ *
+ * @summary
+ * Builds the problem list a check fills and the callback that adds to it:
+ * each message the callback is given is stored behind the prefix, so every
+ * report names the day, entry, or reminder it came from. Every check starts
+ * from one, so they collect and word their problems the same way.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param preTexStr - Prefix Text String: The text each stored message starts
+ *                    with, ending in its own separator.
+ *
+ * @returns The list that gathers the stored messages and the callback that
+ *          adds one.
+ *
+ * @example
+ * ```ts
+ * issFacFun('2026-10-06 undo e_abc: ') // => { issAddFun, issMesArr : [] }
+ * ```
+ *
+*/
+
+const issFacFun = ( preTexStr : string ) : { issAddFun : IssAddTyp, issMesArr : string[] } => { // What: Issue Factory Function. Why: Four checks collect their problems the same way. How: This builds the list and the prefixing callback.
+
+
+	const issMesArr : string[] = []; // What: Issue Message Array. Why: Every problem is reported, not just the first. How: This collects them.
+
+
+	const issAddFun : IssAddTyp = ( issMesStr ) => { issMesArr.push( `${ preTexStr }${ issMesStr }` ); }; // What: Issue Add Function. Why: Every report names where it came from. How: This prefixes and stores a message.
+
+
+
+	return { issAddFun, issMesArr }; // What: Issue Pair Return. Why: The check adds through the callback and returns the list. How: This returns both.
+
+
+};
+
+// #endregion issFacFun
+
+
+
 // #region neaEquFun
 
 /**
@@ -645,10 +690,7 @@ const cheGenFun = ( preStaObj : StaAppTyp, genStaObj : StaAppTyp, dayIsoStr : st
 	const dowValNum = dowValFun( dayIsoStr );                                                                                     // What: Day-Of-Week Value Number. Why: Pickers can be limited to weekdays. How: This reads the day's weekday.
 	const holDayBoo = isaHolFun( genStaObj.holidays, dayIsoStr );                                                                 // What: Holiday Day Boolean. Why: Pickers can skip holidays. How: This checks the day.
 
-	const issMesArr : string[] = []; // What: Issue Message Array. Why: Every problem is reported, not just the first. How: This collects them.
-
-
-	const issAddFun = ( issMesStr : string ) => issMesArr.push( `${ dayIsoStr } generation: ${ issMesStr }` ); // What: Issue Add Function. Why: Every report names the day and phase. How: This prefixes and stores a message.
+	const { issAddFun, issMesArr } = issFacFun( `${ dayIsoStr } generation: ` ); // What: Issue Add Function. Why: Every report names the day and phase. How: This prefixes and stores a message. // What: Issue Message Array. Why: Every problem is reported, not just the first. How: This collects them.
 
 	// #endregion Check State
 
@@ -919,7 +961,7 @@ const cheGenFun = ( preStaObj : StaAppTyp, genStaObj : StaAppTyp, dayIsoStr : st
 
 // #region Exports
 
-export { cheGenFun, type IssAddTyp, neaEquFun, steOkaFun }; // What: Named Exports. Why: cheGenFun checks each day's list, and the float and step helpers and the issue callback's type are shared beside it. How: This exports them by name.
+export { cheGenFun, type IssAddTyp, issFacFun, neaEquFun, steOkaFun, updMapFun }; // What: Named Exports. Why: cheGenFun checks each day's list, and the helpers and the issue callback's type the other checks use are shared beside it. How: This exports them by name.
 
 // #endregion Exports
 

@@ -3,14 +3,15 @@
 
 // #region Imports
 
+import { issFacFun } from './check-generation.ts'; // What: Issue Factory Function. Why: Every check collects its problems the same way. How: This builds the message list and the callback that prefixes and adds to it.
 import { locDayFun } from './clock.ts';            // What: Local Day Function. Why: Completion timestamps must fall on the simulated day. How: This reads their Chicago date.
 import { neaEquFun } from './check-generation.ts'; // What: Near Equal Function. Why: Ease values are floats. How: This compares them within float noise.
 import { steOkaFun } from './check-generation.ts'; // What: Step Okay Function. Why: Card and charge completions can roll a conditional's step. How: This checks a roll is legal.
+import { updMapFun } from './check-generation.ts'; // What: Update Map Function. Why: A check-off's staged rows are compared per item. How: This folds them into one row per item.
 
 
 import type { ConRcdTyp } from '../../src/core/data-model.ts'; // What: Conditional Record Type. Why: Completions can change conditionals. How: This types the conditional expectations.
 import type { IssAddTyp } from './check-generation.ts';        // What: Issue Add Type. Why: The conditional check reports through one callback. How: This types it.
-import type { PicUpdTyp } from '../../src/core/pickers.ts';    // What: Pick Update Type. Why: Staged rows for one item are merged. How: This types the merged map.
 import type { StaAppTyp } from '../../src/core/data-model.ts'; // What: State App Type. Why: Each check compares the state before and after a click. How: This types both states.
 import type { TodEntTyp } from '../../src/core/data-model.ts'; // What: Today Entry Type. Why: The checks read the toggled entry. How: This types it.
 
@@ -351,10 +352,7 @@ const cheRemFun = ( preStaObj : StaAppTyp, aftStaObj : StaAppTyp, tasIdeStr : st
 
 	// #region Reminder Reading
 
-	const issMesArr : string[] = []; // What: Issue Message Array. Why: Every problem is reported. How: This collects them.
-
-
-	const issAddFun = ( issMesStr : string ) => issMesArr.push( `${ dayIsoStr } reminder ${ tasIdeStr }: ${ issMesStr }` ); // What: Issue Add Function. Why: Every report names the day and reminder. How: This prefixes and stores a message.
+	const { issAddFun, issMesArr } = issFacFun( `${ dayIsoStr } reminder ${ tasIdeStr }: ` ); // What: Issue Add Function. Why: Every report names the day and reminder. How: This prefixes and stores a message. // What: Issue Message Array. Why: Every problem is reported. How: This collects them.
 
 
 
@@ -443,10 +441,7 @@ const cheDonFun = ( preStaObj : StaAppTyp, aftStaObj : StaAppTyp, entIdeStr : st
 	const aftEntObj = aftStaObj.today.entries.find( ( curEntObj ) => curEntObj.eid === entIdeStr );                  // What: After Entry Object. Why: The entry must now be done. How: This looks it up after.
 	const labTexStr = `${ dayIsoStr } check-off ${ preEntObj ? ( preEntObj.kind || 'pick' ) : '?' } ${ entIdeStr }`; // What: Label Text String. Why: Reports name the day and entry. How: This builds the prefix.
 
-	const issMesArr : string[] = []; // What: Issue Message Array. Why: Every problem is reported. How: This collects them.
-
-
-	const issAddFun = ( issMesStr : string ) => issMesArr.push( `${ labTexStr }: ${ issMesStr }` ); // What: Issue Add Function. Why: Every report carries the label. How: This prefixes and stores a message.
+	const { issAddFun, issMesArr } = issFacFun( `${ labTexStr }: ` ); // What: Issue Add Function. Why: Every report carries the label. How: This prefixes and stores a message. // What: Issue Message Array. Why: Every problem is reported. How: This collects them.
 
 	// #endregion Check Setup
 
@@ -459,7 +454,7 @@ const cheDonFun = ( preStaObj : StaAppTyp, aftStaObj : StaAppTyp, entIdeStr : st
 	// #region Item Checks
 
 	const entPenObj = preEntObj.pending; // What: Entry Pending Object. Why: The staged effects drive every expectation. How: This reads them.
-	const iteUpdMap = ( ( entPenObj && entPenObj.updates ) || [] ).reduce( ( accUpdMap, updRowObj ) => accUpdMap.set( updRowObj.id, { ...accUpdMap.get( updRowObj.id ), ...updRowObj } ), new Map< string, PicUpdTyp >() ); // What: Item Update Map. Why: An item can carry several rows, and each adds its own fields. How: This folds the staged rows by item, merging a later row over an earlier one.
+	const iteUpdMap = updMapFun( ( entPenObj && entPenObj.updates ) || [] ); // What: Item Update Map. Why: An item can carry several rows, and each adds its own fields. How: This folds the staged rows by item, merging a later row over an earlier one.
 	const touIdeSet = new Set( [ ...iteUpdMap.keys(), ...( entPenObj && entPenObj.pickedId ? [ entPenObj.pickedId ] : [] ) ] );                                                                                             // What: Touched Identifier Set. Why: Only touched items may change. How: This is the updated IDs plus the picked one.
 
 
@@ -639,10 +634,7 @@ const cheUndFun = ( preStaObj : StaAppTyp, undStaObj : StaAppTyp, entIdeStr : st
 
 	// #region Undo Setup
 
-	const issMesArr : string[] = []; // What: Issue Message Array. Why: Every problem is reported. How: This collects them.
-
-
-	const issAddFun = ( issMesStr : string ) => issMesArr.push( `${ dayIsoStr } undo ${ entIdeStr }: ${ issMesStr }` ); // What: Issue Add Function. Why: Every report names the day and entry. How: This prefixes and stores a message.
+	const { issAddFun, issMesArr } = issFacFun( `${ dayIsoStr } undo ${ entIdeStr }: ` ); // What: Issue Add Function. Why: Every report names the day and entry. How: This prefixes and stores a message. // What: Issue Message Array. Why: Every problem is reported. How: This collects them.
 
 
 
