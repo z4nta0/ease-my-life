@@ -153,6 +153,49 @@ const REP_OPT_ARR : { keyStr : RepNamTyp, labStr : string, subEle : React.JSX.El
 
 // #region Helpers
 
+// #region datLabFun
+
+/**
+ * datLabFun = Date Label Function
+ *
+ * @summary
+ * Formats an ISO date as the weekday, short month, and day a date link
+ * shows ("Mon, Dec 7" in en-US word order), reading its parts as a local
+ * calendar day. A missing or partly empty date falls back to the current
+ * moment, so a link always has some text.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param isoDatStr - ISO Date String: The 'YYYY-MM-DD' day to show, or a
+ *                    missing value for now.
+ *
+ * @returns The en-US weekday, short month, and day label.
+ *
+ * @example
+ * ```ts
+ * datLabFun('2026-12-07') // => 'Monday, Dec 7'
+ * ```
+ *
+*/
+
+function datLabFun ( isoDatStr : string | null | undefined ) : string {
+
+
+	const [ yeaValNum, monValNum, dayValNum ] = ( isoDatStr || '' ).split( '-' ).map( Number ); // What: Year Value Number. Why: A locale-formatted date needs a real Date instance built from 3 numeric parts. How: This splits the ISO string, or an empty string when falsy, on '-' and maps each segment through Number.
+
+	const datCurObj = ( yeaValNum && monValNum && dayValNum ) ? new Date( yeaValNum, monValNum - 1, dayValNum ) : new Date(); // What: Date Current Object. Why: The format call below needs a real Date, not the 3 raw numbers. How: This builds a Date from the destructured parts, falling back to right now when any part is missing.
+
+
+
+	return datCurObj.toLocaleDateString( 'en-US', { day : 'numeric', month : 'short', weekday : 'long' } ); // What: Date Label Return. Why: The caller needs the actual formatted string. How: This formats datCurObj using a fixed en-US weekday, short month, and day shape.
+
+
+}
+
+// #endregion datLabFun
+
+
+
 // #region reaPhrFun
 
 /**
@@ -940,21 +983,7 @@ function SchEdiCom ( { aniExtBoo = false, layVarStr, onPatTasFun, staAppObj, tas
 	const [ ancEdiBoo, setAncEdiBoo ] = React.useState( false ); // What: Anchor Editing Boolean And Setter. Why: Interval reminders count from a start date the user can amend if they got it wrong; this tracks whether that inline date picker is open. How: This toggles between the plain date link and a native date input in ancHinEle below.
 
 	const ancIsoStr = tasRcdObj.anchor || tasRcdObj.createdAt; // What: Anchor ISO String. Why: Every anchor-related read below needs a single resolved ISO date, since anchor itself may be unset on an older task. How: This falls back to tasRcdObj's own createdAt when anchor is missing.
-
-
-	const ancLabStr = ( () => { // What: Anchor Label String. Why: The anchor link's own visible text needs a locale-formatted date, not the raw ISO string. How: This parses ancIsoStr into a real Date and formats it.
-
-
-		const [ yeaValNum, monValNum, dayValNum ] = ( ancIsoStr || '' ).split( '-' ).map( Number ); // What: Year Value Number. Why: A locale-formatted date needs a real Date instance built from 3 numeric parts. How: This splits ancIsoStr (or an empty string when falsy) on '-', maps each segment through Number, and keeps the first. // What: Month Value Number. Why: The month is the date's second part. How: This keeps the second segment. // What: Day Value Number. Why: The day is the date's third part. How: This keeps the third segment.
-
-		const ancDatObj = ( yeaValNum && monValNum && dayValNum ) ? new Date( yeaValNum, monValNum - 1, dayValNum ) : new Date(); // What: Anchor Date Object. Why: The format call below needs a real Date, not the 3 raw numbers. How: This builds a Date from the destructured parts, falling back to right now if any part was missing.
-
-
-
-		return ancDatObj.toLocaleDateString( 'en-US', { day : 'numeric', month : 'short', weekday : 'long' } ); // What: Anchor Label Return. Why: The caller needs the actual formatted string. How: This formats ancDatObj using a fixed en-US weekday/short-month/day shape.
-
-
-	} )();
+	const ancLabStr = datLabFun( ancIsoStr );                  // What: Anchor Label String. Why: The anchor link's own visible text needs a locale-formatted date, not the raw ISO string. How: This formats ancIsoStr with datLabFun.
 
 	// #endregion Anchor Date Link
 
@@ -966,20 +995,7 @@ function SchEdiCom ( { aniExtBoo = false, layVarStr, onPatTasFun, staAppObj, tas
 
 	const oncIsoStr = tasRcdObj.onceDate || TAS_NAM_OBJ.curIsoFun(); // What: Once ISO String. Why: An older task may have no onceDate set at all. How: This falls back to TAS_NAM_OBJ.curIsoFun() when onceDate is missing.
 	const oncFutBoo = oncIsoStr > TAS_NAM_OBJ.curIsoFun();           // What: Once Future Boolean. Why: A one-time reminder defaults to due right away; this decides whether it's instead deferred to a future start date. How: This compares oncIsoStr against today's own ISO string.
-
-
-
-	const oncLabStr = ( () => { // What: Once Label String. Why: The start-date link's own visible text needs a locale-formatted date. How: This parses oncIsoStr into a real Date and formats it.
-
-
-		const [ yeaValNum, monValNum, dayValNum ] = oncIsoStr.split( '-' ).map( Number ); // What: Year Value Number. Why: A locale-formatted date needs a real Date instance built from 3 numeric parts. How: This splits oncIsoStr on '-', maps each segment through Number, and keeps the first. // What: Month Value Number. Why: The month is the date's second part. How: This keeps the second segment. // What: Day Value Number. Why: The day is the date's third part. How: This keeps the third segment.
-
-
-
-		return new Date( yeaValNum, monValNum - 1, dayValNum ).toLocaleDateString( 'en-US', { day : 'numeric', month : 'short', weekday : 'long' } ); // What: Once Label Return. Why: The caller needs the actual formatted string. How: This builds a Date from the destructured parts and formats it the same way ancLabStr does.
-
-
-	} )();
+	const oncLabStr = datLabFun( oncIsoStr );                        // What: Once Label String. Why: The start-date link's own visible text needs a locale-formatted date. How: This formats oncIsoStr with datLabFun.
 
 	// #endregion Start Date Link
 

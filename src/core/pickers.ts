@@ -357,6 +357,38 @@ const dayDriFun = ( dayCouNum : number ) : number => THR_VAL_NUM / Math.max( 1, 
 
 
 
+// #region claDriFun
+
+/**
+ * claDriFun = Clamp Drift Function
+ *
+ * @summary
+ * Converts a typed day count into the per-day drift value an ease item
+ * stores, after clamping the count to between 1 day and a ceiling the
+ * caller names. The clamp keeps a stepper's typed count inside its own
+ * range before dayDriFun inverts it.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param dayCouNum - Day Count Number: The typed number of days.
+ * @param maxDayNum - Maximum Day Number: The largest count the field
+ *                    accepts.
+ *
+ * @returns The drift value for the clamped day count.
+ *
+ * @example
+ * ```ts
+ * claDriFun(200, 100) // => 1.0
+ * ```
+ *
+*/
+
+const claDriFun = ( dayCouNum : number, maxDayNum : number ) : number => dayDriFun( Math.max( 1, Math.min( maxDayNum, dayCouNum ) ) ); // What: Clamp Drift Function. Why: A stepper's typed day count must stay inside its own range before it becomes a stored drift. How: This clamps the count to between 1 and the ceiling, then converts it with dayDriFun.
+
+// #endregion claDriFun
+
+
+
 // #region driDayFun
 
 /**
@@ -1312,6 +1344,7 @@ const PIC_NAM_OBJ = { // What: Pickers Namespace Object. Why: This is the one na
 
 
 	aveEasFun   : aveEasFun,   // What: Average Ease Function. Why: This gives a picker's own average ease-band value. How: This exports aveEasFun under its own matching name.
+	claDriFun   : claDriFun,   // What: Clamp Drift Function. Why: This converts a typed day count into a drift value after clamping it to a stepper's own range. How: This exports claDriFun under its own matching name.
 	dayDriFun   : dayDriFun,   // What: Day Drift Function. Why: This converts a typed day count back into a drift value. How: This exports dayDriFun under its own matching name.
 	DEF_EAS_OBJ : DEF_EAS_OBJ, // What: Default Ease Object. Why: This is the default ease-band shape for a fresh item or a conditional with no band. How: This exports DEF_EAS_OBJ under its own matching name.
 	driDayFun   : driDayFun,   // What: Drift Day Function. Why: This shows an ease band as soonest and latest days. How: This exports driDayFun under its own matching name.

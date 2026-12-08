@@ -384,7 +384,7 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 	const setSooFun = ( dayCouNum : number ) => { // What: Set Soonest Function. Why: NumSteCom's own onSetValFun needs a handler that writes a typed "Soonest"/"Shortest" day count back onto the item's own easeMax field. How: This clamps dayCouNum, converts it back to a drift value, and writes it into the draft via onPatIteFun.
 
 
-		const newMaxNum = PIC_NAM_OBJ.dayDriFun( Math.max( 1, Math.min( 60, dayCouNum ) ) ); // What: New Maximum Number. Why: The typed day count needs converting back into the drift value item.easeMax actually stores. How: This clamps dayCouNum to [1, 60] then converts it via PIC_NAM_OBJ.dayDriFun.
+		const newMaxNum = PIC_NAM_OBJ.claDriFun( dayCouNum, 60 ); // What: New Maximum Number. Why: The typed day count needs converting back into the drift value item.easeMax actually stores. How: This clamps dayCouNum to [1, 60] then converts it via PIC_NAM_OBJ.claDriFun.
 
 
 		onPatIteFun({ // What: Patch Item Call. Why: Lowering easeMax can push it below the existing easeMin, which would invert the band. How: This writes the new easeMax into the draft, clamping easeMin down to match if it would otherwise exceed the new easeMax.
@@ -429,7 +429,7 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 	const setLatFun = ( dayCouNum : number ) => { // What: Set Latest Function. Why: NumSteCom's own onSetValFun needs a handler that writes a typed "Latest"/"Longest" day count back onto the item's own easeMin field. How: This clamps dayCouNum, converts it back to a drift value, and writes it into the draft via onPatIteFun.
 
 
-		const newMinNum = PIC_NAM_OBJ.dayDriFun( Math.max( 1, Math.min( 90, dayCouNum ) ) ); // What: New Minimum Number. Why: The typed day count needs converting back into the drift value item.easeMin actually stores. How: This clamps dayCouNum to [1, 90] then converts it via PIC_NAM_OBJ.dayDriFun.
+		const newMinNum = PIC_NAM_OBJ.claDriFun( dayCouNum, 90 ); // What: New Minimum Number. Why: The typed day count needs converting back into the drift value item.easeMin actually stores. How: This clamps dayCouNum to [1, 90] then converts it via PIC_NAM_OBJ.claDriFun.
 
 
 		onPatIteFun({ // What: Patch Item Call. Why: Raising easeMin can push it above the existing easeMax, which would invert the band. How: This writes the new easeMin into the draft, clamping easeMax up to match if it would otherwise fall under the new easeMin.

@@ -3,6 +3,7 @@
 
 // #region Imports
 
+import { isoDayFun   } from '../utils/date.ts';        // What: ISO Day Function. Why: The once-per-day guard needs today's local calendar day as a comparable string. How: This is called with the current moment.
 import { STG_NAM_OBJ } from '../state/storage.ts';     // What: Storage Namespace Object. Why: The once-asked and once-per-day keys live in storage.ts, where the boot sweep's kept-key list names them. How: This reads those two keys from the namespace object.
 import { subMakFun   } from '../utils/subscribers.ts'; // What: Subscriber Make Function. Why: Permission changes reach this module's own subscribers. How: This makes the subscriber set once, in Module State.
 
@@ -107,15 +108,6 @@ const stoSetFun = ( stoKeyStr : string, stoValStr : string ) => { // What: Stora
 };
 
 // #endregion Storage Access
-
-
-
-// #region Local Day
-
-const padZerFun = ( rawValNum : number ) => String( rawValNum ).padStart( 2, '0' );                                                                        // What: Pad Zero Function. Why: A local-day string needs its month/day components zero-padded to 2 digits each. How: This stringifies the given number and left-pads it with '0' to a length of 2.
-const locDayFun = ( dayDatObj : Date ) => `${ dayDatObj.getFullYear() }-${ padZerFun( dayDatObj.getMonth() + 1 ) }-${ padZerFun( dayDatObj.getDate() ) }`; // What: Local Day Function. Why: The once-per-day guard needs a stable, comparable string for "today" in the user's own local time zone. How: This builds a YYYY-MM-DD string from the given Date's own local year/month/day, zero-padding month and day via padZerFun.
-
-// #endregion Local Day
 
 
 
@@ -337,7 +329,7 @@ async function genNotFun () : Promise< boolean > {
 
 	// #region Daily Claim
 
-	const curDayStr = locDayFun( new Date() ); // What: Current Day String. Why: The once-per-day guard below needs today's own local-day string to compare against. How: This calls locDayFun with a freshly-constructed Date for right now.
+	const curDayStr = isoDayFun( new Date() ); // What: Current Day String. Why: The once-per-day guard below needs today's own local-day string to compare against. How: This calls isoDayFun with a freshly-constructed Date for right now.
 
 
 	if ( stoGetFun( STG_NAM_OBJ.NOT_DAY_STR ) === curDayStr ) return false; // What: Already Notified Guard. Why: This local day must not notify more than once, even across a page reload. How: This compares the persisted last-notified day against curDayStr and returns early on a match.

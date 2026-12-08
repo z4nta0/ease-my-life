@@ -10,6 +10,7 @@ import { HOL_NAM_OBJ } from './holidays.ts';         // What: Holidays Namespace
 import { isoDayFun   } from '../utils/date.ts';      // What: ISO Day Function. Why: Dates are stored and compared as local-calendar YYYY-MM-DD keys. How: This formats a Date (or now) as that key.
 import { nwmDayFun   } from '../utils/date.ts';      // What: Nth-Weekday-Month Day Function. Why: An nth-weekday schedule needs the day that weekday falls on. How: This is called with a year, month, nth, and weekday.
 import { ordSufFun   } from '../utils/date.ts';      // What: Ordinal Suffix Function. Why: Schedule summaries read days as ordinals like 1st or 22nd. How: This is called with the day number.
+import { parDatFun   } from '../utils/date.ts';      // What: Parse Date Function. Why: The generator-anchored date is the last generation's timestamp parsed, or right now when none exists. How: This is exposed under the ancDatFun key of the namespace object.
 import { ranIdeFun   } from '../utils/random-id.ts'; // What: Random Identifier Function. Why: A new reminder with no ID of its own needs a fresh one. How: This mints a 'tk_' ID.
 import { wkdDayFun   } from '../utils/date.ts';      // What: Weekend Day Function. Why: The weekend exclusions need one rule for which days count as the weekend. How: This is called with the date being checked.
 
@@ -104,42 +105,6 @@ type TodVisTyp = { // What: Today Visibility Type. Why: The schedule editor expl
 // #region Helpers
 
 // #region Date Formatting
-
-// #region ancDatFun
-
-/**
- * ancDatFun = Anchor Date Function
- *
- * @summary
- * The Today tab's reminders list is generator-driven, not calendar-
- * driven: a reminder due on a new day shouldn't appear until the Daily
- * Generator (auto or manual "Regenerate") actually runs on/after that
- * day, exactly like picker entries only change on generation. Callers
- * computing what's currently shown on Today (visibility, done-state,
- * streak) should pass this as their date instead of letting it default
- * to live new Date(); callers doing schedule advisories (Data tab,
- * "will this show today" notes) should keep using the real current
- * date.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param genTimStr - Generation Time String: The last generator run's
- *                    timestamp, or a missing value for right now.
- *
- * @returns The generator-anchored Date, or the live current Date.
- *
- * @example
- * ```ts
- * ancDatFun(genTimStr) // => Date
- * ```
- *
-*/
-
-const ancDatFun = ( genTimStr? : string | null ) : Date => genTimStr ? new Date( genTimStr ) : new Date(); // What: Anchor Date Function. Why: Every generator-anchored caller listed above needs one shared rule for "what day is it, for this purpose". How: This builds a Date from genTimStr (the last generation's own ISO timestamp) when given, otherwise falls back to live new Date().
-
-// #endregion ancDatFun
-
-
 
 // #region curIsoFun
 
@@ -1340,7 +1305,7 @@ function visTodFun ( tasLisArr : TasRcdTyp[], remOptObj : RemOptTyp | null | und
 const TAS_NAM_OBJ = { // What: Tasks Namespace Object. Why: Consumers import this one namespace object rather than several individual named exports. How: This maps each of this file's public functions onto an external property name matching its internal name exactly, so external and internal names never drift apart.
 
 
-	ancDatFun : ancDatFun, // What: Anchor Date Function. Why: Callers need the generator-anchored "what day is it" Date by this exact name. How: This exports ancDatFun under its own matching name.
+	ancDatFun : parDatFun, // What: Anchor Date Function. Why: The Today tab's reminders list is generator-driven, so callers computing what Today shows pass the last generation's date instead of live "now", while schedule advisories keep the real current date. How: This exposes parDatFun, which parses the generation timestamp or falls back to the current moment, under the ancDatFun name.
 	curIsoFun : curIsoFun, // What: Current ISO Function. Why: Callers need today's own ISO date string by this exact name. How: This exports curIsoFun under its own matching name.
 	defOptFun : defOptFun, // What: Default Options Function. Why: Callers need the canonical default participation-options shape by this exact name. How: This exports defOptFun under its own matching name.
 	defTasFun : defTasFun, // What: Default Task Function. Why: Callers build a fully-defaulted task/reminder record by this exact name. How: This exports defTasFun under its own matching name.

@@ -432,7 +432,7 @@ const wkdDayFun = ( cheDatObj : Date ) : boolean => cheDatObj.getDay() === 0 || 
 
 // #region Exports
 
-export { DAY_ABB_ARR, DAY_FUL_ARR, dimCouFun, forDatFun, forLonFun, forTimFun, isoDayFun, MON_ABB_ARR, MON_FUL_ARR, nexDatFun, nwmDayFun, ordSufFun, wkdDayFun }; // What: Named Exports. Why: These constants and helpers are the module's public date API. How: This exports the constants and public helpers above by name.
+export { DAY_ABB_ARR, DAY_FUL_ARR, dimCouFun, forDatFun, forLonFun, forTimFun, isoDayFun, MON_ABB_ARR, MON_FUL_ARR, nexDatFun, nwmDayFun, ordSufFun, parDatFun, wkdDayFun }; // What: Named Exports. Why: These constants and helpers are the module's public date API. How: This exports the constants and public helpers above by name.
 
 // #endregion Exports
 

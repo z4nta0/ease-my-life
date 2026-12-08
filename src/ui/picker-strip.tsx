@@ -26,12 +26,21 @@ import type { IteRcdTyp } from '../core/data-model.ts'; // What: Item Record Typ
  * animation.
  *
  * Sections:
+ *  - Constants
  *  - Components
  *  - Exports
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
 */
+
+
+
+// #region Constants
+
+const SHO_QUE_STR = '(max-height: 750px)'; // What: Short Query String. Why: The short-viewport check must read the same media query at its first read and its listener. How: This is the height query both matchMedia calls take, matching the 750px height rule in picker-strip.module.css.
+
+// #endregion Constants
 
 
 
@@ -108,7 +117,7 @@ function PicStrCom ( { canIteArr, forMotBoo, onCycDonFun, picIteObj, styKeyStr }
 	const [ shoVieBoo, setShoVieBoo ] = React.useState( // What: Short Viewport Boolean And Setter. Why: This mirrors picker-strip.module.css's own @media (max-height: 750px) rule, but that alone can't help the 'reel' style: its height is an inline style (rowHeiStr times visRowNum, computed in JS), which no stylesheet rule can shrink, so the row count drops here instead. How: This starts from the media query's current match state and is kept live by the effect right below.
 
 
-		() => typeof matchMedia === 'function' && matchMedia( '(max-height: 750px)' ).matches // What: Initial Short Viewport Check. Why: The starting value must reflect the current viewport height immediately, without waiting for the effect below to run. How: This safely checks matchMedia support before querying the max-height media query's current match state.
+		() => typeof matchMedia === 'function' && matchMedia( SHO_QUE_STR ).matches // What: Initial Short Viewport Check. Why: The starting value must reflect the current viewport height immediately, without waiting for the effect below to run. How: This safely checks matchMedia support before querying the max-height media query's current match state.
 
 
 	);
@@ -121,7 +130,7 @@ function PicStrCom ( { canIteArr, forMotBoo, onCycDonFun, picIteObj, styKeyStr }
 
 
 
-		const medQueObj = matchMedia( '(max-height: 750px)' ); // What: Media Query Object. Why: The same query used for the initial value must be reused here so the listener matches. How: This is the live MediaQueryList the change listener below attaches to.
+		const medQueObj = matchMedia( SHO_QUE_STR ); // What: Media Query Object. Why: The same query used for the initial value must be reused here so the listener matches. How: This is the live MediaQueryList the change listener below attaches to.
 
 
 		const onVieChaFun = ( chaEveObj : MediaQueryListEvent ) => setShoVieBoo( chaEveObj.matches ); // What: On Viewport Change Function. Why: The viewport's own height can cross the 750px breakpoint at any time while the app is open. How: This updates shoVieBoo to the media query's current match state whenever it fires a change event.

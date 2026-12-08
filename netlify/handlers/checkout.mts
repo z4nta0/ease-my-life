@@ -7,8 +7,7 @@ import { admAutFun   } from '../lib/admin-auth.mts'; // What: Admin Authenticati
 import { API_LIV_STR } from '../lib/polar.mts';      // What: API Live String. Why: Production checkouts are created on live Polar. How: This is its address.
 import { API_SAN_STR } from '../lib/polar.mts';      // What: API Sandbox String. Why: Preview checkouts are created in the sandbox. How: This is its address.
 import { isaLivFun   } from '../lib/polar.mts';      // What: Is-A Live Function. Why: Only production uses live Polar. How: This checks the deploy context.
-import { PRO_LIV_STR } from '../lib/polar.mts';      // What: Product Live String. Why: Production sells the live product. How: This is its ID.
-import { PRO_SAN_STR } from '../lib/polar.mts';      // What: Product Sandbox String. Why: Previews sell the sandbox product. How: This is its ID.
+import { proIdeFun   } from '../lib/polar.mts';      // What: Product Identifier Function. Why: Each Polar has its own copy of the product. How: This picks this deploy's product ID.
 
 
 import type { NetCotTyp } from '../lib/polar.mts'; // What: Netlify Context Type. Why: The function reads which deploy it runs in. How: This types the one field of Netlify's context it uses.
@@ -119,7 +118,7 @@ async function cheSerFun ( reqCurObj : Request, netCotObj : NetCotTyp ) : Promis
 
 	const isaLivBoo = isaLivFun( netCotObj.deploy.context ); // What: Is-A Live Boolean. Why: Only production uses live Polar. How: This checks the deploy context.
 	const polTokStr = process.env.POLAR_ACCESS_TOKEN;        // What: Polar Token String. Why: Polar's API needs the organization's token. How: This reads the deploy's secret.
-	const proIdeStr = isaLivBoo ? PRO_LIV_STR : PRO_SAN_STR; // What: Product Identifier String. Why: Each Polar has its own copy of the product. How: This picks this deploy's.
+	const proIdeStr = proIdeFun( netCotObj.deploy.context ); // What: Product Identifier String. Why: Each Polar has its own copy of the product. How: This picks this deploy's.
 
 
 	if ( !polTokStr || !proIdeStr ) return errResFun( 'Checkout isn’t set up on this version of the site yet.', 503 ); // What: Setup Guard. Why: A preview without the sandbox set up can't sell anything. How: This says so.

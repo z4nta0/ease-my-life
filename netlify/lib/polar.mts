@@ -130,6 +130,35 @@ function ordUidFun ( ordCurObj : PolOrdTyp ) : string | null {
 
 
 
+// #region proIdeFun
+
+/**
+ * proIdeFun = Product Identifier Function
+ *
+ * @summary
+ * Picks the Polar product a deploy sells: the live product for the
+ * production context and the sandbox copy for every other context, so the
+ * checkout and the webhook can never disagree about which one counts.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param depCotStr - Deploy Context String: Netlify's deploy context.
+ *
+ * @returns The deploy's product ID.
+ *
+ * @example
+ * ```ts
+ * proIdeFun(netCotObj.deploy.context) // => 'a1b2c3d4-...'
+ * ```
+ *
+*/
+
+const proIdeFun = ( depCotStr : string ) : string => isaLivFun( depCotStr ) ? PRO_LIV_STR : PRO_SAN_STR; // What: Product Identifier Function. Why: Each Polar has its own copy of the product. How: This returns the live product ID for the production context and the sandbox ID otherwise.
+
+// #endregion proIdeFun
+
+
+
 // #region verWebFun
 
 /**
@@ -226,7 +255,7 @@ function verWebFun ( bodTexStr : string, reqHeaObj : Headers, webSecStr : string
 
 // #region Exports
 
-export { API_LIV_STR, API_SAN_STR, isaLivFun, type NetCotTyp, ordUidFun, type PolOrdTyp, PRO_LIV_STR, PRO_SAN_STR, verWebFun }; // What: Named Exports. Why: Polar's addresses, products, checks, and order and context types are kept in one place. How: This exports them by name.
+export { API_LIV_STR, API_SAN_STR, isaLivFun, type NetCotTyp, ordUidFun, type PolOrdTyp, PRO_LIV_STR, PRO_SAN_STR, proIdeFun, verWebFun }; // What: Named Exports. Why: Polar's addresses, products, checks, and order and context types are kept in one place. How: This exports them by name.
 
 // #endregion Exports
 

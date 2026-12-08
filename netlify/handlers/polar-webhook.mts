@@ -3,12 +3,10 @@
 
 // #region Imports
 
-import { admAutFun   } from '../lib/admin-auth.mts'; // What: Admin Authentication Function. Why: The webhook sets and clears the paid claim. How: This returns Firebase's admin auth service.
-import { isaLivFun   } from '../lib/polar.mts';      // What: Is-A Live Function. Why: Production listens to live Polar and previews to the sandbox. How: This checks the deploy context.
-import { ordUidFun   } from '../lib/polar.mts';      // What: Order UID Function. Why: An order names its account through the checkout's tags. How: This reads them.
-import { PRO_LIV_STR } from '../lib/polar.mts';      // What: Product Live String. Why: Only the sync product unlocks sync. How: This is the live product's ID.
-import { PRO_SAN_STR } from '../lib/polar.mts';      // What: Product Sandbox String. Why: Previews check the sandbox product. How: This is its ID.
-import { verWebFun   } from '../lib/polar.mts';      // What: Verify Webhook Function. Why: Only Polar may mark an account paid. How: This checks the signature.
+import { admAutFun } from '../lib/admin-auth.mts'; // What: Admin Authentication Function. Why: The webhook sets and clears the paid claim. How: This returns Firebase's admin auth service.
+import { ordUidFun } from '../lib/polar.mts';      // What: Order UID Function. Why: An order names its account through the checkout's tags. How: This reads them.
+import { proIdeFun } from '../lib/polar.mts';      // What: Product Identifier Function. Why: Only the sync product unlocks sync, and each Polar has its own copy. How: This picks this deploy's product ID.
+import { verWebFun } from '../lib/polar.mts';      // What: Verify Webhook Function. Why: Only Polar may mark an account paid. How: This checks the signature.
 
 
 import type { NetCotTyp } from '../lib/polar.mts'; // What: Netlify Context Type. Why: The webhook reads which deploy it runs in. How: This types the one field of Netlify's context it uses.
@@ -164,7 +162,7 @@ async function webSerFun ( reqCurObj : Request, netCotObj : NetCotTyp ) : Promis
 
 	const webEveObj : { data : PolOrdTyp, type : string } = JSON.parse( bodTexStr ); // What: Webhook Event Object. Why: The event's type and order decide what happens. How: This parses the body.
 
-	const proIdeStr = isaLivFun( netCotObj.deploy.context ) ? PRO_LIV_STR : PRO_SAN_STR; // What: Product Identifier String. Why: Only the sync product unlocks sync. How: This picks this deploy's product.
+	const proIdeStr = proIdeFun( netCotObj.deploy.context ); // What: Product Identifier String. Why: Only the sync product unlocks sync. How: This picks this deploy's product.
 
 	const paiNowBoo = webEveObj.type === 'order.paid';                                             // What: Paid Now Boolean. Why: A payment sets the claim. How: This is true for order.paid.
 	const proMatBoo = ( webEveObj.data.product_id || webEveObj.data.product?.id ) === proIdeStr;   // What: Product Match Boolean. Why: Only the sync product unlocks sync. How: This compares the order's product, read from either of the fields Polar sends it in.
