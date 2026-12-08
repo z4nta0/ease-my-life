@@ -7,6 +7,7 @@ import cssModObj from './tab-stats.module.css'; // What: CSS Module Object. Why:
 import React     from 'react';                  // What: React. Why: This is the UI library the whole file's component and its hooks are built on. How: This is used directly (React.useState, for one) throughout instead of importing individual named hooks.
 
 
+import { BRA_MAR_STR  } from '../../ui/brand-mark.ts';        // What: Brand Mark String. Why: The logo mark draws the brand glyph from this one path. How: This is the path data the glyph element's d attribute takes.
 import { CAD_NAM_OBJ  } from '../../core/cadence.ts';         // What: Cadence Namespace Object. Why: A cadence-scoped picker's run gaps need relabeling into real period words instead of raw day counts. How: This is called via CAD_NAM_OBJ.uniWorFun to turn a day/period count into "week"/"month"/"year" wording.
 import { CarSurCom    } from '../../ui/card-surface.tsx';     // What: Card Surface Component. Why: Every stat card on this page shares the same rounded container chrome. How: This wraps each headline/breakdown/heatmap block rendered below.
 import { CON_NAM_OBJ  } from '../../core/conditionals.ts';    // What: Conditionals Namespace Object. Why: A conditional's own target falls back to the shared default odds. How: This reads CON_NAM_OBJ.DEF_ODD_NUM.
@@ -2925,7 +2926,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 								}}
 
 								clipPath='url(#braMarCli--sta)'
-								d='M 24.467 527.792 C 67.266 416.298 77.088 228.913 172.207 434.412 C 200.739 535.77 262.562 434.412 314.873 292.51 C 381.45 120.201 450.381 44.636 528.854 24.365 C 521.725 22.337 512.215 24.365 493.193 34.5 C 369.548 105.451 295.85 292.51 234.029 363.461 C 186.473 414.14 167.451 241.831 124.651 262.102 C 101.828 270.008 60.133 375.754 24.467 527.792 Z'
+								d={ BRA_MAR_STR }
 								strokeLinecap='round'
 								strokeLinejoin='round'
 								strokeWidth='8'

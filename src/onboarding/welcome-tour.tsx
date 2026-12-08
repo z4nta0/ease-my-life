@@ -6,6 +6,7 @@
 import React from 'react'; // What: React. Why: WelTouCom calls React hooks through the React namespace. How: This is used directly (React.useState, for one) throughout WelTouCom below.
 
 
+import { BRA_MAR_STR } from '../ui/brand-mark.ts';              // What: Brand Mark String. Why: The logo mark draws the brand glyph from this one path. How: This is the path data the glyph element's d attribute takes.
 import { emlTouObj   } from '../state/tour-bus.ts';             // What: Ease-My-Life Tour Object. Why: This is the shared observable tour bus other tabs read to react to the Welcome Tour without a context provider. How: This is written to via .set() in finTouFun below.
 import { GuiTouCom   } from './tour-runner.tsx';                // What: Guided Tour Component. Why: This is the generic spotlight-tour engine that actually drives the Welcome Tour once the intro modal is accepted. How: This is rendered while onbPhaStr is 'tour', passed this file's own step array and side effects.
 import { hydStaFun   } from '../state/onboarding-seed-data.ts'; // What: Hydrate Stats Function. Why: The precomputed sample history stores day-offsets, not real dates. How: This converts those offsets into real ISO dates relative to today inside the seeding effect below.
@@ -66,8 +67,6 @@ import type { StaAppTyp } from '../core/data-model.ts'; // What: State App Type.
 
 
 // #region Constants
-
-const BRA_MAR_STR = 'M 24.467 527.792 C 67.266 416.298 77.088 228.913 172.207 434.412 C 200.739 535.77 262.562 434.412 314.873 292.51 C 381.45 120.201 450.381 44.636 528.854 24.365 C 521.725 22.337 512.215 24.365 493.193 34.5 C 369.548 105.451 295.85 292.51 234.029 363.461 C 186.473 414.14 167.451 241.831 124.651 262.102 C 101.828 270.008 60.133 375.754 24.467 527.792 Z'; // What: Brand Mark String. Why: This is the app's own brand glyph path, drawn as the intro modal's icon. How: This is passed as the sole <path>'s own d attribute inside the icoTopEle prop below.
 
 const BRA_ICO_ELE = ( // What: Brand Icon Element. Why: The intro modal's own icon never depends on props or state, so it is built once rather than on every render. How: This is passed as IntModCom's own icoTopEle prop below.
 
