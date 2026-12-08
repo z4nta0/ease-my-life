@@ -24,16 +24,11 @@ import { test        } from '@playwright/test';     // What: Test. Why: Each che
  * lands on the control that opened the closed part or on what took its
  * place, such as a delete confirm's "Cancel" handing focus back to "Delete".
  *
- * Sections:
- *  - Module Init
- *
  * @author z4nta0 <https://github.com/z4nta0>
  *
 */
 
 
-
-// #region Module Init
 
 test.use( { contextOptions : { reducedMotion : 'reduce' } } ); // What: Reduced Motion Use. Why: The closing parts would otherwise still be animating when the checks read focus. How: This makes every page prefer reduced motion.
 
@@ -574,10 +569,6 @@ test( 'leaving help mode with Escape hands focus from a badge to the help toggle
 
 
 } );
-
-
-
-// #endregion Module Init
 
 
 

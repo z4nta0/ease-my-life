@@ -24,7 +24,6 @@ import type { Page } from '@playwright/test'; // What: Page. Why: The helper dri
  * the app already loaded and reads which path showed the notification.
  *
  * Sections:
- *  - Types
  *  - Constants
  *  - Helpers
  *  - Module Init
@@ -32,14 +31,6 @@ import type { Page } from '@playwright/test'; // What: Page. Why: The helper dri
  * @author z4nta0 <https://github.com/z4nta0>
  *
 */
-
-
-
-// #region Types
-
-type NotRunTyp = { ellMilNum : number; recLisArr : string[]; resValBoo : boolean }; // What: Notification Run Type. Why: A test reads the call's result, the paths it took, and how long it waited. How: This types notRunFun's resolved value.
-
-// #endregion Types
 
 
 
@@ -52,6 +43,8 @@ const NOT_MOD_STR = '/src/platform/notify.ts'; // What: Notification Module Stri
 
 
 // #region Helpers
+
+type NotRunTyp = { ellMilNum : number; recLisArr : string[]; resValBoo : boolean }; // What: Notification Run Type. Why: A test reads the call's result, the paths it took, and how long it waited. How: This types notRunFun's resolved value.
 
 // #region notRunFun
 
