@@ -289,6 +289,8 @@ function SkiButCom ( { entIdeStr, onSkiEntFun } : SbcProTyp ) : React.JSX.Elemen
 
 
 			<IcoSvgCom
+				className={ cssModObj.actIcoSvg }
+
 				icoNamStr='skiEle'
 				sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
 			/>{ /* What: Icon SVG Component. Why: The Skip action needs a recognizable glyph. How: This renders the 'skiEle' icon at a fixed size. */ }
@@ -580,6 +582,8 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediModBoo, entRcdObj, is
 
 
 							<IcoSvgCom
+								className={ cssModObj.actIcoSvg }
+
 								icoNamStr='croEle'
 								sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
 							/>{ /* What: Icon SVG Component. Why: The Cancel action needs a recognizable dismiss glyph. How: This renders the 'croEle' icon at a fixed size. */ }
@@ -1004,7 +1008,7 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediModBoo, entRcdObj, is
 
 
 							<IcoSvgCom
-								className={ cssModObj.rolIcoSvg }
+								className={` ${ cssModObj.actIcoSvg }   ${ cssModObj.rolIcoSvg } `}
 
 								icoNamStr='refEle'
 								sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
@@ -1072,6 +1076,8 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediModBoo, entRcdObj, is
 
 
 						<IcoSvgCom
+							className={ cssModObj.actIcoSvg }
+
 							icoNamStr='ediEle'
 							sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
 						/>{ /* What: Icon SVG Component. Why: The Edit action needs a recognizable glyph. How: This renders the 'ediEle' icon at a fixed size. */ }
