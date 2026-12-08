@@ -7,6 +7,7 @@ import cssModObj from './picker-controls.module.css'; // What: CSS Module Object
 import React     from 'react';                        // What: React. Why: PicConCom is built directly on React's own APIs. How: This is used directly for hooks and fragments (React.useState and the like) instead of importing individual named hooks.
 
 
+import { annStaFun    } from '../../ui/announce.ts';         // What: Announce Status Function. Why: A saved Controls draft needs to tell screen reader users the result, since Controls closes and the focused button goes away. How: This is called once, from savCloFun.
 import { ButBasCom    } from '../../ui/button.tsx';          // What: Button Base Component. Why: PicConCom's own footer and inline actions need consistently-styled buttons. How: This is rendered throughout PicConCom.
 import { CAD_NAM_OBJ  } from '../../core/cadence.ts';        // What: Cadence Namespace Object. Why: PicConCom needs the shared cadence math/summary helpers to render its own "How often?" tip and select options. How: This is called throughout PicConCom for its cadence tip, summary, and weekday tip text.
 import { CAD_OPT_ARR  } from '../../ui/cadence-control.tsx'; // What: Cadence Options Array. Why: PicConCom's own daily-cadence summary needs the daily cadence's sub-explanation. How: This is looked up by key 'daily' inside PicConCom's cadence-summary block.
@@ -904,6 +905,8 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 		cmtPicFun(); // What: Commit Picker Call. Why: "Save" keeps every change. How: This calls cmtPicFun.
+
+		annStaFun( 'Picker saved.' ); // What: Picker Saved Announce Call. Why: A screen-reader user needs to hear that the save worked, since Controls closes. How: This announces a fixed confirmation, and "Cancel" does not.
 
 		onColConFun(); // What: Collapse Controls Call. Why: "Save" closes the Controls disclosure. How: This calls the parent's own collapse callback.
 

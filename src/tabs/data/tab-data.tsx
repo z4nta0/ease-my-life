@@ -2847,7 +2847,15 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 																	} }
 																	onPatIteFun={ patDraFun }
-																	onSavEdiFun={ () => keeCloFun( iteCurObj.id ) }
+																	onSavEdiFun={ () => { // What: Item Save Handler. Why: "Save" keeps the row's edits and tells screen reader users the result, which the collapse chevron's own keep does not. How: This calls keeCloFun, then announces a fixed confirmation.
+
+
+																		keeCloFun( iteCurObj.id ); // What: Keep Close Call. Why: "Save" keeps and closes the row the same way the chevron does. How: This calls keeCloFun with the row's ID.
+
+																		annStaFun( 'Item saved.' ); // What: Item Saved Announce Call. Why: A screen-reader user needs to hear that the save worked, since the editor closes. How: This announces a fixed confirmation.
+
+
+																	} }
 																/>{ /* What: Item Editor Component. Why: This is the shared picker-item editor, reused so Today and Data stay exact copies. How: This is passed the row's draft (or its item while closing), its picker and items, and every handler this row's own lifecycle needs. */ }
 
 
