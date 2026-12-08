@@ -4,6 +4,7 @@
 // #region Imports
 
 import { expect    } from '@playwright/test';      // What: Expect. Why: Each check passes only when the typed markup stayed text. How: This asserts on what each check reads from the page.
+import { opeDayFun } from '../support/app.ts';     // What: Open Day Function. Why: The saved day-off card is shown by reloading the fixed day. How: This opens the day and waits for its list.
 import { opeFixFun } from '../support/app.ts';     // What: Open Fixture Function. Why: Each field is typed into on real data. How: This loads the backup on its fixed day.
 import { polSetFun } from '../support/policy.ts';  // What: Policy Setup Function. Why: The fields are used under the headers Netlify really sends. How: This adds the headers and the violation listener.
 import { polVioFun } from '../support/policy.ts';  // What: Policy Violation Function. Why: Markup rendered as HTML would try to run its handler, which the policy refuses and reports. How: This reads the recorded violations.
@@ -12,6 +13,7 @@ import { subHolFun } from '../support/app.ts';     // What: Submit Holiday Funct
 import { test      } from '@playwright/test';      // What: Test. Why: Each field is its own test. How: This declares them.
 import { waiStaFun } from '../support/storage.ts'; // What: Wait State Function. Why: The typed name is checked once it's saved and shown again. How: This waits for it in IndexedDB.
 import { watErrFun } from '../support/watch.ts';   // What: Watch Errors Function. Why: A page error during a check is a failure even when the check itself passes. How: This collects page and console errors.
+import { wriStaFun } from '../support/storage.ts'; // What: Write State Function. Why: A saved day-off card is put on Today by writing the state. How: This writes it into IndexedDB.
 
 
 import type { Locator } from '@playwright/test'; // What: Locator. Why: The text check can take the element that should show the name. How: This types its optional locator parameter.
@@ -236,6 +238,73 @@ test( 'a conditional name typed as markup shows as text', async ( { page : curPa
 
 
 	await texCheFun( curPagObj, savNamStr ); // What: Text Check Call. Why: The saved name shows again in the conditional's row. How: This checks it shows as text and ran nothing.
+
+
+} );
+
+
+
+test( 'a conditional card text typed as markup shows as text on its Today day-off card', async ( { page : curPagObj } ) => { // What: Conditional Card Text Test. Why: A conditional's replacement card text shows again on its Today day-off card. How: This adds a conditional with the payload as its card text, saves it, puts a day-off card for it on Today, and checks the text shows as text.
+
+
+	// #region Conditional Add
+
+	await selTabFun( curPagObj, 'data' ); // What: Tab Switch Call. Why: Conditionals are added on the Data tab. How: This switches to it.
+
+
+	const conSecLoc = curPagObj.locator( '[data-element-name-hook~="conCatSec"]' ); // What: Conditional Section Locator. Why: Conditionals have their own card. How: This finds it.
+
+
+	await conSecLoc.locator( '[data-element-name-hook~="catHeaBut"]' ).click(); // What: Section Open Click. Why: The add button lives in the open card. How: This opens it.
+
+	await conSecLoc.locator( '[data-element-name-hook~="rowAddBut"]' ).click(); // What: Add Click Call. Why: New conditionals start from the add button. How: This opens a new row.
+
+	await conSecLoc.locator( '[data-element-name-hook~="rowNamInp"]' ).last().fill( 'Markup Card Conditional' ); // What: Name Fill Call. Why: A conditional needs a name to be saved. How: This types one.
+
+	await conSecLoc.locator( 'input[id^="carTexInp--"]' ).last().fill( INJ_PAY_STR ); // What: Card Text Fill Call. Why: The payload is typed where the day-off card's text goes. How: This fills the replacement card text field.
+
+	await conSecLoc.locator( '[data-element-name-hook~="conFooDiv"]' ).last().getByRole( 'button', { exact : true, name : 'Save' } ).click(); // What: Save Click Call. Why: The conditional is created on save. How: This clicks it.
+
+
+	const savStaObj = await waiStaFun( curPagObj, ( staAppObj ) => staAppObj.conditionals.some( ( curConObj ) => curConObj.cardText === INJ_PAY_STR ), 'conditional card text saved' ); // What: Saved State Object. Why: The card text is checked once saved. How: This waits for a conditional holding the payload in IndexedDB.
+	const savConObj = savStaObj.conditionals.find( ( curConObj ) => curConObj.cardText === INJ_PAY_STR )!;                                                                             // What: Saved Conditional Object. Why: The day-off card is built from it. How: This reads it from the saved state. // What: Non-Null Note. Why: The wait above only resolves once a conditional matches. How: The ! tells TypeScript the find succeeded.
+
+	// #endregion Conditional Add
+
+
+
+	// #region Day-Off Card Open
+
+	savStaObj.today.entries.push( { // What: Day-Off Entry Push. Why: A day-off card only appears once the generator triggers the conditional, which a coin flip decides. How: This adds the card the generator would build for the saved conditional.
+
+
+		cardText      : savConObj.cardText,   // What: Card Text. Why: The card shows the conditional's own text. How: This copies the saved payload.
+		conditionalId : savConObj.id,         // What: Conditional ID. Why: The card belongs to the conditional. How: This copies its ID.
+		condName      : savConObj.name,       // What: Condition Name. Why: The card's title names the conditional. How: This copies its name.
+		done          : false,                // What: Done. Why: The card starts unchecked. How: This is false.
+		eid           : 'markupDayOffEntry',  // What: Entry Identifier. Why: Every entry has its own ID. How: This is a fixed one.
+		group         : 'Other',              // What: Group. Why: The card sits in a group. How: This is the fallback group.
+		itemId        : null,                 // What: Item ID. Why: A day-off card has no item. How: This is null.
+		kind          : 'dayoff',             // What: Kind. Why: The entry must render as a day-off card. How: This is the day-off kind.
+		pending       : null,                 // What: Pending. Why: A day-off card stages nothing. How: This is null.
+		pickerId      : null,                 // What: Picker ID. Why: A day-off card has no picker of its own. How: This is null.
+		pickerName    : 'Markup Card Picker', // What: Picker Name. Why: The card's title names its picker. How: This is a plain name.
+		revert        : null,                 // What: Revert. Why: Nothing has been checked off to undo. How: This is null.
+		skipped       : false                 // What: Skipped. Why: The card starts unskipped. How: This is false.
+
+
+	} );
+
+
+	await wriStaFun( curPagObj, savStaObj ); // What: State Write Call. Why: The app loads the day with the card in its list. How: This writes the state with the day-off entry.
+
+	await opeDayFun( curPagObj, '2026-10-05' ); // What: Day Open Call. Why: Today shows the saved list. How: This reloads the app on the fixed day.
+
+	// #endregion Day-Off Card Open
+
+
+
+	await texCheFun( curPagObj, INJ_PAY_STR ); // What: Text Check Call. Why: The card text shows again on the day-off card. How: This checks it shows as text and ran nothing.
 
 
 } );
