@@ -789,8 +789,6 @@
 }
 
 
-/* #region chvDisSpa */
-
 .chvDisSpa,
 .chvDisBut { /* What: Chevron Disclosure Span And Button. Why: A disclosure shows which way it will open. How: This sets the muted icon in an inline box that turns when opened, easing its turn. */
 
@@ -824,8 +822,6 @@
 
 }
 
-/* #endregion chvDisSpa */
-
 
 
 /* #region catMaiSpa */
@@ -857,8 +853,6 @@
 }
 
 
-/* #region catCouSpa */
-
 .catCouSpa { /* What: Category Count Span. Why: The picker's counts read as small mono metadata under the name. How: This sets the count pieces on one baseline in muted mono type. */
 
 
@@ -872,8 +866,6 @@
 
 
 }
-
-/* #endregion catCouSpa */
 
 /* #endregion catMaiSpa */
 
@@ -1205,8 +1197,6 @@
 
 
 
-/* #region rowAddBut */
-
 .rowAddSpa,
 .rowAddBut { /* What: Row Add Span And Button. Why: Adding an item is a full-width row at the top of the list. How: This sets an uppercase mono label beside its plus icon, divided from the rows below, and eases its hover color, press, and focus ring. */
 
@@ -1263,8 +1253,6 @@
 
 
 }
-
-/* #endregion rowAddBut */
 
 
 
@@ -1547,8 +1535,6 @@
 
 
 
-/* #region rowChvBut */
-
 .rowChvSpa,
 .rowChvBut { /* What: Row Chevron Span And Button. Why: The chevron keeps a fixed slot at the row's end. How: This stops it from growing or shrinking and mutes its color, and eases its hover, press, and focus ring. */
 
@@ -1620,8 +1606,6 @@
 
 
 }
-
-/* #endregion rowChvBut */
 
 /* #endregion lisRowBut */
 

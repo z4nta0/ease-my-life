@@ -237,8 +237,6 @@
 }
 
 
-/* #region carGriSpa */
-
 .carGriSpa { /* What: Card Grip Span. Why: In Edit Mode a handle in place of the checkbox drags the card to a new spot. How: This draws a small muted square that takes touch drags and tints on hover, and eases its press and focus ring. */
 
 
@@ -285,8 +283,6 @@
 
 
 }
-
-/* #endregion carGriSpa */
 
 
 

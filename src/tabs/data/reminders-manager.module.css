@@ -120,8 +120,6 @@
 }
 
 
-/* #region chvDisSpa */
-
 .chvDisSpa,
 .chvDisBut { /* What: Chevron Disclosure Span And Button. Why: A disclosure shows which way it will open. How: This sets the muted icon in an inline box that turns when opened, and eases that turn. */
 
@@ -155,8 +153,6 @@
 
 }
 
-/* #endregion chvDisSpa */
-
 
 
 /* #region catMaiSpa */
@@ -188,8 +184,6 @@
 }
 
 
-/* #region catCouSpa */
-
 .catCouSpa { /* What: Category Count Span. Why: The section's counts read as small mono metadata under the name. How: This sets the count pieces on one baseline in muted mono type. */
 
 
@@ -203,8 +197,6 @@
 
 
 }
-
-/* #endregion catCouSpa */
 
 /* #endregion catMaiSpa */
 
@@ -569,8 +561,6 @@
 }
 
 
-/* #region fooRigDiv */
-
 .fooRigDiv { /* What: Footer Right Div. Why: "Cancel" and "Save" pair up on the right. How: This lays them out in a fixed-size row pushed right. */
 
 
@@ -582,15 +572,11 @@
 
 }
 
-/* #endregion fooRigDiv */
-
 /* #endregion matFooDiv */
 
 /* #endregion remMatDiv */
 
 
-
-/* #region rowAddBut */
 
 .rowAddSpa,
 .rowAddBut { /* What: Row Add Span And Button. Why: Adding a reminder is a full-width row at the top of the list. How: This sets an uppercase mono label beside its plus icon, divided from the rows below, and eases its hover color, press, and focus ring. */
@@ -648,8 +634,6 @@
 
 
 }
-
-/* #endregion rowAddBut */
 
 
 
@@ -774,8 +758,6 @@
 }
 
 
-/* #region rowIcoSpa */
-
 .rowIcoSpa { /* What: Row Icon Span. Why: Each row leads with an icon for its reminder's kind. How: This draws a small rounded tile tinted in the accent color. */
 
 
@@ -799,8 +781,6 @@
 
 
 }
-
-/* #endregion rowIcoSpa */
 
 
 
@@ -890,8 +870,6 @@
 
 
 
-/* #region rowChvBut */
-
 .rowChvSpa,
 .rowChvBut { /* What: Row Chevron Span And Button. Why: The chevron keeps a fixed slot at the row's end. How: This stops it from growing or shrinking and mutes its color, and eases its hover, press, and focus ring. */
 
@@ -963,8 +941,6 @@
 
 
 }
-
-/* #endregion rowChvBut */
 
 /* #endregion lisRowBut */
 
