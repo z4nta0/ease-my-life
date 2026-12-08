@@ -1,14 +1,6 @@
 
 
 
-// #region Imports
-
-import type { RefObject } from 'react'; // What: Ref Object. Why: The frozen row's position persists across renders in the caller's ref. How: This types freEdiFun's froRowRef.
-
-// #endregion Imports
-
-
-
 /**
  * list-sorting.ts = List Sorting
  *
@@ -78,7 +70,7 @@ type SorRowTyp = { actBoo? : boolean | null, booNum? : number | null, couNum? : 
  *
 */
 
-function freEdiFun< T extends { id : string } > ( sorLisArr : T[], opeIdeStr : string | null | undefined, newIdeStr : string | null | undefined, froRowRef : RefObject< { ideStr : string, indNum : number } | null > ) : T[] {
+function freEdiFun< T extends { id : string } > ( sorLisArr : T[], opeIdeStr : string | null | undefined, newIdeStr : string | null | undefined, froRowRef : React.RefObject< { ideStr : string, indNum : number } | null > ) : T[] {
 
 
 	if ( opeIdeStr == null ) { // What: No Open Row Guard. Why: With nothing currently open for editing, there is no frozen position to maintain at all. How: This clears any stale frozen record and returns the live sorted list completely unmodified.

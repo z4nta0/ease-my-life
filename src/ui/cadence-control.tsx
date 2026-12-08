@@ -18,7 +18,6 @@ import { SegConCom   } from './segmented-control.tsx'; // What: Segment Control 
 
 import type { CadFieTyp } from '../core/cadence.ts';    // What: Cadence Field Type. Why: The editor reads and patches a picker's cadence fields. How: This types CccProTyp's value and patches.
 import type { CadNamTyp } from '../core/data-model.ts'; // What: Cadence Name Type. Why: Each cadence option's key is one of the fixed cadences. How: This types CAD_OPT_ARR's keys, so the cadence picker hands back a real cadence.
-import type { JSX       } from 'react';                 // What: JSX. Why: The component declares the element it returns. How: This types its return as a JSX element.
 
 // #endregion Imports
 
@@ -76,7 +75,7 @@ import type { JSX       } from 'react';                 // What: JSX. Why: The c
  *
 */
 
-const CAD_OPT_ARR : { keyStr : CadNamTyp, labStr : string, subEle : JSX.Element }[] = [ // What: Cadence Options Array. Why: The top-level cadence picker below needs one option per cadence, each carrying its own live sub-explanation. How: This is passed as the top SegConCom's own optIteArr prop below.
+const CAD_OPT_ARR : { keyStr : CadNamTyp, labStr : string, subEle : React.JSX.Element }[] = [ // What: Cadence Options Array. Why: The top-level cadence picker below needs one option per cadence, each carrying its own live sub-explanation. How: This is passed as the top SegConCom's own optIteArr prop below.
 
 
 	{ // What: Daily Cadence Option. Why: A picker that surfaces every day it runs, the default, needs its own option. How: This pairs the 'daily' key with its label and live explanation.
@@ -196,7 +195,7 @@ type AlcProTyp = { cadNamStr : CadNamTyp, labTexStr : string }; // What: Anchor-
  *
 */
 
-function AncLabCom ( { cadNamStr, labTexStr } : AlcProTyp ) : JSX.Element {
+function AncLabCom ( { cadNamStr, labTexStr } : AlcProTyp ) : React.JSX.Element {
 
 
 	return (
@@ -256,7 +255,7 @@ type DecProTyp = { ariLabStr : string, dayCouNum : number, onChange : ( dayValNu
  *
 */
 
-function DomSelCom ( { ariLabStr, dayCouNum, onChange, value } : DecProTyp ) : JSX.Element {
+function DomSelCom ( { ariLabStr, dayCouNum, onChange, value } : DecProTyp ) : React.JSX.Element {
 
 
 	return (
@@ -324,7 +323,7 @@ type DscProTyp = { ariLabStr : string, onChange : ( dowValNum : number ) => void
  *
 */
 
-function DowSelCom ( { ariLabStr, onChange, value } : DscProTyp ) : JSX.Element {
+function DowSelCom ( { ariLabStr, onChange, value } : DscProTyp ) : React.JSX.Element {
 
 
 	return (
@@ -392,7 +391,7 @@ type MscProTyp = { onChange : ( monValNum : number ) => void, value : number }; 
  *
 */
 
-function MonSelCom ( { onChange, value } : MscProTyp ) : JSX.Element {
+function MonSelCom ( { onChange, value } : MscProTyp ) : React.JSX.Element {
 
 
 	return (
@@ -462,7 +461,7 @@ type NecProTyp = { dowValNum : number, onPatChaFun : ( patValObj : CadFieTyp ) =
  *
 */
 
-function NthSelCom ( { dowValNum, onPatChaFun, ordValNum } : NecProTyp ) : JSX.Element {
+function NthSelCom ( { dowValNum, onPatChaFun, ordValNum } : NecProTyp ) : React.JSX.Element {
 
 
 	return (
@@ -552,7 +551,7 @@ type CccProTyp = { onChange : ( patValObj : CadFieTyp ) => void, value : CadFieT
  *
 */
 
-function CadConCom ( { onChange, value } : CccProTyp ) : JSX.Element {
+function CadConCom ( { onChange, value } : CccProTyp ) : React.JSX.Element {
 
 
 	const norCadObj = CAD_NAM_OBJ.norCadFun( value || {} );                                                         // What: Normalized Cadence Object. Why: Every field read throughout this component needs a fully-defaulted cadence value, not a possibly-partial draft. How: This calls CAD_NAM_OBJ.norCadFun against the caller's own value, falling back to an empty object for a brand-new draft.

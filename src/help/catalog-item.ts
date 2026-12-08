@@ -4,7 +4,6 @@
 // #region Imports
 
 import type { HelRecTyp } from './geometry.ts'; // What: Help Rect Type. Why: A title function receives its item's measured rect. How: This types HelIteTyp's titStr function.
-import type { ReactNode } from 'react';         // What: React Node. Why: A tip's body is renderable content. How: This types HelIteTyp's bodEle.
 import type { ShaRadTyp } from './geometry.ts'; // What: Shape Radius Type. Why: A shape function computes a cutout's radius. How: This types HelIteTyp's shaStr function's return.
 
 // #endregion Imports
@@ -39,7 +38,7 @@ type HelIteTyp = { // What: Help Item Type. Why: Every help catalog item, on eve
 
 
 	absStr?    : string;                                                               // What: Always-Below-Selector String. Why: On some pages a tall target leaves no room above it for the tip. How: When this selector matches anything, the tip always opens below its target.
-	bodEle     : ReactNode | ( () => ReactNode );                                      // What: Body Element. Why: The tip's body copy can bold phrases or carry an inline icon, and sometimes depends on live page state. How: This is JSX, or a function HelTipCom calls when the tip opens.
+	bodEle     : React.ReactNode | ( () => React.ReactNode );                          // What: Body Element. Why: The tip's body copy can bold phrases or carry an inline icon, and sometimes depends on live page state. How: This is JSX, or a function HelTipCom calls when the tip opens.
 	feoBoo?    : boolean;                                                              // What: First-Element-Only Boolean. Why: Some selectors match one element per section where only the first should be highlighted. How: This keeps just the first match.
 	groStr?    : string;                                                               // What: Group String. Why: The columns of one table-style row are highlighted flush together. How: HelOveCom groups every item sharing this value and snaps their highlights edge to edge.
 	ideStr     : string;                                                               // What: Identifier String. Why: HelOveCom tracks which item is open. How: This is the item's unique key, also used in its badge and tip's React keys.

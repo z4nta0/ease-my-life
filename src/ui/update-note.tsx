@@ -10,9 +10,6 @@ import React     from 'react';                    // What: React. Why: The note 
 import { ButBasCom   } from './button.tsx';          // What: Button Base Component. Why: The "Reload" action is a shared button like every other. How: This renders it.
 import { UPD_NAM_OBJ } from '../platform/update.ts'; // What: Update Namespace Object. Why: The note shows once an update is ready and reloads on demand. How: This reads the update state and calls its reload.
 
-
-import type { JSX } from 'react'; // What: JSX. Why: The component declares the element it returns. How: This types its return as a JSX element.
-
 // #endregion Imports
 
 
@@ -60,7 +57,7 @@ import type { JSX } from 'react'; // What: JSX. Why: The component declares the 
  *
 */
 
-function UpdNotCom () : JSX.Element {
+function UpdNotCom () : React.JSX.Element {
 
 
 	const updReaBoo = React.useSyncExternalStore( UPD_NAM_OBJ.subAddFun, UPD_NAM_OBJ.updReaFun ); // What: Update Ready Boolean. Why: The note shows only once a new version is ready. How: This subscribes to the update module and reads its flag.

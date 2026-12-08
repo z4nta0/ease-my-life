@@ -5,9 +5,6 @@
 
 import cssModObj from './sort-select.module.css'; // What: CSS Module Object. Why: This file's elements are styled from their own module. How: This maps each class name in sort-select.module.css to its hashed module class.
 
-
-import type { JSX } from 'react'; // What: JSX. Why: The component declares the element it returns. How: This types its return as a JSX element.
-
 // #endregion Imports
 
 
@@ -62,7 +59,7 @@ type SscProTyp = { labTexStr : string, onChange : ( keyValStr : string ) => void
  *
 */
 
-function SorSelCom ( { labTexStr, onChange, optLisArr, selIdeStr, value } : SscProTyp ) : JSX.Element {
+function SorSelCom ( { labTexStr, onChange, optLisArr, selIdeStr, value } : SscProTyp ) : React.JSX.Element {
 
 
 	return (

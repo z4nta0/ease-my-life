@@ -5,10 +5,6 @@
 
 import cssModObj from './pill-tag.module.css'; // What: CSS Module Object. Why: This file's elements are styled from their own module. How: This maps each class name in pill-tag.module.css to its hashed module class.
 
-
-import type { JSX       } from 'react'; // What: JSX. Why: The component declares the element it returns. How: This types its return as a JSX element.
-import type { ReactNode } from 'react'; // What: React Node. Why: A pill's text can be any renderable content. How: This types PtcProTyp's children.
-
 // #endregion Imports
 
 
@@ -32,7 +28,7 @@ import type { ReactNode } from 'react'; // What: React Node. Why: A pill's text 
 
 // #region Components
 
-type PtcProTyp = { children : ReactNode, 'data-element-name-hook'? : string, tonValStr? : string }; // What: Pill-Tag-Component Props Type. Why: A pill shows its text in a tone, with an optional identity hook. How: This types PilTagCom's props.
+type PtcProTyp = { children : React.ReactNode, 'data-element-name-hook'? : string, tonValStr? : string }; // What: Pill-Tag-Component Props Type. Why: A pill shows its text in a tone, with an optional identity hook. How: This types PilTagCom's props.
 
 // #region PilTagCom
 
@@ -62,7 +58,7 @@ type PtcProTyp = { children : ReactNode, 'data-element-name-hook'? : string, ton
  *
 */
 
-const PilTagCom = ( { children, 'data-element-name-hook' : hooNamStr, tonValStr = 'default' } : PtcProTyp ) : JSX.Element => ( // What: Pill Tag Component. Why: Several tabs need the same small colored label to tag a mode or status. How: This renders a span whose tone modifier class picks the actual color and style, defaulting to a neutral tone.
+const PilTagCom = ( { children, 'data-element-name-hook' : hooNamStr, tonValStr = 'default' } : PtcProTyp ) : React.JSX.Element => ( // What: Pill Tag Component. Why: Several tabs need the same small colored label to tag a mode or status. How: This renders a span whose tone modifier class picks the actual color and style, defaulting to a neutral tone.
 
 
 	<span

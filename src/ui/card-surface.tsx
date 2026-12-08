@@ -5,10 +5,6 @@
 
 import cssModObj from './card-surface.module.css'; // What: CSS Module Object. Why: This file's elements are styled from their own module. How: This maps each class name in card-surface.module.css to its hashed module class.
 
-
-import type { ComponentProps } from 'react'; // What: Component Props. Why: The card forwards every native div prop. How: This types CscProTyp's native part.
-import type { JSX            } from 'react'; // What: JSX. Why: The component declares the element it returns. How: This types its return as a JSX element.
-
 // #endregion Imports
 
 
@@ -33,7 +29,7 @@ import type { JSX            } from 'react'; // What: JSX. Why: The component de
 
 // #region Components
 
-type CscProTyp = ComponentProps< 'div' > & { isaPadBoo? : boolean }; // What: Card-Surface-Component Props Type. Why: The card takes every native div prop plus whether it's padded. How: This types CarSurCom's props.
+type CscProTyp = React.ComponentProps< 'div' > & { isaPadBoo? : boolean }; // What: Card-Surface-Component Props Type. Why: The card takes every native div prop plus whether it's padded. How: This types CarSurCom's props.
 
 // #region CarSurCom
 
@@ -65,7 +61,7 @@ type CscProTyp = ComponentProps< 'div' > & { isaPadBoo? : boolean }; // What: Ca
  *
 */
 
-const CarSurCom = ( { children, className = '', isaPadBoo = true, ...resProObj } : CscProTyp ) : JSX.Element => ( // What: Card Surface Component. Why: CarSurCom is the shared surface/panel wrapper used across the tabs. How: This renders a div with the isaPadBoo/className modifier classes, spreading every other passed prop onto the DOM node.
+const CarSurCom = ( { children, className = '', isaPadBoo = true, ...resProObj } : CscProTyp ) : React.JSX.Element => ( // What: Card Surface Component. Why: CarSurCom is the shared surface/panel wrapper used across the tabs. How: This renders a div with the isaPadBoo/className modifier classes, spreading every other passed prop onto the DOM node.
 
 
 	<div

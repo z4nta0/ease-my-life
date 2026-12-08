@@ -21,7 +21,7 @@ npm run build     # type check (tsc -b), then production build to dist/
 npm run lint      # eslint across the whole repo
 npm run preview   # serve the production build locally
 npm run test      # every Playwright suite (see "Test suites" below)
-npm run typecheck # tsc -b across the app, node, and test tsconfigs
+npm run typecheck # tsc -b across the app, design, node, and test tsconfigs
 ```
 
 TypeScript is being adopted (decided 2026-10-05, on the `integrate-typescript`

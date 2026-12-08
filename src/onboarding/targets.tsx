@@ -1,14 +1,6 @@
 
 
 
-// #region Imports
-
-import type { ReactNode } from 'react'; // What: React Node. Why: Each nav target's body is renderable content. How: This types NAV_TAR_OBJ's bodEle.
-
-// #endregion Imports
-
-
-
 /**
  * targets.tsx = Targets
  *
@@ -72,7 +64,7 @@ import type { ReactNode } from 'react'; // What: React Node. Why: Each nav targe
  *
 */
 
-const NAV_TAR_OBJ : Record< string, { bodEle : ReactNode, selStr : string, titStr : string } > = { // What: Nav Target Object. Why: This is the shared onboarding nav-target catalog, kept as one source of truth instead of duplicating each page's selector/title/body per consumer. How: This is a lookup keyed by page ID.
+const NAV_TAR_OBJ : Record< string, { bodEle : React.ReactNode, selStr : string, titStr : string } > = { // What: Nav Target Object. Why: This is the shared onboarding nav-target catalog, kept as one source of truth instead of duplicating each page's selector/title/body per consumer. How: This is a lookup keyed by page ID.
 
 
 	data : { // What: Data Nav Target Object. Why: This is the nav-target descriptor for the Data page's own tab button. How: This is keyed 'data'.

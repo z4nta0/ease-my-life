@@ -19,7 +19,6 @@ import { useEmlTouFun } from '../state/tour-bus.ts'; // What: Use Ease-My-Life T
 
 import type { ActStoTyp } from '../state/store.ts';   // What: Action Store Type. Why: The tour records its progress through the store's actions. How: This types GtcProTyp's actStoObj.
 import type { BoxRecTyp } from '../help/geometry.ts'; // What: Box Rect Type. Why: The tour measures, clips, and places rects by their edges and size. How: This types the rect the clamp helpers take.
-import type { ReactNode } from 'react';               // What: React Node. Why: A step's body is renderable content. How: This types TouSteTyp's bodEle.
 
 // #endregion Imports
 
@@ -56,26 +55,26 @@ import type { ReactNode } from 'react';               // What: React Node. Why: 
 type TouSteTyp = { // What: Tour Step Type. Why: Every guided tour is a list of steps GuiTouCom runs, each described in GuiTouCom's own summary. How: This describes one step.
 
 
-	advCliStr? : string;     // What: Advance Click String. Why: A real click on the narrated control can count as "Next". How: A click on this selector advances like the primary button.
-	advDelNum? : number;     // What: Advance Delay Number. Why: A clicked target can play a short confirmation first. How: A cirBoo step waits this many milliseconds before advancing.
-	advSelStr? : string;     // What: Advance Selector String. Why: A click can start something whose result is the next step's target. How: A cirBoo step waits for this selector to appear before advancing.
-	bacBoo?    : boolean;    // What: Back Boolean. Why: Some steps can be revisited. How: This shows the "Back" button.
-	bodEle     : ReactNode;  // What: Body Element. Why: The coach card explains the step. How: This is its body copy.
-	catBoo?    : boolean;    // What: Coach-At-Top Boolean. Why: A target taller than the viewport can't have the coach reserve space beside it. How: This skips that reserve and scrolls the target to start below the coach.
-	cirBoo?    : boolean;    // What: Click-Is-Required Boolean. Why: Some steps teach the real control rather than narrate it. How: "Next" is disabled and only a click on the target advances.
-	cliSelStr? : string;     // What: Click Selector String. Why: A highlight can be wider than what should be clicked. How: This narrows what counts as an on-target click, defaulting to selStr.
-	cptSelStr? : string;     // What: Click-Pass-Through Selector String. Why: A repeatable action inside a step must stay usable without advancing it. How: Clicks on this selector reach their own handler untouched.
-	priStr     : string;     // What: Primary String. Why: The primary button's label changes on the last step. How: This is that label, with "Done" finishing the tour.
-	pulSelStr? : string;     // What: Pulse Selector String. Why: The cirBoo pulse should stop once nothing is left to click. How: The pulse only plays while this selector matches.
-	resBoo?    : boolean;    // What: Resumable Boolean. Why: A step whose target came from an unsaved earlier action can't be resumed after a reload. How: This is false on such a step, keeping it out of the resume checkpoint.
-	rhsBoo?    : boolean;    // What: Row Horizontal Scroll Boolean. Why: A target in a horizontally scrolling row isn't reached by vertical scrolling. How: This scrolls it into view horizontally once found.
-	runFun?    : () => void; // What: Run Function. Why: A step can perform a real action as it advances. How: This runs when the primary button is clicked, before advancing.
-	selStr     : string;     // What: Selector String. Why: Each step spotlights its target. How: This selector list names the element or elements to highlight.
-	solBoo?    : boolean;    // What: Solo Boolean. Why: A standalone tip isn't part of a step sequence. How: This hides the step counter and "Back".
-	stbBoo?    : boolean;    // What: Scroll-To-Bottom Boolean. Why: A target near the page bottom should land there. How: This scrolls its scroller to the bottom instead of centering it.
-	sttBoo?    : boolean;    // What: Scroll-To-Top Boolean. Why: A target at the very top of its page should land there. How: This scrolls its scroller to the top instead of centering it.
-	tabStr?    : string;     // What: Tab String. Why: A step's target lives on one tab. How: The tour switches to this tab before showing the step.
-	titStr     : string;     // What: Title String. Why: The coach card names the step. How: This is its heading.
+	advCliStr? : string;          // What: Advance Click String. Why: A real click on the narrated control can count as "Next". How: A click on this selector advances like the primary button.
+	advDelNum? : number;          // What: Advance Delay Number. Why: A clicked target can play a short confirmation first. How: A cirBoo step waits this many milliseconds before advancing.
+	advSelStr? : string;          // What: Advance Selector String. Why: A click can start something whose result is the next step's target. How: A cirBoo step waits for this selector to appear before advancing.
+	bacBoo?    : boolean;         // What: Back Boolean. Why: Some steps can be revisited. How: This shows the "Back" button.
+	bodEle     : React.ReactNode; // What: Body Element. Why: The coach card explains the step. How: This is its body copy.
+	catBoo?    : boolean;         // What: Coach-At-Top Boolean. Why: A target taller than the viewport can't have the coach reserve space beside it. How: This skips that reserve and scrolls the target to start below the coach.
+	cirBoo?    : boolean;         // What: Click-Is-Required Boolean. Why: Some steps teach the real control rather than narrate it. How: "Next" is disabled and only a click on the target advances.
+	cliSelStr? : string;          // What: Click Selector String. Why: A highlight can be wider than what should be clicked. How: This narrows what counts as an on-target click, defaulting to selStr.
+	cptSelStr? : string;          // What: Click-Pass-Through Selector String. Why: A repeatable action inside a step must stay usable without advancing it. How: Clicks on this selector reach their own handler untouched.
+	priStr     : string;          // What: Primary String. Why: The primary button's label changes on the last step. How: This is that label, with "Done" finishing the tour.
+	pulSelStr? : string;          // What: Pulse Selector String. Why: The cirBoo pulse should stop once nothing is left to click. How: The pulse only plays while this selector matches.
+	resBoo?    : boolean;         // What: Resumable Boolean. Why: A step whose target came from an unsaved earlier action can't be resumed after a reload. How: This is false on such a step, keeping it out of the resume checkpoint.
+	rhsBoo?    : boolean;         // What: Row Horizontal Scroll Boolean. Why: A target in a horizontally scrolling row isn't reached by vertical scrolling. How: This scrolls it into view horizontally once found.
+	runFun?    : () => void;      // What: Run Function. Why: A step can perform a real action as it advances. How: This runs when the primary button is clicked, before advancing.
+	selStr     : string;          // What: Selector String. Why: Each step spotlights its target. How: This selector list names the element or elements to highlight.
+	solBoo?    : boolean;         // What: Solo Boolean. Why: A standalone tip isn't part of a step sequence. How: This hides the step counter and "Back".
+	stbBoo?    : boolean;         // What: Scroll-To-Bottom Boolean. Why: A target near the page bottom should land there. How: This scrolls its scroller to the bottom instead of centering it.
+	sttBoo?    : boolean;         // What: Scroll-To-Top Boolean. Why: A target at the very top of its page should land there. How: This scrolls its scroller to the top instead of centering it.
+	tabStr?    : string;          // What: Tab String. Why: A step's target lives on one tab. How: The tour switches to this tab before showing the step.
+	titStr     : string;          // What: Title String. Why: The coach card names the step. How: This is its heading.
 
 
 };
