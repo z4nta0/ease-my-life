@@ -59,6 +59,7 @@ declare global { // What: Global Declaration Block. Why: The settle helper hands
 
 const CON_PRO_ARR = [ 'color', 'background-color', 'border-color', 'box-shadow', 'transform', 'translate', 'opacity', 'text-decoration-thickness' ]; // What: Control Property Array. Why: Hover, press, and toggle feedback changes these, on a control and on what's inside it, such as a switch's knob. How: Each is compared between moments, and each that changes has to be eased, the underline's thickness included, since the app's text links thicken it on hover.
 const FOC_PRO_ARR = [ ...CON_PRO_ARR, 'outline-color', 'outline-offset', 'outline-width' ];                                                          // What: Focus Property Array. Why: A control's focus can change its look as well as draw its ring. How: Each is compared between unfocused and focused, and each that changes has to be eased.
+const EDG_PRO_ARR = [ ...FOC_PRO_ARR, '--fad-lef-off', '--fad-rig-off' ];                                                                            // What: Edge Fade Property Array. Why: A scrolling rail's edge fades are registered custom properties that its mask reads, so the mask's own computed value never shows them easing. How: This adds the left and right fade offsets to the focus list, for the toggle rows that flip a rail's scroll attributes, each compared and judged by a transition listing its name or all.
 const MIN_DUR_NUM = 0.5; // What: Minimum Duration Number. Why: A reduced-motion variant that JavaScript waits on keeps a .01ms duration so its end event still fires, which switches at once like none. How: A duration at or below this many milliseconds counts as no easing at all.
 
 // #endregion Constants
@@ -646,7 +647,7 @@ const valSigFun = ( snaRcdArr : SnaRcdTyp[] ) : string => JSON.stringify( snaRcd
 
 // #region Exports
 
-export { aniFinFun, cliBloFun, CON_PRO_ARR, FOC_PRO_ARR, MIN_DUR_NUM, movProFun, snaEleFun, snaProFun, valSigFun }; // What: Named Exports. Why: The feedback probe's shared pieces are kept in one module. How: This exports the property lists, the minimum duration, the settle, snapshot, and comparison helpers, and the click block.
+export { aniFinFun, cliBloFun, CON_PRO_ARR, EDG_PRO_ARR, FOC_PRO_ARR, MIN_DUR_NUM, movProFun, snaEleFun, snaProFun, valSigFun }; // What: Named Exports. Why: The feedback probe's shared pieces are kept in one module. How: This exports the property lists, the minimum duration, the settle, snapshot, and comparison helpers, and the click block.
 
 // #endregion Exports
 

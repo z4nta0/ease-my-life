@@ -6,6 +6,7 @@
 import { aniFinFun   } from '../support/feedback.ts'; // What: Animation Finish Function. Why: Each look is read once its motion has settled, not after a fixed pause. How: This waits two frames, then for every finite animation around the element to end.
 import { cliBloFun   } from '../support/feedback.ts'; // What: Click Block Function. Why: Pressing a control shouldn't check off a card or switch tabs mid-check. How: This cancels every click in the page.
 import { CON_PRO_ARR } from '../support/feedback.ts'; // What: Control Property Array. Why: A control's looks, such as its hover, are compared over the same properties. How: This lists them.
+import { EDG_PRO_ARR } from '../support/feedback.ts'; // What: Edge Fade Property Array. Why: A rail's edge fade toggles are read over the fade offsets as well. How: This is the focus list plus the left and right fade offsets.
 import { expect      } from '@playwright/test';       // What: Expect. Why: Each state passes only when every probed control and toggle responds. How: This asserts on what each check reads, such as that its problem list is empty.
 import { EXT_STA_ARR } from '../support/states.ts';   // What: Extra State Array. Why: An editor or a form holds controls the plain tabs don't. How: This lists the opened states, such as an item editor, that the shared states module keeps.
 import { FOC_PRO_ARR } from '../support/feedback.ts'; // What: Focus Property Array. Why: A focus look is compared over the control properties and the ring's outline. How: This lists them.
@@ -484,6 +485,54 @@ const TOG_TAR_ARR : TogTarTyp[] = [ // What: Toggle Target Array. Why: A switche
 		inaStr : null,
 		selStr : '[class*="setRaiAsi"]',
 		staArr : [ 'settings-phone' ]
+
+
+	},
+
+	{ // What: Scrolled Start Filter Row. Why: The Filter rail's left edge fade eases out once the row is scrolled to its start. How: This flips the rail's data-scroll-start-active.
+
+
+		actStr : '',
+		attStr : 'data-scroll-start-active',
+		inaStr : null,
+		selStr : '[class*="filRaiDiv"]',
+		staArr : [ 'data-phone', 'pickers-phone', 'stats-phone' ]
+
+
+	},
+
+	{ // What: Scrolled End Filter Row. Why: The Filter rail's right edge fade eases out once the row is scrolled to its end. How: This flips the rail's data-scroll-end-active.
+
+
+		actStr : '',
+		attStr : 'data-scroll-end-active',
+		inaStr : null,
+		selStr : '[class*="filRaiDiv"]',
+		staArr : [ 'data-phone', 'pickers-phone', 'stats-phone' ]
+
+
+	},
+
+	{ // What: Scrolled Start Picker Tab Row. Why: The Picker Tab rail's left edge fade eases out once the row is scrolled to its start. How: This flips the rail's data-scroll-start-active.
+
+
+		actStr : '',
+		attStr : 'data-scroll-start-active',
+		inaStr : null,
+		selStr : '[class*="picTabDiv"]',
+		staArr : [ 'pickers-phone' ]
+
+
+	},
+
+	{ // What: Scrolled End Picker Tab Row. Why: The Picker Tab rail's right edge fade eases out once the row is scrolled to its end. How: This flips the rail's data-scroll-end-active.
+
+
+		actStr : '',
+		attStr : 'data-scroll-end-active',
+		inaStr : null,
+		selStr : '[class*="picTabDiv"]',
+		staArr : [ 'pickers-phone' ]
 
 
 	},
@@ -1500,8 +1549,10 @@ async function hovProFun ( curPagObj : Page, redMotBoo : boolean ) : Promise< st
  * that looks the same off and on is a problem. Normally every probed property
  * that changes either way, on the element or anything inside it, has to be
  * eased ({@link snaProFun}); under reduced motion none of them may ease
- * ({@link movProFun}). A kind that flips nothing in a state its row names is
- * a problem too, so the check can't pass by quietly losing one.
+ * ({@link movProFun}). A row that flips a rail's scroll attribute also reads
+ * its two edge fade offsets, which only a transition naming them can ease. A
+ * kind that flips nothing in a state its row names is a problem too, so the
+ * check can't pass by quietly losing one.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -1542,6 +1593,7 @@ async function togProFun ( curPagObj : Page, staIdeStr : string, redMotBoo : boo
 
 
 		const oriValStr = await togCurObj.getAttribute( togTarObj.attStr ); // What: Original Value String. Why: The element is left as the page had it. How: This reads the attribute's value, or null when it's absent.
+		const proNamArr = /^data-scroll-(start|end)-active$/.test( togTarObj.attStr ) ? EDG_PRO_ARR : FOC_PRO_ARR;                                                                                                    // What: Property Name Array. Why: A rail's edge fades are custom properties that only its scroll attributes change, so only those rows read them. How: This picks the list with the fade offsets for a scroll attribute row, or the focus list for any other.
 		const togDesStr = await togCurObj.evaluate( ( togCurEle ) => `${ togCurEle.tagName.toLowerCase() } "${ ( togCurEle.getAttribute( 'aria-label' ) || togCurEle.textContent || '' ).trim().slice( 0, 30 ) }"` ); // What: Toggle Description String. Why: A problem should name the element a person would recognize. How: This joins its tag with its label or the start of its text.
 
 
@@ -1554,7 +1606,7 @@ async function togProFun ( curPagObj : Page, staIdeStr : string, redMotBoo : boo
 		await togCurObj.evaluate( aniFinFun ); // What: Off Settle Call. Why: Any earlier look has to finish fading. How: This waits two frames, then for every finite animation on the element, inside it, and above it to end.
 
 
-		const inaSnaArr = await togCurObj.evaluate( snaEleFun, FOC_PRO_ARR ); // What: Inactive Snapshot Array. Why: The off look is what the on look is compared with. How: This records the element and everything inside it.
+		const inaSnaArr = await togCurObj.evaluate( snaEleFun, proNamArr ); // What: Inactive Snapshot Array. Why: The off look is what the on look is compared with. How: This records the element and everything inside it.
 
 
 		await attSetFun( togCurObj, togTarObj.attStr, togTarObj.actStr ); // What: On Set Call. Why: Switching the state on is the change checked first. How: This marks it on.
@@ -1562,7 +1614,7 @@ async function togProFun ( curPagObj : Page, staIdeStr : string, redMotBoo : boo
 		await togCurObj.evaluate( aniFinFun ); // What: On Settle Call. Why: The on look is read once it has eased in. How: This waits two frames, then for every finite animation on the element, inside it, and above it to end.
 
 
-		const actSnaArr = await togCurObj.evaluate( snaEleFun, FOC_PRO_ARR ); // What: Active Snapshot Array. Why: The on look is compared with off both ways. How: This records it.
+		const actSnaArr = await togCurObj.evaluate( snaEleFun, proNamArr ); // What: Active Snapshot Array. Why: The on look is compared with off both ways. How: This records it.
 
 
 		await attSetFun( togCurObj, togTarObj.attStr, togTarObj.inaStr ); // What: Off Again Set Call. Why: Switching the state off has to ease too. How: This marks it off again.
@@ -1570,7 +1622,7 @@ async function togProFun ( curPagObj : Page, staIdeStr : string, redMotBoo : boo
 		await togCurObj.evaluate( aniFinFun ); // What: Off Again Settle Call. Why: The off look is read once it has eased out. How: This waits two frames, then for every finite animation on the element, inside it, and above it to end.
 
 
-		const retSnaArr = await togCurObj.evaluate( snaEleFun, FOC_PRO_ARR ); // What: Return Snapshot Array. Why: The look switched back off is compared with on. How: This records it.
+		const retSnaArr = await togCurObj.evaluate( snaEleFun, proNamArr ); // What: Return Snapshot Array. Why: The look switched back off is compared with on. How: This records it.
 
 
 		await attSetFun( togCurObj, togTarObj.attStr, oriValStr ); // What: Original Set Call. Why: The next element is read on the page as it was. How: This puts the attribute back as the page had it.
@@ -1583,9 +1635,9 @@ async function togProFun ( curPagObj : Page, staIdeStr : string, redMotBoo : boo
 
 
 
-		if ( redMotBoo ) proLisArr.push( ...movProFun( inaSnaArr, actSnaArr, FOC_PRO_ARR, togDesStr, 'when toggled on' ), ...movProFun( actSnaArr, retSnaArr, FOC_PRO_ARR, togDesStr, 'when toggled off' ) ); // What: Reduced Motion Check. Why: Asking for less motion should switch a state at once. How: This records each property that changes while a transition still eases it, both ways.
+		if ( redMotBoo ) proLisArr.push( ...movProFun( inaSnaArr, actSnaArr, proNamArr, togDesStr, 'when toggled on' ), ...movProFun( actSnaArr, retSnaArr, proNamArr, togDesStr, 'when toggled off' ) ); // What: Reduced Motion Check. Why: Asking for less motion should switch a state at once. How: This records each property that changes while a transition still eases it, both ways.
 
-		else proLisArr.push( ...snaProFun( inaSnaArr, actSnaArr, FOC_PRO_ARR, togDesStr, 'when toggled on' ), ...snaProFun( actSnaArr, retSnaArr, FOC_PRO_ARR, togDesStr, 'when toggled off' ) ); // What: Snapped Change Check. Why: A state switching on or off should ease rather than snap. How: This records each property that changes without easing, both ways.
+		else proLisArr.push( ...snaProFun( inaSnaArr, actSnaArr, proNamArr, togDesStr, 'when toggled on' ), ...snaProFun( actSnaArr, retSnaArr, proNamArr, togDesStr, 'when toggled off' ) ); // What: Snapped Change Check. Why: A state switching on or off should ease rather than snap. How: This records each property that changes without easing, both ways.
 
 
 	}
