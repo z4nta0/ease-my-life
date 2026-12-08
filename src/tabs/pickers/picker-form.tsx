@@ -21,11 +21,13 @@ import { InfTipCom    } from '../../ui/info-tip.tsx';             // What: Info 
 import { IteCarCom    } from './item-card.tsx';                   // What: Item Card Component. Why: Adding or editing a pool item opens the shared item card, holding the same weight/ease editor the Today tab uses. How: This is rendered below the pool list, wired to the local draft-item actions.
 import { norConFun    } from '../../core/pickers.ts';             // What: Normalize Conditional Function. Why: A new inline conditional's name must be compared against existing ones the same way the store itself normalizes them. How: This is called on the conditional draft's own name before checking it for a collision.
 import { norGroFun    } from '../../core/pickers.ts';             // What: Normalize Group Function. Why: A newly-typed group name must be normalized the same way the store itself normalizes group names. How: This is called on the new-group input's value to compute the picker's effective group.
+import { penFacFun    } from './pending-edit.ts';                 // What: Pending Factory Function. Why: Opening an item's editor from any state works the same here as in the other Pickers file. How: This builds this file's own opePenFun and staEdiFun over its state.
 import { PIC_NAM_OBJ  } from '../../core/pickers.ts';             // What: Pickers Namespace Object. Why: A newly added item takes the same default drift band and full-charge ceiling the pickers module uses, and its ease band reads as days. How: This is read for those shared defaults, such as DEF_EAS_OBJ, and called to convert the band to days.
 import { ranIdeFun    } from '../../utils/random-id.ts';          // What: Random Identifier Function. Why: A new item needs a stable ID from the moment it's added. How: This mints an 'it_' ID.
 import { redMotFun    } from '../../utils/motion.ts';             // What: Reduced Motion Function. Why: The Daily section's scroll must not wait on an animation that reduced motion skips. How: This is checked once, to drop the reveal delay to 0 under reduced motion.
-import { rhyPixFun    } from '../../utils/rhythm.ts';             // What: Rhythm Pixel Function. Why: Pixel layout math here needs the same step sizes the stylesheet uses. How: This returns a vertical rhythm step in pixels at the current root font size.
 import { scrBehFun    } from '../../utils/motion.ts';             // What: Scroll Behavior Function. Why: Script-driven scrolls here should jump instead of glide for a user who prefers reduced motion. How: This is called for each scroll's behavior.
+import { scrBelFun    } from '../../ui/scroll-reveal.ts';         // What: Scroll Below Function. Why: The Daily block can unfurl below the fold. How: This scrolls the block into view once it has unfurled.
+import { scrRevFun    } from '../../ui/scroll-reveal.ts';         // What: Scroll Reveal Function. Why: The below-the-list slot can sit well out of view. How: This scrolls the slot into view once it has laid out.
 import { SED_NAM_OBJ  } from '../../state/seed.ts';               // What: Seed Namespace Object. Why: This is the canonical lookup of every picker mode's own label and hint text. How: This is read (MOD_DEF_OBJ) throughout to show the active mode's label/hint and to render the mode-choice radio list.
 import { selAllFun    } from '../../utils/input.ts';              // What: Select All Function. Why: A new pool item opens with a default name that typing should replace outright. How: This is the name field's ref callback, selecting its text once as it mounts.
 import { togFadFun    } from '../../ui/edge-fade.ts';             // What: Toggle Fade Function. Why: The conditional rail hides each edge fade once that edge is reached. How: This is called by the rail's scroll and resize handlers.
@@ -287,25 +289,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 		const scrTimNum = setTimeout( () => { // What: Scroll Timeout Number. Why: The block must be measured only after ColDisCom's own unfurl animation has actually finished expanding it to full height. How: This waits redMotFun() ? 0 : the unfurl's own p02 duration step before measuring and scrolling.
 
 
-			const daiBloEle = daiBloRef.current;                                                         // What: Daily Block Element. Why: The scroll calculation needs the actual DOM node. How: This reads daiBloRef.current once and reuses it below.
-			const scrConEle = daiBloEle && daiBloEle.closest( '[data-element-name-hook~="appConMai"]' ); // What: Scroll Container Element. Why: The shared scrollable container is what actually needs to move. How: This walks up from daiBloEle to the nearest main ancestor.
-
-
-			if ( !daiBloEle || !scrConEle ) return; // What: Missing Element Guard. Why: Either element may not exist yet if this fires after an unrelated unmount. How: This bails out of the scroll calculation entirely when either is missing.
-
-
-
-			const oveBelNum = daiBloEle.getBoundingClientRect().bottom - scrConEle.getBoundingClientRect().bottom + rhyPixFun( 'p07' ); // What: Overflow Below Number. Why: This is how far below the visible fold the block actually sits, plus a small comfort margin. How: This subtracts the container's own bottom edge from the block's own bottom edge. // Vertical Rhythm Base Plus 7 ~= 104.323px
-
-
-			if ( oveBelNum > 0 ) scrConEle.scrollTo({ // What: Scroll Adjust Guard. Why: Only an actually-overflowing block needs to be scrolled into view at all. How: This scrolls the container down by exactly the overflow amount.
-
-
-				behavior : scrBehFun(),                    // What: Behavior. Why: A user who prefers reduced motion gets an instant jump instead of a glide. How: This picks 'auto' under reduced motion, otherwise 'smooth'.
-				top      : scrConEle.scrollTop + oveBelNum // What: Top. Why: The page scrolls just enough to reveal the Daily schedule block's bottom edge. How: This adds oveBelNum to the current scroll.
-
-
-			});
+			scrBelFun( daiBloRef.current ); // What: Scroll Below Call. Why: By the time the unfurl finishes, the block's real position can be measured, and the reference may be empty after an unrelated unmount. How: This reads daiBloRef once and scrolls the block's bottom edge into view.
 
 
 		}, redMotFun() ? 0 : durMilFun( 'p02' ) ); // What: Reveal Delay. Why: The scroll should wait for the Daily section's own expand animation, except under reduced motion. How: This waits that animation's own p02 duration step, or 0 under reduced motion. // Duration Base Plus 2 ~= 277.0ms
@@ -653,66 +637,6 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 
 
-	// #region scrAddFun
-
-	/**
-	 * scrAddFun = Scroll Add Function
-	 *
-	 * @summary
-	 * Scrolls the shared main container just enough to bring the
-	 * below-the-list editor slot fully into view, plus a small margin, once
-	 * two animation frames have let the just-opened editor lay out. It does
-	 * nothing when the slot already fits or either element is gone.
-	 *
-	 * @author z4nta0 <https://github.com/z4nta0>
-	 *
-	 * @param void - This function takes no parameters.
-	 *
-	 * @returns This function does not return anything.
-	 *
-	 * @example
-	 * ```ts
-	 * scrAddFun() // => void
-	 * ```
-	 *
-	*/
-
-	const scrAddFun = () => { // What: Scroll Add Function. Why: Opening a new item or an added item's editor both show it in the slot below a possibly long pool. How: This waits two animation frames for layout to settle, then scrolls the container by however far the slot sits below its fold.
-
-
-		requestAnimationFrame( () => requestAnimationFrame( () => { // What: Double Frame Wait Call. Why: The just-opened slot has to lay out before it can be measured. How: This waits two animation frames, then measures and scrolls.
-
-
-			const addWraEle = addWraRef.current;                                                         // What: Add Wrap Element. Why: The scroll calculation needs the actual DOM node, not just the ref object. How: This reads addWraRef.current once and reuses it below.
-			const scrConEle = addWraEle && addWraEle.closest( '[data-element-name-hook~="appConMai"]' ); // What: Scroll Container Element. Why: The shared scrollable container is what actually needs to move, not the slot itself. How: This walks up from addWraEle to the nearest main ancestor.
-
-
-			if ( !addWraEle || !scrConEle ) return; // What: Missing Element Guard. Why: Either element may not exist yet if this fires after an unrelated unmount. How: This bails out of the scroll calculation entirely when either is missing.
-
-
-
-			const oveBelNum = addWraEle.getBoundingClientRect().bottom - scrConEle.getBoundingClientRect().bottom + rhyPixFun( 'p07' ); // What: Overflow Below Number. Why: This is how far below the visible fold the slot actually sits, plus a small comfort margin. How: This subtracts the container's own bottom edge from the slot's own bottom edge. // Vertical Rhythm Base Plus 7 ~= 104.323px
-
-
-			if ( oveBelNum > 0 ) scrConEle.scrollTo({ // What: Scroll Adjust Guard. Why: Only an actually-overflowing slot needs to be scrolled into view at all. How: This scrolls the container down by exactly the overflow amount.
-
-
-				behavior : scrBehFun(),                    // What: Behavior. Why: A user who prefers reduced motion gets an instant jump instead of a glide. How: This picks 'auto' under reduced motion, otherwise 'smooth'.
-				top      : scrConEle.scrollTop + oveBelNum // What: Top. Why: The page scrolls just enough to reveal the editor's bottom edge. How: This adds oveBelNum to the current scroll.
-
-
-			});
-
-
-		} ) );
-
-
-	};
-
-	// #endregion scrAddFun
-
-
-
 	// #region addDraFun
 
 	/**
@@ -837,7 +761,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 		setActNewStr( newIdeStr ); // What: Open Editor Call. Why: This is the actual state change that shows the new-item editor. How: This writes newIdeStr into actNewStr.
 
-		scrAddFun(); // What: Scroll Into View Call. Why: The just-opened creation slot can be well out of view at the bottom of a long pool. How: This scrolls the slot into view through scrAddFun.
+		scrRevFun( addWraRef ); // What: Scroll Into View Call. Why: The just-opened creation slot can be well out of view at the bottom of a long pool. How: This scrolls the slot into view through scrRevFun.
 
 		// #endregion Editor Open And Scroll
 
@@ -884,7 +808,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 		setEdiIteStr( tarIdeStr ); // What: Open Editor Call. Why: This is the actual state change that shows the editor. How: This writes tarIdeStr into ediIteStr.
 
-		scrAddFun(); // What: Scroll Into View Call. Why: The editor renders in the same below-the-list slot, which can be well out of view from wherever in a long pool the "Edit" button that opened it was. How: This scrolls the slot into view through scrAddFun.
+		scrRevFun( addWraRef ); // What: Scroll Into View Call. Why: The editor renders in the same below-the-list slot, which can be well out of view from wherever in a long pool the "Edit" button that opened it was. How: This scrolls the slot into view through scrRevFun.
 
 
 	};
@@ -893,124 +817,19 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 
 
-	// #region opePenFun
-
-	/**
-	 * opePenFun = Open Pending Function
-	 *
-	 * @summary
-	 * Opens the editor staDraFun staged in penEdiRef while another editor or
-	 * the new-item form was closing, clearing the request first so it runs
-	 * once. It does nothing when no editor is pending.
-	 *
-	 * @author z4nta0 <https://github.com/z4nta0>
-	 *
-	 * @param void - This function takes no parameters.
-	 *
-	 * @returns This function does not return anything.
-	 *
-	 * @example
-	 * ```ts
-	 * opePenFun() // => void
-	 * ```
-	 *
-	*/
-
-	const opePenFun = () => { // What: Open Pending Function. Why: Both closing editor slots finish by opening whatever edit was requested meanwhile. How: This reads and clears penEdiRef, then opens that editor through opeDraFun.
+	const { opePenFun, staEdiFun : staDraFun } = penFacFun({ // What: Pending Edit Function Pair. Why: The create form opens a draft item's editor from any state, closing whatever is in the way first and reopening the staged item afterward. How: This builds opePenFun and staDraFun over this form's editor, new-item form, and pending reference.
 
 
-		const tarIdeStr = penEdiRef.current; // What: Target Identifier String. Why: The pending editor request must be read before it's cleared. How: This copies penEdiRef.current.
+		opeEdiFun    : opeDraFun,
+		penEdiRef,
+
+		cloNewFun    : () => setActCloStr( 'cancel' ),
+		curEdiStr    : ediIteStr,
+		hasNewBoo    : !!actNewStr,
+		setEdiCloFun : setEdiCloBoo
 
 
-		if ( !tarIdeStr ) return; // What: No Pending Guard. Why: Most closes have no editor waiting. How: This bails out when penEdiRef held nothing.
-
-
-
-		penEdiRef.current = null; // What: Pending Clear. Why: The request is being handled now, so it must not run twice. How: This resets penEdiRef to null.
-
-
-		opeDraFun( tarIdeStr ); // What: Open Draft Call. Why: The editor the user asked for opens once the previous one has closed. How: This calls opeDraFun with tarIdeStr.
-
-
-	};
-
-	// #endregion opePenFun
-
-
-
-	// #region staDraFun
-
-	/**
-	 * staDraFun = Start Draft Function
-	 *
-	 * @summary
-	 * Starts editing a create-form item from any state. When another item's
-	 * editor or the new-item form is open, it closes that one first (dropping
-	 * its unsaved draft) and stages tarIdeStr so the requested editor opens
-	 * once the closing animation finishes; otherwise it opens the editor
-	 * directly.
-	 *
-	 * @author z4nta0 <https://github.com/z4nta0>
-	 *
-	 * @param tarIdeStr - Target Identifier String: The ID of the draft item to
-	 *                    edit.
-	 *
-	 * @returns This function does not return anything.
-	 *
-	 * @example
-	 * ```ts
-	 * staDraFun(tarIdeStr) // => void
-	 * ```
-	 *
-	*/
-
-	const staDraFun = ( tarIdeStr : string ) => { // What: Start Draft Function. Why: Switching straight from one open editor to another (or from the new-item form) needs to close whatever's currently open first, dropping its unsaved draft, before this edit can actually open. How: This closes an existing editor or the new-item form, staging tarIdeStr to reopen once that closing animation finishes; otherwise it opens directly.
-
-
-		if ( ediIteStr === tarIdeStr ) return; // What: Already Open Guard. Why: Re-clicking "Edit" on the exact same row that's already open should do nothing. How: This bails out when tarIdeStr matches the currently-open editor.
-
-
-
-		if ( ediIteStr ) { // What: Other Editor Open Branch. Why: Another item's editor is already open and must be closed, dropping its unsaved draft, before this one can open. How: This stages tarIdeStr and starts that editor's own closing animation.
-
-
-			penEdiRef.current = tarIdeStr; // What: Stage Reopen Call. Why: The requested edit must still open once the current one finishes closing. How: This stores tarIdeStr for the closing editor's onCloEndFun to open through opePenFun.
-
-
-			setEdiCloBoo( true ); // What: Start Closing Call. Why: This is what actually plays the current editor's own out-animation. How: This flips ediCloBoo.
-
-
-
-			return; // What: Early Return. Why: The requested edit must wait for the closing animation, not open immediately. How: This exits staDraFun without calling opeDraFun yet.
-
-
-		}
-
-
-
-		if ( actNewStr ) { // What: New Draft Open Branch. Why: A brand-new item's own form is in progress and must be closed (without saving) instead of silently no-oping. How: This stages tarIdeStr and starts the new-item form's own closing animation.
-
-
-			penEdiRef.current = tarIdeStr; // What: Stage Reopen Call. Why: The requested edit must still open once the new-item form finishes closing. How: This stores tarIdeStr for the new-item form's onCloEndFun to open through opePenFun.
-
-
-			setActCloStr( 'cancel' ); // What: Cancel New Call. Why: Switching away from an in-progress new item discards it rather than silently saving it. How: This starts the new-item wrap's own closing animation in its 'cancel' shape.
-
-
-
-			return; // What: Early Return. Why: The requested edit must wait for the closing animation, not open immediately. How: This exits staDraFun without calling opeDraFun yet.
-
-
-		}
-
-
-
-		opeDraFun( tarIdeStr ); // What: Direct Open Call. Why: Neither another editor nor the new-item form was in the way, so the requested edit can open immediately. How: This calls opeDraFun with the same tarIdeStr.
-
-
-	};
-
-	// #endregion staDraFun
+	});
 
 	// #endregion Draft Item Editing
 
