@@ -68,6 +68,60 @@ let errMesArr : string[] = []; // What: Error Message Array. Why: Each test's pa
 
 // #region Helpers
 
+// #region addConFun
+
+/**
+ * addConFun = Add Conditional Function
+ *
+ * @summary
+ * Adds a conditional through the Data tab's add row the way a person does:
+ * it opens the Data tab and the Conditionals card, presses the add button,
+ * types the name, types the day-off card's text when one is given, and
+ * presses "Save". It returns once the click lands, without waiting for the
+ * conditional to be saved.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The page running the app.
+ * @param conNamStr - Conditional Name String: The name to type.
+ * @param carTexStr - Card Text String: The replacement card text to type,
+ *                    left alone when not given.
+ *
+ * @returns A promise that settles once "Save" is clicked, with no value.
+ *
+ * @example
+ * ```ts
+ * await addConFun(curPagObj, 'Plain Name') // => Promise<void>
+ * ```
+ *
+*/
+
+async function addConFun ( curPagObj : Page, conNamStr : string, carTexStr? : string ) : Promise< void > {
+
+
+	await selTabFun( curPagObj, 'data' ); // What: Tab Switch Call. Why: Conditionals are added on the Data tab. How: This switches to it.
+
+
+	const conSecLoc = curPagObj.locator( '[data-element-name-hook~="conCatSec"]' ); // What: Conditional Section Locator. Why: Conditionals have their own card. How: This finds it.
+
+
+	await opeCarFun( conSecLoc ); // What: Section Open Call. Why: The add button lives in the open card. How: This opens it.
+
+	await conSecLoc.locator( '[data-element-name-hook~="rowAddBut"]' ).click(); // What: Add Click Call. Why: New conditionals start from the add button. How: This opens a new row.
+
+	await conSecLoc.locator( '[data-element-name-hook~="rowNamInp"]' ).last().fill( conNamStr ); // What: Name Fill Call. Why: A conditional needs a name to be saved. How: This types conNamStr.
+
+	if ( carTexStr !== undefined ) await conSecLoc.locator( 'input[id^="carTexInp--"]' ).last().fill( carTexStr ); // What: Card Text Fill Call. Why: A test can type its own text where the day-off card's text goes. How: This fills the replacement card text field when a text is given.
+
+	await conSecLoc.locator( '[data-element-name-hook~="conFooDiv"]' ).last().getByRole( 'button', { exact : true, name : 'Save' } ).click(); // What: Save Click Call. Why: The conditional is created on save. How: This clicks it.
+
+
+}
+
+// #endregion addConFun
+
+
+
 // #region texCheFun
 
 /**
@@ -215,19 +269,7 @@ test( 'a conditional name typed as markup shows as text', async ( { page : curPa
 
 	// #region Conditional Add
 
-	await selTabFun( curPagObj, 'data' ); // What: Tab Switch Call. Why: Conditionals are added on the Data tab. How: This switches to it.
-
-
-	const conSecLoc = curPagObj.locator( '[data-element-name-hook~="conCatSec"]' ); // What: Conditional Section Locator. Why: Conditionals have their own card. How: This finds it.
-
-
-	await opeCarFun( conSecLoc ); // What: Section Open Call. Why: The add button lives in the open card. How: This opens it.
-
-	await conSecLoc.locator( '[data-element-name-hook~="rowAddBut"]' ).click(); // What: Add Click Call. Why: New conditionals start from the add button. How: This opens a new row.
-
-	await conSecLoc.locator( '[data-element-name-hook~="rowNamInp"]' ).last().fill( INJ_PAY_STR ); // What: Name Fill Call. Why: The payload is typed where a name goes. How: This fills the name field.
-
-	await conSecLoc.locator( '[data-element-name-hook~="conFooDiv"]' ).last().getByRole( 'button', { exact : true, name : 'Save' } ).click(); // What: Save Click Call. Why: The conditional is created on save. How: This clicks it.
+	await addConFun( curPagObj, INJ_PAY_STR ); // What: Conditional Add Call. Why: The payload is typed where a name goes, and the conditional is created on save. How: This adds the conditional through the Data tab's add row.
 
 
 	const savStaObj = await waiStaFun( curPagObj, ( staAppObj ) => staAppObj.conditionals.some( ( curConObj ) => /onerror/i.test( curConObj.name ) ), 'conditional added' ); // What: Saved State Object. Why: The name is checked once saved, in whatever form the field tidies it to. How: This waits for it in IndexedDB.
@@ -249,21 +291,7 @@ test( 'a conditional card text typed as markup shows as text on its Today day-of
 
 	// #region Conditional Add
 
-	await selTabFun( curPagObj, 'data' ); // What: Tab Switch Call. Why: Conditionals are added on the Data tab. How: This switches to it.
-
-
-	const conSecLoc = curPagObj.locator( '[data-element-name-hook~="conCatSec"]' ); // What: Conditional Section Locator. Why: Conditionals have their own card. How: This finds it.
-
-
-	await opeCarFun( conSecLoc ); // What: Section Open Call. Why: The add button lives in the open card. How: This opens it.
-
-	await conSecLoc.locator( '[data-element-name-hook~="rowAddBut"]' ).click(); // What: Add Click Call. Why: New conditionals start from the add button. How: This opens a new row.
-
-	await conSecLoc.locator( '[data-element-name-hook~="rowNamInp"]' ).last().fill( 'Markup Card Conditional' ); // What: Name Fill Call. Why: A conditional needs a name to be saved. How: This types one.
-
-	await conSecLoc.locator( 'input[id^="carTexInp--"]' ).last().fill( INJ_PAY_STR ); // What: Card Text Fill Call. Why: The payload is typed where the day-off card's text goes. How: This fills the replacement card text field.
-
-	await conSecLoc.locator( '[data-element-name-hook~="conFooDiv"]' ).last().getByRole( 'button', { exact : true, name : 'Save' } ).click(); // What: Save Click Call. Why: The conditional is created on save. How: This clicks it.
+	await addConFun( curPagObj, 'Markup Card Conditional', INJ_PAY_STR ); // What: Conditional Add Call. Why: The payload is typed where the day-off card's text goes, and the conditional is created on save. How: This adds the conditional with a plain name and the payload as its card text.
 
 
 	const savStaObj = await waiStaFun( curPagObj, ( staAppObj ) => staAppObj.conditionals.some( ( curConObj ) => curConObj.cardText === INJ_PAY_STR ), 'conditional card text saved' ); // What: Saved State Object. Why: The card text is checked once saved. How: This waits for a conditional holding the payload in IndexedDB.
