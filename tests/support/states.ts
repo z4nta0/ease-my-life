@@ -843,6 +843,98 @@ const REA_STA_ARR : StaRcdTyp[] = [ // What: Reachable State Array. Why: A pop-u
 
 		}
 
+	},
+
+	{ // What: Reset Confirm Desktop State. Why: Pressing "Reset all data" swaps the row's button for a "Reset" and "Cancel" confirm pair, a look of its own in the signed-out Settings tab. How: This opens Settings at 1,280px and presses the row's "Reset".
+
+
+		fixBoo : true,
+		heiNum : 800,
+		ideStr : 'reset-confirm-desktop',
+		tabStr : 'settings',
+		widNum : 1280,
+
+		actFun : async ( curPagObj ) => { // What: Reset Confirm Desktop Action Function. Why: The state shows the confirm pair settled. How: This presses "Reset" in the reset row and waits for the pair's "Cancel" button.
+
+
+			await curPagObj.locator( '[data-element-name-hook~="resRowDiv"]' ).getByRole( 'button', { exact : true, name : 'Reset' } ).click(); // What: Reset Click Call. Why: Pressing "Reset" opens the confirm pair. How: This presses the row's "Reset" button.
+
+			await curPagObj.locator( '[data-element-name-hook~="resRowDiv"]' ).getByRole( 'button', { exact : true, name : 'Cancel' } ).waitFor(); // What: Cancel Wait. Why: The checks read the page once the pair shows. How: This waits for the pair's "Cancel" button.
+
+
+		}
+
+	},
+
+	{ // What: Reset Confirm Phone State. Why: Pressing "Reset all data" swaps the row's button for a "Reset" and "Cancel" confirm pair, a look of its own in the signed-out Settings tab. How: This opens Settings at 375px and presses the row's "Reset".
+
+
+		fixBoo : true,
+		heiNum : 812,
+		ideStr : 'reset-confirm-phone',
+		tabStr : 'settings',
+		widNum : 375,
+
+		actFun : async ( curPagObj ) => { // What: Reset Confirm Phone Action Function. Why: The state shows the confirm pair settled. How: This presses "Reset" in the reset row and waits for the pair's "Cancel" button.
+
+
+			await curPagObj.locator( '[data-element-name-hook~="resRowDiv"]' ).getByRole( 'button', { exact : true, name : 'Reset' } ).click(); // What: Reset Click Call. Why: Pressing "Reset" opens the confirm pair. How: This presses the row's "Reset" button.
+
+			await curPagObj.locator( '[data-element-name-hook~="resRowDiv"]' ).getByRole( 'button', { exact : true, name : 'Cancel' } ).waitFor(); // What: Cancel Wait. Why: The checks read the page once the pair shows. How: This waits for the pair's "Cancel" button.
+
+
+		}
+
+	},
+
+	{ // What: Import Confirm Desktop State. Why: Choosing a backup file swaps the import row's button for a confirm pair and a "replaces all data" warning, a look of its own in the signed-out Settings tab. How: This opens Settings at 1,280px, exports the page's own backup, and chooses it on the import row's file input.
+
+
+		fixBoo : true,
+		heiNum : 800,
+		ideStr : 'import-confirm-desktop',
+		tabStr : 'settings',
+		widNum : 1280,
+
+		actFun : async ( curPagObj ) => { // What: Import Confirm Desktop Action Function. Why: The state shows the import confirm row settled. How: This exports the backup, takes the downloaded file, sets it on the import row's file input, and waits for the replace warning and the focus move.
+
+
+			const [ dowFilObj ] = await Promise.all( [ curPagObj.waitForEvent( 'download' ), curPagObj.locator( '[data-element-name-hook~="expRowDiv"]' ).getByRole( 'button', { name : 'Export' } ).click() ] ); // What: Download File Object. Why: Export gives a real backup file to choose. How: This starts the export click and waits for the download together.
+
+			await curPagObj.locator( '[data-element-name-hook~="impRowDiv"] input[type="file"]' ).setInputFiles( await dowFilObj.path() ); // What: File Choice Call. Why: Import starts from a chosen file. How: This sets the downloaded backup on the input.
+
+			await curPagObj.locator( '#impConSpa' ).waitFor(); // What: Replace Warning Wait. Why: The checks read the page once the confirm row shows. How: This waits for the row's replace warning, the span the confirm pair describes.
+
+			await curPagObj.waitForFunction( () => document.activeElement?.getAttribute( 'aria-describedby' ) === 'impConSpa' ); // What: Confirm Focus Wait. Why: The page moves focus onto the confirm "Import" button a moment after the pair shows, and a keyboard walk begun before that would have its first Tab pulled back. How: This waits for focus to land on the button the warning describes.
+
+
+		}
+
+	},
+
+	{ // What: Import Confirm Phone State. Why: Choosing a backup file swaps the import row's button for a confirm pair and a "replaces all data" warning, a look of its own in the signed-out Settings tab. How: This opens Settings at 375px, exports the page's own backup, and chooses it on the import row's file input.
+
+
+		fixBoo : true,
+		heiNum : 812,
+		ideStr : 'import-confirm-phone',
+		tabStr : 'settings',
+		widNum : 375,
+
+		actFun : async ( curPagObj ) => { // What: Import Confirm Phone Action Function. Why: The state shows the import confirm row settled. How: This exports the backup, takes the downloaded file, sets it on the import row's file input, and waits for the replace warning and the focus move.
+
+
+			const [ dowFilObj ] = await Promise.all( [ curPagObj.waitForEvent( 'download' ), curPagObj.locator( '[data-element-name-hook~="expRowDiv"]' ).getByRole( 'button', { name : 'Export' } ).click() ] ); // What: Download File Object. Why: Export gives a real backup file to choose. How: This starts the export click and waits for the download together.
+
+			await curPagObj.locator( '[data-element-name-hook~="impRowDiv"] input[type="file"]' ).setInputFiles( await dowFilObj.path() ); // What: File Choice Call. Why: Import starts from a chosen file. How: This sets the downloaded backup on the input.
+
+			await curPagObj.locator( '#impConSpa' ).waitFor(); // What: Replace Warning Wait. Why: The checks read the page once the confirm row shows. How: This waits for the row's replace warning, the span the confirm pair describes.
+
+			await curPagObj.waitForFunction( () => document.activeElement?.getAttribute( 'aria-describedby' ) === 'impConSpa' ); // What: Confirm Focus Wait. Why: The page moves focus onto the confirm "Import" button a moment after the pair shows, and a keyboard walk begun before that would have its first Tab pulled back. How: This waits for focus to land on the button the warning describes.
+
+
+		}
+
 	}
 
 
