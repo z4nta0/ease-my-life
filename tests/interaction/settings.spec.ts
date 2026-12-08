@@ -146,6 +146,29 @@ test( 'the narrow rail drawer holds the page, closes on Escape or a tap on its s
 
 
 
+test( 'a tap on the rail drawer scrim still closes the drawer while help mode is on', async ( { page : curPagObj } ) => { // What: Help Mode Scrim Test. Why: Help mode's capture click guard must not swallow the tap that dismisses a modal layer. How: This turns help mode on at a phone width, opens the drawer, taps its scrim, and checks the drawer closed and focus returned to the handle.
+
+
+	const handleLoc = curPagObj.locator( '[data-element-name-hook~="raiHanBut"]' ).first(); // What: Handle Locator. Why: The drawer opens from its handle, and focus returns there. How: This finds the real bar's handle.
+
+
+	await curPagObj.setViewportSize( { height : 812, width : 375 } ); // What: Phone Viewport Call. Why: The drawer only exists at 720px wide and below. How: This resizes the page to a phone.
+
+	await curPagObj.locator( '[data-element-name-hook~="segConDiv"][aria-label="Tab bar placement"]' ).getByRole( 'button', { exact : true, name : 'Side' } ).click(); // What: Side Click Call. Why: The drawer is the side placement at a phone width. How: This clicks "Side".
+
+	await curPagObj.locator( '[data-element-name-hook~="helTogBut"]' ).first().click(); // What: Help Toggle Click Call. Why: The guard under test only runs while help mode is on. How: This turns help mode on.
+
+	await handleLoc.click(); // What: Drawer Open Call. Why: This is the layer under test. How: This presses the handle.
+
+	await curPagObj.locator( '[data-element-name-hook~="raiScrDiv"]' ).click( { position : { x : 340, y : 400 } } ); // What: Scrim Tap Call. Why: A tap on the dimmed area closes the drawer. How: This clicks the scrim's right edge, clear of the drawer that covers its left side.
+
+	await expect( curPagObj.locator( '[data-element-name-hook~="appTabNav"]' ).first(), 'rail after the scrim tap' ).not.toHaveAttribute( 'data-rail-open-active', '' ); // What: Rail Closed Assertion. Why: The scrim tap closes the drawer even with help mode on. How: This expects the rail no longer open.
+	await expect( handleLoc, 'handle after the scrim tap' ).toBeFocused();                                                                                    // What: Handle Focus Assertion. Why: Focus returns to the handle on this close too. How: This expects the handle focused.
+
+
+} );
+
+
 test( 'the Daily Generator switch and run time save', async ( { page : curPagObj } ) => { // What: Daily Generator Test. Why: Both generator settings must save. How: This changes the time, then the switch, waiting for IndexedDB to hold each.
 
 

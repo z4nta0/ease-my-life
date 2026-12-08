@@ -837,13 +837,14 @@ function AppRooCom () : React.JSX.Element {
 
 					className={ cssModObj.raiScrDiv }
 
+					data-element-name-hook='raiScrDiv'
 					data-scrim-closing-active={ !raiOpeBoo || undefined } // What: Scrim Closing Active Attribute. Why: Once the rail has closed, the scrim fades out instead of fading in. How: This sets the presence-only attribute while raiOpeBoo is false.
 
 					aria-hidden='true'
 
 					onAnimationEnd={ () => { if ( !raiOpeBoo ) setScrMouBoo( false ); } } // What: Scrim Animation End Handler. Why: The scrim can only leave the page once its fade-out has played. How: This unmounts it when an animation ends while the rail is closed.
 					onClick={ cloRaiFun }
-				/> // What: Rail Scrim Div Element. Why: A tap on the dimmed area outside an open rail drawer should close it. How: This renders a full-screen overlay that closes the rail when clicked, drawn only in the side placement when the app is 720px wide or less, and hidden from screen readers since it's purely a visual/interaction affordance.
+				/> // What: Rail Scrim Div Element. Why: A tap on the dimmed area outside an open rail drawer should close it. How: This renders a full-screen overlay that closes the rail when clicked, drawn only in the side placement when the app is 720px wide or less, and hidden from screen readers since it's purely a visual/interaction affordance. Its data-element-name-hook is read by help mode, which leaves a tap on it through so the drawer can close.
 
 
 			) }
