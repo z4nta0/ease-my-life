@@ -1,0 +1,55 @@
+
+
+
+/**
+ * icon-block.module.css = Icon Block Module
+ *
+ * @summary
+ * Styles for IcoBloCom, the icon-and-label block a help tip's body uses to
+ * explain several controls one by one: the navigation tip's tabs and the
+ * Today tips' card buttons. The tip card around the blocks, its paragraphs
+ * included, is styled by help/tooltip.module.css.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+*/
+
+
+
+/* #region bloIteDiv */
+
+.bloIteDiv + .bloIteDiv { /* What: Block Item Div Following. Why: Each control's block in a tip should read as its own entry. How: This spaces every block after the first away from the one above it. */
+
+
+	margin-top : var( --spa-ver-m01 ); /* Spacing Vertical Base Minus 1 = 11px */
+
+
+}
+
+
+/* #region bloLabDiv */
+
+.bloLabDiv { /* What: Block Label Div. Why: A control's icon and bold name read together as the block's heading. How: This lines them up in a centered row above the block's description. */
+
+
+	align-items : center;
+	display     : flex;
+	gap         : var( --spa-hor-m03 );     /* Spacing Horizontal Base Minus 3 ~= 6.268px */
+	margin      : 0 0 var( --spa-ver-m06 ); /* Spacing Vertical Base Minus 6 ~= 2.696px */
+
+
+}
+
+.bloIcoSvg { /* What: Block Icon SVG. Why: The icon should keep its size however long the name beside it gets. How: This stops the icon from shrinking in the row. */
+
+
+	flex : 0 0 auto;
+
+
+}
+
+/* #endregion bloLabDiv */
+
+/* #endregion bloIteDiv */
+
+

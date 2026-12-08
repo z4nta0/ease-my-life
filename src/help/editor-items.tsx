@@ -1,0 +1,201 @@
+
+
+
+// #region Imports
+
+import type { HelIteTyp } from './catalog-item.ts'; // What: Help Item Type. Why: Every shared item is a catalog item minus its selector. How: This types EDI_HEL_OBJ's entries.
+
+// #endregion Imports
+
+
+
+/**
+ * editor-items.tsx = Editor Items
+ *
+ * @summary
+ * The help items that explain the shared item editor (EntEdiCom in
+ * ui/entry-editor.tsx), which the Today and Data catalogs both show. Each
+ * entry holds everything the two catalogs agree on (identifier, title,
+ * padding, and body) and leaves out the selector, since each tab reaches the
+ * editor's parts through its own selector. A catalog spreads an entry into its
+ * own item and adds its selector.
+ *
+ * Sections:
+ *  - Constants
+ *  - Exports
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+*/
+
+
+
+// #region Constants
+
+const EDI_HEL_OBJ : Record< string, Omit< HelIteTyp, 'selStr' > > = { // What: Editor Help Object. Why: The item editor's help items are the same on every tab that shows it apart from their selectors. How: Each key is an item's identifier, holding the item without its selector for a catalog to spread.
+
+
+	itemActive : { // What: Item Active Toggle Help Item. Why: This is the on-demand help tip for the Item Active Toggle element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
+
+
+		ideStr    : 'itemActive',
+		padYcoNum : 0,
+		titStr    : 'Item Active Toggle',
+
+		bodEle : <>This toggles whether this item is eligible to be picked. Turning it off marks the item inactive, removing it from the picker’s pool until it’s turned back on.</>
+
+
+	},
+
+	itemBoost : { // What: Item Boost Help Item. Why: This is the on-demand help tip for the Item Boost element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
+
+
+		ideStr    : 'itemBoost',
+		padYcoNum : 0,
+		titStr    : 'Item Boost',
+
+		bodEle : <>This is the item’s current boost, which climbs by 1 each time it isn’t picked and resets to 0 the next time it is. A higher boost makes it more likely to be picked.</>
+
+
+	},
+
+	itemChargeRangeDown : { // What: Item Charge Controls Help Item. Why: This is the on-demand help tip for the Item Charge Controls element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
+
+
+		ideStr    : 'itemChargeRangeDown',
+		padYcoNum : 0,
+		titStr    : 'Item Charge Controls',
+
+		bodEle : () => { // bodEle is a function (see help/tooltip.tsx's HelTipCom) that reads the picker's own cadence unit word (days/weeks/months/years) straight off the already-rendered unit label (its easUniSpa hook) instead of hardcoding "days", which would be wrong for a non-daily cadence picker.
+
+
+			const uniWorStr = document.querySelector( '[data-element-name-hook~="entEdiDiv"] [data-element-name-hook~="ediRowDiv"][data-ease-down-active] [data-element-name-hook~="easUniSpa"]' )?.textContent || 'days'; // What: Unit Word String. Why: This item's own copy needs the real, currently-displayed unit label (e.g. "days"), not a hardcoded guess. How: This reads the matched row's own unit control text, falling back to 'days' if not found.
+
+
+
+			return (
+
+
+				<>{ /* What: Body Fragment. Why: This tip's own body groups several lines as one element. How: This wraps them without adding a wrapper element to the tip. */ }
+
+
+					<p><b>Shortest:</b> This controls the minimum number of { uniWorStr } that the item must stay as the active pick, after which a new item will be picked.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
+
+					<p><b>Longest:</b> This controls the maximum number of { uniWorStr } that the item must stay as the active pick, after which a new item will be picked.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
+
+					<p><b>Refill:</b> This will refill the item’s charge back to 100, effectively resetting its active pick cadence.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
+
+
+				</>
+
+
+			);
+
+
+		}
+
+
+	},
+
+	itemChargeRangeUp : { // What: Item Charge Controls Help Item. Why: This is the on-demand help tip for the Item Charge Controls element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
+
+
+		ideStr    : 'itemChargeRangeUp',
+		padYcoNum : 0,
+		titStr    : 'Item Charge Controls',
+
+		bodEle : () => { // bodEle is a function (see help/tooltip.tsx's HelTipCom) that reads the picker's own cadence unit word (days/weeks/months/years) straight off the already-rendered unit label (its easUniSpa hook) instead of hardcoding "days", which would be wrong for a non-daily cadence picker.
+
+
+			const uniWorStr = document.querySelector( '[data-element-name-hook~="entEdiDiv"] [data-element-name-hook~="ediRowDiv"][data-ease-up-active] [data-element-name-hook~="easUniSpa"]' )?.textContent || 'days'; // What: Unit Word String. Why: This item's own copy needs the real, currently-displayed unit label (e.g. "days"), not a hardcoded guess. How: This reads the matched row's own unit control text, falling back to 'days' if not found.
+
+
+
+			return (
+
+
+				<>{ /* What: Body Fragment. Why: This tip's own body groups several lines as one element. How: This wraps them without adding a wrapper element to the tip. */ }
+
+
+					<p><b>Soonest:</b> This controls the minimum number of { uniWorStr } that the item must wait before becoming eligible to be picked again.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
+
+					<p><b>Latest:</b> This controls the maximum number of { uniWorStr } that the item must wait before becoming eligible to be picked again.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
+
+					<p><b>Fill:</b> This will fill the item’s charge to 100, making it eligible to be picked again.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
+
+
+				</>
+
+
+			);
+
+
+		}
+
+
+	},
+
+	itemFoot : { // What: Delete / Cancel / Save Help Item. Why: This is the on-demand help tip for the Delete / Cancel / Save element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
+
+
+		ideStr : 'itemFoot',
+		titStr : 'Delete / Cancel / Save',
+
+		bodEle : (
+
+
+			<>{ /* What: Body Fragment. Why: This tip's own body groups several lines as one element. How: This wraps them without adding a wrapper element to the tip. */ }
+
+
+				<p><b>Delete:</b> This button permanently deletes this item, after asking you to confirm.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
+
+				<p><b>Cancel:</b> This button discards any changes and closes this editor without saving.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
+
+				<p><b>Save:</b> This button saves your changes to this item.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
+
+
+			</>
+
+
+		)
+
+
+	},
+
+	itemName : { // What: Item Name Help Item. Why: This is the on-demand help tip for the Item Name element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
+
+
+		ideStr : 'itemName',
+		titStr : 'Item Name',
+
+		bodEle : <>This is the name field for this item. You can rename it here.</>
+
+
+	},
+
+	itemWeight : { // What: Item Weight Help Item. Why: This is the on-demand help tip for the Item Weight element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
+
+
+		ideStr    : 'itemWeight',
+		padYcoNum : 0,
+		titStr    : 'Item Weight',
+
+		bodEle : <>This adjusts this item’s pick chance relative to the picker’s other items. A higher weight makes it more likely to be picked, and a lower weight makes it less likely.</>
+
+
+	}
+
+
+};
+
+// #endregion Constants
+
+
+
+// #region Exports
+
+export { EDI_HEL_OBJ }; // What: Named Export. Why: This object is the file's one public binding. How: This exports the shared items by name.
+
+// #endregion Exports
+
+

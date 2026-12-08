@@ -3,10 +3,8 @@
 
 // #region Imports
 
-import cssModObj from './today-catalog.module.css'; // What: CSS Module Object. Why: The card actions tips' button blocks are styled from their own module. How: This maps each class name in today-catalog.module.css to its hashed module class.
-
-
-import { IcoSvgCom } from '../ui/icon.tsx'; // What: Icon SVG Component. Why: The card actions tips explain each button under a heading that carries its real icon, so a reader can match the tip back to the real control. How: This is rendered inside those tips' body JSX, beside each button's bold name.
+import { EDI_HEL_OBJ } from './editor-items.tsx'; // What: Editor Help Object. Why: The item editor's tips share their identifiers, titles, and bodies with the Data catalog. How: Each editor item below spreads its entry from this object.
+import { IcoBloCom   } from './icon-block.tsx';   // What: Icon Block Component. Why: The card actions tips explain each button under a heading that carries its real icon. How: This is rendered once per button inside those tips' body JSX.
 
 
 import type { HelIteTyp } from './catalog-item.ts'; // What: Help Item Type. Why: Every item in this catalog shares the one shape help mode reads. How: This types TOD_HEL_ARR.
@@ -259,35 +257,27 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 			<>{ /* What: Body Fragment. Why: This tip's own body groups several lines as one element. How: This wraps them without adding a wrapper element to the tip. */ }
 
 
-				<div className={ cssModObj.butIteDiv }>{ /* What: Button Item Div Element. Why: This groups related lines of this help item's own explanatory copy into one visual block. How: This is rendered as-is inside the tip. */ }
+				<IcoBloCom
+					desStr='This button swaps this item for a different one from the same picker, without waiting for the next generation.'
+					icoNamStr='refEle'
+					labStr='Re-Roll'
+				/>{ /* What: Button Icon Block Element. Why: This explains one of the card's buttons beside its real icon. How: This renders the button's icon, its name, and what it does. */ }
 
 
-					<div className={ cssModObj.butLabDiv }><IcoSvgCom className={ cssModObj.butLabSvg } icoNamStr='refEle' sizSteStr='bas' /><b>Re-Roll:</b></div>{ /* What: Button Label Div Element. Why: This pairs an icon with a bold action name inside its own group. How: This is rendered as-is inside the tip. */ }{ /* Vertical Rhythm Base ~= 14.572px */ }
 
-					<p>This button swaps this item for a different one from the same picker, without waiting for the next generation.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
-
-
-				</div>
-
-				<div className={ cssModObj.butIteDiv }>{ /* What: Button Item Div Element. Why: This groups related lines of this help item's own explanatory copy into one visual block. How: This is rendered as-is inside the tip. */ }
+				<IcoBloCom
+					desStr='This button removes this item from your todo list without completing it and updates the progress ring’s total count accordingly.'
+					icoNamStr='skiEle'
+					labStr='Skip'
+				/>{ /* What: Button Icon Block Element. Why: This explains one of the card's buttons beside its real icon. How: This renders the button's icon, its name, and what it does. */ }
 
 
-					<div className={ cssModObj.butLabDiv }><IcoSvgCom className={ cssModObj.butLabSvg } icoNamStr='skiEle' sizSteStr='bas' /><b>Skip:</b></div>{ /* What: Button Label Div Element. Why: This pairs an icon with a bold action name inside its own group. How: This is rendered as-is inside the tip. */ }{ /* Vertical Rhythm Base ~= 14.572px */ }
 
-					<p>This button removes this item from your todo list without completing it and updates the progress ring’s total count accordingly.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
-
-
-				</div>
-
-				<div className={ cssModObj.butIteDiv }>{ /* What: Button Item Div Element. Why: This groups related lines of this help item's own explanatory copy into one visual block. How: This is rendered as-is inside the tip. */ }
-
-
-					<div className={ cssModObj.butLabDiv }><IcoSvgCom className={ cssModObj.butLabSvg } icoNamStr='ediEle' sizSteStr='bas' /><b>Edit:</b></div>{ /* What: Button Label Div Element. Why: This pairs an icon with a bold action name inside its own group. How: This is rendered as-is inside the tip. */ }{ /* Vertical Rhythm Base ~= 14.572px */ }
-
-					<p>This button adjusts this item’s properties. That includes its name, schedule (reminders only), values (pickers only), and active toggle (pickers only).</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
-
-
-				</div>
+				<IcoBloCom
+					desStr='This button adjusts this item’s properties. That includes its name, schedule (reminders only), values (pickers only), and active toggle (pickers only).'
+					icoNamStr='ediEle'
+					labStr='Edit'
+				/>{ /* What: Button Icon Block Element. Why: This explains one of the card's buttons beside its real icon. How: This renders the button's icon, its name, and what it does. */ }
 
 
 			</>
@@ -312,25 +302,19 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 			<>{ /* What: Body Fragment. Why: This tip's own body groups several lines as one element. How: This wraps them without adding a wrapper element to the tip. */ }
 
 
-				<div className={ cssModObj.butIteDiv }>{ /* What: Button Item Div Element. Why: This groups related lines of this help item's own explanatory copy into one visual block. How: This is rendered as-is inside the tip. */ }
+				<IcoBloCom
+					desStr='This button removes this item from your todo list without completing it and updates the progress ring’s total count accordingly.'
+					icoNamStr='skiEle'
+					labStr='Skip'
+				/>{ /* What: Button Icon Block Element. Why: This explains one of the card's buttons beside its real icon. How: This renders the button's icon, its name, and what it does. */ }
 
 
-					<div className={ cssModObj.butLabDiv }><IcoSvgCom className={ cssModObj.butLabSvg } icoNamStr='skiEle' sizSteStr='bas' /><b>Skip:</b></div>{ /* What: Button Label Div Element. Why: This pairs an icon with a bold action name inside its own group. How: This is rendered as-is inside the tip. */ }{ /* Vertical Rhythm Base ~= 14.572px */ }
 
-					<p>This button removes this item from your todo list without completing it and updates the progress ring’s total count accordingly.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
-
-
-				</div>
-
-				<div className={ cssModObj.butIteDiv }>{ /* What: Button Item Div Element. Why: This groups related lines of this help item's own explanatory copy into one visual block. How: This is rendered as-is inside the tip. */ }
-
-
-					<div className={ cssModObj.butLabDiv }><IcoSvgCom className={ cssModObj.butLabSvg } icoNamStr='ediEle' sizSteStr='bas' /><b>Edit:</b></div>{ /* What: Button Label Div Element. Why: This pairs an icon with a bold action name inside its own group. How: This is rendered as-is inside the tip. */ }{ /* Vertical Rhythm Base ~= 14.572px */ }
-
-					<p>This button adjusts this item’s properties. That includes its name, schedule (reminders only), values (pickers only), and active toggle (pickers only).</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
-
-
-				</div>
+				<IcoBloCom
+					desStr='This button adjusts this item’s properties. That includes its name, schedule (reminders only), values (pickers only), and active toggle (pickers only).'
+					icoNamStr='ediEle'
+					labStr='Edit'
+				/>{ /* What: Button Icon Block Element. Why: This explains one of the card's buttons beside its real icon. How: This renders the button's icon, its name, and what it does. */ }
 
 
 			</>
@@ -360,15 +344,13 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 
 	// #region Editing A Picker Item
 
-	// This is reachable from Today's own "Edit" button too, not just the Data tab (DAT_HEL_ARR has its own copy of these same 7 items, their titles and bodies copied verbatim and scoped through .entEdiDiv, that class is shared verbatim by both tabs since it's literally the same EntEdiCom component either way). // Two selectors differ: Today's own name field lives right on the card (.entNamInp, EntCarCom's own markup), not inside .entEdiDiv like Data's .rowNamInp does, and Data's footer selector also requires the "Delete" button through a :has().
+	// This is reachable from Today's own "Edit" button too, not just the Data tab (DAT_HEL_ARR explains the same 7 items from EDI_HEL_OBJ in editor-items.tsx, which holds their shared identifiers, titles, and bodies, and each catalog adds its own selector, scoped through .entEdiDiv, that class is shared verbatim by both tabs since it's literally the same EntEdiCom component either way). // Two selectors differ: Today's own name field lives right on the card (.entNamInp, EntCarCom's own markup), not inside .entEdiDiv like Data's .rowNamInp does, and Data's footer selector also requires the "Delete" button through a :has().
 	{ // What: Item Name Help Item. Why: This is the on-demand help tip for the Item Name element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		ideStr : 'itemName',
-		selStr : '[data-element-name-hook~="entNamInp"]',
-		titStr : 'Item Name',
+		...EDI_HEL_OBJ.itemName, // What: Item Name Spread. Why: This item's identifier, title, padding, and body are the same in every catalog that explains the item editor. How: This spreads in the shared item, and the selector below is this catalog's own.
 
-		bodEle : <>This is the name field for this item. You can rename it here.</>
+		selStr : '[data-element-name-hook~="entNamInp"]'
 
 
 	},
@@ -376,38 +358,9 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 	{ // What: Item Charge Controls Help Item. Why: This is the on-demand help tip for the Item Charge Controls element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		ideStr    : 'itemChargeRangeUp',
-		padYcoNum : 0,
-		selStr    : '[data-element-name-hook~="entEdiDiv"] [data-element-name-hook~="ediRowDiv"][data-ease-up-active]',
-		titStr    : 'Item Charge Controls',
+		...EDI_HEL_OBJ.itemChargeRangeUp, // What: Item Charge Up Spread. Why: This item's identifier, title, padding, and body are the same in every catalog that explains the item editor. How: This spreads in the shared item, and the selector below is this catalog's own.
 
-		bodEle : () => { // bodEle is a function (see help/tooltip.tsx's HelTipCom) that reads the picker's own cadence unit word (days/weeks/months/years) straight off the already-rendered unit label (its easUniSpa hook) instead of hardcoding "days", which would be wrong for a non-daily cadence picker.
-
-
-			const uniWorStr = document.querySelector( '[data-element-name-hook~="entEdiDiv"] [data-element-name-hook~="ediRowDiv"][data-ease-up-active] [data-element-name-hook~="easUniSpa"]' )?.textContent || 'days'; // What: Unit Word String. Why: This item's own copy needs the real, currently-displayed unit label (e.g. "days"), not a hardcoded guess. How: This reads the matched row's own unit control text, falling back to 'days' if not found.
-
-
-
-			return (
-
-
-				<>{ /* What: Body Fragment. Why: This tip's own body groups several lines as one element. How: This wraps them without adding a wrapper element to the tip. */ }
-
-
-					<p><b>Soonest:</b> This controls the minimum number of { uniWorStr } that the item must wait before becoming eligible to be picked again.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
-
-					<p><b>Latest:</b> This controls the maximum number of { uniWorStr } that the item must wait before becoming eligible to be picked again.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
-
-					<p><b>Fill:</b> This will fill the item’s charge to 100, making it eligible to be picked again.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
-
-
-				</>
-
-
-			);
-
-
-		}
+		selStr : '[data-element-name-hook~="entEdiDiv"] [data-element-name-hook~="ediRowDiv"][data-ease-up-active]'
 
 
 	},
@@ -415,38 +368,9 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 	{ // What: Item Charge Controls Help Item. Why: This is the on-demand help tip for the Item Charge Controls element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		ideStr    : 'itemChargeRangeDown',
-		padYcoNum : 0,
-		selStr    : '[data-element-name-hook~="entEdiDiv"] [data-element-name-hook~="ediRowDiv"][data-ease-down-active]',
-		titStr    : 'Item Charge Controls',
+		...EDI_HEL_OBJ.itemChargeRangeDown, // What: Item Charge Down Spread. Why: This item's identifier, title, padding, and body are the same in every catalog that explains the item editor. How: This spreads in the shared item, and the selector below is this catalog's own.
 
-		bodEle : () => { // bodEle is a function (see help/tooltip.tsx's HelTipCom) that reads the picker's own cadence unit word (days/weeks/months/years) straight off the already-rendered unit label (its easUniSpa hook) instead of hardcoding "days", which would be wrong for a non-daily cadence picker.
-
-
-			const uniWorStr = document.querySelector( '[data-element-name-hook~="entEdiDiv"] [data-element-name-hook~="ediRowDiv"][data-ease-down-active] [data-element-name-hook~="easUniSpa"]' )?.textContent || 'days'; // What: Unit Word String. Why: This item's own copy needs the real, currently-displayed unit label (e.g. "days"), not a hardcoded guess. How: This reads the matched row's own unit control text, falling back to 'days' if not found.
-
-
-
-			return (
-
-
-				<>{ /* What: Body Fragment. Why: This tip's own body groups several lines as one element. How: This wraps them without adding a wrapper element to the tip. */ }
-
-
-					<p><b>Shortest:</b> This controls the minimum number of { uniWorStr } that the item must stay as the active pick, after which a new item will be picked.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
-
-					<p><b>Longest:</b> This controls the maximum number of { uniWorStr } that the item must stay as the active pick, after which a new item will be picked.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
-
-					<p><b>Refill:</b> This will refill the item’s charge back to 100, effectively resetting its active pick cadence.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
-
-
-				</>
-
-
-			);
-
-
-		}
+		selStr : '[data-element-name-hook~="entEdiDiv"] [data-element-name-hook~="ediRowDiv"][data-ease-down-active]'
 
 
 	},
@@ -454,12 +378,9 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 	{ // What: Item Weight Help Item. Why: This is the on-demand help tip for the Item Weight element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		ideStr    : 'itemWeight',
-		padYcoNum : 0,
-		selStr    : '[data-element-name-hook~="entEdiDiv"] [data-element-name-hook~="ediRowDiv"]:has([data-element-name-hook~="weiSteDiv"])',
-		titStr    : 'Item Weight',
+		...EDI_HEL_OBJ.itemWeight, // What: Item Weight Spread. Why: This item's identifier, title, padding, and body are the same in every catalog that explains the item editor. How: This spreads in the shared item, and the selector below is this catalog's own.
 
-		bodEle : <>This adjusts this item’s pick chance relative to the picker’s other items. A higher weight makes it more likely to be picked, and a lower weight makes it less likely.</>
+		selStr : '[data-element-name-hook~="entEdiDiv"] [data-element-name-hook~="ediRowDiv"]:has([data-element-name-hook~="weiSteDiv"])'
 
 
 	},
@@ -467,12 +388,9 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 	{ // What: Item Boost Help Item. Why: This is the on-demand help tip for the Item Boost element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		ideStr    : 'itemBoost',
-		padYcoNum : 0,
-		selStr    : '[data-element-name-hook~="entEdiDiv"] [data-element-name-hook~="ediRowDiv"]:has([data-element-name-hook~="booValSpa"])',
-		titStr    : 'Item Boost',
+		...EDI_HEL_OBJ.itemBoost, // What: Item Boost Spread. Why: This item's identifier, title, padding, and body are the same in every catalog that explains the item editor. How: This spreads in the shared item, and the selector below is this catalog's own.
 
-		bodEle : <>This is the item’s current boost, which climbs by 1 each time it isn’t picked and resets to 0 the next time it is. A higher boost makes it more likely to be picked.</>
+		selStr : '[data-element-name-hook~="entEdiDiv"] [data-element-name-hook~="ediRowDiv"]:has([data-element-name-hook~="booValSpa"])'
 
 
 	},
@@ -480,12 +398,9 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 	{ // What: Item Active Toggle Help Item. Why: This is the on-demand help tip for the Item Active Toggle element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		ideStr    : 'itemActive',
-		padYcoNum : 0,
-		selStr    : '[data-element-name-hook~="entEdiDiv"] [data-element-name-hook~="ediRowDiv"]:has([data-element-name-hook~="togSwiBut"])',
-		titStr    : 'Item Active Toggle',
+		...EDI_HEL_OBJ.itemActive, // What: Item Active Spread. Why: This item's identifier, title, padding, and body are the same in every catalog that explains the item editor. How: This spreads in the shared item, and the selector below is this catalog's own.
 
-		bodEle : <>This toggles whether this item is eligible to be picked. Turning it off marks the item inactive, removing it from the picker’s pool until it’s turned back on.</>
+		selStr : '[data-element-name-hook~="entEdiDiv"] [data-element-name-hook~="ediRowDiv"]:has([data-element-name-hook~="togSwiBut"])'
 
 
 	},
@@ -493,27 +408,9 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 	{ // What: Delete / Cancel / Save Help Item. Why: This is the on-demand help tip for the Delete / Cancel / Save element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // selStr targets .ediFooDiv (the shared wrapper), not the plain footer alone, "Delete" swaps that sibling out for .ediFooDiv--confirm (its own "Cancel"/"Delete" pair), which a selector scoped to the plain footer would miss entirely once that swap happens: no dim-mask hole, and the click-guard would treat its buttons as off-target and block them, making the confirmation genuinely unreachable while help mode is on.
 
 
-		ideStr : 'itemFoot',
-		selStr : '[data-element-name-hook~="entEdiDiv"] [data-element-name-hook~="ediFooDiv"] button',
-		titStr : 'Delete / Cancel / Save',
+		...EDI_HEL_OBJ.itemFoot, // What: Item Footer Spread. Why: This item's identifier, title, padding, and body are the same in every catalog that explains the item editor. How: This spreads in the shared item, and the selector below is this catalog's own.
 
-		bodEle : (
-
-
-			<>{ /* What: Body Fragment. Why: This tip's own body groups several lines as one element. How: This wraps them without adding a wrapper element to the tip. */ }
-
-
-				<p><b>Delete:</b> This button permanently deletes this item, after asking you to confirm.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
-
-				<p><b>Cancel:</b> This button discards any changes and closes this editor without saving.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
-
-				<p><b>Save:</b> This button saves your changes to this item.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
-
-
-			</>
-
-
-		)
+		selStr : '[data-element-name-hook~="entEdiDiv"] [data-element-name-hook~="ediFooDiv"] button'
 
 
 	},

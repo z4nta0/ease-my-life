@@ -15,7 +15,7 @@ import { createPortal } from 'react-dom';            // What: Create Portal. Why
 import { detEdgFun    } from './geometry.ts';        // What: Detect Edge Function. Why: The tab bar's own clipped edge depends on its placement, so its side is detected from its rect. How: This is called for each chrome item whose side is 'auto'.
 import { finTarFun    } from './geometry.ts';        // What: Find Targets Function. Why: Each help item names its target by selector, which may match several elements. How: This is called once per help item.
 import { HelTipCom    } from './tooltip.tsx';        // What: Help Tip Component. Why: A clicked badge reveals its own target's tip. How: This is rendered once for the open help item, given its target rect and item.
-import { IcoSvgCom    } from '../ui/icon.tsx';       // What: Icon SVG Component. Why: The navigation help item's own bodEle renders each tab's real nav icon next to its label. How: This is rendered once per tab entry inside NAV_HEL_OBJ's own bodEle JSX.
+import { IcoBloCom    } from './icon-block.tsx';     // What: Icon Block Component. Why: The navigation help item's own bodEle renders each tab's real nav icon next to its label and description. How: This is rendered once per tab entry inside NAV_HEL_OBJ's own bodEle JSX.
 import { isaTruFun    } from '../utils/guard.ts';    // What: Is-A Truthy Function. Why: The chrome matches drop their misses before being measured. How: This filters them so the rest read as real matches.
 import { rhyPixFun    } from '../utils/rhythm.ts';   // What: Rhythm Pixel Function. Why: Pixel layout math here needs the same step sizes the stylesheet uses. How: This returns a vertical rhythm step in pixels at the current root font size.
 import { scrBehFun    } from '../utils/motion.ts';   // What: Scroll Behavior Function. Why: Script-driven scrolls here should jump instead of glide for a user who prefers reduced motion. How: This is called for each scroll's behavior.
@@ -73,7 +73,7 @@ import type { ShaRadTyp } from './geometry.ts';     // What: Shape Radius Type. 
 
 // #region Constants
 
-const NAV_TAB_ARR = [ // What: Nav Tab Array. Why: The shared nav tip describes each of the 5 tabs in the same icon/label/description form. How: NAV_HEL_OBJ's own bodEle maps every row to one navIteDiv block.
+const NAV_TAB_ARR = [ // What: Nav Tab Array. Why: The shared nav tip describes each of the 5 tabs in the same icon/label/description form. How: NAV_HEL_OBJ's own bodEle maps every row to one IcoBloCom block.
 
 
 	{ // What: Today Tab Row. Why: This describes the Today tab inside the shared nav tip. How: The map below renders its icon, label, and description.
@@ -166,28 +166,22 @@ const NAV_HEL_OBJ : HelIteTyp = { // What: Nav Help Object. Why: Every page shar
 	selStr    : '[data-tab-button-key]',                                                                        // What: Selector String. Why: Every nav button shares one badge and one tip. How: finTarFun matches all five tab buttons, which HelOveCom unions into one highlight.
 	titStr    : 'Navigation',                                                                                   // What: Title String. Why: This is the tip's own heading text. How: HelTipCom renders it as the tip's title.
 
-	bodEle : ( // What: Body Element. Why: This is NAV_HEL_OBJ's own tip content, one block per tab. How: This maps NAV_TAB_ARR, rendering each tab's nav icon through IcoSvgCom.
+	bodEle : ( // What: Body Element. Why: This is NAV_HEL_OBJ's own tip content, one block per tab. How: This maps NAV_TAB_ARR, rendering each tab's nav icon through IcoBloCom.
 
 
-		<>{ /* What: Nav Tip Fragment. Why: The tip body is several sibling blocks with no wrapper of its own. How: This groups one navIteDiv per NAV_TAB_ARR row. */ }
+		<>{ /* What: Nav Tip Fragment. Why: The tip body is several sibling blocks with no wrapper of its own. How: This groups one IcoBloCom per NAV_TAB_ARR row. */ }
 
 
-			{ NAV_TAB_ARR.map( ( curTabObj ) => ( // What: Tab Row Map. Why: Each tab row renders the same icon/label/description block. How: This maps every NAV_TAB_ARR row to a navIteDiv div.
+			{ NAV_TAB_ARR.map( ( curTabObj ) => ( // What: Tab Row Map. Why: Each tab row renders the same icon/label/description block. How: This maps every NAV_TAB_ARR row to an IcoBloCom block.
 
 
-				<div
+				<IcoBloCom
 					key={ curTabObj.icoStr }
 
-					className={ cssModObj.navIteDiv }
-				>{ /* What: Nav Item Div Element. Why: Each tab gets its own icon/label/description block inside the shared nav tip. How: This renders curTabObj's own icon and label on one line, its description below. */ }
-
-
-					<div className={ cssModObj.navLabDiv }><IcoSvgCom className={ cssModObj.navIcoSvg } icoNamStr={ curTabObj.icoStr } sizSteStr='bas' /><b>{ curTabObj.labStr }:</b></div>{ /* What: Nav Label Div Element. Why: The tab's own real icon glyph next to its label lets a reader match this entry to the real button. How: This renders IcoSvgCom with curTabObj.icoStr alongside curTabObj.labStr in bold. */ }{ /* Vertical Rhythm Base ~= 14.572px */ }
-
-					<p>{ curTabObj.desStr }</p>{ /* What: Help Nav Description Paragraph Element. Why: This is the actual explanatory text for this tab. How: This renders curTabObj.desStr as plain text. */ }
-
-
-				</div>
+					desStr={ curTabObj.desStr }
+					icoNamStr={ curTabObj.icoStr }
+					labStr={ curTabObj.labStr }
+				/> // What: Nav Icon Block Element. Why: Each tab gets its own icon, name, and description block inside the shared nav tip. How: This renders curTabObj's own icon, label, and description.
 
 
 			))}
