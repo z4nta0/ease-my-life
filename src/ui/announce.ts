@@ -8,10 +8,14 @@
  * The app's screen-reader live region. The module creates one visually hidden
  * polite status element on load and assigns annStaFun, which announces a short
  * message through it, clearing the text first so a repeated message is still
- * read aloud.
+ * read aloud. It also carries one announcement across a reload: a note
+ * kept in session storage, written just before a page reload, is read and
+ * removed at the next launch and announced once.
  *
  * Sections:
+ *  - Constants
  *  - Module State
+ *  - Helpers
  *  - Module Init
  *  - Exports
  *
@@ -21,11 +25,62 @@
 
 
 
+// #region Constants
+
+const RES_NOT_STR = 'easemylife.resetnote'; // What: Reset Note String. Why: A reset reloads the page, which would lose an announcement made before it, so the next launch has to find out that one is owed. How: This is the session storage key that holds the flag, which lives only as long as the tab and is removed once read.
+
+// #endregion Constants
+
+
+
 // #region Module State
 
 let annStaFun : ( mesTexStr : string, mesOptObj? : { assBoo? : boolean } ) => void; // What: Announce Status Function. Why: The real implementation is only built once the setup IIFE just below runs, but the exported binding must already exist for it to assign into. How: This starts undefined and is overwritten inside that IIFE.
 
 // #endregion Module State
+
+
+
+// #region Helpers
+
+// #region annAftFun
+
+/**
+ * annAftFun = Announce After Reload Function
+ *
+ * @summary
+ * Leaves a one-time note that the next launch announces "All data reset."
+ * through the live region, for a reset whose page reload would otherwise
+ * lose its announcement. It's called after the wipe and just before the
+ * reload, so nothing the wipe clears can remove it. A failing session
+ * storage is ignored, since the reset itself must still go ahead.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param void - This function takes no parameters.
+ *
+ * @returns This function does not return anything.
+ *
+ * @example
+ * ```ts
+ * annAftFun() // => void
+ * ```
+ *
+*/
+
+function annAftFun () : void { // What: Announce After Reload Function. Why: The reset announcement has to survive the reload that follows the wipe. How: This writes the flag into session storage, ignoring a storage that refuses.
+
+
+	try { sessionStorage.setItem( RES_NOT_STR, '1' ); } // What: Reset Note Write Try. Why: The next launch reads this flag to announce the reset. How: This stores a fixed flag, never user data.
+
+	catch {} // What: Reset Note Write Guard. Why: A refusing session storage must not stop the reset. How: This silently ignores the error, at the cost of an unannounced reset.
+
+
+}
+
+// #endregion annAftFun
+
+// #endregion Helpers
 
 
 
@@ -150,13 +205,37 @@ let annStaFun : ( mesTexStr : string, mesOptObj? : { assBoo? : boolean } ) => vo
 
 // #endregion Announce Status Setup
 
+
+
+// #region Reset Note Read
+
+try { // What: Reset Note Read Try. Why: A launch right after a reset owes one announcement, and session storage may refuse a read. How: This reads the flag, removes it so it fires once, and announces it.
+
+
+	if ( sessionStorage.getItem( RES_NOT_STR ) ) { // What: Reset Note Branch. Why: Only a launch that follows a reset announces it. How: This runs when the flag is present.
+
+
+		sessionStorage.removeItem( RES_NOT_STR ); // What: Reset Note Removal. Why: A later reload of the same tab must not announce the reset again. How: This removes the flag before announcing.
+
+		annStaFun( 'All data reset.' ); // What: Reset Announce Call. Why: A screen-reader user needs to hear the reset happened, and the live region now exists. How: This announces the fixed confirmation once.
+
+
+	}
+
+
+}
+
+catch {} // What: Reset Note Read Guard. Why: A refusing session storage must not stop the app from starting. How: This silently ignores the error.
+
+// #endregion Reset Note Read
+
 // #endregion Module Init
 
 
 
 // #region Exports
 
-export { annStaFun }; // What: Named Export. Why: The status announcer is the one function this file offers. How: This exports annStaFun by name.
+export { annAftFun, annStaFun }; // What: Named Exports. Why: The status announcer and the after-reload note writer are what this file offers. How: This exports annAftFun and annStaFun by name.
 
 // #endregion Exports
 

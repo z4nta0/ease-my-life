@@ -8,6 +8,7 @@ import React     from 'react';                     // What: React. Why: TabSetCo
 
 
 import { AccSecCom    } from './account-section.tsx';               // What: Account Section Component. Why: The Account section's sign-in and sync live in their own component. How: This renders them.
+import { annAftFun    } from '../../ui/announce.ts';                // What: Announce After Reload Function. Why: A reset reloads the page, so its announcement has to be left for the next launch. How: This is called once after the wipe, just before the reload.
 import { annStaFun    } from '../../ui/announce.ts';                // What: Announce Status Function. Why: Actions here, such as export, need to speak a transient status to screen readers once they finish. How: This is called after those actions complete, sometimes assertively so it is not dropped by a focus move.
 import { APP_VER_STR  } from '../../constants.ts';                  // What: App Version String. Why: The About section shows the real build version. How: This is rendered in the About section's version row.
 import { BRA_MAR_STR  } from '../../ui/brand-mark.ts';              // What: Brand Mark String. Why: The logo mark draws the brand glyph from this one path. How: This is the path data the glyph element's d attribute takes.
@@ -1277,7 +1278,11 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 
-		actStoObj.wipAppFun(); // What: Wipe App Call. Why: This is the actual store mutation that resets every piece of data. How: This clears storage and reloads the app.
+		await actStoObj.wipAppFun(); // What: Wipe App Call. Why: This is the actual store mutation that resets every piece of data. How: This clears storage and starts the reload, and settles once the wipe is done.
+
+
+
+		annAftFun(); // What: Reset Note Call. Why: The reload that follows the wipe loses any announcement made now, and the wipe can no longer clear the note. How: This leaves the one-time note that the next launch announces.
 
 
 
@@ -1288,8 +1293,6 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 		setResLeaBoo( false ); // What: Reset Leaving Clear. Why: No leave animation should linger after a real reset. How: This flips resLeaBoo back to false.
 
 		setResMesStr( 'All data reset.' ); // What: Reset Message Set. Why: The row should confirm the reset on screen. How: This writes a fixed confirmation into resMesStr.
-
-		annStaFun( 'All data reset.' ); // What: Reset Announce Call. Why: A screen-reader user needs to hear the reset happened too. How: This announces a fixed confirmation.
 
 		// #endregion Reset Result
 

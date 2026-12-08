@@ -384,6 +384,10 @@ Added 2026-10-20. None of this is secret: the security is in
   - `syncmeta`: this device's sync record, JSON `{ changedAt, docs, rev, uid
     }`: when it last changed, and the hashes and revision of its last sync,
     for that account only.
+- **sessionStorage**, one key, `easemylife.resetnote`: a flag `1` that
+  Settings' "Reset all data" writes after the wipe and just before its reload,
+  and that the next launch (`ui/announce.ts`) removes and announces as "All
+  data reset." once, since an announcement made before the reload is lost.
 - **Firebase Auth** keeps its own session in the `firebaseLocalStorageDb`
   IndexedDB database. An account's `paid: true` custom claim, set only by the
   Polar webhook, is what unlocks sync.

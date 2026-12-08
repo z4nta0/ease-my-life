@@ -10,6 +10,7 @@ import { opeCarFun } from '../support/app.ts';    // What: Open Card Function. W
 import { opeDisFun } from '../support/app.ts';    // What: Open Disclosure Function. Why: A closed Data section hides the rows each result needs. How: This presses the button when it reads closed.
 import { opeFixFun } from '../support/app.ts';    // What: Open Fixture Function. Why: The Settings tab needs the app loaded with data. How: This loads the backup and opens the app.
 import { opeImpFun } from '../support/states.ts'; // What: Open Import Function. Why: The import results need the confirm row open and settled. How: This exports the backup, chooses it on the import row, and waits for the confirm button to hold focus.
+import { opeResFun } from '../support/states.ts'; // What: Open Reset Function. Why: The reset result needs the confirm pair open and settled. How: This presses the reset row's "Reset" and waits for the pair.
 import { selTabFun } from '../support/app.ts';    // What: Select Tab Function. Why: Each form lives on its own tab. How: This switches to it.
 import { senFilFun } from '../support/app.ts';    // What: Send Filled Function. Why: The failed, sent, and copied checks send the form with the server's answer faked. How: This fills the open form, fakes the answer, and presses "Send".
 import { subHolFun } from '../support/app.ts';    // What: Submit Holiday Function. Why: The holiday result needs a holiday added through the real form. How: This fills the form and presses "Add".
@@ -743,6 +744,37 @@ test( 'an unreadable backup file is announced through the shared live region', a
 
 
 } );
+
+
+
+test( 'a confirmed reset is announced through the shared live region after the reload', async ( { page : curPagObj } ) => { // What: Reset Announced Test. Why: The reset reloads the page, which would lose an announcement made before it. How: This opens the reset confirm and presses its "Reset", waits for the reload, then checks the shared region and that the note is gone.
+
+
+	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The reset needs data to wipe. How: This loads the backup and opens the app.
+
+	await selTabFun( curPagObj, 'settings' ); // What: Settings Tab Call. Why: The reset row lives there. How: This switches to the tab.
+
+	await opeResFun( curPagObj ); // What: Reset Confirm Open Call. Why: The confirm pair holds the button under test. How: This presses the row's "Reset" and waits for the pair.
+
+
+
+	const reaLoaPro = curPagObj.waitForEvent( 'load' ); // What: Reload Promise. Why: The reset replaces the page, and the check reads the new one. How: This starts waiting for the next load before the press.
+
+
+
+	await curPagObj.locator( '[data-element-name-hook~="resRowDiv"]' ).getByRole( 'button', { exact : true, name : 'Reset' } ).click(); // What: Reset Confirm Click Call. Why: This is the confirmed reset under test. How: This presses the pair's "Reset".
+
+	await reaLoaPro; // What: Reload Wait. Why: The announcement comes from the new page. How: This waits for the load the reset causes.
+
+
+
+	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'All data reset.' ); // What: Reset Announcement Assertion. Why: A screen-reader user must hear the reset happened. How: This checks the shared region holds the note.
+
+	expect( await curPagObj.evaluate( () => sessionStorage.getItem( 'easemylife.resetnote' ) ) ).toBeNull(); // What: Note Removed Assertion. Why: A later reload must not announce the reset again. How: This checks the one-time note was removed once read.
+
+
+} );
+
 
 
 // #endregion Module Init
