@@ -11,6 +11,8 @@ import { annStaFun    } from '../../ui/announce.ts';                // What: Ann
 import { BRA_MAR_STR  } from '../../ui/brand-mark.ts';              // What: Brand Mark String. Why: The logo mark draws the brand glyph from this one path. How: This is the path data the glyph element's d attribute takes.
 import { buiIteFun    } from '../../state/new-item.ts';             // What: Build Item Function. Why: A new item's local draft starts from the same defaults the store would give it. How: This is called when a row adds a new item.
 import { CAD_NAM_OBJ  } from '../../core/cadence.ts';               // What: Cadence Namespace Object. Why: A draft picker's cadence defaults and an ease item's unit word come from the shared cadence helpers. How: This is called when a draft picker starts and when an ease item's summary is built.
+import { CatHeaCom    } from './section-parts.tsx';                 // What: Category Header Component. Why: Every Data tab section opens with the same header shape. How: This is rendered as the section's header.
+import { CatTogCom    } from './section-parts.tsx';                 // What: Category Toggle Component. Why: Each nested disclosure needs its own toggle. How: This is rendered above each disclosure's body.
 import { clePicFun    } from '../../help/sample-data.ts';           // What: Clear Pickers Function. Why: Help mode's disposable sample pickers must not survive past the help session or this tab unmounting. How: This is called whenever helOpeBoo turns off and on TabDatCom's own unmount cleanup.
 import { cleTasFun    } from '../../help/sample-data.ts';           // What: Clear Tasks Function. Why: Help mode's disposable sample reminders must not survive past the help session or this tab unmounting. How: This is called whenever helOpeBoo turns off and on TabDatCom's own unmount cleanup.
 import { ColDisCom    } from '../../ui/collapse.tsx';               // What: Collapse Disclosure Component. Why: Picker cards, their Controls and Items disclosures, and item rows share the same collapse-height animation. How: This wraps each of those bodies, driven by the matching open boolean.
@@ -35,6 +37,7 @@ import { PicConCom    } from './picker-controls.tsx';               // What: Pic
 import { ranIdeFun    } from '../../utils/random-id.ts';            // What: Random Identifier Function. Why: A new draft picker needs a stable ID before it's created. How: This mints a 'pkr_' ID.
 import { redMotFun    } from '../../utils/motion.ts';               // What: Reduced Motion Function. Why: A user who prefers reduced motion should see this tab's script-driven scrolls and removals happen instantly. How: This is checked before the tab's script-driven animated steps.
 import { RemManCom    } from './reminders-manager.tsx';             // What: Reminder Manager Component. Why: The Reminders section of this tab is a full, separately-maintained editor. How: This is rendered once, in place of a picker card, whenever the Reminders scope is shown.
+import { RowAddCom    } from './section-parts.tsx';                 // What: Row Add Component. Why: Every list opens with the same add row. How: This is rendered above the list.
 import { scrBehFun    } from '../../utils/motion.ts';               // What: Scroll Behavior Function. Why: Script-driven scrolls here should jump instead of glide for a user who prefers reduced motion. How: This is called for each scroll's behavior.
 import { SED_NAM_OBJ  } from '../../state/seed.ts';                 // What: Seed Namespace Object. Why: Every picker mode's own label and hint text comes from this shared catalog. How: This is read (MOD_DEF_OBJ) in TabDatCom for mode labels and to check that a filter value names a real picker mode.
 import { sedPicFun    } from '../../help/sample-data.ts';           // What: Seed Pickers Function. Why: Help mode needs a real picker of every mode to show a representative "view and edit" section. How: This is called whenever helOpeBoo turns on.
@@ -257,109 +260,6 @@ function pisOptFun ( picModStr : string ) : { keyStr : string, labStr : string }
 
 
 // #region Components
-
-type CtcProTyp = { colValBoo : boolean, disValBoo : boolean, kicTexStr : string, onClick : () => void, ref? : React.Ref< HTMLButtonElement >, sumTexStr : string, touValBoo : boolean }; // What: Category-Toggle-Component Props Type. Why: Each nested disclosure names itself, shows whether it's collapsed, hints at what it hides, and can hand its button to the disclosure's focus handoff. How: This types CatTogCom's props.
-
-// #region CatTogCom
-
-/**
- * CatTogCom = Category Toggle Component
- *
- * @summary
- * Renders a nested disclosure's toggle: a chevron that points down while
- * the disclosure is open, its kicker, and, while it's collapsed, a short
- * summary of what it hides. A tour pointing at the toggle gives it its own
- * modifier, and it can be disabled.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param props.colValBoo - Collapsed Value Boolean: Whether the disclosure
- *                          is collapsed.
- * @param props.disValBoo - Disabled Value Boolean: Whether the toggle is
- *                          disabled.
- * @param props.kicTexStr - Kicker Text String: The disclosure's own label.
- * @param props.onClick   - On Click: Called when the toggle is pressed.
- * @param props.ref       - Reference: The caller's own ref, attached to the
- *                          toggle button so the disclosure can hand focus
- *                          back to it.
- * @param props.sumTexStr - Summary Text String: The hint shown while
- *                          collapsed.
- * @param props.touValBoo - Tour Value Boolean: Whether a tour is pointing
- *                          at the toggle.
- *
- * @returns The disclosure toggle button.
- *
- * @example
- * ```tsx
- * CatTogCom({ colValBoo, kicTexStr, onClick, ... }) // => <CatTogCom />
- * ```
- *
-*/
-
-function CatTogCom ( { colValBoo, disValBoo, kicTexStr, onClick, ref, sumTexStr, touValBoo } : CtcProTyp ) : React.JSX.Element {
-
-
-	return (
-
-
-		<button
-			ref={ ref }
-
-			className={` ${ cssModObj.catTogBut }   ${ touValBoo ? cssModObj.catTogButTour : '' } `}
-
-			data-element-name-hook='catTogBut'
-
-			disabled={ disValBoo }
-			type='button'
-
-			aria-expanded={ !colValBoo }
-
-			onClick={ onClick }
-		>{ /* What: Category Toggle Button Element. Why: A nested disclosure needs its own toggle. How: This calls onClick when pressed and is disabled while disValBoo is true. Its data-element-name-hook is read by the tours, help mode, and the test suites. */ }
-
-
-			<span className={ cssModObj.togLabSpa }>{ /* What: Toggle Label Span Element. Why: The chevron and the kicker read together as one unit. How: This wraps both spans below. */ }
-
-
-				<span
-					className={ cssModObj.chvDisSpa }
-
-					data-chevron-open-active={ !colValBoo || undefined } // What: Chevron Open Active Attribute. Why: An open disclosure points its chevron down. How: This sets the presence-only attribute while colValBoo is false.
-				>{ /* What: Chevron Disclosure Span Element. Why: The chevron's own rotation communicates whether the disclosure is currently open. How: This rotates via data-chevron-open-active while colValBoo is false. */ }
-
-
-					<IcoSvgCom
-						className={ cssModObj.chvDisSvg }
-
-						icoNamStr='chvEle'
-						sizSteStr='m01' // Vertical Rhythm Base Minus 1 = 11px
-					/>{ /* What: Icon SVG Component. Why: A chevron glyph gives the disclosure a recognizable, rotating open/closed affordance. How: This renders the 'chvEle' icon at the m01 rhythm step. */ }
-
-
-				</span>
-
-
-
-				<span className={ cssModObj.togKicSpa }>{ kicTexStr }</span>{ /* What: Toggle Kicker Span Element. Why: This is the disclosure's own plain label. How: This renders kicTexStr. */ }
-
-
-			</span>
-
-
-
-			{ colValBoo && <span className={ cssModObj.togSumSpa }>{ sumTexStr }</span> }{ /* What: Toggle Summary Span Element. Why: A collapsed disclosure still needs a hint of how much content it's hiding. How: This renders sumTexStr only while colValBoo is true. */ }
-
-
-		</button>
-
-
-	);
-
-
-}
-
-// #endregion CatTogCom
-
 
 
 type DatScoTyp = { cliFun : () => void, ideStr? : string, keyStr : string, labStr : string, namStr : string, selBoo : boolean };                           // What: Data Scope Type. Why: The Show row mixes the "Conditionals" and "Reminders" boxes with one box per picker, and only a picker box carries a picker ID. How: This describes one scope box entry.
@@ -2270,12 +2170,16 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 						>{ /* What: Data Category Section Element. Why: This is one picker's own top-level card, matching every other Data tab category's own outer landmark. How: This plays the removal animation via rmvPicStr/onAnimationEnd, and renders the header + ColDisCom-wrapped body below. Its data-element-name-hook is read by the tours, help mode, the removal animation code, and the test suites. */ }
 
 
-							<header
-								className={ cssModObj.catHeaHed }
+							<CatHeaCom
+								butDisBoo={ isaDraBoo || detPicBoo } // What: Header Disabled Check. Why: A draft card always stays expanded, and some edit tour steps need this picker kept open. How: This disables the collapse toggle for a draft, and while detPicBoo guards those steps.
+								couOneNum={ eliCouNum }
+								couTwoNum={ picIteArr.length }
+								namStr={ picCurObj.name }
+								secOpeBoo={ secOpeBoo }
 
-								data-element-name-hook='catHeaHed'
+								onButFun={ () => togSecFun( picCurObj.id ) }
 
-								onClick={ ( cliEveObj ) => { // What: On Click Handler. Why: Clicking anywhere on the header outside a real button toggles the card. How: This toggles the section unless it's a draft, the tour is guarding the header, or the click landed on a button.
+								onHeaFun={ ( cliEveObj ) => { // What: On Click Handler. Why: Clicking anywhere on the header outside a real button toggles the card. How: This toggles the section unless it's a draft, the tour is guarding the header, or the click landed on a button.
 
 
 									const notButBoo = !( cliEveObj.target as Element ).closest( 'button' ); // What: Not Button Boolean. Why: A click on a real button inside the header has its own action. How: This checks the click target isn't inside a button. // What: Type Assertion Note. Why: An event's target is typed as any EventTarget. How: It's read as an element, since a click always lands on one.
@@ -2289,65 +2193,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 
 								} }
-							>{ /* What: Category Header Header Element. Why: Clicking anywhere on the header (outside a real button) should toggle the card. How: This calls togSecFun unless this is a draft, the tour is guarding the header, or the click actually landed on a button. Its data-element-name-hook is read by help mode. */ }
-
-
-								<button
-									className={ cssModObj.catHeaBut }
-
-									data-element-name-hook='catHeaBut'
-
-									disabled={ isaDraBoo || detPicBoo } // What: Header Disabled Check. Why: A draft card always stays expanded, and some edit tour steps need this picker kept open. How: This disables the collapse toggle for a draft, and while detPicBoo guards those steps.
-									type='button'
-
-									aria-expanded={ secOpeBoo }
-
-									onClick={ () => togSecFun( picCurObj.id ) }
-								>{ /* What: Category Header Button Element. Why: This is the actual clickable control for expanding/collapsing the card. How: This is disabled for a draft (always expanded) or during the guarded tour step. Its data-element-name-hook is read by the tours and the test suites. */ }
-
-
-									<span
-										className={ cssModObj.chvDisSpa }
-
-										data-chevron-open-active={ secOpeBoo || undefined } // What: Chevron Open Active Attribute. Why: An open disclosure points its chevron down. How: This sets the presence-only attribute while secOpeBoo is true.
-									>{ /* What: Chevron Disclosure Span Element. Why: The card's own open/closed state needs a visible directional indicator. How: This rotates via data-chevron-open-active and renders the shared chevron icon. */ }
-
-
-										<IcoSvgCom
-											className={ cssModObj.chvDisSvg }
-
-											icoNamStr='chvEle'
-											sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
-										/>{ /* What: Icon SVG Component. Why: The chevron span needs its own recognizable directional glyph. How: This renders the 'chvEle' icon at a fixed size. */ }
-
-
-									</span>
-
-
-
-									<span className={ cssModObj.catMaiSpa }>{ /* What: Category Main Span Element. Why: The picker's own name and live count belong together. How: This wraps the h2 and the count span below. */ }
-
-
-										<h2 className={ cssModObj.catNamHea }>{ picCurObj.name }</h2>{ /* What: Category Name Heading Element. Why: Every card needs its own visible name. How: This renders picCurObj's own name. */ }
-
-										<span className={ cssModObj.catCouSpa }>{ /* What: Category Count Span Element. Why: The eligible/total count needs 3 separate elements (see tab-data.module.css) rather than one text run. How: This wraps the eligible count, the "of" separator, and the total count below. */ }
-
-
-											<span>{ eliCouNum }</span>{ /* What: Eligible Count Span Element. Why: The count leads with how many items are currently eligible. How: This renders eliCouNum. */ }
-
-											<span>of</span>{ /* What: Of Span Element. Why: The two counts need a joining word between them. How: This renders the literal text "of". */ }
-
-											<span>{ picIteArr.length }</span>{ /* What: Total Count Span Element. Why: The count ends with the picker's total item count. How: This renders picIteArr.length. */ }
-
-
-										</span>
-
-
-									</span>
-
-
-								</button>
-
+							>{ /* What: Category Header Component. Why: Every Data tab section opens with the same header shape (chevron, name, and count). How: This passes the card's own name, counts, open state, and toggle handler, with a header click handler that toggles the card from a click outside a real button, and holds the tags and the active toggle after the toggle. */ }
 
 
 								<span className={ cssModObj.catRigSpa }>{ /* What: Category Right Span Element. Why: The type/group tags and the active toggle need one grouped slot so that, at 500px wide and below, they stack together in place, freeing width for the name. How: This wraps the tags span and the vacTogBut button below. */ }
@@ -2431,7 +2277,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 								</span>
 
 
-							</header>
+							</CatHeaCom>
 
 
 
@@ -2519,57 +2365,16 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 										<React.Fragment>{ /* What: Items Fragment. Why: The add button, the sort control, and every item row are true siblings with no shared wrapper of their own. How: This groups all 3 pieces without adding an extra DOM node. */ }
 
 
-											{ tutProBoo ? ( // What: Tutorial Progress Check. Why: The add control must stay disabled (with an explanatory tip) while the Welcome Tour's own checklist is still in progress. How: This renders a disabled InfTipCom-wrapped control in that state, otherwise the real button.
+											<RowAddCom
+												butRef={ trgMapObj.setFun( picCurObj.id + ':add' ) }
 
+												disValBoo={ detAddBoo }
+												labStr={ `Add to ${ picCurObj.name.toLowerCase() }` }
+												tourDisBoo
+												tutProBoo={ tutProBoo }
 
-												<InfTipCom
-													className={ cssModObj.rowAddSpa }
-
-													data-element-name-hook='rowAddSpa'
-													data-tour-disabled-active // What: Tour Disabled Active Attribute. Why: This add control only renders while the tutorials hold it disabled, so it always reads dimmed. How: This sets the presence-only attribute unconditionally, which InfTipCom forwards to its trigger.
-
-													actNamStr={ `Add to ${ picCurObj.name.toLowerCase() }` }
-													labTexStr='This button is disabled until all tutorials are completed.'
-												>{ /* What: Row Add Span Info Tip Component. Why: A disabled control still needs to explain why it can't be clicked yet. How: This wraps the same visible label/icon the real button uses. Its data-element-name-hook is read by help mode. */ }
-
-
-													<IcoSvgCom
-														icoNamStr='pluEle'
-														sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
-													/>{ /* What: Icon SVG Component. Why: The disabled add control still needs a recognizable "add" glyph beside its own label. How: This renders the 'pluEle' icon at a fixed size. */ } Add to { picCurObj.name.toLowerCase() }
-
-
-												</InfTipCom>
-
-
-											) : ( // What: Add Button Branch. Why: Outside the guided checklist, the real working Add-item control belongs here instead. How: This renders the else branch, taken while tutProBoo is false.
-
-
-												<button
-													ref={ trgMapObj.setFun( picCurObj.id + ':add' ) }
-
-													className={ cssModObj.rowAddBut }
-
-													data-element-name-hook='rowAddBut'
-
-													disabled={ detAddBoo }
-
-													onClick={ staAddFun }
-												>{ /* What: Row Add Button Element. Why: This is the actual "create a brand-new item" affordance. How: This calls staAddFun on click, disabled during the guarded tour step. Its data-element-name-hook is read by help mode and the test suites. */ }
-
-
-													<IcoSvgCom
-														className={ cssModObj.rowAddSvg }
-
-														icoNamStr='pluEle'
-														sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
-													/>{ /* What: Icon SVG Component. Why: The add control needs a recognizable "add" glyph beside its own label. How: This renders the 'pluEle' icon at a fixed size. */ } Add to { picCurObj.name.toLowerCase() }
-
-
-												</button>
-
-
-											) }
+												onClick={ staAddFun }
+											/>{ /* What: Row Add Component. Why: The add-item row is the same control every Data tab list opens with. How: This passes the picker's own label, tutorial flag, button ref, disabled flag, and staAddFun, and always marks its disabled stand-in with the tour attribute. */ }
 
 
 

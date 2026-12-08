@@ -9,6 +9,7 @@ import React     from 'react';                             // What: React. Why: 
 
 import { annStaFun    } from '../../ui/announce.ts';                // What: Announce Status Function. Why: A confirmed delete removes its row, which a screen reader user must still hear happened. How: This is called with a short confirmation once the delete is chosen.
 import { ButBasCom    } from '../../ui/button.tsx';                 // What: Button Base Component. Why: ConEdiCom's own "Save"/"Cancel"/"Delete" footer needs consistently-styled buttons. How: This is rendered throughout ConEdiCom below.
+import { CatHeaCom    } from './section-parts.tsx';                 // What: Category Header Component. Why: Every Data tab section opens with the same header shape. How: This is rendered as the section's header.
 import { CodConCom    } from '../../ui/conditional-controls.tsx';   // What: Conditional Control Component. Why: ConEdiCom reuses the exact same "type + settings" editor the Pickers create-flow uses, so both stay in sync. How: This is rendered directly inside ConEdiCom below.
 import { ColDisCom    } from '../../ui/collapse.tsx';               // What: Collapse Disclosure Component. Why: Each conditional row opens and closes with the same collapse-height animation the app's other disclosures use. How: This wraps each row's editor body, driven by that row's open state.
 import { colMapFun    } from '../../state/store.ts';                // What: Collapsed Map Function. Why: The saved section collapse state may be missing on an old save. How: This is called with the app state to read the collapse map, empty when there is none.
@@ -17,12 +18,12 @@ import { conDraFun    } from '../../ui/conditional-controls.tsx';   // What: Con
 import { durMilFun    } from '../../utils/rhythm.ts';               // What: Duration Millisecond Function. Why: Timers that wait on a CSS animation must end with it. How: This returns a duration step's length in milliseconds, matching the stylesheet's own --dur-* tokens.
 import { firTarFun    } from '../../ui/focus-handoff.ts';           // What: First Target Function. Why: A removed row must name the next row's button, then the add button, as one lookup. How: This is called inside focNexFun.
 import { IcoSvgCom    } from '../../ui/icon.tsx';                   // What: Icon SVG Component. Why: The chevrons and the add control need recognizable glyphs. How: This is rendered throughout ConManCom below.
-import { InfTipCom    } from '../../ui/info-tip.tsx';               // What: Info Tip Component. Why: A disabled add control still needs to explain itself on demand. How: This wraps that control in ConManCom.
 import { norConFun    } from '../../core/pickers.ts';               // What: Normalize Conditional Function. Why: A newly-typed conditional name needs the same tidy-casing rule pickers themselves already use. How: This is called on ConManCom's own in-progress draft name.
 import { ONB_CHE_OBJ  } from '../../state/onboarding-checklist.ts'; // What: Onboarding Checklist Object. Why: Adding a conditional must stay disabled while the Welcome Tour's own checklist is still in progress. How: This is checked via tutProFun in ConManCom.
 import { PIC_NAM_OBJ  } from '../../core/pickers.ts';               // What: Pickers Namespace Object. Why: A conditional's sortable Range falls back to the shared full-charge ceiling and default drift band. How: This reads PIC_NAM_OBJ.THR_VAL_NUM and DEF_EAS_OBJ in conRanFun.
 import { ranIdeFun    } from '../../utils/random-id.ts';            // What: Random Identifier Function. Why: A brand-new conditional draft needs its own ID at once. How: This mints a 'cnd_' ID.
 import { redMotFun    } from '../../utils/motion.ts';               // What: Reduced Motion Function. Why: A user who prefers reduced motion should see this section's row close, save, delete, and scroll steps happen at once. How: This is checked at the start of each of those steps in ConManCom.
+import { RowAddCom    } from './section-parts.tsx';                 // What: Row Add Component. Why: Every list opens with the same add row. How: This is rendered above the list.
 import { SED_NAM_OBJ  } from '../../state/seed.ts';                 // What: Seed Namespace Object. Why: Each conditional mode's own label comes from this shared catalog. How: This is read (MOD_DEF_OBJ) in ConManCom for each row's type label.
 import { sorEntFun    } from './list-sorting.ts';                   // What: Sort Entries Function. Why: The conditional list shares the app's own sort-key vocabulary. How: This is called once per comparison inside ConManCom's own sort.
 import { SorSelCom    } from './sort-select.tsx';                   // What: Sort Select Component. Why: The conditional list needs the same sort control every other list uses. How: This is rendered in ConManCom's body with CIS_OPT_ARR as its options.
@@ -967,68 +968,14 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 		>{ /* What: Data Category Section Element. Why: This is ConManCom's own root element, matching every other Data tab category's own outer landmark. How: This renders the header, then the ColDisCom-wrapped body below. Its data-element-name-hook is read by the tours, help mode, the removal animation code, and the test suites. */ }
 
 
-			<header
-				className={ cssModObj.catHeaHed }
+			<CatHeaCom
+				couOneNum={ conIteArr.filter( ( conCurObj ) => conCurObj.active !== false ).length }
+				couTwoNum={ conIteArr.length }
+				namStr='Conditionals'
+				secOpeBoo={ secOpeBoo }
 
-				data-element-name-hook='catHeaHed'
-			>{ /* What: Category Header Header Element. Why: Every section shares the same header shape (chevron + name + count). How: This wraps the collapse-toggle button below. Its data-element-name-hook is read by help mode. */ }
-
-
-				<button
-					className={ cssModObj.catHeaBut }
-
-					data-element-name-hook='catHeaBut'
-
-					type='button'
-
-					aria-expanded={ secOpeBoo }
-
-					onClick={ () => actStoObj.togColFun( '__conditionals', true ) }
-				>{ /* What: Category Header Button Element. Why: This is the actual clickable control for expanding/collapsing the whole section. How: This toggles the section's own persisted collapse state, defaulting collapsed. Its data-element-name-hook is read by the tours and the test suites. */ }
-
-
-					<span
-						className={ cssModObj.chvDisSpa }
-
-						data-chevron-open-active={ secOpeBoo || undefined } // What: Chevron Open Active Attribute. Why: An open disclosure points its chevron down. How: This sets the presence-only attribute while secOpeBoo is true.
-					>{ /* What: Chevron Disclosure Span Element. Why: The section's own open/closed state needs a visible directional indicator. How: This rotates via data-chevron-open-active and renders the shared chevron icon. */ }
-
-
-						<IcoSvgCom
-							icoNamStr='chvEle'
-							sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
-						/>{ /* What: Icon SVG Component. Why: The chevron span needs its own recognizable directional glyph. How: This renders the 'chvEle' icon at a fixed size. */ }
-
-
-					</span>
-
-
-
-					<span className={ cssModObj.catMaiSpa }>{ /* What: Category Main Span Element. Why: The section's own name and live count belong together. How: This wraps the h2 and the count span below. */ }
-
-
-						<h2 className={ cssModObj.catNamHea }>Conditionals</h2>{ /* What: Category Name Heading Element. Why: Every section needs its own visible name. How: This renders the literal text "Conditionals". */ }
-
-						<span className={ cssModObj.catCouSpa }>{ /* What: Category Count Span Element. Why: The active/total count needs 3 separate elements (see conditionals-manager.module.css) rather than one text run. How: This wraps the active count, the "of" separator, and the total count below. */ }
-
-
-							<span>{ conIteArr.filter( ( conCurObj ) => conCurObj.active !== false ).length }</span>{ /* What: Active Count Span Element. Why: The active conditional count needs its own element. How: This counts every conditional whose own active field isn't explicitly false. */ }
-
-							<span>of</span>{ /* What: Count Of Span Element. Why: The separator between the active and total counts needs its own element. How: This renders the literal text "of". */ }
-
-							<span>{ conIteArr.length }</span>{ /* What: Total Count Span Element. Why: The total conditional count needs its own element. How: This renders conIteArr's own length. */ }
-
-
-						</span>
-
-
-					</span>
-
-
-				</button>
-
-
-			</header>
+				onButFun={ () => actStoObj.togColFun( '__conditionals', true ) }
+			/>{ /* What: Category Header Component. Why: Every Data tab section opens with the same header shape (chevron, name, and count). How: This passes the section's own name, counts, open state, and toggle handler. */ }
 
 
 
@@ -1042,82 +989,42 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 				>{ /* What: Category Body Div Element. Why: The add control, the empty-state message, the sort control, and every conditional row all belong in one body. How: This wraps every piece below. Its data-element-name-hook is read by the tours and help mode. */ }
 
 
-					{ ONB_CHE_OBJ.tutProFun( staAppObj ) ? ( // What: Tutorials In Progress Check. Why: The add control must stay disabled (with an explanatory tip) while the Welcome Tour's own checklist is still in progress. How: This renders a disabled InfTipCom-wrapped control in that state, otherwise the real button.
+					<RowAddCom
+						butRef={ trgMapObj.setFun( 'add' ) }
+
+						labStr='Add a conditional'
+						tutProBoo={ ONB_CHE_OBJ.tutProFun( staAppObj ) }
+
+						onClick={ () => { // What: On Click Handler. Why: Adding a conditional starts a local-only draft that nothing else sees until "Save". How: This builds a draft with a fresh ID, then holds it as pending, as the editor draft, and as the open row.
 
 
-						<InfTipCom
-							className={ cssModObj.rowAddSpa }
-
-							data-element-name-hook='rowAddSpa'
-
-							actNamStr='Add a conditional'
-							labTexStr='This button is disabled until all tutorials are completed.'
-						>{ /* What: Row Add Span Info Tip Component. Why: A disabled control still needs to explain why it can't be clicked yet. How: This wraps the same visible label/icon the real button uses. Its data-element-name-hook is read by help mode. */ }
-
-
-							<IcoSvgCom
-								icoNamStr='pluEle'
-								sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
-							/>{ /* What: Icon SVG Component. Why: The disabled add control still needs a recognizable "add" glyph beside its own label. How: This renders the 'pluEle' icon at a fixed size. */ } Add a conditional
-
-
-						</InfTipCom>
-
-
-					) : ( // What: Add Button Branch. Why: Outside the guided checklist, the real working Add control belongs here instead. How: This renders the else branch, taken while the checklist isn't in progress.
-
-
-						<button
-							ref={ trgMapObj.setFun( 'add' ) }
-
-							className={ cssModObj.rowAddBut }
-
-							data-element-name-hook='rowAddBut'
-
-							onClick={ () => { // What: On Click Handler. Why: Adding a conditional starts a local-only draft that nothing else sees until "Save". How: This builds a draft with a fresh ID, then holds it as pending, as the editor draft, and as the open row.
-
-
-								if ( penConObj ) return; // What: One Draft Guard. Why: Only one brand-new conditional can be in progress at a time. How: This bails out of the click entirely while penConObj already holds one.
+							if ( penConObj ) return; // What: One Draft Guard. Why: Only one brand-new conditional can be in progress at a time. How: This bails out of the click entirely while penConObj already holds one.
 
 
 
-								// #region Draft Build
+							// #region Draft Build
 
-								const basDraObj = conDraFun( '', conIteArr.map( ( conCurObj ) => conCurObj.name ) ); // What: Base Draft Object. Why: A brand-new conditional needs a sensible starting draft, with a name that won't collide with any existing one. How: This calls the shared conDraFun helper.
-								const nexIdeStr = ranIdeFun( 'cnd_' );                                               // What: Next Identifier String. Why: The brand-new draft needs its own ID immediately, even before it's ever written to the store. How: This generates a short random ID with a 'cnd_' prefix.
-								const nexDraObj = { ...basDraObj, id : nexIdeStr };                                  // What: Next Draft Object. Why: The draft object itself needs to carry its own freshly-generated ID. How: This spreads basDraObj with ID set to nexIdeStr.
+							const basDraObj = conDraFun( '', conIteArr.map( ( conCurObj ) => conCurObj.name ) ); // What: Base Draft Object. Why: A brand-new conditional needs a sensible starting draft, with a name that won't collide with any existing one. How: This calls the shared conDraFun helper.
+							const nexIdeStr = ranIdeFun( 'cnd_' );                                               // What: Next Identifier String. Why: The brand-new draft needs its own ID immediately, even before it's ever written to the store. How: This generates a short random ID with a 'cnd_' prefix.
+							const nexDraObj = { ...basDraObj, id : nexIdeStr };                                  // What: Next Draft Object. Why: The draft object itself needs to carry its own freshly-generated ID. How: This spreads basDraObj with ID set to nexIdeStr.
 
-								// #endregion Draft Build
-
-
-
-								// #region Draft State Staging
-
-								setPenConObj( nexDraObj ); // What: Pending Set Call. Why: This is held locally, not written to the store, until "Save". How: This sets penConObj to nexDraObj.
-
-								setConDraObj( nexDraObj ); // What: Draft Set Call. Why: The editor below needs the same object as its own in-progress draft. How: This sets conDraObj to the same nexDraObj.
-
-								setOpeIdeStr( nexIdeStr ); // What: Open Set Call. Why: The brand-new row must open immediately so its own editor is visible. How: This sets opeIdeStr to nexIdeStr.
-
-								// #endregion Draft State Staging
+							// #endregion Draft Build
 
 
-							} }
-						>{ /* What: Row Add Button Element. Why: This starts a brand-new conditional from the Conditionals section. How: This seeds a fresh local-only draft and opens its own row. Its data-element-name-hook is read by help mode and the test suites. */ }
+
+							// #region Draft State Staging
+
+							setPenConObj( nexDraObj ); // What: Pending Set Call. Why: This is held locally, not written to the store, until "Save". How: This sets penConObj to nexDraObj.
+
+							setConDraObj( nexDraObj ); // What: Draft Set Call. Why: The editor below needs the same object as its own in-progress draft. How: This sets conDraObj to the same nexDraObj.
+
+							setOpeIdeStr( nexIdeStr ); // What: Open Set Call. Why: The brand-new row must open immediately so its own editor is visible. How: This sets opeIdeStr to nexIdeStr.
+
+							// #endregion Draft State Staging
 
 
-							<IcoSvgCom
-								className={ cssModObj.rowAddSvg }
-
-								icoNamStr='pluEle'
-								sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
-							/>{ /* What: Icon SVG Component. Why: The add control needs a recognizable "add" glyph beside its own label. How: This renders the 'pluEle' icon at a fixed size. */ } Add a conditional
-
-
-						</button>
-
-
-					) }
+						} }
+					/>{ /* What: Row Add Component. Why: The add-conditional row is the same control every Data tab list opens with. How: This passes the "Add a conditional" label and the tutorial flag, and its click handler starts a local-only draft. It also hands the button's ref to trgMapObj's own 'add' key. */ }
 
 
 

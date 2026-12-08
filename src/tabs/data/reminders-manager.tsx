@@ -9,6 +9,8 @@ import React     from 'react';                          // What: React. Why: The
 
 import { annStaFun    } from '../../ui/announce.ts';                // What: Announce Status Function. Why: A confirmed delete removes its row, which a screen reader user must still hear happened. How: This is called with a short confirmation once the delete is chosen.
 import { ButBasCom    } from '../../ui/button.tsx';                 // What: Button Base Component. Why: The matrix's "Cancel" and "Save" need consistently-styled buttons. How: This is rendered in OptMatCom's footer.
+import { CatHeaCom    } from './section-parts.tsx';                 // What: Category Header Component. Why: Every Data tab section opens with the same header shape. How: This is rendered as the section's header.
+import { CatTogCom    } from './section-parts.tsx';                 // What: Category Toggle Component. Why: Each nested disclosure needs its own toggle. How: This is rendered above each disclosure's body.
 import { ColDisCom    } from '../../ui/collapse.tsx';               // What: Collapse Disclosure Component. Why: The section body, its disclosures, and each reminder's editor need to animate open and closed instead of snapping. How: This wraps each of those bodies, driven by its own open state.
 import { colMapFun    } from '../../state/store.ts';                // What: Collapsed Map Function. Why: The saved section collapse state may be missing on an old save. How: This is called with the app state to read the collapse map, empty when there is none.
 import { durMilFun    } from '../../utils/rhythm.ts';               // What: Duration Millisecond Function. Why: Timers that wait on a CSS animation must end with it. How: This returns a duration step's length in milliseconds, matching the stylesheet's own --dur-* tokens.
@@ -16,9 +18,9 @@ import { EdiFooCom    } from '../../ui/editor-footer.tsx';          // What: Edi
 import { firTarFun    } from '../../ui/focus-handoff.ts';           // What: First Target Function. Why: A deleted row must name the next row's button, then the add button, as one lookup. How: This is called in the footer's delete handler.
 import { freEdiFun    } from './list-sorting.ts';                   // What: Freeze Edited Function. Why: The Data tab's reminder list must not visibly reorder out from under an open editor as its own fields change. How: This is called once to compute disTasArr from sorTasArr.
 import { IcoSvgCom    } from '../../ui/icon.tsx';                   // What: Icon SVG Component. Why: The reminder rows and the add control need a recognizable glyph. How: This is rendered for the section's icons, a disclosure chevron for one.
-import { InfTipCom    } from '../../ui/info-tip.tsx';               // What: Info Tip Component. Why: A disabled add control still needs to explain why it can't be clicked while a mini-tour checklist is in progress. How: This wraps the disabled add button in RemManCom.
 import { ONB_CHE_OBJ  } from '../../state/onboarding-checklist.ts'; // What: Onboarding Checklist Object. Why: Adding a reminder must stay disabled while any onboarding tutorial is still in progress. How: This is read via its own tutProFun helper in RemManCom.
 import { redMotFun    } from '../../utils/motion.ts';               // What: Reduced Motion Function. Why: A user who prefers reduced motion should get an instant close or remove instead of a timed animation. How: This is checked before the smooth scroll and before the delayed remove in RemManCom.
+import { RowAddCom    } from './section-parts.tsx';                 // What: Row Add Component. Why: Every list opens with the same add row. How: This is rendered above the list.
 import { SchEdiCom    } from '../../ui/schedule-editor.tsx';        // What: Schedule Editor Component. Why: A reminder's own repeat and schedule fields are edited with one shared editor. How: This is rendered in each reminder row's editor, a new reminder's included.
 import { sorEntFun    } from './list-sorting.ts';                   // What: Sort Entries Function. Why: The Data tab's reminder list needs the exact same sort vocabulary as the rest of the Data tab. How: This is called once per comparison inside RemManCom's own sorTasArr sort.
 import { SorSelCom    } from './sort-select.tsx';                   // What: Sort Select Component. Why: The Data tab's reminder Items list needs the same sort control as the other Data tab lists. How: This is rendered in RemManCom, driven by ITE_SOR_ARR.
@@ -277,103 +279,6 @@ const REM_MAT_ARR : { dynFun : ( oncEnaBoo : boolean, reuEnaBoo : boolean ) => R
 
 
 // #region Components
-
-type DtcProTyp = { colValBoo : boolean, kicTexStr : string, onClick : () => void, ref? : React.Ref< HTMLButtonElement >, sumTexStr : string }; // What: Disclosure-Toggle-Component Props Type. Why: Each nested disclosure names itself, shows whether it's collapsed, and hints at what it hides. How: This types DisTogCom's props.
-
-// #region DisTogCom
-
-/**
- * DisTogCom = Disclosure Toggle Component
- *
- * @summary
- * Renders a nested disclosure's toggle: a chevron that points down while
- * the disclosure is open, its kicker, and, while it's collapsed, a short
- * summary of what it hides.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param props.colValBoo - Collapsed Value Boolean: Whether the disclosure
- *                          is collapsed.
- * @param props.kicTexStr - Kicker Text String: The disclosure's own label.
- * @param props.onClick   - On Click: Called when the toggle is pressed.
- * @param props.ref       - Reference: The caller's own ref, attached to the
- *                          toggle button so the disclosure can hand focus
- *                          back to it.
- * @param props.sumTexStr - Summary Text String: The hint shown while
- *                          collapsed.
- *
- * @returns The disclosure toggle button.
- *
- * @example
- * ```tsx
- * DisTogCom({ colValBoo, kicTexStr, onClick, ... }) // => <DisTogCom />
- * ```
- *
-*/
-
-function DisTogCom ( { colValBoo, kicTexStr, onClick, ref, sumTexStr } : DtcProTyp ) : React.JSX.Element {
-
-
-	return (
-
-
-		<button
-			ref={ ref }
-
-			className={ cssModObj.catTogBut }
-
-			data-element-name-hook='catTogBut'
-
-			type='button'
-
-			aria-expanded={ !colValBoo }
-
-			onClick={ onClick }
-		>{ /* What: Category Toggle Button Element. Why: A nested disclosure needs its own toggle. How: This calls onClick, which flips its collapsed state. Its data-element-name-hook is read by the tours, help mode, and the test suites. */ }
-
-
-			<span className={ cssModObj.togLabSpa }>{ /* What: Toggle Label Span Element. Why: The chevron and the kicker read together as one unit. How: This wraps both spans below. */ }
-
-
-				<span
-					className={ cssModObj.chvDisSpa }
-
-					data-chevron-open-active={ !colValBoo || undefined } // What: Chevron Open Active Attribute. Why: An open disclosure points its chevron down. How: This sets the presence-only attribute while colValBoo is false.
-				>{ /* What: Chevron Disclosure Span Element. Why: The chevron's own rotation communicates whether the disclosure is currently open. How: This rotates via data-chevron-open-active while colValBoo is false. */ }
-
-
-					<IcoSvgCom
-						className={ cssModObj.chvDisSvg }
-
-						icoNamStr='chvEle'
-						sizSteStr='m01' // Vertical Rhythm Base Minus 1 = 11px
-					/>{ /* What: Icon SVG Component. Why: A chevron glyph gives the disclosure a recognizable, rotating open/closed affordance. How: This renders the 'chvEle' icon at the m01 rhythm step. */ }
-
-
-				</span>
-
-
-
-				<span className={ cssModObj.togKicSpa }>{ kicTexStr }</span>{ /* What: Toggle Kicker Span Element. Why: This is the disclosure's own plain label. How: This renders kicTexStr. */ }
-
-
-			</span>
-
-
-
-			{ colValBoo && <span className={ cssModObj.togSumSpa }>{ sumTexStr }</span> }{ /* What: Toggle Summary Span Element. Why: A collapsed disclosure still needs a hint of how much content it's hiding. How: This renders sumTexStr only while colValBoo is true. */ }
-
-
-		</button>
-
-
-	);
-
-
-}
-
-// #endregion DisTogCom
-
 
 
 type OmcProTyp = { actStoObj : ActStoTyp, onCloConFun : () => void, remOptObj : RemOptTyp }; // What: Option-Matrix-Component Props Type. Why: The participation matrix edits both reminder classes' switches and closes its Controls body. How: This types OptMatCom's props.
@@ -1098,70 +1003,14 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 		>{ /* What: Data Category Section Element. Why: This is RemManCom's own root element, matching the other Data tab categories' outer landmark. How: This renders the header, then the ColDisCom-wrapped body below. Its data-element-name-hook is read by the tours, help mode, the removal animation code, and the test suites. */ }
 
 
-			<header
-				className={ cssModObj.catHeaHed }
+			<CatHeaCom
+				couOneNum={ visTasArr.length }
+				couTwoNum={ visTasArr.length }
+				namStr='Reminders'
+				secOpeBoo={ secOpeBoo }
 
-				data-element-name-hook='catHeaHed'
-			>{ /* What: Category Header Header Element. Why: The whole header is one clickable disclosure toggling the main section. How: This wraps the single toggle button below. Its data-element-name-hook is read by help mode. */ }
-
-
-				<button
-					className={ cssModObj.catHeaBut }
-
-					data-element-name-hook='catHeaBut'
-
-					type='button'
-
-					aria-expanded={ secOpeBoo }
-
-					onClick={ togMaiFun }
-				>{ /* What: Category Header Button Element. Why: This is the actual clickable disclosure control for the whole category. How: This toggles secOpeBoo via togMaiFun. Its data-element-name-hook is read by the tours and the test suites. */ }
-
-
-					<span
-						className={ cssModObj.chvDisSpa }
-
-						data-chevron-open-active={ secOpeBoo || undefined } // What: Chevron Open Active Attribute. Why: An open disclosure points its chevron down. How: This sets the presence-only attribute while secOpeBoo is true.
-					>{ /* What: Chevron Disclosure Span Element. Why: The chevron's own rotation communicates the disclosure's open/closed state. How: This rotates via data-chevron-open-active while secOpeBoo is true. */ }
-
-
-						<IcoSvgCom
-							className={ cssModObj.chvDisSvg }
-
-							icoNamStr='chvEle'
-							sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
-						/>{ /* What: Icon SVG Component. Why: A chevron glyph gives the whole section's own disclosure a recognizable, rotating open/closed affordance. How: This renders the 'chvEle' icon at the bas rhythm step. */ }
-
-
-					</span>
-
-
-
-					<span className={ cssModObj.catMaiSpa }>{ /* What: Category Main Span Element. Why: The name and count read together as one unit, distinct from the chevron beside them. How: This wraps the heading and the count span below. */ }
-
-
-						<h2 className={ cssModObj.catNamHea }>Reminders</h2>{ /* What: Category Name Heading Element. Why: This is the category's own fixed title. How: This renders the literal text "Reminders". */ }
-
-						<span className={ cssModObj.catCouSpa }>{ /* What: Category Count Span Element. Why: Reminders have no active/inactive concept yet (unlike pickers' eligible-of-total and Conditionals' active-of-total), so both numbers are the same for now, kept in this "N of N" shape for visual consistency and in case that changes later. How: This wraps 2 identical count spans and the literal word "of" between them. */ }
-
-
-							<span>{ visTasArr.length }</span>{ /* What: Category Count Number Span Element. Why: Reminders have no active/inactive split yet, so this same number stands in for both halves of the "N of N" shape. How: This renders visTasArr's own length. */ }
-
-							<span>of</span>{ /* What: Category Count Of Span Element. Why: This joins the two count numbers into one readable "N of N" phrase. How: This renders the literal text "of". */ }
-
-							<span>{ visTasArr.length }</span>{ /* What: Category Count Number Span Element. Why: See the leading count span's own comment above; this is its mirrored second half. How: This renders visTasArr's own length again. */ }
-
-
-						</span>
-
-
-					</span>
-
-
-				</button>
-
-
-			</header>
+				onButFun={ togMaiFun }
+			/>{ /* What: Category Header Component. Why: Every Data tab section opens with the same header shape (chevron, name, and count). How: This passes the section's own name, counts, open state, and toggle handler. */ }
 
 
 
@@ -1175,7 +1024,7 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 				>{ /* What: Category Body Div Element. Why: The Controls and Items disclosures need to sit together as one body. How: This renders both disclosure toggles and their own ColDisCom-wrapped content below. Its data-element-name-hook is read by the tours and help mode. */ }
 
 
-					<DisTogCom
+					<CatTogCom
 						ref={ trgMapObj.setFun( 'controls' ) }
 
 						colValBoo={ conColBoo }
@@ -1205,7 +1054,7 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 
 
 
-					<DisTogCom
+					<CatTogCom
 						colValBoo={ iteColBoo }
 						kicTexStr='Items'
 						sumTexStr={ `${ visTasArr.length } ${ visTasArr.length === 1 ? 'item' : 'items' }` }
@@ -1221,55 +1070,15 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 						<React.Fragment>{ /* What: Items Fragment. Why: The add button and the list/empty-state below need to sit together with no extra DOM wrapper of their own. How: This groups both below as one returned value. */ }
 
 
-							{ tutProBoo ? ( // What: Tutorials In Progress Check. Why: This second add-reminder entry point must also stay disabled with an explanation while the guided checklist is running. How: This renders the disabled InfTipCom while tutProBoo is true, the real button otherwise.
+							<RowAddCom
+								butRef={ trgMapObj.setFun( 'add' ) }
 
+								labStr='New reminder'
+								tourDisBoo
+								tutProBoo={ tutProBoo }
 
-								<InfTipCom
-									className={ cssModObj.rowAddSpa }
-
-									data-element-name-hook='rowAddSpa'
-									data-tour-disabled-active // What: Tour Disabled Active Attribute. Why: This add control only renders while the tutorials hold it disabled, so it always reads dimmed. How: This sets the presence-only attribute, which InfTipCom forwards to its trigger.
-
-									actNamStr='New reminder'
-									labTexStr='This button is disabled until all tutorials are completed.'
-								>{ /* What: Info Tip Component. Why: This is a second, independent path to a real reminder, so it must stay disabled during any onboarding tutorial the same way RemSecCom's own add button does. How: This wraps the plus icon and label text, standing in for the real button below. Its data-element-name-hook is read by help mode. */ }
-
-
-									<IcoSvgCom
-										icoNamStr='pluEle'
-										sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
-									/>{ /* What: Icon SVG Component. Why: This is the add control's own visible glyph, read together with the literal "New reminder" label right after it. How: This renders the 'pluEle' icon. */ } New reminder
-
-
-								</InfTipCom>
-
-
-							) : ( // What: Add Button Branch. Why: Outside the guided checklist, the real working "New reminder" button belongs here instead. How: This renders the else branch, taken while tutProBoo is false.
-
-
-								<button
-									ref={ trgMapObj.setFun( 'add' ) }
-
-									className={ cssModObj.rowAddBut }
-
-									data-element-name-hook='rowAddBut'
-
-									onClick={ addEdiFun }
-								>{ /* What: Row Add Button Element. Why: This is the real, clickable "New reminder" entry point. How: This calls addEdiFun. Its data-element-name-hook is read by help mode and the test suites. */ }
-
-
-									<IcoSvgCom
-										className={ cssModObj.rowAddSvg }
-
-										icoNamStr='pluEle'
-										sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
-									/>{ /* What: Icon SVG Component. Why: This is the add control's own visible glyph, read together with the literal "New reminder" label right after it. How: This renders the 'pluEle' icon. */ } New reminder
-
-
-								</button>
-
-
-							) }
+								onClick={ addEdiFun }
+							/>{ /* What: Row Add Component. Why: The add-reminder row is the same control every Data tab list opens with. How: This passes the "New reminder" label, the tutorial flag, the button ref, and addEdiFun, and always marks its disabled stand-in with the tour attribute. */ }
 
 
 
