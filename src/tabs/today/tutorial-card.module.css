@@ -2,15 +2,17 @@
 
 
 /**
- * page-tour-card.module.css = Page Tour Card Module
+ * tutorial-card.module.css = Tutorial Card Module
  *
  * @summary
- * Styles for PagTouCom, the Today list card that offers a page's guided tour.
- * It looks and behaves like a real Today card: a play button in the check
- * spot starts the tour, the card fills with a done check once the tour is
- * finished, a Cancel icon dismisses it, and it slides out when it leaves the
- * list. The card's declarations are copied from the shared Today card classes
- * the other cards use.
+ * Styles for TutCarCom, the Today list card that offers a guided tutorial (an
+ * App Feature tutorial or a page tour). It looks and behaves like a real Today
+ * card: a play button in the check spot starts the tutorial, the card fills
+ * with a done check once it is resolved, a Cancel icon dismisses it, and it
+ * slides out when it leaves the list. A tutorial that can't run yet shows a
+ * dimmed check that explains why on tap, and its card takes the warm "needs
+ * attention" tint. The card's declarations are copied from the shared Today
+ * card classes the other cards use.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -20,7 +22,7 @@
 
 /* #region todCarArt */
 
-.todCarArt { /* What: Today Card Article. Why: The tour offer should sit in the list like any other Today card. How: This lays out the check, body, and actions in the Today card's three-column grid, surface, border, and spacing, and eases its background, opacity, and border color changes. */
+.todCarArt { /* What: Today Card Article. Why: The tutorial offer should sit in the list like the other Today cards. How: This lays out the check, body, and actions in the Today card's three-column grid, surface, border, and spacing, and eases its background, opacity, and border color. */
 
 
 	align-items           : center;
@@ -46,7 +48,7 @@
 
 
 }
-.todCarArt:hover { /* What: Hovered Today Card Article. Why: The card should respond to the pointer. How: This darkens its border slightly. */
+.todCarArt:hover:not( [data-card-needed-active] ) { /* What: Hovered Today Card Article. Why: The card should respond to the pointer, except while it is flagged as needed, since a click on it then does nothing. How: This darkens the border of every card but a needed one slightly. */
 
 
 	border-color : var( --bor-hov-col ); /* Border Hover Color = oklch( 0.83 0.005 240 ) */
@@ -60,17 +62,25 @@
 
 
 }
-.todCarArt[data-card-done-active] { /* What: Done Today Card Article. Why: A finished tour should read as done, like a checked-off card. How: This dims the card's surface slightly, and has to be matched by its own pressed rule below, since it would otherwise tie with the plain pressed rule and win. */
+.todCarArt[data-card-done-active] { /* What: Done Today Card Article. Why: A finished tutorial should read as done, like a checked-off card. How: This dims the card's surface slightly, and must stay after the pressed rule so it wins. */
 
 
 	background : var( --bac-sun-col ); /* Background Sunken Color = oklch( 0.969 0.004 240 ) */
 
 
 }
-.todCarArt[data-card-done-active]:active { /* What: Pressed Done Today Card Article. Why: A click on a finished tour card un-resolves it, so the press should show, and the done look would otherwise tie with the plain pressed rule and win. How: This shades the card with the pressed surface. */
+.todCarArt[data-card-done-active]:active { /* What: Pressed Done Today Card Article. Why: A click on a finished tutorial card un-resolves it, so the press should show, and the done look would otherwise tie with the plain pressed rule and win. How: This shades the card with the pressed surface. */
 
 
 	background : var( --bac-pre-col ); /* Background Pressed Color = oklch( 0.965 0.004 240 ) */
+
+
+}
+.todCarArt[data-card-needed-active] { /* What: Needed Today Card Article. Why: A tutorial that can't run yet is flagged as unfinished, warm rather than red, since nothing is wrong. How: This tints the card's border and surface with the warm color, and must stay after the pressed rule so it wins. */
+
+
+	background   : oklch( from var( --acc-sec-col ) l c h / var( --cdn-pow-010-rec ) ); /* Accent Secondary Color = oklch( 0.62 0.13 50 ), Core-Design-Number to the Power of 10 Reciprocal ~= 0.060 */
+	border-color : oklch( from var( --acc-sec-col ) l c h / var( --cdn-pow-002-rec ) ); /* Accent Secondary Color = oklch( 0.62 0.13 50 ), Core-Design-Number to the Power of 2 Reciprocal ~= 0.570 */
 
 
 }
@@ -114,17 +124,17 @@
 
 /* #region carCheBut */
 
-.carCheBut { /* What: Card Check Button. Why: The check spot holds the play and undo buttons, shaped like a real card's checkbox. How: This draws the clickable rounded square with the button chrome reset, and eases its color fade, press, and focus ring. */
+.carCheBut,
+.carCheSpa { /* What: Card Check Button And Span. Why: The check spot holds the play and undo buttons, shaped like a real card's checkbox. How: This draws the rounded square with the button chrome reset, and eases its color changes, press, and focus ring. */
 
 
-	-webkit-appearance : none;                                            /* What: WebKit Appearance. Why: This drops the button's native styling through the prefixed property. How: This resets the chrome in WebKit, the same as the standard appearance line below. */
+	-webkit-appearance : none;                                            /* What: WebKit Appearance. Why: This line resets the button's native styling in WebKit-based browsers. How: This sets the prefixed appearance to none, the same as the standard appearance line below. */
 	align-items        : center;
 	appearance         : none;
 	background         : none;
 	border             : var( --bor-wid-bas ) solid var( --bor-mai-col ); /* Border Width Base ~= 1.160px, Border Main Color = oklch( 0.91 0.005 240 ) */
 	border-radius      : var( --rad-bor-sma );                            /* Radius Border Small ~= 8.304px */
 	color              : inherit;
-	cursor             : pointer;
 	display            : inline-flex;
 	flex               : none;
 	font               : inherit;
@@ -140,7 +150,15 @@
 
 
 }
-.carCheBut:focus-visible { /* What: Focused Card Check Button. Why: A keyboard user needs a visible ring that still reads on the filled done state. How: This draws an accent ring separated from the box by a background-colored gap. */
+.carCheBut { /* What: Card Check Button. Why: The check spot is a real button in the play and undo states. How: This shows the pointer cursor. */
+
+
+	cursor : pointer;
+
+
+}
+.carCheBut:focus-visible,
+.carCheSpa:focus-visible { /* What: Focused Card Check Button And Span. Why: A keyboard user needs a visible ring that still reads on the filled done state. How: This draws an accent ring separated from the box by a background-colored gap. */
 
 
 	box-shadow     : 0 0 0 calc( var( --ver-rhy-m05 ) * 1rem ) var( --bac-pag-col ); /* Vertical Rhythm Base Minus 5 ~= 3.572px, Background Page Color = oklch( 0.985 0.003 240 ) */
@@ -149,21 +167,37 @@
 
 
 }
-.todCarArt[data-card-done-active] .carCheBut:focus-visible { /* What: Focused Card Check Button In Done Today Card Article. Why: On the filled box, the ring's gap and the checkmark's edge both need to stay distinct. How: This keeps the background-colored outer gap and adds a thin background-colored inset line just inside the filled box's edge. */
+.todCarArt[data-card-done-active] .carCheBut:focus-visible { /* What: Focused Card Check Button In Done Today Card Article. Why: On the filled box, the ring's gap and the checkmark's edge both need to stay distinct. How: This keeps the gap and adds a thin background-colored inset line just inside the box's edge. */
 
 
 	box-shadow : 0 0 0 calc( var( --ver-rhy-m05 ) * 1rem ) var( --bac-pag-col ), inset 0 0 0 calc( var( --ver-rhy-m08 ) * 1rem ) var( --bac-pag-col ); /* Vertical Rhythm Base Minus 5 ~= 3.572px, Background Page Color = oklch( 0.985 0.003 240 ), Vertical Rhythm Base Minus 8 ~= 1.536px */
 
 
 }
-.carCheBut:hover { /* What: Hovered Card Check Button. Why: The button should respond to the pointer. How: This darkens its border to the text color. */
+.carCheBut:hover,
+.carCheSpa:hover { /* What: Hovered Card Check Button And Span. Why: The button should respond to the pointer. How: This darkens its border to the text color. */
 
 
 	border-color : var( --tex-mai-col ); /* Text Main Color = oklch( 0.17 0.012 250 ) */
 
 
 }
-.todCarArt[data-card-done-active] .carCheBut { /* What: Card Check Button In Done Today Card Article. Why: A finished tour's check should read as checked. How: This fills the box with the accent color and sets its glyph in the background color. */
+.carCheSpa[aria-disabled='true'] { /* What: Blocked Card Check Span. Why: A tutorial that can't run yet shows a dimmed play button that explains itself on tap instead of starting. How: This dims it and drops the help cursor, keying off the aria-disabled its info tip sets so it outranks the tip's own cursor. */
+
+
+	cursor  : default;
+	opacity : var( --cdn-pow-003-rec ); /* Core-Design-Number to the Power of 3 Reciprocal ~= 0.430 */
+
+
+}
+.carCheSpa[aria-disabled='true']:hover { /* What: Hovered Blocked Card Check Span. Why: A blocked button shouldn't look clickable on hover. How: This holds its border at the normal border color. */
+
+
+	border-color : var( --bor-mai-col ); /* Border Main Color = oklch( 0.91 0.005 240 ) */
+
+
+}
+.todCarArt[data-card-done-active] .carCheBut { /* What: Card Check Button In Done Today Card Article. Why: A finished tutorial's check should read as checked. How: This fills the box with the accent color and sets its glyph in the background color. */
 
 
 	background   : var( --acc-mai-col ); /* Accent Main Color = oklch( 0.5 0.14 250 ) */
@@ -172,10 +206,11 @@
 
 
 }
-@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Card Check Button. Why: Someone who asked for less motion shouldn't see the button's colors fade. How: This applies only when the reduced-motion preference is set. */
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Card Check Button And Span. Why: Someone who asked for less motion shouldn't see the button's colors fade. How: This applies only when the reduced-motion preference is set. */
 
 
-	.carCheBut { /* What: Still Card Check Button. Why: Its colors should simply switch. How: This turns the fades off. */
+	.carCheBut,
+	.carCheSpa { /* What: Still Card Check Button And Span. Why: Its colors should simply switch. How: This turns the fades off. */
 
 
 		transition : none;
@@ -193,7 +228,7 @@
 
 }
 
-.cheRipSpa { /* What: Check Ripple Span. Why: The done check keeps the same ripple layer a real done row carries. How: This draws an invisible accent ring just outside the box that never takes the pointer. */
+.cheRipSpa { /* What: Check Ripple Span. Why: The done check carries a ripple layer like the other Today cards' checks. How: This draws an invisible accent ring just outside the box that never takes the pointer. */
 
 
 	border         : var( --bor-wid-bas ) solid var( --acc-mai-col ); /* Border Width Base ~= 1.160px, Accent Main Color = oklch( 0.5 0.14 250 ) */
@@ -206,7 +241,7 @@
 
 }
 
-.cheIcoSvg { /* What: Check Icon SVG. Why: The checkmark should spring in when the tour finishes. How: This plays the shared spring animation on the glyph. */
+.cheIcoSvg { /* What: Check Icon SVG. Why: The checkmark should spring in when the tutorial is resolved. How: This plays the shared spring animation on the glyph. */
 
 
 	animation      : global( checkDoneBounce ) var( --dur-ani-p03 ) var( --mot-bou-eas ) both; /* Duration Animation Base Plus 3 ~= 366.9ms, Motion Bounce Easing = cubic-bezier( .34, 1.56, .5, 1 ) */ /* What: Global checkDoneBounce Keyframes. Why: The checkDoneBounce keyframes are shared with other modules, so they stay in the global sheet. How: global() keeps CSS modules from renaming the keyframe reference to a scoped name that doesn't exist. */
@@ -258,7 +293,7 @@
 
 /* #region carMetDiv */
 
-.carMetDiv { /* What: Card Meta Div. Why: The tour's label and time estimate sit above the call to action like a real card's meta line. How: This sets them in small, spaced, muted mono capitals. */
+.carMetDiv { /* What: Card Meta Div. Why: The feature's page label and time estimate sit above the call to action like a real card's meta line. How: This sets them in small, spaced, muted mono capitals. */
 
 
 	align-items    : center;
@@ -296,7 +331,7 @@
 
 
 }
-.todCarArt[data-card-done-active] .carNamDiv { /* What: Card Name Div In Done Today Card Article. Why: A finished tour's text should read as checked off. How: This mutes it and strikes it through with a hairline. */
+.todCarArt[data-card-done-active] .carNamDiv { /* What: Card Name Div In Done Today Card Article. Why: A finished tutorial's text should read as checked off. How: This mutes it and strikes it through with a hairline. */
 
 
 	color                : var( --tex-mut-col ); /* Text Muted Color = oklch( 0.5 0.012 250 ) */
