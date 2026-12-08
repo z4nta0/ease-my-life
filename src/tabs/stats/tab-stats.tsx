@@ -652,6 +652,94 @@ function HeaLegCom () : React.JSX.Element {
 
 
 
+type MpcProTyp = { actKeyStr : string, onPicFun : ( keyStr : string ) => void, pilArr : { keyStr : string, labStr : string }[], ref : React.Ref< HTMLDivElement >, tabLabStr? : string }; // What: Metric-Pill-Component Props Type. Why: Each breakdown card names its own metrics, active key, and press handler. How: This types MetPilCom's props, where a tab label makes the row a tab list.
+
+// #region MetPilCom
+
+/**
+ * MetPilCom = Metric Pill Component
+ *
+ * @summary
+ * Renders a breakdown card's row of metric pills, one button per metric,
+ * with the active metric marked. The row scrolls sideways when the pills
+ * run out of room. When a tab label is given, the row is a tab list and each
+ * pill is a tab that reports whether it is selected.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param props.actKeyStr - Active Key String: The key of the showing metric.
+ * @param props.onPicFun  - On Pick Function: Called with a pill's own key
+ *                          when it is pressed.
+ * @param props.pilArr    - Pill Array: One key and label per metric pill.
+ * @param props.ref       - Reference: The row's DOM node, read by the card's
+ *                          scroll-fade effect.
+ * @param props.tabLabStr - Tab Label String: The tab list's accessible name,
+ *                          leaving the row a plain group of buttons when
+ *                          omitted.
+ *
+ * @returns The metric pill row.
+ *
+ * @example
+ * ```tsx
+ * MetPilCom({ actKeyStr, onPicFun, pilArr, ... }) // => <MetPilCom />
+ * ```
+ *
+*/
+
+function MetPilCom ( { actKeyStr, onPicFun, pilArr, ref, tabLabStr } : MpcProTyp ) : React.JSX.Element {
+
+
+	return (
+
+
+		<div
+			ref={ ref }
+
+			className={ cssModObj.breMetDiv }
+
+			data-rail-wheel-scroll // What: Rail Wheel Scroll Attribute. Why: A rail that scrolls sideways needs the shared wheel and focus scrolling to reach it. How: This presence-only attribute marks the scroller for the handlers that find it by the attribute.
+
+			aria-label={ tabLabStr }
+			role={ tabLabStr ? 'tablist' : undefined }
+		>{ /* What: Breakdown Metrics Div Element. Why: The user needs a way to pivot the breakdown list across the metrics in pilArr. How: This renders one pill per entry in pilArr. */ }
+
+
+			{ pilArr.map( ( pilCurObj ) => ( // What: Metric Pill Render. Why: Every available metric needs its own selectable pill. How: This maps pilArr to one button per metric.
+
+
+				<button
+					key={ pilCurObj.keyStr }
+
+					className={ cssModObj.breMetBut }
+
+					data-pill-select-active={ actKeyStr === pilCurObj.keyStr || undefined } // What: Pill Select Active Attribute. Why: The showing metric should stand out. How: This is present only on the showing metric's pill.
+
+					type='button'
+
+					aria-selected={ tabLabStr ? actKeyStr === pilCurObj.keyStr : undefined } // What: Pill Selected Attribute. Why: A pill in a tab list needs to say whether it is the selected tab. How: This reads whether it is the showing metric's pill, and is left off when the row is no tab list.
+					role={ tabLabStr ? 'tab' : undefined }
+
+					onClick={ () => onPicFun( pilCurObj.keyStr ) }
+				>{ /* What: Breakdown Metric Button Element. Why: The user needs a way to switch the breakdown list over to this specific metric. How: This calls onPicFun with this pill's own key when clicked. */ }
+					{ pilCurObj.labStr }{ /* What: Metric Label Expression. Why: The pill shows its own metric name. How: This renders the pill's own labStr. */ }
+				</button>
+
+
+			))}
+
+
+		</div>
+
+
+	);
+
+
+}
+
+// #endregion MetPilCom
+
+
+
 type PncProTyp = { alwShoBoo? : boolean, curPagNum : number, onChange : ( nexPagNum : number ) => void, pagSizNum : number, totIteNum : number, uniWorStr? : string }; // What: Pager-Navigation-Component Props Type. Why: A pager steps through a long list a page at a time. How: This types PagNavCom's props.
 
 // #region PagNavCom
@@ -850,6 +938,87 @@ function RanCarCom ( { 'data-element-name-hook' : hooNamStr, empMesStr, kicTexSt
 }
 
 // #endregion RanCarCom
+
+
+
+type RhcProTyp = { dirStr : string, kicTexStr : string, onTogFun : () => void, sorLabStr : string }; // What: Rank-Header-Component Props Type. Why: Each breakdown card names its own kicker, direction, label, and toggle. How: This types RanHeaCom's props.
+
+// #region RanHeaCom
+
+/**
+ * RanHeaCom = Rank Header Component
+ *
+ * @summary
+ * Renders a breakdown card's header row: its kicker, then a button that
+ * flips the list's sort direction, showing the current direction in words
+ * and as an arrow.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param props.dirStr    - Direction String: The current sort direction,
+ *                          'desc' or 'asc'.
+ * @param props.kicTexStr - Kicker Text String: The card's own kicker text.
+ * @param props.onTogFun  - On Toggle Function: Called when the sort button
+ *                          is pressed.
+ * @param props.sorLabStr - Sort Label String: The words naming the current
+ *                          direction.
+ *
+ * @returns The rank header row.
+ *
+ * @example
+ * ```tsx
+ * RanHeaCom({ dirStr, kicTexStr, onTogFun, ... }) // => <RanHeaCom />
+ * ```
+ *
+*/
+
+function RanHeaCom ( { dirStr, kicTexStr, onTogFun, sorLabStr } : RhcProTyp ) : React.JSX.Element {
+
+
+	return (
+
+
+		<div className={ cssModObj.ranHeaDiv }>{ /* What: Rank Header Div Element. Why: The breakdown's own kicker and sort toggle sit together in one row. How: This wraps the kicker div and the sort button. */ }
+
+
+			<div className={ cssModObj.staKicDiv }>{ kicTexStr }</div>{ /* What: Stats Kicker Div Element. Why: This card needs its own small labelled kicker. How: This renders kicTexStr. */ }
+
+
+
+			<button
+				className={ cssModObj.ranSorBut }
+
+				type='button'
+
+				onClick={ onTogFun }
+			>{ /* What: Rank Sort Button Element. Why: The user needs a way to flip the breakdown list's own sort direction. How: This calls onTogFun when clicked. */ }
+
+
+				{ sorLabStr }{ /* What: Sort Label Expression. Why: The button names the current direction. How: This renders sorLabStr. */ }
+
+
+
+				<IcoSvgCom
+					className={ cssModObj.ranSorSvg }
+
+					icoNamStr={ dirStr === 'desc' ? 'ardEle' : 'aruEle' } // What: Arrow Icon Name. Why: The arrow points the current sort direction. How: This picks the down arrow while dirStr is 'desc' and the up arrow otherwise.
+					sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
+				/>{ /* What: Icon SVG Component. Why: The sort button needs a small directional glyph matching its own current direction. How: This renders the arrow_down/arrow_up icon based on dirStr. */ }
+
+
+			</button>
+
+
+		</div>
+
+
+	);
+
+
+}
+
+// #endregion RanHeaCom
+
 
 
 
@@ -3445,72 +3614,26 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 								<CarSurCom data-element-name-hook='conBreDiv'>{ /* What: Card Surface Component. Why: The Conditionals breakdown list shares the same card chrome as every other breakdown card. How: This wraps the sort header, metric pill row, explanatory note, and the list itself. Its data-element-name-hook is read by help mode. */ }
 
 
-									<div className={ cssModObj.ranHeaDiv }>{ /* What: Rank Header Div Element. Why: The breakdown's own kicker and sort toggle sit together in one row. How: This wraps the kicker div and the sort button. */ }
+									<RanHeaCom
+										dirStr={ conSorStr }
+										kicTexStr='Conditionals breakdown'
+										sorLabStr={ conSorStr === 'desc' ? 'High → Low' : 'Low → High' }
 
-
-										<div className={ cssModObj.staKicDiv }>Conditionals breakdown</div>{ /* What: Stats Kicker Div Element. Why: This card needs its own small labelled kicker. How: This renders the literal words "Conditionals breakdown". */ }
-
-
-
-										<button
-											className={ cssModObj.ranSorBut }
-
-											type='button'
-
-											onClick={ () => setConSorStr( ( preDirStr ) => ( preDirStr === 'desc' ? 'asc' : 'desc' ) ) } // What: Sort Direction Toggle. Why: Each press flips the list's order. How: This sets the direction to 'asc' when it was 'desc', and to 'desc' otherwise.
-										>{ /* What: Rank Sort Button Element. Why: The user needs a way to flip the breakdown list's own sort direction. How: This flips conSorStr between 'desc' and 'asc' when clicked. */ }
-
-
-											{ conSorStr === 'desc' ? 'High → Low' : 'Low → High' }{ /* What: Sort Label Expression. Why: The button names the current direction. How: This reads "High → Low" or "Low → High" from conSorStr. */ }
+										onTogFun={ () => setConSorStr( ( preDirStr ) => ( preDirStr === 'desc' ? 'asc' : 'desc' ) ) } // What: Sort Direction Toggle. Why: Each press flips the list's order. How: This sets the direction to 'asc' when it was 'desc', and to 'desc' otherwise.
+									/>{ /* What: Rank Header Component. Why: The breakdown's own kicker and sort toggle sit together in one row. How: This is fed the card's kicker, direction, label, and toggle. */ }
 
 
 
-											<IcoSvgCom
-												className={ cssModObj.ranSorSvg }
-
-												icoNamStr={ conSorStr === 'desc' ? 'ardEle' : 'aruEle' } // What: Arrow Icon Name. Why: The arrow points the current sort direction. How: This picks the down arrow while conSorStr is 'desc' and the up arrow otherwise.
-												sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
-											/>{ /* What: Icon SVG Component. Why: The sort button needs a small directional glyph matching its own current direction. How: This renders the arrow_down/arrow_up icon based on conSorStr. */ }
-
-
-										</button>
-
-
-									</div>
-
-
-
-									<div
+									<MetPilCom
 										ref={ conRowRef }
 
-										className={ cssModObj.breMetDiv }
+										actKeyStr={ conMetStr }
+										pilArr={ [ { keyStr : 'rate', labStr : 'Fire Rate' }, { keyStr : 'triggers', labStr : 'Triggers' }, { keyStr : 'cycles', labStr : 'Cycles' }, { keyStr : 'interval', labStr : 'Interval' }, { keyStr : 'last', labStr : 'Last Fired' } ] }
 
-										data-rail-wheel-scroll // What: Rail Wheel Scroll Attribute. Why: A rail that scrolls sideways needs the shared wheel and focus scrolling to reach it. How: This presence-only attribute marks the scroller for the handlers that find it by the attribute.
-									>{ /* What: Breakdown Metrics Div Element. Why: The user needs a way to pivot the breakdown list across five different metrics. How: This renders one pill per entry in the inline metric-label list below. */ }
-
-
-										{ [ [ 'rate', 'Fire Rate' ], [ 'triggers', 'Triggers' ], [ 'cycles', 'Cycles' ], [ 'interval', 'Interval' ], [ 'last', 'Last Fired' ] ].map( ( [ conKeyStr, conLabStr ] ) => ( // What: Metric Pill Render. Why: Every one of the five available metrics needs its own selectable pill. How: This maps the inline [key, label] pair list to one button per metric.
+										onPicFun={ ( pilKeyStr ) => setConMetStr( pilKeyStr ) }
+									/>{ /* What: Metric Pill Component. Why: The user needs a way to pivot the breakdown list across its metrics. How: This is fed the card's own pills, showing metric, and press handler. */ }
 
 
-											<button
-												key={ conKeyStr }
-
-												className={ cssModObj.breMetBut }
-
-												data-pill-select-active={ conMetStr === conKeyStr || undefined } // What: Pill Select Active Attribute. Why: The showing metric should stand out. How: This is present only on the showing metric's pill.
-
-												type='button'
-
-												onClick={ () => setConMetStr( conKeyStr ) }
-											>{ /* What: Breakdown Metric Button Element. Why: The user needs a way to switch the breakdown list over to this specific metric. How: This sets conMetStr to this pill's own key when clicked. */ }
-												{ conLabStr }{ /* What: Metric Label Expression. Why: The pill shows its own metric name. How: This renders conLabStr. */ }
-											</button>
-
-
-										))}
-
-
-									</div>
 
 									<p className={ cssModObj.ranNotPar }>{ /* What: Rank Note Paragraph Element. Why: The active metric needs a short explanation of what it actually measures. How: This renders one of five explanatory sentences, chosen by conMetStr. */ }
 										{ conMetStr === 'rate' // What: Conditional Note Expression. Why: The note paragraph's own text depends on the active metric. How: This picks one of five explanations by conMetStr, testing for the rate pill first.
@@ -4249,75 +4372,26 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 							<CarSurCom data-element-name-hook='remBreDiv'>{ /* What: Card Surface Component. Why: The Reminders breakdown list shares the same card chrome as every other breakdown card. How: This wraps the sort header, metric pill row, explanatory note, and the paged list itself. Its data-element-name-hook is read by help mode. */ }
 
 
-								<div className={ cssModObj.ranHeaDiv }>{ /* What: Rank Header Div Element. Why: The breakdown's own kicker and sort toggle sit together in one row. How: This wraps the kicker div and the sort button. */ }
+								<RanHeaCom
+									dirStr={ remSorStr }
+									kicTexStr='Reminders breakdown'
+									sorLabStr={ remMetStr === 'recent' ? ( remSorStr === 'desc' ? 'Newest → Oldest' : 'Oldest → Newest' ) : ( remSorStr === 'desc' ? 'High → Low' : 'Low → High' ) }
 
-
-									<div className={ cssModObj.staKicDiv }>Reminders breakdown</div>{ /* What: Stats Kicker Div Element. Why: This card needs its own small labelled kicker. How: This renders the literal words "Reminders breakdown". */ }
-
-
-
-									<button
-										className={ cssModObj.ranSorBut }
-
-										type='button'
-
-										onClick={ () => setRemSorStr( ( preDirStr ) => ( preDirStr === 'desc' ? 'asc' : 'desc' ) ) } // What: Sort Direction Toggle. Why: Each press flips the list's order. How: This sets the direction to 'asc' when it was 'desc', and to 'desc' otherwise.
-									>{ /* What: Rank Sort Button Element. Why: The user needs a way to flip the breakdown list's own sort direction. How: This flips remSorStr between 'desc' and 'asc' when clicked. */ }
-
-
-										{ remMetStr === 'recent' // What: Reminder Sort Label Expression. Why: The sort button's own label reads differently for dated events versus counts. How: This picks date wording for "Recent" and count wording otherwise.
-											? ( remSorStr === 'desc' ? 'Newest → Oldest' : 'Oldest → Newest' ) // What: Date Label Branch. Why: "Recent" lists dated events. How: This phrases the direction as newest/oldest.
-											: ( remSorStr === 'desc' ? 'High → Low' : 'Low → High' )           // What: Count Label Branch. Why: "Completions" and "Skipped" list counts. How: This phrases the direction as high/low.
-										}
+									onTogFun={ () => setRemSorStr( ( preDirStr ) => ( preDirStr === 'desc' ? 'asc' : 'desc' ) ) } // What: Sort Direction Toggle. Why: Each press flips the list's order. How: This sets the direction to 'asc' when it was 'desc', and to 'desc' otherwise.
+								/>{ /* What: Rank Header Component. Why: The breakdown's own kicker and sort toggle sit together in one row. How: This is fed the card's kicker, direction, label, and toggle. */ }
 
 
 
-										<IcoSvgCom
-											className={ cssModObj.ranSorSvg }
-
-											icoNamStr={ remSorStr === 'desc' ? 'ardEle' : 'aruEle' } // What: Arrow Icon Name. Why: The arrow points the current sort direction. How: This picks the down arrow while remSorStr is 'desc' and the up arrow otherwise.
-											sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
-										/>{ /* What: Icon SVG Component. Why: The sort button needs a small directional glyph matching its own current direction. How: This renders the arrow_down/arrow_up icon based on remSorStr. */ }
-
-
-									</button>
-
-
-								</div>
-
-
-
-								<div
+								<MetPilCom
 									ref={ remRowRef }
 
-									className={ cssModObj.breMetDiv }
+									actKeyStr={ remMetStr }
+									pilArr={ [ { keyStr : 'recent', labStr : 'Recent' }, { keyStr : 'completions', labStr : 'Completions' }, { keyStr : 'skipped', labStr : 'Skipped' } ] }
 
-									data-rail-wheel-scroll // What: Rail Wheel Scroll Attribute. Why: A rail that scrolls sideways needs the shared wheel and focus scrolling to reach it. How: This presence-only attribute marks the scroller for the handlers that find it by the attribute.
-								>{ /* What: Breakdown Metrics Div Element. Why: The user needs a way to pivot the breakdown list across three different metrics. How: This renders one pill per entry in the inline metric-label list below. */ }
-
-
-									{ [ [ 'recent', 'Recent' ], [ 'completions', 'Completions' ], [ 'skipped', 'Skipped' ] ].map( ( [ remKeyStr, remLabStr ] ) => ( // What: Metric Pill Render. Why: Every one of the three available metrics needs its own selectable pill. How: This maps the inline [key, label] pair list to one button per metric.
+									onPicFun={ ( pilKeyStr ) => setRemMetStr( pilKeyStr ) }
+								/>{ /* What: Metric Pill Component. Why: The user needs a way to pivot the breakdown list across its metrics. How: This is fed the card's own pills, showing metric, and press handler. */ }
 
 
-										<button
-											key={ remKeyStr }
-
-											className={ cssModObj.breMetBut }
-
-											data-pill-select-active={ remMetStr === remKeyStr || undefined } // What: Pill Select Active Attribute. Why: The showing metric should stand out. How: This is present only on the showing metric's pill.
-
-											type='button'
-
-											onClick={ () => setRemMetStr( remKeyStr ) }
-										>{ /* What: Breakdown Metric Button Element. Why: The user needs a way to switch the breakdown list over to this specific metric. How: This sets remMetStr to this pill's own key when clicked. */ }
-											{ remLabStr }{ /* What: Metric Label Expression. Why: The pill shows its own metric name. How: This renders remLabStr. */ }
-										</button>
-
-
-									))}
-
-
-								</div>
 
 								<p className={ cssModObj.ranNotPar }>{ /* What: Rank Note Paragraph Element. Why: The active metric needs a short explanation of what it actually shows. How: This renders one of three explanatory sentences, chosen by remMetStr. */ }
 									{ remMetStr === 'recent' // What: Reminder Note Expression. Why: The note paragraph's own text depends on the active metric. How: This picks one of three explanations by remMetStr, testing for "Recent" first.
@@ -4562,78 +4636,28 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 						<CarSurCom data-element-name-hook='breCarDiv'>{ /* What: Card Surface Component. Why: The Pick breakdown shares the same card chrome as every other breakdown card. How: This wraps the sort header, metric pill row, the active metric's own note, and the sorted list itself. Its data-element-name-hook is read by the tours and help mode. */ }
 
 
-							<div className={ cssModObj.ranHeaDiv }>{ /* What: Rank Header Div Element. Why: The breakdown's own kicker and sort toggle sit together in one row. How: This wraps the kicker div and the sort button. */ }
+							<RanHeaCom
+								dirStr={ sorDirStr }
+								kicTexStr='Pick breakdown'
+								sorLabStr={ sorDirStr === 'desc' ? 'High → Low' : 'Low → High' }
 
-
-								<div className={ cssModObj.staKicDiv }>Pick breakdown</div>{ /* What: Stats Kicker Div Element. Why: This card needs its own small labelled kicker. How: This renders the literal words "Pick breakdown". */ }
-
-
-
-								<button
-									className={ cssModObj.ranSorBut }
-
-									type='button'
-
-									onClick={ () => setSorDirStr( ( preDirStr ) => ( preDirStr === 'desc' ? 'asc' : 'desc' ) ) } // What: Sort Direction Toggle. Why: Each press flips the list's order. How: This sets the direction to 'asc' when it was 'desc', and to 'desc' otherwise.
-								>{ /* What: Rank Sort Button Element. Why: The user needs a way to flip the breakdown list's own sort direction. How: This flips sorDirStr between 'desc' and 'asc' when clicked. */ }
-
-
-									{ sorDirStr === 'desc' ? 'High → Low' : 'Low → High' }{ /* What: Sort Label Expression. Why: The button names the current direction. How: This reads "High → Low" or "Low → High" from sorDirStr. */ }
+								onTogFun={ () => setSorDirStr( ( preDirStr ) => ( preDirStr === 'desc' ? 'asc' : 'desc' ) ) } // What: Sort Direction Toggle. Why: Each press flips the list's order. How: This sets the direction to 'asc' when it was 'desc', and to 'desc' otherwise.
+							/>{ /* What: Rank Header Component. Why: The breakdown's own kicker and sort toggle sit together in one row. How: This is fed the card's kicker, direction, label, and toggle. */ }
 
 
 
-									<IcoSvgCom
-										className={ cssModObj.ranSorSvg }
-
-										icoNamStr={ sorDirStr === 'desc' ? 'ardEle' : 'aruEle' } // What: Arrow Icon Name. Why: The arrow points the current sort direction. How: This picks the down arrow while sorDirStr is 'desc' and the up arrow otherwise.
-										sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
-									/>{ /* What: Icon SVG Component. Why: The sort button needs a small directional glyph matching its own current direction. How: This renders the arrow_down/arrow_up icon based on sorDirStr. */ }
-
-
-								</button>
-
-
-							</div>
-
-
-
-							<div
+							<MetPilCom
 								ref={ metRowRef }
 
-								className={ cssModObj.breMetDiv }
+								actKeyStr={ effMetStr }
+								pilArr={ metPilArr }
 
-								data-rail-wheel-scroll // What: Rail Wheel Scroll Attribute. Why: A rail that scrolls sideways needs the shared wheel and focus scrolling to reach it. How: This presence-only attribute marks the scroller for the handlers that find it by the attribute.
+								tabLabStr='Breakdown metric'
 
-								aria-label='Breakdown metric'
-								role='tablist'
-							>{ /* What: Breakdown Metrics Div Element. Why: The user needs a way to pivot the breakdown list across the metrics in metPilArr. How: This renders one pill per entry in metPilArr, where an ease-down picker's second pill reads "Spent" in place of "Frequency". */ }
-
-
-								{ metPilArr.map( ( metCurObj ) => ( // What: Metric Pill Render. Why: Every available metric needs its own selectable pill. How: This maps metPilArr to one button per metric.
+								onPicFun={ ( pilKeyStr ) => setMetKeyStr( pilKeyStr ) }
+							/>{ /* What: Metric Pill Component. Why: The user needs a way to pivot the breakdown list across its metrics. How: This is fed the card's own pills, showing metric, and press handler. */ }
 
 
-									<button
-										key={ metCurObj.keyStr }
-
-										className={ cssModObj.breMetBut }
-
-										data-pill-select-active={ effMetStr === metCurObj.keyStr || undefined } // What: Pill Select Active Attribute. Why: The showing metric should stand out. How: This is present only on the showing metric's pill.
-
-										type='button'
-
-										aria-selected={ effMetStr === metCurObj.keyStr }
-										role='tab'
-
-										onClick={ () => setMetKeyStr( metCurObj.keyStr ) }
-									>{ /* What: Breakdown Metric Button Element. Why: The user needs a way to switch the breakdown list over to this specific metric. How: This sets metKeyStr to this pill's own key when clicked. */ }
-										{ metCurObj.labStr }{ /* What: Metric Label Expression. Why: The pill shows its own metric name. How: This renders the pill's own labStr. */ }
-									</button>
-
-
-								))}
-
-
-							</div>
 
 							{ effMetStr === 'count' && ( // What: Count Note Visibility Check. Why: The "Count" metric's own explanation, including its inline total/eligible toggle, only belongs while it's the active metric. How: This renders it only while effMetStr is 'count'.
 
