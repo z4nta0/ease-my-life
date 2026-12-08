@@ -1855,9 +1855,9 @@
 
 	background    : var( --bac-sur-col ); /* Background Surface Color = oklch( 0.975 0.004 240 ) */
 	border-radius : var( --rad-bor-lar ); /* Radius Border Large ~= 14.572px */
-	border-top    : 0;
+	border-top    : 0;                    /* What: Instant Divider Drop. Why: A border and padding are layout properties, so they can't ease without moving the section's content, while the lift itself (surface, corners, and shadow) eases. How: This drops the top divider at once. */
 	box-shadow    : var( --ele-lar-sha ); /* Elevation Large Shadow ~= 0 19.304px 44.876px -14.572px plus 0 6.268px 14.572px -3.572px */ /* What: Directly Eased Shadow. Why: A shadow spread is a heavy paint property, but it changes once per drag, so it repaints once rather than per frame. How: This eases the shadow itself instead of cross-fading layers. */
-	padding-top   : 0;
+	padding-top   : 0;                    /* What: Instant Padding Drop. Why: A padding is a layout property, so it can't ease without moving the section's content, while the lift itself eases. How: This drops the top padding at once. */
 	transition    : background var( --dur-tra-bas ) var( --mot-dec-eas ), border-radius var( --dur-tra-bas ) var( --mot-dec-eas ), box-shadow var( --dur-tra-bas ) var( --mot-dec-eas ); /* Duration Transition Base ~= 157.8ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
 
 
