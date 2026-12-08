@@ -329,6 +329,8 @@ function CatTogCom ( { colValBoo, disValBoo, kicTexStr, onClick, ref, sumTexStr,
 
 
 					<IcoSvgCom
+						className={ cssModObj.chvDisSvg }
+
 						icoNamStr='chvEle'
 						sizSteStr='m01' // Vertical Rhythm Base Minus 1 = 11px
 					/>{ /* What: Icon SVG Component. Why: A chevron glyph gives the disclosure a recognizable, rotating open/closed affordance. How: This renders the 'chvEle' icon at the m01 rhythm step. */ }
@@ -2312,6 +2314,8 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 
 										<IcoSvgCom
+											className={ cssModObj.chvDisSvg }
+
 											icoNamStr='chvEle'
 											sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
 										/>{ /* What: Icon SVG Component. Why: The chevron span needs its own recognizable directional glyph. How: This renders the 'chvEle' icon at a fixed size. */ }
@@ -2406,6 +2410,8 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 
 										<IcoSvgCom
+											className={ cssModObj.vacTogSvg }
+
 											icoNamStr={ allVacBoo ? 'mooEle' : 'spaEle' } // What: Vacation Icon Name. Why: The glyph reflects the bulk toggle's state. How: This picks the moon while allVacBoo is true and the sparkle otherwise.
 											sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
 										/>{ /* What: Icon SVG Component. Why: The bulk active/inactive toggle needs a recognizable glyph reflecting its own current state. How: This renders 'moon' while allVacBoo, 'sparkle' otherwise. */ }
@@ -2553,6 +2559,8 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 
 													<IcoSvgCom
+														className={ cssModObj.rowAddSvg }
+
 														icoNamStr='pluEle'
 														sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
 													/>{ /* What: Icon SVG Component. Why: The add control needs a recognizable "add" glyph beside its own label. How: This renders the 'pluEle' icon at a fixed size. */ } Add to { picCurObj.name.toLowerCase() }
@@ -2687,6 +2695,8 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 
 																	<IcoSvgCom
+																		className={ cssModObj.rowChvSvg }
+
 																		icoNamStr='chvEle'
 																		sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
 																	/>{ /* What: Icon SVG Component. Why: The chevron button needs its own recognizable directional glyph. How: This renders the 'chvEle' icon at a fixed size. */ }
@@ -2748,6 +2758,8 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 
 																	<IcoSvgCom
+																		className={ cssModObj.chvDisSvg }
+
 																		icoNamStr='chvEle'
 																		sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
 																	/>{ /* What: Icon SVG Component. Why: The chevron span needs its own recognizable directional glyph. How: This renders the 'chvEle' icon at a fixed size. */ }
@@ -2896,6 +2908,8 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 
 						<IcoSvgCom
+							className={ cssModObj.datCreSvg }
+
 							icoNamStr='pluEle'
 							sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
 						/>{ /* What: Icon SVG Component. Why: The create control needs a recognizable "add" glyph beside its own label. How: This renders the 'pluEle' icon at a fixed size. */ } Create Picker

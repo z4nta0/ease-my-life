@@ -436,6 +436,14 @@
 
 }
 
+.groPilSvg { /* What: Group Pill SVG. Why: A press on the icon should land on its button. How: This lets pointer events pass through the icon to the button. */
+
+
+	pointer-events : none;
+
+
+}
+
 /* #endregion groPilBut */
 
 
@@ -554,6 +562,9 @@
 
 }
 
+
+/* #region groOkaBut */
+
 .groOkaBut,
 .groCanBut { /* What: Group Okay And Cancel Buttons. Why: Confirm and cancel sit beside the field as small round buttons that pop in just after it. How: This draws outlined circles that scale in after a short delay and fade between colors and between live and disabled. */
 
@@ -645,6 +656,17 @@
 
 
 }
+
+.groOkaSvg,
+.groCanSvg { /* What: Group Okay And Cancel SVG. Why: A press on the icon should land on its button. How: This lets pointer events pass through the icon to the button. */
+
+
+	pointer-events : none;
+
+
+}
+
+/* #endregion groOkaBut */
 
 /* #endregion groNewSpa */
 

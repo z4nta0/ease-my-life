@@ -1636,6 +1636,9 @@
 
 }
 
+
+/* #region ediRaiBut */
+
 .ediRaiBut { /* What: Edit Rail Button. Why: The toggle reads as a list action, not a group link. How: This draws a full-width dashed button on a slightly darker fill that fades between colors, and eases its press and focus ring. */
 
 
@@ -1703,6 +1706,16 @@
 
 
 }
+
+.ediRaiSvg { /* What: Edit Rail SVG. Why: A press on the icon should land on its button. How: This lets pointer events pass through the icon to the button. */
+
+
+	pointer-events : none;
+
+
+}
+
+/* #endregion ediRaiBut */
 
 /* #endregion raiEdiDiv */
 

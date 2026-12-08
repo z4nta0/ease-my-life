@@ -1433,6 +1433,8 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 
 								<IcoSvgCom
+									className={ cssModObj.driTogSvg }
+
 									icoNamStr={ shoDriBoo ? 'eyoEle' : 'eyeEle' } // What: Eye Icon Name. Why: The glyph shows whether the drift bars are showing. How: This picks the eye-off icon while shoDriBoo is true and the eye otherwise.
 									sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
 								/>{ /* What: Icon SVG Component. Why: An eye/eye-off glyph reads faster than text alone for a show/hide toggle. How: This switches icon name based on shoDriBoo. */ }
@@ -1701,6 +1703,8 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 
 													<IcoSvgCom
+														className={ cssModObj.pooSenSvg }
+
 														icoNamStr='calEle'
 														sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
 													/>{ /* What: Icon SVG Component. Why: The send action needs a recognizable "to Today" glyph. How: This renders the 'calEle' icon at a fixed size. */ }
@@ -1729,6 +1733,8 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 
 												<IcoSvgCom
+													className={ cssModObj.pooEdiSvg }
+
 													icoNamStr='ediEle'
 													sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
 												/>{ /* What: Icon SVG Component. Why: The edit action needs a recognizable pencil glyph. How: This renders the 'ediEle' icon at a fixed size. */ }
@@ -1776,6 +1782,8 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 
 													<IcoSvgCom
+														className={ cssModObj.pooDelSvg }
+
 														icoNamStr='traEle'
 														sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
 													/>{ /* What: Icon SVG Component. Why: The delete action needs a recognizable trash glyph. How: This renders the 'traEle' icon at a fixed size. */ }
@@ -1905,6 +1913,8 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 
 								<IcoSvgCom
+									className={ cssModObj.iteAddSvg }
+
 									icoNamStr='pluEle'
 									sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
 								/>{ /* What: Icon SVG Component. Why: The button needs a recognizable "add" glyph beside its own label. How: This renders the 'pluEle' icon at a fixed size. */ } Add Item

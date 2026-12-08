@@ -592,6 +592,9 @@
 
 }
 
+
+/* #region driTogBut */
+
 .driTogBut { /* What: Drift Toggle Button. Why: Showing or hiding each row's drift is a quiet text action. How: This sets an uppercase mono label beside its icon that darkens on hover, easing its hover color, and eases its press and focus ring. */
 
 
@@ -634,6 +637,16 @@
 
 
 }
+
+.driTogSvg { /* What: Drift Toggle SVG. Why: A press on the icon should land on its button. How: This lets pointer events pass through the icon to the button. */
+
+
+	pointer-events : none;
+
+
+}
+
+/* #endregion driTogBut */
 
 /* #endregion pooHeaDiv */
 
@@ -1100,10 +1113,19 @@
 
 }
 
+.pooSenSvg { /* What: Pool Send SVG. Why: A press on the icon should land on its button. How: This lets pointer events pass through the icon to the button. */
+
+
+	pointer-events : none;
+
+
+}
+
 .senCheSvg { /* What: Sent Check SVG. Why: The check pops in when the send lands. How: This plays the pop on the icon. */
 
 
-	animation : senCheSvgSentPopIn var( --dur-ani-p03 ) var( --mot-bou-eas ) both; /* Duration Animation Base Plus 3 ~= 366.9ms, Motion Bounce Easing = cubic-bezier( .34, 1.56, .5, 1 ) */
+	animation      : senCheSvgSentPopIn var( --dur-ani-p03 ) var( --mot-bou-eas ) both; /* Duration Animation Base Plus 3 ~= 366.9ms, Motion Bounce Easing = cubic-bezier( .34, 1.56, .5, 1 ) */
+	pointer-events : none; /* What: Press Passthrough Note. Why: A press on an icon inside a control should land on the control. How: This lets pointer events pass through the icon. */
 
 
 }
@@ -1155,6 +1177,9 @@
 /* #endregion pooSenBut */
 
 
+
+/* #region pooEdiBut */
+
 .pooEdiBut { /* What: Pool Edit Button. Why: Each item opens its editor from a small button. How: This draws a small outlined square that tints on hover, and eases its press and focus ring. */
 
 
@@ -1203,6 +1228,20 @@
 
 
 }
+
+.pooEdiSvg { /* What: Pool Edit SVG. Why: A press on the icon should land on its button. How: This lets pointer events pass through the icon to the button. */
+
+
+	pointer-events : none;
+
+
+}
+
+/* #endregion pooEdiBut */
+
+
+
+/* #region pooDelBut */
 
 .pooDelBut,
 .pooDelSpa { /* What: Pool Delete Button And Span. Why: Each item can be deleted from a small button. How: This draws a small outlined square that tints in the danger color on hover, and eases its press and focus ring. */
@@ -1263,6 +1302,16 @@
 
 }
 
+.pooDelSvg { /* What: Pool Delete SVG. Why: A press on the icon should land on its button. How: This lets pointer events pass through the icon to the button. */
+
+
+	pointer-events : none;
+
+
+}
+
+/* #endregion pooDelBut */
+
 /* #endregion pooRowDiv */
 
 /* #endregion pooLisDiv */
@@ -1282,6 +1331,9 @@
 
 
 }
+
+
+/* #region iteAddBut */
 
 .iteAddBut { /* What: Item Add Button. Why: Adding an item is a full-width dashed button below the pool. How: This draws a dashed outline that tints in the accent on hover, and eases its press and focus ring. */
 
@@ -1334,6 +1386,16 @@
 
 
 }
+
+.iteAddSvg { /* What: Item Add SVG. Why: A press on the icon should land on its button. How: This lets pointer events pass through the icon to the button. */
+
+
+	pointer-events : none;
+
+
+}
+
+/* #endregion iteAddBut */
 
 /* #endregion iteAddDiv */
 

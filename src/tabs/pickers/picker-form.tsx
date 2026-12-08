@@ -1263,6 +1263,8 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 
 								<IcoSvgCom
+									className={ cssModObj.steCheSvg }
+
 									icoNamStr='cheEle'
 									sizSteStr='m01' // Vertical Rhythm Base Minus 1 = 11px
 								/> // What: Icon SVG Component. Why: The finished step needs a recognizable checkmark. How: This renders the 'cheEle' icon at a fixed size.
@@ -1443,6 +1445,8 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 
 									<IcoSvgCom
+										className={ cssModObj.groChiSvg }
+
 										icoNamStr='pluEle'
 										sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
 									/>{ /* What: Icon SVG Component. Why: The button needs a recognizable "add" glyph beside its own label. How: This renders the 'pluEle' icon at a fixed size. */ } New Group
@@ -1704,6 +1708,8 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 
 											<IcoSvgCom
+												className={ cssModObj.conPilSvg }
+
 												icoNamStr='pluEle'
 												sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
 											/>{ /* What: Icon SVG Component. Why: The new-conditional pill needs a recognizable "add" glyph. How: This renders the 'pluEle' icon at a fixed size. */ }
@@ -2246,6 +2252,8 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 
 														<IcoSvgCom
+															className={ cssModObj.pooEdiSvg }
+
 															icoNamStr='ediEle'
 															sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
 														/>{ /* What: Icon SVG Component. Why: The edit action needs a recognizable pencil glyph. How: This renders the 'ediEle' icon at a fixed size. */ }
@@ -2292,6 +2300,8 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 
 															<IcoSvgCom
+																className={ cssModObj.pooDelSvg }
+
 																icoNamStr='traEle'
 																sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
 															/>{ /* What: Icon SVG Component. Why: The delete action needs a recognizable trash glyph. How: This renders the 'traEle' icon at a fixed size. */ }
@@ -2421,6 +2431,8 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 
 										<IcoSvgCom
+											className={ cssModObj.iteAddSvg }
+
 											icoNamStr='pluEle'
 											sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
 										/>{ /* What: Icon SVG Component. Why: The button needs a recognizable "add" glyph beside its own label. How: This renders the 'pluEle' icon at a fixed size. */ } Add Item

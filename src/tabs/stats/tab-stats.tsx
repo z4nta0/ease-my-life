@@ -3466,6 +3466,8 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 											<IcoSvgCom
+												className={ cssModObj.ranSorSvg }
+
 												icoNamStr={ conSorStr === 'desc' ? 'ardEle' : 'aruEle' } // What: Arrow Icon Name. Why: The arrow points the current sort direction. How: This picks the down arrow while conSorStr is 'desc' and the up arrow otherwise.
 												sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
 											/>{ /* What: Icon SVG Component. Why: The sort button needs a small directional glyph matching its own current direction. How: This renders the arrow_down/arrow_up icon based on conSorStr. */ }
@@ -4271,6 +4273,8 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 										<IcoSvgCom
+											className={ cssModObj.ranSorSvg }
+
 											icoNamStr={ remSorStr === 'desc' ? 'ardEle' : 'aruEle' } // What: Arrow Icon Name. Why: The arrow points the current sort direction. How: This picks the down arrow while remSorStr is 'desc' and the up arrow otherwise.
 											sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
 										/>{ /* What: Icon SVG Component. Why: The sort button needs a small directional glyph matching its own current direction. How: This renders the arrow_down/arrow_up icon based on remSorStr. */ }
@@ -4579,6 +4583,8 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 									<IcoSvgCom
+										className={ cssModObj.ranSorSvg }
+
 										icoNamStr={ sorDirStr === 'desc' ? 'ardEle' : 'aruEle' } // What: Arrow Icon Name. Why: The arrow points the current sort direction. How: This picks the down arrow while sorDirStr is 'desc' and the up arrow otherwise.
 										sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
 									/>{ /* What: Icon SVG Component. Why: The sort button needs a small directional glyph matching its own current direction. How: This renders the arrow_down/arrow_up icon based on sorDirStr. */ }

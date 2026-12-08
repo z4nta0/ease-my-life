@@ -1699,6 +1699,9 @@
 
 }
 
+
+/* #region ranSorBut */
+
 .ranSorBut { /* What: Rank Sort Button. Why: The list's sort direction flips from a small pill beside its title. How: This draws an outlined mono pill that never shrinks or wraps and fades between colors. */
 
 
@@ -1750,6 +1753,16 @@
 
 
 }
+
+.ranSorSvg { /* What: Rank Sort SVG. Why: A press on the icon should land on its button. How: This lets pointer events pass through the icon to the button. */
+
+
+	pointer-events : none;
+
+
+}
+
+/* #endregion ranSorBut */
 
 /* #endregion ranHeaDiv */
 

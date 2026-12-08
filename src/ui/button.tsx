@@ -96,7 +96,7 @@ function ButBasCom ( { children, className = '', icoClaStr, icoNamStr, kinValStr
 
 
 				<IcoSvgCom
-					className={ icoClaStr }
+					className={` ${ cssModObj.butBasIco }   ${ icoClaStr ?? '' } `}
 
 					icoNamStr={ icoNamStr }
 					sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px

@@ -120,6 +120,8 @@
 }
 
 
+/* #region chvDisSpa */
+
 .chvDisSpa,
 .chvDisBut { /* What: Chevron Disclosure Span And Button. Why: A disclosure shows which way it will open. How: This sets the muted icon in an inline box that turns when opened, and eases that turn. */
 
@@ -152,6 +154,16 @@
 
 
 }
+
+.chvDisSvg { /* What: Chevron Disclosure SVG. Why: A press on the icon should land on its control. How: This lets pointer events pass through the icon to the control. */
+
+
+	pointer-events : none;
+
+
+}
+
+/* #endregion chvDisSpa */
 
 
 
@@ -579,6 +591,10 @@
 
 
 .rowAddSpa,
+
+
+/* #region rowAddBut */
+
 .rowAddBut { /* What: Row Add Span And Button. Why: Adding a reminder is a full-width row at the top of the list. How: This sets an uppercase mono label beside its plus icon, divided from the rows below, and eases its hover color, press, and focus ring. */
 
 
@@ -634,6 +650,16 @@
 
 
 }
+
+.rowAddSvg { /* What: Row Add SVG. Why: A press on the icon should land on its button. How: This lets pointer events pass through the icon to the button. */
+
+
+	pointer-events : none;
+
+
+}
+
+/* #endregion rowAddBut */
 
 
 
@@ -871,6 +897,10 @@
 
 
 .rowChvSpa,
+
+
+/* #region rowChvBut */
+
 .rowChvBut { /* What: Row Chevron Span And Button. Why: The chevron keeps a fixed slot at the row's end. How: This stops it from growing or shrinking and mutes its color, and eases its hover, press, and focus ring. */
 
 
@@ -895,6 +925,16 @@
 
 
 }
+
+.rowChvSvg { /* What: Row Chevron SVG. Why: A press on the icon should land on its button. How: This lets pointer events pass through the icon to the button. */
+
+
+	pointer-events : none;
+
+
+}
+
+/* #endregion rowChvBut */
 
 .rowChvBut { /* What: Row Chevron Button. Why: While a row is open its chevron is a real button that closes it. How: This strips the button chrome and gives it a small padded hit area that doesn't shift the layout. */
 

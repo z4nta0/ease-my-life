@@ -17,6 +17,8 @@
 
 
 
+/* #region butBasBut */
+
 .butBasBut { /* What: Button Base Button. Why: The base button gives action buttons one pill shape. How: This lays out the icon and label in a rounded pill, reading its fit from --but-* properties a parent may set, each falling back to a button's normal behavior, and eases its hover look, press, and focus ring. */
 
 
@@ -138,5 +140,14 @@
 
 
 }
+.butBasIco { /* What: Button Base Icon SVG. Why: A press on the icon should land on its button. How: This lets pointer events pass through the icon to the button. */
+
+
+	pointer-events : none;
+
+
+}
+
+/* #endregion butBasBut */
 
 

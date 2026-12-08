@@ -209,7 +209,8 @@
 .cheIcoSvg { /* What: Check Icon SVG. Why: The checkmark should spring in when the tour finishes. How: This plays the shared spring animation on the glyph. */
 
 
-	animation : global( checkDoneBounce ) var( --dur-ani-p03 ) var( --mot-bou-eas ) both; /* Duration Animation Base Plus 3 ~= 366.9ms, Motion Bounce Easing = cubic-bezier( .34, 1.56, .5, 1 ) */ /* What: Global checkDoneBounce Keyframes. Why: The checkDoneBounce keyframes are shared with other modules, so they stay in the global sheet. How: global() keeps CSS modules from renaming the keyframe reference to a scoped name that doesn't exist. */
+	animation      : global( checkDoneBounce ) var( --dur-ani-p03 ) var( --mot-bou-eas ) both; /* Duration Animation Base Plus 3 ~= 366.9ms, Motion Bounce Easing = cubic-bezier( .34, 1.56, .5, 1 ) */ /* What: Global checkDoneBounce Keyframes. Why: The checkDoneBounce keyframes are shared with other modules, so they stay in the global sheet. How: global() keeps CSS modules from renaming the keyframe reference to a scoped name that doesn't exist. */
+	pointer-events : none; /* What: Press Passthrough Note. Why: A press on an icon inside a control should land on the control. How: This lets pointer events pass through the icon. */
 
 
 }
@@ -225,6 +226,14 @@
 
 
 	}
+
+
+}
+
+.plaIcoSvg { /* What: Play Icon SVG. Why: A press on the icon should land on its check button. How: This lets pointer events pass through the icon to the button. */
+
+
+	pointer-events : none;
 
 
 }
@@ -324,6 +333,9 @@
 
 }
 
+
+/* #region actIcoBut */
+
 .actIcoBut { /* What: Action Icon Button. Why: Cancel is a quiet icon action beside the card's content. How: This draws a small muted square button with a color fade, and eases its press and focus ring. */
 
 
@@ -366,6 +378,16 @@
 
 
 }
+
+.actIcoSvg { /* What: Action Icon SVG. Why: A press on the icon should land on its button. How: This lets pointer events pass through the icon to the button. */
+
+
+	pointer-events : none;
+
+
+}
+
+/* #endregion actIcoBut */
 
 /* #endregion carActDiv */
 

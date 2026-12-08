@@ -170,6 +170,9 @@
 
 }
 
+
+/* #region steNumSpa */
+
 .steNumSpa { /* What: Step Number Span. Why: Each step shows its number, or a check once done, in a small circle. How: This centers it in an outlined circle sized at Vertical Rhythm Base Plus 1 that fades between states. */
 
 
@@ -220,6 +223,17 @@
 
 
 }
+
+.steCheSvg { /* What: Step Check Icon SVG. Why: A press on the icon should land on its button. How: This lets pointer events pass through the icon to the button. */
+
+
+	pointer-events : none;
+
+
+}
+
+/* #endregion steNumSpa */
+
 
 .steLabSpa { /* What: Step Label Span. Why: Each step names itself beside its number. How: This sets it in medium weight. */
 
@@ -458,6 +472,9 @@
 
 }
 
+
+/* #region groChiBut */
+
 .groChiBut { /* What: Group Chip Button. Why: Each group is a chip that files the picker under it. How: This draws an outlined pill that fades between colors, and eases its press and focus ring. */
 
 
@@ -528,6 +545,16 @@
 
 
 }
+
+.groChiSvg { /* What: Group Chip SVG. Why: A press on the icon should land on its button. How: This lets pointer events pass through the icon to the button. */
+
+
+	pointer-events : none;
+
+
+}
+
+/* #endregion groChiBut */
 
 /* #endregion forGroDiv */
 
@@ -1005,6 +1032,14 @@
 
 
 	}
+
+
+}
+
+.conPilSvg { /* What: Conditional Pill SVG. Why: A press on the icon should land on its button. How: This lets pointer events pass through the icon to the button. */
+
+
+	pointer-events : none;
 
 
 }
@@ -1525,6 +1560,9 @@
 /* #endregion pooMetDiv */
 
 
+
+/* #region pooEdiBut */
+
 .pooEdiBut { /* What: Pool Edit Button. Why: Each item opens its editor from a small button. How: This draws a small outlined square that tints on hover, and eases its press and focus ring. */
 
 
@@ -1573,6 +1611,20 @@
 
 
 }
+
+.pooEdiSvg { /* What: Pool Edit SVG. Why: A press on the icon should land on its button. How: This lets pointer events pass through the icon to the button. */
+
+
+	pointer-events : none;
+
+
+}
+
+/* #endregion pooEdiBut */
+
+
+
+/* #region pooDelBut */
 
 .pooDelBut,
 .pooDelSpa { /* What: Pool Delete Button And Span. Why: Each item can be deleted from a small button. How: This draws a small outlined square that tints in the danger color on hover, and eases its press and focus ring. */
@@ -1642,6 +1694,16 @@
 
 }
 
+.pooDelSvg { /* What: Pool Delete SVG. Why: A press on the icon should land on its button. How: This lets pointer events pass through the icon to the button. */
+
+
+	pointer-events : none;
+
+
+}
+
+/* #endregion pooDelBut */
+
 /* #endregion pooRowDiv */
 
 /* #endregion pooLisDiv */
@@ -1659,6 +1721,9 @@
 
 
 }
+
+
+/* #region iteAddBut */
 
 .iteAddBut { /* What: Item Add Button. Why: Adding an item is a full-width dashed button below the pool. How: This draws a dashed outline that tints in the accent on hover, and eases its press and focus ring. */
 
@@ -1711,6 +1776,16 @@
 
 
 }
+
+.iteAddSvg { /* What: Item Add SVG. Why: A press on the icon should land on its button. How: This lets pointer events pass through the icon to the button. */
+
+
+	pointer-events : none;
+
+
+}
+
+/* #endregion iteAddBut */
 
 /* #endregion iteAddDiv */
 

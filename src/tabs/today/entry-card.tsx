@@ -166,6 +166,8 @@ function LeaConCom ( { ariSubStr, ediModBoo, entRcdObj, onGriDowFun, onTogDonFun
 
 
 					<IcoSvgCom
+						className={ cssModObj.carGriSvg }
+
 						icoNamStr='griEle'
 						sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
 					/>{ /* What: Icon SVG Component. Why: The grip handle needs a recognizable drag-affordance glyph. How: This renders the 'griEle' icon at a fixed size. */ }
@@ -503,6 +505,8 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediModBoo, entRcdObj, is
 
 
 						<IcoSvgCom
+							className={ cssModObj.plaIcoSvg }
+
 							icoNamStr='plaEle'
 							sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
 						/>{ /* What: Icon SVG Component. Why: A pending card needs a play glyph inviting the user to start its tutorial. How: This renders the 'plaEle' icon at a fixed size. */ }

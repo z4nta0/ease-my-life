@@ -389,6 +389,9 @@
 /* #endregion togSwiBut */
 
 
+
+/* #region holDelBut */
+
 .holDelBut { /* What: Holiday Delete Button. Why: A custom day off can be removed with a quiet icon button. How: This draws a small muted square button that turns red on hover, with a color fade. */
 
 
@@ -431,6 +434,16 @@
 
 
 }
+
+.holDelSvg { /* What: Holiday Delete SVG. Why: A press on the icon should land on its button. How: This lets pointer events pass through the icon to the button. */
+
+
+	pointer-events : none;
+
+
+}
+
+/* #endregion holDelBut */
 
 /* #endregion holRowIte */
 

@@ -123,9 +123,10 @@
 .chvDisSpa { /* What: Chevron Disclosure Span. Why: A disclosure shows which way it will open. How: This sets the muted icon in an inline box that turns when opened, and eases that turn. */
 
 
-	color      : var( --tex-mut-col );                                /* Text Muted Color = oklch( 0.5 0.012 250 ) */
-	display    : inline-flex;
-	transition : transform var( --dur-tra-bas ) var( --mot-dec-eas ); /* Duration Transition Base ~= 157.8ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
+	color          : var( --tex-mut-col );                                /* Text Muted Color = oklch( 0.5 0.012 250 ) */
+	display        : inline-flex;
+	pointer-events : none; /* What: Press Passthrough Note. Why: A press on an icon inside a control should land on the control. How: This lets pointer events pass through the icon. */
+	transition     : transform var( --dur-tra-bas ) var( --mot-dec-eas ); /* Duration Transition Base ~= 157.8ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
 
 
 }
@@ -219,6 +220,10 @@
 
 
 .rowAddSpa,
+
+
+/* #region rowAddBut */
+
 .rowAddBut { /* What: Row Add Span And Button. Why: Adding a conditional is a full-width row at the top of the list. How: This sets an uppercase mono label beside its plus icon, divided from the rows below, and eases its hover color, press, and focus ring. */
 
 
@@ -274,6 +279,16 @@
 
 
 }
+
+.rowAddSvg { /* What: Row Add SVG. Why: A press on the icon should land on its button. How: This lets pointer events pass through the icon to the button. */
+
+
+	pointer-events : none;
+
+
+}
+
+/* #endregion rowAddBut */
 
 
 .lisEmpPar { /* What: List Empty Paragraph. Why: An empty list explains how to start. How: This sets a small muted message padded like a row. */

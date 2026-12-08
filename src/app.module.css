@@ -901,6 +901,14 @@
 
 }
 
+.tabIcoSvg { /* What: Tab Icon SVG. Why: A press on the icon should land on its button. How: This lets pointer events pass through the icon to the button. */
+
+
+	pointer-events : none;
+
+
+}
+
 .appTabNav--side .navTabBut[aria-current='page'] .tabIcoSvg,
 .appTabNav--top .navTabBut[aria-current='page'] .tabIcoSvg { /* What: Tab Icon SVG In Current Nav Tab Button In App Tab Nav Side And Top. Why: The active tab's icon should match its accent label. How: This colors the icon accent. */
 

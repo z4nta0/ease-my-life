@@ -46,6 +46,9 @@
 
 }
 
+
+/* #region groGriSpa */
+
 .groGriSpa { /* What: Group Grip Span. Why: In Edit Mode a handle lets the whole group be dragged to a new spot. How: This draws a small muted square handle with a grab cursor that owns the touch gesture and tints on hover, and eases its press and focus ring. */
 
 
@@ -93,6 +96,17 @@
 
 
 }
+
+.groGriSvg { /* What: Group Grip Icon SVG. Why: A press on the icon should land on its handle. How: This lets pointer events pass through the icon to the handle. */
+
+
+	pointer-events : none;
+
+
+}
+
+/* #endregion groGriSpa */
+
 
 .groNamInp { /* What: Group Name Input. Why: Renaming happens in place, in a field that matches the name it replaces. How: This styles an accent-framed field in the name's own type, slides it in from the left, and eases its frame color. */
 
@@ -251,9 +265,10 @@
 .penIcoSvg { /* What: Pencil Icon SVG. Why: The pencil should only appear on hover, so the name reads normally at rest. How: This hides the muted glyph until hover, fading it in and back out, leaving on the accelerating curve. */
 
 
-	color      : var( --tex-mut-col );                              /* Text Muted Color = oklch( 0.5 0.012 250 ) */
-	opacity    : 0;
-	transition : opacity var( --dur-tra-m01 ) var( --mot-acc-eas ); /* Duration Transition Base Minus 1 ~= 119.2ms, Motion Accelerate Easing = cubic-bezier( .4, 0, 1, 1 ) */
+	color          : var( --tex-mut-col );                              /* Text Muted Color = oklch( 0.5 0.012 250 ) */
+	opacity        : 0;
+	pointer-events : none; /* What: Press Passthrough Note. Why: A press on an icon inside a control should land on the control. How: This lets pointer events pass through the icon. */
+	transition     : opacity var( --dur-tra-m01 ) var( --mot-acc-eas ); /* Duration Transition Base Minus 1 ~= 119.2ms, Motion Accelerate Easing = cubic-bezier( .4, 0, 1, 1 ) */
 
 
 }

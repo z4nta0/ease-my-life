@@ -271,6 +271,8 @@ function LegModCom ( { legDocStr, onCloModFun } : LmcProTyp ) : React.ReactPorta
 
 
 						<IcoSvgCom
+							className={ cssModObj.panCloSvg }
+
 							icoNamStr='croEle'
 							sizSteStr='p01' // Vertical Rhythm Base Plus 1 ~= 19.304px
 						/>{ /* What: Icon SVG Component. Why: The close button needs a recognizable "x" glyph rather than just its own aria-label text. How: This renders the shared IcoSvgCom component at the p01 rhythm step. */ }

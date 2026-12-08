@@ -343,6 +343,8 @@ function DisTogCom ( { colValBoo, kicTexStr, onClick, ref, sumTexStr } : DtcProT
 
 
 					<IcoSvgCom
+						className={ cssModObj.chvDisSvg }
+
 						icoNamStr='chvEle'
 						sizSteStr='m01' // Vertical Rhythm Base Minus 1 = 11px
 					/>{ /* What: Icon SVG Component. Why: A chevron glyph gives the disclosure a recognizable, rotating open/closed affordance. How: This renders the 'chvEle' icon at the m01 rhythm step. */ }
@@ -1124,6 +1126,8 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 
 
 						<IcoSvgCom
+							className={ cssModObj.chvDisSvg }
+
 							icoNamStr='chvEle'
 							sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
 						/>{ /* What: Icon SVG Component. Why: A chevron glyph gives the whole section's own disclosure a recognizable, rotating open/closed affordance. How: This renders the 'chvEle' icon at the bas rhythm step. */ }
@@ -1255,6 +1259,8 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 
 
 									<IcoSvgCom
+										className={ cssModObj.rowAddSvg }
+
 										icoNamStr='pluEle'
 										sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
 									/>{ /* What: Icon SVG Component. Why: This is the add control's own visible glyph, read together with the literal "New reminder" label right after it. How: This renders the 'pluEle' icon. */ } New reminder
@@ -1393,6 +1399,8 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 
 
 															<IcoSvgCom
+																className={ cssModObj.rowChvSvg }
+
 																icoNamStr='chvEle'
 																sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
 															/>{ /* What: Icon SVG Component. Why: A chevron glyph gives this row's own open editor a recognizable close affordance. How: This renders the 'chvEle' icon at the bas rhythm step. */ }

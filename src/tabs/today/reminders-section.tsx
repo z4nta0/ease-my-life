@@ -332,6 +332,8 @@ function RemCarCom ( { actStoObj, cheDatObj, cheRefFun, draNamStr, ediRefFun, ex
 
 
 						<IcoSvgCom
+							className={ cssModObj.plaIcoSvg }
+
 							icoNamStr='plaEle'
 							sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
 						/>{ /* What: Icon SVG Component. Why: An unresolved sample's own checkbox needs a play glyph instead of a checkmark, since clicking it starts the tour rather than completing anything. How: This renders the 'plaEle' icon. */ }
@@ -410,6 +412,8 @@ function RemCarCom ( { actStoObj, cheDatObj, cheRefFun, draNamStr, ediRefFun, ex
 
 
 							<IcoSvgCom
+								className={ cssModObj.actIcoSvg }
+
 								icoNamStr='croEle'
 								sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
 							/>{ /* What: Icon SVG Component. Why: This is the "Cancel" action's own glyph. How: This renders the 'croEle' icon. */ }
@@ -608,6 +612,8 @@ function RemCarCom ( { actStoObj, cheDatObj, cheRefFun, draNamStr, ediRefFun, ex
 
 
 					<IcoSvgCom
+						className={ cssModObj.actIcoSvg }
+
 						icoNamStr='skiEle'
 						sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
 					/>{ /* What: Icon SVG Component. Why: This is the "Skip" action's own glyph. How: This renders the 'skiEle' icon. */ }
@@ -639,6 +645,8 @@ function RemCarCom ( { actStoObj, cheDatObj, cheRefFun, draNamStr, ediRefFun, ex
 
 
 					<IcoSvgCom
+						className={ cssModObj.actIcoSvg }
+
 						icoNamStr='ediEle'
 						sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
 					/>{ /* What: Icon SVG Component. Why: This is the Edit action's own glyph. How: This renders the 'ediEle' icon. */ }
@@ -1368,6 +1376,8 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 
 
 								<IcoSvgCom
+									className={ cssModObj.pluIcoSvg }
+
 									icoNamStr='pluEle'
 									sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
 								/>{ /* What: Icon SVG Component. Why: This is the add button's own visible glyph. How: This renders the 'pluEle' icon. */ }

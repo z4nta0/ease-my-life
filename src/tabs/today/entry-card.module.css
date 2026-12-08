@@ -237,6 +237,9 @@
 }
 
 
+
+/* #region carGriSpa */
+
 .carGriSpa { /* What: Card Grip Span. Why: In Edit Mode a handle in place of the checkbox drags the card to a new spot. How: This draws a small muted square that takes touch drags and tints on hover, and eases its press and focus ring. */
 
 
@@ -283,6 +286,16 @@
 
 
 }
+
+.carGriSvg { /* What: Card Grip Icon SVG. Why: A press on the icon should land on its handle. How: This lets pointer events pass through the icon to the handle. */
+
+
+	pointer-events : none;
+
+
+}
+
+/* #endregion carGriSpa */
 
 
 
@@ -404,7 +417,8 @@
 .cheIcoSvg { /* What: Check Icon SVG. Why: The mark springs in when an entry is checked. How: This plays the shared spring on the mark. */
 
 
-	animation : global( checkDoneBounce ) var( --dur-ani-p03 ) var( --mot-bou-eas ) both; /* Duration Animation Base Plus 3 ~= 366.9ms, Motion Bounce Easing = cubic-bezier( .34, 1.56, .5, 1 ) */ /* What: Global checkDoneBounce Keyframes. Why: The checkDoneBounce keyframes are shared with other modules, so they stay in the global sheet. How: global() keeps CSS modules from renaming the keyframe reference to a scoped name that doesn't exist. */
+	animation      : global( checkDoneBounce ) var( --dur-ani-p03 ) var( --mot-bou-eas ) both; /* Duration Animation Base Plus 3 ~= 366.9ms, Motion Bounce Easing = cubic-bezier( .34, 1.56, .5, 1 ) */ /* What: Global checkDoneBounce Keyframes. Why: The checkDoneBounce keyframes are shared with other modules, so they stay in the global sheet. How: global() keeps CSS modules from renaming the keyframe reference to a scoped name that doesn't exist. */
+	pointer-events : none; /* What: Press Passthrough Note. Why: A press on an icon inside a control should land on the control. How: This lets pointer events pass through the icon. */
 
 
 }
@@ -420,6 +434,14 @@
 
 
 	}
+
+
+}
+
+.plaIcoSvg { /* What: Play Icon SVG. Why: A press on the icon should land on its button. How: This lets pointer events pass through the icon to the button. */
+
+
+	pointer-events : none;
 
 
 }
