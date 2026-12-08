@@ -1,0 +1,283 @@
+
+
+
+// #region Imports
+
+import { DAY_FUL_ARR } from '../utils/date.ts'; // What: Day Full Array. Why: The weekday select names each weekday in full. How: This is mapped to one option per weekday, valued by its index from Sunday.
+import { ordSufFun   } from '../utils/date.ts'; // What: Ordinal Suffix Function. Why: The occurrence select spells each ordinal, such as "2nd". How: This is called with each occurrence number, 1 through 5.
+
+// #endregion Imports
+
+
+
+/**
+ * date-selects.tsx = Date Selects
+ *
+ * @summary
+ * The weekday, month, and nth-weekday selects that the cadence and schedule
+ * editors share, each taking the class, labels, and patch callback its
+ * editor needs, so every editor draws them the same way.
+ *
+ * Sections:
+ *  - Components
+ *  - Exports
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+*/
+
+
+
+// #region Components
+
+type DsdProTyp = { ariLabStr : string, className : string, desIdeStr? : string, onChange : ( dowValNum : number ) => void, value : number }; // What: Day-Of-Week-Select-Component Props Type. Why: Each weekday select names its own role, carries its editor's class, and hands back the chosen weekday. How: This types DowSelCom's props.
+
+// #region DowSelCom
+
+/**
+ * DowSelCom = Day-Of-Week Select Component
+ *
+ * @summary
+ * Draws a select of every weekday, named in full and valued by its index
+ * from Sunday, for the weekly anchor day and the nth-weekday rules.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param props.ariLabStr - ARIA Label String: The select's accessible name.
+ * @param props.className - Class Name: The class its editor styles it with.
+ * @param props.desIdeStr - Describe Identifier String: The optional ID of a
+ *                          note describing the select.
+ * @param props.onChange  - On Change: Called with the chosen weekday's index.
+ * @param props.value     - Value: The current weekday's index.
+ *
+ * @returns The weekday select.
+ *
+ * @example
+ * ```tsx
+ * DowSelCom({ ariLabStr, className, desIdeStr, ... }) // => <DowSelCom />
+ * ```
+ *
+*/
+
+function DowSelCom ( { ariLabStr, className, desIdeStr, onChange, value } : DsdProTyp ) : React.JSX.Element {
+
+
+	return (
+
+
+		<select
+			className={ className }
+
+			value={ value }
+
+			aria-describedby={ desIdeStr }
+			aria-label={ ariLabStr }
+
+			onChange={ ( chaEveObj ) => onChange( parseInt( chaEveObj.target.value ) ) }
+		>{ /* What: Weekday Select Element. Why: This is the actual control for choosing a weekday. How: This hands the chosen weekday's own index to onChange. */ }
+
+
+			{ DAY_FUL_ARR.map( ( dayNamStr, dayIndNum ) => ( // What: Weekday Option List Render. Why: One option is needed per real weekday. How: This maps DAY_FUL_ARR to one option per entry, keyed by its own dayIndNum.
+
+
+				<option
+					key={ dayIndNum }
+
+					value={ dayIndNum }
+				>{ dayNamStr }</option> // What: Weekday Option Element. Why: Each weekday needs its own selectable option. How: This renders dayNamStr, valued by its weekday index.
+
+
+			))}
+
+
+		</select>
+
+
+	);
+
+
+}
+
+// #endregion DowSelCom
+
+
+
+type MsdProTyp = { ariLabStr : string, className : string, desIdeStr? : string, monNamArr : readonly string[], onChange : ( monValNum : number ) => void, value : number }; // What: Month-Select-Component Props Type. Why: The month select shows the editor's month in its own wording and hands back the one chosen. How: This types MonSelCom's props.
+
+// #region MonSelCom
+
+/**
+ * MonSelCom = Month Select Component
+ *
+ * @summary
+ * Draws a select of every month, labelled by the names it is given and
+ * valued by its 1-based number, shared by both yearly date modes.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param props.ariLabStr - ARIA Label String: The select's accessible name.
+ * @param props.className - Class Name: The class its editor styles it with.
+ * @param props.desIdeStr - Describe Identifier String: The optional ID of a
+ *                          note describing the select.
+ * @param props.monNamArr - Month Name Array: The twelve month labels, January
+ *                          first.
+ * @param props.onChange  - On Change: Called with the chosen month's 1-based
+ *                          number.
+ * @param props.value     - Value: The current month's 1-based number.
+ *
+ * @returns The month select.
+ *
+ * @example
+ * ```tsx
+ * MonSelCom({ ariLabStr, className, desIdeStr, ... }) // => <MonSelCom />
+ * ```
+ *
+*/
+
+function MonSelCom ( { ariLabStr, className, desIdeStr, monNamArr, onChange, value } : MsdProTyp ) : React.JSX.Element {
+
+
+	return (
+
+
+		<select
+			className={ className }
+
+			value={ value }
+
+			aria-describedby={ desIdeStr }
+			aria-label={ ariLabStr }
+
+			onChange={ ( chaEveObj ) => onChange( parseInt( chaEveObj.target.value ) ) }
+		>{ /* What: Month Select Element. Why: This is the actual control for choosing a month. How: This hands the chosen 1-based month number to onChange. */ }
+
+
+			{ monNamArr.map( ( monNamStr, monIndNum ) => ( // What: Month Option List Render. Why: One option is needed per real month. How: This maps monNamArr to one option per entry, keyed by its own monIndNum.
+
+
+				<option
+					key={ monIndNum }
+
+					value={ monIndNum + 1 }
+				>{ monNamStr }</option> // What: Month Option Element. Why: Each month needs its own selectable option. How: This renders monNamStr, valued by its 1-based month number.
+
+
+			))}
+
+
+		</select>
+
+
+	);
+
+
+}
+
+// #endregion MonSelCom
+
+
+
+type NsdProTyp = { className : string, desIdeStr? : string, dowValNum : number, onPatChaFun : ( patValObj : { nthOrdinal? : number, nthWeekday? : number } ) => void, ordValNum : number }; // What: Nth-Select-Component Props Type. Why: The pair shows the rule's occurrence and weekday, carries its editor's class, and hands back each change as a patch. How: This types NthSelCom's props.
+
+// #region NthSelCom
+
+/**
+ * NthSelCom = Nth Select Component
+ *
+ * @summary
+ * Draws an nth-weekday rule's two selects, which occurrence (1st through
+ * 5th) and which weekday, as true siblings with no wrapper of their own,
+ * for the monthly and yearly cadences alike.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param props.className   - Class Name: The class its editor styles both
+ *                            selects with.
+ * @param props.desIdeStr   - Describe Identifier String: The optional ID of a
+ *                            note describing both selects.
+ * @param props.dowValNum   - Day-Of-Week Value Number: The rule's weekday
+ *                            index.
+ * @param props.onPatChaFun - On Patch Change Function: Called with a patch
+ *                            naming the changed field.
+ * @param props.ordValNum   - Ordinal Value Number: The rule's occurrence.
+ *
+ * @returns The ordinal and weekday selects.
+ *
+ * @example
+ * ```tsx
+ * NthSelCom({ className, desIdeStr, dowValNum, ... }) // => <NthSelCom />
+ * ```
+ *
+*/
+
+function NthSelCom ( { className, desIdeStr, dowValNum, onPatChaFun, ordValNum } : NsdProTyp ) : React.JSX.Element {
+
+
+	return (
+
+
+		<>{ /* What: Nth Selects Fragment. Why: The week-of-month and weekday selects are true siblings with no shared wrapper of their own. How: This groups both selects without adding an extra DOM node. */ }
+
+
+			<select
+				className={ className }
+
+				value={ ordValNum }
+
+				aria-describedby={ desIdeStr }
+				aria-label='Week of the month'
+
+				onChange={ ( chaEveObj ) => onPatChaFun( { nthOrdinal : parseInt( chaEveObj.target.value ) } ) }
+			>{ /* What: Ordinal Select Element. Why: An nth-weekday rule needs its own occurrence, 1st through 5th. How: This commits the chosen number as the rule's nthOrdinal. */ }
+
+
+				{ [ 1, 2, 3, 4, 5 ].map( ( ordOptNum ) => ( // What: Ordinal Option List Render. Why: One option is needed per possible occurrence, 1st through 5th. How: This maps the fixed [1..5] array to one option per entry, keyed by its own ordOptNum.
+
+
+					<option
+						key={ ordOptNum }
+
+						value={ ordOptNum }
+					>{ ordSufFun( ordOptNum ) }</option> // What: Ordinal Option Element. Why: Each week-of-month ordinal needs its own selectable option. How: This renders ordSufFun's own suffixed label, valued by ordOptNum.
+
+
+				))}
+
+
+			</select>
+
+
+
+			<DowSelCom
+				className={ className }
+
+				value={ dowValNum }
+
+				ariLabStr='Weekday'
+				desIdeStr={ desIdeStr }
+
+				onChange={ ( newDowNum ) => onPatChaFun( { nthWeekday : newDowNum } ) }
+			/>{ /* What: Day-Of-Week Select Component. Why: An nth-weekday rule also needs its own target weekday. How: This commits the chosen index as the rule's nthWeekday. */ }
+
+
+		</>
+
+
+	);
+
+
+}
+
+// #endregion NthSelCom
+
+// #endregion Components
+
+
+
+// #region Exports
+
+export { DowSelCom, MonSelCom, NthSelCom }; // What: Named Exports. Why: The three selects are shared by the cadence and schedule editors. How: This exports each component by name.
+
+// #endregion Exports
+
+

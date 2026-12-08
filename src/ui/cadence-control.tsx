@@ -9,9 +9,12 @@ import cssModObj from './cadence-control.module.css'; // What: CSS Module Object
 import { CAD_NAM_OBJ } from '../core/cadence.ts';      // What: Cadence Namespace Object. Why: The cadence normalizing and tip copy come from this one domain namespace instead of being duplicated locally. How: This is called below for its own norCadFun and tipMesFun entries.
 import { ColDisCom   } from './collapse.tsx';          // What: Collapse Disclosure Component. Why: The anchor subsection needs to animate open and closed as the selected cadence changes, instead of snapping. How: This wraps the whole non-daily anchor block below, gated on the current cadence.
 import { DatModCom   } from './date-mode.tsx';         // What: Date Mode Component. Why: The monthly and yearly subsections offer the shared Date-vs-Weekday toggle. How: This is rendered once inside each of those subsections.
-import { DAY_FUL_ARR } from '../utils/date.ts';        // What: Day Full Array. Why: The weekday selects and live summaries name each weekday in full. How: This is mapped to one option per weekday and indexed by anchorDow or nthWeekday.
+import { DAY_FUL_ARR } from '../utils/date.ts';        // What: Day Full Array. Why: The live summaries name each weekday in full. How: This is indexed by anchorDow or nthWeekday.
+import { DowSelCom   } from './date-selects.tsx';      // What: Day-Of-Week Select Component. Why: The weekly anchor day and the nth-weekday rules offer the shared weekday select. How: This is rendered once for the weekly anchor, with this editor's select class.
 import { InfTipCom   } from './info-tip.tsx';          // What: Info Tip Component. Why: The anchor labels and the daily explanation each carry a "?" control that needs an explanatory tooltip beside its label. How: This is rendered inside AncLabCom and beside the daily "How often?" label, fed by CAD_NAM_OBJ's own tipMesFun copy.
-import { MON_FUL_ARR } from '../utils/date.ts';        // What: Month Full Array. Why: The yearly month selects and live summary name each month in full. How: This is mapped to one option per month and indexed by anchorMonth minus 1.
+import { MON_FUL_ARR } from '../utils/date.ts';        // What: Month Full Array. Why: The yearly month selects and live summary name each month in full. How: This is passed to MonSelCom as its labels and indexed by anchorMonth minus 1.
+import { MonSelCom   } from './date-selects.tsx';      // What: Month Select Component. Why: Both yearly date modes offer the shared month select. How: This is rendered once in each, with this editor's select class and full month names.
+import { NthSelCom   } from './date-selects.tsx';      // What: Nth Select Component. Why: The monthly and yearly nth-weekday rules offer the shared occurrence and weekday selects. How: This is rendered once in each of those modes, with this editor's select class.
 import { ordSufFun   } from '../utils/date.ts';        // What: Ordinal Suffix Function. Why: Day-of-month and week-ordinal options and summaries need the correct English ordinal. How: This is called with the day number.
 import { SegConCom   } from './segmented-control.tsx'; // What: Segment Control Component. Why: The top-level cadence picker uses the shared animated segmented control. How: This is rendered once for the cadence choice.
 
@@ -297,228 +300,6 @@ function DomSelCom ( { ariLabStr, dayCouNum, onChange, value } : DecProTyp ) : R
 
 
 
-type DscProTyp = { ariLabStr : string, onChange : ( dowValNum : number ) => void, value : number }; // What: Day-Of-Week-Select-Component Props Type. Why: Each weekday select names its own role and hands back the chosen weekday. How: This types DowSelCom's props.
-
-// #region DowSelCom
-
-/**
- * DowSelCom = Day-Of-Week Select Component
- *
- * @summary
- * Draws a select of every weekday, named in full and valued by its index
- * from Sunday, for the weekly anchor day and the nth-weekday rules.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param props.ariLabStr - ARIA Label String: The select's accessible name.
- * @param props.onChange  - On Change: Called with the chosen weekday's index.
- * @param props.value     - Value: The current weekday's index.
- *
- * @returns The weekday select.
- *
- * @example
- * ```tsx
- * DowSelCom({ ariLabStr, onChange, value }) // => <DowSelCom />
- * ```
- *
-*/
-
-function DowSelCom ( { ariLabStr, onChange, value } : DscProTyp ) : React.JSX.Element {
-
-
-	return (
-
-
-		<select
-			className={ cssModObj.ancPicSel }
-
-			value={ value }
-
-			aria-label={ ariLabStr }
-
-			onChange={ ( chaEveObj ) => onChange( parseInt( chaEveObj.target.value ) ) }
-		>{ /* What: Anchor Pick Select Element. Why: This is the actual control for choosing a weekday. How: This hands the chosen weekday's own index to onChange. */ }
-
-
-			{ DAY_FUL_ARR.map( ( dayNamStr, dowIndNum ) => ( // What: Weekday Option List Render. Why: One option is needed per real weekday. How: This maps DAY_FUL_ARR to one option per entry, keyed by its own dowIndNum.
-
-
-				<option
-					key={ dowIndNum }
-
-					value={ dowIndNum }
-				>{ dayNamStr }</option> // What: Weekday Option Element. Why: One option is needed per real weekday. How: This renders dayNamStr, valued by its own dowIndNum.
-
-
-			))}
-
-
-		</select>
-
-
-	);
-
-
-}
-
-// #endregion DowSelCom
-
-
-
-type MscProTyp = { onChange : ( monValNum : number ) => void, value : number }; // What: Month-Select-Component Props Type. Why: The month select shows the anchor month and hands back the one chosen. How: This types MonSelCom's props.
-
-// #region MonSelCom
-
-/**
- * MonSelCom = Month Select Component
- *
- * @summary
- * Draws the yearly anchor month select, every month named in full and
- * valued by its 1-indexed number, shared by both yearly date modes.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param props.onChange - On Change: Called with the chosen month's 1-indexed
- *                         number.
- * @param props.value    - Value: The current anchor month's 1-indexed number.
- *
- * @returns The month select.
- *
- * @example
- * ```tsx
- * MonSelCom({ onChange, value }) // => <MonSelCom />
- * ```
- *
-*/
-
-function MonSelCom ( { onChange, value } : MscProTyp ) : React.JSX.Element {
-
-
-	return (
-
-
-		<select
-			className={ cssModObj.ancPicSel }
-
-			value={ value }
-
-			aria-label='Anchor month'
-
-			onChange={ ( chaEveObj ) => onChange( parseInt( chaEveObj.target.value ) ) }
-		>{ /* What: Anchor Pick Select Element. Why: This is the actual control for choosing the yearly anchor month. How: This hands the chosen month's own 1-indexed number to onChange. */ }
-
-
-			{ MON_FUL_ARR.map( ( monNamStr, monIndNum ) => ( // What: Month Option List Render. Why: One option is needed per real month. How: This maps MON_FUL_ARR to one option per entry, keyed by its own zero-indexed monIndNum.
-
-
-				<option
-					key={ monIndNum }
-
-					value={ monIndNum + 1 }
-				>{ monNamStr }</option> // What: Month Option Element. Why: One option is needed per real month. How: This renders monNamStr, valued by its own monIndNum plus 1, the 1-indexed month number.
-
-
-			))}
-
-
-		</select>
-
-
-	);
-
-
-}
-
-// #endregion MonSelCom
-
-
-
-type NecProTyp = { dowValNum : number, onPatChaFun : ( patValObj : CadFieTyp ) => void, ordValNum : number }; // What: Nth-Select-Component Props Type. Why: The pair shows the rule's occurrence and weekday and hands back each change as a patch. How: This types NthSelCom's props.
-
-// #region NthSelCom
-
-/**
- * NthSelCom = Nth Select Component
- *
- * @summary
- * Draws the nth-weekday rule's two selects, which occurrence (1st through
- * 5th) and which weekday, as siblings in whatever row holds them, for the
- * monthly and yearly subsections alike.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param props.dowValNum   - Day-Of-Week Value Number: The rule's weekday
- *                            index.
- * @param props.onPatChaFun - On Patch Change Function: {@link setPatFun}
- * @param props.ordValNum   - Ordinal Value Number: The rule's occurrence.
- *
- * @returns The ordinal and weekday selects.
- *
- * @example
- * ```tsx
- * NthSelCom({ dowValNum, onPatChaFun, ordValNum }) // => <NthSelCom />
- * ```
- *
-*/
-
-function NthSelCom ( { dowValNum, onPatChaFun, ordValNum } : NecProTyp ) : React.JSX.Element {
-
-
-	return (
-
-
-		<>{ /* What: Nth Selects Fragment. Why: The two selects sit in their caller's own row, beside its other words and selects. How: This groups them without a wrapper of its own. */ }
-
-
-			<select
-				className={ cssModObj.ancPicSel }
-
-				value={ ordValNum }
-
-				aria-label='Week of the month'
-
-				onChange={ ( chaEveObj ) => onPatChaFun( { nthOrdinal : parseInt( chaEveObj.target.value ) } ) }
-			>{ /* What: Anchor Pick Select Element. Why: This is the actual control for choosing which occurrence (1st through 5th) of the weekday to target. How: This commits the chosen ordinal straight through onPatChaFun. */ }
-
-
-				{ [ 1, 2, 3, 4, 5 ].map( ( ordOptNum ) => ( // What: Ordinal Option List Render. Why: One option is needed per possible occurrence, 1st through 5th. How: This maps the fixed [1..5] array to one option per entry, keyed by its own ordOptNum.
-
-
-					<option
-						key={ ordOptNum }
-
-						value={ ordOptNum }
-					>{ ordSufFun( ordOptNum ) }</option> // What: Ordinal Option Element. Why: One option is needed per possible occurrence, 1st through 5th. How: This renders ordSufFun's own suffixed label, valued by ordOptNum.
-
-
-				))}
-
-
-			</select>
-
-
-
-			<DowSelCom
-				value={ dowValNum }
-
-				ariLabStr='Weekday'
-
-				onChange={ ( newDowNum ) => onPatChaFun( { nthWeekday : newDowNum } ) }
-			/>{ /* What: Day-Of-Week Select Component. Why: This is the actual control for choosing which weekday to target. How: This commits the chosen weekday's own index straight through onPatChaFun. */ }
-
-
-		</>
-
-
-	);
-
-
-}
-
-// #endregion NthSelCom
-
-
-
 type CccProTyp = { onChange : ( patValObj : CadFieTyp ) => void, value : CadFieTyp | null | undefined }; // What: Cadence-Control-Component Props Type. Why: The editor shows a picker's cadence fields and hands each change back as a patch. How: This types CadConCom's props.
 
 // #region CadConCom
@@ -683,6 +464,8 @@ function CadConCom ( { onChange, value } : CccProTyp ) : React.JSX.Element {
 
 
 								<DowSelCom
+									className={ cssModObj.ancPicSel }
+
 									value={ norCadObj.anchorDow }
 
 									ariLabStr='Anchor weekday'
@@ -743,6 +526,8 @@ function CadConCom ( { onChange, value } : CccProTyp ) : React.JSX.Element {
 
 
 									<NthSelCom
+										className={ cssModObj.ancPicSel }
+
 										dowValNum={ norCadObj.nthWeekday }
 										ordValNum={ norCadObj.nthOrdinal }
 
@@ -831,6 +616,8 @@ function CadConCom ( { onChange, value } : CccProTyp ) : React.JSX.Element {
 
 
 									<NthSelCom
+										className={ cssModObj.ancPicSel }
+
 										dowValNum={ norCadObj.nthWeekday }
 										ordValNum={ norCadObj.nthOrdinal }
 
@@ -844,7 +631,12 @@ function CadConCom ( { onChange, value } : CccProTyp ) : React.JSX.Element {
 
 
 									<MonSelCom
+										className={ cssModObj.ancPicSel }
+
+										monNamArr={ MON_FUL_ARR }
 										value={ norCadObj.anchorMonth }
+
+										ariLabStr='Anchor month'
 
 										onChange={ ( monValNum ) => setPatFun( { anchorMonth : monValNum } ) }
 									/>{ /* What: Month Select Component. Why: This is the actual control for choosing the yearly anchor month. How: This commits the chosen month's own 1-indexed number straight through setPatFun. */ }
@@ -864,7 +656,12 @@ function CadConCom ( { onChange, value } : CccProTyp ) : React.JSX.Element {
 
 
 									<MonSelCom
+										className={ cssModObj.ancPicSel }
+
+										monNamArr={ MON_FUL_ARR }
 										value={ norCadObj.anchorMonth }
+
+										ariLabStr='Anchor month'
 
 										onChange={ ( monValNum ) => setPatFun( { anchorMonth : monValNum } ) }
 									/>{ /* What: Month Select Component. Why: This is the actual control for choosing the yearly anchor month. How: This commits the chosen month's own 1-indexed number straight through setPatFun. */ }

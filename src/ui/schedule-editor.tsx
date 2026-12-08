@@ -13,7 +13,9 @@ import { DAY_ABB_ARR  } from '../utils/date.ts';        // What: Day Abbreviatio
 import { DAY_FUL_ARR  } from '../utils/date.ts';        // What: Day Full Array. Why: The weekday select and the nth-weekday summaries name a weekday in full. How: This is mapped to one option per weekday and indexed by a weekday number.
 import { MON_ABB_ARR  } from '../utils/date.ts';        // What: Month Abbreviation Array. Why: The annual schedule's month selects need a short label per month. How: This is mapped to one option per month.
 import { MON_FUL_ARR  } from '../utils/date.ts';        // What: Month Full Array. Why: The annual schedule's live summary names its month in full. How: This is indexed by tasRcdObj.month minus 1.
+import { MonSelCom    } from './date-selects.tsx';      // What: Month Select Component. Why: Both annual date modes offer the shared target-month select. How: This is rendered once through monSelEle, with this editor's select class and abbreviated month names.
 import { nexDatFun    } from '../utils/date.ts';        // What: Next Date Function. Why: A reminder's next occurrence reads as a full prose date. How: This is called with the date and whether the year must always show.
+import { NthSelCom    } from './date-selects.tsx';      // What: Nth Select Component. Why: The monthly and annual Nth-weekday modes offer the shared occurrence and weekday selects. How: This is rendered once through nthSelEle, with this editor's select class.
 import { ordSufFun    } from '../utils/date.ts';        // What: Ordinal Suffix Function. Why: Monthly and yearly schedules read days as ordinals like 1st or 22nd. How: This is called with the day number.
 import { SegConCom    } from './segmented-control.tsx'; // What: Segment Control Component. Why: The schedule editor's own repeat choices use the shared segmented control. How: This is rendered once, as the Repeat kind picker.
 import { TAS_NAM_OBJ  } from '../core/tasks.ts';        // What: Tasks Namespace Object. Why: The editor's own summaries, visibility notes, and schedule defaults defer to the reminders engine instead of duplicating its logic. How: This namespace object is called throughout SchEdiCom and VisNotCom.
@@ -555,185 +557,6 @@ function FreFieCom ( { ancHinEle, ariLabStr, desIdeStr, intValNum, maxValStr, on
 
 
 
-type MecProTyp = { desIdeStr : string, onChange : ( monValNum : number ) => void, value : number }; // What: Month-Select-Component Props Type. Why: The month select shows the reminder's month, points at its note, and hands back the month chosen. How: This types MonSelCom's props.
-
-// #region MonSelCom
-
-/**
- * MonSelCom = Month Select Component
- *
- * @summary
- * Draws the annual schedule's target-month select, every month abbreviated
- * and valued by its 1-indexed number, shared by both annual date modes.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param props.desIdeStr - Describe Identifier String: {@link schNotStr}
- * @param props.onChange  - On Change: Called with the chosen month's 1-indexed
- *                          number.
- * @param props.value     - Value: The reminder's own month, read as January
- *                          when unset.
- *
- * @returns The month select.
- *
- * @example
- * ```tsx
- * MonSelCom({ desIdeStr, onChange, value }) // => <MonSelCom />
- * ```
- *
-*/
-
-function MonSelCom ( { desIdeStr, onChange, value } : MecProTyp ) : React.JSX.Element {
-
-
-	return (
-
-
-		<select
-			className={` ${ cssModObj.ancPicSel } `}
-
-			value={ value || 1 } // What: Month Value Fallback. Why: The select needs a month to show before one is set. How: This shows value, or January's 1 when it's missing or 0.
-
-			aria-describedby={ desIdeStr }
-			aria-label='Month'
-
-			onChange={ ( chaEveObj ) => onChange( parseInt( chaEveObj.target.value ) ) }
-		>{ /* What: Anchor Pick Select Element. Why: This is the target-month picker. How: This hands the chosen option's own 1-indexed value to onChange. */ }
-
-
-			{ MON_ABB_ARR.map( ( monNamStr, monIndNum ) => ( // What: Month Option List Render. Why: One option is needed per month. How: This maps MON_ABB_ARR to one option per entry, keyed by its own monNamStr and valued by its own monIndNum plus 1.
-
-
-				<option
-					key={ monNamStr }
-
-					value={ monIndNum + 1 }
-				>{ monNamStr }</option> // What: Month Option Element. Why: This is one choice in the select. How: This renders its own label, valued by its own value above.
-
-
-			))}
-
-
-		</select>
-
-
-	);
-
-
-}
-
-// #endregion MonSelCom
-
-
-
-type NlcProTyp = { desIdeStr : string, dowValNum : number, onPatTasFun : ( patValObj : Partial< TasRcdTyp > ) => void, ordValNum : number }; // What: Nth-Select-Component Props Type. Why: The pair shows the reminder's occurrence and weekday, points at its note, and hands back each change as a patch. How: This types NthSelCom's props.
-
-// #region NthSelCom
-
-/**
- * NthSelCom = Nth Select Component
- *
- * @summary
- * Draws the Nth-weekday mode's two selects, which occurrence (1st through
- * 5th) and which weekday, as siblings in whatever row holds them, for the
- * monthly and annual subsections alike. An unset occurrence reads as the
- * 1st and an unset weekday as Sunday.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param props.desIdeStr   - Describe Identifier String: {@link schNotStr}
- * @param props.dowValNum   - Day-Of-Week Value Number: The reminder's own
- *                            nthWeekday.
- * @param props.onPatTasFun - On Patch Task Function: Called with a patch
- *                            naming the changed field.
- * @param props.ordValNum   - Ordinal Value Number: The reminder's own
- *                            nthOrdinal.
- *
- * @returns The ordinal and weekday selects.
- *
- * @example
- * ```tsx
- * NthSelCom({ desIdeStr, dowValNum, onPatTasFun, ... }) // => <NthSelCom />
- * ```
- *
-*/
-
-function NthSelCom ( { desIdeStr, dowValNum, onPatTasFun, ordValNum } : NlcProTyp ) : React.JSX.Element {
-
-
-	return (
-
-
-		<>{ /* What: Nth Selects Fragment. Why: The two selects sit in their caller's own row, beside its other words and selects. How: This groups them without a wrapper of its own. */ }
-
-
-			<select
-				className={` ${ cssModObj.ancPicSel } `}
-
-				value={ ordValNum || 1 } // What: Ordinal Value Fallback. Why: The ordinal select needs a choice to show before one is set. How: This shows ordValNum, or 1 when it's missing or 0.
-
-				aria-describedby={ desIdeStr }
-				aria-label='Week of the month'
-
-				onChange={ ( chaEveObj ) => onPatTasFun( { nthOrdinal : parseInt( chaEveObj.target.value ) } ) }
-			>{ /* What: Anchor Pick Select Element. Why: This is the "1st through 5th" occurrence picker. How: This commits the chosen option's own numeric value as the reminder's new nthOrdinal. */ }
-
-
-				{ [ 1, 2, 3, 4, 5 ].map( ( nthOptNum ) => ( // What: Ordinal Option List Render. Why: One option is needed per occurrence, 1st through 5th. How: This maps a literal 1-5 array to one option per entry, keyed by its own nthOptNum, labeled with its ordinal suffix.
-
-
-					<option
-						key={ nthOptNum }
-
-						value={ nthOptNum }
-					>{ ordSufFun( nthOptNum ) }</option> // What: Ordinal Option Element. Why: This is one choice in the select. How: This renders its own label, valued by its own value above.
-
-
-				))}
-
-
-			</select>
-
-			<select
-				className={` ${ cssModObj.ancPicSel } `}
-
-				value={ dowValNum ?? 0 }
-
-				aria-describedby={ desIdeStr }
-				aria-label='Weekday'
-
-				onChange={ ( chaEveObj ) => onPatTasFun( { nthWeekday : parseInt( chaEveObj.target.value ) } ) }
-			>{ /* What: Anchor Pick Select Element. Why: This is the target-weekday picker for the Nth-weekday mode. How: This commits the chosen option's own numeric value as the reminder's new nthWeekday. */ }
-
-
-				{ DAY_FUL_ARR.map( ( dowNamStr, dowIndNum ) => ( // What: Weekday Option List Render. Why: One option is needed per weekday. How: This maps DAY_FUL_ARR to one option per entry, keyed by its own dowNamStr, valued by its own dowIndNum.
-
-
-					<option
-						key={ dowNamStr }
-
-						value={ dowIndNum }
-					>{ dowNamStr }</option> // What: Weekday Option Element. Why: This is one choice in the select. How: This renders its own label, valued by its own value above.
-
-
-				))}
-
-
-			</select>
-
-
-		</>
-
-
-	);
-
-
-}
-
-// #endregion NthSelCom
-
-
-
 type VncProTyp = { kinValStr : string, notIdeStr : string, staAppObj : StaAppTyp, tasRcdObj : TasRcdTyp }; // What: Visibility-Note-Component Props Type. Why: The note explains why a reminder won't show today, in one of two placements. How: This types VisNotCom's props.
 
 // #region VisNotCom
@@ -1064,8 +887,12 @@ function SchEdiCom ( { aniExtBoo = false, layVarStr, onPatTasFun, staAppObj, tas
 
 
 		<MonSelCom
-			value={ tasRcdObj.month }
+			className={` ${ cssModObj.ancPicSel } `}
 
+			monNamArr={ MON_ABB_ARR }
+			value={ tasRcdObj.month || 1 } // What: Month Value Fallback. Why: The select needs a month to show before one is set. How: This shows the reminder's month, or January's 1 when it's missing or 0.
+
+			ariLabStr='Month'
 			desIdeStr={ schNotStr }
 
 			onChange={ ( monValNum ) => onPatTasFun( { month : monValNum } ) }
@@ -1078,12 +905,14 @@ function SchEdiCom ( { aniExtBoo = false, layVarStr, onPatTasFun, staAppObj, tas
 
 
 		<NthSelCom
-			dowValNum={ tasRcdObj.nthWeekday }
-			ordValNum={ tasRcdObj.nthOrdinal }
+			className={` ${ cssModObj.ancPicSel } `}
+
+			dowValNum={ tasRcdObj.nthWeekday ?? 0 } // What: Weekday Value Fallback. Why: The weekday select needs a choice to show before one is set. How: This shows the reminder's nthWeekday, or Sunday's 0 when it's missing.
+			ordValNum={ tasRcdObj.nthOrdinal || 1 } // What: Ordinal Value Fallback. Why: The ordinal select needs a choice to show before one is set. How: This shows the reminder's nthOrdinal, or 1 when it's missing or 0.
 
 			desIdeStr={ schNotStr }
 
-			onPatTasFun={ onPatTasFun }
+			onPatChaFun={ onPatTasFun }
 		/> // What: Nth Select Component. Why: These are the occurrence and weekday pickers for the Nth-weekday mode. How: This renders both selects, committing each change through onPatTasFun.
 
 

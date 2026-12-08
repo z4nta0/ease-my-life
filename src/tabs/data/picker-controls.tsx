@@ -15,14 +15,17 @@ import { ColDisCom    } from '../../ui/collapse.tsx';        // What: Collapse D
 import { DAY_ABB_ARR  } from '../../utils/date.ts';          // What: Day Abbreviation Array. Why: The Days summary lists the chosen weekdays in short form. How: This is indexed by each daysOfWeek entry.
 import { DAY_FUL_ARR  } from '../../utils/date.ts';          // What: Day Full Array. Why: The weekday selects and the cadence summary name a weekday in full. How: This is mapped to one option per weekday and indexed by a weekday number.
 import { dimCouFun    } from '../../utils/date.ts';          // What: Days-In-Month Count Function. Why: The yearly day select needs the length of its anchor month, counting February as 29 days. How: This is called with a year and 1-based month.
+import { DowSelCom    } from '../../ui/date-selects.tsx';    // What: Day-Of-Week Select Component. Why: The weekly anchor day and the nth-weekday rules offer the shared weekday select. How: This is rendered once for the weekly anchor, with this editor's select class.
 import { durMilFun    } from '../../utils/rhythm.ts';        // What: Duration Millisecond Function. Why: Timers that wait on a CSS animation must end with it. How: This returns a duration step's length in milliseconds, matching the stylesheet's own --dur-* tokens.
 import { FilButCom    } from '../../ui/fill-button.tsx';     // What: Fill Button Component. Why: An ease-up or ease-down picker's Item Controls need a "Fill all" or "Refill all" control. How: This is rendered inside PicConCom's Item Controls group.
 import { IcoSvgCom    } from '../../ui/icon.tsx';            // What: Icon SVG Component. Why: PicConCom's own buttons and rows need recognizable glyphs. How: This is rendered throughout PicConCom.
 import { InfTipCom    } from '../../ui/info-tip.tsx';        // What: Info Tip Component. Why: A disabled control or a truncated label still needs to explain itself on demand. How: This wraps those controls throughout PicConCom.
 import { MON_ABB_ARR  } from '../../utils/date.ts';          // What: Month Abbreviation Array. Why: The yearly month selects need a short label per month. How: This is mapped to one option per month.
 import { MON_FUL_ARR  } from '../../utils/date.ts';          // What: Month Full Array. Why: The yearly cadence summary names its month in full. How: This is indexed by anchorMonth minus 1.
+import { MonSelCom    } from '../../ui/date-selects.tsx';    // What: Month Select Component. Why: Both yearly date modes offer the shared month select. How: This is rendered once in each, with this editor's select class and abbreviated month names.
 import { motEasFun    } from '../../utils/motion.ts';        // What: Motion Easing Function. Why: Element.animate curves should match the stylesheet. How: This reads a --mot-*-eas token as a CSS easing string.
 import { norGroFun    } from '../../core/pickers.ts';        // What: Normalize Group Function. Why: A newly-typed picker group needs the same tidy-casing rule picker names already use. How: This is called when committing PicConCom's own "New Group" inline input.
+import { NthSelCom    } from '../../ui/date-selects.tsx';    // What: Nth Select Component. Why: The monthly and yearly nth-weekday rules offer the shared occurrence and weekday selects. How: This is rendered once in each of those modes, with this editor's select class.
 import { ordSufFun    } from '../../utils/date.ts';          // What: Ordinal Suffix Function. Why: Schedule summaries read days as ordinals like 1st or 22nd. How: This is called with the day number.
 import { PIC_NAM_OBJ  } from '../../core/pickers.ts';        // What: Pickers Namespace Object. Why: The "Fill" and "Refill" summary counts items short of the shared full-charge ceiling when the picker has no threshold of its own. How: This reads PIC_NAM_OBJ.THR_VAL_NUM.
 import { redMotFun    } from '../../utils/motion.ts';        // What: Reduced Motion Function. Why: A user who prefers reduced motion shouldn't see the group pills glide. How: This is checked before the pill tween.
@@ -68,228 +71,6 @@ import type { PicRcdTyp } from '../../core/data-model.ts'; // What: Picker Recor
 
 
 // #region Components
-
-type DwcProTyp = { ariLabStr : string, onChange : ( dowValNum : number ) => void, value : number }; // What: Day-Of-Week-Select-Component Props Type. Why: Each weekday select names its own role and hands back the chosen weekday. How: This types DowSelCom's props.
-
-// #region DowSelCom
-
-/**
- * DowSelCom = Day-Of-Week Select Component
- *
- * @summary
- * Draws a cadence select of every weekday, named in full and valued by its
- * index from Sunday, for the weekly anchor day and the nth-weekday rules.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param props.ariLabStr - ARIA Label String: The select's accessible name.
- * @param props.onChange  - On Change: Called with the chosen weekday's index.
- * @param props.value     - Value: The current weekday's index.
- *
- * @returns The weekday select.
- *
- * @example
- * ```tsx
- * DowSelCom({ ariLabStr, onChange, value }) // => <DowSelCom />
- * ```
- *
-*/
-
-function DowSelCom ( { ariLabStr, onChange, value } : DwcProTyp ) : React.JSX.Element {
-
-
-	return (
-
-
-		<select
-			className={ cssModObj.cadOptSel }
-
-			value={ value }
-
-			aria-label={ ariLabStr }
-
-			onChange={ ( chaEveObj ) => onChange( parseInt( chaEveObj.target.value ) ) }
-		>{ /* What: Cadence Option Select Element. Why: This is the actual control for choosing a weekday. How: This hands the chosen weekday's own index to onChange. */ }
-
-
-			{ DAY_FUL_ARR.map( ( dayNamStr, dayIndNum ) => ( // What: Weekday Option List Render. Why: One option is needed per real weekday. How: This maps DAY_FUL_ARR to one option per entry, keyed by its own dayIndNum.
-
-
-				<option
-					key={ dayIndNum }
-
-					value={ dayIndNum }
-				>{ dayNamStr }</option> // What: Weekday Option Element. Why: Each weekday needs its own selectable option. How: This renders dayNamStr, valued by its weekday index.
-
-
-			))}
-
-
-		</select>
-
-
-	);
-
-
-}
-
-// #endregion DowSelCom
-
-
-
-type MlcProTyp = { onChange : ( monValNum : number ) => void, value : number }; // What: Month-Select-Component Props Type. Why: The month select shows the anchor month and hands back the one chosen. How: This types MonSelCom's props.
-
-// #region MonSelCom
-
-/**
- * MonSelCom = Month Select Component
- *
- * @summary
- * Draws the yearly cadence's anchor month select, every month abbreviated
- * and valued by its 1-based number, shared by both yearly date modes.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param props.onChange - On Change: Called with the chosen month's 1-based
- *                         number.
- * @param props.value    - Value: The current anchor month's 1-based number.
- *
- * @returns The month select.
- *
- * @example
- * ```tsx
- * MonSelCom({ onChange, value }) // => <MonSelCom />
- * ```
- *
-*/
-
-function MonSelCom ( { onChange, value } : MlcProTyp ) : React.JSX.Element {
-
-
-	return (
-
-
-		<select
-			className={ cssModObj.cadOptSel }
-
-			value={ value }
-
-			aria-label='Anchor month'
-
-			onChange={ ( chaEveObj ) => onChange( parseInt( chaEveObj.target.value ) ) }
-		>{ /* What: Cadence Option Select Element. Why: A yearly cadence needs its own target month. How: This hands the chosen 1-based month number to onChange. */ }
-
-
-			{ MON_ABB_ARR.map( ( monNamStr, monIndNum ) => ( // What: Month Option List Render. Why: One option is needed per real month. How: This maps MON_ABB_ARR to one option per entry, keyed by its own monIndNum.
-
-
-				<option
-					key={ monIndNum }
-
-					value={ monIndNum + 1 }
-				>{ monNamStr }</option> // What: Month Option Element. Why: Each month needs its own selectable option. How: This renders monNamStr, valued by its 1-based month number.
-
-
-			))}
-
-
-		</select>
-
-
-	);
-
-
-}
-
-// #endregion MonSelCom
-
-
-
-type NtcProTyp = { dowValNum : number, onPatPicFun : ( patPicObj : Partial< PicForTyp > ) => void, ordValNum : number }; // What: Nth-Select-Component Props Type. Why: The pair shows the rule's occurrence and weekday and hands back each change as a patch. How: This types NthSelCom's props.
-
-// #region NthSelCom
-
-/**
- * NthSelCom = Nth Select Component
- *
- * @summary
- * Draws an nth-weekday cadence's two selects, which occurrence (1st through
- * 5th) and which weekday, as true siblings with no wrapper of their own,
- * for the monthly and yearly cadences alike.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param props.dowValNum   - Day-Of-Week Value Number: The rule's weekday
- *                            index.
- * @param props.onPatPicFun - On Patch Picker Function: {@link patPicFun}
- * @param props.ordValNum   - Ordinal Value Number: The rule's occurrence.
- *
- * @returns The ordinal and weekday selects.
- *
- * @example
- * ```tsx
- * NthSelCom({ dowValNum, onPatPicFun, ordValNum }) // => <NthSelCom />
- * ```
- *
-*/
-
-function NthSelCom ( { dowValNum, onPatPicFun, ordValNum } : NtcProTyp ) : React.JSX.Element {
-
-
-	return (
-
-
-		<>{ /* What: Nth Selects Fragment. Why: The week-of-month and weekday selects are true siblings with no shared wrapper of their own. How: This groups both selects without adding an extra DOM node. */ }
-
-
-			<select
-				className={ cssModObj.cadOptSel }
-
-				value={ ordValNum }
-
-				aria-label='Week of the month'
-
-				onChange={ ( chaEveObj ) => onPatPicFun( { nthOrdinal : parseInt( chaEveObj.target.value ) } ) }
-			>{ /* What: Cadence Option Select Element. Why: An nth-weekday cadence needs its own occurrence, 1st through 5th. How: This commits the chosen number as the draft's nthOrdinal. */ }
-
-
-				{ [ 1, 2, 3, 4, 5 ].map( ( ordOptNum ) => ( // What: Ordinal Option List Render. Why: One option is needed per possible occurrence, 1st through 5th. How: This maps the fixed [1..5] array to one option per entry, keyed by its own ordOptNum.
-
-
-					<option
-						key={ ordOptNum }
-
-						value={ ordOptNum }
-					>{ CAD_NAM_OBJ.sumCadFun( { anchorDom : ordOptNum, cadence : 'monthly' } ).split( '· ' )[ 1 ] }</option> // What: Ordinal Option Element. Why: Each week-of-month ordinal needs its own selectable option. How: This reuses sumCadFun to spell the ordinal, e.g. "2nd".
-
-
-				))}
-
-
-			</select>
-
-
-
-			<DowSelCom
-				value={ dowValNum }
-
-				ariLabStr='Weekday'
-
-				onChange={ ( newDowNum ) => onPatPicFun( { nthWeekday : newDowNum } ) }
-			/>{ /* What: Day-Of-Week Select Component. Why: An nth-weekday cadence also needs its own target weekday. How: This commits the chosen index as the draft's nthWeekday. */ }
-
-
-		</>
-
-
-	);
-
-
-}
-
-// #endregion NthSelCom
-
-
 
 type PccProTyp = { actStoObj : ActStoTyp, allGroArr : string[], conIteArr? : ConRcdTyp[], hasNewBoo? : boolean, incDaiBoo : boolean, isaNewBoo? : boolean, iteSecBoo? : boolean, onCanNewFun : () => void, onColConFun : () => void, onOpeSecFun? : () => void, onPatNewFun? : ( patPicObj : Partial< PicForTyp > ) => void, onReqDelFun? : () => void, onSavNewFun : ( draPicObj : PicForTyp, filAllBoo : boolean ) => void, picDatObj : PicRcdTyp, picIteArr : IteRcdTyp[] }; // What: Picker-Controls-Component Props Type. Why: A picker's Controls body edits one picker, real or a brand-new draft, and hands a draft's changes, save, and cancel to its card. How: This types PicConCom's props.
 
@@ -1535,6 +1316,8 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 									<DowSelCom
+										className={ cssModObj.cadOptSel }
+
 										value={ draPicObj.anchorDow ?? 0 }
 
 										ariLabStr='Anchor weekday'
@@ -1577,10 +1360,12 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 									<NthSelCom
+										className={ cssModObj.cadOptSel }
+
 										dowValNum={ draPicObj.nthWeekday ?? 0 }
 										ordValNum={ draPicObj.nthOrdinal ?? 1 }
 
-										onPatPicFun={ patPicFun }
+										onPatChaFun={ patPicFun }
 									/> // What: Nth Select Component. Why: An nth-weekday monthly cadence needs its own ordinal and target weekday. How: This renders both selects, committing each change through patPicFun.
 
 
@@ -1625,16 +1410,23 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 										<NthSelCom
+											className={ cssModObj.cadOptSel }
+
 											dowValNum={ draPicObj.nthWeekday ?? 0 }
 											ordValNum={ draPicObj.nthOrdinal ?? 1 }
 
-											onPatPicFun={ patPicFun }
+											onPatChaFun={ patPicFun }
 										/>{ /* What: Nth Select Component. Why: An nth-weekday yearly cadence needs its own ordinal and target weekday. How: This renders both selects, committing each change through patPicFun. */ }
 
 
 
 										<MonSelCom
+											className={ cssModObj.cadOptSel }
+
+											monNamArr={ MON_ABB_ARR }
 											value={ draPicObj.anchorMonth ?? 1 }
+
+											ariLabStr='Anchor month'
 
 											onChange={ ( monValNum ) => patPicFun( { anchorMonth : monValNum } ) }
 										/>{ /* What: Month Select Component. Why: A yearly cadence needs its own target month. How: This commits the chosen 1-based month number as draPicObj.anchorMonth. */ }
@@ -1650,7 +1442,12 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 										<MonSelCom
+											className={ cssModObj.cadOptSel }
+
+											monNamArr={ MON_ABB_ARR }
 											value={ draPicObj.anchorMonth ?? 1 }
+
+											ariLabStr='Anchor month'
 
 											onChange={ ( monValNum ) => patPicFun( { anchorMonth : monValNum } ) }
 										/>{ /* What: Month Select Component. Why: A yearly cadence needs its own target month. How: This commits the chosen 1-based month number as draPicObj.anchorMonth. */ }
