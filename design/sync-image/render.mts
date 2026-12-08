@@ -17,7 +17,7 @@ import { renCarFun     } from '../render-kit.mts'; // What: Render Card Function
  * Renders card.html, the Ease My Life Sync product image for Polar's
  * checkout, to sync-image.png beside it: a 1,200px square drawn from the
  * app's own fonts, colors, and swoosh mark. Run it from the repo root with
- * `npx tsx design/sync-image/render.mts` after changing the card.
+ * `node design/sync-image/render.mts` after changing the card.
  *
  * Sections:
  *  - Constants

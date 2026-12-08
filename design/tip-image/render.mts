@@ -17,7 +17,7 @@ import { renCarFun     } from '../render-kit.mts'; // What: Render Card Function
  * Renders card.html, the "Buy Me a Coffee" image for the Ko-fi page, to
  * tip-image.png beside it: a 1,200px square drawn from the app's own fonts,
  * colors, and swoosh mark. Run it from the repo root with
- * `npx tsx design/tip-image/render.mts` after changing the card.
+ * `node design/tip-image/render.mts` after changing the card.
  *
  * Sections:
  *  - Constants
