@@ -125,7 +125,7 @@
 
 }
 
-.carMetDiv { /* What: Card Meta Div. Why: The picker's name sits above the slot's value like a real card's meta line. How: This sets it in small, spaced, muted mono capitals. */
+.carMetDiv { /* What: Card Meta Div. Why: The picker's name sits above the slot's value like a real card's meta line. How: This sets it in small, spaced, muted mono capitals, and eases its fade as its slot's pending state changes. */
 
 
 	align-items    : center;
@@ -136,6 +136,7 @@
 	gap            : var( --spa-hor-m03 ); /* Spacing Horizontal Base Minus 3 ~= 6.268px */
 	letter-spacing : 0.04em;
 	text-transform : uppercase;
+	transition     : opacity var( --dur-tra-bas ) var( --mot-sta-eas ); /* Duration Transition Base ~= 157.8ms, Motion Standard Easing = ease */
 
 
 }
@@ -146,17 +147,31 @@
 
 
 }
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Card Meta Div. Why: Someone who asked for less motion shouldn't see the text fade. How: This applies only when the reduced-motion preference is set. */
+
+
+	.carMetDiv { /* What: Still Card Meta Div. Why: The fade should switch at once. How: This turns its transition off. */
+
+
+		transition : none;
+
+
+	}
+
+
+}
 
 
 /* #region carNamDiv */
 
-.carNamDiv { /* What: Card Name Div. Why: The slot's waiting dots, reel, or settled name sit where a real card's item name goes. How: This sets the row in the same large medium-weight text. */
+.carNamDiv { /* What: Card Name Div. Why: The slot's waiting dots, reel, or settled name sit where a real card's item name goes. How: This sets the row in the same large medium-weight text, and eases its fade as its slot's pending state changes. */
 
 
 	font-size      : var( --fon-siz-p02 ); /* Font Size Base Plus 2 ~= 19.304px */
 	font-weight    : 500;
 	letter-spacing : -0.01em;
 	text-wrap      : pretty;
+	transition     : opacity var( --dur-tra-bas ) var( --mot-sta-eas ); /* Duration Transition Base ~= 157.8ms, Motion Standard Easing = ease */
 
 
 }
@@ -164,6 +179,19 @@
 
 
 	opacity : var( --cdn-pow-002-rec ); /* Core-Design-Number to the Power of 2 Reciprocal ~= 0.570 */
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Card Name Div. Why: Someone who asked for less motion shouldn't see the text fade. How: This applies only when the reduced-motion preference is set. */
+
+
+	.carNamDiv { /* What: Still Card Name Div. Why: The fade should switch at once. How: This turns its transition off. */
+
+
+		transition : none;
+
+
+	}
 
 
 }

@@ -852,6 +852,74 @@ const REA_STA_ARR : StaRcdTyp[] = [ // What: Reachable State Array. Why: A pop-u
 
 
 
+// #region REG_STA_ARR
+
+/**
+ * REG_STA_ARR = Regeneration State Array
+ *
+ * @summary
+ * The state only the feedback suite visits: Today partway through a
+ * regeneration, with the page's longer timers held so the loader cards that
+ * wait their turn stay on the page. A regeneration is a passing moment rather
+ * than a look a visitor can stay on, so the accessibility suites leave it
+ * out. The row shares the {@link StaRcdTyp} shape the shared states use.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+*/
+
+const REG_STA_ARR : StaRcdTyp[] = [ // What: Regeneration State Array. Why: The loader cards' pending look exists only while a list regenerates. How: This holds the one state that stops partway through.
+
+
+	{ // What: Regenerating Desktop State. Why: A regenerating list shows loader cards that wait pending, a look no other state holds. How: This opens Today at 1,280px and regenerates the list with its longer timers held, so a pending card stays.
+
+
+		fixBoo : true,
+		heiNum : 800,
+		ideStr : 'regenerating-desktop',
+		tabStr : 'today',
+		widNum : 1280,
+
+		actFun : async ( curPagObj ) => { // What: Regenerating Desktop Action Function. Why: The state shows the cascade stopped with cards still pending. How: This holds the page's longer timers, confirms "Regenerate", and waits for a pending loader card.
+
+
+			await curPagObj.locator( '[data-element-name-hook~="genLisBut"]' ).click(); // What: Regenerate Open Call. Why: "Regenerate" asks to confirm first. How: This opens the confirm.
+
+
+			await curPagObj.evaluate( () => { // What: Cascade Hold Call. Why: The cascade steps through its slots on timers, and a held cascade keeps the later slots pending while the checks read. The cascade is also skipped under reduced motion, so the script's own check of that setting has to answer no, while the stylesheet's reduced-motion rules still apply. How: This replaces setTimeout and setInterval with ones that never fire a wait longer than 50ms, apart from the 450ms scroll wait before the cascade, and makes the script's reduced-motion query read false.
+
+
+				const oriInvFun = window.setInterval;               // What: Original Interval Function. Why: Short repeats must still run. How: This keeps the real setInterval.
+				const oriTimFun = window.setTimeout;               // What: Original Timer Function. Why: Short waits, such as an animation's own, must still run. How: This keeps the real setTimeout.
+				const oriMedFun = window.matchMedia.bind( window ); // What: Original Media Function. Why: Every other media query must keep answering for real. How: This keeps the real matchMedia.
+
+
+				window.setTimeout = ( ( curFun : TimerHandler, delNum? : number, ...argArr : unknown[] ) => ( delNum ?? 0 ) > 50 && delNum !== 450 ? 0 : oriTimFun( curFun, delNum, ...argArr ) ) as typeof window.setTimeout; // What: Timer Hold Assignment. Why: A cascade step waits longer than 50ms, so it never moves on. How: This returns a dead timer ID for a longer wait, except the 450ms scroll wait, and the real timer otherwise. // What: Type Assertion Note. Why: The replacement keeps setTimeout's call shape but not its overload types. How: The as lets it stand in for the original.
+
+				window.setInterval = ( ( curFun : TimerHandler, delNum? : number, ...argArr : unknown[] ) => ( delNum ?? 0 ) > 50 ? 0 : oriInvFun( curFun, delNum, ...argArr ) ) as typeof window.setInterval; // What: Interval Hold Assignment. Why: A loader card's reel swaps its name every 90ms, which would keep the page animating and never settle. How: This returns a dead timer ID for a repeat longer than 50ms and the real one otherwise. // What: Type Assertion Note. Why: The replacement keeps setInterval's call shape but not its overload types. How: The as lets it stand in for the original.
+
+				window.matchMedia = ( ( curQueStr : string ) => curQueStr === '(prefers-reduced-motion: reduce)' ? { addEventListener : () => undefined, matches : false, media : curQueStr, removeEventListener : () => undefined } : oriMedFun( curQueStr ) ) as typeof window.matchMedia; // What: Reduced Motion Query Assignment. Why: The cascade only runs when the script finds motion allowed. How: This answers that one query with no match and passes every other query through. // What: Type Assertion Note. Why: The stand-in has only the parts the app reads. How: The as lets it stand in for the real MediaQueryList function.
+
+
+			} );
+
+
+			await curPagObj.locator( '[data-element-name-hook~="genConBut"]' ).click(); // What: Regenerate Confirm Call. Why: The cascade starts once confirmed. How: This clicks "Continue".
+
+			await curPagObj.locator( '[data-slot-pending-active]' ).first().waitFor(); // What: Pending Card Wait. Why: The state holds a card that has not had its turn. How: This waits for one.
+
+
+		}
+
+	}
+
+
+];
+
+// #endregion REG_STA_ARR
+
+
+
 // #region STA_RCD_ARR
 
 /**
@@ -1103,7 +1171,7 @@ async function opeStaFun ( curPagObj : Page, staRcdObj : StaRcdTyp ) : Promise< 
 
 // #region Exports
 
-export { ALL_STA_ARR, EXT_STA_ARR, LEG_PAT_ARR, opeLegFun, opeStaFun, REA_STA_ARR, STA_RCD_ARR }; // What: Named Exports. Why: These are the shared states, the reachable ones, the legal pages' addresses, and the state opener. How: This exports the state lists, the legal paths, and the opener by name.
+export { ALL_STA_ARR, EXT_STA_ARR, LEG_PAT_ARR, opeLegFun, opeStaFun, REA_STA_ARR, REG_STA_ARR, STA_RCD_ARR }; // What: Named Exports. Why: These are the shared states, the reachable ones, the regeneration one, the legal pages' addresses, and the state opener. How: This exports the state lists, the legal paths, and the opener by name.
 
 // #endregion Exports
 
