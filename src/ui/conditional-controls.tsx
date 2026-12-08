@@ -7,14 +7,15 @@ import cssModObj from './conditional-controls.module.css'; // What: CSS Module O
 import React     from 'react';                             // What: React. Why: This file's components use React's own APIs and types. How: This is used directly (React.useId, for one).
 
 
-import { BooResCom   } from './boost-reset.tsx';       // What: Boost Reset Component. Why: The dynamic mode's own accrued miss-boost needs a display plus a manual reset control. How: This is rendered in the dynamic-mode Boost row below.
-import { ColDisCom   } from './collapse.tsx';          // What: Collapse Disclosure Component. Why: The mode hints and the per-mode settings blocks need to animate open and closed as the selected mode changes. How: This wraps each mode's hint text and each per-mode settings block in this file.
-import { CON_NAM_OBJ } from '../core/conditionals.ts'; // What: Conditionals Namespace Object. Why: The odds stepper and a brand-new draft fall back to the shared default odds. How: This reads CON_NAM_OBJ.DEF_ODD_NUM.
-import { FilButCom   } from './fill-button.tsx';       // What: Fill Button Component. Why: The ease-up and ease-down modes both need a manual full-charge control. How: This is rendered in FilRowCom below, once per direction.
-import { norConFun   } from '../core/pickers.ts';      // What: Normalize Conditional Function. Why: A typed conditional name needs the same tidy-casing rule pickers themselves already use. How: This is called on the name field's own blur and inside conDraFun below.
-import { NumSteCom   } from './number-stepper.tsx';    // What: Number Stepper Component. Why: The ease-up and ease-down modes both need a plain increment/decrement control for their own "Soonest"/"Latest" day counts. How: This is rendered in BouRowCom below, once per bound.
-import { PIC_NAM_OBJ } from '../core/pickers.ts';      // What: Pickers Namespace Object. Why: The ease steppers show a drift range as days and write typed days back as drift values, against the shared full-charge ceiling. How: This is called for its drift and day conversions, and read for its shared defaults, such as THR_VAL_NUM.
-import { SED_NAM_OBJ } from '../state/seed.ts';        // What: Seed Namespace Object. Why: The mode radio below offers the modes and labels defined in the seed data. How: This is walked (MOD_DEF_OBJ) via Object.entries to render one radio option per mode.
+import { BooResCom    } from './boost-reset.tsx';       // What: Boost Reset Component. Why: The dynamic mode's own accrued miss-boost needs a display plus a manual reset control. How: This is rendered in the dynamic-mode Boost row below.
+import { ColDisCom    } from './collapse.tsx';          // What: Collapse Disclosure Component. Why: The mode hints and the per-mode settings blocks need to animate open and closed as the selected mode changes. How: This wraps each mode's hint text and each per-mode settings block in this file.
+import { CON_NAM_OBJ  } from '../core/conditionals.ts'; // What: Conditionals Namespace Object. Why: The odds stepper and a brand-new draft fall back to the shared default odds. How: This reads CON_NAM_OBJ.DEF_ODD_NUM.
+import { FilButCom    } from './fill-button.tsx';       // What: Fill Button Component. Why: The ease-up and ease-down modes both need a manual full-charge control. How: This is rendered in FilRowCom below, once per direction.
+import { norConFun    } from '../core/pickers.ts';      // What: Normalize Conditional Function. Why: A typed conditional name needs the same tidy-casing rule pickers themselves already use. How: This is called on the name field's own blur and inside conDraFun below.
+import { NumSteCom    } from './number-stepper.tsx';    // What: Number Stepper Component. Why: The ease-up and ease-down modes both need a plain increment/decrement control for their own "Soonest"/"Latest" day counts. How: This is rendered in BouRowCom below, once per bound.
+import { PIC_NAM_OBJ  } from '../core/pickers.ts';      // What: Pickers Namespace Object. Why: The ease steppers show a drift range as days and write typed days back as drift values, against the shared full-charge ceiling. How: This is called for its drift and day conversions, and read for its shared defaults, such as THR_VAL_NUM.
+import { SED_NAM_OBJ  } from '../state/seed.ts';        // What: Seed Namespace Object. Why: The mode radio below offers the modes and labels defined in the seed data. How: This is walked (MOD_DEF_OBJ) via Object.entries to render one radio option per mode.
+import { useLeaMouFun } from './leave-mount.ts';        // What: Use Leave Mount Function. Why: The form's name error keeps its last message mounted while it fades out. How: This is called once in CodConCom to hold namErrStr through the leave.
 
 
 import type { ConRcdTyp } from '../core/data-model.ts'; // What: Conditional Record Type. Why: The editor builds and edits a conditional draft. How: This types conDraFun's draft and CocProTyp's draft and patches.
@@ -391,6 +392,8 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 	const lowButRef = React.useRef< HTMLButtonElement | null >( null ); // What: Lower Button Reference. Why: The odds stepper's raise button disables itself at the ceiling, so focus needs this other button to move to. How: This is attached to the "Lower odds" button below.
 	const raiButRef = React.useRef< HTMLButtonElement | null >( null ); // What: Raise Button Reference. Why: The odds stepper's lower button disables itself at the floor, so focus needs this other button to move to. How: This is attached to the "Raise odds" button below.
 
+	const namLeaObj = useLeaMouFun( namErrStr ?? null ); // What: Name Leave Object. Why: The name error must stay mounted through its fade out after the error clears. How: This keeps the last namErrStr in the paragraph until the leave animation ends, or null when none was shown.
+
 	const insIdeStr = React.useId(); // What: Instance Identifier String. Why: This component is reused in more than one place at once (see the file header comment), so its own field IDs and the mode radio's own name must never collide across instances. How: This calls React.useId() once per mount, appended to every ID/name below.
 
 
@@ -537,8 +540,12 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 
 						className={ cssModObj.forErrPar }
 
+						data-error-leave-active={ namLeaObj.cloBoo || undefined }
+
 						role='alert'
-					>{ namErrStr }</p>{ /* What: Form Error Paragraph Element. Why: A colliding or otherwise invalid typed name needs a visible reason why, and an alert region has to be in the page, empty, from the first render to be announced when its message arrives. How: This renders the caller-supplied namErrStr message, and sits out of the layout while empty. The name input describes itself through it. */ }
+
+						onAnimationEnd={ namLeaObj.onLeaEndFun }
+					>{ namLeaObj.valAny }</p>{ /* What: Form Error Paragraph Element. Why: A colliding or otherwise invalid typed name needs a visible reason why, and an alert region has to be in the page, empty, from the first render to be announced when its message arrives. How: This renders the message from namLeaObj, which holds the last caller-supplied namErrStr through its fade out, and sits out of the layout while empty. The name input describes itself through it. */ }
 
 
 				</div>
