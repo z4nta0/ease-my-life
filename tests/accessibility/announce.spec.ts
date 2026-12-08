@@ -3,16 +3,17 @@
 
 // #region Imports
 
-import { addRemFun } from '../support/app.ts'; // What: Add Reminder Function. Why: The reminder results need a reminder added through the real form. How: This opens the quick-add form, types the name, and saves it.
-import { conDelFun } from '../support/app.ts'; // What: Confirm Delete Function. Why: Each delete is confirmed from the keyboard through the footer's button and the confirm's own. How: This focuses and presses each in turn.
-import { expect    } from '@playwright/test';  // What: Expect. Why: Each check passes only when the result is announced and focus lands where it should. How: This asserts on what each check reads.
-import { opeCarFun } from '../support/app.ts'; // What: Open Card Function. Why: A closed Data card hides the rows each result needs. How: This opens the card's header when it reads closed.
-import { opeDisFun } from '../support/app.ts'; // What: Open Disclosure Function. Why: A closed Data section hides the rows each result needs. How: This presses the button when it reads closed.
-import { opeFixFun } from '../support/app.ts'; // What: Open Fixture Function. Why: The Settings tab needs the app loaded with data. How: This loads the backup and opens the app.
-import { selTabFun } from '../support/app.ts'; // What: Select Tab Function. Why: Each form lives on its own tab. How: This switches to it.
-import { senFilFun } from '../support/app.ts'; // What: Send Filled Function. Why: The failed, sent, and copied checks send the form with the server's answer faked. How: This fills the open form, fakes the answer, and presses "Send".
-import { subHolFun } from '../support/app.ts'; // What: Submit Holiday Function. Why: The holiday result needs a holiday added through the real form. How: This fills the form and presses "Add".
-import { test      } from '@playwright/test';  // What: Test. Why: Each check is its own test. How: This declares them.
+import { addRemFun } from '../support/app.ts';    // What: Add Reminder Function. Why: The reminder results need a reminder added through the real form. How: This opens the quick-add form, types the name, and saves it.
+import { conDelFun } from '../support/app.ts';    // What: Confirm Delete Function. Why: Each delete is confirmed from the keyboard through the footer's button and the confirm's own. How: This focuses and presses each in turn.
+import { expect    } from '@playwright/test';     // What: Expect. Why: Each check passes only when the result is announced and focus lands where it should. How: This asserts on what each check reads.
+import { opeCarFun } from '../support/app.ts';    // What: Open Card Function. Why: A closed Data card hides the rows each result needs. How: This opens the card's header when it reads closed.
+import { opeDisFun } from '../support/app.ts';    // What: Open Disclosure Function. Why: A closed Data section hides the rows each result needs. How: This presses the button when it reads closed.
+import { opeFixFun } from '../support/app.ts';    // What: Open Fixture Function. Why: The Settings tab needs the app loaded with data. How: This loads the backup and opens the app.
+import { opeImpFun } from '../support/states.ts'; // What: Open Import Function. Why: The import results need the confirm row open and settled. How: This exports the backup, chooses it on the import row, and waits for the confirm button to hold focus.
+import { selTabFun } from '../support/app.ts';    // What: Select Tab Function. Why: Each form lives on its own tab. How: This switches to it.
+import { senFilFun } from '../support/app.ts';    // What: Send Filled Function. Why: The failed, sent, and copied checks send the form with the server's answer faked. How: This fills the open form, fakes the answer, and presses "Send".
+import { subHolFun } from '../support/app.ts';    // What: Submit Holiday Function. Why: The holiday result needs a holiday added through the real form. How: This fills the form and presses "Add".
+import { test      } from '@playwright/test';     // What: Test. Why: Each check is its own test. How: This declares them.
 
 
 import type { Page } from '@playwright/test'; // What: Page. Why: The helpers drive a Playwright page. How: This types their page parameter.
@@ -452,6 +453,62 @@ test( 'a saved Data tab conditional is announced through the shared live region'
 
 } );
 
+test( 'a saved Data tab picker Controls is announced through the shared live region', async ( { page : curPagObj } ) => { // What: Picker Controls Saved Test. Why: "Save" closes Controls with the focused button, so the result has to be announced. How: This opens the first picker card's Controls and presses its "Save", then checks the shared region.
+
+
+	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The Data tab needs the app loaded with data. How: This loads the backup and opens the app.
+
+	await selTabFun( curPagObj, 'data' ); // What: Data Tab Call. Why: The pickers live there. How: This switches to the tab.
+
+	const picLoc = curPagObj.locator( '[data-element-name-hook~="datCatSec"][data-picker-row-identifier]' ).first(); // What: Picker Locator. Why: Every step works inside one picker's own card. How: This finds the first picker card.
+
+
+	await opeCarFun( picLoc ); // What: Card Open Call. Why: The card's disclosures sit inside it once it's open. How: This opens it when closed.
+
+	await opeDisFun( picLoc.locator( '[data-element-name-hook~="catTogBut"]' ).nth( 0 ) ); // What: Controls Open Call. Why: The "Save" lives in Controls. How: This opens the first disclosure, Controls, when it reads closed.
+
+
+
+	await picLoc.locator( '[data-element-name-hook~="picFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Save' } ).click(); // What: Save Click Call. Why: This is the commit under test. How: This presses the footer's "Save".
+
+	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Picker saved.' ); // What: Saved Announcement Assertion. Why: A screen-reader user must hear the save worked. How: This checks the shared region holds the note.
+
+
+} );
+
+
+
+test( 'a saved Data tab item is announced through the shared live region', async ( { page : curPagObj } ) => { // What: Item Saved Test. Why: "Save" closes the row with the focused button, so the result has to be announced. How: This opens the first picker card's first item row and presses its "Save", then checks the shared region.
+
+
+	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The Data tab needs the app loaded with data. How: This loads the backup and opens the app.
+
+	await selTabFun( curPagObj, 'data' ); // What: Data Tab Call. Why: The Items live there. How: This switches to the tab.
+
+	const picLoc = curPagObj.locator( '[data-element-name-hook~="datCatSec"][data-picker-row-identifier]' ).first(); // What: Picker Locator. Why: Every step works inside one picker's own card. How: This finds the first picker card.
+
+
+	await opeCarFun( picLoc ); // What: Card Open Call. Why: The card's disclosures sit inside it once it's open. How: This opens it when closed.
+
+
+	const iteTogLoc = picLoc.locator( '[data-element-name-hook~="catTogBut"]' ).filter( { hasText : 'Items' } ); // What: Items Toggle Locator. Why: The item rows live inside Items. How: This finds the toggle.
+
+
+	await opeDisFun( iteTogLoc ); // What: Items Open Call. Why: A closed section hides its rows. How: This opens Items when it reads closed.
+
+
+
+	await picLoc.locator( '[data-element-name-hook~="lisRowBut"]' ).first().click(); // What: Row Open Call. Why: The editor holds the "Save". How: This opens the first item's row.
+
+	await picLoc.locator( '[data-element-name-hook~="ediFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Save' } ).click(); // What: Save Click Call. Why: This is the commit under test. How: This presses the footer's "Save".
+
+	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Item saved.' ); // What: Saved Announcement Assertion. Why: A screen-reader user must hear the save worked. How: This checks the shared region holds the note.
+
+
+} );
+
+
+
 test( 'a deleted Data tab item is announced through the shared live region', async ( { page : curPagObj } ) => { // What: Item Deleted Test. Why: A confirmed delete removes the row with the focused "Delete", so the result has to be announced. How: This opens the first picker card's first item row, confirms its delete from the keyboard, and checks the shared region holds the note.
 
 
@@ -609,6 +666,83 @@ for ( const ansStr of [ 'granted', 'denied' ] ) { // What: Notification Answer L
 
 
 }
+
+
+test( 'an exported backup is announced through the shared live region', async ( { page : curPagObj } ) => { // What: Backup Exported Test. Why: The export's file download gives a screen reader user nothing to hear, so the result has to be announced. How: This presses "Export", then checks the shared region.
+
+
+	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The export needs data to hold. How: This loads the backup and opens the app.
+
+	await selTabFun( curPagObj, 'settings' ); // What: Settings Tab Call. Why: The export row lives there. How: This switches to the tab.
+
+
+
+	await curPagObj.locator( '[data-element-name-hook~="expRowDiv"]' ).getByRole( 'button', { name : 'Export' } ).click(); // What: Export Click Call. Why: This is the export under test. How: This presses the row's "Export".
+
+	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( /^Backup exported, including [\d,]+ history (entry|entries)\.$/ ); // What: Export Announcement Assertion. Why: A screen-reader user must hear the backup was made. How: This checks the shared region holds the note with its history count.
+
+
+} );
+
+
+
+test( 'a confirmed import is announced through the shared live region', async ( { page : curPagObj } ) => { // What: Backup Imported Test. Why: The confirmed import removes the confirm pair with the focused button, so the result has to be announced. How: This opens the import confirm and presses its "Import", then checks the shared region.
+
+
+	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The export that feeds the import needs data. How: This loads the backup and opens the app.
+
+	await selTabFun( curPagObj, 'settings' ); // What: Settings Tab Call. Why: The import row lives there. How: This switches to the tab.
+
+	await opeImpFun( curPagObj ); // What: Import Confirm Open Call. Why: The confirm pair holds the button under test. How: This chooses the app's own backup and waits for the pair.
+
+
+
+	await curPagObj.locator( '[data-element-name-hook~="impRowDiv"]' ).getByRole( 'button', { exact : true, name : 'Import' } ).click(); // What: Import Confirm Click Call. Why: This is the confirmed import under test. How: This presses the pair's "Import".
+
+	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Backup imported.' ); // What: Import Announcement Assertion. Why: A screen-reader user must hear the import happened. How: This checks the shared region holds the note.
+
+
+} );
+
+
+
+test( 'a cancelled import is announced through the shared live region', async ( { page : curPagObj } ) => { // What: Import Cancelled Test. Why: Cancelling removes the confirm pair with the focused button, so the result has to be announced. How: This opens the import confirm and presses its "Cancel", then checks the shared region.
+
+
+	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The export that feeds the import needs data. How: This loads the backup and opens the app.
+
+	await selTabFun( curPagObj, 'settings' ); // What: Settings Tab Call. Why: The import row lives there. How: This switches to the tab.
+
+	await opeImpFun( curPagObj ); // What: Import Confirm Open Call. Why: The confirm pair holds the button under test. How: This chooses the app's own backup and waits for the pair.
+
+
+
+	await curPagObj.locator( '[data-element-name-hook~="impRowDiv"]' ).getByRole( 'button', { exact : true, name : 'Cancel' } ).click(); // What: Import Cancel Click Call. Why: This is the cancel under test. How: This presses the pair's "Cancel".
+
+	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Import cancelled.' ); // What: Cancel Announcement Assertion. Why: A screen-reader user must hear nothing was imported. How: This checks the shared region holds the note.
+
+
+} );
+
+
+
+test( 'an unreadable backup file is announced through the shared live region', async ( { page : curPagObj } ) => { // What: Backup Unreadable Test. Why: A file that is not a backup fails with no pair to read, so the failure has to be announced. How: This chooses a text file on the import row, then checks the shared region.
+
+
+	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The Settings tab needs the app loaded. How: This loads the backup and opens the app.
+
+	await selTabFun( curPagObj, 'settings' ); // What: Settings Tab Call. Why: The import row lives there. How: This switches to the tab.
+
+
+
+	await curPagObj.locator( '[data-element-name-hook~="impRowDiv"] input[type="file"]' ).setInputFiles( { buffer : Buffer.from( 'this is not a backup' ), mimeType : 'application/json', name : 'not-a-backup.json' } ); // What: Bad File Choice Call. Why: This is the unreadable file under test. How: This sets a file of plain words on the import row's input.
+
+	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'That file couldn’t be read as a backup.' ); // What: Failure Announcement Assertion. Why: A screen-reader user must hear the file failed. How: This checks the shared region holds the note.
+
+	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveAttribute( 'aria-live', 'assertive' ); // What: Assertive Assertion. Why: A failure has to interrupt rather than wait its turn. How: This checks the region's politeness.
+
+
+} );
 
 
 // #endregion Module Init

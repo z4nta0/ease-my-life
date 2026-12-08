@@ -10,6 +10,8 @@ import { expect      } from '@playwright/test';     // What: Expect. Why: Each c
 import { opeCarFun   } from '../support/app.ts';    // What: Open Card Function. Why: A closed Data card hides the controls each check needs. How: This opens the card's header when it reads closed.
 import { opeDisFun   } from '../support/app.ts';    // What: Open Disclosure Function. Why: A closed Data section hides the controls each check needs. How: This presses the button when it reads closed.
 import { opeFixFun   } from '../support/app.ts';    // What: Open Fixture Function. Why: Each tab needs the app loaded with data. How: This loads the backup and opens the app.
+import { opeImpFun   } from '../support/states.ts'; // What: Open Import Function. Why: The import checks need the confirm row open and settled. How: This exports the backup, chooses it on the import row, and waits for the confirm button to hold focus.
+import { opeResFun   } from '../support/states.ts'; // What: Open Reset Function. Why: The reset check needs the confirm pair open. How: This presses "Reset" and waits for the pair's "Cancel".
 import { opeStaFun   } from '../support/states.ts'; // What: Open State Function. Why: The tutorial cards only show on an empty install, which a state opens. How: This opens the checklist state.
 import { selTabFun   } from '../support/app.ts';    // What: Select Tab Function. Why: Each control lives on its own tab. How: This switches to it.
 import { subHolFun   } from '../support/app.ts';    // What: Submit Holiday Function. Why: The removal check needs a custom holiday added through the real form. How: This fills the form and presses "Add".
@@ -539,6 +541,61 @@ test( 'cancelling a tutorial card hands focus to its undo check', async ( { page
 	await curPagObj.keyboard.press( 'Enter' ); // What: Cancel Press Call. Why: The press cancels the card. How: This presses Enter on the button.
 
 	await expect( curPagObj.locator( ':focus' ) ).toHaveAttribute( 'aria-label', /^Undo / ); // What: Undo Focus Assertion. Why: The Cancel button left the page, so focus lands on the card's undo check, the one button named "Undo" in the checklist. How: This checks the focused element's name starts with "Undo".
+
+
+} );
+
+
+test( 'the import confirm hands focus back to "Import" after confirming, cancelling, or an unreadable file', async ( { page : curPagObj } ) => { // What: Import Focus Test. Why: The confirm pair's buttons go away on press, and a failed read has no pair at all, so focus has to land on the row's own "Import" button each time. How: This confirms, cancels, and chooses an unreadable file in turn, checking focus after each.
+
+
+	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The export that feeds the import needs data. How: This loads the backup and opens the app.
+
+	await selTabFun( curPagObj, 'settings' ); // What: Settings Tab Call. Why: The import row lives there. How: This switches to the tab.
+
+	const impRowLoc = curPagObj.locator( '[data-element-name-hook~="impRowDiv"]' ); // What: Import Row Locator. Why: Every step works inside the import row. How: This finds it.
+
+
+
+	await opeImpFun( curPagObj ); // What: Import Confirm Open Call. Why: The pair holds the "Import" button to confirm. How: This chooses the app's own backup and waits for the pair.
+
+	await impRowLoc.getByRole( 'button', { exact : true, name : 'Import' } ).click(); // What: Import Confirm Click Call. Why: This is the confirmed import. How: This presses the pair's "Import".
+
+	await expect( impRowLoc.getByRole( 'button', { exact : true, name : 'Import' } ) ).toBeFocused(); // What: Confirmed Focus Assertion. Why: The pair is gone, so focus must not fall to the page. How: This checks the row's own "Import" button holds focus.
+
+
+
+	await opeImpFun( curPagObj ); // What: Import Confirm Reopen Call. Why: A second pair holds the "Cancel" button. How: This chooses the backup again and waits for the pair.
+
+	await impRowLoc.getByRole( 'button', { exact : true, name : 'Cancel' } ).click(); // What: Import Cancel Click Call. Why: This is the cancelled import. How: This presses the pair's "Cancel".
+
+	await expect( impRowLoc.getByRole( 'button', { exact : true, name : 'Import' } ) ).toBeFocused(); // What: Cancelled Focus Assertion. Why: The pair is gone, so focus must not fall to the page. How: This checks the row's own "Import" button holds focus.
+
+
+
+	await impRowLoc.locator( 'input[type="file"]' ).setInputFiles( { buffer : Buffer.from( 'this is not a backup' ), mimeType : 'application/json', name : 'not-a-backup.json' } ); // What: Bad File Choice Call. Why: This is the unreadable file. How: This sets a file of plain words on the row's input.
+
+	await expect( impRowLoc.getByRole( 'button', { exact : true, name : 'Import' } ) ).toBeFocused(); // What: Failure Focus Assertion. Why: A failed read has no pair, so focus must stay on a real control. How: This checks the row's own "Import" button holds focus.
+
+
+} );
+
+
+
+test( 'cancelling the reset confirm hands focus back to "Reset"', async ( { page : curPagObj } ) => { // What: Reset Cancel Focus Test. Why: The confirm pair's "Cancel" goes away on press, so focus has to land on the row's own "Reset" button. How: This opens the pair and presses "Cancel", then checks focus.
+
+
+	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: Reset is only offered while the app holds data. How: This loads the backup and opens the app.
+
+	await selTabFun( curPagObj, 'settings' ); // What: Settings Tab Call. Why: The reset row lives there. How: This switches to the tab.
+
+	await opeResFun( curPagObj ); // What: Reset Confirm Open Call. Why: The pair holds the "Cancel" button. How: This presses "Reset" and waits for the pair.
+
+
+
+	await curPagObj.locator( '[data-element-name-hook~="resRowDiv"]' ).getByRole( 'button', { exact : true, name : 'Cancel' } ).click(); // What: Reset Cancel Click Call. Why: This is the cancel under test. How: This presses the pair's "Cancel".
+
+	await expect( curPagObj.locator( '[data-element-name-hook~="resRowDiv"]' ).getByRole( 'button', { exact : true, name : 'Reset' } ) ).toBeFocused(); // What: Reset Focus Assertion. Why: The pair is gone, so focus must not fall to the page. How: This checks the row's own "Reset" button holds focus.
 
 
 } );

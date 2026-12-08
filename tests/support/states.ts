@@ -1494,7 +1494,7 @@ const ALL_STA_ARR = [ ...STA_RCD_ARR, ...EXT_STA_ARR, ...REA_STA_ARR ]; // What:
 
 // #region Exports
 
-export { ALL_STA_ARR, EXT_STA_ARR, LEG_PAT_ARR, opeLegFun, opeStaFun, REA_STA_ARR, REG_STA_ARR, STA_RCD_ARR }; // What: Named Exports. Why: These are the shared states, the reachable ones, the regeneration one, the legal pages' addresses, and the state opener. How: This exports the state lists, the legal paths, and the opener by name.
+export { ALL_STA_ARR, EXT_STA_ARR, LEG_PAT_ARR, opeImpFun, opeLegFun, opeResFun, opeStaFun, REA_STA_ARR, REG_STA_ARR, STA_RCD_ARR }; // What: Named Exports. Why: These are the shared states, the reachable ones, the regeneration one, the legal pages' addresses, and the openers. How: This exports the state lists, the legal paths, and the openers by name.
 
 // #endregion Exports
 
