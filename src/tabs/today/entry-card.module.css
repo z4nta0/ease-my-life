@@ -98,7 +98,7 @@
 
 
 }
-.todCarArt[data-card-done-active]:active:not( [data-card-reorder-active] ) { /* What: Pressed Done Today Card Article. Why: A click on a done card un-resolves it, so the press should show, and the done look would otherwise tie with the plain pressed rule and win. How: This shades the card with the pressed surface, except in Edit Mode, where a press starts a drag. */
+.todCarArt[data-card-done-active]:active:not( [data-card-reorder-active] ):where( :not( [data-card-edit-active] ) ) { /* What: Pressed Done Today Card Article. Why: A click on a done card un-resolves it, so the press should show, and the done look would otherwise tie with the plain pressed rule and win. How: This shades the card with the pressed surface, except in Edit Mode, where a press starts a drag, and while its editor is open, since a click does nothing to a card being edited. The :where wrapper adds no specificity. */
 
 
 	background : var( --bac-pre-col ); /* Background Pressed Color = oklch( 0.965 0.004 240 ) */
