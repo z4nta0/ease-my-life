@@ -358,6 +358,8 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 
+	// #region Legal Window Focus
+
 	const [ legDocStr, setLegDocStr ] = React.useState< 'privacy' | 'terms' | null >( null ); // What: Legal Document String And Setter. Why: The Legal section's own "View" buttons need somewhere to record which document ('privacy' | 'terms') to show, or null for neither. How: This gates and selects LegModCom's own content below.
 
 	const trgMapObj = useTrgMapFun();                                     // What: Trigger Map Object. Why: Each legal document's "View" button must be found again when its window closes. How: This keeps the two buttons by document key for the focus return effect below.
@@ -383,6 +385,8 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 	}, [ legDocStr, trgMapObj ] ); // What: Effect Dependency Array. Why: This effect must run when a window opens or closes. How: legDocStr changing means a window opened or closed, and trgMapObj is the lookup the effect reads.
+
+	// #endregion Legal Window Focus
 
 
 

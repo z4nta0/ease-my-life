@@ -416,12 +416,16 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 
+	// #region Delete Confirm
+
 	const [ conDelBoo, setConDelBoo ] = React.useState( false ); // What: Confirm Delete Boolean And Setter. Why: Deleting a real picker needs an inline confirm step before it actually happens. How: This is flipped true by the "Delete" button and read by the footer to swap in the confirm row.
 
 	const conCanRef = React.useRef< HTMLButtonElement | null >( null ); // What: Confirm Cancel Reference. Why: Opening the delete confirm removes the focused "Delete" button, so focus needs the confirm's "Cancel" to land on. How: This is attached to the confirm's "Cancel" button below.
 	const delButRef = React.useRef< HTMLButtonElement | null >( null ); // What: Delete Button Reference. Why: Closing the delete confirm removes the focused "Cancel" button, so focus needs the footer's "Delete" to return to. How: This is attached to the footer's "Delete" button below.
 
 	const reqFocFun = useFocHanFun(); // What: Request Focus Function. Why: A closing footer row must name where focus goes before the focused button unmounts. How: This is called by each handler that swaps the footer, naming the button that takes its place.
+
+	// #endregion Delete Confirm
 
 
 

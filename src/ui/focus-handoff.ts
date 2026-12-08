@@ -20,6 +20,7 @@ import React from 'react'; // What: React. Why: useFocHanFun is built on React's
  * when the focused control unmounts.
  *
  * Sections:
+ *  - Types
  *  - Helpers
  *  - Hooks
  *  - Exports
@@ -27,6 +28,14 @@ import React from 'react'; // What: React. Why: useFocHanFun is built on React's
  * @author z4nta0 <https://github.com/z4nta0>
  *
 */
+
+
+
+// #region Types
+
+type FocTarTyp = React.RefObject< HTMLElement | null > | ( () => HTMLElement | null ); // What: Focus Target Type. Why: A request names its control either by a reference or, for a control in a list, by a lookup function. How: This types both forms useFocHanFun accepts.
+
+// #endregion Types
 
 
 
@@ -194,8 +203,6 @@ const undTarFun = ( butEle : HTMLElement ) : ( () => HTMLElement | null ) => { /
 
 
 // #region Hooks
-
-type FocTarTyp = React.RefObject< HTMLElement | null > | ( () => HTMLElement | null ); // What: Focus Target Type. Why: A request names its control either by a reference or, for a control in a list, by a lookup function. How: This types both forms useFocHanFun accepts.
 
 type FocPenTyp = { stamNum : number, tarAny : FocTarTyp }; // What: Focus Pending Type. Why: A pending request needs the control to focus and when it was made. How: This types the one request useFocHanFun holds.
 

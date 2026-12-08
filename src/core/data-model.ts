@@ -37,7 +37,7 @@ import type { PicUpdTyp } from './pickers.ts'; // What: Pick Update Type. Why: A
 // #region Types
 
 type CadNamTyp = 'daily' | 'monthly' | 'weekly' | 'yearly';                   // What: Cadence Name Type. Why: A picker surfaces on one of four schedules. How: This lists every cadence a picker's own cadence field can hold.
-type CheStaTyp = 'cancelled' | 'finished' | 'pending' | 'skipped';            // What: Checklist Status Type. Why: Each onboarding step and App Features tutorial ends one of a few ways. How: This lists every status onboarding records.
+type CheStaTyp = 'cancelled' | 'finished' | 'skipped';                         // What: Checklist Status Type. Why: Each onboarding step and App Features tutorial ends one of a few ways. How: This lists every status onboarding records.
 type DatModTyp = 'date' | 'nthWeekday';                                       // What: Date Mode Type. Why: A monthly or yearly schedule falls either on a day of the month or on the Nth weekday. How: This lists both dateMode values.
 type EntKinTyp = 'charging' | 'dayoff';                                       // What: Entry Kind Type. Why: Two kinds of Today card aren't ordinary picks. How: This lists them; an ordinary pick has no kind.
 type ModNamTyp = 'dynamic' | 'ease-down' | 'ease-up' | 'random' | 'weighted'; // What: Mode Name Type. Why: Pickers and conditionals share the same five ways of choosing. How: This lists every mode either one's own mode field can hold.
