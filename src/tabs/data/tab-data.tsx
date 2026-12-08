@@ -19,7 +19,7 @@ import { DAT_HEL_ARR  } from '../../help/data-catalog.tsx';         // What: Dat
 import { durMilFun    } from '../../utils/rhythm.ts';               // What: Duration Millisecond Function. Why: Timers that wait on a CSS animation must end with it. How: This returns a duration step's length in milliseconds, matching the stylesheet's own --dur-* tokens.
 import { EntEdiCom    } from '../../ui/entry-editor.tsx';           // What: Entry Editor Component. Why: A picker's own item editor must stay an exact copy of Today's, so this file reuses it rather than a second implementation. How: This is aliased to IteEdiCom and rendered once per open item row.
 import { FilRaiCom    } from '../../ui/filter-rail.tsx';            // What: Filter Rail Component. Why: The Group, Type, and Conditionals filter rows share one labeled pill rail. How: This is rendered once for each of those rows, fed its own entries and actions.
-import { firTarFun    } from '../../ui/focus-handoff.ts';           // What: First Target Function. Why: A deleted item row must name the next row's button, then the add button, as one lookup. How: This is called in the item editor's delete handler.
+import { firTarFun    } from '../../ui/focus-handoff.ts';           // What: First Target Function. Why: A deleted item row, and a closed picker draft, must name their first choice and its fallbacks as one lookup. How: This is called in the item editor's delete handler and the draft closed focus effect.
 import { freEdiFun    } from './list-sorting.ts';                   // What: Freeze Edited Function. Why: An item mid-edit must not visually jump position if its own sort key changes underneath it. How: This is called once per picker's item list, given the sorted list and the currently-open item ID.
 import { HelButCom    } from '../../help/button.tsx';               // What: Help Button Component. Why: This tab needs the same help-mode toggle every other tab exposes. How: This is rendered in the header, toggling helOpeBoo.
 import { HelOveCom    } from '../../help/mode.tsx';                 // What: Help Overlay Component. Why: This tab needs the same help-mode badge overlay every other tab exposes. How: This is rendered once, driven by helOpeBoo and DAT_HEL_ARR.
@@ -27,6 +27,7 @@ import { IcoSvgCom    } from '../../ui/icon.tsx';                   // What: Ico
 import { InfTipCom    } from '../../ui/info-tip.tsx';               // What: Info Tip Component. Why: A disabled control or a truncated pill still needs to explain itself on demand. How: This wraps disabled add buttons and truncatable type/group labels throughout TabDatCom.
 import { isaTruFun    } from '../../utils/guard.ts';                // What: Is-A Truthy Function. Why: The scroll-fade rows drop any that aren't mounted. How: This filters them so the rest read as real elements.
 import { modDefFun    } from '../../state/new-item.ts';             // What: Mode Defaults Function. Why: A draft picker's type change resets its items the same way a saved picker's does. How: This is called by patNewFun.
+import { neaUsaFun    } from '../../ui/focus-handoff.ts';           // What: Nearest Usable Function. Why: A closing draft's focused button needs a last-resort neighbor to hand focus to. How: This is called by the draft's cancel and save handlers before the draft goes.
 import { ONB_CHE_OBJ  } from '../../state/onboarding-checklist.ts'; // What: Onboarding Checklist Object. Why: Several add/edit controls in this tab must stay disabled while the Welcome Tour's own checklist is still in progress. How: This is called once, as tutProFun, to compute tutProBoo.
 import { PIC_NAM_OBJ  } from '../../core/pickers.ts';               // What: Pickers Namespace Object. Why: An ease-mode picker's item list needs the same fallback ease-band math and defaults the picking engine itself uses. How: This is called for the ease band fallback and day conversions, and read for the engine's own default values.
 import { PicConCom    } from './picker-controls.tsx';               // What: Picker Controls Component. Why: Each picker card's Controls disclosure needs its own how-it-picks/when-it-runs/item-controls body. How: This is rendered inside TabDatCom's picker card whenever that card's Controls disclosure is open.
@@ -772,6 +773,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 	// #region Picker Draft
 
 	const canFocRef = React.useRef( false );                 // What: Cancel Focus Reference. Why: Focus should return to "Create Picker" only after a cancel, not whenever the draft goes away. How: This is set true by canNewFun and cleared by the focus effect below.
+	const falFocRef = React.useRef< HTMLElement | null >( null ); // What: Fallback Focus Reference. Why: When none of the named controls is drawn after a draft closes, focus needs the control nearest the one that closed it. How: This is set by canNewFun and savNewFun before the draft goes, and read by the focus effect below.
 	const savFocRef = React.useRef< string | null >( null ); // What: Save Focus Reference. Why: Focus should land on the new card's header button only after a save, and the effect needs to know which card. How: This holds the saved picker's ID, set by savNewFun and cleared by the focus effect below.
 
 
@@ -954,6 +956,8 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 
 
+		falFocRef.current = document.activeElement instanceof HTMLElement ? neaUsaFun( document.activeElement ) : null; // What: Fallback Focus Set. Why: "Create Picker" can be hidden by the Type filter, so focus needs a last choice found while "Cancel" still holds it. How: This finds the usable control nearest the focused element.
+
 		canFocRef.current = true; // What: Cancel Flag Set. Why: The focus effect should move focus back to "Create Picker" only after a cancel. How: This sets the flag the effect reads once the draft has gone.
 
 		setNewPicObj( null ); // What: New Picker Clear Call. Why: The draft card must disappear once cancelled. How: This resets newPicObj to null.
@@ -1065,6 +1069,8 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 		setOpeIteStr( null ); // What: Open Item Clear. Why: No draft row stays open. How: This resets opeIteStr to null.
 
 
+		falFocRef.current = document.activeElement instanceof HTMLElement ? neaUsaFun( document.activeElement ) : null; // What: Fallback Focus Set. Why: The new card or "Create Picker" can be hidden by a filter, so focus needs a last choice found while "Save" still holds it. How: This finds the usable control nearest the focused element.
+
 		savFocRef.current = newDraStr; // What: Save Flag Set. Why: The focus effect should move focus to the new card only after a save. How: This records the saved picker's ID for the effect to read once the draft has gone.
 
 
@@ -1107,37 +1113,40 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 
 
-	React.useEffect( () => { // What: Draft Closed Focus Effect. Why: The draft's controls disappear on cancel or save, so focus must land on what replaces them instead of falling to the page. How: This focuses "Create Picker" after a cancel, or the new card's header button after a save, once the draft has gone.
+	React.useEffect( () => { // What: Draft Closed Focus Effect. Why: The draft's controls disappear on cancel or save, so focus must land on what replaces them instead of falling to the page. How: This focuses the new card's header button after a save, else "Create Picker", else the chosen Show tab, the chosen Type pill, or the control nearest the closed one, once the draft has gone.
 
 
 		if ( newDraStr ) return; // What: Draft Open Guard. Why: Focus only moves once the draft has gone. How: This returns while a draft is still showing.
 
 
 
-		if ( canFocRef.current ) { // What: Cancelled Branch. Why: After a cancel, the "Create Picker" button is what replaces the draft. How: This focuses that button, found by its hook.
-
-
-			canFocRef.current = false; // What: Cancel Flag Clear. Why: The focus move happens once per cancel. How: This resets the flag.
-
-			document.querySelector< HTMLElement >( '[data-element-name-hook~="datCreBut"]' )?.focus(); // What: Create Button Focus Call. Why: The keyboard user keeps their place at the control that started the draft. How: This focuses the button.
-
-
-		}
+		if ( !canFocRef.current && !savFocRef.current ) return; // What: No Close Guard. Why: Focus only moves after a cancel or a save, not whenever the draft is absent. How: This returns when neither flag is set.
 
 
 
-		if ( savFocRef.current ) { // What: Saved Branch. Why: After a save, the new picker's own card replaces the draft. How: This focuses that card's header button, found by the picker's ID and its hook.
+		const savIdeStr = savFocRef.current; // What: Saved Identifier String. Why: The lookups below read the saved picker's ID after the flags are cleared. How: This copies savFocRef's value, null after a cancel.
 
 
-			document.querySelector< HTMLElement >( `[data-picker-row-identifier="${ savFocRef.current }"] [data-element-name-hook~="catHeaBut"]` )?.focus(); // What: Header Button Focus Call. Why: The keyboard user lands on the card that was just created. How: This focuses its header button.
+		canFocRef.current = false; // What: Cancel Flag Clear. Why: The focus move happens once per close. How: This resets the flag.
 
-			savFocRef.current = null; // What: Save Flag Clear. Why: The focus move happens once per save. How: This clears the saved picker's ID.
+		savFocRef.current = null; // What: Save Flag Clear. Why: The focus move happens once per close. How: This clears the saved picker's ID.
 
 
-		}
+		firTarFun( // What: Close Focus Lookup. Why: Each control that could replace the draft may be hidden by a filter, so the lookup walks them in order. How: This tries the new card's header button (after a save only), "Create Picker", the chosen Show tab, the chosen Type pill, then the nearest control found earlier, and the first drawn one takes focus below.
+
+
+			() => savIdeStr ? document.querySelector< HTMLElement >( `[data-picker-row-identifier="${ savIdeStr }"] [data-element-name-hook~="catHeaBut"]` ) : null, // What: New Card Lookup. Why: After a save, the keyboard user lands on the card that was just created. How: This finds its header button by the picker's ID and its hook, or nothing after a cancel.
+			() => document.querySelector< HTMLElement >( '[data-element-name-hook~="datCreBut"]' ),                                                                       // What: Create Button Lookup. Why: The keyboard user keeps their place at the control that started the draft. How: This finds the button, absent while the Type filter hides it.
+			() => document.querySelector< HTMLElement >( '[data-element-name-hook~="scoTabBut"][data-tab-select-active]' ),                                              // What: Chosen Show Tab Lookup. Why: The Show row's chosen tab is a stable place on this tab. How: This finds the tab marked as chosen.
+			() => document.querySelector< HTMLElement >( '[data-element-name-hook~="typFilDiv"] [aria-selected="true"]' ),                                                 // What: Chosen Type Pill Lookup. Why: The Type rail's chosen pill is another stable place on this tab. How: This finds the pill marked as selected.
+			() => falFocRef.current?.isConnected ? falFocRef.current : null                                                                                                // What: Nearest Control Lookup. Why: Focus must never fall to the page, so the control nearest the closed one is the last choice. How: This returns the control found before the draft closed, while it is still on the page.
+
+
+		)()?.focus(); // What: Close Focus Call. Why: This is the handoff itself. How: This focuses the first drawn control the lookup found.
 
 
 	}, [ newDraStr ] ); // What: Effect Dependency Array. Why: This effect must check again whenever the draft appears or goes away. How: newDraStr changing is the only moment the draft can have just closed.
+
 
 	// #endregion Picker Draft
 

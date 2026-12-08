@@ -68,6 +68,32 @@ test( 'a Data tab picker delete confirm hands focus to "Cancel" and back to "Del
 
 
 
+test( 'cancelling a Data tab picker draft with the Type filter on "Reminders" hands focus to the chosen Show tab', async ( { page : curPagObj } ) => { // What: Draft Cancel Test. Why: "Create Picker" is hidden while Type is on "Reminders", so the cancelled draft's focus needs another place to land. How: This opens a draft, filters Type to "Reminders", cancels the draft by keyboard, and checks focus lands on the chosen Show tab.
+
+
+	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The Data tab needs real pickers. How: This loads the backup and opens the app.
+
+	await selTabFun( curPagObj, 'data' ); // What: Data Tab Call. Why: The draft lives there. How: This switches to the tab.
+
+	await curPagObj.locator( '[data-element-name-hook~="datCreBut"]' ).click(); // What: Draft Open Call. Why: The draft opens from "Create Picker". How: This presses it.
+
+	await curPagObj.locator( '[data-element-name-hook~="typFilDiv"]' ).getByRole( 'tab', { name : /^Reminders/ } ).click(); // What: Type Filter Call. Why: The filter hides "Create Picker" and chooses the Reminders tab. How: This presses the "Reminders" pill.
+
+	await expect( curPagObj.locator( '[data-element-name-hook~="datCreBut"]' ) ).toHaveCount( 0 ); // What: Create Hidden Assertion. Why: The check only means something while "Create Picker" is not drawn. How: This checks the button is absent.
+
+
+	const canButLoc = curPagObj.locator( '[data-picker-row-identifier]:has( [data-element-name-hook~="basNamInp"] )' ).locator( '[data-element-name-hook~="picFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Cancel' } ); // What: Cancel Locator. Why: The draft's footer holds the button that closes it. How: This finds "Cancel" in the draft card.
+
+	await canButLoc.focus();                   // What: Cancel Focus Call. Why: A keyboard user reaches "Cancel" by Tab. How: This focuses it.
+	await curPagObj.keyboard.press( 'Enter' ); // What: Cancel Press Call. Why: "Cancel" discards the draft. How: This presses Enter on it.
+
+	await expect( curPagObj.locator( '[data-element-name-hook~="scoTabBut"][data-tab-select-active]' ) ).toBeFocused(); // What: Show Tab Focus Assertion. Why: With "Create Picker" hidden, focus must not fall to the page. How: This checks the chosen Show tab holds it.
+
+
+} );
+
+
+
 test( 'a Data tab Controls "Cancel" and the "New Group" close leave focus on a control', async ( { page : curPagObj } ) => { // What: Controls Close Test. Why: Closing the inline create control and then Controls removes the focused button each time. How: This opens a picker's Controls, steps through both closes by keyboard, and checks focus each time.
 
 
