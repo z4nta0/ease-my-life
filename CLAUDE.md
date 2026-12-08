@@ -26,9 +26,10 @@ npm run typecheck # tsc -b across the app, node, and test tsconfigs
 
 TypeScript is being adopted (decided 2026-10-05, on the `integrate-typescript`
 branch). `tsconfig.json` only references `tsconfig.app.json` (everything in
-`src/`, browser and JSX) and `tsconfig.node.json` (`vite.config`,
-`eslint.config`, `scripts/`, and the `design/` render scripts, with Node's
-types and the DOM types the scripts' in-page code needs), plus `tsconfig.test.json`
+`src/`, browser and JSX), `tsconfig.design.json` (the `design/` render
+scripts, with Node's types and the DOM types their in-page code needs), and
+`tsconfig.node.json` (`vite.config`, `eslint.config`, `netlify/`, and
+`scripts/`, with Node's types and ES2023 alone), plus `tsconfig.test.json`
 for `tests/`. All run with `strict`
 on (since 2026-10-05). Where the code guarantees something TypeScript can't
 see, it says so with a `!` or `as` and a merged `Non-Null Note` or `Type

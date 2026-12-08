@@ -3,7 +3,6 @@
 		"allowImportingTsExtensions": true,
 		"erasableSyntaxOnly": true,
 		"lib": [
-			"DOM",
 			"ES2023"
 		],
 		"module": "ESNext",
@@ -24,7 +23,6 @@
 		"verbatimModuleSyntax": true
 	},
 	"include": [
-		"design",
 		"eslint.config.ts",
 		"netlify",
 		"scripts",
