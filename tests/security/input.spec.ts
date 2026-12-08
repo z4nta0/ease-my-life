@@ -3,8 +3,11 @@
 
 // #region Imports
 
+import { addRemFun } from '../support/app.ts';     // What: Add Reminder Function. Why: The reminder name is typed through the real form. How: This opens the quick-add form, types the name, and saves it.
 import { expect    } from '@playwright/test';      // What: Expect. Why: Each check passes only when the typed markup stayed text. How: This asserts on what each check reads from the page.
+import { opeCarFun } from '../support/app.ts';     // What: Open Card Function. Why: A closed Data card hides the fields typed into. How: This opens the card's header when it reads closed.
 import { opeDayFun } from '../support/app.ts';     // What: Open Day Function. Why: The saved day-off card is shown by reloading the fixed day. How: This opens the day and waits for its list.
+import { opeDisFun } from '../support/app.ts';     // What: Open Disclosure Function. Why: A closed Data section hides the fields typed into. How: This presses the button when it reads closed.
 import { opeFixFun } from '../support/app.ts';     // What: Open Fixture Function. Why: Each field is typed into on real data. How: This loads the backup on its fixed day.
 import { polSetFun } from '../support/policy.ts';  // What: Policy Setup Function. Why: The fields are used under the headers Netlify really sends. How: This adds the headers and the violation listener.
 import { polVioFun } from '../support/policy.ts';  // What: Policy Violation Function. Why: Markup rendered as HTML would try to run its handler, which the policy refuses and reports. How: This reads the recorded violations.
@@ -144,8 +147,9 @@ test( 'a picker name typed as markup is tidied and shows as text', async ( { pag
 	const carSecLoc = curPagObj.locator( '[data-element-name-hook~="datCatSec"][data-picker-row-identifier]' ).first(); // What: Card Section Locator. Why: The first picker is renamed. How: This finds its card.
 
 
-	await carSecLoc.locator( '[data-element-name-hook~="catHeaBut"]' ).first().click(); // What: Card Open Click. Why: A closed card hides its controls. How: This opens it.
-	await carSecLoc.locator( '[data-element-name-hook~="catTogBut"]' ).first().click(); // What: Controls Open Click. Why: The name lives in the controls. How: This opens them.
+	await opeCarFun( carSecLoc ); // What: Card Open Call. Why: A closed card hides its controls. How: This opens it.
+
+	await opeDisFun( carSecLoc.locator( '[data-element-name-hook~="catTogBut"]' ).first() ); // What: Controls Open Call. Why: The name lives in the controls. How: This opens them.
 
 	// #endregion Picker Card Open
 
@@ -181,11 +185,7 @@ test( 'a picker name typed as markup is tidied and shows as text', async ( { pag
 test( 'a reminder name typed as markup shows as text', async ( { page : curPagObj } ) => { // What: Reminder Name Test. Why: A reminder's name shows again on its Today card. How: This adds a reminder from Today, saves, and checks the name shows as text and ran nothing.
 
 
-	await curPagObj.locator( '[data-element-name-hook~="remAddBut"]' ).click(); // What: Add Open Click. Why: New reminders start from the add button. How: This opens the form.
-
-	await curPagObj.locator( '[data-element-name-hook~="addNamInp"]' ).fill( INJ_PAY_STR ); // What: Name Fill Call. Why: The payload is typed where a name goes. How: This fills the name field.
-
-	await curPagObj.locator( '[data-element-name-hook~="remSavBut"]' ).click(); // What: Save Click Call. Why: The reminder is created on save. How: This clicks it.
+	await addRemFun( curPagObj, INJ_PAY_STR ); // What: Reminder Add Call. Why: The reminder is created on save. How: This adds the reminder through the quick-add form.
 
 	await waiStaFun( curPagObj, ( staAppObj ) => staAppObj.tasks.some( ( curTasObj ) => curTasObj.name === INJ_PAY_STR ), 'reminder added' ); // What: Name Save Wait. Why: The name is checked once saved. How: This waits for it in IndexedDB.
 
@@ -221,7 +221,7 @@ test( 'a conditional name typed as markup shows as text', async ( { page : curPa
 	const conSecLoc = curPagObj.locator( '[data-element-name-hook~="conCatSec"]' ); // What: Conditional Section Locator. Why: Conditionals have their own card. How: This finds it.
 
 
-	await conSecLoc.locator( '[data-element-name-hook~="catHeaBut"]' ).click(); // What: Section Open Click. Why: The add button lives in the open card. How: This opens it.
+	await opeCarFun( conSecLoc ); // What: Section Open Call. Why: The add button lives in the open card. How: This opens it.
 
 	await conSecLoc.locator( '[data-element-name-hook~="rowAddBut"]' ).click(); // What: Add Click Call. Why: New conditionals start from the add button. How: This opens a new row.
 
@@ -255,7 +255,7 @@ test( 'a conditional card text typed as markup shows as text on its Today day-of
 	const conSecLoc = curPagObj.locator( '[data-element-name-hook~="conCatSec"]' ); // What: Conditional Section Locator. Why: Conditionals have their own card. How: This finds it.
 
 
-	await conSecLoc.locator( '[data-element-name-hook~="catHeaBut"]' ).click(); // What: Section Open Click. Why: The add button lives in the open card. How: This opens it.
+	await opeCarFun( conSecLoc ); // What: Section Open Call. Why: The add button lives in the open card. How: This opens it.
 
 	await conSecLoc.locator( '[data-element-name-hook~="rowAddBut"]' ).click(); // What: Add Click Call. Why: New conditionals start from the add button. How: This opens a new row.
 
@@ -343,8 +343,9 @@ test( 'a group name typed as markup in the picker controls shows as text', async
 	const carSecLoc = curPagObj.locator( '[data-element-name-hook~="datCatSec"][data-picker-row-identifier]' ).first(); // What: Card Section Locator. Why: The first picker is regrouped. How: This finds its card.
 
 
-	await carSecLoc.locator( '[data-element-name-hook~="catHeaBut"]' ).first().click(); // What: Card Open Click. Why: A closed card hides its controls. How: This opens it.
-	await carSecLoc.locator( '[data-element-name-hook~="catTogBut"]' ).first().click(); // What: Controls Open Click. Why: The group lives in the controls. How: This opens them.
+	await opeCarFun( carSecLoc ); // What: Card Open Call. Why: A closed card hides its controls. How: This opens it.
+
+	await opeDisFun( carSecLoc.locator( '[data-element-name-hook~="catTogBut"]' ).first() ); // What: Controls Open Call. Why: The group lives in the controls. How: This opens them.
 
 	await carSecLoc.locator( '[data-element-name-hook~="basGroDiv"]' ).getByRole( 'button', { name : 'New Group' } ).click(); // What: New Group Click. Why: A new group starts from its own pill. How: This opens the inline field.
 

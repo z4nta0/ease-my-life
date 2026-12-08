@@ -11,6 +11,7 @@ import { waiStaFun } from './storage.ts'; // What: Wait State Function. Why: The
 import { wriStaFun } from './storage.ts'; // What: Write State Function. Why: Opening the backup writes it into the page. How: This loads it.
 
 
+import type { Locator   } from '@playwright/test';             // What: Locator. Why: The disclosure helpers take the control or card to open. How: This types their locator parameters.
 import type { Page      } from '@playwright/test';             // What: Page. Why: Every helper drives a Playwright page. How: This types each helper's page parameter.
 import type { StaAppTyp } from '../../src/core/data-model.ts'; // What: State App Type. Why: Opening a day hands back the saved state it produced. How: This types opeDayFun's result.
 
@@ -49,6 +50,47 @@ const TIP_URL_STR = '/robots.txt?tip-page'; // What: Tip URL String. Why: The "B
 
 
 // #region Helpers
+
+// #region addRemFun
+
+/**
+ * addRemFun = Add Reminder Function
+ *
+ * @summary
+ * Adds a reminder through the Today tab's quick-add form the way a person
+ * does: it presses the add button in the Reminders header, types the name,
+ * and presses "Save". It expects the Today tab open, and returns once the
+ * click lands, without waiting for the reminder to be saved.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The page running the app.
+ * @param remNamStr - Reminder Name String: The name to give the reminder.
+ *
+ * @returns A promise that settles once "Save" is clicked, with no value.
+ *
+ * @example
+ * ```ts
+ * await addRemFun(curPagObj, 'Test Reminder') // => Promise<void>
+ * ```
+ *
+*/
+
+const addRemFun = async ( curPagObj : Page, remNamStr : string ) : Promise< void > => { // What: Add Reminder Function. Why: Several suites add a reminder through the real quick-add form. How: This opens the form, types the name, and saves it.
+
+
+	await curPagObj.locator( '[data-element-name-hook~="remAddBut"]' ).click(); // What: Add Open Call. Why: The quick-add form opens from the Reminders header. How: This presses its add button.
+
+	await curPagObj.locator( '[data-element-name-hook~="addNamInp"]' ).fill( remNamStr ); // What: Name Fill Call. Why: A reminder needs a name to save. How: This types remNamStr.
+
+	await curPagObj.locator( '[data-element-name-hook~="remSavBut"]' ).click(); // What: Add Save Call. Why: The reminder is created on save. How: This saves it.
+
+
+};
+
+// #endregion addRemFun
+
+
 
 // #region opeDayFun
 
@@ -97,6 +139,75 @@ const opeDayFun = async ( curPagObj : Page, dayIsoStr : string, houValNum : numb
 };
 
 // #endregion opeDayFun
+
+
+
+// #region opeDisFun
+
+/**
+ * opeDisFun = Open Disclosure Function
+ *
+ * @summary
+ * Opens a disclosure button, such as a Data card's header or one of its
+ * section toggles, only when it reads closed, so it can be called whatever
+ * state the part is in.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param disButLoc - Disclosure Button Locator: The button to open.
+ *
+ * @returns A promise that settles once the button is open, with no value.
+ *
+ * @example
+ * ```ts
+ * await opeDisFun(togButLoc) // => Promise<void>
+ * ```
+ *
+*/
+
+const opeDisFun = async ( disButLoc : Locator ) : Promise< void > => { // What: Open Disclosure Function. Why: A closed Data part hides what a test needs. How: This presses the button when it doesn't read expanded.
+
+
+	if ( await disButLoc.getAttribute( 'aria-expanded' ) !== 'true' ) await disButLoc.click(); // What: Disclosure Open Call. Why: Only a closed part needs opening. How: This clicks the button when it reads closed.
+
+
+};
+
+// #endregion opeDisFun
+
+
+
+// #region opeCarFun
+
+/**
+ * opeCarFun = Open Card Function
+ *
+ * @summary
+ * Opens a Data card through its header when the card reads closed, so it can
+ * be called on a card in any state.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param carSecLoc - Card Section Locator: The card to open.
+ *
+ * @returns A promise that settles once the card is open, with no value.
+ *
+ * @example
+ * ```ts
+ * await opeCarFun(carSecLoc) // => Promise<void>
+ * ```
+ *
+*/
+
+const opeCarFun = async ( carSecLoc : Locator ) : Promise< void > => { // What: Open Card Function. Why: Data cards start closed and hide their sections. How: This opens the card's header when closed.
+
+
+	await opeDisFun( carSecLoc.locator( '[data-element-name-hook~="catHeaBut"]' ).first() ); // What: Header Open Call. Why: The header opens the card. How: This opens the first header button when closed.
+
+
+};
+
+// #endregion opeCarFun
 
 
 
@@ -285,7 +396,7 @@ const subHolFun = async ( curPagObj : Page, holNamStr : string, holDatStr : stri
 
 // #region Exports
 
-export { opeDayFun, opeFixFun, selTabFun, senFilFun, subHolFun, TIP_URL_STR }; // What: Named Exports. Why: Days are opened, the backup loaded, tabs switched, holidays added, and the tip placeholder read through these. How: This exports opeDayFun, opeFixFun, selTabFun, subHolFun, and TIP_URL_STR by name.
+export { addRemFun, opeCarFun, opeDayFun, opeDisFun, opeFixFun, selTabFun, senFilFun, subHolFun, TIP_URL_STR }; // What: Named Exports. Why: Suites open days and Data cards, load the backup, switch tabs, and add reminders and holidays through these helpers, and read the tip placeholder. How: This exports the helpers and the tip placeholder by name.
 
 // #endregion Exports
 

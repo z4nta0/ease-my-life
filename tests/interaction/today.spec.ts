@@ -3,6 +3,7 @@
 
 // #region Imports
 
+import { addRemFun   } from '../support/app.ts';     // What: Add Reminder Function. Why: The reminder flow adds a reminder through the real form. How: This opens the quick-add form, types the name, and saves it.
 import { donCouFun   } from '../support/today.ts';   // What: Done Count Function. Why: Check-offs are recognized by the done count. How: This counts done entries.
 import { ENT_CAR_STR } from '../support/today.ts';   // What: Entry Card String. Why: Most flows act on a real entry card. How: This selects them, leaving out reminders and tutorials.
 import { expect      } from '@playwright/test';      // What: Expect. Why: Every flow asserts what it changed. How: This makes the assertions.
@@ -400,11 +401,7 @@ test( 'reminders can be added, renamed, and skipped', async ( { page : curPagObj
 
 	// #region Reminder Add
 
-	await curPagObj.locator( '[data-element-name-hook~="remAddBut"]' ).click(); // What: Add Open Call. Why: New reminders start from the add button. How: This opens the form.
-
-	await curPagObj.locator( '[data-element-name-hook~="addNamInp"]' ).fill( 'Test Reminder' ); // What: Name Fill Call. Why: A reminder needs a name. How: This types one.
-
-	await curPagObj.locator( '[data-element-name-hook~="remSavBut"]' ).click(); // What: Add Save Call. Why: The reminder is created on save. How: This clicks it.
+	await addRemFun( curPagObj, 'Test Reminder' ); // What: Reminder Add Call. Why: The reminder is created on save. How: This adds the reminder through the quick-add form.
 
 	await waiStaFun( curPagObj, ( staAppObj ) => staAppObj.tasks.some( ( curTasObj ) => curTasObj.name === 'Test Reminder' ), 'reminder added' ); // What: Add Save Wait. Why: The reminder must reach storage. How: This waits for it.
 

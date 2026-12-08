@@ -4,6 +4,8 @@
 // #region Imports
 
 import { expect    } from '@playwright/test';      // What: Expect. Why: The error check hook asserts that no page error was logged. How: This makes the assertion.
+import { opeCarFun } from '../support/app.ts';     // What: Open Card Function. Why: A closed Data card hides its sections. How: This opens the card's header when it reads closed.
+import { opeDisFun } from '../support/app.ts';     // What: Open Disclosure Function. Why: A closed Data section hides the editor a flow needs. How: This presses the button when it reads closed.
 import { opeFixFun } from '../support/app.ts';     // What: Open Fixture Function. Why: Each flow starts from real data. How: This opens the backup on a fixed day.
 import { reaStaFun } from '../support/storage.ts'; // What: Read State Function. Why: Flows compare saved state before and after. How: This reads it.
 import { selTabFun } from '../support/app.ts';     // What: Select Tab Function. Why: Every flow runs on the Data tab. How: This switches to it.
@@ -12,8 +14,7 @@ import { waiStaFun } from '../support/storage.ts'; // What: Wait State Function.
 import { watErrFun } from '../support/watch.ts';   // What: Watch Errors Function. Why: A flow fails on any page error. How: This collects them.
 
 
-import type { Locator } from '@playwright/test'; // What: Locator. Why: Helpers open sections inside a card. How: This types the card parameters.
-import type { Page    } from '@playwright/test'; // What: Page. Why: Helpers drive the page. How: This types the page parameters.
+import type { Page } from '@playwright/test'; // What: Page. Why: Helpers drive the page. How: This types the page parameters.
 
 // #endregion Imports
 
@@ -48,58 +49,6 @@ let errMesArr : string[] = []; // What: Error Message Array. Why: Each test's pa
 
 // #region Helpers
 
-// #region opeSecFun
-
-/**
- * opeSecFun = Open Section Function
- *
- * @summary
- * Opens a Data card and, when asked, one of its inner sections by index: on a
- * picker card 0 is Controls and 1 is Items, and on the reminders card 0 is the
- * options matrix. Closed parts are opened; open ones are left alone, so the
- * helper can be called on a card in any state.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param carSecLoc - Card Section Locator: The card to open.
- * @param secIndNum - Section Index Number: Which inner section to open, or
- *                    null for none.
- *
- * @returns A promise that settles once the parts are open, with no value.
- *
- * @example
- * ```ts
- * await opeSecFun(picCarFun(curPagObj), 0) // => Promise<void>
- * ```
- *
-*/
-
-const opeSecFun = async ( carSecLoc : Locator, secIndNum : number | null ) : Promise< void > => { // What: Open Section Function. Why: Card bodies and their sections start closed. How: This opens the card and the chosen section when closed.
-
-
-	const heaButLoc = carSecLoc.locator( '[data-element-name-hook~="catHeaBut"]' ).first(); // What: Header Button Locator. Why: The header opens the card. How: This finds it.
-
-
-	if ( await heaButLoc.getAttribute( 'aria-expanded' ) !== 'true' ) await heaButLoc.click(); // What: Card Open Call. Why: A closed card hides its sections. How: This opens it when closed.
-
-
-
-	if ( secIndNum === null ) return; // What: Card Only Guard. Why: Some flows need only the card. How: This stops here.
-
-
-
-	const togButLoc = carSecLoc.locator( '[data-element-name-hook~="catTogBut"]' ).nth( secIndNum ); // What: Toggle Button Locator. Why: Each inner section has its own toggle. How: This finds the chosen one.
-
-
-	if ( await togButLoc.getAttribute( 'aria-expanded' ) !== 'true' ) await togButLoc.click(); // What: Section Open Call. Why: The section must be open to edit. How: This opens it when closed.
-
-
-};
-
-// #endregion opeSecFun
-
-
-
 const picCarFun = ( curPagObj : Page ) => curPagObj.locator( '[data-element-name-hook~="datCatSec"][data-picker-row-identifier]' ).first(); // What: Picker Card Function. Why: Most flows use the first picker card. How: This finds it.
 
 // #endregion Helpers
@@ -131,7 +80,9 @@ test( 'picker controls save a rename on "Save"', async ( { page : curPagObj } ) 
 	const carSecLoc = picCarFun( curPagObj ); // What: Card Section Locator. Why: The first picker is renamed. How: This finds its card.
 
 
-	await opeSecFun( carSecLoc, 0 ); // What: Controls Open Call. Why: The name lives in the controls. How: This opens them.
+	await opeCarFun( carSecLoc ); // What: Card Open Call. Why: A closed card hides its sections. How: This opens it when closed.
+
+	await opeDisFun( carSecLoc.locator( '[data-element-name-hook~="catTogBut"]' ).nth( 0 ) ); // What: Controls Open Call. Why: The name lives in the controls. How: This opens them.
 
 	await carSecLoc.locator( '[data-element-name-hook~="basNamInp"]' ).fill( 'Data Renamed' ); // What: Rename Fill Call. Why: The draft takes the new name. How: This types it.
 
@@ -159,7 +110,9 @@ test( 'closing the controls commits a toggle', async ( { page : curPagObj } ) =>
 
 	// #region Toggle Commit
 
-	await opeSecFun( carSecLoc, 0 ); // What: Controls Open Call. Why: The toggle lives in the controls. How: This opens them.
+	await opeCarFun( carSecLoc ); // What: Card Open Call. Why: A closed card hides its sections. How: This opens it when closed.
+
+	await opeDisFun( carSecLoc.locator( '[data-element-name-hook~="catTogBut"]' ).nth( 0 ) ); // What: Controls Open Call. Why: The toggle lives in the controls. How: This opens them.
 
 	await carSecLoc.locator( '[data-element-name-hook~="togSwiBut"][aria-label="Skip on holidays"]' ).click(); // What: Toggle Click Call. Why: The draft flips the holiday setting. How: This clicks the switch.
 	await carSecLoc.locator( '[data-element-name-hook~="catTogBut"]' ).nth( 0 ).click();                       // What: Controls Close Call. Why: Closing commits the draft. How: This collapses the controls.
@@ -195,7 +148,9 @@ test( 'an item row renames through its editor', async ( { page : curPagObj } ) =
 	const carSecLoc = picCarFun( curPagObj ); // What: Card Section Locator. Why: The first picker's first item is renamed. How: This finds its card.
 
 
-	await opeSecFun( carSecLoc, 1 ); // What: Items Open Call. Why: Items live in their own section. How: This opens it.
+	await opeCarFun( carSecLoc ); // What: Card Open Call. Why: A closed card hides its sections. How: This opens it when closed.
+
+	await opeDisFun( carSecLoc.locator( '[data-element-name-hook~="catTogBut"]' ).nth( 1 ) ); // What: Items Open Call. Why: Items live in their own section. How: This opens it.
 
 	await carSecLoc.locator( '[data-element-name-hook~="lisRowBut"]' ).first().click(); // What: Row Open Call. Why: An item opens its editor from its row. How: This clicks the first row.
 
@@ -224,7 +179,7 @@ test( 'a new conditional saves', async ( { page : curPagObj } ) => { // What: Co
 
 	// #region Conditional Add
 
-	await opeSecFun( conSecLoc, null ); // What: Section Open Call. Why: The add button lives in the open card. How: This opens it.
+	await opeCarFun( conSecLoc ); // What: Section Open Call. Why: The add button lives in the open card. How: This opens it.
 
 	await conSecLoc.locator( '[data-element-name-hook~="rowAddBut"]' ).click(); // What: Add Click Call. Why: New conditionals start from the add button. How: This opens a new row.
 
@@ -255,7 +210,9 @@ test( 'the reminder options matrix saves', async ( { page : curPagObj } ) => { /
 
 	// #region Matrix Save
 
-	await opeSecFun( remSecLoc, 0 ); // What: Matrix Open Call. Why: The matrix is the first section. How: This opens it.
+	await opeCarFun( remSecLoc ); // What: Card Open Call. Why: A closed card hides its sections. How: This opens it when closed.
+
+	await opeDisFun( remSecLoc.locator( '[data-element-name-hook~="catTogBut"]' ).nth( 0 ) ); // What: Matrix Open Call. Why: The matrix is the first section. How: This opens it.
 
 	await remSecLoc.locator( '[data-element-name-hook~="remMatDiv"] [data-element-name-hook~="togSwiBut"]' ).first().click();          // What: Option Flip Call. Why: One option changes. How: This clicks the first switch.
 	await remSecLoc.locator( '[data-element-name-hook~="matFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Save' } ).click(); // What: Save Click Call. Why: The matrix saves on "Save". How: This clicks it.

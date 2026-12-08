@@ -3,8 +3,11 @@
 
 // #region Imports
 
+import { addRemFun   } from '../support/app.ts';    // What: Add Reminder Function. Why: The reminder checks need reminders added through the real form. How: This opens the quick-add form, types the name, and saves it.
 import { ALL_STA_ARR } from '../support/states.ts'; // What: All State Array. Why: The checklist state is found in the shared list. How: This is searched by its identifier.
 import { expect      } from '@playwright/test';     // What: Expect. Why: Each check passes only when focus lands on the control that takes over. How: This asserts on what each check reads.
+import { opeCarFun   } from '../support/app.ts';    // What: Open Card Function. Why: A closed Data card hides the controls each check needs. How: This opens the card's header when it reads closed.
+import { opeDisFun   } from '../support/app.ts';    // What: Open Disclosure Function. Why: A closed Data section hides the controls each check needs. How: This presses the button when it reads closed.
 import { opeFixFun   } from '../support/app.ts';    // What: Open Fixture Function. Why: Each tab needs the app loaded with data. How: This loads the backup and opens the app.
 import { opeStaFun   } from '../support/states.ts'; // What: Open State Function. Why: The tutorial cards only show on an empty install, which a state opens. How: This opens the checklist state.
 import { selTabFun   } from '../support/app.ts';    // What: Select Tab Function. Why: Each control lives on its own tab. How: This switches to it.
@@ -42,9 +45,9 @@ test( 'a Data tab picker delete confirm hands focus to "Cancel" and back to "Del
 
 	const picLoc = curPagObj.locator( '[data-element-name-hook~="datCatSec"]' ).first(); // What: Picker Locator. Why: Every step works inside one picker's own card. How: This finds the first card.
 
-	await picLoc.locator( '[data-element-name-hook~="catHeaBut"]' ).click(); // What: Card Open Call. Why: The card's disclosures sit inside it once it's open. How: This presses the card's header.
+	await opeCarFun( picLoc ); // What: Card Open Call. Why: The card's disclosures sit inside it once it's open. How: This opens it when closed.
 
-	await picLoc.locator( '[data-element-name-hook~="catTogBut"]' ).filter( { hasText : 'Controls' } ).click(); // What: Controls Open Call. Why: The footer lives inside Controls. How: This presses its toggle.
+	await opeDisFun( picLoc.locator( '[data-element-name-hook~="catTogBut"]' ).filter( { hasText : 'Controls' } ) ); // What: Controls Open Call. Why: The footer lives inside Controls. How: This opens its toggle when closed.
 
 
 	const delButLoc = picLoc.locator( '[data-element-name-hook~="picFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Delete' } ); // What: Delete Locator. Why: The footer's "Delete" is where focus should return. How: This finds the button.
@@ -98,7 +101,7 @@ test( 'a Data tab Controls "Cancel" and the "New Group" close leave focus on a c
 
 	const picLoc = curPagObj.locator( '[data-element-name-hook~="datCatSec"]' ).first(); // What: Picker Locator. Why: Every step works inside one picker's own card. How: This finds the first card.
 
-	await picLoc.locator( '[data-element-name-hook~="catHeaBut"]' ).click(); // What: Card Open Call. Why: The card's disclosures sit inside it once it's open. How: This presses the card's header.
+	await opeCarFun( picLoc ); // What: Card Open Call. Why: The card's disclosures sit inside it once it's open. How: This opens it when closed.
 
 	const conTogLoc = picLoc.locator( '[data-element-name-hook~="catTogBut"]' ).filter( { hasText : 'Controls' } ); // What: Controls Toggle Locator. Why: Closing Controls should hand focus back to it. How: This finds the toggle.
 
@@ -154,18 +157,7 @@ test( 'a Today reminder edit "Cancel" hands focus back to its "Edit" button', as
 
 	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The Reminders list lives on the Today tab, which opens first. How: This loads the backup and opens the app.
 
-
-
-	// #region Reminder Add Steps
-
-	await curPagObj.locator( '[data-element-name-hook~="remAddBut"]' ).click(); // What: Add Open Call. Why: The quick-add form opens from the Reminders header. How: This presses its add button.
-
-	await curPagObj.locator( '[data-element-name-hook~="addNamInp"]' ).fill( 'Focus Reminder' ); // What: Name Fill Call. Why: A reminder needs a name to save. How: This types one.
-
-	await curPagObj.locator( '[data-element-name-hook~="remSavBut"]' ).click(); // What: Add Save Call. Why: The card appears once the reminder is added. How: This saves it.
-
-	// #endregion Reminder Add Steps
-
+	await addRemFun( curPagObj, 'Focus Reminder' ); // What: Reminder Add Call. Why: The card appears once the reminder is added. How: This adds the reminder through the quick-add form.
 
 
 	const carLoc = curPagObj.locator( '[data-element-name-hook~="remCarArt"]' ).filter( { hasText : 'Focus Reminder' } ); // What: Reminder Card Locator. Why: The editor opens from this one card's own buttons. How: This finds the card by the new reminder's name.
@@ -219,9 +211,9 @@ test( 'deleting a Data tab picker announces it and focuses the next card', async
 	const posIndNum = ( await allCarLoc.evaluateAll( ( eleArr ) => eleArr.map( ( eleCur ) => eleCur.hasAttribute( 'data-picker-row-identifier' ) ) ) ).indexOf( true ); // What: Position Index Number. Why: Once the first picker card is gone, the card that follows it takes its place in the list. How: This reads the list position of the first picker card.
 
 
-	await carLoc.first().locator( '[data-element-name-hook~="catHeaBut"]' ).click(); // What: Card Open Call. Why: The card's disclosures sit inside it once it's open. How: This presses the card's header.
+	await opeCarFun( carLoc.first() ); // What: Card Open Call. Why: The card's disclosures sit inside it once it's open. How: This opens it when closed.
 
-	await carLoc.first().locator( '[data-element-name-hook~="catTogBut"]' ).filter( { hasText : 'Controls' } ).click(); // What: Controls Open Call. Why: The footer lives inside Controls. How: This presses its toggle.
+	await opeDisFun( carLoc.first().locator( '[data-element-name-hook~="catTogBut"]' ).filter( { hasText : 'Controls' } ) ); // What: Controls Open Call. Why: The footer lives inside Controls. How: This opens its toggle when closed.
 
 
 	const delButLoc = carLoc.first().locator( '[data-element-name-hook~="picFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Delete' } ); // What: Delete Locator. Why: The footer's "Delete" opens the confirm, whose own "Delete" removes the picker. How: This finds the button by its name.
@@ -251,10 +243,7 @@ test( 'the odds stepper hands focus to its other button at a limit', async ( { p
 	const conSecLoc = curPagObj.locator( '[data-element-name-hook~="conCatSec"]' ); // What: Conditional Section Locator. Why: Conditionals have their own card. How: This finds it.
 
 
-	const heaButLoc = conSecLoc.locator( '[data-element-name-hook~="catHeaBut"]' ).first(); // What: Header Button Locator. Why: The header opens the card. How: This finds it.
-
-
-	if ( await heaButLoc.getAttribute( 'aria-expanded' ) !== 'true' ) await heaButLoc.click(); // What: Card Open Guard. Why: A closed card hides its add button. How: This opens it when closed.
+	await opeCarFun( conSecLoc ); // What: Card Open Call. Why: A closed card hides its add button. How: This opens it when closed.
 
 
 
@@ -288,13 +277,13 @@ test( 'cancelling a new Data tab item hands focus back to "Add to"', async ( { p
 
 	const picLoc = curPagObj.locator( '[data-element-name-hook~="datCatSec"][data-picker-row-identifier]' ).first(); // What: Picker Locator. Why: Every step works inside one picker's own card. How: This finds the first picker card.
 
-	await picLoc.locator( '[data-element-name-hook~="catHeaBut"]' ).click(); // What: Card Open Call. Why: The card's disclosures sit inside it once it's open. How: This presses the card's header.
+	await opeCarFun( picLoc ); // What: Card Open Call. Why: The card's disclosures sit inside it once it's open. How: This opens it when closed.
 
 
 	const iteTogLoc = picLoc.locator( '[data-element-name-hook~="catTogBut"]' ).filter( { hasText : 'Items' } ); // What: Items Toggle Locator. Why: The "Add to" button lives inside Items. How: This finds the toggle.
 
 
-	if ( await iteTogLoc.getAttribute( 'aria-expanded' ) !== 'true' ) await iteTogLoc.click(); // What: Items Open Guard. Why: A closed section hides its add button. How: This opens Items when it reads closed.
+	await opeDisFun( iteTogLoc ); // What: Items Open Call. Why: A closed section hides its add button. How: This opens Items when it reads closed.
 
 
 
@@ -319,22 +308,13 @@ test( 'deleting a Today reminder announces it and focuses a neighboring check bu
 	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The Reminders list lives on the Today tab, which opens first. How: This loads the backup and opens the app.
 
 
-
-	// #region Reminder Add Steps
-
 	for ( const namStr of [ 'Focus Reminder A', 'Focus Reminder B' ] ) { // What: Reminder Add Loop. Why: A deleted card needs a neighbor on at least one side. How: This adds each reminder through the quick-add form.
 
 
-		await curPagObj.locator( '[data-element-name-hook~="remAddBut"]' ).click(); // What: Add Open Call. Why: The quick-add form opens from the Reminders header. How: This presses its add button.
-
-		await curPagObj.locator( '[data-element-name-hook~="addNamInp"]' ).fill( namStr ); // What: Name Fill Call. Why: A reminder needs a name to save. How: This types one.
-
-		await curPagObj.locator( '[data-element-name-hook~="remSavBut"]' ).click(); // What: Add Save Call. Why: The card appears once the reminder is added. How: This saves it.
+		await addRemFun( curPagObj, namStr ); // What: Reminder Add Call. Why: The card appears once the reminder is added. How: This adds the reminder through the quick-add form.
 
 
 	}
-
-	// #endregion Reminder Add Steps
 
 
 
@@ -376,13 +356,13 @@ test( 'deleting a Data tab item announces it and focuses the next row', async ( 
 
 	const picLoc = curPagObj.locator( '[data-element-name-hook~="datCatSec"][data-picker-row-identifier]' ).first(); // What: Picker Locator. Why: Every step works inside one picker's own card. How: This finds the first picker card.
 
-	await picLoc.locator( '[data-element-name-hook~="catHeaBut"]' ).click(); // What: Card Open Call. Why: The card's disclosures sit inside it once it's open. How: This presses the card's header.
+	await opeCarFun( picLoc ); // What: Card Open Call. Why: The card's disclosures sit inside it once it's open. How: This opens it when closed.
 
 
 	const iteTogLoc = picLoc.locator( '[data-element-name-hook~="catTogBut"]' ).filter( { hasText : 'Items' } ); // What: Items Toggle Locator. Why: The item rows live inside Items. How: This finds the toggle.
 
 
-	if ( await iteTogLoc.getAttribute( 'aria-expanded' ) !== 'true' ) await iteTogLoc.click(); // What: Items Open Guard. Why: A closed section hides its rows. How: This opens Items when it reads closed.
+	await opeDisFun( iteTogLoc ); // What: Items Open Call. Why: A closed section hides its rows. How: This opens Items when it reads closed.
 
 
 
@@ -422,10 +402,7 @@ test( 'deleting a Data tab conditional announces it and focuses the next row', a
 	const conSecLoc = curPagObj.locator( '[data-element-name-hook~="conCatSec"]' ); // What: Conditional Section Locator. Why: Every step works inside the Conditionals card. How: This finds it.
 
 
-	const heaButLoc = conSecLoc.locator( '[data-element-name-hook~="catHeaBut"]' ).first(); // What: Header Button Locator. Why: The header opens the card. How: This finds it.
-
-
-	if ( await heaButLoc.getAttribute( 'aria-expanded' ) !== 'true' ) await heaButLoc.click(); // What: Card Open Guard. Why: A closed card hides its rows. How: This opens it when closed.
+	await opeCarFun( conSecLoc ); // What: Card Open Call. Why: A closed card hides its rows. How: This opens it when closed.
 
 
 
@@ -461,22 +438,13 @@ test( 'skipping a Today reminder announces it and focuses a neighboring check bu
 	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The Reminders list lives on the Today tab, which opens first. How: This loads the backup and opens the app.
 
 
-
-	// #region Reminder Add Steps
-
 	for ( const namStr of [ 'Focus Skip A', 'Focus Skip B' ] ) { // What: Reminder Add Loop. Why: A skipped card needs a neighbor on at least one side. How: This adds each reminder through the quick-add form.
 
 
-		await curPagObj.locator( '[data-element-name-hook~="remAddBut"]' ).click(); // What: Add Open Call. Why: The quick-add form opens from the Reminders header. How: This presses its add button.
-
-		await curPagObj.locator( '[data-element-name-hook~="addNamInp"]' ).fill( namStr ); // What: Name Fill Call. Why: A reminder needs a name to save. How: This types one.
-
-		await curPagObj.locator( '[data-element-name-hook~="remSavBut"]' ).click(); // What: Add Save Call. Why: The card appears once the reminder is added. How: This saves it.
+		await addRemFun( curPagObj, namStr ); // What: Reminder Add Call. Why: The card appears once the reminder is added. How: This adds the reminder through the quick-add form.
 
 
 	}
-
-	// #endregion Reminder Add Steps
 
 
 

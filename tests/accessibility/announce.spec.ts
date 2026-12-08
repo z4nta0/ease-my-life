@@ -3,7 +3,10 @@
 
 // #region Imports
 
+import { addRemFun } from '../support/app.ts'; // What: Add Reminder Function. Why: The reminder results need a reminder added through the real form. How: This opens the quick-add form, types the name, and saves it.
 import { expect    } from '@playwright/test';  // What: Expect. Why: Each check passes only when the result is announced and focus lands where it should. How: This asserts on what each check reads.
+import { opeCarFun } from '../support/app.ts'; // What: Open Card Function. Why: A closed Data card hides the rows each result needs. How: This opens the card's header when it reads closed.
+import { opeDisFun } from '../support/app.ts'; // What: Open Disclosure Function. Why: A closed Data section hides the rows each result needs. How: This presses the button when it reads closed.
 import { opeFixFun } from '../support/app.ts'; // What: Open Fixture Function. Why: The Settings tab needs the app loaded with data. How: This loads the backup and opens the app.
 import { selTabFun } from '../support/app.ts'; // What: Select Tab Function. Why: Each form lives on its own tab. How: This switches to it.
 import { senFilFun } from '../support/app.ts'; // What: Send Filled Function. Why: The failed, sent, and copied checks send the form with the server's answer faked. How: This fills the open form, fakes the answer, and presses "Send".
@@ -166,28 +169,10 @@ test( "the reminder form's status region is empty on load and fills once a remin
 
 	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The Reminders list lives on the Today tab, which opens first. How: This loads the backup and opens the app.
 
-
-
-	// #region Region Starts Empty
-
 	await expect( curPagObj.locator( ADD_LOC_STR ) ).toHaveCount( 1 ); // What: One Region Assertion. Why: The region has to be in the list from the first render. How: This checks exactly one is there.
 	await expect( curPagObj.locator( ADD_LOC_STR ) ).toBeEmpty();      // What: Empty Region Assertion. Why: Nothing has been added yet. How: This checks it holds no text.
 
-	// #endregion Region Starts Empty
-
-
-
-	// #region Reminder Add Steps
-
-	await curPagObj.locator( '[data-element-name-hook~="remAddBut"]' ).click(); // What: Add Open Call. Why: The form opens from the Reminders header. How: This presses its add button.
-
-	await curPagObj.locator( '[data-element-name-hook~="addNamInp"]' ).fill( 'Announced Reminder' ); // What: Name Fill Call. Why: A reminder needs a name to save. How: This types one.
-
-	await curPagObj.locator( '[data-element-name-hook~="remSavBut"]' ).click(); // What: Add Save Call. Why: The note shows once the reminder is added. How: This saves it.
-
-	// #endregion Reminder Add Steps
-
-
+	await addRemFun( curPagObj, 'Announced Reminder' ); // What: Reminder Add Call. Why: The note shows once the reminder is added. How: This adds the reminder through the quick-add form.
 
 	await expect( curPagObj.locator( ADD_LOC_STR ) ).not.toBeEmpty();                                // What: Filled Region Assertion. Why: The region announces where the reminder went. How: This checks it now holds the note.
 	await expect( curPagObj.locator( '[data-element-name-hook~="remAddBut"]' ) ).toBeFocused(); // What: Add Focus Assertion. Why: Focus never falls to the page as the quick-add form closes. How: This checks the "Add a Reminder" button holds focus.
@@ -386,17 +371,14 @@ test( 'a deleted Data tab reminder is announced through the shared live region',
 	const remSecLoc = curPagObj.locator( '[data-element-name-hook~="remCatSec"]' ); // What: Reminder Section Locator. Why: Every step works inside the Reminders card. How: This finds it.
 
 
-	const heaButLoc = remSecLoc.locator( '[data-element-name-hook~="catHeaBut"]' ).first(); // What: Header Button Locator. Why: The header opens the card. How: This finds it.
-
-
-	if ( await heaButLoc.getAttribute( 'aria-expanded' ) !== 'true' ) await heaButLoc.click(); // What: Card Open Guard. Why: A closed card hides its rows. How: This opens it when closed.
+	await opeCarFun( remSecLoc ); // What: Card Open Call. Why: A closed card hides its rows. How: This opens it when closed.
 
 
 
 	const iteTogLoc = remSecLoc.locator( '[data-element-name-hook~="catTogBut"]' ).filter( { hasText : 'Items' } ); // What: Items Toggle Locator. Why: The reminder rows live inside Items. How: This finds the toggle.
 
 
-	if ( await iteTogLoc.getAttribute( 'aria-expanded' ) !== 'true' ) await iteTogLoc.click(); // What: Items Open Guard. Why: A closed section hides its rows. How: This opens Items when it reads closed.
+	await opeDisFun( iteTogLoc ); // What: Items Open Call. Why: A closed section hides its rows. How: This opens Items when it reads closed.
 
 
 
@@ -428,17 +410,14 @@ test( 'a saved Data tab reminder is announced through the shared live region', a
 	const remSecLoc = curPagObj.locator( '[data-element-name-hook~="remCatSec"]' ); // What: Reminder Section Locator. Why: Every step works inside the Reminders card. How: This finds it.
 
 
-	const heaButLoc = remSecLoc.locator( '[data-element-name-hook~="catHeaBut"]' ).first(); // What: Header Button Locator. Why: The header opens the card. How: This finds it.
-
-
-	if ( await heaButLoc.getAttribute( 'aria-expanded' ) !== 'true' ) await heaButLoc.click(); // What: Card Open Guard. Why: A closed card hides its rows. How: This opens it when closed.
+	await opeCarFun( remSecLoc ); // What: Card Open Call. Why: A closed card hides its rows. How: This opens it when closed.
 
 
 
 	const iteTogLoc = remSecLoc.locator( '[data-element-name-hook~="catTogBut"]' ).filter( { hasText : 'Items' } ); // What: Items Toggle Locator. Why: The reminder rows live inside Items. How: This finds the toggle.
 
 
-	if ( await iteTogLoc.getAttribute( 'aria-expanded' ) !== 'true' ) await iteTogLoc.click(); // What: Items Open Guard. Why: A closed section hides its rows. How: This opens Items when it reads closed.
+	await opeDisFun( iteTogLoc ); // What: Items Open Call. Why: A closed section hides its rows. How: This opens Items when it reads closed.
 
 
 
@@ -463,10 +442,7 @@ test( 'a saved Data tab conditional is announced through the shared live region'
 	const conSecLoc = curPagObj.locator( '[data-element-name-hook~="conCatSec"]' ); // What: Conditional Section Locator. Why: Every step works inside the Conditionals card. How: This finds it.
 
 
-	const heaButLoc = conSecLoc.locator( '[data-element-name-hook~="catHeaBut"]' ).first(); // What: Header Button Locator. Why: The header opens the card. How: This finds it.
-
-
-	if ( await heaButLoc.getAttribute( 'aria-expanded' ) !== 'true' ) await heaButLoc.click(); // What: Card Open Guard. Why: A closed card hides its rows. How: This opens it when closed.
+	await opeCarFun( conSecLoc ); // What: Card Open Call. Why: A closed card hides its rows. How: This opens it when closed.
 
 
 
@@ -489,13 +465,13 @@ test( 'a deleted Data tab item is announced through the shared live region', asy
 	const picLoc = curPagObj.locator( '[data-element-name-hook~="datCatSec"][data-picker-row-identifier]' ).first(); // What: Picker Locator. Why: Every step works inside one picker's own card. How: This finds the first picker card.
 
 
-	await picLoc.locator( '[data-element-name-hook~="catHeaBut"]' ).click(); // What: Card Open Call. Why: The card's disclosures sit inside it once it's open. How: This presses the card's header.
+	await opeCarFun( picLoc ); // What: Card Open Call. Why: The card's disclosures sit inside it once it's open. How: This opens it when closed.
 
 
 	const iteTogLoc = picLoc.locator( '[data-element-name-hook~="catTogBut"]' ).filter( { hasText : 'Items' } ); // What: Items Toggle Locator. Why: The item rows live inside Items. How: This finds the toggle.
 
 
-	if ( await iteTogLoc.getAttribute( 'aria-expanded' ) !== 'true' ) await iteTogLoc.click(); // What: Items Open Guard. Why: A closed section hides its rows. How: This opens Items when it reads closed.
+	await opeDisFun( iteTogLoc ); // What: Items Open Call. Why: A closed section hides its rows. How: This opens Items when it reads closed.
 
 
 
@@ -528,10 +504,7 @@ test( 'a deleted Data tab conditional is announced through the shared live regio
 	const conSecLoc = curPagObj.locator( '[data-element-name-hook~="conCatSec"]' ); // What: Conditional Section Locator. Why: Every step works inside the Conditionals card. How: This finds it.
 
 
-	const heaButLoc = conSecLoc.locator( '[data-element-name-hook~="catHeaBut"]' ).first(); // What: Header Button Locator. Why: The header opens the card. How: This finds it.
-
-
-	if ( await heaButLoc.getAttribute( 'aria-expanded' ) !== 'true' ) await heaButLoc.click(); // What: Card Open Guard. Why: A closed card hides its rows. How: This opens it when closed.
+	await opeCarFun( conSecLoc ); // What: Card Open Call. Why: A closed card hides its rows. How: This opens it when closed.
 
 
 
@@ -564,17 +537,14 @@ test( 'a saved Data tab reminders Controls matrix is announced through the share
 	const remSecLoc = curPagObj.locator( '[data-element-name-hook~="remCatSec"]' ); // What: Reminder Section Locator. Why: Every step works inside the Reminders card. How: This finds it.
 
 
-	const heaButLoc = remSecLoc.locator( '[data-element-name-hook~="catHeaBut"]' ).first(); // What: Header Button Locator. Why: The header opens the card. How: This finds it.
-
-
-	if ( await heaButLoc.getAttribute( 'aria-expanded' ) !== 'true' ) await heaButLoc.click(); // What: Card Open Guard. Why: A closed card hides its Controls. How: This opens it when closed.
+	await opeCarFun( remSecLoc ); // What: Card Open Call. Why: A closed card hides its Controls. How: This opens it when closed.
 
 
 
 	const conTogLoc = remSecLoc.locator( '[data-element-name-hook~="catTogBut"]' ).filter( { hasText : 'Controls' } ); // What: Controls Toggle Locator. Why: The matrix and its "Save" live inside Controls. How: This finds the toggle.
 
 
-	if ( await conTogLoc.getAttribute( 'aria-expanded' ) !== 'true' ) await conTogLoc.click(); // What: Controls Open Guard. Why: A closed section hides the matrix. How: This opens Controls when it reads closed.
+	await opeDisFun( conTogLoc ); // What: Controls Open Call. Why: A closed section hides the matrix. How: This opens Controls when it reads closed.
 
 
 
@@ -593,11 +563,7 @@ test( 'a skipped Today reminder is announced through the shared live region', as
 	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The Reminders list lives on the Today tab, which opens first. How: This loads the backup and opens the app.
 
 
-	await curPagObj.locator( '[data-element-name-hook~="remAddBut"]' ).click(); // What: Add Open Call. Why: The quick-add form opens from the Reminders header. How: This presses its add button.
-
-	await curPagObj.locator( '[data-element-name-hook~="addNamInp"]' ).fill( 'Skipped Reminder' ); // What: Name Fill Call. Why: A reminder needs a name to save. How: This types one.
-
-	await curPagObj.locator( '[data-element-name-hook~="remSavBut"]' ).click(); // What: Add Save Call. Why: The card appears once the reminder is added. How: This saves it.
+	await addRemFun( curPagObj, 'Skipped Reminder' ); // What: Reminder Add Call. Why: The card appears once the reminder is added. How: This adds the reminder through the quick-add form.
 
 
 	const carLoc = curPagObj.locator( '[data-element-name-hook~="remCarArt"]:not( [data-element-name-hook~="tutCarArt"] )' ).filter( { has : curPagObj.getByRole( 'button', { name : /Skipped Reminder/ } ) } ); // What: Card Locator. Why: The skip works on the new reminder's own card. How: This finds the real reminder card whose check button names it.

@@ -4,6 +4,8 @@
 // #region Imports
 
 import { insClcFun } from './clock.ts'; // What: Install Clock Function. Why: A fresh install still opens on the suites' fixed day. How: This installs the fake clock.
+import { opeCarFun } from './app.ts';   // What: Open Card Function. Why: A closed Data card hides what a state opens. How: This opens the card's header when it reads closed.
+import { opeDisFun } from './app.ts';   // What: Open Disclosure Function. Why: A closed Data section hides what a state opens. How: This presses the button when it reads closed.
 import { opeFixFun } from './app.ts';   // What: Open Fixture Function. Why: Most states run on real data. How: This loads the backup on its fixed day.
 import { selTabFun } from './app.ts';   // What: Select Tab Function. Why: Each state opens one tab. How: This switches to it through the navigation.
 import { senFilFun } from './app.ts';   // What: Send Filled Function. Why: The support form's result states need a send with the server's answer faked. How: This fills the open form, fakes the answer, and presses "Send".
@@ -187,7 +189,7 @@ const EXT_STA_ARR : StaRcdTyp[] = [ // What: Extra State Array. Why: An editor o
 			const carSecLoc = curPagObj.locator( '[data-element-name-hook~="datCatSec"]' ).first(); // What: Card Section Locator. Why: The first picker's card is opened. How: This finds it.
 
 
-			await carSecLoc.locator( '[data-element-name-hook~="catHeaBut"]' ).first().click(); // What: Card Open Call. Why: A closed card hides its sections. How: This opens it.
+			await opeCarFun( carSecLoc ); // What: Card Open Call. Why: A closed card hides its sections. How: This opens it when closed.
 
 
 			for ( const togIndNum of [ 0, 1 ] ) { // What: Section Open Loop. Why: The controls and the items each open on their own. How: This opens each section that's still closed.
@@ -196,7 +198,7 @@ const EXT_STA_ARR : StaRcdTyp[] = [ // What: Extra State Array. Why: An editor o
 				const togButLoc = carSecLoc.locator( '[data-element-name-hook~="catTogBut"]' ).nth( togIndNum ); // What: Toggle Button Locator. Why: Each section has its own toggle. How: This finds it by place.
 
 
-				if ( await togButLoc.getAttribute( 'aria-expanded' ) !== 'true' ) await togButLoc.click(); // What: Section Open Call. Why: Only a closed section needs opening. How: This clicks its toggle when it reads closed.
+				await opeDisFun( togButLoc ); // What: Section Open Call. Why: Only a closed section needs opening. How: This opens its toggle when it reads closed.
 
 
 			}
@@ -706,10 +708,7 @@ const REA_STA_ARR : StaRcdTyp[] = [ // What: Reachable State Array. Why: A pop-u
 			const catSecLoc = curPagObj.locator( '[data-element-name-hook~="conCatSec"]' ); // What: Section Locator. Why: Every step works inside this one section's card. How: This finds it.
 
 
-			const heaButLoc = catSecLoc.locator( '[data-element-name-hook~="catHeaBut"]' ).first(); // What: Header Button Locator. Why: The header opens the card. How: This finds it.
-
-
-			if ( await heaButLoc.getAttribute( 'aria-expanded' ) !== 'true' ) await heaButLoc.click(); // What: Card Open Guard. Why: A closed card hides its add button. How: This opens it when closed.
+			await opeCarFun( catSecLoc ); // What: Card Open Call. Why: A closed card hides its add button. How: This opens it when closed.
 
 
 
@@ -738,10 +737,7 @@ const REA_STA_ARR : StaRcdTyp[] = [ // What: Reachable State Array. Why: A pop-u
 			const catSecLoc = curPagObj.locator( '[data-element-name-hook~="conCatSec"]' ); // What: Section Locator. Why: Every step works inside this one section's card. How: This finds it.
 
 
-			const heaButLoc = catSecLoc.locator( '[data-element-name-hook~="catHeaBut"]' ).first(); // What: Header Button Locator. Why: The header opens the card. How: This finds it.
-
-
-			if ( await heaButLoc.getAttribute( 'aria-expanded' ) !== 'true' ) await heaButLoc.click(); // What: Card Open Guard. Why: A closed card hides its add button. How: This opens it when closed.
+			await opeCarFun( catSecLoc ); // What: Card Open Call. Why: A closed card hides its add button. How: This opens it when closed.
 
 
 
@@ -770,17 +766,14 @@ const REA_STA_ARR : StaRcdTyp[] = [ // What: Reachable State Array. Why: A pop-u
 			const catSecLoc = curPagObj.locator( '[data-element-name-hook~="remCatSec"]' ); // What: Section Locator. Why: Every step works inside this one section's card. How: This finds it.
 
 
-			const heaButLoc = catSecLoc.locator( '[data-element-name-hook~="catHeaBut"]' ).first(); // What: Header Button Locator. Why: The header opens the card. How: This finds it.
-
-
-			if ( await heaButLoc.getAttribute( 'aria-expanded' ) !== 'true' ) await heaButLoc.click(); // What: Card Open Guard. Why: A closed card hides its add button. How: This opens it when closed.
+			await opeCarFun( catSecLoc ); // What: Card Open Call. Why: A closed card hides its add button. How: This opens it when closed.
 
 
 
 			const iteTogLoc = catSecLoc.locator( '[data-element-name-hook~="catTogBut"]' ).filter( { hasText : 'Items' } ); // What: Items Toggle Locator. Why: The add button lives inside Items. How: This finds the toggle.
 
 
-			if ( await iteTogLoc.getAttribute( 'aria-expanded' ) !== 'true' ) await iteTogLoc.click(); // What: Items Open Guard. Why: A closed section hides its add button. How: This opens Items when it reads closed.
+			await opeDisFun( iteTogLoc ); // What: Items Open Call. Why: A closed section hides its add button. How: This opens Items when it reads closed.
 
 
 
@@ -809,17 +802,14 @@ const REA_STA_ARR : StaRcdTyp[] = [ // What: Reachable State Array. Why: A pop-u
 			const catSecLoc = curPagObj.locator( '[data-element-name-hook~="remCatSec"]' ); // What: Section Locator. Why: Every step works inside this one section's card. How: This finds it.
 
 
-			const heaButLoc = catSecLoc.locator( '[data-element-name-hook~="catHeaBut"]' ).first(); // What: Header Button Locator. Why: The header opens the card. How: This finds it.
-
-
-			if ( await heaButLoc.getAttribute( 'aria-expanded' ) !== 'true' ) await heaButLoc.click(); // What: Card Open Guard. Why: A closed card hides its add button. How: This opens it when closed.
+			await opeCarFun( catSecLoc ); // What: Card Open Call. Why: A closed card hides its add button. How: This opens it when closed.
 
 
 
 			const iteTogLoc = catSecLoc.locator( '[data-element-name-hook~="catTogBut"]' ).filter( { hasText : 'Items' } ); // What: Items Toggle Locator. Why: The add button lives inside Items. How: This finds the toggle.
 
 
-			if ( await iteTogLoc.getAttribute( 'aria-expanded' ) !== 'true' ) await iteTogLoc.click(); // What: Items Open Guard. Why: A closed section hides its add button. How: This opens Items when it reads closed.
+			await opeDisFun( iteTogLoc ); // What: Items Open Call. Why: A closed section hides its add button. How: This opens Items when it reads closed.
 
 
 

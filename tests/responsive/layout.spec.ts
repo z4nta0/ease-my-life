@@ -3,11 +3,13 @@
 
 // #region Imports
 
-import { expect    } from '@playwright/test';    // What: Expect. Why: A layout passes only with no problems found. How: This asserts the list is empty.
-import { mkdirSync } from 'node:fs';             // What: Make Directory Sync. Why: Screenshots need their folder. How: This creates it.
-import { opeFixFun } from '../support/app.ts';   // What: Open Fixture Function. Why: Layouts are checked on real data. How: This opens the backup on a fixed day.
-import { selTabFun } from '../support/app.ts';   // What: Select Tab Function. Why: Each tab is measured in turn. How: This switches tabs.
-import { test      } from '@playwright/test';    // What: Test. Why: Each width and page state is its own test. How: This declares them.
+import { expect    } from '@playwright/test';  // What: Expect. Why: A layout passes only with no problems found. How: This asserts the list is empty.
+import { mkdirSync } from 'node:fs';           // What: Make Directory Sync. Why: Screenshots need their folder. How: This creates it.
+import { opeCarFun } from '../support/app.ts'; // What: Open Card Function. Why: A closed Data card hides its body. How: This opens the card's header when it reads closed.
+import { opeDisFun } from '../support/app.ts'; // What: Open Disclosure Function. Why: A closed Data section hides its body. How: This presses the button when it reads closed.
+import { opeFixFun } from '../support/app.ts'; // What: Open Fixture Function. Why: Layouts are checked on real data. How: This opens the backup on a fixed day.
+import { selTabFun } from '../support/app.ts'; // What: Select Tab Function. Why: Each tab is measured in turn. How: This switches tabs.
+import { test      } from '@playwright/test';  // What: Test. Why: Each width and page state is its own test. How: This declares them.
 
 
 import type { Page } from '@playwright/test'; // What: Page. Why: The helpers drive the page. How: This types the page parameters.
@@ -450,11 +452,11 @@ const PAG_STA_ARR : PagStaTyp[] = [ // What: Page State Array. Why: Four tabs as
 			const carSecLoc = curPagObj.locator( '[data-element-name-hook~="datCatSec"][data-picker-row-identifier]' ).first(); // What: Card Section Locator. Why: The first picker card is opened. How: This finds it.
 
 
-			if ( await carSecLoc.locator( '[data-element-name-hook~="catHeaBut"][aria-expanded="false"]' ).count() ) await carSecLoc.locator( '[data-element-name-hook~="catHeaBut"]' ).click(); // What: Card Open Call. Why: A closed card hides its body. How: This opens it when closed.
+			await opeCarFun( carSecLoc ); // What: Card Open Call. Why: A closed card hides its body. How: This opens it when closed.
 
 
 
-			for ( const togButLoc of await carSecLoc.locator( '[data-element-name-hook~="catTogBut"]' ).all() ) if ( await togButLoc.getAttribute( 'aria-expanded' ) !== 'true' ) await togButLoc.click(); // What: Section Open Loop. Why: Controls and items open separately. How: This opens each closed one.
+			for ( const togButLoc of await carSecLoc.locator( '[data-element-name-hook~="catTogBut"]' ).all() ) await opeDisFun( togButLoc ); // What: Section Open Loop. Why: Controls and items open separately. How: This opens each closed one.
 
 
 		}
