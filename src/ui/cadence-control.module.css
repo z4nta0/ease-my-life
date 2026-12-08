@@ -248,6 +248,8 @@
 
 
 
+/* #region ancFadDiv */
+
 .ancFadDiv { /* What: Anchor Fade Div. Why: Switching cadence swaps the anchor field below, which should ease in rather than snap. How: This fades the block in each time it remounts. */
 
 
@@ -268,6 +270,10 @@
 
 
 }
+
+/* What: Form Field Div Pointer. Why: Each anchor field inside the fading block is a form field like the cadence field above it. How: Its rule sits in the forFieDiv region. */
+
+/* #endregion ancFadDiv */
 
 /* #endregion cadConDiv */
 

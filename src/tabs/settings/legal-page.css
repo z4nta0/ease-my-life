@@ -103,6 +103,9 @@
 
 }
 
+
+/* #region legPagHed */
+
 .legPagHed,
 .legPagMai,
 .legPagFoo { /* What: Page Columns. Why: The header, document, and footer read as one centered column. How: This caps each at the document's text width plus its side padding and centers it. */
@@ -111,6 +114,14 @@
 	margin    : 0 auto;
 	max-width : calc( var( --cdn-pow-012 ) * var( --fon-siz-p01 ) + var( --spa-hor-p02 ) * 2 ); /* Core-Design-Number to the Power of 12 ~= 29.207, Font Size Base Plus 1 ~= 14.572px, Spacing Horizontal Base Plus 2 ~= 25.572px */ /* What: Page Column Maximum Width. Why: The column should fit the document's paragraphs at the base text width rather than a free-standing number. How: This is the base text width at the paragraphs' font size plus the column's side padding, counted twice, since the box is border-box. */
 	padding   : 0 var( --spa-hor-p02 );                                                         /* Spacing Horizontal Base Plus 2 ~= 25.572px */
+
+
+}
+
+.legPagHed { /* What: Legal Page Header. Why: The page opens with the app's name, leading back to it. How: This spaces the header from the top of the page. */
+
+
+	padding-top : var( --spa-ver-p02 ); /* Spacing Vertical Base Plus 2 ~= 25.572px */
 
 
 }
@@ -162,17 +173,6 @@
 
 }
 
-
-/* #region legPagHed */
-
-.legPagHed { /* What: Legal Page Header. Why: The page opens with the app's name, leading back to it. How: This spaces the header from the top of the page. */
-
-
-	padding-top : var( --spa-ver-p02 ); /* Spacing Vertical Base Plus 2 ~= 25.572px */
-
-
-}
-
 .braHomAnc { /* What: Brand Home Anchor. Why: The app's name should read as its wordmark and take the reader back to the app. How: This sets it in the brand face, larger and bold, in the main text color without an underline. */
 
 
@@ -191,6 +191,7 @@
 
 /* #region legPagMai */
 
+/* What: Page Columns Pointer. Why: The main column is centered the way the header is. How: Its rule sits in the legPagHed region. */
 .legPagMai { /* What: Legal Page Main. Why: The document needs room below it before the footer. How: This pads the column's bottom. */
 
 
@@ -201,6 +202,8 @@
 
 
 /* #region legDocArt */
+
+/* What: Page Text Links Pointer. Why: The links in the document's text answer hover, press, and focus like the header's link. How: Their rules sit in the legPagHed region. */
 
 .legDocArt h1 { /* What: Legal Document Title. Why: The document opens with its own name. How: This sets it large and tight. */
 
@@ -238,6 +241,9 @@
 
 
 
+/* #region legPagFoo */
+
+/* What: Page Columns Pointer. Why: The footer is centered the way the header is. How: Its rule sits in the legPagHed region. */
 .legPagFoo { /* What: Legal Page Footer. Why: The reader needs a way to the other legal document and back to the app. How: This sets a bordered row of links that wraps where it runs out of room, holding both links on one line at 320px wide and wider. */
 
 
@@ -250,6 +256,10 @@
 
 
 }
+
+/* What: Legal Link Anchor Pointer. Why: The footer's links answer hover, press, and focus like the header's link. How: Their rules sit in the legPagHed region. */
+
+/* #endregion legPagFoo */
 
 /* #endregion legPagBod */
 

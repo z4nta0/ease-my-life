@@ -1186,20 +1186,6 @@
 
 }
 
-.maiInnDiv { /* What: Main Inner Div. Why: Every tab but Today reads in one centered, capped column. How: This centers a capped flex column with a top offset and a gap between sections. */
-
-
-	display        : flex;
-	flex-direction : column;
-	gap            : var( --spa-ver-p02 );                /* Spacing Vertical Base Plus 2 ~= 25.572px */
-	margin         : 0 auto;
-	max-width      : calc( var( --ver-rhy-p14 ) * 1rem ); /* Vertical Rhythm Base Plus 14 ~= 746.868px */
-	padding-top    : var( --spa-ver-p02 );                /* Spacing Vertical Base Plus 2 ~= 25.572px */
-	position       : relative;
-
-
-}
-
 .tabFadDiv { /* What: Tab Fade Div. Why: Switching tabs should fade and lift the new tab in rather than snap. How: This plays the shared fade each time the keyed wrapper remounts. */
 
 
@@ -1217,6 +1203,20 @@
 
 
 	}
+
+
+}
+
+.maiInnDiv { /* What: Main Inner Div. Why: Every tab but Today reads in one centered, capped column. How: This centers a capped flex column with a top offset and a gap between sections. */
+
+
+	display        : flex;
+	flex-direction : column;
+	gap            : var( --spa-ver-p02 );                /* Spacing Vertical Base Plus 2 ~= 25.572px */
+	margin         : 0 auto;
+	max-width      : calc( var( --ver-rhy-p14 ) * 1rem ); /* Vertical Rhythm Base Plus 14 ~= 746.868px */
+	padding-top    : var( --spa-ver-p02 );                /* Spacing Vertical Base Plus 2 ~= 25.572px */
+	position       : relative;
 
 
 }

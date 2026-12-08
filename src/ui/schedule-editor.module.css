@@ -505,6 +505,9 @@
 /* #endregion fieRowDiv */
 
 
+
+/* #region ancFadDiv */
+
 .ancFadDiv { /* What: Anchor Fade Div. Why: The "counted from" hint appears when an interval goes above 1, and should ease in rather than snap. How: This fades the block in each time it mounts. */
 
 
@@ -525,6 +528,10 @@
 
 
 }
+
+/* What: Field Hint Paragraph Pointer. Why: The faded "counted from" hint is a field hint paragraph like the others. How: Its rule sits in the fieHinPar region. */
+
+/* #endregion ancFadDiv */
 
 /* #endregion forFieDiv */
 
