@@ -30,6 +30,7 @@ import { SorSelCom    } from './sort-select.tsx';                   // What: Sor
 import { useEscCanFun } from '../../ui/escape-cancel.ts';           // What: Use Escape Cancel Function. Why: ConEdiCom's Escape key must cancel the current edit (or back out of a delete confirm) the same way every other editor in the app does. How: This is called once inside ConEdiCom.
 import { useFocHanFun } from '../../ui/focus-handoff.ts';           // What: Use Focus Handoff Function. Why: A row's collapse button must hand focus on when it closes the row. How: This is called once inside ConManCom.
 import { useLeaMouFun } from '../../ui/leave-mount.ts';             // What: Use Leave Mount Function. Why: The name error keeps its last message mounted while it fades out. How: This is called once in ConEdiCom to hold namErrStr through its leave.
+import { useNewScrFun } from './row-effects.ts';                    // What: Use New Scroll Function. Why: A freshly-created conditional's form should scroll into view once it has opened. How: This hook scrolls the open row only while a pending new conditional exists.
 import { useTrgMapFun } from '../../ui/focus-handoff.ts';           // What: Use Trigger Map Function. Why: Each row needs its opening button found again when it closes. How: This is called once inside ConManCom.
 
 
@@ -873,36 +874,7 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 	const opeRowRef = React.useRef< HTMLDivElement | null >( null ); // What: Open Row Reference. Why: A brand-new conditional's own "Add a conditional" click needs a handle on the resulting row so it can be scrolled into view. How: This is attached to whichever row is currently open.
 
 
-	React.useEffect( () => { // What: Scroll Into View Effect. Why: A freshly-created conditional's own form should scroll into view once its ColDisCom has actually finished opening. How: This waits the p02 duration step (matching the ColDisCom open animation) before scrolling, or scrolls instantly under reduced motion.
-
-
-		const notOpeBoo = !opeIdeStr;         // What: Not Open Boolean. Why: No row is open, so there is nothing to scroll to. How: This negates opeIdeStr.
-		const notPenBoo = !penConObj;         // What: Not Pending Boolean. Why: Only a brand-new pending row needs this scroll. How: This negates penConObj.
-		const notRowBoo = !opeRowRef.current; // What: Not Row Boolean. Why: The row's node must be mounted before it can scroll. How: This negates opeRowRef.current.
-
-		const skiScrBoo = notOpeBoo || notPenBoo || notRowBoo; // What: Skip Scroll Boolean. Why: Any one missing piece means this effect has nothing to do. How: This ORs the 3 checks above.
-
-
-		if ( skiScrBoo ) return; // What: Not Applicable Guard. Why: Only a brand-new (pending), currently-open row with a mounted ref needs this scroll. How: This bails out whenever any of the 3 conditions isn't met.
-
-
-
-		const rowCurEle = opeRowRef.current!; // What: Row Current Element. Why: The scroll call below needs a stable local reference to the live row node. How: This reads opeRowRef.current once and reuses it. // What: Non-Null Note. Why: The skip guard above already returned when the row wasn't mounted. How: The ! tells TypeScript the row is set here.
-
-
-
-		if ( redMotFun() ) { rowCurEle.scrollIntoView( { behavior : 'auto', block : 'nearest' } ); return; } // What: Reduced Motion Guard. Why: A user who prefers reduced motion should see this scroll happen instantly, not after a delay. How: This scrolls immediately and returns early.
-
-
-
-		const scrTimNum = setTimeout( () => rowCurEle.scrollIntoView( { behavior : 'smooth', block : 'nearest' } ), durMilFun( 'p02' ) ); // What: Scroll Timeout Number. Why: The ColDisCom open animation needs to finish growing the editor before the scroll starts, or it would scroll to the wrong final position. How: This schedules the smooth scroll after that animation's own p02 duration step. // Duration Base Plus 2 ~= 277.0ms
-
-
-
-		return () => clearTimeout( scrTimNum ); // What: Effect Cleanup Return. Why: A stale scroll must not fire after this effect re-runs (e.g. a different row opens) or the component unmounts. How: This cancels scrTimNum.
-
-
-	}, [ opeIdeStr, penConObj ] ); // What: Effect Dependency Array. Why: This scroll only ever needs to reconsider itself when which row is open, or whether it's a pending new one, actually changes. How: opeIdeStr and penConObj are set together when a new conditional opens, and a re-run after penConObj clears returns at the guard.
+	useNewScrFun( opeIdeStr, opeRowRef, () => !!penConObj, penConObj ); // What: New Row Scroll Hook Call. Why: A freshly-created conditional's own form should scroll into view once its editor has opened. How: This scrolls the open row only while a pending new conditional exists, re-running when penConObj changes, through the shared row effect.
 
 	// #endregion New Row Scroll
 

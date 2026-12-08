@@ -48,7 +48,9 @@ import { togFadFun    } from '../../ui/edge-fade.ts';               // What: Tog
 import { UnmWatCom    } from './unmount-watcher.ts';                // What: Unmount Watcher Component. Why: An open row that disappears some other way than its own chevron or "Save" still keeps its edits. How: This is rendered inside the open row's editor.
 import { useEmlTouFun } from '../../state/tour-bus.ts';             // What: Use Ease-My-Life Tour Function. Why: Several controls in this file must disable themselves or highlight during specific onboarding tour steps. How: This is called once to read the shared tour event bus's fields, such as touPhaStr.
 import { useFocHanFun } from '../../ui/focus-handoff.ts';           // What: Use Focus Handoff Function. Why: A row's own collapse button must hand focus on when it closes the row. How: This is called once inside the Data tab's component.
+import { useInsRepFun } from './row-effects.ts';                    // What: Use Insert Replay Function. Why: An item whose editor just closed should replay its insert entrance. How: This hook stages that item's own ID for the entrance.
 import { useIteDraFun } from '../../ui/record-draft.ts';            // What: Use Item Draft Function. Why: The open item row edits a local draft, committed when the row closes. How: This is called once with whichever item's row is open.
+import { useNewScrFun } from './row-effects.ts';                    // What: Use New Scroll Function. Why: A freshly-created item's form should scroll into view once it has opened. How: This hook scrolls the open row only when it's brand new.
 import { useTrgMapFun } from '../../ui/focus-handoff.ts';           // What: Use Trigger Map Function. Why: Each picker's Controls and each item's row need their opening control found again when they close. How: This is called once inside the Data tab's component.
 
 
@@ -398,56 +400,14 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 	const preOpeRef = React.useRef< string | null >( null );                               // What: Previous Open Reference. Why: The insert-entrance replay effect below needs to compare against whichever item was open on the previous render. How: This starts null and is updated by the effect below on every change.
 
 
-	React.useEffect( () => { // What: Insert Replay Effect. Why: Whenever an item's editor closes ("Save", "Cancel", delete, or the row's own collapse chevron), it should replay the same insert-entrance treatment a freshly-created row gets, instead of silently snapping into its new sorted position. How: This detects the transition and flags the previously-open item's own ID for insIteStr.
-
-
-		const preIteStr = preOpeRef.current; // What: Previous Item String. Why: Detecting an actual close requires comparing against what was open before this render. How: This reads preOpeRef.current once.
-
-
-		if ( preIteStr != null && preIteStr !== opeIteStr ) setInsIteStr( preIteStr ); // What: Replay Guard. Why: Only an item that was open and no longer is should replay its own entrance. How: This flags preIteStr for insIteStr only when both conditions hold.
-
-
-
-		preOpeRef.current = opeIteStr; // What: Previous Open Update. Why: The next run of this effect needs to compare against whatever is open now. How: This overwrites preOpeRef with opeIteStr.
-
-
-	}, [ opeIteStr ] ); // What: Effect Dependency Array. Why: This only ever needs to reconsider itself when which item is open actually changes. How: opeIteStr is the single value this effect's own guard is built around.
+	useInsRepFun( opeIteStr, preOpeRef, setInsIteStr ); // What: Insert Replay Hook Call. Why: An item whose editor just closed should replay its insert entrance instead of snapping into its new sorted position. How: This stages the previously-open item's own ID for insIteStr through the shared row effect.
 
 
 
 	const opeRowRef = React.useRef< HTMLDivElement | null >( null ); // What: Open Row Reference. Why: A brand-new item's own "Add to X" click needs a handle on the resulting row so it can be scrolled into view. How: This is attached to whichever row is currently open.
 
 
-	React.useEffect( () => { // What: Scroll Into View Effect. Why: A freshly-created item's own form should scroll into view once its ColDisCom has actually finished opening. How: This waits one p02 duration step, the ColDisCom open animation's own length, before a smooth scroll, or scrolls instantly under reduced motion.
-
-
-		const notNewBoo = newIteRef.current !== opeIteStr; // What: Not New Boolean. Why: Only a brand-new item needs this scroll. How: This checks the open item isn't the one newIteRef marks.
-		const notOpeBoo = !opeIteStr;                      // What: Not Open Boolean. Why: No item is open, so there is nothing to scroll to. How: This negates opeIteStr.
-		const notRowBoo = !opeRowRef.current;              // What: Not Row Boolean. Why: The row's node must be mounted before it can scroll. How: This negates opeRowRef.current.
-
-		const skiScrBoo = notOpeBoo || notNewBoo || notRowBoo; // What: Skip Scroll Boolean. Why: Any one missing piece means this effect has nothing to do. How: This ORs the 3 checks above.
-
-
-		if ( skiScrBoo ) return; // What: Not Applicable Guard. Why: Only a brand-new, currently-open item with a mounted ref needs this scroll. How: This bails out whenever any of the 3 conditions isn't met.
-
-
-
-		const rowCurEle = opeRowRef.current!; // What: Row Current Element. Why: The scroll call below needs a stable local reference to the live row node. How: This reads opeRowRef.current once and reuses it. // What: Non-Null Note. Why: The skip guard above already returned when the row wasn't mounted. How: The ! tells TypeScript the row is set here.
-
-
-
-		if ( redMotFun() ) { rowCurEle.scrollIntoView( { behavior : 'auto', block : 'nearest' } ); return; } // What: Reduced Motion Guard. Why: A user who prefers reduced motion should see this scroll happen instantly. How: This scrolls immediately and returns early.
-
-
-
-		const scrTimNum = setTimeout( () => rowCurEle.scrollIntoView( { behavior : 'smooth', block : 'nearest' } ), durMilFun( 'p02' ) ); // What: Scroll Timeout Number. Why: The ColDisCom open animation needs to finish growing the editor before the scroll starts. How: This schedules the smooth scroll after that animation's own p02 duration step. // Duration Base Plus 2 ~= 277.0ms
-
-
-
-		return () => clearTimeout( scrTimNum ); // What: Effect Cleanup Return. Why: A stale scroll must not fire after this effect re-runs or the component unmounts. How: This cancels scrTimNum.
-
-
-	}, [ opeIteStr ] ); // What: Effect Dependency Array. Why: This scroll only ever needs to reconsider itself when which item is open actually changes. How: opeIteStr is the single value this effect's own guard is built around.
+	useNewScrFun( opeIteStr, opeRowRef, () => newIteRef.current === opeIteStr, undefined ); // What: New Row Scroll Hook Call. Why: A freshly-created item's own form should scroll into view once its editor has opened. How: This scrolls the open row only when newIteRef still marks it, reading the ref when the effect runs, through the shared row effect.
 
 
 

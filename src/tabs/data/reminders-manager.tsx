@@ -27,6 +27,8 @@ import { SorSelCom    } from './sort-select.tsx';                   // What: Sor
 import { TAS_NAM_OBJ  } from '../../core/tasks.ts';                 // What: Tasks Namespace Object. Why: A reminder's own summary, next date, and default shape defer to the reminders engine instead of duplicating its logic. How: This namespace object is called throughout RemManCom.
 import { UnmWatCom    } from './unmount-watcher.ts';                // What: Unmount Watcher Component. Why: An open reminder row or the settings matrix that disappears without its own "Save" still keeps its edits. How: This is rendered inside each, reporting its unmount.
 import { useFocHanFun } from '../../ui/focus-handoff.ts';           // What: Use Focus Handoff Function. Why: A row's collapse button must hand focus on when it closes the row. How: This is called once inside RemManCom.
+import { useInsRepFun } from './row-effects.ts';                    // What: Use Insert Replay Function. Why: A reminder whose editor just closed should replay its insert entrance. How: This hook stages that reminder's own ID for the entrance.
+import { useNewScrFun } from './row-effects.ts';                    // What: Use New Scroll Function. Why: A freshly-created reminder's form should scroll into view once it has opened. How: This hook scrolls the open row only when it's brand new.
 import { useTasDraFun } from '../../ui/record-draft.ts';            // What: Use Task Draft Function. Why: The open reminder row edits a local draft, committed when the row closes. How: This is called once inside RemManCom with the open reminder.
 import { useTrgMapFun } from '../../ui/focus-handoff.ts';           // What: Use Trigger Map Function. Why: The Controls disclosure and each row need their opening control found again when they close. How: This is called once inside RemManCom.
 
@@ -671,53 +673,11 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 
 
 
-	React.useEffect( () => { // What: Replay Insert Effect. Why: Whichever reminder's own editor just closed ("Save", "Cancel", "Delete", or the row's own collapse chevron) should replay the insert entrance once it settles into its (possibly new, now-unfrozen) sorted position, instead of silently snapping there. How: This detects an opeIdeStr transition away from a real ID, then stages that ID as insIdeStr.
-
-
-		const preOpeStr = preOpeRef.current; // What: Previous Open String. Why: This is compared against opeIdeStr below to detect the exact close transition. How: This reads preOpeRef's own remembered prior value.
-
-
-		if ( preOpeStr != null && preOpeStr !== opeIdeStr ) setInsIdeStr( preOpeStr ); // What: Close Transition Guard. Why: Only a genuine "was open, now isn't (or moved to a different row)" transition should replay the insert entrance. How: This stages preOpeStr as insIdeStr only when both conditions hold.
+	useInsRepFun( opeIdeStr, preOpeRef, setInsIdeStr ); // What: Insert Replay Hook Call. Why: Whichever reminder's own editor just closed should replay the insert entrance once it settles into its (possibly new, now-unfrozen) sorted position. How: This stages the previously-open reminder's own ID as insIdeStr through the shared row effect.
 
 
 
-		preOpeRef.current = opeIdeStr; // What: Previous Open Snapshot Update. Why: The next run of this effect needs to compare against whatever opeIdeStr is right now. How: This overwrites preOpeRef with opeIdeStr's own current value.
-
-
-	}, [ opeIdeStr ] ); // What: Effect Dependency Array. Why: This effect only needs to re-run when opeIdeStr itself changes, since that's the exact transition it watches for. How: opeIdeStr is compared against preOpeRef's own remembered prior value every run.
-
-
-
-	React.useEffect( () => { // What: Scroll Into View Effect. Why: Only a brand-new reminder's own editor opening should auto-scroll; reopening an existing reminder's editor should not yank the viewport. How: This guards on newAddRef still matching opeIdeStr, then scrolls opeRowRef's own current node into view, waiting for the ColDisCom open animation to finish first (unless reduced motion).
-
-
-		const notNewBoo = newAddRef.current !== opeIdeStr; // What: Not New Boolean. Why: Reopening an existing reminder must not scroll. How: This checks newAddRef's own current ID doesn't match opeIdeStr.
-		const notOpeBoo = !opeIdeStr;                      // What: Not Open Boolean. Why: No row is open, so there is nothing to scroll to. How: This negates opeIdeStr.
-		const notRowBoo = !opeRowRef.current;              // What: Not Row Boolean. Why: The row's node must be mounted before it can scroll. How: This negates opeRowRef.current.
-
-		const skiScrBoo = notOpeBoo || notNewBoo || notRowBoo; // What: Skip Scroll Boolean. Why: Any one missing piece means this effect has nothing to do. How: This ORs the 3 checks above.
-
-
-		if ( skiScrBoo ) return; // What: Not-A-New-Open Guard. Why: Every other case (no row open, a re-opened existing row, or the ref not yet attached) should do nothing at all. How: This returns when skiScrBoo is true.
-
-
-
-		const rowCurEle = opeRowRef.current!; // What: Row Current Element. Why: This gives a stable local reference to the live row DOM node for this scroll pass. How: This is read once from opeRowRef.current and reused below. // What: Non-Null Note. Why: The skip guard above already returned when the row wasn't mounted. How: The ! tells TypeScript the row is set here.
-
-
-
-		if ( redMotFun() ) { rowCurEle.scrollIntoView( { behavior : 'auto', block : 'nearest' } ); return; } // What: Reduced Motion Guard. Why: A user who prefers reduced motion should get an instant scroll instead of a smooth, timed one. How: This scrolls instantly and returns early when redMotFun reports true.
-
-
-
-		const scrTimNum = setTimeout( () => rowCurEle.scrollIntoView( { behavior : 'smooth', block : 'nearest' } ), durMilFun( 'p02' ) ); // What: Scroll Timeout Number. Why: The ColDisCom open animation (see .colDisDiv in ui/collapse.module.css) needs to finish growing the editor below the row header before scrolling, or the scroll target would still be moving. How: This waits that animation's own p02 duration step, then scrolls smoothly. // Duration Base Plus 2 ~= 277.0ms
-
-
-
-		return () => clearTimeout( scrTimNum ); // What: Effect Cleanup Return. Why: A pending scroll must not fire after this effect re-runs or the component unmounts. How: This clears scrTimNum.
-
-
-	}, [ opeIdeStr ] ); // What: Effect Dependency Array. Why: This effect only needs to re-run when opeIdeStr itself changes, since that's the exact condition its own guard checks. How: opeIdeStr is read directly inside the effect body above.
+	useNewScrFun( opeIdeStr, opeRowRef, () => newAddRef.current === opeIdeStr, undefined ); // What: New Row Scroll Hook Call. Why: Only a brand-new reminder's own editor opening should auto-scroll; reopening an existing reminder's editor should not yank the viewport. How: This scrolls the open row only when newAddRef still matches opeIdeStr, reading the ref when the effect runs, through the shared row effect.
 
 
 
