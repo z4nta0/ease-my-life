@@ -377,7 +377,7 @@
 
 
 }
-.groPilBut--new:hover { /* What: Hovered Group Pill Button New. Why: The pill should respond to the pointer. How: This turns it the accent color. */
+.groPilBut.groPilBut--new:hover { /* What: Hovered Group Pill Button New. Why: The pill should respond to the pointer, and the plain pill's hover rule would otherwise outrank this one. How: This turns it the accent color, chaining the base class to match that rule's specificity and win by coming later. */
 
 
 	border-color : var( --acc-mai-col ); /* Accent Main Color = oklch( 0.5 0.14 250 ) */

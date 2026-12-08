@@ -256,7 +256,7 @@
 
 }
 
-.datLinBut { /* What: Date Link Button. Why: The anchor date inside the hint should read as something to click and change. How: This styles a bare button as a bold, underlined accent link, and eases its hover dim, press dim, and focus ring. */
+.datLinBut { /* What: Date Link Button. Why: The anchor date inside the hint should read as something to click and change. How: This styles a bare button as a bold, underlined accent link, and eases its hover dim, press dim, and focus ring, including the ring's rounded corners. */
 
 
 	background                : none;
@@ -269,7 +269,7 @@
 	text-decoration           : underline;
 	text-decoration-thickness : 1px;                  /* What: Literal Underline Thickness. Why: WebKit doesn't snap an underline's thickness to whole pixels, so the base border width token draws two rows there. How: A literal 1px draws one row in all three engines. */
 	text-underline-offset     : var( --spa-ver-m07 ); /* Spacing Vertical Base Minus 7 ~= 2.035px */
-	transition                : opacity var( --dur-tra-m02 ) var( --mot-sta-eas ), outline-offset var( --dur-tra-bas ) var( --mot-sta-eas ), outline-width var( --dur-tra-bas ) var( --mot-sta-eas ); /* Duration Transition Base Minus 2 ~= 89.9ms, Motion Standard Easing = ease, Duration Transition Base ~= 157.8ms */
+	transition                : border-radius var( --dur-tra-bas ) var( --mot-sta-eas ), opacity var( --dur-tra-m02 ) var( --mot-sta-eas ), outline-offset var( --dur-tra-bas ) var( --mot-sta-eas ), outline-width var( --dur-tra-bas ) var( --mot-sta-eas ); /* Duration Transition Base ~= 157.8ms, Motion Standard Easing = ease, Duration Transition Base Minus 2 ~= 89.9ms */
 
 
 }
