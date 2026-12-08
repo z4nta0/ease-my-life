@@ -88,7 +88,37 @@ const EXT_STA_ARR : StaRcdTyp[] = [ // What: Extra State Array. Why: An editor o
 		tabStr : 'today',
 		widNum : 375,
 
-		actFun : async ( curPagObj ) => { await curPagObj.locator( '[data-element-name-hook~="todCarArt"] [aria-label="Edit"]' ).first().click(); } // What: Editor Action Function. Why: The state shows an item's editor open. How: This presses the "Edit" button on Today's first card.
+		actFun : async ( curPagObj ) => { // What: Editor Action Function. Why: The state shows an item's editor open, and the feedback probe flips its boost reset, which a boost of 0 leaves disabled and so unreachable, while the list is drawn at random and any card's item may hold no boost. How: This presses each card's "Edit" button in turn, closing it again, until an editor shows an enabled boost reset, and leaves the first card's editor open when none does.
+
+
+			const ediLocObj = curPagObj.locator( '[data-element-name-hook~="todCarArt"] [aria-label="Edit"]' ); // What: Edit Locator Object. Why: Each card's "Edit" button is tried in page order. How: This matches the "Edit" button of every Today card.
+			const ediCouNum = await ediLocObj.count();                                                          // What: Edit Count Number. Why: The loop below tries each button once. How: This counts the matches.
+
+
+			for ( let butIndNum = 0; butIndNum < ediCouNum; butIndNum++ ) { // What: Button Index Loop. Why: The first card whose editor shows an enabled boost reset is the one to open. How: This opens each card's editor in turn, keeping the first that qualifies.
+
+
+				await ediLocObj.nth( butIndNum ).click(); // What: Editor Open Call. Why: The card's editor shows its boost reset only once open. How: This presses the card's "Edit" button.
+
+				await curPagObj.evaluate( () => new Promise< void >( ( resCurFun ) => requestAnimationFrame( () => requestAnimationFrame( () => resCurFun() ) ) ) ); // What: Editor Render Wait. Why: The editor has to be drawn before its boost reset is looked for. How: This waits two animation frames.
+
+
+
+				if ( await curPagObj.locator( '[class*="booResBut"]:not( :disabled )' ).count() > 0 ) return; // What: Boost Reset Guard. Why: An editor with an enabled boost reset is the one the state needs. How: This leaves it open and ends the action.
+
+
+
+				await ediLocObj.nth( butIndNum ).click(); // What: Editor Close Call. Why: The next card's editor has to open alone. How: This presses the same "Edit" button again to close it.
+
+
+			}
+
+
+
+			await ediLocObj.first().click(); // What: Fallback Open Call. Why: With no enabled boost reset anywhere the state still shows an editor. How: This opens the first card's editor.
+
+
+		}
 
 
 	},

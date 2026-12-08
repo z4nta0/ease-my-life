@@ -1551,8 +1551,8 @@ async function hovProFun ( curPagObj : Page, redMotBoo : boolean ) : Promise< st
  * eased ({@link snaProFun}); under reduced motion none of them may ease
  * ({@link movProFun}). A row that flips a rail's scroll attribute also reads
  * its two edge fade offsets, which only a transition naming them can ease. A
- * kind that flips nothing in a state its row names is a problem too, so the
- * check can't pass by quietly losing one.
+ * kind with no reachable element in a state its row names is a problem too,
+ * so the check can't pass by quietly losing one.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -1588,7 +1588,7 @@ async function togProFun ( curPagObj : Page, staIdeStr : string, redMotBoo : boo
 		const togCurObj = ( await kinLisFun( curPagObj, togTarObj.selStr, 1 ) ).flat()[ 0 ]; // What: Toggle Current Object. Why: One element stands for its kind. How: This takes the first reachable one, or undefined when none is.
 
 
-		if ( !togCurObj ) { if ( togTarObj.staArr.includes( staIdeStr ) ) proLisArr.push( `${ togTarObj.selStr } flips nothing` ); continue; } // What: Missing Kind Guard. Why: A kind that stopped matching, such as after a class rename, would otherwise drop out without failing. How: This records a problem when the row names this state, and moves on.
+		if ( !togCurObj ) { proLisArr.push( `${ togTarObj.selStr } has no reachable element` ); continue; } // What: Missing Kind Guard. Why: A kind with no reachable element, whether its class was renamed or its element is disabled, hidden, or off the page, would otherwise drop out without failing. How: This records a problem naming the selector, since the row names this state, and moves on.
 
 
 
