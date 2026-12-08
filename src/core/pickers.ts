@@ -604,7 +604,8 @@ function reaValFun ( iteRcdObj : IteRcdTyp, modKeyStr : string, thrValNum : numb
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param curIteObj - Current Item Object: The item a plan is rolled for.
+ * @param curIteObj - Current Item Object: The item or conditional a plan is
+ *                    rolled for.
  * @param thrValNum - Threshold Value Number: The item's own picker's
  *                    threshold.
  * @param falEasObj - Fallback Ease Object: The band an item with no easeMin or
@@ -619,7 +620,7 @@ function reaValFun ( iteRcdObj : IteRcdTyp, modKeyStr : string, thrValNum : numb
  *
 */
 
-const rolSteFun = ( curIteObj : IteRcdTyp, thrValNum : number, falEasObj : Required< Pick< IteRcdTyp, 'easeMax' | 'easeMin' > > ) : number => { // What: Roll Step Function. Why: A freshly reset or freshly chosen item needs a brand new fixed step planned, uniformly across its own eligible cycle-count range. How: This rolls a target cycle count in [sooCycNum, latCycNum], then returns the fixed step that crosses thrValNum in exactly that many cycles.
+const rolSteFun = ( curIteObj : Pick< IteRcdTyp, 'easeMax' | 'easeMin' >, thrValNum : number, falEasObj : Required< Pick< IteRcdTyp, 'easeMax' | 'easeMin' > > ) : number => { // What: Roll Step Function. Why: A freshly reset or freshly chosen item needs a brand new fixed step planned, uniformly across its own eligible cycle-count range. How: This rolls a target cycle count in [sooCycNum, latCycNum], then returns the fixed step that crosses thrValNum in exactly that many cycles.
 
 
 	const sooCycNum = Math.max( 1, Math.round( thrValNum / ( curIteObj.easeMax ?? falEasObj.easeMax ) ) );         // What: Soonest Cycle Number. Why: This is the fewest cycles this item's own band allows. How: This divides thrValNum by the item's easeMax (or the fallback), at least 1.
@@ -649,7 +650,8 @@ const rolSteFun = ( curIteObj : IteRcdTyp, thrValNum : number, falEasObj : Requi
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param curIteObj - Current Item Object: The item whose step is needed.
+ * @param curIteObj - Current Item Object: The item or conditional whose step
+ *                    is needed.
  * @param thrValNum - Threshold Value Number: The item's own picker's
  *                    threshold, for a roll.
  * @param falEasObj - Fallback Ease Object: The band an item with no easeMin or
@@ -664,7 +666,7 @@ const rolSteFun = ( curIteObj : IteRcdTyp, thrValNum : number, falEasObj : Requi
  *
 */
 
-const getSteFun = ( curIteObj : IteRcdTyp, thrValNum : number, falEasObj : Required< Pick< IteRcdTyp, 'easeMax' | 'easeMin' > > ) : number => ( curIteObj.chargeStep && curIteObj.chargeStep > 0 ) ? curIteObj.chargeStep : rolSteFun( curIteObj, thrValNum, falEasObj ); // What: Get Step Function. Why: An item already mid-plan must keep moving by its own step, and only a legacy item with none rolls one. How: This returns the persisted chargeStep when positive, else a fresh roll.
+const getSteFun = ( curIteObj : Pick< IteRcdTyp, 'chargeStep' | 'easeMax' | 'easeMin' >, thrValNum : number, falEasObj : Required< Pick< IteRcdTyp, 'easeMax' | 'easeMin' > > ) : number => ( curIteObj.chargeStep && curIteObj.chargeStep > 0 ) ? curIteObj.chargeStep : rolSteFun( curIteObj, thrValNum, falEasObj ); // What: Get Step Function. Why: An item already mid-plan must keep moving by its own step, and only a legacy item with none rolls one. How: This returns the persisted chargeStep when positive, else a fresh roll.
 
 // #endregion getSteFun
 
@@ -1349,9 +1351,11 @@ const PIC_NAM_OBJ = { // What: Pickers Namespace Object. Why: This is the one na
 	DEF_EAS_OBJ : DEF_EAS_OBJ, // What: Default Ease Object. Why: This is the default ease-band shape for a fresh item or a conditional with no band. How: This exports DEF_EAS_OBJ under its own matching name.
 	driDayFun   : driDayFun,   // What: Drift Day Function. Why: This shows an ease band as soonest and latest days. How: This exports driDayFun under its own matching name.
 	easEliFun   : easEliFun,   // What: Ease Eligible Function. Why: This tells whether an ease-mode item is currently eligible to be picked. How: This exports easEliFun under its own matching name.
+	getSteFun   : getSteFun,   // What: Get Step Function. Why: This gives the step an ease item or conditional moves by, its own kept one or a fresh roll. How: This exports getSteFun under its own matching name.
 	modEliFun   : modEliFun,   // What: Mode Eligible Function. Why: This gives a pool item's own mode-specific eligibility. How: This exports modEliFun under its own matching name.
 	picIteFun   : picIteFun,   // What: Pick Item Function. Why: This picks a new item from a picker's own pool. How: This exports picIteFun under its own matching name.
 	reaValFun   : reaValFun,   // What: Readiness Value Function. Why: This gives a pool item's own readiness value. How: This exports reaValFun under its own matching name.
+	rolSteFun   : rolSteFun,   // What: Roll Step Function. Why: This plans a fresh fixed step for an ease item or conditional. How: This exports rolSteFun under its own matching name.
 	THR_VAL_NUM : THR_VAL_NUM  // What: Threshold Value Number. Why: The full-charge ceiling is shared outside this file. How: This exports THR_VAL_NUM under its own matching name.
 
 

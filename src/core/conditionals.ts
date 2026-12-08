@@ -34,7 +34,7 @@ import type { ConRcdTyp } from './data-model.ts'; // What: Conditional Record Ty
  * ceiling, default THR_VAL_NUM), chargedToday (a guard so value advances at
  * most once per day), and chargeStep (the fixed step a value-family
  * mode's own current charge/discharge cycle has committed to, see
- * rolSteFun below). A dependent picker points back at its own gating
+ * PIC_NAM_OBJ.rolSteFun). A dependent picker points back at its own gating
  * conditional via its own conditionalId field.
  *
  * Two timing families mirror pickers.ts's own mode split. The
@@ -313,89 +313,6 @@ function resDayFun ( conAllArr : ConRcdTyp[] | null | undefined ) : Record< stri
 
 // #region Value Charging
 
-// #region rolSteFun
-
-/**
- * rolSteFun = Roll Step Function
- *
- * @summary
- * Rolls a target number of charge/discharge cycles uniformly within
- * the conditional's own [soonest, latest] day range (derived from
- * easeMin/easeMax the same way the picker editor's own "Soonest"/"Latest"
- * labels are, threshold/easeMax and threshold/easeMin), then returns
- * a fixed step (threshold/N) sized so the cycle resolves in exactly N
- * cycles, giving every duration in the range equal odds. This mirrors
- * pickers.ts's own decay-step roll (see its own comment for
- * why a fresh random step every cycle, the previous approach here, is
- * biased: duration = threshold/step, so a uniform step does not give
- * a uniform duration). steResFun below keeps reusing a step already
- * rolled; a legacy conditional with none rolls one here instead.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param conCurObj - Conditional Current Object: The value-mode conditional to
- *                    roll a fresh plan for.
- * @param thrValNum - Threshold Value Number: The conditional's own resolved
- *                    charge ceiling.
- *
- * @returns The fixed per-cycle charge/discharge step this new plan commits to.
- *
- * @example
- * ```ts
- * rolSteFun(conCurObj, thrValNum) // => fixed per-cycle step
- * ```
- *
-*/
-
-function rolSteFun ( conCurObj : ConRcdTyp, thrValNum : number ) : number {
-
-
-	const sooCycNum = Math.max( 1, Math.round( thrValNum / ( conCurObj.easeMax ?? PIC_NAM_OBJ.DEF_EAS_OBJ.easeMax ) ) );         // What: Soonest Cycle Number. Why: The target cycle count must be rolled no sooner than the fastest possible cycle length, derived from easeMax the same way threshold/easeMax already bounds the fastest duration. How: This divides thrValNum by conCurObj's own easeMax (defaulted to the pickers' default band's), rounded and floored at 1 cycle via Math.max.
-	const latCycNum = Math.max( sooCycNum, Math.round( thrValNum / ( conCurObj.easeMin ?? PIC_NAM_OBJ.DEF_EAS_OBJ.easeMin ) ) ); // What: Latest Cycle Number. Why: The target cycle count also needs its own slowest bound, derived from easeMin the same way threshold/easeMin already bounds the slowest duration, and must never resolve below sooCycNum. How: This divides thrValNum by conCurObj's own easeMin (defaulted to the pickers' default band's), rounded, then floored at sooCycNum via Math.max.
-	const tarCycNum = sooCycNum + Math.floor( Math.random() * ( latCycNum - sooCycNum + 1 ) );                                   // What: Target Cycle Number. Why: Every cycle length within [sooCycNum, latCycNum] must have equal odds, which is what actually avoids the duration bias this function's own summary describes. How: This adds sooCycNum to a random integer offset within the inclusive range.
-
-
-
-	return thrValNum / tarCycNum; // What: Roll Step Return. Why: The caller needs a single fixed step that resolves the just-rolled tarCycNum cycles exactly. How: This divides thrValNum by tarCycNum.
-
-
-}
-
-// #endregion rolSteFun
-
-
-
-// #region steResFun
-
-/**
- * steResFun = Step Resolve Function
- *
- * @summary
- * Resolves the fixed charge step a value-mode conditional uses: its own saved
- * chargeStep when it is a positive number, a freshly rolled one otherwise.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param conCurObj - Conditional Current Object: The value-mode conditional to
- *                    resolve a step for.
- * @param thrValNum - Threshold Value Number: The conditional's own resolved
- *                    charge ceiling.
- *
- * @returns The fixed per-cycle charge/discharge step.
- *
- * @example
- * ```ts
- * steResFun(conCurObj, thrValNum) // => 12
- * ```
- *
-*/
-
-const steResFun = ( conCurObj : ConRcdTyp, thrValNum : number ) => ( conCurObj.chargeStep && conCurObj.chargeStep > 0 ? conCurObj.chargeStep : rolSteFun( conCurObj, thrValNum ) ); // What: Step Resolve Function. Why: A value-mode conditional mid-cycle must keep using its own already-rolled step, while a legacy one with none (or a just-started cycle) needs a fresh roll. How: This returns conCurObj's own chargeStep when it is a real positive number, calling rolSteFun otherwise.
-
-// #endregion steResFun
-
-
-
 // #region advValFun
 
 /**
@@ -450,8 +367,8 @@ function advValFun ( conCurObj : ConRcdTyp | null | undefined ) : Partial< ConRc
 	if ( conCurObj.mode === 'ease-up' ) { // What: Ease Up Mode Check. Why: An ease-up conditional's own advance needs a charge roll before it can build its patch, unlike dynamic's fixed 10-point accrual just below. How: This branches into the charge roll and patch object below whenever conCurObj's own mode is 'ease-up'.
 
 
-		const steValNum = steResFun( conCurObj, thrValNum );                               // What: Step Value Number. Why: This completion's own advance needs the conditional's already-rolled (or freshly-rolled) fixed step before it can compute a new charge. How: This calls steResFun with conCurObj and thrValNum.
-		const newValNum = claValFun( ( conCurObj.value || 0 ) + steValNum, 0, thrValNum ); // What: New Value Number. Why: The advanced charge must be clamped to [0, thrValNum] so it never over- or under-shoots. How: This adds steValNum onto conCurObj's own current value (defaulting a missing one to 0) and clamps the result via claValFun.
+		const steValNum = PIC_NAM_OBJ.getSteFun( conCurObj, thrValNum, PIC_NAM_OBJ.DEF_EAS_OBJ ); // What: Step Value Number. Why: This completion's own advance needs the conditional's already-rolled (or freshly-rolled) fixed step before it can compute a new charge. How: This calls steResFun with conCurObj and thrValNum.
+		const newValNum = claValFun( ( conCurObj.value || 0 ) + steValNum, 0, thrValNum );        // What: New Value Number. Why: The advanced charge must be clamped to [0, thrValNum] so it never over- or under-shoots. How: This adds steValNum onto conCurObj's own current value (defaulting a missing one to 0) and clamps the result via claValFun.
 
 
 
@@ -488,10 +405,10 @@ function advValFun ( conCurObj : ConRcdTyp | null | undefined ) : Partial< ConRc
 		if ( !conCurObj.triggered ) return { // What: One-Shot Refill Guard. Why: A fully-discharged ease-down conditional starts a brand new streak on its own next dependent completion, which must roll a fresh plan rather than reuse the just-finished one. How: This re-arms conCurObj at full charge only when it is not currently triggered.
 
 
-			chargedToday : true,                              // What: Charged Today. Why: This completion must not also charge this same conditional again later today. How: This is fixed true whenever this branch runs at all.
-			chargeStep   : rolSteFun( conCurObj, thrValNum ), // What: Charge Step. Why: A brand new streak needs its own freshly rolled plan. How: This calls rolSteFun for conCurObj and thrValNum.
-			triggered    : true,                              // What: Triggered. Why: A refilled ease-down conditional starts triggered again. How: This is fixed true on a refill.
-			value        : thrValNum                          // What: Value. Why: A refill starts back at full charge. How: This is thrValNum itself.
+			chargedToday : true,                                                                   // What: Charged Today. Why: This completion must not also charge this same conditional again later today. How: This is fixed true whenever this branch runs at all.
+			chargeStep   : PIC_NAM_OBJ.rolSteFun( conCurObj, thrValNum, PIC_NAM_OBJ.DEF_EAS_OBJ ), // What: Charge Step. Why: A brand new streak needs its own freshly rolled plan. How: This calls rolSteFun for conCurObj and thrValNum.
+			triggered    : true,                                                                   // What: Triggered. Why: A refilled ease-down conditional starts triggered again. How: This is fixed true on a refill.
+			value        : thrValNum                                                               // What: Value. Why: A refill starts back at full charge. How: This is thrValNum itself.
 
 
 		};
@@ -553,9 +470,9 @@ function carFulFun ( conCurObj : ConRcdTyp | null | undefined ) : Partial< ConRc
 	if ( conCurObj.mode === 'ease-up' ) return { // What: Ease Up Reset Return. Why: Completing the card both resets this cycle and rolls a fresh plan for the next one, mirroring pickers.ts's own reset-on-pick behavior. How: This zeroes value, clears triggered, and rolls a brand new chargeStep via rolSteFun.
 
 
-		chargeStep : rolSteFun( conCurObj, thrValNum ), // What: Charge Step. Why: The next cycle needs its own freshly rolled plan. How: This calls rolSteFun for conCurObj and thrValNum.
-		triggered  : false,                             // What: Triggered. Why: A completed card ends the fired day-off. How: This is fixed false on a reset.
-		value      : 0                                  // What: Value. Why: A reset cycle starts from empty. How: This is fixed 0 on a reset.
+		chargeStep : PIC_NAM_OBJ.rolSteFun( conCurObj, thrValNum, PIC_NAM_OBJ.DEF_EAS_OBJ ), // What: Charge Step. Why: The next cycle needs its own freshly rolled plan. How: This calls rolSteFun for conCurObj and thrValNum.
+		triggered  : false,                                                                  // What: Triggered. Why: A completed card ends the fired day-off. How: This is fixed false on a reset.
+		value      : 0                                                                       // What: Value. Why: A reset cycle starts from empty. How: This is fixed 0 on a reset.
 
 
 	};
@@ -569,7 +486,7 @@ function carFulFun ( conCurObj : ConRcdTyp | null | undefined ) : Partial< ConRc
 	if ( conCurObj.mode === 'ease-down' ) { // What: Ease Down Mode Check. Why: Completing an ease-down conditional's own card needs its own multi-step discharge-and-patch build, unlike ease-up's and dynamic's fixed resets just above. How: This branches into the discharge roll and patch object below whenever conCurObj's own mode is 'ease-down'.
 
 
-		const steValNum = steResFun( conCurObj, thrValNum );                                       // What: Step Value Number. Why: This card completion's own discharge needs the conditional's already-rolled (or freshly-rolled) fixed step before it can compute a new charge. How: This calls steResFun with conCurObj and thrValNum.
+		const steValNum = PIC_NAM_OBJ.getSteFun( conCurObj, thrValNum, PIC_NAM_OBJ.DEF_EAS_OBJ );  // What: Step Value Number. Why: This card completion's own discharge needs the conditional's already-rolled (or freshly-rolled) fixed step before it can compute a new charge. How: This calls steResFun with conCurObj and thrValNum.
 		const newValNum = claValFun( ( conCurObj.value ?? thrValNum ) - steValNum, 0, thrValNum ); // What: New Value Number. Why: The discharged charge must be clamped to [0, thrValNum] so it never over- or under-shoots. How: This subtracts steValNum from conCurObj's own current value (defaulting a missing one to thrValNum) and clamps the result via claValFun.
 
 
