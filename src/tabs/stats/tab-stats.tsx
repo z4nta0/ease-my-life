@@ -596,6 +596,64 @@ function BreBarCom ( { 'data-element-name-hook' : hooNamStr, empMesStr, kicTexSt
 
 
 
+type HccProTyp = { claStr : string, hooStr : string, labStr : string, numEle : React.ReactNode }; // What: Headline-Card-Component Props Type. Why: Each headline card names its own class, hook, caption, and number. How: This types HeaCarCom's props.
+
+// #region HeaCarCom
+
+/**
+ * HeaCarCom = Headline Card Component
+ *
+ * @summary
+ * Renders one headline card: a large number over a small caption, inside
+ * the shared card surface, with the class and help hook its row gives it.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param props.claStr - Class String: The module class of the card.
+ * @param props.hooStr - Hook String: The card's element name hook.
+ * @param props.labStr - Label String: The caption beneath the number.
+ * @param props.numEle - Number Element: The large number shown.
+ *
+ * @returns The headline card.
+ *
+ * @example
+ * ```tsx
+ * HeaCarCom({ claStr, hooStr, labStr, ... }) // => <HeaCarCom />
+ * ```
+ *
+*/
+
+function HeaCarCom ( { claStr, hooStr, labStr, numEle } : HccProTyp ) : React.JSX.Element {
+
+
+	return (
+
+
+		<CarSurCom
+			className={ claStr }
+
+			data-element-name-hook={ hooStr }
+		>{ /* What: Card Surface Component. Why: Every headline number shares the same card chrome. How: This wraps the number and its caption. Its data-element-name-hook is read by help mode and the test suites. */ }
+
+
+			<div className={ cssModObj.staNumDiv }>{ numEle }</div>{ /* What: Stat Number Div Element. Why: The headline card needs its own large number. How: This renders numEle. */ }
+
+			<div className={ cssModObj.staLabDiv }>{ labStr }</div>{ /* What: Stat Label Div Element. Why: The headline number needs its own caption beneath it. How: This renders labStr. */ }
+
+
+		</CarSurCom>
+
+
+	);
+
+
+}
+
+// #endregion HeaCarCom
+
+
+
+
 // #region HeaLegCom
 
 /**
@@ -1020,6 +1078,88 @@ function RanHeaCom ( { dirStr, kicTexStr, onTogFun, sorLabStr } : RhcProTyp ) : 
 }
 
 // #endregion RanHeaCom
+
+
+
+type UncProTyp = { calUniStr : string, eliUniStr : string, leaStr : string, modStr : string, onModFun : ( modStr : string ) => void, traStr : string }; // What: Unit-Note-Component Props Type. Why: Each metric note names its own lead text, trail text, current unit mode, and setter. How: This types UniNotCom's props.
+
+// #region UniNotCom
+
+/**
+ * UniNotCom = Unit Note Component
+ *
+ * @summary
+ * Renders a metric's note paragraph: its lead text, a button choosing
+ * calendar units, "or only", a button choosing eligible units, then its
+ * trail text. The button for the showing unit stands out.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param props.calUniStr - Calendar Unit String: The calendar button's
+ *                          label.
+ * @param props.eliUniStr - Eligible Unit String: The unit word in the
+ *                          eligible button's label.
+ * @param props.leaStr    - Lead String: The text before the buttons.
+ * @param props.modStr    - Mode String: The showing unit mode, 'calendar'
+ *                          or 'eligible'.
+ * @param props.onModFun  - On Mode Function: Called with the mode a button
+ *                          chooses.
+ * @param props.traStr    - Trail String: The text after the buttons.
+ *
+ * @returns The note paragraph.
+ *
+ * @example
+ * ```tsx
+ * UniNotCom({ calUniStr, eliUniStr, leaStr, ... }) // => <UniNotCom />
+ * ```
+ *
+*/
+
+function UniNotCom ( { calUniStr, eliUniStr, leaStr, modStr, onModFun, traStr } : UncProTyp ) : React.JSX.Element {
+
+
+	return (
+
+
+		<p className={ cssModObj.ranNotPar }>{ /* What: Rank Note Paragraph Element. Why: A metric needs its own explanation, including its unit toggle. How: This wraps the text and the calendar/eligible toggle buttons. */ }
+
+
+			{ leaStr }{ ' ' }
+
+			<button
+				className={ cssModObj.notLinBut }
+
+				data-link-select-active={ modStr === 'calendar' || undefined } // What: Link Select Active Attribute. Why: The showing unit should stand out. How: This is present only on the showing unit's link.
+
+				type='button'
+
+				onClick={ () => onModFun( 'calendar' ) }
+			>{ calUniStr }</button>{ /* What: Note Link Button Element. Why: The user needs a way to switch the metric's own unit to literal calendar days/periods. How: This sets the mode to 'calendar' when clicked. */ }
+
+			{ ' ' }or only{ ' ' }
+
+			<button
+				className={ cssModObj.notLinBut }
+
+				data-link-select-active={ modStr === 'eligible' || undefined } // What: Link Select Active Attribute. Why: The showing unit should stand out. How: This is present only on the showing unit's link.
+
+				type='button'
+
+				onClick={ () => onModFun( 'eligible' ) }
+			>eligible { eliUniStr }</button>{ /* What: Note Link Button Element. Why: The user needs a way to switch the metric's own unit to only the picker's own eligible run periods. How: This sets the mode to 'eligible' when clicked. */ }
+
+			{ ' ' }{ traStr }
+
+
+		</p>
+
+
+	);
+
+
+}
+
+// #endregion UniNotCom
 
 
 
@@ -3376,67 +3516,39 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 								<div className={ cssModObj.staRowDiv }>{ /* What: Stat Row Div Element. Why: The four Conditionals headline numbers share the same row layout as every other scope's own headline cards. How: This renders one CarSurCom per headline number. */ }
 
 
-									<CarSurCom
-										className={ cssModObj.conFirDiv }
-
-										data-element-name-hook='conFirDiv'
-									>{ /* What: Card Surface Component. Why: Every headline number shares the same card chrome. How: This wraps the "triggered" total. Its data-element-name-hook is read by help mode and the test suites. */ }
-
-
-										<div className={ cssModObj.staNumDiv }>{ conTotObj.firNum.toLocaleString( 'en-US' ) }</div>{ /* What: Stat Number Div Element. Why: The headline card needs its own large number. How: This renders conTotObj.firNum. */ }
-
-										<div className={ cssModObj.staLabDiv }>triggered</div>{ /* What: Stat Label Div Element. Why: The headline number needs its own caption beneath it. How: This renders the literal word "triggered". */ }
-
-
-									</CarSurCom>
+									<HeaCarCom
+										claStr={ cssModObj.conFirDiv }
+										hooStr='conFirDiv'
+										labStr='triggered'
+										numEle={ conTotObj.firNum.toLocaleString( 'en-US' ) } // What: Number Element. Why: The headline card needs its own large number. How: This renders conTotObj.firNum.
+									/>{ /* What: Headline Card Component. Why: Every headline number shares the same card chrome. How: This renders the "triggered" total. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
 
-									<CarSurCom
-										className={ cssModObj.conCycDiv }
-
-										data-element-name-hook='conCycDiv'
-									>{ /* What: Card Surface Component. Why: Every headline number shares the same card chrome. How: This wraps the "cycles" total. Its data-element-name-hook is read by help mode and the test suites. */ }
-
-
-										<div className={ cssModObj.staNumDiv }>{ conTotObj.totNum.toLocaleString( 'en-US' ) }</div>{ /* What: Stat Number Div Element. Why: The headline card needs its own large number. How: This renders conTotObj.totNum. */ }
-
-										<div className={ cssModObj.staLabDiv }>cycles</div>{ /* What: Stat Label Div Element. Why: The headline number needs its own caption beneath it. How: This renders the literal word "cycles". */ }
-
-
-									</CarSurCom>
+									<HeaCarCom
+										claStr={ cssModObj.conCycDiv }
+										hooStr='conCycDiv'
+										labStr='cycles'
+										numEle={ conTotObj.totNum.toLocaleString( 'en-US' ) } // What: Number Element. Why: The headline card needs its own large number. How: This renders conTotObj.totNum.
+									/>{ /* What: Headline Card Component. Why: Every headline number shares the same card chrome. How: This renders the "cycles" total. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
 
-									<CarSurCom
-										className={ cssModObj.conRatDiv }
-
-										data-element-name-hook='conRatDiv'
-									>{ /* What: Card Surface Component. Why: Every headline number shares the same card chrome. How: This wraps the "fire rate" percentage. Its data-element-name-hook is read by help mode and the test suites. */ }
-
-
-										<div className={ cssModObj.staNumDiv }>{ conTotObj.ratNum }%</div>{ /* What: Stat Number Div Element. Why: The headline card needs its own large number. How: This renders conTotObj.ratNum as a percentage. */ }
-
-										<div className={ cssModObj.staLabDiv }>fire rate</div>{ /* What: Stat Label Div Element. Why: The headline number needs its own caption beneath it. How: This renders the literal words "fire rate". */ }
-
-
-									</CarSurCom>
+									<HeaCarCom
+										claStr={ cssModObj.conRatDiv }
+										hooStr='conRatDiv'
+										labStr='fire rate'
+										numEle={ `${ conTotObj.ratNum }%` } // What: Number Element. Why: The headline card needs its own large number. How: This renders conTotObj.ratNum as a percentage.
+									/>{ /* What: Headline Card Component. Why: Every headline number shares the same card chrome. How: This renders the "fire rate" percentage. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
 
-									<CarSurCom
-										className={ cssModObj.conLasDiv }
-
-										data-element-name-hook='conLasDiv'
-									>{ /* What: Card Surface Component. Why: Every headline number shares the same card chrome. How: This wraps the "last fired" date. Its data-element-name-hook is read by help mode. */ }
-
-
-										<div className={ cssModObj.staNumDiv }>{ conTotObj.lasStr ? conDayFun( conTotObj.lasStr ) : '—' }</div>{ /* What: Stat Number Div Element. Why: The headline card needs its own large value, or a placeholder glyph when nothing fired in the active range. How: This formats conTotObj.lasStr, or renders the em-dash placeholder glyph when it's null. */ }
-
-										<div className={ cssModObj.staLabDiv }>last fired</div>{ /* What: Stat Label Div Element. Why: The headline number needs its own caption beneath it. How: This renders the literal words "last fired". */ }
-
-
-									</CarSurCom>
+									<HeaCarCom
+										claStr={ cssModObj.conLasDiv }
+										hooStr='conLasDiv'
+										labStr='last fired'
+										numEle={ conTotObj.lasStr ? conDayFun( conTotObj.lasStr ) : '—' } // What: Number Element. Why: The headline card needs its own large value, or a placeholder glyph when nothing fired in the active range. How: This formats conTotObj.lasStr, or renders the em-dash placeholder glyph when it's null.
+									/>{ /* What: Headline Card Component. Why: Every headline number shares the same card chrome. How: This renders the "last fired" date. Its data-element-name-hook is read by help mode. */ }
 
 
 								</div>
@@ -3654,67 +3766,39 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 								<React.Fragment>{ /* What: Reminders Headline Fragment. Why: The 4 Reminders-shaped headline cards need grouping without an extra DOM wrapper. How: This wraps those 4 CarSurCom elements. */ }
 
 
-									<CarSurCom
-										className={ cssModObj.remDonDiv }
-
-										data-element-name-hook='remDonDiv'
-									>{ /* What: Card Surface Component. Why: Every headline number shares the same card chrome. How: This wraps the "completed" total. Its data-element-name-hook is read by help mode and the test suites. */ }
-
-
-										<div className={ cssModObj.staNumDiv }>{ totDonNum.toLocaleString( 'en-US' ) }</div>{ /* What: Stat Number Div Element. Why: The headline card needs its own large number. How: This renders totDonNum. */ }
-
-										<div className={ cssModObj.staLabDiv }>completed</div>{ /* What: Stat Label Div Element. Why: The headline number needs its own caption beneath it. How: This renders the literal word "completed". */ }
-
-
-									</CarSurCom>
+									<HeaCarCom
+										claStr={ cssModObj.remDonDiv }
+										hooStr='remDonDiv'
+										labStr='completed'
+										numEle={ totDonNum.toLocaleString( 'en-US' ) } // What: Number Element. Why: The headline card needs its own large number. How: This renders totDonNum.
+									/>{ /* What: Headline Card Component. Why: Every headline number shares the same card chrome. How: This renders the "completed" total. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
 
-									<CarSurCom
-										className={ cssModObj.remWeeDiv }
-
-										data-element-name-hook='remWeeDiv'
-									>{ /* What: Card Surface Component. Why: Every headline number shares the same card chrome. How: This wraps the "this week" total. Its data-element-name-hook is read by help mode. */ }
-
-
-										<div className={ cssModObj.staNumDiv }>{ remWeeNum }</div>{ /* What: Stat Number Div Element. Why: The headline card needs its own large number. How: This renders remWeeNum. */ }
-
-										<div className={ cssModObj.staLabDiv }>this week</div>{ /* What: Stat Label Div Element. Why: The headline number needs its own caption beneath it. How: This renders the literal words "this week". */ }
-
-
-									</CarSurCom>
+									<HeaCarCom
+										claStr={ cssModObj.remWeeDiv }
+										hooStr='remWeeDiv'
+										labStr='this week'
+										numEle={ remWeeNum } // What: Number Element. Why: The headline card needs its own large number. How: This renders remWeeNum.
+									/>{ /* What: Headline Card Component. Why: Every headline number shares the same card chrome. How: This renders the "this week" total. Its data-element-name-hook is read by help mode. */ }
 
 
 
-									<CarSurCom
-										className={ cssModObj.remActDiv }
-
-										data-element-name-hook='remActDiv'
-									>{ /* What: Card Surface Component. Why: Every headline number shares the same card chrome. How: This wraps the "active days" total. Its data-element-name-hook is read by help mode and the test suites. */ }
-
-
-										<div className={ cssModObj.staNumDiv }>{ actDayNum.toLocaleString( 'en-US' ) }</div>{ /* What: Stat Number Div Element. Why: The headline card needs its own large number. How: This renders actDayNum. */ }
-
-										<div className={ cssModObj.staLabDiv }>active days</div>{ /* What: Stat Label Div Element. Why: The headline number needs its own caption beneath it. How: This renders the literal words "active days". */ }
-
-
-									</CarSurCom>
+									<HeaCarCom
+										claStr={ cssModObj.remActDiv }
+										hooStr='remActDiv'
+										labStr='active days'
+										numEle={ actDayNum.toLocaleString( 'en-US' ) } // What: Number Element. Why: The headline card needs its own large number. How: This renders actDayNum.
+									/>{ /* What: Headline Card Component. Why: Every headline number shares the same card chrome. How: This renders the "active days" total. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
 
-									<CarSurCom
-										className={ cssModObj.remBusDiv }
-
-										data-element-name-hook='remBusDiv'
-									>{ /* What: Card Surface Component. Why: Every headline number shares the same card chrome. How: This wraps the "busiest day" total. Its data-element-name-hook is read by help mode and the test suites. */ }
-
-
-										<div className={ cssModObj.staNumDiv }>{ busDayNum }</div>{ /* What: Stat Number Div Element. Why: The headline card needs its own large number. How: This renders busDayNum. */ }
-
-										<div className={ cssModObj.staLabDiv }>busiest day</div>{ /* What: Stat Label Div Element. Why: The headline number needs its own caption beneath it. How: This renders the literal words "busiest day". */ }
-
-
-									</CarSurCom>
+									<HeaCarCom
+										claStr={ cssModObj.remBusDiv }
+										hooStr='remBusDiv'
+										labStr='busiest day'
+										numEle={ busDayNum } // What: Number Element. Why: The headline card needs its own large number. How: This renders busDayNum.
+									/>{ /* What: Headline Card Component. Why: Every headline number shares the same card chrome. How: This renders the "busiest day" total. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
 								</React.Fragment>
@@ -4532,37 +4616,15 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 							{ effMetStr === 'freq' && ( // What: Frequency Note Visibility Check. Why: The "Frequency" metric's own explanation, including its inline calendar/eligible toggle, only belongs while it's the active metric. How: This renders it only while effMetStr is 'freq'.
 
 
-								<p className={ cssModObj.ranNotPar }>{ /* What: Rank Note Paragraph Element. Why: The "Frequency" metric needs its own explanation, including its unit toggle. How: This wraps the text and the calendar/eligible toggle buttons. */ }
+								<UniNotCom
+									calUniStr={ calUniStr }
+									eliUniStr={ eliUniStr }
+									leaStr={ `Average number of ${ eliUniStr } between subsequent picks, counted in total` }
+									modStr={ freModStr }
+									traStr={ `when the ${ scoPicObj.name } picker actually runs.` }
 
-
-									Average number of { eliUniStr } between subsequent picks, counted in total{ ' ' }
-
-									<button
-										className={ cssModObj.notLinBut }
-
-										data-link-select-active={ freModStr === 'calendar' || undefined } // What: Link Select Active Attribute. Why: The showing unit should stand out. How: This is present only on the showing unit's link.
-
-										type='button'
-
-										onClick={ () => setFreModStr( 'calendar' ) }
-									>{ calUniStr }</button>{ /* What: Note Link Button Element. Why: The user needs a way to switch the "Frequency" metric's own unit to literal calendar days/periods. How: This sets freModStr to 'calendar' when clicked. */ }
-
-									{ ' ' }or only{ ' ' }
-
-									<button
-										className={ cssModObj.notLinBut }
-
-										data-link-select-active={ freModStr === 'eligible' || undefined } // What: Link Select Active Attribute. Why: The showing unit should stand out. How: This is present only on the showing unit's link.
-
-										type='button'
-
-										onClick={ () => setFreModStr( 'eligible' ) }
-									>eligible { eliUniStr }</button>{ /* What: Note Link Button Element. Why: The user needs a way to switch the "Frequency" metric's own unit to only the picker's own eligible run periods. How: This sets freModStr to 'eligible' when clicked. */ }
-
-									{ ' ' }when the { scoPicObj.name } picker actually runs.
-
-
-								</p>
+									onModFun={ setFreModStr }
+								/> // What: Unit Note Component. Why: The "Frequency" metric needs its own explanation, including its unit toggle. How: This renders the shared note with its lead and trail text and this metric's own unit mode and setter.
 
 
 							) }
@@ -4570,37 +4632,15 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 							{ effMetStr === 'spent' && ( // What: Spent Note Visibility Check. Why: The "Spent" metric's own explanation, including its inline calendar/eligible toggle, only belongs while it's the active metric. How: This renders it only while effMetStr is 'spent'.
 
 
-								<p className={ cssModObj.ranNotPar }>{ /* What: Rank Note Paragraph Element. Why: The "Spent" metric needs its own explanation, including its unit toggle. How: This wraps the text and the calendar/eligible toggle buttons. */ }
+								<UniNotCom
+									calUniStr={ calUniStr }
+									eliUniStr={ eliUniStr }
+									leaStr={ `Average number of ${ eliUniStr } before an item’s charge runs out, counted in total` }
+									modStr={ speModStr }
+									traStr={ `when the ${ scoPicObj.name } picker actually runs.` }
 
-
-									Average number of { eliUniStr } before an item’s charge runs out, counted in total{ ' ' }
-
-									<button
-										className={ cssModObj.notLinBut }
-
-										data-link-select-active={ speModStr === 'calendar' || undefined } // What: Link Select Active Attribute. Why: The showing unit should stand out. How: This is present only on the showing unit's link.
-
-										type='button'
-
-										onClick={ () => setSpeModStr( 'calendar' ) }
-									>{ calUniStr }</button>{ /* What: Note Link Button Element. Why: The user needs a way to switch the "Spent" metric's own unit to literal calendar days/periods. How: This sets speModStr to 'calendar' when clicked. */ }
-
-									{ ' ' }or only{ ' ' }
-
-									<button
-										className={ cssModObj.notLinBut }
-
-										data-link-select-active={ speModStr === 'eligible' || undefined } // What: Link Select Active Attribute. Why: The showing unit should stand out. How: This is present only on the showing unit's link.
-
-										type='button'
-
-										onClick={ () => setSpeModStr( 'eligible' ) }
-									>eligible { eliUniStr }</button>{ /* What: Note Link Button Element. Why: The user needs a way to switch the "Spent" metric's own unit to only the picker's own eligible run periods. How: This sets speModStr to 'eligible' when clicked. */ }
-
-									{ ' ' }when the { scoPicObj.name } picker actually runs.
-
-
-								</p>
+									onModFun={ setSpeModStr }
+								/> // What: Unit Note Component. Why: The "Spent" metric needs its own explanation, including its unit toggle. How: This renders the shared note with its lead and trail text and this metric's own unit mode and setter.
 
 
 							) }
@@ -4640,37 +4680,15 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 							{ effMetStr === 'last' && ( // What: Last Picked Note Visibility Check. Why: The "Last Picked" metric's own explanation, including its inline calendar/eligible toggle, only belongs while it's the active metric. How: This renders it only while effMetStr is 'last'.
 
 
-								<p className={ cssModObj.ranNotPar }>{ /* What: Rank Note Paragraph Element. Why: The "Last Picked" metric needs its own explanation, including its unit toggle. How: This wraps the text and the calendar/eligible toggle buttons. */ }
+								<UniNotCom
+									calUniStr={ calUniStr }
+									eliUniStr={ eliUniStr }
+									leaStr={ `${ capUniStr } since each item was last picked, counted in total` }
+									modStr={ lasModStr }
+									traStr={ `when the ${ scoPicObj.name } picker actually runs.` }
 
-
-									{ capUniStr } since each item was last picked, counted in total{ ' ' }
-
-									<button
-										className={ cssModObj.notLinBut }
-
-										data-link-select-active={ lasModStr === 'calendar' || undefined } // What: Link Select Active Attribute. Why: The showing unit should stand out. How: This is present only on the showing unit's link.
-
-										type='button'
-
-										onClick={ () => setLasModStr( 'calendar' ) }
-									>{ calUniStr }</button>{ /* What: Note Link Button Element. Why: The user needs a way to switch the "Last Picked" metric's own unit to literal calendar days/periods. How: This sets lasModStr to 'calendar' when clicked. */ }
-
-									{ ' ' }or only{ ' ' }
-
-									<button
-										className={ cssModObj.notLinBut }
-
-										data-link-select-active={ lasModStr === 'eligible' || undefined } // What: Link Select Active Attribute. Why: The showing unit should stand out. How: This is present only on the showing unit's link.
-
-										type='button'
-
-										onClick={ () => setLasModStr( 'eligible' ) }
-									>eligible { eliUniStr }</button>{ /* What: Note Link Button Element. Why: The user needs a way to switch the "Last Picked" metric's own unit to only the picker's own eligible run periods. How: This sets lasModStr to 'eligible' when clicked. */ }
-
-									{ ' ' }when the { scoPicObj.name } picker actually runs.
-
-
-								</p>
+									onModFun={ setLasModStr }
+								/> // What: Unit Note Component. Why: The "Last Picked" metric needs its own explanation, including its unit toggle. How: This renders the shared note with its lead and trail text and this metric's own unit mode and setter.
 
 
 							) }
