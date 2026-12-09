@@ -9,6 +9,7 @@ import React     from 'react';                          // What: React. Why: The
 
 import { annStaFun    } from '../../ui/announce.ts';                // What: Announce Status Function. Why: A confirmed delete or skip removes its card, which a screen reader user must still hear happened. How: This is called with a short confirmation once the delete or skip is chosen.
 import { ButBasCom    } from '../../ui/button.tsx';                 // What: Button Base Component. Why: The quick-add form and each reminder card's own actions need consistently-styled buttons. How: This is rendered by RemSecCom for its buttons, such as the quick-add form's "Add".
+import { CheButCom    } from './check-button.tsx';                  // What: Check Button Component. Why: The reminder card's done-toggle checkbox is drawn by the shared check button. How: This is rendered with this module's classes.
 import { ColDisCom    } from '../../ui/collapse.tsx';               // What: Collapse Disclosure Component. Why: Panels that open and close in place need to animate instead of snapping. How: This wraps the day-log panel, for one, in RemSecCom, driven by its own open state.
 import { DAY_MIL_NUM  } from '../../utils/date.ts';                 // What: Day Milliseconds Number. Why: Day counts and day horizons here are worked out from millisecond timestamps. How: This is the length in milliseconds a difference of two local-midnight timestamps is divided by, or a day offset is multiplied by.
 import { durMilFun    } from '../../utils/rhythm.ts';               // What: Duration Millisecond Function. Why: Timers that wait on a CSS animation must end with it. How: This returns a duration step's length in milliseconds, matching the stylesheet's own --dur-* tokens.
@@ -298,53 +299,14 @@ function RemCarCom ( { actStoObj, cheDatObj, cheRefFun, draNamStr, ediRefFun, ex
 		>{ /* What: Today Card Article Element. Why: This is the real reminder row's own root element, matching a picker EntCarCom's structure. How: This marks itself done, fresh, or editing from isaDonBoo, isaFreBoo, and isaOpeBoo, plus whatever animation class extClaStr carries. Its data-element-name-hook is read by help mode, the ripple and drag-to-reorder code, and the test suites. */ }
 
 
-			<button
+			<CheButCom
 				ref={ cheRefFun }
 
-				className={ cssModObj.carCheBut }
-
-				data-element-name-hook='carCheBut'
-
-				type='button'
-
-				aria-label={ `${ isaDonBoo ? 'Unmark' : 'Mark' } ${ tasRcdObj.name } complete` } // What: Check Label Pick. Why: The screen reader label names the action the checkbox will take next. How: This says "Unmark" while done and "Mark" otherwise.
-				aria-pressed={ !!isaDonBoo }
-
-				onClick={ ( cliEveObj ) => { // What: Check Click Handler. Why: The checkbox toggles done on its own, without the row's click toggling it a second time. How: This isolates the click, then toggles.
-
-
-					cliEveObj.stopPropagation(); // What: Row Click Isolation. Why: The card's own row click must not also fire for this control. How: This stops the click from bubbling to the article.
-
-					onTogTasFun!( tasRcdObj ); // What: Toggle Done Call. Why: The checkbox toggles the reminder's own done state. How: This calls onTogTasFun with the task. // What: Non-Null Note. Why: A due-reminder card is rendered with onTogTasFun set. How: The ! tells TypeScript the callback is set here.
-
-
-				} }
-			>{ /* What: Card Check Button Element. Why: The checkbox is also independently clickable, isolated from the row's own onRowCliFun (both end up calling onTogTasFun, but the button needs its own accessible name/state). How: This toggles done via stopPropagation plus a direct onTogTasFun call. Its data-element-name-hook is read by help mode and the test suites. */ }
-
-
-				<span
-					className={ cssModObj.cheRipSpa }
-
-					aria-hidden='true'
-				/>{ /* What: Check Ripple Span Element. Why: The checkbox needs its own decorative press-ripple. How: This renders an empty, purely decorative span. */ }
-
-
-
-				{ isaDonBoo && ( // What: Done IcoSvgCom Check. Why: A done reminder's own checkbox needs a checkmark glyph, an undone one doesn't. How: This renders the IcoSvgCom only while isaDonBoo is true.
-
-
-					<IcoSvgCom
-						className={ cssModObj.cheIcoSvg }
-
-						icoNamStr='cheEle'
-						sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
-					/> // What: Icon SVG Component. Why: A done reminder's own checkbox needs a checkmark glyph. How: This renders the 'cheEle' icon only while isaDonBoo.
-
-
-				) }
-
-
-			</button>
+				ariSubStr={ tasRcdObj.name }
+				claObj={ cssModObj }
+				donBoo={ !!isaDonBoo }
+				onTogFun={ () => onTogTasFun!( tasRcdObj ) } // What: Toggle Done Call. Why: The checkbox toggles the reminder's own done state. How: This calls onTogTasFun with the task. // What: Non-Null Note. Why: A due-reminder card is rendered with onTogTasFun set. How: The ! tells TypeScript the callback is set here.
+			/>{ /* What: Check Button Component. Why: The checkbox is also independently clickable, isolated from the row's own onRowCliFun. How: This renders the shared check button with this module's classes and the card's own ref. */ }
 
 
 

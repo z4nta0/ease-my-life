@@ -7,6 +7,7 @@ import cssModObj from './entry-card.module.css'; // What: CSS Module Object. Why
 import React     from 'react';                   // What: React. Why: EntCarCom is built directly on React's own APIs. How: This is used directly (React.Fragment) instead of importing individual named hooks.
 
 
+import { CheButCom   } from './check-button.tsx';                  // What: Check Button Component. Why: The card's done-toggle checkbox is drawn by the shared check button. How: This is rendered with this module's classes.
 import { IcoSvgCom   } from '../../ui/icon.tsx';                   // What: Icon SVG Component. Why: The card's check, grip, and action buttons show small glyphs. How: This is rendered inside those controls.
 import { InfTipCom   } from '../../ui/info-tip.tsx';               // What: Info Tip Component. Why: Disabled actions and several card states need an inline explanation. How: This wraps those controls with their explanatory tips.
 import { ONB_CHE_OBJ } from '../../state/onboarding-checklist.ts'; // What: Onboarding Checklist Object. Why: A tutorial card needs attention while no real picker exists yet. How: This is called via ONB_CHE_OBJ.reaPicFun.
@@ -178,51 +179,12 @@ function LeaConCom ( { ariSubStr, ediModBoo, entRcdObj, onGriDowFun, onTogDonFun
 			) : ( // What: Check Button Branch. Why: Outside Edit Mode, the row needs its own working done-toggle checkbox instead. How: This renders the else branch, taken while ediModBoo is false.
 
 
-				<button
-					className={ cssModObj.carCheBut }
-
-					data-element-name-hook='carCheBut'
-
-					type='button'
-
-					aria-label={ `${ entRcdObj.done ? 'Unmark' : 'Mark' } ${ ariSubStr } complete` } // What: Check Button Name. Why: A screen reader should hear whether pressing the button marks the row complete or unmarks it. How: This reads "Unmark" while entRcdObj.done is true and "Mark" otherwise, then the subject and "complete".
-					aria-pressed={ !!entRcdObj.done }
-
-					onClick={ ( cliEveObj ) => { // What: Click Handler. Why: This button's own action must not also trigger the card's own row click. How: This stops the click's propagation, then runs the button's own action.
-
-
-						cliEveObj.stopPropagation(); // What: Propagation Stop. Why: The card's own row click handler would otherwise also fire for this click. How: This stops the event from bubbling up to the article.
-
-						onTogDonFun( entRcdObj ); // What: Check Toggle Call. Why: This button toggles the row's own done state. How: This calls onTogDonFun with the row's own entry.
-
-
-					} }
-				>{ /* What: Card Check Button Element. Why: This is the actual done-toggle control for the row. How: This calls onTogDonFun, and shows a checkmark only once entRcdObj.done is true. Its data-element-name-hook is read by help mode and the test suites. */ }
-
-
-					<span
-						className={ cssModObj.cheRipSpa }
-
-						aria-hidden='true'
-					/>{ /* What: Check Ripple Span Element. Why: A completed check needs a ripple flourish. How: This is a purely decorative, empty span. */ }
-
-
-
-					{ entRcdObj.done && ( // What: Done IcoSvgCom Check. Why: A completed card's own checkbox needs a checkmark glyph, an undone one doesn't. How: This renders the IcoSvgCom only while entRcdObj.done is true.
-
-
-						<IcoSvgCom
-							className={ cssModObj.cheIcoSvg }
-
-							icoNamStr='cheEle'
-							sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
-						/> // What: Icon SVG Component. Why: A completed card needs a checkmark glyph. How: This renders the 'cheEle' icon only while entRcdObj.done is true.
-
-
-					) }
-
-
-				</button>
+				<CheButCom
+					ariSubStr={ ariSubStr }
+					claObj={ cssModObj }
+					donBoo={ !!entRcdObj.done }
+					onTogFun={ () => onTogDonFun( entRcdObj ) } // What: Check Toggle Call. Why: This button toggles the row's own done state. How: This calls onTogDonFun with the row's own entry.
+				/> // What: Check Button Component. Why: Outside Edit Mode, the row needs its own working done-toggle checkbox. How: This renders the shared check button with this module's classes.
 
 
 			) }
