@@ -12,6 +12,7 @@ import { IcoSvgCom    } from '../ui/icon.tsx';                   // What: Icon S
 import { IntModCom    } from './intro-modal.tsx';                // What: Intro Modal Component. Why: Each reminder mini-tour opens on this generic intro modal before its spotlight steps, unless a reload resumes it mid-tour. How: This is rendered while touPhaStr is 'intro', passed this file's own per-varKeyStr copy.
 import { ONB_TAS_ARR  } from '../state/onboarding-seed-data.ts'; // What: Onboarding Task Array. Why: A reload can land on this tour before the live sample task has been re-derived from state.tasks. How: This is searched as the fallback template lookup in buiAddFun's runFun below.
 import { useEmlTouFun } from '../state/tour-bus.ts';             // What: Use Ease-My-Life Tour Function. Why: The recurring tour's own Step 4 needs to read the live draft's current schedule type off the shared bus. How: This is called once to subscribe to the bus and read its own draRepStr field.
+import { useTouPhaFun } from './tour-phase.ts';                  // What: Use Tour Phase Function. Why: This mini-tour's resume and phase setup is shared with the other mini-tours. How: This is called once near the top of the tour component.
 
 
 import type { ActStoTyp } from '../state/store.ts';     // What: Action Store Type. Why: The tour changes state through the store's actions. How: This types its actStoObj.
@@ -502,11 +503,9 @@ function RemTouCom ( { actStoObj, onCloForFun, onCloTouFun, staAppObj, varKeyStr
 
 
 	const varCopObj = VAR_COP_OBJ[ varKeyStr ];                                                                                    // What: Variant Copy Object. Why: Both the intro modal and cloTouFun below need this varKeyStr's own sample task ID, icon, title, and second paragraph. How: This looks up VAR_COP_OBJ by the varKeyStr prop.
-	const onbStaObj = staAppObj.onboarding;                                                                                        // What: Onboarding State Object. Why: A reload can resume a tour left running, so this reads the persisted onboarding state to decide whether to skip the intro modal and which step to resume into. How: This reads staAppObj.onboarding, which migStaFun guarantees on every state.
-	const resTouObj = onbStaObj.activeTour && onbStaObj.activeTour.id === `reminder-${ varKeyStr }` ? onbStaObj.activeTour : null; // What: Resume Tour Object. Why: A reload resumes from the persisted checkpoint, which is not necessarily the exact step the user was last on (see resBoo in onboarding/tour-runner.tsx). How: This reads onbStaObj.activeTour back out only when its own ID matches this varKeyStr's own touIdeStr, otherwise null.
 
-	const { draRepStr }               = useEmlTouFun();                                 // What: Draft Repeat String. Why: Only the recurring tour's own Step 4 actually depends on this, but the hook itself has to run unconditionally either way. How: This subscribes to the shared bus and reads its own draRepStr field, harmless to read up front even when unused.
-	const [ touPhaStr, setTouPhaStr ] = React.useState( resTouObj ? 'tour' : 'intro' ); // What: Tour Phase String And Setter. Why: This is the mini-tour's own top-level position, 'intro' (the modal showing) or 'tour' (GuiTouCom running). How: This starts on 'tour' whenever resTouObj says a tour was left running, otherwise 'intro'.
+	const { draRepStr }                          = useEmlTouFun();                                       // What: Draft Repeat String. Why: Only the recurring tour's own Step 4 actually depends on this, but the hook itself has to run unconditionally either way. How: This subscribes to the shared bus and reads its own draRepStr field, harmless to read up front even when unused.
+	const { resTouObj, setTouPhaStr, touPhaStr } = useTouPhaFun( staAppObj, `reminder-${ varKeyStr }` ); // What: Tour Phase Hook Call. Why: This mini-tour resumes an interrupted run and tracks its intro or running phase. How: This reads the shared hook with this tour's own persisted ID.
 
 
 

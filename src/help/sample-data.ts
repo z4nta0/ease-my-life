@@ -3,7 +3,8 @@
 
 // #region Imports
 
-import { ONB_ASP_ARR } from '../state/onboarding-seed-data.ts'; // What: Onboarding All-Sample-Pickers Array. Why: These are the real onboarding sample pickers, borrowed here so help mode's own copies of them look identical. How: This is iterated by sedPicFun/clePicFun below.
+import { ONB_ASP_ARR } from '../state/onboarding-seed-data.ts'; // What: Onboarding All-Sample-Pickers Array. Why: These are the real onboarding sample pickers, borrowed here so help mode's own copies of them look identical. How: This is iterated by clePicFun below.
+import { sedSamFun   } from '../state/sample-copies.ts';        // What: Seed Samples Function. Why: The copy loop is shared with the other feature that seeds disposable sample pickers. How: This is called by sedPicFun below.
 
 
 import type { ActStoTyp } from '../state/store.ts';     // What: Action Store Type. Why: Seeding and clearing go through the store's actions. How: This types each actStoObj parameter.
@@ -315,30 +316,7 @@ const sedPicFun = ( staAppObj : StaAppTyp, actStoObj : ActStoTyp ) : void => { /
 	actStoObj.addConFun( CON_GAT_OBJ ); // What: Conditional Seed Call. Why: The gated-picker example needs its own day-off conditional to exist before the picker that depends on it is added. How: This adds CON_GAT_OBJ via the shared addConFun action.
 
 
-	ONB_ASP_ARR.forEach( ( curPicObj ) => { // What: Onboarding Sample Copy Loop. Why: Every onboarding-sample picker needs its own disposable, hlp_-namespaced copy seeded alongside the help-only pickers below. How: This iterates every ONB_ASP_ARR entry, building and adding one copy per entry.
-
-
-		const copIdeStr = helIdeFun( curPicObj.id ); // What: Copy Identifier String. Why: The copy must live in help mode's own hlp_-prefixed ID namespace, never the real onboarding sample's own ID. How: This prefixes curPicObj's own ID via helIdeFun.
-
-
-		if ( staAppObj.pickers.some( ( curExiObj ) => curExiObj.id === copIdeStr ) ) return; // What: Existing Copy Guard. Why: Re-toggling help mode on and off repeatedly must not create duplicate-ID pickers. How: This bails out of this entry's own iteration when a picker already carries copIdeStr as its own ID.
-
-
-
-		actStoObj.addPicFun({ // What: Onboarding Sample Copy Add Call. Why: The copy must be a real, editable picker, not a reference to the onboarding sample itself. How: This adds a fresh picker under copIdeStr, carrying curPicObj's own name/group/mode plus its items stripped of their own onboarding-only `id` field.
-
-
-			group : curPicObj.group,                                                          // What: Group Field. Why: The copy should sit in the same group as the onboarding sample it mirrors. How: This carries curPicObj's own group through unchanged.
-			id    : copIdeStr,                                                                // What: ID Field. Why: The added picker must live under its own help-namespaced ID, not the onboarding sample's real ID. How: This assigns copIdeStr, computed above via helIdeFun.
-			items : curPicObj.items.map( ( { id : oldIdeStr, ...iteResObj } ) => iteResObj ), // What: Items Field. Why: Each item needs to drop its own onboarding-only ID so the copy doesn't collide with the sample it mirrors. How: This maps every curPicObj item down to iteResObj, its own fields minus ID.
-			mode  : curPicObj.mode,                                                           // What: Mode Field. Why: The copy must use the same picker-engine algorithm as the onboarding sample it mirrors. How: This carries curPicObj's own mode through unchanged.
-			name  : curPicObj.name                                                            // What: Name Field. Why: The copy should display exactly like the onboarding sample it mirrors. How: This carries curPicObj's own name through unchanged.
-
-
-		});
-
-
-	} );
+	sedSamFun( staAppObj, actStoObj, helIdeFun ); // What: Onboarding Sample Copy Seed Call. Why: Every onboarding-sample picker needs its own disposable, hlp_-namespaced copy seeded alongside the help-only pickers below. How: This seeds them through the shared sedSamFun, naming each copy with helIdeFun.
 
 
 

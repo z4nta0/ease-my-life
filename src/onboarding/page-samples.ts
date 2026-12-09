@@ -3,8 +3,9 @@
 
 // #region Imports
 
-import { ONB_ASP_ARR } from '../state/onboarding-seed-data.ts'; // What: Onboarding All-Sample-Pickers Array. Why: This is every sample picker's own template, the full set the page tours seed and clear disposable copies of. How: This is iterated by sedPicFun and clePicFun below.
+import { ONB_ASP_ARR } from '../state/onboarding-seed-data.ts'; // What: Onboarding All-Sample-Pickers Array. Why: This is every sample picker's own template, the full set the page tours seed and clear disposable copies of. How: This is iterated by clePicFun below.
 import { ONB_TAS_ARR } from '../state/onboarding-seed-data.ts'; // What: Onboarding Task Array. Why: The Data tour needs real reminders to point at, seeded/cleared as disposable copies the same way the sample pickers are. How: This is iterated by sedTasFun/cleTasFun below.
+import { sedSamFun   } from '../state/sample-copies.ts';        // What: Seed Samples Function. Why: The copy loop is shared with the other feature that seeds disposable sample pickers. How: This is called by sedPicFun below.
 
 
 import type { ActStoTyp } from '../state/store.ts';     // What: Action Store Type. Why: The seed and clear helpers change pickers and reminders through the store's actions. How: This types their actStoObj.
@@ -137,30 +138,7 @@ const clePicFun = ( actStoObj : ActStoTyp ) : void => { // What: Clear Picker Fu
 const sedPicFun = ( staAppObj : StaAppTyp, actStoObj : ActStoTyp ) : void => { // What: Seed Picker Function. Why: The Pickers/Data tours need real, disposable copies of every sample picker seeded before their own steps can point at them. How: This adds one copy per ONB_ASP_ARR entry, skipping any already seeded.
 
 
-	ONB_ASP_ARR.forEach( ( samPicObj ) => { // What: Sample Picker Object Loop. Why: Every sample picker's own template needs its own disposable copy. How: This iterates ONB_ASP_ARR, seeding one copy per entry.
-
-
-		const copIdeStr = picCopFun( samPicObj.id ); // What: Copy Identifier String. Why: This copy's own ID must never collide with the real hidden picker's own ID. How: This derives it from samPicObj's own ID via picCopFun.
-
-
-		if ( staAppObj.pickers.some( ( exiPicObj ) => exiPicObj.id === copIdeStr ) ) return; // What: Existing Copy Guard. Why: Seeding again must not create a duplicate-ID picker. How: This returns early whenever a picker with this exact copy ID already exists.
-
-
-
-		actStoObj.addPicFun({ // What: Add Picker Call. Why: This is the real, interactive disposable copy the tour's own steps point at. How: This adds a picker under copIdeStr, copying samPicObj's own name/group/mode/items.
-
-
-			group : samPicObj.group,                                                          // What: Group Field. Why: The disposable copy must sit in the same group as the real sample picker. How: This copies samPicObj's own group verbatim.
-			id    : copIdeStr,                                                                // What: ID Field. Why: This copy's own ID must be copIdeStr, not the real sample's own ID, so it can never collide with it. How: This uses the already-derived copIdeStr.
-			items : samPicObj.items.map( ( { id : oldIdeStr, ...iteResObj } ) => iteResObj ), // What: Items Field. Why: Items keep their own name/weight/ease fields but must drop their real ID; passing the real sample's own item IDs through would collide with the real hidden picker's own items in state.items. How: This destructures each item, discarding its own ID and keeping the rest.
-			mode  : samPicObj.mode,                                                           // What: Mode Field. Why: The disposable copy must use the same picker mode as the real sample. How: This copies samPicObj's own mode verbatim.
-			name  : samPicObj.name                                                            // What: Name Field. Why: The disposable copy should display with the real sample's own name. How: This copies samPicObj's own name verbatim.
-
-
-		});
-
-
-	} );
+	sedSamFun( staAppObj, actStoObj, picCopFun ); // What: Sample Copy Seed Call. Why: Every sample picker needs its own pt_-prefixed disposable copy. How: This seeds them through the shared sedSamFun, naming each copy with picCopFun.
 
 
 };

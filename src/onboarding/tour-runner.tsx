@@ -472,6 +472,62 @@ const todTopFun = ( actIdeStr : string, selTabFun : ( tabIdeStr : string ) => vo
 
 // #region Components
 
+type TvcProTyp = { children : React.ReactNode }; // What: Tour Overlay Component Props Type. Why: TouOveCom takes only the layers it holds. How: This types its children.
+
+// #region TouOveCom
+
+/**
+ * TouOveCom = Tour Overlay Component
+ *
+ * @summary
+ * The overlay root every render branch of GuiTouCom portals onto the page:
+ * a polite live region that holds the dim, the spotlight, and the coach.
+ * Help mode and the test suites find it by its element name hook.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param props.children - Children: The layers this branch draws inside the
+ *                         overlay.
+ *
+ * @returns The overlay element holding the given children.
+ *
+ * @example
+ * ```tsx
+ * TouOveCom({ children }) // => <TouOveCom />
+ * ```
+ *
+*/
+
+function TouOveCom ( { children } : TvcProTyp ) : React.JSX.Element {
+
+
+	return (
+
+
+		<div
+			className={ cssModObj.touOveDiv }
+
+			data-element-name-hook='touOveDiv'
+
+			aria-live='polite'
+		>{ /* What: Tour Overlay Div Element. Why: This is the overlay root every render branch portals. How: This wraps the given children. Its data-element-name-hook is read by help mode and the test suites. */ }
+
+
+			{ children }
+
+
+		</div>
+
+
+	);
+
+
+}
+
+// #endregion TouOveCom
+
+
+
 type GtcProTyp = { actIdeStr : string, actStoObj : ActStoTyp, onBacTouFun? : ( claSteNum : number ) => void, onFinTouFun : () => void, onSkiTouFun? : () => void, resSteNum? : number, selTabFun : ( tabIdeStr : string ) => void, steObjArr : TouSteTyp[], touIdeStr : string }; // What: Guided-Tour-Component Props Type. Why: A tour runs its steps on the real app, switching tabs and reporting how it ended. How: This types GuiTouCom's props.
 
 // #region GuiTouCom
@@ -2399,19 +2455,13 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 		return porBodFun( // What: Dim Only Portal Return. Why: There is no step to show, so only the dim belongs on screen. How: This portals the dim-only overlay onto document.body.
 
 
-			<div
-				className={ cssModObj.touOveDiv }
-
-				data-element-name-hook='touOveDiv'
-
-				aria-live='polite'
-			>{ /* What: Tour Overlay Div Element. Why: This is the overlay root every render branch portals. How: This wraps the dim alone here. Its data-element-name-hook is read by help mode and the test suites. */ }
+			<TouOveCom>{ /* What: Tour Overlay Component. Why: This is the overlay root every render branch portals. How: This wraps the dim alone here. */ }
 
 
 				<div className={ cssModObj.touDimDiv } />{ /* What: Tour Dim Div Element. Why: The page stays dimmed for the single frame before the tour skips itself. How: This renders the plain dim layer. */ }
 
 
-			</div>
+			</TouOveCom>
 
 
 		);
@@ -2504,13 +2554,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 		return porBodFun( // What: Dim And Measurer Portal Return. Why: Until the target resolves, the page stays dimmed while the hidden measurer sizes the coach. How: This portals the dim and meaCoaEle onto document.body.
 
 
-			<div
-				className={ cssModObj.touOveDiv }
-
-				data-element-name-hook='touOveDiv'
-
-				aria-live='polite'
-			>{ /* What: Tour Overlay Div Element. Why: This is the overlay root every render branch portals. How: This wraps the dim and the hidden measurer here. Its data-element-name-hook is read by help mode and the test suites. */ }
+			<TouOveCom>{ /* What: Tour Overlay Component. Why: This is the overlay root every render branch portals. How: This wraps the dim and the hidden measurer here. */ }
 
 
 				<div className={ cssModObj.touDimDiv } />{ /* What: Tour Dim Div Element. Why: Nothing is highlighted yet, so the whole page stays dimmed. How: This renders the plain dim layer. */ }
@@ -2520,7 +2564,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 				{ meaCoaEle }{ /* What: Measure Coach Element Render. Why: The measurer must already be mounted so its height is ready once the target is found. How: This renders meaCoaEle unchanged. */ }
 
 
-			</div>
+			</TouOveCom>
 
 
 		);
@@ -2543,13 +2587,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 	return porBodFun( // What: Tour Overlay Portal Return. Why: The overlay must render onto document.body so it clamps to the viewport instead of being clipped by an ancestor's own overflow. How: This portals the measurer, the spotlight, and the real coach together.
 
 
-		<div
-			className={ cssModObj.touOveDiv }
-
-			data-element-name-hook='touOveDiv'
-
-			aria-live='polite'
-		>{ /* What: Tour Overlay Div Element. Why: This is the overlay root every render branch portals. How: This wraps the hidden measurer, the spot, and the coach together. Its data-element-name-hook is read by help mode and the test suites. */ }
+		<TouOveCom>{ /* What: Tour Overlay Component. Why: This is the overlay root every render branch portals. How: This wraps the hidden measurer, the spot, and the coach together. */ }
 
 
 			{ meaCoaEle }{ /* What: Measure Coach Element Render. Why: The hidden measurer must stay mounted for every render this branch produces, not just the early pre-resolve branch above, so meaCoaRef's own layout effect keeps measuring the step's real, current height. How: This renders the same meaCoaEle already built above, unchanged in this branch. */ }
@@ -2674,7 +2712,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 			) }
 
 
-		</div>
+		</TouOveCom>
 
 
 	);
