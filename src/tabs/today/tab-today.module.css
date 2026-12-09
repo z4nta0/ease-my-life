@@ -108,6 +108,8 @@
 
 }
 
+/* #region pagKicDiv */
+
 .pagKicDiv,
 .raiKicDiv { /* What: Page Kicker Div And Rail Kicker Div. Why: A small eyebrow label names the day above the title and heads the rail. How: This sets it in small uppercase muted mono type. */
 
@@ -149,6 +151,8 @@
 
 
 }
+
+/* #endregion pagKicDiv */
 
 
 
@@ -1429,6 +1433,8 @@
 
 
 }
+
+/* What: Rail Kicker Div Pointer. Why: The rail's heading shares its eyebrow type with the date kicker. How: This points to the shared rule in the pagKicDiv region, which sets its color, font, spacing, and case. */
 
 .raiKicDiv { /* What: Rail Kicker Div. Why: The rail's heading lines up with its buttons and sits tighter than the date kicker, whose taller line height only the date row beside the streak chip needs. How: This insets it like a button and sets its line height to the p01 rhythm step. */
 
