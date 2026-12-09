@@ -50,53 +50,6 @@
 
 
 
-/* #region chvDisSpa */
-
-.chvDisSpa,
-.chvDisBut { /* What: Chevron Disclosure Span And Button. Why: A disclosure shows which way it will open. How: This sets the muted icon in an inline box that turns when opened, and eases that turn. */
-
-
-	color      : var( --tex-mut-col );                                /* Text Muted Color = oklch( 0.5 0.012 250 ) */
-	display    : inline-flex;
-	transition : transform var( --dur-tra-bas ) var( --mot-dec-eas ); /* Duration Transition Base ~= 157.8ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
-
-
-}
-.chvDisSpa[data-chevron-open-active],
-.chvDisBut[data-chevron-open-active] { /* What: Open Chevron Disclosure Span And Button. Why: An open disclosure points down. How: This turns the chevron a quarter turn. */
-
-
-	transform : rotate( 90deg );
-
-
-}
-@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Chevron Disclosure Span And Button. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
-
-
-	.chvDisSpa,
-	.chvDisBut { /* What: Still Chevron Disclosure Span And Button. Why: The change should happen at once. How: This turns its transition off. */
-
-
-		transition : none;
-
-
-	}
-
-
-}
-
-.chvDisSvg { /* What: Chevron Disclosure SVG. Why: A press on the icon should land on its control. How: This lets pointer events pass through the icon to the control. */
-
-
-	pointer-events : none;
-
-
-}
-
-/* #endregion chvDisSpa */
-
-
-
 /* #region catBodDiv */
 
 .catBodDiv { /* What: Category Body Div. Why: The section's contents sit on a slightly recessed panel below the header. How: This shades it under a hairline and hands the sort row its padding and divider. */
@@ -593,6 +546,53 @@
 }
 
 /* #endregion rowMaiSpa */
+
+
+
+/* #region chvDisSpa */
+
+.chvDisSpa,
+.chvDisBut { /* What: Chevron Disclosure Span And Button. Why: A disclosure shows which way it will open. How: This sets the muted icon in an inline box that turns when opened, and eases that turn. */
+
+
+	color      : var( --tex-mut-col );                                /* Text Muted Color = oklch( 0.5 0.012 250 ) */
+	display    : inline-flex;
+	transition : transform var( --dur-tra-bas ) var( --mot-dec-eas ); /* Duration Transition Base ~= 157.8ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
+
+
+}
+.chvDisSpa[data-chevron-open-active],
+.chvDisBut[data-chevron-open-active] { /* What: Open Chevron Disclosure Span And Button. Why: An open disclosure points down. How: This turns the chevron a quarter turn. */
+
+
+	transform : rotate( 90deg );
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Chevron Disclosure Span And Button. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
+
+
+	.chvDisSpa,
+	.chvDisBut { /* What: Still Chevron Disclosure Span And Button. Why: The change should happen at once. How: This turns its transition off. */
+
+
+		transition : none;
+
+
+	}
+
+
+}
+
+.chvDisSvg { /* What: Chevron Disclosure SVG. Why: A press on the icon should land on its control. How: This lets pointer events pass through the icon to the control. */
+
+
+	pointer-events : none;
+
+
+}
+
+/* #endregion chvDisSpa */
 
 
 

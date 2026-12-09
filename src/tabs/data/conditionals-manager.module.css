@@ -50,43 +50,6 @@
 
 
 
-/* #region chvDisSpa */
-
-.chvDisSpa { /* What: Chevron Disclosure Span. Why: A disclosure shows which way it will open. How: This sets the muted icon in an inline box that turns when opened, and eases that turn. */
-
-
-	color          : var( --tex-mut-col );                                /* Text Muted Color = oklch( 0.5 0.012 250 ) */
-	display        : inline-flex;
-	pointer-events : none; /* What: Press Passthrough Note. Why: A press on an icon inside a control should land on the control. How: This lets pointer events pass through the icon. */
-	transition     : transform var( --dur-tra-bas ) var( --mot-dec-eas ); /* Duration Transition Base ~= 157.8ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
-
-
-}
-.chvDisSpa[data-chevron-open-active] { /* What: Open Chevron Disclosure Span. Why: An open disclosure points down. How: This turns the chevron a quarter turn. */
-
-
-	transform : rotate( 90deg );
-
-
-}
-@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Chevron Disclosure Span. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
-
-
-	.chvDisSpa { /* What: Still Chevron Disclosure Span. Why: The change should happen at once. How: This turns its transition off. */
-
-
-		transition : none;
-
-
-	}
-
-
-}
-
-/* #endregion chvDisSpa */
-
-
-
 /* #region catBodDiv */
 
 .catBodDiv { /* What: Category Body Div. Why: The section's contents sit on a slightly recessed panel below the header. How: This shades it under a hairline and hands the sort row its padding and divider. */
@@ -301,6 +264,8 @@
 
 
 
+/* #region rowChvBut */
+
 .rowChvSpa,
 .rowChvBut { /* What: Row Chevron Span And Button. Why: The chevron keeps a fixed slot at the row's end. How: This stops it from growing or shrinking and mutes its color, and eases its hover, press, and focus ring. */
 
@@ -372,6 +337,44 @@
 
 
 }
+
+
+/* #region chvDisSpa */
+
+.chvDisSpa { /* What: Chevron Disclosure Span. Why: A disclosure shows which way it will open. How: This sets the muted icon in an inline box that turns when opened, and eases that turn. */
+
+
+	color          : var( --tex-mut-col );                                /* Text Muted Color = oklch( 0.5 0.012 250 ) */
+	display        : inline-flex;
+	pointer-events : none; /* What: Press Passthrough Note. Why: A press on an icon inside a control should land on the control. How: This lets pointer events pass through the icon. */
+	transition     : transform var( --dur-tra-bas ) var( --mot-dec-eas ); /* Duration Transition Base ~= 157.8ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
+
+
+}
+.chvDisSpa[data-chevron-open-active] { /* What: Open Chevron Disclosure Span. Why: An open disclosure points down. How: This turns the chevron a quarter turn. */
+
+
+	transform : rotate( 90deg );
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Chevron Disclosure Span. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
+
+
+	.chvDisSpa { /* What: Still Chevron Disclosure Span. Why: The change should happen at once. How: This turns its transition off. */
+
+
+		transition : none;
+
+
+	}
+
+
+}
+
+/* #endregion chvDisSpa */
+
+/* #endregion rowChvBut */
 
 /* #endregion lisRowBut */
 
