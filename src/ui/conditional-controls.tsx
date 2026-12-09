@@ -15,7 +15,9 @@ import { EasRowCom    } from './ease-rows.tsx';         // What: Ease Row Compon
 import { norConFun    } from '../core/pickers.ts';      // What: Normalize Conditional Function. Why: A typed conditional name needs the same tidy-casing rule pickers themselves already use. How: This is called on the name field's own blur and inside conDraFun below.
 import { PIC_NAM_OBJ  } from '../core/pickers.ts';      // What: Pickers Namespace Object. Why: The ease steppers show a drift range as days and write typed days back as drift values, against the shared full-charge ceiling. How: This is called for its drift and day conversions, and read for its shared defaults, such as THR_VAL_NUM.
 import { SED_NAM_OBJ  } from '../state/seed.ts';        // What: Seed Namespace Object. Why: The mode radio below offers the modes and labels defined in the seed data. How: This is walked (MOD_DEF_OBJ) via Object.entries to render one radio option per mode.
+import { TogSwiCom    } from './toggle-switch.tsx';     // What: Toggle Switch Component. Why: The Active row's switch is shared with the item editor. How: This is rendered in the Active row below.
 import { useLeaMouFun } from './leave-mount.ts';        // What: Use Leave Mount Function. Why: The form's name error keeps its last message mounted while it fades out. How: This is called once in CodConCom to hold namErrStr through the leave.
+import { WeiSteCom    } from './weight-stepper.tsx';    // What: Weight Stepper Component. Why: The odds row's minus, value, and plus control is shared with the item editor's weight row. How: This is rendered in the weighted and dynamic modes' Odds row below.
 
 
 import type { ConRcdTyp } from '../core/data-model.ts'; // What: Conditional Record Type. Why: The editor builds and edits a conditional draft. How: This types conDraFun's draft and CocProTyp's draft and patches.
@@ -617,23 +619,18 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 
 							</div>
 
-							<div
-								className={ cssModObj.weiSteDiv }
+							<WeiSteCom
+								claObj={ cssModObj }
+								isaLowBoo={ ( conDraObj.oddsPct ?? CON_NAM_OBJ.DEF_ODD_NUM ) <= 10 }
+								isaRaiBoo={ ( conDraObj.oddsPct ?? CON_NAM_OBJ.DEF_ODD_NUM ) >= 90 }
+								lowButRef={ lowButRef }
+								raiButRef={ raiButRef }
+								valTexStr={ `${ conDraObj.oddsPct ?? CON_NAM_OBJ.DEF_ODD_NUM }%` }
 
-								data-element-name-hook='weiSteDiv'
-							>{ /* What: Weight Stepper Div Element. Why: The odds percentage needs a plain plus/minus control in 10-point steps. How: This wraps the lower button, the live value, and the raise button below. Its data-element-name-hook is read by help mode. */ }
+								lowAriStr='Lower odds'
+								raiAriStr='Raise odds'
 
-
-								<button
-									ref={ lowButRef }
-
-									className={ cssModObj.weiSteBut }
-
-									disabled={ ( conDraObj.oddsPct ?? CON_NAM_OBJ.DEF_ODD_NUM ) <= 10 }
-
-									aria-label='Lower odds'
-
-									onClick={ () => { // What: Odds Step Down Click. Why: The press that reaches the 10% floor disables this button, so focus must move to the raise button before it goes. How: This focuses the raise button when the new value is the floor, then lowers the odds.
+								onLowFun={ () => { // What: Odds Step Down Click. Why: The press that reaches the 10% floor disables this button, so focus must move to the raise button before it goes. How: This focuses the raise button when the new value is the floor, then lowers the odds.
 
 
 										const nexOddNum = Math.max( 10, ( conDraObj.oddsPct ?? CON_NAM_OBJ.DEF_ODD_NUM ) - 10 ); // What: Next Odds Number. Why: Whether this press reaches the floor decides where focus goes. How: This lowers the resolved oddsPct by 10, clamped at 10.
@@ -646,21 +643,9 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 										patSetFun( { oddsPct : nexOddNum } ); // What: Odds Step Down. Why: Odds move in 10-point steps and never drop below 10%. How: This writes the lowered odds.
 
 
-									} }
-								>−</button>{ /* What: Weight Step Button Element. Why: This is the actual control for decreasing the odds percentage. How: This steps oddsPct down by 10, disabling itself at the 10 floor. */ }
+								} }
 
-								<span className={ cssModObj.weiValSpa }>{ conDraObj.oddsPct ?? CON_NAM_OBJ.DEF_ODD_NUM }%</span>{ /* What: Weight Value Span Element. Why: The stepper needs its own plain numeric readout between the two buttons. How: This renders the resolved oddsPct directly. */ }
-
-								<button
-									ref={ raiButRef }
-
-									className={ cssModObj.weiSteBut }
-
-									disabled={ ( conDraObj.oddsPct ?? CON_NAM_OBJ.DEF_ODD_NUM ) >= 90 }
-
-									aria-label='Raise odds'
-
-									onClick={ () => { // What: Odds Step Up Click. Why: The press that reaches the 90% ceiling disables this button, so focus must move to the lower button before it goes. How: This focuses the lower button when the new value is the ceiling, then raises the odds.
+								onRaiFun={ () => { // What: Odds Step Up Click. Why: The press that reaches the 90% ceiling disables this button, so focus must move to the lower button before it goes. How: This focuses the lower button when the new value is the ceiling, then raises the odds.
 
 
 										const nexOddNum = Math.min( 90, ( conDraObj.oddsPct ?? CON_NAM_OBJ.DEF_ODD_NUM ) + 10 ); // What: Next Odds Number. Why: Whether this press reaches the ceiling decides where focus goes. How: This raises the resolved oddsPct by 10, clamped at 90.
@@ -673,11 +658,8 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 										patSetFun( { oddsPct : nexOddNum } ); // What: Odds Step Up. Why: Odds move in 10-point steps and never rise above 90%. How: This writes the raised odds.
 
 
-									} }
-								>+</button>{ /* What: Weight Step Button Element. Why: This is the actual control for increasing the odds percentage. How: This steps oddsPct up by 10, disabling itself at the 90 ceiling. */ }
-
-
-							</div>
+								} }
+							/>{ /* What: Weight Stepper Component. Why: The odds percentage needs a plain plus/minus control in 10-point steps. How: This shows the resolved oddsPct between the lower and raise buttons, each disabled at its limit. Its stepper div carries a data-element-name-hook that help mode reads. */ }
 
 
 						</div>
@@ -857,25 +839,16 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 
 						</div>
 
-						<button
-							className={ cssModObj.togSwiBut }
+						<TogSwiCom
+							claObj={ cssModObj }
+							rolStr='switch'
+							typStr='button'
 
-							data-element-name-hook='togSwiBut'
+							ariCheBoo={ conDraObj.active !== false }
+							ariLabStr='Active'
 
-							type='button'
-
-							aria-checked={ conDraObj.active !== false }
-							aria-label='Active'
-							role='switch'
-
-							onClick={ () => patSetFun( { active : conDraObj.active === false } ) } // What: Active Toggle Patch. Why: A conditional with no active field counts as active, so a plain negation would misread it. How: This sets active to true only when it is currently exactly false.
-						>{ /* What: Toggle Switch Button Element. Why: This is the actual enabled/disabled toggle control. How: This flips conDraObj.active and marks itself checked via aria-checked, which its own styling also keys off. Its data-element-name-hook is read by help mode and the test suites. */ }
-
-
-							<i className={ cssModObj.swiKnoIta } />{ /* What: Switch Knob Italic Element. Why: This is the switch's own purely decorative sliding knob. How: This renders empty, its slide across the track keying off its parent button's own aria-checked. */ }
-
-
-						</button>
+							onTogFun={ () => patSetFun( { active : conDraObj.active === false } ) } // What: Active Toggle Patch. Why: A conditional with no active field counts as active, so a plain negation would misread it. How: This sets active to true only when it is currently exactly false.
+						/>{ /* What: Toggle Switch Component. Why: This is the actual enabled/disabled toggle control. How: This flips conDraObj.active and marks itself checked via aria-checked, which its own styling also keys off. Its button carries a data-element-name-hook that help mode and the test suites read. */ }
 
 
 					</div>

@@ -51,7 +51,8 @@ type CrcProTyp = { claObj : Record< string, string >, isaDisBoo : boolean, isaDo
  * @param props.claObj      - Class Object: The caller's own module classes,
  *                            which style the row.
  * @param props.isaDisBoo   - Is-A Disabled Boolean: Whether the charge is
- *                            already at its ceiling, which disables the button.
+ *                            already at its ceiling, which disables the
+ *                            button.
  * @param props.isaDowBoo   - Is-A Down Boolean: Whether the row is ease-down's
  *                            Refill row rather than ease-up's Fill row.
  * @param props.isaFulBoo   - Is-A Full Boolean: Whether the summary reads as

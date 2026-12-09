@@ -15,7 +15,9 @@ import { EasRowCom    } from './ease-rows.tsx';      // What: Ease Row Component
 import { EUR_WAR_STR  } from '../constants.ts';      // What: Ease-Up-Range Warning String. Why: An ease-up item's Soonest/Latest row needs its own explanatory warning text. How: This is passed as an InfTipCom's own label prop inside EasRowCom.
 import { InfTipCom    } from './info-tip.tsx';       // What: Info Tip Component. Why: The ease range rows need an inline explanation of what their values mean. How: This renders an info bubble carrying EUR_WAR_STR next to those rows.
 import { PIC_NAM_OBJ  } from '../core/pickers.ts';   // What: Pickers Namespace Object. Why: An item with no ease band of its own falls back to its picker's average band, and the ease day range converts between drift values and days. How: This is called for the ease band and day conversion helpers (PIC_NAM_OBJ.aveEasFun, for one) and read for the full-charge ceiling and default band constants.
+import { TogSwiCom    } from './toggle-switch.tsx';  // What: Toggle Switch Component. Why: The Active row's switch is shared with the conditional controls. How: This is rendered in EntEdiCom's Active row.
 import { useEscCanFun } from './escape-cancel.ts';   // What: Use Escape Cancel Function. Why: EntEdiCom's own Escape key needs to cancel the edit (or back out of a delete confirm), as the other inline editors do. How: This is called once inside EntEdiCom with a handler that checks conDelBoo first.
+import { WeiSteCom    } from './weight-stepper.tsx'; // What: Weight Stepper Component. Why: The weight row's minus, value, and plus control is shared with the conditional controls' odds row. How: This is rendered in EntEdiCom's weight row for weighted and dynamic items.
 
 
 import type { IteRcdTyp } from '../core/data-model.ts'; // What: Item Record Type. Why: The editor edits one item and averages its picker's items. How: This types EecProTyp's item, patches, and item list.
@@ -416,37 +418,18 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 
 						</div>
 
-						<div
-							className={ cssModObj.weiSteDiv }
+						<WeiSteCom
+							claObj={ cssModObj }
+							isaLowBoo={ iteDatObj.weight <= 1 }
+							isaRaiBoo={ iteDatObj.weight >= 9 }
+							valTexStr={ `w${ iteDatObj.weight }` }
 
-							data-element-name-hook='weiSteDiv'
-						>{ /* What: Weight Stepper Div Element. Why: The minus/value/plus trio reads as one compact control. How: This wraps both plus/minus buttons around the current weight display. Its data-element-name-hook is read by help mode. */ }
+							lowAriStr='Less weight'
+							raiAriStr='More weight'
 
-
-							<button
-								className={ cssModObj.weiSteBut }
-
-								disabled={ iteDatObj.weight <= 1 }
-
-								aria-label='Less weight'
-
-								onClick={ () => onPatIteFun( { weight : Math.max( 1, iteDatObj.weight - 1 ) } ) }
-							>−</button>{ /* What: Weight Step Button Element. Why: This is the actual decrement control. How: This clamps the draft's weight down to a minimum of 1 via onPatIteFun. */ }
-
-							<span className={ cssModObj.weiValSpa }>w{ iteDatObj.weight }</span>{ /* What: Weight Value Span Element. Why: The current weight needs a plain numeric display between the two buttons. How: This renders the literal "w" prefix plus item.weight. */ }
-
-							<button
-								className={ cssModObj.weiSteBut }
-
-								disabled={ iteDatObj.weight >= 9 }
-
-								aria-label='More weight'
-
-								onClick={ () => onPatIteFun( { weight : Math.min( 9, iteDatObj.weight + 1 ) } ) }
-							>+</button>{ /* What: Weight Step Button Element. Why: This is the actual increment control. How: This clamps the draft's weight up to a maximum of 9 via onPatIteFun. */ }
-
-
-						</div>
+							onLowFun={ () => onPatIteFun( { weight : Math.max( 1, iteDatObj.weight - 1 ) } ) } // What: Weight Decrement Handler. Why: The weight never drops below 1. How: This clamps the draft's weight down to a minimum of 1 via onPatIteFun.
+							onRaiFun={ () => onPatIteFun( { weight : Math.min( 9, iteDatObj.weight + 1 ) } ) } // What: Weight Increment Handler. Why: The weight never rises above 9. How: This clamps the draft's weight up to a maximum of 9 via onPatIteFun.
+						/>{ /* What: Weight Stepper Component. Why: The weighted/dynamic weight needs a compact minus/value/plus control. How: This shows "w" and the item's weight between the two buttons, each disabled at its limit. Its stepper div carries a data-element-name-hook that help mode reads. */ }
 
 
 					</div>
@@ -553,22 +536,13 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 
 					</div>
 
-					<button
-						className={ cssModObj.togSwiBut }
+					<TogSwiCom
+						ariLabStr={ iteDatObj.vacation ? 'Activate' : 'Deactivate' } // What: Toggle Label Text. Why: The switch's accessible name says what a press does. How: This reads "Activate" while the item is inactive and "Deactivate" otherwise.
+						ariPreBoo={ !iteDatObj.vacation }
+						claObj={ cssModObj }
 
-						data-element-name-hook='togSwiBut'
-
-						aria-label={ iteDatObj.vacation ? 'Activate' : 'Deactivate' } // What: Toggle Label Text. Why: The switch's accessible name says what a press does. How: This reads "Activate" while the item is inactive and "Deactivate" otherwise.
-						aria-pressed={ !iteDatObj.vacation }
-
-						onClick={ () => onPatIteFun( { vacation : !iteDatObj.vacation } ) }
-					>{ /* What: Toggle Switch Button Element. Why: This is the actual "Active"/"Inactive" toggle control. How: This flips the draft's vacation flag via onPatIteFun. Its data-element-name-hook is read by help mode and the test suites. */ }
-
-
-						<i className={ cssModObj.swiKnoIta } />{ /* What: Switch Knob Italic Element. Why: This is the switch's own purely decorative sliding knob. How: This renders empty, positioned entirely via CSS off its parent button's own aria-pressed. */ }
-
-
-					</button>
+						onTogFun={ () => onPatIteFun( { vacation : !iteDatObj.vacation } ) }
+					/>{ /* What: Toggle Switch Component. Why: This is the actual "Active"/"Inactive" toggle control. How: This flips the draft's vacation flag via onPatIteFun, marked pressed while the item is active. Its button carries a data-element-name-hook that help mode and the test suites read. */ }
 
 
 				</div>
