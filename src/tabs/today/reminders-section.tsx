@@ -673,6 +673,57 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 	// #endregion leaCarFun
 
 
+	// #region leaRemFun
+
+	/**
+	 * leaRemFun = Leave And Remove Function
+	 *
+	 * @summary
+	 * Takes a due reminder card out through a delete or a skip. It hands focus
+	 * on, announces the result, and then runs the removal at once under
+	 * reduced motion, or otherwise stages it to run when the card's
+	 * collapse-out animation ends.
+	 *
+	 * @author z4nta0 <https://github.com/z4nta0>
+	 *
+	 * @param leaTasObj - Leaving Task Object: The reminder whose card leaves.
+	 * @param mesStr    - Message String: The confirmation announced to screen
+	 *                    readers.
+	 * @param remActFun - Removal Action Function: The delete or skip, run once
+	 *                    the card has collapsed.
+	 *
+	 * @returns This function does not return anything.
+	 *
+	 * @example
+	 * ```ts
+	 * leaRemFun(tasObj, 'Deleted.', () => actStoObj.delTasFun(id)) // => void
+	 * ```
+	 *
+	*/
+
+	const leaRemFun = ( leaTasObj : TasRcdTyp, mesStr : string, remActFun : () => void ) => { // What: Leave And Remove Function. Why: See the doc comment just above. How: This calls leaCarFun and annStaFun, then runs remActFun at once under reduced motion, or stages it in rmvActRef and marks the card removing.
+
+
+		leaCarFun( leaTasObj ); // What: Focus Handoff Call. Why: The card leaves with its focused button. How: This hands focus to a neighboring card's check button or the add button.
+
+		annStaFun( mesStr ); // What: Removal Announce Call. Why: A screen-reader user needs to hear that the removal worked, since the card goes away. How: This announces mesStr.
+
+
+
+		if ( redMotFun() ) { remActFun(); return; } // What: Reduced Motion Guard. Why: A user who prefers reduced motion should get an instant removal instead of an animated collapse-then-remove. How: This calls remActFun directly and returns early.
+
+
+
+		rmvActRef.current = remActFun; // What: Remove Action Stage Call. Why: The card's own collapse-out animation must finish before the actual removal runs. How: This stages remActFun, which rmvActRef reads on the card's own onAniEndFun.
+
+		setRmvIdeStr( leaTasObj.id ); // What: Removal Stage Call. Why: The card must play its own collapse-out animation before the staged action actually runs, on that card's own onAniEndFun. How: This stages leaTasObj's own ID as the currently-removing card.
+
+
+	};
+
+	// #endregion leaRemFun
+
+
 
 	// #endregion Card Transitions
 
@@ -1481,20 +1532,7 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 
 									setActEdiStr( ( curEdiStr ) => curEdiStr === `reminder:${ curTasObj.id }` ? null : curEdiStr ); // What: Reminder Editor Close Call. Why: Deleting this reminder must also close its own now-stale inline editor. How: This clears actEdiStr only while it still equals this exact card's own sentinel.
 
-									leaCarFun( curTasObj ); // What: Focus Handoff Call. Why: The card leaves with its focused "Edit" button. How: This hands focus to a neighboring card's check button or the add button.
-
-									annStaFun( 'Reminder deleted.' ); // What: Reminder Deleted Announce Call. Why: A screen-reader user needs to hear that the delete worked, since the card goes away. How: This announces a fixed confirmation.
-
-
-
-									if ( redMotFun() ) { actStoObj.delTasFun( curTasObj.id ); return; } // What: Reduced Motion Guard. Why: A user who prefers reduced motion should get an instant remove instead of an animated collapse-then-remove. How: This calls actStoObj.delTasFun directly and returns early.
-
-
-
-									rmvActRef.current = () => actStoObj.delTasFun( curTasObj.id ); // What: Remove Action Stage Call. Why: The card's own collapse-out animation must finish before the actual removal runs. How: This stages a thunk rmvActRef reads on the card's own onAniEndFun.
-
-
-									setRmvIdeStr( curTasObj.id ); // What: Removal Stage Call. Why: The card above must play its own collapse-out animation before rmvActRef's own thunk actually runs, on that card's own onAniEndFun. How: This stages curTasObj's own ID as the currently-removing card.
+									leaRemFun( curTasObj, 'Reminder deleted.', () => actStoObj.delTasFun( curTasObj.id ) ); // What: Leave And Remove Call. Why: Deleting this reminder hands focus on, announces it, and plays the card's collapse-then-remove sequence, or removes at once under reduced motion. How: This calls leaRemFun with the delete announcement and a thunk that calls actStoObj.delTasFun.
 
 
 								} }
@@ -1572,20 +1610,7 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 
 															setSkiIdeStr( null ); // What: Skip Confirm Close Call. Why: The confirm prompt has now been answered, so it must close. How: This clears skiIdeStr back to null.
 
-															leaCarFun( curTasObj ); // What: Focus Handoff Call. Why: The card leaves with its focused "Skip" button. How: This hands focus to a neighboring card's check button or the add button.
-
-															annStaFun( 'Reminder skipped.' ); // What: Reminder Skipped Announce Call. Why: A screen-reader user needs to hear that the skip worked, since the card goes away. How: This announces a fixed confirmation.
-
-
-
-															if ( redMotFun() ) { actStoObj.skiTasFun( curTasObj.id, nexIsoStr! ); return; } // What: Reduced Motion Guard. Why: A user who prefers reduced motion should get an instant skip instead of an animated collapse-then-skip. How: This calls actStoObj.skiTasFun directly and returns early. // What: Non-Null Note. Why: The Skip confirm only renders when skiLabStr found a next eligible day, which also sets nexIsoStr. How: The ! tells TypeScript the day is set here.
-
-
-
-															rmvActRef.current = () => actStoObj.skiTasFun( curTasObj.id, nexIsoStr! ); // What: Skip Action Stage Call. Why: The card's own collapse-out animation must finish before the actual skip runs. How: This stages a thunk rmvActRef reads on the card's own onAniEndFun, reusing the same removal machinery "Delete" uses. // What: Non-Null Note. Why: The Skip confirm only renders when skiLabStr found a next eligible day, which also sets nexIsoStr. How: The ! tells TypeScript the day is set here.
-
-
-															setRmvIdeStr( curTasObj.id ); // What: Removal Stage Call. Why: The card above must play its own collapse-out animation before the deferred skiTasFun call actually runs, on that card's own onAniEndFun. How: This stages curTasObj's own ID as the currently-removing card, reusing the same removal machinery "Delete" uses.
+															leaRemFun( curTasObj, 'Reminder skipped.', () => actStoObj.skiTasFun( curTasObj.id, nexIsoStr! ) ); // What: Leave And Remove Call. Why: Confirming the skip hands focus on, announces it, and plays the card's collapse-then-skip sequence, or skips at once under reduced motion. How: This calls leaRemFun with the skip announcement and a thunk that calls actStoObj.skiTasFun. // What: Non-Null Note. Why: The Skip confirm only renders when skiLabStr found a next eligible day, which also sets nexIsoStr. How: The ! tells TypeScript nexIsoStr is defined here.
 
 
 														} }
