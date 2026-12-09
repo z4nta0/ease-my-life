@@ -596,11 +596,9 @@
 
 
 
-.rowChvSpa,
-
-
 /* #region rowChvBut */
 
+.rowChvSpa,
 .rowChvBut { /* What: Row Chevron Span And Button. Why: The chevron keeps a fixed slot at the row's end. How: This stops it from growing or shrinking and mutes its color, and eases its hover, press, and focus ring. */
 
 
@@ -625,16 +623,6 @@
 
 
 }
-
-.rowChvSvg { /* What: Row Chevron SVG. Why: A press on the icon should land on its button. How: This lets pointer events pass through the icon to the button. */
-
-
-	pointer-events : none;
-
-
-}
-
-/* #endregion rowChvBut */
 
 .rowChvBut { /* What: Row Chevron Button. Why: While a row is open its chevron is a real button that closes it. How: This strips the button chrome and gives it a small padded hit area that doesn't shift the layout. */
 
@@ -681,6 +669,16 @@
 
 
 }
+
+.rowChvSvg { /* What: Row Chevron SVG. Why: A press on the icon should land on its button. How: This lets pointer events pass through the icon to the button. */
+
+
+	pointer-events : none;
+
+
+}
+
+/* #endregion rowChvBut */
 
 /* #endregion lisRowBut */
 
