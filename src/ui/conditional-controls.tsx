@@ -8,11 +8,11 @@ import React     from 'react';                             // What: React. Why: 
 
 
 import { BooResCom    } from './boost-reset.tsx';       // What: Boost Reset Component. Why: The dynamic mode's own accrued miss-boost needs a display plus a manual reset control. How: This is rendered in the dynamic-mode Boost row below.
+import { ChrRowCom    } from './ease-rows.tsx';         // What: Charge Row Component. Why: The ease modes' full-charge row, "Fill" or "Refill", is shared with the item editor. How: This is rendered once per direction in the ease-mode settings below.
 import { ColDisCom    } from './collapse.tsx';          // What: Collapse Disclosure Component. Why: The mode hints and the per-mode settings blocks need to animate open and closed as the selected mode changes. How: This wraps each mode's hint text and each per-mode settings block in this file.
 import { CON_NAM_OBJ  } from '../core/conditionals.ts'; // What: Conditionals Namespace Object. Why: The odds stepper and a brand-new draft fall back to the shared default odds. How: This reads CON_NAM_OBJ.DEF_ODD_NUM.
-import { FilButCom    } from './fill-button.tsx';       // What: Fill Button Component. Why: The ease-up and ease-down modes both need a manual full-charge control. How: This is rendered in FilRowCom below, once per direction.
+import { EasRowCom    } from './ease-rows.tsx';         // What: Ease Row Component. Why: The ease modes' "Soonest"/"Latest" bound rows are shared with the item editor. How: This is rendered once per bound in the ease-mode settings below.
 import { norConFun    } from '../core/pickers.ts';      // What: Normalize Conditional Function. Why: A typed conditional name needs the same tidy-casing rule pickers themselves already use. How: This is called on the name field's own blur and inside conDraFun below.
-import { NumSteCom    } from './number-stepper.tsx';    // What: Number Stepper Component. Why: The ease-up and ease-down modes both need a plain increment/decrement control for their own "Soonest"/"Latest" day counts. How: This is rendered in BouRowCom below, once per bound.
 import { PIC_NAM_OBJ  } from '../core/pickers.ts';      // What: Pickers Namespace Object. Why: The ease steppers show a drift range as days and write typed days back as drift values, against the shared full-charge ceiling. How: This is called for its drift and day conversions, and read for its shared defaults, such as THR_VAL_NUM.
 import { SED_NAM_OBJ  } from '../state/seed.ts';        // What: Seed Namespace Object. Why: The mode radio below offers the modes and labels defined in the seed data. How: This is walked (MOD_DEF_OBJ) via Object.entries to render one radio option per mode.
 import { useLeaMouFun } from './leave-mount.ts';        // What: Use Leave Mount Function. Why: The form's name error keeps its last message mounted while it fades out. How: This is called once in CodConCom to hold namErrStr through the leave.
@@ -158,194 +158,6 @@ const conDraFun = ( picNamStr : string, exiNamArr : string[] = [] ) : Partial< C
 
 // #region Components
 
-type BocProTyp = { dayValNum : number, isaDowBoo : boolean, labTexStr : string, onSetValFun : ( dayCouNum : number ) => void, subTexStr : string }; // What: Bound-Row-Component Props Type. Why: Each drift bound row names its own bound and day count, with its own subtitle and setter. How: This types BouRowCom's props.
-
-// #region BouRowCom
-
-/**
- * BouRowCom = Bound Row Component
- *
- * @summary
- * Renders one drift bound row of the ease-mode settings, the
- * "Soonest"/"Shortest" or "Latest"/"Longest" bound: its label, a live
- * subtitle that fades whenever the day count changes, and a day count
- * stepper with its unit word. The row is marked with its ease direction
- * so help mode can tell the two apart.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param props.dayValNum   - Day Value Number: The bound's day count.
- * @param props.isaDowBoo   - Is-A Down Boolean: {@link isaDowBoo}
- * @param props.labTexStr   - Label Text String: The row's own label, also
- *                            the stepper's accessible name.
- * @param props.onSetValFun - On Set Value Function: Called with the new day
- *                            count.
- * @param props.subTexStr   - Sub Text String: The row's own subtitle.
- *
- * @returns The drift bound row.
- *
- * @example
- * ```tsx
- * BouRowCom({ dayValNum, isaDowBoo, labTexStr, ... }) // => <BouRowCom />
- * ```
- *
-*/
-
-function BouRowCom ( { dayValNum, isaDowBoo, labTexStr, onSetValFun, subTexStr } : BocProTyp ) : React.JSX.Element {
-
-
-	return (
-
-
-		<div
-			className={ cssModObj.ediRowDiv }
-
-			data-ease-down-active={ isaDowBoo || undefined } // What: Ease Down Active Attribute. Why: Help mode finds this row as an ease-down row without reading its classes. How: This is present only while isaDowBoo is true, since undefined drops the attribute entirely.
-			data-ease-up-active={ !isaDowBoo || undefined } // What: Ease Up Active Attribute. Why: Help mode finds this row as an ease-up row without reading its classes. How: This is present only while isaDowBoo is false, since undefined drops the attribute entirely.
-			data-element-name-hook='ediRowDiv'
-		>{ /* What: Editor Row Div Element. Why: This is the shared row layout for one drift bound. How: This wraps the label block and the NumSteCom control below. Its data-element-name-hook is read by the tours and help mode. */ }
-
-
-			<div className={ cssModObj.ediLabDiv }>{ /* What: Editor Label Div Element. Why: The row's own title and live day-count summary need to sit together. How: This wraps the title span and the fading summary span below. */ }
-
-
-				<span className={ cssModObj.namRowSpa }><span className={ cssModObj.ediNamSpa }>{ labTexStr }</span>{ /* What: Editor Name Span Element. Why: This is the label text itself, styled apart from its own row wrapper. How: This renders labTexStr. */ }</span>{ /* What: Name Row Span Element. Why: This names the row's own control. How: This wraps the label text span in an inline row. */ }
-
-				<span
-					key={ dayValNum }
-
-					className={` ${ cssModObj.ediSubSpa }   ${ cssModObj.ediSubSpaFade } `}
-				>{ subTexStr }</span>{ /* What: Editor Sub Span Element. Why: The user needs a plain-English read of what this day count actually means for the current direction. How: This re-keys, and so re-fades, whenever dayValNum changes, its ediSubSpaFade class playing the fade on each remount. */ }
-
-
-			</div>
-
-
-
-			<div className={ cssModObj.ediConDiv }>{ /* What: Editor Control Div Element. Why: The stepper control itself sits apart from the row's own label block. How: This wraps the NumSteCom and its own unit label below. */ }
-
-
-				<NumSteCom
-					maxValNum={ 100 }
-					minValNum={ 1 }
-					value={ dayValNum }
-
-					ariLabStr={ labTexStr }
-
-					onSetValFun={ onSetValFun }
-				/>{ /* What: Number Stepper Component. Why: This is the actual increment/decrement control for the drift bound. How: This passes each new day count to onSetValFun, limited to 1 through 100. */ }
-
-
-
-				<span
-					className={ cssModObj.easUniSpa }
-
-					data-element-name-hook='easUniSpa'
-				>{ dayValNum === 1 ? 'day' : 'days' }</span>{ /* What: Ease Unit Span Element. Why: The stepper's own raw number needs a "day"/"days" unit alongside it. How: This pluralizes based on dayValNum. Its data-element-name-hook is read by help mode. */ }
-
-
-			</div>
-
-
-		</div>
-
-
-	);
-
-
-}
-
-// #endregion BouRowCom
-
-
-
-type FrcProTyp = { chrValNum : number, isaDowBoo : boolean, labTexStr : string, onFilActFun : () => void, thrValNum : number }; // What: Fill-Row-Component Props Type. Why: Each full-charge row names its own action and direction and shows the charge against its ceiling. How: This types FilRowCom's props.
-
-// #region FilRowCom
-
-/**
- * FilRowCom = Fill Row Component
- *
- * @summary
- * Renders the ease-mode settings' full-charge row, "Fill" for ease-up and
- * "Refill" for ease-down: its label, a live summary of the current charge
- * that fades whenever the charge reaches or leaves full, and a button that
- * jumps the charge straight to full, disabled once it's already full. The
- * row is marked with its ease direction so help mode can tell the two
- * apart.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param props.chrValNum   - Charge Value Number: The conditional's current
- *                            charge.
- * @param props.isaDowBoo   - Is-A Down Boolean: Whether the row is ease-down's
- *                            Refill row rather than ease-up's Fill row.
- * @param props.labTexStr   - Label Text String: The row's own label, also
- *                            the button's text.
- * @param props.onFilActFun - On Fill Action Function: Called when the button
- *                            is pressed.
- * @param props.thrValNum   - Threshold Value Number: {@link thrValNum}
- *
- * @returns The full-charge row.
- *
- * @example
- * ```tsx
- * FilRowCom({ chrValNum, isaDowBoo, labTexStr, ... }) // => <FilRowCom />
- * ```
- *
-*/
-
-function FilRowCom ( { chrValNum, isaDowBoo, labTexStr, onFilActFun, thrValNum } : FrcProTyp ) : React.JSX.Element {
-
-
-	return (
-
-
-		<div
-			className={ cssModObj.ediRowDiv }
-
-			data-ease-down-active={ isaDowBoo || undefined } // What: Ease Down Active Attribute. Why: Help mode finds the Refill row as an ease-down row without reading its classes. How: This is present only while isaDowBoo is true, since undefined drops the attribute entirely.
-			data-ease-up-active={ !isaDowBoo || undefined } // What: Ease Up Active Attribute. Why: Help mode finds the Fill row as an ease-up row without reading its classes. How: This is present only while isaDowBoo is false, since undefined drops the attribute entirely.
-			data-element-name-hook='ediRowDiv'
-		>{ /* What: Editor Row Div Element. Why: The conditional's own charge can be jumped straight to full instead of waiting out the drift or a fresh streak. How: This wraps the label block and the FilButCom button below. Its data-element-name-hook is read by the tours and help mode. */ }
-
-
-			<div className={ cssModObj.ediLabDiv }>{ /* What: Editor Label Div Element. Why: The row's own title and live charge summary need to sit together. How: This wraps the title span and the fading charge summary span below. */ }
-
-
-				<span className={ cssModObj.ediNamSpa }>{ labTexStr }</span>{ /* What: Editor Name Span Element. Why: This names the row's own control. How: This renders labTexStr. */ }
-
-				<span
-					key={ chrValNum >= thrValNum ? 'full' : 'part' } // What: Charge State Key. Why: The summary should re-fade only when the charge reaches or leaves full, not on every value change. How: This keys on whether chrValNum has reached thrValNum.
-
-					className={` ${ cssModObj.ediSubSpa }   ${ cssModObj.ediSubSpaFade } `}
-				>{ chrValNum >= thrValNum ? <>conditional is <strong>fully charged</strong></> : <>conditional at <strong>{ Math.round( chrValNum ) } charge</strong></> }</span>{ /* What: Editor Sub Span Element. Why: The user needs to see the current charge, or know it is already full, before deciding to fill it. How: This re-keys, and so re-fades, whenever the full/part state flips, its ediSubSpaFade class playing the fade on each remount. */ }
-
-
-			</div>
-
-
-
-			<FilButCom
-				isaDisBoo={ chrValNum >= thrValNum }
-				labTexStr={ labTexStr }
-
-				onFilActFun={ onFilActFun }
-			/>{ /* What: Fill Button Component. Why: This is the actual jump-to-full control. How: This calls onFilActFun, disabling itself once already full. */ }
-
-
-		</div>
-
-
-	);
-
-
-}
-
-// #endregion FilRowCom
-
-
-
 type CocProTyp = { conDraObj : Partial< ConRcdTyp >, hidNamBoo? : boolean, layVarStr? : string, namErrStr? : string | null, onChange : ( nexDraObj : Partial< ConRcdTyp > ) => void }; // What: Conditional-Control-Component Props Type. Why: The editor shows a conditional draft in one of two layouts, optionally without its name field or with a name error, and hands back the whole next draft. How: This types CodConCom's props.
 
 // #region CodConCom
@@ -478,7 +290,14 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 
 
 
+	const chrValNum = conDraObj.value ?? 0;                            // What: Charge Value Number. Why: The Fill/Refill row below shows the conditional's own current charge. How: This reads conDraObj.value, treating a missing one as 0.
 	const thrValNum = conDraObj.threshold ?? PIC_NAM_OBJ.THR_VAL_NUM; // What: Threshold Value Number. Why: The Fill/Refill row below needs the conditional's own resolved charge ceiling to know when it is already full. How: This reads conDraObj.threshold, falling back to THR_VAL_NUM when it is nullish.
+
+	const isaFulBoo = chrValNum >= thrValNum; // What: Is-A Full Boolean. Why: The Fill/Refill row's summary and button both depend on whether the charge has reached its ceiling. How: This is true once chrValNum is at or past thrValNum.
+
+	const chrSubEle = isaFulBoo // What: Charge Sub Element. Why: The Fill/Refill row's live summary reads differently once the charge is full. How: This renders the full phrasing at the ceiling, and otherwise the rounded charge.
+		? <>conditional is <strong>fully charged</strong></>                          // What: Full Charge Branch. Why: At the ceiling the summary only needs to say it is full. How: This phrases it as "conditional is fully charged".
+		: <>conditional at <strong>{ Math.round( chrValNum ) } charge</strong></>;    // What: Partial Charge Branch. Why: Below the ceiling the summary gives the charge. How: This phrases it as "conditional at N charge".
 
 
 
@@ -928,39 +747,53 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 					>{ /* What: Conditional Type Div Element. Why: The ease-mode settings need one wrapper for their bound rows and the Fill or Refill row. How: This groups the Soonest/Shortest row, the Latest/Longest row, and the direction-specific Fill/Refill row below. Its data-element-name-hook is read by help mode. */ }
 
 
-						<BouRowCom
+						<EasRowCom
+							claObj={ cssModObj }
 							dayValNum={ sooDayNum }
 							isaDowBoo={ isaDowBoo }
 							labTexStr={ sooLabStr }
-							subTexStr={ sooSubStr }
+							maxValNum={ 100 }
+							subKeyStr={ String( sooDayNum ) }
+							subTexEle={ sooSubStr }
+							uniWorStr={ sooDayNum === 1 ? 'day' : 'days' }
+
+							ariLabStr={ sooLabStr }
 
 							onSetValFun={ appSooFun }
-						/>{ /* What: Bound Row Component. Why: This is the row for the "Soonest" bound ("Shortest" for ease-down), shown in days. How: This renders the row's own label, subtitle, and day count stepper, committing its changes through appSooFun. */ }
+						/>{ /* What: Ease Row Component. Why: This is the row for the "Soonest" bound ("Shortest" for ease-down), shown in days. How: This renders the row's own label, subtitle, and day count stepper, committing its changes through appSooFun. */ }
 
 
 
-						<BouRowCom
+						<EasRowCom
+							claObj={ cssModObj }
 							dayValNum={ latDayNum }
 							isaDowBoo={ isaDowBoo }
 							labTexStr={ latLabStr }
-							subTexStr={ latSubStr }
+							maxValNum={ 100 }
+							subKeyStr={ String( latDayNum ) }
+							subTexEle={ latSubStr }
+							uniWorStr={ latDayNum === 1 ? 'day' : 'days' }
+
+							ariLabStr={ latLabStr }
 
 							onSetValFun={ appLatFun }
-						/>{ /* What: Bound Row Component. Why: This is the row for the "Latest" bound ("Longest" for ease-down), shown in days. How: This renders the row's own label, subtitle, and day count stepper, committing its changes through appLatFun. */ }
+						/>{ /* What: Ease Row Component. Why: This is the row for the "Latest" bound ("Longest" for ease-down), shown in days. How: This renders the row's own label, subtitle, and day count stepper, committing its changes through appLatFun. */ }
 
 
 
 						{ !isaDowBoo && ( // What: Fill Row Visibility Check. Why: Only ease-up's own charge can be jumped straight to full via this shortcut. How: This renders the Fill row only while isaDowBoo is false.
 
 
-							<FilRowCom
-								chrValNum={ conDraObj.value ?? 0 }
+							<ChrRowCom
+								claObj={ cssModObj }
+								isaDisBoo={ isaFulBoo }
 								isaDowBoo={ false } // What: Is-A Down Boolean. Why: The Fill row belongs to ease-up. How: This is false, marking the row as an ease-up row for help mode.
+								isaFulBoo={ isaFulBoo }
 								labTexStr='Fill'
-								thrValNum={ thrValNum }
+								subTexEle={ chrSubEle }
 
 								onFilActFun={ () => patSetFun( { triggered : true, value : thrValNum } ) } // What: On Fill Action Function. Why: A fully charged conditional is triggered in both ease directions, so filling must set both fields together. How: This sets value to thrValNum and triggered to true.
-							/> // What: Fill Row Component. Why: Ease-up's own charge can be jumped straight to full instead of waiting out the drift. How: This renders the Fill row, marked as an ease-up row.
+							/> // What: Charge Row Component. Why: Ease-up's own charge can be jumped straight to full instead of waiting out the drift. How: This renders the Fill row, marked as an ease-up row.
 
 
 						) }
@@ -970,14 +803,16 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 						{ isaDowBoo && ( // What: Refill Row Visibility Check. Why: Only ease-down's own charge can be jumped straight back to full via this shortcut. How: This renders the Refill row only while isaDowBoo is true.
 
 
-							<FilRowCom
-								chrValNum={ conDraObj.value ?? 0 }
+							<ChrRowCom
+								claObj={ cssModObj }
+								isaDisBoo={ isaFulBoo }
 								isaDowBoo={ true } // What: Is-A Down Boolean. Why: The Refill row belongs to ease-down. How: This is true, marking the row as an ease-down row for help mode.
+								isaFulBoo={ isaFulBoo }
 								labTexStr='Refill'
-								thrValNum={ thrValNum }
+								subTexEle={ chrSubEle }
 
 								onFilActFun={ () => patSetFun( { triggered : true, value : thrValNum } ) } // What: On Fill Action Function. Why: A fully charged conditional is triggered in both ease directions, so filling must set both fields together. How: This sets value to thrValNum and triggered to true.
-							/> // What: Fill Row Component. Why: Ease-down's own charge can be jumped straight back to full instead of waiting out a fresh streak. How: This renders the Refill row, marked as an ease-down row.
+							/> // What: Charge Row Component. Why: Ease-down's own charge can be jumped straight back to full instead of waiting out a fresh streak. How: This renders the Refill row, marked as an ease-down row.
 
 
 						) }

@@ -10,10 +10,10 @@ import React     from 'react';                     // What: React. Why: This is 
 import { BooResCom    } from './boost-reset.tsx';    // What: Boost Reset Component. Why: A dynamic-mode item's inline editor needs a control for resetting its boost value back to 0. How: This is rendered inside EntEdiCom's own Boost row.
 import { ButBasCom    } from './button.tsx';         // What: Button Base Component. Why: The editor's own "Save", "Cancel", and "Delete" actions are shared styled buttons. How: This is rendered for each footer action and the delete confirm.
 import { CAD_NAM_OBJ  } from '../core/cadence.ts';   // What: Cadence Namespace Object. Why: An ease item's day range reads in its picker's own cadence unit. How: This is called via CAD_NAM_OBJ.uniWorFun to word the "Soonest"/"Latest" range in the picker's own unit (days, weeks, months, or years).
+import { ChrRowCom    } from './ease-rows.tsx';      // What: Charge Row Component. Why: An ease item's full-charge row, "Fill" or "Refill", is shared with the conditional controls. How: This is rendered once per direction, inside EntEdiCom's ease rows.
+import { EasRowCom    } from './ease-rows.tsx';      // What: Ease Row Component. Why: An ease item's "Soonest"/"Latest" bound rows are shared with the conditional controls. How: This is rendered once per ease bound, inside EntEdiCom's ease rows.
 import { EUR_WAR_STR  } from '../constants.ts';      // What: Ease-Up-Range Warning String. Why: An ease-up item's Soonest/Latest row needs its own explanatory warning text. How: This is passed as an InfTipCom's own label prop inside EasRowCom.
-import { FilButCom    } from './fill-button.tsx';    // What: Fill Button Component. Why: Ease-up and ease-down items each need a button that instantly fills the item to its threshold. How: This is rendered inside ChrRowCom's own full-charge row, labeled per direction.
 import { InfTipCom    } from './info-tip.tsx';       // What: Info Tip Component. Why: The ease range rows need an inline explanation of what their values mean. How: This renders an info bubble carrying EUR_WAR_STR next to those rows.
-import { NumSteCom    } from './number-stepper.tsx'; // What: Number Stepper Component. Why: An ease-mode item's "Soonest"/"Latest" values need a shared plus/minus numeric control. How: This is rendered inside EasRowCom's own control cluster, once per ease bound.
 import { PIC_NAM_OBJ  } from '../core/pickers.ts';   // What: Pickers Namespace Object. Why: An item with no ease band of its own falls back to its picker's average band, and the ease day range converts between drift values and days. How: This is called for the ease band and day conversion helpers (PIC_NAM_OBJ.aveEasFun, for one) and read for the full-charge ceiling and default band constants.
 import { useEscCanFun } from './escape-cancel.ts';   // What: Use Escape Cancel Function. Why: EntEdiCom's own Escape key needs to cancel the edit (or back out of a delete confirm), as the other inline editors do. How: This is called once inside EntEdiCom with a handler that checks conDelBoo first.
 
@@ -46,223 +46,6 @@ import type { PicRcdTyp } from '../core/data-model.ts'; // What: Picker Record T
 
 
 // #region Components
-
-type CrcProTyp = { chrValNum : number, isaDowBoo : boolean, labTexStr : string, onFilActFun : () => void, thrValNum : number }; // What: Charge-Row-Component Props Type. Why: Each full-charge row names its own action and direction and shows the item's charge against its picker's ceiling. How: This types ChrRowCom's props.
-
-// #region ChrRowCom
-
-/**
- * ChrRowCom = Charge Row Component
- *
- * @summary
- * Renders an ease item's full-charge row, "Fill" for ease-up and "Refill" for
- * ease-down: its label, a live summary of the item's charge that fades
- * whenever the charge reaches or leaves the shared full-charge ceiling (the
- * full summary of the Fill row also gives the charge), and a button that
- * raises the charge to the picker's own threshold, disabled once it's there.
- * The row is marked with its ease direction so help mode can tell the two
- * apart.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param props.chrValNum   - Charge Value Number: The item's current charge.
- * @param props.isaDowBoo   - Is-A Down Boolean: Whether the row is ease-down's
- *                            Refill row rather than ease-up's Fill row.
- * @param props.labTexStr   - Label Text String: The row's own label, also
- *                            the button's text.
- * @param props.onFilActFun - On Fill Action Function: Called when the button
- *                            is pressed.
- * @param props.thrValNum   - Threshold Value Number: The picker's own charge
- *                            ceiling, which disables the button once reached.
- *
- * @returns The full-charge row.
- *
- * @example
- * ```tsx
- * ChrRowCom({ chrValNum, isaDowBoo, labTexStr, ... }) // => <ChrRowCom />
- * ```
- *
-*/
-
-function ChrRowCom ( { chrValNum, isaDowBoo, labTexStr, onFilActFun, thrValNum } : CrcProTyp ) : React.JSX.Element {
-
-
-	return (
-
-
-		<div
-			className={ cssModObj.ediRowDiv }
-
-			data-ease-down-active={ isaDowBoo || undefined } // What: Ease Down Active Attribute. Why: Help mode finds the Refill row as an ease-down row without reading its classes. How: This is present only while isaDowBoo is true, since undefined drops the attribute entirely.
-			data-ease-up-active={ !isaDowBoo || undefined } // What: Ease Up Active Attribute. Why: Help mode finds the Fill row as an ease-up row without reading its classes. How: This is present only while isaDowBoo is false, since undefined drops the attribute entirely.
-			data-element-name-hook='ediRowDiv'
-		>{ /* What: Editor Row Div Element. Why: An ease item offers an instant full-charge shortcut. How: This renders the label and subtitle plus its FilButCom. Its data-element-name-hook is read by the tours and help mode. */ }
-
-
-			<div className={ cssModObj.ediLabDiv }>{ /* What: Editor Label Div Element. Why: The label and the live fill-state subtitle read as one stacked cluster. How: This wraps the label span and the subtitle span below. */ }
-
-
-				<span className={ cssModObj.ediNamSpa }>{ labTexStr }</span>{ /* What: Editor Name Span Element. Why: This is the row's own heading text. How: This renders labTexStr. */ }
-
-				<span
-					key={ chrValNum >= PIC_NAM_OBJ.THR_VAL_NUM ? 'full' : 'part' } // What: Charge State Key. Why: The summary should re-fade only when the charge reaches or leaves full, not on every value change. How: This keys on whether chrValNum has reached THR_VAL_NUM.
-
-					className={` ${ cssModObj.ediSubSpa }   ${ cssModObj.ediSubSpaFade } `}
-				>{ chrValNum < PIC_NAM_OBJ.THR_VAL_NUM ? <>item at <strong>{ Math.round( chrValNum ) } charge</strong></> : isaDowBoo ? <>item is <strong>fully charged</strong></> : <>item is <strong>fully charged</strong> at { Math.round( chrValNum ) }</> }</span>{ /* What: Editor Sub Span Element. Why: The live charge subtitle needs its own fade-replace key so crossing the threshold visibly refreshes it. How: This renders the partial phrasing below THR_VAL_NUM, and otherwise the full phrasing, which "Fill" follows with the charge. */ }
-
-
-			</div>
-
-
-
-			<FilButCom
-				isaDisBoo={ chrValNum >= thrValNum }
-				labTexStr={ labTexStr }
-
-				onFilActFun={ onFilActFun }
-			/>{ /* What: Fill Button Component. Why: This is the actual instant-charge shortcut for an ease item. How: This calls onFilActFun, disabling itself once the charge meets thrValNum. */ }
-
-
-		</div>
-
-
-	);
-
-
-}
-
-// #endregion ChrRowCom
-
-
-
-type ErcProTyp = { dayValNum : number, isaDowBoo : boolean, iteNamStr : string, labTexStr : string, maxValNum : number, onSetValFun : ( dayValNum : number ) => void, picModStr : string, subTexEle : React.ReactNode, uniWorStr : string }; // What: Ease-Row-Component Props Type. Why: Each ease row names its own bound and day count, with its own subtitle and limit. How: This types EasRowCom's props.
-
-// #region EasRowCom
-
-/**
- * EasRowCom = Ease Row Component
- *
- * @summary
- * Renders one ease range row, the "Soonest"/"Shortest" or "Latest"/"Longest"
- * bound: its heading, with ease-up's warning tip beside it, a live subtitle
- * that fades whenever the direction, day count, or unit word changes, and a
- * day count stepper with its unit word. The row is marked with its ease
- * direction so help mode can tell the two apart.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param props.dayValNum   - Day Value Number: The bound's day count.
- * @param props.isaDowBoo   - Is-A Down Boolean: {@link isaDowBoo}
- * @param props.iteNamStr   - Item Name String: The item's name, for the
- *                            stepper's accessible name.
- * @param props.labTexStr   - Label Text String: The row's own heading.
- * @param props.maxValNum   - Maximum Value Number: The largest day count the
- *                            stepper allows.
- * @param props.onSetValFun - On Set Value Function: Called with the new day
- *                            count.
- * @param props.picModStr   - Picker Mode String: {@link picModStr}
- * @param props.subTexEle   - Sub Text Element: The row's own subtitle.
- * @param props.uniWorStr   - Unit Word String: The unit word for the day
- *                            count.
- *
- * @returns The ease row.
- *
- * @example
- * ```tsx
- * EasRowCom({ dayValNum, isaDowBoo, iteNamStr, ... }) // => <EasRowCom />
- * ```
- *
-*/
-
-function EasRowCom ( { dayValNum, isaDowBoo, iteNamStr, labTexStr, maxValNum, onSetValFun, picModStr, subTexEle, uniWorStr } : ErcProTyp ) : React.JSX.Element {
-
-
-	return (
-
-
-		<div
-			className={ cssModObj.ediRowDiv }
-
-			data-ease-down-active={ isaDowBoo || undefined } // What: Ease Down Active Attribute. Why: Help mode finds this row as an ease-down row without reading its classes. How: This is present only while isaDowBoo is true, since undefined drops the attribute entirely.
-			data-ease-up-active={ !isaDowBoo || undefined } // What: Ease Up Active Attribute. Why: Help mode finds this row as an ease-up row without reading its classes. How: This is present only while isaDowBoo is false, since undefined drops the attribute entirely.
-			data-element-name-hook='ediRowDiv'
-		>{ /* What: Editor Row Div Element. Why: This is one Soonest/Shortest or Latest/Longest control row. How: This renders the row's own label/InfTipCom/subtitle plus its NumSteCom. Its data-element-name-hook is read by the tours and help mode. */ }
-
-
-			<div className={ cssModObj.ediLabDiv }>{ /* What: Editor Label Div Element. Why: The label/InfTipCom pair and the live subtitle read as one stacked cluster. How: This wraps the label row and the subtitle span below. */ }
-
-
-				<span className={ cssModObj.namRowSpa }>{ /* What: Name Row Span Element. Why: The label text and its optional warning InfTipCom sit side by side. How: This wraps the label span and, for ease-up only, the warning InfTipCom. */ }
-
-
-					<span className={ cssModObj.ediNamSpa }>{ labTexStr }</span>{ /* What: Editor Name Span Element. Why: This is the row's own heading text. How: This renders labTexStr directly. */ }
-
-
-
-					{ picModStr === 'ease-up' && ( // What: Ease-Up Warning Check. Why: Only ease-up needs its own inline warning about item competition at high item counts. How: This renders the InfTipCom only while picModStr is 'ease-up'.
-
-
-						<InfTipCom
-							className={ cssModObj.helIcoSpa }
-
-							labTexStr={ EUR_WAR_STR }
-						>?</InfTipCom> // What: Info Tip Component. Why: Ease-up specifically needs its own warning about item competition at high item counts. How: This renders only for ease-up, labeled with EUR_WAR_STR.
-
-
-					) }
-
-
-				</span>
-
-
-
-				<span
-					key={ `${ isaDowBoo }-${ dayValNum }-${ uniWorStr }` }
-
-					className={` ${ cssModObj.ediSubSpa }   ${ cssModObj.ediSubSpaFade } `}
-				>{ subTexEle }</span>{ /* What: Editor Sub Span Element. Why: The live day count/unit-word combination needs its own fade-replace key so a change visibly refreshes. How: This renders subTexEle, keyed by direction/value/unit-word together. */ }
-
-
-			</div>
-
-
-
-			<div className={ cssModObj.ediConDiv }>{ /* What: Editor Control Div Element. Why: The numeric stepper and its own unit-word suffix read as one control cluster. How: This wraps the NumSteCom and the unit-word span below. */ }
-
-
-				<NumSteCom
-					maxValNum={ maxValNum }
-					minValNum={ 1 }
-					value={ dayValNum }
-
-					ariLabStr={ `${ labTexStr } for ${ iteNamStr }` }
-
-					onSetValFun={ onSetValFun }
-				/>{ /* What: Number Stepper Component. Why: This is the actual editable control for the row's day count. How: This is passed dayValNum and onSetValFun, clamped to [1, maxValNum]. */ }
-
-
-
-				<span
-					className={ cssModObj.easUniSpa }
-
-					data-element-name-hook='easUniSpa'
-				>{ uniWorStr }</span>{ /* What: Ease Unit Span Element. Why: A bare number needs its own unit word right next to the stepper. How: This renders uniWorStr. Its data-element-name-hook is read by help mode. */ }
-
-
-			</div>
-
-
-		</div>
-
-
-	);
-
-
-}
-
-// #endregion EasRowCom
-
-
 
 type EecProTyp = { isaNewBoo? : boolean, iteCouNum? : number, iteDatObj : IteRcdTyp, onCanEdiFun : () => void, onDelIteFun? : () => void, onPatIteFun : ( patValObj : Partial< IteRcdTyp > ) => void, onSavEdiFun : () => void, picDatObj : Partial< PicRcdTyp > | null, picIteArr? : IteRcdTyp[] }; // What: Entry-Editor-Component Props Type. Why: The editor edits one draft item against its picker, which can itself be an unsaved draft, and hands every change, save, cancel, and delete to its parent. How: This types EntEdiCom's props, with the new flag, count, delete handler, and item list optional.
 
@@ -465,6 +248,27 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 		? <>stays picked <strong>{ latDayNum } { uniWorFun( latDayNum ) }</strong> maximum</>     // What: Ease-Down Latest Branch. Why: Ease-down's upper bound is a maximum stay. How: This phrases it as "stays picked N days maximum".
 		: <><strong>{ latDayNum } { uniWorFun( latDayNum ) }</strong> until pick is mandatory</>; // What: Ease-Up Latest Branch. Why: Ease-up's upper bound is when the item is forced back in. How: This phrases it as "N days until pick is mandatory".
 
+	const chrValNum = iteDatObj.value ?? 0;                                 // What: Charge Value Number. Why: The Fill and Refill rows both show and compare the item's charge. How: This reads item.value, treating a missing one as 0.
+	const thrValNum = picDatObj?.threshold ?? PIC_NAM_OBJ.THR_VAL_NUM;      // What: Threshold Value Number. Why: A picker with no threshold of its own still needs a ceiling for the Fill and Refill rows to check against. How: This reads the picker's threshold, or THR_VAL_NUM when none is set.
+
+	const chrSubEle = chrValNum < PIC_NAM_OBJ.THR_VAL_NUM // What: Charge Sub Element. Why: The Fill and Refill rows' live summary words the charge differently below the shared ceiling, at it for ease-down, and at it for ease-up. How: This renders the partial phrasing below THR_VAL_NUM, and otherwise the full phrasing, which Fill follows with the charge.
+		? <>item at <strong>{ Math.round( chrValNum ) } charge</strong></>                    // What: Partial Charge Branch. Why: Below the ceiling the summary gives the charge. How: This phrases it as "item at N charge".
+		: isaDowBoo                                                                          // What: Full Charge Direction Check. Why: Ease-down's full summary omits the charge while ease-up's gives it. How: This branches on isaDowBoo.
+		? <>item is <strong>fully charged</strong></>                                       // What: Ease-Down Full Branch. Why: Ease-down's Refill row only needs to say the item is full. How: This phrases it as "item is fully charged".
+		: <>item is <strong>fully charged</strong> at { Math.round( chrValNum ) }</>;      // What: Ease-Up Full Branch. Why: Ease-up's Fill row also gives the charge at full. How: This phrases it as "item is fully charged at N".
+
+	const eurTipEle = picModStr === 'ease-up' ? ( // What: Ease-Up Range Tip Element. Why: Only ease-up needs its own inline warning about item competition at high item counts. How: This renders the InfTipCom only while picModStr is 'ease-up', and nothing otherwise.
+
+
+		<InfTipCom
+			className={ cssModObj.helIcoSpa }
+
+			labTexStr={ EUR_WAR_STR }
+		>?</InfTipCom> // What: Info Tip Component. Why: Ease-up specifically needs its own warning about item competition at high item counts. How: This renders only for ease-up, labeled with EUR_WAR_STR.
+
+
+	) : null; // What: No Tip Branch. Why: Ease-down shows no warning beside its bound rows. How: This renders nothing.
+
 	// #endregion Ease Band Resolution
 
 
@@ -511,14 +315,17 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 
 
 						<EasRowCom
+							claObj={ cssModObj }
 							dayValNum={ sooDayNum }
 							isaDowBoo={ isaDowBoo }
-							iteNamStr={ iteDatObj.name }
 							labTexStr={ sooLabStr }
 							maxValNum={ 60 }
-							picModStr={ picModStr }
+							subKeyStr={ `${ isaDowBoo }-${ sooDayNum }-${ uniWorFun( sooDayNum ) }` } // What: Subtitle Key String. Why: The subtitle should re-fade whenever the direction, day count, or unit word changes. How: This joins isaDowBoo, the day count, and the unit word into one key.
 							subTexEle={ sooSubEle }
+							tipEle={ eurTipEle }
 							uniWorStr={ uniWorFun( sooDayNum ) }
+
+							ariLabStr={ `${ sooLabStr } for ${ iteDatObj.name }` }
 
 							onSetValFun={ setSooFun }
 						/>{ /* What: Ease Row Component. Why: This is the Soonest/Shortest control row. How: This renders the row's own label, subtitle, and day count stepper, clamped to [1, 60]. The row it renders carries a data-element-name-hook that the tours and help mode read. */ }
@@ -526,14 +333,17 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 
 
 						<EasRowCom
+							claObj={ cssModObj }
 							dayValNum={ latDayNum }
 							isaDowBoo={ isaDowBoo }
-							iteNamStr={ iteDatObj.name }
 							labTexStr={ latLabStr }
 							maxValNum={ 90 }
-							picModStr={ picModStr }
+							subKeyStr={ `${ isaDowBoo }-${ latDayNum }-${ uniWorFun( latDayNum ) }` } // What: Subtitle Key String. Why: The subtitle should re-fade whenever the direction, day count, or unit word changes. How: This joins isaDowBoo, the day count, and the unit word into one key.
 							subTexEle={ latSubEle }
+							tipEle={ eurTipEle }
 							uniWorStr={ uniWorFun( latDayNum ) }
+
+							ariLabStr={ `${ latLabStr } for ${ iteDatObj.name }` }
 
 							onSetValFun={ setLatFun }
 						/>{ /* What: Ease Row Component. Why: This is the Latest/Longest control row. How: This renders the row's own label, subtitle, and day count stepper, clamped to [1, 90]. The row it renders carries a data-element-name-hook that the tours and help mode read. */ }
@@ -544,12 +354,14 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 
 
 							<ChrRowCom
-								chrValNum={ iteDatObj.value ?? 0 }
+								claObj={ cssModObj }
+								isaDisBoo={ chrValNum >= thrValNum }
 								isaDowBoo={ false }
+								isaFulBoo={ chrValNum >= PIC_NAM_OBJ.THR_VAL_NUM }
 								labTexStr='Fill'
-								thrValNum={ picDatObj!.threshold ?? PIC_NAM_OBJ.THR_VAL_NUM } // What: Threshold Value Fallback. Why: A picker with no threshold of its own still needs a ceiling for the Fill row to check against. How: This passes the picker's threshold, or THR_VAL_NUM when none is set. // What: Non-Null Note. Why: The ease rows only render for an ease-mode picker, so a picker is always present here. How: The ! tells TypeScript picDatObj is set.
+								subTexEle={ chrSubEle }
 
-								onFilActFun={ () => onPatIteFun( { value : Math.max( iteDatObj.value ?? 0, picDatObj!.threshold ?? PIC_NAM_OBJ.THR_VAL_NUM ) } ) } // What: Fill Action Handler. Why: "Fill" must only raise the charge, never lower it. How: This patches the item's value to the larger of its current charge and the picker's threshold, or THR_VAL_NUM when none is set. // What: Non-Null Note. Why: The ease rows only render for an ease-mode picker, so a picker is always present here. How: The ! tells TypeScript picDatObj is set.
+								onFilActFun={ () => onPatIteFun( { value : Math.max( chrValNum, thrValNum ) } ) } // What: Fill Action Handler. Why: "Fill" must only raise the charge, never lower it. How: This patches the item's value to the larger of its current charge and the picker's threshold, or THR_VAL_NUM when none is set.
 							/> // What: Charge Row Component. Why: This is ease-up's Fill row. How: This raises the item's charge to its picker's threshold, falling back to the shared ceiling.
 
 
@@ -561,12 +373,14 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 
 
 							<ChrRowCom
-								chrValNum={ iteDatObj.value ?? 0 }
+								claObj={ cssModObj }
+								isaDisBoo={ chrValNum >= thrValNum }
 								isaDowBoo={ true }
+								isaFulBoo={ chrValNum >= PIC_NAM_OBJ.THR_VAL_NUM }
 								labTexStr='Refill'
-								thrValNum={ picDatObj!.threshold ?? PIC_NAM_OBJ.THR_VAL_NUM } // What: Threshold Value Fallback. Why: A picker with no threshold of its own still needs a ceiling for the Refill row to check against. How: This passes the picker's threshold, or THR_VAL_NUM when none is set. // What: Non-Null Note. Why: The ease rows only render for an ease-mode picker, so a picker is always present here. How: The ! tells TypeScript picDatObj is set.
+								subTexEle={ chrSubEle }
 
-								onFilActFun={ () => onPatIteFun( { value : Math.max( iteDatObj.value ?? 0, picDatObj!.threshold ?? PIC_NAM_OBJ.THR_VAL_NUM ) } ) } // What: Refill Action Handler. Why: "Refill" must only raise the charge, never lower it. How: This patches the item's value to the larger of its current charge and the picker's threshold, or THR_VAL_NUM when none is set. // What: Non-Null Note. Why: The ease rows only render for an ease-mode picker, so a picker is always present here. How: The ! tells TypeScript picDatObj is set.
+								onFilActFun={ () => onPatIteFun( { value : Math.max( chrValNum, thrValNum ) } ) } // What: Refill Action Handler. Why: "Refill" must only raise the charge, never lower it. How: This patches the item's value to the larger of its current charge and the picker's threshold, or THR_VAL_NUM when none is set.
 							/> // What: Charge Row Component. Why: This is ease-down's Refill row. How: This raises the item's charge to its picker's threshold, falling back to the shared ceiling.
 
 
