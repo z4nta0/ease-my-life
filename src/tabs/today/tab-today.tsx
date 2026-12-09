@@ -139,6 +139,85 @@ const stiHeiFun = ( tabCurEle : Element | null | undefined ) : number => tabCurE
 
 // #region Components
 
+type RgcProTyp = { actBoo : boolean, donNum : number, jumFun : () => void, namStr : string, remBoo? : boolean, totNum : number }; // What: Rail-Group-Component Props Type. Why: Each rail entry names its block, its counts, whether it is the block in view, and what a press does. How: This types RaiGroCom's props, with the Reminders styling flag optional.
+
+// #region RaiGroCom
+
+/**
+ * RaiGroCom = Rail Group Component
+ *
+ * @summary
+ * Renders one entry of the Today tab's group rail: a list item holding a
+ * button with the block's name and its done and total counts. The Reminders
+ * entry carries one extra class, and the entry for the block in view is
+ * marked active. It holds no state.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param props.actBoo - Active Boolean: Whether this entry is the block in
+ *                       view.
+ * @param props.donNum - Done Number: How many of the block's own items are
+ *                       done.
+ * @param props.jumFun - Jump Function: Called when the entry is pressed, to
+ *                       scroll to its block.
+ * @param props.namStr - Name String: The block's visible label.
+ * @param props.remBoo - Reminders Boolean: Whether the entry also carries the
+ *                       Reminders class, omitted for none.
+ * @param props.totNum - Total Number: How many items the block holds.
+ *
+ * @returns The rail entry.
+ *
+ * @example
+ * ```tsx
+ * RaiGroCom({ actBoo, donNum, jumFun, namStr, totNum }) // => <RaiGroCom />
+ * ```
+ *
+*/
+
+function RaiGroCom ( { actBoo, donNum, jumFun, namStr, remBoo, totNum } : RgcProTyp ) : React.JSX.Element {
+
+
+	return (
+
+
+		<li>{ /* What: Rail Group List Item Element. Why: Every block gets its own rail entry as one list item. How: This wraps the rail group button below. */ }
+
+
+			<button
+				className={ remBoo ? ` ${ cssModObj.raiGroBut }   ${ cssModObj.raiGroButReminders } ` : cssModObj.raiGroBut } // What: Rail Group Class Choice. Why: Only the Reminders entry carries the extra Reminders class. How: This adds raiGroButReminders to raiGroBut when remBoo is set.
+
+				data-rail-select-active={ actBoo || undefined } // What: Rail Select Active Attribute. Why: The group in view should stand out in the rail. How: This sets the presence-only attribute while this entry is the active group.
+
+				onClick={ jumFun }
+			>{ /* What: Rail Group Button Element. Why: This is the actual clickable rail entry for one block. How: This calls jumFun on click, which scrolls to the block. */ }
+
+
+				<span className={ cssModObj.raiNamSpa }>{ namStr }</span>{ /* What: Rail Name Span Element. Why: The rail entry needs its own visible label. How: This renders namStr. */ }
+
+				<span className={ cssModObj.raiCouSpa }>{ /* What: Rail Count Span Element. Why: The done/total pair reads as one small cluster. How: This wraps the done and "of total" spans below. */ }
+
+
+					<span>{ donNum }</span>{ /* What: Rail Done Span Element. Why: The rail pill shows how many of this block's own items are done. How: This renders the done count. */ }<span>/{ totNum }</span>{ /* What: Rail Total Span Element. Why: The done count needs its own total beside it. How: This renders a slash and the block's own total, in the count's muted color. */ }
+
+
+				</span>
+
+
+			</button>
+
+
+		</li>
+
+
+	);
+
+
+}
+
+// #endregion RaiGroCom
+
+
+
 type CelParTyp = { angNum? : number, delNum : number, disNum? : number, ideNum : number, opaStr? : string, posXcoNum? : number, posYcoNum? : number, rotNum? : number }; // What: Celebration Particle Type. Why: The confetti and sparkle celebrations each roll a batch of pieces into one list, read by whichever style is playing. How: Every piece has a delay and a key, a confetti piece adds its angle, distance, opacity, and spin, and a sparkle adds its position.
 type TocProTyp = { actStoObj : ActStoTyp, onNavHomFun? : () => void, onNavTabFun? : ( tabIdeStr : string ) => void, onStaFeaFun : ( feaIdeStr : string ) => void, onStaPagFun : ( pagIdeStr : string ) => void, onStaPicFun : ( picIdeStr : string ) => void, staAppObj : StaAppTyp, synBefFun : () => Promise< void >, synNeeFun : () => boolean }; // What: Tab-Today-Component Props Type. Why: The Today tab reads and edits the whole app state, navigates to other tabs, starts tours that run at the app level, and waits for sync before building a new day's list. How: This types TabTodCom's props, named Toc since Ttc already belongs to TabStaCom.
 
@@ -1301,6 +1380,59 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 
+	// #region rmvEntFun
+
+	/**
+	 * rmvEntFun = Remove Entry Function
+	 *
+	 * @summary
+	 * Flags a Today entry as removing so its card plays the collapse
+	 * animation, runs the caller's removal once that animation has finished,
+	 * and then clears the flag. An entry already mid-removal is left alone.
+	 *
+	 * @author z4nta0 <https://github.com/z4nta0>
+	 *
+	 * @param entIdeStr - Entry Identifier String: The ID of the Today entry
+	 *                    to flag as removing.
+	 * @param remActFun - Removal Action Function: Called once the collapse
+	 *                    animation has finished, to apply the real removal.
+	 *
+	 * @returns This function does not return anything.
+	 *
+	 * @example
+	 * ```ts
+	 * rmvEntFun(entIdeStr, () => actStoObj.skiEntFun(entIdeStr)) // => void
+	 * ```
+	 *
+	*/
+
+	const rmvEntFun = ( entIdeStr : string, remActFun : () => void ) => { // What: Remove Entry Function. Why: Skip and delete play the same collapse before their real removal. How: This stages entIdeStr as removing, then calls remActFun and clears the flag after skiAniNum.
+
+
+		if ( rmvIdeSet.has( entIdeStr ) ) return; // What: Already Removing Guard. Why: A row already mid-removal must not be re-triggered by a second click. How: This bails out early when entIdeStr is already in rmvIdeSet.
+
+
+
+		setRmvIdeSet( ( curIdeSet ) => new Set( [ ...curIdeSet, entIdeStr ] ) ); // What: Removing ID Add. Why: The card needs to start its own collapse animation immediately. How: This adds entIdeStr into a fresh copy of rmvIdeSet.
+
+
+		setTimeout( () => { // What: Removal Settle Timeout. Why: The actual data removal must wait for the collapse animation to finish playing. How: This runs after skiAniNum, matching the CSS animation's own duration.
+
+
+			remActFun(); // What: Removal Action Call. Why: This is the actual removal, applied only once the animation has had time to play. How: This calls the action the caller handed in.
+
+			setRmvIdeSet( ( curIdeSet ) => new Set( [ ...curIdeSet ].filter( ( setIdeStr ) => setIdeStr !== entIdeStr ) ) ); // What: Removing ID Delete. Why: The removing flag must clear once the row is actually gone. How: This deletes entIdeStr from a fresh copy of rmvIdeSet.
+
+
+		}, skiAniNum ); // What: Removal Settle Delay. Why: The removal waits for the collapse animation. How: This waits skiAniNum, matching the animation's duration.
+
+
+	};
+
+	// #endregion rmvEntFun
+
+
+
 	// #region hanSkiFun
 
 	/**
@@ -1328,22 +1460,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	const hanSkiFun = ( entIdeStr : string ) => { // What: Handle Skip Function. Why: This is the actual skip trigger, shared by every EntCarCom's own onSkiEntFun prop. How: This stages entIdeStr as removing, then calls actStoObj.skiEntFun after skiAniNum.
 
 
-		if ( rmvIdeSet.has( entIdeStr ) ) return; // What: Already Removing Guard. Why: A row already mid-removal must not be re-triggered by a second click. How: This bails out early when entIdeStr is already in rmvIdeSet.
-
-
-
-		setRmvIdeSet( ( curIdeSet ) => new Set( [ ...curIdeSet, entIdeStr ] ) ); // What: Removing ID Add. Why: The card needs to start its own collapse animation immediately. How: This adds entIdeStr into a fresh copy of rmvIdeSet.
-
-
-		setTimeout( () => { // What: Skip Settle Timeout. Why: The actual data removal must wait for the collapse animation to finish playing. How: This runs after skiAniNum, matching the CSS animation's own duration.
-
-
-			actStoObj.skiEntFun( entIdeStr ); // What: Skip Entry Call. Why: This is the actual removal, applied only once the animation has had time to play. How: This calls actStoObj.skiEntFun with entIdeStr.
-
-			setRmvIdeSet( ( curIdeSet ) => new Set( [ ...curIdeSet ].filter( ( setIdeStr ) => setIdeStr !== entIdeStr ) ) ); // What: Removing ID Delete. Why: The removing flag must clear once the row is actually gone. How: This deletes entIdeStr from a fresh copy of rmvIdeSet.
-
-
-		}, skiAniNum ); // What: Skip Settle Delay. Why: The removal waits for the collapse animation. How: This waits skiAniNum, matching the animation's duration.
+		rmvEntFun( entIdeStr, () => actStoObj.skiEntFun( entIdeStr ) ); // What: Skip Removal Call. Why: A skipped entry plays the shared collapse before it is dropped. How: This hands rmvEntFun a callback that calls actStoObj.skiEntFun with entIdeStr.
 
 
 	};
@@ -1389,22 +1506,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 
-		if ( rmvIdeSet.has( entIdeStr ) ) return; // What: Already Removing Guard. Why: A row already mid-removal must not be re-triggered by a second click. How: This bails out early when entIdeStr is already in rmvIdeSet.
-
-
-
-		setRmvIdeSet( ( curIdeSet ) => new Set( [ ...curIdeSet, entIdeStr ] ) ); // What: Removing ID Add. Why: The card needs to start its own collapse animation immediately. How: This adds entIdeStr into a fresh copy of rmvIdeSet.
-
-
-		setTimeout( () => { // What: Delete Settle Timeout. Why: The actual item removal must wait for the collapse animation to finish playing. How: This runs after skiAniNum, matching the CSS animation's own duration.
-
-
-			actStoObj.delIteFun( iteIdeStr ); // What: Remove Item Call. Why: This is the actual removal, applied only once the animation has had time to play. How: This calls actStoObj.delIteFun with iteIdeStr.
-
-			setRmvIdeSet( ( curIdeSet ) => new Set( [ ...curIdeSet ].filter( ( setIdeStr ) => setIdeStr !== entIdeStr ) ) ); // What: Removing ID Delete. Why: The removing flag must clear once the row is actually gone. How: This deletes entIdeStr from a fresh copy of rmvIdeSet.
-
-
-		}, skiAniNum ); // What: Delete Settle Delay. Why: The removal waits for the collapse animation. How: This waits skiAniNum, matching the animation's duration.
+		rmvEntFun( entIdeStr, () => actStoObj.delIteFun( iteIdeStr ) ); // What: Delete Removal Call. Why: A deleted item plays the same shared collapse before it is removed. How: This hands rmvEntFun a callback that calls actStoObj.delIteFun with iteIdeStr.
 
 
 	};
@@ -4075,33 +4177,16 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 									return (
 
 
-										<li key='__reminders'>{ /* What: Reminders List Item Element. Why: The Reminders block always gets its own rail entry. How: This wraps the Reminders rail button below. */ }
+										<RaiGroCom
+											key='__reminders'
 
-
-											<button
-												className={` ${ cssModObj.raiGroBut }   ${ cssModObj.raiGroButReminders } `}
-
-												data-rail-select-active={ actGroStr === '__reminders' || undefined } // What: Rail Select Active Attribute. Why: The group in view should stand out in the rail. How: This sets the presence-only attribute while this entry is the active group.
-
-												onClick={ () => jumGroFun( '__reminders' ) }
-											>{ /* What: Rail Group Button Element. Why: This is the actual clickable rail entry for the Reminders block. How: This scrolls to '__reminders' via jumGroFun on click, and also carries raiGroButReminders. */ }
-
-
-												<span className={ cssModObj.raiNamSpa }>Reminders</span>{ /* What: Rail Name Span Element. Why: The rail entry needs its own visible label. How: This renders the literal word "Reminders". */ }
-
-												<span className={ cssModObj.raiCouSpa }>{ /* What: Rail Count Span Element. Why: The done/total pair reads as one small cluster. How: This wraps the done and "of total" spans below. */ }
-
-
-													<span>{ visDonNum + tasDonNum }</span>{ /* What: Rail Done Span Element. Why: The rail pill shows how many of this block's own items are done. How: This renders the done count. */ }<span>/{ dueTasArr.length + tasCarNum }</span>{ /* What: Rail Total Span Element. Why: The done count needs its own total beside it. How: This renders a slash and the block's own total, in the count's muted color. */ }
-
-
-												</span>
-
-
-											</button>
-
-
-										</li>
+											actBoo={ actGroStr === '__reminders' }
+											donNum={ visDonNum + tasDonNum }
+											jumFun={ () => jumGroFun( '__reminders' ) }
+											namStr='Reminders'
+											remBoo
+											totNum={ dueTasArr.length + tasCarNum }
+										/> // What: Rail Group Component. Why: The Reminders block always gets its own rail entry, carrying the Reminders class. How: This renders one rail entry through the shared component.
 
 
 									);
@@ -4125,33 +4210,15 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 									return (
 
 
-										<li key='__pageTours'>{ /* What: Page Tours List Item Element. Why: Page Tours gets its own rail entry whenever it is visible at all. How: This wraps the Page Tours rail button below. */ }
+										<RaiGroCom
+											key='__pageTours'
 
-
-											<button
-												className={ cssModObj.raiGroBut }
-
-												data-rail-select-active={ actGroStr === '__pageTours' || undefined } // What: Rail Select Active Attribute. Why: The group in view should stand out in the rail. How: This sets the presence-only attribute while this entry is the active group.
-
-												onClick={ () => jumGroFun( '__pageTours' ) }
-											>{ /* What: Rail Group Button Element. Why: This is the actual clickable rail entry for the Page Tours block. How: This scrolls to '__pageTours' via jumGroFun on click. */ }
-
-
-												<span className={ cssModObj.raiNamSpa }>{ pagNamStr }</span>{ /* What: Rail Name Span Element. Why: The rail entry needs its own visible (possibly user-renamed) label. How: This renders pagNamStr. */ }
-
-												<span className={ cssModObj.raiCouSpa }>{ /* What: Rail Count Span Element. Why: The done/total pair reads as one small cluster. How: This wraps the done and "of total" spans below. */ }
-
-
-													<span>{ touDonNum }</span>{ /* What: Rail Done Span Element. Why: The rail pill shows how many of this block's own items are done. How: This renders the done count. */ }<span>/{ ONB_EPT_ARR.length }</span>{ /* What: Rail Total Span Element. Why: The done count needs its own total beside it. How: This renders a slash and the block's own total, in the count's muted color. */ }
-
-
-												</span>
-
-
-											</button>
-
-
-										</li>
+											actBoo={ actGroStr === '__pageTours' }
+											donNum={ touDonNum }
+											jumFun={ () => jumGroFun( '__pageTours' ) }
+											namStr={ pagNamStr }
+											totNum={ ONB_EPT_ARR.length }
+										/> // What: Rail Group Component. Why: Page Tours gets its own rail entry whenever it is visible at all. How: This renders one rail entry through the shared component.
 
 
 									);
@@ -4175,33 +4242,15 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 								return (
 
 
-									<li key={ curGroObj.namStr }>{ /* What: Group List Item Element. Why: Every real group gets its own rail entry. How: This wraps the group's own rail button below. */ }
+									<RaiGroCom
+										key={ curGroObj.namStr }
 
-
-										<button
-											className={ cssModObj.raiGroBut }
-
-											data-rail-select-active={ actGroStr === curGroObj.namStr || undefined } // What: Rail Select Active Attribute. Why: The group in view should stand out in the rail. How: This sets the presence-only attribute while this entry is the active group.
-
-											onClick={ () => jumGroFun( curGroObj.namStr ) }
-										>{ /* What: Rail Group Button Element. Why: This is the actual clickable rail entry for this one group. How: This scrolls to curGroObj's own name via jumGroFun on click. */ }
-
-
-											<span className={ cssModObj.raiNamSpa }>{ curGroObj.namStr }</span>{ /* What: Rail Name Span Element. Why: The rail entry needs its own visible label. How: This renders curGroObj's own name. */ }
-
-											<span className={ cssModObj.raiCouSpa }>{ /* What: Rail Count Span Element. Why: The done/total pair reads as one small cluster. How: This wraps the done and "of total" spans below. */ }
-
-
-												<span>{ curDonNum }</span>{ /* What: Rail Done Span Element. Why: The rail pill shows how many of this block's own items are done. How: This renders the done count. */ }<span>/{ curGroObj.entArr.length }</span>{ /* What: Rail Total Span Element. Why: The done count needs its own total beside it. How: This renders a slash and the block's own total, in the count's muted color. */ }
-
-
-											</span>
-
-
-										</button>
-
-
-									</li>
+										actBoo={ actGroStr === curGroObj.namStr }
+										donNum={ curDonNum }
+										jumFun={ () => jumGroFun( curGroObj.namStr ) }
+										namStr={ curGroObj.namStr }
+										totNum={ curGroObj.entArr.length }
+									/> // What: Rail Group Component. Why: Every real group gets its own rail entry. How: This renders one rail entry through the shared component.
 
 
 								);
@@ -4214,33 +4263,15 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 							{ shoFeaBoo && ( // What: App Features Rail Visibility Check. Why: Pinned last always, not part of bloOrdArr/staAppObj.groupOrder, so it can't be dragged around in Edit Mode and always renders after every real group; see shoFeaBoo's own doc comment above for the render gate. How: This renders the App Features rail entry only while shoFeaBoo is true.
 
 
-								<li key='__appFeatures'>{ /* What: App Features List Item Element. Why: App Features gets its own pinned-last rail entry whenever it is visible at all. How: This wraps the App Features rail button below. */ }
+								<RaiGroCom
+									key='__appFeatures'
 
-
-									<button
-										className={ cssModObj.raiGroBut }
-
-										data-rail-select-active={ actGroStr === '__appFeatures' || undefined } // What: Rail Select Active Attribute. Why: The group in view should stand out in the rail. How: This sets the presence-only attribute while this entry is the active group.
-
-										onClick={ () => jumGroFun( '__appFeatures' ) }
-									>{ /* What: Rail Group Button Element. Why: This is the actual clickable rail entry for the App Features block. How: This scrolls to '__appFeatures' via jumGroFun on click. */ }
-
-
-										<span className={ cssModObj.raiNamSpa }>App Features</span>{ /* What: Rail Name Span Element. Why: The rail entry needs its own visible label. How: This renders the fixed literal "App Features". */ }
-
-										<span className={ cssModObj.raiCouSpa }>{ /* What: Rail Count Span Element. Why: The done/total pair reads as one small cluster. How: This wraps the done and "of total" spans below. */ }
-
-
-											<span>{ APP_FEA_ARR.filter( ( curFeaObj ) => feaStaObj[ curFeaObj.ideStr ] ).length }</span>{ /* What: Rail Done Span Element. Why: The rail pill shows how many of this block's own items are done. How: This renders the done count. */ }<span>/{ APP_FEA_ARR.length }</span>{ /* What: Rail Total Span Element. Why: The done count needs its own total beside it. How: This renders a slash and the block's own total, in the count's muted color. */ }
-
-
-										</span>
-
-
-									</button>
-
-
-								</li>
+									actBoo={ actGroStr === '__appFeatures' }
+									donNum={ APP_FEA_ARR.filter( ( curFeaObj ) => feaStaObj[ curFeaObj.ideStr ] ).length }
+									jumFun={ () => jumGroFun( '__appFeatures' ) }
+									namStr='App Features'
+									totNum={ APP_FEA_ARR.length }
+								/> // What: Rail Group Component. Why: App Features gets its own pinned-last rail entry whenever it is visible. How: This renders one rail entry through the shared component.
 
 
 							) }
