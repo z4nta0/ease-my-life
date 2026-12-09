@@ -7,30 +7,31 @@ import cssModObj from './picker-view.module.css'; // What: CSS Module Object. Wh
 import React     from 'react';                    // What: React. Why: PicVieCom is built directly on React's own APIs. How: This is used directly (React.useEffect, for one) instead of importing individual named hooks.
 
 
-import { annStaFun    } from '../../ui/announce.ts';      // What: Announce Status Function. Why: A saved edit needs to tell screen reader users the form's result. How: This is called once the edit saves.
-import { ButBasCom    } from '../../ui/button.tsx';       // What: Button Base Component. Why: The view's action buttons need consistently-styled controls. How: This is rendered for each action button, "Pick One" for one.
-import { durMilFun    } from '../../utils/rhythm.ts';     // What: Duration Millisecond Function. Why: Exit timers must end with the animation they wait on. How: This returns a duration step's length in milliseconds.
-import { firTarFun    } from '../../ui/focus-handoff.ts'; // What: First Target Function. Why: A confirmed pool row delete must name the next row's control, then the add button, as one lookup. How: This is called once in the row's Delete click.
-import { IcoSvgCom    } from '../../ui/icon.tsx';         // What: Icon SVG Component. Why: Buttons and status rows throughout this file need a small recognizable glyph. How: This is rendered wherever an icon is needed, given a name and a size.
-import { InfTipCom    } from '../../ui/info-tip.tsx';     // What: Info Tip Component. Why: Several controls need an explanatory tooltip on hover/focus. How: This wraps the tipped element, such as a row's weight pill, given the tooltip's own label text.
-import { isaTruFun    } from '../../utils/guard.ts';      // What: Is-A Truthy Function. Why: Entries without an item drop out of the Today ID set. How: This filters them so the set holds only real IDs.
-import { IteCarCom    } from './item-card.tsx';           // What: Item Card Component. Why: Adding or editing a pool item opens the shared item card, holding the same weight/ease editor the Today tab uses. How: This is rendered below the pool list, wired to either the real store actions or the local draft-item actions.
-import { penFacFun    } from './pending-edit.ts';         // What: Pending Factory Function. Why: Opening an item's editor from any state works the same here as in the other Pickers file. How: This builds this file's own opePenFun and staEdiFun over its state.
-import { PIC_NAM_OBJ  } from '../../core/pickers.ts';     // What: Pickers Namespace Object. Why: This is the namespace of pure picking-engine functions this file drives each pick through. How: This is called for the pick engine's functions and read for its default values.
-import { PicForCom    } from './picker-form.tsx';         // What: Picker Form Component. Why: Editing a picker's details reuses the create form's Details step. How: This is rendered in place of the view while ediOpeBoo is on.
-import { PicStrCom    } from '../../ui/picker-strip.tsx'; // What: Picker Strip Component. Why: "Pick One" plays the shared reel, spotlight, or dissolve reveal before showing its result. How: This is rendered in the run stage while a pick is cycling.
-import { PilTagCom    } from '../../ui/pill-tag.tsx';     // What: Pill Tag Component. Why: Small status labels need a consistent pill styling. How: This wraps each label, the picker's mode name for one.
-import { ProBarCom    } from './progress-bar.tsx';        // What: Progress Bar Component. Why: A pool item's drift value needs a visual readiness bar, not just a raw number. How: This is rendered inside the pool row's InfTipCom alongside the raw value.
-import { ranIdeFun    } from '../../utils/random-id.ts';  // What: Random Identifier Function. Why: A new draft item needs a stable ID before it's committed. How: This mints an 'it_' ID.
-import { redMotFun    } from '../../utils/motion.ts';     // What: Reduced Motion Function. Why: The buttons' exit delay must be skipped for a user who prefers reduced motion. How: This is checked before the exit delay, so the action runs at once.
-import { scrRevFun    } from '../../ui/scroll-reveal.ts'; // What: Scroll Reveal Function. Why: The below-the-list slot can sit well out of view. How: This scrolls the slot into view once it has laid out.
-import { SED_NAM_OBJ  } from '../../state/seed.ts';       // What: Seed Namespace Object. Why: This is the canonical lookup of every picker mode's own label and hint text. How: This is read (MOD_DEF_OBJ) once, to look up the active mode's label and hint.
-import { selAllFun    } from '../../utils/input.ts';      // What: Select All Function. Why: A new pool item opens with a default name that typing should replace outright. How: This is the name field's ref callback, selecting its text once as it mounts.
-import { useDelConFun } from './delete-confirm.ts';       // What: Use Delete Confirm Function. Why: A pool row's inline delete confirmation is shared with the other pool on this tab. How: This is called once for the confirm state and its "Cancel" handler.
-import { useEmlTouFun } from '../../state/tour-bus.ts';   // What: Use Ease-My-Life Tour Function. Why: Several behaviors here read the shared tour bus as React state. How: This is called once to subscribe to the tour bus's phase, tour ID, step, and nonces.
-import { useFocHanFun } from '../../ui/focus-handoff.ts'; // What: Use Focus Handoff Function. Why: A pool row's delete confirm must not drop focus to the page. How: This is called once inside PicVieCom.
-import { useIteDraFun } from '../../ui/record-draft.ts';  // What: Use Item Draft Function. Why: The open item editor edits a local draft, committed only on "Save". How: This is called once with whichever item's editor is open.
-import { useTrgMapFun } from '../../ui/focus-handoff.ts'; // What: Use Trigger Map Function. Why: Each pool row's delete controls need finding again when the row swaps them. How: This is called once inside PicVieCom.
+import { annStaFun    } from '../../ui/announce.ts';         // What: Announce Status Function. Why: A saved edit needs to tell screen reader users the form's result. How: This is called once the edit saves.
+import { ButBasCom    } from '../../ui/button.tsx';          // What: Button Base Component. Why: The view's action buttons need consistently-styled controls. How: This is rendered for each action button, "Pick One" for one.
+import { durMilFun    } from '../../utils/rhythm.ts';        // What: Duration Millisecond Function. Why: Exit timers must end with the animation they wait on. How: This returns a duration step's length in milliseconds.
+import { exiGroFun    } from '../../state/filter-values.ts'; // What: Existing Group Function. Why: The group filter pills and chips need the groups in use. How: This is called inside a memo.
+import { firTarFun    } from '../../ui/focus-handoff.ts';    // What: First Target Function. Why: A confirmed pool row delete must name the next row's control, then the add button, as one lookup. How: This is called once in the row's Delete click.
+import { IcoSvgCom    } from '../../ui/icon.tsx';            // What: Icon SVG Component. Why: Buttons and status rows throughout this file need a small recognizable glyph. How: This is rendered wherever an icon is needed, given a name and a size.
+import { InfTipCom    } from '../../ui/info-tip.tsx';        // What: Info Tip Component. Why: Several controls need an explanatory tooltip on hover/focus. How: This wraps the tipped element, such as a row's weight pill, given the tooltip's own label text.
+import { isaTruFun    } from '../../utils/guard.ts';         // What: Is-A Truthy Function. Why: Entries without an item drop out of the Today ID set. How: This filters them so the set holds only real IDs.
+import { IteCarCom    } from './item-card.tsx';              // What: Item Card Component. Why: Adding or editing a pool item opens the shared item card, holding the same weight/ease editor the Today tab uses. How: This is rendered below the pool list, wired to either the real store actions or the local draft-item actions.
+import { penFacFun    } from './pending-edit.ts';            // What: Pending Factory Function. Why: Opening an item's editor from any state works the same here as in the other Pickers file. How: This builds this file's own opePenFun and staEdiFun over its state.
+import { PIC_NAM_OBJ  } from '../../core/pickers.ts';        // What: Pickers Namespace Object. Why: This is the namespace of pure picking-engine functions this file drives each pick through. How: This is called for the pick engine's functions and read for its default values.
+import { PicForCom    } from './picker-form.tsx';            // What: Picker Form Component. Why: Editing a picker's details reuses the create form's Details step. How: This is rendered in place of the view while ediOpeBoo is on.
+import { PicStrCom    } from '../../ui/picker-strip.tsx';    // What: Picker Strip Component. Why: "Pick One" plays the shared reel, spotlight, or dissolve reveal before showing its result. How: This is rendered in the run stage while a pick is cycling.
+import { PilTagCom    } from '../../ui/pill-tag.tsx';        // What: Pill Tag Component. Why: Small status labels need a consistent pill styling. How: This wraps each label, the picker's mode name for one.
+import { ProBarCom    } from './progress-bar.tsx';           // What: Progress Bar Component. Why: A pool item's drift value needs a visual readiness bar, not just a raw number. How: This is rendered inside the pool row's InfTipCom alongside the raw value.
+import { ranIdeFun    } from '../../utils/random-id.ts';     // What: Random Identifier Function. Why: A new draft item needs a stable ID before it's committed. How: This mints an 'it_' ID.
+import { redMotFun    } from '../../utils/motion.ts';        // What: Reduced Motion Function. Why: The buttons' exit delay must be skipped for a user who prefers reduced motion. How: This is checked before the exit delay, so the action runs at once.
+import { scrRevFun    } from '../../ui/scroll-reveal.ts';    // What: Scroll Reveal Function. Why: The below-the-list slot can sit well out of view. How: This scrolls the slot into view once it has laid out.
+import { SED_NAM_OBJ  } from '../../state/seed.ts';          // What: Seed Namespace Object. Why: This is the canonical lookup of every picker mode's own label and hint text. How: This is read (MOD_DEF_OBJ) once, to look up the active mode's label and hint.
+import { selAllFun    } from '../../utils/input.ts';         // What: Select All Function. Why: A new pool item opens with a default name that typing should replace outright. How: This is the name field's ref callback, selecting its text once as it mounts.
+import { useDelConFun } from './delete-confirm.ts';          // What: Use Delete Confirm Function. Why: A pool row's inline delete confirmation is shared with the other pool on this tab. How: This is called once for the confirm state and its "Cancel" handler.
+import { useEmlTouFun } from '../../state/tour-bus.ts';      // What: Use Ease-My-Life Tour Function. Why: Several behaviors here read the shared tour bus as React state. How: This is called once to subscribe to the tour bus's phase, tour ID, step, and nonces.
+import { useFocHanFun } from '../../ui/focus-handoff.ts';    // What: Use Focus Handoff Function. Why: A pool row's delete confirm must not drop focus to the page. How: This is called once inside PicVieCom.
+import { useIteDraFun } from '../../ui/record-draft.ts';     // What: Use Item Draft Function. Why: The open item editor edits a local draft, committed only on "Save". How: This is called once with whichever item's editor is open.
+import { useTrgMapFun } from '../../ui/focus-handoff.ts';    // What: Use Trigger Map Function. Why: Each pool row's delete controls need finding again when the row swaps them. How: This is called once inside PicVieCom.
 
 
 import type { ActStoTyp } from '../../state/store.ts';     // What: Action Store Type. Why: The view changes state through the store's actions. How: This types PvcProTyp's actStoObj.
@@ -583,33 +584,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 
 
-	const ediGroArr = React.useMemo( () => { // What: Edit Group Array. Why: This is the same distinct-groups memo TabPicCom itself computes, duplicated here rather than threaded down as a prop, since it's only needed while this one picker's own edit form is open. How: This walks staAppObj.pickers collecting each visible picker's own group name once, then alphabetizes them.
-
-
-		const seeGroArr : string[] = []; // What: Seen Group Array. Why: The loop below needs an accumulator to collect each distinct group name into. How: This starts empty and is pushed to by the loop.
-
-
-		for ( const curPicObj of staAppObj.pickers ) { // What: Collect Groups Loop. Why: Every visible picker's own group name (if it has one, and isn't already collected) belongs in the result. How: This walks staAppObj.pickers, pushing each new group name onto seeGroArr.
-
-
-			const hasGroBoo = Boolean( curPicObj.group );             // What: Has Group Boolean. Why: A picker with no group adds nothing to the list. How: This coerces curPicObj.group to a boolean.
-			const notHidBoo = !curPicObj.hidden;                      // What: Not Hidden Boolean. Why: A hidden picker's group shouldn't surface. How: This negates curPicObj.hidden.
-			const unsGroBoo = !seeGroArr.includes( curPicObj.group ); // What: Unseen Group Boolean. Why: Each group name is collected once. How: This checks seeGroArr doesn't hold it yet.
-
-			const addGroBoo = hasGroBoo && notHidBoo && unsGroBoo; // What: Add Group Boolean. Why: Only a real, visible, not-yet-collected group is added. How: This ANDs the 3 checks above.
-
-
-			if ( addGroBoo ) seeGroArr.push( curPicObj.group ); // What: Group Push Guard. Why: This is the actual collection step. How: This pushes the group name when addGroBoo is true.
-
-
-		}
-
-
-
-		return seeGroArr.sort( ( groOneStr, groTwoStr ) => groOneStr.localeCompare( groTwoStr ) ); // What: Sorted Groups Return. Why: The group chips should read in a stable, predictable order. How: This returns seeGroArr sorted alphabetically.
-
-
-	}, [ staAppObj.pickers ] ); // What: Memo Dependency Array. Why: The group list only needs recomputing when the pickers list itself changes. How: staAppObj.pickers is what the loop above actually reads.
+	const ediGroArr = React.useMemo( () => exiGroFun( staAppObj.pickers ), [ staAppObj.pickers ] ); // What: Edit Group Array. Why: The edit form needs the same distinct groups the tab itself offers, without threading them down as a prop. How: This collects them through exiGroFun, recomputing only when the picker list itself changes.
 
 
 

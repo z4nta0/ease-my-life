@@ -21,6 +21,8 @@ import { ConManCom    } from './conditionals-manager.tsx';          // What: Con
 import { DAT_HEL_ARR  } from '../../help/data-catalog.tsx';         // What: Data Help Array. Why: Help mode needs this tab's own catalog of labeled elements to badge. How: This is passed straight through to HelOveCom's own helIteArr prop.
 import { durMilFun    } from '../../utils/rhythm.ts';               // What: Duration Millisecond Function. Why: Timers that wait on a CSS animation must end with it. How: This returns a duration step's length in milliseconds, matching the stylesheet's own --dur-* tokens.
 import { EntEdiCom    } from '../../ui/entry-editor.tsx';           // What: Entry Editor Component. Why: A picker's own item editor must stay an exact copy of Today's, so this file reuses it rather than a second implementation. How: This is aliased to IteEdiCom and rendered once per open item row.
+import { exiGroFun    } from '../../state/filter-values.ts';        // What: Existing Group Function. Why: The group filter pills and chips need the groups in use. How: This is called inside a memo.
+import { exiModFun    } from '../../state/filter-values.ts';        // What: Existing Mode Function. Why: The Type filter pills need the modes in use. How: This is called inside a memo.
 import { FilRaiCom    } from '../../ui/filter-rail.tsx';            // What: Filter Rail Component. Why: The Group, Type, and Conditionals filter rows share one labeled pill rail. How: This is rendered once for each of those rows, fed its own entries and actions.
 import { firTarFun    } from '../../ui/focus-handoff.ts';           // What: First Target Function. Why: A deleted item row, and a closed picker draft, must name their first choice and its fallbacks as one lookup. How: This is called in the item editor's delete handler and the draft closed focus effect.
 import { freEdiFun    } from './list-sorting.ts';                   // What: Freeze Edited Function. Why: An item mid-edit must not visually jump position if its own sort key changes underneath it. How: This is called once per picker's item list, given the sorted list and the currently-open item ID.
@@ -1025,50 +1027,8 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 	// #region Filter Rows
 
-	const exiGroArr = React.useMemo( () => { // What: Existing Group Array. Why: The Group filter row needs every distinct, non-hidden group name, alphabetical. How: This walks allPicArr once, collecting each group name the first time it's seen.
-
-
-		const seeGroArr : string[] = []; // What: Seen Group Array. Why: The walk below needs to track which group names have already been collected, preserving nothing about order (the final sort handles that). How: This starts empty and is pushed to below.
-
-
-		for ( const picCurObj of allPicArr ) { // What: Group Collect Loop. Why: Every non-hidden picker's own group needs collecting exactly once. How: This pushes picCurObj.group whenever it's set, the picker isn't hidden, and it isn't already collected.
-
-
-			const hasGroBoo = Boolean( picCurObj.group );             // What: Has Group Boolean. Why: A picker with no group adds nothing to the row. How: This coerces picCurObj.group to a boolean.
-			const notHidBoo = !picCurObj.hidden;                      // What: Not Hidden Boolean. Why: A hidden picker's group shouldn't surface as a filter. How: This negates picCurObj.hidden.
-			const unsGroBoo = !seeGroArr.includes( picCurObj.group ); // What: Unseen Group Boolean. Why: Each group name is collected once. How: This checks seeGroArr doesn't hold it yet.
-
-			const addGroBoo = hasGroBoo && notHidBoo && unsGroBoo; // What: Add Group Boolean. Why: Only a real, visible, not-yet-collected group is added. How: This ANDs the 3 checks above.
-
-
-			if ( addGroBoo ) seeGroArr.push( picCurObj.group ); // What: Group Push Guard. Why: This is the actual collection step. How: This pushes the group name when addGroBoo is true.
-
-
-		}
-
-
-
-		return seeGroArr.sort( ( groOneStr, groTwoStr ) => groOneStr.localeCompare( groTwoStr ) ); // What: Seen Array Return. Why: The filter row needs these alphabetized. How: This sorts seeGroArr via localeCompare.
-
-
-	}, [ allPicArr ] ); // What: Memo Dependency Array. Why: This only ever needs recomputing when the picker list itself changes. How: allPicArr is the single value this memo's own recompute is built around.
-
-
-
-	const exiModArr = React.useMemo( () => { // What: Existing Mode Array. Why: The Type filter row needs every distinct mode actually in use, alphabetical by its own display label. How: This walks allPicArr once, collecting each mode the first time it's seen.
-
-
-		const seeModSet = new Set< string >(); // What: Seen Mode Set. Why: A Set naturally de-duplicates modes without a manual includes() check. How: This starts empty and is added to below.
-
-
-		for ( const picCurObj of allPicArr ) if ( !picCurObj.hidden ) seeModSet.add( picCurObj.mode ); // What: Mode Collect Loop. Why: Every non-hidden picker's own mode needs collecting. How: This adds picCurObj.mode to seeModSet whenever the picker isn't hidden.
-
-
-
-		return [ ...seeModSet ].sort( ( modOneStr, modTwoStr ) => SED_NAM_OBJ.MOD_DEF_OBJ[ modOneStr ].labStr.localeCompare( SED_NAM_OBJ.MOD_DEF_OBJ[ modTwoStr ].labStr ) ); // What: Seen Set Return. Why: The filter row needs these alphabetized by their own display label, not their raw key. How: This spreads seeModSet into an array and sorts by each mode's own SED_NAM_OBJ.MOD_DEF_OBJ label.
-
-
-	}, [ allPicArr ] ); // What: Memo Dependency Array. Why: This only ever needs recomputing when the picker list itself changes. How: allPicArr is the single value this memo's own recompute is built around.
+	const exiGroArr = React.useMemo( () => exiGroFun( allPicArr ), [ allPicArr ] ); // What: Existing Group Array. Why: The Group filter row needs every distinct, non-hidden group name, alphabetical. How: This collects them through exiGroFun, recomputing only when the picker list itself changes.
+	const exiModArr = React.useMemo( () => exiModFun( allPicArr ), [ allPicArr ] ); // What: Existing Mode Array. Why: The Type filter row needs every distinct mode actually in use, alphabetical by its own display label. How: This collects them through exiModFun, recomputing only when the picker list itself changes.
 
 
 

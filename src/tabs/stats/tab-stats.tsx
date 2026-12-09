@@ -12,6 +12,8 @@ import { CAD_NAM_OBJ  } from '../../core/cadence.ts';         // What: Cadence N
 import { CarSurCom    } from '../../ui/card-surface.tsx';     // What: Card Surface Component. Why: Every stat card on this page shares the same rounded container chrome. How: This wraps each headline/breakdown/heatmap block rendered below.
 import { CON_NAM_OBJ  } from '../../core/conditionals.ts';    // What: Conditionals Namespace Object. Why: A conditional's own target falls back to the shared default odds. How: This reads CON_NAM_OBJ.DEF_ODD_NUM.
 import { DAY_MIL_NUM  } from '../../utils/date.ts';           // What: Day Milliseconds Number. Why: Day counts and day horizons here are worked out from millisecond timestamps. How: This is the length in milliseconds a difference of two local-midnight timestamps is divided by, or a day offset is multiplied by.
+import { exiGroFun    } from '../../state/filter-values.ts';  // What: Existing Group Function. Why: The group filter pills and chips need the groups in use. How: This is called inside a memo.
+import { exiModFun    } from '../../state/filter-values.ts';  // What: Existing Mode Function. Why: The Type filter pills need the modes in use. How: This is called inside a memo.
 import { FilRaiCom    } from '../../ui/filter-rail.tsx';      // What: Filter Rail Component. Why: The Group and Type filter rows share one labeled pill rail. How: This is rendered once for each of those rows, fed its own entries and actions.
 import { HelButCom    } from '../../help/button.tsx';         // What: Help Button Component. Why: This page needs its own header toggle for entering and leaving help mode. How: This is rendered in the header, flipping helModBoo on click.
 import { HelOveCom    } from '../../help/mode.tsx';           // What: Help Overlay Component. Why: Help mode needs a dimmed overlay with per-element tooltips layered above the real page. How: This is rendered while helModBoo is true, fed STA_HEL_ARR as its copy source.
@@ -1435,33 +1437,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 	// #region Group And Type Filters
 
-	const exiGroArr = React.useMemo( () => { // What: Existing Group Array Memo. Why: The Group filter row needs the live, deduplicated set of group names actually in use. How: This walks picLisArr once, collecting each non-hidden picker's own group the first time it's seen, then sorts alphabetically. // Distinct group names, alphabetical: drives the group selector that narrows the Show row below it (mirrors the Pickers tab; "All" itself is a separate, always-first pill rendered outside this list).
-
-
-		const seeGroArr : string[] = []; // What: Seen Group Array. Why: A plain array preserves first-seen order for the loop below to check membership against, before the final sort reorders it. How: This starts empty and is pushed to as new group names are found.
-
-
-		for ( const picCurObj of picLisArr ) { // What: Group Collection Loop. Why: Every non-hidden picker with a group contributes that group name, but only once each. How: This pushes a picker's own group the first time it's encountered.
-
-
-			const hasGroBoo = !!picCurObj.group;                      // What: Has Group Boolean. Why: A picker with no group contributes nothing to this row. How: This checks the picker's own group field.
-			const newGroBoo = !seeGroArr.includes( picCurObj.group ); // What: New Group Boolean. Why: Each group name belongs in the list only once. How: This checks the group isn't already collected.
-			const visPicBoo = !picCurObj.hidden;                      // What: Visible Picker Boolean. Why: A hidden picker's own group must not surface here. How: This checks the picker's own hidden flag.
-
-			const addGroBoo = hasGroBoo && visPicBoo && newGroBoo; // What: Add Group Boolean. Why: All three conditions must hold before a group is collected. How: This combines the three checks above.
-
-
-			if ( addGroBoo ) seeGroArr.push( picCurObj.group ); // What: Group Push Call. Why: This is the actual collection of a new group name. How: This appends the picker's own group.
-
-
-		}
-
-
-
-		return seeGroArr.sort( ( groOneStr, groTwoStr ) => groOneStr.localeCompare( groTwoStr ) ); // What: Sorted Group Return. Why: The filter row's own pills should list alphabetically, not in whatever order pickers happen to be stored. How: This sorts the collected group names via localeCompare.
-
-
-	}, [ picLisArr ] ); // What: Memo Dependency Array. Why: The group list only ever needs recomputing when the live picker list itself changes. How: picLisArr is the sole source the loop above reads from.
+	const exiGroArr = React.useMemo( () => exiGroFun( picLisArr ), [ picLisArr ] ); // What: Existing Group Array Memo. Why: The Group filter row needs the live, deduplicated set of group names actually in use. How: This collects them through exiGroFun, recomputing only when the picker list itself changes.
 
 
 
@@ -1469,20 +1445,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 
-	const exiModArr = React.useMemo( () => { // What: Existing Mode Array Memo. Why: The Type filter row needs the live, deduplicated set of picker modes actually in use, ordered by their own display label. How: This walks picLisArr once collecting non-hidden modes into a Set, then sorts by SED_NAM_OBJ.MOD_DEF_OBJ's own label text. // Distinct modes actually in use, alphabetical by their own display label: feeds the Type filter row's own picker-mode pills ("All" pinned first, same as Group). Independent of staGroStr, both narrow visPicArr together.
-
-
-		const seeModSet = new Set< string >(); // What: Seen Mode Set. Why: A Set naturally deduplicates without a manual membership check, unlike the group loop above which needed first-seen order preserved. How: This starts empty and is added to below.
-
-
-		for ( const picCurObj of picLisArr ) if ( !picCurObj.hidden ) seeModSet.add( picCurObj.mode ); // What: Mode Collection Loop. Why: Every non-hidden picker contributes its own mode key. How: This adds a picker's own mode to the set.
-
-
-
-		return [ ...seeModSet ].sort( ( modOneStr, modTwoStr ) => SED_NAM_OBJ.MOD_DEF_OBJ[ modOneStr ].labStr.localeCompare( SED_NAM_OBJ.MOD_DEF_OBJ[ modTwoStr ].labStr ) ); // What: Sorted Mode Return. Why: The Type row's own pills should list by their user-facing label, not their raw internal mode key. How: This spreads the set into an array and sorts by each mode's own SED_NAM_OBJ.MOD_DEF_OBJ label.
-
-
-	}, [ picLisArr ] ); // What: Memo Dependency Array. Why: The mode list only ever needs recomputing when the live picker list itself changes. How: picLisArr is the sole source the loop above reads from.
+	const exiModArr = React.useMemo( () => exiModFun( picLisArr ), [ picLisArr ] ); // What: Existing Mode Array Memo. Why: The Type filter row needs the live, deduplicated set of picker modes actually in use, ordered by their own display label. How: This collects them through exiModFun, recomputing only when the picker list itself changes.
 
 
 
