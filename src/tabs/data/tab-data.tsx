@@ -37,6 +37,7 @@ import { ranIdeFun    } from '../../utils/random-id.ts';            // What: Ran
 import { redMotFun    } from '../../utils/motion.ts';               // What: Reduced Motion Function. Why: A user who prefers reduced motion should see this tab's script-driven scrolls and removals happen instantly. How: This is checked before the tab's script-driven animated steps.
 import { RemManCom    } from './reminders-manager.tsx';             // What: Reminder Manager Component. Why: The Reminders section of this tab is a full, separately-maintained editor. How: This is rendered once, in place of a picker card, whenever the Reminders scope is shown.
 import { RowAddCom    } from './section-parts.tsx';                 // What: Row Add Component. Why: Every list opens with the same add row. How: This is rendered above the list.
+import { RowHeaCom    } from './section-parts.tsx';                 // What: Row Header Component. Why: Each list row's header swaps between a live name input and a toggle button, shared by every Data tab list. How: This is rendered once per row.
 import { scrBehFun    } from '../../utils/motion.ts';               // What: Scroll Behavior Function. Why: Script-driven scrolls here should jump instead of glide for a user who prefers reduced motion. How: This is called for each scroll's behavior.
 import { SED_NAM_OBJ  } from '../../state/seed.ts';                 // What: Seed Namespace Object. Why: Every picker mode's own label and hint text comes from this shared catalog. How: This is read (MOD_DEF_OBJ) in TabDatCom for mode labels and to check that a filter value names a real picker mode.
 import { sedPicFun    } from '../../help/sample-data.ts';           // What: Seed Pickers Function. Why: Help mode needs a real picker of every mode to show a representative "view and edit" section. How: This is called whenever helOpeBoo turns on.
@@ -2259,152 +2260,34 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 													>{ /* What: List Item Div Element. Why: Every item needs its own collapsible row wrapper, capturing the entrance/insert animation and the tour highlight. How: This clears insIteStr once this row's own insert animation finishes. Its data-element-name-hook is read by the tours, help mode, and the test suites. */ }
 
 
-														{ iteOpeBoo ? ( // What: Editing Check. Why: The open row swaps its own header for a live name input, since a real button can't legally contain that input. How: This renders the editing header while iteOpeBoo is true, otherwise the normal clickable row.
+														<RowHeaCom
+															butRef={ trgMapObj.setFun( iteCurObj.id ) }
+															chvSvgBoo
+															claObj={ cssModObj }
+															edtBoo={ iteOpeBoo }
+															focInpRef={ focInpRef }
+															inpMaxNum={ 60 }
+															inpPlaStr='Vacuum'
+															namStr={ iteCurObj.name }
+															selNewFun={ () => newIteRef.current === iteCurObj.id } // What: Select New Function. Why: A brand-new item opens with a default name that typing should replace outright, while an existing item's name is edited in place. How: This is true only for the not-yet-kept new item, read when the input first takes focus.
+															sumEle={ rowSumStr } // What: Summary Element. Why: The closed row's meta line summarizes the item's state. How: This passes rowSumStr.
+															valStr={ draIteObj && draIteObj.id === iteCurObj.id ? draIteObj.name : iteCurObj.name } // What: Value. Why: The open row's name lives in its draft until the row is kept. How: This shows the draft's name when the draft belongs to this item, else the item's own.
 
+															ariExpBoo={ iteOpeBoo }
+															ariLabStr='Item name'
 
-															<div
-																className={ cssModObj.lisRowDiv }
+															onChvCliFun={ () => { reqFocFun( trgMapObj.getFun( iteCurObj.id ) ); keeCloFun( iteCurObj.id ); } } // What: Collapse Click. Why: The chevron button is replaced by the closed row's button, so focus must move there instead of falling to the page. How: This asks for focus on that row button, then keeps and closes the row.
+															onNamChaFun={ ( namValStr ) => patDraFun( { name : namValStr } ) }
+															onRowCliFun={ () => { // What: On Click Handler. Why: Opening this row closes whichever row was open, and closing keeps its edits. How: This keeps the open draft, then opens this row.
 
-																data-element-name-hook='lisRowDiv'
-															>{ /* What: List Row Div Element. Why: The name input and its own chevron button need their own row. How: This wraps the rowMaiSpa span and the chevron button below. Its data-element-name-hook is read by the tours and help mode. */ }
 
+																keeIteFun(); // What: Keep Item Call. Why: The row giving way keeps its edits. How: This calls keeIteFun, which does nothing when no row is open.
 
-																<span className={ cssModObj.rowMaiSpa }>{ /* What: Row Main Span Element. Why: The name input needs its own wrapper matching the closed row's own layout. How: This wraps the input below. */ }
+																setOpeIteStr( iteCurObj.id ); // What: Open Item Set Call. Why: This row's own editor opens. How: This sets opeIteStr to this item's ID.
 
 
-																	<input
-																		ref={ ( inpCurEle ) => { // What: Focus Reference Callback. Why: The input should focus once when it mounts, without the page jumping. How: This focuses a newly attached input with preventScroll and remembers it in focInpRef so re-renders don't refocus it.
-
-
-																			if ( inpCurEle && focInpRef.current !== inpCurEle ) { // What: New Input Guard. Why: Only a freshly attached input should take focus. How: This skips null detaches and the input already focused before.
-
-
-																				inpCurEle.focus( { preventScroll : true } ); // What: Focus Call. Why: The user can type the name right away. How: This focuses inpCurEle without scrolling the page.
-
-
-																				if ( newIteRef.current === iteCurObj.id ) inpCurEle.select(); // What: New Item Select Check. Why: A brand-new item opens with a default name that typing should replace outright, while an existing item's name is edited in place. How: This selects the text only when iteCurObj is the not-yet-kept new item.
-
-
-
-																				focInpRef.current = inpCurEle; // What: Focused Input Record. Why: A later re-render must not steal focus back. How: This stores inpCurEle in focInpRef.
-
-
-																			}
-
-
-																		} }
-
-																		className={ cssModObj.rowNamInp }
-
-																		data-element-name-hook='rowNamInp'
-
-																		maxLength={ 60 }
-																		placeholder='Vacuum'
-																		type='text'
-																		value={ draIteObj && draIteObj.id === iteCurObj.id ? draIteObj.name : iteCurObj.name } // What: Value. Why: The open row's name lives in its draft until the row is kept. How: This shows the draft's name when the draft belongs to this item, else the item's own.
-
-																		aria-label='Item name'
-
-																		onChange={ ( chaEveObj ) => patDraFun( { name : chaEveObj.target.value } ) }
-																		onKeyDown={ ( keyEveObj ) => { if ( keyEveObj.key === 'Enter' ) keyEveObj.currentTarget.blur(); } } // What: Enter Key Blur Guard. Why: Pressing Enter should finish editing the name. How: This blurs the input only when the key pressed is Enter.
-																	/>{ /* What: Row Name Input Element. Why: An item's own name is edited right in the row header. How: This writes every keystroke into the row's draft, trimmed when the draft is kept. Its data-element-name-hook is read by the tours, help mode, and the test suites. */ }
-
-
-																</span>
-
-
-
-																<button
-																	className={` ${ cssModObj.rowChvBut }   ${ cssModObj.chvDisBut } `}
-
-																	data-chevron-open-active // What: Chevron Open Active Attribute. Why: This chevron only renders on an open row, so it always points down. How: This sets the presence-only attribute unconditionally.
-
-																	type='button'
-
-																	aria-label='Collapse'
-
-																	onClick={ () => { reqFocFun( trgMapObj.getFun( iteCurObj.id ) ); keeCloFun( iteCurObj.id ); } } // What: Collapse Click. Why: The chevron button is replaced by the closed row's button, so focus must move there instead of falling to the page. How: This asks for focus on that row button, then keeps and closes the row.
-																>{ /* What: Row Chevron Button Element. Why: The chevron is its own real button (not a decoration) since the row itself can no longer be one while editing. How: This calls keeCloFun, the same handler onSavEdiFun runs below. It also carries chvDisBut, the shared disclosure chevron look. */ }
-
-
-																	<IcoSvgCom
-																		className={ cssModObj.rowChvSvg }
-
-																		icoNamStr='chvEle'
-																		sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
-																	/>{ /* What: Icon SVG Component. Why: The chevron button needs its own recognizable directional glyph. How: This renders the 'chvEle' icon at a fixed size. */ }
-
-
-																</button>
-
-
-															</div>
-
-
-														) : ( // What: Normal Row Branch. Why: A closed row just needs the plain clickable header instead. How: This renders the else branch, taken while iteOpeBoo is false.
-
-
-															<button
-																ref={ trgMapObj.setFun( iteCurObj.id ) }
-
-																className={ cssModObj.lisRowBut }
-
-																data-element-name-hook='lisRowBut'
-
-																type='button'
-
-																aria-expanded={ iteOpeBoo }
-
-																onClick={ () => { // What: On Click Handler. Why: Opening this row closes whichever row was open, and closing keeps its edits. How: This keeps the open draft, then opens this row.
-
-
-																	keeIteFun(); // What: Keep Item Call. Why: The row giving way keeps its edits. How: This calls keeIteFun, which does nothing when no row is open.
-
-																	setOpeIteStr( iteCurObj.id ); // What: Open Item Set Call. Why: This row's own editor opens. How: This sets opeIteStr to this item's ID.
-
-
-																} }
-															>{ /* What: List Row Button Element. Why: A closed row is a plain clickable control that opens its own editor. How: This keeps any other open row's edits, then opens this one. Its data-element-name-hook is read by the tours, help mode, and the test suites. */ }
-
-
-																<span className={ cssModObj.rowMaiSpa }>{ /* What: Row Main Span Element. Why: The name and its own meta line belong together. How: This wraps the name and summary spans below. */ }
-
-
-																	<span
-																		className={ cssModObj.rowNamSpa }
-
-																		data-element-name-hook='rowNamSpa'
-																	>{ iteCurObj.name }</span>{ /* What: Row Name Span Element. Why: Every item row needs its own visible name. How: This renders iteCurObj.name. Its data-element-name-hook is read by help mode. */ }
-
-																	<span className={ cssModObj.rowSumSpa }>{ rowSumStr }</span>{ /* What: Row Summary Span Element. Why: The closed row's meta line summarizes the item's state. How: This renders rowSumStr. */ }
-
-
-																</span>
-
-
-
-																<span
-																	className={` ${ cssModObj.rowChvSpa }   ${ cssModObj.chvDisSpa } `}
-
-																	aria-hidden='true'
-																>{ /* What: Row Chevron Span Element. Why: A closed row shows a decorative chevron at its end. How: This is hidden from screen readers and wraps the chevron icon. It also carries chvDisSpa, the shared disclosure chevron look. */ }
-
-
-																	<IcoSvgCom
-																		className={ cssModObj.chvDisSvg }
-
-																		icoNamStr='chvEle'
-																		sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
-																	/>{ /* What: Icon SVG Component. Why: The chevron span needs its own recognizable directional glyph. How: This renders the 'chvEle' icon at a fixed size. */ }
-
-
-																</span>
-
-
-															</button>
-
-
-														) }
+															} }
+														/>{ /* What: Row Header Component. Why: Every item needs its own header that swaps between a live name input and a plain toggle button. How: This renders the shared RowHeaCom with this list's own classes, hooks, and handlers, so the header looks and behaves the same in every Data tab list. */ }
 
 
 

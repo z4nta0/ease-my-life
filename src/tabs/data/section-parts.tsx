@@ -19,9 +19,10 @@ import { InfTipCom } from '../../ui/info-tip.tsx';  // What: Info Tip Component.
  *
  * @summary
  * The parts every Data tab section shares: the section header with its
- * chevron, name, and count, the nested disclosure toggle under it, and the
- * add row above a list. Each section passes in its own wording, state, and
- * handlers, and these parts own the markup and the styles.
+ * chevron, name, and count, the nested disclosure toggle under it, the add
+ * row above a list, and each list row's header. Each section passes in its
+ * own wording, state, and handlers. These parts own the markup, and all the
+ * styles but the row header's, which each list's own module supplies.
  *
  * Sections:
  *  - Components
@@ -372,13 +373,310 @@ function RowAddCom ( { butRef, disValBoo, labStr, onClick, tourDisBoo, tutProBoo
 
 // #endregion RowAddCom
 
+
+
+type RecProTyp = { ariDesStr? : string, ariExpBoo : boolean, ariInvBoo? : boolean, ariLabStr : string, butRef : ( eleCur : HTMLElement | null ) => void, chvNesBoo? : boolean, chvSvgBoo? : boolean, claObj : Record< string, string >, edtBoo : boolean, focInpRef : React.RefObject< HTMLInputElement | null >, icoEle? : React.ReactNode, inpMaxNum : number, inpPlaStr : string, namStr : string, onChvCliFun : () => void, onNamBluFun? : () => void, onNamChaFun : ( namValStr : string ) => void, onRowCliFun : () => void, selNewFun : () => boolean, sumEle : React.ReactNode, valStr : string }; // What: Row-Header-Component Props Type. Why: Each list row's header shows a live name input while it is edited and a plain toggle button otherwise, and each list hands it that row's own text, hooks, handlers, and chevron shape. How: This types RowHeaCom's props.
+
+// #region RowHeaCom
+
+/**
+ * RowHeaCom = Row Header Component
+ *
+ * @summary
+ * Renders the header of one Data tab list row. While the row is edited it is
+ * a plain div holding the row's icon, a live name input that focuses itself
+ * once, and a separate "Collapse" chevron button, since a button can't
+ * legally hold the input. Otherwise it is one button that opens the row,
+ * holding the icon, the name, the row's summary, and a decorative chevron.
+ * The chevron is either one icon in the button or span, or, when the caller
+ * asks for the nested shape, a rotating span around the icon.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param props.ariDesStr   - Aria Described-By String: The ID of the element
+ *                            that describes the name input, omitted when
+ *                            nothing does.
+ * @param props.ariExpBoo   - Aria Expanded Boolean: Whether the row reads as
+ *                            expanded, on the toggle button and the nested
+ *                            chevron.
+ * @param props.ariInvBoo   - Aria Invalid Boolean: Whether the name input
+ *                            reads as invalid, omitted when it never does.
+ * @param props.ariLabStr   - Aria Label String: The name input's accessible
+ *                            name.
+ * @param props.butRef      - Button Reference: The toggle button's callback
+ *                            ref, which lets focus return to it.
+ * @param props.chvNesBoo   - Chevron Nested Boolean: Whether the chevron is
+ *                            a rotating span around its icon, defaulting to
+ *                            a single icon.
+ * @param props.chvSvgBoo   - Chevron SVG Boolean: Whether the toggle button's
+ *                            icon takes the chevron icon class, defaulting to
+ *                            no class.
+ * @param props.claObj      - Class Object: The caller's own module classes.
+ * @param props.edtBoo      - Edit Boolean: Whether the header shows the live
+ *                            name input instead of the toggle button.
+ * @param props.focInpRef   - Focused Input Reference: Remembers the input
+ *                            that already took focus, so a re-render doesn't
+ *                            focus it again.
+ * @param props.icoEle      - Icon Element: The row's type icon, omitted when
+ *                            the row has none.
+ * @param props.inpMaxNum   - Input Maximum Number: The name input's length
+ *                            limit.
+ * @param props.inpPlaStr   - Input Placeholder String: The name input's
+ *                            placeholder.
+ * @param props.namStr      - Name String: The name the toggle button shows.
+ * @param props.onChvCliFun - On Chevron Click Function: Called when the
+ *                            "Collapse" chevron button is pressed.
+ * @param props.onNamBluFun - On Name Blur Function: Called when the name
+ *                            input loses focus, omitted when nothing settles
+ *                            there.
+ * @param props.onNamChaFun - On Name Change Function: Called with the typed
+ *                            name on every keystroke.
+ * @param props.onRowCliFun - On Row Click Function: Called when the toggle
+ *                            button is pressed.
+ * @param props.selNewFun   - Select New Function: Whether the name input
+ *                            selects its text as it first takes focus.
+ * @param props.sumEle      - Summary Element: What the toggle button's
+ *                            summary line holds.
+ * @param props.valStr      - Value String: The name input's text.
+ *
+ * @returns The row header: the editing div or the toggle button.
+ *
+ * @example
+ * ```tsx
+ * RowHeaCom({ ariExpBoo, ariLabStr, butRef, ... }) // => <RowHeaCom />
+ * ```
+ *
+*/
+
+function RowHeaCom ( { ariDesStr, ariExpBoo, ariInvBoo, ariLabStr, butRef, chvNesBoo, chvSvgBoo, claObj, edtBoo, focInpRef, icoEle, inpMaxNum, inpPlaStr, namStr, onChvCliFun, onNamBluFun, onNamChaFun, onRowCliFun, selNewFun, sumEle, valStr } : RecProTyp ) : React.JSX.Element {
+
+
+	if ( edtBoo ) { // What: Editing Branch. Why: The open row swaps its toggle button for a live name input, since a real button can't legally contain that input. How: This returns the editing div instead of falling through to the toggle button below.
+
+
+		return (
+
+
+			<div
+				className={ claObj.lisRowDiv }
+
+				data-element-name-hook='lisRowDiv'
+			>{ /* What: List Row Div Element. Why: While editing, this is a plain div rather than a button, since a button can't legally contain the input below it (interactive-in-interactive). How: This renders the type icon when given, the live name input, and a real, separate collapse-chevron button. Its data-element-name-hook is read by the tours and help mode. */ }
+
+
+				{ icoEle }
+
+
+				<span className={ claObj.rowMaiSpa }>{ /* What: Row Main Span Element. Why: The live name input needs its own wrapper matching the closed row's own layout. How: This wraps the single input below. */ }
+
+
+					<input
+						ref={ ( inpCurEle ) => { // What: Focus Ref Callback. Why: The input should focus once when it mounts, without the browser's own focus scroll fighting a smooth scroll. How: This focuses a newly attached input with preventScroll and remembers it.
+
+
+							if ( inpCurEle && focInpRef.current !== inpCurEle ) { // What: New Input Guard. Why: Re-renders call this ref again, but focus should only happen once per input. How: This runs only for a real node not already focused.
+
+
+								inpCurEle.focus( { preventScroll : true } ); // What: Quiet Focus Call. Why: The row's own smooth scroll brings it into view, so the focus itself must not scroll. How: This focuses without scrolling.
+
+
+								if ( selNewFun() ) inpCurEle.select(); // What: New Row Select Check. Why: A brand-new row opens with a default name that typing should replace outright, while an existing row's name is edited in place. How: This selects the whole name only when selNewFun says the row is new.
+
+
+
+								focInpRef.current = inpCurEle; // What: Focused Input Mark. Why: The guard above must skip this node next time. How: This stores it in focInpRef.
+
+
+							}
+
+
+						} }
+
+						className={ claObj.rowNamInp }
+
+						data-element-name-hook='rowNamInp'
+
+						maxLength={ inpMaxNum }
+						placeholder={ inpPlaStr }
+						type='text'
+						value={ valStr }
+
+						aria-describedby={ ariDesStr }
+						aria-invalid={ ariInvBoo }
+						aria-label={ ariLabStr }
+
+						onBlur={ onNamBluFun }
+						onChange={ ( chaEveObj ) => onNamChaFun( chaEveObj.target.value ) }
+						onKeyDown={ ( keyEveObj ) => { if ( keyEveObj.key === 'Enter' ) keyEveObj.currentTarget.blur(); } } // What: Enter Blur Shortcut. Why: Pressing Enter should finish typing the name. How: This blurs the input on Enter, leaving the name for the caller's own blur handling.
+					/>{ /* What: Row Name Input Element. Why: This is the row's own live-editable name field. How: This reports every keystroke through onNamChaFun. Its data-element-name-hook is read by the tours, help mode, and the test suites. */ }
+
+
+				</span>
+
+
+
+				<button
+					className={ chvNesBoo ? claObj.rowChvBut : ` ${ claObj.rowChvBut }   ${ claObj.chvDisBut } ` } // What: Row Chevron Class. Why: Only the single-icon chevron takes the shared disclosure chevron look on its button, since the nested one turns its own span. How: This adds chvDisBut unless chvNesBoo is true.
+
+					data-chevron-open-active={ chvNesBoo ? undefined : true } // What: Chevron Open Active Attribute. Why: This chevron only renders on an open row, so a single-icon one always points down. How: This sets the presence-only attribute unless the nested span carries it instead.
+
+					type='button'
+
+					aria-label='Collapse'
+
+					onClick={ onChvCliFun }
+				>{ /* What: Row Chevron Button Element. Why: This is the row's own real, separate close affordance (see the row-editing div's own comment above for why it can't be the button itself). How: This calls onChvCliFun, which keeps the row and closes it. */ }
+
+
+					{ chvNesBoo ? ( // What: Nested Chevron Check. Why: A nested chevron turns its own span around the icon, while the single-icon one is turned by its button. How: This renders the rotating span when chvNesBoo is true, otherwise the bare icon.
+
+
+						<span
+							className={ claObj.chvDisSpa }
+
+							data-chevron-open-active // What: Chevron Open Active Attribute. Why: This chevron only renders on an open row, so it always points down. How: This sets the presence-only attribute unconditionally.
+						>{ /* What: Chevron Disclosure Span Element. Why: The disclosure's own open/closed state needs a visible directional indicator. How: This wraps the chevron icon, rotated via its own data-chevron-open-active. */ }
+
+
+							<IcoSvgCom
+								icoNamStr='chvEle'
+								sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
+							/>{ /* What: Icon SVG Component. Why: The chevron span needs its own recognizable directional glyph. How: This renders the 'chvEle' icon at a fixed size. */ }
+
+
+						</span>
+
+
+					) : (
+
+
+						<IcoSvgCom
+							className={ claObj.rowChvSvg }
+
+							icoNamStr='chvEle'
+							sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
+						/> // What: Icon SVG Component. Why: A chevron glyph gives the open row a recognizable close affordance. How: This renders the 'chvEle' icon at the bas rhythm step.
+
+
+					) }
+
+
+				</button>
+
+
+			</div>
+
+
+		);
+
+
+	}
+
+
+
+	return (
+
+
+		<button
+			ref={ butRef }
+
+			className={ claObj.lisRowBut }
+
+			data-element-name-hook='lisRowBut'
+
+			type='button'
+
+			aria-expanded={ ariExpBoo }
+
+			onClick={ onRowCliFun }
+		>{ /* What: List Row Button Element. Why: A closed row is a plain clickable control that opens its own editor. How: This calls onRowCliFun when pressed. Its data-element-name-hook is read by the tours, help mode, and the test suites. */ }
+
+
+			{ icoEle }
+
+
+			<span className={ claObj.rowMaiSpa }>{ /* What: Row Main Span Element. Why: The name and its own summary line belong together. How: This wraps the name and summary spans below. */ }
+
+
+				<span
+					className={ claObj.rowNamSpa }
+
+					data-element-name-hook='rowNamSpa'
+				>{ namStr }</span>{ /* What: Row Name Span Element. Why: Every row needs its own visible name. How: This renders namStr. Its data-element-name-hook is read by help mode. */ }
+
+				<span className={ claObj.rowSumSpa }>{ sumEle }</span>{ /* What: Row Summary Span Element. Why: The closed row's summary line says what the row holds. How: This renders sumEle. */ }
+
+
+			</span>
+
+
+
+			{ chvNesBoo ? ( // What: Nested Chevron Check. Why: A nested chevron turns its own span inside the row's fixed-width slot, while the single-icon one is one span. How: This renders the slot with the rotating span when chvNesBoo is true, otherwise the single span.
+
+
+				<span className={ claObj.rowChvSpa }>{ /* What: Row Chevron Span Element. Why: The row's chevron needs its own fixed-width slot at the row's end. How: This wraps the rotating chevron span. */ }
+
+
+					<span
+						className={ claObj.chvDisSpa }
+
+						data-chevron-open-active={ ariExpBoo || undefined } // What: Chevron Open Active Attribute. Why: An open disclosure points its chevron down. How: This sets the presence-only attribute while ariExpBoo is true.
+					>{ /* What: Chevron Disclosure Span Element. Why: The closed row's own open/closed state needs a visible directional indicator. How: This rotates via data-chevron-open-active and renders the shared chevron icon. */ }
+
+
+						<IcoSvgCom
+							icoNamStr='chvEle'
+							sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
+						/>{ /* What: Icon SVG Component. Why: The chevron span needs its own recognizable directional glyph. How: This renders the 'chvEle' icon at a fixed size. */ }
+
+
+					</span>
+
+
+				</span>
+
+
+			) : (
+
+
+				<span
+					className={` ${ claObj.rowChvSpa }   ${ claObj.chvDisSpa } `}
+
+					aria-hidden='true'
+				>{ /* What: Row Chevron Span Element. Why: A closed row shows a decorative chevron at its end, since the whole row is already the real toggle. How: This is hidden from screen readers and wraps the chevron icon. It also carries chvDisSpa, the shared disclosure chevron look. */ }
+
+
+					<IcoSvgCom
+						className={ chvSvgBoo ? claObj.chvDisSvg : undefined } // What: Chevron Icon Class. Why: Only some lists' icons take the chevron icon class. How: This sets chvDisSvg while chvSvgBoo is true.
+
+						icoNamStr='chvEle'
+						sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
+					/>{ /* What: Icon SVG Component. Why: The chevron span needs its own recognizable directional glyph. How: This renders the 'chvEle' icon at the bas rhythm step. */ }
+
+
+				</span>
+
+
+			) }
+
+
+		</button>
+
+
+	);
+
+
+}
+
+// #endregion RowHeaCom
+
 // #endregion Components
 
 
 
 // #region Exports
 
-export { CatHeaCom, CatTogCom, RowAddCom }; // What: Named Exports. Why: These are this file's public parts. How: This exports each by name.
+export { CatHeaCom, CatTogCom, RowAddCom, RowHeaCom }; // What: Named Exports. Why: These are this file's public parts. How: This exports each by name.
 
 // #endregion Exports
 

@@ -17,13 +17,13 @@ import { conDraFun    } from '../../ui/conditional-controls.tsx';   // What: Con
 import { durMilFun    } from '../../utils/rhythm.ts';               // What: Duration Millisecond Function. Why: Timers that wait on a CSS animation must end with it. How: This returns a duration step's length in milliseconds, matching the stylesheet's own --dur-* tokens.
 import { EdiFooCom    } from '../../ui/editor-footer.tsx';          // What: Editor Footer Component. Why: The conditional editor's "Delete"/"Cancel"/"Save" row and its delete confirm are the shared footer. How: This is rendered once inside ConEdiCom.
 import { firTarFun    } from '../../ui/focus-handoff.ts';           // What: First Target Function. Why: A removed row must name the next row's button, then the add button, as one lookup. How: This is called inside focNexFun.
-import { IcoSvgCom    } from '../../ui/icon.tsx';                   // What: Icon SVG Component. Why: The chevrons and the add control need recognizable glyphs. How: This is rendered throughout ConManCom below.
 import { norConFun    } from '../../core/pickers.ts';               // What: Normalize Conditional Function. Why: A newly-typed conditional name needs the same tidy-casing rule pickers themselves already use. How: This is called on ConManCom's own in-progress draft name.
 import { ONB_CHE_OBJ  } from '../../state/onboarding-checklist.ts'; // What: Onboarding Checklist Object. Why: Adding a conditional must stay disabled while the Welcome Tour's own checklist is still in progress. How: This is checked via tutProFun in ConManCom.
 import { PIC_NAM_OBJ  } from '../../core/pickers.ts';               // What: Pickers Namespace Object. Why: A conditional's sortable Range falls back to the shared full-charge ceiling and default drift band. How: This reads PIC_NAM_OBJ.THR_VAL_NUM and DEF_EAS_OBJ in conRanFun.
 import { ranIdeFun    } from '../../utils/random-id.ts';            // What: Random Identifier Function. Why: A brand-new conditional draft needs its own ID at once. How: This mints a 'cnd_' ID.
 import { redMotFun    } from '../../utils/motion.ts';               // What: Reduced Motion Function. Why: A user who prefers reduced motion should see this section's row close, save, delete, and scroll steps happen at once. How: This is checked at the start of each of those steps in ConManCom.
 import { RowAddCom    } from './section-parts.tsx';                 // What: Row Add Component. Why: Every list opens with the same add row. How: This is rendered above the list.
+import { RowHeaCom    } from './section-parts.tsx';                 // What: Row Header Component. Why: Each list row's header swaps between a live name input and a toggle button, shared by every Data tab list. How: This is rendered once per row.
 import { SED_NAM_OBJ  } from '../../state/seed.ts';                 // What: Seed Namespace Object. Why: Each conditional mode's own label comes from this shared catalog. How: This is read (MOD_DEF_OBJ) in ConManCom for each row's type label.
 import { sorEntFun    } from './list-sorting.ts';                   // What: Sort Entries Function. Why: The conditional list shares the app's own sort-key vocabulary. How: This is called once per comparison inside ConManCom's own sort.
 import { SorSelCom    } from './sort-select.tsx';                   // What: Sort Select Component. Why: The conditional list needs the same sort control every other list uses. How: This is rendered in ConManCom's body with CIS_OPT_ARR as its options.
@@ -938,169 +938,45 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 							>{ /* What: List Item Div Element. Why: Every conditional needs its own collapsible row wrapper. How: This marks itself with data-row-edit-active while isaOpeBoo is true, and captures opeRowRef only while it's the open row. Its data-element-name-hook is read by the tours, help mode, and the test suites. */ }
 
 
-								{ isaOpeBoo && conDraObj ? ( // What: Editing Check. Why: The open row swaps its own header for a live name input, since a real button can't legally contain that input (interactive-in-interactive) and would otherwise lose its own accessible name. How: This renders the editing header while isaOpeBoo is true and a draft exists, otherwise the normal clickable row.
+								<RowHeaCom
+									butRef={ trgMapObj.setFun( conCurObj.id ) }
+									chvNesBoo
+									claObj={ cssModObj }
+									edtBoo={ isaOpeBoo && !!conDraObj }
+									focInpRef={ focInpRef }
+									inpMaxNum={ 40 }
+									inpPlaStr='Skip on rainy days'
+									namStr={ conCurObj.name }
+									selNewFun={ () => isaPenBoo } // What: Select New Function. Why: A brand-new conditional opens with a default name that typing should replace outright, while an existing one's name is edited in place. How: This is true only for the pending new conditional, read when the input first takes focus.
+									sumEle={ <>{ /* What: Summary Element. Why: The closed row's own summary needs mode, usage count, and active state in one line. How: This joins the mode label, the picker count, and an inactive suffix when applicable. */ }
 
 
-									<div
-										className={ cssModObj.lisRowDiv }
+										{ ( SED_NAM_OBJ.MOD_DEF_OBJ[ conCurObj.mode ] || {} ).labStr || conCurObj.mode }{ /* What: Mode Label Expression. Why: The summary leads with the conditional's mode. How: This renders the mode's label, falling back to its raw ID. */ }
+										{ ' ' }<span aria-hidden='true'>·</span>{ ' ' }{ picCouNum } { picCouNum === 1 ? 'picker' : 'pickers' }{ /* What: Usage Count Expression. Why: The summary says how many pickers use this conditional, behind a dot the row button's name leaves out. How: This renders a hidden dot and picCouNum with a singular or plural noun. */ }
+										{ conCurObj.active === false ? <>{ ' ' }<span aria-hidden='true'>·</span> inactive</> : '' }{ /* What: Inactive Flag Expression. Why: An inactive conditional says so in its summary, behind a dot the row button's name leaves out. How: This appends a hidden dot and "inactive" only when active is false. */ }
 
-										data-element-name-hook='lisRowDiv'
-									>{ /* What: List Row Div Element. Why: The name input and its own chevron button need their own row. How: This wraps the rowMaiSpa span and the chevron button below. Its data-element-name-hook is read by the tours and help mode. */ }
 
+									</> }
+									valStr={ conDraObj?.name ?? '' } // What: Value. Why: The open row's name lives in its draft. How: This shows the draft's name, or nothing while no draft exists.
 
-										<span className={ cssModObj.rowMaiSpa }>{ /* What: Row Main Span Element. Why: The name input needs its own wrapper matching the closed row's own layout. How: This wraps the input below. */ }
+									ariDesStr={ `conNamErr--${ conCurObj.id }` }
+									ariExpBoo={ isaOpeBoo }
+									ariInvBoo={ !!namErrStr }
+									ariLabStr='Conditional name'
 
+									onChvCliFun={ () => { reqFocFun( trgMapObj.getFun( conCurObj.id ) ); keeCloFun(); } } // What: Collapse Click. Why: The chevron button is replaced by the closed row's button, so focus must move there instead of falling to the page. How: This asks for focus on that row button, then keeps and closes the row.
+									onNamBluFun={ () => { if ( tidNamStr ) setConDraObj( { ...conDraObj, name : tidNamStr } ); } } // What: On Blur Function. Why: The typed name should settle into its tidy casing once the person leaves the field. How: This replaces the draft name with tidNamStr only when tidNamStr is not empty.
+									onNamChaFun={ ( namValStr ) => setConDraObj( { ...conDraObj, name : namValStr } ) }
+									onRowCliFun={ () => { // What: On Click Handler. Why: A row click toggles its own editor open or closed. How: This calls cloEdiFun when the row is open, otherwise opeEdiFun.
 
-											<input
-												ref={ ( inpCurEle ) => { // What: Focus Reference Callback. Why: The input should focus once when it mounts, without the page jumping. How: This focuses a newly attached input with preventScroll and remembers it in focInpRef so re-renders don't refocus it.
 
+										if ( isaOpeBoo ) cloEdiFun(); // What: Close Branch. Why: An already-open row's own click should collapse it back down. How: This calls cloEdiFun.
 
-													if ( inpCurEle && focInpRef.current !== inpCurEle ) { // What: New Input Guard. Why: Only a freshly attached input should take focus. How: This skips null detaches and the input already focused before.
+										else opeEdiFun( conCurObj ); // What: Open Branch. Why: A closed row's own click should expand its editor. How: This calls opeEdiFun with conCurObj.
 
 
-														inpCurEle.focus( { preventScroll : true } ); // What: Focus Call. Why: The user can type the name right away. How: This focuses inpCurEle without scrolling the page.
-
-
-														if ( isaPenBoo ) inpCurEle.select(); // What: New Conditional Select Check. Why: A brand-new conditional opens with a default name that typing should replace outright, while an existing one's name is edited in place. How: This selects the whole name only for the pending new conditional.
-
-
-
-														focInpRef.current = inpCurEle; // What: Focused Input Record. Why: A later re-render must not steal focus back. How: This stores inpCurEle in focInpRef.
-
-
-													}
-
-
-												} }
-
-												className={ cssModObj.rowNamInp }
-
-												data-element-name-hook='rowNamInp'
-
-												maxLength={ 40 }
-												placeholder='Skip on rainy days'
-												type='text'
-												value={ conDraObj.name }
-
-												aria-describedby={ `conNamErr--${ conCurObj.id }` }
-												aria-invalid={ !!namErrStr }
-												aria-label='Conditional name'
-
-												onBlur={ () => { if ( tidNamStr ) setConDraObj( { ...conDraObj, name : tidNamStr } ); } } // What: On Blur Function. Why: The typed name should settle into its tidy casing once the person leaves the field. How: This replaces the draft name with tidNamStr only when tidNamStr is not empty.
-												onChange={ ( chaEveObj ) => setConDraObj( { ...conDraObj, name : chaEveObj.target.value } ) }
-												onKeyDown={ ( keyEveObj ) => { if ( keyEveObj.key === 'Enter' ) keyEveObj.currentTarget.blur(); } } // What: On Key Down Function. Why: Enter should finish the name edit the way leaving the field does. How: This blurs the input only when the key is Enter.
-											/>{ /* What: Row Name Input Element. Why: A conditional's own name is edited live, right in the row header. How: This writes every keystroke into the draft, and tidies the name on blur. Its data-element-name-hook is read by the tours, help mode, and the test suites. */ }
-
-
-										</span>
-
-
-
-										<button
-											className={ cssModObj.rowChvBut }
-
-											type='button'
-
-											aria-label='Collapse'
-
-											onClick={ () => { reqFocFun( trgMapObj.getFun( conCurObj.id ) ); keeCloFun(); } } // What: Collapse Click. Why: The chevron button is replaced by the closed row's button, so focus must move there instead of falling to the page. How: This asks for focus on that row button, then keeps and closes the row.
-										>{ /* What: Row Chevron Button Element. Why: The chevron is its own real button (not a decoration) since the row itself can no longer be one while editing. How: This calls keeCloFun, which commits the draft unless its name is invalid. */ }
-
-
-											<span
-												className={ cssModObj.chvDisSpa }
-
-												data-chevron-open-active // What: Chevron Open Active Attribute. Why: This chevron only renders on an open row, so it always points down. How: This sets the presence-only attribute unconditionally.
-											>{ /* What: Chevron Disclosure Span Element. Why: The disclosure's own open/closed state needs a visible directional indicator. How: This wraps the chevron icon, rotated via its own data-chevron-open-active. */ }
-
-
-												<IcoSvgCom
-													icoNamStr='chvEle'
-													sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
-												/>{ /* What: Icon SVG Component. Why: The chevron span needs its own recognizable directional glyph. How: This renders the 'chvEle' icon at a fixed size. */ }
-
-
-											</span>
-
-
-										</button>
-
-
-									</div>
-
-
-								) : ( // What: Normal Row Branch. Why: A closed row just needs the plain clickable header instead. How: This renders the else branch, taken while isaOpeBoo is false or conDraObj is missing.
-
-
-									<button
-										ref={ trgMapObj.setFun( conCurObj.id ) }
-
-										className={ cssModObj.lisRowBut }
-
-										data-element-name-hook='lisRowBut'
-
-										type='button'
-
-										aria-expanded={ isaOpeBoo }
-
-										onClick={ () => { // What: On Click Handler. Why: A row click toggles its own editor open or closed. How: This calls cloEdiFun when the row is open, otherwise opeEdiFun.
-
-
-											if ( isaOpeBoo ) cloEdiFun(); // What: Close Branch. Why: An already-open row's own click should collapse it back down. How: This calls cloEdiFun.
-
-											else opeEdiFun( conCurObj ); // What: Open Branch. Why: A closed row's own click should expand its editor. How: This calls opeEdiFun with conCurObj.
-
-
-										} }
-									>{ /* What: List Row Button Element. Why: A closed row is a plain clickable control that opens (or closes) its own editor. How: This toggles between opeEdiFun and cloEdiFun based on isaOpeBoo. Its data-element-name-hook is read by the tours, help mode, and the test suites. */ }
-
-
-										<span className={ cssModObj.rowMaiSpa }>{ /* What: Row Main Span Element. Why: The name and its own summary line belong together. How: This wraps the name and summary spans below. */ }
-
-
-											<span
-												className={ cssModObj.rowNamSpa }
-
-												data-element-name-hook='rowNamSpa'
-											>{ conCurObj.name }</span>{ /* What: Row Name Span Element. Why: Every row needs its own visible name. How: This renders conCurObj's own name. Its data-element-name-hook is read by help mode. */ }
-
-											<span className={ cssModObj.rowSumSpa }>{ /* What: Row Summary Span Element. Why: The closed row's own summary needs mode, usage count, and active state in one line. How: This joins the mode label, the picker count, and an inactive suffix when applicable. */ }
-												{ ( SED_NAM_OBJ.MOD_DEF_OBJ[ conCurObj.mode ] || {} ).labStr || conCurObj.mode }{ /* What: Mode Label Expression. Why: The summary leads with the conditional's mode. How: This renders the mode's label, falling back to its raw ID. */ }
-												{ ' ' }<span aria-hidden='true'>·</span>{ ' ' }{ picCouNum } { picCouNum === 1 ? 'picker' : 'pickers' }{ /* What: Usage Count Expression. Why: The summary says how many pickers use this conditional, behind a dot the row button's name leaves out. How: This renders a hidden dot and picCouNum with a singular or plural noun. */ }
-												{ conCurObj.active === false ? <>{ ' ' }<span aria-hidden='true'>·</span> inactive</> : '' }{ /* What: Inactive Flag Expression. Why: An inactive conditional says so in its summary, behind a dot the row button's name leaves out. How: This appends a hidden dot and "inactive" only when active is false. */ }
-											</span>
-
-
-										</span>
-
-
-
-										<span className={ cssModObj.rowChvSpa }>{ /* What: Row Chevron Span Element. Why: The row's chevron needs its own fixed-width slot at the row's end. How: This wraps the rotating chevron span. */ }
-
-
-											<span
-												className={ cssModObj.chvDisSpa }
-
-												data-chevron-open-active={ isaOpeBoo || undefined } // What: Chevron Open Active Attribute. Why: An open disclosure points its chevron down. How: This sets the presence-only attribute while isaOpeBoo is true.
-											>{ /* What: Chevron Disclosure Span Element. Why: The closed row's own open/closed state needs a visible directional indicator. How: This rotates via data-chevron-open-active and renders the shared chevron icon. */ }
-
-
-												<IcoSvgCom
-													icoNamStr='chvEle'
-													sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
-												/>{ /* What: Icon SVG Component. Why: The chevron span needs its own recognizable directional glyph. How: This renders the 'chvEle' icon at a fixed size. */ }
-
-
-											</span>
-
-
-										</span>
-
-
-									</button>
-
-
-								) }
+									} }
+								/>{ /* What: Row Header Component. Why: Every conditional needs its own header that swaps between a live name input and a plain toggle button. How: This renders the shared RowHeaCom with this list's own classes, hooks, and handlers, so the header looks and behaves the same in every Data tab list. */ }
 
 
 

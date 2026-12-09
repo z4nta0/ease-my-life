@@ -21,6 +21,7 @@ import { IcoSvgCom    } from '../../ui/icon.tsx';                   // What: Ico
 import { ONB_CHE_OBJ  } from '../../state/onboarding-checklist.ts'; // What: Onboarding Checklist Object. Why: Adding a reminder must stay disabled while any onboarding tutorial is still in progress. How: This is read via its own tutProFun helper in RemManCom.
 import { redMotFun    } from '../../utils/motion.ts';               // What: Reduced Motion Function. Why: A user who prefers reduced motion should get an instant close or remove instead of a timed animation. How: This is checked before the smooth scroll and before the delayed remove in RemManCom.
 import { RowAddCom    } from './section-parts.tsx';                 // What: Row Add Component. Why: Every list opens with the same add row. How: This is rendered above the list.
+import { RowHeaCom    } from './section-parts.tsx';                 // What: Row Header Component. Why: Each list row's header swaps between a live name input and a toggle button, shared by every Data tab list. How: This is rendered once per row.
 import { SchEdiCom    } from '../../ui/schedule-editor.tsx';        // What: Schedule Editor Component. Why: A reminder's own repeat and schedule fields are edited with one shared editor. How: This is rendered in each reminder row's editor, a new reminder's included.
 import { sorEntFun    } from './list-sorting.ts';                   // What: Sort Entries Function. Why: The Data tab's reminder list needs the exact same sort vocabulary as the rest of the Data tab. How: This is called once per comparison inside RemManCom's own sorTasArr sort.
 import { SorSelCom    } from './sort-select.tsx';                   // What: Sort Select Component. Why: The Data tab's reminder Items list needs the same sort control as the other Data tab lists. How: This is rendered in RemManCom, driven by ITE_SOR_ARR.
@@ -1089,158 +1090,34 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 											>{ /* What: List Item Div Element. Why: This is one reminder's own full-bleed row, holding either its plain summary or its live name input, plus its own expanding editor below. How: This renders one of the 2 header branches below, then the shared editor ColDisCom. It also carries the lisIteDivInsert modifier class while its row is newly added or its editor has just closed. Its data-element-name-hook is read by the tours, help mode, and the test suites. */ }
 
 
-												{ carOpeBoo ? ( // What: Row Editing Check. Why: The row's own header swaps between a live-editable div and a plain clickable button depending on whether it's open. How: This renders the editing div while carOpeBoo is true, the plain toggle button otherwise.
+												<RowHeaCom
+													butRef={ trgMapObj.setFun( curTasObj.id ) }
+													claObj={ cssModObj }
+													edtBoo={ carOpeBoo }
+													focInpRef={ focInpRef }
+													icoEle={ <RowIcoCom isaOncBoo={ isaOncBoo } /> } // What: Icon Element. Why: A reminder row shows its type icon in both header states. How: This renders RowIcoCom, a pin while isaOncBoo is true and a calendar otherwise.
+													inpMaxNum={ 60 }
+													inpPlaStr='Take out the trash'
+													namStr={ curTasObj.name }
+													selNewFun={ () => newAddRef.current === curTasObj.id } // What: Select New Function. Why: A brand-new reminder opens with a default name that typing should replace outright, while an existing one's name is edited in place. How: This is true only for the new reminder, read when the input first takes focus.
+													sumEle={ TAS_NAM_OBJ.sumTasFun( curTasObj ).split( ' · ' ).map( ( sumParStr, sumIndNum ) => <React.Fragment key={ sumIndNum }>{ sumIndNum > 0 && <>{ ' ' }<span aria-hidden='true'>·</span>{ ' ' }</> }{ sumParStr }</React.Fragment> ) } // What: Summary Element. Why: This is the row's own secondary, schedule-summary text, whose middle dots would otherwise be read aloud in the row button's name. How: This splits TAS_NAM_OBJ.sumTasFun's summary at its dots and renders each part with a hidden dot between them.
+													valStr={ draTasObj && draTasObj.id === curTasObj.id ? draTasObj.name : curTasObj.name } // What: Value. Why: The open row's name lives in its draft until the row is kept. How: This shows the draft's name when the draft belongs to this reminder, else the reminder's own.
 
+													ariExpBoo={ carOpeBoo }
+													ariLabStr='Reminder name'
 
-													<div
-														className={ cssModObj.lisRowDiv }
+													onChvCliFun={ () => { reqFocFun( trgMapObj.getFun( curTasObj.id ) ); keeCloFun( curTasObj.id ); } } // What: Collapse Click. Why: The chevron button is replaced by the closed row's button, so focus must move there instead of falling to the page. How: This asks for focus on that row button, then keeps and closes the row.
+													onNamChaFun={ ( namValStr ) => patDraFun( { name : namValStr } ) }
+													onRowCliFun={ () => { // What: Row Open Click. Why: Opening this row closes whichever row was open, and closing keeps its edits. How: This keeps the open draft, then opens this row.
 
-														data-element-name-hook='lisRowDiv'
-													>{ /* What: List Row Div Element. Why: While editing, this is a plain div rather than a button, since a button can't legally contain the input below it (interactive-in-interactive). How: This renders the type icon, the live name input, and a real, separate collapse-chevron button. Its data-element-name-hook is read by the tours and help mode. */ }
 
+														keeTasFun(); // What: Keep Task Call. Why: The row giving way keeps its edits. How: This calls keeTasFun, which does nothing when no row is open.
 
-														<RowIcoCom isaOncBoo={ isaOncBoo } />{ /* What: Row Icon Component. Why: The type icon needs its own wrapper for styling. How: This renders a pin while isaOncBoo is true, a calendar otherwise. */ }
+														setOpeIdeStr( curTasObj.id ); // What: Open Row Set Call. Why: This row's own editor opens. How: This sets opeIdeStr to this reminder's ID.
 
 
-
-														<span className={ cssModObj.rowMaiSpa }>{ /* What: Row Main Span Element. Why: The live name input needs its own wrapper matching the closed row's own layout. How: This wraps the single input below. */ }
-
-
-															<input
-																ref={ ( inpCurEle ) => { // What: Focus Ref Callback. Why: The input should focus once when it mounts, without the browser's own focus scroll fighting the smooth scroll above. How: This focuses a newly attached input with preventScroll and remembers it.
-
-
-																	if ( inpCurEle && focInpRef.current !== inpCurEle ) { // What: New Input Guard. Why: Re-renders call this ref again, but focus should only happen once per input. How: This runs only for a real node not already focused.
-
-
-																		inpCurEle.focus( { preventScroll : true } ); // What: Quiet Focus Call. Why: A brand-new reminder's own smooth scroll brings it into view, so the focus itself must not scroll. How: This focuses without scrolling.
-
-
-																		if ( newAddRef.current === curTasObj.id ) inpCurEle.select(); // What: New Reminder Select Check. Why: A brand-new reminder opens with a default name that typing should replace outright, while an existing one's name is edited in place. How: This selects the whole name only for the new reminder.
-
-
-
-																		focInpRef.current = inpCurEle; // What: Focused Input Mark. Why: The guard above must skip this node next time. How: This stores it in focInpRef.
-
-
-																	}
-
-
-																} }
-
-																className={ cssModObj.rowNamInp }
-
-																data-element-name-hook='rowNamInp'
-
-																maxLength={ 60 }
-																placeholder='Take out the trash'
-																type='text'
-																value={ draTasObj && draTasObj.id === curTasObj.id ? draTasObj.name : curTasObj.name } // What: Value. Why: The open row's name lives in its draft until the row is kept. How: This shows the draft's name when the draft belongs to this reminder, else the reminder's own.
-
-																aria-label='Reminder name'
-
-																onChange={ ( chaEveObj ) => patDraFun( { name : chaEveObj.target.value } ) }
-																onKeyDown={ ( keyEveObj ) => { if ( keyEveObj.key === 'Enter' ) keyEveObj.currentTarget.blur(); } } // What: Enter Blur Shortcut. Why: Pressing Enter should finish typing the name. How: This blurs the input on Enter, leaving the name in the draft until the row is kept.
-															/>{ /* What: Row Name Input Element. Why: This is the row's own live-editable name field while carOpeBoo. How: This writes every keystroke into the row's draft, trimmed when the draft is kept. Its data-element-name-hook is read by the tours, help mode, and the test suites. */ }
-
-
-														</span>
-
-
-
-														<button
-															className={` ${ cssModObj.rowChvBut }   ${ cssModObj.chvDisBut } `}
-
-															data-chevron-open-active // What: Chevron Open Active Attribute. Why: This chevron only renders on an open row, so it always points down. How: This sets the presence-only attribute unconditionally.
-
-															type='button'
-
-															aria-label='Collapse'
-
-															onClick={ () => { reqFocFun( trgMapObj.getFun( curTasObj.id ) ); keeCloFun( curTasObj.id ); } } // What: Collapse Click. Why: The chevron button is replaced by the closed row's button, so focus must move there instead of falling to the page. How: This asks for focus on that row button, then keeps and closes the row.
-														>{ /* What: Row Chevron Button Element. Why: This is the row's own real, separate close affordance (see the row-editing div's own comment above for why it can't be the button itself). How: This calls keeCloFun, which marks the editor kept before closing it. It also carries chvDisBut, the shared disclosure chevron look. */ }
-
-
-															<IcoSvgCom
-																className={ cssModObj.rowChvSvg }
-
-																icoNamStr='chvEle'
-																sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
-															/>{ /* What: Icon SVG Component. Why: A chevron glyph gives this row's own open editor a recognizable close affordance. How: This renders the 'chvEle' icon at the bas rhythm step. */ }
-
-
-														</button>
-
-
-													</div>
-
-
-												) : ( // What: Row Toggle Branch. Why: A closed row just needs its own plain clickable toggle button instead. How: This renders the else branch, taken while carOpeBoo is false.
-
-
-													<button
-														ref={ trgMapObj.setFun( curTasObj.id ) }
-
-														className={ cssModObj.lisRowBut }
-
-														data-element-name-hook='lisRowBut'
-
-														type='button'
-
-														aria-expanded={ carOpeBoo }
-
-														onClick={ () => { // What: Row Open Click. Why: Opening this row closes whichever row was open, and closing keeps its edits. How: This keeps the open draft, then opens this row.
-
-
-															keeTasFun(); // What: Keep Task Call. Why: The row giving way keeps its edits. How: This calls keeTasFun, which does nothing when no row is open.
-
-															setOpeIdeStr( curTasObj.id ); // What: Open Row Set Call. Why: This row's own editor opens. How: This sets opeIdeStr to this reminder's ID.
-
-
-														} }
-													>{ /* What: List Row Button Element. Why: The plain, non-editing state is itself the clickable control that opens the editor. How: This keeps any other open row's edits, then opens this one. Its data-element-name-hook is read by the tours, help mode, and the test suites. */ }
-
-
-														<RowIcoCom isaOncBoo={ isaOncBoo } />{ /* What: Row Icon Component. Why: The type icon needs its own wrapper for styling. How: This renders a pin while isaOncBoo is true, a calendar otherwise. */ }
-
-
-
-														<span className={ cssModObj.rowMaiSpa }>{ /* What: Row Main Span Element. Why: The name and schedule summary read together as one unit, matching the editing state's own layout. How: This wraps both spans below. */ }
-
-
-															<span
-																className={ cssModObj.rowNamSpa }
-
-																data-element-name-hook='rowNamSpa'
-															>{ curTasObj.name }</span>{ /* What: Row Name Span Element. Why: This is the row's own primary text. How: This renders curTasObj's own name. Its data-element-name-hook is read by help mode. */ }
-
-															<span className={ cssModObj.rowSumSpa }>{ TAS_NAM_OBJ.sumTasFun( curTasObj ).split( ' · ' ).map( ( sumParStr, sumIndNum ) => <React.Fragment key={ sumIndNum }>{ sumIndNum > 0 && <>{ ' ' }<span aria-hidden='true'>·</span>{ ' ' }</> }{ sumParStr }</React.Fragment> ) }</span>{ /* What: Row Summary Span Element. Why: This is the row's own secondary, schedule-summary text, whose middle dots would otherwise be read aloud in the row button's name. How: This splits TAS_NAM_OBJ.sumTasFun's summary at its dots and renders each part with a hidden dot between them. */ }
-
-
-														</span>
-
-
-
-														<span
-															className={` ${ cssModObj.rowChvSpa }   ${ cssModObj.chvDisSpa } `}
-
-															aria-hidden='true'
-														>{ /* What: Row Chevron Span Element. Why: The plain state's own chevron is purely decorative (the whole row is already the real toggle), so it's a span rather than a separate button. How: This wraps the single IcoSvgCom below, hidden from screen readers. It also carries chvDisSpa, the shared disclosure chevron look. */ }
-
-
-															<IcoSvgCom
-																icoNamStr='chvEle'
-																sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
-															/>{ /* What: Icon SVG Component. Why: A chevron glyph gives this closed row's own real toggle a recognizable open affordance. How: This renders the 'chvEle' icon at the bas rhythm step. */ }
-
-
-														</span>
-
-
-													</button>
-
-
-												) }
+													} }
+												/>{ /* What: Row Header Component. Why: Every reminder needs its own header that swaps between a live name input and a plain toggle button. How: This renders the shared RowHeaCom with this list's own classes, hooks, and handlers, so the header looks and behaves the same in every Data tab list. */ }
 
 
 
