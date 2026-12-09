@@ -9,7 +9,7 @@ import React     from 'react';            // What: React. Why: This is the UI li
 
 import { APP_NAM_OBJ  } from './platform/appearance.ts';         // What: Appearance Namespace Object. Why: The root component resolves and applies the active palette through the appearance module's theme functions. How: This supplies the palette effect's theme and palette resolution and its palette application.
 import { BacFloCom    } from './ui/bg-flourish.tsx';             // What: Background Flourish Component. Why: The decorative background glyphs are rendered behind every non-Today tab. How: This is passed the shared maiInnDiv ref and the current tab ID.
-import { BRA_MAR_STR  } from './ui/brand-mark.ts';               // What: Brand Mark String. Why: The logo mark draws the brand glyph from this one path. How: This is the path data the glyph element's d attribute takes.
+import { BraMarCom    } from './ui/brand-mark-icon.tsx';         // What: Brand Mark Component. Why: The logo mark is drawn through this one shared component. How: This renders the logo mark SVG.
 import { durMilFun    } from './utils/rhythm.ts';                // What: Duration Millisecond Function. Why: Timers that wait on a CSS animation must end with it. How: This returns a duration step's length in milliseconds, matching the stylesheet's own --dur-* tokens.
 import { FeaTouCom    } from './onboarding/app-features.tsx';    // What: Feature Tour Component. Why: This drives the App Features tutorial overlay. How: This is rendered while actFeaStr holds a feature ID, passed the shared state/actions and a close handler.
 import { IcoSvgCom    } from './ui/icon.tsx';                    // What: Icon SVG Component. Why: Every tab button needs a recognizable glyph alongside its label. How: This is rendered inside TabBarCom with the name from each tab's own icoStr.
@@ -279,28 +279,7 @@ function TabBarCom ( { actIdeStr, className = '', onChange, onTogRaiFun, raiOpeB
 					<span className={ cssModObj.worMarSpa }>{ /* What: Wordmark Mark Span Element. Why: The wordmark shows the small logo mark beside the text. How: This wraps a simplified copy of the logo SVG. */ }
 
 
-						<svg
-							className={ cssModObj.worMarSvg }
-
-							fill='none'
-							viewBox='8 8 528 528'
-						>{ /* What: Wordmark Mark SVG Element. Why: This draws the small square logo mark that accompanies the wordmark text. How: This is a simplified copy of the tab headers' logo SVG, without the grid lines or clipped badge outline. */ }
-
-
-							<path
-								style={{
-									fill   : 'currentColor',
-									stroke : 'currentColor'
-								}}
-
-								d={ BRA_MAR_STR }
-								strokeLinecap='round'
-								strokeLinejoin='round'
-								strokeWidth='8'
-							/>{ /* What: Glyph Path Element. Why: This is the same squiggly brand glyph as the tab headers' logo mark. How: This draws the glyph directly, unclipped, since this simplified copy has no badge outline to stay inside of. */ }
-
-
-						</svg>
+						<BraMarCom claNamStr={ cssModObj.worMarSvg } />{ /* What: Brand Mark Component. Why: This draws the small logo mark that accompanies the wordmark text. How: This renders the shared logo mark in its simplified form, the glyph alone, without the grid lines or clipped badge outline. */ }
 
 
 					</span>

@@ -11,7 +11,7 @@ import { AccSecCom    } from './account-section.tsx';               // What: Acc
 import { annAftFun    } from '../../ui/announce.ts';                // What: Announce After Reload Function. Why: A reset reloads the page, so its announcement has to be left for the next launch. How: This is called once after the wipe, just before the reload.
 import { annStaFun    } from '../../ui/announce.ts';                // What: Announce Status Function. Why: Actions here, such as export, need to speak a transient status to screen readers once they finish. How: This is called after those actions complete, sometimes assertively so it is not dropped by a focus move.
 import { APP_VER_STR  } from '../../constants.ts';                  // What: App Version String. Why: The About section shows the real build version. How: This is rendered in the About section's version row.
-import { BRA_MAR_STR  } from '../../ui/brand-mark.ts';              // What: Brand Mark String. Why: The logo mark draws the brand glyph from this one path. How: This is the path data the glyph element's d attribute takes.
+import { BraMarCom    } from '../../ui/brand-mark-icon.tsx';        // What: Brand Mark Component. Why: The page header draws the logo mark through this one shared component. How: This renders the logo mark SVG.
 import { ButBasCom    } from '../../ui/button.tsx';                 // What: Button Base Component. Why: Actions in this tab, such as install, are triggered from this shared button component. How: This is rendered throughout the tab with varying kind/size/icon props.
 import { CarSurCom    } from '../../ui/card-surface.tsx';           // What: Card Surface Component. Why: A section's rows sit inside this shared bordered container. How: This wraps each group of rows in the sections below.
 import { CelPreCom    } from './previews.tsx';                      // What: Celebration Preview Component. Why: The completion-celebration style picker needs a live preview the user can play. How: This is rendered inside the "Completion celebration" card, driven by celStyStr/celTokNum.
@@ -1638,100 +1638,11 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 					>{ /* What: Brand Mark Button Element. Why: The logo doubles as a shortcut back to the Today tab, same as every other header. How: This calls onNavHomFun when clicked. Its data-element-name-hook is read by help mode. */ }
 
 
-						<svg
-							className={ cssModObj.braMarSvg }
-
-							fill='none'
-							viewBox='8 8 528 528'
-
-							aria-hidden='true'
-						>{ /* What: Brand Mark SVG Element. Why: This draws the small square "Ease My Life" logo mark. How: This is a fixed-viewBox icon composed of a clip definition, a grid, a rounded-square badge outline, and a clipped glyph path. */ }
-
-
-							<defs>{ /* What: Clip Defs Element. Why: An SVG clipPath can only be applied via a defined, referenced ID, not inline. How: This holds the one clipPath definition the glyph path below references. */ }
-
-
-								<clipPath
-									id={ bmcIdeStr }
-
-									clipPathUnits='userSpaceOnUse'
-								>{ /* What: Badge Clippath Element. Why: The glyph path's own curves slightly overshoot the rounded-square badge and need to be masked to it. How: This defines a rounded-square clip region, given a unique ID so it can be referenced via url(#...). */ }
-
-
-									<rect
-										height='512'
-										rx='75'
-										ry='75'
-										width='512'
-										x='16'
-										y='16'
-									/>{ /* What: Clip Rect Element. Why: The clip region itself needs a concrete shape to clip to. How: This draws the rounded-square shape that the clipPath above exposes for reference. */ }
-
-
-								</clipPath>
-
-
-							</defs>
-
-
-							<g
-								style={{
-									stroke      : 'var(--acc-tin-col)', // Accent Tint Color = oklch( 0.95 0.025 250 )
-									strokeWidth : 16
-								}}
-							>{ /* What: Grid Group Element. Why: Groups the 8 decorative background lines so they can share one stroke style instead of repeating it 8 times. How: This sets the shared stroke/strokeWidth once, applied to every child path below. */ }
-
-
-								<path d='M 528 112 L 16 112' />{ /* What: Grid Line Element. Why: This is one of the purely decorative graph-paper lines behind the logo mark. How: This draws one straight horizontal/vertical segment; its siblings below draw the rest of the grid. */ }
-
-								<path d='M 216 528 L 216 16' />{ /* What: Grid Line Element. Why: This is one of the purely decorative graph-paper lines behind the logo mark. How: This draws one straight horizontal/vertical segment; its siblings draw the rest of the grid. */ }
-
-								<path d='M 320 528 L 320 16' />{ /* What: Grid Line Element. Why: This is one of the purely decorative graph-paper lines behind the logo mark. How: This draws one straight horizontal/vertical segment; its siblings draw the rest of the grid. */ }
-
-								<path d='M 424 528 L 424 16' />{ /* What: Grid Line Element. Why: This is one of the purely decorative graph-paper lines behind the logo mark. How: This draws one straight horizontal/vertical segment; its siblings draw the rest of the grid. */ }
-
-								<path d='M 112 528 L 112 16' />{ /* What: Grid Line Element. Why: This is one of the purely decorative graph-paper lines behind the logo mark. How: This draws one straight horizontal/vertical segment; its siblings draw the rest of the grid. */ }
-
-								<path d='M 528 216 L 16 216' />{ /* What: Grid Line Element. Why: This is one of the purely decorative graph-paper lines behind the logo mark. How: This draws one straight horizontal/vertical segment; its siblings draw the rest of the grid. */ }
-
-								<path d='M 528 320 L 16 320' />{ /* What: Grid Line Element. Why: This is one of the purely decorative graph-paper lines behind the logo mark. How: This draws one straight horizontal/vertical segment; its siblings draw the rest of the grid. */ }
-
-								<path d='M 528 424 L 16 424' />{ /* What: Grid Line Element. Why: This is one of the purely decorative graph-paper lines behind the logo mark. How: This draws one straight horizontal/vertical segment, completing the grid. */ }
-
-
-							</g>
-
-							<rect
-								style={{
-									stroke         : 'currentColor',
-									strokeLinecap  : 'round',
-									strokeLinejoin : 'round',
-									strokeWidth    : 16
-								}}
-
-								height='512'
-								rx='75'
-								ry='75'
-								width='512'
-								x='16'
-								y='16'
-							/>{ /* What: Badge Rect Element. Why: The logo needs a visible rounded-square border/badge behind the glyph. How: This draws the same rounded-square shape as the clip rect above, but stroked and visible instead of hidden in defs. */ }
-
-							<path
-								style={{
-									fill   : 'currentColor',
-									stroke : 'currentColor'
-								}}
-
-								clipPath={ `url(#${ bmcIdeStr })` }
-								d={ BRA_MAR_STR }
-								strokeLinecap='round'
-								strokeLinejoin='round'
-								strokeWidth='8'
-							/>{ /* What: Glyph Path Element. Why: This is the actual squiggly "Ease My Life" brand glyph drawn inside the badge. How: This path is clipped to the rounded-square badge so its curves never spill outside it. */ }
-
-
-						</svg>
+						<BraMarCom
+							claNamStr={ cssModObj.braMarSvg }
+							cliIdeStr={ bmcIdeStr }
+							hidBoo
+						/>{ /* What: Brand Mark Component. Why: This draws the small square "Ease My Life" logo mark. How: This renders the shared logo mark with its own class and a clip ID no other page header uses, hidden from screen readers. */ }
 
 
 					</button>

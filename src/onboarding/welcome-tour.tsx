@@ -6,7 +6,7 @@
 import React from 'react'; // What: React. Why: WelTouCom calls React hooks through the React namespace. How: This is used directly (React.useState, for one) throughout WelTouCom below.
 
 
-import { BRA_MAR_STR } from '../ui/brand-mark.ts';              // What: Brand Mark String. Why: The logo mark draws the brand glyph from this one path. How: This is the path data the glyph element's d attribute takes.
+import { BraMarCom   } from '../ui/brand-mark-icon.tsx';        // What: Brand Mark Component. Why: The logo mark is drawn through this one shared component. How: This renders the logo mark SVG.
 import { emlTouObj   } from '../state/tour-bus.ts';             // What: Ease-My-Life Tour Object. Why: This is the shared observable tour bus other tabs read to react to the Welcome Tour without a context provider. How: This is written to via .set() in finTouFun below.
 import { GuiTouCom   } from './tour-runner.tsx';                // What: Guided Tour Component. Why: This is the generic spotlight-tour engine that actually drives the Welcome Tour once the intro modal is accepted. How: This is rendered while onbPhaStr is 'tour', passed this file's own step array and side effects.
 import { hydStaFun   } from '../state/onboarding-seed-data.ts'; // What: Hydrate Stats Function. Why: The precomputed sample history stores day-offsets, not real dates. How: This converts those offsets into real ISO dates relative to today inside the seeding effect below.
@@ -71,26 +71,7 @@ import type { StaAppTyp } from '../core/data-model.ts'; // What: State App Type.
 const BRA_ICO_ELE = ( // What: Brand Icon Element. Why: The intro modal's own icon never depends on props or state, so it is built once rather than on every render. How: This is passed as IntModCom's own icoTopEle prop below.
 
 
-	<svg
-		fill='none'
-		viewBox='8 8 528 528'
-	>{ /* What: Brand Mark SVG Element. Why: This is the frame the brand glyph is drawn in. How: This sizes its viewBox to the glyph path's own bounds and fills nothing itself. */ }
-
-
-		<path
-			style={{
-				fill   : 'currentColor',
-				stroke : 'currentColor'
-			}}
-
-			d={ BRA_MAR_STR }
-			strokeLinecap='round'
-			strokeLinejoin='round'
-			strokeWidth='8'
-		/>{ /* What: Brand Mark Path Element. Why: This draws the app's own brand glyph. How: This traces BRA_MAR_STR in the current text color. */ }
-
-
-	</svg>
+	<BraMarCom /> // What: Brand Mark Component. Why: This is the intro modal's own icon, the app's brand glyph. How: This renders the shared logo mark in its simplified form, the glyph alone, which traces the path in the current text color.
 
 
 );
