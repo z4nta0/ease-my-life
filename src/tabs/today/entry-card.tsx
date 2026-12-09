@@ -7,13 +7,12 @@ import cssModObj from './entry-card.module.css'; // What: CSS Module Object. Why
 import React     from 'react';                   // What: React. Why: EntCarCom is built directly on React's own APIs. How: This is used directly (React.Fragment) instead of importing individual named hooks.
 
 
-import { IcoSvgCom    } from '../../ui/icon.tsx';                   // What: Icon SVG Component. Why: The card's check, grip, and action buttons show small glyphs. How: This is rendered inside those controls.
-import { InfTipCom    } from '../../ui/info-tip.tsx';               // What: Info Tip Component. Why: Disabled actions and several card states need an inline explanation. How: This wraps those controls with their explanatory tips.
-import { ONB_CHE_OBJ  } from '../../state/onboarding-checklist.ts'; // What: Onboarding Checklist Object. Why: A tutorial card needs attention while no real picker exists yet. How: This is called via ONB_CHE_OBJ.reaPicFun.
-import { ONB_PCT_OBJ  } from '../../state/onboarding-seed-data.ts'; // What: Onboarding Picker-Card-Time Object. Why: A sample picker's tutorial card shows an estimated time. How: This is looked up by the card's picker ID.
-import { PIC_NAM_OBJ  } from '../../core/pickers.ts';               // What: Pickers Namespace Object. Why: An ease-up card's "Re-Roll" is only offered while another item is charged. How: This is called via PIC_NAM_OBJ.easEliFun to count the eligible items.
-import { undTarFun    } from '../../ui/focus-handoff.ts';           // What: Undo Target Function. Why: A cancelled tutorial card's own Cancel button unmounts, and focus must land on what takes its place. How: This is passed to the focus request when Cancel is pressed.
-import { useFocHanFun } from '../../ui/focus-handoff.ts';           // What: Use Focus Handoff Function. Why: A cancelled tutorial card's Cancel button takes its focus with it, and focus must land on a control that stays. How: This is called once in the card to get the request function.
+import { IcoSvgCom   } from '../../ui/icon.tsx';                   // What: Icon SVG Component. Why: The card's check, grip, and action buttons show small glyphs. How: This is rendered inside those controls.
+import { InfTipCom   } from '../../ui/info-tip.tsx';               // What: Info Tip Component. Why: Disabled actions and several card states need an inline explanation. How: This wraps those controls with their explanatory tips.
+import { ONB_CHE_OBJ } from '../../state/onboarding-checklist.ts'; // What: Onboarding Checklist Object. Why: A tutorial card needs attention while no real picker exists yet. How: This is called via ONB_CHE_OBJ.reaPicFun.
+import { ONB_PCT_OBJ } from '../../state/onboarding-seed-data.ts'; // What: Onboarding Picker-Card-Time Object. Why: A sample picker's tutorial card shows an estimated time. How: This is looked up by the card's picker ID.
+import { PIC_NAM_OBJ } from '../../core/pickers.ts';               // What: Pickers Namespace Object. Why: An ease-up card's "Re-Roll" is only offered while another item is charged. How: This is called via PIC_NAM_OBJ.easEliFun to count the eligible items.
+import { TutCarCom   } from './tutorial-card.tsx';                 // What: Tutorial Card Component. Why: A mini-tour launcher card renders through the shared tutorial card. How: This renders the card with this module's classes and the sample's own wording and handlers.
 
 
 import type { ActStoTyp } from '../../state/store.ts';     // What: Action Store Type. Why: The card changes state through the store's actions. How: This types EccProTyp's actStoObj.
@@ -373,10 +372,6 @@ type EccProTyp = { actStoObj : ActStoTyp, cheExiBoo : boolean, draNamStr? : stri
 function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediModBoo, entRcdObj, isaEdiBoo, isaRmvBoo, isaRolBoo, jusCheStr, onGriDowFun, onPlaTutFun, onRenIteFun, onRerEntFun, onSkiEntFun, onTogDonFun, onTogEdiFun, onUncTutFun, picRcdObj, staAppObj } : EccProTyp ) : React.JSX.Element | null {
 
 
-	const reqFocFun = useFocHanFun(); // What: Request Focus Function. Why: A cancelled tutorial card's Cancel button unmounts with its actions area, and focus must land on what takes its place. How: This is called by the Cancel button, naming the card's own undo check or the nearest control that stays.
-
-
-
 	const disTipStr = 'This action is disabled for this type of item.'; // What: Disabled Tip String. Why: Every disabled action icon on a day-off or charging row shares the exact same explanation. How: This is passed as the labTexStr of each of those rows' DisActCom actions below.
 
 
@@ -406,203 +401,25 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediModBoo, entRcdObj, is
 		const neeAttBoo = !tutDonBoo && ONB_CHE_OBJ.reaPicFun( staAppObj ) === 0; // What: Needs Attention Boolean. Why: A tutorial card should ask for attention while no real picker exists yet. How: This is true only while this card is unresolved and no real picker exists yet.
 
 
-		const onRowCliFun = ( cliEveObj : React.MouseEvent ) => { // What: On Row Click Function. Why: Clicking anywhere on the card (other than its own actions area) should start or un-resolve this sample's own mini-tour. How: This checks for a click inside the actions area first, then dispatches to onUncTutFun or onPlaTutFun based on tutDonBoo.
-
-
-			if ( ( cliEveObj.target as Element ).closest( '[data-element-name-hook~="carActDiv"]' ) ) return; // What: Actions Area Guard. Why: A click on the card's own action buttons is handled by those buttons, not the row. How: This bails out when the click landed inside carActDiv. // What: Type Assertion Note. Why: An event's target is typed as a plain EventTarget. How: It's read as an element here, since a click on a card always lands on one.
-
-
-
-			if ( tutDonBoo ) onUncTutFun( picRcdObj.id ); // What: Done Dispatch Branch. Why: A finished tutorial card's row click un-resolves it. How: This calls onUncTutFun with the picker's own ID.
-
-			else onPlaTutFun( 'picker', picRcdObj.id ); // What: Not-Done Dispatch Branch. Why: An unfinished tutorial card's row click starts its mini-tour. How: This calls onPlaTutFun with the picker kind and ID.
-
-
-		};
-
-
-
 		return (
 
 
-			<article
-				className={` ${ cssModObj.todCarArt }   ${ cssModObj.todCarArtTutorial }   ${ cheExiBoo ? cssModObj.todCarArtRemoving : '' } `}
-
-				data-card-done-active={ tutDonBoo || undefined } // What: Card Done Active Attribute. Why: A done card is shaded, its checkbox filled, and its name struck through by its module. How: This sets the presence-only attribute while tutDonBoo is true.
-				data-card-needed-active={ neeAttBoo || undefined } // What: Card Needed Active Attribute. Why: While no real picker exists, the tutorial card asks for attention in a warm tint. How: This sets the presence-only attribute while neeAttBoo is true.
-				data-element-name-hook='todCarArt tutCarArt'
-
-				onClick={ onRowCliFun }
-			>{ /* What: Today Card Article Element. Why: This is EntCarCom's own root for a mini-tour launcher row, which also carries the tutorial variant class. How: This renders a Play/Undo check button, the meta/name body, and (while unresolved) a Cancel action. Its removing modifier slides it out and collapses it once the checklist exits. Its data-element-name-hook is read by help mode, the ripple and drag-to-reorder code, and the test suites. */ }
-
-
-				{ tutDonBoo ? ( // What: Tutorial Done Check. Why: A resolved sample card's checkbox behaves differently from a pending one. How: This renders the undo-check button while tutDonBoo is true, the play-check button otherwise.
-
-
-					<button
-						className={ cssModObj.carCheBut }
-
-						data-element-name-hook='carCheBut'
-
-						type='button'
-
-						aria-label={ `Undo ${ picRcdObj.name } tutorial` }
-						aria-pressed='true'
-
-						onClick={ ( cliEveObj ) => { // What: Click Handler. Why: This button's own action must not also trigger the card's own row click. How: This stops the click's propagation, then runs the button's own action.
-
-
-							cliEveObj.stopPropagation(); // What: Propagation Stop. Why: The card's own onRowCliFun would otherwise also fire for this click. How: This stops the event from bubbling up to the article.
-
-							onUncTutFun( picRcdObj.id ); // What: Uncheck Tutorial Call. Why: This card's own tutorial should go back to unresolved. How: This calls onUncTutFun with the card's own ID.
-
-
-						} }
-					>{ /* What: Card Check Button Element. Why: A resolved tutorial card can be un-resolved directly from its own check button, unlike a pending one, which is the Play variant below. How: This calls onUncTutFun with the picker's ID. Its data-element-name-hook is read by help mode and the test suites. */ }
-
-
-						<span
-							className={ cssModObj.cheRipSpa }
-
-							aria-hidden='true'
-						/>{ /* What: Check Ripple Span Element. Why: A completed check needs a ripple flourish. How: This is a purely decorative, empty span. */ }
-
-
-
-						<IcoSvgCom
-							className={ cssModObj.cheIcoSvg }
-
-							icoNamStr='cheEle'
-							sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
-						/>{ /* What: Icon SVG Component. Why: A resolved card needs a checkmark glyph. How: This renders the 'cheEle' icon at a fixed size. */ }
-
-
-					</button>
-
-
-				) : ( // What: Play Check Branch. Why: A pending sample needs its own play-to-start checkbox instead. How: This renders the else branch, taken while tutDonBoo is false.
-
-
-					<button
-						className={ cssModObj.carCheBut }
-
-						data-element-name-hook='carCheBut'
-
-						type='button'
-
-						aria-label={ `Start the ${ picRcdObj.name } tutorial` }
-
-						onClick={ ( cliEveObj ) => { // What: Click Handler. Why: This button's own action must not also trigger the card's own row click. How: This stops the click's propagation, then runs the button's own action.
-
-
-							cliEveObj.stopPropagation(); // What: Propagation Stop. Why: The card's own onRowCliFun would otherwise also fire for this click. How: This stops the event from bubbling up to the article.
-
-							onPlaTutFun( 'picker', picRcdObj.id ); // What: Play Tutorial Call. Why: This card's own tutorial should start playing. How: This calls onPlaTutFun with the tutorial kind and ID.
-
-
-						} }
-					>{ /* What: Card Check Button Element. Why: A pending tutorial card's own check button, the Play variant, starts its mini-tour instead of toggling done. How: This calls onPlaTutFun, scoped to 'picker'. Its data-element-name-hook is read by help mode and the test suites. */ }
-
-
-						<IcoSvgCom
-							className={ cssModObj.plaIcoSvg }
-
-							icoNamStr='plaEle'
-							sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
-						/>{ /* What: Icon SVG Component. Why: A pending card needs a play glyph inviting the user to start its tutorial. How: This renders the 'plaEle' icon at a fixed size. */ }
-
-
-					</button>
-
-
-				) }
-
-
-
-				<div className={ cssModObj.carBodDiv }>{ /* What: Card Body Div Element. Why: The meta row and name row read as one grouped block. How: This wraps the meta row and the name div below. */ }
-
-
-					<div className={ cssModObj.carMetDiv }>{ /* What: Card Meta Div Element. Why: The picker's own name and its optional time estimate sit together. How: This wraps the picker-name span and, when one exists, the time estimate. */ }
-
-
-						<span>{ picRcdObj.name }</span>{ /* What: Meta Picker Span Element. Why: The user needs to see which sample picker this card offers. How: This renders picRcdObj's own name. */ }
-
-
-						{ ONB_PCT_OBJ[ picRcdObj.id ] && ( // What: Time Estimate Check. Why: Not every sample picker card has a manually-timed estimate. How: This renders the dot/time pair only while ONB_PCT_OBJ has an entry for picRcdObj's own ID.
-
-
-							<React.Fragment>{ /* What: Time Estimate Fragment. Why: The separator dot and the time text are true siblings with no shared wrapper of their own. How: This groups both spans without adding an extra DOM node. */ }
-
-
-								<span className={ cssModObj.metDotSpa }>·</span>{ /* What: Meta Dot Span Element. Why: The picker name and the time estimate need a small visual separator between them. How: This renders a literal middle-dot character. */ }
-
-								<span>{ ONB_PCT_OBJ[ picRcdObj.id ] }</span>{ /* What: Meta Time Span Element. Why: A manually-timed estimate helps the user judge how long this tutorial takes. How: This renders the looked-up estimate for picRcdObj's own ID. */ }
-
-
-							</React.Fragment>
-
-
-						) }
-
-
-					</div>
-
-
-					<div className={ cssModObj.carNamDiv }>Set up a { picRcdObj.name } picker</div>{ /* What: Card Name Div Element. Why: This is the card's own call-to-action text. How: This renders the fixed phrasing with picRcdObj's own name interpolated. */ }
-
-
-				</div>
-
-
-
-				{ !tutDonBoo && ( // What: Cancel Action Visibility Check. Why: A resolved card has nothing left to cancel. How: This renders the "Cancel" action only while tutDonBoo is false.
-
-
-					<div
-						className={ cssModObj.carActDiv }
-
-						data-element-name-hook='carActDiv'
-					>{ /* What: Card Actions Div Element. Why: A pending card offers a "Cancel" action distinct from resolving it. How: This wraps the single "Cancel" icon-button below. Its data-element-name-hook is read by help mode and the card click handlers. */ }
-
-
-						<button
-							className={ cssModObj.actIcoBut }
-
-							aria-label='Cancel tutorial'
-							title='Cancel'
-
-							onClick={ ( cliEveObj ) => { // What: Click Handler. Why: This button's own action must not also trigger the card's own row click. How: This stops the click's propagation, then runs the button's own action.
-
-
-								cliEveObj.stopPropagation(); // What: Propagation Stop. Why: The card's own onRowCliFun would otherwise also fire for this click. How: This stops the event from bubbling up to the article.
-
-								reqFocFun( undTarFun( cliEveObj.currentTarget ) ); // What: Focus Request Call. Why: The Cancel button unmounts with its actions area once the card turns cancelled, so focus would fall to the page. How: This asks for focus on the card's undo check, else the nearest control that stays, before the card is cancelled.
-
-								actStoObj.setCarFun( picRcdObj.id, { status : 'cancelled' } ); // What: Cancel Tutorial Call. Why: The user is dismissing this tutorial card entirely. How: This marks the checklist entry cancelled via actStoObj.setCarFun.
-
-
-							} }
-						>{ /* What: Action Icon Button Element. Why: This is the "Cancel" action, which marks this card resolved without actually finishing its tutorial. How: This calls actStoObj.setCarFun with a 'cancelled' status. */ }
-
-
-							<IcoSvgCom
-								className={ cssModObj.actIcoSvg }
-
-								icoNamStr='croEle'
-								sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
-							/>{ /* What: Icon SVG Component. Why: The Cancel action needs a recognizable dismiss glyph. How: This renders the 'croEle' icon at a fixed size. */ }
-
-
-						</button>
-
-
-					</div>
-
-
-				) }
-
-
-			</article>
+			<TutCarCom
+				bloReaStr={ null }
+				cheExiBoo={ cheExiBoo }
+				claObj={ cssModObj }
+				extClaStr={ ` ${ cssModObj.todCarArtTutorial }   ${ cheExiBoo ? cssModObj.todCarArtRemoving : '' } ` }
+				metLabStr={ picRcdObj.name! } // What: Non-Null Note. Why: A sample picker's own card always carries its name. How: This asserts picRcdObj.name is defined.
+				namEle={ <>Set up a { picRcdObj.name } picker</> }
+				neeAttBoo={ neeAttBoo }
+				onCanFun={ () => actStoObj.setCarFun( picRcdObj.id, { status : 'cancelled' } ) } // What: Cancel Tutorial Call. Why: The user is dismissing this tutorial card entirely. How: This marks the checklist entry cancelled via actStoObj.setCarFun.
+				onPlaFun={ () => onPlaTutFun( 'picker', picRcdObj.id ) } // What: Play Tutorial Call. Why: This card's own tutorial should start playing. How: This calls onPlaTutFun with the picker kind and ID.
+				onUncFun={ () => onUncTutFun( picRcdObj.id ) } // What: Uncheck Tutorial Call. Why: This card's own tutorial should go back to unresolved. How: This calls onUncTutFun with the card's own ID.
+				timStr={ ONB_PCT_OBJ[ picRcdObj.id ] || '' } // What: Time String Fallback. Why: Not every sample picker card has a manually-timed estimate. How: This reads the estimate for picRcdObj's own ID, or an empty string when there is none.
+				tutDonBoo={ !!tutDonBoo } // What: Boolean Coercion. Why: The card's done flag may be missing on a fresh entry. How: This turns it into a plain boolean.
+				tutKinStr='tutorial'
+				tutLabStr={ picRcdObj.name! } // What: Non-Null Note. Why: A sample picker's own card always carries its name. How: This asserts picRcdObj.name is defined.
+			/> // What: Tutorial Card Component. Why: A mini-tour launcher card renders through the shared tutorial card, with no item, re-roll, or skip of its own. How: This renders TutCarCom with this module's classes and the sample picker's own wording and handlers.
 
 
 		);

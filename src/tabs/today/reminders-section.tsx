@@ -27,7 +27,7 @@ import { redMotFun    } from '../../utils/motion.ts';               // What: Red
 import { RemLogCom    } from './day-log.tsx';                       // What: Reminders Log Component. Why: The Reminders section's own header chip opens this exact audit panel. How: This is rendered inside RemSecCom, gated on logOpeBoo.
 import { SchEdiCom    } from '../../ui/schedule-editor.tsx';        // What: Schedule Editor Component. Why: A reminder's own repeat and schedule fields are edited with one shared editor. How: This is rendered for the add form and each open reminder.
 import { TAS_NAM_OBJ  } from '../../core/tasks.ts';                 // What: Tasks Namespace Object. Why: Due-ness, visibility, and summary computations for Today's reminder cards defer to the reminders engine instead of duplicating its logic. How: This namespace object is called throughout RemCarCom and RemSecCom.
-import { undTarFun    } from '../../ui/focus-handoff.ts';           // What: Undo Target Function. Why: A cancelled tutorial card's own Cancel button unmounts, and focus must land on what takes its place. How: This is passed to the focus request when Cancel is pressed.
+import { TutCarCom    } from './tutorial-card.tsx';                 // What: Tutorial Card Component. Why: A mini-tour launcher card renders through the shared tutorial card. How: This renders the card with this module's classes and the sample's own wording and handlers.
 import { useEscCanFun } from '../../ui/escape-cancel.ts';           // What: Use Escape Cancel Function. Why: The quick-add form needs Escape to discard its in-progress edits. How: This is called once inside RemSecCom.
 import { useFocHanFun } from '../../ui/focus-handoff.ts';           // What: Use Focus Handoff Function. Why: A card that leaves with its focused button must hand focus to a control that stays. How: This is called once in the section to get the function that requests the new focus.
 import { useLeaMouFun } from '../../ui/leave-mount.ts';             // What: Use Leave Mount Function. Why: The added-message note plays a leave before it unmounts. How: This is called once to keep the last message mounted through the leave.
@@ -215,9 +215,6 @@ type RccProTyp = { actStoObj : ActStoTyp, cheDatObj? : Date, cheRefFun? : ( eleC
 function RemCarCom ( { actStoObj, cheDatObj, cheRefFun, draNamStr, ediRefFun, extClaStr = '', isaOpeBoo, isaTutBoo, jusCheStr, onAniEndFun, onEdiTasFun, onPlaTutFun, onRenTasFun, onSkiTasFun, onTogTasFun, onUncTutFun, skiRefFun, tasRcdObj, tutDonBoo } : RccProTyp ) : React.JSX.Element {
 
 
-	const reqFocFun = useFocHanFun(); // What: Request Focus Function. Why: A cancelled tutorial card's Cancel button unmounts with its actions area, and focus must land on what takes its place. How: This is called by the Cancel button, naming the card's own undo check or the nearest control that stays.
-
-
 	if ( isaTutBoo ) { // What: Tutorial Branch. Why: A still-hidden sample reminder renders as a mini-tour launcher card instead of a real due-reminder row. How: This returns the launcher card's own markup outright, never falling through to the real row below.
 
 
@@ -235,201 +232,25 @@ function RemCarCom ( { actStoObj, cheDatObj, cheRefFun, draNamStr, ediRefFun, ex
 
 
 
-		const onRowCliFun = ( cliEveObj : React.MouseEvent ) => { // What: On Row Click Function. Why: Clicking anywhere on the card (other than its own actions area) should start or un-resolve this sample's own mini-tour. How: This checks for a click inside the actions area first, then dispatches to onUncTutFun or onPlaTutFun based on tutDonBoo.
-
-
-			if ( ( cliEveObj.target as Element ).closest( '[data-element-name-hook~="carActDiv"]' ) ) return; // What: Actions Area Guard. Why: The Cancel button below has its own click handling and must not also trigger the row-level tour toggle. How: This bails out when the click landed inside the actions area. // What: Type Assertion Note. Why: An event's target is typed as a plain EventTarget. How: It's read as an element here, since a click on a card always lands on one.
-
-
-
-			if ( tutDonBoo ) onUncTutFun!( tasRcdObj.id ); // What: Done Dispatch Branch. Why: A sample whose mini-tour already finished should un-resolve it back to not-done on click. How: This calls onUncTutFun when tutDonBoo is true. // What: Non-Null Note. Why: The tutorial card is only rendered with isaTutBoo, which expects onUncTutFun to be set. How: The ! tells TypeScript the callback is set here.
-
-			else onPlaTutFun!( 'reminder', tasRcdObj.id ); // What: Not-Done Dispatch Branch. Why: A sample whose mini-tour hasn't finished yet should start playing it on click. How: This calls onPlaTutFun otherwise. // What: Non-Null Note. Why: The tutorial card is only rendered with isaTutBoo, which expects onPlaTutFun to be set. How: The ! tells TypeScript the callback is set here.
-
-
-		};
-
-
-
 		return (
 
 
-			<article
-				className={` ${ cssModObj.todCarArt }   ${ extClaStr } `}
-
-				data-card-done-active={ tutDonBoo || undefined } // What: Card Done Active Attribute. Why: A done card is shaded, its checkbox filled, and its name struck through by its module. How: This sets the presence-only attribute while tutDonBoo is true.
-				data-element-name-hook='todCarArt tutCarArt remCarArt'
-
-				onClick={ onRowCliFun }
-			>{ /* What: Today Card Article Element. Why: This is the mini-tour launcher card's own root element. How: This marks itself done via data-card-done-active once tutDonBoo, and passes its clicks to onRowCliFun. Its data-element-name-hook is read by help mode, the ripple and drag-to-reorder code, and the test suites. */ }
-
-
-				{ tutDonBoo ? ( // What: Tutorial Done Check. Why: A resolved sample card's checkbox behaves differently from a pending one. How: This renders the undo-check button while tutDonBoo is true, the play-check button otherwise.
-
-
-					<button
-						className={ cssModObj.carCheBut }
-
-						data-element-name-hook='carCheBut'
-
-						type='button'
-
-						aria-label={ `Undo ${ texDisObj.namStr } tutorial` }
-						aria-pressed='true'
-
-						onClick={ ( cliEveObj ) => { // What: Undo Check Click Handler. Why: The resolved checkbox un-resolves its sample without the row's own click also firing. How: This isolates the click, then un-resolves.
-
-
-							cliEveObj.stopPropagation(); // What: Row Click Isolation. Why: The card's own row click must not also fire for this control. How: This stops the click from bubbling to the article.
-
-							onUncTutFun!( tasRcdObj.id ); // What: Tutorial Undo Call. Why: This un-resolves the sample's own mini-tour. How: This calls onUncTutFun with the sample's own ID. // What: Non-Null Note. Why: The tutorial card is only rendered with isaTutBoo, which expects onUncTutFun to be set. How: The ! tells TypeScript the callback is set here.
-
-
-						} }
-					>{ /* What: Card Check Button Element. Why: A resolved sample can be un-resolved directly from its own checkbox, same as a normal completed card toggling back off. How: This calls onUncTutFun, isolated from the row's own onRowCliFun via stopPropagation. Its data-element-name-hook is read by help mode and the test suites. */ }
-
-
-						<span
-							className={ cssModObj.cheRipSpa }
-
-							aria-hidden='true'
-						/>{ /* What: Check Ripple Span Element. Why: The checkbox needs its own decorative press-ripple. How: This renders an empty, purely decorative span. */ }
-
-
-
-						<IcoSvgCom
-							className={ cssModObj.cheIcoSvg }
-
-							icoNamStr='cheEle'
-							sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
-						/>{ /* What: Icon SVG Component. Why: A resolved sample's own checkbox needs the same checkmark glyph as a real completed card. How: This renders the 'cheEle' icon. */ }
-
-
-					</button>
-
-
-				) : ( // What: Play Check Branch. Why: A pending sample needs its own play-to-start checkbox instead. How: This renders the else branch, taken while tutDonBoo is false.
-
-
-					<button
-						className={ cssModObj.carCheBut }
-
-						data-element-name-hook='carCheBut'
-
-						type='button'
-
-						aria-label={ `Start the ${ texDisObj.namStr } tutorial` }
-
-						onClick={ ( cliEveObj ) => { // What: Play Check Click Handler. Why: The pending checkbox starts its sample's tour without the row's own click also firing. How: This isolates the click, then starts the tour.
-
-
-							cliEveObj.stopPropagation(); // What: Row Click Isolation. Why: The card's own row click must not also fire for this control. How: This stops the click from bubbling to the article.
-
-							onPlaTutFun!( 'reminder', tasRcdObj.id ); // What: Tutorial Play Call. Why: This starts the sample's own reminder mini-tour. How: This calls onPlaTutFun with the 'reminder' tour kind and the sample's own ID. // What: Non-Null Note. Why: The tutorial card is only rendered with isaTutBoo, which expects onPlaTutFun to be set. How: The ! tells TypeScript the callback is set here.
-
-
-						} }
-					>{ /* What: Card Check Button Element. Why: An unresolved sample's own checkbox instead starts the mini-tour, never marks it done directly. How: This calls onPlaTutFun, isolated from the row's own onRowCliFun via stopPropagation. Its data-element-name-hook is read by help mode and the test suites. */ }
-
-
-						<IcoSvgCom
-							className={ cssModObj.plaIcoSvg }
-
-							icoNamStr='plaEle'
-							sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
-						/>{ /* What: Icon SVG Component. Why: An unresolved sample's own checkbox needs a play glyph instead of a checkmark, since clicking it starts the tour rather than completing anything. How: This renders the 'plaEle' icon. */ }
-
-
-					</button>
-
-
-				) }
-
-
-
-				<div className={ cssModObj.carBodDiv }>{ /* What: Card Body Div Element. Why: The card's own kicker/time meta and name need to sit together, same layout as a real reminder row. How: This wraps the meta row and the name div below. */ }
-
-
-					<div className={ cssModObj.carMetDiv }>{ /* What: Card Meta Div Element. Why: The kicker (schedule-like summary) and optional time estimate read together as one line. How: This renders the kicker span, then the optional dot/time pair. */ }
-
-
-						<span className={ cssModObj.metLabSpa }>{ texDisObj.kicStr }</span>{ /* What: Meta Label Span Element. Why: This is the card's own kicker text, sharing the class a due reminder's schedule summary uses. How: This renders texDisObj's own kicStr. */ }
-
-						{ texDisObj.timStr && ( // What: Time Visibility Check. Why: Not every sample card has a manually-timed estimate. How: This renders the dot/time pair only while texDisObj's own timStr is set.
-
-
-							<>{ /* What: Time Pair Fragment. Why: The dot separator and the time estimate show or hide together. How: This groups both spans with no wrapper element. */ }
-
-
-								<span className={ cssModObj.metDotSpa }>·</span>{ /* What: Meta Dot Span Element. Why: This visually separates the kicker from the time estimate. How: This renders a literal middle-dot character. */ }
-
-								<span>{ texDisObj.timStr }</span>{ /* What: Meta Time Span Element. Why: This shows roughly how long the mini-tour takes. How: This renders texDisObj's own timStr. */ }
-
-
-							</>
-
-
-						) }
-
-
-					</div>
-
-
-					<div className={ cssModObj.carNamDiv }>{ texDisObj.namStr }</div>{ /* What: Card Name Div Element. Why: This is the card's own primary, most prominent text. How: This renders texDisObj's own namStr. */ }
-
-
-				</div>
-
-
-
-				{ !tutDonBoo && ( // What: Cancel Visibility Check. Why: A resolved sample has nothing left to cancel. How: This renders the "Cancel" action only while the sample is still unresolved.
-
-
-					<div
-						className={ cssModObj.carActDiv }
-
-						data-element-name-hook='carActDiv'
-					>{ /* What: Card Actions Div Element. Why: This is the click-isolated actions area onRowCliFun already excludes. How: This wraps the single "Cancel" button below. Its data-element-name-hook is read by help mode and the card click handlers. */ }
-
-
-						<button
-							className={ cssModObj.actIcoBut }
-
-							aria-label='Cancel tutorial'
-							title='Cancel'
-
-							onClick={ ( cliEveObj ) => { // What: Cancel Click Handler. Why: Cancel must not also start the sample's tour through the row click. How: This isolates the click, then cancels the entry.
-
-
-								cliEveObj.stopPropagation(); // What: Row Click Isolation. Why: The card's own row click must not also fire for this control. How: This stops the click from bubbling to the article.
-
-								reqFocFun( undTarFun( cliEveObj.currentTarget ) ); // What: Focus Request Call. Why: The Cancel button unmounts with its actions area once the card turns cancelled, so focus would fall to the page. How: This asks for focus on the card's undo check, else the nearest control that stays, before the card is cancelled.
-
-								actStoObj.setCarFun( tasRcdObj.id, { status : 'cancelled' } ); // What: Card Cancel Call. Why: Cancelling marks the sample's own checklist entry cancelled without resolving it. How: This sets the entry's status to 'cancelled'.
-
-
-							} }
-						>{ /* What: Action Icon Button Element. Why: This marks the sample's own checklist entry cancelled without touching the sample itself, distinct from actually resolving it. How: This calls actStoObj.setCarFun, isolated from the row's own onRowCliFun via stopPropagation. */ }
-
-
-							<IcoSvgCom
-								className={ cssModObj.actIcoSvg }
-
-								icoNamStr='croEle'
-								sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
-							/>{ /* What: Icon SVG Component. Why: This is the "Cancel" action's own glyph. How: This renders the 'croEle' icon. */ }
-
-
-						</button>
-
-
-					</div>
-
-
-				) }
-
-
-			</article>
+			<TutCarCom
+				bloReaStr={ null }
+				claObj={ cssModObj }
+				extClaStr={ extClaStr }
+				hooStr='todCarArt tutCarArt remCarArt'
+				metClaStr={ cssModObj.metLabSpa }
+				metLabStr={ texDisObj.kicStr }
+				namEle={ texDisObj.namStr }
+				onCanFun={ () => actStoObj.setCarFun( tasRcdObj.id, { status : 'cancelled' } ) } // What: Card Cancel Call. Why: Cancelling marks the sample's own checklist entry cancelled without resolving it. How: This sets the entry's status to 'cancelled'.
+				onPlaFun={ () => onPlaTutFun!( 'reminder', tasRcdObj.id ) } // What: Tutorial Play Call. Why: This starts the sample's own reminder mini-tour. How: This calls onPlaTutFun with the 'reminder' tour kind and the sample's own ID. // What: Non-Null Note. Why: The tutorial card is only rendered with isaTutBoo, which expects the tutorial handlers from its caller. How: This asserts onPlaTutFun is defined.
+				onUncFun={ () => onUncTutFun!( tasRcdObj.id ) } // What: Tutorial Undo Call. Why: This un-resolves the sample's own mini-tour. How: This calls onUncTutFun with the sample's own ID. // What: Non-Null Note. Why: The tutorial card is only rendered with isaTutBoo, which expects the tutorial handlers from its caller. How: This asserts onUncTutFun is defined.
+				timStr={ texDisObj.timStr || '' } // What: Time String Fallback. Why: A sample may have no time line of its own. How: This passes the override's time, or an empty string when none was given.
+				tutDonBoo={ !!tutDonBoo } // What: Boolean Coercion. Why: The sample's done flag may be omitted by a caller. How: This turns it into a plain boolean.
+				tutKinStr='tutorial'
+				tutLabStr={ texDisObj.namStr }
+			/> // What: Tutorial Card Component. Why: A still-hidden sample reminder renders through the shared tutorial card, styled from this module. How: This renders TutCarCom with this module's classes, the reminder's extra class, and the sample's own copy and handlers.
 
 
 		);
