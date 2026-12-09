@@ -15,10 +15,10 @@ import { durMilFun    } from '../../utils/rhythm.ts';               // What: Dur
 import { EdiFooCom    } from '../../ui/editor-footer.tsx';          // What: Editor Footer Component. Why: A saved reminder's inline editor ends with the shared "Delete"/"Cancel"/"Save" row. How: This is rendered at the bottom of InlEdiCom.
 import { emlTouObj    } from '../../state/tour-bus.ts';             // What: Ease-My-Life Tour Object. Why: A reminder mini-tour publishes prefill data and reads the live draft's own repeat kind through this shared bus. How: This is read via .get() in staAddFun and written to via .set() below.
 import { firTarFun    } from '../../ui/focus-handoff.ts';           // What: First Target Function. Why: Focus after a card leaves goes to the first usable control among several choices. How: This is called with the next card's check button, the previous card's, and the add button.
+import { GroHeaCom    } from './group-header.tsx';                  // What: Group Header Component. Why: The Reminders block opens with the same header every group does. How: This renders the header with a fixed name and an add button of its own.
 import { IcoSvgCom    } from '../../ui/icon.tsx';                   // What: Icon SVG Component. Why: The reminder cards' and header's icon buttons need recognizable glyphs. How: This is rendered throughout RemCarCom and RemSecCom.
 import { InfTipCom    } from '../../ui/info-tip.tsx';               // What: Info Tip Component. Why: A disabled add control still needs to explain why it can't be clicked while a mini-tour checklist is in progress. How: This stands in for the add button in RemSecCom, wrapping its plus icon, while a tutorial is in progress.
 import { isoDayFun    } from '../../utils/date.ts';                 // What: ISO Day Function. Why: Dates are stored and compared as local-calendar YYYY-MM-DD keys. How: This formats a Date (or now) as that key.
-import { LogChiCom    } from './day-log.tsx';                       // What: Log Chip Component. Why: The Reminders section's own header needs a show-today's-log toggle chip. How: This is rendered in RemSecCom's header, gated on onTogLogFun being supplied.
 import { nexDatFun    } from '../../utils/date.ts';                 // What: Next Date Function. Why: A reminder's next occurrence reads as a full prose date. How: This is called with the date and whether the year must always show.
 import { ONB_CHE_OBJ  } from '../../state/onboarding-checklist.ts'; // What: Onboarding Checklist Object. Why: The quick-add entry point must stay disabled while an onboarding tutorial other than a reminder tour is in progress, and a tutorial card needs its own launch state. How: This is read via its own tutProFun and entLooFun helpers.
 import { ONB_RCT_OBJ  } from '../../state/onboarding-seed-data.ts'; // What: Onboarding Reminder-Card-Text Object. Why: A still-hidden sample reminder's own mini-tour launcher card needs copy distinct from its real schedule summary. How: This is looked up by sample task ID inside RemCarCom's own isaTutBoo branch.
@@ -1054,41 +1054,6 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 	const tutDonNum = tutTasArr.filter( ( curTasObj ) => !!ONB_CHE_OBJ.entLooFun( staAppObj, curTasObj.id ) ).length; // What: Tutorial Done Number. Why: A mini-tour launcher card resolved any of the 3 ways counts toward the same header total as a real completed card. How: This filters tutTasArr by ONB_CHE_OBJ.entLooFun and reads the resulting length.
 	const remTotNum = dueTasArr.length + tutTasArr.length;                                                            // What: Reminder Total Number. Why: The header's own "of M" total must include both real due reminders and any still-offered tutorial cards. How: This sums dueTasArr's own length and tutTasArr's own length.
 	const remDonNum = donCouNum + tutDonNum;                                                                          // What: Reminder Done Number. Why: The header's own "N of" count must likewise include both real completions and resolved tutorial cards. How: This sums donCouNum and tutDonNum.
-	const remPreRef = React.useRef( remDonNum );                                                                      // What: Reminder Previous Reference. Why: The dash-bar animation below needs remDonNum's own prior value to detect a genuine increase, not just its current value. How: This starts at remDonNum and is updated at the end of the effect below.
-
-	const [ remFreNum, setRemFreNum ] = React.useState( -1 ); // What: Reminder Fresh Number And Setter. Why: The dash-bar's own just-completed dash needs to know which index to briefly animate, mirroring GroHeaCom's own freIndNum. How: This is set by the effect below and cleared after the dash sweep's p03 duration step.
-
-
-	React.useEffect( () => { // What: Dash Animation Effect. Why: The dash that just turned on should animate in. How: This detects a genuine increase in remDonNum, stages remFreNum, then clears it after the flourish's own duration.
-
-
-		if ( remDonNum > remPreRef.current ) { // What: Genuine Increase Guard. Why: Only an actual increase (not e.g. an unrelated re-render) should trigger the flourish. How: This compares remDonNum against remPreRef's own remembered prior value.
-
-
-			const newFreNum = remDonNum - 1; // What: New Fresh Number. Why: The just-completed dash is the one just before the new done count. How: This subtracts 1 from remDonNum.
-
-
-			setRemFreNum( newFreNum ); // What: Fresh Index Stage Call. Why: This is what actually tells the dash bar which index to briefly animate. How: This sets remFreNum to newFreNum.
-
-
-			const freTimNum = setTimeout( () => setRemFreNum( ( curFreNum ) => ( curFreNum === newFreNum ? -1 : curFreNum ) ), durMilFun( 'p03' ) ); // What: Fresh Timeout Number. Why: The flourish must clear itself after its own animation duration, but only if nothing newer has already taken over. How: This resets remFreNum back to -1 after the dash sweep's own p03 duration step, guarded against a staler run clobbering a newer one. // Duration Base Plus 3 ~= 366.9ms
-
-
-			remPreRef.current = remDonNum; // What: Previous Snapshot Update. Why: The next run of this effect needs to compare against whatever remDonNum is right now. How: This overwrites remPreRef with remDonNum's own current value.
-
-
-
-			return () => clearTimeout( freTimNum ); // What: Effect Cleanup Return. Why: A stale fresh-flourish timeout must not outlive this run, in case remDonNum changes again before it fires. How: This returns a closure that clears freTimNum.
-
-
-		}
-
-
-
-		remPreRef.current = remDonNum; // What: Previous Snapshot Update. Why: A non-increasing run still needs to keep remPreRef in sync, so a later genuine increase is detected correctly. How: This overwrites remPreRef with remDonNum's own current value.
-
-
-	}, [ remDonNum ] ); // What: Effect Dependency Array. Why: This effect only needs to re-run when remDonNum itself changes, since that's the exact value its own comparison watches. How: remDonNum is compared against remPreRef's own remembered prior value every run.
 
 	// #endregion Header Progress
 
@@ -1106,169 +1071,82 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 		>{ /* What: Today Group Section Element. Why: This is RemSecCom's own root element, matching every other Today group's own outer landmark. How: This renders the header, the optional day-log panel, and the todLisDiv list below. Its data-element-name-hook is read by the tours, help mode, the drag-to-reorder code, and the test suites. */ }
 
 
-			<header className={ cssModObj.groHeaHed }>{ /* What: Group Header Header Element. Why: This groups the section's own name/count/log-chip on the left and its progress/add-button on the right. How: This renders heaLefDiv and heaRigDiv below. */ }
+			<GroHeaCom
+				donCouNum={ remDonNum }
+				ediModBoo={ ediModBoo }
+				fixNamBoo
+				groNamStr='Reminders'
+				logOpeBoo={ logOpeBoo }
+
+				rigEle={ ediModBoo ? null : ( // What: Add Button Visibility Check. Why: The add button (or its disabled InfTipCom stand-in) only makes sense outside Edit Mode. How: This passes null while ediModBoo is true, otherwise one of the 2 branches below.
 
 
-				<div className={ cssModObj.heaLefDiv }>{ /* What: Header Left Div Element. Why: The drag grip, name, count, and log chip read together on the header's own left side. How: This wraps the grip, name, count, and log chip below, the grip only while ediModBoo is on and the chip only while it is off. */ }
+					tutProBoo ? ( // What: Tutorials In Progress Check. Why: The add control must stay disabled with an explanation while the guided checklist is still running. How: This renders the disabled InfTipCom while tutProBoo is true, the real button otherwise.
 
 
-					{ ediModBoo && ( // What: Grip Visibility Check. Why: The drag grip only makes sense while Edit Mode is on. How: This renders the grip span only while ediModBoo is true.
+						<InfTipCom
+							className={ cssModObj.remAddSpa }
 
+							data-element-name-hook='remAddSpa'
 
-						<span
-							className={ cssModObj.groGriSpa }
-
-							data-element-name-hook='groGriSpa'
-
-							draggable={ false }
-
-							aria-label='Drag to reorder group'
-							role='button'
-							tabIndex={ 0 }
-
-							onDragStart={ ( draEveObj ) => draEveObj.preventDefault() } // What: Native Drag Block. Why: The grip uses its own pointer-driven reorder, so the browser's HTML5 drag must never start. How: This cancels dragstart.
-							onPointerDown={ ( poiEveObj ) => onGriDowFun( poiEveObj ) }
-						>{ /* What: Group Grip Span Element. Why: This is the whole section's own drag handle for reordering among other groups. How: This suppresses the native HTML5 drag entirely and forwards pointer-down straight to onGriDowFun. Its data-element-name-hook is read by the tours and help mode. */ }
+							actNamStr='Add a Reminder'
+							labTexStr='This button is disabled until all tutorials are completed.'
+						>{ /* What: Info Tip Component. Why: A disabled add control still needs to explain why it can't be clicked while some other tutorial is in progress. How: This wraps the plus icon, standing in for the real button below. Its data-element-name-hook is read by the tours and help mode. */ }
 
 
 							<IcoSvgCom
-								icoNamStr='griEle'
+								icoNamStr='pluEle'
 								sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
-							/>{ /* What: Icon SVG Component. Why: This is the grip's own visible glyph. How: This renders the 'griEle' icon. */ }
+							/>{ /* What: Icon SVG Component. Why: This is the disabled control's own visible glyph, matching the real button's own icon. How: This renders the 'pluEle' icon. */ }
 
 
-						</span>
+						</InfTipCom>
 
 
-					) }
+					) : ( // What: Add Button Branch. Why: Outside the guided checklist, the real working add button belongs here instead. How: This renders the else branch, taken while tutProBoo is false.
 
 
+						<button
+							className={ cssModObj.remAddBut }
 
-					<h2 className={ cssModObj.groNamHea }>Reminders</h2>{ /* What: Group Name Heading Element. Why: This is the section's own fixed title. How: This renders the literal text "Reminders". */ }
+							data-element-name-hook='remAddBut'
 
-					<span className={ cssModObj.groCouSpa }>{ /* What: Group Count Span Element. Why: The done and total counts read together as one "N of M" unit. How: This wraps the done span and the "of M" span below. */ }
+							aria-label='Add a Reminder'
+							title='Add a Reminder'
 
+							onClick={ () => { // What: Add Toggle Click. Why: The same button opens the quick-add form or cancels it when already open. How: This calls canAddFun while addOpeBoo, staAddFun otherwise.
 
-						<span className={ cssModObj.groDonSpa }>{ remDonNum }</span>{ /* What: Group Done Span Element. Why: This is the header's own live completed count. How: This renders remDonNum directly. */ }
 
-						<span className={ cssModObj.groTotSpa }>of { remTotNum }</span>{ /* What: Group Total Span Element. Why: This is the header's own live total count. How: This renders the word "of" and remTotNum. */ }
+								if ( addOpeBoo ) canAddFun(); // What: Cancel Add Branch. Why: An open form's button cancels it. How: This calls canAddFun while addOpeBoo is true.
 
+								else staAddFun(); // What: Start Add Branch. Why: A closed form's button opens it. How: This calls staAddFun otherwise.
 
-					</span>
 
+							} }
+						>{ /* What: Reminder Add Button Element. Why: This is the real, clickable entry point into the quick-add form. How: This toggles between canAddFun and staAddFun based on whether the form is already open. Its data-element-name-hook is read by the tours, help mode, and the test suites. */ }
 
 
-					{ !ediModBoo && onTogLogFun && ( // What: Log Chip Visibility Check. Why: The day-log toggle only makes sense outside Edit Mode, and only when a caller actually wired up onTogLogFun. How: This renders only while both conditions hold.
+							<IcoSvgCom
+								className={ cssModObj.pluIcoSvg }
 
+								icoNamStr='pluEle'
+								sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
+							/>{ /* What: Icon SVG Component. Why: This is the add button's own visible glyph. How: This renders the 'pluEle' icon. */ }
 
-						<LogChiCom
-							open={ logOpeBoo }
 
-							onTogLogFun={ onTogLogFun }
-						/> // What: Log Chip Component. Why: This is the Reminders header's own toggle for its day-log panel. How: This shows logOpeBoo and toggles the panel via onTogLogFun.
+						</button>
 
 
-					) }
+					)
 
 
-				</div>
+				) }
 
+				totCouNum={ remTotNum }
 
-
-				<div className={ cssModObj.heaRigDiv }>{ /* What: Header Right Div Element. Why: The progress dash-bar and the add button read together on the header's own right side. How: This wraps both below. */ }
-
-
-					<div className={ cssModObj.groProDiv }>{ /* What: Group Progress Div Element. Why: This is the section's own dash progress bar. How: This renders one dash per remTotNum, marking the done ones and briefly flourishing the freshest one. */ }
-
-
-						{ [ ...Array( remTotNum ).keys() ].map( ( dasIndNum ) => ( // What: Dash List Render. Why: One dash is needed per item this section counts toward its own total. How: This maps the indices of a remTotNum-length array to one <i> per dash, keyed by its own index (stable here, since remTotNum only ever grows/shrinks at its own end).
-
-
-							<i
-								key={ dasIndNum }
-
-								className={` ${ cssModObj.proDasIta }   ${ dasIndNum === remFreNum ? cssModObj.proDasItaFresh : '' } `}
-
-								data-dash-done-active={ dasIndNum < remDonNum || undefined } // What: Dash Done Active Attribute. Why: A done row's dash is filled by its module. How: This sets the presence-only attribute while this dash's index is below remDonNum.
-							/> // What: Progress Dash Italic Element. Why: This is one individual dash in the progress bar. How: This marks itself done when its own index is below remDonNum, and fresh with the module's sweep class only for the single index remFreNum currently flourishing.
-
-
-						))}
-
-
-					</div>
-
-
-
-					{ !ediModBoo && ( // What: Add Button Visibility Check. Why: The add button (or its disabled InfTipCom stand-in) only makes sense outside Edit Mode. How: This renders one of the 2 branches below only while ediModBoo is false.
-
-
-						tutProBoo ? ( // What: Tutorials In Progress Check. Why: The add control must stay disabled with an explanation while the guided checklist is still running. How: This renders the disabled InfTipCom while tutProBoo is true, the real button otherwise.
-
-
-							<InfTipCom
-								className={ cssModObj.remAddSpa }
-
-								data-element-name-hook='remAddSpa'
-
-								actNamStr='Add a Reminder'
-								labTexStr='This button is disabled until all tutorials are completed.'
-							>{ /* What: Info Tip Component. Why: A disabled add control still needs to explain why it can't be clicked while some other tutorial is in progress. How: This wraps the plus icon, standing in for the real button below. Its data-element-name-hook is read by the tours and help mode. */ }
-
-
-								<IcoSvgCom
-									icoNamStr='pluEle'
-									sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
-								/>{ /* What: Icon SVG Component. Why: This is the disabled control's own visible glyph, matching the real button's own icon. How: This renders the 'pluEle' icon. */ }
-
-
-							</InfTipCom>
-
-
-						) : ( // What: Add Button Branch. Why: Outside the guided checklist, the real working add button belongs here instead. How: This renders the else branch, taken while tutProBoo is false.
-
-
-							<button
-								className={ cssModObj.remAddBut }
-
-								data-element-name-hook='remAddBut'
-
-								aria-label='Add a Reminder'
-								title='Add a Reminder'
-
-								onClick={ () => { // What: Add Toggle Click. Why: The same button opens the quick-add form or cancels it when already open. How: This calls canAddFun while addOpeBoo, staAddFun otherwise.
-
-
-									if ( addOpeBoo ) canAddFun(); // What: Cancel Add Branch. Why: An open form's button cancels it. How: This calls canAddFun while addOpeBoo is true.
-
-									else staAddFun(); // What: Start Add Branch. Why: A closed form's button opens it. How: This calls staAddFun otherwise.
-
-
-								} }
-							>{ /* What: Reminder Add Button Element. Why: This is the real, clickable entry point into the quick-add form. How: This toggles between canAddFun and staAddFun based on whether the form is already open. Its data-element-name-hook is read by the tours, help mode, and the test suites. */ }
-
-
-								<IcoSvgCom
-									className={ cssModObj.pluIcoSvg }
-
-									icoNamStr='pluEle'
-									sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
-								/>{ /* What: Icon SVG Component. Why: This is the add button's own visible glyph. How: This renders the 'pluEle' icon. */ }
-
-
-							</button>
-
-
-						)
-
-
-					) }
-
-
-				</div>
-
-
-			</header>
+				onGriDowFun={ onGriDowFun }
+				onTogLogFun={ onTogLogFun }
+			/>{ /* What: Group Header Component. Why: The Reminders header shares every group header's chrome, with a fixed title and an add button beside the dashes. How: This renders GroHeaCom with a fixed name, the live done and total counts, and the add button as its right slot. */ }
 
 
 

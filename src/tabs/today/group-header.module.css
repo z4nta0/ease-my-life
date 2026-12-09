@@ -350,6 +350,19 @@
 
 
 
+/* #region heaRigDiv */
+
+.heaRigDiv { /* What: Header Right Div. Why: The progress dashes and a caller's extra control, such as an add button, sit together at the header's right end. How: This lines them up in a centered row, keeping the header a two-child row. */
+
+
+	align-items : center;
+	display     : flex;
+	gap         : var( --spa-hor-m01 ); /* Spacing Horizontal Base Minus 1 = 11px */
+
+
+}
+
+
 /* #region groProDiv */
 
 .groProDiv { /* What: Group Progress Div. Why: One dash per row shows the group's progress at a glance. How: This lays the dashes out in a tight row. */
@@ -432,6 +445,8 @@
 }
 
 /* #endregion groProDiv */
+
+/* #endregion heaRigDiv */
 
 /* #endregion groHeaHed */
 

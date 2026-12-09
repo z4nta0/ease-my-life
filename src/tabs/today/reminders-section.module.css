@@ -5,14 +5,14 @@
  * reminders-section.module.css = Reminders Section Module
  *
  * @summary
- * Styles for the Today tab's Reminders section: its group section and header
- * (grip, name, count, progress dashes, and add button), the add result
- * message, the quick-add form with its inline editor, and each reminder card
- * with its checkbox, meta line, name, actions, inline editor, and skip
- * confirm. Its states key off presence-only data attributes, such as
- * data-card-done-active on a done card, and the disabled add button keys off
+ * Styles for the Today tab's Reminders section: its group section and the add
+ * button its header holds, the add result message, the quick-add form with
+ * its inline editor, and each reminder card with its checkbox, meta line,
+ * name, actions, inline editor, and skip confirm. Its states key off
+ * presence-only data attributes, such as data-card-done-active on a done
+ * card, and the disabled add button keys off
  * the aria-disabled its info tip sets. The card entrance, exit, and removal,
- * the fresh checkbox ripple and dash sweep, and the quick-add close are this
+ * the fresh checkbox ripple, and the quick-add close are this
  * file's own module classes. Its exhale celebration keys off
  * data-card-exhale-active. A section that isn't first in its column draws a
  * divider above it.
@@ -85,231 +85,6 @@
 }
 
 
-/* #region groHeaHed */
-
-.groHeaHed { /* What: Group Header Header. Why: The name cluster and the progress dashes share one row, pushed to opposite ends. How: This spreads them apart in a centered flex row. */
-
-
-	align-items     : center;
-	display         : flex;
-	gap             : var( --spa-hor-bas ); /* Spacing Horizontal Base ~= 14.572px */
-	justify-content : space-between;
-
-
-}
-
-
-/* #region heaLefDiv */
-
-.heaLefDiv { /* What: Header Left Div. Why: The grip, name, count, and Day Log chip read as one left cluster. How: This lines them up on their text baseline, allowing the cluster to shrink. */
-
-
-	align-items : baseline;
-	display     : flex;
-	gap         : var( --spa-hor-m01 ); /* Spacing Horizontal Base Minus 1 = 11px */
-	min-width   : 0;
-
-
-}
-
-.groGriSpa { /* What: Group Grip Span. Why: In Edit Mode a handle lets the whole group be dragged to a new spot. How: This draws a small muted square handle with a grab cursor that owns the touch gesture and tints on hover, and eases its press and focus ring. */
-
-
-	align-items     : center;
-	border-radius   : var( --rad-bor-sma );                /* Radius Border Small ~= 8.304px */
-	color           : var( --tex-mut-col );                /* Text Muted Color = oklch( 0.5 0.012 250 ) */
-	cursor          : grab;
-	display         : inline-flex;
-	height          : calc( var( --ver-rhy-p02 ) * 1rem ); /* Vertical Rhythm Base Plus 2 ~= 25.572px */
-	justify-content : center;
-	margin-left     : calc( var( --spa-hor-m05 ) * -1 );   /* Spacing Horizontal Base Minus 5 ~= -3.572px */
-	touch-action    : none;                                /* What: Pointer-Owned Gesture. Why: The drag controller needs the pointer moves, which the browser would otherwise take for scrolling. How: This turns off the browser's own touch handling on the grip. */
-	transition      : color var( --dur-tra-m01 ) var( --mot-sta-eas ), background var( --dur-tra-m01 ) var( --mot-sta-eas ), transform var( --dur-tra-bas ) var( --mot-dec-eas ), outline-offset var( --dur-tra-bas ) var( --mot-sta-eas ), outline-width var( --dur-tra-bas ) var( --mot-sta-eas ); /* Duration Transition Base Minus 1 ~= 119.2ms, Motion Standard Easing = ease, Duration Transition Base ~= 157.8ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
-	width           : calc( var( --ver-rhy-p02 ) * 1rem ); /* Vertical Rhythm Base Plus 2 ~= 25.572px */
-
-
-}
-.groGriSpa:hover { /* What: Hovered Group Grip Span. Why: The handle should respond to the pointer. How: This tints it with the accent and darkens its glyph. */
-
-
-	background : var( --acc-tin-col ); /* Accent Tint Color = oklch( 0.95 0.025 250 ) */
-	color      : var( --tex-mai-col ); /* Text Main Color = oklch( 0.17 0.012 250 ) */
-
-
-}
-.groGriSpa:active,
-[data-item-drag-active] .groGriSpa { /* What: Pressed Group Grip Span. Why: A press on the handle starts a drag, and should register before anything else happens. How: This switches to the grabbing cursor and presses the grip in slightly, keyed on the drag state as well as the press. */
-
-
-	cursor    : grabbing;
-	transform : scale( 0.97 ); /* What: Press Scale. Why: A press should register before anything else happens. How: This shrinks the control by 3%, a literal, since the only step within 10% is 1, which would undo the press. */
-
-
-}
-@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Group Grip Span. Why: Someone who asked for less motion shouldn't see the handle's colors fade. How: This applies only when the reduced-motion preference is set. */
-
-
-	.groGriSpa { /* What: Still Group Grip Span. Why: Its colors should simply switch. How: This turns the fades off. */
-
-
-		transition : none;
-
-
-	}
-
-
-}
-
-.groNamHea { /* What: Group Name Heading. Why: The group's name leads its header. How: This sets it in medium-weight heading text with no margin. */
-
-
-	font-size      : var( --fon-siz-p02 );                    /* Font Size Base Plus 2 ~= 19.304px */
-	font-weight    : 500;
-	letter-spacing : calc( var( --cdn-pow-015-rec ) * -1em ); /* Core-Design-Number to the Power of 15 Reciprocal ~= -0.015em */
-	margin         : 0;
-	text-wrap      : pretty;
-
-
-}
-
-
-/* #region groCouSpa */
-
-.groCouSpa { /* What: Group Count Span. Why: The done and total counts read as one small figure beside the name. How: This sets them in small muted mono with steady-width digits, on the name's baseline. */
-
-
-	align-items          : baseline;
-	color                : var( --tex-mut-col );                   /* Text Muted Color = oklch( 0.5 0.012 250 ) */
-	display              : inline-flex;
-	font-family          : var( --fon-fam-sec );                   /* Font Family Secondary = 'Geist Mono', ui-monospace, SFMono-Regular, monospace */
-	font-size            : var( --fon-siz-bas );                   /* Font Size Base = 11px */
-	font-variant-numeric : tabular-nums;
-	gap                  : var( --spa-hor-m05 );                   /* Spacing Horizontal Base Minus 5 ~= 3.572px */
-	letter-spacing       : calc( var( --cdn-pow-014-rec ) * 1em ); /* Core-Design-Number to the Power of 14 Reciprocal ~= 0.020em */
-
-
-}
-
-.groDonSpa { /* What: Group Done Span. Why: The done count is the figure that changes, so it leads. How: This sets it in the full text color. */
-
-
-	color : var( --tex-mai-col ); /* Text Main Color = oklch( 0.17 0.012 250 ) */
-
-
-}
-
-.groTotSpa { /* What: Group Total Span. Why: The "of total" part should sit quieter than the done count, while still meeting text contrast. How: This keeps it in the muted text color, against the done count's main text color, rather than fading it. */
-
-
-	color : var( --tex-mut-col ); /* Text Muted Color = oklch( 0.5 0.012 250 ) */
-
-
-}
-
-/* #endregion groCouSpa */
-
-/* #endregion heaLefDiv */
-
-
-
-/* #region heaRigDiv */
-
-.heaRigDiv { /* What: Header Right Div. Why: The progress dashes and the add button sit together at the header's right end. How: This lines them up in a centered row, keeping the header a two-child row. */
-
-
-	align-items : center;
-	display     : flex;
-	gap         : var( --spa-hor-m01 ); /* Spacing Horizontal Base Minus 1 = 11px */
-
-
-}
-
-
-/* #region groProDiv */
-
-.groProDiv { /* What: Group Progress Div. Why: One dash per row shows the group's progress at a glance. How: This lays the dashes out in a tight row. */
-
-
-	display : flex;
-	gap     : var( --spa-hor-m05 ); /* Spacing Horizontal Base Minus 5 ~= 3.572px */
-
-
-}
-
-.proDasIta { /* What: Progress Dash Italic. Why: Each row gets a small dash that fills when it's done. How: This draws a small rounded grey bar that fades its fill and clips the sweep overlay. */
-
-
-	background    : var( --bor-mai-col );                                 /* Border Main Color = oklch( 0.91 0.005 240 ) */
-	border-radius : var( --rad-bor-xsm );                                 /* Radius Border Extra Small ~= 3.572px */
-	height        : calc( var( --ver-rhy-m05 ) * 1rem );                  /* Vertical Rhythm Base Minus 5 ~= 3.572px */
-	overflow      : hidden;
-	position      : relative;
-	transition    : background var( --dur-tra-p02 ) var( --mot-sta-eas ); /* Duration Transition Base Plus 2 ~= 277.0ms, Motion Standard Easing = ease */
-	width         : calc( var( --ver-rhy-bas ) * 1rem );                  /* Vertical Rhythm Base ~= 14.572px */
-
-
-}
-.proDasIta[data-dash-done-active] { /* What: Done Progress Dash Italic. Why: A done row's dash should read as filled. How: This fills it with the accent. */
-
-
-	background : var( --acc-mai-col ); /* Accent Main Color = oklch( 0.5 0.14 250 ) */
-
-
-}
-.proDasIta.proDasIta--fresh { /* What: Progress Dash Italic Fresh. Why: The dash for the row just done should sweep full rather than snap. How: This keeps the base grey while the overlay sweeps across it, and must stay after the done rule so it wins. */
-
-
-	background : var( --bor-mai-col ); /* Border Main Color = oklch( 0.91 0.005 240 ) */
-
-
-}
-.proDasIta.proDasIta--fresh::after { /* What: Progress Dash Italic Fresh Sweep. Why: The fill should sweep in from the left. How: This scales an accent overlay from nothing to full width with the shared sweep animation. */
-
-
-	animation        : global( dashFreshSweep ) var( --dur-ani-p03 ) var( --mot-dec-eas ) forwards; /* Duration Animation Base Plus 3 ~= 366.9ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */ /* What: Global dashFreshSweep Keyframes. Why: The dashFreshSweep keyframes are shared with other modules, so they stay in the global sheet. How: global() keeps CSS modules from renaming the keyframe reference to a scoped name that doesn't exist. */
-	background       : var( --acc-mai-col );                                                        /* Accent Main Color = oklch( 0.5 0.14 250 ) */
-	border-radius    : inherit;
-	content          : '';
-	inset            : 0;
-	position         : absolute;
-	transform        : scaleX( 0 );
-	transform-origin : left center;
-
-
-}
-@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Progress Dash Italic. Why: Someone who asked for less motion shouldn't see the dash fade or sweep; the done fill already shows the state. How: This applies only when the reduced-motion preference is set. */
-
-
-	.proDasIta { /* What: Still Progress Dash Italic. Why: The fill should simply switch. How: This turns the fade off. */
-
-
-		transition : none;
-
-
-	}
-	.proDasIta.proDasIta--fresh[data-dash-done-active] { /* What: Filled Progress Dash Italic Fresh. Why: Without its sweep, the dash just done should show its fill at once. How: This gives it the done rule's accent fill, outranking the fresh rule's grey. */
-
-
-		background : var( --acc-mai-col ); /* Accent Main Color = oklch( 0.5 0.14 250 ) */
-
-
-	}
-	.proDasIta.proDasIta--fresh::after { /* What: Hidden Progress Dash Italic Fresh Sweep. Why: Without its sweep the overlay adds nothing. How: This turns the sweep off and hides the overlay. */
-
-
-		animation : none;
-		opacity   : 0;
-
-
-	}
-
-
-}
-
-/* #endregion groProDiv */
-
-
-
 /* #region remAddBut */
 
 .remAddBut,
@@ -380,10 +155,6 @@
 }
 
 /* #endregion remAddBut */
-
-/* #endregion heaRigDiv */
-
-/* #endregion groHeaHed */
 
 
 

@@ -38,7 +38,7 @@ import { useLeaMouFun } from '../../ui/leave-mount.ts';   // What: Use Leave Mou
 
 // #region Components
 
-type GhcProTyp = { donCouNum : number, ediModBoo : boolean, groNamStr : string, logOpeBoo? : boolean, merPenObj? : { newStr : string, oldStr : string } | null, onCanMerFun? : () => void, onConMerFun? : () => void, onGriDowFun? : ( poiEveObj : React.PointerEvent< HTMLElement > ) => void, onRenGroFun? : ( newValStr : string ) => void, onTogLogFun? : () => void, totCouNum : number, valNamFun? : ( rawValStr : string ) => string | null }; // What: Group-Header-Component Props Type. Why: A group header shows its progress and, in Edit Mode, renames and reorders its group, while the Reminders header uses only the basics. How: This types GroHeaCom's props, with every rename, merge, reorder, and log prop optional.
+type GhcProTyp = { donCouNum : number, ediModBoo : boolean, fixNamBoo? : boolean, groNamStr : string, logOpeBoo? : boolean, merPenObj? : { newStr : string, oldStr : string } | null, onCanMerFun? : () => void, onConMerFun? : () => void, onGriDowFun? : ( poiEveObj : React.PointerEvent< HTMLElement > ) => void, onRenGroFun? : ( newValStr : string ) => void, onTogLogFun? : () => void, rigEle? : React.ReactNode, totCouNum : number, valNamFun? : ( rawValStr : string ) => string | null }; // What: Group-Header-Component Props Type. Why: A group header shows its progress and, in Edit Mode, renames and reorders its group, while the Reminders header gives it a fixed name and an add button of its own. How: This types GroHeaCom's props, with every rename, merge, reorder, and log prop optional, and the fixed-name flag and right slot optional too.
 
 // #region GroHeaCom
 
@@ -56,6 +56,10 @@ type GhcProTyp = { donCouNum : number, ediModBoo : boolean, groNamStr : string, 
  *
  * @param props.donCouNum   - Done Count Number: {@link curDonNum}
  * @param props.ediModBoo   - Edit Mode Boolean: {@link ediModBoo}
+ * @param props.fixNamBoo   - Fixed Name Boolean: Whether the name is a fixed
+ *                            title that Edit Mode never renames, which also
+ *                            leaves out the merge and name-error banners,
+ *                            defaulting to false.
  * @param props.groNamStr   - Group Name String: The group's own current
  *                            display name.
  * @param props.logOpeBoo   - Log Open Boolean: Whether this group's own Day
@@ -71,6 +75,9 @@ type GhcProTyp = { donCouNum : number, ediModBoo : boolean, groNamStr : string, 
  *                            of this group.
  * @param props.onTogLogFun - On Toggle Log Function: Toggles this group's own
  *                            Day Log panel.
+ * @param props.rigEle      - Right Element: Extra content that sits beside the
+ *                            progress dashes at the header's right end, such
+ *                            as an add button, or undefined for none.
  * @param props.totCouNum   - Total Count Number: How many rows this group has
  *                            in total.
  * @param props.valNamFun   - Validate Name Function: Validates a typed rename,
@@ -78,7 +85,7 @@ type GhcProTyp = { donCouNum : number, ediModBoo : boolean, groNamStr : string, 
  *                            when it is fine.
  *
  * @returns This group's own header element, plus any merge-confirm or
- *          name-error banner beneath it.
+ *          name-error banner beneath it, unless its name is fixed.
  *
  * @example
  * ```tsx
@@ -87,7 +94,7 @@ type GhcProTyp = { donCouNum : number, ediModBoo : boolean, groNamStr : string, 
  *
 */
 
-function GroHeaCom ( { donCouNum, ediModBoo, groNamStr, logOpeBoo = false, merPenObj, onCanMerFun, onConMerFun, onGriDowFun, onRenGroFun, onTogLogFun, totCouNum, valNamFun } : GhcProTyp ) : React.JSX.Element {
+function GroHeaCom ( { donCouNum, ediModBoo, fixNamBoo = false, groNamStr, logOpeBoo = false, merPenObj, onCanMerFun, onConMerFun, onGriDowFun, onRenGroFun, onTogLogFun, rigEle, totCouNum, valNamFun } : GhcProTyp ) : React.JSX.Element {
 
 
 	// #region Cascade Dash Animation
@@ -311,6 +318,35 @@ function GroHeaCom ( { donCouNum, ediModBoo, groNamStr, logOpeBoo = false, merPe
 
 
 
+	const proDivEle = ( // What: Progress Dash Row Element. Why: The dash row sits either directly in the header or beside the caller's right slot, so it is built once. How: This maps one dash per row in the group, flagging the done ones and whichever one just turned fresh.
+
+
+		<div className={ cssModObj.groProDiv }>{ /* What: Group Progress Div Element. Why: The dash-bar row is its own visual band beneath the name/count row. How: This maps one dash per row in the group, flagging the done ones and whichever one just turned fresh. */ }
+
+
+			{ [ ...Array( totCouNum ).keys() ].map( ( curIndNum ) => ( // What: Dash Row Map. Why: One dash is needed per row in this group, regardless of what data backs it. How: This maps every index from 0 to totCouNum - 1 (Array.keys yields the indices themselves) to one <i>.
+
+
+				<i
+					key={ curIndNum }
+
+					className={` ${ cssModObj.proDasIta }   ${ curIndNum === freIndNum ? cssModObj.proDasItaFresh : '' } `}
+
+					data-dash-done-active={ curIndNum < donCouNum || undefined } // What: Dash Done Active Attribute. Why: A done row's dash is filled by its module. How: This sets the presence-only attribute on every dash below donCouNum and removes it otherwise.
+				/> // What: Progress Dash Italic Element. Why: This is one single dash in the group's own progress bar. How: This marks itself with data-dash-done-active once its own index falls under donCouNum, and takes the module's proDasItaFresh class while it is the dash freIndNum names.
+
+
+			))}
+
+
+		</div>
+
+
+	);
+
+
+
+
 	return (
 
 
@@ -343,7 +379,7 @@ function GroHeaCom ( { donCouNum, ediModBoo, groNamStr, logOpeBoo = false, merPe
 
 
 							<IcoSvgCom
-								className={ cssModObj.groGriSvg }
+								className={ fixNamBoo ? undefined : cssModObj.groGriSvg } // What: Grip Icon Class Choice. Why: The Reminders header's fixed-name grip icon carries no class of its own. How: This passes the class only while the name is not fixed.
 
 								icoNamStr='griEle'
 								sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
@@ -417,7 +453,7 @@ function GroHeaCom ( { donCouNum, ediModBoo, groNamStr, logOpeBoo = false, merPe
 						/> // What: Group Name Input Element. Why: This is the actual editable field for renaming this group. How: This is a plain, maxLength-capped text input, committed on blur/Enter and cancelled on Escape. Its closing modifier slides it back out as the edit ends. Its data-element-name-hook is read by the tours, help mode, and the test suites.
 
 
-					) : ediModBoo ? ( // What: Rename Button Branch. Why: While Edit Mode is on but the field is closed, the name itself acts as a button that opens it. How: This renders a button showing groNamStr plus an edit glyph, wired to staEdiFun.
+					) : ediModBoo && !fixNamBoo ? ( // What: Rename Button Branch. Why: While Edit Mode is on but the field is closed, the name itself acts as a button that opens it. How: This renders a button showing groNamStr plus an edit glyph, wired to staEdiFun.
 
 
 						<button
@@ -488,130 +524,137 @@ function GroHeaCom ( { donCouNum, ediModBoo, groNamStr, logOpeBoo = false, merPe
 				</div>
 
 
-
-				<div className={ cssModObj.groProDiv }>{ /* What: Group Progress Div Element. Why: The dash-bar row is its own visual band beneath the name/count row. How: This maps one dash per row in the group, flagging the done ones and whichever one just turned fresh. */ }
-
-
-					{ [ ...Array( totCouNum ).keys() ].map( ( curIndNum ) => ( // What: Dash Row Map. Why: One dash is needed per row in this group, regardless of what data backs it. How: This maps every index from 0 to totCouNum - 1 (Array.keys yields the indices themselves) to one <i>.
+				{ rigEle !== undefined ? ( // What: Right Slot Check. Why: A caller with an add button of its own needs it beside the dashes, in a right-hand cluster. How: This wraps the dash row and rigEle in heaRigDiv while rigEle is not undefined, and renders the dash row alone otherwise.
 
 
-						<i
-							key={ curIndNum }
-
-							className={` ${ cssModObj.proDasIta }   ${ curIndNum === freIndNum ? cssModObj.proDasItaFresh : '' } `}
-
-							data-dash-done-active={ curIndNum < donCouNum || undefined } // What: Dash Done Active Attribute. Why: A done row's dash is filled by its module. How: This sets the presence-only attribute on every dash below donCouNum and removes it otherwise.
-						/> // What: Progress Dash Italic Element. Why: This is one single dash in the group's own progress bar. How: This marks itself with data-dash-done-active once its own index falls under donCouNum, and takes the module's proDasItaFresh class while it is the dash freIndNum names.
+					<div className={ cssModObj.heaRigDiv }>{ /* What: Header Right Div Element. Why: The progress dash-bar and the caller's extra control read together on the header's own right side. How: This wraps proDivEle and rigEle. */ }
 
 
-					))}
+						{ proDivEle }
+
+						{ rigEle }
 
 
-				</div>
+					</div>
+
+
+				) : proDivEle }
 
 
 			</header>
 
 
 
-			<div
-				className={ cssModObj.banAleDiv }
-
-				role='status'
-			>{ /* What: Banner Alert Div Element. Why: A status region has to be in the page, empty, from the first render to be announced when its message arrives. How: This holds the merge-confirm banner below while a merge is pending, and sits out of the layout while empty. */ }
+			{ !fixNamBoo && ( // What: Banner Visibility Check. Why: A header with a fixed name has no rename to merge or collide, so it needs neither banner region. How: This renders both banner regions only while fixNamBoo is false.
 
 
-				{ merLeaObj.valAny && ( // What: Merge Confirm Visibility Check. Why: The merge-confirm banner exists while a same-name rename is pending, and through its leave after that. How: This renders the banner only while merLeaObj holds a value.
+				<React.Fragment>{ /* What: Banner Fragment. Why: The merge-confirm region and the name-error region are true siblings with no shared wrapper of their own. How: This groups both without adding an extra DOM node. */ }
 
 
 					<div
-						className={ cssModObj.merConDiv }
+						className={ cssModObj.banAleDiv }
 
-						data-banner-leave-active={ merLeaObj.cloBoo || undefined }
-
-						onAnimationEnd={ merLeaObj.onLeaEndFun }
-					>{ /* What: Merge Confirm Div Element. Why: This is the confirm-before-merging prompt's own root. How: This renders the explanatory message plus its own "Cancel" and "Merge" actions, and leaves on its own animation's end once the merge clears. */ }
+						role='status'
+					>{ /* What: Banner Alert Div Element. Why: A status region has to be in the page, empty, from the first render to be announced when its message arrives. How: This holds the merge-confirm banner below while a merge is pending, and sits out of the layout while empty. */ }
 
 
-						<span className={ cssModObj.banMesSpa }>{ /* What: Banner Message Span Element. Why: The user needs to understand exactly what merging will do before confirming it. How: This renders merLeaObj's own new and old names inside the fixed explanatory copy. */ }
-							A group named “{ merLeaObj.valAny.newStr }” already exists. Merge
-							“{ merLeaObj.valAny.oldStr }”’s pickers into it? This can’t be undone.
-						</span>
+						{ merLeaObj.valAny && ( // What: Merge Confirm Visibility Check. Why: The merge-confirm banner exists while a same-name rename is pending, and through its leave after that. How: This renders the banner only while merLeaObj holds a value.
 
 
+							<div
+								className={ cssModObj.merConDiv }
 
-						<div className={ cssModObj.conActDiv }>{ /* What: Confirm Actions Div Element. Why: The "Cancel" and "Merge" actions read as one paired cluster. How: This wraps both ButBasCom elements below. */ }
+								data-banner-leave-active={ merLeaObj.cloBoo || undefined }
 
-
-							<ButBasCom
-								kinValStr='ghost'
-								sizValStr='sm'
-
-								onClick={ () => { // What: Merge Cancel Click Handler. Why: The banner leaves with its focused "Cancel", so focus must move to the group's rename button, which stays. How: This focuses that button, then cancels the pending merge.
+								onAnimationEnd={ merLeaObj.onLeaEndFun }
+							>{ /* What: Merge Confirm Div Element. Why: This is the confirm-before-merging prompt's own root. How: This renders the explanatory message plus its own "Cancel" and "Merge" actions, and leaves on its own animation's end once the merge clears. */ }
 
 
-									namButRef.current?.focus( { preventScroll : true } ); // What: Rename Button Focus Call. Why: Focus must not fall to the page when the banner leaves. How: This focuses the rename button, which is mounted while the prompt shows.
-
-									onCanMerFun?.(); // What: Merge Cancel Call. Why: The pending merge must be dropped. How: This calls onCanMerFun when the caller gave one.
-
-
-								} }
-							>Cancel</ButBasCom>{ /* What: Button Base Component. Why: This backs out of the pending merge without changing anything. How: This hands focus to the rename button, then calls onCanMerFun. */ }
+								<span className={ cssModObj.banMesSpa }>{ /* What: Banner Message Span Element. Why: The user needs to understand exactly what merging will do before confirming it. How: This renders merLeaObj's own new and old names inside the fixed explanatory copy. */ }
+									A group named “{ merLeaObj.valAny.newStr }” already exists. Merge
+									“{ merLeaObj.valAny.oldStr }”’s pickers into it? This can’t be undone.
+								</span>
 
 
 
-							<ButBasCom
-								kinValStr='primary'
-								sizValStr='sm'
-
-								onClick={ onConMerFun }
-							>Merge</ButBasCom>{ /* What: Button Base Component. Why: This is the actual, confirmed merge trigger. How: This calls onConMerFun. */ }
+								<div className={ cssModObj.conActDiv }>{ /* What: Confirm Actions Div Element. Why: The "Cancel" and "Merge" actions read as one paired cluster. How: This wraps both ButBasCom elements below. */ }
 
 
-						</div>
+									<ButBasCom
+										kinValStr='ghost'
+										sizValStr='sm'
+
+										onClick={ () => { // What: Merge Cancel Click Handler. Why: The banner leaves with its focused "Cancel", so focus must move to the group's rename button, which stays. How: This focuses that button, then cancels the pending merge.
+
+
+											namButRef.current?.focus( { preventScroll : true } ); // What: Rename Button Focus Call. Why: Focus must not fall to the page when the banner leaves. How: This focuses the rename button, which is mounted while the prompt shows.
+
+											onCanMerFun?.(); // What: Merge Cancel Call. Why: The pending merge must be dropped. How: This calls onCanMerFun when the caller gave one.
+
+
+										} }
+									>Cancel</ButBasCom>{ /* What: Button Base Component. Why: This backs out of the pending merge without changing anything. How: This hands focus to the rename button, then calls onCanMerFun. */ }
+
+
+
+									<ButBasCom
+										kinValStr='primary'
+										sizValStr='sm'
+
+										onClick={ onConMerFun }
+									>Merge</ButBasCom>{ /* What: Button Base Component. Why: This is the actual, confirmed merge trigger. How: This calls onConMerFun. */ }
+
+
+								</div>
+
+
+							</div>
+
+
+						) }
 
 
 					</div>
 
 
-				) }
-
-
-			</div>
-
-
-
-			<div
-				id={ aleIdeStr }
-
-				className={ cssModObj.banAleDiv }
-
-				role='alert'
-			>{ /* What: Banner Alert Div Element. Why: An alert region has to be in the page, empty, from the first render to be announced when its message arrives, and the name input describes itself through it. How: This holds the name-collision banner below while one is staged, and sits out of the layout while empty. */ }
-
-
-				{ namLeaObj.valAny && ( // What: Name Error Visibility Check. Why: The collision banner exists while the field is open and an error is staged, and through its leave after that. How: This renders the banner only while namLeaObj holds a message.
-
 
 					<div
-						className={ cssModObj.namConDiv }
+						id={ aleIdeStr }
 
-						data-banner-leave-active={ namLeaObj.cloBoo || undefined }
+						className={ cssModObj.banAleDiv }
 
-						onAnimationEnd={ namLeaObj.onLeaEndFun }
-					>{ /* What: Name Conflict Div Element. Why: A rename collision needs the same visual treatment as the merge-confirm banner above. How: This renders the staged error as the banner's own message, and leaves on its own animation's end once the error clears. */ }
+						role='alert'
+					>{ /* What: Banner Alert Div Element. Why: An alert region has to be in the page, empty, from the first render to be announced when its message arrives, and the name input describes itself through it. How: This holds the name-collision banner below while one is staged, and sits out of the layout while empty. */ }
 
 
-						<span className={ cssModObj.banMesSpa }>{ namLeaObj.valAny }</span>{ /* What: Banner Message Span Element. Why: This is the actual collision message text. How: This renders the banner's own message directly. */ }
+						{ namLeaObj.valAny && ( // What: Name Error Visibility Check. Why: The collision banner exists while the field is open and an error is staged, and through its leave after that. How: This renders the banner only while namLeaObj holds a message.
+
+
+							<div
+								className={ cssModObj.namConDiv }
+
+								data-banner-leave-active={ namLeaObj.cloBoo || undefined }
+
+								onAnimationEnd={ namLeaObj.onLeaEndFun }
+							>{ /* What: Name Conflict Div Element. Why: A rename collision needs the same visual treatment as the merge-confirm banner above. How: This renders the staged error as the banner's own message, and leaves on its own animation's end once the error clears. */ }
+
+
+								<span className={ cssModObj.banMesSpa }>{ namLeaObj.valAny }</span>{ /* What: Banner Message Span Element. Why: This is the actual collision message text. How: This renders the banner's own message directly. */ }
+
+
+							</div>
+
+
+						) }
 
 
 					</div>
 
 
-				) }
+				</React.Fragment>
 
 
-			</div>
+			) }
 
 
 		</React.Fragment>
