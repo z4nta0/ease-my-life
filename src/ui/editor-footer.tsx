@@ -33,7 +33,7 @@ import { useFocHanFun } from './focus-handoff.ts'; // What: Use Focus Handoff Fu
 
 // #region Components
 
-type EfcProTyp = { bloDelEle? : React.ReactNode, canHooStr? : string, claObj? : Record< string, string >, delMesStr? : string, isaNewBoo? : boolean, onCanTasFun : () => void, onDelTasFun : () => void, onDonTasFun : () => void, savHooStr? : string }; // What: Editor-Footer-Component Props Type. Why: The footer runs its parent's "Cancel", "Delete", and "Save", hides "Delete" for an editor that isn't kept yet, and lets an editor word its confirm, swap in a blocked "Delete", and style the row with its own classes. How: This types EdiFooCom's props, with every one but the three handlers optional.
+type EfcProTyp = { bloDelEle? : React.ReactNode, canHooStr? : string, claObj? : Record< string, string >, delMesStr? : string, isaNewBoo? : boolean, onCanTasFun : () => void, onDelTasFun : () => void, onDonTasFun : () => void, savDisBoo? : boolean, savHooStr? : string }; // What: Editor-Footer-Component Props Type. Why: The footer runs its parent's "Cancel", "Delete", and "Save", hides "Delete" for an editor that isn't kept yet, and lets an editor word its confirm, swap in a blocked "Delete", disable "Save", and style the row with its own classes. How: This types EdiFooCom's props, with every one but the three handlers optional.
 
 // #region EdiFooCom
 
@@ -66,6 +66,8 @@ type EfcProTyp = { bloDelEle? : React.ReactNode, canHooStr? : string, claObj? : 
  * @param props.onDelTasFun - On Delete Task Function: Called after a confirmed
  *                            "Delete".
  * @param props.onDonTasFun - On Done Task Function: Called on "Save".
+ * @param props.savDisBoo   - Save Disabled Boolean: Whether "Save" is
+ *                            disabled, defaulting to enabled.
  * @param props.savHooStr   - Save Hook String: The data-element-name-hook on
  *                            the plain footer's "Save", defaulting to none.
  *
@@ -78,7 +80,7 @@ type EfcProTyp = { bloDelEle? : React.ReactNode, canHooStr? : string, claObj? : 
  *
 */
 
-function EdiFooCom ( { bloDelEle, canHooStr, claObj = cssModObj, delMesStr = 'Delete this reminder?', isaNewBoo, onCanTasFun, onDelTasFun, onDonTasFun, savHooStr } : EfcProTyp ) : React.JSX.Element {
+function EdiFooCom ( { bloDelEle, canHooStr, claObj = cssModObj, delMesStr = 'Delete this reminder?', isaNewBoo, onCanTasFun, onDelTasFun, onDonTasFun, savDisBoo, savHooStr } : EfcProTyp ) : React.JSX.Element {
 
 
 	const [ conOpeBoo, setConOpeBoo ] = React.useState( false ); // What: Confirm Open Boolean And Setter. Why: "Delete" is confirm-gated, morphing this footer into a "Delete"/"Cancel" prompt instead of firing immediately. How: This toggles between the plain footer and the confirm prompt.
@@ -205,11 +207,12 @@ function EdiFooCom ( { bloDelEle, canHooStr, claObj = cssModObj, delMesStr = 'De
 				<ButBasCom
 					data-element-name-hook={ savHooStr }
 
+					disabled={ savDisBoo }
 					kinValStr='ghost'
 					sizValStr='sm'
 
 					onClick={ onDonTasFun }
-				>Save</ButBasCom>{ /* What: Button Base Component. Why: This keeps the edit. How: This calls onDonTasFun. Its data-element-name-hook, when savHooStr is given, is read by the tours and the test suites. */ }
+				>Save</ButBasCom>{ /* What: Button Base Component. Why: This keeps the edit. How: This calls onDonTasFun, and is disabled while savDisBoo is true. Its data-element-name-hook, when savHooStr is given, is read by the tours and the test suites. */ }
 
 
 			</div>

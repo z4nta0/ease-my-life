@@ -522,24 +522,30 @@
 }
 
 
-/* #region delConDiv */
+/* #region ediFooDiv */
 
-.delConDiv { /* What: Delete Confirm Div. Why: The question and its actions share one row, swapping in for the footer. How: This spreads them across a centered row and slides it in each time it mounts. */
+.ediFooDiv { /* What: Editor Footer Div. Why: "Delete" sits on the left while "Cancel" and "Save" sit on the right. How: This spreads the row across the footer and slides it in each time it mounts. */
 
 
 	align-items     : center;
 	animation       : global( footerSwapFadeIn ) var( --dur-ani-bas ) var( --mot-dec-eas ) both; /* Duration Animation Base ~= 157.8ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */ /* What: Global footerSwapFadeIn Keyframes. Why: The footerSwapFadeIn keyframes are shared with other modules, so they stay in the global sheet. How: global() keeps CSS modules from renaming the keyframe reference to a scoped name that doesn't exist. */
 	display         : flex;
-	flex-direction  : row;
-	gap             : var( --spa-hor-bas );                                                      /* Spacing Horizontal Base ~= 14.572px */
 	justify-content : space-between;
+	width           : 100%;
 
 
 }
-@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Delete Confirm Div. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
+.ediFooDiv--confirm { /* What: Editor Footer Div Confirm. Why: The question and its actions share one row, swapping in for the footer. How: This spaces them apart, its centering and slide-in coming from the base rule. */
 
 
-	.delConDiv { /* What: Still Delete Confirm Div. Why: The change should happen at once. How: This turns its animation off. */
+	gap : var( --spa-hor-bas ); /* Spacing Horizontal Base ~= 14.572px */
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Editor Footer Div. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
+
+
+	.ediFooDiv { /* What: Still Editor Footer Div. Why: The change should happen at once. How: This turns its animation off. */
 
 
 		animation : none;
@@ -550,7 +556,7 @@
 
 }
 
-.delMesDiv { /* What: Delete Message Div. Why: The question reads as quiet supporting text beside the buttons. How: This sets it small and muted, capped in width and wrapping cleanly. */
+.delMesSpa { /* What: Delete Message Span. Why: The question reads as quiet supporting text beside the buttons. How: This sets it small and muted, capped in width and wrapping cleanly. */
 
 
 	color       : var( --tex-mut-col );                /* Text Muted Color = oklch( 0.5 0.012 250 ) */
@@ -562,7 +568,6 @@
 
 }
 
-
 .delActDiv { /* What: Delete Actions Div. Why: "Cancel" and "Delete" stay together at their natural size. How: This lays them out in a row that never grows or shrinks. */
 
 
@@ -572,38 +577,6 @@
 
 
 }
-
-/* #endregion delConDiv */
-
-
-
-/* #region fooRowDiv */
-
-.fooRowDiv { /* What: Footer Row Div. Why: "Delete" sits on the left while "Cancel" and "Save" sit on the right. How: This spreads the row across the footer and slides it in each time it mounts. */
-
-
-	align-items     : center;
-	animation       : global( footerSwapFadeIn ) var( --dur-ani-bas ) var( --mot-dec-eas ) both; /* Duration Animation Base ~= 157.8ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */ /* What: Global footerSwapFadeIn Keyframes. Why: The footerSwapFadeIn keyframes are shared with other modules, so they stay in the global sheet. How: global() keeps CSS modules from renaming the keyframe reference to a scoped name that doesn't exist. */
-	display         : flex;
-	justify-content : space-between;
-	width           : 100%;
-
-
-}
-@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Footer Row Div. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
-
-
-	.fooRowDiv { /* What: Still Footer Row Div. Why: The change should happen at once. How: This turns its animation off. */
-
-
-		animation : none;
-
-
-	}
-
-
-}
-
 
 .fooRigDiv { /* What: Footer Right Div. Why: "Cancel" and "Save" pair up on the right even when there's no "Delete". How: This lays them out in a fixed-size row pushed right. */
 
@@ -616,7 +589,7 @@
 
 }
 
-/* #endregion fooRowDiv */
+/* #endregion ediFooDiv */
 
 /* #endregion conFooDiv */
 

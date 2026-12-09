@@ -8,7 +8,6 @@ import React     from 'react';                             // What: React. Why: 
 
 
 import { annStaFun    } from '../../ui/announce.ts';                // What: Announce Status Function. Why: A confirmed delete removes its row, which a screen reader user must still hear happened. How: This is called with a short confirmation once the delete is chosen.
-import { ButBasCom    } from '../../ui/button.tsx';                 // What: Button Base Component. Why: ConEdiCom's own "Save"/"Cancel"/"Delete" footer needs consistently-styled buttons. How: This is rendered throughout ConEdiCom below.
 import { CatHeaCom    } from './section-parts.tsx';                 // What: Category Header Component. Why: Every Data tab section opens with the same header shape. How: This is rendered as the section's header.
 import { CodConCom    } from '../../ui/conditional-controls.tsx';   // What: Conditional Control Component. Why: ConEdiCom reuses the exact same "type + settings" editor the Pickers create-flow uses, so both stay in sync. How: This is rendered directly inside ConEdiCom below.
 import { ColDisCom    } from '../../ui/collapse.tsx';               // What: Collapse Disclosure Component. Why: Each conditional row opens and closes with the same collapse-height animation the app's other disclosures use. How: This wraps each row's editor body, driven by that row's open state.
@@ -16,6 +15,7 @@ import { colMapFun    } from '../../state/store.ts';                // What: Col
 import { CON_NAM_OBJ  } from '../../core/conditionals.ts';          // What: Conditionals Namespace Object. Why: A conditional's sortable Odds falls back to the shared default odds. How: This reads CON_NAM_OBJ.DEF_ODD_NUM in conOddFun.
 import { conDraFun    } from '../../ui/conditional-controls.tsx';   // What: Conditional Draft Function. Why: A brand-new conditional started from ConManCom needs the same sensible starting draft the Pickers create-flow uses. How: This is called once when the "Add a conditional" button is clicked.
 import { durMilFun    } from '../../utils/rhythm.ts';               // What: Duration Millisecond Function. Why: Timers that wait on a CSS animation must end with it. How: This returns a duration step's length in milliseconds, matching the stylesheet's own --dur-* tokens.
+import { EdiFooCom    } from '../../ui/editor-footer.tsx';          // What: Editor Footer Component. Why: The conditional editor's "Delete"/"Cancel"/"Save" row and its delete confirm are the shared footer. How: This is rendered once inside ConEdiCom.
 import { firTarFun    } from '../../ui/focus-handoff.ts';           // What: First Target Function. Why: A removed row must name the next row's button, then the add button, as one lookup. How: This is called inside focNexFun.
 import { IcoSvgCom    } from '../../ui/icon.tsx';                   // What: Icon SVG Component. Why: The chevrons and the add control need recognizable glyphs. How: This is rendered throughout ConManCom below.
 import { norConFun    } from '../../core/pickers.ts';               // What: Normalize Conditional Function. Why: A newly-typed conditional name needs the same tidy-casing rule pickers themselves already use. How: This is called on ConManCom's own in-progress draft name.
@@ -27,7 +27,6 @@ import { RowAddCom    } from './section-parts.tsx';                 // What: Row
 import { SED_NAM_OBJ  } from '../../state/seed.ts';                 // What: Seed Namespace Object. Why: Each conditional mode's own label comes from this shared catalog. How: This is read (MOD_DEF_OBJ) in ConManCom for each row's type label.
 import { sorEntFun    } from './list-sorting.ts';                   // What: Sort Entries Function. Why: The conditional list shares the app's own sort-key vocabulary. How: This is called once per comparison inside ConManCom's own sort.
 import { SorSelCom    } from './sort-select.tsx';                   // What: Sort Select Component. Why: The conditional list needs the same sort control every other list uses. How: This is rendered in ConManCom's body with CIS_OPT_ARR as its options.
-import { useEscCanFun } from '../../ui/escape-cancel.ts';           // What: Use Escape Cancel Function. Why: ConEdiCom's Escape key must cancel the current edit (or back out of a delete confirm) the same way every other editor in the app does. How: This is called once inside ConEdiCom.
 import { useFocHanFun } from '../../ui/focus-handoff.ts';           // What: Use Focus Handoff Function. Why: A row's collapse button must hand focus on when it closes the row. How: This is called once inside ConManCom.
 import { useLeaMouFun } from '../../ui/leave-mount.ts';             // What: Use Leave Mount Function. Why: The name error keeps its last message mounted while it fades out. How: This is called once in ConEdiCom to hold namErrStr through its leave.
 import { useNewScrFun } from './row-effects.ts';                    // What: Use New Scroll Function. Why: A freshly-created conditional's form should scroll into view once it has opened. How: This hook scrolls the open row only while a pending new conditional exists.
@@ -180,13 +179,6 @@ type CecProTyp = { actStoObj : ActStoTyp, conDraObj : Partial< ConRcdTyp >, curC
 function ConEdiCom ( { actStoObj, conDraObj, curConObj, isaNewBoo, namErrStr, onCloEdiFun, onDelConFun, onDisDraFun, onSavNewFun, setConDraObj, tidNamStr } : CecProTyp ) : React.JSX.Element {
 
 
-	const [ conDelBoo, setConDelBoo ] = React.useState( false ); // What: Confirm Delete Boolean And Setter. Why: Deleting an existing conditional needs an inline confirm step before it actually happens. How: This is flipped true by the "Delete" button and read below to swap in the confirm row.
-
-	const conCanRef = React.useRef< HTMLButtonElement | null >( null ); // What: Confirm Cancel Reference. Why: Opening the delete confirm removes the focused "Delete" button, so focus needs the confirm's "Cancel" to land on. How: This is attached to the confirm's "Cancel" button below.
-	const delButRef = React.useRef< HTMLButtonElement | null >( null ); // What: Delete Button Reference. Why: Closing the delete confirm removes the focused "Cancel" button, so focus needs the footer's "Delete" to return to. How: This is attached to the footer's "Delete" button below.
-
-	const reqFocFun = useFocHanFun(); // What: Request Focus Function. Why: A footer swap must name where focus goes before the focused button unmounts. How: This is called by each handler that swaps the footer, naming the button that takes its place.
-
 	const namLeaObj = useLeaMouFun( namErrStr ); // What: Name Leave Object. Why: The name error must stay mounted through its fade out after the error clears. How: This keeps the last namErrStr in the paragraph until the leave animation ends, or null when none was shown.
 
 
@@ -224,18 +216,6 @@ function ConEdiCom ( { actStoObj, conDraObj, curConObj, isaNewBoo, namErrStr, on
 
 
 	};
-
-
-
-	useEscCanFun( true, () => { // What: Use Escape Cancel Function. Why: Escape should back out of the delete confirm if it's showing, otherwise cancel the edit itself. How: This is always active while this row is mounted.
-
-
-		if ( conDelBoo ) { reqFocFun( delButRef ); setConDelBoo( false ); } // What: Close Confirm Branch. Why: While the delete confirm prompt is showing, Escape should just back out of it instead of cancelling the whole edit, and the focused confirm button goes with the prompt. How: This asks for focus on the footer's "Delete", then closes the confirm by setting conDelBoo false.
-
-		else canConFun(); // What: Cancel Edit Branch. Why: With no confirm prompt up, Escape should cancel the edit like canConFun's own explicit "Cancel" button. How: This calls canConFun.
-
-
-	} );
 
 
 
@@ -280,111 +260,19 @@ function ConEdiCom ( { actStoObj, conDraObj, curConObj, isaNewBoo, namErrStr, on
 					className={ cssModObj.conFooDiv }
 
 					data-element-name-hook='conFooDiv'
-				>{ /* What: Conditional Footer Div Element. Why: "Delete"/"Cancel"/"Save" (or the delete confirm) needs its own bottom group. How: This renders whichever of the 2 footer states below matches conDelBoo. Its data-element-name-hook is read by help mode and the test suites. */ }
+				>{ /* What: Conditional Footer Div Element. Why: "Delete"/"Cancel"/"Save" (or the delete confirm) needs its own bottom group. How: This wraps the shared footer below. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
-					{ conDelBoo ? ( // What: Confirm Delete Check. Why: "Delete" morphs the footer into an inline confirm before actually deleting. How: This renders the confirm row while conDelBoo is true.
+					<EdiFooCom
+						claObj={ cssModObj }
+						delMesStr={ `Delete the “${ curConObj.name }” conditional? Pickers using it will be detached. This can’t be undone.` }
+						isaNewBoo={ isaNewBoo }
+						savDisBoo={ !!namErrStr }
 
-
-						<div
-							key='confirm' // What: Confirm Key. Why: Each footer state should replay the footer swap fade when it appears. How: A new key remounts the row when the footer changes state.
-
-							className={ cssModObj.delConDiv }
-						>{ /* What: Delete Confirm Div Element. Why: The confirm message and its own "Cancel"/"Delete" buttons need their own grouped row. How: This wraps the confirm message and the delActDiv row below. */ }
-
-
-							<div className={ cssModObj.delMesDiv }>Delete the “{ curConObj.name }” conditional? Pickers using it will be detached. This can’t be undone.</div>{ /* What: Delete Message Div Element. Why: A destructive action needs an explicit, specific warning before it happens. How: This names the conditional and states that any picker using it will be detached. */ }
-
-
-
-							<div className={ cssModObj.delActDiv }>{ /* What: Delete Actions Div Element. Why: The confirm's own "Cancel" and "Delete" buttons need their own row. How: This wraps both ButBasCom instances below. */ }
-
-
-								<ButBasCom
-									ref={ conCanRef }
-
-									kinValStr='ghost'
-									sizValStr='sm'
-
-									onClick={ () => { reqFocFun( delButRef ); setConDelBoo( false ); } } // What: Close Confirm Click. Why: Backing out must leave focus on the footer's "Delete", where the person started. How: This asks for focus on delButRef, then closes the confirm.
-								>Cancel</ButBasCom>{ /* What: Button Base Component. Why: Backing out of the confirm should not delete anything. How: This closes the confirm row. */ }
-
-
-
-								<ButBasCom
-									data-element-name-hook='delActBut'
-
-									kinValStr='danger'
-									sizValStr='sm'
-
-									onClick={ () => onDelConFun() }
-								>Delete</ButBasCom>{ /* What: Button Base Component. Why: This is the actual, final destructive action. How: This calls onDelConFun on click. Its data-element-name-hook is read by help mode. */ }
-
-
-							</div>
-
-
-						</div>
-
-
-					) : ( // What: Plain Foot Branch. Why: With no delete confirmation pending, the normal "Delete"/"Cancel"/"Save" footer belongs here instead. How: This renders the else branch, taken while conDelBoo is false.
-
-
-						<div
-							key='foot' // What: Footer Key. Why: Each footer state should replay the footer swap fade when it appears. How: A new key remounts the row when the footer changes state.
-
-							className={ cssModObj.fooRowDiv }
-						>{ /* What: Footer Row Div Element. Why: "Delete" (left, existing conditionals only) and "Cancel"/"Save" (right) both belong in the same footer row. How: This conditionally renders the "Delete" ButBasCom, then the fooRigDiv div below. */ }
-
-
-							{ !isaNewBoo && ( // What: Existing Conditional Check. Why: A brand-new conditional has nothing saved to delete. How: This renders the "Delete" button only while isaNewBoo is false.
-
-
-								<ButBasCom
-									ref={ delButRef }
-
-									data-element-name-hook='delActBut'
-
-									icoNamStr='traEle'
-									kinValStr='danger'
-									sizValStr='sm'
-
-									onClick={ () => { reqFocFun( conCanRef ); setConDelBoo( true ); } } // What: Open Confirm Click. Why: The "Delete" button leaves the page when the confirm opens, so focus must move to the confirm's "Cancel". How: This asks for focus on conCanRef, then opens the confirm.
-								>Delete</ButBasCom> // What: Button Base Component. Why: A brand-new, not-yet-saved conditional has nothing to delete yet. How: This opens the inline delete confirm, rendered only while isaNewBoo is false. Its data-element-name-hook is read by help mode.
-
-
-							) }
-
-
-
-							<div className={ cssModObj.fooRigDiv }>{ /* What: Footer Right Div Element. Why: "Cancel" and "Save" anchor to the footer's own right edge. How: This wraps both ButBasCom instances below. */ }
-
-
-								<ButBasCom
-									kinValStr='ghost'
-									sizValStr='sm'
-
-									onClick={ canConFun }
-								>Cancel</ButBasCom>{ /* What: Button Base Component. Why: This discards a brand-new conditional or closes an existing one's edits. How: This calls canConFun on click. */ }
-
-
-
-								<ButBasCom
-									disabled={ !!namErrStr }
-									kinValStr='ghost'
-									sizValStr='sm'
-
-									onClick={ savConFun }
-								>Save</ButBasCom>{ /* What: Button Base Component. Why: This commits the draft's own fields. How: This calls savConFun on click, disabled while namErrStr holds a message. */ }
-
-
-							</div>
-
-
-						</div>
-
-
-					) }
+						onCanTasFun={ canConFun }
+						onDelTasFun={ onDelConFun }
+						onDonTasFun={ savConFun }
+					/>{ /* What: Editor Footer Component. Why: The conditional editor ends in the shared "Delete"/"Cancel"/"Save" row, whose delete confirm hands focus on. How: This renders EdiFooCom with this editor's own classes, its own confirm question, and "Save" disabled while namErrStr holds a message, so a brand-new conditional shows no "Delete". */ }
 
 
 				</div>
