@@ -68,63 +68,6 @@ type IteFlaTyp = { anyBoo : boolean, autBoo : boolean, donBoo : boolean, pusBoo 
 
 // #region Helpers
 
-// #region conSubFun
-
-/**
- * conSubFun = Conditional Subline Function
- *
- * @summary
- * Computes a conditional's own subline text: a soonest-latest day
- * range for ease modes, an odds percentage for dynamic/weighted, or a
- * flat "50% odds" for random.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param conRcdObj - Conditional Record Object: The conditional record itself.
- *
- * @returns The conditional's own subline string.
- *
- * @example
- * ```ts
- * conSubFun(conRcdObj) // => subline string
- * ```
- *
-*/
-
-function conSubFun ( conRcdObj : ConRcdTyp ) : string {
-
-
-	if ( conRcdObj.mode === 'ease-up' || conRcdObj.mode === 'ease-down' ) { // What: Ease Mode Branch. Why: Both ease modes phrase their own subline as a soonest-latest day range. How: This computes that range from conRcdObj's own threshold/ease-min/ease-max.
-
-
-		const thrValNum = conRcdObj.threshold ?? PIC_NAM_OBJ.THR_VAL_NUM;                                                            // What: Threshold Value Number. Why: This conditional's own range is relative to its own threshold, falling back to the shared default. How: This reads conRcdObj's own threshold, or THR_VAL_NUM when it has none set.
-		const sooDayNum = Math.max( 1, Math.round( thrValNum / ( conRcdObj.easeMax ?? PIC_NAM_OBJ.DEF_EAS_OBJ.easeMax ) ) );         // What: Soonest Day Number. Why: This is the earliest day count the range can show. How: This divides thrValNum by conRcdObj's own easeMax (or DEF_EAS_OBJ's), floored at 1 whole day.
-		const latDayNum = Math.max( sooDayNum, Math.round( thrValNum / ( conRcdObj.easeMin ?? PIC_NAM_OBJ.DEF_EAS_OBJ.easeMin ) ) ); // What: Latest Day Number. Why: This is the latest day count the range can show, never earlier than sooDayNum. How: This divides thrValNum by conRcdObj's own easeMin (or DEF_EAS_OBJ's), floored at sooDayNum itself.
-
-
-
-		return `range ${ sooDayNum }–${ latDayNum } days`; // What: Ease Range Return. Why: The caller needs the final range string back. How: This joins sooDayNum and latDayNum with an en dash between them.
-
-
-	}
-
-
-
-	if ( conRcdObj.mode === 'dynamic' ) return `${ conRcdObj.oddsPct ?? CON_NAM_OBJ.DEF_ODD_NUM }%+ odds`; // What: Dynamic Mode Return. Why: Dynamic odds are a floor rather than a fixed value. How: This reads conRcdObj's own oddsPct, defaulting to CON_NAM_OBJ.DEF_ODD_NUM, with a trailing "+" to signal it only ever climbs.
-
-
-
-	if ( conRcdObj.mode === 'weighted' ) return `${ conRcdObj.oddsPct ?? CON_NAM_OBJ.DEF_ODD_NUM }% odds`; // What: Weighted Mode Return. Why: Weighted odds are a fixed value, unlike dynamic's floor. How: This reads conRcdObj's own oddsPct, defaulting to CON_NAM_OBJ.DEF_ODD_NUM.
-
-
-
-	return '50% odds'; // What: Random Mode Return. Why: Random mode always runs at a flat 50/50. How: This is the final fallback once neither the ease, dynamic, nor weighted branches above matched.
-
-
-}
-
-// #endregion conSubFun
-
 
 
 // #region dayFlaFun
@@ -215,6 +158,111 @@ function dayFlaFun ( picLogArr : PclRowTyp[], picIdeStr : string, dayKeyStr : st
 }
 
 // #endregion dayFlaFun
+
+
+
+// #region easRanFun
+
+/**
+ * easRanFun = Ease Range Function
+ *
+ * @summary
+ * Works out the soonest and latest day counts an ease mode's range spans,
+ * from the threshold a charge must reach and the largest and smallest ease
+ * values. The soonest is at least 1, and the latest is never earlier than the
+ * soonest.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param thrValNum - Threshold Value Number: The charge threshold.
+ * @param easMaxNum - Ease Maximum Number: The largest ease value, which gives
+ *                    the soonest day.
+ * @param easMinNum - Ease Minimum Number: The smallest ease value, which gives
+ *                    the latest day.
+ *
+ * @returns An object holding the soonest and latest day counts.
+ *
+ * @example
+ * ```ts
+ * easRanFun(100, 50, 10) // => { latDayNum: 10, sooDayNum: 2 }
+ * ```
+ *
+*/
+
+const easRanFun = ( thrValNum : number, easMaxNum : number, easMinNum : number ) => { // What: Ease Range Function. Why: See the doc comment just above. How: This divides thrValNum by each ease value, rounds, and keeps the latest day from falling before the soonest.
+
+
+	const sooDayNum = Math.max( 1, Math.round( thrValNum / easMaxNum ) );          // What: Soonest Day Number. Why: This is the earliest day count the range can show. How: This divides thrValNum by easMaxNum, rounds, and floors the result at 1.
+	const latDayNum = Math.max( sooDayNum, Math.round( thrValNum / easMinNum ) ); // What: Latest Day Number. Why: This is the latest day count the range can show, never earlier than sooDayNum. How: This divides thrValNum by easMinNum, rounds, and floors the result at sooDayNum.
+
+
+
+	return { latDayNum, sooDayNum }; // What: Range Return. Why: The caller needs both day counts back. How: This returns them as one object.
+
+
+};
+
+// #endregion easRanFun
+
+
+
+
+// #region conSubFun
+
+/**
+ * conSubFun = Conditional Subline Function
+ *
+ * @summary
+ * Computes a conditional's own subline text: a soonest-latest day
+ * range for ease modes, an odds percentage for dynamic/weighted, or a
+ * flat "50% odds" for random.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param conRcdObj - Conditional Record Object: The conditional record itself.
+ *
+ * @returns The conditional's own subline string.
+ *
+ * @example
+ * ```ts
+ * conSubFun(conRcdObj) // => subline string
+ * ```
+ *
+*/
+
+function conSubFun ( conRcdObj : ConRcdTyp ) : string {
+
+
+	if ( conRcdObj.mode === 'ease-up' || conRcdObj.mode === 'ease-down' ) { // What: Ease Mode Branch. Why: Both ease modes phrase their own subline as a soonest-latest day range. How: This computes that range from conRcdObj's own threshold/ease-min/ease-max.
+
+
+		const thrValNum = conRcdObj.threshold ?? PIC_NAM_OBJ.THR_VAL_NUM; // What: Threshold Value Number. Why: This conditional's own range is relative to its own threshold, falling back to the shared default. How: This reads conRcdObj's own threshold, falling back to PIC_NAM_OBJ.THR_VAL_NUM.
+
+		const { latDayNum, sooDayNum } = easRanFun( thrValNum, conRcdObj.easeMax ?? PIC_NAM_OBJ.DEF_EAS_OBJ.easeMax, conRcdObj.easeMin ?? PIC_NAM_OBJ.DEF_EAS_OBJ.easeMin ); // What: Soonest Day Number And Latest Day Number. Why: The range needs its earliest and latest day counts. How: This takes both from easRanFun, using the conditional's own ease values or the shared defaults.
+
+
+
+		return `range ${ sooDayNum }–${ latDayNum } days`; // What: Ease Range Return. Why: The caller needs the final range string back. How: This joins sooDayNum and latDayNum with an en dash between them.
+
+
+	}
+
+
+
+	if ( conRcdObj.mode === 'dynamic' ) return `${ conRcdObj.oddsPct ?? CON_NAM_OBJ.DEF_ODD_NUM }%+ odds`; // What: Dynamic Mode Return. Why: Dynamic odds are a floor rather than a fixed value. How: This reads conRcdObj's own oddsPct, defaulting to CON_NAM_OBJ.DEF_ODD_NUM, with a trailing "+" to signal it only ever climbs.
+
+
+
+	if ( conRcdObj.mode === 'weighted' ) return `${ conRcdObj.oddsPct ?? CON_NAM_OBJ.DEF_ODD_NUM }% odds`; // What: Weighted Mode Return. Why: Weighted odds are a fixed value, unlike dynamic's floor. How: This reads conRcdObj's own oddsPct, defaulting to CON_NAM_OBJ.DEF_ODD_NUM.
+
+
+
+	return '50% odds'; // What: Random Mode Return. Why: Random mode always runs at a flat 50/50. How: This is the final fallback once neither the ease, dynamic, nor weighted branches above matched.
+
+
+}
+
+// #endregion conSubFun
 
 
 
@@ -395,8 +443,7 @@ function iteSubFun ( picRcdObj : PicRcdTyp, iteRcdObj : IteRcdTyp, booValNum : n
 
 		const easMinNum = iteRcdObj.easeMin ?? picRcdObj.easeMin ?? 1;                                                                             // What: Ease Minimum Number. Why: The range below needs this item's own effective ease-min, falling back to its picker's own. How: This reads iteRcdObj's own easeMin, then picRcdObj's own, then 1.
 		const easMaxNum = iteRcdObj.easeMax ?? picRcdObj.easeMax ?? 1;                                                                             // What: Ease Maximum Number. Why: The range below needs this item's own effective ease-max, falling back to its picker's own. How: This reads iteRcdObj's own easeMax, then picRcdObj's own, then 1.
-		const sooDayNum = Math.max( 1, Math.round( PIC_NAM_OBJ.THR_VAL_NUM / easMaxNum ) );                                                        // What: Soonest Day Number. Why: This is the earliest day count the range can show. How: This divides THR_VAL_NUM by easMaxNum, floored at 1 whole day.
-		const latDayNum = Math.max( sooDayNum, Math.round( PIC_NAM_OBJ.THR_VAL_NUM / easMinNum ) );                                                // What: Latest Day Number. Why: This is the latest day count the range can show, never earlier than sooDayNum. How: This divides THR_VAL_NUM by easMinNum, floored at sooDayNum itself.
+		const { latDayNum, sooDayNum } = easRanFun( PIC_NAM_OBJ.THR_VAL_NUM, easMaxNum, easMinNum ); // What: Soonest Day Number And Latest Day Number. Why: The range needs its earliest and latest day counts. How: This takes both from easRanFun, using this item's own ease values.
 		const uniWorStr = ( picRcdObj.cadence && picRcdObj.cadence !== 'daily' ) ? CAD_NAM_OBJ.uniWorFun( picRcdObj.cadence, latDayNum ) : 'days'; // What: Unit Word String. Why: A non-daily cadence needs its own scaled unit word (e.g. "weeks") instead of always "days". How: This calls CAD_NAM_OBJ.uniWorFun for a real non-daily cadence, otherwise falls back to the literal word "days".
 
 
@@ -414,6 +461,64 @@ function iteSubFun ( picRcdObj : PicRcdTyp, iteRcdObj : IteRcdTyp, booValNum : n
 }
 
 // #endregion iteSubFun
+
+
+
+// #region modLabFun
+
+/**
+ * modLabFun = Mode Label Function
+ *
+ * @summary
+ * Resolves the display label of a picker or conditional mode, the same one
+ * its mode radios show. An unknown mode reads as its raw key.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param modStr - Mode String: The mode key to label.
+ *
+ * @returns The mode's display label, or the raw key when it has none.
+ *
+ * @example
+ * ```ts
+ * modLabFun('ease-up') // => 'Ease Up'
+ * ```
+ *
+*/
+
+const modLabFun = ( modStr : string ) : string => ( SED_NAM_OBJ.MOD_DEF_OBJ[ modStr as keyof typeof SED_NAM_OBJ.MOD_DEF_OBJ ] || {} ).labStr || modStr; // What: Mode Label Function. Why: See the doc comment just above. How: This reads MOD_DEF_OBJ's own label for modStr, falling back to the raw key for an unknown one. // What: Type Assertion Note. Why: The mode arrives as a plain string, but only a known key finds a label. How: The as narrows modStr to MOD_DEF_OBJ's keys, and an unknown key reads undefined at run time.
+
+// #endregion modLabFun
+
+
+
+
+// #region neuModFun
+
+/**
+ * neuModFun = Neutral Mode Function
+ *
+ * @summary
+ * Says whether a mode reads neutral: the weighted and random modes get a
+ * visually neutral pill instead of a tinted one.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param modStr - Mode String: The mode key to check.
+ *
+ * @returns True for the weighted and random modes, false for any other.
+ *
+ * @example
+ * ```ts
+ * neuModFun('random') // => true
+ * ```
+ *
+*/
+
+const neuModFun = ( modStr : string ) : boolean => modStr === 'weighted' || modStr === 'random'; // What: Neutral Mode Function. Why: See the doc comment just above. How: This checks modStr against both literal keys.
+
+// #endregion neuModFun
+
 
 // #endregion Helpers
 
@@ -504,6 +609,74 @@ function IcoSetCom ( { className, icoKeyStr, strWidNum = 2 } : IecProTyp ) : Rea
 }
 
 // #endregion IcoSetCom
+
+
+
+type KecProTyp = { icoKeyStr : string, labStr : string, staClaStr : string, strWidNum? : number }; // What: Key-Entry-Component Props Type. Why: Each legend entry names its chip's glyph, tint, stroke, and label. How: This types KeyEntCom's props, with the stroke width optional.
+
+// #region KeyEntCom
+
+/**
+ * KeyEntCom = Key Entry Component
+ *
+ * @summary
+ * Renders one entry of the Day Log legend: the glyph a status chip uses,
+ * tinted like the real chip, beside a bold label saying what the chip means.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param props.icoKeyStr - Icon Key String: Which glyph the chip uses.
+ * @param props.labStr    - Label String: The bold text naming the chip.
+ * @param props.staClaStr - Status Class String: This module's class that
+ *                          tints the glyph like the real chip.
+ * @param props.strWidNum - Stroke Width Number: The glyph's stroke width,
+ *                          omitted for the icon's own default.
+ *
+ * @returns The legend entry.
+ *
+ * @example
+ * ```tsx
+ * KeyEntCom({ icoKeyStr, labStr, staClaStr }) // => <KeyEntCom />
+ * ```
+ *
+*/
+
+function KeyEntCom ( { icoKeyStr, labStr, staClaStr, strWidNum } : KecProTyp ) : React.JSX.Element {
+
+
+	return (
+
+
+		<span className={ cssModObj.keyEntSpa }>{ /* What: Key Entry Span Element. Why: The legend needs an entry explaining one status chip. How: This renders the chip's glyph plus its own bold label. */ }
+
+
+			<span className={` ${ cssModObj.staIcoSpa }   ${ staClaStr } `}>{ /* What: Status Icon Span Element. Why: The legend icon is tinted like the real chip. How: This wraps the glyph in the chip's own color class. */ }
+
+
+				<IcoSetCom
+					className={ cssModObj.icoGlySvg }
+
+					icoKeyStr={ icoKeyStr }
+					strWidNum={ strWidNum }
+				/>{ /* What: Icon Set Component. Why: The legend shows the same glyph the chip uses. How: This draws the shape icoKeyStr names. */ }
+
+
+			</span>
+
+
+
+			<b className={ cssModObj.keyNamBol }>{ labStr }</b>{ /* What: Key Name Bold Element. Why: The legend names what the chip means. How: This renders the bold label. */ }
+
+
+		</span>
+
+
+	);
+
+
+}
+
+// #endregion KeyEntCom
 
 
 
@@ -1063,8 +1236,8 @@ function ConSecCom ( { picGroArr, staAppObj } : CncProTyp ) : React.JSX.Element 
 					const trgFlaBoo = CON_NAM_OBJ.supGatFun( conRcdObj );                                           // What: Triggered Flag Boolean. Why: Both the pill and the affected-pickers wording below depend on whether this conditional actually fired today. How: This calls CON_NAM_OBJ.supGatFun, the shared active-and-triggered check.
 					const hasValBoo = CON_NAM_OBJ.modValFun( conRcdObj.mode );                                      // What: Has Value Boolean. Why: Some conditional modes track no value at all. How: This asks CON_NAM_OBJ.modValFun for conRcdObj's own mode.
 					const genSnaObj = genConObj[ conRcdObj.id ];                                                    // What: Generation Snapshot Object. Why: The value cells below need this conditional's own at-generation snapshot, if any. How: This reads genConObj's own entry for conRcdObj's own ID.
-					const neuModBoo = conRcdObj.mode === 'weighted' || conRcdObj.mode === 'random';                 // What: Neutral Mode Boolean. Why: These 2 modes get a visually neutral pill instead of a tinted one. How: This checks conRcdObj's own mode against both literal keys.
-					const modLabStr = ( SED_NAM_OBJ.MOD_DEF_OBJ[ conRcdObj.mode ] || {} ).labStr || conRcdObj.mode; // What: Mode Label String. Why: The row's own mode pill needs the final resolved label. How: This reads MOD_DEF_OBJ's own label for conRcdObj's own mode, falling back to the raw mode key for an unknown one.
+					const neuModBoo = neuModFun( conRcdObj.mode ); // What: Neutral Mode Boolean. Why: These 2 modes get a visually neutral pill instead of a tinted one. How: This asks neuModFun about conRcdObj's own mode.
+					const modLabStr = modLabFun( conRcdObj.mode ); // What: Mode Label String. Why: The row's own mode pill needs the final resolved label. How: This asks modLabFun for conRcdObj's own mode.
 					const attJsxArr = attNamArr.map( ( curNamStr, curIndNum ) => <React.Fragment key={ curNamStr }>{ curIndNum ? ', ' : '' }<b className={ cssModObj.affNamBol }>{ curNamStr }</b></React.Fragment> ); // What: Attached JSX Array. Why: Both branches of the affected-pickers strip below need this exact same comma-joined name list. How: This maps attNamArr into one comma-prefixed bold name per entry, computed once for reuse.
 
 
@@ -1230,8 +1403,8 @@ function PicBloCom ( { dayKeyStr, isaSupBoo, picRcdObj, staAppObj } : PlcProTyp 
 	const iteFlaMap = dayFlaFun( staAppObj.pickLog, picRcdObj.id, dayKeyStr );                        // What: Item Flags Map Call. Why: Every item row below needs its own today's-events flags. How: This calls dayFlaFun for this exact picker/day.
 	const genIteObj = ( staAppObj.today.genLog && staAppObj.today.genLog.items ) || {};               // What: Generation Item Object. Why: The value cells below need each item's own at-generation snapshot. How: This reads staAppObj's own today.genLog.items, or an empty object when there is none yet.
 	const hasRowBoo = iteFlaMap.size > 0;                                                             // What: Has Row Boolean. Why: A manual override on an otherwise-suppressed picker must still render its real table, not the static rested row. How: This is true once any item earned at least one flag today.
-	const modLabStr = ( SED_NAM_OBJ.MOD_DEF_OBJ[ picRcdObj.mode ] || {} ).labStr || picRcdObj.mode;   // What: Mode Label String. Why: The header pill below needs the final resolved label. How: This reads MOD_DEF_OBJ's own label for picRcdObj's own mode, falling back to the raw mode key for an unknown one.
-	const neuModBoo = picRcdObj.mode === 'weighted' || picRcdObj.mode === 'random';                   // What: Neutral Mode Boolean. Why: These 2 modes get a visually neutral pill instead of a tinted one. How: This checks picRcdObj's own mode against both literal keys.
+	const modLabStr = modLabFun( picRcdObj.mode ); // What: Mode Label String. Why: The header pill below needs the final resolved label. How: This asks modLabFun for picRcdObj's own mode.
+	const neuModBoo = neuModFun( picRcdObj.mode ); // What: Neutral Mode Boolean. Why: These 2 modes get a visually neutral pill instead of a tinted one. How: This asks neuModFun about picRcdObj's own mode.
 
 
 	if ( !hasRowBoo && isaSupBoo ) { // What: Suppressed Rest Guard. Why: A picker suppressed today with no pick-log rows of its own today renders as a single static rested row instead of its full table. How: This checks both conditions before returning the rested-row branch below.
@@ -1617,130 +1790,46 @@ function GroLogCom ( { groNamStr, onCloLogFun, staAppObj } : GlcProTyp ) : React
 
 
 
-				<span className={ cssModObj.keyIteSpa }>{ /* What: Key Items Span Element. Why: All 5 legend entries are grouped as one inline run. How: This renders one keyEntSpa span per possible status chip. */ }
+				<span className={ cssModObj.keyIteSpa }>{ /* What: Key Items Span Element. Why: All 5 legend entries are grouped as one inline run. How: This renders one KeyEntCom per possible status chip. */ }
 
 
-					<span className={ cssModObj.keyEntSpa }>{ /* What: Key Entry Span Element. Why: The legend needs an entry explaining the auto-picked chip. How: This renders the shuffle glyph plus its own bold label. */ }
+					<KeyEntCom
+						icoKeyStr='shuEle'
+						labStr='Auto-picked'
+						staClaStr={ cssModObj.staIcoSpaAuto }
+					/>{ /* What: Key Entry Component. Why: The legend needs an entry explaining the auto-picked chip. How: This renders the chip's glyph and its bold label. */ }
 
 
-						<span className={` ${ cssModObj.staIcoSpa }   ${ cssModObj.staIcoSpaAuto } `}>{ /* What: Status Icon Span Element. Why: The legend icon is tinted like the real chip. How: This wraps the glyph in the chip's own color class. */ }
+					<KeyEntCom
+						icoKeyStr='pusEle'
+						labStr='Pushed'
+						staClaStr={ cssModObj.staIcoSpaPush }
+						strWidNum={ 2.4 }
+					/>{ /* What: Key Entry Component. Why: The legend needs an entry explaining the pushed chip. How: This renders the chip's glyph and its bold label. */ }
 
 
-							<IcoSetCom
-								className={ cssModObj.icoGlySvg }
+					<KeyEntCom
+						icoKeyStr='rolEle'
+						labStr='Rolled off'
+						staClaStr={ cssModObj.staIcoSpaRoll }
+						strWidNum={ 2.2 }
+					/>{ /* What: Key Entry Component. Why: The legend needs an entry explaining the rolled off chip. How: This renders the chip's glyph and its bold label. */ }
 
-								icoKeyStr='shuEle'
-							/>{ /* What: Icon Set Component. Why: The legend shows the same glyph the chip uses. How: This draws the shuEle shape. */ }
 
+					<KeyEntCom
+						icoKeyStr='croEle'
+						labStr='Skipped'
+						staClaStr={ cssModObj.staIcoSpaSkip }
+						strWidNum={ 2.6 }
+					/>{ /* What: Key Entry Component. Why: The legend needs an entry explaining the skipped chip. How: This renders the chip's glyph and its bold label. */ }
 
-						</span>
 
-
-
-						<b className={ cssModObj.keyNamBol }>Auto-picked</b>{ /* What: Key Name Bold Element. Why: The legend names what the chip means. How: This renders the bold label. */ }
-
-
-					</span>
-
-
-
-					<span className={ cssModObj.keyEntSpa }>{ /* What: Key Entry Span Element. Why: The legend needs an entry explaining the pushed chip. How: This renders the push glyph plus its own bold label. */ }
-
-
-						<span className={` ${ cssModObj.staIcoSpa }   ${ cssModObj.staIcoSpaPush } `}>{ /* What: Status Icon Span Element. Why: The legend icon is tinted like the real chip. How: This wraps the glyph in the chip's own color class. */ }
-
-
-							<IcoSetCom
-								className={ cssModObj.icoGlySvg }
-
-								icoKeyStr='pusEle'
-								strWidNum={ 2.4 }
-							/>{ /* What: Icon Set Component. Why: The legend shows the same glyph the chip uses. How: This draws the pusEle shape. */ }
-
-
-						</span>
-
-
-
-						<b className={ cssModObj.keyNamBol }>Pushed</b>{ /* What: Key Name Bold Element. Why: The legend names what the chip means. How: This renders the bold label. */ }
-
-
-					</span>
-
-
-
-					<span className={ cssModObj.keyEntSpa }>{ /* What: Key Entry Span Element. Why: The legend needs an entry explaining the rolled-off chip. How: This renders the roll glyph plus its own bold label. */ }
-
-
-						<span className={` ${ cssModObj.staIcoSpa }   ${ cssModObj.staIcoSpaRoll } `}>{ /* What: Status Icon Span Element. Why: The legend icon is tinted like the real chip. How: This wraps the glyph in the chip's own color class. */ }
-
-
-							<IcoSetCom
-								className={ cssModObj.icoGlySvg }
-
-								icoKeyStr='rolEle'
-								strWidNum={ 2.2 }
-							/>{ /* What: Icon Set Component. Why: The legend shows the same glyph the chip uses. How: This draws the rolEle shape. */ }
-
-
-						</span>
-
-
-
-						<b className={ cssModObj.keyNamBol }>Rolled off</b>{ /* What: Key Name Bold Element. Why: The legend names what the chip means. How: This renders the bold label. */ }
-
-
-					</span>
-
-
-
-					<span className={ cssModObj.keyEntSpa }>{ /* What: Key Entry Span Element. Why: The legend needs an entry explaining the skipped chip. How: This renders the x glyph plus its own bold label. */ }
-
-
-						<span className={` ${ cssModObj.staIcoSpa }   ${ cssModObj.staIcoSpaSkip } `}>{ /* What: Status Icon Span Element. Why: The legend icon is tinted like the real chip. How: This wraps the glyph in the chip's own color class. */ }
-
-
-							<IcoSetCom
-								className={ cssModObj.icoGlySvg }
-
-								icoKeyStr='croEle'
-								strWidNum={ 2.6 }
-							/>{ /* What: Icon Set Component. Why: The legend shows the same glyph the chip uses. How: This draws the croEle shape. */ }
-
-
-						</span>
-
-
-
-						<b className={ cssModObj.keyNamBol }>Skipped</b>{ /* What: Key Name Bold Element. Why: The legend names what the chip means. How: This renders the bold label. */ }
-
-
-					</span>
-
-
-
-					<span className={ cssModObj.keyEntSpa }>{ /* What: Key Entry Span Element. Why: The legend needs an entry explaining the completed chip. How: This renders the check glyph plus its own bold label. */ }
-
-
-						<span className={` ${ cssModObj.staIcoSpa }   ${ cssModObj.staIcoSpaDone } `}>{ /* What: Status Icon Span Element. Why: The legend icon is tinted like the real chip. How: This wraps the glyph in the chip's own color class. */ }
-
-
-							<IcoSetCom
-								className={ cssModObj.icoGlySvg }
-
-								icoKeyStr='cheEle'
-								strWidNum={ 3 }
-							/>{ /* What: Icon Set Component. Why: The legend shows the same glyph the chip uses. How: This draws the cheEle shape. */ }
-
-
-						</span>
-
-
-
-						<b className={ cssModObj.keyNamBol }>Completed</b>{ /* What: Key Name Bold Element. Why: The legend names what the chip means. How: This renders the bold label. */ }
-
-
-					</span>
+					<KeyEntCom
+						icoKeyStr='cheEle'
+						labStr='Completed'
+						staClaStr={ cssModObj.staIcoSpaDone }
+						strWidNum={ 3 }
+					/>{ /* What: Key Entry Component. Why: The legend needs an entry explaining the completed chip. How: This renders the chip's glyph and its bold label. */ }
 
 
 				</span>
