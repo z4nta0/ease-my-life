@@ -383,6 +383,41 @@ test( 'deleting a Data tab item announces it and focuses the next row', async ( 
 
 
 
+test( 'a Data tab item editor delete confirm hands focus to "Cancel" and back to "Delete"', async ( { page : curPagObj } ) => { // What: Item Delete Confirm Test. Why: The item editor's footer swaps its focused button for another, and focus must not fall to the page. How: This opens a picker's first item editor, steps through the confirm by keyboard, and checks focus each time.
+
+
+	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The Data tab needs real pickers. How: This loads the backup and opens the app.
+
+	await selTabFun( curPagObj, 'data' ); // What: Data Tab Call. Why: The Items live there. How: This switches to the tab.
+
+	const picLoc = curPagObj.locator( '[data-element-name-hook~="datCatSec"][data-picker-row-identifier]' ).first(); // What: Picker Locator. Why: Every step works inside one picker's own card. How: This finds the first picker card.
+
+	await opeCarFun( picLoc ); // What: Card Open Call. Why: The card's disclosures sit inside it once it's open. How: This opens it when closed.
+
+	await opeDisFun( picLoc.locator( '[data-element-name-hook~="catTogBut"]' ).filter( { hasText : 'Items' } ) ); // What: Items Open Call. Why: A closed section hides its rows. How: This opens Items when it reads closed.
+
+	await picLoc.locator( '[data-element-name-hook~="lisRowBut"]' ).first().click(); // What: Row Open Call. Why: The editor holds the footer. How: This opens the first item's row.
+
+
+	const fooLoc    = picLoc.locator( '[data-element-name-hook~="ediFooDiv"]' );                  // What: Footer Locator. Why: Both buttons live in the editor's footer, plain or confirming. How: This finds the footer.
+	const delButLoc = fooLoc.getByRole( 'button', { exact : true, name : 'Delete' } );            // What: Delete Locator. Why: The footer's "Delete" is where focus should return. How: This finds the button.
+	const canButLoc = fooLoc.getByRole( 'button', { exact : true, name : 'Cancel' } );            // What: Cancel Locator. Why: The confirm's "Cancel" is where focus lands first. How: This finds the button.
+
+
+	await delButLoc.focus();                   // What: Delete Focus Call. Why: A keyboard user reaches the button by Tab. How: This focuses it.
+	await curPagObj.keyboard.press( 'Enter' ); // What: Delete Press Call. Why: The confirm opens from the button. How: This presses Enter on it.
+
+	await expect( canButLoc ).toBeFocused(); // What: Confirm Focus Assertion. Why: The "Delete" button left the page, so focus moves to the confirm's "Cancel". How: This checks "Cancel" holds it.
+
+	await curPagObj.keyboard.press( 'Enter' ); // What: Cancel Press Call. Why: Backing out closes the confirm. How: This presses Enter on "Cancel".
+
+	await expect( delButLoc ).toBeFocused(); // What: Delete Focus Assertion. Why: Focus must return to where the person started. How: This checks "Delete" holds it again.
+
+
+} );
+
+
+
 test( 'deleting a Data tab conditional announces it and focuses the next row', async ( { page : curPagObj } ) => { // What: Conditional Delete Focus Test. Why: A confirmed delete removed the focused "Delete" with its row, and focus must not fall to the page. How: This confirms a delete on the first conditional and checks the announcement and that the next row's header button holds focus.
 
 

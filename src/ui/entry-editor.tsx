@@ -7,17 +7,17 @@ import cssModObj from './entry-editor.module.css'; // What: CSS Module Object. W
 import React     from 'react';                     // What: React. Why: This is the UI library EntEdiCom is built on. How: This is used directly (React.Fragment, for one) instead of importing individual named hooks.
 
 
-import { BooResCom    } from './boost-reset.tsx';    // What: Boost Reset Component. Why: A dynamic-mode item's inline editor needs a control for resetting its boost value back to 0. How: This is rendered inside EntEdiCom's own Boost row.
-import { ButBasCom    } from './button.tsx';         // What: Button Base Component. Why: The editor's own "Save", "Cancel", and "Delete" actions are shared styled buttons. How: This is rendered for each footer action and the delete confirm.
-import { CAD_NAM_OBJ  } from '../core/cadence.ts';   // What: Cadence Namespace Object. Why: An ease item's day range reads in its picker's own cadence unit. How: This is called via CAD_NAM_OBJ.uniWorFun to word the "Soonest"/"Latest" range in the picker's own unit (days, weeks, months, or years).
-import { ChrRowCom    } from './ease-rows.tsx';      // What: Charge Row Component. Why: An ease item's full-charge row, "Fill" or "Refill", is shared with the conditional controls. How: This is rendered once per direction, inside EntEdiCom's ease rows.
-import { EasRowCom    } from './ease-rows.tsx';      // What: Ease Row Component. Why: An ease item's "Soonest"/"Latest" bound rows are shared with the conditional controls. How: This is rendered once per ease bound, inside EntEdiCom's ease rows.
-import { EUR_WAR_STR  } from '../constants.ts';      // What: Ease-Up-Range Warning String. Why: An ease-up item's Soonest/Latest row needs its own explanatory warning text. How: This is passed as an InfTipCom's own label prop inside EasRowCom.
-import { InfTipCom    } from './info-tip.tsx';       // What: Info Tip Component. Why: The ease range rows need an inline explanation of what their values mean. How: This renders an info bubble carrying EUR_WAR_STR next to those rows.
-import { PIC_NAM_OBJ  } from '../core/pickers.ts';   // What: Pickers Namespace Object. Why: An item with no ease band of its own falls back to its picker's average band, and the ease day range converts between drift values and days. How: This is called for the ease band and day conversion helpers (PIC_NAM_OBJ.aveEasFun, for one) and read for the full-charge ceiling and default band constants.
-import { TogSwiCom    } from './toggle-switch.tsx';  // What: Toggle Switch Component. Why: The Active row's switch is shared with the conditional controls. How: This is rendered in EntEdiCom's Active row.
-import { useEscCanFun } from './escape-cancel.ts';   // What: Use Escape Cancel Function. Why: EntEdiCom's own Escape key needs to cancel the edit (or back out of a delete confirm), as the other inline editors do. How: This is called once inside EntEdiCom with a handler that checks conDelBoo first.
-import { WeiSteCom    } from './weight-stepper.tsx'; // What: Weight Stepper Component. Why: The weight row's minus, value, and plus control is shared with the conditional controls' odds row. How: This is rendered in EntEdiCom's weight row for weighted and dynamic items.
+import { BooResCom   } from './boost-reset.tsx';    // What: Boost Reset Component. Why: A dynamic-mode item's inline editor needs a control for resetting its boost value back to 0. How: This is rendered inside EntEdiCom's own Boost row.
+import { ButBasCom   } from './button.tsx';         // What: Button Base Component. Why: The blocked "Delete" control is a shared styled button. How: This is rendered as the disabled "Delete" inside the blocked-delete tip.
+import { CAD_NAM_OBJ } from '../core/cadence.ts';   // What: Cadence Namespace Object. Why: An ease item's day range reads in its picker's own cadence unit. How: This is called via CAD_NAM_OBJ.uniWorFun to word the "Soonest"/"Latest" range in the picker's own unit (days, weeks, months, or years).
+import { ChrRowCom   } from './ease-rows.tsx';      // What: Charge Row Component. Why: An ease item's full-charge row, "Fill" or "Refill", is shared with the conditional controls. How: This is rendered once per direction, inside EntEdiCom's ease rows.
+import { EasRowCom   } from './ease-rows.tsx';      // What: Ease Row Component. Why: An ease item's "Soonest"/"Latest" bound rows are shared with the conditional controls. How: This is rendered once per ease bound, inside EntEdiCom's ease rows.
+import { EdiFooCom   } from './editor-footer.tsx';  // What: Editor Footer Component. Why: The item editor's "Delete"/"Cancel"/"Save" row and its delete confirm are the shared footer. How: This is rendered at the bottom of EntEdiCom, with the item editor's own classes and blocked "Delete" tip.
+import { EUR_WAR_STR } from '../constants.ts';      // What: Ease-Up-Range Warning String. Why: An ease-up item's Soonest/Latest row needs its own explanatory warning text. How: This is passed as an InfTipCom's own label prop inside EasRowCom.
+import { InfTipCom   } from './info-tip.tsx';       // What: Info Tip Component. Why: The ease range rows need an inline explanation of what their values mean. How: This renders an info bubble carrying EUR_WAR_STR next to those rows.
+import { PIC_NAM_OBJ } from '../core/pickers.ts';   // What: Pickers Namespace Object. Why: An item with no ease band of its own falls back to its picker's average band, and the ease day range converts between drift values and days. How: This is called for the ease band and day conversion helpers (PIC_NAM_OBJ.aveEasFun, for one) and read for the full-charge ceiling and default band constants.
+import { TogSwiCom   } from './toggle-switch.tsx';  // What: Toggle Switch Component. Why: The Active row's switch is shared with the conditional controls. How: This is rendered in EntEdiCom's Active row.
+import { WeiSteCom   } from './weight-stepper.tsx'; // What: Weight Stepper Component. Why: The weight row's minus, value, and plus control is shared with the conditional controls' odds row. How: This is rendered in EntEdiCom's weight row for weighted and dynamic items.
 
 
 import type { IteRcdTyp } from '../core/data-model.ts'; // What: Item Record Type. Why: The editor edits one item and averages its picker's items. How: This types EecProTyp's item, patches, and item list.
@@ -100,25 +100,11 @@ type EecProTyp = { isaNewBoo? : boolean, iteCouNum? : number, iteDatObj : IteRcd
 function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun, onPatIteFun, onSavEdiFun, picDatObj, picIteArr = [] } : EecProTyp ) : React.JSX.Element {
 
 
-	// #region Delete Confirm
-
-	const [ conDelBoo, setConDelBoo ] = React.useState( false ); // What: Confirm Delete Boolean And Setter. Why: Delete is confirm-gated, morphing the footer into a "Delete"/"Cancel" prompt instead of firing immediately. How: This toggles between the plain footer and the confirm prompt below.
+	// #region Delete Block
 
 	const minIteBoo = iteCouNum != null && iteCouNum <= 2; // What: Minimum Item Boolean. Why: A picker needs at least 2 items for a pick to be a real choice, so this one must be refused if deleting it would drop below that; iteCouNum is the picker's current total including this item, and a caller that never wires it up (undefined) is treated as unrestricted rather than silently blocking. How: This is true only when iteCouNum is actually known and already at or under 2.
 
-	// #endregion Delete Confirm
-
-
-
-	useEscCanFun( true, () => { // What: Use Escape Cancel Function. Why: Escape should cancel the edit, except while the delete confirm is up, where it should just back out of the confirm instead. How: This closes the confirm prompt when open, otherwise calls onCanEdiFun.
-
-
-		if ( conDelBoo ) setConDelBoo( false ); // What: Close Confirm Branch. Why: While the delete confirm prompt is up, Escape should just back out of it instead of cancelling the whole edit. How: This closes the confirm by setting conDelBoo false.
-
-		else onCanEdiFun(); // What: Cancel Edit Branch. Why: With no confirm prompt up, Escape should cancel the edit like an explicit "Cancel" click. How: This calls onCanEdiFun.
-
-
-	} );
+	// #endregion Delete Block
 
 
 
@@ -552,134 +538,41 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 
 
 
-			{ conDelBoo ? ( // What: Confirm Delete Branch. Why: The delete confirm prompt replaces the plain footer entirely while it is up. How: This renders the confirm prompt while conDelBoo is true.
+			<EdiFooCom
+				bloDelEle={ minIteBoo ? ( // What: Blocked Delete Element. Why: An existing item at the 2-item floor gets a disabled, explained "Delete" instead of a working one. How: This is the blocked-delete tip while minIteBoo holds, and nothing otherwise, so the footer draws its own working "Delete".
 
 
-				<div
-					key='confirm' // What: Confirm Key. Why: Each footer state should replay the footer swap fade when it appears. How: A new key remounts the row when the footer changes state.
+					<InfTipCom
+						className={ cssModObj.delTipSpa }
 
-					className={` ${ cssModObj.ediFooDiv }   ${ cssModObj.ediFooDivConfirm } `}
-
-					data-element-name-hook='ediFooDiv'
-				>{ /* What: Editor Footer Div Element. Why: This is the delete-confirm prompt's own root, replacing the plain footer row. How: This renders the confirm message and its own "Cancel"/"Delete" actions. Its data-element-name-hook is read by help mode. */ }
-
-
-					<span className={ cssModObj.delMesSpa }>Delete this item?</span>{ /* What: Delete Message Span Element. Why: This asks the user to confirm before anything is actually removed. How: This renders the literal confirmation question. */ }
-
-
-
-					<div className={ cssModObj.delActDiv }>{ /* What: Delete Actions Div Element. Why: The confirm's own "Cancel"/"Delete" buttons need to sit together. How: This wraps both ButBasCom elements below. */ }
-
-
-						<ButBasCom
-							kinValStr='ghost'
-							sizValStr='sm'
-
-							onClick={ () => setConDelBoo( false ) }
-						>Cancel</ButBasCom>{ /* What: Button Base Component. Why: This backs out of the delete confirm without changing anything. How: This closes conDelBoo, returning to the plain footer. */ }
-
+						labTexStr='Pickers require at least 2 items in their list. Add another item first, or delete the entire picker instead.'
+					>{ /* What: Info Tip Component. Why: A blocked delete still needs to explain itself on hover/tap, not just silently refuse. How: This wraps the disabled "Delete" button with the fixed floor-explanation text. */ }
 
 
 						<ButBasCom
 							data-element-name-hook='delActBut'
 
-							kinValStr='danger'
-							sizValStr='sm'
-
-							onClick={ onDelIteFun }
-						>Delete</ButBasCom>{ /* What: Button Base Component. Why: This is the actual, confirmed deletion trigger. How: This calls the caller's own onDelIteFun. Its data-element-name-hook is read by help mode. */ }
-
-
-					</div>
-
-
-				</div>
-
-
-			) : ( // What: Plain Foot Branch. Why: The normal, non-confirming footer shows whenever conDelBoo is false. How: This renders the normal footer while conDelBoo is false.
-
-
-				<div
-					key='foot' // What: Footer Key. Why: Each footer state should replay the footer swap fade when it appears. How: A new key remounts the row when the footer changes state.
-
-					className={ cssModObj.ediFooDiv }
-
-					data-element-name-hook='ediFooDiv'
-				>{ /* What: Editor Footer Div Element. Why: This is the normal footer, holding an optional "Delete" button (suppressed for a brand-new item) plus the "Cancel"/"Save" actions. A parent can hide the "Delete" button by setting --ent-del-dis, which this footer hands to ButBasCom's danger variant. How: This renders "Delete" (plain, or InfTipCom-wrapped and disabled while minIteBoo) unless isaNewBoo, then the "Cancel"/"Save" pair. Its data-element-name-hook is read by help mode. */ }
-
-
-					{ !isaNewBoo && ( minIteBoo ? ( // What: Delete Visibility Check. Why: A brand-new item has nothing to delete yet, only to discard via "Cancel"/implicit-close; an existing item at the 2-item floor gets a disabled, explained "Delete" instead of a working one. How: This hides "Delete" for a new item, and otherwise shows the blocked-delete tip while minIteBoo holds, or the real "Delete" button.
-
-
-						<InfTipCom
-							className={ cssModObj.delTipSpa }
-
-							labTexStr='Pickers require at least 2 items in their list. Add another item first, or delete the entire picker instead.'
-						>{ /* What: Info Tip Component. Why: A blocked delete still needs to explain itself on hover/tap, not just silently refuse. How: This wraps the disabled "Delete" button with the fixed floor-explanation text. */ }
-
-
-							<ButBasCom
-								data-element-name-hook='delActBut'
-
-								disabled
-								icoNamStr='traEle'
-								kinValStr='danger'
-								sizValStr='sm'
-							>Delete</ButBasCom>{ /* What: Button Base Component. Why: This shows the disabled "Delete" control the wrapping InfTipCom explains. How: This never fires, since disabled is always set in this branch. Its data-element-name-hook is read by help mode. */ }
-
-
-						</InfTipCom>
-
-
-					) : ( // What: Working Delete Branch. Why: With more than 2 items in the pool, or no count given, a real working "Delete" button belongs here instead. How: This renders the else branch, taken while minIteBoo is false.
-
-
-						<ButBasCom
-							data-element-name-hook='delActBut'
-
+							disabled
 							icoNamStr='traEle'
 							kinValStr='danger'
 							sizValStr='sm'
-
-							onClick={ () => setConDelBoo( true ) }
-						>Delete</ButBasCom> // What: Button Base Component. Why: This opens the delete confirm prompt above instead of deleting immediately. How: This sets conDelBoo to true. Its data-element-name-hook is read by help mode.
+						>Delete</ButBasCom>{ /* What: Button Base Component. Why: This shows the disabled "Delete" control the wrapping InfTipCom explains. How: This never fires, since disabled is always set in this branch. Its data-element-name-hook is read by help mode. */ }
 
 
-					))}
+					</InfTipCom>
 
 
+				) : undefined }
+				canHooStr='iteCanBut' // What: Cancel Hook String. Why: The tours and the test suites find the item editor's "Cancel" by this hook. How: This names the hook EdiFooCom puts on the plain footer's "Cancel".
+				claObj={ cssModObj }
+				delMesStr='Delete this item?'
+				isaNewBoo={ isaNewBoo }
+				savHooStr='iteSavBut' // What: Save Hook String. Why: The tours and the test suites find the item editor's "Save" by this hook. How: This names the hook EdiFooCom puts on the plain footer's "Save".
 
-					<div className={ cssModObj.fooRigDiv }>{ /* What: Footer Right Div Element. Why: "Cancel" and "Save" read as a pair, right-aligned opposite "Delete". How: This wraps both ButBasCom elements below. */ }
-
-
-						<ButBasCom
-							data-element-name-hook='iteCanBut'
-
-							kinValStr='ghost'
-							sizValStr='sm'
-
-							onClick={ onCanEdiFun }
-						>Cancel</ButBasCom>{ /* What: Button Base Component. Why: This discards the draft's edits. How: This calls the caller's own onCanEdiFun. Its data-element-name-hook is read by the tours and the test suites. */ }
-
-
-
-						<ButBasCom
-							data-element-name-hook='iteSavBut'
-
-							kinValStr='ghost'
-							sizValStr='sm'
-
-							onClick={ onSavEdiFun }
-						>Save</ButBasCom>{ /* What: Button Base Component. Why: This commits the draft's edits. How: This calls the caller's own onSavEdiFun. Its data-element-name-hook is read by the tours and the test suites. */ }
-
-
-					</div>
-
-
-				</div>
-
-
-			) }
+				onCanTasFun={ onCanEdiFun }
+				onDelTasFun={ onDelIteFun! } // What: Non-Null Note. Why: EdiFooCom's delete handler is required, but a caller that can't delete passes none and never reaches the confirm. How: The "Delete" button that opens the confirm shows only for an existing item, whose caller always passes onDelIteFun.
+				onDonTasFun={ onSavEdiFun }
+			/>{ /* What: Editor Footer Component. Why: The item editor ends in the shared "Delete"/"Cancel"/"Save" row, whose delete confirm hands focus on. How: This renders EdiFooCom with this editor's own classes, confirm question, hooks, and blocked-delete tip. */ }
 
 
 		</div>

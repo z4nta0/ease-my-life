@@ -33,7 +33,7 @@ import { useFocHanFun } from './focus-handoff.ts'; // What: Use Focus Handoff Fu
 
 // #region Components
 
-type EfcProTyp = { isaNewBoo? : boolean, onCanTasFun : () => void, onDelTasFun : () => void, onDonTasFun : () => void }; // What: Editor-Footer-Component Props Type. Why: The footer runs its parent's "Cancel", "Delete", and "Save", and hides "Delete" for a reminder that isn't kept yet. How: This types EdiFooCom's props.
+type EfcProTyp = { bloDelEle? : React.ReactNode, canHooStr? : string, claObj? : Record< string, string >, delMesStr? : string, isaNewBoo? : boolean, onCanTasFun : () => void, onDelTasFun : () => void, onDonTasFun : () => void, savHooStr? : string }; // What: Editor-Footer-Component Props Type. Why: The footer runs its parent's "Cancel", "Delete", and "Save", hides "Delete" for an editor that isn't kept yet, and lets an editor word its confirm, swap in a blocked "Delete", and style the row with its own classes. How: This types EdiFooCom's props, with every one but the three handlers optional.
 
 // #region EdiFooCom
 
@@ -48,6 +48,16 @@ type EfcProTyp = { isaNewBoo? : boolean, onCanTasFun : () => void, onDelTasFun :
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
+ * @param props.bloDelEle   - Blocked Delete Element: What stands in for the
+ *                            working "Delete" button while a delete is
+ *                            refused, defaulting to none.
+ * @param props.canHooStr   - Cancel Hook String: The data-element-name-hook
+ *                            on the plain footer's "Cancel", defaulting to
+ *                            none.
+ * @param props.claObj      - Class Object: The caller's own module classes,
+ *                            defaulting to this file's own.
+ * @param props.delMesStr   - Delete Message String: The confirm's question,
+ *                            defaulting to "Delete this reminder?".
  * @param props.isaNewBoo   - Is-A New Boolean: Whether the task is a
  *                            brand-new, not-yet-kept reminder, which shows no
  *                            "Delete" button.
@@ -56,17 +66,19 @@ type EfcProTyp = { isaNewBoo? : boolean, onCanTasFun : () => void, onDelTasFun :
  * @param props.onDelTasFun - On Delete Task Function: Called after a confirmed
  *                            "Delete".
  * @param props.onDonTasFun - On Done Task Function: Called on "Save".
+ * @param props.savHooStr   - Save Hook String: The data-element-name-hook on
+ *                            the plain footer's "Save", defaulting to none.
  *
  * @returns The plain footer, or the delete confirm prompt while it is open.
  *
  * @example
  * ```tsx
- * EdiFooCom({ isaNewBoo, onCanTasFun, ... }) // => <EdiFooCom />
+ * EdiFooCom({ bloDelEle, canHooStr, claObj, ... }) // => <EdiFooCom />
  * ```
  *
 */
 
-function EdiFooCom ( { isaNewBoo, onCanTasFun, onDelTasFun, onDonTasFun } : EfcProTyp ) : React.JSX.Element {
+function EdiFooCom ( { bloDelEle, canHooStr, claObj = cssModObj, delMesStr = 'Delete this reminder?', isaNewBoo, onCanTasFun, onDelTasFun, onDonTasFun, savHooStr } : EfcProTyp ) : React.JSX.Element {
 
 
 	const [ conOpeBoo, setConOpeBoo ] = React.useState( false ); // What: Confirm Open Boolean And Setter. Why: "Delete" is confirm-gated, morphing this footer into a "Delete"/"Cancel" prompt instead of firing immediately. How: This toggles between the plain footer and the confirm prompt.
@@ -97,17 +109,17 @@ function EdiFooCom ( { isaNewBoo, onCanTasFun, onDelTasFun, onDonTasFun } : EfcP
 			<div
 				key='confirm' // What: Confirm Key. Why: Each footer state should replay the footer swap fade when it appears. How: A new key remounts the footer when it changes state.
 
-				className={` ${ cssModObj.ediFooDiv }   ${ cssModObj.ediFooDivConfirm } `}
+				className={` ${ claObj.ediFooDiv }   ${ claObj.ediFooDivConfirm } `}
 
 				data-element-name-hook='ediFooDiv'
 			>{ /* What: Editor Footer Div Element. Why: This is the delete-confirm prompt's own root, replacing the plain footer row. How: This renders the confirm message and its own "Cancel"/"Delete" actions, its ediFooDivConfirm class centering them vertically. Its data-element-name-hook is read by help mode. */ }
 
 
-				<span className={ cssModObj.delMesSpa }>Delete this reminder?</span>{ /* What: Delete Message Span Element. Why: This asks the user to confirm before anything is actually removed. How: This renders the literal confirmation question. */ }
+				<span className={ claObj.delMesSpa }>{ delMesStr }</span>{ /* What: Delete Message Span Element. Why: This asks the user to confirm before anything is actually removed. How: This renders delMesStr, the caller's own confirmation question. */ }
 
 
 
-				<div className={ cssModObj.delActDiv }>{ /* What: Delete Actions Div Element. Why: The confirm's own "Cancel"/"Delete" buttons need to sit together. How: This wraps both ButBasCom elements below. */ }
+				<div className={ claObj.delActDiv }>{ /* What: Delete Actions Div Element. Why: The confirm's own "Cancel"/"Delete" buttons need to sit together. How: This wraps both ButBasCom elements below. */ }
 
 
 					<ButBasCom
@@ -150,13 +162,13 @@ function EdiFooCom ( { isaNewBoo, onCanTasFun, onDelTasFun, onDonTasFun } : EfcP
 		<div
 			key='foot' // What: Footer Key. Why: Each footer state should replay the footer swap fade when it appears. How: A new key remounts the footer when it changes state.
 
-			className={ cssModObj.ediFooDiv }
+			className={ claObj.ediFooDiv }
 
 			data-element-name-hook='ediFooDiv'
 		>{ /* What: Editor Footer Div Element. Why: This is the normal, non-confirming footer shown whenever conOpeBoo is false. How: This renders an optional "Delete" button (suppressed for a brand-new reminder) plus the "Cancel"/"Save" actions. Its data-element-name-hook is read by help mode. */ }
 
 
-			{ !isaNewBoo && ( // What: Delete Visibility Check. Why: A brand-new, not-yet-kept reminder has nothing to delete yet, only to discard via "Cancel". How: This renders the "Delete" button only for an already-existing reminder.
+			{ !isaNewBoo && ( bloDelEle ?? ( // What: Delete Visibility Check. Why: A brand-new, not-yet-kept reminder has nothing to delete yet, only to discard via "Cancel", and a caller may refuse a delete with its own explained stand-in. How: This renders nothing for a new reminder, otherwise bloDelEle when given, or else the "Delete" button.
 
 
 				<ButBasCom
@@ -172,28 +184,32 @@ function EdiFooCom ( { isaNewBoo, onCanTasFun, onDelTasFun, onDonTasFun } : EfcP
 				>Delete</ButBasCom> // What: Button Base Component. Why: This opens the delete confirm prompt above instead of deleting immediately. How: This sets conOpeBoo to true. Its data-element-name-hook is read by help mode.
 
 
-			) }
+			) ) }
 
 
 
-			<div className={ cssModObj.fooRigDiv }>{ /* What: Footer Right Div Element. Why: "Cancel" and "Save" read as a pair, right-aligned opposite "Delete". How: This wraps both ButBasCom elements below. */ }
+			<div className={ claObj.fooRigDiv }>{ /* What: Footer Right Div Element. Why: "Cancel" and "Save" read as a pair, right-aligned opposite "Delete". How: This wraps both ButBasCom elements below. */ }
 
 
 				<ButBasCom
+					data-element-name-hook={ canHooStr }
+
 					kinValStr='ghost'
 					sizValStr='sm'
 
 					onClick={ onCanTasFun }
-				>Cancel</ButBasCom>{ /* What: Button Base Component. Why: This discards the edit. How: This calls onCanTasFun. */ }
+				>Cancel</ButBasCom>{ /* What: Button Base Component. Why: This discards the edit. How: This calls onCanTasFun. Its data-element-name-hook, when canHooStr is given, is read by the tours and the test suites. */ }
 
 
 
 				<ButBasCom
+					data-element-name-hook={ savHooStr }
+
 					kinValStr='ghost'
 					sizValStr='sm'
 
 					onClick={ onDonTasFun }
-				>Save</ButBasCom>{ /* What: Button Base Component. Why: This keeps the edit. How: This calls onDonTasFun. */ }
+				>Save</ButBasCom>{ /* What: Button Base Component. Why: This keeps the edit. How: This calls onDonTasFun. Its data-element-name-hook, when savHooStr is given, is read by the tours and the test suites. */ }
 
 
 			</div>
