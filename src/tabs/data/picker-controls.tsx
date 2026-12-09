@@ -74,6 +74,177 @@ import type { PicRcdTyp } from '../../core/data-model.ts'; // What: Picker Recor
 
 // #region Components
 
+type FrcProTyp = { butLabStr : string, isaDisBoo : boolean, namStr : string, onFilActFun : () => void, subEle : React.ReactNode }; // What: Fill-Row-Component Props Type. Why: Each ease-mode row names itself, shows its live summary, and hands its button the label, the disabled state, and the press action. How: This types FilRowCom's props.
+
+// #region FilRowCom
+
+/**
+ * FilRowCom = Fill Row Component
+ *
+ * @summary
+ * Renders one ease-mode bulk-charge row of the Item Controls: the row's
+ * name over its live summary, with the button that charges every item
+ * beside them. An ease-up picker's row reads "Fill" and an ease-down
+ * picker's reads "Refill".
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param props.butLabStr   - Button Label String: The button's own label.
+ * @param props.isaDisBoo   - Is-A Disabled Boolean: Whether the button has
+ *                            nothing left to do.
+ * @param props.namStr      - Name String: The row's own name.
+ * @param props.onFilActFun - On Fill Action Function: Called when the button
+ *                            is pressed.
+ * @param props.subEle      - Sub Element: The row's live summary.
+ *
+ * @returns The bulk-charge row.
+ *
+ * @example
+ * ```tsx
+ * FilRowCom({ butLabStr, isaDisBoo, namStr, ... }) // => <FilRowCom />
+ * ```
+ *
+*/
+
+function FilRowCom ( { butLabStr, isaDisBoo, namStr, onFilActFun, subEle } : FrcProTyp ) : React.JSX.Element {
+
+
+	return (
+
+
+		<div
+			className={ cssModObj.ediRowDiv }
+
+			data-element-name-hook='ediRowDiv'
+		>{ /* What: Editor Row Div Element. Why: The row's label and summary and its button need their own row. How: This wraps the label div and the FilButCom below. */ }
+
+
+			<div className={ cssModObj.ediLabDiv }>{ /* What: Editor Label Div Element. Why: The row's label and its live summary belong together. How: This wraps the name and sub spans below. */ }
+
+
+				<span className={ cssModObj.ediNamSpa }>{ namStr }</span>{ /* What: Editor Name Span Element. Why: The row needs its own name. How: This renders namStr. */ }
+
+				<span className={ cssModObj.ediSubSpa }>{ subEle }</span>{ /* What: Editor Sub Span Element. Why: The row needs a live summary of how many items still need charging. How: This renders subEle. */ }
+
+
+			</div>
+
+
+
+			<FilButCom
+				isaDisBoo={ isaDisBoo } // What: Is-A Disabled Boolean. Why: The button has nothing left to do once every item is charged, or once its action is already pending in the draft. How: This passes isaDisBoo through.
+				labTexStr={ butLabStr }
+
+				onFilActFun={ onFilActFun } // What: On Fill Action Function. Why: The action is part of the draft, applied to the items only when Controls is committed. How: This passes onFilActFun through.
+			/>{ /* What: Fill Button Component. Why: This is the actual bulk-charge action. How: This is disabled while isaDisBoo is true and calls onFilActFun on click. */ }
+
+
+		</div>
+
+
+	);
+
+
+}
+
+// #endregion FilRowCom
+
+
+
+type SlcProTyp = { ariCheBoo? : boolean, ariLabStr : string, ariPreBoo? : boolean, fadBoo? : boolean, namStr : string, onTogFun : () => void, phrEle : React.ReactNode, rolStr? : 'switch' }; // What: Setting-Line-Component Props Type. Why: Each setting row names itself, explains its current state, can cross-fade that explanation, and hands its switch the state, label, role, and action. How: This types SetLinCom's props.
+
+// #region SetLinCom
+
+/**
+ * SetLinCom = Setting Line Component
+ *
+ * @summary
+ * Renders one setting row of the Controls groups: the setting's name over a
+ * one-line explanation of its current state, with the switch that flips it
+ * beside them. A row can cross-fade its explanation when the state changes,
+ * remounting it on each change, and can give its switch the switch role.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param props.ariCheBoo - Aria Checked Boolean: The switch's checked state,
+ *                          for a switch role; omitted for a pressed button.
+ * @param props.ariLabStr - Aria Label String: The switch's accessible name.
+ * @param props.ariPreBoo - Aria Pressed Boolean: The switch's pressed state,
+ *                          for a pressed button; also keys the cross-fade.
+ * @param props.fadBoo    - Fade Boolean: Whether the explanation cross-fades
+ *                          between its two versions.
+ * @param props.namStr    - Name String: The setting's own name.
+ * @param props.onTogFun  - On Toggle Function: Called when the switch is
+ *                          pressed.
+ * @param props.phrEle    - Phrase Element: The explanation of the setting's
+ *                          current state.
+ * @param props.rolStr    - Role String: The switch's role, omitted for a
+ *                          plain button.
+ *
+ * @returns The setting row.
+ *
+ * @example
+ * ```tsx
+ * SetLinCom({ ariLabStr, namStr, onTogFun, ... }) // => <SetLinCom />
+ * ```
+ *
+*/
+
+function SetLinCom ( { ariCheBoo, ariLabStr, ariPreBoo, fadBoo, namStr, onTogFun, phrEle, rolStr } : SlcProTyp ) : React.JSX.Element {
+
+
+	return (
+
+
+		<div
+			className={ cssModObj.setLinDiv }
+
+			data-element-name-hook='setLinDiv'
+		>{ /* What: Setting Line Div Element. Why: A setting toggle needs its own labeled row. How: This wraps the label and explanation text and the switch button below. Its data-element-name-hook is read by help mode. */ }
+
+
+			<span className={ cssModObj.setLabSpa }>{ /* What: Setting Label Span Element. Why: The toggle's own name and live explanation belong together. How: This wraps the name and sub spans below. */ }
+
+
+				<span className={ cssModObj.setNamSpa }>{ namStr }</span>{ /* What: Setting Name Span Element. Why: The row needs its own name. How: This renders namStr. */ }
+
+				<span
+					key={ fadBoo ? ( ariPreBoo ? 'on' : 'off' ) : undefined } // What: Explanation Key. Why: A fading explanation cross-fades between its two versions. How: This keys the span 'on' or 'off' from ariPreBoo while fadBoo is true, so a change remounts it, and leaves it unkeyed otherwise.
+
+					className={ fadBoo ? ` ${ cssModObj.setSubSpa }   ${ cssModObj.setSubSpaFade } ` : cssModObj.setSubSpa } // What: Sub Span Class. Why: Only a fading explanation takes the fade class. How: This adds setSubSpaFade while fadBoo is true.
+				>{ /* What: Setting Sub Span Element. Why: The row needs a live one-line explanation of the current state. How: This renders phrEle. */ }
+					{ phrEle }
+				</span>
+
+
+			</span>
+
+
+
+			<TogSwiCom
+				claObj={ cssModObj }
+				rolStr={ rolStr }
+
+				ariCheBoo={ ariCheBoo }
+				ariLabStr={ ariLabStr }
+				ariPreBoo={ ariPreBoo }
+
+				onTogFun={ onTogFun }
+			/>{ /* What: Toggle Switch Component. Why: This is the actual on/off control for the setting. How: This passes the switch its state, label, role, and action. Its data-element-name-hook is read by help mode and the test suites. */ }
+
+
+		</div>
+
+
+	);
+
+
+}
+
+// #endregion SetLinCom
+
+
+
 type PccProTyp = { actStoObj : ActStoTyp, allGroArr : string[], conIteArr? : ConRcdTyp[], hasNewBoo? : boolean, incDaiBoo : boolean, isaNewBoo? : boolean, iteSecBoo? : boolean, onCanNewFun : () => void, onColConFun : () => void, onOpeSecFun? : () => void, onPatNewFun? : ( patPicObj : Partial< PicForTyp > ) => void, onReqDelFun? : () => void, onSavNewFun : ( draPicObj : PicForTyp, filAllBoo : boolean ) => void, picDatObj : PicRcdTyp, picIteArr : IteRcdTyp[] }; // What: Picker-Controls-Component Props Type. Why: A picker's Controls body edits one picker, real or a brand-new draft, and hands a draft's changes, save, and cancel to its card. How: This types PicConCom's props.
 
 // #region PicConCom
@@ -1005,51 +1176,28 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 				<div className={ cssModObj.conSubDiv }>When it runs</div>{ /* What: Controls Subhead Div Element. Why: Every Controls group needs its own labeled subhead. How: This renders the literal text "When it runs". */ }
 
 
-				<div
-					className={ cssModObj.setLinDiv }
+				<SetLinCom
+					namStr='Attach a conditional'
+					phrEle={ attConObj // What: Attached Conditional Check. Why: The explanation depends on whether a conditional is attached. How: This picks one of the 2 phrases below based on attConObj.
+						? <>triggering rules provided by <strong>{ attConObj.name }</strong> will prevent this picker from running</>             // What: Attached Phrase. Why: With a conditional attached, its own triggering rules can stop this picker. How: This names the attached conditional.
+						: <>picker <strong>will always run</strong>. Attach a conditional to add a trigger that can prevent it from running</> // What: Unattached Phrase. Why: With nothing attached, no conditional can stop the picker, so the phrase suggests attaching one. How: This renders a fixed explanation.
+					}
+					rolStr='switch'
 
-					data-element-name-hook='setLinDiv'
-				>{ /* What: Setting Line Div Element. Why: The attach-a-conditional toggle needs its own labeled row. How: This wraps the label/sub text and the switch button below. Its data-element-name-hook is read by help mode. */ }
+					ariCheBoo={ conAttBoo }
+					ariLabStr='Attach a conditional'
 
-
-					<span className={ cssModObj.setLabSpa }>{ /* What: Setting Label Span Element. Why: The toggle's own name and live explanation belong together. How: This wraps the name and sub spans below. */ }
-
-
-						<span className={ cssModObj.setNamSpa }>Attach a conditional</span>{ /* What: Setting Name Span Element. Why: The row needs its own literal name. How: This renders the literal text "Attach a conditional". */ }
-
-						<span className={ cssModObj.setSubSpa }>{ /* What: Setting Sub Span Element. Why: The row needs a live one-line explanation of the current state. How: This renders whichever of the 2 explanations below matches whether a conditional is attached. */ }
-							{ attConObj // What: Attached Conditional Check. Why: The explanation depends on whether a conditional is attached. How: This picks one of the 2 phrases below based on attConObj.
-								? <>triggering rules provided by <strong>{ attConObj.name }</strong> will prevent this picker from running</>             // What: Attached Phrase. Why: With a conditional attached, its own triggering rules can stop this picker. How: This names the attached conditional.
-								: <>picker <strong>will always run</strong>. Attach a conditional to add a trigger that can prevent it from running</> // What: Unattached Phrase. Why: With nothing attached, no conditional can stop the picker, so the phrase suggests attaching one. How: This renders a fixed explanation.
-							}
-						</span>
+					onTogFun={ () => { // What: On Click Handler. Why: Flipping the switch off must also detach whatever conditional is attached. How: This toggles conAttBoo, clearing the draft's conditionalId when the new state is off.
 
 
-					</span>
+						setConAttBoo( !conAttBoo ); // What: Toggle Set Call. Why: The switch shows its new state. How: This flips conAttBoo.
 
 
-
-					<TogSwiCom
-						claObj={ cssModObj }
-						rolStr='switch'
-
-						ariCheBoo={ conAttBoo }
-						ariLabStr='Attach a conditional'
-
-						onTogFun={ () => { // What: On Click Handler. Why: Flipping the switch off must also detach whatever conditional is attached. How: This toggles conAttBoo, clearing the draft's conditionalId when the new state is off.
+						if ( conAttBoo && draPicObj.conditionalId ) patPicFun( { conditionalId : null } ); // What: Detach Conditional Guard. Why: Turning the toggle off must also actually detach whatever conditional was attached. How: This clears the draft's conditionalId only when the toggle is turning off with one attached.
 
 
-							setConAttBoo( !conAttBoo ); // What: Toggle Set Call. Why: The switch shows its new state. How: This flips conAttBoo.
-
-
-							if ( conAttBoo && draPicObj.conditionalId ) patPicFun( { conditionalId : null } ); // What: Detach Conditional Guard. Why: Turning the toggle off must also actually detach whatever conditional was attached. How: This clears the draft's conditionalId only when the toggle is turning off with one attached.
-
-
-						} }
-					/>{ /* What: Toggle Switch Component. Why: This is the actual on/off control for attaching a conditional. How: This flips conAttBoo and, when turning off, clears the picker's own conditionalId. Its data-element-name-hook is read by help mode and the test suites. */ }
-
-
-				</div>
+					} }
+				/>{ /* What: Setting Line Component. Why: The attach-a-conditional toggle needs its own labeled row. How: This renders the row's name, its explanation of whether a conditional is attached, and its switch. Its row's data-element-name-hook is read by help mode. */ }
 
 
 
@@ -1137,45 +1285,19 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 
-				<div
-					className={ cssModObj.setLinDiv }
+				<SetLinCom
+					fadBoo
+					namStr='In the Daily Generator'
+					phrEle={ draPicObj.includeInDaily // What: Daily Membership Check. Why: The explanation depends on whether the picker is in the Daily Generator. How: This picks one of the 2 phrases below based on draPicObj.includeInDaily.
+						? <>will run <strong>every time</strong> the Today page’s Daily Generator is run</> // What: Daily Phrase. Why: A member picker runs every time the generator does. How: This renders a fixed explanation.
+						: <>can only be <strong>run manually</strong> in the Pickers tab</>                 // What: Manual Phrase. Why: A non-member picker can only be run by hand. How: This renders a fixed explanation pointing at the Pickers tab.
+					}
 
-					data-element-name-hook='setLinDiv'
-				>{ /* What: Setting Line Div Element. Why: The Daily Generator membership toggle needs its own labeled row. How: This wraps the label/sub text and the switch button below. Its data-element-name-hook is read by help mode. */ }
+					ariLabStr={ `${ draPicObj.includeInDaily ? 'Remove from' : 'Add to' } the Daily Generator` } // What: Switch Label. Why: The accessible name should say what pressing the switch does. How: This reads "Remove from the Daily Generator" while the picker is in the Daily Generator and "Add to the Daily Generator" while it isn't.
+					ariPreBoo={ draPicObj.includeInDaily }
 
-
-					<span className={ cssModObj.setLabSpa }>{ /* What: Setting Label Span Element. Why: The toggle's own name and live explanation belong together. How: This wraps the name and sub spans below. */ }
-
-
-						<span className={ cssModObj.setNamSpa }>In the Daily Generator</span>{ /* What: Setting Name Span Element. Why: The row needs its own literal name. How: This renders the literal text "In the Daily Generator". */ }
-
-						<span
-							key={ draPicObj.includeInDaily ? 'on' : 'off' } // What: Explanation Key. Why: The explanation fades between its two versions. How: This keys the span 'on' while includeInDaily is true and 'off' otherwise, so a change remounts it.
-
-							className={` ${ cssModObj.setSubSpa }   ${ cssModObj.setSubSpaFade } `}
-						>{ /* What: Setting Sub Span Element. Why: The row needs a live one-line explanation, cross-faded via its own key change. How: This renders whichever of the 2 explanations below matches draPicObj.includeInDaily. */ }
-							{ draPicObj.includeInDaily // What: Daily Membership Check. Why: The explanation depends on whether the picker is in the Daily Generator. How: This picks one of the 2 phrases below based on draPicObj.includeInDaily.
-								? <>will run <strong>every time</strong> the Today page’s Daily Generator is run</> // What: Daily Phrase. Why: A member picker runs every time the generator does. How: This renders a fixed explanation.
-								: <>can only be <strong>run manually</strong> in the Pickers tab</>                 // What: Manual Phrase. Why: A non-member picker can only be run by hand. How: This renders a fixed explanation pointing at the Pickers tab.
-							}
-						</span>
-
-
-					</span>
-
-
-
-					<TogSwiCom
-						claObj={ cssModObj }
-
-						ariLabStr={ `${ draPicObj.includeInDaily ? 'Remove from' : 'Add to' } the Daily Generator` } // What: Switch Label. Why: The accessible name should say what pressing the switch does. How: This reads "Remove from the Daily Generator" while the picker is in the Daily Generator and "Add to the Daily Generator" while it isn't.
-						ariPreBoo={ draPicObj.includeInDaily }
-
-						onTogFun={ () => patPicFun( { includeInDaily : !draPicObj.includeInDaily } ) } // What: On Click Handler. Why: The switch adds or removes this picker from the Daily Generator, as part of the draft. How: This flips the draft's includeInDaily.
-					/>{ /* What: Toggle Switch Component. Why: This is the actual on/off control for Daily Generator membership. How: This flips the draft's includeInDaily on click. Its data-element-name-hook is read by help mode and the test suites. */ }
-
-
-				</div>
+					onTogFun={ () => patPicFun( { includeInDaily : !draPicObj.includeInDaily } ) } // What: On Click Handler. Why: The switch adds or removes this picker from the Daily Generator, as part of the draft. How: This flips the draft's includeInDaily.
+				/>{ /* What: Setting Line Component. Why: The Daily Generator membership toggle needs its own labeled row. How: This renders the row's name, its explanation of whether the picker runs with the generator, and its switch. Its row's data-element-name-hook is read by help mode. */ }
 
 
 
@@ -1484,45 +1606,19 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 
-						<div
-							className={ cssModObj.setLinDiv }
+						<SetLinCom
+							fadBoo
+							namStr='Skip on holidays'
+							phrEle={ draPicObj.skipHolidays // What: Skip Holidays Check. Why: The explanation depends on the holiday setting. How: This picks one of the 2 phrases below based on skipHolidays.
+								? <><strong>will not run</strong> in the Daily Generator on holidays</> // What: Skip Holidays Phrase. Why: The picker sits out holidays. How: This renders a fixed explanation.
+								: <><strong>will run</strong> in the Daily Generator on holidays</>     // What: Run Holidays Phrase. Why: The picker runs on holidays like any other day. How: This renders a fixed explanation.
+							}
 
-							data-element-name-hook='setLinDiv'
-						>{ /* What: Setting Line Div Element. Why: The skip-on-holidays toggle needs its own labeled row. How: This wraps the label/sub text and the switch button below. Its data-element-name-hook is read by help mode. */ }
+							ariLabStr='Skip on holidays'
+							ariPreBoo={ !!draPicObj.skipHolidays }
 
-
-							<span className={ cssModObj.setLabSpa }>{ /* What: Setting Label Span Element. Why: The toggle's own name and live explanation belong together. How: This wraps the name and sub spans below. */ }
-
-
-								<span className={ cssModObj.setNamSpa }>Skip on holidays</span>{ /* What: Setting Name Span Element. Why: The row needs its own literal name. How: This renders the literal text "Skip on holidays". */ }
-
-								<span
-									key={ draPicObj.skipHolidays ? 'on' : 'off' } // What: Explanation Key. Why: The explanation fades between its two versions. How: This keys the span 'on' while skipHolidays is true and 'off' otherwise, so a change remounts it.
-
-									className={` ${ cssModObj.setSubSpa }   ${ cssModObj.setSubSpaFade } `}
-								>{ /* What: Setting Sub Span Element. Why: The row needs a live one-line explanation, cross-faded via its own key change. How: This renders whichever of the 2 explanations below matches draPicObj.skipHolidays. */ }
-									{ draPicObj.skipHolidays // What: Skip Holidays Check. Why: The explanation depends on the holiday setting. How: This picks one of the 2 phrases below based on skipHolidays.
-										? <><strong>will not run</strong> in the Daily Generator on holidays</> // What: Skip Holidays Phrase. Why: The picker sits out holidays. How: This renders a fixed explanation.
-										: <><strong>will run</strong> in the Daily Generator on holidays</>     // What: Run Holidays Phrase. Why: The picker runs on holidays like any other day. How: This renders a fixed explanation.
-									}
-								</span>
-
-
-							</span>
-
-
-
-							<TogSwiCom
-								claObj={ cssModObj }
-
-								ariLabStr='Skip on holidays'
-								ariPreBoo={ !!draPicObj.skipHolidays }
-
-								onTogFun={ () => patPicFun( { skipHolidays : !draPicObj.skipHolidays } ) }
-							/>{ /* What: Toggle Switch Component. Why: This is the actual on/off control for skipping holidays. How: This flips draPicObj.skipHolidays on click. Its data-element-name-hook is read by help mode and the test suites. */ }
-
-
-						</div>
+							onTogFun={ () => patPicFun( { skipHolidays : !draPicObj.skipHolidays } ) }
+						/>{ /* What: Setting Line Component. Why: The skip-on-holidays toggle needs its own labeled row. How: This renders the row's name, its explanation of whether holidays are skipped, and its switch. Its row's data-element-name-hook is read by help mode. */ }
 
 
 					</React.Fragment>
@@ -1551,45 +1647,19 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 				<div className={ cssModObj.conSubDiv }>Item Controls</div>{ /* What: Controls Subhead Div Element. Why: Every Controls group needs its own labeled subhead. How: This renders the literal text "Item Controls". */ }
 
 
-				<div
-					className={ cssModObj.setLinDiv }
+				<SetLinCom
+					fadBoo
+					namStr='Avoid duplicate items'
+					phrEle={ draPicObj.avoidDuplicates // What: Avoid Duplicates Check. Why: The explanation depends on the duplicates setting. How: This picks one of the 2 phrases below based on avoidDuplicates.
+						? <><strong>won’t pick</strong> an item whose name is already on today’s todo list</>     // What: Avoid Duplicates Phrase. Why: The picker skips items already on today's list. How: This renders a fixed explanation.
+						: <><strong>may pick</strong> an item even if its name is already on today’s todo list</> // What: Allow Duplicates Phrase. Why: The picker may repeat an item already on today's list. How: This renders a fixed explanation.
+					}
 
-					data-element-name-hook='setLinDiv'
-				>{ /* What: Setting Line Div Element. Why: The avoid-duplicate-items toggle needs its own labeled row. How: This wraps the label/sub text and the switch button below. Its data-element-name-hook is read by help mode. */ }
+					ariLabStr='Avoid duplicate items'
+					ariPreBoo={ !!draPicObj.avoidDuplicates }
 
-
-					<span className={ cssModObj.setLabSpa }>{ /* What: Setting Label Span Element. Why: The toggle's own name and live explanation belong together. How: This wraps the name and sub spans below. */ }
-
-
-						<span className={ cssModObj.setNamSpa }>Avoid duplicate items</span>{ /* What: Setting Name Span Element. Why: The row needs its own literal name. How: This renders the literal text "Avoid duplicate items". */ }
-
-						<span
-							key={ draPicObj.avoidDuplicates ? 'on' : 'off' } // What: Explanation Key. Why: The explanation fades between its two versions. How: This keys the span 'on' while avoidDuplicates is true and 'off' otherwise, so a change remounts it.
-
-							className={` ${ cssModObj.setSubSpa }   ${ cssModObj.setSubSpaFade } `}
-						>{ /* What: Setting Sub Span Element. Why: The row needs a live one-line explanation, cross-faded via its own key change. How: This renders whichever of the 2 explanations below matches draPicObj.avoidDuplicates. */ }
-							{ draPicObj.avoidDuplicates // What: Avoid Duplicates Check. Why: The explanation depends on the duplicates setting. How: This picks one of the 2 phrases below based on avoidDuplicates.
-								? <><strong>won’t pick</strong> an item whose name is already on today’s todo list</>     // What: Avoid Duplicates Phrase. Why: The picker skips items already on today's list. How: This renders a fixed explanation.
-								: <><strong>may pick</strong> an item even if its name is already on today’s todo list</> // What: Allow Duplicates Phrase. Why: The picker may repeat an item already on today's list. How: This renders a fixed explanation.
-							}
-						</span>
-
-
-					</span>
-
-
-
-					<TogSwiCom
-						claObj={ cssModObj }
-
-						ariLabStr='Avoid duplicate items'
-						ariPreBoo={ !!draPicObj.avoidDuplicates }
-
-						onTogFun={ () => patPicFun( { avoidDuplicates : !draPicObj.avoidDuplicates } ) }
-					/>{ /* What: Toggle Switch Component. Why: This is the actual on/off control for avoiding duplicate items. How: This flips draPicObj.avoidDuplicates on click. Its data-element-name-hook is read by help mode and the test suites. */ }
-
-
-				</div>
+					onTogFun={ () => patPicFun( { avoidDuplicates : !draPicObj.avoidDuplicates } ) }
+				/>{ /* What: Setting Line Component. Why: The avoid-duplicate-items toggle needs its own labeled row. How: This renders the row's name, its explanation of whether duplicates are avoided, and its switch. Its row's data-element-name-hook is read by help mode. */ }
 
 
 
@@ -1608,34 +1678,14 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 						{ draPicObj.mode === 'ease-up' && ( // What: Ease Up Check. Why: Only ease-up gets the "Fill" wording and action. How: This renders the Fill row only while draPicObj.mode is 'ease-up'.
 
 
-							<div
-								className={ cssModObj.ediRowDiv }
+							<FilRowCom
+								butLabStr='Fill all'
+								isaDisBoo={ picIteArr.length > 0 && notFulNum === 0 } // What: Is-A Disabled Boolean. Why: "Fill all" has nothing left to do once every item is charged, or once a "Fill all" is already pending in the draft. How: This disables the button when the picker has items and notFulNum is 0.
+								namStr='Fill'
+								subEle={ filSubEle }
 
-								data-element-name-hook='ediRowDiv'
-							>{ /* What: Editor Row Div Element. Why: The "Fill" label/summary and its button need their own row. How: This wraps the label div and the FilButCom below. */ }
-
-
-								<div className={ cssModObj.ediLabDiv }>{ /* What: Editor Label Div Element. Why: The "Fill" label and its live summary belong together. How: This wraps the name and sub spans below. */ }
-
-
-									<span className={ cssModObj.ediNamSpa }>Fill</span>{ /* What: Editor Name Span Element. Why: The row needs its own literal name. How: This renders the literal text "Fill". */ }
-
-									<span className={ cssModObj.ediSubSpa }>{ filSubEle }</span>{ /* What: Editor Sub Span Element. Why: The row needs a live summary of how many items still need charging. How: This renders filSubEle. */ }
-
-
-								</div>
-
-
-
-								<FilButCom
-									isaDisBoo={ picIteArr.length > 0 && notFulNum === 0 } // What: Is-A Disabled Boolean. Why: "Fill all" has nothing left to do once every item is charged, or once a "Fill all" is already pending in the draft. How: This disables the button when the picker has items and notFulNum is 0.
-									labTexStr='Fill all'
-
-									onFilActFun={ () => setFilAllBoo( true ) } // What: On Fill Action Function. Why: "Fill all" is part of the draft, applied to the items only when Controls is committed. How: This flips filAllBoo.
-								/>{ /* What: Fill Button Component. Why: This is the actual bulk-charge action for an ease-up picker. How: This is disabled once every item is already at threshold or a "Fill all" is pending, and marks a "Fill all" in the draft on click. */ }
-
-
-							</div>
+								onFilActFun={ () => setFilAllBoo( true ) } // What: On Fill Action Function. Why: "Fill all" is part of the draft, applied to the items only when Controls is committed. How: This flips filAllBoo.
+							/> // What: Fill Row Component. Why: The "Fill" label, its live summary, and its bulk-charge button need their own row. How: This renders the row with filSubEle as its summary and the button disabled once nothing is left to charge.
 
 
 						) }
@@ -1645,34 +1695,14 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 						{ draPicObj.mode === 'ease-down' && ( // What: Ease Down Check. Why: Only ease-down gets the "Refill" wording and action. How: This renders the Refill row only while draPicObj.mode is 'ease-down'.
 
 
-							<div
-								className={ cssModObj.ediRowDiv }
+							<FilRowCom
+								butLabStr='Refill all'
+								isaDisBoo={ picIteArr.length > 0 && notFulNum === 0 } // What: Is-A Disabled Boolean. Why: "Refill all" has nothing left to do once every item is charged, or once a "Refill all" is already pending in the draft. How: This disables the button when the picker has items and notFulNum is 0.
+								namStr='Refill'
+								subEle={ filSubEle }
 
-								data-element-name-hook='ediRowDiv'
-							>{ /* What: Editor Row Div Element. Why: The "Refill" label/summary and its button need their own row. How: This wraps the label div and the FilButCom below. */ }
-
-
-								<div className={ cssModObj.ediLabDiv }>{ /* What: Editor Label Div Element. Why: The "Refill" label and its live summary belong together. How: This wraps the name and sub spans below. */ }
-
-
-									<span className={ cssModObj.ediNamSpa }>Refill</span>{ /* What: Editor Name Span Element. Why: The row needs its own literal name. How: This renders the literal text "Refill". */ }
-
-									<span className={ cssModObj.ediSubSpa }>{ filSubEle }</span>{ /* What: Editor Sub Span Element. Why: The row needs a live summary of how many items still need charging. How: This renders filSubEle. */ }
-
-
-								</div>
-
-
-
-								<FilButCom
-									isaDisBoo={ picIteArr.length > 0 && notFulNum === 0 } // What: Is-A Disabled Boolean. Why: "Refill all" has nothing left to do once every item is charged, or once a "Refill all" is already pending in the draft. How: This disables the button when the picker has items and notFulNum is 0.
-									labTexStr='Refill all'
-
-									onFilActFun={ () => setFilAllBoo( true ) } // What: On Fill Action Function. Why: "Refill all" is part of the draft, applied to the items only when Controls is committed. How: This flips filAllBoo.
-								/>{ /* What: Fill Button Component. Why: This is the actual bulk-charge action for an ease-down picker. How: This is disabled once every item is already at threshold or a "Refill all" is pending, and marks a "Refill all" in the draft on click. */ }
-
-
-							</div>
+								onFilActFun={ () => setFilAllBoo( true ) } // What: On Fill Action Function. Why: "Refill all" is part of the draft, applied to the items only when Controls is committed. How: This flips filAllBoo.
+							/> // What: Fill Row Component. Why: The "Refill" label, its live summary, and its bulk-charge button need their own row. How: This renders the row with filSubEle as its summary and the button disabled once nothing is left to charge.
 
 
 						) }
