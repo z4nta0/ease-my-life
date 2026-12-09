@@ -594,6 +594,16 @@ anchor selects) keep the browser's own arrow, which follows the page's color
 scheme. Vite's `assetsInlineLimit : 0` and the policy's lack of `data:` still
 apply.
 
+### Day Log icons: their own set
+
+Decided 2026-12-09, in the full audit. `tabs/today/day-log.tsx`'s
+`IcoSetCom` stays its own icon component rather than drawing through
+`ui/icon.tsx`'s `IcoSvgCom`: its glyphs are drawn differently (its check,
+cross, moon, and chevron), it holds six shapes the shared set lacks, and its
+legend sets each glyph's stroke width (2 by default, up to 3), while
+`IcoSvgCom` draws every icon at a fixed 1.6 with no stroke width prop.
+Moving it over would change what the panel draws.
+
 ### Icon tables: grouped by kind
 
 Decided 2026-11-28, in the full audit. The user-level object rules ask for
