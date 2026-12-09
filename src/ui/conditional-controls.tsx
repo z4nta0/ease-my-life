@@ -293,7 +293,10 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 
 
 	const chrValNum = conDraObj.value ?? 0;                            // What: Charge Value Number. Why: The Fill/Refill row below shows the conditional's own current charge. How: This reads conDraObj.value, treating a missing one as 0.
-	const thrValNum = conDraObj.threshold ?? PIC_NAM_OBJ.THR_VAL_NUM; // What: Threshold Value Number. Why: The Fill/Refill row below needs the conditional's own resolved charge ceiling to know when it is already full. How: This reads conDraObj.threshold, falling back to THR_VAL_NUM when it is nullish.
+	const thrValNum = conDraObj.threshold ?? PIC_NAM_OBJ.THR_VAL_NUM;  // What: Threshold Value Number. Why: The Fill/Refill row below needs the conditional's own resolved charge ceiling to know when it is already full. How: This reads conDraObj.threshold, falling back to THR_VAL_NUM when it is nullish.
+	const booCurNum = conDraObj.value || 0;                            // What: Boost Current Number. Why: The boost summary, its key, and its reset control all show the draft's miss-boost. How: This reads conDraObj.value, treating a missing, zero, or non-number value as 0.
+	const isaActBoo = conDraObj.active !== false;                      // What: Is-An Active Boolean. Why: The title, summary, and switch all follow whether the conditional is on. How: This is true unless conDraObj.active is exactly false, so a missing value counts as active.
+	const oddPctNum = conDraObj.oddsPct ?? CON_NAM_OBJ.DEF_ODD_NUM;    // What: Odds Percentage Number. Why: The odds summary, stepper, and step handlers all read the resolved odds. How: This reads conDraObj.oddsPct, falling back to the shared default odds when it is missing.
 
 	const isaFulBoo = chrValNum >= thrValNum; // What: Is-A Full Boolean. Why: The Fill/Refill row's summary and button both depend on whether the charge has reached its ceiling. How: This is true once chrValNum is at or past thrValNum.
 
@@ -614,18 +617,18 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 
 								<span className={ cssModObj.ediNamSpa }>Odds</span>{ /* What: Editor Name Span Element. Why: This names the row's own control. How: This renders the literal text "Odds". */ }
 
-								<span className={ cssModObj.ediSubSpa }><strong>{ conDraObj.oddsPct ?? CON_NAM_OBJ.DEF_ODD_NUM }%</strong>{ ` chance to trigger${ isaDynBoo ? ' (before boost)' : '' }` }</span>{ /* What: Editor Sub Span Element. Why: The user needs to see the current odds value plainly, with a dynamic-mode caveat that boost adds on top of it. How: This bolds the resolved oddsPct and appends the caveat only while isaDynBoo is true. */ }
+								<span className={ cssModObj.ediSubSpa }><strong>{ oddPctNum }%</strong>{ ` chance to trigger${ isaDynBoo ? ' (before boost)' : '' }` }</span>{ /* What: Editor Sub Span Element. Why: The user needs to see the current odds value plainly, with a dynamic-mode caveat that boost adds on top of it. How: This bolds the resolved oddsPct and appends the caveat only while isaDynBoo is true. */ }
 
 
 							</div>
 
 							<WeiSteCom
 								claObj={ cssModObj }
-								isaLowBoo={ ( conDraObj.oddsPct ?? CON_NAM_OBJ.DEF_ODD_NUM ) <= 10 }
-								isaRaiBoo={ ( conDraObj.oddsPct ?? CON_NAM_OBJ.DEF_ODD_NUM ) >= 90 }
+								isaLowBoo={ oddPctNum <= 10 }
+								isaRaiBoo={ oddPctNum >= 90 }
 								lowButRef={ lowButRef }
 								raiButRef={ raiButRef }
-								valTexStr={ `${ conDraObj.oddsPct ?? CON_NAM_OBJ.DEF_ODD_NUM }%` }
+								valTexStr={ `${ oddPctNum }%` }
 
 								lowAriStr='Lower odds'
 								raiAriStr='Raise odds'
@@ -633,7 +636,7 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 								onLowFun={ () => { // What: Odds Step Down Click. Why: The press that reaches the 10% floor disables this button, so focus must move to the raise button before it goes. How: This focuses the raise button when the new value is the floor, then lowers the odds.
 
 
-										const nexOddNum = Math.max( 10, ( conDraObj.oddsPct ?? CON_NAM_OBJ.DEF_ODD_NUM ) - 10 ); // What: Next Odds Number. Why: Whether this press reaches the floor decides where focus goes. How: This lowers the resolved oddsPct by 10, clamped at 10.
+										const nexOddNum = Math.max( 10, oddPctNum - 10 ); // What: Next Odds Number. Why: Whether this press reaches the floor decides where focus goes. How: This lowers the resolved oddsPct by 10, clamped at 10.
 
 
 										if ( nexOddNum <= 10 ) raiButRef.current?.focus( { preventScroll : true } ); // What: Floor Focus Guard. Why: Focus on a button that disables itself falls to the page. How: This focuses the raise button, which stays usable at the floor.
@@ -648,7 +651,7 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 								onRaiFun={ () => { // What: Odds Step Up Click. Why: The press that reaches the 90% ceiling disables this button, so focus must move to the lower button before it goes. How: This focuses the lower button when the new value is the ceiling, then raises the odds.
 
 
-										const nexOddNum = Math.min( 90, ( conDraObj.oddsPct ?? CON_NAM_OBJ.DEF_ODD_NUM ) + 10 ); // What: Next Odds Number. Why: Whether this press reaches the ceiling decides where focus goes. How: This raises the resolved oddsPct by 10, clamped at 90.
+										const nexOddNum = Math.min( 90, oddPctNum + 10 ); // What: Next Odds Number. Why: Whether this press reaches the ceiling decides where focus goes. How: This raises the resolved oddsPct by 10, clamped at 90.
 
 
 										if ( nexOddNum >= 90 ) lowButRef.current?.focus( { preventScroll : true } ); // What: Ceiling Focus Guard. Why: Focus on a button that disables itself falls to the page. How: This focuses the lower button, which stays usable at the ceiling.
@@ -682,10 +685,10 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 									<span className={ cssModObj.ediNamSpa }>Boost</span>{ /* What: Editor Name Span Element. Why: This names the row's own control. How: This renders the literal text "Boost". */ }
 
 									<span
-										key={ ( conDraObj.value || 0 ) === 0 ? 'none' : 'boost' } // What: Boost State Key. Why: The summary should re-fade only when the boost starts or clears, not on every value change. How: This keys on whether any boost has accrued.
+										key={ booCurNum === 0 ? 'none' : 'boost' } // What: Boost State Key. Why: The summary should re-fade only when the boost starts or clears, not on every value change. How: This keys on whether any boost has accrued.
 
 										className={` ${ cssModObj.ediSubSpa }   ${ cssModObj.ediSubSpaFade } `}
-									>{ ( conDraObj.value || 0 ) === 0 ? <><strong>no bonus</strong> to odds, increases when not triggered</> : <><strong>+{ conDraObj.value }%</strong> to odds, resets when triggered</> }</span>{ /* What: Editor Sub Span Element. Why: The user needs to see whether a miss-boost has accrued yet, and what it is worth. How: This re-keys, and so re-fades, whenever the boost goes from zero to nonzero or back, its ediSubSpaFade class playing the fade on each remount. */ }
+									>{ booCurNum === 0 ? <><strong>no bonus</strong> to odds, increases when not triggered</> : <><strong>+{ conDraObj.value }%</strong> to odds, resets when triggered</> }</span>{ /* What: Editor Sub Span Element. Why: The user needs to see whether a miss-boost has accrued yet, and what it is worth. How: This re-keys, and so re-fades, whenever the boost goes from zero to nonzero or back, its ediSubSpaFade class playing the fade on each remount. */ }
 
 
 								</div>
@@ -696,7 +699,7 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 
 
 									<BooResCom
-										booValNum={ conDraObj.value || 0 } // What: Boost Value Fallback. Why: The boost control needs a number to show before the draft has one. How: This passes conDraObj.value, or 0 when it's missing.
+										booValNum={ booCurNum } // What: Boost Value Fallback. Why: The boost control needs a number to show before the draft has one. How: This passes conDraObj.value, or 0 when it's missing.
 										sufTexStr='%'
 
 										onResBooFun={ () => patSetFun( { value : 0 } ) }
@@ -825,16 +828,16 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 
 
 							<span
-								key={ conDraObj.active !== false ? 'active' : 'inactive' } // What: Active State Key. Why: The title should re-fade only when the toggle flips. How: This keys on active, treating a missing value as active.
+								key={ isaActBoo ? 'active' : 'inactive' } // What: Active State Key. Why: The title should re-fade only when the toggle flips. How: This keys on active, treating a missing value as active.
 
 								className={` ${ cssModObj.ediNamSpa }   ${ cssModObj.ediNamSpaFade } `}
-							>{ conDraObj.active !== false ? 'Active' : 'Inactive' }</span>{ /* What: Editor Name Span Element. Why: The row's own title should read "Active" or "Inactive" to match the current toggle state. How: This re-keys, and so re-fades, whenever conDraObj.active flips, its ediNamSpaFade class playing the fade on each remount. */ }
+							>{ isaActBoo ? 'Active' : 'Inactive' }</span>{ /* What: Editor Name Span Element. Why: The row's own title should read "Active" or "Inactive" to match the current toggle state. How: This re-keys, and so re-fades, whenever conDraObj.active flips, its ediNamSpaFade class playing the fade on each remount. */ }
 
 							<span
-								key={ conDraObj.active !== false ? ( isaDowBoo ? 'on-down' : 'on' ) : 'off' } // What: Active Summary Key. Why: The summary text changes with both the toggle and the ease-down direction, so either change should re-fade it. How: This keys on active, splitting the active case by isaDowBoo.
+								key={ isaActBoo ? ( isaDowBoo ? 'on-down' : 'on' ) : 'off' } // What: Active Summary Key. Why: The summary text changes with both the toggle and the ease-down direction, so either change should re-fade it. How: This keys on active, splitting the active case by isaDowBoo.
 
 								className={` ${ cssModObj.ediSubSpa }   ${ cssModObj.ediSubSpaFade } `}
-							>{ conDraObj.active !== false ? ( isaDowBoo ? <>conditional <strong>is active</strong>; the picker will not run until the conditional fully discharges</> : <>conditional <strong>is active</strong>; if triggered, the picker will not run for one cycle</> ) : <>conditional is <strong>inactive</strong>; the picker will always run</> }</span>{ /* What: Editor Sub Span Element. Why: The user needs a plain-English read of what the current toggle state actually does, which differs for ease-down. How: This re-keys, and so re-fades, whenever the active/direction combination changes, its ediSubSpaFade class playing the fade on each remount. */ }
+							>{ isaActBoo ? ( isaDowBoo ? <>conditional <strong>is active</strong>; the picker will not run until the conditional fully discharges</> : <>conditional <strong>is active</strong>; if triggered, the picker will not run for one cycle</> ) : <>conditional is <strong>inactive</strong>; the picker will always run</> }</span>{ /* What: Editor Sub Span Element. Why: The user needs a plain-English read of what the current toggle state actually does, which differs for ease-down. How: This re-keys, and so re-fades, whenever the active/direction combination changes, its ediSubSpaFade class playing the fade on each remount. */ }
 
 
 						</div>
@@ -844,7 +847,7 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 							rolStr='switch'
 							typStr='button'
 
-							ariCheBoo={ conDraObj.active !== false }
+							ariCheBoo={ isaActBoo }
 							ariLabStr='Active'
 
 							onTogFun={ () => patSetFun( { active : conDraObj.active === false } ) } // What: Active Toggle Patch. Why: A conditional with no active field counts as active, so a plain negation would misread it. How: This sets active to true only when it is currently exactly false.
