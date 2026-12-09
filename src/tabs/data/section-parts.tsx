@@ -35,110 +35,6 @@ import { InfTipCom } from '../../ui/info-tip.tsx';  // What: Info Tip Component.
 
 // #region Components
 
-type CtcProTyp = { colValBoo : boolean, disValBoo? : boolean, kicTexStr : string, onClick : () => void, ref? : React.Ref< HTMLButtonElement >, sumTexStr : string, touValBoo? : boolean }; // What: Category-Toggle-Component Props Type. Why: Each nested disclosure names itself, shows whether it's collapsed, hints at what it hides, and can hand its button to the disclosure's focus handoff. How: This types CatTogCom's props.
-
-// #region CatTogCom
-
-/**
- * CatTogCom = Category Toggle Component
- *
- * @summary
- * Renders a nested disclosure's toggle: a chevron that points down while
- * the disclosure is open, its kicker, and, while it's collapsed, a short
- * summary of what it hides. A tour pointing at the toggle gives it its own
- * modifier, and it can be disabled.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param props.colValBoo - Collapsed Value Boolean: Whether the disclosure
- *                          is collapsed.
- * @param props.disValBoo - Disabled Value Boolean: Whether the toggle is
- *                          disabled, never when it's left out.
- * @param props.kicTexStr - Kicker Text String: The disclosure's own label.
- * @param props.onClick   - On Click: Called when the toggle is pressed.
- * @param props.ref       - Reference: The caller's own ref, attached to the
- *                          toggle button so the disclosure can hand focus
- *                          back to it.
- * @param props.sumTexStr - Summary Text String: The hint shown while
- *                          collapsed.
- * @param props.touValBoo - Tour Value Boolean: Whether a tour is pointing
- *                          at the toggle, never when it's left out.
- *
- * @returns The disclosure toggle button.
- *
- * @example
- * ```tsx
- * CatTogCom({ colValBoo, kicTexStr, onClick, ... }) // => <CatTogCom />
- * ```
- *
-*/
-
-function CatTogCom ( { colValBoo, disValBoo, kicTexStr, onClick, ref, sumTexStr, touValBoo } : CtcProTyp ) : React.JSX.Element {
-
-
-	return (
-
-
-		<button
-			ref={ ref }
-
-			className={` ${ cssModObj.catTogBut }   ${ touValBoo ? cssModObj.catTogButTour : '' } `}
-
-			data-element-name-hook='catTogBut'
-
-			disabled={ disValBoo }
-			type='button'
-
-			aria-expanded={ !colValBoo }
-
-			onClick={ onClick }
-		>{ /* What: Category Toggle Button Element. Why: A nested disclosure needs its own toggle. How: This calls onClick when pressed and is disabled while disValBoo is true. Its data-element-name-hook is read by the tours, help mode, and the test suites. */ }
-
-
-			<span className={ cssModObj.togLabSpa }>{ /* What: Toggle Label Span Element. Why: The chevron and the kicker read together as one unit. How: This wraps both spans below. */ }
-
-
-				<span
-					className={ cssModObj.chvDisSpa }
-
-					data-chevron-open-active={ !colValBoo || undefined } // What: Chevron Open Active Attribute. Why: An open disclosure points its chevron down. How: This sets the presence-only attribute while colValBoo is false.
-				>{ /* What: Chevron Disclosure Span Element. Why: The chevron's own rotation communicates whether the disclosure is currently open. How: This rotates via data-chevron-open-active while colValBoo is false. */ }
-
-
-					<IcoSvgCom
-						className={ cssModObj.chvDisSvg }
-
-						icoNamStr='chvEle'
-						sizSteStr='m01' // Vertical Rhythm Base Minus 1 = 11px
-					/>{ /* What: Icon SVG Component. Why: A chevron glyph gives the disclosure a recognizable, rotating open/closed affordance. How: This renders the 'chvEle' icon at the m01 rhythm step. */ }
-
-
-				</span>
-
-
-
-				<span className={ cssModObj.togKicSpa }>{ kicTexStr }</span>{ /* What: Toggle Kicker Span Element. Why: This is the disclosure's own plain label. How: This renders kicTexStr. */ }
-
-
-			</span>
-
-
-
-			{ colValBoo && <span className={ cssModObj.togSumSpa }>{ sumTexStr }</span> }{ /* What: Toggle Summary Span Element. Why: A collapsed disclosure still needs a hint of how much content it's hiding. How: This renders sumTexStr only while colValBoo is true. */ }
-
-
-		</button>
-
-
-	);
-
-
-}
-
-// #endregion CatTogCom
-
-
-
 type ChcProTyp = { butDisBoo? : boolean, children? : React.ReactNode, couOneNum : number, couTwoNum : number, namStr : string, onButFun : () => void, onHeaFun? : ( cliEveObj : React.MouseEvent< HTMLElement > ) => void, secOpeBoo : boolean }; // What: Category-Header-Component Props Type. Why: Each section's header names itself, counts its contents, toggles its section, and may hold more controls beside the toggle. How: This types CatHeaCom's props.
 
 // #region CatHeaCom
@@ -260,6 +156,110 @@ function CatHeaCom ( { butDisBoo, children, couOneNum, couTwoNum, namStr, onButF
 }
 
 // #endregion CatHeaCom
+
+
+
+type CtcProTyp = { colValBoo : boolean, disValBoo? : boolean, kicTexStr : string, onClick : () => void, ref? : React.Ref< HTMLButtonElement >, sumTexStr : string, touValBoo? : boolean }; // What: Category-Toggle-Component Props Type. Why: Each nested disclosure names itself, shows whether it's collapsed, hints at what it hides, and can hand its button to the disclosure's focus handoff. How: This types CatTogCom's props.
+
+// #region CatTogCom
+
+/**
+ * CatTogCom = Category Toggle Component
+ *
+ * @summary
+ * Renders a nested disclosure's toggle: a chevron that points down while
+ * the disclosure is open, its kicker, and, while it's collapsed, a short
+ * summary of what it hides. A tour pointing at the toggle gives it its own
+ * modifier, and it can be disabled.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param props.colValBoo - Collapsed Value Boolean: Whether the disclosure
+ *                          is collapsed.
+ * @param props.disValBoo - Disabled Value Boolean: Whether the toggle is
+ *                          disabled, never when it's left out.
+ * @param props.kicTexStr - Kicker Text String: The disclosure's own label.
+ * @param props.onClick   - On Click: Called when the toggle is pressed.
+ * @param props.ref       - Reference: The caller's own ref, attached to the
+ *                          toggle button so the disclosure can hand focus
+ *                          back to it.
+ * @param props.sumTexStr - Summary Text String: The hint shown while
+ *                          collapsed.
+ * @param props.touValBoo - Tour Value Boolean: Whether a tour is pointing
+ *                          at the toggle, never when it's left out.
+ *
+ * @returns The disclosure toggle button.
+ *
+ * @example
+ * ```tsx
+ * CatTogCom({ colValBoo, kicTexStr, onClick, ... }) // => <CatTogCom />
+ * ```
+ *
+*/
+
+function CatTogCom ( { colValBoo, disValBoo, kicTexStr, onClick, ref, sumTexStr, touValBoo } : CtcProTyp ) : React.JSX.Element {
+
+
+	return (
+
+
+		<button
+			ref={ ref }
+
+			className={` ${ cssModObj.catTogBut }   ${ touValBoo ? cssModObj.catTogButTour : '' } `}
+
+			data-element-name-hook='catTogBut'
+
+			disabled={ disValBoo }
+			type='button'
+
+			aria-expanded={ !colValBoo }
+
+			onClick={ onClick }
+		>{ /* What: Category Toggle Button Element. Why: A nested disclosure needs its own toggle. How: This calls onClick when pressed and is disabled while disValBoo is true. Its data-element-name-hook is read by the tours, help mode, and the test suites. */ }
+
+
+			<span className={ cssModObj.togLabSpa }>{ /* What: Toggle Label Span Element. Why: The chevron and the kicker read together as one unit. How: This wraps both spans below. */ }
+
+
+				<span
+					className={ cssModObj.chvDisSpa }
+
+					data-chevron-open-active={ !colValBoo || undefined } // What: Chevron Open Active Attribute. Why: An open disclosure points its chevron down. How: This sets the presence-only attribute while colValBoo is false.
+				>{ /* What: Chevron Disclosure Span Element. Why: The chevron's own rotation communicates whether the disclosure is currently open. How: This rotates via data-chevron-open-active while colValBoo is false. */ }
+
+
+					<IcoSvgCom
+						className={ cssModObj.chvDisSvg }
+
+						icoNamStr='chvEle'
+						sizSteStr='m01' // Vertical Rhythm Base Minus 1 = 11px
+					/>{ /* What: Icon SVG Component. Why: A chevron glyph gives the disclosure a recognizable, rotating open/closed affordance. How: This renders the 'chvEle' icon at the m01 rhythm step. */ }
+
+
+				</span>
+
+
+
+				<span className={ cssModObj.togKicSpa }>{ kicTexStr }</span>{ /* What: Toggle Kicker Span Element. Why: This is the disclosure's own plain label. How: This renders kicTexStr. */ }
+
+
+			</span>
+
+
+
+			{ colValBoo && <span className={ cssModObj.togSumSpa }>{ sumTexStr }</span> }{ /* What: Toggle Summary Span Element. Why: A collapsed disclosure still needs a hint of how much content it's hiding. How: This renders sumTexStr only while colValBoo is true. */ }
+
+
+		</button>
+
+
+	);
+
+
+}
+
+// #endregion CatTogCom
 
 
 

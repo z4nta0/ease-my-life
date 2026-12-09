@@ -246,6 +246,29 @@
 
 
 }
+.catTogBut--tour { /* What: Category Toggle Button Tour. Why: The Edit Item tour points at the specific toggle it wants clicked inside its bigger spotlight. How: This draws an accent outline, inset so it never shifts layout, that fades in and out. */
+
+
+	animation      : global( targetTourPulse ) var( --dur-ani-p09 ) var( --mot-sta-eas ) infinite; /* Duration Animation Base Plus 9 ~= 1,983.0ms, Motion Standard Easing = ease */ /* What: Global targetTourPulse Keyframes. Why: The targetTourPulse keyframes are shared with other modules, so they stay in the global sheet. How: global() keeps CSS modules from renaming the keyframe reference to a scoped name that doesn't exist. */
+	outline        : var( --bor-wid-lar ) solid var( --acc-mai-col );                              /* Border Width Large ~= 2.035px, Accent Main Color = oklch( 0.5 0.14 250 ) */
+	outline-offset : calc( var( --bor-wid-lar ) * -1 );                                            /* Border Width Large ~= -2.035px */
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Category Toggle Button Tour. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
+
+
+	.catTogBut--tour { /* What: Still Category Toggle Button Tour. Why: An outline frozen mid-fade would read as paused, so it pins to full color instead. How: This turns its animation off and sets the outline to the accent. */
+
+
+		animation     : none;
+		outline-color : var( --acc-mai-col ); /* Accent Main Color = oklch( 0.5 0.14 250 ) */
+
+
+	}
+
+
+}
 
 
 /* #region togLabSpa */
@@ -259,6 +282,14 @@
 
 
 }
+
+/* #region chvDisSpa */
+
+/* What: Chevron Disclosure Span Pointer. Why: The toggle's chevron turns and eases like the section header's. How: Its rules sit in the chvDisSpa region above, in the catHeaBut region. */
+
+/* What: Chevron Disclosure SVG Pointer. Why: A press on the toggle's chevron lands on the toggle like the header's. How: Its rule sits in the chvDisSpa region above, in the catHeaBut region. */
+
+/* #endregion chvDisSpa */
 
 .togKicSpa { /* What: Toggle Kicker Span. Why: The toggle's label reads as a small eyebrow. How: This sets it in small uppercase muted mono type on a tight line. */
 
@@ -287,34 +318,6 @@
 
 
 }
-
-/* #region catTogButTour */
-
-.catTogBut--tour { /* What: Category Toggle Button Tour. Why: The Edit Item tour points at the specific toggle it wants clicked inside its bigger spotlight. How: This draws an accent outline, inset so it never shifts layout, that fades in and out. */
-
-
-	animation      : global( targetTourPulse ) var( --dur-ani-p09 ) var( --mot-sta-eas ) infinite; /* Duration Animation Base Plus 9 ~= 1,983.0ms, Motion Standard Easing = ease */ /* What: Global targetTourPulse Keyframes. Why: The targetTourPulse keyframes are shared with other modules, so they stay in the global sheet. How: global() keeps CSS modules from renaming the keyframe reference to a scoped name that doesn't exist. */
-	outline        : var( --bor-wid-lar ) solid var( --acc-mai-col );                              /* Border Width Large ~= 2.035px, Accent Main Color = oklch( 0.5 0.14 250 ) */
-	outline-offset : calc( var( --bor-wid-lar ) * -1 );                                            /* Border Width Large ~= -2.035px */
-
-
-}
-@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Category Toggle Button Tour. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
-
-
-	.catTogBut--tour { /* What: Still Category Toggle Button Tour. Why: An outline frozen mid-fade would read as paused, so it pins to full color instead. How: This turns its animation off and sets the outline to the accent. */
-
-
-		animation     : none;
-		outline-color : var( --acc-mai-col ); /* Accent Main Color = oklch( 0.5 0.14 250 ) */
-
-
-	}
-
-
-}
-
-/* #endregion catTogButTour */
 
 /* #endregion catTogBut */
 
