@@ -15,6 +15,7 @@ import { ColDisCom    } from '../../ui/collapse.tsx';        // What: Collapse D
 import { DAY_ABB_ARR  } from '../../utils/date.ts';          // What: Day Abbreviation Array. Why: The Days summary lists the chosen weekdays in short form. How: This is indexed by each daysOfWeek entry.
 import { DAY_FUL_ARR  } from '../../utils/date.ts';          // What: Day Full Array. Why: The weekday selects and the cadence summary name a weekday in full. How: This is mapped to one option per weekday and indexed by a weekday number.
 import { dimCouFun    } from '../../utils/date.ts';          // What: Days-In-Month Count Function. Why: The yearly day select needs the length of its anchor month, counting February as 29 days. How: This is called with a year and 1-based month.
+import { DomSelCom    } from '../../ui/date-selects.tsx';    // What: Day-Of-Month Select Component. Why: The monthly and yearly date anchors offer the shared day-of-month select. How: This is rendered once in each, with this editor's select class and its own day labels.
 import { DowSelCom    } from '../../ui/date-selects.tsx';    // What: Day-Of-Week Select Component. Why: The weekly anchor day and the nth-weekday rules offer the shared weekday select. How: This is rendered once for the weekly anchor, with this editor's select class.
 import { durMilFun    } from '../../utils/rhythm.ts';        // What: Duration Millisecond Function. Why: Timers that wait on a CSS animation must end with it. How: This returns a duration step's length in milliseconds, matching the stylesheet's own --dur-* tokens.
 import { FilButCom    } from '../../ui/fill-button.tsx';     // What: Fill Button Component. Why: An ease-up or ease-down picker's Item Controls need a "Fill all" or "Refill all" control. How: This is rendered inside PicConCom's Item Controls group.
@@ -1372,31 +1373,17 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 								) : ( // What: Anchor Day-Of-Month Branch. Why: A date-anchored monthly cadence needs its own plain day-of-month select instead. How: This renders the else branch, taken while dateMode isn't 'nthWeekday'.
 
 
-									<select
+									<DomSelCom
 										className={ cssModObj.cadOptSel }
 
+										dayCouNum={ 31 }
+										ordLabBoo={ true }
 										value={ draPicObj.anchorDom ?? 1 }
 
-										aria-label='Anchor day of month'
+										ariLabStr='Anchor day of month'
 
-										onChange={ ( chaEveObj ) => patPicFun( { anchorDom : parseInt( chaEveObj.target.value ) } ) }
-									>{ /* What: Cadence Option Select Element. Why: A date-anchored monthly cadence needs its own day-of-month. How: This commits the chosen number as draPicObj.anchorDom. */ }
-
-
-										{ Array.from( Array( 31 ).keys(), ( arrIndNum ) => arrIndNum + 1 ).map( ( domValNum ) => ( // What: Day Of Month Option List Render. Why: One option is needed per possible day of month, 1 through 31. How: This maps a generated 1-31 array to one option per entry, keyed by its own domValNum, labeled via CAD_NAM_OBJ.sumCadFun.
-
-
-											<option
-												key={ domValNum }
-
-												value={ domValNum }
-											>{ CAD_NAM_OBJ.sumCadFun( { anchorDom : domValNum, cadence : 'monthly' } ).split( '· ' )[ 1 ] }</option> // What: Day Option Element. Why: Each day of the month needs its own selectable option. How: This reuses sumCadFun to spell the ordinal day, e.g. "15th".
-
-
-										))}
-
-
-									</select>
+										onChange={ ( dayValNum ) => patPicFun( { anchorDom : dayValNum } ) }
+									/> // What: Day-Of-Month Select Component. Why: A date-anchored monthly cadence needs its own day-of-month. How: This commits the chosen number as draPicObj.anchorDom, labeled with each day's ordinal.
 
 
 								))}
@@ -1454,31 +1441,17 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 
-										<select
+										<DomSelCom
 											className={ cssModObj.cadOptSel }
 
+											dayCouNum={ dimCouFun( 2024, draPicObj.anchorMonth ?? 1 ) } // What: Anchor Day Count. Why: One option is needed per possible day within the anchor month's longest length, counting February as 29 days. How: This sizes the select by dimCouFun, using the leap year 2024.
+											ordLabBoo={ false }
 											value={ Math.min( draPicObj.anchorDay ?? 1, dimCouFun( 2024, draPicObj.anchorMonth ?? 1 ) ) } // What: Clamped Anchor Day Value. Why: A day saved for a longer month must not exceed what the chosen month can hold, or the select would match no option. How: This takes the smaller of anchorDay and the month's length from dimCouFun, using the leap year 2024.
 
-											aria-label='Anchor day'
+											ariLabStr='Anchor day'
 
-											onChange={ ( chaEveObj ) => patPicFun( { anchorDay : parseInt( chaEveObj.target.value ) } ) }
-										>{ /* What: Cadence Option Select Element. Why: A date-anchored yearly cadence also needs its own day-of-month, clamped to the longest the chosen month can be, counting February as 29 days. How: This commits the chosen number as draPicObj.anchorDay. */ }
-
-
-											{ Array.from( Array( dimCouFun( 2024, draPicObj.anchorMonth ?? 1 ) ).keys(), ( arrIndNum ) => arrIndNum + 1 ).map( ( domValNum ) => ( // What: Anchor Day Option List Render. Why: One option is needed per possible day within the anchor month's longest length, counting February as 29 days. How: This maps a generated array sized by dimCouFun to one option per entry, keyed by its own domValNum.
-
-
-												<option
-													key={ domValNum }
-
-													value={ domValNum }
-												>{ domValNum }</option> // What: Day Option Element. Why: Each day of the month needs its own selectable option. How: This renders domValNum as both label and value.
-
-
-											))}
-
-
-										</select>
+											onChange={ ( dayValNum ) => patPicFun( { anchorDay : dayValNum } ) }
+										/>{ /* What: Day-Of-Month Select Component. Why: A date-anchored yearly cadence also needs its own day-of-month, clamped to the longest the chosen month can be, counting February as 29 days. How: This commits the chosen number as draPicObj.anchorDay. */ }
 
 
 									</React.Fragment>

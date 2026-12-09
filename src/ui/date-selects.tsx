@@ -14,9 +14,9 @@ import { ordSufFun   } from '../utils/date.ts'; // What: Ordinal Suffix Function
  * date-selects.tsx = Date Selects
  *
  * @summary
- * The weekday, month, and nth-weekday selects that the cadence and schedule
- * editors share, each taking the class, labels, and patch callback its
- * editor needs, so every editor draws them the same way.
+ * The day-of-month, weekday, month, and nth-weekday selects that the cadence
+ * and schedule editors share, each taking the class, labels, and patch
+ * callback its editor needs, so every editor draws them the same way.
  *
  * Sections:
  *  - Components
@@ -29,6 +29,83 @@ import { ordSufFun   } from '../utils/date.ts'; // What: Ordinal Suffix Function
 
 
 // #region Components
+
+type DecProTyp = { ariLabStr : string, className : string, dayCouNum : number, desIdeStr? : string, onChange : ( dayValNum : number ) => void, ordLabBoo : boolean, value : number }; // What: Day-Of-Month-Select-Component Props Type. Why: Each day select names its own role, carries its editor's class, sets its month length and label style, and hands back the chosen day. How: This types DomSelCom's props.
+
+// #region DomSelCom
+
+/**
+ * DomSelCom = Day-Of-Month Select Component
+ *
+ * @summary
+ * Draws a select of the days of a month, from the 1st up to the given day
+ * count, each labeled with its ordinal suffix or its plain number, for the
+ * monthly and yearly anchor days.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param props.ariLabStr - ARIA Label String: The select's accessible name.
+ * @param props.className - Class Name: The class its editor styles it with.
+ * @param props.dayCouNum - Day Count Number: How many days the select offers.
+ * @param props.desIdeStr - Describe Identifier String: The optional ID of a
+ *                          note describing the select.
+ * @param props.onChange  - On Change: Called with the chosen day of the month.
+ * @param props.ordLabBoo - Ordinal Label Boolean: True labels each day with
+ *                          its ordinal, such as "2nd", and false with its
+ *                          plain number.
+ * @param props.value     - Value: The current day of the month.
+ *
+ * @returns The day select.
+ *
+ * @example
+ * ```tsx
+ * DomSelCom({ ariLabStr, className, dayCouNum, ... }) // => <DomSelCom />
+ * ```
+ *
+*/
+
+function DomSelCom ( { ariLabStr, className, dayCouNum, desIdeStr, onChange, ordLabBoo, value } : DecProTyp ) : React.JSX.Element {
+
+
+	return (
+
+
+		<select
+			className={ className }
+
+			value={ value }
+
+			aria-describedby={ desIdeStr }
+			aria-label={ ariLabStr }
+
+			onChange={ ( chaEveObj ) => onChange( parseInt( chaEveObj.target.value ) ) }
+		>{ /* What: Day Select Element. Why: This is the actual control for choosing a day of the month. How: This hands the chosen day to onChange. */ }
+
+
+			{ Array.from( Array( dayCouNum ).keys(), ( dayIndNum ) => dayIndNum + 1 ).map( ( dayValNum ) => ( // What: Day Option List Render. Why: One option is needed per day the select offers. How: This maps a generated array sized by dayCouNum to one option per entry, keyed by its own dayValNum.
+
+
+				<option
+					key={ dayValNum }
+
+					value={ dayValNum }
+				>{ ordLabBoo ? ordSufFun( dayValNum ) : dayValNum }</option> // What: Day Option Element. Why: One option is needed per day the select offers. How: This renders ordSufFun's own suffixed label, or the plain number, valued by dayValNum.
+
+
+			))}
+
+
+		</select>
+
+
+	);
+
+
+}
+
+// #endregion DomSelCom
+
+
 
 type DsdProTyp = { ariLabStr : string, className : string, desIdeStr? : string, onChange : ( dowValNum : number ) => void, value : number }; // What: Day-Of-Week-Select-Component Props Type. Why: Each weekday select names its own role, carries its editor's class, and hands back the chosen weekday. How: This types DowSelCom's props.
 
@@ -276,7 +353,7 @@ function NthSelCom ( { className, desIdeStr, dowValNum, onPatChaFun, ordValNum }
 
 // #region Exports
 
-export { DowSelCom, MonSelCom, NthSelCom }; // What: Named Exports. Why: The three selects are shared by the cadence and schedule editors. How: This exports each component by name.
+export { DomSelCom, DowSelCom, MonSelCom, NthSelCom }; // What: Named Exports. Why: The four selects are shared by the cadence and schedule editors. How: This exports each component by name.
 
 // #endregion Exports
 

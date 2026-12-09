@@ -11,6 +11,7 @@ import { ColDisCom    } from './collapse.tsx';          // What: Collapse Disclo
 import { DatModCom    } from './date-mode.tsx';         // What: Date Mode Component. Why: The monthly and annual subsections offer the same Date-vs-Weekday toggle the cadence editor does. How: This is rendered once inside each of those subsections.
 import { DAY_ABB_ARR  } from '../utils/date.ts';        // What: Day Abbreviation Array. Why: The weekly summary names a multi-day list in short form. How: This is indexed by each daysOfWeek entry.
 import { DAY_FUL_ARR  } from '../utils/date.ts';        // What: Day Full Array. Why: The weekday select and the nth-weekday summaries name a weekday in full. How: This is mapped to one option per weekday and indexed by a weekday number.
+import { DomSelCom    } from './date-selects.tsx';      // What: Day-Of-Month Select Component. Why: The monthly and annual default date modes offer the shared day-of-month select. How: This is rendered once in each, with this editor's select class and its own day labels.
 import { MON_ABB_ARR  } from '../utils/date.ts';        // What: Month Abbreviation Array. Why: The annual schedule's month selects need a short label per month. How: This is mapped to one option per month.
 import { MON_FUL_ARR  } from '../utils/date.ts';        // What: Month Full Array. Why: The annual schedule's live summary names its month in full. How: This is indexed by tasRcdObj.month minus 1.
 import { MonSelCom    } from './date-selects.tsx';      // What: Month Select Component. Why: Both annual date modes offer the shared target-month select. How: This is rendered once through monSelEle, with this editor's select class and abbreviated month names.
@@ -1174,32 +1175,20 @@ function SchEdiCom ( { aniExtBoo = false, layVarStr, onPatTasFun, staAppObj, tas
 
 								<span>On the</span>{ /* What: On-The Span Element. Why: This is the inline row's own leading words. How: This renders the literal text "On the". */ }
 
-								<select
+
+
+								<DomSelCom
 									className={` ${ cssModObj.ancPicSel } `}
 
+									dayCouNum={ 31 }
+									ordLabBoo={ true }
 									value={ tasRcdObj.dayOfMonth || 1 } // What: Day Of Month Fallback. Why: The select needs a day to show before one is set. How: This shows tasRcdObj.dayOfMonth, or 1 when it's missing or 0.
 
-									aria-describedby={ schNotStr }
-									aria-label='Day of the month'
+									ariLabStr='Day of the month'
+									desIdeStr={ schNotStr }
 
-									onChange={ ( chaEveObj ) => onPatTasFun( { dayOfMonth : parseInt( chaEveObj.target.value ) } ) }
-								>{ /* What: Anchor Pick Select Element. Why: This is the plain 1-31 day picker for the default mode. How: This commits the chosen option's own numeric value as tasRcdObj's new dayOfMonth. */ }
-
-
-									{ Array.from( Array( 31 ).keys(), ( arrIndNum ) => arrIndNum + 1 ).map( ( domValNum ) => ( // What: Day Of Month Option List Render. Why: One option is needed per possible day of month, 1 through 31. How: This maps a generated 1-31 array to one option per entry, keyed by its own domValNum.
-
-
-										<option
-											key={ domValNum }
-
-											value={ domValNum }
-										>{ ordSufFun( domValNum ) }</option> // What: Day-Of-Month Option Element. Why: One option is needed per possible day-of-month. How: This renders domValNum's own ordinal label.
-
-
-									))}
-
-
-								</select>
+									onChange={ ( dayValNum ) => onPatTasFun( { dayOfMonth : dayValNum } ) }
+								/>{ /* What: Day-Of-Month Select Component. Why: This is the plain 1-31 day picker for the default mode. How: This commits the chosen day as tasRcdObj's new dayOfMonth. */ }
 
 
 							</div>
@@ -1307,32 +1296,18 @@ function SchEdiCom ( { aniExtBoo = false, layVarStr, onPatTasFun, staAppObj, tas
 
 
 
-								<select
+								<DomSelCom
 									className={` ${ cssModObj.ancPicSel } `}
 
+									dayCouNum={ 31 }
+									ordLabBoo={ false }
 									value={ tasRcdObj.day || 1 } // What: Day Value Fallback. Why: The day select needs a day to show before one is set. How: This shows tasRcdObj.day, or 1 when it's missing or 0.
 
-									aria-describedby={ schNotStr }
-									aria-label='Day'
+									ariLabStr='Day'
+									desIdeStr={ schNotStr }
 
-									onChange={ ( chaEveObj ) => onPatTasFun( { day : parseInt( chaEveObj.target.value ) } ) }
-								>{ /* What: Anchor Pick Select Element. Why: This is the plain 1-31 day picker for the default mode. How: This commits the chosen option's own numeric value as tasRcdObj's new day. */ }
-
-
-									{ Array.from( Array( 31 ).keys(), ( arrIndNum ) => arrIndNum + 1 ).map( ( domValNum ) => ( // What: Day Option List Render. Why: One option is needed per possible day of month, 1 through 31. How: This maps a generated 1-31 array to one option per entry, keyed by its own domValNum.
-
-
-										<option
-											key={ domValNum }
-
-											value={ domValNum }
-										>{ domValNum }</option> // What: Day Option Element. Why: One option is needed per possible day-of-month. How: This renders domValNum's own plain numeric label, unlike the ordinal label the monthly subsection uses.
-
-
-									))}
-
-
-								</select>
+									onChange={ ( dayValNum ) => onPatTasFun( { day : dayValNum } ) }
+								/>{ /* What: Day-Of-Month Select Component. Why: This is the plain 1-31 day picker for the default mode. How: This commits the chosen day as tasRcdObj's new day. */ }
 
 
 							</div>
