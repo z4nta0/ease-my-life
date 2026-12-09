@@ -5,6 +5,7 @@
 
 import { DAY_ABB_ARR } from '../utils/date.ts';      // What: Day Abbreviation Array. Why: A weekly multi-day or yearly nth-weekday summary names its weekdays in short form. How: This is indexed by a weekday number from daysOfWeek or nthWeekday.
 import { DAY_FUL_ARR } from '../utils/date.ts';      // What: Day Full Array. Why: Single-day weekly and monthly nth-weekday summaries name their weekday in full. How: This is indexed by a weekday number from daysOfWeek or nthWeekday.
+import { DAY_MIL_NUM } from '../utils/date.ts';      // What: Day Milliseconds Number. Why: Day counts and day horizons here are worked out from millisecond timestamps. How: This is the length in milliseconds a difference of two local-midnight timestamps is divided by, or a day offset is multiplied by.
 import { dimCouFun   } from '../utils/date.ts';      // What: Days-In-Month Count Function. Why: Monthly and yearly clamping need a month's real length. How: This is called with a year and 1-based month.
 import { HOL_NAM_OBJ } from './holidays.ts';         // What: Holidays Namespace Object. Why: A reminder's own weekend/holiday participation switches need to know whether a given date is an active day off. How: This is called for holiday lookups when a reminder's visibility or next occurrence is worked out.
 import { isoDayFun   } from '../utils/date.ts';      // What: ISO Day Function. Why: Dates are stored and compared as local-calendar YYYY-MM-DD keys. How: This formats a Date (or now) as that key.
@@ -194,7 +195,7 @@ const difDayFun = ( ancIsoStr : string, cheDatObj : Date ) => { // What: Differe
 
 
 
-	return Math.round( ( cheMidObj.getTime() - ancDatObj.getTime() ) / 86400000 ); // What: Day Difference Return. Why: The caller needs a whole day count, not a raw millisecond difference. How: This subtracts ancDatObj from cheMidObj and divides by the number of milliseconds in a day.
+	return Math.round( ( cheMidObj.getTime() - ancDatObj.getTime() ) / DAY_MIL_NUM ); // What: Day Difference Return. Why: The caller needs a whole day count, not a raw millisecond difference. How: This subtracts ancDatObj from cheMidObj and divides by the number of milliseconds in a day.
 
 
 };
@@ -1070,7 +1071,7 @@ function nexEliFun ( tasRcdObj : TasRcdTyp, remOptObj : RemOptTyp | null | undef
 		: tasRcdObj.repeat === 'weekly'                                                                     // What: Weekly Check. Why: A weekly task needs its own week-sized horizon. How: This tests for the weekly kind next.
 		? intCouNum * 7 + 7                                                                                 // What: Weekly Horizon Branch. Why: A weekly task needs at least one full interval of weeks plus a week of slack. How: This scales 7 days by intCouNum and adds one more week.
 		: ( tasRcdObj.repeat === 'once' && tasRcdObj.onceDate )                                             // What: Dated Once Check. Why: A one-time task's own onceDate can sit arbitrarily far in the future. How: This tests for a once task with a set onceDate next.
-		? Math.round( ( parIsoFun( tasRcdObj.onceDate ).getTime() - basDatObj.getTime() ) / 86400000 ) + 30 // What: Dated Once Horizon Branch. Why: The search must reach past onceDate itself. How: This counts the days from basDatObj to onceDate and adds 30 days of slack.
+		? Math.round( ( parIsoFun( tasRcdObj.onceDate ).getTime() - basDatObj.getTime() ) / DAY_MIL_NUM ) + 30 // What: Dated Once Horizon Branch. Why: The search must reach past onceDate itself. How: This counts the days from basDatObj to onceDate and adds 30 days of slack.
 		: 1100;                                                                                             // What: Default Horizon Branch. Why: Every other kind is covered by the original ~3 year horizon. How: This returns 1,100 days.
 
 	const horValNum = Math.max( 1100, horDayNum ); // What: Horizon Value Number. Why: The loop below needs a single floored-at-1,100 day count to actually iterate up to. How: This floors horDayNum at 1,100.

@@ -6,6 +6,7 @@
 import patModObj from 'node:path'; // What: Path Module Object. Why: The output file's absolute path is built from this script's own folder. How: This takes a directory name and joins path parts for CUR_DIR_STR and OUT_PAT_STR.
 
 
+import { DAY_MIL_NUM   } from '../src/utils/date.ts';                 // What: Day Milliseconds Number. Why: Day counts and day horizons here are worked out from millisecond timestamps. How: This is the length in milliseconds a difference of two local-midnight timestamps is divided by, or a day offset is multiplied by.
 import { fileURLToPath } from 'node:url';                             // What: File URL To Path. Why: ESM modules have no __dirname, so this script reconstructs its own folder. How: This converts import.meta.url for CUR_DIR_STR.
 import { isoDayFun     } from '../src/utils/date.ts';                 // What: ISO Day Function. Why: Today's day index needs the same local-calendar YYYY-MM-DD key the app stores. How: This formats today's date as that key in simDatFun.
 import { ONB_ASP_ARR   } from '../src/state/onboarding-seed-data.ts'; // What: Onboarding All-Sample-Pickers Array. Why: These are the Welcome Tour's sample picker definitions, the first one leading. How: The picker and item records are both built from it.
@@ -291,7 +292,7 @@ const isoIndFun = ( isoDayStr : string ) => { // What: ISO Index Function. Why: 
 
 
 
-	return Math.floor( Date.UTC( yeaValNum, monValNum - 1, dayValNum ) / 86400000 ); // What: Day Index Return. Why: A day index is a plain integer that compares and subtracts. How: This converts the UTC timestamp to whole days.
+	return Math.floor( Date.UTC( yeaValNum, monValNum - 1, dayValNum ) / DAY_MIL_NUM ); // What: Day Index Return. Why: A day index is a plain integer that compares and subtracts. How: This converts the UTC timestamp to whole days.
 
 
 };

@@ -26,6 +26,7 @@
 
 const DAY_ABB_ARR = [ 'Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat' ];                                                                          // What: Day Abbreviation Array. Why: Compact schedule summaries name a weekday by its short form. How: This lists Sun through Sat in the order getDay numbers them, so a weekday number indexes it directly.
 const DAY_FUL_ARR = [ 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday' ];                                             // What: Day Full Array. Why: Schedule summaries and weekday controls name a weekday in full. How: This lists Sunday through Saturday in the order getDay numbers them, so a weekday number indexes it directly.
+const DAY_MIL_NUM = 86400000;                                                                                                                     // What: Day Milliseconds Number. Why: Day counts and day-based horizons are worked out from millisecond timestamps. How: This is the 86,400,000 milliseconds in a 24-hour day, the length a difference of two local-midnight timestamps is divided by.
 const MON_ABB_ARR = [ 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec' ];                                       // What: Month Abbreviation Array. Why: Compact schedule summaries and month selects name a month by its short form. How: This lists Jan through Dec in the order getMonth numbers them, so a zero-based month indexes it directly.
 const MON_FUL_ARR = [ 'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December' ]; // What: Month Full Array. Why: Schedule summaries and month selects name a month in full. How: This lists January through December in the order getMonth numbers them, so a zero-based month indexes it directly.
 
@@ -432,7 +433,7 @@ const wkdDayFun = ( cheDatObj : Date ) : boolean => cheDatObj.getDay() === 0 || 
 
 // #region Exports
 
-export { DAY_ABB_ARR, DAY_FUL_ARR, dimCouFun, forDatFun, forLonFun, forTimFun, isoDayFun, MON_ABB_ARR, MON_FUL_ARR, nexDatFun, nwmDayFun, ordSufFun, parDatFun, wkdDayFun }; // What: Named Exports. Why: These constants and helpers are the module's public date API. How: This exports the constants and public helpers above by name.
+export { DAY_ABB_ARR, DAY_FUL_ARR, DAY_MIL_NUM, dimCouFun, forDatFun, forLonFun, forTimFun, isoDayFun, MON_ABB_ARR, MON_FUL_ARR, nexDatFun, nwmDayFun, ordSufFun, parDatFun, wkdDayFun }; // What: Named Exports. Why: These constants and helpers are the module's public date API. How: This exports the constants and public helpers above by name.
 
 // #endregion Exports
 

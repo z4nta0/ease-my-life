@@ -13,6 +13,7 @@
  * when the suite turns a timestamp into a date, which clock.ts does.
  *
  * Sections:
+ *  - Constants
  *  - Helpers
  *  - Exports
  *
@@ -22,9 +23,17 @@
 
 
 
+// #region Constants
+
+const DAY_MIL_NUM = 86400000; // What: Day Milliseconds Number. Why: Day serials are whole days since the epoch, so every conversion needs the milliseconds in a day. How: This is the 86,400,000 milliseconds in a UTC day, kept as this file's own copy, since the checker is written independently of the app's utils/date.ts so it can't inherit a bug from it.
+
+// #endregion Constants
+
+
+
 // #region Helpers
 
-const daySerFun = ( dayIsoStr : string ) : number => Date.parse( `${ dayIsoStr }T00:00:00Z` ) / 86400000; // What: Day Serial Function. Why: Day differences are simplest as whole-day counts. How: This turns a date into days since 1970.
+const daySerFun = ( dayIsoStr : string ) : number => Date.parse( `${ dayIsoStr }T00:00:00Z` ) / DAY_MIL_NUM; // What: Day Serial Function. Why: Day differences are simplest as whole-day counts. How: This turns a date into days since 1970.
 
 
 
@@ -214,7 +223,7 @@ const parIsoFun = ( dayIsoStr : string ) : number[] => dayIsoStr.split( '-' ).ma
 
 
 
-const serDayFun = ( daySerNum : number ) : string => new Date( daySerNum * 86400000 ).toISOString().slice( 0, 10 ); // What: Serial Day Function. Why: Arithmetic results have to become dates again. How: This turns a day count back into YYYY-MM-DD.
+const serDayFun = ( daySerNum : number ) : string => new Date( daySerNum * DAY_MIL_NUM ).toISOString().slice( 0, 10 ); // What: Serial Day Function. Why: Arithmetic results have to become dates again. How: This turns a day count back into YYYY-MM-DD.
 
 
 
