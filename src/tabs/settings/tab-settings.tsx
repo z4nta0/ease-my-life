@@ -37,6 +37,7 @@ import { StyRadCom    } from './style-radio.tsx';                   // What: Sty
 import { TheSecCom    } from './theme-picker.tsx';                  // What: Theme Section Component. Why: Appearance's own Light and Dark theme cards live in their own file. How: This is rendered once in TabSetCom's Appearance section.
 import { TIP_URL_STR  } from '../../constants.ts';                  // What: Tip URL String. Why: The About section's "Buy Me a Coffee" button opens the Ko-fi tip page. How: This is opened in a new tab when the button is clicked, and disables the button while unset.
 import { togFadFun    } from '../../ui/edge-fade.ts';               // What: Toggle Fade Function. Why: The section rail hides each edge fade once that edge is reached. How: This is called by the rail's own scroll and resize handlers.
+import { TogSwiCom    } from '../../ui/toggle-switch.tsx';          // What: Toggle Switch Component. Why: The setting's on and off switch is the shared sliding switch. How: This is rendered once for each switch, with this file's own module classes.
 import { useEscCanFun } from '../../ui/escape-cancel.ts';           // What: Use Escape Cancel Function. Why: Both the pending-import and pending-reset confirmations need Escape to back out, like every other confirm in the app. How: This is called once per confirmation, gated on that confirmation's own open boolean.
 import { useFocHanFun } from '../../ui/focus-handoff.ts';           // What: Use Focus Handoff Function. Why: A failed reset must hand focus back to the pressed button once it is enabled. How: This is called once inside TabSetCom.
 import { useTrgMapFun } from '../../ui/focus-handoff.ts';           // What: Use Trigger Map Function. Why: The Legal section's two "View" buttons must be found again when their window closes. How: This is called once in the tab to keep each button by document key.
@@ -1930,22 +1931,16 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 									</div>
 
-									<button
-										className={ cssModObj.togSwiBut }
-
-										data-element-name-hook='togSwiBut'
-
-										aria-label='System preference'
-										aria-pressed={ !!appCurObj.autoSystem }
-
-										onClick={ () => actStoObj.setSysFun( !appCurObj.autoSystem ) }
-									>{ /* What: Toggle Switch Button Element. Why: This is the actual control that flips between automatic and manual theme selection. How: This calls actStoObj.setSysFun with the toggled value when clicked. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
-										<i className={ cssModObj.swiKnoIta } />{ /* What: Switch Knob Italic Element. Why: This is the switch's own purely decorative sliding knob. How: This renders empty, positioned entirely via CSS off its parent button's aria-pressed. */ }
+									<TogSwiCom
+										claObj={ cssModObj }
 
+										ariLabStr='System preference'
+										ariPreBoo={ !!appCurObj.autoSystem }
 
-									</button>
+										onTogFun={ () => actStoObj.setSysFun( !appCurObj.autoSystem ) }
+									/>{ /* What: Toggle Switch Component. Why: This is the actual control that flips between automatic and manual theme selection. How: This calls actStoObj.setSysFun with the toggled value when clicked. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
 								</div>
@@ -2232,22 +2227,16 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 								</div>
 
-								<button
-									className={ cssModObj.togSwiBut }
-
-									data-element-name-hook='togSwiBut'
-
-									aria-label='Run the Daily Generator automatically'
-									aria-pressed={ daiModStr === 'auto' }
-
-									onClick={ () => actStoObj.daiModFun( daiModStr === 'auto' ? 'manual' : 'auto' ) } // What: Mode Toggle Handler. Why: Each press flips the generator between its two modes. How: This saves 'manual' while daiModStr is 'auto' and 'auto' otherwise.
-								>{ /* What: Toggle Switch Button Element. Why: This is the actual control that flips between automatic and manual generator runs. How: This calls actStoObj.daiModFun with the toggled value when clicked. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
-									<i className={ cssModObj.swiKnoIta } />{ /* What: Switch Knob Italic Element. Why: This is the switch's own purely decorative sliding knob. How: This renders empty, positioned entirely via CSS off its parent button's aria-pressed. */ }
+								<TogSwiCom
+									claObj={ cssModObj }
 
+									ariLabStr='Run the Daily Generator automatically'
+									ariPreBoo={ daiModStr === 'auto' }
 
-								</button>
+									onTogFun={ () => actStoObj.daiModFun( daiModStr === 'auto' ? 'manual' : 'auto' ) } // What: Mode Toggle Handler. Why: Each press flips the generator between its two modes. How: This saves 'manual' while daiModStr is 'auto' and 'auto' otherwise.
+								/>{ /* What: Toggle Switch Component. Why: This is the actual control that flips between automatic and manual generator runs. How: This calls actStoObj.daiModFun with the toggled value when clicked. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
 							</div>

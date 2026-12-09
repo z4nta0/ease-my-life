@@ -24,7 +24,7 @@
 
 // #region Components
 
-type TscProTyp = { ariCheBoo? : boolean, ariLabStr : string, ariPreBoo? : boolean, claObj : Record< string, string >, onTogFun : () => void, rolStr? : 'switch', typStr? : 'button' }; // What: Toggle-Switch-Component Props Type. Why: Each switch names its own state announcement, label, and handler. How: This types TogSwiCom's props, with the checked state, pressed state, role, and type optional.
+type TscProTyp = { ariCheBoo? : boolean, ariLabStr : string, ariPreBoo? : boolean, claObj : Record< string, string >, idStr? : string, onTogFun : () => void, rolStr? : 'switch', typStr? : 'button' }; // What: Toggle-Switch-Component Props Type. Why: Each switch names its own state announcement, label, and handler. How: This types TogSwiCom's props, with the ID, checked state, pressed state, role, and type optional.
 
 // #region TogSwiCom
 
@@ -46,6 +46,8 @@ type TscProTyp = { ariCheBoo? : boolean, ariLabStr : string, ariPreBoo? : boolea
  *                          for a pressed button; omitted for a switch role.
  * @param props.claObj    - Class Object: The caller's own module classes,
  *                          which style the switch.
+ * @param props.idStr     - Identifier String: The button's ID, omitted when
+ *                          nothing refers to it.
  * @param props.onTogFun  - On Toggle Function: Called when the switch is
  *                          pressed.
  * @param props.rolStr    - Role String: The switch's role, omitted for a
@@ -62,13 +64,15 @@ type TscProTyp = { ariCheBoo? : boolean, ariLabStr : string, ariPreBoo? : boolea
  *
 */
 
-function TogSwiCom ( { ariCheBoo, ariLabStr, ariPreBoo, claObj, onTogFun, rolStr, typStr } : TscProTyp ) : React.JSX.Element {
+function TogSwiCom ( { ariCheBoo, ariLabStr, ariPreBoo, claObj, idStr, onTogFun, rolStr, typStr } : TscProTyp ) : React.JSX.Element {
 
 
 	return (
 
 
 		<button
+			id={ idStr }
+
 			className={ claObj.togSwiBut }
 
 			data-element-name-hook='togSwiBut'

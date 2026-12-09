@@ -7,13 +7,14 @@ import cssModObj from './holiday-editor.module.css'; // What: CSS Module Object.
 import React     from 'react';                       // What: React. Why: HolEdiCom is built directly on React's own APIs. How: This is used directly (React.useState, for one) instead of importing individual named hooks.
 
 
-import { annStaFun    } from '../../ui/announce.ts';      // What: Announce Status Function. Why: An added holiday needs to tell screen reader users the form's result. How: This is called once the holiday is added.
-import { ButBasCom    } from '../../ui/button.tsx';       // What: Button Base Component. Why: Adding a custom holiday needs a consistently-styled button. How: This is rendered in HolEdiCom's own add form.
-import { durMilFun    } from '../../utils/rhythm.ts';     // What: Duration Millisecond Function. Why: The row's exit timer must end with its exit animation. How: This returns a duration step's length in milliseconds.
-import { HOL_NAM_OBJ  } from '../../core/holidays.ts';    // What: Holidays Namespace Object. Why: The Holidays section needs a holidays state even on an old save without one, and the computed U.S. holiday list for the current year. How: This is called via HOL_NAM_OBJ.resStaFun() and HOL_NAM_OBJ.cmpYeaFun() inside HolEdiCom.
-import { IcoSvgCom    } from '../../ui/icon.tsx';         // What: Icon SVG Component. Why: The custom-holiday delete button needs a small trash glyph. How: This is rendered with a specific name/size prop.
-import { useFocHanFun } from '../../ui/focus-handoff.ts'; // What: Use Focus Handoff Function. Why: Removing a custom holiday must not drop focus to the page. How: This is called once inside HolEdiCom.
-import { useTrgMapFun } from '../../ui/focus-handoff.ts'; // What: Use Trigger Map Function. Why: Each custom row's "Remove" button needs finding by its row. How: This is called once inside HolEdiCom.
+import { annStaFun    } from '../../ui/announce.ts';       // What: Announce Status Function. Why: An added holiday needs to tell screen reader users the form's result. How: This is called once the holiday is added.
+import { ButBasCom    } from '../../ui/button.tsx';        // What: Button Base Component. Why: Adding a custom holiday needs a consistently-styled button. How: This is rendered in HolEdiCom's own add form.
+import { durMilFun    } from '../../utils/rhythm.ts';      // What: Duration Millisecond Function. Why: The row's exit timer must end with its exit animation. How: This returns a duration step's length in milliseconds.
+import { HOL_NAM_OBJ  } from '../../core/holidays.ts';     // What: Holidays Namespace Object. Why: The Holidays section needs a holidays state even on an old save without one, and the computed U.S. holiday list for the current year. How: This is called via HOL_NAM_OBJ.resStaFun() and HOL_NAM_OBJ.cmpYeaFun() inside HolEdiCom.
+import { IcoSvgCom    } from '../../ui/icon.tsx';          // What: Icon SVG Component. Why: The custom-holiday delete button needs a small trash glyph. How: This is rendered with a specific name/size prop.
+import { TogSwiCom    } from '../../ui/toggle-switch.tsx'; // What: Toggle Switch Component. Why: The setting's on and off switch is the shared sliding switch. How: This is rendered once for each switch, with this file's own module classes.
+import { useFocHanFun } from '../../ui/focus-handoff.ts';  // What: Use Focus Handoff Function. Why: Removing a custom holiday must not drop focus to the page. How: This is called once inside HolEdiCom.
+import { useTrgMapFun } from '../../ui/focus-handoff.ts';  // What: Use Trigger Map Function. Why: Each custom row's "Remove" button needs finding by its row. How: This is called once inside HolEdiCom.
 
 
 import type { ActStoTyp } from '../../state/store.ts';     // What: Action Store Type. Why: The component changes state through the store's actions. How: This types its actStoObj.
@@ -261,22 +262,15 @@ function HolEdiCom ( { actStoObj, staAppObj } : HecProTyp ) : React.JSX.Element 
 							</div>
 
 
-							<button
-								className={ cssModObj.togSwiBut }
 
-								data-element-name-hook='togSwiBut'
+							<TogSwiCom
+								claObj={ cssModObj }
 
-								aria-label={ `${ holEnaBoo ? 'Disable' : 'Enable' } ${ holCurObj.namStr }` } // What: Switch Label. Why: The accessible name should say what pressing the switch does. How: This reads "Disable" while the holiday is enabled and "Enable" while it is off.
-								aria-pressed={ holEnaBoo }
+								ariLabStr={ `${ holEnaBoo ? 'Disable' : 'Enable' } ${ holCurObj.namStr }` } // What: Switch Label. Why: The accessible name should say what pressing the switch does. How: This reads "Disable" while the holiday is enabled and "Enable" while it is off.
+								ariPreBoo={ holEnaBoo }
 
-								onClick={ () => actStoObj.togHolFun( holCurObj.keyStr ) }
-							>{ /* What: Toggle Switch Button Element. Why: A computed holiday needs a way to toggle it off and on without deleting it outright. How: This calls actStoObj.togHolFun with this row's own key when clicked. Its data-element-name-hook is read by help mode and the test suites. */ }
-
-
-								<i className={ cssModObj.swiKnoIta } />{ /* What: Switch Knob Italic Element. Why: This is the switch's own purely decorative sliding knob. How: This renders empty, positioned entirely via CSS off its parent button's own aria-pressed state. */ }
-
-
-							</button>
+								onTogFun={ () => actStoObj.togHolFun( holCurObj.keyStr ) }
+							/>{ /* What: Toggle Switch Component. Why: A computed holiday needs a way to toggle it off and on without deleting it outright. How: This calls actStoObj.togHolFun with this row's own key when clicked. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
 						</li>

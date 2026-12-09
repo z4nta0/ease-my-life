@@ -31,6 +31,7 @@ import { scrRevFun    } from '../../ui/scroll-reveal.ts';         // What: Scrol
 import { SED_NAM_OBJ  } from '../../state/seed.ts';               // What: Seed Namespace Object. Why: This is the canonical lookup of every picker mode's own label and hint text. How: This is read (MOD_DEF_OBJ) throughout to show the active mode's label/hint and to render the mode-choice radio list.
 import { selAllFun    } from '../../utils/input.ts';              // What: Select All Function. Why: A new pool item opens with a default name that typing should replace outright. How: This is the name field's ref callback, selecting its text once as it mounts.
 import { togFadFun    } from '../../ui/edge-fade.ts';             // What: Toggle Fade Function. Why: The conditional rail hides each edge fade once that edge is reached. How: This is called by the rail's scroll and resize handlers.
+import { TogSwiCom    } from '../../ui/toggle-switch.tsx';        // What: Toggle Switch Component. Why: The setting's on and off switch is the shared sliding switch. How: This is rendered once for each switch, with this file's own module classes.
 import { useDelConFun } from './delete-confirm.ts';               // What: Use Delete Confirm Function. Why: A pool row's inline delete confirmation is shared with the other pool on this tab. How: This is called once for the confirm state and its "Cancel" handler.
 import { useEmlTouFun } from '../../state/tour-bus.ts';           // What: Use Ease-My-Life Tour Function. Why: Several behaviors here read the shared tour bus as React state. How: This is called once per component to subscribe to the tour bus's phase, staged item name, and reopen nonce.
 import { useFliRaiFun } from '../../ui/flip-rail.ts';             // What: Use Flip Rail Function. Why: The conditional rail's selected pill should glide to the front instead of snapping, matching the Data tab. How: This is called once with the rail ref and a trigger key.
@@ -144,27 +145,20 @@ function TogRowCom ( { className, 'data-element-name-hook' : hooNamStr, disHelEl
 
 			</div>
 
-			<button
-				id={ ideValStr }
-
-				className={ cssModObj.togSwiBut }
-
-				data-element-name-hook='togSwiBut'
-
-				type='button'
-
-				aria-checked={ value }
-				aria-label={ labTexStr }
-				role='switch'
-
-				onClick={ onClick }
-			>{ /* What: Toggle Switch Button Element. Why: This is the actual on/off control for the setting. How: This calls onClick when pressed. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
-				<i className={ cssModObj.swiKnoIta } />{ /* What: Switch Knob Italic Element. Why: This is the switch's own purely decorative sliding knob. How: This renders empty, positioned entirely via CSS off its parent switch's own aria-checked state. */ }
+			<TogSwiCom
+				idStr={ ideValStr }
 
+				claObj={ cssModObj }
+				rolStr='switch'
+				typStr='button'
 
-			</button>
+				ariCheBoo={ value }
+				ariLabStr={ labTexStr }
+
+				onTogFun={ onClick }
+			/>{ /* What: Toggle Switch Component. Why: This is the actual on/off control for the setting. How: This calls onClick when pressed. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
 		</div>
@@ -1421,25 +1415,18 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 								</div>
 
-								<button
-									className={ cssModObj.togSwiBut }
-
-									data-element-name-hook='togSwiBut'
-
-									type='button'
-
-									aria-checked={ conAttBoo }
-									aria-label='Attach a conditional'
-									role='switch'
-
-									onClick={ () => setConAttBoo( ( preValBoo ) => !preValBoo ) }
-								>{ /* What: Toggle Switch Button Element. Why: This is the actual on/off control for the conditional attachment. How: This flips conAttBoo on click. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
-									<i className={ cssModObj.swiKnoIta } />{ /* What: Switch Knob Italic Element. Why: This is the switch's own purely decorative sliding knob. How: This renders empty, positioned entirely via CSS off its parent button's own aria-checked. */ }
+								<TogSwiCom
+									claObj={ cssModObj }
+									rolStr='switch'
+									typStr='button'
 
+									ariCheBoo={ conAttBoo }
+									ariLabStr='Attach a conditional'
 
-								</button>
+									onTogFun={ () => setConAttBoo( ( preValBoo ) => !preValBoo ) }
+								/>{ /* What: Toggle Switch Component. Why: This is the actual on/off control for the conditional attachment. How: This flips conAttBoo on click. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
 							</div>

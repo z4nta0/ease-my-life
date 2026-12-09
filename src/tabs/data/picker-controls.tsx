@@ -33,6 +33,7 @@ import { redMotFun    } from '../../utils/motion.ts';        // What: Reduced Mo
 import { scrBehFun    } from '../../utils/motion.ts';        // What: Scroll Behavior Function. Why: The scrollTo calls here should jump instead of glide for a user who prefers reduced motion. How: This is called for each scrollTo call's behavior.
 import { SED_NAM_OBJ  } from '../../state/seed.ts';          // What: Seed Namespace Object. Why: Every picker mode's own label and hint text comes from this shared catalog. How: This is read (MOD_DEF_OBJ) in PicConCom for the mode radio group.
 import { togFadFun    } from '../../ui/edge-fade.ts';        // What: Toggle Fade Function. Why: Every scrolling rail in this file hides each edge fade once that edge is reached. How: This is called by each rail's own scroll and resize handlers.
+import { TogSwiCom    } from '../../ui/toggle-switch.tsx';   // What: Toggle Switch Component. Why: The setting's on and off switch is the shared sliding switch. How: This is rendered once for each switch, with this file's own module classes.
 import { UnmWatCom    } from './unmount-watcher.ts';         // What: Unmount Watcher Component. Why: Controls that close without "Save" still keep their edits. How: This is rendered at the end of PicConCom's body with cmtPicFun.
 import { useFliRaiFun } from '../../ui/flip-rail.ts';        // What: Use Flip Rail Function. Why: The conditional rail's pinned pill should glide to the front instead of snapping. How: This is called once with the rail ref and a trigger key.
 import { useFocHanFun } from '../../ui/focus-handoff.ts';    // What: Use Focus Handoff Function. Why: A footer swap must not drop focus to the page. How: This is called once inside PicConCom.
@@ -1052,16 +1053,16 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 					</span>
 
-					<button
-						className={ cssModObj.togSwiBut }
 
-						data-element-name-hook='togSwiBut'
 
-						aria-checked={ conAttBoo }
-						aria-label='Attach a conditional'
-						role='switch'
+					<TogSwiCom
+						claObj={ cssModObj }
+						rolStr='switch'
 
-						onClick={ () => { // What: On Click Handler. Why: Flipping the switch off must also detach whatever conditional is attached. How: This toggles conAttBoo, clearing the draft's conditionalId when the new state is off.
+						ariCheBoo={ conAttBoo }
+						ariLabStr='Attach a conditional'
+
+						onTogFun={ () => { // What: On Click Handler. Why: Flipping the switch off must also detach whatever conditional is attached. How: This toggles conAttBoo, clearing the draft's conditionalId when the new state is off.
 
 
 							setConAttBoo( !conAttBoo ); // What: Toggle Set Call. Why: The switch shows its new state. How: This flips conAttBoo.
@@ -1071,7 +1072,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 						} }
-					><i className={ cssModObj.swiKnoIta } />{ /* What: Switch Knob Italic Element. Why: This is the switch's own purely decorative sliding knob. How: This renders empty, positioned entirely via CSS off its parent button's own aria-checked or aria-pressed. */ }</button>{ /* What: Toggle Switch Button Element. Why: This is the actual on/off control for attaching a conditional. How: This flips conAttBoo and, when turning off, clears the picker's own conditionalId. Its data-element-name-hook is read by help mode and the test suites. */ }
+					/>{ /* What: Toggle Switch Component. Why: This is the actual on/off control for attaching a conditional. How: This flips conAttBoo and, when turning off, clears the picker's own conditionalId. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
 				</div>
@@ -1188,16 +1189,16 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 					</span>
 
-					<button
-						className={ cssModObj.togSwiBut }
 
-						data-element-name-hook='togSwiBut'
 
-						aria-label={ `${ draPicObj.includeInDaily ? 'Remove from' : 'Add to' } the Daily Generator` } // What: Switch Label. Why: The accessible name should say what pressing the switch does. How: This reads "Remove from the Daily Generator" while the picker is in the Daily Generator and "Add to the Daily Generator" while it isn't.
-						aria-pressed={ draPicObj.includeInDaily }
+					<TogSwiCom
+						claObj={ cssModObj }
 
-						onClick={ () => patPicFun( { includeInDaily : !draPicObj.includeInDaily } ) } // What: On Click Handler. Why: The switch adds or removes this picker from the Daily Generator, as part of the draft. How: This flips the draft's includeInDaily.
-					><i className={ cssModObj.swiKnoIta } />{ /* What: Switch Knob Italic Element. Why: This is the switch's own purely decorative sliding knob. How: This renders empty, positioned entirely via CSS off its parent button's own aria-checked or aria-pressed. */ }</button>{ /* What: Toggle Switch Button Element. Why: This is the actual on/off control for Daily Generator membership. How: This flips the draft's includeInDaily on click. Its data-element-name-hook is read by help mode and the test suites. */ }
+						ariLabStr={ `${ draPicObj.includeInDaily ? 'Remove from' : 'Add to' } the Daily Generator` } // What: Switch Label. Why: The accessible name should say what pressing the switch does. How: This reads "Remove from the Daily Generator" while the picker is in the Daily Generator and "Add to the Daily Generator" while it isn't.
+						ariPreBoo={ draPicObj.includeInDaily }
+
+						onTogFun={ () => patPicFun( { includeInDaily : !draPicObj.includeInDaily } ) } // What: On Click Handler. Why: The switch adds or removes this picker from the Daily Generator, as part of the draft. How: This flips the draft's includeInDaily.
+					/>{ /* What: Toggle Switch Component. Why: This is the actual on/off control for Daily Generator membership. How: This flips the draft's includeInDaily on click. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
 				</div>
@@ -1535,16 +1536,16 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 							</span>
 
-							<button
-								className={ cssModObj.togSwiBut }
 
-								data-element-name-hook='togSwiBut'
 
-								aria-label='Skip on holidays'
-								aria-pressed={ !!draPicObj.skipHolidays }
+							<TogSwiCom
+								claObj={ cssModObj }
 
-								onClick={ () => patPicFun( { skipHolidays : !draPicObj.skipHolidays } ) }
-							><i className={ cssModObj.swiKnoIta } />{ /* What: Switch Knob Italic Element. Why: This is the switch's own purely decorative sliding knob. How: This renders empty, positioned entirely via CSS off its parent button's own aria-checked or aria-pressed. */ }</button>{ /* What: Toggle Switch Button Element. Why: This is the actual on/off control for skipping holidays. How: This flips draPicObj.skipHolidays on click. Its data-element-name-hook is read by help mode and the test suites. */ }
+								ariLabStr='Skip on holidays'
+								ariPreBoo={ !!draPicObj.skipHolidays }
+
+								onTogFun={ () => patPicFun( { skipHolidays : !draPicObj.skipHolidays } ) }
+							/>{ /* What: Toggle Switch Component. Why: This is the actual on/off control for skipping holidays. How: This flips draPicObj.skipHolidays on click. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
 						</div>
@@ -1602,16 +1603,16 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 					</span>
 
-					<button
-						className={ cssModObj.togSwiBut }
 
-						data-element-name-hook='togSwiBut'
 
-						aria-label='Avoid duplicate items'
-						aria-pressed={ !!draPicObj.avoidDuplicates }
+					<TogSwiCom
+						claObj={ cssModObj }
 
-						onClick={ () => patPicFun( { avoidDuplicates : !draPicObj.avoidDuplicates } ) }
-					><i className={ cssModObj.swiKnoIta } />{ /* What: Switch Knob Italic Element. Why: This is the switch's own purely decorative sliding knob. How: This renders empty, positioned entirely via CSS off its parent button's own aria-checked or aria-pressed. */ }</button>{ /* What: Toggle Switch Button Element. Why: This is the actual on/off control for avoiding duplicate items. How: This flips draPicObj.avoidDuplicates on click. Its data-element-name-hook is read by help mode and the test suites. */ }
+						ariLabStr='Avoid duplicate items'
+						ariPreBoo={ !!draPicObj.avoidDuplicates }
+
+						onTogFun={ () => patPicFun( { avoidDuplicates : !draPicObj.avoidDuplicates } ) }
+					/>{ /* What: Toggle Switch Component. Why: This is the actual on/off control for avoiding duplicate items. How: This flips draPicObj.avoidDuplicates on click. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
 				</div>
