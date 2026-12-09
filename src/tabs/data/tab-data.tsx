@@ -28,7 +28,6 @@ import { HelButCom    } from '../../help/button.tsx';               // What: Hel
 import { HelOveCom    } from '../../help/mode.tsx';                 // What: Help Overlay Component. Why: This tab needs the same help-mode badge overlay every other tab exposes. How: This is rendered once, driven by helOpeBoo and DAT_HEL_ARR.
 import { IcoSvgCom    } from '../../ui/icon.tsx';                   // What: Icon SVG Component. Why: Nearly every button and row in this tab needs a recognizable glyph. How: This is rendered throughout TabDatCom.
 import { InfTipCom    } from '../../ui/info-tip.tsx';               // What: Info Tip Component. Why: A disabled control or a truncated pill still needs to explain itself on demand. How: This wraps disabled add buttons and truncatable type/group labels throughout TabDatCom.
-import { isaTruFun    } from '../../utils/guard.ts';                // What: Is-A Truthy Function. Why: The scroll-fade rows drop any that aren't mounted. How: This filters them so the rest read as real elements.
 import { modDefFun    } from '../../state/new-item.ts';             // What: Mode Defaults Function. Why: A draft picker's type change resets its items the same way a saved picker's does. How: This is called by patNewFun.
 import { neaUsaFun    } from '../../ui/focus-handoff.ts';           // What: Nearest Usable Function. Why: A closing draft's focused button needs a last-resort neighbor to hand focus to. How: This is called by the draft's cancel and save handlers before the draft goes.
 import { ONB_CHE_OBJ  } from '../../state/onboarding-checklist.ts'; // What: Onboarding Checklist Object. Why: Several add/edit controls in this tab must stay disabled while the Welcome Tour's own checklist is still in progress. How: This is called once, as tutProFun, to compute tutProBoo.
@@ -44,8 +43,8 @@ import { sedPicFun    } from '../../help/sample-data.ts';           // What: See
 import { sedTasFun    } from '../../help/sample-data.ts';           // What: Seed Tasks Function. Why: Help mode needs real reminders of every recurrence kind to show a representative "view and edit" section. How: This is called whenever helOpeBoo turns on.
 import { sorEntFun    } from './list-sorting.ts';                   // What: Sort Entries Function. Why: Sections and picker items share the app's own sort-key vocabulary. How: This is called once per comparison inside each list's own sort.
 import { SorSelCom    } from './sort-select.tsx';                   // What: Sort Select Component. Why: Every sortable list in this tab needs the same sort control. How: This is rendered for sections and each picker's own item list.
-import { togFadFun    } from '../../ui/edge-fade.ts';               // What: Toggle Fade Function. Why: Every scrolling rail in this file hides each edge fade once that edge is reached. How: This is called by each rail's own scroll and resize handlers.
 import { UnmWatCom    } from './unmount-watcher.ts';                // What: Unmount Watcher Component. Why: An open row that disappears some other way than its own chevron or "Save" still keeps its edits. How: This is rendered inside the open row's editor.
+import { useEdgFadFun } from '../../ui/edge-fade.ts';               // What: Use Edge Fade Function. Why: Every scrolling rail row needs its fades wired and torn down with the component. How: This is called once, with the rail refs and the values that change what overflows.
 import { useEmlTouFun } from '../../state/tour-bus.ts';             // What: Use Ease-My-Life Tour Function. Why: Several controls in this file must disable themselves or highlight during specific onboarding tour steps. How: This is called once to read the shared tour event bus's fields, such as touPhaStr.
 import { useFocHanFun } from '../../ui/focus-handoff.ts';           // What: Use Focus Handoff Function. Why: A row's own collapse button must hand focus on when it closes the row. How: This is called once inside the Data tab's component.
 import { useInsRepFun } from './row-effects.ts';                    // What: Use Insert Replay Function. Why: An item whose editor just closed should replay its insert entrance. How: This hook stages that item's own ID for the entrance.
@@ -1161,49 +1160,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 	const conRowRef = React.useRef< HTMLDivElement | null >( null ); // What: Conditional Row Reference. Why: Same reasoning as groRowRef, for the Conditionals filter row. How: This is attached to that row's own ref prop.
 
 
-	React.useEffect( () => { // What: Filter Rows Fade Effect. Why: Every filter row shares the same scroll-edge-fade affordance as the Stats tab. How: This wires up scroll-edge tracking for whichever of the 4 rows are currently mounted, and tears every one down on cleanup.
-
-
-		const rowEleArr = [ groRowRef.current, typRowRef.current, scoRowRef.current, conRowRef.current ].filter( isaTruFun ); // What: Row Element Array. Why: Not every row is always mounted (e.g. a single-group app has no Group row at all). How: This collects only the currently-mounted refs.
-
-
-		const cleFunArr = rowEleArr.map( ( rowCurEle ) => { // What: Cleanup Function Array. Why: Every row needs its own independent wiring and its own independent teardown. How: This maps each row element to its own cleanup function, collected for the effect's own return below.
-
-
-			const updFadFun = () => togFadFun( rowCurEle ); // What: Update Fade Function. Why: Each row's own fade attributes need recomputing on every relevant change. How: This calls togFadFun on rowCurEle.
-
-
-			updFadFun(); // What: Initial Fade Call. Why: The fade attributes need to reflect this row's own real layout immediately. How: This invokes updFadFun once, synchronously.
-
-			rowCurEle.addEventListener( 'scroll', updFadFun, { passive : true } ); // What: Row Scroll Listener. Why: Scrolling the row itself is the most common way its own edges change. How: This re-runs updFadFun on every scroll event, passively so it never blocks the scroll itself.
-
-
-			const resObsObj = new ResizeObserver( updFadFun ); // What: Resize Observer Object. Why: A row's own fade state also depends on its measured width, which can change independent of scrolling. How: This re-runs updFadFun whenever the row's own box size changes.
-
-
-			resObsObj.observe( rowCurEle ); // What: Resize Observer Start. Why: The observer above does nothing until it's told what to watch. How: This begins watching rowCurEle for size changes.
-
-
-
-			return () => { // What: Row Cleanup Return. Why: Both the listener and the observer must not outlive this effect run. How: This removes updFadFun from rowCurEle and disconnects resObsObj.
-
-
-				rowCurEle.removeEventListener( 'scroll', updFadFun ); // What: Scroll Unsubscribe Call. Why: The listener must not outlive this effect run. How: This removes updFadFun from rowCurEle.
-
-				resObsObj.disconnect(); // What: Observer Disconnect Call. Why: The observer must not outlive this effect run either. How: This disconnects resObsObj.
-
-
-			};
-
-
-		} );
-
-
-
-		return () => cleFunArr.forEach( ( cleCurFun ) => cleCurFun() ); // What: Effect Cleanup Return. Why: Every row's own individual cleanup must actually run. How: This calls every function collected in cleFunArr.
-
-
-	}, [ allPicArr.length, filGroStr, filTypStr, exiModArr.length, visPicArr.length, curScoStr, conIteArr.length, filConStr ] ); // What: Effect Dependency Array. Why: Any of these changing can add, remove, or resize a row, which can change whether it overflows at all. How: allPicArr.length changes how many groups the Group row holds, filGroStr and filTypStr change which pickers the Show row lists, exiModArr.length decides whether the Type row exists and how many pills it holds, visPicArr.length changes the Show row's pill count, curScoStr moves the Show row's selection, conIteArr.length mounts or unmounts the Conditionals row and its Type pill, and filConStr moves the Conditionals row's selection.
+	useEdgFadFun( [ groRowRef, typRowRef, scoRowRef, conRowRef ], [ allPicArr.length, filGroStr, filTypStr, exiModArr.length, visPicArr.length, curScoStr, conIteArr.length, filConStr ] ); // What: Use Edge Fade Call. Why: Every filter row shares the same scroll-edge-fade affordance as the Stats tab. How: This wires the edge fades of every mounted rail through useEdgFadFun, re-running on the values named in its dependency array. // What: Effect Dependency Array. Why: Any of these changing can add, remove, or resize a row, which can change whether it overflows at all. How: allPicArr.length changes how many groups the Group row holds, filGroStr and filTypStr change which pickers the Show row lists, exiModArr.length decides whether the Type row exists and how many pills it holds, visPicArr.length changes the Show row's pill count, curScoStr moves the Show row's selection, conIteArr.length mounts or unmounts the Conditionals row and its Type pill, and filConStr moves the Conditionals row's selection.
 
 	// #endregion Filter Rows
 

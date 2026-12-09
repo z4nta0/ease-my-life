@@ -9,8 +9,9 @@
  * scroll or an Element.animate call: whether the user's operating system asks
  * for reduced motion. It reads the live media query each time, so a change to
  * the setting takes effect without a reload. It also picks the behavior a
- * script-driven scroll uses from it, and reads the stylesheet's easing curves,
- * for motion that JavaScript plays itself.
+ * script-driven scroll uses from it, glides a scrolled element back to its
+ * start, and reads the stylesheet's easing curves, for motion that JavaScript
+ * plays itself.
  *
  * Sections:
  *  - Helpers
@@ -114,13 +115,54 @@ const scrBehFun = () : ScrollBehavior => redMotFun() ? 'auto' : 'smooth'; // Wha
 
 // #endregion scrBehFun
 
+
+// #region scrStaFun
+
+/**
+ * scrStaFun = Scroll Start Function
+ *
+ * @summary
+ * Glides a horizontally scrolling element back to its own left edge, once it
+ * has been scrolled more than 1px away, using the behavior scrBehFun picks.
+ * An element already at its start is left alone, so nothing moves.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param scrCurEle - Scroll Current Element: The element that scrolls.
+ *
+ * @returns This function does not return anything.
+ *
+ * @example
+ * ```ts
+ * scrStaFun(raiCurEle) // => void
+ * ```
+ *
+*/
+
+const scrStaFun = ( scrCurEle : HTMLElement ) : void => { // What: Scroll Start Function. Why: A pin-to-front reorder puts the chosen pill at the element's start, which should be visible. How: This scrolls scrCurEle to its left edge, with scrBehFun's behavior, whenever it sits more than 1px from it.
+
+
+	if ( scrCurEle.scrollLeft > 1 ) scrCurEle.scrollTo({ // What: Scroll Adjust Guard. Why: An element already at its start needs no animation at all. How: This scrolls back to the start only when it has moved away from it.
+
+
+		behavior : scrBehFun(), // What: Behavior. Why: A user who prefers reduced motion gets an instant jump instead of a glide. How: This picks 'auto' under reduced motion, otherwise 'smooth'.
+		left     : 0            // What: Left. Why: The element's start is its left edge. How: This scrolls to x 0.
+
+
+	});
+
+
+};
+
+// #endregion scrStaFun
+
 // #endregion Helpers
 
 
 
 // #region Exports
 
-export { motEasFun, redMotFun, scrBehFun }; // What: Named Exports. Why: The reduced-motion check, the scroll behavior, and the stylesheet's easing curves are read from one module. How: This exports motEasFun, redMotFun, and scrBehFun by name.
+export { motEasFun, redMotFun, scrBehFun, scrStaFun }; // What: Named Exports. Why: The reduced-motion check, the scroll behavior, the scroll back to start, and the stylesheet's easing curves are read from one module. How: This exports motEasFun, redMotFun, scrBehFun, and scrStaFun by name.
 
 // #endregion Exports
 

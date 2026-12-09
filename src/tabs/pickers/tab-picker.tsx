@@ -16,7 +16,6 @@ import { HelButCom    } from '../../help/button.tsx';               // What: Hel
 import { HelOveCom    } from '../../help/mode.tsx';                 // What: Help Overlay Component. Why: Help mode needs its own highlighted-tooltip overlay layered above the page. How: This is rendered once, fed this page's own PIC_HEL_ARR.
 import { IcoSvgCom    } from '../../ui/icon.tsx';                   // What: Icon SVG Component. Why: The tab's header and add controls show small glyphs. How: This is rendered inside those controls.
 import { InfTipCom    } from '../../ui/info-tip.tsx';               // What: Info Tip Component. Why: The "Add New Picker" button is disabled until the tutorials are complete and must say so. How: This wraps that button with the reason as its tip.
-import { isaTruFun    } from '../../utils/guard.ts';                // What: Is-A Truthy Function. Why: The rail fade skips any filter rail that isn't mounted. How: This filters them so the rest read as real elements.
 import { ONB_CHE_OBJ  } from '../../state/onboarding-checklist.ts'; // What: Onboarding Checklist Object. Why: The "Add New Picker" button must stay disabled while the guided-tour checklist is still in progress. How: This is checked via ONB_CHE_OBJ.tutProFun against the shared state.
 import { PIC_HEL_ARR  } from '../../help/pickers-catalog.tsx';      // What: Picker Help Array. Why: Help mode needs this page's own list of highlighted elements and their explanations. How: This is passed straight through to HelOveCom.
 import { PicForCom    } from './picker-form.tsx';                   // What: Picker Form Component. Why: Creating a picker happens in the same slot a picker's view would occupy. How: This is rendered while the create form is open.
@@ -25,7 +24,7 @@ import { redMotFun    } from '../../utils/motion.ts';               // What: Red
 import { scrBehFun    } from '../../utils/motion.ts';               // What: Scroll Behavior Function. Why: Script-driven scrolls here should jump instead of glide for a user who prefers reduced motion. How: This is called for each scroll's behavior.
 import { SED_NAM_OBJ  } from '../../state/seed.ts';                 // What: Seed Namespace Object. Why: This is the canonical lookup of every picker mode's own label and hint text. How: This is read (MOD_DEF_OBJ) for each mode's label in the Type filter pills, their sort order, and each tab's mode line.
 import { sedPicFun    } from '../../help/sample-data.ts';           // What: Seed Pickers Function. Why: Help mode needs real pickers of every mode, plus a conditional-gated one, to point its tooltips at. How: This is called the moment help mode turns on.
-import { togFadFun    } from '../../ui/edge-fade.ts';               // What: Toggle Fade Function. Why: Every scrolling rail in this file hides each edge fade once that edge is reached. How: This is called by each rail's own scroll and resize handlers.
+import { useEdgFadFun } from '../../ui/edge-fade.ts';               // What: Use Edge Fade Function. Why: Every scrolling rail row needs its fades wired and torn down with the component. How: This is called once, with the rail refs and the values that change what overflows.
 import { useEmlTouFun } from '../../state/tour-bus.ts';             // What: Use Ease-My-Life Tour Function. Why: Several behaviors here read the shared tour bus as React state. How: This is called once per component to subscribe to the shared tour bus.
 
 
@@ -382,49 +381,7 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 	const typRaiRef = React.useRef< HTMLDivElement | null >( null ); // What: Type Rail Reference. Why: Same reasoning as groRaiRef, for the Type rail. How: This is attached to that rail's ref prop.
 
 
-	React.useEffect( () => { // What: Rail Fade Effect. Why: Every filter rail shares the same scroll-edge fade affordance. How: This wires scroll-edge tracking for each mounted rail and tears it down on change.
-
-
-		const valRaiArr = [ tabRaiRef.current, groRaiRef.current, typRaiRef.current ].filter( isaTruFun ); // What: Valid Rail Array. Why: Only whichever rails are actually mounted right now (the Group/Type rows can be entirely absent) should get listeners. How: This filters out any null ref.
-
-
-		const cleFunArr = valRaiArr.map( ( curRaiEle ) => { // What: Cleanup Function Array. Why: Each rail needs its own independent listener/observer pair, and its own independent teardown. How: This maps each element to a closure removing exactly its own listener and disconnecting its own observer.
-
-
-			const updFadFun = () => togFadFun( curRaiEle ); // What: Update Fade Function. Why: The scroll-edge attributes need recomputing every time this rail scrolls or resizes. How: This calls togFadFun on curRaiEle.
-
-
-			updFadFun(); // What: Initial Update Call. Why: The edge attributes need to be correct immediately on mount, without waiting for a scroll or resize event. How: This invokes updFadFun once, synchronously.
-
-			curRaiEle.addEventListener( 'scroll', updFadFun, { passive : true } ); // What: Scroll Listener Call. Why: The edge attributes must stay correct as the user actually scrolls this rail. How: This re-runs updFadFun on every scroll event.
-
-
-			const resObsObj = new ResizeObserver( updFadFun ); // What: Resize Observer Object. Why: The filter rows/Show row's own content can change width (a group added/removed, a picker created/deleted) without the rail itself scrolling. How: This re-runs updFadFun whenever the observed element's size changes.
-
-
-			resObsObj.observe( curRaiEle ); // What: Resize Observer Start Call. Why: The observer above does nothing until it's actually told what to watch. How: This starts watching curRaiEle for size changes.
-
-
-
-			return () => { // What: Per-Rail Cleanup Return. Why: This exact rail's own listener/observer must not outlive this effect run. How: This removes the scroll listener and disconnects the observer for curRaiEle specifically.
-
-
-				curRaiEle.removeEventListener( 'scroll', updFadFun ); // What: Scroll Unsubscribe Call. Why: The listener must not outlive this effect run. How: This removes updFadFun from curRaiEle.
-
-				resObsObj.disconnect(); // What: Observer Disconnect Call. Why: The observer must not outlive this rail either. How: This disconnects resObsObj.
-
-
-			};
-
-
-		} );
-
-
-
-		return () => cleFunArr.forEach( ( curCleFun ) => curCleFun() ); // What: Effect Cleanup Return. Why: Every rail's own cleanup must actually run when this effect re-runs or unmounts. How: This calls every function collected in cleFunArr.
-
-
-	}, [ staAppObj.pickers.length, exiGroArr.length, exiModArr.length, groFilStr, typFilStr, visPicArr.length ] ); // What: Effect Dependency Array. Why: Any of these can change whether a rail's own content actually overflows, requiring the fades to be recomputed. How: staAppObj.pickers.length/exiGroArr.length/exiModArr.length/visPicArr.length all reflect content-size changes, and groFilStr/typFilStr reflect the Show row's own content changing under a new filter.
+	useEdgFadFun( [ tabRaiRef, groRaiRef, typRaiRef ], [ staAppObj.pickers.length, exiGroArr.length, exiModArr.length, groFilStr, typFilStr, visPicArr.length ] ); // What: Use Edge Fade Call. Why: Every filter rail shares the same scroll-edge fade affordance. How: This wires the edge fades of every mounted rail through useEdgFadFun, re-running on the values named in its dependency array. // What: Effect Dependency Array. Why: Any of these can change whether a rail's own content actually overflows, requiring the fades to be recomputed. How: staAppObj.pickers.length/exiGroArr.length/exiModArr.length/visPicArr.length all reflect content-size changes, and groFilStr/typFilStr reflect the Show row's own content changing under a new filter.
 
 	// #endregion Filter Rails
 

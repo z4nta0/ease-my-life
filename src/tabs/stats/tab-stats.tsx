@@ -17,15 +17,14 @@ import { HelOveCom    } from '../../help/mode.tsx';           // What: Help Over
 import { hidHisFun    } from '../../state/sample-history.ts'; // What: Hide History Function. Why: The real hidden sample pickers borrowed for help mode must be re-hidden once help mode ends. How: This is called whenever helModBoo turns false, and again on unmount.
 import { IcoSvgCom    } from '../../ui/icon.tsx';             // What: Icon SVG Component. Why: Several small glyphs, such as the streak flame, are needed throughout this page. How: This is rendered with a specific name and size wherever one of those glyphs is shown.
 import { InfTipCom    } from '../../ui/info-tip.tsx';         // What: Info Tip Component. Why: The "Spent" metric's no-completed-cycle case needs a small inline explanation. How: This renders a "?" bubble with its own label text next to that N/A value.
-import { isaTruFun    } from '../../utils/guard.ts';          // What: Is-A Truthy Function. Why: The scroll-fade rows drop any that aren't mounted. How: This filters them so the rest read as real elements.
 import { isoDayFun    } from '../../utils/date.ts';           // What: ISO Day Function. Why: Dates are stored and compared as local-calendar YYYY-MM-DD keys. How: This formats a Date (or now) as that key.
 import { PIC_NAM_OBJ  } from '../../core/pickers.ts';         // What: Pickers Namespace Object. Why: Ease ranges in this file read as soonest and latest days. How: This is called via PIC_NAM_OBJ.driDayFun wherever a drift-to-days conversion happens, and read for the default drift band, DEF_EAS_OBJ.
 import { PilTagCom    } from '../../ui/pill-tag.tsx';         // What: Pill Tag Component. Why: The single-picker header needs a small labelled pill showing the picker's own mode. How: This renders that pill, toned as 'mode'.
 import { SED_NAM_OBJ  } from '../../state/seed.ts';           // What: Seed Namespace Object. Why: Every picker mode's own display label and hint text live in this shared table. How: This is looked up (MOD_DEF_OBJ) by a picker's own mode key throughout the page.
 import { STA_HEL_ARR  } from '../../help/stats-catalog.tsx';  // What: Stats Help Array. Why: Help mode needs this page's own tooltip copy, keyed to its elements. How: This is passed straight through to HelOveCom.
 import { TAS_NAM_OBJ  } from '../../core/tasks.ts';           // What: Tasks Namespace Object. Why: Which reminder types actually opt into Stats is a persisted, normalized setting. How: This is called via TAS_NAM_OBJ.norOptFun on the raw persisted reminderOpts.
-import { togFadFun    } from '../../ui/edge-fade.ts';         // What: Toggle Fade Function. Why: Every scrolling rail in this file hides each edge fade once that edge is reached. How: This is called by each rail's own scroll and resize handlers.
 import { unhHisFun    } from '../../state/sample-history.ts'; // What: Unhide History Function. Why: Help mode borrows the real hidden sample pickers so the heatmap and breakdown have genuine history to show. How: This is called whenever helModBoo turns true, as long as the page tour doesn't already own the same samples.
+import { useEdgFadFun } from '../../ui/edge-fade.ts';         // What: Use Edge Fade Function. Why: Every scrolling rail row needs its fades wired and torn down with the component. How: This is called once, with the rail refs and the values that change what overflows.
 import { useEmlTouFun } from '../../state/tour-bus.ts';       // What: Use Ease-My-Life Tour Function. Why: The Welcome Tour needs to reserve top space above this page's content when its own coach card doesn't fit. How: This is called once to read the shared tour event bus's resTopNum field.
 
 
@@ -1612,49 +1611,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 	const conRowRef = React.useRef< HTMLDivElement | null >( null ); // What: Conditional Row Reference. Why: The Conditionals breakdown metric row's own scroll-fade effect below needs a handle on its DOM node. How: This is attached to that row's own ref prop and read inside the effect.
 
 
-	React.useEffect( () => { // What: Scroll Fade Effect. Why: Every filter/metric pill row needs the same "fade the scrollable edge" affordance, without duplicating the logic once per row. How: This attaches one scroll/resize-driven attribute toggler to each currently-mounted ref, then tears every one of them down on cleanup.
-
-
-		const rowEleArr = [ scoRowRef.current, groRowRef.current, typRowRef.current, ranRowRef.current, metRowRef.current, remRowRef.current, conRowRef.current ].filter( isaTruFun ); // What: Row Element Array. Why: Not every row is mounted at once (e.g. the Group row only exists with 2+ groups), so only the currently-real DOM nodes should get a listener. How: This collects every ref's own current value, dropping any that are still null.
-
-
-		const cleFunArr = rowEleArr.map( ( rowCurEle ) => { // What: Cleanup Function Array. Why: Each row needs its own scroll listener and ResizeObserver, and each needs its own matching teardown. How: This maps every row element to a function that removes that specific row's own listener and observer.
-
-
-			const updFadFun = () => togFadFun( rowCurEle ); // What: Update Fade Function. Why: Both the initial state and every future scroll/resize need the same scroll-edge recalculation. How: This calls togFadFun on rowCurEle.
-
-
-			updFadFun(); // What: Initial Fade Update Call. Why: The row's own fade state must be correct immediately on mount, not only after the first scroll/resize. How: This invokes updFadFun once, synchronously.
-
-			rowCurEle.addEventListener( 'scroll', updFadFun, { passive : true } ); // What: Scroll Listener Attach. Why: The fade must track the row's own live scroll position as the user drags it. How: This re-runs updFadFun on every scroll event, passively for smoother scrolling.
-
-
-			const rowObsObj = new ResizeObserver( updFadFun ); // What: Row Observer Object. Why: A row's own scrollability can change purely from a resize (e.g. rotating the device), without any scroll event firing. How: This re-runs updFadFun whenever the row's own size changes.
-
-
-			rowObsObj.observe( rowCurEle ); // What: Row Observer Start. Why: The observer created above does nothing until it's told which element to watch. How: This begins watching rowCurEle for size changes.
-
-
-
-			return () => { // What: Row Cleanup Return. Why: Both the listener and the observer must not outlive this effect run. How: This removes the scroll listener and disconnects the observer together.
-
-
-				rowCurEle.removeEventListener( 'scroll', updFadFun ); // What: Scroll Listener Teardown. Why: The listener must not outlive this effect run. How: This removes the same updFadFun reference from rowCurEle.
-
-				rowObsObj.disconnect(); // What: Row Observer Teardown. Why: The observer must not keep watching after this effect run. How: This disconnects rowObsObj entirely.
-
-
-			};
-
-
-		} );
-
-
-
-		return () => cleFunArr.forEach( ( cleCurFun ) => cleCurFun() ); // What: Effect Cleanup Return. Why: Every row's own cleanup function built above must actually run on unmount or re-run. How: This invokes each one in turn.
-
-
-	}, [ picLisArr.length, remEnaBoo, scoValStr, ranValStr, metKeyStr, remMetStr, conMetStr, isaConBoo, isaRemBoo, staGroStr, typFilStr, exiModArr.length, visPicArr.length ] ); // What: Effect Dependency Array. Why: Any change that can mount, unmount, resize, or reflow one of these rows needs this to re-attach its listeners against the current DOM nodes. How: picLisArr.length, staGroStr, typFilStr, and visPicArr.length change how many pills the Show and Group rows hold, exiModArr.length and remEnaBoo each can mount the Type row, scoValStr, isaConBoo, and isaRemBoo swap which scope's metric rows mount, ranValStr moves the Range row's selection, and metKeyStr, remMetStr, and conMetStr move each metric row's selection.
+	useEdgFadFun( [ scoRowRef, groRowRef, typRowRef, ranRowRef, metRowRef, remRowRef, conRowRef ], [ picLisArr.length, remEnaBoo, scoValStr, ranValStr, metKeyStr, remMetStr, conMetStr, isaConBoo, isaRemBoo, staGroStr, typFilStr, exiModArr.length, visPicArr.length ] ); // What: Use Edge Fade Call. Why: Every filter/metric pill row needs the same "fade the scrollable edge" affordance, without duplicating the logic once per row. How: This wires the edge fades of every mounted rail through useEdgFadFun, re-running on the values named in its dependency array. // What: Effect Dependency Array. Why: Any change that can mount, unmount, resize, or reflow one of these rows needs this to re-attach its listeners against the current DOM nodes. How: picLisArr.length, staGroStr, typFilStr, and visPicArr.length change how many pills the Show and Group rows hold, exiModArr.length and remEnaBoo each can mount the Type row, scoValStr, isaConBoo, and isaRemBoo swap which scope's metric rows mount, ranValStr moves the Range row's selection, and metKeyStr, remMetStr, and conMetStr move each metric row's selection.
 
 	// #endregion Filter Row Scroll Fades
 

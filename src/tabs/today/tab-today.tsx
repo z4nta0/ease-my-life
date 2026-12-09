@@ -52,7 +52,7 @@ import { rhyPixFun    } from '../../utils/rhythm.ts';               // What: Rhy
 import { scrBehFun    } from '../../utils/motion.ts';               // What: Scroll Behavior Function. Why: Script-driven scrolls here should jump instead of glide for a user who prefers reduced motion. How: This is called for each scroll's behavior.
 import { TAS_NAM_OBJ  } from '../../core/tasks.ts';                 // What: Tasks Namespace Object. Why: Reminders due today, their anchor date, and their ring/rail eligibility are all computed through this shared namespace. How: This is called throughout for its reminder helpers, such as visTodFun.
 import { TOD_HEL_ARR  } from '../../help/today-catalog.tsx';        // What: Today Help Array. Why: Help mode needs this tab's own catalog of coach-mark targets. How: This is passed straight to HelOveCom.
-import { togFadFun    } from '../../ui/edge-fade.ts';               // What: Toggle Fade Function. Why: The group rail's sideways-scrolling pill row hides each edge fade once that edge is reached. How: This is called by the rail's own scroll and resize handlers.
+import { useEdgFadFun } from '../../ui/edge-fade.ts';               // What: Use Edge Fade Function. Why: Every scrolling rail row needs its fades wired and torn down with the component. How: This is called once, with the rail refs and the values that change what overflows.
 import { useEmlTouFun } from '../../state/tour-bus.ts';             // What: Use Ease-My-Life Tour Function. Why: The rendered tip/reserved-space fields the tour bus publishes need to be read reactively, not just written to. How: This is called to subscribe to the same bus emlTouObj writes onto.
 import { useIteDraFun } from '../../ui/record-draft.ts';            // What: Use Item Draft Function. Why: The open item editor edits a local draft, committed only on "Save". How: This is called once with whichever item's editor is open.
 
@@ -1618,43 +1618,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	 *
 	*/
 
-	React.useEffect( () => { // What: Rail Edge Fade Effect. Why: See the doc comment just above. How: This toggles both edge attributes on scroll, on resize, and once immediately on mount/dependency change.
-
-
-		const raiCurEle = raiEleRef.current; // What: Rail Current Element. Why: Every check below reads this same node's own scroll position. How: This reads raiEleRef.current once.
-
-
-		if ( !raiCurEle ) return; // What: No Rail Guard. Why: Without the rail mounted there is nothing to measure at all. How: This bails out of the effect early when raiCurEle is missing.
-
-
-
-		const updEdgFun = () => togFadFun( raiCurEle ); // What: Update Edges Function. Why: Both the scroll listener and the resize observer need this exact same recompute-and-toggle step. How: This calls togFadFun on raiCurEle.
-
-
-		updEdgFun(); // What: Initial Update Call. Why: The edge attributes must be correct immediately on mount, without waiting for a scroll/resize event. How: This invokes updEdgFun once, synchronously.
-
-		raiCurEle.addEventListener( 'scroll', updEdgFun, { passive : true } ); // What: Scroll Listener Subscribe. Why: The rail's own horizontal scroll position is the primary trigger for re-evaluating the edge attributes. How: This registers updEdgFun as a passive scroll listener.
-
-
-		const resObsObj = new ResizeObserver( updEdgFun ); // What: Resize Observer Object. Why: The rail's own scrollable width can change without a scroll event firing at all (e.g. groups being added/removed). How: This re-runs updEdgFun on every observed resize.
-
-
-		resObsObj.observe( raiCurEle ); // What: Resize Observe Call. Why: This is what actually starts the observation. How: This observes raiCurEle.
-
-
-
-		return () => { // What: Effect Cleanup Return. Why: Neither the scroll listener nor the observer may outlive this effect run. How: This removes the listener and disconnects the observer.
-
-
-			raiCurEle.removeEventListener( 'scroll', updEdgFun ); // What: Scroll Listener Remove. Why: The listener must not outlive this effect run. How: This removes updEdgFun from the rail's scroll event.
-
-			resObsObj.disconnect(); // What: Observer Disconnect. Why: The observer must not outlive this effect run. How: This disconnects resObsObj.
-
-
-		};
-
-
-	}, [ groDisArr.length ] ); // What: Effect Dependency Array. Why: The number of groups changing can change whether the rail even overflows at all. How: groDisArr.length is the one value that actually drives that.
+	useEdgFadFun( [ raiEleRef ], [ groDisArr.length ] ); // What: Use Edge Fade Call. Why: See the doc comment just above. How: This wires the edge fades of every mounted rail through useEdgFadFun, re-running on the values named in its dependency array. // What: Effect Dependency Array. Why: The number of groups changing can change whether the rail even overflows at all. How: groDisArr.length is the one value that actually drives that.
 
 	// #endregion Group Rail Edge Fades
 

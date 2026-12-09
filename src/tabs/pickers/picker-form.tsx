@@ -28,9 +28,9 @@ import { redMotFun    } from '../../utils/motion.ts';             // What: Reduc
 import { scrBehFun    } from '../../utils/motion.ts';             // What: Scroll Behavior Function. Why: Script-driven scrolls here should jump instead of glide for a user who prefers reduced motion. How: This is called for each scroll's behavior.
 import { scrBelFun    } from '../../ui/scroll-reveal.ts';         // What: Scroll Below Function. Why: The Daily block can unfurl below the fold. How: This scrolls the block into view once it has unfurled.
 import { scrRevFun    } from '../../ui/scroll-reveal.ts';         // What: Scroll Reveal Function. Why: The below-the-list slot can sit well out of view. How: This scrolls the slot into view once it has laid out.
+import { scrStaFun    } from '../../utils/motion.ts';             // What: Scroll Start Function. Why: Selecting a conditional pins its pill to the front of the rail, which should be scrolled back into view. How: This is called with the rail's element once a pill is selected.
 import { SED_NAM_OBJ  } from '../../state/seed.ts';               // What: Seed Namespace Object. Why: This is the canonical lookup of every picker mode's own label and hint text. How: This is read (MOD_DEF_OBJ) throughout to show the active mode's label/hint and to render the mode-choice radio list.
 import { selAllFun    } from '../../utils/input.ts';              // What: Select All Function. Why: A new pool item opens with a default name that typing should replace outright. How: This is the name field's ref callback, selecting its text once as it mounts.
-import { togFadFun    } from '../../ui/edge-fade.ts';             // What: Toggle Fade Function. Why: The conditional rail hides each edge fade once that edge is reached. How: This is called by the rail's scroll and resize handlers.
 import { TogSwiCom    } from '../../ui/toggle-switch.tsx';        // What: Toggle Switch Component. Why: The setting's on and off switch is the shared sliding switch. How: This is rendered once for each switch, with this file's own module classes.
 import { useDelConFun } from './delete-confirm.ts';               // What: Use Delete Confirm Function. Why: A pool row's inline delete confirmation is shared with the other pool on this tab. How: This is called once for the confirm state and its "Cancel" handler.
 import { useEmlTouFun } from '../../state/tour-bus.ts';           // What: Use Ease-My-Life Tour Function. Why: Several behaviors here read the shared tour bus as React state. How: This is called once per component to subscribe to the tour bus's phase, staged item name, and reopen nonce.
@@ -39,6 +39,7 @@ import { useFocHanFun } from '../../ui/focus-handoff.ts';         // What: Use F
 import { useIteDraFun } from '../../ui/record-draft.ts';          // What: Use Item Draft Function. Why: An added pool item's editor edits a local draft, committed into the pool only on "Save". How: This is called once with whichever pool item's editor is open.
 import { useTrgMapFun } from '../../ui/focus-handoff.ts';         // What: Use Trigger Map Function. Why: Each pool row's delete controls need finding again when the row swaps them. How: This is called once inside PicForCom.
 import { WeeChiCom    } from '../../ui/weekday-chips.tsx';        // What: Weekday Chip Component. Why: The daily-schedule block needs a 7-day picker for which weekdays a picker may run on. How: This is rendered in PicForCom's schedule block, wired to the runDowArr state.
+import { wirEdgFun    } from '../../ui/edge-fade.ts';             // What: Wire Edge Function. Why: The create form's conditional rail needs its edge fades wired from a callback ref. How: This is called with the rail's element and returns the teardown stored in raiCleRef.
 
 
 import type { ActStoTyp } from '../../state/store.ts';     // What: Action Store Type. Why: The new picker's local pool mirrors the store's item actions. How: This types draActObj's methods.
@@ -408,29 +409,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 
 
-		const updRaiFun = () => togFadFun( raiCurEle ); // What: Update Rail Function. Why: The scroll-edge attributes need recomputing every time the rail scrolls or resizes. How: This calls togFadFun on raiCurEle.
-
-
-		updRaiFun(); // What: Initial Update Call. Why: The attributes need to be correct immediately on mount, without waiting for a scroll or resize event. How: This invokes updRaiFun once, synchronously.
-
-		raiCurEle.addEventListener( 'scroll', updRaiFun, { passive : true } ); // What: Scroll Listener Call. Why: The attributes must stay correct as the user actually scrolls the rail. How: This re-runs updRaiFun on every scroll event.
-
-
-		const resObsObj = new ResizeObserver( updRaiFun ); // What: Resize Observer Object. Why: Adding or removing a conditional pill can change the rail's own scrollable width without the rail itself scrolling. How: This re-runs updRaiFun whenever the observed element's size changes.
-
-
-		resObsObj.observe( raiCurEle ); // What: Resize Observer Start Call. Why: The observer above does nothing until it's actually told what to watch. How: This starts watching raiCurEle for size changes.
-
-
-		raiCleRef.current = () => { // What: Cleanup Registration. Why: The next callback-ref invocation (a remount or unmount) needs a teardown function ready to run. How: This stores a closure removing the scroll listener and disconnecting the observer.
-
-
-			raiCurEle.removeEventListener( 'scroll', updRaiFun ); // What: Scroll Unsubscribe Call. Why: The listener must not outlive this rail. How: This removes updRaiFun from raiCurEle.
-
-			resObsObj.disconnect(); // What: Observer Disconnect Call. Why: The observer must not outlive this rail either. How: This disconnects resObsObj.
-
-
-		};
+		raiCleRef.current = wirEdgFun( raiCurEle ); // What: Cleanup Registration. Why: The next callback-ref invocation (a remount or unmount) needs a teardown function ready to run. How: This wires the rail's edge fades through wirEdgFun, which updates once, follows its scroll and size, and returns the teardown stored here.
 
 
 	}, [] ); // What: Callback Dependency Array. Why: This callback ref never needs to change identity; the element it receives is a normal parameter, not a dependency. How: An empty array means React never has to detach and reattach it across renders.
@@ -458,14 +437,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 
 
-		if ( raiCurEle.scrollLeft > 1 ) raiCurEle.scrollTo({ // What: Scroll Adjust Guard. Why: A rail that's already at its start needs no animation at all. How: This scrolls back to the start only when it's actually scrolled away from it.
-
-
-			behavior : scrBehFun(), // What: Behavior. Why: A user who prefers reduced motion gets an instant jump instead of a glide. How: This picks 'auto' under reduced motion, otherwise 'smooth'.
-			left     : 0            // What: Left. Why: The rail's start is its left edge. How: This scrolls to x 0.
-
-
-		});
+		scrStaFun( raiCurEle ); // What: Scroll Adjust Call. Why: A rail that's already at its start needs no animation at all. How: This scrolls the rail back to its start with scrStaFun, which only moves a rail that has scrolled away.
 
 
 	}, [ conSelStr ] ); // What: Effect Dependency Array. Why: Only a genuine change to which conditional is selected should trigger this scroll. How: conSelStr is the only reactive value this effect reads; raiNodRef is a ref, which never triggers a re-run.

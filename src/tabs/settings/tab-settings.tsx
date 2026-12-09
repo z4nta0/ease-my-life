@@ -36,8 +36,8 @@ import { STG_NAM_OBJ  } from '../../state/storage.ts';              // What: Sto
 import { StyRadCom    } from './style-radio.tsx';                   // What: Style Radio Component. Why: Appearance's "Picker animation" and "Completion celebration" pickers share one radio list. How: This is rendered twice in TabSetCom's Appearance section.
 import { TheSecCom    } from './theme-picker.tsx';                  // What: Theme Section Component. Why: Appearance's own Light and Dark theme cards live in their own file. How: This is rendered once in TabSetCom's Appearance section.
 import { TIP_URL_STR  } from '../../constants.ts';                  // What: Tip URL String. Why: The About section's "Buy Me a Coffee" button opens the Ko-fi tip page. How: This is opened in a new tab when the button is clicked, and disables the button while unset.
-import { togFadFun    } from '../../ui/edge-fade.ts';               // What: Toggle Fade Function. Why: The section rail hides each edge fade once that edge is reached. How: This is called by the rail's own scroll and resize handlers.
 import { TogSwiCom    } from '../../ui/toggle-switch.tsx';          // What: Toggle Switch Component. Why: The setting's on and off switch is the shared sliding switch. How: This is rendered once for each switch, with this file's own module classes.
+import { useEdgFadFun } from '../../ui/edge-fade.ts';               // What: Use Edge Fade Function. Why: Every scrolling rail row needs its fades wired and torn down with the component. How: This is called once, with the rail refs and the values that change what overflows.
 import { useEscCanFun } from '../../ui/escape-cancel.ts';           // What: Use Escape Cancel Function. Why: Both the pending-import and pending-reset confirmations need Escape to back out, like every other confirm in the app. How: This is called once per confirmation, gated on that confirmation's own open boolean.
 import { useFocHanFun } from '../../ui/focus-handoff.ts';           // What: Use Focus Handoff Function. Why: A failed reset must hand focus back to the pressed button once it is enabled. How: This is called once inside TabSetCom.
 import { useTrgMapFun } from '../../ui/focus-handoff.ts';           // What: Use Trigger Map Function. Why: The Legal section's two "View" buttons must be found again when their window closes. How: This is called once in the tab to keep each button by document key.
@@ -616,44 +616,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 	// #region Rail Fade
 
-	React.useEffect( () => { // What: Rail Fade Effect. Why: The mobile pill bar's own start/end fade edges need to reflect real scroll position, toggled on the non-scrolling outer rail. How: This reads scroll position from the inner scroller but writes the resulting attributes onto the outer rail, subscribing to scroll and resize. // Scroll-edge fades on the mobile rail (horizontal pill bar), the same affordance as the Data/Stats filter rows. The fade itself (setRaiAsi::before/::after, tab-settings.module.css) lives on the sticky outer rail, not on the element that actually scrolls (raiScrRef, the inner wrapper around <ul>); an earlier version put overflow-x and the fade pseudo-elements on the same (outer) element, which meant the fade (a position:absolute child of that scrolling element) scrolled away with the pills instead of staying pinned to the visible edges (confirmed on real devices, not a Chromium-sandbox-only quirk: reproduced in both Firefox and Chrome emulation). Reading scroll state from the inner wrapper but toggling the state attributes on the outer (non-scrolling) rail keeps the fade itself immobile while still tracking real scroll position.
-
-
-		const scrCurEle = raiScrRef.current; // What: Scroll Current Element. Why: The scrolling inner wrapper is what actually needs measuring. How: This is read once from raiScrRef.current.
-		const raiCurEle = raiEleRef.current; // What: Rail Current Element. Why: The non-scrolling outer rail is what the resulting fade attributes actually get written onto. How: This is read once from raiEleRef.current.
-
-
-		if ( !scrCurEle || !raiCurEle ) return; // What: Missing Element Guard. Why: Nothing can be measured or toggled if either element is not actually mounted yet. How: This bails out early whenever either lookup above failed.
-
-
-
-		const updFadFun = () => togFadFun( scrCurEle, raiCurEle ); // What: Update Fade Function. Why: This is the actual recomputation, re-run on scroll and on resize. How: This calls togFadFun on scrCurEle, putting the attributes on raiCurEle.
-
-
-		updFadFun(); // What: Initial Fade Call. Why: The fade edges should already be correct on mount, without waiting for the first scroll/resize event. How: This invokes updFadFun once, synchronously.
-
-		scrCurEle.addEventListener( 'scroll', updFadFun, { passive : true } ); // What: Fade Scroll Listener. Why: The fade edges must update live as the bar itself is scrolled. How: This subscribes updFadFun to scrCurEle's own scroll event.
-
-
-		const resObsObj = new ResizeObserver( updFadFun ); // What: Resize Observer Object. Why: The bar's own overflow can change from a layout/content change alone, not just a real scroll. How: This creates an observer that re-runs updFadFun whenever scrCurEle itself resizes.
-
-
-		resObsObj.observe( scrCurEle ); // What: Resize Observer Start Call. Why: This is what actually begins watching scrCurEle for size changes. How: This starts the observer created just above.
-
-
-
-		return () => { // What: Effect Cleanup Function. Why: Neither the scroll listener nor the observer may outlive this effect run. How: This removes the scroll listener and disconnects the resize observer.
-
-
-			scrCurEle.removeEventListener( 'scroll', updFadFun ); // What: Fade Scroll Listener Teardown. Why: This matches the addEventListener above so the listener does not outlive this run. How: This removes the same updFadFun reference from scrCurEle.
-
-			resObsObj.disconnect(); // What: Resize Observer Teardown. Why: The observer must not keep watching scrCurEle after this effect run ends. How: This disconnects resObsObj entirely.
-
-
-		};
-
-
-	}, [] ); // What: Effect Dependency Array. Why: This effect only ever needs to wire up its own listener/observer once, on mount. How: An empty array means it never re-subscribes; both refs it reads are stable across renders.
+	useEdgFadFun( [ raiScrRef ], [], raiEleRef ); // What: Use Edge Fade Call. Why: The mobile pill bar's own start/end fade edges need to reflect real scroll position, toggled on the non-scrolling outer rail. How: This wires the inner scroller's edge fades, written onto the outer rail, through useEdgFadFun, once on mount. // Scroll-edge fades on the mobile rail (horizontal pill bar), the same affordance as the Data/Stats filter rows. The fade itself (setRaiAsi::before/::after, tab-settings.module.css) lives on the sticky outer rail, not on the element that actually scrolls (raiScrRef, the inner wrapper around <ul>); an earlier version put overflow-x and the fade pseudo-elements on the same (outer) element, which meant the fade (a position:absolute child of that scrolling element) scrolled away with the pills instead of staying pinned to the visible edges (confirmed on real devices, not a Chromium-sandbox-only quirk: reproduced in both Firefox and Chrome emulation). Reading scroll state from the inner wrapper but toggling the state attributes on the outer (non-scrolling) rail keeps the fade itself immobile while still tracking real scroll position. // What: Effect Dependency Array. Why: This effect only ever needs to wire up its own listener/observer once, on mount. How: An empty array means it never re-subscribes; both refs it reads are stable across renders.
 
 	// #endregion Rail Fade
 

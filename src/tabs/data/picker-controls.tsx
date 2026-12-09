@@ -30,7 +30,7 @@ import { NthSelCom    } from '../../ui/date-selects.tsx';    // What: Nth Select
 import { ordSufFun    } from '../../utils/date.ts';          // What: Ordinal Suffix Function. Why: Schedule summaries read days as ordinals like 1st or 22nd. How: This is called with the day number.
 import { PIC_NAM_OBJ  } from '../../core/pickers.ts';        // What: Pickers Namespace Object. Why: The "Fill" and "Refill" summary counts items short of the shared full-charge ceiling when the picker has no threshold of its own. How: This reads PIC_NAM_OBJ.THR_VAL_NUM.
 import { redMotFun    } from '../../utils/motion.ts';        // What: Reduced Motion Function. Why: A user who prefers reduced motion shouldn't see the group pills glide. How: This is checked before the pill tween.
-import { scrBehFun    } from '../../utils/motion.ts';        // What: Scroll Behavior Function. Why: The scrollTo calls here should jump instead of glide for a user who prefers reduced motion. How: This is called for each scrollTo call's behavior.
+import { scrStaFun    } from '../../utils/motion.ts';        // What: Scroll Start Function. Why: A pin-to-front reorder puts the chosen pill at the start of its row, which should be scrolled back into view. How: This is called with the rail or the group row once its pills have reordered.
 import { SED_NAM_OBJ  } from '../../state/seed.ts';          // What: Seed Namespace Object. Why: Every picker mode's own label and hint text comes from this shared catalog. How: This is read (MOD_DEF_OBJ) in PicConCom for the mode radio group.
 import { togFadFun    } from '../../ui/edge-fade.ts';        // What: Toggle Fade Function. Why: Every scrolling rail in this file hides each edge fade once that edge is reached. How: This is called by each rail's own scroll and resize handlers.
 import { TogSwiCom    } from '../../ui/toggle-switch.tsx';   // What: Toggle Switch Component. Why: The setting's on and off switch is the shared sliding switch. How: This is rendered once for each switch, with this file's own module classes.
@@ -353,20 +353,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 
-		if ( raiCurEle.scrollLeft > 1 ) { // What: Rail Scroll Reset Guard. Why: A pin-to-front reorder means the top pill is now at the rail's own start, which should be visible. How: This glides the rail back to its own left edge whenever it wasn't already there.
-
-
-			raiCurEle.scrollTo({ // What: Rail Scroll Call. Why: This is the actual glide back to the rail's start. How: This scrolls raiCurEle to its left edge.
-
-
-				behavior : scrBehFun(), // What: Behavior. Why: A user who prefers reduced motion gets an instant jump instead of a glide. How: This picks 'auto' under reduced motion, otherwise 'smooth'.
-				left     : 0            // What: Left. Why: The rail's start is its left edge. How: This scrolls to x 0.
-
-
-			});
-
-
-		}
+		scrStaFun( raiCurEle ); // What: Rail Scroll Reset Call. Why: A pin-to-front reorder means the top pill is now at the rail's own start, which should be visible. How: This glides the element back to its own left edge with scrStaFun, which leaves one that already sits at its start alone.
 
 
 	}, [ draPicObj.conditionalId, conAttBoo, conIteArr.length ] ); // What: Effect Dependency Array. Why: This effect must re-run whenever the attached conditional changes, the toggle flips, or the available conditionals themselves change count, the same values as the reorder animation's own trigger key. How: draPicObj.conditionalId is the actual reorder trigger; conAttBoo covers the rail appearing/disappearing; conIteArr.length covers a conditional being added or removed elsewhere.
@@ -443,20 +430,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 		groFliRef.current = nexPosMap; // What: Group Flip Update. Why: This run's own positions must replace whatever the previous run recorded. How: This overwrites groFliRef.current with nexPosMap.
 
 
-		if ( groCurEle.scrollLeft > 1 ) { // What: Group Scroll Reset Guard. Why: A pin-to-front reorder means the selected group is now the leftmost pill, which should be visible. How: This glides the row back to its own left edge whenever it wasn't already there.
-
-
-			groCurEle.scrollTo({ // What: Group Scroll Call. Why: This is the actual glide back to the row's start. How: This scrolls groCurEle to its left edge.
-
-
-				behavior : scrBehFun(), // What: Behavior. Why: A user who prefers reduced motion gets an instant jump instead of a glide. How: This picks 'auto' under reduced motion, otherwise 'smooth'.
-				left     : 0            // What: Left. Why: The row's start is its left edge. How: This scrolls to x 0.
-
-
-			});
-
-
-		}
+		scrStaFun( groCurEle ); // What: Group Scroll Reset Call. Why: A pin-to-front reorder means the selected group is now the leftmost pill, which should be visible. How: This glides the element back to its own left edge with scrStaFun, which leaves one that already sits at its start alone.
 
 
 	}, [ draPicObj.group ] ); // What: Effect Dependency Array. Why: The group pills only ever need to reorder when the picker's own selected group actually changes. How: draPicObj.group is the single value this effect's own change-detection is built around.
