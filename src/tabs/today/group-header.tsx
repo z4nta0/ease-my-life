@@ -379,7 +379,7 @@ function GroHeaCom ( { donCouNum, ediModBoo, fixNamBoo = false, groNamStr, logOp
 
 
 							<IcoSvgCom
-								className={ fixNamBoo ? undefined : cssModObj.groGriSvg } // What: Grip Icon Class Choice. Why: The Reminders header's fixed-name grip icon carries no class of its own. How: This passes the class only while the name is not fixed.
+								className={ cssModObj.groGriSvg }
 
 								icoNamStr='griEle'
 								sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
