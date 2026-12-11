@@ -1189,6 +1189,8 @@
 
 /* #endregion togSwiBut */
 
+/* #endregion setLinDiv */
+
 
 
 /* #region conRowDiv */
@@ -1371,6 +1373,11 @@
 
 /* #endregion conRowDiv */
 
+
+
+/* #region setLinDiv */
+
+/* What: Setting Line Div Pointer. Why: The cadence row is another setting line, and its rule is written once in the first setLinDiv region. How: This marks where the shared setLinDiv rule applies, so the cadence controls' rules below sit under their parent. */
 
 
 /* #region cadConDiv */
