@@ -31,12 +31,13 @@ import type { Plugin            } from 'vite';  // What: Plugin. Why: The legal 
  * @summary
  * The build and dev server config. It injects the package version as
  * __APP_VERSION__, reads CSS module classes as camelCase keys, compiles React,
- * builds the standalone legal pages beside the app with their documents
- * rendered in, generates the PWA's service worker around the hand-written
- * manifest, and, for production builds only, minifies the files Vite ships as
- * written, such as index.html and the copied public/ scripts. It also raises
- * the chunk size warning to 1000 kB, since the main bundle is past Vite's
- * default 500 kB.
+ * preloads the built fonts from the built pages, builds the standalone legal
+ * pages beside the app with their documents rendered in, generates the PWA's
+ * service worker around the hand-written manifest, and, for production builds
+ * only, minifies the files Vite ships as written, such as index.html and the
+ * copied public/ scripts. It also raises the chunk size warning to 1000 kB,
+ * since the main bundle is past Vite's default 500 kB, and writes source maps
+ * beside the built scripts, since the repository is public.
  *
  * Sections:
  *  - Types
@@ -83,6 +84,54 @@ const minCssFun = ( styTexStr : string ) => traCssFun({ // What: Minify Css Func
 
 
 }).code.toString(); // What: Minified Code String. Why: The caller splices the minified CSS back into the page as text. How: This reads lightningcss's output buffer and converts it to a string.
+
+
+
+// #region fonPreFun
+
+/**
+ * fonPreFun = Font Preload Function
+ *
+ * @summary
+ * Builds the Vite plugin that has the shipped pages fetch the fonts alongside
+ * their stylesheet. A font is named only inside the stylesheet, so the browser
+ * otherwise finds it only once the stylesheet has arrived, a step later. For
+ * production builds only, this adds a preload of every built font file to
+ * every page's head, in the CORS mode a font face fetches in, so the preload
+ * is the copy the page uses.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param void - This function takes no parameters.
+ *
+ * @returns The plugin object, for the config's plugins array.
+ *
+ * @example
+ * ```ts
+ * fonPreFun() // => { apply, name, transformIndexHtml }
+ * ```
+ *
+*/
+
+const fonPreFun = () : Plugin => ({ // What: Font Preload Function. Why: The fonts shouldn't wait for the stylesheet before they start loading. How: This returns a build-only Vite plugin that preloads them from the page itself.
+
+
+	apply : 'build',        // What: Apply. Why: Only a build knows each font's hashed name. How: This runs the plugin only during npm run build.
+	name  : 'font-preload', // What: Name. Why: Vite reports a plugin's warnings and errors under its name. How: This names the plugin.
+
+	transformIndexHtml : ( htmTexStr, cotIndObj ) => ({ // What: Transform Index Html Hook. Why: The preloads belong in each page's head. How: This keeps the page and adds a tag for each font in the bundle.
+
+
+		html : htmTexStr, // What: Html. Why: The page itself stays as it is. How: This hands it back unchanged.
+		tags : Object.keys( cotIndObj.bundle ?? {} ).filter( ( bunFilStr ) => bunFilStr.endsWith( '.woff2' ) ).map( ( bunFilStr ) => ({ attrs : { as : 'font', crossorigin : '', href : `/${ bunFilStr }`, rel : 'preload', type : 'font/woff2' }, injectTo : 'head' as const, tag : 'link' }) ) // What: Tags. Why: Every font should start loading with the page, all four preloaded on this branch to compare the live largest paint against a local Lighthouse run that found Geist alone faster. How: This adds a preload link for each built font file, in the anonymous CORS mode a font face uses. // What: Type Assertion Note. Why: Vite's tag type takes only its named spots. How: The as const keeps 'head' a literal.
+
+
+	})
+
+
+});
+
+// #endregion fonPreFun
 
 
 
@@ -259,28 +308,31 @@ const vitConObj = defineConfig({ // What: Vite Config Object. Why: Vite reads it
 	css    : { modules : { localsConvention : 'camelCaseOnly' } },      // What: Css. Why: CSS modules expose their kebab-case class names as camelCase keys only, so .prog--warm is read as cssModObj.progWarm, per CLAUDE.md's "CSS modules and JS hooks" rules. How: This sets the locals convention.
 	define : { __APP_VERSION__ : JSON.stringify( pacJsoObj.version ) }, // What: Define. Why: The app reports its own version without a hardcoded string. How: This replaces __APP_VERSION__ with the package version at build time.
 
-	build : { // What: Build. Why: The production build needs its pages and its warning threshold set. How: This lists both.
+	build : { // What: Build. Why: The production build needs its pages, its warning threshold, and its source maps set. How: This lists all three.
 
 
-		chunkSizeWarningLimit : 1000,                                                  // What: Chunk Size Warning Limit. Why: The main bundle (about 917 kB before gzip) is past Vite's default 500 kB chunk warning, which would otherwise fire on every build. How: This raises the warning threshold to 1000 kB.
-		rolldownOptions       : { input : [ 'index.html', 'privacy.html', 'terms.html' ] } // What: Rolldown Options. Why: The legal pages are built as pages of their own, beside the app. How: This lists every HTML page the build starts from.
+		chunkSizeWarningLimit : 1000,                                                       // What: Chunk Size Warning Limit. Why: The main bundle (about 917 kB before gzip) is past Vite's default 500 kB chunk warning, which would otherwise fire on every build. How: This raises the warning threshold to 1000 kB.
+		rolldownOptions       : { input : [ 'index.html', 'privacy.html', 'terms.html' ] }, // What: Rolldown Options. Why: The legal pages are built as pages of their own, beside the app. How: This lists every HTML page the build starts from.
+		sourcemap             : true                                                        // What: Source Map. Why: The repository is public, so its source maps give nothing away, and they make a live error readable and answer PageSpeed's check for them. How: This writes a map beside every built script.
 
 
 	},
 
-	plugins : [ // What: Plugins. Why: Vite builds the app through these plugins, in this order. How: This lists React, the legal pages step, the minify step, and the PWA plugin.
+	plugins : [ // What: Plugins. Why: Vite builds the app through these plugins, in this order. How: This lists React, the font preload, the legal pages step, the minify step, and the PWA plugin.
 
 
 		react(),     // What: React Plugin Call. Why: JSX has to compile. How: This adds the React plugin.
+		fonPreFun(), // What: Font Preload Plugin Call. Why: The fonts should load alongside the stylesheet. How: This adds the build-only font preload plugin.
 		legPagFun(), // What: Legal Pages Plugin Call. Why: The legal pages need their documents rendered in before the minify step compacts them. How: This adds the legal pages plugin ahead of it.
 		minShiFun(), // What: Minify Shipped Plugin Call. Why: The shipped pages and splash script should be minified. How: This adds the build-only minify plugin.
 
 		VitePWA({ // What: Vite PWA Plugin Call. Why: The app needs a service worker to install and work offline. How: This adds the PWA plugin with its options.
 
 
-			devOptions   : { enabled : true }, // What: Dev Options. Why: The service worker can be exercised with npm run dev, not only in a real build. How: This enables it on the dev server.
-			manifest     : false,              // What: Manifest. Why: There is one manifest, the hand-tuned public/manifest.webmanifest linked from index.html, not a generated second one. How: This tells the plugin not to generate or inject its own. // To let the plugin own the manifest instead, delete the static file and its link in index.html, then move the JSON into a manifest: {...} option here.
-			registerType : 'autoUpdate',       // What: Register Type. Why: A new deploy should reach users without a manual refresh prompt. How: This updates the service worker automatically.
+			devOptions     : { enabled : true }, // What: Dev Options. Why: The service worker can be exercised with npm run dev, not only in a real build. How: This enables it on the dev server.
+			injectRegister : 'script-defer',     // What: Inject Register. Why: The registration script the plugin adds to the head held up the first paint, though it only waits for the page's load event. How: This adds it as a deferred script instead.
+			manifest       : false,              // What: Manifest. Why: There is one manifest, the hand-tuned public/manifest.webmanifest linked from index.html, not a generated second one. How: This tells the plugin not to generate or inject its own. // To let the plugin own the manifest instead, delete the static file and its link in index.html, then move the JSON into a manifest: {...} option here.
+			registerType   : 'autoUpdate',       // What: Register Type. Why: A new deploy should reach users without a manual refresh prompt. How: This updates the service worker automatically.
 
 			workbox : { // What: Workbox. Why: Workbox generates the service worker's precache. How: This sets what it precaches and what it imports.
 
