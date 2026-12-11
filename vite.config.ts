@@ -36,7 +36,8 @@ import type { Plugin            } from 'vite';  // What: Plugin. Why: The legal 
  * manifest, and, for production builds only, minifies the files Vite ships as
  * written, such as index.html and the copied public/ scripts. It also raises
  * the chunk size warning to 1000 kB, since the main bundle is past Vite's
- * default 500 kB.
+ * default 500 kB, and writes source maps beside the built scripts, since the
+ * repository is public.
  *
  * Sections:
  *  - Types
@@ -259,11 +260,12 @@ const vitConObj = defineConfig({ // What: Vite Config Object. Why: Vite reads it
 	css    : { modules : { localsConvention : 'camelCaseOnly' } },      // What: Css. Why: CSS modules expose their kebab-case class names as camelCase keys only, so .prog--warm is read as cssModObj.progWarm, per CLAUDE.md's "CSS modules and JS hooks" rules. How: This sets the locals convention.
 	define : { __APP_VERSION__ : JSON.stringify( pacJsoObj.version ) }, // What: Define. Why: The app reports its own version without a hardcoded string. How: This replaces __APP_VERSION__ with the package version at build time.
 
-	build : { // What: Build. Why: The production build needs its pages and its warning threshold set. How: This lists both.
+	build : { // What: Build. Why: The production build needs its pages, its warning threshold, and its source maps set. How: This lists all three.
 
 
-		chunkSizeWarningLimit : 1000,                                                  // What: Chunk Size Warning Limit. Why: The main bundle (about 917 kB before gzip) is past Vite's default 500 kB chunk warning, which would otherwise fire on every build. How: This raises the warning threshold to 1000 kB.
-		rolldownOptions       : { input : [ 'index.html', 'privacy.html', 'terms.html' ] } // What: Rolldown Options. Why: The legal pages are built as pages of their own, beside the app. How: This lists every HTML page the build starts from.
+		chunkSizeWarningLimit : 1000,                                                       // What: Chunk Size Warning Limit. Why: The main bundle (about 917 kB before gzip) is past Vite's default 500 kB chunk warning, which would otherwise fire on every build. How: This raises the warning threshold to 1000 kB.
+		rolldownOptions       : { input : [ 'index.html', 'privacy.html', 'terms.html' ] }, // What: Rolldown Options. Why: The legal pages are built as pages of their own, beside the app. How: This lists every HTML page the build starts from.
+		sourcemap             : true                                                        // What: Source Map. Why: The repository is public, so its source maps give nothing away, and they make a live error readable and answer PageSpeed's check for them. How: This writes a map beside every built script.
 
 
 	},
