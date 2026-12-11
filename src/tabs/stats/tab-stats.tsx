@@ -57,6 +57,7 @@ import type { VclRowTyp } from '../../core/data-model.ts'; // What: Vacation-Log
  * that ties every section together.
  *
  * Sections:
+ *  - Types
  *  - Constants
  *  - Helpers
  *  - Components
@@ -65,6 +66,14 @@ import type { VclRowTyp } from '../../core/data-model.ts'; // What: Vacation-Log
  * @author z4nta0 <https://github.com/z4nta0>
  *
 */
+
+
+
+// #region Types
+
+type RemTotTyp = { couNum : number, namStr : string, typStr : RemKinTyp }; // What: Reminder Total Type. Why: The "Completions" and "Skipped" pivots total each reminder under its latest name and type. How: This describes one reminder's running total.
+
+// #endregion Types
 
 
 
@@ -399,7 +408,46 @@ function relWheFun ( wheIsoStr : string ) : string {
 
 
 
-type RemTotTyp = { couNum : number, namStr : string, typStr : RemKinTyp }; // What: Reminder Total Type. Why: The "Completions" and "Skipped" pivots total each reminder under its latest name and type. How: This describes one reminder's running total.
+// #region remSorFun
+
+/**
+ * remSorFun = Reminder Sort Function
+ *
+ * @summary
+ * Turns the totals remTalFun built into the sorted list the Completions and
+ * Skipped pivots show: ordered by count in the chosen direction, with ties
+ * broken by name.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param remTotMap - Reminder Total Map: The totals keyed by task ID.
+ * @param remSorStr - Reminder Sort String: The chosen direction, "desc" for
+ *                    most first and anything else for fewest first.
+ *
+ * @returns The totals sorted by count and then name.
+ *
+ * @example
+ * ```ts
+ * remSorFun(remTotMap, 'desc') // => [ { couNum : 5, ... }, ... ]
+ * ```
+ *
+*/
+
+function remSorFun< T extends Pick< RemTotTyp, 'couNum' | 'namStr' > > ( remTotMap : Map< string, T >, remSorStr : string ) : T[] {
+
+
+	const sorDirNum = remSorStr === 'desc' ? -1 : 1; // What: Sort Direction Number. Why: The sort below needs a plain +1/-1 multiplier instead of re-checking the string per comparison. How: This is -1 for descending, 1 for ascending.
+
+
+
+	return [ ...remTotMap.values() ].sort( ( remOneObj, remTwoObj ) => sorDirNum * ( remOneObj.couNum - remTwoObj.couNum ) || remOneObj.namStr.localeCompare( remTwoObj.namStr ) ); // What: Sorted Totals Return. Why: The pivots show the totals by count in the chosen direction, with ties in name order. How: This sorts a copy of the map's values by the signed count difference, then by name.
+
+
+}
+
+// #endregion remSorFun
+
+
 
 // #region remTalFun
 
@@ -2932,11 +2980,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 
-		const sorDirNum = remSorStr === 'desc' ? -1 : 1; // What: Sort Direction Number. Why: The sort below needs a plain +1/-1 multiplier instead of re-checking the string per comparison. How: This is -1 for descending, 1 for ascending.
-
-
-
-		return [ ...remTotMap.values() ].sort( ( remOneObj, remTwoObj ) => sorDirNum * ( remOneObj.couNum - remTwoObj.couNum ) || remOneObj.namStr.localeCompare( remTwoObj.namStr ) ); // What: Completion Totals Return. Why: This is the finished, sorted per-reminder completion list the "Completions" pivot renders. How: This sorts the grouped totals by couNum, tie-breaking alphabetically.
+		return remSorFun( remTotMap, remSorStr ); // What: Completion Totals Return. Why: This is the finished, sorted per-reminder completion list the "Completions" pivot renders. How: This sorts the grouped totals through remSorFun.
 
 
 	}, [ isaRemBoo, remRowArr, remSorStr ] ); // What: Memo Dependency Array. Why: This list only ever needs rebuilding when the Reminders-scope flag, the underlying rows, or the sort direction changes. How: Each feeds one part of the grouping/sorting above.
@@ -2975,11 +3019,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 
-		const sorDirNum = remSorStr === 'desc' ? -1 : 1; // What: Sort Direction Number. Why: The sort below needs a plain +1/-1 multiplier instead of re-checking the string per comparison. How: This is -1 for descending, 1 for ascending.
-
-
-
-		return [ ...remTotMap.values() ].sort( ( remOneObj, remTwoObj ) => sorDirNum * ( remOneObj.couNum - remTwoObj.couNum ) || remOneObj.namStr.localeCompare( remTwoObj.namStr ) ); // What: Skip Totals Return. Why: This is the finished, sorted per-reminder skip list the "Skipped" pivot renders. How: This sorts the grouped totals by couNum, tie-breaking alphabetically.
+		return remSorFun( remTotMap, remSorStr ); // What: Skip Totals Return. Why: This is the finished, sorted per-reminder skip list the "Skipped" pivot renders. How: This sorts the grouped totals through remSorFun.
 
 
 	}, [ cutIsoStr, enaTypArr, hidTasSet, isaRemBoo, remSorStr, staAppObj.reminderSkipLog ] ); // What: Memo Dependency Array. Why: This list only ever needs rebuilding when the Reminders-scope flag, the raw skip log, the enabled types, the range cutoff, the sort direction, or the hidden-task set changes. How: Each feeds one part of the filter/grouping/sorting above.
