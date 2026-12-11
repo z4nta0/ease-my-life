@@ -874,6 +874,23 @@
 
 }
 
+.tabIcoSvg { /* What: Tab Icon SVG. Why: A press on the icon should land on its button. How: This lets pointer events pass through the icon to the button. */
+
+
+	pointer-events : none;
+
+
+}
+
+.appTabNav--side .navTabBut[aria-current='page'] .tabIcoSvg,
+.appTabNav--top .navTabBut[aria-current='page'] .tabIcoSvg { /* What: Tab Icon SVG In Current Nav Tab Button In App Tab Nav Side And Top. Why: The active tab's icon should match its accent label. How: This colors the icon accent. */
+
+
+	color : var( --acc-mai-col ); /* Accent Main Color = oklch( 0.5 0.14 250 ) */
+
+
+}
+
 @container appRooDiv ( max-width : 719.98px ) { /* What: Narrow Tab Label Span In Nav Tab Button In App Tab Nav Bottom. Why: The narrow pill is icon-only. How: This applies only when the app is narrower than 720px. */
 
 
@@ -897,23 +914,6 @@
 
 
 	}
-
-
-}
-
-.tabIcoSvg { /* What: Tab Icon SVG. Why: A press on the icon should land on its button. How: This lets pointer events pass through the icon to the button. */
-
-
-	pointer-events : none;
-
-
-}
-
-.appTabNav--side .navTabBut[aria-current='page'] .tabIcoSvg,
-.appTabNav--top .navTabBut[aria-current='page'] .tabIcoSvg { /* What: Tab Icon SVG In Current Nav Tab Button In App Tab Nav Side And Top. Why: The active tab's icon should match its accent label. How: This colors the icon accent. */
-
-
-	color : var( --acc-mai-col ); /* Accent Main Color = oklch( 0.5 0.14 250 ) */
 
 
 }
