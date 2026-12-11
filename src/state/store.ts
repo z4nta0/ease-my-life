@@ -165,6 +165,75 @@ type ActStoTyp = { // What: Action Store Type. Why: Every tab changes state only
 
 // #region Helpers
 
+// #region cadSchFun
+
+/**
+ * cadSchFun = Cadence Schedule Function
+ *
+ * @summary
+ * Resolves the schedule fields a picker form sets: its eight cadence fields
+ * normalized and defaulted, plus its days of the week. An empty or missing
+ * days selection means every day, and a weekly picker's anchor day is forced
+ * into its days. The result spreads onto the picker record.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param picArgObj - Picker Argument Object: The picker form's fields.
+ *
+ * @returns The normalized cadence fields with the resolved daysOfWeek.
+ *
+ * @example
+ * ```ts
+ * cadSchFun(picArgObj) // => { anchorDay : 1, ..., daysOfWeek : [ 0, 1 ] }
+ * ```
+ *
+*/
+
+function cadSchFun ( picArgObj : PicForTyp ) : ReturnType< typeof CAD_NAM_OBJ.norCadFun > & { daysOfWeek : number[] } {
+
+
+	const norCadObj = CAD_NAM_OBJ.norCadFun({ // What: Normalized Cadence Object. Why: The days-of-the-week resolve and the returned spread both need the same normalized cadence fields. How: This calls CAD_NAM_OBJ.norCadFun once with picArgObj's own 8 cadence fields.
+
+
+		anchorDay   : picArgObj.anchorDay,   // What: Anchor Day. Why: A yearly cadence needs its own day of the month. How: This passes picArgObj.anchorDay through.
+		anchorDom   : picArgObj.anchorDom,   // What: Anchor Day-Of-Month. Why: A monthly cadence needs its own day of the month. How: This passes picArgObj.anchorDom through.
+		anchorDow   : picArgObj.anchorDow,   // What: Anchor Day-Of-Week. Why: A weekly cadence needs its own day of the week. How: This passes picArgObj.anchorDow through.
+		anchorMonth : picArgObj.anchorMonth, // What: Anchor Month. Why: A yearly cadence needs its own month. How: This passes picArgObj.anchorMonth through.
+		cadence     : picArgObj.cadence,     // What: Cadence. Why: This decides whether the picker surfaces daily, weekly, monthly, or yearly. How: This passes picArgObj.cadence through; norCadFun itself defaults a missing one to 'daily'.
+		dateMode    : picArgObj.dateMode,    // What: Date Mode. Why: A monthly/yearly cadence can anchor on a date or an nth weekday. How: This passes picArgObj.dateMode through.
+		nthOrdinal  : picArgObj.nthOrdinal,  // What: Nth Ordinal. Why: An nth-weekday anchor needs which occurrence (1st, 2nd, ...). How: This passes picArgObj.nthOrdinal through.
+		nthWeekday  : picArgObj.nthWeekday   // What: Nth Weekday. Why: An nth-weekday anchor needs which weekday. How: This passes picArgObj.nthWeekday through.
+
+
+	});
+
+
+
+	return { // What: Cadence Schedule Return. Why: The caller spreads the schedule onto the picker record, daysOfWeek first and the cadence fields after. How: This returns the resolved daysOfWeek and then norCadObj's own cadence fields.
+
+
+		daysOfWeek : CAD_NAM_OBJ.enfWeeFun({ // What: Daily Generator Schedule. Why: Which weekdays this picker may run on must be resolved before the generator can use it. How: This calls CAD_NAM_OBJ.enfWeeFun over norCadObj plus an explicit daysOfWeek, defaulting to every day.
+
+
+			...norCadObj, // What: Normalized Cadence Spread. Why: enfWeeFun needs the picker's own resolved cadence and anchor to force a weekly picker's anchor day into its days. How: This spreads norCadObj before the daysOfWeek override below.
+
+			daysOfWeek : Array.isArray( picArgObj.daysOfWeek ) && picArgObj.daysOfWeek.length ? picArgObj.daysOfWeek : [ 0, 1, 2, 3, 4, 5, 6 ] // What: Days Of Week. Why: An empty or missing selection must mean every day, never no day. How: This uses picArgObj.daysOfWeek when it's a non-empty array, else all 7 days.
+
+
+		}),
+
+		...norCadObj // What: Normalized Cadence Spread. Why: The surfacing anchor and display unit must be resolved (and defaulted) the same way for every picker. How: This spreads norCadObj's own 8 cadence fields after the days.
+
+
+	};
+
+
+}
+
+// #endregion cadSchFun
+
+
+
 // #region colMapFun
 
 /**
@@ -221,6 +290,47 @@ const colMapFun = ( staAppObj : StaAppTyp ) : Record< string, boolean > => ( sta
 const cusKeyFun = ( theModStr : string ) : { keyNamStr : 'customDark' | 'customLight', twiKeyStr : 'customDark' | 'customLight' } => theModStr === 'dark' ? { keyNamStr : 'customDark', twiKeyStr : 'customLight' } : { keyNamStr : 'customLight', twiKeyStr : 'customDark' }; // What: Custom Key Function. Why: Renaming and saving a custom theme both write one slot and derive its counterpart. How: This picks the slot keys from theModStr.
 
 // #endregion cusKeyFun
+
+
+
+// #region dayMemFun
+
+/**
+ * dayMemFun = Daily Membership Function
+ *
+ * @summary
+ * The Daily Generator's picker ID list after one picker joins or leaves it.
+ * A joining picker is appended unless it is already listed, in which case the
+ * list is returned unchanged, and a leaving picker is filtered out.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param memIdeArr - Member Identifier Array: The Daily Generator's current
+ *                    member IDs.
+ * @param picIdeStr - Picker Identifier String: The picker joining or leaving.
+ * @param incDaiBoo - Include Daily Boolean: Whether the picker should be a
+ *                    member.
+ *
+ * @returns The member ID list with the picker added or removed.
+ *
+ * @example
+ * ```ts
+ * dayMemFun(memIdeArr, picIdeStr, true) // => [ ...memIdeArr, picIdeStr ]
+ * ```
+ *
+*/
+
+function dayMemFun ( memIdeArr : string[], picIdeStr : string, incDaiBoo : boolean ) : string[] {
+
+
+	return incDaiBoo // What: Next Picker-Identifier Array. Why: The include flag decides whether this picker joins or leaves the Daily Generator's own membership list. How: This adds picIdeStr when it's included and it isn't already present, else removes it.
+		? ( memIdeArr.includes( picIdeStr ) ? memIdeArr : [ ...memIdeArr, picIdeStr ] ) // What: Include Branch. Why: The picker joins the Daily Generator. How: This appends picIdeStr unless it's already listed.
+		: memIdeArr.filter( ( curPiiStr ) => curPiiStr !== picIdeStr );                 // What: Exclude Branch. Why: The picker leaves the Daily Generator. How: This filters picIdeStr out.
+
+
+}
+
+// #endregion dayMemFun
 
 
 
@@ -2897,20 +3007,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 			const madConObj = madConFun( newConObj ); // What: Made Conditional Object. Why: A brand-new inline conditional authored inline in this same form needs its own fresh ID so the picker below can point at it. How: This builds it through madConFun, or null when the form authored none.
 
-			const norCadObj = CAD_NAM_OBJ.norCadFun({ // What: Normalized Cadence Object. Why: The schedule resolve and the cadence spread below both need the same normalized cadence fields. How: This calls CAD_NAM_OBJ.norCadFun once with picArgObj's own 8 cadence fields, reused by both the daysOfWeek resolve and the cadence spread below.
-
-
-				anchorDay   : picArgObj.anchorDay,   // What: Anchor Day. Why: A yearly cadence needs its own day of the month. How: This passes picArgObj.anchorDay through.
-				anchorDom   : picArgObj.anchorDom,   // What: Anchor Day-Of-Month. Why: A monthly cadence needs its own day of the month. How: This passes picArgObj.anchorDom through.
-				anchorDow   : picArgObj.anchorDow,   // What: Anchor Day-Of-Week. Why: A weekly cadence needs its own day of the week. How: This passes picArgObj.anchorDow through.
-				anchorMonth : picArgObj.anchorMonth, // What: Anchor Month. Why: A yearly cadence needs its own month. How: This passes picArgObj.anchorMonth through.
-				cadence     : picArgObj.cadence,     // What: Cadence. Why: This decides whether the picker surfaces daily, weekly, monthly, or yearly. How: This passes picArgObj.cadence through; norCadFun itself defaults a missing one to 'daily'.
-				dateMode    : picArgObj.dateMode,    // What: Date Mode. Why: A monthly/yearly cadence can anchor on a date or an nth weekday. How: This passes picArgObj.dateMode through.
-				nthOrdinal  : picArgObj.nthOrdinal,  // What: Nth Ordinal. Why: An nth-weekday anchor needs which occurrence (1st, 2nd, ...). How: This passes picArgObj.nthOrdinal through.
-				nthWeekday  : picArgObj.nthWeekday   // What: Nth Weekday. Why: An nth-weekday anchor needs which weekday. How: This passes picArgObj.nthWeekday through.
-
-
-			});
+			const cadSchObj = cadSchFun( picArgObj ); // What: Cadence Schedule Object. Why: The picker's cadence fields and days of the week resolve the same way for every picker. How: This calls cadSchFun with the form's fields.
 
 			const newPicObj = { // What: New Picker Object. Why: This is the actual picker being created (or, with replaceId, re-created in place). How: This bundles the given fields with schedule/gate/visibility defaults resolved below.
 
@@ -2927,17 +3024,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 				skipHolidays    : !!picArgObj.skipHolidays,                                       // What: Skip Holidays. Why: The generator must know whether this picker sits out public holidays. How: This coerces picArgObj.skipHolidays to a real boolean.
 				threshold       : 100,                                                            // What: Threshold. Why: Every new picker starts with the standard full-charge threshold. How: This is 100.
 
-				daysOfWeek : CAD_NAM_OBJ.enfWeeFun({ // What: Daily Generator Schedule. Why: Which weekdays this picker may run on must be resolved before the generator can use it. How: This calls CAD_NAM_OBJ.enfWeeFun over norCadObj plus an explicit daysOfWeek, defaulting to every day.
-
-
-					...norCadObj, // What: Normalized Cadence Spread. Why: enfWeeFun needs the picker's own resolved cadence and anchor to force a weekly picker's anchor day into its days. How: This spreads norCadObj before the daysOfWeek override below.
-
-					daysOfWeek : Array.isArray( picArgObj.daysOfWeek ) && picArgObj.daysOfWeek.length ? picArgObj.daysOfWeek : [ 0, 1, 2, 3, 4, 5, 6 ] // What: Days Of Week. Why: An empty or missing selection must mean every day, never no day. How: This uses picArgObj.daysOfWeek when it's a non-empty array, else all 7 days.
-
-
-				}),
-
-				...norCadObj,                                                                                 // What: Normalized Cadence Spread. Why: The surfacing anchor and display unit must be resolved (and defaulted) the same way for every picker. How: This spreads norCadObj's own 8 cadence fields onto the picker.
+				...cadSchObj,                                                                                 // What: Cadence Schedule Spread. Why: The days of the week and the surfacing anchor and display unit must be resolved (and defaulted) the same way for every picker. How: This spreads cadSchObj's days and 8 cadence fields onto the picker.
 				...( picArgObj.createdFromSample ? { createdFromSample : picArgObj.createdFromSample } : {} ) // What: Created-From-Sample Spread. Why: This links back to the sample template a mini-tour-created picker was built from. How: This spreads createdFromSample only when it was actually given.
 
 
@@ -2984,9 +3071,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 				const finPicObj = { ...newPicObj, name : finNamStr }; // What: Final Picker Object. Why: The picker actually written to state must carry the de-duplicated name, not the raw one. How: This spreads newPicObj with name replaced by finNamStr.
 
-				const nexPiiArr = ( picArgObj.includeInDaily === undefined ? true : picArgObj.includeInDaily ) // What: Next Picker-Identifier Array. Why: picArgObj.includeInDaily (defaulting to true) decides whether this picker joins or leaves the Daily Generator's own membership list. How: This adds picIdeStr when it's included and it isn't already present, else removes it.
-					? ( curStaObj.daily.pickerIds.includes( picIdeStr ) ? curStaObj.daily.pickerIds : [ ...curStaObj.daily.pickerIds, picIdeStr ] ) // What: Include Branch. Why: The picker joins the Daily Generator. How: This appends picIdeStr unless it's already listed.
-					: curStaObj.daily.pickerIds.filter( ( curPiiStr ) => curPiiStr !== picIdeStr );                                                 // What: Exclude Branch. Why: The picker leaves the Daily Generator. How: This filters picIdeStr out.
+				const nexPiiArr = dayMemFun( curStaObj.daily.pickerIds, picIdeStr, picArgObj.includeInDaily === undefined ? true : picArgObj.includeInDaily ); // What: Next Picker-Identifier Array. Why: picArgObj.includeInDaily (defaulting to true) decides whether this picker joins or leaves the Daily Generator's own membership list. How: This passes the current member IDs, the picker's ID, and the resolved include flag to dayMemFun.
 
 
 
@@ -3262,20 +3347,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 			const madConObj = madConFun( newConObj ); // What: Made Conditional Object. Why: A brand-new inline conditional authored inline in this same edit form needs its own fresh ID and its defaults filled. How: This builds it through madConFun, or null when the form authored none.
 
-			const norCadObj = CAD_NAM_OBJ.norCadFun({ // What: Normalized Cadence Object. Why: The schedule resolve and the cadence spread below both need the same normalized cadence fields. How: This calls CAD_NAM_OBJ.norCadFun once with picArgObj's own 8 cadence fields, reused by both the daysOfWeek resolve and the cadence spread below.
-
-
-				anchorDay   : picArgObj.anchorDay,   // What: Anchor Day. Why: A yearly cadence needs its own day of the month. How: This passes picArgObj.anchorDay through.
-				anchorDom   : picArgObj.anchorDom,   // What: Anchor Day-Of-Month. Why: A monthly cadence needs its own day of the month. How: This passes picArgObj.anchorDom through.
-				anchorDow   : picArgObj.anchorDow,   // What: Anchor Day-Of-Week. Why: A weekly cadence needs its own day of the week. How: This passes picArgObj.anchorDow through.
-				anchorMonth : picArgObj.anchorMonth, // What: Anchor Month. Why: A yearly cadence needs its own month. How: This passes picArgObj.anchorMonth through.
-				cadence     : picArgObj.cadence,     // What: Cadence. Why: This decides whether the picker surfaces daily, weekly, monthly, or yearly. How: This passes picArgObj.cadence through; norCadFun itself defaults a missing one to 'daily'.
-				dateMode    : picArgObj.dateMode,    // What: Date Mode. Why: A monthly/yearly cadence can anchor on a date or an nth weekday. How: This passes picArgObj.dateMode through.
-				nthOrdinal  : picArgObj.nthOrdinal,  // What: Nth Ordinal. Why: An nth-weekday anchor needs which occurrence (1st, 2nd, ...). How: This passes picArgObj.nthOrdinal through.
-				nthWeekday  : picArgObj.nthWeekday   // What: Nth Weekday. Why: An nth-weekday anchor needs which weekday. How: This passes picArgObj.nthWeekday through.
-
-
-			});
+			const cadSchObj = cadSchFun( picArgObj ); // What: Cadence Schedule Object. Why: The picker's cadence fields and days of the week resolve the same way addPicFun resolves them. How: This calls cadSchFun with the form's fields.
 
 			// #endregion Inline Conditional And Cadence
 
@@ -3293,17 +3365,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 				name            : finNamStr,                                                      // What: Name. Why: The committed name must be tidied and de-duplicated. How: This is finNamStr.
 				skipHolidays    : !!picArgObj.skipHolidays,                                       // What: Skip Holidays. Why: The edit form can toggle whether this picker sits out public holidays. How: This coerces picArgObj.skipHolidays to a real boolean.
 
-				daysOfWeek : CAD_NAM_OBJ.enfWeeFun({ // What: Daily Generator Schedule. Why: The schedule must be re-resolved the same way addPicFun itself resolves it. How: This calls CAD_NAM_OBJ.enfWeeFun over norCadObj plus an explicit daysOfWeek, defaulting to every day.
-
-
-					...norCadObj, // What: Normalized Cadence Spread. Why: enfWeeFun needs the picker's own resolved cadence and anchor to force a weekly picker's anchor day into its days. How: This spreads norCadObj before the daysOfWeek override below.
-
-					daysOfWeek : Array.isArray( picArgObj.daysOfWeek ) && picArgObj.daysOfWeek.length ? picArgObj.daysOfWeek : [ 0, 1, 2, 3, 4, 5, 6 ] // What: Days Of Week. Why: An empty or missing selection must mean every day, never no day. How: This uses picArgObj.daysOfWeek when it's a non-empty array, else all 7 days.
-
-
-				}),
-
-				...norCadObj // What: Normalized Cadence Spread. Why: The surfacing anchor and display unit must be resolved (and defaulted) the same way for every picker. How: This spreads norCadObj's own 8 cadence fields onto the picker.
+				...cadSchObj // What: Cadence Schedule Spread. Why: The days of the week and the surfacing anchor and display unit must be resolved (and defaulted) the same way for every picker. How: This spreads cadSchObj's days and 8 cadence fields onto the picker.
 
 
 			};
@@ -3323,9 +3385,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 
 
-			const nexPiiArr = picArgObj.includeInDaily // What: Next Picker-Identifier Array. Why: picArgObj.includeInDaily decides whether this picker joins or leaves the Daily Generator's own membership list. How: This adds picIdeStr when it's included and it isn't already present, else removes it.
-				? ( curStaObj.daily.pickerIds.includes( picIdeStr ) ? curStaObj.daily.pickerIds : [ ...curStaObj.daily.pickerIds, picIdeStr ] ) // What: Include Branch. Why: The picker joins the Daily Generator. How: This appends picIdeStr unless it's already listed.
-				: curStaObj.daily.pickerIds.filter( ( curPiiStr ) => curPiiStr !== picIdeStr );                                                 // What: Exclude Branch. Why: The picker leaves the Daily Generator. How: This filters picIdeStr out.
+			const nexPiiArr = dayMemFun( curStaObj.daily.pickerIds, picIdeStr, !!picArgObj.includeInDaily ); // What: Next Picker-Identifier Array. Why: picArgObj.includeInDaily decides whether this picker joins or leaves the Daily Generator's own membership list. How: This passes the current member IDs, the picker's ID, and the include flag to dayMemFun.
 
 
 

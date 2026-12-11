@@ -355,35 +355,6 @@ function isaDonFun ( tasRcdObj : TasRcdTyp, cheDatObj : Date = new Date() ) : bo
 
 
 
-// #region isaFulFun
-
-/**
- * isaFulFun = Is-A Full Function
- *
- * @summary
- * A completed one-time task, on any day including today, unlike isaStaFun,
- * which only catches a prior day's completion.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param tasRcdObj - Task Record Object: The task/reminder record being
- *                    checked.
- *
- * @returns Whether tasRcdObj is a 'once' task with any lastDone at all.
- *
- * @example
- * ```ts
- * isaFulFun(tasRcdObj) // => true or false
- * ```
- *
-*/
-
-function isaFulFun ( tasRcdObj : TasRcdTyp ) : boolean { return tasRcdObj.repeat === 'once' && !!tasRcdObj.lastDone; } // What: Is-A Full Body. Why: A one-time task completed on any day, today included, needs a single boolean verdict. How: This checks tasRcdObj is a 'once' task with any lastDone value at all.
-
-// #endregion isaFulFun
-
-
-
 // #region isaDueFun
 
 /**
@@ -578,6 +549,35 @@ function dueTodFun ( tasLisArr : TasRcdTyp[], cheDatObj : Date = new Date() ) : 
 }
 
 // #endregion dueTodFun
+
+
+
+// #region isaFulFun
+
+/**
+ * isaFulFun = Is-A Full Function
+ *
+ * @summary
+ * A completed one-time task, on any day including today, unlike isaStaFun,
+ * which only catches a prior day's completion.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param tasRcdObj - Task Record Object: The task/reminder record being
+ *                    checked.
+ *
+ * @returns Whether tasRcdObj is a 'once' task with any lastDone at all.
+ *
+ * @example
+ * ```ts
+ * isaFulFun(tasRcdObj) // => true or false
+ * ```
+ *
+*/
+
+function isaFulFun ( tasRcdObj : TasRcdTyp ) : boolean { return tasRcdObj.repeat === 'once' && !!tasRcdObj.lastDone; } // What: Is-A Full Body. Why: A one-time task completed on any day, today included, needs a single boolean verdict. How: This checks tasRcdObj is a 'once' task with any lastDone value at all.
+
+// #endregion isaFulFun
 
 
 

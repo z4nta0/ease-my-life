@@ -10,6 +10,7 @@ import { isoDayFun   } from '../utils/date.ts';          // What: ISO Day Functi
 import { ONB_SPI_ARR } from './onboarding-seed-data.ts'; // What: Onboarding Sample-Picker-Identifiers Array. Why: The onboarding's sample pickers aren't the person's data. How: This lists their IDs.
 import { ONB_STI_ARR } from './onboarding-seed-data.ts'; // What: Onboarding Sample-Task-Identifiers Array. Why: The onboarding's sample reminders aren't the person's data. How: This lists their IDs.
 import { STG_NAM_OBJ } from './storage.ts';              // What: Storage Namespace Object. Why: The sync's own localStorage keys live in storage, beside the sweep that keeps them. How: This reads their names.
+import { stoGetFun   } from '../utils/storage-read.ts';  // What: Storage Get Function. Why: A blocked or broken localStorage must read as an unset key instead of throwing. How: This reads one key, or null.
 import { synRunFun   } from './sync-engine.ts';          // What: Sync Run Function. Why: Each sync runs through the engine. How: This runs one.
 import { UPD_NAM_OBJ } from '../platform/update.ts';     // What: Update Namespace Object. Why: An app update must not reload over a sync uploading a change or waiting to. How: This tells the update handling when sync is busy.
 
@@ -123,43 +124,6 @@ const isaLinFun = ( locUrlStr : string ) => /[?&]oobCode=/.test( locUrlStr ) && 
 
 
 
-// #region reaKeyFun
-
-/**
- * reaKeyFun = Read Key Function
- *
- * @summary
- * Reads one localStorage key, treating blocked storage as an empty key
- * instead of letting the read throw.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param keyNamStr - Key Name String: The localStorage key to read.
- *
- * @returns The key's stored text, or null when it is unset or storage is
- *          blocked.
- *
- * @example
- * ```ts
- * reaKeyFun(keyNamStr) // => '1'
- * ```
- *
-*/
-
-const reaKeyFun = ( keyNamStr : string ) => { // What: Read Key Function. Why: Blocked storage must read as nothing rather than throw. How: This reads a localStorage key, or null.
-
-
-	try { return localStorage.getItem( keyNamStr ); } // What: Key Read Try. Why: The key may hold a value. How: This returns it.
-
-	catch { return null; } // What: Key Read Catch. Why: Blocked storage holds nothing readable. How: This returns null.
-
-
-};
-
-// #endregion reaKeyFun
-
-
-
 // #region reaMetFun
 
 /**
@@ -189,7 +153,7 @@ function reaMetFun ( uidValStr : string ) : SynRcdTyp {
 	try { // What: Record Read Try. Why: Blocked storage or a damaged record must not stop sync. How: This parses the record, falling back to none.
 
 
-		const synRcdObj : SynRcdTyp = JSON.parse( reaKeyFun( STG_NAM_OBJ.SYN_MET_STR ) || 'null' ) || { changedAt : 0 }; // What: Sync Record Object. Why: The record is stored as JSON. How: This parses it, or starts an empty one.
+		const synRcdObj : SynRcdTyp = JSON.parse( stoGetFun( STG_NAM_OBJ.SYN_MET_STR ) || 'null' ) || { changedAt : 0 }; // What: Sync Record Object. Why: The record is stored as JSON. How: This parses it, or starts an empty one.
 
 
 
@@ -531,7 +495,7 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 
 
 		const linOpeBoo = isaLinFun( window.location.href );      // What: Link Opened Boolean. Why: The app was opened from a sign-in email. How: This checks the address.
-		const sigPreBoo = !!reaKeyFun( STG_NAM_OBJ.ACC_SIG_STR ); // What: Signed-In Previously Boolean. Why: A device that signed in before loads Firebase at launch. How: This reads the flag.
+		const sigPreBoo = !!stoGetFun( STG_NAM_OBJ.ACC_SIG_STR ); // What: Signed-In Previously Boolean. Why: A device that signed in before loads Firebase at launch. How: This reads the flag.
 
 
 		if ( !linOpeBoo && !sigPreBoo ) return; // What: Nothing To Watch Guard. Why: Firebase must not load for anyone else. How: This returns.
@@ -546,7 +510,7 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 
 
 			const linHreStr = window.location.href;                 // What: Link Hypertext-Reference String. Why: The code is read before the address is cleaned. How: This keeps it.
-			const rmbAdrStr = reaKeyFun( STG_NAM_OBJ.SIG_EMA_STR ); // What: Remembered Address String. Why: The link finishes at once when this browser requested it. How: This reads the remembered address.
+			const rmbAdrStr = stoGetFun( STG_NAM_OBJ.SIG_EMA_STR ); // What: Remembered Address String. Why: The link finishes at once when this browser requested it. How: This reads the remembered address.
 
 
 			window.history.replaceState( null, '', window.location.pathname ); // What: Address Clean Call. Why: The one-time code must not stay in the address bar, a bookmark, or the history. How: This replaces the address with the bare path.
@@ -1036,7 +1000,7 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 
 	// #region Daily List Wait
 
-	const synNeeFun = () => synActBoo && ( watActRef.current || !!reaKeyFun( STG_NAM_OBJ.ACC_SIG_STR ) ); // What: Sync Needed Function. Why: Only a device following an account has a copy to bring in before a new day's list, and the demo never syncs. How: This is true outside the demo when this device is following an account or was signed in last time.
+	const synNeeFun = () => synActBoo && ( watActRef.current || !!stoGetFun( STG_NAM_OBJ.ACC_SIG_STR ) ); // What: Sync Needed Function. Why: Only a device following an account has a copy to bring in before a new day's list, and the demo never syncs. How: This is true outside the demo when this device is following an account or was signed in last time.
 
 
 
@@ -1189,7 +1153,7 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 			wipActRef.current = true; // What: Sync Block. Why: No sync may start during the reset. How: This marks the reset running.
 
 
-			for ( let waiCouNum = 0; runActRef.current && waiCouNum < 100; waiCouNum++ ) await new Promise( ( resProFun ) => window.setTimeout( resProFun, 100 ) ); // What: Running Sync Wait. Why: A sync in progress could upload the copy again after it's deleted. How: This waits up to ten seconds for it to finish.
+			await waiConFun( () => !runActRef.current, Date.now() + 10000 ); // What: Running Sync Wait. Why: A sync in progress could upload the copy again after it's deleted. How: This waits up to ten seconds for it to finish. // The 10000 is its own limit, the longest the reset waits for a running sync, and is not the new-day list's wait.
 
 
 

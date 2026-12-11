@@ -3,7 +3,7 @@
 
 // #region Imports
 
-import { PIC_NAM_OBJ } from './pickers.ts'; // What: Pickers Namespace Object. Why: A conditional falls back to the pickers' shared full-charge ceiling and default drift band. How: This reads its THR_VAL_NUM and DEF_EAS_OBJ.
+import { PIC_NAM_OBJ } from './pickers.ts'; // What: Pickers Namespace Object. Why: A conditional reads the pickers' shared full-charge ceiling, default drift band, and charge step helpers. How: This reads those values and calls those helpers through the namespace object.
 
 
 import type { ConRcdTyp } from './data-model.ts'; // What: Conditional Record Type. Why: The conditional functions here read a saved conditional or return a partial update to one. How: This types those parameters and patches.
@@ -367,7 +367,7 @@ function advValFun ( conCurObj : ConRcdTyp | null | undefined ) : Partial< ConRc
 	if ( conCurObj.mode === 'ease-up' ) { // What: Ease Up Mode Check. Why: An ease-up conditional's own advance needs a charge roll before it can build its patch, unlike dynamic's fixed 10-point accrual just below. How: This branches into the charge roll and patch object below whenever conCurObj's own mode is 'ease-up'.
 
 
-		const steValNum = PIC_NAM_OBJ.getSteFun( conCurObj, thrValNum, PIC_NAM_OBJ.DEF_EAS_OBJ ); // What: Step Value Number. Why: This completion's own advance needs the conditional's already-rolled (or freshly-rolled) fixed step before it can compute a new charge. How: This calls steResFun with conCurObj and thrValNum.
+		const steValNum = PIC_NAM_OBJ.getSteFun( conCurObj, thrValNum, PIC_NAM_OBJ.DEF_EAS_OBJ ); // What: Step Value Number. Why: This completion's own advance needs the conditional's already-rolled (or freshly-rolled) fixed step before it can compute a new charge. How: This calls getSteFun with conCurObj and thrValNum.
 		const newValNum = claValFun( ( conCurObj.value || 0 ) + steValNum, 0, thrValNum );        // What: New Value Number. Why: The advanced charge must be clamped to [0, thrValNum] so it never over- or under-shoots. How: This adds steValNum onto conCurObj's own current value (defaulting a missing one to 0) and clamps the result via claValFun.
 
 
@@ -486,7 +486,7 @@ function carFulFun ( conCurObj : ConRcdTyp | null | undefined ) : Partial< ConRc
 	if ( conCurObj.mode === 'ease-down' ) { // What: Ease Down Mode Check. Why: Completing an ease-down conditional's own card needs its own multi-step discharge-and-patch build, unlike ease-up's and dynamic's fixed resets just above. How: This branches into the discharge roll and patch object below whenever conCurObj's own mode is 'ease-down'.
 
 
-		const steValNum = PIC_NAM_OBJ.getSteFun( conCurObj, thrValNum, PIC_NAM_OBJ.DEF_EAS_OBJ );  // What: Step Value Number. Why: This card completion's own discharge needs the conditional's already-rolled (or freshly-rolled) fixed step before it can compute a new charge. How: This calls steResFun with conCurObj and thrValNum.
+		const steValNum = PIC_NAM_OBJ.getSteFun( conCurObj, thrValNum, PIC_NAM_OBJ.DEF_EAS_OBJ );  // What: Step Value Number. Why: This card completion's own discharge needs the conditional's already-rolled (or freshly-rolled) fixed step before it can compute a new charge. How: This calls getSteFun with conCurObj and thrValNum.
 		const newValNum = claValFun( ( conCurObj.value ?? thrValNum ) - steValNum, 0, thrValNum ); // What: New Value Number. Why: The discharged charge must be clamped to [0, thrValNum] so it never over- or under-shoots. How: This subtracts steValNum from conCurObj's own current value (defaulting a missing one to thrValNum) and clamps the result via claValFun.
 
 

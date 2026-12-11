@@ -3,9 +3,10 @@
 
 // #region Imports
 
-import { isoDayFun   } from '../utils/date.ts';        // What: ISO Day Function. Why: The once-per-day guard needs today's local calendar day as a comparable string. How: This is called with the current moment.
-import { STG_NAM_OBJ } from '../state/storage.ts';     // What: Storage Namespace Object. Why: The once-asked and once-per-day keys live in storage.ts, where the boot sweep's kept-key list names them. How: This reads those two keys from the namespace object.
-import { subMakFun   } from '../utils/subscribers.ts'; // What: Subscriber Make Function. Why: Permission changes reach this module's own subscribers. How: This makes the subscriber set once, in Module State.
+import { isoDayFun   } from '../utils/date.ts';         // What: ISO Day Function. Why: The once-per-day guard needs today's local calendar day as a comparable string. How: This is called with the current moment.
+import { STG_NAM_OBJ } from '../state/storage.ts';      // What: Storage Namespace Object. Why: The once-asked and once-per-day keys live in storage.ts, where the boot sweep's kept-key list names them. How: This reads those two keys from the namespace object.
+import { stoGetFun   } from '../utils/storage-read.ts'; // What: Storage Get Function. Why: A blocked or broken localStorage must read as an unset key instead of throwing. How: This reads one key, or null.
+import { subMakFun   } from '../utils/subscribers.ts';  // What: Subscriber Make Function. Why: Permission changes reach this module's own subscribers. How: This makes the subscriber set once, in Module State.
 
 // #endregion Imports
 
@@ -59,43 +60,6 @@ const { notSubFun, subAddFun } = subMakFun(); // What: Notify Subscribers Functi
 // #region Helpers
 
 // #region Storage Access
-
-// #region stoGetFun
-
-/**
- * stoGetFun = Storage Get Function
- *
- * @summary
- * Reads one localStorage value without throwing. A browser that blocks or
- * breaks localStorage gives null, the same as a key that was never written, so
- * callers treat both as not set.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param stoKeyStr - Storage Key String: The localStorage key to read.
- *
- * @returns The stored text, or null when the key is unset or the read failed.
- *
- * @example
- * ```ts
- * stoGetFun(stoKeyStr) // => '2026-11-21'
- * ```
- *
-*/
-
-const stoGetFun = ( stoKeyStr : string ) => { // What: Storage Get Function. Why: localStorage can throw when a browser blocks or breaks it, and a failed read should never crash the caller. How: This wraps getItem in a try/catch, returning null on any failure instead of throwing.
-
-
-	try { return localStorage.getItem( stoKeyStr ); } // What: Storage Get Try. Why: This is the actual read this function exists to perform. How: This returns whatever getItem resolves to for stoKeyStr, including null when the key isn't set.
-
-	catch { return null; } // What: Storage Get Guard. Why: A browser that blocks or breaks localStorage can throw on read. How: This returns null instead of letting the error propagate.
-
-
-};
-
-// #endregion stoGetFun
-
-
 
 const stoSetFun = ( stoKeyStr : string, stoValStr : string ) => { // What: Storage Set Function. Why: Same reasoning as stoGetFun above, for writes: a failed write should never crash the caller. How: This wraps setItem in a try/catch, silently doing nothing on any failure.
 
