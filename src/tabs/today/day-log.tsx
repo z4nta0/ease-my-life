@@ -808,6 +808,76 @@ function NamModCom ( { modLabStr, neuModBoo, picNamStr } : NmcProTyp ) : React.J
 
 
 
+type PhcProTyp = { icoKeyStr : string, onCloLogFun : () => void, texStr : string }; // What: Panel-Header-Component Props Type. Why: Each log panel's header leads with one glyph and one line of text beside the close button. How: This types PanHeaCom's props.
+
+// #region PanHeaCom
+
+/**
+ * PanHeaCom = Panel Header Component
+ *
+ * @summary
+ * Renders a log panel's header: a kicker holding a small glyph and one line
+ * of text naming what the panel covers, beside the panel's close button.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param props.icoKeyStr   - Icon Key String: Which shape the kicker's glyph
+ *                            draws.
+ * @param props.onCloLogFun - On Close Log Function: The panel's own close
+ *                            handler, passed on to its close button.
+ * @param props.texStr      - Text String: The kicker's line of text.
+ *
+ * @returns The panel header.
+ *
+ * @example
+ * ```tsx
+ * PanHeaCom({ icoKeyStr, onCloLogFun, texStr }) // => <PanHeaCom />
+ * ```
+ *
+*/
+
+function PanHeaCom ( { icoKeyStr, onCloLogFun, texStr } : PhcProTyp ) : React.JSX.Element {
+
+
+	return (
+
+
+		<div className={ cssModObj.panHeaDiv }>{ /* What: Panel Header Div Element. Why: This groups the panel's own kicker with its optional close button. How: This renders the kicker span plus onCloLogFun's own button when provided. */ }
+
+
+			<span className={ cssModObj.panKicSpa }>{ /* What: Panel Kicker Span Element. Why: The panel names what it covers beside a small recognizable glyph. How: This renders the glyph plus texStr. */ }
+
+
+				<IcoSetCom
+					className={ cssModObj.kicIcoSvg }
+
+					icoKeyStr={ icoKeyStr }
+				/>{ /* What: Icon Set Component. Why: The kicker needs a small recognizable glyph. How: This renders the IcoSetCom shape icoKeyStr names. */ }
+
+
+
+				<span>{ texStr }</span>{ /* What: Kicker Text Span Element. Why: The kicker's own text names what the panel covers. How: This renders texStr directly. */ }
+
+
+			</span>
+
+
+
+			<LogCloCom onCloLogFun={ onCloLogFun } />{ /* What: Log Close Component. Why: This is the panel's own dismiss control. How: This renders the close button, which calls onCloLogFun on click. */ }
+
+
+		</div>
+
+
+	);
+
+
+}
+
+// #endregion PanHeaCom
+
+
+
 type ShcProTyp = { iteFlaObj : IteFlaTyp | undefined }; // What: Status-Chip-Component Props Type. Why: An item's status chips show what happened to it today. How: This types StaChiCom's props, named Shc since Scc already belongs to another component.
 
 // #region StaChiCom
@@ -925,6 +995,76 @@ function StaChiCom ( { iteFlaObj } : ShcProTyp ) : React.JSX.Element {
 }
 
 // #endregion StaChiCom
+
+
+
+type SpcProTyp = { icoClaStr : string, icoKeyStr : string, pilClaStr : string, pilTexStr : string, strWidNum : number }; // What: Status-Pill-Component Props Type. Why: A reminder row's done and skipped statuses each pair a glyph with a pill, differing in glyph, weight, tint, and label. How: This types StaPilCom's props, named Spc since Scc already belongs to another component.
+
+// #region StaPilCom
+
+/**
+ * StaPilCom = Status Pill Component
+ *
+ * @summary
+ * Renders a reminder row's status as a glyph tile followed by a pill, the
+ * pair a done or skipped reminder shows, with the glyph, its stroke weight,
+ * both tints, and the label all passed in.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param props.icoClaStr - Icon Class String: The status tint class the
+ *                          glyph tile carries beside its base class.
+ * @param props.icoKeyStr - Icon Key String: Which shape the glyph draws.
+ * @param props.pilClaStr - Pill Class String: The status tint class the pill
+ *                          carries beside its base class.
+ * @param props.pilTexStr - Pill Text String: The pill's label.
+ * @param props.strWidNum - Stroke Width Number: The glyph's stroke width.
+ *
+ * @returns The glyph tile and the pill, side by side.
+ *
+ * @example
+ * ```tsx
+ * StaPilCom({ icoClaStr, icoKeyStr, ... }) // => <StaPilCom />
+ * ```
+ *
+*/
+
+function StaPilCom ( { icoClaStr, icoKeyStr, pilClaStr, pilTexStr, strWidNum } : SpcProTyp ) : React.JSX.Element {
+
+
+	return (
+
+
+		<React.Fragment>{ /* What: Status Pill Fragment. Why: The glyph tile and its own pill are true siblings with no shared wrapper of their own. How: This groups both without adding an extra DOM node. */ }
+
+
+			<span className={` ${ cssModObj.staIcoSpa }   ${ icoClaStr } `}>{ /* What: Status Icon Span Element. Why: A status needs a recognizable glyph before its pill. How: This renders IcoSetCom's shape tinted by icoClaStr. */ }
+
+
+				<IcoSetCom
+					className={ cssModObj.icoGlySvg }
+
+					icoKeyStr={ icoKeyStr }
+					strWidNum={ strWidNum }
+				/>{ /* What: Icon Set Component. Why: The status glyph matches the Day Log legend. How: This draws the shape icoKeyStr names. */ }
+
+
+			</span>
+
+
+
+			<span className={` ${ cssModObj.staPilSpa }   ${ pilClaStr } `}>{ pilTexStr }</span>{ /* What: Status Pill Span Element. Why: The status needs a plain, fixed label alongside its glyph. How: This renders pilTexStr, tinted by pilClaStr. */ }
+
+
+		</React.Fragment>
+
+
+	);
+
+
+}
+
+// #endregion StaPilCom
 
 
 
@@ -1751,31 +1891,12 @@ function GroLogCom ( { groNamStr, onCloLogFun, staAppObj } : GlcProTyp ) : React
 		<div className={ cssModObj.logPanDiv }>{ /* What: Log Panel Div Element. Why: This is GroLogCom's own root element. How: This renders the panel header, the shared key/legend, and the conditionals/pickers body below. */ }
 
 
-			<div className={ cssModObj.panHeaDiv }>{ /* What: Panel Header Div Element. Why: This groups the panel's own kicker with its optional close button. How: This renders the kicker span plus onCloLogFun's own button when provided. */ }
+			<PanHeaCom
+				icoKeyStr='logEle'
+				texStr={ `${ groNamStr } log · generated ${ forTimFun( staAppObj.today.generatedAt ) }` } // What: Group Log Text String. Why: The kicker names which group the panel covers and when its list was generated. How: This joins groNamStr, the word "log", and forTimFun's formatted generation time.
 
-
-				<span className={ cssModObj.panKicSpa }>{ /* What: Panel Kicker Span Element. Why: The panel names which group it covers and when it was generated. How: This renders a log glyph plus groNamStr and forTimFun's own formatted time. */ }
-
-
-					<IcoSetCom
-						className={ cssModObj.kicIcoSvg }
-
-						icoKeyStr='logEle'
-					/>{ /* What: Icon Set Component. Why: The kicker needs a small recognizable log glyph. How: This renders IcoSetCom's own "log" shape. */ }
-
-
-
-					<span>{ groNamStr } log · generated { forTimFun( staAppObj.today.generatedAt ) }</span>{ /* What: Kicker Text Span Element. Why: The kicker's own text names the group and generation time. How: This renders groNamStr plus forTimFun's own result for staAppObj's own today.generatedAt. */ }
-
-
-				</span>
-
-
-
-				<LogCloCom onCloLogFun={ onCloLogFun } />{ /* What: Log Close Component. Why: This is the panel's own dismiss control. How: This renders the close button, which calls onCloLogFun on click. */ }
-
-
-			</div>
+				onCloLogFun={ onCloLogFun }
+			/>{ /* What: Panel Header Component. Why: The panel opens with a log glyph, its group's name and generation time, and its close button. How: This renders the shared panel header with the log glyph. */ }
 
 
 
@@ -2079,31 +2200,12 @@ function RemLogCom ( { onCloLogFun, staAppObj } : RlcProTyp ) : React.JSX.Elemen
 		<div className={ cssModObj.logPanDiv }>{ /* What: Log Panel Div Element. Why: This is RemLogCom's own root element. How: This renders the panel header plus the reminder rows body below. */ }
 
 
-			<div className={ cssModObj.panHeaDiv }>{ /* What: Panel Header Div Element. Why: This groups the panel's own kicker with its optional close button. How: This renders the kicker span plus onCloLogFun's own button when provided. */ }
+			<PanHeaCom
+				icoKeyStr='clcEle'
+				texStr={ `Reminders log · ${ ancDatObj.toLocaleDateString( 'en-US', { day : 'numeric', month : 'short', weekday : 'short' } ) }` } // What: Reminders Log Text String. Why: The kicker names which day this snapshot covers. How: This joins "Reminders log" with ancDatObj formatted as e.g. "Wed, Jun 12".
 
-
-				<span className={ cssModObj.panKicSpa }>{ /* What: Panel Kicker Span Element. Why: The panel names which anchor date this snapshot covers. How: This renders a clock glyph plus ancDatObj's own formatted weekday/date. */ }
-
-
-					<IcoSetCom
-						className={ cssModObj.kicIcoSvg }
-
-						icoKeyStr='clcEle'
-					/>{ /* What: Icon Set Component. Why: The kicker needs a small recognizable clock glyph. How: This renders IcoSetCom's own "clock" shape. */ }
-
-
-
-					<span>Reminders log · { ancDatObj.toLocaleDateString( 'en-US', { day : 'numeric', month : 'short', weekday : 'short' } ) }</span>{ /* What: Kicker Text Span Element. Why: The kicker's own text names which day this snapshot covers. How: This formats ancDatObj as e.g. "Wed, Jun 12". */ }
-
-
-				</span>
-
-
-
-				<LogCloCom onCloLogFun={ onCloLogFun } />{ /* What: Log Close Component. Why: This is the panel's own dismiss control. How: This renders the close button, which calls onCloLogFun on click. */ }
-
-
-			</div>
+				onCloLogFun={ onCloLogFun }
+			/>{ /* What: Panel Header Component. Why: The panel opens with a clock glyph, the day it covers, and its close button. How: This renders the shared panel header with the clock glyph. */ }
 
 
 
@@ -2177,28 +2279,13 @@ function RemLogCom ( { onCloLogFun, staAppObj } : RlcProTyp ) : React.JSX.Elemen
 							{ rowStaStr === 'done' && ( // What: Done Status Visibility Check. Why: A done row shows its own check icon plus a "Done" pill. How: This renders only while rowStaStr is 'done'.
 
 
-								<React.Fragment>{ /* What: Done Status Fragment. Why: The check icon and its own "Done" pill are true siblings with no shared wrapper of their own. How: This groups both without adding an extra DOM node. */ }
-
-
-									<span className={` ${ cssModObj.staIcoSpa }   ${ cssModObj.staIcoSpaDone } `}>{ /* What: Status Icon Span Element. Why: A done row's own status needs a recognizable check glyph before its pill. How: This renders IcoSetCom's own "check" shape. */ }
-
-
-										<IcoSetCom
-											className={ cssModObj.icoGlySvg }
-
-											icoKeyStr='cheEle'
-											strWidNum={ 3 }
-										/>{ /* What: Icon Set Component. Why: The status glyph matches the Day Log legend. How: This draws the cheEle shape. */ }
-
-
-									</span>
-
-
-
-									<span className={` ${ cssModObj.staPilSpa }   ${ cssModObj.staPilSpaDone } `}>Done</span>{ /* What: Status Pill Span Element. Why: The done row's own status needs a plain, fixed label alongside its icon. How: This renders the literal text "Done". */ }
-
-
-								</React.Fragment>
+								<StaPilCom
+									icoClaStr={ cssModObj.staIcoSpaDone }
+									icoKeyStr='cheEle'
+									pilClaStr={ cssModObj.staPilSpaDone }
+									pilTexStr='Done'
+									strWidNum={ 3 }
+								/> // What: Status Pill Component. Why: A done row's own status pairs a check glyph with a "Done" pill. How: This renders the shared glyph and pill with the done tints.
 
 
 							) }
@@ -2212,28 +2299,13 @@ function RemLogCom ( { onCloLogFun, staAppObj } : RlcProTyp ) : React.JSX.Elemen
 							{ rowStaStr === 'skip' && ( // What: Skip Status Visibility Check. Why: A skipped row shows its own x icon plus a "Skipped" pill. How: This renders only while rowStaStr is 'skip'.
 
 
-								<React.Fragment>{ /* What: Skip Status Fragment. Why: The x icon and its own "Skipped" pill are true siblings with no shared wrapper of their own. How: This groups both without adding an extra DOM node. */ }
-
-
-									<span className={` ${ cssModObj.staIcoSpa }   ${ cssModObj.staIcoSpaSkip } `}>{ /* What: Status Icon Span Element. Why: A skipped row's own status needs a recognizable x glyph before its pill. How: This renders IcoSetCom's own "x" shape. */ }
-
-
-										<IcoSetCom
-											className={ cssModObj.icoGlySvg }
-
-											icoKeyStr='croEle'
-											strWidNum={ 2.6 }
-										/>{ /* What: Icon Set Component. Why: The status glyph matches the Day Log legend. How: This draws the croEle shape. */ }
-
-
-									</span>
-
-
-
-									<span className={` ${ cssModObj.staPilSpa }   ${ cssModObj.staPilSpaSkipped } `}>Skipped</span>{ /* What: Status Pill Span Element. Why: The skipped row's own status needs a plain, fixed label alongside its icon. How: This renders the literal text "Skipped". */ }
-
-
-								</React.Fragment>
+								<StaPilCom
+									icoClaStr={ cssModObj.staIcoSpaSkip }
+									icoKeyStr='croEle'
+									pilClaStr={ cssModObj.staPilSpaSkipped }
+									pilTexStr='Skipped'
+									strWidNum={ 2.6 }
+								/> // What: Status Pill Component. Why: A skipped row's own status pairs an x glyph with a "Skipped" pill. How: This renders the shared glyph and pill with the skipped tints.
 
 
 							) }
