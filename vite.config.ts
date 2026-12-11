@@ -36,8 +36,9 @@ import type { Plugin            } from 'vite';  // What: Plugin. Why: The legal 
  * manifest, and, for production builds only, minifies the files Vite ships as
  * written, such as index.html and the copied public/ scripts. It also raises
  * the chunk size warning to 1,000 KB, since the main bundle is past Vite's
- * default 500 KB, and keeps the dev server's file watcher off logs, the build
- * output, and the test output.
+ * default 500 KB, writes source maps beside the built scripts, since the
+ * repository is public, and keeps the dev server's file watcher off logs, the
+ * build output, and the test output.
  *
  * Sections:
  *  - Constants
@@ -259,12 +260,13 @@ const vitConObj = defineConfig({ // What: Vite Config Object. Why: Vite reads it
 	define : { __APP_VERSION__ : JSON.stringify( PAC_JSO_OBJ.version ) },                  // What: Define. Why: The app reports its own version without a hardcoded string. How: This replaces __APP_VERSION__ with the package version at build time.
 	server : { watch : { ignored : [ '**/*.log', '**/dist/**', '**/tests/output/**' ] } }, // What: Server. Why: A test run writes thousands of trace frames into the test output, which kept every dev server watching the project busy (measured 2026-11-13 in tech-geek-cards), and none of those files is source. How: This keeps the dev server's file watcher off logs, the build output, and the test output.
 
-	build : { // What: Build. Why: The production build needs its asset inlining, its pages, and its warning threshold set. How: This lists all three.
+	build : { // What: Build. Why: The production build needs its asset inlining, its pages, its warning threshold, and its source maps set. How: This lists all four.
 
 
-		assetsInlineLimit     : 0,                                                         // What: Assets Inline Limit. Why: Vite inlines any asset under 4 KB as a data: URI, which the Content-Security-Policy refuses as an image source. How: This turns inlining off, so every imported asset ships as its own file.
-		chunkSizeWarningLimit : 1000,                                                      // What: Chunk Size Warning Limit. Why: The main bundle is past Vite's default 500 KB chunk warning, which would otherwise fire on every build. How: This raises the warning threshold to 1,000 KB.
-		rolldownOptions       : { input : [ 'index.html', 'privacy.html', 'terms.html' ] } // What: Rolldown Options. Why: The legal pages are built as pages of their own, beside the app. How: This lists every HTML page the build starts from.
+		assetsInlineLimit     : 0,                                                          // What: Assets Inline Limit. Why: Vite inlines any asset under 4 KB as a data: URI, which the Content-Security-Policy refuses as an image source. How: This turns inlining off, so every imported asset ships as its own file.
+		chunkSizeWarningLimit : 1000,                                                       // What: Chunk Size Warning Limit. Why: The main bundle is past Vite's default 500 KB chunk warning, which would otherwise fire on every build. How: This raises the warning threshold to 1,000 KB.
+		rolldownOptions       : { input : [ 'index.html', 'privacy.html', 'terms.html' ] }, // What: Rolldown Options. Why: The legal pages are built as pages of their own, beside the app. How: This lists every HTML page the build starts from.
+		sourcemap             : true                                                        // What: Source Map. Why: The repository is public, so its source maps give nothing away, and they make a live error readable and answer PageSpeed's check for them. How: This writes a map beside every built script.
 
 
 	},
