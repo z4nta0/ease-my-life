@@ -16,6 +16,7 @@ import { exiGroFun    } from '../../state/filter-values.ts';  // What: Existing 
 import { exiModFun    } from '../../state/filter-values.ts';  // What: Existing Mode Function. Why: The Type filter pills need the modes in use. How: This is called inside a memo.
 import { FilRaiCom    } from '../../ui/filter-rail.tsx';      // What: Filter Rail Component. Why: The Group and Type filter rows share one labeled pill rail. How: This is rendered once for each of those rows, fed its own entries and actions.
 import { groEntFun    } from '../../ui/filter-rail.tsx';      // What: Group Entry Function. Why: The Group filter row's pills are built the same way on every tab. How: This is called with the group list, the chosen group, the pickers, and the group filter's setter.
+import { HeaMapCom    } from './heat-map.tsx';                // What: Heat Map Component. Why: The heatmap card is its own component file, drawn from the tab's range, scope, and selection. How: This is rendered once, outside the Conditionals scope.
 import { HelButCom    } from '../../help/button.tsx';         // What: Help Button Component. Why: This page needs its own header toggle for entering and leaving help mode. How: This is rendered in the header, flipping helModBoo on click.
 import { HelOveCom    } from '../../help/mode.tsx';           // What: Help Overlay Component. Why: Help mode needs a dimmed overlay with per-element tooltips layered above the real page. How: This is rendered while helModBoo is true, fed STA_HEL_ARR as its copy source.
 import { hidHisFun    } from '../../state/sample-history.ts'; // What: Hide History Function. Why: The real hidden sample pickers borrowed for help mode must be re-hidden once help mode ends. How: This is called whenever helModBoo turns false, and again on unmount.
@@ -78,10 +79,6 @@ type RemTotTyp = { couNum : number, namStr : string, typStr : RemKinTyp }; // Wh
 
 
 // #region Constants
-
-const HEA_LEV_ARR = [ cssModObj.hetCelButLevel0, cssModObj.hetCelButLevel1, cssModObj.hetCelButLevel2, cssModObj.hetCelButLevel3, cssModObj.hetCelButLevel4 ]; // What: Heat Level Array. Why: A day's cell tints by its completion level, and a hashed module class can't be built from a string. How: This lists each level's module class in order, so HEA_LEV_ARR[ levValNum ] picks the cell's tint.
-
-
 
 const MET_FIE_OBJ : Record< string, 'autNum' | 'couNum' | 'manNum' | 'rejNum' | 'skiNum' > = { auto : 'autNum', count : 'couNum', manual : 'manNum', rejected : 'rejNum', skipped : 'skiNum' }; // What: Metric Field Object. Why: The Pick breakdown's plain-count metrics are selected by ID, but each one's value lives under its own row field name. How: This maps a metric ID (metKeyStr's own value) to the breakdown row field its sort and display read.
 
@@ -252,43 +249,6 @@ const TYP_MET_ARR = [ // What: Type Meta Array. Why: This defines the one-time v
 
 
 // #region Helpers
-
-// #region couLevFun
-
-/**
- * couLevFun = Count Level Function
- *
- * @summary
- * Converts a raw day count of completed reminders into a 0-4 heat level
- * for the heatmap. Reminders have no "possible" denominator the way picks
- * do (there's no fixed daily total to divide by), so this is a raw volume
- * scale rather than a ratio like the pick heatmap uses.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param donCouNum - Done Count Number: How many reminders were completed
- *                    that day.
- *
- * @returns A heat level from 0 (none) to 4 (four or more).
- *
- * @example
- * ```ts
- * couLevFun(6) // => 4
- * ```
- *
-*/
-
-function couLevFun ( donCouNum : number ) : number {
-
-
-	return donCouNum <= 0 ? 0 : donCouNum >= 4 ? 4 : donCouNum; // What: Heat Level Return. Why: Zero and negative counts show as empty, four or more caps at the darkest cell, and anything between maps onto itself. How: This is a plain clamp of donCouNum into the 0-4 range.
-
-
-}
-
-// #endregion couLevFun
-
-
 
 // #region outCouFun
 
@@ -699,65 +659,6 @@ function HeaCarCom ( { claStr, hooStr, labStr, numEle } : HccProTyp ) : React.JS
 }
 
 // #endregion HeaCarCom
-
-
-
-
-// #region HeaLegCom
-
-/**
- * HeaLegCom = Heat Legend Component
- *
- * @summary
- * Renders the small "less ... more" heat-scale legend shown beside the
- * heatmap, made up of one static swatch per heat level (0 through 4).
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param props - This component does not use any props.
- *
- * @returns The heat-scale legend row.
- *
- * @example
- * ```tsx
- * HeaLegCom() // => <HeaLegCom />
- * ```
- *
-*/
-
-function HeaLegCom () : React.JSX.Element {
-
-
-	return (
-
-
-		<div className={ cssModObj.hetLegDiv }>{ /* What: Heat Legend Div Element. Why: This groups the "less"/"more" labels and the 5 swatches into one row. How: This renders those 7 children in a fixed left-to-right order. */ }
-
-
-			<span>less</span>{ /* What: Less Span Element. Why: The scale needs a label at its dim end. How: This renders the literal word "less". */ }
-
-			<i className={` ${ cssModObj.hetCelIta }   ${ cssModObj.hetCelItaLevel0 } `} />{ /* What: Heat Cell Italic Element. Why: This is the scale's own level-0 (empty) reference swatch. How: This is a plain, non-interactive colored cell styled by hetCelIta and its level modifier, the legend's own cell classes. */ }
-
-			<i className={` ${ cssModObj.hetCelIta }   ${ cssModObj.hetCelItaLevel1 } `} />{ /* What: Heat Cell Italic Element. Why: This is the scale's own level-1 reference swatch. How: This is a plain, non-interactive colored cell styled by hetCelIta and its level modifier, the legend's own cell classes. */ }
-
-			<i className={` ${ cssModObj.hetCelIta }   ${ cssModObj.hetCelItaLevel2 } `} />{ /* What: Heat Cell Italic Element. Why: This is the scale's own level-2 reference swatch. How: This is a plain, non-interactive colored cell styled by hetCelIta and its level modifier, the legend's own cell classes. */ }
-
-			<i className={` ${ cssModObj.hetCelIta }   ${ cssModObj.hetCelItaLevel3 } `} />{ /* What: Heat Cell Italic Element. Why: This is the scale's own level-3 reference swatch. How: This is a plain, non-interactive colored cell styled by hetCelIta and its level modifier, the legend's own cell classes. */ }
-
-			<i className={` ${ cssModObj.hetCelIta }   ${ cssModObj.hetCelItaLevel4 } `} />{ /* What: Heat Cell Italic Element. Why: This is the scale's own level-4 (darkest) reference swatch. How: This is a plain, non-interactive colored cell styled by hetCelIta and its level modifier, the legend's own cell classes. */ }
-
-			<span>more</span>{ /* What: More Span Element. Why: The scale needs a label at its dark end. How: This renders the literal word "more". */ }
-
-
-		</div>
-
-
-	);
-
-
-}
-
-// #endregion HeaLegCom
 
 
 
@@ -2087,6 +1988,47 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 	}, [ dayAggMap, cutIsoStr, todIsoStr, actYeaNum ] ); // What: Memo Dependency Array. Why: The grid only ever needs rebuilding when the day aggregate, the range cutoff, today's own date, or the active paged year changes. How: Each dependency feeds one part of the start/end window computed above.
+
+
+
+	// #region onYeaJumFun
+
+	/**
+	 * onYeaJumFun = On Year Jump Function
+	 *
+	 * @summary
+	 * Called when a year pager arrow is pressed: it records which edge the
+	 * grid slides in from, shows the chosen year, and clears any tapped day,
+	 * since a day from another year no longer applies.
+	 *
+	 * @author z4nta0 <https://github.com/z4nta0>
+	 *
+	 * @param yeaCurNum - Year Current Number: The calendar year to show.
+	 * @param sliDirStr - Slide Direction String: "prev" or "next", the edge
+	 *                    the grid slides in from.
+	 *
+	 * @returns This function does not return anything.
+	 *
+	 * @example
+	 * ```ts
+	 * onYeaJumFun(2025, 'prev') // => void
+	 * ```
+	 *
+	*/
+
+	const onYeaJumFun = ( yeaCurNum : number, sliDirStr : string ) => { // What: On Year Jump Function. Why: Paging to a different year needs to set the slide direction, the target year, and clear any tapped-cell selection. How: This writes the direction, the year, and a null selection into their state.
+
+
+		setHeaDirStr( sliDirStr ); // What: Slide Direction Set. Why: The grid slides in from the matching side. How: This writes sliDirStr into heaDirStr.
+
+		setHeaYeaNum( yeaCurNum ); // What: Paged Year Set. Why: This is the actual year change. How: This writes yeaCurNum into heaYeaNum.
+
+		setHeaSelStr( null ); // What: Selection Clear. Why: A tapped day from another year no longer applies. How: This resets heaSelStr to null.
+
+
+	};
+
+	// #endregion onYeaJumFun
 
 	// #endregion Heatmap Grid
 
@@ -3933,270 +3875,22 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 					{ !isaConBoo && ( // What: Heatmap Visibility Check. Why: The Conditionals scope has no day-by-day heatmap of its own to show. How: This renders the whole heatmap card only while isaConBoo is false.
 
 
-						<CarSurCom data-element-name-hook='heaMapDiv'>{ /* What: Card Surface Component. Why: The heatmap shares the same card chrome as every other stat card. How: This wraps the heat header, the optional year pager, and either the grid+detail or an empty state. Its data-element-name-hook is read by the tours, help mode, and the test suites. */ }
-
-
-							<div className={ cssModObj.hetHeaDiv }>{ /* What: Heat Header Div Element. Why: The heatmap's own kicker and legend sit together in one row. How: This wraps the kicker div and the HeaLegCom legend. */ }
-
-
-								<div className={ cssModObj.staKicDiv }>{ ranKicStr }{ isaRemBoo ? ' · reminders' : '' }</div>{ /* What: Stats Kicker Div Element. Why: The heatmap needs its own label naming the active range, plus a Reminders qualifier when that scope is active. How: This renders ranKicStr, appending " · reminders" only while isaRemBoo is true. */ }
-
-
-
-								<HeaLegCom />{ /* What: Heat Legend Component. Why: The heatmap needs its own "less...more" scale legend beside its kicker. How: This renders the shared 5-swatch legend row. */ }
-
-
-							</div>
-
-
-
-							{ yeaPagBoo && ( () => { // What: Year Pager Visibility Check. Why: The year-pager arrows only belong on an "All time" view spanning more than one calendar year. How: This IIFE computes the active year's own index and a small navigation helper once, then returns the pager row.
-
-
-								const yeaIndNum = datYeaArr.indexOf( actYeaNum! ); // What: Year Index Number. Why: Both arrows need to know the active year's own position in datYeaArr to disable themselves at either end. How: This looks actYeaNum up in datYeaArr. // What: Non-Null Note. Why: The pager only renders while yeaPagBoo holds, and actYeaNum is a real year whenever it does. How: The ! tells TypeScript actYeaNum is set here.
-
-
-
-								const jumYeaFun = ( yeaCurNum : number, sliDirStr : string ) => { // What: Jump Year Function. Why: Paging to a different year needs to set the slide direction, the target year, and clear any tapped-cell selection together. How: This updates all three pieces of state in one call.
-
-
-									setHeaDirStr( sliDirStr ); // What: Slide Direction Set. Why: The grid slides in from the matching side. How: This writes sliDirStr into heaDirStr.
-
-									setHeaYeaNum( yeaCurNum ); // What: Paged Year Set. Why: This is the actual year change. How: This writes yeaCurNum into heaYeaNum.
-
-									setHeaSelStr( null ); // What: Selection Clear. Why: A tapped day from another year no longer applies. How: This resets heaSelStr to null.
-
-
-								};
-
-
-
-								return (
-
-
-									<div className={ cssModObj.yeaNavDiv }>{ /* What: Year Navigation Div Element. Why: The previous-arrow, active-year label, and next-arrow sit together in one row. How: This wraps those three elements. */ }
-
-
-										<button
-											className={ cssModObj.yeaArrBut }
-
-											disabled={ yeaIndNum <= 0 }
-											type='button'
-
-											aria-label='Previous year'
-
-											onClick={ () => jumYeaFun( datYeaArr[ yeaIndNum - 1 ], 'prev' ) }
-										>‹</button>{ /* What: Year Arrow Button Element. Why: The user needs a way to page back one calendar year. How: This is disabled on the earliest year and otherwise pages to the previous entry in datYeaArr. */ }
-
-										<span className={ cssModObj.hetYeaSpa }>{ actYeaNum }</span>{ /* What: Heat Year Span Element. Why: The pager needs its own visible label naming the active year. How: This renders actYeaNum. */ }
-
-										<button
-											className={ cssModObj.yeaArrBut }
-
-											disabled={ yeaIndNum >= datYeaArr.length - 1 }
-											type='button'
-
-											aria-label='Next year'
-
-											onClick={ () => jumYeaFun( datYeaArr[ yeaIndNum + 1 ], 'next' ) }
-										>›</button>{ /* What: Year Arrow Button Element. Why: The user needs a way to page forward one calendar year. How: This is disabled on the latest year and otherwise pages to the next entry in datYeaArr. */ }
-
-
-									</div>
-
-
-								);
-
-
-							})() }
-
-
-
-							{ actDayNum === 0 ? ( // What: Empty Heatmap Check. Why: A heatmap with zero active days needs its own explanatory message instead of an all-empty grid. How: This renders that message only while actDayNum is zero, otherwise the real grid and detail panel below.
-
-
-								<div className={ cssModObj.staEmpDiv }>{ /* What: Stat Empty Div Element. Why: An empty heatmap needs to explain why there's no grid. How: This renders a scope-specific empty message. */ }
-									{ isaRemBoo // What: Heatmap Empty Expression. Why: The message names what's missing for the active scope. How: This picks the reminders or picks wording by isaRemBoo.
-										? `No reminders completed${ ranInsStr } yet.`                                            // What: Reminders Empty Branch. Why: The Reminders scope counts completions. How: This names reminders and the active range.
-										: `No picks logged${ ranInsStr }${ scoValStr !== 'all' ? ' for this picker' : '' } yet.` // What: Picks Empty Branch. Why: A pick scope counts logged picks. How: This names picks and the range, noting a single picker when scoped.
-									}
-								</div>
-
-
-							) : ( // What: Heatmap Grid Branch. Why: With at least one active day, the real grid and its tap-detail panel need to render instead of the empty message. How: This renders the else branch, taken while actDayNum is above zero.
-
-
-								<React.Fragment>{ /* What: Heatmap Grid Fragment. Why: The grid itself and its own tap-detail panel need grouping without an extra DOM wrapper. How: This wraps those two sibling blocks. */ }
-
-
-									<div
-										key={ actYeaNum == null ? 'single' : actYeaNum } // What: Heat Grid Key. Why: The grid remounts, replaying its slide-in, when the shown year changes. How: This keys it 'single' when no year is paged, and by actYeaNum otherwise.
-
-										className={` ${ cssModObj.hetGriDiv }   ${ heaDirStr === 'next' ? cssModObj.hetGriDivNext : '' }   ${ heaDirStr === 'prev' ? cssModObj.hetGriDivPrev : '' } `}
-									>{ /* What: Heat Grid Div Element. Why: This is the actual grid of day cells, remounting (and replaying its own slide-in) whenever the active paged year changes. How: This maps heaDayArr to one cell button per day. */ }
-
-
-										{ heaDayArr.map( ( dayCurObj ) => { // What: Heat Cell Render. Why: Every day in the window needs its own colored, tappable cell. How: This computes that day's own heat level and tooltip text, then returns the cell button.
-
-
-											let levValNum; // What: Level Value Number. Why: The cell's own heat level is computed differently for a Reminders day (raw volume) than a pick day (a ratio). How: This is assigned in exactly one of the two branches below.
-
-
-											if ( isaRemBoo ) levValNum = couLevFun( dayCurObj.donNum ); // What: Reminders Level Branch. Why: A reminder day has no "possible" denominator, so its level is a raw volume scale. How: This calls the shared couLevFun helper on dayCurObj.donNum.
-
-											else { // What: Pick Level Branch. Why: A pick day's own level is a ratio of done to total, not a raw count. How: This computes that ratio, then buckets it into one of 5 levels.
-
-
-												const ratValNum = dayCurObj.donNum / Math.max( 1, dayCurObj.totNum ); // What: Ratio Value Number. Why: The bucketing below needs a plain 0-1 fraction to compare against thresholds. How: This divides dayCurObj.donNum by dayCurObj.totNum, floored at 1 to avoid a divide-by-zero.
-
-
-												levValNum = dayCurObj.totNum === 0 ? 0 : ratValNum >= 1 ? 4 : ratValNum >= 0.66 ? 3 : ratValNum >= 0.33 ? 2 : ratValNum > 0 ? 1 : 0; // What: Ratio Bucket Assignment. Why: The 5 heat levels correspond to specific completion-ratio bands. How: This buckets ratValNum into one of those 5 levels, with a zero-total day always at level 0.
-
-
-											}
-
-
-
-											const heaTexStr = isaRemBoo // What: Head Text String. Why: The tooltip's own first line differs in shape between a Reminders day and a pick day. How: This phrases either a "done" count or a "done/total" fraction.
-												? `${ dayCurObj.datStr } · ${ dayCurObj.donNum } done`                   // What: Reminders Head Branch. Why: A reminder day has no separate total. How: This shows the done count.
-												: `${ dayCurObj.datStr } · ${ dayCurObj.donNum }/${ dayCurObj.totNum }`; // What: Picks Head Branch. Why: A pick day has a real total. How: This shows done over total.
-
-
-											const namTexArr = ( dayCurObj.iteArr || [] ).map( ( iteCurObj ) => ( // What: Name Text Array. Why: The tooltip's own body needs one bullet line per logged item that day. How: This maps each item to a bullet line of its name, appending a checkmark for a completed pick. // Native (desktop) tooltip lists what was picked/completed that day.
-
-
-												isaRemBoo ? `• ${ iteCurObj.namStr }` : `• ${ iteCurObj.namStr }${ iteCurObj.donBoo ? ' ✓' : '' }` // What: Bullet Line Text. Why: Each logged item gets one tooltip line. How: This prefixes a bullet and, for a completed pick, appends a check.
-
-
-											) );
-
-
-											const titTexStr = namTexArr.length ? `${ heaTexStr }\n${ namTexArr.join( '\n' ) }` : heaTexStr;                                                                   // What: Title Text String. Why: The cell's own native tooltip needs the head line plus every bullet line joined together, or just the head line when nothing was logged. How: This joins heaTexStr and namTexArr with newlines, or falls back to heaTexStr alone.
-											const selDayBoo = heaSelStr === dayCurObj.datStr; // What: Selected Day Boolean. Why: A tapped cell needs its own distinct styling. How: This compares heaSelStr against this cell's own date.
-											const ariHeaStr = isaRemBoo ? `${ dayCurObj.datStr }, ${ dayCurObj.donNum } done` : `${ dayCurObj.datStr }, ${ dayCurObj.donNum } of ${ dayCurObj.totNum } done`; // What: ARIA Head String. Why: A screen reader should hear the day and its count in words rather than the tooltip's dot and slash. How: This phrases a done count for a Reminders day and done of total for a pick day.
-											const ariNamArr = ( dayCurObj.iteArr || [] ).map( ( iteCurObj ) => !isaRemBoo && iteCurObj.donBoo ? `${ iteCurObj.namStr }, done` : iteCurObj.namStr );           // What: ARIA Name Array. Why: Each logged item should be named, with a done item said as done rather than shown with a check mark. How: This maps each item to its name, adding done for a completed pick.
-											const ariLabStr = ariNamArr.length ? `${ ariHeaStr }: ${ ariNamArr.join( '; ' ) }` : ariHeaStr;                                                                   // What: ARIA Label String. Why: The cell's screen-reader name carries the same facts as its tooltip, in words. How: This joins the head and the item names, or uses the head alone on an empty day.
-
-
-
-											return (
-
-
-												<button
-													key={ dayCurObj.datStr }
-
-													className={` ${ cssModObj.hetCelBut }   ${ HEA_LEV_ARR[ levValNum ] } `}
-
-													data-cell-select-active={ selDayBoo || undefined } // What: Cell Select Active Attribute. Why: The tapped day should stand out. How: This is present only on the selected day's cell.
-
-													type='button'
-
-													aria-label={ ariLabStr }
-													title={ titTexStr }
-
-													onClick={ () => setHeaSelStr( selDayBoo ? null : dayCurObj.datStr ) } // What: Cell Select Click. Why: Tapping the selected cell again should clear the selection. How: This stores the cell's date, or null when that date is already selected.
-												/> // What: Heat Cell Button Element. Why: Each day needs its own tappable, color-coded cell. How: This toggles heaSelStr to this cell's own date (or clears it, if already selected) on click.
-
-
-											);
-
-
-										})}
-
-
-									</div>
-
-
-
-									{ ( () => { // What: Heat Detail Render. Why: A tapped cell's own detail list is either shown or a plain hint is shown instead, depending on whether anything is currently selected. How: This looks up the selected day's own aggregate entry, then returns either the hint or the detail panel.
-
-
-										const selDayObj = heaSelStr && heaDayArr.find( ( dayCurObj ) => dayCurObj.datStr === heaSelStr ); // What: Selected Day Object. Why: The detail panel below needs the actual aggregate entry for whichever day is selected, not just its date string. How: This finds the matching entry in heaDayArr, or stays falsy when nothing is selected.
-
-
-										if ( !selDayObj ) return <p className={ cssModObj.tapHinPar }>Tap a day to see what was { isaRemBoo ? 'completed' : 'picked' }.</p>; // What: No Selection Guard. Why: With nothing tapped yet, a plain hint replaces the detail panel entirely. How: This returns the hint paragraph, which says "completed" or "picked" by scope, and skips the rest of this IIFE.
-
-
-
-										const selDatObj = new Date( selDayObj.datStr + 'T00:00:00' );                                                         // What: Selected Date Object. Why: The detail panel's own header needs a real Date to format a label from. How: This parses selDayObj.datStr at local midnight.
-										const selLabStr = selDatObj.toLocaleDateString( undefined, { day : 'numeric', month : 'short', weekday : 'short' } ); // What: Selected Label String. Why: The detail panel's own header needs a short, readable date label. How: This formats selDatObj as "weekday, month day".
-
-
-
-										return (
-
-
-											<div className={ cssModObj.hetDetDiv }>{ /* What: Heat Detail Div Element. Why: The tapped day's own header and item list are grouped together. How: This wraps the detail header and either the item list or an empty message. */ }
-
-
-												<div className={ cssModObj.detHeaDiv }>{ /* What: Detail Header Div Element. Why: The selected day's own label and done-count sit together in one row. How: This wraps the date span and the count span. */ }
-
-
-													<span className={ cssModObj.detDatSpa }>{ selLabStr }</span>{ /* What: Detail Date Span Element. Why: The panel needs its own visible date label. How: This renders selLabStr. */ }
-
-													<span className={ cssModObj.detCouSpa }>{ isaRemBoo ? `${ selDayObj.donNum } done` : `${ selDayObj.donNum }/${ selDayObj.totNum } done` }</span>{ /* What: Detail Count Span Element. Why: The panel needs its own visible completion count for the day. How: This phrases either a plain "done" count or a "done/total" fraction, depending on scope. */ }
-
-
-												</div>
-
-
-												{ ( selDayObj.iteArr || [] ).length ? ( // What: Item List Visibility Check. Why: A day with an aggregate entry but no logged items at all still needs an explanatory message instead of an empty list. How: This renders the real list only while selDayObj.iteArr has at least one entry.
-
-
-													<ul className={ cssModObj.detLisUno }>{ /* What: Detail List Unordered Element. Why: This is the actual list of what was logged on the selected day. How: This maps selDayObj.iteArr to one list item per entry. */ }
-
-
-														{ selDayObj.iteArr.map( ( iteCurObj, iteIndNum ) => ( // What: Heat Detail Item Render. Why: Every logged item on the selected day needs its own row. How: This maps each item to a list item, keyed by its own position since items have no stable ID here.
-
-
-															<li
-																key={ iteIndNum }
-
-																className={ cssModObj.detIteIte }
-
-																data-row-done-active={ iteCurObj.donBoo || undefined } // What: Row Done Active Attribute. Why: A done item and its check read darker. How: This is present only while iteCurObj.donBoo is true.
-															>{ /* What: Detail Item Item Element. Why: Each item needs its own name and (for a pick day) a done/not-done mark. How: This renders the name span and, only outside the Reminders scope, the mark span. */ }
-
-
-																<span className={ cssModObj.detNamSpa }>{ iteCurObj.namStr }</span>{ /* What: Detail Name Span Element. Why: The row needs its own visible item name. How: This renders iteCurObj.namStr. */ }
-
-																{ !isaRemBoo && <span className={ cssModObj.detMarSpa }>{ iteCurObj.donBoo ? '✓' : '—' }</span> }{ /* What: Heat Detail Mark Check. Why: A Reminders day has no separate done/not-done state to mark, since every logged row there is already a completion. How: This renders a check or em-dash mark only outside the Reminders scope. */ }
-
-
-															</li>
-
-
-														))}
-
-
-													</ul>
-
-
-												) : ( // What: No Items Branch. Why: A day with an entry but no logged items still needs a message. How: This renders the else branch, taken while selDayObj.iteArr is empty.
-
-
-													<p className={ cssModObj.detEmpPar }>Nothing { isaRemBoo ? 'completed' : 'picked' } this day.</p> // What: Detail Empty Paragraph Element. Why: This is the actual empty-day message. How: This says nothing was completed or picked, by scope.
-
-
-												) }
-
-
-											</div>
-
-
-										);
-
-
-									})() }
-
-
-								</React.Fragment>
-
-
-							) }
-
-
-						</CarSurCom>
+						<HeaMapCom
+							actDayNum={ actDayNum }
+							actYeaNum={ actYeaNum }
+							datYeaArr={ datYeaArr }
+							heaDayArr={ heaDayArr }
+							heaDirStr={ heaDirStr }
+							heaSelStr={ heaSelStr }
+							isaRemBoo={ isaRemBoo }
+							ranInsStr={ ranInsStr }
+							ranKicStr={ ranKicStr }
+							scoValStr={ scoValStr }
+							yeaPagBoo={ yeaPagBoo }
+
+							onSelDayFun={ setHeaSelStr }
+							onYeaJumFun={ onYeaJumFun }
+						/> // What: Heat Map Component. Why: The heatmap card draws the day grid, its legend, the year pager, and the tapped day's detail from the tab's own range, scope, and selection. How: This passes HeaMapCom the data it draws and the two callbacks it reports a tapped day or a paged year through.
 
 
 					) }
