@@ -111,6 +111,155 @@ function synTexFun ( accSynObj : AccSynTyp ) : string {
 
 // #region Components
 
+type AffProTyp = { butKinStr : 'primary' | 'secondary', butLabStr : string, 'data-element-name-hook' : string, fieAutStr? : string, fieHooStr? : string, fieIdeStr : string, fieKeyStr? : string, fieTypStr : 'email' | 'url', fieValStr : string, forClaStr : string, inpClaStr : string, inpPlaStr : string, labTexStr : string, onChaFun : ( chaValStr : string ) => void, onSubFun : ( subEveObj : React.FormEvent ) => void, spaFadBoo? : boolean, spaIdeStr : string, spaTexStr : string }; // What: Account-Field-Form-Component Props Type. Why: Each sign-in form names itself, describes its field, and holds a field and a button. How: This types AccFieForCom's props.
+
+// #region AccFieForCom
+
+/**
+ * AccFieForCom = Account Field Form Component
+ *
+ * @summary
+ * Renders one of the Account section's sign-in forms: a name label, a
+ * sentence that describes the field, and the field beside its submit button.
+ * The three forms (finishing a link that waits for its address, emailing a
+ * link, and pasting a link) differ only in their ids, class names, text, and
+ * the field's attributes, all passed in.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param props.butKinStr              - Button Kind String: The submit
+ *                                       button's look.
+ * @param props.butLabStr              - Button Label String: The submit
+ *                                       button's text.
+ * @param props.data-element-name-hook - Data Element Name Hook: The form's
+ *                                       identity hook, forwarded onto it.
+ * @param props.fieAutStr              - Field Autocomplete String: The
+ *                                       field's autocomplete value, left off
+ *                                       when not given.
+ * @param props.fieHooStr              - Field Hook String: The field's
+ *                                       identity hook, left off when not
+ *                                       given.
+ * @param props.fieIdeStr              - Field Identifier String: The field's
+ *                                       ID, which the label points at.
+ * @param props.fieKeyStr              - Field Key String: A key that
+ *                                       remounts the sentence when it
+ *                                       changes, left off when not given.
+ * @param props.fieTypStr              - Field Type String: The field's input
+ *                                       type.
+ * @param props.fieValStr              - Field Value String: The field's
+ *                                       current text.
+ * @param props.forClaStr              - Form Class String: The form's own
+ *                                       class.
+ * @param props.inpClaStr              - Input Class String: The field's own
+ *                                       class.
+ * @param props.inpPlaStr              - Input Placeholder String: The
+ *                                       field's placeholder.
+ * @param props.labTexStr              - Label Text String: The form's name.
+ * @param props.onChaFun               - On Change Function: Called with the
+ *                                       field's text as it changes.
+ * @param props.onSubFun               - On Submit Function: Called when the
+ *                                       form is submitted.
+ * @param props.spaFadBoo              - Sentence Fade Boolean: Whether the
+ *                                       sentence fades in as it changes.
+ *                                       Defaults to false.
+ * @param props.spaIdeStr              - Sentence Identifier String: The
+ *                                       sentence's ID, which the field
+ *                                       points at.
+ * @param props.spaTexStr              - Sentence Text String: The sentence
+ *                                       describing the field.
+ *
+ * @returns The sign-in form.
+ *
+ * @example
+ * ```tsx
+ * AccFieForCom({ butKinStr, butLabStr, ... }) // => <AccFieForCom />
+ * ```
+ *
+*/
+
+function AccFieForCom ( { butKinStr, butLabStr, 'data-element-name-hook' : hooNamStr, fieAutStr, fieHooStr, fieIdeStr, fieKeyStr, fieTypStr, fieValStr, forClaStr, inpClaStr, inpPlaStr, labTexStr, onChaFun, onSubFun, spaFadBoo = false, spaIdeStr, spaTexStr } : AffProTyp ) : React.JSX.Element {
+
+
+	return (
+
+
+		<form
+			className={ forClaStr }
+
+			data-element-name-hook={ hooNamStr }
+
+			onSubmit={ onSubFun }
+		>{ /* What: Account Form Element. Why: Each sign-in way is a form of its own. How: This holds the name, the sentence, and the field with its button. Its data-element-name-hook is read by the test suites. */ }
+
+
+			<div className={ cssModObj.setInfDiv }>{ /* What: Settings Info Div Element. Why: The row's name, description, and field stack together. How: This wraps them. */ }
+
+
+				<label
+					className={ cssModObj.setNamLab }
+
+					htmlFor={ fieIdeStr }
+				>{ labTexStr }</label>{ /* What: Settings Name Label Element. Why: The field needs a short name of its own. How: This renders labTexStr. */ }
+
+				<span
+					key={ fieKeyStr } // What: Sentence Key. Why: A sentence that fades in must replay as it changes. How: A new key remounts the span, replaying its fade, and no key is given for a sentence that never changes.
+
+					id={ spaIdeStr }
+
+					className={ spaFadBoo ? ` ${ cssModObj.setSubSpa }   ${ cssModObj.setSubSpaFade } ` : cssModObj.setSubSpa } // What: Sentence Class. Why: Only a sentence that changes fades in. How: This adds the fade class while spaFadBoo is true.
+				>{ spaTexStr }</span>{ /* What: Settings Sub Span Element. Why: The form explains itself, and the field is described by it. How: This renders spaTexStr. */ }
+
+
+
+				<div className={ cssModObj.accFieDiv }>{ /* What: Account Field Div Element. Why: A field and its button belong on one line, so the button lines up with the field rather than with the whole row. How: This holds them side by side, wrapping the button under the field at about 550px wide and below for the longest button label. */ }
+
+
+					<input
+						id={ fieIdeStr }
+
+						className={ inpClaStr }
+
+						data-element-name-hook={ fieHooStr }
+
+						autoComplete={ fieAutStr }
+						placeholder={ inpPlaStr }
+						required
+						type={ fieTypStr }
+						value={ fieValStr }
+
+						aria-describedby={ spaIdeStr }
+
+						onChange={ ( chaEveObj ) => onChaFun( chaEveObj.target.value ) }
+					/>{ /* What: Account Input Element. Why: The form needs its one field. How: This holds fieValStr and reports each change. Its data-element-name-hook is read by the test suites where one is given. */ }
+
+
+
+					<ButBasCom
+						kinValStr={ butKinStr }
+						sizValStr='sm'
+						type='submit'
+					>{ butLabStr }</ButBasCom>{ /* What: Button Base Component. Why: The form needs its action. How: This submits it. */ }
+
+
+				</div>
+
+
+			</div>
+
+
+		</form>
+
+
+	);
+
+
+}
+
+// #endregion AccFieForCom
+
+
+
+
 type AscProTyp = { accSynObj : AccSynTyp }; // What: Account-Section-Component Props Type. Why: The section needs the account and its sync. How: This types AccSecCom's one prop.
 
 // #region AccSecCom
@@ -428,67 +577,25 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 				{ !accSynObj.accLoaBoo && !accUsrObj && accSynObj.linNeeBoo && ( // What: Link Needs Address Check. Why: A link opened where it wasn't requested needs its address before anything else. How: This shows the finish form.
 
 
-					<form
-						className={ cssModObj.accFinFor }
-
+					<AccFieForCom
 						data-element-name-hook='accFinFor'
 
-						onSubmit={ finNeeFun }
-					>{ /* What: Account Finish Form Element. Why: Finishing needs the address the link was sent to. How: This holds the address field and its button. */ }
+						butKinStr='primary'
+						butLabStr='Finish sign-in'
+						fieAutStr='email'
+						fieIdeStr='accFinInp'
+						fieTypStr='email'
+						fieValStr={ emaAdrStr }
+						forClaStr={ cssModObj.accFinFor }
+						inpClaStr={ cssModObj.accEmaInp }
+						inpPlaStr='you@example.com'
+						labTexStr='Finish signing in'
+						spaIdeStr='accFinSpa'
+						spaTexStr='Enter the email address the sign-in link was sent to.'
 
-
-						<div className={ cssModObj.setInfDiv }>{ /* What: Settings Info Div Element. Why: The row's name, description, and field stack together. How: This wraps them. */ }
-
-
-							<label
-								className={ cssModObj.setNamLab }
-
-								htmlFor='accFinInp'
-							>Finish signing in</label>{ /* What: Settings Name Label Element. Why: The field needs a short name of its own. How: This names it. */ }
-
-							<span
-								id='accFinSpa'
-
-								className={ cssModObj.setSubSpa }
-							>Enter the email address the sign-in link was sent to.</span>{ /* What: Settings Sub Span Element. Why: The link alone doesn't say whose it is. How: This asks for the address, and describes the field. */ }
-
-
-
-							<div className={ cssModObj.accFieDiv }>{ /* What: Account Field Div Element. Why: A field and its button belong on one line, so the button lines up with the field rather than with the whole row. How: This holds them side by side, wrapping the button under the field at about 520px wide and below. */ }
-
-
-								<input
-									id='accFinInp'
-
-									className={ cssModObj.accEmaInp }
-
-									autoComplete='email'
-									placeholder='you@example.com'
-									required
-									type='email'
-									value={ emaAdrStr }
-
-									aria-describedby='accFinSpa'
-
-									onChange={ ( chaEveObj ) => setEmaAdrStr( chaEveObj.target.value ) }
-								/>{ /* What: Account Email Input Element. Why: The address finishes the sign-in. How: This holds it. */ }
-
-
-
-								<ButBasCom
-									kinValStr='primary'
-									sizValStr='sm'
-									type='submit'
-								>Finish sign-in</ButBasCom>{ /* What: Button Base Component. Why: The form needs its action. How: This submits it. */ }
-
-
-							</div>
-
-
-						</div>
-
-
-					</form>
+						onChaFun={ setEmaAdrStr }
+						onSubFun={ finNeeFun }
+					/> // What: Account Field Form Component. Why: A link opened where it wasn't requested needs its address before anything else. How: This renders the finish form with the address field and its "Finish sign-in" button.
 
 
 				) }
@@ -533,71 +640,28 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 						{ !accSynObj.linNeeBoo && ( // What: Link Form Check. Why: While a link waits for its address, its own form asks for it, and a second address field would confuse. How: This shows the email form otherwise.
 
 
-							<form
-								className={ cssModObj.accLinFor }
-
+							<AccFieForCom
 								data-element-name-hook='accLinFor'
 
-								onSubmit={ senLinFun }
-							>{ /* What: Account Link Form Element. Why: An emailed link is the other way in. How: This holds the address field and its button. Its data-element-name-hook is read by the test suites. */ }
+								butKinStr='secondary'
+								butLabStr={ linSenStr ? 'Send another link' : 'Email me a link' }
+								fieAutStr='email'
+								fieHooStr='accEmaInp'
+								fieIdeStr='accEmaInp'
+								fieKeyStr={ linSenStr }
+								fieTypStr='email'
+								fieValStr={ emaAdrStr }
+								forClaStr={ cssModObj.accLinFor }
+								inpClaStr={ cssModObj.accEmaInp }
+								inpPlaStr='you@example.com'
+								labTexStr='Email address'
+								spaFadBoo
+								spaIdeStr='accEmaSpa'
+								spaTexStr={ linSenStr ? `A sign-in link is on its way to ${ linSenStr }. Open it on this device to finish.` : 'We’ll email you a link that signs you in, with no password to remember.' }
 
-
-								<div className={ cssModObj.setInfDiv }>{ /* What: Settings Info Div Element. Why: The row's name, description, and field stack together. How: This wraps them. */ }
-
-
-									<label
-										className={ cssModObj.setNamLab }
-
-										htmlFor='accEmaInp'
-									>Email address</label>{ /* What: Settings Name Label Element. Why: The field needs a short name of its own. How: This names it. */ }
-
-									<span
-										key={ linSenStr } // What: Sentence Key. Why: Each new sentence should fade in. How: A new key remounts the span, replaying its fade.
-
-										id='accEmaSpa'
-
-										className={` ${ cssModObj.setSubSpa }   ${ cssModObj.setSubSpaFade } `}
-									>{ linSenStr ? `A sign-in link is on its way to ${ linSenStr }. Open it on this device to finish.` : 'We’ll email you a link that signs you in, with no password to remember.' }</span>{ /* What: Settings Sub Span Element. Why: The row explains the link before sending it and where it went after. How: This picks its sentence by whether a link was sent, fading the new one in through its second class, setSubSpaFade, and describes the field. */ }
-
-
-
-									<div className={ cssModObj.accFieDiv }>{ /* What: Account Field Div Element. Why: A field and its button belong on one line, so the button lines up with the field rather than with the whole row. How: This holds them side by side, wrapping the button under the field at about 550px wide and below for its longest label. */ }
-
-
-										<input
-											id='accEmaInp'
-
-											className={ cssModObj.accEmaInp }
-
-											data-element-name-hook='accEmaInp'
-
-											autoComplete='email'
-											placeholder='you@example.com'
-											required
-											type='email'
-											value={ emaAdrStr }
-
-											aria-describedby='accEmaSpa'
-
-											onChange={ ( chaEveObj ) => setEmaAdrStr( chaEveObj.target.value ) }
-										/>{ /* What: Account Email Input Element. Why: The link needs an address. How: This holds it. Its data-element-name-hook is read by the test suites. */ }
-
-
-
-										<ButBasCom
-											kinValStr='secondary'
-											sizValStr='sm'
-											type='submit'
-										>{ linSenStr ? 'Send another link' : 'Email me a link' }</ButBasCom>{ /* What: Button Base Component. Why: The form needs its action, which can resend. How: This submits it, its label saying whether a link already went. */ }
-
-
-									</div>
-
-
-								</div>
-
-
-							</form>
+								onChaFun={ setEmaAdrStr }
+								onSubFun={ senLinFun }
+							/> // What: Account Field Form Component. Why: An emailed link is the other way in. How: This renders the email form, whose sentence and button label say whether a link already went.
 
 
 						) }
@@ -607,68 +671,25 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 						{ linSenStr && ( // What: Link Sent Check. Why: A link that opened in a browser instead of this app can still finish the sign-in here. How: This offers a box to paste it into.
 
 
-							<form
-								className={ cssModObj.accPasFor }
-
+							<AccFieForCom
 								data-element-name-hook='accPasFor'
 
-								onSubmit={ finPasFun }
-							>{ /* What: Account Paste Form Element. Why: A copied link can finish the sign-in here. How: This holds the paste field and its button. */ }
+								butKinStr='secondary'
+								butLabStr='Finish sign-in'
+								fieHooStr='accPasInp'
+								fieIdeStr='accPasInp'
+								fieTypStr='url'
+								fieValStr={ pasUrlStr }
+								forClaStr={ cssModObj.accPasFor }
+								inpClaStr={ cssModObj.accPasInp }
+								inpPlaStr='Paste the link here'
+								labTexStr='Paste the link'
+								spaIdeStr='accPasSpa'
+								spaTexStr='Using the installed app? If the link opened in your browser instead, copy that page’s address and paste it here.'
 
-
-								<div className={ cssModObj.setInfDiv }>{ /* What: Settings Info Div Element. Why: The row's name, description, and field stack together. How: This wraps them. */ }
-
-
-									<label
-										className={ cssModObj.setNamLab }
-
-										htmlFor='accPasInp'
-									>Paste the link</label>{ /* What: Settings Name Label Element. Why: The field needs a short name of its own. How: This names it. */ }
-
-									<span
-										id='accPasSpa'
-
-										className={ cssModObj.setSubSpa }
-									>Using the installed app? If the link opened in your browser instead, copy that page’s address and paste it here.</span>{ /* What: Settings Sub Span Element. Why: A link that opened somewhere other than this app needs another way to finish. How: This explains the workaround, and describes the field. */ }
-
-
-
-									<div className={ cssModObj.accFieDiv }>{ /* What: Account Field Div Element. Why: A field and its button belong on one line, so the button lines up with the field rather than with the whole row. How: This holds them side by side, wrapping the button under the field at about 520px wide and below. */ }
-
-
-										<input
-											id='accPasInp'
-
-											className={ cssModObj.accPasInp }
-
-											data-element-name-hook='accPasInp'
-
-											placeholder='Paste the link here'
-											required
-											type='url'
-											value={ pasUrlStr }
-
-											aria-describedby='accPasSpa'
-
-											onChange={ ( chaEveObj ) => setPasUrlStr( chaEveObj.target.value ) }
-										/>{ /* What: Account Paste Input Element. Why: The pasted link holds the sign-in code. How: This holds it. */ }
-
-
-
-										<ButBasCom
-											kinValStr='secondary'
-											sizValStr='sm'
-											type='submit'
-										>Finish sign-in</ButBasCom>{ /* What: Button Base Component. Why: The form needs its action. How: This submits it. */ }
-
-
-									</div>
-
-
-								</div>
-
-
-							</form>
+								onChaFun={ setPasUrlStr }
+								onSubFun={ finPasFun }
+							/> // What: Account Field Form Component. Why: A copied link can finish the sign-in here. How: This renders the paste form with the link field and its "Finish sign-in" button.
 
 
 						) }
