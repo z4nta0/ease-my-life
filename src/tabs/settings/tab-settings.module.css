@@ -438,6 +438,7 @@
 
 }
 
+/* What: Rail Kicker Div Pointer. Why: The rail's heading reads as the same small kicker label as the page's. How: Its shared rule sits in the kicRowDiv region, and its own rule follows. */
 .raiKicDiv { /* What: Rail Kicker Div. Why: The rail's heading lines up with its buttons. How: This insets it like a button. */
 
 
@@ -660,6 +661,9 @@
 
 }
 
+
+/* #region secHeaDiv */
+
 .secHeaDiv { /* What: Section Header Div. Why: Each section opens with its kicker over a dividing line, matching the Data tab. How: This lines the kicker up in a row above a hairline. */
 
 
@@ -671,6 +675,11 @@
 
 
 }
+
+/* What: Section Kicker Span Pointer. Why: The section's name reads as the same small kicker label as the page's. How: Its rule is shared with the page kicker div and sits in the kicRowDiv region. */
+
+/* #endregion secHeaDiv */
+
 
 .secSubPar { /* What: Section Sub Paragraph. Why: Each section and subsection explains itself in muted copy. How: This sets it muted at the body font size with no margin. */
 
