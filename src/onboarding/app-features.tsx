@@ -231,6 +231,11 @@ const APP_FEA_ARR = [ // What: App Feature Array. Why: Every App Feature tutoria
 
 
 
+const CON_HEA_STR = '[data-element-name-hook~="datLisDiv"] > [data-element-name-hook~="datCatSec"] [data-element-name-hook~="catBodDiv"] > button[data-element-name-hook~="catTogBut"]:nth-of-type(1)'; // What: Controls Header String. Why: Several steps and back handlers find the open picker's Controls header. How: This matches the first section toggle button inside the open picker's body.
+const ITE_HEA_STR = '[data-element-name-hook~="datLisDiv"] > [data-element-name-hook~="datCatSec"] [data-element-name-hook~="catBodDiv"] > button[data-element-name-hook~="catTogBut"]:nth-of-type(2)'; // What: Items Header String. Why: Several steps and back handlers find the open picker's Items header. How: This matches the second section toggle button inside the open picker's body.
+
+
+
 // #region PAG_LAB_OBJ
 
 /**
@@ -292,6 +297,10 @@ const TIP_STE_OBJ = { // What: Tip Step Object. Why: FeaTipCom's own GuiTouCom n
 };
 
 // #endregion TIP_STE_OBJ
+
+
+
+const WHO_PIC_STR = '[data-element-name-hook~="datLisDiv"] > [data-element-name-hook~="datCatSec"]:has([data-element-name-hook~="catHeaBut"][aria-expanded="true"])'; // What: Whole Picker String. Why: Several steps and back handlers highlight or find the picker that is expanded on the Data tab. How: This matches the Data list's picker section that holds an expanded header.
 
 // #endregion Constants
 
@@ -547,14 +556,14 @@ const buiTesFun = ( feaIdeStr : string, actStoObj : ActStoTyp, alrProBoo : boole
 
 				bacBoo    : true,                        // What: Back Boolean. Why: The user should always be able to return to Your Pickers. How: GuiTouCom shows its own "Back" button whenever this is true.
 				cirBoo    : true,                        // What: Click-Is-Required Boolean. Why: The click itself is the thing being taught, not just a gate. How: GuiTouCom disables "Next" and only advances once the real target is clicked.
+				cliSelStr : CON_HEA_STR,                 // What: Click Selector String. Why: Only the Controls header itself may satisfy this step. How: This is read by the click-guard/cirBoo logic separately from selStr.
 				priStr    : 'Next',                      // What: Primary String. Why: This step's own coach card needs a label for its main action button. How: GuiTouCom renders this as the button's own visible text.
 				pulSelStr : '[data-never-match-target]', // What: Pulse Selector String. Why: The default cirBoo pulse must be suppressed in favor of the Controls header's own individual pulse. How: This is a selector chosen to never match anything currently on screen. // Same pulse suppression as the previous step, the Controls header itself pulses (.catTogBut--tour, tab-data.tsx) instead of a ring around the whole picker card.
+				selStr    : WHO_PIC_STR,                 // What: Selector String. Why: This step highlights the whole expanded picker's own section, keeping the user oriented on which picker this is. How: GuiTouCom spotlights whatever this selector matches.
 				tabStr    : 'data',                      // What: Tab String. Why: GuiTouCom needs to know which app tab this step's own target lives on. How: This is read by GuiTouCom's own tab-sync effect.
 				titStr    : 'Controls Section',          // What: Title String. Why: This step's own coach card needs a heading naming what it does. How: GuiTouCom renders this as the step's own heading text.
 
-				bodEle    : <>This is where you can <b>view and edit a picker’s Controls</b>. This includes its name, group, type, and other settings. Click on the Controls’ header now to expand it and continue.</>, // What: Body Element. Why: This step's own coach card needs a plain description plus an explicit click instruction. How: GuiTouCom renders this as the step's own descriptive paragraph.
-				cliSelStr : '[data-element-name-hook~="datLisDiv"] > [data-element-name-hook~="datCatSec"] [data-element-name-hook~="catBodDiv"] > button[data-element-name-hook~="catTogBut"]:nth-of-type(1)',         // What: Click Selector String. Why: Only the Controls header itself may satisfy this step. How: This is read by the click-guard/cirBoo logic separately from selStr.
-				selStr    : '[data-element-name-hook~="datLisDiv"] > [data-element-name-hook~="datCatSec"]:has([data-element-name-hook~="catHeaBut"][aria-expanded="true"])'                                            // What: Selector String. Why: This step highlights the whole expanded picker's own section, keeping the user oriented on which picker this is. How: GuiTouCom spotlights whatever this selector matches.
+				bodEle : <>This is where you can <b>view and edit a picker’s Controls</b>. This includes its name, group, type, and other settings. Click on the Controls’ header now to expand it and continue.</> // What: Body Element. Why: This step's own coach card needs a plain description plus an explicit click instruction. How: GuiTouCom renders this as the step's own descriptive paragraph.
 
 
 			},
@@ -565,16 +574,16 @@ const buiTesFun = ( feaIdeStr : string, actStoObj : ActStoTyp, alrProBoo : boole
 				bacBoo : true,                   // What: Back Boolean. Why: The user should always be able to return to Controls Section. How: GuiTouCom shows its own "Back" button whenever this is true.
 				catBoo : true,                   // What: Coach-At-Top Boolean. Why: Controls' real field set is easily taller than a short viewport can fit alongside the coach. How: GuiTouCom skips its own reserve-space math and scrolls the target to start just below where the coach lands instead.
 				priStr : 'Next',                 // What: Primary String. Why: This step's own coach card needs a label for its main action button. How: GuiTouCom renders this as the button's own visible text.
+				selStr : WHO_PIC_STR,            // What: Selector String. Why: This step highlights the same whole picker box, now with Controls itself expanded. How: GuiTouCom spotlights whatever this selector matches.
 				tabStr : 'data',                 // What: Tab String. Why: GuiTouCom needs to know which app tab this step's own target lives on. How: This is read by GuiTouCom's own tab-sync effect.
 				titStr : 'Edit Picker Settings', // What: Title String. Why: This step's own coach card needs a heading naming what it does. How: GuiTouCom renders this as the step's own heading text.
 
 				bodEle : <>Feel free to <b>explore this section and make any changes you’d like</b> to the picker’s name, group, type, or other settings. Click “Next” when you are ready to move on.</>, // What: Body Element. Why: This step's own coach card needs to invite free exploration of Controls' real fields. How: GuiTouCom renders this as the step's own descriptive paragraph.
-				selStr : '[data-element-name-hook~="datLisDiv"] > [data-element-name-hook~="datCatSec"]:has([data-element-name-hook~="catHeaBut"][aria-expanded="true"])',                              // What: Selector String. Why: This step highlights the same whole picker box, now with Controls itself expanded. How: GuiTouCom spotlights whatever this selector matches.
 
 				runFun : () => { // What: Run Function. Why: The Items Section step's own box must read as uncluttered, with Controls collapsed again. How: This finds the real Controls header, then collapses it only if it's still expanded. // Re-collapses Controls on the way to the Items Section step, same "clean slate" requirement as the previous step's own runFun, that step highlights this same picker box again and needs Controls collapsed for it to look uncluttered. Controls is already mounted here (unlike the Your Pickers step's own case, which had to poll for it), so no async wait is needed, just a direct actStoObj.togColFun call, guarded on aria-expanded so this is a no-op if the user already collapsed it themselves while exploring.
 
 
-					const conHeaEle = document.querySelector< HTMLElement >( '[data-element-name-hook~="datLisDiv"] > [data-element-name-hook~="datCatSec"] [data-element-name-hook~="catBodDiv"] > button[data-element-name-hook~="catTogBut"]:nth-of-type(1)' ); // What: Controls Header Element. Why: This is the real control this step must collapse on the way out. How: This looks it up fresh, since it only exists while a picker is expanded.
+					const conHeaEle = document.querySelector< HTMLElement >( CON_HEA_STR );                                     // What: Controls Header Element. Why: This is the real control this step must collapse on the way out. How: This looks it up fresh, since it only exists while a picker is expanded.
 					const catSecEle = conHeaEle && conHeaEle.closest< HTMLElement >( '[data-element-name-hook~="datCatSec"]' ); // What: Category Section Element. Why: The picker's own ID lives on its enclosing datCatSec section. How: This walks up from conHeaEle to its closest datCatSec ancestor.
 					const picIdeStr = catSecEle && catSecEle.dataset.pickerRowIdentifier;                                       // What: Picker Identifier String. Why: actStoObj.togColFun needs this picker's own real ID. How: This reads catSecEle's own data-picker-row-identifier attribute.
 
@@ -592,14 +601,14 @@ const buiTesFun = ( feaIdeStr : string, actStoObj : ActStoTyp, alrProBoo : boole
 
 				bacBoo    : true,                        // What: Back Boolean. Why: The user should always be able to return to Edit Picker Settings. How: GuiTouCom shows its own "Back" button whenever this is true.
 				cirBoo    : true,                        // What: Click-Is-Required Boolean. Why: The click itself is the thing being taught, not just a gate. How: GuiTouCom disables "Next" and only advances once the real target is clicked.
+				cliSelStr : ITE_HEA_STR,                 // What: Click Selector String. Why: Only the Items header itself may satisfy this step. How: This is read by the click-guard/cirBoo logic separately from selStr.
 				priStr    : 'Next',                      // What: Primary String. Why: This step's own coach card needs a label for its main action button. How: GuiTouCom renders this as the button's own visible text.
 				pulSelStr : '[data-never-match-target]', // What: Pulse Selector String. Why: The default cirBoo pulse must be suppressed in favor of the Items header's own individual pulse. How: This is a selector chosen to never match anything currently on screen. // Same pulse suppression as Controls Section above, the Items header itself pulses (.catTogBut--tour, tab-data.tsx) instead of a ring around the whole picker card.
+				selStr    : WHO_PIC_STR,                 // What: Selector String. Why: This step highlights the same whole picker box, Controls now re-collapsed by the previous step's own runFun. How: GuiTouCom spotlights whatever this selector matches.
 				tabStr    : 'data',                      // What: Tab String. Why: GuiTouCom needs to know which app tab this step's own target lives on. How: This is read by GuiTouCom's own tab-sync effect.
 				titStr    : 'Items Section',             // What: Title String. Why: This step's own coach card needs a heading naming what it does. How: GuiTouCom renders this as the step's own heading text.
 
-				bodEle    : <>This is where you can <b>view and edit a picker’s Items</b>. This includes each item’s name, weight, and other values. Click on the Items’ header now to expand it and continue.</>, // What: Body Element. Why: This step's own coach card needs a plain description plus an explicit click instruction. How: GuiTouCom renders this as the step's own descriptive paragraph.
-				cliSelStr : '[data-element-name-hook~="datLisDiv"] > [data-element-name-hook~="datCatSec"] [data-element-name-hook~="catBodDiv"] > button[data-element-name-hook~="catTogBut"]:nth-of-type(2)',    // What: Click Selector String. Why: Only the Items header itself may satisfy this step. How: This is read by the click-guard/cirBoo logic separately from selStr.
-				selStr    : '[data-element-name-hook~="datLisDiv"] > [data-element-name-hook~="datCatSec"]:has([data-element-name-hook~="catHeaBut"][aria-expanded="true"])'                                       // What: Selector String. Why: This step highlights the same whole picker box, Controls now re-collapsed by the previous step's own runFun. How: GuiTouCom spotlights whatever this selector matches.
+				bodEle : <>This is where you can <b>view and edit a picker’s Items</b>. This includes each item’s name, weight, and other values. Click on the Items’ header now to expand it and continue.</> // What: Body Element. Why: This step's own coach card needs a plain description plus an explicit click instruction. How: GuiTouCom renders this as the step's own descriptive paragraph.
 
 
 			},
@@ -612,12 +621,12 @@ const buiTesFun = ( feaIdeStr : string, actStoObj : ActStoTyp, alrProBoo : boole
 				cirBoo    : true,                        // What: Click-Is-Required Boolean. Why: The click itself is the thing being taught, not just a gate. How: GuiTouCom disables "Next" and only advances once the real target is clicked.
 				priStr    : 'Next',                      // What: Primary String. Why: This step's own coach card needs a label for its main action button. How: GuiTouCom renders this as the button's own visible text.
 				pulSelStr : '[data-never-match-target]', // What: Pulse Selector String. Why: The default cirBoo pulse must be suppressed in favor of each item row's own individual pulse. How: This is a selector chosen to never match anything currently on screen. // Same pulse suppression as every other cirBoo step in this tour above, each item's own row pulses (.lisIteDiv--tour, tab-data.tsx) instead of a ring around the whole picker card.
+				selStr    : WHO_PIC_STR,                 // What: Selector String. Why: This step highlights the same whole picker box, Items now expanded by the previous step's own click. How: GuiTouCom spotlights whatever this selector matches.
 				tabStr    : 'data',                      // What: Tab String. Why: GuiTouCom needs to know which app tab this step's own target lives on. How: This is read by GuiTouCom's own tab-sync effect.
 				titStr    : 'Picker Items',              // What: Title String. Why: This step's own coach card needs a heading naming what it does. How: GuiTouCom renders this as the step's own heading text.
 
 				bodEle    : <>This section contains <b>all of this picker’s items</b>, as well as a form for adding new items (though this is disabled for this tutorial). Click on any of the items now to expand it and continue.</>, // What: Body Element. Why: This step's own coach card needs a plain description plus an explicit click instruction. How: GuiTouCom renders this as the step's own descriptive paragraph.
-				cliSelStr : '[data-element-name-hook~="datLisDiv"] [data-element-name-hook~="lisIteDiv"] > :is([data-element-name-hook~="lisRowBut"], [data-element-name-hook~="lisRowDiv"])',                                          // What: Click Selector String. Why: Any one item row must satisfy this step, not just a specific item. How: This is read by the click-guard/cirBoo logic separately from selStr.
-				selStr    : '[data-element-name-hook~="datLisDiv"] > [data-element-name-hook~="datCatSec"]:has([data-element-name-hook~="catHeaBut"][aria-expanded="true"])'                                                            // What: Selector String. Why: This step highlights the same whole picker box, Items now expanded by the previous step's own click. How: GuiTouCom spotlights whatever this selector matches.
+				cliSelStr : '[data-element-name-hook~="datLisDiv"] [data-element-name-hook~="lisIteDiv"] > :is([data-element-name-hook~="lisRowBut"], [data-element-name-hook~="lisRowDiv"])'                                           // What: Click Selector String. Why: Any one item row must satisfy this step, not just a specific item. How: This is read by the click-guard/cirBoo logic separately from selStr.
 
 
 			},
@@ -628,11 +637,11 @@ const buiTesFun = ( feaIdeStr : string, actStoObj : ActStoTyp, alrProBoo : boole
 				bacBoo : true,                 // What: Back Boolean. Why: The user should always be able to return to Picker Items. How: GuiTouCom shows its own "Back" button whenever this is true.
 				catBoo : true,                 // What: Coach-At-Top Boolean. Why: An item list can run just as tall as Controls' own field set once a picker has more than a couple items. How: GuiTouCom skips its own reserve-space math and scrolls the target to start just below where the coach lands instead.
 				priStr : 'Done',               // What: Primary String. Why: This is the edit-item tour's own last step, so its main action finishes the tour instead of advancing. How: GuiTouCom reads a 'Done' priStr as the signal to call onFinTouFun.
+				selStr : WHO_PIC_STR,          // What: Selector String. Why: This step highlights the same whole picker box, the clicked item now expanded. How: GuiTouCom spotlights whatever this selector matches.
 				tabStr : 'data',               // What: Tab String. Why: GuiTouCom needs to know which app tab this step's own target lives on. How: This is read by GuiTouCom's own tab-sync effect.
 				titStr : 'Edit Item Settings', // What: Title String. Why: This step's own coach card needs a heading naming what it does. How: GuiTouCom renders this as the step's own heading text.
 
-				bodEle : <>Feel free to <b>explore this section and make any changes you’d like</b> to an item’s name, weight, or other values. This concludes the “Edit your first item” tutorial. Click “Done” when you are ready.</>, // What: Body Element. Why: This step's own coach card needs to invite free exploration plus a closing instruction. How: GuiTouCom renders this as the step's own descriptive paragraph.
-				selStr : '[data-element-name-hook~="datLisDiv"] > [data-element-name-hook~="datCatSec"]:has([data-element-name-hook~="catHeaBut"][aria-expanded="true"])'                                                            // What: Selector String. Why: This step highlights the same whole picker box, the clicked item now expanded. How: GuiTouCom spotlights whatever this selector matches.
+				bodEle : <>Feel free to <b>explore this section and make any changes you’d like</b> to an item’s name, weight, or other values. This concludes the “Edit your first item” tutorial. Click “Done” when you are ready.</> // What: Body Element. Why: This step's own coach card needs to invite free exploration plus a closing instruction. How: GuiTouCom renders this as the step's own descriptive paragraph.
 
 
 			}
@@ -886,6 +895,46 @@ const buiTesFun = ( feaIdeStr : string, actStoObj : ActStoTyp, alrProBoo : boole
 };
 
 // #endregion buiTesFun
+
+
+
+// #region cliHelFun
+
+/**
+ * cliHelFun = Click Help Function
+ *
+ * @summary
+ * Turns help mode off by clicking its toggle, but only while the toggle is
+ * pressed. Help mode's own on/off flag is local React state inside the Today
+ * tab, unreachable from here, so the highlights tour undoes the click its
+ * second step needed through the real control. Does nothing when help mode is
+ * already off.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param void - This function takes no parameters.
+ *
+ * @returns This function does not return anything.
+ *
+ * @example
+ * ```ts
+ * cliHelFun() // => void
+ * ```
+ *
+*/
+
+const cliHelFun = () : void => { // What: Click Help Function. Why: Back and Skip must leave help mode off. How: This looks up the pressed help toggle and clicks it when it exists.
+
+
+	const helButEle = document.querySelector< HTMLElement >( '[data-element-name-hook~="helTogBut"][aria-pressed="true"]' ); // What: Help Button Element. Why: This is the real control that must be clicked back off. How: This looks it up fresh, since it only exists while help mode is on.
+
+
+	if ( helButEle ) helButEle.click(); // What: Help Button Click. Why: This must only fire when the control actually exists. How: This clicks helButEle.
+
+
+};
+
+// #endregion cliHelFun
 
 // #endregion Helpers
 
@@ -1157,7 +1206,7 @@ function FeaTouCom ( { actIdeStr, actStoObj, feaIdeStr, onCloTouFun, selTabFun, 
 					else if ( tarSteNum === 2 ) { // What: Controls Re-Collapse Check. Why: Back from Edit Picker Settings to Controls Section must re-collapse Controls, undoing that step's own real click that expanded it. How: This clicks the real, currently-expanded Controls header.
 
 
-						const conHeaEle = document.querySelector< HTMLElement >( '[data-element-name-hook~="datLisDiv"] > [data-element-name-hook~="datCatSec"] [data-element-name-hook~="catBodDiv"] > button[data-element-name-hook~="catTogBut"]:nth-of-type(1)[aria-expanded="true"]' ); // What: Controls Header Element. Why: This is the real control that must be clicked shut. How: This looks it up fresh, since it only exists while a picker is expanded.
+						const conHeaEle = document.querySelector< HTMLElement >( `${ CON_HEA_STR }[aria-expanded="true"]` ); // What: Controls Header Element. Why: This is the real control that must be clicked shut. How: This looks it up fresh, since it only exists while a picker is expanded.
 
 
 						if ( conHeaEle ) conHeaEle.click(); // What: Controls Header Click. Why: This must only fire when the control actually exists. How: This clicks conHeaEle.
@@ -1168,7 +1217,7 @@ function FeaTouCom ( { actIdeStr, actStoObj, feaIdeStr, onCloTouFun, selTabFun, 
 					else if ( tarSteNum === 3 ) { // What: Controls Re-Expand Check. Why: Back from Items Section to Edit Picker Settings must re-expand Controls, undoing Edit Picker Settings' own outgoing runFun (which collapses it on the way to Items Section). How: This clicks the real, currently-collapsed Controls header.
 
 
-						const conHeaEle = document.querySelector< HTMLElement >( '[data-element-name-hook~="datLisDiv"] > [data-element-name-hook~="datCatSec"] [data-element-name-hook~="catBodDiv"] > button[data-element-name-hook~="catTogBut"]:nth-of-type(1)[aria-expanded="false"]' ); // What: Controls Header Element. Why: This is the real control that must be clicked back open. How: This looks it up fresh, since it only exists while a picker is expanded.
+						const conHeaEle = document.querySelector< HTMLElement >( `${ CON_HEA_STR }[aria-expanded="false"]` ); // What: Controls Header Element. Why: This is the real control that must be clicked back open. How: This looks it up fresh, since it only exists while a picker is expanded.
 
 
 						if ( conHeaEle ) conHeaEle.click(); // What: Controls Header Click. Why: This must only fire when the control actually exists. How: This clicks conHeaEle.
@@ -1179,9 +1228,9 @@ function FeaTouCom ( { actIdeStr, actStoObj, feaIdeStr, onCloTouFun, selTabFun, 
 					else if ( tarSteNum === 4 ) { // What: Items Re-Collapse Check. Why: Back from Picker Items to Items Section must re-collapse Items, undoing that step's own real click that expanded it. How: This collapses Items through a direct action call, since a native click would silently no-op on its own disabled attribute at this exact instant.
 
 
-						const catSecEle = document.querySelector< HTMLElement >( '[data-element-name-hook~="datLisDiv"] > [data-element-name-hook~="datCatSec"]:has([data-element-name-hook~="catHeaBut"][aria-expanded="true"])' ); // What: Category Section Element. Why: The picker's own ID and Items header both live on its enclosing datCatSec section. How: This looks up the one currently-expanded picker's own section.
-						const picIdeStr = catSecEle && catSecEle.dataset.pickerRowIdentifier; // What: Picker Identifier String. Why: actStoObj.togColFun needs this picker's own real ID. How: This reads catSecEle's own data-picker-row-identifier attribute.
-						const iteHeaEle = catSecEle && catSecEle.querySelector< HTMLElement >( '[data-element-name-hook~="catBodDiv"] > button[data-element-name-hook~="catTogBut"]:nth-of-type(2)' );                               // What: Items Header Element. Why: This is the real control whose own aria-expanded state must be read. How: This looks it up fresh, since it only exists while a picker is expanded.
+						const catSecEle = document.querySelector< HTMLElement >( WHO_PIC_STR );               // What: Category Section Element. Why: The picker's own ID and Items header both live on its enclosing datCatSec section. How: This looks up the one currently-expanded picker's own section.
+						const picIdeStr = catSecEle && catSecEle.dataset.pickerRowIdentifier;                 // What: Picker Identifier String. Why: actStoObj.togColFun needs this picker's own real ID. How: This reads catSecEle's own data-picker-row-identifier attribute.
+						const iteHeaEle = catSecEle && catSecEle.querySelector< HTMLElement >( ITE_HEA_STR ); // What: Items Header Element. Why: This is the real control whose own aria-expanded state must be read. How: This looks it up fresh, since it only exists while a picker is expanded.
 
 
 						if ( picIdeStr && iteHeaEle && iteHeaEle.getAttribute( 'aria-expanded' ) === 'true' ) actStoObj.togColFun( picIdeStr + ':items' ); // What: Items Collapse Call. Why: Items is disabled during Picker Items itself, so a native click would silently no-op. How: This toggles the picker's own ':items' section closed directly.
@@ -1209,10 +1258,7 @@ function FeaTouCom ( { actIdeStr, actStoObj, feaIdeStr, onCloTouFun, selTabFun, 
 					if ( tarSteNum === 0 ) { // What: Toggle Off Check. Why: Back from the 2nd step to the 1st expects help mode currently off, but reaching the 2nd step in the first place required a real click that turned it on. How: This clicks the real, currently-on help-highlight toggle.
 
 
-						const helButEle = document.querySelector< HTMLElement >( '[data-element-name-hook~="helTogBut"][aria-pressed="true"]' ); // What: Help Button Element. Why: This is the real control that must be clicked back off. How: This looks it up fresh, since it only exists while help mode is on.
-
-
-						if ( helButEle ) helButEle.click(); // What: Help Button Click. Why: This must only fire when the control actually exists. How: This clicks helButEle.
+						cliHelFun(); // What: Help Toggle Click Call. Why: The real help toggle must be clicked back off. How: This clicks the pressed toggle, which only exists while help mode is on.
 
 
 					}
@@ -1229,10 +1275,7 @@ function FeaTouCom ( { actIdeStr, actStoObj, feaIdeStr, onCloTouFun, selTabFun, 
 				if ( feaIdeStr === 'feat_highlights' ) { // What: Highlights Feature Check. Why: Only this feature can leave help mode turned on mid-Step-2 for "Skip" to undo. How: This branches on feaIdeStr matching 'feat_highlights'.
 
 
-					const helButEle = document.querySelector< HTMLElement >( '[data-element-name-hook~="helTogBut"][aria-pressed="true"]' ); // What: Help Button Element. Why: This is the real control that must be clicked back off if it's still on. How: This looks it up fresh, since it only exists while help mode is on.
-
-
-					if ( helButEle ) helButEle.click(); // What: Help Button Click. Why: This must only fire when the control actually exists. How: This clicks helButEle.
+					cliHelFun(); // What: Help Toggle Click Call. Why: The real help toggle must be clicked back off if it's still on. How: This clicks the pressed toggle, which only exists while help mode is on.
 
 
 				}
