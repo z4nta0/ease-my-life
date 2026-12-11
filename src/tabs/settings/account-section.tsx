@@ -327,22 +327,6 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 
 
 
-	const buySynFun = () => { // What: Buy Sync Function. Why: The "Unlock sync" button starts the purchase. How: This marks the button busy and starts the checkout, clearing the mark if it fails to open.
-
-
-		buyFocRef.current = document.activeElement === buyButRef.current; // What: Buy Focus Record. Why: The button disables while the checkout opens, which drops focus, so a press that held it must give it back. How: This records whether the button held focus when pressed.
-
-
-
-		setBuyActBoo( true ); // What: Busy Mark. Why: A second click mustn't open a second checkout. How: This disables the button.
-
-		void accSynObj.buySynFun().finally( () => setBuyActBoo( false ) ); // What: Checkout Start Call. Why: The checkout opens on Polar's page, or fails with a message. How: This starts it and clears the mark once it settles.
-
-
-	};
-
-
-
 	const finPasFun = ( subEveObj : React.FormEvent ) => { // What: Finish Paste Function. Why: The paste form finishes a sign-in with a link copied from the email. How: This stops the page reload and finishes with the address the link was sent to.
 
 
@@ -418,6 +402,22 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 	const nowButRef = React.useRef< HTMLButtonElement | null >( null );                       // What: Now Button Reference. Why: "Sync now" must get focus back once it re-enables. How: This is attached to that button.
 	const nowPenRef = React.useRef< { focBoo : boolean, seeBoo : boolean } | null >( null );  // What: Now Pending Reference. Why: The result is announced only for a sync a person asked for, not for each background one. How: This holds whether "Sync now" held focus when pressed and whether the run has been seen, or null when none was asked for.
 	const choFocRef = React.useRef< { falEle : HTMLElement | null, movBoo : boolean } | null >( null ); // What: Choice Focus Reference. Why: The first-sync choice row unmounts once a choice is made, and a press that held focus must hand it on. How: This holds the nearest usable control outside the row and whether focus has moved on to "Sync now", or null when no press held focus.
+
+	const buySynFun = () => { // What: Buy Sync Function. Why: The "Unlock sync" button starts the purchase. How: This marks the button busy and starts the checkout, clearing the mark if it fails to open.
+
+
+		buyFocRef.current = document.activeElement === buyButRef.current; // What: Buy Focus Record. Why: The button disables while the checkout opens, which drops focus, so a press that held it must give it back. How: This records whether the button held focus when pressed.
+
+
+
+		setBuyActBoo( true ); // What: Busy Mark. Why: A second click mustn't open a second checkout. How: This disables the button.
+
+		void accSynObj.buySynFun().finally( () => setBuyActBoo( false ) ); // What: Checkout Start Call. Why: The checkout opens on Polar's page, or fails with a message. How: This starts it and clears the mark once it settles.
+
+
+	};
+
+
 
 	const nowFun = () => { // What: Now Function. Why: "Sync now" starts a sync a person asked for, whose result must be announced and whose button must get focus back. How: This records the press, then runs the sync.
 

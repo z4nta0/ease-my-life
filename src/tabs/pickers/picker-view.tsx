@@ -379,63 +379,6 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 	// #endregion cmtNewFun
 
-
-
-	// #region addIteFun
-
-	/**
-	 * addIteFun = Add Item Function
-	 *
-	 * @summary
-	 * Opens a brand-new pool item in the same slot the edit flow uses. It does
-	 * nothing while another editor is open; otherwise it creates a draft with
-	 * a fresh ID and default values for this picker's mode, then scrolls the
-	 * new slot into view across two animation frames.
-	 *
-	 * @author z4nta0 <https://github.com/z4nta0>
-	 *
-	 * @param void - This function takes no parameters.
-	 *
-	 * @returns This function does not return anything.
-	 *
-	 * @example
-	 * ```ts
-	 * addIteFun() // => void
-	 * ```
-	 *
-	*/
-
-	const addIteFun = () => { // What: Add Item Function. Why: Starting a brand-new pool item opens the same slot the edit flow uses, seeded with sensible defaults, then scrolls it into view. How: This bails out if another editor is already open, otherwise generates a fresh ID and default draft, then scrolls the new slot into view across two animation frames.
-
-
-		if ( newDraObj || ediIteStr ) return; // What: One Editor Guard. Why: Only one item editor (new or existing) may be open at a time. How: This bails out if either a new draft or an existing edit is already in progress.
-
-
-
-		const newIdeStr = ranIdeFun( 'it_' ); // What: New Identifier String. Why: The new draft item needs a stable, unique-enough ID before it's ever committed to the store. How: This builds a short random suffix onto the conventional 'it_' item-ID prefix.
-
-
-		setNewDraObj( { // What: New Draft Seed Call. Why: The freshly-opened editor needs a complete, sensible default item shape to start from. How: This seeds a full charge default for Ease Down (the same starting charge buiIteFun gives a new ease-down item) and a zeroed one otherwise. // What: Type Assertion Note. Why: The draft lacks the fields only a saved item has. How: It's read as an item, since the store fills those in when the draft is committed.
-
-
-			easeMax  : PIC_NAM_OBJ.DEF_EAS_OBJ.easeMax,                                                         // What: Ease Maximum. Why: Ease items start with a default upper drift, their soonest end. How: This is the pickers' default band's, DEF_EAS_OBJ.
-			easeMin  : PIC_NAM_OBJ.DEF_EAS_OBJ.easeMin,                                                         // What: Ease Minimum. Why: Ease items start with a default lower drift, their latest end. How: This is the pickers' default band's, DEF_EAS_OBJ.
-			id       : newIdeStr,                                                                               // What: ID. Why: The draft needs its own ID before it's saved. How: This uses newIdeStr.
-			name     : 'New item',                                                                              // What: Name. Why: The editor opens with a placeholder name. How: This is the literal 'New item'.
-			vacation : false,                                                                                   // What: Vacation. Why: A new item starts active. How: This is false.
-			value    : picDatObj.mode === 'ease-down' ? ( picDatObj.threshold ?? PIC_NAM_OBJ.THR_VAL_NUM ) : 0, // What: Value. Why: An ease-down item starts fully charged, everything else at 0. How: This uses the picker's threshold for ease-down, otherwise 0.
-			weight   : 1                                                                                        // What: Weight. Why: Every item starts at the baseline weight. How: This is 1.
-
-
-		} as IteRcdTyp );
-
-		scrRevFun( addWraRef ); // What: Slot Reveal Call. Why: The just-opened creation slot can be well out of view at the bottom of a long pool. How: This scrolls the new draft into view.
-
-
-	};
-
-	// #endregion addIteFun
-
 	// #endregion New Item Draft
 
 
@@ -510,6 +453,63 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 	};
 
 	// #endregion opeEdiFun
+
+
+
+	// #region addIteFun
+
+	/**
+	 * addIteFun = Add Item Function
+	 *
+	 * @summary
+	 * Opens a brand-new pool item in the same slot the edit flow uses. It does
+	 * nothing while another editor is open; otherwise it creates a draft with
+	 * a fresh ID and default values for this picker's mode, then scrolls the
+	 * new slot into view across two animation frames.
+	 *
+	 * @author z4nta0 <https://github.com/z4nta0>
+	 *
+	 * @param void - This function takes no parameters.
+	 *
+	 * @returns This function does not return anything.
+	 *
+	 * @example
+	 * ```ts
+	 * addIteFun() // => void
+	 * ```
+	 *
+	*/
+
+	const addIteFun = () => { // What: Add Item Function. Why: Starting a brand-new pool item opens the same slot the edit flow uses, seeded with sensible defaults, then scrolls it into view. How: This bails out if another editor is already open, otherwise generates a fresh ID and default draft, then scrolls the new slot into view across two animation frames.
+
+
+		if ( newDraObj || ediIteStr ) return; // What: One Editor Guard. Why: Only one item editor (new or existing) may be open at a time. How: This bails out if either a new draft or an existing edit is already in progress.
+
+
+
+		const newIdeStr = ranIdeFun( 'it_' ); // What: New Identifier String. Why: The new draft item needs a stable, unique-enough ID before it's ever committed to the store. How: This builds a short random suffix onto the conventional 'it_' item-ID prefix.
+
+
+		setNewDraObj( { // What: New Draft Seed Call. Why: The freshly-opened editor needs a complete, sensible default item shape to start from. How: This seeds a full charge default for Ease Down (the same starting charge buiIteFun gives a new ease-down item) and a zeroed one otherwise. // What: Type Assertion Note. Why: The draft lacks the fields only a saved item has. How: It's read as an item, since the store fills those in when the draft is committed.
+
+
+			easeMax  : PIC_NAM_OBJ.DEF_EAS_OBJ.easeMax,                                                         // What: Ease Maximum. Why: Ease items start with a default upper drift, their soonest end. How: This is the pickers' default band's, DEF_EAS_OBJ.
+			easeMin  : PIC_NAM_OBJ.DEF_EAS_OBJ.easeMin,                                                         // What: Ease Minimum. Why: Ease items start with a default lower drift, their latest end. How: This is the pickers' default band's, DEF_EAS_OBJ.
+			id       : newIdeStr,                                                                               // What: ID. Why: The draft needs its own ID before it's saved. How: This uses newIdeStr.
+			name     : 'New item',                                                                              // What: Name. Why: The editor opens with a placeholder name. How: This is the literal 'New item'.
+			vacation : false,                                                                                   // What: Vacation. Why: A new item starts active. How: This is false.
+			value    : picDatObj.mode === 'ease-down' ? ( picDatObj.threshold ?? PIC_NAM_OBJ.THR_VAL_NUM ) : 0, // What: Value. Why: An ease-down item starts fully charged, everything else at 0. How: This uses the picker's threshold for ease-down, otherwise 0.
+			weight   : 1                                                                                        // What: Weight. Why: Every item starts at the baseline weight. How: This is 1.
+
+
+		} as IteRcdTyp );
+
+		scrRevFun( addWraRef ); // What: Slot Reveal Call. Why: The just-opened creation slot can be well out of view at the bottom of a long pool. How: This scrolls the new draft into view.
+
+
+	};
+
+	// #endregion addIteFun
 
 
 
