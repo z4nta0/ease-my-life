@@ -31,13 +31,13 @@ import type { Plugin            } from 'vite';  // What: Plugin. Why: The legal 
  * @summary
  * The build and dev server config. It injects the package version as
  * __APP_VERSION__, reads CSS module classes as camelCase keys, compiles React,
- * builds the standalone legal pages beside the app with their documents
- * rendered in, generates the PWA's service worker around the hand-written
- * manifest, and, for production builds only, minifies the files Vite ships as
- * written, such as index.html and the copied public/ scripts. It also raises
- * the chunk size warning to 1000 kB, since the main bundle is past Vite's
- * default 500 kB, and writes source maps beside the built scripts, since the
- * repository is public.
+ * preloads the built fonts from the built pages, builds the standalone legal
+ * pages beside the app with their documents rendered in, generates the PWA's
+ * service worker around the hand-written manifest, and, for production builds
+ * only, minifies the files Vite ships as written, such as index.html and the
+ * copied public/ scripts. It also raises the chunk size warning to 1000 kB,
+ * since the main bundle is past Vite's default 500 kB, and writes source maps
+ * beside the built scripts, since the repository is public.
  *
  * Sections:
  *  - Types
@@ -84,6 +84,54 @@ const minCssFun = ( styTexStr : string ) => traCssFun({ // What: Minify Css Func
 
 
 }).code.toString(); // What: Minified Code String. Why: The caller splices the minified CSS back into the page as text. How: This reads lightningcss's output buffer and converts it to a string.
+
+
+
+// #region fonPreFun
+
+/**
+ * fonPreFun = Font Preload Function
+ *
+ * @summary
+ * Builds the Vite plugin that has the shipped pages fetch the fonts alongside
+ * their stylesheet. A font is named only inside the stylesheet, so the browser
+ * otherwise finds it only once the stylesheet has arrived, a step later. For
+ * production builds only, this adds a preload of every built font file to
+ * every page's head, in the CORS mode a font face fetches in, so the preload
+ * is the copy the page uses.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param void - This function takes no parameters.
+ *
+ * @returns The plugin object, for the config's plugins array.
+ *
+ * @example
+ * ```ts
+ * fonPreFun() // => { apply, name, transformIndexHtml }
+ * ```
+ *
+*/
+
+const fonPreFun = () : Plugin => ({ // What: Font Preload Function. Why: The fonts shouldn't wait for the stylesheet before they start loading. How: This returns a build-only Vite plugin that preloads them from the page itself.
+
+
+	apply : 'build',        // What: Apply. Why: Only a build knows each font's hashed name. How: This runs the plugin only during npm run build.
+	name  : 'font-preload', // What: Name. Why: Vite reports a plugin's warnings and errors under its name. How: This names the plugin.
+
+	transformIndexHtml : ( htmTexStr, cotIndObj ) => ({ // What: Transform Index Html Hook. Why: The preloads belong in each page's head. How: This keeps the page and adds a tag for each font in the bundle.
+
+
+		html : htmTexStr, // What: Html. Why: The page itself stays as it is. How: This hands it back unchanged.
+		tags : Object.keys( cotIndObj.bundle ?? {} ).filter( ( bunFilStr ) => bunFilStr.endsWith( '.woff2' ) ).map( ( bunFilStr ) => ({ attrs : { as : 'font', crossorigin : '', href : `/${ bunFilStr }`, rel : 'preload', type : 'font/woff2' }, injectTo : 'head' as const, tag : 'link' }) ) // What: Tags. Why: Every font should start loading with the page, all four preloaded on this branch to compare the live largest paint against a local Lighthouse run that found Geist alone faster. How: This adds a preload link for each built font file, in the anonymous CORS mode a font face uses. // What: Type Assertion Note. Why: Vite's tag type takes only its named spots. How: The as const keeps 'head' a literal.
+
+
+	})
+
+
+});
+
+// #endregion fonPreFun
 
 
 
@@ -270,10 +318,11 @@ const vitConObj = defineConfig({ // What: Vite Config Object. Why: Vite reads it
 
 	},
 
-	plugins : [ // What: Plugins. Why: Vite builds the app through these plugins, in this order. How: This lists React, the legal pages step, the minify step, and the PWA plugin.
+	plugins : [ // What: Plugins. Why: Vite builds the app through these plugins, in this order. How: This lists React, the font preload, the legal pages step, the minify step, and the PWA plugin.
 
 
 		react(),     // What: React Plugin Call. Why: JSX has to compile. How: This adds the React plugin.
+		fonPreFun(), // What: Font Preload Plugin Call. Why: The fonts should load alongside the stylesheet. How: This adds the build-only font preload plugin.
 		legPagFun(), // What: Legal Pages Plugin Call. Why: The legal pages need their documents rendered in before the minify step compacts them. How: This adds the legal pages plugin ahead of it.
 		minShiFun(), // What: Minify Shipped Plugin Call. Why: The shipped pages and splash script should be minified. How: This adds the build-only minify plugin.
 
