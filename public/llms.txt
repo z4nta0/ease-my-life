@@ -1,0 +1,11 @@
+# Ease My Life
+
+> Pick what to do today, without deciding. Ease My Life is a free, installable web app that builds a short daily list from your own pickers, on the schedule you set, with your data kept on your device unless you turn on optional sync.
+
+You set up pickers, groups of items such as chores or meals, and the app chooses from them on the schedule you set: daily, weekly, monthly, or yearly. Pickers can choose at random, by weight, or adjust themselves over time so neglected items surface more often and recently done ones rest. Reminders cover the things that genuinely repeat, and day-off conditionals cover the days life gets in the way. The app needs no account, can be installed to a home screen, and works offline. An optional one-time purchase syncs your data across devices.
+
+## Pages
+
+- [Ease My Life](https://easemylife.app/): The app itself, which opens to today's list.
+- [Privacy Policy](https://easemylife.app/privacy): What the app stores, where it stays, and what the optional sync sends.
+- [Terms of Service](https://easemylife.app/terms): The terms for using the app and buying sync.

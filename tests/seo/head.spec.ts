@@ -655,6 +655,20 @@ test( 'the sitemap lists exactly the indexed pages', async ( { request : reqCotO
 
 } );
 
+
+
+test( 'llms.txt sums up the app and links exactly the indexed pages', async ( { request : reqCotObj } ) => { // What: AI Summary Test. Why: AI tools read llms.txt to learn what a site holds, and a page it leaves out goes unread. How: This fetches the built file and checks its title line, its summary line, and that it links the sitemap's addresses.
+
+
+	const llmTexStr = await ( await reqCotObj.get( `${ PRE_URL_STR }/llms.txt` ) ).text(); // What: Large Language Model Text String. Why: The file's text is checked as it ships. How: This fetches and reads it.
+
+
+	expect( llmTexStr.startsWith( '# Ease My Life\n\n> ' ) ).toBe( true ); // What: Title And Summary Assertion. Why: The file's format opens with one top heading naming the site, then a quoted summary line. How: This checks the file opens with both.
+	expect( [ ...llmTexStr.matchAll( /\]\(([^)]+)\)/g ) ].map( ( linMatArr ) => linMatArr[ 1 ] ) ).toEqual( PAG_HEA_ARR.map( ( heaRowObj ) => heaRowObj.canStr ) ); // What: Linked Pages Assertion. Why: Every indexed page should be listed, and nothing else. How: This checks the file's links equal the rows' canonical addresses, in the sitemap's order.
+
+
+} );
+
 // #endregion Module Init
 
 

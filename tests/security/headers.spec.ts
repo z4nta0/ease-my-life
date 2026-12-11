@@ -168,13 +168,13 @@ test( 'the other hardening headers are set', () => { // What: Hardening Headers 
 
 
 
-test( 'the legal pages keep their own addresses and every other path falls back to the app', () => { // What: Rewrite Rules Test. Why: Netlify answers a path with no file of its own with its own error page unless a rule hands it to the app, and a catch-all above the legal pages' rules would swallow them, while the dev and preview servers fall back on their own, so the page suites can't tell. How: This reads the built dist/_redirects and checks its rules are the two legal pages' rewrites, then the catch-all, in that order.
+test( 'the legal pages keep their own addresses, the well-known folder answers 404, and every other path falls back to the app', () => { // What: Rewrite Rules Test. Why: Netlify answers a path with no file of its own with its own error page unless a rule hands it to the app, a catch-all above the other rules would swallow them, and a tool reading /.well-known/ should get a 404 rather than the app's page, while the dev and preview servers fall back on their own, so the page suites can't tell. How: This reads the built dist/_redirects and checks its rules are the two legal pages' rewrites, the well-known folder's 404, then the catch-all, in that order.
 
 
 	const rulLisArr = readFileSync( RED_FIL_STR, 'utf8' ).split( '\n' ).map( ( linCurStr ) => linCurStr.trim() ).filter( ( linCurStr ) => linCurStr && !linCurStr.startsWith( '#' ) ); // What: Rule List Array. Why: Netlify reads the file's rules top to bottom and ignores comments and blank lines. How: This keeps each rule line, trimmed.
 
 
-	expect( rulLisArr.map( ( rulCurStr ) => rulCurStr.split( /\s+/ ).join( ' ' ) ) ).toEqual( [ '/privacy /privacy.html 200', '/terms /terms.html 200', '/* /index.html 200' ] ); // What: Rule Order Assertion. Why: The legal pages have to match before the catch-all, and the catch-all has to rewrite with a 200 rather than redirect, so the app loads and replaces the unknown address itself. How: This checks the rules' fields, in order.
+	expect( rulLisArr.map( ( rulCurStr ) => rulCurStr.split( /\s+/ ).join( ' ' ) ) ).toEqual( [ '/privacy /privacy.html 200', '/terms /terms.html 200', '/.well-known/* /index.html 404', '/* /index.html 200' ] ); // What: Rule Order Assertion. Why: The legal pages and the well-known folder have to match before the catch-all, and the catch-all has to rewrite with a 200 rather than redirect, so the app loads and replaces the unknown address itself. How: This checks the rules' fields, in order.
 
 
 } );
