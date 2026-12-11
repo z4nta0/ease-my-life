@@ -60,7 +60,7 @@
 
 	const tokStaNum = 0.12;                                                     // What: Token Stagger Number. Why: Each token's animation starts this many seconds after the one before it. How: This mirrors the .12s stagger in index.html's equTokSpa rule.
 	const looDurNum = 3.4;                                                      // What: Loop Duration Number. Why: The equation's whole loop lasts this many seconds. How: This mirrors the 3.4s animation in index.html's equTokSpa rule.
-	const popSetNum = 0.16;                                                     // What: Pop Settled Number. Why: The checkmark's pop settles this far into the loop. How: This mirrors the 16% step in index.html's equTokSpaCheckPop keyframes.
+	const popSetNum = 0.16;                                                     // What: Pop Settled Number. Why: The checkmark's pop settles this far into the loop. How: This mirrors the 16% step in index.html's cheMarSvgLandPop keyframes.
 	const lasIndNum = 10;                                                       // What: Last Index Number. Why: The checkmark is the last token to appear. How: This mirrors its --equ-tok-ind of 10 in index.html.
 	const assMilNum = ( lasIndNum * tokStaNum + looDurNum * popSetNum ) * 1000; // What: Assembled Milliseconds Number. Why: The splash may only fade once the checkmark has appeared and its pop has settled, about 1.74s in, rather than after a whole loop, which would let the equation start a second cycle before the splash left. How: This adds the last token's delay to the pop's settle point and converts it to milliseconds.
 
