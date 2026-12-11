@@ -394,7 +394,7 @@
 
 
 
-/* #region logBloDiv */
+/* #region logConDiv */
 
 .logBloDiv,
 .logConDiv { /* What: Log Block Div And Log Conditionals Div. Why: Each picker block, and the Conditionals block, is divided from the one above. How: This draws a hairline above each block, which the first block then drops. */
@@ -414,7 +414,7 @@
 }
 
 
-/* #region bloHeaBut */
+/* #region bloHeaDiv */
 
 .bloHeaBut,
 .bloHeaDiv { /* What: Block Header Button And Div. Why: Each picker block's header, a button that opens and closes it or a div that only titles it, lays its name and summary out in columns, with the chevron in the button's first column. How: This strips the button chrome and lays them out on a three-column grid. */
@@ -432,40 +432,6 @@
 	padding               : var( --spa-ver-bas ) var( --spa-hor-m07 );                                                /* Spacing Vertical Base ~= 14.572px, Spacing Horizontal Base Minus 7 ~= 2.035px */
 	text-align            : left;
 	width                 : 100%;
-
-
-}
-.bloHeaBut { /* What: Block Header Button. Why: The toggle is a real button that should answer a pointer, a press, and keyboard focus. How: This eases its hover tint, press dim, and focus ring, which its div twin has no use for. */
-
-
-	transition : opacity var( --dur-tra-m02 ) var( --mot-sta-eas ), outline-offset var( --dur-tra-bas ) var( --mot-sta-eas ), outline-width var( --dur-tra-bas ) var( --mot-sta-eas ), background var( --dur-tra-m01 ) var( --mot-sta-eas ); /* Duration Transition Base Minus 2 ~= 89.9ms, Motion Standard Easing = ease, Duration Transition Base ~= 157.8ms, Duration Transition Base Minus 1 ~= 119.2ms */
-
-
-}
-.bloHeaBut:hover { /* What: Hovered Block Header Button. Why: The control should respond to the pointer. How: This shades it with the shared hover tint. */
-
-
-	background : var( --bac-hov-col ); /* Background Hover Color ~= oklch( 0 0 0 ) @ 0.045 opacity */
-
-
-}
-.bloHeaBut:active { /* What: Pressed Block Header Button. Why: A text-styled control presses by dimming. How: This drops it to about 75% strength. */
-
-
-	opacity : var( --cdn-pow-001-rec ); /* Core-Design-Number to the Power of 1 Reciprocal ~= 0.755 */
-
-
-}
-@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Block Header Button. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
-
-
-	.bloHeaBut { /* What: Still Block Header Button. Why: The change should happen at once, the press still applying. How: This turns its transition off. */
-
-
-		transition : none;
-
-
-	}
 
 
 }
@@ -499,82 +465,6 @@
 
 }
 
-
-/* #region bloChvSpa */
-
-.bloChvSpa { /* What: Block Chevron Span. Why: The chevron shows whether the block is open. How: This sets a muted icon in the first column that turns when closed, easing its turn. */
-
-
-	color      : var( --tex-mut-col );                                /* Text Muted Color = oklch( 0.5 0.012 250 ) */
-	display    : inline-flex;
-	transition : transform var( --dur-tra-p01 ) var( --mot-dec-eas ); /* Duration Transition Base Plus 1 ~= 209.1ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
-
-
-}
-.bloHeaBut .bloChvSpa { /* What: Block Chevron Span In Block Header Button. Why: The chevron takes the first column. How: This places it in column 1. */
-
-
-	grid-column : 1;
-
-
-}
-.bloHeaBut[aria-expanded='false'] .bloChvSpa { /* What: Block Chevron Span In Closed Block Header Button. Why: A closed block points its chevron sideways. How: This turns it back a quarter, keying off the header's aria-expanded. */
-
-
-	transform : rotate( -90deg );
-
-
-}
-@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Block Chevron Span. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
-
-
-	.bloChvSpa { /* What: Still Block Chevron Span. Why: The change should happen at once. How: This turns its transition off. */
-
-
-		transition : none;
-
-
-	}
-
-
-}
-
-.chvIcoSvg { /* What: Chevron Icon SVG. Why: The glyph sits at a fixed size. How: This sizes it to the base rhythm step as a block. */
-
-
-	display : block;
-	height  : calc( var( --ver-rhy-bas ) * 1rem ); /* Vertical Rhythm Base ~= 14.572px */
-	width   : calc( var( --ver-rhy-bas ) * 1rem ); /* Vertical Rhythm Base ~= 14.572px */
-
-
-}
-
-/* #endregion bloChvSpa */
-
-
-
-/* #region namModSpa */
-
-.namModSpa { /* What: Name Mode Span. Why: The picker's name and mode pill sit together. How: This lines them up in a row that can shrink. */
-
-
-	align-items : center;
-	display     : flex;
-	gap         : var( --spa-hor-m02 ); /* Spacing Horizontal Base Minus 2 ~= 8.304px */
-	min-width   : 0;
-
-
-}
-.bloHeaBut .namModSpa,
-.bloHeaDiv .namModSpa { /* What: Name Mode Span In Block Header Button And Div. Why: In the header grid the name block takes the middle column. How: This places it in column 2. */
-
-
-	grid-column : 2;
-	min-width   : 0;
-
-
-}
-
 .bloNamSpa,
 .conTitSpa { /* What: Block Name Span And Conditionals Title Span. Why: Each block leads with its picker's name, or "Conditionals". How: This sets it in semibold. */
 
@@ -582,14 +472,6 @@
 	font-size      : var( --fon-siz-p01 ); /* Font Size Base Plus 1 ~= 14.572px */
 	font-weight    : 600;
 	letter-spacing : -0.01em;
-
-
-}
-.namModSpa .bloNamSpa { /* What: Block Name Span In Name Mode Span. Why: Beside its pill the name takes up to a rhythm step's width. How: This lets it shrink from that basis. */
-
-
-	flex      : 0 1 calc( var( --ver-rhy-p08 ) * 1rem ); /* Vertical Rhythm Base Plus 8 ~= 138.199px */
-	min-width : 0;
 
 
 }
@@ -629,146 +511,8 @@
 
 
 }
-.namModSpa .picModSpa { /* What: Picker Mode Span In Name Mode Span. Why: Beside a picker's name the pill keeps a fixed width so the names line up. How: This fixes it at a rhythm step, ending in an ellipsis. */
 
-
-	min-width     : 0;
-	overflow      : hidden;
-	text-overflow : ellipsis;
-	width         : calc( var( --ver-rhy-p08 ) * 1rem ); /* Vertical Rhythm Base Plus 8 ~= 138.199px */
-
-
-}
-
-/* #endregion namModSpa */
-
-
-
-/* #region bloSumSpa */
-
-.bloSumSpa { /* What: Block Summary Span. Why: A picker's header ends with its done counts, pushed right. How: This lays them out in a right-aligned wrapping mono row, holding one line at 320px. */
-
-
-	align-items     : center;
-	color           : var( --tex-mut-col );                      /* Text Muted Color = oklch( 0.5 0.012 250 ) */
-	display         : inline-flex;
-	flex-wrap       : wrap;
-	font-family     : var( --fon-fam-sec );                      /* Font Family Secondary = 'Geist Mono', ui-monospace, SFMono-Regular, monospace */
-	font-size       : var( --fon-siz-bas );                      /* Font Size Base = 11px */
-	gap             : var( --spa-ver-m02 ) var( --spa-hor-m02 ); /* Spacing Vertical Base Minus 2 ~= 8.304px, Spacing Horizontal Base Minus 2 ~= 8.304px */
-	justify-content : flex-end;
-	margin-left     : auto;
-	min-width       : 0;
-
-
-}
-@container appRooDiv ( max-width : 440px ) { /* What: Very Narrow Block Summary Span. Why: On a very narrow app the wrapped summary reads better centered. How: This applies only when the app is 440px wide or less. */
-
-
-	.bloSumSpa { /* What: Centered Block Summary Span. Why: The wrapped lines center under each other. How: This centers its text. */
-
-
-		text-align : center;
-
-
-	}
-
-
-}
-
-
-/* #region donChiSpa */
-
-.donChiSpa { /* What: Done Chip Span. Why: The done count reads green with its icon. How: This lines them up in green. */
-
-
-	align-items : center;
-	color       : var( --suc-mai-col ); /* Success Main Color = oklch( 0.5 0.11 155 ) */
-	display     : inline-flex;
-	gap         : var( --spa-hor-m05 ); /* Spacing Horizontal Base Minus 5 ~= 3.572px */
-
-
-}
-
-.donIcoSvg { /* What: Done Icon SVG. Why: The icon sits small beside the count. How: This sizes it to the small rhythm step. */
-
-
-	height : calc( var( --ver-rhy-m01 ) * 1rem ); /* Vertical Rhythm Base Minus 1 = 11px */
-	width  : calc( var( --ver-rhy-m01 ) * 1rem ); /* Vertical Rhythm Base Minus 1 = 11px */
-
-
-}
-
-/* #endregion donChiSpa */
-
-/* #endregion bloSumSpa */
-
-
-
-/* #region bloResSpa */
-
-.bloResSpa { /* What: Block Rested Span. Why: A picker that rested today says so, and why, at its header's end. How: This stacks the note right-aligned in small uppercase accent mono type. */
-
-
-	align-items    : flex-end;
-	color          : var( --acc-mai-col ); /* Accent Main Color = oklch( 0.5 0.14 250 ) */
-	display        : flex;
-	flex-direction : column;
-	font-family    : var( --fon-fam-sec ); /* Font Family Secondary = 'Geist Mono', ui-monospace, SFMono-Regular, monospace */
-	font-size      : var( --fon-siz-bas ); /* Font Size Base = 11px */
-	gap            : var( --spa-ver-m07 ); /* Spacing Vertical Base Minus 7 ~= 2.035px */
-	letter-spacing : 0.03em;
-	margin-left    : auto;
-	text-transform : uppercase;
-
-
-}
-.bloHeaBut .bloSumSpa,
-.bloHeaDiv .bloResSpa { /* What: Header Summary Column. Why: The summary or rested note takes the header's last column. How: This places it in column 3. */
-
-
-	grid-column : 3;
-
-
-}
-
-
-/* #region resLinSpa */
-
-.resLinSpa { /* What: Rested Line Span. Why: The icon and "Rested" read as one line. How: This lines them up without wrapping. */
-
-
-	align-items : center;
-	display     : inline-flex;
-	gap         : var( --spa-hor-m03 ); /* Spacing Horizontal Base Minus 3 ~= 6.268px */
-	white-space : nowrap;
-
-
-}
-
-.resIcoSvg { /* What: Rested Icon SVG. Why: The icon sits small. How: This sizes it to the base rhythm step. */
-
-
-	height : calc( var( --ver-rhy-bas ) * 1rem ); /* Vertical Rhythm Base ~= 14.572px */
-	width  : calc( var( --ver-rhy-bas ) * 1rem ); /* Vertical Rhythm Base ~= 14.572px */
-
-
-}
-
-/* #endregion resLinSpa */
-
-
-.resConSpa { /* What: Rested Conditional Span. Why: The conditional that rested it sits right-aligned under the line. How: This right-aligns it. */
-
-
-	text-align : right;
-
-
-}
-
-/* #endregion bloResSpa */
-
-/* #endregion bloHeaBut */
+/* #endregion bloHeaDiv */
 
 
 
@@ -1487,6 +1231,286 @@
 }
 
 /* #endregion conAffDiv */
+
+/* #endregion logTabDiv */
+
+/* #endregion logConDiv */
+
+
+
+/* #region logBloDiv */
+
+/* What: Log Block Div Pointer. Why: The picker block is the same kind of divided block as the Conditionals section, whose first block drops its top hairline alike. How: Its rules sit in the logConDiv region, shared with that section's class. */
+
+
+/* #region bloHeaBut */
+
+/* What: Block Header Div Pointer. Why: A rested picker block's static header is the element the Conditionals section's header uses. How: Its rules sit in the bloHeaDiv region of the logConDiv region. */
+
+.bloHeaBut { /* What: Block Header Button. Why: The toggle is a real button that should answer a pointer, a press, and keyboard focus. How: This eases its hover tint, press dim, and focus ring, which its div twin has no use for. */
+
+
+	transition : opacity var( --dur-tra-m02 ) var( --mot-sta-eas ), outline-offset var( --dur-tra-bas ) var( --mot-sta-eas ), outline-width var( --dur-tra-bas ) var( --mot-sta-eas ), background var( --dur-tra-m01 ) var( --mot-sta-eas ); /* Duration Transition Base Minus 2 ~= 89.9ms, Motion Standard Easing = ease, Duration Transition Base ~= 157.8ms, Duration Transition Base Minus 1 ~= 119.2ms */
+
+
+}
+.bloHeaBut:hover { /* What: Hovered Block Header Button. Why: The control should respond to the pointer. How: This shades it with the shared hover tint. */
+
+
+	background : var( --bac-hov-col ); /* Background Hover Color ~= oklch( 0 0 0 ) @ 0.045 opacity */
+
+
+}
+.bloHeaBut:active { /* What: Pressed Block Header Button. Why: A text-styled control presses by dimming. How: This drops it to about 75% strength. */
+
+
+	opacity : var( --cdn-pow-001-rec ); /* Core-Design-Number to the Power of 1 Reciprocal ~= 0.755 */
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Block Header Button. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
+
+
+	.bloHeaBut { /* What: Still Block Header Button. Why: The change should happen at once, the press still applying. How: This turns its transition off. */
+
+
+		transition : none;
+
+
+	}
+
+
+}
+
+
+/* #region bloChvSpa */
+
+.bloChvSpa { /* What: Block Chevron Span. Why: The chevron shows whether the block is open. How: This sets a muted icon in the first column that turns when closed, easing its turn. */
+
+
+	color      : var( --tex-mut-col );                                /* Text Muted Color = oklch( 0.5 0.012 250 ) */
+	display    : inline-flex;
+	transition : transform var( --dur-tra-p01 ) var( --mot-dec-eas ); /* Duration Transition Base Plus 1 ~= 209.1ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */
+
+
+}
+.bloHeaBut .bloChvSpa { /* What: Block Chevron Span In Block Header Button. Why: The chevron takes the first column. How: This places it in column 1. */
+
+
+	grid-column : 1;
+
+
+}
+.bloHeaBut[aria-expanded='false'] .bloChvSpa { /* What: Block Chevron Span In Closed Block Header Button. Why: A closed block points its chevron sideways. How: This turns it back a quarter, keying off the header's aria-expanded. */
+
+
+	transform : rotate( -90deg );
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Block Chevron Span. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
+
+
+	.bloChvSpa { /* What: Still Block Chevron Span. Why: The change should happen at once. How: This turns its transition off. */
+
+
+		transition : none;
+
+
+	}
+
+
+}
+
+.chvIcoSvg { /* What: Chevron Icon SVG. Why: The glyph sits at a fixed size. How: This sizes it to the base rhythm step as a block. */
+
+
+	display : block;
+	height  : calc( var( --ver-rhy-bas ) * 1rem ); /* Vertical Rhythm Base ~= 14.572px */
+	width   : calc( var( --ver-rhy-bas ) * 1rem ); /* Vertical Rhythm Base ~= 14.572px */
+
+
+}
+
+/* #endregion bloChvSpa */
+
+
+
+/* #region namModSpa */
+
+.namModSpa { /* What: Name Mode Span. Why: The picker's name and mode pill sit together. How: This lines them up in a row that can shrink. */
+
+
+	align-items : center;
+	display     : flex;
+	gap         : var( --spa-hor-m02 ); /* Spacing Horizontal Base Minus 2 ~= 8.304px */
+	min-width   : 0;
+
+
+}
+.bloHeaBut .namModSpa,
+.bloHeaDiv .namModSpa { /* What: Name Mode Span In Block Header Button And Div. Why: In the header grid the name block takes the middle column. How: This places it in column 2. */
+
+
+	grid-column : 2;
+	min-width   : 0;
+
+
+}
+.namModSpa .bloNamSpa { /* What: Block Name Span In Name Mode Span. Why: Beside its pill the name takes up to a rhythm step's width. How: This lets it shrink from that basis. */
+
+
+	flex      : 0 1 calc( var( --ver-rhy-p08 ) * 1rem ); /* Vertical Rhythm Base Plus 8 ~= 138.199px */
+	min-width : 0;
+
+
+}
+.namModSpa .picModSpa { /* What: Picker Mode Span In Name Mode Span. Why: Beside a picker's name the pill keeps a fixed width so the names line up. How: This fixes it at a rhythm step, ending in an ellipsis. */
+
+
+	min-width     : 0;
+	overflow      : hidden;
+	text-overflow : ellipsis;
+	width         : calc( var( --ver-rhy-p08 ) * 1rem ); /* Vertical Rhythm Base Plus 8 ~= 138.199px */
+
+
+}
+
+/* #endregion namModSpa */
+
+
+
+/* #region bloSumSpa */
+
+.bloSumSpa { /* What: Block Summary Span. Why: A picker's header ends with its done counts, pushed right. How: This lays them out in a right-aligned wrapping mono row, holding one line at 320px. */
+
+
+	align-items     : center;
+	color           : var( --tex-mut-col );                      /* Text Muted Color = oklch( 0.5 0.012 250 ) */
+	display         : inline-flex;
+	flex-wrap       : wrap;
+	font-family     : var( --fon-fam-sec );                      /* Font Family Secondary = 'Geist Mono', ui-monospace, SFMono-Regular, monospace */
+	font-size       : var( --fon-siz-bas );                      /* Font Size Base = 11px */
+	gap             : var( --spa-ver-m02 ) var( --spa-hor-m02 ); /* Spacing Vertical Base Minus 2 ~= 8.304px, Spacing Horizontal Base Minus 2 ~= 8.304px */
+	justify-content : flex-end;
+	margin-left     : auto;
+	min-width       : 0;
+
+
+}
+@container appRooDiv ( max-width : 440px ) { /* What: Very Narrow Block Summary Span. Why: On a very narrow app the wrapped summary reads better centered. How: This applies only when the app is 440px wide or less. */
+
+
+	.bloSumSpa { /* What: Centered Block Summary Span. Why: The wrapped lines center under each other. How: This centers its text. */
+
+
+		text-align : center;
+
+
+	}
+
+
+}
+
+
+/* #region donChiSpa */
+
+.donChiSpa { /* What: Done Chip Span. Why: The done count reads green with its icon. How: This lines them up in green. */
+
+
+	align-items : center;
+	color       : var( --suc-mai-col ); /* Success Main Color = oklch( 0.5 0.11 155 ) */
+	display     : inline-flex;
+	gap         : var( --spa-hor-m05 ); /* Spacing Horizontal Base Minus 5 ~= 3.572px */
+
+
+}
+
+.donIcoSvg { /* What: Done Icon SVG. Why: The icon sits small beside the count. How: This sizes it to the small rhythm step. */
+
+
+	height : calc( var( --ver-rhy-m01 ) * 1rem ); /* Vertical Rhythm Base Minus 1 = 11px */
+	width  : calc( var( --ver-rhy-m01 ) * 1rem ); /* Vertical Rhythm Base Minus 1 = 11px */
+
+
+}
+
+/* #endregion donChiSpa */
+
+/* #endregion bloSumSpa */
+
+
+
+/* #region bloResSpa */
+
+.bloResSpa { /* What: Block Rested Span. Why: A picker that rested today says so, and why, at its header's end. How: This stacks the note right-aligned in small uppercase accent mono type. */
+
+
+	align-items    : flex-end;
+	color          : var( --acc-mai-col ); /* Accent Main Color = oklch( 0.5 0.14 250 ) */
+	display        : flex;
+	flex-direction : column;
+	font-family    : var( --fon-fam-sec ); /* Font Family Secondary = 'Geist Mono', ui-monospace, SFMono-Regular, monospace */
+	font-size      : var( --fon-siz-bas ); /* Font Size Base = 11px */
+	gap            : var( --spa-ver-m07 ); /* Spacing Vertical Base Minus 7 ~= 2.035px */
+	letter-spacing : 0.03em;
+	margin-left    : auto;
+	text-transform : uppercase;
+
+
+}
+.bloHeaBut .bloSumSpa,
+.bloHeaDiv .bloResSpa { /* What: Header Summary Column. Why: The summary or rested note takes the header's last column. How: This places it in column 3. */
+
+
+	grid-column : 3;
+
+
+}
+
+
+/* #region resLinSpa */
+
+.resLinSpa { /* What: Rested Line Span. Why: The icon and "Rested" read as one line. How: This lines them up without wrapping. */
+
+
+	align-items : center;
+	display     : inline-flex;
+	gap         : var( --spa-hor-m03 ); /* Spacing Horizontal Base Minus 3 ~= 6.268px */
+	white-space : nowrap;
+
+
+}
+
+.resIcoSvg { /* What: Rested Icon SVG. Why: The icon sits small. How: This sizes it to the base rhythm step. */
+
+
+	height : calc( var( --ver-rhy-bas ) * 1rem ); /* Vertical Rhythm Base ~= 14.572px */
+	width  : calc( var( --ver-rhy-bas ) * 1rem ); /* Vertical Rhythm Base ~= 14.572px */
+
+
+}
+
+/* #endregion resLinSpa */
+
+
+.resConSpa { /* What: Rested Conditional Span. Why: The conditional that rested it sits right-aligned under the line. How: This right-aligns it. */
+
+
+	text-align : right;
+
+
+}
+
+/* #endregion bloResSpa */
+
+/* #endregion bloHeaBut */
+
+
+
+/* #region logTabDiv */
+
+/* What: Log Table Div Pointer. Why: An open picker block's table is the element the Conditionals section's table uses, with every row, cell, and column label. How: Its rules sit in the logTabDiv region of the logConDiv region. */
 
 /* #endregion logTabDiv */
 
