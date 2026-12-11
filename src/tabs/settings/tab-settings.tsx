@@ -16,12 +16,12 @@ import { ButBasCom    } from '../../ui/button.tsx';                 // What: But
 import { CarSurCom    } from '../../ui/card-surface.tsx';           // What: Card Surface Component. Why: A section's rows sit inside this shared bordered container. How: This wraps each group of rows in the sections below.
 import { CelPreCom    } from './previews.tsx';                      // What: Celebration Preview Component. Why: The completion-celebration style picker needs a live preview the user can play. How: This is rendered inside the "Completion celebration" card, driven by celStyStr/celTokNum.
 import { ConSupCom    } from './contact-support.tsx';               // What: Contact Support Component. Why: The About section's support form lives in its own file. How: This is rendered once in TabSetCom's About section.
-import { durMilFun    } from '../../utils/rhythm.ts';               // What: Duration Millisecond Function. Why: Exit timers must end with the animation they wait on. How: This returns a duration step's length in milliseconds.
 import { firTarFun    } from '../../ui/focus-handoff.ts';           // What: First Target Function. Why: A removed storage button must name the row's other button, then its label, as one lookup. How: This is called in the storage button focus effect.
 import { HelButCom    } from '../../help/button.tsx';               // What: Help Button Component. Why: This tab needs its own toggle for entering/exiting help mode, like every other tab. How: This is rendered in the header, toggling helModBoo.
 import { HelOveCom    } from '../../help/mode.tsx';                 // What: Help Overlay Component. Why: Help mode needs its own dimmed overlay plus tooltips layered above this tab's real content. How: This is rendered once, driven by helModBoo and SET_HEL_ARR.
 import { HolEdiCom    } from './holiday-editor.tsx';                // What: Holiday Editor Component. Why: The Holidays section's own editable list lives in its own file. How: This is rendered once in TabSetCom's Holidays section.
 import { InfTipCom    } from '../../ui/info-tip.tsx';               // What: Info Tip Component. Why: A disabled "Export"/"Reset" button still needs to explain why it is disabled. How: This wraps those buttons, given a label prop with the explanation.
+import { leaCloFun    } from '../../ui/leave-close.ts';             // What: Leave Close Function. Why: Closing the reset and import confirmations plays their leave animation, unless reduced motion applies. How: This is called with a finish function and a start-leaving function.
 import { LegModCom    } from './legal-docs.tsx';                    // What: Legal Modal Component. Why: The Legal section's "View" buttons need somewhere to actually show the Privacy Policy/Terms of Service text. How: This is rendered once, driven by legDocStr, and closed by clearing that state back to null.
 import { NOT_NAM_OBJ  } from '../../platform/notify.ts';            // What: Notification Namespace Object. Why: The Daily Generator's notify-me row needs to read/request the browser's notification permission. How: This is called through its own methods, such as perCheFun().
 import { ONB_SPI_ARR  } from '../../state/onboarding-seed-data.ts'; // What: Onboarding Sample-Picker-Identifiers Array. Why: Replaying the welcome tour needs to tell a real, established account apart from one still holding only seeded sample pickers. How: This is checked against staAppObj.pickers to decide whether to self-heal stale onboarding flags before the tour starts.
@@ -1215,22 +1215,15 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 
-		if ( redMotFun() ) { setConResBoo( false ); return; } // What: Reduced Motion Guard. Why: A user who prefers reduced motion should see the confirm pair close immediately, not play a leave animation. How: This closes the confirm immediately and bails out whenever redMotFun() reports true.
+		leaCloFun( () => { // What: Leave Close Call. Why: Backing out of the reset confirmation plays its leave animation, unless reduced motion applies. How: This passes leaCloFun a finish function that closes the confirm and clears the leaving flag, and a start function that flags it leaving.
 
 
-
-		setResLeaBoo( true ); // What: Reset Leaving Flag Set. Why: This is what actually triggers the leave animation's own CSS class. How: This flags resLeaBoo true.
-
-
-		setTimeout( () => { // What: Delayed Close Call. Why: The confirm pair must not actually unmount until its own leave animation has had time to play. How: This waits out the exit's base duration step, then closes the confirm and clears the leaving flag together.
-
-
-			setConResBoo( false ); // What: Confirm Close. Why: The leave animation has finished, so the confirm pair can unmount. How: This flips conResBoo back to false.
+			setConResBoo( false ); // What: Confirm Close. Why: The leave animation has finished, or reduced motion skipped it, so the confirm pair can unmount. How: This flips conResBoo back to false.
 
 			setResLeaBoo( false ); // What: Reset Leaving Clear. Why: The confirm pair is gone, so nothing is leaving anymore. How: This flips resLeaBoo back to false.
 
 
-		}, durMilFun( 'bas' ) ); // What: Leave Animation Delay. Why: The confirm pair must finish leaving before it unmounts. How: This waits the same base duration step its leaving keyframes play over. // Duration Base ~= 157.8ms
+		}, () => setResLeaBoo( true ) ); // What: Reset Leaving Flag Set. Why: This is what actually triggers the leave animation's own CSS class. How: This flags resLeaBoo true.
 
 
 	};
@@ -1513,34 +1506,15 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 
-		if ( redMotFun() ) { // What: Reduced Motion Guard. Why: A user who prefers reduced motion should see the confirm pair close immediately, not play a leave animation. How: This closes the confirm immediately and bails out whenever redMotFun() reports true.
+		leaCloFun( () => { // What: Leave Close Call. Why: Backing out of or completing the import confirmation plays its leave animation, unless reduced motion applies. How: This passes leaCloFun a finish function that clears the pending import and the leaving flag, and a start function that flags it leaving.
 
 
-			setPenImpObj( null ); // What: Pending Import Clear. Why: The confirm pair should close immediately under reduced motion. How: This clears penImpObj back to null.
-
-			setImpLeaBoo( false ); // What: Import Leaving Clear. Why: Nothing is animating out, so no leave flag should linger. How: This flips impLeaBoo back to false.
-
-
-
-			return; // What: Reduced Motion Return. Why: The leave animation below must not also run. How: This exits cloImpFun early.
-
-
-		}
-
-
-
-		setImpLeaBoo( true ); // What: Import Leaving Flag Set. Why: This is what actually triggers the leave animation's own CSS class. How: This flags impLeaBoo true.
-
-
-		setTimeout( () => { // What: Delayed Close Call. Why: The confirm pair must not actually unmount until its own leave animation has had time to play. How: This waits out the exit's base duration step, then clears the pending import and the leaving flag together.
-
-
-			setPenImpObj( null ); // What: Pending Import Clear. Why: The leave animation has finished, so the confirm pair can unmount. How: This clears penImpObj back to null.
+			setPenImpObj( null ); // What: Pending Import Clear. Why: The leave animation has finished, or reduced motion skipped it, so the confirm pair can unmount. How: This clears penImpObj back to null.
 
 			setImpLeaBoo( false ); // What: Import Leaving Clear. Why: The confirm pair is gone, so nothing is leaving anymore. How: This flips impLeaBoo back to false.
 
 
-		}, durMilFun( 'bas' ) ); // What: Leave Animation Delay. Why: The confirm pair must finish leaving before it unmounts. How: This waits the same base duration step its leaving keyframes play over. // Duration Base ~= 157.8ms
+		}, () => setImpLeaBoo( true ) ); // What: Import Leaving Flag Set. Why: This is what actually triggers the leave animation's own CSS class. How: This flags impLeaBoo true.
 
 
 	};

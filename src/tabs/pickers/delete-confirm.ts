@@ -6,8 +6,7 @@
 import React from 'react'; // What: React. Why: The confirm state is held in React state so the pool rows re-render as it changes. How: This is used directly (React.useState).
 
 
-import { durMilFun } from '../../utils/rhythm.ts'; // What: Duration Millisecond Function. Why: The clear timer must end with the leaving animation it waits on. How: This returns a duration step's length in milliseconds.
-import { redMotFun } from '../../utils/motion.ts'; // What: Reduced Motion Function. Why: The leaving animation is skipped for a user who prefers reduced motion. How: This is checked before staging it.
+import { leaCloFun } from '../../ui/leave-close.ts'; // What: Leave Close Function. Why: Cancelling a delete closes its confirm with the shared leave animation handling. How: This is called with a finish function and a start-leaving function.
 
 // #endregion Imports
 
@@ -95,22 +94,15 @@ function useDelConFun () : { canConFun : () => void, conDelStr : string | null, 
 	const canConFun = () => { // What: Cancel Confirm Function. Why: Cancelling a pending delete needs to play the row's leaving animation, unless reduced motion applies. How: This either clears conDelStr immediately, or stages conLeaStr for the base duration step first.
 
 
-		if ( redMotFun() ) { setConDelStr( null ); return; } // What: Reduced Motion Guard. Why: A user who prefers reduced motion shouldn't wait through a skipped animation. How: This clears the confirm state immediately and returns.
+		leaCloFun( () => { // What: Leave Close Call. Why: Cancelling a pending delete plays the row's leaving animation, unless reduced motion applies. How: This passes leaCloFun a finish function that clears both IDs, and a start function that copies the current conDelStr into conLeaStr.
 
 
-
-		setConLeaStr( conDelStr ); // What: Leaving Stage Call. Why: The confirm row needs to actually play its own out-animation now. How: This copies the current conDelStr into conLeaStr.
-
-
-		setTimeout( () => { // What: Delayed Clear Call. Why: The confirm row must not fully disappear until its own out-animation has had time to actually play. How: This clears both conLeaStr and conDelStr once the exit's base duration step has passed.
-
-
-			setConLeaStr( null ); // What: Leaving Clear Call. Why: The confirm row has finished its exit animation. How: This resets conLeaStr to null.
+			setConLeaStr( null ); // What: Leaving Clear Call. Why: The confirm row has finished its exit animation, or reduced motion skipped it. How: This resets conLeaStr to null.
 
 			setConDelStr( null ); // What: Confirm Clear Call. Why: No row stays in its delete-confirm state. How: This resets conDelStr to null.
 
 
-		}, durMilFun( 'bas' ) ); // What: Leaving Animation Delay. Why: The confirm row must finish leaving before it clears. How: This waits the same base duration step its leaving keyframes play over. // Duration Base ~= 157.8ms
+		}, () => setConLeaStr( conDelStr ) ); // What: Leaving Stage Call. Why: The confirm row needs to actually play its own out-animation now. How: This copies the current conDelStr into conLeaStr.
 
 
 	};
