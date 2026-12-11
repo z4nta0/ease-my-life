@@ -171,7 +171,7 @@ function forRunFun ( runTimStr : string ) : string {
 
 // #region Components
 
-type IocProTyp = { labTexStr : string, steTexEle : React.ReactNode, warTexEle : React.ReactNode }; // What: Install-Row-Component Props Type. Why: Each install note names itself, its steps, and its warning. How: This types InsRowCom's props.
+type IocProTyp = { labTexStr : string, steTexEle : React.ReactNode, warTexEle? : React.ReactNode }; // What: Install-Row-Component Props Type. Why: Each install note names itself and its steps, and may add a warning. How: This types InsRowCom's props.
 
 // #region InsRowCom
 
@@ -179,15 +179,17 @@ type IocProTyp = { labTexStr : string, steTexEle : React.ReactNode, warTexEle : 
  * InsRowCom = Install Row Component
  *
  * @summary
- * Renders one platform's install note in the tab's info-row shape, minus
- * any action: its name, the steps to install the app, and a warning about
- * data the install doesn't carry over.
+ * Renders one install note in the tab's info-row shape, minus any action:
+ * its name, its text (the steps to install the app, or why they aren't
+ * shown), and, where it takes one, a warning about data the install doesn't
+ * carry over.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
  * @param props.labTexStr - Label Text String: The note's own name.
- * @param props.steTexEle - Steps Text Element: The install steps.
- * @param props.warTexEle - Warning Text Element: The data-migration warning.
+ * @param props.steTexEle - Steps Text Element: The note's text.
+ * @param props.warTexEle - Warning Text Element: The data-migration
+ *                          warning, left out of a note that has none.
  *
  * @returns The install note row.
  *
@@ -211,14 +213,20 @@ function InsRowCom ( { labTexStr, steTexEle, warTexEle } : IocProTyp ) : React.J
 		>{ /* What: Install Row Div Element. Why: A platform-specific note needs the same info-row shape as every other row here, minus any action. How: This wraps just the info block. Its note modifier sets the note text as prose. Its data-element-name-hook is read by the tours and help mode. */ }
 
 
-			<div className={ cssModObj.setInfDiv }>{ /* What: Settings Info Div Element. Why: The note's own name and its 2 explanatory paragraphs need their own grouping. How: This wraps the name span and both sub spans. */ }
+			<div className={ cssModObj.setInfDiv }>{ /* What: Settings Info Div Element. Why: The note's own name and its explanatory paragraphs need their own grouping. How: This wraps the name span, the text span, and the warning span when there is one. */ }
 
 
 				<span className={ cssModObj.setNamSpa }>{ labTexStr }</span>{ /* What: Settings Name Span Element. Why: Each row names itself with this span. How: This renders labTexStr. */ }
 
-				<span className={ cssModObj.setSubSpa }>{ steTexEle }</span>{ /* What: Settings Sub Span Element. Why: The note first says how to install the app. How: This renders steTexEle. */ }
+				<span className={ cssModObj.setSubSpa }>{ steTexEle }</span>{ /* What: Settings Sub Span Element. Why: The note first says how to install the app, or why it can't. How: This renders steTexEle. */ }
 
-				<span className={ cssModObj.setSubSpa }>{ warTexEle }</span>{ /* What: Settings Sub Span Element. Why: The note warns that installing doesn't carry existing data over. How: This renders warTexEle. */ }
+				{ warTexEle && ( // What: Warning Check. Why: Only the iOS and macOS notes warn that installing doesn't carry existing data over. How: This renders the warning span only while warTexEle is given.
+
+
+					<span className={ cssModObj.setSubSpa }>{ warTexEle }</span> // What: Settings Sub Span Element. Why: The note warns that installing doesn't carry existing data over. How: This renders warTexEle.
+
+
+				) }
 
 
 			</div>
@@ -2467,25 +2475,10 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 							{ insStaStr === 'installed' && ( // What: Already Installed Note Check. Why: A user viewing this in a plain browser tab, while an installed copy already exists, should be pointed at that installed copy instead. How: This renders the note only while insStaStr is 'installed'.
 
 
-								<div
-									className={` ${ cssModObj.insRowDiv }   ${ cssModObj.insRowDivNote } `}
-
-									data-element-name-hook='insRowDiv'
-								>{ /* What: Install Row Div Element. Why: This platform-specific note needs the same info-row shape as every other row here, minus any action. How: This wraps just the info block, with no action beside it. Its note modifier sets the note text as prose. Its data-element-name-hook is read by the tours and help mode. */ }
-
-
-									<div className={ cssModObj.setInfDiv }>{ /* What: Settings Info Div Element. Why: The note's own name and explanation need their own grouping. How: This wraps the name span and the description span. */ }
-
-
-										<span className={ cssModObj.setNamSpa }>Already installed on this device</span>{ /* What: Settings Name Span Element. Why: Each row names itself with this span. How: This renders the fixed label "Already installed on this device". */ }
-
-										<span className={ cssModObj.setSubSpa }>You’re viewing Ease My Life in a browser tab. Open the installed app from your home screen or app list instead. It’s the same data, and the installed copy is the one protected from browser cleanup.</span>{ /* What: Settings Sub Span Element. Why: The user needs a clear, actionable explanation of why they are seeing this note. How: This renders the fixed explanatory copy. */ }
-
-
-									</div>
-
-
-								</div>
+								<InsRowCom
+									labTexStr='Already installed on this device'
+									steTexEle={ <>You’re viewing Ease My Life in a browser tab. Open the installed app from your home screen or app list instead. It’s the same data, and the installed copy is the one protected from browser cleanup.</> }
+								/> // What: Install Row Component. Why: This note needs the same info-row shape as every other row here, minus any action. How: This renders the note's name and its text, with no warning.
 
 
 							) }
@@ -2494,25 +2487,10 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 							{ shoUnsBoo && ( // What: Unsupported Note Check. Why: A browser with no install prompt and no iOS/macOS-specific instructions still deserves guidance. How: This renders the note only while all 3 conditions hold.
 
 
-								<div
-									className={` ${ cssModObj.insRowDiv }   ${ cssModObj.insRowDivNote } `}
-
-									data-element-name-hook='insRowDiv'
-								>{ /* What: Install Row Div Element. Why: This platform-specific note needs the same info-row shape as every other row here, minus any action. How: This wraps just the info block, with no action beside it. Its note modifier sets the note text as prose. Its data-element-name-hook is read by the tours and help mode. */ }
-
-
-									<div className={ cssModObj.setInfDiv }>{ /* What: Settings Info Div Element. Why: The note's own name and explanation need their own grouping. How: This wraps the name span and the description span. */ }
-
-
-										<span className={ cssModObj.setNamSpa }>Installing from this page isn’t available here</span>{ /* What: Settings Name Span Element. Why: Each row names itself with this span. How: This renders the fixed label "Installing from this page isn't available here". */ }
-
-										<span className={ cssModObj.setSubSpa }>Some browsers offer <strong>Install app</strong> or <strong>Add to Home screen</strong> in their own menu, so it’s worth a look. Others can’t install web apps at all. There you’d need a Chromium-based browser such as Chrome or Edge. Either way you can keep using Ease My Life right here. Just use the <strong>Protect Data</strong> control above to make this browser far less likely to clear it.</span>{ /* What: Settings Sub Span Element. Why: The user needs a clear explanation of why no install option is showing, plus the next-best alternative. How: This renders the fixed explanatory copy. */ }
-
-
-									</div>
-
-
-								</div>
+								<InsRowCom
+									labTexStr='Installing from this page isn’t available here'
+									steTexEle={ <>Some browsers offer <strong>Install app</strong> or <strong>Add to Home screen</strong> in their own menu, so it’s worth a look. Others can’t install web apps at all. There you’d need a Chromium-based browser such as Chrome or Edge. Either way you can keep using Ease My Life right here. Just use the <strong>Protect Data</strong> control above to make this browser far less likely to clear it.</> }
+								/> // What: Install Row Component. Why: This note needs the same info-row shape as every other row here, minus any action. How: This renders the note's name and its text, with no warning.
 
 
 							) }
