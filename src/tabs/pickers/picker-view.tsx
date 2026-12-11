@@ -234,6 +234,53 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 
 
+	// #region addPicEntFun
+
+	/**
+	 * addPicEntFun = Add Pick Entry Function
+	 *
+	 * @summary
+	 * Lands a pick as a real Today entry through addEntFun, staging the
+	 * pick's pending drift, weight, and pick-count change exactly like a
+	 * natural pick. Both a pool row's own send and the settled pick's "Send
+	 * to Today" commit through it.
+	 *
+	 * @author z4nta0 <https://github.com/z4nta0>
+	 *
+	 * @param entResObj   - Entry Result Object: {@link PicResTyp}
+	 * @param pickIdeStr  - Pick Identifier String: The ID of the picked item.
+	 *
+	 * @returns This function does not return anything.
+	 *
+	 * @example
+	 * ```ts
+	 * addPicEntFun(entResObj, pickIdeStr) // => void
+	 * ```
+	 *
+	*/
+
+	const addPicEntFun = ( entResObj : PicResTyp, pickIdeStr : string ) => { // What: Add Pick Entry Function. Why: A forced send and a settled pick both stage the same entry, and one writer keeps them identical. How: This calls actions.addEntFun with the pick's staged updates and the picker's own patch.
+
+
+		actStoObj.addEntFun( picDatObj.id, pickIdeStr, { // What: Add Today Entry Call. Why: This is the actual commit that lands the pick as a real Today entry. How: This passes every computed update alongside the picked item's own ID.
+
+
+			bumpPick    : true,                // What: Bump Pick. Why: A send from this view still counts as a pick. How: This is always true here.
+			depletedEnd : entResObj.depBoo,    // What: Depleted End. Why: An ease-down pick can empty the pool. How: This passes entResObj.depBoo.
+			pickedId    : pickIdeStr,          // What: Picked ID. Why: The entry records which item was chosen. How: This passes the picked item's ID.
+			pickerPatch : entResObj.patObj,    // What: Picker Patch. Why: Some modes also stage picker-level changes. How: This passes entResObj.patObj.
+			updates     : entResObj.updArr     // What: Updates. Why: The pick's item mutations are staged, not applied yet. How: This passes entResObj.updArr.
+
+
+		} );
+
+
+	};
+
+	// #endregion addPicEntFun
+
+
+
 	// #region senIteFun
 
 	/**
@@ -271,17 +318,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 
 
-		actStoObj.addEntFun( picDatObj.id, senResObj.picObj.id, { // What: Add Today Entry Call. Why: This is the actual commit that lands the forced pick as a real Today entry, staged exactly like a natural pick. How: This passes through every computed update alongside the forced pick's own ID.
-
-
-			bumpPick    : true,                // What: Bump Pick. Why: A manual send still counts as a pick. How: This is always true here.
-			depletedEnd : senResObj.depBoo,    // What: Depleted End. Why: An ease-down pick can empty the pool. How: This passes senResObj.depBoo.
-			pickedId    : senResObj.picObj.id, // What: Picked ID. Why: The entry records which item was chosen. How: This passes the picked item's ID.
-			pickerPatch : senResObj.patObj,    // What: Picker Patch. Why: Some modes also stage picker-level changes. How: This passes senResObj.patObj.
-			updates     : senResObj.updArr     // What: Updates. Why: The pick's item mutations are staged, not applied yet. How: This passes senResObj.updArr.
-
-
-		} );
+		addPicEntFun( senResObj, senResObj.picObj.id ); // What: Add Today Entry Call. Why: This is the actual commit that lands the forced pick as a real Today entry, staged exactly like a natural pick. How: This passes the forced pick's result and its own ID to addPicEntFun.
 
 		setSenIdeStr( iteIdeStr ); // What: Sent Row Flag Call. Why: The exact row just sent needs its own brief confirmation state. How: This writes iteIdeStr into senIdeStr.
 
@@ -616,6 +653,62 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 	// #region Pick Run Actions
 
+	// #region calPicFun
+
+	/**
+	 * calPicFun = Calculate Pick Function
+	 *
+	 * @summary
+	 * Asks the pick engine for a forced-new pick that skips items already on
+	 * Today. When nothing is pickable it stores the empty result and moves the
+	 * stage to its empty phase itself, returning null; otherwise it returns
+	 * the result and leaves the staging to the caller. Nothing is written to
+	 * the store.
+	 *
+	 * @author z4nta0 <https://github.com/z4nta0>
+	 *
+	 * @param void - This function takes no parameters.
+	 *
+	 * @returns The pick result, or null when nothing was pickable.
+	 *
+	 * @example
+	 * ```ts
+	 * calPicFun() // => PicResTyp | null
+	 * ```
+	 *
+	*/
+
+	const calPicFun = () : PicResTyp | null => { // What: Calculate Pick Function. Why: The "Pick One" button and the tour's redo effect run the same forced-new pick and show the same empty state for a drained pool. How: This calls PIC_NAM_OBJ.picIteFun with forNewBoo and the current Today-excluded IDs, then stores the empty result and sets the 'empty' phase when no item was picked. // What: Force New Note. Why: This is a manual "pick/roll again" action, so for ease-down it should offer a real choice, not just re-confirm whatever item is already active; abandoning it recharges it, same as re-roll. How: forNewBoo is passed to PIC_NAM_OBJ.picIteFun in this call.
+
+
+		const calResObj = PIC_NAM_OBJ.picIteFun( picDatObj, staAppObj.items, { excIdeSet : todIdeSet, forNewBoo : true } ); // What: Calculate Result Object. Why: This is the actual computed outcome the caller renders from. How: This calls the shared picking engine with this picker's own current pool.
+
+
+		if ( !calResObj.picObj ) { // What: Nothing Picked Guard. Why: An exhausted or empty pool has nothing left to cycle through. How: This stores the empty result and switches straight to the 'empty' stage, skipping the cycle animation entirely.
+
+
+			setPicResObj( calResObj ); // What: Result Store Call. Why: The stage needs the empty result to show its own message. How: This writes calResObj into picResObj.
+
+			setRunPhaStr( 'empty' ); // What: Empty Phase Call. Why: The stage switches to its nothing-to-pick state. How: This writes 'empty' into runPhaStr.
+
+
+
+			return null; // What: Empty Return. Why: There is nothing to cycle through. How: This tells the caller to skip its staging.
+
+
+		}
+
+
+
+		return calResObj; // What: Result Return. Why: The caller stages and renders this pick. How: This hands back the engine's result.
+
+
+	};
+
+	// #endregion calPicFun
+
+
+
 	// #region runPicFun
 
 	/**
@@ -649,23 +742,11 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 		// #region Pick Computation
 
-		const iteSnaArr = staAppObj.items;                                                                            // What: Item Snapshot Array. Why: The pick engine needs a stable snapshot of items to compute against. How: This is just staAppObj.items, captured under a clearer local name for the call below.
-		const runResObj = PIC_NAM_OBJ.picIteFun( picDatObj, iteSnaArr, { excIdeSet : todIdeSet, forNewBoo : true } ); // What: Run Result Object. Why: This is the actual computed outcome the rest of this function and the stage below render from. How: This calls the shared picking engine with this picker's own current pool. // What: Force New Note. Why: This button is a manual "pick/roll again" action, so for ease-down it should offer a real choice, not just re-confirm whatever item is already active; abandoning it recharges it, same as re-roll. How: forNewBoo is passed to PIC_NAM_OBJ.picIteFun in this call.
-
-
-		if ( !runResObj.picObj ) { // What: Nothing Picked Guard. Why: An exhausted or empty pool has nothing left to cycle through. How: This stores the empty result and switches straight to the 'empty' stage, skipping the cycle animation entirely.
-
-
-			setPicResObj( runResObj ); // What: Result Store Call. Why: The stage needs the empty result to show its own message. How: This writes runResObj into picResObj.
-
-			setRunPhaStr( 'empty' ); // What: Empty Phase Call. Why: The stage switches to its nothing-to-pick state. How: This writes 'empty' into runPhaStr.
+		const runResObj = calPicFun(); // What: Run Result Object. Why: This is the actual computed outcome the rest of this function and the stage below render from. How: This calls calPicFun, which shows the empty state itself and returns null for an empty pool.
 
 
 
-			return; // What: Early Return. Why: There is nothing to cycle through. How: This skips the running-phase setup below.
-
-
-		}
+		if ( !runResObj ) return; // What: Nothing Picked Guard. Why: An exhausted or empty pool has nothing left to cycle through, and calPicFun has already switched to the 'empty' stage. How: This bails out before the running-phase setup below.
 
 		// #endregion Pick Computation
 
@@ -747,22 +828,11 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 		// #region Redo Pick Computation
 
-		const runResObj = PIC_NAM_OBJ.picIteFun( picDatObj, staAppObj.items, { excIdeSet : todIdeSet, forNewBoo : true } ); // What: Run Result Object. Why: The revisited step still needs a real, current pick result to show. How: This calls the shared picking engine exactly like runPicFun does.
-
-
-		if ( !runResObj.picObj ) { // What: Nothing Picked Guard. Why: An exhausted or empty pool still has nothing to synthesize a 'done' result from. How: This stores the empty result and switches to the 'empty' stage instead.
-
-
-			setPicResObj( runResObj ); // What: Result Store Call. Why: The stage needs the empty result to show its own message. How: This writes runResObj into picResObj.
-
-			setRunPhaStr( 'empty' ); // What: Empty Phase Call. Why: The stage switches to its nothing-to-pick state. How: This writes 'empty' into runPhaStr.
+		const runResObj = calPicFun(); // What: Run Result Object. Why: The revisited step still needs a real, current pick result to show. How: This calls calPicFun exactly like runPicFun does.
 
 
 
-			return; // What: Early Return. Why: There is nothing to cycle through. How: This skips the running-phase setup below.
-
-
-		}
+		if ( !runResObj ) return; // What: Nothing Picked Guard. Why: An exhausted or empty pool still has nothing to synthesize a 'done' result from, and calPicFun has already switched to the 'empty' stage. How: This bails out before the done-state staging below.
 
 		// #endregion Redo Pick Computation
 
@@ -822,17 +892,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 
 
-		if ( !intSenBoo ) actStoObj.addEntFun( picDatObj.id, picResObj.picObj.id, { // What: Real Commit Guard. Why: The Pickers page tour's own "Add to Todo List" step wants the "Sent!" animation to play without a real entry landing on Today, see intSenBoo's own comment above. How: This skips the real store commit only during that exact tour step, otherwise landing the settled pick as a real Today entry.
-
-
-			bumpPick    : true,                // What: Bump Pick. Why: A run from this view counts as a pick. How: This is always true here.
-			depletedEnd : picResObj.depBoo,    // What: Depleted End. Why: An ease-down pick can empty the pool. How: This passes picResObj.depBoo.
-			pickedId    : picResObj.picObj.id, // What: Picked ID. Why: The entry records which item was chosen. How: This passes the picked item's ID.
-			pickerPatch : picResObj.patObj,    // What: Picker Patch. Why: Some modes also stage picker-level changes. How: This passes picResObj.patObj.
-			updates     : picResObj.updArr     // What: Updates. Why: The pick's item mutations are staged, not applied yet. How: This passes picResObj.updArr.
-
-
-		} );
+		if ( !intSenBoo ) addPicEntFun( picResObj, picResObj.picObj.id ); // What: Real Commit Guard. Why: The Pickers page tour's own "Add to Todo List" step wants the "Sent!" animation to play without a real entry landing on Today, see intSenBoo's own comment above. How: This skips the real store commit only during that exact tour step, otherwise landing the settled pick as a real Today entry.
 
 
 
