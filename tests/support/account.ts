@@ -27,7 +27,7 @@ import type { StaAppTyp } from '../../src/core/data-model.ts'; // What: State Ap
  * their npm scripts start around them. The emulator's admin API creates an
  * account and gives it the paid claim, standing in for the payment webhook,
  * and reads back each emailed sign-in link, which a device then opens the
- * way a person would. It also holds the day their new-day flows start on.
+ * way a person would.
  *
  * Sections:
  *  - Constants
