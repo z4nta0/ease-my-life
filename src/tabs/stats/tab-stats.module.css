@@ -944,6 +944,9 @@
 
 }
 
+
+/* #region legIteIte */
+
 .legIteIte { /* What: Legend Item Item. Why: Each row pairs a swatch and label with the count and share, divided from the next. How: This lines them up in a row under a hairline. */
 
 
@@ -1007,6 +1010,8 @@
 
 
 }
+
+/* #endregion legIteIte */
 
 /* #endregion breLegUno */
 
@@ -1442,6 +1447,9 @@
 
 }
 
+
+/* #region detIteIte */
+
 .detIteIte { /* What: Detail Item Item. Why: Each item pairs its name with its done mark, divided from the next. How: This spreads them across a baseline row under a faint hairline. */
 
 
@@ -1494,6 +1502,8 @@
 
 
 }
+
+/* #endregion detIteIte */
 
 /* #endregion detLisUno */
 
@@ -1549,6 +1559,8 @@
 
 }
 
+/* #region sumStaSpa */
+
 .sumStaSpa { /* What: Summary Stat Span. Why: Each stat is a number with a label. How: This sets the label muted. */
 
 
@@ -1570,6 +1582,8 @@
 
 
 }
+
+/* #endregion sumStaSpa */
 
 /* #endregion sumNumDiv */
 
@@ -1614,6 +1628,8 @@
 
 }
 
+/* #region sumNamSpa */
+
 .sumNamSpa { /* What: Summary Name Span. Why: The name and its tag share the row's left. How: This lines them up in a centered row that can shrink. */
 
 
@@ -1625,6 +1641,46 @@
 
 
 }
+
+.staTagSpa { /* What: Stats Tag Span. Why: A status like "inactive" reads as a small outlined chip. How: This draws a small uppercase mono pill that never shrinks. */
+
+
+	align-items    : center;
+	border         : var( --bor-wid-sma ) solid var( --bor-mai-col ); /* Border Width Small ~= 0.499px, Border Main Color = oklch( 0.91 0.005 240 ) */
+	border-radius  : 999px;
+	color          : var( --tex-mut-col );                            /* Text Muted Color = oklch( 0.5 0.012 250 ) */
+	display        : inline-flex;
+	flex           : 0 0 auto;
+	font-family    : var( --fon-fam-sec );                            /* Font Family Secondary = 'Geist Mono', ui-monospace, SFMono-Regular, monospace */
+	font-size      : var( --fon-siz-bas );                            /* Font Size Base = 11px */
+	height         : calc( var( --ver-rhy-p01 ) * 1rem );             /* Vertical Rhythm Base Plus 1 ~= 19.304px */
+	letter-spacing : 0.04em;
+	padding        : 0 var( --spa-hor-m03 );                          /* Spacing Horizontal Base Minus 3 ~= 6.268px */
+	text-transform : uppercase;
+
+
+}
+.staTagSpa--was { /* What: Stats Tag Span Was. Why: An item that returned but hasn't been picked since reads in the accent rather than muted. How: This tints the chip in the accent. */
+
+
+	background   : var( --acc-tin-col );                                                /* Accent Tint Color = oklch( 0.95 0.025 250 ) */
+	border-color : oklch( from var( --acc-mai-col ) l c h / var( --cdn-pow-003-rec ) ); /* Accent Main Color = oklch( 0.5 0.14 250 ), Core-Design-Number to the Power of 3 Reciprocal ~= 0.430 */
+	color        : var( --acc-mai-col );                                                /* Accent Main Color = oklch( 0.5 0.14 250 ) */
+
+
+}
+.staTagSpa--deleted { /* What: Stats Tag Span Deleted. Why: A deleted item's tag warns in a warm danger tint. How: This tints the chip red. */
+
+
+	background   : oklch( from var( --err-mai-col ) l c h / var( --cdn-pow-009-rec ) ); /* Error Main Color = oklch( 0.55 0.17 25 ), Core-Design-Number to the Power of 9 Reciprocal ~= 0.080 */
+	border-color : oklch( from var( --err-mai-col ) l c h / var( --cdn-pow-003-rec ) ); /* Error Main Color = oklch( 0.55 0.17 25 ), Core-Design-Number to the Power of 3 Reciprocal ~= 0.430 */
+	color        : var( --err-mai-col );                                                /* Error Main Color = oklch( 0.55 0.17 25 ) */
+
+
+}
+
+/* #endregion sumNamSpa */
+
 
 
 /* #region sumMetSpa */
@@ -1903,6 +1959,9 @@
 /* #endregion breMetDiv */
 
 
+
+/* #region ranNotPar */
+
 .ranNotPar { /* What: Rank Note Paragraph. Why: A note explains what the showing metric counts. How: This sets small muted text under the pills. */
 
 
@@ -1967,6 +2026,8 @@
 
 
 }
+
+/* #endregion ranNotPar */
 
 
 
@@ -2089,6 +2150,10 @@
 
 }
 
+
+
+/* #region ranNamSpa */
+
 .ranLisUno--breakdown .ranNamSpa,
 .ranLisUno--wide .ranNamSpa { /* What: Rank Name Span In Rank List Unordered Breakdown And Wide. Why: A breakdown row stacks its name line over its meta. How: This stacks them in a shrinkable column. */
 
@@ -2108,6 +2173,10 @@
 
 
 }
+
+
+/* #region namRowSpa */
+
 .ranLisUno--breakdown .namRowSpa { /* What: Name Row Span In Rank List Unordered Breakdown. Why: The name and its tag share a line. How: This lines them up on a baseline row that can shrink. */
 
 
@@ -2129,6 +2198,11 @@
 
 }
 
+/* What: Stats Tag Span Pointer. Why: The deleted tag beside an item name draws the same outlined chip as the summary rows. How: Its rule is written once, in the sumNamSpa region above. */
+
+/* #endregion namRowSpa */
+
+
 .ranMetSpa { /* What: Rank Meta Span. Why: A target or suffix reads as quiet mono under the name. How: This sets small faded mono. */
 
 
@@ -2140,53 +2214,11 @@
 
 }
 
-.staTagSpa { /* What: Stats Tag Span. Why: A status like "inactive" reads as a small outlined chip. How: This draws a small uppercase mono pill that never shrinks. */
+/* #endregion ranNamSpa */
 
 
-	align-items    : center;
-	border         : var( --bor-wid-sma ) solid var( --bor-mai-col ); /* Border Width Small ~= 0.499px, Border Main Color = oklch( 0.91 0.005 240 ) */
-	border-radius  : 999px;
-	color          : var( --tex-mut-col );                            /* Text Muted Color = oklch( 0.5 0.012 250 ) */
-	display        : inline-flex;
-	flex           : 0 0 auto;
-	font-family    : var( --fon-fam-sec );                            /* Font Family Secondary = 'Geist Mono', ui-monospace, SFMono-Regular, monospace */
-	font-size      : var( --fon-siz-bas );                            /* Font Size Base = 11px */
-	height         : calc( var( --ver-rhy-p01 ) * 1rem );             /* Vertical Rhythm Base Plus 1 ~= 19.304px */
-	letter-spacing : 0.04em;
-	padding        : 0 var( --spa-hor-m03 );                          /* Spacing Horizontal Base Minus 3 ~= 6.268px */
-	text-transform : uppercase;
 
-
-}
-.staTagSpa--was { /* What: Stats Tag Span Was. Why: An item that returned but hasn't been picked since reads in the accent rather than muted. How: This tints the chip in the accent. */
-
-
-	background   : var( --acc-tin-col );                                                /* Accent Tint Color = oklch( 0.95 0.025 250 ) */
-	border-color : oklch( from var( --acc-mai-col ) l c h / var( --cdn-pow-003-rec ) ); /* Accent Main Color = oklch( 0.5 0.14 250 ), Core-Design-Number to the Power of 3 Reciprocal ~= 0.430 */
-	color        : var( --acc-mai-col );                                                /* Accent Main Color = oklch( 0.5 0.14 250 ) */
-
-
-}
-.staTagSpa--deleted { /* What: Stats Tag Span Deleted. Why: A deleted item's tag warns in a warm danger tint. How: This tints the chip red. */
-
-
-	background   : oklch( from var( --err-mai-col ) l c h / var( --cdn-pow-009-rec ) ); /* Error Main Color = oklch( 0.55 0.17 25 ), Core-Design-Number to the Power of 9 Reciprocal ~= 0.080 */
-	border-color : oklch( from var( --err-mai-col ) l c h / var( --cdn-pow-003-rec ) ); /* Error Main Color = oklch( 0.55 0.17 25 ), Core-Design-Number to the Power of 3 Reciprocal ~= 0.430 */
-	color        : var( --err-mai-col );                                                /* Error Main Color = oklch( 0.55 0.17 25 ) */
-
-
-}
-
-.ranValSpa { /* What: Rank Value Span. Why: The share and fraction sit together at the row's end. How: This lines them up on a baseline row that never shrinks. */
-
-
-	align-items : baseline;
-	display     : flex;
-	flex        : 0 0 auto;
-	gap         : var( --spa-hor-m01 ); /* Spacing Horizontal Base Minus 1 = 11px */
-
-
-}
+/* #region breValSpa */
 
 .breValSpa { /* What: Breakdown Value Span. Why: The status tag sits with the value on the right, rather than crowding the name. How: This lines them up in a centered row that never shrinks. */
 
@@ -2198,17 +2230,19 @@
 
 
 }
-.breValSpa .ranFraSpa { /* What: Rank Fraction Span In Breakdown Value Span. Why: A wider fraction would shift this row's share out of line with its siblings. How: This fixes it at a rhythm step. */
+
+/* What: Stats Tag Span Pointer. Why: The inactive and was-inactive tags beside the value draw the same outlined chip as the summary rows. How: Its rule is written once, in the sumNamSpa region above. */
 
 
-	width : calc( var( --ver-rhy-p05 ) * 1rem ); /* Vertical Rhythm Base Plus 5 ~= 59.447px */
+/* #region ranValSpa */
+
+.ranValSpa { /* What: Rank Value Span. Why: The share and fraction sit together at the row's end. How: This lines them up on a baseline row that never shrinks. */
 
 
-}
-.breValSpa .metNumSpa { /* What: Metric Number Span In Breakdown Value Span. Why: Every row's number should line up. How: This fixes it at a rhythm step. */
-
-
-	width : calc( var( --ver-rhy-p04 ) * 1rem ); /* Vertical Rhythm Base Plus 4 ~= 44.876px */
+	align-items : baseline;
+	display     : flex;
+	flex        : 0 0 auto;
+	gap         : var( --spa-hor-m01 ); /* Spacing Horizontal Base Minus 1 = 11px */
 
 
 }
@@ -2238,20 +2272,16 @@
 
 
 }
+.breValSpa .ranFraSpa { /* What: Rank Fraction Span In Breakdown Value Span. Why: A wider fraction would shift this row's share out of line with its siblings. How: This fixes it at a rhythm step. */
 
-.metNumSpa { /* What: Metric Number Span. Why: A count metric shows one number per row. How: This sets tabular mono right-aligned, never shrinking. */
 
-
-	color                : var( --tex-mai-col );                /* Text Main Color = oklch( 0.17 0.012 250 ) */
-	flex                 : 0 0 auto;
-	font-family          : var( --fon-fam-sec );                /* Font Family Secondary = 'Geist Mono', ui-monospace, SFMono-Regular, monospace */
-	font-size            : var( --fon-siz-p01 );                /* Font Size Base Plus 1 ~= 14.572px */
-	font-variant-numeric : tabular-nums;
-	min-width            : calc( var( --ver-rhy-p03 ) * 1rem ); /* Vertical Rhythm Base Plus 3 ~= 33.876px */
-	text-align           : right;
+	width : calc( var( --ver-rhy-p05 ) * 1rem ); /* Vertical Rhythm Base Plus 5 ~= 59.447px */
 
 
 }
+
+/* #endregion ranValSpa */
+
 
 .metValSpa { /* What: Metric Value Span. Why: A frequency or last-picked value reads as mono at the row's end. How: This sets tabular mono that never shrinks or wraps. */
 
@@ -2305,6 +2335,30 @@
 
 
 }
+
+.metNumSpa { /* What: Metric Number Span. Why: A count metric shows one number per row. How: This sets tabular mono right-aligned, never shrinking. */
+
+
+	color                : var( --tex-mai-col );                /* Text Main Color = oklch( 0.17 0.012 250 ) */
+	flex                 : 0 0 auto;
+	font-family          : var( --fon-fam-sec );                /* Font Family Secondary = 'Geist Mono', ui-monospace, SFMono-Regular, monospace */
+	font-size            : var( --fon-siz-p01 );                /* Font Size Base Plus 1 ~= 14.572px */
+	font-variant-numeric : tabular-nums;
+	min-width            : calc( var( --ver-rhy-p03 ) * 1rem ); /* Vertical Rhythm Base Plus 3 ~= 33.876px */
+	text-align           : right;
+
+
+}
+.breValSpa .metNumSpa { /* What: Metric Number Span In Breakdown Value Span. Why: Every row's number should line up. How: This fixes it at a rhythm step. */
+
+
+	width : calc( var( --ver-rhy-p04 ) * 1rem ); /* Vertical Rhythm Base Plus 4 ~= 44.876px */
+
+
+}
+
+/* #endregion breValSpa */
+
 
 
 /* #region conValSpa */
@@ -2485,6 +2539,9 @@
 
 }
 
+
+/* #region pagRanSpa */
+
 .pagRanSpa { /* What: Pager Range Span. Why: The showing rows read as quiet metadata. How: This sets small muted tabular mono. */
 
 
@@ -2504,6 +2561,9 @@
 
 
 }
+
+/* #endregion pagRanSpa */
+
 
 
 /* #region pagArrDiv */
