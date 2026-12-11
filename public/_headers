@@ -48,6 +48,10 @@
 # never uses, leaving the ones it does (the clipboard, storage, the service
 # worker, and notifications, which no policy covers) untouched.
 #
+# A last block lets browsers keep the build's assets for a year, since each
+# one's name changes whenever its contents do, and the icons and preview image
+# beside them in public/assets/ take a new name whenever they change.
+#
 # @author z4nta0 <https://github.com/z4nta0>
 
 # What: Security Headers Rule. Why: Every response should refuse framing, sniffing, plain HTTP, unused browser features, and anything loaded from another origin. How: This applies the Content-Security-Policy, the permissions and referrer policies, HSTS, a nosniff content type, and a deny on framing to every path.
@@ -58,3 +62,9 @@
 	Strict-Transport-Security: max-age=63072000; includeSubDomains
 	X-Content-Type-Options: nosniff
 	X-Frame-Options: DENY
+
+
+
+# What: Asset Caching Rule. Why: Every file the build puts in /assets/ carries a hash of its contents in its name, so a changed file always gets a new address, and a browser that keeps a stored copy reuses it without asking, which also lets WebKit use a font the page preloads rather than fetch it again. How: This lets browsers and Cloudflare keep each asset for a year without checking back, so an icon or preview image in public/assets/, which keeps its name, takes a new name when it changes.
+/assets/*
+	Cache-Control: public, max-age=31536000, immutable
