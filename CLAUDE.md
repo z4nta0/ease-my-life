@@ -353,10 +353,9 @@ outside the normal React import graph. Their types live in `src/globals.d.ts`
 - The boot splash in `index.html` is pure CSS, faded out by
   `public/boot-splash.js` (no framework), whose constants mirror the splash's
   own loop, stagger, and fade timings: see the Boot Splash Styles summary
-  there before changing the animation timing. It loads deferred, which still
-  runs it before the app's module, since deferred and module scripts run in
-  page order, so `window.__dismissBootSplash` exists before `main.tsx` calls
-  it.
+  there before changing the animation timing. It loads deferred, so it runs
+  once the page is parsed, and `main.tsx` only calls
+  `window.__dismissBootSplash` after the app has loaded its data and painted.
 
 ### Page speed
 

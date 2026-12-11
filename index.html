@@ -587,7 +587,7 @@
 		<script
 			defer
 			src='/boot-splash.js'
-		>/* What: Boot Splash Script Element. Why: The splash needs a script to fade it out once the app mounts, and a plain script here held up the first paint. How: This loads public/boot-splash.js as its own deferred file, which still runs before the app's module, since deferred and module scripts run in page order. */ /* Kept out of the page as its own file, rather than inline, so the Content-Security-Policy's script-src needs no hash or 'unsafe-inline' for it (see public/_headers). */</script>
+		>/* What: Boot Splash Script Element. Why: The splash needs a script to fade it out once the app mounts, and a plain script here held up the first paint. How: This loads public/boot-splash.js as its own deferred file, which runs once the page is parsed, while main.tsx only calls the dismiss function it registers after the app has loaded its data and painted. */ /* Kept out of the page as its own file, rather than inline, so the Content-Security-Policy's script-src needs no hash or 'unsafe-inline' for it (see public/_headers). */</script>
 
 
 		<noscript><!-- What: No Script Element. Why: Without JavaScript the app can't run, so the page should still say what it is. How: This shows a short description and a request to enable JavaScript only when scripts are off. -->
