@@ -280,9 +280,10 @@ const vitConObj = defineConfig({ // What: Vite Config Object. Why: Vite reads it
 		VitePWA({ // What: Vite PWA Plugin Call. Why: The app needs a service worker to install and work offline. How: This adds the PWA plugin with its options.
 
 
-			devOptions   : { enabled : true }, // What: Dev Options. Why: The service worker can be exercised with npm run dev, not only in a real build. How: This enables it on the dev server.
-			manifest     : false,              // What: Manifest. Why: There is one manifest, the hand-tuned public/manifest.webmanifest linked from index.html, not a generated second one. How: This tells the plugin not to generate or inject its own. // To let the plugin own the manifest instead, delete the static file and its link in index.html, then move the JSON into a manifest: {...} option here.
-			registerType : 'autoUpdate',       // What: Register Type. Why: A new deploy should reach users without a manual refresh prompt. How: This updates the service worker automatically.
+			devOptions     : { enabled : true }, // What: Dev Options. Why: The service worker can be exercised with npm run dev, not only in a real build. How: This enables it on the dev server.
+			injectRegister : 'script-defer',     // What: Inject Register. Why: The registration script the plugin adds to the head held up the first paint, though it only waits for the page's load event. How: This adds it as a deferred script instead.
+			manifest       : false,              // What: Manifest. Why: There is one manifest, the hand-tuned public/manifest.webmanifest linked from index.html, not a generated second one. How: This tells the plugin not to generate or inject its own. // To let the plugin own the manifest instead, delete the static file and its link in index.html, then move the JSON into a manifest: {...} option here.
+			registerType   : 'autoUpdate',       // What: Register Type. Why: A new deploy should reach users without a manual refresh prompt. How: This updates the service worker automatically.
 
 			workbox : { // What: Workbox. Why: Workbox generates the service worker's precache. How: This sets what it precaches and what it imports.
 
