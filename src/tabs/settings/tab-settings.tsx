@@ -328,6 +328,54 @@ function LegRowCom ( { butRefFun, className, 'data-element-name-hook' : hooNamSt
 
 
 type StaMesTyp = { okaBoo : boolean, texStr : string }; // What: Status Message Type. Why: The install, protect, and import actions each report a short success or failure line. How: This holds whether it worked and the text to show.
+type SacProTyp = { hedStr : string }; // What: Section-Header-Component Props Type. Why: Each section's header names the section it opens. How: This types SecHeaCom's props.
+
+// #region SecHeaCom
+
+/**
+ * SecHeaCom = Section Header Component
+ *
+ * @summary
+ * Renders a section's header: the small kicker heading naming the section,
+ * over a dividing line, in the same style for every section.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param props.hedStr - Heading String: The section's own name.
+ *
+ * @returns The section header div holding its kicker span.
+ *
+ * @example
+ * ```tsx
+ * SecHeaCom({ hedStr }) // => <SecHeaCom />
+ * ```
+ *
+*/
+
+function SecHeaCom ( { hedStr } : SacProTyp ) : React.JSX.Element {
+
+
+	return (
+
+
+		<div className={ cssModObj.secHeaDiv }>{ /* What: Section Header Div Element. Why: Every section names itself with this same small heading style. How: This wraps the section's own kicker span below. */ }
+
+
+			<span className={ cssModObj.secKicSpa }>{ hedStr }</span>{ /* What: Section Kicker Span Element. Why: The section's own name uses the shared small kicker style. How: This renders hedStr. */ }
+
+
+		</div>
+
+
+	);
+
+
+}
+
+// #endregion SecHeaCom
+
+
+
 type TecProTyp = { accSynObj : AccSynTyp, actStoObj : ActStoTyp, onNavHomFun? : () => void, onNavTabFun? : ( tabIdeStr : string ) => void, staAppObj : StaAppTyp }; // What: Tab-Settings-Component Props Type. Why: The Settings tab reads and changes the whole app state and can navigate to other tabs. How: This types TabSetCom's props, named Tec since Tsc already belongs to TheSecCom.
 
 // #region TabSetCom
@@ -1756,13 +1804,9 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 					>{ /* What: Settings Appearance Section Element. Why: This is the Appearance section's own root, registering itself for scroll-spy/jump-to. How: This wraps the section header, the intro copy, the system-preference row, the Theme cards, the 2 style pickers, and the tab-placement control. Its data-element-name-hook is read by the tours and help mode. */ }
 
 
-						<div className={ cssModObj.secHeaDiv }>{ /* What: Section Header Div Element. Why: Every section names itself with this same small heading style. How: This wraps the section's own kicker span below. */ }
+						<SecHeaCom hedStr='Appearance' />{ /* What: Section Header Component. Why: Every section names itself with this same small heading style. How: This is passed the section's own name, "Appearance". */ }
 
 
-							<span className={ cssModObj.secKicSpa }>Appearance</span>{ /* What: Section Kicker Span Element. Why: The section's own name uses the shared small kicker style. How: This renders the fixed text "Appearance". */ }
-
-
-						</div>
 
 						<p className={ cssModObj.secSubPar }>Control the appearance of Ease My Life, including colors, animations, and tab placement.</p>{ /* What: Section Sub Paragraph Element. Why: Every section has its own short intro line beneath its heading. How: This renders the fixed intro copy for Appearance. */ }
 
@@ -2059,13 +2103,9 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 					>{ /* What: Settings Daily Section Element. Why: This is the Daily Generator section's own root, registering itself for scroll-spy/jump-to. How: This wraps the section header, the intro copy, and the generator's own settings CarSurCom. Its data-element-name-hook is read by the tours and help mode. */ }
 
 
-						<div className={ cssModObj.secHeaDiv }>{ /* What: Section Header Div Element. Why: Every section names itself with this same small heading style. How: This wraps the section's own kicker span below. */ }
+						<SecHeaCom hedStr='Daily Generator' />{ /* What: Section Header Component. Why: Every section names itself with this same small heading style. How: This is passed the section's own name, "Daily Generator". */ }
 
 
-							<span className={ cssModObj.secKicSpa }>Daily Generator</span>{ /* What: Section Kicker Span Element. Why: The section's own name uses the shared small kicker style. How: This renders the fixed text "Daily Generator". */ }
-
-
-						</div>
 
 						<p className={ cssModObj.secSubPar }>The Daily Generator can always be run manually from the Today page regardless of this setting. Which pickers are included in the Daily Generator can be found with their own settings in the Data page.</p>{ /* What: Section Sub Paragraph Element. Why: Every section has its own short intro line beneath its heading. How: This renders the fixed intro copy for the Daily Generator. */ }
 
@@ -2276,13 +2316,9 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 					>{ /* What: Settings Holidays Section Element. Why: This is the Holidays section's own root, registering itself for scroll-spy/jump-to. How: This wraps the section header, the intro copy, and HolEdiCom's own CarSurCom. Its data-element-name-hook is read by the tours. */ }
 
 
-						<div className={ cssModObj.secHeaDiv }>{ /* What: Section Header Div Element. Why: Every section names itself with this same small heading style. How: This wraps the section's own kicker span below. */ }
+						<SecHeaCom hedStr='Holidays' />{ /* What: Section Header Component. Why: Every section names itself with this same small heading style. How: This is passed the section's own name, "Holidays". */ }
 
 
-							<span className={ cssModObj.secKicSpa }>Holidays</span>{ /* What: Section Kicker Span Element. Why: The section's own name uses the shared small kicker style. How: This renders the fixed text "Holidays". */ }
-
-
-						</div>
 
 						<p className={ cssModObj.secSubPar }>Any pickers that are set to “Skip on holidays” will not be run on the days that are toggled on here. Toggle off any that you don’t observe, or even add your own! Dates shown are for { new Date().getFullYear() }.</p>{ /* What: Section Sub Paragraph Element. Why: Every section has its own short intro line beneath its heading. How: This renders the fixed intro copy for Holidays, inlining the real current year. */ }
 
@@ -2313,13 +2349,9 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 					>{ /* What: Settings Data Section Element. Why: This is the Data control section's own root, registering itself for scroll-spy/jump-to. How: This wraps the section header, the intro copy, and the whole storage/export/import/reset CarSurCom. Its data-element-name-hook is read by the tours. */ }
 
 
-						<div className={ cssModObj.secHeaDiv }>{ /* What: Section Header Div Element. Why: Every section names itself with this same small heading style. How: This wraps the section's own kicker span below. */ }
+						<SecHeaCom hedStr='Data control' />{ /* What: Section Header Component. Why: Every section names itself with this same small heading style. How: This is passed the section's own name, "Data control". */ }
 
 
-							<span className={ cssModObj.secKicSpa }>Data control</span>{ /* What: Section Kicker Span Element. Why: The section's own name uses the shared small kicker style. How: This renders the fixed text "Data control". */ }
-
-
-						</div>
 
 						<p className={ cssModObj.secSubPar }>All of your data is stored locally, on this device, to do with it as you will, unless you turn on sync in the Account section, which also keeps a copy in your account. Without sync, using this app on a different device means exporting your data here and then using the import feature on the other device. Exporting your data is also a good way to back up your data, just in case something were to happen either to your device or to the browser and its stored data.</p>{ /* What: Section Sub Paragraph Element. Why: Every section has its own short intro line beneath its heading. How: This renders the fixed intro copy for Data control. */ }
 
@@ -2870,13 +2902,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 					>{ /* What: Settings Account Section Element. Why: This is the Account section's own root, registering itself for scroll-spy/jump-to. How: This wraps the section's heading and AccSecCom. Its data-element-name-hook is read by the tours, help mode, and the test suites. */ }
 
 
-						<div className={ cssModObj.secHeaDiv }>{ /* What: Section Header Div Element. Why: Every section names itself with this same small heading style. How: This wraps the section's own kicker span below. */ }
-
-
-							<span className={ cssModObj.secKicSpa }>Account</span>{ /* What: Section Kicker Span Element. Why: The section's own name uses the shared small kicker style. How: This renders the fixed text "Account". */ }
-
-
-						</div>
+						<SecHeaCom hedStr='Account' />{ /* What: Section Header Component. Why: Every section names itself with this same small heading style. How: This is passed the section's own name, "Account". */ }
 
 
 
@@ -2896,13 +2922,9 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 					>{ /* What: Settings About Section Element. Why: This is the About section's own root, registering itself for scroll-spy/jump-to. How: This wraps the section header and the intro copy, plus 4 cards: the app identity, the "Buy Me a Coffee" row, the replay-tour row, and ConSupCom. Its data-element-name-hook is read by the tours. */ }
 
 
-						<div className={ cssModObj.secHeaDiv }>{ /* What: Section Header Div Element. Why: Every section names itself with this same small heading style. How: This wraps the section's own kicker span below. */ }
+						<SecHeaCom hedStr='About' />{ /* What: Section Header Component. Why: Every section names itself with this same small heading style. How: This is passed the section's own name, "About". */ }
 
 
-							<span className={ cssModObj.secKicSpa }>About</span>{ /* What: Section Kicker Span Element. Why: The section's own name uses the shared small kicker style. How: This renders the fixed text "About". */ }
-
-
-						</div>
 
 						<p className={ cssModObj.secSubPar }>Ease My Life is a labor of love for me. I have been using a version of this app on my own home server for years, and I have always wanted to turn it into a “proper app” that I could share with everyone else. I hope there are at least a few people out there that find it as useful as I do. You can find out more about me by visiting the link below to my personal website, which includes links to some of my other projects.</p>{ /* What: Section Sub Paragraph Element. Why: Every section has its own short intro line beneath its heading, and About's own is a longer personal note. How: This renders the fixed first paragraph. */ }
 
@@ -3063,13 +3085,9 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 					>{ /* What: Settings Legal Section Element. Why: This is the Legal section's own root, registering itself for scroll-spy/jump-to. How: This wraps the section header, the intro copy, and the Privacy Policy/Terms of Service rows. Its data-element-name-hook is read by the tours. */ }
 
 
-						<div className={ cssModObj.secHeaDiv }>{ /* What: Section Header Div Element. Why: Every section names itself with this same small heading style. How: This wraps the section's own kicker span below. */ }
+						<SecHeaCom hedStr='Legal' />{ /* What: Section Header Component. Why: Every section names itself with this same small heading style. How: This is passed the section's own name, "Legal". */ }
 
 
-							<span className={ cssModObj.secKicSpa }>Legal</span>{ /* What: Section Kicker Span Element. Why: The section's own name uses the shared small kicker style. How: This renders the fixed text "Legal". */ }
-
-
-						</div>
 
 						<p className={ cssModObj.secSubPar }>The documents below outline what you’re agreeing to by using Ease My Life.</p>{ /* What: Section Sub Paragraph Element. Why: Every section has its own short intro line beneath its heading. How: This renders the fixed intro copy for Legal. */ }
 
