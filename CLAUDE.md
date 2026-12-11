@@ -353,7 +353,58 @@ outside the normal React import graph. Their types live in `src/globals.d.ts`
 - The boot splash in `index.html` is pure CSS, faded out by
   `public/boot-splash.js` (no framework), whose constants mirror the splash's
   own loop, stagger, and fade timings: see the Boot Splash Styles summary
-  there before changing the animation timing.
+  there before changing the animation timing. It loads deferred, which still
+  runs it before the app's module, since deferred and module scripts run in
+  page order, so `window.__dismissBootSplash` exists before `main.tsx` calls
+  it.
+
+### Page speed
+
+Added 2026-12-10, from PageSpeed's phone report on the home page (98 for
+performance). Each finding was measured with Lighthouse 13.8 against the
+build, served with `_redirects`, `_headers`, and compression.
+- **Fixed**:
+  - `public/llms.txt` sums up the app and links its three pages, and the SEO
+    suite checks its links against the sitemap's.
+  - `_redirects` answers every `/.well-known/` address with a 404 above the
+    catch-all, so PageSpeed's agent audit no longer reads the app's page as a
+    broken `ard.json`.
+  - `_headers` caches `/assets/*` for a year, immutable. The icons and the
+    preview image in `public/assets/` keep their names, so a changed one
+    takes a new name, as `og-image-3.png` did.
+  - `build.sourcemap` is on, since the repository is public, and the
+    security suite's secret search passes over the maps.
+  - The boot splash script and the service worker's registration script
+    (`injectRegister : 'script-defer'`) load deferred, which took the first
+    paint from about 1.20s to 1.05s.
+  - `fonPreFun` in `vite.config.ts` preloads Geist on every page. Geist Mono
+    isn't preloaded: the splash is set in it, and its preload moved the
+    largest paint from about 1.1s to 3.4s. The two wordmark faces aren't
+    either, since phones don't show the wordmark.
+  - The splash's check pop plays on its SVG rather than its token, which
+    also plays the token loop, since two animations moving one transform
+    can't run off the main thread.
+- **Accepted, with their measured cost**:
+  - **Render-blocking CSS** (about 450ms in Lighthouse's estimate): the
+    app's stylesheet is 345 KB (43 KB gzipped), so inlining it would grow
+    every page load and lose its year-long cache, and the rule keeps
+    stylesheets as files.
+  - **Unused JavaScript and CSS** (about 116 KB and 28 KB): the app is one
+    907 KB bundle (257 KB gzipped), react-dom about 200 KB of it, the five
+    tabs about 300 KB, and help mode and the tours about 150 KB. Loading the
+    tabs, help mode, and the tours as files of their own is the fix, a large
+    change, since the tours drive the real tabs.
+  - **Forced reflow** (about 60ms in a CPU-throttled run): the first layout
+    of the newly mounted app, read by the tab indicator's measurement in
+    `app.tsx`, the Today tab's sticky offset, and the rails' edge fades.
+    Moving those reads after a paint would only move the same layout and
+    risk the indicator showing in the wrong place for a frame.
+  - **One long task** (about 230ms throttled, 150ms of it script): the
+    app's first render, which the bundle split above would shrink.
+  - **Non-composited animations**: the rails' edge fades ease registered
+    custom properties for their masks, and the welcome modal's focused
+    button eases its focus ring's outline, both paint-only by nature.
+- **After a deploy**, PageSpeed is rerun on `/`, `/privacy`, and `/terms`.
 
 ### Where data lives
 
