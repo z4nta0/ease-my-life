@@ -1905,50 +1905,58 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 
 
 
-		// #region scrAmoFun
+		// #region scrMovFun
 
 		/**
-		 * scrAmoFun = Scroll Amount Function
+		 * scrMovFun = Scroll Move Function
 		 *
 		 * @summary
-		 * Scrolls a scroller by a vertical amount, smoothly unless the user
-		 * prefers reduced motion, so a step that jumps to a different part of
-		 * the page reads as the tour visibly navigating there. The document's
-		 * own scroller is scrolled through window, and any other scroller
-		 * directly.
+		 * Scrolls a scroller, smoothly unless the user prefers reduced motion,
+		 * so a step that jumps to a different part of the page reads as the
+		 * tour visibly navigating there. The mode picks the move: "by" scrolls
+		 * by a vertical amount, "top" scrolls to the very top, and "bottom"
+		 * scrolls to the very bottom. The document's own scroller is scrolled
+		 * through window, and any other scroller directly.
 		 *
 		 * @author z4nta0 <https://github.com/z4nta0>
 		 *
 		 * @param curScrEle - Current Scroll Element: The scroller getScrFun
 		 *                    resolved for the target.
+		 * @param modStr    - Mode String: Which move to make, "by", "top", or
+		 *                    "bottom".
 		 * @param delYcoNum - Delta Y-Coordinate Number: How far to scroll, in
-		 *                    px; positive scrolls down.
+		 *                    px; positive scrolls down. Only "by" reads it.
+		 *                    Defaults to 0.
 		 *
 		 * @returns This function does not return anything.
 		 *
 		 * @example
 		 * ```ts
-		 * scrAmoFun(curScrEle, 120) // => void
+		 * scrMovFun(curScrEle, 'by', 120) // => void
 		 * ```
 		 *
 		*/
 
-		const scrAmoFun = ( curScrEle : Element, delYcoNum : number ) => { // What: Scroll Amount Function. Why: A step that jumps to a different part of the page should read as the tour visibly navigating there rather than an unexplained cut. How: This scrolls the window or the scroller by delYcoNum, smoothly unless the user prefers reduced motion.
+		const scrMovFun = ( curScrEle : Element, modStr : 'bottom' | 'by' | 'top', delYcoNum = 0 ) => { // What: Scroll Move Function. Why: Every scroll this tour makes should read as the tour visibly navigating rather than an unexplained cut, and should be addressed to the right scroller. How: This scrolls the window or the scroller by delYcoNum or to its top or bottom, smoothly unless the user prefers reduced motion.
 
 
 			const curBehStr = scrBehFun(); // What: Current Behavior String. Why: The scroll should be instant for a user who prefers reduced motion. How: This resolves the reduced-motion preference once.
 
-			const scrOptObj : ScrollToOptions = { behavior : curBehStr, top : delYcoNum }; // What: Scroll Options Object. Why: Both branches below need the same options. How: This builds one shared options object from curBehStr and delYcoNum.
+			const isaDocBoo = isaDocFun( curScrEle ); // What: Is-A Document Boolean. Why: The document's own scroller is addressed through window and measured through documentElement, not the element itself. How: This asks isaDocFun whether curScrEle is the document's own scroller.
+
+			const scrOwnObj : Element | Window = isaDocBoo ? window : curScrEle; // What: Scroll Owner Object. Why: The document's own scroller is scrolled through window, and any other scroller directly. How: This picks window for the document's own scroller, otherwise curScrEle.
+
+			const topCurNum = { bottom : ( isaDocBoo ? document.documentElement : curScrEle ).scrollHeight, by : delYcoNum, top : 0 }[ modStr ]; // What: Top Current Number. Why: The scroll below needs one vertical value whichever move was asked for. How: This reads the full scroll height for "bottom", delYcoNum for "by", and 0 for "top".
 
 
-			if ( isaDocFun( curScrEle ) ) window.scrollBy( scrOptObj ); // What: Window Scroll By. Why: The document's own scroller is addressed through window, not the element itself. How: This calls window.scrollBy when curScrEle is the document's own scroller.
+			if ( modStr === 'by' ) scrOwnObj.scrollBy( { behavior : curBehStr, top : topCurNum } ); // What: Scroll By. Why: A "by" move shifts the scroller from where it is. How: This calls scrollBy on the owner with the behavior and the amount.
 
-			else curScrEle.scrollBy( scrOptObj ); // What: Element Scroll By. Why: Any other scroller is addressed directly. How: This calls curScrEle.scrollBy for every other case.
+			else scrOwnObj.scrollTo( { behavior : curBehStr, top : topCurNum } ); // What: Scroll To. Why: A "top" or "bottom" move goes to an absolute position. How: This calls scrollTo on the owner with the behavior and the position.
 
 
 		};
 
-		// #endregion scrAmoFun
+		// #endregion scrMovFun
 
 		// #endregion Scroll Helpers
 
@@ -2019,14 +2027,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 			if ( curSteObj.sttBoo ) { // What: Scroll-To-Top Guard. Why: A step whose target starts right at the top of the page anyway (e.g. a full-list review step) should scroll all the way up rather than just nudging it into view, keeping everything visible from the top instead of opening mid-scroll. How: This scrolls the target's scroller, or the window, to the very top, then returns.
 
 
-				const curBehStr = scrBehFun(); // What: Current Behavior String. Why: The scroll should be instant for a user who prefers reduced motion. How: This resolves the reduced-motion preference once.
-
-				const scrOptObj : ScrollToOptions = { behavior : curBehStr, top : 0 }; // What: Scroll Options Object. Why: Both branches below need the same options. How: This builds one shared options object that scrolls to the very top.
-
-
-				if ( isaDocFun( curScrEle ) ) window.scrollTo( scrOptObj ); // What: Window Scroll To. Why: The document's own scroller is addressed through window. How: This calls window.scrollTo when curScrEle is the document's own scroller.
-
-				else curScrEle.scrollTo( scrOptObj ); // What: Element Scroll To. Why: Any other scroller is addressed directly. How: This calls curScrEle.scrollTo for every other case.
+				scrMovFun( curScrEle, 'top' ); // What: Scroll To Top. Why: A step whose target sits at the very top of its scroller needs the scroller moved there, not nudged. How: This calls scrMovFun in top mode on the target's own scroller.
 
 
 
@@ -2040,12 +2041,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 			if ( curSteObj.stbBoo ) { // What: Scroll-To-Bottom Guard. Why: The symmetric case: a step whose target always sits at the very bottom of its page/form (e.g. a footer "next" button), where scrolling by pad math alone can undershoot after the surrounding content just changed shape (e.g. a form switching back from a longer sub-step to a shorter one), landing short of the target instead of reaching it. How: This scrolls the target's scroller, or the window, to the very bottom, then returns.
 
 
-				const curBehStr = scrBehFun(); // What: Current Behavior String. Why: Both branches below need the same behavior choice. How: This resolves the reduced-motion preference once.
-
-
-				if ( isaDocFun( curScrEle ) ) window.scrollTo( { behavior : curBehStr, top : document.documentElement.scrollHeight } ); // What: Window Scroll To Bottom. Why: The document's own scroller is addressed through window. How: This scrolls the window all the way to documentElement's own scrollHeight.
-
-				else curScrEle.scrollTo( { behavior : curBehStr, top : curScrEle.scrollHeight } ); // What: Element Scroll To Bottom. Why: Any other scroller is addressed directly. How: This scrolls curScrEle all the way to its own scrollHeight.
+				scrMovFun( curScrEle, 'bottom' ); // What: Scroll To Bottom. Why: A step whose target sits at the very bottom of its scroller needs the scroller moved there, not nudged. How: This calls scrMovFun in bottom mode on the target's own scroller.
 
 
 
@@ -2074,7 +2070,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 				const desTopNum = desTopFun( coaHeiRef.current ); // What: Desired Top Number. Why: This is exactly where the target's own top edge should land. How: This calls desTopFun with the coach's own current measured height.
 
 
-				scrAmoFun( curScrEle, tarRecObj.top - desTopNum ); // What: Scroll By Desired Delta. Why: The scroller needs to move by exactly the gap between the target's own current top and its desired top. How: This calls scrAmoFun with that difference.
+				scrMovFun( curScrEle, 'by', tarRecObj.top - desTopNum ); // What: Scroll By Desired Delta. Why: The scroller needs to move by exactly the gap between the target's own current top and its desired top. How: This calls scrMovFun in by mode with that difference.
 
 
 
@@ -2142,9 +2138,9 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 
 
 
-			if ( tarRecObj.top < minTopNum ) scrAmoFun( curScrEle, -( minTopNum - tarRecObj.top ) ); // What: Scroll Up To Minimum Top. Why: A target above the safe floor must be brought down to it by scrolling the scroller up. How: This calls scrAmoFun with the negative gap between minTopNum and the target's own top.
+			if ( tarRecObj.top < minTopNum ) scrMovFun( curScrEle, 'by', -( minTopNum - tarRecObj.top ) ); // What: Scroll Up To Minimum Top. Why: A target above the safe floor must be brought down to it by scrolling the scroller up. How: This calls scrMovFun in by mode with the negative gap between minTopNum and the target's own top.
 
-			else if ( tarRecObj.bottom > scrRecObj.bottom - padBotNum ) scrAmoFun( curScrEle, tarRecObj.bottom - ( scrRecObj.bottom - padBotNum ) ); // What: Scroll Down To Pad Bottom. Why: A target overflowing the bottom pad boundary must be brought up to it by scrolling the scroller down. How: This calls scrAmoFun with the gap between the target's own bottom and the pad boundary.
+			else if ( tarRecObj.bottom > scrRecObj.bottom - padBotNum ) scrMovFun( curScrEle, 'by', tarRecObj.bottom - ( scrRecObj.bottom - padBotNum ) ); // What: Scroll Down To Pad Bottom. Why: A target overflowing the bottom pad boundary must be brought up to it by scrolling the scroller down. How: This calls scrMovFun in by mode with the gap between the target's own bottom and the pad boundary.
 
 
 		};
@@ -2489,7 +2485,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 					const desTopNum = desTopFun( coaHeiNum ); // What: Desired Top Number. Why: This scrolls so the target lands the coach's own height plus a base step and a small-step margin below the safe floor, the same threshold the "fits above" check above uses, and what the coach's own render-time placement needs to seat it flush above the target instead of overlapping it. How: This calls desTopFun with the coach's own height.
 
 
-					scrAmoFun( freScrEle, freTopNum - desTopNum ); // What: Scroll By Desired Delta. Why: This is deliberately not a scroll that compensates for the padding just added (e.g. scrolling by +resAmoNum), since that would fully cancel the reserve's own effect, undoing the room it just opened up and leaving the coach exactly as short on space as before any reserve existed. How: This calls scrAmoFun with the gap between the target's own fresh top and its desired top.
+					scrMovFun( freScrEle, 'by', freTopNum - desTopNum ); // What: Scroll By Desired Delta. Why: This is deliberately not a scroll that compensates for the padding just added (e.g. scrolling by +resAmoNum), since that would fully cancel the reserve's own effect, undoing the room it just opened up and leaving the coach exactly as short on space as before any reserve existed. How: This calls scrMovFun in by mode with the gap between the target's own fresh top and its desired top.
 
 					// #endregion Scroll Compensation
 
