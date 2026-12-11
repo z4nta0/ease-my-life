@@ -2180,23 +2180,6 @@
 
 }
 
-.genLisSpa { /* What: Generate List Span. Why: The footer's "Regenerate" stand-in is an outlined action whose count keeps a steady width. How: This gives it a surface fill, a hairline border, and tabular numerals. */
-
-
-	background           : var( --bac-sur-col );                            /* Background Surface Color = oklch( 0.975 0.004 240 ) */
-	border               : var( --bor-wid-sma ) solid var( --bor-mai-col ); /* Border Width Small ~= 0.499px, Border Main Color = oklch( 0.91 0.005 240 ) */
-	color                : var( --tex-mai-col );                            /* Text Main Color = oklch( 0.17 0.012 250 ) */
-	font-variant-numeric : tabular-nums;
-
-
-}
-.genLisSpa:hover:not( [aria-disabled='true'] ) { /* What: Hovered Generate List Span. Why: An outlined button should respond to the pointer, except while it is the disabled stand-in. How: This darkens its border. */
-
-
-	border-color : var( --tex-mut-col ); /* Text Muted Color = oklch( 0.5 0.012 250 ) */
-
-
-}
 .onbGenSpa[aria-disabled='true'],
 .genLisSpa[aria-disabled='true'] { /* What: Disabled Onboarding Generate Span And Generate List Span. Why: The stand-in should read as unavailable. How: This dims it and drops the pointer cursor, keying off the aria-disabled its info tip sets. */
 
@@ -2222,10 +2205,6 @@
 }
 
 /* #endregion onbCarDiv */
-
-/* #endregion todGroDiv */
-
-/* #endregion todLayDiv */
 
 
 
@@ -2321,6 +2300,24 @@
 
 }
 
+.genLisSpa { /* What: Generate List Span. Why: The footer's "Regenerate" stand-in is an outlined action whose count keeps a steady width. How: This gives it a surface fill, a hairline border, and tabular numerals. */
+
+
+	background           : var( --bac-sur-col );                            /* Background Surface Color = oklch( 0.975 0.004 240 ) */
+	border               : var( --bor-wid-sma ) solid var( --bor-mai-col ); /* Border Width Small ~= 0.499px, Border Main Color = oklch( 0.91 0.005 240 ) */
+	color                : var( --tex-mai-col );                            /* Text Main Color = oklch( 0.17 0.012 250 ) */
+	font-variant-numeric : tabular-nums;
+
+
+}
+.genLisSpa:hover:not( [aria-disabled='true'] ) { /* What: Hovered Generate List Span. Why: An outlined button should respond to the pointer, except while it is the disabled stand-in. How: This darkens its border. */
+
+
+	border-color : var( --tex-mut-col ); /* Text Muted Color = oklch( 0.5 0.012 250 ) */
+
+
+}
+
 /* #endregion fooActDiv */
 
 
@@ -2343,6 +2340,10 @@
 }
 
 /* #endregion todFooDiv */
+
+/* #endregion todGroDiv */
+
+/* #endregion todLayDiv */
 
 /* #endregion todBodDiv */
 
