@@ -159,6 +159,40 @@ const coaWidFun = ( vieWidNum : number ) : number => Math.min( rhyPixFun( 'p10' 
 
 
 
+// #region fitBelFun
+
+/**
+ * fitBelFun = Fits Below Function
+ *
+ * @summary
+ * Whether the coach fits below a target: the viewport space under the target's
+ * bottom edge must hold the coach's own height plus a base-step gap. The
+ * coach's placement, the reserve prediction, and the reserve decision all ask
+ * this same question.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param botEdgNum - Bottom Edge Number: The target's bottom edge, in px.
+ * @param coaHeiNum - Coach Height Number: The coach's own latest
+ *                    measured height, in px.
+ * @param vieHeiNum - Viewport Height Number: The current viewport height, in
+ *                    px.
+ *
+ * @returns Whether the coach fits below the target.
+ *
+ * @example
+ * ```ts
+ * fitBelFun(412, 180, 812) // => true
+ * ```
+ *
+*/
+
+const fitBelFun = ( botEdgNum : number, coaHeiNum : number, vieHeiNum : number ) : boolean => vieHeiNum - botEdgNum >= coaHeiNum + rhyPixFun( 'bas' ); // What: Fits Below Function. Why: Every below-placement check must measure the same gap. How: This compares the viewport space under botEdgNum against coaHeiNum plus a base step. // Vertical Rhythm Base ~= 14.572px
+
+// #endregion fitBelFun
+
+
+
 // #region isaDocFun
 
 /**
@@ -185,6 +219,36 @@ const coaWidFun = ( vieWidNum : number ) : number => Math.min( rhyPixFun( 'p10' 
 const isaDocFun = ( curScrEle : Element ) : boolean => curScrEle === document.scrollingElement || curScrEle === document.documentElement; // What: Is-A Document Function. Why: A step's scroller is scrolled and measured differently when it is the document's own scroller. How: This compares curScrEle against document.scrollingElement and documentElement.
 
 // #endregion isaDocFun
+
+
+
+// #region resAmoFun
+
+/**
+ * resAmoFun = Reserve Amount Function
+ *
+ * @summary
+ * How much top space a tour reserves when the coach fits neither above nor
+ * below its target: the coach's own height plus a fixed gap, so the coach
+ * always has room.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param coaHeiNum - Coach Height Number: The coach's own latest
+ *                    measured height, in px.
+ *
+ * @returns The space to reserve, in px.
+ *
+ * @example
+ * ```ts
+ * resAmoFun(180) // => 224.876
+ * ```
+ *
+*/
+
+const resAmoFun = ( coaHeiNum : number ) : number => coaHeiNum + rhyPixFun( 'p04' ); // What: Reserve Amount Function. Why: The predicted and the measured reserve decisions must reserve the same amount. How: This adds a p04 step to coaHeiNum. // Vertical Rhythm Base Plus 4 ~= 44.876px
+
+// #endregion resAmoFun
 
 
 
@@ -364,13 +428,12 @@ const coaLayFun = ( curRecObj : { height : number, left : number, top : number }
 
 	const coaLefNum = Math.max( rhyPixFun( 'm01' ), Math.min( curRecObj.left, vieWidNum - coaWidNum - rhyPixFun( 'm01' ) ) ); // What: Coach Left Number. Why: The coach must never sit flush against either viewport edge. How: This clamps the target's own left edge between a small-step margin and the coach's own width from the right edge. // Vertical Rhythm Base Minus 1 = 11px
 	const safTopNum = safTopFun( { forCoaBoo : true } ) + rhyPixFun( 'm01' );                                                 // What: Safe Top Number. Why: The "flip above" branch below must not let the coach rise above the coach's own exclusion floor. How: This calls safTopFun in coach mode (always 0) plus a fixed small-step margin. // Vertical Rhythm Base Minus 1 = 11px
-	const spaBelNum = vieHeiNum - ( curRecObj.top + curRecObj.height );                                                       // What: Space Below Number. Why: The below/above choice needs to know how much room actually exists under the target. How: This subtracts the target's own bottom edge from the viewport's own height.
 	const aboTopNum = Math.max( curRecObj.top - rhyPixFun( 'bas' ) - coaHeiNum, safTopNum );                                  // What: Above Top Number. Why: The above placement needs its own top edge. How: This places the coach a base step above the target, clamped down to safTopNum so it never rises past the safe floor. // Vertical Rhythm Base ~= 14.572px
 	const belTopNum = curRecObj.top + curRecObj.height + rhyPixFun( 'bas' );                                                  // What: Below Top Number. Why: The below placement needs its own top edge. How: This places the coach a base step under the target's own bottom edge. // Vertical Rhythm Base ~= 14.572px
 
 
 
-	if ( spaBelNum >= coaHeiNum + rhyPixFun( 'bas' ) ) return { arrStr : 'coaCarDiv--up', left : coaLefNum, top : belTopNum }; // What: Below Placement Return. Why: Below is preferred whenever the coach's own height plus its base-step gap actually fits there. How: This returns the below layout with an upward-pointing arrow. // Vertical Rhythm Base ~= 14.572px
+	if ( fitBelFun( curRecObj.top + curRecObj.height, coaHeiNum, vieHeiNum ) ) return { arrStr : 'coaCarDiv--up', left : coaLefNum, top : belTopNum }; // What: Below Placement Return. Why: Below is preferred whenever the coach's own height plus its base-step gap actually fits there. How: This returns the below layout with an upward-pointing arrow.
 
 
 
@@ -380,6 +443,67 @@ const coaLayFun = ( curRecObj : { height : number, left : number, top : number }
 };
 
 // #endregion coaLayFun
+
+
+
+// #region fitAboFun
+
+/**
+ * fitAboFun = Fits Above Function
+ *
+ * @summary
+ * Whether the coach fits above a target: the space over the target's top edge
+ * must hold the coach's own height plus a base-step gap, down to the coach's
+ * own safe floor and its small-step margin.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param topEdgNum - Top Edge Number: The target's top edge, in px.
+ * @param coaHeiNum - Coach Height Number: The coach's own latest
+ *                    measured height, in px.
+ *
+ * @returns Whether the coach fits above the target.
+ *
+ * @example
+ * ```ts
+ * fitAboFun(412, 180) // => true
+ * ```
+ *
+*/
+
+const fitAboFun = ( topEdgNum : number, coaHeiNum : number ) : boolean => topEdgNum - rhyPixFun( 'bas' ) - coaHeiNum >= safTopFun( { forCoaBoo : true } ) + rhyPixFun( 'm01' ); // What: Fits Above Function. Why: Every above-placement check must measure the same gap. How: This compares topEdgNum minus a base step and coaHeiNum against the coach's own safe floor plus a small-step margin. // Vertical Rhythm Base ~= 14.572px, Vertical Rhythm Base Minus 1 = 11px
+
+// #endregion fitAboFun
+
+
+
+// #region desTopFun
+
+/**
+ * desTopFun = Desired Top Function
+ *
+ * @summary
+ * Where a target's top edge should land when it is scrolled to sit below the
+ * coach: the coach's own safe floor, a small-step margin, the coach's own
+ * height, and a base-step gap, the same threshold fitAboFun measures.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param coaHeiNum - Coach Height Number: The coach's own latest
+ *                    measured height, in px.
+ *
+ * @returns The target's desired top edge, in px.
+ *
+ * @example
+ * ```ts
+ * desTopFun(180) // => 205.572
+ * ```
+ *
+*/
+
+const desTopFun = ( coaHeiNum : number ) : number => safTopFun( { forCoaBoo : true } ) + rhyPixFun( 'm01' ) + coaHeiNum + rhyPixFun( 'bas' ); // What: Desired Top Function. Why: Both scroll placements must seat the target at the same spot. How: This adds the safe floor, a small-step margin, coaHeiNum, and a base step. // Vertical Rhythm Base Minus 1 = 11px, Vertical Rhythm Base ~= 14.572px
+
+// #endregion desTopFun
 
 
 
@@ -471,6 +595,175 @@ const todTopFun = ( actIdeStr : string, selTabFun : ( tabIdeStr : string ) => vo
 
 
 // #region Components
+
+type CacProTyp = { // What: Coach Card Component Props Type. Why: CoaCarCom is drawn twice, a hidden measurer and the real coach, so the differences between them are props. How: This types the card's class, style, step, and optional handlers.
+
+
+	claStr      : string;                         // What: Class String. Why: The real coach adds its arrow direction classes to the base class. How: This is the finished class list for the card.
+	curSteNum   : number;                         // What: Current Step Number. Why: The progress line names the step's position. How: This is the zero-based step index.
+	curSteObj   : TouSteTyp;                      // What: Current Step Object. Why: The card shows the step's own copy and flags. How: This is the step being shown.
+	meaBoo?     : boolean;                        // What: Measure Boolean. Why: The hidden measurer must be inert and hidden from assistive technology. How: This hides the card from them and leaves its buttons plain.
+	onBacFun?   : () => void;                     // What: On Back Function. Why: The real "Back" button reverses the tour. How: This is its click handler, left out on the measurer.
+	onPriFun?   : () => void;                     // What: On Primary Function. Why: The real primary button advances the tour. How: This is its click handler, left out on the measurer.
+	onSkiFun?   : () => void;                     // What: On Skip Function. Why: The real "Skip" button ends the tour. How: This is its click handler, left out on the measurer.
+	priLabStr   : string;                         // What: Primary Label String. Why: The measurer and the real card show the same label. How: This is the primary button's text.
+	ref?        : React.Ref< HTMLDivElement >;    // What: Reference. Why: The tour measures and positions the card. How: This is the card element's ref.
+	styObj      : React.CSSProperties;            // What: Style Object. Why: The measurer sits off-screen and the real coach sits by its target. How: This is the card's own inline style.
+	totSteNum   : number;                         // What: Total Step Number. Why: The progress line names how many steps there are. How: This is the step count.
+
+
+};
+
+// #region CoaCarCom
+
+/**
+ * CoaCarCom = Coach Card Component
+ *
+ * @summary
+ * The coach card's content: the progress line, the step's title and body,
+ * and the "Skip", "Back", and primary buttons. GuiTouCom draws it twice from
+ * the same step, as the hidden off-screen clone whose height is measured and
+ * as the real coach, so the two can never differ in content. The clone has
+ * its buttons left inert and a plain disabled primary button, while the real
+ * coach wires them up and wraps a disabled primary button in an info tip. A
+ * solo step hides the progress line and the "Skip" and "Back" buttons.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param props.claStr    - Class String: The finished class list for the card.
+ * @param props.curSteNum - Current Step Number: The zero-based index of the
+ *                          step shown.
+ * @param props.curSteObj - Current Step Object: {@link TouSteTyp}
+ * @param props.meaBoo    - Measure Boolean: Whether this is the hidden
+ *                          measurer, default false.
+ * @param props.onBacFun  - On Back Function: The "Back" button's click
+ *                          handler, absent on the measurer.
+ * @param props.onPriFun  - On Primary Function: The primary button's click
+ *                          handler, absent on the measurer.
+ * @param props.onSkiFun  - On Skip Function: The "Skip" button's click
+ *                          handler, absent on the measurer.
+ * @param props.priLabStr - Primary Label String: The primary button's text.
+ * @param props.ref       - Reference: The card element's ref.
+ * @param props.styObj    - Style Object: The card's own inline style.
+ * @param props.totSteNum - Total Step Number: The number of steps in the
+ *                          tour.
+ *
+ * @returns The coach card element.
+ *
+ * @example
+ * ```tsx
+ * CoaCarCom({ claStr, curSteNum, curSteObj, ... }) // => <CoaCarCom />
+ * ```
+ *
+*/
+
+function CoaCarCom ( { claStr, curSteNum, curSteObj, meaBoo, onBacFun, onPriFun, onSkiFun, priLabStr, ref, styObj, totSteNum } : CacProTyp ) : React.JSX.Element {
+
+
+	return (
+
+
+		<div
+			ref={ ref }
+
+			className={ claStr }
+
+			style={ styObj }
+
+			data-element-name-hook='coaCarDiv'
+
+			aria-hidden={ meaBoo ? 'true' : undefined } // What: Measurer Hidden Attribute. Why: The hidden clone must stay out of the accessibility tree. How: This sets it only on the measurer.
+		>{ /* What: Coach Card Div Element. Why: This is the card both the hidden measurer and the real coach draw. How: This holds the progress line, the step's copy, and the button row. Its data-element-name-hook is read by the tours and the test suites. */ }
+
+
+			{ !curSteObj.solBoo && <p className={ cssModObj.coaProPar }>Step { curSteNum + 1 } of { totSteNum }</p> }{ /* What: Coach Progress Paragraph Element. Why: Every non-solo step shows its own position in the sequence. How: This renders only when curSteObj.solBoo is false. */ }
+
+			<p className={ cssModObj.coaTitPar }>{ curSteObj.titStr }</p>{ /* What: Coach Title Paragraph Element. Why: Every step needs its own heading text. How: This renders curSteObj.titStr directly. */ }
+
+			<p className={ cssModObj.coaBodPar }>{ curSteObj.bodEle }</p>{ /* What: Coach Body Paragraph Element. Why: Every step needs its own explanatory copy. How: This renders curSteObj.bodEle directly. */ }
+
+
+
+			<div className={` ${ cssModObj.coaRowDiv }   ${ curSteObj.solBoo ? cssModObj.coaRowDivSolo : '' } `}>{ /* What: Coach Row Div Element. Why: This groups the "Skip"/"Back"/"Next" controls into one row, stretched full-width for a solo step. How: This adds the solo modifier class when curSteObj.solBoo is true. */ }
+
+
+				{ !curSteObj.solBoo && ( // What: Left Nav Visibility Check. Why: A solo step hides the "Skip"/"Back" row entirely. How: This renders the left nav only for a non-solo step.
+
+
+					<div className={ cssModObj.lefNavDiv }>{ /* What: Left Nav Div Element. Why: This groups "Skip" and the optional "Back" button together on the row's own left side. How: This is only rendered for a non-solo step. */ }
+
+
+						<button
+							className={ cssModObj.touSkiBut }
+
+							onClick={ onSkiFun }
+						>Skip</button>{ /* What: Tour Skip Button Element. Why: This ends the tour as a non-completion on the real coach. How: This calls onSkiFun on click, and has no handler on the measurer, which is never interactive. */ }
+
+						{ curSteObj.bacBoo && ( // What: Back Visibility Check. Why: Only a step that opts in via `bacBoo` shows "Back". How: This renders the "Back" button only while curSteObj.bacBoo is true.
+
+
+							<button
+								className={ cssModObj.touBacBut }
+
+								onClick={ onBacFun }
+							>‹ Back</button> // What: Tour Back Button Element. Why: "Back" reverses to the previous step on the real coach. How: This calls onBacFun on click, and has no handler on the measurer.
+
+
+						) }
+
+
+					</div>
+
+
+				) }
+
+
+
+				{ curSteObj.cirBoo && !meaBoo ? ( // What: Require-Click Check. Why: A cirBoo step on the real coach needs its "Next" button disabled and explained instead of the normal clickable one. How: This renders the InfTipCom-wrapped disabled button while curSteObj.cirBoo is true, except on the measurer, which keeps a plain button.
+
+
+					<InfTipCom labTexStr='Please click the indicated element in order to advance.'>{ /* What: Info Tip Component. Why: A cirBoo step's "Next" button is disabled, and the user needs to be told why. How: This wraps the disabled button below with a hover/tap hint. */ }
+
+
+						<button
+							className={ cssModObj.touNexBut }
+
+							disabled
+						>{ priLabStr }</button>{ /* What: Tour Next Button Element. Why: The user must click the highlighted target itself to advance, not this button. How: This renders priLabStr, always disabled. */ }
+
+
+					</InfTipCom>
+
+
+				) : ( // What: Normal Next Branch. Why: A step without cirBoo just needs the plain clickable button, and the measurer needs the plain copy whatever the step. How: This renders the else branch.
+
+
+					<button
+						className={ cssModObj.touNexBut }
+
+						disabled={ meaBoo ? curSteObj.cirBoo : undefined }
+
+						onClick={ onPriFun }
+					>{ priLabStr }</button> // What: Tour Next Button Element. Why: A step without cirBoo needs a real, clickable way to advance, and the measurer needs its own inert copy, disabled exactly when the real one would be. How: This renders priLabStr, calls onPriFun on click, and disables itself on the measurer when curSteObj.cirBoo is true.
+
+
+				) }
+
+
+			</div>
+
+
+		</div>
+
+
+	);
+
+
+}
+
+// #endregion CoaCarCom
+
+
 
 type TvcProTyp = { children : React.ReactNode }; // What: Tour Overlay Component Props Type. Why: TouOveCom takes only the layers it holds. How: This types its children.
 
@@ -1778,7 +2071,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 			if ( curSteObj.catBoo ) { // What: Coach-At-Top Guard. Why: See catBoo's own doc comment in GuiTouCom's own JSDoc above, scrolls so the target starts right where the coach (pinned to safTopNum) leaves off, instead of trying to fit the target's whole height within the normal pad/padBotNum window below, which a too-tall target cannot do. How: This scrolls by the distance between the target's top and the spot just below the coach, then returns.
 
 
-				const desTopNum = safTopFun( { forCoaBoo : true } ) + rhyPixFun( 'm01' ) + coaHeiRef.current + rhyPixFun( 'bas' ); // What: Desired Top Number. Why: This is exactly where the target's own top edge should land. How: This adds the coach's own floor, its small-step margin, its current measured height, and a base-step gap. // Vertical Rhythm Base Minus 1 = 11px, Vertical Rhythm Base ~= 14.572px
+				const desTopNum = desTopFun( coaHeiRef.current ); // What: Desired Top Number. Why: This is exactly where the target's own top edge should land. How: This calls desTopFun with the coach's own current measured height.
 
 
 				scrAmoFun( curScrEle, tarRecObj.top - desTopNum ); // What: Scroll By Desired Delta. Why: The scroller needs to move by exactly the gap between the target's own current top and its desired top. How: This calls scrAmoFun with that difference.
@@ -1817,10 +2110,10 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 			if ( resPrdBoo ) { // What: Reserve Prediction Guard. Why: This plugs the predicted landing position into the same fits-below/fits-above checks decResFun uses below, deciding proactively instead of reactively: decResFun alone used to decide this, which meant a visibly separate second "jump then re-scroll" once it found the overlap, reproduced live as jank when a target overlapped the coach at its settled position. How: This reserves top space at the head of the page content for the coach when the coach would fit neither below nor above its predicted landing position.
 
 
-				const vieHeiNum = window.innerHeight;                                                                                    // What: Viewport Height Number. Why: The fit checks below need the current viewport height. How: This is read fresh from window.innerHeight.
-				const coaHeiNum = coaHeiRef.current;                                                                                     // What: Coach Height Number. Why: The fit checks below need the coach's own latest measured height. How: This is read fresh from coaHeiRef.current.
-				const fitBelBoo = vieHeiNum - ( prdTopNum! + tarRecObj.height ) >= coaHeiNum + rhyPixFun( 'bas' );                       // What: Fits Below Boolean. Why: The below placement only works if the coach's own height plus its base-step gap actually fits under the predicted landing position. How: This compares the remaining viewport space under the predicted bottom edge against coaHeiNum plus a base step. // Vertical Rhythm Base ~= 14.572px // What: Non-Null Note. Why: This branch only runs once hasPrdBoo found a predicted top. How: The ! tells TypeScript prdTopNum is set here.
-				const fitAboBoo = prdTopNum! - rhyPixFun( 'bas' ) - coaHeiNum >= safTopFun( { forCoaBoo : true } ) + rhyPixFun( 'm01' ); // What: Fits Above Boolean. Why: The above placement only works if the coach's own height plus its base-step gap actually fits above the predicted top edge, down to the coach's own safe floor. How: This compares the predicted top edge minus the coach's own space against the safe floor. // Vertical Rhythm Base ~= 14.572px, Vertical Rhythm Base Minus 1 = 11px // What: Non-Null Note. Why: This branch only runs once hasPrdBoo found a predicted top. How: The ! tells TypeScript prdTopNum is set here.
+				const vieHeiNum = window.innerHeight;                                               // What: Viewport Height Number. Why: The fit checks below need the current viewport height. How: This is read fresh from window.innerHeight.
+				const coaHeiNum = coaHeiRef.current;                                                // What: Coach Height Number. Why: The fit checks below need the coach's own latest measured height. How: This is read fresh from coaHeiRef.current.
+				const fitBelBoo = fitBelFun( prdTopNum! + tarRecObj.height, coaHeiNum, vieHeiNum ); // What: Fits Below Boolean. Why: The below placement only works if the coach's own height plus its base-step gap actually fits under the predicted landing position. How: This calls fitBelFun with the predicted bottom edge, coaHeiNum, and the viewport height. // What: Non-Null Note. Why: This branch only runs once hasPrdBoo found a predicted top. How: The ! tells TypeScript prdTopNum is set here.
+				const fitAboBoo = fitAboFun( prdTopNum!, coaHeiNum );                               // What: Fits Above Boolean. Why: The above placement only works if the coach's own height plus its base-step gap actually fits above the predicted top edge, down to the coach's own safe floor. How: This calls fitAboFun with the predicted top edge and coaHeiNum. // What: Non-Null Note. Why: This branch only runs once hasPrdBoo found a predicted top. How: The ! tells TypeScript prdTopNum is set here.
 
 
 				if ( !fitBelBoo && !fitAboBoo ) { // What: No Fit Guard. Why: Reserve space is only ever needed once neither the below nor the above placement actually fits. How: This only enters the reserve branch when both fit checks failed.
@@ -1828,7 +2121,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 
 					resDecBoo = true; // What: Reserve Decided Commit. Why: This decision must only ever happen once per step. How: This flips resDecBoo to true so neither this branch nor decResFun's own later check re-decides it.
 
-					resAmoNum = coaHeiNum + rhyPixFun( 'p04' ); // What: Reserve Amount Commit. Why: The reserved space must be generous enough to fit the coach's own full height plus a comfortable gap. How: This sets resAmoNum to the coach's own height plus a fixed p04 step. // Vertical Rhythm Base Plus 4 ~= 44.876px
+					resAmoNum = resAmoFun( coaHeiNum ); // What: Reserve Amount Commit. Why: The reserved space must be generous enough to fit the coach's own full height plus a comfortable gap. How: This sets resAmoNum from resAmoFun, the coach's own height plus a fixed gap.
 
 
 					setResTopNum( resAmoNum ); // What: Reserve Top Commit. Why: The active tab reads this off the bus to pad its own content. How: This publishes resAmoNum into React state, which the Reserve Top Publish Effect above forwards onto the bus.
@@ -2150,11 +2443,11 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 			const coaHeiNum = coaHeiRef.current;  // What: Coach Height Number. Why: This must read coaHeiRef.current, not a closed-over value, since a narrower coach (small/mobile screens) wraps the same body text over more lines and renders taller, so the fixed COA_HEI_NUM guess under-reserved there specifically, this step fitting "above" by the estimate but not in reality, with the coach ending up overlapping the highlight's top edge anyway. How: This reads the ref's own current value fresh.
 
 
-			if ( vieHeiNum - ( tarRecObj.top + tarRecObj.height ) >= coaHeiNum + rhyPixFun( 'bas' ) ) return; // What: Fits Below Return. Why: No reserve is needed once the coach's own height plus its base-step gap already fits below the target. How: This returns whenever that check passes, leaving resTopNum at its already-0 default. // Vertical Rhythm Base ~= 14.572px
+			if ( fitBelFun( tarRecObj.top + tarRecObj.height, coaHeiNum, vieHeiNum ) ) return; // What: Fits Below Return. Why: No reserve is needed once the coach's own height plus its base-step gap already fits below the target. How: This returns whenever that check passes, leaving resTopNum at its already-0 default.
 
 
 
-			if ( tarRecObj.top - rhyPixFun( 'bas' ) - coaHeiNum >= safTopFun( { forCoaBoo : true } ) + rhyPixFun( 'm01' ) ) return; // What: Fits Above Return. Why: No reserve is needed once the coach's own height plus its base-step gap already fits above the target either. How: This returns whenever that check passes, leaving resTopNum at its already-0 default. // Vertical Rhythm Base ~= 14.572px, Vertical Rhythm Base Minus 1 = 11px
+			if ( fitAboFun( tarRecObj.top, coaHeiNum ) ) return; // What: Fits Above Return. Why: No reserve is needed once the coach's own height plus its base-step gap already fits above the target either. How: This returns whenever that check passes, leaving resTopNum at its already-0 default.
 
 			// #endregion Fit Checks
 
@@ -2162,7 +2455,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 
 			// #region Reserve Commit
 
-			resAmoNum = coaHeiNum + rhyPixFun( 'p04' ); // What: Reserve Amount Commit. Why: Neither side fits, so the reserved space must be generous enough to fit the coach's own full height plus a comfortable gap. How: This sets resAmoNum to the coach's own height plus a fixed p04 step. // Vertical Rhythm Base Plus 4 ~= 44.876px
+			resAmoNum = resAmoFun( coaHeiNum ); // What: Reserve Amount Commit. Why: Neither side fits, so the reserved space must be generous enough to fit the coach's own full height plus a comfortable gap. How: This sets resAmoNum from resAmoFun, the coach's own height plus a fixed gap.
 
 
 			setResTopNum( resAmoNum ); // What: Reserve Top Commit. Why: This publishes the reserve so the active tab can pad its content by it. How: This publishes resAmoNum into React state.
@@ -2193,7 +2486,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 
 					const freScrEle = getScrFun( freEleArr[ 0 ] );                                                             // What: Fresh Scroll Element. Why: The scroller itself may have changed too, now that the reserve padding has actually rendered, so this must be re-resolved fresh rather than reusing one resolved before the frame. How: This resolves the first fresh element's own scroller via getScrFun.
 					const freTopNum = uniRecFun( freEleArr ).top;                                                              // What: Fresh Top Number. Why: This is the target's own real, post-padding top edge. How: This unions freEleArr and reads its own top.
-					const desTopNum = safTopFun( { forCoaBoo : true } ) + rhyPixFun( 'm01' ) + coaHeiNum + rhyPixFun( 'bas' ); // What: Desired Top Number. Why: This scrolls so the target lands the coach's own height plus a base step and a small-step margin below the safe floor, the same threshold the "fits above" check above uses, and what the coach's own render-time placement needs to seat it flush above the target instead of overlapping it. How: This adds the safe floor, its small-step margin, the coach's own height, and a base-step gap. // Vertical Rhythm Base Minus 1 = 11px, Vertical Rhythm Base ~= 14.572px
+					const desTopNum = desTopFun( coaHeiNum ); // What: Desired Top Number. Why: This scrolls so the target lands the coach's own height plus a base step and a small-step margin below the safe floor, the same threshold the "fits above" check above uses, and what the coach's own render-time placement needs to seat it flush above the target instead of overlapping it. How: This calls desTopFun with the coach's own height.
 
 
 					scrAmoFun( freScrEle, freTopNum - desTopNum ); // What: Scroll By Desired Delta. Why: This is deliberately not a scroll that compensates for the padding just added (e.g. scrolling by +resAmoNum), since that would fully cancel the reserve's own effect, undoing the room it just opened up and leaving the coach exactly as short on space as before any reserve existed. How: This calls scrAmoFun with the gap between the target's own fresh top and its desired top.
@@ -2483,12 +2776,12 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 	const meaCoaEle = ( // What: Measure Coach Element. Why: This is a hidden clone of the coach, rendered off-screen the moment a step's content is known, before its target (and so curRecObj) resolves, unlike the real coach below; its only job is to give meaCoaRef's own layout effect something to measure early enough for decResFun (which runs inside the position-tracking effect, as soon as the target is first found, before the real coach exists in the DOM at all) to see this step's real height instead of a stale one measured off whatever the previous, possibly shorter, step happened to be. How: This renders a coach card holding the step's content fixed off-screen, so its measured height is ready before the real coach appears.
 
 
-		<div
+		<CoaCarCom
 			ref={ meaCoaRef }
 
-			className={ cssModObj.coaCarDiv }
+			claStr={ cssModObj.coaCarDiv }
 
-			style={{
+			styObj={{
 				left          : -9999,
 				pointerEvents : 'none',
 				position      : 'fixed',
@@ -2497,49 +2790,12 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 				width         : coaWidNum
 			}}
 
-			data-element-name-hook='coaCarDiv'
-
-			aria-hidden='true'
-		>{ /* What: Coach Card Div Element. Why: This is the hidden clone described above, a second coaCarDiv. How: This renders the same content as the real coach below, but off-screen and pointer-events:none. Its data-element-name-hook is read by the tours and the test suites. */ }
-
-
-			{ !curSteObj.solBoo && <p className={ cssModObj.coaProPar }>Step { curSteNum + 1 } of { totSteNum }</p> }{ /* What: Coach Progress Paragraph Element. Why: Every non-solo step shows its own position in the sequence. How: This renders only when curSteObj.solBoo is falsy. */ }
-
-			<p className={ cssModObj.coaTitPar }>{ curSteObj.titStr }</p>{ /* What: Coach Title Paragraph Element. Why: Every step needs its own heading text. How: This renders curSteObj.titStr directly. */ }
-
-			<p className={ cssModObj.coaBodPar }>{ curSteObj.bodEle }</p>{ /* What: Coach Body Paragraph Element. Why: Every step needs its own explanatory copy. How: This renders curSteObj.bodEle directly. */ }
-
-
-			<div className={` ${ cssModObj.coaRowDiv }   ${ curSteObj.solBoo ? cssModObj.coaRowDivSolo : '' } `}>{ /* What: Coach Row Div Element. Why: This groups the "Skip"/"Back"/"Next" controls into one row, stretched full-width for a solo step. How: This adds the coaRowDiv--solo modifier class whenever curSteObj.solBoo is true. */ }
-
-
-				{ !curSteObj.solBoo && ( // What: Left Nav Visibility Check. Why: A solo step hides the "Skip"/"Back" row entirely, per solBoo's own doc comment in GuiTouCom's own JSDoc above. How: This renders the left nav only for a non-solo step.
-
-
-					<div className={ cssModObj.lefNavDiv }>{ /* What: Left Nav Div Element. Why: This groups "Skip" and the optional "Back" button together on the row's own left side. How: This is only rendered for a non-solo step. */ }
-
-
-						<button className={ cssModObj.touSkiBut }>Skip</button>{ /* What: Tour Skip Button Element. Why: This is the measurer's own inert copy of the real "Skip" button. How: This has no onClick, since the measurer is never actually interactive. */ }
-
-						{ curSteObj.bacBoo && <button className={ cssModObj.touBacBut }>‹ Back</button> }{ /* What: Tour Back Button Element. Why: Only a step that opts in via `bacBoo` shows this. How: This is the measurer's own inert copy of the real "Back" button. */ }
-
-
-					</div>
-
-
-				) }
-
-				<button
-					className={ cssModObj.touNexBut }
-
-					disabled={ curSteObj.cirBoo }
-				>{ priLabStr }</button>{ /* What: Tour Next Button Element. Why: This is the measurer's own inert copy of the real "Next"/"Done" button, disabled exactly when the real one would be. How: This renders priLabStr. */ }
-
-
-			</div>
-
-
-		</div>
+			curSteNum={ curSteNum }
+			curSteObj={ curSteObj }
+			meaBoo
+			priLabStr={ priLabStr }
+			totSteNum={ totSteNum }
+		/> // What: Coach Card Component. Why: This is the hidden clone described above, a second coach card. How: This renders the same content as the real coach below, through the same component, but off-screen and pointer-events:none, with inert buttons.
 
 
 	);
@@ -2615,98 +2871,27 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 			{ !draActBoo && ( // What: Coach Visibility Check. Why: The coach card must hide entirely during a drag gesture, per draActBoo's own doc comment above. How: This renders the coach only while no drag is in progress.
 
 
-				<div
+				<CoaCarCom
 					ref={ reaCoaRef }
 
-					className={` ${ cssModObj.coaCarDiv }   ${ coaLayObj.arrStr === 'coaCarDiv--up' ? cssModObj.coaCarDivUp : '' }   ${ coaLayObj.arrStr === 'coaCarDiv--down' ? cssModObj.coaCarDivDown : '' } `}
+					claStr={` ${ cssModObj.coaCarDiv }   ${ coaLayObj.arrStr === 'coaCarDiv--up' ? cssModObj.coaCarDivUp : '' }   ${ coaLayObj.arrStr === 'coaCarDiv--down' ? cssModObj.coaCarDivDown : '' } `}
 
-					style={{
+					styObj={{
 						'--coa-arr-off' : arrHorNum + 'px',
 						left            : coaLayObj.left,
 						top             : coaLayObj.top,
 						width           : coaWidNum
 					}}
 
-					data-element-name-hook='coaCarDiv'
-				>{ /* What: Coach Card Div Element. Why: This is the real, visible, interactive coach card. How: This positions itself from coaLayObj, coaWidNum, and arrHorNum, and renders its own arrow direction class. Its data-element-name-hook is read by the tours and the test suites. */ }
+					curSteNum={ curSteNum }
+					curSteObj={ curSteObj }
+					priLabStr={ priLabStr }
+					totSteNum={ totSteNum }
 
-
-					{ !curSteObj.solBoo && <p className={ cssModObj.coaProPar }>Step { curSteNum + 1 } of { totSteNum }</p> }{ /* What: Coach Progress Paragraph Element. Why: Every non-solo step shows its own position in the sequence. How: This renders only when curSteObj.solBoo is falsy. */ }
-
-					<p className={ cssModObj.coaTitPar }>{ curSteObj.titStr }</p>{ /* What: Coach Title Paragraph Element. Why: Every step needs its own heading text. How: This renders curSteObj.titStr directly. */ }
-
-					<p className={ cssModObj.coaBodPar }>{ curSteObj.bodEle }</p>{ /* What: Coach Body Paragraph Element. Why: Every step needs its own explanatory copy. How: This renders curSteObj.bodEle directly. */ }
-
-
-
-					<div className={` ${ cssModObj.coaRowDiv }   ${ curSteObj.solBoo ? cssModObj.coaRowDivSolo : '' } `}>{ /* What: Coach Row Div Element. Why: This groups the "Skip"/"Back"/"Next" controls into one row, stretched full-width for a solo step. How: This adds the coaRowDiv--solo modifier class whenever curSteObj.solBoo is true. */ }
-
-
-						{ !curSteObj.solBoo && ( // What: Left Nav Visibility Check. Why: A solo step hides the "Skip"/"Back" row entirely, per solBoo's own doc comment in GuiTouCom's own JSDoc above. How: This renders the left nav only for a non-solo step.
-
-
-							<div className={ cssModObj.lefNavDiv }>{ /* What: Left Nav Div Element. Why: This groups "Skip" and the optional "Back" button together on the row's own left side. How: This is only rendered for a non-solo step. */ }
-
-
-								<button
-									className={ cssModObj.touSkiBut }
-
-									onClick={ skiTouFun }
-								>Skip</button>{ /* What: Tour Skip Button Element. Why: This ends the tour as a non-completion, per skiTouFun's own comment above. How: This calls skiTouFun on click. */ }
-
-								{ curSteObj.bacBoo && ( // What: Back Visibility Check. Why: Only a step that opts in via `bacBoo` shows "Back". How: This renders the "Back" button only while curSteObj.bacBoo is true.
-
-
-									<button
-										className={ cssModObj.touBacBut }
-
-										onClick={ bacSteFun }
-									>‹ Back</button> // What: Tour Back Button Element. Why: "Back" reverses to the previous step. How: This calls bacSteFun on click.
-
-
-								) }
-
-
-							</div>
-
-
-						) }
-
-
-
-						{ curSteObj.cirBoo ? ( // What: Require-Click Check. Why: A cirBoo step needs its "Next" button disabled and explained instead of the normal clickable one. How: This renders the InfTipCom-wrapped disabled button while curSteObj.cirBoo is true.
-
-
-							<InfTipCom labTexStr='Please click the indicated element in order to advance.'>{ /* What: Info Tip Component. Why: A cirBoo step's "Next" button is disabled, and the user needs to be told why. How: This wraps the disabled button below with a hover/tap hint. */ }
-
-
-								<button
-									className={ cssModObj.touNexBut }
-
-									disabled
-								>{ priLabStr }</button>{ /* What: Tour Next Button Element. Why: The user must click the highlighted target itself to advance, not this button. How: This renders priLabStr, always disabled. */ }
-
-
-							</InfTipCom>
-
-
-						) : ( // What: Normal Next Branch. Why: A step without cirBoo just needs the plain clickable button. How: This renders the else branch, taken while curSteObj.cirBoo is false.
-
-
-							<button
-								className={ cssModObj.touNexBut }
-
-								onClick={ priActFun }
-							>{ priLabStr }</button> // What: Tour Next Button Element. Why: A step without cirBoo needs a real, clickable way to advance instead of the disabled InfTipCom-wrapped one above. How: This renders priLabStr and calls priActFun on click.
-
-
-						) }
-
-
-					</div>
-
-
-				</div>
+					onBacFun={ bacSteFun }
+					onPriFun={ priActFun }
+					onSkiFun={ skiTouFun }
+				/> // What: Coach Card Component. Why: This is the real, visible, interactive coach card. How: This positions itself from coaLayObj, coaWidNum, and arrHorNum, renders its own arrow direction class, and wires its buttons to the tour's own handlers.
 
 
 			) }
