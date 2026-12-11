@@ -6,7 +6,7 @@
 import cssModObj from './pickers-catalog.module.css'; // What: CSS Module Object. Why: The item pool tip drops small inline icons into its prose. How: This maps each class name in pickers-catalog.module.css to its hashed module class.
 
 
-import { EDI_HEL_OBJ } from './editor-items.tsx'; // What: Editor Help Object. Why: The item editor's tips share their identifiers, titles, and bodies with the Today and Data catalogs. How: Each editor item below spreads its entry from this object.
+import { EDI_HEL_OBJ } from './editor-items.tsx'; // What: Editor Help Object. Why: The item editor's tips share their identifiers, titles, and bodies with every other catalog that shows the editor. How: Each editor item below spreads its entry from this object.
 import { IcoSvgCom   } from '../ui/icon.tsx';     // What: Icon SVG Component. Why: The item pool tip's body names each row button beside a small inline icon, so a reader can match the tip back to the real control. How: This is rendered inside that tip's body JSX, wrapped in an inline icon span.
 import { SHA_HEL_OBJ } from './shared-items.tsx'; // What: Shared Help Object. Why: The title and body of an item that other catalogs explain the same way live in one place. How: Each shared item below spreads its entry from this object.
 

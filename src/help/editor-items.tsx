@@ -14,11 +14,11 @@ import type { HelIteTyp } from './catalog-item.ts'; // What: Help Item Type. Why
  *
  * @summary
  * The help items that explain the shared item editor (EntEdiCom in
- * ui/entry-editor.tsx), which the Today and Data catalogs both show. Each
- * entry holds everything the two catalogs agree on (identifier, title,
- * padding, and body) and leaves out the selector, since each tab reaches the
- * editor's parts through its own selector. A catalog spreads an entry into its
- * own item and adds its selector.
+ * ui/entry-editor.tsx), which each page that shows the editor explains in
+ * its own catalog. Each entry holds everything those catalogs agree on
+ * (identifier, title, padding, and body) and leaves out the selector, since
+ * each tab reaches the editor's parts through its own selector. A catalog
+ * spreads an entry into its own item and adds its selector.
  *
  * Sections:
  *  - Constants

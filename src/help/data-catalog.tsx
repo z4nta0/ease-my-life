@@ -3,7 +3,7 @@
 
 // #region Imports
 
-import { EDI_HEL_OBJ } from './editor-items.tsx'; // What: Editor Help Object. Why: The item editor's tips share their identifiers, titles, and bodies with the Today catalog. How: Each editor item below spreads its entry from this object.
+import { EDI_HEL_OBJ } from './editor-items.tsx'; // What: Editor Help Object. Why: The item editor's tips share their identifiers, titles, and bodies with every other catalog that shows the editor. How: Each editor item below spreads its entry from this object.
 import { SHA_HEL_OBJ } from './shared-items.tsx'; // What: Shared Help Object. Why: The title and body of an item that other catalogs explain the same way live in one place. How: Each shared item below spreads its entry from this object.
 
 
