@@ -564,9 +564,10 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 	const [ ediIteStr, setEdiIteStr ] = React.useState< string | null >( null ); // What: Editing Item String And Setter. Why: Editing an already-added draft item mirrors the live Pickers tab's own ediIteStr/opeEdiFun/staEdiFun in picker-view.tsx, just bound to pooIteArr + draActObj instead of the real store. How: This holds the ID of whichever committed draft item currently has its editor open, or null.
 	const [ ediCloBoo, setEdiCloBoo ] = React.useState( false );                 // What: Editing Closing Boolean And Setter. Why: Closing a committed draft item's editor needs its own out-animation before it's actually torn down. How: This is flipped true to start that animation.
 
-	const penEdiRef = React.useRef< string | null >( null );                                  // What: Pending Edit Reference. Why: Switching straight from the new-item form (or a different item's editor) into this one must not silently drop the request. How: This holds the target ID to reopen once whatever's currently closing finishes.
-	const cmtCouNum = pooIteArr.filter( ( iteCurObj ) => iteCurObj.id !== actNewStr ).length; // What: Committed Count Number. Why: The count and the "Create Picker" button must not react early to a row still being edited, so its own "Save" hasn't landed yet. How: This counts every pool item except the one still being newly added (actNewStr), so it is declared after actNewStr.
-	const enoIteBoo = cmtCouNum >= 2;                                                         // What: Enough Item Boolean. Why: A picker must have at least 2 real, committed items before it can be created. How: This is true once cmtCouNum reaches 2.
+	const penEdiRef = React.useRef< string | null >( null );                           // What: Pending Edit Reference. Why: Switching straight from the new-item form (or a different item's editor) into this one must not silently drop the request. How: This holds the target ID to reopen once whatever's currently closing finishes.
+	const cmtIteArr = pooIteArr.filter( ( iteCurObj ) => iteCurObj.id !== actNewStr ); // What: Committed Item Array. Why: The count, the Create Picker button, and the pool list must not react early to a row still being edited, so its own "Save" hasn't landed yet. How: This lists every pool item except the one still being newly added (actNewStr), so it is declared after actNewStr.
+	const cmtCouNum = cmtIteArr.length;                                                // What: Committed Count Number. Why: The count and the "Create Picker" button must not react early to a row still being edited. How: This counts cmtIteArr.
+	const enoIteBoo = cmtCouNum >= 2;                                                  // What: Enough Item Boolean. Why: A picker must have at least 2 real, committed items before it can be created. How: This is true once cmtCouNum reaches 2.
 
 
 
@@ -1885,7 +1886,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 					<div className={ cssModObj.itePooDiv }>{ /* What: Item Pool Div Element. Why: The empty-state message, the real pool list, and the add/edit slot below it all share this one section. How: This wraps whichever of those currently applies. */ }
 
 
-						{ pooIteArr.filter( ( iteCurObj ) => iteCurObj.id !== actNewStr ).length === 0 && !actNewStr && ( // What: Empty Pool Check. Why: A pool with no committed items yet (and nothing currently being added) needs its own placeholder message. How: This renders the placeholder only under both conditions.
+						{ cmtCouNum === 0 && !actNewStr && ( // What: Empty Pool Check. Why: A pool with no committed items yet (and nothing currently being added) needs its own placeholder message. How: This renders the placeholder only under both conditions.
 
 
 							<div className={ cssModObj.pooEmpDiv }>Nothing here yet. Add at least 2 items that this picker can choose between, so that there’s a real choice to make.</div> // What: Pool Empty Div Element. Why: An empty draft pool needs a nudge toward adding items. How: This renders a fixed message.
@@ -1895,13 +1896,13 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 
 
-						{ pooIteArr.filter( ( iteCurObj ) => iteCurObj.id !== actNewStr ).length > 0 && ( // What: Non-Empty Pool Check. Why: The real list only needs to render once at least one committed item actually exists. How: This renders pooLisDiv only while that count is above 0.
+						{ cmtCouNum > 0 && ( // What: Non-Empty Pool Check. Why: The real list only needs to render once at least one committed item actually exists. How: This renders pooLisDiv only while that count is above 0.
 
 
 							<div className={ cssModObj.pooLisDiv }>{ /* What: Pool List Div Element. Why: One row per committed draft item needs a shared list container. How: This maps every committed entry of pooIteArr to one row below. */ }
 
 
-								{ pooIteArr.filter( ( iteCurObj ) => iteCurObj.id !== actNewStr ).map( ( curIteObj ) => { // What: Pool Row List Render. Why: Every committed draft item needs its own row, showing its own cadence/weight summary. How: This maps the filtered list to one row per curIteObj.
+								{ cmtIteArr.map( ( curIteObj ) => { // What: Pool Row List Render. Why: Every committed draft item needs its own row, showing its own cadence/weight summary. How: This maps the filtered list to one row per curIteObj.
 
 
 									const sooDayNum = PIC_NAM_OBJ.driDayFun( curIteObj.easeMax ); // What: Soonest Day Number. Why: The row's own ease-meta text needs a human-readable soonest value. How: This converts curIteObj.easeMax back into days.
@@ -1971,9 +1972,8 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 															onClick={ () => { // What: On Click Handler. Why: Confirming a delete starts the row's removal animation, and the focused "Delete" goes with the confirm. How: This asks for focus on the next row's control, clears the confirm state, and marks the row as removing.
 
 
-																const comRowArr = pooIteArr.filter( ( iteCurObj ) => iteCurObj.id !== actNewStr );                            // What: Committed Row Array. Why: The next row is the one after this row among the rows drawn. How: This lists the committed items, the same list the rows are drawn from.
-																const nexIdeStr = comRowArr[ comRowArr.findIndex( ( iteCurObj ) => iteCurObj.id === curIteObj.id ) + 1 ]?.id; // What: Next Identifier String. Why: Focus should land on the row that takes this one's place. How: This reads the ID of the row after this one, undefined for the last row.
-																const nexDelBoo = comRowArr.length - 1 > 2;                                                                   // What: Next Delete Boolean. Why: Once 2 items remain, every row's "Delete" gives way to the explanatory tip, so it cannot hold focus. How: This is true while more than 2 items remain after this delete.
+																const nexIdeStr = cmtIteArr[ cmtIteArr.findIndex( ( iteCurObj ) => iteCurObj.id === curIteObj.id ) + 1 ]?.id; // What: Next Identifier String. Why: Focus should land on the row that takes this one's place. How: This reads the ID of the row after this one, undefined for the last row.
+																const nexDelBoo = cmtCouNum - 1 > 2;                                                                          // What: Next Delete Boolean. Why: Once 2 items remain, every row's "Delete" gives way to the explanatory tip, so it cannot hold focus. How: This is true while more than 2 items remain after this delete.
 
 
 																reqFocFun( firTarFun( ...( nexDelBoo ? [ trgMapObj.getFun( `del:${ nexIdeStr }` ) ] : [] ), trgMapObj.getFun( `edi:${ nexIdeStr }` ), trgMapObj.getFun( 'iteAdd' ) ) ); // What: Focus Request Call. Why: Focus would fall to the page once the removed row unmounts. How: This asks for the next row's "Delete" when it will stay, else its "Edit", else the "Add Item" button.
@@ -2041,7 +2041,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 
 
-													{ pooIteArr.filter( ( iteCurObj ) => iteCurObj.id !== actNewStr ).length <= 2 ? ( // What: Delete Guard Check. Why: A picker must always keep at least 2 committed items, so the last two rows can't offer a real delete button at all. How: This renders a disabled, explanatory InfTipCom instead of a working "Delete" button whenever the pool is at that floor.
+													{ cmtCouNum <= 2 ? ( // What: Delete Guard Check. Why: A picker must always keep at least 2 committed items, so the last two rows can't offer a real delete button at all. How: This renders a disabled, explanatory InfTipCom instead of a working "Delete" button whenever the pool is at that floor.
 
 
 														<InfTipCom
