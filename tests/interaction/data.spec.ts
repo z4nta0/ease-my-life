@@ -7,14 +7,13 @@ import { expect    } from '@playwright/test';      // What: Expect. Why: The err
 import { opeCarFun } from '../support/app.ts';     // What: Open Card Function. Why: A closed Data card hides its sections. How: This opens the card's header when it reads closed.
 import { opeDisFun } from '../support/app.ts';     // What: Open Disclosure Function. Why: A closed Data section hides the editor a flow needs. How: This presses the button when it reads closed.
 import { opeFixFun } from '../support/app.ts';     // What: Open Fixture Function. Why: Each flow starts from real data. How: This opens the backup on a fixed day.
+import { opePicFun } from '../support/app.ts';     // What: Open Picker Function. Why: Flows edit the first picker through its controls. How: This opens its card and controls.
+import { picCarFun } from '../support/app.ts';     // What: Picker Card Function. Why: Most flows use the first picker card. How: This finds it.
 import { reaStaFun } from '../support/storage.ts'; // What: Read State Function. Why: Flows compare saved state before and after. How: This reads it.
 import { selTabFun } from '../support/app.ts';     // What: Select Tab Function. Why: Every flow runs on the Data tab. How: This switches to it.
 import { test      } from '@playwright/test';      // What: Test. Why: Each flow is its own test. How: This declares them.
 import { waiStaFun } from '../support/storage.ts'; // What: Wait State Function. Why: Saves land a moment after each action. How: This waits for them.
 import { watErrFun } from '../support/watch.ts';   // What: Watch Errors Function. Why: A flow fails on any page error. How: This collects them.
-
-
-import type { Page } from '@playwright/test'; // What: Page. Why: Helpers drive the page. How: This types the page parameters.
 
 // #endregion Imports
 
@@ -30,7 +29,6 @@ import type { Page } from '@playwright/test'; // What: Page. Why: Helpers drive 
  *
  * Sections:
  *  - Module State
- *  - Helpers
  *  - Module Init
  *
  * @author z4nta0 <https://github.com/z4nta0>
@@ -44,14 +42,6 @@ import type { Page } from '@playwright/test'; // What: Page. Why: Helpers drive 
 let errMesArr : string[] = []; // What: Error Message Array. Why: Each test's page errors are checked when it ends. How: This holds the current test's list.
 
 // #endregion Module State
-
-
-
-// #region Helpers
-
-const picCarFun = ( curPagObj : Page ) => curPagObj.locator( '[data-element-name-hook~="datCatSec"][data-picker-row-identifier]' ).first(); // What: Picker Card Function. Why: Most flows use the first picker card. How: This finds it.
-
-// #endregion Helpers
 
 
 
@@ -77,12 +67,7 @@ test.afterEach( () => { expect( errMesArr, errMesArr.join( '\n' ) ).toEqual( [] 
 test( 'picker controls save a rename on "Save"', async ( { page : curPagObj } ) => { // What: Controls Rename Test. Why: Controls are a draft until saved. How: This renames a picker, saves, and waits for IndexedDB to hold the new name.
 
 
-	const carSecLoc = picCarFun( curPagObj ); // What: Card Section Locator. Why: The first picker is renamed. How: This finds its card.
-
-
-	await opeCarFun( carSecLoc ); // What: Card Open Call. Why: A closed card hides its sections. How: This opens it when closed.
-
-	await opeDisFun( carSecLoc.locator( '[data-element-name-hook~="catTogBut"]' ).nth( 0 ) ); // What: Controls Open Call. Why: The name lives in the controls. How: This opens them.
+	const carSecLoc = await opePicFun( curPagObj ); // What: Card Section Locator. Why: The first picker is renamed, and its name lives in the controls. How: This opens its card and controls, and hands the card back.
 
 	await carSecLoc.locator( '[data-element-name-hook~="basNamInp"]' ).fill( 'Data Renamed' ); // What: Rename Fill Call. Why: The draft takes the new name. How: This types it.
 

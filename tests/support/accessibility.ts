@@ -41,6 +41,43 @@ const REF_WID_NUM = 320;                                                        
 
 // #region Helpers
 
+// #region aniEndFun
+
+/**
+ * aniEndFun = Animation End Function
+ *
+ * @summary
+ * Waits until every animation running on the page has finished, counting one
+ * that was cut short as finished, since a canceled animation rejects its
+ * promise. A control that slides in on focus is judged where it lands.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The page whose animations to wait
+ *                    out.
+ *
+ * @returns A promise that settles once every animation has finished, with no
+ *          value.
+ *
+ * @example
+ * ```ts
+ * await aniEndFun(curPagObj) // => Promise<void>
+ * ```
+ *
+*/
+
+async function aniEndFun ( curPagObj : Page ) : Promise< void > {
+
+
+	await curPagObj.evaluate( () => Promise.all( document.getAnimations().map( ( aniCurObj ) => aniCurObj.finished.catch( () => undefined ) ) ) ); // What: Animation Finished Wait. Why: A control that slides in on focus is judged where it lands. How: This waits for every running animation to finish, counting one cut short as finished, since a canceled animation rejects its promise.
+
+
+}
+
+// #endregion aniEndFun
+
+
+
 // #region sidOveFun
 
 /**
@@ -115,7 +152,7 @@ function vioLinFun ( vioResArr : Result[] ) : string[] {
 
 // #region Exports
 
-export { AXE_TAG_ARR, REF_WID_NUM, sidOveFun, vioLinFun }; // What: Named Exports. Why: The rule set, the way violations are reported, the reflow width, and the overflow reading are each written once, here. How: This exports them by name.
+export { aniEndFun, AXE_TAG_ARR, REF_WID_NUM, sidOveFun, vioLinFun }; // What: Named Exports. Why: The rule set, the way violations are reported, the reflow width, and the overflow reading are each written once, here. How: This exports them by name.
 
 // #endregion Exports
 

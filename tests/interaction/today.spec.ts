@@ -15,6 +15,7 @@ import { REM_CAR_STR } from '../support/today.ts';   // What: Reminder Card Stri
 import { seeAniFun   } from '../support/watch.ts';   // What: Seen Animation Function. Why: Flows confirm their animations played. How: This checks the record.
 import { selTabFun   } from '../support/app.ts';     // What: Select Tab Function. Why: The streak test pushes an item from the Pickers tab. How: This switches tabs.
 import { test        } from '@playwright/test';      // What: Test. Why: Each flow is its own test. How: This declares them.
+import { uniCarFun   } from '../support/today.ts';   // What: Unique Card Function. Why: Re-roll and skip need a card tied to a known entry. How: This finds an unchecked, uniquely named pick card.
 import { waiStaFun   } from '../support/storage.ts'; // What: Wait State Function. Why: Saves land a moment after each action. How: This waits for them.
 import { watErrFun   } from '../support/watch.ts';   // What: Watch Errors Function. Why: A flow fails on any page error. How: This collects them.
 import { wriStaFun   } from '../support/storage.ts'; // What: Write State Function. Why: The refill flow stages an item about to run out. How: This saves the staged state.
@@ -112,75 +113,6 @@ const cheAllFun = async ( curPagObj : Page ) : Promise< void > => { // What: Che
 // #endregion cheAllFun
 
 
-
-// #region picCarFun
-
-/**
- * picCarFun = Pick Card Function
- *
- * @summary
- * Finds an unchecked pick card whose item name no other entry card shows,
- * among pickers of the given modes, so a click on its action buttons lands
- * on a known entry. Returns its locator and entry, or null.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param curPagObj - Current Page Object: The page to look on.
- * @param modNamArr - Mode Name Array: Which picker modes qualify.
- *
- * @returns A promise that resolves with the card and its entry ID, or null.
- *
- * @example
- * ```ts
- * await picCarFun(curPagObj, ['random']) // => { carLoc, entIdeStr }
- * ```
- *
-*/
-
-const picCarFun = async ( curPagObj : Page, modNamArr : string[] ) => { // What: Pick Card Function. Why: Re-roll and skip need a card tied to a known entry. How: This matches an entry to a uniquely named card.
-
-
-	const staAppObj = ( await reaStaFun( curPagObj ) )!; // What: State App Object. Why: Entries and names come from the saved state. How: This reads it. // What: Non-Null Note. Why: The day's list was already saved. How: The ! tells TypeScript a state exists.
-	const namLabArr = await curPagObj.locator( `${ ENT_CAR_STR } [data-element-name-hook~="carCheBut"]` ).evaluateAll( ( butEleArr ) => butEleArr.map( ( butDomEle ) => butDomEle.getAttribute( 'aria-label' ) || '' ) ); // What: Name Label Array. Why: A unique name identifies a card. How: This reads every entry card's button label.
-
-
-	for ( const curEntObj of staAppObj.today.entries ) { // What: Entry Loop. Why: The first qualifying entry is used. How: This checks each in turn.
-
-
-		const namTexStr = staAppObj.items.find( ( curIteObj ) => curIteObj.id === curEntObj.itemId )?.name || '';     // What: Name Text String. Why: The card shows its item's name. How: This looks it up.
-		const modNamStr = staAppObj.pickers.find( ( curPicObj ) => curPicObj.id === curEntObj.pickerId )?.mode || ''; // What: Mode Name String. Why: Only some modes qualify. How: This reads the entry's picker mode.
-
-		const modMatBoo = modNamArr.includes( modNamStr );                                                                // What: Mode Match Boolean. Why: Only listed modes qualify. How: This checks the entry's mode against the list.
-		const uniLabBoo = namLabArr.filter( ( labTexStr ) => labTexStr === `Mark ${ namTexStr } complete` ).length === 1; // What: Unique Label Boolean. Why: A shared name would make the card ambiguous. How: This checks only one card carries the name.
-
-		const quaEntBoo = !curEntObj.done && !curEntObj.kind && modMatBoo && uniLabBoo; // What: Qualify Entry Boolean. Why: Only an unchecked, uniquely named pick of a listed mode qualifies. How: This combines the checks.
-
-
-		if ( !quaEntBoo ) continue; // What: Qualify Guard. Why: A card that doesn't qualify is passed over. How: This skips the rest.
-
-
-
-		return { // What: Card Return. Why: The caller clicks within this card. How: This returns the card and its entry ID.
-
-
-			entIdeStr : curEntObj.eid, // What: Entry Identifier String. Why: The caller checks the saved entry afterward. How: This is the entry's ID.
-
-			carLoc : curPagObj.locator( ENT_CAR_STR ).filter( { has : curPagObj.locator( `[aria-label="Mark ${ namTexStr } complete"]` ) } ) // What: Card Locator. Why: The caller clicks within it. How: This finds the card holding the named check button.
-
-
-		};
-
-
-	}
-
-
-
-	return null; // What: No Card Return. Why: Nothing qualified. How: This returns null.
-
-
-};
-
-// #endregion picCarFun
 
 // #endregion Helpers
 
@@ -340,14 +272,15 @@ test( 're-rolling and skipping animate and save', async ( { page : curPagObj } )
 
 	// #region Re-Roll
 
-	const rolCarObj = ( await picCarFun( curPagObj, [ 'dynamic', 'random', 'weighted' ] ) )!; // What: Roll Card Object. Why: A draw-mode card can re-roll. How: This finds one. // What: Non-Null Note. Why: The backup's fixed day has a draw-mode pick. How: The ! tells TypeScript one was found.
+	const rolStaObj = ( await reaStaFun( curPagObj ) )!; // What: Roll State Object. Why: The card finder reads the saved entries and pickers. How: This reads the state. // What: Non-Null Note. Why: The day's list was already saved. How: The ! tells TypeScript a state exists.
+	const rolCarObj = ( await uniCarFun( curPagObj, rolStaObj, ( curEntObj ) => [ 'dynamic', 'random', 'weighted' ].includes( rolStaObj.pickers.find( ( curPicObj ) => curPicObj.id === curEntObj.pickerId )?.mode || '' ) ) )!; // What: Roll Card Object. Why: A draw-mode card can re-roll. How: This finds one whose picker draws by one of those modes. // What: Non-Null Note. Why: The backup's fixed day has a draw-mode pick. How: The ! tells TypeScript one was found.
 
 
 	await rcdAniFun( curPagObj ); // What: Recording Start Call. Why: The re-roll spin is confirmed. How: This starts recording.
 
 	await rolCarObj.carLoc.locator( '[aria-label="Re-Roll"]' ).click(); // What: Re-Roll Click Call. Why: Re-rolls go through the real button. How: This clicks it.
 
-	await waiStaFun( curPagObj, ( staAppObj ) => staAppObj.pickLog.some( ( logRowObj ) => logRowObj.eid === rolCarObj.entIdeStr && logRowObj.outcome === 'rejected' ), 're-roll saved' ); // What: Re-Roll Save Wait. Why: The old pick must be rejected in the log. How: This waits for the rejected row.
+	await waiStaFun( curPagObj, ( staAppObj ) => staAppObj.pickLog.some( ( logRowObj ) => logRowObj.eid === rolCarObj.curEntObj.eid && logRowObj.outcome === 'rejected' ), 're-roll saved' ); // What: Re-Roll Save Wait. Why: The old pick must be rejected in the log. How: This waits for the rejected row.
 
 	expect( await seeAniFun( curPagObj, 'todCarArt--rolling' ), 'card roll' ).toBe( true ); // What: Roll Animation Assertion. Why: The card spins while re-rolling. How: This checks its class appeared.
 
@@ -357,14 +290,15 @@ test( 're-rolling and skipping animate and save', async ( { page : curPagObj } )
 
 	// #region Skip
 
-	const skiCarObj = ( await picCarFun( curPagObj, [ 'dynamic', 'ease-down', 'ease-up', 'random', 'weighted' ] ) )!; // What: Skip Card Object. Why: Any pick can be skipped. How: This finds one. // What: Non-Null Note. Why: The fixed day has several picks. How: The ! tells TypeScript one was found.
+	const skiStaObj = ( await reaStaFun( curPagObj ) )!; // What: Skip State Object. Why: The card finder reads the saved entries and pickers. How: This reads the state. // What: Non-Null Note. Why: The day's list was already saved. How: The ! tells TypeScript a state exists.
+	const skiCarObj = ( await uniCarFun( curPagObj, skiStaObj, ( curEntObj ) => [ 'dynamic', 'ease-down', 'ease-up', 'random', 'weighted' ].includes( skiStaObj.pickers.find( ( curPicObj ) => curPicObj.id === curEntObj.pickerId )?.mode || '' ) ) )!; // What: Skip Card Object. Why: Any pick can be skipped. How: This finds one whose picker uses any mode. // What: Non-Null Note. Why: The fixed day has several picks. How: The ! tells TypeScript one was found.
 
 
 	await rcdAniFun( curPagObj ); // What: Recording Restart Call. Why: The skip's slide-out is confirmed separately. How: This restarts recording.
 
 	await skiCarObj.carLoc.locator( '[aria-label="Skip"]' ).click(); // What: Skip Click Call. Why: Skips go through the real button. How: This clicks it.
 
-	await waiStaFun( curPagObj, ( staAppObj ) => !staAppObj.today.entries.some( ( curEntObj ) => curEntObj.eid === skiCarObj.entIdeStr ), 'skip saved' ); // What: Skip Save Wait. Why: The entry must leave the list. How: This waits for it to go.
+	await waiStaFun( curPagObj, ( staAppObj ) => !staAppObj.today.entries.some( ( curEntObj ) => curEntObj.eid === skiCarObj.curEntObj.eid ), 'skip saved' ); // What: Skip Save Wait. Why: The entry must leave the list. How: This waits for it to go.
 
 	expect( await seeAniFun( curPagObj, 'todCarArt--removing' ), 'card removal' ).toBe( true ); // What: Removal Animation Assertion. Why: A skipped card slides out. How: This checks its class appeared.
 

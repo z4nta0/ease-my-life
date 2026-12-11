@@ -3,6 +3,7 @@
 
 // #region Imports
 
+import { addIteFun } from '../support/app.ts';    // What: Add Items Function. Why: A new picker and a draft each need two items. How: This adds them through the rows.
 import { addRemFun } from '../support/app.ts';    // What: Add Reminder Function. Why: The reminder results need a reminder added through the real form. How: This opens the quick-add form, types the name, and saves it.
 import { conDelFun } from '../support/app.ts';    // What: Confirm Delete Function. Why: Each delete is confirmed from the keyboard through the footer's button and the confirm's own. How: This focuses and presses each in turn.
 import { expect    } from '@playwright/test';     // What: Expect. Why: Each check passes only when the result is announced and focus lands where it should. How: This asserts on what each check reads.
@@ -11,6 +12,7 @@ import { opeDisFun } from '../support/app.ts';    // What: Open Disclosure Funct
 import { opeFixFun } from '../support/app.ts';    // What: Open Fixture Function. Why: The Settings tab needs the app loaded with data. How: This loads the backup and opens the app.
 import { opeImpFun } from '../support/states.ts'; // What: Open Import Function. Why: The import results need the confirm row open and settled. How: This exports the backup, chooses it on the import row, and waits for the confirm button to hold focus.
 import { opeResFun } from '../support/states.ts'; // What: Open Reset Function. Why: The reset result needs the confirm pair open and settled. How: This presses the reset row's "Reset" and waits for the pair.
+import { opeSecFun } from '../support/app.ts';    // What: Open Section Function. Why: A closed section hides what a check needs. How: This opens the card's section by its label when it reads closed.
 import { selTabFun } from '../support/app.ts';    // What: Select Tab Function. Why: Each form lives on its own tab. How: This switches to it.
 import { senFilFun } from '../support/app.ts';    // What: Send Filled Function. Why: The failed, sent, and copied checks send the form with the server's answer faked. How: This fills the open form, fakes the answer, and presses "Send".
 import { subHolFun } from '../support/app.ts';    // What: Submit Holiday Function. Why: The holiday result needs a holiday added through the real form. How: This fills the form and presses "Add".
@@ -218,21 +220,7 @@ test( 'a created picker is announced and focus moves to its heading', async ( { 
 	await curPagObj.locator( '[data-element-name-hook~="modOptLab"][data-mode-option-key="random"]' ).click(); // What: Mode Choice Call. Why: A picker needs a mode. How: This picks "Truly Random".
 	await curPagObj.locator( '[data-element-name-hook~="forNexBut"]' ).click();                                // What: Next Click Call. Why: Items come on the second step. How: This moves on.
 
-
-	for ( const iteNamStr of [ 'Announced Item A', 'Announced Item B' ] ) { // What: Item Add Loop. Why: A new picker needs two items. How: This adds each in turn.
-
-
-		await curPagObj.locator( '[data-element-name-hook~="iteAddBut"]' ).click(); // What: Item Add Call. Why: Each item starts from the add button. How: This opens a new row.
-
-		await curPagObj.locator( '[data-element-name-hook~="rowNamInp"]' ).last().fill( iteNamStr ); // What: Item Name Call. Why: Each item needs a name. How: This types it.
-
-		await curPagObj.locator( '[data-element-name-hook~="iteSavBut"]' ).last().click(); // What: Item Save Call. Why: The item joins the form's pool. How: This saves it.
-
-		await curPagObj.waitForTimeout( 600 ); // What: Row Settle Wait. Why: A saved row commits after its close animation. How: This waits for it.
-
-
-	}
-
+	await addIteFun( curPagObj, curPagObj, 'iteAddBut', [ 'Announced Item A', 'Announced Item B' ] ); // What: Item Add Call. Why: A new picker needs two items. How: This adds each in turn through the form's rows.
 
 	await curPagObj.locator( '[data-element-name-hook~="forCreBut"]' ).click(); // What: Create Click Call. Why: "Create Picker" saves the picker. How: This clicks it.
 
@@ -290,21 +278,7 @@ test( 'a created Data tab picker is announced and focus moves to its card', asyn
 
 	await draLoc.locator( '[data-element-name-hook~="picFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Add Items' } ).click(); // What: Add Items Click Call. Why: The Items section has to open before a draft can save. How: This presses "Add Items".
 
-
-	for ( const iteNamStr of [ 'Draft Item A', 'Draft Item B' ] ) { // What: Item Add Loop. Why: A draft needs two items. How: This adds each in turn.
-
-
-		await draLoc.locator( '[data-element-name-hook~="rowAddBut"]' ).click(); // What: Item Add Call. Why: Each item starts from the add button. How: This opens a new row.
-
-		await draLoc.locator( '[data-element-name-hook~="rowNamInp"]' ).last().fill( iteNamStr ); // What: Item Name Call. Why: Each item needs a name. How: This types it.
-
-		await draLoc.locator( '[data-element-name-hook~="iteSavBut"]' ).last().click(); // What: Item Save Call. Why: The item joins the draft. How: This saves it.
-
-		await curPagObj.waitForTimeout( 600 ); // What: Row Settle Wait. Why: A saved row commits after its close animation. How: This waits for it.
-
-
-	}
-
+	await addIteFun( curPagObj, draLoc, 'rowAddBut', [ 'Draft Item A', 'Draft Item B' ] ); // What: Item Add Call. Why: A draft needs two items. How: This adds each in turn through the draft's rows.
 
 	await draLoc.locator( '[data-element-name-hook~="picFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Save' } ).click(); // What: Draft Save Click Call. Why: "Save" creates the picker. How: This presses it.
 
@@ -378,10 +352,7 @@ test( 'a deleted Data tab reminder is announced through the shared live region',
 
 
 
-	const iteTogLoc = remSecLoc.locator( '[data-element-name-hook~="catTogBut"]' ).filter( { hasText : 'Items' } ); // What: Items Toggle Locator. Why: The reminder rows live inside Items. How: This finds the toggle.
-
-
-	await opeDisFun( iteTogLoc ); // What: Items Open Call. Why: A closed section hides its rows. How: This opens Items when it reads closed.
+	await opeSecFun( remSecLoc, 'Items' ); // What: Items Open Call. Why: A closed section hides its rows. How: This opens Items when it reads closed.
 
 
 
@@ -413,10 +384,7 @@ test( 'a saved Data tab reminder is announced through the shared live region', a
 
 
 
-	const iteTogLoc = remSecLoc.locator( '[data-element-name-hook~="catTogBut"]' ).filter( { hasText : 'Items' } ); // What: Items Toggle Locator. Why: The reminder rows live inside Items. How: This finds the toggle.
-
-
-	await opeDisFun( iteTogLoc ); // What: Items Open Call. Why: A closed section hides its rows. How: This opens Items when it reads closed.
+	await opeSecFun( remSecLoc, 'Items' ); // What: Items Open Call. Why: A closed section hides its rows. How: This opens Items when it reads closed.
 
 
 
@@ -492,10 +460,7 @@ test( 'a saved Data tab item is announced through the shared live region', async
 	await opeCarFun( picLoc ); // What: Card Open Call. Why: The card's disclosures sit inside it once it's open. How: This opens it when closed.
 
 
-	const iteTogLoc = picLoc.locator( '[data-element-name-hook~="catTogBut"]' ).filter( { hasText : 'Items' } ); // What: Items Toggle Locator. Why: The item rows live inside Items. How: This finds the toggle.
-
-
-	await opeDisFun( iteTogLoc ); // What: Items Open Call. Why: A closed section hides its rows. How: This opens Items when it reads closed.
+	await opeSecFun( picLoc, 'Items' ); // What: Items Open Call. Why: A closed section hides its rows. How: This opens Items when it reads closed.
 
 
 
@@ -523,10 +488,7 @@ test( 'a deleted Data tab item is announced through the shared live region', asy
 	await opeCarFun( picLoc ); // What: Card Open Call. Why: The card's disclosures sit inside it once it's open. How: This opens it when closed.
 
 
-	const iteTogLoc = picLoc.locator( '[data-element-name-hook~="catTogBut"]' ).filter( { hasText : 'Items' } ); // What: Items Toggle Locator. Why: The item rows live inside Items. How: This finds the toggle.
-
-
-	await opeDisFun( iteTogLoc ); // What: Items Open Call. Why: A closed section hides its rows. How: This opens Items when it reads closed.
+	await opeSecFun( picLoc, 'Items' ); // What: Items Open Call. Why: A closed section hides its rows. How: This opens Items when it reads closed.
 
 
 
@@ -588,10 +550,7 @@ test( 'a saved Data tab reminders Controls matrix is announced through the share
 
 
 
-	const conTogLoc = remSecLoc.locator( '[data-element-name-hook~="catTogBut"]' ).filter( { hasText : 'Controls' } ); // What: Controls Toggle Locator. Why: The matrix and its "Save" live inside Controls. How: This finds the toggle.
-
-
-	await opeDisFun( conTogLoc ); // What: Controls Open Call. Why: A closed section hides the matrix. How: This opens Controls when it reads closed.
+	await opeSecFun( remSecLoc, 'Controls' ); // What: Controls Open Call. Why: A closed section hides the matrix. How: This opens Controls when it reads closed.
 
 
 

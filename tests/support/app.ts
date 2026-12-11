@@ -51,6 +51,60 @@ const TIP_URL_STR = '/robots.txt?tip-page'; // What: Tip URL String. Why: The "B
 
 // #region Helpers
 
+// #region addIteFun
+
+/**
+ * addIteFun = Add Items Function
+ *
+ * @summary
+ * Adds items to a picker being built, the way a person does: for each name it
+ * presses the add button, types the name into the new row, and saves the row,
+ * then waits for the saved row to commit after its close animation. It expects
+ * the form's or draft's items step open.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The page running the app.
+ * @param scoObj    - Scope Object: The page or the draft's locator that holds
+ *                    the add button and the rows.
+ * @param addHooStr - Add Hook String: The identity hook of the add button,
+ *                    which the form and the draft name differently.
+ * @param iteNamArr - Item Name Array: The names to give the items, in order.
+ *
+ * @returns A promise that settles once the last row has committed, with no
+ *          value.
+ *
+ * @example
+ * ```ts
+ * await addIteFun(curPagObj, curPagObj, 'iteAddBut', ['A', 'B']) // => void
+ * ```
+ *
+*/
+
+const addIteFun = async ( curPagObj : Page, scoObj : Locator | Page, addHooStr : string, iteNamArr : string[] ) : Promise< void > => { // What: Add Items Function. Why: Several suites build a picker with items. How: This adds each named item through its own row.
+
+
+	for ( const iteNamStr of iteNamArr ) { // What: Item Add Loop. Why: A picker needs its items to be created. How: This adds each in turn.
+
+
+		await scoObj.locator( `[data-element-name-hook~="${ addHooStr }"]` ).click(); // What: Item Add Call. Why: Each item starts from the add button. How: This opens a new row.
+
+		await scoObj.locator( '[data-element-name-hook~="rowNamInp"]' ).last().fill( iteNamStr ); // What: Item Name Call. Why: Each item needs a name. How: This types it.
+
+		await scoObj.locator( '[data-element-name-hook~="iteSavBut"]' ).last().click(); // What: Item Save Call. Why: The item joins the picker's pool. How: This saves it.
+
+		await curPagObj.waitForTimeout( 600 ); // What: Row Settle Wait. Why: A saved row commits after its close animation. How: This waits for it.
+
+
+	}
+
+
+};
+
+// #endregion addIteFun
+
+
+
 // #region addRemFun
 
 /**
@@ -131,6 +185,55 @@ const conDelFun = async ( curPagObj : Page, delButLoc : Locator ) : Promise< voi
 };
 
 // #endregion conDelFun
+
+
+
+// #region neiRemFun
+
+/**
+ * neiRemFun = Neighbor Reminder Function
+ *
+ * @summary
+ * Finds the due reminder card a test removes and the check button that should
+ * take focus afterward. It lists the check button labels of every real due
+ * card, takes the first card whose label holds the given name, and reads the
+ * label after it, else the one before. It expects the Today tab open.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The page running the app.
+ * @param namKeyStr - Name Key String: Text the target card's check button
+ *                    label holds.
+ *
+ * @returns A promise that resolves with every due card's locator, the target
+ *          card's index, and its neighbor's check button label.
+ *
+ * @example
+ * ```ts
+ * await neiRemFun(curPagObj, 'Focus Skip A') // => { allCarLoc, ... }
+ * ```
+ *
+*/
+
+const neiRemFun = async ( curPagObj : Page, namKeyStr : string ) => { // What: Neighbor Reminder Function. Why: A removed reminder's focus lands on a neighboring card's check button. How: This finds the card and its neighbor's label.
+
+
+	const allCarLoc = curPagObj.locator( '[data-element-name-hook~="remCarArt"]:not( [data-element-name-hook~="tutCarArt"] )' ); // What: Due Card Locator. Why: The neighbor is whichever due card follows or precedes the removed one. How: This finds every real reminder card.
+
+	const namArr = await allCarLoc.evaluateAll( ( eleArr ) => eleArr.map( ( eleCur ) => eleCur.querySelector( '[data-element-name-hook~="carCheBut"]' )?.getAttribute( 'aria-label' ) ?? '' ) ); // What: Check Label Array. Why: Each card's check button is named for its reminder. How: This reads each card's check label.
+
+	const namIndNum = namArr.findIndex( ( labStr ) => labStr.includes( namKeyStr ) ); // What: Name Index Number. Why: The neighbor is counted from the removed card's place. How: This finds the first card whose label holds the name.
+
+	const neiLabStr = namArr[ namIndNum + 1 ] ?? namArr[ namIndNum - 1 ]; // What: Neighbor Label String. Why: Focus goes to the next card's check button, else the previous one's. How: This reads the label after the card's, else the one before.
+
+
+
+	return { allCarLoc, namIndNum, neiLabStr }; // What: Neighbor Return. Why: The caller clicks within the card and checks the neighbor's focus. How: This returns the card locator, its index, and the neighbor's label.
+
+
+};
+
+// #endregion neiRemFun
 
 
 
@@ -298,6 +401,115 @@ const opeFixFun = async ( curPagObj : Page, dayIsoStr : string = '2026-10-05' ) 
 
 
 
+// #region opeSecFun
+
+/**
+ * opeSecFun = Open Section Function
+ *
+ * @summary
+ * Opens one named section of a Data card or Today card, such as its Controls
+ * or Items, by finding its toggle through the label it holds and opening it
+ * only when it reads closed.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param carLoc    - Card Locator: The card holding the section.
+ * @param labTexStr - Label Text String: The text of the section's toggle, such
+ *                    as "Items".
+ *
+ * @returns A promise that settles once the section is open, with no value.
+ *
+ * @example
+ * ```ts
+ * await opeSecFun(carLoc, 'Items') // => Promise<void>
+ * ```
+ *
+*/
+
+const opeSecFun = async ( carLoc : Locator, labTexStr : string ) : Promise< void > => { // What: Open Section Function. Why: A closed section hides what a test needs. How: This opens the section's toggle when it reads closed.
+
+
+	await opeDisFun( carLoc.locator( '[data-element-name-hook~="catTogBut"]' ).filter( { hasText : labTexStr } ) ); // What: Section Toggle Open Call. Why: Each section has its own toggle, named for it. How: This finds the toggle holding the label and opens it when closed.
+
+
+};
+
+// #endregion opeSecFun
+
+
+
+// #region picCarFun
+
+/**
+ * picCarFun = Picker Card Function
+ *
+ * @summary
+ * Finds the first picker's card on the Data tab, which most flows there use.
+ * It expects the Data tab open and changes nothing.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The page running the app.
+ *
+ * @returns The first picker card's locator.
+ *
+ * @example
+ * ```ts
+ * picCarFun(curPagObj) // => the first picker's card locator
+ * ```
+ *
+*/
+
+const picCarFun = ( curPagObj : Page ) : Locator => curPagObj.locator( '[data-element-name-hook~="datCatSec"][data-picker-row-identifier]' ).first(); // What: Picker Card Function. Why: Most flows use the first picker card. How: This finds it.
+
+// #endregion picCarFun
+
+
+
+// #region opePicFun
+
+/**
+ * opePicFun = Open Picker Function
+ *
+ * @summary
+ * Opens the first picker's Data card and its first section, Controls, the way
+ * a person does, each only when it reads closed, and hands back the card. It
+ * expects the Data tab open.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The page running the app.
+ *
+ * @returns A promise that resolves with the opened card's locator.
+ *
+ * @example
+ * ```ts
+ * await opePicFun(curPagObj) // => the first picker's card locator
+ * ```
+ *
+*/
+
+const opePicFun = async ( curPagObj : Page ) : Promise< Locator > => { // What: Open Picker Function. Why: Several suites edit the first picker through its controls. How: This opens its card and its first section.
+
+
+	const carSecLoc = picCarFun( curPagObj ); // What: Card Section Locator. Why: The first picker is edited. How: This finds its card.
+
+
+	await opeCarFun( carSecLoc ); // What: Card Open Call. Why: A closed card hides its controls. How: This opens it.
+
+	await opeDisFun( carSecLoc.locator( '[data-element-name-hook~="catTogBut"]' ).first() ); // What: Controls Open Call. Why: The first picker's fields live in the controls. How: This opens them.
+
+
+
+	return carSecLoc; // What: Card Return. Why: The caller edits within the card. How: This hands it back.
+
+
+};
+
+// #endregion opePicFun
+
+
+
 // #region selTabFun
 
 /**
@@ -438,7 +650,7 @@ const subHolFun = async ( curPagObj : Page, holNamStr : string, holDatStr : stri
 
 // #region Exports
 
-export { addRemFun, conDelFun, opeCarFun, opeDayFun, opeDisFun, opeFixFun, selTabFun, senFilFun, subHolFun, TIP_URL_STR }; // What: Named Exports. Why: Suites open days and Data cards, load the backup, switch tabs, and add reminders and holidays through these helpers, and read the tip placeholder. How: This exports the helpers and the tip placeholder by name.
+export { addIteFun, addRemFun, conDelFun, neiRemFun, opeCarFun, opeDayFun, opeDisFun, opeFixFun, opePicFun, opeSecFun, picCarFun, selTabFun, senFilFun, subHolFun, TIP_URL_STR }; // What: Named Exports. Why: Suites open days and Data cards, load the backup, switch tabs, and add reminders and holidays through these helpers, and read the tip placeholder. How: This exports the helpers and the tip placeholder by name.
 
 // #endregion Exports
 

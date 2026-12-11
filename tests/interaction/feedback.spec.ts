@@ -1131,6 +1131,91 @@ async function reaHitFun ( hanCurObj : ElementHandle< Element > ) : Promise< boo
 
 
 
+// #region firReaFun
+
+/**
+ * firReaFun = First Reachable Function
+ *
+ * @summary
+ * Finds the first of one kind's samples that the pointer can reach, checking
+ * each in order through reaHitFun and stopping at the first that passes. A
+ * sample covered by a bar can't be hovered, while another of its kind may be
+ * clear.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param samHanArr - Sample Handle Array: The samples of one kind, in the
+ *                    order to try them.
+ *
+ * @returns A promise that resolves with the first reachable sample, or null
+ *          when none is reached.
+ *
+ * @example
+ * ```ts
+ * await firReaFun(kinCurArr) // => the first handle the pointer reaches
+ * ```
+ *
+*/
+
+async function firReaFun ( samHanArr : ElementHandle< Element >[] ) : Promise< ElementHandle< Element > | null > {
+
+
+	for ( const samCurObj of samHanArr ) if ( await reaHitFun( samCurObj ) ) return samCurObj; // What: Reachable Sample Loop. Why: A sample covered by a bar can't be hovered, while another of its kind may be clear. How: This returns the first sample the pointer reaches.
+
+
+
+	return null; // What: None Reached Return. Why: A kind none of whose samples the pointer reaches can't be hovered. How: This reports that none was reached.
+
+
+}
+
+// #endregion firReaFun
+
+
+
+// #region resSnaFun
+
+/**
+ * resSnaFun = Rest Snapshot Function
+ *
+ * @summary
+ * Reads an element's resting look: it parks the pointer clear of the page,
+ * waits for any earlier hover to finish fading, then records the element and
+ * everything inside it for the properties the hover checks compare.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The page whose pointer to park.
+ * @param hanCurObj - Handle Current Object: The element whose resting look is
+ *                    read.
+ *
+ * @returns A promise that resolves with the element's snapshot.
+ *
+ * @example
+ * ```ts
+ * await resSnaFun(curPagObj, conCurObj) // => [ { durArr, valArr }, ... ]
+ * ```
+ *
+*/
+
+async function resSnaFun ( curPagObj : Page, hanCurObj : ElementHandle< Element > ) {
+
+
+	await parMovFun( curPagObj ); // What: Pointer Park Call. Why: The resting look is read with nothing hovered. How: This moves the pointer to a clear spot.
+
+	await hanCurObj.evaluate( aniFinFun ); // What: Rest Settle Call. Why: Any earlier hover has to finish fading before the resting look is read. How: This waits two frames, then for every finite animation on the element, inside it, and above it to end.
+
+
+
+	return hanCurObj.evaluate( snaEleFun, CON_PRO_ARR ); // What: Rest Snapshot Return. Why: The resting look is what hover is compared with. How: This records the element and everything inside it.
+
+
+}
+
+// #endregion resSnaFun
+
+
+
 // #region stiConFun
 
 /**
@@ -1273,10 +1358,7 @@ async function feeProFun ( curPagObj : Page, staIdeStr : string, redMotBoo : boo
 	for ( const kinCurArr of kinHanArr ) { // What: Kind Probe Loop. Why: Every kind of control has to respond. How: This reads the first reachable control of each kind at rest, hovered, pressed, unfocused, and focused, a text field skipping the press.
 
 
-		let conCurObj : ElementHandle< Element > | null = null; // What: Control Current Object. Why: The kind is probed through the first sample the pointer reaches. How: This holds it, or null when none is reached.
-
-
-		for ( const samCurObj of kinCurArr ) if ( !conCurObj && await reaHitFun( samCurObj ) ) conCurObj = samCurObj; // What: Reachable Sample Loop. Why: A sample covered by a bar can't be hovered, while another of its kind may be clear. How: This keeps the first sample the pointer reaches.
+		const conCurObj = await firReaFun( kinCurArr ); // What: Control Current Object. Why: The kind is probed through the first sample the pointer reaches. How: This holds it, or null when none is reached.
 
 
 
@@ -1301,12 +1383,7 @@ async function feeProFun ( curPagObj : Page, staIdeStr : string, redMotBoo : boo
 
 
 
-		await parMovFun( curPagObj ); // What: Pointer Park Call. Why: The resting look is read with nothing hovered. How: This moves the pointer to a clear spot.
-
-		await looHanObj.evaluate( aniFinFun ); // What: Rest Settle Call. Why: Any earlier hover has to finish fading before the resting look is read. How: This waits two frames, then for every finite animation on the element, inside it, and above it to end.
-
-
-		const resSnaArr = await looHanObj.evaluate( snaEleFun, CON_PRO_ARR ); // What: Rest Snapshot Array. Why: The resting look is what hover is compared with. How: This records the control and everything inside it.
+		const resSnaArr = await resSnaFun( curPagObj, looHanObj ); // What: Rest Snapshot Array. Why: The resting look is what hover is compared with. How: This records the control and everything inside it.
 
 
 		await looHanObj.hover( { force : true } ); // What: Control Hover Call. Why: Hover feedback is the first thing checked, and the reach check already found the control clear. How: This moves the pointer onto the control, skipping Playwright's own waits, which a sliding skip link could hold up.
@@ -1436,10 +1513,7 @@ async function hovProFun ( curPagObj : Page, redMotBoo : boolean ) : Promise< st
 	for ( const kinCurArr of kinHanArr ) { // What: Kind Probe Loop. Why: Every kind of card has to respond to hover. How: This reads the first reachable one of each kind at rest and hovered.
 
 
-		let tarCurObj : ElementHandle< Element > | null = null; // What: Target Current Object. Why: The kind is probed through the first sample the pointer reaches. How: This holds it, or null when none is reached.
-
-
-		for ( const samCurObj of kinCurArr ) if ( !tarCurObj && await reaHitFun( samCurObj ) ) tarCurObj = samCurObj; // What: Reachable Sample Loop. Why: A card covered by a bar can't be hovered, while another of its kind may be clear. How: This keeps the first sample the pointer reaches.
+		const tarCurObj = await firReaFun( kinCurArr ); // What: Target Current Object. Why: The kind is probed through the first sample the pointer reaches. How: This holds it, or null when none is reached.
 
 
 
@@ -1451,12 +1525,7 @@ async function hovProFun ( curPagObj : Page, redMotBoo : boolean ) : Promise< st
 		const tarStiObj = await tarCurObj.evaluate( stiConFun, CON_SEL_STR ); // What: Target Still Object. Why: A card whose click does nothing may stay still, per the user's decision of 2026-11-18. How: This reads whether the card may skip its hover look.
 
 
-		await parMovFun( curPagObj ); // What: Pointer Park Call. Why: The resting look is read with nothing hovered. How: This moves the pointer to a clear spot.
-
-		await tarCurObj.evaluate( aniFinFun ); // What: Rest Settle Call. Why: Any earlier hover has to finish fading before the resting look is read. How: This waits two frames, then for every finite animation on the element, inside it, and above it to end.
-
-
-		const resSnaArr = await tarCurObj.evaluate( snaEleFun, CON_PRO_ARR ); // What: Rest Snapshot Array. Why: The resting look is what hover is compared with. How: This records the card and everything inside it.
+		const resSnaArr = await resSnaFun( curPagObj, tarCurObj ); // What: Rest Snapshot Array. Why: The resting look is what hover is compared with. How: This records the card and everything inside it.
 
 
 

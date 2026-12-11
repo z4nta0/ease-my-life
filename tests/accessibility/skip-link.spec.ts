@@ -3,10 +3,11 @@
 
 // #region Imports
 
-import { ALL_STA_ARR } from '../support/states.ts'; // What: All State Array. Why: The check runs on the app's plain, opened, and reachable states. How: This lists them, and the spec keeps the ones with no modal layer.
-import { expect      } from '@playwright/test';     // What: Expect. Why: Each check asserts on what it reads from the page. How: This compares each reading with what the app should show.
-import { opeStaFun   } from '../support/states.ts'; // What: Open State Function. Why: Each state has to be opened and settled before its first Tab press. How: This loads it and waits for it.
-import { test        } from '@playwright/test';     // What: Test. Why: Each state's check is its own test. How: This declares them.
+import { ALL_STA_ARR } from '../support/states.ts';        // What: All State Array. Why: The check runs on the app's plain, opened, and reachable states. How: This lists them, and the spec keeps the ones with no modal layer.
+import { aniEndFun   } from '../support/accessibility.ts'; // What: Animation End Function. Why: The skip link slides into view on focus, so each check waits for it to land. How: This waits for every running animation to finish.
+import { expect      } from '@playwright/test';            // What: Expect. Why: Each check asserts on what it reads from the page. How: This compares each reading with what the app should show.
+import { opeStaFun   } from '../support/states.ts';        // What: Open State Function. Why: Each state has to be opened and settled before its first Tab press. How: This loads it and waits for it.
+import { test        } from '@playwright/test';            // What: Test. Why: Each state's check is its own test. How: This declares them.
 
 // #endregion Imports
 
@@ -73,7 +74,7 @@ for ( const staRcdObj of SKI_STA_ARR ) { // What: Skip State Loop. Why: Every ta
 
 		await curPagObj.keyboard.press( 'Tab' ); // What: First Tab Press. Why: The skip link has to be the first stop. How: This moves focus onto the first focusable element.
 
-		await curPagObj.evaluate( () => Promise.all( document.getAnimations().map( ( aniCurObj ) => aniCurObj.finished.catch( () => undefined ) ) ) ); // What: Slide Finished Wait. Why: The link slides into view on focus, so it's judged where it lands. How: This waits for every running animation to finish, counting one cut short as finished, since a blur can cancel a closing field's animation.
+		await aniEndFun( curPagObj ); // What: Slide Finished Wait. Why: The link slides into view on focus, so it's judged where it lands. How: This waits for every running animation to finish.
 
 
 		const skiLinLoc = curPagObj.locator( '[data-element-name-hook~="skiLinAnc"]' ); // What: Skip Link Locator. Why: The checks read the skip link. How: This finds it by its hook.

@@ -37,6 +37,7 @@ import { TIP_URL_STR  } from './support/app.ts';     // What: Tip URL String. Wh
  *
  * Sections:
  *  - Constants
+ *  - Helpers
  *  - Exports
  *
  * @author z4nta0 <https://github.com/z4nta0>
@@ -61,6 +62,67 @@ const ENG_NAM_ARR = [ // What: Engine Name Array. Why: Every suite that drives a
 
 const SER_URL_STR = 'http://localhost:5190'; // What: Server URL String. Why: The browser suites other than security open the app from the dev server. How: This is the address Playwright waits on and the baseURL of every project but the security ones.
 
+// #endregion Constants
+
+
+
+// #region Helpers
+
+// #region proBuiFun
+
+/**
+ * proBuiFun = Project Build Function
+ *
+ * @summary
+ * Builds one suite's Playwright projects, one per engine, named after the
+ * suite and the engine, matching the specs in the suite's own folder. Every
+ * engine's project runs Chromium as full headless Chrome and the others
+ * unchanged, and a project given a base address loads that instead of the dev
+ * server.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param suiNamStr - Suite Name String: The suite's folder, which also names
+ *                    its projects.
+ * @param timValNum - Timeout Value Number: How many milliseconds each test of
+ *                    the suite may take.
+ * @param basUrlStr - Base URL String: The address the suite's pages load from,
+ *                    left to the shared dev server address when not given.
+ *
+ * @returns One project per engine.
+ *
+ * @example
+ * ```ts
+ * proBuiFun('seo', 120000) // => seo-chromium, seo-firefox, seo-webkit
+ * ```
+ *
+*/
+
+const proBuiFun = ( suiNamStr : string, timValNum : number, basUrlStr? : string ) => ENG_NAM_ARR.map( ( engNamStr ) => ({ // What: Project Build Function. Why: Seven suites each run in every engine with the same shape. How: This maps each engine to a project named for the suite and engine.
+
+
+	name      : `${ suiNamStr }-${ engNamStr }`, // What: Name. Why: A failure has to say which engine it came from. How: This names the project after the suite and engine.
+	testMatch : `${ suiNamStr }/**/*.spec.ts`,   // What: Test Match. Why: Each suite's specs live in their own folder. How: This runs every spec in the suite's folder.
+	timeout   : timValNum,                       // What: Timeout. Why: Each suite's tests walk flows of their own length. How: This gives each test the suite's time.
+
+	use : { // What: Use. Why: The project has to launch its own engine, and a suite may load another address. How: This sets the browser it runs in, which build of it, and a base address when one was given.
+
+
+		...( basUrlStr ? { baseURL : basUrlStr } : {} ), // What: Base URL Spread. Why: A suite that loads the production build needs its own address, and the others keep the shared one. How: This sets baseURL only when an address was given.
+
+		browserName : engNamStr,                                        // What: Browser Name. Why: Each project runs in one engine. How: This names that engine's Playwright browser.
+		channel     : engNamStr === 'chromium' ? 'chromium' : undefined // What: Channel. Why: Chromium's default headless shell sometimes loses track of a tab a click opens, while the full headless mode doesn't. How: This runs Chromium as full headless Chrome and leaves the other engines on their own builds.
+
+
+	}
+
+
+}));
+
+// #endregion proBuiFun
+
+
+
 const PLA_CON_OBJ = defineConfig({ // What: Playwright Config Object. Why: Playwright reads its whole setup from this file's default export. How: This holds the shared page settings, the suites' projects, the reporters, and the servers.
 
 
@@ -73,139 +135,19 @@ const PLA_CON_OBJ = defineConfig({ // What: Playwright Config Object. Why: Playw
 	projects : [ // What: Projects. Why: Each suite runs on its own, and the simulation needs far more time than the rest. How: This lists each suite's projects, each runnable with --project.
 
 
-		...ENG_NAM_ARR.map( ( engNamStr ) => ({ // What: Accessibility Projects. Why: The pre-commit accessibility scan runs in every engine, since a check that passes in one proves nothing about the others. How: This adds one accessibility project per engine.
+		...proBuiFun( 'accessibility', 300000 ), // What: Accessibility Projects. Why: The pre-commit accessibility scan runs in every engine, since a check that passes in one proves nothing about the others. How: This adds one accessibility project per engine. // What: Timeout. Why: The keyboard walk visits every stop of a full real-data tab. How: This gives each test five minutes.
 
+		...proBuiFun( 'account', 120000 ), // What: Account Projects. Why: Signing in and syncing between two devices runs in every engine, against the Firebase Emulator that test:account starts around it. How: This adds one account project per engine. // What: Timeout. Why: Two devices sign in and sync on real data. How: This gives each test two minutes.
 
-			name      : `accessibility-${ engNamStr }`, // What: Name. Why: A failure has to say which engine it came from. How: This names the project after it.
-			testMatch : 'accessibility/**/*.spec.ts',   // What: Test Match. Why: The scan's specs live in their own folder. How: This runs every spec in tests/accessibility.
-			timeout   : 300000,                         // What: Timeout. Why: The keyboard walk visits every stop of a full real-data tab. How: This gives each test five minutes.
+		...proBuiFun( 'security', 120000, PRE_URL_STR ), // What: Security Projects. Why: The app has to work under its own security policy in every engine. How: This adds one security project per engine, each loading the production build. // What: Timeout. Why: Each state loads the real-data backup under the policy. How: This gives each test two minutes.
 
-			use : { // What: Use. Why: The project has to launch its own engine. How: This sets the browser it runs in, and which build of it.
+		...proBuiFun( 'seo', 120000 ), // What: SEO Projects. Why: Each page's head, the crawler files, and the social preview card are checked in every engine. How: This adds one SEO project per engine. // What: Timeout. Why: Each state loads the real-data backup. How: This gives each test two minutes.
 
+		...proBuiFun( 'interaction', 300000 ), // What: Interaction Projects. Why: Every control and editor is driven against IndexedDB in every engine, since a check that passes in one engine proves nothing about the others. How: This builds one project per engine from ENG_NAM_ARR. // What: Timeout. Why: Each test walks a flow on real data. How: This gives each test five minutes.
 
-				browserName : engNamStr,                                        // What: Browser Name. Why: Each project runs in one engine. How: This names that engine's Playwright browser.
-				channel     : engNamStr === 'chromium' ? 'chromium' : undefined // What: Channel. Why: Chromium's default headless shell sometimes loses track of a tab a click opens, while the full headless mode doesn't. How: This runs Chromium as full headless Chrome.
+		...proBuiFun( 'onboarding', 600000 ), // What: Onboarding Projects. Why: Each tour is walked step by step in every engine. How: This builds one project per engine from ENG_NAM_ARR. // What: Timeout. Why: A whole tour runs at several widths. How: This gives each test ten minutes.
 
-
-			}
-
-
-		})),
-
-		...ENG_NAM_ARR.map( ( engNamStr ) => ({ // What: Account Projects. Why: Signing in and syncing between two devices runs in every engine, against the Firebase Emulator that test:account starts around it. How: This adds one account project per engine.
-
-
-			name      : `account-${ engNamStr }`, // What: Name. Why: A failure has to say which engine it came from. How: This names the project after it.
-			testMatch : 'account/**/*.spec.ts',   // What: Test Match. Why: The account specs live in their own folder. How: This runs every spec in tests/account.
-			timeout   : 120000,                   // What: Timeout. Why: Two devices sign in and sync on real data. How: This gives each test two minutes.
-
-			use : { // What: Use. Why: The project has to launch its own engine. How: This sets the browser it runs in, and which build of it.
-
-
-				browserName : engNamStr,                                        // What: Browser Name. Why: Each project runs in one engine. How: This names that engine's Playwright browser.
-				channel     : engNamStr === 'chromium' ? 'chromium' : undefined // What: Channel. Why: Chromium runs as full headless Chrome, as every per-engine project does. How: This picks it for Chromium only.
-
-
-			}
-
-
-		})),
-
-		...ENG_NAM_ARR.map( ( engNamStr ) => ({ // What: Security Projects. Why: The app has to work under its own security policy in every engine. How: This adds one security project per engine, each loading the production build.
-
-
-			name      : `security-${ engNamStr }`, // What: Name. Why: A failure has to say which engine it came from. How: This names the project after it.
-			testMatch : 'security/**/*.spec.ts',   // What: Test Match. Why: The security specs live in their own folder. How: This runs every spec in tests/security.
-			timeout   : 120000,                    // What: Timeout. Why: Each state loads the real-data backup under the policy. How: This gives each test two minutes.
-
-			use : { // What: Use. Why: The project has to launch its own engine and load what ships. How: This sets the browser it runs in, which build of it, and the preview server as its baseURL.
-
-
-				baseURL     : PRE_URL_STR,                                      // What: Base URL. Why: The policy runs only on the production build. How: This points the project's page.goto at the preview server.
-				browserName : engNamStr,                                        // What: Browser Name. Why: Each project runs in one engine. How: This names that engine's Playwright browser.
-				channel     : engNamStr === 'chromium' ? 'chromium' : undefined // What: Channel. Why: Chromium runs as full headless Chrome, as every per-engine project does. How: This picks it for Chromium only.
-
-
-			}
-
-
-		})),
-
-		...ENG_NAM_ARR.map( ( engNamStr ) => ({ // What: SEO Projects. Why: Each page's head, the crawler files, and the social preview card are checked in every engine. How: This adds one SEO project per engine.
-
-
-			name      : `seo-${ engNamStr }`, // What: Name. Why: A failure has to say which engine it came from. How: This names the project after it.
-			testMatch : 'seo/**/*.spec.ts',   // What: Test Match. Why: The SEO specs live in their own folder. How: This runs every spec in tests/seo.
-			timeout   : 120000,               // What: Timeout. Why: Each state loads the real-data backup. How: This gives each test two minutes.
-
-			use : { // What: Use. Why: The project has to launch its own engine. How: This sets the browser it runs in, and which build of it.
-
-
-				browserName : engNamStr,                                        // What: Browser Name. Why: Each project runs in one engine. How: This names that engine's Playwright browser.
-				channel     : engNamStr === 'chromium' ? 'chromium' : undefined // What: Channel. Why: Chromium runs as full headless Chrome, as every per-engine project does. How: This picks it for Chromium only.
-
-
-			}
-
-
-		})),
-
-		...ENG_NAM_ARR.map( ( engNamStr ) => ({ // What: Interaction Projects. Why: Every control and editor is driven against IndexedDB in every engine, since a check that passes in one engine proves nothing about the others. How: This builds one project per engine from ENG_NAM_ARR.
-
-
-			name      : `interaction-${ engNamStr }`, // What: Name. Why: A failure has to say which engine it came from. How: This names the project after it.
-			testMatch : 'interaction/**/*.spec.ts',   // What: Test Match. Why: The interaction specs live in their own folder. How: This runs every spec in tests/interaction.
-			timeout   : 300000,                       // What: Timeout. Why: Each test walks a flow on real data. How: This gives each test five minutes.
-
-			use : { // What: Use. Why: The project has to launch its own engine. How: This sets the browser it runs in, and which build of it.
-
-
-				browserName : engNamStr,                                        // What: Browser Name. Why: Each project runs in one engine. How: This names it.
-				channel     : engNamStr === 'chromium' ? 'chromium' : undefined // What: Channel. Why: Chromium runs as full headless Chrome, as every per-engine project does. How: This picks it for Chromium only.
-
-
-			}
-
-
-		})),
-
-		...ENG_NAM_ARR.map( ( engNamStr ) => ({ // What: Onboarding Projects. Why: Each tour is walked step by step in every engine. How: This builds one project per engine from ENG_NAM_ARR.
-
-
-			name      : `onboarding-${ engNamStr }`, // What: Name. Why: A failure has to say which engine it came from. How: This names the project after it.
-			testMatch : 'onboarding/**/*.spec.ts',   // What: Test Match. Why: The onboarding specs live in their own folder. How: This runs every spec in tests/onboarding.
-			timeout   : 600000,                      // What: Timeout. Why: A whole tour runs at several widths. How: This gives each test ten minutes.
-
-			use : { // What: Use. Why: The project has to launch its own engine. How: This sets the browser it runs in, and which build of it.
-
-
-				browserName : engNamStr,                                        // What: Browser Name. Why: Each project runs in one engine. How: This names it.
-				channel     : engNamStr === 'chromium' ? 'chromium' : undefined // What: Channel. Why: Chromium runs as full headless Chrome, as every per-engine project does. How: This picks it for Chromium only.
-
-
-			}
-
-
-		})),
-
-		...ENG_NAM_ARR.map( ( engNamStr ) => ({ // What: Responsive Projects. Why: Every page is measured at several widths in every engine, since layout differs between them. How: This builds one project per engine from ENG_NAM_ARR.
-
-
-			name      : `responsive-${ engNamStr }`, // What: Name. Why: A failure has to say which engine it came from. How: This names the project after it.
-			testMatch : 'responsive/**/*.spec.ts',   // What: Test Match. Why: The responsive specs live in their own folder. How: This runs every spec in tests/responsive.
-			timeout   : 600000,                      // What: Timeout. Why: Every tab is measured at several widths. How: This gives each test ten minutes.
-
-			use : { // What: Use. Why: The project has to launch its own engine. How: This sets the browser it runs in, and which build of it.
-
-
-				browserName : engNamStr,                                        // What: Browser Name. Why: Each project runs in one engine. How: This names it.
-				channel     : engNamStr === 'chromium' ? 'chromium' : undefined // What: Channel. Why: Chromium runs as full headless Chrome, as every per-engine project does. How: This picks it for Chromium only.
-
-
-			}
-
-
-		})),
+		...proBuiFun( 'responsive', 600000 ), // What: Responsive Projects. Why: Every page is measured at several widths in every engine, since layout differs between them. How: This builds one project per engine from ENG_NAM_ARR. // What: Timeout. Why: Every tab is measured at several widths. How: This gives each test ten minutes.
 
 		{ name : 'rules', testMatch : 'rules/**/*.spec.ts', timeout : 60000 }, // What: Rules Project. Why: The Firestore security rules are checked in the local emulator, which test:rules starts around it. How: This runs tests/rules with a minute per test.
 
@@ -289,7 +231,7 @@ const PLA_CON_OBJ = defineConfig({ // What: Playwright Config Object. Why: Playw
 
 });
 
-// #endregion Constants
+// #endregion Helpers
 
 
 

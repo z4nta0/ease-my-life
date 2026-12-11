@@ -3,6 +3,7 @@
 
 // #region Imports
 
+import { addIteFun } from '../support/app.ts';     // What: Add Items Function. Why: The new picker needs two items. How: This adds them through the form's rows.
 import { expect    } from '@playwright/test';      // What: Expect. Why: Flows and the error check assert on what they changed and on page errors. How: This makes the assertions.
 import { opeFixFun } from '../support/app.ts';     // What: Open Fixture Function. Why: Each flow starts from real data. How: This opens the backup on a fixed day.
 import { rcdAniFun } from '../support/watch.ts';   // What: Record Animations Function. Why: Flows confirm their animations played. How: This starts recording.
@@ -156,19 +157,7 @@ test( 'the form creates a new picker with items', async ( { page : curPagObj } )
 
 
 
-	for ( const iteNamStr of [ 'Form Item A', 'Form Item B' ] ) { // What: Item Add Loop. Why: The new picker gets two items. How: This adds each in turn.
-
-
-		await curPagObj.locator( '[data-element-name-hook~="iteAddBut"]' ).click(); // What: Item Add Call. Why: Each item starts from the add button. How: This opens a new row.
-
-		await curPagObj.locator( '[data-element-name-hook~="rowNamInp"]' ).last().fill( iteNamStr ); // What: Item Name Call. Why: Each item needs a name. How: This types it.
-
-		await curPagObj.locator( '[data-element-name-hook~="iteSavBut"]' ).last().click(); // What: Item Save Call. Why: The item joins the form's pool. How: This saves it.
-
-		await curPagObj.waitForTimeout( 600 ); // What: Row Settle Wait. Why: A saved row commits after its close animation. How: This waits for it.
-
-
-	}
+	await addIteFun( curPagObj, curPagObj, 'iteAddBut', [ 'Form Item A', 'Form Item B' ] ); // What: Item Add Call. Why: The new picker gets two items. How: This adds each in turn through the form's rows.
 
 
 

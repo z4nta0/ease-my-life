@@ -3,12 +3,13 @@
 
 // #region Imports
 
+import { addIteFun } from '../support/app.ts';     // What: Add Items Function. Why: A new picker needs two items. How: This adds them through the form's rows.
 import { addRemFun } from '../support/app.ts';     // What: Add Reminder Function. Why: The reminder name is typed through the real form. How: This opens the quick-add form, types the name, and saves it.
 import { expect    } from '@playwright/test';      // What: Expect. Why: Each check passes only when the typed markup stayed text. How: This asserts on what each check reads from the page.
 import { opeCarFun } from '../support/app.ts';     // What: Open Card Function. Why: A closed Data card hides the fields typed into. How: This opens the card's header when it reads closed.
 import { opeDayFun } from '../support/app.ts';     // What: Open Day Function. Why: The saved day-off card is shown by reloading the fixed day. How: This opens the day and waits for its list.
-import { opeDisFun } from '../support/app.ts';     // What: Open Disclosure Function. Why: A closed Data section hides the fields typed into. How: This presses the button when it reads closed.
 import { opeFixFun } from '../support/app.ts';     // What: Open Fixture Function. Why: Each field is typed into on real data. How: This loads the backup on its fixed day.
+import { opePicFun } from '../support/app.ts';     // What: Open Picker Function. Why: The first picker's card and controls hold its name and group fields. How: This opens them.
 import { polSetFun } from '../support/policy.ts';  // What: Policy Setup Function. Why: The fields are used under the headers Netlify really sends. How: This adds the headers and the violation listener.
 import { polVioFun } from '../support/policy.ts';  // What: Policy Violation Function. Why: Markup rendered as HTML would try to run its handler, which the policy refuses and reports. How: This reads the recorded violations.
 import { selTabFun } from '../support/app.ts';     // What: Select Tab Function. Why: Each field lives on its own tab. How: This switches to it through the navigation.
@@ -198,12 +199,7 @@ test( 'a picker name typed as markup is tidied and shows as text', async ( { pag
 	await selTabFun( curPagObj, 'data' ); // What: Tab Switch Call. Why: Pickers are renamed on the Data tab. How: This switches to it.
 
 
-	const carSecLoc = curPagObj.locator( '[data-element-name-hook~="datCatSec"][data-picker-row-identifier]' ).first(); // What: Card Section Locator. Why: The first picker is renamed. How: This finds its card.
-
-
-	await opeCarFun( carSecLoc ); // What: Card Open Call. Why: A closed card hides its controls. How: This opens it.
-
-	await opeDisFun( carSecLoc.locator( '[data-element-name-hook~="catTogBut"]' ).first() ); // What: Controls Open Call. Why: The name lives in the controls. How: This opens them.
+	const carSecLoc = await opePicFun( curPagObj ); // What: Card Section Locator. Why: The first picker is renamed, and its name lives in the controls. How: This opens its card and controls, and hands the card back.
 
 	// #endregion Picker Card Open
 
@@ -368,12 +364,7 @@ test( 'a group name typed as markup in the picker controls shows as text', async
 	await selTabFun( curPagObj, 'data' ); // What: Tab Switch Call. Why: Groups are made in a picker's controls on the Data tab. How: This switches to it.
 
 
-	const carSecLoc = curPagObj.locator( '[data-element-name-hook~="datCatSec"][data-picker-row-identifier]' ).first(); // What: Card Section Locator. Why: The first picker is regrouped. How: This finds its card.
-
-
-	await opeCarFun( carSecLoc ); // What: Card Open Call. Why: A closed card hides its controls. How: This opens it.
-
-	await opeDisFun( carSecLoc.locator( '[data-element-name-hook~="catTogBut"]' ).first() ); // What: Controls Open Call. Why: The group lives in the controls. How: This opens them.
+	const carSecLoc = await opePicFun( curPagObj ); // What: Card Section Locator. Why: The first picker is regrouped, and its group lives in the controls. How: This opens its card and controls, and hands the card back.
 
 	await carSecLoc.locator( '[data-element-name-hook~="basGroDiv"]' ).getByRole( 'button', { name : 'New Group' } ).click(); // What: New Group Click. Why: A new group starts from its own pill. How: This opens the inline field.
 
@@ -412,21 +403,7 @@ test( 'a new group name typed as markup in the picker form shows as text', async
 	await curPagObj.locator( '[data-element-name-hook~="modOptLab"][data-mode-option-key="random"]' ).click(); // What: Mode Choice Call. Why: A picker needs a mode. How: This picks "Truly Random".
 	await curPagObj.locator( '[data-element-name-hook~="forNexBut"]' ).click();                                // What: Next Click Call. Why: Items come on the second step. How: This moves on.
 
-
-	for ( const iteNamStr of [ 'Markup Item A', 'Markup Item B' ] ) { // What: Item Add Loop. Why: A picker needs two items to be created. How: This adds each in turn.
-
-
-		await curPagObj.locator( '[data-element-name-hook~="iteAddBut"]' ).click(); // What: Item Add Call. Why: Each item starts from the add button. How: This opens a new row.
-
-		await curPagObj.locator( '[data-element-name-hook~="rowNamInp"]' ).last().fill( iteNamStr ); // What: Item Name Call. Why: Each item needs a name. How: This types it.
-
-		await curPagObj.locator( '[data-element-name-hook~="iteSavBut"]' ).last().click(); // What: Item Save Call. Why: The item joins the form's pool. How: This saves it.
-
-		await curPagObj.waitForTimeout( 600 ); // What: Row Settle Wait. Why: A saved row commits after its close animation. How: This waits for it.
-
-
-	}
-
+	await addIteFun( curPagObj, curPagObj, 'iteAddBut', [ 'Markup Item A', 'Markup Item B' ] ); // What: Item Add Call. Why: A picker needs two items to be created. How: This adds each in turn through the form's rows.
 
 	await curPagObj.locator( '[data-element-name-hook~="forCreBut"]' ).click(); // What: Create Click Call. Why: "Create Picker" saves the picker in its new group. How: This clicks it.
 

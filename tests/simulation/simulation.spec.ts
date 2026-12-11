@@ -5,6 +5,7 @@
 
 import { addDayFun     } from '../support/dates.ts';            // What: Add Day Function. Why: Each segment's days count up from its start. How: This shifts a date.
 import { addSimFun     } from '../support/scenario.ts';         // What: Add Simulation Function. Why: The run covers the schedules the backup may lack. How: This adds the scenario's records.
+import { CHE_BUT_STR   } from '../support/today.ts';            // What: Check Button String. Why: Every card checks off through this button. How: This selects it.
 import { cheDonFun     } from '../support/check-completion.ts'; // What: Check Done Function. Why: Every check-off is verified. How: This checks one entry's completion.
 import { cheGenFun     } from '../support/check-generation.ts'; // What: Check Generation Function. Why: Each generated day after the warm-up is verified. How: This checks the day's list.
 import { cheRemFun     } from '../support/check-completion.ts'; // What: Check Reminder Function. Why: Every reminder check-off is verified. How: This checks one completion.
@@ -16,6 +17,7 @@ import { expStaFun     } from '../support/check-stats.ts';      // What: Expecte
 import { insClcFun     } from '../support/clock.ts';            // What: Install Clock Function. Why: The run starts on a fixed date. How: This installs the fake clock.
 import { insSedFun     } from '../support/random.ts';           // What: Install Seed Function. Why: Picks must repeat run to run. How: This seeds the scheduling draws.
 import { mkdirSync     } from 'node:fs';                        // What: Make Directory Sync. Why: The trace needs its output folder. How: This creates it.
+import { namLabFun     } from '../support/today.ts';            // What: Name Label Function. Why: Check buttons name their card in their label. How: This strips the label down to the name.
 import { opeDayFun     } from '../support/app.ts';              // What: Open Day Function. Why: The run advances a day at a time. How: This opens the app on a day.
 import { readFileSync  } from 'node:fs';                        // What: Read File Sync. Why: A baseline trace can be compared. How: This reads it.
 import { reaFixFun     } from '../support/fixture.ts';          // What: Read Fixture Function. Why: The run starts from real data. How: This reads the backup.
@@ -24,6 +26,7 @@ import { REM_CAR_STR   } from '../support/today.ts';            // What: Reminde
 import { remVisFun     } from '../support/schedule.ts';         // What: Reminder Visible Function. Why: Today's reminders are predicted. How: This decides which show.
 import { selTabFun     } from '../support/app.ts';              // What: Select Tab Function. Why: The run ends on the Stats tab. How: This switches tabs.
 import { test          } from '@playwright/test';               // What: Test. Why: The simulation is one long Playwright test. How: This declares it.
+import { uniCarFun     } from '../support/today.ts';            // What: Unique Card Function. Why: "Skip" and "Re-Roll" need a card tied to a known entry. How: This finds an unchecked, uniquely named pick card.
 import { waiStaFun     } from '../support/storage.ts';          // What: Wait State Function. Why: Every click's save lands a moment later. How: This waits for it.
 import { watErrFun     } from '../support/watch.ts';            // What: Watch Errors Function. Why: A page error anywhere in the run is a problem. How: This collects them.
 import { wriStaFun     } from '../support/storage.ts';          // What: Write State Function. Why: The run starts from the backup. How: This loads it into the page.
@@ -89,7 +92,6 @@ type ProRolTyp = { firNum : number, namStr : string, proSumNum : number, rolNum 
 
 // #region Constants
 
-const CHE_BUT_STR = '[data-element-name-hook~="carCheBut"]';             // What: Check Button String. Why: Every card checks off through this button. How: This selects it.
 const OUT_DIR_OBJ = new URL( '../output/simulation/', import.meta.url ); // What: Output Directory Object. Why: The trace lands where git ignores it. How: This is tests/output/simulation.
 
 // #endregion Constants
@@ -188,85 +190,7 @@ const cliCheFun = async ( curPagObj : Page, carLisLoc : Locator, couDonFun : ( s
 
 
 
-const namLabFun = ( ariLabStr : string | null ) => ( ariLabStr || '' ).replace( /^(Un)?[Mm]ark /, '' ).replace( / complete$/, '' );                    // What: Name Label Function. Why: Check buttons name their card in their label. How: This strips the label down to the name.
 const remDonFun = ( staAppObj : StaAppTyp, dayIsoStr : string ) => staAppObj.tasks.filter( ( curTasObj ) => curTasObj.lastDone === dayIsoStr ).length; // What: Reminder Done Function. Why: A reminder check-off raises today's done count by one. How: This counts reminders done today.
-
-
-
-// #region uniCarFun
-
-/**
- * uniCarFun = Unique Card Function
- *
- * @summary
- * Finds an unchecked entry card, matching a condition, whose name is shown on
- * no other entry card, so a click on its "Skip" or "Re-Roll" button lands on a
- * known entry. Returns the card's locator and entry, or null.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param curPagObj - Current Page Object: The page to look on.
- * @param staAppObj - State App Object: The saved state, for entry names.
- * @param conTesFun - Condition Test Function: Which entries qualify.
- *
- * @returns A promise that resolves with the card and its entry, or null when
- *          none qualifies.
- *
- * @example
- * ```ts
- * await uniCarFun(curPagObj, staAppObj, (curEntObj) => !curEntObj.kind)
- * // => { carLoc, curEntObj }
- * ```
- *
-*/
-
-const uniCarFun = async ( curPagObj : Page, staAppObj : StaAppTyp, conTesFun : ( curEntObj : StaAppTyp[ 'today' ][ 'entries' ][ number ] ) => boolean ) => { // What: Unique Card Function. Why: "Skip" and "Re-Roll" need a card tied to a known entry. How: This matches an entry to a card by a name no other card shows.
-
-
-	const namCouMap = new Map< string, number >(); // What: Name Count Map. Why: Only a unique name identifies a card. How: This counts each shown name.
-
-
-	for ( const ariLabStr of await curPagObj.locator( `${ ENT_CAR_STR } ${ CHE_BUT_STR }` ).evaluateAll( ( butEleArr ) => butEleArr.map( ( butDomEle ) => butDomEle.getAttribute( 'aria-label' ) ) ) ) namCouMap.set( namLabFun( ariLabStr ), ( namCouMap.get( namLabFun( ariLabStr ) ) ?? 0 ) + 1 ); // What: Name Count Loop. Why: Every card's name is counted. How: This reads each check button's label.
-
-
-
-	for ( const curEntObj of staAppObj.today.entries ) { // What: Entry Loop. Why: The first qualifying, uniquely named entry is used. How: This checks each entry in turn.
-
-
-		const namTexStr = staAppObj.items.find( ( curIteObj ) => curIteObj.id === curEntObj.itemId )?.name || ''; // What: Name Text String. Why: The card shows its item's name. How: This looks it up.
-
-		const entKinStr = curEntObj.kind;                   // What: Entry Kind String. Why: Only plain picks qualify. How: This reads the entry's kind, empty for a pick.
-		const isaDonBoo = curEntObj.done;                   // What: Is-A Done Boolean. Why: A checked entry can't be clicked again. How: This reads its done flag.
-		const notUniBoo = namCouMap.get( namTexStr ) !== 1; // What: Not Unique Boolean. Why: The card is found by its name, which must be unique. How: This checks the name's count isn't 1.
-
-		const skiEntBoo = Boolean( isaDonBoo || entKinStr || !conTesFun( curEntObj ) || notUniBoo ); // What: Skip Entry Boolean. Why: Only an unchecked, uniquely named pick that meets the condition qualifies. How: This combines the checks, testing the condition only on plain unchecked picks.
-
-
-		if ( skiEntBoo ) continue; // What: Qualify Guard. Why: Only an unchecked, uniquely named pick that meets the condition qualifies. How: This skips the rest.
-
-
-
-		return { // What: Card Return. Why: The caller clicks within this card. How: This returns the card holding the matching button, with its entry.
-
-
-			curEntObj, // What: Current Entry Object. Why: The caller checks the click against this entry. How: This passes the qualifying entry.
-
-			carLoc : curPagObj.locator( ENT_CAR_STR ).filter( { has : curPagObj.locator( `${ CHE_BUT_STR }[aria-label="Mark ${ namTexStr } complete"]` ) } ) // What: Card Locator. Why: The caller clicks within this card. How: This finds the card holding the entry's check button.
-
-
-		};
-
-
-	}
-
-
-
-	return null; // What: No Card Return. Why: No entry qualified today. How: This returns null.
-
-
-};
-
-// #endregion uniCarFun
 
 
 

@@ -7,11 +7,12 @@ import { addRemFun   } from '../support/app.ts';    // What: Add Reminder Functi
 import { ALL_STA_ARR } from '../support/states.ts'; // What: All State Array. Why: The checklist state is found in the shared list. How: This is searched by its identifier.
 import { conDelFun   } from '../support/app.ts';    // What: Confirm Delete Function. Why: Each delete is confirmed from the keyboard through the footer's button and the confirm's own. How: This focuses and presses each in turn.
 import { expect      } from '@playwright/test';     // What: Expect. Why: Each check passes only when focus lands on the control that takes over. How: This asserts on what each check reads.
+import { neiRemFun   } from '../support/app.ts';    // What: Neighbor Reminder Function. Why: A removed reminder's focus lands on a neighboring check button. How: This finds the removed card and its neighbor's label.
 import { opeCarFun   } from '../support/app.ts';    // What: Open Card Function. Why: A closed Data card hides the controls each check needs. How: This opens the card's header when it reads closed.
-import { opeDisFun   } from '../support/app.ts';    // What: Open Disclosure Function. Why: A closed Data section hides the controls each check needs. How: This presses the button when it reads closed.
 import { opeFixFun   } from '../support/app.ts';    // What: Open Fixture Function. Why: Each tab needs the app loaded with data. How: This loads the backup and opens the app.
 import { opeImpFun   } from '../support/states.ts'; // What: Open Import Function. Why: The import checks need the confirm row open and settled. How: This exports the backup, chooses it on the import row, and waits for the confirm button to hold focus.
 import { opeResFun   } from '../support/states.ts'; // What: Open Reset Function. Why: The reset check needs the confirm pair open. How: This presses "Reset" and waits for the pair's "Cancel".
+import { opeSecFun   } from '../support/app.ts';    // What: Open Section Function. Why: A closed section hides what a check needs. How: This opens the card's section by its label when it reads closed.
 import { opeStaFun   } from '../support/states.ts'; // What: Open State Function. Why: The tutorial cards only show on an empty install, which a state opens. How: This opens the checklist state.
 import { selTabFun   } from '../support/app.ts';    // What: Select Tab Function. Why: Each control lives on its own tab. How: This switches to it.
 import { subHolFun   } from '../support/app.ts';    // What: Submit Holiday Function. Why: The removal check needs a custom holiday added through the real form. How: This fills the form and presses "Add".
@@ -50,7 +51,7 @@ test( 'a Data tab picker delete confirm hands focus to "Cancel" and back to "Del
 
 	await opeCarFun( picLoc ); // What: Card Open Call. Why: The card's disclosures sit inside it once it's open. How: This opens it when closed.
 
-	await opeDisFun( picLoc.locator( '[data-element-name-hook~="catTogBut"]' ).filter( { hasText : 'Controls' } ) ); // What: Controls Open Call. Why: The footer lives inside Controls. How: This opens its toggle when closed.
+	await opeSecFun( picLoc, 'Controls' ); // What: Controls Open Call. Why: The footer lives inside Controls. How: This opens its toggle when closed.
 
 
 	const delButLoc = picLoc.locator( '[data-element-name-hook~="picFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Delete' } ); // What: Delete Locator. Why: The footer's "Delete" is where focus should return. How: This finds the button.
@@ -216,7 +217,7 @@ test( 'deleting a Data tab picker announces it and focuses the next card', async
 
 	await opeCarFun( carLoc.first() ); // What: Card Open Call. Why: The card's disclosures sit inside it once it's open. How: This opens it when closed.
 
-	await opeDisFun( carLoc.first().locator( '[data-element-name-hook~="catTogBut"]' ).filter( { hasText : 'Controls' } ) ); // What: Controls Open Call. Why: The footer lives inside Controls. How: This opens its toggle when closed.
+	await opeSecFun( carLoc.first(), 'Controls' ); // What: Controls Open Call. Why: The footer lives inside Controls. How: This opens its toggle when closed.
 
 
 	const delButLoc = carLoc.first().locator( '[data-element-name-hook~="picFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Delete' } ); // What: Delete Locator. Why: The footer's "Delete" opens the confirm, whose own "Delete" removes the picker. How: This finds the button by its name.
@@ -279,10 +280,7 @@ test( 'cancelling a new Data tab item hands focus back to "Add to"', async ( { p
 	await opeCarFun( picLoc ); // What: Card Open Call. Why: The card's disclosures sit inside it once it's open. How: This opens it when closed.
 
 
-	const iteTogLoc = picLoc.locator( '[data-element-name-hook~="catTogBut"]' ).filter( { hasText : 'Items' } ); // What: Items Toggle Locator. Why: The "Add to" button lives inside Items. How: This finds the toggle.
-
-
-	await opeDisFun( iteTogLoc ); // What: Items Open Call. Why: A closed section hides its add button. How: This opens Items when it reads closed.
+	await opeSecFun( picLoc, 'Items' ); // What: Items Open Call. Why: A closed section hides its add button. How: This opens Items when it reads closed.
 
 
 
@@ -317,16 +315,10 @@ test( 'deleting a Today reminder announces it and focuses a neighboring check bu
 
 
 
-	const allCarLoc = curPagObj.locator( '[data-element-name-hook~="remCarArt"]:not( [data-element-name-hook~="tutCarArt"] )' ); // What: Due Card Locator. Why: The neighbor is whichever due card follows or precedes the deleted one. How: This finds every real reminder card in page order.
-
-	const namArr = await allCarLoc.evaluateAll( ( eleArr ) => eleArr.map( ( eleCur ) => eleCur.querySelector( '[data-element-name-hook~="carCheBut"]' )?.getAttribute( 'aria-label' ) ?? '' ) ); // What: Check Label Array. Why: Each card's check button is named for its reminder, which finds it again after the delete. How: This reads every card's check button label in page order.
-
-	const delIndNum = namArr.findIndex( ( labStr ) => labStr.includes( 'Focus Reminder A' ) ); // What: Delete Index Number. Why: The neighbor is counted from the deleted card's place. How: This finds the first new reminder's card.
-
-	const neiLabStr = namArr[ delIndNum + 1 ] ?? namArr[ delIndNum - 1 ]; // What: Neighbor Label String. Why: Focus goes to the next card's check button, else the previous one's. How: This reads the label after the deleted card's, else the one before.
+	const { allCarLoc, namIndNum, neiLabStr } = await neiRemFun( curPagObj, 'Focus Reminder A' ); // What: Neighbor Reminder Object. Why: The removed card's place and the neighbor whose check button takes focus are found the same way each time. How: This reads the due cards' labels, the first new reminder's card, and the label after it, else before.
 
 
-	await allCarLoc.nth( delIndNum ).getByRole( 'button', { name : 'Edit reminder' } ).click(); // What: Edit Open Call. Why: The editor holds the delete. How: This presses the card's "Edit" button.
+	await allCarLoc.nth( namIndNum ).getByRole( 'button', { name : 'Edit reminder' } ).click(); // What: Edit Open Call. Why: The editor holds the delete. How: This presses the card's "Edit" button.
 
 
 	const delButLoc = curPagObj.locator( '[data-element-name-hook~="ediFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Delete' } ); // What: Delete Locator. Why: The footer's "Delete" opens the confirm, whose own "Delete" removes the reminder. How: This finds the button.
@@ -354,10 +346,7 @@ test( 'deleting a Data tab item announces it and focuses the next row', async ( 
 	await opeCarFun( picLoc ); // What: Card Open Call. Why: The card's disclosures sit inside it once it's open. How: This opens it when closed.
 
 
-	const iteTogLoc = picLoc.locator( '[data-element-name-hook~="catTogBut"]' ).filter( { hasText : 'Items' } ); // What: Items Toggle Locator. Why: The item rows live inside Items. How: This finds the toggle.
-
-
-	await opeDisFun( iteTogLoc ); // What: Items Open Call. Why: A closed section hides its rows. How: This opens Items when it reads closed.
+	await opeSecFun( picLoc, 'Items' ); // What: Items Open Call. Why: A closed section hides its rows. How: This opens Items when it reads closed.
 
 
 
@@ -394,7 +383,7 @@ test( 'a Data tab item editor delete confirm hands focus to "Cancel" and back to
 
 	await opeCarFun( picLoc ); // What: Card Open Call. Why: The card's disclosures sit inside it once it's open. How: This opens it when closed.
 
-	await opeDisFun( picLoc.locator( '[data-element-name-hook~="catTogBut"]' ).filter( { hasText : 'Items' } ) ); // What: Items Open Call. Why: A closed section hides its rows. How: This opens Items when it reads closed.
+	await opeSecFun( picLoc, 'Items' ); // What: Items Open Call. Why: A closed section hides its rows. How: This opens Items when it reads closed.
 
 	await picLoc.locator( '[data-element-name-hook~="lisRowBut"]' ).first().click(); // What: Row Open Call. Why: The editor holds the footer. How: This opens the first item's row.
 
@@ -503,16 +492,10 @@ test( 'skipping a Today reminder announces it and focuses a neighboring check bu
 
 
 
-	const allCarLoc = curPagObj.locator( '[data-element-name-hook~="remCarArt"]:not( [data-element-name-hook~="tutCarArt"] )' ); // What: Due Card Locator. Why: The neighbor is whichever due card follows or precedes the skipped one. How: This finds every real reminder card in page order.
-
-	const namArr = await allCarLoc.evaluateAll( ( eleArr ) => eleArr.map( ( eleCur ) => eleCur.querySelector( '[data-element-name-hook~="carCheBut"]' )?.getAttribute( 'aria-label' ) ?? '' ) ); // What: Check Label Array. Why: Each card's check button is named for its reminder, which finds it again after the skip. How: This reads every card's check button label in page order.
-
-	const skiIndNum = namArr.findIndex( ( labStr ) => labStr.includes( 'Focus Skip A' ) ); // What: Skip Index Number. Why: The neighbor is counted from the skipped card's place. How: This finds the first new reminder's card.
-
-	const neiLabStr = namArr[ skiIndNum + 1 ] ?? namArr[ skiIndNum - 1 ]; // What: Neighbor Label String. Why: Focus goes to the next card's check button, else the previous one's. How: This reads the label after the skipped card's, else the one before.
+	const { allCarLoc, namIndNum, neiLabStr } = await neiRemFun( curPagObj, 'Focus Skip A' ); // What: Neighbor Reminder Object. Why: The removed card's place and the neighbor whose check button takes focus are found the same way each time. How: This reads the due cards' labels, the first new reminder's card, and the label after it, else before.
 
 
-	await allCarLoc.nth( skiIndNum ).getByRole( 'button', { name : 'Skip reminder' } ).click(); // What: Skip Open Call. Why: "Skip reminder" opens the confirm. How: This presses the card's button.
+	await allCarLoc.nth( namIndNum ).getByRole( 'button', { name : 'Skip reminder' } ).click(); // What: Skip Open Call. Why: "Skip reminder" opens the confirm. How: This presses the card's button.
 
 
 	const conButLoc = curPagObj.getByRole( 'button', { exact : true, name : 'Confirm' } ); // What: Confirm Locator. Why: The confirm sits below the card, outside it, and its "Confirm" is the skip itself. How: This finds the only such button.

@@ -3,7 +3,8 @@
 
 // #region Imports
 
-import type { StaAppTyp } from '../../src/core/data-model.ts'; // What: State App Type. Why: The done count is read from a saved state. How: This types it.
+import type { Page      } from '@playwright/test';             // What: Page. Why: The card finder reads the page it looks on. How: This types its page parameter.
+import type { StaAppTyp } from '../../src/core/data-model.ts'; // What: State App Type. Why: The done count and the card finder read a saved state. How: This types it.
 
 // #endregion Imports
 
@@ -30,6 +31,7 @@ import type { StaAppTyp } from '../../src/core/data-model.ts'; // What: State Ap
 
 // #region Constants
 
+const CHE_BUT_STR = '[data-element-name-hook~="carCheBut"]';                                                                                       // What: Check Button String. Why: Every card checks off through this button. How: This selects it.
 const ENT_CAR_STR = '[data-element-name-hook~="todCarArt"]:not([data-element-name-hook~="remCarArt"]):not([data-element-name-hook~="tutCarArt"])'; // What: Entry Card String. Why: Entry cards exclude reminders and tutorials. How: This selects real entry cards.
 const REM_CAR_STR = '[data-element-name-hook~="remCarArt"]:not([data-element-name-hook~="tutCarArt"])';                                            // What: Reminder Card String. Why: Reminder cards exclude tutorials. How: This selects real reminder cards.
 
@@ -66,13 +68,120 @@ const donCouFun = ( staAppObj : StaAppTyp ) : number => staAppObj.today.entries.
 
 // #endregion donCouFun
 
+
+
+// #region namLabFun
+
+/**
+ * namLabFun = Name Label Function
+ *
+ * @summary
+ * Reads a card's item or reminder name out of its check button's label by
+ * removing the "Mark" or "Unmark" word before it and the "complete" word
+ * after it. A missing label reads as an empty name.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param ariLabStr - Aria Label String: The check button's label, or null
+ *                    when it has none.
+ *
+ * @returns The name the label holds.
+ *
+ * @example
+ * ```ts
+ * namLabFun('Mark Dishes complete') // => 'Dishes'
+ * ```
+ *
+*/
+
+const namLabFun = ( ariLabStr : string | null ) : string => ( ariLabStr || '' ).replace( /^(Un)?[Mm]ark /, '' ).replace( / complete$/, '' ); // What: Name Label Function. Why: Check buttons name their card in their label. How: This strips the label down to the name.
+
+// #endregion namLabFun
+
+
+
+// #region uniCarFun
+
+/**
+ * uniCarFun = Unique Card Function
+ *
+ * @summary
+ * Finds an unchecked pick card, matching a condition, whose name is shown on
+ * no other entry card, so a click on its action buttons lands on a known
+ * entry. Returns the card's locator and entry, or null.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The page to look on.
+ * @param staAppObj - State App Object: The saved state, for entry names.
+ * @param conTesFun - Condition Test Function: Which entries qualify.
+ *
+ * @returns A promise that resolves with the card and its entry, or null when
+ *          none qualifies.
+ *
+ * @example
+ * ```ts
+ * await uniCarFun(curPagObj, staAppObj, (curEntObj) => !curEntObj.kind)
+ * // => { carLoc, curEntObj }
+ * ```
+ *
+*/
+
+const uniCarFun = async ( curPagObj : Page, staAppObj : StaAppTyp, conTesFun : ( curEntObj : StaAppTyp[ 'today' ][ 'entries' ][ number ] ) => boolean ) => { // What: Unique Card Function. Why: "Skip" and "Re-Roll" need a card tied to a known entry. How: This matches an entry to a card by a name no other card shows.
+
+
+	const namCouMap = new Map< string, number >(); // What: Name Count Map. Why: Only a unique name identifies a card. How: This counts each shown name.
+
+
+	for ( const ariLabStr of await curPagObj.locator( `${ ENT_CAR_STR } ${ CHE_BUT_STR }` ).evaluateAll( ( butEleArr ) => butEleArr.map( ( butDomEle ) => butDomEle.getAttribute( 'aria-label' ) ) ) ) namCouMap.set( namLabFun( ariLabStr ), ( namCouMap.get( namLabFun( ariLabStr ) ) ?? 0 ) + 1 ); // What: Name Count Loop. Why: Every card's name is counted. How: This reads each check button's label.
+
+
+
+	for ( const curEntObj of staAppObj.today.entries ) { // What: Entry Loop. Why: The first qualifying, uniquely named entry is used. How: This checks each entry in turn.
+
+
+		const namTexStr = staAppObj.items.find( ( curIteObj ) => curIteObj.id === curEntObj.itemId )?.name || ''; // What: Name Text String. Why: The card shows its item's name. How: This looks it up.
+
+		const entKinStr = curEntObj.kind;                   // What: Entry Kind String. Why: Only plain picks qualify. How: This reads the entry's kind, empty for a pick.
+		const isaDonBoo = curEntObj.done;                   // What: Is-A Done Boolean. Why: A checked entry can't be clicked again. How: This reads its done flag.
+		const notUniBoo = namCouMap.get( namTexStr ) !== 1; // What: Not Unique Boolean. Why: The card is found by its name, which must be unique. How: This checks the name's count isn't 1.
+
+		const skiEntBoo = Boolean( isaDonBoo || entKinStr || !conTesFun( curEntObj ) || notUniBoo ); // What: Skip Entry Boolean. Why: Only an unchecked, uniquely named pick that meets the condition qualifies. How: This combines the checks, testing the condition only on plain unchecked picks.
+
+
+		if ( skiEntBoo ) continue; // What: Qualify Guard. Why: Only an unchecked, uniquely named pick that meets the condition qualifies. How: This skips the rest.
+
+
+
+		return { // What: Card Return. Why: The caller clicks within this card. How: This returns the card holding the matching button, with its entry.
+
+
+			curEntObj, // What: Current Entry Object. Why: The caller checks the click against this entry. How: This passes the qualifying entry.
+
+			carLoc : curPagObj.locator( ENT_CAR_STR ).filter( { has : curPagObj.locator( `${ CHE_BUT_STR }[aria-label="Mark ${ namTexStr } complete"]` ) } ) // What: Card Locator. Why: The caller clicks within this card. How: This finds the card holding the entry's check button.
+
+
+		};
+
+
+	}
+
+
+
+	return null; // What: No Card Return. Why: No entry qualified today. How: This returns null.
+
+
+};
+
+// #endregion uniCarFun
+
 // #endregion Helpers
 
 
 
 // #region Exports
 
-export { donCouFun, ENT_CAR_STR, REM_CAR_STR }; // What: Named Exports. Why: These are the shared Today card selectors and done count. How: This exports them by name.
+export { CHE_BUT_STR, donCouFun, ENT_CAR_STR, namLabFun, REM_CAR_STR, uniCarFun }; // What: Named Exports. Why: These are the shared Today card selectors and done count. How: This exports them by name.
 
 // #endregion Exports
 

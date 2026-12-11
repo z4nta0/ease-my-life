@@ -7,6 +7,7 @@ import { insClcFun } from './clock.ts'; // What: Install Clock Function. Why: A 
 import { opeCarFun } from './app.ts';   // What: Open Card Function. Why: A closed Data card hides what a state opens. How: This opens the card's header when it reads closed.
 import { opeDisFun } from './app.ts';   // What: Open Disclosure Function. Why: A closed Data section hides what a state opens. How: This presses the button when it reads closed.
 import { opeFixFun } from './app.ts';   // What: Open Fixture Function. Why: Most states run on real data. How: This loads the backup on its fixed day.
+import { opeSecFun } from './app.ts';   // What: Open Section Function. Why: A closed section hides what a check needs. How: This opens the card's section by its label when it reads closed.
 import { selTabFun } from './app.ts';   // What: Select Tab Function. Why: Each state opens one tab. How: This switches to it through the navigation.
 import { senFilFun } from './app.ts';   // What: Send Filled Function. Why: The support form's result states need a send with the server's answer faked. How: This fills the open form, fakes the answer, and presses "Send".
 
@@ -30,8 +31,8 @@ import type { Page } from '@playwright/test'; // What: Page. Why: Opening a stat
  *
  * Sections:
  *  - Types
- *  - Helpers
  *  - Constants
+ *  - Helpers
  *  - Exports
  *
  * @author z4nta0 <https://github.com/z4nta0>
@@ -57,6 +58,167 @@ type StaRcdTyp = { // What: State Record Type. Why: Every check reads the same d
 };
 
 // #endregion Types
+
+
+
+// #region Constants
+
+const LEG_PAT_ARR = [ '/privacy', '/terms' ]; // What: Legal Path Array. Why: The privacy policy and terms are static pages of their own, outside the app's states, and get the same checks. How: This lists their addresses.
+
+
+
+// #region REG_STA_ARR
+
+/**
+ * REG_STA_ARR = Regeneration State Array
+ *
+ * @summary
+ * The state only the feedback suite visits: Today partway through a
+ * regeneration, with the page's longer timers held so the loader cards that
+ * wait their turn stay on the page. A regeneration is a passing moment rather
+ * than a look a visitor can stay on, so the accessibility suites leave it
+ * out. The row shares the {@link StaRcdTyp} shape the shared states use.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+*/
+
+const REG_STA_ARR : StaRcdTyp[] = [ // What: Regeneration State Array. Why: The loader cards' pending look exists only while a list regenerates. How: This holds the one state that stops partway through.
+
+
+	{ // What: Regenerating Desktop State. Why: A regenerating list shows loader cards that wait pending, a look no other state holds. How: This opens Today at 1,280px and regenerates the list with its longer timers held, so a pending card stays.
+
+
+		fixBoo : true,
+		heiNum : 800,
+		ideStr : 'regenerating-desktop',
+		tabStr : 'today',
+		widNum : 1280,
+
+		actFun : async ( curPagObj ) => { // What: Regenerating Desktop Action Function. Why: The state shows the cascade stopped with cards still pending. How: This holds the page's longer timers, confirms "Regenerate", and waits for a pending loader card.
+
+
+			await curPagObj.locator( '[data-element-name-hook~="genLisBut"]' ).click(); // What: Regenerate Open Call. Why: "Regenerate" asks to confirm first. How: This opens the confirm.
+
+
+			await curPagObj.evaluate( () => { // What: Cascade Hold Call. Why: The cascade steps through its slots on timers, and a held cascade keeps the later slots pending while the checks read. The cascade is also skipped under reduced motion, so the script's own check of that setting has to answer no, while the stylesheet's reduced-motion rules still apply. How: This replaces setTimeout and setInterval with ones that never fire a wait longer than 50ms, apart from the 450ms scroll wait before the cascade, and makes the script's reduced-motion query read false.
+
+
+				const oriInvFun = window.setInterval;               // What: Original Interval Function. Why: Short repeats must still run. How: This keeps the real setInterval.
+				const oriTimFun = window.setTimeout;               // What: Original Timer Function. Why: Short waits, such as an animation's own, must still run. How: This keeps the real setTimeout.
+				const oriMedFun = window.matchMedia.bind( window ); // What: Original Media Function. Why: Every other media query must keep answering for real. How: This keeps the real matchMedia.
+
+
+				window.setTimeout = ( ( curFun : TimerHandler, delNum? : number, ...argArr : unknown[] ) => ( delNum ?? 0 ) > 50 && delNum !== 450 ? 0 : oriTimFun( curFun, delNum, ...argArr ) ) as typeof window.setTimeout; // What: Timer Hold Assignment. Why: A cascade step waits longer than 50ms, so it never moves on. How: This returns a dead timer ID for a longer wait, except the 450ms scroll wait, and the real timer otherwise. // What: Type Assertion Note. Why: The replacement keeps setTimeout's call shape but not its overload types. How: The as lets it stand in for the original.
+
+				window.setInterval = ( ( curFun : TimerHandler, delNum? : number, ...argArr : unknown[] ) => ( delNum ?? 0 ) > 50 ? 0 : oriInvFun( curFun, delNum, ...argArr ) ) as typeof window.setInterval; // What: Interval Hold Assignment. Why: A loader card's reel swaps its name every 90ms, which would keep the page animating and never settle. How: This returns a dead timer ID for a repeat longer than 50ms and the real one otherwise. // What: Type Assertion Note. Why: The replacement keeps setInterval's call shape but not its overload types. How: The as lets it stand in for the original.
+
+				window.matchMedia = ( ( curQueStr : string ) => curQueStr === '(prefers-reduced-motion: reduce)' ? { addEventListener : () => undefined, matches : false, media : curQueStr, removeEventListener : () => undefined } : oriMedFun( curQueStr ) ) as typeof window.matchMedia; // What: Reduced Motion Query Assignment. Why: The cascade only runs when the script finds motion allowed. How: This answers that one query with no match and passes every other query through. // What: Type Assertion Note. Why: The stand-in has only the parts the app reads. How: The as lets it stand in for the real MediaQueryList function.
+
+
+			} );
+
+
+			await curPagObj.locator( '[data-element-name-hook~="genConBut"]' ).click(); // What: Regenerate Confirm Call. Why: The cascade starts once confirmed. How: This clicks "Continue".
+
+			await curPagObj.locator( '[data-slot-pending-active]' ).first().waitFor(); // What: Pending Card Wait. Why: The state holds a card that has not had its turn. How: This waits for one.
+
+
+		}
+
+	}
+
+
+];
+
+// #endregion REG_STA_ARR
+
+
+
+// #region STA_RCD_ARR
+
+/**
+ * STA_RCD_ARR = State Record Array
+ *
+ * @summary
+ * The shared states the checks visit: each tab on the real-data backup at a
+ * phone width (375px) and a desktop width (1,280px), help mode turned on over
+ * Today, the Privacy Policy panel open over Settings, and the welcome modal a
+ * fresh install opens with at each width. Every row shares the
+ * {@link StaRcdTyp} shape, so its fields carry no comments of their own, apart
+ * from each action function's own note:
+ *
+ * - `actFun` (Function): Action Function, run after the tab shows to open
+ *   something on it. Only the help mode and privacy rows have one.
+ *
+ * - `fixBoo` (Boolean): Fixture Boolean, true when the real-data backup is
+ *   loaded, false for an empty install.
+ *
+ * - `heiNum` (Number): Height Number, the viewport height in CSS pixels.
+ *
+ * - `ideStr` (String): Identifier String, the state's name in test titles.
+ *
+ * - `popStr` (String): Pop-Up String, the selector matching an open pop-up
+ *   the keyboard walk expects to close. None of these rows has one.
+ *
+ * - `tabStr` (String): Tab String, the tab's navigation ID.
+ *
+ * - `widNum` (Number): Width Number, the viewport width in CSS pixels.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+*/
+
+const STA_RCD_ARR : StaRcdTyp[] = [ // What: State Record Array. Why: The checks share this list of the plain tabs and a few opened looks. How: Each row names a state, its tab, its viewport, and whether it loads the backup, and the opened states add an action.
+
+
+	{ fixBoo : true,  heiNum : 800, ideStr : 'today-desktop',    tabStr : 'today',    widNum : 1280 }, // What: Today Desktop State. Why: The day's list is the app's main screen. How: This opens Today at 1,280px.
+	{ fixBoo : true,  heiNum : 812, ideStr : 'today-phone',      tabStr : 'today',    widNum : 375  }, // What: Today Phone State. Why: The day's list and the tab bar lay out differently on a phone. How: This opens Today at 375px.
+	{ fixBoo : true,  heiNum : 800, ideStr : 'pickers-desktop',  tabStr : 'picker',   widNum : 1280 }, // What: Pickers Desktop State. Why: Pickers are spun and managed here. How: This opens Pickers at 1,280px.
+	{ fixBoo : true,  heiNum : 812, ideStr : 'pickers-phone',    tabStr : 'picker',   widNum : 375  }, // What: Pickers Phone State. Why: The picker rails scroll sideways on a phone. How: This opens Pickers at 375px.
+	{ fixBoo : true,  heiNum : 800, ideStr : 'stats-desktop',    tabStr : 'stats',    widNum : 1280 }, // What: Stats Desktop State. Why: The charts and tables carry the most text and color. How: This opens Stats at 1,280px.
+	{ fixBoo : true,  heiNum : 812, ideStr : 'stats-phone',      tabStr : 'stats',    widNum : 375  }, // What: Stats Phone State. Why: The tables reflow on a phone. How: This opens Stats at 375px.
+	{ fixBoo : true,  heiNum : 800, ideStr : 'data-desktop',     tabStr : 'data',     widNum : 1280 }, // What: Data Desktop State. Why: The pickers, items, and reminders are edited here. How: This opens Data at 1,280px.
+	{ fixBoo : true,  heiNum : 812, ideStr : 'data-phone',       tabStr : 'data',     widNum : 375  }, // What: Data Phone State. Why: The section cards stack on a phone. How: This opens Data at 375px.
+	{ fixBoo : true,  heiNum : 800, ideStr : 'settings-desktop', tabStr : 'settings', widNum : 1280 }, // What: Settings Desktop State. Why: The settings and the support form live here. How: This opens Settings at 1,280px.
+	{ fixBoo : true,  heiNum : 812, ideStr : 'settings-phone',   tabStr : 'settings', widNum : 375  }, // What: Settings Phone State. Why: The section rail scrolls sideways on a phone. How: This opens Settings at 375px.
+	{ fixBoo : false, heiNum : 800, ideStr : 'welcome-desktop',  tabStr : 'today',    widNum : 1280 }, // What: Welcome Desktop State. Why: The welcome modal is laid out differently on a wide screen. How: This opens an empty install at 1,280px.
+	{ fixBoo : false, heiNum : 812, ideStr : 'welcome-phone',    tabStr : 'today',    widNum : 375  }, // What: Welcome Phone State. Why: A first visit opens with the welcome modal. How: This opens an empty install at 375px.
+
+	{ // What: Help Mode Phone State. Why: Help mode dims the tab and adds a badge to every explained control. How: This opens Today at 375px and turns help mode on.
+
+
+		fixBoo : true,
+		heiNum : 812,
+		ideStr : 'help-phone',
+		tabStr : 'today',
+		widNum : 375,
+
+		actFun : async ( curPagObj ) => { await curPagObj.locator( '[data-element-name-hook~="helTogBut"]' ).first().click(); } // What: Help Mode Action Function. Why: The state shows help mode turned on. How: This presses the help toggle.
+
+
+	},
+
+	{ // What: Privacy Panel Desktop State. Why: The legal panels are long modal documents. How: This opens Settings at 1,280px and opens the Privacy Policy.
+
+
+		fixBoo : true,
+		heiNum : 800,
+		ideStr : 'privacy-desktop',
+		tabStr : 'settings',
+		widNum : 1280,
+
+		actFun : async ( curPagObj ) => { await curPagObj.locator( '[data-element-name-hook~="priRowDiv"] button' ).first().click(); } // What: Privacy Action Function. Why: The state shows the Privacy Policy panel open. How: This presses the first button in the Privacy row.
+
+
+	}
+
+
+];
+
+// #endregion STA_RCD_ARR
+
+// #endregion Constants
 
 
 
@@ -210,6 +372,162 @@ async function opeForFun ( curPagObj : Page ) : Promise< void > {
 }
 
 // #endregion opeForFun
+
+
+
+// #region EXT_STA_ARR
+
+/**
+ * EXT_STA_ARR = Extra State Array
+ *
+ * @summary
+ * The opened states the accessibility and feedback specs add to the shared
+ * ones, each a tab with something opened that brings controls the plain tab
+ * doesn't show: an item editor on Today, the Day Log, Today's Edit Mode, the
+ * new picker form, and a Data card with its sections and an item row open.
+ * Every row shares the {@link StaRcdTyp} shape the shared states use.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+*/
+
+const EXT_STA_ARR : StaRcdTyp[] = [ // What: Extra State Array. Why: An editor or a form holds controls the plain tabs don't. How: Each row opens one on a tab at one width.
+
+
+	{ // What: Editor Phone State. Why: An item's editor holds the app's sliders, steppers, and switches. How: This opens Today at 375px and opens the first card's editor.
+
+
+		fixBoo : true,
+		heiNum : 812,
+		ideStr : 'editor-phone',
+		tabStr : 'today',
+		widNum : 375,
+
+		actFun : async ( curPagObj ) => { // What: Editor Action Function. Why: The state shows an item's editor open, and the feedback probe flips its boost reset, which a boost of 0 leaves disabled and so unreachable, while the list is drawn at random and any card's item may hold no boost. How: This presses each card's "Edit" button in turn, closing it again, until an editor shows an enabled boost reset, and leaves the first card's editor open when none does.
+
+
+			const ediLocObj = curPagObj.locator( '[data-element-name-hook~="todCarArt"] [aria-label="Edit"]' ); // What: Edit Locator Object. Why: Each card's "Edit" button is tried in page order. How: This matches the "Edit" button of every Today card.
+			const ediCouNum = await ediLocObj.count();                                                          // What: Edit Count Number. Why: The loop below tries each button once. How: This counts the matches.
+
+
+			for ( let butIndNum = 0; butIndNum < ediCouNum; butIndNum++ ) { // What: Button Index Loop. Why: The first card whose editor shows an enabled boost reset is the one to open. How: This opens each card's editor in turn, keeping the first that qualifies.
+
+
+				await ediLocObj.nth( butIndNum ).click(); // What: Editor Open Call. Why: The card's editor shows its boost reset only once open. How: This presses the card's "Edit" button.
+
+				await curPagObj.evaluate( () => new Promise< void >( ( resCurFun ) => requestAnimationFrame( () => requestAnimationFrame( () => resCurFun() ) ) ) ); // What: Editor Render Wait. Why: The editor has to be drawn before its boost reset is looked for. How: This waits two animation frames.
+
+
+
+				if ( await curPagObj.locator( '[class*="booResBut"]:not( :disabled )' ).count() > 0 ) return; // What: Boost Reset Guard. Why: An editor with an enabled boost reset is the one the state needs. How: This leaves it open and ends the action.
+
+
+
+				await ediLocObj.nth( butIndNum ).click(); // What: Editor Close Call. Why: The next card's editor has to open alone. How: This presses the same "Edit" button again to close it.
+
+
+			}
+
+
+
+			await ediLocObj.first().click(); // What: Fallback Open Call. Why: With no enabled boost reset anywhere the state still shows an editor. How: This opens the first card's editor.
+
+
+		}
+
+
+	},
+
+	{ // What: Day Log Desktop State. Why: The Day Log holds its own chips and rows. How: This opens Today at 1,280px and opens the first two groups' logs.
+
+
+		fixBoo : true,
+		heiNum : 800,
+		ideStr : 'day-log-desktop',
+		tabStr : 'today',
+		widNum : 1280,
+
+		actFun : async ( curPagObj ) => { // What: Day Log Action Function. Why: At the reflow check's 320px the group header's progress dashes overlap the chip, so a pointer click would land on them, and the first group's log holds reminder rows while the second's holds item rows. How: This sends the first two chips their click events directly, which opens both logs at any width.
+
+
+			await curPagObj.locator( '[data-element-name-hook~="logChiBut"]' ).first().dispatchEvent( 'click' );   // What: First Chip Click Call. Why: The first group's log holds the reminder rows. How: This sends its chip a click event.
+			await curPagObj.locator( '[data-element-name-hook~="logChiBut"]' ).nth( 1 ).dispatchEvent( 'click' ); // What: Second Chip Click Call. Why: The second group's log holds item rows. How: This sends its chip a click event.
+
+
+		}
+
+
+	},
+
+	{ // What: Edit Mode Desktop State. Why: Edit Mode swaps the cards' actions for grips and rename buttons. How: This opens Today at 1,280px and turns Edit Mode on.
+
+
+		actFun : opeEdiFun,
+		fixBoo : true,
+		heiNum : 800,
+		ideStr : 'edit-mode-desktop',
+		tabStr : 'today',
+		widNum : 1280
+
+
+	},
+
+	{ // What: Picker Form Desktop State. Why: The new picker form holds its steps, mode cards, and group chips. How: This opens Pickers at 1,280px and opens the form.
+
+
+		actFun : opeForFun,
+		fixBoo : true,
+		heiNum : 800,
+		ideStr : 'picker-form-desktop',
+		tabStr : 'picker',
+		widNum : 1280
+
+
+	},
+
+	{ // What: Data Card Desktop State. Why: An open Data card holds a picker's controls, its item rows, and an item's editor. How: This opens Data at 1,280px, opens the first card and both its sections, and opens its first item row.
+
+
+		fixBoo : true,
+		heiNum : 800,
+		ideStr : 'data-card-desktop',
+		tabStr : 'data',
+		widNum : 1280,
+
+		actFun : async ( curPagObj ) => { // What: Data Card Action Function. Why: The card, its sections, and its row each open on their own. How: This clicks each closed one in turn.
+
+
+			const carSecLoc = curPagObj.locator( '[data-element-name-hook~="datCatSec"]' ).first(); // What: Card Section Locator. Why: The first picker's card is opened. How: This finds it.
+
+
+			await opeCarFun( carSecLoc ); // What: Card Open Call. Why: A closed card hides its sections. How: This opens it when closed.
+
+
+			for ( const togIndNum of [ 0, 1 ] ) { // What: Section Open Loop. Why: The controls and the items each open on their own. How: This opens each section that's still closed.
+
+
+				const togButLoc = carSecLoc.locator( '[data-element-name-hook~="catTogBut"]' ).nth( togIndNum ); // What: Toggle Button Locator. Why: Each section has its own toggle. How: This finds it by place.
+
+
+				await opeDisFun( togButLoc ); // What: Section Open Call. Why: Only a closed section needs opening. How: This opens its toggle when it reads closed.
+
+
+			}
+
+
+
+			await carSecLoc.locator( '[data-element-name-hook~="lisRowBut"]' ).first().click(); // What: Row Open Call. Why: An item's editor opens from its row. How: This clicks the first row.
+
+
+		}
+
+
+	}
+
+
+];
+
+// #endregion EXT_STA_ARR
 
 
 
@@ -462,10 +780,7 @@ async function opeRemFun ( curPagObj : Page ) : Promise< void > {
 
 
 
-	const iteTogLoc = catSecLoc.locator( '[data-element-name-hook~="catTogBut"]' ).filter( { hasText : 'Items' } ); // What: Items Toggle Locator. Why: The add button lives inside Items. How: This finds the toggle.
-
-
-	await opeDisFun( iteTogLoc ); // What: Items Open Call. Why: A closed section hides its add button. How: This opens Items when it reads closed.
+	await opeSecFun( catSecLoc, 'Items' ); // What: Items Open Call. Why: A closed section hides its add button. How: This opens Items when it reads closed.
 
 
 
@@ -654,170 +969,6 @@ async function opeTouFun ( curPagObj : Page ) : Promise< void > {
 }
 
 // #endregion opeTouFun
-
-// #endregion Helpers
-
-
-
-// #region Constants
-
-// #region EXT_STA_ARR
-
-/**
- * EXT_STA_ARR = Extra State Array
- *
- * @summary
- * The opened states the accessibility and feedback specs add to the shared
- * ones, each a tab with something opened that brings controls the plain tab
- * doesn't show: an item editor on Today, the Day Log, Today's Edit Mode, the
- * new picker form, and a Data card with its sections and an item row open.
- * Every row shares the {@link StaRcdTyp} shape the shared states use.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
-*/
-
-const EXT_STA_ARR : StaRcdTyp[] = [ // What: Extra State Array. Why: An editor or a form holds controls the plain tabs don't. How: Each row opens one on a tab at one width.
-
-
-	{ // What: Editor Phone State. Why: An item's editor holds the app's sliders, steppers, and switches. How: This opens Today at 375px and opens the first card's editor.
-
-
-		fixBoo : true,
-		heiNum : 812,
-		ideStr : 'editor-phone',
-		tabStr : 'today',
-		widNum : 375,
-
-		actFun : async ( curPagObj ) => { // What: Editor Action Function. Why: The state shows an item's editor open, and the feedback probe flips its boost reset, which a boost of 0 leaves disabled and so unreachable, while the list is drawn at random and any card's item may hold no boost. How: This presses each card's "Edit" button in turn, closing it again, until an editor shows an enabled boost reset, and leaves the first card's editor open when none does.
-
-
-			const ediLocObj = curPagObj.locator( '[data-element-name-hook~="todCarArt"] [aria-label="Edit"]' ); // What: Edit Locator Object. Why: Each card's "Edit" button is tried in page order. How: This matches the "Edit" button of every Today card.
-			const ediCouNum = await ediLocObj.count();                                                          // What: Edit Count Number. Why: The loop below tries each button once. How: This counts the matches.
-
-
-			for ( let butIndNum = 0; butIndNum < ediCouNum; butIndNum++ ) { // What: Button Index Loop. Why: The first card whose editor shows an enabled boost reset is the one to open. How: This opens each card's editor in turn, keeping the first that qualifies.
-
-
-				await ediLocObj.nth( butIndNum ).click(); // What: Editor Open Call. Why: The card's editor shows its boost reset only once open. How: This presses the card's "Edit" button.
-
-				await curPagObj.evaluate( () => new Promise< void >( ( resCurFun ) => requestAnimationFrame( () => requestAnimationFrame( () => resCurFun() ) ) ) ); // What: Editor Render Wait. Why: The editor has to be drawn before its boost reset is looked for. How: This waits two animation frames.
-
-
-
-				if ( await curPagObj.locator( '[class*="booResBut"]:not( :disabled )' ).count() > 0 ) return; // What: Boost Reset Guard. Why: An editor with an enabled boost reset is the one the state needs. How: This leaves it open and ends the action.
-
-
-
-				await ediLocObj.nth( butIndNum ).click(); // What: Editor Close Call. Why: The next card's editor has to open alone. How: This presses the same "Edit" button again to close it.
-
-
-			}
-
-
-
-			await ediLocObj.first().click(); // What: Fallback Open Call. Why: With no enabled boost reset anywhere the state still shows an editor. How: This opens the first card's editor.
-
-
-		}
-
-
-	},
-
-	{ // What: Day Log Desktop State. Why: The Day Log holds its own chips and rows. How: This opens Today at 1,280px and opens the first two groups' logs.
-
-
-		fixBoo : true,
-		heiNum : 800,
-		ideStr : 'day-log-desktop',
-		tabStr : 'today',
-		widNum : 1280,
-
-		actFun : async ( curPagObj ) => { // What: Day Log Action Function. Why: At the reflow check's 320px the group header's progress dashes overlap the chip, so a pointer click would land on them, and the first group's log holds reminder rows while the second's holds item rows. How: This sends the first two chips their click events directly, which opens both logs at any width.
-
-
-			await curPagObj.locator( '[data-element-name-hook~="logChiBut"]' ).first().dispatchEvent( 'click' );   // What: First Chip Click Call. Why: The first group's log holds the reminder rows. How: This sends its chip a click event.
-			await curPagObj.locator( '[data-element-name-hook~="logChiBut"]' ).nth( 1 ).dispatchEvent( 'click' ); // What: Second Chip Click Call. Why: The second group's log holds item rows. How: This sends its chip a click event.
-
-
-		}
-
-
-	},
-
-	{ // What: Edit Mode Desktop State. Why: Edit Mode swaps the cards' actions for grips and rename buttons. How: This opens Today at 1,280px and turns Edit Mode on.
-
-
-		actFun : opeEdiFun,
-		fixBoo : true,
-		heiNum : 800,
-		ideStr : 'edit-mode-desktop',
-		tabStr : 'today',
-		widNum : 1280
-
-
-	},
-
-	{ // What: Picker Form Desktop State. Why: The new picker form holds its steps, mode cards, and group chips. How: This opens Pickers at 1,280px and opens the form.
-
-
-		actFun : opeForFun,
-		fixBoo : true,
-		heiNum : 800,
-		ideStr : 'picker-form-desktop',
-		tabStr : 'picker',
-		widNum : 1280
-
-
-	},
-
-	{ // What: Data Card Desktop State. Why: An open Data card holds a picker's controls, its item rows, and an item's editor. How: This opens Data at 1,280px, opens the first card and both its sections, and opens its first item row.
-
-
-		fixBoo : true,
-		heiNum : 800,
-		ideStr : 'data-card-desktop',
-		tabStr : 'data',
-		widNum : 1280,
-
-		actFun : async ( curPagObj ) => { // What: Data Card Action Function. Why: The card, its sections, and its row each open on their own. How: This clicks each closed one in turn.
-
-
-			const carSecLoc = curPagObj.locator( '[data-element-name-hook~="datCatSec"]' ).first(); // What: Card Section Locator. Why: The first picker's card is opened. How: This finds it.
-
-
-			await opeCarFun( carSecLoc ); // What: Card Open Call. Why: A closed card hides its sections. How: This opens it when closed.
-
-
-			for ( const togIndNum of [ 0, 1 ] ) { // What: Section Open Loop. Why: The controls and the items each open on their own. How: This opens each section that's still closed.
-
-
-				const togButLoc = carSecLoc.locator( '[data-element-name-hook~="catTogBut"]' ).nth( togIndNum ); // What: Toggle Button Locator. Why: Each section has its own toggle. How: This finds it by place.
-
-
-				await opeDisFun( togButLoc ); // What: Section Open Call. Why: Only a closed section needs opening. How: This opens its toggle when it reads closed.
-
-
-			}
-
-
-
-			await carSecLoc.locator( '[data-element-name-hook~="lisRowBut"]' ).first().click(); // What: Row Open Call. Why: An item's editor opens from its row. How: This clicks the first row.
-
-
-		}
-
-
-	}
-
-
-];
-
-// #endregion EXT_STA_ARR
-
-
-
-const LEG_PAT_ARR = [ '/privacy', '/terms' ]; // What: Legal Path Array. Why: The privacy policy and terms are static pages of their own, outside the app's states, and get the same checks. How: This lists their addresses.
 
 
 
@@ -1333,162 +1484,9 @@ const REA_STA_ARR : StaRcdTyp[] = [ // What: Reachable State Array. Why: A pop-u
 
 
 
-// #region REG_STA_ARR
-
-/**
- * REG_STA_ARR = Regeneration State Array
- *
- * @summary
- * The state only the feedback suite visits: Today partway through a
- * regeneration, with the page's longer timers held so the loader cards that
- * wait their turn stay on the page. A regeneration is a passing moment rather
- * than a look a visitor can stay on, so the accessibility suites leave it
- * out. The row shares the {@link StaRcdTyp} shape the shared states use.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
-*/
-
-const REG_STA_ARR : StaRcdTyp[] = [ // What: Regeneration State Array. Why: The loader cards' pending look exists only while a list regenerates. How: This holds the one state that stops partway through.
-
-
-	{ // What: Regenerating Desktop State. Why: A regenerating list shows loader cards that wait pending, a look no other state holds. How: This opens Today at 1,280px and regenerates the list with its longer timers held, so a pending card stays.
-
-
-		fixBoo : true,
-		heiNum : 800,
-		ideStr : 'regenerating-desktop',
-		tabStr : 'today',
-		widNum : 1280,
-
-		actFun : async ( curPagObj ) => { // What: Regenerating Desktop Action Function. Why: The state shows the cascade stopped with cards still pending. How: This holds the page's longer timers, confirms "Regenerate", and waits for a pending loader card.
-
-
-			await curPagObj.locator( '[data-element-name-hook~="genLisBut"]' ).click(); // What: Regenerate Open Call. Why: "Regenerate" asks to confirm first. How: This opens the confirm.
-
-
-			await curPagObj.evaluate( () => { // What: Cascade Hold Call. Why: The cascade steps through its slots on timers, and a held cascade keeps the later slots pending while the checks read. The cascade is also skipped under reduced motion, so the script's own check of that setting has to answer no, while the stylesheet's reduced-motion rules still apply. How: This replaces setTimeout and setInterval with ones that never fire a wait longer than 50ms, apart from the 450ms scroll wait before the cascade, and makes the script's reduced-motion query read false.
-
-
-				const oriInvFun = window.setInterval;               // What: Original Interval Function. Why: Short repeats must still run. How: This keeps the real setInterval.
-				const oriTimFun = window.setTimeout;               // What: Original Timer Function. Why: Short waits, such as an animation's own, must still run. How: This keeps the real setTimeout.
-				const oriMedFun = window.matchMedia.bind( window ); // What: Original Media Function. Why: Every other media query must keep answering for real. How: This keeps the real matchMedia.
-
-
-				window.setTimeout = ( ( curFun : TimerHandler, delNum? : number, ...argArr : unknown[] ) => ( delNum ?? 0 ) > 50 && delNum !== 450 ? 0 : oriTimFun( curFun, delNum, ...argArr ) ) as typeof window.setTimeout; // What: Timer Hold Assignment. Why: A cascade step waits longer than 50ms, so it never moves on. How: This returns a dead timer ID for a longer wait, except the 450ms scroll wait, and the real timer otherwise. // What: Type Assertion Note. Why: The replacement keeps setTimeout's call shape but not its overload types. How: The as lets it stand in for the original.
-
-				window.setInterval = ( ( curFun : TimerHandler, delNum? : number, ...argArr : unknown[] ) => ( delNum ?? 0 ) > 50 ? 0 : oriInvFun( curFun, delNum, ...argArr ) ) as typeof window.setInterval; // What: Interval Hold Assignment. Why: A loader card's reel swaps its name every 90ms, which would keep the page animating and never settle. How: This returns a dead timer ID for a repeat longer than 50ms and the real one otherwise. // What: Type Assertion Note. Why: The replacement keeps setInterval's call shape but not its overload types. How: The as lets it stand in for the original.
-
-				window.matchMedia = ( ( curQueStr : string ) => curQueStr === '(prefers-reduced-motion: reduce)' ? { addEventListener : () => undefined, matches : false, media : curQueStr, removeEventListener : () => undefined } : oriMedFun( curQueStr ) ) as typeof window.matchMedia; // What: Reduced Motion Query Assignment. Why: The cascade only runs when the script finds motion allowed. How: This answers that one query with no match and passes every other query through. // What: Type Assertion Note. Why: The stand-in has only the parts the app reads. How: The as lets it stand in for the real MediaQueryList function.
-
-
-			} );
-
-
-			await curPagObj.locator( '[data-element-name-hook~="genConBut"]' ).click(); // What: Regenerate Confirm Call. Why: The cascade starts once confirmed. How: This clicks "Continue".
-
-			await curPagObj.locator( '[data-slot-pending-active]' ).first().waitFor(); // What: Pending Card Wait. Why: The state holds a card that has not had its turn. How: This waits for one.
-
-
-		}
-
-	}
-
-
-];
-
-// #endregion REG_STA_ARR
-
-
-
-// #region STA_RCD_ARR
-
-/**
- * STA_RCD_ARR = State Record Array
- *
- * @summary
- * The shared states the checks visit: each tab on the real-data backup at a
- * phone width (375px) and a desktop width (1,280px), help mode turned on over
- * Today, the Privacy Policy panel open over Settings, and the welcome modal a
- * fresh install opens with at each width. Every row shares the
- * {@link StaRcdTyp} shape, so its fields carry no comments of their own, apart
- * from each action function's own note:
- *
- * - `actFun` (Function): Action Function, run after the tab shows to open
- *   something on it. Only the help mode and privacy rows have one.
- *
- * - `fixBoo` (Boolean): Fixture Boolean, true when the real-data backup is
- *   loaded, false for an empty install.
- *
- * - `heiNum` (Number): Height Number, the viewport height in CSS pixels.
- *
- * - `ideStr` (String): Identifier String, the state's name in test titles.
- *
- * - `popStr` (String): Pop-Up String, the selector matching an open pop-up
- *   the keyboard walk expects to close. None of these rows has one.
- *
- * - `tabStr` (String): Tab String, the tab's navigation ID.
- *
- * - `widNum` (Number): Width Number, the viewport width in CSS pixels.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
-*/
-
-const STA_RCD_ARR : StaRcdTyp[] = [ // What: State Record Array. Why: The checks share this list of the plain tabs and a few opened looks. How: Each row names a state, its tab, its viewport, and whether it loads the backup, and the opened states add an action.
-
-
-	{ fixBoo : true,  heiNum : 800, ideStr : 'today-desktop',    tabStr : 'today',    widNum : 1280 }, // What: Today Desktop State. Why: The day's list is the app's main screen. How: This opens Today at 1,280px.
-	{ fixBoo : true,  heiNum : 812, ideStr : 'today-phone',      tabStr : 'today',    widNum : 375  }, // What: Today Phone State. Why: The day's list and the tab bar lay out differently on a phone. How: This opens Today at 375px.
-	{ fixBoo : true,  heiNum : 800, ideStr : 'pickers-desktop',  tabStr : 'picker',   widNum : 1280 }, // What: Pickers Desktop State. Why: Pickers are spun and managed here. How: This opens Pickers at 1,280px.
-	{ fixBoo : true,  heiNum : 812, ideStr : 'pickers-phone',    tabStr : 'picker',   widNum : 375  }, // What: Pickers Phone State. Why: The picker rails scroll sideways on a phone. How: This opens Pickers at 375px.
-	{ fixBoo : true,  heiNum : 800, ideStr : 'stats-desktop',    tabStr : 'stats',    widNum : 1280 }, // What: Stats Desktop State. Why: The charts and tables carry the most text and color. How: This opens Stats at 1,280px.
-	{ fixBoo : true,  heiNum : 812, ideStr : 'stats-phone',      tabStr : 'stats',    widNum : 375  }, // What: Stats Phone State. Why: The tables reflow on a phone. How: This opens Stats at 375px.
-	{ fixBoo : true,  heiNum : 800, ideStr : 'data-desktop',     tabStr : 'data',     widNum : 1280 }, // What: Data Desktop State. Why: The pickers, items, and reminders are edited here. How: This opens Data at 1,280px.
-	{ fixBoo : true,  heiNum : 812, ideStr : 'data-phone',       tabStr : 'data',     widNum : 375  }, // What: Data Phone State. Why: The section cards stack on a phone. How: This opens Data at 375px.
-	{ fixBoo : true,  heiNum : 800, ideStr : 'settings-desktop', tabStr : 'settings', widNum : 1280 }, // What: Settings Desktop State. Why: The settings and the support form live here. How: This opens Settings at 1,280px.
-	{ fixBoo : true,  heiNum : 812, ideStr : 'settings-phone',   tabStr : 'settings', widNum : 375  }, // What: Settings Phone State. Why: The section rail scrolls sideways on a phone. How: This opens Settings at 375px.
-	{ fixBoo : false, heiNum : 800, ideStr : 'welcome-desktop',  tabStr : 'today',    widNum : 1280 }, // What: Welcome Desktop State. Why: The welcome modal is laid out differently on a wide screen. How: This opens an empty install at 1,280px.
-	{ fixBoo : false, heiNum : 812, ideStr : 'welcome-phone',    tabStr : 'today',    widNum : 375  }, // What: Welcome Phone State. Why: A first visit opens with the welcome modal. How: This opens an empty install at 375px.
-
-	{ // What: Help Mode Phone State. Why: Help mode dims the tab and adds a badge to every explained control. How: This opens Today at 375px and turns help mode on.
-
-
-		fixBoo : true,
-		heiNum : 812,
-		ideStr : 'help-phone',
-		tabStr : 'today',
-		widNum : 375,
-
-		actFun : async ( curPagObj ) => { await curPagObj.locator( '[data-element-name-hook~="helTogBut"]' ).first().click(); } // What: Help Mode Action Function. Why: The state shows help mode turned on. How: This presses the help toggle.
-
-
-	},
-
-	{ // What: Privacy Panel Desktop State. Why: The legal panels are long modal documents. How: This opens Settings at 1,280px and opens the Privacy Policy.
-
-
-		fixBoo : true,
-		heiNum : 800,
-		ideStr : 'privacy-desktop',
-		tabStr : 'settings',
-		widNum : 1280,
-
-		actFun : async ( curPagObj ) => { await curPagObj.locator( '[data-element-name-hook~="priRowDiv"] button' ).first().click(); } // What: Privacy Action Function. Why: The state shows the Privacy Policy panel open. How: This presses the first button in the Privacy row.
-
-
-	}
-
-
-];
-
-// #endregion STA_RCD_ARR
-
-
-
 const ALL_STA_ARR = [ ...STA_RCD_ARR, ...EXT_STA_ARR, ...REA_STA_ARR ]; // What: All State Array. Why: Every shared state is checked, and so is each opened or reachable one, since each holds a look the plain tabs don't. How: This lists the shared states first, then the opened ones, then the reachable ones.
 
-// #endregion Constants
+// #endregion Helpers
 
 
 
