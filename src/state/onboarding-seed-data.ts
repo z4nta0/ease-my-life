@@ -3,6 +3,7 @@
 
 // #region Imports
 
+import { dayAgoFun } from '../utils/date.ts'; // What: Day Ago Function. Why: Every sample row's own real date is counted back from today. How: This is called with each row's own day offset.
 import { isoDayFun } from '../utils/date.ts'; // What: ISO Day Function. Why: A hydrated log row's date is a local-calendar YYYY-MM-DD string. How: This formats a Date as that key.
 
 
@@ -567,35 +568,6 @@ const ONB_STI_ARR = ONB_TAS_ARR.map( ( curTasObj ) => curTasObj.id ); // What: O
 function hydStaFun ( staRawObj : RawStaTyp ) : { pickLog : PclRowTyp[], reminderLog : RmlRowTyp[], reminderSkipLog : RslRowTyp[] } {
 
 
-	// #region Date Anchoring
-
-	const todMidObj = new Date(); // What: Today Midnight Object. Why: Every row's own real date is computed relative to this same instant, so all 3 logs line up on the same calendar. How: This is read as "now" and then floored to midnight on the next line.
-
-
-	todMidObj.setHours( 0, 0, 0, 0 ); // What: Today Midnight Hours Reset. Why: Only the calendar day matters for the day-offset arithmetic below, not the current time of day. How: This zeroes out todMidObj's own hours/minutes/seconds/milliseconds in place.
-
-
-	const dayAgoFun = ( dayAgoNum : number ) => { // What: Day Ago Function. Why: Every row below needs to turn its own precomputed dayNum offset into a real date. How: This subtracts dayAgoNum days from todMidObj and returns a fresh Date for that day.
-
-
-		const offDatObj = new Date( todMidObj ); // What: Offset Date Object. Why: todMidObj itself must not be mutated by the offset below. How: This constructs a fresh copy of todMidObj to offset in place instead.
-
-
-		offDatObj.setDate( todMidObj.getDate() - dayAgoNum ); // What: Offset Date Day Subtraction. Why: This is the actual day-offset arithmetic the whole function exists to perform. How: This moves offDatObj back by dayAgoNum days from todMidObj's own date.
-
-
-
-		return offDatObj; // What: Offset Date Return. Why: The caller needs the resolved real date back. How: This returns the same copy offset in place above.
-
-
-	};
-
-	// #endregion Date Anchoring
-
-
-
-	// #region Row Hydration
-
 	let seqCouNum = 0; // What: Sequence Count Number. Why: Every hydrated row across all 3 logs needs its own unique ID, and none of the source data carries one. How: This starts at 0 and is incremented once per row created below, shared across all 3 maps.
 
 
@@ -700,9 +672,6 @@ function hydStaFun ( staRawObj : RawStaTyp ) : { pickLog : PclRowTyp[], reminder
 
 
 	} );
-
-	// #endregion Row Hydration
-
 
 
 	return { pickLog : picLogArr, reminderLog : remLogArr, reminderSkipLog : rslRowArr }; // What: Hydrated Logs Return. Why: The three hydrated logs are handed back together, in the same shape state itself expects. How: This returns picLogArr/remLogArr/rslRowArr above under their own state-contract key names.

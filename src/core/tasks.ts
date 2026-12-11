@@ -9,6 +9,7 @@ import { DAY_MIL_NUM } from '../utils/date.ts';      // What: Day Milliseconds N
 import { dimCouFun   } from '../utils/date.ts';      // What: Days-In-Month Count Function. Why: Monthly and yearly clamping need a month's real length. How: This is called with a year and 1-based month.
 import { HOL_NAM_OBJ } from './holidays.ts';         // What: Holidays Namespace Object. Why: A reminder's own weekend/holiday participation switches need to know whether a given date is an active day off. How: This is called for holiday lookups when a reminder's visibility or next occurrence is worked out.
 import { isoDayFun   } from '../utils/date.ts';      // What: ISO Day Function. Why: Dates are stored and compared as local-calendar YYYY-MM-DD keys. How: This formats a Date (or now) as that key.
+import { midDatFun   } from '../utils/date.ts';      // What: Midnight Date Function. Why: Day counts and the day search both start from a date with its time-of-day stripped. How: This rebuilds a Date from its own year, month, and day alone.
 import { nwmDayFun   } from '../utils/date.ts';      // What: Nth-Weekday-Month Day Function. Why: An nth-weekday schedule needs the day that weekday falls on. How: This is called with a year, month, nth, and weekday.
 import { ordSufFun   } from '../utils/date.ts';      // What: Ordinal Suffix Function. Why: Schedule summaries read days as ordinals like 1st or 22nd. How: This is called with the day number.
 import { parDatFun   } from '../utils/date.ts';      // What: Parse Date Function. Why: The generator-anchored date is the last generation's timestamp parsed, or right now when none exists. How: This is exposed under the ancDatFun key of the namespace object.
@@ -190,8 +191,8 @@ const parIsoFun = ( isoValStr : string ) => { // What: Parse ISO Function. Why: 
 const difDayFun = ( ancIsoStr : string, cheDatObj : Date ) => { // What: Difference Day Function. Why: Weekly and interval due-ness both count whole days since a task's own anchor. How: This subtracts the parsed anchor from cheDatObj's own midnight and rounds to whole days.
 
 
-	const ancDatObj = parIsoFun( ancIsoStr );                                                         // What: Anchor Date Object. Why: An interval/weekly due-ness check needs the anchor as a real Date to subtract against, not a string. How: This parses ancIsoStr via parIsoFun.
-	const cheMidObj = new Date( cheDatObj.getFullYear(), cheDatObj.getMonth(), cheDatObj.getDate() ); // What: Check Midnight Object. Why: The day-count subtraction below must ignore whatever time-of-day cheDatObj carries. How: This rebuilds a Date from cheDatObj's own year/month/day alone, dropping the time component entirely.
+	const ancDatObj = parIsoFun( ancIsoStr ); // What: Anchor Date Object. Why: An interval/weekly due-ness check needs the anchor as a real Date to subtract against, not a string. How: This parses ancIsoStr via parIsoFun.
+	const cheMidObj = midDatFun( cheDatObj ); // What: Check Midnight Object. Why: The day-count subtraction below must ignore whatever time-of-day cheDatObj carries. How: This calls midDatFun on cheDatObj, dropping the time component entirely.
 
 
 
@@ -1060,9 +1061,9 @@ function optForFun ( tasRcdObj : TasRcdTyp, remOptObj : RemOptTyp | null | undef
 function nexEliFun ( tasRcdObj : TasRcdTyp, remOptObj : RemOptTyp | null | undefined, holStaObj : HolStaTyp | null | undefined, froDatObj : Date = new Date(), resSkiBoo : boolean = false ) : Date | null {
 
 
-	const optNorObj = optForFun( tasRcdObj, remOptObj );                                              // What: Options Normalized Object. Why: The weekend/holiday exclusion guards inside the loop below both read from tasRcdObj's own governing class. How: This calls optForFun once and reuses the result.
-	const basDatObj = new Date( froDatObj.getFullYear(), froDatObj.getMonth(), froDatObj.getDate() ); // What: Base Date Object. Why: Every candidate day stepped through below is relative to froDatObj with its own time-of-day stripped. How: This rebuilds a Date from froDatObj's own year/month/day alone.
-	const intCouNum = intCouFun( tasRcdObj );                                                         // What: Interval Count Number. Why: The search horizon below needs to scale with a sparse "every N ___" schedule, or it could fail to find its own next occurrence. How: This reads tasRcdObj's own interval, floored at 1.
+	const optNorObj = optForFun( tasRcdObj, remOptObj ); // What: Options Normalized Object. Why: The weekend/holiday exclusion guards inside the loop below both read from tasRcdObj's own governing class. How: This calls optForFun once and reuses the result.
+	const basDatObj = midDatFun( froDatObj );            // What: Base Date Object. Why: Every candidate day stepped through below is relative to froDatObj with its own time-of-day stripped. How: This calls midDatFun on froDatObj.
+	const intCouNum = intCouFun( tasRcdObj );            // What: Interval Count Number. Why: The search horizon below needs to scale with a sparse "every N ___" schedule, or it could fail to find its own next occurrence. How: This reads tasRcdObj's own interval, floored at 1.
 
 	const horDayNum = tasRcdObj.repeat === 'annual' // What: Horizon Day Number. Why: 1,100 days (~3 years) comfortably covers the old max (annual, interval 1) but not a large "every N weeks/months/years", and a one-time task's own onceDate has no upper bound (a plain date picker), so a far-future pick needs its own horizon or this function would falsely report "this will never show". How: This picks a horizon sized to tasRcdObj's own repeat kind and interval, or (for 'once') the distance to its own onceDate plus 30 days of slack.
 		? intCouNum * 366 + 366                                                                             // What: Annual Horizon Branch. Why: An annual task needs at least one full interval of years plus a year of slack. How: This scales 366 days by intCouNum and adds one more year.

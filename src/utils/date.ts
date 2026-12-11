@@ -109,6 +109,77 @@ const isoDayFun = ( datInpObj : Date = new Date() ) : string => { // What: ISO D
 
 
 
+// #region midDatFun
+
+/**
+ * midDatFun = Midnight Date Function
+ *
+ * @summary
+ * A copy of a Date moved back to the start of its own local calendar day,
+ * with the time of day dropped. Day counts and period-start comparisons use
+ * it so they ignore whatever time the date carries.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param inpDatObj - Input Date Object: The date whose calendar day to keep.
+ *
+ * @returns A new Date at local midnight of inpDatObj's own day.
+ *
+ * @example
+ * ```ts
+ * midDatFun(new Date(2026, 11, 7, 15, 30)) // => Date for Dec 7, 2026 00:00
+ * ```
+ *
+*/
+
+const midDatFun = ( inpDatObj : Date ) : Date => new Date( inpDatObj.getFullYear(), inpDatObj.getMonth(), inpDatObj.getDate() ); // What: Midnight Date Function. Why: Day counts and period-start comparisons must ignore whatever time-of-day a Date carries. How: This rebuilds a Date from inpDatObj's own year, month, and day alone, dropping the time component entirely.
+
+// #endregion midDatFun
+
+
+
+// #region dayAgoFun
+
+/**
+ * dayAgoFun = Day Ago Function
+ *
+ * @summary
+ * Local midnight of the day a given number of days before today, as a fresh
+ * Date, rolling over months and years. The sample data builders use it to
+ * give each simulated row its own real date.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param dayAgoNum - Day Ago Number: How many days before today to step back.
+ *
+ * @returns A new Date at local midnight, dayAgoNum days before today.
+ *
+ * @example
+ * ```ts
+ * dayAgoFun(3) // => Date for the day three days ago, 00:00
+ * ```
+ *
+*/
+
+const dayAgoFun = ( dayAgoNum : number ) : Date => { // What: Day Ago Function. Why: Each sample row needs its own real date counted back from today. How: This takes today's midnight and steps its date back by dayAgoNum days.
+
+
+	const offDatObj = midDatFun( new Date() ); // What: Offset Date Object. Why: The day-offset arithmetic below needs a Date at today's midnight to move. How: This calls midDatFun on the current moment.
+
+
+	offDatObj.setDate( offDatObj.getDate() - dayAgoNum ); // What: Offset Date Day Subtraction. Why: This is the actual day-offset arithmetic the whole function exists to perform. How: This moves offDatObj back by dayAgoNum days, rolling over months and years.
+
+
+
+	return offDatObj; // What: Offset Date Return. Why: The caller needs the resolved real date back. How: This returns the date moved in place above.
+
+
+};
+
+// #endregion dayAgoFun
+
+
+
 // #region nexDatFun
 
 /**
@@ -433,7 +504,7 @@ const wkdDayFun = ( cheDatObj : Date ) : boolean => cheDatObj.getDay() === 0 || 
 
 // #region Exports
 
-export { DAY_ABB_ARR, DAY_FUL_ARR, DAY_MIL_NUM, dimCouFun, forDatFun, forLonFun, forTimFun, isoDayFun, MON_ABB_ARR, MON_FUL_ARR, nexDatFun, nwmDayFun, ordSufFun, parDatFun, wkdDayFun }; // What: Named Exports. Why: These constants and helpers are the module's public date API. How: This exports the constants and public helpers above by name.
+export { DAY_ABB_ARR, DAY_FUL_ARR, DAY_MIL_NUM, dayAgoFun, dimCouFun, forDatFun, forLonFun, forTimFun, isoDayFun, midDatFun, MON_ABB_ARR, MON_FUL_ARR, nexDatFun, nwmDayFun, ordSufFun, parDatFun, wkdDayFun }; // What: Named Exports. Why: These constants and helpers are the module's public date API. How: This exports the constants and public helpers above by name.
 
 // #endregion Exports
 

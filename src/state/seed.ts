@@ -3,6 +3,7 @@
 
 // #region Imports
 
+import { dayAgoFun   } from '../utils/date.ts';    // What: Day Ago Function. Why: Each simulated day needs its own real date counted back from today. How: This is called with the simulated day's offset.
 import { HOL_NAM_OBJ } from '../core/holidays.ts'; // What: Holidays Namespace Object. Why: The clean state needs the canonical empty holidays shape. How: This is called (defStaFun) by buiCleFun below.
 import { isoDayFun   } from '../utils/date.ts';    // What: ISO Day Function. Why: Dates are stored and compared as local-calendar YYYY-MM-DD keys. How: This formats a Date (or now) as that key.
 import { PIC_NAM_OBJ } from '../core/pickers.ts';  // What: Pickers Namespace Object. Why: The Ease Down history simulation starts each item at the shared full-charge ceiling when its picker has no threshold of its own. How: This reads PIC_NAM_OBJ.THR_VAL_NUM.
@@ -358,13 +359,6 @@ function picLogFun ( allIteArr : IteRcdTyp[], allPicArr : PicRcdTyp[], isaVacFun
 
 	// #region Simulation Setup
 
-	const todMidObj = new Date(); // What: Today Midnight Object. Why: Every simulated day below is computed relative to this same anchor. How: This is read as "now" and then floored to midnight on the next line.
-
-
-	todMidObj.setHours( 0, 0, 0, 0 ); // What: Today Midnight Hours Reset. Why: Only the calendar day matters for the day-offset arithmetic below, not the current time of day. How: This zeroes out todMidObj's own hours/minutes/seconds/milliseconds in place.
-
-
-
 	const picRowArr : PclRowTyp[]                   = []; // What: Pick Row Array. Why: Every row built by logPicFun below needs somewhere to accumulate. How: This starts empty and is pushed into below.
 	const picPooObj : Record< string, IteRcdTyp[] > = {}; // What: Picker Pool Object. Why: The simulation below repeatedly needs "every item belonging to this picker," which would otherwise mean re-filtering allIteArr on every single day simulated. How: This starts empty and is filled once by the loop directly below, then read many times.
 
@@ -378,23 +372,6 @@ function picLogFun ( allIteArr : IteRcdTyp[], allPicArr : PicRcdTyp[], isaVacFun
 
 
 	const ranBetFun = ( lowBouNum : number, higBouNum : number ) => lowBouNum + Math.random() * ( higBouNum - lowBouNum ); // What: Random Between Function. Why: The Ease Down decay below needs a random value somewhere inside a given range, not just 0 to 1. How: This scales Math.random()'s own 0-1 output into the range from lowBouNum up to, but never reaching, higBouNum.
-
-
-
-	const dayDatFun = ( dayIndNum : number ) => { // What: Day Date Function. Why: Both simulation loops below need each simulated day's own real date. How: This copies todMidObj and steps it back dayIndNum days.
-
-
-		const curDatObj = new Date( todMidObj ); // What: Current Date Object. Why: The simulated day starts from today's midnight. How: This copies todMidObj.
-
-
-		curDatObj.setDate( todMidObj.getDate() - dayIndNum ); // What: Day Step Back Call. Why: The copy has to land on the simulated day. How: This moves its date back dayIndNum days, rolling over months and years.
-
-
-
-		return curDatObj; // What: Day Date Return. Why: The caller checks and logs against this date. How: This returns the stepped copy.
-
-
-	};
 
 
 
@@ -507,7 +484,7 @@ function picLogFun ( allIteArr : IteRcdTyp[], allPicArr : PicRcdTyp[], isaVacFun
 	for ( let dayIndNum = totDayNum - 1; dayIndNum >= 1; dayIndNum-- ) { // What: Daily Simulation Loop. Why: Every past day, today excluded, needs its own simulated picks. How: This walks backward from totDayNum - 1 days ago to 1 day ago.
 
 
-		const curDatObj = dayDatFun( dayIndNum ); // What: Current Date Object. Why: Every check and row below needs this simulated day's own real date. How: This builds it through dayDatFun, dayIndNum days back from todMidObj.
+		const curDatObj = dayAgoFun( dayIndNum ); // What: Current Date Object. Why: Every check and row below needs this simulated day's own real date. How: This calls dayAgoFun with dayIndNum, stepping back from today.
 		const curDowNum = curDatObj.getDay();     // What: Current Day-Of-Week Number. Why: A picker's own daysOfWeek schedule must be checked against this simulated day's own weekday. How: This reads curDatObj's own weekday via Date.getDay().
 
 
@@ -609,7 +586,7 @@ function picLogFun ( allIteArr : IteRcdTyp[], allPicArr : PicRcdTyp[], isaVacFun
 		for ( let dayIndNum = totDayNum - 1; dayIndNum >= 1; dayIndNum-- ) { // What: Ease Down Daily Loop. Why: This picker's own decay must be simulated one day at a time, in order, since each day's own charge depends on the day before it. How: This walks backward from totDayNum - 1 days ago to 1 day ago.
 
 
-			const curDatObj = dayDatFun( dayIndNum ); // What: Current Date Object. Why: Every check and row below needs this simulated day's own real date. How: This builds it through dayDatFun, dayIndNum days back from todMidObj.
+			const curDatObj = dayAgoFun( dayIndNum ); // What: Current Date Object. Why: Every check and row below needs this simulated day's own real date. How: This calls dayAgoFun with dayIndNum, stepping back from today.
 			const curDowNum = curDatObj.getDay();     // What: Current Day-Of-Week Number. Why: This picker's own daysOfWeek schedule must be checked against this simulated day's own weekday. How: This reads curDatObj's own weekday via Date.getDay().
 
 
