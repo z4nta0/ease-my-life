@@ -64,6 +64,7 @@ type LegTexTyp = Record< 'PriPolCom' | 'TerSerCom', FunctionComponent >; // What
 const LEG_DOC_REG = /data-legal-document-body='(privacy|terms)'\s*>(?=<\/article>)/;                         // What: Legal Document Regular Expression. Why: A legal page marks where its document goes. How: This matches the end of an empty article's opening tag that names a document, capturing the name.
 const LEG_TEX_PAT = fileURLToPath( new URL( './src/tabs/settings/legal-text.tsx', import.meta.url ) ); // What: Legal Text Path. Why: The documents live in one module the Settings modal shares. How: This is that module's absolute path, built from this config's own address.
 const MIN_SCR_ARR = [ 'boot-splash.js', 'sw-notify.js' ];                                            // What: Minify Script Array. Why: Scripts in public/ ship exactly as written unless the build minifies them. How: This lists every public/ script minShiFun's closeBundle step minifies, by its name in the output folder.
+const PRE_FON_ARR = [ 'Geist-VariableFont_wght' ];                                                   // What: Preload Font Array. Why: The page should fetch its main font alongside its stylesheet, but preloading Geist Mono moved the splash's largest paint from about 1.1s to 3.4s in Lighthouse's phone run, since the splash is set in it, and the two brand faces only set the wordmark, which phones don't show. How: This lists, by file name before its hash, the fonts fonPreFun preloads.
 
 
 
@@ -93,12 +94,12 @@ const minCssFun = ( styTexStr : string ) => traCssFun({ // What: Minify Css Func
  * fonPreFun = Font Preload Function
  *
  * @summary
- * Builds the Vite plugin that has the shipped pages fetch the fonts alongside
- * their stylesheet. A font is named only inside the stylesheet, so the browser
- * otherwise finds it only once the stylesheet has arrived, a step later. For
- * production builds only, this adds a preload of every built font file to
- * every page's head, in the CORS mode a font face fetches in, so the preload
- * is the copy the page uses.
+ * Builds the Vite plugin that has the shipped pages fetch the main font
+ * alongside their stylesheet. A font is named only inside the stylesheet, so
+ * the browser otherwise finds it only once the stylesheet has arrived, a step
+ * later. For production builds only, this adds a preload of each built font
+ * file PRE_FON_ARR names to every page's head, in the CORS mode a font face
+ * fetches in, so the preload is the copy the page uses.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -113,17 +114,17 @@ const minCssFun = ( styTexStr : string ) => traCssFun({ // What: Minify Css Func
  *
 */
 
-const fonPreFun = () : Plugin => ({ // What: Font Preload Function. Why: The fonts shouldn't wait for the stylesheet before they start loading. How: This returns a build-only Vite plugin that preloads them from the page itself.
+const fonPreFun = () : Plugin => ({ // What: Font Preload Function. Why: The main font shouldn't wait for the stylesheet before it starts loading. How: This returns a build-only Vite plugin that preloads it from the page itself.
 
 
-	apply : 'build',        // What: Apply. Why: Only a build knows each font's hashed name. How: This runs the plugin only during npm run build.
+	apply : 'build',        // What: Apply. Why: Only a build knows the font's hashed name. How: This runs the plugin only during npm run build.
 	name  : 'font-preload', // What: Name. Why: Vite reports a plugin's warnings and errors under its name. How: This names the plugin.
 
-	transformIndexHtml : ( htmTexStr, cotIndObj ) => ({ // What: Transform Index Html Hook. Why: The preloads belong in each page's head. How: This keeps the page and adds a tag for each font in the bundle.
+	transformIndexHtml : ( htmTexStr, cotIndObj ) => ({ // What: Transform Index HTML Hook. Why: The preload belongs in each page's head. How: This keeps the page and adds a tag for each listed font in the bundle.
 
 
-		html : htmTexStr, // What: Html. Why: The page itself stays as it is. How: This hands it back unchanged.
-		tags : Object.keys( cotIndObj.bundle ?? {} ).filter( ( bunFilStr ) => bunFilStr.endsWith( '.woff2' ) ).map( ( bunFilStr ) => ({ attrs : { as : 'font', crossorigin : '', href : `/${ bunFilStr }`, rel : 'preload', type : 'font/woff2' }, injectTo : 'head' as const, tag : 'link' }) ) // What: Tags. Why: Every font should start loading with the page, all four preloaded on this branch to compare the live largest paint against a local Lighthouse run that found Geist alone faster. How: This adds a preload link for each built font file, in the anonymous CORS mode a font face uses. // What: Type Assertion Note. Why: Vite's tag type takes only its named spots. How: The as const keeps 'head' a literal.
+		html : htmTexStr, // What: HTML. Why: The page itself stays as it is. How: This hands it back unchanged.
+		tags : Object.keys( cotIndObj.bundle ?? {} ).filter( ( bunFilStr ) => PRE_FON_ARR.some( ( fonNamStr ) => bunFilStr.startsWith( `assets/${ fonNamStr }-` ) ) ).map( ( bunFilStr ) => ({ attrs : { as : 'font', crossorigin : '', href : `/${ bunFilStr }`, rel : 'preload', type : 'font/woff2' }, injectTo : 'head' as const, tag : 'link' }) ) // What: Tags. Why: Each listed font should start loading with the page. How: This adds a preload link for each built file PRE_FON_ARR names, in the anonymous CORS mode a font face uses. // What: Type Assertion Note. Why: Vite's tag type takes only its named spots. How: The as const keeps 'head' a literal.
 
 
 	})
@@ -322,7 +323,7 @@ const vitConObj = defineConfig({ // What: Vite Config Object. Why: Vite reads it
 
 
 		react(),     // What: React Plugin Call. Why: JSX has to compile. How: This adds the React plugin.
-		fonPreFun(), // What: Font Preload Plugin Call. Why: The fonts should load alongside the stylesheet. How: This adds the build-only font preload plugin.
+		fonPreFun(), // What: Font Preload Plugin Call. Why: The main font should load alongside the stylesheet. How: This adds the build-only font preload plugin.
 		legPagFun(), // What: Legal Pages Plugin Call. Why: The legal pages need their documents rendered in before the minify step compacts them. How: This adds the legal pages plugin ahead of it.
 		minShiFun(), // What: Minify Shipped Plugin Call. Why: The shipped pages and splash script should be minified. How: This adds the build-only minify plugin.
 
