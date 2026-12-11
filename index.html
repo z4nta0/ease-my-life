@@ -265,22 +265,19 @@
 
 
 			}
-			.equTokSpa--check { /* What: Check Equation Token Span. Why: The checkmark that ends the equation pops in as it lands. How: This sizes a square box for the check and adds the pop to the token loop, both on the same stagger. */
+			.equTokSpa--check { /* What: Check Equation Token Span. Why: The checkmark that ends the equation lands in a square box of its own. How: This sizes the box, which plays the shared token loop while the check inside it pops. */
 
 
-				animation       : equTokSpaLoopFade 3.4s ease-in-out infinite, equTokSpaCheckPop 3.4s ease-in-out infinite;
-				animation-delay : calc( var( --equ-tok-ind ) * .12s ); /* Equation Token Index, set on each token */
-				display         : inline-flex;
-				height          : 1.15em;
-				width           : 1.15em;
+				display : inline-flex;
+				height  : 1.15em;
+				width   : 1.15em;
 
 
 			}
 			@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Equation Token Span. Why: Someone who asked for less motion shouldn't see the equation animate. How: This applies only when the reduced-motion preference is set. */
 
 
-				.equTokSpa,
-				.equTokSpa--check { /* What: Still Equation Token Span. Why: The finished equation should simply show. How: This turns the loop off and holds every token fully visible in place. */
+				.equTokSpa { /* What: Still Equation Token Span. Why: The finished equation should simply show. How: This turns the loop off and holds every token fully visible in place. */
 
 
 					animation : none;
@@ -340,7 +337,44 @@
 
 
 			}
-			@keyframes equTokSpaCheckPop { /* What: Equation Token Span Check Pop. Why: The checkmark should land with a small bounce. How: This scales it up past full size and back as it appears. */
+
+			.tokExpSup { /* What: Token Exponent Superscript. Why: The squared exponent should read as small raised text in the main color. How: This shrinks it relative to its token. */
+
+
+				color     : var( --tex-mai-col ); /* Text Main Color = oklch( 0.17 0.012 250 ) */
+				font-size : .62em;
+
+
+			}
+
+
+			/* #region cheMarSvg */
+
+			.cheMarSvg { /* What: Check Mark Svg. Why: The check fills its token's square, and pops in as it lands. How: This sizes the svg to the full box and plays the pop on the token loop's stagger, on the svg rather than the token, since two animations moving one element's transform can't run off the main thread. */
+
+
+				animation       : cheMarSvgLandPop 3.4s ease-in-out infinite;
+				animation-delay : calc( var( --equ-tok-ind ) * .12s );        /* Equation Token Index, set on its token */
+				height          : 100%;
+				width           : 100%;
+
+
+			}
+			@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Check Mark Svg. Why: Someone who asked for less motion shouldn't see the check pop. How: This applies only when the reduced-motion preference is set. */
+
+
+				.cheMarSvg { /* What: Still Check Mark Svg. Why: The check should simply show. How: This turns the pop off and holds the check at full size. */
+
+
+					animation : none;
+					transform : none;
+
+
+				}
+
+
+			}
+			@keyframes cheMarSvgLandPop { /* What: Check Mark Svg Land Pop. Why: The checkmark should land with a small bounce. How: This scales it up past full size and back as it appears. */
 
 
 				0%,
@@ -368,27 +402,6 @@
 
 
 				}
-
-
-			}
-
-			.tokExpSup { /* What: Token Exponent Superscript. Why: The squared exponent should read as small raised text in the main color. How: This shrinks it relative to its token. */
-
-
-				color     : var( --tex-mai-col ); /* Text Main Color = oklch( 0.17 0.012 250 ) */
-				font-size : .62em;
-
-
-			}
-
-
-			/* #region cheMarSvg */
-
-			.cheMarSvg { /* What: Check Mark Svg. Why: The check fills its token's square. How: This sizes the svg to the full box. */
-
-
-				height : 100%;
-				width  : 100%;
 
 
 			}
