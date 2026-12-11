@@ -32,6 +32,9 @@ import { useRaiWheFun } from './ui/rail-wheel.ts';               // What: Use Ra
 import { useSynRunFun } from './state/sync-run.ts';              // What: Use Sync Run Function. Why: Paid sync runs from the app root, beside the state it syncs. How: This is called once, after useAppStaFun.
 import { WelTouCom    } from './onboarding/welcome-tour.tsx';    // What: Welcome Tour Component. Why: The first-run welcome modal and its driven tour need to run above every tab. How: This is rendered once, passed the shared state/actions plus the active tab and the tab-switching function.
 
+
+import type { StaAppTyp } from './core/data-model.ts'; // What: State App Type. Why: resTouFun reads the persisted onboarding record out of the whole app state. How: This types its first parameter.
+
 // #endregion Imports
 
 
@@ -55,6 +58,7 @@ import { WelTouCom    } from './onboarding/welcome-tour.tsx';    // What: Welcom
  *
  * Sections:
  *  - Constants
+ *  - Helpers
  *  - Components
  *  - Exports
  *
@@ -79,6 +83,54 @@ const TAB_OBJ_ARR = [ // What: Tab Object Array. Why: This defines the fixed set
 ];
 
 // #endregion Constants
+
+
+
+// #region Helpers
+
+// #region resTouFun
+
+/**
+ * resTouFun = Resumed Tour Function
+ *
+ * @summary
+ * The ID a reload resumes for one kind of mini-tour. The persisted
+ * activeTour record holds the running tour's ID with a kind prefix
+ * (`picker-`, `page-`, or `appfeature-`), and this returns the part after the
+ * prefix when the record's ID starts with it, or null when no tour was running
+ * or the running one belongs to a different kind.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param staAppObj - State App Object: The app state whose onboarding
+ *                    activeTour record is read.
+ * @param prefixStr - Prefix String: The kind prefix to match, such as
+ *                    'picker-'.
+ *
+ * @returns The ID after the prefix, or null.
+ *
+ * @example
+ * ```ts
+ * resTouFun(staAppObj, 'picker-') // => 'abc123' or null
+ * ```
+ *
+*/
+
+const resTouFun = ( staAppObj : StaAppTyp, prefixStr : string ) : string | null => { // What: Resumed Tour Function. Why: Each tour kind seeds its own state from the same persisted record, matching only its own prefix. How: This reads the activeTour record and strips prefixStr from its ID when the ID starts with it.
+
+
+	const actTouObj = staAppObj.onboarding.activeTour; // What: Active Tour Object. Why: This is the persisted record of whichever onboarding tour (if any) was mid-progress on last save. How: This is read from the app's own onboarding state and checked below for prefixStr.
+
+
+
+	return ( actTouObj && typeof actTouObj.id === 'string' && actTouObj.id.startsWith( prefixStr ) ) ? actTouObj.id.slice( prefixStr.length ) : null; // What: Resumed ID Return. Why: Only an activeTour ID with the matching prefix belongs to the caller's state. How: This strips the prefix and returns the remaining ID, or null if no matching tour was active.
+
+
+};
+
+// #endregion resTouFun
+
+// #endregion Helpers
 
 
 
@@ -467,45 +519,9 @@ function AppRooCom () : React.JSX.Element {
 
 	// #region Tour Resume State
 
-	const [ actPicStr, setActPicStr ] = React.useState( () => { // What: Active Picker String And Setter. Why: Tracks which sample picker's mini-tour is running, kept here (not in TabTodCom) since Step 1 navigates away to the Pickers tab and would unmount TabTodCom. How: This seeds itself from a persisted activeTour on first mount so a reload resumes the tour instead of losing it.
-
-
-		const actTouObj = staAppObj.onboarding.activeTour; // What: Active Tour Object. Why: This is the persisted record of whichever onboarding tour (if any) was mid-progress on last save. How: This is read from the app's own onboarding state and checked below for a `picker-` prefixed ID.
-
-
-
-		return ( actTouObj && typeof actTouObj.id === 'string' && actTouObj.id.startsWith( 'picker-' ) ) ? actTouObj.id.slice( 'picker-'.length ) : null; // What: Resumed Picker ID Return. Why: Only a `picker-` prefixed activeTour ID belongs to this state. How: This strips the `picker-` prefix and returns the remaining ID, or null if no matching tour was active.
-
-
-	} );
-
-
-
-	const [ actPagStr, setActPagStr ] = React.useState( () => { // What: Active Page String And Setter. Why: Tracks which "Explore the {page}" page tour is running, kept here for the same reason as actPicStr: some page tours navigate away from Today and would unmount it. How: This seeds itself from a persisted activeTour on first mount so a reload resumes the tour instead of losing it.
-
-
-		const actTouObj = staAppObj.onboarding.activeTour; // What: Active Tour Object. Why: This is the persisted record of whichever onboarding tour (if any) was mid-progress on last save. How: This is read from the app's own onboarding state and checked below for a `page-` prefixed ID.
-
-
-
-		return ( actTouObj && typeof actTouObj.id === 'string' && actTouObj.id.startsWith( 'page-' ) ) ? actTouObj.id.slice( 'page-'.length ) : null; // What: Resumed Page ID Return. Why: Only a `page-` prefixed activeTour ID belongs to this state. How: This strips the `page-` prefix and returns the remaining ID, or null if no matching tour was active.
-
-
-	} );
-
-
-
-	const [ actFeaStr, setActFeaStr ] = React.useState( () => { // What: Active Feature String And Setter. Why: Tracks which App Features tutorial is running, kept here since most of these live on Pickers/Settings, not Today. How: This seeds itself from a persisted activeTour on first mount so a reload resumes the tour instead of losing it.
-
-
-		const actTouObj = staAppObj.onboarding.activeTour; // What: Active Tour Object. Why: This is the persisted record of whichever onboarding tour (if any) was mid-progress on last save. How: This is read from the app's own onboarding state and checked below for an `appfeature-` prefixed ID.
-
-
-
-		return ( actTouObj && typeof actTouObj.id === 'string' && actTouObj.id.startsWith( 'appfeature-' ) ) ? actTouObj.id.slice( 'appfeature-'.length ) : null; // What: Resumed Feature ID Return. Why: Only an `appfeature-` prefixed activeTour ID belongs to this state. How: This strips the `appfeature-` prefix and returns the remaining ID, or null if no matching tour was active.
-
-
-	} );
+	const [ actPicStr, setActPicStr ] = React.useState( () => resTouFun( staAppObj, 'picker-' ) );     // What: Active Picker String And Setter. Why: Tracks which sample picker's mini-tour is running, kept here (not in TabTodCom) since Step 1 navigates away to the Pickers tab and would unmount TabTodCom. How: This seeds itself from a persisted activeTour on first mount so a reload resumes the tour instead of losing it.
+	const [ actPagStr, setActPagStr ] = React.useState( () => resTouFun( staAppObj, 'page-' ) );       // What: Active Page String And Setter. Why: Tracks which "Explore the {page}" page tour is running, kept here for the same reason as actPicStr: some page tours navigate away from Today and would unmount it. How: This seeds itself from a persisted activeTour on first mount so a reload resumes the tour instead of losing it.
+	const [ actFeaStr, setActFeaStr ] = React.useState( () => resTouFun( staAppObj, 'appfeature-' ) ); // What: Active Feature String And Setter. Why: Tracks which App Features tutorial is running, kept here since most of these live on Pickers/Settings, not Today. How: This seeds itself from a persisted activeTour on first mount so a reload resumes the tour instead of losing it.
 
 	// #endregion Tour Resume State
 
