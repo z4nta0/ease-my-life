@@ -3,6 +3,9 @@
 
 // #region Imports
 
+import { SHA_HEL_OBJ } from './shared-items.tsx'; // What: Shared Help Object. Why: The title and body of an item that other catalogs explain the same way live in one place. How: Each shared item below spreads its entry from this object.
+
+
 import type { HelIteTyp } from './catalog-item.ts'; // What: Help Item Type. Why: Every item in this catalog shares the one shape help mode reads. How: This types SET_HEL_ARR.
 
 // #endregion Imports
@@ -48,11 +51,10 @@ const SET_HEL_ARR : HelIteTyp[] = [ // What: Settings Help Array. Why: This is t
 	{ // What: Home Link Help Item. Why: This is the on-demand help tip for the Home Link element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		ideStr : 'brandMark',
-		selStr : '[data-element-name-hook~="heaLeaDiv"] [data-element-name-hook~="braMarBut"]',
-		titStr : 'Home Link',
+		...SHA_HEL_OBJ.brandMark, // What: Home Link Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title and body, and the identifier and selector below are this catalog's own.
 
-		bodEle : <>You can click this logo at any time to navigate back to the home page of the app, the Today page.</>
+		ideStr : 'brandMark',
+		selStr : '[data-element-name-hook~="heaLeaDiv"] [data-element-name-hook~="braMarBut"]'
 
 
 	},

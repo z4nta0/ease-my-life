@@ -32,8 +32,18 @@ import type { HelIteTyp } from './catalog-item.ts'; // What: Help Item Type. Why
 
 // #region Constants
 
-const SHA_HEL_OBJ : Record< string, Pick< HelIteTyp, 'bodEle' | 'titStr' > > = { // What: Shared Help Object. Why: Several catalogs explain the same controls with the same words. How: Each key names a control, holding its item's title and body.
+const SHA_HEL_OBJ = { // What: Shared Help Object. Why: Several catalogs explain the same controls with the same words. How: Each key names a control, holding its item's title and body, or only its body where the catalogs title it differently.
 
+
+	brandMark : { // What: Home Link Help Entry. Why: This tip's title and body are the same in every catalog that explains it. How: A catalog spreads this entry into its own item and adds its own identifier, selector, and padding.
+
+
+		titStr : 'Home Link',
+
+		bodEle : <>You can click this logo at any time to navigate back to the home page of the app, the Today page.</>
+
+
+	},
 
 	condActive : { // What: Conditional Active Toggle Help Entry. Why: This tip's title and body are the same in every catalog that explains it. How: A catalog spreads this entry into its own item and adds its own identifier, selector, and padding.
 
@@ -147,6 +157,16 @@ const SHA_HEL_OBJ : Record< string, Pick< HelIteTyp, 'bodEle' | 'titStr' > > = {
 
 	},
 
+	groupFilter : { // What: Group Filter Help Entry. Why: This tip's title and body are the same in every catalog that explains it. How: A catalog spreads this entry into its own item and adds its own identifier, selector, and padding.
+
+
+		titStr : 'Group Filter',
+
+		bodEle : <>This filters the pickers row below by group, which is extremely useful if you have created a lot of pickers.</>
+
+
+	},
+
 	pickerAvoidDuplicates : { // What: Picker Duplicate Items Toggle Help Entry. Why: This tip's title and body are the same in every catalog that explains it. How: A catalog spreads this entry into its own item and adds its own identifier, selector, and padding.
 
 
@@ -185,12 +205,70 @@ const SHA_HEL_OBJ : Record< string, Pick< HelIteTyp, 'bodEle' | 'titStr' > > = {
 
 	},
 
+	pickerExplanation : { // What: Picker Explanation Help Entry. Why: This tip's title and body are the same in every catalog that explains it. How: A catalog spreads this entry into its own item and adds its own identifier, selector, and padding.
+
+
+		titStr : 'Picker Explanation',
+
+		bodEle : <>This explains the currently selected picker’s ruleset, including how it chooses an item and why you might pick this type over another.</>
+
+
+	},
+
+	pickerName : { // What: Picker Name Help Entry. Why: This tip's title and body are the same in every catalog that explains it. How: A catalog spreads this entry into its own item and adds its own identifier, selector, and padding.
+
+
+		titStr : 'Picker Name',
+
+		bodEle : <>This is the name of the currently selected picker.</>
+
+
+	},
+
 	pickerSkipHolidays : { // What: Picker Holidays Toggle Help Entry. Why: This tip's title and body are the same in every catalog that explains it. How: A catalog spreads this entry into its own item and adds its own identifier, selector, and padding.
 
 
 		titStr : 'Picker Holidays Toggle',
 
 		bodEle : <>This determines whether this picker skips major U.S. holidays. When on, this picker won’t run on those days. You can edit which days count as holidays, or add your own, in Settings.</>
+
+
+	},
+
+	pickerTypePill : { // What: Picker Type Pill Help Entry. Why: This tip's title and body are the same in every catalog that explains it. How: A catalog spreads this entry into its own item and adds its own identifier, selector, and padding.
+
+
+		titStr : 'Picker Type',
+
+		bodEle : <>This shows the currently selected picker’s type (Truly Random, Weighted, Dynamic Weighted, Ease Up, or Ease Down).</>
+
+
+	},
+
+	pickerTypeRule : { // What: Picker Type Rule Help Entry. Why: This tip's title and body are the same in every catalog that explains it. How: A catalog spreads this entry into its own item and adds its own identifier, selector, and padding.
+
+
+		titStr : 'Picker Type',
+
+		bodEle : <>This is where you choose the rule this picker follows each time it runs. Each option below explains its own ruleset, so have a read through them to see which one fits best.</>
+
+
+	},
+
+	reminderCreate : { // What: Reminder Create Body Help Entry. Why: This tip's body is the same in every catalog that explains it. How: A catalog spreads this entry into its own item and adds its own identifier, selector, and padding.
+
+
+		bodEle : <>This creates a new one-time or recurring reminder. Reminders are separate from pickers since some tasks cannot be randomly chosen and must be done on a schedule (recurring reminder) or are a one-time thing (one-time reminder).</>
+
+
+	},
+
+	reminderName : { // What: Reminder Name Help Entry. Why: This tip's title and body are the same in every catalog that explains it. How: A catalog spreads this entry into its own item and adds its own identifier, selector, and padding.
+
+
+		titStr : 'Reminder Name',
+
+		bodEle : <>This is the name field for your reminder. Give it a short, descriptive name. This is what will show up on your todo list.</>
 
 
 	},
@@ -223,10 +301,20 @@ const SHA_HEL_OBJ : Record< string, Pick< HelIteTyp, 'bodEle' | 'titStr' > > = {
 		)
 
 
+	},
+
+	showSelector : { // What: Show Selector Help Entry. Why: This tip's title and body are the same in every catalog that explains it. How: A catalog spreads this entry into its own item and adds its own identifier, selector, and padding.
+
+
+		titStr : 'Show Selector',
+
+		bodEle : <>This selects what the rest of the page shows: conditionals, reminders, a specific picker, or everything all at once.</>
+
+
 	}
 
 
-};
+} satisfies Record< string, Pick< HelIteTyp, 'bodEle' > & Partial< Pick< HelIteTyp, 'titStr' > > >;
 
 // #endregion Constants
 

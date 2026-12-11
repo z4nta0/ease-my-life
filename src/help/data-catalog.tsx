@@ -45,6 +45,14 @@ import type { HelIteTyp } from './catalog-item.ts'; // What: Help Item Type. Why
 
 // #region Constants
 
+const ITE_SOR_ELE = <>This changes the order that the items in this section are listed in below.</>; // What: Item Sort Element. Why: The Conditionals, Reminders, and picker sections each have a sort control that is explained the same way. How: This is the body those three items render.
+
+
+
+const REM_ITE_ELE = <>This is one of your reminders. Tap it to view and edit its settings.</>; // What: Reminder Item Element. Why: A one-time reminder row and a recurring one are explained the same way. How: This is the body both items render.
+
+
+
 const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the on-demand help catalog for the Data tab, one entry per distinct piece of functionality on that page rather than one per DOM element. How: HelOveCom reads this array through its helIteArr prop.
 
 
@@ -53,11 +61,10 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 	{ // What: Home Link Help Item. Why: This is the on-demand help tip for the Home Link element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		ideStr : 'brandMark',
-		selStr : '[data-element-name-hook~="heaLeaDiv"] [data-element-name-hook~="braMarBut"]',
-		titStr : 'Home Link',
+		...SHA_HEL_OBJ.brandMark, // What: Home Link Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title and body, and the identifier and selector below are this catalog's own.
 
-		bodEle : <>You can click this logo at any time to navigate back to the home page of the app, the Today page.</>
+		ideStr : 'brandMark',
+		selStr : '[data-element-name-hook~="heaLeaDiv"] [data-element-name-hook~="braMarBut"]'
 
 
 	},
@@ -65,11 +72,10 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 	{ // What: Group Filter Help Item. Why: This is the on-demand help tip for the Group Filter element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // The Conditionals and Type filter rows render the same filPilBut pills inside their own conFilDiv/typFilDiv hooks (see their conditionalsFilter/typeFilter entries), so unscoped, this selector matched both rows' pills too, unioning the highlight all the way down through them.
 
 
-		ideStr : 'groupFilter',
-		selStr : '[data-element-name-hook~="groFilDiv"] [data-element-name-hook~="filPilBut"]',
-		titStr : 'Group Filter',
+		...SHA_HEL_OBJ.groupFilter, // What: Group Filter Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title and body, and the identifier and selector below are this catalog's own.
 
-		bodEle : <>This filters the pickers row below by group, which is extremely useful if you have created a lot of pickers.</>
+		ideStr : 'groupFilter',
+		selStr : '[data-element-name-hook~="groFilDiv"] [data-element-name-hook~="filPilBut"]'
 
 
 	},
@@ -89,11 +95,10 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 	{ // What: Show Selector Help Item. Why: This is the on-demand help tip for the Show Selector element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		ideStr : 'pickersFilter',
-		selStr : '[data-element-name-hook~="scoTabDiv"] [data-element-name-hook~="scoTabBut"]',
-		titStr : 'Show Selector',
+		...SHA_HEL_OBJ.showSelector, // What: Show Selector Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title and body, and the identifier and selector below are this catalog's own.
 
-		bodEle : <>This selects what the rest of the page shows: conditionals, reminders, a specific picker, or everything all at once.</>
+		ideStr : 'pickersFilter',
+		selStr : '[data-element-name-hook~="scoTabDiv"] [data-element-name-hook~="scoTabBut"]'
 
 
 	},
@@ -427,7 +432,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 		selStr    : '[data-element-name-hook~="remCatSec"] :is([data-element-name-hook~="rowAddBut"], [data-element-name-hook~="rowAddSpa"])',
 		titStr    : 'Create New Reminder',
 
-		bodEle : <>This creates a new one-time or recurring reminder. Reminders are separate from pickers since some tasks cannot be randomly chosen and must be done on a schedule (recurring reminder) or are a one-time thing (one-time reminder).</>
+		bodEle : SHA_HEL_OBJ.reminderCreate.bodEle
 
 
 	},
@@ -442,7 +447,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 		selStr    : '[data-element-name-hook~="remCatSec"] [data-element-name-hook~="lisIteDiv"] > :is([data-element-name-hook~="lisRowBut"], [data-element-name-hook~="lisRowDiv"]):has([data-element-name-hook~="rowIcoSpa"][data-reminder-once-active])',
 		titStr    : 'One-Time Reminder Item',
 
-		bodEle : <>This is one of your reminders. Tap it to view and edit its settings.</>
+		bodEle : REM_ITE_ELE
 
 
 	},
@@ -456,7 +461,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 		selStr    : '[data-element-name-hook~="remCatSec"] [data-element-name-hook~="lisIteDiv"] > :is([data-element-name-hook~="lisRowBut"], [data-element-name-hook~="lisRowDiv"]):not(:has([data-element-name-hook~="rowIcoSpa"][data-reminder-once-active]))',
 		titStr    : 'Recurring Reminder Item',
 
-		bodEle : <>This is one of your reminders. Tap it to view and edit its settings.</>
+		bodEle : REM_ITE_ELE
 
 
 	},
@@ -464,11 +469,10 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 	{ // What: Reminder Name Help Item. Why: This is the on-demand help tip for the Reminder Name element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		ideStr : 'dataReminderName',
-		selStr : '[data-element-name-hook~="remCatSec"] [data-element-name-hook~="rowNamInp"]',
-		titStr : 'Reminder Name',
+		...SHA_HEL_OBJ.reminderName, // What: Reminder Name Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title and body, and the identifier and selector below are this catalog's own.
 
-		bodEle : <>This is the name field for your reminder. Give it a short, descriptive name. This is what will show up on your todo list.</>
+		ideStr : 'dataReminderName',
+		selStr : '[data-element-name-hook~="remCatSec"] [data-element-name-hook~="rowNamInp"]'
 
 
 	},
@@ -620,12 +624,11 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 	{ // What: Picker Type Help Item. Why: This is the on-demand help tip for the Picker Type element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // Scoped to PicConCom's own "How it picks" group, ConEdiCom has its own separate .conModDiv inside .conConDiv, which doesn't live under .picConFie.
 
 
+		...SHA_HEL_OBJ.pickerTypeRule, // What: Picker Type Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title and body, and the identifier and selector below are this catalog's own.
+
 		ideStr    : 'dataPickerType',
 		padYcoNum : 0, // padYcoNum:0, .picConFie (this group's own wrapper) touches "When it runs" below with zero gap.
-		selStr    : '[data-element-name-hook~="picConFie"] [data-element-name-hook~="modRadDiv"]',
-		titStr    : 'Picker Type',
-
-		bodEle : <>This is where you choose the rule this picker follows each time it runs. Each option below explains its own ruleset, so have a read through them to see which one fits best.</>
+		selStr    : '[data-element-name-hook~="picConFie"] [data-element-name-hook~="modRadDiv"]'
 
 
 	},
@@ -813,7 +816,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 		selStr : '[data-element-name-hook~="conCatSec"] [data-element-name-hook~="sorDroSel"]',
 		titStr : 'Conditional Items Sort',
 
-		bodEle : <>This changes the order that the items in this section are listed in below.</>
+		bodEle : ITE_SOR_ELE
 
 
 	},
@@ -826,7 +829,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 		selStr : '[data-element-name-hook~="remCatSec"] [data-element-name-hook~="sorDroSel"]',
 		titStr : 'Reminder Items Sort',
 
-		bodEle : <>This changes the order that the items in this section are listed in below.</>
+		bodEle : ITE_SOR_ELE
 
 
 	},
@@ -839,7 +842,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 		selStr : '[data-element-name-hook~="datLisDiv"] [data-element-name-hook~="datCatSec"][data-picker-row-identifier] [data-element-name-hook~="sorDroSel"]',
 		titStr : 'Picker Items Sort',
 
-		bodEle : <>This changes the order that the items in this section are listed in below.</>
+		bodEle : ITE_SOR_ELE
 
 
 	},

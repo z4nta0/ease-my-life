@@ -56,11 +56,10 @@ const PIC_HEL_ARR : HelIteTyp[] = [ // What: Picker Help Array. Why: This is the
 	{ // What: Home Link Help Item. Why: This is the on-demand help tip for the Home Link element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		ideStr : 'brandMark',
-		selStr : '[data-element-name-hook~="heaLeaDiv"] [data-element-name-hook~="braMarBut"]',
-		titStr : 'Home Link',
+		...SHA_HEL_OBJ.brandMark, // What: Home Link Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title and body, and the identifier and selector below are this catalog's own.
 
-		bodEle : <>You can click this logo at any time to navigate back to the home page of the app, the Today page.</>
+		ideStr : 'brandMark',
+		selStr : '[data-element-name-hook~="heaLeaDiv"] [data-element-name-hook~="braMarBut"]'
 
 
 	},
@@ -68,11 +67,10 @@ const PIC_HEL_ARR : HelIteTyp[] = [ // What: Picker Help Array. Why: This is the
 	{ // What: Group Filter Help Item. Why: This is the on-demand help tip for the Group Filter element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		ideStr : 'groupFilter',
-		selStr : '[data-element-name-hook~="groFilDiv"] [data-element-name-hook~="filPilBut"]',
-		titStr : 'Group Filter',
+		...SHA_HEL_OBJ.groupFilter, // What: Group Filter Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title and body, and the identifier and selector below are this catalog's own.
 
-		bodEle : <>This filters the pickers row below by group, which is extremely useful if you have created a lot of pickers.</>
+		ideStr : 'groupFilter',
+		selStr : '[data-element-name-hook~="groFilDiv"] [data-element-name-hook~="filPilBut"]'
 
 
 	},
@@ -124,12 +122,11 @@ const PIC_HEL_ARR : HelIteTyp[] = [ // What: Picker Help Array. Why: This is the
 	{ // What: Picker Name Help Item. Why: This is the on-demand help tip for the Picker Name element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // Scoping the picTitHea hook under picVieDiv keeps this to the picker view's own title, never the Edit/Create-picker form's heading, only ever one or the other on screen at once, but the selector still needs to be unambiguous for whichever is actually showing.
 
 
+		...SHA_HEL_OBJ.pickerName, // What: Picker Name Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title and body, and the identifier and selector below are this catalog's own.
+
 		ideStr    : 'pickerName',
 		padYcoNum : 2, // padYcoNum: 2, the mode pill sits directly below with only a 6px margin-top (see picker-view.module.css's .heaTitDiv rule, which sets the pill's --pil-top-mar); the default 8px pad on each side would overlap by 10px otherwise, bleeding into the pill's own highlight.
-		selStr    : '[data-element-name-hook~="picVieDiv"] [data-element-name-hook~="picTitHea"]',
-		titStr    : 'Picker Name',
-
-		bodEle : <>This is the name of the currently selected picker.</>
+		selStr    : '[data-element-name-hook~="picVieDiv"] [data-element-name-hook~="picTitHea"]'
 
 
 	},
@@ -137,12 +134,11 @@ const PIC_HEL_ARR : HelIteTyp[] = [ // What: Picker Help Array. Why: This is the
 	{ // What: Picker Type Help Item. Why: This is the on-demand help tip for the Picker Type element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
+		...SHA_HEL_OBJ.pickerTypePill, // What: Picker Type Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title and body, and the identifier and selector below are this catalog's own.
+
 		ideStr    : 'pickerTypePill',
 		padYcoNum : 2, // padYcoNum: 2, see pickerName's own comment, same 6px gap, same fix.
-		selStr    : '[data-element-name-hook~="picVieDiv"] [data-element-name-hook~="modPilSpa"]',
-		titStr    : 'Picker Type',
-
-		bodEle : <>This shows the currently selected picker’s type (Truly Random, Weighted, Dynamic Weighted, Ease Up, or Ease Down).</>
+		selStr    : '[data-element-name-hook~="picVieDiv"] [data-element-name-hook~="modPilSpa"]'
 
 
 	},
@@ -162,11 +158,10 @@ const PIC_HEL_ARR : HelIteTyp[] = [ // What: Picker Help Array. Why: This is the
 	{ // What: Picker Explanation Help Item. Why: This is the on-demand help tip for the Picker Explanation element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		ideStr : 'pickerExplanation',
-		selStr : '[data-element-name-hook~="picVieDiv"] [data-element-name-hook~="picHinPar"]',
-		titStr : 'Picker Explanation',
+		...SHA_HEL_OBJ.pickerExplanation, // What: Picker Explanation Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title and body, and the identifier and selector below are this catalog's own.
 
-		bodEle : <>This explains the currently selected picker’s ruleset, including how it chooses an item and why you might pick this type over another.</>
+		ideStr : 'pickerExplanation',
+		selStr : '[data-element-name-hook~="picVieDiv"] [data-element-name-hook~="picHinPar"]'
 
 
 	},
@@ -360,11 +355,10 @@ const PIC_HEL_ARR : HelIteTyp[] = [ // What: Picker Help Array. Why: This is the
 	{ // What: Picker Type Help Item. Why: This is the on-demand help tip for the Picker Type element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // Deliberately doesn't re-explain each mode, every option already has its own ruleset/explanation copy right there on the page, and there isn't room for that much text in a tooltip anyway.
 
 
-		ideStr : 'newPickerMode',
-		selStr : ':is([data-element-name-hook~="forFieDiv"], [data-element-name-hook~="forFieFie"]):has([data-element-name-hook~="modRadDiv"])',
-		titStr : 'Picker Type',
+		...SHA_HEL_OBJ.pickerTypeRule, // What: Picker Type Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title and body, and the identifier and selector below are this catalog's own.
 
-		bodEle : <>This is where you choose the rule this picker follows each time it runs. Each option below explains its own ruleset, so have a read through them to see which one fits best.</>
+		ideStr : 'newPickerMode',
+		selStr : ':is([data-element-name-hook~="forFieDiv"], [data-element-name-hook~="forFieFie"]):has([data-element-name-hook~="modRadDiv"])'
 
 
 	},
