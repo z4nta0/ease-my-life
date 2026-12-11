@@ -3,8 +3,10 @@
 
 // #region Imports
 
-import { STG_NAM_OBJ } from '../state/storage.ts';     // What: Storage Namespace Object. Why: The persistence request below needs to reach the real storage engine to actually call navigator.storage.persist(), and storage owns the key recording that it asked. How: askPerFun calls STG_NAM_OBJ.reqPerFun() and reads STG_NAM_OBJ.PER_ASK_STR.
-import { subMakFun   } from '../utils/subscribers.ts'; // What: Subscriber Make Function. Why: Install and persistence changes reach this file's own subscribers. How: This makes the subscriber set once, in Module State.
+import { STG_NAM_OBJ } from '../state/storage.ts';      // What: Storage Namespace Object. Why: The persistence request below needs to reach the real storage engine to actually call navigator.storage.persist(), and storage owns the key recording that it asked. How: askPerFun calls STG_NAM_OBJ.reqPerFun() and reads STG_NAM_OBJ.PER_ASK_STR.
+import { stoGetFun   } from '../utils/storage-read.ts'; // What: Storage Get Function. Why: The ask-once flag is read without throwing in a browser that blocks storage. How: This returns the stored flag, or null when unset or unreadable.
+import { stoSetFun   } from '../utils/storage-read.ts'; // What: Storage Set Function. Why: The ask-once flag is written without throwing in a browser that blocks storage. How: This writes the flag and ignores a refused write.
+import { subMakFun   } from '../utils/subscribers.ts';  // What: Subscriber Make Function. Why: Install and persistence changes reach this file's own subscribers. How: This makes the subscriber set once, in Module State.
 
 // #endregion Imports
 
@@ -519,19 +521,11 @@ async function askInsFun () : Promise< 'accepted' | 'dismissed' | 'unavailable' 
 async function askPerFun ( forAskBoo : boolean ) : Promise< boolean > {
 
 
-	try { // What: Ask Persist Try. Why: localStorage.getItem/setItem can both throw in private mode, and either failure should still let the actual persistence request below proceed. How: This wraps the ask-once bookkeeping below, silently giving up in its own catch.
-
-
-		if ( !forAskBoo && localStorage.getItem( STG_NAM_OBJ.PER_ASK_STR ) ) return false; // What: Already Asked Guard. Why: A device that has already been asked once, and was not forced, must not be asked again on every later launch. How: This returns false immediately when forAskBoo is falsy and PER_ASK_STR is already set.
+	if ( !forAskBoo && stoGetFun( STG_NAM_OBJ.PER_ASK_STR ) ) return false; // What: Already Asked Guard. Why: A device that has already been asked once, and was not forced, must not be asked again on every later launch. How: This returns false immediately when forAskBoo is falsy and PER_ASK_STR is already set.
 
 
 
-		localStorage.setItem( STG_NAM_OBJ.PER_ASK_STR, '1' ); // What: Persist Ask Key Set Call. Why: The very next unforced call on this device must see STG_NAM_OBJ.PER_ASK_STR already set. How: This writes '1' under PER_ASK_STR.
-
-
-	}
-
-	catch {} // What: Ask Persist Guard. Why: Private mode (or an otherwise inaccessible localStorage) is not a reason to skip the actual request below. How: This silently ignores any error from the bookkeeping above.
+	stoSetFun( STG_NAM_OBJ.PER_ASK_STR, '1' ); // What: Persist Ask Key Set Call. Why: The very next unforced call on this device must see STG_NAM_OBJ.PER_ASK_STR already set, and a storage that refuses the write is no reason to skip the actual request below. How: This writes '1' under PER_ASK_STR.
 
 
 

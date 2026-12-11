@@ -6,6 +6,7 @@
 import { isoDayFun   } from '../utils/date.ts';         // What: ISO Day Function. Why: The once-per-day guard needs today's local calendar day as a comparable string. How: This is called with the current moment.
 import { STG_NAM_OBJ } from '../state/storage.ts';      // What: Storage Namespace Object. Why: The once-asked and once-per-day keys live in storage.ts, where the boot sweep's kept-key list names them. How: This reads those two keys from the namespace object.
 import { stoGetFun   } from '../utils/storage-read.ts'; // What: Storage Get Function. Why: A blocked or broken localStorage must read as an unset key instead of throwing. How: This reads one key, or null.
+import { stoSetFun   } from '../utils/storage-read.ts'; // What: Storage Set Function. Why: Recording that the app asked, and which day it notified, must never crash the notifier. How: This writes one localStorage key and ignores a refused write.
 import { subMakFun   } from '../utils/subscribers.ts';  // What: Subscriber Make Function. Why: Permission changes reach this module's own subscribers. How: This makes the subscriber set once, in Module State.
 
 // #endregion Imports
@@ -58,22 +59,6 @@ const { notSubFun, subAddFun } = subMakFun(); // What: Notify Subscribers Functi
 
 
 // #region Helpers
-
-// #region Storage Access
-
-const stoSetFun = ( stoKeyStr : string, stoValStr : string ) => { // What: Storage Set Function. Why: Same reasoning as stoGetFun above, for writes: a failed write should never crash the caller. How: This wraps setItem in a try/catch, silently doing nothing on any failure.
-
-
-	try { localStorage.setItem( stoKeyStr, stoValStr ); } // What: Storage Set Try. Why: This is the actual write this function exists to perform. How: This calls setItem with stoKeyStr and stoValStr.
-
-	catch {} // What: Storage Set Guard. Why: A private-mode or full-quota localStorage can throw on write. How: This silently does nothing instead of letting the error propagate.
-
-
-};
-
-// #endregion Storage Access
-
-
 
 // #region Permission Requests
 
