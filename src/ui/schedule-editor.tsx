@@ -162,8 +162,8 @@ const REP_OPT_ARR : { keyStr : RepNamTyp, labStr : string, subEle : React.JSX.El
  * datLabFun = Date Label Function
  *
  * @summary
- * Formats an ISO date as the weekday, short month, and day a date link
- * shows ("Mon, Dec 7" in en-US word order), reading its parts as a local
+ * Formats an ISO date as the long weekday, short month, and day a date link
+ * shows ("Monday, Dec 7" in en-US word order), reading its parts as a local
  * calendar day. A missing or partly empty date falls back to the current
  * moment, so a link always has some text.
  *
@@ -172,7 +172,7 @@ const REP_OPT_ARR : { keyStr : RepNamTyp, labStr : string, subEle : React.JSX.El
  * @param isoDatStr - ISO Date String: The 'YYYY-MM-DD' day to show, or a
  *                    missing value for now.
  *
- * @returns The en-US weekday, short month, and day label.
+ * @returns The en-US long weekday, short month, and day label.
  *
  * @example
  * ```ts

@@ -6,6 +6,9 @@
 import cssModObj from './segmented-control.module.css'; // What: CSS Module Object. Why: This file's elements are styled from their own module. How: This maps each class name in segmented-control.module.css to its hashed module class.
 import React     from 'react';                          // What: React. Why: SegConCom is built directly on React's own APIs. How: This is used directly (React.useRef, for one) instead of importing individual named hooks.
 
+
+import { redMotFun } from '../utils/motion.ts';         // What: Reduced Motion Function. Why: A user who prefers reduced motion shouldn't see the thumb glide between options. How: This is checked before the thumb's transition is written.
+
 // #endregion Imports
 
 
@@ -110,7 +113,7 @@ function SegConCom< T extends string > ( { ariLabStr, desIdeStr, layVarStr, onCh
 
 		const curIndNum = optIteArr.findIndex( ( optConObj ) => optConObj.keyStr === value );                   // What: Current Index Number. Why: This is compared against the previous index to decide which direction the thumb is moving. How: This looks up the currently-selected entry's own position in optIteArr.
 		const movDirNum = curIndNum - preIndRef.current;                                                        // What: Move Direction Number. Why: A positive value means the selection moved right, negative means left, deciding which edge of the thumb leads. How: This subtracts the previous index from curIndNum.
-		const redMotBoo = window.matchMedia && window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches; // What: Reduced Motion Boolean. Why: A user who prefers reduced motion shouldn't see the thumb glide between options. How: This safely checks matchMedia support before querying the prefers-reduced-motion media query's current match state.
+		const redMotBoo = redMotFun();                                                                          // What: Reduced Motion Boolean. Why: A user who prefers reduced motion shouldn't see the thumb glide between options. How: This calls redMotFun, which reads the prefers-reduced-motion media query's current match state.
 
 		// #endregion Move Values
 
