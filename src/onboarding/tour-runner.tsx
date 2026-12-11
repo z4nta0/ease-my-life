@@ -446,6 +446,36 @@ const coaLayFun = ( curRecObj : { height : number, left : number, top : number }
 
 
 
+// #region desTopFun
+
+/**
+ * desTopFun = Desired Top Function
+ *
+ * @summary
+ * Where a target's top edge should land when it is scrolled to sit below the
+ * coach: the coach's own safe floor, a small-step margin, the coach's own
+ * height, and a base-step gap, the same threshold fitAboFun measures.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param coaHeiNum - Coach Height Number: The coach's own latest
+ *                    measured height, in px.
+ *
+ * @returns The target's desired top edge, in px.
+ *
+ * @example
+ * ```ts
+ * desTopFun(180) // => 205.572
+ * ```
+ *
+*/
+
+const desTopFun = ( coaHeiNum : number ) : number => safTopFun( { forCoaBoo : true } ) + rhyPixFun( 'm01' ) + coaHeiNum + rhyPixFun( 'bas' ); // What: Desired Top Function. Why: Both scroll placements must seat the target at the same spot. How: This adds the safe floor, a small-step margin, coaHeiNum, and a base step. // Vertical Rhythm Base Minus 1 = 11px, Vertical Rhythm Base ~= 14.572px
+
+// #endregion desTopFun
+
+
+
 // #region fitAboFun
 
 /**
@@ -474,36 +504,6 @@ const coaLayFun = ( curRecObj : { height : number, left : number, top : number }
 const fitAboFun = ( topEdgNum : number, coaHeiNum : number ) : boolean => topEdgNum - rhyPixFun( 'bas' ) - coaHeiNum >= safTopFun( { forCoaBoo : true } ) + rhyPixFun( 'm01' ); // What: Fits Above Function. Why: Every above-placement check must measure the same gap. How: This compares topEdgNum minus a base step and coaHeiNum against the coach's own safe floor plus a small-step margin. // Vertical Rhythm Base ~= 14.572px, Vertical Rhythm Base Minus 1 = 11px
 
 // #endregion fitAboFun
-
-
-
-// #region desTopFun
-
-/**
- * desTopFun = Desired Top Function
- *
- * @summary
- * Where a target's top edge should land when it is scrolled to sit below the
- * coach: the coach's own safe floor, a small-step margin, the coach's own
- * height, and a base-step gap, the same threshold fitAboFun measures.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param coaHeiNum - Coach Height Number: The coach's own latest
- *                    measured height, in px.
- *
- * @returns The target's desired top edge, in px.
- *
- * @example
- * ```ts
- * desTopFun(180) // => 205.572
- * ```
- *
-*/
-
-const desTopFun = ( coaHeiNum : number ) : number => safTopFun( { forCoaBoo : true } ) + rhyPixFun( 'm01' ) + coaHeiNum + rhyPixFun( 'bas' ); // What: Desired Top Function. Why: Both scroll placements must seat the target at the same spot. How: This adds the safe floor, a small-step margin, coaHeiNum, and a base step. // Vertical Rhythm Base Minus 1 = 11px, Vertical Rhythm Base ~= 14.572px
-
-// #endregion desTopFun
 
 
 
