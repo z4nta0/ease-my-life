@@ -198,7 +198,7 @@ async function sigLinFun ( curPagObj : Page, emaAdrStr : string ) : Promise< voi
 
 	await selTabFun( curPagObj, 'settings' ); // What: Tab Return Call. Why: The account shows on the Settings tab. How: This switches back to it.
 
-	await expect( curPagObj.locator( '[data-element-name-hook~="accOutBut"]' ) ).toBeVisible(); // What: Signed-In Assertion. Why: The link must have signed the device in. How: This waits for the sign-out button.
+	await expect( curPagObj.locator( '[data-element-name-hook~="accOutBut"]' ) ).toBeVisible( { timeout : 30000 } ); // What: Signed-In Assertion. Why: The link must have signed the device in. How: This waits for the sign-out button. // What: Sign-In Timeout. Why: WebKit's emulator sign-in sometimes takes longer than the 10 seconds an assertion waits by default (3 to 5 of 15 runs failed). How: This waits up to 30 seconds.
 
 	// #endregion Signed In Check
 
