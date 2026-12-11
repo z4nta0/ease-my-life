@@ -38,6 +38,7 @@ import { useTrgMapFun } from '../../ui/focus-handoff.ts';           // What: Use
 import type { ActStoTyp } from '../../state/store.ts';     // What: Action Store Type. Why: The component changes state through the store's actions. How: This types its actStoObj.
 import type { RemClaTyp } from '../../core/data-model.ts'; // What: Reminder Class Type. Why: Each changed setting is written by its key. How: This types the setting keys read from the draft.
 import type { RemOptTyp } from '../../core/data-model.ts'; // What: Reminder Options Type. Why: The matrix edits both classes' switches. How: This types OmcProTyp's options.
+import type { SorRowTyp } from './list-sorting.ts';        // What: Sort Row Type. Why: The sort entry function returns a comparable row. How: This types tasEntFun's return.
 import type { StaAppTyp } from '../../core/data-model.ts'; // What: State App Type. Why: The component reads the current app state. How: This types its staAppObj.
 import type { TasRcdTyp } from '../../core/data-model.ts'; // What: Task Record Type. Why: The new-reminder draft and the handled-draft mark each hold a reminder. How: This types that state and ref.
 
@@ -814,39 +815,27 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 
 
 
-	const sorTasArr = [ ...visTasArr ].sort( ( tasOneObj, tasTwoObj ) => sorEntFun( // What: Sorted Task Array. Why: This is the Items list's own actual render order. How: This sorts a copy of visTasArr via sorEntFun, fed each side's own name/type/date shape and iteSorStr.
+	const tasEntFun = ( tasCurObj : TasRcdTyp ) : SorRowTyp => { // What: Task Entry Function. Why: Each side of a comparison needs the same comparable shape before sorEntFun can sort it. How: This builds a { actBoo, couNum, datNum, groStr, namStr, typStr } entry from tasCurObj, with every field a reminder doesn't use left null.
 
 
-		{ // What: Row One Object. Why: sorEntFun needs a comparable shape for the left-hand side of this comparison. How: This builds it from tasOneObj, with every field this shape doesn't use left null.
-
-
-			actBoo : null,                                                         // What: Active Boolean. Why: A reminder has no meaningful active-state field. How: This is always null for a reminder row.
-			couNum : null,                                                         // What: Count Number. Why: A reminder has no meaningful count field. How: This is always null for a reminder row.
-			datNum : tasDatMap.get( tasOneObj.id ),                                // What: Date Number. Why: This is the field sorEntFun sorts by for the date-asc/date-desc options. How: This looks up tasOneObj's own precomputed next-eligible time from tasDatMap.
-			groStr : null,                                                         // What: Group String. Why: A reminder has no meaningful group field. How: This is always null for a reminder row.
-			namStr : tasOneObj.name,                                               // What: Name String. Why: This is the field sorEntFun sorts by for the name-asc/name-desc options, and the tie-break for every other sort. How: This reads tasOneObj's own name.
-			typStr : TAS_NAM_OBJ.isaReuFun( tasOneObj ) ? 'Recurring' : 'One-time' // What: Type String. Why: This is the field sorEntFun sorts by for the type-asc/type-desc options. How: This picks the word based on TAS_NAM_OBJ.isaReuFun.
-
-
-		},
-
-		{ // What: Row Two Object. Why: sorEntFun needs a comparable shape for the right-hand side of this comparison. How: This builds it from tasTwoObj, mirroring Row One Object's own shape.
+		return { // What: Task Entry Return. Why: sorEntFun needs one comparable shape per reminder. How: This builds that entry from tasCurObj and its precomputed date in tasDatMap.
 
 
 			actBoo : null,                                                         // What: Active Boolean. Why: A reminder has no meaningful active-state field. How: This is always null for a reminder row.
 			couNum : null,                                                         // What: Count Number. Why: A reminder has no meaningful count field. How: This is always null for a reminder row.
-			datNum : tasDatMap.get( tasTwoObj.id ),                                // What: Date Number. Why: This is the field sorEntFun sorts by for the date-asc/date-desc options. How: This looks up tasTwoObj's own precomputed next-eligible time from tasDatMap.
+			datNum : tasDatMap.get( tasCurObj.id ),                                // What: Date Number. Why: This is the field sorEntFun sorts by for the date-asc/date-desc options. How: This looks up tasCurObj's own precomputed next-eligible time from tasDatMap.
 			groStr : null,                                                         // What: Group String. Why: A reminder has no meaningful group field. How: This is always null for a reminder row.
-			namStr : tasTwoObj.name,                                               // What: Name String. Why: This is the field sorEntFun sorts by for the name-asc/name-desc options, and the tie-break for every other sort. How: This reads tasTwoObj's own name.
-			typStr : TAS_NAM_OBJ.isaReuFun( tasTwoObj ) ? 'Recurring' : 'One-time' // What: Type String. Why: This is the field sorEntFun sorts by for the type-asc/type-desc options. How: This picks the word based on TAS_NAM_OBJ.isaReuFun.
+			namStr : tasCurObj.name,                                               // What: Name String. Why: This is the field sorEntFun sorts by for the name-asc/name-desc options, and the tie-break for every other sort. How: This reads tasCurObj's own name.
+			typStr : TAS_NAM_OBJ.isaReuFun( tasCurObj ) ? 'Recurring' : 'One-time' // What: Type String. Why: This is the field sorEntFun sorts by for the type-asc/type-desc options. How: This picks the word based on TAS_NAM_OBJ.isaReuFun.
 
 
-		},
-
-		iteSorStr // What: Item Sort String Argument. Why: sorEntFun needs the section's chosen sort key and direction. How: This passes the current sort selection.
+		};
 
 
-	) );
+	};
+
+
+	const sorTasArr = [ ...visTasArr ].sort( ( tasOneObj, tasTwoObj ) => sorEntFun( tasEntFun( tasOneObj ), tasEntFun( tasTwoObj ), iteSorStr ) ); // What: Sorted Task Array. Why: This is the Items list's own actual render order. How: This sorts a copy of visTasArr via sorEntFun, fed each side's own entry and iteSorStr.
 
 
 	const disTasArr = freEdiFun( sorTasArr, opeIdeStr, newAddRef.current, froIndRef ); // What: Display Task Array. Why: The open editor's own row must not visibly reorder out from under it as its own fields change. How: This calls freEdiFun against sorTasArr, opeIdeStr, and newAddRef's own current value.

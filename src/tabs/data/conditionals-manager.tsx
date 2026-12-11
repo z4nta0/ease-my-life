@@ -35,6 +35,7 @@ import { useTrgMapFun } from '../../ui/focus-handoff.ts';           // What: Use
 
 import type { ActStoTyp } from '../../state/store.ts';     // What: Action Store Type. Why: The component changes state through the store's actions. How: This types its actStoObj.
 import type { ConRcdTyp } from '../../core/data-model.ts'; // What: Conditional Record Type. Why: The component edits conditionals and their drafts. How: This types them.
+import type { SorRowTyp } from './list-sorting.ts';        // What: Sort Row Type. Why: The sort entry function returns a comparable row. How: This types conEntFun's return.
 import type { StaAppTyp } from '../../core/data-model.ts'; // What: State App Type. Why: The component reads the current app state. How: This types its staAppObj.
 
 // #endregion Imports
@@ -456,43 +457,29 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 	const iteSorStr = staAppObj.ui?.dataSort?.conditionals || 'name-asc'; // What: Item Sort String. Why: This section's own list needs its own persisted sort choice. How: This reads staAppObj.ui.dataSort.conditionals, falling back to 'name-asc'.
 
 
-	const sorConArr = [ ...conIteArr ].sort( ( conOneObj, conTwoObj ) => sorEntFun( // What: Sorted Conditional Array. Why: The rendered list needs to actually be in iteSorStr's own order. How: This builds a matching sort-entry shape for both sides and delegates the comparison to sorEntFun.
+	const conEntFun = ( conCurObj : ConRcdTyp ) : SorRowTyp => { // What: Conditional Entry Function. Why: Each side of a comparison needs the same comparable shape before sorEntFun can sort it. How: This maps conCurObj onto the shared sortable shape.
 
 
-		{ // What: First Sort Entry Object. Why: sorEntFun compares 2 entries of one shared sortable shape. How: This maps the left-hand conditional onto that shape.
+		return { // What: Conditional Entry Return. Why: sorEntFun compares 2 entries of one shared sortable shape. How: This builds that entry from conCurObj.
 
 
-			actBoo : conOneObj.active !== false,                                                  // What: Active Boolean. Why: The Active sort needs each conditional's on/off state. How: This treats anything but an explicit false as active.
-			booNum : conBooFun( conOneObj ),                                                      // What: Boost Number. Why: The Boost sort needs a dynamic conditional's boost value. How: This calls conBooFun.
+			actBoo : conCurObj.active !== false,                                                  // What: Active Boolean. Why: The Active sort needs each conditional's on/off state. How: This treats anything but an explicit false as active.
+			booNum : conBooFun( conCurObj ),                                                      // What: Boost Number. Why: The Boost sort needs a dynamic conditional's boost value. How: This calls conBooFun.
 			couNum : null,                                                                        // What: Count Number. Why: Conditionals have no item count to sort by. How: This is always null.
 			groStr : null,                                                                        // What: Group String. Why: Conditionals have no group to sort by. How: This is always null.
-			namStr : conOneObj.name,                                                              // What: Name String. Why: The Name sort needs each conditional's name. How: This reads the name directly.
-			oddNum : conOddFun( conOneObj ),                                                      // What: Odds Number. Why: The Odds sort needs a weighted/dynamic conditional's odds. How: This calls conOddFun.
-			ranNum : conRanFun( conOneObj ),                                                      // What: Range Number. Why: The Range sort needs an ease-mode conditional's range. How: This calls conRanFun.
-			typStr : ( SED_NAM_OBJ.MOD_DEF_OBJ[ conOneObj.mode ] || {} ).labStr || conOneObj.mode // What: Type String. Why: The Type sort needs each conditional's mode label. How: This reads the mode's label, falling back to its raw ID.
+			namStr : conCurObj.name,                                                              // What: Name String. Why: The Name sort needs each conditional's name. How: This reads the name directly.
+			oddNum : conOddFun( conCurObj ),                                                      // What: Odds Number. Why: The Odds sort needs a weighted/dynamic conditional's odds. How: This calls conOddFun.
+			ranNum : conRanFun( conCurObj ),                                                      // What: Range Number. Why: The Range sort needs an ease-mode conditional's range. How: This calls conRanFun.
+			typStr : ( SED_NAM_OBJ.MOD_DEF_OBJ[ conCurObj.mode ] || {} ).labStr || conCurObj.mode // What: Type String. Why: The Type sort needs each conditional's mode label. How: This reads the mode's label, falling back to its raw ID.
 
 
-		},
-
-		{ // What: Second Sort Entry Object. Why: sorEntFun compares 2 entries of one shared sortable shape. How: This maps the right-hand conditional onto that shape.
+		};
 
 
-			actBoo : conTwoObj.active !== false,                                                  // What: Active Boolean. Why: The Active sort needs each conditional's on/off state. How: This treats anything but an explicit false as active.
-			booNum : conBooFun( conTwoObj ),                                                      // What: Boost Number. Why: The Boost sort needs a dynamic conditional's boost value. How: This calls conBooFun.
-			couNum : null,                                                                        // What: Count Number. Why: Conditionals have no item count to sort by. How: This is always null.
-			groStr : null,                                                                        // What: Group String. Why: Conditionals have no group to sort by. How: This is always null.
-			namStr : conTwoObj.name,                                                              // What: Name String. Why: The Name sort needs each conditional's name. How: This reads the name directly.
-			oddNum : conOddFun( conTwoObj ),                                                      // What: Odds Number. Why: The Odds sort needs a weighted/dynamic conditional's odds. How: This calls conOddFun.
-			ranNum : conRanFun( conTwoObj ),                                                      // What: Range Number. Why: The Range sort needs an ease-mode conditional's range. How: This calls conRanFun.
-			typStr : ( SED_NAM_OBJ.MOD_DEF_OBJ[ conTwoObj.mode ] || {} ).labStr || conTwoObj.mode // What: Type String. Why: The Type sort needs each conditional's mode label. How: This reads the mode's label, falling back to its raw ID.
+	};
 
 
-		},
-
-		iteSorStr // What: Item Sort String Argument. Why: sorEntFun needs to know which sort is active. How: This passes iteSorStr straight through.
-
-
-	) );
+	const sorConArr = [ ...conIteArr ].sort( ( conOneObj, conTwoObj ) => sorEntFun( conEntFun( conOneObj ), conEntFun( conTwoObj ), iteSorStr ) ); // What: Sorted Conditional Array. Why: The rendered list needs to actually be in iteSorStr's own order. How: This sorts a copy of conIteArr by sorEntFun, comparing the entries conEntFun builds.
 
 	// #endregion Row Values And Sorting
 
