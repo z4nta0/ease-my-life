@@ -133,11 +133,129 @@ const stiHeiFun = ( tabCurEle : Element | null | undefined ) : number => tabCurE
 
 // #endregion stiHeiFun
 
+
+
+// #region touDonFun
+
+/**
+ * touDonFun = Tour Done Function
+ *
+ * @summary
+ * How many of the page tour cards the onboarding checklist has resolved, the
+ * count the group rail and the Page Tours section header both show beside
+ * their total. A tour counts once the checklist holds an entry for it,
+ * however it was resolved.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param staAppObj - State App Object: {@link useAppStaFun}
+ *
+ * @returns The number of resolved page tours.
+ *
+ * @example
+ * ```ts
+ * touDonFun(staAppObj) // => 3
+ * ```
+ *
+*/
+
+const touDonFun = ( staAppObj : StaAppTyp ) : number => ONB_EPT_ARR.filter( ( curTouObj ) => !!ONB_CHE_OBJ.entLooFun( staAppObj, curTouObj.ideStr ) ).length; // What: Tour Done Function. Why: The rail entry, the section header, and the done total all count the same resolved tours. How: This counts the ONB_EPT_ARR entries the checklist has an entry for.
+
+// #endregion touDonFun
+
 // #endregion Helpers
 
 
 
 // #region Components
+
+type OccProTyp = { children? : React.ReactNode, className : string, icoNamStr : string, neeActBoo? : boolean, ref? : React.Ref< HTMLDivElement >, texStr : string, titStr : string }; // What: Onboarding-Card-Component Props Type. Why: The Generate, no-pickers, and nothing-today cards share one icon tile, heading, and explanation, and differ in classes, copy, and what follows. How: This types OnbCarCom's props, with the needed-state flag, the ref, and the trailing content optional.
+
+// #region OnbCarCom
+
+/**
+ * OnbCarCom = Onboarding Card Component
+ *
+ * @summary
+ * Renders one of the Today tab's dashed onboarding cards: an icon tile, a
+ * bold heading, and a one-paragraph explanation, followed by whatever the
+ * card adds (an action, or a second paragraph). The caller passes the whole
+ * class list, so each card keeps its own modifiers, and the Generate card
+ * passes its ref and its needed-state flag.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param props.children    - Children: The content after the explanation,
+ *                            omitted for none.
+ * @param props.className   - Class Name: The card's whole class list, its
+ *                            base class and any modifiers.
+ * @param props.icoNamStr   - Icon Name String: Which glyph the icon tile
+ *                            draws.
+ * @param props.neeActBoo   - Needed Active Boolean: Whether the card's
+ *                            tutorials are still needed, omitted for a card
+ *                            that has no such state.
+ * @param props.ref         - Reference: The card element's ref, omitted for
+ *                            none.
+ * @param props.texStr      - Text String: The explanation paragraph.
+ * @param props.titStr      - Title String: The card's bold heading.
+ *
+ * @returns The onboarding card.
+ *
+ * @example
+ * ```tsx
+ * OnbCarCom({ className, icoNamStr, texStr, titStr }) // => <OnbCarCom />
+ * ```
+ *
+*/
+
+function OnbCarCom ( { children, className, icoNamStr, neeActBoo, ref, texStr, titStr } : OccProTyp ) : React.JSX.Element {
+
+
+	return (
+
+
+		<div
+			ref={ ref }
+
+			className={ className }
+
+			data-card-needed-active={ neeActBoo || undefined } // What: Card Needed Active Attribute. Why: A card still waiting on its tutorials reads as unfinished. How: This sets the presence-only attribute while neeActBoo is true.
+		>{ /* What: Onboarding Card Div Element. Why: This is one of the Today tab's dashed onboarding prompts. How: This renders its icon tile, heading, and explanation, then the content its caller passes. */ }
+
+
+			<div className={ cssModObj.onbIcoDiv }>{ /* What: Onboarding Icon Div Element. Why: Every onboarding card shares this same icon slot. How: This wraps the card's glyph. */ }
+
+
+				<IcoSvgCom
+					icoNamStr={ icoNamStr }
+					sizSteStr='p01' // Vertical Rhythm Base Plus 1 ~= 19.304px
+				/>{ /* What: Icon SVG Component. Why: Each card leads with a glyph pointing at its action. How: This renders the glyph icoNamStr names at the p01 rhythm step. */ }
+
+
+			</div>
+
+
+
+			<b className={ cssModObj.onbTitBol }>{ titStr }</b>{ /* What: Onboarding Title Bold Element. Why: This is the card's own heading. How: This renders titStr directly. */ }
+
+			<p className={ cssModObj.onbTexPar }>{ texStr }</p>{ /* What: Onboarding Text Paragraph Element. Why: The user needs to understand what the card is for. How: This renders texStr directly. */ }
+
+
+
+			{ children }
+
+
+		</div>
+
+
+	);
+
+
+}
+
+// #endregion OnbCarCom
+
+
 
 type RgcProTyp = { actBoo : boolean, donNum : number, jumFun : () => void, namStr : string, remBoo? : boolean, totNum : number }; // What: Rail-Group-Component Props Type. Why: Each rail entry names its block, its counts, whether it is the block in view, and what a press does. How: This types RaiGroCom's props, with the Reminders styling flag optional.
 
@@ -781,9 +899,9 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 		? ONB_EPT_ARR.filter( ( curTouObj ) => !ONB_CHE_OBJ.entLooFun( staAppObj, curTouObj.ideStr ) ).length // What: Replay Branch. Why: Only unresolved tours are on screen. How: This counts the tours with no checklist entry.
 		: 0;                                                                                                  // What: Hidden Branch. Why: No Page Tours cards are showing. How: This returns 0.
 
-	const pagDonNum = shoCheBoo ? ONB_EPT_ARR.filter( ( curTouObj ) => ONB_CHE_OBJ.entLooFun( staAppObj, curTouObj.ideStr ) ).length : 0; // What: Page Done Number. Why: The first-time phase counts every resolved page tour as done. How: This counts resolved ONB_EPT_ARR entries, 0 outside shoCheBoo.
-	const genCarNum = shoCheBoo ? 1 : 0;                                                                                                  // What: Generate Card Number. Why: The closing Generate card only ever contributes 1 slot to the total, and only during the first-time checklist phase. How: This is 1 while shoCheBoo, otherwise 0.
-	const genDonNum = ( shoCheBoo && ONB_CHE_OBJ.entLooFun( staAppObj, ONB_GII_STR ) ) ? 1 : 0;                                           // What: Generate Done Number. Why: The closing Generate card's own done contribution mirrors genCarNum. How: This is 1 only while shoCheBoo and the Generate item already has a checklist entry.
+	const pagDonNum = shoCheBoo ? touDonFun( staAppObj ) : 0;                                   // What: Page Done Number. Why: The first-time phase counts every resolved page tour as done. How: This counts resolved page tours with touDonFun, 0 outside shoCheBoo.
+	const genCarNum = shoCheBoo ? 1 : 0;                                                        // What: Generate Card Number. Why: The closing Generate card only ever contributes 1 slot to the total, and only during the first-time checklist phase. How: This is 1 while shoCheBoo, otherwise 0.
+	const genDonNum = ( shoCheBoo && ONB_CHE_OBJ.entLooFun( staAppObj, ONB_GII_STR ) ) ? 1 : 0; // What: Generate Done Number. Why: The closing Generate card's own done contribution mirrors genCarNum. How: This is 1 only while shoCheBoo and the Generate item already has a checklist entry.
 
 	// #endregion Replay-Continuation Counts
 
@@ -4203,7 +4321,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 
-									const touDonNum = ONB_EPT_ARR.filter( ( curTouObj ) => !!ONB_CHE_OBJ.entLooFun( staAppObj, curTouObj.ideStr ) ).length; // What: Tour Done Number. Why: The rail entry needs its own live done count. How: This counts resolved ONB_EPT_ARR entries.
+									const touDonNum = touDonFun( staAppObj ); // What: Tour Done Number. Why: The rail entry needs its own live done count. How: This calls touDonFun.
 
 
 
@@ -4471,7 +4589,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 										? ONB_EPT_ARR                                                                                   // What: Checklist Branch. Why: The first-time checklist shows every tour. How: This returns the whole ONB_EPT_ARR.
 										: ONB_EPT_ARR.filter( ( curTouObj ) => !ONB_CHE_OBJ.entLooFun( staAppObj, curTouObj.ideStr ) ); // What: Replay Branch. Why: A replay only keeps the still-unresolved tours. How: This drops every tour with a checklist entry.
 
-									const touDonNum = ONB_EPT_ARR.filter( ( curTouObj ) => !!ONB_CHE_OBJ.entLooFun( staAppObj, curTouObj.ideStr ) ).length; // What: Tour Done Number. Why: The section's own header needs this same live done count. How: This counts resolved ONB_EPT_ARR entries.
+									const touDonNum = touDonFun( staAppObj ); // What: Tour Done Number. Why: The section's own header needs this same live done count. How: This calls touDonFun.
 
 
 
@@ -4810,32 +4928,16 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 						{ shoCheBoo && ( // What: Generate Card Visibility Check. Why: The closing checklist card only belongs while the guided checklist is still showing. How: This renders the Generate card only while shoCheBoo is true.
 
 
-							<div
+							<OnbCarCom
 								ref={ genCarRef }
 
 								className={` ${ cssModObj.onbCarDiv }   ${ cssModObj.onbCarDivGenerate }   ${ cheExiBoo ? cssModObj.onbCarDivRemoving : '' }   ${ onbReaBoo ? cssModObj.onbCarDivPulsing : '' } `}
 
-								data-card-needed-active={ !onbReaBoo || undefined } // What: Card Needed Active Attribute. Why: A Generate card still waiting on its tutorials reads as unfinished. How: This sets the presence-only attribute while onbReaBoo is false.
-							>{ /* What: Onboarding Card Div Element. Why: This is the closing "Generate your real list" checklist card. How: This renders its own icon/heading/explanation plus either a working or a disabled "Generate your list" button, depending on onbReaBoo. It also carries onbCarDivGenerate. Its removing modifier slides it away as the checklist concludes, and its pulsing modifier sends a ping out while it is ready. */ }
-
-
-								<div className={ cssModObj.onbIcoDiv }>{ /* What: Onboarding Icon Div Element. Why: Every onboarding create-style card shares this same icon slot. How: This wraps a fixed check icon. */ }
-
-
-									<IcoSvgCom
-										icoNamStr='cheEle'
-										sizSteStr='p01' // Vertical Rhythm Base Plus 1 ~= 19.304px
-									/>{ /* What: Icon SVG Component. Why: The Generate card leads with a check mark, matching the other onboarding create cards. How: This renders the check glyph at the p01 rhythm step. */ }
-
-
-								</div>
-
-
-
-								<b className={ cssModObj.onbTitBol }>Generate your real list</b>{ /* What: Onboarding Title Bold Element. Why: This is the card's own fixed heading. How: This renders the literal phrase directly. */ }
-
-								<p className={ cssModObj.onbTexPar }>{ genExpStr }</p>{ /* What: Onboarding Text Paragraph Element. Why: The user needs to know exactly what's still missing (or that everything is ready). How: This renders genExpStr directly. */ }
-
+								icoNamStr='cheEle'
+								neeActBoo={ !onbReaBoo } // What: Card Needed Active Flag. Why: A Generate card still waiting on its tutorials reads as unfinished. How: This is true while onbReaBoo is false.
+								texStr={ genExpStr }
+								titStr='Generate your real list'
+							>{ /* What: Onboarding Card Component. Why: This is the closing "Generate your real list" checklist card. How: This renders the shared card with its check glyph and its heading, then either a working or a disabled "Generate your list" button, depending on onbReaBoo. Its removing modifier slides it away as the checklist concludes, and its pulsing modifier sends a ping out while it is ready. */ }
 
 
 								{ onbReaBoo ? ( // What: Generate Ready Check. Why: Generate's own trigger swaps between a real working button and an explained disabled one depending on readiness. How: This renders the working ButBasCom while onbReaBoo is true, the disabled InfTipCom otherwise.
@@ -4864,7 +4966,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 								) }
 
 
-							</div>
+							</OnbCarCom>
 
 
 						) }
@@ -4874,26 +4976,13 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 						{ onbEmpBoo && ( // What: Empty State Visibility Check. Why: This CTA only belongs to a brand-new user with no pickers at all. How: This renders the empty-state card only while onbEmpBoo is true.
 
 
-							<div className={ cssModObj.onbCarDiv }>{ /* What: Onboarding Card Div Element. Why: A brand-new user with no pickers at all needs a plain, non-tour empty-state CTA. How: This renders its own icon/heading/explanation plus a "Create a picker" button. */ }
+							<OnbCarCom
+								className={ cssModObj.onbCarDiv }
 
-
-								<div className={ cssModObj.onbIcoDiv }>{ /* What: Onboarding Icon Div Element. Why: Every onboarding create-style card shares this same icon slot. How: This wraps a fixed plus icon. */ }
-
-
-									<IcoSvgCom
-										icoNamStr='pluEle'
-										sizSteStr='p01' // Vertical Rhythm Base Plus 1 ~= 19.304px
-									/>{ /* What: Icon SVG Component. Why: The no-pickers card leads with a plus, pointing at creating one. How: This renders the plus glyph at the p01 rhythm step. */ }
-
-
-								</div>
-
-
-
-								<b className={ cssModObj.onbTitBol }>You do not have any pickers yet</b>{ /* What: Onboarding Title Bold Element. Why: This is the card's own fixed heading. How: This renders the literal phrase directly. */ }
-
-								<p className={ cssModObj.onbTexPar }>At least one picker is required for any items to show up here. You will need to create one with at least two items for it to choose from.</p>{ /* What: Onboarding Text Paragraph Element. Why: The user needs to understand why the list is empty and what to do about it. How: This renders a fixed explanatory sentence. */ }
-
+								icoNamStr='pluEle'
+								texStr='At least one picker is required for any items to show up here. You will need to create one with at least two items for it to choose from.'
+								titStr='You do not have any pickers yet'
+							>{ /* What: Onboarding Card Component. Why: A brand-new user with no pickers at all needs a plain, non-tour empty-state CTA. How: This renders the shared card with its plus glyph, its heading, and a fixed explanatory sentence, then a "Create a picker" button. */ }
 
 
 								<ButBasCom
@@ -4905,7 +4994,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 								>Create a picker</ButBasCom>{ /* What: Button Base Component. Why: This is the actual shortcut into the Pickers tab's own create flow. How: This calls begCreFun. */ }
 
 
-							</div>
+							</OnbCarCom>
 
 
 						) }
@@ -4915,25 +5004,14 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 						{ shoIdlBoo && ( // What: No-Run Empty State Visibility Check. Why: This CTA only belongs to a user with real pickers but nothing runnable today. How: This renders the card only while shoIdlBoo is true.
 
 
-							<div className={` ${ cssModObj.onbCarDiv }   ${ cssModObj.onbCarDivIdle } `}>{ /* What: Onboarding Card Div Element. Why: A user with real pickers but nothing runnable today needs its own explanatory empty state, distinct from the "no pickers at all" one above. How: This renders its own icon/heading/explanation with links out to the Data and Pickers tabs. Its idle modifier drops its paragraphs' margins, since it has no button. */ }
+							<OnbCarCom
+								className={` ${ cssModObj.onbCarDiv }   ${ cssModObj.onbCarDivIdle } `}
 
+								icoNamStr='calEle'
+								texStr='You either have no pickers that are set to run with the auto-generator, or you do have pickers set to run with the auto-generator, but they are not set to run on this day.'
+								titStr='There are no items to display'
+							>{ /* What: Onboarding Card Component. Why: A user with real pickers but nothing runnable today needs its own explanatory empty state, distinct from the "no pickers at all" one above. How: This renders the shared card with its calendar glyph, its heading, and its explanation, then a second paragraph with links out to the Data and Pickers tabs. Its idle modifier drops its paragraphs' margins, since it has no button. */ }
 
-								<div className={ cssModObj.onbIcoDiv }>{ /* What: Onboarding Icon Div Element. Why: Every onboarding create-style card shares this same icon slot. How: This wraps a fixed calendar icon. */ }
-
-
-									<IcoSvgCom
-										icoNamStr='calEle'
-										sizSteStr='p01' // Vertical Rhythm Base Plus 1 ~= 19.304px
-									/>{ /* What: Icon SVG Component. Why: The idle card leads with a calendar, since nothing is scheduled today. How: This renders the calendar glyph at the p01 rhythm step. */ }
-
-
-								</div>
-
-
-
-								<b className={ cssModObj.onbTitBol }>There are no items to display</b>{ /* What: Onboarding Title Bold Element. Why: This is the card's own fixed heading. How: This renders the literal phrase directly. */ }
-
-								<p className={ cssModObj.onbTexPar }>You either have no pickers that are set to run with the auto-generator, or you do have pickers set to run with the auto-generator, but they are not set to run on this day.</p>{ /* What: Onboarding Text Paragraph Element. Why: The user needs to understand exactly why nothing shows up today. How: This renders a fixed explanatory sentence. */ }
 
 								<p className={ cssModObj.onbTexPar }>{ /* What: Onboarding Text Paragraph Element. Why: The user still needs an actual path forward, not just an explanation. How: This renders 2 inline tab-switch buttons inside a fixed sentence. */ }
 									You can either change your pickers’ settings in the <button
@@ -4952,7 +5030,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 								</p>
 
 
-							</div>
+							</OnbCarCom>
 
 
 						) }
