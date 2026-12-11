@@ -4,6 +4,7 @@
 // #region Imports
 
 import { EDI_HEL_OBJ } from './editor-items.tsx'; // What: Editor Help Object. Why: The item editor's tips share their identifiers, titles, and bodies with the Today catalog. How: Each editor item below spreads its entry from this object.
+import { SHA_HEL_OBJ } from './shared-items.tsx'; // What: Shared Help Object. Why: The title and body of an item that other catalogs explain the same way live in one place. How: Each shared item below spreads its entry from this object.
 
 
 import type { HelIteTyp } from './catalog-item.ts'; // What: Help Item Type. Why: Every item in this catalog shares the one shape help mode reads. How: This types DAT_HEL_ARR.
@@ -185,12 +186,11 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 	{ // What: Conditional Card Text Help Item. Why: This is the on-demand help tip for the Conditional Card Text element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // Reused verbatim from PIC_HEL_ARR's newCondCardText, same CodConCom markup either way, missed when the other newCondName through newCondActive entries were copied over for this pass.
 
 
+		...SHA_HEL_OBJ.condCardText, // What: Conditional Card Text Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title and body, and the identifier and selector below are this catalog's own.
+
 		ideStr    : 'dataCondCardText',
 		padYcoNum : 0, // padYcoNum:0, .conConDiv--inline (the variant used here, unlike the Pickers-page card variant) has gap:0 between fields, so this bleeds into its neighbors above/below without it.
-		selStr    : '[data-element-name-hook~="forFieDiv"]:has(> [data-element-name-hook~="carTexDiv"])',
-		titStr    : 'Conditional Card Text',
-
-		bodEle : <>This is the text that will show on the card that appears in your todo list whenever this conditional suppresses any attached pickers.</>
+		selStr    : '[data-element-name-hook~="forFieDiv"]:has(> [data-element-name-hook~="carTexDiv"])'
 
 
 	},
@@ -198,12 +198,11 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 	{ // What: Conditional Type Help Item. Why: This is the on-demand help tip for the Conditional Type element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
+		...SHA_HEL_OBJ.condType, // What: Conditional Type Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title and body, and the identifier and selector below are this catalog's own.
+
 		ideStr    : 'dataCondType',
 		padYcoNum : 0,
-		selStr    : '[data-element-name-hook~="conConDiv"] :is([data-element-name-hook~="forFieDiv"], [data-element-name-hook~="forFieFie"]):has([data-element-name-hook~="conModDiv"])',
-		titStr    : 'Conditional Type',
-
-		bodEle : <>This is where you choose the rule this conditional follows each time it runs. Each option below explains its own ruleset, so have a read through them to see which one fits best.</>
+		selStr    : '[data-element-name-hook~="conConDiv"] :is([data-element-name-hook~="forFieDiv"], [data-element-name-hook~="forFieFie"]):has([data-element-name-hook~="conModDiv"])'
 
 
 	},
@@ -211,12 +210,11 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 	{ // What: Conditional Weight Help Item. Why: This is the on-demand help tip for the Conditional Weight element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
+		...SHA_HEL_OBJ.condRandom, // What: Conditional Weight Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title and body, and the identifier and selector below are this catalog's own.
+
 		ideStr    : 'dataCondRandom',
 		padYcoNum : 0,
-		selStr    : '[data-element-name-hook~="conTypDiv"]:has([data-element-name-hook~="weiNonSpa"])',
-		titStr    : 'Conditional Weight',
-
-		bodEle : <>Truly Random conditionals have no adjustable settings. Every time this conditional runs, it has an equal 50/50 chance to trigger.</>
+		selStr    : '[data-element-name-hook~="conTypDiv"]:has([data-element-name-hook~="weiNonSpa"])'
 
 
 	},
@@ -224,12 +222,11 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 	{ // What: Conditional Trigger Odds Help Item. Why: This is the on-demand help tip for the Conditional Trigger Odds element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
+		...SHA_HEL_OBJ.condOdds, // What: Conditional Trigger Odds Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title and body, and the identifier and selector below are this catalog's own.
+
 		ideStr    : 'dataCondOdds',
 		padYcoNum : 0,
-		selStr    : '[data-element-name-hook~="conTypDiv"] [data-element-name-hook~="ediRowDiv"]:has([data-element-name-hook~="weiSteDiv"])',
-		titStr    : 'Conditional Trigger Odds',
-
-		bodEle : <>This adjusts the conditional’s chance to trigger each time it runs. A higher percentage makes it more likely to trigger, and a lower percentage makes it less likely.</>
+		selStr    : '[data-element-name-hook~="conTypDiv"] [data-element-name-hook~="ediRowDiv"]:has([data-element-name-hook~="weiSteDiv"])'
 
 
 	},
@@ -237,41 +234,23 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 	{ // What: Conditional Boost Help Item. Why: This is the on-demand help tip for the Conditional Boost element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
+		...SHA_HEL_OBJ.condBoost, // What: Conditional Boost Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title and body, and the identifier and selector below are this catalog's own.
+
 		ideStr    : 'dataCondBoost',
 		padYcoNum : 0,
-		selStr    : '[data-element-name-hook~="conTypDiv"] [data-element-name-hook~="ediRowDiv"]:has([data-element-name-hook~="booValSpa"])',
-		titStr    : 'Conditional Boost',
-
-		bodEle : <>This is the conditional’s current boost, which climbs by a percentage each time it doesn’t trigger and resets to 0 the next time it does. A higher boost makes it more likely to trigger.</>
+		selStr    : '[data-element-name-hook~="conTypDiv"] [data-element-name-hook~="ediRowDiv"]:has([data-element-name-hook~="booValSpa"])'
 
 
 	},
 
 	{ // What: Conditional Charge Controls Help Item. Why: This is the on-demand help tip for the Conditional Charge Controls element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
+
+		...SHA_HEL_OBJ.condEaseUp, // What: Conditional Charge Controls, Ease Up Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title and body, and the identifier and selector below are this catalog's own.
 
 		ideStr    : 'dataCondEaseUp',
 		padYcoNum : 0,
-		selStr    : '[data-element-name-hook~="conTypDiv"] [data-element-name-hook~="ediRowDiv"][data-ease-up-active]',
-		titStr    : 'Conditional Charge Controls',
-
-		bodEle : (
-
-
-			<>{ /* What: Body Fragment. Why: This tip's own body groups several lines as one element. How: This wraps them without adding a wrapper element to the tip. */ }
-
-
-				<p><b>Soonest:</b> This controls the minimum number of days that must pass before the conditional becomes eligible to trigger.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
-
-				<p><b>Latest:</b> This controls the maximum number of days that must pass before the conditional is guaranteed to trigger.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
-
-				<p><b>Fill:</b> This will fill the conditional’s charge to 100, making it eligible to trigger.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
-
-
-			</>
-
-
-		)
+		selStr    : '[data-element-name-hook~="conTypDiv"] [data-element-name-hook~="ediRowDiv"][data-ease-up-active]'
 
 
 	},
@@ -279,28 +258,11 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 	{ // What: Conditional Charge Controls Help Item. Why: This is the on-demand help tip for the Conditional Charge Controls element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
+		...SHA_HEL_OBJ.condEaseDown, // What: Conditional Charge Controls, Ease Down Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title and body, and the identifier and selector below are this catalog's own.
+
 		ideStr    : 'dataCondEaseDown',
 		padYcoNum : 0,
-		selStr    : '[data-element-name-hook~="conTypDiv"] [data-element-name-hook~="ediRowDiv"][data-ease-down-active]',
-		titStr    : 'Conditional Charge Controls',
-
-		bodEle : (
-
-
-			<>{ /* What: Body Fragment. Why: This tip's own body groups several lines as one element. How: This wraps them without adding a wrapper element to the tip. */ }
-
-
-				<p><b>Shortest:</b> This controls the minimum number of days that the conditional must stay triggered before it can stop.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
-
-				<p><b>Longest:</b> This controls the maximum number of days that the conditional can stay triggered before it must stop.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
-
-				<p><b>Refill:</b> This will refill the conditional’s charge back to 100, effectively resetting how long it stays triggered.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
-
-
-			</>
-
-
-		)
+		selStr    : '[data-element-name-hook~="conTypDiv"] [data-element-name-hook~="ediRowDiv"][data-ease-down-active]'
 
 
 	},
@@ -308,12 +270,11 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 	{ // What: Conditional Active Toggle Help Item. Why: This is the on-demand help tip for the Conditional Active Toggle element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
+		...SHA_HEL_OBJ.condActive, // What: Conditional Active Toggle Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title and body, and the identifier and selector below are this catalog's own.
+
 		ideStr    : 'dataCondActive',
 		padYcoNum : 3,
-		selStr    : '[data-element-name-hook~="conConDiv"] [data-element-name-hook~="ediRowDiv"]:has([data-element-name-hook~="togSwiBut"])',
-		titStr    : 'Conditional Active Toggle',
-
-		bodEle : <>This toggles whether this conditional is currently active. Turning it off effectively disables the conditional, so its attached picker will always run regardless of the conditional’s own trigger state.</>
+		selStr    : '[data-element-name-hook~="conConDiv"] [data-element-name-hook~="ediRowDiv"]:has([data-element-name-hook~="togSwiBut"])'
 
 
 	},
@@ -515,33 +476,12 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 	{ // What: Reminder Schedule Help Item. Why: This is the on-demand help tip for the Reminder Schedule element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // Reused verbatim from TOD_HEL_ARR's editReminderRepeat, same .inlEdiDiv markup, and this tab has no quickadd form for that selector's own :not(.remAddDiv *) exclusion to worry about.
 
 
+		...SHA_HEL_OBJ.reminderSchedule, // What: Reminder Schedule Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title and body, and the identifier and selector below are this catalog's own.
+
 		ideStr    : 'dataReminderRepeat',
 		padYcoNum : 0, // padYcoNum:0, unlike Today's card-based editor, this tab's .iteEdiDiv wrapper overrides .ediFooDiv's margin-top to 0 (through --edi-foo-mar in tabs/data/tab-data.module.css), so .schEdiDiv touches the footer row with zero gap.
 		scrBoo    : true, // scrBoo is true here too, same reasoning as Today's addReminderRepeat.
-		selStr    : '[data-element-name-hook~="inlEdiDiv"]:not([data-element-name-hook~="remAddDiv"] *) [data-element-name-hook~="schEdiDiv"]',
-		titStr    : 'Reminder Schedule',
-
-		bodEle : (
-
-
-			<>{ /* What: Body Fragment. Why: This tip's own body groups several lines as one element. How: This wraps them without adding a wrapper element to the tip. */ }
-
-
-				<p><b>Once:</b> This reminder stays on your todo list every day until you complete it, and then it’s gone for good.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
-
-				<p><b>N Days:</b> This reminder will show up on your todo list every N days, counted from the start date that you select below.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
-
-				<p><b>Weekly:</b> This reminder will show up on your todo list every N week(s) on the days that you select below.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
-
-				<p><b>Monthly:</b> This reminder will show up on your todo list every N month(s) on the day or weekday that you select below.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
-
-				<p><b>Yearly:</b> This reminder will show up on your todo list every N year(s) on the date or weekday that you select below.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
-
-
-			</>
-
-
-		)
+		selStr    : '[data-element-name-hook~="inlEdiDiv"]:not([data-element-name-hook~="remAddDiv"] *) [data-element-name-hook~="schEdiDiv"]'
 
 
 	},
@@ -732,30 +672,11 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 	{ // What: Picker Cadence Help Item. Why: This is the on-demand help tip for the Picker Cadence element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
+		...SHA_HEL_OBJ.pickerCadence, // What: Picker Cadence Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title and body, and the identifier and selector below are this catalog's own.
+
 		ideStr    : 'dataPickerCadence',
 		padYcoNum : 0, // padYcoNum:0, same .setLinDiv zero-gap stacking, touching Picker Day Selection below.
-		selStr    : '[data-element-name-hook~="setLinDiv"]:has(select[aria-label="Cadence"])',
-		titStr    : 'Picker Cadence',
-
-		bodEle : (
-
-
-			<>{ /* What: Body Fragment. Why: This tip's own body groups several lines as one element. How: This wraps them without adding a wrapper element to the tip. */ }
-
-
-				<p><b>Daily:</b> This is the picker’s default cadence. It surfaces every day that it’s scheduled to run, exactly like an ordinary picker.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
-
-				<p><b>Weekly:</b> This surfaces the picker once a week, on whichever weekday you choose below. Once picked, that item stays on your todo list until you mark it as completed, even if that takes more than one day.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
-
-				<p><b>Monthly:</b> This surfaces the picker once a month, on whichever day you choose below. Once picked, that item stays on your todo list until you mark it as completed, even if that takes more than one day.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
-
-				<p><b>Yearly:</b> This surfaces the picker once a year, on whichever date you choose below. Once picked, that item stays on your todo list until you mark it as completed, even if that takes more than one day.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
-
-
-			</>
-
-
-		)
+		selStr    : '[data-element-name-hook~="setLinDiv"]:has(select[aria-label="Cadence"])'
 
 
 	},
@@ -776,12 +697,11 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 	{ // What: Picker Holidays Toggle Help Item. Why: This is the on-demand help tip for the Picker Holidays Toggle element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // This is the last "When it runs" row now, "Avoid duplicate items" moved out to its own Item Controls section below (see that entry's own comment), so nothing follows this one here.
 
 
+		...SHA_HEL_OBJ.pickerSkipHolidays, // What: Picker Holidays Toggle Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title and body, and the identifier and selector below are this catalog's own.
+
 		ideStr    : 'dataPickerSkipHolidays',
 		padYcoNum : 0, // padYcoNum:0, same .setLinDiv zero-gap stacking, touching Picker Day Selection above.
-		selStr    : '[data-element-name-hook~="setLinDiv"]:has(button[aria-label="Skip on holidays"])',
-		titStr    : 'Picker Holidays Toggle',
-
-		bodEle : <>This determines whether this picker skips major U.S. holidays. When on, this picker won’t run on those days. You can edit which days count as holidays, or add your own, in Settings.</>
+		selStr    : '[data-element-name-hook~="setLinDiv"]:has(button[aria-label="Skip on holidays"])'
 
 
 	},
@@ -789,12 +709,11 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 	{ // What: Picker Duplicate Items Toggle Help Item. Why: This is the on-demand help tip for the Picker Duplicate Items Toggle element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // Moved out of "When it runs" into its own Item Controls section (alongside "Fill"/"Refill" below), avoiding duplicate item names has nothing to do with the Daily Generator/schedule that section is about.
 
 
+		...SHA_HEL_OBJ.pickerAvoidDuplicates, // What: Picker Duplicate Items Toggle Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title and body, and the identifier and selector below are this catalog's own.
+
 		ideStr    : 'dataPickerAvoidDuplicates',
 		padYcoNum : 0, // padYcoNum:0, .conGroDiv--items (this group's own wrapper) touches "Item Controls" kicker above with zero gap.
-		selStr    : '[data-element-name-hook~="setLinDiv"]:has(button[aria-label="Avoid duplicate items"])',
-		titStr    : 'Picker Duplicate Items Toggle',
-
-		bodEle : <>This determines whether the picker is allowed to choose an item when another item with the same name already exists elsewhere in the generated daily todo list. If all items are ineligible due to duplication, then this setting is ignored, and an item is chosen normally.</>
+		selStr    : '[data-element-name-hook~="setLinDiv"]:has(button[aria-label="Avoid duplicate items"])'
 
 
 	},

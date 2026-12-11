@@ -5,6 +5,7 @@
 
 import { EDI_HEL_OBJ } from './editor-items.tsx'; // What: Editor Help Object. Why: The item editor's tips share their identifiers, titles, and bodies with the Data catalog. How: Each editor item below spreads its entry from this object.
 import { IcoBloCom   } from './icon-block.tsx';   // What: Icon Block Component. Why: The card actions tips explain each button under a heading that carries its real icon. How: This is rendered once per button inside those tips' body JSX.
+import { SHA_HEL_OBJ } from './shared-items.tsx'; // What: Shared Help Object. Why: The title and body of an item that other catalogs explain the same way live in one place. How: Each shared item below spreads its entry from this object.
 
 
 import type { HelIteTyp } from './catalog-item.ts'; // What: Help Item Type. Why: Every item in this catalog shares the one shape help mode reads. How: This types TOD_HEL_ARR.
@@ -37,6 +38,56 @@ import type { HelIteTyp } from './catalog-item.ts'; // What: Help Item Type. Why
 
 
 // #region Constants
+
+const CAN_DON_ELE = ( // What: Cancel Done Element. Why: The Cancel and Done buttons are explained the same way in Edit Mode's banner and its footer. How: This is the body both items render.
+
+
+	<>{ /* What: Body Fragment. Why: This tip's own body groups several lines as one element. How: This wraps them without adding a wrapper element to the tip. */ }
+
+
+		<p><b>Cancel:</b> This button discards any reordering or renaming edits that you have made and exits Edit Mode.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
+
+		<p><b>Done:</b> This button saves any edits that you have made and exits Edit Mode.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
+
+
+	</>
+
+
+);
+
+
+
+const EDI_BLO_ELE = ( // What: Edit Block Element. Why: The Skip and Edit buttons are explained the same way on a picker's card and on a reminder's card. How: This is the icon block both items render.
+
+
+	<IcoBloCom
+		desStr='This button adjusts this item’s properties. That includes its name, schedule (reminders only), values (pickers only), and active toggle (pickers only).'
+		icoNamStr='ediEle'
+		labStr='Edit'
+	/> // What: Button Icon Block Element. Why: This explains one of the card's buttons beside its real icon. How: This renders the button's icon, its name, and what it does.
+
+
+);
+
+
+
+const SEC_LOG_ELE = <>This opens a log of everything that has happened for this section today, including what was auto-picked, skipped, manually selected, re-rolled, and completed. It will also show the new updated values, if applicable, once an item has been marked as completed.</>; // What: Section Log Element. Why: A section's "Log" button is explained the same way on the Reminders section and on every picker section. How: This is the body both items render.
+
+
+
+const SKI_BLO_ELE = ( // What: Skip Block Element. Why: The Skip and Edit buttons are explained the same way on a picker's card and on a reminder's card. How: This is the icon block both items render.
+
+
+	<IcoBloCom
+		desStr='This button removes this item from your todo list without completing it and updates the progress ring’s total count accordingly.'
+		icoNamStr='skiEle'
+		labStr='Skip'
+	/> // What: Button Icon Block Element. Why: This explains one of the card's buttons beside its real icon. How: This renders the button's icon, its name, and what it does.
+
+
+);
+
+
 
 const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the on-demand help catalog for the Today tab, one entry per distinct piece of functionality on that page rather than one per DOM element. How: This is the item list help mode reads for the Today tab.
 
@@ -122,21 +173,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 		selStr : '[data-element-name-hook~="ediBanSpa"]',
 		titStr : 'Cancel / Done',
 
-		bodEle : (
-
-
-			<>{ /* What: Body Fragment. Why: This tip's own body groups several lines as one element. How: This wraps them without adding a wrapper element to the tip. */ }
-
-
-				<p><b>Cancel:</b> This button discards any reordering or renaming edits that you have made and exits Edit Mode.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
-
-				<p><b>Done:</b> This button saves any edits that you have made and exits Edit Mode.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
-
-
-			</>
-
-
-		)
+		bodEle : CAN_DON_ELE
 
 
 	},
@@ -148,21 +185,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 		selStr : '[data-element-name-hook~="ediActDiv"]',
 		titStr : 'Cancel / Done',
 
-		bodEle : (
-
-
-			<>{ /* What: Body Fragment. Why: This tip's own body groups several lines as one element. How: This wraps them without adding a wrapper element to the tip. */ }
-
-
-				<p><b>Cancel:</b> This button discards any reordering or renaming edits that you have made and exits Edit Mode.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
-
-				<p><b>Done:</b> This button saves any edits that you have made and exits Edit Mode.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
-
-
-			</>
-
-
-		)
+		bodEle : CAN_DON_ELE
 
 
 	},
@@ -265,19 +288,11 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 
 
 
-				<IcoBloCom
-					desStr='This button removes this item from your todo list without completing it and updates the progress ring’s total count accordingly.'
-					icoNamStr='skiEle'
-					labStr='Skip'
-				/>{ /* What: Button Icon Block Element. Why: This explains one of the card's buttons beside its real icon. How: This renders the button's icon, its name, and what it does. */ }
+				{ SKI_BLO_ELE }
 
 
 
-				<IcoBloCom
-					desStr='This button adjusts this item’s properties. That includes its name, schedule (reminders only), values (pickers only), and active toggle (pickers only).'
-					icoNamStr='ediEle'
-					labStr='Edit'
-				/>{ /* What: Button Icon Block Element. Why: This explains one of the card's buttons beside its real icon. How: This renders the button's icon, its name, and what it does. */ }
+				{ EDI_BLO_ELE }
 
 
 			</>
@@ -302,19 +317,11 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 			<>{ /* What: Body Fragment. Why: This tip's own body groups several lines as one element. How: This wraps them without adding a wrapper element to the tip. */ }
 
 
-				<IcoBloCom
-					desStr='This button removes this item from your todo list without completing it and updates the progress ring’s total count accordingly.'
-					icoNamStr='skiEle'
-					labStr='Skip'
-				/>{ /* What: Button Icon Block Element. Why: This explains one of the card's buttons beside its real icon. How: This renders the button's icon, its name, and what it does. */ }
+				{ SKI_BLO_ELE }
 
 
 
-				<IcoBloCom
-					desStr='This button adjusts this item’s properties. That includes its name, schedule (reminders only), values (pickers only), and active toggle (pickers only).'
-					icoNamStr='ediEle'
-					labStr='Edit'
-				/>{ /* What: Button Icon Block Element. Why: This explains one of the card's buttons beside its real icon. How: This renders the button's icon, its name, and what it does. */ }
+				{ EDI_BLO_ELE }
 
 
 			</>
@@ -448,32 +455,11 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 	{ // What: Reminder Schedule Help Item. Why: This is the on-demand help tip for the Reminder Schedule element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // .schEdiDiv (not just segConDiv, the pill row) so this always covers whatever extra fields the current selection reveals below the pills (the weekday chips for "Weekly", the day/date pickers for the others), every option's own extra fields, not just whichever ones happened to share a class with the Reminder Name field above. No pinning to a separate element here (unlike a first attempt at this), the highlighted rect is .schEdiDiv itself, so the tip's normal "below the target" placement already tracks its own bottom edge as it grows/shrinks with the selection, without needing to pin to some other, unrelated element.
 
 
+		...SHA_HEL_OBJ.reminderSchedule, // What: Reminder Schedule Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title and body, and the identifier and selector below are this catalog's own.
+
 		ideStr : 'addReminderRepeat',
 		scrBoo : true, // scrBoo is true because the body now covers 5 schedule kinds including the every-N/weekday recurrence wording, tall enough to overlap the Repeat control/highlight on a short viewport without it; caps to whichever side (above/below) plaTipFun finds more room and scrolls internally there instead of overflowing into the target either way.
-		selStr : '[data-element-name-hook~="remAddDiv"] [data-element-name-hook~="schEdiDiv"]',
-		titStr : 'Reminder Schedule',
-
-		bodEle : (
-
-
-			<>{ /* What: Body Fragment. Why: This tip's own body groups several lines as one element. How: This wraps them without adding a wrapper element to the tip. */ }
-
-
-				<p><b>Once:</b> This reminder stays on your todo list every day until you complete it, and then it’s gone for good.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
-
-				<p><b>N Days:</b> This reminder will show up on your todo list every N days, counted from the start date that you select below.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
-
-				<p><b>Weekly:</b> This reminder will show up on your todo list every N week(s) on the days that you select below.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
-
-				<p><b>Monthly:</b> This reminder will show up on your todo list every N month(s) on the day or weekday that you select below.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
-
-				<p><b>Yearly:</b> This reminder will show up on your todo list every N year(s) on the date or weekday that you select below.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
-
-
-			</>
-
-
-		)
+		selStr : '[data-element-name-hook~="remAddDiv"] [data-element-name-hook~="schEdiDiv"]'
 
 
 	},
@@ -526,32 +512,11 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 	{ // What: Reminder Schedule Help Item. Why: This is the on-demand help tip for the Reminder Schedule element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // inlEdiDiv is shared markup used by the Add Reminder quick-add form and by an existing reminder's own editor (this item). :not([data-element-name-hook~="remAddDiv"] *) excludes the quick-add form, since remAddDiv wraps its own inlEdiDiv and would otherwise show a second "Reminder Schedule" badge whenever that form is open.
 
 
+		...SHA_HEL_OBJ.reminderSchedule, // What: Reminder Schedule Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title and body, and the identifier and selector below are this catalog's own.
+
 		ideStr : 'editReminderRepeat',
 		scrBoo : true, // scrBoo is true here too, same reasoning as addReminderRepeat above.
-		selStr : '[data-element-name-hook~="inlEdiDiv"]:not([data-element-name-hook~="remAddDiv"] *) [data-element-name-hook~="schEdiDiv"]',
-		titStr : 'Reminder Schedule',
-
-		bodEle : (
-
-
-			<>{ /* What: Body Fragment. Why: This tip's own body groups several lines as one element. How: This wraps them without adding a wrapper element to the tip. */ }
-
-
-				<p><b>Once:</b> This reminder stays on your todo list every day until you complete it, and then it’s gone for good.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
-
-				<p><b>N Days:</b> This reminder will show up on your todo list every N days, counted from the start date that you select below.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
-
-				<p><b>Weekly:</b> This reminder will show up on your todo list every N week(s) on the days that you select below.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
-
-				<p><b>Monthly:</b> This reminder will show up on your todo list every N month(s) on the day or weekday that you select below.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
-
-				<p><b>Yearly:</b> This reminder will show up on your todo list every N year(s) on the date or weekday that you select below.</p>{ /* What: Body Paragraph Element. Why: This is one line of this help item's own explanatory copy. How: This is rendered as-is inside the tip. */ }
-
-
-			</>
-
-
-		)
+		selStr : '[data-element-name-hook~="inlEdiDiv"]:not([data-element-name-hook~="remAddDiv"] *) [data-element-name-hook~="schEdiDiv"]'
 
 
 	},
@@ -597,7 +562,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 		selStr : '[data-element-name-hook~="remGroSec"] [data-element-name-hook~="logChiBut"]',
 		titStr : 'Section Log',
 
-		bodEle : <>This opens a log of everything that has happened for this section today, including what was auto-picked, skipped, manually selected, re-rolled, and completed. It will also show the new updated values, if applicable, once an item has been marked as completed.</>
+		bodEle : SEC_LOG_ELE
 
 
 	},
@@ -610,7 +575,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 		selStr : '[data-element-name-hook~="todGroSec"]:not([data-element-name-hook~="remGroSec"]):not([data-element-name-hook~="pagTouSec"]) [data-element-name-hook~="logChiBut"]',
 		titStr : 'Section Log',
 
-		bodEle : <>This opens a log of everything that has happened for this section today, including what was auto-picked, skipped, manually selected, re-rolled, and completed. It will also show the new updated values, if applicable, once an item has been marked as completed.</>
+		bodEle : SEC_LOG_ELE
 
 
 	},
