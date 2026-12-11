@@ -12,6 +12,7 @@ import { CarSurCom   } from '../../ui/card-surface.tsx';    // What: Card Surfac
 
 
 import type { ActStoTyp } from '../../state/store.ts';         // What: Action Store Type. Why: The component changes state through the store's actions. How: This types its actStoObj.
+import type { AppSetTyp } from '../../core/data-model.ts';     // What: Appearance Settings Type. Why: A theme card reads the persisted appearance. How: This types TmcProTyp's appCurObj.
 import type { CusPalTyp } from '../../core/data-model.ts';     // What: Custom Palette Type. Why: A custom theme row edits one saved palette. How: This types TccProTyp's colors.
 import type { PalTokTyp } from '../../platform/appearance.ts'; // What: Palette Tokens Type. Why: A theme row previews a resolved palette. How: This types TrcProTyp's palette.
 import type { StaAppTyp } from '../../core/data-model.ts';     // What: State App Type. Why: The component reads the current app state. How: This types its staAppObj.
@@ -47,6 +48,20 @@ import type { StaAppTyp } from '../../core/data-model.ts';     // What: State Ap
 
 const DAR_THE_ARR = [ 'night', 'moss', 'ember' ]; // What: Dark Theme Array. Why: This is the fixed set of built-in dark-based theme keys the Dark card renders one row per. How: This is mapped in TheSecCom's own Dark card.
 const LIG_THE_ARR = [ 'ink', 'sage', 'sand' ];    // What: Light Theme Array. Why: This is the fixed set of built-in light-based theme keys the Light card renders one row per. How: This is mapped in TheSecCom's own Light card.
+
+
+
+type SwaRowTyp = { ariStr : string, flxStr : string, keyStr : 'accent' | 'bg' | 'text', titStr : string }; // What: Swatch-Row Type. Why: Each live swatch of the custom row needs its color key, its flex share, and its two labels. How: This types SWA_ROW_ARR's rows.
+
+const SWA_ROW_ARR : SwaRowTyp[] = [ // What: Swatch Row Array. Why: The custom row draws its 3 live color inputs from one list, background first as the flexible segment, then a 34% accent segment and a 12% text segment. How: This is mapped in TheCusCom into one color input per row.
+
+
+	{ ariStr : 'Custom background color', flxStr : '1',       keyStr : 'bg',     titStr : 'Background' }, // What: Background Swatch Row. Why: This is the custom theme's own background color, the flexible first segment. How: This gives the input a flex of 1.
+	{ ariStr : 'Custom accent color',     flxStr : '0 0 34%', keyStr : 'accent', titStr : 'Accent'     }, // What: Accent Swatch Row. Why: This is the custom theme's own accent color, the 34% segment. How: This gives the input a fixed 34% share.
+	{ ariStr : 'Custom text color',       flxStr : '0 0 12%', keyStr : 'text',   titStr : 'Text'       }  // What: Text Swatch Row. Why: This is the custom theme's own text color, the 12% segment. How: This gives the input a fixed 12% share.
+
+
+];
 
 // #endregion Constants
 
@@ -102,6 +117,10 @@ function TheCusCom ( { actStoObj, actTheBoo, cusColObj, darModBoo, theModStr } :
 		: { accent : '#3360a8', bg : '#fcfbf9', text : '#242629' } ); // What: Light Starting Palette. Why: The Light card's own custom row needs light starting colors. How: This supplies a light background with dark text.
 
 
+	const cusTheStr = theModStr === 'dark' ? 'customDark' : 'customLight'; // What: Custom Theme String. Why: Every activation on this row selects the same custom theme key. How: This reads customDark on the Dark card and customLight otherwise.
+
+
+
 	const setColFun = ( colKeyStr : string, colValStr : string ) => actStoObj.setCusFun( theModStr, { ...draColObj, [ colKeyStr ] : colValStr } ); // What: Set Color Function. Why: Changing any one swatch must save the full custom color set back to the store, not just the one changed key. How: This spreads draColObj and overwrites just the one changed key before saving.
 
 
@@ -117,50 +136,28 @@ function TheCusCom ( { actStoObj, actTheBoo, cusColObj, darModBoo, theModStr } :
 		>{ /* What: Theme Row Div Element. Why: This is the whole custom-theme row, styled to match the preset rows above it and carrying the theRowDivCustom variant. How: This renders 3 live color inputs, a name input, and (while active) a checkmark. */ }
 
 
-			<input
-				className={ cssModObj.cusSwaInp }
+			{ SWA_ROW_ARR.map( ( swaRowObj ) => ( // What: Swatch Row Map. Why: The custom row needs one live color input per swatch row in SWA_ROW_ARR. How: This maps SWA_ROW_ARR into one color input per row, each saving its own color key and activating this custom theme on click.
 
-				style={{ flex : '1' }}
 
-				type='color'
-				value={ draColObj.bg }
+				<input
+					key={ swaRowObj.keyStr }
 
-				aria-label='Custom background color'
-				title='Background'
+					className={ cssModObj.cusSwaInp }
 
-				onChange={ ( chaEveObj ) => setColFun( 'bg', chaEveObj.target.value ) }
-				onClick={ () => actStoObj.setTheFun( theModStr === 'dark' ? 'customDark' : 'customLight' ) } // What: Activate Click Handler. Why: Clicking a swatch should make this custom theme the live one. How: This activates customDark on the Dark card and customLight otherwise.
-			/>{ /* What: Custom Swatch Input Element. Why: This is the live control for the custom theme's own background color, the flexible first segment. How: This activates this custom theme on click and saves a new color via setColFun on change. */ }
+					style={{ flex : swaRowObj.flxStr }}
 
-			<input
-				className={ cssModObj.cusSwaInp }
+					type='color'
+					value={ draColObj[ swaRowObj.keyStr ] }
 
-				style={{ flex : '0 0 34%' }}
+					aria-label={ swaRowObj.ariStr }
+					title={ swaRowObj.titStr }
 
-				type='color'
-				value={ draColObj.accent }
+					onChange={ ( chaEveObj ) => setColFun( swaRowObj.keyStr, chaEveObj.target.value ) }
+					onClick={ () => actStoObj.setTheFun( cusTheStr ) } // What: Activate Click Handler. Why: Clicking a swatch should make this custom theme the live one. How: This activates customDark on the Dark card and customLight otherwise.
+				/> // What: Custom Swatch Input Element. Why: This is the live control for one of the custom theme's own colors, its width set by its row. How: This activates this custom theme on click and saves a new color via setColFun on change.
 
-				aria-label='Custom accent color'
-				title='Accent'
 
-				onChange={ ( chaEveObj ) => setColFun( 'accent', chaEveObj.target.value ) }
-				onClick={ () => actStoObj.setTheFun( theModStr === 'dark' ? 'customDark' : 'customLight' ) } // What: Activate Click Handler. Why: Clicking a swatch should make this custom theme the live one. How: This activates customDark on the Dark card and customLight otherwise.
-			/>{ /* What: Custom Swatch Input Element. Why: This is the live control for the custom theme's own accent color, the 34% segment. How: This activates this custom theme on click and saves a new color via setColFun on change. */ }
-
-			<input
-				className={ cssModObj.cusSwaInp }
-
-				style={{ flex : '0 0 12%' }}
-
-				type='color'
-				value={ draColObj.text }
-
-				aria-label='Custom text color'
-				title='Text'
-
-				onChange={ ( chaEveObj ) => setColFun( 'text', chaEveObj.target.value ) }
-				onClick={ () => actStoObj.setTheFun( theModStr === 'dark' ? 'customDark' : 'customLight' ) } // What: Activate Click Handler. Why: Clicking a swatch should make this custom theme the live one. How: This activates customDark on the Dark card and customLight otherwise.
-			/>{ /* What: Custom Swatch Input Element. Why: This is the live control for the custom theme's own text color, the 12% segment. How: This activates this custom theme on click and saves a new color via setColFun on change. */ }
+			))}
 
 			<input
 				className={ cssModObj.cusNamInp }
@@ -174,7 +171,7 @@ function TheCusCom ( { actStoObj, actTheBoo, cusColObj, darModBoo, theModStr } :
 
 				onChange={ ( chaEveObj ) => actStoObj.renCusFun( theModStr, chaEveObj.target.value ) }
 				onClick={ ( cliEveObj ) => cliEveObj.stopPropagation() } // What: Click Propagation Stop. Why: A click in the name field should stay inside the field. How: This stops the click from reaching the row.
-				onFocus={ () => actStoObj.setTheFun( theModStr === 'dark' ? 'customDark' : 'customLight' ) } // What: Activate Focus Handler. Why: Focusing the name field should make this custom theme the live one. How: This activates customDark on the Dark card and customLight otherwise.
+				onFocus={ () => actStoObj.setTheFun( cusTheStr ) } // What: Activate Focus Handler. Why: Focusing the name field should make this custom theme the live one. How: This activates customDark on the Dark card and customLight otherwise.
 			/>{ /* What: Custom Name Input Element. Why: A custom theme can carry its own user-chosen display name instead of a fixed preset name. How: This activates this custom theme on focus, saves the typed name via actStoObj.renCusFun on change, and stops click propagation. */ }
 
 			{ actTheBoo && ( // What: Active Checkmark Check. Why: A checkmark should only exist while this specific custom theme is the active one. How: This renders the checkmark span only while actTheBoo is true.
@@ -322,6 +319,119 @@ function TheRowCom ( { actTheBoo, darModBoo, onActTheFun, thePalObj } : TrcProTy
 
 
 
+type TmcProTyp = { actStoObj : ActStoTyp, appCurObj : AppSetTyp, claStr : string, cusIntStr : string, heaStr : string, hooStr : string, intStr : string, theKeyArr : string[], theModStr : 'dark' | 'light' }; // What: Theme-Card-Component Props Type. Why: The Light and Dark cards differ only in their class, hook, wording, theme keys, and mode. How: This types TheCarCom's props.
+
+// #region TheCarCom
+
+/**
+ * TheCarCom = Theme Card Component
+ *
+ * @summary
+ * Renders one theme card, Light or Dark: its heading, its 2 explanatory
+ * paragraphs, and a card surface holding the mode's preset rows (via
+ * TheRowCom) plus the trailing custom row (via TheCusCom). The two cards
+ * share this one markup and differ only in the props passed.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param props.actStoObj  - Action Store Object: {@link useAppStaFun}
+ * @param props.appCurObj  - Appearance Current Object: The persisted
+ *                           appearance settings the rows read.
+ * @param props.claStr     - Class String: The module class of this card's
+ *                           outer div, theLigDiv or theDarDiv.
+ * @param props.cusIntStr  - Custom Intro String: The second paragraph, about
+ *                           the inverse theme a custom one creates.
+ * @param props.heaStr     - Heading String: The card's subsection heading.
+ * @param props.hooStr     - Hook String: This card's data-element-name-hook
+ *                           value.
+ * @param props.intStr     - Intro String: The first paragraph, about picking
+ *                           or creating a theme.
+ * @param props.theKeyArr  - Theme Key Array: The built-in theme keys, one
+ *                           preset row each.
+ * @param props.theModStr  - Theme Mode String: Either 'light' or 'dark',
+ *                           selecting this card's mode.
+ *
+ * @returns One card div holding a heading, 2 paragraphs, and a card surface.
+ *
+ * @example
+ * ```tsx
+ * TheCarCom({ actStoObj, appCurObj, claStr, ... }) // => <TheCarCom />
+ * ```
+ *
+*/
+
+function TheCarCom ( { actStoObj, appCurObj, claStr, cusIntStr, heaStr, hooStr, intStr, theKeyArr, theModStr } : TmcProTyp ) : React.JSX.Element {
+
+
+	const darModBoo = theModStr === 'dark'; // What: Dark Mode Boolean. Why: The Dark card's rows carry a dark styling hook the Light card's don't. How: This is true on the Dark card and false on the Light card.
+
+	const cusKeyStr = darModBoo ? 'customDark' : 'customLight'; // What: Custom Key String. Why: This card's custom row reads its saved colors and active state under one appearance key. How: This reads customDark on the Dark card and customLight otherwise.
+
+
+
+	return (
+
+
+		<div
+			className={ claStr }
+
+			data-element-name-hook={ hooStr }
+		>{ /* What: Theme Card Div Element. Why: A card needs its own labeled subsection, matching the Appearance section's others. How: This wraps the subsection heading, its explanatory copy, and the mode's CarSurCom. Its data-element-name-hook is read by the tours, help mode, and the test suites. */ }
+
+
+			<div className={ cssModObj.subHeaDiv }>{ heaStr }</div>{ /* What: Subsection Header Div Element. Why: The subsection needs a heading naming it, in the same style as the Appearance section's other subsections. How: This renders heaStr. */ }
+
+			<p className={ cssModObj.secSubPar }>{ intStr }</p>{ /* What: Section Sub Paragraph Element. Why: The theme picker needs explanatory copy above its own card, matching the other subsections. How: This renders intStr, the copy about picking or creating a theme. */ }
+
+			<p className={ cssModObj.secSubPar }>{ cusIntStr }</p>{ /* What: Section Sub Paragraph Element. Why: The custom-theme behavior deserves its own explanatory paragraph, separate from the general picker copy above. How: This renders cusIntStr, the copy about the auto-generated inverse theme. */ }
+
+
+
+			<CarSurCom>{ /* What: Card Surface Component. Why: The 3 preset rows and the custom row need a shared bordered container, matching the other pickers in this tab. How: This wraps theKeyArr's own mapped rows plus the trailing TheCusCom. */ }
+
+
+				{ theKeyArr.map( ( theKeyStr ) => ( // What: Theme Map. Why: One preview row is needed per entry in theKeyArr. How: This maps theKeyArr into one TheRowCom per key, each looking up its own palette from APP_NAM_OBJ.PAL_SET_OBJ.
+
+
+					<TheRowCom
+						key={ theKeyStr }
+
+						actTheBoo={ appCurObj.theme === theKeyStr }
+						darModBoo={ darModBoo }
+						thePalObj={ APP_NAM_OBJ.PAL_SET_OBJ[ theKeyStr ] }
+
+						onActTheFun={ () => actStoObj.setTheFun( theKeyStr ) }
+					/> // What: Theme Row Component. Why: This previews and activates one built-in theme. How: This is passed its own palette, whether it is the active theme, and the activation callback.
+
+
+				))}
+
+
+
+				<TheCusCom
+					actStoObj={ actStoObj }
+					actTheBoo={ appCurObj.theme === cusKeyStr }
+					cusColObj={ appCurObj[ cusKeyStr ] }
+					darModBoo={ darModBoo }
+					theModStr={ theModStr }
+				/>{ /* What: Theme Custom Component. Why: The card's own custom-theme row sits after its 3 presets. How: This is passed the user's saved custom colors for this mode, if any, and whether that custom theme is currently active. */ }
+
+
+			</CarSurCom>
+
+
+		</div>
+
+
+	);
+
+
+}
+
+// #endregion TheCarCom
+
+
+
 type TscProTyp = { actStoObj : ActStoTyp, staAppObj : StaAppTyp }; // What: Theme-Section-Component Props Type. Why: The theme cards read the saved appearance and change it through the store. How: This types TheSecCom's props.
 
 // #region TheSecCom
@@ -361,119 +471,29 @@ function TheSecCom ( { actStoObj, staAppObj } : TscProTyp ) : React.JSX.Element 
 		<React.Fragment>{ /* What: Theme Section Fragment. Why: The Light and Dark subsections are true siblings with no shared wrapper of their own. How: This groups both without adding an extra DOM node. */ }
 
 
-			<div
-				className={ cssModObj.theLigDiv }
+			<TheCarCom
+				actStoObj={ actStoObj }
+				appCurObj={ appCurObj }
+				claStr={ cssModObj.theLigDiv }
+				cusIntStr='If you create a custom light theme, the app will automatically create an inverse dark theme from those colors, which you are then free to edit afterwards.'
+				heaStr='Theme · Light'
+				hooStr='theLigDiv'
+				intStr='Pick a light-based theme below or create your own. If you enable the system preference option, the corresponding dark theme (e.g. Ink → Night) will be applied when applicable.'
+				theKeyArr={ LIG_THE_ARR }
+				theModStr='light'
+			/>{ /* What: Theme Card Component. Why: The Light card is its own labeled subsection, listing the light themes and the custom-light row. How: This is passed the light class, hook, wording, and theme keys. */ }
 
-				data-element-name-hook='theLigDiv'
-			>{ /* What: Theme Light Div Element. Why: The Light card needs its own labeled subsection, matching the other Appearance subsections. How: This wraps the subsection heading, its explanatory copy, and the Light theme CarSurCom. Its data-element-name-hook is read by the tours, help mode, and the test suites. */ }
-
-
-				<div className={ cssModObj.subHeaDiv }>Theme · Light</div>{ /* What: Subsection Header Div Element. Why: The Light subsection needs a heading naming it, in the same style as the Appearance section's other subsections. How: This renders the fixed heading "Theme · Light". */ }
-
-				<p className={ cssModObj.secSubPar }>{ /* What: Section Sub Paragraph Element. Why: The Light theme picker needs explanatory copy above its own card, matching the other subsections. How: This renders fixed copy about picking or creating a light theme. */ }
-					Pick a light-based theme below or create your own. If you enable the system
-					preference option, the corresponding dark theme (e.g. Ink → Night) will be applied
-					when applicable.
-				</p>
-
-				<p className={ cssModObj.secSubPar }>{ /* What: Section Sub Paragraph Element. Why: The custom-theme behavior deserves its own explanatory paragraph, separate from the general picker copy above. How: This renders fixed copy about the auto-generated inverse dark theme. */ }
-					If you create a custom light theme, the app will automatically create an
-					inverse dark theme from those colors, which you are then free to edit afterwards.
-				</p>
-
-
-
-				<CarSurCom>{ /* What: Card Surface Component. Why: The 3 preset rows and the custom row need a shared bordered container, matching the other pickers in this tab. How: This wraps LIG_THE_ARR's own mapped rows plus the trailing TheCusCom. */ }
-
-
-					{ LIG_THE_ARR.map( ( theKeyStr ) => ( // What: Light Theme Map. Why: One preview row is needed per entry in LIG_THE_ARR. How: This maps LIG_THE_ARR into one TheRowCom per key, each looking up its own palette from APP_NAM_OBJ.PAL_SET_OBJ.
-
-
-						<TheRowCom
-							key={ theKeyStr }
-
-							actTheBoo={ appCurObj.theme === theKeyStr }
-							thePalObj={ APP_NAM_OBJ.PAL_SET_OBJ[ theKeyStr ] }
-
-							onActTheFun={ () => actStoObj.setTheFun( theKeyStr ) }
-						/> // What: Theme Row Component. Why: This previews and activates one built-in light theme. How: This is passed its own palette, whether it is the active theme, and the activation callback.
-
-
-					))}
-
-
-
-					<TheCusCom
-						actStoObj={ actStoObj }
-						actTheBoo={ appCurObj.theme === 'customLight' }
-						cusColObj={ appCurObj.customLight }
-						theModStr='light'
-					/>{ /* What: Theme Custom Component. Why: The Light card's own custom-theme row sits after its 3 presets. How: This is passed the user's saved custom-light colors, if any, and whether that custom theme is currently active. */ }
-
-
-				</CarSurCom>
-
-
-			</div>
-
-
-
-			<div
-				className={ cssModObj.theDarDiv }
-
-				data-element-name-hook='theDarDiv'
-			>{ /* What: Theme Dark Div Element. Why: The Dark card needs its own labeled subsection, matching the Light one above. How: This wraps the subsection heading, its explanatory copy, and the Dark theme CarSurCom. Its data-element-name-hook is read by the tours and help mode. */ }
-
-
-				<div className={ cssModObj.subHeaDiv }>Theme · Dark</div>{ /* What: Subsection Header Div Element. Why: The Dark subsection needs a heading naming it, in the same style as the Appearance section's other subsections (the Light one above). How: This renders the fixed heading "Theme · Dark". */ }
-
-				<p className={ cssModObj.secSubPar }>{ /* What: Section Sub Paragraph Element. Why: The Dark theme picker needs explanatory copy above its own card, matching the Light one above. How: This renders fixed copy about picking or creating a dark theme. */ }
-					Pick a dark-based theme below or create your own. If you enable the system
-					preference option, the corresponding light theme (e.g. Night → Ink) will be applied
-					when applicable.
-				</p>
-
-				<p className={ cssModObj.secSubPar }>{ /* What: Section Sub Paragraph Element. Why: The custom-theme behavior deserves its own explanatory paragraph here too, separate from the general picker copy above. How: This renders fixed copy about the auto-generated inverse light theme. */ }
-					If you create a custom dark theme, the app will automatically create an
-					inverse light theme from those colors, which you are then free to edit afterwards.
-				</p>
-
-
-
-				<CarSurCom>{ /* What: Card Surface Component. Why: The 3 preset rows and the custom row need a shared bordered container, matching the Light card above. How: This wraps DAR_THE_ARR's own mapped rows plus the trailing TheCusCom. */ }
-
-
-					{ DAR_THE_ARR.map( ( theKeyStr ) => ( // What: Dark Theme Map. Why: One preview row is needed per entry in DAR_THE_ARR. How: This maps DAR_THE_ARR into one TheRowCom per key, each looking up its own palette from APP_NAM_OBJ.PAL_SET_OBJ.
-
-
-						<TheRowCom
-							key={ theKeyStr }
-
-							actTheBoo={ appCurObj.theme === theKeyStr }
-							darModBoo
-							thePalObj={ APP_NAM_OBJ.PAL_SET_OBJ[ theKeyStr ] }
-
-							onActTheFun={ () => actStoObj.setTheFun( theKeyStr ) }
-						/> // What: Theme Row Component. Why: This previews and activates one built-in dark theme. How: This is passed its own palette, whether it is the active theme, and the activation callback.
-
-
-					))}
-
-
-
-					<TheCusCom
-						actStoObj={ actStoObj }
-						actTheBoo={ appCurObj.theme === 'customDark' }
-						cusColObj={ appCurObj.customDark }
-						darModBoo
-						theModStr='dark'
-					/>{ /* What: Theme Custom Component. Why: The Dark card's own custom-theme row sits after its 3 presets. How: This is passed the user's saved custom-dark colors, if any, and whether that custom theme is currently active. */ }
-
-
-				</CarSurCom>
-
-
-			</div>
+			<TheCarCom
+				actStoObj={ actStoObj }
+				appCurObj={ appCurObj }
+				claStr={ cssModObj.theDarDiv }
+				cusIntStr='If you create a custom dark theme, the app will automatically create an inverse light theme from those colors, which you are then free to edit afterwards.'
+				heaStr='Theme · Dark'
+				hooStr='theDarDiv'
+				intStr='Pick a dark-based theme below or create your own. If you enable the system preference option, the corresponding light theme (e.g. Night → Ink) will be applied when applicable.'
+				theKeyArr={ DAR_THE_ARR }
+				theModStr='dark'
+			/>{ /* What: Theme Card Component. Why: The Dark card is its own labeled subsection, listing the dark themes and the custom-dark row. How: This is passed the dark class, hook, wording, and theme keys. */ }
 
 
 		</React.Fragment>
