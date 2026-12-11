@@ -56,7 +56,7 @@ import type { StaAppTyp } from '../core/data-model.ts'; // What: State App Type.
  *
  * @example
  * ```ts
- * sedSamFun(staAppObj, actStoObj, picCopFun) // => void
+ * sedSamFun(staAppObj, actStoObj, samCopFun) // => void
  * ```
  *
 */
