@@ -32,12 +32,13 @@ import { PIC_NAM_OBJ  } from '../../core/pickers.ts';        // What: Pickers Na
 import { redMotFun    } from '../../utils/motion.ts';        // What: Reduced Motion Function. Why: A user who prefers reduced motion shouldn't see the group pills glide. How: This is checked before the pill tween.
 import { scrStaFun    } from '../../utils/motion.ts';        // What: Scroll Start Function. Why: A pin-to-front reorder puts the chosen pill at the start of its row, which should be scrolled back into view. How: This is called with the rail or the group row once its pills have reordered.
 import { SED_NAM_OBJ  } from '../../state/seed.ts';          // What: Seed Namespace Object. Why: Every picker mode's own label and hint text comes from this shared catalog. How: This is read (MOD_DEF_OBJ) in PicConCom for the mode radio group.
-import { togFadFun    } from '../../ui/edge-fade.ts';        // What: Toggle Fade Function. Why: Every scrolling rail in this file hides each edge fade once that edge is reached. How: This is called by each rail's own scroll and resize handlers.
 import { TogSwiCom    } from '../../ui/toggle-switch.tsx';   // What: Toggle Switch Component. Why: The setting's on and off switch is the shared sliding switch. How: This is rendered once for each switch, with this file's own module classes.
 import { UnmWatCom    } from './unmount-watcher.ts';         // What: Unmount Watcher Component. Why: Controls that close without "Save" still keep their edits. How: This is rendered at the end of PicConCom's body with cmtPicFun.
+import { useEdgFadFun } from '../../ui/edge-fade.ts';        // What: Use Edge Fade Function. Why: The group pill row needs its edge fades wired for as long as it is mounted. How: This is called once in the picker form's group pills effect spot.
 import { useFliRaiFun } from '../../ui/flip-rail.ts';        // What: Use Flip Rail Function. Why: The conditional rail's pinned pill should glide to the front instead of snapping. How: This is called once with the rail ref and a trigger key.
 import { useFocHanFun } from '../../ui/focus-handoff.ts';    // What: Use Focus Handoff Function. Why: A footer swap must not drop focus to the page. How: This is called once inside PicConCom.
 import { WeeChiCom    } from '../../ui/weekday-chips.tsx';   // What: Weekday Chip Component. Why: PicConCom's own Days control needs a weekday multi-select. How: This is rendered inside PicConCom's "When it runs" group.
+import { wirEdgFun    } from '../../ui/edge-fade.ts';        // What: Wire Edge Function. Why: The conditional rail attaches and detaches, so its fades are wired from its callback ref. How: This is called with the attached rail and its cleanup stored for the next attach.
 
 
 import type { ActStoTyp } from '../../state/store.ts';     // What: Action Store Type. Why: The Controls body changes the picker through the store's actions. How: This types PccProTyp's actStoObj.
@@ -430,9 +431,9 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 	 * The callback ref for the conditional pill rail. Every attach first tears
 	 * down whatever the previous attachment wired up, then records the new
 	 * node in raiNodRef for the FLIP effect and wires the rail's edge-fade
-	 * attributes to its own scroll, a ResizeObserver, and window resizes,
-	 * storing the teardown in raiCleRef. A detach (null) only runs that
-	 * teardown and clears the node.
+	 * attributes to its own scroll and a ResizeObserver, storing the teardown
+	 * in raiCleRef. A detach (null) only runs that teardown and clears the
+	 * node.
 	 *
 	 * @author z4nta0 <https://github.com/z4nta0>
 	 *
@@ -472,33 +473,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 
-		const updFadFun = () => togFadFun( raiCurEle ); // What: Update Fade Function. Why: The rail's own edge-fade attributes must reflect whether it can currently scroll, and how far. How: This calls togFadFun on raiCurEle.
-
-
-		updFadFun(); // What: Initial Fade Call. Why: The fade attributes need to reflect the rail's own real layout immediately on attach. How: This invokes updFadFun once, synchronously.
-
-		requestAnimationFrame( updFadFun ); // What: Next Frame Fade Call. Why: The rail's own real scrollWidth may not be final until after this same paint settles. How: This re-runs updFadFun one frame later to catch any late layout change.
-
-
-		const resObsObj = new ResizeObserver( updFadFun ); // What: Resize Observer Object. Why: The rail's own fade state depends on its measured width, which can change independent of a window resize. How: This re-runs updFadFun whenever the rail's own box size changes.
-
-
-		resObsObj.observe( raiCurEle ); // What: Resize Observer Start. Why: The observer above does nothing until it's told what to watch. How: This begins watching raiCurEle for size changes.
-
-		raiCurEle.addEventListener( 'scroll', updFadFun, { passive : true } ); // What: Rail Scroll Listener. Why: Scrolling the rail itself is the most common way its own edges change. How: This re-runs updFadFun on every scroll event, passively so it never blocks the scroll itself.
-		window.addEventListener( 'resize', updFadFun );                        // What: Window Resize Listener. Why: A viewport resize can also change how much of the rail is visible. How: This re-runs updFadFun on every window resize event.
-
-
-		raiCleRef.current = () => { // What: Cleanup Assignment. Why: The next attach (or this callback ref's own unmount) must be able to tear down everything just wired up. How: This stores a function that disconnects the observer and removes both listeners.
-
-
-			resObsObj.disconnect(); // What: Resize Observer Teardown. Why: This observer must not outlive the attachment that created it. How: This stops watching raiCurEle for size changes.
-
-			raiCurEle.removeEventListener( 'scroll', updFadFun ); // What: Rail Scroll Listener Teardown. Why: This matches the addEventListener above so the listener does not outlive this attachment. How: This removes the exact same updFadFun reference that was added.
-			window.removeEventListener( 'resize', updFadFun );    // What: Window Resize Listener Teardown. Why: Same reasoning as the scroll listener, for the window-level one. How: This removes the exact same updFadFun reference that was added.
-
-
-		};
+		raiCleRef.current = wirEdgFun( raiCurEle ); // What: Rail Fade Wiring. Why: The rail's own edge-fade attributes must follow its scrolling and its width for as long as it stays attached, and the next attach or detach must be able to tear that wiring down. How: This stores the cleanup wirEdgFun returns, which updates once, listens for scroll, and observes size.
 
 
 	}, [] ); // What: Callback Dependency Array. Why: raiRefFun only closes over refs and stable functions it defines itself, none of which ever change identity. How: An empty array means React never needs to recreate this callback.
@@ -608,37 +583,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 
-	React.useEffect( () => { // What: Group Pills Fade Effect. Why: The group pill row's own scroll-edge fades (only visible once it actually overflows on small screens) need to track its live scroll position. How: This toggles the scroll-edge attributes the same way the conditional rail does, and re-checks on scroll/resize.
-
-
-		const groCurEle = groPilRef.current; // What: Group Current Element. Why: There is nothing to wire up before the row itself has mounted. How: This reads the live node from groPilRef.
-
-
-		if ( !groCurEle ) return; // What: No Element Guard. Why: The row may not be mounted yet. How: This bails out of the effect early when there is no row to wire up.
-
-
-
-		const updFadFun = () => togFadFun( groCurEle ); // What: Update Fade Function. Why: The fade attributes need recomputing on every relevant change. How: This calls togFadFun on groCurEle.
-
-
-		updFadFun(); // What: Initial Fade Call. Why: The fade attributes need to reflect the row's own real layout immediately on mount. How: This invokes updFadFun once, synchronously.
-
-		groCurEle.addEventListener( 'scroll', updFadFun, { passive : true } ); // What: Group Scroll Listener. Why: Scrolling the row itself is the most common way its own edges change. How: This re-runs updFadFun on every scroll event, passively so it never blocks the scroll itself.
-		window.addEventListener( 'resize', updFadFun );                        // What: Window Resize Listener. Why: A viewport resize can also change how much of the row is visible. How: This re-runs updFadFun on every window resize event.
-
-
-
-		return () => { // What: Effect Cleanup Function. Why: Both listeners must not outlive this effect run. How: This removes the exact same updFadFun reference from both the row and the window.
-
-
-			groCurEle.removeEventListener( 'scroll', updFadFun ); // What: Group Scroll Listener Teardown. Why: This matches the addEventListener above. How: This removes updFadFun from groCurEle.
-			window.removeEventListener( 'resize', updFadFun );    // What: Window Resize Listener Teardown. Why: This matches the addEventListener above. How: This removes updFadFun from window.
-
-
-		};
-
-
-	}, [] ); // What: Effect Dependency Array. Why: This effect only ever needs to wire up once, on mount, since it reads groPilRef.current directly rather than depending on any reactive value. How: An empty array means it never re-subscribes.
+	useEdgFadFun( [ groPilRef ], [] ); // What: Use Edge Fade Call. Why: The group pill row's own scroll-edge fades (only visible once it actually overflows on small screens) need to track its live scroll position and width. How: This wires groPilRef's row through the shared edge-fade hook once on mount, with no values that re-run it.
 
 
 
