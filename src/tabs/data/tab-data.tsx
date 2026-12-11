@@ -26,6 +26,7 @@ import { exiModFun    } from '../../state/filter-values.ts';        // What: Exi
 import { FilRaiCom    } from '../../ui/filter-rail.tsx';            // What: Filter Rail Component. Why: The Group, Type, and Conditionals filter rows share one labeled pill rail. How: This is rendered once for each of those rows, fed its own entries and actions.
 import { firTarFun    } from '../../ui/focus-handoff.ts';           // What: First Target Function. Why: A deleted item row, and a closed picker draft, must name their first choice and its fallbacks as one lookup. How: This is called in the item editor's delete handler and the draft closed focus effect.
 import { freEdiFun    } from './list-sorting.ts';                   // What: Freeze Edited Function. Why: An item mid-edit must not visually jump position if its own sort key changes underneath it. How: This is called once per picker's item list, given the sorted list and the currently-open item ID.
+import { groEntFun    } from '../../ui/filter-rail.tsx';            // What: Group Entry Function. Why: The Group filter row's pills are built the same way on every tab. How: This is called with the group list, the chosen group, the pickers, and the group filter's setter.
 import { HelButCom    } from '../../help/button.tsx';               // What: Help Button Component. Why: This tab needs the same help-mode toggle every other tab exposes. How: This is rendered in the header, toggling helOpeBoo.
 import { HelOveCom    } from '../../help/mode.tsx';                 // What: Help Overlay Component. Why: This tab needs the same help-mode badge overlay every other tab exposes. How: This is rendered once, driven by helOpeBoo and DAT_HEL_ARR.
 import { IcoSvgCom    } from '../../ui/icon.tsx';                   // What: Icon SVG Component. Why: Nearly every button and row in this tab needs a recognizable glyph. How: This is rendered throughout TabDatCom.
@@ -1403,17 +1404,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 						allCouNum={ allPicArr.filter( ( picCurObj ) => !picCurObj.hidden ).length } // What: All Count Number. Why: The "All" pill needs its own live total. How: This counts every non-hidden picker.
 						allSelBoo={ filGroStr === 'all' }
-						entIteArr={ exiGroArr.map( ( groCurStr ) => ( { // What: Group Entry Map. Why: One pill is needed per existing group. How: This maps exiGroArr to one entry each, keyed by its own name.
-
-
-							cliFun : () => setFilGroStr( groCurStr ),                                                                // What: Click Function. Why: Clicking a pill narrows the list to just that group. How: This sets filGroStr to groCurStr.
-							couNum : allPicArr.filter( ( picCurObj ) => picCurObj.group === groCurStr && !picCurObj.hidden ).length, // What: Count Number. Why: Every group pill needs its own live count. How: This counts every non-hidden picker whose own group matches groCurStr.
-							keyStr : groCurStr,                                                                                      // What: Key String. Why: React needs a stable key per pill. How: This is the group name.
-							namStr : groCurStr,                                                                                      // What: Name String. Why: Every group pill needs its own visible label. How: This is the group name.
-							selBoo : filGroStr === groCurStr                                                                         // What: Selected Boolean. Why: The active pill is highlighted. How: This checks filGroStr against the group.
-
-
-						} ) ) }
+						entIteArr={ groEntFun( exiGroArr, filGroStr, allPicArr, setFilGroStr ) } // What: Group Entry Array. Why: One pill is needed per existing group. How: This builds one entry per exiGroArr group through the shared groEntFun, counting and selecting against this tab's own group filter.
 						isaDisBoo={ disGroBoo }
 						labTexStr='Group'
 						stiSelBoo // What: Still Selected Boolean. Why: This rail's chosen pill takes no hover look, per the user's decision of 2026-12-07. How: This passes the true flag, which marks the rail still.

@@ -5,6 +5,9 @@
 
 import cssModObj from './filter-rail.module.css'; // What: CSS Module Object. Why: This file's elements are styled from their own module. How: This maps each class name in filter-rail.module.css to its hashed module class.
 
+
+import type { PicRcdTyp } from '../core/data-model.ts'; // What: Picker Record Type. Why: The group entries count the pickers in each group. How: This types groEntFun's picker list.
+
 // #endregion Imports
 
 
@@ -20,6 +23,8 @@ import cssModObj from './filter-rail.module.css'; // What: CSS Module Object. Wh
  * does when chosen.
  *
  * Sections:
+ *  - Types
+ *  - Helpers
  *  - Components
  *  - Exports
  *
@@ -29,9 +34,68 @@ import cssModObj from './filter-rail.module.css'; // What: CSS Module Object. Wh
 
 
 
-// #region Components
+// #region Types
 
 type FacProTyp = { allCouNum : number, allSelBoo : boolean, ariLabStr : string, 'data-element-name-hook' : string, entIteArr : { cliFun : () => void, couNum : number, keyStr : string, livBoo? : boolean, namStr : string, selBoo : boolean }[], isaDisBoo? : boolean, labTexStr : string, onAllPilFun : () => void, ref : React.Ref< HTMLDivElement >, stiSelBoo? : boolean }; // What: Filter-Rail-Component Props Type. Why: A rail names itself, counts and marks its "All" pill and each choice, can be disabled, can keep its chosen pill still, and hands each pill its own action. How: This types FilRaiCom's props, named Fac since Frc already belongs to FilRowCom.
+
+// #endregion Types
+
+
+
+// #region Helpers
+
+// #region groEntFun
+
+/**
+ * groEntFun = Group Entry Function
+ *
+ * @summary
+ * Builds the group rail's entries for a tab: one per group, in the order
+ * given, each counting that group's non-hidden pickers, marked selected when
+ * it is the chosen group, and narrowing the tab to its group when clicked.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param exiGroArr - Existing Group Array: The group names to offer.
+ * @param filGroStr - Filter Group String: The chosen group, or 'all'.
+ * @param picLisArr - Picker List Array: Every picker the counts read.
+ * @param setFilFun - Set Filter Function: The setter of the tab's group
+ *                    filter.
+ *
+ * @returns One entry per group for FilRaiCom's entIteArr.
+ *
+ * @example
+ * ```ts
+ * groEntFun(exiGroArr, filGroStr, picLisArr, setFilFun) // => entries
+ * ```
+ *
+*/
+
+function groEntFun ( exiGroArr : string[], filGroStr : string, picLisArr : PicRcdTyp[], setFilFun : ( filStr : string ) => void ) : FacProTyp[ 'entIteArr' ] {
+
+
+	return exiGroArr.map( ( groCurStr ) => ( { // What: Group Entry Map. Why: One pill is needed per existing group. How: This maps exiGroArr to one entry each, keyed by its own name.
+
+
+		cliFun : () => setFilFun( groCurStr ),                                                                   // What: Click Function. Why: Clicking a pill narrows the list to just that group. How: This sets the group filter to groCurStr.
+		couNum : picLisArr.filter( ( picCurObj ) => picCurObj.group === groCurStr && !picCurObj.hidden ).length, // What: Count Number. Why: Every group pill needs its own live count. How: This counts every non-hidden picker whose own group matches groCurStr.
+		keyStr : groCurStr,                                                                                      // What: Key String. Why: React needs a stable key per pill. How: This is the group name.
+		namStr : groCurStr,                                                                                      // What: Name String. Why: Every group pill needs its own visible label. How: This is the group name.
+		selBoo : filGroStr === groCurStr                                                                         // What: Selected Boolean. Why: The active pill is highlighted. How: This checks the group filter against the group.
+
+
+	} ) );
+
+
+}
+
+// #endregion groEntFun
+
+// #endregion Helpers
+
+
+
+// #region Components
 
 // #region FilRaiCom
 
@@ -183,7 +247,7 @@ function FilRaiCom ( { allCouNum, allSelBoo, ariLabStr, 'data-element-name-hook'
 
 // #region Exports
 
-export { FilRaiCom }; // What: Named Export. Why: The filter rail is one shared component. How: This exports FilRaiCom by name.
+export { FilRaiCom, groEntFun }; // What: Named Exports. Why: The filter rail is one shared component, and the group entries are built the same way on every tab. How: This exports FilRaiCom and groEntFun by name.
 
 // #endregion Exports
 

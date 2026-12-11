@@ -15,6 +15,7 @@ import { DAY_MIL_NUM  } from '../../utils/date.ts';           // What: Day Milli
 import { exiGroFun    } from '../../state/filter-values.ts';  // What: Existing Group Function. Why: The group filter pills and chips need the groups in use. How: This is called inside a memo.
 import { exiModFun    } from '../../state/filter-values.ts';  // What: Existing Mode Function. Why: The Type filter pills need the modes in use. How: This is called inside a memo.
 import { FilRaiCom    } from '../../ui/filter-rail.tsx';      // What: Filter Rail Component. Why: The Group and Type filter rows share one labeled pill rail. How: This is rendered once for each of those rows, fed its own entries and actions.
+import { groEntFun    } from '../../ui/filter-rail.tsx';      // What: Group Entry Function. Why: The Group filter row's pills are built the same way on every tab. How: This is called with the group list, the chosen group, the pickers, and the group filter's setter.
 import { HelButCom    } from '../../help/button.tsx';         // What: Help Button Component. Why: This page needs its own header toggle for entering and leaving help mode. How: This is rendered in the header, flipping helModBoo on click.
 import { HelOveCom    } from '../../help/mode.tsx';           // What: Help Overlay Component. Why: Help mode needs a dimmed overlay with per-element tooltips layered above the real page. How: This is rendered while helModBoo is true, fed STA_HEL_ARR as its copy source.
 import { hidHisFun    } from '../../state/sample-history.ts'; // What: Hide History Function. Why: The real hidden sample pickers borrowed for help mode must be re-hidden once help mode ends. How: This is called whenever helModBoo turns false, and again on unmount.
@@ -3137,17 +3138,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 							allCouNum={ picLisArr.filter( ( picCurObj ) => !picCurObj.hidden ).length } // What: All Count Number. Why: The "All" pill needs its own total picker count. How: This counts every non-hidden picker regardless of group.
 							allSelBoo={ staGroStr === 'all' }
-							entIteArr={ exiGroArr.map( ( groCurStr ) => ( { // What: Group Entry Map. Why: Every distinct group needs its own selectable pill. How: This maps exiGroArr to one entry per group name.
-
-
-								cliFun : () => setStaGroStr( groCurStr ),                                                                // What: Click Function. Why: The user needs a way to narrow the Show row down to just this one group. How: This sets staGroStr to this pill's own group name.
-								couNum : picLisArr.filter( ( picCurObj ) => picCurObj.group === groCurStr && !picCurObj.hidden ).length, // What: Count Number. Why: This pill needs its own picker count for this specific group. How: This counts every non-hidden picker whose own group matches groCurStr.
-								keyStr : groCurStr,                                                                                      // What: Key String. Why: Each pill needs a stable React key. How: This is the group name.
-								namStr : groCurStr,                                                                                      // What: Name String. Why: The pill shows its own group name. How: This is the group name.
-								selBoo : staGroStr === groCurStr                                                                         // What: Selected Boolean. Why: The active Group pill is highlighted. How: This compares staGroStr against the group.
-
-
-							} ) ) }
+							entIteArr={ groEntFun( exiGroArr, staGroStr, picLisArr, setStaGroStr ) } // What: Group Entry Array. Why: Every distinct group needs its own selectable pill. How: This builds one entry per exiGroArr group through the shared groEntFun, counting and selecting against this tab's own group filter.
 							labTexStr='Group'
 							stiSelBoo // What: Still Selected Boolean. Why: This rail's chosen pill takes no hover look, per the user's decision of 2026-12-07. How: This passes the true flag, which marks the rail still.
 
