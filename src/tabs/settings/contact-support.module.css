@@ -229,6 +229,18 @@
 
 }
 
+/* #endregion supFieLab */
+
+
+
+/* #region supFieDiv */
+
+/* What: Support Field Div Pointer. Why: The message field's wrapper stacks its label above its input the way the subject field's label does. How: Its rule is shared with the support field label and sits in the supFieLab region. */
+
+/* What: Support Label Label Pointer. Why: The message label reads as the same small caption as the subject's and the diagnostics' labels. How: Its rule is shared with the support label span and sits in the supFieLab region. */
+
+/* What: Support Message Textarea Pointer. Why: The message field looks like the subject field, with its border fade on focus. How: Its base, placeholder, focus, and reduced motion rules are shared with the support subject input and sit in the supFieLab region, and the rule below only sizes it here. */
+
 .supMesTex { /* What: Support Message Textarea. Why: A message can run several lines, so its field needs room and should grow only downward. How: This sets a minimum height, a relaxed line height, and vertical-only resizing. */
 
 
@@ -241,7 +253,7 @@
 
 }
 
-/* #endregion supFieLab */
+/* #endregion supFieDiv */
 
 
 
@@ -269,6 +281,8 @@
 
 
 }
+
+/* What: Support Label Span Pointer. Why: Each diagnostic's label reads as the same small caption as the subject field's. How: Its rule is shared with the support label label and sits in the supFieLab region. */
 
 .diaValSpa { /* What: Diagnostic Value Span. Why: A read-only value should look informational rather than like something to type into. How: This sets it as plain body text. */
 

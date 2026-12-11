@@ -331,16 +331,6 @@
 
 
 }
-.forFieFie { /* What: Form Field Fieldset. Why: The mode radio is a real fieldset for its group name, stripped of the browser's frame. How: This clears its border, margin, and padding and lets it shrink. */
-
-
-	border    : 0;
-	margin    : 0;
-	min-width : 0;
-	padding   : 0;
-
-
-}
 .forFieDiv--daily { /* What: Form Field Div Daily. Why: The toggle and its schedule sit closer together than other fields' pieces. How: This tightens the gap. */
 
 
@@ -357,15 +347,6 @@
 	font-size      : var( --fon-siz-p01 ); /* Font Size Base Plus 1 ~= 14.572px */
 	font-weight    : 500;
 	letter-spacing : -0.01em;
-
-
-}
-.forLabLeg { /* What: Form Label Legend. Why: The fieldset's legend reads like any other field label. How: This clears the legend's own padding and float. */
-
-
-	float   : none;
-	padding : 0;
-	width   : 100%;
 
 
 }
@@ -560,6 +541,37 @@
 
 
 
+/* #region forFieFie */
+
+/* What: Form Field Fieldset Pointer. Why: The mode fieldset stacks its legend, help, and options the way every other field stacks its label, help, and control. How: Its base rule is shared with the form field div and sits in the forFieDiv region, and the rule below only clears its frame here. */
+
+.forFieFie { /* What: Form Field Fieldset. Why: The mode radio is a real fieldset for its group name, stripped of the browser's frame. How: This clears its border, margin, and padding and lets it shrink. */
+
+
+	border    : 0;
+	margin    : 0;
+	min-width : 0;
+	padding   : 0;
+
+
+}
+
+/* What: Form Label Legend Pointer. Why: The mode fieldset's legend reads like any other field label. How: Its base rule is shared with the form label label and span and sits in the forFieDiv region, and the rule below only clears its float here. */
+
+.forLabLeg { /* What: Form Label Legend. Why: The fieldset's legend reads like any other field label. How: This clears the legend's own padding and float. */
+
+
+	float   : none;
+	padding : 0;
+	width   : 100%;
+
+
+}
+
+/* What: Form Help Paragraph Pointer. Why: The mode fieldset's help line reads like every other field's. How: Its rule sits in the forFieDiv region. */
+
+
+
 /* #region modRadDiv */
 
 .modRadDiv { /* What: Mode Radio Div. Why: The pick modes stack as bordered option cards. How: This stacks them in a tight column. */
@@ -738,6 +750,8 @@
 /* #endregion modOptLab */
 
 /* #endregion modRadDiv */
+
+/* #endregion forFieFie */
 
 
 
@@ -1790,6 +1804,18 @@
 /* #endregion iteAddDiv */
 
 /* #endregion itePooDiv */
+
+
+
+/* #region iteFooDiv */
+
+/* What: Items Footer Div Pointer. Why: The Items step ends with the same note and actions below a divider as the Details step. How: Its base rule is shared with the details footer div and sits in the detFooDiv region, along with its adjacent-sibling rule after the item pool div. */
+
+/* What: Footer Note Div Pointer. Why: The Items footer's note takes the same quiet mono type and spare room as the Details footer's. How: Its rule sits in the detFooDiv region. */
+
+/* What: Form Actions Div Pointer. Why: The Items footer's buttons stay together at their natural size like the Details footer's. How: Its rule sits in the detFooDiv region. */
+
+/* #endregion iteFooDiv */
 
 /* #endregion steFadDiv */
 

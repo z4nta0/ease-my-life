@@ -350,7 +350,21 @@
 
 }
 
+/* What: Stage Label Div Pointer. Why: The sent stage's caption reads as the same quiet label as the idle stage's. How: Its rule sits in the staIdlDiv region. */
+
 /* #endregion staSenDiv */
+
+
+
+/* #region staEmpDiv */
+
+/* What: Stage Empty Div Pointer. Why: The empty stage stacks its figure and label the way the idle stage does. How: Its rule is shared with the stage idle div and sits in the staIdlDiv region. */
+
+/* What: Stage Number Div Pointer. Why: The empty stage's dash is the same headline figure as the idle stage's count. How: Its rule sits in the staIdlDiv region. */
+
+/* What: Stage Label Div Pointer. Why: The empty stage's explanation reads as the same quiet label as the idle stage's. How: Its rule sits in the staIdlDiv region. */
+
+/* #endregion staEmpDiv */
 
 /* #endregion picStaDiv */
 
@@ -370,7 +384,7 @@
 }
 
 
-/* #region picDonBut */
+/* #region picSenBut */
 
 .picActDiv .picDonBut,
 .picActDiv .picSenBut,
@@ -546,7 +560,14 @@
 
 }
 
-/* #endregion picDonBut */
+/* #endregion picSenBut */
+
+
+/* What: Picker Re-Roll Button Pointer. Why: The "Re-Roll" button rises in with the same entrance, tour-disabled look, and exit as the "Send to Today" button. How: Its rules are shared with the picker send button and sit in the picSenBut region. */
+
+/* What: Picker Done Button Pointer. Why: The "Done" button rises in with the same entrance, tour-disabled look, and exit as the "Send to Today" button. How: Its rules are shared with the picker send button and sit in the picSenBut region. */
+
+/* What: Picker Pick One Button Pointer. Why: The "Pick One" button rises in with the same entrance and tour-disabled look as the "Send to Today" button. How: Its rules are shared with the picker send button and sit in the picSenBut region. */
 
 /* #endregion picActDiv */
 

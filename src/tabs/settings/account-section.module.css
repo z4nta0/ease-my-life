@@ -292,6 +292,8 @@
 
 
 
+/* #region accErrPar */
+
 .accErrPar { /* What: Account Error Paragraph. Why: A failed sign-in or sync explains itself under the card. How: This sets the alert region in small red text, with room above it only when it holds a message. */
 
 
@@ -330,6 +332,9 @@
 
 
 }
+
+/* #endregion accErrPar */
+
 
 .accStaPar { /* What: Account Status Paragraph. Why: The status region must stay in the accessibility tree without showing, since the section already shows each result. How: This clips it to one invisible pixel. */
 
