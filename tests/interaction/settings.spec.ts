@@ -7,13 +7,13 @@ import { expect      } from '@playwright/test';      // What: Expect. Why: Flows
 import { opeFixFun   } from '../support/app.ts';     // What: Open Fixture Function. Why: Each flow starts from real data. How: This opens the backup on a fixed day.
 import { rcdAniFun   } from '../support/watch.ts';   // What: Record Animations Function. Why: Flows confirm their animations played. How: This starts recording.
 import { reaStaFun   } from '../support/storage.ts'; // What: Read State Function. Why: Flows compare saved state before and after. How: This reads it.
+import { regErrFun   } from '../support/watch.ts';   // What: Register Errors Function. Why: A flow fails on any page error. How: This registers the check and starts each test's watcher.
 import { seeAniFun   } from '../support/watch.ts';   // What: Seen Animation Function. Why: Flows confirm their animations played. How: This checks the record.
 import { selTabFun   } from '../support/app.ts';     // What: Select Tab Function. Why: Every flow runs on the Settings tab. How: This switches to it.
 import { subHolFun   } from '../support/app.ts';     // What: Submit Holiday Function. Why: A custom holiday is added through the Settings form. How: This names, dates, and adds it.
 import { test        } from '@playwright/test';      // What: Test. Why: Each flow is its own test. How: This declares them.
 import { TIP_URL_STR } from '../support/app.ts';     // What: Tip URL String. Why: The tip button must open the test server's placeholder tip page. How: The new tab's address is checked against it.
 import { waiStaFun   } from '../support/storage.ts'; // What: Wait State Function. Why: Saves land a moment after each action. How: This waits for them.
-import { watErrFun   } from '../support/watch.ts';   // What: Watch Errors Function. Why: A flow fails on any page error. How: This collects them.
 
 // #endregion Imports
 
@@ -28,30 +28,20 @@ import { watErrFun   } from '../support/watch.ts';   // What: Watch Errors Funct
  * checks the saved state in IndexedDB, and every flow fails on any page or
  * console error.
  *
- * Sections:
- *  - Module State
- *  - Module Init
- *
  * @author z4nta0 <https://github.com/z4nta0>
  *
 */
 
 
 
-// #region Module State
-
-let errMesArr : string[] = []; // What: Error Message Array. Why: Each test's page errors are checked when it ends. How: This holds the current test's list.
-
-// #endregion Module State
+const staErrFun = regErrFun(); // What: Start Errors Function. Why: Each test's page errors are checked when it ends, so every flow starts the watch the same way. How: This registers the after-each check and hands back the function that starts each test's watcher.
 
 
-
-// #region Module Init
 
 test.beforeEach( async ( { page : curPagObj } ) => { // What: Setup Hook. Why: Every flow starts on the Settings tab with errors watched. How: This starts the watcher, opens the backup, and switches tabs.
 
 
-	errMesArr = watErrFun( curPagObj ); // What: Error Watch Call. Why: Errors are collected from the start. How: This attaches the watcher.
+	staErrFun( curPagObj ); // What: Error Watch Call. Why: Errors are collected from the start. How: This attaches the watcher.
 
 
 	await opeFixFun( curPagObj ); // What: App Open Call. Why: Flows start on the fixed day. How: This opens the backup.
@@ -61,8 +51,6 @@ test.beforeEach( async ( { page : curPagObj } ) => { // What: Setup Hook. Why: E
 
 } );
 
-
-test.afterEach( () => { expect( errMesArr, errMesArr.join( '\n' ) ).toEqual( [] ); } ); // What: Error Check Hook. Why: A flow that logged an error failed even if it finished. How: This expects no errors.
 
 
 test( 'a theme choice saves and fades the page', async ( { page : curPagObj } ) => { // What: Theme Test. Why: Themes must save and cross-fade. How: This picks an unchosen light theme, waits for it to save, and checks the page fade.
@@ -349,7 +337,5 @@ test( 'cancelling a reset keeps the data', async ( { page : curPagObj } ) => { /
 
 
 } );
-
-// #endregion Module Init
 
 

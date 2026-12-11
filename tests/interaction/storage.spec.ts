@@ -6,11 +6,11 @@
 import { expect    } from '@playwright/test';      // What: Expect. Why: Every flow asserts what survived. How: This makes the assertions.
 import { opeFixFun } from '../support/app.ts';     // What: Open Fixture Function. Why: Each flow starts from real data. How: This opens the backup on a fixed day.
 import { reaStaFun } from '../support/storage.ts'; // What: Read State Function. Why: Flows check what IndexedDB holds. How: This reads it.
+import { regErrFun } from '../support/watch.ts';   // What: Register Errors Function. Why: A flow fails on any page error. How: This registers the check and starts each test's watcher.
 import { selTabFun } from '../support/app.ts';     // What: Select Tab Function. Why: Holidays are added on the Settings tab. How: This switches to it.
 import { subHolFun } from '../support/app.ts';     // What: Submit Holiday Function. Why: A custom holiday is added through the Settings form. How: This names, dates, and adds it.
 import { test      } from '@playwright/test';      // What: Test. Why: Each flow is its own test. How: This declares them.
 import { waiStaFun } from '../support/storage.ts'; // What: Wait State Function. Why: The recovered state lands in IndexedDB a moment after boot. How: This waits for it.
-import { watErrFun } from '../support/watch.ts';   // What: Watch Errors Function. Why: A flow fails on any page error. How: This collects them.
 
 
 import type { Page } from '@playwright/test'; // What: Page. Why: The helpers drive one page. How: This types their page parameter.
@@ -35,7 +35,6 @@ import type { Page } from '@playwright/test'; // What: Page. Why: The helpers dr
  *
  * Sections:
  *  - Constants
- *  - Module State
  *  - Helpers
  *  - Module Init
  *
@@ -51,14 +50,6 @@ const IDB_MOD_STR = 'emlTesIdbMod';  // What: IndexedDB Mode String. Why: The in
 const MIR_KEY_STR = 'easemylife.v2'; // What: Mirror Key String. Why: A fallback session saves only to the localStorage mirror. How: This is the key the app writes it under.
 
 // #endregion Constants
-
-
-
-// #region Module State
-
-let errMesArr : string[] = []; // What: Error Message Array. Why: Each test's page errors are checked when it ends. How: This holds the current test's list.
-
-// #endregion Module State
 
 
 
@@ -225,6 +216,10 @@ const cheSurFun = async ( curPagObj : Page, holNamStr : string, logCouNum : numb
 
 // #region Module Init
 
+const staErrFun = regErrFun(); // What: Start Errors Function. Why: Each test's page errors are checked when it ends, so every flow starts the watch the same way. How: This registers the after-each check and hands back the function that starts each test's watcher.
+
+
+
 test.beforeEach( async ( { page : curPagObj } ) => { // What: Setup Hook. Why: Every flow can fake an IndexedDB fault and starts on real data. How: This installs the fault script, starts the watcher, and opens the backup.
 
 
@@ -334,7 +329,7 @@ test.beforeEach( async ( { page : curPagObj } ) => { // What: Setup Hook. Why: E
 
 
 
-	errMesArr = watErrFun( curPagObj ); // What: Error Watch Call. Why: Errors are collected from the start. How: This attaches the watcher.
+	staErrFun( curPagObj ); // What: Error Watch Call. Why: Errors are collected from the start. How: This attaches the watcher.
 
 
 	await opeFixFun( curPagObj ); // What: App Open Call. Why: Flows start on the fixed day. How: This opens the backup.
@@ -342,8 +337,6 @@ test.beforeEach( async ( { page : curPagObj } ) => { // What: Setup Hook. Why: E
 
 } );
 
-
-test.afterEach( () => { expect( errMesArr, errMesArr.join( '\n' ) ).toEqual( [] ); } ); // What: Error Check Hook. Why: A flow that logged an error failed even if it finished. How: This expects no errors.
 
 
 test( 'a holiday added while IndexedDB hangs survives the next launches', async ( { page : curPagObj } ) => { // What: Hung Boot Test. Why: A session that ran on localStorage must not lose its changes. How: This adds a holiday in a hung launch, relaunches normally, and checks the holiday and the pick log survive.

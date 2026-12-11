@@ -3,9 +3,10 @@
 
 // #region Imports
 
-import { addIteFun } from '../support/app.ts';    // What: Add Items Function. Why: A new picker and a draft each need two items. How: This adds them through the rows.
+import { addIteFun } from '../support/app.ts';    // What: Add Items Function. Why: The draft picker needs two items. How: This adds them through the draft's rows.
 import { addRemFun } from '../support/app.ts';    // What: Add Reminder Function. Why: The reminder results need a reminder added through the real form. How: This opens the quick-add form, types the name, and saves it.
 import { conDelFun } from '../support/app.ts';    // What: Confirm Delete Function. Why: Each delete is confirmed from the keyboard through the footer's button and the confirm's own. How: This focuses and presses each in turn.
+import { crePicFun } from '../support/app.ts';    // What: Create Picker Function. Why: The announced picker is made through the form. How: This fills it and creates the picker.
 import { expect    } from '@playwright/test';     // What: Expect. Why: Each check passes only when the result is announced and focus lands where it should. How: This asserts on what each check reads.
 import { opeCarFun } from '../support/app.ts';    // What: Open Card Function. Why: A closed Data card hides the rows each result needs. How: This opens the card's header when it reads closed.
 import { opeDisFun } from '../support/app.ts';    // What: Open Disclosure Function. Why: A closed Data section hides the rows each result needs. How: This presses the button when it reads closed.
@@ -210,21 +211,7 @@ test( 'a created picker is announced and focus moves to its heading', async ( { 
 
 
 
-	// #region Picker Create Steps
-
-	await curPagObj.locator( '[data-element-name-hook~="picAddBut"]' ).click(); // What: Form Open Call. Why: New pickers start from "Add New Picker". How: This opens the form.
-
-	await curPagObj.locator( '#picNamInp' ).fill( 'Announced Picker' ); // What: Name Fill Call. Why: A picker needs a name. How: This types one.
-
-	await curPagObj.locator( '[data-element-name-hook~="forGroDiv"] button' ).first().click();                 // What: Group Choice Call. Why: A picker needs a group. How: This picks the first existing group.
-	await curPagObj.locator( '[data-element-name-hook~="modOptLab"][data-mode-option-key="random"]' ).click(); // What: Mode Choice Call. Why: A picker needs a mode. How: This picks "Truly Random".
-	await curPagObj.locator( '[data-element-name-hook~="forNexBut"]' ).click();                                // What: Next Click Call. Why: Items come on the second step. How: This moves on.
-
-	await addIteFun( curPagObj, curPagObj, 'iteAddBut', [ 'Announced Item A', 'Announced Item B' ] ); // What: Item Add Call. Why: A new picker needs two items. How: This adds each in turn through the form's rows.
-
-	await curPagObj.locator( '[data-element-name-hook~="forCreBut"]' ).click(); // What: Create Click Call. Why: "Create Picker" saves the picker. How: This clicks it.
-
-	// #endregion Picker Create Steps
+	await crePicFun( curPagObj, 'Announced Picker', [ 'Announced Item A', 'Announced Item B' ] ); // What: Picker Create Call. Why: A created picker is what gets announced. How: This fills the form, adds two items, and creates it.
 
 
 

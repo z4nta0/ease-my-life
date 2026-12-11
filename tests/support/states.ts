@@ -3,13 +3,14 @@
 
 // #region Imports
 
-import { insClcFun } from './clock.ts'; // What: Install Clock Function. Why: A fresh install still opens on the suites' fixed day. How: This installs the fake clock.
-import { opeCarFun } from './app.ts';   // What: Open Card Function. Why: A closed Data card hides what a state opens. How: This opens the card's header when it reads closed.
-import { opeDisFun } from './app.ts';   // What: Open Disclosure Function. Why: A closed Data section hides what a state opens. How: This presses the button when it reads closed.
-import { opeFixFun } from './app.ts';   // What: Open Fixture Function. Why: Most states run on real data. How: This loads the backup on its fixed day.
-import { opeSecFun } from './app.ts';   // What: Open Section Function. Why: A closed section hides what a check needs. How: This opens the card's section by its label when it reads closed.
-import { selTabFun } from './app.ts';   // What: Select Tab Function. Why: Each state opens one tab. How: This switches to it through the navigation.
-import { senFilFun } from './app.ts';   // What: Send Filled Function. Why: The support form's result states need a send with the server's answer faked. How: This fills the open form, fakes the answer, and presses "Send".
+import { FIX_DAY_STR } from './app.ts';   // What: Fixture Day String. Why: A fresh install still opens on the suites' fixed day. How: This is that Chicago date.
+import { insClcFun   } from './clock.ts'; // What: Install Clock Function. Why: A fresh install still opens on the suites' fixed day. How: This installs the fake clock.
+import { opeCarFun   } from './app.ts';   // What: Open Card Function. Why: A closed Data card hides what a state opens. How: This opens the card's header when it reads closed.
+import { opeDisFun   } from './app.ts';   // What: Open Disclosure Function. Why: A closed Data section hides what a state opens. How: This presses the button when it reads closed.
+import { opeFixFun   } from './app.ts';   // What: Open Fixture Function. Why: Most states run on real data. How: This loads the backup on its fixed day.
+import { opeSecFun   } from './app.ts';   // What: Open Section Function. Why: A closed section hides what a check needs. How: This opens the card's section by its label when it reads closed.
+import { selTabFun   } from './app.ts';   // What: Select Tab Function. Why: Each state opens one tab. How: This switches to it through the navigation.
+import { senFilFun   } from './app.ts';   // What: Send Filled Function. Why: The support form's result states need a send with the server's answer faked. How: This fills the open form, fakes the answer, and presses "Send".
 
 
 import type { Page } from '@playwright/test'; // What: Page. Why: Opening a state drives a Playwright page. How: This types opeStaFun's page parameter.
@@ -898,7 +899,7 @@ async function opeStaFun ( curPagObj : Page, staRcdObj : StaRcdTyp ) : Promise< 
 	else { // What: Fresh Install Branch. Why: The welcome modal only shows on an empty install. How: This installs the clock and loads the app with nothing saved.
 
 
-		await insClcFun( curPagObj, '2026-10-05', 10 ); // What: Clock Install Call. Why: A fresh install should still open on the suites' fixed day. How: This installs the fake clock there.
+		await insClcFun( curPagObj, FIX_DAY_STR, 10 ); // What: Clock Install Call. Why: A fresh install should still open on the suites' fixed day. How: This installs the fake clock there.
 
 		await curPagObj.goto( '/' ); // What: App Load Call. Why: The empty install boots the app. How: This opens the app's root.
 

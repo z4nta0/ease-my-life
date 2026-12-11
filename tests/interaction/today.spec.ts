@@ -7,17 +7,18 @@ import { addRemFun   } from '../support/app.ts';     // What: Add Reminder Funct
 import { donCouFun   } from '../support/today.ts';   // What: Done Count Function. Why: Check-offs are recognized by the done count. How: This counts done entries.
 import { ENT_CAR_STR } from '../support/today.ts';   // What: Entry Card String. Why: Most flows act on a real entry card. How: This selects them, leaving out reminders and tutorials.
 import { expect      } from '@playwright/test';      // What: Expect. Why: Every flow asserts what it changed. How: This makes the assertions.
+import { FIX_DAY_STR } from '../support/app.ts';     // What: Fixture Day String. Why: The refill flow reopens the day it started on. How: This is that Chicago date.
 import { opeDayFun   } from '../support/app.ts';     // What: Open Day Function. Why: The refill flow reopens the day on a staged state. How: This loads the app on the fixed day.
 import { opeFixFun   } from '../support/app.ts';     // What: Open Fixture Function. Why: Each flow starts from real data. How: This opens the backup on a fixed day.
 import { rcdAniFun   } from '../support/watch.ts';   // What: Record Animations Function. Why: Flows confirm their animations played. How: This starts recording.
 import { reaStaFun   } from '../support/storage.ts'; // What: Read State Function. Why: Flows compare saved state before and after. How: This reads it.
+import { regErrFun   } from '../support/watch.ts';   // What: Register Errors Function. Why: A flow fails on any page error. How: This registers the check and starts each test's watcher.
 import { REM_CAR_STR } from '../support/today.ts';   // What: Reminder Card String. Why: The reminder flows act on a real reminder card. How: This selects them, leaving out tutorials.
 import { seeAniFun   } from '../support/watch.ts';   // What: Seen Animation Function. Why: Flows confirm their animations played. How: This checks the record.
 import { selTabFun   } from '../support/app.ts';     // What: Select Tab Function. Why: The streak test pushes an item from the Pickers tab. How: This switches tabs.
 import { test        } from '@playwright/test';      // What: Test. Why: Each flow is its own test. How: This declares them.
 import { uniCarFun   } from '../support/today.ts';   // What: Unique Card Function. Why: Re-roll and skip need a card tied to a known entry. How: This finds an unchecked, uniquely named pick card.
 import { waiStaFun   } from '../support/storage.ts'; // What: Wait State Function. Why: Saves land a moment after each action. How: This waits for them.
-import { watErrFun   } from '../support/watch.ts';   // What: Watch Errors Function. Why: A flow fails on any page error. How: This collects them.
 import { wriStaFun   } from '../support/storage.ts'; // What: Write State Function. Why: The refill flow stages an item about to run out. How: This saves the staged state.
 
 
@@ -40,7 +41,6 @@ import type { StaAppTyp } from '../../src/core/data-model.ts'; // What: State Ap
  *
  * Sections:
  *  - Constants
- *  - Module State
  *  - Helpers
  *  - Module Init
  *
@@ -56,14 +56,6 @@ const PIC_GRO_STR = '[data-element-name-hook~="todGroSec"]:not([data-element-nam
 const UNC_BUT_STR = '[data-element-name-hook~="carCheBut"][aria-pressed="false"]'; // What: Unchecked Button String. Why: Check-offs click unchecked buttons. How: This selects them.
 
 // #endregion Constants
-
-
-
-// #region Module State
-
-let errMesArr : string[] = []; // What: Error Message Array. Why: Each test's page errors are checked when it ends. How: This holds the current test's list.
-
-// #endregion Module State
 
 
 
@@ -120,10 +112,14 @@ const cheAllFun = async ( curPagObj : Page ) : Promise< void > => { // What: Che
 
 // #region Module Init
 
+const staErrFun = regErrFun(); // What: Start Errors Function. Why: Each test's page errors are checked when it ends, so every flow starts the watch the same way. How: This registers the after-each check and hands back the function that starts each test's watcher.
+
+
+
 test.beforeEach( async ( { page : curPagObj } ) => { // What: Setup Hook. Why: Every flow starts on real data with errors watched. How: This starts the watcher and opens the backup.
 
 
-	errMesArr = watErrFun( curPagObj ); // What: Error Watch Call. Why: Errors are collected from the start. How: This attaches the watcher.
+	staErrFun( curPagObj ); // What: Error Watch Call. Why: Errors are collected from the start. How: This attaches the watcher.
 
 
 	await opeFixFun( curPagObj ); // What: App Open Call. Why: Flows start on the fixed day. How: This opens the backup.
@@ -131,8 +127,6 @@ test.beforeEach( async ( { page : curPagObj } ) => { // What: Setup Hook. Why: E
 
 } );
 
-
-test.afterEach( () => { expect( errMesArr, errMesArr.join( '\n' ) ).toEqual( [] ); } ); // What: Error Check Hook. Why: A flow that logged an error failed even if it finished. How: This expects no errors.
 
 
 test( 'checking a card saves, animates, and undoes', async ( { page : curPagObj } ) => { // What: Check-Off Test. Why: Checking off is the app's core action. How: This checks a card, watches its animations, and unchecks it.
@@ -641,7 +635,7 @@ test( 'refilling an Ease Down item keeps its streak going', async ( { page : cur
 
 	await wriStaFun( curPagObj, staStaObj ); // What: Staged State Write. Why: The flow starts from the item about to run out. How: This saves the staged state.
 
-	await opeDayFun( curPagObj, '2026-10-05' ); // What: Day Reopen Call. Why: The app has to load the staged state. How: This reopens the fixed day.
+	await opeDayFun( curPagObj, FIX_DAY_STR ); // What: Day Reopen Call. Why: The app has to load the staged state. How: This reopens the fixed day.
 
 	// #endregion Staged State Load
 

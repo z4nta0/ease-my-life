@@ -5,9 +5,9 @@
 
 import { expect    } from '@playwright/test';    // What: Expect. Why: Every flow asserts what it shows. How: This makes the assertions.
 import { opeFixFun } from '../support/app.ts';   // What: Open Fixture Function. Why: Stats needs real history to show. How: This opens the backup on a fixed day.
+import { regErrFun } from '../support/watch.ts'; // What: Register Errors Function. Why: A flow fails on any page error. How: This registers the check and starts each test's watcher.
 import { selTabFun } from '../support/app.ts';   // What: Select Tab Function. Why: Every flow runs on the Stats tab. How: This switches to it.
 import { test      } from '@playwright/test';    // What: Test. Why: Each flow is its own test. How: This declares them.
-import { watErrFun } from '../support/watch.ts'; // What: Watch Errors Function. Why: A flow fails on any page error. How: This collects them.
 
 // #endregion Imports
 
@@ -22,30 +22,20 @@ import { watErrFun } from '../support/watch.ts'; // What: Watch Errors Function.
  * themselves are checked against the logs by the simulation; this suite checks
  * the controls. Every flow fails on any page or console error.
  *
- * Sections:
- *  - Module State
- *  - Module Init
- *
  * @author z4nta0 <https://github.com/z4nta0>
  *
 */
 
 
 
-// #region Module State
-
-let errMesArr : string[] = []; // What: Error Message Array. Why: Each test's page errors are checked when it ends. How: This holds the current test's list.
-
-// #endregion Module State
+const staErrFun = regErrFun(); // What: Start Errors Function. Why: Each test's page errors are checked when it ends, so every flow starts the watch the same way. How: This registers the after-each check and hands back the function that starts each test's watcher.
 
 
-
-// #region Module Init
 
 test.beforeEach( async ( { page : curPagObj } ) => { // What: Setup Hook. Why: Every flow starts on the Stats tab with errors watched. How: This starts the watcher, opens the backup, and switches tabs.
 
 
-	errMesArr = watErrFun( curPagObj ); // What: Error Watch Call. Why: Errors are collected from the start. How: This attaches the watcher.
+	staErrFun( curPagObj ); // What: Error Watch Call. Why: Errors are collected from the start. How: This attaches the watcher.
 
 
 	await opeFixFun( curPagObj ); // What: App Open Call. Why: Flows start on the fixed day. How: This opens the backup.
@@ -55,8 +45,6 @@ test.beforeEach( async ( { page : curPagObj } ) => { // What: Setup Hook. Why: E
 
 } );
 
-
-test.afterEach( () => { expect( errMesArr, errMesArr.join( '\n' ) ).toEqual( [] ); } ); // What: Error Check Hook. Why: A flow that logged an error failed even if it finished. How: This expects no errors.
 
 
 test( 'every scope and range shows its cards', async ( { page : curPagObj } ) => { // What: Scope And Range Test. Why: Every combination of controls must render. How: This walks each scope and range, checking each is selected and shows its headline cards.
@@ -165,7 +153,5 @@ test( 'a rail scrolls sideways with the mouse wheel', async ( { page : curPagObj
 
 
 } );
-
-// #endregion Module Init
 
 

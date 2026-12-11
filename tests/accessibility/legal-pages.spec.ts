@@ -14,6 +14,7 @@ import { LEG_PAT_ARR } from '../support/states.ts';        // What: Legal Path A
 import { namProFun   } from '../support/scripted.ts';      // What: Name Problems Function. Why: Every link must be announced by a clean name, a new tab link's note included. How: This reads the accessibility tree and returns every badly named link or button.
 import { opeLegFun   } from '../support/states.ts';        // What: Open Legal Function. Why: Each check reads a legal page opened and settled. How: This sizes the viewport, opens the page, and waits for it to be still.
 import { REF_WID_NUM } from '../support/accessibility.ts'; // What: Reflow Width Number. Why: WCAG's reflow criterion asks for no sideways scrolling at 320 CSS pixels. How: This is the width the reflow check opens each page at.
+import { SCA_WID_ARR } from '../support/app.ts';           // What: Scan Width Array. Why: Each legal page is scanned at a phone and a desktop width. How: This lists the two viewport widths.
 import { test        } from '@playwright/test';            // What: Test. Why: Each check of each legal page is its own test. How: This declares them.
 import { vioLinFun   } from '../support/accessibility.ts'; // What: Violation Lines Function. Why: A failure should say what broke and where. How: This names each violation with its help text and the elements it found.
 
@@ -33,25 +34,11 @@ import { vioLinFun   } from '../support/accessibility.ts'; // What: Violation Li
  * can't decide is printed as needing review. Every test opens its own page, so
  * they run in parallel.
  *
- * Sections:
- *  - Constants
- *  - Module Init
- *
  * @author z4nta0 <https://github.com/z4nta0>
  *
 */
 
 
-
-// #region Constants
-
-const WID_NUM_ARR = [ 375, 1280 ]; // What: Width Number Array. Why: The pages are scanned at a phone and a desktop width, as the app is. How: This lists the two viewport widths.
-
-// #endregion Constants
-
-
-
-// #region Module Init
 
 test.describe.configure( { mode : 'parallel' } ); // What: Parallel Mode Call. Why: Each test opens its own page, so none waits on another. How: This lets the file's tests run across every worker at once.
 
@@ -59,7 +46,7 @@ test.describe.configure( { mode : 'parallel' } ); // What: Parallel Mode Call. W
 for ( const legPatStr of LEG_PAT_ARR ) { // What: Legal Page Loop. Why: Both pages get the same checks. How: This declares each page's tests.
 
 
-	for ( const vieWidNum of WID_NUM_ARR ) { // What: Width Loop. Why: Each page is scanned, named, and walked at a phone and a desktop width. How: This declares the scan, the names check, and the keyboard walk once per width.
+	for ( const vieWidNum of SCA_WID_ARR ) { // What: Width Loop. Why: Each page is scanned, named, and walked at a phone and a desktop width. How: This declares the scan, the names check, and the keyboard walk once per width.
 
 
 		test( `${ legPatStr } at ${ vieWidNum.toLocaleString( 'en-US' ) }px has no axe violations`, async ( { page : curPagObj }, tesInfObj ) => { // What: Axe Test. Why: The page passes only with zero axe violations. How: This opens the page, scans it, reports anything needing review, and fails on any violation.
@@ -193,7 +180,5 @@ for ( const legPatStr of LEG_PAT_ARR ) { // What: Legal Page Loop. Why: Both pag
 
 
 }
-
-// #endregion Module Init
 
 

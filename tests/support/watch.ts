@@ -3,6 +3,10 @@
 
 // #region Imports
 
+import { expect } from '@playwright/test'; // What: Expect. Why: The registered check asserts the page stayed free of errors. How: This makes the assertion.
+import { test   } from '@playwright/test'; // What: Test. Why: The error check registers as a hook after each test. How: This declares the hook.
+
+
 import type { Page } from '@playwright/test'; // What: Page. Why: Every watcher attaches to a page. How: This types the page parameters.
 
 // #endregion Imports
@@ -176,13 +180,59 @@ const watErrFun = ( curPagObj : Page ) : string[] => { // What: Watch Errors Fun
 
 // #endregion watErrFun
 
+
+
+// #region regErrFun
+
+/**
+ * regErrFun = Register Errors Function
+ *
+ * @summary
+ * Sets a spec up to fail any test that logs a page or console error: it
+ * registers a hook after each test that asserts the errors collected for that
+ * test stayed empty, and returns the function that starts each test's
+ * collection. The spec calls that function from its own beforeEach, with the
+ * test's page, so the watch begins before anything loads. It must be called
+ * once at the top level of a spec file.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param void - This function takes no parameters.
+ *
+ * @returns The function that starts watching a page for the current test.
+ *
+ * @example
+ * ```ts
+ * const staErrFun = regErrFun() // => (curPagObj) => void
+ * ```
+ *
+*/
+
+const regErrFun = () : ( ( curPagObj : Page ) => void ) => { // What: Register Errors Function. Why: Several specs repeat the same error array and after-each check. How: This registers the check and hands back the starter.
+
+
+	let errMesArr : string[] = []; // What: Error Message Array. Why: Each test's page errors are checked when it ends. How: This holds the current test's list.
+
+
+
+	test.afterEach( () => { expect( errMesArr, errMesArr.join( '\n' ) ).toEqual( [] ); } ); // What: Error Check Hook. Why: A flow that logged an error failed even if it finished. How: This expects no errors.
+
+
+
+	return ( curPagObj : Page ) => { errMesArr = watErrFun( curPagObj ); }; // What: Error Watch Return. Why: Errors are collected from the start of each test. How: This returns a function that attaches the watcher and keeps its array.
+
+
+};
+
+// #endregion regErrFun
+
 // #endregion Helpers
 
 
 
 // #region Exports
 
-export { rcdAniFun, seeAniFun, watErrFun }; // What: Named Exports. Why: Errors and animations are watched for through these. How: This exports them by name.
+export { rcdAniFun, regErrFun, seeAniFun, watErrFun }; // What: Named Exports. Why: Errors and animations are watched for through these, and a spec registers its error check with one. How: This exports them by name.
 
 // #endregion Exports
 

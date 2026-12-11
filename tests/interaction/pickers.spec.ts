@@ -3,16 +3,16 @@
 
 // #region Imports
 
-import { addIteFun } from '../support/app.ts';     // What: Add Items Function. Why: The new picker needs two items. How: This adds them through the form's rows.
+import { crePicFun } from '../support/app.ts';     // What: Create Picker Function. Why: The form flow builds a picker. How: This fills the form and creates the picker.
 import { expect    } from '@playwright/test';      // What: Expect. Why: Flows and the error check assert on what they changed and on page errors. How: This makes the assertions.
 import { opeFixFun } from '../support/app.ts';     // What: Open Fixture Function. Why: Each flow starts from real data. How: This opens the backup on a fixed day.
 import { rcdAniFun } from '../support/watch.ts';   // What: Record Animations Function. Why: Flows confirm their animations played. How: This starts recording.
 import { reaStaFun } from '../support/storage.ts'; // What: Read State Function. Why: Flows compare saved state before and after. How: This reads it.
+import { regErrFun } from '../support/watch.ts';   // What: Register Errors Function. Why: A flow fails on any page error. How: This registers the check and starts each test's watcher.
 import { seeAniFun } from '../support/watch.ts';   // What: Seen Animation Function. Why: Flows confirm their animations played. How: This checks the record.
 import { selTabFun } from '../support/app.ts';     // What: Select Tab Function. Why: Every flow runs on the Pickers tab. How: This switches to it.
 import { test      } from '@playwright/test';      // What: Test. Why: Each flow is its own test. How: This declares them.
 import { waiStaFun } from '../support/storage.ts'; // What: Wait State Function. Why: Saves land a moment after each action. How: This waits for them.
-import { watErrFun } from '../support/watch.ts';   // What: Watch Errors Function. Why: A flow fails on any page error. How: This collects them.
 
 // #endregion Imports
 
@@ -28,7 +28,6 @@ import { watErrFun } from '../support/watch.ts';   // What: Watch Errors Functio
  *
  * Sections:
  *  - Constants
- *  - Module State
  *  - Module Init
  *
  * @author z4nta0 <https://github.com/z4nta0>
@@ -45,20 +44,16 @@ const POO_DIV_STR = '[data-element-name-hook~="pooIteDiv"]'; // What: Pool Divis
 
 
 
-// #region Module State
-
-let errMesArr : string[] = []; // What: Error Message Array. Why: Each test's page errors are checked when it ends. How: This holds the current test's list.
-
-// #endregion Module State
-
-
-
 // #region Module Init
+
+const staErrFun = regErrFun(); // What: Start Errors Function. Why: Each test's page errors are checked when it ends, so every flow starts the watch the same way. How: This registers the after-each check and hands back the function that starts each test's watcher.
+
+
 
 test.beforeEach( async ( { page : curPagObj } ) => { // What: Setup Hook. Why: Every flow starts on the Pickers tab with errors watched. How: This starts the watcher, opens the backup, and switches tabs.
 
 
-	errMesArr = watErrFun( curPagObj ); // What: Error Watch Call. Why: Errors are collected from the start. How: This attaches the watcher.
+	staErrFun( curPagObj ); // What: Error Watch Call. Why: Errors are collected from the start. How: This attaches the watcher.
 
 
 	await opeFixFun( curPagObj ); // What: App Open Call. Why: Flows start on the fixed day. How: This opens the backup.
@@ -68,8 +63,6 @@ test.beforeEach( async ( { page : curPagObj } ) => { // What: Setup Hook. Why: E
 
 } );
 
-
-test.afterEach( () => { expect( errMesArr, errMesArr.join( '\n' ) ).toEqual( [] ); } ); // What: Error Check Hook. Why: A flow that logged an error failed even if it finished. How: This expects no errors.
 
 
 test( 'pick one and send it to Today', async ( { page : curPagObj } ) => { // What: Pick And Send Test. Why: A manual pick must reach Today. How: This picks, sends, and checks the new entry.
@@ -143,28 +136,11 @@ test( 'a pool item can be edited and deleted', async ( { page : curPagObj } ) =>
 test( 'the form creates a new picker with items', async ( { page : curPagObj } ) => { // What: Picker Form Test. Why: Building a picker is the main setup flow. How: This fills the form, creates a picker, and checks its mode and items in IndexedDB.
 
 
-	// #region Picker Details Step
-
-	await curPagObj.locator( '[data-element-name-hook~="picAddBut"]' ).click(); // What: Form Open Call. Why: New pickers start from "Add New Picker". How: This opens the form.
-
-	await curPagObj.locator( '#picNamInp' ).fill( 'Form Picker' ); // What: Name Fill Call. Why: A picker needs a name. How: This types one.
-
-	await curPagObj.locator( '[data-element-name-hook~="forGroDiv"] button' ).first().click();                 // What: Group Choice Call. Why: A picker needs a group. How: This picks the first existing group.
-	await curPagObj.locator( '[data-element-name-hook~="modOptLab"][data-mode-option-key="random"]' ).click(); // What: Mode Choice Call. Why: A picker needs a mode. How: This picks "Truly Random".
-	await curPagObj.locator( '[data-element-name-hook~="forNexBut"]' ).click();                                // What: Next Click Call. Why: Items come on the second step. How: This moves on.
-
-	// #endregion Picker Details Step
-
-
-
-	await addIteFun( curPagObj, curPagObj, 'iteAddBut', [ 'Form Item A', 'Form Item B' ] ); // What: Item Add Call. Why: The new picker gets two items. How: This adds each in turn through the form's rows.
+	await crePicFun( curPagObj, 'Form Picker', [ 'Form Item A', 'Form Item B' ] ); // What: Picker Create Call. Why: Building a picker through the form is the flow under test. How: This fills the form, adds two items, and creates it.
 
 
 
 	// #region Picker Creation Check
-
-	await curPagObj.locator( '[data-element-name-hook~="forCreBut"]' ).click(); // What: Create Click Call. Why: "Create Picker" saves the picker and its items. How: This clicks it.
-
 
 	const creStaObj = await waiStaFun( curPagObj, ( staAppObj ) => staAppObj.pickers.some( ( curPicObj ) => curPicObj.name === 'Form Picker' ), 'picker created' ); // What: Created State Object. Why: The picker must reach storage. How: This waits for it.
 	const newPicObj = creStaObj.pickers.find( ( curPicObj ) => curPicObj.name === 'Form Picker' )!;                                                                 // What: New Picker Object. Why: Its items and mode are checked. How: This looks it up. // What: Non-Null Note. Why: The wait above just found it. How: The ! tells TypeScript it exists.

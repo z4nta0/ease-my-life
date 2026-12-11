@@ -3,12 +3,14 @@
 
 // #region Imports
 
-import { expect    } from '@playwright/test';      // What: Expect. Why: Every tour asserts how it ended. How: This makes the assertions.
-import { insClcFun } from '../support/clock.ts';   // What: Install Clock Function. Why: Tours run on a fixed day. How: This installs the fake clock.
-import { selTabFun } from '../support/app.ts';     // What: Select Tab Function. Why: Replay starts from Settings. How: This switches tabs.
-import { test      } from '@playwright/test';      // What: Test. Why: Each width runs the whole onboarding as one test. How: This declares them.
-import { waiStaFun } from '../support/storage.ts'; // What: Wait State Function. Why: Tour outcomes land a moment after each tour. How: This waits for them.
-import { watErrFun } from '../support/watch.ts';   // What: Watch Errors Function. Why: A tour fails on any page error. How: This collects them.
+import { expect      } from '@playwright/test';      // What: Expect. Why: Every tour asserts how it ended. How: This makes the assertions.
+import { FIX_DAY_STR } from '../support/app.ts';     // What: Fixture Day String. Why: Tours run on the suites' fixed day. How: This is that Chicago date.
+import { insClcFun   } from '../support/clock.ts';   // What: Install Clock Function. Why: Tours run on a fixed day. How: This installs the fake clock.
+import { SCA_WID_ARR } from '../support/app.ts';     // What: Scan Width Array. Why: The whole onboarding runs at a phone and a desktop width. How: This lists the two viewport widths.
+import { selTabFun   } from '../support/app.ts';     // What: Select Tab Function. Why: Replay starts from Settings. How: This switches tabs.
+import { test        } from '@playwright/test';      // What: Test. Why: Each width runs the whole onboarding as one test. How: This declares them.
+import { waiStaFun   } from '../support/storage.ts'; // What: Wait State Function. Why: Tour outcomes land a moment after each tour. How: This waits for them.
+import { watErrFun   } from '../support/watch.ts';   // What: Watch Errors Function. Why: A tour fails on any page error. How: This collects them.
 
 
 import type { Page } from '@playwright/test'; // What: Page. Why: The driver steers the page. How: This types the page parameters.
@@ -460,7 +462,7 @@ const lauRunFun = async ( curPagObj : Page, butSelStr : string ) : Promise< void
 test.use( { contextOptions : { reducedMotion : 'reduce' } } ); // What: Page Options Call. Why: Tours wait on animations, which reduced motion shortens. How: This turns on reduced motion.
 
 
-for ( const vieWidNum of [ 375, 1280 ] ) test( `the whole onboarding at ${ vieWidNum.toLocaleString( 'en-US' ) }px`, async ( { page : curPagObj } ) => { // What: Onboarding Test Loop. Why: Tours lay out differently on phones and desktops. How: This runs the whole onboarding at each width.
+for ( const vieWidNum of SCA_WID_ARR ) test( `the whole onboarding at ${ vieWidNum.toLocaleString( 'en-US' ) }px`, async ( { page : curPagObj } ) => { // What: Onboarding Test Loop. Why: Tours lay out differently on phones and desktops. How: This runs the whole onboarding at each width.
 
 
 	const errMesArr = watErrFun( curPagObj ); // What: Error Message Array. Why: Any page error fails the run. How: This collects them.
@@ -478,7 +480,7 @@ for ( const vieWidNum of [ 375, 1280 ] ) test( `the whole onboarding at ${ vieWi
 
 	});
 
-	await insClcFun( curPagObj, '2026-10-05', 10 ); // What: Clock Install Call. Why: Tours run on a fixed day. How: This installs the fake clock.
+	await insClcFun( curPagObj, FIX_DAY_STR, 10 ); // What: Clock Install Call. Why: Tours run on a fixed day. How: This installs the fake clock.
 
 	await curPagObj.goto( '/' ); // What: App Load Call. Why: An empty install shows the Welcome modal. How: This opens the app.
 

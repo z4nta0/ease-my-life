@@ -6,11 +6,11 @@
 import { bacUplFun   } from '../support/account.ts';         // What: Backup Upload Function. Why: The device signs in on the backup and uploads before the change. How: This writes the state, opens the app, signs in, and waits for the sync.
 import { conChaFun   } from '../support/update.ts';          // What: Controller Change Function. Why: A new version taking control starts the flow. How: This fires the control change.
 import { creAccFun   } from '../support/account.ts';         // What: Create Account Function. Why: The flow needs its own paid emulator account. How: This creates one.
-import { DAY_ONE_STR } from '../support/account.ts';         // What: Day One String. Why: The device's daily list is built on a known day before the change. How: This is that Chicago date.
 import { EMU_PRO_STR } from '../../src/emulator-project.ts'; // What: Emulator Project String. Why: The manifest's address names the project. How: This is the demo project.
 import { expect      } from '@playwright/test';              // What: Expect. Why: Each step asserts on what the page and the cloud hold. How: This makes the assertions.
 import { fakWorFun   } from '../support/update.ts';          // What: Fake Worker Function. Why: The suites block service workers, so the update flow's inputs are faked. How: This fakes the controller, the registration, and the visibility.
 import { FIR_EMU_STR } from '../support/emulator.ts';        // What: Firestore Emulator String. Why: The test reads the manifest straight from the Firestore emulator. How: This is its address.
+import { FIX_DAY_STR } from '../support/app.ts';             // What: Fixture Day String. Why: The device's daily list is built on a known day before the change. How: This is that Chicago date.
 import { insClcFun   } from '../support/clock.ts';           // What: Install Clock Function. Why: The flow runs on a chosen day, so its daily list is built at a known moment. How: This fakes the page's clock before it loads.
 import { locDayFun   } from '../support/clock.ts';           // What: Local Day Function. Why: The flow checks which day a list was built on. How: This reads a timestamp's Chicago date.
 import { NOT_MES_STR } from '../support/update.ts';          // What: Note Message String. Why: The note is found by its message. How: This is the text it shows.
@@ -106,13 +106,13 @@ async function devSetFun ( curPagObj : Page ) : Promise< { errMesArr : string[],
 
 	// #region Device Boot And Sync
 
-	await insClcFun( curPagObj, DAY_ONE_STR, 12 ); // What: Clock Install Call. Why: The device starts at noon on day one, so it builds that day's list. How: This fakes its clock before anything loads.
+	await insClcFun( curPagObj, FIX_DAY_STR, 12 ); // What: Clock Install Call. Why: The device starts at noon on day one, so it builds that day's list. How: This fakes its clock before anything loads.
 
 	await fakWorFun( curPagObj, true ); // What: Worker Fake Call. Why: The update flow needs a controlled page. How: This fakes one before anything loads.
 
 	await bacUplFun( curPagObj, emaAdrStr, reaFixFun() ); // What: First Upload Call. Why: The device's copy has to be in the cloud before the change, and only a signed-in paid device syncs. How: This writes the backup, opens the app, signs in, and waits for the first upload.
 
-	await waiStaFun( curPagObj, ( staAppObj ) => !!staAppObj.today.generatedAt && locDayFun( staAppObj.today.generatedAt ) === DAY_ONE_STR, "day one's list built on the device" ); // What: Day List Wait. Why: A list built while the upload is held would start a fresh two-minute wait and hold the reload past the test. How: This waits for day one's list before the change.
+	await waiStaFun( curPagObj, ( staAppObj ) => !!staAppObj.today.generatedAt && locDayFun( staAppObj.today.generatedAt ) === FIX_DAY_STR, "day one's list built on the device" ); // What: Day List Wait. Why: A list built while the upload is held would start a fresh two-minute wait and hold the reload past the test. How: This waits for day one's list before the change.
 
 	// #endregion Device Boot And Sync
 

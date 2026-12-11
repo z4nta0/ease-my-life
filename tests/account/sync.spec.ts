@@ -7,10 +7,10 @@ import { admPosFun   } from '../support/emulator.ts';        // What: Admin Post
 import { bacUplFun   } from '../support/account.ts';         // What: Backup Upload Function. Why: Devices holding data sign in and upload. How: This writes the state, opens the app, signs in, and waits for the sync.
 import { claSetFun   } from '../support/account.ts';         // What: Claim Set Function. Why: The purchase test sets the paid claim as the webhook would. How: This sets it.
 import { creAccFun   } from '../support/account.ts';         // What: Create Account Function. Why: Each flow needs its own emulator account. How: This creates one.
-import { DAY_ONE_STR } from '../support/account.ts';         // What: Day One String. Why: Both devices share a list on the first day of the new-day flow. How: This is that Chicago date.
 import { EMU_PRO_STR } from '../../src/emulator-project.ts'; // What: Emulator Project String. Why: The emulator's addresses name the project. How: This is the demo project.
 import { expect      } from '@playwright/test';              // What: Expect. Why: The flows assert what synced. How: This makes the assertions.
 import { FIR_EMU_STR } from '../support/emulator.ts';        // What: Firestore Emulator String. Why: The test reads the cloud copy straight from the Firestore emulator. How: This is its address.
+import { FIX_DAY_STR } from '../support/app.ts';             // What: Fixture Day String. Why: Both devices share a list on the first day of the new-day flow. How: This is that Chicago date.
 import { freSigFun   } from '../support/account.ts';         // What: Fresh Sign-In Function. Why: Fresh installs sign in the way a person does. How: This opens the app, skips the welcome tour, and signs in.
 import { insClcFun   } from '../support/clock.ts';           // What: Install Clock Function. Why: The new-day flow runs both devices on chosen days. How: This fakes a page's clock before it loads.
 import { locDayFun   } from '../support/clock.ts';           // What: Local Day Function. Why: The new-day flow checks which day a list was built on. How: This reads a timestamp's Chicago date.
@@ -225,8 +225,8 @@ test( "a device opened with yesterday's list takes the day's list another device
 
 	// #region Day One Upload And Adopt
 
-	await insClcFun( onePagObj, DAY_ONE_STR, 12 ); // What: First Clock Install. Why: The first device starts on day one, after the backup's daily run time. How: This fakes its clock before anything loads.
-	await insClcFun( twoPagObj, DAY_ONE_STR, 12 ); // What: Second Clock Install. Why: The second device joins on the same day. How: This fakes its clock before anything loads.
+	await insClcFun( onePagObj, FIX_DAY_STR, 12 ); // What: First Clock Install. Why: The first device starts on day one, after the backup's daily run time. How: This fakes its clock before anything loads.
+	await insClcFun( twoPagObj, FIX_DAY_STR, 12 ); // What: Second Clock Install. Why: The second device joins on the same day. How: This fakes its clock before anything loads.
 
 	await bacUplFun( onePagObj, emaAdrStr, fixStaObj ); // What: First Device Upload Call. Why: The account takes the first device's data and the day one list it builds on boot. How: This writes the backup, opens the app, signs in, and waits for the upload.
 

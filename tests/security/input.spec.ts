@@ -3,21 +3,22 @@
 
 // #region Imports
 
-import { addIteFun } from '../support/app.ts';     // What: Add Items Function. Why: A new picker needs two items. How: This adds them through the form's rows.
-import { addRemFun } from '../support/app.ts';     // What: Add Reminder Function. Why: The reminder name is typed through the real form. How: This opens the quick-add form, types the name, and saves it.
-import { expect    } from '@playwright/test';      // What: Expect. Why: Each check passes only when the typed markup stayed text. How: This asserts on what each check reads from the page.
-import { opeCarFun } from '../support/app.ts';     // What: Open Card Function. Why: A closed Data card hides the fields typed into. How: This opens the card's header when it reads closed.
-import { opeDayFun } from '../support/app.ts';     // What: Open Day Function. Why: The saved day-off card is shown by reloading the fixed day. How: This opens the day and waits for its list.
-import { opeFixFun } from '../support/app.ts';     // What: Open Fixture Function. Why: Each field is typed into on real data. How: This loads the backup on its fixed day.
-import { opePicFun } from '../support/app.ts';     // What: Open Picker Function. Why: The first picker's card and controls hold its name and group fields. How: This opens them.
-import { polSetFun } from '../support/policy.ts';  // What: Policy Setup Function. Why: The fields are used under the headers Netlify really sends. How: This adds the headers and the violation listener.
-import { polVioFun } from '../support/policy.ts';  // What: Policy Violation Function. Why: Markup rendered as HTML would try to run its handler, which the policy refuses and reports. How: This reads the recorded violations.
-import { selTabFun } from '../support/app.ts';     // What: Select Tab Function. Why: Each field lives on its own tab. How: This switches to it through the navigation.
-import { subHolFun } from '../support/app.ts';     // What: Submit Holiday Function. Why: A custom holiday is added through the Settings form. How: This names, dates, and adds it.
-import { test      } from '@playwright/test';      // What: Test. Why: Each field is its own test. How: This declares them.
-import { waiStaFun } from '../support/storage.ts'; // What: Wait State Function. Why: The typed name is checked once it's saved and shown again. How: This waits for it in IndexedDB.
-import { watErrFun } from '../support/watch.ts';   // What: Watch Errors Function. Why: A page error during a check is a failure even when the check itself passes. How: This collects page and console errors.
-import { wriStaFun } from '../support/storage.ts'; // What: Write State Function. Why: A saved day-off card is put on Today by writing the state. How: This writes it into IndexedDB.
+import { addRemFun   } from '../support/app.ts';     // What: Add Reminder Function. Why: The reminder name is typed through the real form. How: This opens the quick-add form, types the name, and saves it.
+import { crePicFun   } from '../support/app.ts';     // What: Create Picker Function. Why: The new group's name is typed through the picker form. How: This fills the form and creates the picker.
+import { expect      } from '@playwright/test';      // What: Expect. Why: Each check passes only when the typed markup stayed text. How: This asserts on what each check reads from the page.
+import { FIX_DAY_STR } from '../support/app.ts';     // What: Fixture Day String. Why: The saved day-off card is shown by reloading the app on the fixed day. How: This is that Chicago date.
+import { opeCarFun   } from '../support/app.ts';     // What: Open Card Function. Why: A closed Data card hides the fields typed into. How: This opens the card's header when it reads closed.
+import { opeDayFun   } from '../support/app.ts';     // What: Open Day Function. Why: The saved day-off card is shown by reloading the fixed day. How: This opens the day and waits for its list.
+import { opeFixFun   } from '../support/app.ts';     // What: Open Fixture Function. Why: Each field is typed into on real data. How: This loads the backup on its fixed day.
+import { opePicFun   } from '../support/app.ts';     // What: Open Picker Function. Why: The first picker's card and controls hold its name and group fields. How: This opens them.
+import { polSetFun   } from '../support/policy.ts';  // What: Policy Setup Function. Why: The fields are used under the headers Netlify really sends. How: This adds the headers and the violation listener.
+import { polVioFun   } from '../support/policy.ts';  // What: Policy Violation Function. Why: Markup rendered as HTML would try to run its handler, which the policy refuses and reports. How: This reads the recorded violations.
+import { regErrFun   } from '../support/watch.ts';   // What: Register Errors Function. Why: A flow fails on any page error. How: This registers the check and starts each test's watcher.
+import { selTabFun   } from '../support/app.ts';     // What: Select Tab Function. Why: Each field lives on its own tab. How: This switches to it through the navigation.
+import { subHolFun   } from '../support/app.ts';     // What: Submit Holiday Function. Why: A custom holiday is added through the Settings form. How: This names, dates, and adds it.
+import { test        } from '@playwright/test';      // What: Test. Why: Each field is its own test. How: This declares them.
+import { waiStaFun   } from '../support/storage.ts'; // What: Wait State Function. Why: The typed name is checked once it's saved and shown again. How: This waits for it in IndexedDB.
+import { wriStaFun   } from '../support/storage.ts'; // What: Write State Function. Why: A saved day-off card is put on Today by writing the state. How: This writes it into IndexedDB.
 
 
 import type { Locator } from '@playwright/test'; // What: Locator. Why: The text check can take the element that should show the name. How: This types its optional locator parameter.
@@ -41,7 +42,6 @@ import type { Page    } from '@playwright/test'; // What: Page. Why: The text ch
  *
  * Sections:
  *  - Constants
- *  - Module State
  *  - Helpers
  *  - Module Init
  *
@@ -56,14 +56,6 @@ import type { Page    } from '@playwright/test'; // What: Page. Why: The text ch
 const INJ_PAY_STR = '<img src=x onerror=__xssRanNum=1>'; // What: Injection Payload String. Why: Markup rendered as HTML would add an image whose failed load runs its handler. How: This is an image tag with an inline error handler, short enough for the picker name field's 40-character limit.
 
 // #endregion Constants
-
-
-
-// #region Module State
-
-let errMesArr : string[] = []; // What: Error Message Array. Why: Each test's page errors are checked when it ends. How: This holds the current test's list.
-
-// #endregion Module State
 
 
 
@@ -174,10 +166,14 @@ async function texCheFun ( curPagObj : Page, savNamStr : string, shoLocObj? : Lo
 
 // #region Module Init
 
+const staErrFun = regErrFun(); // What: Start Errors Function. Why: Each test's page errors are checked when it ends, so every flow starts the watch the same way. How: This registers the after-each check and hands back the function that starts each test's watcher.
+
+
+
 test.beforeEach( async ( { page : curPagObj } ) => { // What: Setup Hook. Why: Every field is typed into on real data under the policy, with errors watched. How: This starts the watcher, adds the headers and the violation listener, then opens the backup.
 
 
-	errMesArr = watErrFun( curPagObj ); // What: Error Watch Call. Why: Errors are collected from the start. How: This attaches the watcher.
+	staErrFun( curPagObj ); // What: Error Watch Call. Why: Errors are collected from the start. How: This attaches the watcher.
 
 
 	await polSetFun( curPagObj ); // What: Policy Setup Call. Why: The page has to load under the policy. How: This adds the headers and the violation listener.
@@ -187,8 +183,6 @@ test.beforeEach( async ( { page : curPagObj } ) => { // What: Setup Hook. Why: E
 
 } );
 
-
-test.afterEach( () => { expect( errMesArr, errMesArr.join( '\n' ) ).toEqual( [] ); } ); // What: Error Check Hook. Why: A flow that logged an error failed even if it finished. How: This expects no errors.
 
 
 test( 'a picker name typed as markup is tidied and shows as text', async ( { page : curPagObj } ) => { // What: Picker Name Test. Why: A picker's name shows again on its Data tab card, and the app tidies a picker's name into plain words as it saves. How: This renames a picker in the Data tab's controls, saves, checks the saved name kept no markup, and checks it shows as text and ran nothing.
@@ -322,7 +316,7 @@ test( 'a conditional card text typed as markup shows as text on its Today day-of
 
 	await wriStaFun( curPagObj, savStaObj ); // What: State Write Call. Why: The app loads the day with the card in its list. How: This writes the state with the day-off entry.
 
-	await opeDayFun( curPagObj, '2026-10-05' ); // What: Day Open Call. Why: Today shows the saved list. How: This reloads the app on the fixed day.
+	await opeDayFun( curPagObj, FIX_DAY_STR ); // What: Day Open Call. Why: Today shows the saved list. How: This reloads the app on the fixed day.
 
 	// #endregion Day-Off Card Open
 
@@ -392,20 +386,7 @@ test( 'a new group name typed as markup in the picker form shows as text', async
 	await selTabFun( curPagObj, 'picker' ); // What: Tab Switch Call. Why: The form lives on the Pickers tab. How: This switches to it.
 
 
-	await curPagObj.locator( '[data-element-name-hook~="picAddBut"]' ).click(); // What: Form Open Call. Why: New pickers start from "Add New Picker". How: This opens the form.
-
-	await curPagObj.locator( '#picNamInp' ).fill( 'Markup Group Picker' ); // What: Name Fill Call. Why: A picker needs a name. How: This types one.
-
-	await curPagObj.locator( '[data-element-name-hook~="forGroDiv"]' ).getByRole( 'button', { name : 'New Group' } ).click(); // What: New Group Click. Why: A new group starts from its own chip. How: This opens the inline field.
-
-	await curPagObj.locator( 'input[aria-label="New group name"]' ).fill( INJ_PAY_STR ); // What: Group Fill Call. Why: The payload is typed where a new group's name goes. How: This fills the field.
-
-	await curPagObj.locator( '[data-element-name-hook~="modOptLab"][data-mode-option-key="random"]' ).click(); // What: Mode Choice Call. Why: A picker needs a mode. How: This picks "Truly Random".
-	await curPagObj.locator( '[data-element-name-hook~="forNexBut"]' ).click();                                // What: Next Click Call. Why: Items come on the second step. How: This moves on.
-
-	await addIteFun( curPagObj, curPagObj, 'iteAddBut', [ 'Markup Item A', 'Markup Item B' ] ); // What: Item Add Call. Why: A picker needs two items to be created. How: This adds each in turn through the form's rows.
-
-	await curPagObj.locator( '[data-element-name-hook~="forCreBut"]' ).click(); // What: Create Click Call. Why: "Create Picker" saves the picker in its new group. How: This clicks it.
+	await crePicFun( curPagObj, 'Markup Group Picker', [ 'Markup Item A', 'Markup Item B' ], INJ_PAY_STR ); // What: Picker Create Call. Why: The payload is typed where a new group's name goes, and the picker saves in that group. How: This fills the form with the payload as a new group, adds two items, and creates the picker.
 
 
 	const savStaObj = await waiStaFun( curPagObj, ( staAppObj ) => staAppObj.pickers.some( ( curPicObj ) => /onerror/i.test( curPicObj.group ) ), 'picker created' ); // What: Saved State Object. Why: The name is checked once saved, in whatever form the app tidies it to. How: This waits for it in IndexedDB.
