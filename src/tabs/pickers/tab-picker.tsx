@@ -435,6 +435,46 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 
 
 
+	// #region cleFilFun
+
+	/**
+	 * cleFilFun = Clear Filter Function
+	 *
+	 * @summary
+	 * Handles the "All" pill of the Group or Type rail: it resets that rail's
+	 * filter to 'all', closes the create form, and selects the first visible
+	 * picker so the Show row lands on a real one.
+	 *
+	 * @author z4nta0 <https://github.com/z4nta0>
+	 *
+	 * @param setFilFun - Set Filter Function: The setter of the filter the
+	 *                    pressed rail controls, setGroFilStr or setTypFilStr.
+	 *
+	 * @returns This function does not return anything.
+	 *
+	 * @example
+	 * ```ts
+	 * cleFilFun(setGroFilStr) // => void
+	 * ```
+	 *
+	*/
+
+	const cleFilFun = ( setFilFun : ( filStr : string ) => void ) => { // What: Clear Filter Function. Why: The Group and Type rails' "All" pills do the same three things and differ only in which filter they reset. How: This resets the given filter, closes the create form, and selects the first visible picker.
+
+
+		setFilFun( 'all' ); // What: Filter Reset Call. Why: The "All" pill clears its rail's filter. How: This writes 'all' into the given filter.
+
+		setCreOpeBoo( false ); // What: Create Close Call. Why: Choosing a filter or picker closes the create form. How: This resets creOpeBoo to false.
+
+		setActPicStr( staAppObj.pickers.find( ( picCurObj ) => !picCurObj.hidden )?.id ); // What: Active Picker Reset Call. Why: The Show row should land on a real picker. How: This selects the first visible picker's ID.
+
+
+	};
+
+	// #endregion cleFilFun
+
+
+
 	// #region Create Form Closing
 
 	const scrTopFun = () => { // What: Scroll Top Function. Why: The create form's cancel and success paths both scroll the app's main scroller back to the top, so one function does it. How: This queries for the appConMai scroller directly and scrolls it, if found.
@@ -614,17 +654,7 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 							namFun={ ( curGroStr ) => curGroStr } // What: Group Name Function. Why: A group's pill is labelled with the group's own name. How: This returns the group unchanged.
 							picArr={ staAppObj.pickers }
 
-							onAllFun={ () => { // What: On All Function. Why: The "All" pill clears the group filter. How: This resets the filter, closes the create form, and selects the first visible picker.
-
-
-								setGroFilStr( 'all' ); // What: Group Filter Reset Call. Why: The "All" pill clears the group filter. How: This writes 'all' into groFilStr.
-
-								setCreOpeBoo( false ); // What: Create Close Call. Why: Choosing a filter or picker closes the create form. How: This resets creOpeBoo to false.
-
-								setActPicStr( staAppObj.pickers.find( ( picCurObj ) => !picCurObj.hidden )?.id ); // What: Active Picker Reset Call. Why: The Show row should land on a real picker. How: This selects the first visible picker's ID.
-
-
-							} }
+							onAllFun={ () => cleFilFun( setGroFilStr ) }
 							onSelFun={ setGroFilStr } // What: On Select Function. Why: Tapping a group pill should narrow the Show row down to just that group. How: This writes the pressed group into groFilStr.
 						/> // What: Picker Filter Rail Component. Why: The Group label and its own pill rail filter the Show row by group. How: This renders the shared rail with an "All" pill and one pill per entry in exiGroArr. Its data-element-name-hook is read by the tours and help mode.
 
@@ -649,17 +679,7 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 							namFun={ ( curModStr ) => SED_NAM_OBJ.MOD_DEF_OBJ[ curModStr ].labStr } // What: Mode Name Function. Why: Every type pill needs its mode's visible label. How: This reads the mode's label.
 							picArr={ staAppObj.pickers }
 
-							onAllFun={ () => { // What: On All Function. Why: The "All" pill clears the type filter. How: This resets the filter, closes the create form, and selects the first visible picker.
-
-
-								setTypFilStr( 'all' ); // What: Type Filter Reset Call. Why: The "All" pill clears the type filter. How: This writes 'all' into typFilStr.
-
-								setCreOpeBoo( false ); // What: Create Close Call. Why: Choosing a filter or picker closes the create form. How: This resets creOpeBoo to false.
-
-								setActPicStr( staAppObj.pickers.find( ( picCurObj ) => !picCurObj.hidden )?.id ); // What: Active Picker Reset Call. Why: The Show row should land on a real picker. How: This selects the first visible picker's ID.
-
-
-							} }
+							onAllFun={ () => cleFilFun( setTypFilStr ) }
 							onSelFun={ setTypFilStr } // What: On Select Function. Why: Tapping a type pill should narrow the Show row down to just that mode. How: This writes the pressed mode into typFilStr.
 						/> // What: Picker Filter Rail Component. Why: The Type label and its own pill rail filter the Show row by type. How: This renders the shared rail with an "All" pill and one pill per entry in exiModArr. Its data-element-name-hook is read by the tours and help mode.
 
