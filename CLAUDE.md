@@ -330,12 +330,13 @@ build, served with `_redirects`, `_headers`, and compression.
   - The boot splash script and the service worker's registration script
     (`injectRegister : 'script-defer'`) load deferred, which took the first
     paint from about 1.20s to 1.05s.
-  - `fonPreFun` in `vite.config.ts` preloads every built font on every page:
-    Geist, Geist Mono, Shantell Sans, and Quicksand. All four are preloaded
-    on this branch for a live comparison, since the local Lighthouse run
-    measured the largest paint at 1.05s with Geist alone preloaded against
-    about 4.2s with all four (the splash is set in Geist Mono, and phones
-    don't show the wordmark the two brand faces set).
+  - `fonPreFun` in `vite.config.ts` preloads Geist on every page. Geist Mono
+    isn't preloaded: the splash is set in it, and its preload moved the
+    largest paint from about 1.1s to 3.4s in a local Lighthouse run. The two
+    wordmark faces aren't either, since phones don't show the wordmark. A
+    deploy preloading all four (2026-12-10) confirmed it live: PageSpeed's
+    phone run fell to a Performance score of 87, with the largest paint at
+    3.7s and a Speed Index of 4.5s.
   - The splash's check pop plays on its SVG rather than its token, which
     also plays the token loop, since two animations moving one transform
     can't run off the main thread.
