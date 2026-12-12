@@ -917,6 +917,55 @@ async function attSetFun ( hanCurObj : ElementHandle< Element >, attNamStr : str
 
 
 
+// #region focSetFun
+
+/**
+ * focSetFun = Focus Set Function
+ *
+ * @summary
+ * Focuses a control the way a keyboard focuses it, so its focus ring draws,
+ * or blurs it. It does nothing to an element that isn't an HTML element.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param hanCurObj - Handle Current Object: The control to focus or blur.
+ * @param focBoo    - Focus Boolean: Whether to focus the control, rather than
+ *                    blur it.
+ *
+ * @returns A promise that settles once the control is focused or blurred,
+ *          with no value.
+ *
+ * @example
+ * ```ts
+ * await focSetFun(conCurObj, true) // => Promise<void>
+ * ```
+ *
+*/
+
+async function focSetFun ( hanCurObj : ElementHandle< Element >, focBoo : boolean ) : Promise< void > {
+
+
+	await hanCurObj.evaluate( ( conCurEle, focCurBoo ) => { // What: Focus Set Call. Why: The focus look is read with the control focused the way a keyboard focuses it, and the unfocused look with it blurred. How: This runs in the page, where the control's own focus and blur methods are.
+
+
+		if ( !( conCurEle instanceof HTMLElement ) ) return; // What: Element Guard. Why: Only an HTML element can take focus. How: This returns for any other element.
+
+
+
+		if ( focCurBoo ) conCurEle.focus( { focusVisible : true } ); // What: Keyboard Focus Call. Why: The focus ring shows only for keyboard focus, and a script's focus draws it only with this option. How: This focuses the control the way a keyboard does.
+
+		else conCurEle.blur(); // What: Blur Call. Why: The unfocused look is read with the control blurred. How: This blurs the control.
+
+
+	}, focBoo );
+
+
+}
+
+// #endregion focSetFun
+
+
+
 // #region kinLisFun
 
 /**
@@ -1286,55 +1335,6 @@ function stiConFun ( conCurEle : Element, conSelStr : string ) : { dowBoo : bool
 }
 
 // #endregion stiConFun
-
-
-
-// #region focSetFun
-
-/**
- * focSetFun = Focus Set Function
- *
- * @summary
- * Focuses a control the way a keyboard focuses it, so its focus ring draws,
- * or blurs it. It does nothing to an element that isn't an HTML element.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param hanCurObj - Handle Current Object: The control to focus or blur.
- * @param focBoo    - Focus Boolean: Whether to focus the control, rather than
- *                    blur it.
- *
- * @returns A promise that settles once the control is focused or blurred,
- *          with no value.
- *
- * @example
- * ```ts
- * await focSetFun(conCurObj, true) // => Promise<void>
- * ```
- *
-*/
-
-async function focSetFun ( hanCurObj : ElementHandle< Element >, focBoo : boolean ) : Promise< void > {
-
-
-	await hanCurObj.evaluate( ( conCurEle, focCurBoo ) => { // What: Focus Set Call. Why: The focus look is read with the control focused the way a keyboard focuses it, and the unfocused look with it blurred. How: This runs in the page, where the control's own focus and blur methods are.
-
-
-		if ( !( conCurEle instanceof HTMLElement ) ) return; // What: Element Guard. Why: Only an HTML element can take focus. How: This returns for any other element.
-
-
-
-		if ( focCurBoo ) conCurEle.focus( { focusVisible : true } ); // What: Keyboard Focus Call. Why: The focus ring shows only for keyboard focus, and a script's focus draws it only with this option. How: This focuses the control the way a keyboard does.
-
-		else conCurEle.blur(); // What: Blur Call. Why: The unfocused look is read with the control blurred. How: This blurs the control.
-
-
-	}, focBoo );
-
-
-}
-
-// #endregion focSetFun
 
 
 
