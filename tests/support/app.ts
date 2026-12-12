@@ -3,12 +3,14 @@
 
 // #region Imports
 
-import { insClcFun } from './clock.ts';   // What: Install Clock Function. Why: Opening the backup starts the fake clock on a fixed day. How: This installs it.
-import { locDayFun } from './clock.ts';   // What: Local Day Function. Why: Generation is confirmed by the Chicago date of its timestamp. How: This reads generatedAt's date.
-import { reaFixFun } from './fixture.ts'; // What: Read Fixture Function. Why: Opening the backup needs its real data. How: This reads the backup.
-import { setClcFun } from './clock.ts';   // What: Set Clock Function. Why: Opening a day moves the fake clock to it first. How: This jumps the clock to the day's hour.
-import { waiStaFun } from './storage.ts'; // What: Wait State Function. Why: The generated list lands on disk a moment after it shows. How: This polls until the day's list is saved.
-import { wriStaFun } from './storage.ts'; // What: Write State Function. Why: Opening the backup writes it into the page. How: This loads it.
+import { CHE_BUT_STR } from './today.ts';   // What: Check Button String. Why: The neighbor lookup reads each card's check button. How: This selects it.
+import { insClcFun   } from './clock.ts';   // What: Install Clock Function. Why: Opening the backup starts the fake clock on a fixed day. How: This installs it.
+import { locDayFun   } from './clock.ts';   // What: Local Day Function. Why: Generation is confirmed by the Chicago date of its timestamp. How: This reads generatedAt's date.
+import { reaFixFun   } from './fixture.ts'; // What: Read Fixture Function. Why: Opening the backup needs its real data. How: This reads the backup.
+import { REM_CAR_STR } from './today.ts';   // What: Reminder Card String. Why: The neighbor lookup walks the real reminder cards. How: This selects them, leaving out tutorials.
+import { setClcFun   } from './clock.ts';   // What: Set Clock Function. Why: Opening a day moves the fake clock to it first. How: This jumps the clock to the day's hour.
+import { waiStaFun   } from './storage.ts'; // What: Wait State Function. Why: The generated list lands on disk a moment after it shows. How: This polls until the day's list is saved.
+import { wriStaFun   } from './storage.ts'; // What: Write State Function. Why: Opening the backup writes it into the page. How: This loads it.
 
 
 import type { Locator   } from '@playwright/test';             // What: Locator. Why: The disclosure helpers take the control or card to open. How: This types their locator parameters.
@@ -293,9 +295,9 @@ const crePicFun = async ( curPagObj : Page, picNamStr : string, iteNamArr : stri
 const neiRemFun = async ( curPagObj : Page, namKeyStr : string ) => { // What: Neighbor Reminder Function. Why: A removed reminder's focus lands on a neighboring card's check button. How: This finds the card and its neighbor's label.
 
 
-	const allCarLoc = curPagObj.locator( '[data-element-name-hook~="remCarArt"]:not( [data-element-name-hook~="tutCarArt"] )' ); // What: Due Card Locator. Why: The neighbor is whichever due card follows or precedes the removed one. How: This finds every real reminder card.
+	const allCarLoc = curPagObj.locator( REM_CAR_STR ); // What: Due Card Locator. Why: The neighbor is whichever due card follows or precedes the removed one. How: This finds every real reminder card.
 
-	const namArr = await allCarLoc.evaluateAll( ( eleArr ) => eleArr.map( ( eleCur ) => eleCur.querySelector( '[data-element-name-hook~="carCheBut"]' )?.getAttribute( 'aria-label' ) ?? '' ) ); // What: Check Label Array. Why: Each card's check button is named for its reminder. How: This reads each card's check label.
+	const namArr = await allCarLoc.evaluateAll( ( eleArr, cheButStr ) => eleArr.map( ( eleCur ) => eleCur.querySelector( cheButStr )?.getAttribute( 'aria-label' ) ?? '' ), CHE_BUT_STR ); // What: Check Label Array. Why: Each card's check button is named for its reminder. How: This reads each card's check label.
 
 	const namIndNum = namArr.findIndex( ( labStr ) => labStr.includes( namKeyStr ) ); // What: Name Index Number. Why: The neighbor is counted from the removed card's place. How: This finds the first card whose label holds the name.
 

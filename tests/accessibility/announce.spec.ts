@@ -3,21 +3,22 @@
 
 // #region Imports
 
-import { addIteFun } from '../support/app.ts';    // What: Add Items Function. Why: The draft picker needs two items. How: This adds them through the draft's rows.
-import { addRemFun } from '../support/app.ts';    // What: Add Reminder Function. Why: The reminder results need a reminder added through the real form. How: This opens the quick-add form, types the name, and saves it.
-import { conDelFun } from '../support/app.ts';    // What: Confirm Delete Function. Why: Each delete is confirmed from the keyboard through the footer's button and the confirm's own. How: This focuses and presses each in turn.
-import { crePicFun } from '../support/app.ts';    // What: Create Picker Function. Why: The announced picker is made through the form. How: This fills it and creates the picker.
-import { expect    } from '@playwright/test';     // What: Expect. Why: Each check passes only when the result is announced and focus lands where it should. How: This asserts on what each check reads.
-import { opeCarFun } from '../support/app.ts';    // What: Open Card Function. Why: A closed Data card hides the rows each result needs. How: This opens the card's header when it reads closed.
-import { opeDisFun } from '../support/app.ts';    // What: Open Disclosure Function. Why: A closed Data section hides the rows each result needs. How: This presses the button when it reads closed.
-import { opeFixFun } from '../support/app.ts';    // What: Open Fixture Function. Why: The Settings tab needs the app loaded with data. How: This loads the backup and opens the app.
-import { opeImpFun } from '../support/states.ts'; // What: Open Import Function. Why: The import results need the confirm row open and settled. How: This exports the backup, chooses it on the import row, and waits for the confirm button to hold focus.
-import { opeResFun } from '../support/states.ts'; // What: Open Reset Function. Why: The reset result needs the confirm pair open and settled. How: This presses the reset row's "Reset" and waits for the pair.
-import { opeSecFun } from '../support/app.ts';    // What: Open Section Function. Why: A closed section hides what a check needs. How: This opens the card's section by its label when it reads closed.
-import { selTabFun } from '../support/app.ts';    // What: Select Tab Function. Why: Each form lives on its own tab. How: This switches to it.
-import { senFilFun } from '../support/app.ts';    // What: Send Filled Function. Why: The failed, sent, and copied checks send the form with the server's answer faked. How: This fills the open form, fakes the answer, and presses "Send".
-import { subHolFun } from '../support/app.ts';    // What: Submit Holiday Function. Why: The holiday result needs a holiday added through the real form. How: This fills the form and presses "Add".
-import { test      } from '@playwright/test';     // What: Test. Why: Each check is its own test. How: This declares them.
+import { addIteFun   } from '../support/app.ts';    // What: Add Items Function. Why: The draft picker needs two items. How: This adds them through the draft's rows.
+import { addRemFun   } from '../support/app.ts';    // What: Add Reminder Function. Why: The reminder results need a reminder added through the real form. How: This opens the quick-add form, types the name, and saves it.
+import { conDelFun   } from '../support/app.ts';    // What: Confirm Delete Function. Why: Each delete is confirmed from the keyboard through the footer's button and the confirm's own. How: This focuses and presses each in turn.
+import { crePicFun   } from '../support/app.ts';    // What: Create Picker Function. Why: The announced picker is made through the form. How: This fills it and creates the picker.
+import { expect      } from '@playwright/test';     // What: Expect. Why: Each check passes only when the result is announced and focus lands where it should. How: This asserts on what each check reads.
+import { opeCarFun   } from '../support/app.ts';    // What: Open Card Function. Why: A closed Data card hides the rows each result needs. How: This opens the card's header when it reads closed.
+import { opeDisFun   } from '../support/app.ts';    // What: Open Disclosure Function. Why: A closed Data section hides the rows each result needs. How: This presses the button when it reads closed.
+import { opeFixFun   } from '../support/app.ts';    // What: Open Fixture Function. Why: The Settings tab needs the app loaded with data. How: This loads the backup and opens the app.
+import { opeImpFun   } from '../support/states.ts'; // What: Open Import Function. Why: The import results need the confirm row open and settled. How: This exports the backup, chooses it on the import row, and waits for the confirm button to hold focus.
+import { opeResFun   } from '../support/states.ts'; // What: Open Reset Function. Why: The reset result needs the confirm pair open and settled. How: This presses the reset row's "Reset" and waits for the pair.
+import { opeSecFun   } from '../support/app.ts';    // What: Open Section Function. Why: A closed section hides what a check needs. How: This opens the card's section by its label when it reads closed.
+import { REM_CAR_STR } from '../support/today.ts';  // What: Reminder Card String. Why: The skip works on a real reminder card. How: This selects it, leaving out tutorials.
+import { selTabFun   } from '../support/app.ts';    // What: Select Tab Function. Why: Each form lives on its own tab. How: This switches to it.
+import { senFilFun   } from '../support/app.ts';    // What: Send Filled Function. Why: The failed, sent, and copied checks send the form with the server's answer faked. How: This fills the open form, fakes the answer, and presses "Send".
+import { subHolFun   } from '../support/app.ts';    // What: Submit Holiday Function. Why: The holiday result needs a holiday added through the real form. How: This fills the form and presses "Add".
+import { test        } from '@playwright/test';     // What: Test. Why: Each check is its own test. How: This declares them.
 
 
 import type { Page } from '@playwright/test'; // What: Page. Why: The helpers drive a Playwright page. How: This types their page parameter.
@@ -559,7 +560,7 @@ test( 'a skipped Today reminder is announced through the shared live region', as
 	await addRemFun( curPagObj, 'Skipped Reminder' ); // What: Reminder Add Call. Why: The card appears once the reminder is added. How: This adds the reminder through the quick-add form.
 
 
-	const carLoc = curPagObj.locator( '[data-element-name-hook~="remCarArt"]:not( [data-element-name-hook~="tutCarArt"] )' ).filter( { has : curPagObj.getByRole( 'button', { name : /Skipped Reminder/ } ) } ); // What: Card Locator. Why: The skip works on the new reminder's own card. How: This finds the real reminder card whose check button names it.
+	const carLoc = curPagObj.locator( REM_CAR_STR ).filter( { has : curPagObj.getByRole( 'button', { name : /Skipped Reminder/ } ) } ); // What: Card Locator. Why: The skip works on the new reminder's own card. How: This finds the real reminder card whose check button names it.
 
 
 	await carLoc.getByRole( 'button', { name : 'Skip reminder' } ).click(); // What: Skip Open Call. Why: "Skip reminder" opens the confirm. How: This presses it.
