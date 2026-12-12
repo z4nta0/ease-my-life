@@ -708,7 +708,8 @@ body[data-tour-active] { /* What: Tour Running. Why: While a tour runs, every ta
 
 }
 
-[data-new-tab-note] { /* What: New Tab Note. Why: A link or button that opens a new tab has to say so to a screen reader, without changing the design. How: This clips the note after its text to one invisible pixel, keeping it in the accessible name, the same way the live region is hidden. */
+[data-new-tab-note],
+.livRegDiv { /* What: Visually Hidden Elements. Why: A new tab note and the live region must stay in the accessibility tree, the note to name its link or button and the region to announce status changes reliably, without showing or changing the design. How: This clips each to one invisible pixel instead of hiding it with display none, the usual visually hidden technique. */
 
 
 	border      : 0;
@@ -728,22 +729,6 @@ body[data-tour-active] { /* What: Tour Running. Why: While a tour runs, every ta
 
 
 	scroll-padding-inline : var( --fad-edg-off, 0 ); /* Fade Edge Offset, set by each faded rail's module, falling back to 0 */
-
-
-}
-
-.livRegDiv { /* What: Live Region Div. Why: Status changes must be announced reliably, so the region exists from load and stays in the accessibility tree. How: This clips it to one invisible pixel instead of hiding it with display none. */
-
-
-	border      : 0;
-	clip-path   : inset( 50% );
-	height      : 1px;
-	margin      : -1px;
-	overflow    : hidden;
-	padding     : 0;
-	position    : absolute;
-	white-space : nowrap;
-	width       : 1px;
 
 
 }
