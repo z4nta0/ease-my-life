@@ -23,7 +23,7 @@ import { PIC_HEL_ARR  } from '../../help/pickers-catalog.tsx';      // What: Pic
 import { PicForCom    } from './picker-form.tsx';                   // What: Picker Form Component. Why: Creating a picker happens in the same slot a picker's view would occupy. How: This is rendered while the create form is open.
 import { PicVieCom    } from './picker-view.tsx';                   // What: Picker View Component. Why: The selected picker's run stage and pool list render below the picker rails. How: This is rendered for the active picker whenever the create form is closed.
 import { redMotFun    } from '../../utils/motion.ts';               // What: Reduced Motion Function. Why: The create form's close delay must be skipped for a user who prefers reduced motion. How: This is checked before the create form's scroll-then-close delay.
-import { scrBehFun    } from '../../utils/motion.ts';               // What: Scroll Behavior Function. Why: Script-driven scrolls here should jump instead of glide for a user who prefers reduced motion. How: This is called for each scroll's behavior.
+import { scrMaiFun    } from './main-scroll.ts';                    // What: Scroll Main Function. Why: The create form's close and step paths scroll the app's main area back to its top. How: This is called with no arguments to scroll the main scroller to its top.
 import { SED_NAM_OBJ  } from '../../state/seed.ts';                 // What: Seed Namespace Object. Why: This is the canonical lookup of every picker mode's own label and hint text. How: This is read (MOD_DEF_OBJ) for each mode's label in the Type filter pills, their sort order, and each tab's mode line.
 import { sedPicFun    } from '../../help/sample-data.ts';           // What: Seed Pickers Function. Why: Help mode needs real pickers of every mode, plus a conditional-gated one, to point its tooltips at. How: This is called the moment help mode turns on.
 import { useEdgFadFun } from '../../ui/edge-fade.ts';               // What: Use Edge Fade Function. Why: Every scrolling rail row needs its fades wired and torn down with the component. How: This is called once, with the rail refs and the values that change what overflows.
@@ -477,26 +477,6 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 
 	// #region Create Form Closing
 
-	const scrTopFun = () => { // What: Scroll Top Function. Why: The create form's cancel and success paths both scroll the app's main scroller back to the top, so one function does it. How: This queries for the appConMai scroller directly and scrolls it, if found.
-
-
-		const scrConEle = document.querySelector( '[data-element-name-hook~="appConMai"]' ); // What: Scroll Container Element. Why: The scroll call below needs the actual live DOM node. How: This queries for the appConMai element directly.
-
-
-		if ( scrConEle ) scrConEle.scrollTo({ // What: Scroll Call Guard. Why: Only a genuinely-found container should be scrolled. How: This scrolls the main scroller to the top if it exists.
-
-
-			behavior : scrBehFun(), // What: Behavior. Why: A user who prefers reduced motion gets an instant jump instead of a glide. How: This picks 'auto' under reduced motion, otherwise 'smooth'.
-			top      : 0            // What: Top. Why: The page's start is its top. How: This scrolls to y 0.
-
-
-		});
-
-
-	};
-
-
-
 	// #region canCreFun
 
 	/**
@@ -528,7 +508,7 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 
 
 
-		scrTopFun(); // What: Scroll Up Call. Why: The tall form needs to still be mounted while this scroll actually plays, or there's nothing to glide past. How: This calls scrTopFun while creOpeBoo is still true.
+		scrMaiFun(); // What: Scroll Up Call. Why: The tall form needs to still be mounted while this scroll actually plays, or there's nothing to glide past. How: This calls scrTopFun while creOpeBoo is still true.
 
 		setTimeout( () => setCreOpeBoo( false ), 240 ); // What: Delayed Close Call. Why: The form must not vanish until the scroll-up glide has had time to actually finish. How: This closes the form 240ms later.
 
@@ -865,7 +845,7 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 
 
 
-								scrTopFun(); // What: Scroll Up Call. Why: The tall form needs to still be mounted while this scroll actually plays, or there's nothing to glide past. How: This calls the shared scrTopFun while creOpeBoo is still true.
+								scrMaiFun(); // What: Scroll Up Call. Why: The tall form needs to still be mounted while this scroll actually plays, or there's nothing to glide past. How: This calls the shared scrTopFun while creOpeBoo is still true.
 
 								setTimeout( finAniFun, 240 ); // What: Delayed Finish Call. Why: The form must not vanish until the scroll-up glide has had time to actually finish. How: This calls finAniFun 240ms later.
 

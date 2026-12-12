@@ -14,19 +14,20 @@ import { CodConCom    } from '../../ui/conditional-controls.tsx'; // What: Condi
 import { ColDisCom    } from '../../ui/collapse.tsx';             // What: Collapse Disclosure Component. Why: Several optional sections need an animated expand/collapse instead of an abrupt show/hide. How: This wraps each optional section, such as the add-group input, gated on its own open condition.
 import { conDraFun    } from '../../ui/conditional-controls.tsx'; // What: Conditional Draft Function. Why: Starting a new inline conditional needs a sensible starting draft shape. How: This builds the initial draft at mount and again whenever the user opens the "Add New Conditional" pill, seeded from the picker's own name.
 import { durMilFun    } from '../../utils/rhythm.ts';             // What: Duration Millisecond Function. Why: Timers that wait on a CSS animation must end with it. How: This returns a duration step's length in milliseconds, matching the stylesheet's own --dur-* tokens.
+import { EdiDelCom    } from './pool-row-parts.tsx';              // What: Edit Delete Component. Why: A pool row's edit and delete buttons are the same markup in the picker view and in the create form. How: This renders the row's edit button and its delete control, passed this module's classes.
 import { emlTouObj    } from '../../state/tour-bus.ts';           // What: Ease-My-Life Tour Object. Why: A new draft item's tour prefill needs the shared tour bus's current value synchronously, not through React state. How: This is read via emlTouObj.get() when staging a new draft item's tour prefill.
-import { firTarFun    } from '../../ui/focus-handoff.ts';         // What: First Target Function. Why: A confirmed pool row delete must name the next row's control, then the add button, as one lookup. How: This is called once in the row's Delete click.
 import { IcoSvgCom    } from '../../ui/icon.tsx';                 // What: Icon SVG Component. Why: Buttons and status rows throughout this file need a small recognizable glyph. How: This is rendered wherever an icon is needed, given a name and a size.
-import { InfTipCom    } from '../../ui/info-tip.tsx';             // What: Info Tip Component. Why: A pool row's Delete must explain why it is unavailable once the pool is at its 2-item floor. How: This wraps that row's trash glyph with the requirement as its tip.
 import { IteCarCom    } from './item-card.tsx';                   // What: Item Card Component. Why: Adding or editing a pool item opens the shared item card, holding the same weight/ease editor the Today tab uses. How: This is rendered below the pool list, wired to the local draft-item actions.
 import { norConFun    } from '../../core/pickers.ts';             // What: Normalize Conditional Function. Why: A new inline conditional's name must be compared against existing ones the same way the store itself normalizes them. How: This is called on the conditional draft's own name before checking it for a collision.
 import { norGroFun    } from '../../core/pickers.ts';             // What: Normalize Group Function. Why: A newly-typed group name must be normalized the same way the store itself normalizes group names. How: This is called on the new-group input's value to compute the picker's effective group.
 import { penFacFun    } from './pending-edit.ts';                 // What: Pending Factory Function. Why: Opening an item's editor from any state works the same here as in the other Pickers file. How: This builds this file's own opePenFun and staEdiFun over its state.
 import { PIC_NAM_OBJ  } from '../../core/pickers.ts';             // What: Pickers Namespace Object. Why: A newly added item takes the same default drift band and full-charge ceiling the pickers module uses, and its ease band reads as days. How: This is read for those shared defaults, such as DEF_EAS_OBJ, and called to convert the band to days.
+import { PooDelCom    } from './pool-row-parts.tsx';              // What: Pool Delete Component. Why: A pool row's inline delete confirmation is the same markup in the picker view and in the create form. How: This renders the confirm in place of the row's content while its delete is pending.
 import { ranIdeFun    } from '../../utils/random-id.ts';          // What: Random Identifier Function. Why: A new item needs a stable ID from the moment it's added. How: This mints an 'it_' ID.
 import { redMotFun    } from '../../utils/motion.ts';             // What: Reduced Motion Function. Why: The Daily section's scroll must not wait on an animation that reduced motion skips. How: This is checked once, to drop the reveal delay to 0 under reduced motion.
 import { scrBehFun    } from '../../utils/motion.ts';             // What: Scroll Behavior Function. Why: Script-driven scrolls here should jump instead of glide for a user who prefers reduced motion. How: This is called for each scroll's behavior.
 import { scrBelFun    } from '../../ui/scroll-reveal.ts';         // What: Scroll Below Function. Why: The Daily block can unfurl below the fold. How: This scrolls the block into view once it has unfurled.
+import { scrMaiFun    } from './main-scroll.ts';                  // What: Scroll Main Function. Why: The create form's close and step paths scroll the app's main area back to its top. How: This is called with no arguments to scroll the main scroller to its top.
 import { scrRevFun    } from '../../ui/scroll-reveal.ts';         // What: Scroll Reveal Function. Why: The below-the-list slot can sit well out of view. How: This scrolls the slot into view once it has laid out.
 import { scrStaFun    } from '../../utils/motion.ts';             // What: Scroll Start Function. Why: Selecting a conditional pins its pill to the front of the rail, which should be scrolled back into view. How: This is called with the rail's element once a pill is selected.
 import { SED_NAM_OBJ  } from '../../state/seed.ts';               // What: Seed Namespace Object. Why: This is the canonical lookup of every picker mode's own label and hint text. How: This is read (MOD_DEF_OBJ) throughout to show the active mode's label/hint and to render the mode-choice radio list.
@@ -508,23 +509,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 
 
-			const scrConEle = document.querySelector( '[data-element-name-hook~="appConMai"]' ); // What: Scroll Container Element. Why: No scrollable ancestor was found in the walk above, so the shared app-wide scroller is the fallback target. How: This queries for the main element directly.
-
-
-			if ( scrConEle ) { // What: Fallback Scroll Guard. Why: Only a genuinely-found fallback container should be scrolled. How: This scrolls the app content container to the top if it exists.
-
-
-				scrConEle.scrollTo({ // What: Fallback Scroll Call. Why: This is the actual reset of the main container. How: This scrolls scrConEle to its top.
-
-
-					behavior : scrBehFun(), // What: Behavior. Why: A user who prefers reduced motion gets an instant jump instead of a glide. How: This picks 'auto' under reduced motion, otherwise 'smooth'.
-					top      : 0            // What: Top. Why: The form's start is the top of the page. How: This scrolls to y 0.
-
-
-				});
-
-
-			}
+			scrMaiFun(); // What: Fallback Scroll Call. Why: No scrollable ancestor was found in the walk above, so the shared app-wide scroller is the fallback target. How: This scrolls the app content container to the top, if it exists.
 
 
 		} );
@@ -1943,54 +1928,17 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 											{ conDelStr === curIteObj.id ? ( // What: Delete Confirm Check. Why: A row pending delete confirmation replaces its own normal content entirely. How: This renders the confirm row while conDelStr matches this item, otherwise the row's real content below.
 
 
-												<div className={` ${ cssModObj.delConDiv }   ${ conLeaStr === curIteObj.id ? cssModObj.delConDivLeaving : '' } `}>{ /* What: Delete Confirm Div Element. Why: The delete question and its "Cancel"/"Delete" buttons form one block. How: This wraps delMesSpa and delActDiv. Its leaving modifier slides it back out once the delete is cancelled. */ }
-
-
-													<span className={ cssModObj.delMesSpa }>Delete <strong>{ curIteObj.name }</strong>?</span>{ /* What: Delete Message Span Element. Why: The user must see exactly which item they're about to remove from the draft. How: This renders curIteObj.name inside the fixed question text. */ }
-
-
-
-													<div className={ cssModObj.delActDiv }>{ /* What: Delete Actions Div Element. Why: "Cancel" and "Delete" need to sit side by side. How: This wraps those two buttons. */ }
-
-
-														<ButBasCom
-															ref={ trgMapObj.setFun( `can:${ curIteObj.id }` ) }
-
-															kinValStr='ghost'
-															sizValStr='sm'
-
-															onClick={ () => { reqFocFun( trgMapObj.getFun( `del:${ curIteObj.id }` ) ); canConFun(); } } // What: Cancel Delete Click. Why: The confirm's "Cancel" is replaced by the row's own buttons, so focus must return to its "Delete". How: This asks for focus on this row's "Delete", then backs out of the confirm.
-														>Cancel</ButBasCom>{ /* What: Button Base Component. Why: The user needs a clear way to back out of a delete they didn't mean to start. How: This calls canConFun. */ }
-
-
-
-														<ButBasCom
-															icoNamStr='traEle'
-															kinValStr='danger'
-															sizValStr='sm'
-
-															onClick={ () => { // What: On Click Handler. Why: Confirming a delete starts the row's removal animation, and the focused "Delete" goes with the confirm. How: This asks for focus on the next row's control, clears the confirm state, and marks the row as removing.
-
-
-																const nexIdeStr = cmtIteArr[ cmtIteArr.findIndex( ( iteCurObj ) => iteCurObj.id === curIteObj.id ) + 1 ]?.id; // What: Next Identifier String. Why: Focus should land on the row that takes this one's place. How: This reads the ID of the row after this one, undefined for the last row.
-																const nexDelBoo = cmtCouNum - 1 > 2;                                                                          // What: Next Delete Boolean. Why: Once 2 items remain, every row's "Delete" gives way to the explanatory tip, so it cannot hold focus. How: This is true while more than 2 items remain after this delete.
-
-
-																reqFocFun( firTarFun( ...( nexDelBoo ? [ trgMapObj.getFun( `del:${ nexIdeStr }` ) ] : [] ), trgMapObj.getFun( `edi:${ nexIdeStr }` ), trgMapObj.getFun( 'iteAdd' ) ) ); // What: Focus Request Call. Why: Focus would fall to the page once the removed row unmounts. How: This asks for the next row's "Delete" when it will stay, else its "Edit", else the "Add Item" button.
-
-																setConDelStr( null ); // What: Confirm Clear Call. Why: No row stays in its delete-confirm state. How: This resets conDelStr to null.
-
-																setRmvIdeStr( curIteObj.id ); // What: Removing Set Call. Why: The row plays its removal animation before the item is dropped. How: This writes this row's ID into rmvIdeStr.
-
-
-															} }
-														>Delete</ButBasCom>{ /* What: Button Base Component. Why: This is the actual confirmed removal action. How: This clears the confirm state and starts the row's own removal animation. */ }
-
-
-													</div>
-
-
-												</div>
+												<PooDelCom
+													canConFun={ canConFun }
+													claObj={ cssModObj }
+													conLeaBoo={ conLeaStr === curIteObj.id }
+													curIteObj={ curIteObj }
+													iteArr={ cmtIteArr }
+													reqFocFun={ reqFocFun }
+													setConDelStr={ setConDelStr }
+													setRmvIdeStr={ setRmvIdeStr }
+													trgMapObj={ trgMapObj }
+												/> // What: Pool Delete Component. Why: A row pending delete confirmation shows the shared confirm in place of its normal content. How: This is passed this module's classes, the item, the pool, and the confirm, removal, and focus handling.
 
 
 											) : ( // What: Row Content Branch. Why: A row not pending delete confirmation shows its own normal name/meta/actions content instead. How: This renders the else branch, taken while conDelStr doesn't match this item.
@@ -2015,80 +1963,16 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 
 
-													<button
-														ref={ trgMapObj.setFun( `edi:${ curIteObj.id }` ) }
+													<EdiDelCom
+														claObj={ cssModObj }
+														curIteObj={ curIteObj }
+														iteCouNum={ cmtCouNum }
+														reqFocFun={ reqFocFun }
+														setConDelStr={ setConDelStr }
+														trgMapObj={ trgMapObj }
 
-														className={ cssModObj.pooEdiBut }
-
-														type='button'
-
-														aria-label={ `Edit ${ curIteObj.name }` }
-														title='Edit'
-
-														onClick={ () => staDraFun( curIteObj.id ) }
-													>{ /* What: Pool Edit Button Element. Why: Every row needs a way to open its own item in the shared editor slot below. How: This calls staDraFun with this row's own item ID. */ }
-
-
-														<IcoSvgCom
-															className={ cssModObj.pooEdiSvg }
-
-															icoNamStr='ediEle'
-															sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
-														/>{ /* What: Icon SVG Component. Why: The edit action needs a recognizable pencil glyph. How: This renders the 'ediEle' icon at a fixed size. */ }
-
-
-													</button>
-
-
-
-													{ cmtCouNum <= 2 ? ( // What: Delete Guard Check. Why: A picker must always keep at least 2 committed items, so the last two rows can't offer a real delete button at all. How: This renders a disabled, explanatory InfTipCom instead of a working "Delete" button whenever the pool is at that floor.
-
-
-														<InfTipCom
-															className={ cssModObj.pooDelSpa }
-
-															actNamStr='Delete'
-															labTexStr='Pickers require at least 2 items in their list. Add another item first, or delete the entire picker instead.'
-														>{ /* What: Info Tip Component. Why: The user should understand why "Delete" is unavailable rather than it just silently not working. How: This wraps the trash glyph with the explanatory tooltip above. */ }
-
-
-															<IcoSvgCom
-																icoNamStr='traEle'
-																sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
-															/>{ /* What: Icon SVG Component. Why: The delete action needs a recognizable trash glyph. How: This renders the 'traEle' icon at a fixed size. */ }
-
-
-														</InfTipCom>
-
-
-													) : ( // What: Delete Button Branch. Why: With more than 2 committed items in the draft, a real working "Delete" button belongs here instead. How: This renders the else branch, taken while the draft pool is above that floor.
-
-
-														<button
-															ref={ trgMapObj.setFun( `del:${ curIteObj.id }` ) }
-
-															className={ cssModObj.pooDelBut }
-
-															type='button'
-
-															aria-label={ `Delete ${ curIteObj.name }` }
-
-															onClick={ () => { reqFocFun( trgMapObj.getFun( `can:${ curIteObj.id }` ) ); setConDelStr( curIteObj.id ); } } // What: Open Confirm Click. Why: The row's "Delete" is replaced by its confirm, so focus must move to the confirm's "Cancel". How: This asks for focus on this row's "Cancel", then opens the confirm.
-														>{ /* What: Pool Delete Button Element. Why: This starts this row's own delete-confirm flow. How: This writes curIteObj.id into conDelStr. */ }
-
-
-															<IcoSvgCom
-																className={ cssModObj.pooDelSvg }
-
-																icoNamStr='traEle'
-																sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
-															/>{ /* What: Icon SVG Component. Why: The delete action needs a recognizable trash glyph. How: This renders the 'traEle' icon at a fixed size. */ }
-
-
-														</button>
-
-
-													) }
+														onEdiFun={ () => staDraFun( curIteObj.id ) }
+													/>{ /* What: Edit Delete Component. Why: Every row needs its own edit button and a delete control that opens the confirm, or explains why it is unavailable. How: This is passed this module's classes, the item, the pool's size, and the edit, confirm, and focus handling. */ }
 
 
 												</React.Fragment>
