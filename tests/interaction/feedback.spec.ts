@@ -1289,6 +1289,55 @@ function stiConFun ( conCurEle : Element, conSelStr : string ) : { dowBoo : bool
 
 
 
+// #region focSetFun
+
+/**
+ * focSetFun = Focus Set Function
+ *
+ * @summary
+ * Focuses a control the way a keyboard focuses it, so its focus ring draws,
+ * or blurs it. It does nothing to an element that isn't an HTML element.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param hanCurObj - Handle Current Object: The control to focus or blur.
+ * @param focBoo    - Focus Boolean: Whether to focus the control, rather than
+ *                    blur it.
+ *
+ * @returns A promise that settles once the control is focused or blurred,
+ *          with no value.
+ *
+ * @example
+ * ```ts
+ * await focSetFun(conCurObj, true) // => Promise<void>
+ * ```
+ *
+*/
+
+async function focSetFun ( hanCurObj : ElementHandle< Element >, focBoo : boolean ) : Promise< void > {
+
+
+	await hanCurObj.evaluate( ( conCurEle, focCurBoo ) => { // What: Focus Set Call. Why: The focus look is read with the control focused the way a keyboard focuses it, and the unfocused look with it blurred. How: This runs in the page, where the control's own focus and blur methods are.
+
+
+		if ( !( conCurEle instanceof HTMLElement ) ) return; // What: Element Guard. Why: Only an HTML element can take focus. How: This returns for any other element.
+
+
+
+		if ( focCurBoo ) conCurEle.focus( { focusVisible : true } ); // What: Keyboard Focus Call. Why: The focus ring shows only for keyboard focus, and a script's focus draws it only with this option. How: This focuses the control the way a keyboard does.
+
+		else conCurEle.blur(); // What: Blur Call. Why: The unfocused look is read with the control blurred. How: This blurs the control.
+
+
+	}, focBoo );
+
+
+}
+
+// #endregion focSetFun
+
+
+
 // #region feeProFun
 
 /**
@@ -1379,7 +1428,7 @@ async function feeProFun ( curPagObj : Page, staIdeStr : string, redMotBoo : boo
 
 
 
-		if ( offScrBoo ) await conCurObj.evaluate( ( conCurEle ) => { if ( conCurEle instanceof HTMLElement ) conCurEle.focus( { focusVisible : true } ); } ); // What: Off Screen Focus Call. Why: The skip link only slides into view once it's focused, and is hovered and pressed there. How: This focuses it, so the rest settle call lets it arrive before its resting look is read.
+		if ( offScrBoo ) await focSetFun( conCurObj, true ); // What: Off Screen Focus Call. Why: The skip link only slides into view once it's focused, and is hovered and pressed there. How: This focuses it, so the rest settle call lets it arrive before its resting look is read.
 
 
 
@@ -1411,21 +1460,21 @@ async function feeProFun ( curPagObj : Page, staIdeStr : string, redMotBoo : boo
 
 		await parMovFun( curPagObj ); // What: Pointer Park Call. Why: The focus look is compared with no hover on it. How: This moves the pointer to a clear spot.
 
-		await conCurObj.evaluate( ( conCurEle ) => { if ( conCurEle instanceof HTMLElement ) conCurEle.blur(); } ); // What: Control Blur Call. Why: The focus look is compared with the control unfocused, and a press or the off screen focus may have focused it. How: This blurs it, so the skip link slides back out.
-		await looHanObj.evaluate( aniFinFun );                                                                      // What: Blur Settle Call. Why: The unfocused look is read once the hover and focus have faded. How: This waits two frames, then for every finite animation on the element, inside it, and above it to end.
+		await focSetFun( conCurObj, false );   // What: Control Blur Call. Why: The focus look is compared with the control unfocused, and a press or the off screen focus may have focused it. How: This blurs it, so the skip link slides back out.
+		await looHanObj.evaluate( aniFinFun ); // What: Blur Settle Call. Why: The unfocused look is read once the hover and focus have faded. How: This waits two frames, then for every finite animation on the element, inside it, and above it to end.
 
 
 		const bluSnaArr = await looHanObj.evaluate( snaEleFun, FOC_PRO_ARR ); // What: Blur Snapshot Array. Why: The unfocused look is what focus is compared with. How: This records the control and everything inside it, outline included.
 
 
-		await conCurObj.evaluate( ( conCurEle ) => { if ( conCurEle instanceof HTMLElement ) conCurEle.focus( { focusVisible : true } ); } ); // What: Keyboard Focus Call. Why: The focus ring shows only for keyboard focus, and a script's focus draws it in every engine only when it asks to show the ring. How: This focuses the control with focusVisible set.
-		await looHanObj.evaluate( aniFinFun );                                                                                                // What: Focus Settle Call. Why: The focused look is read once it has eased in. How: This waits two frames, then for every finite animation on the element, inside it, and above it to end.
+		await focSetFun( conCurObj, true );    // What: Keyboard Focus Call. Why: The focus ring shows only for keyboard focus, and a script's focus draws it in every engine only when it asks to show the ring. How: This focuses the control with focusVisible set.
+		await looHanObj.evaluate( aniFinFun ); // What: Focus Settle Call. Why: The focused look is read once it has eased in. How: This waits two frames, then for every finite animation on the element, inside it, and above it to end.
 
 
 		const focSnaArr = await looHanObj.evaluate( snaEleFun, FOC_PRO_ARR ); // What: Focus Snapshot Array. Why: The focused look is compared with unfocused. How: This records it.
 
 
-		await conCurObj.evaluate( ( conCurEle ) => { if ( conCurEle instanceof HTMLElement ) conCurEle.blur(); } ); // What: Control Blur Call. Why: Left focused, the control would keep its ring, or the skip link would stay in view over whatever is probed next. How: This blurs it.
+		await focSetFun( conCurObj, false ); // What: Control Blur Call. Why: Left focused, the control would keep its ring, or the skip link would stay in view over whatever is probed next. How: This blurs it.
 
 
 		if ( offScrBoo ) await conCurObj.evaluate( aniFinFun ); // What: Skip Link Exit Wait. Why: A pointer landing on the next control while the skip link still slides out over it would hover the link instead. How: For the control that waited above the screen, this waits two frames, then for its slide back out to end.
