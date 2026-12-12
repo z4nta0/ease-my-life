@@ -378,11 +378,7 @@ function picLogFun ( allIteArr : IteRcdTyp[], allPicArr : PicRcdTyp[], isaVacFun
 
 	const dayPooFun = ( curPicObj : PicRcdTyp, dayIsoStr : string ) => ( picPooObj[ curPicObj.id ] || [] ).filter( ( curIteObj ) => !isaVacFun( curIteObj.id, dayIsoStr ) ); // What: Day Pool Function. Why: Both simulation loops below need a picker's items still active on the simulated day. How: This filters the picker's pool, dropping items isaVacFun reports inactive on dayIsoStr.
 
-	// #endregion Simulation Setup
 
-
-
-	// #region Daily Simulation
 
 	// #region logPicFun
 
@@ -482,11 +478,63 @@ function picLogFun ( allIteArr : IteRcdTyp[], allPicArr : PicRcdTyp[], isaVacFun
 	// #endregion isaOffFun
 
 
-	for ( let dayIndNum = totDayNum - 1; dayIndNum >= 1; dayIndNum-- ) { // What: Daily Simulation Loop. Why: Every past day, today excluded, needs its own simulated picks. How: This walks backward from totDayNum - 1 days ago to 1 day ago.
+
+	// #region simDayFun
+
+	/**
+	 * simDayFun = Simulated Day Function
+	 *
+	 * @summary
+	 * Works out one simulated day's own date, weekday, and YYYY-MM-DD key
+	 * from how many days before today it falls, the three values both
+	 * simulation loops start each day from.
+	 *
+	 * @author z4nta0 <https://github.com/z4nta0>
+	 *
+	 * @param dayIndNum - Day Index Number: How many days before today the
+	 *                    simulated day falls.
+	 *
+	 * @returns The day's { curDatObj, curDowNum, dayIsoStr }.
+	 *
+	 * @example
+	 * ```ts
+	 * simDayFun(11) // => { curDatObj, curDowNum, dayIsoStr }
+	 * ```
+	 *
+	*/
+
+	const simDayFun = ( dayIndNum : number ) => { // What: Simulated Day Function. Why: Both simulation loops start every day from the same date, weekday, and day key. How: This counts the date back from today with dayAgoFun, then reads its weekday and its local-calendar day key.
 
 
 		const curDatObj = dayAgoFun( dayIndNum ); // What: Current Date Object. Why: Every check and row below needs this simulated day's own real date. How: This calls dayAgoFun with dayIndNum, stepping back from today.
 		const curDowNum = curDatObj.getDay();     // What: Current Day-Of-Week Number. Why: A picker's own daysOfWeek schedule must be checked against this simulated day's own weekday. How: This reads curDatObj's own weekday via Date.getDay().
+		const dayIsoStr = isoDayFun( curDatObj ); // What: Day ISO String. Why: The inactive-state filter needs a plain comparable date string, not a Date instance. How: This converts curDatObj via isoDayFun.
+
+
+
+		return { // What: Simulated Day Return. Why: The loops need all three values of the day at once. How: This carries the date, the weekday number, and the day key under their own names.
+
+
+			curDatObj, // What: Current Date Object. Why: Rows and the weekday check read the day's date. How: This passes curDatObj through unchanged.
+			curDowNum, // What: Current Day-Of-Week Number. Why: The schedule check reads the day's weekday. How: This passes curDowNum through unchanged.
+			dayIsoStr  // What: Day ISO String. Why: The inactive-state filter reads the day's key. How: This passes dayIsoStr through unchanged.
+
+
+		};
+
+
+	};
+
+	// #endregion simDayFun
+
+	// #endregion Simulation Setup
+
+
+
+	for ( let dayIndNum = totDayNum - 1; dayIndNum >= 1; dayIndNum-- ) { // What: Daily Simulation Loop. Why: Every past day, today excluded, needs its own simulated picks. How: This walks backward from totDayNum - 1 days ago to 1 day ago.
+
+
+		const { curDatObj, curDowNum, dayIsoStr } = simDayFun( dayIndNum ); // What: Current Date Object. Why: Every check and row below needs this simulated day's own real date. How: This takes it from simDayFun, which steps back from today. // What: Current Day-Of-Week Number. Why: A picker's own daysOfWeek schedule must be checked against this simulated day's own weekday. How: This takes it from simDayFun, which reads the date's weekday. // What: Day ISO String. Why: The inactive-state filter below needs a plain comparable date string, not a Date instance. How: This takes it from simDayFun, which converts the date via isoDayFun.
 
 
 
@@ -505,7 +553,6 @@ function picLogFun ( allIteArr : IteRcdTyp[], allPicArr : PicRcdTyp[], isaVacFun
 
 
 
-			const dayIsoStr = isoDayFun( curDatObj );            // What: Day ISO String. Why: The inactive-state filter below needs a plain comparable date string, not a Date instance. How: This converts curDatObj via isoDayFun.
 			const itePooArr = dayPooFun( curPicObj, dayIsoStr ); // What: Item Pool Array And Guard. Why: An item inactive on this simulated day must not be eligible for it. How: This filters curPicObj's own pool through dayPooFun.
 
 
@@ -562,8 +609,6 @@ function picLogFun ( allIteArr : IteRcdTyp[], allPicArr : PicRcdTyp[], isaVacFun
 
 	}
 
-	// #endregion Daily Simulation
-
 
 
 	// #region Ease Down Simulation
@@ -587,8 +632,7 @@ function picLogFun ( allIteArr : IteRcdTyp[], allPicArr : PicRcdTyp[], isaVacFun
 		for ( let dayIndNum = totDayNum - 1; dayIndNum >= 1; dayIndNum-- ) { // What: Ease Down Daily Loop. Why: This picker's own decay must be simulated one day at a time, in order, since each day's own charge depends on the day before it. How: This walks backward from totDayNum - 1 days ago to 1 day ago.
 
 
-			const curDatObj = dayAgoFun( dayIndNum ); // What: Current Date Object. Why: Every check and row below needs this simulated day's own real date. How: This calls dayAgoFun with dayIndNum, stepping back from today.
-			const curDowNum = curDatObj.getDay();     // What: Current Day-Of-Week Number. Why: This picker's own daysOfWeek schedule must be checked against this simulated day's own weekday. How: This reads curDatObj's own weekday via Date.getDay().
+			const { curDatObj, curDowNum, dayIsoStr } = simDayFun( dayIndNum ); // What: Current Date Object. Why: Every check and row below needs this simulated day's own real date. How: This takes it from simDayFun, which steps back from today. // What: Current Day-Of-Week Number. Why: This picker's own daysOfWeek schedule must be checked against this simulated day's own weekday. How: This takes it from simDayFun, which reads the date's weekday. // What: Day ISO String. Why: The inactive-state filter below needs a plain comparable date string, not a Date instance. How: This takes it from simDayFun, which converts the date via isoDayFun.
 
 
 			if ( !CAD_NAM_OBJ.isaDayFun( curPicObj, curDowNum ) ) continue; // What: Schedule Skip Guard. Why: This picker not being scheduled for this simulated day's own weekday means no decay tick happens at all today. How: This skips the day when curPicObj's own daysOfWeek excludes curDowNum.
@@ -599,7 +643,6 @@ function picLogFun ( allIteArr : IteRcdTyp[], allPicArr : PicRcdTyp[], isaVacFun
 
 
 
-			const dayIsoStr = isoDayFun( curDatObj );            // What: Day ISO String. Why: The inactive-state filter below needs a plain comparable date string, not a Date instance. How: This converts curDatObj via isoDayFun.
 			const itePooArr = dayPooFun( curPicObj, dayIsoStr ); // What: Item Pool Array And Guard. Why: An item inactive on this simulated day must not be eligible to become (or remain) active. How: This filters curPicObj's own pool through dayPooFun.
 
 
