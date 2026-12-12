@@ -2674,7 +2674,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 
-			if ( Array.isArray( picRcdObj.daysOfWeek ) && !picRcdObj.daysOfWeek.includes( dowTodNum ) ) continue; // What: Weekday Gate. Why: A picker scoped to specific weekdays must not run on any other day. How: This skips picIdeStr when daysOfWeek is a real array that doesn't include dowTodNum.
+			if ( !CAD_NAM_OBJ.isaDayFun( picRcdObj, dowTodNum ) ) continue; // What: Weekday Gate. Why: A picker scoped to specific weekdays must not run on any other day. How: This skips picIdeStr when daysOfWeek is a real array that doesn't include dowTodNum.
 
 
 
@@ -3497,7 +3497,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 			const holOkaBoo = !( curPicObj.skipHolidays && holNowBoo );                                             // What: Holiday Okay Boolean. Why: A picker set to skip holidays doesn't run on one. How: This is false only when the picker skips holidays and today is one.
 			const isaDaiBoo = staAppObj.daily.pickerIds.includes( curPicObj.id );                                   // What: Is-A Daily Boolean. Why: Only pickers in the Daily Generator run on their own. How: This checks the daily picker list.
 			const isaVisBoo = !curPicObj.hidden;                                                                    // What: Is-A Visible Boolean. Why: A still-hidden sample picker never runs. How: This negates the hidden flag.
-			const schTodBoo = !Array.isArray( curPicObj.daysOfWeek ) || curPicObj.daysOfWeek.includes( dowTodNum ); // What: Scheduled Today Boolean. Why: A picker limited to certain weekdays skips the others. How: This is true with no weekday list, or when today is in it.
+			const schTodBoo = CAD_NAM_OBJ.isaDayFun( curPicObj, dowTodNum ); // What: Scheduled Today Boolean. Why: A picker limited to certain weekdays skips the others. How: This is true with no weekday list, or when today is in it.
 
 
 

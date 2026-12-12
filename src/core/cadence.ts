@@ -185,6 +185,37 @@ const isaCadFun = ( cadValStr : string | undefined ) : cadValStr is CadNamTyp =>
 // #endregion isaCadFun
 
 
+// #region isaDayFun
+
+/**
+ * isaDayFun = Is-A Day Function
+ *
+ * @summary
+ * Whether a picker is scheduled on a given weekday. A picker with no
+ * daysOfWeek list runs every day, and one with a list runs only on the
+ * weekdays it names.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param picCadObj - Picker Cadence Object: The picker-shaped object whose
+ *                    daysOfWeek is checked.
+ * @param dowValNum - Day-Of-Week Value Number: The weekday to check, 0 for
+ *                    Sunday through 6 for Saturday.
+ *
+ * @returns Whether the picker runs on that weekday.
+ *
+ * @example
+ * ```ts
+ * isaDayFun(picCadObj, 1) // => true
+ * ```
+ *
+*/
+
+const isaDayFun = ( picCadObj : CadFieTyp, dowValNum : number ) : boolean => !Array.isArray( picCadObj.daysOfWeek ) || picCadObj.daysOfWeek.includes( dowValNum ); // What: Is-A Day Function. Why: The generators, the history simulation, and the Today tab's skip check all gate a picker on its own weekday list the same way. How: This is true with no weekday list, or when dowValNum is in it.
+
+// #endregion isaDayFun
+
+
 
 type CadNorTyp = Required< Pick< PicRcdTyp, 'anchorDay' | 'anchorDom' | 'anchorDow' | 'anchorMonth' | 'cadence' | 'dateMode' | 'nthOrdinal' | 'nthWeekday' > >; // What: Cadence Normalized Type. Why: norCadFun hands back a complete, defaulted set of cadence fields. How: This picks those eight fields from PicRcdTyp, every one required.
 
@@ -731,6 +762,7 @@ const CAD_NAM_OBJ = { // What: Cadence Namespace Object. Why: This file's cadenc
 	enfWeeFun : enfWeeFun, // What: Enforce Weekly Function. Why: Callers need a weekly picker's own anchor day folded back into its selected days by this exact name. How: This exports enfWeeFun under its own matching name.
 	fulPerFun : fulPerFun, // What: Full Period Function. Why: Callers check whether a picker has already completed its own current period by this exact name. How: This exports fulPerFun under its own matching name.
 	isaCadFun : isaCadFun, // What: Is-A Cadence Function. Why: Callers validate an arbitrary string as a real cadence value by this exact name. How: This exports isaCadFun under its own matching name.
+	isaDayFun : isaDayFun, // What: Is-A Day Function. Why: Callers check whether a picker runs on a given weekday by this exact name. How: This exports isaDayFun under its own matching name.
 	locTipFun : locTipFun, // What: Locked Tip Function. Why: Callers need the explanatory tooltip text for a weekly cadence's own locked anchor day by this exact name. How: This exports locTipFun under its own matching name.
 	norCadFun : norCadFun, // What: Normalize Cadence Function. Why: Callers need every cadence-related field a picker needs filled in, defaulted consistently, by this exact name. How: This exports norCadFun under its own matching name.
 	perKeyFun : perKeyFun, // What: Period Key Function. Why: Callers need a given date's own comparable period key by this exact name. How: This exports perKeyFun under its own matching name.
