@@ -1,0 +1,90 @@
+
+
+
+/**
+ * square-card.css = Square Card Styles
+ *
+ * @summary
+ * The styles the two square product cards (the sync card and the tip card)
+ * share: the page body, the 1,200px card square, its faint grid lines, and
+ * its title and subtitle lines. Each card's own stylesheet imports this file
+ * after the app's font faces and global stylesheet, and adds the rule for its
+ * own illustration.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+*/
+
+
+
+body { /* What: Page Body. Why: The card should fill the page with nothing around it. How: This sets the page color and clears the body's margin. */
+
+
+	background : var( --bac-pag-col ); /* Background Page Color = oklch( 0.985 0.003 240 ) */
+	margin     : 0;
+
+
+}
+
+
+
+/* #region carSquDiv */
+
+.carSquDiv { /* What: Card Square Div. Why: The product image is a square, so everything sits in one 1,200px square. How: This stacks the illustration and the text in the center over the icon's own faint grid. */
+
+
+	align-items     : center;
+	background      : var( --bac-pag-col );                /* Background Page Color = oklch( 0.985 0.003 240 ) */
+	box-sizing      : border-box;
+	display         : flex;
+	flex-direction  : column;
+	gap             : calc( var( --ver-rhy-p03 ) * 1rem ); /* Vertical Rhythm Base Plus 3 ~= 33.876px */
+	height          : 1200px;
+	justify-content : center;
+	overflow        : hidden;
+	position        : relative;
+	width           : 1200px;
+
+
+}
+
+.griLinSvg { /* What: Grid Lines SVG. Why: The app icon sits on a faint grid, and the card echoes it. How: This fills the card behind everything else. */
+
+
+	inset    : 0;
+	position : absolute;
+
+
+}
+
+.titTexHea { /* What: Title Text Heading. Why: The card's main line should be readable at thumbnail size. How: This sets it large in the main brand face. */
+
+
+	color       : var( --tex-mai-col );                /* Text Main Color = oklch( 0.17 0.012 250 ) */
+	font-family : var( --fon-fam-br1 );                /* Font Family Brand 1 = 'Shantell Sans', then the main font */
+	font-size   : calc( var( --ver-rhy-p07 ) * 1rem ); /* Vertical Rhythm Base Plus 7 ~= 104.323px */
+	font-weight : 700;
+	line-height : var( --ver-rhy-m01 );                /* Vertical Rhythm Base Minus 1 = 1 */
+	margin      : 0;
+	position    : relative;
+
+
+}
+
+.subTexPar { /* What: Subtitle Text Paragraph. Why: The card's second line names the product or what the tip supports. How: This sets it in the second brand face, muted. */
+
+
+	color       : var( --tex-mut-col ); /* Text Muted Color = oklch( 0.5 0.012 250 ) */
+	font-family : var( --fon-fam-br2 ); /* Font Family Brand 2 = 'Quicksand', then the main font */
+	font-size   : var( --fon-siz-p06 ); /* Font Size Base Plus 6 ~= 59.447px */
+	font-weight : 600;
+	line-height : var( --ver-rhy-m01 ); /* Vertical Rhythm Base Minus 1 = 1 */
+	margin      : 0;
+	position    : relative;
+
+
+}
+
+/* #endregion carSquDiv */
+
+

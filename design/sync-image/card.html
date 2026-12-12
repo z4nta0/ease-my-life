@@ -13,57 +13,26 @@
 
 		<!-- #region Document -->
 
-		<meta charset='utf-8' />                                <!-- What: Character Set Meta. Why: The card's text has to decode as UTF-8. How: This sits first in the head. -->
-		<title>Sync Card</title>                                <!-- What: Page Title Element. Why: The file should say what it is when opened in a browser. How: This names it. -->
-		<link rel='stylesheet' href='/src/styles/fonts.css' />  <!-- What: Fonts Stylesheet Link. Why: The card should be set in the app's own typefaces. How: This loads its font faces from the render server. -->
-		<link rel='stylesheet' href='/src/styles/styles.css' /> <!-- What: Styles Stylesheet Link. Why: The card should read the app's colors and sizes, and its 11px root. How: This loads the global stylesheet and its tokens after the font faces. -->
+		<meta charset='utf-8' /> <!-- What: Character Set Meta. Why: The card's text has to decode as UTF-8. How: This sits first in the head. -->
+		<title>Sync Card</title> <!-- What: Page Title Element. Why: The file should say what it is when opened in a browser. How: This names it. -->
 
 		<!-- #endregion Document -->
 
 
 		<!-- #region Card Styles -->
 
-		<style>/* What: Card Styles. Why: The card is drawn from the app's own tokens so it looks like the app. How: This lays out the square card, its grid lines and devices illustration, and its two lines of text. */
+		<style>/* What: Card Styles. Why: The card is drawn from the app's own tokens so it looks like the app. How: This imports the app's font faces, global stylesheet, and the square cards' shared styles, then adds the rule for this card's illustration. */
 
 
-			body { /* What: Page Body. Why: The card should fill the page with nothing around it. How: This sets the page color and clears the body's margin. */
+			@import url( '../../src/styles/fonts.css' );  /* What: Fonts Import. Why: The card should be set in the app's own typefaces. How: This loads its font faces. */
+			@import url( '../../src/styles/styles.css' ); /* What: Styles Import. Why: The card should read the app's colors and sizes, and its 11px root. How: This loads the global stylesheet and its tokens after the font faces. */
+			@import url( '../square-card.css' );          /* What: Square Card Import. Why: The two square cards share their body, square, grid lines, and text lines. How: This loads those styles after the app's own, so they read its tokens. */
 
-
-				background : var( --bac-pag-col ); /* Background Page Color = oklch( 0.985 0.003 240 ) */
-				margin     : 0;
-
-
-			}
 
 
 			/* #region carSquDiv */
 
-			.carSquDiv { /* What: Card Square Div. Why: The product image is a square, so everything sits in one 1,200px square. How: This stacks the devices and the text in the center over the icon's own faint grid. */
-
-
-				align-items     : center;
-				background      : var( --bac-pag-col );                /* Background Page Color = oklch( 0.985 0.003 240 ) */
-				box-sizing      : border-box;
-				display         : flex;
-				flex-direction  : column;
-				gap             : calc( var( --ver-rhy-p03 ) * 1rem ); /* Vertical Rhythm Base Plus 3 ~= 33.876px */
-				height          : 1200px;
-				justify-content : center;
-				overflow        : hidden;
-				position        : relative;
-				width           : 1200px;
-
-
-			}
-
-			.griLinSvg { /* What: Grid Lines SVG. Why: The app icon sits on a faint grid, and the card echoes it. How: This fills the card behind everything else. */
-
-
-				inset    : 0;
-				position : absolute;
-
-
-			}
+			/* What: Card Square Div Pointer. Why: The card square, its grid lines, and its title and subtitle lines are styled by the shared square card stylesheet imported above. How: Only the illustration's own rule is written here, in markup order between the grid lines and the title. */
 
 			.devIllSvg { /* What: Devices Illustration SVG. Why: The two devices are the card's main image. How: This sizes them above the text. */
 
@@ -71,34 +40,6 @@
 				height   : 600px;
 				position : relative;
 				width    : 600px;
-
-
-			}
-
-			.titTexHea { /* What: Title Text Heading. Why: The feature is the main line, readable at thumbnail size. How: This sets it large in the main brand face. */
-
-
-				color       : var( --tex-mai-col );                /* Text Main Color = oklch( 0.17 0.012 250 ) */
-				font-family : var( --fon-fam-br1 );                /* Font Family Brand 1 = 'Shantell Sans', then the main font */
-				font-size   : calc( var( --ver-rhy-p07 ) * 1rem ); /* Vertical Rhythm Base Plus 7 ~= 104.323px */
-				font-weight : 700;
-				line-height : var( --ver-rhy-m01 );                /* Vertical Rhythm Base Minus 1 = 1 */
-				margin      : 0;
-				position    : relative;
-
-
-			}
-
-			.subTexPar { /* What: Subtitle Text Paragraph. Why: The card names the product. How: This sets it in the second brand face, muted. */
-
-
-				color       : var( --tex-mut-col ); /* Text Muted Color = oklch( 0.5 0.012 250 ) */
-				font-family : var( --fon-fam-br2 ); /* Font Family Brand 2 = 'Quicksand', then the main font */
-				font-size   : var( --fon-siz-p06 ); /* Font Size Base Plus 6 ~= 59.447px */
-				font-weight : 600;
-				line-height : var( --ver-rhy-m01 ); /* Vertical Rhythm Base Minus 1 = 1 */
-				margin      : 0;
-				position    : relative;
 
 
 			}
@@ -155,6 +96,15 @@
 			><!-- What: Devices Illustration SVG Element. Why: This is a laptop and a phone kept in sync, in the app's accent outline style. How: This draws both devices with the app's swoosh on their screens and two arrows circling between them. -->
 
 
+				<defs><!-- What: Definitions Element. Why: The app's swoosh is drawn on both devices' screens. How: This holds the one path both copies reuse. -->
+
+
+					<path id='swoMarPat' d='M 24.467 527.792 C 67.266 416.298 77.088 228.913 172.207 434.412 C 200.739 535.77 262.562 434.412 314.873 292.51 C 381.45 120.201 450.381 44.636 528.854 24.365 C 521.725 22.337 512.215 24.365 493.193 34.5 C 369.548 105.451 295.85 292.51 234.029 363.461 C 186.473 414.14 167.451 241.831 124.651 262.102 C 101.828 270.008 60.133 375.754 24.467 527.792 Z' /><!-- What: Swoosh Mark Path Element. Why: This is the icon's swoosh, drawn once. How: The laptop and the phone each place a scaled copy of it. -->
+
+
+				</defs>
+
+
 				<g style='stroke : var( --acc-sec-col )' fill='none' stroke-linecap='round' stroke-linejoin='round' stroke-width='18'><!-- What: Sync Arrow Group Element. Why: The arrows say the two devices exchange changes. How: Two arcs with arrowheads in the warm secondary accent. --><!-- Accent Secondary Color = oklch( 0.62 0.13 50 ) -->
 
 
@@ -173,13 +123,13 @@
 
 				<path style='fill : var( --acc-tin-col ); stroke : var( --acc-mai-col )' d='M 10 405 H 380 L 358 438 Q 352 446 340 446 H 50 Q 38 446 32 438 Z' stroke-linejoin='round' stroke-width='16' /><!-- What: Laptop Base Path Element. Why: The laptop needs its keyboard base. How: A flat tapered slab in the accent tint. --><!-- Accent Tint Color = oklch( 0.95 0.025 250 ), Accent Main Color = oklch( 0.5 0.14 250 ) -->
 
-				<path style='fill : var( --acc-mai-col )' d='M 24.467 527.792 C 67.266 416.298 77.088 228.913 172.207 434.412 C 200.739 535.77 262.562 434.412 314.873 292.51 C 381.45 120.201 450.381 44.636 528.854 24.365 C 521.725 22.337 512.215 24.365 493.193 34.5 C 369.548 105.451 295.85 292.51 234.029 363.461 C 186.473 414.14 167.451 241.831 124.651 262.102 C 101.828 270.008 60.133 375.754 24.467 527.792 Z' transform='translate( 118 214 ) scale( 0.28 )' /><!-- What: Laptop Swoosh Path Element. Why: The laptop shows the app. How: The icon's swoosh, scaled onto its screen. --><!-- Accent Main Color = oklch( 0.5 0.14 250 ) -->
+				<use style='fill : var( --acc-mai-col )' href='#swoMarPat' transform='translate( 118 214 ) scale( 0.28 )' /><!-- What: Laptop Swoosh Path Element. Why: The laptop shows the app. How: The icon's swoosh, scaled onto its screen. --><!-- Accent Main Color = oklch( 0.5 0.14 250 ) -->
 
 				<rect style='fill : var( --bac-sur-col ); stroke : var( --acc-mai-col )' height='256' rx='26' stroke-width='16' width='150' x='425' y='190' /><!-- What: Phone Body Rect Element. Why: This is the phone. How: A tall rounded rectangle in the surface color. --><!-- Background Surface Color = oklch( 0.975 0.004 240 ), Accent Main Color = oklch( 0.5 0.14 250 ) -->
 
 				<path style='stroke : var( --acc-mai-col )' d='M 480 216 H 520' fill='none' stroke-linecap='round' stroke-width='10' /><!-- What: Phone Speaker Path Element. Why: The slot makes the shape read as a phone. How: A short rounded line near the top. --><!-- Accent Main Color = oklch( 0.5 0.14 250 ) -->
 
-				<path style='fill : var( --acc-mai-col )' d='M 24.467 527.792 C 67.266 416.298 77.088 228.913 172.207 434.412 C 200.739 535.77 262.562 434.412 314.873 292.51 C 381.45 120.201 450.381 44.636 528.854 24.365 C 521.725 22.337 512.215 24.365 493.193 34.5 C 369.548 105.451 295.85 292.51 234.029 363.461 C 186.473 414.14 167.451 241.831 124.651 262.102 C 101.828 270.008 60.133 375.754 24.467 527.792 Z' transform='translate( 457 270 ) scale( 0.17 )' /><!-- What: Phone Swoosh Path Element. Why: The phone shows the same app. How: The icon's swoosh, scaled onto its screen. --><!-- Accent Main Color = oklch( 0.5 0.14 250 ) -->
+				<use style='fill : var( --acc-mai-col )' href='#swoMarPat' transform='translate( 457 270 ) scale( 0.17 )' /><!-- What: Phone Swoosh Path Element. Why: The phone shows the same app. How: The icon's swoosh, scaled onto its screen. --><!-- Accent Main Color = oklch( 0.5 0.14 250 ) -->
 
 
 			</svg>

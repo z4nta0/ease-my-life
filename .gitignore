@@ -37,8 +37,9 @@ tests/output
 
 
 
-# What: Re-Include Block. Why: A shared file inside an ignored folder still belongs in the project, and a re-include only works after the pattern it overrides. How: This re-includes .vscode/extensions.json, so the editor's extension recommendations stay shared, and the design folder's folders, card templates, and render scripts, so the icons and preview cards can be rebuilt on another machine.
+# What: Re-Include Block. Why: A shared file inside an ignored folder still belongs in the project, and a re-include only works after the pattern it overrides. How: This re-includes .vscode/extensions.json, so the editor's extension recommendations stay shared, and the design folder's folders, card templates, card stylesheets, and render scripts, so the icons and preview cards can be rebuilt on another machine.
 !.vscode/extensions.json
 !design/**/
+!design/**/*.css
 !design/**/*.html
 !design/**/*.mts

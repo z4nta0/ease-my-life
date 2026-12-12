@@ -13,57 +13,26 @@
 
 		<!-- #region Document -->
 
-		<meta charset='utf-8' />                                <!-- What: Character Set Meta. Why: The card's text has to decode as UTF-8. How: This sits first in the head. -->
-		<title>Buy Me a Coffee Card</title>                     <!-- What: Page Title Element. Why: The file should say what it is when opened in a browser. How: This names it. -->
-		<link rel='stylesheet' href='/src/styles/fonts.css' />  <!-- What: Fonts Stylesheet Link. Why: The card should be set in the app's own typefaces. How: This loads its font faces from the render server. -->
-		<link rel='stylesheet' href='/src/styles/styles.css' /> <!-- What: Styles Stylesheet Link. Why: The card should read the app's colors and sizes, and its 11px root. How: This loads the global stylesheet and its tokens after the font faces. -->
+		<meta charset='utf-8' />            <!-- What: Character Set Meta. Why: The card's text has to decode as UTF-8. How: This sits first in the head. -->
+		<title>Buy Me a Coffee Card</title> <!-- What: Page Title Element. Why: The file should say what it is when opened in a browser. How: This names it. -->
 
 		<!-- #endregion Document -->
 
 
 		<!-- #region Card Styles -->
 
-		<style>/* What: Card Styles. Why: The card is drawn from the app's own tokens so it looks like the app. How: This lays out the square card, its cup illustration, and its two lines of text. */
+		<style>/* What: Card Styles. Why: The card is drawn from the app's own tokens so it looks like the app. How: This imports the app's font faces, global stylesheet, and the square cards' shared styles, then adds the rule for this card's illustration. */
 
 
-			body { /* What: Page Body. Why: Only the card should render. How: This sets the page background and removes the default margin. */
+			@import url( '../../src/styles/fonts.css' );  /* What: Fonts Import. Why: The card should be set in the app's own typefaces. How: This loads its font faces. */
+			@import url( '../../src/styles/styles.css' ); /* What: Styles Import. Why: The card should read the app's colors and sizes, and its 11px root. How: This loads the global stylesheet and its tokens after the font faces. */
+			@import url( '../square-card.css' );          /* What: Square Card Import. Why: The two square cards share their body, square, grid lines, and text lines. How: This loads those styles after the app's own, so they read its tokens. */
 
-
-				background : var( --bac-pag-col ); /* Background Page Color = oklch( 0.985 0.003 240 ) */
-				margin     : 0;
-
-
-			}
 
 
 			/* #region carSquDiv */
 
-			.carSquDiv { /* What: Card Square Div. Why: The product image is square, so everything sits in one 1,200px square. How: This stacks the cup and the text in the center over the icon's own faint grid. */
-
-
-				align-items     : center;
-				background      : var( --bac-pag-col );                /* Background Page Color = oklch( 0.985 0.003 240 ) */
-				box-sizing      : border-box;
-				display         : flex;
-				flex-direction  : column;
-				gap             : calc( var( --ver-rhy-p03 ) * 1rem ); /* Vertical Rhythm Base Plus 3 ~= 33.876px */
-				height          : 1200px;
-				justify-content : center;
-				overflow        : hidden;
-				position        : relative;
-				width           : 1200px;
-
-
-			}
-
-			.griLinSvg { /* What: Grid Lines SVG. Why: The app icon sits on a faint grid, and the card echoes it. How: This fills the card behind everything else. */
-
-
-				inset    : 0;
-				position : absolute;
-
-
-			}
+			/* What: Card Square Div Pointer. Why: The card square, its grid lines, and its title and subtitle lines are styled by the shared square card stylesheet imported above. How: Only the illustration's own rule is written here, in markup order between the grid lines and the title. */
 
 			.cupIllSvg { /* What: Cup Illustration SVG. Why: The cup is the card's main image. How: This sizes it above the text. */
 
@@ -71,34 +40,6 @@
 				height   : 600px;
 				position : relative;
 				width    : 600px;
-
-
-			}
-
-			.titTexHea { /* What: Title Text Heading. Why: The ask is the main line, readable at thumbnail size. How: This sets it large in the main brand face. */
-
-
-				color       : var( --tex-mai-col );                /* Text Main Color = oklch( 0.17 0.012 250 ) */
-				font-family : var( --fon-fam-br1 );                /* Font Family Brand 1 = 'Shantell Sans', then the main font */
-				font-size   : calc( var( --ver-rhy-p07 ) * 1rem ); /* Vertical Rhythm Base Plus 7 ~= 104.323px */
-				font-weight : 700;
-				line-height : var( --ver-rhy-m01 );                /* Vertical Rhythm Base Minus 1 = 1 */
-				margin      : 0;
-				position    : relative;
-
-
-			}
-
-			.subTexPar { /* What: Subtitle Text Paragraph. Why: The card names what the tip supports. How: This sets it in the second brand face, muted. */
-
-
-				color       : var( --tex-mut-col ); /* Text Muted Color = oklch( 0.5 0.012 250 ) */
-				font-family : var( --fon-fam-br2 ); /* Font Family Brand 2 = 'Quicksand', then the main font */
-				font-size   : var( --fon-siz-p06 ); /* Font Size Base Plus 6 ~= 59.447px */
-				font-weight : 600;
-				line-height : var( --ver-rhy-m01 ); /* Vertical Rhythm Base Minus 1 = 1 */
-				margin      : 0;
-				position    : relative;
 
 
 			}
