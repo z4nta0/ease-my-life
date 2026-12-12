@@ -3,8 +3,12 @@
 
 // #region Imports
 
-import type { Page   } from '@playwright/test'; // What: Page. Why: The overflow helper reads one page. How: This types its page parameter.
-import type { Result } from 'axe-core';         // What: Result. Why: The violation helper reads axe-core's results. How: This types one rule's result, which @axe-core/playwright's scan returns.
+import AxeBuiCla from '@axe-core/playwright'; // What: Axe Builder Class. Why: axe-core finds the mechanical accessibility failures, such as low contrast and missing names. How: This runs its scan against a Playwright page.
+
+
+import type { AxeResults } from 'axe-core';         // What: Axe Results. Why: A scan hands back its whole result. How: This types scaAxeFun's result.
+import type { Page       } from '@playwright/test'; // What: Page. Why: The overflow helper reads one page. How: This types its page parameter.
+import type { Result     } from 'axe-core';         // What: Result. Why: The violation helper reads axe-core's results. How: This types one rule's result, which @axe-core/playwright's scan returns.
 
 // #endregion Imports
 
@@ -78,6 +82,52 @@ async function aniEndFun ( curPagObj : Page ) : Promise< void > {
 
 
 
+// #region scaAxeFun
+
+/**
+ * scaAxeFun = Scan Axe Function
+ *
+ * @summary
+ * Runs an axe-core scan of a page against the shared rule sets, optionally
+ * limited to the parts of the page that match some selectors, and hands back
+ * the whole result so a spec can read the violations and the results axe
+ * couldn't decide.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The page to scan.
+ * @param incSelArr - Include Selector Array: The selectors of the only parts
+ *                    to scan, or none to scan the whole page, which is the
+ *                    default.
+ *
+ * @returns A promise that resolves with the scan's results.
+ *
+ * @example
+ * ```ts
+ * await scaAxeFun(curPagObj) // => { violations, incomplete, passes, ... }
+ * ```
+ *
+*/
+
+async function scaAxeFun ( curPagObj : Page, incSelArr : string[] = [] ) : Promise< AxeResults > {
+
+
+	const axeBuiObj = new AxeBuiCla( { page : curPagObj } ).withTags( AXE_TAG_ARR ); // What: Axe Builder Object. Why: Every scan uses the shared rule sets. How: This builds the run for the page and limits it to those sets.
+
+
+	for ( const incSelStr of incSelArr ) axeBuiObj.include( incSelStr ); // What: Include Loop. Why: A scan may cover only some parts of the page. How: This adds each selector to the run.
+
+
+
+	return axeBuiObj.analyze(); // What: Axe Scan Return. Why: The scan's results decide the test. How: This runs the scan.
+
+
+}
+
+// #endregion scaAxeFun
+
+
+
 // #region sidOveFun
 
 /**
@@ -119,19 +169,21 @@ async function sidOveFun ( curPagObj : Page ) : Promise< number > {
  * vioLinFun = Violation Lines Function
  *
  * @summary
- * Turns an axe-core scan's violations into one line each, naming the rule,
- * its help text, and the elements it found, so a failed assertion against an
- * empty list prints what broke and where.
+ * Turns one list of an axe-core scan's results, the violations or the ones
+ * it couldn't decide, into one line each, naming the rule, its impact where
+ * axe gives one, its help text, and the elements it found, so a failed
+ * assertion against an empty list prints what broke and where.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param vioResArr - Violation Result Array: The scan's violations.
+ * @param vioResArr - Violation Result Array: The scan's violations or its
+ *                    incomplete results.
  *
  * @returns One line per violation, in the scan's order.
  *
  * @example
  * ```ts
- * vioLinFun(axeResObj.violations) // => [ 'region: ... at main' ]
+ * vioLinFun(axeResObj.violations) // => [ 'region (moderate): ... at main' ]
  * ```
  *
 */
@@ -139,7 +191,7 @@ async function sidOveFun ( curPagObj : Page ) : Promise< number > {
 function vioLinFun ( vioResArr : Result[] ) : string[] {
 
 
-	return vioResArr.map( ( vioCurObj ) => `${ vioCurObj.id }: ${ vioCurObj.help } at ${ vioCurObj.nodes.map( ( nodCurObj ) => nodCurObj.target.join( ' ' ) ).join( ', ' ) }` ); // What: Violation Line Return. Why: A failure should say what broke and where. How: This joins each violation's rule, help text, and its elements' selectors.
+	return vioResArr.map( ( vioCurObj ) => `${ vioCurObj.id } (${ vioCurObj.impact || 'no impact' }): ${ vioCurObj.help } at ${ vioCurObj.nodes.map( ( nodCurObj ) => nodCurObj.target.join( ' ' ) ).join( ', ' ) }` ); // What: Violation Line Return. Why: A failure should say what broke and where. How: This joins each violation's rule, help text, and its elements' selectors.
 
 
 }
@@ -152,7 +204,7 @@ function vioLinFun ( vioResArr : Result[] ) : string[] {
 
 // #region Exports
 
-export { aniEndFun, AXE_TAG_ARR, REF_WID_NUM, sidOveFun, vioLinFun }; // What: Named Exports. Why: The rule set, the way violations are reported, the reflow width, and the overflow reading are each written once, here. How: This exports them by name.
+export { aniEndFun, AXE_TAG_ARR, REF_WID_NUM, scaAxeFun, sidOveFun, vioLinFun }; // What: Named Exports. Why: The rule set, the way violations are reported, the reflow width, and the overflow reading are each written once, here. How: This exports them by name.
 
 // #endregion Exports
 

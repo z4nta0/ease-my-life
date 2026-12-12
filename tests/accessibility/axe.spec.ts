@@ -3,17 +3,12 @@
 
 // #region Imports
 
-import AxeBuiCla from '@axe-core/playwright'; // What: Axe Builder Class. Why: axe-core finds the mechanical accessibility failures, such as low contrast, missing names, and misused ARIA. How: This runs its scan against a Playwright page.
-
-
 import { ALL_STA_ARR } from '../support/states.ts';        // What: All State Array. Why: Every shared state is scanned, and so is each opened or reachable one, since each holds a look the plain tabs don't. How: This lists them.
-import { AXE_TAG_ARR } from '../support/accessibility.ts'; // What: Axe Tag Array. Why: The app targets WCAG 2.2 AA plus axe's best practices. How: This limits the scan to those rule sets.
 import { expect      } from '@playwright/test';            // What: Expect. Why: A state passes only with no violations. How: This asserts the violation list is empty.
 import { opeStaFun   } from '../support/states.ts';        // What: Open State Function. Why: Each state has to be opened and settled before it's scanned. How: This loads it and waits for it.
+import { scaAxeFun   } from '../support/accessibility.ts'; // What: Scan Axe Function. Why: Every state gets the shared axe-core scan. How: This runs it on the page.
 import { test        } from '@playwright/test';            // What: Test. Why: Each state is its own test. How: This declares them.
-
-
-import type { Page } from '@playwright/test'; // What: Page. Why: The scan helper drives a Playwright page. How: This types its page parameter.
+import { vioLinFun   } from '../support/accessibility.ts'; // What: Violation Lines Function. Why: A failure should say what broke and where, and the results to review are listed the same way. How: This turns a result list into one line per rule.
 
 // #endregion Imports
 
@@ -26,109 +21,17 @@ import type { Page } from '@playwright/test'; // What: Page. Why: The scan helpe
  * Scans every app state, opened editors and forms, and open tips included,
  * with axe-core against WCAG 2.2 A and AA plus axe's best-practice rules, in
  * whichever engine the project runs, every test in parallel, since each opens
- * its own page. A state passes
- * only with zero violations, and each failure names its rule, its impact,
- * and the elements it found. Anything axe can't decide on its own (its
- * "incomplete" results, such as text over an image) can't fail the run, so
- * it's printed and attached to the test as needing review by hand.
- *
- * Sections:
- *  - Types
- *  - Helpers
- *  - Module Init
+ * its own page. A state passes only with zero violations, and each failure
+ * names its rule, its impact, and the elements it found. Anything axe can't
+ * decide on its own (its "incomplete" results, such as text over an image)
+ * can't fail the run, so it's printed and attached to the test as needing
+ * review by hand.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
 */
 
 
-
-// #region Types
-
-type AxeResTyp = Awaited< ReturnType< AxeBuiCla[ 'analyze' ] > >; // What: Axe Result Type. Why: The scan's findings are summarized for the report, and axe-core itself is only a dependency of the Playwright integration. How: This reads the type from what AxeBuiCla's analyze resolves to.
-
-// #endregion Types
-
-
-
-// #region Helpers
-
-// #region scaStaFun
-
-/**
- * scaStaFun = Scan State Function
- *
- * @summary
- * Runs axe-core on the page as it stands, limited to the WCAG and
- * best-practice rule sets, and returns its full results. It expects the
- * state already open and settled, so the scan never sees a page mid-load or
- * mid-animation.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param curPagObj - Current Page Object: The page to scan.
- *
- * @returns A promise that resolves with the scan's results.
- *
- * @example
- * ```ts
- * scaStaFun(page) // => { violations, incomplete, passes, ... }
- * ```
- *
-*/
-
-async function scaStaFun ( curPagObj : Page ) : Promise< AxeResTyp > {
-
-
-	return new AxeBuiCla( { page : curPagObj } ).withTags( AXE_TAG_ARR ).analyze(); // What: Axe Scan Return. Why: The scan's results decide the test. How: This builds an axe run for the page, limits it to the chosen rule sets, and runs it.
-
-
-}
-
-// #endregion scaStaFun
-
-
-
-// #region sumResFun
-
-/**
- * sumResFun = Summarize Results Function
- *
- * @summary
- * Turns one list of axe results into one readable line per rule: the rule's
- * ID, its impact where axe gives one, its help text, and the selectors of
- * the elements it flagged. It takes either list of axe results, the
- * violations or the incomplete ones, and reads the same fields from each.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param resLisArr - Result List Array: Either the violations or the
- *                    incomplete results of one scan.
- *
- * @returns One line per rule.
- *
- * @example
- * ```ts
- * sumResFun(axeResObj.violations) // => [ 'color-contrast (serious): ...' ]
- * ```
- *
-*/
-
-function sumResFun ( resLisArr : AxeResTyp[ 'violations' ] ) : string[] {
-
-
-	return resLisArr.map( ( resCurObj ) => `${ resCurObj.id } (${ resCurObj.impact || 'no impact' }): ${ resCurObj.help } at ${ resCurObj.nodes.map( ( nodCurObj ) => nodCurObj.target.join( ' ' ) ).join( ', ' ) }` ); // What: Result Lines Return. Why: A failure should say what broke and where without opening the report. How: This joins each rule's ID, impact, help, and flagged selectors into one line.
-
-
-}
-
-// #endregion sumResFun
-
-// #endregion Helpers
-
-
-
-// #region Module Init
 
 test.describe.configure( { mode : 'parallel' } ); // What: Parallel Mode Call. Why: Each test opens its own page, so none waits on another. How: This lets the file's tests run across every worker at once.
 
@@ -145,8 +48,8 @@ for ( const staRcdObj of ALL_STA_ARR ) { // What: State Test Loop. Why: Every ap
 
 		// #region Axe Scan
 
-		const axeResObj = await scaStaFun( curPagObj );      // What: Axe Result Object. Why: Both the violations and the incomplete results come from one scan. How: This scans the page.
-		const revLinArr = sumResFun( axeResObj.incomplete ); // What: Review Line Array. Why: Results axe couldn't decide need a person's look. How: This summarizes them.
+		const axeResObj = await scaAxeFun( curPagObj );      // What: Axe Result Object. Why: Both the violations and the incomplete results come from one scan. How: This scans the page.
+		const revLinArr = vioLinFun( axeResObj.incomplete ); // What: Review Line Array. Why: Results axe couldn't decide need a person's look. How: This summarizes them.
 
 		// #endregion Axe Scan
 
@@ -162,7 +65,7 @@ for ( const staRcdObj of ALL_STA_ARR ) { // What: State Test Loop. Why: Every ap
 
 
 
-		expect( sumResFun( axeResObj.violations ) ).toEqual( [] ); // What: No Violations Assertion. Why: The state passes only with zero violations. How: This compares the summarized violations with an empty list, so a failure prints each one.
+		expect( vioLinFun( axeResObj.violations ) ).toEqual( [] ); // What: No Violations Assertion. Why: The state passes only with zero violations. How: This compares the summarized violations with an empty list, so a failure prints each one.
 
 		// #endregion Result Reporting
 
@@ -171,7 +74,5 @@ for ( const staRcdObj of ALL_STA_ARR ) { // What: State Test Loop. Why: Every ap
 
 
 }
-
-// #endregion Module Init
 
 

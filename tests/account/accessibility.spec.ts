@@ -3,10 +3,6 @@
 
 // #region Imports
 
-import AxeBuiCla from '@axe-core/playwright'; // What: Axe Builder Class. Why: The signed-in screens get the same axe-core scan as the rest of the app. How: This runs it on a page.
-
-
-import { AXE_TAG_ARR } from '../support/accessibility.ts';   // What: Axe Tag Array. Why: The app targets WCAG 2.2 AA, the same as the main suite. How: This selects every A and AA rule up to 2.2 plus best practices.
 import { creAccFun   } from '../support/account.ts';         // What: Create Account Function. Why: Each screen needs its own emulator account. How: This creates one.
 import { EMU_PRO_STR } from '../../src/emulator-project.ts'; // What: Emulator Project String. Why: The first-sync choice needs a cloud copy written into the emulator. How: This names its project.
 import { expect      } from '@playwright/test';              // What: Expect. Why: A screen passes only with no violations and no sideways scroll. How: This makes the assertions.
@@ -14,6 +10,7 @@ import { FIR_EMU_STR } from '../support/emulator.ts';        // What: Firestore 
 import { freSigFun   } from '../support/account.ts';         // What: Fresh Sign-In Function. Why: The unpaid screen starts on a fresh install. How: This opens the app, skips the welcome tour, and signs in.
 import { reaFixFun   } from '../support/fixture.ts';         // What: Read Fixture Function. Why: The first-sync choice needs a device with its own data. How: This reads the backup.
 import { REF_WID_NUM } from '../support/accessibility.ts';   // What: Reflow Width Number. Why: WCAG's reflow criterion asks for no sideways scrolling at 320 CSS pixels, as the main suite checks. How: This is the width the reflow check opens each screen at.
+import { scaAxeFun   } from '../support/accessibility.ts';   // What: Scan Axe Function. Why: The signed-in screens get the shared axe-core scan, limited to what signing in changes. How: This runs it on the chosen parts of the page.
 import { sidOveFun   } from '../support/accessibility.ts';   // What: Sideways Overflow Function. Why: The reflow check measures overflow the way the main suite does. How: This reads how far the page reaches past the viewport.
 import { sigLinFun   } from '../support/account.ts';         // What: Sign-In Link Function. Why: Each screen is reached by signing in. How: This signs a device in with an emailed link.
 import { synWaiFun   } from '../support/account.ts';         // What: Sync Wait Function. Why: The paid screens are scanned once synced. How: This waits for the status to read "Synced".
@@ -91,7 +88,7 @@ async function chePagFun ( curPagObj : Page ) : Promise< void > {
 		await curPagObj.waitForTimeout( 400 ); // What: Settle Wait. Why: Container queries and transitions finish after a resize. How: This waits a moment.
 
 
-		const axeResObj = await new AxeBuiCla( { page : curPagObj } ).include( '[data-element-name-hook~="setAccSec"]' ).include( '[data-element-name-hook~="resRowDiv"]' ).withTags( AXE_TAG_ARR ).analyze(); // What: Axe Result Object. Why: The scan decides the test, and covers only what signing in changes, since the main suite scans the rest of Settings. How: This runs axe-core with the suite's tags on the Account section and the reset row.
+		const axeResObj = await scaAxeFun( curPagObj, [ '[data-element-name-hook~="setAccSec"]', '[data-element-name-hook~="resRowDiv"]' ] ); // What: Axe Result Object. Why: The scan decides the test, and covers only what signing in changes, since the main suite scans the rest of Settings. How: This runs axe-core with the suite's tags on the Account section and the reset row.
 
 
 		expect( vioLinFun( axeResObj.violations ), `axe at ${ widValNum.toLocaleString( 'en-US' ) }px` ).toEqual( [] ); // What: Violation Assertion. Why: A screen passes only with none. How: This lists each by rule and target.

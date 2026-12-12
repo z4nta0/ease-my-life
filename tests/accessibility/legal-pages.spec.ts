@@ -3,11 +3,7 @@
 
 // #region Imports
 
-import AxeBuiCla from '@axe-core/playwright'; // What: Axe Builder Class. Why: axe-core finds the mechanical accessibility failures, such as low contrast and missing names. How: This runs its scan against a Playwright page.
-
-
 import { aniEndFun   } from '../support/accessibility.ts'; // What: Animation End Function. Why: The skip link slides into view on focus, so each check waits for it to land. How: This waits for every running animation to finish.
-import { AXE_TAG_ARR } from '../support/accessibility.ts'; // What: Axe Tag Array. Why: The pages target WCAG 2.2 AA, as the app does, plus axe's best practices. How: This limits the scan to those rule sets.
 import { expect      } from '@playwright/test';            // What: Expect. Why: Each check asserts on what it reads from the page. How: This compares each reading with what the page should show.
 import { keyProFun   } from '../support/scripted.ts';      // What: Keyboard Problems Function. Why: The pages have to be usable without a mouse, as the app is. How: This walks the page with Tab and returns every problem it meets.
 import { LEG_PAT_ARR } from '../support/states.ts';        // What: Legal Path Array. Why: Both legal pages get the same checks. How: This lists their addresses.
@@ -15,6 +11,7 @@ import { namProFun   } from '../support/scripted.ts';      // What: Name Problem
 import { opeLegFun   } from '../support/states.ts';        // What: Open Legal Function. Why: Each check reads a legal page opened and settled. How: This sizes the viewport, opens the page, and waits for it to be still.
 import { REF_WID_NUM } from '../support/accessibility.ts'; // What: Reflow Width Number. Why: WCAG's reflow criterion asks for no sideways scrolling at 320 CSS pixels. How: This is the width the reflow check opens each page at.
 import { SCA_WID_ARR } from '../support/app.ts';           // What: Scan Width Array. Why: Each legal page is scanned at a phone and a desktop width. How: This lists the two viewport widths.
+import { scaAxeFun   } from '../support/accessibility.ts'; // What: Scan Axe Function. Why: Each legal page gets the shared axe-core scan. How: This runs it on the page.
 import { test        } from '@playwright/test';            // What: Test. Why: Each check of each legal page is its own test. How: This declares them.
 import { vioLinFun   } from '../support/accessibility.ts'; // What: Violation Lines Function. Why: A failure should say what broke and where. How: This names each violation with its help text and the elements it found.
 
@@ -58,7 +55,7 @@ for ( const legPatStr of LEG_PAT_ARR ) { // What: Legal Page Loop. Why: Both pag
 
 			// #region Axe Scan
 
-			const axeResObj = await new AxeBuiCla( { page : curPagObj } ).withTags( AXE_TAG_ARR ).analyze();         // What: Axe Result Object. Why: Both the violations and the undecided results come from one scan. How: This scans the page with the chosen rule sets.
+			const axeResObj = await scaAxeFun( curPagObj );                                                          // What: Axe Result Object. Why: Both the violations and the undecided results come from one scan. How: This scans the page with the chosen rule sets.
 			const revLinArr = axeResObj.incomplete.map( ( resCurObj ) => `${ resCurObj.id }: ${ resCurObj.help }` ); // What: Review Line Array. Why: Results axe couldn't decide need a person's look. How: This names each one with its help text.
 			const vioLinArr = vioLinFun( axeResObj.violations );                                                     // What: Violation Line Array. Why: A failure should say what broke and where. How: This names each violation with its help text and the elements it found.
 
