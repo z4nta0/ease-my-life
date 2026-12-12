@@ -3,16 +3,17 @@
 
 // #region Imports
 
-import { execFileSync  } from 'node:child_process';    // What: Exec File Sync. Why: The dependency check asks npm itself. How: This runs npm audit and returns its output.
-import { expect        } from '@playwright/test';      // What: Expect. Why: Each check passes only when the policy and the build are what they should be. How: This asserts on what each check reads, such as the audit's counts.
-import { fileURLToPath } from 'node:url';              // What: File URL To Path. Why: The build folder, dist/, and the source file read sit under the repo root, two folders above this file. How: This turns each one's URL into a path.
-import { heaAllFun     } from '../support/headers.ts'; // What: Headers All Function. Why: The checks test the policy Netlify really sends. How: This reads the /* block of public/_headers.
-import { join          } from 'node:path';             // What: Join. Why: A built file's path is its folder plus its name. How: This joins them with the right separator.
-import { readdirSync   } from 'node:fs';               // What: Read Directory Sync. Why: Every built text file is searched for secrets. How: This lists the build folder's entries, recursively.
-import { readFileSync  } from 'node:fs';               // What: Read File Sync. Why: Each built file's text is searched, and the browser keys are read from their source. How: This reads a file.
-import { relative      } from 'node:path';             // What: Relative. Why: A match is reported by its path inside the build. How: This trims the build folder off a file's path.
-import { ROO_DIR_STR   } from '../support/servers.ts'; // What: Root Directory String. Why: npm audit reads the repo's lockfile. How: This is the repo root it runs from.
-import { test          } from '@playwright/test';      // What: Test. Why: Each part of the policy is its own test. How: This declares them.
+import { execFileSync  } from 'node:child_process';        // What: Exec File Sync. Why: The dependency check asks npm itself. How: This runs npm audit and returns its output.
+import { expect        } from '@playwright/test';          // What: Expect. Why: Each check passes only when the policy and the build are what they should be. How: This asserts on what each check reads, such as the audit's counts.
+import { fileURLToPath } from 'node:url';                  // What: File URL To Path. Why: The build folder, dist/, and the source file read sit under the repo root, two folders above this file. How: This turns each one's URL into a path.
+import { heaAllFun     } from '../support/headers.ts';     // What: Headers All Function. Why: The checks test the policy Netlify really sends. How: This reads the /* block of public/_headers.
+import { join          } from 'node:path';                 // What: Join. Why: A built file's path is its folder plus its name. How: This joins them with the right separator.
+import { LIV_PRO_STR   } from '../../src/live-project.ts'; // What: Live Project String. Why: The policy must name the real project's auth domain. How: This is the project's ID, which the domain starts with.
+import { readdirSync   } from 'node:fs';                   // What: Read Directory Sync. Why: Every built text file is searched for secrets. How: This lists the build folder's entries, recursively.
+import { readFileSync  } from 'node:fs';                   // What: Read File Sync. Why: Each built file's text is searched, and the browser keys are read from their source. How: This reads a file.
+import { relative      } from 'node:path';                 // What: Relative. Why: A match is reported by its path inside the build. How: This trims the build folder off a file's path.
+import { ROO_DIR_STR   } from '../support/servers.ts';     // What: Root Directory String. Why: npm audit reads the repo's lockfile. How: This is the repo root it runs from.
+import { test          } from '@playwright/test';          // What: Test. Why: Each part of the policy is its own test. How: This declares them.
 
 // #endregion Imports
 
@@ -49,7 +50,7 @@ const ALO_HOS_ARR = [ // What: Allowed Host Array. Why: The only other origins t
 
 	'apis.google.com',                         // What: Google API Loader Host. Why: Google sign-in's frame loads its script loader from here. How: This allows it in script-src.
 	'content-firebaseappcheck.googleapis.com', // What: App Check Host. Why: App Check trades its reCAPTCHA proof for a token here. How: This allows it in connect-src.
-	'ease-my-life-4ce18.firebaseapp.com',      // What: Authentication Domain Host. Why: The project's own auth domain runs Google sign-in's hidden frame. How: This allows it in frame-src.
+	`${ LIV_PRO_STR }.firebaseapp.com`,        // What: Authentication Domain Host. Why: The project's own auth domain runs Google sign-in's hidden frame. How: This allows it in frame-src.
 	'firestore.googleapis.com',                // What: Firestore Host. Why: The cloud copy lives in Firestore. How: This allows it in connect-src.
 	'identitytoolkit.googleapis.com',          // What: Identity Toolkit Host. Why: Firebase Auth signs in through it. How: This allows it in connect-src.
 	'recaptcha.google.com',                    // What: reCAPTCHA Host. Why: reCAPTCHA's challenge frames load from here. How: This allows it in frame-src.

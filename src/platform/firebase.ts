@@ -12,6 +12,7 @@ import { initializeApp               } from 'firebase/app';           // What: I
 import { initializeAppCheck          } from 'firebase/app-check';     // What: Initialize App Check. Why: Firebase should serve only the real app, not a script reusing its public config. How: This starts App Check on the app instance before any request.
 import { initializeFirestore         } from 'firebase/firestore';     // What: Initialize Firestore. Why: The cloud copy lives in Firestore. How: This creates the database instance.
 import { isSignInWithEmailLink       } from 'firebase/auth';          // What: Is Sign In With Email Link. Why: The app has to notice when it was opened from a sign-in email. How: This checks an address for the link's code.
+import { LIV_PRO_STR                 } from '../live-project.ts';     // What: Live Project String. Why: The Firebase configuration names the real project, its auth domain, and its bucket by its ID. How: This is that ID.
 import { onIdTokenChanged            } from 'firebase/auth';          // What: On ID Token Changed. Why: The app follows sign-ins, sign-outs, and a token gaining the paid claim. How: This calls back on each.
 import { ReCaptchaEnterpriseProvider } from 'firebase/app-check';     // What: reCAPTCHA Enterprise Provider. Why: On the web, App Check proves the app is genuine through reCAPTCHA Enterprise. How: This is created with the project's site key and handed to initializeAppCheck.
 import { sendSignInLinkToEmail       } from 'firebase/auth';          // What: Send Sign In Link To Email. Why: Email sign-in works without a password. How: This emails a one-time link.
@@ -71,10 +72,10 @@ const FIR_CON_OBJ = { // What: Firebase Config Object. Why: The SDK has to know 
 
 	apiKey            : 'AIzaSyDcRI6zFAKRTHPRKIOiLPirzlKqZ9XYftA',   // What: API Key. Why: It identifies the project to Google's servers, and grants nothing by itself. How: This is the web app's key.
 	appId             : '1:609730787836:web:b72ce37d2aa361aa869a79', // What: App Identifier. Why: It names this web app within the project. How: This is its ID.
-	authDomain        : 'ease-my-life-4ce18.firebaseapp.com',        // What: Authentication Domain. Why: Google sign-in's pop-up runs on a page Firebase serves there. How: This is the project's own domain.
+	authDomain        : `${ LIV_PRO_STR }.firebaseapp.com`,          // What: Authentication Domain. Why: Google sign-in's pop-up runs on a page Firebase serves there. How: This is the project's own domain.
 	messagingSenderId : '609730787836',                              // What: Messaging Sender Identifier. Why: The config always carries it, though nothing here sends messages. How: This is the project's number.
-	projectId         : 'ease-my-life-4ce18',                        // What: Project Identifier. Why: Firestore and auth address the project by it. How: This is its ID.
-	storageBucket     : 'ease-my-life-4ce18.firebasestorage.app'     // What: Storage Bucket. Why: The config always carries it, though nothing here stores files. How: This is the project's bucket name.
+	projectId         : LIV_PRO_STR,                                 // What: Project Identifier. Why: Firestore and auth address the project by it. How: This is its ID.
+	storageBucket     : `${ LIV_PRO_STR }.firebasestorage.app`       // What: Storage Bucket. Why: The config always carries it, though nothing here stores files. How: This is the project's bucket name.
 
 
 };
