@@ -7,7 +7,7 @@
  * @summary
  * Styles for TabSetCom, the Settings tab, from its header and section rail (a
  * sticky column on wide screens, a sticky scrolling pill bar with edge fades
- * on narrow ones) to the sections' rows, such as the storage panel's chips.
+ * on narrow ones) to the sections' rows, such as their status chips.
  * Its states key off presence-only data-*-active attributes, and a switch off
  * its own aria-pressed. Each settings row hands the segmented control and the
  * button their no-shrink, no-wrap sizing through custom properties.
@@ -741,13 +741,8 @@
 /* #region setRowDiv */
 
 .setRowDiv,
-.insRowDiv,
 .runTimDiv,
 .notRowDiv,
-.stoRowDiv,
-.expRowDiv,
-.impRowDiv,
-.resRowDiv,
 .supProDiv,
 .repTouDiv,
 .priRowDiv,
@@ -769,13 +764,8 @@
 
 }
 .setRowDiv:first-child,
-.insRowDiv:first-child,
 .runTimDiv:first-child,
 .notRowDiv:first-child,
-.stoRowDiv:first-child,
-.expRowDiv:first-child,
-.impRowDiv:first-child,
-.resRowDiv:first-child,
 .supProDiv:first-child,
 .repTouDiv:first-child,
 .priRowDiv:first-child,
@@ -787,13 +777,8 @@
 
 }
 .setRowDiv:last-child,
-.insRowDiv:last-child,
 .runTimDiv:last-child,
 .notRowDiv:last-child,
-.stoRowDiv:last-child,
-.expRowDiv:last-child,
-.impRowDiv:last-child,
-.resRowDiv:last-child,
 .supProDiv:last-child,
 .repTouDiv:last-child,
 .priRowDiv:last-child,
@@ -834,11 +819,10 @@
 
 
 }
-@container appRooDiv ( max-width : 500px ) { /* What: Narrow Settings Row Div Stack And Storage Row Div Stack. Why: A row with a wide control squeezes its text into a narrow column on a phone. How: This applies only when the app is 500px wide or less. */
+@container appRooDiv ( max-width : 500px ) { /* What: Narrow Settings Row Div Stack. Why: A row with a wide control squeezes its text into a narrow column on a phone. How: This applies only when the app is 500px wide or less. */
 
 
-	.setRowDiv--stack,
-	.stoRowDiv--stack { /* What: Stacked Settings Row Div Stack And Storage Row Div Stack. Why: The text should get the row's full width, with the control underneath. How: This stacks the text above the control, keeping the control at its natural width on the left. */
+	.setRowDiv--stack { /* What: Stacked Settings Row Div Stack. Why: The text should get the row's full width, with the control underneath. How: This stacks the text above the control, keeping the control at its natural width on the left. */
 
 
 		align-items    : flex-start;
@@ -880,13 +864,6 @@
 
 
 }
-.resRowDiv--danger .setNamSpa { /* What: Settings Name Span In Reset Row Div Danger. Why: A destructive row names itself in red. How: This colors it. */
-
-
-	color : var( --err-dar-col ); /* Error Dark Color = oklch( 0.5 0.18 25 ) */
-
-
-}
 
 .setSubSpa { /* What: Settings Sub Span. Why: The explanation should read as quieter supporting text. How: This sets it small and muted with text wrapping set to pretty. */
 
@@ -895,20 +872,6 @@
 	font-size   : var( --fon-siz-bas ); /* Font Size Base = 11px */
 	line-height : var( --ver-rhy-bas ); /* Vertical Rhythm Base ~= 1.325 */
 	text-wrap   : pretty;
-
-
-}
-.insRowDiv--note .setSubSpa { /* What: Settings Sub Span In Install Row Div Note. Why: An install note reads as prose, not a one-line description. How: This caps its line length at the small text width. */
-
-
-	max-width : var( --tex-wid-sma ); /* Text Width Small Maximum ~= 22.047em */
-
-
-}
-.insRowDiv--note .setSubSpa + .setSubSpa { /* What: Settings Sub Span Following In Install Row Div Note. Why: The steps and the warning are two notes, not a name and description, so they need room between them. How: This spaces the second one down by Spacing Vertical Base Minus 2. */
-
-
-	margin-top : var( --spa-ver-m02 ); /* Spacing Vertical Base Minus 2 ~= 8.304px */
 
 
 }
@@ -949,20 +912,6 @@
 
 
 	}
-
-
-}
-
-
-/* #region stoFacSpa */
-
-.stoFacSpa { /* What: Storage Facts Span. Why: The protected, size, fallback, and installed facts read as a row of small chips. How: This wraps them in a spaced row under the description. */
-
-
-	display    : flex;
-	flex-wrap  : wrap;
-	gap        : var( --spa-ver-m03 ) var( --spa-hor-m03 ); /* Spacing Vertical Base Minus 3 ~= 6.268px, Spacing Horizontal Base Minus 3 ~= 6.268px */
-	margin-top : var( --spa-ver-m02 );                      /* Spacing Vertical Base Minus 2 ~= 8.304px */
 
 
 }
@@ -1012,55 +961,6 @@
 
 
 		transition : none;
-
-
-	}
-
-
-}
-
-/* #endregion stoFacSpa */
-
-
-.setMesSpa { /* What: Settings Message Span. Why: An action's result pops in under its row's description. How: This sets small text that plays a springy pop. */
-
-
-	animation  : global( messageResultBounce ) var( --dur-ani-p03 ) var( --mot-ove-eas ) both; /* Duration Animation Base Plus 3 ~= 366.9ms, Motion Overshoot Easing = cubic-bezier( .34, 1.2, .5, 1 ) */ /* What: Global messageResultBounce Keyframes. Why: The messageResultBounce keyframes are shared with other modules, so they stay in the global sheet. How: global() keeps CSS modules from renaming the keyframe reference to a scoped name. */
-	font-size  : var( --fon-siz-bas );                                                         /* Font Size Base = 11px */
-	margin-top : var( --spa-ver-m07 );                                                         /* Spacing Vertical Base Minus 7 ~= 2.035px */
-
-
-}
-.setMesSpa[data-message-ok-active] { /* What: Good Settings Message Span. Why: A success reads in the accent. How: This colors it, keying off data-message-ok-active. */
-
-
-	color : var( --acc-mai-col ); /* Accent Main Color = oklch( 0.5 0.14 250 ) */
-
-
-}
-.setMesSpa[data-message-error-active] { /* What: Failed Settings Message Span. Why: A failure reads red. How: This colors it, keying off data-message-error-active. */
-
-
-	color : var( --err-dar-col ); /* Error Dark Color = oklch( 0.5 0.18 25 ) */
-
-
-}
-.setMesSpa[data-message-warn-active] { /* What: Pending Settings Message Span. Why: A pending destructive import reads warm, like the reminder advisories, rather than as an error. How: This colors it warm with a capped line length, keying off data-message-warn-active. */
-
-
-	color       : var( --war-dar-col ); /* Warning Dark Color = oklch( 0.45 0.13 50 ) */
-	line-height : var( --ver-rhy-bas ); /* Vertical Rhythm Base ~= 1.325 */
-	max-width   : var( --tex-wid-sma ); /* Text Width Small Maximum ~= 22.047em */
-
-
-}
-@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Settings Message Span. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
-
-
-	.setMesSpa { /* What: Still Settings Message Span. Why: The change should happen at once. How: This turns its animation off. */
-
-
-		animation : none;
 
 
 	}
@@ -1220,66 +1120,6 @@
 
 
 	}
-
-
-}
-
-.rowConDiv { /* What: Row Confirm Div. Why: A destructive action's "Cancel" and confirm buttons swap in for its single button. How: This lines them up in a row that keeps its size and plays the shared footer swap-in. */
-
-
-	animation : global( footerSwapFadeIn ) var( --dur-ani-bas ) var( --mot-dec-eas ) both; /* Duration Animation Base ~= 157.8ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */ /* What: Global footerSwapFadeIn Keyframes. Why: The footerSwapFadeIn keyframes are shared with other modules, so they stay in the global sheet. How: global() keeps CSS modules from renaming the keyframe reference to a scoped name that doesn't exist. */
-	display   : flex;
-	flex      : 0 0 auto;
-	gap       : var( --spa-hor-m02 );                                                      /* Spacing Horizontal Base Minus 2 ~= 8.304px */
-
-
-}
-.rowConDiv:focus { /* What: Focused Row Confirm Div. Why: The confirm pair's wrapper takes focus by script while a reset runs, as a steady place for focus rather than a control. How: This drops its focus ring, since a ring around the whole pair would only confuse. */
-
-
-	outline : none;
-
-
-}
-.rowConDiv--leaving { /* What: Row Confirm Div Leaving. Why: A cancelled confirm swaps back out before it unmounts. How: This plays the shared footer swap-out. */
-
-
-	animation : global( footerSwapFadeOut ) var( --dur-ani-bas ) var( --mot-acc-eas ) both; /* Duration Animation Base ~= 157.8ms, Motion Accelerate Easing = cubic-bezier( .4, 0, 1, 1 ) */ /* What: Global footerSwapFadeOut Keyframes. Why: The footerSwapFadeOut keyframes are shared with other modules, so they stay in the global sheet. How: global() keeps CSS modules from renaming the keyframe reference to a scoped name that doesn't exist. */
-
-
-}
-@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Row Confirm Div And Row Confirm Div Leaving. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
-
-
-	.rowConDiv,
-	.rowConDiv--leaving { /* What: Still Row Confirm Div And Row Confirm Div Leaving. Why: The pair should swap at once. How: This turns its animation off. */
-
-
-		animation : none;
-
-
-	}
-
-
-}
-
-.disTipSpa { /* What: Disabled Tip Span. Why: A blocked action's tip trigger should size like the button it wraps. How: This makes it an unshrinking inline flex box. */
-
-
-	display : inline-flex;
-	flex    : 0 0 auto;
-
-
-}
-
-.stoActDiv { /* What: Storage Actions Div. Why: The "Install app" and "Protect Data" buttons stack beside the storage info. How: This stacks them in a stretched column that never shrinks. */
-
-
-	align-items    : stretch;
-	display        : flex;
-	flex-direction : column;
-	flex-shrink    : 0;
-	gap            : var( --spa-ver-m02 ); /* Spacing Vertical Base Minus 2 ~= 8.304px */
 
 
 }

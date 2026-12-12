@@ -1,0 +1,412 @@
+
+
+
+/**
+ * data-control.module.css = Data Control Module
+ *
+ * @summary
+ * Styles for DatConCom, the Settings tab's Data control card: its storage,
+ * install, export, import, and reset rows, each a name and description beside
+ * its control, with the storage facts as chips and an action's result as a
+ * message that pops in. Its states key off presence-only data-*-active
+ * attributes. The rows' text and chips share their look with the rest of the
+ * Settings tab, so their declarations are copied here from its module.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+*/
+
+
+
+/* #region stoRowDiv */
+
+.stoRowDiv,
+.insRowDiv,
+.expRowDiv,
+.impRowDiv,
+.resRowDiv { /* What: Data Control Rows. Why: Each row puts its text on the left and its control on the right, divided from the next row. How: This spreads them across a centered row under a hairline, and hands the buttons their no-shrink, no-wrap sizing. */
+
+
+	--but-bas-fle : 0 0 auto; /* What: Button Base Flex. Why: A row's button should keep its size. How: ButBasCom reads this for its own flex. */
+	--but-bas-whi : nowrap;   /* What: Button Base White Space. Why: A row's button label should stay on one line. How: ButBasCom reads this for its own white-space. */
+
+	align-items     : center;
+	border-bottom   : var( --bor-wid-sma ) solid var( --bor-mai-col ); /* Border Width Small ~= 0.499px, Border Main Color = oklch( 0.91 0.005 240 ) */
+	display         : flex;
+	gap             : var( --spa-hor-bas );                            /* Spacing Horizontal Base ~= 14.572px */
+	justify-content : space-between;
+	padding         : var( --spa-ver-bas ) 0;                          /* Spacing Vertical Base ~= 14.572px */
+
+
+}
+.stoRowDiv:first-child,
+.insRowDiv:first-child,
+.expRowDiv:first-child,
+.impRowDiv:first-child,
+.resRowDiv:first-child { /* What: Data Control Rows First. Why: The top row shouldn't add extra space under its section's heading. How: This trims its top padding. */
+
+
+	padding-top : var( --spa-ver-m05 ); /* Spacing Vertical Base Minus 5 ~= 3.572px */
+
+
+}
+.stoRowDiv:last-child,
+.insRowDiv:last-child,
+.expRowDiv:last-child,
+.impRowDiv:last-child,
+.resRowDiv:last-child { /* What: Data Control Rows Last. Why: The bottom row needs no divider. How: This drops its border and trims its bottom padding. */
+
+
+	border-bottom  : 0;
+	padding-bottom : var( --spa-ver-m05 ); /* Spacing Vertical Base Minus 5 ~= 3.572px */
+
+
+}
+@container appRooDiv ( max-width : 500px ) { /* What: Narrow Storage Row Div Stack. Why: A row with a wide control squeezes its text into a narrow column on a phone. How: This applies only when the app is 500px wide or less. */
+
+
+	.stoRowDiv--stack { /* What: Stacked Storage Row Div Stack. Why: The text should get the row's full width, with the control underneath. How: This stacks the text above the control, keeping the control at its natural width on the left. */
+
+
+		align-items    : flex-start;
+		flex-direction : column;
+
+
+	}
+
+
+}
+
+
+/* #region setInfDiv */
+
+.setInfDiv { /* What: Settings Info Div. Why: The row's name, description, and any facts or message stack together and take the space the control leaves. How: This stacks them in a tight column that grows but can shrink. */
+
+
+	display        : flex;
+	flex           : 1 1 auto;
+	flex-direction : column;
+	gap            : var( --spa-ver-m06 ); /* Spacing Vertical Base Minus 6 ~= 2.696px */
+	min-width      : 0;
+
+
+}
+
+.setNamSpa { /* What: Settings Name Span. Why: The row's name leads it. How: This sets it in bold body text. */
+
+
+	font-size   : var( --fon-siz-p01 ); /* Font Size Base Plus 1 ~= 14.572px */
+	font-weight : 600;
+
+
+}
+.setNamSpa:focus { /* What: Focused Settings Name Span. Why: A name span takes focus by script when the button beside it goes, as a landing place rather than a control. How: This drops its focus ring, the same as the main area, since a ring around plain text would only confuse. */
+
+
+	outline : none;
+
+
+}
+
+.setSubSpa { /* What: Settings Sub Span. Why: The explanation should read as quieter supporting text. How: This sets it small and muted with text wrapping set to pretty. */
+
+
+	color       : var( --tex-mut-col ); /* Text Muted Color = oklch( 0.5 0.012 250 ) */
+	font-size   : var( --fon-siz-bas ); /* Font Size Base = 11px */
+	line-height : var( --ver-rhy-bas ); /* Vertical Rhythm Base ~= 1.325 */
+	text-wrap   : pretty;
+
+
+}
+
+
+/* #region stoFacSpa */
+
+.stoFacSpa { /* What: Storage Facts Span. Why: The protected, size, fallback, and installed facts read as a row of small chips. How: This wraps them in a spaced row under the description. */
+
+
+	display    : flex;
+	flex-wrap  : wrap;
+	gap        : var( --spa-ver-m03 ) var( --spa-hor-m03 ); /* Spacing Vertical Base Minus 3 ~= 6.268px, Spacing Horizontal Base Minus 3 ~= 6.268px */
+	margin-top : var( --spa-ver-m02 );                      /* Spacing Vertical Base Minus 2 ~= 8.304px */
+
+
+}
+
+.setChiSpa { /* What: Settings Chip Span. Why: Each fact is a small neutral chip. How: This draws a bordered mono pill that never wraps, and eases the fill, border, and text color its good and warning states switch to. */
+
+
+	align-items    : center;
+	background     : var( --bac-pag-col );                            /* Background Page Color = oklch( 0.985 0.003 240 ) */
+	border         : var( --bor-wid-sma ) solid var( --bor-mai-col ); /* Border Width Small ~= 0.499px, Border Main Color = oklch( 0.91 0.005 240 ) */
+	border-radius  : 999px;
+	color          : var( --tex-mut-col );                            /* Text Muted Color = oklch( 0.5 0.012 250 ) */
+	display        : inline-flex;
+	font-family    : var( --fon-fam-sec );                            /* Font Family Secondary = 'Geist Mono', ui-monospace, SFMono-Regular, monospace */
+	font-size      : var( --fon-siz-bas );                            /* Font Size Base = 11px */
+	gap            : var( --spa-hor-m05 );                            /* Spacing Horizontal Base Minus 5 ~= 3.572px */
+	height         : calc( var( --ver-rhy-p01 ) * 1rem );             /* Vertical Rhythm Base Plus 1 ~= 19.304px */
+	letter-spacing : 0.01em;
+	padding        : 0 var( --spa-hor-m02 );                          /* Spacing Horizontal Base Minus 2 ~= 8.304px */
+	transition     : background var( --dur-tra-bas ) var( --mot-sta-eas ), border-color var( --dur-tra-bas ) var( --mot-sta-eas ), color var( --dur-tra-bas ) var( --mot-sta-eas ); /* Duration Transition Base ~= 157.8ms, Motion Standard Easing = ease */
+	white-space    : nowrap;
+
+
+}
+.setChiSpa[data-chip-ok-active] { /* What: Good Settings Chip Span. Why: A reassuring fact reads green. How: This tints it green, keying off data-chip-ok-active. */
+
+
+	background   : oklch( from var( --suc-mai-col ) l c h / var( --cdn-pow-009-rec ) ); /* Success Main Color = oklch( 0.5 0.11 155 ), Core-Design-Number to the Power of 9 Reciprocal ~= 0.080 */
+	border-color : oklch( from var( --suc-mai-col ) l c h / var( --cdn-pow-004-rec ) ); /* Success Main Color = oklch( 0.5 0.11 155 ), Core-Design-Number to the Power of 4 Reciprocal ~= 0.325 */
+	color        : var( --suc-dar-col );                                                /* Success Dark Color = oklch( 0.42 0.1 155 ) */
+
+
+}
+.setChiSpa[data-chip-warn-active] { /* What: Warning Settings Chip Span. Why: A fact worth acting on reads warm. How: This tints it in a warm color darkened to stay readable at 11px, keying off data-chip-warn-active. */
+
+
+	background   : oklch( from var( --acc-sec-col ) l c h / var( --cdn-pow-009-rec ) ); /* Accent Secondary Color = oklch( 0.62 0.13 50 ), Core-Design-Number to the Power of 9 Reciprocal ~= 0.080 */
+	border-color : oklch( from var( --acc-sec-col ) l c h / var( --cdn-pow-003-rec ) ); /* Accent Secondary Color = oklch( 0.62 0.13 50 ), Core-Design-Number to the Power of 3 Reciprocal ~= 0.430 */
+	color        : var( --war-dar-col );                                                /* Warning Dark Color = oklch( 0.45 0.13 50 ) */
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Settings Chip Span. Why: Someone who asked for less motion shouldn't see the chip's colors fade. How: This applies only when the reduced-motion preference is set. */
+
+
+	.setChiSpa { /* What: Still Settings Chip Span. Why: The chip's state colors should simply switch. How: This turns the color fade off. */
+
+
+		transition : none;
+
+
+	}
+
+
+}
+
+/* #endregion stoFacSpa */
+
+
+.setMesSpa { /* What: Settings Message Span. Why: An action's result pops in under its row's description. How: This sets small text that plays a springy pop. */
+
+
+	animation  : global( messageResultBounce ) var( --dur-ani-p03 ) var( --mot-ove-eas ) both; /* Duration Animation Base Plus 3 ~= 366.9ms, Motion Overshoot Easing = cubic-bezier( .34, 1.2, .5, 1 ) */ /* What: Global messageResultBounce Keyframes. Why: The messageResultBounce keyframes are shared with other modules, so they stay in the global sheet. How: global() keeps CSS modules from renaming the keyframe reference to a scoped name. */
+	font-size  : var( --fon-siz-bas );                                                         /* Font Size Base = 11px */
+	margin-top : var( --spa-ver-m07 );                                                         /* Spacing Vertical Base Minus 7 ~= 2.035px */
+
+
+}
+.setMesSpa[data-message-ok-active] { /* What: Good Settings Message Span. Why: A success reads in the accent. How: This colors it, keying off data-message-ok-active. */
+
+
+	color : var( --acc-mai-col ); /* Accent Main Color = oklch( 0.5 0.14 250 ) */
+
+
+}
+.setMesSpa[data-message-error-active] { /* What: Failed Settings Message Span. Why: A failure reads red. How: This colors it, keying off data-message-error-active. */
+
+
+	color : var( --err-dar-col ); /* Error Dark Color = oklch( 0.5 0.18 25 ) */
+
+
+}
+.setMesSpa[data-message-warn-active] { /* What: Pending Settings Message Span. Why: A pending destructive import reads warm, like the reminder advisories, rather than as an error. How: This colors it warm with a capped line length, keying off data-message-warn-active. */
+
+
+	color       : var( --war-dar-col ); /* Warning Dark Color = oklch( 0.45 0.13 50 ) */
+	line-height : var( --ver-rhy-bas ); /* Vertical Rhythm Base ~= 1.325 */
+	max-width   : var( --tex-wid-sma ); /* Text Width Small Maximum ~= 22.047em */
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Settings Message Span. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
+
+
+	.setMesSpa { /* What: Still Settings Message Span. Why: The change should happen at once. How: This turns its animation off. */
+
+
+		animation : none;
+
+
+	}
+
+
+}
+
+/* #endregion setInfDiv */
+
+
+.stoActDiv { /* What: Storage Actions Div. Why: The "Install app" and "Protect Data" buttons stack beside the storage info. How: This stacks them in a stretched column that never shrinks. */
+
+
+	align-items    : stretch;
+	display        : flex;
+	flex-direction : column;
+	flex-shrink    : 0;
+	gap            : var( --spa-ver-m02 ); /* Spacing Vertical Base Minus 2 ~= 8.304px */
+
+
+}
+
+/* #endregion stoRowDiv */
+
+
+
+/* #region insRowDiv */
+
+/* What: Install Row Div Pointer. Why: An install note sits in the same row shape as the others, shared with them. How: Its rule sits in the stoRowDiv region. */
+
+
+/* #region setInfDiv */
+
+/* What: Settings Info Div Pointer. Why: The note stacks its name and text like every other row. How: Its rule sits in the stoRowDiv region. */
+
+/* What: Settings Name Span Pointer. Why: The note names itself like every other row. How: Its rule sits in the stoRowDiv region. */
+
+/* What: Settings Sub Span Pointer. Why: The note's text reads as quiet supporting copy. How: Its rule sits in the stoRowDiv region. */
+
+.insRowDiv--note .setSubSpa { /* What: Settings Sub Span In Install Row Div Note. Why: An install note reads as prose, not a one-line description. How: This caps its line length at the small text width. */
+
+
+	max-width : var( --tex-wid-sma ); /* Text Width Small Maximum ~= 22.047em */
+
+
+}
+.insRowDiv--note .setSubSpa + .setSubSpa { /* What: Settings Sub Span Following In Install Row Div Note. Why: The steps and the warning are two notes, not a name and description, so they need room between them. How: This spaces the second one down by Spacing Vertical Base Minus 2. */
+
+
+	margin-top : var( --spa-ver-m02 ); /* Spacing Vertical Base Minus 2 ~= 8.304px */
+
+
+}
+
+/* #endregion setInfDiv */
+
+/* #endregion insRowDiv */
+
+
+
+/* #region expRowDiv */
+
+/* What: Export Row Div Pointer. Why: The export row sits in the same row shape as the others, shared with them. How: Its rule sits in the stoRowDiv region. */
+
+
+/* #region setInfDiv */
+
+/* What: Settings Info Div Pointer. Why: The export row stacks its name, description, and message like every other row. How: Its rule sits in the stoRowDiv region. */
+
+/* What: Settings Name Span Pointer. Why: The export row names itself like every other row. How: Its rule sits in the stoRowDiv region. */
+
+/* What: Settings Sub Span Pointer. Why: The export row's description reads as quiet supporting copy. How: Its rule sits in the stoRowDiv region. */
+
+/* What: Settings Message Span Pointer. Why: The export result pops in like every other row's. How: Its rule sits in the setInfDiv region. */
+
+/* #endregion setInfDiv */
+
+
+.disTipSpa { /* What: Disabled Tip Span. Why: A blocked action's tip trigger should size like the button it wraps. How: This makes it an unshrinking inline flex box. */
+
+
+	display : inline-flex;
+	flex    : 0 0 auto;
+
+
+}
+
+/* #endregion expRowDiv */
+
+
+
+/* #region impRowDiv */
+
+/* What: Import Row Div Pointer. Why: The import row sits in the same row shape as the others, shared with them. How: Its rule sits in the stoRowDiv region. */
+
+
+/* #region setInfDiv */
+
+/* What: Settings Info Div Pointer. Why: The import row stacks its name, description, and message like every other row. How: Its rule sits in the stoRowDiv region. */
+
+/* What: Settings Name Span Pointer. Why: The import row names itself like every other row. How: Its rule sits in the stoRowDiv region. */
+
+/* What: Settings Sub Span Pointer. Why: The import row's description reads as quiet supporting copy. How: Its rule sits in the stoRowDiv region. */
+
+/* What: Settings Message Span Pointer. Why: The import prompt and result pop in like every other row's. How: Its rule sits in the stoRowDiv region. */
+
+/* #endregion setInfDiv */
+
+
+.rowConDiv { /* What: Row Confirm Div. Why: A destructive action's "Cancel" and confirm buttons swap in for its single button. How: This lines them up in a row that keeps its size and plays the shared footer swap-in. */
+
+
+	animation : global( footerSwapFadeIn ) var( --dur-ani-bas ) var( --mot-dec-eas ) both; /* Duration Animation Base ~= 157.8ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */ /* What: Global footerSwapFadeIn Keyframes. Why: The footerSwapFadeIn keyframes are shared with other modules, so they stay in the global sheet. How: global() keeps CSS modules from renaming the keyframe reference to a scoped name that doesn't exist. */
+	display   : flex;
+	flex      : 0 0 auto;
+	gap       : var( --spa-hor-m02 );                                                      /* Spacing Horizontal Base Minus 2 ~= 8.304px */
+
+
+}
+.rowConDiv:focus { /* What: Focused Row Confirm Div. Why: The confirm pair's wrapper takes focus by script while a reset runs, as a steady place for focus rather than a control. How: This drops its focus ring, since a ring around the whole pair would only confuse. */
+
+
+	outline : none;
+
+
+}
+.rowConDiv--leaving { /* What: Row Confirm Div Leaving. Why: A cancelled confirm swaps back out before it unmounts. How: This plays the shared footer swap-out. */
+
+
+	animation : global( footerSwapFadeOut ) var( --dur-ani-bas ) var( --mot-acc-eas ) both; /* Duration Animation Base ~= 157.8ms, Motion Accelerate Easing = cubic-bezier( .4, 0, 1, 1 ) */ /* What: Global footerSwapFadeOut Keyframes. Why: The footerSwapFadeOut keyframes are shared with other modules, so they stay in the global sheet. How: global() keeps CSS modules from renaming the keyframe reference to a scoped name that doesn't exist. */
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Row Confirm Div And Row Confirm Div Leaving. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
+
+
+	.rowConDiv,
+	.rowConDiv--leaving { /* What: Still Row Confirm Div And Row Confirm Div Leaving. Why: The pair should swap at once. How: This turns its animation off. */
+
+
+		animation : none;
+
+
+	}
+
+
+}
+
+/* #endregion impRowDiv */
+
+
+
+/* #region resRowDiv */
+
+/* What: Reset Row Div Pointer. Why: The reset row sits in the same row shape as the others, shared with them. How: Its rule sits in the stoRowDiv region. */
+
+
+/* #region setInfDiv */
+
+/* What: Settings Info Div Pointer. Why: The reset row stacks its name, description, and message like every other row. How: Its rule sits in the stoRowDiv region. */
+
+/* What: Settings Name Span Pointer. Why: The reset row names itself like every other row. How: Its rule sits in the stoRowDiv region. */
+.resRowDiv--danger .setNamSpa { /* What: Settings Name Span In Reset Row Div Danger. Why: A destructive row names itself in red. How: This colors it. */
+
+
+	color : var( --err-dar-col ); /* Error Dark Color = oklch( 0.5 0.18 25 ) */
+
+
+}
+/* What: Settings Sub Span Pointer. Why: The reset row's description reads as quiet supporting copy. How: Its rule sits in the stoRowDiv region. */
+
+/* What: Settings Message Span Pointer. Why: The reset result pops in like every other row's. How: Its rule sits in the stoRowDiv region. */
+
+/* #endregion setInfDiv */
+
+
+/* What: Row Confirm Div Pointer. Why: The reset confirm pair swaps in like the import one. How: Its rule sits in the impRowDiv region. */
+
+/* What: Disabled Tip Span Pointer. Why: A blocked reset explains itself like a blocked export. How: Its rule sits in the expRowDiv region. */
+
+/* #endregion resRowDiv */
+
+
