@@ -8,6 +8,7 @@ import { addRemFun   } from '../support/app.ts';    // What: Add Reminder Functi
 import { conDelFun   } from '../support/app.ts';    // What: Confirm Delete Function. Why: Each delete is confirmed from the keyboard through the footer's button and the confirm's own. How: This focuses and presses each in turn.
 import { crePicFun   } from '../support/app.ts';    // What: Create Picker Function. Why: The announced picker is made through the form. How: This fills it and creates the picker.
 import { expect      } from '@playwright/test';     // What: Expect. Why: Each check passes only when the result is announced and focus lands where it should. How: This asserts on what each check reads.
+import { HOL_NAM_STR } from '../support/app.ts';    // What: Holiday Name String. Why: Focus returns to the add form's name field. How: This selects it.
 import { opeCarFun   } from '../support/app.ts';    // What: Open Card Function. Why: A closed Data card hides the rows each result needs. How: This opens the card's header when it reads closed.
 import { opeDisFun   } from '../support/app.ts';    // What: Open Disclosure Function. Why: A closed Data section hides the rows each result needs. How: This presses the button when it reads closed.
 import { opeFixFun   } from '../support/app.ts';    // What: Open Fixture Function. Why: The Settings tab needs the app loaded with data. How: This loads the backup and opens the app.
@@ -293,8 +294,8 @@ test( 'an added holiday is announced and focus stays in the name field', async (
 	await subHolFun( curPagObj, 'Announced Holiday', '2026-11-03' ); // What: Holiday Submit Call. Why: The note shows once a holiday is added. How: This names, dates, and adds one.
 
 
-	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Added Announced Holiday.' );              // What: Added Announcement Assertion. Why: The shared region announces the holiday. How: This checks it holds the note.
-	await expect( curPagObj.locator( '[aria-label="Name of the day off to add"]' ) ).toBeFocused();       // What: Name Focus Assertion. Why: Focus never falls to the page as the "Add" button disables. How: This checks the name field holds it.
+	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Added Announced Holiday.' ); // What: Added Announcement Assertion. Why: The shared region announces the holiday. How: This checks it holds the note.
+	await expect( curPagObj.locator( HOL_NAM_STR ) ).toBeFocused();                            // What: Name Focus Assertion. Why: Focus never falls to the page as the "Add" button disables. How: This checks the name field holds it.
 
 
 } );

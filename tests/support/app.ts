@@ -45,9 +45,10 @@ import type { StaAppTyp } from '../../src/core/data-model.ts'; // What: State Ap
 
 // #region Constants
 
-const FIX_DAY_STR = '2026-10-05';           // What: Fixture Day String. Why: The suites open the backup on one Chicago day, after its daily run time, so every list is built the same way. How: This is that date, the fixture's first day.
-const SCA_WID_ARR = [ 375, 1280 ];          // What: Scan Width Array. Why: Pages are scanned and walked at a phone and a desktop width, as the app is. How: This lists the two viewport widths.
-const TIP_URL_STR = '/robots.txt?tip-page'; // What: Tip URL String. Why: The "Buy Me a Coffee" button needs a tip page address in tests, and a real one would leave the test server. How: This same-origin placeholder is the test server's VITE_TIP_URL.
+const FIX_DAY_STR = '2026-10-05';                                // What: Fixture Day String. Why: The suites open the backup on one Chicago day, after its daily run time, so every list is built the same way. How: This is that date, the fixture's first day.
+const HOL_NAM_STR = '[aria-label="Name of the day off to add"]'; // What: Holiday Name String. Why: The add form's name field is found by its label wherever a holiday is added or focus returns to it. How: This selects it.
+const SCA_WID_ARR = [ 375, 1280 ];                               // What: Scan Width Array. Why: Pages are scanned and walked at a phone and a desktop width, as the app is. How: This lists the two viewport widths.
+const TIP_URL_STR = '/robots.txt?tip-page';                      // What: Tip URL String. Why: The "Buy Me a Coffee" button needs a tip page address in tests, and a real one would leave the test server. How: This same-origin placeholder is the test server's VITE_TIP_URL.
 
 // #endregion Constants
 
@@ -711,7 +712,7 @@ async function senFilFun ( curPagObj : Page, resStaNum : number ) : Promise< voi
 const subHolFun = async ( curPagObj : Page, holNamStr : string, holDatStr : string ) : Promise< void > => { // What: Submit Holiday Function. Why: A test adds a custom holiday through the real form as its change. How: This fills the add form and clicks "Add".
 
 
-	await curPagObj.locator( '[aria-label="Name of the day off to add"]' ).fill( holNamStr );                 // What: Name Fill Call. Why: A custom holiday needs a name. How: This types holNamStr.
+	await curPagObj.locator( HOL_NAM_STR ).fill( holNamStr );                                                 // What: Name Fill Call. Why: A custom holiday needs a name. How: This types holNamStr.
 	await curPagObj.locator( '[data-element-name-hook~="holAddDiv"] [aria-label="Date"]' ).fill( holDatStr ); // What: Date Fill Call. Why: A custom holiday needs a date. How: This sets holDatStr.
 
 	await curPagObj.locator( '[data-element-name-hook~="holAddDiv"]' ).getByRole( 'button', { exact : true, name : 'Add' } ).click(); // What: Add Click Call. Why: The holiday is added on click. How: This clicks "Add".
@@ -727,7 +728,7 @@ const subHolFun = async ( curPagObj : Page, holNamStr : string, holDatStr : stri
 
 // #region Exports
 
-export { addIteFun, addRemFun, conDelFun, crePicFun, FIX_DAY_STR, neiRemFun, opeCarFun, opeDayFun, opeDisFun, opeFixFun, opePicFun, opeSecFun, picCarFun, SCA_WID_ARR, selTabFun, senFilFun, subHolFun, TIP_URL_STR }; // What: Named Exports. Why: Suites open days and Data cards, load the backup, switch tabs, and add reminders and holidays through these helpers, and read the tip placeholder. How: This exports the helpers and the tip placeholder by name.
+export { addIteFun, addRemFun, conDelFun, crePicFun, FIX_DAY_STR, HOL_NAM_STR, neiRemFun, opeCarFun, opeDayFun, opeDisFun, opeFixFun, opePicFun, opeSecFun, picCarFun, SCA_WID_ARR, selTabFun, senFilFun, subHolFun, TIP_URL_STR }; // What: Named Exports. Why: Suites open days and Data cards, load the backup, switch tabs, and add reminders and holidays through these helpers, and read the tip placeholder. How: This exports the helpers and the tip placeholder by name.
 
 // #endregion Exports
 
