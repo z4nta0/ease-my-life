@@ -1,14 +1,23 @@
 
 
 
+// #region Imports
+
+import { EMU_PRO_STR } from '../../src/emulator-project.ts'; // What: Emulator Project String. Why: The cloud copy's address names the demo project. How: This is its ID.
+
+// #endregion Imports
+
+
+
 /**
  * emulator.ts = Emulator
  *
  * @summary
- * The Firebase Emulator's auth and Firestore addresses and a helper that
- * posts to its admin API, shared by the Playwright suites that sign in and
- * the payments test that runs under Node's own test runner. It imports
- * nothing, so Node can load it without Playwright.
+ * The Firebase Emulator's auth and Firestore addresses and the helpers that
+ * post to its admin API and read or write a cloud copy as its owner, shared
+ * by the Playwright suites that sign in and the payments test that runs under
+ * Node's own test runner. It imports only the dependency-free project ID, so
+ * Node can load it without Playwright.
  *
  * Sections:
  *  - Constants
@@ -76,13 +85,71 @@ const admPosFun = ( adrPatStr : string, posBodObj : object ) : Promise< AdmRepTy
 
 // #endregion admPosFun
 
+
+
+// #region manUrlFun
+
+/**
+ * manUrlFun = Manifest URL Function
+ *
+ * @summary
+ * The REST address of an account's cloud copy manifest in the Firestore
+ * emulator, which the specs read and write directly.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param uidValStr - UID Value String: The account's ID.
+ *
+ * @returns The manifest's address.
+ *
+ * @example
+ * ```ts
+ * manUrlFun('abc123') // => 'http://127.0.0.1:8080/.../users/abc123'
+ * ```
+ *
+*/
+
+const manUrlFun = ( uidValStr : string ) : string => `${ FIR_EMU_STR }/v1/projects/${ EMU_PRO_STR }/databases/(default)/documents/users/${ uidValStr }`; // What: Manifest URL Function. Why: The tests read and write the emulator's copy directly. How: This builds the manifest's REST address from the account's ID.
+
+// #endregion manUrlFun
+
+
+
+// #region ownFetFun
+
+/**
+ * ownFetFun = Owner Fetch Function
+ *
+ * @summary
+ * Fetches an address on the Firestore emulator as its owner, whose bearer
+ * token the emulator treats as full access, marking the body as JSON.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param adrStr - Address String: The emulator address to fetch.
+ * @param inpObj - Input Object: The fetch options besides the headers,
+ *                 such as the method and body. It defaults to none.
+ *
+ * @returns A promise that resolves with the response.
+ *
+ * @example
+ * ```ts
+ * await ownFetFun(manUrlFun(uidValStr)) // => the manifest's response
+ * ```
+ *
+*/
+
+const ownFetFun = ( adrStr : string, inpObj : RequestInit = {} ) : Promise< Response > => fetch( adrStr, { ...inpObj, headers : { 'Authorization' : 'Bearer owner', 'Content-Type' : 'application/json' } } ); // What: Owner Fetch Function. Why: The tests read and write the cloud copy as the emulator's owner. How: This fetches with the owner token and the JSON type.
+
+// #endregion ownFetFun
+
 // #endregion Helpers
 
 
 
 // #region Exports
 
-export { admPosFun, type AdmRepTyp, AUT_EMU_STR, FIR_EMU_STR }; // What: Named Exports. Why: The emulator is reached through these. How: This exports them by name.
+export { admPosFun, type AdmRepTyp, AUT_EMU_STR, FIR_EMU_STR, manUrlFun, ownFetFun }; // What: Named Exports. Why: The emulator is reached through these. How: This exports them by name.
 
 // #endregion Exports
 

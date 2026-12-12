@@ -9,11 +9,12 @@ import { claSetFun   } from '../support/account.ts';         // What: Claim Set 
 import { creAccFun   } from '../support/account.ts';         // What: Create Account Function. Why: Each flow needs its own emulator account. How: This creates one.
 import { EMU_PRO_STR } from '../../src/emulator-project.ts'; // What: Emulator Project String. Why: The emulator's addresses name the project. How: This is the demo project.
 import { expect      } from '@playwright/test';              // What: Expect. Why: The flows assert what synced. How: This makes the assertions.
-import { FIR_EMU_STR } from '../support/emulator.ts';        // What: Firestore Emulator String. Why: The test reads the cloud copy straight from the Firestore emulator. How: This is its address.
 import { FIX_DAY_STR } from '../support/app.ts';             // What: Fixture Day String. Why: Both devices share a list on the first day of the new-day flow. How: This is that Chicago date.
 import { freSigFun   } from '../support/account.ts';         // What: Fresh Sign-In Function. Why: Fresh installs sign in the way a person does. How: This opens the app, skips the welcome tour, and signs in.
 import { insClcFun   } from '../support/clock.ts';           // What: Install Clock Function. Why: The new-day flow runs both devices on chosen days. How: This fakes a page's clock before it loads.
 import { locDayFun   } from '../support/clock.ts';           // What: Local Day Function. Why: The new-day flow checks which day a list was built on. How: This reads a timestamp's Chicago date.
+import { manUrlFun   } from '../support/emulator.ts';        // What: Manifest URL Function. Why: The test reads the cloud copy's manifest directly. How: This builds its REST address.
+import { ownFetFun   } from '../support/emulator.ts';        // What: Owner Fetch Function. Why: The cloud copy is read and written as the emulator's owner. How: This fetches with the owner token.
 import { reaFixFun   } from '../support/fixture.ts';         // What: Read Fixture Function. Why: The first device starts on real data. How: This reads the backup.
 import { reaStaFun   } from '../support/storage.ts';         // What: Read State Function. Why: The new-day flow compares what each device saved. How: This reads a device's state.
 import { selTabFun   } from '../support/app.ts';             // What: Select Tab Function. Why: Sign-in and holidays are on the Settings tab. How: This switches to it.
@@ -525,15 +526,15 @@ test( 'resetting a signed-in device can delete the cloud copy too, and signs the
 
 	// #region Cloud Copy Setup
 
-	const emaAdrStr = uniEmaFun( 'wipe' );                                                                                // What: Email Address String. Why: Each run needs its own account. How: This builds a unique address.
-	const errMesArr = watErrFun( curPagObj );                                                                             // What: Error Message Array. Why: The flow fails on any page error. How: This starts watching.
-	const uidValStr = await creAccFun( emaAdrStr );                                                                       // What: UID Value String. Why: The cloud copy is checked by the account's ID. How: This creates the paid account.
-	const manUrlStr = `${ FIR_EMU_STR }/v1/projects/${ EMU_PRO_STR }/databases/(default)/documents/users/${ uidValStr }`; // What: Manifest URL String. Why: The test reads the emulator's copy directly. How: This is the manifest's REST address.
+	const emaAdrStr = uniEmaFun( 'wipe' );          // What: Email Address String. Why: Each run needs its own account. How: This builds a unique address.
+	const errMesArr = watErrFun( curPagObj );       // What: Error Message Array. Why: The flow fails on any page error. How: This starts watching.
+	const uidValStr = await creAccFun( emaAdrStr ); // What: UID Value String. Why: The cloud copy is checked by the account's ID. How: This creates the paid account.
+	const manUrlStr = manUrlFun( uidValStr );       // What: Manifest URL String. Why: The test reads the emulator's copy directly. How: This is the manifest's REST address.
 
 
 	await bacUplFun( curPagObj, emaAdrStr, reaFixFun() ); // What: Cloud Copy Upload Call. Why: Only a signed-in device has a cloud copy, and it must exist before it's deleted. How: This writes the backup, opens the app, signs in, and waits for the upload.
 
-	expect( ( await fetch( manUrlStr, { headers : { 'Authorization' : 'Bearer owner' } } ) ).status ).toBe( 200 ); // What: Copy Exists Assertion. Why: The deletion has something to delete. How: This expects the manifest found.
+	expect( ( await ownFetFun( manUrlStr ) ).status ).toBe( 200 ); // What: Copy Exists Assertion. Why: The deletion has something to delete. How: This expects the manifest found.
 
 	// #endregion Cloud Copy Setup
 
@@ -546,7 +547,7 @@ test( 'resetting a signed-in device can delete the cloud copy too, and signs the
 
 	await curPagObj.getByRole( 'dialog', { name : 'Welcome to Ease My Life' } ).waitFor(); // What: Reload Wait. Why: A reset reloads the app onto its welcome modal. How: This waits for it.
 
-	expect( ( await fetch( manUrlStr, { headers : { 'Authorization' : 'Bearer owner' } } ) ).status ).toBe( 404 ); // What: Copy Gone Assertion. Why: The cloud copy was deleted. How: This expects the manifest missing.
+	expect( ( await ownFetFun( manUrlStr ) ).status ).toBe( 404 ); // What: Copy Gone Assertion. Why: The cloud copy was deleted. How: This expects the manifest missing.
 
 	// #endregion Cloud Reset
 

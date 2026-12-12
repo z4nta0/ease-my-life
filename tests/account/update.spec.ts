@@ -3,24 +3,24 @@
 
 // #region Imports
 
-import { bacUplFun   } from '../support/account.ts';         // What: Backup Upload Function. Why: The device signs in on the backup and uploads before the change. How: This writes the state, opens the app, signs in, and waits for the sync.
-import { conChaFun   } from '../support/update.ts';          // What: Controller Change Function. Why: A new version taking control starts the flow. How: This fires the control change.
-import { creAccFun   } from '../support/account.ts';         // What: Create Account Function. Why: The flow needs its own paid emulator account. How: This creates one.
-import { EMU_PRO_STR } from '../../src/emulator-project.ts'; // What: Emulator Project String. Why: The manifest's address names the project. How: This is the demo project.
-import { expect      } from '@playwright/test';              // What: Expect. Why: Each step asserts on what the page and the cloud hold. How: This makes the assertions.
-import { fakWorFun   } from '../support/update.ts';          // What: Fake Worker Function. Why: The suites block service workers, so the update flow's inputs are faked. How: This fakes the controller, the registration, and the visibility.
-import { FIR_EMU_STR } from '../support/emulator.ts';        // What: Firestore Emulator String. Why: The test reads the manifest straight from the Firestore emulator. How: This is its address.
-import { FIX_DAY_STR } from '../support/app.ts';             // What: Fixture Day String. Why: The device's daily list is built on a known day before the change. How: This is that Chicago date.
-import { insClcFun   } from '../support/clock.ts';           // What: Install Clock Function. Why: The flow runs on a chosen day, so its daily list is built at a known moment. How: This fakes the page's clock before it loads.
-import { locDayFun   } from '../support/clock.ts';           // What: Local Day Function. Why: The flow checks which day a list was built on. How: This reads a timestamp's Chicago date.
-import { NOT_MES_STR } from '../support/update.ts';          // What: Note Message String. Why: The note is found by its message. How: This is the text it shows.
-import { reaFixFun   } from '../support/fixture.ts';         // What: Read Fixture Function. Why: The device starts on real data. How: This reads the backup.
-import { subHolFun   } from '../support/app.ts';             // What: Submit Holiday Function. Why: A custom holiday is added through the Settings form. How: This names, dates, and adds it.
-import { test        } from '@playwright/test';              // What: Test. Why: The flow is its own test. How: This declares it.
-import { uniEmaFun   } from '../support/account.ts';         // What: Unique Email Function. Why: Each run needs its own account. How: This builds an example.com address from a prefix and the time.
-import { visSetFun   } from '../support/update.ts';          // What: Visibility Set Function. Why: Hiding the app is what starts both the upload and the quiet reload. How: This sets the faked visibility and fires its event.
-import { waiStaFun   } from '../support/storage.ts';         // What: Wait State Function. Why: The change has to be saved before it waits to sync. How: This waits for it in storage.
-import { watErrFun   } from '../support/watch.ts';           // What: Watch Errors Function. Why: The flow fails on a page error before the reload. How: This collects them.
+import { bacUplFun   } from '../support/account.ts';  // What: Backup Upload Function. Why: The device signs in on the backup and uploads before the change. How: This writes the state, opens the app, signs in, and waits for the sync.
+import { conChaFun   } from '../support/update.ts';   // What: Controller Change Function. Why: A new version taking control starts the flow. How: This fires the control change.
+import { creAccFun   } from '../support/account.ts';  // What: Create Account Function. Why: The flow needs its own paid emulator account. How: This creates one.
+import { expect      } from '@playwright/test';       // What: Expect. Why: Each step asserts on what the page and the cloud hold. How: This makes the assertions.
+import { fakWorFun   } from '../support/update.ts';   // What: Fake Worker Function. Why: The suites block service workers, so the update flow's inputs are faked. How: This fakes the controller, the registration, and the visibility.
+import { FIX_DAY_STR } from '../support/app.ts';      // What: Fixture Day String. Why: The device's daily list is built on a known day before the change. How: This is that Chicago date.
+import { insClcFun   } from '../support/clock.ts';    // What: Install Clock Function. Why: The flow runs on a chosen day, so its daily list is built at a known moment. How: This fakes the page's clock before it loads.
+import { locDayFun   } from '../support/clock.ts';    // What: Local Day Function. Why: The flow checks which day a list was built on. How: This reads a timestamp's Chicago date.
+import { manUrlFun   } from '../support/emulator.ts'; // What: Manifest URL Function. Why: The test reads the cloud copy's manifest directly. How: This builds its REST address.
+import { NOT_MES_STR } from '../support/update.ts';   // What: Note Message String. Why: The note is found by its message. How: This is the text it shows.
+import { ownFetFun   } from '../support/emulator.ts'; // What: Owner Fetch Function. Why: The cloud copy is read and written as the emulator's owner. How: This fetches with the owner token.
+import { reaFixFun   } from '../support/fixture.ts';  // What: Read Fixture Function. Why: The device starts on real data. How: This reads the backup.
+import { subHolFun   } from '../support/app.ts';      // What: Submit Holiday Function. Why: A custom holiday is added through the Settings form. How: This names, dates, and adds it.
+import { test        } from '@playwright/test';       // What: Test. Why: The flow is its own test. How: This declares it.
+import { uniEmaFun   } from '../support/account.ts';  // What: Unique Email Function. Why: Each run needs its own account. How: This builds an example.com address from a prefix and the time.
+import { visSetFun   } from '../support/update.ts';   // What: Visibility Set Function. Why: Hiding the app is what starts both the upload and the quiet reload. How: This sets the faked visibility and fires its event.
+import { waiStaFun   } from '../support/storage.ts';  // What: Wait State Function. Why: The change has to be saved before it waits to sync. How: This waits for it in storage.
+import { watErrFun   } from '../support/watch.ts';    // What: Watch Errors Function. Why: The flow fails on a page error before the reload. How: This collects them.
 
 
 import type { Page } from '@playwright/test'; // What: Page. Why: The helpers drive the device's page. How: This types their page parameter.
@@ -96,10 +96,10 @@ async function devSetFun ( curPagObj : Page ) : Promise< { errMesArr : string[],
 
 	// #region Account Setup
 
-	const emaAdrStr = uniEmaFun( 'update' );                                                                              // What: Email Address String. Why: Each run needs its own account. How: This builds a unique address.
-	const errMesArr = watErrFun( curPagObj );                                                                             // What: Error Message Array. Why: The flow fails on a page error before the reload. How: This starts watching.
-	const uidValStr = await creAccFun( emaAdrStr );                                                                       // What: UID Value String. Why: The manifest is read by the account's ID. How: This creates the paid account.
-	const manUrlStr = `${ FIR_EMU_STR }/v1/projects/${ EMU_PRO_STR }/databases/(default)/documents/users/${ uidValStr }`; // What: Manifest URL String. Why: The test reads the emulator's copy directly. How: This is the manifest's REST address.
+	const emaAdrStr = uniEmaFun( 'update' );        // What: Email Address String. Why: Each run needs its own account. How: This builds a unique address.
+	const errMesArr = watErrFun( curPagObj );       // What: Error Message Array. Why: The flow fails on a page error before the reload. How: This starts watching.
+	const uidValStr = await creAccFun( emaAdrStr ); // What: UID Value String. Why: The manifest is read by the account's ID. How: This creates the paid account.
+	const manUrlStr = manUrlFun( uidValStr );       // What: Manifest URL String. Why: The test reads the emulator's copy directly. How: This is the manifest's REST address.
 
 	// #endregion Account Setup
 
@@ -192,7 +192,7 @@ async function holAddFun ( curPagObj : Page, holNamStr : string, holDatStr : str
  *
 */
 
-const revReaFun = ( manUrlStr : string ) : Promise< number > => fetch( manUrlStr, { headers : { 'Authorization' : 'Bearer owner' } } ).then( ( resCurObj ) => resCurObj.json() ).then( ( manDocObj ) => Number( manDocObj.fields.rev.integerValue ) ); // What: Revision Read Function. Why: An upload lands when the manifest's revision moves. How: This reads the manifest from the emulator as its owner and returns its revision.
+const revReaFun = ( manUrlStr : string ) : Promise< number > => ownFetFun( manUrlStr ).then( ( resCurObj ) => resCurObj.json() ).then( ( manDocObj ) => Number( manDocObj.fields.rev.integerValue ) ); // What: Revision Read Function. Why: An upload lands when the manifest's revision moves. How: This reads the manifest from the emulator as its owner and returns its revision.
 
 // #endregion revReaFun
 

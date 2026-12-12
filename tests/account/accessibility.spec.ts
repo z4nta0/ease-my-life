@@ -3,22 +3,22 @@
 
 // #region Imports
 
-import { creAccFun   } from '../support/account.ts';         // What: Create Account Function. Why: Each screen needs its own emulator account. How: This creates one.
-import { EMU_PRO_STR } from '../../src/emulator-project.ts'; // What: Emulator Project String. Why: The first-sync choice needs a cloud copy written into the emulator. How: This names its project.
-import { expect      } from '@playwright/test';              // What: Expect. Why: A screen passes only with no violations and no sideways scroll. How: This makes the assertions.
-import { FIR_EMU_STR } from '../support/emulator.ts';        // What: Firestore Emulator String. Why: The first-sync choice's cloud copy is written straight into the Firestore emulator. How: This is its address.
-import { freSigFun   } from '../support/account.ts';         // What: Fresh Sign-In Function. Why: The unpaid screen starts on a fresh install. How: This opens the app, skips the welcome tour, and signs in.
-import { reaFixFun   } from '../support/fixture.ts';         // What: Read Fixture Function. Why: The first-sync choice needs a device with its own data. How: This reads the backup.
-import { REF_WID_NUM } from '../support/accessibility.ts';   // What: Reflow Width Number. Why: WCAG's reflow criterion asks for no sideways scrolling at 320 CSS pixels, as the main suite checks. How: This is the width the reflow check opens each screen at.
-import { scaAxeFun   } from '../support/accessibility.ts';   // What: Scan Axe Function. Why: The signed-in screens get the shared axe-core scan, limited to what signing in changes. How: This runs it on the chosen parts of the page.
-import { sidOveFun   } from '../support/accessibility.ts';   // What: Sideways Overflow Function. Why: The reflow check measures overflow the way the main suite does. How: This reads how far the page reaches past the viewport.
-import { sigLinFun   } from '../support/account.ts';         // What: Sign-In Link Function. Why: Each screen is reached by signing in. How: This signs a device in with an emailed link.
-import { synWaiFun   } from '../support/account.ts';         // What: Sync Wait Function. Why: The paid screens are scanned once synced. How: This waits for the status to read "Synced".
-import { test        } from '@playwright/test';              // What: Test. Why: Each screen is its own test. How: This declares them.
-import { uniEmaFun   } from '../support/account.ts';         // What: Unique Email Function. Why: Each run needs its own account. How: This builds an example.com address from a prefix and the time.
-import { vioLinFun   } from '../support/accessibility.ts';   // What: Violation Lines Function. Why: A failure should say what broke and where. How: This lists each violation by rule and target.
-import { watErrFun   } from '../support/watch.ts';           // What: Watch Errors Function. Why: A screen fails on any page error. How: This collects them.
-import { wriStaFun   } from '../support/storage.ts';         // What: Write State Function. Why: The first-sync choice starts from the backup. How: This writes it.
+import { creAccFun   } from '../support/account.ts';       // What: Create Account Function. Why: Each screen needs its own emulator account. How: This creates one.
+import { expect      } from '@playwright/test';            // What: Expect. Why: A screen passes only with no violations and no sideways scroll. How: This makes the assertions.
+import { freSigFun   } from '../support/account.ts';       // What: Fresh Sign-In Function. Why: The unpaid screen starts on a fresh install. How: This opens the app, skips the welcome tour, and signs in.
+import { manUrlFun   } from '../support/emulator.ts';      // What: Manifest URL Function. Why: The test reads the cloud copy's manifest directly. How: This builds its REST address.
+import { ownFetFun   } from '../support/emulator.ts';      // What: Owner Fetch Function. Why: The cloud copy is read and written as the emulator's owner. How: This fetches with the owner token.
+import { reaFixFun   } from '../support/fixture.ts';       // What: Read Fixture Function. Why: The first-sync choice needs a device with its own data. How: This reads the backup.
+import { REF_WID_NUM } from '../support/accessibility.ts'; // What: Reflow Width Number. Why: WCAG's reflow criterion asks for no sideways scrolling at 320 CSS pixels, as the main suite checks. How: This is the width the reflow check opens each screen at.
+import { scaAxeFun   } from '../support/accessibility.ts'; // What: Scan Axe Function. Why: The signed-in screens get the shared axe-core scan, limited to what signing in changes. How: This runs it on the chosen parts of the page.
+import { sidOveFun   } from '../support/accessibility.ts'; // What: Sideways Overflow Function. Why: The reflow check measures overflow the way the main suite does. How: This reads how far the page reaches past the viewport.
+import { sigLinFun   } from '../support/account.ts';       // What: Sign-In Link Function. Why: Each screen is reached by signing in. How: This signs a device in with an emailed link.
+import { synWaiFun   } from '../support/account.ts';       // What: Sync Wait Function. Why: The paid screens are scanned once synced. How: This waits for the status to read "Synced".
+import { test        } from '@playwright/test';            // What: Test. Why: Each screen is its own test. How: This declares them.
+import { uniEmaFun   } from '../support/account.ts';       // What: Unique Email Function. Why: Each run needs its own account. How: This builds an example.com address from a prefix and the time.
+import { vioLinFun   } from '../support/accessibility.ts'; // What: Violation Lines Function. Why: A failure should say what broke and where. How: This lists each violation by rule and target.
+import { watErrFun   } from '../support/watch.ts';         // What: Watch Errors Function. Why: A screen fails on any page error. How: This collects them.
+import { wriStaFun   } from '../support/storage.ts';       // What: Write State Function. Why: The first-sync choice starts from the backup. How: This writes it.
 
 
 import type { Page } from '@playwright/test'; // What: Page. Why: The helpers drive one page. How: This types their page parameter.
@@ -192,11 +192,10 @@ test( 'the first-sync choice passes the accessibility checks and hands focus on'
 	const uidValStr = await creAccFun( emaAdrStr ); // What: UID Value String. Why: The cloud copy is written under the account's ID. How: This creates the paid account.
 
 
-	await fetch( `${ FIR_EMU_STR }/v1/projects/${ EMU_PRO_STR }/databases/(default)/documents/users/${ uidValStr }`, { // What: Cloud Copy Write. Why: The choice only appears when the account already has a copy. How: This writes an empty manifest into the emulator as its owner.
+	await ownFetFun( manUrlFun( uidValStr ), { // What: Cloud Copy Write. Why: The choice only appears when the account already has a copy. How: This writes an empty manifest into the emulator as its owner.
 
 
-		headers : { 'Authorization' : 'Bearer owner', 'Content-Type' : 'application/json' }, // What: Request Headers. Why: The emulator treats this bearer as its owner. How: This names the owner token and the JSON type.
-		method  : 'PATCH',                                                                   // What: Request Method. Why: The document is patched into place. How: This names the patch verb.
+		method : 'PATCH', // What: Request Method. Why: The document is patched into place. How: This names the patch verb.
 
 		body : JSON.stringify( { fields : { docs : { mapValue : { fields : {} } }, prior : { mapValue : { fields : {} } }, rev : { integerValue : '1' }, savedAt : { integerValue : '1' }, v : { integerValue : '1' } } } ) // What: Request Body. Why: The manifest has to exist for the choice to appear. How: This serializes an empty manifest.
 
