@@ -9,6 +9,7 @@ import { opeCarFun } from '../support/app.ts'; // What: Open Card Function. Why:
 import { opeDisFun } from '../support/app.ts'; // What: Open Disclosure Function. Why: A closed Data section hides its body. How: This presses the button when it reads closed.
 import { opeFixFun } from '../support/app.ts'; // What: Open Fixture Function. Why: Layouts are checked on real data. How: This opens the backup on a fixed day.
 import { selTabFun } from '../support/app.ts'; // What: Select Tab Function. Why: Each tab is measured in turn. How: This switches tabs.
+import { sizPagFun } from '../support/app.ts'; // What: Size Page Function. Why: Each test runs at one width with a height that suits it. How: This sizes the viewport.
 import { test      } from '@playwright/test';  // What: Test. Why: Each width and page state is its own test. How: This declares them.
 
 
@@ -481,14 +482,7 @@ for ( const vieWidNum of VIE_WID_ARR ) for ( const pagStaObj of PAG_STA_ARR ) te
 
 	// #region Page Setup
 
-	await curPagObj.setViewportSize({ // What: Viewport Size Call. Why: Each test measures one width. How: This sizes the page, phone-tall below tablet width.
-
-
-		height : vieWidNum < 768 ? 812 : 900, // What: Height. Why: Phones are tall and narrow, tablets and desktops less so. How: This picks a phone height below tablet width.
-		width  : vieWidNum                    // What: Width. Why: Each test runs at one width. How: This is that width.
-
-
-	});
+	await sizPagFun( curPagObj, vieWidNum ); // What: Page Size Call. Why: Each test runs at one width. How: This sizes the page, phone-tall below tablet width.
 
 	await opeFixFun( curPagObj ); // What: App Open Call. Why: Layouts are measured on real data. How: This opens the backup on the fixed day.
 

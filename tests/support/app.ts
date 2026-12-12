@@ -721,6 +721,42 @@ async function senFilFun ( curPagObj : Page, resStaNum : number ) : Promise< voi
 
 
 
+// #region sizPagFun
+
+/**
+ * sizPagFun = Size Page Function
+ *
+ * @summary
+ * Sizes a page to one width for a layout or tour check: phone-tall, 812px,
+ * below tablet width (768px), and 900px tall from there up, since phones are
+ * tall and narrow while tablets and desktops are less so.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The page to size.
+ * @param vieWidNum - Viewport Width Number: The width to test at.
+ *
+ * @returns A promise that settles once the page is sized, with no value.
+ *
+ * @example
+ * ```ts
+ * await sizPagFun(curPagObj, 375) // => Promise<void>
+ * ```
+ *
+*/
+
+const sizPagFun = async ( curPagObj : Page, vieWidNum : number ) : Promise< void > => { // What: Size Page Function. Why: Each test runs at one width, with a height that suits it. How: This sizes the viewport, phone-tall below tablet width.
+
+
+	await curPagObj.setViewportSize( { height : vieWidNum < 768 ? 812 : 900, width : vieWidNum } ); // What: Viewport Size Call. Why: Phones are tall and narrow, tablets and desktops less so. How: This picks a phone height below tablet width and sets the width.
+
+
+};
+
+// #endregion sizPagFun
+
+
+
 // #region subHolFun
 
 /**
@@ -766,7 +802,7 @@ const subHolFun = async ( curPagObj : Page, holNamStr : string, holDatStr : stri
 
 // #region Exports
 
-export { addIteFun, addRemFun, conDelFun, crePicFun, FIX_DAY_STR, HOL_NAM_STR, neiRemFun, opeCarFun, opeCasFun, opeDayFun, opeDisFun, opeFixFun, opePicFun, opeSecFun, picCarFun, SCA_WID_ARR, selTabFun, senFilFun, subHolFun, TIP_URL_STR }; // What: Named Exports. Why: Suites open days and Data cards, load the backup, switch tabs, and add reminders and holidays through these helpers, and read the tip placeholder. How: This exports the helpers and the tip placeholder by name.
+export { addIteFun, addRemFun, conDelFun, crePicFun, FIX_DAY_STR, HOL_NAM_STR, neiRemFun, opeCarFun, opeCasFun, opeDayFun, opeDisFun, opeFixFun, opePicFun, opeSecFun, picCarFun, SCA_WID_ARR, selTabFun, senFilFun, sizPagFun, subHolFun, TIP_URL_STR }; // What: Named Exports. Why: Suites open days and Data cards, load the backup, switch tabs, and add reminders and holidays through these helpers, and read the tip placeholder. How: This exports the helpers and the tip placeholder by name.
 
 // #endregion Exports
 

@@ -8,6 +8,7 @@ import { FIX_DAY_STR } from '../support/app.ts';     // What: Fixture Day String
 import { insClcFun   } from '../support/clock.ts';   // What: Install Clock Function. Why: Tours run on a fixed day. How: This installs the fake clock.
 import { SCA_WID_ARR } from '../support/app.ts';     // What: Scan Width Array. Why: The whole onboarding runs at a phone and a desktop width. How: This lists the two viewport widths.
 import { selTabFun   } from '../support/app.ts';     // What: Select Tab Function. Why: Replay starts from Settings. How: This switches tabs.
+import { sizPagFun   } from '../support/app.ts';     // What: Size Page Function. Why: Each test runs at one width with a height that suits it. How: This sizes the viewport.
 import { test        } from '@playwright/test';      // What: Test. Why: Each width runs the whole onboarding as one test. How: This declares them.
 import { waiStaFun   } from '../support/storage.ts'; // What: Wait State Function. Why: Tour outcomes land a moment after each tour. How: This waits for them.
 import { watErrFun   } from '../support/watch.ts';   // What: Watch Errors Function. Why: A tour fails on any page error. How: This collects them.
@@ -471,14 +472,7 @@ for ( const vieWidNum of SCA_WID_ARR ) test( `the whole onboarding at ${ vieWidN
 
 	// #region Page Setup
 
-	await curPagObj.setViewportSize({ // What: Viewport Size Call. Why: Each test runs at one width. How: This sizes the page.
-
-
-		height : vieWidNum < 768 ? 812 : 900, // What: Height. Why: Phones are tall and narrow, tablets and desktops less so. How: This picks a phone height below tablet width.
-		width  : vieWidNum                    // What: Width. Why: Each test runs at one width. How: This is that width.
-
-
-	});
+	await sizPagFun( curPagObj, vieWidNum ); // What: Page Size Call. Why: Each test runs at one width. How: This sizes the page, phone-tall below tablet width.
 
 	await insClcFun( curPagObj, FIX_DAY_STR, 10 ); // What: Clock Install Call. Why: Tours run on a fixed day. How: This installs the fake clock.
 
