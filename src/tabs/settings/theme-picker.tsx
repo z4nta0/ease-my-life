@@ -69,7 +69,7 @@ const SWA_ROW_ARR : SwaRowTyp[] = [ // What: Swatch Row Array. Why: The custom r
 
 // #region Components
 
-type TccProTyp = { actStoObj : ActStoTyp, actTheBoo : boolean, cusColObj : CusPalTyp | null, darModBoo? : boolean, theModStr : string }; // What: Theme-Custom-Component Props Type. Why: A custom theme row edits one mode's saved colors and name. How: This types TheCusCom's props.
+type TccProTyp = { actStoObj : ActStoTyp, actTheBoo : boolean, cusColObj : CusPalTyp | null, cusKeyStr : string, darModBoo? : boolean, theModStr : string }; // What: Theme-Custom-Component Props Type. Why: A custom theme row edits one mode's saved colors and name. How: This types TheCusCom's props.
 
 // #region TheCusCom
 
@@ -92,6 +92,9 @@ type TccProTyp = { actStoObj : ActStoTyp, actTheBoo : boolean, cusColObj : CusPa
  * @param props.cusColObj - Custom Color Object: The user's own saved custom
  *                          colors for this mode, or null before any have been
  *                          set.
+ * @param props.cusKeyStr - Custom Key String: The appearance key of this
+ *                          mode's custom theme, which a swatch or the name
+ *                          field activates.
  * @param props.darModBoo - Dark Mode Boolean: Whether this row belongs to the
  *                          Dark card, for its own styling hook; omitted on the
  *                          Light card.
@@ -109,16 +112,12 @@ type TccProTyp = { actStoObj : ActStoTyp, actTheBoo : boolean, cusColObj : CusPa
  *
 */
 
-function TheCusCom ( { actStoObj, actTheBoo, cusColObj, darModBoo, theModStr } : TccProTyp ) : React.JSX.Element {
+function TheCusCom ( { actStoObj, actTheBoo, cusColObj, cusKeyStr, darModBoo, theModStr } : TccProTyp ) : React.JSX.Element {
 
 
 	const draColObj = cusColObj || ( darModBoo // What: Draft Color Object. Why: A row with no saved custom colors yet still needs sane starting values for its own 3 live swatches. How: This falls back to a fixed dark or light starting palette when cusColObj is null.
-		? { accent : '#7da4ff', bg : '#1e2230', text : '#f2f3f6' }    // What: Dark Starting Palette. Why: The Dark card's own custom row needs dark starting colors. How: This supplies a dark background with light text.
-		: { accent : '#3360a8', bg : '#fcfbf9', text : '#242629' } ); // What: Light Starting Palette. Why: The Light card's own custom row needs light starting colors. How: This supplies a light background with dark text.
-
-
-	const cusTheStr = theModStr === 'dark' ? 'customDark' : 'customLight'; // What: Custom Theme String. Why: Every activation on this row selects the same custom theme key. How: This reads customDark on the Dark card and customLight otherwise.
-
+		? APP_NAM_OBJ.DAR_COL_OBJ    // What: Dark Starting Palette. Why: The Dark card's own custom row needs dark starting colors. How: This supplies a dark background with light text.
+		: APP_NAM_OBJ.LIG_COL_OBJ ); // What: Light Starting Palette. Why: The Light card's own custom row needs light starting colors. How: This supplies a light background with dark text.
 
 
 	const setColFun = ( colKeyStr : string, colValStr : string ) => actStoObj.setCusFun( theModStr, { ...draColObj, [ colKeyStr ] : colValStr } ); // What: Set Color Function. Why: Changing any one swatch must save the full custom color set back to the store, not just the one changed key. How: This spreads draColObj and overwrites just the one changed key before saving.
@@ -153,7 +152,7 @@ function TheCusCom ( { actStoObj, actTheBoo, cusColObj, darModBoo, theModStr } :
 					title={ swaRowObj.titStr }
 
 					onChange={ ( chaEveObj ) => setColFun( swaRowObj.keyStr, chaEveObj.target.value ) }
-					onClick={ () => actStoObj.setTheFun( cusTheStr ) } // What: Activate Click Handler. Why: Clicking a swatch should make this custom theme the live one. How: This activates customDark on the Dark card and customLight otherwise.
+					onClick={ () => actStoObj.setTheFun( cusKeyStr ) } // What: Activate Click Handler. Why: Clicking a swatch should make this custom theme the live one. How: This activates customDark on the Dark card and customLight otherwise.
 				/> // What: Custom Swatch Input Element. Why: This is the live control for one of the custom theme's own colors, its width set by its row. How: This activates this custom theme on click and saves a new color via setColFun on change.
 
 
@@ -171,7 +170,7 @@ function TheCusCom ( { actStoObj, actTheBoo, cusColObj, darModBoo, theModStr } :
 
 				onChange={ ( chaEveObj ) => actStoObj.renCusFun( theModStr, chaEveObj.target.value ) }
 				onClick={ ( cliEveObj ) => cliEveObj.stopPropagation() } // What: Click Propagation Stop. Why: A click in the name field should stay inside the field. How: This stops the click from reaching the row.
-				onFocus={ () => actStoObj.setTheFun( cusTheStr ) } // What: Activate Focus Handler. Why: Focusing the name field should make this custom theme the live one. How: This activates customDark on the Dark card and customLight otherwise.
+				onFocus={ () => actStoObj.setTheFun( cusKeyStr ) } // What: Activate Focus Handler. Why: Focusing the name field should make this custom theme the live one. How: This activates customDark on the Dark card and customLight otherwise.
 			/>{ /* What: Custom Name Input Element. Why: A custom theme can carry its own user-chosen display name instead of a fixed preset name. How: This activates this custom theme on focus, saves the typed name via actStoObj.renCusFun on change, and stops click propagation. */ }
 
 			{ actTheBoo && ( // What: Active Checkmark Check. Why: A checkmark should only exist while this specific custom theme is the active one. How: This renders the checkmark span only while actTheBoo is true.
@@ -365,7 +364,7 @@ function TheCarCom ( { actStoObj, appCurObj, claStr, cusIntStr, heaStr, hooStr, 
 
 	const darModBoo = theModStr === 'dark'; // What: Dark Mode Boolean. Why: The Dark card's rows carry a dark styling hook the Light card's don't. How: This is true on the Dark card and false on the Light card.
 
-	const cusKeyStr = darModBoo ? 'customDark' : 'customLight'; // What: Custom Key String. Why: This card's custom row reads its saved colors and active state under one appearance key. How: This reads customDark on the Dark card and customLight otherwise.
+	const cusKeyStr = darModBoo ? 'customDark' : 'customLight'; // What: Custom Key String. Why: This card's custom row reads its saved colors and active state, and activates its theme, under one appearance key. How: This reads customDark on the Dark card and customLight otherwise.
 
 
 
@@ -412,6 +411,7 @@ function TheCarCom ( { actStoObj, appCurObj, claStr, cusIntStr, heaStr, hooStr, 
 					actStoObj={ actStoObj }
 					actTheBoo={ appCurObj.theme === cusKeyStr }
 					cusColObj={ appCurObj[ cusKeyStr ] }
+					cusKeyStr={ cusKeyStr }
 					darModBoo={ darModBoo }
 					theModStr={ theModStr }
 				/>{ /* What: Theme Custom Component. Why: The card's own custom-theme row sits after its 3 presets. How: This is passed the user's saved custom colors for this mode, if any, and whether that custom theme is currently active. */ }

@@ -8,7 +8,7 @@ import { redMotFun } from '../utils/motion.ts'; // What: Reduced Motion Function
 
 
 import type { AppSetTyp } from '../core/data-model.ts'; // What: Appearance Settings Type. Why: Picking the active theme reads the saved appearance settings. How: This types resTheFun's appSetObj.
-import type { CusPalTyp } from '../core/data-model.ts'; // What: Custom Palette Type. Why: A custom theme is derived from the user's three saved colors. How: This types resCusFun's usrColObj.
+import type { CusPalTyp } from '../core/data-model.ts'; // What: Custom Palette Type. Why: A custom theme is derived from the user's three saved colors. How: This types resCusFun's usrColObj and the starting palettes.
 
 // #endregion Imports
 
@@ -67,6 +67,11 @@ type PalTokTyp = { // What: Palette Tokens Type. Why: Built-in and custom themes
 
 
 // #region Constants
+
+const DAR_COL_OBJ : CusPalTyp = { accent : '#7da4ff', bg : '#1e2230', text : '#f2f3f6' }; // What: Dark Colors Object. Why: A dark custom slot with no colors of its own starts from a dark background with light text. How: This holds the accent, background, and text colors a dark custom slot starts from.
+const LIG_COL_OBJ : CusPalTyp = { accent : '#3360a8', bg : '#fcfbf9', text : '#242629' }; // What: Light Colors Object. Why: A light custom slot with no colors of its own starts from a light background with dark text. How: This holds the accent, background, and text colors a light custom slot starts from.
+
+
 
 // #region PAL_SET_OBJ
 
@@ -714,6 +719,8 @@ const APP_NAM_OBJ = { // What: Appearance Namespace Object. Why: This gathers th
 
 
 	appPalFun   : appPalFun,   // What: Apply Palette Function. Why: This writes a resolved palette onto the document. How: This maps onto appPalFun.
+	DAR_COL_OBJ : DAR_COL_OBJ, // What: Dark Colors Object. Why: This holds the colors a dark custom slot starts from. How: This maps onto DAR_COL_OBJ.
+	LIG_COL_OBJ : LIG_COL_OBJ, // What: Light Colors Object. Why: This holds the colors a light custom slot starts from. How: This maps onto LIG_COL_OBJ.
 	PAL_SET_OBJ : PAL_SET_OBJ, // What: Palette Set Object. Why: This holds the built-in palettes. How: This maps onto PAL_SET_OBJ.
 	resCusFun   : resCusFun,   // What: Resolve Custom Function. Why: This derives a custom palette from a user's colors. How: This maps onto resCusFun.
 	resTheFun   : resTheFun    // What: Resolve Theme Function. Why: This resolves the active theme key, including system switching. How: This maps onto resTheFun.

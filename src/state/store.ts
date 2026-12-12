@@ -6,6 +6,7 @@
 import React from 'react'; // What: React. Why: This is the UI library the whole store hook is built on. How: This is used directly (React.useState, for one) instead of importing individual named hooks.
 
 
+import { APP_NAM_OBJ } from '../platform/appearance.ts'; // What: Appearance Namespace Object. Why: A custom theme slot with no colors of its own starts from the shared starting palettes. How: This is read via APP_NAM_OBJ.DAR_COL_OBJ and APP_NAM_OBJ.LIG_COL_OBJ.
 import { buiIteFun   } from './new-item.ts';             // What: Build Item Function. Why: addIteFun builds each new item with the defaults for its picker's mode. How: This is called once per added item.
 import { CAD_NAM_OBJ } from '../core/cadence.ts';        // What: Cadence Namespace Object. Why: Every picker's own daily/weekly/monthly/yearly surfacing schedule is computed by this module. How: This is called (enfWeeFun/norCadFun) from the picker-authoring actions below.
 import { cdlAplFun   } from './pending-mutations.ts';    // What: Conditional-Log Apply Function. Why: A day-off card's completion is recorded in the conditional log. How: This is called by the actions that check off or skip a Today entry.
@@ -1106,12 +1107,12 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 			const { keyNamStr, twiKeyStr } = cusKeyFun( theModStr ); // What: Key Name String. Why: The rename below is written under whichever slot this exact mode owns. How: This takes theModStr's own slot from cusKeyFun. // What: Twin Key String. Why: The auto-derive step below writes onto the opposite slot from keyNamStr. How: This takes the opposite slot from cusKeyFun.
 
 			const sedDefObj = theModStr === 'dark' // What: Seed Defaults Object. Why: The counterpart fallback below needs plausible starting colors when it has no slot of its own yet at all. How: This picks the light-mode defaults when theModStr is 'dark' (since the counterpart would be light), else the dark-mode defaults.
-				? { accent : '#3360a8', bg : '#fcfbf9', text : '#242629' }  // What: Light Seed Branch. Why: A light slot starts from light colors. How: This is the default light palette.
-				: { accent : '#7da4ff', bg : '#1e2230', text : '#f2f3f6' }; // What: Dark Seed Branch. Why: A dark slot starts from dark colors. How: This is the default dark palette.
+				? APP_NAM_OBJ.LIG_COL_OBJ  // What: Light Seed Branch. Why: A light slot starts from light colors. How: This is the default light palette.
+				: APP_NAM_OBJ.DAR_COL_OBJ; // What: Dark Seed Branch. Why: A dark slot starts from dark colors. How: This is the default dark palette.
 
 			const curColObj = curStaObj.appearance[ keyNamStr ] || ( theModStr === 'dark' // What: Current Colors Object. Why: The rename below must preserve this slot's own existing colors, falling back to plausible defaults when it has none yet. How: This reads curStaObj's own appearance[keyNamStr], else a dark/light default shape matching mode.
-				? { accent : '#7da4ff', bg : '#1e2230', text : '#f2f3f6' }    // What: Dark Default Branch. Why: A dark slot with no colors of its own falls back to dark colors. How: This is the default dark palette.
-				: { accent : '#3360a8', bg : '#fcfbf9', text : '#242629' } ); // What: Light Default Branch. Why: A light slot with no colors of its own falls back to light colors. How: This is the default light palette.
+				? APP_NAM_OBJ.DAR_COL_OBJ    // What: Dark Default Branch. Why: A dark slot with no colors of its own falls back to dark colors. How: This is the default dark palette.
+				: APP_NAM_OBJ.LIG_COL_OBJ ); // What: Light Default Branch. Why: A light slot with no colors of its own falls back to light colors. How: This is the default light palette.
 
 			const nexAppObj = { // What: Next Appearance Object. Why: This slot's own colors are kept, but its name is now explicitly set (nameDerived:false, since a direct rename is never itself derived). How: This spreads curStaObj's own appearance, writing the renamed slot under keyNamStr.
 
