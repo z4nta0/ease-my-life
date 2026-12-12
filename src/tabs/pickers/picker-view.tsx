@@ -15,6 +15,7 @@ import { exiGroFun    } from '../../state/filter-values.ts'; // What: Existing G
 import { IcoSvgCom    } from '../../ui/icon.tsx';            // What: Icon SVG Component. Why: Buttons and status rows throughout this file need a small recognizable glyph. How: This is rendered wherever an icon is needed, given a name and a size.
 import { InfTipCom    } from '../../ui/info-tip.tsx';        // What: Info Tip Component. Why: Several controls need an explanatory tooltip on hover/focus. How: This wraps the tipped element, such as a row's weight pill, given the tooltip's own label text.
 import { isaTruFun    } from '../../utils/guard.ts';         // What: Is-A Truthy Function. Why: Entries without an item drop out of the Today ID set. How: This filters them so the set holds only real IDs.
+import { IteAddCom    } from './pool-row-parts.tsx';         // What: Item Add Component. Why: The slot below the pool renders through the shared component. How: This renders the open item editor, the new-item editor, or the "Add Item" button.
 import { IteCarCom    } from './item-card.tsx';              // What: Item Card Component. Why: Adding or editing a pool item opens the shared item card, holding the same weight/ease editor the Today tab uses. How: This is rendered below the pool list, wired to either the real store actions or the local draft-item actions.
 import { penFacFun    } from './pending-edit.ts';            // What: Pending Factory Function. Why: Opening an item's editor from any state works the same here as in the other Pickers file. How: This builds this file's own opePenFun and staEdiFun over its state.
 import { PIC_NAM_OBJ  } from '../../core/pickers.ts';        // What: Pickers Namespace Object. Why: This is the namespace of pure picking-engine functions this file drives each pick through. How: This is called for the pick engine's functions and read for its default values.
@@ -1593,111 +1594,22 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 					className={ cssModObj.iteAddDiv }
 
 					data-element-name-hook='iteAddDiv'
-				>{ /* What: Item Add Div Element. Why: The new-item form, the existing-item editor, and the plain "Add Item" button all share this one below-the-list slot. How: This wraps whichever of those three the IIFE below currently resolves to. Its data-element-name-hook is read by the tours. */ }
+				>{ /* What: Item Add Div Element. Why: The new-item form, the existing-item editor, and the plain "Add Item" button all share this one below-the-list slot. How: This wraps whichever of those three IteAddCom currently resolves to. Its data-element-name-hook is read by the tours. */ }
 
 
-					{ ( () => { // What: Add Item Slot Render. Why: Exactly one of three things belongs in this slot at a time (an open existing-item editor, an open new-item draft editor, or the plain add button), and that choice is easier to express as a small function than as a nested ternary. How: This checks ediIteStr first, then newDraObj, falling back to the plain button.
-
-
-						if ( ediIteStr ) { // What: Existing Item Editor Branch. Why: An existing item's own editor takes priority whenever one is open. How: This looks up the live item (needed while the editor closes and to notice a deletion) and renders its editor, or nothing if it vanished.
-
-
-							const ediLivObj = staAppObj.items.find( ( iteCurObj ) => iteCurObj.id === ediIteStr ); // What: Editing Live Object. Why: The editor slot needs the real item, both to fall back on while closing and to notice it was deleted. How: This looks up ediIteStr fresh in staAppObj.items on every render.
-
-
-							if ( !ediLivObj ) return null; // What: Vanished Item Guard. Why: The item may have been deleted via the row's own trash icon while this was open, and the Deleted-Under-Editor Effect above then clears ediIteStr. How: This renders nothing rather than crashing against a missing item.
-
-
-
-							return (
-
-
-								<IteCarCom
-									ediKeyStr={ ediLivObj.id }
-									iteCloBoo={ ediCloBoo }
-									iteDatObj={ draIteObj && draIteObj.id === ediLivObj.id ? draIteObj : ediLivObj } // What: Item Data Object. Why: The open editor shows its draft, while a closing one shows the real item. How: This picks the draft only when it belongs to this item.
-									namValStr={ draIteObj && draIteObj.id === ediLivObj.id ? draIteObj.name : ediLivObj.name } // What: Name Value String. Why: The open editor's name lives in its draft until "Save", while a closing editor shows the real name. How: This shows the draft's name when the draft belongs to this item, else the item's own.
-									picDatObj={ picDatObj }
-
-									onCanEdiFun={ () => { // What: On Cancel Edit Function. Why: "Cancel" only has to close the editor, since closing drops its draft, and the editor's focused button goes with it. How: This asks for focus on the item's own "Edit" button, then starts the editor's closing animation.
-
-
-										reqFocFun( trgMapObj.getFun( `edi:${ ediLivObj.id }` ) ); // What: Focus Request Call. Why: Focus would fall to the page once the closed editor unmounts. How: This asks for focus on the "Edit" button that opened the editor.
-
-										setEdiCloBoo( true ); // What: Start Closing Call. Why: A cancelled editor has nothing left to show. How: This flips ediCloBoo, which plays the closing animation.
-
-
-									} }
-									onCloEndFun={ () => { // What: On Close End Function. Why: The item editor's own close animation must finish before its state clears. How: This clears the closing and open flags, then opens any editor requested meanwhile.
-
-
-										setEdiCloBoo( false ); // What: Closing Clear Call. Why: The close animation is over. How: This resets ediCloBoo to false.
-
-										setEdiIteStr( null ); // What: Editor Clear Call. Why: No item's editor stays open. How: This resets ediIteStr to null.
-
-										opePenFun(); // What: Pending Editor Open Call. Why: A different item's editor may have been requested while this one was closing. How: This opens it through opePenFun once this editor has finished closing.
-
-
-									} }
-									onNamChaFun={ ( namValStr ) => patDraFun( { name : namValStr } ) }
-									onPatIteFun={ patDraFun }
-									onSavEdiFun={ () => { // What: On Save Edit Function. Why: "Save" must apply the draft to the real item before the editor closes. How: This commits the draft, then starts the editor's closing animation.
-
-
-										cmtDraFun(); // What: Commit Draft Call. Why: The draft's edits only reach the item on "Save". How: This calls cmtDraFun.
-
-										reqFocFun( trgMapObj.getFun( `edi:${ ediLivObj.id }` ) ); // What: Focus Request Call. Why: Focus would fall to the page once the saved editor unmounts. How: This asks for focus on the "Edit" button that opened the editor.
-
-										setEdiCloBoo( true ); // What: Start Closing Call. Why: A saved editor has nothing left to show. How: This flips ediCloBoo, which plays the closing animation.
-
-
-									} }
-								/> // What: Item Card Component. Why: This is the whole existing-item editor slot, playing its own closing animation before actually unmounting. How: This is passed the item's draft (or the item itself while closing) and the store-bound handlers, and reopens whatever edit staEdiFun staged in penEdiRef once its closing animation ends.
-
-
-							);
-
-
-						}
-
-
-
-						const newIteObj = newDraObj; // What: New Item Object. Why: The branch below needs a stable local alias to check and render from. How: This is just newDraObj, read once for this render.
-
-
-						if ( !newIteObj ) return ( // What: No Draft Branch. Why: When neither an existing edit nor a new draft is open, the plain add button belongs in this slot. How: This returns the "Add Item" button directly.
-
-
-							<button
-								ref={ trgMapObj.setFun( 'iteAdd' ) }
-
-								className={ cssModObj.iteAddBut }
-
-								data-element-name-hook='iteAddBut'
-
-								disabled={ disAddBoo }
-								type='button'
-
-								onClick={ addIteFun }
-							>{ /* What: Item Add Button Element. Why: This starts a brand-new item draft in the pool. How: This calls the add handler on click, disabled during the matching tour step. Its data-element-name-hook is read by the tours, help mode, and the test suites. */ }
-
-
-								<IcoSvgCom
-									className={ cssModObj.iteAddSvg }
-
-									icoNamStr='pluEle'
-									sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
-								/>{ /* What: Icon SVG Component. Why: The button needs a recognizable "add" glyph beside its own label. How: This renders the 'pluEle' icon at a fixed size. */ } Add Item
-
-
-							</button>
-
-
-						);
-
-
-
-						return (
+					<IteAddCom
+						claObj={ cssModObj }
+						cmtDraFun={ cmtDraFun }
+						disAddBoo={ disAddBoo }
+						draIteObj={ draIteObj }
+						ediCloBoo={ ediCloBoo }
+						ediIteStr={ ediIteStr }
+						iteArr={ staAppObj.items }
+						newIteObj={ newDraObj } // What: New Item Object. Why: The slot shows the new-item editor once a draft exists. How: This is newDraObj, or null while none is open.
+						opePenFun={ opePenFun }
+						patDraFun={ patDraFun }
+						picDatObj={ picDatObj }
+						renNewFun={ ( newIteObj ) => ( // What: Render New Function. Why: The new-item editor commits and discards through this file's own state, so it is rendered here. How: This renders the new-item draft's editor card, handed the draft.
 
 
 							<IteCarCom
@@ -1746,10 +1658,14 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 							/> // What: Item Card Component. Why: This is the whole new-item draft editor slot, playing its own closing animation before actually committing or discarding. How: This is passed the draft and its local patch function, commits the draft via cmtNewFun only when newCloStr is 'save', then reopens whatever staEdiFun staged in penEdiRef.
 
 
-						);
+						) }
+						reqFocFun={ reqFocFun }
+						setEdiCloBoo={ setEdiCloBoo }
+						setEdiIteStr={ setEdiIteStr }
+						trgMapObj={ trgMapObj }
 
-
-					} )() }
+						onAddFun={ addIteFun }
+					/>{ /* What: Item Add Component. Why: One slot below the pool holds an open item editor, the new-item editor, or the plain "Add Item" button. How: This renders whichever of those applies, handing in this file's module classes, the editor state and draft, and the new-item editor for the draft. */ }
 
 
 				</div>

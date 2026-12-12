@@ -7,9 +7,11 @@ import { ButBasCom } from '../../ui/button.tsx';       // What: Button Base Comp
 import { firTarFun } from '../../ui/focus-handoff.ts'; // What: First Target Function. Why: A confirmed pool row delete must name where focus goes once its row is gone. How: This builds a lookup that walks the next row's candidates and takes the first usable one.
 import { IcoSvgCom } from '../../ui/icon.tsx';         // What: Icon SVG Component. Why: The edit and delete actions each carry a glyph. How: This renders the pencil and the trash.
 import { InfTipCom } from '../../ui/info-tip.tsx';     // What: Info Tip Component. Why: A row's "Delete" must explain why it is unavailable once the pool is at its floor. How: This wraps the trash glyph with the explanatory tooltip.
+import { IteCarCom } from './item-card.tsx';           // What: Item Card Component. Why: The slot below a pool renders an open item's editor through the item card. How: This renders the existing item's editor with its focus handoff and closing animation.
 
 
-import type { IteRcdTyp    } from '../../core/data-model.ts';  // What: Item Record Type. Why: Both components read a pool item's ID and name. How: This types the item props.
+import type { IteRcdTyp    } from '../../core/data-model.ts';  // What: Item Record Type. Why: The components read a pool item's ID and name. How: This types the item props.
+import type { PicRcdTyp    } from '../../core/data-model.ts';  // What: Picker Record Type. Why: The slot's item editor reads the picker's mode, threshold, and cadence. How: This types the picker prop.
 import type { useFocHanFun } from '../../ui/focus-handoff.ts'; // What: Use Focus Handoff Function. Why: Both components hand focus on through the function this hook returns. How: This types reqFocFun through that return type.
 import type { useTrgMapFun } from '../../ui/focus-handoff.ts'; // What: Use Trigger Map Function. Why: Both components look the row's buttons up through the map this hook returns. How: This types trgMapObj through that return type.
 
@@ -21,12 +23,13 @@ import type { useTrgMapFun } from '../../ui/focus-handoff.ts'; // What: Use Trig
  * pool-row-parts.tsx = Pool Row Parts
  *
  * @summary
- * The two parts of a pool row the picker view and the create form share: the
- * inline delete confirmation that replaces a row's content, and the row's
- * "Edit" and "Delete" buttons, the "Delete" giving way to an explanatory tip
- * once the pool is at its floor. The caller hands in its own module's
- * classes, since the two pools style the same markup separately, and holds
- * the confirm state, the removal state, and the focus handoff itself.
+ * The parts of a pool the picker view and the create form share: the inline
+ * delete confirmation that replaces a row's content, the row's "Edit" and
+ * "Delete" buttons, the "Delete" giving way to an explanatory tip once the
+ * pool is at its floor, and the slot below the rows that holds an item editor
+ * or the "Add Item" button. The caller hands in its own module's classes,
+ * since the two pools style the same markup separately, and holds the confirm
+ * state, the removal state, the editor state, and the focus handoff itself.
  *
  * Sections:
  *  - Components
@@ -177,6 +180,178 @@ function EdiDelCom ( { claObj, curIteObj, disEdiBoo, iteCouNum, onEdiFun, reqFoc
 
 
 
+type IacProTyp = { claObj : Record< string, string >, cmtDraFun : () => void, disAddBoo? : boolean, draIteObj : IteRcdTyp | null, ediCloBoo : boolean, ediIteStr : string | null, iteArr : IteRcdTyp[], newIteObj : IteRcdTyp | null | undefined, onAddFun : () => void, opePenFun : () => void, patDraFun : ( patValObj : Partial< IteRcdTyp > ) => void, picDatObj : Partial< PicRcdTyp > | null, picIteArr? : IteRcdTyp[], renNewFun : ( newIteObj : IteRcdTyp ) => React.JSX.Element, reqFocFun : ReturnType< typeof useFocHanFun >, setEdiCloBoo : ( ediCloBoo : boolean ) => void, setEdiIteStr : ( nexIdeStr : string | null ) => void, trgMapObj : ReturnType< typeof useTrgMapFun > }; // What: Item-Add-Component Props Type. Why: The slot below a pool holds an open item editor, a new-item editor, or the plain "Add Item" button, and hands every edit, close, and add back to its caller. How: This types IteAddCom's props.
+
+// #region IteAddCom
+
+/**
+ * IteAddCom = Item Add Component
+ *
+ * @summary
+ * Fills the slot below a pool's rows with whichever of three things belongs
+ * there. An open existing-item editor takes priority, rendered here through
+ * the item card with its focus handoff and closing animation. Otherwise a
+ * new-item draft editor the caller renders through renNewFun takes the slot,
+ * and with neither open the plain "Add Item" button does. The caller holds
+ * the editor state, the draft, and the new-item branch itself, since the two
+ * pools commit a new item differently, and hands in its own module's classes.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param props.claObj       - Class Object: The caller's own module classes,
+ *                             which style the "Add Item" button.
+ * @param props.cmtDraFun    - Commit Draft Function: Applies the open item's
+ *                             draft to the item on "Save".
+ * @param props.disAddBoo    - Disable Add Boolean: Whether the "Add Item"
+ *                             button is disabled, as while a tour holds it;
+ *                             absent when it never is.
+ * @param props.draIteObj    - Draft Item Object: The open item editor's draft,
+ *                             or null.
+ * @param props.ediCloBoo    - Editing Closing Boolean: Whether the open item
+ *                             editor is playing its closing animation.
+ * @param props.ediIteStr    - Editing Item String: The ID of the item whose
+ *                             editor is open, or null.
+ * @param props.iteArr       - Item Array: The pool's items, which the open
+ *                             editor's item is looked up in.
+ * @param props.newIteObj    - New Item Object: The new-item draft, or a
+ *                             missing one while none is open.
+ * @param props.onAddFun     - On Add Function: Called when "Add Item" is
+ *                             pressed.
+ * @param props.opePenFun    - Open Pending Function: Opens any editor
+ *                             requested while this one was closing.
+ * @param props.patDraFun    - Patch Draft Function: Merges an edit into the
+ *                             open item's draft.
+ * @param props.picDatObj    - Picker Data Object: The picker the item editor
+ *                             reads its mode, threshold, and cadence from.
+ * @param props.picIteArr    - Picker Item Array: The pool's items for the
+ *                             editor to read, absent when it needs none.
+ * @param props.renNewFun    - Render New Function: Renders the new-item editor
+ *                             for the given draft.
+ * @param props.reqFocFun    - Request Focus Function: {@link useFocHanFun}
+ * @param props.setEdiCloBoo - Set Editing Closing Boolean: Starts or clears
+ *                             the open editor's closing animation.
+ * @param props.setEdiIteStr - Set Editing Item String: Opens or clears an
+ *                             item's editor.
+ * @param props.trgMapObj    - Trigger Map Object: {@link useTrgMapFun}
+ *
+ * @returns The open item editor, the new-item editor, or the "Add Item"
+ *          button, or null while the open item has vanished.
+ *
+ * @example
+ * ```tsx
+ * IteAddCom({ claObj, cmtDraFun, draIteObj, ... }) // => <IteAddCom />
+ * ```
+ *
+*/
+
+function IteAddCom ( { claObj, cmtDraFun, disAddBoo = false, draIteObj, ediCloBoo, ediIteStr, iteArr, newIteObj, onAddFun, opePenFun, patDraFun, picDatObj, picIteArr, renNewFun, reqFocFun, setEdiCloBoo, setEdiIteStr, trgMapObj } : IacProTyp ) : React.JSX.Element | null {
+
+
+	if ( ediIteStr ) { // What: Existing Item Editor Branch. Why: An existing item's own editor takes priority whenever one is open. How: This looks up the live item (needed while the editor closes and to notice a deletion) and renders its editor, or nothing if it vanished.
+
+
+		const ediLivObj = iteArr.find( ( iteCurObj ) => iteCurObj.id === ediIteStr ); // What: Editing Live Object. Why: The editor slot needs the real item, both to fall back on while closing and to notice it was deleted. How: This looks up ediIteStr fresh in iteArr on every render.
+
+
+		if ( !ediLivObj ) return null; // What: Vanished Item Guard. Why: The item may have been deleted via the row's own trash icon while this was open, and the caller then clears ediIteStr. How: This renders nothing rather than crashing against a missing item.
+
+
+
+		return (
+
+
+			<IteCarCom
+				ediKeyStr={ ediLivObj.id }
+				iteCloBoo={ ediCloBoo }
+				iteDatObj={ draIteObj && draIteObj.id === ediLivObj.id ? draIteObj : ediLivObj } // What: Item Data Object. Why: The open editor shows its draft, while a closing one shows the real item. How: This picks the draft only when it belongs to this item.
+				namValStr={ draIteObj && draIteObj.id === ediLivObj.id ? draIteObj.name : ediLivObj.name } // What: Name Value String. Why: The open editor's name lives in its draft until "Save", while a closing editor shows the real name. How: This shows the draft's name when the draft belongs to this item, else the item's own.
+				picDatObj={ picDatObj }
+				picIteArr={ picIteArr }
+
+				onCanEdiFun={ () => { // What: On Cancel Edit Function. Why: "Cancel" only has to close the editor, since closing drops its draft, and the editor's focused button goes with it. How: This asks for focus on the item's own "Edit" button, then starts the editor's closing animation.
+
+
+					reqFocFun( trgMapObj.getFun( `edi:${ ediLivObj.id }` ) ); // What: Focus Request Call. Why: Focus would fall to the page once the closed editor unmounts. How: This asks for focus on the "Edit" button that opened the editor.
+
+					setEdiCloBoo( true ); // What: Start Closing Call. Why: A cancelled editor has nothing left to show. How: This flips ediCloBoo, which plays the closing animation.
+
+
+				} }
+				onCloEndFun={ () => { // What: On Close End Function. Why: The item editor's own close animation must finish before its state clears. How: This clears the closing and open flags, then opens any editor requested meanwhile.
+
+
+					setEdiCloBoo( false ); // What: Closing Clear Call. Why: The close animation is over. How: This resets ediCloBoo to false.
+
+					setEdiIteStr( null ); // What: Editor Clear Call. Why: No item's editor stays open. How: This resets ediIteStr to null.
+
+					opePenFun(); // What: Pending Editor Open Call. Why: A different item's editor may have been requested while this one was closing. How: This opens it through opePenFun once this editor has finished closing.
+
+
+				} }
+				onNamChaFun={ ( namValStr ) => patDraFun( { name : namValStr } ) }
+				onPatIteFun={ patDraFun }
+				onSavEdiFun={ () => { // What: On Save Edit Function. Why: "Save" must apply the draft to the real item before the editor closes. How: This commits the draft, then starts the editor's closing animation.
+
+
+					cmtDraFun(); // What: Commit Draft Call. Why: The draft's edits only reach the item on "Save". How: This calls cmtDraFun.
+
+					reqFocFun( trgMapObj.getFun( `edi:${ ediLivObj.id }` ) ); // What: Focus Request Call. Why: Focus would fall to the page once the saved editor unmounts. How: This asks for focus on the "Edit" button that opened the editor.
+
+					setEdiCloBoo( true ); // What: Start Closing Call. Why: A saved editor has nothing left to show. How: This flips ediCloBoo, which plays the closing animation.
+
+
+				} }
+			/> // What: Item Card Component. Why: This is the whole existing-item editor slot, playing its own closing animation before actually unmounting. How: This is passed the item's draft (or the item itself while closing) and the draft-bound handlers, and reopens whatever edit the caller staged once its closing animation ends.
+
+
+		);
+
+
+	}
+
+
+
+	if ( !newIteObj ) return ( // What: No Draft Branch. Why: When neither an existing edit nor a new draft is open, the plain add button belongs in this slot. How: This returns the "Add Item" button directly.
+
+
+		<button
+			ref={ trgMapObj.setFun( 'iteAdd' ) }
+
+			className={ claObj.iteAddBut }
+
+			data-element-name-hook='iteAddBut'
+
+			disabled={ disAddBoo }
+			type='button'
+
+			onClick={ onAddFun }
+		>{ /* What: Item Add Button Element. Why: This starts a brand-new item draft in the pool. How: This calls onAddFun on click, disabled while disAddBoo is true. Its data-element-name-hook is read by the tours, help mode, and the test suites. */ }
+
+
+			<IcoSvgCom
+				className={ claObj.iteAddSvg }
+
+				icoNamStr='pluEle'
+				sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
+			/>{ /* What: Icon SVG Component. Why: The button needs a recognizable "add" glyph beside its own label. How: This renders the 'pluEle' icon at a fixed size. */ } Add Item
+
+
+		</button>
+
+
+	);
+
+
+
+	return renNewFun( newIteObj ); // What: New Item Editor Return. Why: The new-item draft's editor belongs to the caller, since the two pools commit a new item differently. How: This renders the caller's editor for the draft.
+
+
+}
+
+// #endregion IteAddCom
+
+
+
 type PdcProTyp = { canConFun : () => void, claObj : Record< string, string >, conLeaBoo : boolean, curIteObj : Pick< IteRcdTyp, 'id' | 'name' >, iteArr : Array< Pick< IteRcdTyp, 'id' > >, reqFocFun : ReturnType< typeof useFocHanFun >, setConDelStr : ( nexIdeStr : string | null ) => void, setRmvIdeStr : ( nexIdeStr : string | null ) => void, trgMapObj : ReturnType< typeof useTrgMapFun > }; // What: Pool-Delete-Component Props Type. Why: A pool row's delete confirm needs the item it names, the pool it leaves, and the caller's own confirm, removal, and focus handling. How: This types PooDelCom's props.
 
 // #region PooDelCom
@@ -287,7 +462,7 @@ function PooDelCom ( { canConFun, claObj, conLeaBoo, curIteObj, iteArr, reqFocFu
 
 // #region Exports
 
-export { EdiDelCom, PooDelCom }; // What: Named Exports. Why: The picker view and the create form each render a pool row's delete confirm and its edit and delete buttons. How: This exports both components by name.
+export { EdiDelCom, IteAddCom, PooDelCom }; // What: Named Exports. Why: The picker view and the create form each render a pool row's delete confirm, its edit and delete buttons, and the slot below the pool. How: This exports all three components by name.
 
 // #endregion Exports
 
