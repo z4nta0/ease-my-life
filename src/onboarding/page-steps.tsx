@@ -738,6 +738,85 @@ const buiTs1Fun = ( pagKeyStr : string, runSteFun? : () => void, priButStr : str
 
 
 
+// #region ediCanFun
+
+/**
+ * ediCanFun = Edit Cancel Function
+ *
+ * @summary
+ * Clicks Edit Mode's own real "Cancel" control, which discards any group
+ * reordering and closes the rename input. The control exists only while Edit
+ * Mode is on, so this does nothing when it is off.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param void - This function takes no parameters.
+ *
+ * @returns This function does not return anything.
+ *
+ * @example
+ * ```ts
+ * ediCanFun() // => void
+ * ```
+ *
+*/
+
+const ediCanFun = () : void => { // What: Edit Cancel Function. Why: The Page Tours' "Done" and "Skip" paths both need Edit Mode's own Cancel clicked when it is there. How: This looks the control up fresh and clicks it only when it exists.
+
+
+	const canButEle = document.querySelector< HTMLElement >( '[data-element-name-hook~="ediBanSpa"] [data-element-name-hook~="ediCanBut"]' ); // What: Cancel Button Element. Why: This is the real control that discards any group reordering and closes the rename input. How: This looks it up fresh, since it only exists while Edit Mode is on.
+
+
+	if ( canButEle ) canButEle.click(); // What: Cancel Button Click. Why: This must only fire when the control actually exists. How: This clicks canButEle.
+
+
+};
+
+// #endregion ediCanFun
+
+
+
+// #region forNamFun
+
+/**
+ * forNamFun = Force Name Function
+ *
+ * @summary
+ * Forces the real Page Tours name back, used wherever a click ("Done", "Back",
+ * "Skip") might have blurred a still-open, typed-in rename input a tick
+ * earlier, see each call site's own comment for that race. Deferred a full p01
+ * duration step (about 209ms), not just a frame: GroHeaCom's own
+ * blur-triggered cmtEdiFun doesn't call onRenGroFun synchronously either, it
+ * defers to its own setTimeout of its base duration step (about 158ms, the
+ * closing-animation delay in finCloFun), so calling this immediately would
+ * fire before that delayed commit and get overwritten right back to the typed
+ * value that long later. The p01 step leaves a safety margin past it.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param actStoObj - Action Store Object: The shared app actions object.
+ *
+ * @returns This function does not return anything.
+ *
+ * @example
+ * ```ts
+ * forNamFun(actStoObj) // => void
+ * ```
+ *
+*/
+
+const forNamFun = ( actStoObj : ActStoTyp ) : void => { // What: Force Name Function. Why: A click racing an open rename input's own delayed commit must still end with the group's own real name intact. How: This calls actStoObj.renTouFun with pgtNamStr, one p01 duration step after this fires.
+
+
+	setTimeout( () => actStoObj.renTouFun( pgtNamStr ), durMilFun( 'p01' ) ); // What: Deferred Rename Call. Why: This must fire safely after GroHeaCom's own base-step closing-animation commit, not before it. How: This waits the next step up, p01, then renames the group back to pgtNamStr. // Duration Base Plus 1 ~= 209.1ms
+
+
+};
+
+// #endregion forNamFun
+
+
+
 // #region renInpFun
 
 /**
@@ -829,85 +908,6 @@ const canRenFun = () : void => { // What: Cancel Rename Function. Why: A "Back" 
 };
 
 // #endregion canRenFun
-
-
-
-// #region ediCanFun
-
-/**
- * ediCanFun = Edit Cancel Function
- *
- * @summary
- * Clicks Edit Mode's own real "Cancel" control, which discards any group
- * reordering and closes the rename input. The control exists only while Edit
- * Mode is on, so this does nothing when it is off.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param void - This function takes no parameters.
- *
- * @returns This function does not return anything.
- *
- * @example
- * ```ts
- * ediCanFun() // => void
- * ```
- *
-*/
-
-const ediCanFun = () : void => { // What: Edit Cancel Function. Why: The Page Tours' "Done" and "Skip" paths both need Edit Mode's own Cancel clicked when it is there. How: This looks the control up fresh and clicks it only when it exists.
-
-
-	const canButEle = document.querySelector< HTMLElement >( '[data-element-name-hook~="ediBanSpa"] [data-element-name-hook~="ediCanBut"]' ); // What: Cancel Button Element. Why: This is the real control that discards any group reordering and closes the rename input. How: This looks it up fresh, since it only exists while Edit Mode is on.
-
-
-	if ( canButEle ) canButEle.click(); // What: Cancel Button Click. Why: This must only fire when the control actually exists. How: This clicks canButEle.
-
-
-};
-
-// #endregion ediCanFun
-
-
-
-// #region forNamFun
-
-/**
- * forNamFun = Force Name Function
- *
- * @summary
- * Forces the real Page Tours name back, used wherever a click ("Done", "Back",
- * "Skip") might have blurred a still-open, typed-in rename input a tick
- * earlier, see each call site's own comment for that race. Deferred a full p01
- * duration step (about 209ms), not just a frame: GroHeaCom's own
- * blur-triggered cmtEdiFun doesn't call onRenGroFun synchronously either, it
- * defers to its own setTimeout of its base duration step (about 158ms, the
- * closing-animation delay in finCloFun), so calling this immediately would
- * fire before that delayed commit and get overwritten right back to the typed
- * value that long later. The p01 step leaves a safety margin past it.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param actStoObj - Action Store Object: The shared app actions object.
- *
- * @returns This function does not return anything.
- *
- * @example
- * ```ts
- * forNamFun(actStoObj) // => void
- * ```
- *
-*/
-
-const forNamFun = ( actStoObj : ActStoTyp ) : void => { // What: Force Name Function. Why: A click racing an open rename input's own delayed commit must still end with the group's own real name intact. How: This calls actStoObj.renTouFun with pgtNamStr, one p01 duration step after this fires.
-
-
-	setTimeout( () => actStoObj.renTouFun( pgtNamStr ), durMilFun( 'p01' ) ); // What: Deferred Rename Call. Why: This must fire safely after GroHeaCom's own base-step closing-animation commit, not before it. How: This waits the next step up, p01, then renames the group back to pgtNamStr. // Duration Base Plus 1 ~= 209.1ms
-
-
-};
-
-// #endregion forNamFun
 
 
 
