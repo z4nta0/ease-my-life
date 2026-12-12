@@ -400,7 +400,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 	const isaEasBoo = draPicObj.mode === 'ease-up' || draPicObj.mode === 'ease-down';                                                                            // What: Is-An Ease Boolean. Why: Item Controls' own Fill/Refill row below only applies to an ease-mode picker. How: This is true whenever draPicObj.mode is 'ease-up' or 'ease-down'.
 	const isaDowBoo = draPicObj.mode === 'ease-down'; // What: Is-A Down Boolean. Why: Ease-up and ease-down share most UI but need opposite "Fill"/"Refill" wording. How: This is true only for 'ease-down'.
-	const notFulNum = filAllBoo ? 0 : picIteArr.filter( ( iteCurObj ) => ( iteCurObj.value ?? 0 ) < ( PIC_NAM_OBJ.thrValFun( draPicObj.threshold ) ) ).length; // What: Not Full Number. Why: The Fill/Refill row's own summary needs to know how many items still aren't at full charge. How: This counts none once "Fill all" is pending in the draft, otherwise every item whose own value falls short of the picker's own threshold.
+	const notFulNum = filAllBoo ? 0 : picIteArr.filter( ( iteCurObj ) => ( iteCurObj.value ?? 0 ) < ( PIC_NAM_OBJ.thrValFun( draPicObj.threshold ) ) ).length;   // What: Not Full Number. Why: The Fill/Refill row's own summary needs to know how many items still aren't at full charge. How: This counts none once "Fill all" is pending in the draft, otherwise every item whose own value falls short of the picker's own threshold.
 
 	const filSubEle = notFulNum === 0 // What: Fill Sub Element. Why: The Item Controls' own Fill/Refill row needs a live one-line summary of how many items still need charging. How: This picks a fully-charged message when notFulNum is 0, otherwise pluralizes the remaining count.
 		? <><strong>all items</strong> are fully charged</>                                                                                 // What: All Full Branch. Why: Nothing is left to charge. How: This says every item is fully charged.
@@ -1325,7 +1325,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 									{ ( () => { // What: Cadence Summary Function. Why: The summary depends on cadence, anchor, and date mode, which is too much branching for one inline expression. How: This immediately invokes an arrow function that returns the matching phrase.
 
 
-										const curCadStr = CAD_NAM_OBJ.resCadFun( draPicObj );                            // What: Current Cadence String. Why: Every branch below needs the picker's own resolved cadence. How: This reads draPicObj.cadence, defaulting to 'daily'.
+										const curCadStr = CAD_NAM_OBJ.resCadFun( draPicObj );                      // What: Current Cadence String. Why: Every branch below needs the picker's own resolved cadence. How: This reads draPicObj.cadence, defaulting to 'daily'.
 										const isaNthBoo = draPicObj.dateMode === 'nthWeekday';                     // What: Is-An Nth Boolean. Why: Monthly/yearly cadences can anchor either to a fixed date or to an "nth weekday", which read very differently. How: This checks draPicObj.dateMode.
 										const taiEndStr = ', and the pick will persist until marked as completed'; // What: Tail End String. Why: Every non-daily branch below ends with the same trailing clause. How: This is appended to each branch's own JSX below.
 

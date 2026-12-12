@@ -494,7 +494,7 @@ function madConFun ( newConObj : Partial< ConRcdTyp > | null | undefined ) : Con
 		mode         : newConObj.mode || 'random',                                                                   // What: Mode. Why: The mode decides how this conditional rolls or charges each day. How: This reads newConObj.mode, defaulting to 'random'.
 		name         : norConFun( newConObj.name ) || newConObj.name || 'Conditional',                               // What: Name. Why: The conditional needs a tidied display name. How: This title-cases newConObj.name via norConFun, falling back to the raw name, then 'Conditional'.
 		oddsPct      : newConObj.oddsPct ?? CON_NAM_OBJ.DEF_ODD_NUM,                                                 // What: Odds Percent. Why: A probability-mode conditional needs its own daily firing odds. How: This reads newConObj.oddsPct, defaulting to CON_NAM_OBJ.DEF_ODD_NUM.
-		threshold    : PIC_NAM_OBJ.thrValFun( newConObj.threshold ),                                               // What: Threshold. Why: An ease-mode conditional charges toward (or decays from) this value. How: This reads newConObj.threshold, defaulting to PIC_NAM_OBJ.THR_VAL_NUM.
+		threshold    : PIC_NAM_OBJ.thrValFun( newConObj.threshold ),                                                 // What: Threshold. Why: An ease-mode conditional charges toward (or decays from) this value. How: This reads newConObj.threshold, defaulting to PIC_NAM_OBJ.THR_VAL_NUM.
 		triggered    : newConObj.triggered !== undefined ? newConObj.triggered : ( newConObj.mode === 'ease-down' ), // What: Triggered. Why: A new conditional starts firing only when it's ease-down, which starts charged. How: This honors newConObj.triggered when given, else defaults to whether mode is 'ease-down'.
 		weight       : newConObj.weight ?? 1,                                                                        // What: Weight. Why: A weighted conditional needs its own draw weight. How: This reads newConObj.weight, defaulting to 1.
 
@@ -1385,9 +1385,9 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 					mode         : conArgObj.mode || 'ease-up',                                                                  // What: Mode. Why: The mode decides how this conditional rolls or charges each day. How: This reads conArgObj.mode, defaulting to 'ease-up'.
 					name         : conArgObj.name || 'Conditional',                                                              // What: Name. Why: The conditional needs a display name across the Data tab and its own day-off card. How: This reads conArgObj.name, defaulting to 'Conditional'.
 					oddsPct      : conArgObj.oddsPct ?? CON_NAM_OBJ.DEF_ODD_NUM,                                                 // What: Odds Percent. Why: A probability-mode conditional needs its own daily firing odds. How: This reads conArgObj.oddsPct, defaulting to CON_NAM_OBJ.DEF_ODD_NUM.
-					threshold    : PIC_NAM_OBJ.thrValFun( conArgObj.threshold ),                                               // What: Threshold. Why: An ease-mode conditional charges toward (or decays from) this value. How: This reads conArgObj.threshold, defaulting to PIC_NAM_OBJ.THR_VAL_NUM.
+					threshold    : PIC_NAM_OBJ.thrValFun( conArgObj.threshold ),                                                 // What: Threshold. Why: An ease-mode conditional charges toward (or decays from) this value. How: This reads conArgObj.threshold, defaulting to PIC_NAM_OBJ.THR_VAL_NUM.
 					triggered    : conArgObj.triggered !== undefined ? conArgObj.triggered : ( conArgObj.mode === 'ease-down' ), // What: Triggered. Why: A new conditional starts firing only when it's ease-down, which starts charged. How: This honors conArgObj.triggered when given, else defaults to whether mode is 'ease-down'. // What: Active/Triggered Defaults. Why: active means enabled (not inactive); triggered means currently firing, defaulting true only for ease-down (which starts "charged"). How: This honors an explicit value when given, else applies each field's own default.
-					value        : conArgObj.mode === 'ease-down' ? ( PIC_NAM_OBJ.thrValFun( conArgObj.threshold ) ) : 0,      // What: Value. Why: Ease Down starts fully charged at its threshold while every other mode starts empty. How: This is the threshold (default PIC_NAM_OBJ.THR_VAL_NUM) for ease-down, else 0.
+					value        : conArgObj.mode === 'ease-down' ? ( PIC_NAM_OBJ.thrValFun( conArgObj.threshold ) ) : 0,        // What: Value. Why: Ease Down starts fully charged at its threshold while every other mode starts empty. How: This is the threshold (default PIC_NAM_OBJ.THR_VAL_NUM) for ease-down, else 0.
 					weight       : conArgObj.weight ?? 1                                                                         // What: Weight. Why: A weighted conditional needs its own draw weight. How: This reads conArgObj.weight, defaulting to 1.
 
 
@@ -2573,7 +2573,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 					rowId     : ranIdeFun( 'rs_', 7 ),                                    // What: Row ID. Why: Every log row needs its own unique ID. How: This mints a random 'rs_' ID.
 					skippedAt : new Date().toISOString(),                                 // What: Skipped At. Why: Stats needs the exact moment of the skip. How: This stamps the current time as an ISO string.
 					taskId    : tarIdeStr,                                                // What: Task ID. Why: The row must point back at the reminder it belongs to. How: This is tarIdeStr.
-					type      : TAS_NAM_OBJ.tasKinFun( curTasObj ) // What: Type. Why: Stats tallies skips separately for one-time and recurring reminders. How: This is the kind label TAS_NAM_OBJ.tasKinFun gives the task.
+					type      : TAS_NAM_OBJ.tasKinFun( curTasObj )                        // What: Type. Why: Stats tallies skips separately for one-time and recurring reminders. How: This is the kind label TAS_NAM_OBJ.tasKinFun gives the task.
 
 
 				}
@@ -2678,7 +2678,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 						name        : curTasObj.name,                                           // What: Name. Why: The row keeps the reminder's own name, denormalized so history survives a later rename or delete. How: This is curTasObj.name.
 						rowId       : ranIdeFun( 'rl_', 7 ),                                    // What: Row ID. Why: Every log row needs its own unique ID. How: This mints a random 'rl_' ID.
 						taskId      : tarIdeStr,                                                // What: Task ID. Why: The row must point back at the reminder it belongs to. How: This is tarIdeStr.
-						type        : TAS_NAM_OBJ.tasKinFun( curTasObj ) // What: Type. Why: Stats tallies completions separately for one-time and recurring reminders. How: This is the kind label TAS_NAM_OBJ.tasKinFun gives the task.
+						type        : TAS_NAM_OBJ.tasKinFun( curTasObj )                        // What: Type. Why: Stats tallies completions separately for one-time and recurring reminders. How: This is the kind label TAS_NAM_OBJ.tasKinFun gives the task.
 
 
 					}
@@ -3375,7 +3375,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 			// #region Mode Reset Defaults
 
-			const thrValNum = PIC_NAM_OBJ.thrValFun( curPicObj.threshold ); // What: Threshold Value Number. Why: An Ease Down picker's items reset to fully charged at its threshold. How: This reads curPicObj's own threshold, defaulting to PIC_NAM_OBJ.THR_VAL_NUM.
+			const thrValNum = PIC_NAM_OBJ.thrValFun( curPicObj.threshold );   // What: Threshold Value Number. Why: An Ease Down picker's items reset to fully charged at its threshold. How: This reads curPicObj's own threshold, defaulting to PIC_NAM_OBJ.THR_VAL_NUM.
 			const modDefObj = modDefFun( picArgObj.mode, thrValNum );         // What: Mode Defaults Object. Why: Every item's own weight/value/drift-band must reset to sensible defaults for whichever mode was just switched to. How: This calls modDefFun with the new mode and this picker's threshold.
 
 			const nexIteArr = modChaBoo // What: Next Item Array. Why: Only an actual mode change resets this picker's own items; an unchanged mode leaves every item's own tuning untouched. How: This maps curStaObj.items, merging modDefObj onto every item owned by picIdeStr, only when modChaBoo is true.

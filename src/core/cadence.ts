@@ -391,7 +391,7 @@ function tdmResFun ( picCadObj : CadFieTyp, yeaValNum : number, monOneNum : numb
 function perStaFun ( picCadObj : CadFieTyp, cheDatObj : Date = new Date() ) : Date {
 
 
-	const curCadStr = resCadFun( picCadObj ); // What: Current Cadence String. Why: Every branch below needs picCadObj's own cadence, defaulted to 'daily'. How: This reads picCadObj.cadence, falling back to 'daily' when missing.
+	const curCadStr = resCadFun( picCadObj );       // What: Current Cadence String. Why: Every branch below needs picCadObj's own cadence, defaulted to 'daily'. How: This reads picCadObj.cadence, falling back to 'daily' when missing.
 	const midDatObj = midDatFun( cheDatObj );       // What: Midnight Date Object. Why: Every branch below computes its own period start relative to cheDatObj with its time-of-day stripped. How: This calls midDatFun once and reuses the result throughout.
 
 

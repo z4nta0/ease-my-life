@@ -966,7 +966,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 
 		const keeIteArr = opeDraBoo ? [ ...draIteArr.filter( ( curIteObj ) => curIteObj.id !== draIteObj.id ), draIteObj ] : draIteArr; // What: Keep Item Array. Why: The open row's draft replaces (or joins) its item. How: This swaps the open draft into draIteArr when opeDraBoo, else keeps draIteArr.
-		const thrValNum = PIC_NAM_OBJ.thrValFun( picArgObj.threshold );                                                               // What: Threshold Value Number. Why: A pending "Fill all" charges each item up to this. How: This reads the draft's threshold, defaulting to THR_VAL_NUM.
+		const thrValNum = PIC_NAM_OBJ.thrValFun( picArgObj.threshold );                                                                 // What: Threshold Value Number. Why: A pending "Fill all" charges each item up to this. How: This reads the draft's threshold, defaulting to THR_VAL_NUM.
 
 
 		const finIteArr = keeIteArr.map( ( curIteObj ) => ( { // What: Final Item Array. Why: Every item is created with its trimmed name, and charged when a "Fill all" is pending. How: This maps keeIteArr to its final shape.

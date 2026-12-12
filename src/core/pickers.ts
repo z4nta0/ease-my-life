@@ -1064,7 +1064,7 @@ function picIteFun ( picRcdObj : PicRcdTyp, iteAllArr : IteRcdTyp[], optConObj? 
 
 			// #region Charge Plan Setup
 
-			const thrValNum = thrValFun( picRcdObj.threshold );   // What: Threshold Value Number. Why: Every charge/eligibility calculation below is relative to this picker's own threshold. How: This reads picRcdObj's own threshold, defaulting to THR_VAL_NUM for older pickers with none set.
+			const thrValNum = thrValFun( picRcdObj.threshold );     // What: Threshold Value Number. Why: Every charge/eligibility calculation below is relative to this picker's own threshold. How: This reads picRcdObj's own threshold, defaulting to THR_VAL_NUM for older pickers with none set.
 			const falEasObj = aveEasFun( updPooArr, picRcdObj.id ); // What: Fallback Ease Object. Why: An item with no easeMin/easeMax of its own still needs a drift band to roll a target cycle count from. How: This computes the sibling-average fallback band via aveEasFun.
 
 
@@ -1242,7 +1242,7 @@ function picIteFun ( picRcdObj : PicRcdTyp, iteAllArr : IteRcdTyp[], optConObj? 
 
 			// #region Streak Setup
 
-			const thrValNum = thrValFun( picRcdObj.threshold );                                                                // What: Threshold Value Number. Why: Every charge/decay calculation below is relative to this picker's own threshold. How: This reads picRcdObj's own threshold, defaulting to THR_VAL_NUM for older pickers with none set.
+			const thrValNum = thrValFun( picRcdObj.threshold );                                                                  // What: Threshold Value Number. Why: Every charge/decay calculation below is relative to this picker's own threshold. How: This reads picRcdObj's own threshold, defaulting to THR_VAL_NUM for older pickers with none set.
 			const falEasObj = aveEasFun( updPooArr, picRcdObj.id );                                                              // What: Fallback Ease Object. Why: An item with no easeMin/easeMax of its own still needs a decay band to roll a target cycle count from. How: This computes the sibling-average fallback band via aveEasFun.
 			const forIdeStr = optConObj && optConObj.forIdeStr;                                                                  // What: Force Identifier String. Why: A manual send may target a specific item directly. How: This reads optConObj's own forIdeStr, if any was given.
 			const forNewBoo = !!( optConObj && optConObj.forNewBoo ) || !!( forIdeStr && forIdeStr !== picRcdObj.activeItemId ); // What: Force New Boolean. Why: A manual send of a different item than the current active one must start a fresh streak, same as an explicit re-roll. How: This is true when optConObj.forNewBoo was given directly, or when forIdeStr names an item other than picRcdObj's own current activeItemId.

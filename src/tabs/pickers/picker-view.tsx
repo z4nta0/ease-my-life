@@ -536,7 +536,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 			id       : newIdeStr,                                                                               // What: ID. Why: The draft needs its own ID before it's saved. How: This uses newIdeStr.
 			name     : 'New item',                                                                              // What: Name. Why: The editor opens with a placeholder name. How: This is the literal 'New item'.
 			vacation : false,                                                                                   // What: Vacation. Why: A new item starts active. How: This is false.
-			value    : picDatObj.mode === 'ease-down' ? ( PIC_NAM_OBJ.thrValFun( picDatObj.threshold ) ) : 0, // What: Value. Why: An ease-down item starts fully charged, everything else at 0. How: This uses the picker's threshold for ease-down, otherwise 0.
+			value    : picDatObj.mode === 'ease-down' ? ( PIC_NAM_OBJ.thrValFun( picDatObj.threshold ) ) : 0,   // What: Value. Why: An ease-down item starts fully charged, everything else at 0. How: This uses the picker's threshold for ease-down, otherwise 0.
 			weight   : 1                                                                                        // What: Weight. Why: Every item starts at the baseline weight. How: This is 1.
 
 
@@ -1332,7 +1332,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 						{ picIteArr.map( ( curIteObj ) => { // What: Pool Row List Render. Why: Every item in this picker's own pool needs its own row, computed fresh each render from its current readiness/eligibility. How: This maps picIteArr to one row per curIteObj, deriving each row's own tooltip text from its mode-specific meaning.
 
 
-							const reaValNum = PIC_NAM_OBJ.reaValFun( curIteObj, picDatObj.mode, PIC_NAM_OBJ.thrValFun( picDatObj.threshold ) ); // What: Readiness Value Number. Why: The drift bar (when shown) needs a normalized 0..1 progress value. How: This calls the shared readiness helper for this exact item/mode/threshold.
+							const reaValNum = PIC_NAM_OBJ.reaValFun( curIteObj, picDatObj.mode, PIC_NAM_OBJ.thrValFun( picDatObj.threshold ) );   // What: Readiness Value Number. Why: The drift bar (when shown) needs a normalized 0..1 progress value. How: This calls the shared readiness helper for this exact item/mode/threshold.
 							const eliHerBoo = PIC_NAM_OBJ.modEliFun( curIteObj, picDatObj );                                                      // What: Eligible Here Boolean. Why: The row needs to know whether this item is currently pickable under this picker's own mode rules. How: This calls the shared mode-eligibility helper.
 							const weiValNum = curIteObj.weight;                                                                                   // What: Weight Value Number. Why: The tooltip text needs the item's own current weight. How: This is read directly off curIteObj.weight.
 

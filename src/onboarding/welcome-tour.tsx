@@ -122,7 +122,7 @@ const sedTasFun = ( staAppObj : StaAppTyp, actStoObj : ActStoTyp, hidTasBoo : bo
 
 
 		...curTasObj,                                                               // What: Task Spread. Why: Every one of the sample task's own fields is kept as authored. How: This spreads curTasObj's own fields first so the overrides below can still win.
-		...weeDayFun( curTasObj.repeat ), // What: Weekly Override. Why: A weekly-repeat sample reminder should actually show up today, not on whatever day it happened to be authored for. How: This spreads daysOfWeek pinned to today's weekday only when curTasObj.repeat is weekly.
+		...weeDayFun( curTasObj.repeat ),                                           // What: Weekly Override. Why: A weekly-repeat sample reminder should actually show up today, not on whatever day it happened to be authored for. How: This spreads daysOfWeek pinned to today's weekday only when curTasObj.repeat is weekly.
 		...( hidTasBoo ? { hidden : true } : {} )                                   // What: Hidden Override. Why: A path with no review moment for these to appear alongside must start them hidden. How: This overrides hidden to true only when hidTasBoo is true.
 
 
