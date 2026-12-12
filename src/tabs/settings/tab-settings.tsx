@@ -162,6 +162,54 @@ function forRunFun ( runTimStr : string ) : string {
 
 // #region Components
 
+type SacProTyp = { hedStr : string }; // What: Section-Header-Component Props Type. Why: Each section's header names the section it opens. How: This types SecHeaCom's props.
+
+// #region SecHeaCom
+
+/**
+ * SecHeaCom = Section Header Component
+ *
+ * @summary
+ * Renders a section's header: the small kicker heading naming the section,
+ * over a dividing line, in the same style for every section.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param props.hedStr - Heading String: The section's own name.
+ *
+ * @returns The section header div holding its kicker span.
+ *
+ * @example
+ * ```tsx
+ * SecHeaCom({ hedStr }) // => <SecHeaCom />
+ * ```
+ *
+*/
+
+function SecHeaCom ( { hedStr } : SacProTyp ) : React.JSX.Element {
+
+
+	return (
+
+
+		<div className={ cssModObj.secHeaDiv }>{ /* What: Section Header Div Element. Why: Every section names itself with this same small heading style. How: This wraps the section's own kicker span below. */ }
+
+
+			<span className={ cssModObj.secKicSpa }>{ hedStr }</span>{ /* What: Section Kicker Span Element. Why: The section's own name uses the shared small kicker style. How: This renders hedStr. */ }
+
+
+		</div>
+
+
+	);
+
+
+}
+
+// #endregion SecHeaCom
+
+
+
 type SicProTyp = { labTexStr : string, subTexStr : string }; // What: Settings-Info-Component Props Type. Why: Each row names itself and describes itself in one block. How: This types SetInfCom's name and description.
 
 // #region SetInfCom
@@ -290,54 +338,6 @@ function LegRowCom ( { butRefFun, className, 'data-element-name-hook' : hooNamSt
 }
 
 // #endregion LegRowCom
-
-
-
-type SacProTyp = { hedStr : string }; // What: Section-Header-Component Props Type. Why: Each section's header names the section it opens. How: This types SecHeaCom's props.
-
-// #region SecHeaCom
-
-/**
- * SecHeaCom = Section Header Component
- *
- * @summary
- * Renders a section's header: the small kicker heading naming the section,
- * over a dividing line, in the same style for every section.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param props.hedStr - Heading String: The section's own name.
- *
- * @returns The section header div holding its kicker span.
- *
- * @example
- * ```tsx
- * SecHeaCom({ hedStr }) // => <SecHeaCom />
- * ```
- *
-*/
-
-function SecHeaCom ( { hedStr } : SacProTyp ) : React.JSX.Element {
-
-
-	return (
-
-
-		<div className={ cssModObj.secHeaDiv }>{ /* What: Section Header Div Element. Why: Every section names itself with this same small heading style. How: This wraps the section's own kicker span below. */ }
-
-
-			<span className={ cssModObj.secKicSpa }>{ hedStr }</span>{ /* What: Section Kicker Span Element. Why: The section's own name uses the shared small kicker style. How: This renders hedStr. */ }
-
-
-		</div>
-
-
-	);
-
-
-}
-
-// #endregion SecHeaCom
 
 
 
