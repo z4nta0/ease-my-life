@@ -1381,9 +1381,9 @@
 
 
 
-/* #region breValSpa */
+/* #region conValSpa */
 
-.breValSpa { /* What: Breakdown Value Span. Why: The status tag sits with the value on the right, rather than crowding the name. How: This lines them up in a centered row that never shrinks. */
+.conValSpa { /* What: Conditional Value Span. Why: The mode pill sits with the row's value on the right. How: This lines them up in a centered row that never shrinks. */
 
 
 	align-items : center;
@@ -1394,7 +1394,40 @@
 
 }
 
-/* What: Stats Tag Span Pointer. Why: The inactive and was-inactive tags beside the value draw the same outlined chip as the summary rows. How: Its rule is written once, in the namRowSpa region above. */
+.kinTagSpa { /* What: Kind Tag Span. Why: A reminder's kind or a conditional's mode reads as a small outlined chip. How: This draws a small uppercase mono pill. */
+
+
+	border         : var( --bor-wid-sma ) solid var( --bor-mai-col ); /* Border Width Small ~= 0.499px, Border Main Color = oklch( 0.91 0.005 240 ) */
+	border-radius  : 999px;
+	color          : var( --tex-mut-col );                            /* Text Muted Color = oklch( 0.5 0.012 250 ) */
+	font-family    : var( --fon-fam-sec );                            /* Font Family Secondary = 'Geist Mono', ui-monospace, SFMono-Regular, monospace */
+	font-size      : var( --fon-siz-bas );                            /* Font Size Base = 11px */
+	letter-spacing : calc( var( --cdn-pow-011-rec ) * 1em );          /* Core-Design-Number to the Power of 11 Reciprocal ~= 0.045em */
+	padding        : var( --spa-ver-m07 ) var( --spa-hor-m03 );       /* Spacing Vertical Base Minus 7 ~= 2.035px, Spacing Horizontal Base Minus 3 ~= 6.268px */
+	text-transform : uppercase;
+
+
+}
+.kinTagSpa--recurring { /* What: Kind Tag Span Recurring. Why: A recurring reminder reads in the accent. How: This tints the chip in the accent. */
+
+
+	background   : oklch( from var( --acc-tin-col ) l c h / 0.5 );                      /* Accent Tint Color = oklch( 0.95 0.025 250 ) */
+	border-color : oklch( from var( --acc-mai-col ) l c h / var( --cdn-pow-003-rec ) ); /* Accent Main Color = oklch( 0.5 0.14 250 ), Core-Design-Number to the Power of 3 Reciprocal ~= 0.430 */
+	color        : var( --acc-mai-col );                                                /* Accent Main Color = oklch( 0.5 0.14 250 ) */
+
+
+}
+
+.conValSpa .kinTagSpa { /* What: Kind Tag Span In Conditional Value Span. Why: Every row's pill should be the same size. How: This fixes it at a rhythm step with its label centered. */
+
+
+	flex       : 0 0 auto;
+	text-align : center;
+	width      : calc( var( --ver-rhy-p06 ) * 1rem ); /* Vertical Rhythm Base Plus 6 ~= 78.751px */
+
+
+}
+
 
 
 /* #region ranValSpa */
@@ -1435,7 +1468,8 @@
 
 
 }
-.breValSpa .ranFraSpa { /* What: Rank Fraction Span In Breakdown Value Span. Why: A wider fraction would shift this row's share out of line with its siblings. How: This fixes it at a rhythm step. */
+
+.conValSpa .ranFraSpa { /* What: Rank Fraction Span In Conditional Value Span. Why: A wider fraction would shift this row's pill out of line. How: This fixes it at a rhythm step. */
 
 
 	width : calc( var( --ver-rhy-p05 ) * 1rem ); /* Vertical Rhythm Base Plus 5 ~= 59.447px */
@@ -1444,6 +1478,14 @@
 }
 
 /* #endregion ranValSpa */
+
+.conValSpa .metNumSpa { /* What: Metric Number Span In Conditional Value Span. Why: Every row's number should line up. How: This fixes it at a rhythm step. */
+
+
+	width : calc( var( --ver-rhy-p03 ) * 1rem ); /* Vertical Rhythm Base Plus 3 ~= 33.876px */
+
+
+}
 
 
 
@@ -1502,6 +1544,45 @@
 
 }
 
+/* #endregion metValSpa */
+
+/* #endregion conValSpa */
+
+
+
+/* #region breValSpa */
+
+.breValSpa { /* What: Breakdown Value Span. Why: The status tag sits with the value on the right, rather than crowding the name. How: This lines them up in a centered row that never shrinks. */
+
+
+	align-items : center;
+	display     : flex;
+	flex        : 0 0 auto;
+	gap         : var( --spa-hor-m01 ); /* Spacing Horizontal Base Minus 1 = 11px */
+
+
+}
+
+/* What: Stats Tag Span Pointer. Why: The inactive and was-inactive tags beside the value draw the same outlined chip as the summary rows. How: Its rule is written once, in the namRowSpa region above. */
+
+
+
+/* #region ranValSpa */
+
+/* What: Rank Value Span Pointer. Why: The share and fraction sit together at the row's end in the breakdown rows too. How: Its rules are written once, in the conValSpa region above. */
+
+.breValSpa .ranFraSpa { /* What: Rank Fraction Span In Breakdown Value Span. Why: A wider fraction would shift this row's share out of line with its siblings. How: This fixes it at a rhythm step. */
+
+
+	width : calc( var( --ver-rhy-p05 ) * 1rem ); /* Vertical Rhythm Base Plus 5 ~= 59.447px */
+
+
+}
+
+/* #endregion ranValSpa */
+
+/* What: Metric Value Span Pointer. Why: A frequency or last-picked value reads as mono at the row's end in the breakdown rows too. How: Its rules are written once, in the conValSpa region above. */
+
 .valHelSpa { /* What: Value Help Span. Why: A small circled "?" beside an "N/A" value explains it without competing with it. How: This draws a small muted round badge that tints on hover, easing its hover colors, press dim, and focus ring. */
 
 
@@ -1552,10 +1633,6 @@
 
 }
 
-/* #endregion metValSpa */
-
-
-
 .metNumSpa { /* What: Metric Number Span. Why: A count metric shows one number per row. How: This sets tabular mono right-aligned, never shrinking. */
 
 
@@ -1578,71 +1655,6 @@
 }
 
 /* #endregion breValSpa */
-
-
-
-/* #region conValSpa */
-
-.conValSpa { /* What: Conditional Value Span. Why: The mode pill sits with the row's value on the right. How: This lines them up in a centered row that never shrinks. */
-
-
-	align-items : center;
-	display     : flex;
-	flex        : 0 0 auto;
-	gap         : var( --spa-hor-m01 ); /* Spacing Horizontal Base Minus 1 = 11px */
-
-
-}
-
-.kinTagSpa { /* What: Kind Tag Span. Why: A reminder's kind or a conditional's mode reads as a small outlined chip. How: This draws a small uppercase mono pill. */
-
-
-	border         : var( --bor-wid-sma ) solid var( --bor-mai-col ); /* Border Width Small ~= 0.499px, Border Main Color = oklch( 0.91 0.005 240 ) */
-	border-radius  : 999px;
-	color          : var( --tex-mut-col );                            /* Text Muted Color = oklch( 0.5 0.012 250 ) */
-	font-family    : var( --fon-fam-sec );                            /* Font Family Secondary = 'Geist Mono', ui-monospace, SFMono-Regular, monospace */
-	font-size      : var( --fon-siz-bas );                            /* Font Size Base = 11px */
-	letter-spacing : calc( var( --cdn-pow-011-rec ) * 1em );          /* Core-Design-Number to the Power of 11 Reciprocal ~= 0.045em */
-	padding        : var( --spa-ver-m07 ) var( --spa-hor-m03 );       /* Spacing Vertical Base Minus 7 ~= 2.035px, Spacing Horizontal Base Minus 3 ~= 6.268px */
-	text-transform : uppercase;
-
-
-}
-.kinTagSpa--recurring { /* What: Kind Tag Span Recurring. Why: A recurring reminder reads in the accent. How: This tints the chip in the accent. */
-
-
-	background   : oklch( from var( --acc-tin-col ) l c h / 0.5 );                      /* Accent Tint Color = oklch( 0.95 0.025 250 ) */
-	border-color : oklch( from var( --acc-mai-col ) l c h / var( --cdn-pow-003-rec ) ); /* Accent Main Color = oklch( 0.5 0.14 250 ), Core-Design-Number to the Power of 3 Reciprocal ~= 0.430 */
-	color        : var( --acc-mai-col );                                                /* Accent Main Color = oklch( 0.5 0.14 250 ) */
-
-
-}
-
-.conValSpa .kinTagSpa { /* What: Kind Tag Span In Conditional Value Span. Why: Every row's pill should be the same size. How: This fixes it at a rhythm step with its label centered. */
-
-
-	flex       : 0 0 auto;
-	text-align : center;
-	width      : calc( var( --ver-rhy-p06 ) * 1rem ); /* Vertical Rhythm Base Plus 6 ~= 78.751px */
-
-
-}
-.conValSpa .ranFraSpa { /* What: Rank Fraction Span In Conditional Value Span. Why: A wider fraction would shift this row's pill out of line. How: This fixes it at a rhythm step. */
-
-
-	width : calc( var( --ver-rhy-p05 ) * 1rem ); /* Vertical Rhythm Base Plus 5 ~= 59.447px */
-
-
-}
-.conValSpa .metNumSpa { /* What: Metric Number Span In Conditional Value Span. Why: Every row's number should line up. How: This fixes it at a rhythm step. */
-
-
-	width : calc( var( --ver-rhy-p03 ) * 1rem ); /* Vertical Rhythm Base Plus 3 ~= 33.876px */
-
-
-}
-
-/* #endregion conValSpa */
 
 /* #endregion ranIteIte */
 
