@@ -40,7 +40,33 @@ type CldManTyp = SynManTyp & { prior : Record< string, string > }; // What: Clou
 
 // #region Helpers
 
+// #region verKeyFun
+
+/**
+ * verKeyFun = Version Key Function
+ *
+ * @summary
+ * Names one stored version of a cloud document by joining the document's ID
+ * and its hash. A new version therefore sits beside the old one rather than
+ * replacing it.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param docIdeStr - Document Identifier String: The document's ID.
+ * @param docHasStr - Document Hash String: The hash of the version's text.
+ *
+ * @returns The version's key, the ID and the hash joined by a tilde.
+ *
+ * @example
+ * ```ts
+ * verKeyFun('core', '1a2b3c4d') // => 'core~1a2b3c4d'
+ * ```
+ *
+*/
+
 const verKeyFun = ( docIdeStr : string, docHasStr : string ) => `${ docIdeStr }~${ docHasStr }`; // What: Version Key Function. Why: Each version of a document has its own name. How: This joins the document's ID and hash.
+
+// #endregion verKeyFun
 
 
 
