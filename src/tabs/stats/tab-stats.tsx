@@ -672,6 +672,48 @@ function HeaCarCom ( { claStr, hooStr, icoEle, isaPicBoo, labStr, numEle } : Hcc
 
 
 
+type KtcProTyp = { typStr : RemKinTyp }; // What: Kind-Tag-Component Props Type. Why: A reminder's row labels its type with a small tag. How: This types KinTagCom's props.
+
+// #region KinTagCom
+
+/**
+ * KinTagCom = Kind Tag Component
+ *
+ * @summary
+ * Renders the small tag that names a reminder's type, "one-time" or
+ * "recurring", with the recurring one tinted in the accent.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param props.typStr - Type String: The reminder's type, once or recurring.
+ *
+ * @returns The kind tag.
+ *
+ * @example
+ * ```tsx
+ * KinTagCom({ typStr }) // => <KinTagCom />
+ * ```
+ *
+*/
+
+function KinTagCom ( { typStr } : KtcProTyp ) : React.JSX.Element {
+
+
+	return (
+
+
+		<span className={` ${ cssModObj.kinTagSpa }   ${ typStr === 'recurring' ? cssModObj.kinTagSpaRecurring : '' } `}>{ typStr === 'once' ? 'one-time' : 'recurring' }</span> // What: Kind Tag Span Element. Why: Every row needs its own small type label. How: This renders "one-time" or "recurring" based on typStr, tinting the recurring one.
+
+
+	);
+
+
+}
+
+// #endregion KinTagCom
+
+
+
 type MpcProTyp = { actKeyStr : string, onPicFun : ( keyStr : string ) => void, pilArr : { keyStr : string, labStr : string }[], ref : React.Ref< HTMLDivElement >, tabLabStr? : string }; // What: Metric-Pill-Component Props Type. Why: Each breakdown card names its own metrics, active key, and press handler. How: This types MetPilCom's props, where a tab label makes the row a tab list.
 
 // #region MetPilCom
@@ -757,6 +799,49 @@ function MetPilCom ( { actKeyStr, onPicFun, pilArr, ref, tabLabStr } : MpcProTyp
 }
 
 // #endregion MetPilCom
+
+
+
+type MtcProTyp = { modStr : string }; // What: Mode-Tag-Component Props Type. Why: A conditional's row labels its mode with a small tag. How: This types ModTagCom's props.
+
+// #region ModTagCom
+
+/**
+ * ModTagCom = Mode Tag Component
+ *
+ * @summary
+ * Renders the small tag that names a conditional's mode, with a
+ * non-breaking hyphen swapped in for a literal one so a mode like
+ * "ease-up" never breaks across lines.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param props.modStr - Mode String: The conditional's own mode.
+ *
+ * @returns The mode tag.
+ *
+ * @example
+ * ```tsx
+ * ModTagCom({ modStr }) // => <ModTagCom />
+ * ```
+ *
+*/
+
+function ModTagCom ( { modStr } : MtcProTyp ) : React.JSX.Element {
+
+
+	return (
+
+
+		<span className={ cssModObj.kinTagSpa }>{ ( modStr || '' ).replace( '-', '\u2011' ) }</span> // What: Kind Tag Span Element. Why: Every row needs its own small mode label. How: This renders the conditional's own mode, with a non-breaking hyphen swapped in for a literal hyphen.
+
+
+	);
+
+
+}
+
+// #endregion ModTagCom
 
 
 
@@ -3072,6 +3157,8 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 
+	const inaTagEle = <span className={ cssModObj.staTagSpa }>inactive</span>; // What: Inactive Tag Element. Why: A live conditional's row and a live item's row each flag themselves inactive with the same small tag. How: This renders the "inactive" span in the tag class once, and the rows show it under their own inactive checks.
+
 	const delTagEle = <span className={` ${ cssModObj.staTagSpa }   ${ cssModObj.staTagSpaDeleted } `}>deleted</span>; // What: Deleted Tag Element. Why: A since-deleted conditional's row and a since-deleted item's row each flag themselves with the same small tag. How: This renders the "deleted" span in the tag and deleted-tag classes once, and the rows show it while their own delBoo flag is true.
 
 
@@ -3695,12 +3782,17 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 														</span>
 
 
+
 														<span className={ cssModObj.conValSpa }>{ /* What: Conditional Value Span Element. Why: The row's own inactive tag and metric-specific value sit together on the opposite side from the name. How: This wraps the inactive tag, the mode tag, and whichever metric-specific value block matches conMetStr. */ }
 
 
-															{ !conRowObj.delBoo && conRowObj.actBoo === false && <span className={ cssModObj.staTagSpa }>inactive</span> }{ /* What: Inactive Tag Check. Why: A live but currently-disabled conditional needs its own visible flag. How: This renders a small "inactive" tag only for a non-deleted conditional whose own active field is false. */ }
+															{ !conRowObj.delBoo && conRowObj.actBoo === false && inaTagEle }{ /* What: Inactive Tag Check. Why: A live but currently-disabled conditional needs its own visible flag. How: This renders a small "inactive" tag only for a non-deleted conditional whose own active field is false. */ }
 
-															<span className={ cssModObj.kinTagSpa }>{ ( conRowObj.modStr || '' ).replace( '-', '\u2011' ) }</span>{ /* What: Kind Tag Span Element. Why: Every row needs its own small mode label. How: This renders the conditional's own mode, with a non-breaking hyphen swapped in for a literal hyphen. */ }
+
+
+															<ModTagCom modStr={ conRowObj.modStr } />{ /* What: Mode Tag Component. Why: Every row needs its own small mode label. How: This renders the conditional's own mode as a tag. */ }
+
+
 
 															{ conMetStr === 'rate' && ( // What: Rate Value Check. Why: The rate-specific percentage/fraction display only belongs on this one metric. How: This renders it only while conMetStr is 'rate'.
 
@@ -3984,15 +4076,19 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 												{ conRowObj.delBoo && delTagEle }{ /* What: Deleted Tag Check. Why: A since-deleted conditional's own row must be visibly flagged. How: This renders a small "deleted" tag only while conRowObj.delBoo is true. */ }
 
-												{ !conRowObj.delBoo && conRowObj.actBoo === false && <span className={ cssModObj.staTagSpa }>inactive</span> }{ /* What: Inactive Tag Check. Why: A live but currently-disabled conditional needs its own visible flag. How: This renders a small "inactive" tag only for a non-deleted conditional whose own active field is false. */ }
+												{ !conRowObj.delBoo && conRowObj.actBoo === false && inaTagEle }{ /* What: Inactive Tag Check. Why: A live but currently-disabled conditional needs its own visible flag. How: This renders a small "inactive" tag only for a non-deleted conditional whose own active field is false. */ }
 
 
 											</span>
 
+
+
 											<span className={ cssModObj.sumMetSpa }>{ /* What: Summary Meta Span Element. Why: The conditional's own mode, fraction, and rate are grouped on the opposite side from the name. How: This wraps those three spans. */ }
 
 
-												<span className={ cssModObj.kinTagSpa }>{ ( conRowObj.modStr || '' ).replace( '-', '\u2011' ) }</span>{ /* What: Kind Tag Span Element. Why: Every row needs its own small mode label. How: This renders the conditional's own mode, with a non-breaking hyphen swapped in for a literal hyphen. */ }
+												<ModTagCom modStr={ conRowObj.modStr } />{ /* What: Mode Tag Component. Why: Every row needs its own small mode label. How: This renders the conditional's own mode as a tag. */ }
+
+
 
 												<span className={ cssModObj.sumFraSpa }>{ conRowObj.firNum.toLocaleString( 'en-US' ) } / { conRowObj.totNum.toLocaleString( 'en-US' ) }</span>{ /* What: Summary Fraction Span Element. Why: The summary needs its own raw fired/total fraction. How: This renders conRowObj.firNum and conRowObj.totNum joined by a slash. */ }
 
@@ -4104,10 +4200,14 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 													<span className={ cssModObj.logNamSpa }>{ remRowObj.namStr }</span>{ /* What: Log Name Span Element. Why: The row needs its own visible reminder name. How: This renders remRowObj.namStr. */ }
 
+
+
 													<span className={ cssModObj.logMetSpa }>{ /* What: Log Meta Span Element. Why: The row's own type tag and date/count value are grouped on the opposite side from the name. How: This wraps the type span and either a date span or a raw-count span. */ }
 
 
-														<span className={` ${ cssModObj.kinTagSpa }   ${ remRowObj.typStr === 'recurring' ? cssModObj.kinTagSpaRecurring : '' } `}>{ remRowObj.typStr === 'once' ? 'one-time' : 'recurring' }</span>{ /* What: Kind Tag Span Element. Why: Every row needs its own small type label. How: This renders "one-time" or "recurring" based on remRowObj.typStr. */ }
+														<KinTagCom typStr={ remRowObj.typStr } />{ /* What: Kind Tag Component. Why: Every row needs its own small type label. How: This renders remRowObj.typStr as a tag. */ }
+
+
 
 														{ remMetStr === 'recent' ? ( // What: Recent Value Check. Why: "Recent" rows are dated events, while the other pills show counts. How: This renders a dated label while remMetStr is 'recent', otherwise the count.
 
@@ -4209,10 +4309,14 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 											<span className={ cssModObj.logNamSpa }>{ remRowObj.name }</span>{ /* What: Log Name Span Element. Why: The row needs its own visible reminder name. How: This renders remRowObj.name. */ }
 
+
+
 											<span className={ cssModObj.logMetSpa }>{ /* What: Log Meta Span Element. Why: The row's own type tag and dated completion label are grouped on the opposite side from the name. How: This wraps the type span and the date span. */ }
 
 
-												<span className={` ${ cssModObj.kinTagSpa }   ${ remRowObj.type === 'recurring' ? cssModObj.kinTagSpaRecurring : '' } `}>{ remRowObj.type === 'once' ? 'one-time' : 'recurring' }</span>{ /* What: Kind Tag Span Element. Why: Every row needs its own small type label. How: This renders "one-time" or "recurring" based on remRowObj.type. */ }
+												<KinTagCom typStr={ remRowObj.type } />{ /* What: Kind Tag Component. Why: Every row needs its own small type label. How: This renders remRowObj.type as a tag. */ }
+
+
 
 												<span className={ cssModObj.logWheSpa }>{ relWheFun( remRowObj.completedAt ) }</span>{ /* What: Log When Span Element. Why: Every row needs its own dated completion label. How: This renders relWheFun applied to remRowObj.completedAt. */ }
 
@@ -4514,7 +4618,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 												<span className={ cssModObj.breValSpa }>{ /* What: Breakdown Value Span Element. Why: The row's own inactive/was-inactive tags and metric-specific value sit together on the opposite side from the name. How: This wraps those tags and whichever metric-specific value block matches effMetStr. */ }
 
 
-													{ !iteCurObj.delBoo && iteCurObj.vacBoo && <span className={ cssModObj.staTagSpa }>inactive</span> }{ /* What: Inactive Tag Check. Why: A live but currently-inactive item needs its own visible flag. How: This renders a small "inactive" tag only for a non-deleted item whose own vacation field is true. */ }
+													{ !iteCurObj.delBoo && iteCurObj.vacBoo && inaTagEle }{ /* What: Inactive Tag Check. Why: A live but currently-inactive item needs its own visible flag. How: This renders a small "inactive" tag only for a non-deleted item whose own vacation field is true. */ }
 
 													{ wasTagBoo && ( // What: Was Inactive Tag Check. Why: The "Last Picked" metric specifically wants to flag an item that went inactive after its own last pick and hasn't been picked since returning. How: This renders a small "was inactive" tag only under that exact combination of conditions.
 
