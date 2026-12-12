@@ -757,7 +757,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 		setNewPicObj( ( prePicObj ) => prePicObj ? { ...prePicObj, ...patPicObj } : prePicObj ); // What: Draft Merge Call. Why: The draft card shows the picker as it's being edited. How: This merges patPicObj into newPicObj while a draft exists.
 
 
-		if ( newPicObj && patPicObj.mode && patPicObj.mode !== newPicObj.mode ) setDraIteArr( ( preIteArr ) => preIteArr.map( ( curIteObj ) => ( { ...curIteObj, ...modDefFun( patPicObj.mode!, newPicObj.threshold ?? PIC_NAM_OBJ.THR_VAL_NUM ) } ) ) ); // What: Type Change Guard. Why: A type change resets the draft's items, as it does for a saved picker. How: This merges modDefFun's defaults for the new type into every draft item. // What: Non-Null Note. Why: The guard on this same line already checked patPicObj.mode, which the map callback can't see. How: The ! tells TypeScript the mode is set inside it.
+		if ( newPicObj && patPicObj.mode && patPicObj.mode !== newPicObj.mode ) setDraIteArr( ( preIteArr ) => preIteArr.map( ( curIteObj ) => ( { ...curIteObj, ...modDefFun( patPicObj.mode!, PIC_NAM_OBJ.thrValFun( newPicObj.threshold ) ) } ) ) ); // What: Type Change Guard. Why: A type change resets the draft's items, as it does for a saved picker. How: This merges modDefFun's defaults for the new type into every draft item. // What: Non-Null Note. Why: The guard on this same line already checked patPicObj.mode, which the map callback can't see. How: The ! tells TypeScript the mode is set inside it.
 
 
 	};
@@ -966,7 +966,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 
 		const keeIteArr = opeDraBoo ? [ ...draIteArr.filter( ( curIteObj ) => curIteObj.id !== draIteObj.id ), draIteObj ] : draIteArr; // What: Keep Item Array. Why: The open row's draft replaces (or joins) its item. How: This swaps the open draft into draIteArr when opeDraBoo, else keeps draIteArr.
-		const thrValNum = picArgObj.threshold ?? PIC_NAM_OBJ.THR_VAL_NUM;                                                               // What: Threshold Value Number. Why: A pending "Fill all" charges each item up to this. How: This reads the draft's threshold, defaulting to THR_VAL_NUM.
+		const thrValNum = PIC_NAM_OBJ.thrValFun( picArgObj.threshold );                                                               // What: Threshold Value Number. Why: A pending "Fill all" charges each item up to this. How: This reads the draft's threshold, defaulting to THR_VAL_NUM.
 
 
 		const finIteArr = keeIteArr.map( ( curIteObj ) => ( { // What: Final Item Array. Why: Every item is created with its trimmed name, and charged when a "Fill all" is pending. How: This maps keeIteArr to its final shape.

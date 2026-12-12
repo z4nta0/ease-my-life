@@ -234,7 +234,7 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 		: <><strong>{ latDayNum } { uniWorFun( latDayNum ) }</strong> until pick is mandatory</>; // What: Ease-Up Latest Branch. Why: Ease-up's upper bound is when the item is forced back in. How: This phrases it as "N days until pick is mandatory".
 
 	const chrValNum = iteDatObj.value ?? 0;                                 // What: Charge Value Number. Why: The Fill and Refill rows both show and compare the item's charge. How: This reads item.value, treating a missing one as 0.
-	const thrValNum = picDatObj?.threshold ?? PIC_NAM_OBJ.THR_VAL_NUM;      // What: Threshold Value Number. Why: A picker with no threshold of its own still needs a ceiling for the Fill and Refill rows to check against. How: This reads the picker's threshold, or THR_VAL_NUM when none is set.
+	const thrValNum = PIC_NAM_OBJ.thrValFun( picDatObj?.threshold );      // What: Threshold Value Number. Why: A picker with no threshold of its own still needs a ceiling for the Fill and Refill rows to check against. How: This reads the picker's threshold, or THR_VAL_NUM when none is set.
 
 	const chrSubEle = chrValNum < PIC_NAM_OBJ.THR_VAL_NUM // What: Charge Sub Element. Why: The Fill and Refill rows' live summary words the charge differently below the shared ceiling, at it for ease-down, and at it for ease-up. How: This renders the partial phrasing below THR_VAL_NUM, and otherwise the full phrasing, which Fill follows with the charge.
 		? <>item at <strong>{ Math.round( chrValNum ) } charge</strong></>                    // What: Partial Charge Branch. Why: Below the ceiling the summary gives the charge. How: This phrases it as "item at N charge".

@@ -293,7 +293,7 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 
 
 	const chrValNum = conDraObj.value ?? 0;                            // What: Charge Value Number. Why: The Fill/Refill row below shows the conditional's own current charge. How: This reads conDraObj.value, treating a missing one as 0.
-	const thrValNum = conDraObj.threshold ?? PIC_NAM_OBJ.THR_VAL_NUM;  // What: Threshold Value Number. Why: The Fill/Refill row below needs the conditional's own resolved charge ceiling to know when it is already full. How: This reads conDraObj.threshold, falling back to THR_VAL_NUM when it is nullish.
+	const thrValNum = PIC_NAM_OBJ.thrValFun( conDraObj.threshold );  // What: Threshold Value Number. Why: The Fill/Refill row below needs the conditional's own resolved charge ceiling to know when it is already full. How: This reads conDraObj.threshold, falling back to THR_VAL_NUM when it is nullish.
 	const booCurNum = conDraObj.value || 0;                            // What: Boost Current Number. Why: The boost summary, its key, and its reset control all show the draft's miss-boost. How: This reads conDraObj.value, treating a missing, zero, or non-number value as 0.
 	const isaActBoo = conDraObj.active !== false;                      // What: Is-An Active Boolean. Why: The title, summary, and switch all follow whether the conditional is on. How: This is true unless conDraObj.active is exactly false, so a missing value counts as active.
 	const oddPctNum = conDraObj.oddsPct ?? CON_NAM_OBJ.DEF_ODD_NUM;    // What: Odds Percentage Number. Why: The odds summary, stepper, and step handlers all read the resolved odds. How: This reads conDraObj.oddsPct, falling back to the shared default odds when it is missing.

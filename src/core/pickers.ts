@@ -717,6 +717,36 @@ const getSteFun = ( curIteObj : Pick< IteRcdTyp, 'chargeStep' | 'easeMax' | 'eas
 
 // #endregion getSteFun
 
+
+
+// #region thrValFun
+
+/**
+ * thrValFun = Threshold Value Function
+ *
+ * @summary
+ * The charge ceiling a picker or conditional works to, its own threshold when
+ * it has one and the shared THR_VAL_NUM otherwise. Every charge, fill, and
+ * eligibility calculation reads a threshold through this one default.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param thrValNum - Threshold Value Number: The record's own threshold, or
+ *                    null or undefined for none.
+ *
+ * @returns The threshold, or THR_VAL_NUM when none is set.
+ *
+ * @example
+ * ```ts
+ * thrValFun(undefined) // => 100
+ * ```
+ *
+*/
+
+const thrValFun = ( thrValNum : number | null | undefined ) : number => thrValNum ?? THR_VAL_NUM; // What: Threshold Value Function. Why: A record with no threshold of its own charges toward the shared ceiling, and every calculation needs that same default. How: This returns thrValNum, falling back to THR_VAL_NUM.
+
+// #endregion thrValFun
+
 // #endregion Item State
 
 
@@ -1034,7 +1064,7 @@ function picIteFun ( picRcdObj : PicRcdTyp, iteAllArr : IteRcdTyp[], optConObj? 
 
 			// #region Charge Plan Setup
 
-			const thrValNum = picRcdObj.threshold ?? THR_VAL_NUM;   // What: Threshold Value Number. Why: Every charge/eligibility calculation below is relative to this picker's own threshold. How: This reads picRcdObj's own threshold, defaulting to THR_VAL_NUM for older pickers with none set.
+			const thrValNum = thrValFun( picRcdObj.threshold );   // What: Threshold Value Number. Why: Every charge/eligibility calculation below is relative to this picker's own threshold. How: This reads picRcdObj's own threshold, defaulting to THR_VAL_NUM for older pickers with none set.
 			const falEasObj = aveEasFun( updPooArr, picRcdObj.id ); // What: Fallback Ease Object. Why: An item with no easeMin/easeMax of its own still needs a drift band to roll a target cycle count from. How: This computes the sibling-average fallback band via aveEasFun.
 
 
@@ -1212,7 +1242,7 @@ function picIteFun ( picRcdObj : PicRcdTyp, iteAllArr : IteRcdTyp[], optConObj? 
 
 			// #region Streak Setup
 
-			const thrValNum = picRcdObj.threshold ?? THR_VAL_NUM;                                                                // What: Threshold Value Number. Why: Every charge/decay calculation below is relative to this picker's own threshold. How: This reads picRcdObj's own threshold, defaulting to THR_VAL_NUM for older pickers with none set.
+			const thrValNum = thrValFun( picRcdObj.threshold );                                                                // What: Threshold Value Number. Why: Every charge/decay calculation below is relative to this picker's own threshold. How: This reads picRcdObj's own threshold, defaulting to THR_VAL_NUM for older pickers with none set.
 			const falEasObj = aveEasFun( updPooArr, picRcdObj.id );                                                              // What: Fallback Ease Object. Why: An item with no easeMin/easeMax of its own still needs a decay band to roll a target cycle count from. How: This computes the sibling-average fallback band via aveEasFun.
 			const forIdeStr = optConObj && optConObj.forIdeStr;                                                                  // What: Force Identifier String. Why: A manual send may target a specific item directly. How: This reads optConObj's own forIdeStr, if any was given.
 			const forNewBoo = !!( optConObj && optConObj.forNewBoo ) || !!( forIdeStr && forIdeStr !== picRcdObj.activeItemId ); // What: Force New Boolean. Why: A manual send of a different item than the current active one must start a fresh streak, same as an explicit re-roll. How: This is true when optConObj.forNewBoo was given directly, or when forIdeStr names an item other than picRcdObj's own current activeItemId.
@@ -1404,6 +1434,7 @@ const PIC_NAM_OBJ = { // What: Pickers Namespace Object. Why: This is the one na
 	picIteFun   : picIteFun,   // What: Pick Item Function. Why: This picks a new item from a picker's own pool. How: This exports picIteFun under its own matching name.
 	reaValFun   : reaValFun,   // What: Readiness Value Function. Why: This gives a pool item's own readiness value. How: This exports reaValFun under its own matching name.
 	rolSteFun   : rolSteFun,   // What: Roll Step Function. Why: This plans a fresh fixed step for an ease item or conditional. How: This exports rolSteFun under its own matching name.
+	thrValFun   : thrValFun,   // What: Threshold Value Function. Why: This gives a record's own threshold, defaulted to the shared ceiling. How: This exports thrValFun under its own matching name.
 	THR_VAL_NUM : THR_VAL_NUM  // What: Threshold Value Number. Why: The full-charge ceiling is shared outside this file. How: This exports THR_VAL_NUM under its own matching name.
 
 

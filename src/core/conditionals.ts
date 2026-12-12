@@ -361,7 +361,7 @@ function advValFun ( conCurObj : ConRcdTyp | null | undefined ) : Partial< ConRc
 
 
 
-	const thrValNum = conCurObj.threshold ?? PIC_NAM_OBJ.THR_VAL_NUM; // What: Threshold Value Number. Why: The ease-up and ease-down branches below need the same resolved charge ceiling, defaulting to the shared full-charge ceiling for a legacy conditional with none. How: This reads conCurObj.threshold, falling back to PIC_NAM_OBJ.THR_VAL_NUM when it is nullish.
+	const thrValNum = PIC_NAM_OBJ.thrValFun( conCurObj.threshold ); // What: Threshold Value Number. Why: The ease-up and ease-down branches below need the same resolved charge ceiling, defaulting to the shared full-charge ceiling for a legacy conditional with none. How: This reads conCurObj.threshold, falling back to PIC_NAM_OBJ.THR_VAL_NUM when it is nullish.
 
 
 	if ( conCurObj.mode === 'ease-up' ) { // What: Ease Up Mode Check. Why: An ease-up conditional's own advance needs a charge roll before it can build its patch, unlike dynamic's fixed 10-point accrual just below. How: This branches into the charge roll and patch object below whenever conCurObj's own mode is 'ease-up'.
@@ -464,7 +464,7 @@ function carFulFun ( conCurObj : ConRcdTyp | null | undefined ) : Partial< ConRc
 
 
 
-	const thrValNum = conCurObj.threshold ?? PIC_NAM_OBJ.THR_VAL_NUM; // What: Threshold Value Number. Why: The ease-up and ease-down branches below need the same resolved charge ceiling, defaulting to the shared full-charge ceiling for a legacy conditional with none. How: This reads conCurObj.threshold, falling back to PIC_NAM_OBJ.THR_VAL_NUM when it is nullish.
+	const thrValNum = PIC_NAM_OBJ.thrValFun( conCurObj.threshold ); // What: Threshold Value Number. Why: The ease-up and ease-down branches below need the same resolved charge ceiling, defaulting to the shared full-charge ceiling for a legacy conditional with none. How: This reads conCurObj.threshold, falling back to PIC_NAM_OBJ.THR_VAL_NUM when it is nullish.
 
 
 	if ( conCurObj.mode === 'ease-up' ) return { // What: Ease Up Reset Return. Why: Completing the card both resets this cycle and rolls a fresh plan for the next one, mirroring pickers.ts's own reset-on-pick behavior. How: This zeroes value, clears triggered, and rolls a brand new chargeStep via rolSteFun.

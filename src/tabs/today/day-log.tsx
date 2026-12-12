@@ -237,7 +237,7 @@ function conSubFun ( conRcdObj : ConRcdTyp ) : string {
 	if ( conRcdObj.mode === 'ease-up' || conRcdObj.mode === 'ease-down' ) { // What: Ease Mode Branch. Why: Both ease modes phrase their own subline as a soonest-latest day range. How: This computes that range from conRcdObj's own threshold/ease-min/ease-max.
 
 
-		const thrValNum = conRcdObj.threshold ?? PIC_NAM_OBJ.THR_VAL_NUM; // What: Threshold Value Number. Why: This conditional's own range is relative to its own threshold, falling back to the shared default. How: This reads conRcdObj's own threshold, falling back to PIC_NAM_OBJ.THR_VAL_NUM.
+		const thrValNum = PIC_NAM_OBJ.thrValFun( conRcdObj.threshold ); // What: Threshold Value Number. Why: This conditional's own range is relative to its own threshold, falling back to the shared default. How: This reads conRcdObj's own threshold, falling back to PIC_NAM_OBJ.THR_VAL_NUM.
 
 		const { latDayNum, sooDayNum } = easRanFun( thrValNum, conRcdObj.easeMax ?? PIC_NAM_OBJ.DEF_EAS_OBJ.easeMax, conRcdObj.easeMin ?? PIC_NAM_OBJ.DEF_EAS_OBJ.easeMin ); // What: Soonest Day Number And Latest Day Number. Why: The range needs its earliest and latest day counts. How: This takes both from easRanFun, using the conditional's own ease values or the shared defaults.
 

@@ -1702,7 +1702,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 			if ( picRcdObj.mode === 'ease-up' ) { // What: Ease-Up Reroll Branch. Why: Ease Up re-roll is a manual cycle through eligible (charged >= threshold) items, highest-to-lowest value, wrapping back to the highest, rather than a fresh random pick. How: This computes a deterministic ordering, finds the current item's own position, and steps to the next one.
 
 
-				const picThrNum = picRcdObj.threshold ?? PIC_NAM_OBJ.THR_VAL_NUM; // What: Picker Threshold Number. Why: Eligibility below is judged against this picker's own resolved threshold. How: This reads picRcdObj.threshold, falling back to PIC_NAM_OBJ.THR_VAL_NUM.
+				const picThrNum = PIC_NAM_OBJ.thrValFun( picRcdObj.threshold ); // What: Picker Threshold Number. Why: Eligibility below is judged against this picker's own resolved threshold. How: This reads picRcdObj.threshold, falling back to PIC_NAM_OBJ.THR_VAL_NUM.
 
 
 
