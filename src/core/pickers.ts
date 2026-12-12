@@ -327,6 +327,53 @@ function aveEasFun ( iteAllArr : IteRcdTyp[], picIdeStr : string | undefined ) :
 
 
 
+// #region iteEasFun
+
+/**
+ * iteEasFun = Item Ease Function
+ *
+ * @summary
+ * Resolves an ease-mode item's own drift band: each end is the item's own
+ * value when it has one, otherwise the fallback band aveEasFun gave for its
+ * picker, otherwise DEF_EAS_OBJ's. Each end resolves on its own, so an item
+ * with only one end of its own still takes the other from the fallback.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param iteDatObj - Item Data Object: The item whose own band ends, where it
+ *                    has them, win.
+ * @param falEasObj - Fallback Ease Object: The band {@link aveEasFun} gave for
+ *                    the item's picker, or null when the picker isn't an ease
+ *                    mode.
+ *
+ * @returns { easeMax, easeMin }, the item's resolved band.
+ *
+ * @example
+ * ```ts
+ * iteEasFun(iteDatObj, falEasObj) // => { easeMax, easeMin }
+ * ```
+ *
+*/
+
+function iteEasFun ( iteDatObj : Partial< Pick< IteRcdTyp, 'easeMax' | 'easeMin' > >, falEasObj : Required< Pick< IteRcdTyp, 'easeMax' | 'easeMin' > > | null ) : Required< Pick< IteRcdTyp, 'easeMax' | 'easeMin' > > {
+
+
+	return { // What: Item Ease Return. Why: The caller needs both ends of the band resolved the same way. How: This takes each end from the item, then falEasObj, then DEF_EAS_OBJ.
+
+
+		easeMax : iteDatObj.easeMax ?? falEasObj?.easeMax ?? DEF_EAS_OBJ.easeMax, // What: Ease Maximum. Why: This is the item's upper drift bound. How: This reads iteDatObj's own easeMax, then falEasObj's, then DEF_EAS_OBJ's.
+		easeMin : iteDatObj.easeMin ?? falEasObj?.easeMin ?? DEF_EAS_OBJ.easeMin  // What: Ease Minimum. Why: This is the item's lower drift bound. How: This reads iteDatObj's own easeMin, then falEasObj's, then DEF_EAS_OBJ's.
+
+
+	};
+
+
+}
+
+// #endregion iteEasFun
+
+
+
 // #region dayDriFun
 
 /**
@@ -1352,6 +1399,7 @@ const PIC_NAM_OBJ = { // What: Pickers Namespace Object. Why: This is the one na
 	driDayFun   : driDayFun,   // What: Drift Day Function. Why: This shows an ease band as soonest and latest days. How: This exports driDayFun under its own matching name.
 	easEliFun   : easEliFun,   // What: Ease Eligible Function. Why: This tells whether an ease-mode item is currently eligible to be picked. How: This exports easEliFun under its own matching name.
 	getSteFun   : getSteFun,   // What: Get Step Function. Why: This gives the step an ease item or conditional moves by, its own kept one or a fresh roll. How: This exports getSteFun under its own matching name.
+	iteEasFun   : iteEasFun,   // What: Item Ease Function. Why: This gives an item's own resolved ease band. How: This exports iteEasFun under its own matching name.
 	modEliFun   : modEliFun,   // What: Mode Eligible Function. Why: This gives a pool item's own mode-specific eligibility. How: This exports modEliFun under its own matching name.
 	picIteFun   : picIteFun,   // What: Pick Item Function. Why: This picks a new item from a picker's own pool. How: This exports picIteFun under its own matching name.
 	reaValFun   : reaValFun,   // What: Readiness Value Function. Why: This gives a pool item's own readiness value. How: This exports reaValFun under its own matching name.

@@ -23,6 +23,7 @@ import { redMotFun    } from '../../utils/motion.ts';               // What: Red
 import { RowAddCom    } from './section-parts.tsx';                 // What: Row Add Component. Why: Every list opens with the same add row. How: This is rendered above the list.
 import { RowHeaCom    } from './section-parts.tsx';                 // What: Row Header Component. Why: Each list row's header swaps between a live name input and a toggle button, shared by every Data tab list. How: This is rendered once per row.
 import { SchEdiCom    } from '../../ui/schedule-editor.tsx';        // What: Schedule Editor Component. Why: A reminder's own repeat and schedule fields are edited with one shared editor. How: This is rendered in each reminder row's editor, a new reminder's included.
+import { SOR_COM_OBJ  } from './list-sorting.ts';                   // What: Sort Common Object. Why: The shared name, type, and active sort options are declared once. How: This is spread into the sort option list.
 import { sorEntFun    } from './list-sorting.ts';                   // What: Sort Entries Function. Why: The Data tab's reminder list needs the exact same sort vocabulary as the rest of the Data tab. How: This is called once per comparison inside RemManCom's own sorTasArr sort.
 import { SorSelCom    } from './sort-select.tsx';                   // What: Sort Select Component. Why: The Data tab's reminder Items list needs the same sort control as the other Data tab lists. How: This is rendered in RemManCom, driven by ITE_SOR_ARR.
 import { TAS_NAM_OBJ  } from '../../core/tasks.ts';                 // What: Tasks Namespace Object. Why: A reminder's own summary, next date, and default shape defer to the reminders engine instead of duplicating its logic. How: This namespace object is called throughout RemManCom.
@@ -108,12 +109,11 @@ import type { TasRcdTyp } from '../../core/data-model.ts'; // What: Task Record 
 const ITE_SOR_ARR = [ // What: Item Sort Array. Why: RemManCom's own Items list sort control needs one entry per supported sort. How: This is passed as SorSelCom's optLisArr prop from RemManCom below.
 
 
-	{ keyStr : 'name-asc',  labStr : 'Name (A–Z)' }, // What: Name Ascending Sort Entry. Why: This is the section's own default sort. How: The select marks it chosen when it equals the current sort key and reports it via onChange.
-	{ keyStr : 'name-desc', labStr : 'Name (Z–A)' }, // What: Name Descending Sort Entry. Why: This is the reverse of the default sort. How: The select marks it chosen when it equals the current sort key and reports it via onChange.
-	{ keyStr : 'type-asc',  labStr : 'Type (A–Z)' }, // What: Type Ascending Sort Entry. Why: Type (One-time vs Recurring) is the only other text-like field reminders have. How: The select marks it chosen when it equals the current sort key and reports it via onChange.
-	{ keyStr : 'type-desc', labStr : 'Type (Z–A)' }, // What: Type Descending Sort Entry. Why: This is the reverse of the type sort. How: The select marks it chosen when it equals the current sort key and reports it via onChange.
-	{ keyStr : 'date-asc',  labStr : 'Soonest'    }, // What: Date Ascending Sort Entry. Why: Date sorts by each reminder's own next eligible occurrence. How: The select marks it chosen when it equals the current sort key and reports it via onChange.
-	{ keyStr : 'date-desc', labStr : 'Latest'     }  // What: Date Descending Sort Entry. Why: This is the reverse of the date sort. How: The select marks it chosen when it equals the current sort key and reports it via onChange.
+	...SOR_COM_OBJ.namArr, // What: Name Options Spread. Why: Name is the reminder list's own default sort. How: This spreads in the shared name pair.
+	...SOR_COM_OBJ.typArr, // What: Type Options Spread. Why: Type is the only other text-like field reminders have, One-time against Recurring. How: This spreads in the shared type pair.
+
+	{ keyStr : 'date-asc',  labStr : 'Soonest' }, // What: Date Ascending Sort Entry. Why: Date sorts by each reminder's own next eligible occurrence. How: The select marks it chosen when it equals the current sort key and reports it via onChange.
+	{ keyStr : 'date-desc', labStr : 'Latest'  }  // What: Date Descending Sort Entry. Why: This is the reverse of the date sort. How: The select marks it chosen when it equals the current sort key and reports it via onChange.
 
 
 ];
@@ -846,7 +846,7 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 
 	// #region Category State
 
-	const colMaiMap = colMapFun( staAppObj );                    // What: Collapsed Main Map. Why: The main section's own collapse state persists (like the pickers), so it survives tab switches. How: This reads staAppObj's own ui.controlsCollapsed, falling back to an empty object.
+	const colMaiMap = colMapFun( staAppObj );                    // What: Collapsed Main Map. Why: The main section and its Controls and Items sub-panels each remember their own collapse state (like the pickers), so it survives tab switches. How: This reads staAppObj's own ui.controlsCollapsed, falling back to an empty object.
 	const secOpeBoo = colMaiMap[ '__reminders_main' ] === false; // What: Section Open Boolean. Why: This reserved key defaults collapsed, so absent means collapsed and an explicit false means expanded. How: This checks colMaiMap's own '__reminders_main' entry against exactly false.
 
 
@@ -854,9 +854,8 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 
 
 
-	const colSubMap = colMapFun( staAppObj );                          // What: Collapsed Sub Map. Why: The Controls and Items sub-panels each remember their own collapse state independently of the main section and of each other. How: This reads the same staAppObj's own ui.controlsCollapsed, kept as a separate read for its own 2 sub-keys below.
-	const conColBoo = !!colSubMap[ '__reminders' ];                    // What: Controls Collapsed Boolean. Why: The Controls disclosure defaults open, so absent means open. How: This checks colSubMap's own '__reminders' entry.
-	const iteColBoo = !!colSubMap[ '__reminders:items' ];              // What: Items Collapsed Boolean. Why: The Items disclosure likewise defaults open. How: This checks colSubMap's own '__reminders:items' entry.
+	const conColBoo = !!colMaiMap[ '__reminders' ];                    // What: Controls Collapsed Boolean. Why: The Controls disclosure defaults open, so absent means open. How: This checks colMaiMap's own '__reminders' entry.
+	const iteColBoo = !!colMaiMap[ '__reminders:items' ];              // What: Items Collapsed Boolean. Why: The Items disclosure likewise defaults open. How: This checks colMaiMap's own '__reminders:items' entry.
 	const norOptObj = TAS_NAM_OBJ.norOptFun( staAppObj.reminderOpts ); // What: Normalized Options Object. Why: OptMatCom needs a fully-shaped { once, recurring } object even from an older or partial saved staAppObj. How: This calls TAS_NAM_OBJ.norOptFun against staAppObj's own reminderOpts.
 	const tutProBoo = ONB_CHE_OBJ.tutProFun( staAppObj );              // What: Tutorial Progress Boolean. Why: "New reminder" is a second, independent path to a real reminder, reachable from this page, and must stay disabled during any onboarding tutorial the same way RemSecCom's own add button does. How: This calls ONB_CHE_OBJ.tutProFun against staAppObj.
 

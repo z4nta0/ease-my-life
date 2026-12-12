@@ -28,6 +28,7 @@ import { SED_NAM_OBJ  } from '../../state/seed.ts';                 // What: See
 import { sedPicFun    } from '../../help/sample-data.ts';           // What: Seed Pickers Function. Why: Help mode needs real pickers of every mode, plus a conditional-gated one, to point its tooltips at. How: This is called the moment help mode turns on.
 import { useEdgFadFun } from '../../ui/edge-fade.ts';               // What: Use Edge Fade Function. Why: Every scrolling rail row needs its fades wired and torn down with the component. How: This is called once, with the rail refs and the values that change what overflows.
 import { useEmlTouFun } from '../../state/tour-bus.ts';             // What: Use Ease-My-Life Tour Function. Why: Several behaviors here read the shared tour bus as React state. How: This is called once per component to subscribe to the shared tour bus.
+import { visCouFun    } from '../../state/filter-values.ts';        // What: Visible Count Function. Why: The "All" pill of a Group or Type filter row needs the total of visible pickers. How: This is called with the full picker list.
 
 
 import type { ActStoTyp } from '../../state/store.ts';     // What: Action Store Type. Why: The tab changes state through the store's actions. How: This types TpcProTyp's actStoObj.
@@ -183,7 +184,7 @@ function PicFilRaiCom ( { ariLabStr, 'data-element-name-hook' : hooNamStr, entSt
 
 			data-element-name-hook={ hooNamStr }
 
-			allCouNum={ picArr.filter( ( picCurObj ) => !picCurObj.hidden ).length } // What: All Count Number. Why: The "All" pill needs its own total count. How: This counts every visible picker regardless of its field.
+			allCouNum={ visCouFun( picArr ) } // What: All Count Number. Why: The "All" pill needs its own total count. How: This counts every visible picker regardless of its field through visCouFun.
 			allSelBoo={ filStr === 'all' }
 			entIteArr={ entStrArr.map( ( curEntStr ) => ( { // What: Entry Map. Why: Every entry needs its own selectable filter pill with its own count. How: This maps entStrArr to one entry per curEntStr.
 

@@ -45,6 +45,7 @@ import { scrBehFun    } from '../../utils/motion.ts';               // What: Scr
 import { SED_NAM_OBJ  } from '../../state/seed.ts';                 // What: Seed Namespace Object. Why: Every picker mode's own label and hint text comes from this shared catalog. How: This is read (MOD_DEF_OBJ) in TabDatCom for mode labels and to check that a filter value names a real picker mode.
 import { sedPicFun    } from '../../help/sample-data.ts';           // What: Seed Pickers Function. Why: Help mode needs a real picker of every mode to show a representative "view and edit" section. How: This is called whenever helOpeBoo turns on.
 import { sedTasFun    } from '../../help/sample-data.ts';           // What: Seed Tasks Function. Why: Help mode needs real reminders of every recurrence kind to show a representative "view and edit" section. How: This is called whenever helOpeBoo turns on.
+import { SOR_COM_OBJ  } from './list-sorting.ts';                   // What: Sort Common Object. Why: The shared name, type, and active sort options are declared once. How: This is spread into the sort option list.
 import { sorEntFun    } from './list-sorting.ts';                   // What: Sort Entries Function. Why: Sections and picker items share the app's own sort-key vocabulary. How: This is called once per comparison inside each list's own sort.
 import { SorSelCom    } from './sort-select.tsx';                   // What: Sort Select Component. Why: Every sortable list in this tab needs the same sort control. How: This is rendered for sections and each picker's own item list.
 import { UnmWatCom    } from './unmount-watcher.ts';                // What: Unmount Watcher Component. Why: An open row that disappears some other way than its own chevron or "Save" still keeps its edits. How: This is rendered inside the open row's editor.
@@ -55,6 +56,7 @@ import { useInsRepFun } from './row-effects.ts';                    // What: Use
 import { useIteDraFun } from '../../ui/record-draft.ts';            // What: Use Item Draft Function. Why: The open item row edits a local draft, committed when the row closes. How: This is called once with whichever item's row is open.
 import { useNewScrFun } from './row-effects.ts';                    // What: Use New Scroll Function. Why: A freshly-created item's form should scroll into view once it has opened. How: This hook scrolls the open row only when it's brand new.
 import { useTrgMapFun } from '../../ui/focus-handoff.ts';           // What: Use Trigger Map Function. Why: Each picker's Controls and each item's row need their opening control found again when they close. How: This is called once inside the Data tab's component.
+import { visCouFun    } from '../../state/filter-values.ts';        // What: Visible Count Function. Why: The "All" pill of a Group or Type filter row needs the total of visible pickers. How: This is called with the full picker list.
 
 
 import type { ActStoTyp } from '../../state/store.ts';     // What: Action Store Type. Why: The component changes state through the store's actions. How: This types its actStoObj.
@@ -98,6 +100,21 @@ import type { StaAppTyp } from '../../core/data-model.ts'; // What: State App Ty
 
 // #region Constants
 
+// #region SCO_LAB_OBJ
+
+const SCO_LAB_OBJ : Record< string, string > = { // What: Scope Label Object. Why: The Show row's Conditionals and Reminders boxes carry fixed second lines, unlike a picker box, which names its mode. How: This maps each of the two scope strings to its label, and a scope missing here is a picker.
+
+
+	conditionals : 'Gates', // What: Conditionals Label. Why: The Conditionals box's second line names its kind. How: This is the literal "Gates".
+	reminders    : 'Tasks'  // What: Reminders Label. Why: The Reminders box's second line names its kind. How: This is the literal "Tasks".
+
+
+};
+
+// #endregion SCO_LAB_OBJ
+
+
+
 // #region SEC_SOR_ARR
 
 /**
@@ -127,16 +144,15 @@ import type { StaAppTyp } from '../../core/data-model.ts'; // What: State App Ty
 const SEC_SOR_ARR = [ // What: Section Sort Array. Why: The top-level Conditionals/Reminders/picker-card list needs one sort entry per supported key. How: This is passed as SorSelCom's own options prop in TabDatCom's own sorBarDiv.
 
 
-	{ keyStr : 'name-asc',    labStr : 'Name (A–Z)'               }, // What: Name Ascending Option. Why: This is the section list's own default sort. How: This orders sections by name, A to Z.
-	{ keyStr : 'name-desc',   labStr : 'Name (Z–A)'               }, // What: Name Descending Option. Why: This is the reverse of the default sort. How: This orders sections by name, Z to A.
-	{ keyStr : 'type-asc',    labStr : 'Type (A–Z)'               }, // What: Type Ascending Option. Why: Type is each section's own mode or kind label. How: This orders sections by that label, A to Z.
-	{ keyStr : 'type-desc',   labStr : 'Type (Z–A)'               }, // What: Type Descending Option. Why: This is the reverse of the type sort. How: This orders sections by type label, Z to A.
-	{ keyStr : 'group-asc',   labStr : 'Group (A–Z)'              }, // What: Group Ascending Option. Why: Group only applies to a picker card, not to Conditionals or Reminders as a whole. How: This orders picker cards by group, A to Z, with the group-less sections first.
-	{ keyStr : 'group-desc',  labStr : 'Group (Z–A)'              }, // What: Group Descending Option. Why: This is the reverse of the group sort. How: This orders picker cards by group, Z to A, with the group-less sections last.
-	{ keyStr : 'count-asc',   labStr : 'Item Count (Low to High)' }, // What: Count Ascending Option. Why: Every section (Conditionals, Reminders, or a picker) holds some number of entries. How: This orders sections from fewest entries to most.
-	{ keyStr : 'count-desc',  labStr : 'Item Count (High to Low)' }, // What: Count Descending Option. Why: This is the reverse of the item-count sort. How: This orders sections from most entries to fewest.
-	{ keyStr : 'active-asc',  labStr : 'Active to Inactive'       }, // What: Active Ascending Option. Why: Only a picker card has a meaningful active/inactive state. How: This lists active picker cards before inactive ones.
-	{ keyStr : 'active-desc', labStr : 'Inactive to Active'       }  // What: Active Descending Option. Why: This is the reverse of the active sort. How: This lists inactive picker cards before active ones.
+	...SOR_COM_OBJ.namArr, // What: Name Options Spread. Why: Name is the section list's own default sort. How: This spreads in the shared name pair.
+	...SOR_COM_OBJ.typArr, // What: Type Options Spread. Why: Type is each section's own mode or kind label. How: This spreads in the shared type pair.
+
+	{ keyStr : 'group-asc',  labStr : 'Group (A–Z)'              }, // What: Group Ascending Option. Why: Group only applies to a picker card, not to Conditionals or Reminders as a whole. How: This orders picker cards by group, A to Z, with the group-less sections first.
+	{ keyStr : 'group-desc', labStr : 'Group (Z–A)'              }, // What: Group Descending Option. Why: This is the reverse of the group sort. How: This orders picker cards by group, Z to A, with the group-less sections last.
+	{ keyStr : 'count-asc',  labStr : 'Item Count (Low to High)' }, // What: Count Ascending Option. Why: Every section (Conditionals, Reminders, or a picker) holds some number of entries. How: This orders sections from fewest entries to most.
+	{ keyStr : 'count-desc', labStr : 'Item Count (High to Low)' }, // What: Count Descending Option. Why: This is the reverse of the item-count sort. How: This orders sections from most entries to fewest.
+
+	...SOR_COM_OBJ.actArr  // What: Active Options Spread. Why: Only a picker card has a meaningful active or inactive state. How: This spreads in the shared active pair.
 
 
 ];
@@ -199,14 +215,7 @@ const SEC_SOR_ARR = [ // What: Section Sort Array. Why: The top-level Conditiona
 function pisOptFun ( picModStr : string ) : { keyStr : string, labStr : string }[] {
 
 
-	const sorOptArr = [ // What: Sort Options Array. Why: Every mode shares at least the Name sort. How: This starts with the 2 Name entries every mode gets, then more are pushed below depending on picModStr.
-
-
-		{ keyStr : 'name-asc',  labStr : 'Name (A–Z)' }, // What: Name Ascending Option. Why: This is every mode's own default sort. How: This orders items by name, A to Z.
-		{ keyStr : 'name-desc', labStr : 'Name (Z–A)' }  // What: Name Descending Option. Why: This is the reverse of the default sort. How: This orders items by name, Z to A.
-
-
-	];
+	const sorOptArr = [ ...SOR_COM_OBJ.namArr ]; // What: Sort Options Array. Why: Every mode shares at least the Name sort. How: This starts with the 2 Name entries every mode gets, then more are pushed below depending on picModStr.
 
 
 	if ( picModStr === 'ease-up' || picModStr === 'ease-down' ) { // What: Ease Modes Branch. Why: Ease modes sort by charge and by their own soonest/shortest band. How: This pushes the Charge and Range options.
@@ -249,7 +258,7 @@ function pisOptFun ( picModStr : string ) : { keyStr : string, labStr : string }
 
 
 
-	sorOptArr.push( { keyStr : 'active-asc', labStr : 'Active to Inactive' }, { keyStr : 'active-desc', labStr : 'Inactive to Active' } ); // What: Active Options Push. Why: Every mode has a meaningful active/inactive state. How: This appends both active sort directions, common to every mode.
+	sorOptArr.push( ...SOR_COM_OBJ.actArr ); // What: Active Options Push. Why: Every mode has a meaningful active/inactive state. How: This appends both active sort directions, common to every mode.
 
 
 
@@ -1402,7 +1411,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 						data-element-name-hook='groFilDiv'
 
-						allCouNum={ allPicArr.filter( ( picCurObj ) => !picCurObj.hidden ).length } // What: All Count Number. Why: The "All" pill needs its own live total. How: This counts every non-hidden picker.
+						allCouNum={ visCouFun( allPicArr ) } // What: All Count Number. Why: The "All" pill needs its own live total. How: This counts every non-hidden picker through visCouFun.
 						allSelBoo={ filGroStr === 'all' }
 						entIteArr={ groEntFun( exiGroArr, filGroStr, allPicArr, setFilGroStr ) } // What: Group Entry Array. Why: One pill is needed per existing group. How: This builds one entry per exiGroArr group through the shared groEntFun, counting and selecting against this tab's own group filter.
 						isaDisBoo={ disGroBoo }
@@ -1427,7 +1436,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 						data-element-name-hook='typFilDiv'
 
-						allCouNum={ allPicArr.filter( ( picCurObj ) => !picCurObj.hidden ).length } // What: All Count Number. Why: The "All" pill needs its own live total. How: This counts every non-hidden picker.
+						allCouNum={ visCouFun( allPicArr ) } // What: All Count Number. Why: The "All" pill needs its own live total. How: This counts every non-hidden picker through visCouFun.
 						allSelBoo={ filTypStr === 'all' }
 						entIteArr={ [ // What: Type Entry Build. Why: "Conditionals"/"Reminders" sort in alphabetically alongside the real modes instead of being pinned, matching the Show row's own vocabulary. How: This builds one entry per mode plus (when applicable) "Conditionals" and "Reminders", then sorts them below.
 
@@ -1469,11 +1478,11 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 							{ // What: Reminders Entry Object. Why: The "Reminders" pill always shows. How: This is one entry for the Reminders section.
 
 
-								couNum : ( staAppObj.tasks || [] ).filter( ( tasCurObj ) => !tasCurObj.hidden ).length, // What: Count Number. Why: The pill shows how many visible reminders exist. How: This counts non-hidden tasks.
-								keyStr : 'reminders',                                                                   // What: Key String. Why: React needs a stable key per pill. How: This is the literal 'reminders'.
-								livBoo : true,                                                                          // What: Live Boolean. Why: This pill's click also jumps the Show row, so a chosen one still changes something and keeps its hover look. How: This is true, which marks the pill live on its rail.
-								namStr : 'Reminders',                                                                   // What: Name String. Why: The pill needs its own label. How: This is the literal "Reminders".
-								selBoo : filTypStr === 'reminders',                                                     // What: Selected Boolean. Why: The active pill is highlighted. How: This checks filTypStr against 'reminders'.
+								couNum : remCouNum,                 // What: Count Number. Why: The pill shows how many visible reminders exist. How: This reads remCouNum.
+								keyStr : 'reminders',               // What: Key String. Why: React needs a stable key per pill. How: This is the literal 'reminders'.
+								livBoo : true,                      // What: Live Boolean. Why: This pill's click also jumps the Show row, so a chosen one still changes something and keeps its hover look. How: This is true, which marks the pill live on its rail.
+								namStr : 'Reminders',               // What: Name String. Why: The pill needs its own label. How: This is the literal "Reminders".
+								selBoo : filTypStr === 'reminders', // What: Selected Boolean. Why: The active pill is highlighted. How: This checks filTypStr against 'reminders'.
 
 								cliFun : () => { // What: Click Function. Why: The "Reminders" pill applies its type filter and jumps the Show row to the "Reminders" box. How: This sets both in one click.
 
@@ -1595,50 +1604,22 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 						) }
 
-						{ [ // What: Show Entry Build. Why: Everything after "All" sorts together alphabetically by its own displayed name, rather than Conditionals/Reminders being pinned. How: This builds one entry per applicable Conditionals/Reminders/picker, then sorts and maps them below.
+						{ shoEntArr // What: Show Box Source. Why: The Show row's own boxes and its first-card logic must come from the same entries, so the boxes read shoEntArr instead of rebuilding it. How: This filters the pinned "All" entry out below, then maps each remaining entry to one box.
+							.filter( ( scoEntObj ) => scoEntObj.scoStr !== 'all' ) // What: Pinned All Filter Call. Why: The "All" box renders on its own above, so its entry is left out of this list. How: This keeps every entry whose scoStr isn't 'all'.
+							.map( ( scoEntObj ) : DatScoTyp => ( { // What: Show Box Entry Map. Why: Each entry becomes one box's data: its click, picker ID, label, and selected state. How: This reads the entry's own scoStr, with SCO_LAB_OBJ naming the Conditionals and Reminders labels and the matching visible picker naming a picker's mode label.
 
 
-							...( ( filTypStr === 'all' || filTypStr === 'conditionals' ) && conIteArr.length > 0 ? [ { // What: Conditionals Box Spread. Why: The "Conditionals" box shows when the Type filter allows it and at least one conditional exists. How: This spreads in one entry or nothing.
+								cliFun : () => selScoFun( scoEntObj.scoStr ),                            // What: Click Function. Why: Clicking the box selects its scope. How: This calls selScoFun with the entry's scoStr.
+								ideStr : SCO_LAB_OBJ[ scoEntObj.scoStr ] ? undefined : scoEntObj.scoStr, // What: Identifier String. Why: The tour finds a picker's box by its data-picker-row-identifier, and the Conditionals and Reminders boxes carry none. How: This is the entry's scoStr for a picker and undefined for the other two.
+								keyStr : scoEntObj.scoStr,                                               // What: Key String. Why: React needs a stable key per box. How: This is the entry's scoStr.
+								namStr : scoEntObj.namStr,                                               // What: Name String. Why: The box needs its own name. How: This is the entry's namStr.
+								selBoo : curScoStr === scoEntObj.scoStr,                                 // What: Selected Boolean. Why: The active box is highlighted. How: This checks curScoStr against the entry's scoStr.
 
-
-								cliFun : () => selScoFun( 'conditionals' ), // What: Click Function. Why: Clicking the box selects the Conditionals scope. How: This calls selScoFun with 'conditionals'.
-								keyStr : 'conditionals',                    // What: Key String. Why: React needs a stable key per box. How: This is the literal 'conditionals'.
-								labStr : 'Gates',                           // What: Label String. Why: The box's second line names what kind of section it is. How: This is the literal "Gates".
-								namStr : 'Conditionals',                    // What: Name String. Why: The box needs its own name. How: This is the literal "Conditionals".
-								selBoo : curScoStr === 'conditionals'       // What: Selected Boolean. Why: The active box is highlighted. How: This checks curScoStr against 'conditionals'.
-
-
-							} ] : [] ),
-
-							...( filTypStr === 'all' || filTypStr === 'reminders' ? [ { // What: Reminders Box Spread. Why: The "Reminders" box shows whenever the Type filter allows it. How: This spreads in one entry or nothing.
-
-
-								cliFun : () => selScoFun( 'reminders' ), // What: Click Function. Why: Clicking the box selects the Reminders scope. How: This calls selScoFun with 'reminders'.
-								keyStr : 'reminders',                    // What: Key String. Why: React needs a stable key per box. How: This is the literal 'reminders'.
-								labStr : 'Tasks',                        // What: Label String. Why: The box's second line names what kind of section it is. How: This is the literal "Tasks".
-								namStr : 'Reminders',                    // What: Name String. Why: The box needs its own name. How: This is the literal "Reminders".
-								selBoo : curScoStr === 'reminders'       // What: Selected Boolean. Why: The active box is highlighted. How: This checks curScoStr against 'reminders'.
-
-
-							} ] : [] ),
-
-							...visPicArr.map( ( picCurObj ) => ( { // What: Picker Boxes Spread. Why: Every visible picker gets its own box. How: This maps visPicArr to one entry each.
-
-
-								cliFun : () => selScoFun( picCurObj.id ),                  // What: Click Function. Why: Clicking the box selects this picker's scope. How: This calls selScoFun with the picker's ID.
-								ideStr : picCurObj.id,                                     // What: Identifier String. Why: The tour finds a picker's box by its data-picker-row-identifier. How: This is the picker's ID.
-								keyStr : picCurObj.id,                                     // What: Key String. Why: React needs a stable key per box. How: This is the picker's ID.
-								labStr : SED_NAM_OBJ.MOD_DEF_OBJ[ picCurObj.mode ].labStr, // What: Label String. Why: The box's second line names the picker's mode. How: This reads the mode's label.
-								namStr : picCurObj.name,                                   // What: Name String. Why: The box shows the picker's name. How: This reads picCurObj.name.
-								selBoo : curScoStr === picCurObj.id                        // What: Selected Boolean. Why: The active box is highlighted. How: This checks curScoStr against the picker's ID.
+								labStr : SCO_LAB_OBJ[ scoEntObj.scoStr ] || SED_NAM_OBJ.MOD_DEF_OBJ[ visPicArr.find( ( picCurObj ) => picCurObj.id === scoEntObj.scoStr )!.mode ].labStr, // What: Label String. Why: The box's second line names what kind of section it is. How: This reads the Conditionals or Reminders label from SCO_LAB_OBJ, else the matching picker's mode label. // What: Non-Null Note. Why: Every entry outside SCO_LAB_OBJ was built from visPicArr, so the find always matches. How: The postfix ! relies on that.
 
 
 							} ) )
-
-
-						]
-							.sort( ( entOneObj, entTwoObj ) => entOneObj.namStr.localeCompare( entTwoObj.namStr ) ) // What: Entry Sort Call. Why: The boxes list alphabetically by name. How: This sorts the entries with localeCompare.
-							.map( ( filEntObj : DatScoTyp, filIndNum ) => ( // What: Show Box Map. Why: Every entry renders as one box, staggered by its index. How: This maps each sorted entry and its index to a button.
+							.map( ( filEntObj : DatScoTyp, filIndNum ) => ( // What: Show Box Map. Why: Every entry renders as one box, staggered by its index. How: This maps each entry and its index to a button.
 
 
 								<button
@@ -1813,7 +1794,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 					const iteEntFun = ( iteCurObj : IteRcdTyp ) : SorRowTyp => { // What: Item Entry Function. Why: Every item needs the same comparable shape before sorEntFun can sort them. How: This builds an { actBoo, booNum, couNum, groStr, namStr, ranNum, typStr } entry per item, mode-dependent per pisOptFun.
 
 
-						const easMaxNum = iteCurObj.easeMax ?? falEasObj?.easeMax ?? PIC_NAM_OBJ.DEF_EAS_OBJ.easeMax; // What: Ease Maximum Number. Why: The Range field below needs this item's own (or the fallback) ease-max value. How: This reads iteCurObj.easeMax, falling back to falEasObj's own easeMax, then PIC_NAM_OBJ.DEF_EAS_OBJ's easeMax, the engine's own default band.
+						const { easeMax : easMaxNum } = PIC_NAM_OBJ.iteEasFun( iteCurObj, falEasObj ); // What: Ease Maximum Number. Why: The Range field below needs this item's own (or the fallback) ease-max value. How: This destructures iteEasFun's easeMax, which falls back to falEasObj's own, then the engine's default band.
 
 
 
@@ -2098,7 +2079,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 										<PicConCom
 											actStoObj={ actStoObj }
 											allGroArr={ exiGroArr }
-											conIteArr={ staAppObj.conditionals || [] } // What: Conditionals Fallback. Why: The controls need a list even when the state holds no conditionals array. How: This passes staAppObj.conditionals, or an empty list when it's missing.
+											conIteArr={ conIteArr } // What: Conditionals Array. Why: The controls need the full conditional list, which the tab already read with its empty fallback. How: This passes conIteArr.
 											hasNewBoo={ ownNewBoo }
 											incDaiBoo={ incDaiBoo }
 											isaNewBoo={ isaDraBoo }
@@ -2178,11 +2159,12 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 											{ disIteArr.map( ( iteCurObj ) => { // What: Item Row Map. Why: One collapsible row is needed per item, in disIteArr's own (freeze-aware) order. How: This computes this item's own meta text, then renders its closed/open row and editor below.
 
 
-												const iteOpeBoo = opeIteStr === iteCurObj.id;                                                 // What: Item Open Boolean. Why: This specific row needs to know whether it is the currently-open one. How: This compares iteCurObj.id against opeIteStr.
-												const easMinNum = iteCurObj.easeMin ?? falEasObj?.easeMin ?? PIC_NAM_OBJ.DEF_EAS_OBJ.easeMin; // What: Ease Minimum Number. Why: The meta text below needs this item's own (or the fallback) ease-min value, same fallback the picking engine itself uses. How: This reads iteCurObj.easeMin, falling back to falEasObj's own easeMin, then PIC_NAM_OBJ.DEF_EAS_OBJ's easeMin, the engine's own default band.
-												const easMaxNum = iteCurObj.easeMax ?? falEasObj?.easeMax ?? PIC_NAM_OBJ.DEF_EAS_OBJ.easeMax; // What: Ease Maximum Number. Why: Same reasoning as easMinNum, for the max end. How: This reads iteCurObj.easeMax, falling back to falEasObj's own easeMax, then PIC_NAM_OBJ.DEF_EAS_OBJ's easeMax, the engine's own default band.
-												const sooValNum = PIC_NAM_OBJ.driDayFun( easMaxNum );                                         // What: Soonest Value Number. Why: The meta text's own day-band needs its own near end. How: This converts easMaxNum into a day count.
-												const latValNum = PIC_NAM_OBJ.driDayFun( easMinNum );                                         // What: Latest Value Number. Why: Same reasoning as sooValNum, for the far end. How: This converts easMinNum into a day count.
+												const iteOpeBoo = opeIteStr === iteCurObj.id; // What: Item Open Boolean. Why: This specific row needs to know whether it is the currently-open one. How: This compares iteCurObj.id against opeIteStr.
+
+												const { easeMax : easMaxNum, easeMin : easMinNum } = PIC_NAM_OBJ.iteEasFun( iteCurObj, falEasObj ); // What: Ease Maximum Number. Why: The meta text below needs this item's own (or the fallback) ease-max value. How: This destructures iteEasFun's easeMax, which falls back to falEasObj's own, then the engine's default band. // What: Ease Minimum Number. Why: The meta text below needs this item's own (or the fallback) ease-min value, same fallback the picking engine itself uses. How: This destructures iteEasFun's easeMin, which falls back the same way.
+
+												const sooValNum = PIC_NAM_OBJ.driDayFun( easMaxNum ); // What: Soonest Value Number. Why: The meta text's own day-band needs its own near end. How: This converts easMaxNum into a day count.
+												const latValNum = PIC_NAM_OBJ.driDayFun( easMinNum ); // What: Latest Value Number. Why: Same reasoning as sooValNum, for the far end. How: This converts easMinNum into a day count.
 
 												const rowSumStr = iteCurObj.vacation // What: Row Summary String. Why: The closed row's own summary line depends entirely on whether the item is on vacation, then on the picker's own mode. How: This picks "Inactive", an ease-band range, a weight, or "Equal chance".
 													? 'Inactive'                                                                                 // What: Vacation Summary Branch. Why: An item on vacation just says so. How: This returns the literal "Inactive".

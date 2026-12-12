@@ -25,6 +25,7 @@ import { redMotFun    } from '../../utils/motion.ts';               // What: Red
 import { RowAddCom    } from './section-parts.tsx';                 // What: Row Add Component. Why: Every list opens with the same add row. How: This is rendered above the list.
 import { RowHeaCom    } from './section-parts.tsx';                 // What: Row Header Component. Why: Each list row's header swaps between a live name input and a toggle button, shared by every Data tab list. How: This is rendered once per row.
 import { SED_NAM_OBJ  } from '../../state/seed.ts';                 // What: Seed Namespace Object. Why: Each conditional mode's own label comes from this shared catalog. How: This is read (MOD_DEF_OBJ) in ConManCom for each row's type label.
+import { SOR_COM_OBJ  } from './list-sorting.ts';                   // What: Sort Common Object. Why: The shared name, type, and active sort options are declared once. How: This is spread into the sort option list.
 import { sorEntFun    } from './list-sorting.ts';                   // What: Sort Entries Function. Why: The conditional list shares the app's own sort-key vocabulary. How: This is called once per comparison inside ConManCom's own sort.
 import { SorSelCom    } from './sort-select.tsx';                   // What: Sort Select Component. Why: The conditional list needs the same sort control every other list uses. How: This is rendered in ConManCom's body with CIS_OPT_ARR as its options.
 import { useFocHanFun } from '../../ui/focus-handoff.ts';           // What: Use Focus Handoff Function. Why: A row's collapse button must hand focus on when it closes the row. How: This is called once inside ConManCom.
@@ -106,18 +107,17 @@ import type { StaAppTyp } from '../../core/data-model.ts'; // What: State App Ty
 const CIS_OPT_ARR = [ // What: Conditional-Item-Sort Options Array. Why: ConManCom's own conditional list needs one sort entry per key a conditional actually supports. How: This is passed as SorSelCom's own options prop in ConManCom's own sort bar.
 
 
-	{ keyStr : 'name-asc',    labStr : 'Name (A–Z)'          }, // What: Name Ascending Option. Why: This is the conditional list's own default sort. How: This orders conditionals by name, A to Z.
-	{ keyStr : 'name-desc',   labStr : 'Name (Z–A)'          }, // What: Name Descending Option. Why: This is the reverse of the default sort. How: This orders conditionals by name, Z to A.
-	{ keyStr : 'type-asc',    labStr : 'Type (A–Z)'          }, // What: Type Ascending Option. Why: Type is each conditional's own mode label. How: This orders conditionals by that label, A to Z.
-	{ keyStr : 'type-desc',   labStr : 'Type (Z–A)'          }, // What: Type Descending Option. Why: This is the reverse of the type sort. How: This orders conditionals by mode label, Z to A.
-	{ keyStr : 'odds-asc',    labStr : 'Odds (Low to High)'  }, // What: Odds Ascending Option. Why: Weighted and dynamic conditionals expose their real trigger likelihood as Odds. How: This orders them from lowest odds to highest, other modes last.
-	{ keyStr : 'odds-desc',   labStr : 'Odds (High to Low)'  }, // What: Odds Descending Option. Why: This is the reverse of the odds sort. How: This orders them from highest odds to lowest, other modes still last.
-	{ keyStr : 'boost-asc',   labStr : 'Boost (Low to High)' }, // What: Boost Ascending Option. Why: Only a dynamic conditional has a meaningful boost value. How: This orders dynamic conditionals from lowest boost to highest, other modes last.
-	{ keyStr : 'boost-desc',  labStr : 'Boost (High to Low)' }, // What: Boost Descending Option. Why: This is the reverse of the boost sort. How: This orders dynamic conditionals from highest boost to lowest, other modes still last.
-	{ keyStr : 'range-asc',   labStr : 'Range (Low to High)' }, // What: Range Ascending Option. Why: Only an ease-up or ease-down conditional has a meaningful soonest/shortest band. How: This orders ease conditionals from shortest range to longest, other modes last.
-	{ keyStr : 'range-desc',  labStr : 'Range (High to Low)' }, // What: Range Descending Option. Why: This is the reverse of the range sort. How: This orders ease conditionals from longest range to shortest, other modes still last.
-	{ keyStr : 'active-asc',  labStr : 'Active to Inactive'  }, // What: Active Ascending Option. Why: Every conditional has its own active/inactive state. How: This lists active conditionals before inactive ones.
-	{ keyStr : 'active-desc', labStr : 'Inactive to Active'  }  // What: Active Descending Option. Why: This is the reverse of the active sort. How: This lists inactive conditionals before active ones.
+	...SOR_COM_OBJ.namArr, // What: Name Options Spread. Why: Name is the conditional list's own default sort. How: This spreads in the shared name pair.
+	...SOR_COM_OBJ.typArr, // What: Type Options Spread. Why: Type is each conditional's own mode label. How: This spreads in the shared type pair.
+
+	{ keyStr : 'odds-asc',   labStr : 'Odds (Low to High)'  }, // What: Odds Ascending Option. Why: Weighted and dynamic conditionals expose their real trigger likelihood as Odds. How: This orders them from lowest odds to highest, other modes last.
+	{ keyStr : 'odds-desc',  labStr : 'Odds (High to Low)'  }, // What: Odds Descending Option. Why: This is the reverse of the odds sort. How: This orders them from highest odds to lowest, other modes still last.
+	{ keyStr : 'boost-asc',  labStr : 'Boost (Low to High)' }, // What: Boost Ascending Option. Why: Only a dynamic conditional has a meaningful boost value. How: This orders dynamic conditionals from lowest boost to highest, other modes last.
+	{ keyStr : 'boost-desc', labStr : 'Boost (High to Low)' }, // What: Boost Descending Option. Why: This is the reverse of the boost sort. How: This orders dynamic conditionals from highest boost to lowest, other modes still last.
+	{ keyStr : 'range-asc',  labStr : 'Range (Low to High)' }, // What: Range Ascending Option. Why: Only an ease-up or ease-down conditional has a meaningful soonest/shortest band. How: This orders ease conditionals from shortest range to longest, other modes last.
+	{ keyStr : 'range-desc', labStr : 'Range (High to Low)' }, // What: Range Descending Option. Why: This is the reverse of the range sort. How: This orders ease conditionals from longest range to shortest, other modes still last.
+
+	...SOR_COM_OBJ.actArr  // What: Active Options Spread. Why: Every conditional has its own active or inactive state. How: This spreads in the shared active pair.
 
 
 ];

@@ -6,11 +6,13 @@
  *
  * @summary
  * The Data tab's shared list-sorting helpers: one comparator that sorts rows
- * by a shared vocabulary of keys, and a helper that keeps the row being
- * edited from jumping around a live sort.
+ * by a shared vocabulary of keys, a helper that keeps the row being edited
+ * from jumping around a live sort, and the sort menu options every list
+ * offers.
  *
  * Sections:
  *  - Types
+ *  - Constants
  *  - Helpers
  *  - Exports
  *
@@ -25,6 +27,72 @@
 type SorRowTyp = { actBoo? : boolean | null, booNum? : number | null, couNum? : number | null, datNum? : number | null, groStr? : string | null, namStr : string, oddNum? : number | null, ranNum? : number | null, typStr? : string | null }; // What: Sort Row Type. Why: One comparator sorts rows that each carry different fields. How: This is any row with a name, its other fields read by whichever sort key applies.
 
 // #endregion Types
+
+
+
+// #region Constants
+
+// #region SOR_COM_OBJ
+
+/**
+ * SOR_COM_OBJ = Sort Common Object
+ *
+ * @summary
+ * The sort menu options that more than one Data tab list offers, each pair
+ * the ascending and descending entry of one sort key, so a list spreads in
+ * the pairs it supports at the place its menu shows them. Every entry is
+ * { keyStr, labStr }: the sort key sorEntFun reads and the label the select
+ * shows, and the rows carry no comments of their own.
+ *
+ * - `actArr` (Array): Active Array, the pair that lists active rows before
+ *   inactive ones and the reverse.
+ *
+ * - `namArr` (Array): Name Array, the pair that orders rows by name, A to Z
+ *   and Z to A.
+ *
+ * - `typArr` (Array): Type Array, the pair that orders rows by their type
+ *   label, A to Z and Z to A.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+*/
+
+const SOR_COM_OBJ = { // What: Sort Common Object. Why: The section, conditional, reminder, and picker item lists share these menu options. How: This holds each shared pair under its field name.
+
+
+	actArr : [ // What: Active Array. Why: Active is shared by the section, conditional, and picker item lists. How: This holds the ascending and descending entries.
+
+
+		{ keyStr : 'active-asc',  labStr : 'Active to Inactive' }, // What: Active Ascending Option. Why: This is the forward direction of the key. How: This lists active rows before inactive ones.
+		{ keyStr : 'active-desc', labStr : 'Inactive to Active' }  // What: Active Descending Option. Why: This is the reverse of the forward direction. How: This lists inactive rows before active ones.
+
+
+	],
+
+	namArr : [ // What: Name Array. Why: Name is shared by every list. How: This holds the ascending and descending entries.
+
+
+		{ keyStr : 'name-asc',  labStr : 'Name (A–Z)' }, // What: Name Ascending Option. Why: This is the forward direction of the key. How: This orders rows by name, A to Z.
+		{ keyStr : 'name-desc', labStr : 'Name (Z–A)' }  // What: Name Descending Option. Why: This is the reverse of the forward direction. How: This orders rows by name, Z to A.
+
+
+	],
+
+	typArr : [ // What: Type Array. Why: Type is shared by the section, conditional, and reminder lists. How: This holds the ascending and descending entries.
+
+
+		{ keyStr : 'type-asc',  labStr : 'Type (A–Z)' }, // What: Type Ascending Option. Why: This is the forward direction of the key. How: This orders rows by type label, A to Z.
+		{ keyStr : 'type-desc', labStr : 'Type (Z–A)' }  // What: Type Descending Option. Why: This is the reverse of the forward direction. How: This orders rows by type label, Z to A.
+
+
+	]
+
+
+};
+
+// #endregion SOR_COM_OBJ
+
+// #endregion Constants
 
 
 
@@ -159,7 +227,6 @@ function freEdiFun< T extends { id : string } > ( sorLisArr : T[], opeIdeStr : s
  * @returns A standard Array.prototype.sort comparator result: negative when
  *          rowOneObj sorts first, positive when rowTwoObj sorts first, 0 on a
  *          genuine tie.
- * @see {@link notAvaNum}
  *
  * @example
  * ```ts
@@ -409,7 +476,7 @@ function sorEntFun ( rowOneObj : SorRowTyp, rowTwoObj : SorRowTyp, sorKeyStr : s
 
 // #region Exports
 
-export { freEdiFun, sorEntFun, type SorRowTyp }; // What: Named Exports. Why: These are the list sorting helpers and the sort row's type. How: This exports sorEntFun, freEdiFun, and the sort row type by name.
+export { freEdiFun, SOR_COM_OBJ, sorEntFun, type SorRowTyp }; // What: Named Exports. Why: These are the list sorting helpers, the shared sort options, and the sort row's type. How: This exports sorEntFun, freEdiFun, SOR_COM_OBJ, and the sort row type by name.
 
 // #endregion Exports
 

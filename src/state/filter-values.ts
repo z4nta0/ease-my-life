@@ -19,7 +19,9 @@ import type { PicRcdTyp } from '../core/data-model.ts'; // What: Picker Record T
  * @summary
  * The distinct groups and modes a list of pickers actually uses, which the
  * Group and Type filter rows of the Data, Pickers, and Stats tabs offer as
- * pills and the picker form offers as chips. A hidden picker adds neither.
+ * pills and the picker form offers as chips, and how many of those pickers
+ * are visible, which the "All" pill of those rows counts. A hidden picker adds
+ * to none of them.
  *
  * Sections:
  *  - Helpers
@@ -130,13 +132,42 @@ const exiModFun = ( picLisArr : PicRcdTyp[] ) : ModNamTyp[] => { // What: Existi
 
 // #endregion exiModFun
 
+
+
+// #region visCouFun
+
+/**
+ * visCouFun = Visible Count Function
+ *
+ * @summary
+ * Counts the pickers that aren't hidden, which is the total the "All" pill of
+ * a Group or Type filter row shows.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param picLisArr - Picker List Array: The pickers to count, hidden ones
+ *                    included.
+ *
+ * @returns How many of picLisArr's pickers aren't hidden.
+ *
+ * @example
+ * ```ts
+ * visCouFun(picLisArr) // => 4
+ * ```
+ *
+*/
+
+const visCouFun = ( picLisArr : PicRcdTyp[] ) : number => picLisArr.filter( ( picCurObj ) => !picCurObj.hidden ).length; // What: Visible Count Function. Why: Every Group and Type filter row's "All" pill needs the same total of visible pickers. How: This keeps the pickers whose hidden flag is unset and returns how many remain.
+
+// #endregion visCouFun
+
 // #endregion Helpers
 
 
 
 // #region Exports
 
-export { exiGroFun, exiModFun }; // What: Named Exports. Why: The filter rows and the picker form read these shared collectors. How: This exports each by name.
+export { exiGroFun, exiModFun, visCouFun }; // What: Named Exports. Why: The filter rows and the picker form read these shared collectors and the visible count. How: This exports each by name.
 
 // #endregion Exports
 

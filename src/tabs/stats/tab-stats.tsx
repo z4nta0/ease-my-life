@@ -12,6 +12,7 @@ import { CAD_NAM_OBJ  } from '../../core/cadence.ts';         // What: Cadence N
 import { CarSurCom    } from '../../ui/card-surface.tsx';     // What: Card Surface Component. Why: Every stat card on this page shares the same rounded container chrome. How: This wraps each headline/breakdown/heatmap block rendered below.
 import { CON_NAM_OBJ  } from '../../core/conditionals.ts';    // What: Conditionals Namespace Object. Why: A conditional's own target falls back to the shared default odds. How: This reads CON_NAM_OBJ.DEF_ODD_NUM.
 import { DAY_MIL_NUM  } from '../../utils/date.ts';           // What: Day Milliseconds Number. Why: Day counts and day horizons here are worked out from millisecond timestamps. How: This is the length in milliseconds a difference of two local-midnight timestamps is divided by, or a day offset is multiplied by.
+import { dayGapFun    } from '../../utils/date.ts';           // What: Day Gap Function. Why: The days between two dates are measured the same way everywhere. How: This is called with the later date and the earlier one, and its result is rounded where whole days are needed.
 import { exiGroFun    } from '../../state/filter-values.ts';  // What: Existing Group Function. Why: The group filter pills and chips need the groups in use. How: This is called inside a memo.
 import { exiModFun    } from '../../state/filter-values.ts';  // What: Existing Mode Function. Why: The Type filter pills need the modes in use. How: This is called inside a memo.
 import { FilRaiCom    } from '../../ui/filter-rail.tsx';      // What: Filter Rail Component. Why: The Group and Type filter rows share one labeled pill rail. How: This is rendered once for each of those rows, fed its own entries and actions.
@@ -31,6 +32,7 @@ import { TAS_NAM_OBJ  } from '../../core/tasks.ts';           // What: Tasks Nam
 import { unhHisFun    } from '../../state/sample-history.ts'; // What: Unhide History Function. Why: Help mode borrows the real hidden sample pickers so the heatmap and breakdown have genuine history to show. How: This is called whenever helModBoo turns true, as long as the page tour doesn't already own the same samples.
 import { useEdgFadFun } from '../../ui/edge-fade.ts';         // What: Use Edge Fade Function. Why: Every scrolling rail row needs its fades wired and torn down with the component. How: This is called once, with the rail refs and the values that change what overflows.
 import { useEmlTouFun } from '../../state/tour-bus.ts';       // What: Use Ease-My-Life Tour Function. Why: The Welcome Tour needs to reserve top space above this page's content when its own coach card doesn't fit. How: This is called once to read the shared tour event bus's resTopNum field.
+import { visCouFun    } from '../../state/filter-values.ts';  // What: Visible Count Function. Why: The "All" pill of a Group or Type filter row needs the total of visible pickers. How: This is called with the full picker list.
 
 
 import type { ActStoTyp } from '../../state/store.ts';     // What: Action Store Type. Why: The Stats tab changes its saved filters through the store's actions. How: This types TtcProTyp's actStoObj.
@@ -1406,7 +1408,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 				let gapSumNum = 0; // What: Gap Sum Number. Why: The running total of day-gaps needs an accumulator before the loop below can average it. How: This starts at zero and is added to by every consecutive pair.
 
 
-				for ( let indCurNum = 1; indCurNum < sorDatArr.length; indCurNum++ ) gapSumNum += ( new Date( sorDatArr[ indCurNum ] ).getTime() - new Date( sorDatArr[ indCurNum - 1 ] ).getTime() ) / DAY_MIL_NUM; // What: Gap Accumulation Loop. Why: Every consecutive pair of fire dates contributes one day-gap to the running average. How: This divides the millisecond difference between two Dates by a day's own millisecond count and adds it to gapSumNum.
+				for ( let indCurNum = 1; indCurNum < sorDatArr.length; indCurNum++ ) gapSumNum += dayGapFun( new Date( sorDatArr[ indCurNum ] ), new Date( sorDatArr[ indCurNum - 1 ] ) ); // What: Gap Accumulation Loop. Why: Every consecutive pair of fire dates contributes one day-gap to the running average. How: This adds the unrounded days between the two dates to gapSumNum.
 
 
 
@@ -2288,8 +2290,8 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 				for ( let indCurNum = 1; indCurNum < sorDatArr.length; indCurNum++ ) { // What: Consecutive Gap Loop. Why: Every consecutive pair of pick dates contributes one gap in each unit. How: This adds the eligible-index difference and the calendar-day difference for each pair.
 
 
-					eliSumNum += ( eliIndMap.get( sorDatArr[ indCurNum ] ) ?? 0 ) - ( eliIndMap.get( sorDatArr[ indCurNum - 1 ] ) ?? 0 );                      // What: Eligible Gap Add. Why: This is the actual eligible-day distance between one pick and the next. How: This subtracts the earlier date's own eligible index from the later one's.
-					calSumNum += Math.round( ( new Date( sorDatArr[ indCurNum ] ).getTime() - new Date( sorDatArr[ indCurNum - 1 ] ).getTime() ) / DAY_MIL_NUM ); // What: Calendar Gap Add. Why: This is the actual wall-clock day distance between one pick and the next. How: This divides the millisecond difference by a day's own millisecond count.
+					eliSumNum += ( eliIndMap.get( sorDatArr[ indCurNum ] ) ?? 0 ) - ( eliIndMap.get( sorDatArr[ indCurNum - 1 ] ) ?? 0 ); // What: Eligible Gap Add. Why: This is the actual eligible-day distance between one pick and the next. How: This subtracts the earlier date's own eligible index from the later one's.
+					calSumNum += Math.round( dayGapFun( new Date( sorDatArr[ indCurNum ] ), new Date( sorDatArr[ indCurNum - 1 ] ) ) );   // What: Calendar Gap Add. Why: This is the actual wall-clock day distance between one pick and the next. How: This adds the rounded days between the two dates.
 
 
 				}
@@ -2370,8 +2372,8 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 			if ( dayInfMap.get( sorDatArr[ endIndNum ] ).depBoo ) { // What: Completed Cycle Check. Why: Only a run that actually ended in depletion (not an abandoned re-roll/inactive/manual switch) counts toward this average. How: This checks the run's own final date for its depletedEnd flag.
 
 
-				const runCouNum = endIndNum - staIndNum + 1;                                                                                                    // What: Run Count Number. Why: The eligible-unit average needs the run's own length in picks. How: This is the inclusive distance between the run's start and end indices.
-				const calDayNum = Math.round( ( new Date( sorDatArr[ endIndNum ] ).getTime() - new Date( sorDatArr[ staIndNum ] ).getTime() ) / DAY_MIL_NUM ) + 1; // What: Calendar Day Number. Why: The calendar-unit average needs the run's own wall-clock span, inclusive of both endpoints. How: This divides the millisecond difference by a day's own millisecond count, then adds 1 to make it inclusive.
+				const runCouNum = endIndNum - staIndNum + 1;                                                                             // What: Run Count Number. Why: The eligible-unit average needs the run's own length in picks. How: This is the inclusive distance between the run's start and end indices.
+				const calDayNum = Math.round( dayGapFun( new Date( sorDatArr[ endIndNum ] ), new Date( sorDatArr[ staIndNum ] ) ) ) + 1; // What: Calendar Day Number. Why: The calendar-unit average needs the run's own wall-clock span, inclusive of both endpoints. How: This rounds the days between the two dates, then adds 1 to make it inclusive.
 
 
 				if ( !iteStkMap.has( runIteStr ) ) iteStkMap.set( runIteStr, [] ); // What: Lazy Array Guard. Why: An item's own streak array must exist before a completed streak can be pushed onto it. How: This seeds an empty array the first time this item's ID completes a streak.
@@ -2502,7 +2504,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 			const freEntObj = freGapMap.get( iteCurObj.id ) || { calNum : null, couNum : 0, eliNum : null };                                                  // What: Frequency Entry Object. Why: An item with no frequency data at all still needs a null-filled entry to read from. How: This looks iteCurObj's own ID up in freGapMap, falling back to nulls.
 			const aveGapNum = freModStr === 'calendar' ? freEntObj.calNum : freEntObj.eliNum;                                                                 // What: Average Gap Number. Why: The row's own displayed gap depends on which unit mode is currently active. How: This picks whichever of freEntObj's two fields matches freModStr.
 			const lasDatStr = lasPicMap.get( iteCurObj.id ) || null;                                                                                          // What: Last Date String. Why: The row needs this item's own most recent pick date, or null if it's never been picked. How: This looks iteCurObj's own ID up in lasPicMap.
-			const lasCalNum = lasDatStr ? Math.round( ( new Date( todIsoStr ).getTime() - new Date( lasDatStr ).getTime() ) / DAY_MIL_NUM ) : null;              // What: Last Calendar Number. Why: The calendar-mode "days ago" reading needs a literal wall-clock day count. How: This divides the millisecond difference between today and lasDatStr by a day's own millisecond count. // Calendar days ago vs. eligible days ago; eligible excludes days the picker itself didn't run and days this item was inactive.
+			const lasCalNum = lasDatStr ? Math.round( dayGapFun( new Date( todIsoStr ), new Date( lasDatStr ) ) ) : null;                                     // What: Last Calendar Number. Why: The calendar-mode "days ago" reading needs a literal wall-clock day count. How: This rounds the days between today and lasDatStr. // Calendar days ago vs. eligible days ago; eligible excludes days the picker itself didn't run and days this item was inactive.
 			const eliDatArr = actDatArr.filter( ( dayIsoStr ) => !vacCheObj.inaDayFun( iteCurObj.id, dayIsoStr ) );                                           // What: Eligible Date Array. Why: The eligible-mode reading needs this item's own subset of run days, excluding its inactive stretches. How: This filters actDatArr down to days vacCheObj.inaDayFun reports as active for this item.
 			const eliIndNum = eliDatArr.indexOf( lasDatStr );                                                                                                 // What: Eligible Index Number. Why: The eligible-mode reading needs to know this pick's own position among eligible days. How: This finds lasDatStr's own position in eliDatArr, or -1 if it isn't present at all.
 			const lasEliNum = ( lasDatStr != null && eliIndNum >= 0 ) ? ( eliDatArr.length - 1 - eliIndNum ) : null;                                          // What: Last Eligible Number. Why: The eligible-mode reading needs "how many eligible days ago", not the raw index. How: This subtracts the pick's own position from the last eligible index.
@@ -3118,7 +3120,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 							data-element-name-hook='groFilDiv'
 
-							allCouNum={ picLisArr.filter( ( picCurObj ) => !picCurObj.hidden ).length } // What: All Count Number. Why: The "All" pill needs its own total picker count. How: This counts every non-hidden picker regardless of group.
+							allCouNum={ visCouFun( picLisArr ) } // What: All Count Number. Why: The "All" pill needs its own total picker count. How: This counts every non-hidden picker regardless of group through visCouFun.
 							allSelBoo={ staGroStr === 'all' }
 							entIteArr={ groEntFun( exiGroArr, staGroStr, picLisArr, setStaGroStr ) } // What: Group Entry Array. Why: Every distinct group needs its own selectable pill. How: This builds one entry per exiGroArr group through the shared groEntFun, counting and selecting against this tab's own group filter.
 							labTexStr='Group'
@@ -3150,7 +3152,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 							data-element-name-hook='typFilDiv'
 
-							allCouNum={ picLisArr.filter( ( picCurObj ) => !picCurObj.hidden ).length } // What: All Count Number. Why: The "All" pill needs its own total picker count. How: This counts every non-hidden picker regardless of mode.
+							allCouNum={ visCouFun( picLisArr ) } // What: All Count Number. Why: The "All" pill needs its own total picker count. How: This counts every non-hidden picker regardless of mode through visCouFun.
 							allSelBoo={ typFilStr === 'all' }
 							entIteArr={ [ // What: Type Pill Entry Array. Why: The Type row's own pills combine every real mode with the Conditionals/Reminders sentinels. How: This spreads all three sources into one array, sorted below. // Conditionals/Reminders sort in alphabetically alongside the real modes, rather than being pinned, so they're easy to find now that both this rail and the Show rail below sort that way. typFilStr doubles as their own scope value ('conditionals' / 'reminders', not a real picker mode) so the Show row below can narrow to just that one card instead of the full "All" list, visPicArr's own mode match naturally excludes every real picker under either value, same as any other empty mode.
 

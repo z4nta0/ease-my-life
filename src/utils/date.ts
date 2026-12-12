@@ -180,6 +180,39 @@ const dayAgoFun = ( dayAgoNum : number ) : Date => { // What: Day Ago Function. 
 
 
 
+// #region dayGapFun
+
+/**
+ * dayGapFun = Day Gap Function
+ *
+ * @summary
+ * The number of days from one Date to another, as the difference of their
+ * timestamps divided by the length of a day. It isn't rounded, so a caller
+ * that wants whole days rounds the result itself, which is what a pair of
+ * local-midnight dates needs when a daylight saving change makes a day 23 or
+ * 25 hours long.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param latDatObj - Later Date Object: The date the gap runs to.
+ * @param earDatObj - Earlier Date Object: The date the gap runs from.
+ *
+ * @returns The days from earDatObj to latDatObj, negative when latDatObj
+ *          comes first.
+ *
+ * @example
+ * ```ts
+ * dayGapFun(latDatObj, earDatObj) // => 2
+ * ```
+ *
+*/
+
+const dayGapFun = ( latDatObj : Date, earDatObj : Date ) : number => ( latDatObj.getTime() - earDatObj.getTime() ) / DAY_MIL_NUM; // What: Day Gap Function. Why: Several sites measure the days between two dates the same way. How: This divides the difference of the two timestamps by DAY_MIL_NUM.
+
+// #endregion dayGapFun
+
+
+
 // #region nexDatFun
 
 /**
@@ -504,7 +537,7 @@ const wkdDayFun = ( cheDatObj : Date ) : boolean => cheDatObj.getDay() === 0 || 
 
 // #region Exports
 
-export { DAY_ABB_ARR, DAY_FUL_ARR, DAY_MIL_NUM, dayAgoFun, dimCouFun, forDatFun, forLonFun, forTimFun, isoDayFun, midDatFun, MON_ABB_ARR, MON_FUL_ARR, nexDatFun, nwmDayFun, ordSufFun, parDatFun, wkdDayFun }; // What: Named Exports. Why: These constants and helpers are the module's public date API. How: This exports the constants and public helpers above by name.
+export { DAY_ABB_ARR, DAY_FUL_ARR, DAY_MIL_NUM, dayAgoFun, dayGapFun, dimCouFun, forDatFun, forLonFun, forTimFun, isoDayFun, midDatFun, MON_ABB_ARR, MON_FUL_ARR, nexDatFun, nwmDayFun, ordSufFun, parDatFun, wkdDayFun }; // What: Named Exports. Why: These constants and helpers are the module's public date API. How: This exports the constants and public helpers above by name.
 
 // #endregion Exports
 
