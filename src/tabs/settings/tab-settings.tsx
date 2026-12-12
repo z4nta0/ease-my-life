@@ -341,6 +341,111 @@ function LegRowCom ( { butRefFun, className, 'data-element-name-hook' : hooNamSt
 
 
 
+type SkcProTyp = { className : string, 'data-element-name-hook' : string, groNamStr : string, hedStr : string, intStr : string, motNotEle : React.ReactNode, onChange : ( optValStr : string ) => void, onPreStyFun : ( optValStr : string ) => void, preEle : React.JSX.Element, radOptArr : { hinStr : string, labStr : string, valStr : string }[], value : string }; // What: Style-Picker-Component Props Type. Why: The celebration and picker-animation subsections differ only in their copy, options, saved value, and preview. How: This types StyPicCom's props.
+
+// #region StyPicCom
+
+/**
+ * StyPicCom = Style Picker Component
+ *
+ * @summary
+ * Renders one animation style subsection of the Appearance section: its
+ * heading and intro, the reduced-motion note, and a card holding the style
+ * radios beside a live preview. The completion celebration and the picker
+ * animation both draw through it, each handing in its own options, saved
+ * value, handlers, and preview.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param props.className              - Class Name: The subsection's own
+ *                                       class, named for its hook.
+ * @param props.data-element-name-hook - Data Element Name Hook: The
+ *                                       subsection's own identity hook,
+ *                                       forwarded onto it.
+ * @param props.groNamStr              - Group Name String: The radio group's
+ *                                       own name.
+ * @param props.hedStr                 - Heading String: The subsection's
+ *                                       heading, also the radio group's label.
+ * @param props.intStr                 - Intro String: The short line under
+ *                                       the heading.
+ * @param props.motNotEle              - Motion Note Element: The
+ *                                       reduced-motion note, or null.
+ * @param props.onChange               - On Change: Saves the newly chosen
+ *                                       style.
+ * @param props.onPreStyFun            - On Preview Style Function: Plays a
+ *                                       preview of an option's style.
+ * @param props.preEle                 - Preview Element: The live preview
+ *                                       drawn beneath the radios.
+ * @param props.radOptArr              - Radio Option Array: One { valStr,
+ *                                       labStr, hinStr } entry per style.
+ * @param props.value                  - Value: The currently chosen style.
+ *
+ * @returns The style picker subsection.
+ *
+ * @example
+ * ```tsx
+ * StyPicCom({ className, groNamStr, hedStr, ... }) // => <StyPicCom />
+ * ```
+ *
+*/
+
+function StyPicCom ( { className, 'data-element-name-hook' : hooNamStr, groNamStr, hedStr, intStr, motNotEle, onChange, onPreStyFun, preEle, radOptArr, value } : SkcProTyp ) : React.JSX.Element {
+
+
+	return (
+
+
+		<div
+			className={ className }
+
+			data-element-name-hook={ hooNamStr }
+		>{ /* What: Style Picker Div Element. Why: Each animation style picker needs its own labeled subsection. How: This wraps its own heading, intro copy, reduced-motion note, and the style picker plus preview card. Its data-element-name-hook is read by the tours, help mode, and the test suites. */ }
+
+
+			<div className={ cssModObj.subHeaDiv }>{ hedStr }</div>{ /* What: Subsection Header Div Element. Why: This subsection names itself with the shared subsection heading style. How: This renders hedStr. */ }
+
+			<p className={ cssModObj.secSubPar }>{ intStr }</p>{ /* What: Section Sub Paragraph Element. Why: This subsection needs its own short intro line beneath its heading. How: This renders intStr. */ }
+
+			{ motNotEle }{ /* What: Reduced Motion Note Element. Why: A user who prefers reduced motion needs to know this animation won't play on its own, only on demand here. How: This renders the note handed in as motNotEle, or nothing. */ }
+
+
+
+			<CarSurCom
+				className={ cssModObj.styCarDiv }
+
+				isaPadBoo={ false }
+			>{ /* What: Card Surface Component. Why: The style picker and its live preview stage need a shared, unpadded bordered container. How: This wraps StyRadCom and the preview element together. */ }
+
+
+				<StyRadCom
+					groLabStr={ hedStr }
+					groNamStr={ groNamStr }
+					onChange={ onChange }
+					onPreStyFun={ onPreStyFun }
+					radOptArr={ radOptArr }
+					value={ value }
+				/>{ /* What: Style Radio Component. Why: This is the actual style picker. How: This lists radOptArr's options, saving through onChange and previewing through onPreStyFun. */ }
+
+
+
+				{ preEle }{ /* What: Preview Element. Why: The user should be able to actually watch each style before committing to it. How: This renders the preview element handed in as preEle. */ }
+
+
+			</CarSurCom>
+
+
+		</div>
+
+
+	);
+
+
+}
+
+// #endregion StyPicCom
+
+
+
 type TecProTyp = { accSynObj : AccSynTyp, actStoObj : ActStoTyp, onNavHomFun? : () => void, onNavTabFun? : ( tabIdeStr : string ) => void, staAppObj : StaAppTyp }; // What: Tab-Settings-Component Props Type. Why: The Settings tab reads and changes the whole app state and can navigate to other tabs. How: This types TabSetCom's props, named Tec since Tsc already belongs to TheSecCom.
 
 // #region TabSetCom
@@ -1197,121 +1302,83 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 
-						<div
+						<StyPicCom
 							className={ cssModObj.celStyDiv }
 
 							data-element-name-hook='celStyDiv'
-						>{ /* What: Celebration Style Div Element. Why: The completion-celebration style picker needs its own labeled subsection. How: This wraps its own heading, intro copy, reduced-motion note, and the style picker plus preview CarSurCom. Its data-element-name-hook is read by the tours, help mode, and the test suites. */ }
 
-
-							<div className={ cssModObj.subHeaDiv }>Completion celebration</div>{ /* What: Subsection Header Div Element. Why: This subsection names itself with the shared subsection heading style. How: This renders the fixed text "Completion celebration". */ }
-
-							<p className={ cssModObj.secSubPar }>Pick which animation will play when all tasks are marked as completed inside of the Today page.</p>{ /* What: Section Sub Paragraph Element. Why: This subsection needs its own short intro line beneath its heading. How: This renders the fixed intro copy for the celebration picker. */ }
-
-							{ motNotFun( 'celebrations' ) }{ /* What: Reduced Motion Note Call. Why: A user who prefers reduced motion needs to know this animation won't play on its own, only on demand here. How: This renders motNotFun's own note, naming "celebrations", or nothing while redMotBoo is false. */ }
-
-
-
-							<CarSurCom
-								className={ cssModObj.styCarDiv }
-
-								isaPadBoo={ false }
-							>{ /* What: Card Surface Component. Why: The style picker and its live preview stage need a shared, unpadded bordered container. How: This wraps StyRadCom and CelPreCom together. */ }
-
-
-								<StyRadCom
-									groLabStr='Completion celebration'
-									groNamStr='completionStyle'
-									radOptArr={ [ // What: Celebration Option Array. Why: The celebration picker needs one row per supported completion style. How: Each entry follows StyRadCom's own { valStr, labStr, hinStr } option shape.
-
-
-										{ hinStr : 'A burst of accent-colored confetti drifts out across your cards.', labStr : 'Confetti', valStr : 'confetti' }, // What: Confetti Option Object. Why: This is the default celebration style. How: This names and describes the confetti burst.
-										{ hinStr : 'The progress ring ripples, and each card exhales in turn.',        labStr : 'Ripple',   valStr : 'ripple'   }, // What: Ripple Option Object. Why: This is a quieter alternative to confetti. How: This names and describes the ring ripple.
-										{ hinStr : 'Soft accent-colored sparkles twinkle briefly across your cards.',  labStr : 'Sparkle',  valStr : 'sparkle'  }  // What: Sparkle Option Object. Why: This is a softer alternative to confetti. How: This names and describes the sparkle twinkle.
-
-
-									] }
-									value={ ( staAppObj.appearance && staAppObj.appearance.completionStyle ) || 'confetti' } // What: Celebration Style Value. Why: The radios need a style chosen even when none is saved. How: This reads the saved completionStyle, or 'confetti' when appearance or the style is missing.
-
-									onChange={ actStoObj.setCelFun }
-									onPreStyFun={ plaCelFun }
-								/>{ /* What: Style Radio Component. Why: This is the actual celebration-style picker. How: This is bound to the persisted completionStyle, saving via actStoObj.setCelFun and previewing via plaCelFun. */ }
-
+							groNamStr='completionStyle'
+							hedStr='Completion celebration'
+							intStr='Pick which animation will play when all tasks are marked as completed inside of the Today page.'
+							motNotEle={ motNotFun( 'celebrations' ) } // What: Reduced Motion Note. Why: A user who prefers reduced motion needs to know this animation won't play on its own, only on demand here. How: This is motNotFun's own note naming "celebrations", or null while redMotBoo is false.
+							preEle={ ( // What: Celebration Preview Element. Why: The user should be able to watch each celebration style before committing to it. How: This is the preview that plays celStyStr, replaying every time celTokNum bumps.
 
 
 								<CelPreCom
 									repTokNum={ celTokNum }
 									styKeyStr={ celStyStr }
-								/>{ /* What: Celebration Preview Component. Why: The user should be able to actually watch each celebration style before committing to it. How: This plays celStyStr, replaying every time celTokNum bumps. */ }
+								/> // What: Celebration Preview Component. Why: This is the actual preview stage. How: This plays celStyStr, replaying every time celTokNum bumps.
 
 
-							</CarSurCom>
+							) }
+							radOptArr={ [ // What: Celebration Option Array. Why: The celebration picker needs one row per supported completion style. How: Each entry follows StyRadCom's own { valStr, labStr, hinStr } option shape.
 
 
-						</div>
+								{ hinStr : 'A burst of accent-colored confetti drifts out across your cards.', labStr : 'Confetti', valStr : 'confetti' }, // What: Confetti Option Object. Why: This is the default celebration style. How: This names and describes the confetti burst.
+								{ hinStr : 'The progress ring ripples, and each card exhales in turn.',        labStr : 'Ripple',   valStr : 'ripple'   }, // What: Ripple Option Object. Why: This is a quieter alternative to confetti. How: This names and describes the ring ripple.
+								{ hinStr : 'Soft accent-colored sparkles twinkle briefly across your cards.',  labStr : 'Sparkle',  valStr : 'sparkle'  }  // What: Sparkle Option Object. Why: This is a softer alternative to confetti. How: This names and describes the sparkle twinkle.
+
+
+							] }
+							value={ ( staAppObj.appearance && staAppObj.appearance.completionStyle ) || 'confetti' } // What: Celebration Style Value. Why: The radios need a style chosen even when none is saved. How: This reads the saved completionStyle, or 'confetti' when appearance or the style is missing.
+
+							onChange={ actStoObj.setCelFun }
+							onPreStyFun={ plaCelFun }
+						/>{ /* What: Style Picker Component. Why: The completion-celebration style picker needs its own labeled subsection. How: This renders the heading, intro copy, reduced-motion note, and the style picker with its preview, bound to the persisted completionStyle. Its data-element-name-hook is read by the tours, help mode, and the test suites. */ }
 
 
 
-						<div
+						<StyPicCom
 							className={ cssModObj.picAniDiv }
 
 							data-element-name-hook='picAniDiv'
-						>{ /* What: Pick Animation Div Element. Why: The picker-animation style picker needs its own labeled subsection. How: This wraps its own heading, intro copy, reduced-motion note, and the style picker plus preview CarSurCom. Its data-element-name-hook is read by the tours, help mode, and the test suites. */ }
 
-
-							<div className={ cssModObj.subHeaDiv }>Picker animation</div>{ /* What: Subsection Header Div Element. Why: This subsection names itself with the shared subsection heading style. How: This renders the fixed text "Picker animation". */ }
-
-							<p className={ cssModObj.secSubPar }>Pick which animation will play when the “Pick One” button is clicked inside of the Pickers page.</p>{ /* What: Section Sub Paragraph Element. Why: This subsection needs its own short intro line beneath its heading. How: This renders the fixed intro copy for the picker-animation picker. */ }
-
-							{ motNotFun( 'this animation' ) }{ /* What: Reduced Motion Note Call. Why: A user who prefers reduced motion needs to know this animation won't play on its own, only on demand here. How: This renders motNotFun's own note, naming "this animation", or nothing while redMotBoo is false. */ }
-
-
-
-							<CarSurCom
-								className={ cssModObj.styCarDiv }
-
-								isaPadBoo={ false }
-							>{ /* What: Card Surface Component. Why: The style picker and its live preview stage need a shared, unpadded bordered container. How: This wraps StyRadCom and PicAniCom together. */ }
-
-
-								<StyRadCom
-									groLabStr='Picker animation'
-									groNamStr='pickAnim'
-									radOptArr={ [ // What: Picker Animation Option Array. Why: The picker-animation picker needs one row per supported reveal style. How: Each entry follows StyRadCom's own { valStr, labStr, hinStr } option shape.
-
-
-										{ hinStr : 'Candidates cycle past like a slot-machine reel before landing on the pick.', labStr : 'Reel',      valStr : 'reel'      }, // What: Reel Option Object. Why: This is the default reveal style. How: This names and describes the slot-machine reel.
-										{ hinStr : 'A spotlight sweeps across the candidates and settles on the pick.',          labStr : 'Spotlight', valStr : 'spotlight' }, // What: Spotlight Option Object. Why: This is an alternative reveal that sweeps a spotlight across the candidates. How: This names and describes the sweeping spotlight.
-										{ hinStr : 'Candidates crossfade in place, dissolving into the final pick.',             labStr : 'Dissolve',  valStr : 'dissolve'  }  // What: Dissolve Option Object. Why: This is the calmest reveal style. How: This names and describes the in-place crossfade.
-
-
-									] }
-									value={ ( staAppObj.appearance && staAppObj.appearance.pickAnim ) || 'reel' } // What: Picker Animation Value. Why: The radios need a style chosen even when none is saved. How: This reads the saved pickAnim, or 'reel' when appearance or the style is missing.
-
-									onChange={ ( newValStr ) => { // What: Picker Animation Change Handler. Why: Choosing a new style must also drop any stale preview, so the stage shows the newly selected style. How: This clears picPreStr, then saves the new style.
-
-
-										setPicPreStr( null ); // What: Picker Preview Clear. Why: A leftover preview would otherwise keep overriding the newly selected style. How: This resets picPreStr back to null.
-
-										actStoObj.setAniFun( newValStr ); // What: Picker Animation Save Call. Why: This is the actual persisted setting change. How: This calls actStoObj.setAniFun with newValStr.
-
-
-									} }
-									onPreStyFun={ plaPicFun }
-								/>{ /* What: Style Radio Component. Why: This is the actual picker-animation style picker. How: This is bound to the persisted pickAnim, saving via actStoObj.setAniFun (clearing any stale preview first) and previewing via plaPicFun. */ }
-
+							groNamStr='pickAnim'
+							hedStr='Picker animation'
+							intStr='Pick which animation will play when the “Pick One” button is clicked inside of the Pickers page.'
+							motNotEle={ motNotFun( 'this animation' ) } // What: Reduced Motion Note. Why: A user who prefers reduced motion needs to know this animation won't play on its own, only on demand here. How: This is motNotFun's own note naming "this animation", or null while redMotBoo is false.
+							preEle={ ( // What: Picker Animation Preview Element. Why: The user should be able to watch each picker-animation style before committing to it. How: This is the preview that plays picPreStr while a preview is active, otherwise the selected pickAnim, replaying every time picTokNum bumps.
 
 
 								<PicAniCom
 									repTokNum={ picTokNum }
 									styKeyStr={ picPreStr || ( staAppObj.appearance && staAppObj.appearance.pickAnim ) || 'reel' } // What: Shown Style Key. Why: A preview plays its own style in place of the saved one. How: This picks picPreStr while a preview runs, then the saved pickAnim, then 'reel'.
-								/>{ /* What: Picker Animation Component. Why: The user should be able to actually watch each picker-animation style before committing to it. How: This plays picPreStr while a preview is active, otherwise the selected pickAnim, replaying every time picTokNum bumps. */ }
+								/> // What: Picker Animation Component. Why: This is the actual preview stage. How: This plays picPreStr while a preview is active, otherwise the selected pickAnim, replaying every time picTokNum bumps.
 
 
-							</CarSurCom>
+							) }
+							radOptArr={ [ // What: Picker Animation Option Array. Why: The picker-animation picker needs one row per supported reveal style. How: Each entry follows StyRadCom's own { valStr, labStr, hinStr } option shape.
 
 
-						</div>
+								{ hinStr : 'Candidates cycle past like a slot-machine reel before landing on the pick.', labStr : 'Reel',      valStr : 'reel'      }, // What: Reel Option Object. Why: This is the default reveal style. How: This names and describes the slot-machine reel.
+								{ hinStr : 'A spotlight sweeps across the candidates and settles on the pick.',          labStr : 'Spotlight', valStr : 'spotlight' }, // What: Spotlight Option Object. Why: This is an alternative reveal that sweeps a spotlight across the candidates. How: This names and describes the sweeping spotlight.
+								{ hinStr : 'Candidates crossfade in place, dissolving into the final pick.',             labStr : 'Dissolve',  valStr : 'dissolve'  }  // What: Dissolve Option Object. Why: This is the calmest reveal style. How: This names and describes the in-place crossfade.
+
+
+							] }
+							value={ ( staAppObj.appearance && staAppObj.appearance.pickAnim ) || 'reel' } // What: Picker Animation Value. Why: The radios need a style chosen even when none is saved. How: This reads the saved pickAnim, or 'reel' when appearance or the style is missing.
+
+							onChange={ ( newValStr ) => { // What: Picker Animation Change Handler. Why: Choosing a new style must also drop any stale preview, so the stage shows the newly selected style. How: This clears picPreStr, then saves the new style.
+
+
+								setPicPreStr( null ); // What: Picker Preview Clear. Why: A leftover preview would otherwise keep overriding the newly selected style. How: This resets picPreStr back to null.
+
+								actStoObj.setAniFun( newValStr ); // What: Picker Animation Save Call. Why: This is the actual persisted setting change. How: This calls actStoObj.setAniFun with newValStr.
+
+
+							} }
+							onPreStyFun={ plaPicFun }
+						/>{ /* What: Style Picker Component. Why: The picker-animation style picker needs its own labeled subsection. How: This renders the heading, intro copy, reduced-motion note, and the style picker with its preview, bound to the persisted pickAnim. Its data-element-name-hook is read by the tours, help mode, and the test suites. */ }
 
 
 
