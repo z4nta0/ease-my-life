@@ -14,6 +14,7 @@ import { opeFixFun   } from '../support/app.ts';    // What: Open Fixture Functi
 import { opeImpFun   } from '../support/states.ts'; // What: Open Import Function. Why: The import results need the confirm row open and settled. How: This exports the backup, chooses it on the import row, and waits for the confirm button to hold focus.
 import { opeResFun   } from '../support/states.ts'; // What: Open Reset Function. Why: The reset result needs the confirm pair open and settled. How: This presses the reset row's "Reset" and waits for the pair.
 import { opeSecFun   } from '../support/app.ts';    // What: Open Section Function. Why: A closed section hides what a check needs. How: This opens the card's section by its label when it reads closed.
+import { opeSupFun   } from '../support/states.ts'; // What: Open Support Function. Why: The form opens from its Settings row. How: This presses "Contact Support".
 import { REM_CAR_STR } from '../support/today.ts';  // What: Reminder Card String. Why: The skip works on a real reminder card. How: This selects it, leaving out tutorials.
 import { selTabFun   } from '../support/app.ts';    // What: Select Tab Function. Why: Each form lives on its own tab. How: This switches to it.
 import { senFilFun   } from '../support/app.ts';    // What: Send Filled Function. Why: The failed, sent, and copied checks send the form with the server's answer faked. How: This fills the open form, fakes the answer, and presses "Send".
@@ -93,7 +94,7 @@ async function opeForFun ( curPagObj : Page ) : Promise< void > {
 
 	await selTabFun( curPagObj, 'settings' ); // What: Settings Tab Call. Why: The form lives there. How: This switches to the Settings tab.
 
-	await curPagObj.getByRole( 'button', { exact : true, name : 'Contact Support' } ).click(); // What: Contact Support Click Call. Why: The form opens from its row. How: This presses the button.
+	await opeSupFun( curPagObj ); // What: Support Open Call. Why: The form opens from its row. How: This presses the button.
 
 	await curPagObj.locator( ALE_LOC_STR ).waitFor( { state : 'attached' } ); // What: Alert Region Wait. Why: The form mounts as it opens. How: This waits for its alert region.
 

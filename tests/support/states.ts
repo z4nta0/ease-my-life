@@ -3,14 +3,15 @@
 
 // #region Imports
 
-import { FIX_DAY_STR } from './app.ts';   // What: Fixture Day String. Why: A fresh install still opens on the suites' fixed day. How: This is that Chicago date.
-import { insClcFun   } from './clock.ts'; // What: Install Clock Function. Why: A fresh install still opens on the suites' fixed day. How: This installs the fake clock.
-import { opeCarFun   } from './app.ts';   // What: Open Card Function. Why: A closed Data card hides what a state opens. How: This opens the card's header when it reads closed.
-import { opeDisFun   } from './app.ts';   // What: Open Disclosure Function. Why: A closed Data section hides what a state opens. How: This presses the button when it reads closed.
-import { opeFixFun   } from './app.ts';   // What: Open Fixture Function. Why: Most states run on real data. How: This loads the backup on its fixed day.
-import { opeSecFun   } from './app.ts';   // What: Open Section Function. Why: A closed section hides what a check needs. How: This opens the card's section by its label when it reads closed.
-import { selTabFun   } from './app.ts';   // What: Select Tab Function. Why: Each state opens one tab. How: This switches to it through the navigation.
-import { senFilFun   } from './app.ts';   // What: Send Filled Function. Why: The support form's result states need a send with the server's answer faked. How: This fills the open form, fakes the answer, and presses "Send".
+import { aniEndFun   } from './accessibility.ts'; // What: Animation End Function. Why: The legal page is read once its animations settle. How: This waits for them to finish.
+import { FIX_DAY_STR } from './app.ts';           // What: Fixture Day String. Why: A fresh install still opens on the suites' fixed day. How: This is that Chicago date.
+import { insClcFun   } from './clock.ts';         // What: Install Clock Function. Why: A fresh install still opens on the suites' fixed day. How: This installs the fake clock.
+import { opeCarFun   } from './app.ts';           // What: Open Card Function. Why: A closed Data card hides what a state opens. How: This opens the card's header when it reads closed.
+import { opeDisFun   } from './app.ts';           // What: Open Disclosure Function. Why: A closed Data section hides what a state opens. How: This presses the button when it reads closed.
+import { opeFixFun   } from './app.ts';           // What: Open Fixture Function. Why: Most states run on real data. How: This loads the backup on its fixed day.
+import { opeSecFun   } from './app.ts';           // What: Open Section Function. Why: A closed section hides what a check needs. How: This opens the card's section by its label when it reads closed.
+import { selTabFun   } from './app.ts';           // What: Select Tab Function. Why: Each state opens one tab. How: This switches to it through the navigation.
+import { senFilFun   } from './app.ts';           // What: Send Filled Function. Why: The support form's result states need a send with the server's answer faked. How: This fills the open form, fakes the answer, and presses "Send".
 
 
 import type { Page } from '@playwright/test'; // What: Page. Why: Opening a state drives a Playwright page. How: This types opeStaFun's page parameter.
@@ -690,16 +691,9 @@ async function opeLegFun ( curPagObj : Page, legPatStr : string, vieWidNum : num
 
 	await curPagObj.goto( legPatStr ); // What: Page Open Call. Why: The checks read the page itself. How: This opens its address.
 
+	await curPagObj.evaluate( async () => { await document.fonts.ready; } ); // What: Fonts Ready Wait. Why: Text measured before its font loads takes a different size. How: This waits for every font the page uses.
 
-	await curPagObj.evaluate( async () => { // What: Settle Wait Call. Why: Fonts and transitions still running would change what the checks read. How: This waits for the fonts, then for every running animation to finish.
-
-
-		await document.fonts.ready; // What: Fonts Ready Wait. Why: Text measured before its font loads takes a different size. How: This waits for every font the page uses.
-
-		await Promise.all( document.getAnimations().map( ( aniCurObj ) => aniCurObj.finished.catch( () => undefined ) ) ); // What: Animations Finished Wait. Why: A ring or color still easing in would be read halfway. How: This waits for every running animation and transition to finish, counting one cut short as finished, since a canceled animation rejects its promise.
-
-
-	} );
+	await aniEndFun( curPagObj ); // What: Animations Finished Wait. Why: A ring or color still easing in would be read halfway. How: This waits for every running animation and transition to finish.
 
 
 }
@@ -934,6 +928,40 @@ async function opeStaFun ( curPagObj : Page, staRcdObj : StaRcdTyp ) : Promise< 
 
 
 
+// #region opeSupFun
+
+/**
+ * opeSupFun = Open Support Function
+ *
+ * @summary
+ * Presses "Contact Support" in Settings, which opens the support form from
+ * its row. It expects the Settings tab open.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The page to open the form on.
+ *
+ * @returns A promise that settles once the button is pressed, with no value.
+ *
+ * @example
+ * ```ts
+ * opeSupFun(page) // => Promise<void>
+ * ```
+ *
+*/
+
+async function opeSupFun ( curPagObj : Page ) : Promise< void > {
+
+
+	await curPagObj.getByRole( 'button', { exact : true, name : 'Contact Support' } ).click(); // What: Support Open Click Call. Why: The support form opens from its row. How: This presses the button.
+
+
+}
+
+// #endregion opeSupFun
+
+
+
 // #region opeTouFun
 
 /**
@@ -1051,7 +1079,7 @@ const REA_STA_ARR : StaRcdTyp[] = [ // What: Reachable State Array. Why: A pop-u
 		tabStr : 'settings',
 		widNum : 1280,
 
-		actFun : async ( curPagObj ) => { await curPagObj.getByRole( 'button', { exact : true, name : 'Contact Support' } ).click(); } // What: Support Form Action Function. Why: The state shows the support form open. How: This presses the "Contact Support" button.
+		actFun : opeSupFun // What: Support Form Action Function. Why: The state shows the support form open. How: This presses the "Contact Support" button.
 
 
 	},
@@ -1068,7 +1096,7 @@ const REA_STA_ARR : StaRcdTyp[] = [ // What: Reachable State Array. Why: A pop-u
 		actFun : async ( curPagObj ) => { // What: Support Failed Action Function. Why: The state shows the form after a send that didn't go through. How: This opens the form, sends it with the connection dropped, and waits for the fallback note.
 
 
-			await curPagObj.getByRole( 'button', { exact : true, name : 'Contact Support' } ).click(); // What: Support Form Open Click. Why: The form opens from its row. How: This presses the button.
+			await opeSupFun( curPagObj ); // What: Support Form Open Call. Why: The form opens from its row. How: This presses the button.
 
 			await senFilFun( curPagObj, 0 ); // What: Failed Send Call. Why: The fallback note shows only after a failed send. How: This sends with the connection dropped.
 
@@ -1092,7 +1120,7 @@ const REA_STA_ARR : StaRcdTyp[] = [ // What: Reachable State Array. Why: A pop-u
 		actFun : async ( curPagObj ) => { // What: Support Sent Action Function. Why: The state shows the thank-you note after a sent message. How: This opens the form, sends it with a 200 answer, and waits for the note.
 
 
-			await curPagObj.getByRole( 'button', { exact : true, name : 'Contact Support' } ).click(); // What: Support Form Open Click. Why: The form opens from its row. How: This presses the button.
+			await opeSupFun( curPagObj ); // What: Support Form Open Call. Why: The form opens from its row. How: This presses the button.
 
 			await senFilFun( curPagObj, 200 ); // What: Sent Send Call. Why: The thank-you note shows only after a sent message. How: This sends with the server answering 200.
 
@@ -1116,7 +1144,7 @@ const REA_STA_ARR : StaRcdTyp[] = [ // What: Reachable State Array. Why: A pop-u
 		actFun : async ( curPagObj ) => { // What: Support Invalid Action Function. Why: The state shows the form after a send it refused. How: This opens the form, presses "Send" empty, and waits for the validation note.
 
 
-			await curPagObj.getByRole( 'button', { exact : true, name : 'Contact Support' } ).click(); // What: Support Form Open Click. Why: The form opens from its row. How: This presses the button.
+			await opeSupFun( curPagObj ); // What: Support Form Open Call. Why: The form opens from its row. How: This presses the button.
 
 			await curPagObj.getByRole( 'button', { exact : true, name : 'Send' } ).click(); // What: Empty Send Click. Why: An empty send is refused. How: This presses "Send" with nothing typed.
 
@@ -1493,7 +1521,7 @@ const ALL_STA_ARR = [ ...STA_RCD_ARR, ...EXT_STA_ARR, ...REA_STA_ARR ]; // What:
 
 // #region Exports
 
-export { ALL_STA_ARR, EXT_STA_ARR, LEG_PAT_ARR, opeImpFun, opeLegFun, opeResFun, opeStaFun, REA_STA_ARR, REG_STA_ARR, STA_RCD_ARR }; // What: Named Exports. Why: These are the shared states, the reachable ones, the regeneration one, the legal pages' addresses, and the openers. How: This exports the state lists, the legal paths, and the openers by name.
+export { ALL_STA_ARR, EXT_STA_ARR, LEG_PAT_ARR, opeImpFun, opeLegFun, opeResFun, opeStaFun, opeSupFun, REA_STA_ARR, REG_STA_ARR, STA_RCD_ARR }; // What: Named Exports. Why: These are the shared states, the reachable ones, the regeneration one, the legal pages' addresses, and the openers. How: This exports the state lists, the legal paths, and the openers by name.
 
 // #endregion Exports
 
