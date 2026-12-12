@@ -11,38 +11,27 @@ import { annStaFun    } from '../../ui/announce.ts';                // What: Ann
 import { BraMarCom    } from '../../ui/brand-mark-icon.tsx';        // What: Brand Mark Component. Why: The page header draws the logo mark through this one shared component. How: This renders the logo mark SVG.
 import { buiIteFun    } from '../../state/new-item.ts';             // What: Build Item Function. Why: A new item's local draft starts from the same defaults the store would give it. How: This is called when a row adds a new item.
 import { CAD_NAM_OBJ  } from '../../core/cadence.ts';               // What: Cadence Namespace Object. Why: A draft picker's cadence defaults and an ease item's unit word come from the shared cadence helpers. How: This is called when a draft picker starts and when an ease item's summary is built.
-import { canRowFun    } from './row-close.ts';                      // What: Cancel Row Function. Why: A row's cancel runs the same steps in every list. How: This is called with the row's draft, refs, and setters.
-import { CatHeaCom    } from './section-parts.tsx';                 // What: Category Header Component. Why: Every Data tab section opens with the same header shape. How: This is rendered as the section's header.
-import { CatTogCom    } from './section-parts.tsx';                 // What: Category Toggle Component. Why: Each nested disclosure needs its own toggle. How: This is rendered above each disclosure's body.
 import { clePicFun    } from '../../help/sample-data.ts';           // What: Clear Pickers Function. Why: Help mode's disposable sample pickers must not survive past the help session or this tab unmounting. How: This is called whenever helOpeBoo turns off and on TabDatCom's own unmount cleanup.
 import { cleTasFun    } from '../../help/sample-data.ts';           // What: Clear Tasks Function. Why: Help mode's disposable sample reminders must not survive past the help session or this tab unmounting. How: This is called whenever helOpeBoo turns off and on TabDatCom's own unmount cleanup.
-import { cloOpeFun    } from './row-close.ts';                      // What: Close Open Function. Why: A row closes the same guarded way in every list. How: This is called with the row's ID and the open row setter.
-import { ColDisCom    } from '../../ui/collapse.tsx';               // What: Collapse Disclosure Component. Why: Picker cards, their Controls and Items disclosures, and item rows share the same collapse-height animation. How: This wraps each of those bodies, driven by the matching open boolean.
 import { colMapFun    } from '../../state/store.ts';                // What: Collapsed Map Function. Why: The saved section collapse state may be missing on an old save. How: This is called with the app state to read the collapse map, empty when there is none.
 import { ConManCom    } from './conditionals-manager.tsx';          // What: Conditionals Manager Component. Why: The Data tab lists every conditional in its own section among the picker cards. How: This is rendered once in TabDatCom whenever the Conditionals scope is shown.
 import { DAT_HEL_ARR  } from '../../help/data-catalog.tsx';         // What: Data Help Array. Why: Help mode needs this tab's own catalog of labeled elements to badge. How: This is passed straight through to HelOveCom's own helIteArr prop.
-import { durMilFun    } from '../../utils/rhythm.ts';               // What: Duration Millisecond Function. Why: Timers that wait on a CSS animation must end with it. How: This returns a duration step's length in milliseconds, matching the stylesheet's own --dur-* tokens.
-import { EntEdiCom    } from '../../ui/entry-editor.tsx';           // What: Entry Editor Component. Why: A picker's own item editor must stay an exact copy of Today's, so this file reuses it rather than a second implementation. How: This is aliased to IteEdiCom and rendered once per open item row.
 import { exiGroFun    } from '../../state/filter-values.ts';        // What: Existing Group Function. Why: The group filter pills and chips need the groups in use. How: This is called inside a memo.
 import { exiModFun    } from '../../state/filter-values.ts';        // What: Existing Mode Function. Why: The Type filter pills need the modes in use. How: This is called inside a memo.
 import { FilRaiCom    } from '../../ui/filter-rail.tsx';            // What: Filter Rail Component. Why: The Group, Type, and Conditionals filter rows share one labeled pill rail. How: This is rendered once for each of those rows, fed its own entries and actions.
 import { firTarFun    } from '../../ui/focus-handoff.ts';           // What: First Target Function. Why: A deleted item row, and a closed picker draft, must name their first choice and its fallbacks as one lookup. How: This is called in the item editor's delete handler and the draft closed focus effect.
-import { freEdiFun    } from './list-sorting.ts';                   // What: Freeze Edited Function. Why: An item mid-edit must not visually jump position if its own sort key changes underneath it. How: This is called once per picker's item list, given the sorted list and the currently-open item ID.
 import { groEntFun    } from '../../ui/filter-rail.tsx';            // What: Group Entry Function. Why: The Group filter row's pills are built the same way on every tab. How: This is called with the group list, the chosen group, the pickers, and the group filter's setter.
 import { HelButCom    } from '../../help/button.tsx';               // What: Help Button Component. Why: This tab needs the same help-mode toggle every other tab exposes. How: This is rendered in the header, toggling helOpeBoo.
 import { HelOveCom    } from '../../help/mode.tsx';                 // What: Help Overlay Component. Why: This tab needs the same help-mode badge overlay every other tab exposes. How: This is rendered once, driven by helOpeBoo and DAT_HEL_ARR.
 import { IcoSvgCom    } from '../../ui/icon.tsx';                   // What: Icon SVG Component. Why: Nearly every button and row in this tab needs a recognizable glyph. How: This is rendered throughout TabDatCom.
-import { InfTipCom    } from '../../ui/info-tip.tsx';               // What: Info Tip Component. Why: A disabled control or a truncated pill still needs to explain itself on demand. How: This wraps disabled add buttons and truncatable type/group labels throughout TabDatCom.
 import { modDefFun    } from '../../state/new-item.ts';             // What: Mode Defaults Function. Why: A draft picker's type change resets its items the same way a saved picker's does. How: This is called by patNewFun.
 import { neaUsaFun    } from '../../ui/focus-handoff.ts';           // What: Nearest Usable Function. Why: A closing draft's focused button needs a last-resort neighbor to hand focus to. How: This is called by the draft's cancel and save handlers before the draft goes.
 import { ONB_CHE_OBJ  } from '../../state/onboarding-checklist.ts'; // What: Onboarding Checklist Object. Why: Several add/edit controls in this tab must stay disabled while the Welcome Tour's own checklist is still in progress. How: This is called once, as tutProFun, to compute tutProBoo.
 import { PIC_NAM_OBJ  } from '../../core/pickers.ts';               // What: Pickers Namespace Object. Why: An ease-mode picker's item list needs the same fallback ease-band math and defaults the picking engine itself uses. How: This is called for the ease band fallback and day conversions, and read for the engine's own default values.
-import { PicConCom    } from './picker-controls.tsx';               // What: Picker Controls Component. Why: Each picker card's Controls disclosure needs its own how-it-picks/when-it-runs/item-controls body. How: This is rendered inside TabDatCom's picker card whenever that card's Controls disclosure is open.
+import { PicCarCom    } from './picker-card.tsx';                   // What: Picker Card Component. Why: Each picker, and the in-progress draft, renders as one card in a file of its own. How: This is rendered once for each picker entry in the section list.
 import { ranIdeFun    } from '../../utils/random-id.ts';            // What: Random Identifier Function. Why: A new draft picker needs a stable ID before it's created. How: This mints a 'pkr_' ID.
 import { redMotFun    } from '../../utils/motion.ts';               // What: Reduced Motion Function. Why: A user who prefers reduced motion should see this tab's script-driven scrolls and removals happen instantly. How: This is checked before the tab's script-driven animated steps.
 import { RemManCom    } from './reminders-manager.tsx';             // What: Reminder Manager Component. Why: The Reminders section of this tab is a full, separately-maintained editor. How: This is rendered once, in place of a picker card, whenever the Reminders scope is shown.
-import { RowAddCom    } from './section-parts.tsx';                 // What: Row Add Component. Why: Every list opens with the same add row. How: This is rendered above the list.
-import { RowHeaCom    } from './section-parts.tsx';                 // What: Row Header Component. Why: Each list row's header swaps between a live name input and a toggle button, shared by every Data tab list. How: This is rendered once per row.
 import { scrBehFun    } from '../../utils/motion.ts';               // What: Scroll Behavior Function. Why: Script-driven scrolls here should jump instead of glide for a user who prefers reduced motion. How: This is called for each scroll's behavior.
 import { SED_NAM_OBJ  } from '../../state/seed.ts';                 // What: Seed Namespace Object. Why: Every picker mode's own label and hint text comes from this shared catalog. How: This is read (MOD_DEF_OBJ) in TabDatCom for mode labels and to check that a filter value names a real picker mode.
 import { sedPicFun    } from '../../help/sample-data.ts';           // What: Seed Pickers Function. Why: Help mode needs a real picker of every mode to show a representative "view and edit" section. How: This is called whenever helOpeBoo turns on.
@@ -50,7 +39,6 @@ import { sedTasFun    } from '../../help/sample-data.ts';           // What: See
 import { SOR_COM_OBJ  } from './list-sorting.ts';                   // What: Sort Common Object. Why: The shared name, type, and active sort options are declared once. How: This is spread into the sort option list.
 import { sorEntFun    } from './list-sorting.ts';                   // What: Sort Entries Function. Why: Sections and picker items share the app's own sort-key vocabulary. How: This is called once per comparison inside each list's own sort.
 import { SorSelCom    } from './sort-select.tsx';                   // What: Sort Select Component. Why: Every sortable list in this tab needs the same sort control. How: This is rendered for sections and each picker's own item list.
-import { UnmWatCom    } from './unmount-watcher.ts';                // What: Unmount Watcher Component. Why: An open row that disappears some other way than its own chevron or "Save" still keeps its edits. How: This is rendered inside the open row's editor.
 import { useEdgFadFun } from '../../ui/edge-fade.ts';               // What: Use Edge Fade Function. Why: Every scrolling rail row needs its fades wired and torn down with the component. How: This is called once, with the rail refs and the values that change what overflows.
 import { useEmlTouFun } from '../../state/tour-bus.ts';             // What: Use Ease-My-Life Tour Function. Why: Several controls in this file must disable themselves or highlight during specific onboarding tour steps. How: This is called once to read the shared tour event bus's fields, such as touPhaStr.
 import { useFocHanFun } from '../../ui/focus-handoff.ts';           // What: Use Focus Handoff Function. Why: A row's own collapse button must hand focus on when it closes the row. How: This is called once inside the Data tab's component.
@@ -90,7 +78,6 @@ import type { StaAppTyp } from '../../core/data-model.ts'; // What: State App Ty
  *
  * Sections:
  *  - Constants
- *  - Helpers
  *  - Components
  *  - Exports
  *
@@ -165,118 +152,7 @@ const SEC_SOR_ARR = [ // What: Section Sort Array. Why: The top-level Conditiona
 
 
 
-// #region Helpers
-
-// #region pisOptFun
-
-/**
- * pisOptFun = Picker-Item-Sort Options Function
- *
- * @summary
- * Builds the sort options for one picker's own item list, which vary by
- * mode: a picker's items have no per-item Type (every item in one
- * picker's pool is the same kind), so ease/weighted/dynamic modes get a
- * mode-specific numeric field (reusing the generic "count" comparator
- * field) in its place instead: charge for ease-up/ease-down, weight for
- * weighted/dynamic. Ease modes also get Range, the item's own
- * soonest-to-latest day band collapsed to its near end, labeled
- * "Soonest" for ease-up and "Shortest" for ease-down to match the
- * wording already used for that same value elsewhere. Dynamic also gets
- * Boost, the same `value` field ease modes reuse for charge, here
- * meaning the item's current weight bonus instead. Truly Random has
- * none of these, only Name/Active.
- *
- * Every option it builds shares this exact shape; none of them repeat
- * these same fields' own boilerplate comments (see the "Repeated-shape
- * object literals" comment exception in CLAUDE.md). Each row's or push
- * call's own comment instead just names which specific options it adds.
- *
- * - `keyStr` (String): Key String is the sort key TabDatCom compares
- *   against the picker's own persisted iteSorStr and writes back on
- *   selection; SorSelCom reads this against its own value prop and
- *   passes it to onChange, and sorEntFun reads its field/direction
- *   halves to order the list.
- *
- * - `labStr` (String): Label String is the option's own visible menu
- *   text, rendered by SorSelCom as the option's own text content.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param picModStr - Picker Mode String: The picker's own current mode key.
- *
- * @returns An array of { keyStr, labStr } sort options for that mode.
- * @see {@link sorOptArr}
- *
- * @example
- * ```ts
- * pisOptFun(picModStr) // => array of { keyStr, labStr } sort options
- * ```
- *
-*/
-
-function pisOptFun ( picModStr : string ) : { keyStr : string, labStr : string }[] {
-
-
-	const sorOptArr = [ ...SOR_COM_OBJ.namArr ]; // What: Sort Options Array. Why: Every mode shares at least the Name sort. How: This starts with the 2 Name entries every mode gets, then more are pushed below depending on picModStr.
-
-
-	if ( picModStr === 'ease-up' || picModStr === 'ease-down' ) { // What: Ease Modes Branch. Why: Ease modes sort by charge and by their own soonest/shortest band. How: This pushes the Charge and Range options.
-
-
-		const ranLabStr = picModStr === 'ease-down' ? 'Shortest' : 'Soonest'; // What: Range Label String. Why: The Range sort's own label reads differently for ease-up vs ease-down, matching the item editor's own "Soonest"/"Shortest" wording. How: This picks 'Shortest' for ease-down, 'Soonest' otherwise.
-
-
-		sorOptArr.push( { keyStr : 'count-asc', labStr : 'Charge (Low to High)' }, { keyStr : 'count-desc', labStr : 'Charge (High to Low)' } ); // What: Charge Options Push. Why: Ease modes reuse the generic count field to mean charge. How: This appends both charge sort directions.
-
-		sorOptArr.push( { // What: Range Options Push. Why: Ease modes also expose their own soonest/latest band as a sortable Range value. How: This appends both range sort directions, labeled per ranLabStr.
-
-
-			keyStr : 'range-asc',                   // What: Ascending Range Key. Why: The sort needs its own key. How: This names the low-to-high range sort.
-			labStr : `${ ranLabStr } (Low to High)` // What: Ascending Range Label. Why: The list shows the sort by its label. How: This builds it from the range label.
-
-
-		}, { // What: Descending Range Option. Why: The sort also runs high to low. How: This adds the second option object.
-
-
-			keyStr : 'range-desc',                  // What: Descending Range Key. Why: The sort needs its own key. How: This names the high-to-low range sort.
-			labStr : `${ ranLabStr } (High to Low)` // What: Descending Range Label. Why: The list shows the sort by its label. How: This builds it from the range label.
-
-
-		} );
-
-
-	}
-
-	else if ( picModStr === 'weighted' || picModStr === 'dynamic' ) { // What: Weighted Modes Branch. Why: Weighted and dynamic modes sort by weight, and dynamic also by boost. How: This pushes the Weight options, plus Boost for dynamic.
-
-
-		sorOptArr.push( { keyStr : 'count-asc', labStr : 'Weight (Low to High)' }, { keyStr : 'count-desc', labStr : 'Weight (High to Low)' } ); // What: Weight Options Push. Why: Weighted/dynamic modes reuse the generic count field to mean weight. How: This appends both weight sort directions.
-
-
-		if ( picModStr === 'dynamic' ) sorOptArr.push( { keyStr : 'boost-asc', labStr : 'Boost (Low to High)' }, { keyStr : 'boost-desc', labStr : 'Boost (High to Low)' } ); // What: Boost Options Guard. Why: Only dynamic (not plain weighted) has a meaningful boost value. How: This appends both boost sort directions only when picModStr is 'dynamic'.
-
-
-	}
-
-
-
-	sorOptArr.push( ...SOR_COM_OBJ.actArr ); // What: Active Options Push. Why: Every mode has a meaningful active/inactive state. How: This appends both active sort directions, common to every mode.
-
-
-
-	return sorOptArr; // What: Options Array Return. Why: The caller needs the full, mode-specific option list. How: This returns the same array built and pushed to above.
-
-
-}
-
-// #endregion pisOptFun
-
-// #endregion Helpers
-
-
-
 // #region Components
-
 
 type DatScoTyp = { cliFun : () => void, ideStr? : string, keyStr : string, labStr : string, namStr : string, selBoo : boolean };                           // What: Data Scope Type. Why: The Show row mixes the "Conditionals" and "Reminders" boxes with one box per picker, and only a picker box carries a picker ID. How: This describes one scope box entry.
 type SecEntTyp = SorRowTyp & { draBoo? : boolean, kinStr : 'conditionals' | 'picker' | 'reminders', picObj? : PicRcdTyp & { includeInDaily? : boolean } }; // What: Section Entry Type. Why: The Data tab sorts its Conditionals, Reminders, and picker sections together, then renders each by kind, with the draft picker appended last. How: This adds the kind, the picker record, and the draft flag to a sortable row.
@@ -1100,8 +976,6 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 
 
-	const IteEdiCom = EntEdiCom; // What: Item Editor Component. Why: This scopes EntEdiCom under a name matching this file's own component-naming convention, without renaming the actual import. How: This is reused so Today and Data stay exact copies, same pattern as the Reminders editor.
-
 
 
 	const colMapObj = colMapFun( staAppObj ); // What: Collapsed Map Object. Why: Every picker card's own open/closed state, plus its nested Controls/Items disclosures, are all persisted through this one map. How: This reads staAppObj.ui.controlsCollapsed, falling back to an empty object.
@@ -1827,564 +1701,68 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 
 
-					// #region Card Values
-
-					const picCurObj = entCurObj.picObj!;                                                                                      // What: Picker Current Object. Why: Every remaining branch below is a real picker card and needs its own record. How: This reads entCurObj.picObj. // What: Non-Null Note. Why: The Conditionals and Reminders entries already returned above, and every picker entry carries its record. How: The ! tells TypeScript picObj is set here.
-					const isaDraBoo = !!entCurObj.draBoo;                                                                                     // What: Is-A Draft Boolean. Why: The draft's own card renders slightly differently (always expanded with its header toggle disabled, Items starts closed). How: This checks entCurObj.draBoo.
-					const stoIteArr = isaDraBoo ? draIteArr : staAppObj.items.filter( ( iteCurObj ) => iteCurObj.pickerId === picCurObj.id ); // What: Stored Item Array. Why: This picker's own kept items are the base of its list. How: This is the draft's own local items for the draft card, else the whole app's items filtered down to this picker's own.
-					const picIteArr = newIteObj && newIteObj.pickerId === picCurObj.id ? [ ...stoIteArr, newIteObj ] : stoIteArr;             // What: Picker Item Array. Why: This card's own header count and Items section both need this picker's own items, including a new item still being drafted. How: This adds the local new item to stoIteArr when it belongs to this picker.
-					const eliCouNum = picIteArr.filter( ( iteCurObj ) => !iteCurObj.vacation ).length;                                        // What: Eligible Count Number. Why: The header's own count reads as "N of M", N being how many are actually eligible. How: This counts every item that isn't on vacation.
-					const allVacBoo = picIteArr.length > 0 && picIteArr.every( ( iteCurObj ) => iteCurObj.vacation );                         // What: All Vacation Boolean. Why: A card whose every item is on vacation gets its own visual "inactive" treatment. How: This is true only when there's at least one item and every one of them is on vacation.
-					const secOpeBoo = isaDraBoo || colMapObj[ picCurObj.id ] === false;                                                       // What: Section Open Boolean. Why: A draft is always expanded (its header toggle is disabled, see the header button's disabled prop below); an existing picker reads its own persisted state. How: This is true for a draft, or when the persisted entry is explicitly false.
-					const isaEasBoo = picCurObj.mode === 'ease-up' || picCurObj.mode === 'ease-down';                                         // What: Is-An Ease Boolean. Why: The item sort options and the meta text per item both depend on this. How: This is true whenever picCurObj.mode is 'ease-up' or 'ease-down'.
-					const useWeiBoo = picCurObj.mode === 'weighted' || picCurObj.mode === 'dynamic';                                          // What: Use Weight Boolean. Why: Same reasoning as isaEasBoo, for the weighted/dynamic modes. How: This is true whenever picCurObj.mode is 'weighted' or 'dynamic'.
-					const incDaiBoo = isaDraBoo ? picCurObj.includeInDaily! : staAppObj.daily.pickerIds.includes( picCurObj.id );             // What: Included Daily Boolean. Why: PicConCom needs to know this picker's own current Daily Generator membership. How: This reads the draft's own includeInDaily for the draft card, else checks staAppObj.daily.pickerIds for picCurObj.id. // What: Non-Null Note. Why: staNewFun always sets the draft's includeInDaily, and its edits only ever replace it with another boolean. How: The ! tells TypeScript it's set on a draft.
-					const conColBoo = !!colMapObj[ picCurObj.id + ':controls' ];                                                              // What: Controls Collapsed Boolean. Why: The Controls disclosure's own persisted state is keyed separately from the card's own open/closed state. How: This reads colMapObj at the ':controls' suffix key.
-					const iteColBoo = isaDraBoo ? !draIteBoo : !!colMapObj[ picCurObj.id + ':items' ];                                        // What: Items Collapsed Boolean. Why: A draft's own Items section tracks draIteBoo instead of the normal persisted map. How: This reads draIteBoo for a draft, otherwise the persisted entry at the ':items' suffix key.
-
-					// #endregion Card Values
-
-
-
-					// #region New Item Open Check
-
-					const newOpeBoo = newIteRef.current === opeIteStr;                               // What: New Open Boolean. Why: The open item must be the brand-new one. How: This compares newIteRef to opeIteStr.
-					const opeSetBoo = opeIteStr != null;                                             // What: Open Set Boolean. Why: Some item has to be open for a new one to be in progress. How: This checks opeIteStr isn't null.
-					const ownOpeBoo = picIteArr.some( ( iteCurObj ) => iteCurObj.id === opeIteStr ); // What: Own Open Boolean. Why: The new item must belong to this picker. How: This checks picIteArr for the open ID.
-
-					const ownNewBoo = opeSetBoo && newOpeBoo && ownOpeBoo; // What: Own New Boolean. Why: PicConCom's footer must know when this picker has an unsaved new item open. How: This ANDs the 3 checks above.
-
-					// #endregion New Item Open Check
-
-
-
-					// #region Item Sorting
-
-					const iteSorStr = staAppObj.ui?.dataSort?.[ picCurObj.id ] || 'name-asc';              // What: Item Sort String. Why: Every picker's own item list needs its own persisted sort choice. How: This reads staAppObj.ui.dataSort at this picker's own ID, falling back to 'name-asc'.
-					const falEasObj = isaEasBoo ? PIC_NAM_OBJ.aveEasFun( picIteArr, picCurObj.id ) : null; // What: Fallback Ease Object. Why: An item with no ease band of its own falls back to the same average the picking engine itself uses. How: This is computed once per card, shared by both the sort entries and every item row below.
-
-
-					const iteEntFun = ( iteCurObj : IteRcdTyp ) : SorRowTyp => { // What: Item Entry Function. Why: Every item needs the same comparable shape before sorEntFun can sort them. How: This builds an { actBoo, booNum, couNum, groStr, namStr, ranNum, typStr } entry per item, mode-dependent per pisOptFun.
-
-
-						const { easeMax : easMaxNum } = PIC_NAM_OBJ.iteEasFun( iteCurObj, falEasObj ); // What: Ease Maximum Number. Why: The Range field below needs this item's own (or the fallback) ease-max value. How: This destructures iteEasFun's easeMax, which falls back to falEasObj's own, then the engine's default band.
-
-
-
-						return { // What: Item Entry Return. Why: sorEntFun needs one comparable shape per item, mode-dependent fields included. How: This builds that entry from iteCurObj plus the resolved isaEasBoo/useWeiBoo/easMaxNum context above.
-
-
-							actBoo : !iteCurObj.vacation,                                                                     // What: Active Boolean. Why: The Active sort puts vacationing items apart. How: This is true unless the item is on vacation.
-							booNum : picCurObj.mode === 'dynamic' ? ( iteCurObj.value ?? 0 ) : null,                          // What: Boost Number. Why: The Boost sort needs a dynamic item's boost value. How: This is the item's value for a dynamic picker, otherwise null.
-							couNum : isaEasBoo ? ( iteCurObj.value ?? 0 ) : ( useWeiBoo ? ( iteCurObj.weight ?? 1 ) : null ), // What: Count Number. Why: The Count sort needs each item's charge or weight. How: This is the value for ease modes, the weight for weighted/dynamic, otherwise null.
-							groStr : null,                                                                                    // What: Group String. Why: Items have no group to sort by. How: This is always null.
-							namStr : iteCurObj.name,                                                                          // What: Name String. Why: The Name sort needs each item's name. How: This reads the name directly.
-							ranNum : isaEasBoo ? PIC_NAM_OBJ.driDayFun( easMaxNum ) : null,                                   // What: Range Number. Why: The Range sort needs an ease item's range in days. How: This converts easMaxNum to days through PIC_NAM_OBJ.driDayFun, or is null outside ease modes.
-							typStr : null                                                                                     // What: Type String. Why: Items have no type to sort by. How: This is always null.
-
-
-						};
-
-
-					};
-
-
-					const sorIteArr = [ ...picIteArr ].sort( ( iteOneObj, iteTwoObj ) => sorEntFun( iteEntFun( iteOneObj ), iteEntFun( iteTwoObj ), iteSorStr ) ); // What: Sorted Item Array. Why: The rendered item list needs to actually be in iteSorStr's own order. How: This sorts a copy of picIteArr via sorEntFun.
-					const disIteArr = freEdiFun( sorIteArr, opeIteStr, newIteRef.current, froIndRef );                                                             // What: Display Item Array. Why: An item mid-edit must not visually jump position if its own sort key changes underneath it. How: This calls the shared freEdiFun helper.
-
-					// #endregion Item Sorting
-
-
-
-					// #region Card Item Actions
-
-					const staAddFun = () => { // What: Start Add Function. Why: This is the "Add to X" button's own click action. How: This creates a fresh item and opens its own editor.
-
-
-						if ( newIteRef.current ) return; // What: Rapid Click Guard. Why: A rapid double-click must not create 2 items at once. How: This bails out while a brand-new item is already in progress.
-
-
-
-						keeIteFun(); // What: Keep Item Call. Why: An existing row left open when a new item starts is closing, and closing keeps its edits. How: This calls keeIteFun, which does nothing when no row is open.
-
-
-
-						buiOpeFun( picCurObj, picIteArr ); // What: Build Open Call. Why: A new item starts as a local draft with the same defaults the store would give it, and its row opens. How: This builds and opens an item for picCurObj from its current items.
-
-
-					};
-
-
-
-					// #region keeCloFun
-
-					/**
-					 * keeCloFun = Keep Close Function
-					 *
-					 * @summary
-					 * Commits the open row's draft, then closes the row only
-					 * when the given item is still the open one, so a close
-					 * arriving after another row opened leaves that row alone.
-					 *
-					 * @author z4nta0 <https://github.com/z4nta0>
-					 *
-					 * @param iteIdeStr - Item Identifier String: The ID of the
-					 *                    item whose row is closing.
-					 *
-					 * @returns This function does not return anything.
-					 *
-					 * @example
-					 * ```ts
-					 * keeCloFun(iteIdeStr) // => void
-					 * ```
-					 *
-					*/
-
-					const keeCloFun = ( iteIdeStr : string ) => { // What: Keep Close Function. Why: The row's own collapse chevron and IteEdiCom's own "Save" both mean "keep this, I'm done", so both need the exact same cleanup, kept in one place so neither can drift out of sync with the other. How: This keeps the open draft, then closes the row only if this item is still the open one.
-
-
-						keeIteFun(); // What: Keep Item Call. Why: The collapse chevron and "Save" both keep the row's edits. How: This commits the open draft, adding a brand-new item to its picker (the store, or the draft picker's local items) first.
-
-						cloOpeFun( iteIdeStr, setOpeIteStr ); // What: Open Item Close Guard. Why: Only close if this item is still the open one (it might already have changed). How: This nulls opeIteStr only when it currently equals iteIdeStr.
-
-
-					};
-
-					// #endregion keeCloFun
-
-					// #endregion Card Item Actions
+					const picCurObj = entCurObj.picObj!;  // What: Picker Current Object. Why: Every remaining branch below is a real picker card and needs its own record. How: This reads entCurObj.picObj. // What: Non-Null Note. Why: The Conditionals and Reminders entries already returned above, and every picker entry carries its record. How: The ! tells TypeScript picObj is set here.
+					const isaDraBoo = !!entCurObj.draBoo; // What: Is-A Draft Boolean. Why: The draft's own card renders slightly differently (always expanded with its header toggle disabled, Items starts closed). How: This checks entCurObj.draBoo.
 
 
 
 					return (
 
 
-						<section
+						<PicCarCom
 							key={ picCurObj.id }
-							ref={ isaDraBoo ? draCarRef : undefined } // What: Draft Card Reference Guard. Why: Only the draft card needs a handle for its scroll. How: This attaches draCarRef to the draft card and no reference to any other card.
 
-							className={` ${ cssModObj.datCatSec }   ${ rmvPicStr === picCurObj.id ? cssModObj.datCatSecRemoving : '' }   ${ hetPicBoo ? cssModObj.datCatSecTour : '' } `}
-
-							style={{
-								animationDelay : ( isaDraBoo ? 0 : entIndNum * 45 ) + 'ms',
-
-								...( isaDraBoo ? { scrollMarginTop : 'var( --spa-ver-bas )' } : {} ),                        // Spacing Vertical Base ~= 14.572px
-								...( rmvPicStr === picCurObj.id && rmvHeiNum ? { '--cat-rmv-hei' : rmvHeiNum + 'px' } : {} ) // What: Removing Height Spread. Why: A removing card's collapse must start from its own measured height. How: This sets --cat-rmv-hei for the datCatSecRemoveFold keyframes only while this card is the one being removed.
-							}}
-
-							data-card-vacation-active={ allVacBoo || undefined } // What: Card Vacation Active Attribute. Why: A picker with every item on vacation fades back. How: This sets the presence-only attribute while allVacBoo is true.
-							data-element-name-hook='datCatSec'
-							data-picker-row-identifier={ picCurObj.id }
-
-							onAnimationEnd={ ( aniEveObj ) => { // What: On Animation End Handler. Why: A removed picker must leave the store only after its exit animation has played. How: This deletes the picker and clears rmvPicStr once the card itself (not a child) finishes animating while marked for removal.
-
-
-								if ( aniEveObj.target === aniEveObj.currentTarget && rmvPicStr === picCurObj.id ) { // What: Removal Finished Guard. Why: The card must actually be removed from the store only once its own removal animation (not a child's) has genuinely finished. How: This checks the event's own target/currentTarget match and that this card is still the one marked removing.
-
-
-									actStoObj.delPicFun( picCurObj.id ); // What: Remove Picker Call. Why: This is the actual, final destructive action, deferred until the animation finished. How: This removes picCurObj.id from the store.
-
-									setRmvPicStr( null ); // What: Removing Clear Call. Why: The removal-animation flag must clear once it's actually done its job. How: This resets rmvPicStr to null.
-
-
-								}
-
-
-							} }
-						>{ /* What: Data Category Section Element. Why: This is one picker's own top-level card, matching every other Data tab category's own outer landmark. How: This plays the removal animation via rmvPicStr/onAnimationEnd, and renders the header + ColDisCom-wrapped body below. Its data-element-name-hook is read by the tours, help mode, the removal animation code, and the test suites. */ }
-
-
-							<CatHeaCom
-								butDisBoo={ isaDraBoo || detPicBoo } // What: Header Disabled Check. Why: A draft card always stays expanded, and some edit tour steps need this picker kept open. How: This disables the collapse toggle for a draft, and while detPicBoo guards those steps.
-								couOneNum={ eliCouNum }
-								couTwoNum={ picIteArr.length }
-								namStr={ picCurObj.name }
-								secOpeBoo={ secOpeBoo }
-
-								onButFun={ () => togSecFun( picCurObj.id ) }
-
-								onHeaFun={ ( cliEveObj ) => { // What: On Click Handler. Why: Clicking anywhere on the header outside a real button toggles the card. How: This toggles the section unless it's a draft, the tour is guarding the header, or the click landed on a button.
-
-
-									const notButBoo = !( cliEveObj.target as Element ).closest( 'button' ); // What: Not Button Boolean. Why: A click on a real button inside the header has its own action. How: This checks the click target isn't inside a button. // What: Type Assertion Note. Why: An event's target is typed as any EventTarget. How: It's read as an element, since a click always lands on one.
-									const notDetBoo = !detPicBoo;                                           // What: Not Disable-Edit-Tour Boolean. Why: The Edit Items tour guards the header during some steps. How: This negates detPicBoo.
-									const notDraBoo = !isaDraBoo;                                           // What: Not Draft Boolean. Why: A draft card is always expanded. How: This negates isaDraBoo.
-
-									const togSecBoo = notDraBoo && notDetBoo && notButBoo; // What: Toggle Section Boolean. Why: The header only toggles when all 3 checks pass. How: This ANDs them.
-
-
-									if ( togSecBoo ) togSecFun( picCurObj.id ); // What: Toggle Section Guard. Why: This is the actual toggle. How: This calls togSecFun when togSecBoo is true.
-
-
-								} }
-							>{ /* What: Category Header Component. Why: Every Data tab section opens with the same header shape (chevron, name, and count). How: This passes the card's own name, counts, open state, and toggle handler, with a header click handler that toggles the card from a click outside a real button, and holds the tags and the active toggle after the toggle. */ }
-
-
-								<span className={ cssModObj.catRigSpa }>{ /* What: Category Right Span Element. Why: The type/group tags and the active toggle need one grouped slot so that, at 500px wide and below, they stack together in place, freeing width for the name. How: This wraps the tags span and the vacTogBut button below. */ }
-
-
-									<span className={ cssModObj.catTagSpa }>{ /* What: Category Tags Span Element. Why: The type and group pills each take a fixed width so they line up across every card regardless of text length, stacking in a column at 500px wide and below. How: This wraps 2 InfTipCom-wrapped labels below. */ }
-
-
-										<InfTipCom
-											className={ cssModObj.catModSpa }
-
-											data-element-name-hook='catModSpa'
-
-											labTexStr={ SED_NAM_OBJ.MOD_DEF_OBJ[ picCurObj.mode ].labStr }
-											trnOnlBoo
-										>{ SED_NAM_OBJ.MOD_DEF_OBJ[ picCurObj.mode ].labStr }</InfTipCom>{ /* What: Category Mode Span Info Tip Component. Why: A long mode label like "Dynamic Weighted" can still truncate at this width. How: This reveals the full label on demand only when it's actually truncated. Its data-element-name-hook is read by help mode. */ }
-
-
-
-										<InfTipCom
-											className={ cssModObj.catGroSpa }
-
-											labTexStr={ picCurObj.group }
-											trnOnlBoo
-										>{ picCurObj.group }</InfTipCom>{ /* What: Category Group Span Info Tip Component. Why: A long group name can also still truncate at this width. How: This reveals the full name on demand only when it's actually truncated. */ }
-
-
-									</span>
-
-
-
-									<button
-										className={ cssModObj.vacTogBut }
-
-										aria-label={ `${ allVacBoo ? 'Inactive' : 'Active' }: all items in ${ picCurObj.name }` } // What: ARIA Label. Why: Speech control users say the words they see, so the name has to start with the visible "Active" or "Inactive", while still saying which picker it covers. How: This leads with the visible word and names the picker after it.
-										aria-pressed={ !!allVacBoo }
-										title='Active toggle for all items in this picker'
-
-										onClick={ ( cliEveObj ) => { // What: On Click Handler. Why: The vacation button sits inside the clickable header, so it must act alone. How: This stops propagation, then toggles every item's vacation.
-
-
-											cliEveObj.stopPropagation(); // What: Propagation Stop Call. Why: The click must not also toggle the card header underneath. How: This stops cliEveObj from bubbling.
-
-
-											if ( isaDraBoo ) setDraIteArr( ( preIteArr ) => preIteArr.map( ( curIteObj ) => ( { // What: Draft Toggle Branch. Why: A draft picker's items are local, so the toggle sets them directly. How: This sets every draft item's vacation flag to the opposite of allVacBoo.
-
-
-												...curIteObj, // What: Current Item Spread. Why: Every other field carries over as drafted. How: This spreads curIteObj first, so only the vacation flag below is overridden.
-
-												vacation : !allVacBoo // What: Vacation. Why: The bulk toggle flips every item the same way. How: This sets the flag to the opposite of allVacBoo.
-
-
-											} ) ) );
-
-											else actStoObj.togVacFun( picCurObj.id, 'picker' ); // What: Store Toggle Branch. Why: This is the actual vacation toggle for a stored picker. How: This calls togVacFun with the picker's ID and kind.
-
-
-										} }
-									>{ /* What: Vacation Toggle Button Element. Why: This is the actual bulk active/inactive control for every item in this picker at once. How: This stops the click from also toggling the card's own collapse, then toggles every item, locally for the draft card. */ }
-
-
-										<IcoSvgCom
-											className={ cssModObj.vacTogSvg }
-
-											icoNamStr={ allVacBoo ? 'mooEle' : 'spaEle' } // What: Vacation Icon Name. Why: The glyph reflects the bulk toggle's state. How: This picks the moon while allVacBoo is true and the sparkle otherwise.
-											sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
-										/>{ /* What: Icon SVG Component. Why: The bulk active/inactive toggle needs a recognizable glyph reflecting its own current state. How: This renders 'moon' while allVacBoo, 'sparkle' otherwise. */ }
-
-
-
-										<span
-											key={ allVacBoo ? 'inactive' : 'active' } // What: Label Key. Why: The label fades between its two states. How: This keys the span 'inactive' while allVacBoo is true and 'active' otherwise, so a change remounts it.
-
-											className={ cssModObj.vacLabSpa }
-										>{ allVacBoo ? 'Inactive' : 'Active' }</span>{ /* What: Vacation Label Span Element. Why: The toggle also needs its own live text, cross-faded via its own key change. How: This renders "Inactive" while allVacBoo, "Active" otherwise. */ }
-
-
-									</button>
-
-
-								</span>
-
-
-							</CatHeaCom>
-
-
-
-							<ColDisCom
-								isaInsBoo={ isaDraBoo }
-								open={ secOpeBoo }
-							>{ /* What: Collapse Disclosure Component. Why: The card's own body (Controls + Items) only needs to exist while it's actually expanded, instant (no animation) for a brand-new draft. How: This opens per secOpeBoo. */ }
-
-
-								<div
-									className={ cssModObj.catBodDiv }
-
-									data-element-name-hook='catBodDiv'
-								>{ /* What: Category Body Div Element. Why: The Controls and Items disclosures both belong in one grouped body. How: This wraps both nested disclosures below. Its data-element-name-hook is read by the tours and help mode. */ }
-
-
-									<CatTogCom
-										ref={ trgMapObj.setFun( picCurObj.id + ':controls' ) }
-
-										colValBoo={ conColBoo }
-										disValBoo={ detConBoo }
-										kicTexStr='Controls'
-										sumTexStr={ `${ Object.keys( SED_NAM_OBJ.MOD_DEF_OBJ ).length } options` }
-										touValBoo={ hetConBoo }
-
-										onClick={ () => actStoObj.togColFun( picCurObj.id + ':controls' ) }
-									/>{ /* What: Category Toggle Component. Why: This picker's own pick-algorithm/schedule config moved here from Settings, so it needs its own nested disclosure toggle. How: This toggles the persisted ':controls' entry, disabled during the guarded tour step, hinting at the number of pick options while collapsed. */ }
-
-
-
-									<ColDisCom
-										isaInsBoo={ isaDraBoo }
-										open={ !conColBoo }
-										trgEleFun={ trgMapObj.getFun( picCurObj.id + ':controls' ) }
-									>{ /* What: Collapse Disclosure Component. Why: PicConCom only needs to exist while the Controls disclosure is actually open. How: This opens per !conColBoo. */ }
-
-
-										<PicConCom
-											actStoObj={ actStoObj }
-											allGroArr={ exiGroArr }
-											conIteArr={ conIteArr } // What: Conditionals Array. Why: The controls need the full conditional list, which the tab already read with its empty fallback. How: This passes conIteArr.
-											hasNewBoo={ ownNewBoo }
-											incDaiBoo={ incDaiBoo }
-											isaNewBoo={ isaDraBoo }
-											iteSecBoo={ draIteBoo }
-											picDatObj={ picCurObj }
-											picIteArr={ picIteArr }
-
-											onCanNewFun={ canNewFun }
-											onColConFun={ () => actStoObj.togColFun( picCurObj.id + ':controls' ) }
-											onOpeSecFun={ () => { // What: On Open Section Function. Why: The draft's first "Add Items" click must open the Items section and also queue a ready-to-type new item. How: This opens draIteBoo and arms penAutBoo together.
-
-
-												setDraIteBoo( true ); // What: Draft Items Open Call. Why: The draft's own Items section starts closed and must open here. How: This sets draIteBoo to true.
-
-												setPenAutBoo( true ); // What: Pending Auto Set Call. Why: The first new item should be created once the section finishes opening. How: This sets penAutBoo to true.
-
-
-											} }
-											onPatNewFun={ isaDraBoo ? patNewFun : undefined } // What: On Patch New Function. Why: Only the draft card mirrors its Controls draft up, for its header and its new items' defaults. How: This passes patNewFun to the draft card only.
-											onReqDelFun={ () => delPicFun( picCurObj.id ) }
-											onSavNewFun={ savNewFun }
-										/>{ /* What: Picker Controls Component. Why: This is this picker's own full Controls body. How: This is passed the picker (or the local draft picker), its items, and every handler this card's own draft lifecycle needs. */ }
-
-
-									</ColDisCom>
-
-
-
-									<CatTogCom
-										colValBoo={ iteColBoo }
-										disValBoo={ detIteBoo }
-										kicTexStr='Items'
-										sumTexStr={ `${ picIteArr.length } ${ picIteArr.length === 1 ? 'item' : 'items' }` }
-										touValBoo={ hetIteBoo }
-
-										onClick={ () => isaDraBoo ? setDraIteBoo( ( preOpeBoo ) => !preOpeBoo ) : actStoObj.togColFun( picCurObj.id + ':items' ) } // What: Items Toggle Click. Why: A fresh draft has no persisted entry to toggle yet. How: This flips draIteBoo for a draft, otherwise the persisted ':items' entry.
-									/>{ /* What: Category Toggle Component. Why: The item list needs its own nested disclosure toggle, defaulting open except for a fresh draft. How: This toggles draIteBoo for a draft, otherwise the persisted ':items' entry, disabled during the guarded tour step, hinting at the item count while collapsed. */ }
-
-
-
-									<ColDisCom open={ !iteColBoo }>{ /* What: Collapse Disclosure Component. Why: The item rows themselves only need to exist while the Items disclosure is actually open. How: This opens per !iteColBoo. */ }
-
-
-										<React.Fragment>{ /* What: Items Fragment. Why: The add button, the sort control, and every item row are true siblings with no shared wrapper of their own. How: This groups all 3 pieces without adding an extra DOM node. */ }
-
-
-											<RowAddCom
-												butRef={ trgMapObj.setFun( picCurObj.id + ':add' ) }
-
-												disValBoo={ detAddBoo }
-												labStr={ `Add to ${ picCurObj.name.toLowerCase() }` }
-												tourDisBoo
-												tutProBoo={ tutProBoo }
-
-												onClick={ staAddFun }
-											/>{ /* What: Row Add Component. Why: The add-item row is the same control every Data tab list opens with. How: This passes the picker's own label, tutorial flag, button ref, disabled flag, and staAddFun, and always marks its disabled stand-in with the tour attribute. */ }
-
-
-
-											{ picIteArr.length > 1 && ( // What: Multiple Items Check. Why: A sort control is only useful once there's more than one item to sort. How: This renders SorSelCom only while picIteArr has 2 or more entries.
-
-
-												<SorSelCom
-													labTexStr='Sort'
-													optLisArr={ pisOptFun( picCurObj.mode ) }
-													selIdeStr={ `iteSorSel--${ picCurObj.id }` }
-													value={ iteSorStr }
-
-													onChange={ ( keyValStr ) => actStoObj.setSorFun( picCurObj.id, keyValStr ) }
-												/> // What: Sort Select Component. Why: This is the actual control for reordering this picker's own item list, mode-dependent per pisOptFun. How: This commits the chosen key as this picker's own persisted item sort.
-
-
-											) }
-
-
-
-											{ disIteArr.map( ( iteCurObj ) => { // What: Item Row Map. Why: One collapsible row is needed per item, in disIteArr's own (freeze-aware) order. How: This computes this item's own meta text, then renders its closed/open row and editor below.
-
-
-												const iteOpeBoo = opeIteStr === iteCurObj.id; // What: Item Open Boolean. Why: This specific row needs to know whether it is the currently-open one. How: This compares iteCurObj.id against opeIteStr.
-
-												const { easeMax : easMaxNum, easeMin : easMinNum } = PIC_NAM_OBJ.iteEasFun( iteCurObj, falEasObj ); // What: Ease Maximum Number. Why: The meta text below needs this item's own (or the fallback) ease-max value. How: This destructures iteEasFun's easeMax, which falls back to falEasObj's own, then the engine's default band. // What: Ease Minimum Number. Why: The meta text below needs this item's own (or the fallback) ease-min value, same fallback the picking engine itself uses. How: This destructures iteEasFun's easeMin, which falls back the same way.
-
-												const sooValNum = PIC_NAM_OBJ.driDayFun( easMaxNum ); // What: Soonest Value Number. Why: The meta text's own day-band needs its own near end. How: This converts easMaxNum into a day count.
-												const latValNum = PIC_NAM_OBJ.driDayFun( easMinNum ); // What: Latest Value Number. Why: Same reasoning as sooValNum, for the far end. How: This converts easMinNum into a day count.
-
-												const rowSumStr = iteCurObj.vacation // What: Row Summary String. Why: The closed row's own summary line depends entirely on whether the item is on vacation, then on the picker's own mode. How: This picks "Inactive", an ease-band range, a weight, or "Equal chance".
-													? 'Inactive'                                                                                 // What: Vacation Summary Branch. Why: An item on vacation just says so. How: This returns the literal "Inactive".
-													: isaEasBoo                                                                                  // What: Ease Mode Check. Why: An ease item summarizes its day band instead of a weight. How: This checks isaEasBoo.
-													? `${ sooValNum }–${ latValNum } ${ CAD_NAM_OBJ.uniWorFun( picCurObj.cadence, latValNum ) }` // What: Day Band Branch. Why: An ease item reads as its soonest-to-latest range. How: This joins both ends with the cadence's unit word.
-													: useWeiBoo                                                                                  // What: Weighted Mode Check. Why: A weighted or dynamic item summarizes its weight. How: This checks useWeiBoo.
-													? `Weight w${ iteCurObj.weight }`                                                            // What: Weight Branch. Why: A weighted item shows its weight. How: This prefixes the weight with "w".
-													: 'Equal chance';                                                                            // What: Equal Chance Branch. Why: A plain random item has no weight to show. How: This returns the literal "Equal chance".
-
-
-
-												return (
-
-
-													<div
-														key={ iteCurObj.id }
-														ref={ iteOpeBoo ? opeRowRef : undefined } // What: Open Row Reference Guard. Why: Only the open row needs a handle so a new item can scroll into view. How: This attaches opeRowRef to this row only while it is the open one.
-
-														className={` ${ cssModObj.lisIteDiv }   ${ insIteStr === iteCurObj.id ? cssModObj.lisIteDivInsert : '' }   ${ hetRowBoo ? cssModObj.lisIteDivTour : '' } `}
-
-														data-element-name-hook='lisIteDiv'
-														data-row-edit-active={ iteOpeBoo || undefined } // What: Row Edit Active Attribute. Why: An open row's header stops reacting like a button and its chevron turns the accent color. How: This sets the presence-only attribute while iteOpeBoo is true.
-														data-row-vacation-active={ iteCurObj.vacation || undefined } // What: Row Vacation Active Attribute. Why: An item on vacation reads quieter than the rest. How: This sets the presence-only attribute while the item is on vacation.
-
-														onAnimationEnd={ () => { if ( insIteStr === iteCurObj.id ) setInsIteStr( null ); } } // What: Insert Animation End Guard. Why: Only the row flagged as just inserted should clear the flag. How: This resets insIteStr once this row's animation ends while it is the flagged row.
-													>{ /* What: List Item Div Element. Why: Every item needs its own collapsible row wrapper, capturing the entrance/insert animation and the tour highlight. How: This clears insIteStr once this row's own insert animation finishes. Its data-element-name-hook is read by the tours, help mode, and the test suites. */ }
-
-
-														<RowHeaCom
-															butRef={ trgMapObj.setFun( iteCurObj.id ) }
-															chvSvgBoo
-															claObj={ cssModObj }
-															edtBoo={ iteOpeBoo }
-															focInpRef={ focInpRef }
-															inpMaxNum={ 60 }
-															inpPlaStr='Vacuum'
-															namStr={ iteCurObj.name }
-															selNewFun={ () => newIteRef.current === iteCurObj.id } // What: Select New Function. Why: A brand-new item opens with a default name that typing should replace outright, while an existing item's name is edited in place. How: This is true only for the not-yet-kept new item, read when the input first takes focus.
-															sumEle={ rowSumStr } // What: Summary Element. Why: The closed row's meta line summarizes the item's state. How: This passes rowSumStr.
-															valStr={ draIteObj && draIteObj.id === iteCurObj.id ? draIteObj.name : iteCurObj.name } // What: Value. Why: The open row's name lives in its draft until the row is kept. How: This shows the draft's name when the draft belongs to this item, else the item's own.
-
-															ariExpBoo={ iteOpeBoo }
-															ariLabStr='Item name'
-
-															onChvCliFun={ () => { reqFocFun( trgMapObj.getFun( iteCurObj.id ) ); keeCloFun( iteCurObj.id ); } } // What: Collapse Click. Why: The chevron button is replaced by the closed row's button, so focus must move there instead of falling to the page. How: This asks for focus on that row button, then keeps and closes the row.
-															onNamChaFun={ ( namValStr ) => patDraFun( { name : namValStr } ) }
-															onRowCliFun={ () => { // What: On Click Handler. Why: Opening this row closes whichever row was open, and closing keeps its edits. How: This keeps the open draft, then opens this row.
-
-
-																keeIteFun(); // What: Keep Item Call. Why: The row giving way keeps its edits. How: This calls keeIteFun, which does nothing when no row is open.
-
-																setOpeIteStr( iteCurObj.id ); // What: Open Item Set Call. Why: This row's own editor opens. How: This sets opeIteStr to this item's ID.
-
-
-															} }
-														/>{ /* What: Row Header Component. Why: Every item needs its own header that swaps between a live name input and a plain toggle button. How: This renders the shared RowHeaCom with this list's own classes, hooks, and handlers, so the header looks and behaves the same in every Data tab list. */ }
-
-
-
-														<ColDisCom
-															open={ iteOpeBoo }
-															trgEleFun={ trgMapObj.getFun( iteCurObj.id ) }
-														>{ /* What: Collapse Disclosure Component. Why: This row's own editor only needs to exist while it's actually open. How: This opens only while iteOpeBoo is true. */ }
-
-
-															<div className={ cssModObj.iteEdiDiv }>{ /* What: Item Editor Div Element. Why: IteEdiCom needs its own wrapper matching every other editor body in this file. How: This wraps IteEdiCom below. */ }
-
-
-																<IteEdiCom
-																	isaNewBoo={ newIteRef.current === iteCurObj.id }
-																	iteCouNum={ picIteArr.length }
-																	iteDatObj={ draIteObj && draIteObj.id === iteCurObj.id ? draIteObj : iteCurObj } // What: Item Data Object. Why: The open row's editor shows its draft, while one still collapsing after a close shows the item itself. How: This picks the draft only when it belongs to this row's own item.
-																	picDatObj={ picCurObj }
-																	picIteArr={ picIteArr }
-
-																	onCanEdiFun={ () => { // What: On Cancel Edit Function. Why: Cancelling drops the row's draft, and a brand-new item goes away entirely. How: This marks the draft handled and closes the row, then drops a new item once the row's collapse animation finishes.
-
-
-																		canRowFun( draIteObj, hanDraRef, newIteRef, () => setNewIteObj( null ), () => reqFocFun( trgMapObj.getFun( picCurObj.id + ':add' ) ), iteCurObj.id, setOpeIteStr ); // What: Cancel Row Call. Why: Cancelling drops the row's draft, closes it, and drops a brand-new item once the row's collapse has played. How: This hands canRowFun the draft, the handled and new-item refs, a drop that clears newIteObj, a focus request for the "Add to" button that opened the row, the item's ID, and the open item setter.
-
-
-																	} }
-																	onDelIteFun={ () => { // What: On Delete Item Function. Why: Deleting an item should let its row collapse before the store drops it. How: This marks the draft handled and closes the row, then removes the item right away under reduced motion or after the collapse otherwise.
-
-
-																		hanDraRef.current = draIteObj; // What: Handled Draft Mark. Why: A deleted item's draft must not be kept by the row's unmount. How: This records the dropped draft.
-
-
-																		cloOpeFun( iteCurObj.id, setOpeIteStr ); // What: Open Item Close Guard. Why: Only close if this item is still the open one. How: This nulls opeIteStr only when it currently equals iteCurObj.id.
-
-
-
-																		const delActObj = isaDraBoo ? draActObj : actStoObj; // What: Delete Actions Object. Why: A draft picker's item is removed from draIteArr, any other from the store. How: This picks draActObj inside the draft card, else actStoObj.
-																		const rmvIdeStr = iteCurObj.id;                      // What: Remove Identifier String. Why: The (possibly deferred) removal below needs a stable copy of this item's own ID. How: This reads iteCurObj.id once.
-
-																		const nexIdeStr = disIteArr[ disIteArr.findIndex( ( rowCurObj ) => rowCurObj.id === rmvIdeStr ) + 1 ]?.id; // What: Next Identifier String. Why: Focus should land on the row that takes this one's place. How: This reads the ID of the displayed row after this one, undefined for the last row.
-
-
-																		reqFocFun( firTarFun( trgMapObj.getFun( nexIdeStr ?? '' ), trgMapObj.getFun( picCurObj.id + ':add' ) ) ); // What: Focus Request Call. Why: The deleted row's own "Delete" goes with the row, so focus would fall to the page. How: This asks for the next row's button, else the "Add to" button.
-
-																		annStaFun( 'Item deleted.' ); // What: Item Deleted Announce Call. Why: A screen-reader user needs to hear that the delete worked, since the row goes away. How: This announces a fixed confirmation.
-
-
-
-																		if ( redMotFun() ) { delActObj.delIteFun( rmvIdeStr ); return; } // What: Reduced Motion Guard. Why: A user who prefers reduced motion should see this happen instantly. How: This removes the item directly and returns.
-
-
-
-																		setTimeout( () => delActObj.delIteFun( rmvIdeStr ), durMilFun( 'p02' ) ); // What: Deferred Remove Call. Why: The actual removal must wait until the row's own collapse animation finishes. How: This calls delIteFun after that animation's duration. // Duration Base Plus 2 ~= 277.0ms
-
-
-																	} }
-																	onPatIteFun={ patDraFun }
-																	onSavEdiFun={ () => { // What: Item Save Handler. Why: "Save" keeps the row's edits and tells screen reader users the result, which the collapse chevron's own keep does not. How: This calls keeCloFun, then announces a fixed confirmation.
-
-
-																		keeCloFun( iteCurObj.id ); // What: Keep Close Call. Why: "Save" keeps and closes the row the same way the chevron does. How: This calls keeCloFun with the row's ID.
-
-																		annStaFun( 'Item saved.' ); // What: Item Saved Announce Call. Why: A screen-reader user needs to hear that the save worked, since the editor closes. How: This announces a fixed confirmation.
-
-
-																	} }
-																/>{ /* What: Item Editor Component. Why: This is the shared picker-item editor, reused so Today and Data stay exact copies. How: This is passed the row's draft (or its item while closing), its picker and items, and every handler this row's own lifecycle needs. */ }
-
-
-
-																<UnmWatCom onUnmWatFun={ () => { if ( opeIteStr === iteCurObj.id ) cloIteFun(); } } />{ /* What: Unmount Watcher Component. Why: A row that disappears without its own chevron or "Save" (its card collapsing, say) still keeps its edits. How: This keeps and closes the row when the watcher unmounts while this row is still the open one, so a row finishing its close animation after another opened leaves that one alone. */ }
-
-
-															</div>
-
-
-														</ColDisCom>
-
-
-													</div>
-
-
-												);
-
-
-											})}
-
-
-										</React.Fragment>
-
-
-									</ColDisCom>
-
-
-								</div>
-
-
-							</ColDisCom>
-
-
-						</section>
+							actStoObj={ actStoObj }
+							buiOpeFun={ buiOpeFun }
+							canNewFun={ canNewFun }
+							cloIteFun={ cloIteFun }
+							colMapObj={ colMapObj }
+							conIteArr={ conIteArr }
+							delPicFun={ delPicFun }
+							detAddBoo={ detAddBoo }
+							detConBoo={ detConBoo }
+							detIteBoo={ detIteBoo }
+							detPicBoo={ detPicBoo }
+							draActObj={ draActObj }
+							draCarRef={ draCarRef }
+							draIteArr={ draIteArr }
+							draIteBoo={ draIteBoo }
+							draIteObj={ draIteObj }
+							entIndNum={ entIndNum }
+							exiGroArr={ exiGroArr }
+							focInpRef={ focInpRef }
+							froIndRef={ froIndRef }
+							hanDraRef={ hanDraRef }
+							hetConBoo={ hetConBoo }
+							hetIteBoo={ hetIteBoo }
+							hetPicBoo={ hetPicBoo }
+							hetRowBoo={ hetRowBoo }
+							insIteStr={ insIteStr }
+							isaDraBoo={ isaDraBoo }
+							keeIteFun={ keeIteFun }
+							newIteObj={ newIteObj }
+							newIteRef={ newIteRef }
+							opeIteStr={ opeIteStr }
+							opeRowRef={ opeRowRef }
+							patDraFun={ patDraFun }
+							patNewFun={ patNewFun }
+							picCurObj={ picCurObj }
+							reqFocFun={ reqFocFun }
+							rmvHeiNum={ rmvHeiNum }
+							rmvPicStr={ rmvPicStr }
+							savNewFun={ savNewFun }
+							setDraIteArr={ setDraIteArr }
+							setDraIteBoo={ setDraIteBoo }
+							setInsIteStr={ setInsIteStr }
+							setNewIteObj={ setNewIteObj }
+							setOpeIteStr={ setOpeIteStr }
+							setPenAutBoo={ setPenAutBoo }
+							setRmvPicStr={ setRmvPicStr }
+							staAppObj={ staAppObj }
+							togSecFun={ togSecFun }
+							trgMapObj={ trgMapObj }
+							tutProBoo={ tutProBoo }
+						/> // What: Picker Card Component. Why: Each picker, and the in-progress draft, renders as one card. How: This is passed the card's own picker and position plus the tab's state, setters, and handlers it works through.
 
 
 					);

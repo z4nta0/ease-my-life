@@ -344,7 +344,7 @@ function useTrgMapFun () : TrgMapTyp {
 
 // #region Exports
 
-export { firTarFun, neaUsaFun, undTarFun, useFocHanFun, useTrgMapFun }; // What: Named Exports. Why: Closing controls across the app share this handoff. How: This exports firTarFun, neaUsaFun, undTarFun, useFocHanFun, and useTrgMapFun by name.
+export { firTarFun, neaUsaFun, undTarFun, useFocHanFun, useTrgMapFun, type FocTarTyp, type TrgMapTyp }; // What: Named Exports. Why: Closing controls across the app share this handoff, and a component passing its request function or trigger map down types them. How: This exports the functions and the FocTarTyp and TrgMapTyp types by name.
 
 // #endregion Exports
 
