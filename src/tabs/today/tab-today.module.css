@@ -2071,6 +2071,9 @@
 
 }
 
+
+/* #region onbTexPar */
+
 .onbTexPar { /* What: Onboarding Text Paragraph. Why: The explanation reads small and muted, capped so it wraps comfortably. How: This sets muted text capped at the small text width. */
 
 
@@ -2133,6 +2136,9 @@
 
 
 }
+
+/* #endregion onbTexPar */
+
 
 .onbGenSpa,
 .genLisSpa { /* What: Onboarding Generate Span And Generate List Span. Why: A blocked action stands in as an info tip styled like the button it replaces. How: This lays out the label in a rounded pill that eases its fill, border color, text color, press, and focus ring. */
