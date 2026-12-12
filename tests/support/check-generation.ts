@@ -69,6 +69,8 @@ type IssAddTyp = ( issMesStr : string ) => void; // What: Issue Add Type. Why: T
 
 const EPS_VAL_NUM = 1e-6; // What: Epsilon Value Number. Why: Ease values are floats built from repeated division and addition. How: This is the tolerance for comparing them.
 
+const STA_FIE_ARR = [ 'chargeStep', 'value', 'weight' ] as const; // What: Staged Field Array. Why: The item fields a staged update can set are compared the same way in the generation and completion checks. How: This lists them, kept literal so they index the update rows' own fields. // What: Type Assertion Note. Why: The field names must stay literal so they index the rows' own fields. How: The as const tells TypeScript the names are exactly those three.
+
 // #endregion Constants
 
 
@@ -342,7 +344,7 @@ const cmpUpdFun = ( expUpdArr : PicUpdTyp[], actUpdArr : PicUpdTyp[], issAddFun 
 
 
 
-		for ( const fieNamStr of [ 'chargeStep', 'value', 'weight' ] as const ) if ( fieNamStr in expRowObj && !neaEquFun( expRowObj[ fieNamStr ], actRowObj[ fieNamStr ] ) ) issAddFun( `${ labTexStr }: item ${ iteIdeStr } ${ fieNamStr } expected ${ expRowObj[ fieNamStr ] }, staged ${ actRowObj[ fieNamStr ] }` ); // What: Field Compare Loop. Why: Each field the rules fix must match. How: This compares the fields the expected row sets. // What: Type Assertion Note. Why: The field names must stay literal so they index the update rows' own fields. How: The as const tells TypeScript the names are exactly those three.
+		for ( const fieNamStr of STA_FIE_ARR ) if ( fieNamStr in expRowObj && !neaEquFun( expRowObj[ fieNamStr ], actRowObj[ fieNamStr ] ) ) issAddFun( `${ labTexStr }: item ${ iteIdeStr } ${ fieNamStr } expected ${ expRowObj[ fieNamStr ] }, staged ${ actRowObj[ fieNamStr ] }` ); // What: Field Compare Loop. Why: Each field the rules fix must match. How: This compares the fields the expected row sets.
 
 
 	}
@@ -961,7 +963,7 @@ const cheGenFun = ( preStaObj : StaAppTyp, genStaObj : StaAppTyp, dayIsoStr : st
 
 // #region Exports
 
-export { cheGenFun, type IssAddTyp, issFacFun, neaEquFun, steOkaFun, updMapFun }; // What: Named Exports. Why: cheGenFun checks each day's list, and the helpers and the issue callback's type the other checks use are shared beside it. How: This exports them by name.
+export { cheGenFun, type IssAddTyp, issFacFun, neaEquFun, STA_FIE_ARR, steOkaFun, updMapFun }; // What: Named Exports. Why: cheGenFun checks each day's list, and the helpers and the issue callback's type the other checks use are shared beside it. How: This exports them by name.
 
 // #endregion Exports
 

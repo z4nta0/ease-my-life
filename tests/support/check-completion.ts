@@ -3,11 +3,12 @@
 
 // #region Imports
 
-import { issFacFun } from './check-generation.ts'; // What: Issue Factory Function. Why: Every check collects its problems the same way. How: This builds the message list and the callback that prefixes and adds to it.
-import { locDayFun } from './clock.ts';            // What: Local Day Function. Why: Completion timestamps must fall on the simulated day. How: This reads their Chicago date.
-import { neaEquFun } from './check-generation.ts'; // What: Near Equal Function. Why: Ease values are floats. How: This compares them within float noise.
-import { steOkaFun } from './check-generation.ts'; // What: Step Okay Function. Why: Card and charge completions can roll a conditional's step. How: This checks a roll is legal.
-import { updMapFun } from './check-generation.ts'; // What: Update Map Function. Why: A check-off's staged rows are compared per item. How: This folds them into one row per item.
+import { issFacFun   } from './check-generation.ts'; // What: Issue Factory Function. Why: Every check collects its problems the same way. How: This builds the message list and the callback that prefixes and adds to it.
+import { locDayFun   } from './clock.ts';            // What: Local Day Function. Why: Completion timestamps must fall on the simulated day. How: This reads their Chicago date.
+import { neaEquFun   } from './check-generation.ts'; // What: Near Equal Function. Why: Ease values are floats. How: This compares them within float noise.
+import { STA_FIE_ARR } from './check-generation.ts'; // What: Staged Field Array. Why: The staged fields are compared one by one. How: This lists the fields an update row can set.
+import { steOkaFun   } from './check-generation.ts'; // What: Step Okay Function. Why: Card and charge completions can roll a conditional's step. How: This checks a roll is legal.
+import { updMapFun   } from './check-generation.ts'; // What: Update Map Function. Why: A check-off's staged rows are compared per item. How: This folds them into one row per item.
 
 
 import type { ConRcdTyp } from '../../src/core/data-model.ts'; // What: Conditional Record Type. Why: Completions can change conditionals. How: This types the conditional expectations.
@@ -55,6 +56,37 @@ import type { TodEntTyp } from '../../src/core/data-model.ts'; // What: Today En
 
 // #region Helpers
 
+// #region entConFun
+
+/**
+ * entConFun = Entry Conditional Function
+ *
+ * @summary
+ * Finds the conditional an entry belongs to in a state. A day-off card names
+ * its conditional itself, and any other entry reaches it through its
+ * picker, which may have none.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param staAppObj - State App Object: The state whose pickers are read.
+ * @param curEntObj - Current Entry Object: The entry whose conditional is
+ *                    wanted.
+ *
+ * @returns The conditional's ID, or nothing when the entry reaches none.
+ *
+ * @example
+ * ```ts
+ * entConFun(aftStaObj, curEntObj) // => conditional ID or undefined
+ * ```
+ *
+*/
+
+const entConFun = ( staAppObj : StaAppTyp, curEntObj : TodEntTyp ) : string | null | undefined => curEntObj.kind === 'dayoff' ? curEntObj.conditionalId : staAppObj.pickers.find( ( curPicObj ) => curPicObj.id === curEntObj.pickerId )?.conditionalId; // What: Entry Conditional Function. Why: A card names its conditional and a pick reaches it through its picker. How: This reads the card's own ID or the picker's.
+
+// #endregion entConFun
+
+
+
 // #region depCouFun
 
 /**
@@ -85,9 +117,9 @@ import type { TodEntTyp } from '../../src/core/data-model.ts'; // What: Today En
 const depCouFun = ( staAppObj : StaAppTyp, conIdeStr : string | null | undefined ) : number => staAppObj.today.entries.filter( ( depEntObj ) => { // What: Dependent Count Function. Why: A conditional charges and logs on the day's first done dependent. How: This counts the done entries, cards aside, whose picker shares conIdeStr.
 
 
-	const isaDonBoo = depEntObj.done;                                                                                              // What: Is-A Done Boolean. Why: Only done dependents count. How: This reads the entry's done flag.
-	const notDaoBoo = depEntObj.kind !== 'dayoff';                                                                                 // What: Not Day-Off Boolean. Why: Cards aren't dependents. How: This checks the entry's kind.
-	const samConBoo = staAppObj.pickers.find( ( curPicObj ) => curPicObj.id === depEntObj.pickerId )?.conditionalId === conIdeStr; // What: Same Conditional Boolean. Why: Only this conditional's dependents count. How: This checks the entry's picker's conditional.
+	const isaDonBoo = depEntObj.done;                                  // What: Is-A Done Boolean. Why: Only done dependents count. How: This reads the entry's done flag.
+	const notDaoBoo = depEntObj.kind !== 'dayoff';                     // What: Not Day-Off Boolean. Why: Cards aren't dependents. How: This checks the entry's kind.
+	const samConBoo = entConFun( staAppObj, depEntObj ) === conIdeStr; // What: Same Conditional Boolean. Why: Only this conditional's dependents count. How: This checks the entry's picker's conditional.
 
 	const isaDepBoo = notDaoBoo && isaDonBoo && samConBoo; // What: Is-A Dependent Boolean. Why: The count needs all three checks. How: This combines them.
 
@@ -135,10 +167,9 @@ const expConFun = ( preStaObj : StaAppTyp, aftStaObj : StaAppTyp, curEntObj : To
 
 	// #region Conditional Lookup
 
-	const picRcdObj = aftStaObj.pickers.find( ( curPicObj ) => curPicObj.id === curEntObj.pickerId );               // What: Picker Record Object. Why: A dependent's conditional comes from its picker. How: This looks the picker up.
-	const conIdeStr = curEntObj.kind === 'dayoff' ? curEntObj.conditionalId : picRcdObj && picRcdObj.conditionalId; // What: Conditional Identifier String. Why: Cards name their conditional; picks reach it through their picker. How: This reads whichever applies.
-	const preConObj = preStaObj.conditionals.find( ( curConObj ) => curConObj.id === conIdeStr );                   // What: Previous Conditional Object. Why: The expectation builds on the conditional before the click. How: This looks it up.
-	const aftConObj = aftStaObj.conditionals.find( ( curConObj ) => curConObj.id === conIdeStr );                   // What: After Conditional Object. Why: Rolled steps are read from the result. How: This looks it up after the click.
+	const conIdeStr = entConFun( aftStaObj, curEntObj );                                          // What: Conditional Identifier String. Why: Cards name their conditional; picks reach it through their picker. How: This reads whichever applies.
+	const preConObj = preStaObj.conditionals.find( ( curConObj ) => curConObj.id === conIdeStr ); // What: Previous Conditional Object. Why: The expectation builds on the conditional before the click. How: This looks it up.
+	const aftConObj = aftStaObj.conditionals.find( ( curConObj ) => curConObj.id === conIdeStr ); // What: After Conditional Object. Why: Rolled steps are read from the result. How: This looks it up after the click.
 
 	// #endregion Conditional Lookup
 
@@ -476,7 +507,7 @@ const cheDonFun = ( preStaObj : StaAppTyp, aftStaObj : StaAppTyp, entIdeStr : st
 		const isaPicBoo = !!entPenObj && entPenObj.pickedId === preIteObj.id && !!entPenObj.bumpPick; // What: Is-A Pick Boolean. Why: The picked item counts one more pick. How: This checks pickedId and bumpPick.
 
 
-		for ( const fieNamStr of [ 'chargeStep', 'value', 'weight' ] as const ) { // What: Staged Field Loop. Why: Each staged field lands exactly; unstaged ones stay. How: This compares each field. // What: Type Assertion Note. Why: The field names must stay literal so they index the item's own fields. How: The as const tells TypeScript the names are exactly those three.
+		for ( const fieNamStr of STA_FIE_ARR ) { // What: Staged Field Loop. Why: Each staged field lands exactly; unstaged ones stay. How: This compares each field.
 
 
 			const expValNum = updRowObj && fieNamStr in updRowObj ? updRowObj[ fieNamStr ] : preIteObj[ fieNamStr ]; // What: Expected Value Number. Why: A staged field takes its new value, any other keeps its old one. How: This picks whichever applies.
@@ -541,8 +572,7 @@ const cheDonFun = ( preStaObj : StaAppTyp, aftStaObj : StaAppTyp, entIdeStr : st
 
 	// #region Conditional Log Checks
 
-	const picRcdObj = preStaObj.pickers.find( ( curPicObj ) => curPicObj.id === preEntObj.pickerId );                                   // What: Picker Record Object. Why: A dependent reaches its conditional through its picker. How: This looks the picker up.
-	const conIdeStr = preEntObj.kind === 'dayoff' ? preEntObj.conditionalId : picRcdObj && picRcdObj.conditionalId;                     // What: Conditional Identifier String. Why: The log row belongs to that conditional. How: This reads it.
+	const conIdeStr = entConFun( preStaObj, preEntObj );                                                                                // What: Conditional Identifier String. Why: The log row belongs to that conditional. How: This reads it.
 	const conRcdObj = preStaObj.conditionals.find( ( curConObj ) => curConObj.id === conIdeStr );                                       // What: Conditional Record Object. Why: Only active conditionals log. How: This looks it up.
 	const hadRowBoo = preStaObj.conditionalLog.some( ( logRowObj ) => logRowObj.condId === conIdeStr && logRowObj.date === dayIsoStr ); // What: Had Row Boolean. Why: A conditional logs once a day. How: This checks for an earlier row today.
 	const depDonNum = depCouFun( aftStaObj, conIdeStr );                                                                                // What: Dependent Done Number. Why: Only the first dependent logs. How: This counts the conditional's done dependents after the click.
