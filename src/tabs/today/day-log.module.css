@@ -246,6 +246,8 @@
 
 }
 
+/* What: Panel Kicker Span Pointer. Why: The key's "Key" title is the same small mono label that heads the panel. How: Its rule sits in the panKicSpa region. */
+
 
 /* #region keyIteSpa */
 
@@ -1082,6 +1084,16 @@
 
 }
 
+
+/* #region staIcoSpa */
+
+/* What: Status Icon Span Pointer. Why: A row's status icon is the same tinted tile the key uses. How: Its rules sit in the staIcoSpa region under keyEntSpa. */
+
+/* What: Icon Glyph SVG Pointer. Why: The glyph in a row's tile is the same icon the key draws. How: Its rule sits in the staIcoSpa region under keyEntSpa. */
+
+/* #endregion staIcoSpa */
+
+
 .staPilSpa { /* What: Status Pill Span. Why: A row's status reads as a small mono pill. How: This sets small uppercase mono text on an unpadded pill that each kind fills in. */
 
 
@@ -1679,6 +1691,18 @@
 
 
 }
+
+
+/* #region staIcoSpa */
+
+/* What: Status Icon Span Pointer. Why: A reminder's status icon is the same tinted tile the key uses. How: Its rules sit in the staIcoSpa region under keyEntSpa. */
+
+/* What: Icon Glyph SVG Pointer. Why: The glyph in a reminder's tile is the same icon the key draws. How: Its rule sits in the staIcoSpa region under keyEntSpa. */
+
+/* #endregion staIcoSpa */
+
+/* What: Status Pill Span Pointer. Why: A due or skipped reminder's status pill is the same small mono pill the rows use. How: Its rules sit in the rowStaSpa region. */
+
 
 .notDueSpa { /* What: Not Due Span. Why: A reminder not due yet shows when it will be, quieter than a pill. How: This sets right-aligned small uppercase muted mono text. */
 
