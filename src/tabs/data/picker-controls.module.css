@@ -57,17 +57,6 @@
 
 
 }
-.picConFie { /* What: Picker Controls Fieldset. Why: The mode radio runs edge to edge under its heading, and the details group above already closes with a hairline, so no line of its own is needed. How: This pulls the fieldset past the body's padding, flush and borderless. */
-
-
-	border    : 0;
-	gap       : 0;
-	margin    : 0 calc( var( --spa-hor-bas ) * -1 ); /* Spacing Horizontal Base ~= -14.572px */
-	min-width : 0;
-	padding   : 0;
-
-
-}
 .conGroDiv--sched,
 .conGroDiv--items { /* What: Controls Group Div Schedule And Items. Why: The setting rows run edge to edge between hairlines. How: This pulls each group past the body's padding, flush, with a hairline above and below. */
 
@@ -77,16 +66,6 @@
 	gap           : 0;
 	margin        : 0 calc( var( --spa-hor-bas ) * -1 );             /* Spacing Horizontal Base ~= -14.572px */
 	padding       : 0;
-
-
-}
-.picFooDiv { /* What: Picker Footer Div. Why: The footer runs edge to edge below a hairline, with its buttons inset. How: This pulls it past the body's padding and pads it on every side but the bottom. */
-
-
-	border-top     : var( --bor-wid-sma ) solid var( --bor-mai-col ); /* Border Width Small ~= 0.499px, Border Main Color = oklch( 0.91 0.005 240 ) */
-	margin         : 0 calc( var( --spa-hor-bas ) * -1 );             /* Spacing Horizontal Base ~= -14.572px */
-	padding        : var( --spa-ver-bas ) var( --spa-hor-bas );       /* Spacing Vertical Base ~= 14.572px, Spacing Horizontal Base ~= 14.572px */
-	padding-bottom : 0;
 
 
 }
@@ -154,14 +133,6 @@
 
 
 }
-.basGroDiv { /* What: Basics Group Div. Why: The group pills can wrap onto several lines above 640px wide, so the label stays at the top. How: This aligns the row to its start. */
-
-
-	align-items : flex-start;
-
-
-}
-
 .basLabSpa { /* What: Basics Label Span. Why: Each row is named in a fixed-width muted column. How: This sets a fixed rhythm-step column nudged down to line up with the pills. */
 
 
@@ -227,6 +198,21 @@
 
 }
 
+/* #endregion basRowDiv */
+
+
+
+/* #region basGroDiv */
+
+.basGroDiv { /* What: Basics Group Div. Why: The group pills can wrap onto several lines above 640px wide, so the label stays at the top. How: This aligns the row to its start. */
+
+
+	align-items : flex-start;
+
+
+}
+
+/* What: Basics Label Span Pointer. Why: The group row is labeled like the name row, and the label rule is written once in the basRowDiv region. How: This marks where the shared basLabSpa rule applies, so the group pills' rules below sit under their parent. */
 
 
 /* #region groPilDiv */
@@ -672,8 +658,27 @@
 
 /* #endregion groPilDiv */
 
-/* #endregion basRowDiv */
+/* #endregion basGroDiv */
 
+/* #endregion conGroDiv */
+
+
+
+/* #region picConFie */
+
+/* What: Picker Controls Fieldset Pointer. Why: The fieldset stacks its pieces like every controls group, and that rule is written once in the first conGroDiv region. How: This marks where the shared conGroDiv rule applies, so the fieldset's own rule and its radio rules below sit under their parent. */
+
+.picConFie { /* What: Picker Controls Fieldset. Why: The mode radio runs edge to edge under its heading, and the details group above already closes with a hairline, so no line of its own is needed. How: This pulls the fieldset past the body's padding, flush and borderless. */
+
+
+	border    : 0;
+	gap       : 0;
+	margin    : 0 calc( var( --spa-hor-bas ) * -1 ); /* Spacing Horizontal Base ~= -14.572px */
+	min-width : 0;
+	padding   : 0;
+
+
+}
 
 
 /* #region modRadDiv */
@@ -940,6 +945,13 @@
 
 /* #endregion modRadDiv */
 
+/* #endregion picConFie */
+
+
+
+/* #region conGroDiv */
+
+/* What: Controls Group Div Pointer. Why: The schedule and item groups are more controls groups, and their rule is written once in the first conGroDiv region. How: This marks where the shared conGroDiv rule applies, so their rows' rules below sit under their parent. */
 
 
 /* #region setLinDiv */
@@ -1539,6 +1551,24 @@
 
 /* #endregion easConDiv */
 
+/* #endregion conGroDiv */
+
+
+
+/* #region picFooDiv */
+
+/* What: Picker Footer Div Pointer. Why: The footer stacks its pieces like every controls group, and that rule is written once in the first conGroDiv region. How: This marks where the shared conGroDiv rule applies, so the footer's own rule and its rows' rules below sit under their parent. */
+
+.picFooDiv { /* What: Picker Footer Div. Why: The footer runs edge to edge below a hairline, with its buttons inset. How: This pulls it past the body's padding and pads it on every side but the bottom. */
+
+
+	border-top     : var( --bor-wid-sma ) solid var( --bor-mai-col ); /* Border Width Small ~= 0.499px, Border Main Color = oklch( 0.91 0.005 240 ) */
+	margin         : 0 calc( var( --spa-hor-bas ) * -1 );             /* Spacing Horizontal Base ~= -14.572px */
+	padding        : var( --spa-ver-bas ) var( --spa-hor-bas );       /* Spacing Vertical Base ~= 14.572px, Spacing Horizontal Base ~= 14.572px */
+	padding-bottom : 0;
+
+
+}
 
 
 /* #region delConDiv */
@@ -1644,7 +1674,7 @@
 
 /* #endregion fooRowDiv */
 
-/* #endregion conGroDiv */
+/* #endregion picFooDiv */
 
 /* #endregion ediBodDiv */
 
