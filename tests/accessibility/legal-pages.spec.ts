@@ -3,7 +3,6 @@
 
 // #region Imports
 
-import { aniEndFun   } from '../support/accessibility.ts'; // What: Animation End Function. Why: The skip link slides into view on focus, so each check waits for it to land. How: This waits for every running animation to finish.
 import { expect      } from '@playwright/test';            // What: Expect. Why: Each check asserts on what it reads from the page. How: This compares each reading with what the page should show.
 import { keyProFun   } from '../support/scripted.ts';      // What: Keyboard Problems Function. Why: The pages have to be usable without a mouse, as the app is. How: This walks the page with Tab and returns every problem it meets.
 import { LEG_PAT_ARR } from '../support/states.ts';        // What: Legal Path Array. Why: Both legal pages get the same checks. How: This lists their addresses.
@@ -12,6 +11,7 @@ import { opeLegFun   } from '../support/states.ts';        // What: Open Legal F
 import { REF_WID_NUM } from '../support/accessibility.ts'; // What: Reflow Width Number. Why: WCAG's reflow criterion asks for no sideways scrolling at 320 CSS pixels. How: This is the width the reflow check opens each page at.
 import { SCA_WID_ARR } from '../support/app.ts';           // What: Scan Width Array. Why: Each legal page is scanned at a phone and a desktop width. How: This lists the two viewport widths.
 import { scaAxeFun   } from '../support/accessibility.ts'; // What: Scan Axe Function. Why: Each legal page gets the shared axe-core scan. How: This runs it on the page.
+import { skiLinFun   } from '../support/accessibility.ts'; // What: Skip Link Function. Why: Each legal page's skip link is walked the same way. How: This tabs to it, checks it sits on screen, and clicks it.
 import { test        } from '@playwright/test';            // What: Test. Why: Each check of each legal page is its own test. How: This declares them.
 import { vioLinFun   } from '../support/accessibility.ts'; // What: Violation Lines Function. Why: A failure should say what broke and where. How: This names each violation with its help text and the elements it found.
 
@@ -112,33 +112,9 @@ for ( const legPatStr of LEG_PAT_ARR ) { // What: Legal Page Loop. Why: Both pag
 
 		await opeLegFun( curPagObj, legPatStr, 375 ); // What: Page Open Call. Why: The link is checked at a phone width, where room is tightest. How: This opens and settles the page at 375px.
 
+		await skiLinFun( curPagObj ); // What: Skip Link Call. Why: The first Tab, the link's place on screen, and a plain click on it are checked the same way on every page. How: This walks the link.
 
-
-		// #region Skip Link Reach
-
-		await curPagObj.keyboard.press( 'Tab' ); // What: First Tab Press. Why: The skip link has to be the first stop. How: This moves focus onto the first focusable element.
-
-		await aniEndFun( curPagObj ); // What: Slide Finished Wait. Why: The link slides into view on focus, so it's judged where it lands. How: This waits for every running animation to finish.
-
-
-		const skiLinLoc = curPagObj.locator( '[data-element-name-hook~="skiLinAnc"]' ); // What: Skip Link Locator. Why: The checks read the skip link. How: This finds it by its hook.
-
-
-		await expect( skiLinLoc ).toBeFocused();                   // What: Skip Link Focus Assertion. Why: The first Tab has to land on the skip link. How: This checks it holds focus.
-		await expect( skiLinLoc ).toBeInViewport( { ratio : 1 } ); // What: Skip Link On Screen Assertion. Why: A focused link has to be wholly visible, not left partly above the screen. How: This checks all of it sits inside the viewport.
-
-		// #endregion Skip Link Reach
-
-
-
-		// #region Skip Link Activation
-
-		await skiLinLoc.click(); // What: Skip Link Click. Why: A plain click should move focus to the main content. How: This clicks the link.
-
-		await expect( curPagObj.locator( 'main' ) ).toBeFocused();              // What: Main Focus Assertion. Why: The next Tab should continue into the document. How: This checks the main holds focus.
 		await expect( curPagObj ).toHaveURL( new RegExp( `${ legPatStr }$` ) ); // What: Unchanged Address Assertion. Why: The skip link should leave no hash in the address. How: This checks the address still ends with the page's own path.
-
-		// #endregion Skip Link Activation
 
 
 	} );

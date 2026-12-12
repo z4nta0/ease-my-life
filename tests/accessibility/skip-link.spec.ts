@@ -4,9 +4,9 @@
 // #region Imports
 
 import { ALL_STA_ARR } from '../support/states.ts';        // What: All State Array. Why: The check runs on the app's plain, opened, and reachable states. How: This lists them, and the spec keeps the ones with no modal layer.
-import { aniEndFun   } from '../support/accessibility.ts'; // What: Animation End Function. Why: The skip link slides into view on focus, so each check waits for it to land. How: This waits for every running animation to finish.
 import { expect      } from '@playwright/test';            // What: Expect. Why: Each check asserts on what it reads from the page. How: This compares each reading with what the app should show.
 import { opeStaFun   } from '../support/states.ts';        // What: Open State Function. Why: Each state has to be opened and settled before its first Tab press. How: This loads it and waits for it.
+import { skiLinFun   } from '../support/accessibility.ts'; // What: Skip Link Function. Why: Each state's skip link is walked the same way. How: This tabs to it, checks it sits on screen, and clicks it.
 import { test        } from '@playwright/test';            // What: Test. Why: Each state's check is its own test. How: This declares them.
 
 // #endregion Imports
@@ -56,8 +56,6 @@ for ( const staRcdObj of SKI_STA_ARR ) { // What: Skip State Loop. Why: Every ta
 
 
 
-		// #region Skip Link Reach
-
 		await curPagObj.evaluate( () => { // What: Tab Start Reset Call. Why: A state's action clicks or focuses a control, which moves the browser's Tab starting point there, past the skip link. How: This focuses the root element for a moment, which puts the starting point at the top of the page.
 
 
@@ -72,30 +70,9 @@ for ( const staRcdObj of SKI_STA_ARR ) { // What: Skip State Loop. Why: Every ta
 		} );
 
 
-		await curPagObj.keyboard.press( 'Tab' ); // What: First Tab Press. Why: The skip link has to be the first stop. How: This moves focus onto the first focusable element.
-
-		await aniEndFun( curPagObj ); // What: Slide Finished Wait. Why: The link slides into view on focus, so it's judged where it lands. How: This waits for every running animation to finish.
-
-
-		const skiLinLoc = curPagObj.locator( '[data-element-name-hook~="skiLinAnc"]' ); // What: Skip Link Locator. Why: The checks read the skip link. How: This finds it by its hook.
-
-
-		await expect( skiLinLoc ).toBeFocused();                   // What: Skip Link Focus Assertion. Why: The first Tab has to land on the skip link. How: This checks it holds focus.
-		await expect( skiLinLoc ).toBeInViewport( { ratio : 1 } ); // What: Skip Link On Screen Assertion. Why: A focused link has to be wholly visible, not left partly above the screen. How: This checks all of it sits inside the viewport.
-
-		// #endregion Skip Link Reach
-
-
-
-		// #region Skip Link Activation
-
-		await skiLinLoc.click(); // What: Skip Link Click. Why: A plain click should move focus to the main area. How: This clicks the link.
-
-		await expect( curPagObj.locator( 'main' ) ).toBeFocused(); // What: Main Focus Assertion. Why: The next Tab should continue into the open tab. How: This checks the main area holds focus.
+		await skiLinFun( curPagObj ); // What: Skip Link Call. Why: The first Tab, the link's place on screen, and a plain click on it are checked the same way on every state. How: This walks the link.
 
 		expect( new URL( curPagObj.url() ).hash ).toBe( '' ); // What: No Hash Assertion. Why: The skip link should leave no hash in the address. How: This reads the address's hash once the click has been handled.
-
-		// #endregion Skip Link Activation
 
 
 	} );

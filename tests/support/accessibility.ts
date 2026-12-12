@@ -6,6 +6,9 @@
 import AxeBuiCla from '@axe-core/playwright'; // What: Axe Builder Class. Why: axe-core finds the mechanical accessibility failures, such as low contrast and missing names. How: This runs its scan against a Playwright page.
 
 
+import { expect } from '@playwright/test'; // What: Expect. Why: The skip link walk passes only when each check holds. How: This makes the assertions.
+
+
 import type { AxeResults } from 'axe-core';         // What: Axe Results. Why: A scan hands back its whole result. How: This types scaAxeFun's result.
 import type { Page       } from '@playwright/test'; // What: Page. Why: The overflow helper reads one page. How: This types its page parameter.
 import type { Result     } from 'axe-core';         // What: Result. Why: The violation helper reads axe-core's results. How: This types one rule's result, which @axe-core/playwright's scan returns.
@@ -163,6 +166,56 @@ async function sidOveFun ( curPagObj : Page ) : Promise< number > {
 
 
 
+// #region skiLinFun
+
+/**
+ * skiLinFun = Skip Link Function
+ *
+ * @summary
+ * Walks the skip link the way a keyboard user meets it: the first Tab has to
+ * land on it, once it has slid into view it has to sit wholly on screen, and
+ * a plain click on it has to move focus to the page's `<main>`. It leaves
+ * the address for the caller to check, since the page's own path differs.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The page, opened and settled, whose
+ *                    skip link is checked.
+ *
+ * @returns A promise that settles once the checks have passed, with no value.
+ *
+ * @example
+ * ```ts
+ * await skiLinFun(curPagObj) // => Promise<void>
+ * ```
+ *
+*/
+
+async function skiLinFun ( curPagObj : Page ) : Promise< void > {
+
+
+	await curPagObj.keyboard.press( 'Tab' ); // What: First Tab Press. Why: The skip link has to be the first stop. How: This moves focus onto the first focusable element.
+
+	await aniEndFun( curPagObj ); // What: Slide Finished Wait. Why: The link slides into view on focus, so it's judged where it lands. How: This waits for every running animation to finish.
+
+
+	const skiLinLoc = curPagObj.locator( '[data-element-name-hook~="skiLinAnc"]' ); // What: Skip Link Locator. Why: The checks read the skip link. How: This finds it by its hook.
+
+
+	await expect( skiLinLoc ).toBeFocused();                   // What: Skip Link Focus Assertion. Why: The first Tab has to land on the skip link. How: This checks it holds focus.
+	await expect( skiLinLoc ).toBeInViewport( { ratio : 1 } ); // What: Skip Link On Screen Assertion. Why: A focused link has to be wholly visible, not left partly above the screen. How: This checks all of it sits inside the viewport.
+
+	await skiLinLoc.click(); // What: Skip Link Click. Why: A plain click should move focus to the main content. How: This clicks the link.
+
+	await expect( curPagObj.locator( 'main' ) ).toBeFocused(); // What: Main Focus Assertion. Why: The next Tab should continue into the document. How: This checks the main holds focus.
+
+
+}
+
+// #endregion skiLinFun
+
+
+
 // #region vioLinFun
 
 /**
@@ -204,7 +257,7 @@ function vioLinFun ( vioResArr : Result[] ) : string[] {
 
 // #region Exports
 
-export { aniEndFun, AXE_TAG_ARR, REF_WID_NUM, scaAxeFun, sidOveFun, vioLinFun }; // What: Named Exports. Why: The rule set, the way violations are reported, the reflow width, and the overflow reading are each written once, here. How: This exports them by name.
+export { aniEndFun, AXE_TAG_ARR, REF_WID_NUM, scaAxeFun, sidOveFun, skiLinFun, vioLinFun }; // What: Named Exports. Why: The rule set, the way violations are reported, the reflow width, and the overflow reading are each written once, here. How: This exports them by name.
 
 // #endregion Exports
 
