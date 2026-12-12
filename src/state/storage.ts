@@ -3,6 +3,10 @@
 
 // #region Imports
 
+import { stoGetFun } from '../utils/storage-read.ts'; // What: Storage Get Function. Why: The mirror time is read without letting a blocked localStorage throw. How: This reads MIR_TIM_STR through it.
+import { stoSetFun } from '../utils/storage-read.ts'; // What: Storage Set Function. Why: The mirror time is written without letting a blocked localStorage throw. How: This writes MIR_TIM_STR through it.
+
+
 import type { PclRowTyp } from '../core/data-model.ts'; // What: Pick-Log Row Type. Why: Merging a partial mirror's pick log reads each row's date. How: This types the rows mirAdoFun filters.
 import type { RawSavTyp } from '../core/data-model.ts'; // What: Raw Save Type. Why: A save read back from storage hasn't been migrated yet. How: This types the cached state and every read that returns one.
 import type { StaAppTyp } from '../core/data-model.ts'; // What: State App Type. Why: Every write persists the current app state. How: This types each appStaObj parameter.
@@ -608,9 +612,7 @@ function wriLocFun ( appStaObj : StaAppTyp, fulWriBoo : boolean ) : boolean {
 
 
 
-		try { localStorage.setItem( MIR_TIM_STR, new Date().toISOString() ); } // What: Mirror Time Set Try. Why: The Settings storage panel reports backup freshness on a cold load, before any tab-hide has happened this session, so this timestamp must be persisted rather than kept only in memory. How: This writes the current time under MIR_TIM_STR.
-
-		catch {} // What: Mirror Time Set Guard. Why: A failure to record the freshness timestamp is a cosmetic loss, not a reason to fail the whole mirror write. How: This silently ignores any error from the inner setItem call above.
+		stoSetFun( MIR_TIM_STR, new Date().toISOString() ); // What: Mirror Time Set Call. Why: The Settings storage panel reports backup freshness on a cold load, before any tab-hide has happened this session, so this timestamp must be persisted rather than kept only in memory, and a failure to record it is a cosmetic loss, not a reason to fail the whole mirror write. How: This writes the current time under MIR_TIM_STR through stoSetFun, which ignores a refused write.
 
 
 
@@ -1450,15 +1452,7 @@ async function reqPerFun () : Promise< boolean > {
 async function staRepFun () : Promise< StoRepTyp > {
 
 
-	let mirTimStr = null; // What: Mirror Time String. Why: The mirror freshness timestamp is read from localStorage, which can itself throw. How: This starts null and is only assigned inside the try block below.
-
-
-
-	try { mirTimStr = localStorage.getItem( MIR_TIM_STR ); } // What: Mirror Time Read Try. Why: The mirror freshness timestamp must actually be read from localStorage before it can be reported. How: This assigns mirTimStr from whatever is currently stored under MIR_TIM_STR.
-
-	catch {} // What: Mirror Time Read Guard. Why: A blocked or inaccessible localStorage must not abort the rest of this status report. How: This silently leaves mirTimStr at its own null default instead of letting the read throw.
-
-
+	const mirTimStr = stoGetFun( MIR_TIM_STR ); // What: Mirror Time String. Why: The mirror freshness timestamp is reported in the status, and a blocked localStorage must not abort the rest of the report. How: This reads MIR_TIM_STR through stoGetFun, which gives null when the key is unset or the read throws.
 
 	const outStaObj : StoRepTyp = { bytNum : null, engStr : curEngStr, mirBoo : mirWriBoo, mirStr : mirTimStr, perBoo : false, quoNum : null, usaNum : null }; // What: Output Status Object. Why: This is the full report shape the Settings storage panel expects, seeded with everything already known synchronously. How: This is built once here and then filled in further by the awaited calls below.
 
