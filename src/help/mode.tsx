@@ -8,6 +8,7 @@ import React     from 'react';             // What: React. Why: HelOveCom is bui
 
 
 import { badRecFun    } from './geometry.ts';        // What: Badge Rect Function. Why: Each highlighted target's badge is positioned against its own rect. How: This is called once per highlighted target.
+import { CHR_ROW_ARR  } from './geometry.ts';        // What: Chrome Row Array. Why: Each highlight is clipped against the always-on-top chrome this table lists. How: This is mapped to the chrome elements found on the current page.
 import { claPadFun    } from './geometry.ts';        // What: Clamp Pad Function. Why: A highlight's padding must not spill past nearby app chrome. How: This is called once per highlighted target.
 import { cliChrFun    } from './geometry.ts';        // What: Clip Chrome Function. Why: A highlight must not paint over fixed app chrome above it. How: This is called once per highlighted target.
 import { cliHorFun    } from './geometry.ts';        // What: Clip Horizontal Function. Why: A highlight inside a horizontal scroller must stop at the scroller's own visible edges. How: This is called once per matched element of a mulBoo item.
@@ -377,21 +378,8 @@ function HelOveCom ( { actModBoo, helIteArr, onCloAllFun } : HocProTyp ) : React
 
 		// #region Chrome Collection
 
-		const chrSelArr = [ // What: Chrome Selector Array. Why: These are the pieces of always-on-top chrome a highlight is clipped against; the tab bar alone varies its own edge at runtime. How: This is mapped into real chrome items below.
-
-
-			[ '[data-element-name-hook~="todPagHed"]', 'top'  ], // What: Today Header Entry. Why: The Today header stays pinned above the scrolling list. How: This pairs its hook selector with the edge a highlight is clipped against.
-			[ '[data-element-name-hook~="groRaiAsi"]', 'top'  ], // What: Group Rail Entry. Why: The Today group rail stays pinned above the scrolling list. How: This pairs its hook selector with the edge a highlight is clipped against.
-			[ '[data-element-name-hook~="setRaiAsi"]', 'top'  ], // What: Settings Rail Entry. Why: The Settings section rail stays pinned above the scrolling page. How: This pairs its hook selector with the edge a highlight is clipped against.
-			[ '[data-element-name-hook~="appTabNav"]', 'auto' ], // What: Tab Bar Entry. Why: The tab bar's own clipped edge depends on its placement. How: This pairs its hook selector with the edge a highlight is clipped against.
-			[ '[data-element-name-hook~="ediBanDiv"]', 'top'  ]  // What: Edit Mode Banner Entry. Why: The Edit Mode banner stays pinned above the scrolling list. How: This pairs its hook selector with the edge a highlight is clipped against.
-
-
-		];
-
-
-		const chrMatArr = chrSelArr // What: Chrome Match Array. Why: Only chrome that actually exists on the current page (e.g. the Settings rail only on Settings) should ever be clipped against. How: This looks each selector up once per frame and drops any that found nothing.
-			.map( ( [ chrSelStr, chrSidStr ] ) => { // What: Chrome Lookup Callback. Why: Each chrome selector needs its own live element found before it can be measured. How: This queries chrSelStr once and wraps the result with its own selector and side, or null when nothing matched.
+		const chrMatArr = CHR_ROW_ARR // What: Chrome Match Array. Why: Only chrome that actually exists on the current page (e.g. the Settings rail only on Settings) should ever be clipped against. How: This looks each selector up once per frame and drops any that found nothing.
+			.map( ( { selStr : chrSelStr, sidStr : chrSidStr } ) => { // What: Chrome Lookup Callback. Why: Each chrome selector needs its own live element found before it can be measured. How: This queries chrSelStr once and wraps the result with its own selector and side, or null when nothing matched.
 
 
 				const chrDomEle = document.querySelector< HTMLElement >( chrSelStr ); // What: Chrome DOM Element. Why: The chrome item's own live element is what later gets measured and compared against targets. How: This queries chrSelStr once.

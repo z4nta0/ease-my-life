@@ -48,7 +48,46 @@ type HelRecTyp = BoxRecTyp & Partial< PadSidTyp > & { alwBelBoo? : boolean, badA
 
 // #region Constants
 
-const CHR_PRI_OBJ : Record< string, number > = { '[data-element-name-hook~="appTabNav"]' : 2, '[data-element-name-hook~="ediBanDiv"]' : 2, '[data-element-name-hook~="groRaiAsi"]' : 1, '[data-element-name-hook~="setRaiAsi"]' : 1, '[data-element-name-hook~="todPagHed"]' : 1 }; // What: Chrome Priority Object. Why: A target that is part of one chrome item (e.g. the nav bar's own [data-tab-button-key] buttons, "part of" the appTabNav hook element) must still be clippable against a different chrome item it visually sits behind, but never against one it sits in front of. How: This maps a chrome selector to a plain priority number; a higher number visually wins, and cliChrFun below skips clipping a target against any chrome item whose priority its own home chrome matches or beats (its own home chrome included). The ediBanDiv banner outranks the groRaiAsi rail specifically because on narrow viewports both become independently position:sticky near the same top offset, and the banner visually covers the rail wherever they overlap.
+/**
+ * CHR_ROW_ARR = Chrome Row Array
+ *
+ * @summary
+ * The pieces of always-on-top chrome a highlight is clipped against, in the
+ * order they are looked up. Every row shares this exact shape, and none
+ * repeat these fields' own boilerplate comments (see the "Repeated-shape
+ * object literals" comment exception in CLAUDE.md). Each row's own comment
+ * instead names which chrome it describes.
+ *
+ * - `priNum` (Number): Priority Number is how visually high the chrome sits;
+ *   a target is never clipped against chrome ranking at or below its own
+ *   home chrome.
+ *
+ * - `selStr` (String): Selector String is the hook selector that finds the
+ *   chrome element on the page.
+ *
+ * - `sidStr` (String): Side String is the page edge the chrome sits on, or
+ *   'auto' where the tab bar's own placement decides it at run time.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+*/
+
+const CHR_ROW_ARR = [ // What: Chrome Row Array. Why: Both the lookup of live chrome and its clip priorities read one table, so the two can never disagree. How: This lists each chrome element's priority, selector, and side.
+
+
+	{ priNum : 1, selStr : '[data-element-name-hook~="todPagHed"]', sidStr : 'top'  }, // What: Today Header Entry. Why: The Today header stays pinned above the scrolling list. How: This describes its priority, hook selector, and the edge a highlight is clipped against.
+	{ priNum : 1, selStr : '[data-element-name-hook~="groRaiAsi"]', sidStr : 'top'  }, // What: Group Rail Entry. Why: The Today group rail stays pinned above the scrolling list. How: This describes its priority, hook selector, and the edge a highlight is clipped against.
+	{ priNum : 1, selStr : '[data-element-name-hook~="setRaiAsi"]', sidStr : 'top'  }, // What: Settings Rail Entry. Why: The Settings section rail stays pinned above the scrolling page. How: This describes its priority, hook selector, and the edge a highlight is clipped against.
+	{ priNum : 2, selStr : '[data-element-name-hook~="appTabNav"]', sidStr : 'auto' }, // What: Tab Bar Entry. Why: The tab bar's own clipped edge depends on its placement. How: This describes its priority, hook selector, and the edge a highlight is clipped against.
+	{ priNum : 2, selStr : '[data-element-name-hook~="ediBanDiv"]', sidStr : 'top'  }  // What: Edit Mode Banner Entry. Why: The Edit Mode banner stays pinned above the scrolling list. How: This describes its priority, hook selector, and the edge a highlight is clipped against.
+
+
+
+];
+
+
+
+const CHR_PRI_OBJ : Record< string, number > = Object.fromEntries( CHR_ROW_ARR.map( ( chrRowObj ) => [ chrRowObj.selStr, chrRowObj.priNum ] ) ); // What: Chrome Priority Object. Why: A target that is part of one chrome item (e.g. the nav bar's own [data-tab-button-key] buttons, "part of" the appTabNav hook element) must still be clippable against a different chrome item it visually sits behind, but never against one it sits in front of. How: This reads each CHR_ROW_ARR row's selector and priority into a plain map from selector to number; a higher number visually wins, and cliChrFun below skips clipping a target against any chrome item whose priority its own home chrome matches or beats (its own home chrome included). The ediBanDiv banner outranks the groRaiAsi rail specifically because on narrow viewports both become independently position:sticky near the same top offset, and the banner visually covers the rail wherever they overlap.
 
 // #endregion Constants
 
@@ -933,7 +972,7 @@ function shaRadFun ( tarDomEle : HTMLElement, padWidNum : number, padHeiNum : nu
 
 // #region Exports
 
-export { badRecFun, type BoxRecTyp, claPadFun, cliChrFun, cliHorFun, defPadFun, defRadFun, detEdgFun, finTarFun, type HelRecTyp, type PadSidTyp, shaRadFun, type ShaRadTyp, uniRecFun }; // What: Named Exports. Why: The measurement math is shared through these, with the four types for its rects, pads, and shapes. How: This exports the public helpers and the four types by name; everything else stays private to this file.
+export { badRecFun, type BoxRecTyp, CHR_ROW_ARR, claPadFun, cliChrFun, cliHorFun, defPadFun, defRadFun, detEdgFun, finTarFun, type HelRecTyp, type PadSidTyp, shaRadFun, type ShaRadTyp, uniRecFun }; // What: Named Exports. Why: The measurement math is shared through these, with the four types for its rects, pads, and shapes. How: This exports the public helpers and the four types by name; everything else stays private to this file.
 
 // #endregion Exports
 
