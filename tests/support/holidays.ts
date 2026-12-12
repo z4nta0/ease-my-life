@@ -7,6 +7,7 @@ import { dimValFun } from './dates.ts'; // What: Days-In-Month Value Function. W
 import { dowValFun } from './dates.ts'; // What: Day-Of-Week Value Function. Why: Weekend shifts and last-weekday rules read weekdays. How: This reads a date's weekday.
 import { isoParFun } from './dates.ts'; // What: ISO Parts Function. Why: Each rule produces a year, month, and day. How: This writes them as YYYY-MM-DD.
 import { nthDayFun } from './dates.ts'; // What: Nth Day Function. Why: Several holidays are the nth weekday of a month. How: This finds that day.
+import { utcIsoFun } from './dates.ts'; // What: UTC ISO Function. Why: Observed and custom holiday dates are built from a year, month, and day that may roll over. How: This writes the date.
 
 
 import type { HolStaTyp } from '../../src/core/data-model.ts'; // What: Holiday State Type. Why: The rules read the saved holiday settings. How: This types holSetFun's settings parameter.
@@ -128,7 +129,7 @@ const holSetFun = ( holStaObj : HolStaTyp | undefined, yeaValNum : number ) : Se
 			const shiValNum = holDowNum === 6 ? -1 : ( holDowNum === 0 ? 1 : 0 );         // What: Shift Value Number. Why: Saturday is observed Friday and Sunday is observed Monday. How: This is the day shift for the weekday.
 
 
-			holDatSet.add( new Date( Date.UTC( rulYeaNum, fixHolObj.monNum - 1, fixHolObj.dayNum + shiValNum ) ).toISOString().slice( 0, 10 ) ); // What: Observed Date Add. Why: Only the observed date counts. How: This adds the shifted date, letting Date.UTC roll across a month or year.
+			holDatSet.add( utcIsoFun( rulYeaNum, fixHolObj.monNum, fixHolObj.dayNum + shiValNum ) ); // What: Observed Date Add. Why: Only the observed date counts. How: This adds the shifted date, letting Date.UTC roll across a month or year.
 
 
 		}
@@ -152,7 +153,7 @@ const holSetFun = ( holStaObj : HolStaTyp | undefined, yeaValNum : number ) : Se
 
 
 
-		for ( const cusHolObj of ( holStaObj && holStaObj.custom ) || [] ) holDatSet.add( new Date( Date.UTC( rulYeaNum, cusHolObj.month - 1, cusHolObj.day ) ).toISOString().slice( 0, 10 ) ); // What: Custom Holiday Loop. Why: Custom holidays fall on their exact date. How: This adds each one, letting February 29 roll to March 1 in a common year.
+		for ( const cusHolObj of ( holStaObj && holStaObj.custom ) || [] ) holDatSet.add( utcIsoFun( rulYeaNum, cusHolObj.month, cusHolObj.day ) ); // What: Custom Holiday Loop. Why: Custom holidays fall on their exact date. How: This adds each one, letting February 29 roll to March 1 in a common year.
 
 
 	}

@@ -227,6 +227,39 @@ const serDayFun = ( daySerNum : number ) : string => new Date( daySerNum * DAY_M
 
 
 
+// #region utcIsoFun
+
+/**
+ * utcIsoFun = UTC ISO Function
+ *
+ * @summary
+ * Turns a UTC year, month, and day into a YYYY-MM-DD date. A day or month
+ * past its range rolls into the next, so day 0 is the previous month's last
+ * day and a day past the month's end lands in the month after, which is how
+ * an observed holiday shifts across a weekend.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param yeaValNum - Year Value Number: The year.
+ * @param monValNum - Month Value Number: The month, from 1 to 12.
+ * @param dayValNum - Day Value Number: The day, which may fall outside the
+ *                    month.
+ *
+ * @returns The date, as YYYY-MM-DD.
+ *
+ * @example
+ * ```ts
+ * utcIsoFun(2026, 1, 0) // => '2025-12-31'
+ * ```
+ *
+*/
+
+const utcIsoFun = ( yeaValNum : number, monValNum : number, dayValNum : number ) : string => serDayFun( Date.UTC( yeaValNum, monValNum - 1, dayValNum ) / DAY_MIL_NUM ); // What: UTC ISO Function. Why: Shifted and custom holiday dates have to become dates again. How: This turns the UTC midnight into a day count and then a date.
+
+// #endregion utcIsoFun
+
+
+
 // #region addDayFun
 
 /**
@@ -259,7 +292,7 @@ const addDayFun = ( dayIsoStr : string, addValNum : number ) : string => serDayF
 
 // #region Exports
 
-export { addDayFun, difDayFun, dimValFun, dowValFun, isoParFun, nthDayFun, parIsoFun }; // What: Named Exports. Why: Date math is written once, in these helpers. How: This exports the date helpers by name.
+export { addDayFun, difDayFun, dimValFun, dowValFun, isoParFun, nthDayFun, parIsoFun, utcIsoFun }; // What: Named Exports. Why: Date math is written once, in these helpers. How: This exports the date helpers by name.
 
 // #endregion Exports
 
