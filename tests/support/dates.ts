@@ -227,6 +227,34 @@ const serDayFun = ( daySerNum : number ) : string => new Date( daySerNum * DAY_M
 
 
 
+// #region addDayFun
+
+/**
+ * addDayFun = Add Day Function
+ *
+ * @summary
+ * Shifts a YYYY-MM-DD date by a whole number of days, which may be negative.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param dayIsoStr - Day ISO String: The date, as YYYY-MM-DD.
+ * @param addValNum - Add Value Number: The days to add.
+ *
+ * @returns The shifted date, as YYYY-MM-DD.
+ *
+ * @example
+ * ```ts
+ * addDayFun('2026-10-05', 2) // => '2026-10-07'
+ * ```
+ *
+*/
+
+const addDayFun = ( dayIsoStr : string, addValNum : number ) : string => serDayFun( daySerFun( dayIsoStr ) + addValNum ); // What: Add Day Function. Why: The simulation steps and looks back by whole days. How: This shifts a date by a number of days.
+
+// #endregion addDayFun
+
+
+
 // #region utcIsoFun
 
 /**
@@ -257,34 +285,6 @@ const serDayFun = ( daySerNum : number ) : string => new Date( daySerNum * DAY_M
 const utcIsoFun = ( yeaValNum : number, monValNum : number, dayValNum : number ) : string => serDayFun( Date.UTC( yeaValNum, monValNum - 1, dayValNum ) / DAY_MIL_NUM ); // What: UTC ISO Function. Why: Shifted and custom holiday dates have to become dates again. How: This turns the UTC midnight into a day count and then a date.
 
 // #endregion utcIsoFun
-
-
-
-// #region addDayFun
-
-/**
- * addDayFun = Add Day Function
- *
- * @summary
- * Shifts a YYYY-MM-DD date by a whole number of days, which may be negative.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param dayIsoStr - Day ISO String: The date, as YYYY-MM-DD.
- * @param addValNum - Add Value Number: The days to add.
- *
- * @returns The shifted date, as YYYY-MM-DD.
- *
- * @example
- * ```ts
- * addDayFun('2026-10-05', 2) // => '2026-10-07'
- * ```
- *
-*/
-
-const addDayFun = ( dayIsoStr : string, addValNum : number ) : string => serDayFun( daySerFun( dayIsoStr ) + addValNum ); // What: Add Day Function. Why: The simulation steps and looks back by whole days. How: This shifts a date by a number of days.
-
-// #endregion addDayFun
 
 // #endregion Helpers
 
