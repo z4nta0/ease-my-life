@@ -5,6 +5,7 @@
 
 import { expect      } from '@playwright/test';      // What: Expect. Why: Flows and the error check assert on what they changed and on page errors. How: This makes the assertions.
 import { opeFixFun   } from '../support/app.ts';     // What: Open Fixture Function. Why: Each flow starts from real data. How: This opens the backup on a fixed day.
+import { opeResFun   } from '../support/states.ts';  // What: Open Reset Function. Why: The reset check needs the confirm pair open. How: This presses "Reset" and waits for the pair's "Cancel".
 import { rcdAniFun   } from '../support/watch.ts';   // What: Record Animations Function. Why: Flows confirm their animations played. How: This starts recording.
 import { reaStaFun   } from '../support/storage.ts'; // What: Read State Function. Why: Flows compare saved state before and after. How: This reads it.
 import { regErrFun   } from '../support/watch.ts';   // What: Register Errors Function. Why: A flow fails on any page error. How: This registers the check and starts each test's watcher.
@@ -14,6 +15,9 @@ import { subHolFun   } from '../support/app.ts';     // What: Submit Holiday Fun
 import { test        } from '@playwright/test';      // What: Test. Why: Each flow is its own test. How: This declares them.
 import { TIP_URL_STR } from '../support/app.ts';     // What: Tip URL String. Why: The tip button must open the test server's placeholder tip page. How: The new tab's address is checked against it.
 import { waiStaFun   } from '../support/storage.ts'; // What: Wait State Function. Why: Saves land a moment after each action. How: This waits for them.
+
+
+import type { Page } from '@playwright/test'; // What: Page. Why: The side placement helper drives a Playwright page. How: This types its page parameter.
 
 // #endregion Imports
 
@@ -28,11 +32,58 @@ import { waiStaFun   } from '../support/storage.ts'; // What: Wait State Functio
  * checks the saved state in IndexedDB, and every flow fails on any page or
  * console error.
  *
+ * Sections:
+ *  - Helpers
+ *  - Module Init
+ *
  * @author z4nta0 <https://github.com/z4nta0>
  *
 */
 
 
+
+// #region Helpers
+
+// #region sidPlaFun
+
+/**
+ * sidPlaFun = Side Placement Function
+ *
+ * @summary
+ * Sizes the page to a phone and chooses the "Side" tab bar placement in
+ * Settings, which turns the rail into the drawer that exists at 720px wide
+ * and below. It expects the Settings tab open.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The page to size and set.
+ *
+ * @returns A promise that settles once "Side" is chosen, with no value.
+ *
+ * @example
+ * ```ts
+ * await sidPlaFun(curPagObj) // => Promise<void>
+ * ```
+ *
+*/
+
+async function sidPlaFun ( curPagObj : Page ) : Promise< void > {
+
+
+	await curPagObj.setViewportSize( { height : 812, width : 375 } ); // What: Phone Viewport Call. Why: The drawer only exists at 720px wide and below. How: This resizes the page to a phone.
+
+	await curPagObj.locator( '[data-element-name-hook~="segConDiv"][aria-label="Tab bar placement"]' ).getByRole( 'button', { exact : true, name : 'Side' } ).click(); // What: Side Click Call. Why: The drawer is the side placement at a phone width. How: This chooses "Side".
+
+
+}
+
+// #endregion sidPlaFun
+
+// #endregion Helpers
+
+
+
+// #region Module Init
 
 const staErrFun = regErrFun(); // What: Start Errors Function. Why: Each test's page errors are checked when it ends, so every flow starts the watch the same way. How: This registers the after-each check and hands back the function that starts each test's watcher.
 
@@ -106,9 +157,7 @@ test( 'the narrow rail drawer holds the page, closes on Escape or a tap on its s
 	const mainLoc   = curPagObj.locator( '[data-element-name-hook~="appConMai"]' );          // What: Main Locator. Why: The main area is what the open drawer makes inert. How: This finds it.
 
 
-	await curPagObj.setViewportSize( { height : 812, width : 375 } ); // What: Phone Viewport Call. Why: The drawer only exists at 720px wide and below. How: This resizes the page to a phone.
-
-	await curPagObj.locator( '[data-element-name-hook~="segConDiv"][aria-label="Tab bar placement"]' ).getByRole( 'button', { exact : true, name : 'Side' } ).click(); // What: Side Click Call. Why: The drawer is the side placement at a phone width. How: This clicks "Side".
+	await sidPlaFun( curPagObj ); // What: Side Placement Call. Why: The drawer is the side placement at a phone width. How: This sizes the page to a phone and chooses "Side".
 
 
 	await handleLoc.click(); // What: Drawer Open Call. Why: This is the layer under test. How: This presses the handle.
@@ -140,9 +189,7 @@ test( 'a tap on the rail drawer scrim still closes the drawer while help mode is
 	const handleLoc = curPagObj.locator( '[data-element-name-hook~="raiHanBut"]' ).first(); // What: Handle Locator. Why: The drawer opens from its handle, and focus returns there. How: This finds the real bar's handle.
 
 
-	await curPagObj.setViewportSize( { height : 812, width : 375 } ); // What: Phone Viewport Call. Why: The drawer only exists at 720px wide and below. How: This resizes the page to a phone.
-
-	await curPagObj.locator( '[data-element-name-hook~="segConDiv"][aria-label="Tab bar placement"]' ).getByRole( 'button', { exact : true, name : 'Side' } ).click(); // What: Side Click Call. Why: The drawer is the side placement at a phone width. How: This clicks "Side".
+	await sidPlaFun( curPagObj ); // What: Side Placement Call. Why: The drawer is the side placement at a phone width. How: This sizes the page to a phone and chooses "Side".
 
 	await curPagObj.locator( '[data-element-name-hook~="helTogBut"]' ).first().click(); // What: Help Toggle Click Call. Why: The guard under test only runs while help mode is on. How: This turns help mode on.
 
@@ -328,8 +375,9 @@ test( 'cancelling a reset keeps the data', async ( { page : curPagObj } ) => { /
 	const preStaObj = ( await reaStaFun( curPagObj ) )!; // What: Previous State Object. Why: The data must survive. How: This reads it first. // What: Non-Null Note. Why: The day's list was already saved. How: The ! tells TypeScript a state exists.
 
 
-	await curPagObj.locator( '[data-element-name-hook~="resRowDiv"]' ).getByRole( 'button', { exact : true, name : 'Reset' } ).first().click(); // What: Reset Open Call. Why: "Reset" asks to confirm. How: This opens the confirm.
-	await curPagObj.locator( '[data-element-name-hook~="resRowDiv"]' ).getByRole( 'button', { exact : true, name : 'Cancel' } ).click();        // What: Cancel Click Call. Why: "Cancel" keeps the data. How: This clicks it.
+	await opeResFun( curPagObj ); // What: Reset Open Call. Why: "Reset" asks to confirm. How: This opens the confirm and waits for its pair.
+
+	await curPagObj.locator( '[data-element-name-hook~="resRowDiv"]' ).getByRole( 'button', { exact : true, name : 'Cancel' } ).click(); // What: Cancel Click Call. Why: "Cancel" keeps the data. How: This clicks it.
 
 	await curPagObj.waitForTimeout( 800 ); // What: Settle Wait. Why: A wrong wipe would land quickly. How: This waits past the save delay.
 
@@ -337,5 +385,7 @@ test( 'cancelling a reset keeps the data', async ( { page : curPagObj } ) => { /
 
 
 } );
+
+// #endregion Module Init
 
 
