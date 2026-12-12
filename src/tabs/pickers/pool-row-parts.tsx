@@ -30,14 +30,78 @@ import type { useTrgMapFun } from '../../ui/focus-handoff.ts'; // What: Use Trig
  * or the "Add Item" button. The caller hands in its own module's classes,
  * since the two pools style the same markup separately, and holds the confirm
  * state, the removal state, the editor state, and the focus handoff itself.
+ * It also holds the animation-end step both pools' rows run.
  *
  * Sections:
+ *  - Helpers
  *  - Components
  *  - Exports
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
 */
+
+
+
+// #region Helpers
+
+// #region aniEndFun
+
+/**
+ * aniEndFun = Animation End Function
+ *
+ * @summary
+ * Runs when a pool row's animation ends. It clears the insert flag when the
+ * row is the one that just slid in, and, once the row's own removal
+ * animation (not a child's) finishes, deletes the item and clears the
+ * removal flag.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param aniEveObj - Animation Event Object: The row's animation end event.
+ * @param delIteFun - Delete Item Function: Drops an item from the pool by
+ *                    its ID.
+ * @param insIdeStr - Insert Identifier String: The ID of the row that just
+ *                    slid in, or null.
+ * @param insSetFun - Insert Set Function: Writes the insert ID.
+ * @param rmvIdeStr - Removing Identifier String: The ID of the row playing
+ *                    its removal, or null.
+ * @param rmvSetFun - Removing Set Function: Writes the removing ID.
+ * @param rowIdeStr - Row Identifier String: The ID of the item this row
+ *                    shows.
+ *
+ * @returns This function does not return anything.
+ *
+ * @example
+ * ```ts
+ * aniEndFun(aniEveObj, delIteFun, insIdeStr, ...) // => void
+ * ```
+ *
+*/
+
+const aniEndFun = ( aniEveObj : React.AnimationEvent, delIteFun : ( iteIdeStr : string ) => void, insIdeStr : string | null, insSetFun : ( ideStr : string | null ) => void, rmvIdeStr : string | null, rmvSetFun : ( ideStr : string | null ) => void, rowIdeStr : string ) => { // What: Animation End Function. Why: A saved or added row's slide-in and a deleted row's removal both finish on the row's own animation end, in the picker view and the create form alike. How: This clears the insert flag for this row, and drops the item and clears the removal flag once this row's own removal animation ends.
+
+
+	if ( insIdeStr === rowIdeStr ) insSetFun( null ); // What: Insert Clear Guard. Why: A just-added row's slide-in plays only once. How: This clears the insert ID when its animation belongs to this row.
+
+
+
+	if ( rmvIdeStr === rowIdeStr && aniEveObj.target === aniEveObj.currentTarget ) { // What: Removal Finished Guard. Why: The item leaves the pool only after its own row finishes the removal animation. How: This waits for an animation end on the row itself, not a child's.
+
+
+		delIteFun( rowIdeStr ); // What: Remove Item Call. Why: The row's removal animation has finished, so the pool can drop it. How: This calls delIteFun with this row's ID.
+
+		rmvSetFun( null ); // What: Removing Clear Call. Why: The removal is finished. How: This resets the removing ID to null.
+
+
+	}
+
+
+};
+
+// #endregion aniEndFun
+
+// #endregion Helpers
 
 
 
@@ -462,7 +526,7 @@ function PooDelCom ( { canConFun, claObj, conLeaBoo, curIteObj, iteArr, reqFocFu
 
 // #region Exports
 
-export { EdiDelCom, IteAddCom, PooDelCom }; // What: Named Exports. Why: The picker view and the create form each render a pool row's delete confirm, its edit and delete buttons, and the slot below the pool. How: This exports all three components by name.
+export { aniEndFun, EdiDelCom, IteAddCom, PooDelCom }; // What: Named Exports. Why: The picker view and the create form each render a pool row's delete confirm, its edit and delete buttons, the slot below the pool, and run its animation-end step. How: This exports the helper and all three components by name.
 
 // #endregion Exports
 

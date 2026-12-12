@@ -7,6 +7,7 @@ import cssModObj from './picker-form.module.css'; // What: CSS Module Object. Wh
 import React     from 'react';                    // What: React. Why: PicForCom is built directly on React's own APIs. How: This is used directly (React.useCallback, for one) instead of importing individual named hooks.
 
 
+import { aniEndFun    } from './pool-row-parts.tsx';              // What: Animation End Function. Why: A pool row's slide-in and removal both finish on its own animation end. How: This is called from the row's animation end handler with the insert and removal state.
 import { ButBasCom    } from '../../ui/button.tsx';               // What: Button Base Component. Why: The form's footer and confirm actions need consistently-styled controls. How: This is rendered for each of those actions.
 import { CAD_NAM_OBJ  } from '../../core/cadence.ts';             // What: Cadence Namespace Object. Why: This is the namespace of pure functions this file uses to normalize and edit a picker's own cadence. How: This is called for its cadence helpers, such as norCadFun, throughout PicForCom.
 import { CadConCom    } from '../../ui/cadence-control.tsx';      // What: Cadence Control Component. Why: This is the shared editor for a picker's cadence settings. How: This is rendered inside PicForCom's daily-schedule block, wired to the local cadence state.
@@ -1904,25 +1905,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 											className={` ${ cssModObj.pooRowDiv }   ${ insDraStr === curIteObj.id ? cssModObj.pooRowDivInsert : '' }   ${ conDelStr === curIteObj.id ? cssModObj.pooRowDivConfirm : '' }   ${ rmvIdeStr === curIteObj.id ? cssModObj.pooRowDivRemoving : '' } `}
 
-											onAnimationEnd={ ( aniEveObj ) => { // What: On Animation End Handler. Why: A new row's slide-in and a deleted row's removal both finish on this row's own animation end. How: This clears the insert flag, and removes the draft item once its removal animation is done.
-
-
-												if ( insDraStr === curIteObj.id ) setInsDraStr( null ); // What: Insert Clear Guard. Why: A just-added row's slide-in plays only once. How: This clears insDraStr when its animation belongs to this row.
-
-
-
-												if ( rmvIdeStr === curIteObj.id && aniEveObj.target === aniEveObj.currentTarget ) { // What: Removal Finished Guard. Why: The item leaves the draft pool only after its own row finishes the removal animation. How: This checks the row is the one being removed and the event came from the row itself.
-
-
-													draActObj.delIteFun( curIteObj.id ); // What: Remove Item Call. Why: The row's removal animation has finished, so the draft pool can drop it. How: This calls delIteFun with this row's ID.
-
-													setRmvIdeStr( null ); // What: Removing Clear Call. Why: The removal is finished. How: This resets rmvIdeStr to null.
-
-
-												}
-
-
-											} }
+											onAnimationEnd={ ( aniEveObj ) => aniEndFun( aniEveObj, draActObj.delIteFun, insDraStr, setInsDraStr, rmvIdeStr, setRmvIdeStr, curIteObj.id ) } // What: On Animation End Handler. Why: A new row's slide-in and a deleted row's removal both finish on this row's own animation end. How: This hands the event and the insert and removal state to aniEndFun.
 										>{ /* What: Pool Row Div Element. Why: Every committed draft item needs one row, whichever of its own name/meta/actions or delete-confirm content currently applies. How: This carries this row's own transient animation classes, and commits the real removal once its own leaving keyframe finishes. */ }
 
 

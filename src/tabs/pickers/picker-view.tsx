@@ -7,6 +7,7 @@ import cssModObj from './picker-view.module.css'; // What: CSS Module Object. Wh
 import React     from 'react';                    // What: React. Why: PicVieCom is built directly on React's own APIs. How: This is used directly (React.useEffect, for one) instead of importing individual named hooks.
 
 
+import { aniEndFun    } from './pool-row-parts.tsx';         // What: Animation End Function. Why: A pool row's slide-in and removal both finish on its own animation end. How: This is called from the row's animation end handler with the insert and removal state.
 import { annStaFun    } from '../../ui/announce.ts';         // What: Announce Status Function. Why: A saved edit needs to tell screen reader users the form's result. How: This is called once the edit saves.
 import { ButBasCom    } from '../../ui/button.tsx';          // What: Button Base Component. Why: The view's action buttons need consistently-styled controls. How: This is rendered for each action button, "Pick One" for one.
 import { durMilFun    } from '../../utils/rhythm.ts';        // What: Duration Millisecond Function. Why: Exit timers must end with the animation they wait on. How: This returns a duration step's length in milliseconds.
@@ -1366,25 +1367,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 									data-row-ineligible-active={ !eliHerBoo || undefined } // What: Row Ineligible Active Attribute. Why: An item that can't be picked right now reads a little quieter. How: This sets the presence-only attribute while eliHerBoo is false.
 									data-row-vacation-active={ curIteObj.vacation || undefined } // What: Row Vacation Active Attribute. Why: An inactive item reads as set aside. How: This sets the presence-only attribute while the item is inactive.
 
-									onAnimationEnd={ ( aniEveObj ) => { // What: On Animation End Handler. Why: A saved row's slide-in and a deleted row's removal both finish on this row's own animation end. How: This clears the insert flag, and removes the item once its removal animation is done.
-
-
-										if ( insSavStr === curIteObj.id ) setInsSavStr( null ); // What: Insert Clear Guard. Why: A just-saved row's slide-in plays only once. How: This clears insSavStr when its animation belongs to this row.
-
-
-
-										if ( rmvIdeStr === curIteObj.id && aniEveObj.target === aniEveObj.currentTarget ) { // What: Removal Finished Guard. Why: The item leaves the store only after its own row finishes the removal animation. How: This checks the row is the one being removed and the event came from the row itself.
-
-
-											actStoObj.delIteFun( curIteObj.id ); // What: Remove Item Call. Why: The row's removal animation has finished, so the store can drop it. How: This calls delIteFun with this row's ID.
-
-											setRmvIdeStr( null ); // What: Removing Clear Call. Why: The removal is finished. How: This resets rmvIdeStr to null.
-
-
-										}
-
-
-									} }
+									onAnimationEnd={ ( aniEveObj ) => aniEndFun( aniEveObj, actStoObj.delIteFun, insSavStr, setInsSavStr, rmvIdeStr, setRmvIdeStr, curIteObj.id ) } // What: On Animation End Handler. Why: A new row's slide-in and a deleted row's removal both finish on this row's own animation end. How: This hands the event and the insert and removal state to aniEndFun.
 								>{ /* What: Pool Row Div Element. Why: Every pool item needs one row, whichever of its own name/meta/actions or delete-confirm content currently applies. How: This carries the row's insert, confirm, and removing modifier classes, and commits the real delete/removal once its own removal keyframe finishes. */ }
 
 
