@@ -90,8 +90,6 @@ import type { StaAppTyp } from '../../core/data-model.ts'; // What: State App Ty
 
 // #region Constants
 
-// #region SCO_LAB_OBJ
-
 const SCO_LAB_OBJ : Record< string, string > = { // What: Scope Label Object. Why: The Show row's Conditionals and Reminders boxes carry fixed second lines, unlike a picker box, which names its mode. How: This maps each of the two scope strings to its label, and a scope missing here is a picker.
 
 
@@ -100,8 +98,6 @@ const SCO_LAB_OBJ : Record< string, string > = { // What: Scope Label Object. Wh
 
 
 };
-
-// #endregion SCO_LAB_OBJ
 
 
 
