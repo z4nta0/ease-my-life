@@ -30,21 +30,12 @@ import type { StaAppTyp } from '../../src/core/data-model.ts'; // What: State Ap
  * way a person would.
  *
  * Sections:
- *  - Constants
  *  - Helpers
  *  - Exports
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
 */
-
-
-
-// #region Constants
-
-const DAY_ONE_STR = '2026-10-05'; // What: Day One String. Why: The account flows build a daily list on a known day, after the backup's daily run time. How: This is that Chicago date.
-
-// #endregion Constants
 
 
 
@@ -326,7 +317,7 @@ async function bacUplFun ( curPagObj : Page, emaAdrStr : string, staAppObj : Sta
 
 // #region Exports
 
-export { bacUplFun, claSetFun, creAccFun, DAY_ONE_STR, freSigFun, sigLinFun, synWaiFun }; // What: Named Exports. Why: The account specs set up accounts, devices, and syncs in the emulator through these helpers. How: This exports them by name.
+export { bacUplFun, claSetFun, creAccFun, freSigFun, sigLinFun, synWaiFun }; // What: Named Exports. Why: The account specs set up accounts, devices, and syncs in the emulator through these helpers. How: This exports them by name.
 
 // #endregion Exports
 
