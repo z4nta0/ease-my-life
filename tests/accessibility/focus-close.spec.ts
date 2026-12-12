@@ -91,6 +91,52 @@ async function conRouFun ( curPagObj : Page, delButLoc : Locator, canButLoc : Lo
 
 // #endregion conRouFun
 
+
+
+// #region opeFirFun
+
+/**
+ * opeFirFun = Open First Function
+ *
+ * @summary
+ * Loads the backup, opens the Data tab, and opens the first picker card's
+ * "Items" section, handing back the card so a check can work inside it.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The page the app runs in.
+ *
+ * @returns A promise that resolves with the first picker card's locator.
+ *
+ * @example
+ * ```ts
+ * await opeFirFun(curPagObj) // => the first picker card's locator
+ * ```
+ *
+*/
+
+async function opeFirFun ( curPagObj : Page ) : Promise< Locator > {
+
+
+	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The Data tab needs real pickers. How: This loads the backup and opens the app.
+
+	await selTabFun( curPagObj, 'data' ); // What: Data Tab Call. Why: The Items live there. How: This switches to the tab.
+
+
+	const picLoc = curPagObj.locator( '[data-element-name-hook~="datCatSec"][data-picker-row-identifier]' ).first(); // What: Picker Locator. Why: Every step works inside one picker's own card. How: This finds the first picker card.
+
+
+	await opeCasFun( picLoc, 'Items' ); // What: Card Section Open Call. Why: A closed card and section hide the rows a step needs. How: This opens the card when closed, then the named section when closed.
+
+
+
+	return picLoc; // What: Picker Locator Return. Why: The checks work inside the card. How: This returns it.
+
+
+}
+
+// #endregion opeFirFun
+
 // #endregion Helpers
 
 
@@ -321,16 +367,7 @@ test( 'the odds stepper hands focus to its other button at a limit', async ( { p
 test( 'cancelling a new Data tab item hands focus back to "Add to"', async ( { page : curPagObj } ) => { // What: New Item Cancel Test. Why: A new item's "Cancel" goes with its dropped row, and focus must not fall to the page. How: This opens a picker card's Items, adds an item, presses its "Cancel" from the keyboard, and checks the "Add to" button holds focus.
 
 
-	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The Data tab needs real pickers. How: This loads the backup and opens the app.
-
-	await selTabFun( curPagObj, 'data' ); // What: Data Tab Call. Why: The Items live there. How: This switches to the tab.
-
-	const picLoc = curPagObj.locator( '[data-element-name-hook~="datCatSec"][data-picker-row-identifier]' ).first(); // What: Picker Locator. Why: Every step works inside one picker's own card. How: This finds the first picker card.
-
-	await opeCasFun( picLoc, 'Items' ); // What: Card Section Open Call. Why: A closed card and section hide the rows a step needs. How: This opens the card when closed, then the named section when closed.
-
-
-
+	const picLoc = await opeFirFun( curPagObj );                                 // What: Picker Locator. Why: Every step works inside one picker's own card, with its Items section open. How: This opens the Data tab and returns the first picker card.
 	const addButLoc = picLoc.locator( '[data-element-name-hook~="rowAddBut"]' ); // What: Add Button Locator. Why: Focus must return to the button that opened the new row. How: This finds the "Add to" button.
 
 
@@ -384,16 +421,7 @@ test( 'deleting a Today reminder announces it and focuses a neighboring check bu
 test( 'deleting a Data tab item announces it and focuses the next row', async ( { page : curPagObj } ) => { // What: Item Delete Focus Test. Why: A confirmed delete removed the focused "Delete" with its row, and focus must not fall to the page. How: This confirms a delete on a picker card's first item and checks the announcement and that the next row's header button holds focus.
 
 
-	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The Data tab needs real pickers. How: This loads the backup and opens the app.
-
-	await selTabFun( curPagObj, 'data' ); // What: Data Tab Call. Why: The Items live there. How: This switches to the tab.
-
-	const picLoc = curPagObj.locator( '[data-element-name-hook~="datCatSec"][data-picker-row-identifier]' ).first(); // What: Picker Locator. Why: Every step works inside one picker's own card. How: This finds the first picker card.
-
-	await opeCasFun( picLoc, 'Items' ); // What: Card Section Open Call. Why: A closed card and section hide the rows a step needs. How: This opens the card when closed, then the named section when closed.
-
-
-
+	const picLoc = await opeFirFun( curPagObj );                              // What: Picker Locator. Why: Every step works inside one picker's own card, with its Items section open. How: This opens the Data tab and returns the first picker card.
 	const rowLoc = picLoc.locator( '[data-element-name-hook~="lisRowBut"]' ); // What: Row Button Locator. Why: The next row is whichever row follows the deleted one. How: This finds every item row's header button in the card.
 
 
@@ -419,13 +447,7 @@ test( 'deleting a Data tab item announces it and focuses the next row', async ( 
 test( 'a Data tab item editor delete confirm hands focus to "Cancel" and back to "Delete"', async ( { page : curPagObj } ) => { // What: Item Delete Confirm Test. Why: The item editor's footer swaps its focused button for another, and focus must not fall to the page. How: This opens a picker's first item editor, steps through the confirm by keyboard, and checks focus each time.
 
 
-	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The Data tab needs real pickers. How: This loads the backup and opens the app.
-
-	await selTabFun( curPagObj, 'data' ); // What: Data Tab Call. Why: The Items live there. How: This switches to the tab.
-
-	const picLoc = curPagObj.locator( '[data-element-name-hook~="datCatSec"][data-picker-row-identifier]' ).first(); // What: Picker Locator. Why: Every step works inside one picker's own card. How: This finds the first picker card.
-
-	await opeCasFun( picLoc, 'Items' ); // What: Card Section Open Call. Why: A closed card and section hide the rows a step needs. How: This opens the card when closed, then the named section when closed.
+	const picLoc = await opeFirFun( curPagObj ); // What: Picker Locator. Why: Every step works inside one picker's own card, with its Items section open. How: This opens the Data tab and returns the first picker card.
 
 	await picLoc.locator( '[data-element-name-hook~="lisRowBut"]' ).first().click(); // What: Row Open Call. Why: The editor holds the footer. How: This opens the first item's row.
 
