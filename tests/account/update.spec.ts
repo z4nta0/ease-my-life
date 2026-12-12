@@ -17,6 +17,7 @@ import { NOT_MES_STR } from '../support/update.ts';          // What: Note Messa
 import { reaFixFun   } from '../support/fixture.ts';         // What: Read Fixture Function. Why: The device starts on real data. How: This reads the backup.
 import { subHolFun   } from '../support/app.ts';             // What: Submit Holiday Function. Why: A custom holiday is added through the Settings form. How: This names, dates, and adds it.
 import { test        } from '@playwright/test';              // What: Test. Why: The flow is its own test. How: This declares it.
+import { uniEmaFun   } from '../support/account.ts';         // What: Unique Email Function. Why: Each run needs its own account. How: This builds an example.com address from a prefix and the time.
 import { visSetFun   } from '../support/update.ts';          // What: Visibility Set Function. Why: Hiding the app is what starts both the upload and the quiet reload. How: This sets the faked visibility and fires its event.
 import { waiStaFun   } from '../support/storage.ts';         // What: Wait State Function. Why: The change has to be saved before it waits to sync. How: This waits for it in storage.
 import { watErrFun   } from '../support/watch.ts';           // What: Watch Errors Function. Why: The flow fails on a page error before the reload. How: This collects them.
@@ -95,7 +96,7 @@ async function devSetFun ( curPagObj : Page ) : Promise< { errMesArr : string[],
 
 	// #region Account Setup
 
-	const emaAdrStr = `update-${ Date.now() }@example.com`;                                                               // What: Email Address String. Why: Each run needs its own account. How: This builds a unique address.
+	const emaAdrStr = uniEmaFun( 'update' );                                                                              // What: Email Address String. Why: Each run needs its own account. How: This builds a unique address.
 	const errMesArr = watErrFun( curPagObj );                                                                             // What: Error Message Array. Why: The flow fails on a page error before the reload. How: This starts watching.
 	const uidValStr = await creAccFun( emaAdrStr );                                                                       // What: UID Value String. Why: The manifest is read by the account's ID. How: This creates the paid account.
 	const manUrlStr = `${ FIR_EMU_STR }/v1/projects/${ EMU_PRO_STR }/databases/(default)/documents/users/${ uidValStr }`; // What: Manifest URL String. Why: The test reads the emulator's copy directly. How: This is the manifest's REST address.

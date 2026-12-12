@@ -269,6 +269,35 @@ const synWaiFun = ( curPagObj : Page ) : Promise< void > => expect( curPagObj.lo
 
 
 
+// #region uniEmaFun
+
+/**
+ * uniEmaFun = Unique Email Function
+ *
+ * @summary
+ * Builds an email address no earlier run has used, from a prefix naming the
+ * flow and the current time in milliseconds, on the reserved example.com
+ * domain, so each run signs up its own account in the emulator.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param preStr - Prefix String: The flow's name, such as "signout".
+ *
+ * @returns The address.
+ *
+ * @example
+ * ```ts
+ * uniEmaFun('signout') // => 'signout-1760000000000@example.com'
+ * ```
+ *
+*/
+
+const uniEmaFun = ( preStr : string ) : string => `${ preStr }-${ Date.now() }@example.com`; // What: Unique Email Function. Why: Each run needs its own account. How: This joins the prefix and the time into an example.com address.
+
+// #endregion uniEmaFun
+
+
+
 // #region bacUplFun
 
 /**
@@ -317,7 +346,7 @@ async function bacUplFun ( curPagObj : Page, emaAdrStr : string, staAppObj : Sta
 
 // #region Exports
 
-export { bacUplFun, claSetFun, creAccFun, freSigFun, sigLinFun, synWaiFun }; // What: Named Exports. Why: The account specs set up accounts, devices, and syncs in the emulator through these helpers. How: This exports them by name.
+export { bacUplFun, claSetFun, creAccFun, freSigFun, sigLinFun, synWaiFun, uniEmaFun }; // What: Named Exports. Why: The account specs set up accounts, devices, and syncs in the emulator through these helpers. How: This exports them by name.
 
 // #endregion Exports
 

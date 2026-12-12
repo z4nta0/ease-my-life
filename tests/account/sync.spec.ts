@@ -20,6 +20,7 @@ import { selTabFun   } from '../support/app.ts';             // What: Select Tab
 import { subHolFun   } from '../support/app.ts';             // What: Submit Holiday Function. Why: A custom holiday is added through the Settings form. How: This names, dates, and adds it.
 import { synWaiFun   } from '../support/account.ts';         // What: Sync Wait Function. Why: Steps wait for a finished sync. How: This waits for the status to read "Synced".
 import { test        } from '@playwright/test';              // What: Test. Why: The flow is its own test. How: This declares it.
+import { uniEmaFun   } from '../support/account.ts';         // What: Unique Email Function. Why: Each run needs its own account. How: This builds an example.com address from a prefix and the time.
 import { waiStaFun   } from '../support/storage.ts';         // What: Wait State Function. Why: A synced change lands in IndexedDB a moment later. How: This waits for it.
 import { watErrFun   } from '../support/watch.ts';           // What: Watch Errors Function. Why: The flow fails on any page error. How: This collects them.
 
@@ -113,7 +114,7 @@ type TwoDevTyp = { // What: Two Device Type. Why: Both two-device tests read the
 async function twoDevFun ( broCurObj : Browser, emaPreStr : string ) : Promise< TwoDevTyp > {
 
 
-	const emaAdrStr = `${ emaPreStr }-${ Date.now() }@example.com`;               // What: Email Address String. Why: Each run needs its own account. How: This builds a unique address from the prefix.
+	const emaAdrStr = uniEmaFun( emaPreStr );                                     // What: Email Address String. Why: Each run needs its own account. How: This builds a unique address from the prefix.
 	const fixStaObj = reaFixFun();                                                // What: Fixture State Object. Why: The first device starts on real data. How: This reads the backup.
 	const oneCotObj = await broCurObj.newContext( { serviceWorkers : 'block' } ); // What: One Context Object. Why: The first device has its own storage. How: This opens a context, blocking the service worker as every suite does.
 	const twoCotObj = await broCurObj.newContext( { serviceWorkers : 'block' } ); // What: Two Context Object. Why: The second device has separate storage. How: This opens another context.
@@ -335,7 +336,7 @@ test( 'an unpaid account buys sync, and the app picks up the paid claim on its o
 
 	// #region Buyer Setup
 
-	const emaAdrStr = `buy-${ Date.now() }@example.com`;   // What: Email Address String. Why: Each run needs its own account. How: This builds a unique address.
+	const emaAdrStr = uniEmaFun( 'buy' );                  // What: Email Address String. Why: Each run needs its own account. How: This builds a unique address.
 	const errMesArr = watErrFun( curPagObj );              // What: Error Message Array. Why: The flow fails on any page error. How: This starts watching.
 	const uidValStr = await creAccFun( emaAdrStr, false ); // What: UID Value String. Why: The claim is set on this account mid-flow. How: This creates it unpaid.
 
@@ -418,8 +419,8 @@ test( 'signing out ends the session and leaves nothing of it in storage', async 
 
 	// #region Signed In Setup
 
-	const emaAdrStr = `signout-${ Date.now() }@example.com`; // What: Email Address String. Why: Each run needs its own account. How: This builds a unique address.
-	const errMesArr = watErrFun( curPagObj );                // What: Error Message Array. Why: The flow fails on any page error. How: This starts watching.
+	const emaAdrStr = uniEmaFun( 'signout' ); // What: Email Address String. Why: Each run needs its own account. How: This builds a unique address.
+	const errMesArr = watErrFun( curPagObj ); // What: Error Message Array. Why: The flow fails on any page error. How: This starts watching.
 
 
 	await creAccFun( emaAdrStr ); // What: Account Create Call. Why: Only a paid account syncs. How: This creates one.
@@ -485,8 +486,8 @@ test( 'a deleted account sends the visitor back to sign in', async ( { page : cu
 
 	// #region Signed In Setup
 
-	const emaAdrStr = `revoked-${ Date.now() }@example.com`; // What: Email Address String. Why: Each run needs its own account. How: This builds a unique address.
-	const errMesArr = watErrFun( curPagObj );                 // What: Error Message Array. Why: The flow tolerates the expected sign-in failure only through its own filter below. How: This starts watching.
+	const emaAdrStr = uniEmaFun( 'revoked' ); // What: Email Address String. Why: Each run needs its own account. How: This builds a unique address.
+	const errMesArr = watErrFun( curPagObj ); // What: Error Message Array. Why: The flow tolerates the expected sign-in failure only through its own filter below. How: This starts watching.
 
 
 	const uidValStr = await creAccFun( emaAdrStr ); // What: Account Create Call. Why: Only a paid account syncs. How: This creates one and keeps its ID for the deletion.
@@ -524,9 +525,9 @@ test( 'resetting a signed-in device can delete the cloud copy too, and signs the
 
 	// #region Cloud Copy Setup
 
-	const emaAdrStr = `wipe-${ Date.now() }@example.com`;                                                                      // What: Email Address String. Why: Each run needs its own account. How: This builds a unique address.
-	const errMesArr = watErrFun( curPagObj );                                                                                  // What: Error Message Array. Why: The flow fails on any page error. How: This starts watching.
-	const uidValStr = await creAccFun( emaAdrStr );                                                                            // What: UID Value String. Why: The cloud copy is checked by the account's ID. How: This creates the paid account.
+	const emaAdrStr = uniEmaFun( 'wipe' );                                                                                // What: Email Address String. Why: Each run needs its own account. How: This builds a unique address.
+	const errMesArr = watErrFun( curPagObj );                                                                             // What: Error Message Array. Why: The flow fails on any page error. How: This starts watching.
+	const uidValStr = await creAccFun( emaAdrStr );                                                                       // What: UID Value String. Why: The cloud copy is checked by the account's ID. How: This creates the paid account.
 	const manUrlStr = `${ FIR_EMU_STR }/v1/projects/${ EMU_PRO_STR }/databases/(default)/documents/users/${ uidValStr }`; // What: Manifest URL String. Why: The test reads the emulator's copy directly. How: This is the manifest's REST address.
 
 

@@ -15,6 +15,7 @@ import { sidOveFun   } from '../support/accessibility.ts';   // What: Sideways O
 import { sigLinFun   } from '../support/account.ts';         // What: Sign-In Link Function. Why: Each screen is reached by signing in. How: This signs a device in with an emailed link.
 import { synWaiFun   } from '../support/account.ts';         // What: Sync Wait Function. Why: The paid screens are scanned once synced. How: This waits for the status to read "Synced".
 import { test        } from '@playwright/test';              // What: Test. Why: Each screen is its own test. How: This declares them.
+import { uniEmaFun   } from '../support/account.ts';         // What: Unique Email Function. Why: Each run needs its own account. How: This builds an example.com address from a prefix and the time.
 import { vioLinFun   } from '../support/accessibility.ts';   // What: Violation Lines Function. Why: A failure should say what broke and where. How: This lists each violation by rule and target.
 import { watErrFun   } from '../support/watch.ts';           // What: Watch Errors Function. Why: A screen fails on any page error. How: This collects them.
 import { wriStaFun   } from '../support/storage.ts';         // What: Write State Function. Why: The first-sync choice starts from the backup. How: This writes it.
@@ -120,9 +121,9 @@ test( 'the signed-in Account screens pass the accessibility checks', async ( { p
 
 	// #region Test Setup
 
-	const errMesArr = watErrFun( curPagObj );                    // What: Error Message Array. Why: A screen fails on any page error. How: This starts watching.
-	const unpEmaStr = `a11y-unpaid-${ Date.now() }@example.com`; // What: Unpaid Email String. Why: The unpaid screen needs its own account. How: This builds a unique address.
-	const paiEmaStr = `a11y-paid-${ Date.now() }@example.com`;   // What: Paid Email String. Why: The paid screens need their own account. How: This builds a unique address.
+	const errMesArr = watErrFun( curPagObj );     // What: Error Message Array. Why: A screen fails on any page error. How: This starts watching.
+	const unpEmaStr = uniEmaFun( 'a11y-unpaid' ); // What: Unpaid Email String. Why: The unpaid screen needs its own account. How: This builds a unique address.
+	const paiEmaStr = uniEmaFun( 'a11y-paid' );   // What: Paid Email String. Why: The paid screens need their own account. How: This builds a unique address.
 
 	// #endregion Test Setup
 
@@ -186,9 +187,9 @@ test( 'the first-sync choice passes the accessibility checks and hands focus on'
 
 	// #region Choice Account Setup
 
-	const emaAdrStr = `a11y-choice-${ Date.now() }@example.com`; // What: Email Address String. Why: The screen needs its own account. How: This builds a unique address.
-	const errMesArr = watErrFun( curPagObj );                    // What: Error Message Array. Why: A screen fails on any page error. How: This starts watching.
-	const uidValStr = await creAccFun( emaAdrStr );              // What: UID Value String. Why: The cloud copy is written under the account's ID. How: This creates the paid account.
+	const emaAdrStr = uniEmaFun( 'a11y-choice' );   // What: Email Address String. Why: The screen needs its own account. How: This builds a unique address.
+	const errMesArr = watErrFun( curPagObj );       // What: Error Message Array. Why: A screen fails on any page error. How: This starts watching.
+	const uidValStr = await creAccFun( emaAdrStr ); // What: UID Value String. Why: The cloud copy is written under the account's ID. How: This creates the paid account.
 
 
 	await fetch( `${ FIR_EMU_STR }/v1/projects/${ EMU_PRO_STR }/databases/(default)/documents/users/${ uidValStr }`, { // What: Cloud Copy Write. Why: The choice only appears when the account already has a copy. How: This writes an empty manifest into the emulator as its owner.
