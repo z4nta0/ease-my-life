@@ -264,6 +264,64 @@ function CatTogCom ( { colValBoo, disValBoo, kicTexStr, onClick, ref, sumTexStr,
 
 
 
+type CicProTyp = { claObj : Record< string, string >, opeBoo : boolean }; // What: Chevron-Disclosure-Component Props Type. Why: The rotating chevron span needs the caller's module classes and whether its row is open. How: This types ChvDisCom's props.
+
+// #region ChvDisCom
+
+/**
+ * ChvDisCom = Chevron Disclosure Component
+ *
+ * @summary
+ * Renders the rotating chevron a row header draws in its nested shape: a
+ * span that turns a quarter turn while its row is open, around the shared
+ * chevron icon.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param props.claObj - Class Object: The caller's own module classes.
+ * @param props.opeBoo - Open Boolean: Whether the span reads as open and
+ *                       points down.
+ *
+ * @returns The rotating chevron span.
+ *
+ * @example
+ * ```tsx
+ * ChvDisCom({ claObj, opeBoo }) // => <ChvDisCom />
+ * ```
+ *
+*/
+
+function ChvDisCom ( { claObj, opeBoo } : CicProTyp ) : React.JSX.Element {
+
+
+	return (
+
+
+		<span
+			className={ claObj.chvDisSpa }
+
+			data-chevron-open-active={ opeBoo || undefined } // What: Chevron Open Active Attribute. Why: An open disclosure points its chevron down. How: This sets the presence-only attribute while opeBoo is true.
+		>{ /* What: Chevron Disclosure Span Element. Why: The disclosure's own open or closed state needs a visible directional indicator. How: This rotates via data-chevron-open-active and renders the shared chevron icon. */ }
+
+
+			<IcoSvgCom
+				icoNamStr='chvEle'
+				sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
+			/>{ /* What: Icon SVG Component. Why: The chevron span needs its own recognizable directional glyph. How: This renders the 'chvEle' icon at a fixed size. */ }
+
+
+		</span>
+
+
+	);
+
+
+}
+
+// #endregion ChvDisCom
+
+
+
 type RacProTyp = { butRef? : React.Ref< HTMLButtonElement >, disValBoo? : boolean, labStr : string, onClick : () => void, tourDisBoo? : boolean, tutProBoo : boolean }; // What: Row-Add-Component Props Type. Why: Each list's add row shows its own label, starts its own add, and gives way to a disabled tip while the tutorials run. How: This types RowAddCom's props.
 
 // #region RowAddCom
@@ -531,20 +589,10 @@ function RowHeaCom ( { ariDesStr, ariExpBoo, ariInvBoo, ariLabStr, butRef, chvNe
 					{ chvNesBoo ? ( // What: Nested Chevron Check. Why: A nested chevron turns its own span around the icon, while the single-icon one is turned by its button. How: This renders the rotating span when chvNesBoo is true, otherwise the bare icon.
 
 
-						<span
-							className={ claObj.chvDisSpa }
-
-							data-chevron-open-active // What: Chevron Open Active Attribute. Why: This chevron only renders on an open row, so it always points down. How: This sets the presence-only attribute unconditionally.
-						>{ /* What: Chevron Disclosure Span Element. Why: The disclosure's own open/closed state needs a visible directional indicator. How: This wraps the chevron icon, rotated via its own data-chevron-open-active. */ }
-
-
-							<IcoSvgCom
-								icoNamStr='chvEle'
-								sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
-							/>{ /* What: Icon SVG Component. Why: The chevron span needs its own recognizable directional glyph. How: This renders the 'chvEle' icon at a fixed size. */ }
-
-
-						</span>
+						<ChvDisCom
+							claObj={ claObj }
+							opeBoo={ true } // What: Open Boolean. Why: This chevron only renders on an open row, so it always points down. How: This passes true unconditionally.
+						/> // What: Chevron Disclosure Component. Why: The disclosure's own open state needs a visible directional indicator. How: This renders the rotating chevron span, always open.
 
 
 					) : (
@@ -617,20 +665,10 @@ function RowHeaCom ( { ariDesStr, ariExpBoo, ariInvBoo, ariLabStr, butRef, chvNe
 				<span className={ claObj.rowChvSpa }>{ /* What: Row Chevron Span Element. Why: The row's chevron needs its own fixed-width slot at the row's end. How: This wraps the rotating chevron span. */ }
 
 
-					<span
-						className={ claObj.chvDisSpa }
-
-						data-chevron-open-active={ ariExpBoo || undefined } // What: Chevron Open Active Attribute. Why: An open disclosure points its chevron down. How: This sets the presence-only attribute while ariExpBoo is true.
-					>{ /* What: Chevron Disclosure Span Element. Why: The closed row's own open/closed state needs a visible directional indicator. How: This rotates via data-chevron-open-active and renders the shared chevron icon. */ }
-
-
-						<IcoSvgCom
-							icoNamStr='chvEle'
-							sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
-						/>{ /* What: Icon SVG Component. Why: The chevron span needs its own recognizable directional glyph. How: This renders the 'chvEle' icon at a fixed size. */ }
-
-
-					</span>
+					<ChvDisCom
+						claObj={ claObj }
+						opeBoo={ ariExpBoo }
+					/>{ /* What: Chevron Disclosure Component. Why: The closed row's own open or closed state needs a visible directional indicator. How: This renders the rotating chevron span, open while ariExpBoo is true. */ }
 
 
 				</span>

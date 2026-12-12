@@ -358,6 +358,44 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 
+	// #region Anchor Select Elements
+
+	const nthSelEle = ( // What: Nth Select Element. Why: The monthly and yearly nth-weekday anchors render the same ordinal and weekday selects, so they are built once. How: This renders NthSelCom for the draft's own nthOrdinal and nthWeekday, committing each change through patPicFun.
+
+
+		<NthSelCom
+			className={ cssModObj.cadOptSel }
+
+			dowValNum={ draPicObj.nthWeekday ?? 0 }
+			ordValNum={ draPicObj.nthOrdinal ?? 1 }
+
+			onPatChaFun={ patPicFun }
+		/> // What: Nth Select Component. Why: An nth-weekday cadence needs its own ordinal and target weekday. How: This renders both selects, committing each change through patPicFun.
+
+
+	);
+
+	const monSelEle = ( // What: Month Select Element. Why: Both yearly anchor modes render the same month select, so it is built once. How: This renders MonSelCom for the draft's own anchorMonth, committing the chosen month through patPicFun.
+
+
+		<MonSelCom
+			className={ cssModObj.cadOptSel }
+
+			monNamArr={ MON_ABB_ARR }
+			value={ draPicObj.anchorMonth ?? 1 }
+
+			ariLabStr='Anchor month'
+
+			onChange={ ( monValNum ) => patPicFun( { anchorMonth : monValNum } ) }
+		/> // What: Month Select Component. Why: A yearly cadence needs its own target month. How: This commits the chosen 1-based month number as draPicObj.anchorMonth.
+
+
+	);
+
+	// #endregion Anchor Select Elements
+
+
+
 	// #region Fill Summary
 
 	const isaEasBoo = draPicObj.mode === 'ease-up' || draPicObj.mode === 'ease-down';                                                                            // What: Is-An Ease Boolean. Why: Item Controls' own Fill/Refill row below only applies to an ease-mode picker. How: This is true whenever draPicObj.mode is 'ease-up' or 'ease-down'.
@@ -1402,14 +1440,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 								{ draPicObj.cadence === 'monthly' && ( draPicObj.dateMode === 'nthWeekday' ? ( // What: Monthly Anchor Check. Why: A monthly cadence's own anchor selects differ entirely depending on dateMode. How: This renders the nth-weekday pair when dateMode is 'nthWeekday', otherwise the single date-of-month select.
 
 
-									<NthSelCom
-										className={ cssModObj.cadOptSel }
-
-										dowValNum={ draPicObj.nthWeekday ?? 0 }
-										ordValNum={ draPicObj.nthOrdinal ?? 1 }
-
-										onPatChaFun={ patPicFun }
-									/> // What: Nth Select Component. Why: An nth-weekday monthly cadence needs its own ordinal and target weekday. How: This renders both selects, committing each change through patPicFun.
+									nthSelEle // What: Nth Select Element Reference. Why: An nth-weekday monthly cadence needs its own ordinal and target weekday. How: This places nthSelEle, whose selects commit each change through patPicFun.
 
 
 								) : ( // What: Anchor Day-Of-Month Branch. Why: A date-anchored monthly cadence needs its own plain day-of-month select instead. How: This renders the else branch, taken while dateMode isn't 'nthWeekday'.
@@ -1438,27 +1469,11 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 									<React.Fragment>{ /* What: Nth Weekday Fragment. Why: The week-of-month, weekday, and month selects are true siblings with no shared wrapper of their own. How: This groups all 3 selects without adding an extra DOM node. */ }
 
 
-										<NthSelCom
-											className={ cssModObj.cadOptSel }
-
-											dowValNum={ draPicObj.nthWeekday ?? 0 }
-											ordValNum={ draPicObj.nthOrdinal ?? 1 }
-
-											onPatChaFun={ patPicFun }
-										/>{ /* What: Nth Select Component. Why: An nth-weekday yearly cadence needs its own ordinal and target weekday. How: This renders both selects, committing each change through patPicFun. */ }
+										{ nthSelEle }{ /* What: Nth Select Element Reference. Why: An nth-weekday yearly cadence needs its own ordinal and target weekday. How: This places nthSelEle, whose selects commit each change through patPicFun. */ }
 
 
 
-										<MonSelCom
-											className={ cssModObj.cadOptSel }
-
-											monNamArr={ MON_ABB_ARR }
-											value={ draPicObj.anchorMonth ?? 1 }
-
-											ariLabStr='Anchor month'
-
-											onChange={ ( monValNum ) => patPicFun( { anchorMonth : monValNum } ) }
-										/>{ /* What: Month Select Component. Why: A yearly cadence needs its own target month. How: This commits the chosen 1-based month number as draPicObj.anchorMonth. */ }
+										{ monSelEle }{ /* What: Month Select Element Reference. Why: A yearly cadence needs its own target month. How: This places monSelEle, whose select commits the chosen month through patPicFun. */ }
 
 
 									</React.Fragment>
@@ -1470,16 +1485,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 									<React.Fragment>{ /* What: Date Anchor Fragment. Why: The month and day-of-month selects are true siblings with no shared wrapper of their own. How: This groups both selects without adding an extra DOM node. */ }
 
 
-										<MonSelCom
-											className={ cssModObj.cadOptSel }
-
-											monNamArr={ MON_ABB_ARR }
-											value={ draPicObj.anchorMonth ?? 1 }
-
-											ariLabStr='Anchor month'
-
-											onChange={ ( monValNum ) => patPicFun( { anchorMonth : monValNum } ) }
-										/>{ /* What: Month Select Component. Why: A yearly cadence needs its own target month. How: This commits the chosen 1-based month number as draPicObj.anchorMonth. */ }
+										{ monSelEle }{ /* What: Month Select Element Reference. Why: A yearly cadence needs its own target month. How: This places monSelEle, whose select commits the chosen month through patPicFun. */ }
 
 
 

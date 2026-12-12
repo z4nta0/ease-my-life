@@ -11,10 +11,12 @@ import { annStaFun    } from '../../ui/announce.ts';                // What: Ann
 import { BraMarCom    } from '../../ui/brand-mark-icon.tsx';        // What: Brand Mark Component. Why: The page header draws the logo mark through this one shared component. How: This renders the logo mark SVG.
 import { buiIteFun    } from '../../state/new-item.ts';             // What: Build Item Function. Why: A new item's local draft starts from the same defaults the store would give it. How: This is called when a row adds a new item.
 import { CAD_NAM_OBJ  } from '../../core/cadence.ts';               // What: Cadence Namespace Object. Why: A draft picker's cadence defaults and an ease item's unit word come from the shared cadence helpers. How: This is called when a draft picker starts and when an ease item's summary is built.
+import { canRowFun    } from './row-close.ts';                      // What: Cancel Row Function. Why: A row's cancel runs the same steps in every list. How: This is called with the row's draft, refs, and setters.
 import { CatHeaCom    } from './section-parts.tsx';                 // What: Category Header Component. Why: Every Data tab section opens with the same header shape. How: This is rendered as the section's header.
 import { CatTogCom    } from './section-parts.tsx';                 // What: Category Toggle Component. Why: Each nested disclosure needs its own toggle. How: This is rendered above each disclosure's body.
 import { clePicFun    } from '../../help/sample-data.ts';           // What: Clear Pickers Function. Why: Help mode's disposable sample pickers must not survive past the help session or this tab unmounting. How: This is called whenever helOpeBoo turns off and on TabDatCom's own unmount cleanup.
 import { cleTasFun    } from '../../help/sample-data.ts';           // What: Clear Tasks Function. Why: Help mode's disposable sample reminders must not survive past the help session or this tab unmounting. How: This is called whenever helOpeBoo turns off and on TabDatCom's own unmount cleanup.
+import { cloOpeFun    } from './row-close.ts';                      // What: Close Open Function. Why: A row closes the same guarded way in every list. How: This is called with the row's ID and the open row setter.
 import { ColDisCom    } from '../../ui/collapse.tsx';               // What: Collapse Disclosure Component. Why: Picker cards, their Controls and Items disclosures, and item rows share the same collapse-height animation. How: This wraps each of those bodies, driven by the matching open boolean.
 import { colMapFun    } from '../../state/store.ts';                // What: Collapsed Map Function. Why: The saved section collapse state may be missing on an old save. How: This is called with the app state to read the collapse map, empty when there is none.
 import { ConManCom    } from './conditionals-manager.tsx';          // What: Conditionals Manager Component. Why: The Data tab lists every conditional in its own section among the picker cards. How: This is rendered once in TabDatCom whenever the Conditionals scope is shown.
@@ -554,6 +556,55 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 	// #endregion cloIteFun
 
+
+
+	// #region buiOpeFun
+
+	/**
+	 * buiOpeFun = Build Open Function
+	 *
+	 * @summary
+	 * Starts a brand-new item for a picker: builds it from the picker's
+	 * defaults and its current items, marks it as the not-yet-kept item so
+	 * "Cancel" discards it, keeps it as a local draft, and opens its row with
+	 * the slide-in entrance. It doesn't check whether another new item is
+	 * already under way, which the caller does first.
+	 *
+	 * @author z4nta0 <https://github.com/z4nta0>
+	 *
+	 * @param picDatObj - Picker Data Object: The picker the item is for.
+	 * @param sibIteArr - Sibling Item Array: The picker's current items, which
+	 *                    the new item's defaults are worked out from.
+	 *
+	 * @returns This function does not return anything.
+	 *
+	 * @example
+	 * ```ts
+	 * buiOpeFun(picDatObj, sibIteArr) // => void
+	 * ```
+	 *
+	*/
+
+	const buiOpeFun = ( picDatObj : Pick< PicRcdTyp, 'id' > & Partial< PicRcdTyp >, sibIteArr : IteRcdTyp[] ) => { // What: Build Open Function. Why: The draft picker's first item and a saved picker's "Add to X" button start a new item the same way. How: This builds the item, marks and stores it as the new one, and opens its row with the insert entrance.
+
+
+		const buiIteObj = buiIteFun( picDatObj, sibIteArr, 'New item' ); // What: Built Item Object. Why: A new item starts as a local draft with the same defaults the store would give it. How: This builds an item named 'New item' for picDatObj from sibIteArr.
+
+
+		newIteRef.current = buiIteObj.id; // What: New Item Mark. Why: "Cancel" must discard this exact item rather than keep it. How: This flags its ID as the brand-new, not-yet-kept item.
+
+
+		setNewIteObj( buiIteObj ); // What: New Item Set Call. Why: The row renders from this local item until it's kept. How: This stores buiIteObj in newIteObj.
+
+		setInsIteStr( buiIteObj.id ); // What: Insert Item Set Call. Why: The freshly-created row should play the slide-in entrance. How: This sets insIteStr to the new ID.
+
+		setOpeIteStr( buiIteObj.id ); // What: Open Item Set Call. Why: The freshly-created item's own editor should open immediately. How: This sets opeIteStr to the new ID.
+
+
+	};
+
+	// #endregion buiOpeFun
+
 	// #endregion Item Editor State
 
 
@@ -668,17 +719,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 
 
-		const buiIteObj = buiIteFun( newPicObj!, draIteArr, 'New item' ); // What: Built Item Object. Why: The draft's first item starts as a local draft with the same defaults the store would give it. How: This builds an item named 'New item' for the draft picker. // What: Non-Null Note. Why: newDraStr is only set while a draft picker exists, and the guard above returned without one. How: The ! tells TypeScript newPicObj is set here.
-
-
-		newIteRef.current = buiIteObj.id; // What: New Item Mark. Why: "Cancel" must discard this exact item rather than keep it. How: This flags its ID as the brand-new, not-yet-kept item.
-
-
-		setNewIteObj( buiIteObj ); // What: New Item Set Call. Why: The row renders from this local item until it's kept. How: This stores buiIteObj in newIteObj.
-
-		setInsIteStr( buiIteObj.id ); // What: Insert Item Set Call. Why: The freshly-created row should play the slide-in entrance. How: This sets insIteStr to the new ID.
-
-		setOpeIteStr( buiIteObj.id ); // What: Open Item Set Call. Why: The freshly-created item's own editor should open immediately. How: This sets opeIteStr to the new ID.
+		buiOpeFun( newPicObj!, draIteArr ); // What: Build Open Call. Why: The draft's first item starts as a local draft with the same defaults the store would give it, and its row opens. How: This builds and opens an item for the draft picker. // What: Non-Null Note. Why: newDraStr is only set while a draft picker exists, and the guard above returned without one. How: The ! tells TypeScript newPicObj is set here.
 
 
 	}, [ draIteArr, newDraStr, newPicObj, penAutBoo ] ); // What: Effect Dependency Array. Why: This needs to act only once the one-shot flag is set, from the draft as it stands then. How: penAutBoo is the flag this effect's own guard is built around, while draIteArr, newDraStr, and newPicObj are the draft the new item is built from, so a re-run they cause returns at that guard unless the auto-add is pending.
@@ -788,6 +829,46 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 
 
+	// #region resDraFun
+
+	/**
+	 * resDraFun = Reset Draft Function
+	 *
+	 * @summary
+	 * Clears the picker draft and its items, and shuts the draft's Items
+	 * disclosure, so a future draft starts fresh. Cancelling and saving both
+	 * finish with it, and each does its own focus and item row clean-up
+	 * around it.
+	 *
+	 * @author z4nta0 <https://github.com/z4nta0>
+	 *
+	 * @param void - This function takes no parameters.
+	 *
+	 * @returns This function does not return anything.
+	 *
+	 * @example
+	 * ```ts
+	 * resDraFun() // => void
+	 * ```
+	 *
+	*/
+
+	const resDraFun = () => { // What: Reset Draft Function. Why: A cancelled draft and a saved draft both leave no picker, items, or open Items disclosure behind. How: This clears newPicObj and draIteArr and resets draIteBoo.
+
+
+		setNewPicObj( null ); // What: New Picker Clear Call. Why: The draft card must disappear once it is cancelled or saved. How: This resets newPicObj to null.
+
+		setDraIteArr( [] ); // What: Draft Items Clear Call. Why: The draft's items are dropped or now live in the store. How: This resets draIteArr to an empty array.
+
+		setDraIteBoo( false ); // What: Draft Items Reset Call. Why: A future new draft should start fresh, not carry over this one's Items-open state. How: This resets draIteBoo to false.
+
+
+	};
+
+	// #endregion resDraFun
+
+
+
 	// #region canNewFun
 
 	/**
@@ -835,11 +916,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 		canFocRef.current = true; // What: Cancel Flag Set. Why: The focus effect should move focus back to "Create Picker" only after a cancel. How: This sets the flag the effect reads once the draft has gone.
 
-		setNewPicObj( null ); // What: New Picker Clear Call. Why: The draft card must disappear once cancelled. How: This resets newPicObj to null.
-
-		setDraIteArr( [] ); // What: Draft Items Clear Call. Why: The draft's items go with it. How: This resets draIteArr to an empty array.
-
-		setDraIteBoo( false ); // What: Draft Items Reset Call. Why: A future new draft should start fresh, not carry over this one's Items-open state. How: This resets draIteBoo to false.
+		resDraFun(); // What: Reset Draft Call. Why: The draft card, its items, and its Items-open state must all go once cancelled. How: This calls resDraFun.
 
 
 	};
@@ -935,11 +1012,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 		setNewIteObj( null ); // What: New Item Object Clear. Why: Any local new item went with the draft. How: This clears newIteObj.
 
-		setNewPicObj( null ); // What: New Picker Clear Call. Why: This is no longer a draft once saved; it's just a normal picker now. How: This resets newPicObj to null.
-
-		setDraIteArr( [] ); // What: Draft Items Clear Call. Why: The draft's items now live in the store. How: This resets draIteArr to an empty array.
-
-		setDraIteBoo( false ); // What: Draft Items Reset Call. Why: A future new draft should start fresh. How: This resets draIteBoo to false.
+		resDraFun(); // What: Reset Draft Call. Why: The saved picker is no longer a draft, and its items now live in the store. How: This calls resDraFun.
 
 		setOpeIteStr( null ); // What: Open Item Clear. Why: No draft row stays open. How: This resets opeIteStr to null.
 
@@ -1836,17 +1909,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 
 
-						const buiIteObj = buiIteFun( picCurObj, picIteArr, 'New item' ); // What: Built Item Object. Why: A new item starts as a local draft with the same defaults the store would give it. How: This builds an item named 'New item' for picCurObj from its current items.
-
-
-						newIteRef.current = buiIteObj.id; // What: New Item Mark. Why: "Cancel" must discard this exact item rather than keep it. How: This flags its ID as the brand-new, not-yet-kept item.
-
-
-						setNewIteObj( buiIteObj ); // What: New Item Set Call. Why: The row renders from this local item until it's kept. How: This stores buiIteObj in newIteObj.
-
-						setInsIteStr( buiIteObj.id ); // What: Insert Item Set Call. Why: The freshly-created row should play the slide-in entrance. How: This sets insIteStr to the new ID.
-
-						setOpeIteStr( buiIteObj.id ); // What: Open Item Set Call. Why: The freshly-created item's own editor should open immediately. How: This sets opeIteStr to the new ID.
+						buiOpeFun( picCurObj, picIteArr ); // What: Build Open Call. Why: A new item starts as a local draft with the same defaults the store would give it, and its row opens. How: This builds and opens an item for picCurObj from its current items.
 
 
 					};
@@ -1882,7 +1945,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 						keeIteFun(); // What: Keep Item Call. Why: The collapse chevron and "Save" both keep the row's edits. How: This commits the open draft, adding a brand-new item to its picker (the store, or the draft picker's local items) first.
 
-						setOpeIteStr( ( opeCurStr ) => opeCurStr === iteIdeStr ? null : opeCurStr ); // What: Open Item Close Guard. Why: Only close if this item is still the open one (it might already have changed). How: This nulls opeIteStr only when it currently equals iteIdeStr.
+						cloOpeFun( iteIdeStr, setOpeIteStr ); // What: Open Item Close Guard. Why: Only close if this item is still the open one (it might already have changed). How: This nulls opeIteStr only when it currently equals iteIdeStr.
 
 
 					};
@@ -2243,25 +2306,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 																	onCanEdiFun={ () => { // What: On Cancel Edit Function. Why: Cancelling drops the row's draft, and a brand-new item goes away entirely. How: This marks the draft handled and closes the row, then drops a new item once the row's collapse animation finishes.
 
 
-																		hanDraRef.current = draIteObj; // What: Handled Draft Mark. Why: The row's unmount must not keep a draft its own "Cancel" dropped. How: This records the dropped draft.
-
-
-																		setOpeIteStr( ( opeCurStr ) => opeCurStr === iteCurObj.id ? null : opeCurStr ); // What: Open Item Close Guard. Why: Only close if this item is still the open one. How: This nulls opeIteStr only when it currently equals iteCurObj.id.
-
-
-
-																		if ( newIteRef.current === iteCurObj.id ) { // What: Discard New Guard. Why: A brand-new, unsaved item's own "Cancel" removes it entirely, after the row plays the same collapse-close animation as "Save". How: This clears the new-item mark and hands focus to the "Add to" button, then drops the local item after that animation's duration.
-
-
-																			newIteRef.current = null; // What: New Item Clear. Why: This item is no longer "brand new and undiscarded" once its own discard is underway. How: This clears newIteRef.
-
-
-																			reqFocFun( trgMapObj.getFun( picCurObj.id + ':add' ) ); // What: Focus Request Call. Why: The dropped row goes with its focused "Cancel", so focus would fall to the page. How: This asks for the "Add to" button that opened the row.
-
-																			setTimeout( () => setNewIteObj( null ), durMilFun( 'p02' ) ); // What: Deferred Drop Call. Why: The local item must stay until the row's own collapse animation finishes. How: This clears newIteObj after that animation's duration. // Duration Base Plus 2 ~= 277.0ms
-
-
-																		}
+																		canRowFun( draIteObj, hanDraRef, newIteRef, () => setNewIteObj( null ), () => reqFocFun( trgMapObj.getFun( picCurObj.id + ':add' ) ), iteCurObj.id, setOpeIteStr ); // What: Cancel Row Call. Why: Cancelling drops the row's draft, closes it, and drops a brand-new item once the row's collapse has played. How: This hands canRowFun the draft, the handled and new-item refs, a drop that clears newIteObj, a focus request for the "Add to" button that opened the row, the item's ID, and the open item setter.
 
 
 																	} }
@@ -2271,7 +2316,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 																		hanDraRef.current = draIteObj; // What: Handled Draft Mark. Why: A deleted item's draft must not be kept by the row's unmount. How: This records the dropped draft.
 
 
-																		setOpeIteStr( ( opeCurStr ) => opeCurStr === iteCurObj.id ? null : opeCurStr ); // What: Open Item Close Guard. Why: Only close if this item is still the open one. How: This nulls opeIteStr only when it currently equals iteCurObj.id.
+																		cloOpeFun( iteCurObj.id, setOpeIteStr ); // What: Open Item Close Guard. Why: Only close if this item is still the open one. How: This nulls opeIteStr only when it currently equals iteCurObj.id.
 
 
 

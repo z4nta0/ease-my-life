@@ -9,8 +9,10 @@ import React     from 'react';                          // What: React. Why: The
 
 import { annStaFun    } from '../../ui/announce.ts';                // What: Announce Status Function. Why: A confirmed delete removes its row, which a screen reader user must still hear happened. How: This is called with a short confirmation once the delete is chosen.
 import { ButBasCom    } from '../../ui/button.tsx';                 // What: Button Base Component. Why: The matrix's "Cancel" and "Save" need consistently-styled buttons. How: This is rendered in OptMatCom's footer.
+import { canRowFun    } from './row-close.ts';                      // What: Cancel Row Function. Why: A row's cancel runs the same steps in every list. How: This is called with the row's draft, refs, and setters.
 import { CatHeaCom    } from './section-parts.tsx';                 // What: Category Header Component. Why: Every Data tab section opens with the same header shape. How: This is rendered as the section's header.
 import { CatTogCom    } from './section-parts.tsx';                 // What: Category Toggle Component. Why: Each nested disclosure needs its own toggle. How: This is rendered above each disclosure's body.
+import { cloOpeFun    } from './row-close.ts';                      // What: Close Open Function. Why: A row closes the same guarded way in every list. How: This is called with the row's ID and the open row setter.
 import { ColDisCom    } from '../../ui/collapse.tsx';               // What: Collapse Disclosure Component. Why: The section body, its disclosures, and each reminder's editor need to animate open and closed instead of snapping. How: This wraps each of those bodies, driven by its own open state.
 import { colMapFun    } from '../../state/store.ts';                // What: Collapsed Map Function. Why: The saved section collapse state may be missing on an old save. How: This is called with the app state to read the collapse map, empty when there is none.
 import { durMilFun    } from '../../utils/rhythm.ts';               // What: Duration Millisecond Function. Why: Timers that wait on a CSS animation must end with it. How: This returns a duration step's length in milliseconds, matching the stylesheet's own --dur-* tokens.
@@ -894,7 +896,7 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 
 		keeTasFun(); // What: Keep Task Call. Why: The collapse chevron and "Save" both keep the row's edits. How: This commits the open draft, adding a brand-new reminder to the store first.
 
-		setOpeIdeStr( ( curOpeStr ) => curOpeStr === tasIdeStr ? null : curOpeStr ); // What: Open Row Close Call. Why: This is the actual collapse, closing the row only while it's still this exact one that was open. How: This clears opeIdeStr only while it still matches tasIdeStr.
+		cloOpeFun( tasIdeStr, setOpeIdeStr ); // What: Open Row Close Call. Why: This is the actual collapse, closing the row only while it's still this exact one that was open. How: This clears opeIdeStr only while it still matches tasIdeStr.
 
 
 	};
@@ -1142,24 +1144,7 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 																onCanTasFun={ () => { // What: On Cancel Task Function. Why: Cancelling drops the row's draft, and a brand-new reminder goes away entirely. How: This marks the draft handled and closes the row, then drops a new reminder once the row's collapse animation finishes.
 
 
-																	hanDraRef.current = draTasObj; // What: Handled Draft Mark. Why: The row's unmount must not keep a draft its own "Cancel" dropped. How: This records the dropped draft.
-
-
-																	setOpeIdeStr( ( curOpeStr ) => curOpeStr === curTasObj.id ? null : curOpeStr ); // What: Open Row Close Call. Why: Only close if this row is still the open one. How: This clears opeIdeStr only when it currently equals this reminder's ID.
-
-
-																	if ( newAddRef.current === curTasObj.id ) { // What: Discard New Guard. Why: A brand-new reminder's "Cancel" removes it entirely, after the row plays the same collapse-close animation as "Save". How: This clears the new-item flag, then drops the local reminder after that animation's duration.
-
-
-																		reqFocFun( trgMapObj.getFun( 'add' ) ); // What: Focus Request Call. Why: The discarded row's own "Cancel" goes with the row, so focus would fall to the page. How: This asks for focus on the "New reminder" button that opened it.
-
-																		newAddRef.current = null; // What: New-Item Flag Clear. Why: Nothing "new" is left once its discard is underway. How: This resets newAddRef.
-
-
-																		setTimeout( () => setNewTasObj( null ), durMilFun( 'p02' ) ); // What: Deferred Drop Call. Why: The local reminder must stay until the row's own collapse animation finishes. How: This clears newTasObj after that animation's duration. // Duration Base Plus 2 ~= 277.0ms
-
-
-																	}
+																	canRowFun( draTasObj, hanDraRef, newAddRef, () => setNewTasObj( null ), () => reqFocFun( trgMapObj.getFun( 'add' ) ), curTasObj.id, setOpeIdeStr ); // What: Cancel Row Call. Why: Cancelling drops the row's draft, closes it, and drops a brand-new reminder once the row's collapse has played. How: This hands canRowFun the draft, the handled and new-reminder refs, a drop that clears newTasObj, a focus request for the "New reminder" button, the reminder's ID, and the open row setter.
 
 
 																} }
@@ -1178,7 +1163,7 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 																	annStaFun( 'Reminder deleted.' ); // What: Reminder Deleted Announce Call. Why: A screen-reader user needs to hear that the delete worked, since the row goes away. How: This announces a fixed confirmation.
 
 
-																	setOpeIdeStr( ( curOpeStr ) => curOpeStr === curTasObj.id ? null : curOpeStr ); // What: Open Row Close Call. Why: The row must collapse right away rather than wait for the deferred remove below. How: This clears opeIdeStr only when it currently equals this reminder's ID.
+																	cloOpeFun( curTasObj.id, setOpeIdeStr ); // What: Open Row Close Call. Why: The row must collapse right away rather than wait for the deferred remove below. How: This clears opeIdeStr only when it currently equals this reminder's ID.
 
 
 

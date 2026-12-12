@@ -1,0 +1,145 @@
+
+
+
+// #region Imports
+
+import { durMilFun } from '../../utils/rhythm.ts'; // What: Duration Millisecond Function. Why: The deferred drop of a cancelled new row must wait out the row's collapse animation. How: This reads the duration step the collapse plays at.
+
+
+import type { Dispatch       } from 'react'; // What: Dispatch Type. Why: Both helpers take a state setter. How: This types the open row setter.
+import type { RefObject      } from 'react'; // What: Reference Object Type. Why: The cancel helper writes two of the list's refs. How: This types them.
+import type { SetStateAction } from 'react'; // What: Set State Action Type. Why: The open row setter takes an updater function. How: This types the setter's argument.
+
+// #endregion Imports
+
+
+
+/**
+ * row-close.ts = Row Close
+ *
+ * @summary
+ * The two steps the Data tab's lists of editable rows share when a row's
+ * editor closes: closing the row only while it is still the open one, and
+ * cancelling a row's edits, which drops a brand-new row after its collapse.
+ * Each list passes in its own refs and setters.
+ *
+ * Sections:
+ *  - Helpers
+ *  - Exports
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+*/
+
+
+
+// #region Helpers
+
+// #region cloOpeFun
+
+/**
+ * cloOpeFun = Close Open Function
+ *
+ * @summary
+ * Closes a row's editor, but only while that row is still the open one, so a
+ * close arriving after another row opened leaves that row alone.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param rowIdeStr - Row Identifier String: The ID of the row that is closing.
+ * @param setOpeFun - Set Open Function: The list's own setter for its open
+ *                    row ID.
+ *
+ * @returns This function does not return anything.
+ *
+ * @example
+ * ```ts
+ * cloOpeFun(rowIdeStr, setOpeFun) // => void
+ * ```
+ *
+*/
+
+const cloOpeFun = ( rowIdeStr : string, setOpeFun : Dispatch< SetStateAction< string | null > > ) => setOpeFun( ( curOpeStr ) => curOpeStr === rowIdeStr ? null : curOpeStr ); // What: Close Open Function. Why: Every list closes a row the same way, guarded against a different row having opened since. How: This sets the open ID to null only when it still equals rowIdeStr.
+
+// #endregion cloOpeFun
+
+
+
+// #region canRowFun
+
+/**
+ * canRowFun = Cancel Row Function
+ *
+ * @summary
+ * Cancels a row's edits: marks its draft as handled so the row's unmount
+ * doesn't keep it, and closes the row. When the row was brand new, it also
+ * clears the new-row mark, asks the caller to move focus off the row that is
+ * about to go, and drops the local row once its collapse animation has had
+ * time to play.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param draDatObj - Draft Data Object: The row's open draft, which is
+ *                    recorded as handled.
+ * @param hanDraRef - Handled Draft Reference: The list's ref that remembers
+ *                    the draft already handled.
+ * @param newRowRef - New Row Reference: The list's ref holding the ID of its
+ *                    brand-new row, cleared when that row is the one
+ *                    cancelled.
+ * @param onDroFun  - On Drop Function: Called after the collapse animation to
+ *                    drop the local new row.
+ * @param onFocFun  - On Focus Function: Called when a brand-new row is
+ *                    cancelled, to request focus for the control that stays.
+ * @param rowIdeStr - Row Identifier String: The ID of the row being
+ *                    cancelled.
+ * @param setOpeFun - Set Open Function: The list's own setter for its open
+ *                    row ID.
+ *
+ * @returns This function does not return anything.
+ *
+ * @example
+ * ```ts
+ * canRowFun(draDatObj, hanDraRef, newRowRef, ...) // => void
+ * ```
+ *
+*/
+
+function canRowFun< T > ( draDatObj : T | null, hanDraRef : RefObject< T | null >, newRowRef : RefObject< string | null >, onDroFun : () => void, onFocFun : () => void, rowIdeStr : string, setOpeFun : Dispatch< SetStateAction< string | null > > ) : void {
+
+
+	hanDraRef.current = draDatObj; // What: Handled Draft Mark. Why: The row's unmount must not keep a draft its own "Cancel" dropped. How: This records the dropped draft.
+
+
+	cloOpeFun( rowIdeStr, setOpeFun ); // What: Open Row Close Call. Why: Only close if this row is still the open one. How: This clears the open ID only when it currently equals rowIdeStr.
+
+
+
+	if ( newRowRef.current === rowIdeStr ) { // What: Discard New Guard. Why: A brand-new, unsaved row's own "Cancel" removes it entirely, after the row plays the same collapse-close animation as "Save". How: This clears the new-row mark, asks for focus, and schedules the local row's drop, only when the cancelled row is the new one.
+
+
+		newRowRef.current = null; // What: New Row Clear. Why: This row is no longer brand new and undiscarded once its discard is underway. How: This clears newRowRef.
+
+
+		onFocFun(); // What: Focus Request Call. Why: The dropped row goes with its focused "Cancel", so focus would fall to the page. How: This calls onFocFun.
+
+		setTimeout( onDroFun, durMilFun( 'p02' ) ); // What: Deferred Drop Call. Why: The local row must stay until its own collapse animation finishes. How: This calls onDroFun after that animation's duration. // Duration Base Plus 2 ~= 277.0ms
+
+
+	}
+
+
+}
+
+// #endregion canRowFun
+
+// #endregion Helpers
+
+
+
+// #region Exports
+
+export { canRowFun, cloOpeFun }; // What: Named Exports. Why: The Data tab's lists import these steps by name. How: This exports both by name.
+
+// #endregion Exports
+
+
