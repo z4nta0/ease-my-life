@@ -916,58 +916,6 @@
 
 }
 
-.setChiSpa { /* What: Settings Chip Span. Why: Each fact is a small neutral chip. How: This draws a bordered mono pill that never wraps, and eases the fill, border, and text color its good and warning states switch to. */
-
-
-	align-items    : center;
-	background     : var( --bac-pag-col );                            /* Background Page Color = oklch( 0.985 0.003 240 ) */
-	border         : var( --bor-wid-sma ) solid var( --bor-mai-col ); /* Border Width Small ~= 0.499px, Border Main Color = oklch( 0.91 0.005 240 ) */
-	border-radius  : 999px;
-	color          : var( --tex-mut-col );                            /* Text Muted Color = oklch( 0.5 0.012 250 ) */
-	display        : inline-flex;
-	font-family    : var( --fon-fam-sec );                            /* Font Family Secondary = 'Geist Mono', ui-monospace, SFMono-Regular, monospace */
-	font-size      : var( --fon-siz-bas );                            /* Font Size Base = 11px */
-	gap            : var( --spa-hor-m05 );                            /* Spacing Horizontal Base Minus 5 ~= 3.572px */
-	height         : calc( var( --ver-rhy-p01 ) * 1rem );             /* Vertical Rhythm Base Plus 1 ~= 19.304px */
-	letter-spacing : 0.01em;
-	padding        : 0 var( --spa-hor-m02 );                          /* Spacing Horizontal Base Minus 2 ~= 8.304px */
-	transition     : background var( --dur-tra-bas ) var( --mot-sta-eas ), border-color var( --dur-tra-bas ) var( --mot-sta-eas ), color var( --dur-tra-bas ) var( --mot-sta-eas ); /* Duration Transition Base ~= 157.8ms, Motion Standard Easing = ease */
-	white-space    : nowrap;
-
-
-}
-.setChiSpa[data-chip-ok-active] { /* What: Good Settings Chip Span. Why: A reassuring fact reads green. How: This tints it green, keying off data-chip-ok-active. */
-
-
-	background   : oklch( from var( --suc-mai-col ) l c h / var( --cdn-pow-009-rec ) ); /* Success Main Color = oklch( 0.5 0.11 155 ), Core-Design-Number to the Power of 9 Reciprocal ~= 0.080 */
-	border-color : oklch( from var( --suc-mai-col ) l c h / var( --cdn-pow-004-rec ) ); /* Success Main Color = oklch( 0.5 0.11 155 ), Core-Design-Number to the Power of 4 Reciprocal ~= 0.325 */
-	color        : var( --suc-dar-col );                                                /* Success Dark Color = oklch( 0.42 0.1 155 ) */
-
-
-}
-.setChiSpa[data-chip-warn-active] { /* What: Warning Settings Chip Span. Why: A fact worth acting on reads warm. How: This tints it in a warm color darkened to stay readable at 11px, keying off data-chip-warn-active. */
-
-
-	background   : oklch( from var( --acc-sec-col ) l c h / var( --cdn-pow-009-rec ) ); /* Accent Secondary Color = oklch( 0.62 0.13 50 ), Core-Design-Number to the Power of 9 Reciprocal ~= 0.080 */
-	border-color : oklch( from var( --acc-sec-col ) l c h / var( --cdn-pow-003-rec ) ); /* Accent Secondary Color = oklch( 0.62 0.13 50 ), Core-Design-Number to the Power of 3 Reciprocal ~= 0.430 */
-	color        : var( --war-dar-col );                                                /* Warning Dark Color = oklch( 0.45 0.13 50 ) */
-
-
-}
-@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Settings Chip Span. Why: Someone who asked for less motion shouldn't see the chip's colors fade. How: This applies only when the reduced-motion preference is set. */
-
-
-	.setChiSpa { /* What: Still Settings Chip Span. Why: The chip's state colors should simply switch. How: This turns the color fade off. */
-
-
-		transition : none;
-
-
-	}
-
-
-}
-
 /* #endregion setInfDiv */
 
 
@@ -1114,6 +1062,58 @@
 
 
 	.runTimInp { /* What: Still Run Time Input. Why: The change should happen at once. How: This turns its transition off. */
+
+
+		transition : none;
+
+
+	}
+
+
+}
+
+.setChiSpa { /* What: Settings Chip Span. Why: Each fact is a small neutral chip. How: This draws a bordered mono pill that never wraps, and eases the fill, border, and text color its good and warning states switch to. */
+
+
+	align-items    : center;
+	background     : var( --bac-pag-col );                            /* Background Page Color = oklch( 0.985 0.003 240 ) */
+	border         : var( --bor-wid-sma ) solid var( --bor-mai-col ); /* Border Width Small ~= 0.499px, Border Main Color = oklch( 0.91 0.005 240 ) */
+	border-radius  : 999px;
+	color          : var( --tex-mut-col );                            /* Text Muted Color = oklch( 0.5 0.012 250 ) */
+	display        : inline-flex;
+	font-family    : var( --fon-fam-sec );                            /* Font Family Secondary = 'Geist Mono', ui-monospace, SFMono-Regular, monospace */
+	font-size      : var( --fon-siz-bas );                            /* Font Size Base = 11px */
+	gap            : var( --spa-hor-m05 );                            /* Spacing Horizontal Base Minus 5 ~= 3.572px */
+	height         : calc( var( --ver-rhy-p01 ) * 1rem );             /* Vertical Rhythm Base Plus 1 ~= 19.304px */
+	letter-spacing : 0.01em;
+	padding        : 0 var( --spa-hor-m02 );                          /* Spacing Horizontal Base Minus 2 ~= 8.304px */
+	transition     : background var( --dur-tra-bas ) var( --mot-sta-eas ), border-color var( --dur-tra-bas ) var( --mot-sta-eas ), color var( --dur-tra-bas ) var( --mot-sta-eas ); /* Duration Transition Base ~= 157.8ms, Motion Standard Easing = ease */
+	white-space    : nowrap;
+
+
+}
+.setChiSpa[data-chip-ok-active] { /* What: Good Settings Chip Span. Why: A reassuring fact reads green. How: This tints it green, keying off data-chip-ok-active. */
+
+
+	background   : oklch( from var( --suc-mai-col ) l c h / var( --cdn-pow-009-rec ) ); /* Success Main Color = oklch( 0.5 0.11 155 ), Core-Design-Number to the Power of 9 Reciprocal ~= 0.080 */
+	border-color : oklch( from var( --suc-mai-col ) l c h / var( --cdn-pow-004-rec ) ); /* Success Main Color = oklch( 0.5 0.11 155 ), Core-Design-Number to the Power of 4 Reciprocal ~= 0.325 */
+	color        : var( --suc-dar-col );                                                /* Success Dark Color = oklch( 0.42 0.1 155 ) */
+
+
+}
+.setChiSpa[data-chip-warn-active] { /* What: Warning Settings Chip Span. Why: A fact worth acting on reads warm. How: This tints it in a warm color darkened to stay readable at 11px, keying off data-chip-warn-active. */
+
+
+	background   : oklch( from var( --acc-sec-col ) l c h / var( --cdn-pow-009-rec ) ); /* Accent Secondary Color = oklch( 0.62 0.13 50 ), Core-Design-Number to the Power of 9 Reciprocal ~= 0.080 */
+	border-color : oklch( from var( --acc-sec-col ) l c h / var( --cdn-pow-003-rec ) ); /* Accent Secondary Color = oklch( 0.62 0.13 50 ), Core-Design-Number to the Power of 3 Reciprocal ~= 0.430 */
+	color        : var( --war-dar-col );                                                /* Warning Dark Color = oklch( 0.45 0.13 50 ) */
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Settings Chip Span. Why: Someone who asked for less motion shouldn't see the chip's colors fade. How: This applies only when the reduced-motion preference is set. */
+
+
+	.setChiSpa { /* What: Still Settings Chip Span. Why: The chip's state colors should simply switch. How: This turns the color fade off. */
 
 
 		transition : none;

@@ -162,6 +162,57 @@ function forRunFun ( runTimStr : string ) : string {
 
 // #region Components
 
+type SicProTyp = { labTexStr : string, subTexStr : string }; // What: Settings-Info-Component Props Type. Why: Each row names itself and describes itself in one block. How: This types SetInfCom's name and description.
+
+// #region SetInfCom
+
+/**
+ * SetInfCom = Settings Info Component
+ *
+ * @summary
+ * Renders the info block of a plain Settings row: the row's name over its
+ * short description, grouped so they take the space the row's control leaves.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param props.labTexStr - Label Text String: The row's name.
+ * @param props.subTexStr - Sub Text String: The row's description.
+ *
+ * @returns The info block div holding the name and description spans.
+ *
+ * @example
+ * ```tsx
+ * SetInfCom({ labTexStr, subTexStr }) // => <SetInfCom />
+ * ```
+ *
+*/
+
+function SetInfCom ( { labTexStr, subTexStr } : SicProTyp ) : React.JSX.Element {
+
+
+	return (
+
+
+		<div className={ cssModObj.setInfDiv }>{ /* What: Settings Info Div Element. Why: The row's own name and description need their own grouping, apart from its control. How: This wraps the name span and the description span. */ }
+
+
+			<span className={ cssModObj.setNamSpa }>{ labTexStr }</span>{ /* What: Settings Name Span Element. Why: Each row names itself with this span. How: This renders labTexStr. */ }
+
+			<span className={ cssModObj.setSubSpa }>{ subTexStr }</span>{ /* What: Settings Sub Span Element. Why: The row needs a short description of what it does. How: This renders subTexStr. */ }
+
+
+		</div>
+
+
+	);
+
+
+}
+
+// #endregion SetInfCom
+
+
+
 type LwcProTyp = { butRefFun : ( eleCur : HTMLElement | null ) => void, className : string, 'data-element-name-hook' : string, labTexStr : string, onClick : () => void, subTexStr : string }; // What: Legal-Row-Component Props Type. Why: Each legal document row names its document and opens it. How: This types LegRowCom's props.
 
 // #region LegRowCom
@@ -212,15 +263,12 @@ function LegRowCom ( { butRefFun, className, 'data-element-name-hook' : hooNamSt
 		>{ /* What: Legal Row Div Element. Why: The label/description and the "View" button need to sit in the tab's usual info-plus-action row layout. How: This wraps the info block and the "View" button. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
-			<div className={ cssModObj.setInfDiv }>{ /* What: Settings Info Div Element. Why: The row's own name and description need their own grouping, apart from the button. How: This wraps the name span and the description span. */ }
+			<SetInfCom
+				labTexStr={ labTexStr }
+				subTexStr={ subTexStr }
+			/>{ /* What: Settings Info Component. Why: The row's own name and description sit in the shared info block, apart from the button. How: This renders the name span and the description span through the shared info block. */ }
 
 
-				<span className={ cssModObj.setNamSpa }>{ labTexStr }</span>{ /* What: Settings Name Span Element. Why: Each row names itself with this span. How: This renders labTexStr. */ }
-
-				<span className={ cssModObj.setSubSpa }>{ subTexStr }</span>{ /* What: Settings Sub Span Element. Why: The row needs a short description of what the document actually covers. How: This renders subTexStr. */ }
-
-
-			</div>
 
 			<button
 				ref={ butRefFun }
@@ -1715,15 +1763,10 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 							>{ /* What: Support Project Div Element. Why: The label/description and the "Buy Me a Coffee" button need to sit in the tab's usual info-plus-action row layout. How: This wraps the info block and the ButBasCom. Its data-element-name-hook is read by help mode. */ }
 
 
-								<div className={ cssModObj.setInfDiv }>{ /* What: Settings Info Div Element. Why: The row's own name and description need their own grouping, apart from the button. How: This wraps the name span and the description span. */ }
-
-
-									<span className={ cssModObj.setNamSpa }>Support the project</span>{ /* What: Settings Name Span Element. Why: Each row names itself with this span. How: This renders the fixed label "Support the project". */ }
-
-									<span className={ cssModObj.setSubSpa }>{ TIP_URL_STR ? 'Enjoying Ease My Life? Consider buying me a coffee on Ko-fi, any amount you like. It opens in a new tab.' : 'Enjoying Ease My Life? Consider buying me a coffee.' }</span>{ /* What: Settings Sub Span Element. Why: The row needs a short, friendly ask, and should say where the button goes once it works. How: This renders the Ko-fi note only while TIP_URL_STR is set. */ }
-
-
-								</div>
+								<SetInfCom
+									labTexStr='Support the project'
+									subTexStr={ TIP_URL_STR ? 'Enjoying Ease My Life? Consider buying me a coffee on Ko-fi, any amount you like. It opens in a new tab.' : 'Enjoying Ease My Life? Consider buying me a coffee.' } // What: Support Text Choice. Why: The note says the tip opens in a new tab only when a tip address is set. How: This picks the longer wording while TIP_URL_STR is set, else the shorter one.
+								/>{ /* What: Settings Info Component. Why: The row's own name and description sit in the shared info block, apart from the button. How: This renders the name span and the description span through the shared info block. */ }
 
 
 
@@ -1755,15 +1798,10 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 							>{ /* What: Replay Tour Div Element. Why: The label/description and the "Replay Tour" button need to sit in the tab's usual info-plus-action row layout. How: This wraps the info block and the "Replay Tour" ButBasCom. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
-								<div className={ cssModObj.setInfDiv }>{ /* What: Settings Info Div Element. Why: The row's own name and description need their own grouping, apart from the button. How: This wraps the name span and the description span. */ }
-
-
-									<span className={ cssModObj.setNamSpa }>Replay the welcome tour</span>{ /* What: Settings Name Span Element. Why: Each row names itself with this span. How: This renders the fixed label "Replay the welcome tour". */ }
-
-									<span className={ cssModObj.setSubSpa }>Runs the first-run walkthrough again, including the welcome message, a guided tour of pickers, generating your day, and reminders.</span>{ /* What: Settings Sub Span Element. Why: The row needs to explain what pressing this button actually does. How: This renders the fixed description. */ }
-
-
-								</div>
+								<SetInfCom
+									labTexStr='Replay the welcome tour'
+									subTexStr='Runs the first-run walkthrough again, including the welcome message, a guided tour of pickers, generating your day, and reminders.'
+								/>{ /* What: Settings Info Component. Why: The row's own name and description sit in the shared info block, apart from the button. How: This renders the name span and the description span through the shared info block. */ }
 
 
 
