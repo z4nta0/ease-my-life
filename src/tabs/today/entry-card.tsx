@@ -236,6 +236,126 @@ function LeaConCom ( { ariSubStr, ediModBoo, entRcdObj, onGriDowFun, onTogDonFun
 
 
 
+type EacProTyp = { ariSubStr : string, artClaStr : string, children : React.ReactNode, ediModBoo : boolean, entRcdObj : TodRowTyp[ 'entRcdObj' ], hooStr : string, metClaStr : string, metEle : React.ReactNode, namTexStr : string, onGriDowFun : ( poiEveObj : React.PointerEvent< HTMLElement > ) => void, onPlaCliFun : ( cliEveObj : React.MouseEvent ) => void, onTogDonFun : ( entRcdObj : TodRowTyp[ 'entRcdObj' ] ) => void }; // What: Empty-Article-Component Props Type. Why: A day-off and a charging card share one frame and differ in their class, meta, text, and actions. How: This types EmpArtCom's props.
+
+// #region EmpArtCom
+
+/**
+ * EmpArtCom = Empty Article Component
+ *
+ * @summary
+ * Renders the frame a day-off card and a charging card share: the article
+ * with the row's done and Edit Mode attributes, its leading control, its
+ * body of a meta row over a line of text, and, outside Edit Mode, an actions
+ * strip holding whatever its caller passes as children.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param props.ariSubStr   - ARIA Subject String: What the check button
+ *                            marks complete, in its accessible name.
+ * @param props.artClaStr   - Article Class String: The card's classes, its
+ *                            variant, fresh, and removing ones included.
+ * @param props.children    - Children: The actions strip's buttons.
+ * @param props.ediModBoo   - Edit Mode Boolean: {@link ediModBoo}
+ * @param props.entRcdObj   - Entry Record Object: The row's own entry.
+ * @param props.hooStr      - Hook String: The article's identity hook names.
+ * @param props.metClaStr   - Meta Class String: The meta row's classes.
+ * @param props.metEle      - Meta Element: The meta row's content.
+ * @param props.namTexStr   - Name Text String: The body's line of text.
+ * @param props.onGriDowFun - On Grip Down Function: Called with the grip's
+ *                            pointer down.
+ * @param props.onPlaCliFun - On Placeholder Click Function: The card's own
+ *                            click handler.
+ * @param props.onTogDonFun - On Toggle Done Function: {@link hanCheFun}
+ *
+ * @returns The card's article.
+ *
+ * @example
+ * ```tsx
+ * EmpArtCom({ ariSubStr, artClaStr, children, ... }) // => <EmpArtCom />
+ * ```
+ *
+*/
+
+function EmpArtCom ( { ariSubStr, artClaStr, children, ediModBoo, entRcdObj, hooStr, metClaStr, metEle, namTexStr, onGriDowFun, onPlaCliFun, onTogDonFun } : EacProTyp ) : React.JSX.Element {
+
+
+	return (
+
+
+		<article
+			className={ artClaStr }
+
+			data-card-done-active={ entRcdObj.done || undefined } // What: Card Done Active Attribute. Why: A done card is shaded, its checkbox filled, and its name struck through by its module. How: This sets the presence-only attribute while the entry is done.
+			data-card-reorder-active={ ediModBoo || undefined } // What: Card Reorder Active Attribute. Why: In Edit Mode the card turns into a dashed, draggable outline. How: This sets the presence-only attribute while ediModBoo is true.
+			data-element-name-hook={ hooStr }
+
+			onClick={ onPlaCliFun }
+		>{ /* What: Today Card Article Element. Why: This is the shared root of a day-off row and a charging row, each adding its own variant class. How: This renders a grip (Edit Mode) or check button, the meta/name body, and (outside Edit Mode) the actions strip. */ }
+
+
+			<LeaConCom
+				ariSubStr={ ariSubStr }
+				ediModBoo={ ediModBoo }
+				entRcdObj={ entRcdObj }
+
+				onGriDowFun={ onGriDowFun }
+				onTogDonFun={ onTogDonFun }
+			/>{ /* What: Lead Control Component. Why: The row's own leading control swaps between a drag grip and a check button depending on whether Edit Mode is active. How: This renders the grip handle while ediModBoo is true, the check button otherwise. */ }
+
+
+
+			<div className={ cssModObj.carBodDiv }>{ /* What: Card Body Div Element. Why: The meta row and name row read as one grouped block. How: This wraps the meta row and the name div below. */ }
+
+
+				<div className={ metClaStr }>{ /* What: Card Meta Div Element. Why: A day-off row's title and a charging row's picker name each sit in the meta row, the day-off one with its own modifier class. How: This wraps metEle. */ }
+
+
+					{ metEle }
+
+
+				</div>
+
+
+
+				<div className={ cssModObj.carNamDiv }>{ namTexStr }</div>{ /* What: Card Name Div Element. Why: This is the card's own main display text. How: This renders namTexStr. */ }
+
+
+			</div>
+
+
+
+			{ !ediModBoo && ( // What: Card Actions Visibility Check. Why: Edit Mode replaces the whole actions strip with the drag grip above, so it has nothing left to show here. How: This renders the actions strip only while ediModBoo is false.
+
+
+				<div
+					className={ cssModObj.carActDiv }
+
+					data-element-name-hook='carActDiv'
+				>{ /* What: Card Actions Div Element. Why: A day-off or charging row still shows the full 3-icon action strip for layout parity, with the actions that don't apply disabled. How: This wraps the buttons its caller passes as children. */ }
+
+
+					{ children }
+
+
+				</div>
+
+
+			) }
+
+
+		</article>
+
+
+	);
+
+
+}
+
+// #endregion EmpArtCom
+
+
+
 type SbcProTyp = { entIdeStr : string, onSkiEntFun : ( entIdeStr : string ) => void }; // What: Skip-Button-Component Props Type. Why: The skip button skips its own row. How: This types SkiButCom's props.
 
 // #region SkiButCom
@@ -436,95 +556,64 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediModBoo, entRcdObj, is
 		return (
 
 
-			<article
-				className={` ${ cssModObj.todCarArt }   ${ cssModObj.todCarArtDayoff }   ${ daoFreBoo ? cssModObj.todCarArtFresh : '' }   ${ isaRmvBoo ? cssModObj.todCarArtRemoving : '' } `}
+			<EmpArtCom
+				ariSubStr='day off'
+				artClaStr={` ${ cssModObj.todCarArt }   ${ cssModObj.todCarArtDayoff }   ${ daoFreBoo ? cssModObj.todCarArtFresh : '' }   ${ isaRmvBoo ? cssModObj.todCarArtRemoving : '' } `}
+				ediModBoo={ ediModBoo }
+				entRcdObj={ entRcdObj }
+				hooStr='todCarArt daoCarArt'
+				metClaStr={` ${ cssModObj.carMetDiv }   ${ cssModObj.carMetDivDayoff } `}
+				namTexStr={ entRcdObj.cardText || 'Enjoy your day off' }
 
-				data-card-done-active={ entRcdObj.done || undefined } // What: Card Done Active Attribute. Why: A done card is shaded, its checkbox filled, and its name struck through by its module. How: This sets the presence-only attribute while entRcdObj.done is true.
-				data-card-reorder-active={ ediModBoo || undefined } // What: Card Reorder Active Attribute. Why: In Edit Mode the card turns into a dashed, draggable outline. How: This sets the presence-only attribute while ediModBoo is true.
-				data-element-name-hook='todCarArt daoCarArt'
-
-				onClick={ onPlaCliFun }
-			>{ /* What: Today Card Article Element. Why: This is EntCarCom's own root for a day-off row, which also carries the day-off variant class. How: This renders a grip (Edit Mode) or check button, the meta/name body, and (outside Edit Mode) a disabled "Re-Roll" and "Edit" plus a working "Skip". Its fresh and removing modifiers play its check ripple and its slide-out. Its data-element-name-hook is read by help mode, the ripple and drag-to-reorder code, and the test suites. */ }
-
-
-				<LeaConCom
-					ariSubStr='day off'
-					ediModBoo={ ediModBoo }
-					entRcdObj={ entRcdObj }
-
-					onGriDowFun={ onGriDowFun }
-					onTogDonFun={ onTogDonFun }
-				/>{ /* What: Lead Control Component. Why: The row's own leading control swaps between a drag grip and a check button depending on whether Edit Mode is active. How: This renders the grip handle while ediModBoo is true, the check button otherwise. */ }
+				metEle={ // What: Day-Off Meta Element. Why: A day-off row's meta slot holds its own truncatable title. How: This wraps the title in an InfTipCom that shows its tooltip only when the text is truncated.
 
 
+					<InfTipCom
+						className={ cssModObj.daoTitSpa }
 
-				<div className={ cssModObj.carBodDiv }>{ /* What: Card Body Div Element. Why: The meta row and name row read as one grouped block. How: This wraps the meta row and the name div below. */ }
-
-
-					<div className={` ${ cssModObj.carMetDiv }   ${ cssModObj.carMetDivDayoff } `}>{ /* What: Card Meta Div Element. Why: A day-off row's own truncatable title needs its own modifier class for layout. How: This wraps the InfTipCom-wrapped title below. */ }
-
-
-						<InfTipCom
-							className={ cssModObj.daoTitSpa }
-
-							labTexStr={ daoTitStr }
-							trnOnlBoo
-						>{ /* What: Info Tip Component. Why: A visually-truncated title still needs its own full text reachable on hover/tap. How: This wraps the visible title text, only ever showing its own tooltip when the text is actually truncated (trnOnlBoo). */ }
-							{ entRcdObj.pickerName ? <>{ entRcdObj.pickerName } · <strong className={ cssModObj.daoConStr }>{ entRcdObj.condName || 'Day off' }</strong></> : 'Day off' }{ /* What: Day-Off Title Expression. Why: The title names both the suppressed picker and its conditional when the entry carries them. How: This renders the picker name and bold conditional name, or a plain "Day off". */ }
-						</InfTipCom>
+						labTexStr={ daoTitStr }
+						trnOnlBoo
+					>{ /* What: Info Tip Component. Why: A visually-truncated title still needs its own full text reachable on hover/tap. How: This wraps the visible title text, only ever showing its own tooltip when the text is actually truncated (trnOnlBoo). */ }
 
 
-					</div>
+						{ entRcdObj.pickerName ? <>{ entRcdObj.pickerName } · <strong className={ cssModObj.daoConStr }>{ entRcdObj.condName || 'Day off' }</strong></> : 'Day off' }{ /* What: Day-Off Title Expression. Why: The title names both the suppressed picker and its conditional when the entry carries them. How: This renders the picker name and bold conditional name, or a plain "Day off". */ }
 
 
+					</InfTipCom>
 
-					<div className={ cssModObj.carNamDiv }>{ entRcdObj.cardText || 'Enjoy your day off' }</div>{ /* What: Card Name Div Element. Why: This is the day-off card's own main display text. How: This renders entRcdObj's own cardText, falling back to a fixed friendly phrase. */ }
+
+				}
+
+				onGriDowFun={ onGriDowFun }
+				onPlaCliFun={ onPlaCliFun }
+				onTogDonFun={ onTogDonFun }
+			>{ /* What: Empty Article Component. Why: A day-off row shares its frame with a charging row. How: This renders EmpArtCom with the day-off class, hook, title, and text, and the actions below as children. */ }
 
 
-				</div>
+				<DisActCom
+					actNamStr='Re-Roll'
+					icoNamStr='refEle'
+					labTexStr={ disTipStr }
+				/>{ /* What: Disabled Action Component. Why: A day-off card has no items to re-roll between, so this action is explained rather than removed. How: This renders the disabled-looking "Re-Roll" glyph with disTipStr. */ }
 
 
 
-				{ !ediModBoo && ( // What: Card Actions Visibility Check. Why: Edit Mode replaces the whole actions strip with the drag grip above, so it has nothing left to show here. How: This renders the actions strip only while ediModBoo is false.
+				<SkiButCom
+					entIdeStr={ entRcdObj.eid }
 
-
-					<div
-						className={ cssModObj.carActDiv }
-
-						data-element-name-hook='carActDiv'
-					>{ /* What: Card Actions Div Element. Why: A day-off row still shows the full 3-icon action strip for layout parity, but re-roll/edit are disabled since neither concept applies. How: This wraps the disabled "Re-Roll" InfTipCom, a working "Skip" button, and the disabled "Edit" InfTipCom. Its data-element-name-hook is read by help mode and the card click handlers. */ }
-
-
-						<DisActCom
-							actNamStr='Re-Roll'
-							icoNamStr='refEle'
-							labTexStr={ disTipStr }
-						/>{ /* What: Disabled Action Component. Why: A day-off card has no items to re-roll between, so this action is explained rather than removed. How: This renders the disabled-looking "Re-Roll" glyph with disTipStr. */ }
+					onSkiEntFun={ onSkiEntFun }
+				/>{ /* What: Skip Button Component. Why: Skip is the one action that does still apply to a day-off row. How: This calls onSkiEntFun with entRcdObj's own eid. */ }
 
 
 
-						<SkiButCom
-							entIdeStr={ entRcdObj.eid }
-
-							onSkiEntFun={ onSkiEntFun }
-						/>{ /* What: Skip Button Component. Why: Skip is the one action that does still apply to a day-off row. How: This calls onSkiEntFun with entRcdObj's own eid. */ }
-
-
-
-						<DisActCom
-							actNamStr='Edit'
-							icoNamStr='ediEle'
-							labTexStr={ disTipStr }
-						/>{ /* What: Disabled Action Component. Why: A day-off card has no editable name of its own, so this action is explained rather than removed. How: This renders the disabled-looking "Edit" glyph with disTipStr. */ }
+				<DisActCom
+					actNamStr='Edit'
+					icoNamStr='ediEle'
+					labTexStr={ disTipStr }
+				/>{ /* What: Disabled Action Component. Why: A day-off card has no editable name of its own, so this action is explained rather than removed. How: This renders the disabled-looking "Edit" glyph with disTipStr. */ }
 
 
-					</div>
-
-
-				) }
-
-
-			</article>
+			</EmpArtCom>
 
 
 		);
@@ -544,86 +633,47 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediModBoo, entRcdObj, is
 		return (
 
 
-			<article
-				className={` ${ cssModObj.todCarArt }   ${ cssModObj.todCarArtCharging }   ${ chrFreBoo ? cssModObj.todCarArtFresh : '' }   ${ isaRmvBoo ? cssModObj.todCarArtRemoving : '' } `}
+			<EmpArtCom
+				ariSubStr={ `${ picRcdObj.name } charging card` }
+				artClaStr={` ${ cssModObj.todCarArt }   ${ cssModObj.todCarArtCharging }   ${ chrFreBoo ? cssModObj.todCarArtFresh : '' }   ${ isaRmvBoo ? cssModObj.todCarArtRemoving : '' } `}
+				ediModBoo={ ediModBoo }
+				entRcdObj={ entRcdObj }
+				hooStr='todCarArt chrCarArt'
+				metClaStr={ cssModObj.carMetDiv }
+				namTexStr='No eligible items for today'
 
-				data-card-done-active={ entRcdObj.done || undefined } // What: Card Done Active Attribute. Why: A done card is shaded, its checkbox filled, and its name struck through by its module. How: This sets the presence-only attribute while entRcdObj.done is true.
-				data-card-reorder-active={ ediModBoo || undefined } // What: Card Reorder Active Attribute. Why: In Edit Mode the card turns into a dashed, draggable outline. How: This sets the presence-only attribute while ediModBoo is true.
-				data-element-name-hook='todCarArt chrCarArt'
+				metEle={ <span>{ picRcdObj.name }</span> } // What: Meta Picker Span Element. Why: The user needs to see which picker this charging card belongs to. How: This renders picRcdObj's own name.
 
-				onClick={ onPlaCliFun }
-			>{ /* What: Today Card Article Element. Why: This is EntCarCom's own root for a charging row, which also carries the charging variant class. How: This renders a grip (Edit Mode) or check button, the meta/name body, and (outside Edit Mode) 3 fully-disabled actions. Its fresh and removing modifiers play its check ripple and its slide-out. Its data-element-name-hook is read by help mode, the ripple and drag-to-reorder code, and the test suites. */ }
-
-
-				<LeaConCom
-					ariSubStr={ `${ picRcdObj.name } charging card` }
-					ediModBoo={ ediModBoo }
-					entRcdObj={ entRcdObj }
-
-					onGriDowFun={ onGriDowFun }
-					onTogDonFun={ onTogDonFun }
-				/>{ /* What: Lead Control Component. Why: The row's own leading control swaps between a drag grip and a check button depending on whether Edit Mode is active. How: This renders the grip handle while ediModBoo is true, the check button otherwise. */ }
+				onGriDowFun={ onGriDowFun }
+				onPlaCliFun={ onPlaCliFun }
+				onTogDonFun={ onTogDonFun }
+			>{ /* What: Empty Article Component. Why: A charging row shares its frame with a day-off row. How: This renders EmpArtCom with the charging class, hook, picker name, and fixed text, and its three disabled actions as children. */ }
 
 
-
-				<div className={ cssModObj.carBodDiv }>{ /* What: Card Body Div Element. Why: The meta row and name row read as one grouped block. How: This wraps the meta row and the name div below. */ }
-
-
-					<div className={ cssModObj.carMetDiv }>{ /* What: Card Meta Div Element. Why: The picker's own name needs a consistent meta-row slot, matching a real card's own layout. How: This wraps the picker-name span below. */ }
-
-
-						<span>{ picRcdObj.name }</span>{ /* What: Meta Picker Span Element. Why: The user needs to see which picker this charging card belongs to. How: This renders picRcdObj's own name. */ }
-
-
-					</div>
-
-					<div className={ cssModObj.carNamDiv }>No eligible items for today</div>{ /* What: Card Name Div Element. Why: This is the fixed explanatory text for a charging row. How: This renders a literal, fixed phrase. */ }
-
-
-				</div>
+				<DisActCom
+					actNamStr='Re-Roll'
+					icoNamStr='refEle'
+					labTexStr={ disTipStr }
+				/>{ /* What: Disabled Action Component. Why: A charging card has no items to re-roll between yet. How: This renders the disabled-looking "Re-Roll" glyph with disTipStr. */ }
 
 
 
-				{ !ediModBoo && ( // What: Card Actions Visibility Check. Why: Edit Mode replaces the whole actions strip with the drag grip above, so it has nothing left to show here. How: This renders the actions strip only while ediModBoo is false.
-
-
-					<div
-						className={ cssModObj.carActDiv }
-
-						data-element-name-hook='carActDiv'
-					>{ /* What: Card Actions Div Element. Why: A charging row still shows the full 3-icon action strip for layout parity, but every one of them is disabled since none of those concepts apply here. How: This wraps 3 disabled InfTipCom-wrapped icons. Its data-element-name-hook is read by help mode and the card click handlers. */ }
-
-
-						<DisActCom
-							actNamStr='Re-Roll'
-							icoNamStr='refEle'
-							labTexStr={ disTipStr }
-						/>{ /* What: Disabled Action Component. Why: A charging card has no items to re-roll between yet. How: This renders the disabled-looking "Re-Roll" glyph with disTipStr. */ }
+				<DisActCom
+					actNamStr='Skip'
+					icoNamStr='skiEle'
+					labTexStr={ disTipStr }
+				/>{ /* What: Disabled Action Component. Why: Skipping a charging card would discard the day's own staged drift instead of applying it. How: This renders the disabled-looking "Skip" glyph with disTipStr. */ }
 
 
 
-						<DisActCom
-							actNamStr='Skip'
-							icoNamStr='skiEle'
-							labTexStr={ disTipStr }
-						/>{ /* What: Disabled Action Component. Why: Skipping a charging card would discard the day's own staged drift instead of applying it. How: This renders the disabled-looking "Skip" glyph with disTipStr. */ }
+				<DisActCom
+					actNamStr='Edit'
+					icoNamStr='ediEle'
+					labTexStr={ disTipStr }
+				/>{ /* What: Disabled Action Component. Why: A charging card has no item of its own yet to edit. How: This renders the disabled-looking "Edit" glyph with disTipStr. */ }
 
 
-
-						<DisActCom
-							actNamStr='Edit'
-							icoNamStr='ediEle'
-							labTexStr={ disTipStr }
-						/>{ /* What: Disabled Action Component. Why: A charging card has no item of its own yet to edit. How: This renders the disabled-looking "Edit" glyph with disTipStr. */ }
-
-
-					</div>
-
-
-				) }
-
-
-			</article>
+			</EmpArtCom>
 
 
 		);
