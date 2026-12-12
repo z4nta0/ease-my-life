@@ -12,6 +12,7 @@ import { DatModCom    } from './date-mode.tsx';         // What: Date Mode Compo
 import { DAY_ABB_ARR  } from '../utils/date.ts';        // What: Day Abbreviation Array. Why: The weekly summary names a multi-day list in short form. How: This is indexed by each daysOfWeek entry.
 import { DAY_FUL_ARR  } from '../utils/date.ts';        // What: Day Full Array. Why: The weekday select and the nth-weekday summaries name a weekday in full. How: This is mapped to one option per weekday and indexed by a weekday number.
 import { DomSelCom    } from './date-selects.tsx';      // What: Day-Of-Month Select Component. Why: The monthly and annual default date modes offer the shared day-of-month select. How: This is rendered once in each, with this editor's select class and its own day labels.
+import { isoMidFun    } from '../utils/date.ts';        // What: ISO Midnight Function. Why: The label for a chosen date needs its string turned into a Date. How: This is called with a YYYY-MM-DD string and returns its local-midnight Date.
 import { MON_ABB_ARR  } from '../utils/date.ts';        // What: Month Abbreviation Array. Why: The annual schedule's month selects need a short label per month. How: This is mapped to one option per month.
 import { MON_FUL_ARR  } from '../utils/date.ts';        // What: Month Full Array. Why: The annual schedule's live summary names its month in full. How: This is indexed by tasRcdObj.month minus 1.
 import { MonSelCom    } from './date-selects.tsx';      // What: Month Select Component. Why: Both annual date modes offer the shared target-month select. How: This is rendered once through monSelEle, with this editor's select class and abbreviated month names.
@@ -184,9 +185,7 @@ const REP_OPT_ARR : { keyStr : RepNamTyp, labStr : string, subEle : React.JSX.El
 function datLabFun ( isoDatStr : string | null | undefined ) : string {
 
 
-	const [ yeaValNum, monValNum, dayValNum ] = ( isoDatStr || '' ).split( '-' ).map( Number ); // What: Year Value Number. Why: A locale-formatted date needs a real Date instance built from 3 numeric parts. How: This splits the ISO string, or an empty string when falsy, on '-' and maps each segment through Number.
-
-	const datCurObj = ( yeaValNum && monValNum && dayValNum ) ? new Date( yeaValNum, monValNum - 1, dayValNum ) : new Date(); // What: Date Current Object. Why: The format call below needs a real Date, not the 3 raw numbers. How: This builds a Date from the destructured parts, falling back to right now when any part is missing.
+	const datCurObj = isoDatStr ? isoMidFun( isoDatStr ) : new Date(); // What: Date Current Object. Why: The format call below needs a real Date, not the raw string. How: This turns isoDatStr into its local-midnight Date, or makes today's Date when it is empty or missing.
 
 
 

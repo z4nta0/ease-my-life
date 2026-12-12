@@ -9,6 +9,7 @@ import { dayGapFun   } from '../utils/date.ts';      // What: Day Gap Function. 
 import { dimCouFun   } from '../utils/date.ts';      // What: Days-In-Month Count Function. Why: Monthly and yearly clamping need a month's real length. How: This is called with a year and 1-based month.
 import { HOL_NAM_OBJ } from './holidays.ts';         // What: Holidays Namespace Object. Why: A reminder's own weekend/holiday participation switches need to know whether a given date is an active day off. How: This is called for holiday lookups when a reminder's visibility or next occurrence is worked out.
 import { isoDayFun   } from '../utils/date.ts';      // What: ISO Day Function. Why: Dates are stored and compared as local-calendar YYYY-MM-DD keys. How: This formats a Date (or now) as that key.
+import { isoMidFun   } from '../utils/date.ts';      // What: ISO Midnight Function. Why: Stored ISO day strings are turned back into local-midnight dates for day counts and the once-date horizon. How: This is called with a YYYY-MM-DD string and returns its Date.
 import { midDatFun   } from '../utils/date.ts';      // What: Midnight Date Function. Why: Day counts and the day search both start from a date with its time-of-day stripped. How: This rebuilds a Date from its own year, month, and day alone.
 import { nwmDayFun   } from '../utils/date.ts';      // What: Nth-Weekday-Month Day Function. Why: An nth-weekday schedule needs the day that weekday falls on. How: This is called with a year, month, nth, and weekday.
 import { ordSufFun   } from '../utils/date.ts';      // What: Ordinal Suffix Function. Why: Schedule summaries read days as ordinals like 1st or 22nd. How: This is called with the day number.
@@ -174,24 +175,10 @@ const eveNthFun = ( nthValNum : number, uniCouNum : number ) : boolean => nthVal
 
 
 
-const parIsoFun = ( isoValStr : string ) => { // What: Parse ISO Function. Why: The anchor day counts and the onceDate search horizon need a stored ISO string turned back into a real local-midnight Date. How: This splits the string into its 3 numeric parts and builds a Date from them.
-
-
-	const [ yeaValNum, monValNum, dayValNum ] = ( isoValStr || '' ).split( '-' ).map( Number ); // What: Year Value Number. Why: An anchor/onceDate ISO string needs splitting into its 3 numeric parts before a local-midnight Date can be built from it. How: This splits isoValStr (or an empty string when falsy) on '-', maps each segment through Number, and keeps the first. // What: Month Value Number. Why: The month is the string's second part. How: This keeps the second segment. // What: Day Value Number. Why: The day is the string's third part. How: This keeps the third segment.
-
-
-
-	return new Date( yeaValNum, ( monValNum || 1 ) - 1, dayValNum || 1 ); // What: Parsed ISO Date Return. Why: The day counts and the search horizon elsewhere in this file need a real local-midnight Date, not a string (this avoids the UTC-parsing drift a bare `new Date(isoValStr)` would introduce). How: This builds a Date from the 3 destructured parts, each falling back to a safe default (month 1, day 1) when isoValStr was malformed or empty.
-
-
-};
-
-
-
 const difDayFun = ( ancIsoStr : string, cheDatObj : Date ) => { // What: Difference Day Function. Why: Weekly and interval due-ness both count whole days since a task's own anchor. How: This subtracts the parsed anchor from cheDatObj's own midnight and rounds to whole days.
 
 
-	const ancDatObj = parIsoFun( ancIsoStr ); // What: Anchor Date Object. Why: An interval/weekly due-ness check needs the anchor as a real Date to subtract against, not a string. How: This parses ancIsoStr via parIsoFun.
+	const ancDatObj = isoMidFun( ancIsoStr ); // What: Anchor Date Object. Why: An interval/weekly due-ness check needs the anchor as a real Date to subtract against, not a string. How: This parses ancIsoStr via isoMidFun.
 	const cheMidObj = midDatFun( cheDatObj ); // What: Check Midnight Object. Why: The day-count subtraction below must ignore whatever time-of-day cheDatObj carries. How: This calls midDatFun on cheDatObj, dropping the time component entirely.
 
 
@@ -206,7 +193,7 @@ const difDayFun = ( ancIsoStr : string, cheDatObj : Date ) => { // What: Differe
 const difMonFun = ( ancIsoStr : string, cheDatObj : Date ) => { // What: Difference Month Function. Why: Monthly due-ness counts whole calendar months since a task's own anchor. How: This converts both dates to a flat month count and subtracts.
 
 
-	const ancDatObj = parIsoFun( ancIsoStr ); // What: Anchor Date Object. Why: A monthly due-ness check needs the anchor's own year/month, not just its ISO string. How: This parses ancIsoStr via parIsoFun.
+	const ancDatObj = isoMidFun( ancIsoStr ); // What: Anchor Date Object. Why: A monthly due-ness check needs the anchor's own year/month, not just its ISO string. How: This parses ancIsoStr via isoMidFun.
 
 
 
@@ -217,7 +204,7 @@ const difMonFun = ( ancIsoStr : string, cheDatObj : Date ) => { // What: Differe
 
 
 
-const difYeaFun = ( ancIsoStr : string, cheDatObj : Date ) => cheDatObj.getFullYear() - parIsoFun( ancIsoStr ).getFullYear(); // What: Difference Year Function. Why: An annual due-ness check only cares how many calendar years separate cheDatObj from the anchor. How: This parses ancIsoStr via parIsoFun and subtracts its own year from cheDatObj's own year.
+const difYeaFun = ( ancIsoStr : string, cheDatObj : Date ) => cheDatObj.getFullYear() - isoMidFun( ancIsoStr ).getFullYear(); // What: Difference Year Function. Why: An annual due-ness check only cares how many calendar years separate cheDatObj from the anchor. How: This parses ancIsoStr via isoMidFun and subtracts its own year from cheDatObj's own year.
 
 // #endregion Date Math
 
@@ -770,9 +757,7 @@ function sumTasFun ( tasRcdObj : TasRcdTyp ) : string {
 
 
 
-			const [ yeaValNum, monValNum, dayValNum ] = tasRcdObj.onceDate.split( '-' ).map( Number ); // What: Year Value Number. Why: A locale-formatted date label needs a real Date instance, not the raw ISO string. How: This splits tasRcdObj's own onceDate on '-', maps each segment through Number, and keeps the first. // What: Month Value Number. Why: The month is the date's second part. How: This keeps the second segment. // What: Day Value Number. Why: The day is the date's third part. How: This keeps the third segment.
-
-			const datLabStr = new Date( yeaValNum, monValNum - 1, dayValNum ).toLocaleDateString( 'en-US', { day : 'numeric', month : 'short' } ); // What: Date Label String. Why: This is the actual short, locale-formatted date the label displays. How: This builds a Date from the 3 destructured parts and formats it.
+			const datLabStr = isoMidFun( tasRcdObj.onceDate ).toLocaleDateString( 'en-US', { day : 'numeric', month : 'short' } ); // What: Date Label String. Why: This is the actual short, locale-formatted date the label displays. How: This turns the onceDate string into its local-midnight Date and formats it.
 
 
 
@@ -1101,7 +1086,7 @@ function nexEliFun ( tasRcdObj : TasRcdTyp, remOptObj : RemOptTyp | null | undef
 		: tasRcdObj.repeat === 'weekly'                                                                     // What: Weekly Check. Why: A weekly task needs its own week-sized horizon. How: This tests for the weekly kind next.
 		? intCouNum * 7 + 7                                                                                 // What: Weekly Horizon Branch. Why: A weekly task needs at least one full interval of weeks plus a week of slack. How: This scales 7 days by intCouNum and adds one more week.
 		: ( tasRcdObj.repeat === 'once' && tasRcdObj.onceDate )                                             // What: Dated Once Check. Why: A one-time task's own onceDate can sit arbitrarily far in the future. How: This tests for a once task with a set onceDate next.
-		? Math.round( dayGapFun( parIsoFun( tasRcdObj.onceDate ), basDatObj ) ) + 30 // What: Dated Once Horizon Branch. Why: The search must reach past onceDate itself. How: This counts the days from basDatObj to onceDate and adds 30 days of slack.
+		? Math.round( dayGapFun( isoMidFun( tasRcdObj.onceDate ), basDatObj ) ) + 30 // What: Dated Once Horizon Branch. Why: The search must reach past onceDate itself. How: This counts the days from basDatObj to onceDate and adds 30 days of slack.
 		: 1100;                                                                                             // What: Default Horizon Branch. Why: Every other kind is covered by the original ~3 year horizon. How: This returns 1,100 days.
 
 	const horValNum = Math.max( 1100, horDayNum ); // What: Horizon Value Number. Why: The loop below needs a single floored-at-1,100 day count to actually iterate up to. How: This floors horDayNum at 1,100.

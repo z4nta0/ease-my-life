@@ -142,6 +142,46 @@ const isoDayFun = ( datInpObj : Date = new Date() ) : string => { // What: ISO D
 
 
 
+// #region isoMidFun
+
+/**
+ * isoMidFun = ISO Midnight Function
+ *
+ * @summary
+ * Turns a 'YYYY-MM-DD' string back into a Date at that local calendar
+ * day's midnight, the inverse of isoDayFun. A missing month or day part
+ * reads as 1, so a partial string still gives a real date.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param isoValStr - ISO Value String: The 'YYYY-MM-DD' day to turn into a
+ *                    Date.
+ *
+ * @returns A Date at isoValStr's own local midnight.
+ *
+ * @example
+ * ```ts
+ * isoMidFun('2026-12-07') // => Date at Dec 7, 2026, 00:00 local
+ * ```
+ *
+*/
+
+const isoMidFun = ( isoValStr : string ) : Date => { // What: ISO Midnight Function. Why: Stored ISO day strings need turning back into real local-midnight Dates by several callers. How: This splits isoValStr into its numbers and builds a Date from them in local time.
+
+
+	const [ yeaValNum, monValNum, dayValNum ] = ( isoValStr || '' ).split( '-' ).map( Number ); // What: Year Value Number. Why: The Date below needs the string's 3 numeric parts. How: This splits isoValStr on dashes and converts each part to a number.
+
+
+
+	return new Date( yeaValNum, ( monValNum || 1 ) - 1, dayValNum || 1 ); // What: Parsed ISO Date Return. Why: Callers need a real local-midnight Date, not the string. How: This builds the Date from the parts, reading a missing month or day as 1.
+
+
+};
+
+// #endregion isoMidFun
+
+
+
 // #region midDatFun
 
 /**
@@ -537,7 +577,7 @@ const wkdDayFun = ( cheDatObj : Date ) : boolean => cheDatObj.getDay() === 0 || 
 
 // #region Exports
 
-export { DAY_ABB_ARR, DAY_FUL_ARR, DAY_MIL_NUM, dayAgoFun, dayGapFun, dimCouFun, forDatFun, forLonFun, forTimFun, isoDayFun, midDatFun, MON_ABB_ARR, MON_FUL_ARR, nexDatFun, nwmDayFun, ordSufFun, parDatFun, wkdDayFun }; // What: Named Exports. Why: These constants and helpers are the module's public date API. How: This exports the constants and public helpers above by name.
+export { DAY_ABB_ARR, DAY_FUL_ARR, DAY_MIL_NUM, dayAgoFun, dayGapFun, dimCouFun, forDatFun, forLonFun, forTimFun, isoDayFun, isoMidFun, midDatFun, MON_ABB_ARR, MON_FUL_ARR, nexDatFun, nwmDayFun, ordSufFun, parDatFun, wkdDayFun }; // What: Named Exports. Why: These constants and helpers are the module's public date API. How: This exports the constants and public helpers above by name.
 
 // #endregion Exports
 

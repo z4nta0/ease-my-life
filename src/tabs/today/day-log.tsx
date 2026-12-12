@@ -13,6 +13,7 @@ import { CON_NAM_OBJ } from '../../core/conditionals.ts'; // What: Conditionals 
 import { dayGapFun   } from '../../utils/date.ts';        // What: Day Gap Function. Why: The days between two dates are measured the same way everywhere. How: This is called with the later date and the earlier one, and its result is rounded where whole days are needed.
 import { InfTipCom   } from '../../ui/info-tip.tsx';      // What: Info Tip Component. Why: The item, conditional, reminder, and mode labels in this file can truncate and need the shared reveal-on-truncation tooltip. How: This wraps those labels in the panel components below.
 import { isoDayFun   } from '../../utils/date.ts';        // What: ISO Day Function. Why: Dates are stored and compared as local-calendar YYYY-MM-DD keys. How: This formats a Date (or now) as that key.
+import { isoMidFun   } from '../../utils/date.ts';        // What: ISO Midnight Function. Why: The due-day count starts from the day key as a real date. How: This is called with a YYYY-MM-DD string and returns its local-midnight Date.
 import { midDatFun   } from '../../utils/date.ts';        // What: Midnight Date Function. Why: The due-day count compares two midnights. How: This rebuilds a Date from its own year, month, and day alone.
 import { PIC_NAM_OBJ } from '../../core/pickers.ts';      // What: Pickers Namespace Object. Why: Ease day-range math in this file divides the shared full-charge ceiling by a drift band, and a conditional's own range falls back to the pickers' default band. How: This reads PIC_NAM_OBJ.THR_VAL_NUM in both day-range conversions and DEF_EAS_OBJ in conSubFun's fallback.
 import { SED_NAM_OBJ } from '../../state/seed.ts';        // What: Seed Namespace Object. Why: PicBloCom and ConSecCom label a mode with the same display names the mode radios use. How: This reads MOD_DEF_OBJ's own labStr for a picker's or conditional's mode.
@@ -298,10 +299,8 @@ function forDueFun ( dueDatObj : Date | null, dayKeyStr : string ) : string {
 
 
 
-	const [ yeaValNum, monValNum, domValNum ] = dayKeyStr.split( '-' ).map( Number ); // What: Year Value Number. Why: The midnight-stripped reference date below needs its own year/month/day numbers. How: This splits dayKeyStr on its dashes, parses each part as a Number, and keeps the first. // What: Month Value Number. Why: The month is the key's second part. How: This keeps the second part. // What: Day-Of-Month Value Number. Why: The day of the month is the key's third part. How: This keeps the third part.
-
-	const curMidObj = new Date( yeaValNum, monValNum - 1, domValNum );                           // What: Current Midnight Object. Why: The day-count below must compare 2 midnights, not 2 arbitrary times of day. How: This builds a local Date at midnight from yeaValNum/monValNum/domValNum.
-	const dueMidObj = midDatFun( dueDatObj );                                                    // What: Due Midnight Object. Why: The day-count below must compare 2 midnights, not 2 arbitrary times of day. How: This calls midDatFun on dueDatObj, dropping its time component.
+	const curMidObj = isoMidFun( dayKeyStr ); // What: Current Midnight Object. Why: The day-count below must compare 2 midnights, not 2 arbitrary times of day. How: This turns dayKeyStr into its local-midnight Date.
+	const dueMidObj = midDatFun( dueDatObj ); // What: Due Midnight Object. Why: The day-count below must compare 2 midnights, not 2 arbitrary times of day. How: This calls midDatFun on dueDatObj, dropping its time component.
 	const dayDifNum = Math.round( dayGapFun( dueMidObj, curMidObj ) ); // What: Day Difference Number. Why: The branches below phrase their own label from a whole day count, not a raw millisecond difference. How: This rounds the days from curMidObj to dueMidObj.
 
 
