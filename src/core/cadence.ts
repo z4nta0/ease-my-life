@@ -102,61 +102,6 @@ const CAD_STR_ARR : string[] = [ 'daily', 'weekly', 'monthly', 'yearly' ]; // Wh
 
 // #region Cadence Normalization
 
-// #region enfWeeFun
-
-/**
- * enfWeeFun = Enforce Weekly Function
- *
- * @summary
- * Weekly cadence and daysOfWeek could otherwise contradict each other
- * (anchor Monday while Mondays are excluded means every run is
- * permanently deferred and every label is wrong). So a weekly picker's
- * own anchor day is always kept inside daysOfWeek.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param picCadObj - Picker Cadence Object: The picker-shaped object to
- *                    check.
- *
- * @returns The corrected daysOfWeek array (with the anchor day added when it
- *          was missing), or the same array unchanged when nothing needs
- *          adding.
- * @see {@link dowSetArr}
- *
- * @example
- * ```ts
- * enfWeeFun(picCadObj) // => corrected daysOfWeek array
- * ```
- *
-*/
-
-function enfWeeFun ( picCadObj : CadFieTyp | null | undefined ) : number[] {
-
-
-	const dowSetArr = picCadObj && Array.isArray( picCadObj.daysOfWeek ) ? picCadObj.daysOfWeek : [ 0, 1, 2, 3, 4, 5, 6 ]; // What: Day-Of-Week Set Array. Why: A missing or malformed daysOfWeek must still fall back to every day allowed. How: This keeps picCadObj's own daysOfWeek only when it's a real array, defaulting to all 7 days otherwise.
-
-
-
-	if ( !picCadObj || ( picCadObj.cadence || 'daily' ) !== 'weekly' ) return dowSetArr; // What: Non-Weekly Guard. Why: This enforcement only applies to a weekly cadence at all. How: This returns dowSetArr unchanged when picCadObj is missing or not weekly.
-
-
-
-	const ancDowNum = isaIntFun( picCadObj.anchorDow ) ? picCadObj.anchorDow : null; // What: Anchor Day-Of-Week Number. Why: The check below needs a real anchor day to compare against, not a possibly-missing one. How: This reads picCadObj's own anchorDow only when it's a real integer, null otherwise.
-
-
-	if ( ancDowNum === null || dowSetArr.includes( ancDowNum ) ) return dowSetArr; // What: Already-Included Guard. Why: With no real anchor day, or one already inside dowSetArr, there is nothing to add. How: This returns dowSetArr unchanged in either case.
-
-
-
-	return [ ...dowSetArr, ancDowNum ].sort( ( dowOneNum, dowTwoNum ) => dowOneNum - dowTwoNum ); // What: Corrected Return. Why: The anchor day must be added and the result kept in ascending weekday order. How: This appends ancDowNum to dowSetArr and sorts the result numerically.
-
-
-}
-
-// #endregion enfWeeFun
-
-
-
 // #region isaCadFun
 
 /**
@@ -277,6 +222,91 @@ function norCadFun ( picLikObj : CadFieTyp = {} ) : CadNorTyp {
 
 // #endregion norCadFun
 
+
+
+// #region resCadFun
+
+/**
+ * resCadFun = Resolve Cadence Function
+ *
+ * @summary
+ * The cadence a picker runs on, 'daily' when it has none set. Every check
+ * that branches on a picker's cadence reads it through this one default, so
+ * a picker with no cadence of its own behaves as a daily one everywhere.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param picCadObj - Picker Cadence Object: The picker-shaped object to read,
+ *                    or null or undefined for none.
+ *
+ * @returns The picker's cadence, or 'daily' when it has none.
+ *
+ * @example
+ * ```ts
+ * resCadFun(picCadObj) // => 'weekly'
+ * ```
+ *
+*/
+
+const resCadFun = ( picCadObj : CadFieTyp | null | undefined ) : CadNamTyp => picCadObj?.cadence || 'daily'; // What: Resolve Cadence Function. Why: A picker with no cadence of its own is a daily one, and every cadence branch needs that same default. How: This reads picCadObj's own cadence, falling back to 'daily'.
+
+// #endregion resCadFun
+
+
+
+// #region enfWeeFun
+
+/**
+ * enfWeeFun = Enforce Weekly Function
+ *
+ * @summary
+ * Weekly cadence and daysOfWeek could otherwise contradict each other
+ * (anchor Monday while Mondays are excluded means every run is
+ * permanently deferred and every label is wrong). So a weekly picker's
+ * own anchor day is always kept inside daysOfWeek.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param picCadObj - Picker Cadence Object: The picker-shaped object to
+ *                    check.
+ *
+ * @returns The corrected daysOfWeek array (with the anchor day added when it
+ *          was missing), or the same array unchanged when nothing needs
+ *          adding.
+ * @see {@link dowSetArr}
+ *
+ * @example
+ * ```ts
+ * enfWeeFun(picCadObj) // => corrected daysOfWeek array
+ * ```
+ *
+*/
+
+function enfWeeFun ( picCadObj : CadFieTyp | null | undefined ) : number[] {
+
+
+	const dowSetArr = picCadObj && Array.isArray( picCadObj.daysOfWeek ) ? picCadObj.daysOfWeek : [ 0, 1, 2, 3, 4, 5, 6 ]; // What: Day-Of-Week Set Array. Why: A missing or malformed daysOfWeek must still fall back to every day allowed. How: This keeps picCadObj's own daysOfWeek only when it's a real array, defaulting to all 7 days otherwise.
+
+
+
+	if ( !picCadObj || resCadFun( picCadObj ) !== 'weekly' ) return dowSetArr; // What: Non-Weekly Guard. Why: This enforcement only applies to a weekly cadence at all. How: This returns dowSetArr unchanged when picCadObj is missing or not weekly.
+
+
+
+	const ancDowNum = isaIntFun( picCadObj.anchorDow ) ? picCadObj.anchorDow : null; // What: Anchor Day-Of-Week Number. Why: The check below needs a real anchor day to compare against, not a possibly-missing one. How: This reads picCadObj's own anchorDow only when it's a real integer, null otherwise.
+
+
+	if ( ancDowNum === null || dowSetArr.includes( ancDowNum ) ) return dowSetArr; // What: Already-Included Guard. Why: With no real anchor day, or one already inside dowSetArr, there is nothing to add. How: This returns dowSetArr unchanged in either case.
+
+
+
+	return [ ...dowSetArr, ancDowNum ].sort( ( dowOneNum, dowTwoNum ) => dowOneNum - dowTwoNum ); // What: Corrected Return. Why: The anchor day must be added and the result kept in ascending weekday order. How: This appends ancDowNum to dowSetArr and sorts the result numerically.
+
+
+}
+
+// #endregion enfWeeFun
+
 // #endregion Cadence Normalization
 
 
@@ -361,7 +391,7 @@ function tdmResFun ( picCadObj : CadFieTyp, yeaValNum : number, monOneNum : numb
 function perStaFun ( picCadObj : CadFieTyp, cheDatObj : Date = new Date() ) : Date {
 
 
-	const curCadStr = picCadObj.cadence || 'daily'; // What: Current Cadence String. Why: Every branch below needs picCadObj's own cadence, defaulted to 'daily'. How: This reads picCadObj.cadence, falling back to 'daily' when missing.
+	const curCadStr = resCadFun( picCadObj ); // What: Current Cadence String. Why: Every branch below needs picCadObj's own cadence, defaulted to 'daily'. How: This reads picCadObj.cadence, falling back to 'daily' when missing.
 	const midDatObj = midDatFun( cheDatObj );       // What: Midnight Date Object. Why: Every branch below computes its own period start relative to cheDatObj with its time-of-day stripped. How: This calls midDatFun once and reuses the result throughout.
 
 
@@ -507,7 +537,7 @@ function perKeyFun ( picCadObj : CadFieTyp, cheDatObj : Date = new Date() ) : st
 function fulPerFun ( picCadObj : CadFieTyp, picLogArr : PclRowTyp[] | null | undefined, cheDatObj : Date = new Date() ) : boolean {
 
 
-	if ( ( picCadObj.cadence || 'daily' ) === 'daily' ) return false; // What: Daily Cadence Guard. Why: A daily cadence has no period to check here. How: This returns false early whenever picCadObj's own (defaulted) cadence is 'daily'.
+	if ( resCadFun( picCadObj ) === 'daily' ) return false; // What: Daily Cadence Guard. Why: A daily cadence has no period to check here. How: This returns false early whenever picCadObj's own (defaulted) cadence is 'daily'.
 
 
 
@@ -604,7 +634,7 @@ const locTipFun = ( dowValNum : number, souLabStr : string = 'How often?' ) : st
 function sumCadFun ( picCadObj : CadFieTyp ) : string {
 
 
-	const curCadStr = picCadObj.cadence || 'daily'; // What: Current Cadence String. Why: Every branch below needs picCadObj's own cadence, defaulted to 'daily'. How: This reads picCadObj.cadence, falling back to 'daily' when missing.
+	const curCadStr = resCadFun( picCadObj ); // What: Current Cadence String. Why: Every branch below needs picCadObj's own cadence, defaulted to 'daily'. How: This reads picCadObj.cadence, falling back to 'daily' when missing.
 
 
 	if ( curCadStr === 'daily' ) return 'Daily'; // What: Daily Case Return. Why: A daily cadence has no anchor to summarize at all. How: This returns the plain label unconditionally.
@@ -766,6 +796,7 @@ const CAD_NAM_OBJ = { // What: Cadence Namespace Object. Why: This file's cadenc
 	locTipFun : locTipFun, // What: Locked Tip Function. Why: Callers need the explanatory tooltip text for a weekly cadence's own locked anchor day by this exact name. How: This exports locTipFun under its own matching name.
 	norCadFun : norCadFun, // What: Normalize Cadence Function. Why: Callers need every cadence-related field a picker needs filled in, defaulted consistently, by this exact name. How: This exports norCadFun under its own matching name.
 	perKeyFun : perKeyFun, // What: Period Key Function. Why: Callers need a given date's own comparable period key by this exact name. How: This exports perKeyFun under its own matching name.
+	resCadFun : resCadFun, // What: Resolve Cadence Function. Why: Callers read a picker's own cadence, defaulted to daily, by this exact name. How: This exports resCadFun under its own matching name.
 	sumCadFun : sumCadFun, // What: Summary Cadence Function. Why: Callers need a picker's own human-readable cadence summary by this exact name. How: This exports sumCadFun under its own matching name.
 	tipMesFun : tipMesFun, // What: Tip Message Function. Why: Callers need the explanatory tooltip text for a given cadence by this exact name. How: This exports tipMesFun under its own matching name.
 	uniWorFun : uniWorFun  // What: Unit Word Function. Why: Callers need a cadence's own human-readable unit word (day/week/month/year) by this exact name. How: This exports uniWorFun under its own matching name.

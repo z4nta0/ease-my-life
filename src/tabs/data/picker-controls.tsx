@@ -1316,7 +1316,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 								<span
-									key={ ( draPicObj.cadence || 'daily' ) + ( draPicObj.anchorDow ?? '' ) + ( draPicObj.anchorDom ?? '' ) + ( draPicObj.anchorMonth ?? '' ) + ( draPicObj.anchorDay ?? '' ) + ( draPicObj.dateMode ?? '' ) + ( draPicObj.nthOrdinal ?? '' ) + ( draPicObj.nthWeekday ?? '' ) } // What: Summary Key. Why: The summary fades whenever any schedule field changes. How: This joins the cadence ('daily' when unset) with every anchor field (blank when unset), so any change remounts the span.
+									key={ CAD_NAM_OBJ.resCadFun( draPicObj ) + ( draPicObj.anchorDow ?? '' ) + ( draPicObj.anchorDom ?? '' ) + ( draPicObj.anchorMonth ?? '' ) + ( draPicObj.anchorDay ?? '' ) + ( draPicObj.dateMode ?? '' ) + ( draPicObj.nthOrdinal ?? '' ) + ( draPicObj.nthWeekday ?? '' ) } // What: Summary Key. Why: The summary fades whenever any schedule field changes. How: This joins the cadence ('daily' when unset) with every anchor field (blank when unset), so any change remounts the span.
 
 									className={` ${ cssModObj.setSubSpa }   ${ cssModObj.setSubSpaFade } `}
 								>{ /* What: Setting Sub Span Element. Why: The row needs a live one-line summary of the exact configured schedule, cross-faded via its own composite key. How: This computes and returns the matching summary JSX for the picker's current cadence/anchor fields. */ }
@@ -1325,7 +1325,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 									{ ( () => { // What: Cadence Summary Function. Why: The summary depends on cadence, anchor, and date mode, which is too much branching for one inline expression. How: This immediately invokes an arrow function that returns the matching phrase.
 
 
-										const curCadStr = draPicObj.cadence || 'daily';                            // What: Current Cadence String. Why: Every branch below needs the picker's own resolved cadence. How: This reads draPicObj.cadence, defaulting to 'daily'.
+										const curCadStr = CAD_NAM_OBJ.resCadFun( draPicObj );                            // What: Current Cadence String. Why: Every branch below needs the picker's own resolved cadence. How: This reads draPicObj.cadence, defaulting to 'daily'.
 										const isaNthBoo = draPicObj.dateMode === 'nthWeekday';                     // What: Is-An Nth Boolean. Why: Monthly/yearly cadences can anchor either to a fixed date or to an "nth weekday", which read very differently. How: This checks draPicObj.dateMode.
 										const taiEndStr = ', and the pick will persist until marked as completed'; // What: Tail End String. Why: Every non-daily branch below ends with the same trailing clause. How: This is appended to each branch's own JSX below.
 
@@ -1372,7 +1372,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 								<select
 									className={ cssModObj.cadOptSel }
 
-									value={ draPicObj.cadence || 'daily' } // What: Cadence Value Fallback. Why: The select needs a cadence to show even when the picker has none set. How: This shows the picker's cadence, or 'daily' when it's missing.
+									value={ CAD_NAM_OBJ.resCadFun( draPicObj ) } // What: Cadence Value Fallback. Why: The select needs a cadence to show even when the picker has none set. How: This shows the picker's cadence, or 'daily' when it's missing.
 
 									aria-label='Cadence'
 

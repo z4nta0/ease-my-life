@@ -2699,7 +2699,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 			 *
 			*/
 
-			const picCadStr = picRcdObj.cadence || 'daily'; // What: Picker Cadence String. Why: Every branch in this region reads this same resolved cadence. How: This reads picRcdObj.cadence, falling back to 'daily'.
+			const picCadStr = CAD_NAM_OBJ.resCadFun( picRcdObj ); // What: Picker Cadence String. Why: Every branch in this region reads this same resolved cadence. How: This reads picRcdObj.cadence, falling back to 'daily'.
 
 
 			if ( picCadStr !== 'daily' ) { // What: Non-Daily Branch. Why: See the doc comment just above. How: This runs the period-key/carry/completed checks and, when none of them apply, falls through to the fresh-surface path below.
