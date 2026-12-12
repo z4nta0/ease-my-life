@@ -25,6 +25,7 @@ import { HelButCom    } from '../../help/button.tsx';               // What: Hel
 import { HelOveCom    } from '../../help/mode.tsx';                 // What: Help Overlay Component. Why: This tab needs the same help-mode badge overlay every other tab exposes. How: This is rendered once, driven by helOpeBoo and DAT_HEL_ARR.
 import { IcoSvgCom    } from '../../ui/icon.tsx';                   // What: Icon SVG Component. Why: Nearly every button and row in this tab needs a recognizable glyph. How: This is rendered throughout TabDatCom.
 import { modDefFun    } from '../../state/new-item.ts';             // What: Mode Defaults Function. Why: A draft picker's type change resets its items the same way a saved picker's does. How: This is called by patNewFun.
+import { modEntFun    } from '../../ui/filter-rail.tsx';            // What: Mode Entry Function. Why: The Type rail's mode entries are built the same way on every tab. How: This builds one entry per mode in use for the rail's entry list.
 import { neaUsaFun    } from '../../ui/focus-handoff.ts';           // What: Nearest Usable Function. Why: A closing draft's focused button needs a last-resort neighbor to hand focus to. How: This is called by the draft's cancel and save handlers before the draft goes.
 import { ONB_CHE_OBJ  } from '../../state/onboarding-checklist.ts'; // What: Onboarding Checklist Object. Why: Several add/edit controls in this tab must stay disabled while the Welcome Tour's own checklist is still in progress. How: This is called once, as tutProFun, to compute tutProBoo.
 import { PIC_NAM_OBJ  } from '../../core/pickers.ts';               // What: Pickers Namespace Object. Why: An ease-mode picker's item list needs the same fallback ease-band math and defaults the picking engine itself uses. How: This is called for the ease band fallback and day conversions, and read for the engine's own default values.
@@ -1388,17 +1389,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 						entIteArr={ [ // What: Type Entry Build. Why: "Conditionals"/"Reminders" sort in alphabetically alongside the real modes instead of being pinned, matching the Show row's own vocabulary. How: This builds one entry per mode plus (when applicable) "Conditionals" and "Reminders", then sorts them below.
 
 
-							...exiModArr.map( ( modCurStr ) => ( { // What: Mode Entries Spread. Why: Every mode in use gets its own pill. How: This maps exiModArr to one entry each.
-
-
-								cliFun : () => setFilTypStr( modCurStr ),                                                               // What: Click Function. Why: Clicking the pill applies this type filter. How: This sets filTypStr to modCurStr.
-								couNum : allPicArr.filter( ( picCurObj ) => picCurObj.mode === modCurStr && !picCurObj.hidden ).length, // What: Count Number. Why: The pill shows how many visible pickers use this mode. How: This counts non-hidden pickers with a matching mode.
-								keyStr : modCurStr,                                                                                     // What: Key String. Why: React needs a stable key per pill. How: This is the mode ID.
-								namStr : SED_NAM_OBJ.MOD_DEF_OBJ[ modCurStr ].labStr,                                                   // What: Name String. Why: The pill shows the mode's display name. How: This reads the mode's label.
-								selBoo : filTypStr === modCurStr                                                                        // What: Selected Boolean. Why: The active pill is highlighted. How: This checks filTypStr against the mode.
-
-
-							} ) ),
+							...modEntFun( exiModArr, filTypStr, allPicArr, setFilTypStr ), // What: Mode Entries Spread. Why: Every mode in use gets its own pill. How: This spreads the entries modEntFun builds from exiModArr.
 
 							...( conIteArr.length > 0 ? [ { // What: Conditionals Entry Spread. Why: The "Conditionals" pill only shows once a conditional exists. How: This spreads in one entry or nothing.
 

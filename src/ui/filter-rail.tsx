@@ -6,7 +6,11 @@
 import cssModObj from './filter-rail.module.css'; // What: CSS Module Object. Why: This file's elements are styled from their own module. How: This maps each class name in filter-rail.module.css to its hashed module class.
 
 
-import type { PicRcdTyp } from '../core/data-model.ts'; // What: Picker Record Type. Why: The group entries count the pickers in each group. How: This types groEntFun's picker list.
+import { SED_NAM_OBJ } from '../state/seed.ts'; // What: Seed Namespace Object. Why: Each mode pill shows its mode's own display label, which the seed's mode table holds. How: This is read through its MOD_DEF_OBJ by a mode key.
+
+
+import type { ModNamTyp } from '../core/data-model.ts'; // What: Mode Name Type. Why: The mode entries are built from the modes in use. How: This types modEntFun's mode list.
+import type { PicRcdTyp } from '../core/data-model.ts'; // What: Picker Record Type. Why: The group and mode entries count the pickers in each. How: This types the picker list of groEntFun and modEntFun.
 
 // #endregion Imports
 
@@ -90,6 +94,55 @@ function groEntFun ( exiGroArr : string[], filGroStr : string, picLisArr : PicRc
 }
 
 // #endregion groEntFun
+
+
+
+// #region modEntFun
+
+/**
+ * modEntFun = Mode Entry Function
+ *
+ * @summary
+ * Builds the Type rail's mode entries for a tab: one per mode, in the order
+ * given, each counting that mode's non-hidden pickers, marked selected when
+ * it is the chosen type, and narrowing the tab to its mode when clicked.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param exiModArr - Existing Mode Array: The modes to offer.
+ * @param filTypStr - Filter Type String: The chosen type, or 'all'.
+ * @param picLisArr - Picker List Array: Every picker the counts read.
+ * @param setFilFun - Set Filter Function: The setter of the tab's type
+ *                    filter.
+ *
+ * @returns One entry per mode for FilRaiCom's entIteArr.
+ *
+ * @example
+ * ```ts
+ * modEntFun(exiModArr, filTypStr, picLisArr, setFilFun) // => entries
+ * ```
+ *
+*/
+
+function modEntFun ( exiModArr : ModNamTyp[], filTypStr : string, picLisArr : PicRcdTyp[], setFilFun : ( filStr : string ) => void ) : FacProTyp[ 'entIteArr' ] {
+
+
+	return exiModArr.map( ( modCurStr ) => ( { // What: Mode Entry Map. Why: One pill is needed per mode in use. How: This maps exiModArr to one entry each, keyed by its own name.
+
+
+		cliFun : () => setFilFun( modCurStr ),                                                                  // What: Click Function. Why: Clicking a pill narrows the list to just that mode. How: This sets the type filter to modCurStr.
+		couNum : picLisArr.filter( ( picCurObj ) => picCurObj.mode === modCurStr && !picCurObj.hidden ).length, // What: Count Number. Why: The pill shows how many visible pickers use this mode. How: This counts non-hidden pickers with a matching mode.
+		keyStr : modCurStr,                                                                                     // What: Key String. Why: Each pill needs a stable React key. How: This is the mode key itself.
+		namStr : SED_NAM_OBJ.MOD_DEF_OBJ[ modCurStr ].labStr,                                                   // What: Name String. Why: The pill shows the mode's own display label. How: This reads it from SED_NAM_OBJ.MOD_DEF_OBJ.
+		selBoo : filTypStr === modCurStr                                                                        // What: Selected Boolean. Why: The active pill is highlighted. How: This compares filTypStr against the mode.
+
+
+	} ) );
+
+
+}
+
+// #endregion modEntFun
 
 // #endregion Helpers
 
@@ -247,7 +300,7 @@ function FilRaiCom ( { allCouNum, allSelBoo, ariLabStr, 'data-element-name-hook'
 
 // #region Exports
 
-export { FilRaiCom, groEntFun }; // What: Named Exports. Why: The filter rail is one shared component, and the group entries are built the same way on every tab. How: This exports FilRaiCom and groEntFun by name.
+export { FilRaiCom, groEntFun, modEntFun }; // What: Named Exports. Why: The filter rail is one shared component, and the group and mode entries are built the same way on every tab. How: This exports FilRaiCom, groEntFun, and modEntFun by name.
 
 // #endregion Exports
 
