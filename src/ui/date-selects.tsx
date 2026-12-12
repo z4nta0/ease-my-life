@@ -30,6 +30,71 @@ import { ordSufFun   } from '../utils/date.ts'; // What: Ordinal Suffix Function
 
 // #region Components
 
+type OscProTyp = { ariLabStr : string, children : React.ReactNode, className : string, desIdeStr? : string, onChange : ( optValNum : number ) => void, value : number }; // What: Option-Select-Component Props Type. Why: Every date select shares one shell and differs only in its options and in what it hands back. How: This types the labels, class, current value, option children, and change callback OptSelCom takes.
+
+// #region OptSelCom
+
+/**
+ * OptSelCom = Option Select Component
+ *
+ * @summary
+ * Draws the select shell every date select shares: its class, current
+ * value, accessible name, optional description, and a change that hands the
+ * chosen option's value back as a number. The caller supplies the options.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param props.ariLabStr - ARIA Label String: The select's accessible name.
+ * @param props.children  - Children: The select's option elements.
+ * @param props.className - Class Name: The class its editor styles it with.
+ * @param props.desIdeStr - Describe Identifier String: The optional ID of a
+ *                          note describing the select.
+ * @param props.onChange  - On Change: Called with the chosen option's value
+ *                          as a number.
+ * @param props.value     - Value: The current option's value.
+ *
+ * @returns The select holding the given options.
+ *
+ * @example
+ * ```tsx
+ * OptSelCom({ ariLabStr, children, className, ... }) // => <OptSelCom />
+ * ```
+ *
+*/
+
+function OptSelCom ( { ariLabStr, children, className, desIdeStr, onChange, value } : OscProTyp ) : React.JSX.Element {
+
+
+	return (
+
+
+		<select
+			className={ className }
+
+			value={ value }
+
+			aria-describedby={ desIdeStr }
+			aria-label={ ariLabStr }
+
+			onChange={ ( chaEveObj ) => onChange( parseInt( chaEveObj.target.value ) ) }
+		>{ /* What: Option Select Element. Why: This is the control every date select draws. How: This hands the chosen option's value to onChange as a number. */ }
+
+
+			{ children }
+
+
+		</select>
+
+
+	);
+
+
+}
+
+// #endregion OptSelCom
+
+
+
 type DecProTyp = { ariLabStr : string, className : string, dayCouNum : number, desIdeStr? : string, onChange : ( dayValNum : number ) => void, ordLabBoo : boolean, value : number }; // What: Day-Of-Month-Select-Component Props Type. Why: Each day select names its own role, carries its editor's class, sets its month length and label style, and hands back the chosen day. How: This types DomSelCom's props.
 
 // #region DomSelCom
@@ -70,16 +135,16 @@ function DomSelCom ( { ariLabStr, className, dayCouNum, desIdeStr, onChange, ord
 	return (
 
 
-		<select
+		<OptSelCom
 			className={ className }
 
 			value={ value }
 
-			aria-describedby={ desIdeStr }
-			aria-label={ ariLabStr }
+			ariLabStr={ ariLabStr }
+			desIdeStr={ desIdeStr }
 
-			onChange={ ( chaEveObj ) => onChange( parseInt( chaEveObj.target.value ) ) }
-		>{ /* What: Day Select Element. Why: This is the actual control for choosing a day of the month. How: This hands the chosen day to onChange. */ }
+			onChange={ onChange }
+		>{ /* What: Option Select Component. Why: This is the actual control for choosing a day of the month. How: This draws the shared option select around the options below, handing the chosen number to onChange. */ }
 
 
 			{ Array.from( Array( dayCouNum ).keys(), ( dayIndNum ) => dayIndNum + 1 ).map( ( dayValNum ) => ( // What: Day Option List Render. Why: One option is needed per day the select offers. How: This maps a generated array sized by dayCouNum to one option per entry, keyed by its own dayValNum.
@@ -95,7 +160,7 @@ function DomSelCom ( { ariLabStr, className, dayCouNum, desIdeStr, onChange, ord
 			))}
 
 
-		</select>
+		</OptSelCom>
 
 
 	);
@@ -142,16 +207,16 @@ function DowSelCom ( { ariLabStr, className, desIdeStr, onChange, value } : DsdP
 	return (
 
 
-		<select
+		<OptSelCom
 			className={ className }
 
 			value={ value }
 
-			aria-describedby={ desIdeStr }
-			aria-label={ ariLabStr }
+			ariLabStr={ ariLabStr }
+			desIdeStr={ desIdeStr }
 
-			onChange={ ( chaEveObj ) => onChange( parseInt( chaEveObj.target.value ) ) }
-		>{ /* What: Weekday Select Element. Why: This is the actual control for choosing a weekday. How: This hands the chosen weekday's own index to onChange. */ }
+			onChange={ onChange }
+		>{ /* What: Option Select Component. Why: This is the actual control for choosing a weekday. How: This draws the shared option select around the options below, handing the chosen number to onChange. */ }
 
 
 			{ DAY_FUL_ARR.map( ( dayNamStr, dayIndNum ) => ( // What: Weekday Option List Render. Why: One option is needed per real weekday. How: This maps DAY_FUL_ARR to one option per entry, keyed by its own dayIndNum.
@@ -167,7 +232,7 @@ function DowSelCom ( { ariLabStr, className, desIdeStr, onChange, value } : DsdP
 			))}
 
 
-		</select>
+		</OptSelCom>
 
 
 	);
@@ -217,16 +282,16 @@ function MonSelCom ( { ariLabStr, className, desIdeStr, monNamArr, onChange, val
 	return (
 
 
-		<select
+		<OptSelCom
 			className={ className }
 
 			value={ value }
 
-			aria-describedby={ desIdeStr }
-			aria-label={ ariLabStr }
+			ariLabStr={ ariLabStr }
+			desIdeStr={ desIdeStr }
 
-			onChange={ ( chaEveObj ) => onChange( parseInt( chaEveObj.target.value ) ) }
-		>{ /* What: Month Select Element. Why: This is the actual control for choosing a month. How: This hands the chosen 1-based month number to onChange. */ }
+			onChange={ onChange }
+		>{ /* What: Option Select Component. Why: This is the actual control for choosing a month. How: This draws the shared option select around the options below, handing the chosen number to onChange. */ }
 
 
 			{ monNamArr.map( ( monNamStr, monIndNum ) => ( // What: Month Option List Render. Why: One option is needed per real month. How: This maps monNamArr to one option per entry, keyed by its own monIndNum.
@@ -242,7 +307,7 @@ function MonSelCom ( { ariLabStr, className, desIdeStr, monNamArr, onChange, val
 			))}
 
 
-		</select>
+		</OptSelCom>
 
 
 	);
@@ -296,16 +361,16 @@ function NthSelCom ( { className, desIdeStr, dowValNum, onPatChaFun, ordValNum }
 		<>{ /* What: Nth Selects Fragment. Why: The week-of-month and weekday selects are true siblings with no shared wrapper of their own. How: This groups both selects without adding an extra DOM node. */ }
 
 
-			<select
+			<OptSelCom
 				className={ className }
 
 				value={ ordValNum }
 
-				aria-describedby={ desIdeStr }
-				aria-label='Week of the month'
+				ariLabStr='Week of the month'
+				desIdeStr={ desIdeStr }
 
-				onChange={ ( chaEveObj ) => onPatChaFun( { nthOrdinal : parseInt( chaEveObj.target.value ) } ) }
-			>{ /* What: Ordinal Select Element. Why: An nth-weekday rule needs its own occurrence, 1st through 5th. How: This commits the chosen number as the rule's nthOrdinal. */ }
+				onChange={ ( newOrdNum ) => onPatChaFun( { nthOrdinal : newOrdNum } ) }
+			>{ /* What: Option Select Component. Why: An nth-weekday rule needs its own occurrence, 1st through 5th. How: This commits the chosen number as the rule's nthOrdinal. */ }
 
 
 				{ [ 1, 2, 3, 4, 5 ].map( ( ordOptNum ) => ( // What: Ordinal Option List Render. Why: One option is needed per possible occurrence, 1st through 5th. How: This maps the fixed [1..5] array to one option per entry, keyed by its own ordOptNum.
@@ -321,7 +386,7 @@ function NthSelCom ( { className, desIdeStr, dowValNum, onPatChaFun, ordValNum }
 				))}
 
 
-			</select>
+			</OptSelCom>
 
 
 
