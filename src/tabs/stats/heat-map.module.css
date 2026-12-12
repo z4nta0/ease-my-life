@@ -63,6 +63,33 @@
 
 }
 
+.hetCelIta,
+.hetCelBut { /* What: Heat Cell Italic And Button. Why: Each day is a small square tinted by how much got done. How: This draws a rounded square on the faint track color, and eases its press and focus ring. */
+
+
+	aspect-ratio  : 1;
+	background    : var( --bor-fil-col ); /* Border Fill Color = oklch( 0.93 0.005 240 ) */
+	border-radius : var( --rad-bor-xsm ); /* Radius Border Extra Small ~= 3.572px */
+	display       : block;
+	transition    : transform var( --dur-tra-bas ) var( --mot-dec-eas ), outline-offset var( --dur-tra-bas ) var( --mot-sta-eas ), outline-width var( --dur-tra-bas ) var( --mot-sta-eas ); /* Duration Transition Base ~= 157.8ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ), Motion Standard Easing = ease */
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Heat Cell Italic And Button. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
+
+
+	.hetCelIta,
+	.hetCelBut { /* What: Still Heat Cell Italic And Button. Why: The change should happen at once, the press still applying. How: This turns their transition off. */
+
+
+		transition : none;
+
+
+	}
+
+
+}
+
 .hetLegDiv .hetCelIta { /* What: Heat Cell Italic In Heat Legend Div. Why: The sample cells are fixed-size swatches. How: This sizes them at the base rhythm step without stretching. */
 
 
@@ -90,19 +117,6 @@
 	gap             : var( --spa-hor-p01 ); /* Spacing Horizontal Base Plus 1 ~= 19.304px */
 	justify-content : center;
 	margin-bottom   : var( --spa-ver-bas ); /* Spacing Vertical Base ~= 14.572px */
-
-
-}
-
-.hetYeaSpa { /* What: Heat Year Span. Why: The showing year reads between its arrows. How: This sets it in bold tabular mono at a minimum width. */
-
-
-	font-family          : var( --fon-fam-sec ); /* Font Family Secondary = 'Geist Mono', ui-monospace, SFMono-Regular, monospace */
-	font-size            : var( --fon-siz-p01 ); /* Font Size Base Plus 1 ~= 14.572px */
-	font-variant-numeric : tabular-nums;
-	font-weight          : 600;
-	min-width            : 4ch;
-	text-align           : center;
 
 
 }
@@ -159,6 +173,19 @@
 
 
 	}
+
+
+}
+
+.hetYeaSpa { /* What: Heat Year Span. Why: The showing year reads between its arrows. How: This sets it in bold tabular mono at a minimum width. */
+
+
+	font-family          : var( --fon-fam-sec ); /* Font Family Secondary = 'Geist Mono', ui-monospace, SFMono-Regular, monospace */
+	font-size            : var( --fon-siz-p01 ); /* Font Size Base Plus 1 ~= 14.572px */
+	font-variant-numeric : tabular-nums;
+	font-weight          : 600;
+	min-width            : 4ch;
+	text-align           : center;
 
 
 }
@@ -266,18 +293,8 @@
 
 }
 
-.hetCelIta,
-.hetCelBut { /* What: Heat Cell Italic And Button. Why: Each day is a small square tinted by how much got done. How: This draws a rounded square on the faint track color, and eases its press and focus ring. */
+/* What: Heat Cell Italic And Button Pointer. Why: The legend's sample cells and the grid's day cells share their base rule and its reduced-motion variant, which sit in the hetLegDiv region where the legend renders first. How: This comment marks where the grid's cells would read them. */
 
-
-	aspect-ratio  : 1;
-	background    : var( --bor-fil-col ); /* Border Fill Color = oklch( 0.93 0.005 240 ) */
-	border-radius : var( --rad-bor-xsm ); /* Radius Border Extra Small ~= 3.572px */
-	display       : block;
-	transition    : transform var( --dur-tra-bas ) var( --mot-dec-eas ), outline-offset var( --dur-tra-bas ) var( --mot-sta-eas ), outline-width var( --dur-tra-bas ) var( --mot-sta-eas ); /* Duration Transition Base ~= 157.8ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ), Motion Standard Easing = ease */
-
-
-}
 .hetCelBut { /* What: Heat Cell Button. Why: Each day in the grid is tappable, so its button chrome goes. How: This strips the native look, fills its column, and readies an outline and a hover grow, easing its focus ring color and its hover grow and press. */
 
 
@@ -372,20 +389,6 @@
 
 
 	transform : scale( 0.97 ); /* What: Press Scale. Why: A press should register before anything else happens. How: This shrinks the control by 3%, a literal, since the only step within 10% is 1, which would undo the press. */
-
-
-}
-@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Heat Cell Button. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
-
-
-	.hetCelIta,
-	.hetCelBut { /* What: Still Heat Cell Italic And Button. Why: The change should happen at once, the press still applying. How: This turns their transition off. */
-
-
-		transition : none;
-
-
-	}
 
 
 }

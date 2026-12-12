@@ -1779,6 +1779,9 @@
 /* #endregion ranValSpa */
 
 
+
+/* #region metValSpa */
+
 .metValSpa { /* What: Metric Value Span. Why: A frequency or last-picked value reads as mono at the row's end. How: This sets tabular mono that never shrinks or wraps. */
 
 
@@ -1831,6 +1834,60 @@
 
 
 }
+
+.valHelSpa { /* What: Value Help Span. Why: A small circled "?" beside an "N/A" value explains it without competing with it. How: This draws a small muted round badge that tints on hover, easing its hover colors, press dim, and focus ring. */
+
+
+	align-items     : center;
+	border          : var( --bor-wid-bas ) solid var( --tex-mut-col ); /* Border Width Base ~= 1.160px, Text Muted Color = oklch( 0.5 0.012 250 ) */
+	border-radius   : 50%;
+	color           : var( --tex-mut-col );                            /* Text Muted Color = oklch( 0.5 0.012 250 ) */
+	cursor          : help;
+	display         : inline-flex;
+	flex            : 0 0 auto;
+	font-size       : var( --fon-siz-bas );                            /* Font Size Base = 11px */
+	font-weight     : 700;
+	height          : calc( var( --ver-rhy-bas ) * 1rem );             /* Vertical Rhythm Base ~= 14.572px */
+	justify-content : center;
+	line-height     : var( --ver-rhy-m01 );                            /* Vertical Rhythm Base Minus 1 = 1 */
+	transition      : border-color var( --dur-tra-p01 ) var( --mot-sta-eas ), color var( --dur-tra-p01 ) var( --mot-sta-eas ), background var( --dur-tra-p01 ) var( --mot-sta-eas ), opacity var( --dur-tra-p01 ) var( --mot-sta-eas ), outline-offset var( --dur-tra-bas ) var( --mot-sta-eas ), outline-width var( --dur-tra-bas ) var( --mot-sta-eas ); /* Duration Transition Base Plus 1 ~= 209.1ms, Motion Standard Easing = ease, Duration Transition Base ~= 157.8ms */
+	width           : calc( var( --ver-rhy-bas ) * 1rem );             /* Vertical Rhythm Base ~= 14.572px */
+
+
+}
+.valHelSpa:hover { /* What: Hovered Value Help Span. Why: The bubble should respond to the pointer. How: This tints it with the accent color. */
+
+
+	background   : var( --acc-tin-col ); /* Accent Tint Color = oklch( 0.95 0.025 250 ) */
+	border-color : var( --acc-mai-col ); /* Accent Main Color = oklch( 0.5 0.14 250 ) */
+	color        : var( --acc-mai-col ); /* Accent Main Color = oklch( 0.5 0.14 250 ) */
+
+
+}
+.valHelSpa:active { /* What: Pressed Value Help Span. Why: A text-styled control presses by dimming. How: This drops it to about 75% strength. */
+
+
+	opacity : var( --cdn-pow-001-rec ); /* Core-Design-Number to the Power of 1 Reciprocal ~= 0.755 */
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Value Help Span. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
+
+
+	.valHelSpa { /* What: Still Value Help Span. Why: The change should happen at once. How: This turns its transition off. */
+
+
+		transition : none;
+
+
+	}
+
+
+}
+
+/* #endregion metValSpa */
+
+
 
 .metNumSpa { /* What: Metric Number Span. Why: A count metric shows one number per row. How: This sets tabular mono right-aligned, never shrinking. */
 
@@ -2152,56 +2209,6 @@
 	color     : var( --tex-mut-col );   /* Text Muted Color = oklch( 0.5 0.012 250 ) */
 	font-size : var( --fon-siz-p01 );   /* Font Size Base Plus 1 ~= 14.572px */
 	padding   : var( --spa-ver-m03 ) 0; /* Spacing Vertical Base Minus 3 ~= 6.268px */
-
-
-}
-
-.valHelSpa { /* What: Value Help Span. Why: A small circled "?" beside an "N/A" value explains it without competing with it. How: This draws a small muted round badge that tints on hover, easing its hover colors, press dim, and focus ring. */
-
-
-	align-items     : center;
-	border          : var( --bor-wid-bas ) solid var( --tex-mut-col ); /* Border Width Base ~= 1.160px, Text Muted Color = oklch( 0.5 0.012 250 ) */
-	border-radius   : 50%;
-	color           : var( --tex-mut-col );                            /* Text Muted Color = oklch( 0.5 0.012 250 ) */
-	cursor          : help;
-	display         : inline-flex;
-	flex            : 0 0 auto;
-	font-size       : var( --fon-siz-bas );                            /* Font Size Base = 11px */
-	font-weight     : 700;
-	height          : calc( var( --ver-rhy-bas ) * 1rem );             /* Vertical Rhythm Base ~= 14.572px */
-	justify-content : center;
-	line-height     : var( --ver-rhy-m01 );                            /* Vertical Rhythm Base Minus 1 = 1 */
-	transition      : border-color var( --dur-tra-p01 ) var( --mot-sta-eas ), color var( --dur-tra-p01 ) var( --mot-sta-eas ), background var( --dur-tra-p01 ) var( --mot-sta-eas ), opacity var( --dur-tra-p01 ) var( --mot-sta-eas ), outline-offset var( --dur-tra-bas ) var( --mot-sta-eas ), outline-width var( --dur-tra-bas ) var( --mot-sta-eas ); /* Duration Transition Base Plus 1 ~= 209.1ms, Motion Standard Easing = ease, Duration Transition Base ~= 157.8ms */
-	width           : calc( var( --ver-rhy-bas ) * 1rem );             /* Vertical Rhythm Base ~= 14.572px */
-
-
-}
-.valHelSpa:hover { /* What: Hovered Value Help Span. Why: The bubble should respond to the pointer. How: This tints it with the accent color. */
-
-
-	background   : var( --acc-tin-col ); /* Accent Tint Color = oklch( 0.95 0.025 250 ) */
-	border-color : var( --acc-mai-col ); /* Accent Main Color = oklch( 0.5 0.14 250 ) */
-	color        : var( --acc-mai-col ); /* Accent Main Color = oklch( 0.5 0.14 250 ) */
-
-
-}
-.valHelSpa:active { /* What: Pressed Value Help Span. Why: A text-styled control presses by dimming. How: This drops it to about 75% strength. */
-
-
-	opacity : var( --cdn-pow-001-rec ); /* Core-Design-Number to the Power of 1 Reciprocal ~= 0.755 */
-
-
-}
-@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Value Help Span. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
-
-
-	.valHelSpa { /* What: Still Value Help Span. Why: The change should happen at once. How: This turns its transition off. */
-
-
-		transition : none;
-
-
-	}
 
 
 }
