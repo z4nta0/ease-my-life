@@ -3,9 +3,6 @@
 
 // #region Imports
 
-import React from 'react'; // What: React. Why: AppFeaCom's props type names React.JSX.Element. How: This is used directly (React.JSX.Element) instead of importing individual named hooks.
-
-
 import { bloReaFun   } from '../../onboarding/app-features.tsx';  // What: Blocked Reason Function. Why: An app-feature tour can require an earlier one first, and its card must explain why it can't start yet. How: This is called with the card's feature ID.
 import { PAG_LAB_OBJ } from '../../onboarding/app-features.tsx';  // What: Page Label Object. Why: The card's meta row names the page its feature lives on. How: This is looked up by the feature's page.
 import { TutCarCom   } from './tutorial-card.tsx';                // What: Tutorial Card Component. Why: The App Features card draws the shared tutorial card. How: This is rendered with the feature's own wording and handlers.

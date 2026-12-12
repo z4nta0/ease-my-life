@@ -4,7 +4,6 @@
 // #region Imports
 
 import cssModObj from './entry-card.module.css'; // What: CSS Module Object. Why: Every Today entry card variant is styled from its own module. How: This maps each class name in entry-card.module.css to its hashed module class.
-import React     from 'react';                   // What: React. Why: EntCarCom is built directly on React's own APIs. How: This is used directly (React.Fragment) instead of importing individual named hooks.
 
 
 import { CheButCom   } from './check-button.tsx';                  // What: Check Button Component. Why: The card's done-toggle checkbox is drawn by the shared check button. How: This is rendered with this module's classes.
@@ -34,12 +33,47 @@ import type { TodRowTyp } from './group-entries.ts';       // What: Today Row Ty
  * Edit toggle with its inline name field.
  *
  * Sections:
+ *  - Helpers
  *  - Components
  *  - Exports
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
 */
+
+
+
+// #region Helpers
+
+// #region isaFreFun
+
+/**
+ * isaFreFun = Is-A Fresh Function
+ *
+ * @summary
+ * Whether a row's brief "fresh" cue plays: only a row that was the one just
+ * checked, and is done, plays it.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param jusCheStr - Just Checked String: The ID of the row just checked, or
+ *                    null.
+ * @param entRcdObj - Entry Record Object: The row's own entry.
+ *
+ * @returns True while the row's cue should play.
+ *
+ * @example
+ * ```ts
+ * isaFreFun(jusCheStr, entRcdObj) // => true
+ * ```
+ *
+*/
+
+const isaFreFun = ( jusCheStr : string | null, entRcdObj : TodRowTyp[ 'entRcdObj' ] ) => Boolean( jusCheStr === entRcdObj.eid && entRcdObj.done ); // What: Is-A Fresh Function. Why: A row's own brief "fresh" cue only plays right after it specifically was just checked done. How: This compares jusCheStr against entRcdObj's own eid, and requires done to already be true.
+
+// #endregion isaFreFun
+
+// #endregion Helpers
 
 
 
@@ -394,7 +428,7 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediModBoo, entRcdObj, is
 	if ( entRcdObj.kind === 'dayoff' ) { // What: Day-Off Branch. Why: A triggered conditional's own day-off card renders like a completable row, but with no item, no re-roll, and no editable name. How: This returns a dedicated article and skips every other branch below.
 
 
-		const daoFreBoo = Boolean( jusCheStr === entRcdObj.eid && entRcdObj.done );                                             // What: Day-Off Fresh Boolean. Why: This row's own brief "fresh" cue only plays right after it specifically was just checked done. How: This compares jusCheStr against entRcdObj's own eid, and requires done to already be true.
+		const daoFreBoo = isaFreFun( jusCheStr, entRcdObj );                                                                    // What: Day-Off Fresh Boolean. Why: This row's own brief "fresh" cue only plays right after it specifically was just checked done. How: This calls isaFreFun with jusCheStr and entRcdObj.
 		const daoTitStr = entRcdObj.pickerName ? `${ entRcdObj.pickerName }, ${ entRcdObj.condName || 'Day off' }` : 'Day off'; // What: Day-Off Title String. Why: The truncatable title's tooltip and its screen-reader name need the full "{picker}, {conditional}" text even when the visible row itself wraps or truncates it. How: This combines entRcdObj's own pickerName and condName with a comma rather than the visible middle dot, falling back to a plain "Day off" when no picker name is recorded.
 
 
@@ -503,7 +537,7 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediModBoo, entRcdObj, is
 	if ( entRcdObj.kind === 'charging' ) { // What: Charging Branch. Why: An ease-up picker with nothing charged to its own threshold today still needs a completable placeholder row that applies the day's drift once checked. How: This returns a dedicated article and skips the real-pick branch below.
 
 
-		const chrFreBoo = Boolean( jusCheStr === entRcdObj.eid && entRcdObj.done ); // What: Charging Fresh Boolean. Why: This row's own brief "fresh" cue only plays right after it specifically was just checked done. How: This compares jusCheStr against entRcdObj's own eid, and requires done to already be true.
+		const chrFreBoo = isaFreFun( jusCheStr, entRcdObj ); // What: Charging Fresh Boolean. Why: This row's own brief "fresh" cue only plays right after it specifically was just checked done. How: This calls isaFreFun with jusCheStr and entRcdObj.
 
 
 
@@ -606,7 +640,7 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediModBoo, entRcdObj, is
 
 
 
-	const isaFreBoo = Boolean( jusCheStr === entRcdObj.eid && entRcdObj.done ); // What: Is-A Fresh Boolean. Why: This row's own brief "fresh" cue only plays right after it specifically was just checked done. How: This compares jusCheStr against entRcdObj's own eid, and requires done to already be true.
+	const isaFreBoo = isaFreFun( jusCheStr, entRcdObj ); // What: Is-A Fresh Boolean. Why: This row's own brief "fresh" cue only plays right after it specifically was just checked done. How: This calls isaFreFun with jusCheStr and entRcdObj.
 
 
 

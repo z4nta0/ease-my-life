@@ -27,6 +27,7 @@ import { ONB_STI_ARR  } from '../../state/onboarding-seed-data.ts'; // What: Onb
 import { redMotFun    } from '../../utils/motion.ts';               // What: Reduced Motion Function. Why: A user who prefers reduced motion should get an instant close, skip, or remove instead of a timed animation. How: This is checked before each staged close, skip, or remove in RemSecCom.
 import { RemLogCom    } from './day-log.tsx';                       // What: Reminders Log Component. Why: The Reminders section's own header chip opens this exact audit panel. How: This is rendered inside RemSecCom, gated on logOpeBoo.
 import { SchEdiCom    } from '../../ui/schedule-editor.tsx';        // What: Schedule Editor Component. Why: A reminder's own repeat and schedule fields are edited with one shared editor. How: This is rendered for the add form and each open reminder.
+import { staFreFun    } from './fresh-cue.ts';                      // What: Stage Fresh Function. Why: A just-checked row stages its brief fresh cue the same way in every list. How: This is called with the state setter, the row's ID, and the duration step the cue lasts.
 import { TAS_NAM_OBJ  } from '../../core/tasks.ts';                 // What: Tasks Namespace Object. Why: Due-ness, visibility, and summary computations for Today's reminder cards defer to the reminders engine instead of duplicating its logic. How: This namespace object is called throughout RemCarCom and RemSecCom.
 import { TutCarCom    } from './tutorial-card.tsx';                 // What: Tutorial Card Component. Why: A mini-tour launcher card renders through the shared tutorial card. How: This renders the card with this module's classes and the sample's own wording and handlers.
 import { useEscCanFun } from '../../ui/escape-cancel.ts';           // What: Use Escape Cancel Function. Why: The quick-add form needs Escape to discard its in-progress edits. How: This is called once inside RemSecCom.
@@ -54,12 +55,48 @@ import type { TasRcdTyp } from '../../core/data-model.ts'; // What: Task Record 
  * into, built from the shared schedule editor and editor footer.
  *
  * Sections:
+ *  - Helpers
  *  - Components
  *  - Exports
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
 */
+
+
+
+// #region Helpers
+
+// #region relEdiFun
+
+/**
+ * relEdiFun = Release Editor Function
+ *
+ * @summary
+ * Builds the updater that releases the shared active-editor slot, but only
+ * while it still holds the given value. The slot may have moved on to a
+ * different editor by the time a close runs, and that editor must stay open.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param relSloStr - Release Slot String: The slot value this editor claimed,
+ *                    such as 'reminder-add'.
+ *
+ * @returns An updater for the slot's setter that clears it only while it still
+ *          equals the given value.
+ *
+ * @example
+ * ```ts
+ * setActEdiStr(relEdiFun('reminder-add')) // => void
+ * ```
+ *
+*/
+
+const relEdiFun = ( relSloStr : string ) => ( curEdiStr : string | null ) => curEdiStr === relSloStr ? null : curEdiStr; // What: Release Editor Function. Why: Closing an editor must never clear a slot a different editor has since claimed. How: This returns an updater that gives back null only while the slot still equals relSloStr, and the slot's current value otherwise.
+
+// #endregion relEdiFun
+
+// #endregion Helpers
 
 
 
@@ -580,9 +617,7 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 		if ( !wasDonBoo ) { // What: Fresh Flourish Guard. Why: Only a genuine 0-to-1 transition should play the flourish. How: This stages and later clears jusCheStr only while wasDonBoo was false.
 
 
-			setJusCheStr( curTasObj.id ); // What: Just-Checked Stage Call. Why: The card needs to know it was just checked so it can play its own fresh flourish. How: This sets jusCheStr to curTasObj's own ID.
-
-			setTimeout( () => setJusCheStr( ( preIdeStr ) => preIdeStr === curTasObj.id ? null : preIdeStr ), durMilFun( 'p05' ) ); // What: Fresh Flourish Clear Call. Why: The flourish must not replay on every future re-render, only the one right after this toggle. How: This clears jusCheStr back to null after the check ripple's own p05 duration step, but only if it still matches curTasObj's own ID. // Duration Base Plus 5 ~= 643.9ms
+			staFreFun( setJusCheStr, curTasObj.id, 'p05' ); // What: Fresh Flourish Stage Call. Why: The card needs to know it was just checked so it can play its own fresh flourish, and the flourish must not replay on every future re-render. How: This publishes curTasObj's own ID into jusCheStr and clears it after the check ripple's own p05 duration step. // Duration Base Plus 5 ~= 643.9ms
 
 
 		}
@@ -853,7 +888,7 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 
 
 
-	const cloAddFun = () => setActEdiStr( ( curEdiStr ) => curEdiStr === 'reminder-add' ? null : curEdiStr ); // What: Close Add Function. Why: The shared actEdiStr slot may have already moved on to a different editor by the time a scheduled close finishes; only clear it if it's still ours. How: This clears actEdiStr only while it still equals the 'reminder-add' sentinel.
+	const cloAddFun = () => setActEdiStr( relEdiFun( 'reminder-add' ) ); // What: Close Add Function. Why: The shared actEdiStr slot may have already moved on to a different editor by the time a scheduled close finishes; only clear it if it's still ours. How: This clears actEdiStr only while it still equals the 'reminder-add' sentinel.
 
 
 
@@ -1366,11 +1401,11 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 								draTasObj={ opeDraObj && opeDraObj.id === curTasObj.id ? opeDraObj : curTasObj } // What: Draft Task Object. Why: The open editor shows its draft, while one still collapsing after a close shows the reminder itself. How: This picks the draft only when it belongs to this card's own reminder.
 								staAppObj={ staAppObj }
 
-								onCloEdiFun={ () => setActEdiStr( ( curEdiStr ) => curEdiStr === `reminder:${ curTasObj.id }` ? null : curEdiStr ) } // What: On Close Edit Function. Why: Another editor may already hold the shared slot, which must not be cleared. How: This clears the slot only while it still holds this card's own sentinel.
+								onCloEdiFun={ () => setActEdiStr( relEdiFun( `reminder:${ curTasObj.id }` ) ) } // What: On Close Edit Function. Why: Another editor may already hold the shared slot, which must not be cleared. How: This clears the slot only while it still holds this card's own sentinel.
 								onDelTasFun={ () => { // What: On Delete Task Function. Why: Deleting this reminder needs to close its own inline editor and play the card's collapse-then-remove sequence. How: This closes actEdiStr, then either removes immediately (reduced motion) or defers it behind the collapse-out animation.
 
 
-									setActEdiStr( ( curEdiStr ) => curEdiStr === `reminder:${ curTasObj.id }` ? null : curEdiStr ); // What: Reminder Editor Close Call. Why: Deleting this reminder must also close its own now-stale inline editor. How: This clears actEdiStr only while it still equals this exact card's own sentinel.
+									setActEdiStr( relEdiFun( `reminder:${ curTasObj.id }` ) ); // What: Reminder Editor Close Call. Why: Deleting this reminder must also close its own now-stale inline editor. How: This clears actEdiStr only while it still equals this exact card's own sentinel.
 
 									leaRemFun( curTasObj, 'Reminder deleted.', () => actStoObj.delTasFun( curTasObj.id ) ); // What: Leave And Remove Call. Why: Deleting this reminder hands focus on, announces it, and plays the card's collapse-then-remove sequence, or removes at once under reduced motion. How: This calls leaRemFun with the delete announcement and a thunk that calls actStoObj.delTasFun.
 
@@ -1382,7 +1417,7 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 
 									cmtDraFun(); // What: Commit Draft Call. Why: The draft's edits only reach the reminder on "Save". How: This calls cmtDraFun.
 
-									setActEdiStr( ( curEdiStr ) => curEdiStr === `reminder:${ curTasObj.id }` ? null : curEdiStr ); // What: Editor Close Call. Why: A saved editor has nothing left to show. How: This releases the shared slot only while it still belongs to this card.
+									setActEdiStr( relEdiFun( `reminder:${ curTasObj.id }` ) ); // What: Editor Close Call. Why: A saved editor has nothing left to show. How: This releases the shared slot only while it still belongs to this card.
 
 									annStaFun( 'Reminder saved.' ); // What: Reminder Saved Announce Call. Why: A screen-reader user needs to hear that the save worked, since the editor closes. How: This announces a fixed confirmation.
 

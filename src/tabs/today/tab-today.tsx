@@ -50,6 +50,7 @@ import { RemTouCom    } from '../../onboarding/reminder-tours.tsx'; // What: Rem
 import { REO_NAM_OBJ  } from './reorder.ts';                        // What: Reorder Namespace Object. Why: Edit Mode's group and item drag-to-reorder both need the shared pointer-drag mechanism. How: This is called via REO_NAM_OBJ.staDraFun inside groDraFun/iteDraFun.
 import { rhyPixFun    } from '../../utils/rhythm.ts';               // What: Rhythm Pixel Function. Why: Pixel layout math here needs the same step sizes the stylesheet uses. How: This returns a vertical rhythm step in pixels at the current root font size.
 import { scrBehFun    } from '../../utils/motion.ts';               // What: Scroll Behavior Function. Why: Script-driven scrolls here should jump instead of glide for a user who prefers reduced motion. How: This is called for each scroll's behavior.
+import { staFreFun    } from './fresh-cue.ts';                      // What: Stage Fresh Function. Why: A just-checked row stages its brief fresh cue the same way in every list. How: This is called with the state setter, the row's ID, and the duration step the cue lasts.
 import { TAS_NAM_OBJ  } from '../../core/tasks.ts';                 // What: Tasks Namespace Object. Why: Reminders due today, their anchor date, and their ring/rail eligibility are all computed through this shared namespace. How: This is called throughout for its reminder helpers, such as visTodFun.
 import { TOD_HEL_ARR  } from '../../help/today-catalog.tsx';        // What: Today Help Array. Why: Help mode needs this tab's own catalog of coach-mark targets. How: This is passed straight to HelOveCom.
 import { useEdgFadFun } from '../../ui/edge-fade.ts';               // What: Use Edge Fade Function. Why: Every scrolling rail row needs its fades wired and torn down with the component. How: This is called once, with the rail refs and the values that change what overflows.
@@ -1463,9 +1464,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 		if ( !wasDonBoo ) { // What: Fresh Cue Guard. Why: Only a genuine check (not an uncheck) deserves the brief fresh cue. How: This stages jusCheStr only while wasDonBoo was false.
 
 
-			setJusCheStr( entRcdObj.eid ); // What: Just-Checked Stage. Why: EntCarCom's own fresh-cue check needs this exact eid to compare against. How: This publishes entRcdObj's own eid into jusCheStr.
-
-			setTimeout( () => setJusCheStr( ( curValStr ) => curValStr === entRcdObj.eid ? null : curValStr ), durMilFun( 'p05' ) ); // What: Just-Checked Clear Timeout. Why: The fresh cue must clear itself once its check ripple ends, but only if a newer check hasn't already claimed jusCheStr in the meantime. How: This clears jusCheStr back to null after the ripple's own p05 duration step, guarded so a stale timeout can't stomp a fresher one. // Duration Base Plus 5 ~= 643.9ms
+			staFreFun( setJusCheStr, entRcdObj.eid, 'p05' ); // What: Fresh Cue Stage Call. Why: EntCarCom's own fresh-cue check needs this exact eid to compare against, and the cue must clear itself once its check ripple ends. How: This publishes entRcdObj's own eid into jusCheStr and clears it after the ripple's own p05 duration step. // Duration Base Plus 5 ~= 643.9ms
 
 
 		}
