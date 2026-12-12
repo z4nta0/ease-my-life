@@ -11,6 +11,7 @@ import { EMU_PRO_STR } from '../../src/emulator-project.ts'; // What: Emulator P
 import { expect      } from '@playwright/test';              // What: Expect. Why: The flows assert what synced. How: This makes the assertions.
 import { FIX_DAY_STR } from '../support/app.ts';             // What: Fixture Day String. Why: Both devices share a list on the first day of the new-day flow. How: This is that Chicago date.
 import { freSigFun   } from '../support/account.ts';         // What: Fresh Sign-In Function. Why: Fresh installs sign in the way a person does. How: This opens the app, skips the welcome tour, and signs in.
+import { holSavFun   } from '../support/account.ts';         // What: Holiday Save Function. Why: The change to sync is a holiday saved through the real form. How: This adds it and waits for it in storage.
 import { insClcFun   } from '../support/clock.ts';           // What: Install Clock Function. Why: The new-day flow runs both devices on chosen days. How: This fakes a page's clock before it loads.
 import { locDayFun   } from '../support/clock.ts';           // What: Local Day Function. Why: The new-day flow checks which day a list was built on. How: This reads a timestamp's Chicago date.
 import { manUrlFun   } from '../support/emulator.ts';        // What: Manifest URL Function. Why: The test reads the cloud copy's manifest directly. How: This builds its REST address.
@@ -18,7 +19,6 @@ import { ownFetFun   } from '../support/emulator.ts';        // What: Owner Fetc
 import { reaFixFun   } from '../support/fixture.ts';         // What: Read Fixture Function. Why: The first device starts on real data. How: This reads the backup.
 import { reaStaFun   } from '../support/storage.ts';         // What: Read State Function. Why: The new-day flow compares what each device saved. How: This reads a device's state.
 import { selTabFun   } from '../support/app.ts';             // What: Select Tab Function. Why: Sign-in and holidays are on the Settings tab. How: This switches to it.
-import { subHolFun   } from '../support/app.ts';             // What: Submit Holiday Function. Why: A custom holiday is added through the Settings form. How: This names, dates, and adds it.
 import { synWaiFun   } from '../support/account.ts';         // What: Sync Wait Function. Why: Steps wait for a finished sync. How: This waits for the status to read "Synced".
 import { test        } from '@playwright/test';              // What: Test. Why: The flow is its own test. How: This declares it.
 import { uniEmaFun   } from '../support/account.ts';         // What: Unique Email Function. Why: Each run needs its own account. How: This builds an example.com address from a prefix and the time.
@@ -170,9 +170,7 @@ test( 'two devices sign in to one paid account and sync each other', async ( { b
 
 	// #region Holiday Change Upload
 
-	await subHolFun( twoPagObj, HOL_NAM_STR, '2026-11-03' ); // What: Holiday Submit Call. Why: The second device makes a change to carry back. How: This names, dates, and adds a holiday.
-
-	await waiStaFun( twoPagObj, ( staAppObj ) => staAppObj.holidays.custom.some( ( holCusObj ) => holCusObj.name === HOL_NAM_STR ), 'the holiday saved on the second device' ); // What: Holiday Save Wait. Why: The sync must read the saved change. How: This waits for the holiday in storage.
+	await holSavFun( twoPagObj, HOL_NAM_STR, '2026-11-03' ); // What: Holiday Save Call. Why: The second device makes a change to carry back. How: This names, dates, and adds a holiday, then waits for it in storage.
 
 	await twoPagObj.locator( '[data-element-name-hook~="accNowBut"]' ).click(); // What: Second Sync Click. Why: The change goes up without waiting two minutes. How: This clicks "Sync now".
 

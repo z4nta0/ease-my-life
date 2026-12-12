@@ -9,13 +9,13 @@ import { creAccFun   } from '../support/account.ts';  // What: Create Account Fu
 import { expect      } from '@playwright/test';       // What: Expect. Why: Each step asserts on what the page and the cloud hold. How: This makes the assertions.
 import { fakWorFun   } from '../support/update.ts';   // What: Fake Worker Function. Why: The suites block service workers, so the update flow's inputs are faked. How: This fakes the controller, the registration, and the visibility.
 import { FIX_DAY_STR } from '../support/app.ts';      // What: Fixture Day String. Why: The device's daily list is built on a known day before the change. How: This is that Chicago date.
+import { holSavFun   } from '../support/account.ts';  // What: Holiday Save Function. Why: The change to sync is a holiday saved through the real form. How: This adds it and waits for it in storage.
 import { insClcFun   } from '../support/clock.ts';    // What: Install Clock Function. Why: The flow runs on a chosen day, so its daily list is built at a known moment. How: This fakes the page's clock before it loads.
 import { locDayFun   } from '../support/clock.ts';    // What: Local Day Function. Why: The flow checks which day a list was built on. How: This reads a timestamp's Chicago date.
 import { manUrlFun   } from '../support/emulator.ts'; // What: Manifest URL Function. Why: The test reads the cloud copy's manifest directly. How: This builds its REST address.
 import { NOT_MES_STR } from '../support/update.ts';   // What: Note Message String. Why: The note is found by its message. How: This is the text it shows.
 import { ownFetFun   } from '../support/emulator.ts'; // What: Owner Fetch Function. Why: The cloud copy is read and written as the emulator's owner. How: This fetches with the owner token.
 import { reaFixFun   } from '../support/fixture.ts';  // What: Read Fixture Function. Why: The device starts on real data. How: This reads the backup.
-import { subHolFun   } from '../support/app.ts';      // What: Submit Holiday Function. Why: A custom holiday is added through the Settings form. How: This names, dates, and adds it.
 import { test        } from '@playwright/test';       // What: Test. Why: The flow is its own test. How: This declares it.
 import { uniEmaFun   } from '../support/account.ts';  // What: Unique Email Function. Why: Each run needs its own account. How: This builds an example.com address from a prefix and the time.
 import { visSetFun   } from '../support/update.ts';   // What: Visibility Set Function. Why: Hiding the app is what starts both the upload and the quiet reload. How: This sets the faked visibility and fires its event.
@@ -156,9 +156,7 @@ async function devSetFun ( curPagObj : Page ) : Promise< { errMesArr : string[],
 async function holAddFun ( curPagObj : Page, holNamStr : string, holDatStr : string ) : Promise< void > {
 
 
-	await subHolFun( curPagObj, holNamStr, holDatStr ); // What: Holiday Submit Call. Why: The device makes a change that waits to sync, starting the two-minute wait on click. How: This names, dates, and adds the holiday.
-
-	await waiStaFun( curPagObj, ( staAppObj ) => staAppObj.holidays.custom.some( ( holCusObj ) => holCusObj.name === holNamStr ), 'the holiday saved on the device' ); // What: Holiday Save Wait. Why: The change has to be saved and waiting. How: This waits for the holiday in storage.
+	await holSavFun( curPagObj, holNamStr, holDatStr ); // What: Holiday Save Call. Why: The device makes a change that waits to sync, starting the two-minute wait on click. How: This names, dates, and adds the holiday, then waits for it in storage.
 
 	await curPagObj.evaluate( () => ( document.activeElement as HTMLElement ).blur() ); // What: Field Blur Call. Why: The form leaves focus in the empty holiday name field, and the app holds a reload while a text field has focus, which a person has moved off before hiding the app. How: This blurs the focused element, so the hidden app can reload. // What: Type Assertion Note. Why: activeElement types as Element, which has no blur. How: Every element that can hold focus in this app is an HTMLElement.
 

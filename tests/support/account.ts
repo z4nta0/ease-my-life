@@ -8,6 +8,8 @@ import { AUT_EMU_STR } from './emulator.ts';                 // What: Authentica
 import { EMU_PRO_STR } from '../../src/emulator-project.ts'; // What: Emulator Project String. Why: Admin calls name the project. How: This is the demo project.
 import { expect      } from '@playwright/test';              // What: Expect. Why: Signing in waits for what the page shows. How: This makes the assertions.
 import { selTabFun   } from './app.ts';                      // What: Select Tab Function. Why: Sign-in happens on the Settings tab. How: This switches to it.
+import { subHolFun   } from './app.ts';                      // What: Submit Holiday Function. Why: The change to sync is a holiday added through the real form. How: This names, dates, and adds it.
+import { waiStaFun   } from './storage.ts';                  // What: Wait State Function. Why: The holiday must be saved before it can sync. How: This polls the saved state.
 import { wriStaFun   } from './storage.ts';                  // What: Write State Function. Why: A device signing in with data starts from a saved state. How: This writes it.
 
 
@@ -125,6 +127,45 @@ async function creAccFun ( emaAdrStr : string, paiValBoo : boolean = true ) : Pr
 }
 
 // #endregion creAccFun
+
+
+
+// #region holSavFun
+
+/**
+ * holSavFun = Holiday Save Function
+ *
+ * @summary
+ * Adds a custom holiday on the Settings tab through the real form, naming it,
+ * dating it, and pressing "Add", then waits for it in storage, so the
+ * change is saved and waiting to sync. It expects the Settings tab open.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The device's page.
+ * @param holNamStr - Holiday Name String: The holiday's name.
+ * @param holDatStr - Holiday Date String: The holiday's ISO date.
+ *
+ * @returns A promise that settles once the holiday is saved, with no value.
+ *
+ * @example
+ * ```ts
+ * await holSavFun(curPagObj, 'Holiday', '2026-11-03') // => Promise<void>
+ * ```
+ *
+*/
+
+const holSavFun = async ( curPagObj : Page, holNamStr : string, holDatStr : string ) : Promise< void > => { // What: Holiday Save Function. Why: The account specs make a change on one device to sync to another. How: This adds the holiday and waits for it in storage.
+
+
+	await subHolFun( curPagObj, holNamStr, holDatStr ); // What: Holiday Submit Call. Why: The device makes a change that waits to sync. How: This names, dates, and adds the holiday.
+
+	await waiStaFun( curPagObj, ( staAppObj ) => staAppObj.holidays.custom.some( ( holCusObj ) => holCusObj.name === holNamStr ), 'the holiday saved on the device' ); // What: Holiday Save Wait. Why: The change has to be saved before it can sync. How: This waits for the holiday in the saved state.
+
+
+};
+
+// #endregion holSavFun
 
 
 
@@ -346,7 +387,7 @@ async function bacUplFun ( curPagObj : Page, emaAdrStr : string, staAppObj : Sta
 
 // #region Exports
 
-export { bacUplFun, claSetFun, creAccFun, freSigFun, sigLinFun, synWaiFun, uniEmaFun }; // What: Named Exports. Why: The account specs set up accounts, devices, and syncs in the emulator through these helpers. How: This exports them by name.
+export { bacUplFun, claSetFun, creAccFun, freSigFun, holSavFun, sigLinFun, synWaiFun, uniEmaFun }; // What: Named Exports. Why: The account specs set up accounts, devices, and syncs in the emulator through these helpers. How: This exports them by name.
 
 // #endregion Exports
 
