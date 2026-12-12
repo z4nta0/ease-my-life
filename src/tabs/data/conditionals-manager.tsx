@@ -515,6 +515,52 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 
 
 
+	// #region aniFinFun
+
+	/**
+	 * aniFinFun = Animation Finish Function
+	 *
+	 * @summary
+	 * Closes the open row at once, then runs the given finish function: right
+	 * away under reduced motion, otherwise once the row's own collapse
+	 * animation has played. It is the shared ending of the animated cancel,
+	 * delete, and save of a conditional's row.
+	 *
+	 * @author z4nta0 <https://github.com/z4nta0>
+	 *
+	 * @param finFun - Finish Function: The work to run once the row has
+	 *                 collapsed, such as dropping the draft or writing to
+	 *                 the store.
+	 *
+	 * @returns This function does not return anything.
+	 *
+	 * @example
+	 * ```ts
+	 * aniFinFun(finFun) // => void
+	 * ```
+	 *
+	*/
+
+	const aniFinFun = ( finFun : () => void ) => { // What: Animation Finish Function. Why: Cancelling, deleting, and saving a conditional's row all close it, then finish either at once or after its collapse. How: This closes the row, then calls finFun immediately when motion is reduced, otherwise after the p02 duration step.
+
+
+		setOpeIdeStr( null ); // What: Row Collapse Call. Why: Collapsing the row's own open state is what triggers its ColDisCom to animate shut, and the finish work waits for that. How: This resets opeIdeStr to null.
+
+
+
+		if ( redMotFun() ) { finFun(); return; } // What: Reduced Motion Guard. Why: A user who prefers reduced motion should see this happen instantly. How: This calls finFun synchronously and returns early.
+
+
+
+		setTimeout( finFun, durMilFun( 'p02' ) ); // What: Deferred Finish Call. Why: The finish work must wait until the collapse animation finishes. How: This calls finFun after the collapse animation's own p02 duration step. // Duration Base Plus 2 ~= 277.0ms
+
+
+	};
+
+	// #endregion aniFinFun
+
+
+
 	// #region cloAniFun
 
 	/**
@@ -539,31 +585,10 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 	 *
 	*/
 
-	const cloAniFun = () => { // What: Close Animated Function. Why: Cancelling a brand-new conditional should collapse its row first (so it visibly animates shut) before actually dropping it, rather than unmounting it instantly. How: This clears the row, draft, and pending state at once when motion is reduced, otherwise closes the row and defers the draft and pending drop by the p02 duration step.
+	const cloAniFun = () => { // What: Close Animated Function. Why: Cancelling a brand-new conditional should collapse its row first (so it visibly animates shut) before actually dropping it, rather than unmounting it instantly. How: This hands aniFinFun a function that drops the draft and pending state, which it runs at once when motion is reduced, otherwise after the row's collapse.
 
 
-		if ( redMotFun() ) { // What: Reduced Motion Guard. Why: A user who prefers reduced motion should see this happen instantly, not mid-animation. How: This clears every piece of state synchronously and returns early.
-
-
-			setOpeIdeStr( null ); // What: Open Clear Call. Why: The row closes at once. How: This resets opeIdeStr to null.
-
-			setConDraObj( null ); // What: Draft Clear Call. Why: The draft is dropped at once too. How: This resets conDraObj to null.
-
-			setPenConObj( null ); // What: Pending Clear Call. Why: The pending new conditional is dropped at once too. How: This resets penConObj to null.
-
-
-
-			return; // What: Early Return. Why: Nothing is left to animate. How: This skips the deferred drop below.
-
-
-		}
-
-
-
-		setOpeIdeStr( null ); // What: Row Collapse Call. Why: The editor itself must stay mounted (still holding conDraObj/penConObj) so its own ColDisCom can actually animate shut. How: This only closes the row's own open flag, not the draft/pending state yet.
-
-
-		setTimeout( () => { // What: Deferred Drop Call. Why: The draft/pending state must survive until the collapse animation actually finishes. How: This clears both once the collapse's own p02 duration step has passed.
+		const draDroFun = () => { // What: Draft Drop Function. Why: The draft and pending state must survive until the collapse animation actually finishes. How: This is called either immediately or after aniFinFun's deferred timeout.
 
 
 			setConDraObj( null ); // What: Draft Clear Call. Why: The draft only goes away once the collapse has finished. How: This resets conDraObj to null.
@@ -571,7 +596,11 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 			setPenConObj( null ); // What: Pending Clear Call. Why: The pending new conditional goes away at the same moment. How: This resets penConObj to null.
 
 
-		}, durMilFun( 'p02' ) ); // What: Collapse Animation Delay. Why: The draft must outlive the row's own collapse. How: This waits the same p02 duration step ColDisCom collapses over. // Duration Base Plus 2 ~= 277.0ms
+		};
+
+
+
+		aniFinFun( draDroFun ); // What: Animated Finish Call. Why: The row must collapse before the draft is dropped. How: This calls aniFinFun with draDroFun.
 
 
 	};
@@ -625,15 +654,11 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 
 
 
-		if ( redMotFun() ) { delFinFun(); return; } // What: Reduced Motion Guard. Why: A user who prefers reduced motion should see this happen instantly. How: This calls delFinFun synchronously and returns early.
+		if ( !redMotFun() ) setCloIdeStr( conIdeStr ); // What: Closing ID Set. Why: The editor must stay mounted (via cloIdeStr) through its own collapse animation instead of unmounting immediately, which only matters when there is a collapse to play. How: This flags conIdeStr as the row currently mid-delete-animation unless motion is reduced.
 
 
 
-		setCloIdeStr( conIdeStr ); // What: Closing ID Set. Why: The editor must stay mounted (via cloIdeStr) through its own collapse animation instead of unmounting immediately. How: This flags conIdeStr as the row currently mid-delete-animation.
-
-		setOpeIdeStr( null ); // What: Row Collapse Call. Why: Collapsing the row's own open state is what actually triggers its ColDisCom to animate shut. How: This clears opeIdeStr.
-
-		setTimeout( delFinFun, durMilFun( 'p02' ) ); // What: Deferred Removal Call. Why: The actual store removal must wait until the collapse animation finishes. How: This calls delFinFun after the collapse animation's own p02 duration step. // Duration Base Plus 2 ~= 277.0ms
+		aniFinFun( delFinFun ); // What: Animated Finish Call. Why: The actual store removal must wait until the row's collapse finishes. How: This calls aniFinFun with delFinFun.
 
 
 	};
@@ -686,25 +711,7 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 		};
 
 
-		if ( redMotFun() ) { // What: Reduced Motion Guard. Why: A user who prefers reduced motion should see this happen instantly. How: This closes the row and commits synchronously, then returns early.
-
-
-			setOpeIdeStr( null ); // What: Open Clear Call. Why: The row closes at once. How: This resets opeIdeStr to null.
-
-			wriConFun(); // What: Write Conditional Call. Why: The commit happens at once too. How: This calls wriConFun synchronously.
-
-
-
-			return; // What: Early Return. Why: Nothing is left to animate. How: This skips the deferred commit below.
-
-
-		}
-
-
-
-		setOpeIdeStr( null ); // What: Row Collapse Call. Why: Collapsing the row's own open state is what actually triggers its ColDisCom to animate shut before the commit below lands. How: This clears opeIdeStr.
-
-		setTimeout( wriConFun, durMilFun( 'p02' ) ); // What: Deferred Commit Call. Why: The actual store write must wait until the collapse animation finishes. How: This calls wriConFun after the collapse animation's own p02 duration step. // Duration Base Plus 2 ~= 277.0ms
+		aniFinFun( wriConFun ); // What: Animated Finish Call. Why: The actual store write must wait until the row's collapse finishes. How: This calls aniFinFun with wriConFun.
 
 
 	};
