@@ -6,6 +6,7 @@
 import { crePicFun } from '../support/app.ts';     // What: Create Picker Function. Why: The form flow builds a picker. How: This fills the form and creates the picker.
 import { expect    } from '@playwright/test';      // What: Expect. Why: Flows and the error check assert on what they changed and on page errors. How: This makes the assertions.
 import { opeFixFun } from '../support/app.ts';     // What: Open Fixture Function. Why: Each flow starts from real data. How: This opens the backup on a fixed day.
+import { picOneFun } from '../support/today.ts';   // What: Pick One Function. Why: Each send starts from a pick the reel has settled on. How: This picks and waits for the send button.
 import { rcdAniFun } from '../support/watch.ts';   // What: Record Animations Function. Why: Flows confirm their animations played. How: This starts recording.
 import { reaStaFun } from '../support/storage.ts'; // What: Read State Function. Why: Flows compare saved state before and after. How: This reads it.
 import { regErrFun } from '../support/watch.ts';   // What: Register Errors Function. Why: A flow fails on any page error. How: This registers the check and starts each test's watcher.
@@ -73,9 +74,7 @@ test( 'pick one and send it to Today', async ( { page : curPagObj } ) => { // Wh
 	const preStaObj = ( await reaStaFun( curPagObj ) )!; // What: Previous State Object. Why: The send adds one entry. How: This reads the state first. // What: Non-Null Note. Why: The day's list was already saved. How: The ! tells TypeScript a state exists.
 
 
-	await curPagObj.locator( '[data-element-name-hook~="picOneBut"]' ).click(); // What: Pick Click Call. Why: "Pick One" runs the picker. How: This clicks it.
-
-	await expect( curPagObj.locator( '[data-element-name-hook~="picSenBut"]' ), 'send button' ).toBeEnabled( { timeout : 15000 } ); // What: Send Ready Assertion. Why: "Send to Today" unlocks once the reel settles. How: This waits for it to enable.
+	await picOneFun( curPagObj ); // What: Pick One Call. Why: The reel has to settle before sending. How: This presses "Pick One" and waits for "Send to Today" to enable.
 
 	// #endregion Pick One
 

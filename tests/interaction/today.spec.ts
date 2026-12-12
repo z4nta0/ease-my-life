@@ -10,6 +10,7 @@ import { expect      } from '@playwright/test';      // What: Expect. Why: Every
 import { FIX_DAY_STR } from '../support/app.ts';     // What: Fixture Day String. Why: The refill flow reopens the day it started on. How: This is that Chicago date.
 import { opeDayFun   } from '../support/app.ts';     // What: Open Day Function. Why: The refill flow reopens the day on a staged state. How: This loads the app on the fixed day.
 import { opeFixFun   } from '../support/app.ts';     // What: Open Fixture Function. Why: Each flow starts from real data. How: This opens the backup on a fixed day.
+import { picOneFun   } from '../support/today.ts';   // What: Pick One Function. Why: Each send starts from a pick the reel has settled on. How: This picks and waits for the send button.
 import { rcdAniFun   } from '../support/watch.ts';   // What: Record Animations Function. Why: Flows confirm their animations played. How: This starts recording.
 import { reaStaFun   } from '../support/storage.ts'; // What: Read State Function. Why: Flows compare saved state before and after. How: This reads it.
 import { regErrFun   } from '../support/watch.ts';   // What: Register Errors Function. Why: A flow fails on any page error. How: This registers the check and starts each test's watcher.
@@ -233,9 +234,7 @@ test( 'pushing an item onto a finished day gives the streak back', async ( { pag
 
 	await selTabFun( curPagObj, 'picker' ); // What: Pickers Tab Call. Why: Items are pushed to Today from the Pickers tab. How: This switches to it.
 
-	await curPagObj.locator( '[data-element-name-hook~="picOneBut"]' ).click(); // What: Pick Click Call. Why: "Pick One" chooses the item to push. How: This clicks it.
-
-	await expect( curPagObj.locator( '[data-element-name-hook~="picSenBut"]' ), 'send button' ).toBeEnabled( { timeout : 15000 } ); // What: Send Ready Assertion. Why: "Send to Today" unlocks once the reel settles. How: This waits for it to enable.
+	await picOneFun( curPagObj ); // What: Pick One Call. Why: The item to push is chosen first. How: This presses "Pick One" and waits for "Send to Today" to enable.
 
 	await curPagObj.locator( '[data-element-name-hook~="picSenBut"]' ).click(); // What: Send Click Call. Why: Sending pushes an unchecked item onto Today. How: This clicks it.
 

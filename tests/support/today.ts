@@ -3,6 +3,9 @@
 
 // #region Imports
 
+import { expect } from '@playwright/test'; // What: Expect. Why: The pick helper waits for the send button to enable. How: This makes the assertion.
+
+
 import type { Page      } from '@playwright/test';             // What: Page. Why: The card finder reads the page it looks on. How: This types its page parameter.
 import type { StaAppTyp } from '../../src/core/data-model.ts'; // What: State App Type. Why: The done count and the card finder read a saved state. How: This types it.
 
@@ -100,6 +103,44 @@ const namLabFun = ( ariLabStr : string | null ) : string => ( ariLabStr || '' ).
 
 
 
+// #region picOneFun
+
+/**
+ * picOneFun = Pick One Function
+ *
+ * @summary
+ * Presses "Pick One" on the Pickers tab and waits until "Send to Today"
+ * unlocks, which it does once the reel settles on its pick. It expects the
+ * Pickers tab open, and leaves the send itself to the caller.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The page to pick on.
+ *
+ * @returns A promise that settles once the send button is enabled, with no
+ *          value.
+ *
+ * @example
+ * ```ts
+ * await picOneFun(curPagObj) // => Promise<void>
+ * ```
+ *
+*/
+
+async function picOneFun ( curPagObj : Page ) : Promise< void > {
+
+
+	await curPagObj.locator( '[data-element-name-hook~="picOneBut"]' ).click(); // What: Pick Click Call. Why: "Pick One" runs the picker. How: This clicks it.
+
+	await expect( curPagObj.locator( '[data-element-name-hook~="picSenBut"]' ), 'send button' ).toBeEnabled( { timeout : 15000 } ); // What: Send Ready Assertion. Why: "Send to Today" unlocks once the reel settles. How: This waits for it to enable.
+
+
+}
+
+// #endregion picOneFun
+
+
+
 // #region uniCarFun
 
 /**
@@ -181,7 +222,7 @@ const uniCarFun = async ( curPagObj : Page, staAppObj : StaAppTyp, conTesFun : (
 
 // #region Exports
 
-export { CHE_BUT_STR, donCouFun, ENT_CAR_STR, namLabFun, REM_CAR_STR, uniCarFun }; // What: Named Exports. Why: These are the shared Today card selectors and done count. How: This exports them by name.
+export { CHE_BUT_STR, donCouFun, ENT_CAR_STR, namLabFun, picOneFun, REM_CAR_STR, uniCarFun }; // What: Named Exports. Why: These are the shared Today card selectors and done count. How: This exports them by name.
 
 // #endregion Exports
 
