@@ -50,6 +50,7 @@ import type { StaAppTyp } from '../../core/data-model.ts'; // What: State App Ty
  *
  * Sections:
  *  - Types
+ *  - Constants
  *  - Helpers
  *  - Components
  *  - Exports
@@ -62,9 +63,49 @@ import type { StaAppTyp } from '../../core/data-model.ts'; // What: State App Ty
 
 // #region Types
 
+type StaKeyTyp = 'auto' | 'done' | 'push' | 'roll' | 'skip'; // What: Status Key Type. Why: Each status chip is named by one of five keys, which the status table is keyed by. How: This is a union of those five key strings.
+
 type IteFlaTyp = { anyBoo : boolean, autBoo : boolean, donBoo : boolean, pusBoo : boolean, rolBoo : boolean, skiBoo : boolean }; // What: Item Flags Type. Why: Each item's row shows status chips for what happened to it today. How: This types the flags dayFlaFun builds and StaChiCom reads, each true once a pick log row sets it.
 
 // #endregion Types
+
+
+
+// #region Constants
+
+/**
+ * STA_TAB_OBJ = Status Table Object
+ *
+ * @summary
+ * The five statuses an item can earn in the Day Log, keyed by status. Every
+ * place that draws a status chip, its legend entry, or a reminder's status
+ * glyph reads its glyph and stroke weight here, so they can't drift apart.
+ * Each row holds:
+ *
+ * - `icoStr` (String): Icon String: Which glyph the status draws.
+ *
+ * - `labStr` (String): Label String: The status's name, shown as its chip's
+ *   title and its legend label.
+ *
+ * - `widNum` (Number): Width Number: The glyph's stroke width.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+*/
+
+const STA_TAB_OBJ : Record< StaKeyTyp, { icoStr : string, labStr : string, widNum : number } > = { // What: Status Table Object. Why: The chips, the legend, and the reminder rows all draw the same statuses, so their glyph, label, and stroke weight are written once. How: This maps each status key to its row.
+
+
+	auto : { icoStr : 'shuEle', labStr : 'Auto-picked', widNum : 2   }, // What: Auto-Picked Status Row. Why: An auto pick is the first status. How: This holds its glyph, label, and stroke width.
+	done : { icoStr : 'cheEle', labStr : 'Completed',   widNum : 3   }, // What: Completed Status Row. Why: A completed item is a status. How: This holds its glyph, label, and stroke width.
+	push : { icoStr : 'pusEle', labStr : 'Pushed',      widNum : 2.4 }, // What: Pushed Status Row. Why: A pushed item is a status. How: This holds its glyph, label, and stroke width.
+	roll : { icoStr : 'rolEle', labStr : 'Rolled off',  widNum : 2.2 }, // What: Rolled Off Status Row. Why: A rolled-off item is a status. How: This holds its glyph, label, and stroke width.
+	skip : { icoStr : 'croEle', labStr : 'Skipped',     widNum : 2.6 }  // What: Skipped Status Row. Why: A skipped item is a status. How: This holds its glyph, label, and stroke width.
+
+
+};
+
+// #endregion Constants
 
 
 
@@ -927,26 +968,26 @@ function StaChiCom ( { iteFlaObj } : ShcProTyp ) : React.JSX.Element {
 
 
 
-	const chiTupArr : [ string, string, string, number ][] = []; // What: Chip Tuple Array. Why: The checks below each conditionally contribute one chip tuple to this same array. How: This starts empty and is filled in place by the pushes below.
+	const chiKeyArr : StaKeyTyp[] = []; // What: Chip Key Array. Why: The checks below each conditionally contribute one chip key to this same array. How: This starts empty and is filled in place by the pushes below.
 
 
-	if ( iteFlaObj.autBoo ) chiTupArr.push( [ 'auto', 'shuEle', 'Auto-picked', 2 ] ); // What: Auto Chip Push. Why: An auto-picked item needs its own chip. How: This appends a [key, icon, title, width] tuple when autBoo is true.
-
-
-
-	if ( iteFlaObj.pusBoo ) chiTupArr.push( [ 'push', 'pusEle', 'Pushed', 2.4 ] ); // What: Pushed Chip Push. Why: A pushed item needs its own chip. How: This appends a [key, icon, title, width] tuple when pusBoo is true.
+	if ( iteFlaObj.autBoo ) chiKeyArr.push( 'auto' ); // What: Auto Chip Push. Why: An auto-picked item needs its own chip. How: This appends a status key when autBoo is true.
 
 
 
-	if ( iteFlaObj.rolBoo ) chiTupArr.push( [ 'roll', 'rolEle', 'Rolled off', 2.2 ] ); // What: Rolled Off Chip Push. Why: A rolled-off item needs its own chip. How: This appends a [key, icon, title, width] tuple when rolBoo is true.
+	if ( iteFlaObj.pusBoo ) chiKeyArr.push( 'push' ); // What: Pushed Chip Push. Why: A pushed item needs its own chip. How: This appends a status key when pusBoo is true.
 
 
 
-	if ( iteFlaObj.skiBoo ) chiTupArr.push( [ 'skip', 'croEle', 'Skipped', 2.6 ] ); // What: Skipped Chip Push. Why: A skipped item needs its own chip. How: This appends a [key, icon, title, width] tuple when skiBoo is true.
+	if ( iteFlaObj.rolBoo ) chiKeyArr.push( 'roll' ); // What: Rolled Off Chip Push. Why: A rolled-off item needs its own chip. How: This appends a status key when rolBoo is true.
 
 
 
-	if ( iteFlaObj.donBoo ) chiTupArr.push( [ 'done', 'cheEle', 'Completed', 3 ] ); // What: Completed Chip Push. Why: A completed item needs its own chip. How: This appends a [key, icon, title, width] tuple when donBoo is true.
+	if ( iteFlaObj.skiBoo ) chiKeyArr.push( 'skip' ); // What: Skipped Chip Push. Why: A skipped item needs its own chip. How: This appends a status key when skiBoo is true.
+
+
+
+	if ( iteFlaObj.donBoo ) chiKeyArr.push( 'done' ); // What: Completed Chip Push. Why: A completed item needs its own chip. How: This appends a status key when donBoo is true.
 
 
 
@@ -957,10 +998,10 @@ function StaChiCom ( { iteFlaObj } : ShcProTyp ) : React.JSX.Element {
 			className={ cssModObj.rowStaSpa }
 
 			data-element-name-hook='logStaSpa'
-		>{ /* What: Row Status Span Element. Why: This is StaChiCom's own root element, holding every chip this item earned today. How: This maps chiTupArr into one small icon span per chip below. Its data-element-name-hook is read by help mode. */ }
+		>{ /* What: Row Status Span Element. Why: This is StaChiCom's own root element, holding every chip this item earned today. How: This maps chiKeyArr into one small icon span per chip below. Its data-element-name-hook is read by help mode. */ }
 
 
-			{ chiTupArr.map( ( [ chiKeyStr, chiIcoStr, chiTitStr, chiWidNum ] ) => ( // What: Chip Map Callback. Why: One small span is needed per earned chip. How: This destructures each chiTupArr tuple and renders it as a titled icon span, keyed by chiKeyStr.
+			{ chiKeyArr.map( ( chiKeyStr ) => ( // What: Chip Map Callback. Why: One small span is needed per earned chip. How: This renders each chiKeyArr key as a titled icon span, reading its glyph, title, and stroke width from STA_TAB_OBJ.
 
 
 				<span
@@ -968,16 +1009,16 @@ function StaChiCom ( { iteFlaObj } : ShcProTyp ) : React.JSX.Element {
 
 					className={` ${ cssModObj.staIcoSpa }   ${ chiKeyStr === 'auto' ? cssModObj.staIcoSpaAuto : '' }   ${ chiKeyStr === 'push' ? cssModObj.staIcoSpaPush : '' }   ${ chiKeyStr === 'roll' ? cssModObj.staIcoSpaRoll : '' }   ${ chiKeyStr === 'skip' ? cssModObj.staIcoSpaSkip : '' }   ${ chiKeyStr === 'done' ? cssModObj.staIcoSpaDone : '' } `}
 
-					title={ chiTitStr }
-				>{ /* What: Status Icon Span Element. Why: Each earned status gets its own small colored icon. How: This wraps IcoSetCom for chiIcoStr/chiWidNum, tinted by the staIcoSpa modifier class matching chiKeyStr. */ }
+					title={ STA_TAB_OBJ[ chiKeyStr ].labStr }
+				>{ /* What: Status Icon Span Element. Why: Each earned status gets its own small colored icon. How: This wraps IcoSetCom for the key's glyph and stroke width, tinted by the staIcoSpa modifier class matching chiKeyStr. */ }
 
 
 					<IcoSetCom
 						className={ cssModObj.icoGlySvg }
 
-						icoKeyStr={ chiIcoStr }
-						strWidNum={ chiWidNum }
-					/>{ /* What: Icon Set Component. Why: This is the chip's own glyph. How: This draws chiIcoStr at the chip's own stroke width. */ }
+						icoKeyStr={ STA_TAB_OBJ[ chiKeyStr ].icoStr }
+						strWidNum={ STA_TAB_OBJ[ chiKeyStr ].widNum }
+					/>{ /* What: Icon Set Component. Why: This is the chip's own glyph. How: This draws the key's glyph at its own stroke width. */ }
 
 
 				</span>
@@ -1915,41 +1956,42 @@ function GroLogCom ( { groNamStr, onCloLogFun, staAppObj } : GlcProTyp ) : React
 
 
 					<KeyEntCom
-						icoKeyStr='shuEle'
-						labStr='Auto-picked'
+						icoKeyStr={ STA_TAB_OBJ.auto.icoStr }
+						labStr={ STA_TAB_OBJ.auto.labStr }
 						staClaStr={ cssModObj.staIcoSpaAuto }
+						strWidNum={ STA_TAB_OBJ.auto.widNum }
 					/>{ /* What: Key Entry Component. Why: The legend needs an entry explaining the auto-picked chip. How: This renders the chip's glyph and its bold label. */ }
 
 
 					<KeyEntCom
-						icoKeyStr='pusEle'
-						labStr='Pushed'
+						icoKeyStr={ STA_TAB_OBJ.push.icoStr }
+						labStr={ STA_TAB_OBJ.push.labStr }
 						staClaStr={ cssModObj.staIcoSpaPush }
-						strWidNum={ 2.4 }
+						strWidNum={ STA_TAB_OBJ.push.widNum }
 					/>{ /* What: Key Entry Component. Why: The legend needs an entry explaining the pushed chip. How: This renders the chip's glyph and its bold label. */ }
 
 
 					<KeyEntCom
-						icoKeyStr='rolEle'
-						labStr='Rolled off'
+						icoKeyStr={ STA_TAB_OBJ.roll.icoStr }
+						labStr={ STA_TAB_OBJ.roll.labStr }
 						staClaStr={ cssModObj.staIcoSpaRoll }
-						strWidNum={ 2.2 }
+						strWidNum={ STA_TAB_OBJ.roll.widNum }
 					/>{ /* What: Key Entry Component. Why: The legend needs an entry explaining the rolled off chip. How: This renders the chip's glyph and its bold label. */ }
 
 
 					<KeyEntCom
-						icoKeyStr='croEle'
-						labStr='Skipped'
+						icoKeyStr={ STA_TAB_OBJ.skip.icoStr }
+						labStr={ STA_TAB_OBJ.skip.labStr }
 						staClaStr={ cssModObj.staIcoSpaSkip }
-						strWidNum={ 2.6 }
+						strWidNum={ STA_TAB_OBJ.skip.widNum }
 					/>{ /* What: Key Entry Component. Why: The legend needs an entry explaining the skipped chip. How: This renders the chip's glyph and its bold label. */ }
 
 
 					<KeyEntCom
-						icoKeyStr='cheEle'
-						labStr='Completed'
+						icoKeyStr={ STA_TAB_OBJ.done.icoStr }
+						labStr={ STA_TAB_OBJ.done.labStr }
 						staClaStr={ cssModObj.staIcoSpaDone }
-						strWidNum={ 3 }
+						strWidNum={ STA_TAB_OBJ.done.widNum }
 					/>{ /* What: Key Entry Component. Why: The legend needs an entry explaining the completed chip. How: This renders the chip's glyph and its bold label. */ }
 
 
@@ -2281,10 +2323,10 @@ function RemLogCom ( { onCloLogFun, staAppObj } : RlcProTyp ) : React.JSX.Elemen
 
 								<StaPilCom
 									icoClaStr={ cssModObj.staIcoSpaDone }
-									icoKeyStr='cheEle'
+									icoKeyStr={ STA_TAB_OBJ.done.icoStr }
 									pilClaStr={ cssModObj.staPilSpaDone }
 									pilTexStr='Done'
-									strWidNum={ 3 }
+									strWidNum={ STA_TAB_OBJ.done.widNum }
 								/> // What: Status Pill Component. Why: A done row's own status pairs a check glyph with a "Done" pill. How: This renders the shared glyph and pill with the done tints.
 
 
@@ -2301,10 +2343,10 @@ function RemLogCom ( { onCloLogFun, staAppObj } : RlcProTyp ) : React.JSX.Elemen
 
 								<StaPilCom
 									icoClaStr={ cssModObj.staIcoSpaSkip }
-									icoKeyStr='croEle'
+									icoKeyStr={ STA_TAB_OBJ.skip.icoStr }
 									pilClaStr={ cssModObj.staPilSpaSkipped }
 									pilTexStr='Skipped'
-									strWidNum={ 2.6 }
+									strWidNum={ STA_TAB_OBJ.skip.widNum }
 								/> // What: Status Pill Component. Why: A skipped row's own status pairs an x glyph with a "Skipped" pill. How: This renders the shared glyph and pill with the skipped tints.
 
 
