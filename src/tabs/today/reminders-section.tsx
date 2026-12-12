@@ -25,6 +25,7 @@ import { ONB_CHE_OBJ  } from '../../state/onboarding-checklist.ts'; // What: Onb
 import { ONB_RCT_OBJ  } from '../../state/onboarding-seed-data.ts'; // What: Onboarding Reminder-Card-Text Object. Why: A still-hidden sample reminder's own mini-tour launcher card needs copy distinct from its real schedule summary. How: This is looked up by sample task ID inside RemCarCom's own isaTutBoo branch.
 import { ONB_STI_ARR  } from '../../state/onboarding-seed-data.ts'; // What: Onboarding Sample-Task-Identifiers Array. Why: Only the Welcome Tour's own seeded sample reminders should ever render as a mini-tour launcher card. How: This is checked against a hidden task's own ID inside RemSecCom's tutTasArr filter.
 import { redMotFun    } from '../../utils/motion.ts';               // What: Reduced Motion Function. Why: A user who prefers reduced motion should get an instant close, skip, or remove instead of a timed animation. How: This is checked before each staged close, skip, or remove in RemSecCom.
+import { relEdiFun    } from './editor-slot.ts';                    // What: Release Editor Function. Why: Closing an editor must not clear a slot a different editor has since claimed. How: This builds the updater that clears the slot only while it still holds this editor's own value.
 import { RemLogCom    } from './day-log.tsx';                       // What: Reminders Log Component. Why: The Reminders section's own header chip opens this exact audit panel. How: This is rendered inside RemSecCom, gated on logOpeBoo.
 import { SchEdiCom    } from '../../ui/schedule-editor.tsx';        // What: Schedule Editor Component. Why: A reminder's own repeat and schedule fields are edited with one shared editor. How: This is rendered for the add form and each open reminder.
 import { staFreFun    } from './fresh-cue.ts';                      // What: Stage Fresh Function. Why: A just-checked row stages its brief fresh cue the same way in every list. How: This is called with the state setter, the row's ID, and the duration step the cue lasts.
@@ -55,48 +56,12 @@ import type { TasRcdTyp } from '../../core/data-model.ts'; // What: Task Record 
  * into, built from the shared schedule editor and editor footer.
  *
  * Sections:
- *  - Helpers
  *  - Components
  *  - Exports
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
 */
-
-
-
-// #region Helpers
-
-// #region relEdiFun
-
-/**
- * relEdiFun = Release Editor Function
- *
- * @summary
- * Builds the updater that releases the shared active-editor slot, but only
- * while it still holds the given value. The slot may have moved on to a
- * different editor by the time a close runs, and that editor must stay open.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param relSloStr - Release Slot String: The slot value this editor claimed,
- *                    such as 'reminder-add'.
- *
- * @returns An updater for the slot's setter that clears it only while it still
- *          equals the given value.
- *
- * @example
- * ```ts
- * setActEdiStr(relEdiFun('reminder-add')) // => void
- * ```
- *
-*/
-
-const relEdiFun = ( relSloStr : string ) => ( curEdiStr : string | null ) => curEdiStr === relSloStr ? null : curEdiStr; // What: Release Editor Function. Why: Closing an editor must never clear a slot a different editor has since claimed. How: This returns an updater that gives back null only while the slot still equals relSloStr, and the slot's current value otherwise.
-
-// #endregion relEdiFun
-
-// #endregion Helpers
 
 
 

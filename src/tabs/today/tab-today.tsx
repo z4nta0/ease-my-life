@@ -45,6 +45,7 @@ import { ONB_STI_ARR  } from '../../state/onboarding-seed-data.ts'; // What: Onb
 import { PagTouCom    } from './page-tour-card.tsx';                // What: Page Tour Component. Why: Each page tour gets a launcher card in the Page Tours group. How: This is rendered once per page tour.
 import { PIC_NAM_OBJ  } from '../../core/pickers.ts';               // What: Pickers Namespace Object. Why: Picking, re-rolling, and ease eligibility all funnel through this shared namespace. How: This is called for its picking and eligibility helpers, such as picIteFun, and read for its full-charge ceiling.
 import { redMotFun    } from '../../utils/motion.ts';               // What: Reduced Motion Function. Why: Nearly every animated sequence in this file (celebration, reel cascade, card flip, scroll) needs to skip or shorten itself for a user who prefers reduced motion. How: This is checked throughout as a plain function call.
+import { relEdiFun    } from './editor-slot.ts';                    // What: Release Editor Function. Why: Closing an editor must not clear a slot a different editor has since claimed. How: This builds the updater that clears the slot only while it still holds this editor's own value.
 import { RemSecCom    } from './reminders-section.tsx';             // What: Reminder Section Component. Why: The Reminders block is one whole section rendered alongside the picker groups. How: This is rendered once per the '__reminders' sentinel in genOrdArr.
 import { RemTouCom    } from '../../onboarding/reminder-tours.tsx'; // What: Reminder Tour Component. Why: A reminder mini-tour never leaves Today, so it is rendered directly here rather than lifted to app.tsx. How: This is rendered while minTouObj holds a 'reminder' kind entry.
 import { REO_NAM_OBJ  } from './reorder.ts';                        // What: Reorder Namespace Object. Why: Edit Mode's group and item drag-to-reorder both need the shared pointer-drag mechanism. How: This is called via REO_NAM_OBJ.staDraFun inside groDraFun/iteDraFun.
@@ -133,6 +134,38 @@ import type { TodRowTyp } from './group-entries.ts';        // What: Today Row T
 const stiHeiFun = ( tabCurEle : Element | null | undefined ) : number => tabCurEle ? ( parseInt( getComputedStyle( tabCurEle ).getPropertyValue( '--sti-top-hei' ) ) || rhyPixFun( 'p09' ) ) : rhyPixFun( 'p09' ); // What: Sticky Height Function. Why: Every scroll that has to land beneath the sticky header reads the same offset. How: This parses the tab's --sti-top-hei, falling back to the p09 step. // Vertical Rhythm Base Plus 9 ~= 183.074px
 
 // #endregion stiHeiFun
+
+
+
+// #region tarOffFun
+
+/**
+ * tarOffFun = Target Offset Function
+ *
+ * @summary
+ * The scroller position that lands an element just beneath the Today tab's
+ * sticky header and rail, with a small base-step gap. It is the element's own
+ * offset from the top of its scroller, less the sticky height and the gap, so
+ * a jump to a group and the scroll to the Generate card choose the same spot.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param tarEle    - Target Element: The element to bring into view.
+ * @param tabCurEle - Tab Current Element: The Today tab's own element, which
+ *                    carries the sticky offset.
+ *
+ * @returns The scroll position, in pixels, to scroll the scroller to.
+ *
+ * @example
+ * ```ts
+ * tarOffFun(tarEle, tabCurEle) // => 420
+ * ```
+ *
+*/
+
+const tarOffFun = ( tarEle : HTMLElement, tabCurEle : Element ) : number => tarEle.offsetTop - stiHeiFun( tabCurEle ) - rhyPixFun( 'bas' ); // What: Target Offset Function. Why: Both scrolls must land their target at the same distance beneath the sticky offset. How: This subtracts the sticky height and the base step from the element's own offsetTop. // Vertical Rhythm Base ~= 14.572px
+
+// #endregion tarOffFun
 
 
 
@@ -1615,7 +1648,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	const hanDelFun = ( entIdeStr : string, iteIdeStr : string ) => { // What: Handle Delete Function. Why: Deleting a picker item from its Today editor should play the same card slide-out as skip, then remove the item (which drops the entry too). How: This closes the item's own editor, then either removes immediately (reduced motion) or stages the same removal animation skip uses.
 
 
-		setActEdiStr( ( curValStr ) => curValStr === `item:${ entIdeStr }` ? null : curValStr ); // What: Editor Close. Why: A deleted item's own editor must not stay open. How: This clears actEdiStr only if it currently points at this exact item's own editor slot.
+		setActEdiStr( relEdiFun( `item:${ entIdeStr }` ) ); // What: Editor Close. Why: A deleted item's own editor must not stay open. How: This clears actEdiStr only if it currently points at this exact item's own editor slot.
 
 
 
@@ -2046,8 +2079,8 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 		if ( maiScrEle ) { // What: Scroller Branch. Why: A real scroll container needs its own scrollTo call, distinct from the window fallback. How: This computes the target, checks whether it can even be reached, pins if not, then scrolls maiScrEle.
 
 
-			const tarOffNum = tarSecEle.offsetTop - stiHeiNum - extPadNum;     // What: Target Offset Number. Why: This is the actual scroll position that lands tarSecEle's own header just beneath the sticky offset. How: This subtracts stiHeiNum and extPadNum from tarSecEle's own offsetTop.
-			const maxScrNum = maiScrEle.scrollHeight - maiScrEle.clientHeight; // What: Maximum Scroll Number. Why: A section near the very end of the list may not be able to scroll far enough to actually reach the spy line. How: This is the scroller's own maximum possible scrollTop.
+			const tarOffNum = tarOffFun( tarSecEle, tabCurEle );                  // What: Target Offset Number. Why: This is the actual scroll position that lands tarSecEle's own header just beneath the sticky offset. How: This reads tarOffFun for tarSecEle under the tab's sticky offset.
+			const maxScrNum = maiScrEle.scrollHeight - maiScrEle.clientHeight;    // What: Maximum Scroll Number. Why: A section near the very end of the list may not be able to scroll far enough to actually reach the spy line. How: This is the scroller's own maximum possible scrollTop.
 
 
 			pinGroRef.current = tarOffNum > maxScrNum - 2 ? groIdeStr : null; // What: Pin Group Set. Why: If this group can't reach the spy line at all, the scroll-spy effect needs to pin it active instead of reclaiming the highlight for whatever can reach the line. How: This pins groIdeStr only when tarOffNum exceeds what the scroller can actually reach.
@@ -3779,9 +3812,8 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 				if ( genCurEle && maiScrEle && tabCurEle ) { // What: All Found Branch. Why: The scroll can only happen once every one of these 3 exists. How: This computes and applies the scroll only when all 3 are present.
 
 
-					const stiHeiNum = stiHeiFun( tabCurEle );                               // What: Sticky Height Number. Why: The scroll target must land just beneath the sticky header/rail. How: This reads the --sti-top-hei custom property, falling back to the p09 rhythm step.
-					const tarOffNum = genCurEle.offsetTop - stiHeiNum - rhyPixFun( 'bas' ); // What: Target Offset Number. Why: This is the actual scroll position that lands the card's own top just beneath the sticky offset, with a small base-step pad. How: This subtracts stiHeiNum and a base rhythm step from genCurEle's own offsetTop. // Vertical Rhythm Base ~= 14.572px
-					const scrBehStr = scrBehFun();                                          // What: Scroll Behavior String. Why: Reduced-motion users should jump instead of watching a smooth scroll. How: This is 'auto' under reduced motion, otherwise 'smooth'.
+					const tarOffNum = tarOffFun( genCurEle, tabCurEle ); // What: Target Offset Number. Why: This is the actual scroll position that lands the card's own top just beneath the sticky offset, with a small base-step pad. How: This reads tarOffFun for genCurEle under the tab's sticky offset.
+					const scrBehStr = scrBehFun();                       // What: Scroll Behavior String. Why: Reduced-motion users should jump instead of watching a smooth scroll. How: This is 'auto' under reduced motion, otherwise 'smooth'.
 
 
 					maiScrEle.scrollTo( { behavior : scrBehStr, top : tarOffNum } ); // What: Scroll To Call. Why: This is the actual scroll. How: This scrolls maiScrEle to tarOffNum, smoothly unless reduced motion is preferred.
@@ -4804,7 +4836,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 																		picDatObj={ picRcdObj }
 																		picIteArr={ staAppObj.items }
 
-																		onCanEdiFun={ () => setActEdiStr( ( curValStr ) => curValStr === `item:${ entRcdObj.eid }` ? null : curValStr ) } // What: On Cancel Edit Function. Why: "Cancel" only has to close the editor, since closing drops its draft. How: This clears actEdiStr when it still points at this row.
+																		onCanEdiFun={ () => setActEdiStr( relEdiFun( `item:${ entRcdObj.eid }` ) ) } // What: On Cancel Edit Function. Why: "Cancel" only has to close the editor, since closing drops its draft. How: This clears actEdiStr when it still points at this row.
 																		onDelIteFun={ () => hanDelFun( entRcdObj.eid, curIteObj.id ) }
 																		onPatIteFun={ patDraFun }
 																		onSavEdiFun={ () => { // What: On Save Edit Function. Why: "Save" must apply the draft to the real item before the editor closes. How: This commits the draft, then clears actEdiStr when it still points at this row.
@@ -4812,7 +4844,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 																			cmtDraFun(); // What: Commit Draft Call. Why: The draft's edits only reach the item on "Save". How: This calls cmtDraFun.
 
-																			setActEdiStr( ( curValStr ) => curValStr === `item:${ entRcdObj.eid }` ? null : curValStr ); // What: Editor Close Call. Why: A saved editor has nothing left to show. How: This clears actEdiStr when it still points at this row.
+																			setActEdiStr( relEdiFun( `item:${ entRcdObj.eid }` ) ); // What: Editor Close Call. Why: A saved editor has nothing left to show. How: This clears actEdiStr when it still points at this row.
 
 
 																		} }
@@ -5213,7 +5245,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 					staAppObj={ staAppObj }
 					varKeyStr={ minTouObj.ideStr === 'tk_ob_meds' ? 'once' : 'recurring' } // What: Variant Key Prop. Why: The tour runs the variant matching its sample reminder. How: This picks 'once' for the tk_ob_meds sample and 'recurring' otherwise.
 
-					onCloForFun={ () => setActEdiStr( ( curValStr ) => curValStr === 'reminder-add' ? null : curValStr ) } // What: Close Form Handler. Why: The tour's close should only shut the reminder add form, never another editor opened since. How: This clears actEdiStr while it holds 'reminder-add' and keeps it otherwise.
+					onCloForFun={ () => setActEdiStr( relEdiFun( 'reminder-add' ) ) } // What: Close Form Handler. Why: The tour's close should only shut the reminder add form, never another editor opened since. How: This clears actEdiStr while it holds 'reminder-add' and keeps it otherwise.
 					onCloTouFun={ () => setMinTouObj( null ) }
 				/> // What: Reminder Tour Component. Why: A reminder mini-tour never leaves Today, so it renders directly here. How: This is passed which variant to run plus a close handler that clears minTouObj.
 
