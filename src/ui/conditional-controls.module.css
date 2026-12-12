@@ -92,36 +92,6 @@
 
 }
 
-
-/* #region carTexDiv */
-
-.conConDiv--inline > .forFieDiv--cardtext .carTexDiv { /* What: Card Text Div In Form Field Div Cardtext In Conditional Controls Div Inline. Why: The card text's label and help stack together beside the input. How: This stacks them in a capped column. */
-
-
-	display        : flex;
-	flex-direction : column;
-	gap            : var( --spa-ver-m05 );                /* Spacing Vertical Base Minus 5 ~= 3.572px */
-	max-width      : calc( var( --ver-rhy-p11 ) * 1rem ); /* Vertical Rhythm Base Plus 11 ~= 321.273px */
-
-
-}
-
-.forHelPar { /* What: Form Help Paragraph. Why: The help line explains what the card text is for. How: This sets muted body text with a capped line length. */
-
-
-	color       : var( --tex-mut-col ); /* Text Muted Color = oklch( 0.5 0.012 250 ) */
-	font-size   : var( --fon-siz-p01 ); /* Font Size Base Plus 1 ~= 14.572px */
-	line-height : var( --ver-rhy-bas ); /* Vertical Rhythm Base ~= 1.325 */
-	margin      : 0;
-	max-width   : var( --tex-wid-sma ); /* Text Width Small Maximum ~= 22.047em */
-	text-wrap   : pretty;
-
-
-}
-
-/* #endregion carTexDiv */
-
-
 .forTexInp { /* What: Form Text Input. Why: Names and card text are typed into a bordered field. How: This draws a rounded field that borders in the accent on focus, and eases its border color and invalid ring. */
 
 
@@ -283,6 +253,35 @@
 
 
 }
+
+
+/* #region carTexDiv */
+
+.conConDiv--inline > .forFieDiv--cardtext .carTexDiv { /* What: Card Text Div In Form Field Div Cardtext In Conditional Controls Div Inline. Why: The card text's label and help stack together beside the input. How: This stacks them in a capped column. */
+
+
+	display        : flex;
+	flex-direction : column;
+	gap            : var( --spa-ver-m05 );                /* Spacing Vertical Base Minus 5 ~= 3.572px */
+	max-width      : calc( var( --ver-rhy-p11 ) * 1rem ); /* Vertical Rhythm Base Plus 11 ~= 321.273px */
+
+
+}
+
+.forHelPar { /* What: Form Help Paragraph. Why: The help line explains what the card text is for. How: This sets muted body text with a capped line length. */
+
+
+	color       : var( --tex-mut-col ); /* Text Muted Color = oklch( 0.5 0.012 250 ) */
+	font-size   : var( --fon-siz-p01 ); /* Font Size Base Plus 1 ~= 14.572px */
+	line-height : var( --ver-rhy-bas ); /* Vertical Rhythm Base ~= 1.325 */
+	margin      : 0;
+	max-width   : var( --tex-wid-sma ); /* Text Width Small Maximum ~= 22.047em */
+	text-wrap   : pretty;
+
+
+}
+
+/* #endregion carTexDiv */
 
 /* #endregion forFieDiv */
 
