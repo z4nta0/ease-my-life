@@ -7,6 +7,7 @@ import { admPosFun   } from '../support/emulator.ts';        // What: Admin Post
 import { bacUplFun   } from '../support/account.ts';         // What: Backup Upload Function. Why: Devices holding data sign in and upload. How: This writes the state, opens the app, signs in, and waits for the sync.
 import { claSetFun   } from '../support/account.ts';         // What: Claim Set Function. Why: The purchase test sets the paid claim as the webhook would. How: This sets it.
 import { creAccFun   } from '../support/account.ts';         // What: Create Account Function. Why: Each flow needs its own emulator account. How: This creates one.
+import { creUplFun   } from '../support/account.ts';         // What: Create Upload Function. Why: Signed-in flows start on a paid account holding the backup. How: This creates the account and uploads the backup from a device.
 import { EMU_PRO_STR } from '../../src/emulator-project.ts'; // What: Emulator Project String. Why: The emulator's addresses name the project. How: This is the demo project.
 import { expect      } from '@playwright/test';              // What: Expect. Why: The flows assert what synced. How: This makes the assertions.
 import { FIX_DAY_STR } from '../support/app.ts';             // What: Fixture Day String. Why: Both devices share a list on the first day of the new-day flow. How: This is that Chicago date.
@@ -422,9 +423,7 @@ test( 'signing out ends the session and leaves nothing of it in storage', async 
 	const errMesArr = watErrFun( curPagObj ); // What: Error Message Array. Why: The flow fails on any page error. How: This starts watching.
 
 
-	await creAccFun( emaAdrStr ); // What: Account Create Call. Why: Only a paid account syncs. How: This creates one.
-
-	await bacUplFun( curPagObj, emaAdrStr, reaFixFun() ); // What: Signed-In Upload Call. Why: Only a signed-in device has a session to end, and a synced one has written the flags it keeps. How: This writes the backup, opens the app, signs in, and waits for the sync.
+	await creUplFun( curPagObj, emaAdrStr ); // What: Signed-In Upload Call. Why: Only a paid, signed-in device has a session to end, and a synced one has written the flags it keeps. How: This creates the paid account, writes the backup, opens the app, signs in, and waits for the sync.
 
 	// #endregion Signed In Setup
 
@@ -489,9 +488,7 @@ test( 'a deleted account sends the visitor back to sign in', async ( { page : cu
 	const errMesArr = watErrFun( curPagObj ); // What: Error Message Array. Why: The flow tolerates the expected sign-in failure only through its own filter below. How: This starts watching.
 
 
-	const uidValStr = await creAccFun( emaAdrStr ); // What: Account Create Call. Why: Only a paid account syncs. How: This creates one and keeps its ID for the deletion.
-
-	await bacUplFun( curPagObj, emaAdrStr, reaFixFun() ); // What: Signed-In Upload Call. Why: The device needs a live session to lose. How: This writes the backup, opens the app, signs in, and waits for the sync.
+	const uidValStr = await creUplFun( curPagObj, emaAdrStr ); // What: Signed-In Upload Call. Why: Only a paid account syncs, and the device needs a live session to lose. How: This creates the paid account, writes the backup, opens the app, signs in, waits for the sync, and keeps the account's ID for the deletion.
 
 	// #endregion Signed In Setup
 
@@ -524,13 +521,12 @@ test( 'resetting a signed-in device can delete the cloud copy too, and signs the
 
 	// #region Cloud Copy Setup
 
-	const emaAdrStr = uniEmaFun( 'wipe' );          // What: Email Address String. Why: Each run needs its own account. How: This builds a unique address.
-	const errMesArr = watErrFun( curPagObj );       // What: Error Message Array. Why: The flow fails on any page error. How: This starts watching.
-	const uidValStr = await creAccFun( emaAdrStr ); // What: UID Value String. Why: The cloud copy is checked by the account's ID. How: This creates the paid account.
-	const manUrlStr = manUrlFun( uidValStr );       // What: Manifest URL String. Why: The test reads the emulator's copy directly. How: This is the manifest's REST address.
+	const emaAdrStr = uniEmaFun( 'wipe' );    // What: Email Address String. Why: Each run needs its own account. How: This builds a unique address.
+	const errMesArr = watErrFun( curPagObj ); // What: Error Message Array. Why: The flow fails on any page error. How: This starts watching.
 
 
-	await bacUplFun( curPagObj, emaAdrStr, reaFixFun() ); // What: Cloud Copy Upload Call. Why: Only a signed-in device has a cloud copy, and it must exist before it's deleted. How: This writes the backup, opens the app, signs in, and waits for the upload.
+	const uidValStr = await creUplFun( curPagObj, emaAdrStr ); // What: Cloud Copy Upload Call. Why: Only a signed-in paid device has a cloud copy, it must exist before it's deleted, and the copy is checked by the account's ID. How: This creates the paid account, writes the backup, opens the app, signs in, and waits for the upload.
+	const manUrlStr = manUrlFun( uidValStr );                  // What: Manifest URL String. Why: The test reads the emulator's copy directly. How: This is the manifest's REST address.
 
 	expect( ( await ownFetFun( manUrlStr ) ).status ).toBe( 200 ); // What: Copy Exists Assertion. Why: The deletion has something to delete. How: This expects the manifest found.
 

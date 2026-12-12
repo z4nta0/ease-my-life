@@ -7,6 +7,7 @@ import { admPosFun   } from './emulator.ts';                 // What: Admin Post
 import { AUT_EMU_STR } from './emulator.ts';                 // What: Authentication Emulator String. Why: Emailed sign-in links are read back from the auth emulator. How: This is its address.
 import { EMU_PRO_STR } from '../../src/emulator-project.ts'; // What: Emulator Project String. Why: Admin calls name the project. How: This is the demo project.
 import { expect      } from '@playwright/test';              // What: Expect. Why: Signing in waits for what the page shows. How: This makes the assertions.
+import { reaFixFun   } from './fixture.ts';                  // What: Read Fixture Function. Why: A device signing in with data uploads the real-data backup. How: This reads it.
 import { selTabFun   } from './app.ts';                      // What: Select Tab Function. Why: Sign-in happens on the Settings tab. How: This switches to it.
 import { subHolFun   } from './app.ts';                      // What: Submit Holiday Function. Why: The change to sync is a holiday added through the real form. How: This names, dates, and adds it.
 import { waiStaFun   } from './storage.ts';                  // What: Wait State Function. Why: The holiday must be saved before it can sync. How: This polls the saved state.
@@ -310,35 +311,6 @@ const synWaiFun = ( curPagObj : Page ) : Promise< void > => expect( curPagObj.lo
 
 
 
-// #region uniEmaFun
-
-/**
- * uniEmaFun = Unique Email Function
- *
- * @summary
- * Builds an email address no earlier run has used, from a prefix naming the
- * flow and the current time in milliseconds, on the reserved example.com
- * domain, so each run signs up its own account in the emulator.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param preStr - Prefix String: The flow's name, such as "signout".
- *
- * @returns The address.
- *
- * @example
- * ```ts
- * uniEmaFun('signout') // => 'signout-1760000000000@example.com'
- * ```
- *
-*/
-
-const uniEmaFun = ( preStr : string ) : string => `${ preStr }-${ Date.now() }@example.com`; // What: Unique Email Function. Why: Each run needs its own account. How: This joins the prefix and the time into an example.com address.
-
-// #endregion uniEmaFun
-
-
-
 // #region bacUplFun
 
 /**
@@ -381,13 +353,85 @@ async function bacUplFun ( curPagObj : Page, emaAdrStr : string, staAppObj : Sta
 
 // #endregion bacUplFun
 
+
+
+// #region creUplFun
+
+/**
+ * creUplFun = Create Upload Function
+ *
+ * @summary
+ * Creates a paid account in the auth emulator, then readies a device on the
+ * real-data backup against it: the device signs in through the emailed link
+ * and uploads the backup to the empty account.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The device's page.
+ * @param emaAdrStr - Email Address String: The account's address.
+ *
+ * @returns A promise that resolves with the account's ID.
+ *
+ * @example
+ * ```ts
+ * await creUplFun(curPagObj, 'a@example.com') // => the account's ID
+ * ```
+ *
+*/
+
+async function creUplFun ( curPagObj : Page, emaAdrStr : string ) : Promise< string > {
+
+
+	const uidValStr = await creAccFun( emaAdrStr ); // What: UID Value String. Why: Only a paid account syncs, and the caller may read the cloud copy by this ID. How: This creates the paid account.
+
+
+	await bacUplFun( curPagObj, emaAdrStr, reaFixFun() ); // What: Backup Upload Call. Why: The device's copy has to reach the account before the flow goes on. How: This writes the backup, opens the app, signs in, and waits for the sync.
+
+
+
+	return uidValStr; // What: UID Return. Why: Later admin calls and cloud reads name the account by its ID. How: This returns the account's ID.
+
+
+}
+
+// #endregion creUplFun
+
+
+
+// #region uniEmaFun
+
+/**
+ * uniEmaFun = Unique Email Function
+ *
+ * @summary
+ * Builds an email address no earlier run has used, from a prefix naming the
+ * flow and the current time in milliseconds, on the reserved example.com
+ * domain, so each run signs up its own account in the emulator.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param preStr - Prefix String: The flow's name, such as "signout".
+ *
+ * @returns The address.
+ *
+ * @example
+ * ```ts
+ * uniEmaFun('signout') // => 'signout-1760000000000@example.com'
+ * ```
+ *
+*/
+
+const uniEmaFun = ( preStr : string ) : string => `${ preStr }-${ Date.now() }@example.com`; // What: Unique Email Function. Why: Each run needs its own account. How: This joins the prefix and the time into an example.com address.
+
+// #endregion uniEmaFun
+
 // #endregion Helpers
 
 
 
 // #region Exports
 
-export { bacUplFun, claSetFun, creAccFun, freSigFun, holSavFun, sigLinFun, synWaiFun, uniEmaFun }; // What: Named Exports. Why: The account specs set up accounts, devices, and syncs in the emulator through these helpers. How: This exports them by name.
+export { bacUplFun, claSetFun, creAccFun, creUplFun, freSigFun, holSavFun, sigLinFun, synWaiFun, uniEmaFun }; // What: Named Exports. Why: The account specs set up accounts, devices, and syncs in the emulator through these helpers. How: This exports them by name.
 
 // #endregion Exports
 
