@@ -21,8 +21,9 @@ import { waiStaFun   } from '../support/storage.ts'; // What: Wait State Functio
 import { wriStaFun   } from '../support/storage.ts'; // What: Write State Function. Why: A saved day-off card is put on Today by writing the state. How: This writes it into IndexedDB.
 
 
-import type { Locator } from '@playwright/test'; // What: Locator. Why: The text check can take the element that should show the name. How: This types its optional locator parameter.
-import type { Page    } from '@playwright/test'; // What: Page. Why: The text check reads a Playwright page. How: This types its page parameter.
+import type { Locator   } from '@playwright/test';             // What: Locator. Why: The text check can take the element that should show the name. How: This types its optional locator parameter.
+import type { Page      } from '@playwright/test';             // What: Page. Why: The text check reads a Playwright page. How: This types its page parameter.
+import type { StaAppTyp } from '../../src/core/data-model.ts'; // What: State App Type. Why: The saved name helper reads names out of the saved state. How: This types its list function's parameter.
 
 // #endregion Imports
 
@@ -112,6 +113,50 @@ async function addConFun ( curPagObj : Page, conNamStr : string, carTexStr? : st
 }
 
 // #endregion addConFun
+
+
+
+// #region savNamFun
+
+/**
+ * savNamFun = Saved Name Function
+ *
+ * @summary
+ * Waits until the app has saved a name carrying the injection payload in one
+ * of a list of names (a picker's name or group, a conditional's or item's
+ * name), then returns it as the app tidied and saved it, since that is the
+ * text the page must show back as plain text.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The page whose saved state is read.
+ * @param namLisFun - Name List Function: Reads the names to search from a
+ *                    saved state.
+ * @param waiMesStr - Wait Message String: What the wait says it is waiting
+ *                    for when it times out.
+ *
+ * @returns A promise that resolves with the saved name.
+ *
+ * @example
+ * ```ts
+ * await savNamFun(curPagObj, namLisFun, 'picker name saved') // => 'img src=x'
+ * ```
+ *
+*/
+
+async function savNamFun ( curPagObj : Page, namLisFun : ( staAppObj : StaAppTyp ) => string[], waiMesStr : string ) : Promise< string > {
+
+
+	const savStaObj = await waiStaFun( curPagObj, ( staAppObj ) => namLisFun( staAppObj ).some( ( namCurStr ) => /onerror/i.test( namCurStr ) ), waiMesStr ); // What: Saved State Object. Why: The name is checked once saved. How: This waits for a saved name carrying the payload.
+
+
+
+	return namLisFun( savStaObj ).find( ( namCurStr ) => /onerror/i.test( namCurStr ) )!; // What: Saved Name Return. Why: The tidied name is what the page must show. How: This returns the first name carrying the payload. // What: Non-Null Note. Why: The wait above only ends once one exists. How: The ! tells TypeScript the name is there.
+
+
+}
+
+// #endregion savNamFun
 
 
 
@@ -206,8 +251,7 @@ test( 'a picker name typed as markup is tidied and shows as text', async ( { pag
 	await carSecLoc.locator( '[data-element-name-hook~="picFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Save' } ).click(); // What: Save Click Call. Why: "Save" commits the draft. How: This clicks it.
 
 
-	const savStaObj = await waiStaFun( curPagObj, ( staAppObj ) => staAppObj.pickers.some( ( curPicObj ) => /onerror/i.test( curPicObj.name ) ), 'picker name saved' ); // What: Saved State Object. Why: The name is checked once saved, in whatever form the app tidied it to. How: This waits for a picker whose name holds the payload's words.
-	const savNamStr = savStaObj.pickers.find( ( curPicObj ) => /onerror/i.test( curPicObj.name ) )!.name;                                                               // What: Saved Name String. Why: The tidied name is what the card shows. How: This reads it from the saved state. // What: Non-Null Note. Why: The wait above returns only once such a picker exists. How: The ! tells TypeScript the find succeeds.
+	const savNamStr = await savNamFun( curPagObj, ( staAppObj ) => staAppObj.pickers.map( ( curPicObj ) => curPicObj.name ), 'picker name saved' ); // What: Saved Name String. Why: The tidied name is what the card shows. How: This reads it from the saved state. // What: Non-Null Note. Why: The wait above returns only once such a picker exists. How: The ! tells TypeScript the find succeeds.
 
 	// #endregion Payload Save
 
@@ -262,8 +306,7 @@ test( 'a conditional name typed as markup shows as text', async ( { page : curPa
 	await addConFun( curPagObj, INJ_PAY_STR ); // What: Conditional Add Call. Why: The payload is typed where a name goes, and the conditional is created on save. How: This adds the conditional through the Data tab's add row.
 
 
-	const savStaObj = await waiStaFun( curPagObj, ( staAppObj ) => staAppObj.conditionals.some( ( curConObj ) => /onerror/i.test( curConObj.name ) ), 'conditional added' ); // What: Saved State Object. Why: The name is checked once saved, in whatever form the field tidies it to. How: This waits for it in IndexedDB.
-	const savNamStr = savStaObj.conditionals.find( ( curConObj ) => /onerror/i.test( curConObj.name ) )!.name;                                                               // What: Saved Name String. Why: The tidied name is what the row shows. How: This reads it from the saved state. // What: Non-Null Note. Why: The wait above only resolves once a conditional matches. How: The ! tells TypeScript the find succeeded.
+	const savNamStr = await savNamFun( curPagObj, ( staAppObj ) => staAppObj.conditionals.map( ( curConObj ) => curConObj.name ), 'conditional added' ); // What: Saved Name String. Why: The tidied name is what the row shows. How: This reads it from the saved state. // What: Non-Null Note. Why: The wait above only resolves once a conditional matches. How: The ! tells TypeScript the find succeeded.
 
 	// #endregion Conditional Add
 
@@ -341,8 +384,7 @@ test( 'a group name typed as markup in the Today header shows as text', async ( 
 	await curPagObj.locator( '[data-element-name-hook~="groNamInp"]' ).press( 'Enter' ); // What: Rename Commit Call. Why: Enter commits the rename. How: This presses it.
 
 
-	const savStaObj = await waiStaFun( curPagObj, ( staAppObj ) => staAppObj.pickers.some( ( curPicObj ) => /onerror/i.test( curPicObj.group ) ), 'group renamed' ); // What: Saved State Object. Why: The name is checked once saved, in whatever form the app tidies it to. How: This waits for it in IndexedDB.
-	const savNamStr = savStaObj.pickers.find( ( curPicObj ) => /onerror/i.test( curPicObj.group ) )!.group;                                                          // What: Saved Name String. Why: The tidied name is what the header shows. How: This reads it from the saved state. // What: Non-Null Note. Why: The wait above only resolves once a picker matches. How: The ! tells TypeScript the find succeeded.
+	const savNamStr = await savNamFun( curPagObj, ( staAppObj ) => staAppObj.pickers.map( ( curPicObj ) => curPicObj.group ), 'group renamed' ); // What: Saved Name String. Why: The tidied name is what the header shows. How: This reads it from the saved state. // What: Non-Null Note. Why: The wait above only resolves once a picker matches. How: The ! tells TypeScript the find succeeded.
 
 
 	await texCheFun( curPagObj, savNamStr ); // What: Text Check Call. Why: The saved name shows again in the group's header. How: This checks it shows as text and ran nothing.
@@ -369,8 +411,7 @@ test( 'a group name typed as markup in the picker controls shows as text', async
 	await carSecLoc.locator( '[data-element-name-hook~="picFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Save' } ).click(); // What: Save Click Call. Why: "Save" commits the draft. How: This clicks it.
 
 
-	const savStaObj = await waiStaFun( curPagObj, ( staAppObj ) => staAppObj.pickers.some( ( curPicObj ) => /onerror/i.test( curPicObj.group ) ), 'group saved' ); // What: Saved State Object. Why: The name is checked once saved, in whatever form the app tidies it to. How: This waits for it in IndexedDB.
-	const savNamStr = savStaObj.pickers.find( ( curPicObj ) => /onerror/i.test( curPicObj.group ) )!.group;                                                        // What: Saved Name String. Why: The tidied name is what the card shows. How: This reads it from the saved state. // What: Non-Null Note. Why: The wait above only resolves once a picker matches. How: The ! tells TypeScript the find succeeded.
+	const savNamStr = await savNamFun( curPagObj, ( staAppObj ) => staAppObj.pickers.map( ( curPicObj ) => curPicObj.group ), 'group saved' ); // What: Saved Name String. Why: The tidied name is what the card shows. How: This reads it from the saved state. // What: Non-Null Note. Why: The wait above only resolves once a picker matches. How: The ! tells TypeScript the find succeeded.
 
 
 	await texCheFun( curPagObj, savNamStr ); // What: Text Check Call. Why: The saved name shows again on the card and its group rail. How: This checks it shows as text and ran nothing.
@@ -389,8 +430,7 @@ test( 'a new group name typed as markup in the picker form shows as text', async
 	await crePicFun( curPagObj, 'Markup Group Picker', [ 'Markup Item A', 'Markup Item B' ], INJ_PAY_STR ); // What: Picker Create Call. Why: The payload is typed where a new group's name goes, and the picker saves in that group. How: This fills the form with the payload as a new group, adds two items, and creates the picker.
 
 
-	const savStaObj = await waiStaFun( curPagObj, ( staAppObj ) => staAppObj.pickers.some( ( curPicObj ) => /onerror/i.test( curPicObj.group ) ), 'picker created' ); // What: Saved State Object. Why: The name is checked once saved, in whatever form the app tidies it to. How: This waits for it in IndexedDB.
-	const savNamStr = savStaObj.pickers.find( ( curPicObj ) => /onerror/i.test( curPicObj.group ) )!.group;                                                           // What: Saved Name String. Why: The tidied name is what the group rail shows. How: This reads it from the saved state. // What: Non-Null Note. Why: The wait above only resolves once a picker matches. How: The ! tells TypeScript the find succeeded.
+	const savNamStr = await savNamFun( curPagObj, ( staAppObj ) => staAppObj.pickers.map( ( curPicObj ) => curPicObj.group ), 'picker created' ); // What: Saved Name String. Why: The tidied name is what the group rail shows. How: This reads it from the saved state. // What: Non-Null Note. Why: The wait above only resolves once a picker matches. How: The ! tells TypeScript the find succeeded.
 
 
 	await texCheFun( curPagObj, savNamStr, curPagObj.getByRole( 'tab', { name : `${ savNamStr } 1` } ) ); // What: Text Check Call. Why: The saved name shows again in the Pickers tab's group rail, beside its picker count. How: This checks the group's tab reads the name and its count of one, and the name ran nothing.
@@ -413,8 +453,7 @@ test( 'an item name typed as markup on the Pickers item card shows as text', asy
 	await curPagObj.locator( '[data-element-name-hook~="iteSavBut"]' ).first().click(); // What: Save Click Call. Why: "Save" commits the draft. How: This clicks it.
 
 
-	const savStaObj = await waiStaFun( curPagObj, ( staAppObj ) => staAppObj.items.some( ( curIteObj ) => /onerror/i.test( curIteObj.name ) ), 'item renamed' ); // What: Saved State Object. Why: The name is checked once saved, in whatever form the app tidies it to. How: This waits for it in IndexedDB.
-	const savNamStr = savStaObj.items.find( ( curIteObj ) => /onerror/i.test( curIteObj.name ) )!.name;                                                          // What: Saved Name String. Why: The tidied name is what the pool shows. How: This reads it from the saved state. // What: Non-Null Note. Why: The wait above only resolves once an item matches. How: The ! tells TypeScript the find succeeded.
+	const savNamStr = await savNamFun( curPagObj, ( staAppObj ) => staAppObj.items.map( ( curIteObj ) => curIteObj.name ), 'item renamed' ); // What: Saved Name String. Why: The tidied name is what the pool shows. How: This reads it from the saved state. // What: Non-Null Note. Why: The wait above only resolves once an item matches. How: The ! tells TypeScript the find succeeded.
 
 
 	await texCheFun( curPagObj, savNamStr ); // What: Text Check Call. Why: The saved name shows again in the pool. How: This checks it shows as text and ran nothing.
@@ -437,8 +476,7 @@ test( 'an item name typed as markup on the Today entry card shows as text', asyn
 	await curPagObj.locator( '[data-element-name-hook~="iteSavBut"]' ).first().click(); // What: Save Click Call. Why: "Save" commits the draft. How: This clicks it.
 
 
-	const savStaObj = await waiStaFun( curPagObj, ( staAppObj ) => staAppObj.items.some( ( curIteObj ) => /onerror/i.test( curIteObj.name ) ), 'item renamed' ); // What: Saved State Object. Why: The name is checked once saved, in whatever form the app tidies it to. How: This waits for it in IndexedDB.
-	const savNamStr = savStaObj.items.find( ( curIteObj ) => /onerror/i.test( curIteObj.name ) )!.name;                                                          // What: Saved Name String. Why: The tidied name is what the card shows. How: This reads it from the saved state. // What: Non-Null Note. Why: The wait above only resolves once an item matches. How: The ! tells TypeScript the find succeeded.
+	const savNamStr = await savNamFun( curPagObj, ( staAppObj ) => staAppObj.items.map( ( curIteObj ) => curIteObj.name ), 'item renamed' ); // What: Saved Name String. Why: The tidied name is what the card shows. How: This reads it from the saved state. // What: Non-Null Note. Why: The wait above only resolves once an item matches. How: The ! tells TypeScript the find succeeded.
 
 
 	await texCheFun( curPagObj, savNamStr ); // What: Text Check Call. Why: The saved name shows again on the card. How: This checks it shows as text and ran nothing.
