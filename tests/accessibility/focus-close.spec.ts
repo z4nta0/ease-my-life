@@ -10,10 +10,10 @@ import { expect      } from '@playwright/test';     // What: Expect. Why: Each c
 import { HOL_NAM_STR } from '../support/app.ts';    // What: Holiday Name String. Why: Focus returns to the add form's name field. How: This selects it.
 import { neiRemFun   } from '../support/app.ts';    // What: Neighbor Reminder Function. Why: A removed reminder's focus lands on a neighboring check button. How: This finds the removed card and its neighbor's label.
 import { opeCarFun   } from '../support/app.ts';    // What: Open Card Function. Why: A closed Data card hides the controls each check needs. How: This opens the card's header when it reads closed.
+import { opeCasFun   } from '../support/app.ts';    // What: Open Card-Section Function. Why: A card and one of its sections open together. How: This opens the card, then the section.
 import { opeFixFun   } from '../support/app.ts';    // What: Open Fixture Function. Why: Each tab needs the app loaded with data. How: This loads the backup and opens the app.
 import { opeImpFun   } from '../support/states.ts'; // What: Open Import Function. Why: The import checks need the confirm row open and settled. How: This exports the backup, chooses it on the import row, and waits for the confirm button to hold focus.
 import { opeResFun   } from '../support/states.ts'; // What: Open Reset Function. Why: The reset check needs the confirm pair open. How: This presses "Reset" and waits for the pair's "Cancel".
-import { opeSecFun   } from '../support/app.ts';    // What: Open Section Function. Why: A closed section hides what a check needs. How: This opens the card's section by its label when it reads closed.
 import { opeStaFun   } from '../support/states.ts'; // What: Open State Function. Why: The tutorial cards only show on an empty install, which a state opens. How: This opens the checklist state.
 import { selTabFun   } from '../support/app.ts';    // What: Select Tab Function. Why: Each control lives on its own tab. How: This switches to it.
 import { subHolFun   } from '../support/app.ts';    // What: Submit Holiday Function. Why: The removal check needs a custom holiday added through the real form. How: This fills the form and presses "Add".
@@ -50,9 +50,7 @@ test( 'a Data tab picker delete confirm hands focus to "Cancel" and back to "Del
 
 	const picLoc = curPagObj.locator( '[data-element-name-hook~="datCatSec"]' ).first(); // What: Picker Locator. Why: Every step works inside one picker's own card. How: This finds the first card.
 
-	await opeCarFun( picLoc ); // What: Card Open Call. Why: The card's disclosures sit inside it once it's open. How: This opens it when closed.
-
-	await opeSecFun( picLoc, 'Controls' ); // What: Controls Open Call. Why: The footer lives inside Controls. How: This opens its toggle when closed.
+	await opeCasFun( picLoc, 'Controls' ); // What: Card Section Open Call. Why: A closed card and section hide the rows a step needs. How: This opens the card when closed, then the named section when closed.
 
 
 	const delButLoc = picLoc.locator( '[data-element-name-hook~="picFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Delete' } ); // What: Delete Locator. Why: The footer's "Delete" is where focus should return. How: This finds the button.
@@ -216,9 +214,7 @@ test( 'deleting a Data tab picker announces it and focuses the next card', async
 	const posIndNum = ( await allCarLoc.evaluateAll( ( eleArr ) => eleArr.map( ( eleCur ) => eleCur.hasAttribute( 'data-picker-row-identifier' ) ) ) ).indexOf( true ); // What: Position Index Number. Why: Once the first picker card is gone, the card that follows it takes its place in the list. How: This reads the list position of the first picker card.
 
 
-	await opeCarFun( carLoc.first() ); // What: Card Open Call. Why: The card's disclosures sit inside it once it's open. How: This opens it when closed.
-
-	await opeSecFun( carLoc.first(), 'Controls' ); // What: Controls Open Call. Why: The footer lives inside Controls. How: This opens its toggle when closed.
+	await opeCasFun( carLoc.first(), 'Controls' ); // What: Card Section Open Call. Why: A closed card and section hide the rows a step needs. How: This opens the card when closed, then the named section when closed.
 
 
 	const delButLoc = carLoc.first().locator( '[data-element-name-hook~="picFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Delete' } ); // What: Delete Locator. Why: The footer's "Delete" opens the confirm, whose own "Delete" removes the picker. How: This finds the button by its name.
@@ -278,10 +274,7 @@ test( 'cancelling a new Data tab item hands focus back to "Add to"', async ( { p
 
 	const picLoc = curPagObj.locator( '[data-element-name-hook~="datCatSec"][data-picker-row-identifier]' ).first(); // What: Picker Locator. Why: Every step works inside one picker's own card. How: This finds the first picker card.
 
-	await opeCarFun( picLoc ); // What: Card Open Call. Why: The card's disclosures sit inside it once it's open. How: This opens it when closed.
-
-
-	await opeSecFun( picLoc, 'Items' ); // What: Items Open Call. Why: A closed section hides its add button. How: This opens Items when it reads closed.
+	await opeCasFun( picLoc, 'Items' ); // What: Card Section Open Call. Why: A closed card and section hide the rows a step needs. How: This opens the card when closed, then the named section when closed.
 
 
 
@@ -344,10 +337,7 @@ test( 'deleting a Data tab item announces it and focuses the next row', async ( 
 
 	const picLoc = curPagObj.locator( '[data-element-name-hook~="datCatSec"][data-picker-row-identifier]' ).first(); // What: Picker Locator. Why: Every step works inside one picker's own card. How: This finds the first picker card.
 
-	await opeCarFun( picLoc ); // What: Card Open Call. Why: The card's disclosures sit inside it once it's open. How: This opens it when closed.
-
-
-	await opeSecFun( picLoc, 'Items' ); // What: Items Open Call. Why: A closed section hides its rows. How: This opens Items when it reads closed.
+	await opeCasFun( picLoc, 'Items' ); // What: Card Section Open Call. Why: A closed card and section hide the rows a step needs. How: This opens the card when closed, then the named section when closed.
 
 
 
@@ -382,9 +372,7 @@ test( 'a Data tab item editor delete confirm hands focus to "Cancel" and back to
 
 	const picLoc = curPagObj.locator( '[data-element-name-hook~="datCatSec"][data-picker-row-identifier]' ).first(); // What: Picker Locator. Why: Every step works inside one picker's own card. How: This finds the first picker card.
 
-	await opeCarFun( picLoc ); // What: Card Open Call. Why: The card's disclosures sit inside it once it's open. How: This opens it when closed.
-
-	await opeSecFun( picLoc, 'Items' ); // What: Items Open Call. Why: A closed section hides its rows. How: This opens Items when it reads closed.
+	await opeCasFun( picLoc, 'Items' ); // What: Card Section Open Call. Why: A closed card and section hide the rows a step needs. How: This opens the card when closed, then the named section when closed.
 
 	await picLoc.locator( '[data-element-name-hook~="lisRowBut"]' ).first().click(); // What: Row Open Call. Why: The editor holds the footer. How: This opens the first item's row.
 

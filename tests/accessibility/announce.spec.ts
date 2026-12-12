@@ -10,11 +10,11 @@ import { crePicFun   } from '../support/app.ts';    // What: Create Picker Funct
 import { expect      } from '@playwright/test';     // What: Expect. Why: Each check passes only when the result is announced and focus lands where it should. How: This asserts on what each check reads.
 import { HOL_NAM_STR } from '../support/app.ts';    // What: Holiday Name String. Why: Focus returns to the add form's name field. How: This selects it.
 import { opeCarFun   } from '../support/app.ts';    // What: Open Card Function. Why: A closed Data card hides the rows each result needs. How: This opens the card's header when it reads closed.
+import { opeCasFun   } from '../support/app.ts';    // What: Open Card-Section Function. Why: A card and one of its sections open together. How: This opens the card, then the section.
 import { opeDisFun   } from '../support/app.ts';    // What: Open Disclosure Function. Why: A closed Data section hides the rows each result needs. How: This presses the button when it reads closed.
 import { opeFixFun   } from '../support/app.ts';    // What: Open Fixture Function. Why: The Settings tab needs the app loaded with data. How: This loads the backup and opens the app.
 import { opeImpFun   } from '../support/states.ts'; // What: Open Import Function. Why: The import results need the confirm row open and settled. How: This exports the backup, chooses it on the import row, and waits for the confirm button to hold focus.
 import { opeResFun   } from '../support/states.ts'; // What: Open Reset Function. Why: The reset result needs the confirm pair open and settled. How: This presses the reset row's "Reset" and waits for the pair.
-import { opeSecFun   } from '../support/app.ts';    // What: Open Section Function. Why: A closed section hides what a check needs. How: This opens the card's section by its label when it reads closed.
 import { opeSupFun   } from '../support/states.ts'; // What: Open Support Function. Why: The form opens from its Settings row. How: This presses "Contact Support".
 import { REM_CAR_STR } from '../support/today.ts';  // What: Reminder Card String. Why: The skip works on a real reminder card. How: This selects it, leaving out tutorials.
 import { selTabFun   } from '../support/app.ts';    // What: Select Tab Function. Why: Each form lives on its own tab. How: This switches to it.
@@ -338,11 +338,7 @@ test( 'a deleted Data tab reminder is announced through the shared live region',
 	const remSecLoc = curPagObj.locator( '[data-element-name-hook~="remCatSec"]' ); // What: Reminder Section Locator. Why: Every step works inside the Reminders card. How: This finds it.
 
 
-	await opeCarFun( remSecLoc ); // What: Card Open Call. Why: A closed card hides its rows. How: This opens it when closed.
-
-
-
-	await opeSecFun( remSecLoc, 'Items' ); // What: Items Open Call. Why: A closed section hides its rows. How: This opens Items when it reads closed.
+	await opeCasFun( remSecLoc, 'Items' ); // What: Card Section Open Call. Why: A closed card and section hide the rows a step needs. How: This opens the card when closed, then the named section when closed.
 
 
 
@@ -370,11 +366,7 @@ test( 'a saved Data tab reminder is announced through the shared live region', a
 	const remSecLoc = curPagObj.locator( '[data-element-name-hook~="remCatSec"]' ); // What: Reminder Section Locator. Why: Every step works inside the Reminders card. How: This finds it.
 
 
-	await opeCarFun( remSecLoc ); // What: Card Open Call. Why: A closed card hides its rows. How: This opens it when closed.
-
-
-
-	await opeSecFun( remSecLoc, 'Items' ); // What: Items Open Call. Why: A closed section hides its rows. How: This opens Items when it reads closed.
+	await opeCasFun( remSecLoc, 'Items' ); // What: Card Section Open Call. Why: A closed card and section hide the rows a step needs. How: This opens the card when closed, then the named section when closed.
 
 
 
@@ -447,10 +439,7 @@ test( 'a saved Data tab item is announced through the shared live region', async
 	const picLoc = curPagObj.locator( '[data-element-name-hook~="datCatSec"][data-picker-row-identifier]' ).first(); // What: Picker Locator. Why: Every step works inside one picker's own card. How: This finds the first picker card.
 
 
-	await opeCarFun( picLoc ); // What: Card Open Call. Why: The card's disclosures sit inside it once it's open. How: This opens it when closed.
-
-
-	await opeSecFun( picLoc, 'Items' ); // What: Items Open Call. Why: A closed section hides its rows. How: This opens Items when it reads closed.
+	await opeCasFun( picLoc, 'Items' ); // What: Card Section Open Call. Why: A closed card and section hide the rows a step needs. How: This opens the card when closed, then the named section when closed.
 
 
 
@@ -475,10 +464,7 @@ test( 'a deleted Data tab item is announced through the shared live region', asy
 	const picLoc = curPagObj.locator( '[data-element-name-hook~="datCatSec"][data-picker-row-identifier]' ).first(); // What: Picker Locator. Why: Every step works inside one picker's own card. How: This finds the first picker card.
 
 
-	await opeCarFun( picLoc ); // What: Card Open Call. Why: The card's disclosures sit inside it once it's open. How: This opens it when closed.
-
-
-	await opeSecFun( picLoc, 'Items' ); // What: Items Open Call. Why: A closed section hides its rows. How: This opens Items when it reads closed.
+	await opeCasFun( picLoc, 'Items' ); // What: Card Section Open Call. Why: A closed card and section hide the rows a step needs. How: This opens the card when closed, then the named section when closed.
 
 
 
@@ -536,11 +522,7 @@ test( 'a saved Data tab reminders Controls matrix is announced through the share
 	const remSecLoc = curPagObj.locator( '[data-element-name-hook~="remCatSec"]' ); // What: Reminder Section Locator. Why: Every step works inside the Reminders card. How: This finds it.
 
 
-	await opeCarFun( remSecLoc ); // What: Card Open Call. Why: A closed card hides its Controls. How: This opens it when closed.
-
-
-
-	await opeSecFun( remSecLoc, 'Controls' ); // What: Controls Open Call. Why: A closed section hides the matrix. How: This opens Controls when it reads closed.
+	await opeCasFun( remSecLoc, 'Controls' ); // What: Card Section Open Call. Why: A closed card and section hide the rows a step needs. How: This opens the card when closed, then the named section when closed.
 
 
 

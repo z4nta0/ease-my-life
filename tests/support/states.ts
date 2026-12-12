@@ -7,9 +7,9 @@ import { aniEndFun   } from './accessibility.ts'; // What: Animation End Functio
 import { FIX_DAY_STR } from './app.ts';           // What: Fixture Day String. Why: A fresh install still opens on the suites' fixed day. How: This is that Chicago date.
 import { insClcFun   } from './clock.ts';         // What: Install Clock Function. Why: A fresh install still opens on the suites' fixed day. How: This installs the fake clock.
 import { opeCarFun   } from './app.ts';           // What: Open Card Function. Why: A closed Data card hides what a state opens. How: This opens the card's header when it reads closed.
+import { opeCasFun   } from './app.ts';           // What: Open Card-Section Function. Why: A card and one of its sections open together. How: This opens the card, then the section.
 import { opeDisFun   } from './app.ts';           // What: Open Disclosure Function. Why: A closed Data section hides what a state opens. How: This presses the button when it reads closed.
 import { opeFixFun   } from './app.ts';           // What: Open Fixture Function. Why: Most states run on real data. How: This loads the backup on its fixed day.
-import { opeSecFun   } from './app.ts';           // What: Open Section Function. Why: A closed section hides what a check needs. How: This opens the card's section by its label when it reads closed.
 import { selTabFun   } from './app.ts';           // What: Select Tab Function. Why: Each state opens one tab. How: This switches to it through the navigation.
 import { senFilFun   } from './app.ts';           // What: Send Filled Function. Why: The support form's result states need a send with the server's answer faked. How: This fills the open form, fakes the answer, and presses "Send".
 
@@ -771,11 +771,7 @@ async function opeRemFun ( curPagObj : Page ) : Promise< void > {
 	const catSecLoc = curPagObj.locator( '[data-element-name-hook~="remCatSec"]' ); // What: Section Locator. Why: Every step works inside this one section's card. How: This finds it.
 
 
-	await opeCarFun( catSecLoc ); // What: Card Open Call. Why: A closed card hides its add button. How: This opens it when closed.
-
-
-
-	await opeSecFun( catSecLoc, 'Items' ); // What: Items Open Call. Why: A closed section hides its add button. How: This opens Items when it reads closed.
+	await opeCasFun( catSecLoc, 'Items' ); // What: Card Section Open Call. Why: A closed card and section hide the rows a step needs. How: This opens the card when closed, then the named section when closed.
 
 
 

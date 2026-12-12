@@ -516,6 +516,44 @@ const opeSecFun = async ( carLoc : Locator, labTexStr : string ) : Promise< void
 
 
 
+// #region opeCasFun
+
+/**
+ * opeCasFun = Open Card-Section Function
+ *
+ * @summary
+ * Opens a Data card and then one named section inside it, each only when it
+ * reads closed, so the rows of that section can be reached.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param carLoc    - Card Locator: The card to open.
+ * @param labTexStr - Label Text String: The text of the section's toggle, such
+ *                    as "Items".
+ *
+ * @returns A promise that settles once the section is open, with no value.
+ *
+ * @example
+ * ```ts
+ * await opeCasFun(carLoc, 'Items') // => Promise<void>
+ * ```
+ *
+*/
+
+const opeCasFun = async ( carLoc : Locator, labTexStr : string ) : Promise< void > => { // What: Open Card-Section Function. Why: Most steps need a card and one of its sections open together. How: This opens the card, then the section.
+
+
+	await opeCarFun( carLoc ); // What: Card Open Call. Why: A closed card hides its sections. How: This opens it when closed.
+
+	await opeSecFun( carLoc, labTexStr ); // What: Section Open Call. Why: A closed section hides its rows. How: This opens it when closed.
+
+
+};
+
+// #endregion opeCasFun
+
+
+
 // #region picCarFun
 
 /**
@@ -728,7 +766,7 @@ const subHolFun = async ( curPagObj : Page, holNamStr : string, holDatStr : stri
 
 // #region Exports
 
-export { addIteFun, addRemFun, conDelFun, crePicFun, FIX_DAY_STR, HOL_NAM_STR, neiRemFun, opeCarFun, opeDayFun, opeDisFun, opeFixFun, opePicFun, opeSecFun, picCarFun, SCA_WID_ARR, selTabFun, senFilFun, subHolFun, TIP_URL_STR }; // What: Named Exports. Why: Suites open days and Data cards, load the backup, switch tabs, and add reminders and holidays through these helpers, and read the tip placeholder. How: This exports the helpers and the tip placeholder by name.
+export { addIteFun, addRemFun, conDelFun, crePicFun, FIX_DAY_STR, HOL_NAM_STR, neiRemFun, opeCarFun, opeCasFun, opeDayFun, opeDisFun, opeFixFun, opePicFun, opeSecFun, picCarFun, SCA_WID_ARR, selTabFun, senFilFun, subHolFun, TIP_URL_STR }; // What: Named Exports. Why: Suites open days and Data cards, load the backup, switch tabs, and add reminders and holidays through these helpers, and read the tip placeholder. How: This exports the helpers and the tip placeholder by name.
 
 // #endregion Exports
 
