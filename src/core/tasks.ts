@@ -655,6 +655,35 @@ function isaStaFun ( tasRcdObj : TasRcdTyp, cheDatObj : Date = new Date() ) : bo
 
 // #endregion isaStaFun
 
+
+
+// #region tasKinFun
+
+/**
+ * tasKinFun = Task Kind Function
+ *
+ * @summary
+ * The kind label the reminder logs record for a task, 'recurring' for any
+ * repeat kind other than 'once' and 'once' for a one-time task, which the
+ * Stats tab tallies separately.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param tasRcdObj - Task Record Object: The task to label.
+ *
+ * @returns 'recurring' when the task recurs, else 'once'.
+ *
+ * @example
+ * ```ts
+ * tasKinFun(tasRcdObj) // => 'recurring'
+ * ```
+ *
+*/
+
+const tasKinFun = ( tasRcdObj : TasRcdTyp ) : 'once' | 'recurring' => isaReuFun( tasRcdObj ) ? 'recurring' : 'once'; // What: Task Kind Function. Why: The skip log and the completion log both record a task's kind the same way. How: This is 'recurring' when isaReuFun says the task recurs, else 'once'.
+
+// #endregion tasKinFun
+
 // #endregion Task State
 
 
@@ -1321,6 +1350,7 @@ const TAS_NAM_OBJ = { // What: Tasks Namespace Object. Why: Consumers import thi
 	norOptFun : norOptFun, // What: Normalize Options Function. Why: Callers need a fully-shaped options object by this exact name. How: This exports norOptFun under its own matching name.
 	optForFun : optForFun, // What: Options For Function. Why: Callers need a specific task's own governing options object by this exact name. How: This exports optForFun under its own matching name.
 	sumTasFun : sumTasFun, // What: Summary Task Function. Why: Callers need a task's own human-readable schedule summary by this exact name. How: This exports sumTasFun under its own matching name.
+	tasKinFun : tasKinFun, // What: Task Kind Function. Why: Callers need the kind label a reminder log records by this exact name. How: This exports tasKinFun under its own matching name.
 	todVisFun : todVisFun, // What: Today Visibility Function. Why: Callers need the full visible/cause/next advisory for a single task by this exact name. How: This exports todVisFun under its own matching name.
 	visTodFun : visTodFun  // What: Visible Today Function. Why: Callers need the actually-visible-on-Today task list by this exact name. How: This exports visTodFun under its own matching name.
 
