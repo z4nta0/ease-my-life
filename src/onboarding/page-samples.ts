@@ -6,6 +6,7 @@
 import { ONB_ASP_ARR } from '../state/onboarding-seed-data.ts'; // What: Onboarding All-Sample-Pickers Array. Why: This is every sample picker's own template, the full set the page tours seed and clear disposable copies of. How: This is iterated by clePicFun below.
 import { ONB_TAS_ARR } from '../state/onboarding-seed-data.ts'; // What: Onboarding Task Array. Why: The Data tour needs real reminders to point at, seeded/cleared as disposable copies the same way the sample pickers are. How: This is iterated by sedTasFun/cleTasFun below.
 import { sedSamFun   } from '../state/sample-copies.ts';        // What: Seed Samples Function. Why: The copy loop is shared with the other feature that seeds disposable sample pickers. How: This is called by sedPicFun below.
+import { weeDayFun   } from '../state/sample-copies.ts';        // What: Weekly Day Function. Why: A weekly sample reminder copy is pinned to today's weekday. How: This is spread into each copied reminder.
 
 
 import type { ActStoTyp } from '../state/store.ts';     // What: Action Store Type. Why: The seed and clear helpers change pickers and reminders through the store's actions. How: This types their actStoObj.
@@ -258,7 +259,7 @@ const sedTasFun = ( staAppObj : StaAppTyp, actStoObj : ActStoTyp ) : void => { /
 			name   : samTasObj.name,   // What: Name Field. Why: The disposable copy should display with the real sample's own name. How: This copies samTasObj's own name verbatim.
 			repeat : samTasObj.repeat, // What: Repeat Field. Why: The disposable copy must use the same repeat schedule as the real sample. How: This copies samTasObj's own repeat verbatim.
 
-			...( samTasObj.repeat === 'weekly' ? { daysOfWeek : [ new Date().getDay() ] } : {} ) // What: Days Of Week Spread. Why: Mirrors the real Welcome Tour's own seeding (see onboarding/welcome-tour.tsx's Generate step): the recurring sample's own daysOfWeek should read as "due today", not the base template's hardcoded Monday. How: This spreads today's own weekday in only when this sample recurs weekly.
+			...weeDayFun( samTasObj.repeat ) // What: Days Of Week Spread. Why: Mirrors the real Welcome Tour's own seeding (see onboarding/welcome-tour.tsx's Generate step): the recurring sample's own daysOfWeek should read as "due today", not the base template's hardcoded Monday. How: This spreads today's own weekday in only when this sample recurs weekly.
 
 
 		});

@@ -18,6 +18,7 @@ import { ONB_STI_ARR } from '../state/onboarding-seed-data.ts'; // What: Onboard
 import { ONB_TAS_ARR } from '../state/onboarding-seed-data.ts'; // What: Onboarding Task Array. Why: This is the sample-reminder pool seeded alongside the sample pickers. How: This is spread into actStoObj.addTasFun by sedTasFun, and its IDs are read where the samples are hidden, unhidden, or removed below.
 import { scrBehFun   } from '../utils/motion.ts';               // What: Scroll Behavior Function. Why: The Account section scroll here should jump instead of glide for a user who prefers reduced motion. How: This is called for that scroll's behavior in onRetUsrFun below.
 import { todTopFun   } from './tour-runner.tsx';                // What: Today Top Function. Why: Skipping the Welcome Tour should always land back on a pristine, top-scrolled Today, same as the guided tour's own "Skip" and "Done" paths. How: This is called from the intro modal's own onSkiTouFun handler below.
+import { weeDayFun   } from '../state/sample-copies.ts';        // What: Weekly Day Function. Why: A weekly sample reminder is pinned to today's weekday. How: This is spread into each seeded reminder.
 
 
 import type { ActStoTyp } from '../state/store.ts';     // What: Action Store Type. Why: The tour changes state through the store's actions. How: This types its actStoObj.
@@ -117,14 +118,11 @@ const sedTasFun = ( staAppObj : StaAppTyp, actStoObj : ActStoTyp, hidTasBoo : bo
 
 
 
-	const dowValNum = new Date().getDay(); // What: Day-Of-Week Value Number. Why: A weekly sample reminder needs a real day of the week to be scheduled on. How: This reads the current local day index (0-6) from a fresh Date.
-
-
 	ONB_TAS_ARR.forEach( ( curTasObj ) => actStoObj.addTasFun({ // What: Sample Task Add Call. Why: Every sample reminder is added as a real, editable task. How: This adds each ONB_TAS_ARR entry with the overrides below.
 
 
 		...curTasObj,                                                               // What: Task Spread. Why: Every one of the sample task's own fields is kept as authored. How: This spreads curTasObj's own fields first so the overrides below can still win.
-		...( curTasObj.repeat === 'weekly' ? { daysOfWeek : [ dowValNum ] } : {} ), // What: Weekly Override. Why: A weekly-repeat sample reminder should actually show up today, not on whatever day it happened to be authored for. How: This overrides daysOfWeek to [dowValNum] only when curTasObj.repeat is 'weekly'.
+		...weeDayFun( curTasObj.repeat ), // What: Weekly Override. Why: A weekly-repeat sample reminder should actually show up today, not on whatever day it happened to be authored for. How: This spreads daysOfWeek pinned to today's weekday only when curTasObj.repeat is weekly.
 		...( hidTasBoo ? { hidden : true } : {} )                                   // What: Hidden Override. Why: A path with no review moment for these to appear alongside must start them hidden. How: This overrides hidden to true only when hidTasBoo is true.
 
 

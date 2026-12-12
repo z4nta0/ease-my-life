@@ -19,7 +19,8 @@ import type { StaAppTyp } from '../core/data-model.ts'; // What: State App Type.
  * @summary
  * The copy loop shared by every feature that seeds disposable copies of the
  * onboarding sample pickers under an ID namespace of its own, such as the
- * page tours and help mode.
+ * page tours and help mode, and the day pin those features give a weekly
+ * sample reminder.
  *
  * Sections:
  *  - Helpers
@@ -94,13 +95,43 @@ const sedSamFun = ( staAppObj : StaAppTyp, actStoObj : ActStoTyp, copIdeFun : ( 
 
 // #endregion sedSamFun
 
+
+
+// #region weeDayFun
+
+/**
+ * weeDayFun = Weekly Day Function
+ *
+ * @summary
+ * The day pin a sample reminder gets so a weekly one is due today. A sample
+ * that repeats weekly gets a daysOfWeek list holding today's weekday, and any
+ * other repeat gets nothing, so the result can be spread into the reminder
+ * being added.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param repValStr - Repeat Value String: The sample reminder's repeat kind.
+ *
+ * @returns An object with daysOfWeek for a weekly repeat, or an empty object.
+ *
+ * @example
+ * ```ts
+ * weeDayFun('weekly') // => { daysOfWeek : [ 3 ] }
+ * ```
+ *
+*/
+
+const weeDayFun = ( repValStr : string | undefined ) : { daysOfWeek? : number[] } => repValStr === 'weekly' ? { daysOfWeek : [ new Date().getDay() ] } : {}; // What: Weekly Day Function. Why: A weekly sample reminder should show up today, not on whatever day it happened to be authored for. How: This pins daysOfWeek to the current local weekday for a weekly repeat, else returns an empty object.
+
+// #endregion weeDayFun
+
 // #endregion Helpers
 
 
 
 // #region Exports
 
-export { sedSamFun }; // What: Named Export. Why: The shared copy loop is used by features outside this file. How: This exports sedSamFun by name.
+export { sedSamFun, weeDayFun }; // What: Named Exports. Why: The shared copy loop and the weekly day pin are used by features outside this file. How: This exports sedSamFun and weeDayFun by name.
 
 // #endregion Exports
 
