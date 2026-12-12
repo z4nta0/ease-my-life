@@ -36,6 +36,70 @@ import { InfTipCom } from '../../ui/info-tip.tsx';  // What: Info Tip Component.
 
 // #region Components
 
+type CicProTyp = { chvSvgBoo? : boolean, claObj : Record< string, string >, opeBoo : boolean, sizSteStr? : string }; // What: Chevron-Disclosure-Component Props Type. Why: The rotating chevron span needs the caller's module classes and whether its row is open. How: This types ChvDisCom's props.
+
+// #region ChvDisCom
+
+/**
+ * ChvDisCom = Chevron Disclosure Component
+ *
+ * @summary
+ * Renders the rotating chevron a row header draws in its nested shape: a
+ * span that turns a quarter turn while its row is open, around the shared
+ * chevron icon.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param props.chvSvgBoo - Chevron SVG Boolean: Whether the icon takes the
+ *                          caller's chvDisSvg class, false by default.
+ * @param props.claObj    - Class Object: The caller's own module classes.
+ * @param props.opeBoo    - Open Boolean: Whether the span reads as open and
+ *                          points down.
+ * @param props.sizSteStr - Size Step String: The rhythm step the icon is
+ *                          drawn at, bas by default.
+ *
+ * @returns The rotating chevron span.
+ *
+ * @example
+ * ```tsx
+ * ChvDisCom({ chvSvgBoo, claObj, opeBoo, sizSteStr }) // => <ChvDisCom />
+ * ```
+ *
+*/
+
+function ChvDisCom ( { chvSvgBoo = false, claObj, opeBoo, sizSteStr = 'bas' } : CicProTyp ) : React.JSX.Element {
+
+
+	return (
+
+
+		<span
+			className={ claObj.chvDisSpa }
+
+			data-chevron-open-active={ opeBoo || undefined } // What: Chevron Open Active Attribute. Why: An open disclosure points its chevron down. How: This sets the presence-only attribute while opeBoo is true.
+		>{ /* What: Chevron Disclosure Span Element. Why: The disclosure's own open or closed state needs a visible directional indicator. How: This rotates via data-chevron-open-active and renders the shared chevron icon. */ }
+
+
+			<IcoSvgCom
+				className={ chvSvgBoo ? claObj.chvDisSvg : undefined } // What: Chevron Icon Class. Why: Only some callers' icons take the chevron icon class. How: This sets chvDisSvg while chvSvgBoo is true.
+
+				icoNamStr='chvEle'
+				sizSteStr={ sizSteStr } // What: Size Step. Why: The caller picks how large the chevron is drawn. How: This passes the rhythm step, bas unless the caller names another.
+			/>{ /* What: Icon SVG Component. Why: The chevron span needs its own recognizable directional glyph. How: This renders the 'chvEle' icon at the caller's rhythm step. */ }
+
+
+		</span>
+
+
+	);
+
+
+}
+
+// #endregion ChvDisCom
+
+
+
 type ChcProTyp = { butDisBoo? : boolean, children? : React.ReactNode, couOneNum : number, couTwoNum : number, namStr : string, onButFun : () => void, onHeaFun? : ( cliEveObj : React.MouseEvent< HTMLElement > ) => void, secOpeBoo : boolean }; // What: Category-Header-Component Props Type. Why: Each section's header names itself, counts its contents, toggles its section, and may hold more controls beside the toggle. How: This types CatHeaCom's props.
 
 // #region CatHeaCom
@@ -101,22 +165,12 @@ function CatHeaCom ( { butDisBoo, children, couOneNum, couTwoNum, namStr, onButF
 			>{ /* What: Category Header Button Element. Why: This is the actual clickable control for expanding and collapsing the section. How: This calls onButFun when pressed and is disabled while butDisBoo is true. Its data-element-name-hook is read by the tours and the test suites. */ }
 
 
-				<span
-					className={ cssModObj.chvDisSpa }
-
-					data-chevron-open-active={ secOpeBoo || undefined } // What: Chevron Open Active Attribute. Why: An open disclosure points its chevron down. How: This sets the presence-only attribute while secOpeBoo is true.
-				>{ /* What: Chevron Disclosure Span Element. Why: The section's own open and closed state needs a visible directional indicator. How: This rotates via data-chevron-open-active while secOpeBoo is true. */ }
-
-
-					<IcoSvgCom
-						className={ cssModObj.chvDisSvg }
-
-						icoNamStr='chvEle'
-						sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
-					/>{ /* What: Icon SVG Component. Why: A chevron glyph gives the section a recognizable, rotating open and closed affordance. How: This renders the 'chvEle' icon at the bas rhythm step. */ }
-
-
-				</span>
+				<ChvDisCom
+					chvSvgBoo={ true }
+					claObj={ cssModObj }
+					opeBoo={ secOpeBoo }
+					sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
+				/>{ /* What: Chevron Disclosure Component. Why: The section's own open and closed state needs a visible directional indicator. How: This renders the rotating chevron span with the chevron icon class, open while secOpeBoo is true. */ }
 
 
 
@@ -223,22 +277,12 @@ function CatTogCom ( { colValBoo, disValBoo, kicTexStr, onClick, ref, sumTexStr,
 			<span className={ cssModObj.togLabSpa }>{ /* What: Toggle Label Span Element. Why: The chevron and the kicker read together as one unit. How: This wraps both spans below. */ }
 
 
-				<span
-					className={ cssModObj.chvDisSpa }
-
-					data-chevron-open-active={ !colValBoo || undefined } // What: Chevron Open Active Attribute. Why: An open disclosure points its chevron down. How: This sets the presence-only attribute while colValBoo is false.
-				>{ /* What: Chevron Disclosure Span Element. Why: The chevron's own rotation communicates whether the disclosure is currently open. How: This rotates via data-chevron-open-active while colValBoo is false. */ }
-
-
-					<IcoSvgCom
-						className={ cssModObj.chvDisSvg }
-
-						icoNamStr='chvEle'
-						sizSteStr='m01' // Vertical Rhythm Base Minus 1 = 11px
-					/>{ /* What: Icon SVG Component. Why: A chevron glyph gives the disclosure a recognizable, rotating open/closed affordance. How: This renders the 'chvEle' icon at the m01 rhythm step. */ }
-
-
-				</span>
+				<ChvDisCom
+					chvSvgBoo={ true }
+					claObj={ cssModObj }
+					opeBoo={ !colValBoo }
+					sizSteStr='m01' // Vertical Rhythm Base Minus 1 = 11px
+				/>{ /* What: Chevron Disclosure Component. Why: The disclosure's own open state needs a visible directional indicator. How: This renders the rotating chevron span with the chevron icon class, open while colValBoo is false. */ }
 
 
 
@@ -261,64 +305,6 @@ function CatTogCom ( { colValBoo, disValBoo, kicTexStr, onClick, ref, sumTexStr,
 }
 
 // #endregion CatTogCom
-
-
-
-type CicProTyp = { claObj : Record< string, string >, opeBoo : boolean }; // What: Chevron-Disclosure-Component Props Type. Why: The rotating chevron span needs the caller's module classes and whether its row is open. How: This types ChvDisCom's props.
-
-// #region ChvDisCom
-
-/**
- * ChvDisCom = Chevron Disclosure Component
- *
- * @summary
- * Renders the rotating chevron a row header draws in its nested shape: a
- * span that turns a quarter turn while its row is open, around the shared
- * chevron icon.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param props.claObj - Class Object: The caller's own module classes.
- * @param props.opeBoo - Open Boolean: Whether the span reads as open and
- *                       points down.
- *
- * @returns The rotating chevron span.
- *
- * @example
- * ```tsx
- * ChvDisCom({ claObj, opeBoo }) // => <ChvDisCom />
- * ```
- *
-*/
-
-function ChvDisCom ( { claObj, opeBoo } : CicProTyp ) : React.JSX.Element {
-
-
-	return (
-
-
-		<span
-			className={ claObj.chvDisSpa }
-
-			data-chevron-open-active={ opeBoo || undefined } // What: Chevron Open Active Attribute. Why: An open disclosure points its chevron down. How: This sets the presence-only attribute while opeBoo is true.
-		>{ /* What: Chevron Disclosure Span Element. Why: The disclosure's own open or closed state needs a visible directional indicator. How: This rotates via data-chevron-open-active and renders the shared chevron icon. */ }
-
-
-			<IcoSvgCom
-				icoNamStr='chvEle'
-				sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
-			/>{ /* What: Icon SVG Component. Why: The chevron span needs its own recognizable directional glyph. How: This renders the 'chvEle' icon at a fixed size. */ }
-
-
-		</span>
-
-
-	);
-
-
-}
-
-// #endregion ChvDisCom
 
 
 
