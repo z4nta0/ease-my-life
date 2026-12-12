@@ -11,6 +11,7 @@ import { buiTs1Fun    } from './page-steps.tsx';                 // What: Build 
 import { canRenFun    } from './page-steps.tsx';                 // What: Cancel Rename Function. Why: A "Back" out of the rename step must discard whatever was typed. How: This is called from the tour's own "Back" handler.
 import { clePicFun    } from './page-samples.ts';                // What: Clear Picker Function. Why: A page tour's disposable picker copies must never linger past the tour. How: This is called when a tour closes.
 import { cleTasFun    } from './page-samples.ts';                // What: Clear Task Function. Why: A page tour's disposable reminder copies must never linger past the tour. How: This is called when a tour closes.
+import { ediCanFun    } from './page-steps.tsx';                 // What: Edit Cancel Function. Why: A tour that closes mid-Edit-Mode has to discard the group reordering. How: This is called once from the skip handler.
 import { emlTouObj    } from '../state/tour-bus.ts';             // What: Ease-My-Life Tour Object. Why: This publishes/reads bus nonces the Pickers-page onBacTouFun handler uses to reset or redo an in-flight picker-form animation. How: This is read via .get() and written via .set() inside PagTouCom's own onBacTouFun below.
 import { forNamFun    } from './page-steps.tsx';                 // What: Force Name Function. Why: A click racing an open rename input's delayed commit must not lose the tour's group name. How: This is called with the shared app actions object from the "Back" and "Skip" handlers, after a click may have blurred an open rename input.
 import { GuiTouCom    } from './tour-runner.tsx';                // What: Guided Tour Component. Why: This is the generic spotlight-tour engine that actually drives each page mini-tour once its own intro modal is accepted. How: This is rendered while touPhaStr is 'tour', passed this file's own per-page step array.
@@ -20,6 +21,7 @@ import { IntModCom    } from './intro-modal.tsx';                // What: Intro 
 import { NAV_TAR_OBJ  } from './targets.tsx';                    // What: Nav Target Object. Why: A page's own intro modal falls back to this shared nav-button catalog's copy. How: This is looked up by a page key inside PagTouCom.
 import { neeCopFun    } from './page-samples.ts';                // What: Needs Copies Function. Why: Only the Pickers and Data tours work on disposable copies. How: This is called with the page ID to decide whether to seed or clear them.
 import { ONB_EPT_ARR  } from '../state/onboarding-checklist.ts'; // What: Onboarding Explore-Page-Tours Array. Why: PagTouCom below needs this page tour's own ID/page/label manifest entry. How: This is searched by pagIdeStr inside PagTouCom below.
+import { renInpFun    } from './page-steps.tsx';                 // What: Rename Input Function. Why: The skip handler must know whether a rename input is open. How: This is called once from the skip handler.
 import { sedPicFun    } from './page-samples.ts';                // What: Seed Picker Function. Why: The Pickers and Data tours need real, disposable picker copies to demonstrate on. How: This is called when one of those tours opens.
 import { sedTasFun    } from './page-samples.ts';                // What: Seed Task Function. Why: The Data tour needs real, disposable reminder copies to demonstrate on. How: This is called when that tour opens.
 import { unhHisFun    } from '../state/sample-history.ts';       // What: Unhide History Function. Why: The Stats tour's own heatmap and breakdown need the real sample pickers and their history. How: This is called when the Stats tour starts.
@@ -475,14 +477,11 @@ function PagTouCom ( { actIdeStr, actStoObj, onCloTouFun, pagIdeStr, selTabFun, 
 			onSkiTouFun={ () => { // What: On Skip Tour Function. Why: "Skip" can fire mid-Edit-Mode too, so any open rename input and any active Edit Mode session both need reverting before this tour actually closes. How: This forces the real name back if a rename input is open, clicks the real "Cancel" control if Edit Mode is on, then calls cloTouFun.
 
 
-				if ( document.querySelector( '[data-element-name-hook~="pagTouSec"] [data-element-name-hook~="groNamInp"]' ) ) forNamFun( actStoObj ); // What: Open Rename Guard. Why: The same blur-races-the-click risk as a real "Done" click applies here too, clicking "Skip" is also a click on a different element than the input. How: This forces the real name back only when the rename input is actually still open.
+				if ( renInpFun() ) forNamFun( actStoObj ); // What: Open Rename Guard. Why: The same blur-races-the-click risk as a real "Done" click applies here too, clicking "Skip" is also a click on a different element than the input. How: This forces the real name back only when the rename input is actually still open.
 
 
 
-				const canButEle = document.querySelector< HTMLElement >( '[data-element-name-hook~="ediBanSpa"] [data-element-name-hook~="ediCanBut"]' ); // What: Cancel Button Element. Why: This reverts any group reordering, a harmless no-op if Edit Mode was never entered, since the banner/button won't exist. How: This looks it up fresh, since it only exists while Edit Mode is on.
-
-
-				if ( canButEle ) canButEle.click(); // What: Cancel Button Click. Why: This must only fire when the control actually exists. How: This clicks canButEle.
+				ediCanFun(); // What: Edit Cancel Call. Why: This reverts any group reordering, a harmless no-op if Edit Mode was never entered, since the banner and button won't exist. How: This clicks Edit Mode's own Cancel control through ediCanFun, which does nothing when it is absent.
 
 
 

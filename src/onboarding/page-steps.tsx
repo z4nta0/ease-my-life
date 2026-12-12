@@ -738,6 +738,35 @@ const buiTs1Fun = ( pagKeyStr : string, runSteFun? : () => void, priButStr : str
 
 
 
+// #region renInpFun
+
+/**
+ * renInpFun = Rename Input Function
+ *
+ * @summary
+ * Looks up the Page Tours group's real rename input, which exists only while
+ * its group name is being edited in Edit Mode. The lookup is fresh on every
+ * call, so a caller never holds an input React has already removed.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param void - This function takes no parameters.
+ *
+ * @returns The open rename input, or null when none is open.
+ *
+ * @example
+ * ```ts
+ * renInpFun() // => the rename input element, or null
+ * ```
+ *
+*/
+
+const renInpFun = () : HTMLInputElement | null => document.querySelector< HTMLInputElement >( '[data-element-name-hook~="pagTouSec"] [data-element-name-hook~="groNamInp"]' ); // What: Rename Input Function. Why: Several tour steps and guards need the same open rename input. How: This queries the Page Tours group's input by its hooks, giving null when it isn't mounted.
+
+// #endregion renInpFun
+
+
+
 // #region canRenFun
 
 /**
@@ -782,7 +811,7 @@ const buiTs1Fun = ( pagKeyStr : string, runSteFun? : () => void, priButStr : str
 const canRenFun = () : void => { // What: Cancel Rename Function. Why: A "Back" out of the rgiObj step must discard whatever was typed without exiting Edit Mode. How: This resets the real input's value to pgtNamStr, then blurs it a frame later so the blur's own commit reads as a no-op.
 
 
-	const renInpEle = document.querySelector< HTMLInputElement >( '[data-element-name-hook~="pagTouSec"] [data-element-name-hook~="groNamInp"]' ); // What: Rename Input Element. Why: This must only act on the real, currently-open rename input. How: This looks it up fresh, since it may not exist outside Edit Mode.
+	const renInpEle = renInpFun(); // What: Rename Input Element. Why: This must only act on the real, currently-open rename input. How: This looks it up fresh through renInpFun, since it may not exist outside Edit Mode.
 
 
 	if ( !renInpEle ) return; // What: Missing Input Guard. Why: A "Back" that lands here with the input already gone (never opened, or already closed) has nothing to reset. How: This returns early whenever renInpEle was not found.
@@ -800,6 +829,44 @@ const canRenFun = () : void => { // What: Cancel Rename Function. Why: A "Back" 
 };
 
 // #endregion canRenFun
+
+
+
+// #region ediCanFun
+
+/**
+ * ediCanFun = Edit Cancel Function
+ *
+ * @summary
+ * Clicks Edit Mode's own real "Cancel" control, which discards any group
+ * reordering and closes the rename input. The control exists only while Edit
+ * Mode is on, so this does nothing when it is off.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param void - This function takes no parameters.
+ *
+ * @returns This function does not return anything.
+ *
+ * @example
+ * ```ts
+ * ediCanFun() // => void
+ * ```
+ *
+*/
+
+const ediCanFun = () : void => { // What: Edit Cancel Function. Why: The Page Tours' "Done" and "Skip" paths both need Edit Mode's own Cancel clicked when it is there. How: This looks the control up fresh and clicks it only when it exists.
+
+
+	const canButEle = document.querySelector< HTMLElement >( '[data-element-name-hook~="ediBanSpa"] [data-element-name-hook~="ediCanBut"]' ); // What: Cancel Button Element. Why: This is the real control that discards any group reordering and closes the rename input. How: This looks it up fresh, since it only exists while Edit Mode is on.
+
+
+	if ( canButEle ) canButEle.click(); // What: Cancel Button Click. Why: This must only fire when the control actually exists. How: This clicks canButEle.
+
+
+};
+
+// #endregion ediCanFun
 
 
 
@@ -1359,7 +1426,7 @@ const buiTesFun = ( pagIdeStr : string, actStoObj : ActStoTyp ) : TouSteTyp[] =>
 				requestAnimationFrame( () => { // What: Deferred Focus Call. Why: The click's own re-render must have actually mounted the input before this can focus it. How: This runs a frame after the click above, well after React's own commit.
 
 
-					const renInpEle = document.querySelector< HTMLElement >( '[data-element-name-hook~="pagTouSec"] [data-element-name-hook~="groNamInp"]' ); // What: Rename Input Element. Why: This is the real input this step highlights and needs focused. How: This looks it up fresh, since it only exists once the rename button above has been clicked.
+					const renInpEle = renInpFun(); // What: Rename Input Element. Why: This is the real input this step highlights and needs focused. How: This looks it up fresh through renInpFun, since it only exists once the rename button above has been clicked.
 
 
 					if ( renInpEle ) renInpEle.focus( { preventScroll : true } ); // What: Rename Input Focus. Why: The rename input should hold keyboard focus once it mounts. How: This focuses renInpEle without scrolling the page.
@@ -1386,10 +1453,7 @@ const buiTesFun = ( pagIdeStr : string, actStoObj : ActStoTyp ) : TouSteTyp[] =>
 			runFun : () => { // What: Run Function. Why: Edit Mode's own real "Cancel" control alone isn't enough to discard an in-progress rename, since clicking this step's own "Done" button can itself race-commit a real rename first. How: This clicks the real "Cancel" control, then forces the real Page Tours name back afterward regardless of what the DOM did.
 
 
-				const canButEle = document.querySelector< HTMLElement >( '[data-element-name-hook~="ediBanSpa"] [data-element-name-hook~="ediCanBut"]' ); // What: Cancel Button Element. Why: This is the real control that discards any group reordering and closes the rename input. How: This looks it up fresh, since it only exists while Edit Mode is on. // Edit Mode's own real "Cancel" control discards any group reordering and closes the rename input, GroHeaCom force-closes ediOpeBoo the instant ediModBoo itself goes false. That's still not enough on its own, though: clicking this step's own "Done" button (a totally different element) blurs the currently-focused rename input first, as an intrinsic part of the click's own focus-change handling, which happens before React's onClick (and therefore this runFun) ever fires, and that blur's own cmtEdiFun genuinely renames the group for real if the user typed something. There's no way to intercept that ordering from here, so this doesn't try to, it just forces the real name back afterward directly, via the same action a real rename commit would have called. A harmless no-op if nothing was ever typed.
-
-
-				if ( canButEle ) canButEle.click(); // What: Cancel Button Click. Why: This must only fire when the control actually exists. How: This clicks canButEle.
+				ediCanFun(); // What: Edit Cancel Call. Why: Edit Mode's own real "Cancel" control is the one that discards any group reordering and closes the rename input. How: This clicks it through ediCanFun, which does nothing when Edit Mode is off. // Edit Mode's own real "Cancel" control discards any group reordering and closes the rename input, GroHeaCom force-closes ediOpeBoo the instant ediModBoo itself goes false. That's still not enough on its own, though: clicking this step's own "Done" button (a totally different element) blurs the currently-focused rename input first, as an intrinsic part of the click's own focus-change handling, which happens before React's onClick (and therefore this runFun) ever fires, and that blur's own cmtEdiFun genuinely renames the group for real if the user typed something. There's no way to intercept that ordering from here, so this doesn't try to, it just forces the real name back afterward directly, via the same action a real rename commit would have called. A harmless no-op if nothing was ever typed.
 
 
 
@@ -1415,7 +1479,7 @@ const buiTesFun = ( pagIdeStr : string, actStoObj : ActStoTyp ) : TouSteTyp[] =>
 
 // #region Exports
 
-export { buiTesFun, buiTs1Fun, canRenFun, forNamFun }; // What: Named Exports. Why: These are the step builders and rename guards the page tours use. How: This exports the 2 step builders and the 2 rename guards by name.
+export { buiTesFun, buiTs1Fun, canRenFun, ediCanFun, forNamFun, renInpFun }; // What: Named Exports. Why: These are the step builders, rename guards, and Edit Mode cancel the page tours use. How: This exports the 2 step builders, the rename input lookup, the rename guards, and the cancel by name.
 
 // #endregion Exports
 
