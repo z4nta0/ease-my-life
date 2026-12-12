@@ -88,6 +88,43 @@ const eveNthFun = ( intValNum : number, uniCouNum : number ) : boolean => intVal
 
 
 
+// #region monDayFun
+
+/**
+ * monDayFun = Month Day Function
+ *
+ * @summary
+ * The day of a month a monthly or yearly rule falls on: the month's nth
+ * weekday when the rule is in nth-weekday mode, else the rule's date clamped
+ * to the month's length, so a 31st lands on the last day of a shorter month.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param nthModBoo - Nth Mode Boolean: Whether the rule is in nth-weekday
+ *                    mode.
+ * @param yeaValNum - Year Value Number: The year of the month.
+ * @param monValNum - Month Value Number: The month, from 1 to 12.
+ * @param nthOrdNum - Nth Ordinal Number: Which occurrence of the weekday, in
+ *                    nth-weekday mode.
+ * @param nthWekNum - Nth Weekday Number: The weekday, in nth-weekday mode.
+ * @param dayValNum - Day Value Number: The date the rule names, clamped to the
+ *                    month's length outside nth-weekday mode.
+ *
+ * @returns The day of the month.
+ *
+ * @example
+ * ```ts
+ * monDayFun(false, 2026, 2, 1, 0, 31) // => 28
+ * ```
+ *
+*/
+
+const monDayFun = ( nthModBoo : boolean, yeaValNum : number, monValNum : number, nthOrdNum : number, nthWekNum : number, dayValNum : number ) : number => nthModBoo ? nthDayFun( yeaValNum, monValNum, nthOrdNum, nthWekNum ) : Math.min( dayValNum, dimValFun( yeaValNum, monValNum ) ); // What: Month Day Function. Why: Monthly and yearly rules share one way to find their day. How: This picks the nth weekday or the clamped date.
+
+// #endregion monDayFun
+
+
+
 // #region remDueFun
 
 /**
@@ -151,7 +188,7 @@ const remDueFun = ( tasRcdObj : TasRcdTyp, dayIsoStr : string ) : boolean => { /
 
 
 
-		return dayValNum === ( nthModBoo ? nthDayFun( yeaValNum, monValNum, tasRcdObj.nthOrdinal || 1, tasRcdObj.nthWeekday ?? 0 ) : Math.min( tasRcdObj.dayOfMonth || 1, dimValFun( yeaValNum, monValNum ) ) ); // What: Monthly Due Return. Why: A monthly reminder falls on its nth weekday or its clamped date. How: This compares the day with whichever rule applies.
+		return dayValNum === monDayFun( nthModBoo, yeaValNum, monValNum, tasRcdObj.nthOrdinal || 1, tasRcdObj.nthWeekday ?? 0, tasRcdObj.dayOfMonth || 1 ); // What: Monthly Due Return. Why: A monthly reminder falls on its nth weekday or its clamped date. How: This compares the day with whichever rule applies.
 
 
 	}
@@ -165,7 +202,7 @@ const remDueFun = ( tasRcdObj : TasRcdTyp, dayIsoStr : string ) : boolean => { /
 
 
 
-		return dayValNum === ( nthModBoo ? nthDayFun( yeaValNum, tasRcdObj.month, tasRcdObj.nthOrdinal || 1, tasRcdObj.nthWeekday ?? 0 ) : Math.min( tasRcdObj.day || 1, dimValFun( yeaValNum, tasRcdObj.month ) ) ); // What: Yearly Due Return. Why: A yearly reminder falls in its month on its nth weekday or its clamped date. How: This compares the day with whichever rule applies.
+		return dayValNum === monDayFun( nthModBoo, yeaValNum, tasRcdObj.month, tasRcdObj.nthOrdinal || 1, tasRcdObj.nthWeekday ?? 0, tasRcdObj.day || 1 ); // What: Yearly Due Return. Why: A yearly reminder falls in its month on its nth weekday or its clamped date. How: This compares the day with whichever rule applies.
 
 
 	}
@@ -265,15 +302,7 @@ const remVisFun = ( tasRcdObj : TasRcdTyp, staAppObj : StaAppTyp, dayIsoStr : st
  *
 */
 
-const tdmDayFun = ( picRcdObj : PicRcdTyp, yeaValNum : number, monValNum : number, fieNamStr : 'anchorDay' | 'anchorDom' ) : number => ( // What: Target-Day-Month Day Function. Why: Monthly and yearly anchors are a day number or an nth weekday. How: This resolves the anchor day for a given month.
-
-
-	picRcdObj.dateMode === 'nthWeekday'
-		? nthDayFun( yeaValNum, monValNum, picRcdObj.nthOrdinal ?? 1, picRcdObj.nthWeekday ?? 0 ) // What: Nth Weekday Branch. Why: Nth-weekday mode anchors on a weekday. How: This finds that month's nth weekday.
-		: Math.min( picRcdObj[ fieNamStr ] ?? 1, dimValFun( yeaValNum, monValNum ) )              // What: Date Branch. Why: A day past the month's end falls on its last day. How: This clamps the anchor day to the month.
-
-
-);
+const tdmDayFun = ( picRcdObj : PicRcdTyp, yeaValNum : number, monValNum : number, fieNamStr : 'anchorDay' | 'anchorDom' ) : number => monDayFun( picRcdObj.dateMode === 'nthWeekday', yeaValNum, monValNum, picRcdObj.nthOrdinal ?? 1, picRcdObj.nthWeekday ?? 0, picRcdObj[ fieNamStr ] ?? 1 ); // What: Target-Day-Month Day Function. Why: Monthly and yearly anchors are a day number or an nth weekday. How: This resolves the anchor day for a given month.
 
 // #endregion tdmDayFun
 
