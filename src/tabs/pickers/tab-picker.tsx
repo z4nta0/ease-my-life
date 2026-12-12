@@ -22,8 +22,7 @@ import { ONB_CHE_OBJ  } from '../../state/onboarding-checklist.ts'; // What: Onb
 import { PIC_HEL_ARR  } from '../../help/pickers-catalog.tsx';      // What: Picker Help Array. Why: Help mode needs this page's own list of highlighted elements and their explanations. How: This is passed straight through to HelOveCom.
 import { PicForCom    } from './picker-form.tsx';                   // What: Picker Form Component. Why: Creating a picker happens in the same slot a picker's view would occupy. How: This is rendered while the create form is open.
 import { PicVieCom    } from './picker-view.tsx';                   // What: Picker View Component. Why: The selected picker's run stage and pool list render below the picker rails. How: This is rendered for the active picker whenever the create form is closed.
-import { redMotFun    } from '../../utils/motion.ts';               // What: Reduced Motion Function. Why: The create form's close delay must be skipped for a user who prefers reduced motion. How: This is checked before the create form's scroll-then-close delay.
-import { scrMaiFun    } from './main-scroll.ts';                    // What: Scroll Main Function. Why: The create form's close and step paths scroll the app's main area back to its top. How: This is called with no arguments to scroll the main scroller to its top.
+import { scrFinFun    } from './main-scroll.ts';                    // What: Scroll Finish Function. Why: The create form's cancel and success paths scroll the app's main area back to its top before the form closes. How: This is called with the close step to scroll the main scroller to its top.
 import { SED_NAM_OBJ  } from '../../state/seed.ts';                 // What: Seed Namespace Object. Why: This is the canonical lookup of every picker mode's own label and hint text. How: This is read (MOD_DEF_OBJ) for each mode's label in the Type filter pills, their sort order, and each tab's mode line.
 import { sedPicFun    } from '../../help/sample-data.ts';           // What: Seed Pickers Function. Why: Help mode needs real pickers of every mode, plus a conditional-gated one, to point its tooltips at. How: This is called the moment help mode turns on.
 import { useEdgFadFun } from '../../ui/edge-fade.ts';               // What: Use Edge Fade Function. Why: Every scrolling rail row needs its fades wired and torn down with the component. How: This is called once, with the rail refs and the values that change what overflows.
@@ -505,13 +504,7 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 	const canCreFun = () => { // What: Cancel Create Function. Why: Backing out of the create form should scroll up first (while the tall form is still mounted, so there's real distance to glide), then swap back to the picker view. How: This scrolls to the top first and closes the form 240ms later, once the glide has had time to play.
 
 
-		if ( redMotFun() ) { setCreOpeBoo( false ); return; } // What: Reduced Motion Guard. Why: A user who prefers reduced motion shouldn't wait through a skipped scroll animation. How: This closes the form immediately and returns.
-
-
-
-		scrMaiFun(); // What: Scroll Up Call. Why: The tall form needs to still be mounted while this scroll actually plays, or there's nothing to glide past. How: This calls scrTopFun while creOpeBoo is still true.
-
-		setTimeout( () => setCreOpeBoo( false ), 240 ); // What: Delayed Close Call. Why: The form must not vanish until the scroll-up glide has had time to actually finish. How: This closes the form 240ms later.
+		scrFinFun( () => setCreOpeBoo( false ) ); // What: Scroll Finish Call. Why: Backing out should scroll up first while the tall form is still mounted, then close it. How: This passes the close step to scrFinFun, which scrolls and closes after the glide, or at once under reduced motion.
 
 
 	};
@@ -842,13 +835,7 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 
 
 
-								if ( redMotFun() ) { finAniFun(); return; } // What: Reduced Motion Guard. Why: A user who prefers reduced motion shouldn't wait through a skipped scroll animation. How: This finishes immediately and returns.
-
-
-
-								scrMaiFun(); // What: Scroll Up Call. Why: The tall form needs to still be mounted while this scroll actually plays, or there's nothing to glide past. How: This calls the shared scrTopFun while creOpeBoo is still true.
-
-								setTimeout( finAniFun, 240 ); // What: Delayed Finish Call. Why: The form must not vanish until the scroll-up glide has had time to actually finish. How: This calls finAniFun 240ms later.
+								scrFinFun( finAniFun ); // What: Scroll Finish Call. Why: A successful create should scroll up first while the tall form is still mounted, then finish. How: This passes finAniFun to scrFinFun, which scrolls and finishes after the glide, or at once under reduced motion.
 
 
 							} }
