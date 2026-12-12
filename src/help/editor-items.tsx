@@ -21,12 +21,49 @@ import type { HelIteTyp } from './catalog-item.ts'; // What: Help Item Type. Why
  * spreads an entry into its own item and adds its selector.
  *
  * Sections:
+ *  - Helpers
  *  - Constants
  *  - Exports
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
 */
+
+
+
+// #region Helpers
+
+// #region uniLabFun
+
+/**
+ * uniLabFun = Unit Label Function
+ *
+ * @summary
+ * Reads the cadence unit word (days, weeks, months, or years) a charge range
+ * row shows beside its numbers, straight off the rendered unit label, so a
+ * help tip names the unit the picker really uses. It looks in the item editor
+ * for the row marked by the given state attribute, and gives "days" when no
+ * such row is on screen.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param attNamStr - Attribute Name String: The presence-only state attribute
+ *                    that marks the ease row whose unit to read.
+ *
+ * @returns The row's unit label text, or "days" when none is found.
+ *
+ * @example
+ * ```ts
+ * uniLabFun('data-ease-down-active') // => 'weeks'
+ * ```
+ *
+*/
+
+const uniLabFun = ( attNamStr : string ) : string => document.querySelector( `[data-element-name-hook~="entEdiDiv"] [data-element-name-hook~="ediRowDiv"][${ attNamStr }] [data-element-name-hook~="easUniSpa"]` )?.textContent || 'days'; // What: Unit Label Function. Why: Both charge range tips need the real, currently-displayed unit label, not a hardcoded guess. How: This reads the matched row's unit control text, falling back to "days".
+
+// #endregion uniLabFun
+
+// #endregion Helpers
 
 
 
@@ -69,7 +106,7 @@ const EDI_HEL_OBJ : Record< string, Omit< HelIteTyp, 'selStr' > > = { // What: E
 		bodEle : () => { // bodEle is a function (see help/tooltip.tsx's HelTipCom) that reads the picker's own cadence unit word (days/weeks/months/years) straight off the already-rendered unit label (its easUniSpa hook) instead of hardcoding "days", which would be wrong for a non-daily cadence picker.
 
 
-			const uniWorStr = document.querySelector( '[data-element-name-hook~="entEdiDiv"] [data-element-name-hook~="ediRowDiv"][data-ease-down-active] [data-element-name-hook~="easUniSpa"]' )?.textContent || 'days'; // What: Unit Word String. Why: This item's own copy needs the real, currently-displayed unit label (e.g. "days"), not a hardcoded guess. How: This reads the matched row's own unit control text, falling back to 'days' if not found.
+			const uniWorStr = uniLabFun( 'data-ease-down-active' ); // What: Unit Word String. Why: This item's own copy needs the real, currently-displayed unit label (e.g. "days"), not a hardcoded guess. How: This reads the matched row's own unit control text through uniLabFun, falling back to 'days' if not found.
 
 
 
@@ -107,7 +144,7 @@ const EDI_HEL_OBJ : Record< string, Omit< HelIteTyp, 'selStr' > > = { // What: E
 		bodEle : () => { // bodEle is a function (see help/tooltip.tsx's HelTipCom) that reads the picker's own cadence unit word (days/weeks/months/years) straight off the already-rendered unit label (its easUniSpa hook) instead of hardcoding "days", which would be wrong for a non-daily cadence picker.
 
 
-			const uniWorStr = document.querySelector( '[data-element-name-hook~="entEdiDiv"] [data-element-name-hook~="ediRowDiv"][data-ease-up-active] [data-element-name-hook~="easUniSpa"]' )?.textContent || 'days'; // What: Unit Word String. Why: This item's own copy needs the real, currently-displayed unit label (e.g. "days"), not a hardcoded guess. How: This reads the matched row's own unit control text, falling back to 'days' if not found.
+			const uniWorStr = uniLabFun( 'data-ease-up-active' ); // What: Unit Word String. Why: This item's own copy needs the real, currently-displayed unit label (e.g. "days"), not a hardcoded guess. How: This reads the matched row's own unit control text through uniLabFun, falling back to 'days' if not found.
 
 
 
