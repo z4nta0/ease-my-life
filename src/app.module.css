@@ -152,23 +152,25 @@
 
 
 }
-.appTabNav--exiting.appTabNav--side { /* What: App Tab Nav Exiting Side. Why: The ghost side rail leaves the layout so the real bar can take its slot. How: This pins it to the left edge as an overlay. */
+.appTabNav--exiting.appTabNav--side { /* What: App Tab Nav Exiting Side. Why: The ghost side rail leaves the layout so the real bar can take its slot, and slides away toward its own edge. How: This pins it to the left edge as an overlay and plays the side exit. */
 
 
-	bottom   : 0;
-	left     : 0;
-	position : fixed;
-	top      : 0;
+	animation : appTabNavSideSlideOut var( --dur-ani-p03 ) var( --mot-acc-eas ) forwards; /* Duration Animation Base Plus 3 ~= 366.9ms, Motion Accelerate Easing = cubic-bezier( .4, 0, 1, 1 ) */
+	bottom    : 0;
+	left      : 0;
+	position  : fixed;
+	top       : 0;
 
 
 }
-.appTabNav--exiting.appTabNav--top { /* What: App Tab Nav Exiting Top. Why: The ghost top bar leaves the layout so the real bar can take its slot. How: This pins it to the top edge as an overlay. */
+.appTabNav--exiting.appTabNav--top { /* What: App Tab Nav Exiting Top. Why: The ghost top bar leaves the layout so the real bar can take its slot, and slides away toward its own edge. How: This pins it to the top edge as an overlay and plays the top exit. */
 
 
-	left     : 0;
-	position : fixed;
-	right    : 0;
-	top      : 0;
+	animation : appTabNavTopSlideOut var( --dur-ani-p03 ) var( --mot-acc-eas ) forwards; /* Duration Animation Base Plus 3 ~= 366.9ms, Motion Accelerate Easing = cubic-bezier( .4, 0, 1, 1 ) */
+	left      : 0;
+	position  : fixed;
+	right     : 0;
+	top       : 0;
 
 
 }
@@ -176,20 +178,6 @@
 
 
 	animation : appTabNavBottomSlideOut var( --dur-ani-p03 ) var( --mot-acc-eas ) forwards; /* Duration Animation Base Plus 3 ~= 366.9ms, Motion Accelerate Easing = cubic-bezier( .4, 0, 1, 1 ) */
-
-
-}
-.appTabNav--exiting.appTabNav--top { /* What: App Tab Nav Exiting Top. Why: The old top bar should slide away toward its own edge. How: This plays the top exit. */
-
-
-	animation : appTabNavTopSlideOut var( --dur-ani-p03 ) var( --mot-acc-eas ) forwards; /* Duration Animation Base Plus 3 ~= 366.9ms, Motion Accelerate Easing = cubic-bezier( .4, 0, 1, 1 ) */
-
-
-}
-.appTabNav--exiting.appTabNav--side { /* What: App Tab Nav Exiting Side. Why: The old side rail should slide away toward its own edge. How: This plays the side exit. */
-
-
-	animation : appTabNavSideSlideOut var( --dur-ani-p03 ) var( --mot-acc-eas ) forwards; /* Duration Animation Base Plus 3 ~= 366.9ms, Motion Accelerate Easing = cubic-bezier( .4, 0, 1, 1 ) */
 
 
 }
