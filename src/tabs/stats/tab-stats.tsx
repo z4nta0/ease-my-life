@@ -607,7 +607,7 @@ function BreBarCom ( { 'data-element-name-hook' : hooNamStr, empMesStr, kicTexSt
 
 
 
-type HccProTyp = { claStr : string, hooStr : string, labStr : string, numEle : React.ReactNode }; // What: Headline-Card-Component Props Type. Why: Each headline card names its own class, hook, caption, and number. How: This types HeaCarCom's props.
+type HccProTyp = { claStr : string, hooStr : string, icoEle? : React.ReactNode, isaPicBoo? : boolean, labStr : string, numEle : React.ReactNode }; // What: Headline-Card-Component Props Type. Why: Each headline card names its own class, hook, caption, and number, and a pick card may add a picker-scope flag and an icon. How: This types HeaCarCom's props.
 
 // #region HeaCarCom
 
@@ -620,21 +620,25 @@ type HccProTyp = { claStr : string, hooStr : string, labStr : string, numEle : R
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param props.claStr - Class String: The module class of the card.
- * @param props.hooStr - Hook String: The card's element name hook.
- * @param props.labStr - Label String: The caption beneath the number.
- * @param props.numEle - Number Element: The large number shown.
+ * @param props.claStr    - Class String: The module class of the card.
+ * @param props.hooStr    - Hook String: The card's element name hook.
+ * @param props.icoEle    - Icon Element: An icon drawn after the caption;
+ *                          defaults to none.
+ * @param props.isaPicBoo - Is-A Picker Boolean: Marks the card as showing a
+ *                          single picker's figures; defaults to unmarked.
+ * @param props.labStr    - Label String: The caption beneath the number.
+ * @param props.numEle    - Number Element: The large number shown.
  *
  * @returns The headline card.
  *
  * @example
  * ```tsx
- * HeaCarCom({ claStr, hooStr, labStr, ... }) // => <HeaCarCom />
+ * HeaCarCom({ claStr, hooStr, icoEle, ... }) // => <HeaCarCom />
  * ```
  *
 */
 
-function HeaCarCom ( { claStr, hooStr, labStr, numEle } : HccProTyp ) : React.JSX.Element {
+function HeaCarCom ( { claStr, hooStr, icoEle, isaPicBoo, labStr, numEle } : HccProTyp ) : React.JSX.Element {
 
 
 	return (
@@ -644,12 +648,15 @@ function HeaCarCom ( { claStr, hooStr, labStr, numEle } : HccProTyp ) : React.JS
 			className={ claStr }
 
 			data-element-name-hook={ hooStr }
-		>{ /* What: Card Surface Component. Why: Every headline number shares the same card chrome. How: This wraps the number and its caption. Its data-element-name-hook is read by help mode and the test suites. */ }
+			data-picker-scope-active={ isaPicBoo || undefined } // What: Picker Scope Active Attribute. Why: Help mode tells the single-picker version of a card apart from the all-pickers version without reading the card's own classes. How: This is present only while isaPicBoo is true, since undefined drops the attribute entirely.
+		>{ /* What: Card Surface Component. Why: Every headline number shares the same card chrome. How: This wraps the number, its caption, and any icon. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
 			<div className={ cssModObj.staNumDiv }>{ numEle }</div>{ /* What: Stat Number Div Element. Why: The headline card needs its own large number. How: This renders numEle. */ }
 
 			<div className={ cssModObj.staLabDiv }>{ labStr }</div>{ /* What: Stat Label Div Element. Why: The headline number needs its own caption beneath it. How: This renders labStr. */ }
+
+			{ icoEle }{ /* What: Icon Expression. Why: The streak card needs a small glyph after its caption. How: This renders icoEle, which is nothing when none is given. */ }
 
 
 		</CarSurCom>
@@ -1030,6 +1037,71 @@ function RanHeaCom ( { dirStr, kicTexStr, onTogFun, sorLabStr } : RhcProTyp ) : 
 }
 
 // #endregion RanHeaCom
+
+
+
+type SucProTyp = { firLabStr : string, firNumEle : React.ReactNode, kicStr : string, secLabStr : string, secNumEle : React.ReactNode }; // What: Summary-Header-Component Props Type. Why: Each summary card names its own kicker and its two inline readouts. How: This types SumHeaCom's props, named Suc since Shc already belongs to another component.
+
+// #region SumHeaCom
+
+/**
+ * SumHeaCom = Summary Header Component
+ *
+ * @summary
+ * Renders a summary card's header: its kicker, then two inline readouts,
+ * each a bold number followed by its words. The numbers wrap under the
+ * kicker at about 425px wide and below.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param props.firLabStr - First Label String: The words after the first
+ *                          number.
+ * @param props.firNumEle - First Number Element: The first bold number.
+ * @param props.kicStr    - Kicker String: The card's own kicker text.
+ * @param props.secLabStr - Second Label String: The words after the second
+ *                          number.
+ * @param props.secNumEle - Second Number Element: The second bold number.
+ *
+ * @returns The summary header.
+ *
+ * @example
+ * ```tsx
+ * SumHeaCom({ firLabStr, firNumEle, kicStr, ... }) // => <SumHeaCom />
+ * ```
+ *
+*/
+
+function SumHeaCom ( { firLabStr, firNumEle, kicStr, secLabStr, secNumEle } : SucProTyp ) : React.JSX.Element {
+
+
+	return (
+
+
+		<div className={ cssModObj.sumHeaDiv }>{ /* What: Summary Header Div Element. Why: The summary's own kicker and headline numbers sit together in one row, wrapping its numbers under the kicker at about 425px wide and below. How: This wraps the kicker div and the summary numbers div. */ }
+
+
+			<div className={ cssModObj.staKicDiv }>{ kicStr }</div>{ /* What: Stats Kicker Div Element. Why: This card needs its own small labelled kicker. How: This renders kicStr. */ }
+
+			<div className={ cssModObj.sumNumDiv }>{ /* What: Summary Numbers Div Element. Why: The two inline headline stats sit side by side. How: This wraps the two sumStaSpa spans. */ }
+
+
+				<span className={ cssModObj.sumStaSpa }><strong className={ cssModObj.staNumStr }>{ firNumEle }</strong>&nbsp;{ firLabStr }</span>{ /* What: Summary Stat Span Element. Why: The summary needs one inline readout of a number and its words. How: This renders firNumEle in bold, followed by firLabStr. */ }
+
+				<span className={ cssModObj.sumStaSpa }><strong className={ cssModObj.staNumStr }>{ secNumEle }</strong>&nbsp;{ secLabStr }</span>{ /* What: Summary Stat Span Element. Why: The summary needs a second inline readout of a number and its words. How: This renders secNumEle in bold, followed by secLabStr. */ }
+
+
+			</div>
+
+
+		</div>
+
+
+	);
+
+
+}
+
+// #endregion SumHeaCom
 
 
 
@@ -2999,6 +3071,10 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 
+	const delTagEle = <span className={` ${ cssModObj.staTagSpa }   ${ cssModObj.staTagSpaDeleted } `}>deleted</span>; // What: Deleted Tag Element. Why: A since-deleted conditional's row and a since-deleted item's row each flag themselves with the same small tag. How: This renders the "deleted" span in the tag and deleted-tag classes once, and the rows show it while their own delBoo flag is true.
+
+
+
 	return (
 
 
@@ -3617,7 +3693,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 																<span className={ cssModObj.namTexSpa }>{ conRowObj.namStr }</span>{ /* What: Name Text Span Element. Why: The row needs its own visible conditional name. How: This renders conRowObj.namStr. */ }
 
-																{ conRowObj.delBoo && <span className={` ${ cssModObj.staTagSpa }   ${ cssModObj.staTagSpaDeleted } `}>deleted</span> }{ /* What: Deleted Tag Check. Why: A since-deleted conditional's own row must be visibly flagged. How: This renders a small "deleted" tag only while conRowObj.delBoo is true. */ }
+																{ conRowObj.delBoo && delTagEle }{ /* What: Deleted Tag Check. Why: A since-deleted conditional's own row must be visibly flagged. How: This renders a small "deleted" tag only while conRowObj.delBoo is true. */ }
 
 
 															</span>
@@ -3785,80 +3861,55 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 								<React.Fragment>{ /* What: Pick Headline Fragment. Why: The 4 pick-shaped headline cards need grouping without an extra DOM wrapper. How: This wraps those 4 CarSurCom elements. */ }
 
 
-									<CarSurCom
-										className={ cssModObj.staStkDiv }
-
-										data-element-name-hook='staStkDiv'
-										data-picker-scope-active={ isaPicBoo || undefined } // What: Picker Scope Active Attribute. Why: Help mode tells the single-picker version of this card apart from the all-pickers version without reading the card's own classes. How: This is present only while isaPicBoo is true, since undefined drops the attribute entirely.
-									>{ /* What: Card Surface Component. Why: Every headline number shares the same card chrome. How: This wraps the "day streak" total, tagged with data-picker-scope-active so help mode can tell the two scopes apart. Its data-element-name-hook is read by help mode and the test suites. */ }
+									<HeaCarCom
+										claStr={ cssModObj.staStkDiv }
+										hooStr='staStkDiv'
+										icoEle={ ( // What: Icon Element. Why: The streak card needs a small flame glyph reinforcing its own meaning. How: This holds the icon drawn after the caption.
 
 
-										<div className={ cssModObj.staNumDiv }>{ stkDayNum.toLocaleString( 'en-US' ) }</div>{ /* What: Stat Number Div Element. Why: The headline card needs its own large number. How: This renders stkDayNum. */ }
+											<IcoSvgCom
+												className={ cssModObj.staIcoSvg }
 
-										<div className={ cssModObj.staLabDiv }>day streak</div>{ /* What: Stat Label Div Element. Why: The headline number needs its own caption beneath it. How: This renders the literal words "day streak". */ }
-
-
-
-										<IcoSvgCom
-											className={ cssModObj.staIcoSvg }
-
-											icoNamStr='flaEle'
-											sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
-										/>{ /* What: Icon SVG Component. Why: The streak card needs a small flame glyph reinforcing its own meaning. How: This renders the 'flaEle' icon at a fixed size. */ }
+												icoNamStr='flaEle'
+												sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
+											/> // What: Icon SVG Component. Why: The streak card needs a small flame glyph reinforcing its own meaning. How: This renders the 'flaEle' icon at a fixed size.
 
 
-									</CarSurCom>
+										) }
+										isaPicBoo={ isaPicBoo }
+										labStr='day streak'
+										numEle={ stkDayNum.toLocaleString( 'en-US' ) } // What: Number Element. Why: The headline card needs its own large number. How: This renders stkDayNum.
+									/>{ /* What: Headline Card Component. Why: Every headline number shares the same card chrome. How: This renders the "day streak" total, tagged with the picker-scope attribute so help mode can tell the two scopes apart. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
 
-									<CarSurCom
-										className={ cssModObj.staFulDiv }
-
-										data-element-name-hook='staFulDiv'
-										data-picker-scope-active={ isaPicBoo || undefined } // What: Picker Scope Active Attribute. Why: Help mode tells the single-picker version of this card apart from the all-pickers version without reading the card's own classes. How: This is present only while isaPicBoo is true, since undefined drops the attribute entirely.
-									>{ /* What: Card Surface Component. Why: Every headline number shares the same card chrome. How: This wraps the "full days" total, tagged with data-picker-scope-active so help mode can tell the two scopes apart. Its data-element-name-hook is read by help mode and the test suites. */ }
-
-
-										<div className={ cssModObj.staNumDiv }>{ fulDayNum.toLocaleString( 'en-US' ) }</div>{ /* What: Stat Number Div Element. Why: The headline card needs its own large number. How: This renders fulDayNum. */ }
-
-										<div className={ cssModObj.staLabDiv }>full days · { actDayNum.toLocaleString( 'en-US' ) }</div>{ /* What: Stat Label Div Element. Why: The headline number needs its own caption beneath it, plus its own denominator for context. How: This renders the literal words "full days" followed by actDayNum. */ }
-
-
-									</CarSurCom>
+									<HeaCarCom
+										claStr={ cssModObj.staFulDiv }
+										hooStr='staFulDiv'
+										isaPicBoo={ isaPicBoo }
+										labStr={ `full days · ${ actDayNum.toLocaleString( 'en-US' ) }` }
+										numEle={ fulDayNum.toLocaleString( 'en-US' ) } // What: Number Element. Why: The headline card needs its own large number. How: This renders fulDayNum.
+									/>{ /* What: Headline Card Component. Why: Every headline number shares the same card chrome. How: This renders the "full days" total, tagged with the picker-scope attribute so help mode can tell the two scopes apart. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
 
-									<CarSurCom
-										className={ cssModObj.staDonDiv }
-
-										data-element-name-hook='staDonDiv'
-										data-picker-scope-active={ isaPicBoo || undefined } // What: Picker Scope Active Attribute. Why: Help mode tells the single-picker version of this card apart from the all-pickers version without reading the card's own classes. How: This is present only while isaPicBoo is true, since undefined drops the attribute entirely.
-									>{ /* What: Card Surface Component. Why: Every headline number shares the same card chrome. How: This wraps the "items done" total, tagged with data-picker-scope-active so help mode can tell the two scopes apart. Its data-element-name-hook is read by help mode and the test suites. */ }
-
-
-										<div className={ cssModObj.staNumDiv }>{ totDonNum.toLocaleString( 'en-US' ) }</div>{ /* What: Stat Number Div Element. Why: The headline card needs its own large number. How: This renders totDonNum. */ }
-
-										<div className={ cssModObj.staLabDiv }>items done</div>{ /* What: Stat Label Div Element. Why: The headline number needs its own caption beneath it. How: This renders the literal words "items done". */ }
-
-
-									</CarSurCom>
+									<HeaCarCom
+										claStr={ cssModObj.staDonDiv }
+										hooStr='staDonDiv'
+										isaPicBoo={ isaPicBoo }
+										labStr='items done'
+										numEle={ totDonNum.toLocaleString( 'en-US' ) } // What: Number Element. Why: The headline card needs its own large number. How: This renders totDonNum.
+									/>{ /* What: Headline Card Component. Why: Every headline number shares the same card chrome. How: This renders the "items done" total, tagged with the picker-scope attribute so help mode can tell the two scopes apart. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
 
-									<CarSurCom
-										className={ cssModObj.staRatDiv }
-
-										data-element-name-hook='staRatDiv'
-										data-picker-scope-active={ isaPicBoo || undefined } // What: Picker Scope Active Attribute. Why: Help mode tells the single-picker version of this card apart from the all-pickers version without reading the card's own classes. How: This is present only while isaPicBoo is true, since undefined drops the attribute entirely.
-									>{ /* What: Card Surface Component. Why: Every headline number shares the same card chrome. How: This wraps the "completion" percentage, tagged with data-picker-scope-active so help mode can tell the two scopes apart. Its data-element-name-hook is read by help mode and the test suites. */ }
-
-
-										<div className={ cssModObj.staNumDiv }>{ donRatNum }%</div>{ /* What: Stat Number Div Element. Why: The headline card needs its own large number. How: This renders donRatNum as a percentage. */ }
-
-										<div className={ cssModObj.staLabDiv }>completion</div>{ /* What: Stat Label Div Element. Why: The headline number needs its own caption beneath it. How: This renders the literal word "completion". */ }
-
-
-									</CarSurCom>
+									<HeaCarCom
+										claStr={ cssModObj.staRatDiv }
+										hooStr='staRatDiv'
+										isaPicBoo={ isaPicBoo }
+										labStr='completion'
+										numEle={ `${ donRatNum }%` } // What: Number Element. Why: The headline card needs its own large number. How: This renders donRatNum as a percentage.
+									/>{ /* What: Headline Card Component. Why: Every headline number shares the same card chrome. How: This renders the "completion" percentage, tagged with the picker-scope attribute so help mode can tell the two scopes apart. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
 								</React.Fragment>
@@ -3909,23 +3960,13 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 						>{ /* What: Card Surface Component. Why: The Conditionals summary shares the same card chrome as every other stat card. How: This wraps the summary header and either the summary list or an empty state. Its data-element-name-hook is read by help mode. */ }
 
 
-							<div className={ cssModObj.sumHeaDiv }>{ /* What: Summary Header Div Element. Why: The summary's own kicker and headline numbers are grouped at the top of the card. How: This wraps the kicker div and the summary numbers div. */ }
-
-
-								<div className={ cssModObj.staKicDiv }>Conditionals</div>{ /* What: Stats Kicker Div Element. Why: This card needs its own small labelled kicker. How: This renders the literal word "Conditionals". */ }
-
-								<div className={ cssModObj.sumNumDiv }>{ /* What: Summary Numbers Div Element. Why: The two inline headline stats sit side by side. How: This wraps the two sumStaSpa spans. */ }
-
-
-									<span className={ cssModObj.sumStaSpa }><strong className={ cssModObj.staNumStr }>{ conTotObj.firNum.toLocaleString( 'en-US' ) }</strong>&nbsp;triggered</span>{ /* What: Summary Stat Span Element. Why: The summary needs one inline "N triggered" readout. How: This renders conTotObj.firNum in bold, followed by the word "triggered". */ }
-
-									<span className={ cssModObj.sumStaSpa }><strong className={ cssModObj.staNumStr }>{ conTotObj.ratNum }%</strong>&nbsp;fire rate</span>{ /* What: Summary Stat Span Element. Why: The summary needs one inline "N% fire rate" readout. How: This renders conTotObj.ratNum in bold as a percentage, followed by "fire rate". */ }
-
-
-								</div>
-
-
-							</div>
+							<SumHeaCom
+								firLabStr='triggered'
+								firNumEle={ conTotObj.firNum.toLocaleString( 'en-US' ) } // What: First Number Element. Why: The first readout is the triggered total. How: This renders conTotObj.firNum.
+								kicStr='Conditionals'
+								secLabStr='fire rate'
+								secNumEle={ `${ conTotObj.ratNum }%` } // What: Second Number Element. Why: The second readout is the fire rate. How: This renders conTotObj.ratNum as a percentage.
+							/>{ /* What: Summary Header Component. Why: The Conditionals summary opens with its kicker and two headline readouts. How: This renders "Conditionals" over the triggered total and the fire rate. */ }
 
 
 
@@ -3950,7 +3991,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 												{ conRowObj.namStr }{ /* What: Conditional Name Expression. Why: The summary row shows the conditional's own name. How: This renders conRowObj.namStr. */ }
 
-												{ conRowObj.delBoo && <span className={` ${ cssModObj.staTagSpa }   ${ cssModObj.staTagSpaDeleted } `}>deleted</span> }{ /* What: Deleted Tag Check. Why: A since-deleted conditional's own row must be visibly flagged. How: This renders a small "deleted" tag only while conRowObj.delBoo is true. */ }
+												{ conRowObj.delBoo && delTagEle }{ /* What: Deleted Tag Check. Why: A since-deleted conditional's own row must be visibly flagged. How: This renders a small "deleted" tag only while conRowObj.delBoo is true. */ }
 
 												{ !conRowObj.delBoo && conRowObj.actBoo === false && <span className={ cssModObj.staTagSpa }>inactive</span> }{ /* What: Inactive Tag Check. Why: A live but currently-disabled conditional needs its own visible flag. How: This renders a small "inactive" tag only for a non-deleted conditional whose own active field is false. */ }
 
@@ -4149,23 +4190,13 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 						<CarSurCom data-element-name-hook='remSumDiv'>{ /* What: Card Surface Component. Why: The Reminders summary shares the same card chrome as every other stat card. How: This wraps the summary header and either the summary list or an empty state. Its data-element-name-hook is read by help mode. */ }
 
 
-							<div className={ cssModObj.sumHeaDiv }>{ /* What: Summary Header Div Element. Why: The summary's own kicker and headline numbers sit together in one row, wrapping its numbers under the kicker at about 425px wide and below. How: This wraps the kicker div and the summary numbers div. */ }
-
-
-								<div className={ cssModObj.staKicDiv }>Reminders completed</div>{ /* What: Stats Kicker Div Element. Why: This card needs its own small labelled kicker. How: This renders the literal words "Reminders completed". */ }
-
-								<div className={ cssModObj.sumNumDiv }>{ /* What: Summary Numbers Div Element. Why: The two inline headline stats sit side by side. How: This wraps the two sumStaSpa spans. */ }
-
-
-									<span className={ cssModObj.sumStaSpa }><strong className={ cssModObj.staNumStr }>{ remRowArr.length.toLocaleString( 'en-US' ) }</strong>&nbsp;{ ranValStr === 'all' ? 'all time' : 'in range' }</span>{ /* What: Summary Stat Span Element. Why: The summary needs one inline total readout, phrased for the active range. How: This renders remRowArr.length in bold, followed by "all time" or "in range". */ }
-
-									<span className={ cssModObj.sumStaSpa }><strong className={ cssModObj.staNumStr }>{ remWeeNum }</strong>&nbsp;this week</span>{ /* What: Summary Stat Span Element. Why: The summary needs one inline "N this week" readout. How: This renders remWeeNum in bold, followed by "this week". */ }
-
-
-								</div>
-
-
-							</div>
+							<SumHeaCom
+								firLabStr={ ranValStr === 'all' ? 'all time' : 'in range' } // What: First Label String. Why: The first readout's words follow the active range. How: This reads "all time" for the all-time range and "in range" for every other.
+								firNumEle={ remRowArr.length.toLocaleString( 'en-US' ) } // What: First Number Element. Why: The first readout is the total completed. How: This renders remRowArr.length.
+								kicStr='Reminders completed'
+								secLabStr='this week'
+								secNumEle={ remWeeNum } // What: Second Number Element. Why: The second readout is the week's total. How: This renders remWeeNum.
+							/>{ /* What: Summary Header Component. Why: The Reminders summary opens with its kicker and two headline readouts. How: This renders "Reminders completed" over the total and this week's count. */ }
 
 
 
@@ -4477,7 +4508,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 														<span className={ cssModObj.namTexSpa }>{ iteCurObj.namStr }</span>{ /* What: Name Text Span Element. Why: The row needs its own visible item name. How: This renders iteCurObj.namStr. */ }
 
-														{ iteCurObj.delBoo && <span className={` ${ cssModObj.staTagSpa }   ${ cssModObj.staTagSpaDeleted } `}>deleted</span> }{ /* What: Deleted Tag Check. Why: A since-deleted item's own row must be visibly flagged. How: This renders a small "deleted" tag only while iteCurObj.delBoo is true. */ }
+														{ iteCurObj.delBoo && delTagEle }{ /* What: Deleted Tag Check. Why: A since-deleted item's own row must be visibly flagged. How: This renders a small "deleted" tag only while iteCurObj.delBoo is true. */ }
 
 
 													</span>
