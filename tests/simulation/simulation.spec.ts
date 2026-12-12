@@ -615,13 +615,23 @@ test( 'simulated days follow the scheduling rules', async ( { page : curPagObj }
 		const numTexFun = async ( hooNamStr : string ) => ( await curPagObj.locator( `[data-element-name-hook~="${ hooNamStr }"] [class*="staNumDiv"]` ).first().innerText() ).trim(); // What: Number Text Function. Why: Each headline card shows one number. How: This reads a card's number.
 
 
-		for ( const [ hooNamStr, expTexStr ] of [ [ 'staStkDiv', expStaObj.staStkStr ], [ 'staFulDiv', expStaObj.staFulStr ], [ 'staDonDiv', expStaObj.staDonStr ], [ 'staRatDiv', expStaObj.staRatStr ] ] ) { // What: Headline Loop. Why: Each headline card must match. How: This compares each one.
+
+		const cheCarFun = async ( hooNamStr : string, expTexStr : string ) => { // What: Card Check Function. Why: A headline card and a scope card are compared with their expected figure the same way. How: This reads the card's number and reports a mismatch.
 
 
 			const shoTexStr = await numTexFun( hooNamStr ); // What: Shown Text String. Why: The card's number as shown. How: This reads it.
 
 
-			if ( shoTexStr !== expTexStr ) issMesArr.push( `stats ${ ranLabStr } ${ hooNamStr }: shown ${ shoTexStr }, expected ${ expTexStr }` ); // What: Headline Report. Why: A wrong figure is a failure. How: This reports it.
+			if ( shoTexStr !== expTexStr ) issMesArr.push( `stats ${ ranLabStr } ${ hooNamStr }: shown ${ shoTexStr }, expected ${ expTexStr }` ); // What: Mismatch Report. Why: A wrong figure is a failure. How: This reports it.
+
+
+		};
+
+
+		for ( const [ hooNamStr, expTexStr ] of [ [ 'staStkDiv', expStaObj.staStkStr ], [ 'staFulDiv', expStaObj.staFulStr ], [ 'staDonDiv', expStaObj.staDonStr ], [ 'staRatDiv', expStaObj.staRatStr ] ] ) { // What: Headline Loop. Why: Each headline card must match. How: This compares each one.
+
+
+			await cheCarFun( hooNamStr, expTexStr ); // What: Card Check Call. Why: Each headline card must match. How: This compares and reports it.
 
 
 		}
@@ -651,10 +661,7 @@ test( 'simulated days follow the scheduling rules', async ( { page : curPagObj }
 			for ( const [ hooNamStr, expTexStr ] of cheRowArr ) { // What: Scope Card Loop. Why: Each card must match. How: This compares each one.
 
 
-				const shoTexStr = await numTexFun( hooNamStr ); // What: Shown Text String. Why: The card's number as shown. How: This reads it.
-
-
-				if ( shoTexStr !== expTexStr ) issMesArr.push( `stats ${ ranLabStr } ${ hooNamStr }: shown ${ shoTexStr }, expected ${ expTexStr }` ); // What: Scope Card Report. Why: A wrong figure is a failure. How: This reports it.
+				await cheCarFun( hooNamStr, expTexStr ); // What: Card Check Call. Why: Each scope card must match. How: This compares and reports it.
 
 
 			}
