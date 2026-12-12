@@ -648,6 +648,36 @@ function badBoxFun ( lefBadNum : number, topBadNum : number ) : BadRecTyp {
 
 
 
+// #region defPadFun
+
+/**
+ * defPadFun = Default Pad Function
+ *
+ * @summary
+ * Returns the flat pad margin a highlight keeps around its target when no
+ * pad of its own survived, the vertical rhythm's m02 step in pixels, read at
+ * call time so it follows the root font size. A rounded corner grows by the
+ * same amount, so the highlight keeps its roundness.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param void - This function takes no parameters.
+ *
+ * @returns The default pad in pixels.
+ *
+ * @example
+ * ```ts
+ * defPadFun() // => 8.304
+ * ```
+ *
+*/
+
+const defPadFun = () : number => rhyPixFun( 'm02' ); // What: Default Pad Function. Why: Every side with no surviving pad and every grown radius needs the same flat pad margin. How: This reads the Vertical Rhythm m02 step in pixels. // Vertical Rhythm Base Minus 2 ~= 8.304px
+
+// #endregion defPadFun
+
+
+
 // #region badRecFun
 
 /**
@@ -689,7 +719,7 @@ function badRecFun ( tarRecObj : BoxRecTyp & Partial< PadSidTyp >, cenBadBoo : b
 
 	// #region Vertical Position
 
-	const padTopNum = tarRecObj.padTopNum ?? rhyPixFun( 'm02' );                                               // What: Pad Top Number. Why: The badge's own vertical anchor must match whatever pad actually survived clipping on this target's own top side, not the flat default. How: This reads tarRecObj's own padTopNum, falling back to the flat pad margin. // Vertical Rhythm Base Minus 2 ~= 8.304px
+	const padTopNum = tarRecObj.padTopNum ?? defPadFun();                                               // What: Pad Top Number. Why: The badge's own vertical anchor must match whatever pad actually survived clipping on this target's own top side, not the flat default. How: This reads tarRecObj's own padTopNum, falling back to the default pad.
 	const rawTopNum = tarRecObj.top - padTopNum - rhyPixFun( 'p02' ) / 2;                                      // What: Raw Top Number. Why: The badge's own natural vertical position overlaps up into the highlight box's own top-right corner. How: This subtracts the pad and half the badge's own size from the target's own top edge. // Vertical Rhythm Base Plus 2 ~= 25.572px
 	const topBadNum = rawTopNum < -rhyPixFun( 'p02' ) ? rawTopNum : Math.max( rhyPixFun( 'm05' ), rawTopNum ); // What: Top Badge Number. Why: A badge only almost on screen (within one badge-height of the top edge) should nudge down to stay visible, but a badge genuinely scrolled far above the viewport must not get dragged all the way down to that same floor. How: This only applies the small top floor once rawTopNum is no further than one badge-height above 0. // Vertical Rhythm Base Plus 2 ~= 25.572px, Vertical Rhythm Base Minus 5 ~= 3.572px
 
@@ -713,8 +743,8 @@ function badRecFun ( tarRecObj : BoxRecTyp & Partial< PadSidTyp >, cenBadBoo : b
 
 	// #region Horizontal Position
 
-	const padRigNum = tarRecObj.padRigNum ?? rhyPixFun( 'm02' );                                   // What: Pad Right Number. Why: The right-corner placement below needs whichever pad actually survived clipping on its own right side. How: This reads tarRecObj's own padRigNum, falling back to the flat pad margin. // Vertical Rhythm Base Minus 2 ~= 8.304px
-	const padLefNum = tarRecObj.padLefNum ?? rhyPixFun( 'm02' );                                   // What: Pad Left Number. Why: The left-corner fallback below needs whichever pad actually survived clipping on its own left side. How: This reads tarRecObj's own padLefNum, falling back to the flat pad margin. // Vertical Rhythm Base Minus 2 ~= 8.304px
+	const padRigNum = tarRecObj.padRigNum ?? defPadFun();                                   // What: Pad Right Number. Why: The right-corner placement below needs whichever pad actually survived clipping on its own right side. How: This reads tarRecObj's own padRigNum, falling back to the default pad.
+	const padLefNum = tarRecObj.padLefNum ?? defPadFun();                                   // What: Pad Left Number. Why: The left-corner fallback below needs whichever pad actually survived clipping on its own left side. How: This reads tarRecObj's own padLefNum, falling back to the default pad.
 	const rigLefNum = tarRecObj.right + padRigNum - rhyPixFun( 'p02' ) / 2;                        // What: Right Left Number. Why: This is the badge's own candidate left position for the usual top-right corner placement. How: This adds the surviving right pad to the target's own right edge, then centers the badge on that point. // Vertical Rhythm Base Plus 2 ~= 25.572px
 	const oveRigBoo = rigLefNum + rhyPixFun( 'p02' ) > window.innerWidth;                          // What: Overflows Right Boolean. Why: A target rect already clipped flush to the viewport can still overflow once the badge's own pad gap and half-width are added on top. How: This checks whether the right-corner candidate's own far edge would cross the viewport's own width. // Vertical Rhythm Base Plus 2 ~= 25.572px
 	const lefBadNum = oveRigBoo ? tarRecObj.left - padLefNum - rhyPixFun( 'p02' ) / 2 : rigLefNum; // What: Left Badge Number. Why: The badge must fall back to the target's own top-left corner whenever the right corner would overflow. How: This picks the left-corner candidate when oveRigBoo is true, otherwise the right-corner candidate. // Vertical Rhythm Base Plus 2 ~= 25.572px
@@ -884,8 +914,8 @@ function shaRadFun ( tarDomEle : HTMLElement, padWidNum : number, padHeiNum : nu
 	return { // What: Grown Radius Return. Why: A real, moderate rounded-corner value should keep reading as rounded once the box has grown by the pad amount. How: This adds the flat pad margin back onto the parsed pixel radius.
 
 
-		radXcoNum : pixValNum + rhyPixFun( 'm02' ), // What: Radius X-Coordinate Number. Why: A pixel radius must grow by the same flat pad margin the box itself grew by, to roughly preserve how rounded it reads. How: This adds rhyPixFun( 'm02' ) onto the parsed pixel radius. // Vertical Rhythm Base Minus 2 ~= 8.304px
-		radYcoNum : pixValNum + rhyPixFun( 'm02' )  // What: Radius Y-Coordinate Number. Why: Same reasoning as radXcoNum, since a border-radius grows uniformly on both axes for a plain pixel value. How: This adds rhyPixFun( 'm02' ) onto the parsed pixel radius. // Vertical Rhythm Base Minus 2 ~= 8.304px
+		radXcoNum : pixValNum + defPadFun(), // What: Radius X-Coordinate Number. Why: A pixel radius must grow by the same flat pad margin the box itself grew by, to roughly preserve how rounded it reads. How: This adds the default pad onto the parsed pixel radius.
+		radYcoNum : pixValNum + defPadFun()  // What: Radius Y-Coordinate Number. Why: Same reasoning as radXcoNum, since a border-radius grows uniformly on both axes for a plain pixel value. How: This adds the default pad onto the parsed pixel radius.
 
 
 	};
@@ -903,7 +933,7 @@ function shaRadFun ( tarDomEle : HTMLElement, padWidNum : number, padHeiNum : nu
 
 // #region Exports
 
-export { badRecFun, type BoxRecTyp, claPadFun, cliChrFun, cliHorFun, detEdgFun, finTarFun, type HelRecTyp, type PadSidTyp, shaRadFun, type ShaRadTyp, uniRecFun }; // What: Named Exports. Why: The measurement math is shared through these, with the four types for its rects, pads, and shapes. How: This exports the public helpers and the four types by name; everything else stays private to this file.
+export { badRecFun, type BoxRecTyp, claPadFun, cliChrFun, cliHorFun, defPadFun, defRadFun, detEdgFun, finTarFun, type HelRecTyp, type PadSidTyp, shaRadFun, type ShaRadTyp, uniRecFun }; // What: Named Exports. Why: The measurement math is shared through these, with the four types for its rects, pads, and shapes. How: This exports the public helpers and the four types by name; everything else stays private to this file.
 
 // #endregion Exports
 

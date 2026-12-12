@@ -12,6 +12,8 @@ import { claPadFun    } from './geometry.ts';        // What: Clamp Pad Function
 import { cliChrFun    } from './geometry.ts';        // What: Clip Chrome Function. Why: A highlight must not paint over fixed app chrome above it. How: This is called once per highlighted target.
 import { cliHorFun    } from './geometry.ts';        // What: Clip Horizontal Function. Why: A highlight inside a horizontal scroller must stop at the scroller's own visible edges. How: This is called once per matched element of a mulBoo item.
 import { createPortal } from 'react-dom';            // What: Create Portal. Why: The dim layer, highlight spots, badges, and the open tip must render into <body> so they clamp to the viewport instead of being clipped by an ancestor's own overflow. How: This is called with HelOveCom's own JSX and document.body inside its return.
+import { defPadFun    } from './geometry.ts';        // What: Default Pad Function. Why: A side with no surviving pad takes the flat pad margin. How: This is called wherever a pad falls back.
+import { defRadFun    } from './geometry.ts';        // What: Default Radius Function. Why: A target with no measured shape takes the app's default radius. How: This is called once for each highlight's box.
 import { detEdgFun    } from './geometry.ts';        // What: Detect Edge Function. Why: The tab bar's own clipped edge depends on its placement, so its side is detected from its rect. How: This is called for each chrome item whose side is 'auto'.
 import { finTarFun    } from './geometry.ts';        // What: Find Targets Function. Why: Each help item names its target by selector, which may match several elements. How: This is called once per help item.
 import { HelTipCom    } from './tooltip.tsx';        // What: Help Tip Component. Why: A clicked badge reveals its own target's tip. How: This is rendered once for the open help item, given its target rect and item.
@@ -280,14 +282,7 @@ const RAI_HAN_OBJ : HelIteTyp = { // What: Rail Handle Object. Why: The side rai
 const resBoxFun = ( curRecObj : HelRecTyp ) : PadSidTyp & ShaRadTyp => { // What: Resolve Box Function. Why: The mask cutout and the highlight spot must draw each target with the same radii and padding. How: This reads the rect's own shape and pads, falling back to the default radius and the flat pad margin.
 
 
-	const { radXcoNum, radYcoNum } = curRecObj.shaObj || { // What: Radius X-Coordinate Number. Why: A multi-element union with no single shape falls back to the app's own default radius. How: This reads curRecObj's own shape's horizontal radius, or the default's. // What: Radius Y-Coordinate Number. Why: The vertical radius follows the same fallback. How: This reads the shape's vertical radius, or the default's.
-
-
-		radXcoNum : rhyPixFun( 'm01' ), // What: Radius X-Coordinate Number. Why: A target with no measured shape still needs a horizontal corner radius. How: This reads the Vertical Rhythm m01 step in pixels as the default. // Vertical Rhythm Base Minus 1 = 11px
-		radYcoNum : rhyPixFun( 'm01' )  // What: Radius Y-Coordinate Number. Why: A target with no measured shape still needs a vertical corner radius. How: This reads the Vertical Rhythm m01 step in pixels as the default. // Vertical Rhythm Base Minus 1 = 11px
-
-
-	};
+	const { radXcoNum, radYcoNum } = curRecObj.shaObj || defRadFun(); // What: Radius X-Coordinate Number. Why: A multi-element union with no single shape falls back to the app's own default radius. How: This reads curRecObj's own shape's horizontal radius, or the default's. // What: Radius Y-Coordinate Number. Why: The vertical radius follows the same fallback. How: This reads the shape's vertical radius, or the default's.
 
 
 
@@ -297,10 +292,10 @@ const resBoxFun = ( curRecObj : HelRecTyp ) : PadSidTyp & ShaRadTyp => { // What
 		radXcoNum, // What: Radius X-Coordinate Number. Why: The cutout and spot round their horizontal corners by this. How: This is the shape's own value or the default.
 		radYcoNum, // What: Radius Y-Coordinate Number. Why: The cutout and spot round their vertical corners by this. How: This is the shape's own value or the default.
 
-		padBotNum : curRecObj.padBotNum ?? rhyPixFun( 'm02' ), // What: Pad Bottom Number. Why: The cutout and spot extend below the target by this pad. How: This reads curRecObj's own padBotNum, falling back to the flat default. // Vertical Rhythm Base Minus 2 ~= 8.304px
-		padLefNum : curRecObj.padLefNum ?? rhyPixFun( 'm02' ), // What: Pad Left Number. Why: A clipped side keeps only the pad that survived. How: This reads curRecObj's own padLefNum, falling back to the flat default. // Vertical Rhythm Base Minus 2 ~= 8.304px
-		padRigNum : curRecObj.padRigNum ?? rhyPixFun( 'm02' ), // What: Pad Right Number. Why: A clipped side keeps only the pad that survived. How: This reads curRecObj's own padRigNum, falling back to the flat default. // Vertical Rhythm Base Minus 2 ~= 8.304px
-		padTopNum : curRecObj.padTopNum ?? rhyPixFun( 'm02' )  // What: Pad Top Number. Why: The cutout and spot extend above the target by this pad. How: This reads curRecObj's own padTopNum, falling back to the flat default. // Vertical Rhythm Base Minus 2 ~= 8.304px
+		padBotNum : curRecObj.padBotNum ?? defPadFun(), // What: Pad Bottom Number. Why: The cutout and spot extend below the target by this pad. How: This reads curRecObj's own padBotNum, falling back to the flat default.
+		padLefNum : curRecObj.padLefNum ?? defPadFun(), // What: Pad Left Number. Why: A clipped side keeps only the pad that survived. How: This reads curRecObj's own padLefNum, falling back to the flat default.
+		padRigNum : curRecObj.padRigNum ?? defPadFun(), // What: Pad Right Number. Why: A clipped side keeps only the pad that survived. How: This reads curRecObj's own padRigNum, falling back to the flat default.
+		padTopNum : curRecObj.padTopNum ?? defPadFun()  // What: Pad Top Number. Why: The cutout and spot extend above the target by this pad. How: This reads curRecObj's own padTopNum, falling back to the flat default.
 
 
 	};
@@ -499,7 +494,7 @@ function HelOveCom ( { actModBoo, helIteArr, onCloAllFun } : HocProTyp ) : React
 						? ( curTarEle.querySelector( curIteObj.labStr )?.textContent || curTarEle.querySelector< HTMLInputElement >( curIteObj.labStr )?.value ) // What: Live Label Read. Why: A row's own name is its text, or an input's value while it is being edited. How: This queries labStr inside curTarEle and reads either.
 						: undefined; // What: No Label Fallback. Why: An item without labStr has no per-row name. How: This leaves the label undefined.
 
-					const padSurObj = claPadFun( tarRecObj, curIteObj.padXcoNum ?? rhyPixFun( 'm02' ), curIteObj.padYcoNum ?? rhyPixFun( 'm02' ), chrIteArr, [ curTarEle ] ); // What: Pad Surviving Object. Why: This element's own surviving per-side padding must be computed the same way as the ordinary single-union case below. How: This calls claPadFun with curIteObj's own padXcoNum/padYcoNum override, or the flat default. // Vertical Rhythm Base Minus 2 ~= 8.304px
+					const padSurObj = claPadFun( tarRecObj, curIteObj.padXcoNum ?? defPadFun(), curIteObj.padYcoNum ?? defPadFun(), chrIteArr, [ curTarEle ] ); // What: Pad Surviving Object. Why: This element's own surviving per-side padding must be computed the same way as the ordinary single-union case below. How: This calls claPadFun with curIteObj's own padXcoNum/padYcoNum override, or the flat default.
 
 
 					nexMapObj[ `${ curIteObj.ideStr }::${ curIndNum }` ] = { // What: Sub Identifier Map Write. Why: Each mulBoo instance is stored under its own synthesized sub-ID, all sharing the parent item's own titStr/bodEle when opened. How: This writes the merged rect/shape/pad/label into nexMapObj.
@@ -568,8 +563,8 @@ function HelOveCom ( { actModBoo, helIteArr, onCloAllFun } : HocProTyp ) : React
 
 			// #region Highlight Sizing
 
-			const padHorNum = curIteObj.padXcoNum ?? rhyPixFun( 'm02' ); // What: Pad Horizontal Number. Why: The shape function branch below needs this item's own resolved horizontal pad, not just the flat default. How: This reads curIteObj's own padXcoNum override, or the flat default. // Vertical Rhythm Base Minus 2 ~= 8.304px
-			const padVerNum = curIteObj.padYcoNum ?? rhyPixFun( 'm02' ); // What: Pad Vertical Number. Why: The shape function branch below needs this item's own resolved vertical pad, not just the flat default. How: This reads curIteObj's own padYcoNum override, or the flat default. // Vertical Rhythm Base Minus 2 ~= 8.304px
+			const padHorNum = curIteObj.padXcoNum ?? defPadFun(); // What: Pad Horizontal Number. Why: The shape function branch below needs this item's own resolved horizontal pad, not just the flat default. How: This reads curIteObj's own padXcoNum override, or the flat default.
+			const padVerNum = curIteObj.padYcoNum ?? defPadFun(); // What: Pad Vertical Number. Why: The shape function branch below needs this item's own resolved vertical pad, not just the flat default. How: This reads curIteObj's own padYcoNum override, or the flat default.
 
 			const shaRadObj = typeof curIteObj.shaStr === 'function' // What: Shape Radius Object. Why: A multi-element union like the nav bar has no single source element's own border-radius to read, so its own shape function (passed the box's own padded dimensions) computes a radius directly instead. How: This calls curIteObj.shaStr when it is a function; otherwise a single-element union still reads a real border-radius via shaRadFun, and anything wider falls back to no shape at all.
 				? curIteObj.shaStr( tarRecObj.width + padHorNum * 2, tarRecObj.height + padVerNum * 2 ) // What: Shape Function Call. Why: A multi-element union computes its own radius from the padded box size. How: This calls curIteObj.shaStr with the padded width and height.
