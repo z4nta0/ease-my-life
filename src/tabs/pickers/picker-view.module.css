@@ -613,6 +613,8 @@
 
 }
 
+/* What: Pool Kicker Span Pointer. Why: The pool's eyebrow label reads as the same quiet label as the picker's own. How: Its rule is shared with the picker kicker div and sits in the heaTitDiv region. */
+
 
 /* #region driTogBut */
 
