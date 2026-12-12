@@ -19,6 +19,7 @@ import { finTarFun    } from './geometry.ts';        // What: Find Targets Funct
 import { HelTipCom    } from './tooltip.tsx';        // What: Help Tip Component. Why: A clicked badge reveals its own target's tip. How: This is rendered once for the open help item, given its target rect and item.
 import { IcoBloCom    } from './icon-block.tsx';     // What: Icon Block Component. Why: The navigation help item's own bodEle renders each tab's real nav icon next to its label and description. How: This is rendered once per tab entry inside NAV_HEL_OBJ's own bodEle JSX.
 import { isaTruFun    } from '../utils/guard.ts';    // What: Is-A Truthy Function. Why: The chrome matches drop their misses before being measured. How: This filters them so the rest read as real matches.
+import { resTitFun    } from './catalog-item.ts';    // What: Resolve Title Function. Why: The badge's accessible name reads an item's title, which may be a function of its rect. How: This is called once per highlighted item.
 import { rhyPixFun    } from '../utils/rhythm.ts';   // What: Rhythm Pixel Function. Why: Pixel layout math here needs the same step sizes the stylesheet uses. How: This returns a vertical rhythm step in pixels at the current root font size.
 import { scrBehFun    } from '../utils/motion.ts';   // What: Scroll Behavior Function. Why: Script-driven scrolls here should jump instead of glide for a user who prefers reduced motion. How: This is called for each scroll's behavior.
 import { shaRadFun    } from './geometry.ts';        // What: Shape Radius Function. Why: Each highlight cutout roughly matches its own target's border radius. How: This is called once per highlighted target.
@@ -1110,7 +1111,7 @@ function HelOveCom ( { actModBoo, helIteArr, onCloAllFun } : HocProTyp ) : React
 
 					const curRecObj = recMapObj[ curIdeStr ];                     // What: Current Rect Object. Why: The badge's own position and its title function (if any) both need this ID's own current rect. How: This reads curIdeStr straight out of recMapObj.
 					const badRecObj = badRecFun( curRecObj, !!curIteObj.groStr ); // What: Badge Rect Object. Why: The badge itself renders at its own anchor point, not at the highlighted target's own position. How: This calls badRecFun, centering only when this item is part of a column group.
-					const badLabStr = typeof curIteObj.titStr === 'function' ? curIteObj.titStr( curRecObj ) : ( typeof curIteObj.titStr === 'string' ? curIteObj.titStr : 'More info' ); // What: Badge Label String. Why: The badge's own accessible name should reflect a dynamic title (e.g. a row's own live name) when curIteObj.titStr is a function. How: This calls curIteObj.titStr with curRecObj when it is a function, uses it directly when it is a string, otherwise falls back to a generic label.
+					const badLabStr = typeof curIteObj.titStr === 'function' || typeof curIteObj.titStr === 'string' ? resTitFun( curIteObj, curRecObj ) : 'More info'; // What: Badge Label String. Why: The badge's own accessible name should reflect a dynamic title (e.g. a row's own live name) when curIteObj.titStr is a function. How: This resolves curIteObj's title through resTitFun when it is a function or a string, otherwise falls back to a generic label.
 
 
 

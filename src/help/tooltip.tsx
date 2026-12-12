@@ -7,6 +7,7 @@ import cssModObj from './tooltip.module.css'; // What: CSS Module Object. Why: T
 import React     from 'react';                // What: React. Why: HelTipCom is built directly on React's own APIs. How: This is used directly (React.useLayoutEffect, for one) instead of importing individual named hooks.
 
 
+import { resTitFun } from './catalog-item.ts';  // What: Resolve Title Function. Why: The tip's heading may be a function of the item's rect. How: This resolves the open item's title.
 import { rhyPixFun } from '../utils/rhythm.ts'; // What: Rhythm Pixel Function. Why: Pixel layout math here needs the same step sizes the stylesheet uses. How: This returns a vertical rhythm step in pixels at the current root font size.
 
 
@@ -286,7 +287,7 @@ function HelTipCom ( { isaCloBoo, onLeaEndFun, tarRecObj, tipIteObj } : HtcProTy
 			<div style={ innStyObj }>{ /* What: Inner Scroll Div Element. Why: The scroll cap must live on an inner wrapper so it never clips the outer box's own arrow. How: This applies innStyObj only while this item is scrollable and a cap has been computed. */ }
 
 
-				<p className={ cssModObj.tipTitPar }>{ typeof tipIteObj.titStr === 'function' ? tipIteObj.titStr( tarRecObj ) : tipIteObj.titStr }</p>{ /* What: Tip Title Paragraph Element. Why: A function title (e.g. the Edit Mode item's) reads the live DOM at open time instead of baking in a value that could go stale. How: This calls tipIteObj.titStr with tarRecObj when it is a function, otherwise renders it directly. */ }
+				<p className={ cssModObj.tipTitPar }>{ resTitFun( tipIteObj, tarRecObj ) }</p>{ /* What: Tip Title Paragraph Element. Why: A function title (e.g. the Edit Mode item's) reads the live DOM at open time instead of baking in a value that could go stale. How: This renders the title resTitFun resolves, which calls titStr with tarRecObj when it is a function. */ }
 
 				<div className={ cssModObj.tipBodDiv }>{ typeof tipIteObj.bodEle === 'function' ? tipIteObj.bodEle() : tipIteObj.bodEle }</div>{ /* What: Tip Body Div Element. Why: Same reasoning as the title above applies to a function body. How: This calls tipIteObj.bodEle when it is a function, otherwise renders it directly. */ }
 

@@ -24,6 +24,7 @@ import type { ShaRadTyp } from './geometry.ts'; // What: Shape Radius Type. Why:
  *
  * Sections:
  *  - Types
+ *  - Helpers
  *  - Exports
  *
  * @author z4nta0 <https://github.com/z4nta0>
@@ -60,9 +61,45 @@ type HelIteTyp = { // What: Help Item Type. Why: Every help catalog item, on eve
 
 
 
+// #region Helpers
+
+// #region resTitFun
+
+/**
+ * resTitFun = Resolve Title Function
+ *
+ * @summary
+ * Resolves a help item's heading to text. A string title is returned as it
+ * is, and a function title, which reads something only known when the tip
+ * opens, is called with the item's own measured rect.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param helIteObj - Help Item Object: The catalog item whose title to
+ *                    resolve.
+ * @param tarRecObj - Target Rect Object: The item's measured rect, handed to a
+ *                    function title.
+ *
+ * @returns The title text.
+ *
+ * @example
+ * ```ts
+ * resTitFun(helIteObj, tarRecObj) // => 'Day Streak'
+ * ```
+ *
+*/
+
+const resTitFun = ( helIteObj : HelIteTyp, tarRecObj : HelRecTyp ) : string => typeof helIteObj.titStr === 'function' ? helIteObj.titStr( tarRecObj ) : helIteObj.titStr; // What: Resolve Title Function. Why: The tip's heading and the badge's accessible name both need an item's title whether it is plain text or a function of the rect. How: This calls titStr with tarRecObj when it is a function, otherwise returns it.
+
+// #endregion resTitFun
+
+// #endregion Helpers
+
+
+
 // #region Exports
 
-export { type HelIteTyp }; // What: Named Export. Why: HelIteTyp types a help catalog's items. How: This exports the item type by name.
+export { type HelIteTyp, resTitFun }; // What: Named Exports. Why: HelIteTyp types a help catalog's items, and resTitFun resolves an item's title. How: This exports the item type and the title function by name.
 
 // #endregion Exports
 
