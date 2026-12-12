@@ -871,373 +871,6 @@
 
 
 
-/* #region breBloDiv */
-
-.breBloDiv { /* What: Breakdown Block Div. Why: A breakdown shows its proportion bar over its legend. How: This stacks them with a gap under the kicker. */
-
-
-	display        : flex;
-	flex-direction : column;
-	gap            : var( --spa-ver-bas ); /* Spacing Vertical Base ~= 14.572px */
-	margin-top     : var( --spa-ver-m01 ); /* Spacing Vertical Base Minus 1 = 11px */
-
-
-}
-
-
-/* #region breBarDiv */
-
-.breBarDiv { /* What: Breakdown Bar Div. Why: The segments read as one rounded proportion bar. How: This lays them out in a clipped pill at the m01 rhythm step on a faint track. */
-
-
-	background    : var( --bor-fil-col );                /* Border Fill Color = oklch( 0.93 0.005 240 ) */
-	border-radius : 999px;
-	display       : flex;
-	height        : calc( var( --ver-rhy-m01 ) * 1rem ); /* Vertical Rhythm Base Minus 1 = 11px */
-	overflow      : hidden;
-
-
-}
-
-.barSegSpa { /* What: Bar Segment Span. Why: Each segment's width is its share, and should ease when it changes. How: This fills the bar's height and eases its width. */
-
-
-	height     : 100%;
-	transition : width var( --dur-tra-p02 ) var( --mot-dec-eas ); /* Duration Transition Base Plus 2 ~= 277.0ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */ /* What: Layout Width Glide. Why: Each segment's neighbors have to give up or take the space it changes by, which a transform can't make them do. How: This eases the segment's own width so the bar's other shares shift along with it. */
-
-
-}
-.barSegSpa + .barSegSpa { /* What: Bar Segment Span Following. Why: Neighboring segments need a hairline between them. How: This draws a surface-colored line on its left. */
-
-
-	box-shadow : calc( var( --bor-wid-bas ) * -1 ) 0 0 var( --bac-sur-col ); /* Border Width Base ~= -1.160px, Background Surface Color = oklch( 0.975 0.004 240 ) */
-
-
-}
-@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Bar Segment Span. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
-
-
-	.barSegSpa { /* What: Still Bar Segment Span. Why: The change should happen at once. How: This turns its transition off. */
-
-
-		transition : none;
-
-
-	}
-
-
-}
-
-/* #endregion breBarDiv */
-
-
-
-/* #region breLegUno */
-
-.breLegUno { /* What: Breakdown Legend Unordered. Why: The legend lists each segment under the bar. How: This stacks its rows. */
-
-
-	display        : flex;
-	flex-direction : column;
-	gap            : 0;
-
-
-}
-
-
-/* #region legIteIte */
-
-.legIteIte { /* What: Legend Item Item. Why: Each row pairs a swatch and label with the count and share, divided from the next. How: This lines them up in a row under a hairline. */
-
-
-	align-items   : center;
-	border-bottom : var( --bor-wid-sma ) solid var( --bor-mai-col ); /* Border Width Small ~= 0.499px, Border Main Color = oklch( 0.91 0.005 240 ) */
-	display       : flex;
-	font-size     : var( --fon-siz-p01 );                            /* Font Size Base Plus 1 ~= 14.572px */
-	gap           : var( --spa-hor-m01 );                            /* Spacing Horizontal Base Minus 1 = 11px */
-	padding       : var( --spa-ver-m02 ) 0;                          /* Spacing Vertical Base Minus 2 ~= 8.304px */
-
-
-}
-.legIteIte:last-child { /* What: Legend Item Item Last. Why: The last row needs no divider. How: This drops its border. */
-
-
-	border-bottom : 0;
-
-
-}
-
-.legDotSpa { /* What: Legend Dot Span. Why: Each row shows its segment's color. How: This draws a small rounded square that never shrinks. */
-
-
-	border-radius : var( --rad-bor-xsm );                /* Radius Border Extra Small ~= 3.572px */
-	flex-shrink   : 0;
-	height        : calc( var( --ver-rhy-m01 ) * 1rem ); /* Vertical Rhythm Base Minus 1 = 11px */
-	width         : calc( var( --ver-rhy-m01 ) * 1rem ); /* Vertical Rhythm Base Minus 1 = 11px */
-
-
-}
-
-.legLabSpa { /* What: Legend Label Span. Why: The segment's name reads in body color. How: This colors it. */
-
-
-	color : var( --tex-mai-col ); /* Text Main Color = oklch( 0.17 0.012 250 ) */
-
-
-}
-
-.legValSpa { /* What: Legend Value Span. Why: The count and the share after it sit at the row's right. How: This pushes it right with an auto left margin, in tabular mono. */
-
-
-	color                : var( --tex-mai-col ); /* Text Main Color = oklch( 0.17 0.012 250 ) */
-	font-family          : var( --fon-fam-sec ); /* Font Family Secondary = 'Geist Mono', ui-monospace, SFMono-Regular, monospace */
-	font-size            : var( --fon-siz-p01 ); /* Font Size Base Plus 1 ~= 14.572px */
-	font-variant-numeric : tabular-nums;
-	margin-left          : auto;
-
-
-}
-
-.legPerSpa { /* What: Legend Percent Span. Why: The share follows the count in a fixed column. How: This sets it at a fixed rhythm-step width, right-aligned in small muted mono. */
-
-
-	color                : var( --tex-mut-col );                /* Text Muted Color = oklch( 0.5 0.012 250 ) */
-	font-family          : var( --fon-fam-sec );                /* Font Family Secondary = 'Geist Mono', ui-monospace, SFMono-Regular, monospace */
-	font-size            : var( --fon-siz-bas );                /* Font Size Base = 11px */
-	font-variant-numeric : tabular-nums;
-	text-align           : right;
-	width                : calc( var( --ver-rhy-p04 ) * 1rem ); /* Vertical Rhythm Base Plus 4 ~= 44.876px */
-
-
-}
-
-/* #endregion legIteIte */
-
-/* #endregion breLegUno */
-
-/* #endregion breBloDiv */
-
-
-
-/* #region sumHeaDiv */
-
-.sumHeaDiv { /* What: Summary Header Div. Why: A summary card's kicker and its headline stats share the top. How: This spreads them across a wrapping baseline row, wrapping at about 425px wide and below on the Reminders card. */
-
-
-	align-items     : baseline;
-	display         : flex;
-	flex-wrap       : wrap;
-	gap             : var( --spa-ver-bas ) var( --spa-hor-bas ); /* Spacing Vertical Base ~= 14.572px, Spacing Horizontal Base ~= 14.572px */
-	justify-content : space-between;
-	margin-bottom   : var( --spa-ver-m01 );                      /* Spacing Vertical Base Minus 1 = 11px */
-
-
-}
-
-/* What: Stats Kicker Div Pointer. Why: The summary card opens with the same small eyebrow label as every stats card. How: Its rule sits in the kicRowDiv region. */
-
-
-/* #region sumNumDiv */
-
-.sumNumDiv { /* What: Summary Numbers Div. Why: The headline stats sit side by side. How: This lines them up in a spaced row. */
-
-
-	display : flex;
-	gap     : var( --spa-hor-p01 ); /* Spacing Horizontal Base Plus 1 ~= 19.304px */
-
-
-}
-.conSumDiv .sumHeaDiv .sumNumDiv { /* What: Summary Numbers Div In Summary Header Div In Conditional Summary Div. Why: The Conditionals card's stats would fit beside its title but should break like the Reminders card's for consistency. How: This forces them onto their own line. */
-
-
-	flex-basis : 100%;
-
-
-}
-
-/* #region sumStaSpa */
-
-.sumStaSpa { /* What: Summary Stat Span. Why: Each stat is a number with a label. How: This sets the label muted. */
-
-
-	color     : var( --tex-mut-col ); /* Text Muted Color = oklch( 0.5 0.012 250 ) */
-	font-size : var( --fon-siz-p01 ); /* Font Size Base Plus 1 ~= 14.572px */
-
-
-}
-
-.staNumStr { /* What: Stat Number Strong. Why: The number leads its label. How: This sets it large, bold, and tabular in body color. */
-
-
-	color                : var( --tex-mai-col ); /* Text Main Color = oklch( 0.17 0.012 250 ) */
-	font-family          : var( --fon-fam-sec ); /* Font Family Secondary = 'Geist Mono', ui-monospace, SFMono-Regular, monospace */
-	font-size            : var( --fon-siz-p02 ); /* Font Size Base Plus 2 ~= 19.304px */
-	font-variant-numeric : tabular-nums;
-	font-weight          : 600;
-	margin-right         : var( --spa-hor-m05 ); /* Spacing Horizontal Base Minus 5 ~= 3.572px */
-
-
-}
-
-/* #endregion sumStaSpa */
-
-/* #endregion sumNumDiv */
-
-/* #endregion sumHeaDiv */
-
-
-
-/* #region sumLisUno */
-
-.sumLisUno { /* What: Summary List Unordered. Why: The conditionals stack as ruled rows. How: This clears the list styling and stacks the rows. */
-
-
-	display        : flex;
-	flex-direction : column;
-	list-style     : none;
-	margin         : var( --spa-ver-m05 ) 0 0; /* Spacing Vertical Base Minus 5 ~= 3.572px */
-	padding        : 0;
-
-
-}
-
-
-/* #region sumIteIte */
-
-.sumIteIte { /* What: Summary Item Item. Why: Each conditional pairs its name with its mode and numbers, divided from the one above. How: This spreads them across a centered row over a hairline. */
-
-
-	align-items     : center;
-	border-top      : var( --bor-wid-bas ) solid var( --bor-mai-col ); /* Border Width Base ~= 1.160px, Border Main Color = oklch( 0.91 0.005 240 ) */
-	display         : flex;
-	gap             : var( --spa-hor-m01 );                            /* Spacing Horizontal Base Minus 1 = 11px */
-	justify-content : space-between;
-	padding         : var( --spa-ver-m02 ) 0;                          /* Spacing Vertical Base Minus 2 ~= 8.304px */
-
-
-}
-.sumIteIte:first-child { /* What: Summary Item Item First. Why: The first row needs no divider. How: This drops its border. */
-
-
-	border-top : 0;
-
-
-}
-
-/* #region sumNamSpa */
-
-.sumNamSpa { /* What: Summary Name Span. Why: The name and its tag share the row's left. How: This lines them up in a centered row that can shrink. */
-
-
-	align-items : center;
-	display     : flex;
-	font-size   : var( --fon-siz-p01 ); /* Font Size Base Plus 1 ~= 14.572px */
-	gap         : var( --spa-hor-m02 ); /* Spacing Horizontal Base Minus 2 ~= 8.304px */
-	min-width   : 0;
-
-
-}
-
-.staTagSpa { /* What: Stats Tag Span. Why: A status like "inactive" reads as a small outlined chip. How: This draws a small uppercase mono pill that never shrinks. */
-
-
-	align-items    : center;
-	border         : var( --bor-wid-sma ) solid var( --bor-mai-col ); /* Border Width Small ~= 0.499px, Border Main Color = oklch( 0.91 0.005 240 ) */
-	border-radius  : 999px;
-	color          : var( --tex-mut-col );                            /* Text Muted Color = oklch( 0.5 0.012 250 ) */
-	display        : inline-flex;
-	flex           : 0 0 auto;
-	font-family    : var( --fon-fam-sec );                            /* Font Family Secondary = 'Geist Mono', ui-monospace, SFMono-Regular, monospace */
-	font-size      : var( --fon-siz-bas );                            /* Font Size Base = 11px */
-	height         : calc( var( --ver-rhy-p01 ) * 1rem );             /* Vertical Rhythm Base Plus 1 ~= 19.304px */
-	letter-spacing : 0.04em;
-	padding        : 0 var( --spa-hor-m03 );                          /* Spacing Horizontal Base Minus 3 ~= 6.268px */
-	text-transform : uppercase;
-
-
-}
-.staTagSpa--was { /* What: Stats Tag Span Was. Why: An item that returned but hasn't been picked since reads in the accent rather than muted. How: This tints the chip in the accent. */
-
-
-	background   : var( --acc-tin-col );                                                /* Accent Tint Color = oklch( 0.95 0.025 250 ) */
-	border-color : oklch( from var( --acc-mai-col ) l c h / var( --cdn-pow-003-rec ) ); /* Accent Main Color = oklch( 0.5 0.14 250 ), Core-Design-Number to the Power of 3 Reciprocal ~= 0.430 */
-	color        : var( --acc-mai-col );                                                /* Accent Main Color = oklch( 0.5 0.14 250 ) */
-
-
-}
-.staTagSpa--deleted { /* What: Stats Tag Span Deleted. Why: A deleted item's tag warns in a warm danger tint. How: This tints the chip red. */
-
-
-	background   : oklch( from var( --err-mai-col ) l c h / var( --cdn-pow-009-rec ) ); /* Error Main Color = oklch( 0.55 0.17 25 ), Core-Design-Number to the Power of 9 Reciprocal ~= 0.080 */
-	border-color : oklch( from var( --err-mai-col ) l c h / var( --cdn-pow-003-rec ) ); /* Error Main Color = oklch( 0.55 0.17 25 ), Core-Design-Number to the Power of 3 Reciprocal ~= 0.430 */
-	color        : var( --err-mai-col );                                                /* Error Main Color = oklch( 0.55 0.17 25 ) */
-
-
-}
-
-/* #endregion sumNamSpa */
-
-
-
-/* #region sumMetSpa */
-
-.sumMetSpa { /* What: Summary Meta Span. Why: The mode pill, fraction, and rate sit together at the row's end. How: This lines them up on a baseline row that never shrinks. */
-
-
-	align-items : baseline;
-	display     : flex;
-	flex        : 0 0 auto;
-	gap         : var( --spa-hor-m01 ); /* Spacing Horizontal Base Minus 1 = 11px */
-
-
-}
-
-/* What: Kind Tag Span Pointer. Why: The mode or kind pill draws the same outlined chip as the conditional rows' pill. How: Its base and recurring rules sit in the conValSpa region, and the rule below only sizes it here */
-
-.sumMetSpa .kinTagSpa { /* What: Kind Tag Span In Summary Meta Span. Why: Every mode pill should be the same size. How: This fixes it at a rhythm step with its label centered. */
-
-
-	text-align : center;
-	width      : calc( var( --ver-rhy-p06 ) * 1rem ); /* Vertical Rhythm Base Plus 6 ~= 78.751px */
-
-
-}
-
-.sumFraSpa { /* What: Summary Fraction Span. Why: A wider fraction would shift this row's pill out of line with its siblings. How: This fixes it at a rhythm step, right-aligned in small muted tabular mono. */
-
-
-	color                : var( --tex-mut-col );                /* Text Muted Color = oklch( 0.5 0.012 250 ) */
-	font-family          : var( --fon-fam-sec );                /* Font Family Secondary = 'Geist Mono', ui-monospace, SFMono-Regular, monospace */
-	font-size            : var( --fon-siz-bas );                /* Font Size Base = 11px */
-	font-variant-numeric : tabular-nums;
-	text-align           : right;
-	width                : calc( var( --ver-rhy-p05 ) * 1rem ); /* Vertical Rhythm Base Plus 5 ~= 59.447px */
-
-
-}
-
-.sumRatSpa { /* What: Summary Rate Span. Why: The fire rate is the row's main number. How: This sets it bold in the accent, right-aligned at a minimum width. */
-
-
-	color                : var( --acc-mai-col );                /* Accent Main Color = oklch( 0.5 0.14 250 ) */
-	font-family          : var( --fon-fam-sec );                /* Font Family Secondary = 'Geist Mono', ui-monospace, SFMono-Regular, monospace */
-	font-size            : var( --fon-siz-p01 );                /* Font Size Base Plus 1 ~= 14.572px */
-	font-variant-numeric : tabular-nums;
-	font-weight          : 600;
-	min-width            : calc( var( --ver-rhy-p04 ) * 1rem ); /* Vertical Rhythm Base Plus 4 ~= 44.876px */
-	text-align           : right;
-
-
-}
-
-/* #endregion sumMetSpa */
-
-/* #endregion sumIteIte */
-
-/* #endregion sumLisUno */
-
-
-
 /* #region ranHeaDiv */
 
 .ranHeaDiv { /* What: Rank Header Div. Why: A breakdown's kicker and its sort toggle share the top row. How: This spreads them across a centered row. */
@@ -1693,8 +1326,42 @@
 
 
 }
+.staTagSpa { /* What: Stats Tag Span. Why: A status like "inactive" reads as a small outlined chip. How: This draws a small uppercase mono pill that never shrinks. */
 
-/* What: Stats Tag Span Pointer. Why: The deleted tag beside an item name draws the same outlined chip as the summary rows. How: Its rule is written once, in the sumNamSpa region above. */
+
+	align-items    : center;
+	border         : var( --bor-wid-sma ) solid var( --bor-mai-col ); /* Border Width Small ~= 0.499px, Border Main Color = oklch( 0.91 0.005 240 ) */
+	border-radius  : 999px;
+	color          : var( --tex-mut-col );                            /* Text Muted Color = oklch( 0.5 0.012 250 ) */
+	display        : inline-flex;
+	flex           : 0 0 auto;
+	font-family    : var( --fon-fam-sec );                            /* Font Family Secondary = 'Geist Mono', ui-monospace, SFMono-Regular, monospace */
+	font-size      : var( --fon-siz-bas );                            /* Font Size Base = 11px */
+	height         : calc( var( --ver-rhy-p01 ) * 1rem );             /* Vertical Rhythm Base Plus 1 ~= 19.304px */
+	letter-spacing : 0.04em;
+	padding        : 0 var( --spa-hor-m03 );                          /* Spacing Horizontal Base Minus 3 ~= 6.268px */
+	text-transform : uppercase;
+
+
+}
+.staTagSpa--was { /* What: Stats Tag Span Was. Why: An item that returned but hasn't been picked since reads in the accent rather than muted. How: This tints the chip in the accent. */
+
+
+	background   : var( --acc-tin-col );                                                /* Accent Tint Color = oklch( 0.95 0.025 250 ) */
+	border-color : oklch( from var( --acc-mai-col ) l c h / var( --cdn-pow-003-rec ) ); /* Accent Main Color = oklch( 0.5 0.14 250 ), Core-Design-Number to the Power of 3 Reciprocal ~= 0.430 */
+	color        : var( --acc-mai-col );                                                /* Accent Main Color = oklch( 0.5 0.14 250 ) */
+
+
+}
+.staTagSpa--deleted { /* What: Stats Tag Span Deleted. Why: A deleted item's tag warns in a warm danger tint. How: This tints the chip red. */
+
+
+	background   : oklch( from var( --err-mai-col ) l c h / var( --cdn-pow-009-rec ) ); /* Error Main Color = oklch( 0.55 0.17 25 ), Core-Design-Number to the Power of 9 Reciprocal ~= 0.080 */
+	border-color : oklch( from var( --err-mai-col ) l c h / var( --cdn-pow-003-rec ) ); /* Error Main Color = oklch( 0.55 0.17 25 ), Core-Design-Number to the Power of 3 Reciprocal ~= 0.430 */
+	color        : var( --err-mai-col );                                                /* Error Main Color = oklch( 0.55 0.17 25 ) */
+
+
+}
 
 /* #endregion namRowSpa */
 
@@ -1727,7 +1394,7 @@
 
 }
 
-/* What: Stats Tag Span Pointer. Why: The inactive and was-inactive tags beside the value draw the same outlined chip as the summary rows. How: Its rule is written once, in the sumNamSpa region above. */
+/* What: Stats Tag Span Pointer. Why: The inactive and was-inactive tags beside the value draw the same outlined chip as the summary rows. How: Its rule is written once, in the namRowSpa region above. */
 
 
 /* #region ranValSpa */
@@ -1980,6 +1647,338 @@
 /* #endregion ranIteIte */
 
 /* #endregion ranLisUno */
+
+
+
+/* #region sumHeaDiv */
+
+.sumHeaDiv { /* What: Summary Header Div. Why: A summary card's kicker and its headline stats share the top. How: This spreads them across a wrapping baseline row, wrapping at about 425px wide and below on the Reminders card. */
+
+
+	align-items     : baseline;
+	display         : flex;
+	flex-wrap       : wrap;
+	gap             : var( --spa-ver-bas ) var( --spa-hor-bas ); /* Spacing Vertical Base ~= 14.572px, Spacing Horizontal Base ~= 14.572px */
+	justify-content : space-between;
+	margin-bottom   : var( --spa-ver-m01 );                      /* Spacing Vertical Base Minus 1 = 11px */
+
+
+}
+
+/* What: Stats Kicker Div Pointer. Why: The summary card opens with the same small eyebrow label as every stats card. How: Its rule sits in the kicRowDiv region. */
+
+
+/* #region sumNumDiv */
+
+.sumNumDiv { /* What: Summary Numbers Div. Why: The headline stats sit side by side. How: This lines them up in a spaced row. */
+
+
+	display : flex;
+	gap     : var( --spa-hor-p01 ); /* Spacing Horizontal Base Plus 1 ~= 19.304px */
+
+
+}
+.conSumDiv .sumHeaDiv .sumNumDiv { /* What: Summary Numbers Div In Summary Header Div In Conditional Summary Div. Why: The Conditionals card's stats would fit beside its title but should break like the Reminders card's for consistency. How: This forces them onto their own line. */
+
+
+	flex-basis : 100%;
+
+
+}
+
+/* #region sumStaSpa */
+
+.sumStaSpa { /* What: Summary Stat Span. Why: Each stat is a number with a label. How: This sets the label muted. */
+
+
+	color     : var( --tex-mut-col ); /* Text Muted Color = oklch( 0.5 0.012 250 ) */
+	font-size : var( --fon-siz-p01 ); /* Font Size Base Plus 1 ~= 14.572px */
+
+
+}
+
+.staNumStr { /* What: Stat Number Strong. Why: The number leads its label. How: This sets it large, bold, and tabular in body color. */
+
+
+	color                : var( --tex-mai-col ); /* Text Main Color = oklch( 0.17 0.012 250 ) */
+	font-family          : var( --fon-fam-sec ); /* Font Family Secondary = 'Geist Mono', ui-monospace, SFMono-Regular, monospace */
+	font-size            : var( --fon-siz-p02 ); /* Font Size Base Plus 2 ~= 19.304px */
+	font-variant-numeric : tabular-nums;
+	font-weight          : 600;
+	margin-right         : var( --spa-hor-m05 ); /* Spacing Horizontal Base Minus 5 ~= 3.572px */
+
+
+}
+
+/* #endregion sumStaSpa */
+
+/* #endregion sumNumDiv */
+
+/* #endregion sumHeaDiv */
+
+
+
+/* #region sumLisUno */
+
+.sumLisUno { /* What: Summary List Unordered. Why: The conditionals stack as ruled rows. How: This clears the list styling and stacks the rows. */
+
+
+	display        : flex;
+	flex-direction : column;
+	list-style     : none;
+	margin         : var( --spa-ver-m05 ) 0 0; /* Spacing Vertical Base Minus 5 ~= 3.572px */
+	padding        : 0;
+
+
+}
+
+
+/* #region sumIteIte */
+
+.sumIteIte { /* What: Summary Item Item. Why: Each conditional pairs its name with its mode and numbers, divided from the one above. How: This spreads them across a centered row over a hairline. */
+
+
+	align-items     : center;
+	border-top      : var( --bor-wid-bas ) solid var( --bor-mai-col ); /* Border Width Base ~= 1.160px, Border Main Color = oklch( 0.91 0.005 240 ) */
+	display         : flex;
+	gap             : var( --spa-hor-m01 );                            /* Spacing Horizontal Base Minus 1 = 11px */
+	justify-content : space-between;
+	padding         : var( --spa-ver-m02 ) 0;                          /* Spacing Vertical Base Minus 2 ~= 8.304px */
+
+
+}
+.sumIteIte:first-child { /* What: Summary Item Item First. Why: The first row needs no divider. How: This drops its border. */
+
+
+	border-top : 0;
+
+
+}
+
+/* #region sumNamSpa */
+
+.sumNamSpa { /* What: Summary Name Span. Why: The name and its tag share the row's left. How: This lines them up in a centered row that can shrink. */
+
+
+	align-items : center;
+	display     : flex;
+	font-size   : var( --fon-siz-p01 ); /* Font Size Base Plus 1 ~= 14.572px */
+	gap         : var( --spa-hor-m02 ); /* Spacing Horizontal Base Minus 2 ~= 8.304px */
+	min-width   : 0;
+
+
+}
+
+/* What: Stats Tag Span Pointer. Why: The deleted and inactive tags beside a name draw the same outlined chip as the ranked rows. How: Its rules are written once, in the namRowSpa region above. */
+
+/* #endregion sumNamSpa */
+
+
+
+/* #region sumMetSpa */
+
+.sumMetSpa { /* What: Summary Meta Span. Why: The mode pill, fraction, and rate sit together at the row's end. How: This lines them up on a baseline row that never shrinks. */
+
+
+	align-items : baseline;
+	display     : flex;
+	flex        : 0 0 auto;
+	gap         : var( --spa-hor-m01 ); /* Spacing Horizontal Base Minus 1 = 11px */
+
+
+}
+
+/* What: Kind Tag Span Pointer. Why: The mode or kind pill draws the same outlined chip as the conditional rows' pill. How: Its base and recurring rules sit in the conValSpa region, and the rule below only sizes it here */
+
+.sumMetSpa .kinTagSpa { /* What: Kind Tag Span In Summary Meta Span. Why: Every mode pill should be the same size. How: This fixes it at a rhythm step with its label centered. */
+
+
+	text-align : center;
+	width      : calc( var( --ver-rhy-p06 ) * 1rem ); /* Vertical Rhythm Base Plus 6 ~= 78.751px */
+
+
+}
+
+.sumFraSpa { /* What: Summary Fraction Span. Why: A wider fraction would shift this row's pill out of line with its siblings. How: This fixes it at a rhythm step, right-aligned in small muted tabular mono. */
+
+
+	color                : var( --tex-mut-col );                /* Text Muted Color = oklch( 0.5 0.012 250 ) */
+	font-family          : var( --fon-fam-sec );                /* Font Family Secondary = 'Geist Mono', ui-monospace, SFMono-Regular, monospace */
+	font-size            : var( --fon-siz-bas );                /* Font Size Base = 11px */
+	font-variant-numeric : tabular-nums;
+	text-align           : right;
+	width                : calc( var( --ver-rhy-p05 ) * 1rem ); /* Vertical Rhythm Base Plus 5 ~= 59.447px */
+
+
+}
+
+.sumRatSpa { /* What: Summary Rate Span. Why: The fire rate is the row's main number. How: This sets it bold in the accent, right-aligned at a minimum width. */
+
+
+	color                : var( --acc-mai-col );                /* Accent Main Color = oklch( 0.5 0.14 250 ) */
+	font-family          : var( --fon-fam-sec );                /* Font Family Secondary = 'Geist Mono', ui-monospace, SFMono-Regular, monospace */
+	font-size            : var( --fon-siz-p01 );                /* Font Size Base Plus 1 ~= 14.572px */
+	font-variant-numeric : tabular-nums;
+	font-weight          : 600;
+	min-width            : calc( var( --ver-rhy-p04 ) * 1rem ); /* Vertical Rhythm Base Plus 4 ~= 44.876px */
+	text-align           : right;
+
+
+}
+
+/* #endregion sumMetSpa */
+
+/* #endregion sumIteIte */
+
+/* #endregion sumLisUno */
+
+
+
+/* #region breBloDiv */
+
+.breBloDiv { /* What: Breakdown Block Div. Why: A breakdown shows its proportion bar over its legend. How: This stacks them with a gap under the kicker. */
+
+
+	display        : flex;
+	flex-direction : column;
+	gap            : var( --spa-ver-bas ); /* Spacing Vertical Base ~= 14.572px */
+	margin-top     : var( --spa-ver-m01 ); /* Spacing Vertical Base Minus 1 = 11px */
+
+
+}
+
+
+/* #region breBarDiv */
+
+.breBarDiv { /* What: Breakdown Bar Div. Why: The segments read as one rounded proportion bar. How: This lays them out in a clipped pill at the m01 rhythm step on a faint track. */
+
+
+	background    : var( --bor-fil-col );                /* Border Fill Color = oklch( 0.93 0.005 240 ) */
+	border-radius : 999px;
+	display       : flex;
+	height        : calc( var( --ver-rhy-m01 ) * 1rem ); /* Vertical Rhythm Base Minus 1 = 11px */
+	overflow      : hidden;
+
+
+}
+
+.barSegSpa { /* What: Bar Segment Span. Why: Each segment's width is its share, and should ease when it changes. How: This fills the bar's height and eases its width. */
+
+
+	height     : 100%;
+	transition : width var( --dur-tra-p02 ) var( --mot-dec-eas ); /* Duration Transition Base Plus 2 ~= 277.0ms, Motion Decelerate Easing = cubic-bezier( .2, .7, .3, 1 ) */ /* What: Layout Width Glide. Why: Each segment's neighbors have to give up or take the space it changes by, which a transform can't make them do. How: This eases the segment's own width so the bar's other shares shift along with it. */
+
+
+}
+.barSegSpa + .barSegSpa { /* What: Bar Segment Span Following. Why: Neighboring segments need a hairline between them. How: This draws a surface-colored line on its left. */
+
+
+	box-shadow : calc( var( --bor-wid-bas ) * -1 ) 0 0 var( --bac-sur-col ); /* Border Width Base ~= -1.160px, Background Surface Color = oklch( 0.975 0.004 240 ) */
+
+
+}
+@media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Bar Segment Span. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
+
+
+	.barSegSpa { /* What: Still Bar Segment Span. Why: The change should happen at once. How: This turns its transition off. */
+
+
+		transition : none;
+
+
+	}
+
+
+}
+
+/* #endregion breBarDiv */
+
+
+
+/* #region breLegUno */
+
+.breLegUno { /* What: Breakdown Legend Unordered. Why: The legend lists each segment under the bar. How: This stacks its rows. */
+
+
+	display        : flex;
+	flex-direction : column;
+	gap            : 0;
+
+
+}
+
+
+/* #region legIteIte */
+
+.legIteIte { /* What: Legend Item Item. Why: Each row pairs a swatch and label with the count and share, divided from the next. How: This lines them up in a row under a hairline. */
+
+
+	align-items   : center;
+	border-bottom : var( --bor-wid-sma ) solid var( --bor-mai-col ); /* Border Width Small ~= 0.499px, Border Main Color = oklch( 0.91 0.005 240 ) */
+	display       : flex;
+	font-size     : var( --fon-siz-p01 );                            /* Font Size Base Plus 1 ~= 14.572px */
+	gap           : var( --spa-hor-m01 );                            /* Spacing Horizontal Base Minus 1 = 11px */
+	padding       : var( --spa-ver-m02 ) 0;                          /* Spacing Vertical Base Minus 2 ~= 8.304px */
+
+
+}
+.legIteIte:last-child { /* What: Legend Item Item Last. Why: The last row needs no divider. How: This drops its border. */
+
+
+	border-bottom : 0;
+
+
+}
+
+.legDotSpa { /* What: Legend Dot Span. Why: Each row shows its segment's color. How: This draws a small rounded square that never shrinks. */
+
+
+	border-radius : var( --rad-bor-xsm );                /* Radius Border Extra Small ~= 3.572px */
+	flex-shrink   : 0;
+	height        : calc( var( --ver-rhy-m01 ) * 1rem ); /* Vertical Rhythm Base Minus 1 = 11px */
+	width         : calc( var( --ver-rhy-m01 ) * 1rem ); /* Vertical Rhythm Base Minus 1 = 11px */
+
+
+}
+
+.legLabSpa { /* What: Legend Label Span. Why: The segment's name reads in body color. How: This colors it. */
+
+
+	color : var( --tex-mai-col ); /* Text Main Color = oklch( 0.17 0.012 250 ) */
+
+
+}
+
+.legValSpa { /* What: Legend Value Span. Why: The count and the share after it sit at the row's right. How: This pushes it right with an auto left margin, in tabular mono. */
+
+
+	color                : var( --tex-mai-col ); /* Text Main Color = oklch( 0.17 0.012 250 ) */
+	font-family          : var( --fon-fam-sec ); /* Font Family Secondary = 'Geist Mono', ui-monospace, SFMono-Regular, monospace */
+	font-size            : var( --fon-siz-p01 ); /* Font Size Base Plus 1 ~= 14.572px */
+	font-variant-numeric : tabular-nums;
+	margin-left          : auto;
+
+
+}
+
+.legPerSpa { /* What: Legend Percent Span. Why: The share follows the count in a fixed column. How: This sets it at a fixed rhythm-step width, right-aligned in small muted mono. */
+
+
+	color                : var( --tex-mut-col );                /* Text Muted Color = oklch( 0.5 0.012 250 ) */
+	font-family          : var( --fon-fam-sec );                /* Font Family Secondary = 'Geist Mono', ui-monospace, SFMono-Regular, monospace */
+	font-size            : var( --fon-siz-bas );                /* Font Size Base = 11px */
+	font-variant-numeric : tabular-nums;
+	text-align           : right;
+	width                : calc( var( --ver-rhy-p04 ) * 1rem ); /* Vertical Rhythm Base Plus 4 ~= 44.876px */
+
+
+}
+
+/* #endregion legIteIte */
+
+/* #endregion breLegUno */
+
+/* #endregion breBloDiv */
 
 
 
