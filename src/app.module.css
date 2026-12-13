@@ -1014,6 +1014,19 @@
 
 
 }
+@container appRooDiv ( max-width : 720px ) { /* What: Narrow Rail Scrim Div In Side Placement App Root Div. Why: The scrim only belongs to the drawer rail. How: This applies only when the app is 720px wide or less. */
+
+
+	.appRooDiv[data-placement='side'] .raiScrDiv { /* What: Narrow Rail Scrim Div In Side Placement App Root Div. Why: With the side placement as a drawer, an open rail dims the content. How: This shows the scrim. */
+
+
+		display : block;
+
+
+	}
+
+
+}
 @keyframes raiScrDivOpenFadeIn { /* What: Rail Scrim Div Open Fade In Keyframes. Why: The scrim should dim the page in rather than snap on. How: This fades it in from nothing. */
 
 
@@ -1050,19 +1063,6 @@
 
 
 		opacity : 0;
-
-
-	}
-
-
-}
-@container appRooDiv ( max-width : 720px ) { /* What: Narrow Rail Scrim Div In Side Placement App Root Div. Why: The scrim only belongs to the drawer rail. How: This applies only when the app is 720px wide or less. */
-
-
-	.appRooDiv[data-placement='side'] .raiScrDiv { /* What: Narrow Rail Scrim Div In Side Placement App Root Div. Why: With the side placement as a drawer, an open rail dims the content. How: This shows the scrim. */
-
-
-		display : block;
 
 
 	}
