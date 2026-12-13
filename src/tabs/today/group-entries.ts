@@ -48,6 +48,58 @@ type TodGroTyp = { entArr : TodRowTyp[], namStr : string }; // What: Today Group
 
 // #region Helpers
 
+// #region samVisFun
+
+/**
+ * samVisFun = Sample Visible Function
+ *
+ * @summary
+ * Whether a sample picker or task keeps its mini-tour launcher card. It has
+ * to be a hidden sample. Once the first-time checklist is done it also has
+ * to be unresolved, and no real record of its kind may share its name,
+ * since re-prompting a setup the person already did would be redundant.
+ * During the first-time checklist neither check applies, since finishing a
+ * sample's own tutorial deliberately creates a real record with the
+ * sample's name and resolves its entry, and the card has to stay.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param staAppObj - State App Object: {@link useAppStaFun}
+ * @param rcdCurObj - Record Current Object: The picker or task being
+ *                    checked.
+ * @param samIdeArr - Sample Identifier Array: The sample IDs of that kind,
+ *                    ONB_SPI_ARR or ONB_STI_ARR.
+ * @param allRcdArr - All Record Array: Every picker or task of that kind.
+ * @param cheDonBoo - Checklist Done Boolean: Whether the first-time
+ *                    checklist has concluded.
+ *
+ * @returns Whether the record's launcher card stays.
+ *
+ * @example
+ * ```ts
+ * samVisFun(staAppObj, rcdCurObj, samIdeArr, allRcdArr, true) // => false
+ * ```
+ *
+*/
+
+function samVisFun ( staAppObj : StaAppTyp, rcdCurObj : { hidden? : boolean, id : string, name : string }, samIdeArr : string[], allRcdArr : { id : string, name : string }[], cheDonBoo : boolean ) : boolean {
+
+
+	const isaSamBoo = Boolean( rcdCurObj.hidden && samIdeArr.includes( rcdCurObj.id ) );                                                        // What: Is-A Sample Boolean. Why: Only a hidden sample offers a launcher card at all. How: This checks the hidden flag and samIdeArr membership.
+	const isaDonBoo = Boolean( cheDonBoo && ONB_CHE_OBJ.entLooFun( staAppObj, rcdCurObj.id ) );                                                 // What: Is-A Done Boolean. Why: Once the checklist concludes, a resolved card vanishes for good instead of staying with an Undo toggle. How: This looks up the record's own checklist entry, only once cheDonBoo is true.
+	const namTakBoo = cheDonBoo && allRcdArr.some( ( othRcdObj ) => !samIdeArr.includes( othRcdObj.id ) && othRcdObj.name === rcdCurObj.name ); // What: Name Taken Boolean. Why: Once the checklist concludes, a real record sharing the sample's exact name means the person already made their own. How: This searches the non-sample records for a matching name, only once cheDonBoo is true.
+
+
+
+	return isaSamBoo && !isaDonBoo && !namTakBoo; // What: Visible Return. Why: The card stays only for a hidden sample that is neither resolved nor already copied. How: This combines the three checks above.
+
+
+}
+
+// #endregion samVisFun
+
+
+
 // #region groEntFun
 
 /**
@@ -199,27 +251,11 @@ function groEntFun ( staAppObj : StaAppTyp ) : TodGroTyp[] {
 	for ( const curPicObj of staAppObj.pickers ) { // What: Sample Picker Card Loop. Why: One launcher card is needed per still-hidden, still-relevant sample picker. How: This walks every picker, skipping anything that isn't a currently-hidden sample.
 
 
-		if ( !curPicObj.hidden || !ONB_SPI_ARR.includes( curPicObj.id ) ) continue; // What: Non-Sample Guard. Why: Only a hidden sample picker gets a launcher card at all. How: This skips any picker that is not hidden, or not one of the fixed sample IDs.
+		if ( !samVisFun( staAppObj, curPicObj, ONB_SPI_ARR, staAppObj.pickers, cheDonBoo ) ) continue; // What: Launcher Card Guard. Why: Only a hidden sample whose card is still on offer gets a launcher card at all. How: This skips any picker samVisFun rejects.
 
 
 
-		const isaDonBoo = !!ONB_CHE_OBJ.entLooFun( staAppObj, curPicObj.id ); // What: Is-A Done Boolean. Why: A card's own resolved/unresolved state decides both its own display and whether it should vanish post-checklistDone. How: This checks ONB_CHE_OBJ for an existing entry against this picker's own ID.
-
-
-		if ( cheDonBoo && isaDonBoo ) continue; // What: Replay Resolved Guard. Why: Post-checklistDone, a resolved card vanishes for good the moment it resolves instead of sticking around with an Undo toggle, since there is no closing Generate card left to synchronize a batch disappearance against. How: This drops curPicObj's own card once it is both post-checklistDone and already resolved.
-
-
-
-		if ( cheDonBoo ) { // What: Replay Collision Branch. Why: Only matters post-checklistDone; during the original first-time checklist this must stay a no-op, since finishing this exact tutorial deliberately creates a real picker sharing the sample's own name (addPicFun's own dedup skips hidden pickers for this reason, see store.ts), and running this check then would immediately "collide" with its own result. How: This checks for a same-named real picker and drops the card if one already exists.
-
-
-			const namTakBoo = staAppObj.pickers.some( ( othPicObj ) => !ONB_SPI_ARR.includes( othPicObj.id ) && othPicObj.name === curPicObj.name ); // What: Name Taken Boolean. Why: A real picker sharing this sample's exact name means re-prompting it would be redundant. How: This checks every non-sample picker's own name against curPicObj's own name.
-
-
-			if ( namTakBoo ) continue; // What: Collision Skip. Why: A colliding real picker means this sample's own card should stop offering itself. How: This drops curPicObj's own card once namTakBoo is true.
-
-
-		}
+		const isaDonBoo = !!ONB_CHE_OBJ.entLooFun( staAppObj, curPicObj.id ); // What: Is-A Done Boolean. Why: A card's own resolved/unresolved state decides its own display. How: This checks ONB_CHE_OBJ for an existing entry against this picker's own ID.
 
 
 
@@ -476,7 +512,7 @@ function merOrdFun ( fulOrdArr : string[] | null | undefined, prsNewArr : string
 
 // #region Exports
 
-export { groEntFun, merOrdFun, type TodGroTyp, type TodRowTyp }; // What: Named Exports. Why: These are the module's two helpers and the types of their rows and groups. How: This exports both helpers and both types by name.
+export { groEntFun, merOrdFun, samVisFun, type TodGroTyp, type TodRowTyp }; // What: Named Exports. Why: These are the module's three helpers and the types of their rows and groups. How: This exports the three helpers and both types by name.
 
 // #endregion Exports
 

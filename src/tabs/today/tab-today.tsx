@@ -50,6 +50,7 @@ import { RemSecCom    } from './reminders-section.tsx';             // What: Rem
 import { RemTouCom    } from '../../onboarding/reminder-tours.tsx'; // What: Reminder Tour Component. Why: A reminder mini-tour never leaves Today, so it is rendered directly here rather than lifted to app.tsx. How: This is rendered while minTouObj holds a 'reminder' kind entry.
 import { REO_NAM_OBJ  } from './reorder.ts';                        // What: Reorder Namespace Object. Why: Edit Mode's group and item drag-to-reorder both need the shared pointer-drag mechanism. How: This is called via REO_NAM_OBJ.staDraFun inside groDraFun/iteDraFun.
 import { rhyPixFun    } from '../../utils/rhythm.ts';               // What: Rhythm Pixel Function. Why: Pixel layout math here needs the same step sizes the stylesheet uses. How: This returns a vertical rhythm step in pixels at the current root font size.
+import { samVisFun    } from './group-entries.ts';                  // What: Sample Visible Function. Why: Whether a sample picker or task keeps its launcher card is one decision shared with the cards themselves. How: This filters the samples counted toward the ring and rail.
 import { scrBehFun    } from '../../utils/motion.ts';               // What: Scroll Behavior Function. Why: Script-driven scrolls here should jump instead of glide for a user who prefers reduced motion. How: This is called for each scroll's behavior.
 import { staFreFun    } from './fresh-cue.ts';                      // What: Stage Fresh Function. Why: A just-checked row stages its brief fresh cue the same way in every list. How: This is called with the state setter, the row's ID, and the duration step the cue lasts.
 import { TAS_NAM_OBJ  } from '../../core/tasks.ts';                 // What: Tasks Namespace Object. Why: Reminders due today, their anchor date, and their ring/rail eligibility are all computed through this shared namespace. How: This is called throughout for its reminder helpers, such as visTodFun.
@@ -938,52 +939,6 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 
-	// #region samVisFun
-
-	/**
-	 * samVisFun = Sample Visible Function
-	 *
-	 * @summary
-	 * Whether a sample picker or task's launcher card is on screen, and so
-	 * counts toward the ring and rail. It has to be a hidden sample, and
-	 * outside the first-time checklist phase it also has to be unresolved and
-	 * not share its name with a real record of its kind.
-	 *
-	 * @author z4nta0 <https://github.com/z4nta0>
-	 *
-	 * @param rcdCurObj - Record Current Object: The sample picker or task
-	 *                    being checked.
-	 * @param samIdeArr - Sample Identifier Array: The sample IDs of that kind,
-	 *                    ONB_SPI_ARR or ONB_STI_ARR.
-	 * @param allRcdArr - All Record Array: Every picker or task of that kind.
-	 *
-	 * @returns Whether the sample's launcher card counts toward the ring and
-	 *          rail.
-	 *
-	 * @example
-	 * ```ts
-	 * samVisFun(rcdCurObj, samIdeArr, allRcdArr) // => true
-	 * ```
-	 *
-	*/
-
-	const samVisFun = ( rcdCurObj : { hidden? : boolean, id : string, name : string }, samIdeArr : string[], allRcdArr : { id : string, name : string }[] ) => { // What: Sample Visible Function. Why: A sample picker or task card only counts toward the ring while its own card is actually on screen, and that rule is identical for both kinds. How: This checks that rcdCurObj is a hidden sample, then (only once cheDonBoo) that it is still unresolved and not name-collided with a real record.
-
-
-		const isaOpeBoo = shoCheBoo || !ONB_CHE_OBJ.entLooFun( staAppObj, rcdCurObj.id );                                                            // What: Is-An Open Boolean. Why: During a replay a resolved card is no longer rendered, so it must drop out of the count. How: This is always true in the first-time phase, otherwise true only while the card has no checklist entry.
-		const isaSamBoo = Boolean( rcdCurObj.hidden && samIdeArr.includes( rcdCurObj.id ) );                                                         // What: Is-A Sample Boolean. Why: Only a hidden sample offers a launcher card. How: This checks the hidden flag and samIdeArr membership.
-		const isaUniBoo = shoCheBoo || !allRcdArr.some( ( othRcdObj ) => !samIdeArr.includes( othRcdObj.id ) && othRcdObj.name === rcdCurObj.name ); // What: Is-A Unique Boolean. Why: During a replay a sample whose name a real record already took stops offering its card. How: This is always true in the first-time phase, otherwise true only when no real record shares the sample's own name.
-
-
-
-		return isaSamBoo && isaOpeBoo && isaUniBoo; // What: Visible Return. Why: The card is on screen only when every one of those conditions holds. How: This returns their combination.
-
-
-	};
-
-	// #endregion samVisFun
-
-
 
 	// #region samDonFun
 
@@ -1032,16 +987,16 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 	const picCarNum = ( shoCheBoo || repActBoo ) // What: Picker Card Number. Why: This is the ring's and rail's total of sample picker launcher cards currently on screen. How: This counts every visible sample picker card, or 0 while neither gate is open.
-		? staAppObj.pickers.filter( ( curPicObj ) => samVisFun( curPicObj, ONB_SPI_ARR, staAppObj.pickers ) ).length // What: Visible Count Branch. Why: A gate is open, so on-screen picker cards count. How: This counts the pickers samVisFun accepts.
-		: 0; // What: Closed Branch. Why: Neither gate is open, so no picker cards are showing. How: This returns 0.
+		? staAppObj.pickers.filter( ( curPicObj ) => samVisFun( staAppObj, curPicObj, ONB_SPI_ARR, staAppObj.pickers, cheDonBoo ) ).length // What: Visible Count Branch. Why: A gate is open, so on-screen picker cards count. How: This counts the pickers samVisFun accepts.
+		: 0;                                                                                                                               // What: Closed Branch. Why: Neither gate is open, so no picker cards are showing. How: This returns 0.
 
 	const picDonNum = shoCheBoo // What: Picker Done Number. Why: The first-time phase counts every resolved sample picker card as done. How: This counts resolved sample pickers, or 0 outside shoCheBoo.
 		? staAppObj.pickers.filter( ( curPicObj ) => samDonFun( curPicObj, ONB_SPI_ARR ) ).length // What: Done Count Branch. Why: The checklist phase is showing. How: This counts the pickers samDonFun accepts.
 		: 0;                                                                                      // What: Closed Branch. Why: Outside the first-time phase nothing counts as done here. How: This returns 0.
 
 	const tasCarNum = ( shoCheBoo || repActBoo ) // What: Task Card Number. Why: Same reasoning as picCarNum, for sample reminders. How: This counts every visible sample task card, or 0 while neither gate is open.
-		? tasAllArr.filter( ( curTasObj ) => samVisFun( curTasObj, ONB_STI_ARR, tasAllArr ) ).length // What: Visible Count Branch. Why: A gate is open, so on-screen task cards count. How: This counts the tasks samVisFun accepts.
-		: 0;                                                                                         // What: Closed Branch. Why: Neither gate is open, so no task cards are showing. How: This returns 0.
+		? tasAllArr.filter( ( curTasObj ) => samVisFun( staAppObj, curTasObj, ONB_STI_ARR, tasAllArr, cheDonBoo ) ).length // What: Visible Count Branch. Why: A gate is open, so on-screen task cards count. How: This counts the tasks samVisFun accepts.
+		: 0;                                                                                                               // What: Closed Branch. Why: Neither gate is open, so no task cards are showing. How: This returns 0.
 
 	const tasDonNum = shoCheBoo // What: Task Done Number. Why: The first-time phase counts every resolved sample task card as done. How: This counts resolved sample tasks, or 0 outside shoCheBoo.
 		? tasAllArr.filter( ( curTasObj ) => samDonFun( curTasObj, ONB_STI_ARR ) ).length // What: Done Count Branch. Why: The checklist phase is showing. How: This counts the tasks samDonFun accepts.
