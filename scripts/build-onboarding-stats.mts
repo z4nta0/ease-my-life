@@ -6,6 +6,7 @@
 import patModObj from 'node:path'; // What: Path Module Object. Why: The output file's absolute path is built from this script's own folder. How: This takes a directory name and joins path parts for CUR_DIR_STR and OUT_PAT_STR.
 
 
+import { DAY_IND_ARR   } from '../src/utils/date.ts';                 // What: Day Index Array. Why: The sample pickers run on every weekday, the one decision the app shares through this list. How: This holds every weekday number from 0 to 6, copied where it's stored.
 import { DAY_MIL_NUM   } from '../src/utils/date.ts';                 // What: Day Milliseconds Number. Why: Day counts and day horizons here are worked out from millisecond timestamps. How: This is the length in milliseconds a difference of two local-midnight timestamps is divided by, or a day offset is multiplied by.
 import { fileURLToPath } from 'node:url';                             // What: File URL To Path. Why: ESM modules have no __dirname, so this script reconstructs its own folder. How: This converts import.meta.url for CUR_DIR_STR.
 import { isoDayFun     } from '../src/utils/date.ts';                 // What: ISO Day Function. Why: Today's day index needs the same local-calendar YYYY-MM-DD key the app stores. How: This formats today's date as that key in simDatFun.
@@ -170,7 +171,7 @@ const buiIteFun = () : Partial< IteRcdTyp >[] => ONB_ASP_ARR.flatMap( ( curPicOb
 const buiPicFun = () : Partial< PicRcdTyp >[] => ONB_ASP_ARR.map( ( curPicObj ) => ( { // What: Build Picker Function. Why: The pick simulator needs real picker records, not their bare seed definitions. How: This maps each ONB_ASP_ARR entry to the record shape addPicFun builds.
 
 
-	daysOfWeek : [ 0, 1, 2, 3, 4, 5, 6 ], // What: Days Of Week. Why: The sample pickers run every day. How: This lists all seven weekdays.
+	daysOfWeek : [ ...DAY_IND_ARR ],      // What: Days Of Week. Why: The sample pickers run every day. How: This copies the list of all seven weekdays.
 	easeMax    : 20,                      // What: Ease Maximum. Why: A new picker without its own latest drift gets the default. How: This mirrors addPicFun's default.
 	easeMin    : 10,                      // What: Ease Minimum. Why: A new picker without its own soonest drift gets the default. How: This mirrors addPicFun's default.
 	group      : curPicObj.group,         // What: Group. Why: Each sample picker keeps its own group. How: This copies it from the definition.
