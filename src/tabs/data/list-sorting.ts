@@ -32,6 +32,10 @@ type SorRowTyp = { actBoo? : boolean | null, booNum? : number | null, couNum? : 
 
 // #region Constants
 
+const DEF_SOR_STR = 'name-asc'; // What: Default Sort String. Why: A Data tab list with no saved sort choice starts in name order. How: Each list reads its saved key and falls back to this one.
+
+
+
 // #region SOR_COM_OBJ
 
 /**
@@ -476,7 +480,7 @@ function sorEntFun ( rowOneObj : SorRowTyp, rowTwoObj : SorRowTyp, sorKeyStr : s
 
 // #region Exports
 
-export { freEdiFun, SOR_COM_OBJ, sorEntFun, type SorRowTyp }; // What: Named Exports. Why: These are the list sorting helpers, the shared sort options, and the sort row's type. How: This exports sorEntFun, freEdiFun, SOR_COM_OBJ, and the sort row type by name.
+export { DEF_SOR_STR, freEdiFun, SOR_COM_OBJ, sorEntFun, type SorRowTyp }; // What: Named Exports. Why: These are the default sort key, the list sorting helpers, the shared sort options, and the sort row's type. How: This exports DEF_SOR_STR, sorEntFun, freEdiFun, SOR_COM_OBJ, and the sort row type by name.
 
 // #endregion Exports
 

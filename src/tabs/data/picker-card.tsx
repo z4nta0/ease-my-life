@@ -14,6 +14,7 @@ import { CatHeaCom   } from './section-parts.tsx';       // What: Category Heade
 import { CatTogCom   } from './section-parts.tsx';       // What: Category Toggle Component. Why: Each nested disclosure needs its own toggle. How: This is rendered above the Controls and Items bodies.
 import { cloOpeFun   } from './row-close.ts';            // What: Close Open Function. Why: A row closes the same guarded way in every list. How: This is called with the row's ID and the open row setter.
 import { ColDisCom   } from '../../ui/collapse.tsx';     // What: Collapse Disclosure Component. Why: The card, its Controls and Items disclosures, and each item row share the same collapse-height animation. How: This wraps each of those bodies, deferring its mount until it opens.
+import { DEF_SOR_STR } from './list-sorting.ts';         // What: Default Sort String. Why: A list with no saved sort choice starts in name order. How: This is the sort key every Data tab list falls back to.
 import { EntEdiCom   } from '../../ui/entry-editor.tsx'; // What: Entry Editor Component. Why: A picker's own item editor must stay an exact copy of Today's. How: This is aliased to IteEdiCom and rendered once per open item row.
 import { finRowFun   } from './row-close.ts';            // What: Finish Row Function. Why: A row's close work runs the same steps in every list. How: This is called with the work to run once the row has collapsed.
 import { firTarFun   } from '../../ui/focus-handoff.ts'; // What: First Target Function. Why: A deleted item row must name its first focus choice and its fallbacks as one lookup. How: This is called in the item editor's delete handler.
@@ -302,7 +303,7 @@ function PicCarCom ( { actStoObj, buiOpeFun, canNewFun, cloIteFun, colMapObj, co
 
 	// #region Item Sorting
 
-	const iteSorStr = staAppObj.ui?.dataSort?.[ picCurObj.id ] || 'name-asc';              // What: Item Sort String. Why: Every picker's own item list needs its own persisted sort choice. How: This reads staAppObj.ui.dataSort at this picker's own ID, falling back to 'name-asc'.
+	const iteSorStr = staAppObj.ui?.dataSort?.[ picCurObj.id ] || DEF_SOR_STR;             // What: Item Sort String. Why: Every picker's own item list needs its own persisted sort choice. How: This reads staAppObj.ui.dataSort at this picker's own ID, falling back to 'name-asc'.
 	const falEasObj = isaEasBoo ? PIC_NAM_OBJ.aveEasFun( picIteArr, picCurObj.id ) : null; // What: Fallback Ease Object. Why: An item with no ease band of its own falls back to the same average the picking engine itself uses. How: This is computed once per card, shared by both the sort entries and every item row below.
 
 
