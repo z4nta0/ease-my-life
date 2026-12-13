@@ -60,8 +60,6 @@ const { notSubFun, subAddFun } = subMakFun(); // What: Notify Subscribers Functi
 
 // #region Helpers
 
-// #region Permission Requests
-
 const askCheFun = () => !!stoGetFun( STG_NAM_OBJ.NOT_ASK_STR );    // What: Ask Check Function. Why: askOncFun below must not prompt again once a prompt has been answered. How: This reports whether the one-time "asked" flag has already been written.
 const notSupFun = () => typeof window.Notification === 'function'; // What: Notification Support Function. Why: Every other function below needs to know whether the browser has the Notification API at all before doing anything else with it. How: This checks that window.Notification exists and is itself a function.
 
@@ -219,8 +217,6 @@ async function reqPerFun () : Promise< PerStaTyp > {
 }
 
 // #endregion reqPerFun
-
-// #endregion Permission Requests
 
 
 
