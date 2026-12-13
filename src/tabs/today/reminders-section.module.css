@@ -1072,6 +1072,10 @@
 
 
 
+/* What: Inline Editor Div Pointer. Why: A saved reminder's inline editor uses the same card as the quick-add form's editor. How: Its rule sits in the inlEdiDiv region under remAddDiv. */
+
+
+
 /* #region skiConDiv */
 
 .skiConDiv { /* What: Skip Confirm Div. Why: Skipping a reminder asks first, in a recessed card under it. How: This spreads the question and its actions across a wrapping row and fades the card in, wrapping its actions under the question at about 445px wide and below for its longest date. */
