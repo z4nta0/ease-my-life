@@ -1479,6 +1479,19 @@
 
 /* #endregion ranValSpa */
 
+.metNumSpa { /* What: Metric Number Span. Why: A count metric shows one number per row. How: This sets tabular mono right-aligned, never shrinking. */
+
+
+	color                : var( --tex-mai-col );                /* Text Main Color = oklch( 0.17 0.012 250 ) */
+	flex                 : 0 0 auto;
+	font-family          : var( --fon-fam-sec );                /* Font Family Secondary = 'Geist Mono', ui-monospace, SFMono-Regular, monospace */
+	font-size            : var( --fon-siz-p01 );                /* Font Size Base Plus 1 ~= 14.572px */
+	font-variant-numeric : tabular-nums;
+	min-width            : calc( var( --ver-rhy-p03 ) * 1rem ); /* Vertical Rhythm Base Plus 3 ~= 33.876px */
+	text-align           : right;
+
+
+}
 .conValSpa .metNumSpa { /* What: Metric Number Span In Conditional Value Span. Why: Every row's number should line up. How: This fixes it at a rhythm step. */
 
 
@@ -1633,19 +1646,8 @@
 
 }
 
-.metNumSpa { /* What: Metric Number Span. Why: A count metric shows one number per row. How: This sets tabular mono right-aligned, never shrinking. */
+/* What: Metric Number Span Pointer. Why: A count metric shows one number per row in the breakdown rows too. How: Its base rule is written once, in the conValSpa region above. */
 
-
-	color                : var( --tex-mai-col );                /* Text Main Color = oklch( 0.17 0.012 250 ) */
-	flex                 : 0 0 auto;
-	font-family          : var( --fon-fam-sec );                /* Font Family Secondary = 'Geist Mono', ui-monospace, SFMono-Regular, monospace */
-	font-size            : var( --fon-siz-p01 );                /* Font Size Base Plus 1 ~= 14.572px */
-	font-variant-numeric : tabular-nums;
-	min-width            : calc( var( --ver-rhy-p03 ) * 1rem ); /* Vertical Rhythm Base Plus 3 ~= 33.876px */
-	text-align           : right;
-
-
-}
 .breValSpa .metNumSpa { /* What: Metric Number Span In Breakdown Value Span. Why: Every row's number should line up. How: This fixes it at a rhythm step. */
 
 
