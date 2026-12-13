@@ -373,6 +373,13 @@
 
 
 }
+.hetCelBut:active { /* What: Pressed Heat Cell Button. Why: A press should register before anything else happens. How: This presses it in slightly. */
+
+
+	transform : scale( 0.97 ); /* What: Press Scale. Why: A press should register before anything else happens. How: This shrinks the control by 3%, a literal, since the only step within 10% is 1, which would undo the press. */
+
+
+}
 @media ( prefers-reduced-motion : reduce ) { /* What: Reduced Motion Heat Cell Button. Why: Someone who asked for less motion shouldn't see this move. How: This applies only when the reduced-motion preference is set. */
 
 
@@ -387,14 +394,6 @@
 
 }
 /* What: Heat Cell Italic And Button Level Pointer. Why: The legend's sample cells and the grid's day cells share their five level tints, which sit in the hetLegDiv region where the legend renders first. How: This comment marks where the grid's cells would read them. */
-
-.hetCelBut:active { /* What: Pressed Heat Cell Button. Why: A press should register before anything else happens. How: This presses it in slightly. */
-
-
-	transform : scale( 0.97 ); /* What: Press Scale. Why: A press should register before anything else happens. How: This shrinks the control by 3%, a literal, since the only step within 10% is 1, which would undo the press. */
-
-
-}
 
 /* #endregion hetGriDiv */
 
