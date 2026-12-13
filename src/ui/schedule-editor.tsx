@@ -264,6 +264,57 @@ function reaPhrFun ( visResObj : TodVisTyp ) : string {
 
 // #region Components
 
+type AdcProTyp = { ancHinEle : React.ReactNode, opeBoo : boolean }; // What: Anchor-Fade-Component Props Type. Why: The counted-from hint is shown or collapsed by whether its interval is above 1. How: This types AncFadCom's props.
+
+// #region AncFadCom
+
+/**
+ * AncFadCom = Anchor Fade Component
+ *
+ * @summary
+ * Wraps the counted-from hint in a collapse that opens only while the
+ * interval is above 1, with a plain div inside it that fades the hint in
+ * each time it mounts.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param props.ancHinEle - Anchor Hint Element: The hint shown inside the
+ *                          collapse.
+ * @param props.opeBoo    - Open Boolean: Whether the collapse is open.
+ *
+ * @returns The collapsed, fading counted-from hint.
+ *
+ * @example
+ * ```tsx
+ * AncFadCom({ ancHinEle, opeBoo }) // => <AncFadCom />
+ * ```
+ *
+*/
+
+function AncFadCom ( { ancHinEle, opeBoo } : AdcProTyp ) : React.JSX.Element {
+
+
+	return (
+
+
+		<ColDisCom open={ opeBoo }>{ /* What: Collapse Disclosure Component. Why: The counted-from hint is only meaningful while the interval is above 1. How: This animates ancHinEle open only while opeBoo holds. */ }
+
+
+			<div className={ cssModObj.ancFadDiv }>{ ancHinEle }</div>{ /* What: Anchor Fade Div Element. Why: The counted-from hint needs its own fade wrapper distinct from ColDisCom's own height animation. How: This renders ancHinEle inside a plain div that CSS fades in each time it mounts. */ }
+
+
+		</ColDisCom>
+
+
+	);
+
+
+}
+
+// #endregion AncFadCom
+
+
+
 type DlcProTyp = { ariLabStr : string, desIdeStr : string, ediValBoo : boolean, isoValStr : string, labTexStr : string, minIsoStr? : string, onChange : ( datIsoStr : string ) => void, onEdiSetFun : ( ediValBoo : boolean ) => void }; // What: Date-Link-Component Props Type. Why: Each date link shows its own date and editing state and hands back each change. How: This types DatLinCom's props.
 
 // #region DatLinCom
@@ -536,13 +587,10 @@ function FreFieCom ( { ancHinEle, ariLabStr, desIdeStr, intValNum, maxValStr, on
 
 
 
-			<ColDisCom open={ ( intValNum || 1 ) > 1 }>{ /* What: Collapse Disclosure Component. Why: The counted-from hint is only meaningful once the interval is above 1. How: This animates ancHinEle open only while that condition holds. */ }
-
-
-				<div className={ cssModObj.ancFadDiv }>{ ancHinEle }</div>{ /* What: Anchor Fade Div Element. Why: The counted-from hint needs its own fade wrapper distinct from ColDisCom's own height animation. How: This renders ancHinEle inside a plain div that CSS fades in each time it mounts. */ }
-
-
-			</ColDisCom>
+			<AncFadCom
+				ancHinEle={ ancHinEle }
+				opeBoo={ ( intValNum || 1 ) > 1 } // What: Anchor Fade Open Condition. Why: The counted-from hint is only meaningful once the interval is above 1. How: This is true while intValNum, read as 1 when unset, is above 1.
+			/>{ /* What: Anchor Fade Component. Why: This is the counted-from hint, collapsed until the interval is above 1. How: This renders AncFadCom with the shared anchor hint. */ }
 
 
 		</div>
@@ -1034,13 +1082,10 @@ function SchEdiCom ( { aniExtBoo = false, layVarStr, onPatTasFun, staAppObj, tas
 
 
 
-						<ColDisCom open={ ( tasRcdObj.interval || 1 ) > 1 }>{ /* What: Collapse Disclosure Component. Why: The counted-from hint is only meaningful once interval is above 1 week. How: This animates ancHinEle open only while that condition holds. */ }
-
-
-							<div className={ cssModObj.ancFadDiv }>{ ancHinEle }</div>{ /* What: Anchor Fade Div Element. Why: The counted-from hint needs its own fade wrapper distinct from ColDisCom's own height animation. How: This renders ancHinEle inside a plain div that CSS fades in each time it mounts. */ }
-
-
-						</ColDisCom>
+						<AncFadCom
+							ancHinEle={ ancHinEle }
+							opeBoo={ ( tasRcdObj.interval || 1 ) > 1 } // What: Anchor Fade Open Condition. Why: The counted-from hint is only meaningful once interval is above 1 week. How: This is true while the interval, read as 1 when unset, is above 1.
+						/>{ /* What: Anchor Fade Component. Why: This is the counted-from hint, collapsed until the interval is above 1 week. How: This renders AncFadCom with the shared anchor hint. */ }
 
 
 
