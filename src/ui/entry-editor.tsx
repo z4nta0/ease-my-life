@@ -15,6 +15,7 @@ import { EasRowCom   } from './ease-rows.tsx';      // What: Ease Row Component.
 import { EdiFooCom   } from './editor-footer.tsx';  // What: Editor Footer Component. Why: The item editor's "Delete"/"Cancel"/"Save" row and its delete confirm are the shared footer. How: This is rendered at the bottom of EntEdiCom, with the item editor's own classes and blocked "Delete" tip.
 import { EUR_WAR_STR } from '../constants.ts';      // What: Ease-Up-Range Warning String. Why: An ease-up item's Soonest/Latest row needs its own explanatory warning text. How: This is passed as an InfTipCom's own label prop inside EasRowCom.
 import { InfTipCom   } from './info-tip.tsx';       // What: Info Tip Component. Why: The ease range rows need an inline explanation of what their values mean. How: This renders an info bubble carrying EUR_WAR_STR next to those rows.
+import { NonRowCom   } from './ease-rows.tsx';      // What: None Row Component. Why: A random item's "No weight" row is shared with the conditional controls. How: This is rendered in place of the weight stepper when the item's picker is random.
 import { PIC_NAM_OBJ } from '../core/pickers.ts';   // What: Pickers Namespace Object. Why: An item with no ease band of its own falls back to its picker's average band, and the ease day range converts between drift values and days. How: This is called for the ease band and day conversion helpers (PIC_NAM_OBJ.aveEasFun, for one) and read for the full-charge ceiling and default band constants.
 import { TogSwiCom   } from './toggle-switch.tsx';  // What: Toggle Switch Component. Why: The Active row's switch is shared with the conditional controls. How: This is rendered in EntEdiCom's Active row.
 import { WeiSteCom   } from './weight-stepper.tsx'; // What: Weight Stepper Component. Why: The weight row's minus, value, and plus control is shared with the conditional controls' odds row. How: This is rendered in EntEdiCom's weight row for weighted and dynamic items.
@@ -421,27 +422,10 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 				) : ( // What: No-Weight Row Branch. Why: Random mode ignores weight entirely (it picks uniformly), so this row is purely informational. How: This renders a plain informational row with no stepper.
 
 
-					<div
-						className={ cssModObj.ediRowDiv }
-
-						data-element-name-hook='ediRowDiv'
-					>{ /* What: Editor Row Div Element. Why: Random mode still needs a Weight row for layout parity, but with no editable control. How: This renders a fixed explanatory subtitle and a plain "No weight" note instead of any stepper. Its data-element-name-hook is read by the tours and help mode. */ }
-
-
-						<div className={ cssModObj.ediLabDiv }>{ /* What: Editor Label Div Element. Why: The label and its fixed explanatory subtitle read as one stacked cluster. How: This wraps the label span and the subtitle span below. */ }
-
-
-							<span className={ cssModObj.ediNamSpa }>Weight</span>{ /* What: Editor Name Span Element. Why: This is the row's own heading text. How: This renders the literal word "Weight". */ }
-
-							<span className={ cssModObj.ediSubSpa }>truly random items have equal chance</span>{ /* What: Editor Sub Span Element. Why: The user still deserves an explanation for why no weight control appears. How: This renders a fixed explanatory sentence. */ }
-
-
-						</div>
-
-						<span className={ cssModObj.weiNonSpa }>No weight</span>{ /* What: Weight None Span Element. Why: This row still needs some visible content where a control would otherwise sit. How: This renders the literal phrase "No weight". */ }
-
-
-					</div>
+					<NonRowCom
+						claObj={ cssModObj }
+						subTexStr='truly random items have equal chance'
+					/> // What: None Row Component. Why: Random mode ignores weight entirely, so the shared "Weight" row is purely informational. How: This shows a fixed subtitle and a "No weight" note in place of a stepper.
 
 
 				) }

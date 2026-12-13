@@ -14,11 +14,12 @@ import { NumSteCom } from './number-stepper.tsx'; // What: Number Stepper Compon
  * ease-rows.tsx = Ease Rows
  *
  * @summary
- * The two settings rows the item editor and the conditional controls share
- * for an ease-up or ease-down mode: the full-charge row ("Fill" or "Refill")
- * and the bound row ("Soonest"/"Shortest" or "Latest"/"Longest"). Each caller
- * hands in its own module's classes, since the two editors style the same
- * markup differently, along with the label, the subtitle, and the handlers.
+ * The settings rows the item editor and the conditional controls share for
+ * their modes: the full-charge row ("Fill" or "Refill") and the bound row
+ * ("Soonest"/"Shortest" or "Latest"/"Longest") of the ease modes, and the
+ * "No weight" row of random mode. Each caller hands in its own module's
+ * classes, since the two editors style the same markup differently, along
+ * with the label, the subtitle, and the handlers.
  *
  * Sections:
  *  - Components
@@ -245,13 +246,86 @@ function EasRowCom ( { ariLabStr, claObj, dayValNum, isaDowBoo, labTexStr, maxVa
 
 // #endregion EasRowCom
 
+
+type NrcProTyp = { claObj : Record< string, string >, subTexStr : string, weiHooStr? : string }; // What: None-Row-Component Props Type. Why: Each editor's no-weight row differs only in its classes, its subtitle, and whether its note carries a hook. How: This takes the caller's classes, the subtitle text, and an optional hook for the note.
+
+// #region NonRowCom
+
+/**
+ * NonRowCom = None Row Component
+ *
+ * @summary
+ * Renders the "Weight" row of a random-mode item or conditional: its label,
+ * a subtitle saying why there is nothing to set, and a "No weight" note in
+ * place of a control. The note carries its own hook only when the caller
+ * names one, since help mode and the tours find it in one editor and not the
+ * other.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param props.claObj    - Class Object: The caller's own module classes,
+ *                          which style the row.
+ * @param props.subTexStr - Sub Text String: The subtitle under the "Weight"
+ *                          label.
+ * @param props.weiHooStr - Weight Hook String: The hook the "No weight" note
+ *                          carries, left off when not given.
+ *
+ * @returns The "Weight" row with its "No weight" note.
+ *
+ * @example
+ * ```tsx
+ * NonRowCom({ claObj, subTexStr, weiHooStr }) // => <NonRowCom />
+ * ```
+ *
+*/
+
+function NonRowCom ( { claObj, subTexStr, weiHooStr } : NrcProTyp ) : React.JSX.Element {
+
+
+	return (
+
+
+		<div
+			className={ claObj.ediRowDiv }
+
+			data-element-name-hook='ediRowDiv'
+		>{ /* What: Editor Row Div Element. Why: A random item or conditional still shows a Weight row for layout parity, with no control to set. How: This wraps the label block and the "No weight" note. Its data-element-name-hook is read by the tours and help mode. */ }
+
+
+			<div className={ claObj.ediLabDiv }>{ /* What: Editor Label Div Element. Why: The row's own title and its subtitle need to sit together. How: This wraps the "Weight" title span and the subtitle span below. */ }
+
+
+				<span className={ claObj.ediNamSpa }>Weight</span>{ /* What: Editor Name Span Element. Why: This names what the row would otherwise control. How: This renders the literal word "Weight". */ }
+
+				<span className={ claObj.ediSubSpa }>{ subTexStr }</span>{ /* What: Editor Sub Span Element. Why: The user needs to understand why there is no weight control for this mode. How: This renders subTexStr. */ }
+
+
+			</div>
+
+			<span
+				className={ claObj.weiNonSpa }
+
+				data-element-name-hook={ weiHooStr }
+			>No weight</span>{ /* What: Weight None Span Element. Why: This fills the control slot the other modes use for an adjustable value. How: This renders the literal text "No weight". Its data-element-name-hook, when given, is read by help mode and the tours. */ }
+
+
+		</div>
+
+
+	);
+
+
+}
+
+// #endregion NonRowCom
+
 // #endregion Components
 
 
 
 // #region Exports
 
-export { ChrRowCom, EasRowCom }; // What: Named Exports. Why: The item editor and the conditional controls share both rows. How: This exports ChrRowCom and EasRowCom by name.
+export { ChrRowCom, EasRowCom, NonRowCom }; // What: Named Exports. Why: The item editor and the conditional controls share these rows. How: This exports ChrRowCom, EasRowCom, and NonRowCom by name.
 
 // #endregion Exports
 

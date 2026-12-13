@@ -12,6 +12,7 @@ import { ChrRowCom    } from './ease-rows.tsx';         // What: Charge Row Comp
 import { ColDisCom    } from './collapse.tsx';          // What: Collapse Disclosure Component. Why: The mode hints and the per-mode settings blocks need to animate open and closed as the selected mode changes. How: This wraps each mode's hint text and each per-mode settings block in this file.
 import { CON_NAM_OBJ  } from '../core/conditionals.ts'; // What: Conditionals Namespace Object. Why: The odds stepper and a brand-new draft fall back to the shared default odds. How: This reads CON_NAM_OBJ.DEF_ODD_NUM.
 import { EasRowCom    } from './ease-rows.tsx';         // What: Ease Row Component. Why: The ease modes' "Soonest"/"Latest" bound rows are shared with the item editor. How: This is rendered once per bound in the ease-mode settings below.
+import { NonRowCom    } from './ease-rows.tsx';         // What: None Row Component. Why: Random mode's "No weight" row is shared with the item editor. How: This is rendered inside the random mode's row wrapper.
 import { norConFun    } from '../core/pickers.ts';      // What: Normalize Conditional Function. Why: A typed conditional name needs the same tidy-casing rule pickers themselves already use. How: This is called on the name field's own blur and inside conDraFun below.
 import { PIC_NAM_OBJ  } from '../core/pickers.ts';      // What: Pickers Namespace Object. Why: The ease steppers show a drift range as days and write typed days back as drift values, against the shared full-charge ceiling. How: This is called for its drift and day conversions, and read for its shared defaults, such as THR_VAL_NUM.
 import { SED_NAM_OBJ  } from '../state/seed.ts';        // What: Seed Namespace Object. Why: The mode radio below offers the modes and labels defined in the seed data. How: This is walked (MOD_DEF_OBJ) via Object.entries to render one radio option per mode.
@@ -561,31 +562,12 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 					>{ /* What: Conditional Type Div Element. Why: This groups the random mode's own single explanatory row using the shared editor row layout every other mode's settings reuse. How: This wraps the one editor row below. Its data-element-name-hook is read by help mode. */ }
 
 
-						<div
-							className={ cssModObj.ediRowDiv }
+						<NonRowCom
+							claObj={ cssModObj }
+							subTexStr={ RAN_NOT_STR }
 
-							data-element-name-hook='ediRowDiv'
-						>{ /* What: Editor Row Div Element. Why: This is the shared row layout (a label plus a control) reused across every mode's settings. How: This wraps the label block and the "No weight" text in place of an actual control. Its data-element-name-hook is read by the tours and help mode. */ }
-
-
-							<div className={ cssModObj.ediLabDiv }>{ /* What: Editor Label Div Element. Why: The row's own title and explanatory sub-text need to sit together. How: This wraps the "Weight" title span and the RAN_NOT_STR sub span below. */ }
-
-
-								<span className={ cssModObj.ediNamSpa }>Weight</span>{ /* What: Editor Name Span Element. Why: This names what the row would otherwise control. How: This renders the literal text "Weight". */ }
-
-								<span className={ cssModObj.ediSubSpa }>{ RAN_NOT_STR }</span>{ /* What: Editor Sub Span Element. Why: The user needs to understand why there is no weight control at all for this mode. How: This renders the fixed RAN_NOT_STR explanation. */ }
-
-
-							</div>
-
-							<span
-								className={ cssModObj.weiNonSpa }
-
-								data-element-name-hook='weiNonSpa'
-							>No weight</span>{ /* What: Weight None Span Element. Why: This fills the control slot the other modes use for an actual adjustable value. How: This renders the fixed literal text "No weight". Its data-element-name-hook is read by help mode. */ }
-
-
-						</div>
+							weiHooStr='weiNonSpa'
+						/>{ /* What: None Row Component. Why: Random mode has no odds to set, so the shared "Weight" row stands in for a control. How: This shows the RAN_NOT_STR explanation and a "No weight" note. Its data-element-name-hook values are read by help mode and the tours. */ }
 
 
 					</div>
