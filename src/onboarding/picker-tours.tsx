@@ -6,6 +6,7 @@
 import React from 'react'; // What: React. Why: This file's own PicTouCom component calls React.useState. How: This is used directly (React.useState) below, instead of importing individual named hooks.
 
 
+import { buiTs1Fun    } from './page-steps.tsx';                 // What: Build Tour-Step-1 Function. Why: Every picker tutorial opens on the Pickers nav-button step the page tours share. How: This is called in PicTouCom's steObjArr with the Pickers key and button label.
 import { emlTouObj    } from '../state/tour-bus.ts';             // What: Ease-My-Life Tour Object. Why: This publishes the running tour's prefill data for the real create-picker form and clears it again on every exit path. How: This is written to via .set() in the steps' run functions and the exit paths below, such as cloTouFun, and read via .get() in PicTouCom's Back handler.
 import { GuiTouCom    } from './tour-runner.tsx';                // What: Guided Tour Component. Why: This is the generic spotlight-tour engine that actually drives this picker mini-tour once its own intro modal is accepted. How: This is rendered while touPhaStr is 'tour', passed this file's own per-picker step array.
 import { IcoSvgCom    } from '../ui/icon.tsx';                   // What: Icon SVG Component. Why: The intro modal needs a recognizable glyph identifying this as a picker tutorial. How: This is rendered inside the intro modal's icon prop below.
@@ -430,9 +431,9 @@ const ITE_STE_OBJ = { // What: Items Step Object. Why: This step highlights the 
  * keeps it on Details rather than jumping to Items). resBoo is false: this and
  * every step through the Create Picker step only has a target because the
  * create-picker form is open, which a reload does not survive (see resBoo's
- * own doc comment in onboarding/tour-runner.tsx). Only NAV_STE_OBJ and
- * buiNewFun's own step stay resBoo, since neither depends on the form already
- * being open.
+ * own doc comment in onboarding/tour-runner.tsx). Only the Pickers nav step
+ * and buiNewFun's own step stay resBoo, since neither depends on the form
+ * already being open.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -454,44 +455,6 @@ const NAM_STE_OBJ = { // What: Name Step Object. Why: This step highlights the c
 };
 
 // #endregion NAM_STE_OBJ
-
-
-
-// #region NAV_STE_OBJ
-
-/**
- * NAV_STE_OBJ = Nav Step Object
- *
- * @summary
- * Step 1 is identical for every picker tutorial: just the Pickers nav button
- * itself, cirBoo so "Next" stays disabled and the user has to actually click
- * the real icon to advance. Body copy is kept in sync with the Pickers page
- * tour's own Step 1 (NAV_TAR_OBJ.picker plus its own buiTs1Fun suffix, see
- * onboarding/page-steps.tsx) by explicit request; the step still has to stay
- * on Today (tabStr: 'today') rather than pre-navigating, so there is something
- * left for the user's own click to do. Only the copy is shared, not the step
- * object itself.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
-*/
-
-const NAV_STE_OBJ = { // What: Nav Step Object. Why: Every picker tutorial's own Step 1 is this exact same step, highlighting the real Pickers nav button. How: This is spread as-is into every picker's own steObjArr below.
-
-
-	bacBoo : false,                            // What: Back Boolean. Why: This is every picker tutorial's own very first step, so there is nothing to go back to. How: GuiTouCom hides its own "Back" button whenever this is false.
-	cirBoo : true,                             // What: Click-Is-Required Boolean. Why: The click itself is the thing being taught, not just a gate. How: GuiTouCom disables "Next" and only advances once the real target is clicked.
-	priStr : 'Next',                           // What: Primary String. Why: This step's own coach card needs a label for its main action button. How: GuiTouCom renders this as the button's own visible text.
-	selStr : '[data-tab-button-key="picker"]', // What: Selector String. Why: This step highlights the real Pickers nav button. How: GuiTouCom spotlights whatever this selector matches.
-	tabStr : 'today',                          // What: Tab String. Why: GuiTouCom needs to know which app tab this step's own target lives on. How: This is read by GuiTouCom's own tab-sync effect.
-	titStr : 'The Pickers Page',               // What: Title String. Why: This step's own coach card needs a heading naming what it does. How: GuiTouCom renders this as the step's own heading text.
-
-	bodEle : <>The Pickers page is <b>where you can create new pickers</b> and can be found using the shuffle icon indicated here. You can also <b>manually run any picker, as well as send a specific item to your todo list</b>, from the Pickers page. Go ahead and click the “Pickers” page’s button now.</> // What: Body Element. Why: This step's own coach card needs a plain description of what the Pickers page does. How: GuiTouCom renders this as the step's own descriptive paragraph, written as JSX so specific phrases can be bolded.
-
-
-};
-
-// #endregion NAV_STE_OBJ
 
 
 
@@ -794,11 +757,12 @@ const buiNamFun = ( picIdeStr : string ) : TouSteTyp => ({ // What: Build Name F
  * @summary
  * Lands at the top of the Pickers page (sttBoo) and highlights the real "Add
  * New Picker" tab, cirBoo again, the same teaching-the-real-interface pattern
- * as NAV_STE_OBJ above. runFun() publishes the sample's own data as the
- * emlTouObj bus's prefill, timed so the real click (which natively opens the
- * form via the button's own onClick, not this runFun()) ends up mounting
- * PicForCom with it already applied. See the design-rationale comment on
- * PicTouCom below for why this specific ordering matters.
+ * as the shared Pickers nav step from buiTs1Fun. runFun() publishes the
+ * sample's own data as the emlTouObj bus's prefill, timed so the real click
+ * (which natively opens the form via the button's own onClick, not this
+ * runFun()) ends up mounting PicForCom with it already applied. See the
+ * design-rationale comment on PicTouCom below for why this specific ordering
+ * matters.
  *
  * "Add New Picker" is the first tab in the strip (tab-picker.tsx), not the
  * last; no rhsBoo is needed here. It used to sit last, which broke a Replay
@@ -1072,7 +1036,7 @@ function PicTouCom ( { actIdeStr, actStoObj, onCloTouFun, picIdeStr, selTabFun, 
 	const steObjArr = [ // What: Step Object Array. Why: GuiTouCom needs this sample's own full ordered step list, varying in length by mode (isaEasBoo/useWeiBoo/isaDynBoo above decide which optional steps are included). How: This concatenates the shared steps with whichever mode-specific ones apply.
 
 
-		NAV_STE_OBJ,                                                                // What: Nav Step Object. Why: This is every picker tutorial's own shared Step 1, highlighting the real Pickers nav button. How: This is inserted as steObjArr's own first entry.
+		buiTs1Fun( 'picker', undefined, 'Next', 'Pickers' ),                        // What: Step One Call. Why: This is every picker tutorial's own shared Step 1, highlighting the real Pickers nav button. How: This builds it with no run function and the "Pickers" button named in its click sentence, as the first entry.
 		buiNewFun( picIdeStr, staAppObj ),                                          // What: Build New Function Call. Why: This is Step 2, highlighting the real "Add New Picker" tab and staging this sample's own prefill data. How: This calls buiNewFun with picIdeStr and staAppObj.
 		NAM_STE_OBJ,                                                                // What: Name Step Object. Why: This step highlights the create-picker form's own Name field. How: This is inserted as steObjArr's own next entry.
 		GRO_STE_OBJ,                                                                // What: Group Step Object. Why: This step highlights the create-picker form's own Group field. How: This is inserted as steObjArr's own next entry.
