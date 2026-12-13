@@ -537,6 +537,8 @@
 
 
 
+/* #region remExtDiv */
+
 .remExtDiv { /* What: Reminder Extra Div. Why: Switching the repeat kind swaps the fields below it, and the new ones should fade in rather than snap. How: This fades the block in each time it remounts. */
 
 
@@ -557,6 +559,10 @@
 
 
 }
+
+/* What: Form Field Div Pointer. Why: The fields inside the fade wrapper are form field divs like the others. How: Their rules sit in the forFieDiv region. */
+
+/* #endregion remExtDiv */
 
 /* #endregion schEdiDiv */
 
