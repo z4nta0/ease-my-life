@@ -21,6 +21,7 @@ import { durMilFun    } from '../../utils/rhythm.ts';        // What: Duration M
 import { FilButCom    } from '../../ui/fill-button.tsx';     // What: Fill Button Component. Why: An ease-up or ease-down picker's Item Controls need a "Fill all" or "Refill all" control. How: This is rendered inside PicConCom's Item Controls group.
 import { IcoSvgCom    } from '../../ui/icon.tsx';            // What: Icon SVG Component. Why: PicConCom's own buttons and rows need recognizable glyphs. How: This is rendered throughout PicConCom.
 import { InfTipCom    } from '../../ui/info-tip.tsx';        // What: Info Tip Component. Why: A disabled control or a truncated label still needs to explain itself on demand. How: This wraps those controls throughout PicConCom.
+import { ModHinCom    } from '../../ui/mode-hint.tsx';       // What: Mode Hint Component. Why: A mode's hint reads the same wherever the mode is described. How: This is rendered with the site's own tag, class, and hook.
 import { MON_ABB_ARR  } from '../../utils/date.ts';          // What: Month Abbreviation Array. Why: The yearly month selects need a short label per month. How: This is mapped to one option per month.
 import { MON_FUL_ARR  } from '../../utils/date.ts';          // What: Month Full Array. Why: The yearly cadence summary names its month in full. How: This is indexed by anchorMonth minus 1.
 import { MonSelCom    } from '../../ui/date-selects.tsx';    // What: Month Select Component. Why: Both yearly date modes offer the shared month select. How: This is rendered once in each, with this editor's select class and abbreviated month names.
@@ -1106,29 +1107,11 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 									>{ /* What: Collapse Disclosure Component. Why: The hint expands/collapses on selection change, so the old row's hint folds away while the new one grows. How: This opens only for the currently-selected mode, and a brand-new draft's hint is already open when it first mounts (isaInsBoo). */ }
 
 
-										{ Array.isArray( modValObj.hinArr ) ? ( // What: Hint Content Check. Why: A mode's own hint can be either one paragraph or several. How: This maps every paragraph to its own span when hint is an array, otherwise renders the single hint directly.
-
-
-											modValObj.hinArr.map( ( parCurStr, parIndNum ) => ( // What: Paragraph Hints Branch. Why: A multi-paragraph hint needs one span per paragraph. How: This maps each paragraph string to its own hint span.
-
-
-												<span
-													key={ parIndNum }
-
-													className={ cssModObj.modHinSpa }
-												>{ parCurStr }</span> // What: Mode Hint Span Element. Why: Each paragraph renders as its own hint line. How: This renders parCurStr, keyed by its index.
-
-
-											) )
-
-
-										) : ( // What: Single-String Hint Branch. Why: A one-paragraph hint needs a single hint line instead of a list. How: This renders modValObj.hinArr directly in one hint span.
-
-
-											<span className={ cssModObj.modHinSpa }>{ modValObj.hinArr }</span> // What: Mode Hint Span Element. Why: A one-paragraph hint needs just one span. How: This renders modValObj.hinArr directly.
-
-
-										) }
+										<ModHinCom
+											claStr={ cssModObj.modHinSpa }
+											hinAny={ modValObj.hinArr }
+											tagStr='span'
+										/>{ /* What: Mode Hint Component. Why: A mode's own hint can be one paragraph or several, each on its own hint line. How: This renders the shared hint with the modHinSpa class, as spans. */ }
 
 
 									</ColDisCom>

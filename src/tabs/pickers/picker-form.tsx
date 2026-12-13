@@ -20,6 +20,7 @@ import { emlTouObj    } from '../../state/tour-bus.ts';           // What: Ease-
 import { IcoSvgCom    } from '../../ui/icon.tsx';                 // What: Icon SVG Component. Why: Buttons and status rows throughout this file need a small recognizable glyph. How: This is rendered wherever an icon is needed, given a name and a size.
 import { IteAddCom    } from './pool-row-parts.tsx';              // What: Item Add Component. Why: The slot below the pool renders through the shared component. How: This renders the open item editor, the new-item editor, or the "Add Item" button.
 import { IteCarCom    } from './item-card.tsx';                   // What: Item Card Component. Why: Adding or editing a pool item opens the shared item card, holding the same weight/ease editor the Today tab uses. How: This is rendered below the pool list, wired to the local draft-item actions.
+import { ModHinCom    } from '../../ui/mode-hint.tsx';            // What: Mode Hint Component. Why: A mode's hint reads the same wherever the mode is described. How: This is rendered with the site's own tag, class, and hook.
 import { norConFun    } from '../../core/pickers.ts';             // What: Normalize Conditional Function. Why: A new inline conditional's name must be compared against existing ones the same way the store itself normalizes them. How: This is called on the conditional draft's own name before checking it for a collision.
 import { norGroFun    } from '../../core/pickers.ts';             // What: Normalize Group Function. Why: A newly-typed group name must be normalized the same way the store itself normalizes group names. How: This is called on the new-group input's value to compute the picker's effective group.
 import { penFacFun    } from './pending-edit.ts';                 // What: Pending Factory Function. Why: Opening an item's editor from any state works the same here as in the other Pickers file. How: This builds this file's own opePenFun and staEdiFun over its state.
@@ -1308,29 +1309,11 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 											<div className={ cssModObj.modNamDiv }>{ modInfObj.labStr }</div>{ /* What: Mode Name Div Element. Why: The mode needs its own readable name. How: This renders modInfObj.labStr. */ }
 
-											{ Array.isArray( modInfObj.hinArr ) ? ( // What: Hint Content Check. Why: A mode's own hint can be one paragraph or several. How: This maps every paragraph when hint is an array, otherwise renders the single hint.
-
-
-												modInfObj.hinArr.map( ( parTexStr, parIndNum ) => ( // What: Multi-Paragraph Hint Render. Why: Some modes explain themselves across more than one short paragraph. How: This maps modInfObj.hinArr to one div per entry when it's an array.
-
-
-													<div
-														key={ parIndNum }
-
-														className={ cssModObj.modHinDiv }
-													>{ parTexStr }</div> // What: Mode Hint Div Element. Why: Each paragraph renders as its own hint line. How: This renders parTexStr, keyed by its index.
-
-
-												) )
-
-
-											) : ( // What: Single-String Hint Branch. Why: A mode whose hint is one string needs a single hint line instead of a list. How: This renders modInfObj.hinArr directly in one hint div.
-
-
-												<div className={ cssModObj.modHinDiv }>{ modInfObj.hinArr }</div> // What: Mode Hint Div Element. Why: A mode with a string hint needs one short hint line. How: This renders modInfObj.hinArr directly when it's a plain string.
-
-
-											) }
+											<ModHinCom
+												claStr={ cssModObj.modHinDiv }
+												hinAny={ modInfObj.hinArr }
+												tagStr='div'
+											/>{ /* What: Mode Hint Component. Why: A mode's own hint can be one paragraph or several, each on its own hint line. How: This renders the shared hint with the modHinDiv class, as divs. */ }
 
 
 										</div>

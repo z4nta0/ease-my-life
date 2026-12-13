@@ -18,6 +18,7 @@ import { InfTipCom    } from '../../ui/info-tip.tsx';        // What: Info Tip C
 import { isaTruFun    } from '../../utils/guard.ts';         // What: Is-A Truthy Function. Why: Entries without an item drop out of the Today ID set. How: This filters them so the set holds only real IDs.
 import { IteAddCom    } from './pool-row-parts.tsx';         // What: Item Add Component. Why: The slot below the pool renders through the shared component. How: This renders the open item editor, the new-item editor, or the "Add Item" button.
 import { IteCarCom    } from './item-card.tsx';              // What: Item Card Component. Why: Adding or editing a pool item opens the shared item card, holding the same weight/ease editor the Today tab uses. How: This is rendered below the pool list, wired to either the real store actions or the local draft-item actions.
+import { ModHinCom    } from '../../ui/mode-hint.tsx';       // What: Mode Hint Component. Why: A mode's hint reads the same wherever the mode is described. How: This is rendered with the site's own tag, class, and hook.
 import { penFacFun    } from './pending-edit.ts';            // What: Pending Factory Function. Why: Opening an item's editor from any state works the same here as in the other Pickers file. How: This builds this file's own opePenFun and staEdiFun over its state.
 import { PIC_NAM_OBJ  } from '../../core/pickers.ts';        // What: Pickers Namespace Object. Why: This is the namespace of pure picking-engine functions this file drives each pick through. How: This is called for the pick engine's functions and read for its default values.
 import { PicForCom    } from './picker-form.tsx';            // What: Picker Form Component. Why: Editing a picker's details reuses the create form's Details step. How: This is rendered in place of the view while ediOpeBoo is on.
@@ -1014,35 +1015,12 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 
 
-			{ Array.isArray( modInfObj.hinArr ) ? ( // What: Hint Content Check. Why: A mode's own hint can be one paragraph or several. How: This maps every paragraph when hint is an array, otherwise renders the single hint.
-
-
-				modInfObj.hinArr.map( ( parTexStr, parIndNum ) => ( // What: Multi-Paragraph Hint Render. Why: Some modes explain themselves across more than one short paragraph. How: This maps modInfObj.hinArr to one <p> per entry when it's an array.
-
-
-					<p
-						key={ parIndNum }
-
-						className={ cssModObj.picHinPar }
-
-						data-element-name-hook='picHinPar'
-					>{ parTexStr }</p> // What: Picker Hint Paragraph Element. Why: Each paragraph renders as its own hint line. How: This renders parTexStr, keyed by its index. Its data-element-name-hook is read by help mode.
-
-
-				) )
-
-
-			) : ( // What: Single-Paragraph Hint Render. Why: Most modes only need one short explanation. How: This renders modInfObj.hinArr directly when it's a plain string.
-
-
-				<p
-					className={ cssModObj.picHinPar }
-
-					data-element-name-hook='picHinPar'
-				>{ modInfObj.hinArr }</p> // What: Picker Hint Paragraph Element. Why: A single-paragraph hint renders as one hint line. How: This renders modInfObj.hinArr directly. Its data-element-name-hook is read by help mode.
-
-
-			) }
+			<ModHinCom
+				claStr={ cssModObj.picHinPar }
+				hinAny={ modInfObj.hinArr }
+				hooStr='picHinPar'
+				tagStr='p'
+			/>{ /* What: Mode Hint Component. Why: A mode's own hint can be one paragraph or several, each in its own hint paragraph. How: This renders the shared hint with the picHinPar class and hook, as paragraphs. Its data-element-name-hook is read by help mode. */ }
 
 			<p
 				className={ cssModObj.picHinPar }

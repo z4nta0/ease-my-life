@@ -24,6 +24,7 @@ import { IcoSvgCom    } from '../../ui/icon.tsx';             // What: Icon SVG 
 import { InfTipCom    } from '../../ui/info-tip.tsx';         // What: Info Tip Component. Why: The "Spent" metric's no-completed-cycle case needs a small inline explanation. How: This renders a "?" bubble with its own label text next to that N/A value.
 import { isoDayFun    } from '../../utils/date.ts';           // What: ISO Day Function. Why: Dates are stored and compared as local-calendar YYYY-MM-DD keys. How: This formats a Date (or now) as that key.
 import { modEntFun    } from '../../ui/filter-rail.tsx';      // What: Mode Entry Function. Why: The Type rail's mode entries are built the same way on every tab. How: This builds one entry per mode in use for the rail's entry list.
+import { ModHinCom    } from '../../ui/mode-hint.tsx';        // What: Mode Hint Component. Why: A mode's hint reads the same wherever the mode is described. How: This is rendered with the site's own tag, class, and hook.
 import { PIC_NAM_OBJ  } from '../../core/pickers.ts';         // What: Pickers Namespace Object. Why: Ease ranges in this file read as soonest and latest days. How: This is called via PIC_NAM_OBJ.driDayFun wherever a drift-to-days conversion happens, and read for the default drift band, DEF_EAS_OBJ.
 import { PilTagCom    } from '../../ui/pill-tag.tsx';         // What: Pill Tag Component. Why: The single-picker header needs a small labelled pill showing the picker's own mode. How: This renders that pill, toned as 'mode'.
 import { SED_NAM_OBJ  } from '../../state/seed.ts';           // What: Seed Namespace Object. Why: Every picker mode's own display label and hint text live in this shared table. How: This is looked up (MOD_DEF_OBJ) by a picker's own mode key throughout the page.
@@ -3173,48 +3174,12 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 
-							{ ( () => { // What: Mode Hint Render. Why: A mode's own hint text can be either a single paragraph or several, and each needs wrapping in its own paragraph element. How: This reads the mode's own hint field and maps an array into one <p> per paragraph, or wraps a plain string in one.
-
-
-								const modHinAny = ( SED_NAM_OBJ.MOD_DEF_OBJ[ scoPicObj.mode ] || {} ).hinArr; // What: Mode Hint Any. Why: The render below needs this looked up once rather than twice. How: This reads the scoped picker's own mode's hint field, which may be a string or an array of strings.
-
-
-								if ( !Array.isArray( modHinAny ) ) { // What: Single Hint Guard. Why: A plain-string hint is just one paragraph. How: This returns it wrapped in a single picHinPar paragraph.
-
-
-									return (
-
-
-										<p
-											className={ cssModObj.picHinPar }
-
-											data-element-name-hook='picHinPar'
-										>{ modHinAny }</p> // What: Picker Hint Paragraph Element. Why: A plain-string hint needs just one paragraph element. How: This renders modHinAny. Its data-element-name-hook is read by help mode.
-
-
-									);
-
-
-								}
-
-
-
-								return modHinAny.map( ( parCurStr, parIndNum ) => ( // What: Paragraph Hint Return. Why: A multi-paragraph hint needs one paragraph element per entry. How: This maps each string to its own picHinPar paragraph, keyed by position.
-
-
-									<p
-										key={ parIndNum }
-
-										className={ cssModObj.picHinPar }
-
-										data-element-name-hook='picHinPar'
-									>{ parCurStr }</p> // What: Picker Hint Paragraph Element. Why: Each hint paragraph needs its own element. How: This renders parCurStr. Its data-element-name-hook is read by help mode.
-
-
-								) );
-
-
-							})() }
+							<ModHinCom
+								claStr={ cssModObj.picHinPar }
+								hinAny={ ( SED_NAM_OBJ.MOD_DEF_OBJ[ scoPicObj.mode ] || {} ).hinArr } // What: Mode Hint Any. Why: The hint is read from the scoped picker's own mode, which may be a string or an array of strings. How: This reads that mode's hint field, left undefined when the mode is unknown.
+								hooStr='picHinPar'
+								tagStr='p'
+							/>{ /* What: Mode Hint Component. Why: A mode's own hint text can be a single paragraph or several, each in its own paragraph element. How: This renders the shared hint with the picHinPar class and hook, as paragraphs. Its data-element-name-hook is read by help mode. */ }
 
 
 						</div>
