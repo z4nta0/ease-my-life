@@ -151,6 +151,82 @@ const SEC_SOR_ARR = [ // What: Section Sort Array. Why: The top-level Conditiona
 
 // #region Components
 
+type StcProTyp = { delMilNum : number, isaDisBoo : boolean, isaSelBoo : boolean, onSelFun : () => void, rowIdeStr? : string, scoKinStr : string, scoNamStr : string }; // What: Scope-Tab-Button-Component Props Type. Why: A Show box names its entrance delay, whether it is disabled and selected, what it does on click, its optional picker ID, and its two lines of text. How: This types ScoTabCom's props.
+
+// #region ScoTabCom
+
+/**
+ * ScoTabCom = Scope Tab Component
+ *
+ * @summary
+ * One box in the Data tab's Show row: its name and kind on two lines, marked
+ * selected while its scope is showing, entering after its own delay. The "All"
+ * box and every Conditionals, Reminders, and picker box are drawn by it.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param props.delMilNum - Delay Millisecond Number: The box's entrance
+ *                          animation delay in milliseconds.
+ * @param props.isaDisBoo - Is-A Disabled Boolean: Whether the box is disabled.
+ * @param props.isaSelBoo - Is-A Selected Boolean: Whether the box's scope is
+ *                          the one showing.
+ * @param props.onSelFun  - On Select Function: Called when the box is
+ *                          clicked.
+ * @param props.rowIdeStr - Row Identifier String: The ID of the picker the box
+ *                          stands for, defaulting to none.
+ * @param props.scoKinStr - Scope Kind String: The box's second line, naming
+ *                          its kind.
+ * @param props.scoNamStr - Scope Name String: The box's first line, naming its
+ *                          scope.
+ *
+ * @returns One Show box button.
+ *
+ * @example
+ * ```tsx
+ * ScoTabCom({ delMilNum, isaDisBoo, isaSelBoo, ... }) // => <ScoTabCom />
+ * ```
+ *
+*/
+
+function ScoTabCom ( { delMilNum, isaDisBoo, isaSelBoo, onSelFun, rowIdeStr, scoKinStr, scoNamStr } : StcProTyp ) : React.JSX.Element {
+
+
+	return (
+
+
+		<button
+			className={ cssModObj.scoTabBut }
+
+			style={{ animationDelay : delMilNum + 'ms' }}
+
+			data-element-name-hook='scoTabBut'
+			data-picker-row-identifier={ rowIdeStr }
+			data-tab-select-active={ isaSelBoo || undefined } // What: Tab Select Active Attribute. Why: The showing scope's tab should stand out in the strip. How: This sets the presence-only attribute while isaSelBoo is true.
+
+			disabled={ isaDisBoo }
+			type='button'
+
+			onClick={ onSelFun }
+		>{ /* What: Scope Tab Button Element. Why: Each box narrows the list to one scope: "All", "Conditionals", "Reminders", or one picker. How: This marks itself selected when isaSelBoo and runs onSelFun. Its data-element-name-hook is read by the tours, help mode, and the test suites. */ }
+
+
+			<span className={ cssModObj.scoNamSpa }>{ scoNamStr }</span>{ /* What: Scope Name Span Element. Why: Every box needs its own visible name. How: This renders scoNamStr. */ }
+
+			<span className={ cssModObj.scoKinSpa }>{ scoKinStr }</span>{ /* What: Scope Kind Span Element. Why: Every box also names its own kind: "Everything", a picker's mode, "Gates", or "Tasks". How: This renders scoKinStr. */ }
+
+
+		</button>
+
+
+	);
+
+
+}
+
+// #endregion ScoTabCom
+
+
+
 type DatScoTyp = { cliFun : () => void, ideStr? : string, keyStr : string, labStr : string, namStr : string, selBoo : boolean };                           // What: Data Scope Type. Why: The Show row mixes the "Conditionals" and "Reminders" boxes with one box per picker, and only a picker box carries a picker ID. How: This describes one scope box entry.
 type SecEntTyp = SorRowTyp & { draBoo? : boolean, kinStr : 'conditionals' | 'picker' | 'reminders', picObj? : PicRcdTyp & { includeInDaily? : boolean } }; // What: Section Entry Type. Why: The Data tab sorts its Conditionals, Reminders, and picker sections together, then renders each by kind, with the draft picker appended last. How: This adds the kind, the picker record, and the draft flag to a sortable row.
 type TdcProTyp = { actStoObj : ActStoTyp, onNavHomFun? : () => void, onNavTabFun? : ( tabIdeStr : string ) => void, staAppObj : StaAppTyp };               // What: Tab-Data-Component Props Type. Why: The Data tab reads and edits the whole app state and can navigate to other tabs. How: This types TabDatCom's props.
@@ -1497,27 +1573,15 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 						{ shoAllBoo && ( // What: All Box Check. Why: "All" only renders when shoEntArr itself decided to include it. How: This renders the "All" box only while shoAllBoo is true.
 
 
-							<button
-								className={ cssModObj.scoTabBut }
+							<ScoTabCom
+								delMilNum={ 0 }
+								isaDisBoo={ disShoBoo }
+								isaSelBoo={ curScoStr === 'all' }
+								scoKinStr='Everything'
+								scoNamStr='All'
 
-								style={{ animationDelay : '0ms' }}
-
-								data-element-name-hook='scoTabBut'
-								data-tab-select-active={ curScoStr === 'all' || undefined } // What: Tab Select Active Attribute. Why: The showing scope's tab should stand out in the strip. How: This sets the presence-only attribute while curScoStr === 'all' is true.
-
-								disabled={ disShoBoo }
-								type='button'
-
-								onClick={ () => selScoFun( 'all' ) }
-							>{ /* What: Scope Tab Button Element. Why: This is the "All" box: selecting it shows every visible section at once. How: This calls selScoFun('all') on click, disabled during the matching tour step. Its data-element-name-hook is read by the tours, help mode, and the test suites. */ }
-
-
-								<span className={ cssModObj.scoNamSpa }>All</span>{ /* What: Scope Name Span Element. Why: Every box needs its own visible name. How: This renders the literal text "All". */ }
-
-								<span className={ cssModObj.scoKinSpa }>Everything</span>{ /* What: Scope Kind Span Element. Why: Every box also shows its own kind. How: This renders the literal text "Everything". */ }
-
-
-							</button>
+								onSelFun={ () => selScoFun( 'all' ) }
+							/> // What: Scope Tab Component. Why: This is the "All" box: selecting it shows every visible section at once, and it enters with no delay. How: This renders the shared box with its own fixed name and kind, calling selScoFun('all') on click, disabled during the matching tour step.
 
 
 						) }
@@ -1537,33 +1601,21 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 
 							} ) )
-							.map( ( filEntObj : DatScoTyp, filIndNum ) => ( // What: Show Box Map. Why: Every entry renders as one box, staggered by its index. How: This maps each entry and its index to a button.
+							.map( ( filEntObj : DatScoTyp, filIndNum ) => ( // What: Show Box Map. Why: Every entry renders as one box, staggered by its index. How: This maps each entry and its index to a box.
 
 
-								<button
+								<ScoTabCom
 									key={ filEntObj.keyStr }
 
-									className={ cssModObj.scoTabBut }
+									delMilNum={ ( filIndNum + 1 ) * 40 }
+									isaDisBoo={ disShoBoo }
+									isaSelBoo={ filEntObj.selBoo }
+									rowIdeStr={ filEntObj.ideStr }
+									scoKinStr={ filEntObj.labStr }
+									scoNamStr={ filEntObj.namStr }
 
-									style={{ animationDelay : ( filIndNum + 1 ) * 40 + 'ms' }}
-
-									data-element-name-hook='scoTabBut'
-									data-picker-row-identifier={ filEntObj.ideStr }
-									data-tab-select-active={ filEntObj.selBoo || undefined } // What: Tab Select Active Attribute. Why: The showing scope's tab should stand out in the strip. How: This sets the presence-only attribute while filEntObj.selBoo is true.
-
-									disabled={ disShoBoo }
-									type='button'
-
-									onClick={ filEntObj.cliFun }
-								>{ /* What: Scope Tab Button Element. Why: Each box narrows the list to one scope: "Conditionals", "Reminders", or one picker. How: This marks itself selected when filEntObj.selBoo and runs filEntObj.cliFun. Its data-element-name-hook is read by the tours, help mode, and the test suites. */ }
-
-
-									<span className={ cssModObj.scoNamSpa }>{ filEntObj.namStr }</span>{ /* What: Scope Name Span Element. Why: Every box needs its own visible name. How: This renders filEntObj.namStr. */ }
-
-									<span className={ cssModObj.scoKinSpa }>{ filEntObj.labStr }</span>{ /* What: Scope Kind Span Element. Why: Every box also names its own kind: a picker's mode, "Gates", or "Tasks". How: This renders filEntObj.labStr. */ }
-
-
-								</button>
+									onSelFun={ filEntObj.cliFun }
+								/> // What: Scope Tab Component. Why: Each box narrows the list to one scope: "Conditionals", "Reminders", or one picker. How: This renders the shared box from the entry's own fields, staggered by its index.
 
 
 							))}
