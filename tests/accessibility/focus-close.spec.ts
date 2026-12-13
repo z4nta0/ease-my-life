@@ -12,6 +12,7 @@ import { neiRemFun   } from '../support/app.ts';    // What: Neighbor Reminder F
 import { opeCarFun   } from '../support/app.ts';    // What: Open Card Function. Why: A closed Data card hides the controls each check needs. How: This opens the card's header when it reads closed.
 import { opeCasFun   } from '../support/app.ts';    // What: Open Card-Section Function. Why: A card and one of its sections open together. How: This opens the card, then the section.
 import { opeConFun   } from '../support/app.ts';    // What: Open Conditional Function. Why: Each check works inside the opened Conditionals card. How: This finds the card and opens it when it reads closed.
+import { opeDatFun   } from '../support/app.ts';    // What: Open Data Function. Why: Each check starts on the Data tab with real data. How: This loads the backup, opens the app, and switches to the tab.
 import { opeFixFun   } from '../support/app.ts';    // What: Open Fixture Function. Why: Each tab needs the app loaded with data. How: This loads the backup and opens the app.
 import { opeImpFun   } from '../support/states.ts'; // What: Open Import Function. Why: The import checks need the confirm row open and settled. How: This exports the backup, chooses it on the import row, and waits for the confirm button to hold focus.
 import { opeResFun   } from '../support/states.ts'; // What: Open Reset Function. Why: The reset check needs the confirm pair open. How: This presses "Reset" and waits for the pair's "Cancel".
@@ -165,9 +166,7 @@ async function neiPaiFun ( curPagObj : Page, firNamStr : string, secNamStr : str
 async function opeFirFun ( curPagObj : Page ) : Promise< Locator > {
 
 
-	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The Data tab needs real pickers. How: This loads the backup and opens the app.
-
-	await selTabFun( curPagObj, 'data' ); // What: Data Tab Call. Why: The Items live there. How: This switches to the tab.
+	await opeDatFun( curPagObj ); // What: Data Tab Open Call. Why: The Items live there. How: This loads the backup, opens the app, and switches to the Data tab.
 
 
 	const picLoc = picCarFun( curPagObj ); // What: Picker Locator. Why: Every step works inside one picker's own card. How: This finds the first picker card.
@@ -196,9 +195,7 @@ test.use( { contextOptions : { reducedMotion : 'reduce' } } ); // What: Reduced 
 test( 'a Data tab picker delete confirm hands focus to "Cancel" and back to "Delete"', async ( { page : curPagObj } ) => { // What: Picker Delete Confirm Test. Why: The footer swaps its focused button for another, and focus must not fall to the page. How: This opens a picker's Controls, steps through the confirm by keyboard, and checks focus each time.
 
 
-	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The Data tab needs real pickers. How: This loads the backup and opens the app.
-
-	await selTabFun( curPagObj, 'data' ); // What: Data Tab Call. Why: The Controls live there. How: This switches to the tab.
+	await opeDatFun( curPagObj ); // What: Data Tab Open Call. Why: The Controls live there. How: This loads the backup, opens the app, and switches to the Data tab.
 
 	const picLoc = curPagObj.locator( '[data-element-name-hook~="datCatSec"]' ).first(); // What: Picker Locator. Why: Every step works inside one picker's own card. How: This finds the first card.
 
@@ -218,9 +215,7 @@ test( 'a Data tab picker delete confirm hands focus to "Cancel" and back to "Del
 test( 'cancelling a Data tab picker draft with the Type filter on "Reminders" hands focus to the chosen Show tab', async ( { page : curPagObj } ) => { // What: Draft Cancel Test. Why: "Create Picker" is hidden while Type is on "Reminders", so the cancelled draft's focus needs another place to land. How: This opens a draft, filters Type to "Reminders", cancels the draft by keyboard, and checks focus lands on the chosen Show tab.
 
 
-	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The Data tab needs real pickers. How: This loads the backup and opens the app.
-
-	await selTabFun( curPagObj, 'data' ); // What: Data Tab Call. Why: The draft lives there. How: This switches to the tab.
+	await opeDatFun( curPagObj ); // What: Data Tab Open Call. Why: The draft lives there. How: This loads the backup, opens the app, and switches to the Data tab.
 
 	await curPagObj.locator( '[data-element-name-hook~="datCreBut"]' ).click(); // What: Draft Open Call. Why: The draft opens from "Create Picker". How: This presses it.
 
@@ -244,9 +239,7 @@ test( 'cancelling a Data tab picker draft with the Type filter on "Reminders" ha
 test( 'a Data tab Controls "Cancel" and the "New Group" close leave focus on a control', async ( { page : curPagObj } ) => { // What: Controls Close Test. Why: Closing the inline create control and then Controls removes the focused button each time. How: This opens a picker's Controls, steps through both closes by keyboard, and checks focus each time.
 
 
-	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The Data tab needs real pickers. How: This loads the backup and opens the app.
-
-	await selTabFun( curPagObj, 'data' ); // What: Data Tab Call. Why: The Controls live there. How: This switches to the tab.
+	await opeDatFun( curPagObj ); // What: Data Tab Open Call. Why: The Controls live there. How: This loads the backup, opens the app, and switches to the Data tab.
 
 	const picLoc = curPagObj.locator( '[data-element-name-hook~="datCatSec"]' ).first(); // What: Picker Locator. Why: Every step works inside one picker's own card. How: This finds the first card.
 
@@ -350,9 +343,7 @@ test( 'the Today quick-add "Cancel" hands focus back to "Add a Reminder"', async
 test( 'deleting a Data tab picker announces it and focuses the next card', async ( { page : curPagObj } ) => { // What: Picker Delete Focus Test. Why: A confirmed delete removed the focused "Delete" with its card, and focus must not fall to the page. How: This confirms a delete on the first card and checks the announcement and the next card's header button.
 
 
-	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The Data tab needs real pickers. How: This loads the backup and opens the app.
-
-	await selTabFun( curPagObj, 'data' ); // What: Data Tab Call. Why: The Controls live there. How: This switches to the tab.
+	await opeDatFun( curPagObj ); // What: Data Tab Open Call. Why: The Controls live there. How: This loads the backup, opens the app, and switches to the Data tab.
 
 	const allCarLoc = curPagObj.locator( '[data-element-name-hook~="datCatSec"]' );                      // What: Card Locator. Why: The next card is whatever card follows the deleted one in the list, a picker or not. How: This finds every card in page order.
 	const carLoc    = curPagObj.locator( '[data-element-name-hook~="datCatSec"][data-picker-row-identifier]' ); // What: Picker Card Locator. Why: The delete works on the first picker card. How: This finds every picker card.
@@ -379,9 +370,7 @@ test( 'deleting a Data tab picker announces it and focuses the next card', async
 test( 'the odds stepper hands focus to its other button at a limit', async ( { page : curPagObj } ) => { // What: Odds Stepper Limit Test. Why: A press that reaches 90% disables the focused "Raise odds", and focus must not fall to the page. How: This raises a new conditional's odds to the ceiling from the keyboard and checks "Lower odds" holds focus.
 
 
-	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The Data tab needs the app loaded with data. How: This loads the backup and opens the app.
-
-	await selTabFun( curPagObj, 'data' ); // What: Data Tab Call. Why: Conditionals live there. How: This switches to the tab.
+	await opeDatFun( curPagObj ); // What: Data Tab Open Call. Why: Conditionals live there. How: This loads the backup, opens the app, and switches to the Data tab.
 
 	const conSecLoc = await opeConFun( curPagObj ); // What: Conditional Section Locator. Why: Conditionals have their own card. How: This opens the Conditionals card and finds it.
 
@@ -501,9 +490,7 @@ test( 'a Data tab item editor delete confirm hands focus to "Cancel" and back to
 test( 'a Data tab conditional delete confirm hands focus to "Cancel" and back to "Delete"', async ( { page : curPagObj } ) => { // What: Conditional Delete Confirm Test. Why: The conditional editor's footer swaps its focused button for another, and focus must not fall to the page when the confirm opens or closes. How: This opens the confirm from "Delete" with the keyboard, checks "Cancel" holds focus, backs out, and checks "Delete" holds it again.
 
 
-	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The Data tab needs real conditionals. How: This loads the backup and opens the app.
-
-	await selTabFun( curPagObj, 'data' ); // What: Data Tab Call. Why: The Conditionals live there. How: This switches to the tab.
+	await opeDatFun( curPagObj ); // What: Data Tab Open Call. Why: The Conditionals live there. How: This loads the backup, opens the app, and switches to the Data tab.
 
 	const conSecLoc = await opeConFun( curPagObj ); // What: Conditional Section Locator. Why: Every step works inside the Conditionals card. How: This opens the Conditionals card and finds it.
 
@@ -525,9 +512,7 @@ test( 'a Data tab conditional delete confirm hands focus to "Cancel" and back to
 test( 'deleting a Data tab conditional announces it and focuses the next row', async ( { page : curPagObj } ) => { // What: Conditional Delete Focus Test. Why: A confirmed delete removed the focused "Delete" with its row, and focus must not fall to the page. How: This confirms a delete on the first conditional and checks the announcement and that the next row's header button holds focus.
 
 
-	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The Data tab needs real conditionals. How: This loads the backup and opens the app.
-
-	await selTabFun( curPagObj, 'data' ); // What: Data Tab Call. Why: The Conditionals live there. How: This switches to the tab.
+	await opeDatFun( curPagObj ); // What: Data Tab Open Call. Why: The Conditionals live there. How: This loads the backup, opens the app, and switches to the Data tab.
 
 	const conSecLoc = await opeConFun( curPagObj ); // What: Conditional Section Locator. Why: Every step works inside the Conditionals card. How: This opens the Conditionals card and finds it.
 

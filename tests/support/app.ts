@@ -709,6 +709,43 @@ const selTabFun = async ( curPagObj : Page, tabIdeStr : string ) : Promise< void
 
 
 
+// #region opeDatFun
+
+/**
+ * opeDatFun = Open Data Function
+ *
+ * @summary
+ * Opens the app on the real-data backup at the fixture day and switches to
+ * the Data tab, the start of every check that works on its cards.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The page to open the app on.
+ *
+ * @returns A promise that settles once the Data tab is current, with no
+ *          value.
+ *
+ * @example
+ * ```ts
+ * await opeDatFun(curPagObj) // => Promise<void>
+ * ```
+ *
+*/
+
+const opeDatFun = async ( curPagObj : Page ) : Promise< void > => { // What: Open Data Function. Why: Many checks start on the Data tab with real data. How: This opens the fixture and switches to the tab.
+
+
+	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The Data tab needs real data. How: This loads the backup and opens the app.
+
+	await selTabFun( curPagObj, 'data' ); // What: Data Tab Call. Why: The caller works on its cards. How: This switches to the tab.
+
+
+};
+
+// #endregion opeDatFun
+
+
+
 // #region senFilFun
 
 /**
@@ -843,7 +880,7 @@ const subHolFun = async ( curPagObj : Page, holNamStr : string, holDatStr : stri
 
 // #region Exports
 
-export { addIteFun, addRemFun, conDelFun, crePicFun, FIX_DAY_STR, HOL_NAM_STR, neiRemFun, opeCarFun, opeCasFun, opeConFun, opeDayFun, opeDisFun, opeFixFun, opePicFun, opeSecFun, picCarFun, SCA_WID_ARR, selTabFun, senFilFun, sizPagFun, subHolFun, TIP_URL_STR }; // What: Named Exports. Why: Suites open days and Data cards, the Conditionals card, load the backup, switch tabs, and add reminders and holidays through these helpers, and read the tip placeholder. How: This exports the helpers and the tip placeholder by name.
+export { addIteFun, addRemFun, conDelFun, crePicFun, FIX_DAY_STR, HOL_NAM_STR, neiRemFun, opeCarFun, opeCasFun, opeConFun, opeDatFun, opeDayFun, opeDisFun, opeFixFun, opePicFun, opeSecFun, picCarFun, SCA_WID_ARR, selTabFun, senFilFun, sizPagFun, subHolFun, TIP_URL_STR }; // What: Named Exports. Why: Suites open days and Data cards, the Conditionals card, load the backup, switch tabs, and add reminders and holidays through these helpers, and read the tip placeholder. How: This exports the helpers and the tip placeholder by name.
 
 // #endregion Exports
 
