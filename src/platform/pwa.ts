@@ -7,6 +7,7 @@ import { STG_NAM_OBJ } from '../state/storage.ts';      // What: Storage Namespa
 import { stoGetFun   } from '../utils/storage-read.ts'; // What: Storage Get Function. Why: The ask-once flag is read without throwing in a browser that blocks storage. How: This returns the stored flag, or null when unset or unreadable.
 import { stoSetFun   } from '../utils/storage-read.ts'; // What: Storage Set Function. Why: The ask-once flag is written without throwing in a browser that blocks storage. How: This writes the flag and ignores a refused write.
 import { subMakFun   } from '../utils/subscribers.ts';  // What: Subscriber Make Function. Why: Install and persistence changes reach this file's own subscribers. How: This makes the subscriber set once, in Module State.
+import { waiWorFun   } from './worker-ready.ts';        // What: Wait Worker Function. Why: The grace-period clock starts once the worker is ready, or after the wait's time limit. How: This is called once by the install probe.
 
 // #endregion Imports
 
@@ -389,17 +390,10 @@ function proSupFun () : void {
 	try { // What: Probe Support Try. Why: navigator.serviceWorker itself may not exist, and reading a missing property must not crash module load. How: This wraps the whole ready-check-and-race sequence below, falling back to finProFun in its own catch.
 
 
-		if ( navigator.serviceWorker && navigator.serviceWorker.ready ) { // What: Service Worker Ready Check. Why: The grace-period clock should only start once the service worker is actually ready, or once it is clear this browser has no service worker support at all. How: This gates the capped race below on that API existing.
+		if ( navigator.serviceWorker && 'ready' in navigator.serviceWorker ) { // What: Service Worker Ready Check. Why: The grace-period clock should only start once the service worker is actually ready, or once it is clear this browser has no service worker support at all. How: This gates the capped race below on that API existing.
 
 
-			Promise.race( [ // What: Service Worker Ready Race. Why: A worker that never activates must not leave the UI stuck on "checking" forever. How: This races the real navigator.serviceWorker.ready promise against a fixed 3-second timeout, running finProFun once whichever settles first.
-
-
-				navigator.serviceWorker.ready,                                // What: Service Worker Ready Promise. Why: This is the real signal the race is actually waiting on. How: This is navigator.serviceWorker's own ready promise, passed straight through.
-				new Promise( ( resValFun ) => setTimeout( resValFun, 3000 ) ) // What: Ready Timeout Promise. Why: This is the capped fallback that lets the race above resolve even if the real service worker never becomes ready. How: This resolves on its own after 3 seconds, with no value.
-
-
-			] ).then( finProFun, finProFun ); // What: Race Settle Call. Why: Whichever promise above settles first must run the same finProFun, regardless of success or failure. How: This passes finProFun as both the resolve and reject handler.
+			waiWorFun().then( finProFun, finProFun ); // What: Service Worker Ready Wait. Why: A worker that never activates must not leave the UI stuck on "checking" forever. How: This waits for the worker's ready promise, capped at 3 seconds, and runs finProFun once it settles, whether it resolved, timed out, or rejected.
 
 
 		}

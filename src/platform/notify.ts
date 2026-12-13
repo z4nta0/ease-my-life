@@ -8,6 +8,7 @@ import { STG_NAM_OBJ } from '../state/storage.ts';      // What: Storage Namespa
 import { stoGetFun   } from '../utils/storage-read.ts'; // What: Storage Get Function. Why: A blocked or broken localStorage must read as an unset key instead of throwing. How: This reads one key, or null.
 import { stoSetFun   } from '../utils/storage-read.ts'; // What: Storage Set Function. Why: Recording that the app asked, and which day it notified, must never crash the notifier. How: This writes one localStorage key and ignores a refused write.
 import { subMakFun   } from '../utils/subscribers.ts';  // What: Subscriber Make Function. Why: Permission changes reach this module's own subscribers. How: This makes the subscriber set once, in Module State.
+import { waiWorFun   } from './worker-ready.ts';        // What: Wait Worker Function. Why: The service worker's registration is what exposes showNotification(), and the wait for it has a time limit. How: This is awaited once in genNotFun's service worker path.
 
 // #endregion Imports
 
@@ -157,11 +158,10 @@ async function genNotFun () : Promise< boolean > {
 	try { // What: Service Worker Notification Attempt. Why: The service worker's own showNotification() is the only path that works at all on Android Chrome, where the page-level constructor throws. How: This tries the service-worker path first and falls through to the page-level constructor below on any failure, or when no worker is active in time.
 
 
-		if ( navigator.serviceWorker && navigator.serviceWorker.ready ) { // What: Service Worker Ready Guard. Why: A browser without service worker support has no showNotification() to call. How: This gates the await below on both the API and the ready promise actually existing.
+		if ( navigator.serviceWorker && 'ready' in navigator.serviceWorker ) { // What: Service Worker Ready Guard. Why: A browser without service worker support has no showNotification() to call. How: This gates the await below on both the API and the ready promise actually existing.
 
 
-			const worTimPro = new Promise< null >( ( resFun ) => setTimeout( () => resFun( null ), 3000 ) ); // What: Worker Timeout Promise. Why: The ready promise never settles on a page whose worker never becomes active, which would hold back the page-level fallback forever. How: This resolves with null after 3,000ms, a literal behavior timeout that leaves a worker still activating time to finish.
-			const worRegObj = await Promise.race( [ navigator.serviceWorker.ready, worTimPro ] );           // What: Worker Registration Object. Why: The registration itself is what actually exposes showNotification(). How: This races the ready promise against worTimPro, giving the live registration, or null once the timeout wins.
+			const worRegObj = await waiWorFun(); // What: Worker Registration Object. Why: The registration itself is what actually exposes showNotification(). How: This waits for the service worker's ready promise, giving the live registration, or null once the 3,000ms timeout wins.
 
 
 			if ( worRegObj && worRegObj.showNotification ) { // What: Show Notification Method Guard. Why: A timed-out wait or a registration without showNotification() has nothing to call. How: This checks for a registration and its method before calling it below, falling through to the page-level path otherwise.
