@@ -14,6 +14,7 @@ import { CatHeaCom   } from './section-parts.tsx';       // What: Category Heade
 import { CatTogCom   } from './section-parts.tsx';       // What: Category Toggle Component. Why: Each nested disclosure needs its own toggle. How: This is rendered above the Controls and Items bodies.
 import { cloOpeFun   } from './row-close.ts';            // What: Close Open Function. Why: A row closes the same guarded way in every list. How: This is called with the row's ID and the open row setter.
 import { ColDisCom   } from '../../ui/collapse.tsx';     // What: Collapse Disclosure Component. Why: The card, its Controls and Items disclosures, and each item row share the same collapse-height animation. How: This wraps each of those bodies, deferring its mount until it opens.
+import { conKeyFun   } from '../../state/store.ts';      // What: Controls Key Function. Why: The Controls disclosure's saved collapse key is minted in one place. How: This is called with a picker ID to build that picker's Controls key.
 import { DEF_SOR_STR } from './list-sorting.ts';         // What: Default Sort String. Why: A list with no saved sort choice starts in name order. How: This is the sort key every Data tab list falls back to.
 import { EntEdiCom   } from '../../ui/entry-editor.tsx'; // What: Entry Editor Component. Why: A picker's own item editor must stay an exact copy of Today's. How: This is aliased to IteEdiCom and rendered once per open item row.
 import { finRowFun   } from './row-close.ts';            // What: Finish Row Function. Why: A row's close work runs the same steps in every list. How: This is called with the work to run once the row has collapsed.
@@ -21,6 +22,7 @@ import { firTarFun   } from '../../ui/focus-handoff.ts'; // What: First Target F
 import { freEdiFun   } from './list-sorting.ts';         // What: Freeze Edited Function. Why: An item mid-edit must not visually jump position if its own sort key changes underneath it. How: This is called once per card, given the sorted items and the shared frozen index.
 import { IcoSvgCom   } from '../../ui/icon.tsx';         // What: Icon SVG Component. Why: The vacation toggle needs a recognizable glyph. How: This is rendered inside the toggle.
 import { InfTipCom   } from '../../ui/info-tip.tsx';     // What: Info Tip Component. Why: A truncated mode or group label still needs to show its full text on demand. How: This wraps those two labels.
+import { iteKeyFun   } from '../../state/store.ts';      // What: Items Key Function. Why: The Items disclosure's saved collapse key is minted in one place. How: This is called with a picker ID to build that picker's Items key.
 import { PIC_NAM_OBJ } from '../../core/pickers.ts';     // What: Pickers Namespace Object. Why: An ease-mode picker's item list needs the same fallback ease-band math the picking engine uses. How: This is called for the ease band and its day conversion.
 import { PicConCom   } from './picker-controls.tsx';     // What: Picker Controls Component. Why: Each picker card's Controls disclosure needs its own how-it-picks and when-it-runs body. How: This is rendered inside the Controls disclosure.
 import { RowAddCom   } from './section-parts.tsx';       // What: Row Add Component. Why: Every list opens with the same add row. How: This is rendered above the item list.
@@ -282,8 +284,8 @@ function PicCarCom ( { actStoObj, buiOpeFun, canNewFun, cloIteFun, colMapObj, co
 	const isaEasBoo = picCurObj.mode === 'ease-up' || picCurObj.mode === 'ease-down';                                         // What: Is-An Ease Boolean. Why: The item sort options and the meta text per item both depend on this. How: This is true whenever picCurObj.mode is 'ease-up' or 'ease-down'.
 	const useWeiBoo = picCurObj.mode === 'weighted' || picCurObj.mode === 'dynamic';                                          // What: Use Weight Boolean. Why: Same reasoning as isaEasBoo, for the weighted/dynamic modes. How: This is true whenever picCurObj.mode is 'weighted' or 'dynamic'.
 	const incDaiBoo = isaDraBoo ? picCurObj.includeInDaily! : staAppObj.daily.pickerIds.includes( picCurObj.id );             // What: Included Daily Boolean. Why: PicConCom needs to know this picker's own current Daily Generator membership. How: This reads the draft's own includeInDaily for the draft card, else checks staAppObj.daily.pickerIds for picCurObj.id. // What: Non-Null Note. Why: staNewFun always sets the draft's includeInDaily, and its edits only ever replace it with another boolean. How: The ! tells TypeScript it's set on a draft.
-	const conColBoo = !!colMapObj[ picCurObj.id + ':controls' ];                                                              // What: Controls Collapsed Boolean. Why: The Controls disclosure's own persisted state is keyed separately from the card's own open/closed state. How: This reads colMapObj at the ':controls' suffix key.
-	const iteColBoo = isaDraBoo ? !draIteBoo : !!colMapObj[ picCurObj.id + ':items' ];                                        // What: Items Collapsed Boolean. Why: A draft's own Items section tracks draIteBoo instead of the normal persisted map. How: This reads draIteBoo for a draft, otherwise the persisted entry at the ':items' suffix key.
+	const conColBoo = !!colMapObj[ conKeyFun( picCurObj.id ) ];                                                               // What: Controls Collapsed Boolean. Why: The Controls disclosure's own persisted state is keyed separately from the card's own open/closed state. How: This reads colMapObj at the ':controls' suffix key.
+	const iteColBoo = isaDraBoo ? !draIteBoo : !!colMapObj[ iteKeyFun( picCurObj.id ) ];                                      // What: Items Collapsed Boolean. Why: A draft's own Items section tracks draIteBoo instead of the normal persisted map. How: This reads draIteBoo for a draft, otherwise the persisted entry at the ':items' suffix key.
 
 	// #endregion Card Values
 
@@ -561,7 +563,7 @@ function PicCarCom ( { actStoObj, buiOpeFun, canNewFun, cloIteFun, colMapObj, co
 
 
 					<CatTogCom
-						ref={ trgMapObj.setFun( picCurObj.id + ':controls' ) }
+						ref={ trgMapObj.setFun( conKeyFun( picCurObj.id ) ) }
 
 						colValBoo={ conColBoo }
 						disValBoo={ detConBoo }
@@ -569,7 +571,7 @@ function PicCarCom ( { actStoObj, buiOpeFun, canNewFun, cloIteFun, colMapObj, co
 						sumTexStr={ `${ Object.keys( SED_NAM_OBJ.MOD_DEF_OBJ ).length } options` }
 						touValBoo={ hetConBoo }
 
-						onClick={ () => actStoObj.togColFun( picCurObj.id + ':controls' ) }
+						onClick={ () => actStoObj.togColFun( conKeyFun( picCurObj.id ) ) }
 					/>{ /* What: Category Toggle Component. Why: This picker's own pick-algorithm/schedule config moved here from Settings, so it needs its own nested disclosure toggle. How: This toggles the persisted ':controls' entry, disabled during the guarded tour step, hinting at the number of pick options while collapsed. */ }
 
 
@@ -577,7 +579,7 @@ function PicCarCom ( { actStoObj, buiOpeFun, canNewFun, cloIteFun, colMapObj, co
 					<ColDisCom
 						isaInsBoo={ isaDraBoo }
 						open={ !conColBoo }
-						trgEleFun={ trgMapObj.getFun( picCurObj.id + ':controls' ) }
+						trgEleFun={ trgMapObj.getFun( conKeyFun( picCurObj.id ) ) }
 					>{ /* What: Collapse Disclosure Component. Why: PicConCom only needs to exist while the Controls disclosure is actually open. How: This opens per !conColBoo. */ }
 
 
@@ -593,7 +595,7 @@ function PicCarCom ( { actStoObj, buiOpeFun, canNewFun, cloIteFun, colMapObj, co
 							picIteArr={ picIteArr }
 
 							onCanNewFun={ canNewFun }
-							onColConFun={ () => actStoObj.togColFun( picCurObj.id + ':controls' ) }
+							onColConFun={ () => actStoObj.togColFun( conKeyFun( picCurObj.id ) ) }
 							onOpeSecFun={ () => { // What: On Open Section Function. Why: The draft's first "Add Items" click must open the Items section and also queue a ready-to-type new item. How: This opens draIteBoo and arms penAutBoo together.
 
 
@@ -620,7 +622,7 @@ function PicCarCom ( { actStoObj, buiOpeFun, canNewFun, cloIteFun, colMapObj, co
 						sumTexStr={ `${ picIteArr.length } ${ picIteArr.length === 1 ? 'item' : 'items' }` }
 						touValBoo={ hetIteBoo }
 
-						onClick={ () => isaDraBoo ? setDraIteBoo( ( preOpeBoo ) => !preOpeBoo ) : actStoObj.togColFun( picCurObj.id + ':items' ) } // What: Items Toggle Click. Why: A fresh draft has no persisted entry to toggle yet. How: This flips draIteBoo for a draft, otherwise the persisted ':items' entry.
+						onClick={ () => isaDraBoo ? setDraIteBoo( ( preOpeBoo ) => !preOpeBoo ) : actStoObj.togColFun( iteKeyFun( picCurObj.id ) ) } // What: Items Toggle Click. Why: A fresh draft has no persisted entry to toggle yet. How: This flips draIteBoo for a draft, otherwise the persisted ':items' entry.
 					/>{ /* What: Category Toggle Component. Why: The item list needs its own nested disclosure toggle, defaulting open except for a fresh draft. How: This toggles draIteBoo for a draft, otherwise the persisted ':items' entry, disabled during the guarded tour step, hinting at the item count while collapsed. */ }
 
 

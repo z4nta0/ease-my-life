@@ -266,6 +266,36 @@ const colMapFun = ( staAppObj : StaAppTyp ) : Record< string, boolean > => ( sta
 
 
 
+// #region conKeyFun
+
+/**
+ * conKeyFun = Controls Key Function
+ *
+ * @summary
+ * The key a picker's own Controls disclosure is saved under in the collapse
+ * map: the picker's ID followed by ':controls'. Every reader and writer of
+ * that entry builds the key here, so its saved spelling stays in one place.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param picIdeStr - Picker Identifier String: The ID of the picker whose
+ *                    Controls disclosure the key names.
+ *
+ * @returns The collapse map key of that picker's Controls disclosure.
+ *
+ * @example
+ * ```ts
+ * conKeyFun('p_abc') // => 'p_abc:controls'
+ * ```
+ *
+*/
+
+const conKeyFun = ( picIdeStr : string ) : string => picIdeStr + ':controls'; // What: Controls Key Function. Why: The Controls disclosure's saved state needs the same key wherever it is read or toggled. How: This joins the picker ID and ':controls'.
+
+// #endregion conKeyFun
+
+
+
 // #region cusKeyFun
 
 /**
@@ -380,6 +410,36 @@ function fluStaFun ( curStaObj : StaAppTyp ) : void {
 }
 
 // #endregion fluStaFun
+
+
+
+// #region iteKeyFun
+
+/**
+ * iteKeyFun = Items Key Function
+ *
+ * @summary
+ * The key a picker's own Items disclosure is saved under in the collapse
+ * map: the picker's ID followed by ':items'. Every reader and writer of that
+ * entry builds the key here, so its saved spelling stays in one place.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param picIdeStr - Picker Identifier String: The ID of the picker whose
+ *                    Items disclosure the key names.
+ *
+ * @returns The collapse map key of that picker's Items disclosure.
+ *
+ * @example
+ * ```ts
+ * iteKeyFun('p_abc') // => 'p_abc:items'
+ * ```
+ *
+*/
+
+const iteKeyFun = ( picIdeStr : string ) : string => picIdeStr + ':items'; // What: Items Key Function. Why: The Items disclosure's saved state needs the same key wherever it is read or toggled. How: This joins the picker ID and ':items'.
+
+// #endregion iteKeyFun
 
 
 
@@ -4110,7 +4170,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 // #region Exports
 
-export { type ActStoTyp, colMapFun, type EntDesTyp, useAppStaFun }; // What: Named Exports. Why: The state hook, the collapse map helper, and the action and entry-descriptor types are this module's public surface. How: This exports the hook, the collapse map helper, and the action and entry-descriptor types by name.
+export { type ActStoTyp, colMapFun, conKeyFun, type EntDesTyp, iteKeyFun, useAppStaFun }; // What: Named Exports. Why: The state hook, the collapse map helpers, and the action and entry-descriptor types are this module's public surface. How: This exports the hook, the collapse map helper, and the action and entry-descriptor types by name.
 
 // #endregion Exports
 

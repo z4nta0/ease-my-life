@@ -9,9 +9,11 @@ import React     from 'react';                     // What: React. Why: FeaTouCo
 
 import { buiTs1Fun    } from './page-steps.tsx';  // What: Build Tour-Step-1 Function. Why: Every App Feature tour but feat_highlights reuses this exact shared Step 1, the real nav-button highlight, as its own opening step. How: This is called inside FeaTouCom below, passed this feature's own page, an optional run side effect, and a primary button label.
 import { colMapFun    } from '../state/store.ts'; // What: Collapsed Map Function. Why: The saved section collapse state may be missing on an old save. How: This is called with the app state to read the collapse map, empty when there is none.
+import { conKeyFun    } from '../state/store.ts'; // What: Controls Key Function. Why: The Controls disclosure's saved collapse key is minted in one place. How: This is called with a picker ID to build that picker's Controls key.
 import { GuiTouCom    } from './tour-runner.tsx'; // What: Guided Tour Component. Why: This is the generic spotlight-tour engine that actually drives each App Feature tutorial once its own intro modal is accepted. How: This is rendered while touPhaStr is 'tour', passed this file's own per-feature step array.
 import { IcoSvgCom    } from '../ui/icon.tsx';    // What: Icon SVG Component. Why: The intro modal needs a recognizable glyph matching the current feature's own page. How: This is rendered inside the intro modal's icon prop below.
 import { IntModCom    } from './intro-modal.tsx'; // What: Intro Modal Component. Why: Each App Feature tutorial opens on this generic intro modal before any spotlight step ever shows. How: This is rendered while touPhaStr is 'intro', passed this feature's own icon/title/paragraphs/pills.
+import { iteKeyFun    } from '../state/store.ts'; // What: Items Key Function. Why: The Items disclosure's saved collapse key is minted in one place. How: This is called with a picker ID to build that picker's Items key.
 import { useTouPhaFun } from './tour-phase.ts';   // What: Use Tour Phase Function. Why: This mini-tour's resume and phase setup is shared with the other mini-tours. How: This is called once near the top of the tour component.
 
 
@@ -500,11 +502,11 @@ const buiTesFun = ( feaIdeStr : string, actStoObj : ActStoTyp, alrProBoo : boole
 
 						// #region Section Collapse
 
-						if ( heaButArr[ 0 ] && heaButArr[ 0 ].getAttribute( 'aria-expanded' ) === 'true' ) actStoObj.togColFun( picIdeStr + ':controls' ); // What: Controls Collapse Call. Why: Controls must start collapsed if it defaulted open. How: This toggles the picker's own ':controls' section only when it's currently expanded.
+						if ( heaButArr[ 0 ] && heaButArr[ 0 ].getAttribute( 'aria-expanded' ) === 'true' ) actStoObj.togColFun( conKeyFun( picIdeStr ) ); // What: Controls Collapse Call. Why: Controls must start collapsed if it defaulted open. How: This toggles the picker's own ':controls' section only when it's currently expanded.
 
 
 
-						if ( heaButArr[ 1 ] && heaButArr[ 1 ].getAttribute( 'aria-expanded' ) === 'true' ) actStoObj.togColFun( picIdeStr + ':items' ); // What: Items Collapse Call. Why: Items must start collapsed if it defaulted open. How: This toggles the picker's own ':items' section only when it's currently expanded.
+						if ( heaButArr[ 1 ] && heaButArr[ 1 ].getAttribute( 'aria-expanded' ) === 'true' ) actStoObj.togColFun( iteKeyFun( picIdeStr ) ); // What: Items Collapse Call. Why: Items must start collapsed if it defaulted open. How: This toggles the picker's own ':items' section only when it's currently expanded.
 
 						// #endregion Section Collapse
 
@@ -557,7 +559,7 @@ const buiTesFun = ( feaIdeStr : string, actStoObj : ActStoTyp, alrProBoo : boole
 					const picIdeStr = catSecEle && catSecEle.dataset.pickerRowIdentifier;                                       // What: Picker Identifier String. Why: actStoObj.togColFun needs this picker's own real ID. How: This reads catSecEle's own data-picker-row-identifier attribute.
 
 
-					if ( picIdeStr && conHeaEle.getAttribute( 'aria-expanded' ) === 'true' ) actStoObj.togColFun( picIdeStr + ':controls' ); // What: Controls Collapse Call. Why: This must only fire when Controls is still actually expanded. How: This toggles the picker's own ':controls' section closed.
+					if ( picIdeStr && conHeaEle.getAttribute( 'aria-expanded' ) === 'true' ) actStoObj.togColFun( conKeyFun( picIdeStr ) ); // What: Controls Collapse Call. Why: This must only fire when Controls is still actually expanded. How: This toggles the picker's own ':controls' section closed.
 
 
 				}
@@ -1202,7 +1204,7 @@ function FeaTouCom ( { actIdeStr, actStoObj, feaIdeStr, onCloTouFun, selTabFun, 
 						const iteHeaEle = catSecEle && catSecEle.querySelector< HTMLElement >( ITE_HEA_STR ); // What: Items Header Element. Why: This is the real control whose own aria-expanded state must be read. How: This looks it up fresh, since it only exists while a picker is expanded.
 
 
-						if ( picIdeStr && iteHeaEle && iteHeaEle.getAttribute( 'aria-expanded' ) === 'true' ) actStoObj.togColFun( picIdeStr + ':items' ); // What: Items Collapse Call. Why: Items is disabled during Picker Items itself, so a native click would silently no-op. How: This toggles the picker's own ':items' section closed directly.
+						if ( picIdeStr && iteHeaEle && iteHeaEle.getAttribute( 'aria-expanded' ) === 'true' ) actStoObj.togColFun( iteKeyFun( picIdeStr ) ); // What: Items Collapse Call. Why: Items is disabled during Picker Items itself, so a native click would silently no-op. How: This toggles the picker's own ':items' section closed directly.
 
 
 					}
