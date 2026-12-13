@@ -10,8 +10,10 @@ import { fakWorFun   } from '../support/update.ts';   // What: Fake Worker Funct
 import { FIX_DAY_STR } from '../support/app.ts';      // What: Fixture Day String. Why: The device's daily list is built on a known day before the change. How: This is that Chicago date.
 import { holSavFun   } from '../support/account.ts';  // What: Holiday Save Function. Why: The change to sync is a holiday saved through the real form. How: This adds it and waits for it in storage.
 import { insClcFun   } from '../support/clock.ts';    // What: Install Clock Function. Why: The flow runs on a chosen day, so its daily list is built at a known moment. How: This fakes the page's clock before it loads.
+import { isaStiFun   } from '../support/update.ts';   // What: Is-A Still Function. Why: A page that kept its mark was never reloaded. How: This reads the mark.
 import { locDayFun   } from '../support/clock.ts';    // What: Local Day Function. Why: The flow checks which day a list was built on. How: This reads a timestamp's Chicago date.
 import { manUrlFun   } from '../support/emulator.ts'; // What: Manifest URL Function. Why: The test reads the cloud copy's manifest directly. How: This builds its REST address.
+import { marStiFun   } from '../support/update.ts';   // What: Mark Still Function. Why: A reload would clear anything the page set. How: This marks the page.
 import { NOT_MES_STR } from '../support/update.ts';   // What: Note Message String. Why: The note is found by its message. How: This is the text it shows.
 import { ownFetFun   } from '../support/emulator.ts'; // What: Owner Fetch Function. Why: The cloud copy is read and written as the emulator's owner. How: This fetches with the owner token.
 import { test        } from '@playwright/test';       // What: Test. Why: The flow is its own test. How: This declares it.
@@ -279,7 +281,7 @@ async function cmtHolFun ( curPagObj : Page ) : Promise< CmtHolTyp > {
 
 
 
-	await curPagObj.evaluate( () => { window.__stiMarBoo = true; } ); // What: Still Mark Call. Why: A reload would clear anything the page set. How: This marks the page.
+	await marStiFun( curPagObj ); // What: Still Mark Call. Why: A reload would clear anything the page set. How: This marks the page.
 
 
 	const cmtReqPro = curPagObj.waitForRequest( /documents:commit/ ); // What: Commit Request Promise. Why: The upload is under way once its commit is sent. How: This waits for the commit request.
@@ -315,7 +317,7 @@ test( 'a hidden app holds a new version back while a change syncs, then reloads 
 
 	// #region Held Upload Checks
 
-	expect( await curPagObj.evaluate( () => !!window.__stiMarBoo ) ).toBe( true ); // What: No Reload Assertion. Why: The waiting change and the running upload must hold the reload back. How: This checks the page's mark is still set.
+	expect( await isaStiFun( curPagObj ) ).toBe( true ); // What: No Reload Assertion. Why: The waiting change and the running upload must hold the reload back. How: This checks the page's mark is still set.
 	expect( await revReaFun( manUrlStr ) ).toBe( begRevNum );                      // What: Held Revision Assertion. Why: The upload hasn't landed while its commit is held. How: This checks the revision hasn't moved.
 	expect( errMesArr, errMesArr.join( '\n' ) ).toEqual( [] );                     // What: Error Assertion. Why: A flow that logged an error failed even if it finished. How: This expects no errors up to the reload, since the reload aborts Firestore's long-polling requests, which WebKit reports as page errors (measured 2026-11-19).
 
@@ -347,7 +349,7 @@ test( 'a hidden app reloads once a rerun uploads a change made during a sync, wi
 
 	await holAddFun( curPagObj, HOL_TWO_STR, '2026-11-04' ); // What: Second Holiday Add Call. Why: A change made during a sync starts its own two-minute wait, and the sync reruns to upload it. How: This adds a second holiday while the commit is held.
 
-	expect( await curPagObj.evaluate( () => !!window.__stiMarBoo ) ).toBe( true ); // What: No Reload Assertion. Why: The running upload must hold the reload back. How: This checks the page's mark is still set.
+	expect( await isaStiFun( curPagObj ) ).toBe( true ); // What: No Reload Assertion. Why: The running upload must hold the reload back. How: This checks the page's mark is still set.
 	expect( errMesArr, errMesArr.join( '\n' ) ).toEqual( [] );                     // What: Error Assertion. Why: A flow that logged an error failed even if it finished. How: This expects no errors up to the reload, since the reload aborts Firestore's long-polling requests, which WebKit reports as page errors (measured 2026-11-19).
 
 	// #endregion Second Change During Upload

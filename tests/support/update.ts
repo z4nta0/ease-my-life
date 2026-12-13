@@ -167,6 +167,62 @@ async function fakWorFun ( curPagObj : Page, conHasBoo : boolean ) : Promise< vo
 
 
 
+// #region isaStiFun
+
+/**
+ * isaStiFun = Is-A Still Function
+ *
+ * @summary
+ * Reads whether the page still carries the mark `marStiFun` set, which a
+ * reload would have cleared, so it tells whether the page was left alone.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The page to read the mark on.
+ *
+ * @returns A promise that resolves with whether the mark is still set.
+ *
+ * @example
+ * ```ts
+ * await isaStiFun(page) // => true
+ * ```
+ *
+*/
+
+const isaStiFun = ( curPagObj : Page ) : Promise< boolean > => curPagObj.evaluate( () => !!window.__stiMarBoo ); // What: Is-A Still Function. Why: A page that kept its mark was never reloaded. How: This reads the mark as a boolean.
+
+// #endregion isaStiFun
+
+
+
+// #region marStiFun
+
+/**
+ * marStiFun = Mark Still Function
+ *
+ * @summary
+ * Marks the page with a flag that a reload would clear, so a later
+ * `isaStiFun` read shows whether the page was reloaded.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The page to mark.
+ *
+ * @returns A promise that settles once the page is marked, with no value.
+ *
+ * @example
+ * ```ts
+ * await marStiFun(page) // => Promise<void>
+ * ```
+ *
+*/
+
+const marStiFun = ( curPagObj : Page ) : Promise< void > => curPagObj.evaluate( () => { window.__stiMarBoo = true; } ); // What: Mark Still Function. Why: A reload would clear anything the page set. How: This sets the mark on the page.
+
+// #endregion marStiFun
+
+
+
 // #region visSetFun
 
 /**
@@ -215,7 +271,7 @@ async function visSetFun ( curPagObj : Page, visStaStr : string ) : Promise< voi
 
 // #region Exports
 
-export { conChaFun, fakWorFun, NOT_MES_STR, visSetFun }; // What: Named Exports. Why: A new version and the page's visibility are faked through these, and the note is found by its message. How: This exports them by name.
+export { conChaFun, fakWorFun, isaStiFun, marStiFun, NOT_MES_STR, visSetFun }; // What: Named Exports. Why: A new version and the page's visibility are faked through these, and the note is found by its message. How: This exports them by name.
 
 // #endregion Exports
 

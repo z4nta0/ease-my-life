@@ -6,6 +6,8 @@
 import { conChaFun   } from '../support/update.ts'; // What: Controller Change Function. Why: A new version taking control starts each flow. How: This fires the control change.
 import { expect      } from '@playwright/test';     // What: Expect. Why: Each check asserts on what the page shows or did. How: This compares what each check reads with what it should be.
 import { fakWorFun   } from '../support/update.ts'; // What: Fake Worker Function. Why: The suites block service workers, so the update flow's inputs are faked. How: This fakes the controller, the registration, and the visibility.
+import { isaStiFun   } from '../support/update.ts'; // What: Is-A Still Function. Why: A page that kept its mark was never reloaded. How: This reads the mark.
+import { marStiFun   } from '../support/update.ts'; // What: Mark Still Function. Why: A reload would clear anything the page set. How: This marks the page.
 import { NOT_MES_STR } from '../support/update.ts'; // What: Note Message String. Why: The note is found by its message. How: This is the text it shows.
 import { opeFixFun   } from '../support/app.ts';    // What: Open Fixture Function. Why: The app should hold real data, the way it's used. How: This loads the backup and opens the app.
 import { test        } from '@playwright/test';     // What: Test. Why: Each case of the update flow is its own test. How: This declares them.
@@ -91,6 +93,44 @@ async function hidAriFun ( curPagObj : Page ) : Promise< void > {
 
 
 
+// #region opeWorFun
+
+/**
+ * opeWorFun = Open Worker Function
+ *
+ * @summary
+ * Fakes the service worker, controlling the page or not, then opens the app
+ * on the real-data backup, the start of every update flow.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The page to fake and open.
+ * @param conBoo    - Control Boolean: Whether a worker already controls the
+ *                    page at load.
+ *
+ * @returns A promise that settles once the app is open, with no value.
+ *
+ * @example
+ * ```ts
+ * await opeWorFun(curPagObj, true) // => Promise<void>
+ * ```
+ *
+*/
+
+const opeWorFun = async ( curPagObj : Page, conBoo : boolean ) : Promise< void > => { // What: Open Worker Function. Why: Every update flow starts from a faked worker and real data. How: This fakes the worker, then opens the fixture.
+
+
+	await fakWorFun( curPagObj, conBoo ); // What: Worker Fake Call. Why: The flow needs the page's controller set before anything loads. How: This fakes the worker.
+
+	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The app should hold real data. How: This loads the backup and opens the app.
+
+
+};
+
+// #endregion opeWorFun
+
+
+
 // #region synSetFun
 
 /**
@@ -143,9 +183,7 @@ async function synSetFun ( curPagObj : Page, synBusBoo : boolean ) : Promise< vo
 test( 'a new version reaching a visible app shows the note, whose "Reload" button reloads', async ( { page : curPagObj } ) => { // What: Visible Update Test. Why: A person using the app chooses when to load a new version. How: This fires a control change with the app visible, checks the note shows, and waits for its "Reload" button's reload.
 
 
-	await fakWorFun( curPagObj, true ); // What: Worker Fake Call. Why: The flow needs a controlled page. How: This fakes one.
-
-	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The note shows over a real tab. How: This loads the backup and opens the app.
+	await opeWorFun( curPagObj, true ); // What: Worker Open Call. Why: The flow needs a controlled page, and the note shows over a real tab. How: This fakes the worker, loads the backup, and opens the app.
 
 	await conChaFun( curPagObj ); // What: Control Change Call. Why: A new version has taken over. How: This fires the event.
 
@@ -161,9 +199,7 @@ test( 'a new version reaching a visible app shows the note, whose "Reload" butto
 test( 'a new version reaching a hidden app with nothing being edited reloads it', async ( { page : curPagObj } ) => { // What: Hidden Update Test. Why: An app out of sight can take the new version unseen. How: This hides the app, fires a control change, and waits for the reload.
 
 
-	await fakWorFun( curPagObj, true ); // What: Worker Fake Call. Why: The flow needs a controlled page. How: This fakes one.
-
-	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The app should hold real data. How: This loads the backup and opens the app.
+	await opeWorFun( curPagObj, true ); // What: Worker Open Call. Why: The flow needs a controlled page, and the app should hold real data. How: This fakes the worker, loads the backup, and opens the app.
 
 	await visSetFun( curPagObj, 'hidden' ); // What: Hide Call. Why: The quiet reload happens only out of sight. How: This hides the app.
 
@@ -179,13 +215,11 @@ test( 'a new version reaching a hidden app with an editor open waits and shows t
 
 	// #region Update Setup
 
-	await fakWorFun( curPagObj, true ); // What: Worker Fake Call. Why: The flow needs a controlled page. How: This fakes one.
-
-	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The reminder form opens on the Today tab. How: This loads the backup and opens the app.
+	await opeWorFun( curPagObj, true ); // What: Worker Open Call. Why: The flow needs a controlled page, and the reminder form opens on the Today tab. How: This fakes the worker, loads the backup, and opens the app.
 
 	await curPagObj.locator( '[data-element-name-hook~="remAddBut"]' ).click(); // What: Form Open Call. Why: An open add form is something being edited. How: This opens the reminder form.
 
-	await curPagObj.evaluate( () => { window.__stiMarBoo = true; } ); // What: Still Mark Call. Why: A reload would clear anything the page set. How: This marks the page.
+	await marStiFun( curPagObj ); // What: Still Mark Call. Why: A reload would clear anything the page set. How: This marks the page.
 
 	// #endregion Update Setup
 
@@ -199,7 +233,7 @@ test( 'a new version reaching a hidden app with an editor open waits and shows t
 
 	await expect( curPagObj.getByText( NOT_MES_STR ) ).toBeVisible(); // What: Note Shown Assertion. Why: The update waits for the person. How: This checks the note shows.
 
-	expect( await curPagObj.evaluate( () => !!window.__stiMarBoo ) ).toBe( true ); // What: No Reload Assertion. Why: The open form must survive. How: This checks the page's mark is still set.
+	expect( await isaStiFun( curPagObj ) ).toBe( true ); // What: No Reload Assertion. Why: The open form must survive. How: This checks the page's mark is still set.
 
 	// #endregion Update Checks
 
@@ -213,13 +247,11 @@ test( 'a new version reaching a hidden app waits while sync is busy, then reload
 
 	// #region Busy Sync Setup
 
-	await fakWorFun( curPagObj, true ); // What: Worker Fake Call. Why: The flow needs a controlled page. How: This fakes one.
-
-	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The app should hold real data. How: This loads the backup and opens the app.
+	await opeWorFun( curPagObj, true ); // What: Worker Open Call. Why: The flow needs a controlled page, and the app should hold real data. How: This fakes the worker, loads the backup, and opens the app.
 
 	await synSetFun( curPagObj, true ); // What: Sync Busy Call. Why: A sync is running or a change is waiting. How: This marks sync busy.
 
-	await curPagObj.evaluate( () => { window.__stiMarBoo = true; } ); // What: Still Mark Call. Why: A reload would clear anything the page set. How: This marks the page.
+	await marStiFun( curPagObj ); // What: Still Mark Call. Why: A reload would clear anything the page set. How: This marks the page.
 
 	// #endregion Busy Sync Setup
 
@@ -233,7 +265,7 @@ test( 'a new version reaching a hidden app waits while sync is busy, then reload
 
 	await expect( curPagObj.getByText( NOT_MES_STR ) ).toBeVisible(); // What: Note Shown Assertion. Why: The update waits for the sync. How: This checks the note shows.
 
-	expect( await curPagObj.evaluate( () => !!window.__stiMarBoo ) ).toBe( true ); // What: No Reload Assertion. Why: The sync must not be cut off. How: This checks the page's mark is still set.
+	expect( await isaStiFun( curPagObj ) ).toBe( true ); // What: No Reload Assertion. Why: The sync must not be cut off. How: This checks the page's mark is still set.
 
 	// #endregion Held Update Checks
 
@@ -243,7 +275,7 @@ test( 'a new version reaching a hidden app waits while sync is busy, then reload
 
 	await visSetFun( curPagObj, 'hidden' ); // What: Hide Again Call. Why: The sync ends while the app is out of sight. How: This hides the app, which still holds the reload back.
 
-	expect( await curPagObj.evaluate( () => !!window.__stiMarBoo ) ).toBe( true ); // What: Hidden No Reload Assertion. Why: Hiding again must not reload while sync is busy. How: This checks the mark is still set.
+	expect( await isaStiFun( curPagObj ) ).toBe( true ); // What: Hidden No Reload Assertion. Why: Hiding again must not reload while sync is busy. How: This checks the mark is still set.
 
 	// #endregion Second Hide Check
 
@@ -261,9 +293,7 @@ test( 'coming back to the app looks for a new version, and a first install shows
 
 	// #region First Install Setup
 
-	await fakWorFun( curPagObj, false ); // What: Worker Fake Call. Why: A first install has no controller at load. How: This fakes the page without one.
-
-	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The app should hold real data. How: This loads the backup and opens the app.
+	await opeWorFun( curPagObj, false ); // What: Worker Open Call. Why: A first install has no controller at load, and the app should hold real data. How: This fakes the worker, loads the backup, and opens the app.
 
 	// #endregion First Install Setup
 
