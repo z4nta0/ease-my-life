@@ -1081,6 +1081,7 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 
 												<RowHeaCom
 													butRef={ trgMapObj.setFun( curTasObj.id ) }
+													chvSvgBoo
 													claObj={ cssModObj }
 													edtBoo={ carOpeBoo }
 													focInpRef={ focInpRef }
