@@ -493,11 +493,7 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediModBoo, entRcdObj, is
 
 
 
-	const onPlaCliFun = ( cliEveObj : React.MouseEvent ) => { // What: On Placeholder Click Function. Why: Clicking anywhere on a day-off or charging row (other than its own actions area) should toggle done, but only outside Edit Mode and while not mid-removal. How: This checks the busy flags and the actions area first, then calls onTogDonFun.
-
-
-		if ( ediModBoo || isaRmvBoo ) return; // What: Busy Row Guard. Why: A row being dragged in Edit Mode, or already animating out, must not toggle. How: This bails out while ediModBoo or isaRmvBoo is true.
-
+	const togRowFun = ( cliEveObj : React.MouseEvent ) => { // What: Toggle Row Function. Why: Both row click handlers end the same way once their own busy guards pass. How: This ignores a click inside the card's own actions area, and otherwise toggles the row's done state through onTogDonFun.
 
 
 		if ( froActFun( cliEveObj ) ) return; // What: Actions Area Guard. Why: A click on the card's own action buttons is handled by those buttons, not the row. How: This bails out when froActFun reports the click landed inside carActDiv.
@@ -505,6 +501,20 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediModBoo, entRcdObj, is
 
 
 		onTogDonFun( entRcdObj ); // What: Check Toggle Call. Why: A plain row click toggles the row's own done state. How: This calls onTogDonFun with the row's own entry.
+
+
+	};
+
+
+
+	const onPlaCliFun = ( cliEveObj : React.MouseEvent ) => { // What: On Placeholder Click Function. Why: Clicking anywhere on a day-off or charging row (other than its own actions area) should toggle done, but only outside Edit Mode and while not mid-removal. How: This checks the busy flags and the actions area first, then calls onTogDonFun.
+
+
+		if ( ediModBoo || isaRmvBoo ) return; // What: Busy Row Guard. Why: A row being dragged in Edit Mode, or already animating out, must not toggle. How: This bails out while ediModBoo or isaRmvBoo is true.
+
+
+
+		togRowFun( cliEveObj ); // What: Row Toggle Call. Why: Once the row is idle, a click on it toggles the row. How: This hands cliEveObj to togRowFun.
 
 
 	};
@@ -760,11 +770,7 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediModBoo, entRcdObj, is
 
 
 
-		if ( froActFun( cliEveObj ) ) return; // What: Actions Area Guard. Why: A click on the card's own action buttons is handled by those buttons, not the row. How: This bails out when froActFun reports the click landed inside carActDiv.
-
-
-
-		onTogDonFun( entRcdObj ); // What: Check Toggle Call. Why: A plain row click toggles the row's own done state. How: This calls onTogDonFun with the row's own entry.
+		togRowFun( cliEveObj ); // What: Row Toggle Call. Why: Once the row is idle, a click on it toggles the row. How: This hands cliEveObj to togRowFun.
 
 
 	};
