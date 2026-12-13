@@ -171,6 +171,36 @@ function reaMetFun ( uidValStr : string ) : SynRcdTyp {
 
 
 
+// #region renTokFun
+
+/**
+ * renTokFun = Renew Token Function
+ *
+ * @summary
+ * Waits for the Firebase module and forces a fresh sign-in token, so a
+ * claim set since the token was issued reaches this device. A failure is
+ * logged rather than left unhandled, and nothing is returned.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param firModPro - Firebase Module Promise: The promise of the Firebase
+ *                    module, as the hook's loader returns it.
+ *
+ * @returns This function does not return anything.
+ *
+ * @example
+ * ```ts
+ * renTokFun(loaFirFun()) // => void
+ * ```
+ *
+*/
+
+const renTokFun = ( firModPro : Promise< typeof import( '../platform/firebase.ts' ) > ) : void => { firModPro.then( ( firModObj ) => firModObj.refTokFun() ).catch( ( errCatObj ) => console.warn( errCatObj ) ); }; // What: Renew Token Function. Why: Two effects force a fresh token the same way. How: This refreshes the token once the module arrives and warns on a failure.
+
+// #endregion renTokFun
+
+
+
 // #region waiConFun
 
 /**
@@ -869,7 +899,7 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 		refOncRef.current = true; // What: Renewal Mark. Why: The renewal reports a new token, which mustn't trigger another. How: This marks it done.
 
 
-		loaFirFun().then( ( firModObj ) => firModObj.refTokFun() ).catch( ( errCatObj ) => console.warn( errCatObj ) ); // What: Token Renewal Call. Why: A late purchase shows up on the next launch. How: This forces a fresh token, logging a failure rather than leaving it unhandled.
+		renTokFun( loaFirFun() ); // What: Token Renewal Call. Why: A late purchase shows up on the next launch. How: This forces a fresh token, logging a failure rather than leaving it unhandled.
 
 
 	}, [ accUsrObj ] ); // What: Effect Dependency Array. Why: This effect must re-run whenever the account changes. How: accUsrObj changes once the account is known.
@@ -918,7 +948,7 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 
 
 
-			loaFirFun().then( ( firModObj ) => firModObj.refTokFun() ).catch( ( errCatObj ) => console.warn( errCatObj ) ); // What: Token Renewal Call. Why: A renewed token carries a newly set claim. How: This forces one, logging a failure rather than leaving it unhandled.
+			renTokFun( loaFirFun() ); // What: Token Renewal Call. Why: A renewed token carries a newly set claim. How: This forces one, logging a failure rather than leaving it unhandled.
 
 
 		}, PUR_GAP_NUM ); // What: Renewal Interval. Why: The claim is checked on a steady beat. How: This ticks every PUR_GAP_NUM.
