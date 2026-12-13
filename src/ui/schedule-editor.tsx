@@ -440,6 +440,67 @@ function DatLinCom ( { ariLabStr, desIdeStr, ediValBoo, isoValStr, labTexStr, mi
 
 
 
+type FlcProTyp = { children : React.ReactNode, fadBoo : boolean, labStr : string, sumKeyStr? : string }; // What: Field-Label-Component Props Type. Why: Each schedule subsection shows its own label beside a live summary that may fade when it changes. How: This types the summary children, the fade flag, the label, and the optional summary key FieLabCom takes.
+
+// #region FieLabCom
+
+/**
+ * FieLabCom = Field Label Component
+ *
+ * @summary
+ * Draws a schedule subsection's label with its live summary beside it. The
+ * summary sits in a span keyed on sumKeyStr, so a new key remounts it, and
+ * with fadBoo set it plays its fade each time it mounts.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param props.children  - Children: The summary's content.
+ * @param props.fadBoo    - Fade Boolean: Whether the summary fades in each
+ *                          time it mounts.
+ * @param props.labStr    - Label String: The subsection's plain label text.
+ * @param props.sumKeyStr - Summary Key String: The key that remounts the
+ *                          summary when it changes, none when it never
+ *                          remounts.
+ *
+ * @returns The label and its live summary.
+ *
+ * @example
+ * ```tsx
+ * FieLabCom({ children, fadBoo, labStr, ... }) // => <FieLabCom />
+ * ```
+ *
+*/
+
+function FieLabCom ( { children, fadBoo, labStr, sumKeyStr } : FlcProTyp ) : React.JSX.Element {
+
+
+	return (
+
+
+		<div className={ cssModObj.fieLabDiv }>{ /* What: Field Label Div Element. Why: The subsection's own label and live summary need to sit together. How: This wraps the plain label span and the summary span below. */ }
+
+
+			<span className={ cssModObj.fieLabSpa }>{ labStr }</span>{ /* What: Field Label Span Element. Why: This is the subsection's own plain label. How: This renders labStr. */ }
+
+			<span
+				key={ sumKeyStr } // What: Summary Key. Why: A summary that fades must replay its fade when its meaning changes. How: This keys the span on sumKeyStr, so a new key remounts it.
+
+				className={` ${ cssModObj.fieSubSpa }   ${ fadBoo ? cssModObj.fieSubSpaFading : '' } `}
+			>{ children }</span>{ /* What: Field Subtitle Span Element. Why: This is the live summary of the subsection's own setting. How: This renders the children, and its fieSubSpaFading class plays the fade when fadBoo is set. */ }
+
+
+		</div>
+
+
+	);
+
+
+}
+
+// #endregion FieLabCom
+
+
+
 type IrcProTyp = { ariLabStr : string, desIdeStr : string, maxValStr : string, onChange : ( intValNum : number ) => void, uniLabStr : string, value : number }; // What: Interval-Row-Component Props Type. Why: Each every-N row names its own unit, limit, and accessible name, and hands back the chosen interval. How: This types IntRowCom's props.
 
 // #region IntRowCom
@@ -558,19 +619,17 @@ function FreFieCom ( { ancHinEle, ariLabStr, desIdeStr, intValNum, maxValStr, on
 		<div className={ cssModObj.forFieDiv }>{ /* What: Form Field Div Element. Why: This groups the every-N control and its own anchor hint as one schedule subsection. How: This renders the label block, the every-N row, and the shared anchor hint, which stays collapsed until the interval is above 1. */ }
 
 
-			<div className={ cssModObj.fieLabDiv }>{ /* What: Field Label Div Element. Why: The subsection's own label and live summary need to sit together. How: This wraps the plain label span and the fading summary span below. */ }
+			<FieLabCom
+				fadBoo={ true }
+				labStr='Frequency'
+				sumKeyStr={ String( intValNum || 1 ) } // What: Summary Key. Why: The summary fades to its new text whenever the interval changes. How: This keys the span on intValNum, or 1 when it's missing or 0, so a new interval remounts it.
+			>{ /* What: Field Label Component. Why: This is the live cadence summary, re-fading whenever the interval changes. How: This picks between the plain unit word and an "every N" phrase with the plural unit word, based on intValNum. */ }
 
 
-				<span className={ cssModObj.fieLabSpa }>Frequency</span>{ /* What: Field Label Span Element. Why: This is the subsection's own plain label. How: This renders the literal text "Frequency". */ }
-
-				<span
-					key={ intValNum || 1 } // What: Summary Key. Why: The summary fades to its new text whenever the interval changes. How: This keys the span on intValNum, or 1 when it's missing or 0, so a new interval remounts it.
-
-					className={` ${ cssModObj.fieSubSpa }   ${ cssModObj.fieSubSpaFading } `}
-				>shows on the Today page <strong>every { ( intValNum || 1 ) > 1 ? `${ intValNum } ${ uniWorStr }s` : uniWorStr }</strong></span>{ /* What: Field Subtitle Span Element. Why: This is the live cadence summary, re-fading whenever the interval changes. How: This picks between the plain unit word and an "every N" phrase with the plural unit word, based on intValNum. Its fieSubSpaFading class plays the fade. */ }
+				shows on the Today page <strong>every { ( intValNum || 1 ) > 1 ? `${ intValNum } ${ uniWorStr }s` : uniWorStr }</strong>
 
 
-			</div>
+			</FieLabCom>
 
 
 
@@ -972,24 +1031,22 @@ function SchEdiCom ( { aniExtBoo = false, layVarStr, onPatTasFun, staAppObj, tas
 		<div className={ cssModObj.forFieDiv }>{ /* What: Form Field Div Element. Why: This groups the start-date label, live link/input, and its own visibility note as one schedule subsection. How: This is the same field container the other schedule subsections use. */ }
 
 
-			<div className={ cssModObj.fieLabDiv }>{ /* What: Field Label Div Element. Why: The subsection's own label and live summary need to sit together as one visual unit. How: This wraps the plain label span and the fading summary span below. */ }
+			<FieLabCom
+				fadBoo={ true }
+				labStr='Start date'
+				sumKeyStr={ oncFutBoo ? 'future' : 'now' } // What: Start State Key. Why: The summary should re-fade only when the start flips between future and immediate. How: This keys on oncFutBoo.
+			>{ /* What: Field Label Component. Why: This is the live summary of when the reminder will actually start showing. How: This re-keys (and so re-fades) whenever oncFutBoo flips, rendering one of the 2 branches below. */ }
 
 
-				<span className={ cssModObj.fieLabSpa }>Start date</span>{ /* What: Field Label Span Element. Why: This is the subsection's own plain label. How: This renders the literal text "Start date". */ }
-
-				<span
-					key={ oncFutBoo ? 'future' : 'now' } // What: Start State Key. Why: The summary should re-fade only when the start flips between future and immediate. How: This keys on oncFutBoo.
-
-					className={` ${ cssModObj.fieSubSpa }   ${ cssModObj.fieSubSpaFading } `}
-				>{ /* What: Field Subtitle Span Element. Why: This is the live summary of when the reminder will actually start showing. How: This re-keys (and so re-fades) whenever oncFutBoo flips, rendering one of the 2 branches below. Its fieSubSpaFading class plays the fade. */ }
-					{ oncFutBoo // What: Start Phrase Pick. Why: A future start date defers the reminder, while a today-or-past one shows at once. How: This picks the phrase below based on oncFutBoo.
-						? <>won’t show on the Today page until <strong>{ oncLabStr }</strong></> // What: Future Start Phrase. Why: A future start date genuinely defers the reminder, so the summary must say so. How: This names oncLabStr as the date it will start showing.
-						: <>shows on the Today page <strong>right away</strong></>               // What: Immediate Start Phrase. Why: The default (today-or-past) start date needs no extra explanation. How: This renders the plain reassurance phrase.
-					}
-				</span>
+				{ oncFutBoo // What: Start Phrase Pick. Why: A future start date defers the reminder, while a today-or-past one shows at once. How: This picks the phrase below based on oncFutBoo.
+					? <>won’t show on the Today page until <strong>{ oncLabStr }</strong></> // What: Future Start Phrase. Why: A future start date genuinely defers the reminder, so the summary must say so. How: This names oncLabStr as the date it will start showing.
+					: <>shows on the Today page <strong>right away</strong></>               // What: Immediate Start Phrase. Why: The default (today-or-past) start date needs no extra explanation. How: This renders the plain reassurance phrase.
+				}
 
 
-			</div>
+			</FieLabCom>
+
+
 
 			<p className={ cssModObj.fieHinPar }>{ /* What: Field Hint Paragraph Element. Why: This is the same "Starting on" link/input pattern ancHinEle uses, for the once-specific start date field. How: This renders the live link or inline input based on oncEdiBoo. */ }
 				Starting on{ ' ' }
@@ -1038,24 +1095,20 @@ function SchEdiCom ( { aniExtBoo = false, layVarStr, onPatTasFun, staAppObj, tas
 					<div className={ cssModObj.forFieDiv }>{ /* What: Form Field Div Element. Why: This groups every weekly-specific control as one schedule subsection. How: This renders the label block, the every-N-weeks control, the day-picker, and the shared anchor hint/visibility note. */ }
 
 
-						<div className={ cssModObj.fieLabDiv }>{ /* What: Field Label Div Element. Why: The subsection's own label and live summary need to sit together. How: This wraps the plain label span and the fading summary span below. */ }
+						<FieLabCom
+							fadBoo={ true }
+							labStr='On these days'
+							sumKeyStr={ String( tasRcdObj.interval || 1 ) } // What: Summary Key. Why: The summary fades to its new text whenever the interval changes. How: This keys the span on tasRcdObj.interval, or 1 when it's missing or 0, so a new interval remounts it.
+						>{ /* What: Field Label Component. Why: This is the live summary of which days and how often the reminder shows. How: This re-keys (and so re-fades) whenever interval changes, rendering one of the 2 branches below. */ }
 
 
-							<span className={ cssModObj.fieLabSpa }>On these days</span>{ /* What: Field Label Span Element. Why: This is the subsection's own plain label. How: This renders the literal text "On these days". */ }
-
-							<span
-								key={ tasRcdObj.interval || 1 } // What: Summary Key. Why: The summary fades to its new text whenever the interval changes. How: This keys the span on tasRcdObj.interval, or 1 when it's missing or 0, so a new interval remounts it.
-
-								className={` ${ cssModObj.fieSubSpa }   ${ cssModObj.fieSubSpaFading } `}
-							>{ /* What: Field Subtitle Span Element. Why: This is the live summary of which days and how often the reminder shows. How: This re-keys (and so re-fades) whenever interval changes, rendering one of the 2 branches below. Its fieSubSpaFading class plays the fade. */ }
-								{ ( tasRcdObj.daysOfWeek && tasRcdObj.daysOfWeek.length ) // What: Days Chosen Check. Why: The summary can only name days once at least one is chosen. How: This picks the chosen-days phrase while daysOfWeek has entries, the prompt otherwise.
-									? <>shows on the Today page <strong>every { ( tasRcdObj.interval || 1 ) > 1 ? `${ tasRcdObj.interval } weeks on ` : '' }{ [ ...tasRcdObj.daysOfWeek ].sort( ( dowOneNum, dowTwoNum ) => dowOneNum - dowTwoNum ).map( ( dowIndNum ) => DAY_ABB_ARR[ dowIndNum ] ).join( ', ' ) }</strong></> // What: Chosen Days Phrase. Why: At least one day is selected, so the summary names every chosen weekday in order. How: This sorts a copy of daysOfWeek ascending, maps each to its abbreviation, and joins them, prefixed by the every-N-weeks clause when interval is above 1.
-									: 'pick at least one day' // What: No Days Fallback. Why: No day is selected yet, an invalid, incomplete configuration. How: This renders a plain prompt instead of a broken summary.
-								}
-							</span>
+							{ ( tasRcdObj.daysOfWeek && tasRcdObj.daysOfWeek.length ) // What: Days Chosen Check. Why: The summary can only name days once at least one is chosen. How: This picks the chosen-days phrase while daysOfWeek has entries, the prompt otherwise.
+								? <>shows on the Today page <strong>every { ( tasRcdObj.interval || 1 ) > 1 ? `${ tasRcdObj.interval } weeks on ` : '' }{ [ ...tasRcdObj.daysOfWeek ].sort( ( dowOneNum, dowTwoNum ) => dowOneNum - dowTwoNum ).map( ( dowIndNum ) => DAY_ABB_ARR[ dowIndNum ] ).join( ', ' ) }</strong></> // What: Chosen Days Phrase. Why: At least one day is selected, so the summary names every chosen weekday in order. How: This sorts a copy of daysOfWeek ascending, maps each to its abbreviation, and joins them, prefixed by the every-N-weeks clause when interval is above 1.
+								: 'pick at least one day' // What: No Days Fallback. Why: No day is selected yet, an invalid, incomplete configuration. How: This renders a plain prompt instead of a broken summary.
+							}
 
 
-						</div>
+						</FieLabCom>
 
 
 
@@ -1105,15 +1158,16 @@ function SchEdiCom ( { aniExtBoo = false, layVarStr, onPatTasFun, staAppObj, tas
 					<div className={ cssModObj.forFieDiv }>{ /* What: Form Field Div Element. Why: This groups the every-N-days control and its own anchor hint/visibility note as one schedule subsection. How: This renders the label block, the number input, the shared anchor hint (always visible, unlike weekly/monthly/annual, which collapse it below N of 1), and the visibility note. */ }
 
 
-						<div className={ cssModObj.fieLabDiv }>{ /* What: Field Label Div Element. Why: The subsection's own label and live summary need to sit together. How: This wraps the plain label span and the summary span below, which doesn't fade because the interval kind's summary has no alternate phrasing. */ }
+						<FieLabCom
+							fadBoo={ false }
+							labStr='Frequency'
+						>{ /* What: Field Label Component. Why: This is the plain cadence summary; interval has no alternate phrasing to fade between. How: This names tasRcdObj's own interval directly, or says every day for 1. */ }
 
 
-							<span className={ cssModObj.fieLabSpa }>Frequency</span>{ /* What: Field Label Span Element. Why: This is the subsection's own plain label. How: This renders the literal text "Frequency". */ }
-
-							<span className={ cssModObj.fieSubSpa }>shows on the Today page <strong>{ ( tasRcdObj.interval || 1 ) === 1 ? 'every day' : `every ${ tasRcdObj.interval } days` }</strong></span>{ /* What: Field Subtitle Span Element. Why: This is the plain cadence summary; interval has no alternate phrasing to fade between. How: This names tasRcdObj's own interval directly, or says every day for 1. */ }
+							shows on the Today page <strong>{ ( tasRcdObj.interval || 1 ) === 1 ? 'every day' : `every ${ tasRcdObj.interval } days` }</strong>
 
 
-						</div>
+						</FieLabCom>
 
 
 
@@ -1170,24 +1224,20 @@ function SchEdiCom ( { aniExtBoo = false, layVarStr, onPatTasFun, staAppObj, tas
 					<div className={ cssModObj.forFieDiv }>{ /* What: Form Field Div Element. Why: This groups the Date/Weekday mode toggle and its own detail controls as one schedule subsection. How: This renders the label block, DatModCom, whichever detail row matches the current dateMode, the clamp hint where one applies, and the visibility note. */ }
 
 
-						<div className={ cssModObj.fieLabDiv }>{ /* What: Field Label Div Element. Why: The subsection's own label and live summary need to sit together. How: This wraps the plain label span and the fading summary span below. */ }
+						<FieLabCom
+							fadBoo={ true }
+							labStr='Day of the month'
+							sumKeyStr={ tasRcdObj.dateMode === 'nthWeekday' ? 'nthWeekday' : 'date' } // What: Date Mode Key. Why: The summary should re-fade only when the date mode flips. How: This keys on 'nthWeekday' or 'date' by tasRcdObj's own dateMode.
+						>{ /* What: Field Label Component. Why: This is the live summary of which day targeting mode is active, re-fading on mode switch. How: This renders one of the 2 branches below depending on tasRcdObj's own dateMode. */ }
 
 
-							<span className={ cssModObj.fieLabSpa }>Day of the month</span>{ /* What: Field Label Span Element. Why: This is the subsection's own plain label. How: This renders the literal text "Day of the month". */ }
-
-							<span
-								key={ tasRcdObj.dateMode === 'nthWeekday' ? 'nthWeekday' : 'date' } // What: Date Mode Key. Why: The summary should re-fade only when the date mode flips. How: This keys on 'nthWeekday' or 'date' by tasRcdObj's own dateMode.
-
-								className={` ${ cssModObj.fieSubSpa }   ${ cssModObj.fieSubSpaFading } `}
-							>{ /* What: Field Subtitle Span Element. Why: This is the live summary of which day targeting mode is active, re-fading on mode switch. How: This renders one of the 2 branches below depending on tasRcdObj's own dateMode. Its fieSubSpaFading class plays the fade. */ }
-								shows on the Today page <strong>{ tasRcdObj.dateMode === 'nthWeekday' // What: Date Mode Check. Why: The monthly target reads differently for each date mode. How: This picks the nth-weekday or plain-date phrase below based on dateMode.
-									? <>on the { ordSufFun( tasRcdObj.nthOrdinal || 1 ) } { DAY_FUL_ARR[ tasRcdObj.nthWeekday ?? 0 ] }</> // What: Nth-Weekday Summary Phrase. Why: In this mode the target reads as an ordinal weekday, e.g. "the 2nd Tuesday". How: This names tasRcdObj's own nthOrdinal and nthWeekday.
-									: <>every { ordSufFun( tasRcdObj.dayOfMonth || 1 ) }</>                                               // What: Plain Date Summary Phrase. Why: In the default mode the target reads as a plain ordinal day, e.g. "every 15th". How: This names tasRcdObj's own dayOfMonth.
-								} of the month</strong>
-							</span>
+							shows on the Today page <strong>{ tasRcdObj.dateMode === 'nthWeekday' // What: Date Mode Check. Why: The monthly target reads differently for each date mode. How: This picks the nth-weekday or plain-date phrase below based on dateMode.
+								? <>on the { ordSufFun( tasRcdObj.nthOrdinal || 1 ) } { DAY_FUL_ARR[ tasRcdObj.nthWeekday ?? 0 ] }</> // What: Nth-Weekday Summary Phrase. Why: In this mode the target reads as an ordinal weekday, e.g. "the 2nd Tuesday". How: This names tasRcdObj's own nthOrdinal and nthWeekday.
+								: <>every { ordSufFun( tasRcdObj.dayOfMonth || 1 ) }</>                                               // What: Plain Date Summary Phrase. Why: In the default mode the target reads as a plain ordinal day, e.g. "every 15th". How: This names tasRcdObj's own dayOfMonth.
+							} of the month</strong>
 
 
-						</div>
+						</FieLabCom>
 
 
 
@@ -1275,24 +1325,20 @@ function SchEdiCom ( { aniExtBoo = false, layVarStr, onPatTasFun, staAppObj, tas
 					<div className={ cssModObj.forFieDiv }>{ /* What: Form Field Div Element. Why: This groups the Date/Weekday mode toggle and its own detail controls as one schedule subsection. How: This renders the label block, DatModCom, whichever detail row matches the current dateMode, the 5th-occurrence hint where it applies, and the visibility note. */ }
 
 
-						<div className={ cssModObj.fieLabDiv }>{ /* What: Field Label Div Element. Why: The subsection's own label and live summary need to sit together. How: This wraps the plain label span and the fading summary span below. */ }
+						<FieLabCom
+							fadBoo={ true }
+							labStr='Date each year'
+							sumKeyStr={ tasRcdObj.dateMode === 'nthWeekday' ? 'nthWeekday' : 'date' } // What: Date Mode Key. Why: The summary should re-fade only when the date mode flips. How: This keys on 'nthWeekday' or 'date' by tasRcdObj's own dateMode.
+						>{ /* What: Field Label Component. Why: This is the live summary of which day targeting mode is active, re-fading on mode switch. How: This renders one of the 2 branches below depending on tasRcdObj's own dateMode. */ }
 
 
-							<span className={ cssModObj.fieLabSpa }>Date each year</span>{ /* What: Field Label Span Element. Why: This is the subsection's own plain label. How: This renders the literal text "Date each year". */ }
-
-							<span
-								key={ tasRcdObj.dateMode === 'nthWeekday' ? 'nthWeekday' : 'date' } // What: Date Mode Key. Why: The summary should re-fade only when the date mode flips. How: This keys on 'nthWeekday' or 'date' by tasRcdObj's own dateMode.
-
-								className={` ${ cssModObj.fieSubSpa }   ${ cssModObj.fieSubSpaFading } `}
-							>{ /* What: Field Subtitle Span Element. Why: This is the live summary of which day targeting mode is active, re-fading on mode switch. How: This renders one of the 2 branches below depending on tasRcdObj's own dateMode. Its fieSubSpaFading class plays the fade. */ }
-								shows on the Today page <strong>{ tasRcdObj.dateMode === 'nthWeekday' // What: Date Mode Check. Why: The yearly target reads differently for each date mode. How: This picks the nth-weekday or plain-date phrase below based on dateMode.
-									? <>the { ordSufFun( tasRcdObj.nthOrdinal || 1 ) } { DAY_FUL_ARR[ tasRcdObj.nthWeekday ?? 0 ] } of { MON_FUL_ARR[ ( tasRcdObj.month || 1 ) - 1 ] }</> // What: Nth-Weekday Summary Phrase. Why: In this mode the target reads as an ordinal weekday within a named month, e.g. "the 2nd Tuesday of June". How: This names tasRcdObj's own nthOrdinal, nthWeekday, and month.
-									: <>{ MON_FUL_ARR[ ( tasRcdObj.month || 1 ) - 1 ] } { tasRcdObj.day || 1 }</>                                                                         // What: Plain Date Summary Phrase. Why: In the default mode the target reads as a plain month/day, e.g. "June 15". How: This names tasRcdObj's own month and day.
-								}</strong>
-							</span>
+							shows on the Today page <strong>{ tasRcdObj.dateMode === 'nthWeekday' // What: Date Mode Check. Why: The yearly target reads differently for each date mode. How: This picks the nth-weekday or plain-date phrase below based on dateMode.
+								? <>the { ordSufFun( tasRcdObj.nthOrdinal || 1 ) } { DAY_FUL_ARR[ tasRcdObj.nthWeekday ?? 0 ] } of { MON_FUL_ARR[ ( tasRcdObj.month || 1 ) - 1 ] }</> // What: Nth-Weekday Summary Phrase. Why: In this mode the target reads as an ordinal weekday within a named month, e.g. "the 2nd Tuesday of June". How: This names tasRcdObj's own nthOrdinal, nthWeekday, and month.
+								: <>{ MON_FUL_ARR[ ( tasRcdObj.month || 1 ) - 1 ] } { tasRcdObj.day || 1 }</>                                                                         // What: Plain Date Summary Phrase. Why: In the default mode the target reads as a plain month/day, e.g. "June 15". How: This names tasRcdObj's own month and day.
+							}</strong>
 
 
-						</div>
+						</FieLabCom>
 
 
 
@@ -1395,19 +1441,17 @@ function SchEdiCom ( { aniExtBoo = false, layVarStr, onPatTasFun, staAppObj, tas
 			<div className={ cssModObj.forFieDiv }>{ /* What: Form Field Div Element. Why: The Repeat control is its own schedule subsection, always shown regardless of which kind is selected. How: This renders the label block (the "Repeat" label and its live summary), the segmented control, and its own visibility note while staAppObj is passed. */ }
 
 
-				<div className={ cssModObj.fieLabDiv }>{ /* What: Field Label Div Element. Why: The subsection's own label and live summary need to sit together. How: This wraps the plain label span and the fading summary span below. */ }
+				<FieLabCom
+					fadBoo={ true }
+					labStr='Repeat'
+					sumKeyStr={ tasRcdObj.repeat } // What: Repeat Key. Why: The sub-explanation should fade when the repeat kind changes. How: A new repeat kind remounts the span, replaying its fade.
+				>{ /* What: Field Label Component. Why: This is the live sub-explanation matching the currently-selected repeat kind. How: This looks up REP_OPT_ARR by tasRcdObj's own repeat and renders that entry's own subEle. */ }
 
 
-					<span className={ cssModObj.fieLabSpa }>Repeat</span>{ /* What: Field Label Span Element. Why: This is the subsection's own plain label. How: This renders the literal text "Repeat". */ }
-
-					<span
-						key={ tasRcdObj.repeat } // What: Repeat Key. Why: The sub-explanation should fade when the repeat kind changes. How: A new repeat kind remounts the span, replaying its fade.
-
-						className={` ${ cssModObj.fieSubSpa }   ${ cssModObj.fieSubSpaFading } `}
-					>{ ( REP_OPT_ARR.find( ( optConObj ) => optConObj.keyStr === tasRcdObj.repeat ) || {} ).subEle }</span>{ /* What: Field Subtitle Span Element. Why: This is the live sub-explanation matching the currently-selected repeat kind. How: This looks up REP_OPT_ARR by tasRcdObj's own repeat and renders that entry's own subEle. Its fieSubSpaFading class plays the fade. */ }
+					{ ( REP_OPT_ARR.find( ( optConObj ) => optConObj.keyStr === tasRcdObj.repeat ) || {} ).subEle }
 
 
-				</div>
+				</FieLabCom>
 
 
 
