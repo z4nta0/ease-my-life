@@ -62,6 +62,7 @@ import { useIteDraFun } from '../../ui/record-draft.ts';            // What: Use
 import type { ActStoTyp } from '../../state/store.ts';      // What: Action Store Type. Why: The tab changes state through the store's actions. How: This types TocProTyp's actStoObj.
 import type { DaiSetTyp } from '../../core/data-model.ts';  // What: Daily Settings Type. Why: The auto-generator reads the daily settings, or nothing on a save that never had them. How: This types its partial copy.
 import type { EntDesTyp } from '../../state/store.ts';      // What: Entry Descriptor Type. Why: Generating collects carried entries and new cards for setEntFun. How: This types those collections.
+import type { EntPenTyp } from '../../core/data-model.ts';  // What: Entry Pending Type. Why: A fresh pick stages its changes on its entry. How: This types staPenFun's result.
 import type { GenSloTyp } from './regeneration-loader.tsx'; // What: Generate Slot Type. Why: Generating animates one loader slot per picker. How: This types the slots and their maps.
 import type { IteRcdTyp } from '../../core/data-model.ts';  // What: Item Record Type. Why: Rerolling picks among a picker's items. How: This types the reroll helpers' items.
 import type { PicRcdTyp } from '../../core/data-model.ts';  // What: Picker Record Type. Why: Incoming loader slots are grouped by picker. How: This types the slot group map.
@@ -178,6 +179,49 @@ const plaClaFun = ( claEle : HTMLElement, claStr : string, durNum : number ) : R
 };
 
 // #endregion plaClaFun
+
+
+
+// #region staPenFun
+
+/**
+ * staPenFun = Stage Pending Function
+ *
+ * @summary
+ * Builds the pending changes a fresh pick stages on its entry: the pick
+ * counts toward its item's stats, an ease-down item may have just run out,
+ * and the picker patch and item updates the pick produced wait until the
+ * entry is checked off. A pick and a re-roll stage the same set.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param picResObj - Pick Result Object: The result the picking engine
+ *                    returned for this pick.
+ * @param picIdeStr - Picked Identifier String: The ID of the item the pick
+ *                    chose.
+ *
+ * @returns The entry's pending changes.
+ *
+ * @example
+ * ```ts
+ * staPenFun(picResObj, picIdeStr) // => { bumpPick : true, ... }
+ * ```
+ *
+*/
+
+const staPenFun = ( picResObj : PicResTyp, picIdeStr : string ) : EntPenTyp => ( { // What: Stage Pending Function. Why: A fresh pick and both re-roll branches stage the same pending changes. How: This returns the pick result's depletion flag, picker patch, and updates beside the picked ID and the bump flag.
+
+
+	bumpPick    : true,             // What: Bump Pick. Why: A pick counts toward the item's own pick stats once its entry is done. How: This asks the store to bump them on completion.
+	depletedEnd : picResObj.depBoo, // What: Depleted End. Why: An ease-down item may have just run out. How: This passes the pick result's own depletion flag.
+	pickedId    : picIdeStr,        // What: Picked ID. Why: The store needs to know which item this pending mutation belongs to. How: This passes the picked item's own ID.
+	pickerPatch : picResObj.patObj, // What: Picker Patch. Why: Some modes update the picker itself on a pick. How: This passes the pick result's own picker patch.
+	updates     : picResObj.updArr  // What: Updates. Why: The per-item value/weight changes stay pending until the entry is done. How: This passes the pick result's own update list.
+
+
+} );
+
+// #endregion staPenFun
 
 
 
@@ -1849,17 +1893,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 					const picResObj = PIC_NAM_OBJ.picIteFun( picRcdObj as PicRcdTyp, staAppObj.items, { forIdeStr : nexIteObj.id } ); // What: Pick Result Object. Why: Forcing the specific next item still needs to run through the real picking engine so its own value/pending mutations compute correctly. How: This calls PIC_NAM_OBJ.picIteFun with forIdeStr set to nexIteObj's own ID. // What: Type Assertion Note. Why: A row's picker is typed as possibly a stand-in. How: A reroll only ever runs on a real pick card, whose picker is a full record, so it's read as one here.
 
 
-					actStoObj.swaIteFun( entRcdObj.eid, nexIteObj.id, { // What: Swap Item Call. Why: This stages the new pick's own value/weight mutation as pending, applied only once the entry is marked done, preserving the "nothing changes until you actually do it" contract. How: This writes nexIteObj's own ID plus picResObj's own updArr/patObj/depBoo.
-
-
-						bumpPick    : true,             // What: Bump Pick. Why: A re-roll counts as a fresh pick once the entry is done. How: This asks the store to bump the item's own pick stats on completion.
-						depletedEnd : picResObj.depBoo, // What: Depleted End. Why: An ease-down item may have just run out. How: This passes the pick result's own depletion flag.
-						pickedId    : nexIteObj.id,     // What: Picked ID. Why: The store needs to know which item this pending mutation belongs to. How: This passes the newly picked item's own ID.
-						pickerPatch : picResObj.patObj, // What: Picker Patch. Why: Some modes update the picker itself on a pick. How: This passes the pick result's own picker patch.
-						updates     : picResObj.updArr  // What: Updates. Why: The per-item value/weight changes stay pending until the entry is done. How: This passes the pick result's own update list.
-
-
-					} );
+					actStoObj.swaIteFun( entRcdObj.eid, nexIteObj.id, staPenFun( picResObj, nexIteObj.id ) ); // What: Swap Item Call. Why: This stages the new pick's own value/weight mutation as pending, applied only once the entry is marked done, preserving the "nothing changes until you actually do it" contract. How: This writes nexIteObj's own ID plus the pending changes staPenFun builds from picResObj.
 
 
 				}
@@ -1876,17 +1910,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 				if ( picResObj.picObj ) { // What: Picked Guard. Why: A pick can legitimately come back empty (no eligible candidates), in which case there is nothing to stage. How: This only proceeds once picResObj.picObj exists.
 
 
-					actStoObj.swaIteFun( entRcdObj.eid, picResObj.picObj.id, { // What: Swap Item Call. Why: Same staging contract as the ease-up branch above: nothing changes until the entry is marked done. How: This writes picResObj.picObj's own ID plus picResObj's own updArr/patObj/depBoo.
-
-
-						bumpPick    : true,                // What: Bump Pick. Why: A re-roll counts as a fresh pick once the entry is done. How: This asks the store to bump the item's own pick stats on completion.
-						depletedEnd : picResObj.depBoo,    // What: Depleted End. Why: An ease-down item may have just run out. How: This passes the pick result's own depletion flag.
-						pickedId    : picResObj.picObj.id, // What: Picked ID. Why: The store needs to know which item this pending mutation belongs to. How: This passes the newly picked item's own ID.
-						pickerPatch : picResObj.patObj,    // What: Picker Patch. Why: Some modes update the picker itself on a pick. How: This passes the pick result's own picker patch.
-						updates     : picResObj.updArr     // What: Updates. Why: The per-item value/weight changes stay pending until the entry is done. How: This passes the pick result's own update list.
-
-
-					} );
+					actStoObj.swaIteFun( entRcdObj.eid, picResObj.picObj.id, staPenFun( picResObj, picResObj.picObj.id ) ); // What: Swap Item Call. Why: Same staging contract as the ease-up branch above: nothing changes until the entry is marked done. How: This writes picResObj.picObj's own ID plus the pending changes staPenFun builds from picResObj.
 
 
 				}
@@ -3086,20 +3110,9 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 			...newPicArr.map( ( curPikObj ) => ( { // What: Fresh Entries Spread. Why: Every fresh pick becomes a real entry, with its value/weight changes staged as pending until it is checked off. How: This maps each pick record to an entry-shaped object.
 
 
-				itemId   : curPikObj.ideStr, // What: Item ID. Why: The entry shows the picked item. How: This passes the pick record's own item ID.
-				pickerId : curPikObj.picStr, // What: Picker ID. Why: The entry belongs to its picker. How: This passes the pick record's own picker ID.
-
-				pending : { // What: Pending. Why: Nothing about the item changes until the entry is marked done. How: This stages every mutation the pick produced.
-
-
-					bumpPick    : true,                    // What: Bump Pick. Why: A checked-off pick counts toward the item's own pick stats. How: This asks the store to bump them on completion.
-					depletedEnd : curPikObj.resObj.depBoo, // What: Depleted End. Why: An ease-down item may have just run out. How: This passes the pick result's own depletion flag.
-					pickedId    : curPikObj.ideStr,        // What: Picked ID. Why: The store needs to know which item these mutations belong to. How: This passes the picked item's own ID.
-					pickerPatch : curPikObj.resObj.patObj, // What: Picker Patch. Why: Some modes update the picker itself on a pick. How: This passes the pick result's own picker patch.
-					updates     : curPikObj.resObj.updArr  // What: Updates. Why: The per-item value/weight changes wait for completion. How: This passes the pick result's own update list.
-
-
-				},
+				itemId   : curPikObj.ideStr,                                // What: Item ID. Why: The entry shows the picked item. How: This passes the pick record's own item ID.
+				pending  : staPenFun( curPikObj.resObj, curPikObj.ideStr ), // What: Pending. Why: Nothing about the item changes until the entry is marked done. How: This stages every mutation the pick produced through staPenFun.
+				pickerId : curPikObj.picStr,                                // What: Picker ID. Why: The entry belongs to its picker. How: This passes the pick record's own picker ID.
 
 				...( curPikObj.perStr ? { periodKey : curPikObj.perStr } : {} ) // What: Period Key Spread. Why: A non-daily pick belongs to one specific period. How: This adds a periodKey only when the pick record has one.
 
