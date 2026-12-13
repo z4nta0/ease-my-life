@@ -1056,6 +1056,59 @@ function optForFun ( tasRcdObj : TasRcdTyp, remOptObj : RemOptTyp | null | undef
 
 
 
+// #region excCauFun
+
+/**
+ * excCauFun = Exclusion Cause Function
+ *
+ * @summary
+ * The weekend and holiday exclusions that hide a task on a day, in that
+ * order: 'weekends' when its class opted out of weekends and the day is
+ * one, and 'holidays' when it opted out of holidays and the day is one. An
+ * empty list means neither exclusion applies. The caller looks the day up
+ * itself and passes the flags, so a lookup only runs where it's needed.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param optNorObj - Options Normalized Object: The weekend and holiday
+ *                    switches of the class governing the task.
+ * @param isaWkdBoo - Is-A Weekend Boolean: Whether the day falls on a weekend.
+ * @param isaHolBoo - Is-A Holiday Boolean: Whether the day is an active
+ *                    holiday.
+ *
+ * @returns The exclusion causes that apply, 'weekends' before 'holidays'.
+ *
+ * @example
+ * ```ts
+ * excCauFun(optNorObj, isaWkdBoo, isaHolBoo) // => ['weekends']
+ * ```
+ *
+*/
+
+function excCauFun ( optNorObj : RemClaTyp, isaWkdBoo : boolean, isaHolBoo : boolean ) : VisCauTyp[] {
+
+
+	const excCauArr : VisCauTyp[] = []; // What: Exclusion Cause Array. Why: The caller needs every exclusion that applies, in a fixed order. How: This starts empty and is pushed to below, one entry per applicable cause.
+
+
+
+	if ( optNorObj.excludeWeekends && isaWkdBoo ) excCauArr.push( 'weekends' ); // What: Weekends Cause Push. Why: This class has opted out of showing on a weekend, and the day is one. How: This pushes 'weekends' when both conditions hold.
+
+
+
+	if ( optNorObj.excludeHolidays && isaHolBoo ) excCauArr.push( 'holidays' ); // What: Holidays Cause Push. Why: This class has opted out of showing on a holiday, and the day is one. How: This pushes 'holidays' when both conditions hold.
+
+
+
+	return excCauArr; // What: Exclusion Cause Return. Why: The caller reads which exclusions apply, or whether any does. How: This returns excCauArr as built above.
+
+
+}
+
+// #endregion excCauFun
+
+
+
 // #region nexEliFun
 
 /**
@@ -1134,14 +1187,12 @@ function nexEliFun ( tasRcdObj : TasRcdTyp, remOptObj : RemOptTyp | null | undef
 
 
 
-		const isaWkdBoo = wkdDayFun( curDatObj ); // What: Is-A Weekend Boolean. Why: The weekend-exclusion guard right below needs to know whether curDatObj itself falls on a weekend. How: This checks curDatObj's own weekday against Sunday (0) and Saturday (6).
-
-
-		if ( optNorObj.excludeWeekends && isaWkdBoo ) continue; // What: Weekend Exclusion Guard. Why: This class has opted out of showing on a weekend, and curDatObj is one. How: This skips to the next iteration when both conditions hold.
+		const isaWkdBoo = wkdDayFun( curDatObj );                                                       // What: Is-A Weekend Boolean. Why: The exclusion guard below needs to know whether curDatObj itself falls on a weekend. How: This checks curDatObj's own weekday against Sunday (0) and Saturday (6).
+		const isaHolBoo = optNorObj.excludeHolidays && !!HOL_NAM_OBJ.holDatFun( holStaObj, curDatObj ); // What: Is-A Holiday Boolean. Why: The exclusion guard below needs to know whether curDatObj is a holiday, and only a class that excludes holidays cares. How: This calls holDatFun only when the class excludes holidays, coercing its name or null to a real boolean.
 
 
 
-		if ( optNorObj.excludeHolidays && HOL_NAM_OBJ.holDatFun( holStaObj, curDatObj ) ) continue; // What: Holiday Exclusion Guard. Why: This class has opted out of showing on a holiday, and curDatObj is one. How: This skips to the next iteration when both conditions hold.
+		if ( excCauFun( optNorObj, isaWkdBoo, isaHolBoo ).length ) continue; // What: Exclusion Guard. Why: This class has opted out of showing on a weekend or a holiday, and curDatObj is one. How: This skips to the next iteration when excCauFun finds any exclusion cause.
 
 
 
@@ -1205,7 +1256,7 @@ function todVisFun ( tasRcdObj : TasRcdTyp, remOptObj : RemOptTyp | null | undef
 
 	// #region Exclusion Inputs
 
-	const optNorObj = optForFun( tasRcdObj, remOptObj );             // What: Options Normalized Object. Why: The 2 exclusion checks further below both read from tasRcdObj's own governing class. How: This calls optForFun once and reuses the result.
+	const optNorObj = optForFun( tasRcdObj, remOptObj );             // What: Options Normalized Object. Why: The exclusion check further below reads tasRcdObj's own governing class. How: This calls optForFun once and reuses the result.
 	const isaWkdBoo = wkdDayFun( cheDatObj );                        // What: Is-A Weekend Boolean. Why: The weekend-exclusion check further below needs to know whether cheDatObj itself falls on a weekend. How: This checks cheDatObj's own weekday against Sunday (0) and Saturday (6).
 	const holInfObj = HOL_NAM_OBJ.holInfFun( holStaObj, cheDatObj ); // What: Holiday Info Object. Why: A caller distinguishing a built-in holiday from a custom one needs the full record, not just its name. How: This calls holInfFun, which returns the matched holiday's record, or null when cheDatObj isn't a holiday.
 	const isaHolBoo = !!holInfObj;                                   // What: Is-A Holiday Boolean. Why: The holiday-exclusion check further below only needs a plain boolean, not the full record. How: This coerces holInfObj to a real boolean.
@@ -1225,11 +1276,7 @@ function todVisFun ( tasRcdObj : TasRcdTyp, remOptObj : RemOptTyp | null | undef
 	else { // What: Due-Today Else Block. Why: Only once tasRcdObj is confirmed due does checking its own weekend/holiday/skip exclusions make sense. How: This pushes 0 or more of 'weekends'/'holidays'/'skipUntil', any combination of which can apply at once.
 
 
-		if ( optNorObj.excludeWeekends && isaWkdBoo ) cauValArr.push( 'weekends' ); // What: Weekends Cause Push. Why: This class has opted out of showing on a weekend, and today is one. How: This pushes 'weekends' when both conditions hold.
-
-
-
-		if ( optNorObj.excludeHolidays && isaHolBoo ) cauValArr.push( 'holidays' ); // What: Holidays Cause Push. Why: This class has opted out of showing on a holiday, and today is one. How: This pushes 'holidays' when both conditions hold.
+		cauValArr.push( ...excCauFun( optNorObj, isaWkdBoo, isaHolBoo ) ); // What: Exclusion Causes Push. Why: This class may have opted out of showing on a weekend or a holiday, and today may be one, and each applicable cause is named. How: This pushes 'weekends' and 'holidays' as excCauFun finds them.
 
 
 
@@ -1309,14 +1356,10 @@ function visTodFun ( tasLisArr : TasRcdTyp[], remOptObj : RemOptTyp | null | und
 	return dueTodFun( tasLisArr, cheDatObj ).filter( ( curTasObj ) => { // What: Visible Today Return. Why: A task can be due yet still hidden, by its own class's switches or a manual skip. How: This filters dueTodFun's own result down further, per curTasObj's own governing options.
 
 
-		const optNorObj = optForFun( curTasObj, remOptObj ); // What: Options Normalized Object. Why: The 2 exclusion guards below both read from curTasObj's own governing class. How: This calls optForFun once per task and reuses the result.
+		const optNorObj = optForFun( curTasObj, remOptObj ); // What: Options Normalized Object. Why: The exclusion guard below reads curTasObj's own governing class. How: This calls optForFun once per task and reuses the result.
 
 
-		if ( optNorObj.excludeWeekends && isaWkdBoo ) return false; // What: Weekend Exclusion Guard. Why: This class has opted out of showing on a weekend, and today is one. How: This returns false when both conditions hold.
-
-
-
-		if ( optNorObj.excludeHolidays && isaHolBoo ) return false; // What: Holiday Exclusion Guard. Why: This class has opted out of showing on a holiday, and today is one. How: This returns false when both conditions hold.
+		if ( excCauFun( optNorObj, isaWkdBoo, isaHolBoo ).length ) return false; // What: Exclusion Guard. Why: This class has opted out of showing on a weekend or a holiday, and today is one. How: This returns false when excCauFun finds any exclusion cause.
 
 
 
