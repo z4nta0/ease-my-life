@@ -35,6 +35,7 @@ import { PicCarCom    } from './picker-card.tsx';                   // What: Pic
 import { ranIdeFun    } from '../../utils/random-id.ts';            // What: Random Identifier Function. Why: A new draft picker needs a stable ID before it's created. How: This mints a 'pkr_' ID.
 import { redMotFun    } from '../../utils/motion.ts';               // What: Reduced Motion Function. Why: A user who prefers reduced motion should see this tab's script-driven scrolls and removals happen instantly. How: This is checked before the tab's script-driven animated steps.
 import { RemManCom    } from './reminders-manager.tsx';             // What: Reminder Manager Component. Why: The Reminders section of this tab is a full, separately-maintained editor. How: This is rendered once, in place of a picker card, whenever the Reminders scope is shown.
+import { ScoTabCom    } from '../../ui/scope-tab.tsx';              // What: Scope Tab Component. Why: Each box in the Show row is drawn by the one component the Data and Stats tabs share. How: This renders the "All", Conditionals, Reminders, and picker boxes below.
 import { scrBehFun    } from '../../utils/motion.ts';               // What: Scroll Behavior Function. Why: Script-driven scrolls here should jump instead of glide for a user who prefers reduced motion. How: This is called for each scroll's behavior.
 import { SED_NAM_OBJ  } from '../../state/seed.ts';                 // What: Seed Namespace Object. Why: Every picker mode's own label and hint text comes from this shared catalog. How: This is read (MOD_DEF_OBJ) in TabDatCom for mode labels and to check that a filter value names a real picker mode.
 import { sedPicFun    } from '../../help/sample-data.ts';           // What: Seed Pickers Function. Why: Help mode needs a real picker of every mode to show a representative "view and edit" section. How: This is called whenever helOpeBoo turns on.
@@ -152,82 +153,6 @@ const SEC_SOR_ARR = [ // What: Section Sort Array. Why: The top-level Conditiona
 
 
 // #region Components
-
-type StcProTyp = { delMilNum : number, isaDisBoo : boolean, isaSelBoo : boolean, onSelFun : () => void, rowIdeStr? : string, scoKinStr : string, scoNamStr : string }; // What: Scope-Tab-Button-Component Props Type. Why: A Show box names its entrance delay, whether it is disabled and selected, what it does on click, its optional picker ID, and its two lines of text. How: This types ScoTabCom's props.
-
-// #region ScoTabCom
-
-/**
- * ScoTabCom = Scope Tab Component
- *
- * @summary
- * One box in the Data tab's Show row: its name and kind on two lines, marked
- * selected while its scope is showing, entering after its own delay. The "All"
- * box and every Conditionals, Reminders, and picker box are drawn by it.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param props.delMilNum - Delay Millisecond Number: The box's entrance
- *                          animation delay in milliseconds.
- * @param props.isaDisBoo - Is-A Disabled Boolean: Whether the box is disabled.
- * @param props.isaSelBoo - Is-A Selected Boolean: Whether the box's scope is
- *                          the one showing.
- * @param props.onSelFun  - On Select Function: Called when the box is
- *                          clicked.
- * @param props.rowIdeStr - Row Identifier String: The ID of the picker the box
- *                          stands for, defaulting to none.
- * @param props.scoKinStr - Scope Kind String: The box's second line, naming
- *                          its kind.
- * @param props.scoNamStr - Scope Name String: The box's first line, naming its
- *                          scope.
- *
- * @returns One Show box button.
- *
- * @example
- * ```tsx
- * ScoTabCom({ delMilNum, isaDisBoo, isaSelBoo, ... }) // => <ScoTabCom />
- * ```
- *
-*/
-
-function ScoTabCom ( { delMilNum, isaDisBoo, isaSelBoo, onSelFun, rowIdeStr, scoKinStr, scoNamStr } : StcProTyp ) : React.JSX.Element {
-
-
-	return (
-
-
-		<button
-			className={ cssModObj.scoTabBut }
-
-			style={{ animationDelay : delMilNum + 'ms' }}
-
-			data-element-name-hook='scoTabBut'
-			data-picker-row-identifier={ rowIdeStr }
-			data-tab-select-active={ isaSelBoo || undefined } // What: Tab Select Active Attribute. Why: The showing scope's tab should stand out in the strip. How: This sets the presence-only attribute while isaSelBoo is true.
-
-			disabled={ isaDisBoo }
-			type='button'
-
-			onClick={ onSelFun }
-		>{ /* What: Scope Tab Button Element. Why: Each box narrows the list to one scope: "All", "Conditionals", "Reminders", or one picker. How: This marks itself selected when isaSelBoo and runs onSelFun. Its data-element-name-hook is read by the tours, help mode, and the test suites. */ }
-
-
-			<span className={ cssModObj.scoNamSpa }>{ scoNamStr }</span>{ /* What: Scope Name Span Element. Why: Every box needs its own visible name. How: This renders scoNamStr. */ }
-
-			<span className={ cssModObj.scoKinSpa }>{ scoKinStr }</span>{ /* What: Scope Kind Span Element. Why: Every box also names its own kind: "Everything", a picker's mode, "Gates", or "Tasks". How: This renders scoKinStr. */ }
-
-
-		</button>
-
-
-	);
-
-
-}
-
-// #endregion ScoTabCom
-
-
 
 type DatScoTyp = { cliFun : () => void, ideStr? : string, keyStr : string, labStr : string, namStr : string, selBoo : boolean };                           // What: Data Scope Type. Why: The Show row mixes the "Conditionals" and "Reminders" boxes with one box per picker, and only a picker box carries a picker ID. How: This describes one scope box entry.
 type SecEntTyp = SorRowTyp & { draBoo? : boolean, kinStr : 'conditionals' | 'picker' | 'reminders', picObj? : PicRcdTyp & { includeInDaily? : boolean } }; // What: Section Entry Type. Why: The Data tab sorts its Conditionals, Reminders, and picker sections together, then renders each by kind, with the draft picker appended last. How: This adds the kind, the picker record, and the draft flag to a sortable row.

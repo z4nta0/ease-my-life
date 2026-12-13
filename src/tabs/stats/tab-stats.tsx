@@ -27,6 +27,7 @@ import { modEntFun    } from '../../ui/filter-rail.tsx';      // What: Mode Entr
 import { ModHinCom    } from '../../ui/mode-hint.tsx';        // What: Mode Hint Component. Why: A mode's hint reads the same wherever the mode is described. How: This is rendered with the site's own tag, class, and hook.
 import { PIC_NAM_OBJ  } from '../../core/pickers.ts';         // What: Pickers Namespace Object. Why: Ease ranges in this file read as soonest and latest days. How: This is called via PIC_NAM_OBJ.driDayFun wherever a drift-to-days conversion happens, and read for the default drift band, DEF_EAS_OBJ.
 import { PilTagCom    } from '../../ui/pill-tag.tsx';         // What: Pill Tag Component. Why: The single-picker header needs a small labelled pill showing the picker's own mode. How: This renders that pill, toned as 'mode'.
+import { ScoTabCom    } from '../../ui/scope-tab.tsx';        // What: Scope Tab Component. Why: Each box in the Show row is drawn by the one component the Data and Stats tabs share. How: This renders the "All" box and every Conditionals, Reminders, and picker box below.
 import { SED_NAM_OBJ  } from '../../state/seed.ts';           // What: Seed Namespace Object. Why: Every picker mode's own display label and hint text live in this shared table. How: This is looked up (MOD_DEF_OBJ) by a picker's own mode key throughout the page.
 import { STA_HEL_ARR  } from '../../help/stats-catalog.tsx';  // What: Stats Help Array. Why: Help mode needs this page's own tooltip copy, keyed to its elements. How: This is passed straight through to HelOveCom.
 import { STA_NAM_OBJ  } from './stats-data.ts';               // What: Stats Namespace Object. Why: The conditional summary, the vacation replay, and the pick gap averages are derived in their own file. How: This is called inside the memos that build them.
@@ -3208,26 +3209,15 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 							{ staGroStr === 'all' && typFilStr === 'all' && ( // What: All Tab Visibility Check. Why: The "All" scope tab only makes sense while neither the Group nor Type filter has narrowed the view. How: This renders the "All" tab only while both filters are still 'all'.
 
 
-								<button
-									className={ cssModObj.scoTabBut }
+								<ScoTabCom
+									delMilNum={ 0 }
+									isaDisBoo={ false }
+									isaSelBoo={ scoValStr === 'all' }
+									scoKinStr='Everything'
+									scoNamStr='All'
 
-									style={{ animationDelay : '0ms' }}
-
-									data-element-name-hook='scoTabBut'
-									data-tab-select-active={ scoValStr === 'all' || undefined } // What: Tab Select Active Attribute. Why: The scope showing below should stand out in the strip. How: This is present only on the showing scope's tab.
-
-									type='button'
-
-									onClick={ () => setScoValStr( 'all' ) }
-								>{ /* What: Scope Tab Button Element. Why: The user needs a way back to the combined, everything-at-once dashboard. How: This sets scoValStr to 'all' when clicked. Its data-element-name-hook is read by the tours, help mode, and the test suites. */ }
-
-
-									<span className={ cssModObj.scoNamSpa }>All</span>{ /* What: Scope Name Span Element. Why: The "All" tab needs its own visible name. How: This renders the literal word "All". */ }
-
-									<span className={ cssModObj.scoKinSpa }>Everything</span>{ /* What: Scope Kind Span Element. Why: The "All" tab needs a small descriptive subline under its name. How: This renders the literal word "Everything". */ }
-
-
-								</button>
+									onSelFun={ () => setScoValStr( 'all' ) }
+								/> // What: Scope Tab Component. Why: The user needs a way back to the combined, everything-at-once dashboard. How: This renders the shared "All" box, entering with no delay and setting scoValStr to 'all' when clicked.
 
 
 							) }
@@ -3262,29 +3252,18 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 								.map( ( entCurObj : ScoTabTyp, entIndNum ) => ( // What: Scope Tab Render. Why: The combined, sorted list of Conditionals/Reminders/pickers needs one button per entry, staggered by its own position. How: This maps the sorted array to one button, each with its own animation delay based on entIndNum.
 
 
-									<button
+									<ScoTabCom
 										key={ entCurObj.keyStr }
 
-										className={ cssModObj.scoTabBut }
+										delMilNum={ ( entIndNum + 1 ) * 40 }
+										isaDisBoo={ false }
+										isaSelBoo={ entCurObj.selBoo }
+										rowIdeStr={ entCurObj.picStr }
+										scoKinStr={ entCurObj.labStr }
+										scoNamStr={ entCurObj.namStr }
 
-										style={{ animationDelay : ( entIndNum + 1 ) * 40 + 'ms' }}
-
-										data-element-name-hook='scoTabBut'
-										data-picker-row-identifier={ entCurObj.picStr }
-										data-tab-select-active={ entCurObj.selBoo || undefined } // What: Tab Select Active Attribute. Why: The scope showing below should stand out in the strip. How: This is present only on the showing scope's tab.
-
-										type='button'
-
-										onClick={ entCurObj.cliFun }
-									>{ /* What: Scope Tab Button Element. Why: The user needs a way to switch the whole page over to this specific Conditionals/Reminders/picker scope. How: This calls the entry's own cliFun when clicked. Its data-element-name-hook is read by the tours, help mode, and the test suites. */ }
-
-
-										<span className={ cssModObj.scoNamSpa }>{ entCurObj.namStr }</span>{ /* What: Scope Name Span Element. Why: Every scope tab needs its own visible name. How: This renders the entry's own namStr field. */ }
-
-										<span className={ cssModObj.scoKinSpa }>{ entCurObj.labStr }</span>{ /* What: Scope Kind Span Element. Why: Every scope tab needs a small descriptive subline under its name. How: This renders the entry's own labStr field. */ }
-
-
-									</button>
+										onSelFun={ entCurObj.cliFun }
+									/> // What: Scope Tab Component. Why: The user needs a way to switch the whole page over to this specific Conditionals/Reminders/picker scope. How: This renders the shared box from the entry's own fields, staggered by its index and calling the entry's own cliFun when clicked.
 
 
 								))}
