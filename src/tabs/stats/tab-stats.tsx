@@ -714,6 +714,72 @@ function KinTagCom ( { typStr } : KtcProTyp ) : React.JSX.Element {
 
 
 
+type LicProTyp = { namStr : string, typStr : RemKinTyp, valEle : React.ReactNode }; // What: Log-Item-Component Props Type. Why: A reminder row shows its name, its type tag, and one value at the row's end. How: This types LogIteCom's props.
+
+// #region LogIteCom
+
+/**
+ * LogIteCom = Log Item Component
+ *
+ * @summary
+ * Renders one reminder row of the Stats tab's lists: the reminder's name on
+ * one side, and on the other its type tag followed by the value the caller
+ * passes in, a dated label or a raw count.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param props.namStr - Name String: The reminder's name.
+ * @param props.typStr - Type String: The reminder's type, once or recurring.
+ * @param props.valEle - Value Element: The date or count shown after the
+ *                       type tag.
+ *
+ * @returns The reminder row.
+ *
+ * @example
+ * ```tsx
+ * LogIteCom({ namStr, typStr, valEle }) // => <LogIteCom />
+ * ```
+ *
+*/
+
+function LogIteCom ( { namStr, typStr, valEle } : LicProTyp ) : React.JSX.Element {
+
+
+	return (
+
+
+		<li className={ cssModObj.logIteIte }>{ /* What: Log Item Item Element. Why: Each row needs its own name on one side and its own meta (type and date or count) on the other. How: This renders the name span and the meta span as two siblings. */ }
+
+
+			<span className={ cssModObj.logNamSpa }>{ namStr }</span>{ /* What: Log Name Span Element. Why: The row needs its own visible reminder name. How: This renders namStr. */ }
+
+
+
+			<span className={ cssModObj.logMetSpa }>{ /* What: Log Meta Span Element. Why: The row's own type tag and value are grouped on the opposite side from the name. How: This wraps the type tag and the value. */ }
+
+
+				<KinTagCom typStr={ typStr } />{ /* What: Kind Tag Component. Why: Every row needs its own small type label. How: This renders typStr as a tag. */ }
+
+
+
+				{ valEle }{ /* What: Value Element Expression. Why: The row ends in the date or count its caller chose. How: This renders valEle. */ }
+
+
+			</span>
+
+
+		</li>
+
+
+	);
+
+
+}
+
+// #endregion LogIteCom
+
+
+
 type MpcProTyp = { actKeyStr : string, onPicFun : ( keyStr : string ) => void, pilArr : { keyStr : string, labStr : string }[], ref : React.Ref< HTMLDivElement >, tabLabStr? : string }; // What: Metric-Pill-Component Props Type. Why: Each breakdown card names its own metrics, active key, and press handler. How: This types MetPilCom's props, where a tab label makes the row a tab list.
 
 // #region MetPilCom
@@ -842,6 +908,71 @@ function ModTagCom ( { modStr } : MtcProTyp ) : React.JSX.Element {
 }
 
 // #endregion ModTagCom
+
+
+
+type NbcProTyp = { delBoo : boolean, delTagEle : React.ReactNode, metStr : string | null | undefined, namStr : string }; // What: Name-Block-Component Props Type. Why: A breakdown row's name sits beside a deleted tag and an optional line of detail under it. How: This types NamBloCom's props.
+
+// #region NamBloCom
+
+/**
+ * NamBloCom = Name Block Component
+ *
+ * @summary
+ * Renders the name side of a breakdown row: the name with the deleted tag
+ * beside it while the row's record is deleted, and an optional line of
+ * detail under it.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param props.delBoo    - Deleted Boolean: Whether the row's record is
+ *                          deleted.
+ * @param props.delTagEle - Deleted Tag Element: The tag shown while delBoo
+ *                          is true.
+ * @param props.metStr    - Meta String: The detail under the name, shown
+ *                          while it is non-empty.
+ * @param props.namStr    - Name String: The row's name.
+ *
+ * @returns The name block.
+ *
+ * @example
+ * ```tsx
+ * NamBloCom({ delBoo, delTagEle, metStr, namStr }) // => <NamBloCom />
+ * ```
+ *
+*/
+
+function NamBloCom ( { delBoo, delTagEle, metStr, namStr } : NbcProTyp ) : React.JSX.Element {
+
+
+	return (
+
+
+		<span className={ cssModObj.ranNamSpa }>{ /* What: Rank Name Span Element. Why: The row's own name, deleted tag, and detail are grouped together. How: This wraps the name row and the optional detail span. */ }
+
+
+			<span className={ cssModObj.namRowSpa }>{ /* What: Name Row Span Element. Why: The name text and an optional "deleted" tag sit side by side. How: This wraps the name text span and the deleted tag. */ }
+
+
+				<span className={ cssModObj.namTexSpa }>{ namStr }</span>{ /* What: Name Text Span Element. Why: The row needs its own visible name. How: This renders namStr. */ }
+
+				{ delBoo && delTagEle }{ /* What: Deleted Tag Check. Why: A since-deleted record's own row must be visibly flagged. How: This renders the deleted tag only while delBoo is true. */ }
+
+
+			</span>
+
+			{ metStr && <span className={ cssModObj.ranMetSpa }>{ metStr }</span> }{ /* What: Detail Meta Check. Why: Not every row has a detail line to show. How: This renders metStr under the name only while it is non-empty. */ }
+
+
+		</span>
+
+
+	);
+
+
+}
+
+// #endregion NamBloCom
 
 
 
@@ -1123,6 +1254,59 @@ function RanHeaCom ( { dirStr, kicTexStr, onTogFun, sorLabStr } : RhcProTyp ) : 
 }
 
 // #endregion RanHeaCom
+
+
+
+type SvcProTyp = { fraStr : string, perStr : string }; // What: Share-Value-Component Props Type. Why: A breakdown row's value shows a percentage beside the fraction it comes from. How: This types ShaValCom's props.
+
+// #region ShaValCom
+
+/**
+ * ShaValCom = Share Value Component
+ *
+ * @summary
+ * Renders a breakdown row's share: its headline percentage with the raw
+ * fraction it comes from beside it.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param props.fraStr - Fraction String: The raw fraction, such as the count
+ *                       over its total.
+ * @param props.perStr - Percent String: The headline percentage, or a
+ *                       placeholder.
+ *
+ * @returns The share block.
+ *
+ * @example
+ * ```tsx
+ * ShaValCom({ fraStr, perStr }) // => <ShaValCom />
+ * ```
+ *
+*/
+
+function ShaValCom ( { fraStr, perStr } : SvcProTyp ) : React.JSX.Element {
+
+
+	return (
+
+
+		<span className={ cssModObj.ranValSpa }>{ /* What: Rank Value Span Element. Why: A metric can show both a percentage and a raw fraction together. How: This wraps the percent span and the fraction span. */ }
+
+
+			<span className={ cssModObj.ranPerSpa }>{ perStr }</span>{ /* What: Rank Percent Span Element. Why: The row's own headline value is a percentage. How: This renders perStr. */ }
+
+			<span className={ cssModObj.ranFraSpa }>{ fraStr }</span>{ /* What: Rank Fraction Span Element. Why: The row's own supporting detail is the raw fraction. How: This renders fraStr. */ }
+
+
+		</span>
+
+
+	);
+
+
+}
+
+// #endregion ShaValCom
 
 
 
@@ -3308,23 +3492,12 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 													>{ /* What: Rank Item Item Element. Why: Every conditional needs its own row grouping its name/target on one side and its metric value on the other. How: This renders the ranNamSpa block and the conValSpa block as two siblings. */ }
 
 
-														<span className={ cssModObj.ranNamSpa }>{ /* What: Rank Name Span Element. Why: The conditional's own name, deleted tag, and target suffix are grouped together. How: This wraps the name row and the optional target meta span. */ }
-
-
-															<span className={ cssModObj.namRowSpa }>{ /* What: Name Row Span Element. Why: The name text and an optional "deleted" tag sit side by side. How: This wraps the name text span and the conditional deleted tag. */ }
-
-
-																<span className={ cssModObj.namTexSpa }>{ conRowObj.namStr }</span>{ /* What: Name Text Span Element. Why: The row needs its own visible conditional name. How: This renders conRowObj.namStr. */ }
-
-																{ conRowObj.delBoo && delTagEle }{ /* What: Deleted Tag Check. Why: A since-deleted conditional's own row must be visibly flagged. How: This renders a small "deleted" tag only while conRowObj.delBoo is true. */ }
-
-
-															</span>
-
-															{ conTarStr && <span className={ cssModObj.ranMetSpa }>{ conTarStr }</span> }{ /* What: Target Meta Check. Why: A deleted conditional has no configured target left to show. How: This renders the computed conTarStr under the name only while it's non-null. */ }
-
-
-														</span>
+														<NamBloCom
+															delBoo={ conRowObj.delBoo }
+															delTagEle={ delTagEle }
+															metStr={ conTarStr }
+															namStr={ conRowObj.namStr }
+														/>{ /* What: Name Block Component. Why: The conditional's own name, deleted tag, and target suffix are grouped together. How: This renders the conditional's name, its deleted tag while it is deleted, and the optional target. */ }
 
 
 
@@ -3342,15 +3515,10 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 															{ conMetStr === 'rate' && ( // What: Rate Value Check. Why: The rate-specific percentage/fraction display only belongs on this one metric. How: This renders it only while conMetStr is 'rate'.
 
 
-																<span className={ cssModObj.ranValSpa }>{ /* What: Rank Value Span Element. Why: The rate metric shows both a percentage and a raw fraction together. How: This wraps the percent span and the fraction span. */ }
-
-
-																	<span className={ cssModObj.ranPerSpa }>{ conRowObj.ratNum == null ? '—' : conRowObj.ratNum + '%' }</span>{ /* What: Rank Percent Span Element. Why: The rate metric's own headline value is a percentage, or a placeholder glyph when there's no rate at all. How: This renders conRowObj.ratNum as a percentage, or the em-dash placeholder when it's null. */ }
-
-																	<span className={ cssModObj.ranFraSpa }>{ conRowObj.firNum.toLocaleString( 'en-US' ) } / { conRowObj.totNum.toLocaleString( 'en-US' ) }</span>{ /* What: Rank Fraction Span Element. Why: The rate metric's own supporting detail is the raw fired/total fraction. How: This renders conRowObj.firNum and conRowObj.totNum joined by a slash. */ }
-
-
-																</span>
+																<ShaValCom
+																	fraStr={ conRowObj.firNum.toLocaleString( 'en-US' ) + ' / ' + conRowObj.totNum.toLocaleString( 'en-US' ) } // What: Fraction String. Why: The rate metric's own supporting detail is the raw fired/total fraction. How: This joins conRowObj.firNum and conRowObj.totNum with a slash.
+																	perStr={ conRowObj.ratNum == null ? '—' : conRowObj.ratNum + '%' } // What: Percent String. Why: The rate metric's own headline value is a percentage, or a placeholder glyph when there's no rate at all. How: This renders conRowObj.ratNum as a percentage, or the em-dash placeholder when it's null.
+																/> // What: Share Value Component. Why: The rate metric shows both a percentage and a raw fraction together. How: This renders the percent and the fraction as one share block.
 
 
 															) }
@@ -3736,43 +3904,25 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 											{ remIteArr.map( ( remRowObj, rowIndNum ) => ( // What: Reminder Row Render. Why: Every row on the current page needs its own list item showing its name, type tag, and either a dated label or a raw count. How: This maps remIteArr to one list item, keyed by its own ideStr when in "Recent" mode (each row is a distinct event) or by its own index otherwise (each row is a distinct reminder).
 
 
-												<li
+												<LogIteCom
 													key={ remMetStr === 'recent' ? remRowObj.ideStr : rowIndNum } // What: Reminder Row Key. Why: A recent row keeps its identity across pages while a count row has no ID of its own. How: This keys a row by its ideStr on the "Recent" metric, and by its index otherwise.
 
-													className={ cssModObj.logIteIte }
-												>{ /* What: Log Item Item Element. Why: Each row needs its own name on one side and its own meta (type + date/count) on the other. How: This renders the name span and the meta span as two siblings. */ }
+													namStr={ remRowObj.namStr }
+													typStr={ remRowObj.typStr }
+													valEle={ remMetStr === 'recent' ? ( // What: Recent Value Check. Why: "Recent" rows are dated events, while the other pills show counts. How: This renders a dated label while remMetStr is 'recent', otherwise the count.
 
 
-													<span className={ cssModObj.logNamSpa }>{ remRowObj.namStr }</span>{ /* What: Log Name Span Element. Why: The row needs its own visible reminder name. How: This renders remRowObj.namStr. */ }
+														<span className={ cssModObj.logWheSpa }>{ relWheFun( remRowObj.timStr ) }</span> // What: Log When Span Element. Why: A recent event shows when it happened. How: This formats timStr via relWheFun.
 
 
-
-													<span className={ cssModObj.logMetSpa }>{ /* What: Log Meta Span Element. Why: The row's own type tag and date/count value are grouped on the opposite side from the name. How: This wraps the type span and either a date span or a raw-count span. */ }
-
-
-														<KinTagCom typStr={ remRowObj.typStr } />{ /* What: Kind Tag Component. Why: Every row needs its own small type label. How: This renders remRowObj.typStr as a tag. */ }
+													) : ( // What: Count Value Branch. Why: "Completions" and "Skipped" rows show a total. How: This renders the else branch, taken for every non-"Recent" pill.
 
 
-
-														{ remMetStr === 'recent' ? ( // What: Recent Value Check. Why: "Recent" rows are dated events, while the other pills show counts. How: This renders a dated label while remMetStr is 'recent', otherwise the count.
-
-
-															<span className={ cssModObj.logWheSpa }>{ relWheFun( remRowObj.timStr ) }</span> // What: Log When Span Element. Why: A recent event shows when it happened. How: This formats timStr via relWheFun.
+														<span className={ cssModObj.metNumSpa }>{ remRowObj.couNum.toLocaleString( 'en-US' ) }</span> // What: Metric Number Span Element. Why: A grouped row shows its own total. How: This renders couNum.
 
 
-														) : ( // What: Count Value Branch. Why: "Completions" and "Skipped" rows show a total. How: This renders the else branch, taken for every non-"Recent" pill.
-
-
-															<span className={ cssModObj.metNumSpa }>{ remRowObj.couNum.toLocaleString( 'en-US' ) }</span> // What: Metric Number Span Element. Why: A grouped row shows its own total. How: This renders couNum.
-
-
-														) }
-
-
-													</span>
-
-
-												</li>
+													) }
+												/> // What: Log Item Component. Why: Every row on the current page needs its own list item showing its name, type tag, and either a dated label or a raw count. How: This renders one row for remRowObj, keyed by its ideStr on the "Recent" metric.
 
 
 											))}
@@ -3845,31 +3995,13 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 									{ remLogArr.slice( 0, 8 ).map( ( remRowObj ) => ( // What: Reminder Summary Row Render. Why: Every summarized completion needs its own compact row showing its name, type, and dated completion label. How: This maps up to 8 remLogArr entries to one list item per row.
 
 
-										<li
+										<LogIteCom
 											key={ remRowObj.rowId }
 
-											className={ cssModObj.logIteIte }
-										>{ /* What: Log Item Item Element. Why: Each completion needs its own name on one side and its own type/date on the other. How: This renders the name span and the meta span as two siblings. */ }
-
-
-											<span className={ cssModObj.logNamSpa }>{ remRowObj.name }</span>{ /* What: Log Name Span Element. Why: The row needs its own visible reminder name. How: This renders remRowObj.name. */ }
-
-
-
-											<span className={ cssModObj.logMetSpa }>{ /* What: Log Meta Span Element. Why: The row's own type tag and dated completion label are grouped on the opposite side from the name. How: This wraps the type span and the date span. */ }
-
-
-												<KinTagCom typStr={ remRowObj.type } />{ /* What: Kind Tag Component. Why: Every row needs its own small type label. How: This renders remRowObj.type as a tag. */ }
-
-
-
-												<span className={ cssModObj.logWheSpa }>{ relWheFun( remRowObj.completedAt ) }</span>{ /* What: Log When Span Element. Why: Every row needs its own dated completion label. How: This renders relWheFun applied to remRowObj.completedAt. */ }
-
-
-											</span>
-
-
-										</li>
+											namStr={ remRowObj.name }
+											typStr={ remRowObj.type }
+											valEle={ <span className={ cssModObj.logWheSpa }>{ relWheFun( remRowObj.completedAt ) }</span> } // What: Log When Span Element. Why: Every row needs its own dated completion label. How: This renders relWheFun applied to remRowObj.completedAt.
+										/> // What: Log Item Component. Why: Every completion needs its own compact row showing its name, type, and dated completion label. How: This renders one row for remRowObj, keyed by its row ID.
 
 
 									))}
@@ -4118,23 +4250,12 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 											>{ /* What: Rank Item Item Element. Why: Every item needs its own row grouping its name/tags/suffix on one side and its metric value on the other. How: This renders the ranNamSpa block and the breValSpa block as two siblings. */ }
 
 
-												<span className={ cssModObj.ranNamSpa }>{ /* What: Rank Name Span Element. Why: The item's own name, deleted tag, and suffix are grouped together. How: This wraps the name row and the optional suffix meta span. */ }
-
-
-													<span className={ cssModObj.namRowSpa }>{ /* What: Name Row Span Element. Why: The name text and an optional "deleted" tag sit side by side. How: This wraps the name text span and the item deleted tag. */ }
-
-
-														<span className={ cssModObj.namTexSpa }>{ iteCurObj.namStr }</span>{ /* What: Name Text Span Element. Why: The row needs its own visible item name. How: This renders iteCurObj.namStr. */ }
-
-														{ iteCurObj.delBoo && delTagEle }{ /* What: Deleted Tag Check. Why: A since-deleted item's own row must be visibly flagged. How: This renders a small "deleted" tag only while iteCurObj.delBoo is true. */ }
-
-
-													</span>
-
-													{ sufValStr && <span className={ cssModObj.ranMetSpa }>{ sufValStr }</span> }{ /* What: Suffix Meta Check. Why: Not every metric has a suffix to show under the name. How: This renders the resolved sufValStr under the name only while it's non-null. */ }
-
-
-												</span>
+												<NamBloCom
+													delBoo={ iteCurObj.delBoo }
+													delTagEle={ delTagEle }
+													metStr={ sufValStr }
+													namStr={ iteCurObj.namStr }
+												/>{ /* What: Name Block Component. Why: The item's own name, deleted tag, and suffix are grouped together. How: This renders the item's name, its deleted tag while it is deleted, and the optional suffix. */ }
 
 
 
@@ -4154,15 +4275,10 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 													{ effMetStr === 'count' && ( // What: Count Value Check. Why: The "Count" metric's own percentage/fraction display only belongs on this one metric. How: This renders it only while effMetStr is 'count', against the denominator couModStr picks.
 
 
-														<span className={ cssModObj.ranValSpa }>{ /* What: Rank Value Span Element. Why: The "Count" metric shows both a percentage and a raw fraction together. How: This wraps the percent span and the fraction span. */ }
-
-
-															<span className={ cssModObj.ranPerSpa }>{ denValNum ? Math.round( ( iteCurObj.couNum / denValNum ) * 100 ) : 0 }%</span>{ /* What: Rank Percent Span Element. Why: The "Count" metric's own headline value is a percentage of the active denominator. How: This divides iteCurObj.couNum by denValNum, guarding against a zero denominator. */ }
-
-															<span className={ cssModObj.ranFraSpa }>{ iteCurObj.couNum.toLocaleString( 'en-US' ) } / { denValNum.toLocaleString( 'en-US' ) }</span>{ /* What: Rank Fraction Span Element. Why: The "Count" metric's own supporting detail is the raw picks/denominator fraction. How: This renders iteCurObj.couNum and denValNum joined by a slash. */ }
-
-
-														</span>
+														<ShaValCom
+															fraStr={ iteCurObj.couNum.toLocaleString( 'en-US' ) + ' / ' + denValNum.toLocaleString( 'en-US' ) } // What: Fraction String. Why: The "Count" metric's own supporting detail is the raw picks/denominator fraction. How: This joins iteCurObj.couNum and denValNum with a slash.
+															perStr={ ( denValNum ? Math.round( ( iteCurObj.couNum / denValNum ) * 100 ) : 0 ) + '%' } // What: Percent String. Why: The "Count" metric's own headline value is a percentage of the active denominator. How: This divides iteCurObj.couNum by denValNum, guarding against a zero denominator.
+														/> // What: Share Value Component. Why: The "Count" metric shows both a percentage and a raw fraction together. How: This renders the percent and the fraction as one share block.
 
 
 													) }
