@@ -457,6 +457,70 @@ function remTalFun ( remTotMap : Map< string, RemTotTyp >, rowCurObj : Pick< Rml
 
 // #endregion remTalFun
 
+
+
+// #region segTalFun
+
+/**
+ * segTalFun = Segment Tally Function
+ *
+ * @summary
+ * Joins each entry of a breakdown's meta array with a live count of the log
+ * rows that name it. Every entry starts at zero, each row adds one to the
+ * entry its key names (a row naming no entry counts toward none), and each
+ * entry comes back with its own fields and the count as couNum.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param segMetArr - Segment Meta Array: The entries to join, each keyed by
+ *                    keyStr, such as {@link SOU_MET_ARR}.
+ * @param segRowArr - Segment Row Array: The log rows to count.
+ * @param rowKeyFun - Row Key Function: Reads the keyStr a row counts toward.
+ *
+ * @returns The meta entries, each with its live count as couNum.
+ *
+ * @example
+ * ```ts
+ * segTalFun(SOU_MET_ARR, picRowArr, rowKeyFun) // => souSegArr
+ * ```
+ *
+*/
+
+function segTalFun< T extends { keyStr : string }, U > ( segMetArr : readonly T[], segRowArr : U[], rowKeyFun : ( rowCurObj : U ) => string ) : ( T & { couNum : number } )[] {
+
+
+	const couTalMap = new Map( segMetArr.map( ( metCurObj ) => [ metCurObj.keyStr, 0 ] ) ); // What: Count Tally Map. Why: The tally needs one accumulator per real entry, keyed by the entries' own keys. How: This starts every entry at zero and is incremented by the loop below.
+
+
+
+	for ( const rowCurObj of segRowArr ) { // What: Segment Tally Loop. Why: Every logged row contributes one to whichever entry it names. How: This increments couTalMap's own matching entry per row.
+
+
+		const rowKeyStr = rowKeyFun( rowCurObj ); // What: Row Key String. Why: The has check, the read, and the write all need the same key. How: This asks rowKeyFun for the key this row counts toward once.
+
+
+		if ( couTalMap.has( rowKeyStr ) ) couTalMap.set( rowKeyStr, couTalMap.get( rowKeyStr )! + 1 ); // What: Entry Increment. Why: A row naming no entry counts toward none. How: This adds one to the matching entry only when couTalMap has it. // What: Non-Null Note. Why: The has check just before it found this key in the tally. How: The ! tells TypeScript the get returns its count.
+
+
+	}
+
+
+
+	return segMetArr.map( ( metCurObj ) => ( { // What: Segment Tally Return. Why: BreBarCom needs each meta entry joined with its own live count under the couNum field. How: This spreads each meta entry, adding its own tallied count.
+
+
+		...metCurObj, // What: Meta Current Spread. Why: Each segment keeps its own color, key, and label from its meta entry. How: This spreads the meta entry in first.
+
+		couNum : couTalMap.get( metCurObj.keyStr )! // What: Count Number. Why: Each segment's width comes from its own live tally. How: This looks the entry's own key up in couTalMap. // What: Non-Null Note. Why: couTalMap was built with one entry per entry of this same list. How: The ! tells TypeScript every key reads back a count.
+
+
+	} ) );
+
+
+}
+
+// #endregion segTalFun
+
 // #endregion Helpers
 
 
@@ -2808,22 +2872,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 	const souSegArr = React.useMemo( () => { // What: Source Segment Array Memo. Why: The "How picks were chosen" card needs SOU_MET_ARR joined with each source's own live count. How: This tallies picRowArr's own source field, then maps SOU_MET_ARR to include each count. // Source split (picks only).
 
 
-		const couTalMap = new Map( SOU_MET_ARR.map( ( souCurObj ) => [ souCurObj.keyStr, 0 ] ) ); // What: Count Tally Map. Why: The tally needs one accumulator per real source value, keyed by the pick rows' own saved source values. How: This starts every SOU_MET_ARR source at zero and is incremented by the loop below.
-
-
-		for ( const rowCurObj of picRowArr ) if ( couTalMap.has( rowCurObj.source ) ) couTalMap.set( rowCurObj.source, couTalMap.get( rowCurObj.source )! + 1 ); // What: Source Tally Loop. Why: Every logged pick contributes one to whichever source produced it. How: This increments couTalMap's own matching entry per row. // What: Non-Null Note. Why: The has check just before it found this key in the tally. How: The ! tells TypeScript the get returns its count.
-
-
-
-		return SOU_MET_ARR.map( ( souCurObj ) => ( { // What: Source Segment Return. Why: BreBarCom needs each meta entry joined with its own live count under the couNum field. How: This spreads each SOU_MET_ARR entry, adding its own tallied count.
-
-
-			...souCurObj, // What: Source Current Spread. Why: Each segment keeps its own color, key, and label from SOU_MET_ARR. How: This spreads the meta entry in first.
-
-			couNum : couTalMap.get( souCurObj.keyStr )! // What: Count Number. Why: Each segment's width comes from its own live tally. How: This looks the entry's own key up in couTalMap. // What: Non-Null Note. Why: couTalMap was built with one entry per row of this same list. How: The ! tells TypeScript every key reads back a count.
-
-
-		} ) );
+		return segTalFun( SOU_MET_ARR, picRowArr, ( rowCurObj ) => rowCurObj.source ); // What: Source Segment Return. Why: BreBarCom needs each meta entry joined with its own live count under the couNum field. How: This tallies picRowArr's own source field against SOU_MET_ARR through segTalFun.
 
 
 	}, [ picRowArr ] ); // What: Memo Dependency Array. Why: This only ever needs recomputing when the underlying pick rows themselves change. How: picRowArr is the sole source the tally loop above reads from.
@@ -2833,22 +2882,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 	const typSegArr = React.useMemo( () => { // What: Type Segment Array Memo. Why: The "By reminder type" card needs TYP_MET_ARR joined with each type's own live count. How: This tallies remRowArr's own type field, then maps TYP_MET_ARR to include each count. // Reminder type split.
 
 
-		const couTalMap = new Map( TYP_MET_ARR.map( ( typCurObj ) => [ typCurObj.keyStr, 0 ] ) ); // What: Count Tally Map. Why: The tally needs one accumulator per real type value, keyed by the reminder rows' own saved type values. How: This starts every TYP_MET_ARR type at zero and is incremented by the loop below.
-
-
-		for ( const rowCurObj of remRowArr ) if ( couTalMap.has( rowCurObj.type ) ) couTalMap.set( rowCurObj.type, couTalMap.get( rowCurObj.type )! + 1 ); // What: Type Tally Loop. Why: Every logged completion contributes one to whichever type it belongs to. How: This increments couTalMap's own matching entry per row. // What: Non-Null Note. Why: The has check just before it found this key in the tally. How: The ! tells TypeScript the get returns its count.
-
-
-
-		return TYP_MET_ARR.map( ( typCurObj ) => ( { // What: Type Segment Return. Why: BreBarCom needs each meta entry joined with its own live count under the couNum field. How: This spreads each TYP_MET_ARR entry, adding its own tallied count.
-
-
-			...typCurObj, // What: Type Current Spread. Why: Each segment keeps its own color, key, and label from TYP_MET_ARR. How: This spreads the meta entry in first.
-
-			couNum : couTalMap.get( typCurObj.keyStr )! // What: Count Number. Why: Each segment's width comes from its own live tally. How: This looks the entry's own key up in couTalMap. // What: Non-Null Note. Why: couTalMap was built with one entry per row of this same list. How: The ! tells TypeScript every key reads back a count.
-
-
-		} ) );
+		return segTalFun( TYP_MET_ARR, remRowArr, ( rowCurObj ) => rowCurObj.type ); // What: Type Segment Return. Why: BreBarCom needs each meta entry joined with its own live count under the couNum field. How: This tallies remRowArr's own type field against TYP_MET_ARR through segTalFun.
 
 
 	}, [ remRowArr ] ); // What: Memo Dependency Array. Why: This only ever needs recomputing when the underlying reminder rows themselves change. How: remRowArr is the sole source the tally loop above reads from.
