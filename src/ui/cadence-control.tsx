@@ -6,11 +6,11 @@
 import cssModObj from './cadence-control.module.css'; // What: CSS Module Object. Why: This file's elements are styled from their own module. How: This maps each class name in cadence-control.module.css to its hashed module class.
 
 
+import { ancDimFun   } from '../utils/date.ts';        // What: Anchor Days-In-Month Function. Why: The yearly anchor day select needs the anchor month's length. How: This is called with a 1-based month, so February offers day 29.
 import { CAD_NAM_OBJ } from '../core/cadence.ts';      // What: Cadence Namespace Object. Why: The cadence normalizing and tip copy come from this one domain namespace instead of being duplicated locally. How: This is called below for its own norCadFun and tipMesFun entries.
 import { ColDisCom   } from './collapse.tsx';          // What: Collapse Disclosure Component. Why: The anchor subsection needs to animate open and closed as the selected cadence changes, instead of snapping. How: This wraps the whole non-daily anchor block below, gated on the current cadence.
 import { DatModCom   } from './date-mode.tsx';         // What: Date Mode Component. Why: The monthly and yearly subsections offer the shared Date-vs-Weekday toggle. How: This is rendered once inside each of those subsections.
 import { DAY_FUL_ARR } from '../utils/date.ts';        // What: Day Full Array. Why: The live summaries name each weekday in full. How: This is indexed by anchorDow or nthWeekday.
-import { dimCouFun   } from '../utils/date.ts';        // What: Days-In-Month Count Function. Why: The yearly anchor day select needs the anchor month's length. How: This is called with the leap year 2024 and a 1-based month, so February offers day 29.
 import { DomSelCom   } from './date-selects.tsx';      // What: Day-Of-Month Select Component. Why: The monthly and yearly anchor days offer the shared day-of-month select. How: This is rendered once in each of those subsections, with this editor's select class and ordinal labels.
 import { DowSelCom   } from './date-selects.tsx';      // What: Day-Of-Week Select Component. Why: The weekly anchor day and the nth-weekday rules offer the shared weekday select. How: This is rendered once for the weekly anchor, with this editor's select class.
 import { InfTipCom   } from './info-tip.tsx';          // What: Info Tip Component. Why: The anchor labels and the daily explanation each carry a "?" control that needs an explanatory tooltip beside its label. How: This is rendered inside AncLabCom and beside the daily "How often?" label, fed by CAD_NAM_OBJ's own tipMesFun copy.
@@ -526,7 +526,7 @@ function CadConCom ( { onChange, value } : CccProTyp ) : React.JSX.Element {
 									key={ norCadObj.dateMode }
 
 									className={` ${ cssModObj.fieSubSpa }   ${ cssModObj.fieSubSpaFading } `}
-								>{ norCadObj.dateMode === 'nthWeekday' ? <>surfaces the <strong>{ ordSufFun( norCadObj.nthOrdinal ) } { DAY_FUL_ARR[ norCadObj.nthWeekday ] }</strong> of <strong>{ MON_FUL_ARR[ norCadObj.anchorMonth - 1 ] }</strong>, every year</> : <>surfaces <strong>every { MON_FUL_ARR[ norCadObj.anchorMonth - 1 ] } { ordSufFun( Math.min( norCadObj.anchorDay, dimCouFun( 2024, norCadObj.anchorMonth ) ) ) }</strong></> }</span>{ /* What: Field Subtitle Span Element. Why: This is the live summary of which date (or nth weekday of month) the picker surfaces on. How: This re-keys, and so re-fades, whenever norCadObj.dateMode changes, rendering one of the 2 branches. It also carries the fading modifier class. */ }
+								>{ norCadObj.dateMode === 'nthWeekday' ? <>surfaces the <strong>{ ordSufFun( norCadObj.nthOrdinal ) } { DAY_FUL_ARR[ norCadObj.nthWeekday ] }</strong> of <strong>{ MON_FUL_ARR[ norCadObj.anchorMonth - 1 ] }</strong>, every year</> : <>surfaces <strong>every { MON_FUL_ARR[ norCadObj.anchorMonth - 1 ] } { ordSufFun( Math.min( norCadObj.anchorDay, ancDimFun( norCadObj.anchorMonth ) ) ) }</strong></> }</span>{ /* What: Field Subtitle Span Element. Why: This is the live summary of which date (or nth weekday of month) the picker surfaces on. How: This re-keys, and so re-fades, whenever norCadObj.dateMode changes, rendering one of the 2 branches. It also carries the fading modifier class. */ }
 
 
 							</div>
@@ -574,9 +574,9 @@ function CadConCom ( { onChange, value } : CccProTyp ) : React.JSX.Element {
 									<DomSelCom
 										className={ cssModObj.ancPicSel }
 
-										dayCouNum={ dimCouFun( 2024, norCadObj.anchorMonth ) } // What: Anchor Month Day Count. Why: The yearly anchor day can't run past the anchor month's own real length. How: This offers as many days as dimCouFun gives the anchor month in the leap year 2024.
+										dayCouNum={ ancDimFun( norCadObj.anchorMonth ) } // What: Anchor Month Day Count. Why: The yearly anchor day can't run past the anchor month's own real length. How: This offers as many days as ancDimFun gives the anchor month.
 										ordLabBoo={ true }
-										value={ Math.min( norCadObj.anchorDay, dimCouFun( 2024, norCadObj.anchorMonth ) ) } // What: Clamped Anchor Day Value. Why: A stored anchor day can outlast a month change (e.g. the 31st after switching to April), which would leave the select with no matching option. How: This shows the anchor day capped at the anchor month's own day count.
+										value={ Math.min( norCadObj.anchorDay, ancDimFun( norCadObj.anchorMonth ) ) } // What: Clamped Anchor Day Value. Why: A stored anchor day can outlast a month change (e.g. the 31st after switching to April), which would leave the select with no matching option. How: This shows the anchor day capped at the anchor month's own day count.
 
 										ariLabStr='Anchor day'
 

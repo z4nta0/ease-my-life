@@ -7,6 +7,7 @@ import cssModObj from './picker-controls.module.css'; // What: CSS Module Object
 import React     from 'react';                        // What: React. Why: PicConCom is built directly on React's own APIs. How: This is used directly for hooks and fragments (React.useState and the like) instead of importing individual named hooks.
 
 
+import { ancDimFun    } from '../../utils/date.ts';          // What: Anchor Days-In-Month Function. Why: The yearly day select needs the length of its anchor month, counting February as 29 days. How: This is called with a 1-based month.
 import { annStaFun    } from '../../ui/announce.ts';         // What: Announce Status Function. Why: A saved Controls draft needs to tell screen reader users the result, since Controls closes and the focused button goes away. How: This is called once, from savCloFun.
 import { ButBasCom    } from '../../ui/button.tsx';          // What: Button Base Component. Why: PicConCom's own footer and inline actions need consistently-styled buttons. How: This is rendered throughout PicConCom.
 import { CAD_NAM_OBJ  } from '../../core/cadence.ts';        // What: Cadence Namespace Object. Why: PicConCom needs the shared cadence math/summary helpers to render its own "How often?" tip and select options. How: This is called throughout PicConCom for its cadence tip, summary, and weekday tip text.
@@ -15,7 +16,6 @@ import { ColDisCom    } from '../../ui/collapse.tsx';        // What: Collapse D
 import { DAY_ABB_ARR  } from '../../utils/date.ts';          // What: Day Abbreviation Array. Why: The Days summary lists the chosen weekdays in short form. How: This is indexed by each daysOfWeek entry.
 import { DAY_FUL_ARR  } from '../../utils/date.ts';          // What: Day Full Array. Why: The weekday selects and the cadence summary name a weekday in full. How: This is mapped to one option per weekday and indexed by a weekday number.
 import { DAY_IND_ARR  } from '../../utils/date.ts';          // What: Day Index Array. Why: The weekday chips show every weekday chosen for a picker with none saved. How: This holds every weekday number from 0 to 6, copied where it's stored.
-import { dimCouFun    } from '../../utils/date.ts';          // What: Days-In-Month Count Function. Why: The yearly day select needs the length of its anchor month, counting February as 29 days. How: This is called with a year and 1-based month.
 import { DomSelCom    } from '../../ui/date-selects.tsx';    // What: Day-Of-Month Select Component. Why: The monthly and yearly date anchors offer the shared day-of-month select. How: This is rendered once in each, with this editor's select class and its own day labels.
 import { DowSelCom    } from '../../ui/date-selects.tsx';    // What: Day-Of-Week Select Component. Why: The weekly anchor day and the nth-weekday rules offer the shared weekday select. How: This is rendered once for the weekly anchor, with this editor's select class.
 import { durMilFun    } from '../../utils/rhythm.ts';        // What: Duration Millisecond Function. Why: Timers that wait on a CSS animation must end with it. How: This returns a duration step's length in milliseconds, matching the stylesheet's own --dur-* tokens.
@@ -1476,9 +1476,9 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 										<DomSelCom
 											className={ cssModObj.cadOptSel }
 
-											dayCouNum={ dimCouFun( 2024, draPicObj.anchorMonth ?? 1 ) } // What: Anchor Day Count. Why: One option is needed per possible day within the anchor month's longest length, counting February as 29 days. How: This sizes the select by dimCouFun, using the leap year 2024.
+											dayCouNum={ ancDimFun( draPicObj.anchorMonth ?? 1 ) } // What: Anchor Day Count. Why: One option is needed per possible day within the anchor month's longest length, counting February as 29 days. How: This sizes the select by ancDimFun.
 											ordLabBoo={ false }
-											value={ Math.min( draPicObj.anchorDay ?? 1, dimCouFun( 2024, draPicObj.anchorMonth ?? 1 ) ) } // What: Clamped Anchor Day Value. Why: A day saved for a longer month must not exceed what the chosen month can hold, or the select would match no option. How: This takes the smaller of anchorDay and the month's length from dimCouFun, using the leap year 2024.
+											value={ Math.min( draPicObj.anchorDay ?? 1, ancDimFun( draPicObj.anchorMonth ?? 1 ) ) } // What: Clamped Anchor Day Value. Why: A day saved for a longer month must not exceed what the chosen month can hold, or the select would match no option. How: This takes the smaller of anchorDay and the month's length from ancDimFun.
 
 											ariLabStr='Anchor day'
 

@@ -100,6 +100,36 @@ const dimCouFun = ( yeaValNum : number, monOneNum : number ) : number => new Dat
 
 
 
+// #region ancDimFun
+
+/**
+ * ancDimFun = Anchor Days-In-Month Function
+ *
+ * @summary
+ * The most days a yearly anchor can hold in a given month: the month's
+ * length in the leap year 2024, so February counts 29 days and a Feb 29
+ * anchor stays choosable. Month numbers are 1-based.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param monOneNum - Month One Number: The 1-indexed month to check (1 for
+ *                    January through 12 for December).
+ *
+ * @returns The month's own day count in a leap year, 29 through 31.
+ *
+ * @example
+ * ```ts
+ * ancDimFun(2) // => 29
+ * ```
+ *
+*/
+
+const ancDimFun = ( monOneNum : number ) : number => dimCouFun( 2024, monOneNum ); // What: Anchor Days-In-Month Function. Why: Every yearly anchor day select counts February as 29 days so any day of a yearly anchor fits, and that choice belongs in one place. How: This calls dimCouFun with the leap year 2024 and the given month.
+
+// #endregion ancDimFun
+
+
+
 // #region isoDayFun
 
 /**
@@ -578,7 +608,7 @@ const wkdDayFun = ( cheDatObj : Date ) : boolean => cheDatObj.getDay() === 0 || 
 
 // #region Exports
 
-export { DAY_ABB_ARR, DAY_FUL_ARR, DAY_IND_ARR, DAY_MIL_NUM, dayAgoFun, dayGapFun, dimCouFun, forDatFun, forLonFun, forTimFun, isoDayFun, isoMidFun, midDatFun, MON_ABB_ARR, MON_FUL_ARR, nexDatFun, nwmDayFun, ordSufFun, parDatFun, wkdDayFun }; // What: Named Exports. Why: These constants and helpers are the module's public date API. How: This exports the constants and public helpers above by name.
+export { ancDimFun, DAY_ABB_ARR, DAY_FUL_ARR, DAY_IND_ARR, DAY_MIL_NUM, dayAgoFun, dayGapFun, dimCouFun, forDatFun, forLonFun, forTimFun, isoDayFun, isoMidFun, midDatFun, MON_ABB_ARR, MON_FUL_ARR, nexDatFun, nwmDayFun, ordSufFun, parDatFun, wkdDayFun }; // What: Named Exports. Why: These constants and helpers are the module's public date API. How: This exports the constants and public helpers above by name.
 
 // #endregion Exports
 
