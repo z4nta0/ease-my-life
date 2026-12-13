@@ -730,6 +730,8 @@ codebase, so it applies here and nowhere else.
   miscorrection, so per the user's own choice Weekend keeps its
   consonant skeleton `wkd` (e.g. `tasks.ts`'s own `isaWkdBoo`).
   Scoped to ease-my-life ONLY, for the same reason as `rmn`/`rmv`.
+  Weekday takes its consonant skeleton `wdy` the same way (decided
+  2026-12-12, `tasks.ts`'s `isaWdyFun`), since its literal `wee` is Week.
 - **Truncated uses `trn`, not `tru`** (a project-scoped decision): the
   literal `tru` reads as "true" and already means True in this
   codebase (`conditionals.ts`'s own `truOddFun`, True Odds Function),

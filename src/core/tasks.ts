@@ -677,6 +677,34 @@ const tasKinFun = ( tasRcdObj : TasRcdTyp ) : 'once' | 'recurring' => isaReuFun(
 
 // #region Task Summary
 
+// #region isaWdyFun
+
+/**
+ * isaWdyFun = Is-A Weekday Function
+ *
+ * @summary
+ * Whether a weekly reminder's day set is exactly Monday through Friday, the
+ * shape its summary names "weekdays" instead of listing the five days.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param dowSetArr - Day-Of-Week Set Array: {@link dowSetArr}
+ *
+ * @returns Whether the set holds exactly those five days.
+ *
+ * @example
+ * ```ts
+ * isaWdyFun([ 1, 2, 3, 4, 5 ]) // => true
+ * ```
+ *
+*/
+
+const isaWdyFun = ( dowSetArr : number[] ) : boolean => dowSetArr.length === 5 && [ 1, 2, 3, 4, 5 ].every( ( dowValNum ) => dowSetArr.includes( dowValNum ) ); // What: Is-A Weekday Function. Why: Both weekly summary branches name an exactly Monday through Friday set "weekdays". How: This checks the set's length and each of the 5 weekday numbers.
+
+// #endregion isaWdyFun
+
+
+
 // #region isaWkdFun
 
 /**
@@ -784,7 +812,7 @@ function sumTasFun ( tasRcdObj : TasRcdTyp ) : string {
 
 
 
-				if ( dowSetArr.length === 5 && [ 1, 2, 3, 4, 5 ].every( ( dowValNum ) => dowSetArr.includes( dowValNum ) ) ) return 'Every weekday'; // What: Every Weekday Case Return. Why: Exactly Mon-Fri is common enough to deserve its own plain phrase instead of a 5-day list. How: This returns the plain phrase when dowSetArr is exactly the 5 weekday numbers.
+				if ( isaWdyFun( dowSetArr ) ) return 'Every weekday'; // What: Every Weekday Case Return. Why: Exactly Mon-Fri is common enough to deserve its own plain phrase instead of a 5-day list. How: This returns the plain phrase when dowSetArr is exactly the 5 weekday numbers.
 
 
 
@@ -811,9 +839,9 @@ function sumTasFun ( tasRcdObj : TasRcdTyp ) : string {
 
 
 
-			const dayLabStr = dowSetArr.length === 7 // What: Day Label String. Why: This is the secondary day-set clause the unit phrase is joined with below. How: This chains 4 mutually exclusive day-set shapes, falling back to a raw comma list, reusing isaWkdFun for the weekend shape.
+			const dayLabStr = dowSetArr.length === 7 // What: Day Label String. Why: This is the secondary day-set clause the unit phrase is joined with below. How: This chains 4 mutually exclusive day-set shapes, falling back to a raw comma list, reusing isaWdyFun and isaWkdFun for the weekday and weekend shapes.
 				? 'every day'                                                                                               // What: Full Week Branch. Why: All 7 days selected reads better as a single plain phrase than a 7-day list. How: This returns the plain phrase when dowSetArr's own length is 7.
-				: ( dowSetArr.length === 5 && [ 1, 2, 3, 4, 5 ].every( ( dowValNum ) => dowSetArr.includes( dowValNum ) ) ) // What: Weekdays Check. Why: Exactly Mon-Fri is common enough to deserve its own plain phrase. How: This tests for exactly the 5 weekday numbers next.
+				: isaWdyFun( dowSetArr )                                                                                    // What: Weekdays Check. Why: Exactly Mon-Fri is common enough to deserve its own plain phrase. How: This tests isaWdyFun next.
 				? 'weekdays'                                                                                                // What: Weekdays Branch. Why: See the check above. How: This returns the plain phrase when that check holds.
 				: isaWkdFun( dowSetArr )                                                                                    // What: Weekend Check. Why: Exactly Sun+Sat also deserves its own plain phrase. How: This tests isaWkdFun next.
 				? 'weekends'                                                                                                // What: Weekends Branch. Why: See the check above. How: This returns the plain phrase when isaWkdFun says the set is a weekend.
