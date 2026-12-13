@@ -257,6 +257,18 @@
 
 }
 
+
+
+/* #region iteSteBut */
+
+/* What: Items Step Button Pointer. Why: The Items step is a button that jumps to it, muted until reached, like the Details step. How: Its rules are shared with the details step button and sit in the detSteBut region. */
+
+/* What: Step Number Span Pointer. Why: The Items step shows its number in the same small circle as the Details step. How: Its rules sit in the steNumSpa region, in the multi-selector rules shared with the details step button. */
+
+/* What: Step Label Span Pointer. Why: The Items step names itself beside its number the way the Details step does. How: Its rule sits in the detSteBut region. */
+
+/* #endregion iteSteBut */
+
 /* #endregion steBarDiv */
 
 
