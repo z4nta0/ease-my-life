@@ -434,6 +434,48 @@ const opeCarFun = async ( carSecLoc : Locator ) : Promise< void > => { // What: 
 
 
 
+// #region opeConFun
+
+/**
+ * opeConFun = Open Conditional Function
+ *
+ * @summary
+ * Finds the Data tab's Conditionals card and opens it when it reads closed,
+ * handing back the card so a check can work inside it. It expects the Data
+ * tab open.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The page running the app.
+ *
+ * @returns A promise that resolves with the opened card's locator.
+ *
+ * @example
+ * ```ts
+ * await opeConFun(curPagObj) // => the Conditionals card's locator
+ * ```
+ *
+*/
+
+const opeConFun = async ( curPagObj : Page ) : Promise< Locator > => { // What: Open Conditional Function. Why: Several suites work inside the Conditionals card. How: This finds the card and opens it.
+
+
+	const conSecLoc = curPagObj.locator( '[data-element-name-hook~="conCatSec"]' ); // What: Conditional Section Locator. Why: Every step works inside the Conditionals card. How: This finds it.
+
+
+	await opeCarFun( conSecLoc ); // What: Card Open Call. Why: A closed card hides its rows and add button. How: This opens it when closed.
+
+
+
+	return conSecLoc; // What: Card Return. Why: The caller works within the card. How: This hands it back.
+
+
+};
+
+// #endregion opeConFun
+
+
+
 // #region opeFixFun
 
 /**
@@ -551,49 +593,6 @@ const opeCasFun = async ( carLoc : Locator, labTexStr : string ) : Promise< void
 };
 
 // #endregion opeCasFun
-
-
-
-// #region opeConFun
-
-/**
- * opeConFun = Open Conditional Function
- *
- * @summary
- * Finds the Data tab's Conditionals card and opens it when it reads closed,
- * handing back the card so a check can work inside it. It expects the Data
- * tab open.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param curPagObj - Current Page Object: The page running the app.
- *
- * @returns A promise that resolves with the opened card's locator.
- *
- * @example
- * ```ts
- * await opeConFun(curPagObj) // => the Conditionals card's locator
- * ```
- *
-*/
-
-const opeConFun = async ( curPagObj : Page ) : Promise< Locator > => { // What: Open Conditional Function. Why: Several suites work inside the Conditionals card. How: This finds the card and opens it.
-
-
-	const conSecLoc = curPagObj.locator( '[data-element-name-hook~="conCatSec"]' ); // What: Conditional Section Locator. Why: Every step works inside the Conditionals card. How: This finds it.
-
-
-	await opeCarFun( conSecLoc ); // What: Card Open Call. Why: A closed card hides its rows and add button. How: This opens it when closed.
-
-
-
-	return conSecLoc; // What: Card Return. Why: The caller works within the card. How: This hands it back.
-
-
-};
-
-// #endregion opeConFun
-
 
 
 // #region picCarFun
