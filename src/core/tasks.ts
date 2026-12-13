@@ -107,8 +107,6 @@ type TodVisTyp = { // What: Today Visibility Type. Why: The schedule editor expl
 
 // #region Helpers
 
-// #region Date Formatting
-
 // #region curIsoFun
 
 /**
@@ -136,8 +134,6 @@ type TodVisTyp = { // What: Today Visibility Type. Why: The schedule editor expl
 const curIsoFun = () : string => isoDayFun( new Date() ); // What: Current ISO Function. Why: A brand new task's own anchor/onceDate/createdAt fields, and the one-time summary's "is this in the past" check, need today's own date as a plain string. How: This calls isoDayFun against a freshly constructed Date.
 
 // #endregion curIsoFun
-
-// #endregion Date Formatting
 
 
 
