@@ -105,6 +105,36 @@ import type { TodRowTyp } from './group-entries.ts';        // What: Today Row T
 
 // #region Helpers
 
+// #region feaDonFun
+
+/**
+ * feaDonFun = Feature Done Function
+ *
+ * @summary
+ * How many of the App Features tutorial cards have been resolved, the count
+ * the group rail and the App Features section header both show beside their
+ * total. A feature counts once its status record holds a truthy entry.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param feaStaObj - Feature State Object: The state's own App Features map,
+ *                    keyed by feature ID.
+ *
+ * @returns The number of resolved App Features.
+ *
+ * @example
+ * ```ts
+ * feaDonFun(feaStaObj) // => 2
+ * ```
+ *
+*/
+
+const feaDonFun = ( feaStaObj : StaAppTyp[ 'onboarding' ][ 'appFeatures' ] ) : number => APP_FEA_ARR.filter( ( curFeaObj ) => feaStaObj[ curFeaObj.ideStr ] ).length; // What: Feature Done Function. Why: The rail entry and the section header count the same resolved features. How: This counts the APP_FEA_ARR entries the status map holds a truthy entry for.
+
+// #endregion feaDonFun
+
+
+
 // #region stiHeiFun
 
 /**
@@ -4416,7 +4446,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 									key='__appFeatures'
 
 									actBoo={ actGroStr === '__appFeatures' }
-									donNum={ APP_FEA_ARR.filter( ( curFeaObj ) => feaStaObj[ curFeaObj.ideStr ] ).length }
+									donNum={ feaDonFun( feaStaObj ) }
 									jumFun={ () => jumGroFun( '__appFeatures' ) }
 									namStr='App Features'
 									totNum={ APP_FEA_ARR.length }
@@ -4913,7 +4943,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 								<GroHeaCom
-									donCouNum={ APP_FEA_ARR.filter( ( curFeaObj ) => feaStaObj[ curFeaObj.ideStr ] ).length }
+									donCouNum={ feaDonFun( feaStaObj ) }
 									ediModBoo={ false }
 									groNamStr='App Features'
 									totCouNum={ APP_FEA_ARR.length }
