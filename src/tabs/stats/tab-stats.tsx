@@ -1673,6 +1673,29 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 
+	const typEntFun = ( typCouNum : number, typKeyStr : string, typNamStr : string ) => ( { // What: Type Entry Function. Why: The Type rail's "Conditionals" and "Reminders" pills are the same entry apart from their count, key, and name. How: This builds one pill entry that applies its type filter and switches the page's scope to its own dashboard.
+
+
+		couNum : typCouNum,               // What: Count Number. Why: The pill shows how many items of its kind exist. How: This is the typCouNum argument.
+		keyStr : typKeyStr,               // What: Key String. Why: Each pill needs a stable React key, and the key is the filter and scope the pill sets. How: This is the typKeyStr argument.
+		namStr : typNamStr,               // What: Name String. Why: The pill needs a visible label. How: This is the typNamStr argument.
+		selBoo : typFilStr === typKeyStr, // What: Selected Boolean. Why: The active Type pill is highlighted. How: This checks typFilStr against typKeyStr.
+
+		cliFun : () => { // What: Click Function. Why: This sentinel pill switches both the Type filter and the whole scope. How: This sets typFilStr and scoValStr to typKeyStr.
+
+
+			setTypFilStr( typKeyStr ); // What: Type Filter Set. Why: The Type row should highlight this pill. How: This writes typKeyStr into typFilStr.
+
+			setScoValStr( typKeyStr ); // What: Scope Set. Why: The page should switch to this pill's own dashboard. How: This writes typKeyStr into scoValStr.
+
+
+		}
+
+
+	} );
+
+
+
 	// #region Filter Row Scroll Fades
 
 	const scoRowRef = React.useRef< HTMLDivElement | null >( null ); // What: Scope Row Reference. Why: The Show row's own scroll-fade effect below needs a handle on its DOM node. How: This is attached to the Show row's own ref prop and read inside the effect. // Scroll-edge fades on the filter pill rows, the same affordance as the Pickers tab strip: a mask gradient that only fades the side with more content.
@@ -2919,47 +2942,9 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 								...modEntFun( exiModArr, typFilStr, picLisArr, setTypFilStr ), // What: Mode Entry Mapping. Why: Every real mode in use needs its own pill entry with a matching count/click handler before the combined list is sorted. How: This spreads the entries modEntFun builds from exiModArr.
 
-								...( hasConBoo ? [ { // What: Conditionals Entry Array. Why: The Conditionals sentinel pill only belongs in the list at all once a conditional or its logged history exists. How: This is a one-entry array (or empty) spread into the combined list below.
+								...( hasConBoo ? [ typEntFun( conDefArr.length, 'conditionals', 'Conditionals' ) ] : [] ), // What: Conditionals Entry Array. Why: The Conditionals sentinel pill only belongs in the list at all once a conditional or its logged history exists. How: This spreads in one entry from typEntFun, or nothing.
 
-
-									couNum : conDefArr.length,             // What: Count Number. Why: The pill shows how many conditionals exist. How: This reads conDefArr's own length.
-									keyStr : 'conditionals',               // What: Key String. Why: Each pill needs a stable React key. How: This uses the sentinel value.
-									namStr : 'Conditionals',               // What: Name String. Why: The pill needs a visible label. How: This is fixed text.
-									selBoo : typFilStr === 'conditionals', // What: Selected Boolean. Why: The active Type pill is highlighted. How: This compares typFilStr against the sentinel.
-
-									cliFun : () => { // What: Click Function. Why: This sentinel pill switches both the Type filter and the whole scope. How: This sets typFilStr and scoValStr to 'conditionals'.
-
-
-										setTypFilStr( 'conditionals' ); // What: Type Filter Set. Why: The Type row should highlight this pill. How: This writes 'conditionals' into typFilStr.
-
-										setScoValStr( 'conditionals' ); // What: Scope Set. Why: The page should switch to the Conditionals dashboard. How: This writes 'conditionals' into scoValStr.
-
-
-									}
-
-
-								} ] : [] ),
-
-								...( remEnaBoo ? [ { // What: Reminders Entry Array. Why: The Reminders sentinel pill only belongs in the list at all once at least one reminder type is enabled. How: This is a one-entry array (or empty) spread into the combined list below.
-
-
-									couNum : ( staAppObj.tasks || [] ).filter( ( tasCurObj ) => !tasCurObj.hidden ).length, // What: Count Number. Why: The pill shows how many visible reminders exist. How: This counts non-hidden tasks.
-									keyStr : 'reminders',                                                                   // What: Key String. Why: Each pill needs a stable React key. How: This uses the sentinel value.
-									namStr : 'Reminders',                                                                   // What: Name String. Why: The pill needs a visible label. How: This is fixed text.
-									selBoo : typFilStr === 'reminders',                                                     // What: Selected Boolean. Why: The active Type pill is highlighted. How: This compares typFilStr against the sentinel.
-
-									cliFun : () => { // What: Click Function. Why: This sentinel pill switches both the Type filter and the whole scope. How: This sets typFilStr and scoValStr to 'reminders'.
-
-
-										setTypFilStr( 'reminders' ); // What: Type Filter Set. Why: The Type row should highlight this pill. How: This writes 'reminders' into typFilStr.
-
-										setScoValStr( 'reminders' ); // What: Scope Set. Why: The page should switch to the Reminders dashboard. How: This writes 'reminders' into scoValStr.
-
-
-									}
-
-
-								} ] : [] )
+								...( remEnaBoo ? [ typEntFun( ( staAppObj.tasks || [] ).filter( ( tasCurObj ) => !tasCurObj.hidden ).length, 'reminders', 'Reminders' ) ] : [] ) // What: Reminders Entry Array. Why: The Reminders sentinel pill only belongs in the list at all once at least one reminder type is enabled. How: This spreads in one entry from typEntFun, counting the non-hidden tasks, or nothing.
 
 
 							]
