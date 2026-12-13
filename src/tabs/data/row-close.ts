@@ -3,7 +3,8 @@
 
 // #region Imports
 
-import { durMilFun } from '../../utils/rhythm.ts'; // What: Duration Millisecond Function. Why: The deferred drop of a cancelled new row must wait out the row's collapse animation. How: This reads the duration step the collapse plays at.
+import { durMilFun } from '../../utils/rhythm.ts'; // What: Duration Millisecond Function. Why: The deferred drop of a cancelled new row and the deferred finish of a closed row must wait out the row's collapse animation. How: This reads the duration step the collapse plays at.
+import { redMotFun } from '../../utils/motion.ts'; // What: Reduced Motion Function. Why: A user who prefers reduced motion should see a row's finish happen at once. How: This reports whether the visitor asked for reduced motion.
 
 
 import type { Dispatch       } from 'react'; // What: Dispatch Type. Why: Both helpers take a state setter. How: This types the open row setter.
@@ -18,10 +19,11 @@ import type { SetStateAction } from 'react'; // What: Set State Action Type. Why
  * row-close.ts = Row Close
  *
  * @summary
- * The two steps the Data tab's lists of editable rows share when a row's
- * editor closes: closing the row only while it is still the open one, and
- * cancelling a row's edits, which drops a brand-new row after its collapse.
- * Each list passes in its own refs and setters.
+ * The steps the Data tab's lists of editable rows share when a row's editor
+ * closes: closing the row only while it is still the open one, cancelling a
+ * row's edits, which drops a brand-new row after its collapse, and finishing
+ * a row's close work at once or after its collapse. Each list passes in its
+ * own refs, setters, and finish functions.
  *
  * Sections:
  *  - Helpers
@@ -132,13 +134,52 @@ function canRowFun< T > ( draDatObj : T | null, hanDraRef : RefObject< T | null 
 
 // #endregion canRowFun
 
+
+
+// #region finRowFun
+
+/**
+ * finRowFun = Finish Row Function
+ *
+ * @summary
+ * Runs the work that follows a row's close, at once when the visitor asked
+ * for reduced motion, otherwise after the row's collapse animation has had
+ * time to play.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param finFun - Finish Function: The work to run once the row has closed.
+ *
+ * @returns This function does not return anything.
+ *
+ * @example
+ * ```ts
+ * finRowFun(finFun) // => void
+ * ```
+ *
+*/
+
+function finRowFun ( finFun : () => void ) : void {
+
+
+	if ( redMotFun() ) { finFun(); return; } // What: Reduced Motion Guard. Why: A user who prefers reduced motion should see this happen instantly. How: This calls finFun synchronously and returns early.
+
+
+
+	setTimeout( finFun, durMilFun( 'p02' ) ); // What: Deferred Finish Call. Why: The finish work must wait until the collapse animation finishes. How: This calls finFun after the collapse animation's own p02 duration step. // Duration Base Plus 2 ~= 277.0ms
+
+
+}
+
+// #endregion finRowFun
+
 // #endregion Helpers
 
 
 
 // #region Exports
 
-export { canRowFun, cloOpeFun }; // What: Named Exports. Why: The Data tab's lists import these steps by name. How: This exports both by name.
+export { canRowFun, cloOpeFun, finRowFun }; // What: Named Exports. Why: The Data tab's lists import these steps by name. How: This exports all three by name.
 
 // #endregion Exports
 

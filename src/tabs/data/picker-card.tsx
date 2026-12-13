@@ -14,15 +14,14 @@ import { CatHeaCom   } from './section-parts.tsx';       // What: Category Heade
 import { CatTogCom   } from './section-parts.tsx';       // What: Category Toggle Component. Why: Each nested disclosure needs its own toggle. How: This is rendered above the Controls and Items bodies.
 import { cloOpeFun   } from './row-close.ts';            // What: Close Open Function. Why: A row closes the same guarded way in every list. How: This is called with the row's ID and the open row setter.
 import { ColDisCom   } from '../../ui/collapse.tsx';     // What: Collapse Disclosure Component. Why: The card, its Controls and Items disclosures, and each item row share the same collapse-height animation. How: This wraps each of those bodies, deferring its mount until it opens.
-import { durMilFun   } from '../../utils/rhythm.ts';     // What: Duration Millisecond Function. Why: A deleted item's removal must wait on its row's collapse animation. How: This returns a duration step's length in milliseconds, matching the stylesheet's own step.
 import { EntEdiCom   } from '../../ui/entry-editor.tsx'; // What: Entry Editor Component. Why: A picker's own item editor must stay an exact copy of Today's. How: This is aliased to IteEdiCom and rendered once per open item row.
+import { finRowFun   } from './row-close.ts';            // What: Finish Row Function. Why: A row's close work runs the same steps in every list. How: This is called with the work to run once the row has collapsed.
 import { firTarFun   } from '../../ui/focus-handoff.ts'; // What: First Target Function. Why: A deleted item row must name its first focus choice and its fallbacks as one lookup. How: This is called in the item editor's delete handler.
 import { freEdiFun   } from './list-sorting.ts';         // What: Freeze Edited Function. Why: An item mid-edit must not visually jump position if its own sort key changes underneath it. How: This is called once per card, given the sorted items and the shared frozen index.
 import { IcoSvgCom   } from '../../ui/icon.tsx';         // What: Icon SVG Component. Why: The vacation toggle needs a recognizable glyph. How: This is rendered inside the toggle.
 import { InfTipCom   } from '../../ui/info-tip.tsx';     // What: Info Tip Component. Why: A truncated mode or group label still needs to show its full text on demand. How: This wraps those two labels.
 import { PIC_NAM_OBJ } from '../../core/pickers.ts';     // What: Pickers Namespace Object. Why: An ease-mode picker's item list needs the same fallback ease-band math the picking engine uses. How: This is called for the ease band and its day conversion.
 import { PicConCom   } from './picker-controls.tsx';     // What: Picker Controls Component. Why: Each picker card's Controls disclosure needs its own how-it-picks and when-it-runs body. How: This is rendered inside the Controls disclosure.
-import { redMotFun   } from '../../utils/motion.ts';     // What: Reduced Motion Function. Why: A user who prefers reduced motion should see an item's removal happen instantly. How: This is checked before the removal's deferred call.
 import { RowAddCom   } from './section-parts.tsx';       // What: Row Add Component. Why: Every list opens with the same add row. How: This is rendered above the item list.
 import { RowHeaCom   } from './section-parts.tsx';       // What: Row Header Component. Why: Each item row's header swaps between a live name input and a toggle button. How: This is rendered once per item.
 import { SED_NAM_OBJ } from '../../state/seed.ts';       // What: Seed Namespace Object. Why: The header's mode label and the Controls summary come from the shared mode catalog. How: This is read (MOD_DEF_OBJ) for those two texts.
@@ -774,11 +773,7 @@ function PicCarCom ( { actStoObj, buiOpeFun, canNewFun, cloIteFun, colMapObj, co
 
 
 
-														if ( redMotFun() ) { delActObj.delIteFun( rmvIdeStr ); return; } // What: Reduced Motion Guard. Why: A user who prefers reduced motion should see this happen instantly. How: This removes the item directly and returns.
-
-
-
-														setTimeout( () => delActObj.delIteFun( rmvIdeStr ), durMilFun( 'p02' ) ); // What: Deferred Remove Call. Why: The actual removal must wait until the row's own collapse animation finishes. How: This calls delIteFun after that animation's duration. // Duration Base Plus 2 ~= 277.0ms
+														finRowFun( () => delActObj.delIteFun( rmvIdeStr ) ); // What: Row Finish Call. Why: The row's own collapse animation must finish before the item is removed, and a user who prefers reduced motion should get an instant remove. How: This calls finRowFun with a function that calls delIteFun.
 
 
 													} }
