@@ -1338,6 +1338,54 @@ function stiConFun ( conCurEle : Element, conSelStr : string ) : { dowBoo : bool
 
 
 
+// #region choProFun
+
+/**
+ * choProFun = Choose Problems Function
+ *
+ * @summary
+ * Compares two snapshots against the expectation for the page's motion
+ * setting: under reduced motion no change may ease, and otherwise every
+ * change has to ease rather than snap.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param redMotBoo - Reduced Motion Boolean: Whether the page is emulating
+ *                    reduced motion.
+ * @param froSnaArr - From Snapshot Array: The look before the change.
+ * @param tarSnaArr - Target Snapshot Array: The look after the change.
+ * @param proNamArr - Property Name Array: The properties to compare.
+ * @param desLabStr - Description Label String: The control's description,
+ *                    which opens each problem.
+ * @param staNamStr - State Name String: The change's name, such as "when
+ *                    hovered".
+ *
+ * @returns The problems found, one string each.
+ *
+ * @example
+ * ```ts
+ * choProFun(true, resSnaArr, hovSnaArr, CON_PRO_ARR, desStr, 'when hovered')
+ * // => [ ... ]
+ * ```
+ *
+*/
+
+function choProFun ( redMotBoo : boolean, froSnaArr : ReturnType< typeof snaEleFun >, tarSnaArr : ReturnType< typeof snaEleFun >, proNamArr : string[], desLabStr : string, staNamStr : string ) : string[] {
+
+
+	if ( redMotBoo ) return movProFun( froSnaArr, tarSnaArr, proNamArr, desLabStr, staNamStr ); // What: Reduced Motion Return. Why: Under reduced motion a change should switch at once. How: This returns each property that still eases.
+
+
+
+	return snaProFun( froSnaArr, tarSnaArr, proNamArr, desLabStr, staNamStr ); // What: Snap Return. Why: A change should ease rather than snap. How: This returns each property that snaps.
+
+
+}
+
+// #endregion choProFun
+
+
+
 // #region feeProFun
 
 /**
@@ -1497,9 +1545,7 @@ async function feeProFun ( curPagObj : Page, staIdeStr : string, redMotBoo : boo
 
 
 
-		if ( redMotBoo ) proLisArr.push( ...movProFun( resSnaArr, hovSnaArr, CON_PRO_ARR, conDesStr, 'when hovered' ), ...movProFun( hovSnaArr, dowSnaArr, CON_PRO_ARR, conDesStr, 'when pressed' ), ...movProFun( bluSnaArr, focSnaArr, FOC_PRO_ARR, conDesStr, 'when focused' ) ); // What: Reduced Motion Change Check. Why: Under reduced motion every change should switch at once, inside the control too. How: This records each property that changes while a transition still eases it.
-
-		else proLisArr.push( ...snaProFun( resSnaArr, hovSnaArr, CON_PRO_ARR, conDesStr, 'when hovered' ), ...snaProFun( hovSnaArr, dowSnaArr, CON_PRO_ARR, conDesStr, 'when pressed' ), ...snaProFun( bluSnaArr, focSnaArr, FOC_PRO_ARR, conDesStr, 'when focused' ) ); // What: Snapped Change Check. Why: Every probed property a hover, press, or focus changes should ease rather than snap, the focus ring included. How: This records each one that changes without easing, on the control or anything inside it.
+		proLisArr.push( ...choProFun( redMotBoo, resSnaArr, hovSnaArr, CON_PRO_ARR, conDesStr, 'when hovered' ), ...choProFun( redMotBoo, hovSnaArr, dowSnaArr, CON_PRO_ARR, conDesStr, 'when pressed' ), ...choProFun( redMotBoo, bluSnaArr, focSnaArr, FOC_PRO_ARR, conDesStr, 'when focused' ) ); // What: Motion Change Check. Why: Each change a state causes should ease normally and switch at once under reduced motion. How: This records each property that changes against the expectation for the page's motion setting.
 
 
 	}
@@ -1635,9 +1681,7 @@ async function hovProFun ( curPagObj : Page, redMotBoo : boolean ) : Promise< st
 
 
 
-		if ( redMotBoo ) proLisArr.push( ...movProFun( resSnaArr, hovSnaArr, CON_PRO_ARR, tarDesStr, 'when hovered' ) ); // What: Reduced Motion Change Check. Why: Under reduced motion a card's hover changes, such as its lift, should switch at once. How: This records each property that changes while a transition still eases it.
-
-		else proLisArr.push( ...snaProFun( resSnaArr, hovSnaArr, CON_PRO_ARR, tarDesStr, 'when hovered' ) ); // What: Snapped Change Check. Why: A hover change, such as the lift, should ease rather than snap. How: This records each property that changes without easing, on the card or anything inside it.
+		proLisArr.push( ...choProFun( redMotBoo, resSnaArr, hovSnaArr, CON_PRO_ARR, tarDesStr, 'when hovered' ) ); // What: Motion Change Check. Why: Each change a state causes should ease normally and switch at once under reduced motion. How: This records each property that changes against the expectation for the page's motion setting.
 
 
 	}
@@ -1753,9 +1797,7 @@ async function togProFun ( curPagObj : Page, staIdeStr : string, redMotBoo : boo
 
 
 
-		if ( redMotBoo ) proLisArr.push( ...movProFun( inaSnaArr, actSnaArr, proNamArr, togDesStr, 'when toggled on' ), ...movProFun( actSnaArr, retSnaArr, proNamArr, togDesStr, 'when toggled off' ) ); // What: Reduced Motion Check. Why: Asking for less motion should switch a state at once. How: This records each property that changes while a transition still eases it, both ways.
-
-		else proLisArr.push( ...snaProFun( inaSnaArr, actSnaArr, proNamArr, togDesStr, 'when toggled on' ), ...snaProFun( actSnaArr, retSnaArr, proNamArr, togDesStr, 'when toggled off' ) ); // What: Snapped Change Check. Why: A state switching on or off should ease rather than snap. How: This records each property that changes without easing, both ways.
+		proLisArr.push( ...choProFun( redMotBoo, inaSnaArr, actSnaArr, proNamArr, togDesStr, 'when toggled on' ), ...choProFun( redMotBoo, actSnaArr, retSnaArr, proNamArr, togDesStr, 'when toggled off' ) ); // What: Motion Change Check. Why: Each change a state causes should ease normally and switch at once under reduced motion. How: This records each property that changes against the expectation for the page's motion setting.
 
 
 	}
