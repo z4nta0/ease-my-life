@@ -16,9 +16,11 @@ import type { HelIteTyp } from './catalog-item.ts'; // What: Help Item Type. Why
  * The help items that explain the shared item editor (EntEdiCom in
  * ui/entry-editor.tsx), which each page that shows the editor explains in
  * its own catalog. Each entry holds everything those catalogs agree on
- * (identifier, title, padding, and body) and leaves out the selector, since
- * each tab reaches the editor's parts through its own selector. A catalog
- * spreads an entry into its own item and adds its selector.
+ * (identifier, title, padding, body, and, where every tab reaches the part
+ * the same way, its selector). The footer entry carries no selector, since
+ * each tab reaches it differently, and a catalog spreads an entry into its
+ * own item, adding a selector only where its tab differs (Today's name
+ * field).
  *
  * Sections:
  *  - Helpers
@@ -69,7 +71,7 @@ const uniLabFun = ( attNamStr : string ) : string => document.querySelector( `[d
 
 // #region Constants
 
-const EDI_HEL_OBJ : Record< string, Omit< HelIteTyp, 'selStr' > > = { // What: Editor Help Object. Why: The item editor's help items are the same on every tab that shows it apart from their selectors. How: Each key is an item's identifier, holding the item without its selector for a catalog to spread.
+const EDI_HEL_OBJ = { // What: Editor Help Object. Why: The item editor's help items are the same on every tab that shows it apart from the footer's selector and Today's name field. How: Each key is an item's identifier, holding the item for a catalog to spread, with its selector where every catalog agrees on it.
 
 
 	itemActive : { // What: Item Active Toggle Help Item. Why: This is the on-demand help tip for the Item Active Toggle element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
@@ -77,6 +79,7 @@ const EDI_HEL_OBJ : Record< string, Omit< HelIteTyp, 'selStr' > > = { // What: E
 
 		ideStr    : 'itemActive',
 		padYcoNum : 0,
+		selStr    : '[data-element-name-hook~="entEdiDiv"] [data-element-name-hook~="ediRowDiv"]:has([data-element-name-hook~="togSwiBut"])',
 		titStr    : 'Item Active Toggle',
 
 		bodEle : <>This toggles whether this item is eligible to be picked. Turning it off marks the item inactive, removing it from the picker’s pool until it’s turned back on.</>
@@ -89,6 +92,7 @@ const EDI_HEL_OBJ : Record< string, Omit< HelIteTyp, 'selStr' > > = { // What: E
 
 		ideStr    : 'itemBoost',
 		padYcoNum : 0,
+		selStr    : '[data-element-name-hook~="entEdiDiv"] [data-element-name-hook~="ediRowDiv"]:has([data-element-name-hook~="booValSpa"])',
 		titStr    : 'Item Boost',
 
 		bodEle : <>This is the item’s current boost, which climbs by 1 each time it isn’t picked and resets to 0 the next time it is. A higher boost makes it more likely to be picked.</>
@@ -101,6 +105,7 @@ const EDI_HEL_OBJ : Record< string, Omit< HelIteTyp, 'selStr' > > = { // What: E
 
 		ideStr    : 'itemChargeRangeDown',
 		padYcoNum : 0,
+		selStr    : '[data-element-name-hook~="entEdiDiv"] [data-element-name-hook~="ediRowDiv"][data-ease-down-active]',
 		titStr    : 'Item Charge Controls',
 
 		bodEle : () => { // bodEle is a function (see help/tooltip.tsx's HelTipCom) that reads the picker's own cadence unit word (days/weeks/months/years) straight off the already-rendered unit label (its easUniSpa hook) instead of hardcoding "days", which would be wrong for a non-daily cadence picker.
@@ -139,6 +144,7 @@ const EDI_HEL_OBJ : Record< string, Omit< HelIteTyp, 'selStr' > > = { // What: E
 
 		ideStr    : 'itemChargeRangeUp',
 		padYcoNum : 0,
+		selStr    : '[data-element-name-hook~="entEdiDiv"] [data-element-name-hook~="ediRowDiv"][data-ease-up-active]',
 		titStr    : 'Item Charge Controls',
 
 		bodEle : () => { // bodEle is a function (see help/tooltip.tsx's HelTipCom) that reads the picker's own cadence unit word (days/weeks/months/years) straight off the already-rendered unit label (its easUniSpa hook) instead of hardcoding "days", which would be wrong for a non-daily cadence picker.
@@ -199,10 +205,11 @@ const EDI_HEL_OBJ : Record< string, Omit< HelIteTyp, 'selStr' > > = { // What: E
 
 	},
 
-	itemName : { // What: Item Name Help Item. Why: This is the on-demand help tip for the Item Name element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
+	itemName : { // What: Item Name Help Item. Why: This is the on-demand help tip for the Item Name element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // .rowNamInp is also used by the Conditionals section's own name field (same .lisIteDiv wrapper shape), :has(.entEdiDiv) picks out only a .lisIteDiv that's actually an item editor, since .entEdiDiv is unique to EntEdiCom and never rendered for a conditional.
 
 
 		ideStr : 'itemName',
+		selStr : '[data-element-name-hook~="lisIteDiv"]:has([data-element-name-hook~="entEdiDiv"]) [data-element-name-hook~="rowNamInp"]',
 		titStr : 'Item Name',
 
 		bodEle : <>This is the name field for this item. You can rename it here.</>
@@ -215,6 +222,7 @@ const EDI_HEL_OBJ : Record< string, Omit< HelIteTyp, 'selStr' > > = { // What: E
 
 		ideStr    : 'itemWeight',
 		padYcoNum : 0,
+		selStr    : '[data-element-name-hook~="entEdiDiv"] [data-element-name-hook~="ediRowDiv"]:has([data-element-name-hook~="weiSteDiv"])',
 		titStr    : 'Item Weight',
 
 		bodEle : <>This adjusts this item’s pick chance relative to the picker’s other items. A higher weight makes it more likely to be picked, and a lower weight makes it less likely.</>
@@ -223,7 +231,7 @@ const EDI_HEL_OBJ : Record< string, Omit< HelIteTyp, 'selStr' > > = { // What: E
 	}
 
 
-};
+} satisfies Record< string, Omit< HelIteTyp, 'selStr' > & { selStr? : string } >; // What: Editor Help Object Type Check. Why: Each entry must be a catalog item whose selector is optional, yet a catalog spreading an entry that carries one must see it as a string. How: This checks the shape without widening the entries' own inferred types.
 
 // #endregion Constants
 

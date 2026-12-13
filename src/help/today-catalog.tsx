@@ -350,7 +350,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 
 	// #region Editing A Picker Item
 
-	// This is reachable from Today's own "Edit" button too, not just the Data tab (DAT_HEL_ARR explains the same 7 items from EDI_HEL_OBJ in editor-items.tsx, which holds their shared identifiers, titles, and bodies, and each catalog adds its own selector, scoped through .entEdiDiv, that class is shared verbatim by both tabs since it's literally the same EntEdiCom component either way). // Two selectors differ: Today's own name field lives right on the card (.entNamInp, EntCarCom's own markup), not inside .entEdiDiv like Data's .rowNamInp does, and Data's footer selector also requires the "Delete" button through a :has().
+	// This is reachable from Today's own "Edit" button too, not just the Data tab (DAT_HEL_ARR explains the same 7 items from EDI_HEL_OBJ in editor-items.tsx, which holds their shared identifiers, titles, bodies, and selectors, scoped through .entEdiDiv, that class is shared verbatim by both tabs since it's literally the same EntEdiCom component either way). // Two selectors differ, so each catalog adds its own: Today's own name field lives right on the card (.entNamInp, EntCarCom's own markup), not inside .entEdiDiv like Data's .rowNamInp does, and Data's footer selector also requires the "Delete" button through a :has().
 	{ // What: Item Name Help Item. Why: This is the on-demand help tip for the Item Name element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
@@ -364,9 +364,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 	{ // What: Item Charge Controls Help Item. Why: This is the on-demand help tip for the Item Charge Controls element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		...EDI_HEL_OBJ.itemChargeRangeUp, // What: Item Charge Up Spread. Why: This item's identifier, title, padding, and body are the same in every catalog that explains the item editor. How: This spreads in the shared item, and the selector below is this catalog's own.
-
-		selStr : '[data-element-name-hook~="entEdiDiv"] [data-element-name-hook~="ediRowDiv"][data-ease-up-active]'
+		...EDI_HEL_OBJ.itemChargeRangeUp, // What: Item Charge Up Spread. Why: This item's identifier, title, padding, and body are the same in every catalog that explains the item editor. How: This spreads in the shared item, selector included.
 
 
 	},
@@ -374,9 +372,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 	{ // What: Item Charge Controls Help Item. Why: This is the on-demand help tip for the Item Charge Controls element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		...EDI_HEL_OBJ.itemChargeRangeDown, // What: Item Charge Down Spread. Why: This item's identifier, title, padding, and body are the same in every catalog that explains the item editor. How: This spreads in the shared item, and the selector below is this catalog's own.
-
-		selStr : '[data-element-name-hook~="entEdiDiv"] [data-element-name-hook~="ediRowDiv"][data-ease-down-active]'
+		...EDI_HEL_OBJ.itemChargeRangeDown, // What: Item Charge Down Spread. Why: This item's identifier, title, padding, and body are the same in every catalog that explains the item editor. How: This spreads in the shared item, selector included.
 
 
 	},
@@ -384,9 +380,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 	{ // What: Item Weight Help Item. Why: This is the on-demand help tip for the Item Weight element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		...EDI_HEL_OBJ.itemWeight, // What: Item Weight Spread. Why: This item's identifier, title, padding, and body are the same in every catalog that explains the item editor. How: This spreads in the shared item, and the selector below is this catalog's own.
-
-		selStr : '[data-element-name-hook~="entEdiDiv"] [data-element-name-hook~="ediRowDiv"]:has([data-element-name-hook~="weiSteDiv"])'
+		...EDI_HEL_OBJ.itemWeight, // What: Item Weight Spread. Why: This item's identifier, title, padding, and body are the same in every catalog that explains the item editor. How: This spreads in the shared item, selector included.
 
 
 	},
@@ -394,9 +388,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 	{ // What: Item Boost Help Item. Why: This is the on-demand help tip for the Item Boost element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		...EDI_HEL_OBJ.itemBoost, // What: Item Boost Spread. Why: This item's identifier, title, padding, and body are the same in every catalog that explains the item editor. How: This spreads in the shared item, and the selector below is this catalog's own.
-
-		selStr : '[data-element-name-hook~="entEdiDiv"] [data-element-name-hook~="ediRowDiv"]:has([data-element-name-hook~="booValSpa"])'
+		...EDI_HEL_OBJ.itemBoost, // What: Item Boost Spread. Why: This item's identifier, title, padding, and body are the same in every catalog that explains the item editor. How: This spreads in the shared item, selector included.
 
 
 	},
@@ -404,9 +396,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 	{ // What: Item Active Toggle Help Item. Why: This is the on-demand help tip for the Item Active Toggle element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		...EDI_HEL_OBJ.itemActive, // What: Item Active Spread. Why: This item's identifier, title, padding, and body are the same in every catalog that explains the item editor. How: This spreads in the shared item, and the selector below is this catalog's own.
-
-		selStr : '[data-element-name-hook~="entEdiDiv"] [data-element-name-hook~="ediRowDiv"]:has([data-element-name-hook~="togSwiBut"])'
+		...EDI_HEL_OBJ.itemActive, // What: Item Active Spread. Why: This item's identifier, title, padding, and body are the same in every catalog that explains the item editor. How: This spreads in the shared item, selector included.
 
 
 	},

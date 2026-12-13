@@ -235,7 +235,7 @@ const PIC_HEL_ARR : HelIteTyp[] = [ // What: Picker Help Array. Why: This is the
 
 
 		ideStr : 'itemName',
-		selStr : '[data-element-name-hook~="lisIteDiv"]:has([data-element-name-hook~="entEdiDiv"]) [data-element-name-hook~="rowNamInp"]',
+		selStr : EDI_HEL_OBJ.itemName.selStr, // What: Item Name Selector. Why: This tab reaches the name field the same way the shared item does. How: This reads the selector from the shared item rather than repeating it.
 		titStr : 'Item Name',
 
 		bodEle : <>This is the name field for your new item. Give it a short, descriptive name. This is what will show up on your todo list.</>
@@ -246,9 +246,7 @@ const PIC_HEL_ARR : HelIteTyp[] = [ // What: Picker Help Array. Why: This is the
 	{ // What: Item Charge Controls Help Item. Why: This is the on-demand help tip for the Item Charge Controls element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		...EDI_HEL_OBJ.itemChargeRangeUp, // What: Item Charge Up Spread. Why: This item's identifier, title, padding, and body are the same in every catalog that explains the item editor. How: This spreads in the shared item, and the selector below is this catalog's own.
-
-		selStr : '[data-element-name-hook~="entEdiDiv"] [data-element-name-hook~="ediRowDiv"][data-ease-up-active]'
+		...EDI_HEL_OBJ.itemChargeRangeUp, // What: Item Charge Up Spread. Why: This item's identifier, title, padding, and body are the same in every catalog that explains the item editor. How: This spreads in the shared item, selector included.
 
 
 	},
@@ -256,9 +254,7 @@ const PIC_HEL_ARR : HelIteTyp[] = [ // What: Picker Help Array. Why: This is the
 	{ // What: Item Charge Controls Help Item. Why: This is the on-demand help tip for the Item Charge Controls element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		...EDI_HEL_OBJ.itemChargeRangeDown, // What: Item Charge Down Spread. Why: This item's identifier, title, padding, and body are the same in every catalog that explains the item editor. How: This spreads in the shared item, and the selector below is this catalog's own.
-
-		selStr : '[data-element-name-hook~="entEdiDiv"] [data-element-name-hook~="ediRowDiv"][data-ease-down-active]'
+		...EDI_HEL_OBJ.itemChargeRangeDown, // What: Item Charge Down Spread. Why: This item's identifier, title, padding, and body are the same in every catalog that explains the item editor. How: This spreads in the shared item, selector included.
 
 
 	},
@@ -279,9 +275,7 @@ const PIC_HEL_ARR : HelIteTyp[] = [ // What: Picker Help Array. Why: This is the
 	{ // What: Item Boost Help Item. Why: This is the on-demand help tip for the Item Boost element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		...EDI_HEL_OBJ.itemBoost, // What: Item Boost Spread. Why: This item's identifier, title, padding, and body are the same in every catalog that explains the item editor. How: This spreads in the shared item, and the selector below is this catalog's own.
-
-		selStr : '[data-element-name-hook~="entEdiDiv"] [data-element-name-hook~="ediRowDiv"]:has([data-element-name-hook~="booValSpa"])'
+		...EDI_HEL_OBJ.itemBoost, // What: Item Boost Spread. Why: This item's identifier, title, padding, and body are the same in every catalog that explains the item editor. How: This spreads in the shared item, selector included.
 
 
 	},
@@ -289,9 +283,7 @@ const PIC_HEL_ARR : HelIteTyp[] = [ // What: Picker Help Array. Why: This is the
 	{ // What: Item Active Toggle Help Item. Why: This is the on-demand help tip for the Item Active Toggle element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		...EDI_HEL_OBJ.itemActive, // What: Item Active Spread. Why: This item's identifier, title, padding, and body are the same in every catalog that explains the item editor. How: This spreads in the shared item, and the selector below is this catalog's own.
-
-		selStr : '[data-element-name-hook~="entEdiDiv"] [data-element-name-hook~="ediRowDiv"]:has([data-element-name-hook~="togSwiBut"])'
+		...EDI_HEL_OBJ.itemActive, // What: Item Active Spread. Why: This item's identifier, title, padding, and body are the same in every catalog that explains the item editor. How: This spreads in the shared item, selector included.
 
 
 	},
