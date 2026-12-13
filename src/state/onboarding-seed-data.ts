@@ -463,6 +463,21 @@ const ONB_RCT_OBJ : Record< string, { kicStr? : string, namStr : string, timStr 
 
 
 
+/**
+ * ONB_SPI_ARR = Onboarding Sample-Picker-Identifiers Array
+ *
+ * @summary
+ * Every sample picker ID in one place, so code can tell a seeded sample
+ * from the person's own data.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+*/
+
+const ONB_SPI_ARR = ONB_ASP_ARR.map( ( curPicObj ) => curPicObj.id ); // What: Onboarding Sample-Picker-Identifiers Array. Why: This is every seeded sample picker's own ID, flattened into one array (see the comment above this declaration). How: This maps every ONB_ASP_ARR entry down to just its own `id` field.
+
+
+
 // #region ONB_TAS_ARR
 
 /**
@@ -518,19 +533,17 @@ const ONB_TAS_ARR : ( TasArgTyp & Required< Pick< TasArgTyp, 'id' | 'name' > > )
 
 
 /**
- * ONB_SPI_ARR = Onboarding Sample-Picker-Identifiers Array
  * ONB_STI_ARR = Onboarding Sample-Task-Identifiers Array
  *
  * @summary
- * Every sample picker and task ID in one place, so code can tell a seeded
- * sample from the person's own data.
+ * Every sample task ID in one place, so code can tell a seeded sample
+ * from the person's own data.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
 */
 
-const ONB_SPI_ARR = ONB_ASP_ARR.map( ( curPicObj ) => curPicObj.id ); // What: Onboarding Sample-Picker-Identifiers Array. Why: This is every seeded sample picker's own ID, flattened into one array (see the comment above this declaration). How: This maps every ONB_ASP_ARR entry down to just its own `id` field.
-const ONB_STI_ARR = ONB_TAS_ARR.map( ( curTasObj ) => curTasObj.id ); // What: Onboarding Sample-Task-Identifiers Array. Why: This is every seeded sample task's own ID, flattened into one array (see the comment above ONB_SPI_ARR). How: This maps every ONB_TAS_ARR entry down to just its own `id` field.
+const ONB_STI_ARR = ONB_TAS_ARR.map( ( curTasObj ) => curTasObj.id ); // What: Onboarding Sample-Task-Identifiers Array. Why: This is every seeded sample task's own ID, flattened into one array (see the comment above this declaration). How: This maps every ONB_TAS_ARR entry down to just its own `id` field.
 
 // #endregion Constants
 
