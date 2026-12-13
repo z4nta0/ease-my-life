@@ -1069,6 +1069,30 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 
 
+	const typEntFun = ( typCouNum : number, typKeyStr : string, typNamStr : string ) => ( { // What: Type Entry Function. Why: The Type rail's "Conditionals" and "Reminders" pills are the same entry apart from their count, key, and name. How: This builds one live pill entry that applies its type filter and jumps the Show row to its own box.
+
+
+		couNum : typCouNum,               // What: Count Number. Why: The pill shows how many sections of its kind exist. How: This is the typCouNum argument.
+		keyStr : typKeyStr,               // What: Key String. Why: React needs a stable key per pill, and the key is the filter and scope the pill sets. How: This is the typKeyStr argument.
+		livBoo : true,                    // What: Live Boolean. Why: This pill's click also jumps the Show row, so a chosen one still changes something and keeps its hover look. How: This is true, which marks the pill live on its rail.
+		namStr : typNamStr,               // What: Name String. Why: The pill needs its own label. How: This is the typNamStr argument.
+		selBoo : filTypStr === typKeyStr, // What: Selected Boolean. Why: The active pill is highlighted. How: This checks filTypStr against typKeyStr.
+
+		cliFun : () => { // What: Click Function. Why: The pill applies its type filter and jumps the Show row to its own box. How: This sets both in one click.
+
+
+			setFilTypStr( typKeyStr ); // What: Type Filter Set Call. Why: The pill filters to its own type. How: This sets filTypStr to typKeyStr.
+
+			selScoFun( typKeyStr ); // What: Scope Select Call. Why: The Show row should land on the pill's own box too. How: This selects the typKeyStr scope.
+
+
+		}
+
+
+	} );
+
+
+
 	const groRowRef = React.useRef< HTMLDivElement | null >( null ); // What: Group Row Reference. Why: The scroll-edge-fade effect below needs a handle on the Group filter row's own scrollable element. How: This is attached to that row's own ref prop.
 	const typRowRef = React.useRef< HTMLDivElement | null >( null ); // What: Type Row Reference. Why: Same reasoning as groRowRef, for the Type filter row. How: This is attached to that row's own ref prop.
 	const scoRowRef = React.useRef< HTMLDivElement | null >( null ); // What: Scope Row Reference. Why: Same reasoning as groRowRef, for the Show row. How: This is attached to that row's own ref prop.
@@ -1387,49 +1411,9 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 							...modEntFun( exiModArr, filTypStr, allPicArr, setFilTypStr ), // What: Mode Entries Spread. Why: Every mode in use gets its own pill. How: This spreads the entries modEntFun builds from exiModArr.
 
-							...( conIteArr.length > 0 ? [ { // What: Conditionals Entry Spread. Why: The "Conditionals" pill only shows once a conditional exists. How: This spreads in one entry or nothing.
+							...( conIteArr.length > 0 ? [ typEntFun( conIteArr.length, 'conditionals', 'Conditionals' ) ] : [] ), // What: Conditionals Entry Spread. Why: The "Conditionals" pill only shows once a conditional exists. How: This spreads in one entry from typEntFun, or nothing.
 
-
-								couNum : conIteArr.length,             // What: Count Number. Why: The pill shows how many conditionals exist. How: This is conIteArr's length.
-								keyStr : 'conditionals',               // What: Key String. Why: React needs a stable key per pill. How: This is the literal 'conditionals'.
-								livBoo : true,                         // What: Live Boolean. Why: This pill's click also jumps the Show row, so a chosen one still changes something and keeps its hover look. How: This is true, which marks the pill live on its rail.
-								namStr : 'Conditionals',               // What: Name String. Why: The pill needs its own label. How: This is the literal "Conditionals".
-								selBoo : filTypStr === 'conditionals', // What: Selected Boolean. Why: The active pill is highlighted. How: This checks filTypStr against 'conditionals'.
-
-								cliFun : () => { // What: Click Function. Why: The "Conditionals" pill applies its type filter and jumps the Show row to the "Conditionals" box. How: This sets both in one click.
-
-
-									setFilTypStr( 'conditionals' ); // What: Type Filter Set Call. Why: The pill filters to conditionals. How: This sets filTypStr to 'conditionals'.
-
-									selScoFun( 'conditionals' ); // What: Scope Select Call. Why: The Show row should land on the "Conditionals" box too. How: This selects the 'conditionals' scope.
-
-
-								}
-
-
-							} ] : [] ),
-
-							{ // What: Reminders Entry Object. Why: The "Reminders" pill always shows. How: This is one entry for the Reminders section.
-
-
-								couNum : remCouNum,                 // What: Count Number. Why: The pill shows how many visible reminders exist. How: This reads remCouNum.
-								keyStr : 'reminders',               // What: Key String. Why: React needs a stable key per pill. How: This is the literal 'reminders'.
-								livBoo : true,                      // What: Live Boolean. Why: This pill's click also jumps the Show row, so a chosen one still changes something and keeps its hover look. How: This is true, which marks the pill live on its rail.
-								namStr : 'Reminders',               // What: Name String. Why: The pill needs its own label. How: This is the literal "Reminders".
-								selBoo : filTypStr === 'reminders', // What: Selected Boolean. Why: The active pill is highlighted. How: This checks filTypStr against 'reminders'.
-
-								cliFun : () => { // What: Click Function. Why: The "Reminders" pill applies its type filter and jumps the Show row to the "Reminders" box. How: This sets both in one click.
-
-
-									setFilTypStr( 'reminders' ); // What: Type Filter Set Call. Why: The pill filters to reminders. How: This sets filTypStr to 'reminders'.
-
-									selScoFun( 'reminders' ); // What: Scope Select Call. Why: The Show row should land on the "Reminders" box too. How: This selects the 'reminders' scope.
-
-
-								}
-
-
-							}
+							typEntFun( remCouNum, 'reminders', 'Reminders' ), // What: Reminders Entry Call. Why: The "Reminders" pill always shows. How: This is one entry for the Reminders section, built by typEntFun.
 
 
 						]
