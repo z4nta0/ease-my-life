@@ -1117,6 +1117,18 @@
 
 
 
+/* #region daiTogDiv */
+
+/* What: Daily Toggle Div Pointer. Why: The Daily Generator's toggle row is laid out and divided exactly as the conditional's toggle row is. How: Its rule sits in the conTogDiv region, in the multi-selector rule shared with conTogDiv. */
+
+/* What: Toggle Text Div Pointer. Why: The Daily Generator's label and help stack in the same spaced column as the conditional's. How: Its rule sits in the conTogDiv region, in the multi-selector rule shared with conTogDiv. */
+
+/* What: Toggle Switch Button Pointer. Why: The Daily Generator's switch looks and moves like the conditional's. How: Its rules sit in the togSwiBut region under conTogDiv. */
+
+/* #endregion daiTogDiv */
+
+
+
 /* #region schSetDiv */
 
 .schSetDiv { /* What: Schedule Settings Div. Why: The Daily Generator's cadence, days, holidays, and duplicates settings stack under its toggle. How: This stacks them in a widely spaced column. */
