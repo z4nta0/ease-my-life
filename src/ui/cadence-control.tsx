@@ -196,6 +196,69 @@ function AncLabCom ( { cadNamStr, labTexStr } : AlcProTyp ) : React.JSX.Element 
 
 
 
+type FecProTyp = { children : React.ReactNode, fadBoo : boolean, labEle : React.JSX.Element, sumKeyStr? : string }; // What: Field-Label-Component Props Type. Why: Each cadence field shows its own label beside a live summary that may fade when it changes. How: This types the summary children, the fade flag, the label element, and the optional summary key FieLabCom takes, named Fec since Flc already belongs to schedule-editor's FieLabCom.
+
+// #region FieLabCom
+
+/**
+ * FieLabCom = Field Label Component
+ *
+ * @summary
+ * Draws a cadence field's label with its live summary under it. The summary
+ * sits in a span keyed on sumKeyStr, so a new key remounts it, and with
+ * fadBoo set it plays its fade each time it mounts.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param props.children  - Children: The summary's content.
+ * @param props.fadBoo    - Fade Boolean: Whether the summary fades in each
+ *                          time it mounts.
+ * @param props.labEle    - Label Element: The field's own label.
+ * @param props.sumKeyStr - Summary Key String: The key that remounts the
+ *                          summary when it changes, none when it never
+ *                          remounts.
+ *
+ * @returns The label and its live summary.
+ *
+ * @example
+ * ```tsx
+ * FieLabCom({ children, fadBoo, labEle, ... }) // => <FieLabCom />
+ * ```
+ *
+*/
+
+function FieLabCom ( { children, fadBoo, labEle, sumKeyStr } : FecProTyp ) : React.JSX.Element {
+
+
+	return (
+
+
+		<div className={ cssModObj.fieLabDiv }>{ /* What: Field Label Div Element. Why: The field's own label and live summary need to sit together as one visual unit. How: This wraps the label element and the summary span below. */ }
+
+
+			{ labEle }
+
+
+
+			<span
+				key={ sumKeyStr } // What: Summary Key. Why: A summary that fades must replay its fade when its meaning changes. How: This keys the span on sumKeyStr, so a new key remounts it.
+
+				className={` ${ cssModObj.fieSubSpa }   ${ fadBoo ? cssModObj.fieSubSpaFading : '' } `}
+			>{ children }</span>{ /* What: Field Subtitle Span Element. Why: This is the live summary of the field's own setting. How: This renders the children, and its fieSubSpaFading class plays the fade when fadBoo is set. */ }
+
+
+		</div>
+
+
+	);
+
+
+}
+
+// #endregion FieLabCom
+
+
+
 type CccProTyp = { onChange : ( patValObj : CadFieTyp ) => void, value : CadFieTyp | null | undefined }; // What: Cadence-Control-Component Props Type. Why: The editor shows a picker's cadence fields and hands each change back as a patch. How: This types CadConCom's props.
 
 // #region CadConCom
@@ -240,6 +303,36 @@ function CadConCom ( { onChange, value } : CccProTyp ) : React.JSX.Element {
 
 
 
+	const cadLabEle = ( // What: Cadence Label Element. Why: The top field's label asks how often and, on the daily cadence, explains it with an inline "?" help bubble, so it's built once here. How: This renders the plain label span holding the literal text "How often?" and, while norCadObj.cadence is 'daily', the help bubble.
+
+
+		<span className={ cssModObj.fieLabSpa }>{ /* What: Field Label Span Element. Why: This is the cadence field's own plain label, with an inline "?" help bubble on the daily mode. How: This renders the literal text "How often?" followed by the conditional InfTipCom below. */ }
+
+
+			How often?
+
+
+
+			{ norCadObj.cadence === 'daily' && ( // What: Daily Help Check. Why: Only the daily cadence needs its own inline explanation of how it interacts with a picker's own Days control. How: This renders the InfTipCom only while norCadObj.cadence is 'daily'.
+
+
+				<InfTipCom
+					className={ cssModObj.helBubSpa }
+
+					labTexStr={ CAD_NAM_OBJ.tipMesFun( 'daily', 'Which days?' ) } // What: Cadence Tip Copy. Why: The tip names the picker's own days control, whose visible label in the picker form is "Which days?". How: This passes that label as tipMesFun's own second argument, alongside the daily cadence.
+				>?</InfTipCom> // What: Info Tip Component. Why: Only the daily cadence needs this inline explanation of how it interacts with a picker's own Days control. How: This renders the shared "?" bubble, fed by CAD_NAM_OBJ's own tipMesFun copy.
+
+
+			) }
+
+
+		</span>
+
+
+	);
+
+
+
 	const datModEle = ( // What: Date Mode Element. Why: The monthly and yearly subsections show the same Date-vs-Weekday picker, so it's built once here. How: This renders DatModCom, committing the clicked date-mode key straight through setPatFun.
 
 
@@ -248,6 +341,19 @@ function CadConCom ( { onChange, value } : CccProTyp ) : React.JSX.Element {
 
 			onChange={ ( modKeyStr ) => setPatFun( { dateMode : modKeyStr } ) }
 		/> // What: Date Mode Component. Why: This is the Date-vs-Weekday picker shared by the monthly and yearly subsections. How: This commits the clicked date-mode key straight through setPatFun.
+
+
+	);
+
+
+
+	const monLabEle = ( // What: Monthly Label Element. Why: The monthly subsection's label asks which day and carries its cadence's help bubble, so it's built once here. How: This renders AncLabCom for the monthly cadence.
+
+
+		<AncLabCom
+			cadNamStr='monthly'
+			labTexStr='On which day?'
+		/> // What: Anchor Label Component. Why: This is the monthly subsection's own plain label, with an inline "?" help bubble. How: This asks "On which day?" and feeds the bubble the monthly cadence's tip.
 
 
 	);
@@ -290,6 +396,32 @@ function CadConCom ( { onChange, value } : CccProTyp ) : React.JSX.Element {
 
 
 
+	const weeLabEle = ( // What: Weekly Label Element. Why: The weekly subsection's label asks which day and carries its cadence's help bubble, so it's built once here. How: This renders AncLabCom for the weekly cadence.
+
+
+		<AncLabCom
+			cadNamStr='weekly'
+			labTexStr='On which day?'
+		/> // What: Anchor Label Component. Why: This is the weekly subsection's own plain label, with an inline "?" help bubble. How: This asks "On which day?" and feeds the bubble the weekly cadence's tip.
+
+
+	);
+
+
+
+	const yeaLabEle = ( // What: Yearly Label Element. Why: The yearly subsection's label asks which date and carries its cadence's help bubble, so it's built once here. How: This renders AncLabCom for the yearly cadence.
+
+
+		<AncLabCom
+			cadNamStr='yearly'
+			labTexStr='On which date?'
+		/> // What: Anchor Label Component. Why: This is the yearly subsection's own plain label, with an inline "?" help bubble. How: This asks "On which date?" and feeds the bubble the yearly cadence's tip.
+
+
+	);
+
+
+
 	return (
 
 
@@ -303,41 +435,11 @@ function CadConCom ( { onChange, value } : CccProTyp ) : React.JSX.Element {
 			<div className={ cssModObj.forFieDiv }>{ /* What: Form Field Div Element. Why: This groups the cadence picker's own label and its own SegConCom control as one field. How: This wraps the label block and the top SegConCom below. */ }
 
 
-				<div className={ cssModObj.fieLabDiv }>{ /* What: Field Label Div Element. Why: The field's own label and live summary need to sit together as one visual unit. How: This wraps the label span and the fading summary span below. */ }
-
-
-					<span className={ cssModObj.fieLabSpa }>{ /* What: Field Label Span Element. Why: This is the cadence field's own plain label, with an inline "?" help bubble on the daily mode. How: This renders the literal text "How often?" followed by the conditional InfTipCom below. */ }
-
-
-						How often?
-
-
-
-						{ norCadObj.cadence === 'daily' && ( // What: Daily Help Check. Why: Only the daily cadence needs its own inline explanation of how it interacts with a picker's own Days control. How: This renders the InfTipCom only while norCadObj.cadence is 'daily'.
-
-
-							<InfTipCom
-								className={ cssModObj.helBubSpa }
-
-								labTexStr={ CAD_NAM_OBJ.tipMesFun( 'daily', 'Which days?' ) } // What: Cadence Tip Copy. Why: The tip names the picker's own days control, whose visible label in the picker form is "Which days?". How: This passes that label as tipMesFun's own second argument, alongside the daily cadence.
-							>?</InfTipCom> // What: Info Tip Component. Why: Only the daily cadence needs this inline explanation of how it interacts with a picker's own Days control. How: This renders the shared "?" bubble, fed by CAD_NAM_OBJ's own tipMesFun copy.
-
-
-						) }
-
-
-					</span>
-
-
-
-					<span
-						key={ norCadObj.cadence }
-
-						className={` ${ cssModObj.fieSubSpa }   ${ cssModObj.fieSubSpaFading } `}
-					>{ curSubEle }</span>{ /* What: Field Subtitle Span Element. Why: This is the live human-readable summary of the currently-selected cadence. How: This re-keys, and so re-fades, whenever norCadObj.cadence changes, rendering curSubEle. It also carries the fading modifier class. */ }
-
-
-				</div>
+				<FieLabCom
+					fadBoo={ true }
+					labEle={ cadLabEle }
+					sumKeyStr={ norCadObj.cadence }
+				>{ curSubEle }</FieLabCom>{ /* What: Field Label Component. Why: This is the cadence field's own label and live human-readable summary of the currently-selected cadence. How: This re-keys, and so re-fades, the summary whenever norCadObj.cadence changes, rendering curSubEle. */ }
 
 
 
@@ -371,20 +473,10 @@ function CadConCom ( { onChange, value } : CccProTyp ) : React.JSX.Element {
 						<div className={ cssModObj.forFieDiv }>{ /* What: Form Field Div Element. Why: This groups the weekly anchor subsection's controls as one field. How: This renders the field label/summary and the anchor-weekday select below. */ }
 
 
-							<div className={ cssModObj.fieLabDiv }>{ /* What: Field Label Div Element. Why: The subsection's own label and live summary need to sit together. How: This wraps the label span and the plain summary span below. */ }
-
-
-								<AncLabCom
-									cadNamStr='weekly'
-									labTexStr='On which day?'
-								/>{ /* What: Anchor Label Component. Why: This is the weekly subsection's own plain label, with an inline "?" help bubble. How: This asks "On which day?" and feeds the bubble the weekly cadence's tip. */ }
-
-
-
-								<span className={ cssModObj.fieSubSpa }>surfaces <strong>every { DAY_FUL_ARR[ norCadObj.anchorDow ] }</strong></span>{ /* What: Field Subtitle Span Element. Why: This is the plain summary of which weekday the picker surfaces on. How: This names norCadObj's own anchorDow, looked up in DAY_FUL_ARR. */ }
-
-
-							</div>
+							<FieLabCom
+								fadBoo={ false }
+								labEle={ weeLabEle }
+							>surfaces <strong>every { DAY_FUL_ARR[ norCadObj.anchorDow ] }</strong></FieLabCom>{ /* What: Field Label Component. Why: This is the weekly subsection's own label and plain summary of which weekday the picker surfaces on. How: This names norCadObj's own anchorDow, looked up in DAY_FUL_ARR. */ }
 
 
 
@@ -422,24 +514,11 @@ function CadConCom ( { onChange, value } : CccProTyp ) : React.JSX.Element {
 						<div className={ cssModObj.forFieDiv }>{ /* What: Form Field Div Element. Why: This groups the monthly anchor subsection's controls as one field. How: This renders the field label/summary, the "Date"/"Weekday" DatModCom, whichever detail row matches it, and a clamp hint. */ }
 
 
-							<div className={ cssModObj.fieLabDiv }>{ /* What: Field Label Div Element. Why: The subsection's own label and live summary need to sit together. How: This wraps the label span and the fading summary span below. */ }
-
-
-								<AncLabCom
-									cadNamStr='monthly'
-									labTexStr='On which day?'
-								/>{ /* What: Anchor Label Component. Why: This is the monthly subsection's own plain label, with an inline "?" help bubble. How: This asks "On which day?" and feeds the bubble the monthly cadence's tip. */ }
-
-
-
-								<span
-									key={ norCadObj.dateMode }
-
-									className={` ${ cssModObj.fieSubSpa }   ${ cssModObj.fieSubSpaFading } `}
-								>{ norCadObj.dateMode === 'nthWeekday' ? <>surfaces the <strong>{ ordSufFun( norCadObj.nthOrdinal ) } { DAY_FUL_ARR[ norCadObj.nthWeekday ] }</strong> of every month</> : <>surfaces the <strong>{ ordSufFun( norCadObj.anchorDom ) } of every month</strong></> }</span>{ /* What: Field Subtitle Span Element. Why: This is the live summary of which day (or nth weekday) the picker surfaces on. How: This re-keys, and so re-fades, whenever norCadObj.dateMode changes, rendering one of the 2 branches. It also carries the fading modifier class. */ }
-
-
-							</div>
+							<FieLabCom
+								fadBoo={ true }
+								labEle={ monLabEle }
+								sumKeyStr={ norCadObj.dateMode }
+							>{ norCadObj.dateMode === 'nthWeekday' ? <>surfaces the <strong>{ ordSufFun( norCadObj.nthOrdinal ) } { DAY_FUL_ARR[ norCadObj.nthWeekday ] }</strong> of every month</> : <>surfaces the <strong>{ ordSufFun( norCadObj.anchorDom ) } of every month</strong></> }</FieLabCom>{ /* What: Field Label Component. Why: This is the monthly subsection's own label and live summary of which day (or nth weekday) the picker surfaces on. How: This re-keys, and so re-fades, the summary whenever norCadObj.dateMode changes, rendering one of the 2 branches. */ }
 
 
 
@@ -512,24 +591,11 @@ function CadConCom ( { onChange, value } : CccProTyp ) : React.JSX.Element {
 						<div className={ cssModObj.forFieDiv }>{ /* What: Form Field Div Element. Why: This groups the yearly anchor subsection's controls as one field. How: This renders the field label/summary, the "Date"/"Weekday" DatModCom, whichever detail row matches it, and a clamp hint. */ }
 
 
-							<div className={ cssModObj.fieLabDiv }>{ /* What: Field Label Div Element. Why: The subsection's own label and live summary need to sit together. How: This wraps the label span and the fading summary span below. */ }
-
-
-								<AncLabCom
-									cadNamStr='yearly'
-									labTexStr='On which date?'
-								/>{ /* What: Anchor Label Component. Why: This is the yearly subsection's own plain label, with an inline "?" help bubble. How: This asks "On which date?" and feeds the bubble the yearly cadence's tip. */ }
-
-
-
-								<span
-									key={ norCadObj.dateMode }
-
-									className={` ${ cssModObj.fieSubSpa }   ${ cssModObj.fieSubSpaFading } `}
-								>{ norCadObj.dateMode === 'nthWeekday' ? <>surfaces the <strong>{ ordSufFun( norCadObj.nthOrdinal ) } { DAY_FUL_ARR[ norCadObj.nthWeekday ] }</strong> of <strong>{ MON_FUL_ARR[ norCadObj.anchorMonth - 1 ] }</strong>, every year</> : <>surfaces <strong>every { MON_FUL_ARR[ norCadObj.anchorMonth - 1 ] } { ordSufFun( Math.min( norCadObj.anchorDay, ancDimFun( norCadObj.anchorMonth ) ) ) }</strong></> }</span>{ /* What: Field Subtitle Span Element. Why: This is the live summary of which date (or nth weekday of month) the picker surfaces on. How: This re-keys, and so re-fades, whenever norCadObj.dateMode changes, rendering one of the 2 branches. It also carries the fading modifier class. */ }
-
-
-							</div>
+							<FieLabCom
+								fadBoo={ true }
+								labEle={ yeaLabEle }
+								sumKeyStr={ norCadObj.dateMode }
+							>{ norCadObj.dateMode === 'nthWeekday' ? <>surfaces the <strong>{ ordSufFun( norCadObj.nthOrdinal ) } { DAY_FUL_ARR[ norCadObj.nthWeekday ] }</strong> of <strong>{ MON_FUL_ARR[ norCadObj.anchorMonth - 1 ] }</strong>, every year</> : <>surfaces <strong>every { MON_FUL_ARR[ norCadObj.anchorMonth - 1 ] } { ordSufFun( Math.min( norCadObj.anchorDay, ancDimFun( norCadObj.anchorMonth ) ) ) }</strong></> }</FieLabCom>{ /* What: Field Label Component. Why: This is the yearly subsection's own label and live summary of which date (or nth weekday of month) the picker surfaces on. How: This re-keys, and so re-fades, the summary whenever norCadObj.dateMode changes, rendering one of the 2 branches. */ }
 
 
 
