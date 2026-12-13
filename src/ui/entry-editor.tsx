@@ -50,6 +50,72 @@ import type { PicRcdTyp } from '../core/data-model.ts'; // What: Picker Record T
 
 // #region Components
 
+type ElcProTyp = { children : React.ReactNode, namKeyStr? : string, namStr : string, subKeyStr : string }; // What: Editor-Label-Component Props Type. Why: Each editor row shows its heading beside a live subtitle that fades when it changes, and in one row the heading fades too. How: This types the subtitle children, the heading, its optional key, and the subtitle key EdiLabCom takes.
+
+// #region EdiLabCom
+
+/**
+ * EdiLabCom = Editor Label Component
+ *
+ * @summary
+ * Draws an editor row's label cluster: the row's heading with its live
+ * subtitle stacked beside it. The subtitle's span is keyed on subKeyStr, so
+ * a new key remounts it and replays its fade, and a heading given namKeyStr
+ * is keyed and fades the same way.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param props.children  - Children: The subtitle's content.
+ * @param props.namKeyStr - Name Key String: The key that remounts the
+ *                          heading when it changes, none for a heading that
+ *                          never changes.
+ * @param props.namStr    - Name String: The row's heading text.
+ * @param props.subKeyStr - Subtitle Key String: The key that remounts the
+ *                          subtitle when it changes.
+ *
+ * @returns The heading and its live subtitle.
+ *
+ * @example
+ * ```tsx
+ * EdiLabCom({ children, namKeyStr, namStr, ... }) // => <EdiLabCom />
+ * ```
+ *
+*/
+
+function EdiLabCom ( { children, namKeyStr, namStr, subKeyStr } : ElcProTyp ) : React.JSX.Element {
+
+
+	return (
+
+
+		<div className={ cssModObj.ediLabDiv }>{ /* What: Editor Label Div Element. Why: The label and the live subtitle read as one stacked cluster. How: This wraps the heading span and the subtitle span below. */ }
+
+
+			<span
+				key={ namKeyStr } // What: Name Key. Why: A heading that changes must replay its fade. How: This keys the span on namKeyStr, so a new key remounts it.
+
+				className={` ${ cssModObj.ediNamSpa }   ${ namKeyStr ? cssModObj.ediNamSpaFade : '' } `}
+			>{ namStr }</span>{ /* What: Editor Name Span Element. Why: This is the row's own heading text. How: This renders namStr, and its ediNamSpaFade class plays the fade when namKeyStr is set. */ }
+
+			<span
+				key={ subKeyStr } // What: Subtitle Key. Why: The live subtitle must replay its fade when its meaning changes. How: This keys the span on subKeyStr, so a new key remounts it.
+
+				className={` ${ cssModObj.ediSubSpa }   ${ cssModObj.ediSubSpaFade } `}
+			>{ children }</span>{ /* What: Editor Sub Span Element. Why: This is the live subtitle of the row's own setting. How: This renders the children, and its ediSubSpaFade class plays the fade. */ }
+
+
+		</div>
+
+
+	);
+
+
+}
+
+// #endregion EdiLabCom
+
+
+
 type EecProTyp = { isaNewBoo? : boolean, iteCouNum? : number, iteDatObj : IteRcdTyp, onCanEdiFun : () => void, onDelIteFun? : () => void, onPatIteFun : ( patValObj : Partial< IteRcdTyp > ) => void, onSavEdiFun : () => void, picDatObj : Partial< PicRcdTyp > | null, picIteArr? : IteRcdTyp[] }; // What: Entry-Editor-Component Props Type. Why: The editor edits one draft item against its picker, which can itself be an unsaved draft, and hands every change, save, cancel, and delete to its parent. How: This types EntEdiCom's props, with the new flag, count, delete handler, and item list optional.
 
 // #region EntEdiCom
@@ -388,19 +454,18 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 					>{ /* What: Editor Row Div Element. Why: This is the weighted/dynamic weight control row. How: This renders the label/subtitle plus the plus/minus weight stepper below. Its data-element-name-hook is read by the tours and help mode. */ }
 
 
-						<div className={ cssModObj.ediLabDiv }>{ /* What: Editor Label Div Element. Why: The label and the live weight subtitle read as one stacked cluster. How: This wraps the label span and the subtitle span below. */ }
+						<EdiLabCom
+							namStr='Weight'
+							subKeyStr={ String( iteDatObj.weight ) }
+						>{ /* What: Editor Label Component. Why: The label and the live weight subtitle read as one stacked cluster, the subtitle refreshing with a fade whenever the weight changes. How: This renders the label "Weight" and a subtitle of one of two phrasings depending on whether item.weight is the baseline 1, keyed by weight. */ }
 
 
-							<span className={ cssModObj.ediNamSpa }>Weight</span>{ /* What: Editor Name Span Element. Why: This is the row's own heading text. How: This renders the literal word "Weight". */ }
-
-							<span
-								key={ iteDatObj.weight }
-
-								className={` ${ cssModObj.ediSubSpa }   ${ cssModObj.ediSubSpaFade } `}
-							>{ iteDatObj.weight === 1 ? <><strong>baseline</strong> pick chance</> : <><strong>{ iteDatObj.weight }×</strong> more likely than w1</> }</span>{ /* What: Editor Sub Span Element. Why: The live weight subtitle needs its own fade-replace key so a change visibly refreshes it. How: This renders one of two phrasings depending on whether item.weight is the baseline 1, keyed by weight. */ }
+							{ iteDatObj.weight === 1 ? <><strong>baseline</strong> pick chance</> : <><strong>{ iteDatObj.weight }×</strong> more likely than w1</> }
 
 
-						</div>
+						</EdiLabCom>
+
+
 
 						<WeiSteCom
 							claObj={ cssModObj }
@@ -442,19 +507,16 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 					>{ /* What: Editor Row Div Element. Why: This is the dynamic-mode boost control row. How: This renders the label/subtitle plus a BooResCom control. Its data-element-name-hook is read by the tours and help mode. */ }
 
 
-						<div className={ cssModObj.ediLabDiv }>{ /* What: Editor Label Div Element. Why: The label and the live boost subtitle read as one stacked cluster. How: This wraps the label span and the subtitle span below. */ }
+						<EdiLabCom
+							namStr='Boost'
+							subKeyStr={ ( iteDatObj.value || 0 ) > 0 ? 'boost' : 'none' } // What: Subtitle Key. Why: The subtitle fades between its boosted and unboosted text. How: This keys the span 'boost' while the item's value is above 0 and 'none' otherwise, so a change remounts it.
+						>{ /* What: Editor Label Component. Why: The label and the live boost subtitle read as one stacked cluster, the subtitle refreshing with a fade between its boosted and unboosted text. How: This renders the label "Boost" and a subtitle of one of two phrasings depending on whether item.value is currently positive. */ }
 
 
-							<span className={ cssModObj.ediNamSpa }>Boost</span>{ /* What: Editor Name Span Element. Why: This is the row's own heading text. How: This renders the literal word "Boost". */ }
-
-							<span
-								key={ ( iteDatObj.value || 0 ) > 0 ? 'boost' : 'none' } // What: Subtitle Key. Why: The subtitle fades between its boosted and unboosted text. How: This keys the span 'boost' while the item's value is above 0 and 'none' otherwise, so a change remounts it.
-
-								className={` ${ cssModObj.ediSubSpa }   ${ cssModObj.ediSubSpaFade } `}
-							>{ ( iteDatObj.value || 0 ) > 0 ? <><strong>+{ iteDatObj.value }</strong> to weight, resets when picked</> : <><strong>no bonus</strong> to weight, increases when not picked</> }</span>{ /* What: Editor Sub Span Element. Why: The live boost subtitle needs its own fade-replace key so a change visibly refreshes it. How: This renders one of two phrasings depending on whether item.value is currently positive, keyed by which one is showing. */ }
+							{ ( iteDatObj.value || 0 ) > 0 ? <><strong>+{ iteDatObj.value }</strong> to weight, resets when picked</> : <><strong>no bonus</strong> to weight, increases when not picked</> }
 
 
-						</div>
+						</EdiLabCom>
 
 
 
@@ -485,23 +547,19 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 				>{ /* What: Editor Row Div Element. Why: Every mode, regardless of the branches above, still needs the same Active/Inactive toggle row. How: This renders the label/subtitle plus a plain switch button. Its data-element-name-hook is read by the tours and help mode. */ }
 
 
-					<div className={ cssModObj.ediLabDiv }>{ /* What: Editor Label Div Element. Why: The label and the live active-state subtitle read as one stacked cluster. How: This wraps the label span and the subtitle span below. */ }
+					<EdiLabCom
+						namKeyStr={ `lbl-${ !!iteDatObj.vacation }` }
+						namStr={ iteDatObj.vacation ? 'Inactive' : 'Active' } // What: Name String. Why: The row's own heading text itself flips with the item's own current state. How: This reads "Inactive" or "Active" depending on item.vacation, which the label fades to.
+						subKeyStr={ `sub-${ !!iteDatObj.vacation }` }
+					>{ /* What: Editor Label Component. Why: The label and the live eligibility subtitle read as one stacked cluster, both fading when the item's own state flips. How: This renders the heading and a subtitle of one of two phrasings depending on item.vacation, each keyed so the flip fades. */ }
 
 
-						<span
-							key={ `lbl-${ !!iteDatObj.vacation }` }
-
-							className={` ${ cssModObj.ediNamSpa }   ${ cssModObj.ediNamSpaFade } `}
-						>{ iteDatObj.vacation ? 'Inactive' : 'Active' }</span>{ /* What: Editor Name Span Element. Why: The row's own heading text itself flips with the item's own current state. How: This renders "Inactive" or "Active" depending on item.vacation, keyed so the flip fades. */ }
-
-						<span
-							key={ `sub-${ !!iteDatObj.vacation }` }
-
-							className={` ${ cssModObj.ediSubSpa }   ${ cssModObj.ediSubSpaFade } `}
-						>{ iteDatObj.vacation ? <><strong>not eligible</strong> to be picked</> : <><strong>eligible</strong> to be picked</> }</span>{ /* What: Editor Sub Span Element. Why: The live eligibility subtitle needs its own fade-replace key so a toggle visibly refreshes it. How: This renders one of two phrasings depending on item.vacation, keyed the same way as the label above. */ }
+						{ iteDatObj.vacation ? <><strong>not eligible</strong> to be picked</> : <><strong>eligible</strong> to be picked</> }
 
 
-					</div>
+					</EdiLabCom>
+
+
 
 					<TogSwiCom
 						ariLabStr={ iteDatObj.vacation ? 'Activate' : 'Deactivate' } // What: Toggle Label Text. Why: The switch's accessible name says what a press does. How: This reads "Activate" while the item is inactive and "Deactivate" otherwise.
