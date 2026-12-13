@@ -368,6 +368,36 @@ function detEdgFun ( chrRecObj : EdgRecTyp ) : string {
 
 // #region Shape And Placement
 
+// #region badSizFun
+
+/**
+ * badSizFun = Badge Size Function
+ *
+ * @summary
+ * Returns the side of a help badge's fixed-size circle, the vertical
+ * rhythm's p02 step in pixels, read at call time so it follows the root font
+ * size. The badge's rect, its centering, and its overflow checks all read
+ * this one size.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param void - This function takes no parameters.
+ *
+ * @returns The badge size in pixels.
+ *
+ * @example
+ * ```ts
+ * badSizFun() // => 25.572
+ * ```
+ *
+*/
+
+const badSizFun = () : number => rhyPixFun( 'p02' ); // What: Badge Size Function. Why: The badge's rect, its centering, and its overflow checks all need the same badge size. How: This reads the Vertical Rhythm p02 step in pixels. // Vertical Rhythm Base Plus 2 ~= 25.572px
+
+// #endregion badSizFun
+
+
+
 // #region badBoxFun
 
 /**
@@ -398,11 +428,11 @@ function badBoxFun ( lefBadNum : number, topBadNum : number ) : BadRecTyp {
 	return { // What: Badge Rect Return. Why: The caller needs the final fixed-position badge rect back. How: This builds the { bottom, height, left, top, width } rect for the badge's fixed-position placement.
 
 
-		bottom : topBadNum + rhyPixFun( 'p02' ), // What: Badge Bottom. Why: The badge's rect needs its own bottom edge. How: This adds the badge size to topBadNum. // Vertical Rhythm Base Plus 2 ~= 25.572px
-		height : rhyPixFun( 'p02' ),             // What: Badge Height. Why: The badge is a fixed-size circle. How: This is the flat badge size. // Vertical Rhythm Base Plus 2 ~= 25.572px
-		left   : lefBadNum,                      // What: Badge Left. Why: This is where the badge is drawn horizontally. How: This is the left position given.
-		top    : topBadNum,                      // What: Top. Why: This is where the badge is drawn vertically. How: This is the top position given.
-		width  : rhyPixFun( 'p02' )              // What: Badge Width. Why: The badge is a fixed-size circle. How: This is the flat badge size. // Vertical Rhythm Base Plus 2 ~= 25.572px
+		bottom : topBadNum + badSizFun(), // What: Badge Bottom. Why: The badge's rect needs its own bottom edge. How: This adds the badge size to topBadNum.
+		height : badSizFun(),             // What: Badge Height. Why: The badge is a fixed-size circle. How: This is the flat badge size.
+		left   : lefBadNum,               // What: Badge Left. Why: This is where the badge is drawn horizontally. How: This is the left position given.
+		top    : topBadNum,               // What: Top. Why: This is where the badge is drawn vertically. How: This is the top position given.
+		width  : badSizFun()              // What: Badge Width. Why: The badge is a fixed-size circle. How: This is the flat badge size.
 
 
 	};
@@ -485,9 +515,9 @@ function badRecFun ( tarRecObj : BoxRecTyp & Partial< PadSidTyp >, cenBadBoo : b
 
 	// #region Vertical Position
 
-	const padTopNum = tarRecObj.padTopNum ?? defPadFun();                                                      // What: Pad Top Number. Why: The badge's own vertical anchor must match whatever pad actually survived clipping on this target's own top side, not the flat default. How: This reads tarRecObj's own padTopNum, falling back to the default pad.
-	const rawTopNum = tarRecObj.top - padTopNum - rhyPixFun( 'p02' ) / 2;                                      // What: Raw Top Number. Why: The badge's own natural vertical position overlaps up into the highlight box's own top-right corner. How: This subtracts the pad and half the badge's own size from the target's own top edge. // Vertical Rhythm Base Plus 2 ~= 25.572px
-	const topBadNum = rawTopNum < -rhyPixFun( 'p02' ) ? rawTopNum : Math.max( rhyPixFun( 'm05' ), rawTopNum ); // What: Top Badge Number. Why: A badge only almost on screen (within one badge-height of the top edge) should nudge down to stay visible, but a badge genuinely scrolled far above the viewport must not get dragged all the way down to that same floor. How: This only applies the small top floor once rawTopNum is no further than one badge-height above 0. // Vertical Rhythm Base Plus 2 ~= 25.572px, Vertical Rhythm Base Minus 5 ~= 3.572px
+	const padTopNum = tarRecObj.padTopNum ?? defPadFun();                                               // What: Pad Top Number. Why: The badge's own vertical anchor must match whatever pad actually survived clipping on this target's own top side, not the flat default. How: This reads tarRecObj's own padTopNum, falling back to the default pad.
+	const rawTopNum = tarRecObj.top - padTopNum - badSizFun() / 2;                                      // What: Raw Top Number. Why: The badge's own natural vertical position overlaps up into the highlight box's own top-right corner. How: This subtracts the pad and half the badge's own size from the target's own top edge.
+	const topBadNum = rawTopNum < -badSizFun() ? rawTopNum : Math.max( rhyPixFun( 'm05' ), rawTopNum ); // What: Top Badge Number. Why: A badge only almost on screen (within one badge-height of the top edge) should nudge down to stay visible, but a badge genuinely scrolled far above the viewport must not get dragged all the way down to that same floor. How: This only applies the small top floor once rawTopNum is no further than one badge-height above 0. // Vertical Rhythm Base Minus 5 ~= 3.572px
 
 	// #endregion Vertical Position
 
@@ -496,7 +526,7 @@ function badRecFun ( tarRecObj : BoxRecTyp & Partial< PadSidTyp >, cenBadBoo : b
 	if ( cenBadBoo ) { // What: Center Mode Branch. Why: A column group member's own badge centers over its column's top edge instead of using the usual corner placement. How: This returns early with a horizontally-centered badge rect.
 
 
-		const lefBadNum = tarRecObj.left + tarRecObj.width / 2 - rhyPixFun( 'p02' ) / 2; // What: Left Badge Number. Why: The badge must sit centered on the column's own horizontal midpoint. How: This computes the target's own midpoint and subtracts half the badge's own size. // Vertical Rhythm Base Plus 2 ~= 25.572px
+		const lefBadNum = tarRecObj.left + tarRecObj.width / 2 - badSizFun() / 2; // What: Left Badge Number. Why: The badge must sit centered on the column's own horizontal midpoint. How: This computes the target's own midpoint and subtracts half the badge's own size.
 
 
 
@@ -509,11 +539,11 @@ function badRecFun ( tarRecObj : BoxRecTyp & Partial< PadSidTyp >, cenBadBoo : b
 
 	// #region Horizontal Position
 
-	const padRigNum = tarRecObj.padRigNum ?? defPadFun();                                          // What: Pad Right Number. Why: The right-corner placement below needs whichever pad actually survived clipping on its own right side. How: This reads tarRecObj's own padRigNum, falling back to the default pad.
-	const padLefNum = tarRecObj.padLefNum ?? defPadFun();                                          // What: Pad Left Number. Why: The left-corner fallback below needs whichever pad actually survived clipping on its own left side. How: This reads tarRecObj's own padLefNum, falling back to the default pad.
-	const rigLefNum = tarRecObj.right + padRigNum - rhyPixFun( 'p02' ) / 2;                        // What: Right Left Number. Why: This is the badge's own candidate left position for the usual top-right corner placement. How: This adds the surviving right pad to the target's own right edge, then centers the badge on that point. // Vertical Rhythm Base Plus 2 ~= 25.572px
-	const oveRigBoo = rigLefNum + rhyPixFun( 'p02' ) > window.innerWidth;                          // What: Overflows Right Boolean. Why: A target rect already clipped flush to the viewport can still overflow once the badge's own pad gap and half-width are added on top. How: This checks whether the right-corner candidate's own far edge would cross the viewport's own width. // Vertical Rhythm Base Plus 2 ~= 25.572px
-	const lefBadNum = oveRigBoo ? tarRecObj.left - padLefNum - rhyPixFun( 'p02' ) / 2 : rigLefNum; // What: Left Badge Number. Why: The badge must fall back to the target's own top-left corner whenever the right corner would overflow. How: This picks the left-corner candidate when oveRigBoo is true, otherwise the right-corner candidate. // Vertical Rhythm Base Plus 2 ~= 25.572px
+	const padRigNum = tarRecObj.padRigNum ?? defPadFun();                                   // What: Pad Right Number. Why: The right-corner placement below needs whichever pad actually survived clipping on its own right side. How: This reads tarRecObj's own padRigNum, falling back to the default pad.
+	const padLefNum = tarRecObj.padLefNum ?? defPadFun();                                   // What: Pad Left Number. Why: The left-corner fallback below needs whichever pad actually survived clipping on its own left side. How: This reads tarRecObj's own padLefNum, falling back to the default pad.
+	const rigLefNum = tarRecObj.right + padRigNum - badSizFun() / 2;                        // What: Right Left Number. Why: This is the badge's own candidate left position for the usual top-right corner placement. How: This adds the surviving right pad to the target's own right edge, then centers the badge on that point.
+	const oveRigBoo = rigLefNum + badSizFun() > window.innerWidth;                          // What: Overflows Right Boolean. Why: A target rect already clipped flush to the viewport can still overflow once the badge's own pad gap and half-width are added on top. How: This checks whether the right-corner candidate's own far edge would cross the viewport's own width.
+	const lefBadNum = oveRigBoo ? tarRecObj.left - padLefNum - badSizFun() / 2 : rigLefNum; // What: Left Badge Number. Why: The badge must fall back to the target's own top-left corner whenever the right corner would overflow. How: This picks the left-corner candidate when oveRigBoo is true, otherwise the right-corner candidate.
 
 	// #endregion Horizontal Position
 
