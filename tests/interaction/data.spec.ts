@@ -4,6 +4,7 @@
 // #region Imports
 
 import { opeCarFun } from '../support/app.ts';     // What: Open Card Function. Why: A closed Data card hides its sections. How: This opens the card's header when it reads closed.
+import { opeConFun } from '../support/app.ts';     // What: Open Conditional Function. Why: The Conditionals card must be open for its add button. How: This finds the card and opens it when it reads closed.
 import { opeDisFun } from '../support/app.ts';     // What: Open Disclosure Function. Why: A closed Data section hides the editor a flow needs. How: This presses the button when it reads closed.
 import { opeFixFun } from '../support/app.ts';     // What: Open Fixture Function. Why: Each flow starts from real data. How: This opens the backup on a fixed day.
 import { opePicFun } from '../support/app.ts';     // What: Open Picker Function. Why: Flows edit the first picker through its controls. How: This opens its card and controls.
@@ -142,7 +143,7 @@ test( 'a new conditional saves', async ( { page : curPagObj } ) => { // What: Co
 
 	// #region Conditional Lookup
 
-	const conSecLoc = curPagObj.locator( '[data-element-name-hook~="conCatSec"]' ); // What: Conditional Section Locator. Why: Conditionals have their own card. How: This finds it.
+	const conSecLoc = await opeConFun( curPagObj );                                 // What: Conditional Section Locator. Why: Conditionals have their own card. How: This opens the Conditionals card and finds it.
 	const preConNum = ( await reaStaFun( curPagObj ) )!.conditionals.length;        // What: Previous Conditional Number. Why: The add raises the count. How: This reads it first. // What: Non-Null Note. Why: The day's list was already saved. How: The ! tells TypeScript a state exists.
 
 	// #endregion Conditional Lookup
@@ -150,8 +151,6 @@ test( 'a new conditional saves', async ( { page : curPagObj } ) => { // What: Co
 
 
 	// #region Conditional Add
-
-	await opeCarFun( conSecLoc ); // What: Section Open Call. Why: The add button lives in the open card. How: This opens it.
 
 	await conSecLoc.locator( '[data-element-name-hook~="rowAddBut"]' ).click(); // What: Add Click Call. Why: New conditionals start from the add button. How: This opens a new row.
 

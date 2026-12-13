@@ -8,6 +8,7 @@ import { mkdirSync } from 'node:fs';           // What: Make Directory Sync. Why
 import { opeCarFun } from '../support/app.ts'; // What: Open Card Function. Why: A closed Data card hides its body. How: This opens the card's header when it reads closed.
 import { opeDisFun } from '../support/app.ts'; // What: Open Disclosure Function. Why: A closed Data section hides its body. How: This presses the button when it reads closed.
 import { opeFixFun } from '../support/app.ts'; // What: Open Fixture Function. Why: Layouts are checked on real data. How: This opens the backup on a fixed day.
+import { picCarFun } from '../support/app.ts'; // What: Picker Card Function. Why: Each flow works in the first picker's card. How: This finds the card.
 import { selTabFun } from '../support/app.ts'; // What: Select Tab Function. Why: Each tab is measured in turn. How: This switches tabs.
 import { sizPagFun } from '../support/app.ts'; // What: Size Page Function. Why: Each test runs at one width with a height that suits it. How: This sizes the viewport.
 import { test      } from '@playwright/test';  // What: Test. Why: Each width and page state is its own test. How: This declares them.
@@ -450,7 +451,7 @@ const PAG_STA_ARR : PagStaTyp[] = [ // What: Page State Array. Why: Four tabs as
 		preFun : async ( curPagObj ) => { // What: Data Expanded Setup Function. Why: The open picker card needs its controls and items showing. How: This opens the first card and then every closed section toggle in it.
 
 
-			const carSecLoc = curPagObj.locator( '[data-element-name-hook~="datCatSec"][data-picker-row-identifier]' ).first(); // What: Card Section Locator. Why: The first picker card is opened. How: This finds it.
+			const carSecLoc = picCarFun( curPagObj ); // What: Card Section Locator. Why: The first picker card is opened. How: This finds it.
 
 
 			await opeCarFun( carSecLoc ); // What: Card Open Call. Why: A closed card hides its body. How: This opens it when closed.

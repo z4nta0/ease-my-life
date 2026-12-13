@@ -11,11 +11,13 @@ import { expect      } from '@playwright/test';     // What: Expect. Why: Each c
 import { HOL_NAM_STR } from '../support/app.ts';    // What: Holiday Name String. Why: Focus returns to the add form's name field. How: This selects it.
 import { opeCarFun   } from '../support/app.ts';    // What: Open Card Function. Why: A closed Data card hides the rows each result needs. How: This opens the card's header when it reads closed.
 import { opeCasFun   } from '../support/app.ts';    // What: Open Card-Section Function. Why: A card and one of its sections open together. How: This opens the card, then the section.
+import { opeConFun   } from '../support/app.ts';    // What: Open Conditional Function. Why: Each check works inside the opened Conditionals card. How: This finds the card and opens it when it reads closed.
 import { opeDisFun   } from '../support/app.ts';    // What: Open Disclosure Function. Why: A closed Data section hides the rows each result needs. How: This presses the button when it reads closed.
 import { opeFixFun   } from '../support/app.ts';    // What: Open Fixture Function. Why: The Settings tab needs the app loaded with data. How: This loads the backup and opens the app.
 import { opeImpFun   } from '../support/states.ts'; // What: Open Import Function. Why: The import results need the confirm row open and settled. How: This exports the backup, chooses it on the import row, and waits for the confirm button to hold focus.
 import { opeResFun   } from '../support/states.ts'; // What: Open Reset Function. Why: The reset result needs the confirm pair open and settled. How: This presses the reset row's "Reset" and waits for the pair.
 import { opeSupFun   } from '../support/states.ts'; // What: Open Support Function. Why: The form opens from its Settings row. How: This presses "Contact Support".
+import { picCarFun   } from '../support/app.ts';    // What: Picker Card Function. Why: Each flow works in the first picker's card. How: This finds the card.
 import { REM_CAR_STR } from '../support/today.ts';  // What: Reminder Card String. Why: The skip works on a real reminder card. How: This selects it, leaving out tutorials.
 import { selTabFun   } from '../support/app.ts';    // What: Select Tab Function. Why: Each form lives on its own tab. How: This switches to it.
 import { senFilFun   } from '../support/app.ts';    // What: Send Filled Function. Why: The failed, sent, and copied checks send the form with the server's answer faked. How: This fills the open form, fakes the answer, and presses "Send".
@@ -388,10 +390,7 @@ test( 'a saved Data tab conditional is announced through the shared live region'
 
 	await selTabFun( curPagObj, 'data' ); // What: Data Tab Call. Why: The Conditionals section lives there. How: This switches to the tab.
 
-	const conSecLoc = curPagObj.locator( '[data-element-name-hook~="conCatSec"]' ); // What: Conditional Section Locator. Why: Every step works inside the Conditionals card. How: This finds it.
-
-
-	await opeCarFun( conSecLoc ); // What: Card Open Call. Why: A closed card hides its rows. How: This opens it when closed.
+	const conSecLoc = await opeConFun( curPagObj ); // What: Conditional Section Locator. Why: Every step works inside the Conditionals card. How: This opens the Conditionals card and finds it.
 
 
 
@@ -411,7 +410,7 @@ test( 'a saved Data tab picker Controls is announced through the shared live reg
 
 	await selTabFun( curPagObj, 'data' ); // What: Data Tab Call. Why: The pickers live there. How: This switches to the tab.
 
-	const picLoc = curPagObj.locator( '[data-element-name-hook~="datCatSec"][data-picker-row-identifier]' ).first(); // What: Picker Locator. Why: Every step works inside one picker's own card. How: This finds the first picker card.
+	const picLoc = picCarFun( curPagObj ); // What: Picker Locator. Why: Every step works inside one picker's own card. How: This finds the first picker card.
 
 
 	await opeCarFun( picLoc ); // What: Card Open Call. Why: The card's disclosures sit inside it once it's open. How: This opens it when closed.
@@ -436,7 +435,7 @@ test( 'a saved Data tab item is announced through the shared live region', async
 
 	await selTabFun( curPagObj, 'data' ); // What: Data Tab Call. Why: The Items live there. How: This switches to the tab.
 
-	const picLoc = curPagObj.locator( '[data-element-name-hook~="datCatSec"][data-picker-row-identifier]' ).first(); // What: Picker Locator. Why: Every step works inside one picker's own card. How: This finds the first picker card.
+	const picLoc = picCarFun( curPagObj ); // What: Picker Locator. Why: Every step works inside one picker's own card. How: This finds the first picker card.
 
 
 	await opeCasFun( picLoc, 'Items' ); // What: Card Section Open Call. Why: A closed card and section hide the rows a step needs. How: This opens the card when closed, then the named section when closed.
@@ -461,7 +460,7 @@ test( 'a deleted Data tab item is announced through the shared live region', asy
 
 	await selTabFun( curPagObj, 'data' ); // What: Data Tab Call. Why: The Items live there. How: This switches to the tab.
 
-	const picLoc = curPagObj.locator( '[data-element-name-hook~="datCatSec"][data-picker-row-identifier]' ).first(); // What: Picker Locator. Why: Every step works inside one picker's own card. How: This finds the first picker card.
+	const picLoc = picCarFun( curPagObj ); // What: Picker Locator. Why: Every step works inside one picker's own card. How: This finds the first picker card.
 
 
 	await opeCasFun( picLoc, 'Items' ); // What: Card Section Open Call. Why: A closed card and section hide the rows a step needs. How: This opens the card when closed, then the named section when closed.
@@ -490,10 +489,7 @@ test( 'a deleted Data tab conditional is announced through the shared live regio
 
 	await selTabFun( curPagObj, 'data' ); // What: Data Tab Call. Why: The Conditionals section lives there. How: This switches to the tab.
 
-	const conSecLoc = curPagObj.locator( '[data-element-name-hook~="conCatSec"]' ); // What: Conditional Section Locator. Why: Every step works inside the Conditionals card. How: This finds it.
-
-
-	await opeCarFun( conSecLoc ); // What: Card Open Call. Why: A closed card hides its rows. How: This opens it when closed.
+	const conSecLoc = await opeConFun( curPagObj ); // What: Conditional Section Locator. Why: Every step works inside the Conditionals card. How: This opens the Conditionals card and finds it.
 
 
 

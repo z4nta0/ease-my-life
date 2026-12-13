@@ -20,6 +20,7 @@ import { EMU_PRO_STR } from '../../src/emulator-project.ts'; // What: Emulator P
  * Node can load it without Playwright.
  *
  * Sections:
+ *  - Types
  *  - Constants
  *  - Helpers
  *  - Exports
@@ -27,6 +28,14 @@ import { EMU_PRO_STR } from '../../src/emulator-project.ts'; // What: Emulator P
  * @author z4nta0 <https://github.com/z4nta0>
  *
 */
+
+
+
+// #region Types
+
+type AdmRepTyp = { idToken : string, localId : string, users : { customAttributes? : string }[] }; // What: Admin Reply Type. Why: The emulator's admin replies carry a new account's ID and token, and a looked-up account's claims. How: This types the fields of the emulator's JSON reply that they read.
+
+// #endregion Types
 
 
 
@@ -40,8 +49,6 @@ const FIR_EMU_STR = 'http://127.0.0.1:8080'; // What: Firestore Emulator String.
 
 
 // #region Helpers
-
-type AdmRepTyp = { idToken : string, localId : string, users : { customAttributes? : string }[] }; // What: Admin Reply Type. Why: The emulator's admin replies carry a new account's ID and token, and a looked-up account's claims. How: This types the fields of the emulator's JSON reply that they read.
 
 // #region admPosFun
 

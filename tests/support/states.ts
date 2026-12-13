@@ -8,6 +8,7 @@ import { FIX_DAY_STR } from './app.ts';           // What: Fixture Day String. W
 import { insClcFun   } from './clock.ts';         // What: Install Clock Function. Why: A fresh install still opens on the suites' fixed day. How: This installs the fake clock.
 import { opeCarFun   } from './app.ts';           // What: Open Card Function. Why: A closed Data card hides what a state opens. How: This opens the card's header when it reads closed.
 import { opeCasFun   } from './app.ts';           // What: Open Card-Section Function. Why: A card and one of its sections open together. How: This opens the card, then the section.
+import { opeConFun   } from './app.ts';           // What: Open Conditional Function. Why: The Conditionals card must be open before a row is added. How: This finds the card and opens it when it reads closed.
 import { opeDisFun   } from './app.ts';           // What: Open Disclosure Function. Why: A closed Data section hides what a state opens. How: This presses the button when it reads closed.
 import { opeFixFun   } from './app.ts';           // What: Open Fixture Function. Why: Most states run on real data. How: This loads the backup on its fixed day.
 import { selTabFun   } from './app.ts';           // What: Select Tab Function. Why: Each state opens one tab. How: This switches to it through the navigation.
@@ -226,6 +227,48 @@ const STA_RCD_ARR : StaRcdTyp[] = [ // What: State Record Array. Why: The checks
 
 // #region Helpers
 
+// #region addConFun
+
+/**
+ * addConFun = Add Conditional Function
+ *
+ * @summary
+ * Opens the Data tab's Conditionals card if it's closed, presses "Add a
+ * conditional", and waits for the new row's name field, so a check reads the
+ * row settled. It expects the Data tab open.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The page to open it on.
+ *
+ * @returns A promise that settles once the new row's name field shows, with no
+ *          value.
+ *
+ * @example
+ * ```ts
+ * addConFun(page) // => Promise<void>
+ * ```
+ *
+*/
+
+async function addConFun ( curPagObj : Page ) : Promise< void > {
+
+
+	const catSecLoc = await opeConFun( curPagObj ); // What: Section Locator. Why: Every step works inside this one section's card. How: This opens the Conditionals card and finds it.
+
+
+
+	await catSecLoc.getByRole( 'button', { name : 'Add a conditional' } ).first().click(); // What: Add Click. Why: The new row opens from the Conditionals section's add button. How: This presses the first "Add a conditional" button.
+
+	await curPagObj.locator( '[data-element-name-hook~="rowNamInp"]' ).first().waitFor(); // What: Name Field Wait. Why: The checks read the page once the row shows. How: This waits for the new row's name field.
+
+
+}
+
+// #endregion addConFun
+
+
+
 // #region opeAddFun
 
 /**
@@ -263,48 +306,7 @@ async function opeAddFun ( curPagObj : Page ) : Promise< void > {
 
 
 
-// #region opeConFun
 
-/**
- * opeConFun = Open Conditional Function
- *
- * @summary
- * Opens the Data tab's Conditionals card if it's closed, presses "Add a
- * conditional", and waits for the new row's name field, so a check reads the
- * row settled. It expects the Data tab open.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param curPagObj - Current Page Object: The page to open it on.
- *
- * @returns A promise that settles once the new row's name field shows, with no
- *          value.
- *
- * @example
- * ```ts
- * opeConFun(page) // => Promise<void>
- * ```
- *
-*/
-
-async function opeConFun ( curPagObj : Page ) : Promise< void > {
-
-
-	const catSecLoc = curPagObj.locator( '[data-element-name-hook~="conCatSec"]' ); // What: Section Locator. Why: Every step works inside this one section's card. How: This finds it.
-
-
-	await opeCarFun( catSecLoc ); // What: Card Open Call. Why: A closed card hides its add button. How: This opens it when closed.
-
-
-
-	await catSecLoc.getByRole( 'button', { name : 'Add a conditional' } ).first().click(); // What: Add Click. Why: The new row opens from the Conditionals section's add button. How: This presses the first "Add a conditional" button.
-
-	await curPagObj.locator( '[data-element-name-hook~="rowNamInp"]' ).first().waitFor(); // What: Name Field Wait. Why: The checks read the page once the row shows. How: This waits for the new row's name field.
-
-
-}
-
-// #endregion opeConFun
 
 
 
@@ -1359,7 +1361,7 @@ const REA_STA_ARR : StaRcdTyp[] = [ // What: Reachable State Array. Why: A pop-u
 	{ // What: Conditional Name Row Desktop State. Why: The Data tab's new conditional opens a row with its name field. How: This opens Data at 1,280px and presses "Add a conditional".
 
 
-		actFun : opeConFun,
+		actFun : addConFun,
 		fixBoo : true,
 		heiNum : 800,
 		ideStr : 'conditional-name-row-desktop',
@@ -1372,7 +1374,7 @@ const REA_STA_ARR : StaRcdTyp[] = [ // What: Reachable State Array. Why: A pop-u
 	{ // What: Conditional Name Row Phone State. Why: The Data tab's new conditional opens a row with its name field. How: This opens Data at 375px and presses "Add a conditional".
 
 
-		actFun : opeConFun,
+		actFun : addConFun,
 		fixBoo : true,
 		heiNum : 812,
 		ideStr : 'conditional-name-row-phone',

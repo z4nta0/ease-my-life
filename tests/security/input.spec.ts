@@ -7,7 +7,7 @@ import { addRemFun   } from '../support/app.ts';     // What: Add Reminder Funct
 import { crePicFun   } from '../support/app.ts';     // What: Create Picker Function. Why: The new group's name is typed through the picker form. How: This fills the form and creates the picker.
 import { expect      } from '@playwright/test';      // What: Expect. Why: Each check passes only when the typed markup stayed text. How: This asserts on what each check reads from the page.
 import { FIX_DAY_STR } from '../support/app.ts';     // What: Fixture Day String. Why: The saved day-off card is shown by reloading the app on the fixed day. How: This is that Chicago date.
-import { opeCarFun   } from '../support/app.ts';     // What: Open Card Function. Why: A closed Data card hides the fields typed into. How: This opens the card's header when it reads closed.
+import { opeConFun   } from '../support/app.ts';     // What: Open Conditional Function. Why: Each check works inside the opened Conditionals card. How: This finds the card and opens it when it reads closed.
 import { opeDayFun   } from '../support/app.ts';     // What: Open Day Function. Why: The saved day-off card is shown by reloading the fixed day. How: This opens the day and waits for its list.
 import { opeFixFun   } from '../support/app.ts';     // What: Open Fixture Function. Why: Each field is typed into on real data. How: This loads the backup on its fixed day.
 import { opePicFun   } from '../support/app.ts';     // What: Open Picker Function. Why: The first picker's card and controls hold its name and group fields. How: This opens them.
@@ -96,10 +96,7 @@ async function addConFun ( curPagObj : Page, conNamStr : string, carTexStr? : st
 	await selTabFun( curPagObj, 'data' ); // What: Tab Switch Call. Why: Conditionals are added on the Data tab. How: This switches to it.
 
 
-	const conSecLoc = curPagObj.locator( '[data-element-name-hook~="conCatSec"]' ); // What: Conditional Section Locator. Why: Conditionals have their own card. How: This finds it.
-
-
-	await opeCarFun( conSecLoc ); // What: Section Open Call. Why: The add button lives in the open card. How: This opens it.
+	const conSecLoc = await opeConFun( curPagObj ); // What: Conditional Section Locator. Why: Conditionals have their own card. How: This opens the Conditionals card and finds it.
 
 	await conSecLoc.locator( '[data-element-name-hook~="rowAddBut"]' ).click(); // What: Add Click Call. Why: New conditionals start from the add button. How: This opens a new row.
 

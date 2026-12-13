@@ -11,10 +11,12 @@ import { HOL_NAM_STR } from '../support/app.ts';    // What: Holiday Name String
 import { neiRemFun   } from '../support/app.ts';    // What: Neighbor Reminder Function. Why: A removed reminder's focus lands on a neighboring check button. How: This finds the removed card and its neighbor's label.
 import { opeCarFun   } from '../support/app.ts';    // What: Open Card Function. Why: A closed Data card hides the controls each check needs. How: This opens the card's header when it reads closed.
 import { opeCasFun   } from '../support/app.ts';    // What: Open Card-Section Function. Why: A card and one of its sections open together. How: This opens the card, then the section.
+import { opeConFun   } from '../support/app.ts';    // What: Open Conditional Function. Why: Each check works inside the opened Conditionals card. How: This finds the card and opens it when it reads closed.
 import { opeFixFun   } from '../support/app.ts';    // What: Open Fixture Function. Why: Each tab needs the app loaded with data. How: This loads the backup and opens the app.
 import { opeImpFun   } from '../support/states.ts'; // What: Open Import Function. Why: The import checks need the confirm row open and settled. How: This exports the backup, chooses it on the import row, and waits for the confirm button to hold focus.
 import { opeResFun   } from '../support/states.ts'; // What: Open Reset Function. Why: The reset check needs the confirm pair open. How: This presses "Reset" and waits for the pair's "Cancel".
 import { opeStaFun   } from '../support/states.ts'; // What: Open State Function. Why: The tutorial cards only show on an empty install, which a state opens. How: This opens the checklist state.
+import { picCarFun   } from '../support/app.ts';    // What: Picker Card Function. Why: Each flow works in the first picker's card. How: This finds the card.
 import { selTabFun   } from '../support/app.ts';    // What: Select Tab Function. Why: Each control lives on its own tab. How: This switches to it.
 import { subHolFun   } from '../support/app.ts';    // What: Submit Holiday Function. Why: The removal check needs a custom holiday added through the real form. How: This fills the form and presses "Add".
 import { test        } from '@playwright/test';     // What: Test. Why: Each check is its own test. How: This declares them.
@@ -93,6 +95,51 @@ async function conRouFun ( curPagObj : Page, delButLoc : Locator, canButLoc : Lo
 
 
 
+// #region neiPaiFun
+
+/**
+ * neiPaiFun = Neighbor Pair Function
+ *
+ * @summary
+ * Adds two reminders through the quick-add form, so the first has a neighbor
+ * on at least one side, then finds the first one's card and the check button
+ * that should take focus when it goes. It expects the Today tab open.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The page running the app.
+ * @param firNamStr - First Name String: The first reminder's name, whose card
+ *                    the test removes.
+ * @param secNamStr - Second Name String: The second reminder's name.
+ *
+ * @returns A promise that resolves with every due card's locator, the first
+ *          card's index, and its neighbor's check button label.
+ *
+ * @example
+ * ```ts
+ * await neiPaiFun(curPagObj, 'Focus A', 'Focus B') // => { allCarLoc, ... }
+ * ```
+ *
+*/
+
+async function neiPaiFun ( curPagObj : Page, firNamStr : string, secNamStr : string ) {
+
+
+	await addRemFun( curPagObj, firNamStr ); // What: First Add Call. Why: The first card is the one a test removes. How: This adds it through the quick-add form.
+
+	await addRemFun( curPagObj, secNamStr ); // What: Second Add Call. Why: A removed card needs a neighbor on at least one side. How: This adds it through the quick-add form.
+
+
+
+	return neiRemFun( curPagObj, firNamStr ); // What: Neighbor Lookup Return. Why: The caller clicks within the first card and checks the neighbor's focus. How: This returns the card locator, its index, and the neighbor's label.
+
+
+}
+
+// #endregion neiPaiFun
+
+
+
 // #region opeFirFun
 
 /**
@@ -123,7 +170,7 @@ async function opeFirFun ( curPagObj : Page ) : Promise< Locator > {
 	await selTabFun( curPagObj, 'data' ); // What: Data Tab Call. Why: The Items live there. How: This switches to the tab.
 
 
-	const picLoc = curPagObj.locator( '[data-element-name-hook~="datCatSec"][data-picker-row-identifier]' ).first(); // What: Picker Locator. Why: Every step works inside one picker's own card. How: This finds the first picker card.
+	const picLoc = picCarFun( curPagObj ); // What: Picker Locator. Why: Every step works inside one picker's own card. How: This finds the first picker card.
 
 
 	await opeCasFun( picLoc, 'Items' ); // What: Card Section Open Call. Why: A closed card and section hide the rows a step needs. How: This opens the card when closed, then the named section when closed.
@@ -336,10 +383,7 @@ test( 'the odds stepper hands focus to its other button at a limit', async ( { p
 
 	await selTabFun( curPagObj, 'data' ); // What: Data Tab Call. Why: Conditionals live there. How: This switches to the tab.
 
-	const conSecLoc = curPagObj.locator( '[data-element-name-hook~="conCatSec"]' ); // What: Conditional Section Locator. Why: Conditionals have their own card. How: This finds it.
-
-
-	await opeCarFun( conSecLoc ); // What: Card Open Call. Why: A closed card hides its add button. How: This opens it when closed.
+	const conSecLoc = await opeConFun( curPagObj ); // What: Conditional Section Locator. Why: Conditionals have their own card. How: This opens the Conditionals card and finds it.
 
 
 
@@ -389,17 +433,7 @@ test( 'deleting a Today reminder announces it and focuses a neighboring check bu
 	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The Reminders list lives on the Today tab, which opens first. How: This loads the backup and opens the app.
 
 
-	for ( const namStr of [ 'Focus Reminder A', 'Focus Reminder B' ] ) { // What: Reminder Add Loop. Why: A deleted card needs a neighbor on at least one side. How: This adds each reminder through the quick-add form.
-
-
-		await addRemFun( curPagObj, namStr ); // What: Reminder Add Call. Why: The card appears once the reminder is added. How: This adds the reminder through the quick-add form.
-
-
-	}
-
-
-
-	const { allCarLoc, namIndNum, neiLabStr } = await neiRemFun( curPagObj, 'Focus Reminder A' ); // What: Neighbor Reminder Object. Why: The removed card's place and the neighbor whose check button takes focus are found the same way each time. How: This reads the due cards' labels, the first new reminder's card, and the label after it, else before.
+	const { allCarLoc, namIndNum, neiLabStr } = await neiPaiFun( curPagObj, 'Focus Reminder A', 'Focus Reminder B' ); // What: Neighbor Reminder Object. Why: The removed card's place and the neighbor whose check button takes focus are found the same way each time. How: This adds two reminders, then reads the due cards' labels, the first new reminder's card, and the label after it, else before.
 
 
 	await allCarLoc.nth( namIndNum ).getByRole( 'button', { name : 'Edit reminder' } ).click(); // What: Edit Open Call. Why: The editor holds the delete. How: This presses the card's "Edit" button.
@@ -471,9 +505,7 @@ test( 'a Data tab conditional delete confirm hands focus to "Cancel" and back to
 
 	await selTabFun( curPagObj, 'data' ); // What: Data Tab Call. Why: The Conditionals live there. How: This switches to the tab.
 
-	const conSecLoc = curPagObj.locator( '[data-element-name-hook~="conCatSec"]' ); // What: Conditional Section Locator. Why: Every step works inside the Conditionals card. How: This finds it.
-
-	await opeCarFun( conSecLoc ); // What: Card Open Call. Why: A closed card hides its rows. How: This opens it when closed.
+	const conSecLoc = await opeConFun( curPagObj ); // What: Conditional Section Locator. Why: Every step works inside the Conditionals card. How: This opens the Conditionals card and finds it.
 
 	await conSecLoc.locator( '[data-element-name-hook~="lisRowBut"]' ).first().click(); // What: Row Open Call. Why: The editor holds the footer. How: This opens the first conditional's row.
 
@@ -497,10 +529,7 @@ test( 'deleting a Data tab conditional announces it and focuses the next row', a
 
 	await selTabFun( curPagObj, 'data' ); // What: Data Tab Call. Why: The Conditionals live there. How: This switches to the tab.
 
-	const conSecLoc = curPagObj.locator( '[data-element-name-hook~="conCatSec"]' ); // What: Conditional Section Locator. Why: Every step works inside the Conditionals card. How: This finds it.
-
-
-	await opeCarFun( conSecLoc ); // What: Card Open Call. Why: A closed card hides its rows. How: This opens it when closed.
+	const conSecLoc = await opeConFun( curPagObj ); // What: Conditional Section Locator. Why: Every step works inside the Conditionals card. How: This opens the Conditionals card and finds it.
 
 
 
@@ -532,17 +561,7 @@ test( 'skipping a Today reminder announces it and focuses a neighboring check bu
 	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The Reminders list lives on the Today tab, which opens first. How: This loads the backup and opens the app.
 
 
-	for ( const namStr of [ 'Focus Skip A', 'Focus Skip B' ] ) { // What: Reminder Add Loop. Why: A skipped card needs a neighbor on at least one side. How: This adds each reminder through the quick-add form.
-
-
-		await addRemFun( curPagObj, namStr ); // What: Reminder Add Call. Why: The card appears once the reminder is added. How: This adds the reminder through the quick-add form.
-
-
-	}
-
-
-
-	const { allCarLoc, namIndNum, neiLabStr } = await neiRemFun( curPagObj, 'Focus Skip A' ); // What: Neighbor Reminder Object. Why: The removed card's place and the neighbor whose check button takes focus are found the same way each time. How: This reads the due cards' labels, the first new reminder's card, and the label after it, else before.
+	const { allCarLoc, namIndNum, neiLabStr } = await neiPaiFun( curPagObj, 'Focus Skip A', 'Focus Skip B' ); // What: Neighbor Reminder Object. Why: The removed card's place and the neighbor whose check button takes focus are found the same way each time. How: This adds two reminders, then reads the due cards' labels, the first new reminder's card, and the label after it, else before.
 
 
 	await allCarLoc.nth( namIndNum ).getByRole( 'button', { name : 'Skip reminder' } ).click(); // What: Skip Open Call. Why: "Skip reminder" opens the confirm. How: This presses the card's button.
