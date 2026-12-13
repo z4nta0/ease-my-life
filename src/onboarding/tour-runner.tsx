@@ -1843,6 +1843,46 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 
 
 
+		// #region resCmtFun
+
+		/**
+		 * resCmtFun = Reserve Commit Function
+		 *
+		 * @summary
+		 * Reserves top space for a coach that fits neither above nor below
+		 * its target. It stores the amount in resAmoNum, where the later
+		 * scroll math reads it, and publishes it to React state so the
+		 * active tab pads its content by it.
+		 *
+		 * @author z4nta0 <https://github.com/z4nta0>
+		 *
+		 * @param coaHeiNum - Coach Height Number: The coach's own latest
+		 *                    measured height, in px.
+		 *
+		 * @returns This function does not return anything.
+		 *
+		 * @example
+		 * ```ts
+		 * resCmtFun(coaHeiNum) // => void
+		 * ```
+		 *
+		*/
+
+		const resCmtFun = ( coaHeiNum : number ) => { // What: Reserve Commit Function. Why: The predicted and the measured reserve decisions must commit the reserve the same way. How: This sets resAmoNum from resAmoFun and publishes it into React state.
+
+
+			resAmoNum = resAmoFun( coaHeiNum ); // What: Reserve Amount Commit. Why: The reserved space must be generous enough to fit the coach's own full height plus a comfortable gap. How: This sets resAmoNum from resAmoFun, the coach's own height plus a fixed gap.
+
+
+			setResTopNum( resAmoNum ); // What: Reserve Top Commit. Why: The active tab reads this off the bus to pad its own content. How: This publishes resAmoNum into React state, which the Reserve Top Publish Effect forwards onto the bus.
+
+
+		};
+
+		// #endregion resCmtFun
+
+
+
 		// #region Scroll Helpers
 
 		// #region getScrFun
@@ -2117,10 +2157,8 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 
 					resDecBoo = true; // What: Reserve Decided Commit. Why: This decision must only ever happen once per step. How: This flips resDecBoo to true so neither this branch nor decResFun's own later check re-decides it.
 
-					resAmoNum = resAmoFun( coaHeiNum ); // What: Reserve Amount Commit. Why: The reserved space must be generous enough to fit the coach's own full height plus a comfortable gap. How: This sets resAmoNum from resAmoFun, the coach's own height plus a fixed gap.
 
-
-					setResTopNum( resAmoNum ); // What: Reserve Top Commit. Why: The active tab reads this off the bus to pad its own content. How: This publishes resAmoNum into React state, which the Reserve Top Publish Effect above forwards onto the bus.
+					resCmtFun( coaHeiNum ); // What: Reserve Commit Call. Why: Neither placement fits, so the reserve must be committed before the retry measures again. How: This reserves the coach's own height plus a fixed gap and publishes it.
 
 					requestAnimationFrame( () => briTarFun() ); // What: Reserve Retry. Why: The padding has not rendered yet (React has not re-committed), so the retry must wait a real frame to measure the actual, already-reserved layout instead of guessing at it. How: This re-calls briTarFun on the next animation frame.
 
@@ -2451,10 +2489,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 
 			// #region Reserve Commit
 
-			resAmoNum = resAmoFun( coaHeiNum ); // What: Reserve Amount Commit. Why: Neither side fits, so the reserved space must be generous enough to fit the coach's own full height plus a comfortable gap. How: This sets resAmoNum from resAmoFun, the coach's own height plus a fixed gap.
-
-
-			setResTopNum( resAmoNum ); // What: Reserve Top Commit. Why: This publishes the reserve so the active tab can pad its content by it. How: This publishes resAmoNum into React state.
+			resCmtFun( coaHeiNum ); // What: Reserve Commit Call. Why: Neither side fits, so the active tab must pad its content by the reserve. How: This reserves the coach's own height plus a fixed gap and publishes it.
 
 
 
