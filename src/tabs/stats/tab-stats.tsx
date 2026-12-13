@@ -3991,37 +3991,15 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 							{ effMetStr === 'count' && ( // What: Count Note Visibility Check. Why: The "Count" metric's own explanation, including its inline total/eligible toggle, only belongs while it's the active metric. How: This renders it only while effMetStr is 'count'.
 
 
-								<p className={ cssModObj.ranNotPar }>{ /* What: Rank Note Paragraph Element. Why: The "Count" metric needs its own explanation, including its denominator toggle. How: This wraps the text and the total/eligible toggle buttons. */ }
+								<UniNotCom
+									calUniStr='total picks'
+									eliUniStr='picks'
+									leaStr={ `Total count for the number of times that a ${ scoPicObj.name } item was picked (rejections and skips are not included), counted in` }
+									modStr={ couModStr === 'total' ? 'calendar' : 'eligible' } // What: Count Mode Mapping. Why: The shared note speaks of calendar and eligible units, while this metric's own modes are total and eligible. How: This maps 'total' to 'calendar' and anything else to 'eligible'.
+									traStr='when an item was active.'
 
-
-									Total count for the number of times that a { scoPicObj.name } item was picked (rejections and skips are not included), counted in{ ' ' }
-
-									<button
-										className={ cssModObj.notLinBut }
-
-										data-link-select-active={ couModStr === 'total' || undefined } // What: Link Select Active Attribute. Why: The showing unit should stand out. How: This is present only on the showing unit's link.
-
-										type='button'
-
-										onClick={ () => setCouModStr( 'total' ) }
-									>total picks</button>{ /* What: Note Link Button Element. Why: The user needs a way to switch the "Count" metric's own percentage denominator to the picker's whole total. How: This sets couModStr to 'total' when clicked. */ }
-
-									{ ' ' }or only{ ' ' }
-
-									<button
-										className={ cssModObj.notLinBut }
-
-										data-link-select-active={ couModStr === 'eligible' || undefined } // What: Link Select Active Attribute. Why: The showing unit should stand out. How: This is present only on the showing unit's link.
-
-										type='button'
-
-										onClick={ () => setCouModStr( 'eligible' ) }
-									>eligible picks</button>{ /* What: Note Link Button Element. Why: The user needs a way to switch the "Count" metric's own percentage denominator to only picks made while each item was active. How: This sets couModStr to 'eligible' when clicked. */ }
-
-									{ ' ' }when an item was active.
-
-
-								</p>
+									onModFun={ ( nexModStr ) => setCouModStr( nexModStr === 'calendar' ? 'total' : 'eligible' ) } // What: Count Mode Setter Mapping. Why: The shared note hands back calendar or eligible, which this metric stores as total or eligible. How: This maps 'calendar' to 'total' and anything else to 'eligible' before setting couModStr.
+								/> // What: Unit Note Component. Why: The "Count" metric needs its own explanation, including its denominator toggle. How: This renders the shared note with its lead and trail text and the Count metric's own denominator mode and setter.
 
 
 							) }
