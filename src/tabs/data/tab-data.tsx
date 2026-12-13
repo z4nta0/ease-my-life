@@ -16,6 +16,7 @@ import { cleTasFun    } from '../../help/sample-data.ts';           // What: Cle
 import { colMapFun    } from '../../state/store.ts';                // What: Collapsed Map Function. Why: The saved section collapse state may be missing on an old save. How: This is called with the app state to read the collapse map, empty when there is none.
 import { ConManCom    } from './conditionals-manager.tsx';          // What: Conditionals Manager Component. Why: The Data tab lists every conditional in its own section among the picker cards. How: This is rendered once in TabDatCom whenever the Conditionals scope is shown.
 import { DAT_HEL_ARR  } from '../../help/data-catalog.tsx';         // What: Data Help Array. Why: Help mode needs this tab's own catalog of labeled elements to badge. How: This is passed straight through to HelOveCom's own helIteArr prop.
+import { DAY_IND_ARR  } from '../../utils/date.ts';                 // What: Day Index Array. Why: A new picker draft starts on every weekday. How: This holds every weekday number from 0 to 6, copied where it's stored.
 import { exiGroFun    } from '../../state/filter-values.ts';        // What: Existing Group Function. Why: The group filter pills and chips need the groups in use. How: This is called inside a memo.
 import { exiModFun    } from '../../state/filter-values.ts';        // What: Existing Mode Function. Why: The Type filter pills need the modes in use. How: This is called inside a memo.
 import { FilRaiCom    } from '../../ui/filter-rail.tsx';            // What: Filter Rail Component. Why: The Group, Type, and Conditionals filter rows share one labeled pill rail. How: This is rendered once for each of those rows, fed its own entries and actions.
@@ -751,7 +752,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 			avoidDuplicates : false,                                         // What: Avoid Duplicates. Why: A new picker allows duplicates until told otherwise. How: This is false.
 			conditionalId   : filConStr !== 'all' ? filConStr : null,        // What: Conditional ID. Why: An active Conditionals filter pre-attaches that conditional. How: This uses filConStr unless it's 'all'.
-			daysOfWeek      : [ 0, 1, 2, 3, 4, 5, 6 ],                       // What: Days Of Week. Why: A new picker runs every day until narrowed. How: This lists all 7 weekdays.
+			daysOfWeek      : [ ...DAY_IND_ARR ],                            // What: Days Of Week. Why: A new picker runs every day until narrowed. How: This lists all 7 weekdays.
 			easeMax         : 20,                                            // What: Ease Maximum. Why: The picker-level drift band is only its items' fallback span. How: This is addPicFun's own default, 20.
 			easeMin         : 10,                                            // What: Ease Minimum. Why: The picker-level drift band is only its items' fallback span. How: This is addPicFun's own default, 10.
 			group           : filGroStr !== 'all' ? filGroStr : '',          // What: Group. Why: An active Group filter pre-fills the group. How: This uses filGroStr unless it's 'all'.

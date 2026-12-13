@@ -4,6 +4,7 @@
 // #region Imports
 
 import { DAY_FUL_ARR } from '../utils/date.ts';  // What: Day Full Array. Why: Cadence summaries and the locked-day tip name a weekday in full. How: This is indexed by a weekday number such as anchorDow or nthWeekday.
+import { DAY_IND_ARR } from '../utils/date.ts';  // What: Day Index Array. Why: The weekly gate falls back to every weekday when a picker has no valid daysOfWeek. How: This holds every weekday number from 0 to 6, copied where it's stored.
 import { dimCouFun   } from '../utils/date.ts';  // What: Days-In-Month Count Function. Why: Monthly and yearly anchors clamp to the month's real length. How: This is called with a year and 1-based month.
 import { isaIntFun   } from '../utils/guard.ts'; // What: Is-An Integer Function. Why: Saved anchor fields may be missing, and normalizing them needs TypeScript to know a passing value is a number. How: This replaces Number.isInteger in every anchor check.
 import { isoDayFun   } from '../utils/date.ts';  // What: ISO Day Function. Why: Period keys are local-calendar YYYY-MM-DD strings. How: This formats a Date as that key.
@@ -285,7 +286,7 @@ const resCadFun = ( picCadObj : CadFieTyp | null | undefined ) : CadNamTyp => pi
 function enfWeeFun ( picCadObj : CadFieTyp | null | undefined ) : number[] {
 
 
-	const dowSetArr = picCadObj && Array.isArray( picCadObj.daysOfWeek ) ? picCadObj.daysOfWeek : [ 0, 1, 2, 3, 4, 5, 6 ]; // What: Day-Of-Week Set Array. Why: A missing or malformed daysOfWeek must still fall back to every day allowed. How: This keeps picCadObj's own daysOfWeek only when it's a real array, defaulting to all 7 days otherwise.
+	const dowSetArr = picCadObj && Array.isArray( picCadObj.daysOfWeek ) ? picCadObj.daysOfWeek : [ ...DAY_IND_ARR ]; // What: Day-Of-Week Set Array. Why: A missing or malformed daysOfWeek must still fall back to every day allowed. How: This keeps picCadObj's own daysOfWeek only when it's a real array, defaulting to all 7 days otherwise.
 
 
 

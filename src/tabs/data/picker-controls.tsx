@@ -14,6 +14,7 @@ import { CAD_OPT_ARR  } from '../../ui/cadence-control.tsx'; // What: Cadence Op
 import { ColDisCom    } from '../../ui/collapse.tsx';        // What: Collapse Disclosure Component. Why: PicConCom's own sub-sections open and close with the collapse-height animation. How: This wraps each of those bodies, driven by the matching open boolean.
 import { DAY_ABB_ARR  } from '../../utils/date.ts';          // What: Day Abbreviation Array. Why: The Days summary lists the chosen weekdays in short form. How: This is indexed by each daysOfWeek entry.
 import { DAY_FUL_ARR  } from '../../utils/date.ts';          // What: Day Full Array. Why: The weekday selects and the cadence summary name a weekday in full. How: This is mapped to one option per weekday and indexed by a weekday number.
+import { DAY_IND_ARR  } from '../../utils/date.ts';          // What: Day Index Array. Why: The weekday chips show every weekday chosen for a picker with none saved. How: This holds every weekday number from 0 to 6, copied where it's stored.
 import { dimCouFun    } from '../../utils/date.ts';          // What: Days-In-Month Count Function. Why: The yearly day select needs the length of its anchor month, counting February as 29 days. How: This is called with a year and 1-based month.
 import { DomSelCom    } from '../../ui/date-selects.tsx';    // What: Day-Of-Month Select Component. Why: The monthly and yearly date anchors offer the shared day-of-month select. How: This is rendered once in each, with this editor's select class and its own day labels.
 import { DowSelCom    } from '../../ui/date-selects.tsx';    // What: Day-Of-Week Select Component. Why: The weekly anchor day and the nth-weekday rules offer the shared weekday select. How: This is rendered once for the weekly anchor, with this editor's select class.
@@ -1530,7 +1531,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 								locDayNum={ draPicObj.cadence === 'weekly' ? ( draPicObj.anchorDow ?? 0 ) : null } // What: Locked Day Number. Why: Only a weekly cadence pins its anchor weekday on. How: This passes anchorDow for a weekly cadence, otherwise null.
 								locTipStr={ draPicObj.cadence === 'weekly' ? CAD_NAM_OBJ.locTipFun( draPicObj.anchorDow ?? 0 ) : '' } // What: Locked Day Tip String. Why: The pinned anchor weekday explains why it can't be turned off. How: This passes CAD_NAM_OBJ.locTipFun's text for a weekly cadence, otherwise an empty string.
 								sizValStr='sm'
-								value={ draPicObj.daysOfWeek || [ 0, 1, 2, 3, 4, 5, 6 ] } // What: Chosen Days Value. Why: A picker with no saved daysOfWeek runs on every day. How: This passes daysOfWeek, or all seven weekday numbers when it's unset.
+								value={ draPicObj.daysOfWeek || [ ...DAY_IND_ARR ] } // What: Chosen Days Value. Why: A picker with no saved daysOfWeek runs on every day. How: This passes daysOfWeek, or all seven weekday numbers when it's unset.
 
 								onChange={ ( dayValArr ) => patPicFun( { daysOfWeek : dayValArr } ) }
 							/>{ /* What: Weekday Chip Component. Why: This is the actual multi-select for which weekdays this picker runs on. How: This locks the anchor weekday when draPicObj.cadence is 'weekly', otherwise every day is freely toggleable. */ }

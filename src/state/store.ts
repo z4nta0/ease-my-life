@@ -12,6 +12,7 @@ import { CAD_NAM_OBJ } from '../core/cadence.ts';        // What: Cadence Namesp
 import { cdlAplFun   } from './pending-mutations.ts';    // What: Conditional-Log Apply Function. Why: A day-off card's completion is recorded in the conditional log. How: This is called by the actions that check off or skip a Today entry.
 import { CON_NAM_OBJ } from '../core/conditionals.ts';   // What: Conditionals Namespace Object. Why: Day-off gate resolution logic and the default odds live here, not in this file. How: This is called (resDayFun) from resConFun below, and read for DEF_ODD_NUM in the conditional builders.
 import { cotAplFun   } from './pending-mutations.ts';    // What: Conditional-Toggle Apply Function. Why: Checking off a day-off card advances or reverts its conditional. How: This is called by the actions that check off or skip a Today entry.
+import { DAY_IND_ARR } from '../utils/date.ts';          // What: Day Index Array. Why: A new picker with no weekday selection runs on every day. How: This holds every weekday number from 0 to 6, copied where it's stored.
 import { enpAplFun   } from './pending-mutations.ts';    // What: Entry-Pending Apply Function. Why: A pick's staged consequences land only when its entry is marked done. How: This is called when an entry is checked off.
 import { enpRevFun   } from './pending-mutations.ts';    // What: Entry-Pending Revert Function. Why: Unchecking a done entry must restore exactly what completing it changed. How: This is called when an entry is unchecked.
 import { HOL_NAM_OBJ } from '../core/holidays.ts';       // What: Holidays Namespace Object. Why: The holiday-editing actions need a holidays state even on an old save without one. How: This is called (resStaFun) from the holiday actions below.
@@ -218,7 +219,7 @@ function cadSchFun ( picArgObj : PicForTyp ) : ReturnType< typeof CAD_NAM_OBJ.no
 
 			...norCadObj, // What: Normalized Cadence Spread. Why: enfWeeFun needs the picker's own resolved cadence and anchor to force a weekly picker's anchor day into its days. How: This spreads norCadObj before the daysOfWeek override below.
 
-			daysOfWeek : Array.isArray( picArgObj.daysOfWeek ) && picArgObj.daysOfWeek.length ? picArgObj.daysOfWeek : [ 0, 1, 2, 3, 4, 5, 6 ] // What: Days Of Week. Why: An empty or missing selection must mean every day, never no day. How: This uses picArgObj.daysOfWeek when it's a non-empty array, else all 7 days.
+			daysOfWeek : Array.isArray( picArgObj.daysOfWeek ) && picArgObj.daysOfWeek.length ? picArgObj.daysOfWeek : [ ...DAY_IND_ARR ] // What: Days Of Week. Why: An empty or missing selection must mean every day, never no day. How: This uses picArgObj.daysOfWeek when it's a non-empty array, else all 7 days.
 
 
 		}),

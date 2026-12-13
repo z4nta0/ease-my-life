@@ -4,6 +4,7 @@
 // #region Imports
 
 import { CAD_NAM_OBJ } from '../core/cadence.ts';  // What: Cadence Namespace Object. Why: A picker's own saved cadence must be normalized to the current shape. How: This is called from migStaFun for its cadence helpers, such as norCadFun.
+import { DAY_IND_ARR } from '../utils/date.ts';    // What: Day Index Array. Why: The days-of-week backfill gives a picker with none every weekday. How: This holds every weekday number from 0 to 6, copied where it's stored.
 import { HOL_NAM_OBJ } from '../core/holidays.ts'; // What: Holidays Namespace Object. Why: A save with no holiday list gets the canonical empty holidays shape. How: This is called (defStaFun) from migStaFun.
 import { newIdeFun   } from './ids.ts';            // What: New Identifier Function. Why: An entry saved without an eid needs a unique one. How: This is called once per entry that needs one.
 import { norGroFun   } from '../core/pickers.ts';  // What: Normalize Group Function. Why: Every saved picker's group label is Title Cased on load. How: This is called from migStaFun without an existing-group list.
@@ -764,7 +765,7 @@ function migStaFun ( curStaObj : RawSavTyp ) : StaAppTyp {
 			const nexPicObj = { ...curPicObj }; // What: Next Picker Object. Why: Every backfill below patches a copy, never curPicObj itself. How: This starts as a shallow copy of curPicObj.
 
 
-			if ( !Array.isArray( nexPicObj.daysOfWeek ) ) nexPicObj.daysOfWeek = [ 0, 1, 2, 3, 4, 5, 6 ]; // What: Days-Of-Week Backfill. Why: A picker with no schedule override at all still needs an explicit "every day" default. How: This backfills daysOfWeek to every weekday when it isn't already an array.
+			if ( !Array.isArray( nexPicObj.daysOfWeek ) ) nexPicObj.daysOfWeek = [ ...DAY_IND_ARR ]; // What: Days-Of-Week Backfill. Why: A picker with no schedule override at all still needs an explicit "every day" default. How: This backfills daysOfWeek to every weekday when it isn't already an array.
 
 
 

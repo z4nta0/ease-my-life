@@ -14,6 +14,7 @@ import { CadConCom    } from '../../ui/cadence-control.tsx';      // What: Caden
 import { CodConCom    } from '../../ui/conditional-controls.tsx'; // What: Conditional Control Component. Why: Attaching a brand-new inline conditional needs the same editor the Data tab uses. How: This is rendered inside PicForCom's conditional-attach block, wired to the local conDraObj state.
 import { ColDisCom    } from '../../ui/collapse.tsx';             // What: Collapse Disclosure Component. Why: Several optional sections need an animated expand/collapse instead of an abrupt show/hide. How: This wraps each optional section, such as the add-group input, gated on its own open condition.
 import { conDraFun    } from '../../ui/conditional-controls.tsx'; // What: Conditional Draft Function. Why: Starting a new inline conditional needs a sensible starting draft shape. How: This builds the initial draft at mount and again whenever the user opens the "Add New Conditional" pill, seeded from the picker's own name.
+import { DAY_IND_ARR  } from '../../utils/date.ts';               // What: Day Index Array. Why: The schedule starts, and its "All" chip resets, to every weekday. How: This holds every weekday number from 0 to 6, copied where it's stored.
 import { durMilFun    } from '../../utils/rhythm.ts';             // What: Duration Millisecond Function. Why: Timers that wait on a CSS animation must end with it. How: This returns a duration step's length in milliseconds, matching the stylesheet's own --dur-* tokens.
 import { EdiDelCom    } from './pool-row-parts.tsx';              // What: Edit Delete Component. Why: A pool row's edit and delete buttons are the same markup in the picker view and in the create form. How: This renders the row's edit button and its delete control, passed this module's classes.
 import { emlTouObj    } from '../../state/tour-bus.ts';           // What: Ease-My-Life Tour Object. Why: A new draft item's tour prefill needs the shared tour bus's current value synchronously, not through React state. How: This is read via emlTouObj.get() when staging a new draft item's tour prefill.
@@ -306,7 +307,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 	// #region Schedule Options
 
-	const [ runDowArr, setRunDowArr ] = React.useState( ( iniForObj && iniForObj.daysOfWeek ) || [ 0, 1, 2, 3, 4, 5, 6 ] ); // What: Run Day-Of-Week Array And Setter. Why: When included, an optional schedule of which weekdays the picker may run on. How: This defaults to every day, unless a prefill (e.g. a picker mini-tour's sample data) specifies otherwise.
+	const [ runDowArr, setRunDowArr ] = React.useState( ( iniForObj && iniForObj.daysOfWeek ) || [ ...DAY_IND_ARR ] );      // What: Run Day-Of-Week Array And Setter. Why: When included, an optional schedule of which weekdays the picker may run on. How: This defaults to every day, unless a prefill (e.g. a picker mini-tour's sample data) specifies otherwise.
 	const [ skiHolBoo, setSkiHolBoo ] = React.useState( ( iniForObj && iniForObj.skipHolidays ) || false );                 // What: Skip Holidays Boolean And Setter. Why: Whether this picker sits out major U.S. holidays. How: This starts from a prefilled value, or false.
 	const [ avoDupBoo, setAvoDupBoo ] = React.useState( ( iniForObj && iniForObj.avoidDuplicates ) || false );              // What: Avoid Duplicates Boolean And Setter. Why: Excludes an item from this picker's own pool for the day if its name (case-insensitive) is already present elsewhere on today's list, for pickers that intentionally share items with another picker and don't want the same one to surface twice. How: This defaults off, since most pickers don't share a pool with anything else, so this should stay opt-in.
 	const [ cadCurObj, setCadCurObj ] = React.useState( () => CAD_NAM_OBJ.norCadFun( iniForObj || {} ) );                   // What: Cadence Current Object And Setter. Why: How often this picker surfaces, plus its anchor. How: This defaults to daily, unless editing an existing picker (which prefills its current cadence): CAD_NAM_OBJ.norCadFun picks up whichever cadence fields iniForObj carries and falls back to daily defaults for the rest.
@@ -1598,7 +1599,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 													type='button'
 
-													onClick={ () => setRunDowArr( witLocFun( [ 0, 1, 2, 3, 4, 5, 6 ] ) ) }
+													onClick={ () => setRunDowArr( witLocFun( [ ...DAY_IND_ARR ] ) ) }
 												>Every day</button>{ /* What: Day Preset Button Element. Why: This is the fastest way to select every day at once. How: This calls witLocFun with the full week, keeping any locked anchor day intact. */ }
 
 												<button
