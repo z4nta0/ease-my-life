@@ -16,6 +16,7 @@ import { durMilFun    } from '../../utils/rhythm.ts';               // What: Dur
 import { EdiFooCom    } from '../../ui/editor-footer.tsx';          // What: Editor Footer Component. Why: A saved reminder's inline editor ends with the shared "Delete"/"Cancel"/"Save" row. How: This is rendered at the bottom of InlEdiCom.
 import { emlTouObj    } from '../../state/tour-bus.ts';             // What: Ease-My-Life Tour Object. Why: A reminder mini-tour publishes prefill data and reads the live draft's own repeat kind through this shared bus. How: This is read via .get() in staAddFun and written to via .set() below.
 import { firTarFun    } from '../../ui/focus-handoff.ts';           // What: First Target Function. Why: Focus after a card leaves goes to the first usable control among several choices. How: This is called with the next card's check button, the previous card's, and the add button.
+import { froActFun    } from './actions-strip.ts';                  // What: From Actions Function. Why: A click inside the card's actions strip is left to its own buttons. How: This reports whether a click landed in that strip, so the row click handler can return early.
 import { GroHeaCom    } from './group-header.tsx';                  // What: Group Header Component. Why: The Reminders block opens with the same header every group does. How: This renders the header with a fixed name and an add button of its own.
 import { IcoSvgCom    } from '../../ui/icon.tsx';                   // What: Icon SVG Component. Why: The reminder cards' and header's icon buttons need recognizable glyphs. How: This is rendered throughout RemCarCom and RemSecCom.
 import { InfTipCom    } from '../../ui/info-tip.tsx';               // What: Info Tip Component. Why: A disabled add control still needs to explain why it can't be clicked while a mini-tour checklist is in progress. How: This stands in for the add button in RemSecCom, wrapping its plus icon, while a tutorial is in progress.
@@ -271,7 +272,7 @@ function RemCarCom ( { actStoObj, cheDatObj, cheRefFun, draNamStr, ediRefFun, ex
 	const onRowCliFun = ( cliEveObj : React.MouseEvent ) => { // What: On Row Click Function. Why: Clicking anywhere on the row (other than its own actions area or the open name input) should toggle done. How: This checks both exclusion zones first, then calls onTogTasFun.
 
 
-		if ( ( cliEveObj.target as Element ).closest( '[data-element-name-hook~="carActDiv"]' ) ) return; // What: Actions Area Guard. Why: The skip/edit buttons have their own click handling and must not also toggle done. How: This bails out when the click landed inside the actions area. // What: Type Assertion Note. Why: An event's target is typed as a plain EventTarget. How: It's read as an element here, since a click on a card always lands on one.
+		if ( froActFun( cliEveObj ) ) return; // What: Actions Area Guard. Why: The skip/edit buttons have their own click handling and must not also toggle done. How: This bails out when froActFun reports the click landed inside the actions area.
 
 
 

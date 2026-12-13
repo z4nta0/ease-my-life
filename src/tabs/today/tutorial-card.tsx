@@ -7,6 +7,7 @@ import cssModObj from './tutorial-card.module.css'; // What: CSS Module Object. 
 import React     from 'react';                      // What: React. Why: TutCarCom is built directly on React's own APIs. How: This is used directly (React.Fragment, React.ReactNode) instead of importing individual named hooks.
 
 
+import { froActFun    } from './actions-strip.ts';         // What: From Actions Function. Why: A click inside the card's actions strip is left to its own buttons. How: This reports whether a click landed in that strip, so the row click handler can return early.
 import { IcoSvgCom    } from '../../ui/icon.tsx';          // What: Icon SVG Component. Why: The card's buttons show small glyphs, such as Play's. How: This is rendered inside those buttons.
 import { InfTipCom    } from '../../ui/info-tip.tsx';      // What: Info Tip Component. Why: A blocked tutorial's Play button needs to explain why it is disabled. How: This wraps that button with the blocked reason as its tip.
 import { undTarFun    } from '../../ui/focus-handoff.ts';  // What: Undo Target Function. Why: A cancelled tutorial card's own Cancel button unmounts, and focus must land on what takes its place. How: This is passed to the focus request when Cancel is pressed.
@@ -98,7 +99,7 @@ function TutCarCom ( { bloReaStr, cheExiBoo, claObj = cssModObj, extClaStr, hooS
 	const onRowCliFun = ( cliEveObj : React.MouseEvent ) => { // What: On Row Click Function. Why: A click on the card itself, outside its own buttons, should start or un-resolve this tutorial, unless it is currently blocked. How: This checks the actions-area exclusion and the blocked guard first, then dispatches to onUncFun or onPlaFun based on tutDonBoo.
 
 
-		if ( ( cliEveObj.target as Element ).closest( '[data-element-name-hook~="carActDiv"]' ) ) return; // What: Actions Area Guard. Why: A click on the card's own action buttons is handled by those buttons, not the row. How: This bails out when the click landed inside carActDiv. // What: Type Assertion Note. Why: An event's target is typed as a plain EventTarget. How: It's read as an element here, since the target of a click on this card is the card or an element inside it.
+		if ( froActFun( cliEveObj ) ) return; // What: Actions Area Guard. Why: A click on the card's own action buttons is handled by those buttons, not the row. How: This bails out when froActFun reports the click landed inside carActDiv.
 
 
 
