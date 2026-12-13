@@ -143,38 +143,6 @@ const curIsoFun = () : string => isoDayFun( new Date() ); // What: Current ISO F
 
 // #region Date Math
 
-// #region eveNthFun
-
-/**
- * eveNthFun = Every Nth Function
- *
- * @summary
- * Whether a unit count since a task's anchor lands on its "every N"
- * cadence. An interval of 1 or less always qualifies, so no anchor is
- * needed for the plain every-unit case, while a negative count (a date
- * before the anchor) never qualifies once N is greater than 1.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param nthValNum - Nth Value Number: {@link intCouNum}
- * @param uniCouNum - Unit Count Number: Whole weeks, months, or years since
- *                    the anchor.
- *
- * @returns Whether this unit is one of the every-Nth units.
- *
- * @example
- * ```ts
- * eveNthFun(nthValNum, uniCouNum) // => true or false
- * ```
- *
-*/
-
-const eveNthFun = ( nthValNum : number, uniCouNum : number ) : boolean => nthValNum <= 1 || ( uniCouNum >= 0 && uniCouNum % nthValNum === 0 ); // What: Every Nth Function. Why: Weekly/monthly/annual all share this same "every N units" check; nthValNum defaults effectively to 1 (no anchor needed, every unit always qualifies, same as before this feature existed) and only actually consults the anchor once N is greater than 1. How: This returns true outright for nthValNum of 1 or less, otherwise checks that uniCouNum is non-negative and evenly divisible by nthValNum.
-
-// #endregion eveNthFun
-
-
-
 const difDayFun = ( ancIsoStr : string, cheDatObj : Date ) => { // What: Difference Day Function. Why: Weekly and interval due-ness both count whole days since a task's own anchor. How: This subtracts the parsed anchor from cheDatObj's own midnight and rounds to whole days.
 
 
@@ -205,6 +173,38 @@ const difMonFun = ( ancIsoStr : string, cheDatObj : Date ) => { // What: Differe
 
 
 const difYeaFun = ( ancIsoStr : string, cheDatObj : Date ) => cheDatObj.getFullYear() - isoMidFun( ancIsoStr ).getFullYear(); // What: Difference Year Function. Why: An annual due-ness check only cares how many calendar years separate cheDatObj from the anchor. How: This parses ancIsoStr via isoMidFun and subtracts its own year from cheDatObj's own year.
+
+
+
+// #region eveNthFun
+
+/**
+ * eveNthFun = Every Nth Function
+ *
+ * @summary
+ * Whether a unit count since a task's anchor lands on its "every N"
+ * cadence. An interval of 1 or less always qualifies, so no anchor is
+ * needed for the plain every-unit case, while a negative count (a date
+ * before the anchor) never qualifies once N is greater than 1.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param nthValNum - Nth Value Number: {@link intCouNum}
+ * @param uniCouNum - Unit Count Number: Whole weeks, months, or years since
+ *                    the anchor.
+ *
+ * @returns Whether this unit is one of the every-Nth units.
+ *
+ * @example
+ * ```ts
+ * eveNthFun(nthValNum, uniCouNum) // => true or false
+ * ```
+ *
+*/
+
+const eveNthFun = ( nthValNum : number, uniCouNum : number ) : boolean => nthValNum <= 1 || ( uniCouNum >= 0 && uniCouNum % nthValNum === 0 ); // What: Every Nth Function. Why: Weekly/monthly/annual all share this same "every N units" check; nthValNum defaults effectively to 1 (no anchor needed, every unit always qualifies, same as before this feature existed) and only actually consults the anchor once N is greater than 1. How: This returns true outright for nthValNum of 1 or less, otherwise checks that uniCouNum is non-negative and evenly divisible by nthValNum.
+
+// #endregion eveNthFun
 
 // #endregion Date Math
 
