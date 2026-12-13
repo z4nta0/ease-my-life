@@ -7,18 +7,18 @@ import cssModObj from './tour-runner.module.css'; // What: CSS Module Object. Wh
 import React     from 'react';                    // What: React. Why: This is the UI library GuiTouCom and its supporting helpers are built on. How: This is used directly (React.useState, for one) throughout, instead of importing individual named hooks.
 
 
-import { createPortal } from 'react-dom';            // What: Create Portal. Why: The dim layer, spotlight, and coach card must render into <body> so they clamp to the viewport instead of being clipped by an ancestor's own overflow. How: This is called with GuiTouCom's own JSX and document.body inside the porBodFun helper below.
-import { emlTouObj    } from '../state/tour-bus.ts'; // What: Ease-My-Life Tour Object. Why: This publishes the running tour's phase, step, and layout fields so other tabs can react without a context provider. How: This is written to via .set() at several points below and never read synchronously here.
-import { finTarFun    } from '../help/geometry.ts';  // What: Find Targets Function. Why: A step's selector list resolves to its visible targets the same way help mode's items do. How: This is called with the step's own selector list, trying each alternative in turn.
-import { InfTipCom    } from '../ui/info-tip.tsx';   // What: Info Tip Component. Why: A cirBoo step's disabled "Next" button needs a hover/tap hint explaining why it can't be clicked yet. How: This wraps that disabled button in the render output below.
-import { rhyPixFun    } from '../utils/rhythm.ts';   // What: Rhythm Pixel Function. Why: Pixel layout math here needs the same step sizes the stylesheet uses. How: This returns a vertical rhythm step in pixels at the current root font size.
-import { scrBehFun    } from '../utils/motion.ts';   // What: Scroll Behavior Function. Why: Script-driven scrolls here should jump instead of glide for a user who prefers reduced motion. How: This is called for each scroll's behavior.
-import { uniRecFun    } from '../help/geometry.ts';  // What: Union Rect Function. Why: A step's highlight and coach placement are measured against the one box enclosing every target, each clipped against its scrollable rows first. How: This is called with the step's matched elements.
-import { useEmlTouFun } from '../state/tour-bus.ts'; // What: Use Ease-My-Life Tour Function. Why: GuiTouCom needs to know whether a drag gesture is in progress elsewhere in the app, so it can hide its own coach card during one. How: This is called once to subscribe to the shared tour bus and read its own draActBoo field.
+import { createPortal } from 'react-dom';             // What: Create Portal. Why: The dim layer, spotlight, and coach card must render into <body> so they clamp to the viewport instead of being clipped by an ancestor's own overflow. How: This is called with GuiTouCom's own JSX and document.body inside the porBodFun helper below.
+import { emlTouObj    } from '../state/tour-bus.ts';  // What: Ease-My-Life Tour Object. Why: This publishes the running tour's phase, step, and layout fields so other tabs can react without a context provider. How: This is written to via .set() at several points below and never read synchronously here.
+import { finTarFun    } from '../ui/target-rects.ts'; // What: Find Targets Function. Why: A step's selector list resolves to its visible targets the same way help mode's items do. How: This is called with the step's own selector list, trying each alternative in turn.
+import { InfTipCom    } from '../ui/info-tip.tsx';    // What: Info Tip Component. Why: A cirBoo step's disabled "Next" button needs a hover/tap hint explaining why it can't be clicked yet. How: This wraps that disabled button in the render output below.
+import { rhyPixFun    } from '../utils/rhythm.ts';    // What: Rhythm Pixel Function. Why: Pixel layout math here needs the same step sizes the stylesheet uses. How: This returns a vertical rhythm step in pixels at the current root font size.
+import { scrBehFun    } from '../utils/motion.ts';    // What: Scroll Behavior Function. Why: Script-driven scrolls here should jump instead of glide for a user who prefers reduced motion. How: This is called for each scroll's behavior.
+import { uniRecFun    } from '../ui/target-rects.ts'; // What: Union Rect Function. Why: A step's highlight and coach placement are measured against the one box enclosing every target, each clipped against its scrollable rows first. How: This is called with the step's matched elements.
+import { useEmlTouFun } from '../state/tour-bus.ts';  // What: Use Ease-My-Life Tour Function. Why: GuiTouCom needs to know whether a drag gesture is in progress elsewhere in the app, so it can hide its own coach card during one. How: This is called once to subscribe to the shared tour bus and read its own draActBoo field.
 
 
-import type { ActStoTyp } from '../state/store.ts';   // What: Action Store Type. Why: The tour records its progress through the store's actions. How: This types GtcProTyp's actStoObj.
-import type { BoxRecTyp } from '../help/geometry.ts'; // What: Box Rect Type. Why: The tour measures, clips, and places rects by their edges and size. How: This types the rect the clamp helpers take.
+import type { ActStoTyp } from '../state/store.ts';     // What: Action Store Type. Why: The tour records its progress through the store's actions. How: This types GtcProTyp's actStoObj.
+import type { BoxRecTyp } from '../ui/target-rects.ts'; // What: Box Rect Type. Why: The tour measures, clips, and places rects by their edges and size. How: This types the rect the clamp helpers take.
 
 // #endregion Imports
 
