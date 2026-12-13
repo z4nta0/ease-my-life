@@ -510,6 +510,56 @@ function madConFun ( newConObj : Partial< ConRcdTyp > | null | undefined ) : Con
 
 
 
+// #region patMapFun
+
+/**
+ * patMapFun = Patch Map Function
+ *
+ * @summary
+ * Copies one onboarding status map (the checklist or the App Features map)
+ * and either sets or removes a single item's entry in the copy. A truthy
+ * patValObj resolves the item; a null one removes its entry, which puts the
+ * item back to pending. The map it was given is never changed.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curMapObj - Current Map Object: The status map to copy, or an
+ *                    undefined one for a state with no map yet.
+ * @param iteIdeStr - Item Identifier String: The item whose entry is set or
+ *                    removed.
+ * @param patValObj - Patch Value Object: The status to write, or null to
+ *                    remove the entry.
+ *
+ * @returns The patched copy of the map.
+ *
+ * @example
+ * ```ts
+ * patMapFun(curMapObj, iteIdeStr, patValObj) // => { [iteIdeStr] : patValObj }
+ * ```
+ *
+*/
+
+const patMapFun = ( curMapObj : Record< string, { status : CheStaTyp } > | undefined, iteIdeStr : string, patValObj : { status : CheStaTyp } | null ) : Record< string, { status : CheStaTyp } > => { // What: Patch Map Function. Why: Resolving or un-resolving a checklist or feature item patches a copy of its map the same way. How: This copies curMapObj, then writes or deletes iteIdeStr's entry in the copy.
+
+
+	const patMapObj = { ...( curMapObj || {} ) }; // What: Patch Map Object. Why: The set or delete below must change a copy, never curMapObj itself. How: This shallow-copies curMapObj, defaulting to {}.
+
+
+	if ( patValObj ) patMapObj[ iteIdeStr ] = patValObj; // What: Resolve Branch. Why: A truthy patValObj resolves the item, giving it a real value. How: This writes patValObj onto patMapObj[iteIdeStr].
+
+	else delete patMapObj[ iteIdeStr ]; // What: Unresolve Branch. Why: A falsy patValObj (null/undefined) unchecks the item back to pending. How: This deletes patMapObj[iteIdeStr] entirely.
+
+
+
+	return patMapObj; // What: Patch Map Return. Why: The caller needs the patched copy. How: This returns patMapObj, built above.
+
+
+};
+
+// #endregion patMapFun
+
+
+
 // #region stkSynFun
 
 /**
@@ -663,56 +713,6 @@ function nexStaFun ( curStaObj : StaAppTyp, nexEntArr : TodEntTyp[], chaStaObj :
 }
 
 // #endregion nexStaFun
-
-
-
-// #region patMapFun
-
-/**
- * patMapFun = Patch Map Function
- *
- * @summary
- * Copies one onboarding status map (the checklist or the App Features map)
- * and either sets or removes a single item's entry in the copy. A truthy
- * patValObj resolves the item; a null one removes its entry, which puts the
- * item back to pending. The map it was given is never changed.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param curMapObj - Current Map Object: The status map to copy, or an
- *                    undefined one for a state with no map yet.
- * @param iteIdeStr - Item Identifier String: The item whose entry is set or
- *                    removed.
- * @param patValObj - Patch Value Object: The status to write, or null to
- *                    remove the entry.
- *
- * @returns The patched copy of the map.
- *
- * @example
- * ```ts
- * patMapFun(curMapObj, iteIdeStr, patValObj) // => { [iteIdeStr] : patValObj }
- * ```
- *
-*/
-
-const patMapFun = ( curMapObj : Record< string, { status : CheStaTyp } > | undefined, iteIdeStr : string, patValObj : { status : CheStaTyp } | null ) : Record< string, { status : CheStaTyp } > => { // What: Patch Map Function. Why: Resolving or un-resolving a checklist or feature item patches a copy of its map the same way. How: This copies curMapObj, then writes or deletes iteIdeStr's entry in the copy.
-
-
-	const patMapObj = { ...( curMapObj || {} ) }; // What: Patch Map Object. Why: The set or delete below must change a copy, never curMapObj itself. How: This shallow-copies curMapObj, defaulting to {}.
-
-
-	if ( patValObj ) patMapObj[ iteIdeStr ] = patValObj; // What: Resolve Branch. Why: A truthy patValObj resolves the item, giving it a real value. How: This writes patValObj onto patMapObj[iteIdeStr].
-
-	else delete patMapObj[ iteIdeStr ]; // What: Unresolve Branch. Why: A falsy patValObj (null/undefined) unchecks the item back to pending. How: This deletes patMapObj[iteIdeStr] entirely.
-
-
-
-	return patMapObj; // What: Patch Map Return. Why: The caller needs the patched copy. How: This returns patMapObj, built above.
-
-
-};
-
-// #endregion patMapFun
 
 
 
