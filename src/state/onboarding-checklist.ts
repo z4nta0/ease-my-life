@@ -5,6 +5,7 @@
 
 import { ONB_SPI_ARR } from './onboarding-seed-data.ts'; // What: Onboarding Sample-Picker-Identifiers Array. Why: This module needs every seeded sample picker's own ID to list its own checklist entries below and to tell a real, user-created picker apart from a sample one. How: This is read directly by the checklist helpers below, such as tutProFun, and spread into CHE_IDE_ARR.
 import { ONB_STI_ARR } from './onboarding-seed-data.ts'; // What: Onboarding Sample-Task-Identifiers Array. Why: This module needs every seeded sample task's own ID to list its own checklist entries below. How: This is spread into CHE_IDE_ARR below and read by tutProFun.
+import { TAB_LAB_OBJ } from '../constants.ts';           // What: Tab Label Object. Why: The page tour launcher labels are the tab bar's own words. How: This is read by tab ID in ONB_EPT_ARR's rows.
 
 
 import type { CheStaTyp } from '../core/data-model.ts'; // What: Checklist Status Type. Why: Every checklist entry records how its item was resolved. How: This types entLooFun's returned entry.
@@ -72,7 +73,8 @@ import type { StaAppTyp } from '../core/data-model.ts'; // What: State App Type.
  *   prefixed suffix.
  *
  * - `labStr` (String): Label String, the page name shown on the tour's
- *   Today launcher card (see tab-today.tsx's PagTouCom).
+ *   Today launcher card (see tab-today.tsx's PagTouCom), read from the shared
+ *   tab table by the page's ID.
  *
  * - `pagStr` (String): Page String, matching the `data-tab-button-key` value
  *   on that page's own nav button (see app.tsx's TabBarCom), which the tour's
@@ -88,11 +90,11 @@ import type { StaAppTyp } from '../core/data-model.ts'; // What: State App Type.
 const ONB_EPT_ARR = [ // What: Onboarding Explore-Page-Tours Array. Why: This is the ordered manifest of every "Explore the page" tour. How: This is mapped into CHE_IDE_ARR below.
 
 
-	{ ideStr : 'explore_today',    labStr : 'Today',    pagStr : 'today',    timStr : '1 min'   }, // What: Today Page Tour Row. Why: This is the Today page tour's manifest entry. How: This lists its ID, launcher label, nav button key, and time estimate.
-	{ ideStr : 'explore_pickers',  labStr : 'Pickers',  pagStr : 'picker',   timStr : '1.5 min' }, // What: Pickers Page Tour Row. Why: This is the Pickers page tour's manifest entry. How: This lists its ID, launcher label, nav button key, and time estimate.
-	{ ideStr : 'explore_stats',    labStr : 'Stats',    pagStr : 'stats',    timStr : '1 min'   }, // What: Stats Page Tour Row. Why: This is the Stats page tour's manifest entry. How: This lists its ID, launcher label, nav button key, and time estimate.
-	{ ideStr : 'explore_data',     labStr : 'Data',     pagStr : 'data',     timStr : '< 1 min' }, // What: Data Page Tour Row. Why: This is the Data page tour's manifest entry. How: This lists its ID, launcher label, nav button key, and time estimate.
-	{ ideStr : 'explore_settings', labStr : 'Settings', pagStr : 'settings', timStr : '1 min'   }  // What: Settings Page Tour Row. Why: This is the Settings page tour's manifest entry. How: This lists its ID, launcher label, nav button key, and time estimate.
+	{ ideStr : 'explore_today',    labStr : TAB_LAB_OBJ.today,    pagStr : 'today',    timStr : '1 min'   }, // What: Today Page Tour Row. Why: This is the Today page tour's manifest entry. How: This lists its ID, launcher label, nav button key, and time estimate.
+	{ ideStr : 'explore_pickers',  labStr : TAB_LAB_OBJ.picker,   pagStr : 'picker',   timStr : '1.5 min' }, // What: Pickers Page Tour Row. Why: This is the Pickers page tour's manifest entry. How: This lists its ID, launcher label, nav button key, and time estimate.
+	{ ideStr : 'explore_stats',    labStr : TAB_LAB_OBJ.stats,    pagStr : 'stats',    timStr : '1 min'   }, // What: Stats Page Tour Row. Why: This is the Stats page tour's manifest entry. How: This lists its ID, launcher label, nav button key, and time estimate.
+	{ ideStr : 'explore_data',     labStr : TAB_LAB_OBJ.data,     pagStr : 'data',     timStr : '< 1 min' }, // What: Data Page Tour Row. Why: This is the Data page tour's manifest entry. How: This lists its ID, launcher label, nav button key, and time estimate.
+	{ ideStr : 'explore_settings', labStr : TAB_LAB_OBJ.settings, pagStr : 'settings', timStr : '1 min'   }  // What: Settings Page Tour Row. Why: This is the Settings page tour's manifest entry. How: This lists its ID, launcher label, nav button key, and time estimate.
 
 
 ];

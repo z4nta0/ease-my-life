@@ -236,37 +236,6 @@ const ITE_HEA_STR = '[data-element-name-hook~="datLisDiv"] > [data-element-name-
 
 
 
-// #region PAG_LAB_OBJ
-
-/**
- * PAG_LAB_OBJ = Page Label Object
- *
- * @summary
- * Display label per `pagStr` ID, the same 5 tabs as app.tsx's own TAB_OBJ_ARR,
- * which isn't exported, so this stays self-contained rather than reaching into
- * that file for it. It supplies the launcher card's own meta text naming the
- * page each feature's icon/nav-click step belongs to.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
-*/
-
-const PAG_LAB_OBJ : Record< string, string > = { // What: Page Label Object. Why: app-feature-card.tsx's own AppFeaCom reads this by a feature's own page ID for its meta text. How: This is looked up by an APP_FEA_ARR entry's own pagStr wherever the real tab's display name is needed.
-
-
-	data     : 'Data',     // What: Data Label. Why: This names the Data tab for any feature whose own page is 'data'. How: This is read back as PAG_LAB_OBJ.data.
-	picker   : 'Pickers',  // What: Pickers Label. Why: This names the Pickers tab for any feature whose own page is 'picker'. How: This is read back as PAG_LAB_OBJ.picker.
-	settings : 'Settings', // What: Settings Label. Why: This names the Settings tab for any feature whose own page is 'settings'. How: This is read back as PAG_LAB_OBJ.settings.
-	stats    : 'Stats',    // What: Stats Label. Why: This names the Stats tab for any feature whose own page is 'stats'. How: This is read back as PAG_LAB_OBJ.stats.
-	today    : 'Today'     // What: Today Label. Why: This names the Today tab for any feature whose own page is 'today'. How: This is read back as PAG_LAB_OBJ.today.
-
-
-};
-
-// #endregion PAG_LAB_OBJ
-
-
-
 // #region TIP_STE_OBJ
 
 /**
@@ -1302,7 +1271,7 @@ function FeaTouCom ( { actIdeStr, actStoObj, feaIdeStr, onCloTouFun, selTabFun, 
 
 // #region Exports
 
-export { APP_FEA_ARR, bloReaFun, FeaTipCom, FeaTouCom, PAG_LAB_OBJ }; // What: Named Exports. Why: The catalog, page labels, blocked-reason check, and the two tour components are this file's public surface. How: This exports all 5 bindings by name in one statement; every other binding in this file is internal-only.
+export { APP_FEA_ARR, bloReaFun, FeaTipCom, FeaTouCom }; // What: Named Exports. Why: The catalog, blocked-reason check, and the two tour components are this file's public surface. How: This exports all 4 bindings by name in one statement; every other binding in this file is internal-only.
 
 // #endregion Exports
 

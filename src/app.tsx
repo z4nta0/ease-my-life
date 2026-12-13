@@ -18,6 +18,7 @@ import { PagTouCom    } from './onboarding/page-tours.tsx';      // What: Page T
 import { PicTouCom    } from './onboarding/picker-tours.tsx';    // What: Picker Tour Component. Why: This drives the currently-running sample-picker mini-tour. How: This is rendered while actPicStr holds a picker ID.
 import { redMotFun    } from './utils/motion.ts';                // What: Reduced Motion Function. Why: A user who prefers reduced motion shouldn't see the ghost/enter animation. How: This is checked inside the animation effect to bail out early when it reports true.
 import { SED_NAM_OBJ  } from './state/seed.ts';                  // What: Seed Namespace Object. Why: The onboarding demo needs a fresh, non-persisted state to run against instead of the user's real data. How: This is called (buiCleFun) to seed useAppStaFun when the onboarding demo flag is set.
+import { TAB_OBJ_ARR  } from './constants.ts';                   // What: Tab Object Array. Why: The tab bar renders one button per tab of the shared table. How: This is mapped over in TabBarCom's JSX to render one nav button per entry.
 import { TabDatCom    } from './tabs/data/tab-data.tsx';         // What: Tab Data Component. Why: This is the actual Data tab content. How: This is rendered while actIdeStr is 'data', passed the shared state/actions.
 import { TabPicCom    } from './tabs/pickers/tab-picker.tsx';    // What: Tab Picker Component. Why: This is the actual Pickers tab content. How: This is rendered while actIdeStr is 'picker', passed the shared state/actions plus the persisted pick-animation style.
 import { TabSetCom    } from './tabs/settings/tab-settings.tsx'; // What: Tab Settings Component. Why: This is the actual Settings tab content. How: This is rendered while actIdeStr is 'settings', passed the shared state/actions.
@@ -57,7 +58,6 @@ import type { StaAppTyp } from './core/data-model.ts'; // What: State App Type. 
  * placement-switch transition that AppRooCom stages.
  *
  * Sections:
- *  - Constants
  *  - Helpers
  *  - Components
  *  - Exports
@@ -65,24 +65,6 @@ import type { StaAppTyp } from './core/data-model.ts'; // What: State App Type. 
  * @author z4nta0 <https://github.com/z4nta0>
  *
 */
-
-
-
-// #region Constants
-
-const TAB_OBJ_ARR = [ // What: Tab Object Array. Why: This defines the fixed set of tabs that TabBarCom renders. How: This is mapped over in TabBarCom's JSX to render one nav button per entry.
-
-
-	{ icoStr : 'today',    ideStr : 'today',    labStr : 'Today'    }, // What: Icon String. Why: This selects the tab's icon glyph. How: This is passed to IcoSvgCom's name prop. // What: Identifier String. Why: This uniquely identifies the tab. How: This is compared against actIdeStr for active-state styling and passed to onChange when clicked. // What: Label String. Why: This names the tab for the user. How: This is rendered as the tab's visible text.
-	{ icoStr : 'picker',   ideStr : 'picker',   labStr : 'Pickers'  }, // What: Icon String. Why: This selects the tab's icon glyph. How: This is passed to IcoSvgCom's name prop. // What: Identifier String. Why: This uniquely identifies the tab. How: This is compared against actIdeStr for active-state styling and passed to onChange when clicked. // What: Label String. Why: This names the tab for the user. How: This is rendered as the tab's visible text.
-	{ icoStr : 'stats',    ideStr : 'stats',    labStr : 'Stats'    }, // What: Icon String. Why: This selects the tab's icon glyph. How: This is passed to IcoSvgCom's name prop. // What: Identifier String. Why: This uniquely identifies the tab. How: This is compared against actIdeStr for active-state styling and passed to onChange when clicked. // What: Label String. Why: This names the tab for the user. How: This is rendered as the tab's visible text.
-	{ icoStr : 'data',     ideStr : 'data',     labStr : 'Data'     }, // What: Icon String. Why: This selects the tab's icon glyph. How: This is passed to IcoSvgCom's name prop. // What: Identifier String. Why: This uniquely identifies the tab. How: This is compared against actIdeStr for active-state styling and passed to onChange when clicked. // What: Label String. Why: This names the tab for the user. How: This is rendered as the tab's visible text.
-	{ icoStr : 'settings', ideStr : 'settings', labStr : 'Settings' }  // What: Icon String. Why: This selects the tab's icon glyph. How: This is passed to IcoSvgCom's name prop. // What: Identifier String. Why: This uniquely identifies the tab. How: This is compared against actIdeStr for active-state styling and passed to onChange when clicked. // What: Label String. Why: This names the tab for the user. How: This is rendered as the tab's visible text.
-
-
-];
-
-// #endregion Constants
 
 
 

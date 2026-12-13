@@ -47,6 +47,22 @@ const SYN_PRI_STR = '$9.99'; // What: Sync Price String. Why: The sync upgrade's
 
 
 
+const TAB_OBJ_ARR = [ // What: Tab Object Array. Why: This defines the fixed set of tabs that TabBarCom renders. How: This is mapped over in TabBarCom's JSX to render one nav button per entry.
+
+
+	{ icoStr : 'today',    ideStr : 'today',    labStr : 'Today'    }, // What: Icon String. Why: This selects the tab's icon glyph. How: This is passed to IcoSvgCom's name prop. // What: Identifier String. Why: This uniquely identifies the tab. How: This is compared against actIdeStr for active-state styling and passed to onChange when clicked. // What: Label String. Why: This names the tab for the user. How: This is rendered as the tab's visible text.
+	{ icoStr : 'picker',   ideStr : 'picker',   labStr : 'Pickers'  }, // What: Icon String. Why: This selects the tab's icon glyph. How: This is passed to IcoSvgCom's name prop. // What: Identifier String. Why: This uniquely identifies the tab. How: This is compared against actIdeStr for active-state styling and passed to onChange when clicked. // What: Label String. Why: This names the tab for the user. How: This is rendered as the tab's visible text.
+	{ icoStr : 'stats',    ideStr : 'stats',    labStr : 'Stats'    }, // What: Icon String. Why: This selects the tab's icon glyph. How: This is passed to IcoSvgCom's name prop. // What: Identifier String. Why: This uniquely identifies the tab. How: This is compared against actIdeStr for active-state styling and passed to onChange when clicked. // What: Label String. Why: This names the tab for the user. How: This is rendered as the tab's visible text.
+	{ icoStr : 'data',     ideStr : 'data',     labStr : 'Data'     }, // What: Icon String. Why: This selects the tab's icon glyph. How: This is passed to IcoSvgCom's name prop. // What: Identifier String. Why: This uniquely identifies the tab. How: This is compared against actIdeStr for active-state styling and passed to onChange when clicked. // What: Label String. Why: This names the tab for the user. How: This is rendered as the tab's visible text.
+	{ icoStr : 'settings', ideStr : 'settings', labStr : 'Settings' }  // What: Icon String. Why: This selects the tab's icon glyph. How: This is passed to IcoSvgCom's name prop. // What: Identifier String. Why: This uniquely identifies the tab. How: This is compared against actIdeStr for active-state styling and passed to onChange when clicked. // What: Label String. Why: This names the tab for the user. How: This is rendered as the tab's visible text.
+
+
+];
+
+const TAB_LAB_OBJ : Record< string, string > = Object.fromEntries( TAB_OBJ_ARR.map( ( tabConObj ) => [ tabConObj.ideStr, tabConObj.labStr ] ) ); // What: Tab Label Object. Why: Several places name a tab by its ID and must show the same words as the tab bar. How: This maps each TAB_OBJ_ARR entry's ID to its label.
+
+
+
 /**
  * TIP_URL_STR = Tip URL String
  *
@@ -70,7 +86,7 @@ const TIP_URL_STR = import.meta.env.VITE_TIP_URL || null; // What: Tip URL Strin
 
 // #region Exports
 
-export { APP_VER_STR, EUR_WAR_STR, SYN_PRI_STR, TIP_URL_STR }; // What: Named Exports. Why: The build version, the tip page's address, the sync price, and the ease-up warning are set once for the whole app. How: This exports all four constants by name.
+export { APP_VER_STR, EUR_WAR_STR, SYN_PRI_STR, TAB_LAB_OBJ, TAB_OBJ_ARR, TIP_URL_STR }; // What: Named Exports. Why: The build version, the tip page's address, the sync price, and the ease-up warning are set once for the whole app. How: This exports all four constants by name.
 
 // #endregion Exports
 

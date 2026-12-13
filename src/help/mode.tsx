@@ -24,6 +24,7 @@ import { resTitFun    } from './catalog-item.ts';     // What: Resolve Title Fun
 import { rhyPixFun    } from '../utils/rhythm.ts';    // What: Rhythm Pixel Function. Why: Pixel layout math here needs the same step sizes the stylesheet uses. How: This returns a vertical rhythm step in pixels at the current root font size.
 import { scrBehFun    } from '../utils/motion.ts';    // What: Scroll Behavior Function. Why: Script-driven scrolls here should jump instead of glide for a user who prefers reduced motion. How: This is called for each scroll's behavior.
 import { shaRadFun    } from './geometry.ts';         // What: Shape Radius Function. Why: Each highlight cutout roughly matches its own target's border radius. How: This is called once per highlighted target.
+import { TAB_LAB_OBJ  } from '../constants.ts';       // What: Tab Label Object. Why: The navigation tip names each tab with the tab bar's own words. How: This is read by tab ID in the tip's body.
 import { uniRecFun    } from '../ui/target-rects.ts'; // What: Union Rect Function. Why: A help item covering several elements highlights them as one box. How: This is called once per matched item that is not a mulBoo item.
 import { useLeaMouFun } from '../ui/leave-mount.ts';  // What: Use Leave Mount Function. Why: The open help tip plays a leave before it unmounts. How: This is called once to keep the last open tip mounted through the leave.
 
@@ -84,7 +85,6 @@ const NAV_TAB_ARR = [ // What: Nav Tab Array. Why: The shared nav tip describes 
 
 
 		icoStr : 'today',
-		labStr : 'Today',
 
 		desStr : 'This is the main page of the app and contains your auto-generated daily todo list.'
 
@@ -95,7 +95,6 @@ const NAV_TAB_ARR = [ // What: Nav Tab Array. Why: The shared nav tip describes 
 
 
 		icoStr : 'picker',
-		labStr : 'Pickers',
 
 		desStr : 'This is where you can manually run a picker to generate a task and then push it to the Today page’s todo list. This is also where you can create new pickers and their items.'
 
@@ -106,7 +105,6 @@ const NAV_TAB_ARR = [ // What: Nav Tab Array. Why: The shared nav tip describes 
 
 
 		icoStr : 'stats',
-		labStr : 'Stats',
 
 		desStr : 'This is where you can view all of the statistics for everything that you have created. That includes conditionals, reminder items, pickers, and picker items. You can see how many times an item has been picked, items’ pick frequency, and much more.'
 
@@ -117,7 +115,6 @@ const NAV_TAB_ARR = [ // What: Nav Tab Array. Why: The shared nav tip describes 
 
 
 		icoStr : 'data',
-		labStr : 'Data',
 
 		desStr : 'This is where you can view and edit everything that you have created. You can also create new conditionals, new reminder items, and new picker items.'
 
@@ -128,7 +125,6 @@ const NAV_TAB_ARR = [ // What: Nav Tab Array. Why: The shared nav tip describes 
 
 
 		icoStr : 'settings',
-		labStr : 'Settings',
 
 		desStr : 'This is where you can customize the app, adjust the Daily Generator, edit which holidays are observed, control your data, install the app, get app information, and view legal documents.'
 
@@ -184,7 +180,7 @@ const NAV_HEL_OBJ : HelIteTyp = { // What: Nav Help Object. Why: Every page shar
 
 					desStr={ curTabObj.desStr }
 					icoNamStr={ curTabObj.icoStr }
-					labStr={ curTabObj.labStr }
+					labStr={ TAB_LAB_OBJ[ curTabObj.icoStr ] } // What: Label String. Why: The tab's name has to match the tab bar's own label, and each row's icon name is its tab's ID. How: This reads the shared tab label table by that icon name.
 				/> // What: Nav Icon Block Element. Why: Each tab gets its own icon, name, and description block inside the shared nav tip. How: This renders curTabObj's own icon, label, and description.
 
 
