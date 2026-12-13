@@ -65,161 +65,6 @@ const notSupFun = () => typeof window.Notification === 'function'; // What: Noti
 
 
 
-// #region perCheFun
-
-/**
- * perCheFun = Permission Check Function
- *
- * @summary
- * The browser's current notification permission, read live every call.
- * A browser without the Notification API reports 'unsupported' instead
- * of throwing, so callers can treat it as one more display state.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param void - This function takes no parameters.
- *
- * @returns 'default', 'granted', 'denied', or 'unsupported'.
- *
- * @example
- * ```ts
- * perCheFun() // => 'granted'
- * ```
- *
-*/
-
-const perCheFun = () : PerStaTyp => ( notSupFun() ? Notification.permission : 'unsupported' ); // What: Permission Check Function. Why: Callers (the Settings page's own display) need the current permission state without caring whether the API even exists. How: This reports Notification.permission when supported, or the literal string 'unsupported' otherwise.
-
-// #endregion perCheFun
-
-
-
-// #region askOncFun
-
-/**
- * askOncFun = Ask Once Function
- *
- * @summary
- * Requests notification permission, then stops asking once a prompt has
- * been answered. It is meant to run from a user gesture, such as the
- * Settings run-time change. Skips straight to reporting the current
- * permission, without prompting again, once the browser doesn't support
- * notifications at all, the permission has already moved away from
- * 'default', or this module has already asked once before. Only burns the
- * one-time "asked" flag once the user has actually answered the prompt:
- * dismissing it (or a context that blocks it outright) leaves the
- * permission at 'default', so the module should still be allowed to ask
- * again later in that case.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param void - This function takes no parameters.
- *
- * @returns A promise that resolves with the current permission:
- *          {@link perCheFun}'s result when the guard above short-circuits,
- *          or the prompt's result otherwise.
- * @see {@link perResStr}
- *
- * @example
- * ```ts
- * await askOncFun() // => 'granted'
- * ```
- *
-*/
-
-async function askOncFun () : Promise< PerStaTyp > {
-
-
-	if ( !notSupFun() || Notification.permission !== 'default' || askCheFun() ) return perCheFun(); // What: Ask Guard Clause. Why: There is nothing to prompt for when notifications aren't supported at all, the permission has already moved past 'default', or this module has already asked once before. How: This checks all 3 conditions with ||, short-circuiting on the first true one, and returns the current permission instead of prompting.
-
-
-
-	let perResStr : NotificationPermission = 'default'; // What: Permission Result String. Why: This holds the actual outcome of the prompt below, defaulting to 'default' in case the prompt itself throws. How: This is reassigned by the try block right after it, then returned at the end of this function.
-
-
-
-	try { perResStr = await Notification.requestPermission(); } // What: Request Permission Try. Why: The prompt can fail, and the permission should then stay as it was. How: This awaits the modern Promise-returning form and falls back to leaving perResStr at its default value on any error.
-
-	catch {} // What: Request Permission Guard. Why: The prompt can fail, and the permission should then stay as it was. How: This leaves perResStr at its default value instead of letting the error propagate.
-
-
-
-	if ( perResStr !== 'default' ) stoSetFun( STG_NAM_OBJ.NOT_ASK_STR, '1' ); // What: Ask Flag Write Guard. Why: The one-time "asked" flag must only be burned once the user has actually answered the prompt; a dismissal leaves the permission at 'default' and should still be askable later. How: This writes the flag only when perResStr resolved to something other than 'default'.
-
-
-
-	notSubFun(); // What: Notify Subscribers Call. Why: Every subscriber (the Settings page's own permission-state display) needs to hear about this potential permission change. How: This calls notSubFun with no arguments, notifying every current subscriber.
-
-
-
-	return perResStr; // What: Permission Result Return. Why: The caller needs the actual resolved (or defaulted) permission value back. How: This returns the same perResStr the try block above may have reassigned.
-
-
-}
-
-// #endregion askOncFun
-
-
-
-// #region reqPerFun
-
-/**
- * reqPerFun = Request Permission Function
- *
- * @summary
- * Re-asks for notification permission. The person may have changed it
- * outside the app, so this reads the permission on every call rather than
- * trusting a cached value.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param void - This function takes no parameters.
- *
- * @returns A promise that resolves with the current permission, or the literal
- *          string 'unsupported' when the browser has no Notification API.
- * @see {@link perResStr}
- *
- * @example
- * ```ts
- * await reqPerFun() // => 'granted'
- * ```
- *
-*/
-
-async function reqPerFun () : Promise< PerStaTyp > {
-
-
-	if ( !notSupFun() ) return 'unsupported'; // What: Support Guard Clause. Why: There is nothing to request when the browser has no Notification API at all. How: This returns the literal string 'unsupported' early instead of touching Notification.permission below.
-
-
-
-	stoSetFun( STG_NAM_OBJ.NOT_ASK_STR, '1' ); // What: Ask Flag Write. Why: Re-asking is an explicit request, the same signal askOncFun's own one-time flag exists to capture. How: This writes the flag unconditionally, so askOncFun never prompts on its own afterwards.
-
-
-
-	let perResStr = Notification.permission; // What: Permission Result String. Why: This holds the actual outcome this function returns, defaulting to whatever the permission already is. How: This is reassigned by the try block right after it, then returned at the end of this function.
-
-
-
-	try { if ( perResStr === 'default' ) perResStr = await Notification.requestPermission(); } // What: Request Permission Try. Why: A prompt can only be shown while the permission is still 'default'. How: This awaits the modern Promise-returning form only when needed, leaving perResStr unchanged on any error.
-
-	catch {} // What: Request Permission Guard. Why: The request can fail. How: This leaves perResStr unchanged instead of letting the error propagate.
-
-
-
-	notSubFun(); // What: Notify Subscribers Call. Why: Every subscriber (the Settings page's own permission-state display) needs to hear about this potential permission change. How: This calls notSubFun with no arguments, notifying every current subscriber.
-
-
-
-	return perResStr; // What: Permission Result Return. Why: The caller needs the actual resolved (or unchanged) permission value back. How: This returns the same perResStr the try block above may have reassigned.
-
-
-}
-
-// #endregion reqPerFun
-
-
-
 // #region genNotFun
 
 /**
@@ -391,6 +236,161 @@ async function genNotFun () : Promise< boolean > {
 }
 
 // #endregion genNotFun
+
+
+
+// #region perCheFun
+
+/**
+ * perCheFun = Permission Check Function
+ *
+ * @summary
+ * The browser's current notification permission, read live every call.
+ * A browser without the Notification API reports 'unsupported' instead
+ * of throwing, so callers can treat it as one more display state.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param void - This function takes no parameters.
+ *
+ * @returns 'default', 'granted', 'denied', or 'unsupported'.
+ *
+ * @example
+ * ```ts
+ * perCheFun() // => 'granted'
+ * ```
+ *
+*/
+
+const perCheFun = () : PerStaTyp => ( notSupFun() ? Notification.permission : 'unsupported' ); // What: Permission Check Function. Why: Callers (the Settings page's own display) need the current permission state without caring whether the API even exists. How: This reports Notification.permission when supported, or the literal string 'unsupported' otherwise.
+
+// #endregion perCheFun
+
+
+
+// #region askOncFun
+
+/**
+ * askOncFun = Ask Once Function
+ *
+ * @summary
+ * Requests notification permission, then stops asking once a prompt has
+ * been answered. It is meant to run from a user gesture, such as the
+ * Settings run-time change. Skips straight to reporting the current
+ * permission, without prompting again, once the browser doesn't support
+ * notifications at all, the permission has already moved away from
+ * 'default', or this module has already asked once before. Only burns the
+ * one-time "asked" flag once the user has actually answered the prompt:
+ * dismissing it (or a context that blocks it outright) leaves the
+ * permission at 'default', so the module should still be allowed to ask
+ * again later in that case.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param void - This function takes no parameters.
+ *
+ * @returns A promise that resolves with the current permission:
+ *          {@link perCheFun}'s result when the guard above short-circuits,
+ *          or the prompt's result otherwise.
+ * @see {@link perResStr}
+ *
+ * @example
+ * ```ts
+ * await askOncFun() // => 'granted'
+ * ```
+ *
+*/
+
+async function askOncFun () : Promise< PerStaTyp > {
+
+
+	if ( !notSupFun() || Notification.permission !== 'default' || askCheFun() ) return perCheFun(); // What: Ask Guard Clause. Why: There is nothing to prompt for when notifications aren't supported at all, the permission has already moved past 'default', or this module has already asked once before. How: This checks all 3 conditions with ||, short-circuiting on the first true one, and returns the current permission instead of prompting.
+
+
+
+	let perResStr : NotificationPermission = 'default'; // What: Permission Result String. Why: This holds the actual outcome of the prompt below, defaulting to 'default' in case the prompt itself throws. How: This is reassigned by the try block right after it, then returned at the end of this function.
+
+
+
+	try { perResStr = await Notification.requestPermission(); } // What: Request Permission Try. Why: The prompt can fail, and the permission should then stay as it was. How: This awaits the modern Promise-returning form and falls back to leaving perResStr at its default value on any error.
+
+	catch {} // What: Request Permission Guard. Why: The prompt can fail, and the permission should then stay as it was. How: This leaves perResStr at its default value instead of letting the error propagate.
+
+
+
+	if ( perResStr !== 'default' ) stoSetFun( STG_NAM_OBJ.NOT_ASK_STR, '1' ); // What: Ask Flag Write Guard. Why: The one-time "asked" flag must only be burned once the user has actually answered the prompt; a dismissal leaves the permission at 'default' and should still be askable later. How: This writes the flag only when perResStr resolved to something other than 'default'.
+
+
+
+	notSubFun(); // What: Notify Subscribers Call. Why: Every subscriber (the Settings page's own permission-state display) needs to hear about this potential permission change. How: This calls notSubFun with no arguments, notifying every current subscriber.
+
+
+
+	return perResStr; // What: Permission Result Return. Why: The caller needs the actual resolved (or defaulted) permission value back. How: This returns the same perResStr the try block above may have reassigned.
+
+
+}
+
+// #endregion askOncFun
+
+
+
+// #region reqPerFun
+
+/**
+ * reqPerFun = Request Permission Function
+ *
+ * @summary
+ * Re-asks for notification permission. The person may have changed it
+ * outside the app, so this reads the permission on every call rather than
+ * trusting a cached value.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param void - This function takes no parameters.
+ *
+ * @returns A promise that resolves with the current permission, or the literal
+ *          string 'unsupported' when the browser has no Notification API.
+ * @see {@link perResStr}
+ *
+ * @example
+ * ```ts
+ * await reqPerFun() // => 'granted'
+ * ```
+ *
+*/
+
+async function reqPerFun () : Promise< PerStaTyp > {
+
+
+	if ( !notSupFun() ) return 'unsupported'; // What: Support Guard Clause. Why: There is nothing to request when the browser has no Notification API at all. How: This returns the literal string 'unsupported' early instead of touching Notification.permission below.
+
+
+
+	stoSetFun( STG_NAM_OBJ.NOT_ASK_STR, '1' ); // What: Ask Flag Write. Why: Re-asking is an explicit request, the same signal askOncFun's own one-time flag exists to capture. How: This writes the flag unconditionally, so askOncFun never prompts on its own afterwards.
+
+
+
+	let perResStr = Notification.permission; // What: Permission Result String. Why: This holds the actual outcome this function returns, defaulting to whatever the permission already is. How: This is reassigned by the try block right after it, then returned at the end of this function.
+
+
+
+	try { if ( perResStr === 'default' ) perResStr = await Notification.requestPermission(); } // What: Request Permission Try. Why: A prompt can only be shown while the permission is still 'default'. How: This awaits the modern Promise-returning form only when needed, leaving perResStr unchanged on any error.
+
+	catch {} // What: Request Permission Guard. Why: The request can fail. How: This leaves perResStr unchanged instead of letting the error propagate.
+
+
+
+	notSubFun(); // What: Notify Subscribers Call. Why: Every subscriber (the Settings page's own permission-state display) needs to hear about this potential permission change. How: This calls notSubFun with no arguments, notifying every current subscriber.
+
+
+
+	return perResStr; // What: Permission Result Return. Why: The caller needs the actual resolved (or unchanged) permission value back. How: This returns the same perResStr the try block above may have reassigned.
+
+
+}
+
+// #endregion reqPerFun
 
 // #endregion Helpers
 
