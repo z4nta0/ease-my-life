@@ -135,6 +135,52 @@ const feaDonFun = ( feaStaObj : StaAppTyp[ 'onboarding' ][ 'appFeatures' ] ) : n
 
 
 
+// #region plaClaFun
+
+/**
+ * plaClaFun = Play Class Function
+ *
+ * @summary
+ * Replays a CSS animation class on an element: it removes the class, forces
+ * a reflow so the browser sees the class as new, adds it again, and schedules
+ * its removal once the animation's duration has passed. The caller owns the
+ * returned timeout, and clears it when its own effect is cleaned up.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param claEle - Class Element: The element that plays the animation.
+ * @param claStr - Class String: The animation trigger class to replay.
+ * @param durNum - Duration Number: How many milliseconds the class stays on.
+ *
+ * @returns The timeout that removes the class.
+ *
+ * @example
+ * ```ts
+ * plaClaFun(rinCurEle, cssModObj.proRinDivPulsing, 853) // => timeout
+ * ```
+ *
+*/
+
+const plaClaFun = ( claEle : HTMLElement, claStr : string, durNum : number ) : ReturnType< typeof setTimeout > => { // What: Play Class Function. Why: The ring pulse and the streak bump replay their animation classes the same way. How: This removes the class, forces a reflow, adds the class, and returns the timeout that removes it again.
+
+
+	claEle.classList.remove( claStr ); // What: Stale Class Clear. Why: A CSS animation class must be removed before being re-added, or the browser won't replay it. How: This removes the class unconditionally before the reflow forcing line below.
+
+	void claEle.offsetWidth; // What: Reflow Force. Why: Removing then immediately re-adding the same class needs a forced reflow in between, or the browser coalesces the two and never replays the animation. How: Reading offsetWidth forces a synchronous layout pass.
+
+	claEle.classList.add( claStr ); // What: Class Add. Why: This is the actual CSS trigger for the animation. How: This adds the class to claEle.
+
+
+
+	return setTimeout( () => claEle.classList.remove( claStr ), durNum ); // What: Class End Timeout. Why: The class must clear itself once its own animation finishes. How: This removes the class after durNum milliseconds and returns the timeout.
+
+
+};
+
+// #endregion plaClaFun
+
+
+
 // #region stiHeiFun
 
 /**
@@ -1319,14 +1365,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 			const rinCurEle = rinEleRef.current!; // What: Ring Current Element. Why: Every DOM manipulation below targets this same node. How: This reads rinEleRef.current once and reuses it throughout this branch. // What: Non-Null Note. Why: This branch only runs once rinMouBoo found the ring mounted. How: The ! tells TypeScript the ring is set here.
 
 
-			rinCurEle.classList.remove( cssModObj.proRinDivPulsing ); // What: Stale Class Clear. Why: A CSS animation class must be removed before being re-added, or the browser won't replay it. How: This removes the class unconditionally before the reflow forcing line below.
-
-			void rinCurEle.offsetWidth; // What: Reflow Force. Why: Same reasoning as the fresh-completion branch above. How: Reading offsetWidth forces a synchronous layout pass.
-
-			rinCurEle.classList.add( cssModObj.proRinDivPulsing ); // What: Pulsing Class Add. Why: This is the actual CSS trigger for the per-tick pulse. How: This adds the proRinDiv--pulsing modifier to rinCurEle.
-
-
-			const pulEndTim = setTimeout( () => rinCurEle.classList.remove( cssModObj.proRinDivPulsing ), durMilFun( 'p06' ) ); // What: Pulse End Timeout. Why: The pulse class must clear itself once its own short animation finishes. How: This removes proRinDiv--pulsing after the glow pulse's own p06 duration step, the longest of the pulse's animations. // Duration Base Plus 6 ~= 853.0ms
+			const pulEndTim = plaClaFun( rinCurEle, cssModObj.proRinDivPulsing, durMilFun( 'p06' ) ); // What: Pulse End Timeout. Why: The per-tick pulse replays its class, and that class must clear itself once the animation finishes. How: This replays proRinDiv--pulsing and removes it after the glow pulse's own p06 duration step, the longest of the pulse's animations. // Duration Base Plus 6 ~= 853.0ms
 
 
 			preDonRef.current = donCouNum; // What: Previous Done Update. Why: The next run of this effect must compare against the count that is current now. How: This overwrites preDonRef with the fresh donCouNum.
@@ -1369,14 +1408,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 			const stkCurEle = stkEleRef.current; // What: Streak Current Element. Why: Every DOM manipulation below targets this same node. How: This reads stkEleRef.current once and reuses it below.
 
 
-			stkCurEle.classList.remove( cssModObj.todStkDivBumped ); // What: Stale Class Clear. Why: A CSS animation class must be removed before being re-added, or the browser won't replay it. How: This removes todStkDiv--bumped unconditionally before the reflow forcing line below.
-
-			void stkCurEle.offsetWidth; // What: Reflow Force. Why: Removing then immediately re-adding the same class needs a forced reflow in between. How: Reading offsetWidth forces a synchronous layout pass.
-
-			stkCurEle.classList.add( cssModObj.todStkDivBumped ); // What: Bumped Class Add. Why: This is the actual CSS trigger for the streak's own pulse animation. How: This adds the todStkDiv--bumped modifier to stkCurEle.
-
-
-			const bumEndTim = setTimeout( () => stkCurEle.classList.remove( cssModObj.todStkDivBumped ), durMilFun( 'p06' ) ); // What: Bump End Timeout. Why: The bumped class must clear itself once its own short animation finishes. How: This removes todStkDiv--bumped after the bump's own p06 duration step. // Duration Base Plus 6 ~= 853.0ms
+			const bumEndTim = plaClaFun( stkCurEle, cssModObj.todStkDivBumped, durMilFun( 'p06' ) ); // What: Bump End Timeout. Why: The streak's own pulse replays its class, and that class must clear itself once the animation finishes. How: This replays todStkDiv--bumped and removes it after the bump's own p06 duration step. // Duration Base Plus 6 ~= 853.0ms
 
 
 			preClaRef.current = claNowBoo; // What: Previous Claimed Update. Why: The next run of this effect must compare against the claimed state that is current now. How: This overwrites preClaRef with claNowBoo.
