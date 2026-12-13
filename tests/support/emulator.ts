@@ -44,6 +44,8 @@ type AdmRepTyp = { idToken : string, localId : string, users : { customAttribute
 const AUT_EMU_STR = 'http://127.0.0.1:9099'; // What: Authentication Emulator String. Why: The admin calls reach the auth emulator. How: This is its default address.
 const FIR_EMU_STR = 'http://127.0.0.1:8080'; // What: Firestore Emulator String. Why: The cloud copy in tests lives in the Firestore emulator. How: This is its default address.
 
+const OWN_HEA_OBJ = { 'Authorization' : 'Bearer owner', 'Content-Type' : 'application/json' }; // What: Owner Headers Object. Why: The emulator treats the owner token as admin, and the admin and cloud copy requests send it with a JSON type. How: This holds the owner bearer token and the JSON content type.
+
 // #endregion Constants
 
 
@@ -80,9 +82,9 @@ const admPosFun = ( adrPatStr : string, posBodObj : object ) : Promise< AdmRepTy
 	return fetch( `${ AUT_EMU_STR }${ adrPatStr }`, { // What: Emulator Post Call. Why: Each admin request is a JSON post to the emulator. How: This sends the options below to the admin address and parses the reply's JSON.
 
 
-		body    : JSON.stringify( posBodObj ),                                               // What: Request Body. Why: The emulator reads its input as JSON. How: This serializes posBodObj.
-		headers : { 'Authorization' : 'Bearer owner', 'Content-Type' : 'application/json' }, // What: Request Headers. Why: The emulator's owner token grants admin access. How: This sends the owner bearer token and marks the body as JSON.
-		method  : 'POST'                                                                     // What: Request Method. Why: The admin API takes its input in a post. How: This posts.
+		body    : JSON.stringify( posBodObj ), // What: Request Body. Why: The emulator reads its input as JSON. How: This serializes posBodObj.
+		headers : OWN_HEA_OBJ,                 // What: Request Headers. Why: The emulator's owner token grants admin access. How: This sends the owner bearer token and marks the body as JSON.
+		method  : 'POST'                       // What: Request Method. Why: The admin API takes its input in a post. How: This posts.
 
 
 	} ).then( ( resCurObj ) => resCurObj.json() );
@@ -146,7 +148,7 @@ const manUrlFun = ( uidValStr : string ) : string => `${ FIR_EMU_STR }/v1/projec
  *
 */
 
-const ownFetFun = ( adrStr : string, inpObj : RequestInit = {} ) : Promise< Response > => fetch( adrStr, { ...inpObj, headers : { 'Authorization' : 'Bearer owner', 'Content-Type' : 'application/json' } } ); // What: Owner Fetch Function. Why: The tests read and write the cloud copy as the emulator's owner. How: This fetches with the owner token and the JSON type.
+const ownFetFun = ( adrStr : string, inpObj : RequestInit = {} ) : Promise< Response > => fetch( adrStr, { ...inpObj, headers : OWN_HEA_OBJ } ); // What: Owner Fetch Function. Why: The tests read and write the cloud copy as the emulator's owner. How: This fetches with the owner token and the JSON type.
 
 // #endregion ownFetFun
 
