@@ -657,7 +657,7 @@ const TOD_TAR_OBJ = { // What: Today Target Object. Why: buiTesFun below spreads
  *
 */
 
-let pgtNamStr = 'Page Tours'; // What: Page-Tours Name String. Why: canRenFun/forNamFun below need this group's own real, pre-rename name to revert to. How: This starts as the group's own default name, then is overwritten by the gghObj step's own runFun (see buiTesFun below) the instant it opens the rename input.
+let pgtNamStr = 'Page Tours'; // What: Page-Tours Name String. Why: canRenFun and forNamFun need this group's own real, pre-rename name to revert to. How: This starts as the group's own default name, then is overwritten by the gghObj step's own runFun (see buiTesFun below) the instant it opens the rename input.
 
 // #endregion Module State
 
@@ -843,71 +843,6 @@ const forNamFun = ( actStoObj : ActStoTyp ) : void => { // What: Force Name Func
 const renInpFun = () : HTMLInputElement | null => document.querySelector< HTMLInputElement >( '[data-element-name-hook~="pagTouSec"] [data-element-name-hook~="groNamInp"]' ); // What: Rename Input Function. Why: Several tour steps and guards need the same open rename input. How: This queries the Page Tours group's input by its hooks, giving null when it isn't mounted.
 
 // #endregion renInpFun
-
-
-
-// #region canRenFun
-
-/**
- * canRenFun = Cancel Rename Function
- *
- * @summary
- * Discards a typed rename without exiting Edit Mode, used only for a "Back" to
- * the gghObj step, which needs Edit Mode to stay on (the rgiObj step's own
- * "Done" doesn't need this at all, see forNamFun below for why). Resets the
- * input's value back to its real name first so the blur that follows reads as
- * a no-op commit (see group-header.tsx's GroHeaCom: cmtEdiFun only calls
- * onRenGroFun when the draft differs from the name prop) instead of an actual
- * rename. Deliberately not Escape: GroHeaCom's own Escape handling is exactly
- * this (see its canEdiFun), but a real Escape keydown also bubbles to
- * tab-today.tsx's own global window listener, which exits Edit Mode entirely.
- *
- * The blur is deferred a frame, not a cosmetic choice. Dispatching the reset
- * 'input' event calls React's onChange (setDraNamStr) synchronously, but that
- * only schedules the re-render, draft's actual value inside the
- * already-defined cmtEdiFun closure doesn't update until React re-renders.
- * Calling blur() in the same tick invokes that same (stale) cmtEdiFun, reading
- * the pre-reset, still-typed draft, and genuinely renames the group for real.
- * This is not hypothetical: it's exactly how an earlier version of this
- * function (calling blur() synchronously right after dispatch) shipped and
- * broke, "Done" appeared to discard the rename but actually committed it, then
- * a later run of this same tour could never find "Rename group Page Tours"
- * again since the group's real name no longer matched.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param void - This function takes no parameters.
- *
- * @returns This function does not return anything.
- *
- * @example
- * ```ts
- * canRenFun() // => void
- * ```
- *
-*/
-
-const canRenFun = () : void => { // What: Cancel Rename Function. Why: A "Back" out of the rgiObj step must discard whatever was typed without exiting Edit Mode. How: This resets the real input's value to pgtNamStr, then blurs it a frame later so the blur's own commit reads as a no-op.
-
-
-	const renInpEle = renInpFun(); // What: Rename Input Element. Why: This must only act on the real, currently-open rename input. How: This looks it up fresh through renInpFun, since it may not exist outside Edit Mode.
-
-
-	if ( !renInpEle ) return; // What: Missing Input Guard. Why: A "Back" that lands here with the input already gone (never opened, or already closed) has nothing to reset. How: This returns early whenever renInpEle was not found.
-
-
-
-	renInpEle.value = pgtNamStr; // What: Input Value Reset. Why: The dispatched 'input' event below must carry the real name, not whatever the user typed. How: This overwrites renInpEle's own value with pgtNamStr.
-
-
-	renInpEle.dispatchEvent( new Event( 'input', { bubbles : true } ) ); // What: Input Event Dispatch. Why: React's own onChange (setDraNamStr) must see this reset value to update its own draft state. How: This dispatches a bubbling native 'input' event off renInpEle.
-
-	requestAnimationFrame( () => renInpEle.blur() ); // What: Deferred Blur Call. Why: Blurring in the same tick would read the already-defined cmtEdiFun closure's own stale, pre-reset draft and genuinely rename the group. How: This defers the blur a frame, after React's own re-render has updated draft to the reset value.
-
-
-};
-
-// #endregion canRenFun
 
 
 
@@ -1472,6 +1407,71 @@ const buiTesFun = ( pagIdeStr : string, actStoObj : ActStoTyp ) : TouSteTyp[] =>
 };
 
 // #endregion buiTesFun
+
+
+
+// #region canRenFun
+
+/**
+ * canRenFun = Cancel Rename Function
+ *
+ * @summary
+ * Discards a typed rename without exiting Edit Mode, used only for a "Back" to
+ * the gghObj step, which needs Edit Mode to stay on (the rgiObj step's own
+ * "Done" doesn't need this at all, see forNamFun above for why). Resets the
+ * input's value back to its real name first so the blur that follows reads as
+ * a no-op commit (see group-header.tsx's GroHeaCom: cmtEdiFun only calls
+ * onRenGroFun when the draft differs from the name prop) instead of an actual
+ * rename. Deliberately not Escape: GroHeaCom's own Escape handling is exactly
+ * this (see its canEdiFun), but a real Escape keydown also bubbles to
+ * tab-today.tsx's own global window listener, which exits Edit Mode entirely.
+ *
+ * The blur is deferred a frame, not a cosmetic choice. Dispatching the reset
+ * 'input' event calls React's onChange (setDraNamStr) synchronously, but that
+ * only schedules the re-render, draft's actual value inside the
+ * already-defined cmtEdiFun closure doesn't update until React re-renders.
+ * Calling blur() in the same tick invokes that same (stale) cmtEdiFun, reading
+ * the pre-reset, still-typed draft, and genuinely renames the group for real.
+ * This is not hypothetical: it's exactly how an earlier version of this
+ * function (calling blur() synchronously right after dispatch) shipped and
+ * broke, "Done" appeared to discard the rename but actually committed it, then
+ * a later run of this same tour could never find "Rename group Page Tours"
+ * again since the group's real name no longer matched.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param void - This function takes no parameters.
+ *
+ * @returns This function does not return anything.
+ *
+ * @example
+ * ```ts
+ * canRenFun() // => void
+ * ```
+ *
+*/
+
+const canRenFun = () : void => { // What: Cancel Rename Function. Why: A "Back" out of the rgiObj step must discard whatever was typed without exiting Edit Mode. How: This resets the real input's value to pgtNamStr, then blurs it a frame later so the blur's own commit reads as a no-op.
+
+
+	const renInpEle = renInpFun(); // What: Rename Input Element. Why: This must only act on the real, currently-open rename input. How: This looks it up fresh through renInpFun, since it may not exist outside Edit Mode.
+
+
+	if ( !renInpEle ) return; // What: Missing Input Guard. Why: A "Back" that lands here with the input already gone (never opened, or already closed) has nothing to reset. How: This returns early whenever renInpEle was not found.
+
+
+
+	renInpEle.value = pgtNamStr; // What: Input Value Reset. Why: The dispatched 'input' event below must carry the real name, not whatever the user typed. How: This overwrites renInpEle's own value with pgtNamStr.
+
+
+	renInpEle.dispatchEvent( new Event( 'input', { bubbles : true } ) ); // What: Input Event Dispatch. Why: React's own onChange (setDraNamStr) must see this reset value to update its own draft state. How: This dispatches a bubbling native 'input' event off renInpEle.
+
+	requestAnimationFrame( () => renInpEle.blur() ); // What: Deferred Blur Call. Why: Blurring in the same tick would read the already-defined cmtEdiFun closure's own stale, pre-reset draft and genuinely rename the group. How: This defers the blur a frame, after React's own re-render has updated draft to the reset value.
+
+
+};
+
+// #endregion canRenFun
 
 // #endregion Helpers
 
