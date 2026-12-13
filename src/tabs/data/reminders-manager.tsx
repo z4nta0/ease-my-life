@@ -122,6 +122,12 @@ const ITE_SOR_ARR = [ // What: Item Sort Array. Why: RemManCom's own Items list 
 
 // #endregion ITE_SOR_ARR
 
+
+
+const REM_CON_STR = '__reminders';       // What: Reminders Controls String. Why: The Controls disclosure's collapse key is read and toggled in several places. How: This is the reserved key checked against the collapse map and passed to togColFun.
+const REM_ITE_STR = '__reminders:items'; // What: Reminders Items String. Why: The Items disclosure's collapse key is read and toggled in several places. How: This is the reserved key checked against the collapse map and passed to togColFun.
+const REM_MAI_STR = '__reminders_main';  // What: Reminders Main String. Why: The main section's collapse key is read and toggled in several places. How: This is the reserved key checked against the collapse map and passed to togColFun.
+
 // #endregion Constants
 
 
@@ -848,16 +854,16 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 
 	// #region Category State
 
-	const colMaiMap = colMapFun( staAppObj );                    // What: Collapsed Main Map. Why: The main section and its Controls and Items sub-panels each remember their own collapse state (like the pickers), so it survives tab switches. How: This reads staAppObj's own ui.controlsCollapsed, falling back to an empty object.
-	const secOpeBoo = colMaiMap[ '__reminders_main' ] === false; // What: Section Open Boolean. Why: This reserved key defaults collapsed, so absent means collapsed and an explicit false means expanded. How: This checks colMaiMap's own '__reminders_main' entry against exactly false.
+	const colMaiMap = colMapFun( staAppObj );             // What: Collapsed Main Map. Why: The main section and its Controls and Items sub-panels each remember their own collapse state (like the pickers), so it survives tab switches. How: This reads staAppObj's own ui.controlsCollapsed, falling back to an empty object.
+	const secOpeBoo = colMaiMap[ REM_MAI_STR ] === false; // What: Section Open Boolean. Why: This reserved key defaults collapsed, so absent means collapsed and an explicit false means expanded. How: This checks colMaiMap's own '__reminders_main' entry against exactly false.
 
 
-	const togMaiFun = () => actStoObj.togColFun( '__reminders_main', true ); // What: Toggle Main Function. Why: The header's own clickable area needs a single call to flip the main section's own collapse state. How: This calls actStoObj.togColFun against the same reserved key.
+	const togMaiFun = () => actStoObj.togColFun( REM_MAI_STR, true ); // What: Toggle Main Function. Why: The header's own clickable area needs a single call to flip the main section's own collapse state. How: This calls actStoObj.togColFun against the same reserved key.
 
 
 
-	const conColBoo = !!colMaiMap[ '__reminders' ];                    // What: Controls Collapsed Boolean. Why: The Controls disclosure defaults open, so absent means open. How: This checks colMaiMap's own '__reminders' entry.
-	const iteColBoo = !!colMaiMap[ '__reminders:items' ];              // What: Items Collapsed Boolean. Why: The Items disclosure likewise defaults open. How: This checks colMaiMap's own '__reminders:items' entry.
+	const conColBoo = !!colMaiMap[ REM_CON_STR ];                      // What: Controls Collapsed Boolean. Why: The Controls disclosure defaults open, so absent means open. How: This checks colMaiMap's own '__reminders' entry.
+	const iteColBoo = !!colMaiMap[ REM_ITE_STR ];                      // What: Items Collapsed Boolean. Why: The Items disclosure likewise defaults open. How: This checks colMaiMap's own '__reminders:items' entry.
 	const norOptObj = TAS_NAM_OBJ.norOptFun( staAppObj.reminderOpts ); // What: Normalized Options Object. Why: OptMatCom needs a fully-shaped { once, recurring } object even from an older or partial saved staAppObj. How: This calls TAS_NAM_OBJ.norOptFun against staAppObj's own reminderOpts.
 	const tutProBoo = ONB_CHE_OBJ.tutProFun( staAppObj );              // What: Tutorial Progress Boolean. Why: "New reminder" is a second, independent path to a real reminder, reachable from this page, and must stay disabled during any onboarding tutorial the same way RemSecCom's own add button does. How: This calls ONB_CHE_OBJ.tutProFun against staAppObj.
 
@@ -929,7 +935,7 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 		setOpeIdeStr( buiTasObj.id ); // What: Open Row Stage Call. Why: The new reminder's own editor should open immediately so the user can fill it in. How: This sets opeIdeStr to the new ID.
 
 
-		if ( !secOpeBoo ) actStoObj.togColFun( '__reminders_main', true ); // What: Main Section Expand Guard. Why: The newly-open editor must actually be visible, which requires the main section itself to be expanded. How: This expands the main section only while it was collapsed.
+		if ( !secOpeBoo ) actStoObj.togColFun( REM_MAI_STR, true ); // What: Main Section Expand Guard. Why: The newly-open editor must actually be visible, which requires the main section itself to be expanded. How: This expands the main section only while it was collapsed.
 
 
 	};
@@ -976,7 +982,7 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 						kicTexStr='Controls'
 						sumTexStr={ `${ REM_MAT_ARR.length } settings` }
 
-						onClick={ () => actStoObj.togColFun( '__reminders' ) }
+						onClick={ () => actStoObj.togColFun( REM_CON_STR ) }
 					/>{ /* What: Disclosure Toggle Component. Why: Controls is a nested collapsible, open by default, remembered per section. How: This toggles conColBoo via actStoObj.togColFun, hinting at REM_MAT_ARR's own length while collapsed. */ }
 
 
@@ -991,7 +997,7 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 							actStoObj={ actStoObj }
 							remOptObj={ norOptObj }
 
-							onCloConFun={ () => actStoObj.togColFun( '__reminders' ) }
+							onCloConFun={ () => actStoObj.togColFun( REM_CON_STR ) }
 						/>{ /* What: Option Matrix Component. Why: This is the actual once/recurring participation matrix, editing the normalized reminderOpts shape. How: This closes back via onCloConFun, collapsing the Controls disclosure above. */ }
 
 
@@ -1004,7 +1010,7 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 						kicTexStr='Items'
 						sumTexStr={ `${ visTasArr.length } ${ visTasArr.length === 1 ? 'item' : 'items' }` }
 
-						onClick={ () => actStoObj.togColFun( '__reminders:items' ) }
+						onClick={ () => actStoObj.togColFun( REM_ITE_STR ) }
 					/>{ /* What: Disclosure Toggle Component. Why: Items is a nested collapsible, open by default, remembered per section. How: This toggles iteColBoo via actStoObj.togColFun, hinting at how many reminders it holds while collapsed. */ }
 
 
