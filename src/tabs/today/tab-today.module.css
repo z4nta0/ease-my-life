@@ -1922,6 +1922,16 @@
 
 
 
+/* #region todGroSec */
+
+/* What: Today Group Section Pointer. Why: The App Features section, pinned below the groups, stacks its header and cards the same way a group does. How: Its base rule sits in the todGroSec region under groDraDiv, and the group-only variants there never reach it. */
+
+/* What: Today List Div Pointer. Why: The App Features cards share the column a group's cards stack in. How: Its rule sits in the todLisDiv region under groDraDiv. */
+
+/* #endregion todGroSec */
+
+
+
 /* #region onbCarDiv */
 
 .onbCarDiv { /* What: Onboarding Card Div. Why: The Generate and empty-state cards read as dashed accent prompts in the list. How: This draws a centered dashed soft-accent card stacking its icon, heading, text, and action, and eases the fill and border color it takes when its tutorials are still needed. */
