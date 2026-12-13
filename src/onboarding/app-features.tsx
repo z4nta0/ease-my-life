@@ -481,7 +481,7 @@ const buiTesFun = ( feaIdeStr : string, actStoObj : ActStoTyp, alrProBoo : boole
 
 						const opeHeaEle = document.querySelector< HTMLElement >( '[data-element-name-hook~="datLisDiv"] [data-element-name-hook~="catHeaBut"][aria-expanded="true"]' ); // What: Open Header Element. Why: This must find whichever picker header the user just clicked open. How: This looks up the one .catHeaBut currently marked expanded.
 						const catSecEle = opeHeaEle && opeHeaEle.closest< HTMLElement >( '[data-element-name-hook~="datCatSec"]' );                                                     // What: Category Section Element. Why: The picker's own ID and Controls/Items buttons live on its enclosing datCatSec section. How: This walks up from opeHeaEle to its closest datCatSec ancestor.
-						const picIdeStr = catSecEle && catSecEle.dataset.pickerRowIdentifier;                                                                                           // What: Picker Identifier String. Why: actStoObj.togColFun needs this picker's own real ID. How: This reads catSecEle's own data-picker-row-identifier attribute.
+						const picIdeStr = picIdeFun( catSecEle );                                                                                                                       // What: Picker Identifier String. Why: actStoObj.togColFun needs this picker's own real ID. How: This reads it from catSecEle through picIdeFun.
 						const heaButArr = catSecEle ? [ ...catSecEle.querySelectorAll< HTMLElement >( '[data-element-name-hook~="catTogBut"]' ) ] : [];                                 // What: Header Button Array. Why: The Controls header (index 0) and Items header (index 1) both need checking. How: This collects every .catTogBut button inside catSecEle into a plain array.
 
 						// #endregion Open Picker Lookup
@@ -554,12 +554,11 @@ const buiTesFun = ( feaIdeStr : string, actStoObj : ActStoTyp, alrProBoo : boole
 				runFun : () => { // What: Run Function. Why: The Items Section step's own box must read as uncluttered, with Controls collapsed again. How: This finds the real Controls header, then collapses it only if it's still expanded. // Re-collapses Controls on the way to the Items Section step, same "clean slate" requirement as the previous step's own runFun, that step highlights this same picker box again and needs Controls collapsed for it to look uncluttered. Controls is already mounted here (unlike the Your Pickers step's own case, which had to poll for it), so no async wait is needed, just a direct actStoObj.togColFun call, guarded on aria-expanded so this is a no-op if the user already collapsed it themselves while exploring.
 
 
-					const conHeaEle = document.querySelector< HTMLElement >( CON_HEA_STR );                                     // What: Controls Header Element. Why: This is the real control this step must collapse on the way out. How: This looks it up fresh, since it only exists while a picker is expanded.
-					const catSecEle = conHeaEle && conHeaEle.closest< HTMLElement >( '[data-element-name-hook~="datCatSec"]' ); // What: Category Section Element. Why: The picker's own ID lives on its enclosing datCatSec section. How: This walks up from conHeaEle to its closest datCatSec ancestor.
-					const picIdeStr = catSecEle && catSecEle.dataset.pickerRowIdentifier;                                       // What: Picker Identifier String. Why: actStoObj.togColFun needs this picker's own real ID. How: This reads catSecEle's own data-picker-row-identifier attribute.
+					const conHeaEle = document.querySelector< HTMLElement >( CON_HEA_STR ); // What: Controls Header Element. Why: This is the real control this step must collapse on the way out. How: This looks it up fresh, since it only exists while a picker is expanded.
+					const picIdeStr = picIdeFun( conHeaEle );                               // What: Picker Identifier String. Why: actStoObj.togColFun needs this picker's own real ID. How: This reads it from conHeaEle through picIdeFun.
 
 
-					if ( picIdeStr && conHeaEle.getAttribute( 'aria-expanded' ) === 'true' ) actStoObj.togColFun( conKeyFun( picIdeStr ) ); // What: Controls Collapse Call. Why: This must only fire when Controls is still actually expanded. How: This toggles the picker's own ':controls' section closed.
+					if ( conHeaEle && picIdeStr && conHeaEle.getAttribute( 'aria-expanded' ) === 'true' ) actStoObj.togColFun( conKeyFun( picIdeStr ) ); // What: Controls Collapse Call. Why: This must only fire when Controls is still actually expanded. How: This toggles the picker's own ':controls' section closed.
 
 
 				}
@@ -907,6 +906,46 @@ const cliHelFun = () : void => { // What: Click Help Function. Why: Back and Ski
 
 // #endregion cliHelFun
 
+
+
+// #region picIdeFun
+
+/**
+ * picIdeFun = Picker Identifier Function
+ *
+ * @summary
+ * Reads the ID of the picker whose Data tab card holds the given element. It
+ * walks up from the element (or starts at it, when it is the card itself) to
+ * its closest category section and reads the picker ID that section carries.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param eleObj - Element Object: The element inside a picker's card, the
+ *                 card itself, or null when none was found.
+ *
+ * @returns The picker's ID, or null when the element is missing or sits in no
+ *          picker card.
+ *
+ * @example
+ * ```ts
+ * picIdeFun(conHeaEle) // => 'p_abc'
+ * ```
+ *
+*/
+
+const picIdeFun = ( eleObj : HTMLElement | null ) : string | null => { // What: Picker Identifier Function. Why: Several tour steps need the picker ID of the card they are working in. How: This finds the closest category section and reads its picker row identifier.
+
+
+	const catSecEle = eleObj && eleObj.closest< HTMLElement >( '[data-element-name-hook~="datCatSec"]' ); // What: Category Section Element. Why: The picker's own ID lives on its enclosing datCatSec section. How: This walks up from eleObj to its closest datCatSec ancestor, or is null for no element.
+
+
+	return ( catSecEle && catSecEle.dataset.pickerRowIdentifier ) || null; // What: Picker Identifier Return. Why: A missing section or an absent attribute both mean no picker was found. How: This returns the section's own data-picker-row-identifier value, or null.
+
+
+};
+
+// #endregion picIdeFun
+
 // #endregion Helpers
 
 
@@ -1200,7 +1239,7 @@ function FeaTouCom ( { actIdeStr, actStoObj, feaIdeStr, onCloTouFun, selTabFun, 
 
 
 						const catSecEle = document.querySelector< HTMLElement >( WHO_PIC_STR );               // What: Category Section Element. Why: The picker's own ID and Items header both live on its enclosing datCatSec section. How: This looks up the one currently-expanded picker's own section.
-						const picIdeStr = catSecEle && catSecEle.dataset.pickerRowIdentifier;                 // What: Picker Identifier String. Why: actStoObj.togColFun needs this picker's own real ID. How: This reads catSecEle's own data-picker-row-identifier attribute.
+						const picIdeStr = picIdeFun( catSecEle );                                             // What: Picker Identifier String. Why: actStoObj.togColFun needs this picker's own real ID. How: This reads it from catSecEle through picIdeFun.
 						const iteHeaEle = catSecEle && catSecEle.querySelector< HTMLElement >( ITE_HEA_STR ); // What: Items Header Element. Why: This is the real control whose own aria-expanded state must be read. How: This looks it up fresh, since it only exists while a picker is expanded.
 
 
