@@ -546,6 +546,16 @@
 
 /* #endregion scoTabDiv */
 
+/* #endregion filRowDiv */
+
+
+
+/* #region filRowDiv */
+
+/* What: Filter Row Div Pointer. Why: The Range row stacks its label above its rail the same way the Show row does. How: Its rule is written once, in the filRowDiv region above. */
+
+/* What: Filter Label Span Pointer. Why: The Range row's label is set in the same quiet mono type as the Show row's. How: Its rule is written once, in the filRowDiv region above. */
+
 
 
 /* #region ranPilDiv */
