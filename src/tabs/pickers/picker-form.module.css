@@ -1413,14 +1413,14 @@
 .pooRowDiv--insert { /* What: Pool Row Div Insert. Why: A just-saved item glides into place at the bottom of the pool. How: This plays the insert, cleared by the row's own animationend handler. */
 
 
-	animation : pooRowDivInsertFadeIn var( --dur-ani-p02 ) var( --mot-ove-eas ) both; /* Duration Animation Base Plus 2 ~= 277.0ms, Motion Overshoot Easing = cubic-bezier( .34, 1.2, .5, 1 ) */
+	animation : global( pooRowDivInsertFadeIn ) var( --dur-ani-p02 ) var( --mot-ove-eas ) both; /* Duration Animation Base Plus 2 ~= 277.0ms, Motion Overshoot Easing = cubic-bezier( .34, 1.2, .5, 1 ) */
 
 
 }
 .pooRowDiv--removing { /* What: Pool Row Div Removing. Why: A deleted row collapses and fades, letting the rows below slide up. How: This plays the removal, whose end drives the actual delete. */
 
 
-	animation : pooRowDivRemoveFold var( --dur-ani-p03 ) var( --mot-acc-eas ) forwards; /* Duration Animation Base Plus 3 ~= 366.9ms, Motion Accelerate Easing = cubic-bezier( .4, 0, 1, 1 ) */
+	animation : global( pooRowDivRemoveFold ) var( --dur-ani-p03 ) var( --mot-acc-eas ) forwards; /* Duration Animation Base Plus 3 ~= 366.9ms, Motion Accelerate Easing = cubic-bezier( .4, 0, 1, 1 ) */
 	overflow  : hidden;
 
 
@@ -1433,56 +1433,6 @@
 
 
 		animation-duration : .01ms;
-
-
-	}
-
-
-}
-@keyframes pooRowDivInsertFadeIn { /* What: Pool Row Div Insert Fade In Keyframes. Why: A short rise reads as the item settling in. How: This fades the row in from below. */
-
-
-	from {
-
-
-		opacity   : 0;
-		transform : translateY( var( --spa-ver-bas ) ); /* Spacing Vertical Base ~= 14.572px */
-
-
-	}
-
-	to {
-
-
-		opacity   : 1;
-		transform : none;
-
-
-	}
-
-
-}
-
-@keyframes pooRowDivRemoveFold { /* What: Pool Row Div Remove Fold Keyframes. Why: The row should fold away rather than vanish. How: This fades it while collapsing its height, padding, and divider. */
-
-
-	from {
-
-
-		max-height : calc( var( --ver-rhy-p09 ) * 1rem ); /* Vertical Rhythm Base Plus 9 ~= 183.074px */ /* What: Layout Collapse. Why: The rows below have to slide up into the removed row's place, which a transform can't make them do. How: This shrinks the row's own box so the list closes the gap as it fades. */
-		opacity    : 1;
-
-
-	}
-
-	to {
-
-
-		border-bottom-width : 0; /* What: Layout Collapse. Why: The rows below have to slide up into the removed row's place, which a transform can't make them do. How: This shrinks the row's own box so the list closes the gap as it fades. */
-		max-height          : 0; /* What: Layout Collapse. Why: The rows below have to slide up into the removed row's place, which a transform can't make them do. How: This shrinks the row's own box so the list closes the gap as it fades. */
-		opacity             : 0;
-		padding-bottom      : 0; /* What: Layout Collapse. Why: The rows below have to slide up into the removed row's place, which a transform can't make them do. How: This shrinks the row's own box so the list closes the gap as it fades. */
-		padding-top         : 0; /* What: Layout Collapse. Why: The rows below have to slide up into the removed row's place, which a transform can't make them do. How: This shrinks the row's own box so the list closes the gap as it fades. */
 
 
 	}

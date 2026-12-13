@@ -1076,6 +1076,57 @@ body[data-tour-active] { /* What: Tour Running. Why: While a tour runs, every ta
 
 }
 
+@keyframes pooRowDivInsertFadeIn { /* What: Pool Row Div Insert Fade In Keyframes. Why: A short rise reads as the item settling in. How: This fades the row in from below. */
+
+
+	from {
+
+
+		opacity   : 0;
+		transform : translateY( var( --spa-ver-bas ) ); /* Spacing Vertical Base ~= 14.572px */
+
+
+	}
+
+	to {
+
+
+		opacity   : 1;
+		transform : none;
+
+
+	}
+
+
+}
+
+@keyframes pooRowDivRemoveFold { /* What: Pool Row Div Remove Fold Keyframes. Why: The row should fold away rather than vanish. How: This fades it while collapsing its height, padding, and divider. */
+
+
+	from {
+
+
+		max-height : calc( var( --ver-rhy-p09 ) * 1rem ); /* Vertical Rhythm Base Plus 9 ~= 183.074px */ /* What: Layout Collapse. Why: The rows below have to slide up into the removed row's place, which a transform can't make them do. How: This shrinks the row's own box so the list closes the gap as it fades. */
+		opacity    : 1;
+
+
+	}
+
+	to {
+
+
+		border-bottom-width : 0; /* What: Layout Collapse. Why: The rows below have to slide up into the removed row's place, which a transform can't make them do. How: This shrinks the row's own box so the list closes the gap as it fades. */
+		max-height          : 0; /* What: Layout Collapse. Why: The rows below have to slide up into the removed row's place, which a transform can't make them do. How: This shrinks the row's own box so the list closes the gap as it fades. */
+		opacity             : 0;
+		padding-bottom      : 0; /* What: Layout Collapse. Why: The rows below have to slide up into the removed row's place, which a transform can't make them do. How: This shrinks the row's own box so the list closes the gap as it fades. */
+		padding-top         : 0; /* What: Layout Collapse. Why: The rows below have to slide up into the removed row's place, which a transform can't make them do. How: This shrinks the row's own box so the list closes the gap as it fades. */
+
+
+	}
+
+
+}
+
 @keyframes rowInsertSlideIn { /* What: Row Insert Slide In Keyframes. Why: A freshly added reminder or item row should read as a deliberate insertion, while its editor expands below it. How: This fades the row in while sliding it down one m02 spacing step. */
 
 
