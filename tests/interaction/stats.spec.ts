@@ -4,9 +4,8 @@
 // #region Imports
 
 import { expect    } from '@playwright/test';    // What: Expect. Why: Every flow asserts what it shows. How: This makes the assertions.
-import { opeFixFun } from '../support/app.ts';   // What: Open Fixture Function. Why: Stats needs real history to show. How: This opens the backup on a fixed day.
+import { opeTabFun } from '../support/app.ts';   // What: Open Tab Function. Why: Each flow starts on one tab with real data. How: This loads the backup, opens the app, and switches to the tab.
 import { regErrFun } from '../support/watch.ts'; // What: Register Errors Function. Why: A flow fails on any page error. How: This registers the check and starts each test's watcher.
-import { selTabFun } from '../support/app.ts';   // What: Select Tab Function. Why: Every flow runs on the Stats tab. How: This switches to it.
 import { test      } from '@playwright/test';    // What: Test. Why: Each flow is its own test. How: This declares them.
 
 // #endregion Imports
@@ -38,9 +37,7 @@ test.beforeEach( async ( { page : curPagObj } ) => { // What: Setup Hook. Why: E
 	staErrFun( curPagObj ); // What: Error Watch Call. Why: Errors are collected from the start. How: This attaches the watcher.
 
 
-	await opeFixFun( curPagObj ); // What: App Open Call. Why: Flows start on the fixed day. How: This opens the backup.
-
-	await selTabFun( curPagObj, 'stats' ); // What: Tab Switch Call. Why: Every flow runs on the Stats tab. How: This switches to it.
+	await opeTabFun( curPagObj, 'stats' ); // What: Stats Tab Open Call. Why: Every flow runs on the Stats tab. How: This loads the backup, opens the app, and switches to the Stats tab.
 
 
 } );

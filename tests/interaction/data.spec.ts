@@ -6,12 +6,11 @@
 import { opeCarFun } from '../support/app.ts';     // What: Open Card Function. Why: A closed Data card hides its sections. How: This opens the card's header when it reads closed.
 import { opeConFun } from '../support/app.ts';     // What: Open Conditional Function. Why: The Conditionals card must be open for its add button. How: This finds the card and opens it when it reads closed.
 import { opeDisFun } from '../support/app.ts';     // What: Open Disclosure Function. Why: A closed Data section hides the editor a flow needs. How: This presses the button when it reads closed.
-import { opeFixFun } from '../support/app.ts';     // What: Open Fixture Function. Why: Each flow starts from real data. How: This opens the backup on a fixed day.
 import { opePicFun } from '../support/app.ts';     // What: Open Picker Function. Why: Flows edit the first picker through its controls. How: This opens its card and controls.
+import { opeTabFun } from '../support/app.ts';     // What: Open Tab Function. Why: Each flow starts on one tab with real data. How: This loads the backup, opens the app, and switches to the tab.
 import { picCarFun } from '../support/app.ts';     // What: Picker Card Function. Why: Most flows use the first picker card. How: This finds it.
 import { reaStaFun } from '../support/storage.ts'; // What: Read State Function. Why: Flows compare saved state before and after. How: This reads it.
 import { regErrFun } from '../support/watch.ts';   // What: Register Errors Function. Why: A flow fails on any page error. How: This registers the check and starts each test's watcher.
-import { selTabFun } from '../support/app.ts';     // What: Select Tab Function. Why: Every flow runs on the Data tab. How: This switches to it.
 import { test      } from '@playwright/test';      // What: Test. Why: Each flow is its own test. How: This declares them.
 import { waiStaFun } from '../support/storage.ts'; // What: Wait State Function. Why: Saves land a moment after each action. How: This waits for them.
 
@@ -43,9 +42,7 @@ test.beforeEach( async ( { page : curPagObj } ) => { // What: Setup Hook. Why: E
 	staErrFun( curPagObj ); // What: Error Watch Call. Why: Errors are collected from the start. How: This attaches the watcher.
 
 
-	await opeFixFun( curPagObj ); // What: App Open Call. Why: Flows start on the fixed day. How: This opens the backup.
-
-	await selTabFun( curPagObj, 'data' ); // What: Tab Switch Call. Why: Every flow runs on the Data tab. How: This switches to it.
+	await opeTabFun( curPagObj, 'data' ); // What: Data Tab Open Call. Why: Every flow runs on the Data tab. How: This loads the backup, opens the app, and switches to the Data tab.
 
 
 } );

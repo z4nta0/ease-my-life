@@ -5,13 +5,12 @@
 
 import { crePicFun } from '../support/app.ts';     // What: Create Picker Function. Why: The form flow builds a picker. How: This fills the form and creates the picker.
 import { expect    } from '@playwright/test';      // What: Expect. Why: Flows and the error check assert on what they changed and on page errors. How: This makes the assertions.
-import { opeFixFun } from '../support/app.ts';     // What: Open Fixture Function. Why: Each flow starts from real data. How: This opens the backup on a fixed day.
+import { opeTabFun } from '../support/app.ts';     // What: Open Tab Function. Why: Each flow starts on one tab with real data. How: This loads the backup, opens the app, and switches to the tab.
 import { picOneFun } from '../support/today.ts';   // What: Pick One Function. Why: Each send starts from a pick the reel has settled on. How: This picks and waits for the send button.
 import { rcdAniFun } from '../support/watch.ts';   // What: Record Animations Function. Why: Flows confirm their animations played. How: This starts recording.
 import { reaStaFun } from '../support/storage.ts'; // What: Read State Function. Why: Flows compare saved state before and after. How: This reads it.
 import { regErrFun } from '../support/watch.ts';   // What: Register Errors Function. Why: A flow fails on any page error. How: This registers the check and starts each test's watcher.
 import { seeAniFun } from '../support/watch.ts';   // What: Seen Animation Function. Why: Flows confirm their animations played. How: This checks the record.
-import { selTabFun } from '../support/app.ts';     // What: Select Tab Function. Why: Every flow runs on the Pickers tab. How: This switches to it.
 import { test      } from '@playwright/test';      // What: Test. Why: Each flow is its own test. How: This declares them.
 import { waiStaFun } from '../support/storage.ts'; // What: Wait State Function. Why: Saves land a moment after each action. How: This waits for them.
 
@@ -57,9 +56,7 @@ test.beforeEach( async ( { page : curPagObj } ) => { // What: Setup Hook. Why: E
 	staErrFun( curPagObj ); // What: Error Watch Call. Why: Errors are collected from the start. How: This attaches the watcher.
 
 
-	await opeFixFun( curPagObj ); // What: App Open Call. Why: Flows start on the fixed day. How: This opens the backup.
-
-	await selTabFun( curPagObj, 'picker' ); // What: Tab Switch Call. Why: Every flow runs on the Pickers tab. How: This switches to it.
+	await opeTabFun( curPagObj, 'picker' ); // What: Pickers Tab Open Call. Why: Every flow runs on the Pickers tab. How: This loads the backup, opens the app, and switches to the Pickers tab.
 
 
 } );

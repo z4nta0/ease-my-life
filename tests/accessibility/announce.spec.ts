@@ -12,15 +12,14 @@ import { HOL_NAM_STR } from '../support/app.ts';    // What: Holiday Name String
 import { opeCarFun   } from '../support/app.ts';    // What: Open Card Function. Why: A closed Data card hides the rows each result needs. How: This opens the card's header when it reads closed.
 import { opeCasFun   } from '../support/app.ts';    // What: Open Card-Section Function. Why: A card and one of its sections open together. How: This opens the card, then the section.
 import { opeConFun   } from '../support/app.ts';    // What: Open Conditional Function. Why: Each check works inside the opened Conditionals card. How: This finds the card and opens it when it reads closed.
-import { opeDatFun   } from '../support/app.ts';    // What: Open Data Function. Why: Each check starts on the Data tab with real data. How: This loads the backup, opens the app, and switches to the tab.
 import { opeDisFun   } from '../support/app.ts';    // What: Open Disclosure Function. Why: A closed Data section hides the rows each result needs. How: This presses the button when it reads closed.
 import { opeFixFun   } from '../support/app.ts';    // What: Open Fixture Function. Why: The Settings tab needs the app loaded with data. How: This loads the backup and opens the app.
 import { opeImpFun   } from '../support/states.ts'; // What: Open Import Function. Why: The import results need the confirm row open and settled. How: This exports the backup, chooses it on the import row, and waits for the confirm button to hold focus.
 import { opeResFun   } from '../support/states.ts'; // What: Open Reset Function. Why: The reset result needs the confirm pair open and settled. How: This presses the reset row's "Reset" and waits for the pair.
 import { opeSupFun   } from '../support/states.ts'; // What: Open Support Function. Why: The form opens from its Settings row. How: This presses "Contact Support".
+import { opeTabFun   } from '../support/app.ts';    // What: Open Tab Function. Why: Each check starts on one tab with real data. How: This loads the backup, opens the app, and switches to the tab.
 import { picCarFun   } from '../support/app.ts';    // What: Picker Card Function. Why: Each flow works in the first picker's card. How: This finds the card.
 import { REM_CAR_STR } from '../support/today.ts';  // What: Reminder Card String. Why: The skip works on a real reminder card. How: This selects it, leaving out tutorials.
-import { selTabFun   } from '../support/app.ts';    // What: Select Tab Function. Why: Each form lives on its own tab. How: This switches to it.
 import { senFilFun   } from '../support/app.ts';    // What: Send Filled Function. Why: The failed, sent, and copied checks send the form with the server's answer faked. How: This fills the open form, fakes the answer, and presses "Send".
 import { subHolFun   } from '../support/app.ts';    // What: Submit Holiday Function. Why: The holiday result needs a holiday added through the real form. How: This fills the form and presses "Add".
 import { test        } from '@playwright/test';     // What: Test. Why: Each check is its own test. How: This declares them.
@@ -94,9 +93,7 @@ const STA_LOC_STR = '[class*="senStaSpa"]';                   // What: Status Lo
 async function opeForFun ( curPagObj : Page ) : Promise< void > {
 
 
-	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The tab should hold real data, the way it's used. How: This loads the backup and opens the app.
-
-	await selTabFun( curPagObj, 'settings' ); // What: Settings Tab Call. Why: The form lives there. How: This switches to the Settings tab.
+	await opeTabFun( curPagObj, 'settings' ); // What: Settings Tab Open Call. Why: The form lives there. How: This loads the backup, opens the app, and switches to the Settings tab.
 
 	await opeSupFun( curPagObj ); // What: Support Open Call. Why: The form opens from its row. How: This presses the button.
 
@@ -211,9 +208,7 @@ test( 'the shared live region is in the page and empty on load', async ( { page 
 test( 'a created picker is announced and focus moves to its heading', async ( { page : curPagObj } ) => { // What: Picker Created Test. Why: The create form disappears on save, so the result has to be announced and focus has to land on what replaces it. How: This creates a picker on the Pickers tab and checks the shared region and the focus.
 
 
-	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The Pickers tab needs real groups to choose from. How: This loads the backup and opens the app.
-
-	await selTabFun( curPagObj, 'picker' ); // What: Pickers Tab Call. Why: The form lives there. How: This switches to the tab.
+	await opeTabFun( curPagObj, 'picker' ); // What: Pickers Tab Open Call. Why: The form lives there. How: This loads the backup, opens the app, and switches to the Pickers tab.
 
 
 
@@ -232,9 +227,7 @@ test( 'a created picker is announced and focus moves to its heading', async ( { 
 test( 'a saved picker edit is announced and focus moves to its heading', async ( { page : curPagObj } ) => { // What: Picker Saved Test. Why: The edit form disappears on save, so the result has to be announced and focus has to land on what replaces it. How: This saves an edit on the Pickers tab and checks the shared region and the focus.
 
 
-	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The Pickers tab needs a real picker to edit. How: This loads the backup and opens the app.
-
-	await selTabFun( curPagObj, 'picker' ); // What: Pickers Tab Call. Why: The edit button lives there. How: This switches to the tab.
+	await opeTabFun( curPagObj, 'picker' ); // What: Pickers Tab Open Call. Why: The edit button lives there. How: This loads the backup, opens the app, and switches to the Pickers tab.
 
 	await curPagObj.locator( '[data-element-name-hook~="picEdiBut"]' ).click(); // What: Edit Open Call. Why: The edit form opens from the picker's own button. How: This presses it.
 
@@ -252,7 +245,7 @@ test( 'a saved picker edit is announced and focus moves to its heading', async (
 test( 'a created Data tab picker is announced and focus moves to its card', async ( { page : curPagObj } ) => { // What: Data Picker Created Test. Why: The draft's controls disappear on save, so the result has to be announced and focus has to land on what replaces them. How: This saves a draft on the Data tab and checks the shared region and the focus.
 
 
-	await opeDatFun( curPagObj ); // What: Data Tab Open Call. Why: The draft lives there. How: This loads the backup, opens the app, and switches to the Data tab.
+	await opeTabFun( curPagObj, 'data' ); // What: Data Tab Open Call. Why: The draft lives there. How: This loads the backup, opens the app, and switches to the Data tab.
 
 
 
@@ -288,9 +281,7 @@ test( 'a created Data tab picker is announced and focus moves to its card', asyn
 test( 'an added holiday is announced and focus stays in the name field', async ( { page : curPagObj } ) => { // What: Holiday Added Test. Why: Adding a holiday disables the focused "Add" button, so the result has to be announced and focus has to move on. How: This adds a holiday on the Settings tab and checks the shared region and the focus.
 
 
-	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The Settings tab needs the app loaded with data. How: This loads the backup and opens the app.
-
-	await selTabFun( curPagObj, 'settings' ); // What: Settings Tab Call. Why: The holiday form lives there. How: This switches to the tab.
+	await opeTabFun( curPagObj, 'settings' ); // What: Settings Tab Open Call. Why: The holiday form lives there. How: This loads the backup, opens the app, and switches to the Settings tab.
 
 	await subHolFun( curPagObj, 'Announced Holiday', '2026-11-03' ); // What: Holiday Submit Call. Why: The note shows once a holiday is added. How: This names, dates, and adds one.
 
@@ -332,7 +323,7 @@ test( 'a copied address is announced through the shared live region', async ( { 
 test( 'a deleted Data tab reminder is announced through the shared live region', async ( { page : curPagObj } ) => { // What: Reminder Deleted Test. Why: A confirmed delete removes the row with the focused "Delete", so the result has to be announced. How: This opens the first reminder's row, confirms its delete from the keyboard, and checks the shared region holds the note.
 
 
-	await opeDatFun( curPagObj ); // What: Data Tab Open Call. Why: The Reminders section lives there. How: This loads the backup, opens the app, and switches to the Data tab.
+	await opeTabFun( curPagObj, 'data' ); // What: Data Tab Open Call. Why: The Reminders section lives there. How: This loads the backup, opens the app, and switches to the Data tab.
 
 	const remSecLoc = curPagObj.locator( '[data-element-name-hook~="remCatSec"]' ); // What: Reminder Section Locator. Why: Every step works inside the Reminders card. How: This finds it.
 
@@ -358,7 +349,7 @@ test( 'a deleted Data tab reminder is announced through the shared live region',
 test( 'a saved Data tab reminder is announced through the shared live region', async ( { page : curPagObj } ) => { // What: Reminder Saved Test. Why: "Save" closes the row with the focused button, so the result has to be announced. How: This opens the first reminder's row and presses its "Save", then checks the shared region.
 
 
-	await opeDatFun( curPagObj ); // What: Data Tab Open Call. Why: The Reminders section lives there. How: This loads the backup, opens the app, and switches to the Data tab.
+	await opeTabFun( curPagObj, 'data' ); // What: Data Tab Open Call. Why: The Reminders section lives there. How: This loads the backup, opens the app, and switches to the Data tab.
 
 	const remSecLoc = curPagObj.locator( '[data-element-name-hook~="remCatSec"]' ); // What: Reminder Section Locator. Why: Every step works inside the Reminders card. How: This finds it.
 
@@ -381,7 +372,7 @@ test( 'a saved Data tab reminder is announced through the shared live region', a
 test( 'a saved Data tab conditional is announced through the shared live region', async ( { page : curPagObj } ) => { // What: Conditional Saved Test. Why: "Save" closes the row with the focused button, so the result has to be announced. How: This opens the first conditional's row and presses its "Save", then checks the shared region.
 
 
-	await opeDatFun( curPagObj ); // What: Data Tab Open Call. Why: The Conditionals section lives there. How: This loads the backup, opens the app, and switches to the Data tab.
+	await opeTabFun( curPagObj, 'data' ); // What: Data Tab Open Call. Why: The Conditionals section lives there. How: This loads the backup, opens the app, and switches to the Data tab.
 
 	const conSecLoc = await opeConFun( curPagObj ); // What: Conditional Section Locator. Why: Every step works inside the Conditionals card. How: This opens the Conditionals card and finds it.
 
@@ -399,7 +390,7 @@ test( 'a saved Data tab conditional is announced through the shared live region'
 test( 'a saved Data tab picker Controls is announced through the shared live region', async ( { page : curPagObj } ) => { // What: Picker Controls Saved Test. Why: "Save" closes Controls with the focused button, so the result has to be announced. How: This opens the first picker card's Controls and presses its "Save", then checks the shared region.
 
 
-	await opeDatFun( curPagObj ); // What: Data Tab Open Call. Why: The pickers live there. How: This loads the backup, opens the app, and switches to the Data tab.
+	await opeTabFun( curPagObj, 'data' ); // What: Data Tab Open Call. Why: The pickers live there. How: This loads the backup, opens the app, and switches to the Data tab.
 
 	const picLoc = picCarFun( curPagObj ); // What: Picker Locator. Why: Every step works inside one picker's own card. How: This finds the first picker card.
 
@@ -422,7 +413,7 @@ test( 'a saved Data tab picker Controls is announced through the shared live reg
 test( 'a saved Data tab item is announced through the shared live region', async ( { page : curPagObj } ) => { // What: Item Saved Test. Why: "Save" closes the row with the focused button, so the result has to be announced. How: This opens the first picker card's first item row and presses its "Save", then checks the shared region.
 
 
-	await opeDatFun( curPagObj ); // What: Data Tab Open Call. Why: The Items live there. How: This loads the backup, opens the app, and switches to the Data tab.
+	await opeTabFun( curPagObj, 'data' ); // What: Data Tab Open Call. Why: The Items live there. How: This loads the backup, opens the app, and switches to the Data tab.
 
 	const picLoc = picCarFun( curPagObj ); // What: Picker Locator. Why: Every step works inside one picker's own card. How: This finds the first picker card.
 
@@ -445,7 +436,7 @@ test( 'a saved Data tab item is announced through the shared live region', async
 test( 'a deleted Data tab item is announced through the shared live region', async ( { page : curPagObj } ) => { // What: Item Deleted Test. Why: A confirmed delete removes the row with the focused "Delete", so the result has to be announced. How: This opens the first picker card's first item row, confirms its delete from the keyboard, and checks the shared region holds the note.
 
 
-	await opeDatFun( curPagObj ); // What: Data Tab Open Call. Why: The Items live there. How: This loads the backup, opens the app, and switches to the Data tab.
+	await opeTabFun( curPagObj, 'data' ); // What: Data Tab Open Call. Why: The Items live there. How: This loads the backup, opens the app, and switches to the Data tab.
 
 	const picLoc = picCarFun( curPagObj ); // What: Picker Locator. Why: Every step works inside one picker's own card. How: This finds the first picker card.
 
@@ -472,7 +463,7 @@ test( 'a deleted Data tab item is announced through the shared live region', asy
 test( 'a deleted Data tab conditional is announced through the shared live region', async ( { page : curPagObj } ) => { // What: Conditional Deleted Test. Why: A confirmed delete removes the row with the focused "Delete", so the result has to be announced. How: This opens the first conditional's row, confirms its delete from the keyboard, and checks the shared region holds the note.
 
 
-	await opeDatFun( curPagObj ); // What: Data Tab Open Call. Why: The Conditionals section lives there. How: This loads the backup, opens the app, and switches to the Data tab.
+	await opeTabFun( curPagObj, 'data' ); // What: Data Tab Open Call. Why: The Conditionals section lives there. How: This loads the backup, opens the app, and switches to the Data tab.
 
 	const conSecLoc = await opeConFun( curPagObj ); // What: Conditional Section Locator. Why: Every step works inside the Conditionals card. How: This opens the Conditionals card and finds it.
 
@@ -496,7 +487,7 @@ test( 'a deleted Data tab conditional is announced through the shared live regio
 test( 'a saved Data tab reminders Controls matrix is announced through the shared live region', async ( { page : curPagObj } ) => { // What: Reminders Settings Saved Test. Why: "Save" closes the Controls body with the focused button, so the result has to be announced. How: This opens the Reminders card's Controls and presses its "Save", then checks the shared region.
 
 
-	await opeDatFun( curPagObj ); // What: Data Tab Open Call. Why: The Reminders section lives there. How: This loads the backup, opens the app, and switches to the Data tab.
+	await opeTabFun( curPagObj, 'data' ); // What: Data Tab Open Call. Why: The Reminders section lives there. How: This loads the backup, opens the app, and switches to the Data tab.
 
 	const remSecLoc = curPagObj.locator( '[data-element-name-hook~="remCatSec"]' ); // What: Reminder Section Locator. Why: Every step works inside the Reminders card. How: This finds it.
 
@@ -563,9 +554,7 @@ for ( const ansStr of [ 'granted', 'denied' ] ) { // What: Notification Answer L
 
 
 
-		await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The Settings tab needs the app loaded with data. How: This loads the backup and opens the app.
-
-		await selTabFun( curPagObj, 'settings' ); // What: Settings Tab Call. Why: The notify-me row lives there. How: This switches to the tab.
+		await opeTabFun( curPagObj, 'settings' ); // What: Settings Tab Open Call. Why: The notify-me row lives there. How: This loads the backup, opens the app, and switches to the Settings tab.
 
 		await curPagObj.getByRole( 'button', { exact : true, name : 'Enable' } ).click(); // What: Enable Click Call. Why: The press raises the prompt. How: This presses "Enable".
 
@@ -582,9 +571,7 @@ for ( const ansStr of [ 'granted', 'denied' ] ) { // What: Notification Answer L
 test( 'an exported backup is announced through the shared live region', async ( { page : curPagObj } ) => { // What: Backup Exported Test. Why: The export's file download gives a screen reader user nothing to hear, so the result has to be announced. How: This presses "Export", then checks the shared region.
 
 
-	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The export needs data to hold. How: This loads the backup and opens the app.
-
-	await selTabFun( curPagObj, 'settings' ); // What: Settings Tab Call. Why: The export row lives there. How: This switches to the tab.
+	await opeTabFun( curPagObj, 'settings' ); // What: Settings Tab Open Call. Why: The export row lives there. How: This loads the backup, opens the app, and switches to the Settings tab.
 
 
 
@@ -600,9 +587,7 @@ test( 'an exported backup is announced through the shared live region', async ( 
 test( 'a confirmed import is announced through the shared live region', async ( { page : curPagObj } ) => { // What: Backup Imported Test. Why: The confirmed import removes the confirm pair with the focused button, so the result has to be announced. How: This opens the import confirm and presses its "Import", then checks the shared region.
 
 
-	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The export that feeds the import needs data. How: This loads the backup and opens the app.
-
-	await selTabFun( curPagObj, 'settings' ); // What: Settings Tab Call. Why: The import row lives there. How: This switches to the tab.
+	await opeTabFun( curPagObj, 'settings' ); // What: Settings Tab Open Call. Why: The import row lives there. How: This loads the backup, opens the app, and switches to the Settings tab.
 
 	await opeImpFun( curPagObj ); // What: Import Confirm Open Call. Why: The confirm pair holds the button under test. How: This chooses the app's own backup and waits for the pair.
 
@@ -620,9 +605,7 @@ test( 'a confirmed import is announced through the shared live region', async ( 
 test( 'a cancelled import is announced through the shared live region', async ( { page : curPagObj } ) => { // What: Import Cancelled Test. Why: Cancelling removes the confirm pair with the focused button, so the result has to be announced. How: This opens the import confirm and presses its "Cancel", then checks the shared region.
 
 
-	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The export that feeds the import needs data. How: This loads the backup and opens the app.
-
-	await selTabFun( curPagObj, 'settings' ); // What: Settings Tab Call. Why: The import row lives there. How: This switches to the tab.
+	await opeTabFun( curPagObj, 'settings' ); // What: Settings Tab Open Call. Why: The import row lives there. How: This loads the backup, opens the app, and switches to the Settings tab.
 
 	await opeImpFun( curPagObj ); // What: Import Confirm Open Call. Why: The confirm pair holds the button under test. How: This chooses the app's own backup and waits for the pair.
 
@@ -640,9 +623,7 @@ test( 'a cancelled import is announced through the shared live region', async ( 
 test( 'an unreadable backup file is announced through the shared live region', async ( { page : curPagObj } ) => { // What: Backup Unreadable Test. Why: A file that is not a backup fails with no pair to read, so the failure has to be announced. How: This chooses a text file on the import row, then checks the shared region.
 
 
-	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The Settings tab needs the app loaded. How: This loads the backup and opens the app.
-
-	await selTabFun( curPagObj, 'settings' ); // What: Settings Tab Call. Why: The import row lives there. How: This switches to the tab.
+	await opeTabFun( curPagObj, 'settings' ); // What: Settings Tab Open Call. Why: The import row lives there. How: This loads the backup, opens the app, and switches to the Settings tab.
 
 
 
@@ -660,9 +641,7 @@ test( 'an unreadable backup file is announced through the shared live region', a
 test( 'a confirmed reset is announced through the shared live region after the reload', async ( { page : curPagObj } ) => { // What: Reset Announced Test. Why: The reset reloads the page, which would lose an announcement made before it. How: This opens the reset confirm and presses its "Reset", waits for the reload, then checks the shared region and that the note is gone.
 
 
-	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The reset needs data to wipe. How: This loads the backup and opens the app.
-
-	await selTabFun( curPagObj, 'settings' ); // What: Settings Tab Call. Why: The reset row lives there. How: This switches to the tab.
+	await opeTabFun( curPagObj, 'settings' ); // What: Settings Tab Open Call. Why: The reset row lives there. How: This loads the backup, opens the app, and switches to the Settings tab.
 
 	await opeResFun( curPagObj ); // What: Reset Confirm Open Call. Why: The confirm pair holds the button under test. How: This presses the row's "Reset" and waits for the pair.
 
