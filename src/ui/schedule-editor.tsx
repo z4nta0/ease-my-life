@@ -1195,30 +1195,20 @@ function SchEdiCom ( { aniExtBoo = false, layVarStr, onPatTasFun, staAppObj, tas
 
 
 
-						{ tasRcdObj.dateMode === 'nthWeekday' ? ( // What: Nth-Weekday Mode Check. Why: The monthly detail row's own shape depends on which date-targeting mode is selected. How: This renders the ordinal-plus-weekday selects while tasRcdObj.dateMode is 'nthWeekday', the plain day-of-month select otherwise.
+						<div className={ cssModObj.fieRowDiv }>{ /* What: Field Row Div Element. Why: Both date modes read their select together with the "On the" label as one sentence. How: This wraps the "On the" label and whichever select the date mode picks below. */ }
 
 
-							<div className={ cssModObj.fieRowDiv }>{ /* What: Field Row Div Element. Why: This mode needs 2 selects (ordinal, weekday) read together as one sentence. How: This wraps the "On the" label and both selects below. */ }
-
-
-								<span>On the</span>{ /* What: On-The Span Element. Why: This is the inline row's own leading words. How: This renders the literal text "On the". */ }
+							<span>On the</span>{ /* What: On-The Span Element. Why: This is the inline row's own leading words. How: This renders the literal text "On the". */ }
 
 
 
-								{ nthSelEle }
+							{ tasRcdObj.dateMode === 'nthWeekday' ? ( // What: Nth-Weekday Mode Check. Why: The monthly detail row's own shape depends on which date-targeting mode is selected. How: This renders the ordinal-plus-weekday selects while tasRcdObj.dateMode is 'nthWeekday', the plain day-of-month select otherwise.
 
 
-							</div>
+								nthSelEle
 
 
-						) : ( // What: Plain Date Mode Branch. Why: The default mode just needs the plain day-of-month select instead. How: This renders the else branch, taken while tasRcdObj.dateMode isn't 'nthWeekday'.
-
-
-							<div className={ cssModObj.fieRowDiv }>{ /* What: Field Row Div Element. Why: The default mode only needs the single day-of-month select read alongside its own label. How: This wraps the "On the" label and the day select below. */ }
-
-
-								<span>On the</span>{ /* What: On-The Span Element. Why: This is the inline row's own leading words. How: This renders the literal text "On the". */ }
-
+							) : ( // What: Plain Date Mode Branch. Why: The default mode just needs the plain day-of-month select instead. How: This renders the else branch, taken while tasRcdObj.dateMode isn't 'nthWeekday'.
 
 
 								<DomSelCom
@@ -1232,13 +1222,13 @@ function SchEdiCom ( { aniExtBoo = false, layVarStr, onPatTasFun, staAppObj, tas
 									desIdeStr={ schNotStr }
 
 									onChange={ ( dayValNum ) => onPatTasFun( { dayOfMonth : dayValNum } ) }
-								/>{ /* What: Day-Of-Month Select Component. Why: This is the plain 1-31 day picker for the default mode. How: This commits the chosen day as tasRcdObj's new dayOfMonth. */ }
+								/> // What: Day-Of-Month Select Component. Why: This is the plain 1-31 day picker for the default mode. How: This commits the chosen day as tasRcdObj's new dayOfMonth.
 
 
-							</div>
+							) }
 
 
-						) }
+						</div>
 
 
 
