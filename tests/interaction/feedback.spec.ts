@@ -917,6 +917,54 @@ async function attSetFun ( hanCurObj : ElementHandle< Element >, attNamStr : str
 
 
 
+// #region choProFun
+
+/**
+ * choProFun = Choose Problems Function
+ *
+ * @summary
+ * Compares two snapshots against the expectation for the page's motion
+ * setting: under reduced motion no change may ease, and otherwise every
+ * change has to ease rather than snap.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param redMotBoo - Reduced Motion Boolean: Whether the page is emulating
+ *                    reduced motion.
+ * @param froSnaArr - From Snapshot Array: The look before the change.
+ * @param tarSnaArr - Target Snapshot Array: The look after the change.
+ * @param proNamArr - Property Name Array: The properties to compare.
+ * @param desLabStr - Description Label String: The control's description,
+ *                    which opens each problem.
+ * @param staNamStr - State Name String: The change's name, such as "when
+ *                    hovered".
+ *
+ * @returns The problems found, one string each.
+ *
+ * @example
+ * ```ts
+ * choProFun(true, resSnaArr, hovSnaArr, CON_PRO_ARR, desStr, 'when hovered')
+ * // => [ ... ]
+ * ```
+ *
+*/
+
+function choProFun ( redMotBoo : boolean, froSnaArr : ReturnType< typeof snaEleFun >, tarSnaArr : ReturnType< typeof snaEleFun >, proNamArr : string[], desLabStr : string, staNamStr : string ) : string[] {
+
+
+	if ( redMotBoo ) return movProFun( froSnaArr, tarSnaArr, proNamArr, desLabStr, staNamStr ); // What: Reduced Motion Return. Why: Under reduced motion a change should switch at once. How: This returns each property that still eases.
+
+
+
+	return snaProFun( froSnaArr, tarSnaArr, proNamArr, desLabStr, staNamStr ); // What: Snap Return. Why: A change should ease rather than snap. How: This returns each property that snaps.
+
+
+}
+
+// #endregion choProFun
+
+
+
 // #region focSetFun
 
 /**
@@ -1335,54 +1383,6 @@ function stiConFun ( conCurEle : Element, conSelStr : string ) : { dowBoo : bool
 }
 
 // #endregion stiConFun
-
-
-
-// #region choProFun
-
-/**
- * choProFun = Choose Problems Function
- *
- * @summary
- * Compares two snapshots against the expectation for the page's motion
- * setting: under reduced motion no change may ease, and otherwise every
- * change has to ease rather than snap.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param redMotBoo - Reduced Motion Boolean: Whether the page is emulating
- *                    reduced motion.
- * @param froSnaArr - From Snapshot Array: The look before the change.
- * @param tarSnaArr - Target Snapshot Array: The look after the change.
- * @param proNamArr - Property Name Array: The properties to compare.
- * @param desLabStr - Description Label String: The control's description,
- *                    which opens each problem.
- * @param staNamStr - State Name String: The change's name, such as "when
- *                    hovered".
- *
- * @returns The problems found, one string each.
- *
- * @example
- * ```ts
- * choProFun(true, resSnaArr, hovSnaArr, CON_PRO_ARR, desStr, 'when hovered')
- * // => [ ... ]
- * ```
- *
-*/
-
-function choProFun ( redMotBoo : boolean, froSnaArr : ReturnType< typeof snaEleFun >, tarSnaArr : ReturnType< typeof snaEleFun >, proNamArr : string[], desLabStr : string, staNamStr : string ) : string[] {
-
-
-	if ( redMotBoo ) return movProFun( froSnaArr, tarSnaArr, proNamArr, desLabStr, staNamStr ); // What: Reduced Motion Return. Why: Under reduced motion a change should switch at once. How: This returns each property that still eases.
-
-
-
-	return snaProFun( froSnaArr, tarSnaArr, proNamArr, desLabStr, staNamStr ); // What: Snap Return. Why: A change should ease rather than snap. How: This returns each property that snaps.
-
-
-}
-
-// #endregion choProFun
 
 
 
