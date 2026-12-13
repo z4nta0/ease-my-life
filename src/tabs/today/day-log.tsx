@@ -16,7 +16,7 @@ import { isoDayFun   } from '../../utils/date.ts';        // What: ISO Day Funct
 import { isoMidFun   } from '../../utils/date.ts';        // What: ISO Midnight Function. Why: The due-day count starts from the day key as a real date. How: This is called with a YYYY-MM-DD string and returns its local-midnight Date.
 import { midDatFun   } from '../../utils/date.ts';        // What: Midnight Date Function. Why: The due-day count compares two midnights. How: This rebuilds a Date from its own year, month, and day alone.
 import { PIC_NAM_OBJ } from '../../core/pickers.ts';      // What: Pickers Namespace Object. Why: Ease day-range math in this file divides the shared full-charge ceiling by a drift band, and a conditional's own range falls back to the pickers' default band. How: This reads PIC_NAM_OBJ.THR_VAL_NUM in both day-range conversions and DEF_EAS_OBJ in conSubFun's fallback.
-import { SED_NAM_OBJ } from '../../state/seed.ts';        // What: Seed Namespace Object. Why: PicBloCom and ConSecCom label a mode with the same display names the mode radios use. How: This reads MOD_DEF_OBJ's own labStr for a picker's or conditional's mode.
+import { SED_NAM_OBJ } from '../../state/seed.ts';        // What: Seed Namespace Object. Why: PicBloCom and ConSecCom label a mode with the same display names the mode radios use. How: This reads modLabFun's label for a picker's or conditional's mode.
 import { TAS_NAM_OBJ } from '../../core/tasks.ts';        // What: Tasks Namespace Object. Why: RemLogCom needs the reminders engine's own scheduling helpers, such as the anchor date. How: These are called in RemLogCom below.
 
 
@@ -502,35 +502,6 @@ function iteSubFun ( picRcdObj : PicRcdTyp, iteRcdObj : IteRcdTyp, booValNum : n
 }
 
 // #endregion iteSubFun
-
-
-
-// #region modLabFun
-
-/**
- * modLabFun = Mode Label Function
- *
- * @summary
- * Resolves the display label of a picker or conditional mode, the same one
- * its mode radios show. An unknown mode reads as its raw key.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param modStr - Mode String: The mode key to label.
- *
- * @returns The mode's display label, or the raw key when it has none.
- *
- * @example
- * ```ts
- * modLabFun('ease-up') // => 'Ease Up'
- * ```
- *
-*/
-
-const modLabFun = ( modStr : string ) : string => ( SED_NAM_OBJ.MOD_DEF_OBJ[ modStr as keyof typeof SED_NAM_OBJ.MOD_DEF_OBJ ] || {} ).labStr || modStr; // What: Mode Label Function. Why: See the doc comment just above. How: This reads MOD_DEF_OBJ's own label for modStr, falling back to the raw key for an unknown one. // What: Type Assertion Note. Why: The mode arrives as a plain string, but only a known key finds a label. How: The as narrows modStr to MOD_DEF_OBJ's keys, and an unknown key reads undefined at run time.
-
-// #endregion modLabFun
-
 
 
 
@@ -1418,7 +1389,7 @@ function ConSecCom ( { picGroArr, staAppObj } : CncProTyp ) : React.JSX.Element 
 					const hasValBoo = CON_NAM_OBJ.modValFun( conRcdObj.mode );                                      // What: Has Value Boolean. Why: Some conditional modes track no value at all. How: This asks CON_NAM_OBJ.modValFun for conRcdObj's own mode.
 					const genSnaObj = genConObj[ conRcdObj.id ];                                                    // What: Generation Snapshot Object. Why: The value cells below need this conditional's own at-generation snapshot, if any. How: This reads genConObj's own entry for conRcdObj's own ID.
 					const neuModBoo = neuModFun( conRcdObj.mode ); // What: Neutral Mode Boolean. Why: These 2 modes get a visually neutral pill instead of a tinted one. How: This asks neuModFun about conRcdObj's own mode.
-					const modLabStr = modLabFun( conRcdObj.mode ); // What: Mode Label String. Why: The row's own mode pill needs the final resolved label. How: This asks modLabFun for conRcdObj's own mode.
+					const modLabStr = SED_NAM_OBJ.modLabFun( conRcdObj.mode ); // What: Mode Label String. Why: The row's own mode pill needs the final resolved label. How: This asks SED_NAM_OBJ.modLabFun for conRcdObj's own mode.
 					const attJsxArr = attNamArr.map( ( curNamStr, curIndNum ) => <React.Fragment key={ curNamStr }>{ curIndNum ? ', ' : '' }<b className={ cssModObj.affNamBol }>{ curNamStr }</b></React.Fragment> ); // What: Attached JSX Array. Why: Both branches of the affected-pickers strip below need this exact same comma-joined name list. How: This maps attNamArr into one comma-prefixed bold name per entry, computed once for reuse.
 
 
@@ -1584,7 +1555,7 @@ function PicBloCom ( { dayKeyStr, isaSupBoo, picRcdObj, staAppObj } : PlcProTyp 
 	const iteFlaMap = dayFlaFun( staAppObj.pickLog, picRcdObj.id, dayKeyStr );                        // What: Item Flags Map Call. Why: Every item row below needs its own today's-events flags. How: This calls dayFlaFun for this exact picker/day.
 	const genIteObj = ( staAppObj.today.genLog && staAppObj.today.genLog.items ) || {};               // What: Generation Item Object. Why: The value cells below need each item's own at-generation snapshot. How: This reads staAppObj's own today.genLog.items, or an empty object when there is none yet.
 	const hasRowBoo = iteFlaMap.size > 0;                                                             // What: Has Row Boolean. Why: A manual override on an otherwise-suppressed picker must still render its real table, not the static rested row. How: This is true once any item earned at least one flag today.
-	const modLabStr = modLabFun( picRcdObj.mode ); // What: Mode Label String. Why: The header pill below needs the final resolved label. How: This asks modLabFun for picRcdObj's own mode.
+	const modLabStr = SED_NAM_OBJ.modLabFun( picRcdObj.mode ); // What: Mode Label String. Why: The header pill below needs the final resolved label. How: This asks SED_NAM_OBJ.modLabFun for picRcdObj's own mode.
 	const neuModBoo = neuModFun( picRcdObj.mode ); // What: Neutral Mode Boolean. Why: These 2 modes get a visually neutral pill instead of a tinted one. How: This asks neuModFun about picRcdObj's own mode.
 
 

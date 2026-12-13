@@ -470,7 +470,7 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 			namStr : conCurObj.name,                                                              // What: Name String. Why: The Name sort needs each conditional's name. How: This reads the name directly.
 			oddNum : conOddFun( conCurObj ),                                                      // What: Odds Number. Why: The Odds sort needs a weighted/dynamic conditional's odds. How: This calls conOddFun.
 			ranNum : conRanFun( conCurObj ),                                                      // What: Range Number. Why: The Range sort needs an ease-mode conditional's range. How: This calls conRanFun.
-			typStr : ( SED_NAM_OBJ.MOD_DEF_OBJ[ conCurObj.mode ] || {} ).labStr || conCurObj.mode // What: Type String. Why: The Type sort needs each conditional's mode label. How: This reads the mode's label, falling back to its raw ID.
+			typStr : SED_NAM_OBJ.modLabFun( conCurObj.mode ) // What: Type String. Why: The Type sort needs each conditional's mode label. How: This reads the mode's label, falling back to its raw ID.
 
 
 		};
@@ -941,7 +941,7 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 									sumEle={ <>{ /* What: Summary Element. Why: The closed row's own summary needs mode, usage count, and active state in one line. How: This joins the mode label, the picker count, and an inactive suffix when applicable. */ }
 
 
-										{ ( SED_NAM_OBJ.MOD_DEF_OBJ[ conCurObj.mode ] || {} ).labStr || conCurObj.mode }{ /* What: Mode Label Expression. Why: The summary leads with the conditional's mode. How: This renders the mode's label, falling back to its raw ID. */ }
+										{ SED_NAM_OBJ.modLabFun( conCurObj.mode ) }{ /* What: Mode Label Expression. Why: The summary leads with the conditional's mode. How: This renders the mode's label, falling back to its raw ID. */ }
 										{ ' ' }<span aria-hidden='true'>·</span>{ ' ' }{ picCouNum } { picCouNum === 1 ? 'picker' : 'pickers' }{ /* What: Usage Count Expression. Why: The summary says how many pickers use this conditional, behind a dot the row button's name leaves out. How: This renders a hidden dot and picCouNum with a singular or plural noun. */ }
 										{ conCurObj.active === false ? <>{ ' ' }<span aria-hidden='true'>·</span> inactive</> : '' }{ /* What: Inactive Flag Expression. Why: An inactive conditional says so in its summary, behind a dot the row button's name leaves out. How: This appends a hidden dot and "inactive" only when active is false. */ }
 

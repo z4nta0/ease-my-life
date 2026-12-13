@@ -261,6 +261,34 @@ function buiCleFun () : CleStaTyp {
 
 
 
+// #region modLabFun
+
+/**
+ * modLabFun = Mode Label Function
+ *
+ * @summary
+ * Resolves the display label of a picker or conditional mode, the same one
+ * its mode radios show. An unknown mode reads as its raw key.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param modStr - Mode String: The mode key to label.
+ *
+ * @returns The mode's display label, or the raw key when it has none.
+ *
+ * @example
+ * ```ts
+ * modLabFun('ease-up') // => 'Ease Up'
+ * ```
+ *
+*/
+
+const modLabFun = ( modStr : string ) : string => ( MOD_DEF_OBJ[ modStr ] || {} ).labStr || modStr; // What: Mode Label Function. Why: See the doc comment just above. How: This reads MOD_DEF_OBJ's own label for modStr, falling back to the raw key for an unknown one.
+
+// #endregion modLabFun
+
+
+
 // #region picWeiFun
 
 /**
@@ -715,6 +743,7 @@ const SED_NAM_OBJ = { // What: Seed Namespace Object. Why: This is the single pu
 
 
 	buiCleFun   : buiCleFun,   // What: Build Clean Function. Why: A brand-new install, and a hard reset, both need this fresh empty-state shape rather than any sample data. How: This exports buiCleFun under its own matching name.
+	modLabFun   : modLabFun,   // What: Mode Label Function. Why: Every consumer showing a mode's label wants the same fallback to the raw key. How: This exports modLabFun under its own matching name.
 	MOD_DEF_OBJ : MOD_DEF_OBJ, // What: Mode Definition Object. Why: Every consumer needing a picker mode's own display label and explanatory hint text reads this shared table. How: This exports MOD_DEF_OBJ under its own matching name.
 	picLogFun   : picLogFun    // What: Pick Log Function. Why: scripts/build-onboarding-stats.mts reuses this exact simulation to precompute the Welcome Tour's own sample history offline. How: This exports picLogFun under its own matching name.
 

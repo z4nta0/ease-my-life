@@ -1223,7 +1223,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 										<span className={ cssModObj.conNamSpa }>{ conCurObj.name }</span>{ /* What: Conditional Name Span Element. Why: Every conditional pill needs its own visible name. How: This renders conCurObj's own name. */ }
 
-										<span className={ cssModObj.conModSpa }>{ ( SED_NAM_OBJ.MOD_DEF_OBJ[ conCurObj.mode ] || {} ).labStr || conCurObj.mode }</span>{ /* What: Conditional Mode Span Element. Why: Every conditional pill also shows its own mode label. How: This looks up conCurObj's own mode in SED_NAM_OBJ.MOD_DEF_OBJ, falling back to the raw mode key. */ }
+										<span className={ cssModObj.conModSpa }>{ SED_NAM_OBJ.modLabFun( conCurObj.mode ) }</span>{ /* What: Conditional Mode Span Element. Why: Every conditional pill also shows its own mode label. How: This looks up conCurObj's own mode in SED_NAM_OBJ.MOD_DEF_OBJ, falling back to the raw mode key. */ }
 
 
 									</button>

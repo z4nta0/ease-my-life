@@ -1427,7 +1427,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 												<span className={ cssModObj.conNamSpa }>{ curConObj.name }</span>{ /* What: Conditional Name Span Element. Why: The pill needs its own readable name. How: This renders curConObj.name. */ }
 
-												<span className={ cssModObj.conModSpa }>{ ( SED_NAM_OBJ.MOD_DEF_OBJ[ curConObj.mode ] || {} ).labStr || curConObj.mode }</span>{ /* What: Conditional Mode Span Element. Why: The pill also needs to show which mode the conditional itself runs under. How: This looks up the mode's own label in SED_NAM_OBJ.MOD_DEF_OBJ, falling back to the raw mode string. */ }
+												<span className={ cssModObj.conModSpa }>{ SED_NAM_OBJ.modLabFun( curConObj.mode ) }</span>{ /* What: Conditional Mode Span Element. Why: The pill also needs to show which mode the conditional itself runs under. How: This looks up the mode's own label in SED_NAM_OBJ.MOD_DEF_OBJ, falling back to the raw mode string. */ }
 
 
 											</button>
