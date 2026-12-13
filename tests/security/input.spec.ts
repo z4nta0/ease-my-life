@@ -113,6 +113,44 @@ async function addConFun ( curPagObj : Page, conNamStr : string, carTexStr? : st
 
 
 
+// #region opeDatPicFun
+
+/**
+ * opeDatPicFun = Open Data Picker Function
+ *
+ * @summary
+ * Switches to the Data tab and opens the first picker's card and controls,
+ * handing back the section so a check can type into it.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param curPagObj - Current Page Object: The page the app runs in.
+ *
+ * @returns A promise that resolves with the picker card's controls section.
+ *
+ * @example
+ * ```ts
+ * await opeDatPicFun(curPagObj) // => the controls section's locator
+ * ```
+ *
+*/
+
+async function opeDatPicFun ( curPagObj : Page ) : Promise< Locator > {
+
+
+	await selTabFun( curPagObj, 'data' ); // What: Tab Switch Call. Why: Pickers live on the Data tab. How: This switches to it.
+
+
+
+	return opePicFun( curPagObj ); // What: Card Section Return. Why: The caller works inside the picker's controls. How: This opens the first picker's card and controls and returns the section.
+
+
+}
+
+// #endregion opeDatPicFun
+
+
+
 // #region savNamFun
 
 /**
@@ -232,10 +270,7 @@ test( 'a picker name typed as markup is tidied and shows as text', async ( { pag
 
 	// #region Picker Card Open
 
-	await selTabFun( curPagObj, 'data' ); // What: Tab Switch Call. Why: Pickers are renamed on the Data tab. How: This switches to it.
-
-
-	const carSecLoc = await opePicFun( curPagObj ); // What: Card Section Locator. Why: The first picker is renamed, and its name lives in the controls. How: This opens its card and controls, and hands the card back.
+	const carSecLoc = await opeDatPicFun( curPagObj ); // What: Card Section Locator. Why: The first picker is renamed, and its name lives in the controls. How: This opens the Data tab, then the first picker's card and controls, and hands back the section.
 
 	// #endregion Picker Card Open
 
@@ -394,10 +429,7 @@ test( 'a group name typed as markup in the Today header shows as text', async ( 
 test( 'a group name typed as markup in the picker controls shows as text', async ( { page : curPagObj } ) => { // What: Controls Group Name Test. Why: A picker's group shows again on its Data tab card. How: This creates a group in the first card's controls, saves, and checks the name shows as text.
 
 
-	await selTabFun( curPagObj, 'data' ); // What: Tab Switch Call. Why: Groups are made in a picker's controls on the Data tab. How: This switches to it.
-
-
-	const carSecLoc = await opePicFun( curPagObj ); // What: Card Section Locator. Why: The first picker is regrouped, and its group lives in the controls. How: This opens its card and controls, and hands the card back.
+	const carSecLoc = await opeDatPicFun( curPagObj ); // What: Card Section Locator. Why: The first picker is regrouped, and its group lives in the controls. How: This opens the Data tab, then the first picker's card and controls, and hands back the section.
 
 	await carSecLoc.locator( '[data-element-name-hook~="basGroDiv"]' ).getByRole( 'button', { name : 'New Group' } ).click(); // What: New Group Click. Why: A new group starts from its own pill. How: This opens the inline field.
 
