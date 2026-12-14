@@ -180,7 +180,7 @@ function AncLabCom ( { cadNamStr, labTexStr } : AlcProTyp ) : React.JSX.Element 
 			<InfTipCom
 				className={ cssModObj.helBubSpa }
 
-				labTexStr={ CAD_NAM_OBJ.tipMesFun( cadNamStr, 'Which days?' ) } // What: Cadence Tip Copy. Why: The tip names the picker's own days control, whose visible label in the picker form is "Which days?". How: This passes that label as tipMesFun's own second argument, alongside the subsection's cadence.
+				labTexStr={ CAD_NAM_OBJ.tipMesFun( cadNamStr, 'Which days?' ) } // What: Label Text String. Why: The tip names the picker's own days control, whose visible label in the picker form is "Which days?". How: This passes that label as tipMesFun's own second argument, alongside the subsection's cadence.
 			>?</InfTipCom>{ /* What: Info Tip Component. Why: The cadence's own anchor day interacts with a picker's own Days control, which needs explaining. How: This renders the shared "?" bubble, fed by CAD_NAM_OBJ's own tipMesFun copy. */ }
 
 
@@ -319,7 +319,7 @@ function CadConCom ( { onChange, value } : CccProTyp ) : React.JSX.Element {
 				<InfTipCom
 					className={ cssModObj.helBubSpa }
 
-					labTexStr={ CAD_NAM_OBJ.tipMesFun( 'daily', 'Which days?' ) } // What: Cadence Tip Copy. Why: The tip names the picker's own days control, whose visible label in the picker form is "Which days?". How: This passes that label as tipMesFun's own second argument, alongside the daily cadence.
+					labTexStr={ CAD_NAM_OBJ.tipMesFun( 'daily', 'Which days?' ) } // What: Label Text String. Why: The tip names the picker's own days control, whose visible label in the picker form is "Which days?". How: This passes that label as tipMesFun's own second argument, alongside the daily cadence.
 				>?</InfTipCom> // What: Info Tip Component. Why: Only the daily cadence needs this inline explanation of how it interacts with a picker's own Days control. How: This renders the shared "?" bubble, fed by CAD_NAM_OBJ's own tipMesFun copy.
 
 
@@ -640,7 +640,7 @@ function CadConCom ( { onChange, value } : CccProTyp ) : React.JSX.Element {
 									<DomSelCom
 										className={ cssModObj.ancPicSel }
 
-										dayCouNum={ ancDimFun( norCadObj.anchorMonth ) } // What: Anchor Month Day Count. Why: The yearly anchor day can't run past the anchor month's own real length. How: This offers as many days as ancDimFun gives the anchor month.
+										dayCouNum={ ancDimFun( norCadObj.anchorMonth ) } // What: Day Count Number. Why: The yearly anchor day can't run past the anchor month's own real length. How: This offers as many days as ancDimFun gives the anchor month.
 										ordLabBoo={ true }
 										value={ Math.min( norCadObj.anchorDay, ancDimFun( norCadObj.anchorMonth ) ) } // What: Clamped Anchor Day Value. Why: A stored anchor day can outlast a month change (e.g. the 31st after switching to April), which would leave the select with no matching option. How: This shows the anchor day capped at the anchor month's own day count.
 

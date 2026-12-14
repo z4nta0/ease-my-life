@@ -624,7 +624,7 @@ function FreFieCom ( { ancHinEle, ariLabStr, desIdeStr, intValNum, maxValStr, on
 			<FieLabCom
 				fadSumBoo={ true }
 				fieLabStr='Frequency'
-				sumKeyStr={ String( intValNum || 1 ) } // What: Summary Key. Why: The summary fades to its new text whenever the interval changes. How: This keys the span on intValNum, or 1 when it's missing or 0, so a new interval remounts it.
+				sumKeyStr={ String( intValNum || 1 ) } // What: Summary Key String. Why: The summary fades to its new text whenever the interval changes. How: This keys the span on intValNum, or 1 when it's missing or 0, so a new interval remounts it.
 			>{ /* What: Field Label Component. Why: This is the live cadence summary, re-fading whenever the interval changes. How: This picks between the plain unit word and an "every N" phrase with the plural unit word, based on intValNum. */ }
 
 
@@ -637,7 +637,7 @@ function FreFieCom ( { ancHinEle, ariLabStr, desIdeStr, intValNum, maxValStr, on
 
 			<IntRowCom
 				maxValStr={ maxValStr }
-				uniLabStr={ ( intValNum || 1 ) === 1 ? uniWorStr : `${ uniWorStr }s` } // What: Unit Label Choice. Why: The unit word has to agree with the interval. How: This picks the singular word for an interval of 1 and the plural otherwise.
+				uniLabStr={ ( intValNum || 1 ) === 1 ? uniWorStr : `${ uniWorStr }s` } // What: Unit Label String. Why: The unit word has to agree with the interval. How: This picks the singular word for an interval of 1 and the plural otherwise.
 				value={ intValNum }
 
 				ariLabStr={ ariLabStr }
@@ -650,7 +650,7 @@ function FreFieCom ( { ancHinEle, ariLabStr, desIdeStr, intValNum, maxValStr, on
 
 			<AncFadCom
 				ancHinEle={ ancHinEle }
-				isaOpeBoo={ ( intValNum || 1 ) > 1 } // What: Anchor Fade Open Condition. Why: The counted-from hint is only meaningful once the interval is above 1. How: This is true while intValNum, read as 1 when unset, is above 1.
+				isaOpeBoo={ ( intValNum || 1 ) > 1 } // What: Is-An Open Boolean. Why: The counted-from hint is only meaningful once the interval is above 1. How: This is true while intValNum, read as 1 when unset, is above 1.
 			/>{ /* What: Anchor Fade Component. Why: This is the counted-from hint, collapsed until the interval is above 1. How: This renders AncFadCom with the shared anchor hint. */ }
 
 
@@ -1016,8 +1016,8 @@ function SchEdiCom ( { aniExtBoo = false, layVarStr, onPatTasFun, staAppObj, tas
 		<NthSelCom
 			className={` ${ cssModObj.ancPicSel } `}
 
-			dowValNum={ tasRcdObj.nthWeekday ?? 0 } // What: Weekday Value Fallback. Why: The weekday select needs a choice to show before one is set. How: This shows the reminder's nthWeekday, or Sunday's 0 when it's missing.
-			ordValNum={ tasRcdObj.nthOrdinal || 1 } // What: Ordinal Value Fallback. Why: The ordinal select needs a choice to show before one is set. How: This shows the reminder's nthOrdinal, or 1 when it's missing or 0.
+			dowValNum={ tasRcdObj.nthWeekday ?? 0 } // What: Day-Of-Week Value Number. Why: The weekday select needs a choice to show before one is set. How: This shows the reminder's nthWeekday, or Sunday's 0 when it's missing.
+			ordValNum={ tasRcdObj.nthOrdinal || 1 } // What: Ordinal Value Number. Why: The ordinal select needs a choice to show before one is set. How: This shows the reminder's nthOrdinal, or 1 when it's missing or 0.
 
 			desIdeStr={ schNotStr }
 
@@ -1036,7 +1036,7 @@ function SchEdiCom ( { aniExtBoo = false, layVarStr, onPatTasFun, staAppObj, tas
 			<FieLabCom
 				fadSumBoo={ true }
 				fieLabStr='Start date'
-				sumKeyStr={ oncFutBoo ? 'future' : 'now' } // What: Start State Key. Why: The summary should re-fade only when the start flips between future and immediate. How: This keys on oncFutBoo.
+				sumKeyStr={ oncFutBoo ? 'future' : 'now' } // What: Summary Key String. Why: The summary should re-fade only when the start flips between future and immediate. How: This keys on oncFutBoo.
 			>{ /* What: Field Label Component. Why: This is the live summary of when the reminder will actually start showing. How: This re-keys (and so re-fades) whenever oncFutBoo flips, rendering one of the 2 branches below. */ }
 
 
@@ -1100,7 +1100,7 @@ function SchEdiCom ( { aniExtBoo = false, layVarStr, onPatTasFun, staAppObj, tas
 						<FieLabCom
 							fadSumBoo={ true }
 							fieLabStr='On these days'
-							sumKeyStr={ String( tasRcdObj.interval || 1 ) } // What: Summary Key. Why: The summary fades to its new text whenever the interval changes. How: This keys the span on tasRcdObj.interval, or 1 when it's missing or 0, so a new interval remounts it.
+							sumKeyStr={ String( tasRcdObj.interval || 1 ) } // What: Summary Key String. Why: The summary fades to its new text whenever the interval changes. How: This keys the span on tasRcdObj.interval, or 1 when it's missing or 0, so a new interval remounts it.
 						>{ /* What: Field Label Component. Why: This is the live summary of which days and how often the reminder shows. How: This re-keys (and so re-fades) whenever interval changes, rendering one of the 2 branches below. */ }
 
 
@@ -1116,7 +1116,7 @@ function SchEdiCom ( { aniExtBoo = false, layVarStr, onPatTasFun, staAppObj, tas
 
 						<IntRowCom
 							maxValStr='52'
-							uniLabStr={ ( tasRcdObj.interval || 1 ) === 1 ? 'week on' : 'weeks on' } // What: Unit Label Choice. Why: The unit word has to agree with the interval. How: This picks the singular word for an interval of 1 and the plural otherwise.
+							uniLabStr={ ( tasRcdObj.interval || 1 ) === 1 ? 'week on' : 'weeks on' } // What: Unit Label String. Why: The unit word has to agree with the interval. How: This picks the singular word for an interval of 1 and the plural otherwise.
 							value={ tasRcdObj.interval }
 
 							ariLabStr='Interval in weeks'
@@ -1139,7 +1139,7 @@ function SchEdiCom ( { aniExtBoo = false, layVarStr, onPatTasFun, staAppObj, tas
 
 						<AncFadCom
 							ancHinEle={ ancHinEle }
-							isaOpeBoo={ ( tasRcdObj.interval || 1 ) > 1 } // What: Anchor Fade Open Condition. Why: The counted-from hint is only meaningful once interval is above 1 week. How: This is true while the interval, read as 1 when unset, is above 1.
+							isaOpeBoo={ ( tasRcdObj.interval || 1 ) > 1 } // What: Is-An Open Boolean. Why: The counted-from hint is only meaningful once interval is above 1 week. How: This is true while the interval, read as 1 when unset, is above 1.
 						/>{ /* What: Anchor Fade Component. Why: This is the counted-from hint, collapsed until the interval is above 1 week. How: This renders AncFadCom with the shared anchor hint. */ }
 
 
@@ -1175,7 +1175,7 @@ function SchEdiCom ( { aniExtBoo = false, layVarStr, onPatTasFun, staAppObj, tas
 
 						<IntRowCom
 							maxValStr='365'
-							uniLabStr={ ( tasRcdObj.interval || 1 ) === 1 ? 'day' : 'days' } // What: Unit Label Choice. Why: The unit word has to agree with the interval. How: This picks the singular word when the interval reads as 1 and the plural otherwise.
+							uniLabStr={ ( tasRcdObj.interval || 1 ) === 1 ? 'day' : 'days' } // What: Unit Label String. Why: The unit word has to agree with the interval. How: This picks the singular word when the interval reads as 1 and the plural otherwise.
 							value={ tasRcdObj.interval }
 
 							ariLabStr='Interval in days'
@@ -1229,7 +1229,7 @@ function SchEdiCom ( { aniExtBoo = false, layVarStr, onPatTasFun, staAppObj, tas
 						<FieLabCom
 							fadSumBoo={ true }
 							fieLabStr='Day of the month'
-							sumKeyStr={ tasRcdObj.dateMode === 'nthWeekday' ? 'nthWeekday' : 'date' } // What: Date Mode Key. Why: The summary should re-fade only when the date mode flips. How: This keys on 'nthWeekday' or 'date' by tasRcdObj's own dateMode.
+							sumKeyStr={ tasRcdObj.dateMode === 'nthWeekday' ? 'nthWeekday' : 'date' } // What: Summary Key String. Why: The summary should re-fade only when the date mode flips. How: This keys on 'nthWeekday' or 'date' by tasRcdObj's own dateMode.
 						>{ /* What: Field Label Component. Why: This is the live summary of which day targeting mode is active, re-fading on mode switch. How: This renders one of the 2 branches below depending on tasRcdObj's own dateMode. */ }
 
 
@@ -1330,7 +1330,7 @@ function SchEdiCom ( { aniExtBoo = false, layVarStr, onPatTasFun, staAppObj, tas
 						<FieLabCom
 							fadSumBoo={ true }
 							fieLabStr='Date each year'
-							sumKeyStr={ tasRcdObj.dateMode === 'nthWeekday' ? 'nthWeekday' : 'date' } // What: Date Mode Key. Why: The summary should re-fade only when the date mode flips. How: This keys on 'nthWeekday' or 'date' by tasRcdObj's own dateMode.
+							sumKeyStr={ tasRcdObj.dateMode === 'nthWeekday' ? 'nthWeekday' : 'date' } // What: Summary Key String. Why: The summary should re-fade only when the date mode flips. How: This keys on 'nthWeekday' or 'date' by tasRcdObj's own dateMode.
 						>{ /* What: Field Label Component. Why: This is the live summary of which day targeting mode is active, re-fading on mode switch. How: This renders one of the 2 branches below depending on tasRcdObj's own dateMode. */ }
 
 
@@ -1446,7 +1446,7 @@ function SchEdiCom ( { aniExtBoo = false, layVarStr, onPatTasFun, staAppObj, tas
 				<FieLabCom
 					fadSumBoo={ true }
 					fieLabStr='Repeat'
-					sumKeyStr={ tasRcdObj.repeat } // What: Repeat Key. Why: The sub-explanation should fade when the repeat kind changes. How: A new repeat kind remounts the span, replaying its fade.
+					sumKeyStr={ tasRcdObj.repeat } // What: Summary Key String. Why: The sub-explanation should fade when the repeat kind changes. How: A new repeat kind remounts the span, replaying its fade.
 				>{ /* What: Field Label Component. Why: This is the live sub-explanation matching the currently-selected repeat kind. How: This looks up REP_OPT_ARR by tasRcdObj's own repeat and renders that entry's own subEle. */ }
 
 

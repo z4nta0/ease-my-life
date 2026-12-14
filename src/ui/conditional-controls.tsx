@@ -615,7 +615,7 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 								lowAriStr='Lower odds'
 								raiAriStr='Raise odds'
 
-								onLowWeiFun={ () => { // What: Odds Step Down Click. Why: The press that reaches the 10% floor disables this button, so focus must move to the raise button before it goes. How: This focuses the raise button when the new value is the floor, then lowers the odds.
+								onLowWeiFun={ () => { // What: On Lower Weight Function. Why: The press that reaches the 10% floor disables this button, so focus must move to the raise button before it goes. How: This focuses the raise button when the new value is the floor, then lowers the odds.
 
 
 										const nexOddNum = Math.max( 10, oddPerNum - 10 ); // What: Next Odds Number. Why: Whether this press reaches the floor decides where focus goes. How: This lowers the resolved oddsPct by 10, clamped at 10.
@@ -630,7 +630,7 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 
 								} }
 
-								onRaiWeiFun={ () => { // What: Odds Step Up Click. Why: The press that reaches the 90% ceiling disables this button, so focus must move to the lower button before it goes. How: This focuses the lower button when the new value is the ceiling, then raises the odds.
+								onRaiWeiFun={ () => { // What: On Raise Weight Function. Why: The press that reaches the 90% ceiling disables this button, so focus must move to the lower button before it goes. How: This focuses the lower button when the new value is the ceiling, then raises the odds.
 
 
 										const nexOddNum = Math.min( 90, oddPerNum + 10 ); // What: Next Odds Number. Why: Whether this press reaches the ceiling decides where focus goes. How: This raises the resolved oddsPct by 10, clamped at 90.
@@ -681,7 +681,7 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 
 
 									<BooResCom
-										booValNum={ booCurNum } // What: Boost Value Fallback. Why: The boost control needs a number to show before the draft has one. How: This passes conDraObj.value, or 0 when it's missing.
+										booValNum={ booCurNum } // What: Boost Value Number. Why: The boost control needs a number to show before the draft has one. How: This passes conDraObj.value, or 0 when it's missing.
 										sufTexStr='%'
 
 										onResBooFun={ () => patSetFun( { value : 0 } ) }
@@ -832,7 +832,7 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 							ariCheBoo={ isaActBoo }
 							ariLabStr='Active'
 
-							onTogSwiFun={ () => patSetFun( { active : conDraObj.active === false } ) } // What: Active Toggle Patch. Why: A conditional with no active field counts as active, so a plain negation would misread it. How: This sets active to true only when it is currently exactly false.
+							onTogSwiFun={ () => patSetFun( { active : conDraObj.active === false } ) } // What: On Toggle Switch Function. Why: A conditional with no active field counts as active, so a plain negation would misread it. How: This sets active to true only when it is currently exactly false.
 						/>{ /* What: Toggle Switch Component. Why: This is the actual enabled/disabled toggle control. How: This flips conDraObj.active and marks itself checked via aria-checked, which its own styling also keys off. Its button carries a data-element-name-hook that help mode and the test suites read. */ }
 
 

@@ -413,7 +413,7 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 								labTexStr='Fill'
 								subTexEle={ chrSubEle }
 
-								onFilActFun={ () => onPatIteFun( { value : Math.max( chrValNum, thrValNum ) } ) } // What: Fill Action Handler. Why: "Fill" must only raise the charge, never lower it. How: This patches the item's value to the larger of its current charge and the picker's threshold, or THR_VAL_NUM when none is set.
+								onFilActFun={ () => onPatIteFun( { value : Math.max( chrValNum, thrValNum ) } ) } // What: On Fill Action Function. Why: "Fill" must only raise the charge, never lower it. How: This patches the item's value to the larger of its current charge and the picker's threshold, or THR_VAL_NUM when none is set.
 							/> // What: Charge Row Component. Why: This is ease-up's Fill row. How: This raises the item's charge to its picker's threshold, falling back to the shared ceiling.
 
 
@@ -432,7 +432,7 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 								labTexStr='Refill'
 								subTexEle={ chrSubEle }
 
-								onFilActFun={ () => onPatIteFun( { value : Math.max( chrValNum, thrValNum ) } ) } // What: Refill Action Handler. Why: "Refill" must only raise the charge, never lower it. How: This patches the item's value to the larger of its current charge and the picker's threshold, or THR_VAL_NUM when none is set.
+								onFilActFun={ () => onPatIteFun( { value : Math.max( chrValNum, thrValNum ) } ) } // What: On Fill Action Function. Why: "Refill" must only raise the charge, never lower it. How: This patches the item's value to the larger of its current charge and the picker's threshold, or THR_VAL_NUM when none is set.
 							/> // What: Charge Row Component. Why: This is ease-down's Refill row. How: This raises the item's charge to its picker's threshold, falling back to the shared ceiling.
 
 
@@ -476,8 +476,8 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 							lowAriStr='Less weight'
 							raiAriStr='More weight'
 
-							onLowWeiFun={ () => onPatIteFun( { weight : Math.max( 1, iteDatObj.weight - 1 ) } ) } // What: Weight Decrement Handler. Why: The weight never drops below 1. How: This clamps the draft's weight down to a minimum of 1 via onPatIteFun.
-							onRaiWeiFun={ () => onPatIteFun( { weight : Math.min( 9, iteDatObj.weight + 1 ) } ) } // What: Weight Increment Handler. Why: The weight never rises above 9. How: This clamps the draft's weight up to a maximum of 9 via onPatIteFun.
+							onLowWeiFun={ () => onPatIteFun( { weight : Math.max( 1, iteDatObj.weight - 1 ) } ) } // What: On Lower Weight Function. Why: The weight never drops below 1. How: This clamps the draft's weight down to a minimum of 1 via onPatIteFun.
+							onRaiWeiFun={ () => onPatIteFun( { weight : Math.min( 9, iteDatObj.weight + 1 ) } ) } // What: On Raise Weight Function. Why: The weight never rises above 9. How: This clamps the draft's weight up to a maximum of 9 via onPatIteFun.
 						/>{ /* What: Weight Stepper Component. Why: The weighted/dynamic weight needs a compact minus/value/plus control. How: This shows "w" and the item's weight between the two buttons, each disabled at its limit. Its stepper div carries a data-element-name-hook that help mode reads. */ }
 
 
@@ -509,7 +509,7 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 
 						<EdiLabCom
 							heaTexStr='Boost'
-							subKeyStr={ ( iteDatObj.value || 0 ) > 0 ? 'boost' : 'none' } // What: Subtitle Key. Why: The subtitle fades between its boosted and unboosted text. How: This keys the span 'boost' while the item's value is above 0 and 'none' otherwise, so a change remounts it.
+							subKeyStr={ ( iteDatObj.value || 0 ) > 0 ? 'boost' : 'none' } // What: Subtitle Key String. Why: The subtitle fades between its boosted and unboosted text. How: This keys the span 'boost' while the item's value is above 0 and 'none' otherwise, so a change remounts it.
 						>{ /* What: Editor Label Component. Why: The label and the live boost subtitle read as one stacked cluster, the subtitle refreshing with a fade between its boosted and unboosted text. How: This renders the label "Boost" and a subtitle of one of two phrasings depending on whether item.value is currently positive. */ }
 
 
@@ -524,7 +524,7 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 
 
 							<BooResCom
-								booValNum={ iteDatObj.value || 0 } // What: Boost Value Fallback. Why: The boost control needs a number to show before the item has one. How: This passes iteDatObj.value, or 0 when it's missing.
+								booValNum={ iteDatObj.value || 0 } // What: Boost Value Number. Why: The boost control needs a number to show before the item has one. How: This passes iteDatObj.value, or 0 when it's missing.
 
 								onResBooFun={ () => onPatIteFun( { value : 0 } ) }
 							/>{ /* What: Boost Reset Component. Why: This is the actual control for zeroing out a dynamic item's own accumulated boost. How: This is passed item.value and writes 0 into the draft via onPatIteFun on reset. */ }
@@ -563,7 +563,7 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 
 					<TogSwiCom
 						ariActBoo={ !iteDatObj.vacation }
-						ariLabStr={ iteDatObj.vacation ? 'Activate' : 'Deactivate' } // What: Toggle Label Text. Why: The switch's accessible name says what a press does. How: This reads "Activate" while the item is inactive and "Deactivate" otherwise.
+						ariLabStr={ iteDatObj.vacation ? 'Activate' : 'Deactivate' } // What: ARIA Label String. Why: The switch's accessible name says what a press does. How: This reads "Activate" while the item is inactive and "Deactivate" otherwise.
 						claModObj={ cssModObj }
 
 						onTogSwiFun={ () => onPatIteFun( { vacation : !iteDatObj.vacation } ) }
