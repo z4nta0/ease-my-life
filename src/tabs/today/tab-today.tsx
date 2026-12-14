@@ -202,24 +202,24 @@ const plaClaFun = ( aniTarEle : HTMLElement, aniClaStr : string, claDurNum : num
  *
  * @param picResObj - Pick Result Object: The result the picking engine
  *                    returned for this pick.
- * @param picIdeStr - Picked Identifier String: The ID of the item the pick
+ * @param iteIdeStr - Item Identifier String: The ID of the item the pick
  *                    chose.
  *
  * @returns The entry's pending changes.
  *
  * @example
  * ```ts
- * staPenFun(picResObj, picIdeStr) // => { bumpPick : true, ... }
+ * staPenFun(picResObj, iteIdeStr) // => { bumpPick : true, ... }
  * ```
  *
 */
 
-const staPenFun = ( picResObj : PicResTyp, picIdeStr : string ) : EntPenTyp => ( { // What: Stage Pending Function. Why: A fresh pick and both re-roll branches stage the same pending changes. How: This returns the pick result's depletion flag, picker patch, and updates beside the picked ID and the bump flag.
+const staPenFun = ( picResObj : PicResTyp, iteIdeStr : string ) : EntPenTyp => ( { // What: Stage Pending Function. Why: A fresh pick and both re-roll branches stage the same pending changes. How: This returns the pick result's depletion flag, picker patch, and updates beside the picked ID and the bump flag.
 
 
 	bumpPick    : true,             // What: Bump Pick. Why: A pick counts toward the item's own pick stats once its entry is done. How: This asks the store to bump them on completion.
 	depletedEnd : picResObj.depBoo, // What: Depleted End. Why: An ease-down item may have just run out. How: This passes the pick result's own depletion flag.
-	pickedId    : picIdeStr,        // What: Picked ID. Why: The store needs to know which item this pending mutation belongs to. How: This passes the picked item's own ID.
+	pickedId    : iteIdeStr,        // What: Picked ID. Why: The store needs to know which item this pending mutation belongs to. How: This passes the picked item's own ID.
 	pickerPatch : picResObj.patObj, // What: Picker Patch. Why: Some modes update the picker itself on a pick. How: This passes the pick result's own picker patch.
 	updates     : picResObj.updArr  // What: Updates. Why: The per-item value/weight changes stay pending until the entry is done. How: This passes the pick result's own update list.
 
