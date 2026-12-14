@@ -599,17 +599,17 @@ const todTopFun = ( actIdeStr : string, selTabFun : ( tabIdeStr : string ) => vo
 type CacProTyp = { // What: Coach Card Component Props Type. Why: CoaCarCom is drawn twice, a hidden measurer and the real coach, so the differences between them are props. How: This types the card's class, style, step, and optional handlers.
 
 
-	carClaStr   : string;                         // What: Card Class String. Why: The real coach adds its arrow direction classes to the base class. How: This is the finished class list for the card.
-	carStyObj   : React.CSSProperties;            // What: Card Style Object. Why: The measurer sits off-screen and the real coach sits by its target. How: This is the card's own inline style.
-	curSteNum   : number;                         // What: Current Step Number. Why: The progress line names the step's position. How: This is the zero-based step index.
-	curSteObj   : TouSteTyp;                      // What: Current Step Object. Why: The card shows the step's own copy and flags. How: This is the step being shown.
-	isaMeaBoo?  : boolean;                        // What: Is-A Measurer Boolean. Why: The hidden measurer must be inert and hidden from assistive technology. How: This hides the card from them and leaves its buttons plain.
-	onBacFun?   : () => void;                     // What: On Back Function. Why: The real "Back" button reverses the tour. How: This is its click handler, left out on the measurer.
-	onPriFun?   : () => void;                     // What: On Primary Function. Why: The real primary button advances the tour. How: This is its click handler, left out on the measurer.
-	onSkiFun?   : () => void;                     // What: On Skip Function. Why: The real "Skip" button ends the tour. How: This is its click handler, left out on the measurer.
-	priLabStr   : string;                         // What: Primary Label String. Why: The measurer and the real card show the same label. How: This is the primary button's text.
-	ref?        : React.Ref< HTMLDivElement >;    // What: Reference. Why: The tour measures and positions the card. How: This is the card element's ref.
-	totSteNum   : number;                         // What: Total Step Number. Why: The progress line names how many steps there are. How: This is the step count.
+	carClaStr    : string;                         // What: Card Class String. Why: The real coach adds its arrow direction classes to the base class. How: This is the finished class list for the card.
+	carStyObj    : React.CSSProperties;            // What: Card Style Object. Why: The measurer sits off-screen and the real coach sits by its target. How: This is the card's own inline style.
+	curSteNum    : number;                         // What: Current Step Number. Why: The progress line names the step's position. How: This is the zero-based step index.
+	curSteObj    : TouSteTyp;                      // What: Current Step Object. Why: The card shows the step's own copy and flags. How: This is the step being shown.
+	isaMeaBoo?   : boolean;                        // What: Is-A Measurer Boolean. Why: The hidden measurer must be inert and hidden from assistive technology. How: This hides the card from them and leaves its buttons plain.
+	onBacCoaFun? : () => void;                     // What: On Back Coach Function. Why: The real "Back" button reverses the tour. How: This is its click handler, left out on the measurer.
+	onPriCoaFun? : () => void;                     // What: On Primary Coach Function. Why: The real primary button advances the tour. How: This is its click handler, left out on the measurer.
+	onSkiCoaFun? : () => void;                     // What: On Skip Coach Function. Why: The real "Skip" button ends the tour. How: This is its click handler, left out on the measurer.
+	priLabStr    : string;                         // What: Primary Label String. Why: The measurer and the real card show the same label. How: This is the primary button's text.
+	ref?         : React.Ref< HTMLDivElement >;    // What: Reference. Why: The tour measures and positions the card. How: This is the card element's ref.
+	totSteNum    : number;                         // What: Total Step Number. Why: The progress line names how many steps there are. How: This is the step count.
 
 
 };
@@ -630,24 +630,24 @@ type CacProTyp = { // What: Coach Card Component Props Type. Why: CoaCarCom is d
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param props.carClaStr - Card Class String: The finished class list for the
- *                          card.
- * @param props.carStyObj - Card Style Object: The card's own inline style.
- * @param props.curSteNum - Current Step Number: The zero-based index of the
- *                          step shown.
- * @param props.curSteObj - Current Step Object: {@link TouSteTyp}
- * @param props.isaMeaBoo - Is-A Measurer Boolean: Whether this is the hidden
- *                          measurer, default false.
- * @param props.onBacFun  - On Back Function: The "Back" button's click
- *                          handler, absent on the measurer.
- * @param props.onPriFun  - On Primary Function: The primary button's click
- *                          handler, absent on the measurer.
- * @param props.onSkiFun  - On Skip Function: The "Skip" button's click
- *                          handler, absent on the measurer.
- * @param props.priLabStr - Primary Label String: The primary button's text.
- * @param props.ref       - Reference: The card element's ref.
- * @param props.totSteNum - Total Step Number: The number of steps in the
- *                          tour.
+ * @param props.carClaStr   - Card Class String: The finished class list for
+ *                            the card.
+ * @param props.carStyObj   - Card Style Object: The card's own inline style.
+ * @param props.curSteNum   - Current Step Number: The zero-based index of the
+ *                            step shown.
+ * @param props.curSteObj   - Current Step Object: {@link TouSteTyp}
+ * @param props.isaMeaBoo   - Is-A Measurer Boolean: Whether this is the hidden
+ *                            measurer, default false.
+ * @param props.onBacCoaFun - On Back Coach Function: The "Back" button's click
+ *                            handler, absent on the measurer.
+ * @param props.onPriCoaFun - On Primary Coach Function: The primary button's
+ *                            click handler, absent on the measurer.
+ * @param props.onSkiCoaFun - On Skip Coach Function: The "Skip" button's click
+ *                            handler, absent on the measurer.
+ * @param props.priLabStr   - Primary Label String: The primary button's text.
+ * @param props.ref         - Reference: The card element's ref.
+ * @param props.totSteNum   - Total Step Number: The number of steps in the
+ *                            tour.
  *
  * @returns The coach card element.
  *
@@ -658,7 +658,7 @@ type CacProTyp = { // What: Coach Card Component Props Type. Why: CoaCarCom is d
  *
 */
 
-function CoaCarCom ( { carClaStr, carStyObj, curSteNum, curSteObj, isaMeaBoo, onBacFun, onPriFun, onSkiFun, priLabStr, ref, totSteNum } : CacProTyp ) : React.JSX.Element {
+function CoaCarCom ( { carClaStr, carStyObj, curSteNum, curSteObj, isaMeaBoo, onBacCoaFun, onPriCoaFun, onSkiCoaFun, priLabStr, ref, totSteNum } : CacProTyp ) : React.JSX.Element {
 
 
 	return (
@@ -697,8 +697,8 @@ function CoaCarCom ( { carClaStr, carStyObj, curSteNum, curSteObj, isaMeaBoo, on
 						<button
 							className={ cssModObj.touSkiBut }
 
-							onClick={ onSkiFun }
-						>Skip</button>{ /* What: Tour Skip Button Element. Why: This ends the tour as a non-completion on the real coach. How: This calls onSkiFun on click, and has no handler on the measurer, which is never interactive. */ }
+							onClick={ onSkiCoaFun }
+						>Skip</button>{ /* What: Tour Skip Button Element. Why: This ends the tour as a non-completion on the real coach. How: This calls onSkiCoaFun on click, and has no handler on the measurer, which is never interactive. */ }
 
 						{ curSteObj.bacBoo && ( // What: Back Visibility Check. Why: Only a step that opts in via `bacBoo` shows "Back". How: This renders the "Back" button only while curSteObj.bacBoo is true.
 
@@ -706,8 +706,8 @@ function CoaCarCom ( { carClaStr, carStyObj, curSteNum, curSteObj, isaMeaBoo, on
 							<button
 								className={ cssModObj.touBacBut }
 
-								onClick={ onBacFun }
-							>‹ Back</button> // What: Tour Back Button Element. Why: "Back" reverses to the previous step on the real coach. How: This calls onBacFun on click, and has no handler on the measurer.
+								onClick={ onBacCoaFun }
+							>‹ Back</button> // What: Tour Back Button Element. Why: "Back" reverses to the previous step on the real coach. How: This calls onBacCoaFun on click, and has no handler on the measurer.
 
 
 						) }
@@ -744,8 +744,8 @@ function CoaCarCom ( { carClaStr, carStyObj, curSteNum, curSteObj, isaMeaBoo, on
 
 						disabled={ isaMeaBoo ? curSteObj.cirBoo : undefined }
 
-						onClick={ onPriFun }
-					>{ priLabStr }</button> // What: Tour Next Button Element. Why: A step without cirBoo needs a real, clickable way to advance, and the measurer needs its own inert copy, disabled exactly when the real one would be. How: This renders priLabStr, calls onPriFun on click, and disables itself on the measurer when curSteObj.cirBoo is true.
+						onClick={ onPriCoaFun }
+					>{ priLabStr }</button> // What: Tour Next Button Element. Why: A step without cirBoo needs a real, clickable way to advance, and the measurer needs its own inert copy, disabled exactly when the real one would be. How: This renders priLabStr, calls onPriCoaFun on click, and disables itself on the measurer when curSteObj.cirBoo is true.
 
 
 				) }
@@ -2920,9 +2920,9 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 					priLabStr={ priLabStr }
 					totSteNum={ totSteNum }
 
-					onBacFun={ bacSteFun }
-					onPriFun={ priActFun }
-					onSkiFun={ skiTouFun }
+					onBacCoaFun={ bacSteFun }
+					onPriCoaFun={ priActFun }
+					onSkiCoaFun={ skiTouFun }
 				/> // What: Coach Card Component. Why: This is the real, visible, interactive coach card. How: This positions itself from coaLayObj, coaWidNum, and arrHorNum, renders its own arrow direction class, and wires its buttons to the tour's own handlers.
 
 
