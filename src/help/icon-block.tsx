@@ -33,7 +33,7 @@ import { IcoSvgCom } from '../ui/icon.tsx'; // What: Icon SVG Component. Why: Ea
 
 // #region Components
 
-type IbcProTyp = { desStr : string, icoNamStr : string, labStr : string }; // What: Icon-Block-Component Props Type. Why: A block shows a control's icon, its name, and what it does. How: This types IcoBloCom's props.
+type IbcProTyp = { bloDesStr : string, bloLabStr : string, icoNamStr : string }; // What: Icon-Block-Component Props Type. Why: A block shows a control's icon, its name, and what it does. How: This types IcoBloCom's props.
 
 // #region IcoBloCom
 
@@ -47,23 +47,23 @@ type IbcProTyp = { desStr : string, icoNamStr : string, labStr : string }; // Wh
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param props.desStr    - Description String: What the control does,
+ * @param props.bloDesStr - Block Description String: What the control does,
  *                          rendered as plain text.
+ * @param props.bloLabStr - Block Label String: The control's name, rendered in
+ *                          bold followed by a colon.
  * @param props.icoNamStr - Icon Name String: Which icon to draw, a key of
  *                          the icon table in ui/icon.tsx.
- * @param props.labStr    - Label String: The control's name, rendered in
- *                          bold followed by a colon.
  *
  * @returns The block's own div.
  *
  * @example
  * ```tsx
- * IcoBloCom({ desStr, icoNamStr, labStr }) // => <IcoBloCom />
+ * IcoBloCom({ bloDesStr, bloLabStr, icoNamStr }) // => <IcoBloCom />
  * ```
  *
 */
 
-function IcoBloCom ( { desStr, icoNamStr, labStr } : IbcProTyp ) : React.JSX.Element {
+function IcoBloCom ( { bloDesStr, bloLabStr, icoNamStr } : IbcProTyp ) : React.JSX.Element {
 
 
 	return (
@@ -72,9 +72,9 @@ function IcoBloCom ( { desStr, icoNamStr, labStr } : IbcProTyp ) : React.JSX.Ele
 		<div className={ cssModObj.bloIteDiv }>{ /* What: Block Item Div Element. Why: Each control gets its own icon, name, and description block inside a tip. How: This renders the icon and name on one line, the description below. */ }
 
 
-			<div className={ cssModObj.bloLabDiv }><IcoSvgCom className={ cssModObj.bloIcoSvg } icoNamStr={ icoNamStr } sizSteStr='bas' /><b>{ labStr }:</b></div>{ /* What: Block Label Div Element. Why: The control's real icon next to its name lets a reader match this block to the real control. How: This renders IcoSvgCom with icoNamStr alongside labStr in bold. */ }{ /* Vertical Rhythm Base ~= 14.572px */ }
+			<div className={ cssModObj.bloLabDiv }><IcoSvgCom className={ cssModObj.bloIcoSvg } icoNamStr={ icoNamStr } sizSteStr='bas' /><b>{ bloLabStr }:</b></div>{ /* What: Block Label Div Element. Why: The control's real icon next to its name lets a reader match this block to the real control. How: This renders IcoSvgCom with icoNamStr alongside bloLabStr in bold. */ }{ /* Vertical Rhythm Base ~= 14.572px */ }
 
-			<p>{ desStr }</p>{ /* What: Block Description Paragraph Element. Why: This is the explanatory text for this control. How: This renders desStr as plain text. */ }
+			<p>{ bloDesStr }</p>{ /* What: Block Description Paragraph Element. Why: This is the explanatory text for this control. How: This renders bloDesStr as plain text. */ }
 
 
 		</div>

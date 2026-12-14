@@ -61,9 +61,9 @@ const EDI_BLO_ELE = ( // What: Edit Block Element. Why: The Skip and Edit button
 
 
 	<IcoBloCom
-		desStr='This button adjusts this item’s properties. That includes its name, schedule (reminders only), values (pickers only), and active toggle (pickers only).'
+		bloDesStr='This button adjusts this item’s properties. That includes its name, schedule (reminders only), values (pickers only), and active toggle (pickers only).'
+		bloLabStr='Edit'
 		icoNamStr='ediEle'
-		labStr='Edit'
 	/> // What: Button Icon Block Element. Why: This explains one of the card's buttons beside its real icon. How: This renders the button's icon, its name, and what it does.
 
 
@@ -79,9 +79,9 @@ const SKI_BLO_ELE = ( // What: Skip Block Element. Why: The Skip and Edit button
 
 
 	<IcoBloCom
-		desStr='This button removes this item from your todo list without completing it and updates the progress ring’s total count accordingly.'
+		bloDesStr='This button removes this item from your todo list without completing it and updates the progress ring’s total count accordingly.'
+		bloLabStr='Skip'
 		icoNamStr='skiEle'
-		labStr='Skip'
 	/> // What: Button Icon Block Element. Why: This explains one of the card's buttons beside its real icon. How: This renders the button's icon, its name, and what it does.
 
 
@@ -279,9 +279,9 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 
 
 				<IcoBloCom
-					desStr='This button swaps this item for a different one from the same picker, without waiting for the next generation.'
+					bloDesStr='This button swaps this item for a different one from the same picker, without waiting for the next generation.'
+					bloLabStr='Re-Roll'
 					icoNamStr='refEle'
-					labStr='Re-Roll'
 				/>{ /* What: Button Icon Block Element. Why: This explains one of the card's buttons beside its real icon. How: This renders the button's icon, its name, and what it does. */ }
 
 

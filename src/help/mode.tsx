@@ -178,9 +178,9 @@ const NAV_HEL_OBJ : HelIteTyp = { // What: Nav Help Object. Why: Every page shar
 				<IcoBloCom
 					key={ curTabObj.icoStr }
 
-					desStr={ curTabObj.desStr }
+					bloDesStr={ curTabObj.desStr }
+					bloLabStr={ TAB_LAB_OBJ[ curTabObj.icoStr ] } // What: Block Label String. Why: The tab's name has to match the tab bar's own label, and each row's icon name is its tab's ID. How: This reads the shared tab label table by that icon name.
 					icoNamStr={ curTabObj.icoStr }
-					labStr={ TAB_LAB_OBJ[ curTabObj.icoStr ] } // What: Label String. Why: The tab's name has to match the tab bar's own label, and each row's icon name is its tab's ID. How: This reads the shared tab label table by that icon name.
 				/> // What: Nav Icon Block Element. Why: Each tab gets its own icon, name, and description block inside the shared nav tip. How: This renders curTabObj's own icon, label, and description.
 
 
