@@ -1311,7 +1311,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 							groNamStr='completionStyle'
 							heaIntStr='Pick which animation will play when all tasks are marked as completed inside of the Today page.'
 							heaTexStr='Completion celebration'
-							livPreEle={ ( // What: Celebration Preview Element. Why: The user should be able to watch each celebration style before committing to it. How: This is the preview that plays celStyStr, replaying every time celTokNum bumps.
+							livPreEle={ ( // What: Live Preview Element. Why: The user should be able to watch each celebration style before committing to it. How: This is the preview that plays celStyStr, replaying every time celTokNum bumps.
 
 
 								<CelPreCom
@@ -1321,8 +1321,8 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 							) }
-							motNotEle={ motNotFun( 'celebrations' ) } // What: Reduced Motion Note. Why: A user who prefers reduced motion needs to know this animation won't play on its own, only on demand here. How: This is motNotFun's own note naming "celebrations", or null while redMotBoo is false.
-							radOptArr={ [ // What: Celebration Option Array. Why: The celebration picker needs one row per supported completion style. How: Each entry follows StyRadCom's own { valStr, labStr, hinStr } option shape.
+							motNotEle={ motNotFun( 'celebrations' ) } // What: Motion Note Element. Why: A user who prefers reduced motion needs to know this animation won't play on its own, only on demand here. How: This is motNotFun's own note naming "celebrations", or null while redMotBoo is false.
+							radOptArr={ [ // What: Radio Option Array. Why: The celebration picker needs one row per supported completion style. How: Each entry follows StyRadCom's own { valStr, labStr, hinStr } option shape.
 
 
 								{ hinStr : 'A burst of accent-colored confetti drifts out across your cards.', labStr : 'Confetti', valStr : 'confetti' }, // What: Confetti Option Object. Why: This is the default celebration style. How: This names and describes the confetti burst.
@@ -1347,18 +1347,18 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 							groNamStr='pickAnim'
 							heaIntStr='Pick which animation will play when the “Pick One” button is clicked inside of the Pickers page.'
 							heaTexStr='Picker animation'
-							livPreEle={ ( // What: Picker Animation Preview Element. Why: The user should be able to watch each picker-animation style before committing to it. How: This is the preview that plays picPreStr while a preview is active, otherwise the selected pickAnim, replaying every time picTokNum bumps.
+							livPreEle={ ( // What: Live Preview Element. Why: The user should be able to watch each picker-animation style before committing to it. How: This is the preview that plays picPreStr while a preview is active, otherwise the selected pickAnim, replaying every time picTokNum bumps.
 
 
 								<PicAniCom
 									repTokNum={ picTokNum }
-									styKeyStr={ picPreStr || ( staAppObj.appearance && staAppObj.appearance.pickAnim ) || 'reel' } // What: Shown Style Key. Why: A preview plays its own style in place of the saved one. How: This picks picPreStr while a preview runs, then the saved pickAnim, then 'reel'.
+									styKeyStr={ picPreStr || ( staAppObj.appearance && staAppObj.appearance.pickAnim ) || 'reel' } // What: Style Key String. Why: A preview plays its own style in place of the saved one. How: This picks picPreStr while a preview runs, then the saved pickAnim, then 'reel'.
 								/> // What: Picker Animation Component. Why: This is the actual preview stage. How: This plays picPreStr while a preview is active, otherwise the selected pickAnim, replaying every time picTokNum bumps.
 
 
 							) }
-							motNotEle={ motNotFun( 'this animation' ) } // What: Reduced Motion Note. Why: A user who prefers reduced motion needs to know this animation won't play on its own, only on demand here. How: This is motNotFun's own note naming "this animation", or null while redMotBoo is false.
-							radOptArr={ [ // What: Picker Animation Option Array. Why: The picker-animation picker needs one row per supported reveal style. How: Each entry follows StyRadCom's own { valStr, labStr, hinStr } option shape.
+							motNotEle={ motNotFun( 'this animation' ) } // What: Motion Note Element. Why: A user who prefers reduced motion needs to know this animation won't play on its own, only on demand here. How: This is motNotFun's own note naming "this animation", or null while redMotBoo is false.
+							radOptArr={ [ // What: Radio Option Array. Why: The picker-animation picker needs one row per supported reveal style. How: Each entry follows StyRadCom's own { valStr, labStr, hinStr } option shape.
 
 
 								{ hinStr : 'Candidates cycle past like a slot-machine reel before landing on the pick.', labStr : 'Reel',      valStr : 'reel'      }, // What: Reel Option Object. Why: This is the default reveal style. How: This names and describes the slot-machine reel.
@@ -1443,7 +1443,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 									<SegConCom
-										optIteArr={ [ // What: Placement Option Array. Why: The segmented control needs one button per supported tab-bar placement. How: Each entry's own keyStr is compared against the current tabPlacement and written back on selection, while its labStr is the button's own visible text.
+										optIteArr={ [ // What: Option Item Array. Why: The segmented control needs one button per supported tab-bar placement. How: Each entry's own keyStr is compared against the current tabPlacement and written back on selection, while its labStr is the button's own visible text.
 
 
 											{ keyStr : 'bottom', labStr : 'Bottom' }, // What: Bottom Option Object. Why: This is the tab bar's own default placement. How: This names the floating bottom bar.
@@ -1536,7 +1536,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 									ariActBoo={ daiModStr === 'auto' }
 									ariLabStr='Run the Daily Generator automatically'
 
-									onTogSwiFun={ () => actStoObj.daiModFun( daiModStr === 'auto' ? 'manual' : 'auto' ) } // What: Mode Toggle Handler. Why: Each press flips the generator between its two modes. How: This saves 'manual' while daiModStr is 'auto' and 'auto' otherwise.
+									onTogSwiFun={ () => actStoObj.daiModFun( daiModStr === 'auto' ? 'manual' : 'auto' ) } // What: On Toggle Switch Function. Why: Each press flips the generator between its two modes. How: This saves 'manual' while daiModStr is 'auto' and 'auto' otherwise.
 								/>{ /* What: Toggle Switch Component. Why: This is the actual control that flips between automatic and manual generator runs. How: This calls actStoObj.daiModFun with the toggled value when clicked. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
@@ -1833,7 +1833,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 								<SetInfCom
 									labTexStr='Support the project'
-									subTexStr={ TIP_URL_STR ? 'Enjoying Ease My Life? Consider buying me a coffee on Ko-fi, any amount you like. It opens in a new tab.' : 'Enjoying Ease My Life? Consider buying me a coffee.' } // What: Support Text Choice. Why: The note says the tip opens in a new tab only when a tip address is set. How: This picks the longer wording while TIP_URL_STR is set, else the shorter one.
+									subTexStr={ TIP_URL_STR ? 'Enjoying Ease My Life? Consider buying me a coffee on Ko-fi, any amount you like. It opens in a new tab.' : 'Enjoying Ease My Life? Consider buying me a coffee.' } // What: Subtitle Text String. Why: The note says the tip opens in a new tab only when a tip address is set. How: This picks the longer wording while TIP_URL_STR is set, else the shorter one.
 								/>{ /* What: Settings Info Component. Why: The row's own name and description sit in the shared info block, apart from the button. How: This renders the name span and the description span through the shared info block. */ }
 
 

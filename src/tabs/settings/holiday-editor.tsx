@@ -267,7 +267,7 @@ function HolEdiCom ( { actStoObj, staAppObj } : HecProTyp ) : React.JSX.Element 
 								claModObj={ cssModObj }
 
 								ariActBoo={ holEnaBoo }
-								ariLabStr={ `${ holEnaBoo ? 'Disable' : 'Enable' } ${ holCurObj.namStr }` } // What: Switch Label. Why: The accessible name should say what pressing the switch does. How: This reads "Disable" while the holiday is enabled and "Enable" while it is off.
+								ariLabStr={ `${ holEnaBoo ? 'Disable' : 'Enable' } ${ holCurObj.namStr }` } // What: ARIA Label String. Why: The accessible name should say what pressing the switch does. How: This reads "Disable" while the holiday is enabled and "Enable" while it is off.
 
 								onTogSwiFun={ () => actStoObj.togHolFun( holCurObj.keyStr ) }
 							/>{ /* What: Toggle Switch Component. Why: A computed holiday needs a way to toggle it off and on without deleting it outright. How: This calls actStoObj.togHolFun with this row's own key when clicked. Its data-element-name-hook is read by help mode and the test suites. */ }
