@@ -960,7 +960,7 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 				secNamStr='Reminders'
 				secOpeBoo={ secOpeBoo }
 
-				onButFun={ togMaiFun }
+				onCatButFun={ togMaiFun }
 			/>{ /* What: Category Header Component. Why: Every Data tab section opens with the same header shape (chevron, name, and count). How: This passes the section's own name, counts, open state, and toggle handler. */ }
 
 

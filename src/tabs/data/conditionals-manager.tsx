@@ -825,7 +825,7 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 				secNamStr='Conditionals'
 				secOpeBoo={ secOpeBoo }
 
-				onButFun={ () => actStoObj.togColFun( '__conditionals', true ) }
+				onCatButFun={ () => actStoObj.togColFun( '__conditionals', true ) }
 			/>{ /* What: Category Header Component. Why: Every Data tab section opens with the same header shape (chevron, name, and count). How: This passes the section's own name, counts, open state, and toggle handler. */ }
 
 

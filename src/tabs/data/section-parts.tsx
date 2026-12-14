@@ -101,7 +101,7 @@ function ChvDisCom ( { chvSvgBoo = false, claModObj, isaOpeBoo, sizSteStr = 'bas
 
 
 
-type ChcProTyp = { butDisBoo? : boolean, children? : React.ReactNode, couOneNum : number, couTwoNum : number, onButFun : () => void, onHeaFun? : ( cliEveObj : React.MouseEvent< HTMLElement > ) => void, secNamStr : string, secOpeBoo : boolean }; // What: Category-Header-Component Props Type. Why: Each section's header names itself, counts its contents, toggles its section, and may hold more controls beside the toggle. How: This types CatHeaCom's props.
+type ChcProTyp = { butDisBoo? : boolean, children? : React.ReactNode, couOneNum : number, couTwoNum : number, onCatButFun : () => void, onCatHeaFun? : ( cliEveObj : React.MouseEvent< HTMLElement > ) => void, secNamStr : string, secOpeBoo : boolean }; // What: Category-Header-Component Props Type. Why: Each section's header names itself, counts its contents, toggles its section, and may hold more controls beside the toggle. How: This types CatHeaCom's props.
 
 // #region CatHeaCom
 
@@ -115,18 +115,18 @@ type ChcProTyp = { butDisBoo? : boolean, children? : React.ReactNode, couOneNum 
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param props.butDisBoo - Button Disabled Boolean: Whether the toggle is
- *                          disabled, never when it's left out.
- * @param props.children  - Children: Extra controls placed after the toggle.
- * @param props.couOneNum - Count One Number: The count before "of".
- * @param props.couTwoNum - Count Two Number: The count after "of".
- * @param props.onButFun  - On Button Function: Called when the toggle is
- *                          pressed.
- * @param props.onHeaFun  - On Header Function: Called when the header is
- *                          clicked, none when it's left out.
- * @param props.secNamStr - Section Name String: The section's visible name.
- * @param props.secOpeBoo - Section Open Boolean: Whether the section is
- *                          open.
+ * @param props.butDisBoo   - Button Disabled Boolean: Whether the toggle is
+ *                            disabled, never when it's left out.
+ * @param props.children    - Children: Extra controls placed after the toggle.
+ * @param props.couOneNum   - Count One Number: The count before "of".
+ * @param props.couTwoNum   - Count Two Number: The count after "of".
+ * @param props.onCatButFun - On Category Button Function: Called when the
+ *                            toggle is pressed.
+ * @param props.onCatHeaFun - On Category Header Function: Called when the
+ *                            header is clicked, none when it's left out.
+ * @param props.secNamStr   - Section Name String: The section's visible name.
+ * @param props.secOpeBoo   - Section Open Boolean: Whether the section is
+ *                            open.
  *
  * @returns The section header.
  *
@@ -137,7 +137,7 @@ type ChcProTyp = { butDisBoo? : boolean, children? : React.ReactNode, couOneNum 
  *
 */
 
-function CatHeaCom ( { butDisBoo, children, couOneNum, couTwoNum, onButFun, onHeaFun, secNamStr, secOpeBoo } : ChcProTyp ) : React.JSX.Element {
+function CatHeaCom ( { butDisBoo, children, couOneNum, couTwoNum, onCatButFun, onCatHeaFun, secNamStr, secOpeBoo } : ChcProTyp ) : React.JSX.Element {
 
 
 	return (
@@ -148,8 +148,8 @@ function CatHeaCom ( { butDisBoo, children, couOneNum, couTwoNum, onButFun, onHe
 
 			data-element-name-hook='catHeaHed'
 
-			onClick={ onHeaFun }
-		>{ /* What: Category Header Header Element. Why: Every section shares the same header shape (chevron, name, and count). How: This wraps the toggle button and any extra controls, and calls onHeaFun when clicked. Its data-element-name-hook is read by help mode. */ }
+			onClick={ onCatHeaFun }
+		>{ /* What: Category Header Header Element. Why: Every section shares the same header shape (chevron, name, and count). How: This wraps the toggle button and any extra controls, and calls onCatHeaFun when clicked. Its data-element-name-hook is read by help mode. */ }
 
 
 			<button
@@ -162,8 +162,8 @@ function CatHeaCom ( { butDisBoo, children, couOneNum, couTwoNum, onButFun, onHe
 
 				aria-expanded={ secOpeBoo }
 
-				onClick={ onButFun }
-			>{ /* What: Category Header Button Element. Why: This is the actual clickable control for expanding and collapsing the section. How: This calls onButFun when pressed and is disabled while butDisBoo is true. Its data-element-name-hook is read by the tours and the test suites. */ }
+				onClick={ onCatButFun }
+			>{ /* What: Category Header Button Element. Why: This is the actual clickable control for expanding and collapsing the section. How: This calls onCatButFun when pressed and is disabled while butDisBoo is true. Its data-element-name-hook is read by the tours and the test suites. */ }
 
 
 				<ChvDisCom
