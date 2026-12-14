@@ -609,7 +609,7 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 				savHooStr='iteSavBut' // What: Save Hook String. Why: The tours and the test suites find the item editor's "Save" by this hook. How: This names the hook EdiFooCom puts on the plain footer's "Save".
 
 				onCanTasFun={ onCanEdiFun }
-				onDelTasFun={ onDelIteFun! } // What: Non-Null Note. Why: EdiFooCom's delete handler is required, but a caller that can't delete passes none and never reaches the confirm. How: The "Delete" button that opens the confirm shows only for an existing item, whose caller always passes onDelIteFun.
+				onDelTasFun={ onDelIteFun! } // What: On Delete Task Function. Why: The footer's delete confirm removes the item being edited. How: This passes the editor's delete handler. // What: Non-Null Note. Why: EdiFooCom's delete handler is required, but a caller that can't delete passes none and never reaches the confirm. How: The "Delete" button that opens the confirm shows only for an existing item, whose caller always passes onDelIteFun.
 				onDonTasFun={ onSavEdiFun }
 			/>{ /* What: Editor Footer Component. Why: The item editor ends in the shared "Delete"/"Cancel"/"Save" row, whose delete confirm hands focus on. How: This renders EdiFooCom with this editor's own classes, confirm question, hooks, and blocked-delete tip. */ }
 

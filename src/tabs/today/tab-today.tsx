@@ -4916,7 +4916,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 												<LoaCarCom
 													key={ `newslot-${ curPicObj.id }` }
 
-													infRcdObj={ genMapObj![ curPicObj.id ] } // What: Non-Null Note. Why: genActBoo and genMapObj are set and cleared together for each generate run. How: The ! tells TypeScript the map is set while slots render.
+													infRcdObj={ genMapObj![ curPicObj.id ] } // What: Info Record Object. Why: Each loader card shows its picker's slot during a regeneration. How: This passes that picker's slot from the run's map. // What: Non-Null Note. Why: genActBoo and genMapObj are set and cleared together for each generate run. How: The ! tells TypeScript the map is set while slots render.
 													picRcdObj={ curPicObj }
 												/> // What: Loader Card Component. Why: A group with no entries yet, but an incoming slot, still needs its own placeholder loader during generation. How: This is passed curPicObj plus its own live genMapObj record.
 
