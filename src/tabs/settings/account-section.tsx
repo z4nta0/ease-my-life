@@ -111,12 +111,12 @@ function synTexFun ( accSynObj : AccSynTyp ) : string {
 
 // #region Components
 
-type AffProTyp = { butKinStr : 'primary' | 'secondary', butLabStr : string, 'data-element-name-hook' : string, fieAutStr? : string, fieHooStr? : string, fieIdeStr : string, fieKeyStr? : string, fieTypStr : 'email' | 'url', fieValStr : string, forClaStr : string, inpClaStr : string, inpPlaStr : string, labTexStr : string, onChaFieFun : ( chaValStr : string ) => void, onSubForFun : ( subEveObj : React.FormEvent ) => void, spaFadBoo? : boolean, spaIdeStr : string, spaTexStr : string }; // What: Account-Field-Form-Component Props Type. Why: Each sign-in form names itself, describes its field, and holds a field and a button. How: This types AccFieForCom's props.
+type AocProTyp = { butKinStr : 'primary' | 'secondary', butLabStr : string, 'data-element-name-hook' : string, fieAutStr? : string, fieHooStr? : string, fieIdeStr : string, fieKeyStr? : string, fieTypStr : 'email' | 'url', fieValStr : string, forClaStr : string, inpClaStr : string, inpPlaStr : string, labTexStr : string, onChaFieFun : ( chaValStr : string ) => void, onSubForFun : ( subEveObj : React.FormEvent ) => void, spaFadBoo? : boolean, spaIdeStr : string, spaTexStr : string }; // What: Account-Form-Component Props Type. Why: Each sign-in form names itself, describes its field, and holds a field and a button. How: This types AccForCom's props, named Aoc since Afc already belongs to another component.
 
-// #region AccFieForCom
+// #region AccForCom
 
 /**
- * AccFieForCom = Account Field Form Component
+ * AccForCom = Account Form Component
  *
  * @summary
  * Renders one of the Account section's sign-in forms: a name label, a
@@ -172,12 +172,12 @@ type AffProTyp = { butKinStr : 'primary' | 'secondary', butLabStr : string, 'dat
  *
  * @example
  * ```tsx
- * AccFieForCom({ butKinStr, butLabStr, ... }) // => <AccFieForCom />
+ * AccForCom({ butKinStr, butLabStr, ... }) // => <AccForCom />
  * ```
  *
 */
 
-function AccFieForCom ( { butKinStr, butLabStr, 'data-element-name-hook' : hooNamStr, fieAutStr, fieHooStr, fieIdeStr, fieKeyStr, fieTypStr, fieValStr, forClaStr, inpClaStr, inpPlaStr, labTexStr, onChaFieFun, onSubForFun, spaFadBoo = false, spaIdeStr, spaTexStr } : AffProTyp ) : React.JSX.Element {
+function AccForCom ( { butKinStr, butLabStr, 'data-element-name-hook' : hooNamStr, fieAutStr, fieHooStr, fieIdeStr, fieKeyStr, fieTypStr, fieValStr, forClaStr, inpClaStr, inpPlaStr, labTexStr, onChaFieFun, onSubForFun, spaFadBoo = false, spaIdeStr, spaTexStr } : AocProTyp ) : React.JSX.Element {
 
 
 	return (
@@ -255,7 +255,7 @@ function AccFieForCom ( { butKinStr, butLabStr, 'data-element-name-hook' : hooNa
 
 }
 
-// #endregion AccFieForCom
+// #endregion AccForCom
 
 
 
@@ -577,7 +577,7 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 				{ !accSynObj.accLoaBoo && !accUsrObj && accSynObj.linNeeBoo && ( // What: Link Needs Address Check. Why: A link opened where it wasn't requested needs its address before anything else. How: This shows the finish form.
 
 
-					<AccFieForCom
+					<AccForCom
 						data-element-name-hook='accFinFor'
 
 						butKinStr='primary'
@@ -595,7 +595,7 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 
 						onChaFieFun={ setEmaAdrStr }
 						onSubForFun={ finNeeFun }
-					/> // What: Account Field Form Component. Why: A link opened where it wasn't requested needs its address before anything else. How: This renders the finish form with the address field and its "Finish sign-in" button.
+					/> // What: Account Form Component. Why: A link opened where it wasn't requested needs its address before anything else. How: This renders the finish form with the address field and its "Finish sign-in" button.
 
 
 				) }
@@ -640,7 +640,7 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 						{ !accSynObj.linNeeBoo && ( // What: Link Form Check. Why: While a link waits for its address, its own form asks for it, and a second address field would confuse. How: This shows the email form otherwise.
 
 
-							<AccFieForCom
+							<AccForCom
 								data-element-name-hook='accLinFor'
 
 								butKinStr='secondary'
@@ -661,7 +661,7 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 
 								onChaFieFun={ setEmaAdrStr }
 								onSubForFun={ senLinFun }
-							/> // What: Account Field Form Component. Why: An emailed link is the other way in. How: This renders the email form, whose sentence and button label say whether a link already went.
+							/> // What: Account Form Component. Why: An emailed link is the other way in. How: This renders the email form, whose sentence and button label say whether a link already went.
 
 
 						) }
@@ -671,7 +671,7 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 						{ linSenStr && ( // What: Link Sent Check. Why: A link that opened in a browser instead of this app can still finish the sign-in here. How: This offers a box to paste it into.
 
 
-							<AccFieForCom
+							<AccForCom
 								data-element-name-hook='accPasFor'
 
 								butKinStr='secondary'
@@ -689,7 +689,7 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 
 								onChaFieFun={ setPasUrlStr }
 								onSubForFun={ finPasFun }
-							/> // What: Account Field Form Component. Why: A copied link can finish the sign-in here. How: This renders the paste form with the link field and its "Finish sign-in" button.
+							/> // What: Account Form Component. Why: A copied link can finish the sign-in here. How: This renders the paste form with the link field and its "Finish sign-in" button.
 
 
 						) }
