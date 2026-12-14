@@ -1279,8 +1279,8 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 									<TogSwiCom
 										claObj={ cssModObj }
 
+										ariActBoo={ !!appCurObj.autoSystem }
 										ariLabStr='System preference'
-										ariPreBoo={ !!appCurObj.autoSystem }
 
 										onTogFun={ () => actStoObj.setSysFun( !appCurObj.autoSystem ) }
 									/>{ /* What: Toggle Switch Component. Why: This is the actual control that flips between automatic and manual theme selection. How: This calls actStoObj.setSysFun with the toggled value when clicked. Its data-element-name-hook is read by help mode and the test suites. */ }
@@ -1533,8 +1533,8 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 								<TogSwiCom
 									claObj={ cssModObj }
 
+									ariActBoo={ daiModStr === 'auto' }
 									ariLabStr='Run the Daily Generator automatically'
-									ariPreBoo={ daiModStr === 'auto' }
 
 									onTogFun={ () => actStoObj.daiModFun( daiModStr === 'auto' ? 'manual' : 'auto' ) } // What: Mode Toggle Handler. Why: Each press flips the generator between its two modes. How: This saves 'manual' while daiModStr is 'auto' and 'auto' otherwise.
 								/>{ /* What: Toggle Switch Component. Why: This is the actual control that flips between automatic and manual generator runs. How: This calls actStoObj.daiModFun with the toggled value when clicked. Its data-element-name-hook is read by help mode and the test suites. */ }

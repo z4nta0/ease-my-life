@@ -44,7 +44,7 @@ type WscProTyp = { claObj : Record< string, string >, isaLowBoo : boolean, isaRa
  *                          disabled, at the floor.
  * @param props.isaRaiBoo - Is-A Raise Boolean: Whether the plus button is
  *                          disabled, at the ceiling.
- * @param props.lowAriStr - Lower Aria String: The minus button's accessible
+ * @param props.lowAriStr - Lower ARIA String: The minus button's accessible
  *                          name.
  * @param props.lowButRef - Lower Button Reference: An optional reference to
  *                          the minus button, which a caller moves focus to.
@@ -52,7 +52,7 @@ type WscProTyp = { claObj : Record< string, string >, isaLowBoo : boolean, isaRa
  *                          pressed.
  * @param props.onRaiFun  - On Raise Function: Called when the plus button is
  *                          pressed.
- * @param props.raiAriStr - Raise Aria String: The plus button's accessible
+ * @param props.raiAriStr - Raise ARIA String: The plus button's accessible
  *                          name.
  * @param props.raiButRef - Raise Button Reference: An optional reference to
  *                          the plus button, which a caller moves focus to.

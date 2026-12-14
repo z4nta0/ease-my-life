@@ -140,7 +140,7 @@ type ErcProTyp = { ariLabStr : string, claObj : Record< string, string >, dayVal
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param props.ariLabStr   - Aria Label String: The stepper's accessible
+ * @param props.ariLabStr   - ARIA Label String: The stepper's accessible
  *                            name.
  * @param props.claObj      - Class Object: The caller's own module classes,
  *                            which style the row.

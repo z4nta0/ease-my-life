@@ -24,7 +24,7 @@
 
 // #region Components
 
-type TicProTyp = { ariCheBoo? : boolean, ariLabStr : string, ariPreBoo? : boolean, butIdeStr? : string, claObj : Record< string, string >, onTogFun : () => void, rolStr? : 'switch', typStr? : 'button' }; // What: Toggle-Switch-Component Props Type. Why: Each switch names its own state announcement, label, and handler. How: This types TogSwiCom's props, with the ID, checked state, pressed state, role, and type optional.
+type TicProTyp = { ariActBoo? : boolean, ariCheBoo? : boolean, ariLabStr : string, butIdeStr? : string, claObj : Record< string, string >, onTogFun : () => void, rolStr? : 'switch', typStr? : 'button' }; // What: Toggle-Switch-Component Props Type. Why: Each switch names its own state announcement, label, and handler. How: This types TogSwiCom's props, with the ID, checked state, pressed state, role, and type optional.
 
 // #region TogSwiCom
 
@@ -39,11 +39,11 @@ type TicProTyp = { ariCheBoo? : boolean, ariLabStr : string, ariPreBoo? : boolea
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param props.ariCheBoo - Aria Checked Boolean: The switch's checked state,
- *                          for a switch role; omitted for a pressed button.
- * @param props.ariLabStr - Aria Label String: The switch's accessible name.
- * @param props.ariPreBoo - Aria Pressed Boolean: The switch's pressed state,
+ * @param props.ariActBoo - ARIA Active Boolean: The switch's pressed state,
  *                          for a pressed button; omitted for a switch role.
+ * @param props.ariCheBoo - ARIA Checked Boolean: The switch's checked state,
+ *                          for a switch role; omitted for a pressed button.
+ * @param props.ariLabStr - ARIA Label String: The switch's accessible name.
  * @param props.butIdeStr - Button Identifier String: The button's ID, omitted
  *                          when nothing refers to it.
  * @param props.claObj    - Class Object: The caller's own module classes,
@@ -64,7 +64,7 @@ type TicProTyp = { ariCheBoo? : boolean, ariLabStr : string, ariPreBoo? : boolea
  *
 */
 
-function TogSwiCom ( { ariCheBoo, ariLabStr, ariPreBoo, butIdeStr, claObj, onTogFun, rolStr, typStr } : TicProTyp ) : React.JSX.Element {
+function TogSwiCom ( { ariActBoo, ariCheBoo, ariLabStr, butIdeStr, claObj, onTogFun, rolStr, typStr } : TicProTyp ) : React.JSX.Element {
 
 
 	return (
@@ -81,7 +81,7 @@ function TogSwiCom ( { ariCheBoo, ariLabStr, ariPreBoo, butIdeStr, claObj, onTog
 
 			aria-checked={ ariCheBoo }
 			aria-label={ ariLabStr }
-			aria-pressed={ ariPreBoo }
+			aria-pressed={ ariActBoo }
 			role={ rolStr }
 
 			onClick={ onTogFun }

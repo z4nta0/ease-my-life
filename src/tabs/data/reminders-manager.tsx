@@ -483,8 +483,8 @@ function OptMatCom ( { actStoObj, onCloConFun, remOptObj } : OmcProTyp ) : React
 								<TogSwiCom
 									claObj={ cssModObj }
 
+									ariActBoo={ swiEnaBoo }
 									ariLabStr={ `${ tasClaStr === 'once' ? 'One-time' : 'Recurring' }: ${ optDefObj.labStr }` } // What: Switch Label Pick. Why: Each switch's accessible name must say which class and setting it controls. How: This joins the class name with the row's own label.
-									ariPreBoo={ swiEnaBoo }
 
 									onTogFun={ () => setDraOptObj( ( preOptObj ) => ( { // What: On Click Handler. Why: A toggle changes the draft, not the live settings. How: This flips this class/setting pair in draOptObj.
 

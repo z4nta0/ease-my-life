@@ -562,8 +562,8 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 
 
 					<TogSwiCom
+						ariActBoo={ !iteDatObj.vacation }
 						ariLabStr={ iteDatObj.vacation ? 'Activate' : 'Deactivate' } // What: Toggle Label Text. Why: The switch's accessible name says what a press does. How: This reads "Activate" while the item is inactive and "Deactivate" otherwise.
-						ariPreBoo={ !iteDatObj.vacation }
 						claObj={ cssModObj }
 
 						onTogFun={ () => onPatIteFun( { vacation : !iteDatObj.vacation } ) }

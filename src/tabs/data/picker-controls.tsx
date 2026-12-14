@@ -154,7 +154,7 @@ function FilRowCom ( { butLabStr, isaDisBoo, namStr, onFilActFun, subEle } : Frc
 
 
 
-type SlcProTyp = { ariCheBoo? : boolean, ariLabStr : string, ariPreBoo? : boolean, fadBoo? : boolean, namStr : string, onTogFun : () => void, phrEle : React.ReactNode, rolStr? : 'switch' }; // What: Setting-Line-Component Props Type. Why: Each setting row names itself, explains its current state, can cross-fade that explanation, and hands its switch the state, label, role, and action. How: This types SetLinCom's props.
+type SlcProTyp = { ariActBoo? : boolean, ariCheBoo? : boolean, ariLabStr : string, fadBoo? : boolean, namStr : string, onTogFun : () => void, phrEle : React.ReactNode, rolStr? : 'switch' }; // What: Setting-Line-Component Props Type. Why: Each setting row names itself, explains its current state, can cross-fade that explanation, and hands its switch the state, label, role, and action. How: This types SetLinCom's props.
 
 // #region SetLinCom
 
@@ -169,11 +169,11 @@ type SlcProTyp = { ariCheBoo? : boolean, ariLabStr : string, ariPreBoo? : boolea
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param props.ariCheBoo - Aria Checked Boolean: The switch's checked state,
- *                          for a switch role; omitted for a pressed button.
- * @param props.ariLabStr - Aria Label String: The switch's accessible name.
- * @param props.ariPreBoo - Aria Pressed Boolean: The switch's pressed state,
+ * @param props.ariActBoo - ARIA Active Boolean: The switch's pressed state,
  *                          for a pressed button; also keys the cross-fade.
+ * @param props.ariCheBoo - ARIA Checked Boolean: The switch's checked state,
+ *                          for a switch role; omitted for a pressed button.
+ * @param props.ariLabStr - ARIA Label String: The switch's accessible name.
  * @param props.fadBoo    - Fade Boolean: Whether the explanation cross-fades
  *                          between its two versions.
  * @param props.namStr    - Name String: The setting's own name.
@@ -193,7 +193,7 @@ type SlcProTyp = { ariCheBoo? : boolean, ariLabStr : string, ariPreBoo? : boolea
  *
 */
 
-function SetLinCom ( { ariCheBoo, ariLabStr, ariPreBoo, fadBoo, namStr, onTogFun, phrEle, rolStr } : SlcProTyp ) : React.JSX.Element {
+function SetLinCom ( { ariActBoo, ariCheBoo, ariLabStr, fadBoo, namStr, onTogFun, phrEle, rolStr } : SlcProTyp ) : React.JSX.Element {
 
 
 	return (
@@ -212,7 +212,7 @@ function SetLinCom ( { ariCheBoo, ariLabStr, ariPreBoo, fadBoo, namStr, onTogFun
 				<span className={ cssModObj.setNamSpa }>{ namStr }</span>{ /* What: Setting Name Span Element. Why: The row needs its own name. How: This renders namStr. */ }
 
 				<span
-					key={ fadBoo ? ( ariPreBoo ? 'on' : 'off' ) : undefined } // What: Explanation Key. Why: A fading explanation cross-fades between its two versions. How: This keys the span 'on' or 'off' from ariPreBoo while fadBoo is true, so a change remounts it, and leaves it unkeyed otherwise.
+					key={ fadBoo ? ( ariActBoo ? 'on' : 'off' ) : undefined } // What: Explanation Key. Why: A fading explanation cross-fades between its two versions. How: This keys the span 'on' or 'off' from ariActBoo while fadBoo is true, so a change remounts it, and leaves it unkeyed otherwise.
 
 					className={ fadBoo ? ` ${ cssModObj.setSubSpa }   ${ cssModObj.setSubSpaFade } ` : cssModObj.setSubSpa } // What: Sub Span Class. Why: Only a fading explanation takes the fade class. How: This adds setSubSpaFade while fadBoo is true.
 				>{ /* What: Setting Sub Span Element. Why: The row needs a live one-line explanation of the current state. How: This renders phrEle. */ }
@@ -228,9 +228,9 @@ function SetLinCom ( { ariCheBoo, ariLabStr, ariPreBoo, fadBoo, namStr, onTogFun
 				claObj={ cssModObj }
 				rolStr={ rolStr }
 
+				ariActBoo={ ariActBoo }
 				ariCheBoo={ ariCheBoo }
 				ariLabStr={ ariLabStr }
-				ariPreBoo={ ariPreBoo }
 
 				onTogFun={ onTogFun }
 			/>{ /* What: Toggle Switch Component. Why: This is the actual on/off control for the setting. How: This passes the switch its state, label, role, and action. Its data-element-name-hook is read by help mode and the test suites. */ }
@@ -1260,8 +1260,8 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 						: <>can only be <strong>run manually</strong> in the Pickers tab</>                 // What: Manual Phrase. Why: A non-member picker can only be run by hand. How: This renders a fixed explanation pointing at the Pickers tab.
 					}
 
+					ariActBoo={ draPicObj.includeInDaily }
 					ariLabStr={ `${ draPicObj.includeInDaily ? 'Remove from' : 'Add to' } the Daily Generator` } // What: Switch Label. Why: The accessible name should say what pressing the switch does. How: This reads "Remove from the Daily Generator" while the picker is in the Daily Generator and "Add to the Daily Generator" while it isn't.
-					ariPreBoo={ draPicObj.includeInDaily }
 
 					onTogFun={ () => patPicFun( { includeInDaily : !draPicObj.includeInDaily } ) } // What: On Click Handler. Why: The switch adds or removes this picker from the Daily Generator, as part of the draft. How: This flips the draft's includeInDaily.
 				/>{ /* What: Setting Line Component. Why: The Daily Generator membership toggle needs its own labeled row. How: This renders the row's name, its explanation of whether the picker runs with the generator, and its switch. Its row's data-element-name-hook is read by help mode. */ }
@@ -1549,8 +1549,8 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 								: <><strong>will run</strong> in the Daily Generator on holidays</>     // What: Run Holidays Phrase. Why: The picker runs on holidays like any other day. How: This renders a fixed explanation.
 							}
 
+							ariActBoo={ !!draPicObj.skipHolidays }
 							ariLabStr='Skip on holidays'
-							ariPreBoo={ !!draPicObj.skipHolidays }
 
 							onTogFun={ () => patPicFun( { skipHolidays : !draPicObj.skipHolidays } ) }
 						/>{ /* What: Setting Line Component. Why: The skip-on-holidays toggle needs its own labeled row. How: This renders the row's name, its explanation of whether holidays are skipped, and its switch. Its row's data-element-name-hook is read by help mode. */ }
@@ -1590,8 +1590,8 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 						: <><strong>may pick</strong> an item even if its name is already on today’s todo list</> // What: Allow Duplicates Phrase. Why: The picker may repeat an item already on today's list. How: This renders a fixed explanation.
 					}
 
+					ariActBoo={ !!draPicObj.avoidDuplicates }
 					ariLabStr='Avoid duplicate items'
-					ariPreBoo={ !!draPicObj.avoidDuplicates }
 
 					onTogFun={ () => patPicFun( { avoidDuplicates : !draPicObj.avoidDuplicates } ) }
 				/>{ /* What: Setting Line Component. Why: The avoid-duplicate-items toggle needs its own labeled row. How: This renders the row's name, its explanation of whether duplicates are avoided, and its switch. Its row's data-element-name-hook is read by help mode. */ }
