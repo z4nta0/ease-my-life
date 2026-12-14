@@ -49,7 +49,7 @@ const CON_PAT_STR = fileURLToPath( new URL( '../../src/constants.ts', import.met
 const HOM_DES_STR = 'Pick what to do today, without deciding. Your pickers choose for you, on the schedule you set and entirely on your device.'; // What: Home Description String. Why: The raw home page and every state in the shared list carry this one description. How: This is the exact text it should hold.
 const HOM_TIT_STR = 'Ease My Life: pick what to do today, without deciding';                                                                      // What: Home Title String. Why: The app keeps index.html's title on every screen. How: This is the exact text it should hold.
 const LIV_URL_STR = 'https://easemylife.app/';                                                                                                    // What: Live URL String. Why: The addresses the checks expect start from the live site's. How: This is its address.
-const OG_IMA_STR = 'assets/og-image-3.png'; // What: Open Graph Image String. Why: The tags and the image check name the same file, which sits under the site's root. How: This is its path from the root, with no leading slash.
+const OPG_IMA_STR = 'assets/og-image-3.png'; // What: Open-Graph Image String. Why: The tags and the image check name the same file, which sits under the site's root. How: This is its path from the root, with no leading slash.
 
 
 
@@ -281,7 +281,7 @@ async function chePreFun ( reqCotObj : APIRequestContext, heaRowObj : ( typeof P
 
 	const rawHtmStr = await ( await reqCotObj.get( `${ PRE_URL_STR }${ heaRowObj.patStr }` ) ).text(); // What: Raw HTML String. Why: The tags are read the way a scraper reads what ships. How: This fetches the built page's HTML without a browser.
 	const socTagObj = Object.fromEntries( metTagFun( rawHtmStr ) );                                    // What: Social Tag Object. Why: Each tag is looked up by its name or property. How: This keys the page's meta tags, the later of two theme colors winning.
-	const expImaStr = `${ LIV_URL_STR }${ OG_IMA_STR }`;                                               // What: Expected Image String. Why: The card shows the app's preview image. How: This is its absolute address.
+	const expImaStr = `${ LIV_URL_STR }${ OPG_IMA_STR }`;                                              // What: Expected Image String. Why: The card shows the app's preview image. How: This is its absolute address.
 
 
 	expect( SOC_KEY_ARR.filter( ( socKeyStr ) => !socTagObj[ socKeyStr ] ) ).toEqual( [] );                                                                           // What: Complete Tags Assertion. Why: An app shows a bare link when a tag it needs is missing. How: This lists any required tag the page lacks.
@@ -552,7 +552,7 @@ for ( const heaRowObj of PAG_HEA_ARR.slice( 1 ) ) { // What: Legal Icon Loop. Wh
 		await curPagObj.goto( heaRowObj.patStr ); // What: Legal Load Call. Why: The icon links live in the page's head. How: This opens the page.
 
 
-		const icoHreArr = await curPagObj.locator( 'link[rel="icon"], link[rel="apple-touch-icon"]' ).evaluateAll( ( linEleArr ) => linEleArr.map( ( linCurEle ) => linCurEle.getAttribute( 'href' ) || '' ) ); // What: Icon Href Array. Why: Each icon is checked against its own link. How: This reads every icon link's address.
+		const icoHreArr = await curPagObj.locator( 'link[rel="icon"], link[rel="apple-touch-icon"]' ).evaluateAll( ( linEleArr ) => linEleArr.map( ( linCurEle ) => linCurEle.getAttribute( 'href' ) || '' ) ); // What: Icon Hypertext-Reference Array. Why: Each icon is checked against its own link. How: This reads every icon link's address.
 
 		// #endregion Icon Link Reading
 
@@ -585,7 +585,7 @@ for ( const heaRowObj of PAG_HEA_ARR.slice( 1 ) ) { // What: Legal Icon Loop. Wh
 test( 'the link preview image is 1,200x630 and under 300 KB', async ( { request : reqCotObj } ) => { // What: Preview Image Test. Why: The tags promise the image's size, and the Social Previews rule keeps the image under 300 KB. How: This fetches the image from the build and checks its type, its 1,200 by 630 size, and its bytes against the limit.
 
 
-	const imaResObj = await reqCotObj.get( `${ PRE_URL_STR }/${ OG_IMA_STR }` ); // What: Image Response Object. Why: The image has to exist where the tags point. How: This fetches it from the build.
+	const imaResObj = await reqCotObj.get( `${ PRE_URL_STR }/${ OPG_IMA_STR }` ); // What: Image Response Object. Why: The image has to exist where the tags point. How: This fetches it from the build.
 	const imaBufObj = await imaResObj.body();                                          // What: Image Buffer Object. Why: The image's size is read from its bytes. How: This reads them.
 
 
