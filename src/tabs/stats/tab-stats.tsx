@@ -3221,7 +3221,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 									scoKinStr='Everything'
 									scoNamStr='All'
 
-									onSelFun={ () => setScoValStr( 'all' ) }
+									onSelScoFun={ () => setScoValStr( 'all' ) }
 								/> // What: Scope Tab Component. Why: The user needs a way back to the combined, everything-at-once dashboard. How: This renders the shared "All" box, entering with no delay and setting scoValStr to 'all' when clicked.
 
 
@@ -3267,7 +3267,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 										scoKinStr={ entCurObj.labStr }
 										scoNamStr={ entCurObj.namStr }
 
-										onSelFun={ entCurObj.cliFun }
+										onSelScoFun={ entCurObj.cliFun }
 									/> // What: Scope Tab Component. Why: The user needs a way to switch the whole page over to this specific Conditionals/Reminders/picker scope. How: This renders the shared box from the entry's own fields, staggered by its index and calling the entry's own cliFun when clicked.
 
 

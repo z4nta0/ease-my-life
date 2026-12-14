@@ -28,7 +28,7 @@ import cssModObj from './scope-tab.module.css'; // What: CSS Module Object. Why:
 
 // #region Components
 
-type StcProTyp = { delMilNum : number, isaDisBoo : boolean, isaSelBoo : boolean, onSelFun : () => void, rowIdeStr? : string, scoKinStr : string, scoNamStr : string }; // What: Scope-Tab-Button-Component Props Type. Why: A Show box names its entrance delay, whether it is disabled and selected, what it does on click, its optional picker ID, and its two lines of text. How: This types ScoTabCom's props.
+type StcProTyp = { delMilNum : number, isaDisBoo : boolean, isaSelBoo : boolean, onSelScoFun : () => void, rowIdeStr? : string, scoKinStr : string, scoNamStr : string }; // What: Scope-Tab-Button-Component Props Type. Why: A Show box names its entrance delay, whether it is disabled and selected, what it does on click, its optional picker ID, and its two lines of text. How: This types ScoTabCom's props.
 
 // #region ScoTabCom
 
@@ -42,19 +42,20 @@ type StcProTyp = { delMilNum : number, isaDisBoo : boolean, isaSelBoo : boolean,
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param props.delMilNum - Delay Millisecond Number: The box's entrance
- *                          animation delay in milliseconds.
- * @param props.isaDisBoo - Is-A Disabled Boolean: Whether the box is disabled.
- * @param props.isaSelBoo - Is-A Selected Boolean: Whether the box's scope is
- *                          the one showing.
- * @param props.onSelFun  - On Select Function: Called when the box is
- *                          clicked.
- * @param props.rowIdeStr - Row Identifier String: The ID of the picker the box
- *                          stands for, defaulting to none.
- * @param props.scoKinStr - Scope Kind String: The box's second line, naming
- *                          its kind.
- * @param props.scoNamStr - Scope Name String: The box's first line, naming its
- *                          scope.
+ * @param props.delMilNum   - Delay Millisecond Number: The box's entrance
+ *                            animation delay in milliseconds.
+ * @param props.isaDisBoo   - Is-A Disabled Boolean: Whether the box is
+ *                            disabled.
+ * @param props.isaSelBoo   - Is-A Selected Boolean: Whether the box's scope is
+ *                            the one showing.
+ * @param props.onSelScoFun - On Select Scope Function: Called when the box is
+ *                            clicked.
+ * @param props.rowIdeStr   - Row Identifier String: The ID of the picker the
+ *                            box stands for, defaulting to none.
+ * @param props.scoKinStr   - Scope Kind String: The box's second line, naming
+ *                            its kind.
+ * @param props.scoNamStr   - Scope Name String: The box's first line, naming
+ *                            its scope.
  *
  * @returns One Show box button.
  *
@@ -65,7 +66,7 @@ type StcProTyp = { delMilNum : number, isaDisBoo : boolean, isaSelBoo : boolean,
  *
 */
 
-function ScoTabCom ( { delMilNum, isaDisBoo, isaSelBoo, onSelFun, rowIdeStr, scoKinStr, scoNamStr } : StcProTyp ) : React.JSX.Element {
+function ScoTabCom ( { delMilNum, isaDisBoo, isaSelBoo, onSelScoFun, rowIdeStr, scoKinStr, scoNamStr } : StcProTyp ) : React.JSX.Element {
 
 
 	return (
@@ -83,8 +84,8 @@ function ScoTabCom ( { delMilNum, isaDisBoo, isaSelBoo, onSelFun, rowIdeStr, sco
 			disabled={ isaDisBoo }
 			type='button'
 
-			onClick={ onSelFun }
-		>{ /* What: Scope Tab Button Element. Why: Each box narrows the list to one scope: "All", "Conditionals", "Reminders", or one picker. How: This marks itself selected when isaSelBoo and runs onSelFun. Its data-element-name-hook is read by the tours, help mode, and the test suites. */ }
+			onClick={ onSelScoFun }
+		>{ /* What: Scope Tab Button Element. Why: Each box narrows the list to one scope: "All", "Conditionals", "Reminders", or one picker. How: This marks itself selected when isaSelBoo and runs onSelScoFun. Its data-element-name-hook is read by the tours, help mode, and the test suites. */ }
 
 
 			<span className={ cssModObj.scoNamSpa }>{ scoNamStr }</span>{ /* What: Scope Name Span Element. Why: Every box needs its own visible name. How: This renders scoNamStr. */ }

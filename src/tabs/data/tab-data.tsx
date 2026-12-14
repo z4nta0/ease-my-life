@@ -1507,7 +1507,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 								scoKinStr='Everything'
 								scoNamStr='All'
 
-								onSelFun={ () => selScoFun( 'all' ) }
+								onSelScoFun={ () => selScoFun( 'all' ) }
 							/> // What: Scope Tab Component. Why: This is the "All" box: selecting it shows every visible section at once, and it enters with no delay. How: This renders the shared box with its own fixed name and kind, calling selScoFun('all') on click, disabled during the matching tour step.
 
 
@@ -1541,7 +1541,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 									scoKinStr={ filEntObj.labStr }
 									scoNamStr={ filEntObj.namStr }
 
-									onSelFun={ filEntObj.cliFun }
+									onSelScoFun={ filEntObj.cliFun }
 								/> // What: Scope Tab Component. Why: Each box narrows the list to one scope: "Conditionals", "Reminders", or one picker. How: This renders the shared box from the entry's own fields, staggered by its index.
 
 
