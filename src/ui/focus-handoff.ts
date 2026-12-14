@@ -34,7 +34,7 @@ import React from 'react'; // What: React. Why: useFocHanFun is built on React's
 // #region Types
 
 type FocTarTyp = React.RefObject< HTMLElement | null > | ( () => HTMLElement | null );                                                                  // What: Focus Target Type. Why: A request names its control either by a reference or, for a control in a list, by a lookup function. How: This types both forms useFocHanFun accepts.
-type TrgMapTyp = { getFun : ( rowKeyStr : string ) => () => HTMLElement | null, setFun : ( rowKeyStr : string ) => ( curRefEle : HTMLElement | null ) => void }; // What: Trigger-Map Type. Why: A list of rows needs a callback ref and a lookup per row key. How: This types what useTrgMapFun returns.
+type TrgMapTyp = { getFun : ( rowKeyStr : string ) => () => HTMLElement | null, setFun : ( rowKeyStr : string ) => ( curRefEle : HTMLElement | null ) => void }; // What: Trigger Map Type. Why: A list of rows needs a callback ref and a lookup per row key. How: This types what useTrgMapFun returns.
 
 // #endregion Types
 

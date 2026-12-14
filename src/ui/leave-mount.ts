@@ -66,7 +66,7 @@ type LeaMouTyp< T > = { cloBoo : boolean, onLeaEndFun : ( aniEveObj : React.Anim
 function useLeaMouFun< T > ( curValAny : T | null ) : LeaMouTyp< T > {
 
 
-	const [ finLeaBoo, setFinLeaBoo ] = React.useState( false ); // What: Finished-Leave Boolean And Setter. Why: Once the leave animation has ended, the pop-up must unmount. How: This is set true by the end handler and cleared whenever a value is shown again.
+	const [ finLeaBoo, setFinLeaBoo ] = React.useState( false ); // What: Finished Leaving Boolean And Setter. Why: Once the leave animation has ended, the pop-up must unmount. How: This is set true by the end handler and cleared whenever a value is shown again.
 
 	const lasValRef = React.useRef< T | null >( curValAny ); // What: Last Value Reference. Why: The pop-up needs the last value it showed to keep drawing it through the leave. How: This is overwritten by the layout effect below whenever curValAny holds a value.
 
