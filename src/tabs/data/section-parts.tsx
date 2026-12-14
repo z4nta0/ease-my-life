@@ -36,7 +36,7 @@ import { InfTipCom } from '../../ui/info-tip.tsx';  // What: Info Tip Component.
 
 // #region Components
 
-type CicProTyp = { chvSvgBoo? : boolean, claModObj : Record< string, string >, opeBoo : boolean, sizSteStr? : string }; // What: Chevron-Disclosure-Component Props Type. Why: The rotating chevron span needs the caller's module classes and whether its row is open. How: This types ChvDisCom's props.
+type CicProTyp = { chvSvgBoo? : boolean, claModObj : Record< string, string >, isaOpeBoo : boolean, sizSteStr? : string }; // What: Chevron-Disclosure-Component Props Type. Why: The rotating chevron span needs the caller's module classes and whether its row is open. How: This types ChvDisCom's props.
 
 // #region ChvDisCom
 
@@ -54,8 +54,8 @@ type CicProTyp = { chvSvgBoo? : boolean, claModObj : Record< string, string >, o
  *                          caller's chvDisSvg class, false by default.
  * @param props.claModObj - Class Module Object: The caller's own module
  *                          classes.
- * @param props.opeBoo    - Open Boolean: Whether the span reads as open and
- *                          points down.
+ * @param props.isaOpeBoo - Is-A Open Boolean: Whether the span reads as open
+ *                          and points down.
  * @param props.sizSteStr - Size Step String: The rhythm step the icon is
  *                          drawn at, bas by default.
  *
@@ -63,12 +63,12 @@ type CicProTyp = { chvSvgBoo? : boolean, claModObj : Record< string, string >, o
  *
  * @example
  * ```tsx
- * ChvDisCom({ chvSvgBoo, claModObj, opeBoo, sizSteStr }) // => <ChvDisCom />
+ * ChvDisCom({ chvSvgBoo, claModObj, isaOpeBoo, ... }) // => <ChvDisCom />
  * ```
  *
 */
 
-function ChvDisCom ( { chvSvgBoo = false, claModObj, opeBoo, sizSteStr = 'bas' } : CicProTyp ) : React.JSX.Element {
+function ChvDisCom ( { chvSvgBoo = false, claModObj, isaOpeBoo, sizSteStr = 'bas' } : CicProTyp ) : React.JSX.Element {
 
 
 	return (
@@ -77,7 +77,7 @@ function ChvDisCom ( { chvSvgBoo = false, claModObj, opeBoo, sizSteStr = 'bas' }
 		<span
 			className={ claModObj.chvDisSpa }
 
-			data-chevron-open-active={ opeBoo || undefined } // What: Chevron Open Active Attribute. Why: An open disclosure points its chevron down. How: This sets the presence-only attribute while opeBoo is true.
+			data-chevron-open-active={ isaOpeBoo || undefined } // What: Chevron Open Active Attribute. Why: An open disclosure points its chevron down. How: This sets the presence-only attribute while isaOpeBoo is true.
 		>{ /* What: Chevron Disclosure Span Element. Why: The disclosure's own open or closed state needs a visible directional indicator. How: This rotates via data-chevron-open-active and renders the shared chevron icon. */ }
 
 
@@ -101,7 +101,7 @@ function ChvDisCom ( { chvSvgBoo = false, claModObj, opeBoo, sizSteStr = 'bas' }
 
 
 
-type ChcProTyp = { butDisBoo? : boolean, children? : React.ReactNode, couOneNum : number, couTwoNum : number, namStr : string, onButFun : () => void, onHeaFun? : ( cliEveObj : React.MouseEvent< HTMLElement > ) => void, secOpeBoo : boolean }; // What: Category-Header-Component Props Type. Why: Each section's header names itself, counts its contents, toggles its section, and may hold more controls beside the toggle. How: This types CatHeaCom's props.
+type ChcProTyp = { butDisBoo? : boolean, children? : React.ReactNode, couOneNum : number, couTwoNum : number, onButFun : () => void, onHeaFun? : ( cliEveObj : React.MouseEvent< HTMLElement > ) => void, secNamStr : string, secOpeBoo : boolean }; // What: Category-Header-Component Props Type. Why: Each section's header names itself, counts its contents, toggles its section, and may hold more controls beside the toggle. How: This types CatHeaCom's props.
 
 // #region CatHeaCom
 
@@ -120,11 +120,11 @@ type ChcProTyp = { butDisBoo? : boolean, children? : React.ReactNode, couOneNum 
  * @param props.children  - Children: Extra controls placed after the toggle.
  * @param props.couOneNum - Count One Number: The count before "of".
  * @param props.couTwoNum - Count Two Number: The count after "of".
- * @param props.namStr    - Name String: The section's visible name.
  * @param props.onButFun  - On Button Function: Called when the toggle is
  *                          pressed.
  * @param props.onHeaFun  - On Header Function: Called when the header is
  *                          clicked, none when it's left out.
+ * @param props.secNamStr - Section Name String: The section's visible name.
  * @param props.secOpeBoo - Section Open Boolean: Whether the section is
  *                          open.
  *
@@ -132,12 +132,12 @@ type ChcProTyp = { butDisBoo? : boolean, children? : React.ReactNode, couOneNum 
  *
  * @example
  * ```tsx
- * CatHeaCom({ couOneNum, couTwoNum, namStr, ... }) // => <CatHeaCom />
+ * CatHeaCom({ couOneNum, couTwoNum, secNamStr, ... }) // => <CatHeaCom />
  * ```
  *
 */
 
-function CatHeaCom ( { butDisBoo, children, couOneNum, couTwoNum, namStr, onButFun, onHeaFun, secOpeBoo } : ChcProTyp ) : React.JSX.Element {
+function CatHeaCom ( { butDisBoo, children, couOneNum, couTwoNum, onButFun, onHeaFun, secNamStr, secOpeBoo } : ChcProTyp ) : React.JSX.Element {
 
 
 	return (
@@ -169,7 +169,7 @@ function CatHeaCom ( { butDisBoo, children, couOneNum, couTwoNum, namStr, onButF
 				<ChvDisCom
 					chvSvgBoo={ true }
 					claModObj={ cssModObj }
-					opeBoo={ secOpeBoo }
+					isaOpeBoo={ secOpeBoo }
 					sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
 				/>{ /* What: Chevron Disclosure Component. Why: The section's own open and closed state needs a visible directional indicator. How: This renders the rotating chevron span with the chevron icon class, open while secOpeBoo is true. */ }
 
@@ -178,7 +178,7 @@ function CatHeaCom ( { butDisBoo, children, couOneNum, couTwoNum, namStr, onButF
 				<span className={ cssModObj.catMaiSpa }>{ /* What: Category Main Span Element. Why: The section's name and count belong together. How: This wraps the heading and the count span below. */ }
 
 
-					<h2 className={ cssModObj.catNamHea }>{ namStr }</h2>{ /* What: Category Name Heading Element. Why: Every section needs its own visible name. How: This renders namStr. */ }
+					<h2 className={ cssModObj.catNamHea }>{ secNamStr }</h2>{ /* What: Category Name Heading Element. Why: Every section needs its own visible name. How: This renders secNamStr. */ }
 
 					<span className={ cssModObj.catCouSpa }>{ /* What: Category Count Span Element. Why: The count needs 3 separate elements rather than one text run. How: This wraps the first count, the "of" separator, and the second count below. */ }
 
@@ -281,7 +281,7 @@ function CatTogCom ( { colValBoo, disValBoo, kicTexStr, onClick, ref, sumTexStr,
 				<ChvDisCom
 					chvSvgBoo={ true }
 					claModObj={ cssModObj }
-					opeBoo={ !colValBoo }
+					isaOpeBoo={ !colValBoo }
 					sizSteStr='m01' // Vertical Rhythm Base Minus 1 = 11px
 				/>{ /* What: Chevron Disclosure Component. Why: The disclosure's own open state needs a visible directional indicator. How: This renders the rotating chevron span with the chevron icon class, open while colValBoo is false. */ }
 
@@ -309,7 +309,7 @@ function CatTogCom ( { colValBoo, disValBoo, kicTexStr, onClick, ref, sumTexStr,
 
 
 
-type RdcProTyp = { addLabStr : string, butRef? : React.Ref< HTMLButtonElement >, disValBoo? : boolean, onClick : () => void, touDisBoo? : boolean, tutProBoo : boolean }; // What: Row-Add-Component Props Type. Why: Each list's add row shows its own label, starts its own add, and gives way to a disabled tip while the tutorials run. How: This types RowAddCom's props.
+type RdcProTyp = { addButRef? : React.Ref< HTMLButtonElement >, addLabStr : string, disValBoo? : boolean, onClick : () => void, touDisBoo? : boolean, tutProBoo : boolean }; // What: Row-Add-Component Props Type. Why: Each list's add row shows its own label, starts its own add, and gives way to a disabled tip while the tutorials run. How: This types RowAddCom's props.
 
 // #region RowAddCom
 
@@ -324,10 +324,11 @@ type RdcProTyp = { addLabStr : string, butRef? : React.Ref< HTMLButtonElement >,
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
+ * @param props.addButRef - Add Button Reference: The caller's own ref,
+ *                          attached to the real button so focus can return to
+ *                          it.
  * @param props.addLabStr - Add Label String: The row's visible label, also
  *                          the action the disabled tip names.
- * @param props.butRef    - Button Reference: The caller's own ref, attached
- *                          to the real button so focus can return to it.
  * @param props.disValBoo - Disabled Value Boolean: Whether the real button
  *                          is disabled, never when it's left out.
  * @param props.onClick   - On Click: Called when the real button is pressed.
@@ -346,7 +347,7 @@ type RdcProTyp = { addLabStr : string, butRef? : React.Ref< HTMLButtonElement >,
  *
 */
 
-function RowAddCom ( { addLabStr, butRef, disValBoo, onClick, touDisBoo, tutProBoo } : RdcProTyp ) : React.JSX.Element {
+function RowAddCom ( { addButRef, addLabStr, disValBoo, onClick, touDisBoo, tutProBoo } : RdcProTyp ) : React.JSX.Element {
 
 
 	return (
@@ -362,7 +363,7 @@ function RowAddCom ( { addLabStr, butRef, disValBoo, onClick, touDisBoo, tutProB
 					className={ cssModObj.rowAddSpa }
 
 					data-element-name-hook='rowAddSpa'
-					data-tour-disabled-active={ touDisBoo || undefined } // What: Tour Disabled Active Attribute. Why: A stand-in that only renders while the tutorials hold it disabled always reads dimmed. How: This sets the presence-only attribute while tourDisBoo is true, which InfTipCom forwards to its trigger.
+					data-tour-disabled-active={ touDisBoo || undefined } // What: Tour Disabled Active Attribute. Why: A stand-in that only renders while the tutorials hold it disabled always reads dimmed. How: This sets the presence-only attribute while touDisBoo is true, which InfTipCom forwards to its trigger.
 
 					actNamStr={ addLabStr }
 					labTexStr='This button is disabled until all tutorials are completed.'
@@ -382,7 +383,7 @@ function RowAddCom ( { addLabStr, butRef, disValBoo, onClick, touDisBoo, tutProB
 
 
 				<button
-					ref={ butRef }
+					ref={ addButRef }
 
 					className={ cssModObj.rowAddBut }
 
@@ -420,7 +421,7 @@ function RowAddCom ( { addLabStr, butRef, disValBoo, onClick, touDisBoo, tutProB
 
 
 
-type RecProTyp = { ariDesStr? : string, ariExpBoo : boolean, ariInvBoo? : boolean, ariLabStr : string, butRef : ( curRefEle : HTMLElement | null ) => void, chvNesBoo? : boolean, chvSvgBoo? : boolean, claModObj : Record< string, string >, focInpRef : React.RefObject< HTMLInputElement | null >, icoEle? : React.ReactNode, inpMaxNum : number, inpPlaStr : string, isaEdiBoo : boolean, namStr : string, onChvCliFun : () => void, onNamBluFun? : () => void, onNamChaFun : ( namValStr : string ) => void, onRowCliFun : () => void, selNewFun : () => boolean, sumEle : React.ReactNode, valStr : string }; // What: Row-Header-Component Props Type. Why: Each list row's header shows a live name input while it is edited and a plain toggle button otherwise, and each list hands it that row's own text, hooks, handlers, and chevron shape. How: This types RowHeaCom's props.
+type RecProTyp = { ariDesStr? : string, ariExpBoo : boolean, ariInvBoo? : boolean, ariLabStr : string, chvNesBoo? : boolean, chvSvgBoo? : boolean, claModObj : Record< string, string >, focInpRef : React.RefObject< HTMLInputElement | null >, inpMaxNum : number, inpPlaStr : string, inpValStr : string, isaEdiBoo : boolean, onChvCliFun : () => void, onNamBluFun? : () => void, onNamChaFun : ( namValStr : string ) => void, onRowCliFun : () => void, rowButRef : ( curRefEle : HTMLElement | null ) => void, rowNamStr : string, rowSumEle : React.ReactNode, selNewFun : () => boolean, typIcoEle? : React.ReactNode }; // What: Row-Header-Component Props Type. Why: Each list row's header shows a live name input while it is edited and a plain toggle button otherwise, and each list hands it that row's own text, hooks, handlers, and chevron shape. How: This types RowHeaCom's props.
 
 // #region RowHeaCom
 
@@ -438,18 +439,16 @@ type RecProTyp = { ariDesStr? : string, ariExpBoo : boolean, ariInvBoo? : boolea
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param props.ariDesStr   - Aria Described-By String: The ID of the element
+ * @param props.ariDesStr   - ARIA Described-By String: The ID of the element
  *                            that describes the name input, omitted when
  *                            nothing does.
- * @param props.ariExpBoo   - Aria Expanded Boolean: Whether the row reads as
+ * @param props.ariExpBoo   - ARIA Expanded Boolean: Whether the row reads as
  *                            expanded, on the toggle button and the nested
  *                            chevron.
- * @param props.ariInvBoo   - Aria Invalid Boolean: Whether the name input
+ * @param props.ariInvBoo   - ARIA Invalid Boolean: Whether the name input
  *                            reads as invalid, omitted when it never does.
- * @param props.ariLabStr   - Aria Label String: The name input's accessible
+ * @param props.ariLabStr   - ARIA Label String: The name input's accessible
  *                            name.
- * @param props.butRef      - Button Reference: The toggle button's callback
- *                            ref, which lets focus return to it.
  * @param props.chvNesBoo   - Chevron Nested Boolean: Whether the chevron is
  *                            a rotating span around its icon, defaulting to
  *                            a single icon.
@@ -461,16 +460,14 @@ type RecProTyp = { ariDesStr? : string, ariExpBoo : boolean, ariInvBoo? : boolea
  * @param props.focInpRef   - Focused Input Reference: Remembers the input
  *                            that already took focus, so a re-render doesn't
  *                            focus it again.
- * @param props.icoEle      - Icon Element: The row's type icon, omitted when
- *                            the row has none.
  * @param props.inpMaxNum   - Input Maximum Number: The name input's length
  *                            limit.
  * @param props.inpPlaStr   - Input Placeholder String: The name input's
  *                            placeholder.
+ * @param props.inpValStr   - Input Value String: The name input's text.
  * @param props.isaEdiBoo   - Is-An Editing Boolean: Whether the header
  *                            shows the live name input instead of the toggle
  *                            button.
- * @param props.namStr      - Name String: The name the toggle button shows.
  * @param props.onChvCliFun - On Chevron Click Function: Called when the
  *                            "Collapse" chevron button is pressed.
  * @param props.onNamBluFun - On Name Blur Function: Called when the name
@@ -480,22 +477,27 @@ type RecProTyp = { ariDesStr? : string, ariExpBoo : boolean, ariInvBoo? : boolea
  *                            name on every keystroke.
  * @param props.onRowCliFun - On Row Click Function: Called when the toggle
  *                            button is pressed.
+ * @param props.rowButRef   - Row Button Reference: The toggle button's
+ *                            callback ref, which lets focus return to it.
+ * @param props.rowNamStr   - Row Name String: The name the toggle button
+ *                            shows.
+ * @param props.rowSumEle   - Row Summary Element: What the toggle button's
+ *                            summary line holds.
  * @param props.selNewFun   - Select New Function: Whether the name input
  *                            selects its text as it first takes focus.
- * @param props.sumEle      - Summary Element: What the toggle button's
- *                            summary line holds.
- * @param props.valStr      - Value String: The name input's text.
+ * @param props.typIcoEle   - Type Icon Element: The row's type icon, omitted
+ *                            when the row has none.
  *
  * @returns The row header: the editing div or the toggle button.
  *
  * @example
  * ```tsx
- * RowHeaCom({ ariExpBoo, ariLabStr, butRef, ... }) // => <RowHeaCom />
+ * RowHeaCom({ ariExpBoo, ariLabStr, rowButRef, ... }) // => <RowHeaCom />
  * ```
  *
 */
 
-function RowHeaCom ( { ariDesStr, ariExpBoo, ariInvBoo, ariLabStr, butRef, chvNesBoo, chvSvgBoo, claModObj, focInpRef, icoEle, inpMaxNum, inpPlaStr, isaEdiBoo, namStr, onChvCliFun, onNamBluFun, onNamChaFun, onRowCliFun, selNewFun, sumEle, valStr } : RecProTyp ) : React.JSX.Element {
+function RowHeaCom ( { ariDesStr, ariExpBoo, ariInvBoo, ariLabStr, chvNesBoo, chvSvgBoo, claModObj, focInpRef, inpMaxNum, inpPlaStr, inpValStr, isaEdiBoo, onChvCliFun, onNamBluFun, onNamChaFun, onRowCliFun, rowButRef, rowNamStr, rowSumEle, selNewFun, typIcoEle } : RecProTyp ) : React.JSX.Element {
 
 
 	if ( isaEdiBoo ) { // What: Editing Branch. Why: The open row swaps its toggle button for a live name input, since a real button can't legally contain that input. How: This returns the editing div instead of falling through to the toggle button below.
@@ -511,7 +513,7 @@ function RowHeaCom ( { ariDesStr, ariExpBoo, ariInvBoo, ariLabStr, butRef, chvNe
 			>{ /* What: List Row Div Element. Why: While editing, this is a plain div rather than a button, since a button can't legally contain the input below it (interactive-in-interactive). How: This renders the type icon when given, the live name input, and a real, separate collapse-chevron button. Its data-element-name-hook is read by the tours and help mode. */ }
 
 
-				{ icoEle }
+				{ typIcoEle }
 
 
 				<span className={ claModObj.rowMaiSpa }>{ /* What: Row Main Span Element. Why: The live name input needs its own wrapper matching the closed row's own layout. How: This wraps the single input below. */ }
@@ -546,7 +548,7 @@ function RowHeaCom ( { ariDesStr, ariExpBoo, ariInvBoo, ariLabStr, butRef, chvNe
 						maxLength={ inpMaxNum }
 						placeholder={ inpPlaStr }
 						type='text'
-						value={ valStr }
+						value={ inpValStr }
 
 						aria-describedby={ ariDesStr }
 						aria-invalid={ ariInvBoo }
@@ -580,7 +582,7 @@ function RowHeaCom ( { ariDesStr, ariExpBoo, ariInvBoo, ariLabStr, butRef, chvNe
 
 						<ChvDisCom
 							claModObj={ claModObj }
-							opeBoo={ true } // What: Open Boolean. Why: This chevron only renders on an open row, so it always points down. How: This passes true unconditionally.
+							isaOpeBoo={ true } // What: Is-A Open Boolean. Why: This chevron only renders on an open row, so it always points down. How: This passes true unconditionally.
 						/> // What: Chevron Disclosure Component. Why: The disclosure's own open state needs a visible directional indicator. How: This renders the rotating chevron span, always open.
 
 
@@ -615,7 +617,7 @@ function RowHeaCom ( { ariDesStr, ariExpBoo, ariInvBoo, ariLabStr, butRef, chvNe
 
 
 		<button
-			ref={ butRef }
+			ref={ rowButRef }
 
 			className={ claModObj.lisRowBut }
 
@@ -629,7 +631,7 @@ function RowHeaCom ( { ariDesStr, ariExpBoo, ariInvBoo, ariLabStr, butRef, chvNe
 		>{ /* What: List Row Button Element. Why: A closed row is a plain clickable control that opens its own editor. How: This calls onRowCliFun when pressed. Its data-element-name-hook is read by the tours, help mode, and the test suites. */ }
 
 
-			{ icoEle }
+			{ typIcoEle }
 
 
 			<span className={ claModObj.rowMaiSpa }>{ /* What: Row Main Span Element. Why: The name and its own summary line belong together. How: This wraps the name and summary spans below. */ }
@@ -639,9 +641,9 @@ function RowHeaCom ( { ariDesStr, ariExpBoo, ariInvBoo, ariLabStr, butRef, chvNe
 					className={ claModObj.rowNamSpa }
 
 					data-element-name-hook='rowNamSpa'
-				>{ namStr }</span>{ /* What: Row Name Span Element. Why: Every row needs its own visible name. How: This renders namStr. Its data-element-name-hook is read by help mode. */ }
+				>{ rowNamStr }</span>{ /* What: Row Name Span Element. Why: Every row needs its own visible name. How: This renders rowNamStr. Its data-element-name-hook is read by help mode. */ }
 
-				<span className={ claModObj.rowSumSpa }>{ sumEle }</span>{ /* What: Row Summary Span Element. Why: The closed row's summary line says what the row holds. How: This renders sumEle. */ }
+				<span className={ claModObj.rowSumSpa }>{ rowSumEle }</span>{ /* What: Row Summary Span Element. Why: The closed row's summary line says what the row holds. How: This renders rowSumEle. */ }
 
 
 			</span>
@@ -656,7 +658,7 @@ function RowHeaCom ( { ariDesStr, ariExpBoo, ariInvBoo, ariLabStr, butRef, chvNe
 
 					<ChvDisCom
 						claModObj={ claModObj }
-						opeBoo={ ariExpBoo }
+						isaOpeBoo={ ariExpBoo }
 					/>{ /* What: Chevron Disclosure Component. Why: The closed row's own open or closed state needs a visible directional indicator. How: This renders the rotating chevron span, open while ariExpBoo is true. */ }
 
 

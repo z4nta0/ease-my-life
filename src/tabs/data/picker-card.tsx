@@ -442,7 +442,7 @@ function PicCarCom ( { actStoObj, buiOpeFun, canNewFun, cloIteFun, colMapObj, co
 				butDisBoo={ isaDraBoo || detPicBoo } // What: Header Disabled Check. Why: A draft card always stays expanded, and some edit tour steps need this picker kept open. How: This disables the collapse toggle for a draft, and while detPicBoo guards those steps.
 				couOneNum={ eliCouNum }
 				couTwoNum={ picIteArr.length }
-				namStr={ picCurObj.name }
+				secNamStr={ picCurObj.name }
 				secOpeBoo={ secOpeBoo }
 
 				onButFun={ () => togSecFun( picCurObj.id ) }
@@ -586,7 +586,7 @@ function PicCarCom ( { actStoObj, buiOpeFun, canNewFun, cloIteFun, colMapObj, co
 						<PicConCom
 							actStoObj={ actStoObj }
 							allGroArr={ exiGroArr }
-							conIteArr={ conIteArr } // What: Conditionals Array. Why: The controls need the full conditional list, which the tab already read with its empty fallback. How: This passes conIteArr.
+							conIteArr={ conIteArr } // What: Conditional Item Array. Why: The controls need the full conditional list, which the tab already read with its empty fallback. How: This passes conIteArr.
 							hasNewBoo={ ownNewBoo }
 							incDaiBoo={ incDaiBoo }
 							isaNewBoo={ isaDraBoo }
@@ -634,7 +634,7 @@ function PicCarCom ( { actStoObj, buiOpeFun, canNewFun, cloIteFun, colMapObj, co
 
 
 							<RowAddCom
-								butRef={ trgMapObj.setFun( picCurObj.id + ':add' ) }
+								addButRef={ trgMapObj.setFun( picCurObj.id + ':add' ) }
 
 								addLabStr={ `Add to ${ picCurObj.name.toLowerCase() }` }
 								disValBoo={ detAddBoo }
@@ -701,17 +701,17 @@ function PicCarCom ( { actStoObj, buiOpeFun, canNewFun, cloIteFun, colMapObj, co
 
 
 										<RowHeaCom
-											butRef={ trgMapObj.setFun( iteCurObj.id ) }
 											chvSvgBoo
 											claModObj={ cssModObj }
 											focInpRef={ focInpRef }
 											inpMaxNum={ 60 }
 											inpPlaStr='Vacuum'
+											inpValStr={ draIteObj && draIteObj.id === iteCurObj.id ? draIteObj.name : iteCurObj.name } // What: Value. Why: The open row's name lives in its draft until the row is kept. How: This shows the draft's name when the draft belongs to this item, else the item's own.
 											isaEdiBoo={ iteOpeBoo }
-											namStr={ iteCurObj.name }
+											rowButRef={ trgMapObj.setFun( iteCurObj.id ) }
+											rowNamStr={ iteCurObj.name }
+											rowSumEle={ rowSumStr } // What: Row Summary Element. Why: The closed row's meta line summarizes the item's state. How: This passes rowSumStr.
 											selNewFun={ () => newIteRef.current === iteCurObj.id } // What: Select New Function. Why: A brand-new item opens with a default name that typing should replace outright, while an existing item's name is edited in place. How: This is true only for the not-yet-kept new item, read when the input first takes focus.
-											sumEle={ rowSumStr } // What: Summary Element. Why: The closed row's meta line summarizes the item's state. How: This passes rowSumStr.
-											valStr={ draIteObj && draIteObj.id === iteCurObj.id ? draIteObj.name : iteCurObj.name } // What: Value. Why: The open row's name lives in its draft until the row is kept. How: This shows the draft's name when the draft belongs to this item, else the item's own.
 
 											ariExpBoo={ iteOpeBoo }
 											ariLabStr='Item name'

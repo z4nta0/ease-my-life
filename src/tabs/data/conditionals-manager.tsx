@@ -822,7 +822,7 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 			<CatHeaCom
 				couOneNum={ conIteArr.filter( ( conCurObj ) => conCurObj.active !== false ).length }
 				couTwoNum={ conIteArr.length }
-				namStr='Conditionals'
+				secNamStr='Conditionals'
 				secOpeBoo={ secOpeBoo }
 
 				onButFun={ () => actStoObj.togColFun( '__conditionals', true ) }
@@ -841,7 +841,7 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 
 
 					<RowAddCom
-						butRef={ trgMapObj.setFun( 'add' ) }
+						addButRef={ trgMapObj.setFun( 'add' ) }
 
 						addLabStr='Add a conditional'
 						tutProBoo={ ONB_CHE_OBJ.tutProFun( staAppObj ) }
@@ -930,16 +930,16 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 
 
 								<RowHeaCom
-									butRef={ trgMapObj.setFun( conCurObj.id ) }
 									chvNesBoo
 									claModObj={ cssModObj }
 									focInpRef={ focInpRef }
 									inpMaxNum={ 40 }
 									inpPlaStr='Skip on rainy days'
+									inpValStr={ conDraObj?.name ?? '' } // What: Value. Why: The open row's name lives in its draft. How: This shows the draft's name, or nothing while no draft exists.
 									isaEdiBoo={ isaOpeBoo && !!conDraObj }
-									namStr={ conCurObj.name }
-									selNewFun={ () => isaPenBoo } // What: Select New Function. Why: A brand-new conditional opens with a default name that typing should replace outright, while an existing one's name is edited in place. How: This is true only for the pending new conditional, read when the input first takes focus.
-									sumEle={ <>{ /* What: Summary Element. Why: The closed row's own summary needs mode, usage count, and active state in one line. How: This joins the mode label, the picker count, and an inactive suffix when applicable. */ }
+									rowButRef={ trgMapObj.setFun( conCurObj.id ) }
+									rowNamStr={ conCurObj.name }
+									rowSumEle={ <>{ /* What: Row Summary Element. Why: The closed row's own summary needs mode, usage count, and active state in one line. How: This joins the mode label, the picker count, and an inactive suffix when applicable. */ }
 
 
 										{ SED_NAM_OBJ.modLabFun( conCurObj.mode ) }{ /* What: Mode Label Expression. Why: The summary leads with the conditional's mode. How: This renders the mode's label, falling back to its raw ID. */ }
@@ -948,7 +948,7 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 
 
 									</> }
-									valStr={ conDraObj?.name ?? '' } // What: Value. Why: The open row's name lives in its draft. How: This shows the draft's name, or nothing while no draft exists.
+									selNewFun={ () => isaPenBoo } // What: Select New Function. Why: A brand-new conditional opens with a default name that typing should replace outright, while an existing one's name is edited in place. How: This is true only for the pending new conditional, read when the input first takes focus.
 
 									ariDesStr={ `conNamErr--${ conCurObj.id }` }
 									ariExpBoo={ isaOpeBoo }
