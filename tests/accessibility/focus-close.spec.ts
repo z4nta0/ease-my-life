@@ -50,10 +50,10 @@ import type { Page    } from '@playwright/test'; // What: Page. Why: The round t
 
 // #region Helpers
 
-// #region conRouFun
+// #region conRotFun
 
 /**
- * conRouFun = Confirm Round-Trip Function
+ * conRotFun = Confirm Round-Trip Function
  *
  * @summary
  * Walks one delete confirm from the keyboard: focuses and presses the
@@ -71,12 +71,12 @@ import type { Page    } from '@playwright/test'; // What: Page. Why: The round t
  *
  * @example
  * ```ts
- * await conRouFun(curPagObj, delButLoc, canButLoc) // => Promise<void>
+ * await conRotFun(curPagObj, delButLoc, canButLoc) // => Promise<void>
  * ```
  *
 */
 
-async function conRouFun ( curPagObj : Page, delButLoc : Locator, canButLoc : Locator ) : Promise< void > {
+async function conRotFun ( curPagObj : Page, delButLoc : Locator, canButLoc : Locator ) : Promise< void > {
 
 
 	await delButLoc.focus();                   // What: Delete Focus Call. Why: A keyboard user reaches the button by Tab. How: This focuses it.
@@ -91,7 +91,7 @@ async function conRouFun ( curPagObj : Page, delButLoc : Locator, canButLoc : Lo
 
 }
 
-// #endregion conRouFun
+// #endregion conRotFun
 
 
 
@@ -204,7 +204,7 @@ test( 'a Data tab picker delete confirm hands focus to "Cancel" and back to "Del
 	const delButLoc = picCarLoc.locator( '[data-element-name-hook~="picFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Delete' } ); // What: Delete Button Locator. Why: The footer's "Delete" is where focus should return. How: This finds the button.
 	const canButLoc = picCarLoc.locator( '[data-element-name-hook~="picFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Cancel' } ); // What: Cancel Button Locator. Why: The confirm's "Cancel" is where focus lands first. How: This finds the button.
 
-	await conRouFun( curPagObj, delButLoc, canButLoc ); // What: Confirm Round Trip Call. Why: The footer's "Delete" opens the confirm, focus lands on its "Cancel", and backing out returns focus to "Delete". How: This runs that round trip and checks both stops.
+	await conRotFun( curPagObj, delButLoc, canButLoc ); // What: Confirm Round Trip Call. Why: The footer's "Delete" opens the confirm, focus lands on its "Cancel", and backing out returns focus to "Delete". How: This runs that round trip and checks both stops.
 
 
 } );
@@ -475,7 +475,7 @@ test( 'a Data tab item editor delete confirm hands focus to "Cancel" and back to
 	const canButLoc = fooDivLoc.getByRole( 'button', { exact : true, name : 'Cancel' } ); // What: Cancel Button Locator. Why: The confirm's "Cancel" is where focus lands first. How: This finds the button.
 
 
-	await conRouFun( curPagObj, delButLoc, canButLoc ); // What: Confirm Round Trip Call. Why: The footer's "Delete" opens the confirm, focus lands on its "Cancel", and backing out returns focus to "Delete". How: This runs that round trip and checks both stops.
+	await conRotFun( curPagObj, delButLoc, canButLoc ); // What: Confirm Round Trip Call. Why: The footer's "Delete" opens the confirm, focus lands on its "Cancel", and backing out returns focus to "Delete". How: This runs that round trip and checks both stops.
 
 
 } );
@@ -495,7 +495,7 @@ test( 'a Data tab conditional delete confirm hands focus to "Cancel" and back to
 	const canButLoc = fooDivLoc.getByRole( 'button', { exact : true, name : 'Cancel' } ); // What: Cancel Button Locator. Why: The confirm's "Cancel" is where focus lands first. How: This finds the button.
 
 
-	await conRouFun( curPagObj, delButLoc, canButLoc ); // What: Confirm Round Trip Call. Why: The footer's "Delete" opens the confirm, focus lands on its "Cancel", and backing out returns focus to "Delete". How: This runs that round trip and checks both stops.
+	await conRotFun( curPagObj, delButLoc, canButLoc ); // What: Confirm Round Trip Call. Why: The footer's "Delete" opens the confirm, focus lands on its "Cancel", and backing out returns focus to "Delete". How: This runs that round trip and checks both stops.
 
 
 } );
