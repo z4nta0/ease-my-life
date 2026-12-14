@@ -325,10 +325,10 @@ const cusKeyFun = ( theModStr : string ) : { keyNamStr : 'customDark' | 'customL
 
 
 
-// #region dayMemFun
+// #region daiMemFun
 
 /**
- * dayMemFun = Daily Membership Function
+ * daiMemFun = Daily Membership Function
  *
  * @summary
  * The Daily Generator's picker ID list after one picker joins or leaves it.
@@ -347,12 +347,12 @@ const cusKeyFun = ( theModStr : string ) : { keyNamStr : 'customDark' | 'customL
  *
  * @example
  * ```ts
- * dayMemFun(memIdeArr, picIdeStr, true) // => [ ...memIdeArr, picIdeStr ]
+ * daiMemFun(memIdeArr, picIdeStr, true) // => [ ...memIdeArr, picIdeStr ]
  * ```
  *
 */
 
-function dayMemFun ( memIdeArr : string[], picIdeStr : string, incDaiBoo : boolean ) : string[] {
+function daiMemFun ( memIdeArr : string[], picIdeStr : string, incDaiBoo : boolean ) : string[] {
 
 
 	return incDaiBoo // What: Next Picker-Identifier Array. Why: The include flag decides whether this picker joins or leaves the Daily Generator's own membership list. How: This adds picIdeStr when it's included and it isn't already present, else removes it.
@@ -362,7 +362,7 @@ function dayMemFun ( memIdeArr : string[], picIdeStr : string, incDaiBoo : boole
 
 }
 
-// #endregion dayMemFun
+// #endregion daiMemFun
 
 
 
@@ -3173,7 +3173,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 				const finPicObj = { ...newPicObj, name : finNamStr }; // What: Final Picker Object. Why: The picker actually written to state must carry the de-duplicated name, not the raw one. How: This spreads newPicObj with name replaced by finNamStr.
 
-				const nexPiiArr = dayMemFun( curStaObj.daily.pickerIds, picIdeStr, picArgObj.includeInDaily === undefined ? true : picArgObj.includeInDaily ); // What: Next Picker-Identifier Array. Why: picArgObj.includeInDaily (defaulting to true) decides whether this picker joins or leaves the Daily Generator's own membership list. How: This passes the current member IDs, the picker's ID, and the resolved include flag to dayMemFun.
+				const nexPiiArr = daiMemFun( curStaObj.daily.pickerIds, picIdeStr, picArgObj.includeInDaily === undefined ? true : picArgObj.includeInDaily ); // What: Next Picker-Identifier Array. Why: picArgObj.includeInDaily (defaulting to true) decides whether this picker joins or leaves the Daily Generator's own membership list. How: This passes the current member IDs, the picker's ID, and the resolved include flag to daiMemFun.
 
 
 
@@ -3487,7 +3487,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 
 
-			const nexPiiArr = dayMemFun( curStaObj.daily.pickerIds, picIdeStr, !!picArgObj.includeInDaily ); // What: Next Picker-Identifier Array. Why: picArgObj.includeInDaily decides whether this picker joins or leaves the Daily Generator's own membership list. How: This passes the current member IDs, the picker's ID, and the include flag to dayMemFun.
+			const nexPiiArr = daiMemFun( curStaObj.daily.pickerIds, picIdeStr, !!picArgObj.includeInDaily ); // What: Next Picker-Identifier Array. Why: picArgObj.includeInDaily decides whether this picker joins or leaves the Daily Generator's own membership list. How: This passes the current member IDs, the picker's ID, and the include flag to daiMemFun.
 
 
 
