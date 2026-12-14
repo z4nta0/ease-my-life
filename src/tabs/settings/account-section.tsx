@@ -159,13 +159,13 @@ type AffProTyp = { butKinStr : 'primary' | 'secondary', butLabStr : string, 'dat
  *                                       field's text as it changes.
  * @param props.onSubFun               - On Submit Function: Called when the
  *                                       form is submitted.
- * @param props.spaFadBoo              - Sentence Fade Boolean: Whether the
+ * @param props.spaFadBoo              - Span Fade Boolean: Whether the
  *                                       sentence fades in as it changes.
  *                                       Defaults to false.
- * @param props.spaIdeStr              - Sentence Identifier String: The
+ * @param props.spaIdeStr              - Span Identifier String: The
  *                                       sentence's ID, which the field
  *                                       points at.
- * @param props.spaTexStr              - Sentence Text String: The sentence
+ * @param props.spaTexStr              - Span Text String: The sentence
  *                                       describing the field.
  *
  * @returns The sign-in form.
@@ -367,14 +367,14 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 	React.useEffect( () => { // What: Account Change Focus Effect. Why: Signing in or out swaps the signed-out rows for the signed-in ones, and the focused control goes with them, so focus must land on what replaces it instead of falling to the page. How: This announces the change, then focuses the replacing rows' first control when focus had fallen to the page.
 
 
-		const preObj = preUsrRef.current; // What: Previous Values Object. Why: This run compares the current values with the last run's. How: This reads the reference before it is updated.
+		const preValObj = preUsrRef.current; // What: Previous Values Object. Why: This run compares the current values with the last run's. How: This reads the reference before it is updated.
 
 
 		preUsrRef.current = { accLoaBoo : accSynObj.accLoaBoo, hasUsrBoo }; // What: Previous Values Update. Why: The next run needs this run's values. How: This stores them.
 
 
 
-		if ( accSynObj.accLoaBoo || preObj.accLoaBoo || preObj.hasUsrBoo === hasUsrBoo ) return; // What: No Change Guard. Why: Loading the account at launch, or any run where nobody signed in or out, moves nothing. How: This returns unless the account just changed after loading finished.
+		if ( accSynObj.accLoaBoo || preValObj.accLoaBoo || preValObj.hasUsrBoo === hasUsrBoo ) return; // What: No Change Guard. Why: Loading the account at launch, or any run where nobody signed in or out, moves nothing. How: This returns unless the account just changed after loading finished.
 
 
 
@@ -419,7 +419,7 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 
 
 
-	const nowFun = () => { // What: Now Function. Why: "Sync now" starts a sync a person asked for, whose result must be announced and whose button must get focus back. How: This records the press, then runs the sync.
+	const nowSynFun = () => { // What: Now Sync Function. Why: "Sync now" starts a sync a person asked for, whose result must be announced and whose button must get focus back. How: This records the press, then runs the sync.
 
 
 		nowPenRef.current = { focBoo : document.activeElement === nowButRef.current, seeBoo : false }; // What: Press Record. Why: The effect below needs to know a sync was asked for and whether the button held focus. How: This stores both.
@@ -473,19 +473,19 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 	React.useEffect( () => { // What: Sync Result Effect. Why: A sync a person asked for ends in a sentence that screen readers must hear, and its disabled button must get focus back. How: This announces the sentence and focuses "Sync now" once the run ends.
 
 
-		const penObj = nowPenRef.current; // What: Pending Object. Why: The effect only acts on a sync a person asked for. How: This reads the record.
+		const penReqObj = nowPenRef.current; // What: Pending Request Object. Why: The effect only acts on a sync a person asked for. How: This reads the record.
 
 
 
-		if ( !penObj ) return; // What: No Request Guard. Why: Background syncs announce nothing. How: This returns.
+		if ( !penReqObj ) return; // What: No Request Guard. Why: Background syncs announce nothing. How: This returns.
 
 
 
-		if ( accSynObj.synStaStr === 'syncing' ) { penObj.seeBoo = true; return; } // What: Run Seen Branch. Why: The result comes once the run that was asked for has been seen ending. How: This marks the run seen and waits.
+		if ( accSynObj.synStaStr === 'syncing' ) { penReqObj.seeBoo = true; return; } // What: Run Seen Branch. Why: The result comes once the run that was asked for has been seen ending. How: This marks the run seen and waits.
 
 
 
-		if ( !penObj.seeBoo ) return; // What: Not Started Guard. Why: A status from before the press isn't the result. How: This returns until the run has started.
+		if ( !penReqObj.seeBoo ) return; // What: Not Started Guard. Why: A status from before the press isn't the result. How: This returns until the run has started.
 
 
 
@@ -493,7 +493,7 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 
 		annStaFun( synTexFun( accSynObj ) ); // What: Result Announce Call. Why: The sentence that follows the press must reach screen readers. How: This announces the status sentence.
 
-		if ( penObj.focBoo ) nowButRef.current?.focus( { preventScroll : true } ); // What: Button Focus Call. Why: The button disabled while syncing, so focus must come back to it. How: This focuses it when it held focus at the press.
+		if ( penReqObj.focBoo ) nowButRef.current?.focus( { preventScroll : true } ); // What: Button Focus Call. Why: The button disabled while syncing, so focus must come back to it. How: This focuses it when it held focus at the press.
 
 
 	}, [ accSynObj ] ); // What: Effect Dependency Array. Why: This effect must run for each status change. How: accSynObj holds the status and the sync time.
@@ -501,11 +501,11 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 	React.useEffect( () => { // What: Choice Focus Effect. Why: The choice row unmounts once sync leaves "choose", and focus would fall to the page. How: This focuses "Sync now" once it is usable, else the nearest control outside the row, and moves from that control to "Sync now" when the sync ends.
 
 
-		const focObj = choFocRef.current; // What: Focus Record Object. Why: The effect only acts after a press that held focus. How: This reads the record.
+		const focRcdObj = choFocRef.current; // What: Focus Record Object. Why: The effect only acts after a press that held focus. How: This reads the record.
 
 
 
-		if ( !focObj || accSynObj.synStaStr === 'choose' ) return; // What: Not Ready Guard. Why: The row is still showing, or no press held focus. How: This returns until the row is gone.
+		if ( !focRcdObj || accSynObj.synStaStr === 'choose' ) return; // What: Not Ready Guard. Why: The row is still showing, or no press held focus. How: This returns until the row is gone.
 
 
 
@@ -519,17 +519,17 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 
 			const actEleObj = document.activeElement; // What: Active Element Object. Why: A person who moved focus elsewhere during the sync must not have it taken. How: This reads the focused element.
 
-			if ( !actEleObj || actEleObj === document.body || actEleObj === focObj.falEle ) nowEleObj.focus( { preventScroll : true } ); // What: Now Focus Call. Why: This is the handoff. How: This focuses the button when focus sits on the page or on the stand-in.
+			if ( !actEleObj || actEleObj === document.body || actEleObj === focRcdObj.falEle ) nowEleObj.focus( { preventScroll : true } ); // What: Now Focus Call. Why: This is the handoff. How: This focuses the button when focus sits on the page or on the stand-in.
 
 
 		}
 
-		else if ( !focObj.movBoo ) { // What: Fallback Branch. Why: "Sync now" is disabled while the sync runs, so focus needs a stand-in. How: This focuses the nearest control outside the row once.
+		else if ( !focRcdObj.movBoo ) { // What: Fallback Branch. Why: "Sync now" is disabled while the sync runs, so focus needs a stand-in. How: This focuses the nearest control outside the row once.
 
 
-			focObj.movBoo = true; // What: Moved Mark. Why: The stand-in is focused once. How: This sets the flag.
+			focRcdObj.movBoo = true; // What: Moved Mark. Why: The stand-in is focused once. How: This sets the flag.
 
-			if ( focObj.falEle?.isConnected ) focObj.falEle.focus( { preventScroll : true } ); // What: Fallback Focus Call. Why: Focus must not sit on the page while the sync runs. How: This focuses the control when it is still mounted.
+			if ( focRcdObj.falEle?.isConnected ) focRcdObj.falEle.focus( { preventScroll : true } ); // What: Fallback Focus Call. Why: Focus must not sit on the page while the sync runs. How: This focuses the control when it is still mounted.
 
 			if ( !nowEleObj ) choFocRef.current = null; // What: No Now Button Clear. Why: With no "Sync now" to move to, the stand-in is final. How: This empties the record.
 
@@ -864,7 +864,7 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 									kinValStr='secondary'
 									sizValStr='sm'
 
-									onClick={ nowFun }
+									onClick={ nowSynFun }
 								>Sync now</ButBasCom>{ /* What: Button Base Component. Why: Someone may not want to wait. How: This syncs at once, disabled while a sync runs. Its data-element-name-hook is read by the test suites. */ }
 
 
