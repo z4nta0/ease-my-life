@@ -168,14 +168,14 @@ async function opeFirFun ( curPagObj : Page ) : Promise< Locator > {
 	await opeTabFun( curPagObj, 'data' ); // What: Data Tab Open Call. Why: The Items live there. How: This loads the backup, opens the app, and switches to the Data tab.
 
 
-	const picLoc = picCarFun( curPagObj ); // What: Picker Locator. Why: Every step works inside one picker's own card. How: This finds the first picker card.
+	const picCarLoc = picCarFun( curPagObj ); // What: Picker Card Locator. Why: Every step works inside one picker's own card. How: This finds the first picker card.
 
 
-	await opeCasFun( picLoc, 'Items' ); // What: Card Section Open Call. Why: A closed card and section hide the rows a step needs. How: This opens the card when closed, then the named section when closed.
+	await opeCasFun( picCarLoc, 'Items' ); // What: Card Section Open Call. Why: A closed card and section hide the rows a step needs. How: This opens the card when closed, then the named section when closed.
 
 
 
-	return picLoc; // What: Picker Locator Return. Why: The checks work inside the card. How: This returns it.
+	return picCarLoc; // What: Picker Card Locator Return. Why: The checks work inside the card. How: This returns it.
 
 
 }
@@ -196,13 +196,13 @@ test( 'a Data tab picker delete confirm hands focus to "Cancel" and back to "Del
 
 	await opeTabFun( curPagObj, 'data' ); // What: Data Tab Open Call. Why: The Controls live there. How: This loads the backup, opens the app, and switches to the Data tab.
 
-	const picLoc = curPagObj.locator( '[data-element-name-hook~="datCatSec"]' ).first(); // What: Picker Locator. Why: Every step works inside one picker's own card. How: This finds the first card.
+	const picCarLoc = curPagObj.locator( '[data-element-name-hook~="datCatSec"]' ).first(); // What: Picker Card Locator. Why: Every step works inside one picker's own card. How: This finds the first card.
 
-	await opeCasFun( picLoc, 'Controls' ); // What: Card Section Open Call. Why: A closed card and section hide the rows a step needs. How: This opens the card when closed, then the named section when closed.
+	await opeCasFun( picCarLoc, 'Controls' ); // What: Card Section Open Call. Why: A closed card and section hide the rows a step needs. How: This opens the card when closed, then the named section when closed.
 
 
-	const delButLoc = picLoc.locator( '[data-element-name-hook~="picFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Delete' } ); // What: Delete Locator. Why: The footer's "Delete" is where focus should return. How: This finds the button.
-	const canButLoc = picLoc.locator( '[data-element-name-hook~="picFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Cancel' } ); // What: Cancel Locator. Why: The confirm's "Cancel" is where focus lands first. How: This finds the button.
+	const delButLoc = picCarLoc.locator( '[data-element-name-hook~="picFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Delete' } ); // What: Delete Locator. Why: The footer's "Delete" is where focus should return. How: This finds the button.
+	const canButLoc = picCarLoc.locator( '[data-element-name-hook~="picFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Cancel' } ); // What: Cancel Locator. Why: The confirm's "Cancel" is where focus lands first. How: This finds the button.
 
 	await conRouFun( curPagObj, delButLoc, canButLoc ); // What: Confirm Round Trip Call. Why: The footer's "Delete" opens the confirm, focus lands on its "Cancel", and backing out returns focus to "Delete". How: This runs that round trip and checks both stops.
 
@@ -240,11 +240,11 @@ test( 'a Data tab Controls "Cancel" and the "New Group" close leave focus on a c
 
 	await opeTabFun( curPagObj, 'data' ); // What: Data Tab Open Call. Why: The Controls live there. How: This loads the backup, opens the app, and switches to the Data tab.
 
-	const picLoc = curPagObj.locator( '[data-element-name-hook~="datCatSec"]' ).first(); // What: Picker Locator. Why: Every step works inside one picker's own card. How: This finds the first card.
+	const picCarLoc = curPagObj.locator( '[data-element-name-hook~="datCatSec"]' ).first(); // What: Picker Card Locator. Why: Every step works inside one picker's own card. How: This finds the first card.
 
-	await opeCarFun( picLoc ); // What: Card Open Call. Why: The card's disclosures sit inside it once it's open. How: This opens it when closed.
+	await opeCarFun( picCarLoc ); // What: Card Open Call. Why: The card's disclosures sit inside it once it's open. How: This opens it when closed.
 
-	const conTogLoc = picLoc.locator( '[data-element-name-hook~="catTogBut"]' ).filter( { hasText : 'Controls' } ); // What: Controls Toggle Locator. Why: Closing Controls should hand focus back to it. How: This finds the toggle.
+	const conTogLoc = picCarLoc.locator( '[data-element-name-hook~="catTogBut"]' ).filter( { hasText : 'Controls' } ); // What: Controls Toggle Locator. Why: Closing Controls should hand focus back to it. How: This finds the toggle.
 
 	await conTogLoc.click(); // What: Controls Open Call. Why: The group row and footer live inside Controls. How: This presses its toggle.
 
@@ -252,12 +252,12 @@ test( 'a Data tab Controls "Cancel" and the "New Group" close leave focus on a c
 
 	// #region New Group Close
 
-	const newPilLoc = picLoc.locator( '[data-element-name-hook~="groPilBut"]' ).last(); // What: New Group Pill Locator. Why: The dashed pill ends the group row. How: This finds the last pill.
+	const newPilLoc = picCarLoc.locator( '[data-element-name-hook~="groPilBut"]' ).last(); // What: New Group Pill Locator. Why: The dashed pill ends the group row. How: This finds the last pill.
 
 	await newPilLoc.focus();                   // What: Pill Focus Call. Why: A keyboard user reaches the pill by Tab. How: This focuses it.
 	await curPagObj.keyboard.press( 'Enter' ); // What: Pill Press Call. Why: The inline create control opens in its place. How: This presses Enter on it.
 
-	await picLoc.locator( '[aria-label="Group name"]' ).press( 'Escape' ); // What: Create Escape Call. Why: Escape discards the typed text and closes the create control. How: This presses Escape in the input.
+	await picCarLoc.locator( '[aria-label="Group name"]' ).press( 'Escape' ); // What: Create Escape Call. Why: Escape discards the typed text and closes the create control. How: This presses Escape in the input.
 
 	await expect( newPilLoc ).toBeFocused(); // What: Pill Focus Assertion. Why: The input left the page, so focus returns to the pill that takes its place. How: This checks the pill holds it.
 
@@ -265,7 +265,7 @@ test( 'a Data tab Controls "Cancel" and the "New Group" close leave focus on a c
 
 
 
-	await picLoc.locator( '[data-element-name-hook~="picFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Cancel' } ).focus(); // What: Cancel Focus Call. Why: A keyboard user reaches "Cancel" by Tab. How: This focuses it.
+	await picCarLoc.locator( '[data-element-name-hook~="picFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Cancel' } ).focus(); // What: Cancel Focus Call. Why: A keyboard user reaches "Cancel" by Tab. How: This focuses it.
 	await curPagObj.keyboard.press( 'Enter' );                                                                                            // What: Cancel Press Call. Why: "Cancel" closes Controls. How: This presses Enter on it.
 
 	await expect( conTogLoc ).toBeFocused(); // What: Toggle Focus Assertion. Why: The footer left the page, so focus returns to the toggle that opened Controls. How: This checks the toggle holds it.
@@ -299,9 +299,9 @@ test( 'a Today reminder edit "Cancel" hands focus back to its "Edit" button', as
 	await addRemFun( curPagObj, 'Focus Reminder' ); // What: Reminder Add Call. Why: The card appears once the reminder is added. How: This adds the reminder through the quick-add form.
 
 
-	const carLoc = curPagObj.locator( '[data-element-name-hook~="remCarArt"]' ).filter( { hasText : 'Focus Reminder' } ); // What: Reminder Card Locator. Why: The editor opens from this one card's own buttons. How: This finds the card by the new reminder's name.
+	const remCarLoc = curPagObj.locator( '[data-element-name-hook~="remCarArt"]' ).filter( { hasText : 'Focus Reminder' } ); // What: Reminder Card Locator. Why: The editor opens from this one card's own buttons. How: This finds the card by the new reminder's name.
 
-	const ediButLoc = carLoc.getByRole( 'button', { name : 'Edit reminder' } ); // What: Edit Button Locator. Why: Focus must return to the button that opened the editor. How: This finds the card's "Edit" button.
+	const ediButLoc = remCarLoc.getByRole( 'button', { name : 'Edit reminder' } ); // What: Edit Button Locator. Why: Focus must return to the button that opened the editor. How: This finds the card's "Edit" button.
 
 
 	await ediButLoc.focus();                   // What: Edit Focus Call. Why: A keyboard user reaches the button by Tab. How: This focuses it.
@@ -342,16 +342,16 @@ test( 'deleting a Data tab picker announces it and focuses the next card', async
 
 	await opeTabFun( curPagObj, 'data' ); // What: Data Tab Open Call. Why: The Controls live there. How: This loads the backup, opens the app, and switches to the Data tab.
 
-	const allCarLoc = curPagObj.locator( '[data-element-name-hook~="datCatSec"]' );                      // What: Card Locator. Why: The next card is whatever card follows the deleted one in the list, a picker or not. How: This finds every card in page order.
-	const carLoc    = curPagObj.locator( '[data-element-name-hook~="datCatSec"][data-picker-row-identifier]' ); // What: Picker Card Locator. Why: The delete works on the first picker card. How: This finds every picker card.
+	const allCarLoc = curPagObj.locator( '[data-element-name-hook~="datCatSec"]' );                             // What: Card Locator. Why: The next card is whatever card follows the deleted one in the list, a picker or not. How: This finds every card in page order.
+	const picCarLoc = curPagObj.locator( '[data-element-name-hook~="datCatSec"][data-picker-row-identifier]' ); // What: Picker Card Locator. Why: The delete works on the first picker card. How: This finds every picker card.
 
-	const posIndNum = ( await allCarLoc.evaluateAll( ( eleArr ) => eleArr.map( ( curRefEle ) => curRefEle.hasAttribute( 'data-picker-row-identifier' ) ) ) ).indexOf( true ); // What: Position Index Number. Why: Once the first picker card is gone, the card that follows it takes its place in the list. How: This reads the list position of the first picker card.
-
-
-	await opeCasFun( carLoc.first(), 'Controls' ); // What: Card Section Open Call. Why: A closed card and section hide the rows a step needs. How: This opens the card when closed, then the named section when closed.
+	const posIndNum = ( await allCarLoc.evaluateAll( ( carEleArr ) => carEleArr.map( ( curRefEle ) => curRefEle.hasAttribute( 'data-picker-row-identifier' ) ) ) ).indexOf( true ); // What: Position Index Number. Why: Once the first picker card is gone, the card that follows it takes its place in the list. How: This reads the list position of the first picker card.
 
 
-	const delButLoc = carLoc.first().locator( '[data-element-name-hook~="picFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Delete' } ); // What: Delete Locator. Why: The footer's "Delete" opens the confirm, whose own "Delete" removes the picker. How: This finds the button by its name.
+	await opeCasFun( picCarLoc.first(), 'Controls' ); // What: Card Section Open Call. Why: A closed card and section hide the rows a step needs. How: This opens the card when closed, then the named section when closed.
+
+
+	const delButLoc = picCarLoc.first().locator( '[data-element-name-hook~="picFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Delete' } ); // What: Delete Locator. Why: The footer's "Delete" opens the confirm, whose own "Delete" removes the picker. How: This finds the button by its name.
 
 
 	await conDelFun( curPagObj, delButLoc ); // What: Delete Confirm Call. Why: The footer's "Delete" opens the confirm, whose own "Delete" sits where the footer's did and removes the row. How: This focuses and presses each of the two buttons from the keyboard.
@@ -381,7 +381,7 @@ test( 'the odds stepper hands focus to its other button at a limit', async ( { p
 
 	await raiButLoc.focus(); // What: Raise Focus Call. Why: A keyboard user reaches the button by Tab. How: This focuses it.
 
-	for ( let preNum = 0; preNum < 4; preNum++ ) await curPagObj.keyboard.press( 'Enter' ); // What: Raise Press Loop. Why: Odds start at 50% and rise in 10-point steps, so four presses reach the 90% ceiling. How: This presses Enter on the focused button four times.
+	for ( let raiIndNum = 0; raiIndNum < 4; raiIndNum++ ) await curPagObj.keyboard.press( 'Enter' ); // What: Raise Press Loop. Why: Odds start at 50% and rise in 10-point steps, so four presses reach the 90% ceiling. How: This presses Enter on the focused button four times.
 
 
 
@@ -395,13 +395,13 @@ test( 'the odds stepper hands focus to its other button at a limit', async ( { p
 test( 'cancelling a new Data tab item hands focus back to "Add to"', async ( { page : curPagObj } ) => { // What: New Item Cancel Test. Why: A new item's "Cancel" goes with its dropped row, and focus must not fall to the page. How: This opens a picker card's Items, adds an item, presses its "Cancel" from the keyboard, and checks the "Add to" button holds focus.
 
 
-	const picLoc = await opeFirFun( curPagObj );                                 // What: Picker Locator. Why: Every step works inside one picker's own card, with its Items section open. How: This opens the Data tab and returns the first picker card.
-	const addButLoc = picLoc.locator( '[data-element-name-hook~="rowAddBut"]' ); // What: Add Button Locator. Why: Focus must return to the button that opened the new row. How: This finds the "Add to" button.
+	const picCarLoc = await opeFirFun( curPagObj );                                 // What: Picker Card Locator. Why: Every step works inside one picker's own card, with its Items section open. How: This opens the Data tab and returns the first picker card.
+	const addButLoc = picCarLoc.locator( '[data-element-name-hook~="rowAddBut"]' ); // What: Add Button Locator. Why: Focus must return to the button that opened the new row. How: This finds the "Add to" button.
 
 
 	await addButLoc.click(); // What: Add Open Call. Why: A new item starts from the button. How: This opens a new row.
 
-	await picLoc.getByRole( 'button', { exact : true, name : 'Cancel' } ).focus(); // What: Cancel Focus Call. Why: A keyboard user reaches "Cancel" by Tab. How: This focuses it.
+	await picCarLoc.getByRole( 'button', { exact : true, name : 'Cancel' } ).focus(); // What: Cancel Focus Call. Why: A keyboard user reaches "Cancel" by Tab. How: This focuses it.
 	await curPagObj.keyboard.press( 'Enter' );                                     // What: Cancel Press Call. Why: "Cancel" discards the new item. How: This presses Enter on it.
 
 	await expect( addButLoc ).toBeFocused(); // What: Add Focus Assertion. Why: The new row left the page, so focus returns to the button that opened it. How: This checks "Add to" holds it.
@@ -439,23 +439,23 @@ test( 'deleting a Today reminder announces it and focuses a neighboring check bu
 test( 'deleting a Data tab item announces it and focuses the next row', async ( { page : curPagObj } ) => { // What: Item Delete Focus Test. Why: A confirmed delete removed the focused "Delete" with its row, and focus must not fall to the page. How: This confirms a delete on a picker card's first item and checks the announcement and that the next row's header button holds focus.
 
 
-	const picLoc = await opeFirFun( curPagObj );                              // What: Picker Locator. Why: Every step works inside one picker's own card, with its Items section open. How: This opens the Data tab and returns the first picker card.
-	const rowLoc = picLoc.locator( '[data-element-name-hook~="lisRowBut"]' ); // What: Row Button Locator. Why: The next row is whichever row follows the deleted one. How: This finds every item row's header button in the card.
+	const picCarLoc = await opeFirFun( curPagObj );                                 // What: Picker Card Locator. Why: Every step works inside one picker's own card, with its Items section open. How: This opens the Data tab and returns the first picker card.
+	const lisRowLoc = picCarLoc.locator( '[data-element-name-hook~="lisRowBut"]' ); // What: Row Button Locator. Why: The next row is whichever row follows the deleted one. How: This finds every item row's header button in the card.
 
 
-	await expect( rowLoc.nth( 1 ) ).toBeVisible(); // What: Next Row Assertion. Why: Focus can only land on a next row if the card holds a second one. How: This checks the second row is there.
+	await expect( lisRowLoc.nth( 1 ) ).toBeVisible(); // What: Next Row Assertion. Why: Focus can only land on a next row if the card holds a second one. How: This checks the second row is there.
 
 
-	await rowLoc.first().click(); // What: Row Open Call. Why: The editor holds the delete. How: This opens the first item's row.
+	await lisRowLoc.first().click(); // What: Row Open Call. Why: The editor holds the delete. How: This opens the first item's row.
 
 
-	const delButLoc = picLoc.locator( '[data-element-name-hook~="ediFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Delete' } ); // What: Delete Locator. Why: The footer's "Delete" opens the confirm, whose own "Delete" removes the item. How: This finds the button.
+	const delButLoc = picCarLoc.locator( '[data-element-name-hook~="ediFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Delete' } ); // What: Delete Locator. Why: The footer's "Delete" opens the confirm, whose own "Delete" removes the item. How: This finds the button.
 
 
 	await conDelFun( curPagObj, delButLoc ); // What: Delete Confirm Call. Why: The footer's "Delete" opens the confirm, whose own "Delete" sits where the footer's did and removes the row. How: This focuses and presses each of the two buttons from the keyboard.
 
 	await expect( curPagObj.locator( '.livRegDiv' ) ).toHaveText( 'Item deleted.' );                           // What: Deleted Announcement Assertion. Why: A screen-reader user must hear the delete worked. How: This checks the shared live region.
-	await expect( rowLoc.first() ).toBeFocused(); // What: Next Row Focus Assertion. Why: The deleted row left the page, so focus lands on the next row's header button, which is now the first. How: This checks that button holds it.
+	await expect( lisRowLoc.first() ).toBeFocused(); // What: Next Row Focus Assertion. Why: The deleted row left the page, so focus lands on the next row's header button, which is now the first. How: This checks that button holds it.
 
 
 } );
@@ -465,14 +465,14 @@ test( 'deleting a Data tab item announces it and focuses the next row', async ( 
 test( 'a Data tab item editor delete confirm hands focus to "Cancel" and back to "Delete"', async ( { page : curPagObj } ) => { // What: Item Delete Confirm Test. Why: The item editor's footer swaps its focused button for another, and focus must not fall to the page. How: This opens a picker's first item editor, steps through the confirm by keyboard, and checks focus each time.
 
 
-	const picLoc = await opeFirFun( curPagObj ); // What: Picker Locator. Why: Every step works inside one picker's own card, with its Items section open. How: This opens the Data tab and returns the first picker card.
+	const picCarLoc = await opeFirFun( curPagObj ); // What: Picker Card Locator. Why: Every step works inside one picker's own card, with its Items section open. How: This opens the Data tab and returns the first picker card.
 
-	await picLoc.locator( '[data-element-name-hook~="lisRowBut"]' ).first().click(); // What: Row Open Call. Why: The editor holds the footer. How: This opens the first item's row.
+	await picCarLoc.locator( '[data-element-name-hook~="lisRowBut"]' ).first().click(); // What: Row Open Call. Why: The editor holds the footer. How: This opens the first item's row.
 
 
-	const fooLoc    = picLoc.locator( '[data-element-name-hook~="ediFooDiv"]' );                  // What: Footer Locator. Why: Both buttons live in the editor's footer, plain or confirming. How: This finds the footer.
-	const delButLoc = fooLoc.getByRole( 'button', { exact : true, name : 'Delete' } );            // What: Delete Locator. Why: The footer's "Delete" is where focus should return. How: This finds the button.
-	const canButLoc = fooLoc.getByRole( 'button', { exact : true, name : 'Cancel' } );            // What: Cancel Locator. Why: The confirm's "Cancel" is where focus lands first. How: This finds the button.
+	const fooDivLoc = picCarLoc.locator( '[data-element-name-hook~="ediFooDiv"]' );       // What: Footer Div Locator. Why: Both buttons live in the editor's footer, plain or confirming. How: This finds the footer.
+	const delButLoc = fooDivLoc.getByRole( 'button', { exact : true, name : 'Delete' } ); // What: Delete Locator. Why: The footer's "Delete" is where focus should return. How: This finds the button.
+	const canButLoc = fooDivLoc.getByRole( 'button', { exact : true, name : 'Cancel' } ); // What: Cancel Locator. Why: The confirm's "Cancel" is where focus lands first. How: This finds the button.
 
 
 	await conRouFun( curPagObj, delButLoc, canButLoc ); // What: Confirm Round Trip Call. Why: The footer's "Delete" opens the confirm, focus lands on its "Cancel", and backing out returns focus to "Delete". How: This runs that round trip and checks both stops.
@@ -490,9 +490,9 @@ test( 'a Data tab conditional delete confirm hands focus to "Cancel" and back to
 	await conSecLoc.locator( '[data-element-name-hook~="lisRowBut"]' ).first().click(); // What: Row Open Call. Why: The editor holds the footer. How: This opens the first conditional's row.
 
 
-	const fooLoc    = conSecLoc.locator( '[data-element-name-hook~="conFooDiv"]' );    // What: Footer Locator. Why: Both buttons live in the editor's footer, plain or confirming. How: This finds the footer.
-	const delButLoc = fooLoc.getByRole( 'button', { exact : true, name : 'Delete' } ); // What: Delete Locator. Why: The footer's "Delete" is where focus should return. How: This finds the button.
-	const canButLoc = fooLoc.getByRole( 'button', { exact : true, name : 'Cancel' } ); // What: Cancel Locator. Why: The confirm's "Cancel" is where focus lands first. How: This finds the button.
+	const fooDivLoc = conSecLoc.locator( '[data-element-name-hook~="conFooDiv"]' );       // What: Footer Div Locator. Why: Both buttons live in the editor's footer, plain or confirming. How: This finds the footer.
+	const delButLoc = fooDivLoc.getByRole( 'button', { exact : true, name : 'Delete' } ); // What: Delete Locator. Why: The footer's "Delete" is where focus should return. How: This finds the button.
+	const canButLoc = fooDivLoc.getByRole( 'button', { exact : true, name : 'Cancel' } ); // What: Cancel Locator. Why: The confirm's "Cancel" is where focus lands first. How: This finds the button.
 
 
 	await conRouFun( curPagObj, delButLoc, canButLoc ); // What: Confirm Round Trip Call. Why: The footer's "Delete" opens the confirm, focus lands on its "Cancel", and backing out returns focus to "Delete". How: This runs that round trip and checks both stops.
@@ -509,13 +509,13 @@ test( 'deleting a Data tab conditional announces it and focuses the next row', a
 
 
 
-	const rowLoc = conSecLoc.locator( '[data-element-name-hook~="lisRowBut"]' ); // What: Row Button Locator. Why: The next row is whichever row follows the deleted one. How: This finds every conditional row's header button.
+	const lisRowLoc = conSecLoc.locator( '[data-element-name-hook~="lisRowBut"]' ); // What: Row Button Locator. Why: The next row is whichever row follows the deleted one. How: This finds every conditional row's header button.
 
 
-	await expect( rowLoc.nth( 1 ) ).toBeVisible(); // What: Next Row Assertion. Why: Focus can only land on a next row if the section holds a second one. How: This checks the second row is there.
+	await expect( lisRowLoc.nth( 1 ) ).toBeVisible(); // What: Next Row Assertion. Why: Focus can only land on a next row if the section holds a second one. How: This checks the second row is there.
 
 
-	await rowLoc.first().click(); // What: Row Open Call. Why: The editor holds the delete. How: This opens the first conditional's row.
+	await lisRowLoc.first().click(); // What: Row Open Call. Why: The editor holds the delete. How: This opens the first conditional's row.
 
 
 	const delButLoc = conSecLoc.locator( '[data-element-name-hook~="conFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Delete' } ); // What: Delete Locator. Why: The footer's "Delete" opens the confirm, whose own "Delete" removes the conditional. How: This finds the button.
@@ -524,7 +524,7 @@ test( 'deleting a Data tab conditional announces it and focuses the next row', a
 	await conDelFun( curPagObj, delButLoc ); // What: Delete Confirm Call. Why: The footer's "Delete" opens the confirm, whose own "Delete" sits where the footer's did and removes the row. How: This focuses and presses each of the two buttons from the keyboard.
 
 	await expect( curPagObj.locator( '.livRegDiv' ) ).toHaveText( 'Conditional deleted.' );                              // What: Deleted Announcement Assertion. Why: A screen-reader user must hear the delete worked. How: This checks the shared live region.
-	await expect( rowLoc.first() ).toBeFocused(); // What: Next Row Focus Assertion. Why: The deleted row left the page, so focus lands on the next row's header button, which is now the first. How: This checks that button holds it.
+	await expect( lisRowLoc.first() ).toBeFocused(); // What: Next Row Focus Assertion. Why: The deleted row left the page, so focus lands on the next row's header button, which is now the first. How: This checks that button holds it.
 
 
 } );
