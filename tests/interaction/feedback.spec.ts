@@ -6,7 +6,7 @@
 import { aniFinFun   } from '../support/feedback.ts'; // What: Animation Finish Function. Why: Each look is read once its motion has settled, not after a fixed pause. How: This waits two frames, then for every finite animation around the element to end.
 import { cliBloFun   } from '../support/feedback.ts'; // What: Click Block Function. Why: Pressing a control shouldn't check off a card or switch tabs mid-check. How: This cancels every click in the page.
 import { CON_PRO_ARR } from '../support/feedback.ts'; // What: Control Property Array. Why: A control's looks, such as its hover, are compared over the same properties. How: This lists them.
-import { EDG_PRO_ARR } from '../support/feedback.ts'; // What: Edge Fade Property Array. Why: A rail's edge fade toggles are read over the fade offsets as well. How: This is the focus list plus the left and right fade offsets.
+import { EDG_PRO_ARR } from '../support/feedback.ts'; // What: Edge Property Array. Why: A rail's edge fade toggles are read over the fade offsets as well. How: This is the focus list plus the left and right fade offsets.
 import { expect      } from '@playwright/test';       // What: Expect. Why: Each state passes only when every probed control and toggle responds. How: This asserts on what each check reads, such as that its problem list is empty.
 import { EXT_STA_ARR } from '../support/states.ts';   // What: Extra State Array. Why: An editor or a form holds controls the plain tabs don't. How: This lists the opened states, such as an item editor, that the shared states module keeps.
 import { FOC_PRO_ARR } from '../support/feedback.ts'; // What: Focus Property Array. Why: A focus look is compared over the control properties and the ring's outline. How: This lists them.
@@ -977,8 +977,8 @@ function choProFun ( redMotBoo : boolean, froSnaArr : ReturnType< typeof snaEleF
  * @author z4nta0 <https://github.com/z4nta0>
  *
  * @param hanCurObj - Handle Current Object: The control to focus or blur.
- * @param focBoo    - Focus Boolean: Whether to focus the control, rather than
- *                    blur it.
+ * @param isaFocBoo - Is-A Focus Boolean: Whether to focus the control, rather
+ *                    than blur it.
  *
  * @returns A promise that settles once the control is focused or blurred,
  *          with no value.
@@ -990,7 +990,7 @@ function choProFun ( redMotBoo : boolean, froSnaArr : ReturnType< typeof snaEleF
  *
 */
 
-async function focSetFun ( hanCurObj : ElementHandle< Element >, focBoo : boolean ) : Promise< void > {
+async function focSetFun ( hanCurObj : ElementHandle< Element >, isaFocBoo : boolean ) : Promise< void > {
 
 
 	await hanCurObj.evaluate( ( conCurEle, focCurBoo ) => { // What: Focus Set Call. Why: The focus look is read with the control focused the way a keyboard focuses it, and the unfocused look with it blurred. How: This runs in the page, where the control's own focus and blur methods are.
@@ -1005,7 +1005,7 @@ async function focSetFun ( hanCurObj : ElementHandle< Element >, focBoo : boolea
 		else conCurEle.blur(); // What: Blur Call. Why: The unfocused look is read with the control blurred. How: This blurs the control.
 
 
-	}, focBoo );
+	}, isaFocBoo );
 
 
 }
