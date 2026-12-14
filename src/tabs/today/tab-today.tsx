@@ -2502,10 +2502,10 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 		const misSecBoo = !secCurEle;   // What: Missing Section Boolean. Why: A drag needs the whole group section it moves, not just its grip. How: This negates secCurEle.
 		const misWraBoo = !wraCurEle;   // What: Missing Wrapper Boolean. Why: A drag needs the groups' shared wrapper as its container. How: This negates wraCurEle.
 
-		const misPreBoo = misWraBoo || misSecBoo || misReoBoo; // What: Missing Prerequisite Boolean. Why: A drag cannot start without all 3 of these. How: This is true when any one of them is missing.
+		const misNeeBoo = misWraBoo || misSecBoo || misReoBoo; // What: Missing Needed Boolean. Why: A drag cannot start without all 3 of these. How: This is true when any one of them is missing.
 
 
-		if ( misPreBoo ) return; // What: Missing Prerequisite Guard. Why: A drag cannot start without all 3 of these. How: This bails out early unless every one of them exists.
+		if ( misNeeBoo ) return; // What: Missing Needed Guard. Why: A drag cannot start without all 3 of these. How: This bails out early unless every one of them exists.
 
 
 
@@ -2566,10 +2566,10 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 		const misLisBoo = !lisCurEle;   // What: Missing List Boolean. Why: A drag needs the group's own list as its container. How: This negates lisCurEle.
 		const misReoBoo = !REO_NAM_OBJ; // What: Missing Reorder Boolean. Why: A drag needs the shared reorder module to run it. How: This negates REO_NAM_OBJ.
 
-		const misPreBoo = misLisBoo || misCarBoo || misReoBoo; // What: Missing Prerequisite Boolean. Why: A drag cannot start without all 3 of these. How: This is true when any one of them is missing.
+		const misNeeBoo = misLisBoo || misCarBoo || misReoBoo; // What: Missing Needed Boolean. Why: A drag cannot start without all 3 of these. How: This is true when any one of them is missing.
 
 
-		if ( misPreBoo ) return; // What: Missing Prerequisite Guard. Why: A drag cannot start without all 3 of these. How: This bails out early unless every one of them exists.
+		if ( misNeeBoo ) return; // What: Missing Needed Guard. Why: A drag cannot start without all 3 of these. How: This bails out early unless every one of them exists.
 
 
 
