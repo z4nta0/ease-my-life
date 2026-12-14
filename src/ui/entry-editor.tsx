@@ -50,7 +50,7 @@ import type { PicRcdTyp } from '../core/data-model.ts'; // What: Picker Record T
 
 // #region Components
 
-type ElcProTyp = { children : React.ReactNode, namKeyStr? : string, namStr : string, subKeyStr : string }; // What: Editor-Label-Component Props Type. Why: Each editor row shows its heading beside a live subtitle that fades when it changes, and in one row the heading fades too. How: This types the subtitle children, the heading, its optional key, and the subtitle key EdiLabCom takes.
+type ElcProTyp = { children : React.ReactNode, heaTexStr : string, namKeyStr? : string, subKeyStr : string }; // What: Editor-Label-Component Props Type. Why: Each editor row shows its heading beside a live subtitle that fades when it changes, and in one row the heading fades too. How: This types the subtitle children, the heading, its optional key, and the subtitle key EdiLabCom takes.
 
 // #region EdiLabCom
 
@@ -66,10 +66,10 @@ type ElcProTyp = { children : React.ReactNode, namKeyStr? : string, namStr : str
  * @author z4nta0 <https://github.com/z4nta0>
  *
  * @param props.children  - Children: The subtitle's content.
+ * @param props.heaTexStr - Heading Text String: The row's heading text.
  * @param props.namKeyStr - Name Key String: The key that remounts the
  *                          heading when it changes, none for a heading that
  *                          never changes.
- * @param props.namStr    - Name String: The row's heading text.
  * @param props.subKeyStr - Subtitle Key String: The key that remounts the
  *                          subtitle when it changes.
  *
@@ -77,12 +77,12 @@ type ElcProTyp = { children : React.ReactNode, namKeyStr? : string, namStr : str
  *
  * @example
  * ```tsx
- * EdiLabCom({ children, namKeyStr, namStr, ... }) // => <EdiLabCom />
+ * EdiLabCom({ children, heaTexStr, namKeyStr, ... }) // => <EdiLabCom />
  * ```
  *
 */
 
-function EdiLabCom ( { children, namKeyStr, namStr, subKeyStr } : ElcProTyp ) : React.JSX.Element {
+function EdiLabCom ( { children, heaTexStr, namKeyStr, subKeyStr } : ElcProTyp ) : React.JSX.Element {
 
 
 	return (
@@ -95,7 +95,7 @@ function EdiLabCom ( { children, namKeyStr, namStr, subKeyStr } : ElcProTyp ) : 
 				key={ namKeyStr } // What: Name Key. Why: A heading that changes must replay its fade. How: This keys the span on namKeyStr, so a new key remounts it.
 
 				className={` ${ cssModObj.ediNamSpa }   ${ namKeyStr ? cssModObj.ediNamSpaFade : '' } `}
-			>{ namStr }</span>{ /* What: Editor Name Span Element. Why: This is the row's own heading text. How: This renders namStr, and its ediNamSpaFade class plays the fade when namKeyStr is set. */ }
+			>{ heaTexStr }</span>{ /* What: Editor Name Span Element. Why: This is the row's own heading text. How: This renders heaTexStr, and its ediNamSpaFade class plays the fade when namKeyStr is set. */ }
 
 			<span
 				key={ subKeyStr } // What: Subtitle Key. Why: The live subtitle must replay its fade when its meaning changes. How: This keys the span on subKeyStr, so a new key remounts it.
@@ -372,9 +372,9 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 							isaDowBoo={ isaDowBoo }
 							labTexStr={ sooLabStr }
 							maxValNum={ 60 }
+							rowTipEle={ eurTipEle }
 							subKeyStr={ `${ isaDowBoo }-${ sooDayNum }-${ uniWorFun( sooDayNum ) }` } // What: Subtitle Key String. Why: The subtitle should re-fade whenever the direction, day count, or unit word changes. How: This joins isaDowBoo, the day count, and the unit word into one key.
 							subTexEle={ sooSubEle }
-							tipEle={ eurTipEle }
 							uniWorStr={ uniWorFun( sooDayNum ) }
 
 							ariLabStr={ `${ sooLabStr } for ${ iteDatObj.name }` }
@@ -390,9 +390,9 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 							isaDowBoo={ isaDowBoo }
 							labTexStr={ latLabStr }
 							maxValNum={ 90 }
+							rowTipEle={ eurTipEle }
 							subKeyStr={ `${ isaDowBoo }-${ latDayNum }-${ uniWorFun( latDayNum ) }` } // What: Subtitle Key String. Why: The subtitle should re-fade whenever the direction, day count, or unit word changes. How: This joins isaDowBoo, the day count, and the unit word into one key.
 							subTexEle={ latSubEle }
-							tipEle={ eurTipEle }
 							uniWorStr={ uniWorFun( latDayNum ) }
 
 							ariLabStr={ `${ latLabStr } for ${ iteDatObj.name }` }
@@ -455,7 +455,7 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 
 
 						<EdiLabCom
-							namStr='Weight'
+							heaTexStr='Weight'
 							subKeyStr={ String( iteDatObj.weight ) }
 						>{ /* What: Editor Label Component. Why: The label and the live weight subtitle read as one stacked cluster, the subtitle refreshing with a fade whenever the weight changes. How: This renders the label "Weight" and a subtitle of one of two phrasings depending on whether item.weight is the baseline 1, keyed by weight. */ }
 
@@ -508,7 +508,7 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 
 
 						<EdiLabCom
-							namStr='Boost'
+							heaTexStr='Boost'
 							subKeyStr={ ( iteDatObj.value || 0 ) > 0 ? 'boost' : 'none' } // What: Subtitle Key. Why: The subtitle fades between its boosted and unboosted text. How: This keys the span 'boost' while the item's value is above 0 and 'none' otherwise, so a change remounts it.
 						>{ /* What: Editor Label Component. Why: The label and the live boost subtitle read as one stacked cluster, the subtitle refreshing with a fade between its boosted and unboosted text. How: This renders the label "Boost" and a subtitle of one of two phrasings depending on whether item.value is currently positive. */ }
 
@@ -548,8 +548,8 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 
 
 					<EdiLabCom
+						heaTexStr={ iteDatObj.vacation ? 'Inactive' : 'Active' } // What: Heading Text String. Why: The row's own heading text itself flips with the item's own current state. How: This reads "Inactive" or "Active" depending on item.vacation, which the label fades to.
 						namKeyStr={ `lbl-${ !!iteDatObj.vacation }` }
-						namStr={ iteDatObj.vacation ? 'Inactive' : 'Active' } // What: Name String. Why: The row's own heading text itself flips with the item's own current state. How: This reads "Inactive" or "Active" depending on item.vacation, which the label fades to.
 						subKeyStr={ `sub-${ !!iteDatObj.vacation }` }
 					>{ /* What: Editor Label Component. Why: The label and the live eligibility subtitle read as one stacked cluster, both fading when the item's own state flips. How: This renders the heading and a subtitle of one of two phrasings depending on item.vacation, each keyed so the flip fades. */ }
 

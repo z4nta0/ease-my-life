@@ -125,7 +125,7 @@ function ChrRowCom ( { claModObj, isaDisBoo, isaDowBoo, isaFulBoo, labTexStr, on
 
 
 
-type ErcProTyp = { ariLabStr : string, claModObj : Record< string, string >, dayValNum : number, isaDowBoo : boolean, labTexStr : string, maxValNum : number, onSetValFun : ( dayValNum : number ) => void, subKeyStr : string, subTexEle : React.ReactNode, tipEle? : React.ReactNode, uniWorStr : string }; // What: Ease-Row-Component Props Type. Why: Each ease bound row names its own bound and day count, with its own subtitle, limit, and optional tip. How: This types EasRowCom's props.
+type ErcProTyp = { ariLabStr : string, claModObj : Record< string, string >, dayValNum : number, isaDowBoo : boolean, labTexStr : string, maxValNum : number, onSetValFun : ( dayValNum : number ) => void, rowTipEle? : React.ReactNode, subKeyStr : string, subTexEle : React.ReactNode, uniWorStr : string }; // What: Ease-Row-Component Props Type. Why: Each ease bound row names its own bound and day count, with its own subtitle, limit, and optional tip. How: This types EasRowCom's props.
 
 // #region EasRowCom
 
@@ -153,11 +153,11 @@ type ErcProTyp = { ariLabStr : string, claModObj : Record< string, string >, day
  *                            stepper allows.
  * @param props.onSetValFun - On Set Value Function: Called with the new day
  *                            count.
+ * @param props.rowTipEle   - Row Tip Element: An optional tip drawn beside the
+ *                            heading.
  * @param props.subKeyStr   - Subtitle Key String: The subtitle's key, which
  *                            re-fades it when it changes.
  * @param props.subTexEle   - Subtitle Text Element: The row's own subtitle.
- * @param props.tipEle      - Tip Element: An optional tip drawn beside the
- *                            heading.
  * @param props.uniWorStr   - Unit Word String: The unit word for the day
  *                            count.
  *
@@ -170,7 +170,7 @@ type ErcProTyp = { ariLabStr : string, claModObj : Record< string, string >, day
  *
 */
 
-function EasRowCom ( { ariLabStr, claModObj, dayValNum, isaDowBoo, labTexStr, maxValNum, onSetValFun, subKeyStr, subTexEle, tipEle, uniWorStr } : ErcProTyp ) : React.JSX.Element {
+function EasRowCom ( { ariLabStr, claModObj, dayValNum, isaDowBoo, labTexStr, maxValNum, onSetValFun, rowTipEle, subKeyStr, subTexEle, uniWorStr } : ErcProTyp ) : React.JSX.Element {
 
 
 	return (
@@ -188,13 +188,13 @@ function EasRowCom ( { ariLabStr, claModObj, dayValNum, isaDowBoo, labTexStr, ma
 			<div className={ claModObj.ediLabDiv }>{ /* What: Editor Label Div Element. Why: The label and the live subtitle read as one stacked cluster. How: This wraps the label row and the subtitle span below. */ }
 
 
-				<span className={ claModObj.namRowSpa }>{ /* What: Name Row Span Element. Why: The label text and its optional tip sit side by side. How: This wraps the label span and tipEle. */ }
+				<span className={ claModObj.namRowSpa }>{ /* What: Name Row Span Element. Why: The label text and its optional tip sit side by side. How: This wraps the label span and rowTipEle. */ }
 
 
 					<span className={ claModObj.ediNamSpa }>{ labTexStr }</span>{ /* What: Editor Name Span Element. Why: This is the row's own heading text. How: This renders labTexStr directly. */ }
 
 
-					{ tipEle }
+					{ rowTipEle }
 
 
 				</span>
