@@ -44,7 +44,7 @@ const NOT_MOD_STR = '/src/platform/notify.ts'; // What: Notification Module Stri
 
 // #region Helpers
 
-type NotRunTyp = { ellMilNum : number; recLisArr : string[]; resValBoo : boolean }; // What: Notification Run Type. Why: A test reads the call's result, the paths it took, and how long it waited. How: This types notRunFun's resolved value.
+type NotRunTyp = { elaMilNum : number; rcdLisArr : string[]; resValBoo : boolean }; // What: Notification Run Type. Why: A test reads the call's result, the paths it took, and how long it waited. How: This types notRunFun's resolved value.
 
 // #region notRunFun
 
@@ -72,7 +72,7 @@ type NotRunTyp = { ellMilNum : number; recLisArr : string[]; resValBoo : boolean
  *
  * @example
  * ```ts
- * await notRunFun(page, false) // => { ellMilNum : 3001, ... }
+ * await notRunFun(page, false) // => { elaMilNum : 3001, ... }
  * ```
  *
 */
@@ -83,7 +83,7 @@ async function notRunFun ( curPagObj : Page, worActBoo : boolean ) : Promise< No
 	return curPagObj.evaluate( async ( [ modUrlStr, iniActBoo ] ) => { // What: Notification Run Call. Why: The fakes and the call have to run in the page. How: This fakes the inputs, calls genNotFun, and returns what it did.
 
 
-		const recLisArr : string[] = []; // What: Record List Array. Why: The test reads which path showed the notification. How: Each fake pushes the path and title here.
+		const rcdLisArr : string[] = []; // What: Record List Array. Why: The test reads which path showed the notification. How: Each fake pushes the path and title here.
 
 
 		class FakNotCla { // What: Fake Notification Class. Why: The suites never grant permission, and a real notification can't be read back. How: This stands in for the page-level constructor, recording each notification it makes.
@@ -98,7 +98,7 @@ async function notRunFun ( curPagObj : Page, worActBoo : boolean ) : Promise< No
 			constructor ( titValStr : string ) { // What: Constructor. Why: Making a page-level notification is what the fallback does. How: This records it.
 
 
-				recLisArr.push( 'page:' + titValStr ); // What: Page Record Push. Why: The test checks the page-level path ran. How: This records it with its title.
+				rcdLisArr.push( 'page:' + titValStr ); // What: Page Record Push. Why: The test checks the page-level path ran. How: This records it with its title.
 
 
 			}
@@ -108,7 +108,7 @@ async function notRunFun ( curPagObj : Page, worActBoo : boolean ) : Promise< No
 
 
 
-		const regReaPro = iniActBoo ? Promise.resolve( { showNotification : async ( titValStr : string ) => { recLisArr.push( 'worker:' + titValStr ); } } ) : new Promise( () => {} ); // What: Registration Ready Promise. Why: The worker path waits on the container's ready promise. How: This resolves with a registration that records its notifications, or never settles for a page with no active worker.
+		const regReaPro = iniActBoo ? Promise.resolve( { showNotification : async ( titValStr : string ) => { rcdLisArr.push( 'worker:' + titValStr ); } } ) : new Promise( () => {} ); // What: Registration Ready Promise. Why: The worker path waits on the container's ready promise. How: This resolves with a registration that records its notifications, or never settles for a page with no active worker.
 
 
 		Object.defineProperty( window, 'Notification', { configurable : true, value : FakNotCla } ); // What: Notification Fake. Why: The fallback constructs a page-level notification. How: This swaps in the recording class.
@@ -144,10 +144,10 @@ async function notRunFun ( curPagObj : Page, worActBoo : boolean ) : Promise< No
 		return { // What: Run Return. Why: The test checks what the call did. How: This returns the time it ran, the records, and its result.
 
 
-			recLisArr, // What: Record List Array. Why: The test checks what the page recorded. How: This returns the records.
+			rcdLisArr, // What: Record List Array. Why: The test checks what the page recorded. How: This returns the records.
 			resValBoo, // What: Result Value Boolean. Why: The test checks what the call reported. How: This returns its result.
 
-			ellMilNum : performance.now() - staTimNum // What: Elapsed Milliseconds Number. Why: The test checks how long the call waited. How: This subtracts the start time from now.
+			elaMilNum : performance.now() - staTimNum // What: Elapsed Milliseconds Number. Why: The test checks how long the call waited. How: This subtracts the start time from now.
 
 
 		};
@@ -183,8 +183,8 @@ test( 'a page whose service worker never becomes active falls back to a page-lev
 
 
 	expect( notRunObj.resValBoo ).toBe( true );                                          // What: Shown Assertion. Why: The fallback still shows the notification. How: This checks genNotFun reported success.
-	expect( notRunObj.recLisArr ).toEqual( [ 'page:Your life is ready to be eased!' ] ); // What: Page Path Assertion. Why: Only the page-level path could show it. How: This checks the one record came from the constructor.
-	expect( notRunObj.ellMilNum ).toBeGreaterThanOrEqual( 2900 );                        // What: Wait Assertion. Why: The worker gets its time to become active first. How: This checks the call waited out the timeout.
+	expect( notRunObj.rcdLisArr ).toEqual( [ 'page:Your life is ready to be eased!' ] ); // What: Page Path Assertion. Why: Only the page-level path could show it. How: This checks the one record came from the constructor.
+	expect( notRunObj.elaMilNum ).toBeGreaterThanOrEqual( 2900 );                        // What: Wait Assertion. Why: The worker gets its time to become active first. How: This checks the call waited out the timeout.
 
 
 } );
@@ -198,7 +198,7 @@ test( 'a page with an active service worker shows the notification through the w
 
 
 	expect( notRunObj.resValBoo ).toBe( true );                                            // What: Shown Assertion. Why: The worker shows the notification. How: This checks genNotFun reported success.
-	expect( notRunObj.recLisArr ).toEqual( [ 'worker:Your life is ready to be eased!' ] ); // What: Worker Path Assertion. Why: An active worker takes the notification. How: This checks the one record came from the registration.
+	expect( notRunObj.rcdLisArr ).toEqual( [ 'worker:Your life is ready to be eased!' ] ); // What: Worker Path Assertion. Why: An active worker takes the notification. How: This checks the one record came from the registration.
 
 
 } );

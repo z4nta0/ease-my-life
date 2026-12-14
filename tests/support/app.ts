@@ -296,13 +296,13 @@ const crePicFun = async ( curPagObj : Page, picNamStr : string, iteNamArr : stri
 const neiRemFun = async ( curPagObj : Page, namKeyStr : string ) => { // What: Neighbor Reminder Function. Why: A removed reminder's focus lands on a neighboring card's check button. How: This finds the card and its neighbor's label.
 
 
-	const allCarLoc = curPagObj.locator( REM_CAR_STR ); // What: Due Card Locator. Why: The neighbor is whichever due card follows or precedes the removed one. How: This finds every real reminder card.
+	const allCarLoc = curPagObj.locator( REM_CAR_STR ); // What: All Card Locator. Why: The neighbor is whichever due card follows or precedes the removed one. How: This finds every real reminder card.
 
-	const namCheArr = await allCarLoc.evaluateAll( ( carEleArr, cheButStr ) => carEleArr.map( ( curRefEle ) => curRefEle.querySelector( cheButStr )?.getAttribute( 'aria-label' ) ?? '' ), CHE_BUT_STR ); // What: Check Label Array. Why: Each card's check button is named for its reminder. How: This reads each card's check label.
+	const cheLabArr = await allCarLoc.evaluateAll( ( carEleArr, cheButStr ) => carEleArr.map( ( curRefEle ) => curRefEle.querySelector( cheButStr )?.getAttribute( 'aria-label' ) ?? '' ), CHE_BUT_STR ); // What: Check Label Array. Why: Each card's check button is named for its reminder. How: This reads each card's check label.
 
-	const namIndNum = namCheArr.findIndex( ( carLabStr ) => carLabStr.includes( namKeyStr ) ); // What: Name Index Number. Why: The neighbor is counted from the removed card's place. How: This finds the first card whose label holds the name.
+	const namIndNum = cheLabArr.findIndex( ( carLabStr ) => carLabStr.includes( namKeyStr ) ); // What: Name Index Number. Why: The neighbor is counted from the removed card's place. How: This finds the first card whose label holds the name.
 
-	const neiLabStr = namCheArr[ namIndNum + 1 ] ?? namCheArr[ namIndNum - 1 ]; // What: Neighbor Label String. Why: Focus goes to the next card's check button, else the previous one's. How: This reads the label after the card's, else the one before.
+	const neiLabStr = cheLabArr[ namIndNum + 1 ] ?? cheLabArr[ namIndNum - 1 ]; // What: Neighbor Label String. Why: Focus goes to the next card's check button, else the previous one's. How: This reads the label after the card's, else the one before.
 
 
 

@@ -105,8 +105,8 @@ async function hidAriFun ( curPagObj : Page ) : Promise< void > {
  * @author z4nta0 <https://github.com/z4nta0>
  *
  * @param curPagObj - Current Page Object: The page to fake and open.
- * @param conBoo    - Control Boolean: Whether a worker already controls the
- *                    page at load.
+ * @param pagConBoo - Page Controlled Boolean: Whether a worker already
+ *                    controls the page at load.
  *
  * @returns A promise that settles once the app is open, with no value.
  *
@@ -117,10 +117,10 @@ async function hidAriFun ( curPagObj : Page ) : Promise< void > {
  *
 */
 
-const opeWorFun = async ( curPagObj : Page, conBoo : boolean ) : Promise< void > => { // What: Open Worker Function. Why: Every update flow starts from a faked worker and real data. How: This fakes the worker, then opens the fixture.
+const opeWorFun = async ( curPagObj : Page, pagConBoo : boolean ) : Promise< void > => { // What: Open Worker Function. Why: Every update flow starts from a faked worker and real data. How: This fakes the worker, then opens the fixture.
 
 
-	await fakWorFun( curPagObj, conBoo ); // What: Worker Fake Call. Why: The flow needs the page's controller set before anything loads. How: This fakes the worker.
+	await fakWorFun( curPagObj, pagConBoo ); // What: Worker Fake Call. Why: The flow needs the page's controller set before anything loads. How: This fakes the worker.
 
 	await opeFixFun( curPagObj ); // What: Fixture Open Call. Why: The app should hold real data. How: This loads the backup and opens the app.
 

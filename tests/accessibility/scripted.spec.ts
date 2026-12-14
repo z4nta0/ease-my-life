@@ -84,17 +84,17 @@ function lonAniFun () : string[] {
 
 
 
-// #region motRcdFun
+// #region motWatFun
 
 /**
- * motRcdFun = Motion Recorder Function
+ * motWatFun = Motion Watcher Function
  *
  * @summary
  * Runs inside the page from the moment it loads, as an init script, and
  * records every animation or transition that starts with a duration over 1ms
  * on window.__motLisArr, naming each by its element's tag and its event's
  * kind. A transition an action sets off can finish before the check reads the
- * page, and a finished one drops out of getAnimations, so the recorder listens
+ * page, and a finished one drops out of getAnimations, so the watcher listens
  * for each motion as it starts instead. It listens in the capture phase, so
  * nothing on the page can stop it hearing one, and reads a pseudo-element's
  * own duration when the motion runs on one. Passed to Playwright's
@@ -108,12 +108,12 @@ function lonAniFun () : string[] {
  *
  * @example
  * ```ts
- * page.addInitScript(motRcdFun) // => void
+ * page.addInitScript(motWatFun) // => void
  * ```
  *
 */
 
-function motRcdFun () : void {
+function motWatFun () : void {
 
 
 	const motLisArr : string[] = []; // What: Motion List Array. Why: Each motion that starts has to be kept until the check reads it. How: This collects one name per motion.
@@ -139,7 +139,7 @@ function motRcdFun () : void {
 
 }
 
-// #endregion motRcdFun
+// #endregion motWatFun
 
 // #endregion Helpers
 
@@ -212,7 +212,7 @@ for ( const staRcdObj of ALL_STA_ARR ) { // What: State Test Loop. Why: Every ch
 
 		await curPagObj.emulateMedia( { reducedMotion : 'reduce' } ); // What: Reduced Motion Emulation. Why: The preference has to be set before the page loads. How: This makes the page match prefers-reduced-motion: reduce.
 
-		await curPagObj.addInitScript( motRcdFun ); // What: Motion Recorder Install Call. Why: A transition the state's action sets off can finish before the page settles, and a finished one drops out of getAnimations. How: This runs motRcdFun in the page before it loads, recording every motion over 1ms that starts.
+		await curPagObj.addInitScript( motWatFun ); // What: Motion Watcher Install Call. Why: A transition the state's action sets off can finish before the page settles, and a finished one drops out of getAnimations. How: This runs motWatFun in the page before it loads, recording every motion over 1ms that starts.
 
 		await opeStaFun( curPagObj, staRcdObj ); // What: State Open Call. Why: Entrance animations and the state's own action are the motion being checked. How: This loads the state and runs its action.
 

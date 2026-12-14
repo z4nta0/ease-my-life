@@ -191,14 +191,14 @@ async function namProFun ( curPagObj : Page ) : Promise< string[] > {
 	const tabLinArr = await curPagObj.locator( 'a[target="_blank"]' ).all(); // What: Tab Link Array. Why: A link that opens a new tab has to say so in its name. How: This lists every link with a blank target.
 
 
-	for ( const tabLinObj of tabLinArr ) { // What: Tab Link Loop. Why: Each new tab link is judged on its own. How: This reads each shown link's announced name and records one that doesn't mention the new tab.
+	for ( const tabLinLoc of tabLinArr ) { // What: Tab Link Loop. Why: Each new tab link is judged on its own. How: This reads each shown link's announced name and records one that doesn't mention the new tab.
 
 
-		if ( !await tabLinObj.isVisible() ) continue; // What: Hidden Link Guard. Why: A link out of sight, such as one in a closed panel, isn't announced. How: This skips it.
+		if ( !await tabLinLoc.isVisible() ) continue; // What: Hidden Link Guard. Why: A link out of sight, such as one in a closed panel, isn't announced. How: This skips it.
 
 
 
-		const tabSnaStr = ( await tabLinObj.ariaSnapshot() ).split( '\n' )[ 0 ]; // What: Tab Snapshot String. Why: The link's own tree line holds its role and announced name. How: This reads the link's tree and keeps its first line.
+		const tabSnaStr = ( await tabLinLoc.ariaSnapshot() ).split( '\n' )[ 0 ]; // What: Tab Snapshot String. Why: The link's own tree line holds its role and announced name. How: This reads the link's tree and keeps its first line.
 
 
 		if ( !tabSnaStr.startsWith( '- link' ) ) proLisArr.push( `a new tab link reads as "${ tabSnaStr }" rather than as a link` ); // What: Tab Role Check. Why: A shown new tab link that the tree doesn't read as a link would otherwise slip past the hint check. How: This records the link's line when it doesn't open with the link role.
