@@ -846,7 +846,7 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 						addLabStr='Add a conditional'
 						tutProBoo={ ONB_CHE_OBJ.tutProFun( staAppObj ) }
 
-						onClick={ () => { // What: On Click Handler. Why: Adding a conditional starts a local-only draft that nothing else sees until "Save". How: This builds a draft with a fresh ID, then holds it as pending, as the editor draft, and as the open row.
+						onAddRowFun={ () => { // What: On Add Row Function. Why: Adding a conditional starts a local-only draft that nothing else sees until "Save". How: This builds a draft with a fresh ID, then holds it as pending, as the editor draft, and as the open row.
 
 
 							if ( penConObj ) return; // What: One Draft Guard. Why: Only one brand-new conditional can be in progress at a time. How: This bails out of the click entirely while penConObj already holds one.

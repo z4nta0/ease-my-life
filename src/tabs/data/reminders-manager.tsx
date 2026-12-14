@@ -982,7 +982,7 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 						kicTexStr='Controls'
 						sumTexStr={ `${ REM_MAT_ARR.length } settings` }
 
-						onClick={ () => actStoObj.togColFun( REM_CON_STR ) }
+						onTogCatFun={ () => actStoObj.togColFun( REM_CON_STR ) }
 					/>{ /* What: Disclosure Toggle Component. Why: Controls is a nested collapsible, open by default, remembered per section. How: This toggles conColBoo via actStoObj.togColFun, hinting at REM_MAT_ARR's own length while collapsed. */ }
 
 
@@ -1010,7 +1010,7 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 						kicTexStr='Items'
 						sumTexStr={ `${ visTasArr.length } ${ visTasArr.length === 1 ? 'item' : 'items' }` }
 
-						onClick={ () => actStoObj.togColFun( REM_ITE_STR ) }
+						onTogCatFun={ () => actStoObj.togColFun( REM_ITE_STR ) }
 					/>{ /* What: Disclosure Toggle Component. Why: Items is a nested collapsible, open by default, remembered per section. How: This toggles iteColBoo via actStoObj.togColFun, hinting at how many reminders it holds while collapsed. */ }
 
 
@@ -1028,7 +1028,7 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 								touDisBoo
 								tutProBoo={ tutProBoo }
 
-								onClick={ addEdiFun }
+								onAddRowFun={ addEdiFun }
 							/>{ /* What: Row Add Component. Why: The add-reminder row is the same control every Data tab list opens with. How: This passes the "New reminder" label, the tutorial flag, the button ref, and addEdiFun, and always marks its disabled stand-in with the tour attribute. */ }
 
 

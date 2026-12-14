@@ -81,7 +81,7 @@ import type { PicForTyp } from '../../core/data-model.ts'; // What: Picker Form 
 
 // #region Components
 
-type TwcProTyp = { className : string, 'data-element-name-hook' : string, disHelEle : React.ReactNode, enaHelEle : React.ReactNode, ideValStr : string, labTexStr : string, onClick : () => void, value : boolean }; // What: Toggle-Row-Component Props Type. Why: Each toggle row names its own wrapper, ID, label, and help wording, and shows and flips its own setting. How: This types TogRowCom's props.
+type TwcProTyp = { className : string, 'data-element-name-hook' : string, disHelEle : React.ReactNode, enaHelEle : React.ReactNode, ideValStr : string, labTexStr : string, onTogRowFun : () => void, value : boolean }; // What: Toggle-Row-Component Props Type. Why: Each toggle row names its own wrapper, ID, label, and help wording, and shows and flips its own setting. How: This types TogRowCom's props.
 
 // #region TogRowCom
 
@@ -101,14 +101,14 @@ type TwcProTyp = { className : string, 'data-element-name-hook' : string, disHel
  *                                       identity hook, forwarded onto it.
  * @param props.disHelEle              - Disabled Help Element: The help
  *                                       wording while the setting is off.
- * @param props.enaHelEle              - Enabled Help Element: The help
- *                                       wording while the setting is on.
+ * @param props.enaHelEle              - Enabled Help Element: The help wording
+ *                                       while the setting is on.
  * @param props.ideValStr              - Identifier Value String: The switch's
  *                                       ID, which the label points at.
  * @param props.labTexStr              - Label Text String: The toggle's own
  *                                       label.
- * @param props.onClick                - On Click: Called when the switch is
- *                                       pressed.
+ * @param props.onTogRowFun            - On Toggle Row Function: Called when
+ *                                       the switch is pressed.
  * @param props.value                  - Value: Whether the setting is on.
  *
  * @returns The toggle row.
@@ -120,7 +120,7 @@ type TwcProTyp = { className : string, 'data-element-name-hook' : string, disHel
  *
 */
 
-function TogRowCom ( { className, 'data-element-name-hook' : hooNamStr, disHelEle, enaHelEle, ideValStr, labTexStr, onClick, value } : TwcProTyp ) : React.JSX.Element {
+function TogRowCom ( { className, 'data-element-name-hook' : hooNamStr, disHelEle, enaHelEle, ideValStr, labTexStr, onTogRowFun, value } : TwcProTyp ) : React.JSX.Element {
 
 
 	return (
@@ -163,8 +163,8 @@ function TogRowCom ( { className, 'data-element-name-hook' : hooNamStr, disHelEl
 				ariCheBoo={ value }
 				ariLabStr={ labTexStr }
 
-				onTogSwiFun={ onClick }
-			/>{ /* What: Toggle Switch Component. Why: This is the actual on/off control for the setting. How: This calls onClick when pressed. Its data-element-name-hook is read by help mode and the test suites. */ }
+				onTogSwiFun={ onTogRowFun }
+			/>{ /* What: Toggle Switch Component. Why: This is the actual on/off control for the setting. How: This calls onTogRowFun when pressed. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
 		</div>
@@ -1519,7 +1519,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 								labTexStr='Include in the Daily Generator'
 								value={ incDaiBoo }
 
-								onClick={ () => { // What: On Click Handler. Why: The daily switch should also let the schedule scroll into view. How: This marks the toggle as user-driven, then flips incDaiBoo.
+								onTogRowFun={ () => { // What: On Toggle Row Function. Why: The daily switch should also let the schedule scroll into view. How: This marks the toggle as user-driven, then flips incDaiBoo.
 
 
 									daiTogRef.current = true; // What: Daily Toggled Mark. Why: The schedule's scroll-into-view should only follow a real user toggle. How: This flags daiTogRef.
@@ -1641,7 +1641,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 										labTexStr='Skip on holidays'
 										value={ skiHolBoo }
 
-										onClick={ () => setSkiHolBoo( ( preValBoo ) => !preValBoo ) }
+										onTogRowFun={ () => setSkiHolBoo( ( preValBoo ) => !preValBoo ) }
 									/>{ /* What: Toggle Row Component. Why: The label/help text block and its own switch sit side by side. How: This renders the label, its live help paragraph, and the switch. Its data-element-name-hook is read by help mode. */ }
 
 
@@ -1658,7 +1658,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 										labTexStr='Avoid duplicate items'
 										value={ avoDupBoo }
 
-										onClick={ () => setAvoDupBoo( ( preValBoo ) => !preValBoo ) }
+										onTogRowFun={ () => setAvoDupBoo( ( preValBoo ) => !preValBoo ) }
 									/>{ /* What: Toggle Row Component. Why: The label/help text block and its own switch sit side by side. How: This renders the label, its live help paragraph, and the switch. Its data-element-name-hook is read by help mode. */ }
 
 

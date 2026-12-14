@@ -571,7 +571,7 @@ function PicCarCom ( { actStoObj, buiOpeFun, canNewFun, cloIteFun, colMapObj, co
 						sumTexStr={ `${ Object.keys( SED_NAM_OBJ.MOD_DEF_OBJ ).length } options` }
 						touValBoo={ hetConBoo }
 
-						onClick={ () => actStoObj.togColFun( conKeyFun( picCurObj.id ) ) }
+						onTogCatFun={ () => actStoObj.togColFun( conKeyFun( picCurObj.id ) ) }
 					/>{ /* What: Category Toggle Component. Why: This picker's own pick-algorithm/schedule config moved here from Settings, so it needs its own nested disclosure toggle. How: This toggles the persisted ':controls' entry, disabled during the guarded tour step, hinting at the number of pick options while collapsed. */ }
 
 
@@ -622,7 +622,7 @@ function PicCarCom ( { actStoObj, buiOpeFun, canNewFun, cloIteFun, colMapObj, co
 						sumTexStr={ `${ picIteArr.length } ${ picIteArr.length === 1 ? 'item' : 'items' }` }
 						touValBoo={ hetIteBoo }
 
-						onClick={ () => isaDraBoo ? setDraIteBoo( ( preOpeBoo ) => !preOpeBoo ) : actStoObj.togColFun( iteKeyFun( picCurObj.id ) ) } // What: Items Toggle Click. Why: A fresh draft has no persisted entry to toggle yet. How: This flips draIteBoo for a draft, otherwise the persisted ':items' entry.
+						onTogCatFun={ () => isaDraBoo ? setDraIteBoo( ( preOpeBoo ) => !preOpeBoo ) : actStoObj.togColFun( iteKeyFun( picCurObj.id ) ) } // What: On Toggle Category Function. Why: A fresh draft has no persisted entry to toggle yet. How: This flips draIteBoo for a draft, otherwise the persisted ':items' entry.
 					/>{ /* What: Category Toggle Component. Why: The item list needs its own nested disclosure toggle, defaulting open except for a fresh draft. How: This toggles draIteBoo for a draft, otherwise the persisted ':items' entry, disabled during the guarded tour step, hinting at the item count while collapsed. */ }
 
 
@@ -641,7 +641,7 @@ function PicCarCom ( { actStoObj, buiOpeFun, canNewFun, cloIteFun, colMapObj, co
 								touDisBoo
 								tutProBoo={ tutProBoo }
 
-								onClick={ staAddFun }
+								onAddRowFun={ staAddFun }
 							/>{ /* What: Row Add Component. Why: The add-item row is the same control every Data tab list opens with. How: This passes the picker's own label, tutorial flag, button ref, disabled flag, and staAddFun, and always marks its disabled stand-in with the tour attribute. */ }
 
 

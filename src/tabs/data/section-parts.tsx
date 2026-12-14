@@ -215,7 +215,7 @@ function CatHeaCom ( { butDisBoo, children, couOneNum, couTwoNum, onCatButFun, o
 
 
 
-type CtcProTyp = { colValBoo : boolean, disValBoo? : boolean, kicTexStr : string, onClick : () => void, ref? : React.Ref< HTMLButtonElement >, sumTexStr : string, touValBoo? : boolean }; // What: Category-Toggle-Component Props Type. Why: Each nested disclosure names itself, shows whether it's collapsed, hints at what it hides, and can hand its button to the disclosure's focus handoff. How: This types CatTogCom's props.
+type CtcProTyp = { colValBoo : boolean, disValBoo? : boolean, kicTexStr : string, onTogCatFun : () => void, ref? : React.Ref< HTMLButtonElement >, sumTexStr : string, touValBoo? : boolean }; // What: Category-Toggle-Component Props Type. Why: Each nested disclosure names itself, shows whether it's collapsed, hints at what it hides, and can hand its button to the disclosure's focus handoff. How: This types CatTogCom's props.
 
 // #region CatTogCom
 
@@ -230,30 +230,31 @@ type CtcProTyp = { colValBoo : boolean, disValBoo? : boolean, kicTexStr : string
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param props.colValBoo - Collapsed Value Boolean: Whether the disclosure
- *                          is collapsed.
- * @param props.disValBoo - Disabled Value Boolean: Whether the toggle is
- *                          disabled, never when it's left out.
- * @param props.kicTexStr - Kicker Text String: The disclosure's own label.
- * @param props.onClick   - On Click: Called when the toggle is pressed.
- * @param props.ref       - Reference: The caller's own ref, attached to the
- *                          toggle button so the disclosure can hand focus
- *                          back to it.
- * @param props.sumTexStr - Summary Text String: The hint shown while
- *                          collapsed.
- * @param props.touValBoo - Tour Value Boolean: Whether a tour is pointing
- *                          at the toggle, never when it's left out.
+ * @param props.colValBoo   - Collapsed Value Boolean: Whether the disclosure
+ *                            is collapsed.
+ * @param props.disValBoo   - Disabled Value Boolean: Whether the toggle is
+ *                            disabled, never when it's left out.
+ * @param props.kicTexStr   - Kicker Text String: The disclosure's own label.
+ * @param props.onTogCatFun - On Toggle Category Function: Called when the
+ *                            toggle is pressed.
+ * @param props.ref         - Reference: The caller's own ref, attached to the
+ *                            toggle button so the disclosure can hand focus
+ *                            back to it.
+ * @param props.sumTexStr   - Summary Text String: The hint shown while
+ *                            collapsed.
+ * @param props.touValBoo   - Tour Value Boolean: Whether a tour is pointing at
+ *                            the toggle, never when it's left out.
  *
  * @returns The disclosure toggle button.
  *
  * @example
  * ```tsx
- * CatTogCom({ colValBoo, kicTexStr, onClick, ... }) // => <CatTogCom />
+ * CatTogCom({ colValBoo, kicTexStr, onTogCatFun, ... }) // => <CatTogCom />
  * ```
  *
 */
 
-function CatTogCom ( { colValBoo, disValBoo, kicTexStr, onClick, ref, sumTexStr, touValBoo } : CtcProTyp ) : React.JSX.Element {
+function CatTogCom ( { colValBoo, disValBoo, kicTexStr, onTogCatFun, ref, sumTexStr, touValBoo } : CtcProTyp ) : React.JSX.Element {
 
 
 	return (
@@ -271,8 +272,8 @@ function CatTogCom ( { colValBoo, disValBoo, kicTexStr, onClick, ref, sumTexStr,
 
 			aria-expanded={ !colValBoo }
 
-			onClick={ onClick }
-		>{ /* What: Category Toggle Button Element. Why: A nested disclosure needs its own toggle. How: This calls onClick when pressed and is disabled while disValBoo is true. Its data-element-name-hook is read by the tours, help mode, and the test suites. */ }
+			onClick={ onTogCatFun }
+		>{ /* What: Category Toggle Button Element. Why: A nested disclosure needs its own toggle. How: This calls onTogCatFun when pressed and is disabled while disValBoo is true. Its data-element-name-hook is read by the tours, help mode, and the test suites. */ }
 
 
 			<span className={ cssModObj.togLabSpa }>{ /* What: Toggle Label Span Element. Why: The chevron and the kicker read together as one unit. How: This wraps both spans below. */ }
@@ -309,7 +310,7 @@ function CatTogCom ( { colValBoo, disValBoo, kicTexStr, onClick, ref, sumTexStr,
 
 
 
-type RdcProTyp = { addButRef? : React.Ref< HTMLButtonElement >, addLabStr : string, disValBoo? : boolean, onClick : () => void, touDisBoo? : boolean, tutProBoo : boolean }; // What: Row-Add-Component Props Type. Why: Each list's add row shows its own label, starts its own add, and gives way to a disabled tip while the tutorials run. How: This types RowAddCom's props.
+type RdcProTyp = { addButRef? : React.Ref< HTMLButtonElement >, addLabStr : string, disValBoo? : boolean, onAddRowFun : () => void, touDisBoo? : boolean, tutProBoo : boolean }; // What: Row-Add-Component Props Type. Why: Each list's add row shows its own label, starts its own add, and gives way to a disabled tip while the tutorials run. How: This types RowAddCom's props.
 
 // #region RowAddCom
 
@@ -324,31 +325,32 @@ type RdcProTyp = { addButRef? : React.Ref< HTMLButtonElement >, addLabStr : stri
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param props.addButRef - Add Button Reference: The caller's own ref,
- *                          attached to the real button so focus can return to
- *                          it.
- * @param props.addLabStr - Add Label String: The row's visible label, also
- *                          the action the disabled tip names.
- * @param props.disValBoo - Disabled Value Boolean: Whether the real button
- *                          is disabled, never when it's left out.
- * @param props.onClick   - On Click: Called when the real button is pressed.
- * @param props.touDisBoo - Tour Disabled Boolean: Whether the stand-in
- *                          carries the presence-only tour attribute, never
- *                          when it's left out.
- * @param props.tutProBoo - Tutorial Progress Boolean: Whether tutorials are
- *                          in progress, so the stand-in shows instead of
- *                          the real button.
+ * @param props.addButRef   - Add Button Reference: The caller's own ref,
+ *                            attached to the real button so focus can return
+ *                            to it.
+ * @param props.addLabStr   - Add Label String: The row's visible label, also
+ *                            the action the disabled tip names.
+ * @param props.disValBoo   - Disabled Value Boolean: Whether the real button
+ *                            is disabled, never when it's left out.
+ * @param props.onAddRowFun - On Add Row Function: Called when the real button
+ *                            is pressed.
+ * @param props.touDisBoo   - Tour Disabled Boolean: Whether the stand-in
+ *                            carries the presence-only tour attribute, never
+ *                            when it's left out.
+ * @param props.tutProBoo   - Tutorial Progress Boolean: Whether tutorials are
+ *                            in progress, so the stand-in shows instead of the
+ *                            real button.
  *
  * @returns The add row.
  *
  * @example
  * ```tsx
- * RowAddCom({ addLabStr, onClick, tutProBoo, ... }) // => <RowAddCom />
+ * RowAddCom({ addLabStr, onAddRowFun, tutProBoo, ... }) // => <RowAddCom />
  * ```
  *
 */
 
-function RowAddCom ( { addButRef, addLabStr, disValBoo, onClick, touDisBoo, tutProBoo } : RdcProTyp ) : React.JSX.Element {
+function RowAddCom ( { addButRef, addLabStr, disValBoo, onAddRowFun, touDisBoo, tutProBoo } : RdcProTyp ) : React.JSX.Element {
 
 
 	return (
@@ -392,8 +394,8 @@ function RowAddCom ( { addButRef, addLabStr, disValBoo, onClick, touDisBoo, tutP
 
 					disabled={ disValBoo }
 
-					onClick={ onClick }
-				>{ /* What: Row Add Button Element. Why: This is the real, clickable add entry point. How: This calls onClick when pressed and is disabled while disValBoo is true. Its data-element-name-hook is read by help mode and the test suites. */ }
+					onClick={ onAddRowFun }
+				>{ /* What: Row Add Button Element. Why: This is the real, clickable add entry point. How: This calls onAddRowFun when pressed and is disabled while disValBoo is true. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
 					<IcoSvgCom

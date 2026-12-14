@@ -261,7 +261,7 @@ function SetInfCom ( { labTexStr, subTexStr } : SicProTyp ) : React.JSX.Element 
 
 
 
-type LwcProTyp = { butCalRef : ( curRefEle : HTMLElement | null ) => void, className : string, 'data-element-name-hook' : string, labTexStr : string, onClick : () => void, subTexStr : string }; // What: Legal-Row-Component Props Type. Why: Each legal document row names its document and opens it. How: This types LegRowCom's props.
+type LwcProTyp = { butCalRef : ( curRefEle : HTMLElement | null ) => void, className : string, 'data-element-name-hook' : string, labTexStr : string, onOpeLegFun : () => void, subTexStr : string }; // What: Legal-Row-Component Props Type. Why: Each legal document row names its document and opens it. How: This types LegRowCom's props.
 
 // #region LegRowCom
 
@@ -284,8 +284,8 @@ type LwcProTyp = { butCalRef : ( curRefEle : HTMLElement | null ) => void, class
  *                                       identity hook, forwarded onto it.
  * @param props.labTexStr              - Label Text String: The document's
  *                                       name.
- * @param props.onClick                - On Click: Called when "View" is
- *                                       pressed.
+ * @param props.onOpeLegFun            - On Open Legal Function: Called when
+ *                                       "View" is pressed.
  * @param props.subTexStr              - Subtitle Text String: What the
  *                                       document covers.
  *
@@ -293,12 +293,12 @@ type LwcProTyp = { butCalRef : ( curRefEle : HTMLElement | null ) => void, class
  *
  * @example
  * ```tsx
- * LegRowCom({ className, labTexStr, onClick, ... }) // => <LegRowCom />
+ * LegRowCom({ className, labTexStr, onOpeLegFun, ... }) // => <LegRowCom />
  * ```
  *
 */
 
-function LegRowCom ( { butCalRef, className, 'data-element-name-hook' : hooNamStr, labTexStr, onClick, subTexStr } : LwcProTyp ) : React.JSX.Element {
+function LegRowCom ( { butCalRef, className, 'data-element-name-hook' : hooNamStr, labTexStr, onOpeLegFun, subTexStr } : LwcProTyp ) : React.JSX.Element {
 
 
 	return (
@@ -325,8 +325,8 @@ function LegRowCom ( { butCalRef, className, 'data-element-name-hook' : hooNamSt
 
 				type='button'
 
-				onClick={ onClick }
-			>View</button>{ /* What: Document Open Button Element. Why: This is the actual trigger that opens the document inside LegModCom. How: This calls onClick when pressed. */ }
+				onClick={ onOpeLegFun }
+			>View</button>{ /* What: Document Open Button Element. Why: This is the actual trigger that opens the document inside LegModCom. How: This calls onOpeLegFun when pressed. */ }
 
 
 		</div>
@@ -1952,7 +1952,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 								labTexStr='Privacy Policy'
 								subTexStr='How your data is collected, used, and stored.'
 
-								onClick={ () => setLegDocStr( 'privacy' ) }
+								onOpeLegFun={ () => setLegDocStr( 'privacy' ) }
 							/>{ /* What: Legal Row Component. Why: The Privacy Policy needs the tab's usual info-plus-action row, with a "View" button. How: This renders the name, its description, and a "View" button that sets legDocStr to 'privacy'. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
@@ -1966,7 +1966,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 								labTexStr='Terms of Service'
 								subTexStr='The rules for using Ease My Life, including paid features.'
 
-								onClick={ () => setLegDocStr( 'terms' ) }
+								onOpeLegFun={ () => setLegDocStr( 'terms' ) }
 							/>{ /* What: Legal Row Component. Why: The Terms of Service needs the tab's usual info-plus-action row, with a "View" button. How: This renders the name, its description, and a "View" button that sets legDocStr to 'terms'. Its data-element-name-hook is read by help mode. */ }
 
 
