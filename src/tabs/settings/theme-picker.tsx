@@ -51,14 +51,14 @@ const LIG_THE_ARR = [ 'ink', 'sage', 'sand' ];    // What: Light Theme Array. Wh
 
 
 
-type SwaRowTyp = { ariStr : string, flxStr : string, keyStr : 'accent' | 'bg' | 'text', titStr : string }; // What: Swatch-Row Type. Why: Each live swatch of the custom row needs its color key, its flex share, and its two labels. How: This types SWA_ROW_ARR's rows.
+type SwaRowTyp = { ariStr : string, fleStr : string, keyStr : 'accent' | 'bg' | 'text', titStr : string }; // What: Swatch Row Type. Why: Each live swatch of the custom row needs its color key, its flex share, and its two labels. How: This types SWA_ROW_ARR's rows.
 
 const SWA_ROW_ARR : SwaRowTyp[] = [ // What: Swatch Row Array. Why: The custom row draws its 3 live color inputs from one list, background first as the flexible segment, then a 34% accent segment and a 12% text segment. How: This is mapped in TheCusCom into one color input per row.
 
 
-	{ ariStr : 'Custom background color', flxStr : '1',       keyStr : 'bg',     titStr : 'Background' }, // What: Background Swatch Row. Why: This is the custom theme's own background color, the flexible first segment. How: This gives the input a flex of 1.
-	{ ariStr : 'Custom accent color',     flxStr : '0 0 34%', keyStr : 'accent', titStr : 'Accent'     }, // What: Accent Swatch Row. Why: This is the custom theme's own accent color, the 34% segment. How: This gives the input a fixed 34% share.
-	{ ariStr : 'Custom text color',       flxStr : '0 0 12%', keyStr : 'text',   titStr : 'Text'       }  // What: Text Swatch Row. Why: This is the custom theme's own text color, the 12% segment. How: This gives the input a fixed 12% share.
+	{ ariStr : 'Custom background color', fleStr : '1',       keyStr : 'bg',     titStr : 'Background' }, // What: Background Swatch Row. Why: This is the custom theme's own background color, the flexible first segment. How: This gives the input a flex of 1.
+	{ ariStr : 'Custom accent color',     fleStr : '0 0 34%', keyStr : 'accent', titStr : 'Accent'     }, // What: Accent Swatch Row. Why: This is the custom theme's own accent color, the 34% segment. How: This gives the input a fixed 34% share.
+	{ ariStr : 'Custom text color',       fleStr : '0 0 12%', keyStr : 'text',   titStr : 'Text'       }  // What: Text Swatch Row. Why: This is the custom theme's own text color, the 12% segment. How: This gives the input a fixed 12% share.
 
 
 ];
@@ -143,7 +143,7 @@ function TheCusCom ( { actStoObj, actTheBoo, cusColObj, cusKeyStr, darModBoo, th
 
 					className={ cssModObj.cusSwaInp }
 
-					style={{ flex : swaRowObj.flxStr }}
+					style={{ flex : swaRowObj.fleStr }}
 
 					type='color'
 					value={ draColObj[ swaRowObj.keyStr ] }
