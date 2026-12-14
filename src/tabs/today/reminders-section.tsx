@@ -629,7 +629,7 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 	// #region leaRmvFun
 
 	/**
-	 * leaRmvFun = Leave And Remove Function
+	 * leaRmvFun = Leaving Remove Function
 	 *
 	 * @summary
 	 * Takes a due reminder card out through a delete or a skip. It hands focus
@@ -640,8 +640,8 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 	 * @author z4nta0 <https://github.com/z4nta0>
 	 *
 	 * @param leaTasObj - Leaving Task Object: The reminder whose card leaves.
-	 * @param mesStr    - Message String: The confirmation announced to screen
-	 *                    readers.
+	 * @param annMesStr - Announcement Message String: The confirmation
+	 *                    announced to screen readers.
 	 * @param rmvActFun - Removal Action Function: The delete or skip, run once
 	 *                    the card has collapsed.
 	 *
@@ -654,12 +654,12 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 	 *
 	*/
 
-	const leaRmvFun = ( leaTasObj : TasRcdTyp, mesStr : string, rmvActFun : () => void ) => { // What: Leave And Remove Function. Why: See the doc comment just above. How: This calls leaCarFun and annStaFun, then runs rmvActFun at once under reduced motion, or stages it in rmvActRef and marks the card removing.
+	const leaRmvFun = ( leaTasObj : TasRcdTyp, annMesStr : string, rmvActFun : () => void ) => { // What: Leaving Remove Function. Why: See the doc comment just above. How: This calls leaCarFun and annStaFun, then runs rmvActFun at once under reduced motion, or stages it in rmvActRef and marks the card removing.
 
 
 		leaCarFun( leaTasObj ); // What: Focus Handoff Call. Why: The card leaves with its focused button. How: This hands focus to a neighboring card's check button or the add button.
 
-		annStaFun( mesStr ); // What: Removal Announce Call. Why: A screen-reader user needs to hear that the removal worked, since the card goes away. How: This announces mesStr.
+		annStaFun( annMesStr ); // What: Removal Announce Call. Why: A screen-reader user needs to hear that the removal worked, since the card goes away. How: This announces annMesStr.
 
 
 
