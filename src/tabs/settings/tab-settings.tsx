@@ -224,7 +224,7 @@ type SicProTyp = { labTexStr : string, subTexStr : string }; // What: Settings-I
  * @author z4nta0 <https://github.com/z4nta0>
  *
  * @param props.labTexStr - Label Text String: The row's name.
- * @param props.subTexStr - Sub Text String: The row's description.
+ * @param props.subTexStr - Subtitle Text String: The row's description.
  *
  * @returns The info block div holding the name and description spans.
  *
@@ -286,8 +286,8 @@ type LwcProTyp = { butRefFun : ( curRefEle : HTMLElement | null ) => void, class
  *                                       name.
  * @param props.onClick                - On Click: Called when "View" is
  *                                       pressed.
- * @param props.subTexStr              - Sub Text String: What the document
- *                                       covers.
+ * @param props.subTexStr              - Subtitle Text String: What the
+ *                                       document covers.
  *
  * @returns The legal document row.
  *
