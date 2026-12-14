@@ -9,9 +9,9 @@ import { conDelFun   } from '../support/app.ts';    // What: Confirm Delete Func
 import { crePicFun   } from '../support/app.ts';    // What: Create Picker Function. Why: The announced picker is made through the form. How: This fills it and creates the picker.
 import { expect      } from '@playwright/test';     // What: Expect. Why: Each check passes only when the result is announced and focus lands where it should. How: This asserts on what each check reads.
 import { HOL_NAM_STR } from '../support/app.ts';    // What: Holiday Name String. Why: Focus returns to the add form's name field. How: This selects it.
+import { odcCarFun   } from '../support/app.ts';    // What: Open-Data-Conditional Card Function. Why: Each check works inside the Conditionals card of the opened Data tab. How: This opens the Data tab and then the card.
 import { opeCarFun   } from '../support/app.ts';    // What: Open Card Function. Why: A closed Data card hides the rows each result needs. How: This opens the card's header when it reads closed.
 import { opeCasFun   } from '../support/app.ts';    // What: Open Card-Section Function. Why: A card and one of its sections open together. How: This opens the card, then the section.
-import { opeConFun   } from '../support/app.ts';    // What: Open Conditional Function. Why: Each check works inside the opened Conditionals card. How: This finds the card and opens it when it reads closed.
 import { opeDisFun   } from '../support/app.ts';    // What: Open Disclosure Function. Why: A closed Data section hides the rows each result needs. How: This presses the button when it reads closed.
 import { opeFixFun   } from '../support/app.ts';    // What: Open Fixture Function. Why: The Settings tab needs the app loaded with data. How: This loads the backup and opens the app.
 import { opeImpFun   } from '../support/states.ts'; // What: Open Import Function. Why: The import results need the confirm row open and settled. How: This exports the backup, chooses it on the import row, and waits for the confirm button to hold focus.
@@ -372,9 +372,7 @@ test( 'a saved Data tab reminder is announced through the shared live region', a
 test( 'a saved Data tab conditional is announced through the shared live region', async ( { page : curPagObj } ) => { // What: Conditional Saved Test. Why: "Save" closes the row with the focused button, so the result has to be announced. How: This opens the first conditional's row and presses its "Save", then checks the shared region.
 
 
-	await opeTabFun( curPagObj, 'data' ); // What: Data Tab Open Call. Why: The Conditionals section lives there. How: This loads the backup, opens the app, and switches to the Data tab.
-
-	const conSecLoc = await opeConFun( curPagObj ); // What: Conditional Section Locator. Why: Every step works inside the Conditionals card. How: This opens the Conditionals card and finds it.
+	const conSecLoc = await odcCarFun( curPagObj ); // What: Conditional Section Locator. Why: Every step works inside the Conditionals card. How: This opens the Data tab and the Conditionals card and finds it.
 
 
 
@@ -463,9 +461,7 @@ test( 'a deleted Data tab item is announced through the shared live region', asy
 test( 'a deleted Data tab conditional is announced through the shared live region', async ( { page : curPagObj } ) => { // What: Conditional Deleted Test. Why: A confirmed delete removes the row with the focused "Delete", so the result has to be announced. How: This opens the first conditional's row, confirms its delete from the keyboard, and checks the shared region holds the note.
 
 
-	await opeTabFun( curPagObj, 'data' ); // What: Data Tab Open Call. Why: The Conditionals section lives there. How: This loads the backup, opens the app, and switches to the Data tab.
-
-	const conSecLoc = await opeConFun( curPagObj ); // What: Conditional Section Locator. Why: Every step works inside the Conditionals card. How: This opens the Conditionals card and finds it.
+	const conSecLoc = await odcCarFun( curPagObj ); // What: Conditional Section Locator. Why: Every step works inside the Conditionals card. How: This opens the Data tab and the Conditionals card and finds it.
 
 
 

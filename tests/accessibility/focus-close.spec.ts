@@ -9,9 +9,9 @@ import { conDelFun   } from '../support/app.ts';    // What: Confirm Delete Func
 import { expect      } from '@playwright/test';     // What: Expect. Why: Each check passes only when focus lands on the control that takes over. How: This asserts on what each check reads.
 import { HOL_NAM_STR } from '../support/app.ts';    // What: Holiday Name String. Why: Focus returns to the add form's name field. How: This selects it.
 import { neiRemFun   } from '../support/app.ts';    // What: Neighbor Reminder Function. Why: A removed reminder's focus lands on a neighboring check button. How: This finds the removed card and its neighbor's label.
+import { odcCarFun   } from '../support/app.ts';    // What: Open-Data-Conditional Card Function. Why: Each check works inside the Conditionals card of the opened Data tab. How: This opens the Data tab and then the card.
 import { opeCarFun   } from '../support/app.ts';    // What: Open Card Function. Why: A closed Data card hides the controls each check needs. How: This opens the card's header when it reads closed.
 import { opeCasFun   } from '../support/app.ts';    // What: Open Card-Section Function. Why: A card and one of its sections open together. How: This opens the card, then the section.
-import { opeConFun   } from '../support/app.ts';    // What: Open Conditional Function. Why: Each check works inside the opened Conditionals card. How: This finds the card and opens it when it reads closed.
 import { opeFixFun   } from '../support/app.ts';    // What: Open Fixture Function. Why: Each tab needs the app loaded with data. How: This loads the backup and opens the app.
 import { opeImpFun   } from '../support/states.ts'; // What: Open Import Function. Why: The import checks need the confirm row open and settled. How: This exports the backup, chooses it on the import row, and waits for the confirm button to hold focus.
 import { opeResFun   } from '../support/states.ts'; // What: Open Reset Function. Why: The reset check needs the confirm pair open. How: This presses "Reset" and waits for the pair's "Cancel".
@@ -367,9 +367,7 @@ test( 'deleting a Data tab picker announces it and focuses the next card', async
 test( 'the odds stepper hands focus to its other button at a limit', async ( { page : curPagObj } ) => { // What: Odds Stepper Limit Test. Why: A press that reaches 90% disables the focused "Raise odds", and focus must not fall to the page. How: This raises a new conditional's odds to the ceiling from the keyboard and checks "Lower odds" holds focus.
 
 
-	await opeTabFun( curPagObj, 'data' ); // What: Data Tab Open Call. Why: Conditionals live there. How: This loads the backup, opens the app, and switches to the Data tab.
-
-	const conSecLoc = await opeConFun( curPagObj ); // What: Conditional Section Locator. Why: Conditionals have their own card. How: This opens the Conditionals card and finds it.
+	const conSecLoc = await odcCarFun( curPagObj ); // What: Conditional Section Locator. Why: Every step works inside the Conditionals card. How: This opens the Data tab and the Conditionals card and finds it.
 
 
 
@@ -487,9 +485,7 @@ test( 'a Data tab item editor delete confirm hands focus to "Cancel" and back to
 test( 'a Data tab conditional delete confirm hands focus to "Cancel" and back to "Delete"', async ( { page : curPagObj } ) => { // What: Conditional Delete Confirm Test. Why: The conditional editor's footer swaps its focused button for another, and focus must not fall to the page when the confirm opens or closes. How: This opens the confirm from "Delete" with the keyboard, checks "Cancel" holds focus, backs out, and checks "Delete" holds it again.
 
 
-	await opeTabFun( curPagObj, 'data' ); // What: Data Tab Open Call. Why: The Conditionals live there. How: This loads the backup, opens the app, and switches to the Data tab.
-
-	const conSecLoc = await opeConFun( curPagObj ); // What: Conditional Section Locator. Why: Every step works inside the Conditionals card. How: This opens the Conditionals card and finds it.
+	const conSecLoc = await odcCarFun( curPagObj ); // What: Conditional Section Locator. Why: Every step works inside the Conditionals card. How: This opens the Data tab and the Conditionals card and finds it.
 
 	await conSecLoc.locator( '[data-element-name-hook~="lisRowBut"]' ).first().click(); // What: Row Open Call. Why: The editor holds the footer. How: This opens the first conditional's row.
 
@@ -509,9 +505,7 @@ test( 'a Data tab conditional delete confirm hands focus to "Cancel" and back to
 test( 'deleting a Data tab conditional announces it and focuses the next row', async ( { page : curPagObj } ) => { // What: Conditional Delete Focus Test. Why: A confirmed delete removed the focused "Delete" with its row, and focus must not fall to the page. How: This confirms a delete on the first conditional and checks the announcement and that the next row's header button holds focus.
 
 
-	await opeTabFun( curPagObj, 'data' ); // What: Data Tab Open Call. Why: The Conditionals live there. How: This loads the backup, opens the app, and switches to the Data tab.
-
-	const conSecLoc = await opeConFun( curPagObj ); // What: Conditional Section Locator. Why: Every step works inside the Conditionals card. How: This opens the Conditionals card and finds it.
+	const conSecLoc = await odcCarFun( curPagObj ); // What: Conditional Section Locator. Why: Every step works inside the Conditionals card. How: This opens the Data tab and the Conditionals card and finds it.
 
 
 
