@@ -355,7 +355,7 @@ function enfWeeFun ( picCadObj : CadFieTyp | null | undefined ) : number[] {
  *
 */
 
-function tarDayFun ( picCadObj : CadFieTyp, yeaValNum : number, monOneNum : number, domFieStr : 'anchorDay' | 'anchorDom' ) : number { return picCadObj.dateMode === 'nthWeekday' ? nwmDayFun( yeaValNum, monOneNum, picCadObj.nthOrdinal ?? 1, picCadObj.nthWeekday ?? 0 ) : Math.min( picCadObj[ domFieStr ] ?? 1, dimCouFun( yeaValNum, monOneNum ) ); } // What: Target Day Function. Why: perStaFun needs this exact same dateMode branch for both monthly and yearly cadences. How: This resolves via nwmDayFun in nth-weekday mode, or picCadObj's own plain field (clamped to the real month length) otherwise.
+function tarDayFun ( picCadObj : CadFieTyp, yeaValNum : number, monOneNum : number, domFieStr : 'anchorDay' | 'anchorDom' ) : number { return picCadObj.dateMode === 'nthWeekday' ? nwmDayFun( yeaValNum, monOneNum, picCadObj.nthOrdinal ?? 1, picCadObj.nthWeekday ?? 0 ) : Math.min( picCadObj[ domFieStr ] ?? 1, dimCouFun( yeaValNum, monOneNum ) ); } // What: Target Day Body. Why: perStaFun needs this exact same dateMode branch for both monthly and yearly cadences. How: This resolves via nwmDayFun in nth-weekday mode, or picCadObj's own plain field (clamped to the real month length) otherwise.
 
 // #endregion tarDayFun
 
