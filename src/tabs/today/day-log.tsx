@@ -1391,7 +1391,7 @@ function ConSecCom ( { picGroArr, staAppObj } : CncProTyp ) : React.JSX.Element 
 					const genSnaObj = genConObj[ conRcdObj.id ];                                                    // What: Generation Snapshot Object. Why: The value cells below need this conditional's own at-generation snapshot, if any. How: This reads genConObj's own entry for conRcdObj's own ID.
 					const neuModBoo = neuModFun( conRcdObj.mode ); // What: Neutral Mode Boolean. Why: These 2 modes get a visually neutral pill instead of a tinted one. How: This asks neuModFun about conRcdObj's own mode.
 					const modLabStr = SED_NAM_OBJ.modLabFun( conRcdObj.mode ); // What: Mode Label String. Why: The row's own mode pill needs the final resolved label. How: This asks SED_NAM_OBJ.modLabFun for conRcdObj's own mode.
-					const attJsxArr = attNamArr.map( ( curNamStr, curIndNum ) => <React.Fragment key={ curNamStr }>{ curIndNum ? ', ' : '' }<b className={ cssModObj.affNamBol }>{ curNamStr }</b></React.Fragment> ); // What: Attached JSX Array. Why: Both branches of the affected-pickers strip below need this exact same comma-joined name list. How: This maps attNamArr into one comma-prefixed bold name per entry, computed once for reuse.
+					const attEleArr = attNamArr.map( ( curNamStr, curIndNum ) => <React.Fragment key={ curNamStr }>{ curIndNum ? ', ' : '' }<b className={ cssModObj.affNamBol }>{ curNamStr }</b></React.Fragment> ); // What: Attached Element Array. Why: Both branches of the affected-pickers strip below need this exact same comma-joined name list. How: This maps attNamArr into one comma-prefixed bold name per entry, computed once for reuse.
 
 
 
@@ -1469,7 +1469,7 @@ function ConSecCom ( { picGroArr, staAppObj } : CncProTyp ) : React.JSX.Element 
 
 
 
-							<div className={ cssModObj.conAffDiv }>{ /* What: Conditional Affected Div Element. Why: This strip names which pickers this conditional actually governs. How: This renders a branch glyph plus attJsxArr, worded differently depending on trgFlaBoo. */ }
+							<div className={ cssModObj.conAffDiv }>{ /* What: Conditional Affected Div Element. Why: This strip names which pickers this conditional actually governs. How: This renders a branch glyph plus attEleArr, worded differently depending on trgFlaBoo. */ }
 
 
 								<IcoSetCom
@@ -1481,8 +1481,8 @@ function ConSecCom ( { picGroArr, staAppObj } : CncProTyp ) : React.JSX.Element 
 
 
 								{ trgFlaBoo // What: Triggered Wording Check. Why: A triggered conditional rests its attached pickers, a not-triggered one lets them run normally. How: This renders one of 2 differently-worded spans depending on trgFlaBoo.
-									? <span>Rested: { attJsxArr }</span>                  // What: Rested Span Element. Why: A triggered conditional rested these pickers. How: This lists them after the word "Rested".
-									: <span>Attached: { attJsxArr } (ran normally)</span> // What: Attached Span Element. Why: A quiet conditional left these pickers running. How: This lists them with a ran-normally note.
+									? <span>Rested: { attEleArr }</span>                  // What: Rested Span Element. Why: A triggered conditional rested these pickers. How: This lists them after the word "Rested".
+									: <span>Attached: { attEleArr } (ran normally)</span> // What: Attached Span Element. Why: A quiet conditional left these pickers running. How: This lists them with a ran-normally note.
 								}
 
 
