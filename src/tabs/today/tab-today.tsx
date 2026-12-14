@@ -2043,10 +2043,10 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 		onScrStiFun(); // What: Initial Scroll Call. Why: The correct group must be highlighted immediately on mount/dependency change, without waiting for a scroll event. How: This invokes onScrStiFun once, synchronously.
 
 
-		const conScrEle = maiScrRef.current?.closest( '[data-element-name-hook~="appConMai"]' ) || window; // What: Container Scroll Element. Why: The scroll listener should attach to the real scroll container when one exists, falling back to the window. How: This walks up from maiScrRef.current, or defaults to window.
+		const conScrObj = maiScrRef.current?.closest( '[data-element-name-hook~="appConMai"]' ) || window; // What: Container Scroll Object. Why: The scroll listener should attach to the real scroll container when one exists, falling back to the window. How: This walks up from maiScrRef.current, or defaults to window.
 
 
-		conScrEle.addEventListener( 'scroll', onScrStiFun, { passive : true } ); // What: Container Scroll Subscribe. Why: This is the primary trigger for re-evaluating the active group. How: This registers onScrStiFun as a passive scroll listener on conScrEle.
+		conScrObj.addEventListener( 'scroll', onScrStiFun, { passive : true } ); // What: Container Scroll Subscribe. Why: This is the primary trigger for re-evaluating the active group. How: This registers onScrStiFun as a passive scroll listener on conScrObj.
 		window.addEventListener( 'scroll', onScrStiFun, { passive : true } );    // What: Window Scroll Subscribe. Why: A window-level scroll listener is still needed as a fallback/supplement, matching the original dual-listener behavior. How: This registers onScrStiFun as a passive scroll listener on window too.
 
 
@@ -2054,7 +2054,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 		return () => { // What: Effect Cleanup Return. Why: Neither listener may outlive this effect run. How: This removes both.
 
 
-			conScrEle.removeEventListener( 'scroll', onScrStiFun ); // What: Container Listener Remove. Why: The scroll container's listener must not outlive this effect run. How: This removes onScrStiFun from conScrEle.
+			conScrObj.removeEventListener( 'scroll', onScrStiFun ); // What: Container Listener Remove. Why: The scroll container's listener must not outlive this effect run. How: This removes onScrStiFun from conScrObj.
 			window.removeEventListener( 'scroll', onScrStiFun );    // What: Window Listener Remove. Why: The window listener must not outlive this effect run either. How: This removes onScrStiFun from window.
 
 
