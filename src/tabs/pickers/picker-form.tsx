@@ -156,9 +156,9 @@ function TogRowCom ( { className, 'data-element-name-hook' : hooNamStr, disHelEl
 			<TogSwiCom
 				butIdeStr={ ideValStr }
 
+				butTypStr='button'
 				claModObj={ cssModObj }
-				rolStr='switch'
-				typStr='button'
+				swiRolStr='switch'
 
 				ariCheBoo={ value }
 				ariLabStr={ labTexStr }
@@ -1362,9 +1362,9 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 
 								<TogSwiCom
+									butTypStr='button'
 									claModObj={ cssModObj }
-									rolStr='switch'
-									typStr='button'
+									swiRolStr='switch'
 
 									ariCheBoo={ conAttBoo }
 									ariLabStr='Attach a conditional'

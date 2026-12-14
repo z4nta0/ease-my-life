@@ -825,9 +825,9 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 						</div>
 
 						<TogSwiCom
+							butTypStr='button'
 							claModObj={ cssModObj }
-							rolStr='switch'
-							typStr='button'
+							swiRolStr='switch'
 
 							ariCheBoo={ isaActBoo }
 							ariLabStr='Active'

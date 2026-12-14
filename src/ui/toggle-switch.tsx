@@ -24,7 +24,7 @@
 
 // #region Components
 
-type TicProTyp = { ariActBoo? : boolean, ariCheBoo? : boolean, ariLabStr : string, butIdeStr? : string, claModObj : Record< string, string >, onTogFun : () => void, rolStr? : 'switch', typStr? : 'button' }; // What: Toggle-Switch-Component Props Type. Why: Each switch names its own state announcement, label, and handler. How: This types TogSwiCom's props, with the ID, checked state, pressed state, role, and type optional.
+type TicProTyp = { ariActBoo? : boolean, ariCheBoo? : boolean, ariLabStr : string, butIdeStr? : string, butTypStr? : 'button', claModObj : Record< string, string >, onTogFun : () => void, swiRolStr? : 'switch' }; // What: Toggle-Switch-Component Props Type. Why: Each switch names its own state announcement, label, and handler. How: This types TogSwiCom's props, with the ID, checked state, pressed state, role, and type optional.
 
 // #region TogSwiCom
 
@@ -46,14 +46,14 @@ type TicProTyp = { ariActBoo? : boolean, ariCheBoo? : boolean, ariLabStr : strin
  * @param props.ariLabStr - ARIA Label String: The switch's accessible name.
  * @param props.butIdeStr - Button Identifier String: The button's ID, omitted
  *                          when nothing refers to it.
+ * @param props.butTypStr - Button Type String: The button's type, omitted when
+ *                          the switch sits outside a form.
  * @param props.claModObj - Class Module Object: The caller's own module
  *                          classes, which style the switch.
  * @param props.onTogFun  - On Toggle Function: Called when the switch is
  *                          pressed.
- * @param props.rolStr    - Role String: The switch's role, omitted for a
- *                          plain button.
- * @param props.typStr    - Type String: The button's type, omitted when the
- *                          switch sits outside a form.
+ * @param props.swiRolStr - Switch Role String: The switch's role, omitted for
+ *                          a plain button.
  *
  * @returns The toggle switch.
  *
@@ -64,7 +64,7 @@ type TicProTyp = { ariActBoo? : boolean, ariCheBoo? : boolean, ariLabStr : strin
  *
 */
 
-function TogSwiCom ( { ariActBoo, ariCheBoo, ariLabStr, butIdeStr, claModObj, onTogFun, rolStr, typStr } : TicProTyp ) : React.JSX.Element {
+function TogSwiCom ( { ariActBoo, ariCheBoo, ariLabStr, butIdeStr, butTypStr, claModObj, onTogFun, swiRolStr } : TicProTyp ) : React.JSX.Element {
 
 
 	return (
@@ -77,12 +77,12 @@ function TogSwiCom ( { ariActBoo, ariCheBoo, ariLabStr, butIdeStr, claModObj, on
 
 			data-element-name-hook='togSwiBut'
 
-			type={ typStr }
+			type={ butTypStr }
 
 			aria-checked={ ariCheBoo }
 			aria-label={ ariLabStr }
 			aria-pressed={ ariActBoo }
-			role={ rolStr }
+			role={ swiRolStr }
 
 			onClick={ onTogFun }
 		>{ /* What: Toggle Switch Button Element. Why: This is the actual on and off control. How: This calls onTogFun and announces its state through whichever of aria-checked and aria-pressed the caller passed, which its own styling also keys off. Its data-element-name-hook is read by help mode and the test suites. */ }

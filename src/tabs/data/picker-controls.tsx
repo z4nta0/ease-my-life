@@ -226,7 +226,7 @@ function SetLinCom ( { ariActBoo, ariCheBoo, ariLabStr, fadBoo, namStr, onTogFun
 
 			<TogSwiCom
 				claModObj={ cssModObj }
-				rolStr={ rolStr }
+				swiRolStr={ rolStr }
 
 				ariActBoo={ ariActBoo }
 				ariCheBoo={ ariCheBoo }
