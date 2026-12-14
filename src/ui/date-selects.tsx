@@ -95,7 +95,7 @@ function OptSelCom ( { ariLabStr, children, className, desIdeStr, onChange, valu
 
 
 
-type DecProTyp = { ariLabStr : string, className : string, dayCouNum : number, desIdeStr? : string, onChange : ( dayValNum : number ) => void, ordLabBoo : boolean, value : number }; // What: Day-Of-Month-Select-Component Props Type. Why: Each day select names its own role, carries its editor's class, sets its month length and label style, and hands back the chosen day. How: This types DomSelCom's props.
+type DscProTyp = { ariLabStr : string, className : string, dayCouNum : number, desIdeStr? : string, onChange : ( dayValNum : number ) => void, ordLabBoo : boolean, value : number }; // What: Day-Of-Month-Select-Component Props Type. Why: Each day select names its own role, carries its editor's class, sets its month length and label style, and hands back the chosen day. How: This types DomSelCom's props.
 
 // #region DomSelCom
 
@@ -129,7 +129,7 @@ type DecProTyp = { ariLabStr : string, className : string, dayCouNum : number, d
  *
 */
 
-function DomSelCom ( { ariLabStr, className, dayCouNum, desIdeStr, onChange, ordLabBoo, value } : DecProTyp ) : React.JSX.Element {
+function DomSelCom ( { ariLabStr, className, dayCouNum, desIdeStr, onChange, ordLabBoo, value } : DscProTyp ) : React.JSX.Element {
 
 
 	return (
@@ -172,7 +172,7 @@ function DomSelCom ( { ariLabStr, className, dayCouNum, desIdeStr, onChange, ord
 
 
 
-type DsdProTyp = { ariLabStr : string, className : string, desIdeStr? : string, onChange : ( dowValNum : number ) => void, value : number }; // What: Day-Of-Week-Select-Component Props Type. Why: Each weekday select names its own role, carries its editor's class, and hands back the chosen weekday. How: This types DowSelCom's props.
+type DwcProTyp = { ariLabStr : string, className : string, desIdeStr? : string, onChange : ( dowValNum : number ) => void, value : number }; // What: Day-Of-Week-Select-Component Props Type. Why: Each weekday select names its own role, carries its editor's class, and hands back the chosen weekday. How: This types DowSelCom's props.
 
 // #region DowSelCom
 
@@ -201,7 +201,7 @@ type DsdProTyp = { ariLabStr : string, className : string, desIdeStr? : string, 
  *
 */
 
-function DowSelCom ( { ariLabStr, className, desIdeStr, onChange, value } : DsdProTyp ) : React.JSX.Element {
+function DowSelCom ( { ariLabStr, className, desIdeStr, onChange, value } : DwcProTyp ) : React.JSX.Element {
 
 
 	return (
@@ -244,7 +244,7 @@ function DowSelCom ( { ariLabStr, className, desIdeStr, onChange, value } : DsdP
 
 
 
-type MsdProTyp = { ariLabStr : string, className : string, desIdeStr? : string, monNamArr : readonly string[], onChange : ( monValNum : number ) => void, value : number }; // What: Month-Select-Component Props Type. Why: The month select shows the editor's month in its own wording and hands back the one chosen. How: This types MonSelCom's props.
+type MscProTyp = { ariLabStr : string, className : string, desIdeStr? : string, monNamArr : readonly string[], onChange : ( monValNum : number ) => void, value : number }; // What: Month-Select-Component Props Type. Why: The month select shows the editor's month in its own wording and hands back the one chosen. How: This types MonSelCom's props.
 
 // #region MonSelCom
 
@@ -276,7 +276,7 @@ type MsdProTyp = { ariLabStr : string, className : string, desIdeStr? : string, 
  *
 */
 
-function MonSelCom ( { ariLabStr, className, desIdeStr, monNamArr, onChange, value } : MsdProTyp ) : React.JSX.Element {
+function MonSelCom ( { ariLabStr, className, desIdeStr, monNamArr, onChange, value } : MscProTyp ) : React.JSX.Element {
 
 
 	return (
@@ -319,7 +319,7 @@ function MonSelCom ( { ariLabStr, className, desIdeStr, monNamArr, onChange, val
 
 
 
-type NsdProTyp = { className : string, desIdeStr? : string, dowValNum : number, onPatChaFun : ( patValObj : { nthOrdinal? : number, nthWeekday? : number } ) => void, ordValNum : number }; // What: Nth-Select-Component Props Type. Why: The pair shows the rule's occurrence and weekday, carries its editor's class, and hands back each change as a patch. How: This types NthSelCom's props.
+type NecProTyp = { className : string, desIdeStr? : string, dowValNum : number, onPatChaFun : ( patValObj : { nthOrdinal? : number, nthWeekday? : number } ) => void, ordValNum : number }; // What: Nth-Select-Component Props Type. Why: The pair shows the rule's occurrence and weekday, carries its editor's class, and hands back each change as a patch. How: This types NthSelCom's props.
 
 // #region NthSelCom
 
@@ -352,7 +352,7 @@ type NsdProTyp = { className : string, desIdeStr? : string, dowValNum : number, 
  *
 */
 
-function NthSelCom ( { className, desIdeStr, dowValNum, onPatChaFun, ordValNum } : NsdProTyp ) : React.JSX.Element {
+function NthSelCom ( { className, desIdeStr, dowValNum, onPatChaFun, ordValNum } : NecProTyp ) : React.JSX.Element {
 
 
 	return (

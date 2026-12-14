@@ -264,7 +264,7 @@ function reaPhrFun ( visResObj : TodVisTyp ) : string {
 
 // #region Components
 
-type AdcProTyp = { ancHinEle : React.ReactNode, opeBoo : boolean }; // What: Anchor-Fade-Component Props Type. Why: The counted-from hint is shown or collapsed by whether its interval is above 1. How: This types AncFadCom's props.
+type AacProTyp = { ancHinEle : React.ReactNode, opeBoo : boolean }; // What: Anchor-Fade-Component Props Type. Why: The counted-from hint is shown or collapsed by whether its interval is above 1. How: This types AncFadCom's props.
 
 // #region AncFadCom
 
@@ -291,7 +291,7 @@ type AdcProTyp = { ancHinEle : React.ReactNode, opeBoo : boolean }; // What: Anc
  *
 */
 
-function AncFadCom ( { ancHinEle, opeBoo } : AdcProTyp ) : React.JSX.Element {
+function AncFadCom ( { ancHinEle, opeBoo } : AacProTyp ) : React.JSX.Element {
 
 
 	return (
