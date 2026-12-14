@@ -418,18 +418,18 @@ const meaLayFun = async ( curPagObj : Page ) : Promise< string[] > => curPagObj.
 
 
 
-const nooPreFun = async () => {}; // What: No-Op Prepare Function. Why: Most states need no setup beyond the tab. How: This does nothing.
+const nooPrpFun = async () => {}; // What: No-Op Prepare Function. Why: Most states need no setup beyond the tab. How: This does nothing.
 
 
-type PagStaTyp = { namStr : string, preFun : ( curPagObj : Page ) => Promise< void >, tabStr : string }; // What: Page State Type. Why: Each measured state is a tab plus a setup step, a no-op for most. How: This holds its name, tab, and setup.
+type PagStaTyp = { namStr : string, prpFun : ( curPagObj : Page ) => Promise< void >, tabStr : string }; // What: Page State Type. Why: Each measured state is a tab plus a setup step, a no-op for most. How: This holds its name, tab, and setup.
 
 const PAG_STA_ARR : PagStaTyp[] = [ // What: Page State Array. Why: Four tabs as they open, and the expanded states most likely to crowd, are measured. How: Each row is one state.
 
 
-	{ namStr : 'today',        preFun : nooPreFun, tabStr : 'today' },    // What: Today State. Why: The daily list is the main screen. How: This measures Today as it opens.
-	{ namStr : 'pickers',      preFun : nooPreFun, tabStr : 'picker' },   // What: Pickers State. Why: The picker view packs controls and a pool. How: This measures Pickers as it opens.
-	{ namStr : 'stats',        preFun : nooPreFun, tabStr : 'stats' },    // What: Stats State. Why: Stats holds wide cards and a heatmap. How: This measures Stats as it opens.
-	{ namStr : 'settings',     preFun : nooPreFun, tabStr : 'settings' }, // What: Settings State. Why: Settings holds the option rows. How: This measures Settings as it opens.
+	{ namStr : 'today',        prpFun : nooPrpFun, tabStr : 'today' },    // What: Today State. Why: The daily list is the main screen. How: This measures Today as it opens.
+	{ namStr : 'pickers',      prpFun : nooPrpFun, tabStr : 'picker' },   // What: Pickers State. Why: The picker view packs controls and a pool. How: This measures Pickers as it opens.
+	{ namStr : 'stats',        prpFun : nooPrpFun, tabStr : 'stats' },    // What: Stats State. Why: Stats holds wide cards and a heatmap. How: This measures Stats as it opens.
+	{ namStr : 'settings',     prpFun : nooPrpFun, tabStr : 'settings' }, // What: Settings State. Why: Settings holds the option rows. How: This measures Settings as it opens.
 
 	{ // What: Today Editor State. Why: The inline item editor crowds a card. How: This opens the first card's editor.
 
@@ -437,7 +437,7 @@ const PAG_STA_ARR : PagStaTyp[] = [ // What: Page State Array. Why: Four tabs as
 		namStr : 'today-editor',
 		tabStr : 'today',
 
-		preFun : async ( curPagObj ) => { await curPagObj.locator( '[data-element-name-hook~="todCarArt"] [aria-label="Edit"]' ).first().click(); } // What: Editor Open Function. Why: The state needs the first card's editor open. How: This clicks the "Edit" button of the first card.
+		prpFun : async ( curPagObj ) => { await curPagObj.locator( '[data-element-name-hook~="todCarArt"] [aria-label="Edit"]' ).first().click(); } // What: Editor Open Function. Why: The state needs the first card's editor open. How: This clicks the "Edit" button of the first card.
 
 
 	},
@@ -448,7 +448,7 @@ const PAG_STA_ARR : PagStaTyp[] = [ // What: Page State Array. Why: Four tabs as
 		namStr : 'data-expanded',
 		tabStr : 'data',
 
-		preFun : async ( curPagObj ) => { // What: Data Expanded Setup Function. Why: The open picker card needs its controls and items showing. How: This opens the first card and then every closed section toggle in it.
+		prpFun : async ( curPagObj ) => { // What: Data Expanded Setup Function. Why: The open picker card needs its controls and items showing. How: This opens the first card and then every closed section toggle in it.
 
 
 			const carSecLoc = picCarFun( curPagObj ); // What: Card Section Locator. Why: The first picker card is opened. How: This finds it.
@@ -492,7 +492,7 @@ for ( const vieWidNum of VIE_WID_ARR ) for ( const pagStaObj of PAG_STA_ARR ) te
 
 
 
-	await pagStaObj.preFun( curPagObj ); // What: State Setup Call. Why: Some states open editors or sections first. How: This runs the state's setup.
+	await pagStaObj.prpFun( curPagObj ); // What: State Setup Call. Why: Some states open editors or sections first. How: This runs the state's setup.
 
 	await curPagObj.waitForTimeout( 500 ); // What: Settle Wait. Why: Layout can shift for a moment after opening things. How: This waits half a second.
 
