@@ -433,7 +433,7 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 
 
 
-	const choPreFun = ( runFun : () => void ) => ( cliEveObj : React.MouseEvent< HTMLButtonElement > ) => { // What: Choice Press Function. Why: A first-sync choice removes its own row, so a press that held focus must record where focus can land. How: This records the nearest usable control outside the row when the pressed button held focus, then runs the choice.
+	const choCliFun = ( runFun : () => void ) => ( cliEveObj : React.MouseEvent< HTMLButtonElement > ) => { // What: Choice Click Function. Why: A first-sync choice removes its own row, so a press that held focus must record where focus can land. How: This records the nearest usable control outside the row when the pressed button held focus, then runs the choice.
 
 
 		const rowEleObj = cliEveObj.currentTarget.parentElement; // What: Row Element Object. Why: The nearest control must lie outside the row, which unmounts. How: This reads the div holding both choices.
@@ -806,7 +806,7 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 										kinValStr='primary'
 										sizValStr='sm'
 
-										onClick={ choPreFun( accSynObj.choAccFun ) }
+										onClick={ choCliFun( accSynObj.choAccFun ) }
 									>Keep the account’s data</ButBasCom>{ /* What: Button Base Component. Why: This is one of the two first-sync choices, and the one set as the primary button. How: This runs the first sync keeping the account's data. Its data-element-name-hook is read by the test suites. */ }
 
 
@@ -817,7 +817,7 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 										kinValStr='secondary'
 										sizValStr='sm'
 
-										onClick={ choPreFun( accSynObj.choDevFun ) }
+										onClick={ choCliFun( accSynObj.choDevFun ) }
 									>Keep this device’s data</ButBasCom>{ /* What: Button Base Component. Why: This device's data may be the newer one. How: This runs the first sync keeping it. */ }
 
 

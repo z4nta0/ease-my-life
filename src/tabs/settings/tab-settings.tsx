@@ -1017,17 +1017,17 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 	// #region Vanishing Button Focus
 
 	const notNamRef = React.useRef< HTMLSpanElement | null >( null ); // What: Notify Name Reference. Why: A granted or blocked permission removes the "Enable" button, so focus needs the row's own label to land on. How: This is attached to the notify-me row's name span.
-	const preKeyRef = React.useRef< string | null >( null );          // What: Pressed Key Reference. Why: Only a button the person pressed should hand focus on when it goes, never one removed by the browser's own state changing. How: This holds 'ena', 'ins', or 'pro' from the press until its button goes, and DatConCom reads and clears it for the last two.
+	const cliKeyRef = React.useRef< string | null >( null );          // What: Clicked Key Reference. Why: Only a button the person pressed should hand focus on when it goes, never one removed by the browser's own state changing. How: This holds 'ena', 'ins', or 'pro' from the press until its button goes, and DatConCom reads and clears it for the last two.
 
 
 	React.useEffect( () => { // What: Enable Focus Effect. Why: Once permission is granted or blocked the focused "Enable" button is gone and focus falls to the page. How: This moves focus to the notify-me row's label when the press was on "Enable" and focus has fallen.
 
 
-		if ( preKeyRef.current !== 'ena' || notPerStr === 'default' ) return; // What: Not Pressed Guard. Why: Only the press on "Enable" and a decided permission matter here. How: This skips the effect until both hold.
+		if ( cliKeyRef.current !== 'ena' || notPerStr === 'default' ) return; // What: Not Pressed Guard. Why: Only the press on "Enable" and a decided permission matter here. How: This skips the effect until both hold.
 
 
 
-		preKeyRef.current = null; // What: Press Clear. Why: The handoff happens once per press. How: This resets preKeyRef.
+		cliKeyRef.current = null; // What: Press Clear. Why: The handoff happens once per press. How: This resets cliKeyRef.
 
 
 		if ( document.activeElement && document.activeElement !== document.body ) return; // What: Focus Held Guard. Why: Focus that is already somewhere on the page must stay there. How: This skips the move unless focus has fallen to the page.
@@ -1640,7 +1640,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 											kinValStr='secondary'
 											sizValStr='sm'
 
-											onClick={ () => { preKeyRef.current = 'ena'; enaNotFun(); } } // What: Enable Click Handler. Why: A grant or a block removes this button, so the focus effect below needs to know it was the one pressed. How: This marks the press in preKeyRef, then requests the permission.
+											onClick={ () => { cliKeyRef.current = 'ena'; enaNotFun(); } } // What: Enable Click Handler. Why: A grant or a block removes this button, so the focus effect below needs to know it was the one pressed. How: This marks the press in cliKeyRef, then requests the permission.
 										>Enable</ButBasCom> // What: Button Base Component. Why: This is the actual explicit request for notification permission. How: This calls enaNotFun when clicked.
 
 
@@ -1739,11 +1739,11 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 						<DatConCom
 							accSynObj={ accSynObj }
 							actStoObj={ actStoObj }
-							preKeyRef={ preKeyRef }
+							cliKeyRef={ cliKeyRef }
 							staAppObj={ staAppObj }
 
 							onNavHomFun={ onNavHomFun }
-						/>{ /* What: Data Control Component. Why: The storage, install, export, import, and reset rows hold their own state and focus handoffs, so they live in their own component. How: This renders them in one card, driven by the same shared state, actions, and account this whole tab receives, and shares preKeyRef so one press record serves every button that vanishes. */ }
+						/>{ /* What: Data Control Component. Why: The storage, install, export, import, and reset rows hold their own state and focus handoffs, so they live in their own component. How: This renders them in one card, driven by the same shared state, actions, and account this whole tab receives, and shares cliKeyRef so one press record serves every button that vanishes. */ }
 
 
 					</section>

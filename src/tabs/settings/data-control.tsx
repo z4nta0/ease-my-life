@@ -235,7 +235,7 @@ function InsRowCom ( { labTexStr, steTexEle, warTexEle } : IocProTyp ) : React.J
 
 
 
-type DccProTyp = { accSynObj : AccSynTyp, actStoObj : ActStoTyp, onNavHomFun? : () => void, preKeyRef : React.RefObject< string | null >, staAppObj : StaAppTyp }; // What: Data-Control-Component Props Type. Why: The card reads the app state, changes it through the store's actions, signs out of an account on a reset, and shares the tab's press record. How: This types DatConCom's props.
+type DccProTyp = { accSynObj : AccSynTyp, actStoObj : ActStoTyp, cliKeyRef : React.RefObject< string | null >, onNavHomFun? : () => void, staAppObj : StaAppTyp }; // What: Data-Control-Component Props Type. Why: The card reads the app state, changes it through the store's actions, signs out of an account on a reset, and shares the tab's press record. How: This types DatConCom's props.
 type StaMesTyp = { okaBoo : boolean, texStr : string };                                                                                                            // What: Status Message Type. Why: The install, protect, and import actions each report a short success or failure line. How: This holds whether it worked and the text to show.
 
 // #region DatConCom
@@ -255,9 +255,9 @@ type StaMesTyp = { okaBoo : boolean, texStr : string };                         
  *
  * @param props.accSynObj   - Account Sync Object: {@link useSynRunFun}
  * @param props.actStoObj   - Action Store Object: {@link useAppStaFun}
+ * @param props.cliKeyRef   - Clicked Key Reference: {@link cliKeyRef}
  * @param props.onNavHomFun - On Navigate Home Function: Navigates back to the
  *                            Today tab before a reset wipes the app.
- * @param props.preKeyRef   - Pressed Key Reference: {@link preKeyRef}
  * @param props.staAppObj   - State App Object: {@link useAppStaFun}
  *
  * @returns The card holding the storage, export, import, and reset rows.
@@ -269,7 +269,7 @@ type StaMesTyp = { okaBoo : boolean, texStr : string };                         
  *
 */
 
-function DatConCom ( { accSynObj, actStoObj, onNavHomFun, preKeyRef, staAppObj } : DccProTyp ) : React.JSX.Element {
+function DatConCom ( { accSynObj, actStoObj, cliKeyRef, onNavHomFun, staAppObj } : DccProTyp ) : React.JSX.Element {
 
 
 	// #region Storage Status
@@ -399,14 +399,14 @@ function DatConCom ( { accSynObj, actStoObj, onNavHomFun, preKeyRef, staAppObj }
 	React.useEffect( () => { // What: Storage Button Focus Effect. Why: Once an install or persistence request finishes, its focused button is gone and focus falls to the page. How: This moves focus to the row's other button, else its label, when the press was on one of the two and focus has fallen.
 
 
-		const goneBoo = preKeyRef.current === 'ins' ? !canInsBoo : preKeyRef.current === 'pro' ? !!( stoStaObj && stoStaObj.perBoo ) : false; // What: Pressed Button Gone Boolean. Why: Only a button that really left the page needs its focus handed on. How: This checks the pressed button's own showing condition no longer holds.
+		const goneBoo = cliKeyRef.current === 'ins' ? !canInsBoo : cliKeyRef.current === 'pro' ? !!( stoStaObj && stoStaObj.perBoo ) : false; // What: Pressed Button Gone Boolean. Why: Only a button that really left the page needs its focus handed on. How: This checks the pressed button's own showing condition no longer holds.
 
 
 		if ( !goneBoo ) return; // What: Still Showing Guard. Why: A button that stayed keeps its own focus. How: This skips the effect while the pressed button still shows.
 
 
 
-		preKeyRef.current = null; // What: Press Clear. Why: The handoff happens once per press. How: This resets preKeyRef.
+		cliKeyRef.current = null; // What: Press Clear. Why: The handoff happens once per press. How: This resets cliKeyRef.
 
 
 		if ( document.activeElement && document.activeElement !== document.body ) return; // What: Focus Held Guard. Why: Focus that is already somewhere on the page must stay there. How: This skips the move unless focus has fallen to the page.
@@ -416,7 +416,7 @@ function DatConCom ( { accSynObj, actStoObj, onNavHomFun, preKeyRef, staAppObj }
 		firTarFun( () => document.querySelector< HTMLElement >( '[data-element-name-hook~="proDatBut"]' ), () => document.querySelector< HTMLElement >( '[data-element-name-hook~="insAppBut"]' ), () => stoNamRef.current )()?.focus( { preventScroll : true } ); // What: Row Focus Call. Why: Focus should stay in the row, on its other button when one is left. How: This focuses the "Protect Data" button, else the "Install app" button, else the row's name span.
 
 
-	}, [ canInsBoo, preKeyRef, stoStaObj ] ); // What: Effect Dependency Array. Why: This effect only needs to run when a button's showing condition changes. How: canInsBoo and stoStaObj are the values the guards above read, and preKeyRef is the press record, a stable reference that never re-runs it.
+	}, [ canInsBoo, cliKeyRef, stoStaObj ] ); // What: Effect Dependency Array. Why: This effect only needs to run when a button's showing condition changes. How: canInsBoo and stoStaObj are the values the guards above read, and cliKeyRef is the press record, a stable reference that never re-runs it.
 
 	// #endregion Vanishing Button Focus
 
@@ -517,7 +517,7 @@ function DatConCom ( { accSynObj, actStoObj, onNavHomFun, preKeyRef, staAppObj }
 
 		// #region Account Wipe
 
-		const preEleObj = document.activeElement instanceof HTMLElement ? document.activeElement : null; // What: Pressed Element Object. Why: A failed reset must give focus back to the button that was pressed. How: This reads the focused element, which is the pressed button.
+		const cliButEle = document.activeElement instanceof HTMLElement ? document.activeElement : null; // What: Clicked Button Element. Why: A failed reset must give focus back to the button that was pressed. How: This reads the focused element, which is the pressed button.
 
 
 		setResBusBoo( true ); // What: Busy Mark. Why: The buttons wait while the account part runs. How: This disables them.
@@ -534,7 +534,7 @@ function DatConCom ( { accSynObj, actStoObj, onNavHomFun, preKeyRef, staAppObj }
 
 
 
-		if ( !accOkaBoo ) { reqFocFun( () => preEleObj ); return; } // What: Failed Reset Guard. Why: Nothing was reset, and the Account section explains why, and the re-enabled buttons should have focus back. How: This asks for focus on the pressed button once it is enabled, then stops here.
+		if ( !accOkaBoo ) { reqFocFun( () => cliButEle ); return; } // What: Failed Reset Guard. Why: Nothing was reset, and the Account section explains why, and the re-enabled buttons should have focus back. How: This asks for focus on the pressed button once it is enabled, then stops here.
 
 
 
@@ -955,7 +955,7 @@ function DatConCom ( { accSynObj, actStoObj, onNavHomFun, preKeyRef, staAppObj }
 							kinValStr='primary'
 							sizValStr='sm'
 
-							onClick={ () => { preKeyRef.current = 'ins'; void onInsAppFun(); } } // What: Install Click Handler. Why: An accepted install removes this button, so the focus effect below needs to know it was the one pressed. How: This marks the press in preKeyRef, then runs the install prompt.
+							onClick={ () => { cliKeyRef.current = 'ins'; void onInsAppFun(); } } // What: Install Click Handler. Why: An accepted install removes this button, so the focus effect below needs to know it was the one pressed. How: This marks the press in cliKeyRef, then runs the install prompt.
 						>Install app</ButBasCom> // What: Button Base Component. Why: This is the actual trigger for the native install prompt. How: This calls onInsAppFun when clicked. Its data-element-name-hook is read by the tours.
 
 
@@ -987,7 +987,7 @@ function DatConCom ( { accSynObj, actStoObj, onNavHomFun, preKeyRef, staAppObj }
 							kinValStr='secondary'
 							sizValStr='sm'
 
-							onClick={ () => { preKeyRef.current = 'pro'; void onProDatFun(); } } // What: Protect Click Handler. Why: A granted request removes this button, so the focus effect below needs to know it was the one pressed. How: This marks the press in preKeyRef, then runs the persistence request.
+							onClick={ () => { cliKeyRef.current = 'pro'; void onProDatFun(); } } // What: Protect Click Handler. Why: A granted request removes this button, so the focus effect below needs to know it was the one pressed. How: This marks the press in cliKeyRef, then runs the persistence request.
 						>Protect Data</ButBasCom> // What: Button Base Component. Why: This is the actual trigger for the storage-persistence request. How: This calls onProDatFun when clicked. Its data-element-name-hook is read by the tours.
 
 
