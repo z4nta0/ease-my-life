@@ -673,7 +673,7 @@ function BreBarCom ( { 'data-element-name-hook' : hooNamStr, empMesStr, kicTexSt
 
 
 
-type HccProTyp = { claStr : string, hooStr : string, icoEle? : React.ReactNode, isaPicBoo? : boolean, labStr : string, numEle : React.ReactNode }; // What: Headline-Card-Component Props Type. Why: Each headline card names its own class, hook, caption, and number, and a pick card may add a picker-scope flag and an icon. How: This types HeaCarCom's props.
+type HccProTyp = { bigNumEle : React.ReactNode, capIcoEle? : React.ReactNode, capTexStr : string, carClaStr : string, hooNamStr : string, isaPicBoo? : boolean }; // What: Headline-Card-Component Props Type. Why: Each headline card names its own class, hook, caption, and number, and a pick card may add a picker-scope flag and an icon. How: This types HeaCarCom's props.
 
 // #region HeaCarCom
 
@@ -686,43 +686,44 @@ type HccProTyp = { claStr : string, hooStr : string, icoEle? : React.ReactNode, 
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param props.claStr    - Class String: The module class of the card.
- * @param props.hooStr    - Hook String: The card's element name hook.
- * @param props.icoEle    - Icon Element: An icon drawn after the caption;
- *                          defaults to none.
+ * @param props.bigNumEle - Big Number Element: The large number shown.
+ * @param props.capIcoEle - Caption Icon Element: An icon drawn after the
+ *                          caption; defaults to none.
+ * @param props.capTexStr - Caption Text String: The caption beneath the
+ *                          number.
+ * @param props.carClaStr - Card Class String: The module class of the card.
+ * @param props.hooNamStr - Hook Name String: The card's element name hook.
  * @param props.isaPicBoo - Is-A Picker Boolean: Marks the card as showing a
  *                          single picker's figures; defaults to unmarked.
- * @param props.labStr    - Label String: The caption beneath the number.
- * @param props.numEle    - Number Element: The large number shown.
  *
  * @returns The headline card.
  *
  * @example
  * ```tsx
- * HeaCarCom({ claStr, hooStr, icoEle, ... }) // => <HeaCarCom />
+ * HeaCarCom({ capIcoEle, carClaStr, hooNamStr, ... }) // => <HeaCarCom />
  * ```
  *
 */
 
-function HeaCarCom ( { claStr, hooStr, icoEle, isaPicBoo, labStr, numEle } : HccProTyp ) : React.JSX.Element {
+function HeaCarCom ( { bigNumEle, capIcoEle, capTexStr, carClaStr, hooNamStr, isaPicBoo } : HccProTyp ) : React.JSX.Element {
 
 
 	return (
 
 
 		<CarSurCom
-			className={ claStr }
+			className={ carClaStr }
 
-			data-element-name-hook={ hooStr }
+			data-element-name-hook={ hooNamStr }
 			data-picker-scope-active={ isaPicBoo || undefined } // What: Picker Scope Active Attribute. Why: Help mode tells the single-picker version of a card apart from the all-pickers version without reading the card's own classes. How: This is present only while isaPicBoo is true, since undefined drops the attribute entirely.
 		>{ /* What: Card Surface Component. Why: Every headline number shares the same card chrome. How: This wraps the number, its caption, and any icon. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
-			<div className={ cssModObj.staNumDiv }>{ numEle }</div>{ /* What: Stat Number Div Element. Why: The headline card needs its own large number. How: This renders numEle. */ }
+			<div className={ cssModObj.staNumDiv }>{ bigNumEle }</div>{ /* What: Stat Number Div Element. Why: The headline card needs its own large number. How: This renders bigNumEle. */ }
 
-			<div className={ cssModObj.staLabDiv }>{ labStr }</div>{ /* What: Stat Label Div Element. Why: The headline number needs its own caption beneath it. How: This renders labStr. */ }
+			<div className={ cssModObj.staLabDiv }>{ capTexStr }</div>{ /* What: Stat Label Div Element. Why: The headline number needs its own caption beneath it. How: This renders capTexStr. */ }
 
-			{ icoEle }{ /* What: Icon Expression. Why: The streak card needs a small glyph after its caption. How: This renders icoEle, which is nothing when none is given. */ }
+			{ capIcoEle }{ /* What: Icon Expression. Why: The streak card needs a small glyph after its caption. How: This renders capIcoEle, which is nothing when none is given. */ }
 
 
 		</CarSurCom>
@@ -737,7 +738,7 @@ function HeaCarCom ( { claStr, hooStr, icoEle, isaPicBoo, labStr, numEle } : Hcc
 
 
 
-type KtcProTyp = { typStr : RemKinTyp }; // What: Kind-Tag-Component Props Type. Why: A reminder's row labels its type with a small tag. How: This types KinTagCom's props.
+type KtcProTyp = { remKinStr : RemKinTyp }; // What: Kind-Tag-Component Props Type. Why: A reminder's row labels its type with a small tag. How: This types KinTagCom's props.
 
 // #region KinTagCom
 
@@ -750,24 +751,25 @@ type KtcProTyp = { typStr : RemKinTyp }; // What: Kind-Tag-Component Props Type.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param props.typStr - Type String: The reminder's type, once or recurring.
+ * @param props.remKinStr - Reminder Kind String: The reminder's type, once or
+ *                          recurring.
  *
  * @returns The kind tag.
  *
  * @example
  * ```tsx
- * KinTagCom({ typStr }) // => <KinTagCom />
+ * KinTagCom({ remKinStr }) // => <KinTagCom />
  * ```
  *
 */
 
-function KinTagCom ( { typStr } : KtcProTyp ) : React.JSX.Element {
+function KinTagCom ( { remKinStr } : KtcProTyp ) : React.JSX.Element {
 
 
 	return (
 
 
-		<span className={` ${ cssModObj.kinTagSpa }   ${ typStr === 'recurring' ? cssModObj.kinTagSpaRecurring : '' } `}>{ typStr === 'once' ? 'one-time' : 'recurring' }</span> // What: Kind Tag Span Element. Why: Every row needs its own small type label. How: This renders "one-time" or "recurring" based on typStr, tinting the recurring one.
+		<span className={` ${ cssModObj.kinTagSpa }   ${ remKinStr === 'recurring' ? cssModObj.kinTagSpaRecurring : '' } `}>{ remKinStr === 'once' ? 'one-time' : 'recurring' }</span> // What: Kind Tag Span Element. Why: Every row needs its own small type label. How: This renders "one-time" or "recurring" based on remKinStr, tinting the recurring one.
 
 
 	);
@@ -779,7 +781,7 @@ function KinTagCom ( { typStr } : KtcProTyp ) : React.JSX.Element {
 
 
 
-type LicProTyp = { namStr : string, typStr : RemKinTyp, valEle : React.ReactNode }; // What: Log-Item-Component Props Type. Why: A reminder row shows its name, its type tag, and one value at the row's end. How: This types LogIteCom's props.
+type LicProTyp = { endValEle : React.ReactNode, remKinStr : RemKinTyp, remNamStr : string }; // What: Log-Item-Component Props Type. Why: A reminder row shows its name, its type tag, and one value at the row's end. How: This types LogIteCom's props.
 
 // #region LogIteCom
 
@@ -793,21 +795,22 @@ type LicProTyp = { namStr : string, typStr : RemKinTyp, valEle : React.ReactNode
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param props.namStr - Name String: The reminder's name.
- * @param props.typStr - Type String: The reminder's type, once or recurring.
- * @param props.valEle - Value Element: The date or count shown after the
- *                       type tag.
+ * @param props.endValEle - End Value Element: The date or count shown after
+ *                          the type tag.
+ * @param props.remKinStr - Reminder Kind String: The reminder's type, once or
+ *                          recurring.
+ * @param props.remNamStr - Reminder Name String: The reminder's name.
  *
  * @returns The reminder row.
  *
  * @example
  * ```tsx
- * LogIteCom({ namStr, typStr, valEle }) // => <LogIteCom />
+ * LogIteCom({ endValEle, remKinStr, remNamStr }) // => <LogIteCom />
  * ```
  *
 */
 
-function LogIteCom ( { namStr, typStr, valEle } : LicProTyp ) : React.JSX.Element {
+function LogIteCom ( { endValEle, remKinStr, remNamStr } : LicProTyp ) : React.JSX.Element {
 
 
 	return (
@@ -816,18 +819,18 @@ function LogIteCom ( { namStr, typStr, valEle } : LicProTyp ) : React.JSX.Elemen
 		<li className={ cssModObj.logIteIte }>{ /* What: Log Item Item Element. Why: Each row needs its own name on one side and its own meta (type and date or count) on the other. How: This renders the name span and the meta span as two siblings. */ }
 
 
-			<span className={ cssModObj.logNamSpa }>{ namStr }</span>{ /* What: Log Name Span Element. Why: The row needs its own visible reminder name. How: This renders namStr. */ }
+			<span className={ cssModObj.logNamSpa }>{ remNamStr }</span>{ /* What: Log Name Span Element. Why: The row needs its own visible reminder name. How: This renders remNamStr. */ }
 
 
 
 			<span className={ cssModObj.logMetSpa }>{ /* What: Log Meta Span Element. Why: The row's own type tag and value are grouped on the opposite side from the name. How: This wraps the type tag and the value. */ }
 
 
-				<KinTagCom typStr={ typStr } />{ /* What: Kind Tag Component. Why: Every row needs its own small type label. How: This renders typStr as a tag. */ }
+				<KinTagCom remKinStr={ remKinStr } />{ /* What: Kind Tag Component. Why: Every row needs its own small type label. How: This renders remKinStr as a tag. */ }
 
 
 
-				{ valEle }{ /* What: Value Element Expression. Why: The row ends in the date or count its caller chose. How: This renders valEle. */ }
+				{ endValEle }{ /* What: Value Element Expression. Why: The row ends in the date or count its caller chose. How: This renders endValEle. */ }
 
 
 			</span>
@@ -845,7 +848,7 @@ function LogIteCom ( { namStr, typStr, valEle } : LicProTyp ) : React.JSX.Elemen
 
 
 
-type MpcProTyp = { actKeyStr : string, onPicFun : ( keyStr : string ) => void, pilArr : { keyStr : string, labStr : string }[], ref : React.Ref< HTMLDivElement >, tabLabStr? : string }; // What: Metric-Pill-Component Props Type. Why: Each breakdown card names its own metrics, active key, and press handler. How: This types MetPilCom's props, where a tab label makes the row a tab list.
+type MpcProTyp = { actKeyStr : string, onPicFun : ( pilKeyStr : string ) => void, pilMetArr : { keyStr : string, labStr : string }[], ref : React.Ref< HTMLDivElement >, tabLabStr? : string }; // What: Metric-Pill-Component Props Type. Why: Each breakdown card names its own metrics, active key, and press handler. How: This types MetPilCom's props, where a tab label makes the row a tab list.
 
 // #region MetPilCom
 
@@ -863,7 +866,8 @@ type MpcProTyp = { actKeyStr : string, onPicFun : ( keyStr : string ) => void, p
  * @param props.actKeyStr - Active Key String: The key of the showing metric.
  * @param props.onPicFun  - On Pick Function: Called with a pill's own key
  *                          when it is pressed.
- * @param props.pilArr    - Pill Array: One key and label per metric pill.
+ * @param props.pilMetArr - Pill Metric Array: One key and label per metric
+ *                          pill.
  * @param props.ref       - Reference: The row's DOM node, read by the card's
  *                          scroll-fade effect.
  * @param props.tabLabStr - Tab Label String: The tab list's accessible name,
@@ -874,12 +878,12 @@ type MpcProTyp = { actKeyStr : string, onPicFun : ( keyStr : string ) => void, p
  *
  * @example
  * ```tsx
- * MetPilCom({ actKeyStr, onPicFun, pilArr, ... }) // => <MetPilCom />
+ * MetPilCom({ actKeyStr, onPicFun, pilMetArr, ... }) // => <MetPilCom />
  * ```
  *
 */
 
-function MetPilCom ( { actKeyStr, onPicFun, pilArr, ref, tabLabStr } : MpcProTyp ) : React.JSX.Element {
+function MetPilCom ( { actKeyStr, onPicFun, pilMetArr, ref, tabLabStr } : MpcProTyp ) : React.JSX.Element {
 
 
 	return (
@@ -894,10 +898,10 @@ function MetPilCom ( { actKeyStr, onPicFun, pilArr, ref, tabLabStr } : MpcProTyp
 
 			aria-label={ tabLabStr }
 			role={ tabLabStr ? 'tablist' : undefined }
-		>{ /* What: Breakdown Metrics Div Element. Why: The user needs a way to pivot the breakdown list across the metrics in pilArr. How: This renders one pill per entry in pilArr. */ }
+		>{ /* What: Breakdown Metrics Div Element. Why: The user needs a way to pivot the breakdown list across the metrics in pilMetArr. How: This renders one pill per entry in pilMetArr. */ }
 
 
-			{ pilArr.map( ( pilCurObj ) => ( // What: Metric Pill Render. Why: Every available metric needs its own selectable pill. How: This maps pilArr to one button per metric.
+			{ pilMetArr.map( ( pilCurObj ) => ( // What: Metric Pill Render. Why: Every available metric needs its own selectable pill. How: This maps pilMetArr to one button per metric.
 
 
 				<button
@@ -977,7 +981,7 @@ function ModTagCom ( { conModStr } : MtcProTyp ) : React.JSX.Element {
 
 
 
-type NbcProTyp = { delBoo : boolean, delTagEle : React.ReactNode, metStr : string | null | undefined, namStr : string }; // What: Name-Block-Component Props Type. Why: A breakdown row's name sits beside a deleted tag and an optional line of detail under it. How: This types NamBloCom's props.
+type NbcProTyp = { delTagEle : React.ReactNode, isaDelBoo : boolean, metLinStr : string | null | undefined, rowNamStr : string }; // What: Name-Block-Component Props Type. Why: A breakdown row's name sits beside a deleted tag and an optional line of detail under it. How: This types NamBloCom's props.
 
 // #region NamBloCom
 
@@ -991,24 +995,24 @@ type NbcProTyp = { delBoo : boolean, delTagEle : React.ReactNode, metStr : strin
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param props.delBoo    - Deleted Boolean: Whether the row's record is
- *                          deleted.
- * @param props.delTagEle - Deleted Tag Element: The tag shown while delBoo
+ * @param props.delTagEle - Deleted Tag Element: The tag shown while isaDelBoo
  *                          is true.
- * @param props.metStr    - Meta String: The detail under the name, shown
+ * @param props.isaDelBoo - Is-A Deleted Boolean: Whether the row's record is
+ *                          deleted.
+ * @param props.metLinStr - Meta Line String: The detail under the name, shown
  *                          while it is non-empty.
- * @param props.namStr    - Name String: The row's name.
+ * @param props.rowNamStr - Row Name String: The row's name.
  *
  * @returns The name block.
  *
  * @example
  * ```tsx
- * NamBloCom({ delBoo, delTagEle, metStr, namStr }) // => <NamBloCom />
+ * NamBloCom({ delTagEle, isaDelBoo, metLinStr, ... }) // => <NamBloCom />
  * ```
  *
 */
 
-function NamBloCom ( { delBoo, delTagEle, metStr, namStr } : NbcProTyp ) : React.JSX.Element {
+function NamBloCom ( { delTagEle, isaDelBoo, metLinStr, rowNamStr } : NbcProTyp ) : React.JSX.Element {
 
 
 	return (
@@ -1020,14 +1024,14 @@ function NamBloCom ( { delBoo, delTagEle, metStr, namStr } : NbcProTyp ) : React
 			<span className={ cssModObj.namRowSpa }>{ /* What: Name Row Span Element. Why: The name text and an optional "deleted" tag sit side by side. How: This wraps the name text span and the deleted tag. */ }
 
 
-				<span className={ cssModObj.namTexSpa }>{ namStr }</span>{ /* What: Name Text Span Element. Why: The row needs its own visible name. How: This renders namStr. */ }
+				<span className={ cssModObj.namTexSpa }>{ rowNamStr }</span>{ /* What: Name Text Span Element. Why: The row needs its own visible name. How: This renders rowNamStr. */ }
 
-				{ delBoo && delTagEle }{ /* What: Deleted Tag Check. Why: A since-deleted record's own row must be visibly flagged. How: This renders the deleted tag only while delBoo is true. */ }
+				{ isaDelBoo && delTagEle }{ /* What: Deleted Tag Check. Why: A since-deleted record's own row must be visibly flagged. How: This renders the deleted tag only while isaDelBoo is true. */ }
 
 
 			</span>
 
-			{ metStr && <span className={ cssModObj.ranMetSpa }>{ metStr }</span> }{ /* What: Detail Meta Check. Why: Not every row has a detail line to show. How: This renders metStr under the name only while it is non-empty. */ }
+			{ metLinStr && <span className={ cssModObj.ranMetSpa }>{ metLinStr }</span> }{ /* What: Detail Meta Check. Why: Not every row has a detail line to show. How: This renders metLinStr under the name only while it is non-empty. */ }
 
 
 		</span>
@@ -1243,7 +1247,7 @@ function RanCarCom ( { 'data-element-name-hook' : hooNamStr, empMesStr, kicTexSt
 
 
 
-type RhcProTyp = { dirStr : string, kicTexStr : string, onTogFun : () => void, sorLabStr : string }; // What: Rank-Header-Component Props Type. Why: Each breakdown card names its own kicker, direction, label, and toggle. How: This types RanHeaCom's props.
+type RhcProTyp = { kicTexStr : string, onTogFun : () => void, ranDirStr : string, sorLabStr : string }; // What: Rank-Header-Component Props Type. Why: Each breakdown card names its own kicker, direction, label, and toggle. How: This types RanHeaCom's props.
 
 // #region RanHeaCom
 
@@ -1257,11 +1261,11 @@ type RhcProTyp = { dirStr : string, kicTexStr : string, onTogFun : () => void, s
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param props.dirStr    - Direction String: The current sort direction,
- *                          'desc' or 'asc'.
  * @param props.kicTexStr - Kicker Text String: The card's own kicker text.
  * @param props.onTogFun  - On Toggle Function: Called when the sort button
  *                          is pressed.
+ * @param props.ranDirStr - Rank Direction String: The current sort direction,
+ *                          'desc' or 'asc'.
  * @param props.sorLabStr - Sort Label String: The words naming the current
  *                          direction.
  *
@@ -1269,12 +1273,12 @@ type RhcProTyp = { dirStr : string, kicTexStr : string, onTogFun : () => void, s
  *
  * @example
  * ```tsx
- * RanHeaCom({ dirStr, kicTexStr, onTogFun, ... }) // => <RanHeaCom />
+ * RanHeaCom({ kicTexStr, onTogFun, ranDirStr, ... }) // => <RanHeaCom />
  * ```
  *
 */
 
-function RanHeaCom ( { dirStr, kicTexStr, onTogFun, sorLabStr } : RhcProTyp ) : React.JSX.Element {
+function RanHeaCom ( { kicTexStr, onTogFun, ranDirStr, sorLabStr } : RhcProTyp ) : React.JSX.Element {
 
 
 	return (
@@ -1303,9 +1307,9 @@ function RanHeaCom ( { dirStr, kicTexStr, onTogFun, sorLabStr } : RhcProTyp ) : 
 				<IcoSvgCom
 					className={ cssModObj.ranSorSvg }
 
-					icoNamStr={ dirStr === 'desc' ? 'ardEle' : 'aruEle' } // What: Arrow Icon Name. Why: The arrow points the current sort direction. How: This picks the down arrow while dirStr is 'desc' and the up arrow otherwise.
+					icoNamStr={ ranDirStr === 'desc' ? 'ardEle' : 'aruEle' } // What: Arrow Icon Name. Why: The arrow points the current sort direction. How: This picks the down arrow while ranDirStr is 'desc' and the up arrow otherwise.
 					sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
-				/>{ /* What: Icon SVG Component. Why: The sort button needs a small directional glyph matching its own current direction. How: This renders the arrow_down/arrow_up icon based on dirStr. */ }
+				/>{ /* What: Icon SVG Component. Why: The sort button needs a small directional glyph matching its own current direction. How: This renders the arrow_down/arrow_up icon based on ranDirStr. */ }
 
 
 			</button>
@@ -1323,7 +1327,7 @@ function RanHeaCom ( { dirStr, kicTexStr, onTogFun, sorLabStr } : RhcProTyp ) : 
 
 
 
-type SvcProTyp = { fraStr : string, perStr : string }; // What: Share-Value-Component Props Type. Why: A breakdown row's value shows a percentage beside the fraction it comes from. How: This types ShaValCom's props.
+type SvcProTyp = { ranFraStr : string, ranPerStr : string }; // What: Share-Value-Component Props Type. Why: A breakdown row's value shows a percentage beside the fraction it comes from. How: This types ShaValCom's props.
 
 // #region ShaValCom
 
@@ -1336,21 +1340,21 @@ type SvcProTyp = { fraStr : string, perStr : string }; // What: Share-Value-Comp
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param props.fraStr - Fraction String: The raw fraction, such as the count
- *                       over its total.
- * @param props.perStr - Percent String: The headline percentage, or a
- *                       placeholder.
+ * @param props.ranFraStr - Rank Fraction String: The raw fraction, such as the
+ *                          count over its total.
+ * @param props.ranPerStr - Rank Percent String: The headline percentage, or a
+ *                          placeholder.
  *
  * @returns The share block.
  *
  * @example
  * ```tsx
- * ShaValCom({ fraStr, perStr }) // => <ShaValCom />
+ * ShaValCom({ ranFraStr, ranPerStr }) // => <ShaValCom />
  * ```
  *
 */
 
-function ShaValCom ( { fraStr, perStr } : SvcProTyp ) : React.JSX.Element {
+function ShaValCom ( { ranFraStr, ranPerStr } : SvcProTyp ) : React.JSX.Element {
 
 
 	return (
@@ -1359,9 +1363,9 @@ function ShaValCom ( { fraStr, perStr } : SvcProTyp ) : React.JSX.Element {
 		<span className={ cssModObj.ranValSpa }>{ /* What: Rank Value Span Element. Why: A metric can show both a percentage and a raw fraction together. How: This wraps the percent span and the fraction span. */ }
 
 
-			<span className={ cssModObj.ranPerSpa }>{ perStr }</span>{ /* What: Rank Percent Span Element. Why: The row's own headline value is a percentage. How: This renders perStr. */ }
+			<span className={ cssModObj.ranPerSpa }>{ ranPerStr }</span>{ /* What: Rank Percent Span Element. Why: The row's own headline value is a percentage. How: This renders ranPerStr. */ }
 
-			<span className={ cssModObj.ranFraSpa }>{ fraStr }</span>{ /* What: Rank Fraction Span Element. Why: The row's own supporting detail is the raw fraction. How: This renders fraStr. */ }
+			<span className={ cssModObj.ranFraSpa }>{ ranFraStr }</span>{ /* What: Rank Fraction Span Element. Why: The row's own supporting detail is the raw fraction. How: This renders ranFraStr. */ }
 
 
 		</span>
@@ -1376,7 +1380,7 @@ function ShaValCom ( { fraStr, perStr } : SvcProTyp ) : React.JSX.Element {
 
 
 
-type SucProTyp = { firLabStr : string, firNumEle : React.ReactNode, kicStr : string, secLabStr : string, secNumEle : React.ReactNode }; // What: Summary-Header-Component Props Type. Why: Each summary card names its own kicker and its two inline readouts. How: This types SumHeaCom's props, named Suc since Shc already belongs to another component.
+type SucProTyp = { firLabStr : string, firNumEle : React.ReactNode, kicTexStr : string, secLabStr : string, secNumEle : React.ReactNode }; // What: Summary-Header-Component Props Type. Why: Each summary card names its own kicker and its two inline readouts. How: This types SumHeaCom's props, named Suc since Shc already belongs to another component.
 
 // #region SumHeaCom
 
@@ -1393,7 +1397,7 @@ type SucProTyp = { firLabStr : string, firNumEle : React.ReactNode, kicStr : str
  * @param props.firLabStr - First Label String: The words after the first
  *                          number.
  * @param props.firNumEle - First Number Element: The first bold number.
- * @param props.kicStr    - Kicker String: The card's own kicker text.
+ * @param props.kicTexStr - Kicker Text String: The card's own kicker text.
  * @param props.secLabStr - Second Label String: The words after the second
  *                          number.
  * @param props.secNumEle - Second Number Element: The second bold number.
@@ -1402,12 +1406,12 @@ type SucProTyp = { firLabStr : string, firNumEle : React.ReactNode, kicStr : str
  *
  * @example
  * ```tsx
- * SumHeaCom({ firLabStr, firNumEle, kicStr, ... }) // => <SumHeaCom />
+ * SumHeaCom({ firLabStr, firNumEle, kicTexStr, ... }) // => <SumHeaCom />
  * ```
  *
 */
 
-function SumHeaCom ( { firLabStr, firNumEle, kicStr, secLabStr, secNumEle } : SucProTyp ) : React.JSX.Element {
+function SumHeaCom ( { firLabStr, firNumEle, kicTexStr, secLabStr, secNumEle } : SucProTyp ) : React.JSX.Element {
 
 
 	return (
@@ -1416,7 +1420,7 @@ function SumHeaCom ( { firLabStr, firNumEle, kicStr, secLabStr, secNumEle } : Su
 		<div className={ cssModObj.sumHeaDiv }>{ /* What: Summary Header Div Element. Why: The summary's own kicker and headline numbers sit together in one row, wrapping its numbers under the kicker at about 425px wide and below. How: This wraps the kicker div and the summary numbers div. */ }
 
 
-			<div className={ cssModObj.staKicDiv }>{ kicStr }</div>{ /* What: Stats Kicker Div Element. Why: This card needs its own small labelled kicker. How: This renders kicStr. */ }
+			<div className={ cssModObj.staKicDiv }>{ kicTexStr }</div>{ /* What: Stats Kicker Div Element. Why: This card needs its own small labelled kicker. How: This renders kicTexStr. */ }
 
 			<div className={ cssModObj.sumNumDiv }>{ /* What: Summary Numbers Div Element. Why: The two inline headline stats sit side by side. How: This wraps the two sumStaSpa spans. */ }
 
@@ -1441,7 +1445,7 @@ function SumHeaCom ( { firLabStr, firNumEle, kicStr, secLabStr, secNumEle } : Su
 
 
 
-type UncProTyp = { calUniStr : string, eliUniStr : string, leaStr : string, onModFun : ( uniModStr : string ) => void, traStr : string, uniModStr : string }; // What: Unit-Note-Component Props Type. Why: Each metric note names its own lead text, trail text, current unit mode, and setter. How: This types UniNotCom's props.
+type UncProTyp = { calUniStr : string, eliUniStr : string, leaTexStr : string, onModFun : ( uniModStr : string ) => void, traTexStr : string, uniModStr : string }; // What: Unit-Note-Component Props Type. Why: Each metric note names its own lead text, trail text, current unit mode, and setter. How: This types UniNotCom's props.
 
 // #region UniNotCom
 
@@ -1459,10 +1463,10 @@ type UncProTyp = { calUniStr : string, eliUniStr : string, leaStr : string, onMo
  *                          label.
  * @param props.eliUniStr - Eligible Unit String: The unit word in the
  *                          eligible button's label.
- * @param props.leaStr    - Lead String: The text before the buttons.
+ * @param props.leaTexStr - Lead Text String: The text before the buttons.
  * @param props.onModFun  - On Mode Function: Called with the mode a button
  *                          chooses.
- * @param props.traStr    - Trail String: The text after the buttons.
+ * @param props.traTexStr - Trail Text String: The text after the buttons.
  * @param props.uniModStr - Unit Mode String: The showing unit mode,
  *                          'calendar' or 'eligible'.
  *
@@ -1470,12 +1474,12 @@ type UncProTyp = { calUniStr : string, eliUniStr : string, leaStr : string, onMo
  *
  * @example
  * ```tsx
- * UniNotCom({ calUniStr, eliUniStr, leaStr, ... }) // => <UniNotCom />
+ * UniNotCom({ calUniStr, eliUniStr, leaTexStr, ... }) // => <UniNotCom />
  * ```
  *
 */
 
-function UniNotCom ( { calUniStr, eliUniStr, leaStr, onModFun, traStr, uniModStr } : UncProTyp ) : React.JSX.Element {
+function UniNotCom ( { calUniStr, eliUniStr, leaTexStr, onModFun, traTexStr, uniModStr } : UncProTyp ) : React.JSX.Element {
 
 
 	return (
@@ -1484,7 +1488,7 @@ function UniNotCom ( { calUniStr, eliUniStr, leaStr, onModFun, traStr, uniModStr
 		<p className={ cssModObj.ranNotPar }>{ /* What: Rank Note Paragraph Element. Why: A metric needs its own explanation, including its unit toggle. How: This wraps the text and the calendar/eligible toggle buttons. */ }
 
 
-			{ leaStr }{ ' ' }
+			{ leaTexStr }{ ' ' }
 
 			<button
 				className={ cssModObj.notLinBut }
@@ -1508,7 +1512,7 @@ function UniNotCom ( { calUniStr, eliUniStr, leaStr, onModFun, traStr, uniModStr
 				onClick={ () => onModFun( 'eligible' ) }
 			>eligible { eliUniStr }</button>{ /* What: Note Link Button Element. Why: The user needs a way to switch the metric's own unit to only the picker's own eligible run periods. How: This sets the mode to 'eligible' when clicked. */ }
 
-			{ ' ' }{ traStr }
+			{ ' ' }{ traTexStr }
 
 
 		</p>
@@ -3389,37 +3393,37 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 									<HeaCarCom
-										claStr={ cssModObj.conFirDiv }
-										hooStr='conFirDiv'
-										labStr='triggered'
-										numEle={ conTotObj.firNum.toLocaleString( 'en-US' ) } // What: Number Element. Why: The headline card needs its own large number. How: This renders conTotObj.firNum.
+										bigNumEle={ conTotObj.firNum.toLocaleString( 'en-US' ) } // What: Big Number Element. Why: The headline card needs its own large number. How: This renders conTotObj.firNum.
+										capTexStr='triggered'
+										carClaStr={ cssModObj.conFirDiv }
+										hooNamStr='conFirDiv'
 									/>{ /* What: Headline Card Component. Why: Every headline number shares the same card chrome. How: This renders the "triggered" total. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
 
 									<HeaCarCom
-										claStr={ cssModObj.conCycDiv }
-										hooStr='conCycDiv'
-										labStr='cycles'
-										numEle={ conTotObj.totNum.toLocaleString( 'en-US' ) } // What: Number Element. Why: The headline card needs its own large number. How: This renders conTotObj.totNum.
+										bigNumEle={ conTotObj.totNum.toLocaleString( 'en-US' ) } // What: Big Number Element. Why: The headline card needs its own large number. How: This renders conTotObj.totNum.
+										capTexStr='cycles'
+										carClaStr={ cssModObj.conCycDiv }
+										hooNamStr='conCycDiv'
 									/>{ /* What: Headline Card Component. Why: Every headline number shares the same card chrome. How: This renders the "cycles" total. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
 
 									<HeaCarCom
-										claStr={ cssModObj.conRatDiv }
-										hooStr='conRatDiv'
-										labStr='fire rate'
-										numEle={ `${ conTotObj.ratNum }%` } // What: Number Element. Why: The headline card needs its own large number. How: This renders conTotObj.ratNum as a percentage.
+										bigNumEle={ `${ conTotObj.ratNum }%` } // What: Big Number Element. Why: The headline card needs its own large number. How: This renders conTotObj.ratNum as a percentage.
+										capTexStr='fire rate'
+										carClaStr={ cssModObj.conRatDiv }
+										hooNamStr='conRatDiv'
 									/>{ /* What: Headline Card Component. Why: Every headline number shares the same card chrome. How: This renders the "fire rate" percentage. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
 
 									<HeaCarCom
-										claStr={ cssModObj.conLasDiv }
-										hooStr='conLasDiv'
-										labStr='last fired'
-										numEle={ conTotObj.lasStr ? conDayFun( conTotObj.lasStr ) : '—' } // What: Number Element. Why: The headline card needs its own large value, or a placeholder glyph when nothing fired in the active range. How: This formats conTotObj.lasStr, or renders the em-dash placeholder glyph when it's null.
+										bigNumEle={ conTotObj.lasStr ? conDayFun( conTotObj.lasStr ) : '—' } // What: Big Number Element. Why: The headline card needs its own large value, or a placeholder glyph when nothing fired in the active range. How: This formats conTotObj.lasStr, or renders the em-dash placeholder glyph when it's null.
+										capTexStr='last fired'
+										carClaStr={ cssModObj.conLasDiv }
+										hooNamStr='conLasDiv'
 									/>{ /* What: Headline Card Component. Why: Every headline number shares the same card chrome. How: This renders the "last fired" date. Its data-element-name-hook is read by help mode. */ }
 
 
@@ -3431,8 +3435,8 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 									<RanHeaCom
-										dirStr={ conSorStr }
 										kicTexStr='Conditionals breakdown'
+										ranDirStr={ conSorStr }
 										sorLabStr={ conSorStr === 'desc' ? 'High → Low' : 'Low → High' }
 
 										onTogFun={ () => setConSorStr( ( preDirStr ) => ( preDirStr === 'desc' ? 'asc' : 'desc' ) ) } // What: Sort Direction Toggle. Why: Each press flips the list's order. How: This sets the direction to 'asc' when it was 'desc', and to 'desc' otherwise.
@@ -3444,7 +3448,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 										ref={ conRowRef }
 
 										actKeyStr={ conMetStr }
-										pilArr={ [ { keyStr : 'rate', labStr : 'Fire Rate' }, { keyStr : 'triggers', labStr : 'Triggers' }, { keyStr : 'cycles', labStr : 'Cycles' }, { keyStr : 'interval', labStr : 'Interval' }, { keyStr : 'last', labStr : 'Last Fired' } ] }
+										pilMetArr={ [ { keyStr : 'rate', labStr : 'Fire Rate' }, { keyStr : 'triggers', labStr : 'Triggers' }, { keyStr : 'cycles', labStr : 'Cycles' }, { keyStr : 'interval', labStr : 'Interval' }, { keyStr : 'last', labStr : 'Last Fired' } ] }
 
 										onPicFun={ ( pilKeyStr ) => setConMetStr( pilKeyStr ) }
 									/>{ /* What: Metric Pill Component. Why: The user needs a way to pivot the breakdown list across its metrics. How: This is fed the card's own pills, showing metric, and press handler. */ }
@@ -3507,10 +3511,10 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 														<NamBloCom
-															delBoo={ conRowObj.delBoo }
 															delTagEle={ delTagEle }
-															metStr={ conTarStr }
-															namStr={ conRowObj.namStr }
+															isaDelBoo={ conRowObj.delBoo }
+															metLinStr={ conTarStr }
+															rowNamStr={ conRowObj.namStr }
 														/>{ /* What: Name Block Component. Why: The conditional's own name, deleted tag, and target suffix are grouped together. How: This renders the conditional's name, its deleted tag while it is deleted, and the optional target. */ }
 
 
@@ -3530,8 +3534,8 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 																<ShaValCom
-																	fraStr={ conRowObj.firNum.toLocaleString( 'en-US' ) + ' / ' + conRowObj.totNum.toLocaleString( 'en-US' ) } // What: Fraction String. Why: The rate metric's own supporting detail is the raw fired/total fraction. How: This joins conRowObj.firNum and conRowObj.totNum with a slash.
-																	perStr={ conRowObj.ratNum == null ? '—' : conRowObj.ratNum + '%' } // What: Percent String. Why: The rate metric's own headline value is a percentage, or a placeholder glyph when there's no rate at all. How: This renders conRowObj.ratNum as a percentage, or the em-dash placeholder when it's null.
+																	ranFraStr={ conRowObj.firNum.toLocaleString( 'en-US' ) + ' / ' + conRowObj.totNum.toLocaleString( 'en-US' ) } // What: Rank Fraction String. Why: The rate metric's own supporting detail is the raw fired/total fraction. How: This joins conRowObj.firNum and conRowObj.totNum with a slash.
+																	ranPerStr={ conRowObj.ratNum == null ? '—' : conRowObj.ratNum + '%' } // What: Rank Percent String. Why: The rate metric's own headline value is a percentage, or a placeholder glyph when there's no rate at all. How: This renders conRowObj.ratNum as a percentage, or the em-dash placeholder when it's null.
 																/> // What: Share Value Component. Why: The rate metric shows both a percentage and a raw fraction together. How: This renders the percent and the fraction as one share block.
 
 
@@ -3628,37 +3632,37 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 									<HeaCarCom
-										claStr={ cssModObj.remDonDiv }
-										hooStr='remDonDiv'
-										labStr='completed'
-										numEle={ totDonNum.toLocaleString( 'en-US' ) } // What: Number Element. Why: The headline card needs its own large number. How: This renders totDonNum.
+										bigNumEle={ totDonNum.toLocaleString( 'en-US' ) } // What: Big Number Element. Why: The headline card needs its own large number. How: This renders totDonNum.
+										capTexStr='completed'
+										carClaStr={ cssModObj.remDonDiv }
+										hooNamStr='remDonDiv'
 									/>{ /* What: Headline Card Component. Why: Every headline number shares the same card chrome. How: This renders the "completed" total. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
 
 									<HeaCarCom
-										claStr={ cssModObj.remWeeDiv }
-										hooStr='remWeeDiv'
-										labStr='this week'
-										numEle={ remWeeNum } // What: Number Element. Why: The headline card needs its own large number. How: This renders remWeeNum.
+										bigNumEle={ remWeeNum } // What: Big Number Element. Why: The headline card needs its own large number. How: This renders remWeeNum.
+										capTexStr='this week'
+										carClaStr={ cssModObj.remWeeDiv }
+										hooNamStr='remWeeDiv'
 									/>{ /* What: Headline Card Component. Why: Every headline number shares the same card chrome. How: This renders the "this week" total. Its data-element-name-hook is read by help mode. */ }
 
 
 
 									<HeaCarCom
-										claStr={ cssModObj.remActDiv }
-										hooStr='remActDiv'
-										labStr='active days'
-										numEle={ actDayNum.toLocaleString( 'en-US' ) } // What: Number Element. Why: The headline card needs its own large number. How: This renders actDayNum.
+										bigNumEle={ actDayNum.toLocaleString( 'en-US' ) } // What: Big Number Element. Why: The headline card needs its own large number. How: This renders actDayNum.
+										capTexStr='active days'
+										carClaStr={ cssModObj.remActDiv }
+										hooNamStr='remActDiv'
 									/>{ /* What: Headline Card Component. Why: Every headline number shares the same card chrome. How: This renders the "active days" total. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
 
 									<HeaCarCom
-										claStr={ cssModObj.remBusDiv }
-										hooStr='remBusDiv'
-										labStr='busiest day'
-										numEle={ busDayNum } // What: Number Element. Why: The headline card needs its own large number. How: This renders busDayNum.
+										bigNumEle={ busDayNum } // What: Big Number Element. Why: The headline card needs its own large number. How: This renders busDayNum.
+										capTexStr='busiest day'
+										carClaStr={ cssModObj.remBusDiv }
+										hooNamStr='remBusDiv'
 									/>{ /* What: Headline Card Component. Why: Every headline number shares the same card chrome. How: This renders the "busiest day" total. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
@@ -3672,9 +3676,8 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 									<HeaCarCom
-										claStr={ cssModObj.staStkDiv }
-										hooStr='staStkDiv'
-										icoEle={ ( // What: Icon Element. Why: The streak card needs a small flame glyph reinforcing its own meaning. How: This holds the icon drawn after the caption.
+										bigNumEle={ stkDayNum.toLocaleString( 'en-US' ) } // What: Big Number Element. Why: The headline card needs its own large number. How: This renders stkDayNum.
+										capIcoEle={ ( // What: Caption Icon Element. Why: The streak card needs a small flame glyph reinforcing its own meaning. How: This holds the icon drawn after the caption.
 
 
 											<IcoSvgCom
@@ -3686,39 +3689,40 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 										) }
+										capTexStr='day streak'
+										carClaStr={ cssModObj.staStkDiv }
+										hooNamStr='staStkDiv'
 										isaPicBoo={ isaPicBoo }
-										labStr='day streak'
-										numEle={ stkDayNum.toLocaleString( 'en-US' ) } // What: Number Element. Why: The headline card needs its own large number. How: This renders stkDayNum.
 									/>{ /* What: Headline Card Component. Why: Every headline number shares the same card chrome. How: This renders the "day streak" total, tagged with the picker-scope attribute so help mode can tell the two scopes apart. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
 
 									<HeaCarCom
-										claStr={ cssModObj.staFulDiv }
-										hooStr='staFulDiv'
+										bigNumEle={ fulDayNum.toLocaleString( 'en-US' ) } // What: Big Number Element. Why: The headline card needs its own large number. How: This renders fulDayNum.
+										capTexStr={ `full days · ${ actDayNum.toLocaleString( 'en-US' ) }` }
+										carClaStr={ cssModObj.staFulDiv }
+										hooNamStr='staFulDiv'
 										isaPicBoo={ isaPicBoo }
-										labStr={ `full days · ${ actDayNum.toLocaleString( 'en-US' ) }` }
-										numEle={ fulDayNum.toLocaleString( 'en-US' ) } // What: Number Element. Why: The headline card needs its own large number. How: This renders fulDayNum.
 									/>{ /* What: Headline Card Component. Why: Every headline number shares the same card chrome. How: This renders the "full days" total, tagged with the picker-scope attribute so help mode can tell the two scopes apart. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
 
 									<HeaCarCom
-										claStr={ cssModObj.staDonDiv }
-										hooStr='staDonDiv'
+										bigNumEle={ totDonNum.toLocaleString( 'en-US' ) } // What: Big Number Element. Why: The headline card needs its own large number. How: This renders totDonNum.
+										capTexStr='items done'
+										carClaStr={ cssModObj.staDonDiv }
+										hooNamStr='staDonDiv'
 										isaPicBoo={ isaPicBoo }
-										labStr='items done'
-										numEle={ totDonNum.toLocaleString( 'en-US' ) } // What: Number Element. Why: The headline card needs its own large number. How: This renders totDonNum.
 									/>{ /* What: Headline Card Component. Why: Every headline number shares the same card chrome. How: This renders the "items done" total, tagged with the picker-scope attribute so help mode can tell the two scopes apart. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
 
 									<HeaCarCom
-										claStr={ cssModObj.staRatDiv }
-										hooStr='staRatDiv'
+										bigNumEle={ `${ donRatNum }%` } // What: Big Number Element. Why: The headline card needs its own large number. How: This renders donRatNum as a percentage.
+										capTexStr='completion'
+										carClaStr={ cssModObj.staRatDiv }
+										hooNamStr='staRatDiv'
 										isaPicBoo={ isaPicBoo }
-										labStr='completion'
-										numEle={ `${ donRatNum }%` } // What: Number Element. Why: The headline card needs its own large number. How: This renders donRatNum as a percentage.
 									/>{ /* What: Headline Card Component. Why: Every headline number shares the same card chrome. How: This renders the "completion" percentage, tagged with the picker-scope attribute so help mode can tell the two scopes apart. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
@@ -3773,7 +3777,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 							<SumHeaCom
 								firLabStr='triggered'
 								firNumEle={ conTotObj.firNum.toLocaleString( 'en-US' ) } // What: First Number Element. Why: The first readout is the triggered total. How: This renders conTotObj.firNum.
-								kicStr='Conditionals'
+								kicTexStr='Conditionals'
 								secLabStr='fire rate'
 								secNumEle={ `${ conTotObj.ratNum }%` } // What: Second Number Element. Why: The second readout is the fire rate. How: This renders conTotObj.ratNum as a percentage.
 							/>{ /* What: Summary Header Component. Why: The Conditionals summary opens with its kicker and two headline readouts. How: This renders "Conditionals" over the triggered total and the fire rate. */ }
@@ -3871,8 +3875,8 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 								<RanHeaCom
-									dirStr={ remSorStr }
 									kicTexStr='Reminders breakdown'
+									ranDirStr={ remSorStr }
 									sorLabStr={ remMetStr === 'recent' ? ( remSorStr === 'desc' ? 'Newest → Oldest' : 'Oldest → Newest' ) : ( remSorStr === 'desc' ? 'High → Low' : 'Low → High' ) }
 
 									onTogFun={ () => setRemSorStr( ( preDirStr ) => ( preDirStr === 'desc' ? 'asc' : 'desc' ) ) } // What: Sort Direction Toggle. Why: Each press flips the list's order. How: This sets the direction to 'asc' when it was 'desc', and to 'desc' otherwise.
@@ -3884,7 +3888,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 									ref={ remRowRef }
 
 									actKeyStr={ remMetStr }
-									pilArr={ [ { keyStr : 'recent', labStr : 'Recent' }, { keyStr : 'completions', labStr : 'Completions' }, { keyStr : 'skipped', labStr : 'Skipped' } ] }
+									pilMetArr={ [ { keyStr : 'recent', labStr : 'Recent' }, { keyStr : 'completions', labStr : 'Completions' }, { keyStr : 'skipped', labStr : 'Skipped' } ] }
 
 									onPicFun={ ( pilKeyStr ) => setRemMetStr( pilKeyStr ) }
 								/>{ /* What: Metric Pill Component. Why: The user needs a way to pivot the breakdown list across its metrics. How: This is fed the card's own pills, showing metric, and press handler. */ }
@@ -3921,9 +3925,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 												<LogIteCom
 													key={ remMetStr === 'recent' ? remRowObj.ideStr : rowIndNum } // What: Reminder Row Key. Why: A recent row keeps its identity across pages while a count row has no ID of its own. How: This keys a row by its ideStr on the "Recent" metric, and by its index otherwise.
 
-													namStr={ remRowObj.namStr }
-													typStr={ remRowObj.typStr }
-													valEle={ remMetStr === 'recent' ? ( // What: Recent Value Check. Why: "Recent" rows are dated events, while the other pills show counts. How: This renders a dated label while remMetStr is 'recent', otherwise the count.
+													endValEle={ remMetStr === 'recent' ? ( // What: Recent Value Check. Why: "Recent" rows are dated events, while the other pills show counts. How: This renders a dated label while remMetStr is 'recent', otherwise the count.
 
 
 														<span className={ cssModObj.logWheSpa }>{ relWheFun( remRowObj.timStr ) }</span> // What: Log When Span Element. Why: A recent event shows when it happened. How: This formats timStr via relWheFun.
@@ -3936,6 +3938,8 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 													) }
+													remKinStr={ remRowObj.typStr }
+													remNamStr={ remRowObj.namStr }
 												/> // What: Log Item Component. Why: Every row on the current page needs its own list item showing its name, type tag, and either a dated label or a raw count. How: This renders one row for remRowObj, keyed by its ideStr on the "Recent" metric.
 
 
@@ -3993,7 +3997,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 							<SumHeaCom
 								firLabStr={ ranValStr === 'all' ? 'all time' : 'in range' } // What: First Label String. Why: The first readout's words follow the active range. How: This reads "all time" for the all-time range and "in range" for every other.
 								firNumEle={ remRowArr.length.toLocaleString( 'en-US' ) } // What: First Number Element. Why: The first readout is the total completed. How: This renders remRowArr.length.
-								kicStr='Reminders completed'
+								kicTexStr='Reminders completed'
 								secLabStr='this week'
 								secNumEle={ remWeeNum } // What: Second Number Element. Why: The second readout is the week's total. How: This renders remWeeNum.
 							/>{ /* What: Summary Header Component. Why: The Reminders summary opens with its kicker and two headline readouts. How: This renders "Reminders completed" over the total and this week's count. */ }
@@ -4012,9 +4016,9 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 										<LogIteCom
 											key={ remRowObj.rowId }
 
-											namStr={ remRowObj.name }
-											typStr={ remRowObj.type }
-											valEle={ <span className={ cssModObj.logWheSpa }>{ relWheFun( remRowObj.completedAt ) }</span> } // What: Log When Span Element. Why: Every row needs its own dated completion label. How: This renders relWheFun applied to remRowObj.completedAt.
+											endValEle={ <span className={ cssModObj.logWheSpa }>{ relWheFun( remRowObj.completedAt ) }</span> } // What: Log When Span Element. Why: Every row needs its own dated completion label. How: This renders relWheFun applied to remRowObj.completedAt.
+											remKinStr={ remRowObj.type }
+											remNamStr={ remRowObj.name }
 										/> // What: Log Item Component. Why: Every completion needs its own compact row showing its name, type, and dated completion label. How: This renders one row for remRowObj, keyed by its row ID.
 
 
@@ -4097,8 +4101,8 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 							<RanHeaCom
-								dirStr={ sorDirStr }
 								kicTexStr='Pick breakdown'
+								ranDirStr={ sorDirStr }
 								sorLabStr={ sorDirStr === 'desc' ? 'High → Low' : 'Low → High' }
 
 								onTogFun={ () => setSorDirStr( ( preDirStr ) => ( preDirStr === 'desc' ? 'asc' : 'desc' ) ) } // What: Sort Direction Toggle. Why: Each press flips the list's order. How: This sets the direction to 'asc' when it was 'desc', and to 'desc' otherwise.
@@ -4110,7 +4114,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 								ref={ metRowRef }
 
 								actKeyStr={ effMetStr }
-								pilArr={ metPilArr }
+								pilMetArr={ metPilArr }
 
 								tabLabStr='Breakdown metric'
 
@@ -4125,8 +4129,8 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 								<UniNotCom
 									calUniStr='total picks'
 									eliUniStr='picks'
-									leaStr={ `Total count for the number of times that a ${ scoPicObj.name } item was picked (rejections and skips are not included), counted in` }
-									traStr='when an item was active.'
+									leaTexStr={ `Total count for the number of times that a ${ scoPicObj.name } item was picked (rejections and skips are not included), counted in` }
+									traTexStr='when an item was active.'
 									uniModStr={ couModStr === 'total' ? 'calendar' : 'eligible' } // What: Count Mode Mapping. Why: The shared note speaks of calendar and eligible units, while this metric's own modes are total and eligible. How: This maps 'total' to 'calendar' and anything else to 'eligible'.
 
 									onModFun={ ( nexModStr ) => setCouModStr( nexModStr === 'calendar' ? 'total' : 'eligible' ) } // What: Count Mode Setter Mapping. Why: The shared note hands back calendar or eligible, which this metric stores as total or eligible. How: This maps 'calendar' to 'total' and anything else to 'eligible' before setting couModStr.
@@ -4141,8 +4145,8 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 								<UniNotCom
 									calUniStr={ calUniStr }
 									eliUniStr={ eliUniStr }
-									leaStr={ `Average number of ${ eliUniStr } between subsequent picks, counted in total` }
-									traStr={ `when the ${ scoPicObj.name } picker actually runs.` }
+									leaTexStr={ `Average number of ${ eliUniStr } between subsequent picks, counted in total` }
+									traTexStr={ `when the ${ scoPicObj.name } picker actually runs.` }
 									uniModStr={ freModStr }
 
 									onModFun={ setFreModStr }
@@ -4157,8 +4161,8 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 								<UniNotCom
 									calUniStr={ calUniStr }
 									eliUniStr={ eliUniStr }
-									leaStr={ `Average number of ${ eliUniStr } before an item’s charge runs out, counted in total` }
-									traStr={ `when the ${ scoPicObj.name } picker actually runs.` }
+									leaTexStr={ `Average number of ${ eliUniStr } before an item’s charge runs out, counted in total` }
+									traTexStr={ `when the ${ scoPicObj.name } picker actually runs.` }
 									uniModStr={ speModStr }
 
 									onModFun={ setSpeModStr }
@@ -4205,8 +4209,8 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 								<UniNotCom
 									calUniStr={ calUniStr }
 									eliUniStr={ eliUniStr }
-									leaStr={ `${ capUniStr } since each item was last picked, counted in total` }
-									traStr={ `when the ${ scoPicObj.name } picker actually runs.` }
+									leaTexStr={ `${ capUniStr } since each item was last picked, counted in total` }
+									traTexStr={ `when the ${ scoPicObj.name } picker actually runs.` }
 									uniModStr={ lasModStr }
 
 									onModFun={ setLasModStr }
@@ -4265,10 +4269,10 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 												<NamBloCom
-													delBoo={ iteCurObj.delBoo }
 													delTagEle={ delTagEle }
-													metStr={ sufValStr }
-													namStr={ iteCurObj.namStr }
+													isaDelBoo={ iteCurObj.delBoo }
+													metLinStr={ sufValStr }
+													rowNamStr={ iteCurObj.namStr }
 												/>{ /* What: Name Block Component. Why: The item's own name, deleted tag, and suffix are grouped together. How: This renders the item's name, its deleted tag while it is deleted, and the optional suffix. */ }
 
 
@@ -4290,8 +4294,8 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 														<ShaValCom
-															fraStr={ iteCurObj.couNum.toLocaleString( 'en-US' ) + ' / ' + denValNum.toLocaleString( 'en-US' ) } // What: Fraction String. Why: The "Count" metric's own supporting detail is the raw picks/denominator fraction. How: This joins iteCurObj.couNum and denValNum with a slash.
-															perStr={ ( denValNum ? Math.round( ( iteCurObj.couNum / denValNum ) * 100 ) : 0 ) + '%' } // What: Percent String. Why: The "Count" metric's own headline value is a percentage of the active denominator. How: This divides iteCurObj.couNum by denValNum, guarding against a zero denominator.
+															ranFraStr={ iteCurObj.couNum.toLocaleString( 'en-US' ) + ' / ' + denValNum.toLocaleString( 'en-US' ) } // What: Rank Fraction String. Why: The "Count" metric's own supporting detail is the raw picks/denominator fraction. How: This joins iteCurObj.couNum and denValNum with a slash.
+															ranPerStr={ ( denValNum ? Math.round( ( iteCurObj.couNum / denValNum ) * 100 ) : 0 ) + '%' } // What: Rank Percent String. Why: The "Count" metric's own headline value is a percentage of the active denominator. How: This divides iteCurObj.couNum by denValNum, guarding against a zero denominator.
 														/> // What: Share Value Component. Why: The "Count" metric shows both a percentage and a raw fraction together. How: This renders the percent and the fraction as one share block.
 
 
