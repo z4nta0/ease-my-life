@@ -240,10 +240,10 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 
 
-	// #region addPicEntFun
+	// #region addPieFun
 
 	/**
-	 * addPicEntFun = Add Pick Entry Function
+	 * addPieFun = Add Pick-Entry Function
 	 *
 	 * @summary
 	 * Lands a pick as a real Today entry through addEntFun, staging the
@@ -260,12 +260,12 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 	 *
 	 * @example
 	 * ```ts
-	 * addPicEntFun(entResObj, iteIdeStr) // => void
+	 * addPieFun(entResObj, iteIdeStr) // => void
 	 * ```
 	 *
 	*/
 
-	const addPicEntFun = ( entResObj : PicResTyp, iteIdeStr : string ) => { // What: Add Pick Entry Function. Why: A forced send and a settled pick both stage the same entry, and one writer keeps them identical. How: This calls actions.addEntFun with the pick's staged updates and the picker's own patch.
+	const addPieFun = ( entResObj : PicResTyp, iteIdeStr : string ) => { // What: Add Pick-Entry Function. Why: A forced send and a settled pick both stage the same entry, and one writer keeps them identical. How: This calls actions.addEntFun with the pick's staged updates and the picker's own patch.
 
 
 		actStoObj.addEntFun( picDatObj.id, iteIdeStr, { // What: Add Today Entry Call. Why: This is the actual commit that lands the pick as a real Today entry. How: This passes every computed update alongside the picked item's own ID.
@@ -283,7 +283,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 	};
 
-	// #endregion addPicEntFun
+	// #endregion addPieFun
 
 
 
@@ -324,7 +324,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 
 
-		addPicEntFun( senResObj, senResObj.picObj.id ); // What: Add Today Entry Call. Why: This is the actual commit that lands the forced pick as a real Today entry, staged exactly like a natural pick. How: This passes the forced pick's result and its own ID to addPicEntFun.
+		addPieFun( senResObj, senResObj.picObj.id ); // What: Add Today Entry Call. Why: This is the actual commit that lands the forced pick as a real Today entry, staged exactly like a natural pick. How: This passes the forced pick's result and its own ID to addPieFun.
 
 		setSenIdeStr( iteIdeStr ); // What: Sent Row Flag Call. Why: The exact row just sent needs its own brief confirmation state. How: This writes iteIdeStr into senIdeStr.
 
@@ -898,7 +898,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 
 
-		if ( !intSenBoo ) addPicEntFun( picResObj, picResObj.picObj.id ); // What: Real Commit Guard. Why: The Pickers page tour's own "Add to Todo List" step wants the "Sent!" animation to play without a real entry landing on Today, see intSenBoo's own comment above. How: This skips the real store commit only during that exact tour step, otherwise landing the settled pick as a real Today entry.
+		if ( !intSenBoo ) addPieFun( picResObj, picResObj.picObj.id ); // What: Real Commit Guard. Why: The Pickers page tour's own "Add to Todo List" step wants the "Sent!" animation to play without a real entry landing on Today, see intSenBoo's own comment above. How: This skips the real store commit only during that exact tour step, otherwise landing the settled pick as a real Today entry.
 
 
 
