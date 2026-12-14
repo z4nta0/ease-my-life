@@ -254,7 +254,7 @@ const STA_RCD_ARR : StaRcdTyp[] = [ // What: State Record Array. Why: The checks
 async function addConFun ( curPagObj : Page ) : Promise< void > {
 
 
-	const catSecLoc = await opeConFun( curPagObj ); // What: Section Locator. Why: Every step works inside this one section's card. How: This opens the Conditionals card and finds it.
+	const catSecLoc = await opeConFun( curPagObj ); // What: Category Section Locator. Why: Every step works inside this one section's card. How: This opens the Conditionals card and finds it.
 
 
 
@@ -770,7 +770,7 @@ async function opeNamFun ( curPagObj : Page ) : Promise< void > {
 async function opeRemFun ( curPagObj : Page ) : Promise< void > {
 
 
-	const catSecLoc = curPagObj.locator( '[data-element-name-hook~="remCatSec"]' ); // What: Section Locator. Why: Every step works inside this one section's card. How: This finds it.
+	const catSecLoc = curPagObj.locator( '[data-element-name-hook~="remCatSec"]' ); // What: Category Section Locator. Why: Every step works inside this one section's card. How: This finds it.
 
 
 	await opeCasFun( catSecLoc, 'Items' ); // What: Card Section Open Call. Why: A closed card and section hide the rows a step needs. How: This opens the card when closed, then the named section when closed.
