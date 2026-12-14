@@ -1075,7 +1075,7 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 
 											<div
 												key={ curTasObj.id }
-												ref={ carOpeBoo ? opeRowRef : undefined } // What: Open Row Ref. Why: Only the open row is scrolled into view. How: This attaches opeRowRef only while this row is open.
+												ref={ carOpeBoo ? opeRowRef : undefined } // What: Open Row Reference. Why: Only the open row is scrolled into view. How: This attaches opeRowRef only while this row is open.
 
 												className={` ${ cssModObj.lisIteDiv }   ${ insIdeStr === curTasObj.id ? cssModObj.lisIteDivInsert : '' } `}
 
