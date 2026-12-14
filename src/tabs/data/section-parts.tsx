@@ -419,7 +419,7 @@ function RowAddCom ( { butRef, disValBoo, labStr, onClick, tourDisBoo, tutProBoo
 
 
 
-type RecProTyp = { ariDesStr? : string, ariExpBoo : boolean, ariInvBoo? : boolean, ariLabStr : string, butRef : ( curRefEle : HTMLElement | null ) => void, chvNesBoo? : boolean, chvSvgBoo? : boolean, claObj : Record< string, string >, edtBoo : boolean, focInpRef : React.RefObject< HTMLInputElement | null >, icoEle? : React.ReactNode, inpMaxNum : number, inpPlaStr : string, namStr : string, onChvCliFun : () => void, onNamBluFun? : () => void, onNamChaFun : ( namValStr : string ) => void, onRowCliFun : () => void, selNewFun : () => boolean, sumEle : React.ReactNode, valStr : string }; // What: Row-Header-Component Props Type. Why: Each list row's header shows a live name input while it is edited and a plain toggle button otherwise, and each list hands it that row's own text, hooks, handlers, and chevron shape. How: This types RowHeaCom's props.
+type RecProTyp = { ariDesStr? : string, ariExpBoo : boolean, ariInvBoo? : boolean, ariLabStr : string, butRef : ( curRefEle : HTMLElement | null ) => void, chvNesBoo? : boolean, chvSvgBoo? : boolean, claObj : Record< string, string >, focInpRef : React.RefObject< HTMLInputElement | null >, icoEle? : React.ReactNode, inpMaxNum : number, inpPlaStr : string, isaEdiBoo : boolean, namStr : string, onChvCliFun : () => void, onNamBluFun? : () => void, onNamChaFun : ( namValStr : string ) => void, onRowCliFun : () => void, selNewFun : () => boolean, sumEle : React.ReactNode, valStr : string }; // What: Row-Header-Component Props Type. Why: Each list row's header shows a live name input while it is edited and a plain toggle button otherwise, and each list hands it that row's own text, hooks, handlers, and chevron shape. How: This types RowHeaCom's props.
 
 // #region RowHeaCom
 
@@ -456,8 +456,6 @@ type RecProTyp = { ariDesStr? : string, ariExpBoo : boolean, ariInvBoo? : boolea
  *                            icon takes the chevron icon class, defaulting to
  *                            no class.
  * @param props.claObj      - Class Object: The caller's own module classes.
- * @param props.edtBoo      - Edit Boolean: Whether the header shows the live
- *                            name input instead of the toggle button.
  * @param props.focInpRef   - Focused Input Reference: Remembers the input
  *                            that already took focus, so a re-render doesn't
  *                            focus it again.
@@ -467,6 +465,9 @@ type RecProTyp = { ariDesStr? : string, ariExpBoo : boolean, ariInvBoo? : boolea
  *                            limit.
  * @param props.inpPlaStr   - Input Placeholder String: The name input's
  *                            placeholder.
+ * @param props.isaEdiBoo   - Is-An Editing Boolean: Whether the header
+ *                            shows the live name input instead of the toggle
+ *                            button.
  * @param props.namStr      - Name String: The name the toggle button shows.
  * @param props.onChvCliFun - On Chevron Click Function: Called when the
  *                            "Collapse" chevron button is pressed.
@@ -492,10 +493,10 @@ type RecProTyp = { ariDesStr? : string, ariExpBoo : boolean, ariInvBoo? : boolea
  *
 */
 
-function RowHeaCom ( { ariDesStr, ariExpBoo, ariInvBoo, ariLabStr, butRef, chvNesBoo, chvSvgBoo, claObj, edtBoo, focInpRef, icoEle, inpMaxNum, inpPlaStr, namStr, onChvCliFun, onNamBluFun, onNamChaFun, onRowCliFun, selNewFun, sumEle, valStr } : RecProTyp ) : React.JSX.Element {
+function RowHeaCom ( { ariDesStr, ariExpBoo, ariInvBoo, ariLabStr, butRef, chvNesBoo, chvSvgBoo, claObj, focInpRef, icoEle, inpMaxNum, inpPlaStr, isaEdiBoo, namStr, onChvCliFun, onNamBluFun, onNamChaFun, onRowCliFun, selNewFun, sumEle, valStr } : RecProTyp ) : React.JSX.Element {
 
 
-	if ( edtBoo ) { // What: Editing Branch. Why: The open row swaps its toggle button for a live name input, since a real button can't legally contain that input. How: This returns the editing div instead of falling through to the toggle button below.
+	if ( isaEdiBoo ) { // What: Editing Branch. Why: The open row swaps its toggle button for a live name input, since a real button can't legally contain that input. How: This returns the editing div instead of falling through to the toggle button below.
 
 
 		return (

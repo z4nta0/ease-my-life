@@ -704,10 +704,10 @@ function PicCarCom ( { actStoObj, buiOpeFun, canNewFun, cloIteFun, colMapObj, co
 											butRef={ trgMapObj.setFun( iteCurObj.id ) }
 											chvSvgBoo
 											claObj={ cssModObj }
-											edtBoo={ iteOpeBoo }
 											focInpRef={ focInpRef }
 											inpMaxNum={ 60 }
 											inpPlaStr='Vacuum'
+											isaEdiBoo={ iteOpeBoo }
 											namStr={ iteCurObj.name }
 											selNewFun={ () => newIteRef.current === iteCurObj.id } // What: Select New Function. Why: A brand-new item opens with a default name that typing should replace outright, while an existing item's name is edited in place. How: This is true only for the not-yet-kept new item, read when the input first takes focus.
 											sumEle={ rowSumStr } // What: Summary Element. Why: The closed row's meta line summarizes the item's state. How: This passes rowSumStr.

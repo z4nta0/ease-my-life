@@ -933,10 +933,10 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 									butRef={ trgMapObj.setFun( conCurObj.id ) }
 									chvNesBoo
 									claObj={ cssModObj }
-									edtBoo={ isaOpeBoo && !!conDraObj }
 									focInpRef={ focInpRef }
 									inpMaxNum={ 40 }
 									inpPlaStr='Skip on rainy days'
+									isaEdiBoo={ isaOpeBoo && !!conDraObj }
 									namStr={ conCurObj.name }
 									selNewFun={ () => isaPenBoo } // What: Select New Function. Why: A brand-new conditional opens with a default name that typing should replace outright, while an existing one's name is edited in place. How: This is true only for the pending new conditional, read when the input first takes focus.
 									sumEle={ <>{ /* What: Summary Element. Why: The closed row's own summary needs mode, usage count, and active state in one line. How: This joins the mode label, the picker count, and an inactive suffix when applicable. */ }

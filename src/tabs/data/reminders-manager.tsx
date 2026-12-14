@@ -1090,11 +1090,11 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 													butRef={ trgMapObj.setFun( curTasObj.id ) }
 													chvSvgBoo
 													claObj={ cssModObj }
-													edtBoo={ carOpeBoo }
 													focInpRef={ focInpRef }
 													icoEle={ <RowIcoCom isaOncBoo={ isaOncBoo } /> } // What: Icon Element. Why: A reminder row shows its type icon in both header states. How: This renders RowIcoCom, a pin while isaOncBoo is true and a calendar otherwise.
 													inpMaxNum={ 60 }
 													inpPlaStr='Take out the trash'
+													isaEdiBoo={ carOpeBoo }
 													namStr={ curTasObj.name }
 													selNewFun={ () => newAddRef.current === curTasObj.id } // What: Select New Function. Why: A brand-new reminder opens with a default name that typing should replace outright, while an existing one's name is edited in place. How: This is true only for the new reminder, read when the input first takes focus.
 													sumEle={ TAS_NAM_OBJ.sumTasFun( curTasObj ).split( ' · ' ).map( ( sumParStr, sumIndNum ) => <React.Fragment key={ sumIndNum }>{ sumIndNum > 0 && <>{ ' ' }<span aria-hidden='true'>·</span>{ ' ' }</> }{ sumParStr }</React.Fragment> ) } // What: Summary Element. Why: This is the row's own secondary, schedule-summary text, whose middle dots would otherwise be read aloud in the row button's name. How: This splits TAS_NAM_OBJ.sumTasFun's summary at its dots and renders each part with a hidden dot between them.
