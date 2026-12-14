@@ -77,7 +77,7 @@ import type { PicRcdTyp } from '../../core/data-model.ts'; // What: Picker Recor
 
 // #region Components
 
-type FrcProTyp = { butLabStr : string, isaDisBoo : boolean, namStr : string, onFilActFun : () => void, subEle : React.ReactNode }; // What: Fill-Row-Component Props Type. Why: Each ease-mode row names itself, shows its live summary, and hands its button the label, the disabled state, and the press action. How: This types FilRowCom's props.
+type FrcProTyp = { butLabStr : string, isaDisBoo : boolean, onFilActFun : () => void, rowNamStr : string, rowSumEle : React.ReactNode }; // What: Fill-Row-Component Props Type. Why: Each ease-mode row names itself, shows its live summary, and hands its button the label, the disabled state, and the press action. How: This types FilRowCom's props.
 
 // #region FilRowCom
 
@@ -95,21 +95,21 @@ type FrcProTyp = { butLabStr : string, isaDisBoo : boolean, namStr : string, onF
  * @param props.butLabStr   - Button Label String: The button's own label.
  * @param props.isaDisBoo   - Is-A Disabled Boolean: Whether the button has
  *                            nothing left to do.
- * @param props.namStr      - Name String: The row's own name.
  * @param props.onFilActFun - On Fill Action Function: Called when the button
  *                            is pressed.
- * @param props.subEle      - Sub Element: The row's live summary.
+ * @param props.rowNamStr   - Row Name String: The row's own name.
+ * @param props.rowSumEle   - Row Summary Element: The row's live summary.
  *
  * @returns The bulk-charge row.
  *
  * @example
  * ```tsx
- * FilRowCom({ butLabStr, isaDisBoo, namStr, ... }) // => <FilRowCom />
+ * FilRowCom({ butLabStr, isaDisBoo, rowNamStr, ... }) // => <FilRowCom />
  * ```
  *
 */
 
-function FilRowCom ( { butLabStr, isaDisBoo, namStr, onFilActFun, subEle } : FrcProTyp ) : React.JSX.Element {
+function FilRowCom ( { butLabStr, isaDisBoo, onFilActFun, rowNamStr, rowSumEle } : FrcProTyp ) : React.JSX.Element {
 
 
 	return (
@@ -125,9 +125,9 @@ function FilRowCom ( { butLabStr, isaDisBoo, namStr, onFilActFun, subEle } : Frc
 			<div className={ cssModObj.ediLabDiv }>{ /* What: Editor Label Div Element. Why: The row's label and its live summary belong together. How: This wraps the name and sub spans below. */ }
 
 
-				<span className={ cssModObj.ediNamSpa }>{ namStr }</span>{ /* What: Editor Name Span Element. Why: The row needs its own name. How: This renders namStr. */ }
+				<span className={ cssModObj.ediNamSpa }>{ rowNamStr }</span>{ /* What: Editor Name Span Element. Why: The row needs its own name. How: This renders rowNamStr. */ }
 
-				<span className={ cssModObj.ediSubSpa }>{ subEle }</span>{ /* What: Editor Sub Span Element. Why: The row needs a live summary of how many items still need charging. How: This renders subEle. */ }
+				<span className={ cssModObj.ediSubSpa }>{ rowSumEle }</span>{ /* What: Editor Sub Span Element. Why: The row needs a live summary of how many items still need charging. How: This renders rowSumEle. */ }
 
 
 			</div>
@@ -154,7 +154,7 @@ function FilRowCom ( { butLabStr, isaDisBoo, namStr, onFilActFun, subEle } : Frc
 
 
 
-type SlcProTyp = { ariActBoo? : boolean, ariCheBoo? : boolean, ariLabStr : string, fadBoo? : boolean, namStr : string, onTogFun : () => void, phrEle : React.ReactNode, rolStr? : 'switch' }; // What: Setting-Line-Component Props Type. Why: Each setting row names itself, explains its current state, can cross-fade that explanation, and hands its switch the state, label, role, and action. How: This types SetLinCom's props.
+type SlcProTyp = { ariActBoo? : boolean, ariCheBoo? : boolean, ariLabStr : string, expPhrEle : React.ReactNode, fadExpBoo? : boolean, onTogFun : () => void, setNamStr : string, swiRolStr? : 'switch' }; // What: Setting-Line-Component Props Type. Why: Each setting row names itself, explains its current state, can cross-fade that explanation, and hands its switch the state, label, role, and action. How: This types SetLinCom's props.
 
 // #region SetLinCom
 
@@ -174,26 +174,26 @@ type SlcProTyp = { ariActBoo? : boolean, ariCheBoo? : boolean, ariLabStr : strin
  * @param props.ariCheBoo - ARIA Checked Boolean: The switch's checked state,
  *                          for a switch role; omitted for a pressed button.
  * @param props.ariLabStr - ARIA Label String: The switch's accessible name.
- * @param props.fadBoo    - Fade Boolean: Whether the explanation cross-fades
- *                          between its two versions.
- * @param props.namStr    - Name String: The setting's own name.
+ * @param props.expPhrEle - Explanation Phrase Element: The explanation of the
+ *                          setting's current state.
+ * @param props.fadExpBoo - Fade Explanation Boolean: Whether the explanation
+ *                          cross-fades between its two versions.
  * @param props.onTogFun  - On Toggle Function: Called when the switch is
  *                          pressed.
- * @param props.phrEle    - Phrase Element: The explanation of the setting's
- *                          current state.
- * @param props.rolStr    - Role String: The switch's role, omitted for a
- *                          plain button.
+ * @param props.setNamStr - Setting Name String: The setting's own name.
+ * @param props.swiRolStr - Switch Role String: The switch's role, omitted for
+ *                          a plain button.
  *
  * @returns The setting row.
  *
  * @example
  * ```tsx
- * SetLinCom({ ariLabStr, namStr, onTogFun, ... }) // => <SetLinCom />
+ * SetLinCom({ ariLabStr, onTogFun, setNamStr, ... }) // => <SetLinCom />
  * ```
  *
 */
 
-function SetLinCom ( { ariActBoo, ariCheBoo, ariLabStr, fadBoo, namStr, onTogFun, phrEle, rolStr } : SlcProTyp ) : React.JSX.Element {
+function SetLinCom ( { ariActBoo, ariCheBoo, ariLabStr, expPhrEle, fadExpBoo, onTogFun, setNamStr, swiRolStr } : SlcProTyp ) : React.JSX.Element {
 
 
 	return (
@@ -209,14 +209,14 @@ function SetLinCom ( { ariActBoo, ariCheBoo, ariLabStr, fadBoo, namStr, onTogFun
 			<span className={ cssModObj.setLabSpa }>{ /* What: Setting Label Span Element. Why: The toggle's own name and live explanation belong together. How: This wraps the name and sub spans below. */ }
 
 
-				<span className={ cssModObj.setNamSpa }>{ namStr }</span>{ /* What: Setting Name Span Element. Why: The row needs its own name. How: This renders namStr. */ }
+				<span className={ cssModObj.setNamSpa }>{ setNamStr }</span>{ /* What: Setting Name Span Element. Why: The row needs its own name. How: This renders setNamStr. */ }
 
 				<span
-					key={ fadBoo ? ( ariActBoo ? 'on' : 'off' ) : undefined } // What: Explanation Key. Why: A fading explanation cross-fades between its two versions. How: This keys the span 'on' or 'off' from ariActBoo while fadBoo is true, so a change remounts it, and leaves it unkeyed otherwise.
+					key={ fadExpBoo ? ( ariActBoo ? 'on' : 'off' ) : undefined } // What: Explanation Key. Why: A fading explanation cross-fades between its two versions. How: This keys the span 'on' or 'off' from ariActBoo while fadExpBoo is true, so a change remounts it, and leaves it unkeyed otherwise.
 
-					className={ fadBoo ? ` ${ cssModObj.setSubSpa }   ${ cssModObj.setSubSpaFade } ` : cssModObj.setSubSpa } // What: Sub Span Class. Why: Only a fading explanation takes the fade class. How: This adds setSubSpaFade while fadBoo is true.
-				>{ /* What: Setting Sub Span Element. Why: The row needs a live one-line explanation of the current state. How: This renders phrEle. */ }
-					{ phrEle }
+					className={ fadExpBoo ? ` ${ cssModObj.setSubSpa }   ${ cssModObj.setSubSpaFade } ` : cssModObj.setSubSpa } // What: Sub Span Class. Why: Only a fading explanation takes the fade class. How: This adds setSubSpaFade while fadExpBoo is true.
+				>{ /* What: Setting Sub Span Element. Why: The row needs a live one-line explanation of the current state. How: This renders expPhrEle. */ }
+					{ expPhrEle }
 				</span>
 
 
@@ -226,7 +226,7 @@ function SetLinCom ( { ariActBoo, ariCheBoo, ariLabStr, fadBoo, namStr, onTogFun
 
 			<TogSwiCom
 				claModObj={ cssModObj }
-				swiRolStr={ rolStr }
+				swiRolStr={ swiRolStr }
 
 				ariActBoo={ ariActBoo }
 				ariCheBoo={ ariCheBoo }
@@ -404,7 +404,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 	const isaDowBoo = draPicObj.mode === 'ease-down'; // What: Is-A Down Boolean. Why: Ease-up and ease-down share most UI but need opposite "Fill"/"Refill" wording. How: This is true only for 'ease-down'.
 	const notFulNum = filAllBoo ? 0 : picIteArr.filter( ( iteCurObj ) => ( iteCurObj.value ?? 0 ) < ( PIC_NAM_OBJ.thrValFun( draPicObj.threshold ) ) ).length;   // What: Not Full Number. Why: The Fill/Refill row's own summary needs to know how many items still aren't at full charge. How: This counts none once "Fill all" is pending in the draft, otherwise every item whose own value falls short of the picker's own threshold.
 
-	const filSubEle = notFulNum === 0 // What: Fill Sub Element. Why: The Item Controls' own Fill/Refill row needs a live one-line summary of how many items still need charging. How: This picks a fully-charged message when notFulNum is 0, otherwise pluralizes the remaining count.
+	const filSubEle = notFulNum === 0 // What: Fill Subtitle Element. Why: The Item Controls' own Fill/Refill row needs a live one-line summary of how many items still need charging. How: This picks a fully-charged message when notFulNum is 0, otherwise pluralizes the remaining count.
 		? <><strong>all items</strong> are fully charged</>                                                                                 // What: All Full Branch. Why: Nothing is left to charge. How: This says every item is fully charged.
 		: <><strong>{ notFulNum } { notFulNum === 1 ? 'item' : 'items' }</strong> { notFulNum === 1 ? 'is' : 'are' } not at full charge</>; // What: Some Short Branch. Why: The user needs to know how many items still fall short. How: This names notFulNum, pluralizing item/is to match.
 
@@ -1144,12 +1144,12 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 				<SetLinCom
-					namStr='Attach a conditional'
-					phrEle={ attConObj // What: Attached Conditional Check. Why: The explanation depends on whether a conditional is attached. How: This picks one of the 2 phrases below based on attConObj.
+					expPhrEle={ attConObj // What: Attached Conditional Check. Why: The explanation depends on whether a conditional is attached. How: This picks one of the 2 phrases below based on attConObj.
 						? <>triggering rules provided by <strong>{ attConObj.name }</strong> will prevent this picker from running</>             // What: Attached Phrase. Why: With a conditional attached, its own triggering rules can stop this picker. How: This names the attached conditional.
 						: <>picker <strong>will always run</strong>. Attach a conditional to add a trigger that can prevent it from running</> // What: Unattached Phrase. Why: With nothing attached, no conditional can stop the picker, so the phrase suggests attaching one. How: This renders a fixed explanation.
 					}
-					rolStr='switch'
+					setNamStr='Attach a conditional'
+					swiRolStr='switch'
 
 					ariCheBoo={ conAttBoo }
 					ariLabStr='Attach a conditional'
@@ -1253,12 +1253,12 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 				<SetLinCom
-					fadBoo
-					namStr='In the Daily Generator'
-					phrEle={ draPicObj.includeInDaily // What: Daily Membership Check. Why: The explanation depends on whether the picker is in the Daily Generator. How: This picks one of the 2 phrases below based on draPicObj.includeInDaily.
+					expPhrEle={ draPicObj.includeInDaily // What: Daily Membership Check. Why: The explanation depends on whether the picker is in the Daily Generator. How: This picks one of the 2 phrases below based on draPicObj.includeInDaily.
 						? <>will run <strong>every time</strong> the Today page’s Daily Generator is run</> // What: Daily Phrase. Why: A member picker runs every time the generator does. How: This renders a fixed explanation.
 						: <>can only be <strong>run manually</strong> in the Pickers tab</>                 // What: Manual Phrase. Why: A non-member picker can only be run by hand. How: This renders a fixed explanation pointing at the Pickers tab.
 					}
+					fadExpBoo
+					setNamStr='In the Daily Generator'
 
 					ariActBoo={ draPicObj.includeInDaily }
 					ariLabStr={ `${ draPicObj.includeInDaily ? 'Remove from' : 'Add to' } the Daily Generator` } // What: Switch Label. Why: The accessible name should say what pressing the switch does. How: This reads "Remove from the Daily Generator" while the picker is in the Daily Generator and "Add to the Daily Generator" while it isn't.
@@ -1542,12 +1542,12 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 						<SetLinCom
-							fadBoo
-							namStr='Skip on holidays'
-							phrEle={ draPicObj.skipHolidays // What: Skip Holidays Check. Why: The explanation depends on the holiday setting. How: This picks one of the 2 phrases below based on skipHolidays.
+							expPhrEle={ draPicObj.skipHolidays // What: Skip Holidays Check. Why: The explanation depends on the holiday setting. How: This picks one of the 2 phrases below based on skipHolidays.
 								? <><strong>will not run</strong> in the Daily Generator on holidays</> // What: Skip Holidays Phrase. Why: The picker sits out holidays. How: This renders a fixed explanation.
 								: <><strong>will run</strong> in the Daily Generator on holidays</>     // What: Run Holidays Phrase. Why: The picker runs on holidays like any other day. How: This renders a fixed explanation.
 							}
+							fadExpBoo
+							setNamStr='Skip on holidays'
 
 							ariActBoo={ !!draPicObj.skipHolidays }
 							ariLabStr='Skip on holidays'
@@ -1583,12 +1583,12 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 				<SetLinCom
-					fadBoo
-					namStr='Avoid duplicate items'
-					phrEle={ draPicObj.avoidDuplicates // What: Avoid Duplicates Check. Why: The explanation depends on the duplicates setting. How: This picks one of the 2 phrases below based on avoidDuplicates.
+					expPhrEle={ draPicObj.avoidDuplicates // What: Avoid Duplicates Check. Why: The explanation depends on the duplicates setting. How: This picks one of the 2 phrases below based on avoidDuplicates.
 						? <><strong>won’t pick</strong> an item whose name is already on today’s todo list</>     // What: Avoid Duplicates Phrase. Why: The picker skips items already on today's list. How: This renders a fixed explanation.
 						: <><strong>may pick</strong> an item even if its name is already on today’s todo list</> // What: Allow Duplicates Phrase. Why: The picker may repeat an item already on today's list. How: This renders a fixed explanation.
 					}
+					fadExpBoo
+					setNamStr='Avoid duplicate items'
 
 					ariActBoo={ !!draPicObj.avoidDuplicates }
 					ariLabStr='Avoid duplicate items'
@@ -1616,8 +1616,8 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 							<FilRowCom
 								butLabStr='Fill all'
 								isaDisBoo={ picIteArr.length > 0 && notFulNum === 0 } // What: Is-A Disabled Boolean. Why: "Fill all" has nothing left to do once every item is charged, or once a "Fill all" is already pending in the draft. How: This disables the button when the picker has items and notFulNum is 0.
-								namStr='Fill'
-								subEle={ filSubEle }
+								rowNamStr='Fill'
+								rowSumEle={ filSubEle }
 
 								onFilActFun={ () => setFilAllBoo( true ) } // What: On Fill Action Function. Why: "Fill all" is part of the draft, applied to the items only when Controls is committed. How: This flips filAllBoo.
 							/> // What: Fill Row Component. Why: The "Fill" label, its live summary, and its bulk-charge button need their own row. How: This renders the row with filSubEle as its summary and the button disabled once nothing is left to charge.
@@ -1633,8 +1633,8 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 							<FilRowCom
 								butLabStr='Refill all'
 								isaDisBoo={ picIteArr.length > 0 && notFulNum === 0 } // What: Is-A Disabled Boolean. Why: "Refill all" has nothing left to do once every item is charged, or once a "Refill all" is already pending in the draft. How: This disables the button when the picker has items and notFulNum is 0.
-								namStr='Refill'
-								subEle={ filSubEle }
+								rowNamStr='Refill'
+								rowSumEle={ filSubEle }
 
 								onFilActFun={ () => setFilAllBoo( true ) } // What: On Fill Action Function. Why: "Refill all" is part of the draft, applied to the items only when Controls is committed. How: This flips filAllBoo.
 							/> // What: Fill Row Component. Why: The "Refill" label, its live summary, and its bulk-charge button need their own row. How: This renders the row with filSubEle as its summary and the button disabled once nothing is left to charge.
