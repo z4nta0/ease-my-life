@@ -318,7 +318,7 @@ function TheRowCom ( { actTheBoo, darModBoo, onActTheFun, thePalObj } : TrcProTy
 
 
 
-type TmcProTyp = { actStoObj : ActStoTyp, appCurObj : AppSetTyp, claStr : string, cusIntStr : string, heaStr : string, hooStr : string, intStr : string, theKeyArr : string[], theModStr : 'dark' | 'light' }; // What: Theme-Card-Component Props Type. Why: The Light and Dark cards differ only in their class, hook, wording, theme keys, and mode. How: This types TheCarCom's props.
+type TmcProTyp = { actStoObj : ActStoTyp, appCurObj : AppSetTyp, carClaStr : string, carHeaStr : string, cusIntStr : string, firIntStr : string, hooNamStr : string, theKeyArr : string[], theModStr : 'dark' | 'light' }; // What: Theme-Card-Component Props Type. Why: The Light and Dark cards differ only in their class, hook, wording, theme keys, and mode. How: This types TheCarCom's props.
 
 // #region TheCarCom
 
@@ -333,33 +333,33 @@ type TmcProTyp = { actStoObj : ActStoTyp, appCurObj : AppSetTyp, claStr : string
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param props.actStoObj  - Action Store Object: {@link useAppStaFun}
- * @param props.appCurObj  - Appearance Current Object: The persisted
- *                           appearance settings the rows read.
- * @param props.claStr     - Class String: The module class of this card's
- *                           outer div, theLigDiv or theDarDiv.
- * @param props.cusIntStr  - Custom Intro String: The second paragraph, about
- *                           the inverse theme a custom one creates.
- * @param props.heaStr     - Heading String: The card's subsection heading.
- * @param props.hooStr     - Hook String: This card's data-element-name-hook
- *                           value.
- * @param props.intStr     - Intro String: The first paragraph, about picking
- *                           or creating a theme.
- * @param props.theKeyArr  - Theme Key Array: The built-in theme keys, one
- *                           preset row each.
- * @param props.theModStr  - Theme Mode String: Either 'light' or 'dark',
- *                           selecting this card's mode.
+ * @param props.actStoObj - Action Store Object: {@link useAppStaFun}
+ * @param props.appCurObj - Appearance Current Object: The persisted
+ *                          appearance settings the rows read.
+ * @param props.carClaStr - Card Class String: The module class of this card's
+ *                          outer div, theLigDiv or theDarDiv.
+ * @param props.carHeaStr - Card Heading String: The card's subsection heading.
+ * @param props.cusIntStr - Custom Intro String: The second paragraph, about
+ *                          the inverse theme a custom one creates.
+ * @param props.firIntStr - First Intro String: The first paragraph, about
+ *                          picking or creating a theme.
+ * @param props.hooNamStr - Hook Name String: This card's
+ *                          data-element-name-hook value.
+ * @param props.theKeyArr - Theme Key Array: The built-in theme keys, one
+ *                          preset row each.
+ * @param props.theModStr - Theme Mode String: Either 'light' or 'dark',
+ *                          selecting this card's mode.
  *
  * @returns One card div holding a heading, 2 paragraphs, and a card surface.
  *
  * @example
  * ```tsx
- * TheCarCom({ actStoObj, appCurObj, claStr, ... }) // => <TheCarCom />
+ * TheCarCom({ actStoObj, appCurObj, carClaStr, ... }) // => <TheCarCom />
  * ```
  *
 */
 
-function TheCarCom ( { actStoObj, appCurObj, claStr, cusIntStr, heaStr, hooStr, intStr, theKeyArr, theModStr } : TmcProTyp ) : React.JSX.Element {
+function TheCarCom ( { actStoObj, appCurObj, carClaStr, carHeaStr, cusIntStr, firIntStr, hooNamStr, theKeyArr, theModStr } : TmcProTyp ) : React.JSX.Element {
 
 
 	const darModBoo = theModStr === 'dark'; // What: Dark Mode Boolean. Why: The Dark card's rows carry a dark styling hook the Light card's don't. How: This is true on the Dark card and false on the Light card.
@@ -372,15 +372,15 @@ function TheCarCom ( { actStoObj, appCurObj, claStr, cusIntStr, heaStr, hooStr, 
 
 
 		<div
-			className={ claStr }
+			className={ carClaStr }
 
-			data-element-name-hook={ hooStr }
+			data-element-name-hook={ hooNamStr }
 		>{ /* What: Theme Card Div Element. Why: A card needs its own labeled subsection, matching the Appearance section's others. How: This wraps the subsection heading, its explanatory copy, and the mode's CarSurCom. Its data-element-name-hook is read by the tours, help mode, and the test suites. */ }
 
 
-			<div className={ cssModObj.subHeaDiv }>{ heaStr }</div>{ /* What: Subsection Header Div Element. Why: The subsection needs a heading naming it, in the same style as the Appearance section's other subsections. How: This renders heaStr. */ }
+			<div className={ cssModObj.subHeaDiv }>{ carHeaStr }</div>{ /* What: Subsection Header Div Element. Why: The subsection needs a heading naming it, in the same style as the Appearance section's other subsections. How: This renders carHeaStr. */ }
 
-			<p className={ cssModObj.secSubPar }>{ intStr }</p>{ /* What: Section Sub Paragraph Element. Why: The theme picker needs explanatory copy above its own card, matching the other subsections. How: This renders intStr, the copy about picking or creating a theme. */ }
+			<p className={ cssModObj.secSubPar }>{ firIntStr }</p>{ /* What: Section Sub Paragraph Element. Why: The theme picker needs explanatory copy above its own card, matching the other subsections. How: This renders firIntStr, the copy about picking or creating a theme. */ }
 
 			<p className={ cssModObj.secSubPar }>{ cusIntStr }</p>{ /* What: Section Sub Paragraph Element. Why: The custom-theme behavior deserves its own explanatory paragraph, separate from the general picker copy above. How: This renders cusIntStr, the copy about the auto-generated inverse theme. */ }
 
@@ -474,11 +474,11 @@ function TheSecCom ( { actStoObj, staAppObj } : TscProTyp ) : React.JSX.Element 
 			<TheCarCom
 				actStoObj={ actStoObj }
 				appCurObj={ appCurObj }
-				claStr={ cssModObj.theLigDiv }
+				carClaStr={ cssModObj.theLigDiv }
+				carHeaStr='Theme · Light'
 				cusIntStr='If you create a custom light theme, the app will automatically create an inverse dark theme from those colors, which you are then free to edit afterwards.'
-				heaStr='Theme · Light'
-				hooStr='theLigDiv'
-				intStr='Pick a light-based theme below or create your own. If you enable the system preference option, the corresponding dark theme (e.g. Ink → Night) will be applied when applicable.'
+				firIntStr='Pick a light-based theme below or create your own. If you enable the system preference option, the corresponding dark theme (e.g. Ink → Night) will be applied when applicable.'
+				hooNamStr='theLigDiv'
 				theKeyArr={ LIG_THE_ARR }
 				theModStr='light'
 			/>{ /* What: Theme Card Component. Why: The Light card is its own labeled subsection, listing the light themes and the custom-light row. How: This is passed the light class, hook, wording, and theme keys. */ }
@@ -486,11 +486,11 @@ function TheSecCom ( { actStoObj, staAppObj } : TscProTyp ) : React.JSX.Element 
 			<TheCarCom
 				actStoObj={ actStoObj }
 				appCurObj={ appCurObj }
-				claStr={ cssModObj.theDarDiv }
+				carClaStr={ cssModObj.theDarDiv }
+				carHeaStr='Theme · Dark'
 				cusIntStr='If you create a custom dark theme, the app will automatically create an inverse light theme from those colors, which you are then free to edit afterwards.'
-				heaStr='Theme · Dark'
-				hooStr='theDarDiv'
-				intStr='Pick a dark-based theme below or create your own. If you enable the system preference option, the corresponding light theme (e.g. Night → Ink) will be applied when applicable.'
+				firIntStr='Pick a dark-based theme below or create your own. If you enable the system preference option, the corresponding light theme (e.g. Night → Ink) will be applied when applicable.'
+				hooNamStr='theDarDiv'
 				theKeyArr={ DAR_THE_ARR }
 				theModStr='dark'
 			/>{ /* What: Theme Card Component. Why: The Dark card is its own labeled subsection, listing the dark themes and the custom-dark row. How: This is passed the dark class, hook, wording, and theme keys. */ }
