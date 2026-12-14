@@ -61,10 +61,9 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 	{ // What: Home Link Help Item. Why: This is the on-demand help tip for the Home Link element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		...SHA_HEL_OBJ.brandMark, // What: Home Link Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title and body, and the identifier and selector below are this catalog's own.
+		...SHA_HEL_OBJ.brandMark, // What: Home Link Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title, body, and selector, and the identifier below is this catalog's own.
 
-		ideStr : 'brandMark',
-		selStr : '[data-element-name-hook~="heaLeaDiv"] [data-element-name-hook~="braMarBut"]'
+		ideStr : 'brandMark'
 
 
 	},
@@ -72,10 +71,9 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 	{ // What: Group Filter Help Item. Why: This is the on-demand help tip for the Group Filter element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // The Conditionals and Type filter rows render the same filPilBut pills inside their own conFilDiv/typFilDiv hooks (see their conditionalsFilter/typeFilter entries), so unscoped, this selector matched both rows' pills too, unioning the highlight all the way down through them.
 
 
-		...SHA_HEL_OBJ.groupFilter, // What: Group Filter Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title and body, and the identifier and selector below are this catalog's own.
+		...SHA_HEL_OBJ.groupFilter, // What: Group Filter Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title, body, and selector, and the identifier below is this catalog's own.
 
-		ideStr : 'groupFilter',
-		selStr : '[data-element-name-hook~="groFilDiv"] [data-element-name-hook~="filPilBut"]'
+		ideStr : 'groupFilter'
 
 
 	},
@@ -83,8 +81,9 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 	{ // What: Type Filter Help Item. Why: This is the on-demand help tip for the Type Filter element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
+		...SHA_HEL_OBJ.typeFilter, // What: Type Filter Spread. Why: This item's selector is the same in every catalog that explains it. How: This spreads in the shared selector, and the identifier, title, and body below are this catalog's own.
+
 		ideStr : 'typeFilter',
-		selStr : '[data-element-name-hook~="typFilDiv"] [data-element-name-hook~="filPilBut"]',
 		titStr : 'Type Filter',
 
 		bodEle : <>This filters the pickers row below by type. You can select a picker mode (Truly Random, Weighted, Dynamic Weighted, Ease Up, or Ease Down), Conditionals, or Reminders. It works independently of the Group and Conditional filters, and all three narrow the row together.</>
@@ -95,10 +94,9 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 	{ // What: Show Selector Help Item. Why: This is the on-demand help tip for the Show Selector element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		...SHA_HEL_OBJ.showSelector, // What: Show Selector Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title and body, and the identifier and selector below are this catalog's own.
+		...SHA_HEL_OBJ.showSelector, // What: Show Selector Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title, body, and selector, and the identifier below is this catalog's own.
 
-		ideStr : 'pickersFilter',
-		selStr : '[data-element-name-hook~="scoTabDiv"] [data-element-name-hook~="scoTabBut"]'
+		ideStr : 'pickersFilter'
 
 
 	},
@@ -191,11 +189,10 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 	{ // What: Conditional Card Text Help Item. Why: This is the on-demand help tip for the Conditional Card Text element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // Reused verbatim from PIC_HEL_ARR's newCondCardText, same CodConCom markup either way, missed when the other newCondName through newCondActive entries were copied over for this pass.
 
 
-		...SHA_HEL_OBJ.condCardText, // What: Conditional Card Text Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title and body, and the identifier and selector below are this catalog's own.
+		...SHA_HEL_OBJ.condCardText, // What: Conditional Card Text Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title, body, and selector, and the identifier and padding below are this catalog's own.
 
 		ideStr    : 'dataCondCardText',
-		padYcoNum : 0, // padYcoNum:0, .conConDiv--inline (the variant used here, unlike the Pickers-page card variant) has gap:0 between fields, so this bleeds into its neighbors above/below without it.
-		selStr    : '[data-element-name-hook~="forFieDiv"]:has(> [data-element-name-hook~="carTexDiv"])'
+		padYcoNum : 0 // padYcoNum:0, .conConDiv--inline (the variant used here, unlike the Pickers-page card variant) has gap:0 between fields, so this bleeds into its neighbors above/below without it.
 
 
 	},
@@ -203,11 +200,9 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 	{ // What: Conditional Type Help Item. Why: This is the on-demand help tip for the Conditional Type element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		...SHA_HEL_OBJ.condType, // What: Conditional Type Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title and body, and the identifier and selector below are this catalog's own.
+		...SHA_HEL_OBJ.condType, // What: Conditional Type Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title, body, selector, and padding, and the identifier below is this catalog's own.
 
-		ideStr    : 'dataCondType',
-		padYcoNum : 0,
-		selStr    : '[data-element-name-hook~="conConDiv"] :is([data-element-name-hook~="forFieDiv"], [data-element-name-hook~="forFieFie"]):has([data-element-name-hook~="conModDiv"])'
+		ideStr : 'dataCondType'
 
 
 	},
@@ -215,11 +210,9 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 	{ // What: Conditional Weight Help Item. Why: This is the on-demand help tip for the Conditional Weight element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		...SHA_HEL_OBJ.condRandom, // What: Conditional Weight Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title and body, and the identifier and selector below are this catalog's own.
+		...SHA_HEL_OBJ.condRandom, // What: Conditional Weight Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title, body, selector, and padding, and the identifier below is this catalog's own.
 
-		ideStr    : 'dataCondRandom',
-		padYcoNum : 0,
-		selStr    : '[data-element-name-hook~="conTypDiv"]:has([data-element-name-hook~="weiNonSpa"])'
+		ideStr : 'dataCondRandom'
 
 
 	},
@@ -227,11 +220,9 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 	{ // What: Conditional Trigger Odds Help Item. Why: This is the on-demand help tip for the Conditional Trigger Odds element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		...SHA_HEL_OBJ.condOdds, // What: Conditional Trigger Odds Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title and body, and the identifier and selector below are this catalog's own.
+		...SHA_HEL_OBJ.condOdds, // What: Conditional Trigger Odds Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title, body, selector, and padding, and the identifier below is this catalog's own.
 
-		ideStr    : 'dataCondOdds',
-		padYcoNum : 0,
-		selStr    : '[data-element-name-hook~="conTypDiv"] [data-element-name-hook~="ediRowDiv"]:has([data-element-name-hook~="weiSteDiv"])'
+		ideStr : 'dataCondOdds'
 
 
 	},
@@ -239,11 +230,9 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 	{ // What: Conditional Boost Help Item. Why: This is the on-demand help tip for the Conditional Boost element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		...SHA_HEL_OBJ.condBoost, // What: Conditional Boost Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title and body, and the identifier and selector below are this catalog's own.
+		...SHA_HEL_OBJ.condBoost, // What: Conditional Boost Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title, body, selector, and padding, and the identifier below is this catalog's own.
 
-		ideStr    : 'dataCondBoost',
-		padYcoNum : 0,
-		selStr    : '[data-element-name-hook~="conTypDiv"] [data-element-name-hook~="ediRowDiv"]:has([data-element-name-hook~="booValSpa"])'
+		ideStr : 'dataCondBoost'
 
 
 	},
@@ -251,11 +240,9 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 	{ // What: Conditional Charge Controls Help Item. Why: This is the on-demand help tip for the Conditional Charge Controls element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		...SHA_HEL_OBJ.condEaseUp, // What: Conditional Charge Controls, Ease Up Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title and body, and the identifier and selector below are this catalog's own.
+		...SHA_HEL_OBJ.condEaseUp, // What: Conditional Charge Controls, Ease Up Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title, body, selector, and padding, and the identifier below is this catalog's own.
 
-		ideStr    : 'dataCondEaseUp',
-		padYcoNum : 0,
-		selStr    : '[data-element-name-hook~="conTypDiv"] [data-element-name-hook~="ediRowDiv"][data-ease-up-active]'
+		ideStr : 'dataCondEaseUp'
 
 
 	},
@@ -263,11 +250,9 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 	{ // What: Conditional Charge Controls Help Item. Why: This is the on-demand help tip for the Conditional Charge Controls element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		...SHA_HEL_OBJ.condEaseDown, // What: Conditional Charge Controls, Ease Down Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title and body, and the identifier and selector below are this catalog's own.
+		...SHA_HEL_OBJ.condEaseDown, // What: Conditional Charge Controls, Ease Down Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title, body, selector, and padding, and the identifier below is this catalog's own.
 
-		ideStr    : 'dataCondEaseDown',
-		padYcoNum : 0,
-		selStr    : '[data-element-name-hook~="conTypDiv"] [data-element-name-hook~="ediRowDiv"][data-ease-down-active]'
+		ideStr : 'dataCondEaseDown'
 
 
 	},
@@ -275,11 +260,9 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 	{ // What: Conditional Active Toggle Help Item. Why: This is the on-demand help tip for the Conditional Active Toggle element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		...SHA_HEL_OBJ.condActive, // What: Conditional Active Toggle Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title and body, and the identifier and selector below are this catalog's own.
+		...SHA_HEL_OBJ.condActive, // What: Conditional Active Toggle Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title, body, selector, and padding, and the identifier below is this catalog's own.
 
-		ideStr    : 'dataCondActive',
-		padYcoNum : 3,
-		selStr    : '[data-element-name-hook~="conConDiv"] [data-element-name-hook~="ediRowDiv"]:has([data-element-name-hook~="togSwiBut"])'
+		ideStr : 'dataCondActive'
 
 
 	},
@@ -480,12 +463,11 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 	{ // What: Reminder Schedule Help Item. Why: This is the on-demand help tip for the Reminder Schedule element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // Reused verbatim from TOD_HEL_ARR's editReminderRepeat, same .inlEdiDiv markup, and this tab has no quickadd form for that selector's own :not(.remAddDiv *) exclusion to worry about.
 
 
-		...SHA_HEL_OBJ.reminderSchedule, // What: Reminder Schedule Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title and body, and the identifier and selector below are this catalog's own.
+		...SHA_HEL_OBJ.reminderSchedule, // What: Reminder Schedule Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title, body, and selector, and everything below is this catalog's own.
 
 		ideStr    : 'dataReminderRepeat',
 		padYcoNum : 0, // padYcoNum:0, unlike Today's card-based editor, this tab's .iteEdiDiv wrapper overrides .ediFooDiv's margin-top to 0 (through --edi-foo-mar in tabs/data/tab-data.module.css), so .schEdiDiv touches the footer row with zero gap.
-		scrBoo    : true, // scrBoo is true here too, same reasoning as Today's addReminderRepeat.
-		selStr    : '[data-element-name-hook~="inlEdiDiv"]:not([data-element-name-hook~="remAddDiv"] *) [data-element-name-hook~="schEdiDiv"]'
+		scrBoo    : true // scrBoo is true here too, same reasoning as Today's addReminderRepeat.
 
 
 	},

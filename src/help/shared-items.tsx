@@ -16,9 +16,11 @@ import type { HelIteTyp } from './catalog-item.ts'; // What: Help Item Type. Why
  * The titles and bodies of help items that more than one catalog explains the
  * same way: the conditional editor's fields, the picker cadence and toggles,
  * and the reminder schedule, which the Pickers, Data, and Today catalogs show
- * on their own pages. Each entry holds only what the catalogs agree on, since
- * each catalog's identifier, selector, and padding differ with where its
- * controls sit. A catalog spreads an entry into its own item and adds those.
+ * on their own pages. Each entry holds what the catalogs agree on: its title
+ * and body, and, where every catalog reaches the control the same way, its
+ * selector and padding (a few entries, such as the Type filter's, hold only
+ * the selector). A catalog spreads an entry into its own item and adds its
+ * identifier, plus a selector or padding only where its tab differs.
  *
  * Sections:
  *  - Constants
@@ -38,6 +40,7 @@ const SHA_HEL_OBJ = { // What: Shared Help Object. Why: Several catalogs explain
 	brandMark : { // What: Home Link Help Entry. Why: This tip's title and body are the same in every catalog that explains it. How: A catalog spreads this entry into its own item and adds its own identifier, selector, and padding.
 
 
+		selStr : '[data-element-name-hook~="heaLeaDiv"] [data-element-name-hook~="braMarBut"]',
 		titStr : 'Home Link',
 
 		bodEle : <>You can click this logo at any time to navigate back to the home page of the app, the Today page.</>
@@ -48,7 +51,9 @@ const SHA_HEL_OBJ = { // What: Shared Help Object. Why: Several catalogs explain
 	condActive : { // What: Conditional Active Toggle Help Entry. Why: This tip's title and body are the same in every catalog that explains it. How: A catalog spreads this entry into its own item and adds its own identifier, selector, and padding.
 
 
-		titStr : 'Conditional Active Toggle',
+		padYcoNum : 3, // padYcoNum: 3, opens a gap against whichever zero-pad block sits above it (Type/Weight/Odds/Boost/Charge Controls all padYcoNum: 0, see their own comment), while staying comfortably under the real 6px gap so it can't reach up into that block's own content.
+		selStr    : '[data-element-name-hook~="conConDiv"] [data-element-name-hook~="ediRowDiv"]:has([data-element-name-hook~="togSwiBut"])',
+		titStr    : 'Conditional Active Toggle',
 
 		bodEle : <>This toggles whether this conditional is currently active. Turning it off effectively disables the conditional, so its attached picker will always run regardless of the conditional’s own trigger state.</>
 
@@ -58,7 +63,9 @@ const SHA_HEL_OBJ = { // What: Shared Help Object. Why: Several catalogs explain
 	condBoost : { // What: Conditional Boost Help Entry. Why: This tip's title and body are the same in every catalog that explains it. How: A catalog spreads this entry into its own item and adds its own identifier, selector, and padding.
 
 
-		titStr : 'Conditional Boost',
+		padYcoNum : 0,
+		selStr    : '[data-element-name-hook~="conTypDiv"] [data-element-name-hook~="ediRowDiv"]:has([data-element-name-hook~="booValSpa"])',
+		titStr    : 'Conditional Boost',
 
 		bodEle : <>This is the conditional’s current boost, which climbs by a percentage each time it doesn’t trigger and resets to 0 the next time it does. A higher boost makes it more likely to trigger.</>
 
@@ -68,6 +75,7 @@ const SHA_HEL_OBJ = { // What: Shared Help Object. Why: Several catalogs explain
 	condCardText : { // What: Conditional Card Text Help Entry. Why: This tip's title and body are the same in every catalog that explains it. How: A catalog spreads this entry into its own item and adds its own identifier, selector, and padding.
 
 
+		selStr : '[data-element-name-hook~="forFieDiv"]:has(> [data-element-name-hook~="carTexDiv"])',
 		titStr : 'Conditional Card Text',
 
 		bodEle : <>This is the text that will show on the card that appears in your todo list whenever this conditional suppresses any attached pickers.</>
@@ -78,7 +86,9 @@ const SHA_HEL_OBJ = { // What: Shared Help Object. Why: Several catalogs explain
 	condEaseDown : { // What: Conditional Charge Controls, Ease Down Help Entry. Why: This tip's title and body are the same in every catalog that explains it. How: A catalog spreads this entry into its own item and adds its own identifier, selector, and padding.
 
 
-		titStr : 'Conditional Charge Controls',
+		padYcoNum : 0,
+		selStr    : '[data-element-name-hook~="conTypDiv"] [data-element-name-hook~="ediRowDiv"][data-ease-down-active]',
+		titStr    : 'Conditional Charge Controls',
 
 		bodEle : (
 
@@ -104,7 +114,9 @@ const SHA_HEL_OBJ = { // What: Shared Help Object. Why: Several catalogs explain
 	condEaseUp : { // What: Conditional Charge Controls, Ease Up Help Entry. Why: This tip's title and body are the same in every catalog that explains it. How: A catalog spreads this entry into its own item and adds its own identifier, selector, and padding.
 
 
-		titStr : 'Conditional Charge Controls',
+		padYcoNum : 0,
+		selStr    : '[data-element-name-hook~="conTypDiv"] [data-element-name-hook~="ediRowDiv"][data-ease-up-active]',
+		titStr    : 'Conditional Charge Controls',
 
 		bodEle : (
 
@@ -130,7 +142,9 @@ const SHA_HEL_OBJ = { // What: Shared Help Object. Why: Several catalogs explain
 	condOdds : { // What: Conditional Trigger Odds Help Entry. Why: This tip's title and body are the same in every catalog that explains it. How: A catalog spreads this entry into its own item and adds its own identifier, selector, and padding.
 
 
-		titStr : 'Conditional Trigger Odds',
+		padYcoNum : 0,
+		selStr    : '[data-element-name-hook~="conTypDiv"] [data-element-name-hook~="ediRowDiv"]:has([data-element-name-hook~="weiSteDiv"])',
+		titStr    : 'Conditional Trigger Odds',
 
 		bodEle : <>This adjusts the conditional’s chance to trigger each time it runs. A higher percentage makes it more likely to trigger, and a lower percentage makes it less likely.</>
 
@@ -140,7 +154,9 @@ const SHA_HEL_OBJ = { // What: Shared Help Object. Why: Several catalogs explain
 	condRandom : { // What: Conditional Weight Help Entry. Why: This tip's title and body are the same in every catalog that explains it. How: A catalog spreads this entry into its own item and adds its own identifier, selector, and padding.
 
 
-		titStr : 'Conditional Weight',
+		padYcoNum : 0,
+		selStr    : '[data-element-name-hook~="conTypDiv"]:has([data-element-name-hook~="weiNonSpa"])',
+		titStr    : 'Conditional Weight',
 
 		bodEle : <>Truly Random conditionals have no adjustable settings. Every time this conditional runs, it has an equal 50/50 chance to trigger.</>
 
@@ -150,7 +166,9 @@ const SHA_HEL_OBJ = { // What: Shared Help Object. Why: Several catalogs explain
 	condType : { // What: Conditional Type Help Entry. Why: This tip's title and body are the same in every catalog that explains it. How: A catalog spreads this entry into its own item and adds its own identifier, selector, and padding.
 
 
-		titStr : 'Conditional Type',
+		padYcoNum : 0,
+		selStr    : '[data-element-name-hook~="conConDiv"] :is([data-element-name-hook~="forFieDiv"], [data-element-name-hook~="forFieFie"]):has([data-element-name-hook~="conModDiv"])',
+		titStr    : 'Conditional Type',
 
 		bodEle : <>This is where you choose the rule this conditional follows each time it runs. Each option below explains its own ruleset, so have a read through them to see which one fits best.</>
 
@@ -160,6 +178,7 @@ const SHA_HEL_OBJ = { // What: Shared Help Object. Why: Several catalogs explain
 	groupFilter : { // What: Group Filter Help Entry. Why: This tip's title and body are the same in every catalog that explains it. How: A catalog spreads this entry into its own item and adds its own identifier, selector, and padding.
 
 
+		selStr : '[data-element-name-hook~="groFilDiv"] [data-element-name-hook~="filPilBut"]',
 		titStr : 'Group Filter',
 
 		bodEle : <>This filters the pickers row below by group, which is extremely useful if you have created a lot of pickers.</>
@@ -276,6 +295,7 @@ const SHA_HEL_OBJ = { // What: Shared Help Object. Why: Several catalogs explain
 	reminderSchedule : { // What: Reminder Schedule Help Entry. Why: This tip's title and body are the same in every catalog that explains it. How: A catalog spreads this entry into its own item and adds its own identifier, selector, and padding.
 
 
+		selStr : '[data-element-name-hook~="inlEdiDiv"]:not([data-element-name-hook~="remAddDiv"] *) [data-element-name-hook~="schEdiDiv"]',
 		titStr : 'Reminder Schedule',
 
 		bodEle : (
@@ -306,15 +326,24 @@ const SHA_HEL_OBJ = { // What: Shared Help Object. Why: Several catalogs explain
 	showSelector : { // What: Show Selector Help Entry. Why: This tip's title and body are the same in every catalog that explains it. How: A catalog spreads this entry into its own item and adds its own identifier, selector, and padding.
 
 
+		selStr : '[data-element-name-hook~="scoTabDiv"] [data-element-name-hook~="scoTabBut"]',
 		titStr : 'Show Selector',
 
 		bodEle : <>This selects what the rest of the page shows: conditionals, reminders, a specific picker, or everything all at once.</>
 
 
+	},
+
+	typeFilter : { // What: Type Filter Selector Help Entry. Why: This tip's selector is the same in every catalog that explains it, while each catalog words its own title and body. How: A catalog spreads this entry into its own item and adds its own identifier, title, and body.
+
+
+		selStr : '[data-element-name-hook~="typFilDiv"] [data-element-name-hook~="filPilBut"]'
+
+
 	}
 
 
-} satisfies Record< string, Pick< HelIteTyp, 'bodEle' > & Partial< Pick< HelIteTyp, 'titStr' > > >;
+} satisfies Record< string, Partial< Pick< HelIteTyp, 'bodEle' | 'padYcoNum' | 'selStr' | 'titStr' > > >;
 
 // #endregion Constants
 

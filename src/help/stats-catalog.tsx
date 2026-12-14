@@ -55,10 +55,9 @@ const STA_HEL_ARR : HelIteTyp[] = [ // What: Stats Help Array. Why: This is the 
 	{ // What: Home Link Help Item. Why: This is the on-demand help tip for the Home Link element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		...SHA_HEL_OBJ.brandMark, // What: Home Link Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title and body, and the identifier and selector below are this catalog's own.
+		...SHA_HEL_OBJ.brandMark, // What: Home Link Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title, body, and selector, and the identifier below is this catalog's own.
 
-		ideStr : 'brandMark',
-		selStr : '[data-element-name-hook~="heaLeaDiv"] [data-element-name-hook~="braMarBut"]'
+		ideStr : 'brandMark'
 
 
 	},
@@ -66,10 +65,9 @@ const STA_HEL_ARR : HelIteTyp[] = [ // What: Stats Help Array. Why: This is the 
 	{ // What: Group Filter Help Item. Why: This is the on-demand help tip for the Group Filter element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		...SHA_HEL_OBJ.groupFilter, // What: Group Filter Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title and body, and the identifier and selector below are this catalog's own.
+		...SHA_HEL_OBJ.groupFilter, // What: Group Filter Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title, body, and selector, and the identifier below is this catalog's own.
 
-		ideStr : 'groupFilter',
-		selStr : '[data-element-name-hook~="groFilDiv"] [data-element-name-hook~="filPilBut"]'
+		ideStr : 'groupFilter'
 
 
 	},
@@ -77,8 +75,9 @@ const STA_HEL_ARR : HelIteTyp[] = [ // What: Stats Help Array. Why: This is the 
 	{ // What: Type Filter Help Item. Why: This is the on-demand help tip for the Type Filter element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
+		...SHA_HEL_OBJ.typeFilter, // What: Type Filter Spread. Why: This item's selector is the same in every catalog that explains it. How: This spreads in the shared selector, and the identifier, title, and body below are this catalog's own.
+
 		ideStr : 'typeFilter',
-		selStr : '[data-element-name-hook~="typFilDiv"] [data-element-name-hook~="filPilBut"]',
 		titStr : 'Type Filter',
 
 		bodEle : <>This filters the pickers row below by type. You can select a picker mode (Truly Random, Weighted, Dynamic Weighted, Ease Up, or Ease Down), Conditionals, or Reminders. It works independently of the Group filter above, and both narrow the row together.</>
@@ -89,10 +88,9 @@ const STA_HEL_ARR : HelIteTyp[] = [ // What: Stats Help Array. Why: This is the 
 	{ // What: Show Selector Help Item. Why: This is the on-demand help tip for the Show Selector element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		...SHA_HEL_OBJ.showSelector, // What: Show Selector Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title and body, and the identifier and selector below are this catalog's own.
+		...SHA_HEL_OBJ.showSelector, // What: Show Selector Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title, body, and selector, and the identifier below is this catalog's own.
 
-		ideStr : 'pickersFilter',
-		selStr : '[data-element-name-hook~="scoTabDiv"] [data-element-name-hook~="scoTabBut"]'
+		ideStr : 'pickersFilter'
 
 
 	},

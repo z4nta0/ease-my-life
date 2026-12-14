@@ -110,10 +110,9 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 	{ // What: Home Link Help Item. Why: This is the on-demand help tip for the Home Link element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
-		...SHA_HEL_OBJ.brandMark, // What: Home Link Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title and body, and the identifier and selector below are this catalog's own.
+		...SHA_HEL_OBJ.brandMark, // What: Home Link Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title, body, and selector, and the identifier below is this catalog's own.
 
-		ideStr : 'brandMark',
-		selStr : '[data-element-name-hook~="heaLeaDiv"] [data-element-name-hook~="braMarBut"]'
+		ideStr : 'brandMark'
 
 
 	},
@@ -350,7 +349,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 
 	// #region Editing A Picker Item
 
-	// This is reachable from Today's own "Edit" button too, not just the Data tab (DAT_HEL_ARR explains the same 7 items from EDI_HEL_OBJ in editor-items.tsx, which holds their shared identifiers, titles, bodies, and selectors, scoped through .entEdiDiv, that class is shared verbatim by both tabs since it's literally the same EntEdiCom component either way). // Two selectors differ, so each catalog adds its own: Today's own name field lives right on the card (.entNamInp, EntCarCom's own markup), not inside .entEdiDiv like Data's .rowNamInp does, and Data's footer selector also requires the "Delete" button through a :has().
+	// This is reachable from Today's own "Edit" button too, not just the Data tab (DAT_HEL_ARR explains the same 7 items from EDI_HEL_OBJ in editor-items.tsx, which holds their shared identifiers, titles, bodies, and selectors, scoped through .entEdiDiv, that class is shared verbatim by both tabs since it's literally the same EntEdiCom component either way). // Two selectors differ, so a catalog adds its own where its tab differs: Today's own name field lives right on the card (.entNamInp, EntCarCom's own markup), not inside .entEdiDiv like Data's .rowNamInp does, and Data's footer selector also requires the "Delete" button through a :has().
 	{ // What: Item Name Help Item. Why: This is the on-demand help tip for the Item Name element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
@@ -404,9 +403,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 	{ // What: Delete / Cancel / Save Help Item. Why: This is the on-demand help tip for the Delete / Cancel / Save element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // selStr targets .ediFooDiv (the shared wrapper), not the plain footer alone, "Delete" swaps that sibling out for .ediFooDiv--confirm (its own "Cancel"/"Delete" pair), which a selector scoped to the plain footer would miss entirely once that swap happens: no dim-mask hole, and the click-guard would treat its buttons as off-target and block them, making the confirmation genuinely unreachable while help mode is on.
 
 
-		...EDI_HEL_OBJ.itemFoot, // What: Item Footer Spread. Why: This item's identifier, title, padding, and body are the same in every catalog that explains the item editor. How: This spreads in the shared item, and the selector below is this catalog's own.
-
-		selStr : '[data-element-name-hook~="entEdiDiv"] [data-element-name-hook~="ediFooDiv"] button'
+		...EDI_HEL_OBJ.itemFoot, // What: Item Footer Spread. Why: This item's identifier, title, padding, and body are the same in every catalog that explains the item editor. How: This spreads in the shared item, selector included.
 
 
 	},
@@ -500,11 +497,10 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 	{ // What: Reminder Schedule Help Item. Why: This is the on-demand help tip for the Reminder Schedule element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // inlEdiDiv is shared markup used by the Add Reminder quick-add form and by an existing reminder's own editor (this item). :not([data-element-name-hook~="remAddDiv"] *) excludes the quick-add form, since remAddDiv wraps its own inlEdiDiv and would otherwise show a second "Reminder Schedule" badge whenever that form is open.
 
 
-		...SHA_HEL_OBJ.reminderSchedule, // What: Reminder Schedule Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title and body, and the identifier and selector below are this catalog's own.
+		...SHA_HEL_OBJ.reminderSchedule, // What: Reminder Schedule Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title, body, and selector, and everything below is this catalog's own.
 
 		ideStr : 'editReminderRepeat',
-		scrBoo : true, // scrBoo is true here too, same reasoning as addReminderRepeat above.
-		selStr : '[data-element-name-hook~="inlEdiDiv"]:not([data-element-name-hook~="remAddDiv"] *) [data-element-name-hook~="schEdiDiv"]'
+		scrBoo : true // scrBoo is true here too, same reasoning as addReminderRepeat above.
 
 
 	},

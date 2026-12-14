@@ -17,10 +17,9 @@ import type { HelIteTyp } from './catalog-item.ts'; // What: Help Item Type. Why
  * ui/entry-editor.tsx), which each page that shows the editor explains in
  * its own catalog. Each entry holds everything those catalogs agree on
  * (identifier, title, padding, body, and, where every tab reaches the part
- * the same way, its selector). The footer entry carries no selector, since
- * each tab reaches it differently, and a catalog spreads an entry into its
- * own item, adding a selector only where its tab differs (Today's name
- * field).
+ * the same way, its selector). A catalog spreads an entry into its own item,
+ * adding a selector only where its tab differs (Today's name field and Data's
+ * footer).
  *
  * Sections:
  *  - Helpers
@@ -182,6 +181,7 @@ const EDI_HEL_OBJ = { // What: Editor Help Object. Why: The item editor's help i
 
 
 		ideStr : 'itemFoot',
+		selStr : '[data-element-name-hook~="entEdiDiv"] [data-element-name-hook~="ediFooDiv"] button',
 		titStr : 'Delete / Cancel / Save',
 
 		bodEle : (
