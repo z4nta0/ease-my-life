@@ -302,7 +302,7 @@ const remVisFun = ( tasRcdObj : TasRcdTyp, staAppObj : StaAppTyp, dayIsoStr : st
  *
 */
 
-const tarDayFun = ( picRcdObj : PicRcdTyp, yeaValNum : number, monValNum : number, fieNamStr : 'anchorDay' | 'anchorDom' ) : number => monDayFun( picRcdObj.dateMode === 'nthWeekday', yeaValNum, monValNum, picRcdObj.nthOrdinal ?? 1, picRcdObj.nthWeekday ?? 0, picRcdObj[ fieNamStr ] ?? 1 ); // What: Target-Day-Month Day Function. Why: Monthly and yearly anchors are a day number or an nth weekday. How: This resolves the anchor day for a given month.
+const tarDayFun = ( picRcdObj : PicRcdTyp, yeaValNum : number, monValNum : number, fieNamStr : 'anchorDay' | 'anchorDom' ) : number => monDayFun( picRcdObj.dateMode === 'nthWeekday', yeaValNum, monValNum, picRcdObj.nthOrdinal ?? 1, picRcdObj.nthWeekday ?? 0, picRcdObj[ fieNamStr ] ?? 1 ); // What: Target Day Function. Why: Monthly and yearly anchors are a day number or an nth weekday. How: This resolves the anchor day for a given month.
 
 // #endregion tarDayFun
 
