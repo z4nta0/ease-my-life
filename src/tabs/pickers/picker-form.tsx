@@ -357,15 +357,15 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 
 
-	const raiCleRef = React.useRef< ( () => void ) | null >( null ); // What: Rail Cleanup Reference. Why: The edge-fade cue on the conditional rail (matching the app's other horizontal rails) needs its own teardown function remembered across callback-ref re-invocations. How: This holds whatever cleanup function raiCalFun most recently registered, run and cleared at the top of every subsequent call.
-	const raiNodRef = React.useRef< HTMLElement | null >( null );    // What: Rail Node Reference. Why: The scroll-to-start effect and the reorder animation below both need to read back the same DOM node raiCalFun most recently attached to. How: This mirrors whatever element is currently mounted, or null while the rail itself isn't rendered.
+	const raiCleRef = React.useRef< ( () => void ) | null >( null ); // What: Rail Cleanup Reference. Why: The edge-fade cue on the conditional rail (matching the app's other horizontal rails) needs its own teardown function remembered across callback-ref re-invocations. How: This holds whatever cleanup function raiCalRef most recently registered, run and cleared at the top of every subsequent call.
+	const raiNodRef = React.useRef< HTMLElement | null >( null );    // What: Rail Node Reference. Why: The scroll-to-start effect and the reorder animation below both need to read back the same DOM node raiCalRef most recently attached to. How: This mirrors whatever element is currently mounted, or null while the rail itself isn't rendered.
 
 
 
-	// #region raiCalFun
+	// #region raiCalRef
 
 	/**
-	 * raiCalFun = Rail Callback Function
+	 * raiCalRef = Rail Callback Reference
 	 *
 	 * @summary
 	 * The callback ref for the create form's conditional pill rail. ColDisCom
@@ -385,12 +385,12 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 	 *
 	 * @example
 	 * ```ts
-	 * raiCalFun(raiCurEle) // => void
+	 * raiCalRef(raiCurEle) // => void
 	 * ```
 	 *
 	*/
 
-	const raiCalFun = React.useCallback( ( raiCurEle : HTMLElement | null ) => { // What: Rail Callback Function. Why: ColDisCom (below) mounts this rail one render after conAttBoo flips true (it mounts its children from an effect once open flips), so a plain useEffect keyed on conAttBoo would fire while the ref is still null and never get another chance to run once the rail actually appears; a callback ref, which fires as the DOM node attaches (and with null when it detaches), plus a ResizeObserver, which re-fires whenever conditionals are added/removed and the rail's content width changes, sidesteps that race entirely. How: This registers a scroll listener and a ResizeObserver on whatever element the rail's own ref prop attaches to below, tearing down the previous ones first.
+	const raiCalRef = React.useCallback( ( raiCurEle : HTMLElement | null ) => { // What: Rail Callback Reference. Why: ColDisCom (below) mounts this rail one render after conAttBoo flips true (it mounts its children from an effect once open flips), so a plain useEffect keyed on conAttBoo would fire while the ref is still null and never get another chance to run once the rail actually appears; a callback ref, which fires as the DOM node attaches (and with null when it detaches), plus a ResizeObserver, which re-fires whenever conditionals are added/removed and the rail's content width changes, sidesteps that race entirely. How: This registers a scroll listener and a ResizeObserver on whatever element the rail's own ref prop attaches to below, tearing down the previous ones first.
 
 
 		if ( raiCleRef.current ) { // What: Previous Cleanup Guard. Why: A remount (or unmount) must not leave the prior element's own listeners dangling. How: This runs and clears whatever teardown function was registered for the previous element, if any.
@@ -419,7 +419,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 	}, [] ); // What: Callback Dependency Array. Why: This callback ref never needs to change identity; the element it receives is a normal parameter, not a dependency. How: An empty array means React never has to detach and reattach it across renders.
 
-	// #endregion raiCalFun
+	// #endregion raiCalRef
 
 
 
@@ -1384,7 +1384,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 
 									<div
-										ref={ raiCalFun }
+										ref={ raiCalRef }
 
 										className={ cssModObj.conRaiDiv }
 

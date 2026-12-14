@@ -4631,7 +4631,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 											ediModBoo={ ediModBoo }
 											leaTasSet={ leaTasSet }
 											logOpeBoo={ opeLogStr === '__reminders' }
-											secRefFun={ ( secCurEle ) => { secEleRef.current[ '__reminders' ] = secCurEle; } } // What: Section Reference Callback. Why: The scroll-spy and jump code need the Reminders section's DOM node. How: This stores the node in secEleRef under '__reminders'.
+											secCalRef={ ( secCurEle ) => { secEleRef.current[ '__reminders' ] = secCurEle; } } // What: Section Callback Reference. Why: The scroll-spy and jump code need the Reminders section's DOM node. How: This stores the node in secEleRef under '__reminders'.
 											setActEdiStr={ setActEdiStr }
 											staAppObj={ staAppObj }
 

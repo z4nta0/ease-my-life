@@ -261,7 +261,7 @@ function SetInfCom ( { labTexStr, subTexStr } : SicProTyp ) : React.JSX.Element 
 
 
 
-type LwcProTyp = { butRefFun : ( curRefEle : HTMLElement | null ) => void, className : string, 'data-element-name-hook' : string, labTexStr : string, onClick : () => void, subTexStr : string }; // What: Legal-Row-Component Props Type. Why: Each legal document row names its document and opens it. How: This types LegRowCom's props.
+type LwcProTyp = { butCalRef : ( curRefEle : HTMLElement | null ) => void, className : string, 'data-element-name-hook' : string, labTexStr : string, onClick : () => void, subTexStr : string }; // What: Legal-Row-Component Props Type. Why: Each legal document row names its document and opens it. How: This types LegRowCom's props.
 
 // #region LegRowCom
 
@@ -274,7 +274,7 @@ type LwcProTyp = { butRefFun : ( curRefEle : HTMLElement | null ) => void, class
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param props.butRefFun              - Button Reference Function: The
+ * @param props.butCalRef              - Button Callback Reference: The
  *                                       callback ref that records the "View"
  *                                       button, so closing the document can
  *                                       hand focus back to it.
@@ -298,7 +298,7 @@ type LwcProTyp = { butRefFun : ( curRefEle : HTMLElement | null ) => void, class
  *
 */
 
-function LegRowCom ( { butRefFun, className, 'data-element-name-hook' : hooNamStr, labTexStr, onClick, subTexStr } : LwcProTyp ) : React.JSX.Element {
+function LegRowCom ( { butCalRef, className, 'data-element-name-hook' : hooNamStr, labTexStr, onClick, subTexStr } : LwcProTyp ) : React.JSX.Element {
 
 
 	return (
@@ -319,7 +319,7 @@ function LegRowCom ( { butRefFun, className, 'data-element-name-hook' : hooNamSt
 
 
 			<button
-				ref={ butRefFun }
+				ref={ butCalRef }
 
 				className={ cssModObj.docOpeBut }
 
@@ -1944,7 +1944,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 							<LegRowCom
-								butRefFun={ trgMapObj.setFun( 'privacy' ) }
+								butCalRef={ trgMapObj.setFun( 'privacy' ) }
 								className={ cssModObj.priRowDiv }
 
 								data-element-name-hook='priRowDiv'
@@ -1958,7 +1958,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 							<LegRowCom
-								butRefFun={ trgMapObj.setFun( 'terms' ) }
+								butCalRef={ trgMapObj.setFun( 'terms' ) }
 								className={ cssModObj.terRowDiv }
 
 								data-element-name-hook='terRowDiv'

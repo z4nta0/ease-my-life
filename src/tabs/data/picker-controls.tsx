@@ -458,14 +458,14 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 	const [ conAttBoo, setConAttBoo ] = React.useState( !!draPicObj.conditionalId ); // What: Conditional Attached Boolean And Setter. Why: The "Attach a conditional" toggle needs its own on/off state, seeded from whether this picker already has one attached. How: This starts true when draPicObj.conditionalId is already set, and is flipped by the switch button below.
 
 	const raiCleRef = React.useRef< ( () => void ) | null >( null ); // What: Rail Cleanup Reference. Why: The rail's own scroll/resize wiring needs to be torn down and rebuilt on every reattach. How: This holds whichever cleanup function the last attachment registered.
-	const raiNodRef = React.useRef< HTMLElement | null >( null );    // What: Rail Node Reference. Why: The shared reorder animation and the scroll reset effect below need a stable handle on the rail's own live DOM node. How: This is written by raiRefFun below and read by useFliRaiFun and the scroll reset effect.
+	const raiNodRef = React.useRef< HTMLElement | null >( null );    // What: Rail Node Reference. Why: The shared reorder animation and the scroll reset effect below need a stable handle on the rail's own live DOM node. How: This is written by raiCalRef below and read by useFliRaiFun and the scroll reset effect.
 
 
 
-	// #region raiRefFun
+	// #region raiCalRef
 
 	/**
-	 * raiRefFun = Rail Reference Function
+	 * raiCalRef = Rail Callback Reference
 	 *
 	 * @summary
 	 * The callback ref for the conditional pill rail. Every attach first tears
@@ -484,12 +484,12 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 	 *
 	 * @example
 	 * ```ts
-	 * raiRefFun(raiCurEle) // => void
+	 * raiCalRef(raiCurEle) // => void
 	 * ```
 	 *
 	*/
 
-	const raiRefFun = React.useCallback( ( raiCurEle : HTMLElement | null ) => { // What: Rail Reference Function. Why: The conditional pill rail needs its own scroll/resize wiring set up on attach and torn down on every reattach or detach. How: This is passed directly as the rail div's own ref prop.
+	const raiCalRef = React.useCallback( ( raiCurEle : HTMLElement | null ) => { // What: Rail Callback Reference. Why: The conditional pill rail needs its own scroll/resize wiring set up on attach and torn down on every reattach or detach. How: This is passed directly as the rail div's own ref prop.
 
 
 		if ( raiCleRef.current ) { // What: Previous Cleanup Guard. Why: A prior attachment's own listeners must not leak past this new attach/detach. How: This calls and clears whatever cleanup function the last attachment registered, if any.
@@ -516,9 +516,9 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 		raiCleRef.current = wirEdgFun( raiCurEle ); // What: Rail Fade Wiring. Why: The rail's own edge-fade attributes must follow its scrolling and its width for as long as it stays attached, and the next attach or detach must be able to tear that wiring down. How: This stores the cleanup wirEdgFun returns, which updates once, listens for scroll, and observes size.
 
 
-	}, [] ); // What: Callback Dependency Array. Why: raiRefFun only closes over refs and stable functions it defines itself, none of which ever change identity. How: An empty array means React never needs to recreate this callback.
+	}, [] ); // What: Callback Dependency Array. Why: raiCalRef only closes over refs and stable functions it defines itself, none of which ever change identity. How: An empty array means React never needs to recreate this callback.
 
-	// #endregion raiRefFun
+	// #endregion raiCalRef
 
 
 
@@ -532,7 +532,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 	React.useLayoutEffect( () => { // What: Conditional Rail Scroll Reset Effect. Why: When the attached conditional changes, the pinned pill moves to the rail's start, which should be scrolled into view. How: This glides the rail back to its left edge when the attached conditional, the toggle, or the conditional count changes and the rail isn't already there.
 
 
-		const raiCurEle = raiNodRef.current; // What: Rail Current Element. Why: There is nothing to scroll before the rail itself has mounted. How: This reads the live node raiRefFun last wrote.
+		const raiCurEle = raiNodRef.current; // What: Rail Current Element. Why: There is nothing to scroll before the rail itself has mounted. How: This reads the live node raiCalRef last wrote.
 
 
 		if ( !raiCurEle ) return; // What: No Rail Guard. Why: The rail may not be mounted yet, such as while its own ColDisCom is still closed. How: This bails out of the effect early when there is no rail element to scroll.
@@ -1182,7 +1182,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 							<div
-								ref={ raiRefFun }
+								ref={ raiCalRef }
 
 								className={ cssModObj.conRaiDiv }
 

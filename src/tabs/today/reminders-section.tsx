@@ -148,7 +148,7 @@ function InlEdiCom ( { draTasObj, onCloEdiFun, onDelTasFun, onPatTasFun, onSavTa
 
 
 
-type RccProTyp = { actStoObj : ActStoTyp, cheDatObj? : Date, cheRefFun? : ( curRefEle : HTMLElement | null ) => void, draNamStr? : string, ediRefFun? : ( curRefEle : HTMLElement | null ) => void, extClaStr? : string, isaOpeBoo? : boolean, isaTutBoo? : boolean, jusCheStr? : string | null, onAniEndFun? : ( aniEveObj : React.AnimationEvent ) => void, onEdiTasFun? : () => void, onPlaTutFun? : ( touKinStr : string, touIdeStr : string ) => void, onRenTasFun? : ( renNamStr : string ) => void, onSkiTasFun? : () => void, onTogTasFun? : ( tasRcdObj : TasRcdTyp ) => void, onUncTutFun? : ( touIdeStr : string ) => void, skiRefFun? : ( curRefEle : HTMLElement | null ) => void, tasRcdObj : TasRcdTyp, tutDonBoo? : boolean }; // What: Reminder-Card-Component Props Type. Why: A reminder card renders either a due reminder with its check, edit, rename, and skip actions, or a sample's tutorial launcher, which passes only a few of them. How: This types RemCarCom's props, with everything beyond the actions bag and the reminder optional.
+type RccProTyp = { actStoObj : ActStoTyp, cheCalRef? : ( curRefEle : HTMLElement | null ) => void, cheDatObj? : Date, draNamStr? : string, ediCalRef? : ( curRefEle : HTMLElement | null ) => void, extClaStr? : string, isaOpeBoo? : boolean, isaTutBoo? : boolean, jusCheStr? : string | null, onAniEndFun? : ( aniEveObj : React.AnimationEvent ) => void, onEdiTasFun? : () => void, onPlaTutFun? : ( touKinStr : string, touIdeStr : string ) => void, onRenTasFun? : ( renNamStr : string ) => void, onSkiTasFun? : () => void, onTogTasFun? : ( tasRcdObj : TasRcdTyp ) => void, onUncTutFun? : ( touIdeStr : string ) => void, skiCalRef? : ( curRefEle : HTMLElement | null ) => void, tasRcdObj : TasRcdTyp, tutDonBoo? : boolean }; // What: Reminder-Card-Component Props Type. Why: A reminder card renders either a due reminder with its check, edit, rename, and skip actions, or a sample's tutorial launcher, which passes only a few of them. How: This types RemCarCom's props, with everything beyond the actions bag and the reminder optional.
 
 // #region RemCarCom
 
@@ -166,14 +166,14 @@ type RccProTyp = { actStoObj : ActStoTyp, cheDatObj? : Date, cheRefFun? : ( curR
  * @author z4nta0 <https://github.com/z4nta0>
  *
  * @param props.actStoObj   - Action Store Object: {@link useAppStaFun}
- * @param props.cheDatObj   - Check Date Object: {@link ancDatObj}
- * @param props.cheRefFun   - Check Reference Function: The callback ref that
+ * @param props.cheCalRef   - Check Callback Reference: The callback ref that
  *                            records this card's check button, so a neighbor's
  *                            delete or skip can hand focus to it.
+ * @param props.cheDatObj   - Check Date Object: {@link ancDatObj}
  * @param props.draNamStr   - Draft Name String: The open editor's draft name,
  *                            shown in the name input instead of the real one,
  *                            or undefined when this card isn't being edited.
- * @param props.ediRefFun   - Edit Reference Function: The callback ref that
+ * @param props.ediCalRef   - Edit Callback Reference: The callback ref that
  *                            records this card's "Edit" button, so its editor
  *                            hands focus back to it when it closes.
  * @param props.extClaStr   - Extra Class String: Extra module class name(s)
@@ -198,7 +198,7 @@ type RccProTyp = { actStoObj : ActStoTyp, cheDatObj? : Date, cheRefFun? : ( curR
  * @param props.onTogTasFun - On Toggle Task Function: {@link onTogDonFun}
  * @param props.onUncTutFun - On Uncheck Tutorial Function: Un-resolves this
  *                            sample's own mini-tour.
- * @param props.skiRefFun   - Skip Reference Function: The callback ref that
+ * @param props.skiCalRef   - Skip Callback Reference: The callback ref that
  *                            records this card's "Skip" button, so its skip
  *                            confirm hands focus back to it when it closes.
  * @param props.tasRcdObj   - Task Record Object: The reminder/task record this
@@ -218,7 +218,7 @@ type RccProTyp = { actStoObj : ActStoTyp, cheDatObj? : Date, cheRefFun? : ( curR
  *
 */
 
-function RemCarCom ( { actStoObj, cheDatObj, cheRefFun, draNamStr, ediRefFun, extClaStr = '', isaOpeBoo, isaTutBoo, jusCheStr, onAniEndFun, onEdiTasFun, onPlaTutFun, onRenTasFun, onSkiTasFun, onTogTasFun, onUncTutFun, skiRefFun, tasRcdObj, tutDonBoo } : RccProTyp ) : React.JSX.Element {
+function RemCarCom ( { actStoObj, cheCalRef, cheDatObj, draNamStr, ediCalRef, extClaStr = '', isaOpeBoo, isaTutBoo, jusCheStr, onAniEndFun, onEdiTasFun, onPlaTutFun, onRenTasFun, onSkiTasFun, onTogTasFun, onUncTutFun, skiCalRef, tasRcdObj, tutDonBoo } : RccProTyp ) : React.JSX.Element {
 
 
 	if ( isaTutBoo ) { // What: Tutorial Branch. Why: A still-hidden sample reminder renders as a mini-tour launcher card instead of a real due-reminder row. How: This returns the launcher card's own markup outright, never falling through to the real row below.
@@ -305,7 +305,7 @@ function RemCarCom ( { actStoObj, cheDatObj, cheRefFun, draNamStr, ediRefFun, ex
 
 
 			<CheButCom
-				ref={ cheRefFun }
+				ref={ cheCalRef }
 
 				ariSubStr={ tasRcdObj.name }
 				claModObj={ cssModObj }
@@ -381,7 +381,7 @@ function RemCarCom ( { actStoObj, cheDatObj, cheRefFun, draNamStr, ediRefFun, ex
 
 
 				<button
-					ref={ skiRefFun }
+					ref={ skiCalRef }
 
 					className={ cssModObj.actIcoBut }
 
@@ -413,7 +413,7 @@ function RemCarCom ( { actStoObj, cheDatObj, cheRefFun, draNamStr, ediRefFun, ex
 
 
 				<button
-					ref={ ediRefFun }
+					ref={ ediCalRef }
 
 					className={ cssModObj.actIcoBut }
 
@@ -459,7 +459,7 @@ function RemCarCom ( { actStoObj, cheDatObj, cheRefFun, draNamStr, ediRefFun, ex
 
 
 
-type RscProTyp = { actEdiStr : string | null, actStoObj : ActStoTyp, ariTasSet : Set< string >, cheExiBoo : boolean, ediModBoo : boolean, leaTasSet : Set< string >, logOpeBoo : boolean, onGriDowFun : ( poiEveObj : React.PointerEvent< HTMLElement > ) => void, onPlaTutFun : ( touKinStr : string, touIdeStr : string ) => void, onTogLogFun : () => void, onUncTutFun : ( touIdeStr : string ) => void, secRefFun : ( secCurEle : HTMLElement | null ) => void, setActEdiStr : React.Dispatch< React.SetStateAction< string | null > >, staAppObj : StaAppTyp }; // What: Reminder-Section-Component Props Type. Why: The Reminders section lists today's reminders and shares Today's single open-editor slot, Edit Mode, and log panel. How: This types RemSecCom's props.
+type RscProTyp = { actEdiStr : string | null, actStoObj : ActStoTyp, ariTasSet : Set< string >, cheExiBoo : boolean, ediModBoo : boolean, leaTasSet : Set< string >, logOpeBoo : boolean, onGriDowFun : ( poiEveObj : React.PointerEvent< HTMLElement > ) => void, onPlaTutFun : ( touKinStr : string, touIdeStr : string ) => void, onTogLogFun : () => void, onUncTutFun : ( touIdeStr : string ) => void, secCalRef : ( secCurEle : HTMLElement | null ) => void, setActEdiStr : React.Dispatch< React.SetStateAction< string | null > >, staAppObj : StaAppTyp }; // What: Reminder-Section-Component Props Type. Why: The Reminders section lists today's reminders and shares Today's single open-editor slot, Edit Mode, and log panel. How: This types RemSecCom's props.
 
 // #region RemSecCom
 
@@ -487,7 +487,7 @@ type RscProTyp = { actEdiStr : string | null, actStoObj : ActStoTyp, ariTasSet :
  * @param props.onTogLogFun  - On Toggle Log Function: Toggles the day-log
  *                             panel above.
  * @param props.onUncTutFun  - On Uncheck Tutorial Function: {@link uncTutFun}
- * @param props.secRefFun    - Section Reference Function: A ref callback
+ * @param props.secCalRef    - Section Callback Reference: A ref callback
  *                             registering this section's own DOM node by group
  *                             key.
  * @param props.setActEdiStr - Set Active Editor String: {@link setActEdiStr}
@@ -504,7 +504,7 @@ type RscProTyp = { actEdiStr : string | null, actStoObj : ActStoTyp, ariTasSet :
  *
 */
 
-function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, leaTasSet, logOpeBoo, onGriDowFun, onPlaTutFun, onTogLogFun, onUncTutFun, secRefFun, setActEdiStr, staAppObj } : RscProTyp ) : React.JSX.Element {
+function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, leaTasSet, logOpeBoo, onGriDowFun, onPlaTutFun, onTogLogFun, onUncTutFun, secCalRef, setActEdiStr, staAppObj } : RscProTyp ) : React.JSX.Element {
 
 
 	// #region Due And Tutorial Lists
@@ -1016,7 +1016,7 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 
 
 		<section
-			ref={ secRefFun }
+			ref={ secCalRef }
 
 			className={ cssModObj.todGroSec }
 
@@ -1280,10 +1280,10 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 
 						<RemCarCom
 							actStoObj={ actStoObj }
+							cheCalRef={ trgMapObj.setFun( 'che:' + curTasObj.id ) }
 							cheDatObj={ ancDatObj }
-							cheRefFun={ trgMapObj.setFun( 'che:' + curTasObj.id ) }
 							draNamStr={ opeDraObj && opeDraObj.id === curTasObj.id ? opeDraObj.name : undefined } // What: Draft Name String. Why: While this card's editor is open, its name input edits the draft's name instead of the real one. How: This passes the draft's name only when the draft belongs to this reminder.
-							ediRefFun={ trgMapObj.setFun( 'edi:' + curTasObj.id ) }
+							ediCalRef={ trgMapObj.setFun( 'edi:' + curTasObj.id ) }
 							extClaStr={ insIdeStr === curTasObj.id // What: Card Class Pick. Why: A card plays at most one entrance or exit animation, picked by which transition it is currently in. How: This checks each transition in priority order below, falling back to no class.
 								? cssModObj.todCarArtInserting                   // What: Just Added Class. Why: A newly added card plays its entrance animation. How: This applies while insIdeStr matches this card.
 								: rmvIdeStr === curTasObj.id                     // What: Removing Check. Why: A card being deleted plays its exit animation next in priority. How: This compares rmvIdeStr against this card.
@@ -1296,7 +1296,7 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 							}
 							isaOpeBoo={ opeTasStr === curTasObj.id }
 							jusCheStr={ jusCheStr }
-							skiRefFun={ trgMapObj.setFun( 'ski:' + curTasObj.id ) }
+							skiCalRef={ trgMapObj.setFun( 'ski:' + curTasObj.id ) }
 							tasRcdObj={ curTasObj }
 
 							onAniEndFun={ ( aniEveObj ) => { // What: On Animate End Function. Why: This card's own collapse-in/out animations must clear their own staged flags, and only for the card's own outer element, not a bubbled child animation. How: This guards on the real target first, then clears insIdeStr and/or runs the deferred remove/skip action.
