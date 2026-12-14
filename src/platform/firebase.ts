@@ -65,7 +65,8 @@ type AccUsrTyp = { emaStr : string | null, paiBoo : boolean, uidStr : string }; 
 
 // #region Constants
 
-const EMU_HOS_STR = import.meta.env.VITE_FIREBASE_EMULATOR; // What: Emulator Host String. Why: Tests must never touch the real project. How: This is the emulator's host when the build sets one, undefined otherwise.
+const CAP_SIT_STR = '6Ld3-gEuAAAAAOjgeHsfUH17av5IeQqNXyZASjtz'; // What: reCAPTCHA Site String. Why: App Check proves the app is genuine through the project's reCAPTCHA Enterprise key. How: This is the key's public site key, registered for easemylife.app.
+const EMU_HOS_STR = import.meta.env.VITE_FIREBASE_EMULATOR;     // What: Emulator Host String. Why: Tests must never touch the real project. How: This is the emulator's host when the build sets one, undefined otherwise.
 
 const FIR_CON_OBJ = { // What: Firebase Config Object. Why: The SDK has to know which project to connect to. How: These are the project's public web app settings.
 
@@ -79,8 +80,6 @@ const FIR_CON_OBJ = { // What: Firebase Config Object. Why: The SDK has to know 
 
 
 };
-
-const REC_SIT_STR = '6Ld3-gEuAAAAAOjgeHsfUH17av5IeQqNXyZASjtz'; // What: reCAPTCHA Site String. Why: App Check proves the app is genuine through the project's reCAPTCHA Enterprise key. How: This is the key's public site key, registered for easemylife.app.
 
 // #endregion Constants
 
@@ -102,7 +101,7 @@ if ( !EMU_HOS_STR ) { // What: App Check Start Check. Why: Firebase should serve
 
 
 		isTokenAutoRefreshEnabled : true,                                          // What: Is Token Auto Refresh Enabled. Why: The token should stay fresh for as long as the app is open. How: This renews the token before it expires, for as long as the app is open.
-		provider                  : new ReCaptchaEnterpriseProvider( REC_SIT_STR ) // What: Provider. Why: On the web, reCAPTCHA Enterprise checks the app is genuine. How: This creates the provider with the project's site key.
+		provider                  : new ReCaptchaEnterpriseProvider( CAP_SIT_STR ) // What: Provider. Why: On the web, reCAPTCHA Enterprise checks the app is genuine. How: This creates the provider with the project's site key.
 
 
 	} );
