@@ -341,7 +341,7 @@ function LegRowCom ( { butRefFun, className, 'data-element-name-hook' : hooNamSt
 
 
 
-type SkcProTyp = { className : string, 'data-element-name-hook' : string, groNamStr : string, heaTexStr : string, intStr : string, motNotEle : React.ReactNode, onChange : ( optValStr : string ) => void, onPreStyFun : ( optValStr : string ) => void, preEle : React.JSX.Element, radOptArr : { hinStr : string, labStr : string, valStr : string }[], value : string }; // What: Style-Picker-Component Props Type. Why: The celebration and picker-animation subsections differ only in their copy, options, saved value, and preview. How: This types StyPicCom's props.
+type SkcProTyp = { className : string, 'data-element-name-hook' : string, groNamStr : string, heaIntStr : string, heaTexStr : string, livPreEle : React.JSX.Element, motNotEle : React.ReactNode, onChange : ( optValStr : string ) => void, onPreStyFun : ( optValStr : string ) => void, radOptArr : { hinStr : string, labStr : string, valStr : string }[], value : string }; // What: Style-Picker-Component Props Type. Why: The celebration and picker-animation subsections differ only in their copy, options, saved value, and preview. How: This types StyPicCom's props.
 
 // #region StyPicCom
 
@@ -364,19 +364,19 @@ type SkcProTyp = { className : string, 'data-element-name-hook' : string, groNam
  *                                       forwarded onto it.
  * @param props.groNamStr              - Group Name String: The radio group's
  *                                       own name.
+ * @param props.heaIntStr              - Heading Intro String: The short line
+ *                                       under the heading.
  * @param props.heaTexStr              - Heading Text String: The
  *                                       subsection's heading, also the radio
  *                                       group's label.
- * @param props.intStr                 - Intro String: The short line under
- *                                       the heading.
+ * @param props.livPreEle              - Live Preview Element: The live preview
+ *                                       drawn beneath the radios.
  * @param props.motNotEle              - Motion Note Element: The
  *                                       reduced-motion note, or null.
  * @param props.onChange               - On Change: Saves the newly chosen
  *                                       style.
  * @param props.onPreStyFun            - On Preview Style Function: Plays a
  *                                       preview of an option's style.
- * @param props.preEle                 - Preview Element: The live preview
- *                                       drawn beneath the radios.
  * @param props.radOptArr              - Radio Option Array: One { valStr,
  *                                       labStr, hinStr } entry per style.
  * @param props.value                  - Value: The currently chosen style.
@@ -390,7 +390,7 @@ type SkcProTyp = { className : string, 'data-element-name-hook' : string, groNam
  *
 */
 
-function StyPicCom ( { className, 'data-element-name-hook' : hooNamStr, groNamStr, heaTexStr, intStr, motNotEle, onChange, onPreStyFun, preEle, radOptArr, value } : SkcProTyp ) : React.JSX.Element {
+function StyPicCom ( { className, 'data-element-name-hook' : hooNamStr, groNamStr, heaIntStr, heaTexStr, livPreEle, motNotEle, onChange, onPreStyFun, radOptArr, value } : SkcProTyp ) : React.JSX.Element {
 
 
 	return (
@@ -405,7 +405,7 @@ function StyPicCom ( { className, 'data-element-name-hook' : hooNamStr, groNamSt
 
 			<div className={ cssModObj.subHeaDiv }>{ heaTexStr }</div>{ /* What: Subsection Header Div Element. Why: This subsection names itself with the shared subsection heading style. How: This renders heaTexStr. */ }
 
-			<p className={ cssModObj.secSubPar }>{ intStr }</p>{ /* What: Section Sub Paragraph Element. Why: This subsection needs its own short intro line beneath its heading. How: This renders intStr. */ }
+			<p className={ cssModObj.secSubPar }>{ heaIntStr }</p>{ /* What: Section Sub Paragraph Element. Why: This subsection needs its own short intro line beneath its heading. How: This renders heaIntStr. */ }
 
 			{ motNotEle }{ /* What: Reduced Motion Note Element. Why: A user who prefers reduced motion needs to know this animation won't play on its own, only on demand here. How: This renders the note handed in as motNotEle, or nothing. */ }
 
@@ -429,7 +429,7 @@ function StyPicCom ( { className, 'data-element-name-hook' : hooNamStr, groNamSt
 
 
 
-				{ preEle }{ /* What: Preview Element. Why: The user should be able to actually watch each style before committing to it. How: This renders the preview element handed in as preEle. */ }
+				{ livPreEle }{ /* What: Preview Element. Why: The user should be able to actually watch each style before committing to it. How: This renders the preview element handed in as livPreEle. */ }
 
 
 			</CarSurCom>
@@ -1309,10 +1309,9 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 							data-element-name-hook='celStyDiv'
 
 							groNamStr='completionStyle'
+							heaIntStr='Pick which animation will play when all tasks are marked as completed inside of the Today page.'
 							heaTexStr='Completion celebration'
-							intStr='Pick which animation will play when all tasks are marked as completed inside of the Today page.'
-							motNotEle={ motNotFun( 'celebrations' ) } // What: Reduced Motion Note. Why: A user who prefers reduced motion needs to know this animation won't play on its own, only on demand here. How: This is motNotFun's own note naming "celebrations", or null while redMotBoo is false.
-							preEle={ ( // What: Celebration Preview Element. Why: The user should be able to watch each celebration style before committing to it. How: This is the preview that plays celStyStr, replaying every time celTokNum bumps.
+							livPreEle={ ( // What: Celebration Preview Element. Why: The user should be able to watch each celebration style before committing to it. How: This is the preview that plays celStyStr, replaying every time celTokNum bumps.
 
 
 								<CelPreCom
@@ -1322,6 +1321,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 							) }
+							motNotEle={ motNotFun( 'celebrations' ) } // What: Reduced Motion Note. Why: A user who prefers reduced motion needs to know this animation won't play on its own, only on demand here. How: This is motNotFun's own note naming "celebrations", or null while redMotBoo is false.
 							radOptArr={ [ // What: Celebration Option Array. Why: The celebration picker needs one row per supported completion style. How: Each entry follows StyRadCom's own { valStr, labStr, hinStr } option shape.
 
 
@@ -1345,10 +1345,9 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 							data-element-name-hook='picAniDiv'
 
 							groNamStr='pickAnim'
+							heaIntStr='Pick which animation will play when the “Pick One” button is clicked inside of the Pickers page.'
 							heaTexStr='Picker animation'
-							intStr='Pick which animation will play when the “Pick One” button is clicked inside of the Pickers page.'
-							motNotEle={ motNotFun( 'this animation' ) } // What: Reduced Motion Note. Why: A user who prefers reduced motion needs to know this animation won't play on its own, only on demand here. How: This is motNotFun's own note naming "this animation", or null while redMotBoo is false.
-							preEle={ ( // What: Picker Animation Preview Element. Why: The user should be able to watch each picker-animation style before committing to it. How: This is the preview that plays picPreStr while a preview is active, otherwise the selected pickAnim, replaying every time picTokNum bumps.
+							livPreEle={ ( // What: Picker Animation Preview Element. Why: The user should be able to watch each picker-animation style before committing to it. How: This is the preview that plays picPreStr while a preview is active, otherwise the selected pickAnim, replaying every time picTokNum bumps.
 
 
 								<PicAniCom
@@ -1358,6 +1357,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 							) }
+							motNotEle={ motNotFun( 'this animation' ) } // What: Reduced Motion Note. Why: A user who prefers reduced motion needs to know this animation won't play on its own, only on demand here. How: This is motNotFun's own note naming "this animation", or null while redMotBoo is false.
 							radOptArr={ [ // What: Picker Animation Option Array. Why: The picker-animation picker needs one row per supported reveal style. How: Each entry follows StyRadCom's own { valStr, labStr, hinStr } option shape.
 
 
