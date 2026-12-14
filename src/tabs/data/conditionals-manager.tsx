@@ -266,7 +266,7 @@ function ConEdiCom ( { actStoObj, conDraObj, curConObj, isaNewBoo, namErrStr, on
 
 
 					<EdiFooCom
-						claObj={ cssModObj }
+						claModObj={ cssModObj }
 						delMesStr={ `Delete the “${ curConObj.name }” conditional? Pickers using it will be detached. This can’t be undone.` }
 						isaNewBoo={ isaNewBoo }
 						savDisBoo={ !!namErrStr }
@@ -932,7 +932,7 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 								<RowHeaCom
 									butRef={ trgMapObj.setFun( conCurObj.id ) }
 									chvNesBoo
-									claObj={ cssModObj }
+									claModObj={ cssModObj }
 									focInpRef={ focInpRef }
 									inpMaxNum={ 40 }
 									inpPlaStr='Skip on rainy days'

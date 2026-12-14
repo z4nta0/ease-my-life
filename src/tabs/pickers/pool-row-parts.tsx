@@ -107,7 +107,7 @@ const aniEndFun = ( aniEveObj : React.AnimationEvent, delIteFun : ( iteIdeStr : 
 
 // #region Components
 
-type EdcProTyp = { claObj : Record< string, string >, curIteObj : Pick< IteRcdTyp, 'id' | 'name' >, disEdiBoo? : boolean, iteCouNum : number, onEdiFun : () => void, reqFocFun : ReturnType< typeof useFocHanFun >, setConDelStr : ( nexIdeStr : string | null ) => void, trgMapObj : ReturnType< typeof useTrgMapFun > }; // What: Edit-Delete-Component Props Type. Why: A pool row's edit and delete buttons need the item they name, the pool's size, and the caller's own edit and focus handling. How: This types EdiDelCom's props.
+type EdcProTyp = { claModObj : Record< string, string >, curIteObj : Pick< IteRcdTyp, 'id' | 'name' >, disEdiBoo? : boolean, iteCouNum : number, onEdiFun : () => void, reqFocFun : ReturnType< typeof useFocHanFun >, setConDelStr : ( nexIdeStr : string | null ) => void, trgMapObj : ReturnType< typeof useTrgMapFun > }; // What: Edit-Delete-Component Props Type. Why: A pool row's edit and delete buttons need the item they name, the pool's size, and the caller's own edit and focus handling. How: This types EdiDelCom's props.
 
 // #region EdiDelCom
 
@@ -121,8 +121,8 @@ type EdcProTyp = { claObj : Record< string, string >, curIteObj : Pick< IteRcdTy
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param props.claObj       - Class Object: The caller's own module classes,
- *                             which style the buttons.
+ * @param props.claModObj    - Class Module Object: The caller's own module
+ *                             classes, which style the buttons.
  * @param props.curIteObj    - Current Item Object: The item the buttons name.
  * @param props.disEdiBoo    - Disable Edit Boolean: Whether both buttons are
  *                             disabled, as while a tour holds the row; absent
@@ -140,12 +140,12 @@ type EdcProTyp = { claObj : Record< string, string >, curIteObj : Pick< IteRcdTy
  *
  * @example
  * ```tsx
- * EdiDelCom({ claObj, curIteObj, disEdiBoo, ... }) // => <EdiDelCom />
+ * EdiDelCom({ claModObj, curIteObj, disEdiBoo, ... }) // => <EdiDelCom />
  * ```
  *
 */
 
-function EdiDelCom ( { claObj, curIteObj, disEdiBoo, iteCouNum, onEdiFun, reqFocFun, setConDelStr, trgMapObj } : EdcProTyp ) : React.JSX.Element {
+function EdiDelCom ( { claModObj, curIteObj, disEdiBoo, iteCouNum, onEdiFun, reqFocFun, setConDelStr, trgMapObj } : EdcProTyp ) : React.JSX.Element {
 
 
 	return (
@@ -157,7 +157,7 @@ function EdiDelCom ( { claObj, curIteObj, disEdiBoo, iteCouNum, onEdiFun, reqFoc
 			<button
 				ref={ trgMapObj.setFun( `edi:${ curIteObj.id }` ) }
 
-				className={ claObj.pooEdiBut }
+				className={ claModObj.pooEdiBut }
 
 				disabled={ disEdiBoo }
 				type='button'
@@ -170,7 +170,7 @@ function EdiDelCom ( { claObj, curIteObj, disEdiBoo, iteCouNum, onEdiFun, reqFoc
 
 
 				<IcoSvgCom
-					className={ claObj.pooEdiSvg }
+					className={ claModObj.pooEdiSvg }
 
 					icoNamStr='ediEle'
 					sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
@@ -185,7 +185,7 @@ function EdiDelCom ( { claObj, curIteObj, disEdiBoo, iteCouNum, onEdiFun, reqFoc
 
 
 				<InfTipCom
-					className={ claObj.pooDelSpa }
+					className={ claModObj.pooDelSpa }
 
 					actNamStr='Delete'
 					labTexStr='Pickers require at least 2 items in their list. Add another item first, or delete the entire picker instead.'
@@ -207,7 +207,7 @@ function EdiDelCom ( { claObj, curIteObj, disEdiBoo, iteCouNum, onEdiFun, reqFoc
 				<button
 					ref={ trgMapObj.setFun( `del:${ curIteObj.id }` ) }
 
-					className={ claObj.pooDelBut }
+					className={ claModObj.pooDelBut }
 
 					disabled={ disEdiBoo }
 					type='button'
@@ -219,7 +219,7 @@ function EdiDelCom ( { claObj, curIteObj, disEdiBoo, iteCouNum, onEdiFun, reqFoc
 
 
 					<IcoSvgCom
-						className={ claObj.pooDelSvg }
+						className={ claModObj.pooDelSvg }
 
 						icoNamStr='traEle'
 						sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
@@ -244,7 +244,7 @@ function EdiDelCom ( { claObj, curIteObj, disEdiBoo, iteCouNum, onEdiFun, reqFoc
 
 
 
-type IacProTyp = { claObj : Record< string, string >, cmtDraFun : () => void, disAddBoo? : boolean, draIteObj : IteRcdTyp | null, ediCloBoo : boolean, ediIteStr : string | null, iteArr : IteRcdTyp[], newIteObj : IteRcdTyp | null | undefined, onAddFun : () => void, opePenFun : () => void, patDraFun : ( patValObj : Partial< IteRcdTyp > ) => void, picDatObj : Partial< PicRcdTyp > | null, picIteArr? : IteRcdTyp[], reqFocFun : ReturnType< typeof useFocHanFun >, setEdiCloBoo : ( ediCloBoo : boolean ) => void, setEdiIteStr : ( nexIdeStr : string | null ) => void, shoNewFun : ( newIteObj : IteRcdTyp ) => React.JSX.Element, trgMapObj : ReturnType< typeof useTrgMapFun > }; // What: Item-Add-Component Props Type. Why: The slot below a pool holds an open item editor, a new-item editor, or the plain "Add Item" button, and hands every edit, close, and add back to its caller. How: This types IteAddCom's props.
+type IacProTyp = { claModObj : Record< string, string >, cmtDraFun : () => void, disAddBoo? : boolean, draIteObj : IteRcdTyp | null, ediCloBoo : boolean, ediIteStr : string | null, iteArr : IteRcdTyp[], newIteObj : IteRcdTyp | null | undefined, onAddFun : () => void, opePenFun : () => void, patDraFun : ( patValObj : Partial< IteRcdTyp > ) => void, picDatObj : Partial< PicRcdTyp > | null, picIteArr? : IteRcdTyp[], reqFocFun : ReturnType< typeof useFocHanFun >, setEdiCloBoo : ( ediCloBoo : boolean ) => void, setEdiIteStr : ( nexIdeStr : string | null ) => void, shoNewFun : ( newIteObj : IteRcdTyp ) => React.JSX.Element, trgMapObj : ReturnType< typeof useTrgMapFun > }; // What: Item-Add-Component Props Type. Why: The slot below a pool holds an open item editor, a new-item editor, or the plain "Add Item" button, and hands every edit, close, and add back to its caller. How: This types IteAddCom's props.
 
 // #region IteAddCom
 
@@ -262,8 +262,8 @@ type IacProTyp = { claObj : Record< string, string >, cmtDraFun : () => void, di
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param props.claObj       - Class Object: The caller's own module classes,
- *                             which style the "Add Item" button.
+ * @param props.claModObj    - Class Module Object: The caller's own module
+ *                             classes, which style the "Add Item" button.
  * @param props.cmtDraFun    - Commit Draft Function: Applies the open item's
  *                             draft to the item on "Save".
  * @param props.disAddBoo    - Disable Add Boolean: Whether the "Add Item"
@@ -303,12 +303,12 @@ type IacProTyp = { claObj : Record< string, string >, cmtDraFun : () => void, di
  *
  * @example
  * ```tsx
- * IteAddCom({ claObj, cmtDraFun, draIteObj, ... }) // => <IteAddCom />
+ * IteAddCom({ claModObj, cmtDraFun, draIteObj, ... }) // => <IteAddCom />
  * ```
  *
 */
 
-function IteAddCom ( { claObj, cmtDraFun, disAddBoo = false, draIteObj, ediCloBoo, ediIteStr, iteArr, newIteObj, onAddFun, opePenFun, patDraFun, picDatObj, picIteArr, reqFocFun, setEdiCloBoo, setEdiIteStr, shoNewFun, trgMapObj } : IacProTyp ) : React.JSX.Element | null {
+function IteAddCom ( { claModObj, cmtDraFun, disAddBoo = false, draIteObj, ediCloBoo, ediIteStr, iteArr, newIteObj, onAddFun, opePenFun, patDraFun, picDatObj, picIteArr, reqFocFun, setEdiCloBoo, setEdiIteStr, shoNewFun, trgMapObj } : IacProTyp ) : React.JSX.Element | null {
 
 
 	if ( ediIteStr ) { // What: Existing Item Editor Branch. Why: An existing item's own editor takes priority whenever one is open. How: This looks up the live item (needed while the editor closes and to notice a deletion) and renders its editor, or nothing if it vanished.
@@ -381,7 +381,7 @@ function IteAddCom ( { claObj, cmtDraFun, disAddBoo = false, draIteObj, ediCloBo
 		<button
 			ref={ trgMapObj.setFun( 'iteAdd' ) }
 
-			className={ claObj.iteAddBut }
+			className={ claModObj.iteAddBut }
 
 			data-element-name-hook='iteAddBut'
 
@@ -393,7 +393,7 @@ function IteAddCom ( { claObj, cmtDraFun, disAddBoo = false, draIteObj, ediCloBo
 
 
 			<IcoSvgCom
-				className={ claObj.iteAddSvg }
+				className={ claModObj.iteAddSvg }
 
 				icoNamStr='pluEle'
 				sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
@@ -416,7 +416,7 @@ function IteAddCom ( { claObj, cmtDraFun, disAddBoo = false, draIteObj, ediCloBo
 
 
 
-type PdcProTyp = { canConFun : () => void, claObj : Record< string, string >, conLeaBoo : boolean, curIteObj : Pick< IteRcdTyp, 'id' | 'name' >, iteArr : Array< Pick< IteRcdTyp, 'id' > >, reqFocFun : ReturnType< typeof useFocHanFun >, setConDelStr : ( nexIdeStr : string | null ) => void, setRmvIdeStr : ( nexIdeStr : string | null ) => void, trgMapObj : ReturnType< typeof useTrgMapFun > }; // What: Pool-Delete-Component Props Type. Why: A pool row's delete confirm needs the item it names, the pool it leaves, and the caller's own confirm, removal, and focus handling. How: This types PooDelCom's props.
+type PdcProTyp = { canConFun : () => void, claModObj : Record< string, string >, conLeaBoo : boolean, curIteObj : Pick< IteRcdTyp, 'id' | 'name' >, iteArr : Array< Pick< IteRcdTyp, 'id' > >, reqFocFun : ReturnType< typeof useFocHanFun >, setConDelStr : ( nexIdeStr : string | null ) => void, setRmvIdeStr : ( nexIdeStr : string | null ) => void, trgMapObj : ReturnType< typeof useTrgMapFun > }; // What: Pool-Delete-Component Props Type. Why: A pool row's delete confirm needs the item it names, the pool it leaves, and the caller's own confirm, removal, and focus handling. How: This types PooDelCom's props.
 
 // #region PooDelCom
 
@@ -434,8 +434,8 @@ type PdcProTyp = { canConFun : () => void, claObj : Record< string, string >, co
  * @param props.canConFun    - Cancel Confirm Function: Called when "Cancel" is
  *                             pressed, after it asks for focus on the row's
  *                             "Delete".
- * @param props.claObj       - Class Object: The caller's own module classes,
- *                             which style the confirm.
+ * @param props.claModObj    - Class Module Object: The caller's own module
+ *                             classes, which style the confirm.
  * @param props.conLeaBoo    - Confirm Leaving Boolean: Whether the confirm is
  *                             playing its leaving animation after "Cancel".
  * @param props.curIteObj    - Current Item Object: The item the confirm names.
@@ -452,25 +452,25 @@ type PdcProTyp = { canConFun : () => void, claObj : Record< string, string >, co
  *
  * @example
  * ```tsx
- * PooDelCom({ canConFun, claObj, conLeaBoo, ... }) // => <PooDelCom />
+ * PooDelCom({ canConFun, claModObj, conLeaBoo, ... }) // => <PooDelCom />
  * ```
  *
 */
 
-function PooDelCom ( { canConFun, claObj, conLeaBoo, curIteObj, iteArr, reqFocFun, setConDelStr, setRmvIdeStr, trgMapObj } : PdcProTyp ) : React.JSX.Element {
+function PooDelCom ( { canConFun, claModObj, conLeaBoo, curIteObj, iteArr, reqFocFun, setConDelStr, setRmvIdeStr, trgMapObj } : PdcProTyp ) : React.JSX.Element {
 
 
 	return (
 
 
-		<div className={` ${ claObj.delConDiv }   ${ conLeaBoo ? claObj.delConDivLeaving : '' } `}>{ /* What: Delete Confirm Div Element. Why: The delete question and its "Cancel"/"Delete" buttons form one block. How: This wraps delMesSpa and delActDiv. Its leaving modifier slides it back out once the delete is cancelled. */ }
+		<div className={` ${ claModObj.delConDiv }   ${ conLeaBoo ? claModObj.delConDivLeaving : '' } `}>{ /* What: Delete Confirm Div Element. Why: The delete question and its "Cancel"/"Delete" buttons form one block. How: This wraps delMesSpa and delActDiv. Its leaving modifier slides it back out once the delete is cancelled. */ }
 
 
-			<span className={ claObj.delMesSpa }>Delete <strong>{ curIteObj.name }</strong>?</span>{ /* What: Delete Message Span Element. Why: The user must see exactly which item they're about to remove. How: This renders curIteObj.name inside the fixed question text. */ }
+			<span className={ claModObj.delMesSpa }>Delete <strong>{ curIteObj.name }</strong>?</span>{ /* What: Delete Message Span Element. Why: The user must see exactly which item they're about to remove. How: This renders curIteObj.name inside the fixed question text. */ }
 
 
 
-			<div className={ claObj.delActDiv }>{ /* What: Delete Actions Div Element. Why: "Cancel" and "Delete" need to sit side by side. How: This wraps those two buttons. */ }
+			<div className={ claModObj.delActDiv }>{ /* What: Delete Actions Div Element. Why: "Cancel" and "Delete" need to sit side by side. How: This wraps those two buttons. */ }
 
 
 				<ButBasCom

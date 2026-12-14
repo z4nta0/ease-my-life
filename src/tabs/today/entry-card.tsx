@@ -216,7 +216,7 @@ function LeaConCom ( { ariSubStr, ediModBoo, entRcdObj, onGriDowFun, onTogDonFun
 
 				<CheButCom
 					ariSubStr={ ariSubStr }
-					claObj={ cssModObj }
+					claModObj={ cssModObj }
 					donBoo={ !!entRcdObj.done }
 					onTogFun={ () => onTogDonFun( entRcdObj ) } // What: Check Toggle Call. Why: This button toggles the row's own done state. How: This calls onTogDonFun with the row's own entry.
 				/> // What: Check Button Component. Why: Outside Edit Mode, the row needs its own working done-toggle checkbox. How: This renders the shared check button with this module's classes.
@@ -534,7 +534,7 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediModBoo, entRcdObj, is
 			<TutCarCom
 				bloReaStr={ null }
 				cheExiBoo={ cheExiBoo }
-				claObj={ cssModObj }
+				claModObj={ cssModObj }
 				extClaStr={ ` ${ cssModObj.todCarArtTutorial }   ${ cheExiBoo ? cssModObj.todCarArtRemoving : '' } ` }
 				metLabStr={ picRcdObj.name! } // What: Non-Null Note. Why: A sample picker's own card always carries its name. How: This asserts picRcdObj.name is defined.
 				namEle={ <>Set up a { picRcdObj.name } picker</> }

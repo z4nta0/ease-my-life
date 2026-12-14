@@ -1277,7 +1277,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 									<TogSwiCom
-										claObj={ cssModObj }
+										claModObj={ cssModObj }
 
 										ariActBoo={ !!appCurObj.autoSystem }
 										ariLabStr='System preference'
@@ -1531,7 +1531,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 								<TogSwiCom
-									claObj={ cssModObj }
+									claModObj={ cssModObj }
 
 									ariActBoo={ daiModStr === 'auto' }
 									ariLabStr='Run the Daily Generator automatically'

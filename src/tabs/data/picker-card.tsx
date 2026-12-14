@@ -703,7 +703,7 @@ function PicCarCom ( { actStoObj, buiOpeFun, canNewFun, cloIteFun, colMapObj, co
 										<RowHeaCom
 											butRef={ trgMapObj.setFun( iteCurObj.id ) }
 											chvSvgBoo
-											claObj={ cssModObj }
+											claModObj={ cssModObj }
 											focInpRef={ focInpRef }
 											inpMaxNum={ 60 }
 											inpPlaStr='Vacuum'

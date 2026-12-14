@@ -31,7 +31,7 @@ import { IcoSvgCom } from '../../ui/icon.tsx'; // What: Icon SVG Component. Why:
 
 // #region Components
 
-type CbcProTyp = { ariSubStr : string, claObj : Record< string, string >, donBoo : boolean, onTogFun : () => void, ref? : React.Ref< HTMLButtonElement > }; // What: Check-Button-Component Props Type. Why: Each check button names what it marks, its card's classes, whether the card is done, and what pressing it does. How: This types CheButCom's props, with the button's ref optional.
+type CbcProTyp = { ariSubStr : string, claModObj : Record< string, string >, donBoo : boolean, onTogFun : () => void, ref? : React.Ref< HTMLButtonElement > }; // What: Check-Button-Component Props Type. Why: Each check button names what it marks, its card's classes, whether the card is done, and what pressing it does. How: This types CheButCom's props, with the button's ref optional.
 
 // #region CheButCom
 
@@ -49,8 +49,9 @@ type CbcProTyp = { ariSubStr : string, claObj : Record< string, string >, donBoo
  *
  * @param props.ariSubStr - ARIA Subject String: What the button marks, such as
  *                          the card's name, which ends its accessible name.
- * @param props.claObj    - Class Object: The caller's own module classes,
- *                          which style the button, its ripple, and its icon.
+ * @param props.claModObj - Class Module Object: The caller's own module
+ *                          classes, which style the button, its ripple, and
+ *                          its icon.
  * @param props.donBoo    - Done Boolean: Whether the card is done.
  * @param props.onTogFun  - On Toggle Function: Called when the button is
  *                          pressed, to toggle the card's done state.
@@ -61,12 +62,12 @@ type CbcProTyp = { ariSubStr : string, claObj : Record< string, string >, donBoo
  *
  * @example
  * ```tsx
- * CheButCom({ ariSubStr, claObj, donBoo, onTogFun }) // => <CheButCom />
+ * CheButCom({ ariSubStr, claModObj, donBoo, onTogFun }) // => <CheButCom />
  * ```
  *
 */
 
-function CheButCom ( { ariSubStr, claObj, donBoo, onTogFun, ref } : CbcProTyp ) : React.JSX.Element {
+function CheButCom ( { ariSubStr, claModObj, donBoo, onTogFun, ref } : CbcProTyp ) : React.JSX.Element {
 
 
 	return (
@@ -75,7 +76,7 @@ function CheButCom ( { ariSubStr, claObj, donBoo, onTogFun, ref } : CbcProTyp ) 
 		<button
 			ref={ ref }
 
-			className={ claObj.carCheBut }
+			className={ claModObj.carCheBut }
 
 			data-element-name-hook='carCheBut'
 
@@ -97,7 +98,7 @@ function CheButCom ( { ariSubStr, claObj, donBoo, onTogFun, ref } : CbcProTyp ) 
 
 
 			<span
-				className={ claObj.cheRipSpa }
+				className={ claModObj.cheRipSpa }
 
 				aria-hidden='true'
 			/>{ /* What: Check Ripple Span Element. Why: A completed check needs a ripple flourish. How: This is a purely decorative, empty span. */ }
@@ -108,7 +109,7 @@ function CheButCom ( { ariSubStr, claObj, donBoo, onTogFun, ref } : CbcProTyp ) 
 
 
 				<IcoSvgCom
-					className={ claObj.cheIcoSvg }
+					className={ claModObj.cheIcoSvg }
 
 					icoNamStr='cheEle'
 					sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px

@@ -24,7 +24,7 @@
 
 // #region Components
 
-type WscProTyp = { claObj : Record< string, string >, isaLowBoo : boolean, isaRaiBoo : boolean, lowAriStr : string, lowButRef? : React.Ref< HTMLButtonElement >, onLowFun : () => void, onRaiFun : () => void, raiAriStr : string, raiButRef? : React.Ref< HTMLButtonElement >, valTexStr : string }; // What: Weight-Stepper-Component Props Type. Why: Each stepper names its own buttons, limits, handlers, and readout. How: This types WeiSteCom's props.
+type WscProTyp = { claModObj : Record< string, string >, isaLowBoo : boolean, isaRaiBoo : boolean, lowAriStr : string, lowButRef? : React.Ref< HTMLButtonElement >, onLowFun : () => void, onRaiFun : () => void, raiAriStr : string, raiButRef? : React.Ref< HTMLButtonElement >, valTexStr : string }; // What: Weight-Stepper-Component Props Type. Why: Each stepper names its own buttons, limits, handlers, and readout. How: This types WeiSteCom's props.
 
 // #region WeiSteCom
 
@@ -38,8 +38,8 @@ type WscProTyp = { claObj : Record< string, string >, isaLowBoo : boolean, isaRa
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param props.claObj    - Class Object: The caller's own module classes,
- *                          which style the control.
+ * @param props.claModObj - Class Module Object: The caller's own module
+ *                          classes, which style the control.
  * @param props.isaLowBoo - Is-A Lower Boolean: Whether the minus button is
  *                          disabled, at the floor.
  * @param props.isaRaiBoo - Is-A Raise Boolean: Whether the plus button is
@@ -62,19 +62,19 @@ type WscProTyp = { claObj : Record< string, string >, isaLowBoo : boolean, isaRa
  *
  * @example
  * ```tsx
- * WeiSteCom({ claObj, isaLowBoo, isaRaiBoo, ... }) // => <WeiSteCom />
+ * WeiSteCom({ claModObj, isaLowBoo, isaRaiBoo, ... }) // => <WeiSteCom />
  * ```
  *
 */
 
-function WeiSteCom ( { claObj, isaLowBoo, isaRaiBoo, lowAriStr, lowButRef, onLowFun, onRaiFun, raiAriStr, raiButRef, valTexStr } : WscProTyp ) : React.JSX.Element {
+function WeiSteCom ( { claModObj, isaLowBoo, isaRaiBoo, lowAriStr, lowButRef, onLowFun, onRaiFun, raiAriStr, raiButRef, valTexStr } : WscProTyp ) : React.JSX.Element {
 
 
 	return (
 
 
 		<div
-			className={ claObj.weiSteDiv }
+			className={ claModObj.weiSteDiv }
 
 			data-element-name-hook='weiSteDiv'
 		>{ /* What: Weight Stepper Div Element. Why: The minus/value/plus trio reads as one compact control. How: This wraps both buttons around the current value readout. Its data-element-name-hook is read by help mode. */ }
@@ -83,7 +83,7 @@ function WeiSteCom ( { claObj, isaLowBoo, isaRaiBoo, lowAriStr, lowButRef, onLow
 			<button
 				ref={ lowButRef }
 
-				className={ claObj.weiSteBut }
+				className={ claModObj.weiSteBut }
 
 				disabled={ isaLowBoo }
 
@@ -92,12 +92,12 @@ function WeiSteCom ( { claObj, isaLowBoo, isaRaiBoo, lowAriStr, lowButRef, onLow
 				onClick={ onLowFun }
 			>−</button>{ /* What: Weight Step Button Element. Why: This is the actual decrement control. How: This calls onLowFun, disabled while isaLowBoo holds. */ }
 
-			<span className={ claObj.weiValSpa }>{ valTexStr }</span>{ /* What: Weight Value Span Element. Why: The current value needs a plain readout between the two buttons. How: This renders valTexStr. */ }
+			<span className={ claModObj.weiValSpa }>{ valTexStr }</span>{ /* What: Weight Value Span Element. Why: The current value needs a plain readout between the two buttons. How: This renders valTexStr. */ }
 
 			<button
 				ref={ raiButRef }
 
-				className={ claObj.weiSteBut }
+				className={ claModObj.weiSteBut }
 
 				disabled={ isaRaiBoo }
 

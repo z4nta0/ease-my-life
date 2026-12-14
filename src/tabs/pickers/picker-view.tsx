@@ -1356,7 +1356,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 										<PooDelCom
 											canConFun={ canConFun }
-											claObj={ cssModObj }
+											claModObj={ cssModObj }
 											conLeaBoo={ conLeaStr === curIteObj.id }
 											curIteObj={ curIteObj }
 											iteArr={ picIteArr }
@@ -1517,7 +1517,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 
 											<EdiDelCom
-												claObj={ cssModObj }
+												claModObj={ cssModObj }
 												curIteObj={ curIteObj }
 												disEdiBoo={ disEdiBoo }
 												iteCouNum={ picIteArr.length }
@@ -1561,7 +1561,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 
 					<IteAddCom
-						claObj={ cssModObj }
+						claModObj={ cssModObj }
 						cmtDraFun={ cmtDraFun }
 						disAddBoo={ disAddBoo }
 						draIteObj={ draIteObj }

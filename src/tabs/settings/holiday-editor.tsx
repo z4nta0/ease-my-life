@@ -264,7 +264,7 @@ function HolEdiCom ( { actStoObj, staAppObj } : HecProTyp ) : React.JSX.Element 
 
 
 							<TogSwiCom
-								claObj={ cssModObj }
+								claModObj={ cssModObj }
 
 								ariActBoo={ holEnaBoo }
 								ariLabStr={ `${ holEnaBoo ? 'Disable' : 'Enable' } ${ holCurObj.namStr }` } // What: Switch Label. Why: The accessible name should say what pressing the switch does. How: This reads "Disable" while the holiday is enabled and "Enable" while it is off.

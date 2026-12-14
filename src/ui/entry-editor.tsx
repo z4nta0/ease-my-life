@@ -367,7 +367,7 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 
 
 						<EasRowCom
-							claObj={ cssModObj }
+							claModObj={ cssModObj }
 							dayValNum={ sooDayNum }
 							isaDowBoo={ isaDowBoo }
 							labTexStr={ sooLabStr }
@@ -385,7 +385,7 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 
 
 						<EasRowCom
-							claObj={ cssModObj }
+							claModObj={ cssModObj }
 							dayValNum={ latDayNum }
 							isaDowBoo={ isaDowBoo }
 							labTexStr={ latLabStr }
@@ -406,7 +406,7 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 
 
 							<ChrRowCom
-								claObj={ cssModObj }
+								claModObj={ cssModObj }
 								isaDisBoo={ chrValNum >= thrValNum }
 								isaDowBoo={ false }
 								isaFulBoo={ chrValNum >= PIC_NAM_OBJ.THR_VAL_NUM }
@@ -425,7 +425,7 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 
 
 							<ChrRowCom
-								claObj={ cssModObj }
+								claModObj={ cssModObj }
 								isaDisBoo={ chrValNum >= thrValNum }
 								isaDowBoo={ true }
 								isaFulBoo={ chrValNum >= PIC_NAM_OBJ.THR_VAL_NUM }
@@ -468,7 +468,7 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 
 
 						<WeiSteCom
-							claObj={ cssModObj }
+							claModObj={ cssModObj }
 							isaLowBoo={ iteDatObj.weight <= 1 }
 							isaRaiBoo={ iteDatObj.weight >= 9 }
 							valTexStr={ `w${ iteDatObj.weight }` }
@@ -488,7 +488,7 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 
 
 					<NonRowCom
-						claObj={ cssModObj }
+						claModObj={ cssModObj }
 						subTexStr='truly random items have equal chance'
 					/> // What: None Row Component. Why: Random mode ignores weight entirely, so the shared "Weight" row is purely informational. How: This shows a fixed subtitle and a "No weight" note in place of a stepper.
 
@@ -564,7 +564,7 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 					<TogSwiCom
 						ariActBoo={ !iteDatObj.vacation }
 						ariLabStr={ iteDatObj.vacation ? 'Activate' : 'Deactivate' } // What: Toggle Label Text. Why: The switch's accessible name says what a press does. How: This reads "Activate" while the item is inactive and "Deactivate" otherwise.
-						claObj={ cssModObj }
+						claModObj={ cssModObj }
 
 						onTogFun={ () => onPatIteFun( { vacation : !iteDatObj.vacation } ) }
 					/>{ /* What: Toggle Switch Component. Why: This is the actual "Active"/"Inactive" toggle control. How: This flips the draft's vacation flag via onPatIteFun, marked pressed while the item is active. Its button carries a data-element-name-hook that help mode and the test suites read. */ }
@@ -603,7 +603,7 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 
 				) : undefined }
 				canHooStr='iteCanBut' // What: Cancel Hook String. Why: The tours and the test suites find the item editor's "Cancel" by this hook. How: This names the hook EdiFooCom puts on the plain footer's "Cancel".
-				claObj={ cssModObj }
+				claModObj={ cssModObj }
 				delMesStr='Delete this item?'
 				isaNewBoo={ isaNewBoo }
 				savHooStr='iteSavBut' // What: Save Hook String. Why: The tours and the test suites find the item editor's "Save" by this hook. How: This names the hook EdiFooCom puts on the plain footer's "Save".

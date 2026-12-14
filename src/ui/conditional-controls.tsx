@@ -563,7 +563,7 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 
 
 						<NonRowCom
-							claObj={ cssModObj }
+							claModObj={ cssModObj }
 							subTexStr={ RAN_NOT_STR }
 
 							weiHooStr='weiNonSpa'
@@ -605,7 +605,7 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 							</div>
 
 							<WeiSteCom
-								claObj={ cssModObj }
+								claModObj={ cssModObj }
 								isaLowBoo={ oddPctNum <= 10 }
 								isaRaiBoo={ oddPctNum >= 90 }
 								lowButRef={ lowButRef }
@@ -715,7 +715,7 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 
 
 						<EasRowCom
-							claObj={ cssModObj }
+							claModObj={ cssModObj }
 							dayValNum={ sooDayNum }
 							isaDowBoo={ isaDowBoo }
 							labTexStr={ sooLabStr }
@@ -732,7 +732,7 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 
 
 						<EasRowCom
-							claObj={ cssModObj }
+							claModObj={ cssModObj }
 							dayValNum={ latDayNum }
 							isaDowBoo={ isaDowBoo }
 							labTexStr={ latLabStr }
@@ -752,7 +752,7 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 
 
 							<ChrRowCom
-								claObj={ cssModObj }
+								claModObj={ cssModObj }
 								isaDisBoo={ isaFulBoo }
 								isaDowBoo={ false } // What: Is-A Down Boolean. Why: The Fill row belongs to ease-up. How: This is false, marking the row as an ease-up row for help mode.
 								isaFulBoo={ isaFulBoo }
@@ -771,7 +771,7 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 
 
 							<ChrRowCom
-								claObj={ cssModObj }
+								claModObj={ cssModObj }
 								isaDisBoo={ isaFulBoo }
 								isaDowBoo={ true } // What: Is-A Down Boolean. Why: The Refill row belongs to ease-down. How: This is true, marking the row as an ease-down row for help mode.
 								isaFulBoo={ isaFulBoo }
@@ -825,7 +825,7 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 						</div>
 
 						<TogSwiCom
-							claObj={ cssModObj }
+							claModObj={ cssModObj }
 							rolStr='switch'
 							typStr='button'
 

@@ -156,7 +156,7 @@ function TogRowCom ( { className, 'data-element-name-hook' : hooNamStr, disHelEl
 			<TogSwiCom
 				butIdeStr={ ideValStr }
 
-				claObj={ cssModObj }
+				claModObj={ cssModObj }
 				rolStr='switch'
 				typStr='button'
 
@@ -1362,7 +1362,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 
 								<TogSwiCom
-									claObj={ cssModObj }
+									claModObj={ cssModObj }
 									rolStr='switch'
 									typStr='button'
 
@@ -1890,7 +1890,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 												<PooDelCom
 													canConFun={ canConFun }
-													claObj={ cssModObj }
+													claModObj={ cssModObj }
 													conLeaBoo={ conLeaStr === curIteObj.id }
 													curIteObj={ curIteObj }
 													iteArr={ cmtIteArr }
@@ -1924,7 +1924,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 
 													<EdiDelCom
-														claObj={ cssModObj }
+														claModObj={ cssModObj }
 														curIteObj={ curIteObj }
 														iteCouNum={ cmtCouNum }
 														reqFocFun={ reqFocFun }
@@ -1967,7 +1967,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 
 							<IteAddCom
-								claObj={ cssModObj }
+								claModObj={ cssModObj }
 								cmtDraFun={ cmtDraFun }
 								draIteObj={ draIteObj }
 								ediCloBoo={ ediCloBoo }

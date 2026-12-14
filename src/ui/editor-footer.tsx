@@ -33,7 +33,7 @@ import { useFocHanFun } from './focus-handoff.ts'; // What: Use Focus Handoff Fu
 
 // #region Components
 
-type EfcProTyp = { bloDelEle? : React.ReactNode, canHooStr? : string, claObj? : Record< string, string >, delMesStr? : string, isaNewBoo? : boolean, onCanTasFun : () => void, onDelTasFun : () => void, onDonTasFun : () => void, savDisBoo? : boolean, savHooStr? : string }; // What: Editor-Footer-Component Props Type. Why: The footer runs its parent's "Cancel", "Delete", and "Save", hides "Delete" for an editor that isn't kept yet, and lets an editor word its confirm, swap in a blocked "Delete", disable "Save", and style the row with its own classes. How: This types EdiFooCom's props, with every one but the three handlers optional.
+type EfcProTyp = { bloDelEle? : React.ReactNode, canHooStr? : string, claModObj? : Record< string, string >, delMesStr? : string, isaNewBoo? : boolean, onCanTasFun : () => void, onDelTasFun : () => void, onDonTasFun : () => void, savDisBoo? : boolean, savHooStr? : string }; // What: Editor-Footer-Component Props Type. Why: The footer runs its parent's "Cancel", "Delete", and "Save", hides "Delete" for an editor that isn't kept yet, and lets an editor word its confirm, swap in a blocked "Delete", disable "Save", and style the row with its own classes. How: This types EdiFooCom's props, with every one but the three handlers optional.
 
 // #region EdiFooCom
 
@@ -54,8 +54,8 @@ type EfcProTyp = { bloDelEle? : React.ReactNode, canHooStr? : string, claObj? : 
  * @param props.canHooStr   - Cancel Hook String: The data-element-name-hook
  *                            on the plain footer's "Cancel", defaulting to
  *                            none.
- * @param props.claObj      - Class Object: The caller's own module classes,
- *                            defaulting to this file's own.
+ * @param props.claModObj   - Class Module Object: The caller's own module
+ *                            classes, defaulting to this file's own.
  * @param props.delMesStr   - Delete Message String: The confirm's question,
  *                            defaulting to "Delete this reminder?".
  * @param props.isaNewBoo   - Is-A New Boolean: Whether the task is a
@@ -75,12 +75,12 @@ type EfcProTyp = { bloDelEle? : React.ReactNode, canHooStr? : string, claObj? : 
  *
  * @example
  * ```tsx
- * EdiFooCom({ bloDelEle, canHooStr, claObj, ... }) // => <EdiFooCom />
+ * EdiFooCom({ bloDelEle, canHooStr, claModObj, ... }) // => <EdiFooCom />
  * ```
  *
 */
 
-function EdiFooCom ( { bloDelEle, canHooStr, claObj = cssModObj, delMesStr = 'Delete this reminder?', isaNewBoo, onCanTasFun, onDelTasFun, onDonTasFun, savDisBoo, savHooStr } : EfcProTyp ) : React.JSX.Element {
+function EdiFooCom ( { bloDelEle, canHooStr, claModObj = cssModObj, delMesStr = 'Delete this reminder?', isaNewBoo, onCanTasFun, onDelTasFun, onDonTasFun, savDisBoo, savHooStr } : EfcProTyp ) : React.JSX.Element {
 
 
 	const [ conOpeBoo, setConOpeBoo ] = React.useState( false ); // What: Confirm Open Boolean And Setter. Why: "Delete" is confirm-gated, morphing this footer into a "Delete"/"Cancel" prompt instead of firing immediately. How: This toggles between the plain footer and the confirm prompt.
@@ -111,17 +111,17 @@ function EdiFooCom ( { bloDelEle, canHooStr, claObj = cssModObj, delMesStr = 'De
 			<div
 				key='confirm' // What: Confirm Key. Why: Each footer state should replay the footer swap fade when it appears. How: A new key remounts the footer when it changes state.
 
-				className={` ${ claObj.ediFooDiv }   ${ claObj.ediFooDivConfirm } `}
+				className={` ${ claModObj.ediFooDiv }   ${ claModObj.ediFooDivConfirm } `}
 
 				data-element-name-hook='ediFooDiv'
 			>{ /* What: Editor Footer Div Element. Why: This is the delete-confirm prompt's own root, replacing the plain footer row. How: This renders the confirm message and its own "Cancel"/"Delete" actions, its ediFooDivConfirm class centering them vertically. Its data-element-name-hook is read by help mode. */ }
 
 
-				<span className={ claObj.delMesSpa }>{ delMesStr }</span>{ /* What: Delete Message Span Element. Why: This asks the user to confirm before anything is actually removed. How: This renders delMesStr, the caller's own confirmation question. */ }
+				<span className={ claModObj.delMesSpa }>{ delMesStr }</span>{ /* What: Delete Message Span Element. Why: This asks the user to confirm before anything is actually removed. How: This renders delMesStr, the caller's own confirmation question. */ }
 
 
 
-				<div className={ claObj.delActDiv }>{ /* What: Delete Actions Div Element. Why: The confirm's own "Cancel"/"Delete" buttons need to sit together. How: This wraps both ButBasCom elements below. */ }
+				<div className={ claModObj.delActDiv }>{ /* What: Delete Actions Div Element. Why: The confirm's own "Cancel"/"Delete" buttons need to sit together. How: This wraps both ButBasCom elements below. */ }
 
 
 					<ButBasCom
@@ -164,7 +164,7 @@ function EdiFooCom ( { bloDelEle, canHooStr, claObj = cssModObj, delMesStr = 'De
 		<div
 			key='foot' // What: Footer Key. Why: Each footer state should replay the footer swap fade when it appears. How: A new key remounts the footer when it changes state.
 
-			className={ claObj.ediFooDiv }
+			className={ claModObj.ediFooDiv }
 
 			data-element-name-hook='ediFooDiv'
 		>{ /* What: Editor Footer Div Element. Why: This is the normal, non-confirming footer shown whenever conOpeBoo is false. How: This renders an optional "Delete" button (suppressed for a brand-new reminder) plus the "Cancel"/"Save" actions. Its data-element-name-hook is read by help mode. */ }
@@ -190,7 +190,7 @@ function EdiFooCom ( { bloDelEle, canHooStr, claObj = cssModObj, delMesStr = 'De
 
 
 
-			<div className={ claObj.fooRigDiv }>{ /* What: Footer Right Div Element. Why: "Cancel" and "Save" read as a pair, right-aligned opposite "Delete". How: This wraps both ButBasCom elements below. */ }
+			<div className={ claModObj.fooRigDiv }>{ /* What: Footer Right Div Element. Why: "Cancel" and "Save" read as a pair, right-aligned opposite "Delete". How: This wraps both ButBasCom elements below. */ }
 
 
 				<ButBasCom

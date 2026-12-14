@@ -33,7 +33,7 @@ import { NumSteCom } from './number-stepper.tsx'; // What: Number Stepper Compon
 
 // #region Components
 
-type CrcProTyp = { claObj : Record< string, string >, isaDisBoo : boolean, isaDowBoo : boolean, isaFulBoo : boolean, labTexStr : string, onFilActFun : () => void, subTexEle : React.ReactNode }; // What: Charge-Row-Component Props Type. Why: Each full-charge row names its own action and direction and shows the charge as its caller words it. How: This types ChrRowCom's props.
+type CrcProTyp = { claModObj : Record< string, string >, isaDisBoo : boolean, isaDowBoo : boolean, isaFulBoo : boolean, labTexStr : string, onFilActFun : () => void, subTexEle : React.ReactNode }; // What: Charge-Row-Component Props Type. Why: Each full-charge row names its own action and direction and shows the charge as its caller words it. How: This types ChrRowCom's props.
 
 // #region ChrRowCom
 
@@ -49,8 +49,8 @@ type CrcProTyp = { claObj : Record< string, string >, isaDisBoo : boolean, isaDo
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param props.claObj      - Class Object: The caller's own module classes,
- *                            which style the row.
+ * @param props.claModObj   - Class Module Object: The caller's own module
+ *                            classes, which style the row.
  * @param props.isaDisBoo   - Is-A Disabled Boolean: Whether the charge is
  *                            already at its ceiling, which disables the
  *                            button.
@@ -68,19 +68,19 @@ type CrcProTyp = { claObj : Record< string, string >, isaDisBoo : boolean, isaDo
  *
  * @example
  * ```tsx
- * ChrRowCom({ claObj, isaDisBoo, isaDowBoo, ... }) // => <ChrRowCom />
+ * ChrRowCom({ claModObj, isaDisBoo, isaDowBoo, ... }) // => <ChrRowCom />
  * ```
  *
 */
 
-function ChrRowCom ( { claObj, isaDisBoo, isaDowBoo, isaFulBoo, labTexStr, onFilActFun, subTexEle } : CrcProTyp ) : React.JSX.Element {
+function ChrRowCom ( { claModObj, isaDisBoo, isaDowBoo, isaFulBoo, labTexStr, onFilActFun, subTexEle } : CrcProTyp ) : React.JSX.Element {
 
 
 	return (
 
 
 		<div
-			className={ claObj.ediRowDiv }
+			className={ claModObj.ediRowDiv }
 
 			data-ease-down-active={ isaDowBoo || undefined } // What: Ease Down Active Attribute. Why: Help mode finds the Refill row as an ease-down row without reading its classes. How: This is present only while isaDowBoo is true, since undefined drops the attribute entirely.
 			data-ease-up-active={ !isaDowBoo || undefined } // What: Ease Up Active Attribute. Why: Help mode finds the Fill row as an ease-up row without reading its classes. How: This is present only while isaDowBoo is false, since undefined drops the attribute entirely.
@@ -88,15 +88,15 @@ function ChrRowCom ( { claObj, isaDisBoo, isaDowBoo, isaFulBoo, labTexStr, onFil
 		>{ /* What: Editor Row Div Element. Why: The charge can be jumped straight to full instead of waiting out the drift or a fresh streak. How: This wraps the label block and the FilButCom button below. Its data-element-name-hook is read by the tours and help mode. */ }
 
 
-			<div className={ claObj.ediLabDiv }>{ /* What: Editor Label Div Element. Why: The row's own title and live charge summary need to sit together. How: This wraps the title span and the fading charge summary span below. */ }
+			<div className={ claModObj.ediLabDiv }>{ /* What: Editor Label Div Element. Why: The row's own title and live charge summary need to sit together. How: This wraps the title span and the fading charge summary span below. */ }
 
 
-				<span className={ claObj.ediNamSpa }>{ labTexStr }</span>{ /* What: Editor Name Span Element. Why: This is the row's own heading text. How: This renders labTexStr. */ }
+				<span className={ claModObj.ediNamSpa }>{ labTexStr }</span>{ /* What: Editor Name Span Element. Why: This is the row's own heading text. How: This renders labTexStr. */ }
 
 				<span
 					key={ isaFulBoo ? 'full' : 'part' } // What: Charge State Key. Why: The summary should re-fade only when the charge reaches or leaves full, not on every value change. How: This keys on isaFulBoo.
 
-					className={` ${ claObj.ediSubSpa }   ${ claObj.ediSubSpaFade } `}
+					className={` ${ claModObj.ediSubSpa }   ${ claModObj.ediSubSpaFade } `}
 				>{ subTexEle }</span>{ /* What: Editor Sub Span Element. Why: The user needs to see the current charge, or know it is already full, before deciding to fill it. How: This renders subTexEle, re-keying, and so re-fading, whenever the full/part state flips, its ediSubSpaFade class playing the fade on each remount. */ }
 
 
@@ -124,7 +124,7 @@ function ChrRowCom ( { claObj, isaDisBoo, isaDowBoo, isaFulBoo, labTexStr, onFil
 
 
 
-type ErcProTyp = { ariLabStr : string, claObj : Record< string, string >, dayValNum : number, isaDowBoo : boolean, labTexStr : string, maxValNum : number, onSetValFun : ( dayValNum : number ) => void, subKeyStr : string, subTexEle : React.ReactNode, tipEle? : React.ReactNode, uniWorStr : string }; // What: Ease-Row-Component Props Type. Why: Each ease bound row names its own bound and day count, with its own subtitle, limit, and optional tip. How: This types EasRowCom's props.
+type ErcProTyp = { ariLabStr : string, claModObj : Record< string, string >, dayValNum : number, isaDowBoo : boolean, labTexStr : string, maxValNum : number, onSetValFun : ( dayValNum : number ) => void, subKeyStr : string, subTexEle : React.ReactNode, tipEle? : React.ReactNode, uniWorStr : string }; // What: Ease-Row-Component Props Type. Why: Each ease bound row names its own bound and day count, with its own subtitle, limit, and optional tip. How: This types EasRowCom's props.
 
 // #region EasRowCom
 
@@ -142,8 +142,8 @@ type ErcProTyp = { ariLabStr : string, claObj : Record< string, string >, dayVal
  *
  * @param props.ariLabStr   - ARIA Label String: The stepper's accessible
  *                            name.
- * @param props.claObj      - Class Object: The caller's own module classes,
- *                            which style the row.
+ * @param props.claModObj   - Class Module Object: The caller's own module
+ *                            classes, which style the row.
  * @param props.dayValNum   - Day Value Number: The bound's day count.
  * @param props.isaDowBoo   - Is-A Down Boolean: Whether the row belongs to
  *                            ease-down rather than ease-up.
@@ -164,19 +164,19 @@ type ErcProTyp = { ariLabStr : string, claObj : Record< string, string >, dayVal
  *
  * @example
  * ```tsx
- * EasRowCom({ ariLabStr, claObj, dayValNum, ... }) // => <EasRowCom />
+ * EasRowCom({ ariLabStr, claModObj, dayValNum, ... }) // => <EasRowCom />
  * ```
  *
 */
 
-function EasRowCom ( { ariLabStr, claObj, dayValNum, isaDowBoo, labTexStr, maxValNum, onSetValFun, subKeyStr, subTexEle, tipEle, uniWorStr } : ErcProTyp ) : React.JSX.Element {
+function EasRowCom ( { ariLabStr, claModObj, dayValNum, isaDowBoo, labTexStr, maxValNum, onSetValFun, subKeyStr, subTexEle, tipEle, uniWorStr } : ErcProTyp ) : React.JSX.Element {
 
 
 	return (
 
 
 		<div
-			className={ claObj.ediRowDiv }
+			className={ claModObj.ediRowDiv }
 
 			data-ease-down-active={ isaDowBoo || undefined } // What: Ease Down Active Attribute. Why: Help mode finds this row as an ease-down row without reading its classes. How: This is present only while isaDowBoo is true, since undefined drops the attribute entirely.
 			data-ease-up-active={ !isaDowBoo || undefined } // What: Ease Up Active Attribute. Why: Help mode finds this row as an ease-up row without reading its classes. How: This is present only while isaDowBoo is false, since undefined drops the attribute entirely.
@@ -184,13 +184,13 @@ function EasRowCom ( { ariLabStr, claObj, dayValNum, isaDowBoo, labTexStr, maxVa
 		>{ /* What: Editor Row Div Element. Why: This is one Soonest/Shortest or Latest/Longest control row. How: This renders the row's own label, optional tip, and subtitle plus its NumSteCom. Its data-element-name-hook is read by the tours and help mode. */ }
 
 
-			<div className={ claObj.ediLabDiv }>{ /* What: Editor Label Div Element. Why: The label and the live subtitle read as one stacked cluster. How: This wraps the label row and the subtitle span below. */ }
+			<div className={ claModObj.ediLabDiv }>{ /* What: Editor Label Div Element. Why: The label and the live subtitle read as one stacked cluster. How: This wraps the label row and the subtitle span below. */ }
 
 
-				<span className={ claObj.namRowSpa }>{ /* What: Name Row Span Element. Why: The label text and its optional tip sit side by side. How: This wraps the label span and tipEle. */ }
+				<span className={ claModObj.namRowSpa }>{ /* What: Name Row Span Element. Why: The label text and its optional tip sit side by side. How: This wraps the label span and tipEle. */ }
 
 
-					<span className={ claObj.ediNamSpa }>{ labTexStr }</span>{ /* What: Editor Name Span Element. Why: This is the row's own heading text. How: This renders labTexStr directly. */ }
+					<span className={ claModObj.ediNamSpa }>{ labTexStr }</span>{ /* What: Editor Name Span Element. Why: This is the row's own heading text. How: This renders labTexStr directly. */ }
 
 
 					{ tipEle }
@@ -203,7 +203,7 @@ function EasRowCom ( { ariLabStr, claObj, dayValNum, isaDowBoo, labTexStr, maxVa
 				<span
 					key={ subKeyStr }
 
-					className={` ${ claObj.ediSubSpa }   ${ claObj.ediSubSpaFade } `}
+					className={` ${ claModObj.ediSubSpa }   ${ claModObj.ediSubSpaFade } `}
 				>{ subTexEle }</span>{ /* What: Editor Sub Span Element. Why: The live subtitle needs its own fade-replace key so a change visibly refreshes. How: This renders subTexEle, keyed by subKeyStr. */ }
 
 
@@ -211,7 +211,7 @@ function EasRowCom ( { ariLabStr, claObj, dayValNum, isaDowBoo, labTexStr, maxVa
 
 
 
-			<div className={ claObj.ediConDiv }>{ /* What: Editor Control Div Element. Why: The numeric stepper and its own unit-word suffix read as one control cluster. How: This wraps the NumSteCom and the unit-word span below. */ }
+			<div className={ claModObj.ediConDiv }>{ /* What: Editor Control Div Element. Why: The numeric stepper and its own unit-word suffix read as one control cluster. How: This wraps the NumSteCom and the unit-word span below. */ }
 
 
 				<NumSteCom
@@ -227,7 +227,7 @@ function EasRowCom ( { ariLabStr, claObj, dayValNum, isaDowBoo, labTexStr, maxVa
 
 
 				<span
-					className={ claObj.easUniSpa }
+					className={ claModObj.easUniSpa }
 
 					data-element-name-hook='easUniSpa'
 				>{ uniWorStr }</span>{ /* What: Ease Unit Span Element. Why: A bare number needs its own unit word right next to the stepper. How: This renders uniWorStr. Its data-element-name-hook is read by help mode. */ }
@@ -247,7 +247,7 @@ function EasRowCom ( { ariLabStr, claObj, dayValNum, isaDowBoo, labTexStr, maxVa
 // #endregion EasRowCom
 
 
-type NrcProTyp = { claObj : Record< string, string >, subTexStr : string, weiHooStr? : string }; // What: None-Row-Component Props Type. Why: Each editor's no-weight row differs only in its classes, its subtitle, and whether its note carries a hook. How: This takes the caller's classes, the subtitle text, and an optional hook for the note.
+type NrcProTyp = { claModObj : Record< string, string >, subTexStr : string, weiHooStr? : string }; // What: None-Row-Component Props Type. Why: Each editor's no-weight row differs only in its classes, its subtitle, and whether its note carries a hook. How: This takes the caller's classes, the subtitle text, and an optional hook for the note.
 
 // #region NonRowCom
 
@@ -263,8 +263,8 @@ type NrcProTyp = { claObj : Record< string, string >, subTexStr : string, weiHoo
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param props.claObj    - Class Object: The caller's own module classes,
- *                          which style the row.
+ * @param props.claModObj - Class Module Object: The caller's own module
+ *                          classes, which style the row.
  * @param props.subTexStr - Sub Text String: The subtitle under the "Weight"
  *                          label.
  * @param props.weiHooStr - Weight Hook String: The hook the "No weight" note
@@ -274,36 +274,36 @@ type NrcProTyp = { claObj : Record< string, string >, subTexStr : string, weiHoo
  *
  * @example
  * ```tsx
- * NonRowCom({ claObj, subTexStr, weiHooStr }) // => <NonRowCom />
+ * NonRowCom({ claModObj, subTexStr, weiHooStr }) // => <NonRowCom />
  * ```
  *
 */
 
-function NonRowCom ( { claObj, subTexStr, weiHooStr } : NrcProTyp ) : React.JSX.Element {
+function NonRowCom ( { claModObj, subTexStr, weiHooStr } : NrcProTyp ) : React.JSX.Element {
 
 
 	return (
 
 
 		<div
-			className={ claObj.ediRowDiv }
+			className={ claModObj.ediRowDiv }
 
 			data-element-name-hook='ediRowDiv'
 		>{ /* What: Editor Row Div Element. Why: A random item or conditional still shows a Weight row for layout parity, with no control to set. How: This wraps the label block and the "No weight" note. Its data-element-name-hook is read by the tours and help mode. */ }
 
 
-			<div className={ claObj.ediLabDiv }>{ /* What: Editor Label Div Element. Why: The row's own title and its subtitle need to sit together. How: This wraps the "Weight" title span and the subtitle span below. */ }
+			<div className={ claModObj.ediLabDiv }>{ /* What: Editor Label Div Element. Why: The row's own title and its subtitle need to sit together. How: This wraps the "Weight" title span and the subtitle span below. */ }
 
 
-				<span className={ claObj.ediNamSpa }>Weight</span>{ /* What: Editor Name Span Element. Why: This names what the row would otherwise control. How: This renders the literal word "Weight". */ }
+				<span className={ claModObj.ediNamSpa }>Weight</span>{ /* What: Editor Name Span Element. Why: This names what the row would otherwise control. How: This renders the literal word "Weight". */ }
 
-				<span className={ claObj.ediSubSpa }>{ subTexStr }</span>{ /* What: Editor Sub Span Element. Why: The user needs to understand why there is no weight control for this mode. How: This renders subTexStr. */ }
+				<span className={ claModObj.ediSubSpa }>{ subTexStr }</span>{ /* What: Editor Sub Span Element. Why: The user needs to understand why there is no weight control for this mode. How: This renders subTexStr. */ }
 
 
 			</div>
 
 			<span
-				className={ claObj.weiNonSpa }
+				className={ claModObj.weiNonSpa }
 
 				data-element-name-hook={ weiHooStr }
 			>No weight</span>{ /* What: Weight None Span Element. Why: This fills the control slot the other modes use for an adjustable value. How: This renders the literal text "No weight". Its data-element-name-hook, when given, is read by help mode and the tours. */ }

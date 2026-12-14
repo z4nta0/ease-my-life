@@ -39,7 +39,7 @@ import { useFocHanFun } from '../../ui/focus-handoff.ts';  // What: Use Focus Ha
 
 // #region Components
 
-type TacProTyp = { bloReaStr : string | null, cheExiBoo? : boolean, claObj? : Record< string, string >, extClaStr? : string, hooStr? : string, metClaStr? : string, metLabStr : string, namEle : React.ReactNode, neeAttBoo? : boolean, onCanFun : () => void, onPlaFun : () => void, onUncFun : () => void, timStr : string, tutDonBoo : boolean, tutKinStr : string, tutLabStr : string }; // What: Tutorial-Card-Component Props Type. Why: A tutorial launcher card shows one tutorial's wording and state and reports Play, uncheck, and Cancel presses, and a caller that styles it from its own module names its classes. How: This types TutCarCom's props, with the caller's classes, extra class, hook, meta label class, and needs-attention flag optional.
+type TacProTyp = { bloReaStr : string | null, cheExiBoo? : boolean, claModObj? : Record< string, string >, extClaStr? : string, hooStr? : string, metClaStr? : string, metLabStr : string, namEle : React.ReactNode, neeAttBoo? : boolean, onCanFun : () => void, onPlaFun : () => void, onUncFun : () => void, timStr : string, tutDonBoo : boolean, tutKinStr : string, tutLabStr : string }; // What: Tutorial-Card-Component Props Type. Why: A tutorial launcher card shows one tutorial's wording and state and reports Play, uncheck, and Cancel presses, and a caller that styles it from its own module names its classes. How: This types TutCarCom's props, with the caller's classes, extra class, hook, meta label class, and needs-attention flag optional.
 
 // #region TutCarCom
 
@@ -58,8 +58,9 @@ type TacProTyp = { bloReaStr : string | null, cheExiBoo? : boolean, claObj? : Re
  *                          can't start yet, or null when it can.
  * @param props.cheExiBoo - Checklist Exiting Boolean: Whether the card is
  *                          sliding out of the list. Defaults to undefined.
- * @param props.claObj    - Class Object: The caller's own module classes,
- *                          which style the card. Defaults to this file's own.
+ * @param props.claModObj - Class Module Object: The caller's own module
+ *                          classes, which style the card. Defaults to this
+ *                          file's own.
  * @param props.extClaStr - Extra Class String: The classes the caller adds
  *                          beside the card's own, replacing the removing
  *                          modifier choice, or undefined for none.
@@ -90,7 +91,7 @@ type TacProTyp = { bloReaStr : string | null, cheExiBoo? : boolean, claObj? : Re
  *
 */
 
-function TutCarCom ( { bloReaStr, cheExiBoo, claObj = cssModObj, extClaStr, hooStr = 'todCarArt tutCarArt', metClaStr, metLabStr, namEle, neeAttBoo, onCanFun, onPlaFun, onUncFun, timStr, tutDonBoo, tutKinStr, tutLabStr } : TacProTyp ) : React.JSX.Element {
+function TutCarCom ( { bloReaStr, cheExiBoo, claModObj = cssModObj, extClaStr, hooStr = 'todCarArt tutCarArt', metClaStr, metLabStr, namEle, neeAttBoo, onCanFun, onPlaFun, onUncFun, timStr, tutDonBoo, tutKinStr, tutLabStr } : TacProTyp ) : React.JSX.Element {
 
 
 	const reqFocFun = useFocHanFun(); // What: Request Focus Function. Why: A cancelled tutorial card's Cancel button unmounts with its actions area, and focus must land on what takes its place. How: This is called by the Cancel button, naming the card's own undo check or the nearest control that stays.
@@ -120,7 +121,7 @@ function TutCarCom ( { bloReaStr, cheExiBoo, claObj = cssModObj, extClaStr, hooS
 
 
 		<article
-			className={ extClaStr === undefined ? ( cheExiBoo ? ` ${ claObj.todCarArt }   ${ claObj.todCarArtRemoving } ` : claObj.todCarArt ) : ` ${ claObj.todCarArt }   ${ extClaStr } ` } // What: Today Card Article Class. Why: A card leaving the list takes the removing modifier, which slides it out and collapses it, and a caller styling it from its own module hands in the extra classes it needs. How: This uses the caller's extra classes when extClaStr is given, otherwise adds the removing class only while cheExiBoo is true.
+			className={ extClaStr === undefined ? ( cheExiBoo ? ` ${ claModObj.todCarArt }   ${ claModObj.todCarArtRemoving } ` : claModObj.todCarArt ) : ` ${ claModObj.todCarArt }   ${ extClaStr } ` } // What: Today Card Article Class. Why: A card leaving the list takes the removing modifier, which slides it out and collapses it, and a caller styling it from its own module hands in the extra classes it needs. How: This uses the caller's extra classes when extClaStr is given, otherwise adds the removing class only while cheExiBoo is true.
 
 			data-card-done-active={ tutDonBoo || undefined } // What: Card Done Active Attribute. Why: A resolved tutorial's card dims, fills its check, and strikes its text through from its module. How: This sets the presence-only attribute while tutDonBoo is true and removes it otherwise.
 			data-card-needed-active={ ( neeAttBoo ?? !!bloReaStr ) || undefined } // What: Card Needed Active Attribute. Why: A tutorial that can't run yet, or one a caller marks as needing attention, takes the warm needs-attention tint from its module. How: This sets the presence-only attribute while neeAttBoo is true, or while it is omitted and bloReaStr holds a reason, and removes it otherwise.
@@ -134,7 +135,7 @@ function TutCarCom ( { bloReaStr, cheExiBoo, claObj = cssModObj, extClaStr, hooS
 
 
 				<button
-					className={ claObj.carCheBut }
+					className={ claModObj.carCheBut }
 
 					data-element-name-hook='carCheBut'
 
@@ -156,7 +157,7 @@ function TutCarCom ( { bloReaStr, cheExiBoo, claObj = cssModObj, extClaStr, hooS
 
 
 					<span
-						className={ claObj.cheRipSpa }
+						className={ claModObj.cheRipSpa }
 
 						aria-hidden='true'
 					/>{ /* What: Check Ripple Span Element. Why: A completed check carries the same ripple layer as the other Today cards' done checks. How: This is a purely decorative, empty span. */ }
@@ -164,7 +165,7 @@ function TutCarCom ( { bloReaStr, cheExiBoo, claObj = cssModObj, extClaStr, hooS
 
 
 					<IcoSvgCom
-						className={ claObj.cheIcoSvg }
+						className={ claModObj.cheIcoSvg }
 
 						icoNamStr='cheEle'
 						sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
@@ -178,7 +179,7 @@ function TutCarCom ( { bloReaStr, cheExiBoo, claObj = cssModObj, extClaStr, hooS
 
 
 				<InfTipCom
-					className={ claObj.carCheSpa }
+					className={ claModObj.carCheSpa }
 
 					data-element-name-hook='carCheSpa'
 
@@ -200,7 +201,7 @@ function TutCarCom ( { bloReaStr, cheExiBoo, claObj = cssModObj, extClaStr, hooS
 
 
 				<button
-					className={ claObj.carCheBut }
+					className={ claModObj.carCheBut }
 
 					data-element-name-hook='carCheBut'
 
@@ -221,7 +222,7 @@ function TutCarCom ( { bloReaStr, cheExiBoo, claObj = cssModObj, extClaStr, hooS
 
 
 					<IcoSvgCom
-						className={ claObj.plaIcoSvg }
+						className={ claModObj.plaIcoSvg }
 
 						icoNamStr='plaEle'
 						sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
@@ -235,10 +236,10 @@ function TutCarCom ( { bloReaStr, cheExiBoo, claObj = cssModObj, extClaStr, hooS
 
 
 
-			<div className={ claObj.carBodDiv }>{ /* What: Card Body Div Element. Why: The meta row and name row read as one grouped block. How: This wraps the meta row and the name div below. */ }
+			<div className={ claModObj.carBodDiv }>{ /* What: Card Body Div Element. Why: The meta row and name row read as one grouped block. How: This wraps the meta row and the name div below. */ }
 
 
-				<div className={ claObj.carMetDiv }>{ /* What: Card Meta Div Element. Why: The feature's own page label and its optional time estimate sit together. How: This wraps the page-label span and, when one exists, the time estimate. */ }
+				<div className={ claModObj.carMetDiv }>{ /* What: Card Meta Div Element. Why: The feature's own page label and its optional time estimate sit together. How: This wraps the page-label span and, when one exists, the time estimate. */ }
 
 
 					<span className={ metClaStr }>{ metLabStr }</span>{ /* What: Meta Label Span Element. Why: The user needs to see which page or tour this card offers. How: This renders metLabStr. */ }
@@ -249,7 +250,7 @@ function TutCarCom ( { bloReaStr, cheExiBoo, claObj = cssModObj, extClaStr, hooS
 						<React.Fragment>{ /* What: Time Estimate Fragment. Why: The separator dot and the time text are true siblings with no shared wrapper of their own. How: This groups both spans without adding an extra DOM node. */ }
 
 
-							<span className={ claObj.metDotSpa }>·</span>{ /* What: Meta Dot Span Element. Why: The page label and the time estimate need a small visual separator between them. How: This renders a literal middle-dot character. */ }
+							<span className={ claModObj.metDotSpa }>·</span>{ /* What: Meta Dot Span Element. Why: The page label and the time estimate need a small visual separator between them. How: This renders a literal middle-dot character. */ }
 
 							<span>{ timStr }</span>{ /* What: Meta Time Span Element. Why: A time estimate helps the user judge how long this tutorial takes. How: This renders timStr. */ }
 
@@ -263,7 +264,7 @@ function TutCarCom ( { bloReaStr, cheExiBoo, claObj = cssModObj, extClaStr, hooS
 				</div>
 
 
-				<div className={ claObj.carNamDiv }>{ namEle }</div>{ /* What: Card Name Div Element. Why: This is the card's own main display text. How: This renders namEle directly. */ }
+				<div className={ claModObj.carNamDiv }>{ namEle }</div>{ /* What: Card Name Div Element. Why: This is the card's own main display text. How: This renders namEle directly. */ }
 
 
 			</div>
@@ -274,14 +275,14 @@ function TutCarCom ( { bloReaStr, cheExiBoo, claObj = cssModObj, extClaStr, hooS
 
 
 				<div
-					className={ claObj.carActDiv }
+					className={ claModObj.carActDiv }
 
 					data-element-name-hook='carActDiv'
 				>{ /* What: Card Actions Div Element. Why: A pending card offers a "Cancel" action distinct from resolving it. How: This wraps the single "Cancel" icon-button below. Its data-element-name-hook is read by help mode and the card click handlers. */ }
 
 
 					<button
-						className={ claObj.actIcoBut }
+						className={ claModObj.actIcoBut }
 
 						aria-label='Cancel tutorial'
 						title='Cancel'
@@ -301,7 +302,7 @@ function TutCarCom ( { bloReaStr, cheExiBoo, claObj = cssModObj, extClaStr, hooS
 
 
 						<IcoSvgCom
-							className={ claObj.actIcoSvg }
+							className={ claModObj.actIcoSvg }
 
 							icoNamStr='croEle'
 							sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px

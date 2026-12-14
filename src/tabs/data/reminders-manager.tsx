@@ -481,7 +481,7 @@ function OptMatCom ( { actStoObj, onCloConFun, remOptObj } : OmcProTyp ) : React
 
 
 								<TogSwiCom
-									claObj={ cssModObj }
+									claModObj={ cssModObj }
 
 									ariActBoo={ swiEnaBoo }
 									ariLabStr={ `${ tasClaStr === 'once' ? 'One-time' : 'Recurring' }: ${ optDefObj.labStr }` } // What: Switch Label Pick. Why: Each switch's accessible name must say which class and setting it controls. How: This joins the class name with the row's own label.
@@ -1089,7 +1089,7 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 												<RowHeaCom
 													butRef={ trgMapObj.setFun( curTasObj.id ) }
 													chvSvgBoo
-													claObj={ cssModObj }
+													claModObj={ cssModObj }
 													focInpRef={ focInpRef }
 													icoEle={ <RowIcoCom isaOncBoo={ isaOncBoo } /> } // What: Icon Element. Why: A reminder row shows its type icon in both header states. How: This renders RowIcoCom, a pin while isaOncBoo is true and a calendar otherwise.
 													inpMaxNum={ 60 }

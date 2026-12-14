@@ -242,7 +242,7 @@ function RemCarCom ( { actStoObj, cheDatObj, cheRefFun, draNamStr, ediRefFun, ex
 
 			<TutCarCom
 				bloReaStr={ null }
-				claObj={ cssModObj }
+				claModObj={ cssModObj }
 				extClaStr={ extClaStr }
 				hooStr='todCarArt tutCarArt remCarArt'
 				metClaStr={ cssModObj.metLabSpa }
@@ -307,7 +307,7 @@ function RemCarCom ( { actStoObj, cheDatObj, cheRefFun, draNamStr, ediRefFun, ex
 				ref={ cheRefFun }
 
 				ariSubStr={ tasRcdObj.name }
-				claObj={ cssModObj }
+				claModObj={ cssModObj }
 				donBoo={ !!isaDonBoo }
 				onTogFun={ () => onTogTasFun!( tasRcdObj ) } // What: Toggle Done Call. Why: The checkbox toggles the reminder's own done state. How: This calls onTogTasFun with the task. // What: Non-Null Note. Why: A due-reminder card is rendered with onTogTasFun set. How: The ! tells TypeScript the callback is set here.
 			/>{ /* What: Check Button Component. Why: The checkbox is also independently clickable, isolated from the row's own onRowCliFun. How: This renders the shared check button with this module's classes and the card's own ref. */ }
