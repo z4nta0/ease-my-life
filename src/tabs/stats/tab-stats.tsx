@@ -1307,7 +1307,7 @@ function RanHeaCom ( { kicTexStr, onTogSorFun, ranDirStr, sorLabStr } : RhcProTy
 				<IcoSvgCom
 					className={ cssModObj.ranSorSvg }
 
-					icoNamStr={ ranDirStr === 'desc' ? 'ardEle' : 'aruEle' } // What: Arrow Icon Name. Why: The arrow points the current sort direction. How: This picks the down arrow while ranDirStr is 'desc' and the up arrow otherwise.
+					icoNamStr={ ranDirStr === 'desc' ? 'ardEle' : 'aruEle' } // What: Icon Name String. Why: The arrow points the current sort direction. How: This picks the down arrow while ranDirStr is 'desc' and the up arrow otherwise.
 					sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
 				/>{ /* What: Icon SVG Component. Why: The sort button needs a small directional glyph matching its own current direction. How: This renders the arrow_down/arrow_up icon based on ranDirStr. */ }
 
@@ -3129,7 +3129,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 							allCouNum={ visCouFun( picLisArr ) } // What: All Count Number. Why: The "All" pill needs its own total picker count. How: This counts every non-hidden picker regardless of group through visCouFun.
 							allSelBoo={ staGroStr === 'all' }
-							entIteArr={ groEntFun( exiGroArr, staGroStr, picLisArr, setStaGroStr ) } // What: Group Entry Array. Why: Every distinct group needs its own selectable pill. How: This builds one entry per exiGroArr group through the shared groEntFun, counting and selecting against this tab's own group filter.
+							entIteArr={ groEntFun( exiGroArr, staGroStr, picLisArr, setStaGroStr ) } // What: Entry Item Array. Why: Every distinct group needs its own selectable pill. How: This builds one entry per exiGroArr group through the shared groEntFun, counting and selecting against this tab's own group filter.
 							labTexStr='Group'
 							stiSelBoo // What: Still Selected Boolean. Why: This rail's chosen pill takes no hover look, per the user's decision of 2026-12-07. How: This passes the true flag, which marks the rail still.
 
@@ -3161,7 +3161,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 							allCouNum={ visCouFun( picLisArr ) } // What: All Count Number. Why: The "All" pill needs its own total picker count. How: This counts every non-hidden picker regardless of mode through visCouFun.
 							allSelBoo={ typFilStr === 'all' }
-							entIteArr={ [ // What: Type Pill Entry Array. Why: The Type row's own pills combine every real mode with the Conditionals/Reminders sentinels. How: This spreads all three sources into one array, sorted below. // Conditionals/Reminders sort in alphabetically alongside the real modes, rather than being pinned, so they're easy to find now that both this rail and the Show rail below sort that way. typFilStr doubles as their own scope value ('conditionals' / 'reminders', not a real picker mode) so the Show row below can narrow to just that one card instead of the full "All" list, visPicArr's own mode match naturally excludes every real picker under either value, same as any other empty mode.
+							entIteArr={ [ // What: Entry Item Array. Why: The Type row's own pills combine every real mode with the Conditionals/Reminders sentinels. How: This spreads all three sources into one array, sorted below. // Conditionals/Reminders sort in alphabetically alongside the real modes, rather than being pinned, so they're easy to find now that both this rail and the Show rail below sort that way. typFilStr doubles as their own scope value ('conditionals' / 'reminders', not a real picker mode) so the Show row below can narrow to just that one card instead of the full "All" list, visPicArr's own mode match naturally excludes every real picker under either value, same as any other empty mode.
 
 
 								...modEntFun( exiModArr, typFilStr, picLisArr, setTypFilStr ), // What: Mode Entry Mapping. Why: Every real mode in use needs its own pill entry with a matching count/click handler before the combined list is sorted. How: This spreads the entries modEntFun builds from exiModArr.
@@ -3364,7 +3364,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 							<ModHinCom
 								hinClaStr={ cssModObj.picHinPar }
 								hinTagStr='p'
-								hinTexAny={ ( SED_NAM_OBJ.MOD_DEF_OBJ[ scoPicObj.mode ] || {} ).hinArr } // What: Mode Hint Any. Why: The hint is read from the scoped picker's own mode, which may be a string or an array of strings. How: This reads that mode's hint field, left undefined when the mode is unknown.
+								hinTexAny={ ( SED_NAM_OBJ.MOD_DEF_OBJ[ scoPicObj.mode ] || {} ).hinArr } // What: Hint Text Any. Why: The hint is read from the scoped picker's own mode, which may be a string or an array of strings. How: This reads that mode's hint field, left undefined when the mode is unknown.
 								hooNamStr='picHinPar'
 							/>{ /* What: Mode Hint Component. Why: A mode's own hint text can be a single paragraph or several, each in its own paragraph element. How: This renders the shared hint with the picHinPar class and hook, as paragraphs. Its data-element-name-hook is read by help mode. */ }
 
@@ -3439,7 +3439,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 										ranDirStr={ conSorStr }
 										sorLabStr={ conSorStr === 'desc' ? 'High → Low' : 'Low → High' }
 
-										onTogSorFun={ () => setConSorStr( ( preDirStr ) => ( preDirStr === 'desc' ? 'asc' : 'desc' ) ) } // What: Sort Direction Toggle. Why: Each press flips the list's order. How: This sets the direction to 'asc' when it was 'desc', and to 'desc' otherwise.
+										onTogSorFun={ () => setConSorStr( ( preDirStr ) => ( preDirStr === 'desc' ? 'asc' : 'desc' ) ) } // What: On Toggle Sort Function. Why: Each press flips the list's order. How: This sets the direction to 'asc' when it was 'desc', and to 'desc' otherwise.
 									/>{ /* What: Rank Header Component. Why: The breakdown's own kicker and sort toggle sit together in one row. How: This is fed the card's kicker, direction, label, and toggle. */ }
 
 
@@ -3879,7 +3879,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 									ranDirStr={ remSorStr }
 									sorLabStr={ remMetStr === 'recent' ? ( remSorStr === 'desc' ? 'Newest → Oldest' : 'Oldest → Newest' ) : ( remSorStr === 'desc' ? 'High → Low' : 'Low → High' ) }
 
-									onTogSorFun={ () => setRemSorStr( ( preDirStr ) => ( preDirStr === 'desc' ? 'asc' : 'desc' ) ) } // What: Sort Direction Toggle. Why: Each press flips the list's order. How: This sets the direction to 'asc' when it was 'desc', and to 'desc' otherwise.
+									onTogSorFun={ () => setRemSorStr( ( preDirStr ) => ( preDirStr === 'desc' ? 'asc' : 'desc' ) ) } // What: On Toggle Sort Function. Why: Each press flips the list's order. How: This sets the direction to 'asc' when it was 'desc', and to 'desc' otherwise.
 								/>{ /* What: Rank Header Component. Why: The breakdown's own kicker and sort toggle sit together in one row. How: This is fed the card's kicker, direction, label, and toggle. */ }
 
 
@@ -3925,7 +3925,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 												<LogIteCom
 													key={ remMetStr === 'recent' ? remRowObj.ideStr : rowIndNum } // What: Reminder Row Key. Why: A recent row keeps its identity across pages while a count row has no ID of its own. How: This keys a row by its ideStr on the "Recent" metric, and by its index otherwise.
 
-													endValEle={ remMetStr === 'recent' ? ( // What: Recent Value Check. Why: "Recent" rows are dated events, while the other pills show counts. How: This renders a dated label while remMetStr is 'recent', otherwise the count.
+													endValEle={ remMetStr === 'recent' ? ( // What: End Value Element. Why: "Recent" rows are dated events, while the other pills show counts. How: This renders a dated label while remMetStr is 'recent', otherwise the count.
 
 
 														<span className={ cssModObj.logWheSpa }>{ relWheFun( remRowObj.timStr ) }</span> // What: Log When Span Element. Why: A recent event shows when it happened. How: This formats timStr via relWheFun.
@@ -4016,7 +4016,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 										<LogIteCom
 											key={ remRowObj.rowId }
 
-											endValEle={ <span className={ cssModObj.logWheSpa }>{ relWheFun( remRowObj.completedAt ) }</span> } // What: Log When Span Element. Why: Every row needs its own dated completion label. How: This renders relWheFun applied to remRowObj.completedAt.
+											endValEle={ <span className={ cssModObj.logWheSpa }>{ relWheFun( remRowObj.completedAt ) }</span> } // What: End Value Element. Why: Every row needs its own dated completion label. How: This renders relWheFun applied to remRowObj.completedAt.
 											remKinStr={ remRowObj.type }
 											remNamStr={ remRowObj.name }
 										/> // What: Log Item Component. Why: Every completion needs its own compact row showing its name, type, and dated completion label. How: This renders one row for remRowObj, keyed by its row ID.
@@ -4105,7 +4105,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 								ranDirStr={ sorDirStr }
 								sorLabStr={ sorDirStr === 'desc' ? 'High → Low' : 'Low → High' }
 
-								onTogSorFun={ () => setSorDirStr( ( preDirStr ) => ( preDirStr === 'desc' ? 'asc' : 'desc' ) ) } // What: Sort Direction Toggle. Why: Each press flips the list's order. How: This sets the direction to 'asc' when it was 'desc', and to 'desc' otherwise.
+								onTogSorFun={ () => setSorDirStr( ( preDirStr ) => ( preDirStr === 'desc' ? 'asc' : 'desc' ) ) } // What: On Toggle Sort Function. Why: Each press flips the list's order. How: This sets the direction to 'asc' when it was 'desc', and to 'desc' otherwise.
 							/>{ /* What: Rank Header Component. Why: The breakdown's own kicker and sort toggle sit together in one row. How: This is fed the card's kicker, direction, label, and toggle. */ }
 
 
@@ -4131,9 +4131,9 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 									eliUniStr='picks'
 									leaTexStr={ `Total count for the number of times that a ${ scoPicObj.name } item was picked (rejections and skips are not included), counted in` }
 									traTexStr='when an item was active.'
-									uniModStr={ couModStr === 'total' ? 'calendar' : 'eligible' } // What: Count Mode Mapping. Why: The shared note speaks of calendar and eligible units, while this metric's own modes are total and eligible. How: This maps 'total' to 'calendar' and anything else to 'eligible'.
+									uniModStr={ couModStr === 'total' ? 'calendar' : 'eligible' } // What: Unit Mode String. Why: The shared note speaks of calendar and eligible units, while this metric's own modes are total and eligible. How: This maps 'total' to 'calendar' and anything else to 'eligible'.
 
-									onModUniFun={ ( nexModStr ) => setCouModStr( nexModStr === 'calendar' ? 'total' : 'eligible' ) } // What: Count Mode Setter Mapping. Why: The shared note hands back calendar or eligible, which this metric stores as total or eligible. How: This maps 'calendar' to 'total' and anything else to 'eligible' before setting couModStr.
+									onModUniFun={ ( nexModStr ) => setCouModStr( nexModStr === 'calendar' ? 'total' : 'eligible' ) } // What: On Mode Unit Function. Why: The shared note hands back calendar or eligible, which this metric stores as total or eligible. How: This maps 'calendar' to 'total' and anything else to 'eligible' before setting couModStr.
 								/> // What: Unit Note Component. Why: The "Count" metric needs its own explanation, including its denominator toggle. How: This renders the shared note with its lead and trail text and the Count metric's own denominator mode and setter.
 
 
