@@ -615,7 +615,7 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 								lowAriStr='Lower odds'
 								raiAriStr='Raise odds'
 
-								onLowFun={ () => { // What: Odds Step Down Click. Why: The press that reaches the 10% floor disables this button, so focus must move to the raise button before it goes. How: This focuses the raise button when the new value is the floor, then lowers the odds.
+								onLowWeiFun={ () => { // What: Odds Step Down Click. Why: The press that reaches the 10% floor disables this button, so focus must move to the raise button before it goes. How: This focuses the raise button when the new value is the floor, then lowers the odds.
 
 
 										const nexOddNum = Math.max( 10, oddPerNum - 10 ); // What: Next Odds Number. Why: Whether this press reaches the floor decides where focus goes. How: This lowers the resolved oddsPct by 10, clamped at 10.
@@ -630,7 +630,7 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 
 								} }
 
-								onRaiFun={ () => { // What: Odds Step Up Click. Why: The press that reaches the 90% ceiling disables this button, so focus must move to the lower button before it goes. How: This focuses the lower button when the new value is the ceiling, then raises the odds.
+								onRaiWeiFun={ () => { // What: Odds Step Up Click. Why: The press that reaches the 90% ceiling disables this button, so focus must move to the lower button before it goes. How: This focuses the lower button when the new value is the ceiling, then raises the odds.
 
 
 										const nexOddNum = Math.min( 90, oddPerNum + 10 ); // What: Next Odds Number. Why: Whether this press reaches the ceiling decides where focus goes. How: This raises the resolved oddsPct by 10, clamped at 90.

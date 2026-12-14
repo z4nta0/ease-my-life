@@ -476,8 +476,8 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 							lowAriStr='Less weight'
 							raiAriStr='More weight'
 
-							onLowFun={ () => onPatIteFun( { weight : Math.max( 1, iteDatObj.weight - 1 ) } ) } // What: Weight Decrement Handler. Why: The weight never drops below 1. How: This clamps the draft's weight down to a minimum of 1 via onPatIteFun.
-							onRaiFun={ () => onPatIteFun( { weight : Math.min( 9, iteDatObj.weight + 1 ) } ) } // What: Weight Increment Handler. Why: The weight never rises above 9. How: This clamps the draft's weight up to a maximum of 9 via onPatIteFun.
+							onLowWeiFun={ () => onPatIteFun( { weight : Math.max( 1, iteDatObj.weight - 1 ) } ) } // What: Weight Decrement Handler. Why: The weight never drops below 1. How: This clamps the draft's weight down to a minimum of 1 via onPatIteFun.
+							onRaiWeiFun={ () => onPatIteFun( { weight : Math.min( 9, iteDatObj.weight + 1 ) } ) } // What: Weight Increment Handler. Why: The weight never rises above 9. How: This clamps the draft's weight up to a maximum of 9 via onPatIteFun.
 						/>{ /* What: Weight Stepper Component. Why: The weighted/dynamic weight needs a compact minus/value/plus control. How: This shows "w" and the item's weight between the two buttons, each disabled at its limit. Its stepper div carries a data-element-name-hook that help mode reads. */ }
 
 
