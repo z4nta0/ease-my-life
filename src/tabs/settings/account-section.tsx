@@ -433,7 +433,7 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 
 
 
-	const choCliFun = ( runFun : () => void ) => ( cliEveObj : React.MouseEvent< HTMLButtonElement > ) => { // What: Choice Click Function. Why: A first-sync choice removes its own row, so a press that held focus must record where focus can land. How: This records the nearest usable control outside the row when the pressed button held focus, then runs the choice.
+	const choCliFun = ( choRunFun : () => void ) => ( cliEveObj : React.MouseEvent< HTMLButtonElement > ) => { // What: Choice Click Function. Why: A first-sync choice removes its own row, so a press that held focus must record where focus can land. How: This records the nearest usable control outside the row when the pressed button held focus, then runs the choice.
 
 
 		const rowCurEle = cliEveObj.currentTarget.parentElement; // What: Row Current Element. Why: The nearest control must lie outside the row, which unmounts. How: This reads the div holding both choices.
@@ -447,7 +447,7 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 		choFocRef.current = document.activeElement === cliEveObj.currentTarget ? { falEle : falCurEle, movBoo : false } : null; // What: Choice Focus Record. Why: Only a press that held focus hands it on. How: This stores the fallback when the button held focus, else null.
 
 
-		runFun(); // What: Choice Run Call. Why: The press still makes its choice. How: This runs the first sync the chosen way.
+		choRunFun(); // What: Choice Run Call. Why: The press still makes its choice. How: This runs the first sync the chosen way.
 
 
 	};
