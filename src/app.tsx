@@ -86,7 +86,7 @@ import type { StaAppTyp } from './core/data-model.ts'; // What: State App Type. 
  *
  * @param staAppObj - State App Object: The app state whose onboarding
  *                    activeTour record is read.
- * @param prefixStr - Prefix String: The kind prefix to match, such as
+ * @param kinPrfStr - Kind Prefix String: The kind prefix to match, such as
  *                    'picker-'.
  *
  * @returns The ID after the prefix, or null.
@@ -98,14 +98,14 @@ import type { StaAppTyp } from './core/data-model.ts'; // What: State App Type. 
  *
 */
 
-const resTouFun = ( staAppObj : StaAppTyp, prefixStr : string ) : string | null => { // What: Resumed Tour Function. Why: Each tour kind seeds its own state from the same persisted record, matching only its own prefix. How: This reads the activeTour record and strips prefixStr from its ID when the ID starts with it.
+const resTouFun = ( staAppObj : StaAppTyp, kinPrfStr : string ) : string | null => { // What: Resumed Tour Function. Why: Each tour kind seeds its own state from the same persisted record, matching only its own prefix. How: This reads the activeTour record and strips kinPrfStr from its ID when the ID starts with it.
 
 
-	const actTouObj = staAppObj.onboarding.activeTour; // What: Active Tour Object. Why: This is the persisted record of whichever onboarding tour (if any) was mid-progress on last save. How: This is read from the app's own onboarding state and checked below for prefixStr.
+	const actTouObj = staAppObj.onboarding.activeTour; // What: Active Tour Object. Why: This is the persisted record of whichever onboarding tour (if any) was mid-progress on last save. How: This is read from the app's own onboarding state and checked below for kinPrfStr.
 
 
 
-	return ( actTouObj && typeof actTouObj.id === 'string' && actTouObj.id.startsWith( prefixStr ) ) ? actTouObj.id.slice( prefixStr.length ) : null; // What: Resumed ID Return. Why: Only an activeTour ID with the matching prefix belongs to the caller's state. How: This strips the prefix and returns the remaining ID, or null if no matching tour was active.
+	return ( actTouObj && typeof actTouObj.id === 'string' && actTouObj.id.startsWith( kinPrfStr ) ) ? actTouObj.id.slice( kinPrfStr.length ) : null; // What: Resumed ID Return. Why: Only an activeTour ID with the matching prefix belongs to the caller's state. How: This strips the prefix and returns the remaining ID, or null if no matching tour was active.
 
 
 };
