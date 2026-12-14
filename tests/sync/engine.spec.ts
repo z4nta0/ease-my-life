@@ -389,8 +389,8 @@ test( 'a commit deletes the version two revisions old and keeps the versions the
 	await synRunFun( fakBacObj, staBuiFun( 'Kitchen', [] ), 4000, thrResObj.synMetObj, TOD_DAY_STR ); // What: Race Sync Call. Why: The fourth revision uploads once for nothing before it commits. How: This syncs a change through one lost race.
 
 
-	const forHasStr = fakBacObj.manCurFun()!.docs.core;  // What: Four Hash String. Why: The fourth version's key is checked. How: This reads core's hash from the manifest. // What: Non-Null Note. Why: The fourth sync committed a manifest. How: The ! tells TypeScript it exists.
-	const forKeyArr = [ ...fakBacObj.verKeySet ].sort(); // What: Four Key Array. Why: The lost race left nothing behind, and the second version is retired. How: This lists the stored keys.
+	const fouHasStr = fakBacObj.manCurFun()!.docs.core;  // What: Four Hash String. Why: The fourth version's key is checked. How: This reads core's hash from the manifest. // What: Non-Null Note. Why: The fourth sync committed a manifest. How: The ! tells TypeScript it exists.
+	const fouKeyArr = [ ...fakBacObj.verKeySet ].sort(); // What: Four Key Array. Why: The lost race left nothing behind, and the second version is retired. How: This lists the stored keys.
 
 	// #endregion Revision Syncs
 
@@ -401,7 +401,7 @@ test( 'a commit deletes the version two revisions old and keeps the versions the
 	expect( oneKeyArr ).toEqual( [ `core~${ oneHasStr }` ] );                               // What: First Revision Assertion. Why: One revision stores one version. How: This expects core's first version alone.
 	expect( twoKeyArr ).toEqual( [ `core~${ oneHasStr }`, `core~${ twoHasStr }` ].sort() ); // What: Prior Kept Assertion. Why: The replaced version is the manifest's prior, which another device may still download. How: This expects both versions.
 	expect( thrKeyArr ).toEqual( [ `core~${ twoHasStr }`, `core~${ thrHasStr }` ].sort() ); // What: Old Version Assertion. Why: A version two revisions old is listed nowhere. How: This expects the first version gone and the second and third kept.
-	expect( forKeyArr ).toEqual( [ `core~${ thrHasStr }`, `core~${ forHasStr }` ].sort() ); // What: Lost Race Assertion. Why: A lost race deletes what it uploaded, and the commit after it retires the second version. How: This expects only the third and fourth versions.
+	expect( fouKeyArr ).toEqual( [ `core~${ thrHasStr }`, `core~${ fouHasStr }` ].sort() ); // What: Lost Race Assertion. Why: A lost race deletes what it uploaded, and the commit after it retires the second version. How: This expects only the third and fourth versions.
 
 	// #endregion Version Checks
 
