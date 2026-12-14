@@ -31,7 +31,7 @@ import { IcoSvgCom } from '../../ui/icon.tsx'; // What: Icon SVG Component. Why:
 
 // #region Components
 
-type CbcProTyp = { ariSubStr : string, claModObj : Record< string, string >, isaDonBoo : boolean, onTogFun : () => void, ref? : React.Ref< HTMLButtonElement > }; // What: Check-Button-Component Props Type. Why: Each check button names what it marks, its card's classes, whether the card is done, and what pressing it does. How: This types CheButCom's props, with the button's ref optional.
+type CbcProTyp = { ariSubStr : string, claModObj : Record< string, string >, isaDonBoo : boolean, onTogCheFun : () => void, ref? : React.Ref< HTMLButtonElement > }; // What: Check-Button-Component Props Type. Why: Each check button names what it marks, its card's classes, whether the card is done, and what pressing it does. How: This types CheButCom's props, with the button's ref optional.
 
 // #region CheButCom
 
@@ -41,33 +41,34 @@ type CbcProTyp = { ariSubStr : string, claModObj : Record< string, string >, isa
  * @summary
  * Renders a card's done-toggle button. Its accessible name says whether
  * pressing it marks its subject complete or unmarks it, and it is pressed
- * while the card is done. A press toggles the card through onTogFun and goes
- * no further, so the card's own row click does not toggle it a second time.
- * The button carries a hook that help mode and the test suites read.
+ * while the card is done. A press toggles the card through onTogCheFun and
+ * goes no further, so the card's own row click does not toggle it a second
+ * time. The button carries a hook that help mode and the test suites read.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param props.ariSubStr - ARIA Subject String: What the button marks, such as
- *                          the card's name, which ends its accessible name.
- * @param props.claModObj - Class Module Object: The caller's own module
- *                          classes, which style the button, its ripple, and
- *                          its icon.
- * @param props.isaDonBoo - Is-A Done Boolean: Whether the card is done.
- * @param props.onTogFun  - On Toggle Function: Called when the button is
- *                          pressed, to toggle the card's done state.
- * @param props.ref       - Reference: The button element's own ref, omitted
- *                          when the caller needs none.
+ * @param props.ariSubStr   - ARIA Subject String: What the button marks, such
+ *                            as the card's name, which ends its accessible
+ *                            name.
+ * @param props.claModObj   - Class Module Object: The caller's own module
+ *                            classes, which style the button, its ripple, and
+ *                            its icon.
+ * @param props.isaDonBoo   - Is-A Done Boolean: Whether the card is done.
+ * @param props.onTogCheFun - On Toggle Check Function: Called when the button
+ *                            is pressed, to toggle the card's done state.
+ * @param props.ref         - Reference: The button element's own ref, omitted
+ *                            when the caller needs none.
  *
  * @returns The check button.
  *
  * @example
  * ```tsx
- * CheButCom({ ariSubStr, claModObj, isaDonBoo, onTogFun }) // => <CheButCom />
+ * CheButCom({ ariSubStr, claModObj, isaDonBoo, ... }) // => <CheButCom />
  * ```
  *
 */
 
-function CheButCom ( { ariSubStr, claModObj, isaDonBoo, onTogFun, ref } : CbcProTyp ) : React.JSX.Element {
+function CheButCom ( { ariSubStr, claModObj, isaDonBoo, onTogCheFun, ref } : CbcProTyp ) : React.JSX.Element {
 
 
 	return (
@@ -90,11 +91,11 @@ function CheButCom ( { ariSubStr, claModObj, isaDonBoo, onTogFun, ref } : CbcPro
 
 				cliEveObj.stopPropagation(); // What: Propagation Stop. Why: The card's own row click handler would otherwise also fire for this click. How: This stops the event from bubbling up to the article.
 
-				onTogFun(); // What: Check Toggle Call. Why: This button toggles the card's own done state. How: This calls onTogFun.
+				onTogCheFun(); // What: Check Toggle Call. Why: This button toggles the card's own done state. How: This calls onTogCheFun.
 
 
 			} }
-		>{ /* What: Card Check Button Element. Why: This is the actual done-toggle control for the card. How: This calls onTogFun, and shows a checkmark only once isaDonBoo is true. Its data-element-name-hook is read by help mode and the test suites. */ }
+		>{ /* What: Card Check Button Element. Why: This is the actual done-toggle control for the card. How: This calls onTogCheFun, and shows a checkmark only once isaDonBoo is true. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
 			<span

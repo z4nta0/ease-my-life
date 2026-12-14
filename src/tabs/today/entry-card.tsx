@@ -218,7 +218,7 @@ function LeaConCom ( { ariSubStr, ediModBoo, entRcdObj, onGriDowFun, onTogDonFun
 					ariSubStr={ ariSubStr }
 					claModObj={ cssModObj }
 					isaDonBoo={ !!entRcdObj.done }
-					onTogFun={ () => onTogDonFun( entRcdObj ) } // What: Check Toggle Call. Why: This button toggles the row's own done state. How: This calls onTogDonFun with the row's own entry.
+					onTogCheFun={ () => onTogDonFun( entRcdObj ) } // What: Check Toggle Call. Why: This button toggles the row's own done state. How: This calls onTogDonFun with the row's own entry.
 				/> // What: Check Button Component. Why: Outside Edit Mode, the row needs its own working done-toggle checkbox. How: This renders the shared check button with this module's classes.
 
 
