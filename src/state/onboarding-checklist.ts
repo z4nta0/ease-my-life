@@ -307,7 +307,7 @@ function reaGenFun ( appStaObj : StaAppTyp ) : boolean { return othRmnFun( appSt
 // #region tutProFun
 
 /**
- * tutProFun = Tutorials Progress Function
+ * tutProFun = Tutorial Progress Function
  *
  * @summary
  * Whether we're anywhere between the Welcome Tour's very first step and the
@@ -377,7 +377,7 @@ const ONB_CHE_OBJ = { // What: Onboarding Checklist Object. Why: This gathers th
 	othRmnFun : othRmnFun, // What: Others Remaining Function. Why: This counts the open items other than the Generate card. How: This exports othRmnFun under its own matching name.
 	reaGenFun : reaGenFun, // What: Ready Generate Function. Why: This says whether the Generate card is actionable. How: This exports reaGenFun under its own matching name.
 	reaPicFun : reaPicFun, // What: Real Picker Function. Why: This counts the real, non-sample pickers. How: This exports reaPicFun under its own matching name.
-	tutProFun : tutProFun  // What: Tutorials Progress Function. Why: This says whether the tutorials are in progress. How: This exports tutProFun under its own matching name.
+	tutProFun : tutProFun  // What: Tutorial Progress Function. Why: This says whether the tutorials are in progress. How: This exports tutProFun under its own matching name.
 
 
 };
