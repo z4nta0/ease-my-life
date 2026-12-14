@@ -281,11 +281,11 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 	const sooLabStr = isaDowBoo ? 'Shortest' : 'Soonest'; // What: Soonest Label String. Why: Ease-down phrases this bound as "Shortest" instead of "Soonest". How: This picks the label based on isaDowBoo.
 	const latLabStr = isaDowBoo ? 'Longest' : 'Latest';   // What: Latest Label String. Why: Ease-down phrases this bound as "Longest" instead of "Latest". How: This picks the label based on isaDowBoo.
 
-	const sooSubStr = isaDowBoo // What: Soonest Sub String. Why: The Soonest/Shortest row's own summary phrase reads differently for each direction. How: This picks the ease-down or ease-up phrase below based on isaDowBoo.
+	const sooSubStr = isaDowBoo // What: Soonest Subtitle String. Why: The Soonest/Shortest row's own summary phrase reads differently for each direction. How: This picks the ease-down or ease-up phrase below based on isaDowBoo.
 		? `stays triggered ${ sooDayNum } ${ sooDayNum === 1 ? 'day' : 'days' } minimum` // What: Ease-Down Soonest Phrase. Why: For ease-down this bound is a floor on how long the conditional stays triggered, not a wait before it can trigger. How: This names sooDayNum, pluralizing "day" to match it.
 		: `${ sooDayNum } ${ sooDayNum === 1 ? 'day' : 'days' } until it can trigger`;   // What: Ease-Up Soonest Phrase. Why: For ease-up this bound is a wait before the conditional can first trigger. How: This names sooDayNum, pluralizing "day" to match it.
 
-	const latSubStr = isaDowBoo // What: Latest Sub String. Why: The Latest/Longest row's own summary phrase reads differently for each direction. How: This picks the ease-down or ease-up phrase below based on isaDowBoo.
+	const latSubStr = isaDowBoo // What: Latest Subtitle String. Why: The Latest/Longest row's own summary phrase reads differently for each direction. How: This picks the ease-down or ease-up phrase below based on isaDowBoo.
 		? `stays triggered ${ latDayNum } ${ latDayNum === 1 ? 'day' : 'days' } maximum` // What: Ease-Down Latest Phrase. Why: For ease-down this bound is a ceiling on how long the conditional stays triggered. How: This names latDayNum, pluralizing "day" to match it.
 		: `${ latDayNum } ${ latDayNum === 1 ? 'day' : 'days' } until it must trigger`;  // What: Ease-Up Latest Phrase. Why: For ease-up this bound is a deadline before the conditional must trigger. How: This names latDayNum, pluralizing "day" to match it.
 
@@ -297,11 +297,11 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 	const thrValNum = PIC_NAM_OBJ.thrValFun( conDraObj.threshold );    // What: Threshold Value Number. Why: The Fill/Refill row below needs the conditional's own resolved charge ceiling to know when it is already full. How: This reads conDraObj.threshold, falling back to THR_VAL_NUM when it is nullish.
 	const booCurNum = conDraObj.value || 0;                            // What: Boost Current Number. Why: The boost summary, its key, and its reset control all show the draft's miss-boost. How: This reads conDraObj.value, treating a missing, zero, or non-number value as 0.
 	const isaActBoo = conDraObj.active !== false;                      // What: Is-An Active Boolean. Why: The title, summary, and switch all follow whether the conditional is on. How: This is true unless conDraObj.active is exactly false, so a missing value counts as active.
-	const oddPctNum = conDraObj.oddsPct ?? CON_NAM_OBJ.DEF_ODD_NUM;    // What: Odds Percentage Number. Why: The odds summary, stepper, and step handlers all read the resolved odds. How: This reads conDraObj.oddsPct, falling back to the shared default odds when it is missing.
+	const oddPerNum = conDraObj.oddsPct ?? CON_NAM_OBJ.DEF_ODD_NUM;    // What: Odds Percentage Number. Why: The odds summary, stepper, and step handlers all read the resolved odds. How: This reads conDraObj.oddsPct, falling back to the shared default odds when it is missing.
 
 	const isaFulBoo = chrValNum >= thrValNum; // What: Is-A Full Boolean. Why: The Fill/Refill row's summary and button both depend on whether the charge has reached its ceiling. How: This is true once chrValNum is at or past thrValNum.
 
-	const chrSubEle = isaFulBoo // What: Charge Sub Element. Why: The Fill/Refill row's live summary reads differently once the charge is full. How: This renders the full phrasing at the ceiling, and otherwise the rounded charge.
+	const chrSubEle = isaFulBoo // What: Charge Subtitle Element. Why: The Fill/Refill row's live summary reads differently once the charge is full. How: This renders the full phrasing at the ceiling, and otherwise the rounded charge.
 		? <>conditional is <strong>fully charged</strong></>                          // What: Full Charge Branch. Why: At the ceiling the summary only needs to say it is full. How: This phrases it as "conditional is fully charged".
 		: <>conditional at <strong>{ Math.round( chrValNum ) } charge</strong></>;    // What: Partial Charge Branch. Why: Below the ceiling the summary gives the charge. How: This phrases it as "conditional at N charge".
 
@@ -599,18 +599,18 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 
 								<span className={ cssModObj.ediNamSpa }>Odds</span>{ /* What: Editor Name Span Element. Why: This names the row's own control. How: This renders the literal text "Odds". */ }
 
-								<span className={ cssModObj.ediSubSpa }><strong>{ oddPctNum }%</strong>{ ` chance to trigger${ isaDynBoo ? ' (before boost)' : '' }` }</span>{ /* What: Editor Sub Span Element. Why: The user needs to see the current odds value plainly, with a dynamic-mode caveat that boost adds on top of it. How: This bolds the resolved oddsPct and appends the caveat only while isaDynBoo is true. */ }
+								<span className={ cssModObj.ediSubSpa }><strong>{ oddPerNum }%</strong>{ ` chance to trigger${ isaDynBoo ? ' (before boost)' : '' }` }</span>{ /* What: Editor Sub Span Element. Why: The user needs to see the current odds value plainly, with a dynamic-mode caveat that boost adds on top of it. How: This bolds the resolved oddsPct and appends the caveat only while isaDynBoo is true. */ }
 
 
 							</div>
 
 							<WeiSteCom
 								claModObj={ cssModObj }
-								isaLowBoo={ oddPctNum <= 10 }
-								isaRaiBoo={ oddPctNum >= 90 }
+								isaLowBoo={ oddPerNum <= 10 }
+								isaRaiBoo={ oddPerNum >= 90 }
 								lowButRef={ lowButRef }
 								raiButRef={ raiButRef }
-								valTexStr={ `${ oddPctNum }%` }
+								valTexStr={ `${ oddPerNum }%` }
 
 								lowAriStr='Lower odds'
 								raiAriStr='Raise odds'
@@ -618,7 +618,7 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 								onLowFun={ () => { // What: Odds Step Down Click. Why: The press that reaches the 10% floor disables this button, so focus must move to the raise button before it goes. How: This focuses the raise button when the new value is the floor, then lowers the odds.
 
 
-										const nexOddNum = Math.max( 10, oddPctNum - 10 ); // What: Next Odds Number. Why: Whether this press reaches the floor decides where focus goes. How: This lowers the resolved oddsPct by 10, clamped at 10.
+										const nexOddNum = Math.max( 10, oddPerNum - 10 ); // What: Next Odds Number. Why: Whether this press reaches the floor decides where focus goes. How: This lowers the resolved oddsPct by 10, clamped at 10.
 
 
 										if ( nexOddNum <= 10 ) raiButRef.current?.focus( { preventScroll : true } ); // What: Floor Focus Guard. Why: Focus on a button that disables itself falls to the page. How: This focuses the raise button, which stays usable at the floor.
@@ -633,7 +633,7 @@ function CodConCom ( { conDraObj, hidNamBoo = false, layVarStr = 'card', namErrS
 								onRaiFun={ () => { // What: Odds Step Up Click. Why: The press that reaches the 90% ceiling disables this button, so focus must move to the lower button before it goes. How: This focuses the lower button when the new value is the ceiling, then raises the odds.
 
 
-										const nexOddNum = Math.min( 90, oddPctNum + 10 ); // What: Next Odds Number. Why: Whether this press reaches the ceiling decides where focus goes. How: This raises the resolved oddsPct by 10, clamped at 90.
+										const nexOddNum = Math.min( 90, oddPerNum + 10 ); // What: Next Odds Number. Why: Whether this press reaches the ceiling decides where focus goes. How: This raises the resolved oddsPct by 10, clamped at 90.
 
 
 										if ( nexOddNum >= 90 ) lowButRef.current?.focus( { preventScroll : true } ); // What: Ceiling Focus Guard. Why: Focus on a button that disables itself falls to the page. How: This focuses the lower button, which stays usable at the ceiling.
