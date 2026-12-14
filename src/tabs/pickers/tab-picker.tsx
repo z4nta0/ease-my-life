@@ -142,7 +142,7 @@ type PfrProTyp = { allPicArr : PicRcdTyp[], ariLabStr : string, 'data-element-na
  *
  * @param props.allPicArr              - All Picker Array: Every picker, hidden
  *                                       ones included.
- * @param props.ariLabStr              - Aria Label String: The rail's
+ * @param props.ariLabStr              - ARIA Label String: The rail's
  *                                       accessible name.
  * @param props.data-element-name-hook - Data Element Name Hook: The rail's
  *                                       identity hook, forwarded onto it.
