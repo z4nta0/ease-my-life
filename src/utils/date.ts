@@ -357,7 +357,7 @@ function nexDatFun ( nexDatObj : Date | null, alwYeaBoo : boolean ) : string | n
  *                    against (1 for January through 12 for December).
  * @param nthValNum - Nth Value Number: Which occurrence to find, 1
  *                    through 5.
- * @param weeValNum - Weekday Value Number: The target weekday, 0 for
+ * @param wdyValNum - Weekday Value Number: The target weekday, 0 for
  *                    Sunday through 6 for Saturday.
  *
  * @returns The day-of-month (1 through 31) of that Nth weekday occurrence,
@@ -365,16 +365,16 @@ function nexDatFun ( nexDatObj : Date | null, alwYeaBoo : boolean ) : string | n
  *
  * @example
  * ```ts
- * nwmDayFun(yeaValNum, monOneNum, nthValNum, weeValNum) // => day number
+ * nwmDayFun(yeaValNum, monOneNum, nthValNum, wdyValNum) // => day number
  * ```
  *
 */
 
-function nwmDayFun ( yeaValNum : number, monOneNum : number, nthValNum : number, weeValNum : number ) : number {
+function nwmDayFun ( yeaValNum : number, monOneNum : number, nthValNum : number, wdyValNum : number ) : number {
 
 
-	const firWeeNum = new Date( yeaValNum, monOneNum - 1, 1 ).getDay();                // What: First Weekday Number. Why: Finding the Nth occurrence of weeValNum needs to know which weekday the month itself starts on. How: This reads the weekday of that month's own 1st day.
-	const firOccNum = 1 + ( ( weeValNum - firWeeNum + 7 ) % 7 );                       // What: First Occurrence Number. Why: This is the day-of-month of the very first occurrence of weeValNum in this month, the base every later occurrence is counted from. How: This walks forward from firWeeNum to weeValNum, wrapping via modulo 7.
+	const firWdyNum = new Date( yeaValNum, monOneNum - 1, 1 ).getDay();                // What: First Weekday Number. Why: Finding the Nth occurrence of wdyValNum needs to know which weekday the month itself starts on. How: This reads the weekday of that month's own 1st day.
+	const firOccNum = 1 + ( ( wdyValNum - firWdyNum + 7 ) % 7 );                       // What: First Occurrence Number. Why: This is the day-of-month of the very first occurrence of wdyValNum in this month, the base every later occurrence is counted from. How: This walks forward from firWdyNum to wdyValNum, wrapping via modulo 7.
 	const dimValNum = dimCouFun( yeaValNum, monOneNum );                               // What: Days-In-Month Value Number. Why: The clamp below needs to know how many real days this month actually has. How: This calls dimCouFun once and reuses the result.
 	const canDayNum = firOccNum + ( Math.max( 1, Math.min( 5, nthValNum ) ) - 1 ) * 7; // What: Candidate Day Number. Why: This is the day-of-month the requested Nth occurrence would land on before any clamping. How: This adds 7 days per occurrence past the first, with nthValNum itself clamped to [1, 5].
 
