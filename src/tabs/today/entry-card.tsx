@@ -525,7 +525,7 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediModBoo, entRcdObj, is
 	if ( entRcdObj.kind === 'tutorial' ) { // What: Tutorial Branch. Why: A mini-tour launcher card renders entirely differently from a real pick, with no item/reroll/skip of its own. How: This returns a dedicated article and skips every other branch below.
 
 
-		const tutDonBoo = entRcdObj.done;                                         // What: Tutorial Done Boolean. Why: A resolved tutorial card renders/behaves differently from a pending one. How: This reads entRcdObj's own done flag.
+		const tutDonBoo = Boolean( entRcdObj.done );                              // What: Tutorial Done Boolean. Why: A resolved tutorial card renders/behaves differently from a pending one. How: This coerces entRcdObj's own done flag to a boolean.
 		const neeAttBoo = !tutDonBoo && ONB_CHE_OBJ.reaPicFun( staAppObj ) === 0; // What: Needs Attention Boolean. Why: A tutorial card should ask for attention while no real picker exists yet. How: This is true only while this card is unresolved and no real picker exists yet.
 
 
@@ -543,7 +543,7 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediModBoo, entRcdObj, is
 				onPlaFun={ () => onPlaTutFun( 'picker', picRcdObj.id ) } // What: Play Tutorial Call. Why: This card's own tutorial should start playing. How: This calls onPlaTutFun with the picker kind and ID.
 				onUncFun={ () => onUncTutFun( picRcdObj.id ) } // What: Uncheck Tutorial Call. Why: This card's own tutorial should go back to unresolved. How: This calls onUncTutFun with the card's own ID.
 				timEstStr={ ONB_PCT_OBJ[ picRcdObj.id ] || '' } // What: Time String Fallback. Why: Not every sample picker card has a manually-timed estimate. How: This reads the estimate for picRcdObj's own ID, or an empty string when there is none.
-				tutDonBoo={ !!tutDonBoo } // What: Boolean Coercion. Why: The card's done flag may be missing on a fresh entry. How: This turns it into a plain boolean.
+				tutDonBoo={ tutDonBoo }
 				tutKinStr='tutorial'
 				tutLabStr={ picRcdObj.name! } // What: Non-Null Note. Why: A sample picker's own card always carries its name. How: This asserts picRcdObj.name is defined.
 				tutNamEle={ <>Set up a { picRcdObj.name } picker</> }
