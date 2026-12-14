@@ -34,7 +34,7 @@ import React from 'react'; // What: React. Why: useFocHanFun is built on React's
 // #region Types
 
 type FocTarTyp = React.RefObject< HTMLElement | null > | ( () => HTMLElement | null );                                                                  // What: Focus Target Type. Why: A request names its control either by a reference or, for a control in a list, by a lookup function. How: This types both forms useFocHanFun accepts.
-type TrgMapTyp = { getFun : ( keyStr : string ) => () => HTMLElement | null, setFun : ( keyStr : string ) => ( eleCur : HTMLElement | null ) => void }; // What: Trigger-Map Type. Why: A list of rows needs a callback ref and a lookup per row key. How: This types what useTrgMapFun returns.
+type TrgMapTyp = { getFun : ( keyStr : string ) => () => HTMLElement | null, setFun : ( keyStr : string ) => ( curRefEle : HTMLElement | null ) => void }; // What: Trigger-Map Type. Why: A list of rows needs a callback ref and a lookup per row key. How: This types what useTrgMapFun returns.
 
 // #endregion Types
 
@@ -327,7 +327,7 @@ function useTrgMapFun () : TrgMapTyp {
 
 
 		getFun : ( keyStr ) => () => trgMapObj.get( keyStr ) ?? null,           // What: Get Function. Why: A row's ColDisCom reads its control only when it closes. How: This returns the lookup for one key.
-		setFun : ( keyStr ) => ( eleCur ) => { trgMapObj.set( keyStr, eleCur ); } // What: Set Function. Why: React reports a control's element, or null once it unmounts, through its callback ref. How: This returns the callback ref for one key.
+		setFun : ( keyStr ) => ( curRefEle ) => { trgMapObj.set( keyStr, curRefEle ); } // What: Set Function. Why: React reports a control's element, or null once it unmounts, through its callback ref. How: This returns the callback ref for one key.
 
 
 	};

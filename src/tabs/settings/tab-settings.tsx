@@ -261,7 +261,7 @@ function SetInfCom ( { labTexStr, subTexStr } : SicProTyp ) : React.JSX.Element 
 
 
 
-type LwcProTyp = { butRefFun : ( eleCur : HTMLElement | null ) => void, className : string, 'data-element-name-hook' : string, labTexStr : string, onClick : () => void, subTexStr : string }; // What: Legal-Row-Component Props Type. Why: Each legal document row names its document and opens it. How: This types LegRowCom's props.
+type LwcProTyp = { butRefFun : ( curRefEle : HTMLElement | null ) => void, className : string, 'data-element-name-hook' : string, labTexStr : string, onClick : () => void, subTexStr : string }; // What: Legal-Row-Component Props Type. Why: Each legal document row names its document and opens it. How: This types LegRowCom's props.
 
 // #region LegRowCom
 

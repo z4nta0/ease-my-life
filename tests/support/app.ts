@@ -298,7 +298,7 @@ const neiRemFun = async ( curPagObj : Page, namKeyStr : string ) => { // What: N
 
 	const allCarLoc = curPagObj.locator( REM_CAR_STR ); // What: Due Card Locator. Why: The neighbor is whichever due card follows or precedes the removed one. How: This finds every real reminder card.
 
-	const namArr = await allCarLoc.evaluateAll( ( eleArr, cheButStr ) => eleArr.map( ( eleCur ) => eleCur.querySelector( cheButStr )?.getAttribute( 'aria-label' ) ?? '' ), CHE_BUT_STR ); // What: Check Label Array. Why: Each card's check button is named for its reminder. How: This reads each card's check label.
+	const namArr = await allCarLoc.evaluateAll( ( eleArr, cheButStr ) => eleArr.map( ( curRefEle ) => curRefEle.querySelector( cheButStr )?.getAttribute( 'aria-label' ) ?? '' ), CHE_BUT_STR ); // What: Check Label Array. Why: Each card's check button is named for its reminder. How: This reads each card's check label.
 
 	const namIndNum = namArr.findIndex( ( labStr ) => labStr.includes( namKeyStr ) ); // What: Name Index Number. Why: The neighbor is counted from the removed card's place. How: This finds the first card whose label holds the name.
 
