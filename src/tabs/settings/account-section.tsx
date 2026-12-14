@@ -111,7 +111,7 @@ function synTexFun ( accSynObj : AccSynTyp ) : string {
 
 // #region Components
 
-type AffProTyp = { butKinStr : 'primary' | 'secondary', butLabStr : string, 'data-element-name-hook' : string, fieAutStr? : string, fieHooStr? : string, fieIdeStr : string, fieKeyStr? : string, fieTypStr : 'email' | 'url', fieValStr : string, forClaStr : string, inpClaStr : string, inpPlaStr : string, labTexStr : string, onChaFun : ( chaValStr : string ) => void, onSubFun : ( subEveObj : React.FormEvent ) => void, spaFadBoo? : boolean, spaIdeStr : string, spaTexStr : string }; // What: Account-Field-Form-Component Props Type. Why: Each sign-in form names itself, describes its field, and holds a field and a button. How: This types AccFieForCom's props.
+type AffProTyp = { butKinStr : 'primary' | 'secondary', butLabStr : string, 'data-element-name-hook' : string, fieAutStr? : string, fieHooStr? : string, fieIdeStr : string, fieKeyStr? : string, fieTypStr : 'email' | 'url', fieValStr : string, forClaStr : string, inpClaStr : string, inpPlaStr : string, labTexStr : string, onChaFieFun : ( chaValStr : string ) => void, onSubForFun : ( subEveObj : React.FormEvent ) => void, spaFadBoo? : boolean, spaIdeStr : string, spaTexStr : string }; // What: Account-Field-Form-Component Props Type. Why: Each sign-in form names itself, describes its field, and holds a field and a button. How: This types AccFieForCom's props.
 
 // #region AccFieForCom
 
@@ -155,10 +155,10 @@ type AffProTyp = { butKinStr : 'primary' | 'secondary', butLabStr : string, 'dat
  * @param props.inpPlaStr              - Input Placeholder String: The
  *                                       field's placeholder.
  * @param props.labTexStr              - Label Text String: The form's name.
- * @param props.onChaFun               - On Change Function: Called with the
- *                                       field's text as it changes.
- * @param props.onSubFun               - On Submit Function: Called when the
- *                                       form is submitted.
+ * @param props.onChaFieFun            - On Change Field Function: Called with
+ *                                       the field's text as it changes.
+ * @param props.onSubForFun            - On Submit Form Function: Called when
+ *                                       the form is submitted.
  * @param props.spaFadBoo              - Span Fade Boolean: Whether the
  *                                       sentence fades in as it changes.
  *                                       Defaults to false.
@@ -177,7 +177,7 @@ type AffProTyp = { butKinStr : 'primary' | 'secondary', butLabStr : string, 'dat
  *
 */
 
-function AccFieForCom ( { butKinStr, butLabStr, 'data-element-name-hook' : hooNamStr, fieAutStr, fieHooStr, fieIdeStr, fieKeyStr, fieTypStr, fieValStr, forClaStr, inpClaStr, inpPlaStr, labTexStr, onChaFun, onSubFun, spaFadBoo = false, spaIdeStr, spaTexStr } : AffProTyp ) : React.JSX.Element {
+function AccFieForCom ( { butKinStr, butLabStr, 'data-element-name-hook' : hooNamStr, fieAutStr, fieHooStr, fieIdeStr, fieKeyStr, fieTypStr, fieValStr, forClaStr, inpClaStr, inpPlaStr, labTexStr, onChaFieFun, onSubForFun, spaFadBoo = false, spaIdeStr, spaTexStr } : AffProTyp ) : React.JSX.Element {
 
 
 	return (
@@ -188,7 +188,7 @@ function AccFieForCom ( { butKinStr, butLabStr, 'data-element-name-hook' : hooNa
 
 			data-element-name-hook={ hooNamStr }
 
-			onSubmit={ onSubFun }
+			onSubmit={ onSubForFun }
 		>{ /* What: Account Form Element. Why: Each sign-in way is a form of its own. How: This holds the name, the sentence, and the field with its button. Its data-element-name-hook is read by the test suites. */ }
 
 
@@ -229,7 +229,7 @@ function AccFieForCom ( { butKinStr, butLabStr, 'data-element-name-hook' : hooNa
 
 						aria-describedby={ spaIdeStr }
 
-						onChange={ ( chaEveObj ) => onChaFun( chaEveObj.target.value ) }
+						onChange={ ( chaEveObj ) => onChaFieFun( chaEveObj.target.value ) }
 					/>{ /* What: Account Input Element. Why: The form needs its one field. How: This holds fieValStr and reports each change. Its data-element-name-hook is read by the test suites where one is given. */ }
 
 
@@ -593,8 +593,8 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 						spaIdeStr='accFinSpa'
 						spaTexStr='Enter the email address the sign-in link was sent to.'
 
-						onChaFun={ setEmaAdrStr }
-						onSubFun={ finNeeFun }
+						onChaFieFun={ setEmaAdrStr }
+						onSubForFun={ finNeeFun }
 					/> // What: Account Field Form Component. Why: A link opened where it wasn't requested needs its address before anything else. How: This renders the finish form with the address field and its "Finish sign-in" button.
 
 
@@ -659,8 +659,8 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 								spaIdeStr='accEmaSpa'
 								spaTexStr={ linSenStr ? `A sign-in link is on its way to ${ linSenStr }. Open it on this device to finish.` : 'We’ll email you a link that signs you in, with no password to remember.' }
 
-								onChaFun={ setEmaAdrStr }
-								onSubFun={ senLinFun }
+								onChaFieFun={ setEmaAdrStr }
+								onSubForFun={ senLinFun }
 							/> // What: Account Field Form Component. Why: An emailed link is the other way in. How: This renders the email form, whose sentence and button label say whether a link already went.
 
 
@@ -687,8 +687,8 @@ function AccSecCom ( { accSynObj } : AscProTyp ) : React.JSX.Element {
 								spaIdeStr='accPasSpa'
 								spaTexStr='Using the installed app? If the link opened in your browser instead, copy that page’s address and paste it here.'
 
-								onChaFun={ setPasUrlStr }
-								onSubFun={ finPasFun }
+								onChaFieFun={ setPasUrlStr }
+								onSubForFun={ finPasFun }
 							/> // What: Account Field Form Component. Why: A copied link can finish the sign-in here. How: This renders the paste form with the link field and its "Finish sign-in" button.
 
 
