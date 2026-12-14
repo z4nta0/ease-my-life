@@ -920,8 +920,8 @@ const cliHelFun = () : void => { // What: Click Help Function. Why: Back and Ski
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param eleObj - Element Object: The element inside a picker's card, the
- *                 card itself, or null when none was found.
+ * @param curTarEle - Current Target Element: The element inside a picker's
+ *                    card, the card itself, or null when none was found.
  *
  * @returns The picker's ID, or null when the element is missing or sits in no
  *          picker card.
@@ -933,10 +933,10 @@ const cliHelFun = () : void => { // What: Click Help Function. Why: Back and Ski
  *
 */
 
-const picIdeFun = ( eleObj : HTMLElement | null ) : string | null => { // What: Picker Identifier Function. Why: Several tour steps need the picker ID of the card they are working in. How: This finds the closest category section and reads its picker row identifier.
+const picIdeFun = ( curTarEle : HTMLElement | null ) : string | null => { // What: Picker Identifier Function. Why: Several tour steps need the picker ID of the card they are working in. How: This finds the closest category section and reads its picker row identifier.
 
 
-	const catSecEle = eleObj && eleObj.closest< HTMLElement >( '[data-element-name-hook~="datCatSec"]' ); // What: Category Section Element. Why: The picker's own ID lives on its enclosing datCatSec section. How: This walks up from eleObj to its closest datCatSec ancestor, or is null for no element.
+	const catSecEle = curTarEle && curTarEle.closest< HTMLElement >( '[data-element-name-hook~="datCatSec"]' ); // What: Category Section Element. Why: The picker's own ID lives on its enclosing datCatSec section. How: This walks up from curTarEle to its closest datCatSec ancestor, or is null for no element.
 
 
 	return ( catSecEle && catSecEle.dataset.pickerRowIdentifier ) || null; // What: Picker Identifier Return. Why: A missing section or an absent attribute both mean no picker was found. How: This returns the section's own data-picker-row-identifier value, or null.

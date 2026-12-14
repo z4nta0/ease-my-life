@@ -115,7 +115,7 @@ function IntModCom ( { begLabStr = 'Get started', icoTopEle, onBegTouFun, onRetU
 
 
 
-	const staLeaFun = ( runFun : () => void ) => () => { if ( !leaFunObj ) setLeaFunObj( { runFun } ); }; // What: Start Leave Function. Why: Each button must start the leave first and hand its own handler on once the leave ends, and a second press during the leave must not queue another. How: This returns a click handler that stores runFun in leaFunObj only while no leave is already playing.
+	const staLeaFun = ( aftLeaFun : () => void ) => () => { if ( !leaFunObj ) setLeaFunObj( { runFun : aftLeaFun } ); }; // What: Start Leave Function. Why: Each button must start the leave first and hand its own handler on once the leave ends, and a second press during the leave must not queue another. How: This returns a click handler that stores aftLeaFun in leaFunObj only while no leave is already playing.
 
 
 

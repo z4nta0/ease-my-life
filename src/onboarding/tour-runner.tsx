@@ -1962,8 +1962,8 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 		 *
 		 * @param curScrEle - Current Scroll Element: The scroller getScrFun
 		 *                    resolved for the target.
-		 * @param modStr    - Mode String: Which move to make, "by", "top", or
-		 *                    "bottom".
+		 * @param movModStr - Move Mode String: Which move to make, "by",
+		 *                    "top", or "bottom".
 		 * @param delYcoNum - Delta Y-Coordinate Number: How far to scroll, in
 		 *                    px; positive scrolls down. Only "by" reads it.
 		 *                    Defaults to 0.
@@ -1977,7 +1977,7 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 		 *
 		*/
 
-		const scrMovFun = ( curScrEle : Element, modStr : 'bottom' | 'by' | 'top', delYcoNum = 0 ) => { // What: Scroll Move Function. Why: Every scroll this tour makes should read as the tour visibly navigating rather than an unexplained cut, and should be addressed to the right scroller. How: This scrolls the window or the scroller by delYcoNum or to its top or bottom, smoothly unless the user prefers reduced motion.
+		const scrMovFun = ( curScrEle : Element, movModStr : 'bottom' | 'by' | 'top', delYcoNum = 0 ) => { // What: Scroll Move Function. Why: Every scroll this tour makes should read as the tour visibly navigating rather than an unexplained cut, and should be addressed to the right scroller. How: This scrolls the window or the scroller by delYcoNum or to its top or bottom, smoothly unless the user prefers reduced motion.
 
 
 			const curBehStr = scrBehFun(); // What: Current Behavior String. Why: The scroll should be instant for a user who prefers reduced motion. How: This resolves the reduced-motion preference once.
@@ -1986,10 +1986,10 @@ function GuiTouCom ( { actIdeStr, actStoObj, onBacTouFun, onFinTouFun, onSkiTouF
 
 			const scrOwnObj : Element | Window = isaDocBoo ? window : curScrEle; // What: Scroll Owner Object. Why: The document's own scroller is scrolled through window, and any other scroller directly. How: This picks window for the document's own scroller, otherwise curScrEle.
 
-			const topCurNum = { bottom : ( isaDocBoo ? document.documentElement : curScrEle ).scrollHeight, by : delYcoNum, top : 0 }[ modStr ]; // What: Top Current Number. Why: The scroll below needs one vertical value whichever move was asked for. How: This reads the full scroll height for "bottom", delYcoNum for "by", and 0 for "top".
+			const topCurNum = { bottom : ( isaDocBoo ? document.documentElement : curScrEle ).scrollHeight, by : delYcoNum, top : 0 }[ movModStr ]; // What: Top Current Number. Why: The scroll below needs one vertical value whichever move was asked for. How: This reads the full scroll height for "bottom", delYcoNum for "by", and 0 for "top".
 
 
-			if ( modStr === 'by' ) scrOwnObj.scrollBy( { behavior : curBehStr, top : topCurNum } ); // What: Scroll By. Why: A "by" move shifts the scroller from where it is. How: This calls scrollBy on the owner with the behavior and the amount.
+			if ( movModStr === 'by' ) scrOwnObj.scrollBy( { behavior : curBehStr, top : topCurNum } ); // What: Scroll By. Why: A "by" move shifts the scroller from where it is. How: This calls scrollBy on the owner with the behavior and the amount.
 
 			else scrOwnObj.scrollTo( { behavior : curBehStr, top : topCurNum } ); // What: Scroll To. Why: A "top" or "bottom" move goes to an absolute position. How: This calls scrollTo on the owner with the behavior and the position.
 
