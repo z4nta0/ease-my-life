@@ -148,7 +148,7 @@ function HeaLegCom () : React.JSX.Element {
 
 
 
-type HmcProTyp = { actDayNum : number, actYeaNum : number | null, datYeaArr : number[], heaDayArr : { datStr : string, donNum : number, iteArr : { donBoo : boolean, namStr : string }[], totNum : number }[], heaDirStr : string, heaSelStr : string | null, isaRemBoo : boolean, onSelDayFun : ( datStr : string | null ) => void, onYeaJumFun : ( yeaCurNum : number, sliDirStr : string ) => void, ranInsStr : string, ranKicStr : string, scoValStr : string, yeaPagBoo : boolean }; // What: Heat-Map-Component Props Type. Why: The heatmap card reads the tab's range, scope, day cells, and selection, and reports a tapped day or a paged year back. How: This types HeaMapCom's props, one field per value it reads and one per callback it calls.
+type HmcProTyp = { actDayNum : number, actYeaNum : number | null, datYeaArr : number[], heaDayArr : { datStr : string, donNum : number, iteArr : { donBoo : boolean, namStr : string }[], totNum : number }[], heaDirStr : string, heaSelStr : string | null, isaRemBoo : boolean, onSelDayFun : ( datIsoStr : string | null ) => void, onYeaJumFun : ( yeaCurNum : number, sliDirStr : string ) => void, ranInsStr : string, ranKicStr : string, scoValStr : string, yeaPagBoo : boolean }; // What: Heat-Map-Component Props Type. Why: The heatmap card reads the tab's range, scope, day cells, and selection, and reports a tapped day or a paged year back. How: This types HeaMapCom's props, one field per value it reads and one per callback it calls.
 
 // #region HeaMapCom
 
