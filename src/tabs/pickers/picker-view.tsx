@@ -1289,7 +1289,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 								<IcoSvgCom
 									className={ cssModObj.driTogSvg }
 
-									icoNamStr={ shoDriBoo ? 'eyoEle' : 'eyeEle' } // What: Eye Icon Name. Why: The glyph shows whether the drift bars are showing. How: This picks the eye-off icon while shoDriBoo is true and the eye otherwise.
+									icoNamStr={ shoDriBoo ? 'eyoEle' : 'eyeEle' } // What: Icon Name String. Why: The glyph shows whether the drift bars are showing. How: This picks the eye-off icon while shoDriBoo is true and the eye otherwise.
 									sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
 								/>{ /* What: Icon SVG Component. Why: An eye/eye-off glyph reads faster than text alone for a show/hide toggle. How: This switches icon name based on shoDriBoo. */ }
 
@@ -1407,7 +1407,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 														<ProBarCom
 															curValNum={ reaValNum }
 															maxValNum={ 1 }
-															tonValStr={ picDatObj.mode === 'ease-down' ? 'warm' : 'accent' } // What: Bar Tone String. Why: An Ease Down picker's bar takes the warm tint. How: This picks 'warm' for an Ease Down picker and 'accent' otherwise.
+															tonValStr={ picDatObj.mode === 'ease-down' ? 'warm' : 'accent' } // What: Tone Value String. Why: An Ease Down picker's bar takes the warm tint. How: This picks 'warm' for an Ease Down picker and 'accent' otherwise.
 														/>{ /* What: Progress Bar Component. Why: A visual bar reads faster than the raw number alone. How: This renders reaValNum against a max of 1, tinted warm for Ease Down and accent otherwise. */ }
 
 

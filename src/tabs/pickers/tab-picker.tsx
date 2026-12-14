@@ -185,7 +185,7 @@ function PifRaiCom ( { allPicArr, ariLabStr, 'data-element-name-hook' : hooNamSt
 
 			allCouNum={ visCouFun( allPicArr ) } // What: All Count Number. Why: The "All" pill needs its own total count. How: This counts every visible picker regardless of its field through visCouFun.
 			allSelBoo={ selFilStr === 'all' }
-			entIteArr={ entStrArr.map( ( curEntStr ) => ( { // What: Entry Map. Why: Every entry needs its own selectable filter pill with its own count. How: This maps entStrArr to one entry per curEntStr.
+			entIteArr={ entStrArr.map( ( curEntStr ) => ( { // What: Entry Item Array. Why: Every entry needs its own selectable filter pill with its own count. How: This maps entStrArr to one entry per curEntStr.
 
 
 				cliFun : () => onSelFilFun( curEntStr ),                                                                        // What: Click Function. Why: Tapping a pill should narrow the Show row down to just that entry. How: This hands curEntStr to onSelFilFun.
@@ -622,14 +622,14 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 
 							allPicArr={ staAppObj.pickers }
 							ariLabStr='Filter pickers by group'
-							entNamFun={ ( curGroStr ) => curGroStr } // What: Group Name Function. Why: A group's pill is labelled with the group's own name. How: This returns the group unchanged.
+							entNamFun={ ( curGroStr ) => curGroStr } // What: Entry Name Function. Why: A group's pill is labelled with the group's own name. How: This returns the group unchanged.
 							entStrArr={ exiGroArr }
 							fieKeyStr='group'
 							labTexStr='Group'
 							selFilStr={ groFilStr }
 
 							onAllFilFun={ () => cleFilFun( setGroFilStr ) }
-							onSelFilFun={ setGroFilStr } // What: On Select Function. Why: Tapping a group pill should narrow the Show row down to just that group. How: This writes the pressed group into groFilStr.
+							onSelFilFun={ setGroFilStr } // What: On Select Filter Function. Why: Tapping a group pill should narrow the Show row down to just that group. How: This writes the pressed group into groFilStr.
 						/> // What: Picker-Filter Rail Component. Why: The Group label and its own pill rail filter the Show row by group. How: This renders the shared rail with an "All" pill and one pill per entry in exiGroArr. Its data-element-name-hook is read by the tours and help mode.
 
 
@@ -647,14 +647,14 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 
 							allPicArr={ staAppObj.pickers }
 							ariLabStr='Filter pickers by type'
-							entNamFun={ ( curModStr ) => SED_NAM_OBJ.MOD_DEF_OBJ[ curModStr ].labStr } // What: Mode Name Function. Why: Every type pill needs its mode's visible label. How: This reads the mode's label.
+							entNamFun={ ( curModStr ) => SED_NAM_OBJ.MOD_DEF_OBJ[ curModStr ].labStr } // What: Entry Name Function. Why: Every type pill needs its mode's visible label. How: This reads the mode's label.
 							entStrArr={ exiModArr }
 							fieKeyStr='mode'
 							labTexStr='Type'
 							selFilStr={ typFilStr }
 
 							onAllFilFun={ () => cleFilFun( setTypFilStr ) }
-							onSelFilFun={ setTypFilStr } // What: On Select Function. Why: Tapping a type pill should narrow the Show row down to just that mode. How: This writes the pressed mode into typFilStr.
+							onSelFilFun={ setTypFilStr } // What: On Select Filter Function. Why: Tapping a type pill should narrow the Show row down to just that mode. How: This writes the pressed mode into typFilStr.
 						/> // What: Picker-Filter Rail Component. Why: The Type label and its own pill rail filter the Show row by type. How: This renders the shared rail with an "All" pill and one pill per entry in exiModArr. Its data-element-name-hook is read by the tours and help mode.
 
 
@@ -785,9 +785,9 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 
 
 						<PicForCom
-							conObjArr={ staAppObj.conditionals || [] } // What: Conditionals Fallback. Why: The form always needs a list to read. How: This passes the saved conditionals, or an empty array when the state has none.
+							conObjArr={ staAppObj.conditionals || [] } // What: Conditional Object Array. Why: The form always needs a list to read. How: This passes the saved conditionals, or an empty array when the state has none.
 							exiGroArr={ exiGroArr }
-							iniForObj={ touBusObj.prePayObj || empIniObj || null } // What: Initial Form Prefill. Why: The form opens with a tour's prefill first, else the empty-state card's, else none. How: This takes touBusObj.prePayObj, then empIniObj, then null.
+							iniForObj={ touBusObj.prePayObj || empIniObj || null } // What: Initial Form Object. Why: The form opens with a tour's prefill first, else the empty-state card's, else none. How: This takes touBusObj.prePayObj, then empIniObj, then null.
 							iniGroStr={ groFilStr === 'all' ? '' : groFilStr } // What: Initial Group String. Why: A new picker starts in the group being filtered on. How: This passes the group filter, or an empty string while it is 'all'.
 
 							onCanForFun={ () => { // What: On Cancel Form Function. Why: Cancelling the create form must also drop any staged prefill. How: This clears the prefill, then runs canCreFun.

@@ -1514,8 +1514,8 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 								data-element-name-hook='daiTogDiv'
 
-								disHelEle={ <React.Fragment>This picker <strong>will not run</strong> automatically, but you can still run it manually from this tab.</React.Fragment> } // What: Daily Disabled Fragment. Why: The Daily Generator note needs its own live wording for the disabled state. How: This renders while incDaiBoo is false.
-								enaHelEle={ <React.Fragment>This picker <strong>will run</strong> automatically as part of your daily list or whenever you tap “Regenerate” in the Today tab.</React.Fragment> } // What: Daily Enabled Fragment. Why: The Daily Generator note needs its own live wording for the enabled state. How: This renders while incDaiBoo is true.
+								disHelEle={ <React.Fragment>This picker <strong>will not run</strong> automatically, but you can still run it manually from this tab.</React.Fragment> } // What: Disabled Help Element. Why: The Daily Generator note needs its own live wording for the disabled state. How: This renders while incDaiBoo is false.
+								enaHelEle={ <React.Fragment>This picker <strong>will run</strong> automatically as part of your daily list or whenever you tap “Regenerate” in the Today tab.</React.Fragment> } // What: Enabled Help Element. Why: The Daily Generator note needs its own live wording for the enabled state. How: This renders while incDaiBoo is true.
 								labTexStr='Include in the Daily Generator'
 								value={ incDaiBoo }
 
@@ -1636,8 +1636,8 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 										data-element-name-hook='schTogDiv'
 
-										disHelEle={ <React.Fragment>This picker <strong>will always run</strong>, even on major U.S. holidays.</React.Fragment> } // What: Holidays Run Fragment. Why: The holiday note needs its own live wording for the always-run state. How: This renders while skiHolBoo is false.
-										enaHelEle={ <React.Fragment>This picker <strong>will not run</strong> on major U.S. holidays. You can edit which days count as holidays, or even add your own, on the Settings page.</React.Fragment> } // What: Holidays Skip Fragment. Why: The holiday note needs its own live wording for the skip-enabled state. How: This renders while skiHolBoo is true.
+										disHelEle={ <React.Fragment>This picker <strong>will always run</strong>, even on major U.S. holidays.</React.Fragment> } // What: Disabled Help Element. Why: The holiday note needs its own live wording for the always-run state. How: This renders while skiHolBoo is false.
+										enaHelEle={ <React.Fragment>This picker <strong>will not run</strong> on major U.S. holidays. You can edit which days count as holidays, or even add your own, on the Settings page.</React.Fragment> } // What: Enabled Help Element. Why: The holiday note needs its own live wording for the skip-enabled state. How: This renders while skiHolBoo is true.
 										labTexStr='Skip on holidays'
 										value={ skiHolBoo }
 
@@ -1653,8 +1653,8 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 										data-element-name-hook='schTogDiv'
 
-										disHelEle={ <React.Fragment>This picker <strong>may pick</strong> an item even if its name is already on today’s todo list.</React.Fragment> } // What: Avoid Duplicates Off Fragment. Why: The duplicate-avoidance note needs its own live wording for the disabled state. How: This renders while avoDupBoo is false.
-										enaHelEle={ <React.Fragment>This picker <strong>won’t pick</strong> an item whose name is already on today’s todo list.</React.Fragment> } // What: Avoid Duplicates On Fragment. Why: The duplicate-avoidance note needs its own live wording for the enabled state. How: This renders while avoDupBoo is true.
+										disHelEle={ <React.Fragment>This picker <strong>may pick</strong> an item even if its name is already on today’s todo list.</React.Fragment> } // What: Disabled Help Element. Why: The duplicate-avoidance note needs its own live wording for the disabled state. How: This renders while avoDupBoo is false.
+										enaHelEle={ <React.Fragment>This picker <strong>won’t pick</strong> an item whose name is already on today’s todo list.</React.Fragment> } // What: Enabled Help Element. Why: The duplicate-avoidance note needs its own live wording for the enabled state. How: This renders while avoDupBoo is true.
 										labTexStr='Avoid duplicate items'
 										value={ avoDupBoo }
 
