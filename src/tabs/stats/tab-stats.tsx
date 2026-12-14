@@ -933,7 +933,7 @@ function MetPilCom ( { actKeyStr, onPicFun, pilArr, ref, tabLabStr } : MpcProTyp
 
 
 
-type MtcProTyp = { modStr : string }; // What: Mode-Tag-Component Props Type. Why: A conditional's row labels its mode with a small tag. How: This types ModTagCom's props.
+type MtcProTyp = { conModStr : string }; // What: Mode-Tag-Component Props Type. Why: A conditional's row labels its mode with a small tag. How: This types ModTagCom's props.
 
 // #region ModTagCom
 
@@ -947,24 +947,25 @@ type MtcProTyp = { modStr : string }; // What: Mode-Tag-Component Props Type. Wh
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param props.modStr - Mode String: The conditional's own mode.
+ * @param props.conModStr - Conditional Mode String: The conditional's own
+ *                          mode.
  *
  * @returns The mode tag.
  *
  * @example
  * ```tsx
- * ModTagCom({ modStr }) // => <ModTagCom />
+ * ModTagCom({ conModStr }) // => <ModTagCom />
  * ```
  *
 */
 
-function ModTagCom ( { modStr } : MtcProTyp ) : React.JSX.Element {
+function ModTagCom ( { conModStr } : MtcProTyp ) : React.JSX.Element {
 
 
 	return (
 
 
-		<span className={ cssModObj.kinTagSpa }>{ ( modStr || '' ).replace( '-', '\u2011' ) }</span> // What: Kind Tag Span Element. Why: Every row needs its own small mode label. How: This renders the conditional's own mode, with a non-breaking hyphen swapped in for a literal hyphen.
+		<span className={ cssModObj.kinTagSpa }>{ ( conModStr || '' ).replace( '-', '\u2011' ) }</span> // What: Kind Tag Span Element. Why: Every row needs its own small mode label. How: This renders the conditional's own mode, with a non-breaking hyphen swapped in for a literal hyphen.
 
 
 	);
@@ -1440,7 +1441,7 @@ function SumHeaCom ( { firLabStr, firNumEle, kicStr, secLabStr, secNumEle } : Su
 
 
 
-type UncProTyp = { calUniStr : string, eliUniStr : string, leaStr : string, modStr : string, onModFun : ( modStr : string ) => void, traStr : string }; // What: Unit-Note-Component Props Type. Why: Each metric note names its own lead text, trail text, current unit mode, and setter. How: This types UniNotCom's props.
+type UncProTyp = { calUniStr : string, eliUniStr : string, leaStr : string, onModFun : ( uniModStr : string ) => void, traStr : string, uniModStr : string }; // What: Unit-Note-Component Props Type. Why: Each metric note names its own lead text, trail text, current unit mode, and setter. How: This types UniNotCom's props.
 
 // #region UniNotCom
 
@@ -1459,11 +1460,11 @@ type UncProTyp = { calUniStr : string, eliUniStr : string, leaStr : string, modS
  * @param props.eliUniStr - Eligible Unit String: The unit word in the
  *                          eligible button's label.
  * @param props.leaStr    - Lead String: The text before the buttons.
- * @param props.modStr    - Mode String: The showing unit mode, 'calendar'
- *                          or 'eligible'.
  * @param props.onModFun  - On Mode Function: Called with the mode a button
  *                          chooses.
  * @param props.traStr    - Trail String: The text after the buttons.
+ * @param props.uniModStr - Unit Mode String: The showing unit mode,
+ *                          'calendar' or 'eligible'.
  *
  * @returns The note paragraph.
  *
@@ -1474,7 +1475,7 @@ type UncProTyp = { calUniStr : string, eliUniStr : string, leaStr : string, modS
  *
 */
 
-function UniNotCom ( { calUniStr, eliUniStr, leaStr, modStr, onModFun, traStr } : UncProTyp ) : React.JSX.Element {
+function UniNotCom ( { calUniStr, eliUniStr, leaStr, onModFun, traStr, uniModStr } : UncProTyp ) : React.JSX.Element {
 
 
 	return (
@@ -1488,7 +1489,7 @@ function UniNotCom ( { calUniStr, eliUniStr, leaStr, modStr, onModFun, traStr } 
 			<button
 				className={ cssModObj.notLinBut }
 
-				data-link-select-active={ modStr === 'calendar' || undefined } // What: Link Select Active Attribute. Why: The showing unit should stand out. How: This is present only on the showing unit's link.
+				data-link-select-active={ uniModStr === 'calendar' || undefined } // What: Link Select Active Attribute. Why: The showing unit should stand out. How: This is present only on the showing unit's link.
 
 				type='button'
 
@@ -1500,7 +1501,7 @@ function UniNotCom ( { calUniStr, eliUniStr, leaStr, modStr, onModFun, traStr } 
 			<button
 				className={ cssModObj.notLinBut }
 
-				data-link-select-active={ modStr === 'eligible' || undefined } // What: Link Select Active Attribute. Why: The showing unit should stand out. How: This is present only on the showing unit's link.
+				data-link-select-active={ uniModStr === 'eligible' || undefined } // What: Link Select Active Attribute. Why: The showing unit should stand out. How: This is present only on the showing unit's link.
 
 				type='button'
 
@@ -3521,7 +3522,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 
-															<ModTagCom modStr={ conRowObj.modStr } />{ /* What: Mode Tag Component. Why: Every row needs its own small mode label. How: This renders the conditional's own mode as a tag. */ }
+															<ModTagCom conModStr={ conRowObj.modStr } />{ /* What: Mode Tag Component. Why: Every row needs its own small mode label. How: This renders the conditional's own mode as a tag. */ }
 
 
 
@@ -3812,7 +3813,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 											<span className={ cssModObj.sumMetSpa }>{ /* What: Summary Meta Span Element. Why: The conditional's own mode, fraction, and rate are grouped on the opposite side from the name. How: This wraps those three spans. */ }
 
 
-												<ModTagCom modStr={ conRowObj.modStr } />{ /* What: Mode Tag Component. Why: Every row needs its own small mode label. How: This renders the conditional's own mode as a tag. */ }
+												<ModTagCom conModStr={ conRowObj.modStr } />{ /* What: Mode Tag Component. Why: Every row needs its own small mode label. How: This renders the conditional's own mode as a tag. */ }
 
 
 
@@ -4125,8 +4126,8 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 									calUniStr='total picks'
 									eliUniStr='picks'
 									leaStr={ `Total count for the number of times that a ${ scoPicObj.name } item was picked (rejections and skips are not included), counted in` }
-									modStr={ couModStr === 'total' ? 'calendar' : 'eligible' } // What: Count Mode Mapping. Why: The shared note speaks of calendar and eligible units, while this metric's own modes are total and eligible. How: This maps 'total' to 'calendar' and anything else to 'eligible'.
 									traStr='when an item was active.'
+									uniModStr={ couModStr === 'total' ? 'calendar' : 'eligible' } // What: Count Mode Mapping. Why: The shared note speaks of calendar and eligible units, while this metric's own modes are total and eligible. How: This maps 'total' to 'calendar' and anything else to 'eligible'.
 
 									onModFun={ ( nexModStr ) => setCouModStr( nexModStr === 'calendar' ? 'total' : 'eligible' ) } // What: Count Mode Setter Mapping. Why: The shared note hands back calendar or eligible, which this metric stores as total or eligible. How: This maps 'calendar' to 'total' and anything else to 'eligible' before setting couModStr.
 								/> // What: Unit Note Component. Why: The "Count" metric needs its own explanation, including its denominator toggle. How: This renders the shared note with its lead and trail text and the Count metric's own denominator mode and setter.
@@ -4141,8 +4142,8 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 									calUniStr={ calUniStr }
 									eliUniStr={ eliUniStr }
 									leaStr={ `Average number of ${ eliUniStr } between subsequent picks, counted in total` }
-									modStr={ freModStr }
 									traStr={ `when the ${ scoPicObj.name } picker actually runs.` }
+									uniModStr={ freModStr }
 
 									onModFun={ setFreModStr }
 								/> // What: Unit Note Component. Why: The "Frequency" metric needs its own explanation, including its unit toggle. How: This renders the shared note with its lead and trail text and this metric's own unit mode and setter.
@@ -4157,8 +4158,8 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 									calUniStr={ calUniStr }
 									eliUniStr={ eliUniStr }
 									leaStr={ `Average number of ${ eliUniStr } before an item’s charge runs out, counted in total` }
-									modStr={ speModStr }
 									traStr={ `when the ${ scoPicObj.name } picker actually runs.` }
+									uniModStr={ speModStr }
 
 									onModFun={ setSpeModStr }
 								/> // What: Unit Note Component. Why: The "Spent" metric needs its own explanation, including its unit toggle. How: This renders the shared note with its lead and trail text and this metric's own unit mode and setter.
@@ -4205,8 +4206,8 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 									calUniStr={ calUniStr }
 									eliUniStr={ eliUniStr }
 									leaStr={ `${ capUniStr } since each item was last picked, counted in total` }
-									modStr={ lasModStr }
 									traStr={ `when the ${ scoPicObj.name } picker actually runs.` }
+									uniModStr={ lasModStr }
 
 									onModFun={ setLasModStr }
 								/> // What: Unit Note Component. Why: The "Last Picked" metric needs its own explanation, including its unit toggle. How: This renders the shared note with its lead and trail text and this metric's own unit mode and setter.
