@@ -154,7 +154,7 @@ function TogRowCom ( { className, 'data-element-name-hook' : hooNamStr, disHelEl
 
 
 			<TogSwiCom
-				idStr={ ideValStr }
+				butIdeStr={ ideValStr }
 
 				claObj={ cssModObj }
 				rolStr='switch'
