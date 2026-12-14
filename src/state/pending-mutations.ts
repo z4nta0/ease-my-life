@@ -834,7 +834,7 @@ function rebPenFun ( todEntArr : TodEntTyp[], picRcdArr : PicRcdTyp[], iteIdeStr
 	let entChaBoo = false; // What: Entry Changed Boolean. Why: The caller only wants a new array reference when something actually changed. How: This starts false and flips true the first time an entry is reworked.
 
 
-	const nexEntArr = todEntArr.map( ( curEntObj ) => { // What: Next Entries Array. Why: The edited item's own Ease Down entry has to decay from the item's new value. How: This maps todEntArr, returning each entry unchanged unless it's that entry.
+	const nexEntArr = todEntArr.map( ( curEntObj ) => { // What: Next Entry Array. Why: The edited item's own Ease Down entry has to decay from the item's new value. How: This maps todEntArr, returning each entry unchanged unless it's that entry.
 
 
 		if ( curEntObj.done || curEntObj.itemId !== iteIdeStr || !curEntObj.pending ) return curEntObj; // What: Other Entry Guard. Why: Only the edited item's own entry with a pending still waiting can need reworking. How: This returns curEntObj unchanged when it's done, is for another item, or has nothing staged.
@@ -950,7 +950,7 @@ function spuDroFun ( todEntArr : TodEntTyp[], iteIdeArr : string[] ) : TodEntTyp
 	let entChaBoo = false; // What: Entry Changed Boolean. Why: The caller only wants a new array reference when something actually changed. How: This starts false and flips true the first time a pending.updates row is actually dropped below.
 
 
-	const nexEntArr = todEntArr.map( ( curEntObj ) => { // What: Next Entries Array. Why: Every entry must be checked for a stale pending row belonging to one of the touched items. How: This maps todEntArr, returning each entry unchanged unless it needs its own pending.updates filtered.
+	const nexEntArr = todEntArr.map( ( curEntObj ) => { // What: Next Entry Array. Why: Every entry must be checked for a stale pending row belonging to one of the touched items. How: This maps todEntArr, returning each entry unchanged unless it needs its own pending.updates filtered.
 
 
 		if ( curEntObj.done || !curEntObj.pending || !curEntObj.pending.updates || !curEntObj.pending.updates.length ) return curEntObj; // What: Nothing-To-Strip Guard. Why: A done entry's pending no longer matters, and an entry with no pending.updates has nothing to filter. How: This returns curEntObj unchanged whenever any of those hold.
