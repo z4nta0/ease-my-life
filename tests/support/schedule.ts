@@ -275,10 +275,10 @@ const remVisFun = ( tasRcdObj : TasRcdTyp, staAppObj : StaAppTyp, dayIsoStr : st
 
 
 
-// #region tdmDayFun
+// #region tarDayFun
 
 /**
- * tdmDayFun = Target-Day-Month Day Function
+ * tarDayFun = Target Day Function
  *
  * @summary
  * The day of a month a monthly or yearly picker's anchor falls on: the
@@ -297,14 +297,14 @@ const remVisFun = ( tasRcdObj : TasRcdTyp, staAppObj : StaAppTyp, dayIsoStr : st
  *
  * @example
  * ```ts
- * tdmDayFun(monthlyPicker, 2026, 2, 'anchorDom') // => 28 for an anchor of 31
+ * tarDayFun(monthlyPicker, 2026, 2, 'anchorDom') // => 28 for an anchor of 31
  * ```
  *
 */
 
-const tdmDayFun = ( picRcdObj : PicRcdTyp, yeaValNum : number, monValNum : number, fieNamStr : 'anchorDay' | 'anchorDom' ) : number => monDayFun( picRcdObj.dateMode === 'nthWeekday', yeaValNum, monValNum, picRcdObj.nthOrdinal ?? 1, picRcdObj.nthWeekday ?? 0, picRcdObj[ fieNamStr ] ?? 1 ); // What: Target-Day-Month Day Function. Why: Monthly and yearly anchors are a day number or an nth weekday. How: This resolves the anchor day for a given month.
+const tarDayFun = ( picRcdObj : PicRcdTyp, yeaValNum : number, monValNum : number, fieNamStr : 'anchorDay' | 'anchorDom' ) : number => monDayFun( picRcdObj.dateMode === 'nthWeekday', yeaValNum, monValNum, picRcdObj.nthOrdinal ?? 1, picRcdObj.nthWeekday ?? 0, picRcdObj[ fieNamStr ] ?? 1 ); // What: Target-Day-Month Day Function. Why: Monthly and yearly anchors are a day number or an nth weekday. How: This resolves the anchor day for a given month.
 
-// #endregion tdmDayFun
+// #endregion tarDayFun
 
 
 
@@ -347,7 +347,7 @@ const perStaFun = ( picRcdObj : PicRcdTyp, dayIsoStr : string ) : string => { //
 	if ( picRcdObj.cadence === 'monthly' ) { // What: Monthly Start Branch. Why: A monthly period starts on the anchor day, this month or last. How: This compares the date with this month's anchor day.
 
 
-		const tarDayNum = tdmDayFun( picRcdObj, yeaValNum, monValNum, 'anchorDom' ); // What: Target Day Number. Why: This month's period starts on its anchor day. How: This resolves it.
+		const tarDayNum = tarDayFun( picRcdObj, yeaValNum, monValNum, 'anchorDom' ); // What: Target Day Number. Why: This month's period starts on its anchor day. How: This resolves it.
 
 
 		if ( dayValNum >= tarDayNum ) return isoParFun( yeaValNum, monValNum, tarDayNum ); // What: This Month Return. Why: On or after the anchor, the period began this month. How: This returns this month's anchor day.
@@ -359,7 +359,7 @@ const perStaFun = ( picRcdObj : PicRcdTyp, dayIsoStr : string ) : string => { //
 
 
 
-		return isoParFun( preYeaNum, preMonNum, tdmDayFun( picRcdObj, preYeaNum, preMonNum, 'anchorDom' ) ); // What: Previous Month Start Return. Why: Before this month's anchor, the period began last month. How: This returns last month's clamped anchor date.
+		return isoParFun( preYeaNum, preMonNum, tarDayFun( picRcdObj, preYeaNum, preMonNum, 'anchorDom' ) ); // What: Previous Month Start Return. Why: Before this month's anchor, the period began last month. How: This returns last month's clamped anchor date.
 
 
 	}
@@ -370,11 +370,11 @@ const perStaFun = ( picRcdObj : PicRcdTyp, dayIsoStr : string ) : string => { //
 
 
 		const ancMonNum = picRcdObj.anchorMonth ?? 1;                                                                   // What: Anchor Month Number. Why: The yearly anchor is a month and a day. How: This reads the month, defaulting to January.
-		const curStaStr = isoParFun( yeaValNum, ancMonNum, tdmDayFun( picRcdObj, yeaValNum, ancMonNum, 'anchorDay' ) ); // What: Current Start String. Why: This year's period starts on its anchor date. How: This builds it.
+		const curStaStr = isoParFun( yeaValNum, ancMonNum, tarDayFun( picRcdObj, yeaValNum, ancMonNum, 'anchorDay' ) ); // What: Current Start String. Why: This year's period starts on its anchor date. How: This builds it.
 
 
 
-		return dayIsoStr >= curStaStr ? curStaStr : isoParFun( yeaValNum - 1, ancMonNum, tdmDayFun( picRcdObj, yeaValNum - 1, ancMonNum, 'anchorDay' ) ); // What: Yearly Start Return. Why: Before this year's anchor, the period began last year. How: This returns this year's anchor or last year's.
+		return dayIsoStr >= curStaStr ? curStaStr : isoParFun( yeaValNum - 1, ancMonNum, tarDayFun( picRcdObj, yeaValNum - 1, ancMonNum, 'anchorDay' ) ); // What: Yearly Start Return. Why: Before this year's anchor, the period began last year. How: This returns this year's anchor or last year's.
 
 
 	}
