@@ -93,7 +93,7 @@ const ALO_KEY_ARR = [ // What: Allowed Key Array. Why: The Firebase web config's
 
 
 	FIR_TEX_STR.match( /apiKey\s*:\s*'([^']+)'/ )?.[ 1 ] ?? '',     // What: Firebase API Key. Why: It identifies the project to Google's servers, and the security rules, not the key, guard the data. How: This reads the config's apiKey.
-	FIR_TEX_STR.match( /REC_SIT_STR\s*=\s*'([^']+)'/ )?.[ 1 ] ?? '' // What: reCAPTCHA Site Key. Why: A site key is public, registered for easemylife.app only. How: This reads REC_SIT_STR.
+	FIR_TEX_STR.match( /CAP_SIT_STR\s*=\s*'([^']+)'/ )?.[ 1 ] ?? '' // What: reCAPTCHA Site Key. Why: A site key is public, registered for easemylife.app only. How: This reads CAP_SIT_STR.
 
 
 ];
