@@ -539,7 +539,7 @@ const neuModFun = ( modKeyStr : string ) : boolean => modKeyStr === 'weighted' |
 
 // #region Components
 
-type IecProTyp = { className? : string, icoKeyStr : string, strWidNum? : number }; // What: Icon-Set-Component Props Type. Why: A status icon draws one named shape, optionally styled and stroked by its parent. How: This types IcoSetCom's props, named Iec since Isc already belongs to another component.
+type IecProTyp = { className? : string, icoKeyStr : string, stoWidNum? : number }; // What: Icon-Set-Component Props Type. Why: A status icon draws one named shape, optionally styled and stroked by its parent. How: This types IcoSetCom's props, named Iec since Isc already belongs to another component.
 
 // #region IcoSetCom
 
@@ -557,19 +557,19 @@ type IecProTyp = { className? : string, icoKeyStr : string, strWidNum? : number 
  *                          that sizes or colors this icon where it sits.
  * @param props.icoKeyStr - Icon Key String: Which shape to render; looked up
  *                          in this component's own isePatObj.
- * @param props.strWidNum - Stroke Width Number: The SVG stroke width,
+ * @param props.stoWidNum - Stroke Width Number: The SVG stroke width,
  *                          defaulting to 2.
  *
  * @returns This component's own single rendered SVG element.
  *
  * @example
  * ```tsx
- * IcoSetCom({ className, icoKeyStr, strWidNum }) // => <IcoSetCom />
+ * IcoSetCom({ className, icoKeyStr, stoWidNum }) // => <IcoSetCom />
  * ```
  *
 */
 
-function IcoSetCom ( { className, icoKeyStr, strWidNum = 2 } : IecProTyp ) : React.JSX.Element {
+function IcoSetCom ( { className, icoKeyStr, stoWidNum = 2 } : IecProTyp ) : React.JSX.Element {
 
 
 	const isePatObj : Record< string, React.JSX.Element > = { // What: Icon-Shape-Element Path Object. Why: This is the lookup table mapping every icon key this file uses to its own inline SVG shape markup. How: This is indexed below by icoKeyStr to pick which shape the rendered SVG actually draws.
@@ -603,7 +603,7 @@ function IcoSetCom ( { className, icoKeyStr, strWidNum = 2 } : IecProTyp ) : Rea
 			stroke='currentColor'
 			strokeLinecap='round'
 			strokeLinejoin='round'
-			strokeWidth={ strWidNum }
+			strokeWidth={ stoWidNum }
 			viewBox='0 0 24 24'
 
 			aria-hidden='true'
@@ -625,7 +625,7 @@ function IcoSetCom ( { className, icoKeyStr, strWidNum = 2 } : IecProTyp ) : Rea
 
 
 
-type KecProTyp = { icoKeyStr : string, keyLabStr : string, staClaStr : string, strWidNum? : number }; // What: Key-Entry-Component Props Type. Why: Each legend entry names its chip's glyph, tint, stroke, and label. How: This types KeyEntCom's props, with the stroke width optional.
+type KecProTyp = { icoKeyStr : string, keyLabStr : string, staClaStr : string, stoWidNum? : number }; // What: Key-Entry-Component Props Type. Why: Each legend entry names its chip's glyph, tint, stroke, and label. How: This types KeyEntCom's props, with the stroke width optional.
 
 // #region KeyEntCom
 
@@ -642,7 +642,7 @@ type KecProTyp = { icoKeyStr : string, keyLabStr : string, staClaStr : string, s
  * @param props.keyLabStr - Key Label String: The bold text naming the chip.
  * @param props.staClaStr - Status Class String: This module's class that
  *                          tints the glyph like the real chip.
- * @param props.strWidNum - Stroke Width Number: The glyph's stroke width,
+ * @param props.stoWidNum - Stroke Width Number: The glyph's stroke width,
  *                          omitted for the icon's own default.
  *
  * @returns The legend entry.
@@ -654,7 +654,7 @@ type KecProTyp = { icoKeyStr : string, keyLabStr : string, staClaStr : string, s
  *
 */
 
-function KeyEntCom ( { icoKeyStr, keyLabStr, staClaStr, strWidNum } : KecProTyp ) : React.JSX.Element {
+function KeyEntCom ( { icoKeyStr, keyLabStr, staClaStr, stoWidNum } : KecProTyp ) : React.JSX.Element {
 
 
 	return (
@@ -670,7 +670,7 @@ function KeyEntCom ( { icoKeyStr, keyLabStr, staClaStr, strWidNum } : KecProTyp 
 					className={ cssModObj.icoGlySvg }
 
 					icoKeyStr={ icoKeyStr }
-					strWidNum={ strWidNum }
+					stoWidNum={ stoWidNum }
 				/>{ /* What: Icon Set Component. Why: The legend shows the same glyph the chip uses. How: This draws the shape icoKeyStr names. */ }
 
 
@@ -743,7 +743,7 @@ function LogCloCom ( { onCloLogFun } : LlcProTyp ) : React.JSX.Element | null {
 				className={ cssModObj.cloIcoSvg }
 
 				icoKeyStr='croEle'
-				strWidNum={ 2 }
+				stoWidNum={ 2 }
 			/>{ /* What: Icon Set Component. Why: An X glyph marks the close control. How: This draws the X shape. */ }
 
 
@@ -989,7 +989,7 @@ function StaChiCom ( { iteFlaObj } : ShcProTyp ) : React.JSX.Element {
 						className={ cssModObj.icoGlySvg }
 
 						icoKeyStr={ STA_TAB_OBJ[ chiKeyStr ].icoStr }
-						strWidNum={ STA_TAB_OBJ[ chiKeyStr ].widNum }
+						stoWidNum={ STA_TAB_OBJ[ chiKeyStr ].widNum }
 					/>{ /* What: Icon Set Component. Why: This is the chip's own glyph. How: This draws the key's glyph at its own stroke width. */ }
 
 
@@ -1011,7 +1011,7 @@ function StaChiCom ( { iteFlaObj } : ShcProTyp ) : React.JSX.Element {
 
 
 
-type SpcProTyp = { icoClaStr : string, icoKeyStr : string, pilClaStr : string, pilTexStr : string, strWidNum : number }; // What: Status-Pill-Component Props Type. Why: A reminder row's done and skipped statuses each pair a glyph with a pill, differing in glyph, weight, tint, and label. How: This types StaPilCom's props, named Spc since Scc already belongs to another component.
+type SpcProTyp = { icoClaStr : string, icoKeyStr : string, pilClaStr : string, pilTexStr : string, stoWidNum : number }; // What: Status-Pill-Component Props Type. Why: A reminder row's done and skipped statuses each pair a glyph with a pill, differing in glyph, weight, tint, and label. How: This types StaPilCom's props, named Spc since Scc already belongs to another component.
 
 // #region StaPilCom
 
@@ -1031,7 +1031,7 @@ type SpcProTyp = { icoClaStr : string, icoKeyStr : string, pilClaStr : string, p
  * @param props.pilClaStr - Pill Class String: The status tint class the pill
  *                          carries beside its base class.
  * @param props.pilTexStr - Pill Text String: The pill's label.
- * @param props.strWidNum - Stroke Width Number: The glyph's stroke width.
+ * @param props.stoWidNum - Stroke Width Number: The glyph's stroke width.
  *
  * @returns The glyph tile and the pill, side by side.
  *
@@ -1042,7 +1042,7 @@ type SpcProTyp = { icoClaStr : string, icoKeyStr : string, pilClaStr : string, p
  *
 */
 
-function StaPilCom ( { icoClaStr, icoKeyStr, pilClaStr, pilTexStr, strWidNum } : SpcProTyp ) : React.JSX.Element {
+function StaPilCom ( { icoClaStr, icoKeyStr, pilClaStr, pilTexStr, stoWidNum } : SpcProTyp ) : React.JSX.Element {
 
 
 	return (
@@ -1058,7 +1058,7 @@ function StaPilCom ( { icoClaStr, icoKeyStr, pilClaStr, pilTexStr, strWidNum } :
 					className={ cssModObj.icoGlySvg }
 
 					icoKeyStr={ icoKeyStr }
-					strWidNum={ strWidNum }
+					stoWidNum={ stoWidNum }
 				/>{ /* What: Icon Set Component. Why: The status glyph matches the Day Log legend. How: This draws the shape icoKeyStr names. */ }
 
 
@@ -1692,7 +1692,7 @@ function PicBloCom ( { dayKeyStr, isaSupBoo, picRcdObj, staAppObj } : PlcProTyp 
 								className={ cssModObj.donIcoSvg }
 
 								icoKeyStr='cheEle'
-								strWidNum={ 3 }
+								stoWidNum={ 3 }
 							/>{ /* What: Icon Set Component. Why: A check glyph marks the completed count. How: This draws the check at a bolder stroke. */ }
 
 
@@ -1931,7 +1931,7 @@ function GroLogCom ( { groNamStr, onCloLogFun, staAppObj } : GlcProTyp ) : React
 						icoKeyStr={ STA_TAB_OBJ.auto.icoStr }
 						keyLabStr={ STA_TAB_OBJ.auto.labStr }
 						staClaStr={ cssModObj.staIcoSpaAuto }
-						strWidNum={ STA_TAB_OBJ.auto.widNum }
+						stoWidNum={ STA_TAB_OBJ.auto.widNum }
 					/>{ /* What: Key Entry Component. Why: The legend needs an entry explaining the auto-picked chip. How: This renders the chip's glyph and its bold label. */ }
 
 
@@ -1939,7 +1939,7 @@ function GroLogCom ( { groNamStr, onCloLogFun, staAppObj } : GlcProTyp ) : React
 						icoKeyStr={ STA_TAB_OBJ.push.icoStr }
 						keyLabStr={ STA_TAB_OBJ.push.labStr }
 						staClaStr={ cssModObj.staIcoSpaPush }
-						strWidNum={ STA_TAB_OBJ.push.widNum }
+						stoWidNum={ STA_TAB_OBJ.push.widNum }
 					/>{ /* What: Key Entry Component. Why: The legend needs an entry explaining the pushed chip. How: This renders the chip's glyph and its bold label. */ }
 
 
@@ -1947,7 +1947,7 @@ function GroLogCom ( { groNamStr, onCloLogFun, staAppObj } : GlcProTyp ) : React
 						icoKeyStr={ STA_TAB_OBJ.roll.icoStr }
 						keyLabStr={ STA_TAB_OBJ.roll.labStr }
 						staClaStr={ cssModObj.staIcoSpaRoll }
-						strWidNum={ STA_TAB_OBJ.roll.widNum }
+						stoWidNum={ STA_TAB_OBJ.roll.widNum }
 					/>{ /* What: Key Entry Component. Why: The legend needs an entry explaining the rolled off chip. How: This renders the chip's glyph and its bold label. */ }
 
 
@@ -1955,7 +1955,7 @@ function GroLogCom ( { groNamStr, onCloLogFun, staAppObj } : GlcProTyp ) : React
 						icoKeyStr={ STA_TAB_OBJ.skip.icoStr }
 						keyLabStr={ STA_TAB_OBJ.skip.labStr }
 						staClaStr={ cssModObj.staIcoSpaSkip }
-						strWidNum={ STA_TAB_OBJ.skip.widNum }
+						stoWidNum={ STA_TAB_OBJ.skip.widNum }
 					/>{ /* What: Key Entry Component. Why: The legend needs an entry explaining the skipped chip. How: This renders the chip's glyph and its bold label. */ }
 
 
@@ -1963,7 +1963,7 @@ function GroLogCom ( { groNamStr, onCloLogFun, staAppObj } : GlcProTyp ) : React
 						icoKeyStr={ STA_TAB_OBJ.done.icoStr }
 						keyLabStr={ STA_TAB_OBJ.done.labStr }
 						staClaStr={ cssModObj.staIcoSpaDone }
-						strWidNum={ STA_TAB_OBJ.done.widNum }
+						stoWidNum={ STA_TAB_OBJ.done.widNum }
 					/>{ /* What: Key Entry Component. Why: The legend needs an entry explaining the completed chip. How: This renders the chip's glyph and its bold label. */ }
 
 
@@ -2298,7 +2298,7 @@ function RemLogCom ( { onCloLogFun, staAppObj } : RlcProTyp ) : React.JSX.Elemen
 									icoKeyStr={ STA_TAB_OBJ.done.icoStr }
 									pilClaStr={ cssModObj.staPilSpaDone }
 									pilTexStr='Done'
-									strWidNum={ STA_TAB_OBJ.done.widNum }
+									stoWidNum={ STA_TAB_OBJ.done.widNum }
 								/> // What: Status Pill Component. Why: A done row's own status pairs a check glyph with a "Done" pill. How: This renders the shared glyph and pill with the done tints.
 
 
@@ -2318,7 +2318,7 @@ function RemLogCom ( { onCloLogFun, staAppObj } : RlcProTyp ) : React.JSX.Elemen
 									icoKeyStr={ STA_TAB_OBJ.skip.icoStr }
 									pilClaStr={ cssModObj.staPilSpaSkipped }
 									pilTexStr='Skipped'
-									strWidNum={ STA_TAB_OBJ.skip.widNum }
+									stoWidNum={ STA_TAB_OBJ.skip.widNum }
 								/> // What: Status Pill Component. Why: A skipped row's own status pairs an x glyph with a "Skipped" pill. How: This renders the shared glyph and pill with the skipped tints.
 
 
