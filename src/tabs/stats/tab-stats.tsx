@@ -848,7 +848,7 @@ function LogIteCom ( { endValEle, remKinStr, remNamStr } : LicProTyp ) : React.J
 
 
 
-type MpcProTyp = { actKeyStr : string, onPicFun : ( pilKeyStr : string ) => void, pilMetArr : { keyStr : string, labStr : string }[], ref : React.Ref< HTMLDivElement >, tabLabStr? : string }; // What: Metric-Pill-Component Props Type. Why: Each breakdown card names its own metrics, active key, and press handler. How: This types MetPilCom's props, where a tab label makes the row a tab list.
+type MpcProTyp = { actKeyStr : string, onPicMetFun : ( pilKeyStr : string ) => void, pilMetArr : { keyStr : string, labStr : string }[], ref : React.Ref< HTMLDivElement >, tabLabStr? : string }; // What: Metric-Pill-Component Props Type. Why: Each breakdown card names its own metrics, active key, and press handler. How: This types MetPilCom's props, where a tab label makes the row a tab list.
 
 // #region MetPilCom
 
@@ -863,27 +863,27 @@ type MpcProTyp = { actKeyStr : string, onPicFun : ( pilKeyStr : string ) => void
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param props.actKeyStr - Active Key String: The key of the showing metric.
- * @param props.onPicFun  - On Pick Function: Called with a pill's own key
- *                          when it is pressed.
- * @param props.pilMetArr - Pill Metric Array: One key and label per metric
- *                          pill.
- * @param props.ref       - Reference: The row's DOM node, read by the card's
- *                          scroll-fade effect.
- * @param props.tabLabStr - Tab Label String: The tab list's accessible name,
- *                          leaving the row a plain group of buttons when
- *                          omitted.
+ * @param props.actKeyStr   - Active Key String: The key of the showing metric.
+ * @param props.onPicMetFun - On Pick Metric Function: Called with a pill's own
+ *                            key when it is pressed.
+ * @param props.pilMetArr   - Pill Metric Array: One key and label per metric
+ *                            pill.
+ * @param props.ref         - Reference: The row's DOM node, read by the card's
+ *                            scroll-fade effect.
+ * @param props.tabLabStr   - Tab Label String: The tab list's accessible name,
+ *                            leaving the row a plain group of buttons when
+ *                            omitted.
  *
  * @returns The metric pill row.
  *
  * @example
  * ```tsx
- * MetPilCom({ actKeyStr, onPicFun, pilMetArr, ... }) // => <MetPilCom />
+ * MetPilCom({ actKeyStr, onPicMetFun, pilMetArr, ... }) // => <MetPilCom />
  * ```
  *
 */
 
-function MetPilCom ( { actKeyStr, onPicFun, pilMetArr, ref, tabLabStr } : MpcProTyp ) : React.JSX.Element {
+function MetPilCom ( { actKeyStr, onPicMetFun, pilMetArr, ref, tabLabStr } : MpcProTyp ) : React.JSX.Element {
 
 
 	return (
@@ -916,8 +916,8 @@ function MetPilCom ( { actKeyStr, onPicFun, pilMetArr, ref, tabLabStr } : MpcPro
 					aria-selected={ tabLabStr ? actKeyStr === pilCurObj.keyStr : undefined } // What: Pill Selected Attribute. Why: A pill in a tab list needs to say whether it is the selected tab. How: This reads whether it is the showing metric's pill, and is left off when the row is no tab list.
 					role={ tabLabStr ? 'tab' : undefined }
 
-					onClick={ () => onPicFun( pilCurObj.keyStr ) }
-				>{ /* What: Breakdown Metric Button Element. Why: The user needs a way to switch the breakdown list over to this specific metric. How: This calls onPicFun with this pill's own key when clicked. */ }
+					onClick={ () => onPicMetFun( pilCurObj.keyStr ) }
+				>{ /* What: Breakdown Metric Button Element. Why: The user needs a way to switch the breakdown list over to this specific metric. How: This calls onPicMetFun with this pill's own key when clicked. */ }
 					{ pilCurObj.labStr }{ /* What: Metric Label Expression. Why: The pill shows its own metric name. How: This renders the pill's own labStr. */ }
 				</button>
 
@@ -1247,7 +1247,7 @@ function RanCarCom ( { 'data-element-name-hook' : hooNamStr, empMesStr, kicTexSt
 
 
 
-type RhcProTyp = { kicTexStr : string, onTogFun : () => void, ranDirStr : string, sorLabStr : string }; // What: Rank-Header-Component Props Type. Why: Each breakdown card names its own kicker, direction, label, and toggle. How: This types RanHeaCom's props.
+type RhcProTyp = { kicTexStr : string, onTogSorFun : () => void, ranDirStr : string, sorLabStr : string }; // What: Rank-Header-Component Props Type. Why: Each breakdown card names its own kicker, direction, label, and toggle. How: This types RanHeaCom's props.
 
 // #region RanHeaCom
 
@@ -1261,24 +1261,24 @@ type RhcProTyp = { kicTexStr : string, onTogFun : () => void, ranDirStr : string
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param props.kicTexStr - Kicker Text String: The card's own kicker text.
- * @param props.onTogFun  - On Toggle Function: Called when the sort button
- *                          is pressed.
- * @param props.ranDirStr - Rank Direction String: The current sort direction,
- *                          'desc' or 'asc'.
- * @param props.sorLabStr - Sort Label String: The words naming the current
- *                          direction.
+ * @param props.kicTexStr   - Kicker Text String: The card's own kicker text.
+ * @param props.onTogSorFun - On Toggle Sort Function: Called when the sort
+ *                            button is pressed.
+ * @param props.ranDirStr   - Rank Direction String: The current sort
+ *                            direction, 'desc' or 'asc'.
+ * @param props.sorLabStr   - Sort Label String: The words naming the current
+ *                            direction.
  *
  * @returns The rank header row.
  *
  * @example
  * ```tsx
- * RanHeaCom({ kicTexStr, onTogFun, ranDirStr, ... }) // => <RanHeaCom />
+ * RanHeaCom({ kicTexStr, onTogSorFun, ranDirStr, ... }) // => <RanHeaCom />
  * ```
  *
 */
 
-function RanHeaCom ( { kicTexStr, onTogFun, ranDirStr, sorLabStr } : RhcProTyp ) : React.JSX.Element {
+function RanHeaCom ( { kicTexStr, onTogSorFun, ranDirStr, sorLabStr } : RhcProTyp ) : React.JSX.Element {
 
 
 	return (
@@ -1296,8 +1296,8 @@ function RanHeaCom ( { kicTexStr, onTogFun, ranDirStr, sorLabStr } : RhcProTyp )
 
 				type='button'
 
-				onClick={ onTogFun }
-			>{ /* What: Rank Sort Button Element. Why: The user needs a way to flip the breakdown list's own sort direction. How: This calls onTogFun when clicked. */ }
+				onClick={ onTogSorFun }
+			>{ /* What: Rank Sort Button Element. Why: The user needs a way to flip the breakdown list's own sort direction. How: This calls onTogSorFun when clicked. */ }
 
 
 				{ sorLabStr }{ /* What: Sort Label Expression. Why: The button names the current direction. How: This renders sorLabStr. */ }
@@ -1445,7 +1445,7 @@ function SumHeaCom ( { firLabStr, firNumEle, kicTexStr, secLabStr, secNumEle } :
 
 
 
-type UncProTyp = { calUniStr : string, eliUniStr : string, leaTexStr : string, onModFun : ( uniModStr : string ) => void, traTexStr : string, uniModStr : string }; // What: Unit-Note-Component Props Type. Why: Each metric note names its own lead text, trail text, current unit mode, and setter. How: This types UniNotCom's props.
+type UncProTyp = { calUniStr : string, eliUniStr : string, leaTexStr : string, onModUniFun : ( uniModStr : string ) => void, traTexStr : string, uniModStr : string }; // What: Unit-Note-Component Props Type. Why: Each metric note names its own lead text, trail text, current unit mode, and setter. How: This types UniNotCom's props.
 
 // #region UniNotCom
 
@@ -1459,16 +1459,16 @@ type UncProTyp = { calUniStr : string, eliUniStr : string, leaTexStr : string, o
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param props.calUniStr - Calendar Unit String: The calendar button's
- *                          label.
- * @param props.eliUniStr - Eligible Unit String: The unit word in the
- *                          eligible button's label.
- * @param props.leaTexStr - Lead Text String: The text before the buttons.
- * @param props.onModFun  - On Mode Function: Called with the mode a button
- *                          chooses.
- * @param props.traTexStr - Trail Text String: The text after the buttons.
- * @param props.uniModStr - Unit Mode String: The showing unit mode,
- *                          'calendar' or 'eligible'.
+ * @param props.calUniStr   - Calendar Unit String: The calendar button's
+ *                            label.
+ * @param props.eliUniStr   - Eligible Unit String: The unit word in the
+ *                            eligible button's label.
+ * @param props.leaTexStr   - Lead Text String: The text before the buttons.
+ * @param props.onModUniFun - On Mode Unit Function: Called with the mode a
+ *                            button chooses.
+ * @param props.traTexStr   - Trail Text String: The text after the buttons.
+ * @param props.uniModStr   - Unit Mode String: The showing unit mode,
+ *                            'calendar' or 'eligible'.
  *
  * @returns The note paragraph.
  *
@@ -1479,7 +1479,7 @@ type UncProTyp = { calUniStr : string, eliUniStr : string, leaTexStr : string, o
  *
 */
 
-function UniNotCom ( { calUniStr, eliUniStr, leaTexStr, onModFun, traTexStr, uniModStr } : UncProTyp ) : React.JSX.Element {
+function UniNotCom ( { calUniStr, eliUniStr, leaTexStr, onModUniFun, traTexStr, uniModStr } : UncProTyp ) : React.JSX.Element {
 
 
 	return (
@@ -1497,7 +1497,7 @@ function UniNotCom ( { calUniStr, eliUniStr, leaTexStr, onModFun, traTexStr, uni
 
 				type='button'
 
-				onClick={ () => onModFun( 'calendar' ) }
+				onClick={ () => onModUniFun( 'calendar' ) }
 			>{ calUniStr }</button>{ /* What: Note Link Button Element. Why: The user needs a way to switch the metric's own unit to literal calendar days/periods. How: This sets the mode to 'calendar' when clicked. */ }
 
 			{ ' ' }or only{ ' ' }
@@ -1509,7 +1509,7 @@ function UniNotCom ( { calUniStr, eliUniStr, leaTexStr, onModFun, traTexStr, uni
 
 				type='button'
 
-				onClick={ () => onModFun( 'eligible' ) }
+				onClick={ () => onModUniFun( 'eligible' ) }
 			>eligible { eliUniStr }</button>{ /* What: Note Link Button Element. Why: The user needs a way to switch the metric's own unit to only the picker's own eligible run periods. How: This sets the mode to 'eligible' when clicked. */ }
 
 			{ ' ' }{ traTexStr }
@@ -3439,7 +3439,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 										ranDirStr={ conSorStr }
 										sorLabStr={ conSorStr === 'desc' ? 'High → Low' : 'Low → High' }
 
-										onTogFun={ () => setConSorStr( ( preDirStr ) => ( preDirStr === 'desc' ? 'asc' : 'desc' ) ) } // What: Sort Direction Toggle. Why: Each press flips the list's order. How: This sets the direction to 'asc' when it was 'desc', and to 'desc' otherwise.
+										onTogSorFun={ () => setConSorStr( ( preDirStr ) => ( preDirStr === 'desc' ? 'asc' : 'desc' ) ) } // What: Sort Direction Toggle. Why: Each press flips the list's order. How: This sets the direction to 'asc' when it was 'desc', and to 'desc' otherwise.
 									/>{ /* What: Rank Header Component. Why: The breakdown's own kicker and sort toggle sit together in one row. How: This is fed the card's kicker, direction, label, and toggle. */ }
 
 
@@ -3450,7 +3450,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 										actKeyStr={ conMetStr }
 										pilMetArr={ [ { keyStr : 'rate', labStr : 'Fire Rate' }, { keyStr : 'triggers', labStr : 'Triggers' }, { keyStr : 'cycles', labStr : 'Cycles' }, { keyStr : 'interval', labStr : 'Interval' }, { keyStr : 'last', labStr : 'Last Fired' } ] }
 
-										onPicFun={ ( pilKeyStr ) => setConMetStr( pilKeyStr ) }
+										onPicMetFun={ ( pilKeyStr ) => setConMetStr( pilKeyStr ) }
 									/>{ /* What: Metric Pill Component. Why: The user needs a way to pivot the breakdown list across its metrics. How: This is fed the card's own pills, showing metric, and press handler. */ }
 
 
@@ -3879,7 +3879,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 									ranDirStr={ remSorStr }
 									sorLabStr={ remMetStr === 'recent' ? ( remSorStr === 'desc' ? 'Newest → Oldest' : 'Oldest → Newest' ) : ( remSorStr === 'desc' ? 'High → Low' : 'Low → High' ) }
 
-									onTogFun={ () => setRemSorStr( ( preDirStr ) => ( preDirStr === 'desc' ? 'asc' : 'desc' ) ) } // What: Sort Direction Toggle. Why: Each press flips the list's order. How: This sets the direction to 'asc' when it was 'desc', and to 'desc' otherwise.
+									onTogSorFun={ () => setRemSorStr( ( preDirStr ) => ( preDirStr === 'desc' ? 'asc' : 'desc' ) ) } // What: Sort Direction Toggle. Why: Each press flips the list's order. How: This sets the direction to 'asc' when it was 'desc', and to 'desc' otherwise.
 								/>{ /* What: Rank Header Component. Why: The breakdown's own kicker and sort toggle sit together in one row. How: This is fed the card's kicker, direction, label, and toggle. */ }
 
 
@@ -3890,7 +3890,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 									actKeyStr={ remMetStr }
 									pilMetArr={ [ { keyStr : 'recent', labStr : 'Recent' }, { keyStr : 'completions', labStr : 'Completions' }, { keyStr : 'skipped', labStr : 'Skipped' } ] }
 
-									onPicFun={ ( pilKeyStr ) => setRemMetStr( pilKeyStr ) }
+									onPicMetFun={ ( pilKeyStr ) => setRemMetStr( pilKeyStr ) }
 								/>{ /* What: Metric Pill Component. Why: The user needs a way to pivot the breakdown list across its metrics. How: This is fed the card's own pills, showing metric, and press handler. */ }
 
 
@@ -4105,7 +4105,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 								ranDirStr={ sorDirStr }
 								sorLabStr={ sorDirStr === 'desc' ? 'High → Low' : 'Low → High' }
 
-								onTogFun={ () => setSorDirStr( ( preDirStr ) => ( preDirStr === 'desc' ? 'asc' : 'desc' ) ) } // What: Sort Direction Toggle. Why: Each press flips the list's order. How: This sets the direction to 'asc' when it was 'desc', and to 'desc' otherwise.
+								onTogSorFun={ () => setSorDirStr( ( preDirStr ) => ( preDirStr === 'desc' ? 'asc' : 'desc' ) ) } // What: Sort Direction Toggle. Why: Each press flips the list's order. How: This sets the direction to 'asc' when it was 'desc', and to 'desc' otherwise.
 							/>{ /* What: Rank Header Component. Why: The breakdown's own kicker and sort toggle sit together in one row. How: This is fed the card's kicker, direction, label, and toggle. */ }
 
 
@@ -4118,7 +4118,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 								tabLabStr='Breakdown metric'
 
-								onPicFun={ ( pilKeyStr ) => setMetKeyStr( pilKeyStr ) }
+								onPicMetFun={ ( pilKeyStr ) => setMetKeyStr( pilKeyStr ) }
 							/>{ /* What: Metric Pill Component. Why: The user needs a way to pivot the breakdown list across its metrics. How: This is fed the card's own pills, showing metric, and press handler. */ }
 
 
@@ -4133,7 +4133,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 									traTexStr='when an item was active.'
 									uniModStr={ couModStr === 'total' ? 'calendar' : 'eligible' } // What: Count Mode Mapping. Why: The shared note speaks of calendar and eligible units, while this metric's own modes are total and eligible. How: This maps 'total' to 'calendar' and anything else to 'eligible'.
 
-									onModFun={ ( nexModStr ) => setCouModStr( nexModStr === 'calendar' ? 'total' : 'eligible' ) } // What: Count Mode Setter Mapping. Why: The shared note hands back calendar or eligible, which this metric stores as total or eligible. How: This maps 'calendar' to 'total' and anything else to 'eligible' before setting couModStr.
+									onModUniFun={ ( nexModStr ) => setCouModStr( nexModStr === 'calendar' ? 'total' : 'eligible' ) } // What: Count Mode Setter Mapping. Why: The shared note hands back calendar or eligible, which this metric stores as total or eligible. How: This maps 'calendar' to 'total' and anything else to 'eligible' before setting couModStr.
 								/> // What: Unit Note Component. Why: The "Count" metric needs its own explanation, including its denominator toggle. How: This renders the shared note with its lead and trail text and the Count metric's own denominator mode and setter.
 
 
@@ -4149,7 +4149,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 									traTexStr={ `when the ${ scoPicObj.name } picker actually runs.` }
 									uniModStr={ freModStr }
 
-									onModFun={ setFreModStr }
+									onModUniFun={ setFreModStr }
 								/> // What: Unit Note Component. Why: The "Frequency" metric needs its own explanation, including its unit toggle. How: This renders the shared note with its lead and trail text and this metric's own unit mode and setter.
 
 
@@ -4165,7 +4165,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 									traTexStr={ `when the ${ scoPicObj.name } picker actually runs.` }
 									uniModStr={ speModStr }
 
-									onModFun={ setSpeModStr }
+									onModUniFun={ setSpeModStr }
 								/> // What: Unit Note Component. Why: The "Spent" metric needs its own explanation, including its unit toggle. How: This renders the shared note with its lead and trail text and this metric's own unit mode and setter.
 
 
@@ -4213,7 +4213,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 									traTexStr={ `when the ${ scoPicObj.name } picker actually runs.` }
 									uniModStr={ lasModStr }
 
-									onModFun={ setLasModStr }
+									onModUniFun={ setLasModStr }
 								/> // What: Unit Note Component. Why: The "Last Picked" metric needs its own explanation, including its unit toggle. How: This renders the shared note with its lead and trail text and this metric's own unit mode and setter.
 
 
