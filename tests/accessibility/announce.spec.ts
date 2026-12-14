@@ -253,18 +253,18 @@ test( 'a created Data tab picker is announced and focus moves to its card', asyn
 
 	await curPagObj.locator( '[data-element-name-hook~="datCreBut"]' ).click(); // What: Draft Open Call. Why: The draft opens from "Create Picker". How: This presses it.
 
-	const draLoc = curPagObj.locator( '[data-picker-row-identifier]:has( [data-element-name-hook~="basNamInp"] )' ); // What: Draft Locator. Why: Every step works inside the draft's own card. How: This finds the card holding the name field.
+	const draCarLoc = curPagObj.locator( '[data-picker-row-identifier]:has( [data-element-name-hook~="basNamInp"] )' ); // What: Draft Card Locator. Why: Every step works inside the draft's own card. How: This finds the card holding the name field.
 
 
-	await draLoc.locator( '[data-element-name-hook~="basNamInp"]' ).fill( 'Announced Draft' ); // What: Name Fill Call. Why: A picker needs a name. How: This types one.
+	await draCarLoc.locator( '[data-element-name-hook~="basNamInp"]' ).fill( 'Announced Draft' ); // What: Name Fill Call. Why: A picker needs a name. How: This types one.
 
-	await draLoc.locator( '[data-element-name-hook~="groPilBut"]' ).first().click(); // What: Group Choice Call. Why: A picker needs a group before its items. How: This picks the first existing group.
+	await draCarLoc.locator( '[data-element-name-hook~="groPilBut"]' ).first().click(); // What: Group Choice Call. Why: A picker needs a group before its items. How: This picks the first existing group.
 
-	await draLoc.locator( '[data-element-name-hook~="picFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Add Items' } ).click(); // What: Add Items Click Call. Why: The Items section has to open before a draft can save. How: This presses "Add Items".
+	await draCarLoc.locator( '[data-element-name-hook~="picFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Add Items' } ).click(); // What: Add Items Click Call. Why: The Items section has to open before a draft can save. How: This presses "Add Items".
 
-	await addIteFun( curPagObj, draLoc, 'rowAddBut', [ 'Draft Item A', 'Draft Item B' ] ); // What: Item Add Call. Why: A draft needs two items. How: This adds each in turn through the draft's rows.
+	await addIteFun( curPagObj, draCarLoc, 'rowAddBut', [ 'Draft Item A', 'Draft Item B' ] ); // What: Item Add Call. Why: A draft needs two items. How: This adds each in turn through the draft's rows.
 
-	await draLoc.locator( '[data-element-name-hook~="picFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Save' } ).click(); // What: Draft Save Click Call. Why: "Save" creates the picker. How: This presses it.
+	await draCarLoc.locator( '[data-element-name-hook~="picFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Save' } ).click(); // What: Draft Save Click Call. Why: "Save" creates the picker. How: This presses it.
 
 	// #endregion Draft Create Steps
 
@@ -390,16 +390,16 @@ test( 'a saved Data tab picker Controls is announced through the shared live reg
 
 	await opeTabFun( curPagObj, 'data' ); // What: Data Tab Open Call. Why: The pickers live there. How: This loads the backup, opens the app, and switches to the Data tab.
 
-	const picLoc = picCarFun( curPagObj ); // What: Picker Locator. Why: Every step works inside one picker's own card. How: This finds the first picker card.
+	const picCarLoc = picCarFun( curPagObj ); // What: Picker Card Locator. Why: Every step works inside one picker's own card. How: This finds the first picker card.
 
 
-	await opeCarFun( picLoc ); // What: Card Open Call. Why: The card's disclosures sit inside it once it's open. How: This opens it when closed.
+	await opeCarFun( picCarLoc ); // What: Card Open Call. Why: The card's disclosures sit inside it once it's open. How: This opens it when closed.
 
-	await opeDisFun( picLoc.locator( '[data-element-name-hook~="catTogBut"]' ).nth( 0 ) ); // What: Controls Open Call. Why: The "Save" lives in Controls. How: This opens the first disclosure, Controls, when it reads closed.
+	await opeDisFun( picCarLoc.locator( '[data-element-name-hook~="catTogBut"]' ).nth( 0 ) ); // What: Controls Open Call. Why: The "Save" lives in Controls. How: This opens the first disclosure, Controls, when it reads closed.
 
 
 
-	await picLoc.locator( '[data-element-name-hook~="picFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Save' } ).click(); // What: Save Click Call. Why: This is the commit under test. How: This presses the footer's "Save".
+	await picCarLoc.locator( '[data-element-name-hook~="picFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Save' } ).click(); // What: Save Click Call. Why: This is the commit under test. How: This presses the footer's "Save".
 
 	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Picker saved.' ); // What: Saved Announcement Assertion. Why: A screen-reader user must hear the save worked. How: This checks the shared region holds the note.
 
@@ -413,16 +413,16 @@ test( 'a saved Data tab item is announced through the shared live region', async
 
 	await opeTabFun( curPagObj, 'data' ); // What: Data Tab Open Call. Why: The Items live there. How: This loads the backup, opens the app, and switches to the Data tab.
 
-	const picLoc = picCarFun( curPagObj ); // What: Picker Locator. Why: Every step works inside one picker's own card. How: This finds the first picker card.
+	const picCarLoc = picCarFun( curPagObj ); // What: Picker Card Locator. Why: Every step works inside one picker's own card. How: This finds the first picker card.
 
 
-	await opeCasFun( picLoc, 'Items' ); // What: Card Section Open Call. Why: A closed card and section hide the rows a step needs. How: This opens the card when closed, then the named section when closed.
+	await opeCasFun( picCarLoc, 'Items' ); // What: Card Section Open Call. Why: A closed card and section hide the rows a step needs. How: This opens the card when closed, then the named section when closed.
 
 
 
-	await picLoc.locator( '[data-element-name-hook~="lisRowBut"]' ).first().click(); // What: Row Open Call. Why: The editor holds the "Save". How: This opens the first item's row.
+	await picCarLoc.locator( '[data-element-name-hook~="lisRowBut"]' ).first().click(); // What: Row Open Call. Why: The editor holds the "Save". How: This opens the first item's row.
 
-	await picLoc.locator( '[data-element-name-hook~="ediFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Save' } ).click(); // What: Save Click Call. Why: This is the commit under test. How: This presses the footer's "Save".
+	await picCarLoc.locator( '[data-element-name-hook~="ediFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Save' } ).click(); // What: Save Click Call. Why: This is the commit under test. How: This presses the footer's "Save".
 
 	await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( 'Item saved.' ); // What: Saved Announcement Assertion. Why: A screen-reader user must hear the save worked. How: This checks the shared region holds the note.
 
@@ -436,17 +436,17 @@ test( 'a deleted Data tab item is announced through the shared live region', asy
 
 	await opeTabFun( curPagObj, 'data' ); // What: Data Tab Open Call. Why: The Items live there. How: This loads the backup, opens the app, and switches to the Data tab.
 
-	const picLoc = picCarFun( curPagObj ); // What: Picker Locator. Why: Every step works inside one picker's own card. How: This finds the first picker card.
+	const picCarLoc = picCarFun( curPagObj ); // What: Picker Card Locator. Why: Every step works inside one picker's own card. How: This finds the first picker card.
 
 
-	await opeCasFun( picLoc, 'Items' ); // What: Card Section Open Call. Why: A closed card and section hide the rows a step needs. How: This opens the card when closed, then the named section when closed.
+	await opeCasFun( picCarLoc, 'Items' ); // What: Card Section Open Call. Why: A closed card and section hide the rows a step needs. How: This opens the card when closed, then the named section when closed.
 
 
 
-	await picLoc.locator( '[data-element-name-hook~="lisRowBut"]' ).first().click(); // What: Row Open Call. Why: The editor holds the delete. How: This opens the first item's row.
+	await picCarLoc.locator( '[data-element-name-hook~="lisRowBut"]' ).first().click(); // What: Row Open Call. Why: The editor holds the delete. How: This opens the first item's row.
 
 
-	const delButLoc = picLoc.locator( '[data-element-name-hook~="ediFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Delete' } ); // What: Delete Locator. Why: The footer's "Delete" opens the confirm, whose own "Delete" removes the item. How: This finds the button.
+	const delButLoc = picCarLoc.locator( '[data-element-name-hook~="ediFooDiv"]' ).getByRole( 'button', { exact : true, name : 'Delete' } ); // What: Delete Locator. Why: The footer's "Delete" opens the confirm, whose own "Delete" removes the item. How: This finds the button.
 
 
 	await conDelFun( curPagObj, delButLoc ); // What: Delete Confirm Call. Why: The footer's "Delete" opens the confirm, whose own "Delete" sits where the footer's did and removes the row. How: This focuses and presses each of the two buttons from the keyboard.
@@ -510,10 +510,10 @@ test( 'a skipped Today reminder is announced through the shared live region', as
 	await addRemFun( curPagObj, 'Skipped Reminder' ); // What: Reminder Add Call. Why: The card appears once the reminder is added. How: This adds the reminder through the quick-add form.
 
 
-	const carLoc = curPagObj.locator( REM_CAR_STR ).filter( { has : curPagObj.getByRole( 'button', { name : /Skipped Reminder/ } ) } ); // What: Card Locator. Why: The skip works on the new reminder's own card. How: This finds the real reminder card whose check button names it.
+	const remCarLoc = curPagObj.locator( REM_CAR_STR ).filter( { has : curPagObj.getByRole( 'button', { name : /Skipped Reminder/ } ) } ); // What: Reminder Card Locator. Why: The skip works on the new reminder's own card. How: This finds the real reminder card whose check button names it.
 
 
-	await carLoc.getByRole( 'button', { name : 'Skip reminder' } ).click(); // What: Skip Open Call. Why: "Skip reminder" opens the confirm. How: This presses it.
+	await remCarLoc.getByRole( 'button', { name : 'Skip reminder' } ).click(); // What: Skip Open Call. Why: "Skip reminder" opens the confirm. How: This presses it.
 
 
 	const conButLoc = curPagObj.getByRole( 'button', { exact : true, name : 'Confirm' } ); // What: Confirm Locator. Why: The confirm sits below the card, outside it, and its "Confirm" is the skip itself. How: This finds the only such button.
@@ -538,12 +538,12 @@ for ( const ansStr of [ 'granted', 'denied' ] ) { // What: Notification Answer L
 		await curPagObj.addInitScript( ( fakAnsStr ) => { // What: Permission Fake Call. Why: A headless engine's real permission can't be set to undecided and answered on cue. How: This replaces the permission with one that starts undecided and takes the prompt's answer.
 
 
-			let perStr = 'default'; // What: Fake Permission String. Why: The app reads the permission after the prompt settles. How: This starts undecided.
+			let fakPerStr = 'default'; // What: Fake Permission String. Why: The app reads the permission after the prompt settles. How: This starts undecided.
 
 
-			Object.defineProperty( window.Notification, 'permission', { configurable : true, get : () => perStr } ); // What: Permission Define Call. Why: The app reads the permission through this property. How: This returns the fake.
+			Object.defineProperty( window.Notification, 'permission', { configurable : true, get : () => fakPerStr } ); // What: Permission Define Call. Why: The app reads the permission through this property. How: This returns the fake.
 
-			Object.defineProperty( window.Notification, 'requestPermission', { configurable : true, value : () => { perStr = fakAnsStr; return Promise.resolve( fakAnsStr ); } } ); // What: Request Define Call. Why: The prompt can't be answered by hand in a test. How: This settles the fake with the answer.
+			Object.defineProperty( window.Notification, 'requestPermission', { configurable : true, value : () => { fakPerStr = fakAnsStr; return Promise.resolve( fakAnsStr ); } } ); // What: Request Define Call. Why: The prompt can't be answered by hand in a test. How: This settles the fake with the answer.
 
 
 		}, ansStr );
@@ -643,13 +643,13 @@ test( 'a confirmed reset is announced through the shared live region after the r
 
 
 
-	const reaLoaPro = curPagObj.waitForEvent( 'load' ); // What: Reload Promise. Why: The reset replaces the page, and the check reads the new one. How: This starts waiting for the next load before the press.
+	const relLoaPro = curPagObj.waitForEvent( 'load' ); // What: Reload Load Promise. Why: The reset replaces the page, and the check reads the new one. How: This starts waiting for the next load before the press.
 
 
 
 	await curPagObj.locator( '[data-element-name-hook~="resRowDiv"]' ).getByRole( 'button', { exact : true, name : 'Reset' } ).click(); // What: Reset Confirm Click Call. Why: This is the confirmed reset under test. How: This presses the pair's "Reset".
 
-	await reaLoaPro; // What: Reload Wait. Why: The announcement comes from the new page. How: This waits for the load the reset causes.
+	await relLoaPro; // What: Reload Wait. Why: The announcement comes from the new page. How: This waits for the load the reset causes.
 
 
 
