@@ -1931,7 +1931,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 														setConDelStr={ setConDelStr }
 														trgMapObj={ trgMapObj }
 
-														onEdiFun={ () => staDraFun( curIteObj.id ) }
+														onEdiIteFun={ () => staDraFun( curIteObj.id ) }
 													/>{ /* What: Edit Delete Component. Why: Every row needs its own edit button and a delete control that opens the confirm, or explains why it is unavailable. How: This is passed this module's classes, the item, the pool's size, and the edit, confirm, and focus handling. */ }
 
 
@@ -2039,7 +2039,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 								) }
 								trgMapObj={ trgMapObj }
 
-								onAddFun={ addDraFun }
+								onAddIteFun={ addDraFun }
 							/>{ /* What: Item Add Component. Why: One slot below the pool holds an open item editor, the new-item editor, or the plain "Add Item" button. How: This renders whichever of those applies, handing in this file's module classes, the editor state and draft, and the new-item editor for the draft. */ }
 
 
