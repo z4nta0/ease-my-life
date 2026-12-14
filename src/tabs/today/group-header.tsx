@@ -318,7 +318,7 @@ function GroHeaCom ( { donCouNum, ediModBoo, fixNamBoo = false, groNamStr, logOp
 
 
 
-	const proDivEle = ( // What: Progress Dash Row Element. Why: The dash row sits either directly in the header or beside the caller's right slot, so it is built once. How: This maps one dash per row in the group, flagging the done ones and whichever one just turned fresh.
+	const proDivEle = ( // What: Progress Div Element. Why: The dash row sits either directly in the header or beside the caller's right slot, so it is built once. How: This maps one dash per row in the group, flagging the done ones and whichever one just turned fresh.
 
 
 		<div className={ cssModObj.groProDiv }>{ /* What: Group Progress Div Element. Why: The dash-bar row is its own visual band beneath the name/count row. How: This maps one dash per row in the group, flagging the done ones and whichever one just turned fresh. */ }
