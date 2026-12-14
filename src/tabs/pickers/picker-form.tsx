@@ -1759,7 +1759,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 
 								<ButBasCom
-									disabled={ !detReaBoo || conColBoo } // What: Save Disabled Check. Why: Saving needs Step 1's required fields and no clash with an existing conditional's name. How: This disables the button until detReaBoo holds, and while conColBoo flags a clash.
+									disabled={ !detReaBoo || conColBoo } // What: Disabled Save Condition. Why: Saving needs Step 1's required fields and no clash with an existing conditional's name. How: This disables the button until detReaBoo holds, and while conColBoo flags a clash.
 									icoNamStr='cheEle'
 									kinValStr='primary'
 
@@ -1773,7 +1773,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 								<ButBasCom
 									data-element-name-hook='forNexBut'
 
-									disabled={ !detReaBoo || conColBoo } // What: Next Disabled Check. Why: Moving on needs Step 1's required fields and no clash with an existing conditional's name. How: This disables the button until detReaBoo holds, and while conColBoo flags a clash.
+									disabled={ !detReaBoo || conColBoo } // What: Disabled Next Condition. Why: Moving on needs Step 1's required fields and no clash with an existing conditional's name. How: This disables the button until detReaBoo holds, and while conColBoo flags a clash.
 									icoNamStr='chvEle'
 									kinValStr='primary'
 
@@ -2090,7 +2090,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 							<ButBasCom
 								data-element-name-hook='forCreBut'
 
-								disabled={ !enoIteBoo || conColBoo } // What: Create Disabled Check. Why: Creating needs at least 2 committed items and no clash with an existing conditional's name. How: This disables the button until enoIteBoo holds, and while conColBoo flags a clash.
+								disabled={ !enoIteBoo || conColBoo } // What: Disabled Create Condition. Why: Creating needs at least 2 committed items and no clash with an existing conditional's name. How: This disables the button until enoIteBoo holds, and while conColBoo flags a clash.
 								icoNamStr='cheEle'
 								kinValStr='primary'
 

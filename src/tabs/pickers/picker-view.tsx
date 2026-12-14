@@ -1193,7 +1193,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 							<ButBasCom
 								className={` ${ cssModObj.picRerBut }   ${ ( butLeaBoo || runPhaStr === 'sent' ) ? cssModObj.picRerButLeaving : '' } `}
 
-								style={{ animationDelay : ( butLeaBoo || runPhaStr === 'sent' ) ? '0ms' : '60ms' }} // What: Animation Delay. Why: The buttons rise in staggered but leave together, so the action never cuts a later button's exit short. How: This keeps the entrance delay, dropping it to 0ms while the buttons leave.
+								style={{ animationDelay : ( butLeaBoo || runPhaStr === 'sent' ) ? '0ms' : '60ms' }} // What: Style Animation Delay. Why: The buttons rise in staggered but leave together, so the action never cuts a later button's exit short. How: This keeps the entrance delay, dropping it to 0ms while the buttons leave.
 
 								data-element-name-hook='picRerBut'
 								data-tour-disabled-active={ intSenBoo || undefined } // What: Tour Disabled Active Attribute. Why: While the tour asks for "Send to Today", this action must look and act unavailable, since a disabled button alone looks no different. How: This sets the presence-only attribute, which ButBasCom passes to its button, while intSenBoo is true.
@@ -1210,7 +1210,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 							<ButBasCom
 								className={` ${ cssModObj.picDonBut }   ${ ( butLeaBoo || runPhaStr === 'sent' ) ? cssModObj.picDonButLeaving : '' } `}
 
-								style={{ animationDelay : ( butLeaBoo || runPhaStr === 'sent' ) ? '0ms' : '120ms' }} // What: Animation Delay. Why: The buttons rise in staggered but leave together, so the action never cuts a later button's exit short. How: This keeps the entrance delay, dropping it to 0ms while the buttons leave.
+								style={{ animationDelay : ( butLeaBoo || runPhaStr === 'sent' ) ? '0ms' : '120ms' }} // What: Style Animation Delay. Why: The buttons rise in staggered but leave together, so the action never cuts a later button's exit short. How: This keeps the entrance delay, dropping it to 0ms while the buttons leave.
 
 								data-tour-disabled-active={ disDonBoo || undefined } // What: Tour Disabled Active Attribute. Why: While a tour step is narrating the settled pick (the page tour's "Add to Todo List" step or App Features' manual-pick step), this action must look and act unavailable, since a disabled button alone looks no different. How: This sets the presence-only attribute, which ButBasCom passes to its button, while disDonBoo is true.
 
