@@ -212,7 +212,7 @@ async function savNamFun ( curPagObj : Page, namLisFun : ( staAppObj : StaAppTyp
  * @param curPagObj - Current Page Object: The page to check.
  * @param savNamStr - Saved Name String: The name as the app saved it, the
  *                    payload itself unless the field tidies what it's given.
- * @param shoLocObj - Shown Locator Object: The element that should show the
+ * @param shoEleLoc - Shown Element Locator: The element that should show the
  *                    name, for one that adds more text beside it, such as a
  *                    count; defaults to an element reading exactly the name.
  *
@@ -226,10 +226,10 @@ async function savNamFun ( curPagObj : Page, namLisFun : ( staAppObj : StaAppTyp
  *
 */
 
-async function texCheFun ( curPagObj : Page, savNamStr : string, shoLocObj? : Locator ) : Promise< void > {
+async function texCheFun ( curPagObj : Page, savNamStr : string, shoEleLoc? : Locator ) : Promise< void > {
 
 
-	await expect( shoLocObj || curPagObj.getByText( savNamStr, { exact : true } ).first() ).toBeVisible(); // What: Shown As Text Assertion. Why: The name should read back exactly as saved. How: This checks an element whose text is the saved name is on screen.
+	await expect( shoEleLoc || curPagObj.getByText( savNamStr, { exact : true } ).first() ).toBeVisible(); // What: Shown As Text Assertion. Why: The name should read back exactly as saved. How: This checks an element whose text is the saved name is on screen.
 
 	expect( await curPagObj.locator( 'img[src="x"]' ).count() ).toBe( 0 );             // What: No Image Assertion. Why: Markup rendered as HTML would add the payload's image. How: This checks the page holds none.
 	expect( await curPagObj.evaluate( () => '__xssRanNum' in window ) ).toBe( false ); // What: No Flag Assertion. Why: A handler that ran would set its flag. How: This checks the window has none.
