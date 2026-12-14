@@ -843,7 +843,7 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 					<RowAddCom
 						butRef={ trgMapObj.setFun( 'add' ) }
 
-						labStr='Add a conditional'
+						addLabStr='Add a conditional'
 						tutProBoo={ ONB_CHE_OBJ.tutProFun( staAppObj ) }
 
 						onClick={ () => { // What: On Click Handler. Why: Adding a conditional starts a local-only draft that nothing else sees until "Save". How: This builds a draft with a fresh ID, then holds it as pending, as the editor draft, and as the open row.

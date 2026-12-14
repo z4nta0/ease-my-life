@@ -1024,8 +1024,8 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 							<RowAddCom
 								butRef={ trgMapObj.setFun( 'add' ) }
 
-								labStr='New reminder'
-								tourDisBoo
+								addLabStr='New reminder'
+								touDisBoo
 								tutProBoo={ tutProBoo }
 
 								onClick={ addEdiFun }

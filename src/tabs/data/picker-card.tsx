@@ -636,9 +636,9 @@ function PicCarCom ( { actStoObj, buiOpeFun, canNewFun, cloIteFun, colMapObj, co
 							<RowAddCom
 								butRef={ trgMapObj.setFun( picCurObj.id + ':add' ) }
 
+								addLabStr={ `Add to ${ picCurObj.name.toLowerCase() }` }
 								disValBoo={ detAddBoo }
-								labStr={ `Add to ${ picCurObj.name.toLowerCase() }` }
-								tourDisBoo
+								touDisBoo
 								tutProBoo={ tutProBoo }
 
 								onClick={ staAddFun }

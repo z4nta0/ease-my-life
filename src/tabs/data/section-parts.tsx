@@ -308,7 +308,7 @@ function CatTogCom ( { colValBoo, disValBoo, kicTexStr, onClick, ref, sumTexStr,
 
 
 
-type RacProTyp = { butRef? : React.Ref< HTMLButtonElement >, disValBoo? : boolean, labStr : string, onClick : () => void, tourDisBoo? : boolean, tutProBoo : boolean }; // What: Row-Add-Component Props Type. Why: Each list's add row shows its own label, starts its own add, and gives way to a disabled tip while the tutorials run. How: This types RowAddCom's props.
+type RdcProTyp = { addLabStr : string, butRef? : React.Ref< HTMLButtonElement >, disValBoo? : boolean, onClick : () => void, touDisBoo? : boolean, tutProBoo : boolean }; // What: Row-Add-Component Props Type. Why: Each list's add row shows its own label, starts its own add, and gives way to a disabled tip while the tutorials run. How: This types RowAddCom's props.
 
 // #region RowAddCom
 
@@ -323,29 +323,29 @@ type RacProTyp = { butRef? : React.Ref< HTMLButtonElement >, disValBoo? : boolea
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param props.butRef     - Button Reference: The caller's own ref, attached
- *                           to the real button so focus can return to it.
- * @param props.disValBoo  - Disabled Value Boolean: Whether the real button
- *                           is disabled, never when it's left out.
- * @param props.labStr     - Label String: The row's visible label, also the
- *                           action the disabled tip names.
- * @param props.onClick    - On Click: Called when the real button is pressed.
- * @param props.tourDisBoo - Tour Disabled Boolean: Whether the stand-in
- *                           carries the presence-only tour attribute, never
- *                           when it's left out.
- * @param props.tutProBoo  - Tutorials In Progress Boolean: Whether the
- *                           stand-in shows instead of the real button.
+ * @param props.addLabStr - Add Label String: The row's visible label, also
+ *                          the action the disabled tip names.
+ * @param props.butRef    - Button Reference: The caller's own ref, attached
+ *                          to the real button so focus can return to it.
+ * @param props.disValBoo - Disabled Value Boolean: Whether the real button
+ *                          is disabled, never when it's left out.
+ * @param props.onClick   - On Click: Called when the real button is pressed.
+ * @param props.touDisBoo - Tour Disabled Boolean: Whether the stand-in
+ *                          carries the presence-only tour attribute, never
+ *                          when it's left out.
+ * @param props.tutProBoo - Tutorials In Progress Boolean: Whether the
+ *                          stand-in shows instead of the real button.
  *
  * @returns The add row.
  *
  * @example
  * ```tsx
- * RowAddCom({ labStr, onClick, tutProBoo, ... }) // => <RowAddCom />
+ * RowAddCom({ addLabStr, onClick, tutProBoo, ... }) // => <RowAddCom />
  * ```
  *
 */
 
-function RowAddCom ( { butRef, disValBoo, labStr, onClick, tourDisBoo, tutProBoo } : RacProTyp ) : React.JSX.Element {
+function RowAddCom ( { addLabStr, butRef, disValBoo, onClick, touDisBoo, tutProBoo } : RdcProTyp ) : React.JSX.Element {
 
 
 	return (
@@ -361,9 +361,9 @@ function RowAddCom ( { butRef, disValBoo, labStr, onClick, tourDisBoo, tutProBoo
 					className={ cssModObj.rowAddSpa }
 
 					data-element-name-hook='rowAddSpa'
-					data-tour-disabled-active={ tourDisBoo || undefined } // What: Tour Disabled Active Attribute. Why: A stand-in that only renders while the tutorials hold it disabled always reads dimmed. How: This sets the presence-only attribute while tourDisBoo is true, which InfTipCom forwards to its trigger.
+					data-tour-disabled-active={ touDisBoo || undefined } // What: Tour Disabled Active Attribute. Why: A stand-in that only renders while the tutorials hold it disabled always reads dimmed. How: This sets the presence-only attribute while tourDisBoo is true, which InfTipCom forwards to its trigger.
 
-					actNamStr={ labStr }
+					actNamStr={ addLabStr }
 					labTexStr='This button is disabled until all tutorials are completed.'
 				>{ /* What: Row Add Span Info Tip Component. Why: A disabled control still needs to explain why it can't be clicked yet. How: This wraps the same visible label and icon the real button uses. Its data-element-name-hook is read by help mode. */ }
 
@@ -371,7 +371,7 @@ function RowAddCom ( { butRef, disValBoo, labStr, onClick, tourDisBoo, tutProBoo
 					<IcoSvgCom
 						icoNamStr='pluEle'
 						sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
-					/>{ /* What: Icon SVG Component. Why: The disabled add control still needs a recognizable "add" glyph beside its own label. How: This renders the 'pluEle' icon at a fixed size. */ } { labStr }
+					/>{ /* What: Icon SVG Component. Why: The disabled add control still needs a recognizable "add" glyph beside its own label. How: This renders the 'pluEle' icon at a fixed size. */ } { addLabStr }
 
 
 				</InfTipCom>
@@ -398,7 +398,7 @@ function RowAddCom ( { butRef, disValBoo, labStr, onClick, tourDisBoo, tutProBoo
 
 						icoNamStr='pluEle'
 						sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
-					/>{ /* What: Icon SVG Component. Why: The add control needs a recognizable "add" glyph beside its own label. How: This renders the 'pluEle' icon at a fixed size. */ } { labStr }
+					/>{ /* What: Icon SVG Component. Why: The add control needs a recognizable "add" glyph beside its own label. How: This renders the 'pluEle' icon at a fixed size. */ } { addLabStr }
 
 
 				</button>
