@@ -265,7 +265,7 @@ function reaPhrFun ( visResObj : TodVisTyp ) : string {
 
 // #region Components
 
-type AacProTyp = { ancHinEle : React.ReactNode, opeBoo : boolean }; // What: Anchor-Fade-Component Props Type. Why: The counted-from hint is shown or collapsed by whether its interval is above 1. How: This types AncFadCom's props.
+type AacProTyp = { ancHinEle : React.ReactNode, isaOpeBoo : boolean }; // What: Anchor-Fade-Component Props Type. Why: The counted-from hint is shown or collapsed by whether its interval is above 1. How: This types AncFadCom's props.
 
 // #region AncFadCom
 
@@ -281,24 +281,24 @@ type AacProTyp = { ancHinEle : React.ReactNode, opeBoo : boolean }; // What: Anc
  *
  * @param props.ancHinEle - Anchor Hint Element: The hint shown inside the
  *                          collapse.
- * @param props.opeBoo    - Open Boolean: Whether the collapse is open.
+ * @param props.isaOpeBoo - Is-A Open Boolean: Whether the collapse is open.
  *
  * @returns The collapsed, fading counted-from hint.
  *
  * @example
  * ```tsx
- * AncFadCom({ ancHinEle, opeBoo }) // => <AncFadCom />
+ * AncFadCom({ ancHinEle, isaOpeBoo }) // => <AncFadCom />
  * ```
  *
 */
 
-function AncFadCom ( { ancHinEle, opeBoo } : AacProTyp ) : React.JSX.Element {
+function AncFadCom ( { ancHinEle, isaOpeBoo } : AacProTyp ) : React.JSX.Element {
 
 
 	return (
 
 
-		<ColDisCom open={ opeBoo }>{ /* What: Collapse Disclosure Component. Why: The counted-from hint is only meaningful while the interval is above 1. How: This animates ancHinEle open only while opeBoo holds. */ }
+		<ColDisCom open={ isaOpeBoo }>{ /* What: Collapse Disclosure Component. Why: The counted-from hint is only meaningful while the interval is above 1. How: This animates ancHinEle open only while isaOpeBoo holds. */ }
 
 
 			<div className={ cssModObj.ancFadDiv }>{ ancHinEle }</div>{ /* What: Anchor Fade Div Element. Why: The counted-from hint needs its own fade wrapper distinct from ColDisCom's own height animation. How: This renders ancHinEle inside a plain div that CSS fades in each time it mounts. */ }
@@ -441,7 +441,7 @@ function DatLinCom ( { ariLabStr, desIdeStr, ediValBoo, isoValStr, labTexStr, mi
 
 
 
-type FlcProTyp = { children : React.ReactNode, fadBoo : boolean, labStr : string, sumKeyStr? : string }; // What: Field-Label-Component Props Type. Why: Each schedule subsection shows its own label beside a live summary that may fade when it changes. How: This types the summary children, the fade flag, the label, and the optional summary key FieLabCom takes.
+type FlcProTyp = { children : React.ReactNode, fadSumBoo : boolean, fieLabStr : string, sumKeyStr? : string }; // What: Field-Label-Component Props Type. Why: Each schedule subsection shows its own label beside a live summary that may fade when it changes. How: This types the summary children, the fade flag, the label, and the optional summary key FieLabCom takes.
 
 // #region FieLabCom
 
@@ -451,14 +451,15 @@ type FlcProTyp = { children : React.ReactNode, fadBoo : boolean, labStr : string
  * @summary
  * Draws a schedule subsection's label with its live summary beside it. The
  * summary sits in a span keyed on sumKeyStr, so a new key remounts it, and
- * with fadBoo set it plays its fade each time it mounts.
+ * with fadSumBoo set it plays its fade each time it mounts.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
  * @param props.children  - Children: The summary's content.
- * @param props.fadBoo    - Fade Boolean: Whether the summary fades in each
- *                          time it mounts.
- * @param props.labStr    - Label String: The subsection's plain label text.
+ * @param props.fadSumBoo - Fade Summary Boolean: Whether the summary fades in
+ *                          each time it mounts.
+ * @param props.fieLabStr - Field Label String: The subsection's plain label
+ *                          text.
  * @param props.sumKeyStr - Summary Key String: The key that remounts the
  *                          summary when it changes, none when it never
  *                          remounts.
@@ -467,12 +468,12 @@ type FlcProTyp = { children : React.ReactNode, fadBoo : boolean, labStr : string
  *
  * @example
  * ```tsx
- * FieLabCom({ children, fadBoo, labStr, ... }) // => <FieLabCom />
+ * FieLabCom({ children, fadSumBoo, fieLabStr, ... }) // => <FieLabCom />
  * ```
  *
 */
 
-function FieLabCom ( { children, fadBoo, labStr, sumKeyStr } : FlcProTyp ) : React.JSX.Element {
+function FieLabCom ( { children, fadSumBoo, fieLabStr, sumKeyStr } : FlcProTyp ) : React.JSX.Element {
 
 
 	return (
@@ -481,13 +482,13 @@ function FieLabCom ( { children, fadBoo, labStr, sumKeyStr } : FlcProTyp ) : Rea
 		<div className={ cssModObj.fieLabDiv }>{ /* What: Field Label Div Element. Why: The subsection's own label and live summary need to sit together. How: This wraps the plain label span and the summary span below. */ }
 
 
-			<span className={ cssModObj.fieLabSpa }>{ labStr }</span>{ /* What: Field Label Span Element. Why: This is the subsection's own plain label. How: This renders labStr. */ }
+			<span className={ cssModObj.fieLabSpa }>{ fieLabStr }</span>{ /* What: Field Label Span Element. Why: This is the subsection's own plain label. How: This renders fieLabStr. */ }
 
 			<span
 				key={ sumKeyStr } // What: Summary Key. Why: A summary that fades must replay its fade when its meaning changes. How: This keys the span on sumKeyStr, so a new key remounts it.
 
-				className={` ${ cssModObj.fieSubSpa }   ${ fadBoo ? cssModObj.fieSubSpaFading : '' } `}
-			>{ children }</span>{ /* What: Field Subtitle Span Element. Why: This is the live summary of the subsection's own setting. How: This renders the children, and its fieSubSpaFading class plays the fade when fadBoo is set. */ }
+				className={` ${ cssModObj.fieSubSpa }   ${ fadSumBoo ? cssModObj.fieSubSpaFading : '' } `}
+			>{ children }</span>{ /* What: Field Subtitle Span Element. Why: This is the live summary of the subsection's own setting. How: This renders the children, and its fieSubSpaFading class plays the fade when fadSumBoo is set. */ }
 
 
 		</div>
@@ -621,8 +622,8 @@ function FreFieCom ( { ancHinEle, ariLabStr, desIdeStr, intValNum, maxValStr, on
 
 
 			<FieLabCom
-				fadBoo={ true }
-				labStr='Frequency'
+				fadSumBoo={ true }
+				fieLabStr='Frequency'
 				sumKeyStr={ String( intValNum || 1 ) } // What: Summary Key. Why: The summary fades to its new text whenever the interval changes. How: This keys the span on intValNum, or 1 when it's missing or 0, so a new interval remounts it.
 			>{ /* What: Field Label Component. Why: This is the live cadence summary, re-fading whenever the interval changes. How: This picks between the plain unit word and an "every N" phrase with the plural unit word, based on intValNum. */ }
 
@@ -649,7 +650,7 @@ function FreFieCom ( { ancHinEle, ariLabStr, desIdeStr, intValNum, maxValStr, on
 
 			<AncFadCom
 				ancHinEle={ ancHinEle }
-				opeBoo={ ( intValNum || 1 ) > 1 } // What: Anchor Fade Open Condition. Why: The counted-from hint is only meaningful once the interval is above 1. How: This is true while intValNum, read as 1 when unset, is above 1.
+				isaOpeBoo={ ( intValNum || 1 ) > 1 } // What: Anchor Fade Open Condition. Why: The counted-from hint is only meaningful once the interval is above 1. How: This is true while intValNum, read as 1 when unset, is above 1.
 			/>{ /* What: Anchor Fade Component. Why: This is the counted-from hint, collapsed until the interval is above 1. How: This renders AncFadCom with the shared anchor hint. */ }
 
 
@@ -1033,8 +1034,8 @@ function SchEdiCom ( { aniExtBoo = false, layVarStr, onPatTasFun, staAppObj, tas
 
 
 			<FieLabCom
-				fadBoo={ true }
-				labStr='Start date'
+				fadSumBoo={ true }
+				fieLabStr='Start date'
 				sumKeyStr={ oncFutBoo ? 'future' : 'now' } // What: Start State Key. Why: The summary should re-fade only when the start flips between future and immediate. How: This keys on oncFutBoo.
 			>{ /* What: Field Label Component. Why: This is the live summary of when the reminder will actually start showing. How: This re-keys (and so re-fades) whenever oncFutBoo flips, rendering one of the 2 branches below. */ }
 
@@ -1097,8 +1098,8 @@ function SchEdiCom ( { aniExtBoo = false, layVarStr, onPatTasFun, staAppObj, tas
 
 
 						<FieLabCom
-							fadBoo={ true }
-							labStr='On these days'
+							fadSumBoo={ true }
+							fieLabStr='On these days'
 							sumKeyStr={ String( tasRcdObj.interval || 1 ) } // What: Summary Key. Why: The summary fades to its new text whenever the interval changes. How: This keys the span on tasRcdObj.interval, or 1 when it's missing or 0, so a new interval remounts it.
 						>{ /* What: Field Label Component. Why: This is the live summary of which days and how often the reminder shows. How: This re-keys (and so re-fades) whenever interval changes, rendering one of the 2 branches below. */ }
 
@@ -1138,7 +1139,7 @@ function SchEdiCom ( { aniExtBoo = false, layVarStr, onPatTasFun, staAppObj, tas
 
 						<AncFadCom
 							ancHinEle={ ancHinEle }
-							opeBoo={ ( tasRcdObj.interval || 1 ) > 1 } // What: Anchor Fade Open Condition. Why: The counted-from hint is only meaningful once interval is above 1 week. How: This is true while the interval, read as 1 when unset, is above 1.
+							isaOpeBoo={ ( tasRcdObj.interval || 1 ) > 1 } // What: Anchor Fade Open Condition. Why: The counted-from hint is only meaningful once interval is above 1 week. How: This is true while the interval, read as 1 when unset, is above 1.
 						/>{ /* What: Anchor Fade Component. Why: This is the counted-from hint, collapsed until the interval is above 1 week. How: This renders AncFadCom with the shared anchor hint. */ }
 
 
@@ -1160,8 +1161,8 @@ function SchEdiCom ( { aniExtBoo = false, layVarStr, onPatTasFun, staAppObj, tas
 
 
 						<FieLabCom
-							fadBoo={ false }
-							labStr='Frequency'
+							fadSumBoo={ false }
+							fieLabStr='Frequency'
 						>{ /* What: Field Label Component. Why: This is the plain cadence summary; interval has no alternate phrasing to fade between. How: This names tasRcdObj's own interval directly, or says every day for 1. */ }
 
 
@@ -1226,8 +1227,8 @@ function SchEdiCom ( { aniExtBoo = false, layVarStr, onPatTasFun, staAppObj, tas
 
 
 						<FieLabCom
-							fadBoo={ true }
-							labStr='Day of the month'
+							fadSumBoo={ true }
+							fieLabStr='Day of the month'
 							sumKeyStr={ tasRcdObj.dateMode === 'nthWeekday' ? 'nthWeekday' : 'date' } // What: Date Mode Key. Why: The summary should re-fade only when the date mode flips. How: This keys on 'nthWeekday' or 'date' by tasRcdObj's own dateMode.
 						>{ /* What: Field Label Component. Why: This is the live summary of which day targeting mode is active, re-fading on mode switch. How: This renders one of the 2 branches below depending on tasRcdObj's own dateMode. */ }
 
@@ -1327,8 +1328,8 @@ function SchEdiCom ( { aniExtBoo = false, layVarStr, onPatTasFun, staAppObj, tas
 
 
 						<FieLabCom
-							fadBoo={ true }
-							labStr='Date each year'
+							fadSumBoo={ true }
+							fieLabStr='Date each year'
 							sumKeyStr={ tasRcdObj.dateMode === 'nthWeekday' ? 'nthWeekday' : 'date' } // What: Date Mode Key. Why: The summary should re-fade only when the date mode flips. How: This keys on 'nthWeekday' or 'date' by tasRcdObj's own dateMode.
 						>{ /* What: Field Label Component. Why: This is the live summary of which day targeting mode is active, re-fading on mode switch. How: This renders one of the 2 branches below depending on tasRcdObj's own dateMode. */ }
 
@@ -1443,8 +1444,8 @@ function SchEdiCom ( { aniExtBoo = false, layVarStr, onPatTasFun, staAppObj, tas
 
 
 				<FieLabCom
-					fadBoo={ true }
-					labStr='Repeat'
+					fadSumBoo={ true }
+					fieLabStr='Repeat'
 					sumKeyStr={ tasRcdObj.repeat } // What: Repeat Key. Why: The sub-explanation should fade when the repeat kind changes. How: A new repeat kind remounts the span, replaying its fade.
 				>{ /* What: Field Label Component. Why: This is the live sub-explanation matching the currently-selected repeat kind. How: This looks up REP_OPT_ARR by tasRcdObj's own repeat and renders that entry's own subEle. */ }
 
