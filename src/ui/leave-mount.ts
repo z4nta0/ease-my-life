@@ -66,33 +66,33 @@ type LeaMouTyp< T > = { cloBoo : boolean, onLeaEndFun : ( aniEveObj : React.Anim
 function useLeaMouFun< T > ( curValAny : T | null ) : LeaMouTyp< T > {
 
 
-	const [ finBoo, setFinBoo ] = React.useState( false ); // What: Finished Boolean And Setter. Why: Once the leave animation has ended, the pop-up must unmount. How: This is set true by the end handler and cleared whenever a value is shown again.
+	const [ finLeaBoo, setFinLeaBoo ] = React.useState( false ); // What: Finished-Leave Boolean And Setter. Why: Once the leave animation has ended, the pop-up must unmount. How: This is set true by the end handler and cleared whenever a value is shown again.
 
 	const lasValRef = React.useRef< T | null >( curValAny ); // What: Last Value Reference. Why: The pop-up needs the last value it showed to keep drawing it through the leave. How: This is overwritten by the layout effect below whenever curValAny holds a value.
 
-	const nulBoo = curValAny === null; // What: Null Boolean. Why: The effects below only care whether a value is held, and a value's identity can change on every render. How: This is true while curValAny is null.
+	const curNulBoo = curValAny === null; // What: Current Null Boolean. Why: The effects below only care whether a value is held, and a value's identity can change on every render. How: This is true while curValAny is null.
 
 
 	React.useLayoutEffect( () => { if ( curValAny !== null ) lasValRef.current = curValAny; } ); // What: Last Value Effect. Why: The latest shown value must be kept for the leave that follows it. How: This copies curValAny into lasValRef after every render that holds one.
 
 
-	React.useEffect( () => { if ( !nulBoo ) setFinBoo( false ); }, [ nulBoo ] ); // What: Leave Reset Effect. Why: A pop-up shown again after a leave must be able to leave once more. How: This clears finBoo whenever a value is shown. // What: Effect Dependency Array. Why: This effect only needs to re-run when the value appears or clears. How: nulBoo is read directly inside the effect.
+	React.useEffect( () => { if ( !curNulBoo ) setFinLeaBoo( false ); }, [ curNulBoo ] ); // What: Leave Reset Effect. Why: A pop-up shown again after a leave must be able to leave once more. How: This clears finLeaBoo whenever a value is shown. // What: Effect Dependency Array. Why: This effect only needs to re-run when the value appears or clears. How: curNulBoo is read directly inside the effect.
 
 
-	const cloBoo = nulBoo && lasValRef.current !== null && !finBoo; // What: Closing Boolean. Why: The pop-up leaves while its value is cleared, a last value exists, and the leave has not ended. How: This combines those three checks.
+	const isaLeaBoo = curNulBoo && lasValRef.current !== null && !finLeaBoo; // What: Is-A Leaving Boolean. Why: The pop-up leaves while its value is cleared, a last value exists, and the leave has not ended. How: This combines those three checks.
 
 
 	const onLeaEndFun = ( aniEveObj : React.AnimationEvent ) => { // What: On Leave End Function. Why: The pop-up can only unmount once its own leave animation has finished. How: This marks the leave finished when the animation ending is the pop-up's own, while it is leaving.
 
 
-		if ( cloBoo && aniEveObj.target === aniEveObj.currentTarget ) setFinBoo( true ); // What: Own Leave End Guard. Why: A child's animation ending, or an animation ending outside a leave, must not unmount the pop-up. How: This sets finBoo only while cloBoo is true and the event fired on the pop-up itself.
+		if ( isaLeaBoo && aniEveObj.target === aniEveObj.currentTarget ) setFinLeaBoo( true ); // What: Own Leave End Guard. Why: A child's animation ending, or an animation ending outside a leave, must not unmount the pop-up. How: This sets finLeaBoo only while isaLeaBoo is true and the event fired on the pop-up itself.
 
 
 	};
 
 
 
-	return { cloBoo, onLeaEndFun, valAny : curValAny ?? ( cloBoo ? lasValRef.current : null ) }; // What: Leave Mount Return. Why: The pop-up needs the value to draw, whether it is leaving, and the end handler. How: This returns the live value, else the last one while leaving, else null.
+	return { cloBoo : isaLeaBoo, onLeaEndFun, valAny : curValAny ?? ( isaLeaBoo ? lasValRef.current : null ) }; // What: Leave Mount Return. Why: The pop-up needs the value to draw, whether it is leaving, and the end handler. How: This returns the live value, else the last one while leaving, else null.
 
 
 }
