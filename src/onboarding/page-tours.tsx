@@ -308,9 +308,9 @@ function PagTouCom ( { actIdeStr, actStoObj, onCloTouFun, pagIdeStr, selTabFun, 
 
 			<IntModCom
 				icoTopEle={ intIcoEle }
-				parEleArr={ [ ( pagCopObj && pagCopObj.bodEle ) || navTarObj.bodEle ] } // What: Paragraph Element Array Attribute. Why: A page without its own dedicated copy still needs a body. How: This prefers pagCopObj's own bodEle, falling back to navTarObj's.
-				pilLabArr={ ( pagCopObj && pagCopObj.pilArr ) || [ 'page tour', touRcdObj.labStr.toLowerCase() ] } // What: Pill Label Array Attribute. Why: A page without its own dedicated copy still needs pills. How: This prefers pagCopObj's own pilArr, falling back to a generic page tour pill plus the page's own label.
-				titHeaStr={ ( pagCopObj && pagCopObj.titStr ) || navTarObj.titStr } // What: Title Heading Attribute. Why: A page without its own dedicated copy still needs a heading. How: This prefers pagCopObj's own titStr, falling back to navTarObj's.
+				parEleArr={ [ ( pagCopObj && pagCopObj.bodEle ) || navTarObj.bodEle ] } // What: Paragraph Element Array. Why: A page without its own dedicated copy still needs a body. How: This prefers pagCopObj's own bodEle, falling back to navTarObj's.
+				pilLabArr={ ( pagCopObj && pagCopObj.pilArr ) || [ 'page tour', touRcdObj.labStr.toLowerCase() ] } // What: Pills Label Array. Why: A page without its own dedicated copy still needs pills. How: This prefers pagCopObj's own pilArr, falling back to a generic page tour pill plus the page's own label.
+				titHeaStr={ ( pagCopObj && pagCopObj.titStr ) || navTarObj.titStr } // What: Title Heading String. Why: A page without its own dedicated copy still needs a heading. How: This prefers pagCopObj's own titStr, falling back to navTarObj's.
 
 				onBegTouFun={ () => setTouPhaStr( 'tour' ) } // What: On Begin Tour Function. Why: Accepting the intro modal must start the spotlight tour. How: This sets touPhaStr to 'tour'.
 				onSkiTouFun={ () => cloTouFun( 'cancelled' ) } // What: On Skip Tour Function. Why: Skipping from the intro modal must mark the card cancelled without touching the underlying page. How: This calls cloTouFun with 'cancelled'.
@@ -391,7 +391,7 @@ function PagTouCom ( { actIdeStr, actStoObj, onCloTouFun, pagIdeStr, selTabFun, 
 		<GuiTouCom
 			actIdeStr={ actIdeStr }
 			actStoObj={ actStoObj }
-			resSteNum={ resTouObj ? resTouObj.step : 0 } // What: Resume Step Attribute. Why: A tour a reload interrupted should reopen on its own checkpoint step. How: This passes resTouObj's own step when there is one, otherwise 0.
+			resSteNum={ resTouObj ? resTouObj.step : 0 } // What: Resume Step Number. Why: A tour a reload interrupted should reopen on its own checkpoint step. How: This passes resTouObj's own step when there is one, otherwise 0.
 			selTabFun={ selTabFun }
 			steObjArr={ steObjArr }
 			touIdeStr={ `page-${ pagIdeStr }` }

@@ -1012,7 +1012,7 @@ function PicTouCom ( { actIdeStr, actStoObj, onCloTouFun, picIdeStr, selTabFun, 
 			<IntModCom
 				icoTopEle={ PIC_ICO_ELE }
 				parEleArr={ [ FIR_PAR_ELE, picCopObj.bodEle ] }
-				pilLabArr={ [ 'pickers', modLabStr, ( picRcdObj.group || '' ).toLowerCase() ] } // What: Pill Label Array Attribute. Why: A picker without a group still needs a valid pill entry. How: This lists the "pickers" pill, the mode label, and the lower-cased group, falling back to an empty string.
+				pilLabArr={ [ 'pickers', modLabStr, ( picRcdObj.group || '' ).toLowerCase() ] } // What: Pills Label Array. Why: A picker without a group still needs a valid pill entry. How: This lists the "pickers" pill, the mode label, and the lower-cased group, falling back to an empty string.
 				titHeaStr={ `${ picRcdObj.name } Picker` }
 
 				onBegTouFun={ () => setTouPhaStr( 'tour' ) } // What: On Begin Tour Function. Why: Accepting the intro modal must start the spotlight tour. How: This sets touPhaStr to 'tour'.
@@ -1063,7 +1063,7 @@ function PicTouCom ( { actIdeStr, actStoObj, onCloTouFun, picIdeStr, selTabFun, 
 		<GuiTouCom
 			actIdeStr={ actIdeStr }
 			actStoObj={ actStoObj }
-			resSteNum={ resTouObj ? resTouObj.step : 0 } // What: Resume Step Attribute. Why: A tour a reload interrupted should reopen on its own checkpoint step. How: This passes resTouObj's own step when there is one, otherwise 0.
+			resSteNum={ resTouObj ? resTouObj.step : 0 } // What: Resume Step Number. Why: A tour a reload interrupted should reopen on its own checkpoint step. How: This passes resTouObj's own step when there is one, otherwise 0.
 			selTabFun={ selTabFun }
 			steObjArr={ steObjArr }
 			touIdeStr={ `picker-${ picIdeStr }` }

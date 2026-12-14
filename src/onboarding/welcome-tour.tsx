@@ -667,7 +667,7 @@ function WelTouCom ( { actIdeStr, actStoObj, selTabFun, staAppObj } : WtcProTyp 
 		<GuiTouCom
 			actIdeStr={ actIdeStr }
 			actStoObj={ actStoObj }
-			resSteNum={ resTouObj ? resTouObj.step : 0 } // What: Resume Step Attribute. Why: A tour a reload interrupted should reopen on its own checkpoint step. How: This passes resTouObj's own step when there is one, otherwise 0.
+			resSteNum={ resTouObj ? resTouObj.step : 0 } // What: Resume Step Number. Why: A tour a reload interrupted should reopen on its own checkpoint step. How: This passes resTouObj's own step when there is one, otherwise 0.
 			selTabFun={ selTabFun }
 			steObjArr={ steObjArr }
 			touIdeStr='welcome'

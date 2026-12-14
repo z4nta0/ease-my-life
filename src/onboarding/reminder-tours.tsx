@@ -610,8 +610,8 @@ function RemTouCom ( { actStoObj, onCloForFun, onCloTouFun, staAppObj, varKeyStr
 		<GuiTouCom
 			actIdeStr='today'
 			actStoObj={ actStoObj }
-			resSteNum={ resTouObj ? resTouObj.step : 0 } // What: Resume Step Attribute. Why: A tour a reload interrupted should reopen on its own checkpoint step. How: This passes resTouObj's own step when there is one, otherwise 0.
-			selTabFun={ () => {} } // What: Select Tab Stub Attribute. Why: Every step of this tour stays on Today, so there is never a tab to switch to. How: This passes a no-op in place of the app-wide selTabFun, which this mount never receives.
+			resSteNum={ resTouObj ? resTouObj.step : 0 } // What: Resume Step Number. Why: A tour a reload interrupted should reopen on its own checkpoint step. How: This passes resTouObj's own step when there is one, otherwise 0.
+			selTabFun={ () => {} } // What: Select Tab Function. Why: Every step of this tour stays on Today, so there is never a tab to switch to. How: This passes a no-op in place of the app-wide selTabFun, which this mount never receives.
 			steObjArr={ steObjArr }
 			touIdeStr={ `reminder-${ varKeyStr }` }
 

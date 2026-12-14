@@ -990,8 +990,8 @@ function FeaTipCom ( { actStoObj } : FtcProTyp ) : React.JSX.Element {
 		<GuiTouCom
 			actIdeStr='today'
 			actStoObj={ actStoObj }
-			resSteNum={ 0 } // What: Resume Step Attribute. Why: This one-step tip always opens on its only step. How: This passes 0 as the step to start on.
-			selTabFun={ () => {} } // What: Select Tab Stub Attribute. Why: This tip never leaves Today, so there is never a tab to switch to. How: This passes a no-op in place of the app-wide selTabFun, which this mount never receives.
+			resSteNum={ 0 } // What: Resume Step Number. Why: This one-step tip always opens on its only step. How: This passes 0 as the step to start on.
+			selTabFun={ () => {} } // What: Select Tab Function. Why: This tip never leaves Today, so there is never a tab to switch to. How: This passes a no-op in place of the app-wide selTabFun, which this mount never receives.
 			steObjArr={ [ TIP_STE_OBJ ] }
 			touIdeStr='appfeatures-intro'
 
@@ -1194,7 +1194,7 @@ function FeaTouCom ( { actIdeStr, actStoObj, feaIdeStr, onCloTouFun, selTabFun, 
 		<GuiTouCom
 			actIdeStr={ actIdeStr }
 			actStoObj={ actStoObj }
-			resSteNum={ resTouObj ? resTouObj.step : 0 } // What: Resume Step Attribute. Why: A tour a reload interrupted should reopen on its own checkpoint step. How: This passes resTouObj's own step when there is one, otherwise 0.
+			resSteNum={ resTouObj ? resTouObj.step : 0 } // What: Resume Step Number. Why: A tour a reload interrupted should reopen on its own checkpoint step. How: This passes resTouObj's own step when there is one, otherwise 0.
 			selTabFun={ selTabFun }
 			steObjArr={ steObjArr }
 			touIdeStr={ `appfeature-${ feaIdeStr }` }
