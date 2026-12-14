@@ -34,7 +34,7 @@ import React from 'react'; // What: React. Why: useFocHanFun is built on React's
 // #region Types
 
 type FocTarTyp = React.RefObject< HTMLElement | null > | ( () => HTMLElement | null );                                                                  // What: Focus Target Type. Why: A request names its control either by a reference or, for a control in a list, by a lookup function. How: This types both forms useFocHanFun accepts.
-type TrgMapTyp = { getFun : ( keyStr : string ) => () => HTMLElement | null, setFun : ( keyStr : string ) => ( curRefEle : HTMLElement | null ) => void }; // What: Trigger-Map Type. Why: A list of rows needs a callback ref and a lookup per row key. How: This types what useTrgMapFun returns.
+type TrgMapTyp = { getFun : ( rowKeyStr : string ) => () => HTMLElement | null, setFun : ( rowKeyStr : string ) => ( curRefEle : HTMLElement | null ) => void }; // What: Trigger-Map Type. Why: A list of rows needs a callback ref and a lookup per row key. How: This types what useTrgMapFun returns.
 
 // #endregion Types
 
@@ -71,13 +71,13 @@ type TrgMapTyp = { getFun : ( keyStr : string ) => () => HTMLElement | null, set
 const firTarFun = ( ...canFunArr : Array< () => HTMLElement | null > ) : ( () => HTMLElement | null ) => () => { // What: First Target Function. Why: See the doc comment just above. How: This returns a lookup that walks the candidates in order and stops at the first mounted, enabled control.
 
 
-	for ( const canFunVal of canFunArr ) { // What: Candidate Loop. Why: Each candidate is tried in order of preference. How: This visits each lookup in canFunArr.
+	for ( const curCanFun of canFunArr ) { // What: Candidate Loop. Why: Each candidate is tried in order of preference. How: This visits each lookup in canFunArr.
 
 
-		const canEleObj = canFunVal(); // What: Candidate Element Object. Why: The usability check below needs the control itself. How: This calls the lookup, which gives null while its control is unmounted.
+		const canCurEle = curCanFun(); // What: Candidate Current Element. Why: The usability check below needs the control itself. How: This calls the lookup, which gives null while its control is unmounted.
 
 
-		if ( canEleObj && !canEleObj.matches( ':disabled' ) ) return canEleObj; // What: Usable Candidate Guard. Why: A disabled control cannot take focus, so the next choice must be tried. How: This returns the first control that is mounted and not disabled.
+		if ( canCurEle && !canCurEle.matches( ':disabled' ) ) return canCurEle; // What: Usable Candidate Guard. Why: A disabled control cannot take focus, so the next choice must be tried. How: This returns the first control that is mounted and not disabled.
 
 
 	}
@@ -107,7 +107,7 @@ const firTarFun = ( ...canFunArr : Array< () => HTMLElement | null > ) : ( () =>
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param eleObj - Element Object: The control that is about to go.
+ * @param oriCurEle - Origin Current Element: The control that is about to go.
  *
  * @returns The nearest usable control, or null.
  *
@@ -118,31 +118,31 @@ const firTarFun = ( ...canFunArr : Array< () => HTMLElement | null > ) : ( () =>
  *
 */
 
-const neaUsaFun = ( eleObj : HTMLElement ) : HTMLElement | null => { // What: Nearest Usable Function. Why: See the doc comment just above. How: This lists the page's focusable, enabled, drawn controls in order and picks the one after eleObj, else the one before it.
+const neaUsaFun = ( oriCurEle : HTMLElement ) : HTMLElement | null => { // What: Nearest Usable Function. Why: See the doc comment just above. How: This lists the page's focusable, enabled, drawn controls in order and picks the one after oriCurEle, else the one before it.
 
 
-	const usaEleArr = [ ...document.querySelectorAll< HTMLElement >( 'a[href], button, input, select, textarea, [tabindex]' ) ].filter( ( curEleObj ) => { // What: Usable Element Array. Why: Only a control that can take focus now is a landing place. How: This keeps the controls that are enabled, drawn, outside an inert part, and not removed from the Tab order, plus eleObj itself as the place to count from.
+	const usaEleArr = [ ...document.querySelectorAll< HTMLElement >( 'a[href], button, input, select, textarea, [tabindex]' ) ].filter( ( curUsaEle ) => { // What: Usable Element Array. Why: Only a control that can take focus now is a landing place. How: This keeps the controls that are enabled, drawn, outside an inert part, and not removed from the Tab order, plus oriCurEle itself as the place to count from.
 
 
-		if ( curEleObj === eleObj ) return true; // What: Origin Guard. Why: eleObj is still disabled in the page, but it marks where to count from. How: This keeps it in the list.
+		if ( curUsaEle === oriCurEle ) return true; // What: Origin Guard. Why: oriCurEle is still disabled in the page, but it marks where to count from. How: This keeps it in the list.
 
 
 
-		const notDisBoo = !curEleObj.matches( ':disabled' );                    // What: Not Disabled Boolean. Why: A disabled control cannot take focus. How: This checks the control is not disabled.
-		const notIneBoo = !curEleObj.closest( '[inert]' );                      // What: Not Inert Boolean. Why: An inert part of the page cannot take focus. How: This checks no inert ancestor holds the control.
-		const staTabBoo = curEleObj.getAttribute( 'tabindex' ) !== '-1';        // What: Stays In Tab Order Boolean. Why: A control taken out of the Tab order is not a neighbor. How: This checks its tabindex is not -1.
-		const draBoo    = curEleObj.getClientRects().length > 0;                // What: Drawn Boolean. Why: A hidden control cannot take focus. How: This checks the control has a box on the page.
+		const notDisBoo = !curUsaEle.matches( ':disabled' );                    // What: Not Disabled Boolean. Why: A disabled control cannot take focus. How: This checks the control is not disabled.
+		const notIneBoo = !curUsaEle.closest( '[inert]' );                      // What: Not Inert Boolean. Why: An inert part of the page cannot take focus. How: This checks no inert ancestor holds the control.
+		const tabOrdBoo = curUsaEle.getAttribute( 'tabindex' ) !== '-1';        // What: Tab Order Boolean. Why: A control taken out of the Tab order is not a neighbor. How: This checks its tabindex is not -1.
+		const hasBoxBoo = curUsaEle.getClientRects().length > 0;                // What: Has Box Boolean. Why: A hidden control cannot take focus. How: This checks the control has a box on the page.
 
 
-		return notDisBoo && notIneBoo && staTabBoo && draBoo; // What: Usable Return. Why: The filter needs the final keep decision. How: This combines the four checks above.
+		return notDisBoo && notIneBoo && tabOrdBoo && hasBoxBoo; // What: Usable Return. Why: The filter needs the final keep decision. How: This combines the four checks above.
 
 
 	} );
 
-	const oriIndNum = usaEleArr.indexOf( eleObj ); // What: Origin Index Number. Why: The neighbors are counted from eleObj's own place. How: This reads eleObj's position in usaEleArr.
+	const oriIndNum = usaEleArr.indexOf( oriCurEle ); // What: Origin Index Number. Why: The neighbors are counted from oriCurEle's own place. How: This reads oriCurEle's position in usaEleArr.
 
 
-	return usaEleArr[ oriIndNum + 1 ] ?? usaEleArr[ oriIndNum - 1 ] ?? null; // What: Nearest Return. Why: Focus prefers the control after eleObj, then the one before it. How: This returns the next control, else the previous, else null.
+	return usaEleArr[ oriIndNum + 1 ] ?? usaEleArr[ oriIndNum - 1 ] ?? null; // What: Nearest Return. Why: Focus prefers the control after oriCurEle, then the one before it. How: This returns the next control, else the previous, else null.
 
 
 };
@@ -165,31 +165,32 @@ const neaUsaFun = ( eleObj : HTMLElement ) : HTMLElement | null => { // What: Ne
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param butEle - Button Element: The "Cancel tutorial" button being pressed.
+ * @param canButEle - Cancel Button Element: The "Cancel tutorial" button
+ *                    being pressed.
  *
  * @returns A lookup for a focus request, returning null while neither choice
  *          is usable.
  *
  * @example
  * ```ts
- * reqFocFun(undTarFun(butEle)) // => the card's undo check takes focus
+ * reqFocFun(undTarFun(canButEle)) // => the card's undo check takes focus
  * ```
  *
 */
 
-const undTarFun = ( butEle : HTMLElement ) : ( () => HTMLElement | null ) => { // What: Undo Target Function. Why: See the doc comment just above. How: This reads the card and the nearest usable control now, then returns a lookup trying the card's undo check before that control.
+const undTarFun = ( canButEle : HTMLElement ) : ( () => HTMLElement | null ) => { // What: Undo Target Function. Why: See the doc comment just above. How: This reads the card and the nearest usable control now, then returns a lookup trying the card's undo check before that control.
 
 
-	const artEleObj = butEle.closest( 'article' ); // What: Article Element Object. Why: The undo check is found inside the same card, never another one's. How: This reads the card holding the button.
+	const artCurEle = canButEle.closest( 'article' ); // What: Article Current Element. Why: The undo check is found inside the same card, never another one's. How: This reads the card holding the button.
 
-	const falEleObj = neaUsaFun( butEle );         // What: Fallback Element Object. Why: Focus needs a landing place if the card goes away. How: This reads the control nearest the button before it unmounts.
+	const falCurEle = neaUsaFun( canButEle );         // What: Fallback Current Element. Why: Focus needs a landing place if the card goes away. How: This reads the control nearest the button before it unmounts.
 
 
 	return firTarFun( // What: Lookup Return. Why: The request tries the undo check first and the fallback second. How: This combines both candidates in that order.
 
 
-		() => artEleObj?.querySelector< HTMLElement >( 'button[aria-label^="Undo "]' ) ?? null, // What: Undo Check Lookup. Why: The cancelled card mounts an undo check where the play check was. How: This finds a button named "Undo ..." in the card.
-		() => falEleObj?.isConnected ? falEleObj : null                                         // What: Fallback Lookup. Why: A card that left the page has no undo check. How: This returns the fallback control while it is still mounted.
+		() => artCurEle?.querySelector< HTMLElement >( 'button[aria-label^="Undo "]' ) ?? null, // What: Undo Check Lookup. Why: The cancelled card mounts an undo check where the play check was. How: This finds a button named "Undo ..." in the card.
+		() => falCurEle?.isConnected ? falCurEle : null                                         // What: Fallback Lookup. Why: A card that left the page has no undo check. How: This returns the fallback control while it is still mounted.
 
 
 	);
@@ -205,7 +206,7 @@ const undTarFun = ( butEle : HTMLElement ) : ( () => HTMLElement | null ) => { /
 
 // #region Hooks
 
-type FocPenTyp = { stamNum : number, tarAny : FocTarTyp }; // What: Focus Pending Type. Why: A pending request needs the control to focus and when it was made. How: This types the one request useFocHanFun holds.
+type FocPenTyp = { staNum : number, tarAny : FocTarTyp }; // What: Focus Pending Type. Why: A pending request needs the control to focus and when it was made. How: This types the one request useFocHanFun holds.
 
 
 // #region useFocHanFun
@@ -252,7 +253,7 @@ function useFocHanFun () : ( tarAny : FocTarTyp ) => void {
 
 
 
-		if ( performance.now() - penCurObj.stamNum > 600 ) { // What: Stale Request Branch. Why: A request that waited past 600ms means the person has moved on, so a late render must not take focus from them. How: This drops the request without focusing anything.
+		if ( performance.now() - penCurObj.staNum > 600 ) { // What: Stale Request Branch. Why: A request that waited past 600ms means the person has moved on, so a late render must not take focus from them. How: This drops the request without focusing anything.
 
 
 			penObjRef.current = null; // What: Request Clear. Why: A stale request must not linger. How: This empties penObjRef.
@@ -283,7 +284,7 @@ function useFocHanFun () : ( tarAny : FocTarTyp ) => void {
 
 
 
-	return ( tarAny ) => { penObjRef.current = { stamNum : performance.now(), tarAny }; }; // What: Request Function Return. Why: A closing control needs one call to name where focus goes next. How: This stores the control's reference or lookup with the time of the request, replacing any older one.
+	return ( tarAny ) => { penObjRef.current = { staNum : performance.now(), tarAny }; }; // What: Request Function Return. Why: A closing control needs one call to name where focus goes next. How: This stores the control's reference or lookup with the time of the request, replacing any older one.
 
 
 }
@@ -300,8 +301,8 @@ function useFocHanFun () : ( tarAny : FocTarTyp ) => void {
  * @summary
  * Tracks the controls that open each row of a list, keyed by the row's own
  * ID, for a disclosure per row that hands focus back to its row's control
- * when it closes. setFun(keyStr) is the callback ref for a row's control, and
- * getFun(keyStr) is the lookup the row's ColDisCom takes as trgEleFun.
+ * when it closes. setFun(rowKeyStr) is the callback ref for a row's control,
+ * and getFun(rowKeyStr) is the lookup the row's ColDisCom takes as trgEleFun.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -320,14 +321,14 @@ function useFocHanFun () : ( tarAny : FocTarTyp ) => void {
 function useTrgMapFun () : TrgMapTyp {
 
 
-	const [ trgMapObj ] = React.useState( () => new Map< string, HTMLElement | null >() ); // What: Trigger Map Object And Setter. Why: Each row's control must be found again when its disclosure closes. How: This holds the controls by row key, created once and never replaced.
+	const [ trgMapObj ] = React.useState( () => new Map< string, HTMLElement | null >() ); // What: Trigger Map Object. Why: Each row's control must be found again when its disclosure closes. How: This holds the controls by row key, created once and never replaced.
 
 
 	return { // What: Trigger Map Return. Why: A row needs a way to record its control and a way to look it up. How: This returns both functions over the same map.
 
 
-		getFun : ( keyStr ) => () => trgMapObj.get( keyStr ) ?? null,           // What: Get Function. Why: A row's ColDisCom reads its control only when it closes. How: This returns the lookup for one key.
-		setFun : ( keyStr ) => ( curRefEle ) => { trgMapObj.set( keyStr, curRefEle ); } // What: Set Function. Why: React reports a control's element, or null once it unmounts, through its callback ref. How: This returns the callback ref for one key.
+		getFun : ( rowKeyStr ) => () => trgMapObj.get( rowKeyStr ) ?? null,           // What: Get Function. Why: A row's ColDisCom reads its control only when it closes. How: This returns the lookup for one key.
+		setFun : ( rowKeyStr ) => ( curRefEle ) => { trgMapObj.set( rowKeyStr, curRefEle ); } // What: Set Function. Why: React reports a control's element, or null once it unmounts, through its callback ref. How: This returns the callback ref for one key.
 
 
 	};
