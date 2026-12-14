@@ -62,7 +62,8 @@ type CrcProTyp = { claModObj : Record< string, string >, isaDisBoo : boolean, is
  *                            the button's text.
  * @param props.onFilActFun - On Fill Action Function: Called when the button
  *                            is pressed.
- * @param props.subTexEle   - Sub Text Element: The row's own live summary.
+ * @param props.subTexEle   - Subtitle Text Element: The row's own live
+ *                            summary.
  *
  * @returns The full-charge row.
  *
@@ -152,9 +153,9 @@ type ErcProTyp = { ariLabStr : string, claModObj : Record< string, string >, day
  *                            stepper allows.
  * @param props.onSetValFun - On Set Value Function: Called with the new day
  *                            count.
- * @param props.subKeyStr   - Sub Key String: The subtitle's key, which
+ * @param props.subKeyStr   - Subtitle Key String: The subtitle's key, which
  *                            re-fades it when it changes.
- * @param props.subTexEle   - Sub Text Element: The row's own subtitle.
+ * @param props.subTexEle   - Subtitle Text Element: The row's own subtitle.
  * @param props.tipEle      - Tip Element: An optional tip drawn beside the
  *                            heading.
  * @param props.uniWorStr   - Unit Word String: The unit word for the day
@@ -265,8 +266,8 @@ type NrcProTyp = { claModObj : Record< string, string >, subTexStr : string, wei
  *
  * @param props.claModObj - Class Module Object: The caller's own module
  *                          classes, which style the row.
- * @param props.subTexStr - Sub Text String: The subtitle under the "Weight"
- *                          label.
+ * @param props.subTexStr - Subtitle Text String: The subtitle under the
+ *                          "Weight" label.
  * @param props.weiHooStr - Weight Hook String: The hook the "No weight" note
  *                          carries, left off when not given.
  *

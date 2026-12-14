@@ -292,18 +292,18 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 	const uniWorFun = ( valCouNum : number ) => CAD_NAM_OBJ.uniWorFun( picDatObj && picDatObj.cadence, valCouNum ); // What: Unit Word Function. Why: Every day count below needs a correctly-pluralized cadence unit word next to it. How: This calls CAD_NAM_OBJ.uniWorFun with the picker's own cadence and valCouNum.
 
 
-	const sooSubEle = isaDowBoo // What: Soonest Sub Element. Why: The Soonest/Shortest row's own subtitle phrasing differs by direction. How: This renders "stays picked N days minimum" for ease-down, or "N days until pickable again" otherwise.
+	const sooSubEle = isaDowBoo // What: Soonest Subtitle Element. Why: The Soonest/Shortest row's own subtitle phrasing differs by direction. How: This renders "stays picked N days minimum" for ease-down, or "N days until pickable again" otherwise.
 		? <>stays picked <strong>{ sooDayNum } { uniWorFun( sooDayNum ) }</strong> minimum</>  // What: Ease-Down Soonest Branch. Why: Ease-down's lower bound is a minimum stay. How: This phrases it as "stays picked N days minimum".
 		: <><strong>{ sooDayNum } { uniWorFun( sooDayNum ) }</strong> until pickable again</>; // What: Ease-Up Soonest Branch. Why: Ease-up's lower bound is a cooldown before the item can return. How: This phrases it as "N days until pickable again".
 
-	const latSubEle = isaDowBoo // What: Latest Sub Element. Why: The Latest/Longest row's own subtitle phrasing differs by direction. How: This renders "stays picked N days maximum" for ease-down, or "N days until pick is mandatory" otherwise.
+	const latSubEle = isaDowBoo // What: Latest Subtitle Element. Why: The Latest/Longest row's own subtitle phrasing differs by direction. How: This renders "stays picked N days maximum" for ease-down, or "N days until pick is mandatory" otherwise.
 		? <>stays picked <strong>{ latDayNum } { uniWorFun( latDayNum ) }</strong> maximum</>     // What: Ease-Down Latest Branch. Why: Ease-down's upper bound is a maximum stay. How: This phrases it as "stays picked N days maximum".
 		: <><strong>{ latDayNum } { uniWorFun( latDayNum ) }</strong> until pick is mandatory</>; // What: Ease-Up Latest Branch. Why: Ease-up's upper bound is when the item is forced back in. How: This phrases it as "N days until pick is mandatory".
 
 	const chrValNum = iteDatObj.value ?? 0;                                 // What: Charge Value Number. Why: The Fill and Refill rows both show and compare the item's charge. How: This reads item.value, treating a missing one as 0.
 	const thrValNum = PIC_NAM_OBJ.thrValFun( picDatObj?.threshold );        // What: Threshold Value Number. Why: A picker with no threshold of its own still needs a ceiling for the Fill and Refill rows to check against. How: This reads the picker's threshold, or THR_VAL_NUM when none is set.
 
-	const chrSubEle = chrValNum < PIC_NAM_OBJ.THR_VAL_NUM // What: Charge Sub Element. Why: The Fill and Refill rows' live summary words the charge differently below the shared ceiling, at it for ease-down, and at it for ease-up. How: This renders the partial phrasing below THR_VAL_NUM, and otherwise the full phrasing, which Fill follows with the charge.
+	const chrSubEle = chrValNum < PIC_NAM_OBJ.THR_VAL_NUM // What: Charge Subtitle Element. Why: The Fill and Refill rows' live summary words the charge differently below the shared ceiling, at it for ease-down, and at it for ease-up. How: This renders the partial phrasing below THR_VAL_NUM, and otherwise the full phrasing, which Fill follows with the charge.
 		? <>item at <strong>{ Math.round( chrValNum ) } charge</strong></>                    // What: Partial Charge Branch. Why: Below the ceiling the summary gives the charge. How: This phrases it as "item at N charge".
 		: isaDowBoo                                                                          // What: Full Charge Direction Check. Why: Ease-down's full summary omits the charge while ease-up's gives it. How: This branches on isaDowBoo.
 		? <>item is <strong>fully charged</strong></>                                       // What: Ease-Down Full Branch. Why: Ease-down's Refill row only needs to say the item is full. How: This phrases it as "item is fully charged".

@@ -80,9 +80,10 @@ import type { TodVisTyp } from '../core/tasks.ts';      // What: Today Visibilit
  *   visible button text for this option, rendered by SegConCom as the
  *   button's own text content.
  *
- * - `subEle` (Element): Sub Element is the live sub-explanation shown under
- *   the "Repeat" label, above the control, while this entry's own keyStr is
- *   selected; SchEdiCom looks this up by task.repeat and renders it directly.
+ * - `subEle` (Element): Subtitle Element is the live sub-explanation shown
+ *   under the "Repeat" label, above the control, while this entry's own keyStr
+ *   is selected; SchEdiCom looks this up by task.repeat and renders it
+ *   directly.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
