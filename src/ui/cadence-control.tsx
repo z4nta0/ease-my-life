@@ -71,7 +71,7 @@ import type { CadNamTyp } from '../core/data-model.ts'; // What: Cadence Name Ty
  * - `labStr` (String): Label String, the picker button's own visible
  *   text.
  *
- * - `subEle` (Element): Sub Element, the live sub-explanation shown under
+ * - `subEle` (Element): Subtitle Element, the live sub-explanation shown under
  *   the picker while that cadence is selected, looked up by CadConCom as
  *   curSubEle.
  *
@@ -295,7 +295,7 @@ function CadConCom ( { onChange, value } : CccProTyp ) : React.JSX.Element {
 
 
 	const norCadObj = CAD_NAM_OBJ.norCadFun( value || {} );                                                         // What: Normalized Cadence Object. Why: Every field read throughout this component needs a fully-defaulted cadence value, not a possibly-partial draft. How: This calls CAD_NAM_OBJ.norCadFun against the caller's own value, falling back to an empty object for a brand-new draft.
-	const curSubEle = ( CAD_OPT_ARR.find( ( optConObj ) => optConObj.keyStr === norCadObj.cadence ) || {} ).subEle; // What: Current Sub Element. Why: The cadence picker's own live sub-explanation needs whichever CAD_OPT_ARR entry matches the currently-selected cadence. How: This looks up norCadObj's own cadence in CAD_OPT_ARR and reads that entry's own subEle field.
+	const curSubEle = ( CAD_OPT_ARR.find( ( optConObj ) => optConObj.keyStr === norCadObj.cadence ) || {} ).subEle; // What: Current Subtitle Element. Why: The cadence picker's own live sub-explanation needs whichever CAD_OPT_ARR entry matches the currently-selected cadence. How: This looks up norCadObj's own cadence in CAD_OPT_ARR and reads that entry's own subEle field.
 
 
 
