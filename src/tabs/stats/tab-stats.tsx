@@ -2431,7 +2431,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 	const easDowBoo = isaPicBoo && !!scoPicObj && scoPicObj.mode === 'ease-down';                                  // What: Ease Down Boolean. Why: An ease-down picker swaps the "Frequency" metric for "Spent" and measures things differently below. How: This checks the scoped picker's own mode.
 	const easUpwBoo = isaPicBoo && !!scoPicObj && scoPicObj.mode === 'ease-up';                                    // What: Ease Upward Boolean. Why: An ease-up picker's own items show a range suffix the same way an ease-down picker's do. How: This checks the scoped picker's own mode.
-	const useWeiBoo = isaPicBoo && scoPicObj && ( scoPicObj.mode === 'weighted' || scoPicObj.mode === 'dynamic' ); // What: Use Weight Boolean. Why: Only a weighted or dynamic picker's items have a meaningful weight suffix to show. How: This checks the scoped picker's own mode against both weight-driven modes.
+	const useWeiBoo = isaPicBoo && !!scoPicObj && ( scoPicObj.mode === 'weighted' || scoPicObj.mode === 'dynamic' ); // What: Use Weight Boolean. Why: Only a weighted or dynamic picker's items have a meaningful weight suffix to show. How: This checks the scoped picker's own mode against both weight-driven modes.
 
 
 
