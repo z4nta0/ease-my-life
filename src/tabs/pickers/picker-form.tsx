@@ -1893,7 +1893,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 													claModObj={ cssModObj }
 													conLeaBoo={ conLeaStr === curIteObj.id }
 													curIteObj={ curIteObj }
-													iteArr={ cmtIteArr }
+													pooIteArr={ cmtIteArr }
 													reqFocFun={ reqFocFun }
 													setConDelStr={ setConDelStr }
 													setRmvIdeStr={ setRmvIdeStr }
@@ -1972,12 +1972,12 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 								draIteObj={ draIteObj }
 								ediCloBoo={ ediCloBoo }
 								ediIteStr={ ediIteStr }
-								iteArr={ pooIteArr }
 								newIteObj={ pooIteArr.find( ( iteCurObj ) => iteCurObj.id === actNewStr ) } // What: New Item Object. Why: The slot shows the new-item editor once a draft exists. How: This looks up actNewStr in pooIteArr, or is undefined while none is open.
 								opePenFun={ opePenFun }
 								patDraFun={ patDraFun }
 								picDatObj={ draPicObj }
 								picIteArr={ pooIteArr }
+								pooIteArr={ pooIteArr }
 								reqFocFun={ reqFocFun }
 								setEdiCloBoo={ setEdiCloBoo }
 								setEdiIteStr={ setEdiIteStr }

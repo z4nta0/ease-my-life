@@ -79,7 +79,7 @@ import type { useTrgMapFun } from '../../ui/focus-handoff.ts'; // What: Use Trig
  *
 */
 
-const aniEndFun = ( aniEveObj : React.AnimationEvent, delIteFun : ( iteIdeStr : string ) => void, insIdeStr : string | null, insSetFun : ( ideStr : string | null ) => void, rmvIdeStr : string | null, rmvSetFun : ( ideStr : string | null ) => void, rowIdeStr : string ) => { // What: Animation End Function. Why: A saved or added row's slide-in and a deleted row's removal both finish on the row's own animation end, in the picker view and the create form alike. How: This clears the insert flag for this row, and drops the item and clears the removal flag once this row's own removal animation ends.
+const aniEndFun = ( aniEveObj : React.AnimationEvent, delIteFun : ( iteIdeStr : string ) => void, insIdeStr : string | null, insSetFun : ( nexIdeStr : string | null ) => void, rmvIdeStr : string | null, rmvSetFun : ( nexIdeStr : string | null ) => void, rowIdeStr : string ) => { // What: Animation End Function. Why: A saved or added row's slide-in and a deleted row's removal both finish on the row's own animation end, in the picker view and the create form alike. How: This clears the insert flag for this row, and drops the item and clears the removal flag once this row's own removal animation ends.
 
 
 	if ( insIdeStr === rowIdeStr ) insSetFun( null ); // What: Insert Clear Guard. Why: A just-added row's slide-in plays only once. How: This clears the insert ID when its animation belongs to this row.
@@ -244,7 +244,7 @@ function EdiDelCom ( { claModObj, curIteObj, disEdiBoo, iteCouNum, onEdiFun, req
 
 
 
-type IacProTyp = { claModObj : Record< string, string >, cmtDraFun : () => void, disAddBoo? : boolean, draIteObj : IteRcdTyp | null, ediCloBoo : boolean, ediIteStr : string | null, iteArr : IteRcdTyp[], newIteObj : IteRcdTyp | null | undefined, onAddFun : () => void, opePenFun : () => void, patDraFun : ( patValObj : Partial< IteRcdTyp > ) => void, picDatObj : Partial< PicRcdTyp > | null, picIteArr? : IteRcdTyp[], reqFocFun : ReturnType< typeof useFocHanFun >, setEdiCloBoo : ( ediCloBoo : boolean ) => void, setEdiIteStr : ( nexIdeStr : string | null ) => void, shoNewFun : ( newIteObj : IteRcdTyp ) => React.JSX.Element, trgMapObj : ReturnType< typeof useTrgMapFun > }; // What: Item-Add-Component Props Type. Why: The slot below a pool holds an open item editor, a new-item editor, or the plain "Add Item" button, and hands every edit, close, and add back to its caller. How: This types IteAddCom's props.
+type IacProTyp = { claModObj : Record< string, string >, cmtDraFun : () => void, disAddBoo? : boolean, draIteObj : IteRcdTyp | null, ediCloBoo : boolean, ediIteStr : string | null, newIteObj : IteRcdTyp | null | undefined, onAddFun : () => void, opePenFun : () => void, patDraFun : ( patValObj : Partial< IteRcdTyp > ) => void, picDatObj : Partial< PicRcdTyp > | null, picIteArr? : IteRcdTyp[], pooIteArr : IteRcdTyp[], reqFocFun : ReturnType< typeof useFocHanFun >, setEdiCloBoo : ( ediCloBoo : boolean ) => void, setEdiIteStr : ( nexIdeStr : string | null ) => void, shoNewFun : ( newIteObj : IteRcdTyp ) => React.JSX.Element, trgMapObj : ReturnType< typeof useTrgMapFun > }; // What: Item-Add-Component Props Type. Why: The slot below a pool holds an open item editor, a new-item editor, or the plain "Add Item" button, and hands every edit, close, and add back to its caller. How: This types IteAddCom's props.
 
 // #region IteAddCom
 
@@ -275,8 +275,6 @@ type IacProTyp = { claModObj : Record< string, string >, cmtDraFun : () => void,
  *                             editor is playing its closing animation.
  * @param props.ediIteStr    - Editing Item String: The ID of the item whose
  *                             editor is open, or null.
- * @param props.iteArr       - Item Array: The pool's items, which the open
- *                             editor's item is looked up in.
  * @param props.newIteObj    - New Item Object: The new-item draft, or a
  *                             missing one while none is open.
  * @param props.onAddFun     - On Add Function: Called when "Add Item" is
@@ -289,6 +287,8 @@ type IacProTyp = { claModObj : Record< string, string >, cmtDraFun : () => void,
  *                             reads its mode, threshold, and cadence from.
  * @param props.picIteArr    - Picker Item Array: The pool's items for the
  *                             editor to read, absent when it needs none.
+ * @param props.pooIteArr    - Pool Item Array: The pool's items, which the
+ *                             open editor's item is looked up in.
  * @param props.reqFocFun    - Request Focus Function: {@link useFocHanFun}
  * @param props.setEdiCloBoo - Set Editing Closing Boolean: Starts or clears
  *                             the open editor's closing animation.
@@ -308,13 +308,13 @@ type IacProTyp = { claModObj : Record< string, string >, cmtDraFun : () => void,
  *
 */
 
-function IteAddCom ( { claModObj, cmtDraFun, disAddBoo = false, draIteObj, ediCloBoo, ediIteStr, iteArr, newIteObj, onAddFun, opePenFun, patDraFun, picDatObj, picIteArr, reqFocFun, setEdiCloBoo, setEdiIteStr, shoNewFun, trgMapObj } : IacProTyp ) : React.JSX.Element | null {
+function IteAddCom ( { claModObj, cmtDraFun, disAddBoo = false, draIteObj, ediCloBoo, ediIteStr, newIteObj, onAddFun, opePenFun, patDraFun, picDatObj, picIteArr, pooIteArr, reqFocFun, setEdiCloBoo, setEdiIteStr, shoNewFun, trgMapObj } : IacProTyp ) : React.JSX.Element | null {
 
 
 	if ( ediIteStr ) { // What: Existing Item Editor Branch. Why: An existing item's own editor takes priority whenever one is open. How: This looks up the live item (needed while the editor closes and to notice a deletion) and renders its editor, or nothing if it vanished.
 
 
-		const ediLivObj = iteArr.find( ( iteCurObj ) => iteCurObj.id === ediIteStr ); // What: Editing Live Object. Why: The editor slot needs the real item, both to fall back on while closing and to notice it was deleted. How: This looks up ediIteStr fresh in iteArr on every render.
+		const ediLivObj = pooIteArr.find( ( iteCurObj ) => iteCurObj.id === ediIteStr ); // What: Editing Live Object. Why: The editor slot needs the real item, both to fall back on while closing and to notice it was deleted. How: This looks up ediIteStr fresh in pooIteArr on every render.
 
 
 		if ( !ediLivObj ) return null; // What: Vanished Item Guard. Why: The item may have been deleted via the row's own trash icon while this was open, and the caller then clears ediIteStr. How: This renders nothing rather than crashing against a missing item.
@@ -416,7 +416,7 @@ function IteAddCom ( { claModObj, cmtDraFun, disAddBoo = false, draIteObj, ediCl
 
 
 
-type PdcProTyp = { canConFun : () => void, claModObj : Record< string, string >, conLeaBoo : boolean, curIteObj : Pick< IteRcdTyp, 'id' | 'name' >, iteArr : Array< Pick< IteRcdTyp, 'id' > >, reqFocFun : ReturnType< typeof useFocHanFun >, setConDelStr : ( nexIdeStr : string | null ) => void, setRmvIdeStr : ( nexIdeStr : string | null ) => void, trgMapObj : ReturnType< typeof useTrgMapFun > }; // What: Pool-Delete-Component Props Type. Why: A pool row's delete confirm needs the item it names, the pool it leaves, and the caller's own confirm, removal, and focus handling. How: This types PooDelCom's props.
+type PdcProTyp = { canConFun : () => void, claModObj : Record< string, string >, conLeaBoo : boolean, curIteObj : Pick< IteRcdTyp, 'id' | 'name' >, pooIteArr : Array< Pick< IteRcdTyp, 'id' > >, reqFocFun : ReturnType< typeof useFocHanFun >, setConDelStr : ( nexIdeStr : string | null ) => void, setRmvIdeStr : ( nexIdeStr : string | null ) => void, trgMapObj : ReturnType< typeof useTrgMapFun > }; // What: Pool-Delete-Component Props Type. Why: A pool row's delete confirm needs the item it names, the pool it leaves, and the caller's own confirm, removal, and focus handling. How: This types PooDelCom's props.
 
 // #region PooDelCom
 
@@ -439,8 +439,9 @@ type PdcProTyp = { canConFun : () => void, claModObj : Record< string, string >,
  * @param props.conLeaBoo    - Confirm Leaving Boolean: Whether the confirm is
  *                             playing its leaving animation after "Cancel".
  * @param props.curIteObj    - Current Item Object: The item the confirm names.
- * @param props.iteArr       - Item Array: The pool's items in order, which
- *                             say where focus goes once this one is gone.
+ * @param props.pooIteArr    - Pool Item Array: The pool's items in order,
+ *                             which say where focus goes once this one is
+ *                             gone.
  * @param props.reqFocFun    - Request Focus Function: {@link useFocHanFun}
  * @param props.setConDelStr - Set Confirm Delete String: Clears the row ID
  *                             whose confirm is showing.
@@ -457,7 +458,7 @@ type PdcProTyp = { canConFun : () => void, claModObj : Record< string, string >,
  *
 */
 
-function PooDelCom ( { canConFun, claModObj, conLeaBoo, curIteObj, iteArr, reqFocFun, setConDelStr, setRmvIdeStr, trgMapObj } : PdcProTyp ) : React.JSX.Element {
+function PooDelCom ( { canConFun, claModObj, conLeaBoo, curIteObj, pooIteArr, reqFocFun, setConDelStr, setRmvIdeStr, trgMapObj } : PdcProTyp ) : React.JSX.Element {
 
 
 	return (
@@ -492,8 +493,8 @@ function PooDelCom ( { canConFun, claModObj, conLeaBoo, curIteObj, iteArr, reqFo
 					onClick={ () => { // What: On Click Handler. Why: Confirming a delete starts the row's removal animation, and the focused "Delete" goes with the confirm. How: This asks for focus on the next row's control, clears the confirm state, and marks the row as removing.
 
 
-						const nexIdeStr = iteArr[ iteArr.findIndex( ( iteCurObj ) => iteCurObj.id === curIteObj.id ) + 1 ]?.id; // What: Next Identifier String. Why: Focus should land on the row that takes this one's place. How: This reads the ID of the row after this one, undefined for the last row.
-						const nexDelBoo = iteArr.length - 1 > 2;                                                                          // What: Next Delete Boolean. Why: Once 2 items remain, every row's "Delete" gives way to the explanatory tip, so it cannot hold focus. How: This is true while more than 2 items remain after this delete.
+						const nexIdeStr = pooIteArr[ pooIteArr.findIndex( ( iteCurObj ) => iteCurObj.id === curIteObj.id ) + 1 ]?.id; // What: Next Identifier String. Why: Focus should land on the row that takes this one's place. How: This reads the ID of the row after this one, undefined for the last row.
+						const nexDelBoo = pooIteArr.length - 1 > 2;                                                                          // What: Next Delete Boolean. Why: Once 2 items remain, every row's "Delete" gives way to the explanatory tip, so it cannot hold focus. How: This is true while more than 2 items remain after this delete.
 
 
 						reqFocFun( firTarFun( ...( nexDelBoo ? [ trgMapObj.getFun( `del:${ nexIdeStr }` ) ] : [] ), trgMapObj.getFun( `edi:${ nexIdeStr }` ), trgMapObj.getFun( 'iteAdd' ) ) ); // What: Focus Request Call. Why: Focus would fall to the page once the removed row unmounts. How: This asks for the next row's "Delete" when it will stay, else its "Edit", else the "Add Item" button.

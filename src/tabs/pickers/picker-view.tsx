@@ -1359,7 +1359,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 											claModObj={ cssModObj }
 											conLeaBoo={ conLeaStr === curIteObj.id }
 											curIteObj={ curIteObj }
-											iteArr={ picIteArr }
+											pooIteArr={ picIteArr }
 											reqFocFun={ reqFocFun }
 											setConDelStr={ setConDelStr }
 											setRmvIdeStr={ setRmvIdeStr }
@@ -1567,11 +1567,11 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 						draIteObj={ draIteObj }
 						ediCloBoo={ ediCloBoo }
 						ediIteStr={ ediIteStr }
-						iteArr={ staAppObj.items }
 						newIteObj={ newDraObj } // What: New Item Object. Why: The slot shows the new-item editor once a draft exists. How: This is newDraObj, or null while none is open.
 						opePenFun={ opePenFun }
 						patDraFun={ patDraFun }
 						picDatObj={ picDatObj }
+						pooIteArr={ staAppObj.items }
 						reqFocFun={ reqFocFun }
 						setEdiCloBoo={ setEdiCloBoo }
 						setEdiIteStr={ setEdiIteStr }
