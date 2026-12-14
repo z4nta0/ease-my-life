@@ -141,7 +141,7 @@ const aveEasFun = ( iteRcdArr : IteRcdTyp[] ) : { easMaxNum : number, easMinNum 
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param preTexStr - Prefix Text String: The text each stored message starts
+ * @param prfTexStr - Prefix Text String: The text each stored message starts
  *                    with, ending in its own separator.
  *
  * @returns The list that gathers the stored messages and the callback that
@@ -154,13 +154,13 @@ const aveEasFun = ( iteRcdArr : IteRcdTyp[] ) : { easMaxNum : number, easMinNum 
  *
 */
 
-const issFacFun = ( preTexStr : string ) : { issAddFun : IssAddTyp, issMesArr : string[] } => { // What: Issue Factory Function. Why: Four checks collect their problems the same way. How: This builds the list and the prefixing callback.
+const issFacFun = ( prfTexStr : string ) : { issAddFun : IssAddTyp, issMesArr : string[] } => { // What: Issue Factory Function. Why: Four checks collect their problems the same way. How: This builds the list and the prefixing callback.
 
 
 	const issMesArr : string[] = []; // What: Issue Message Array. Why: Every problem is reported, not just the first. How: This collects them.
 
 
-	const issAddFun : IssAddTyp = ( issMesStr ) => { issMesArr.push( `${ preTexStr }${ issMesStr }` ); }; // What: Issue Add Function. Why: Every report names where it came from. How: This prefixes and stores a message.
+	const issAddFun : IssAddTyp = ( issMesStr ) => { issMesArr.push( `${ prfTexStr }${ issMesStr }` ); }; // What: Issue Add Function. Why: Every report names where it came from. How: This prefixes and stores a message.
 
 
 

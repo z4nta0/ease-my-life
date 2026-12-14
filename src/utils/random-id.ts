@@ -35,7 +35,7 @@
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param preTexStr - Prefix Text String: The text the ID starts with,
+ * @param prfTexStr - Prefix Text String: The text the ID starts with,
  *                    naming its kind of record.
  * @param lenValNum - Length Value Number: How many random characters follow
  *                    the prefix, 6 by default.
@@ -49,7 +49,7 @@
  *
 */
 
-const ranIdeFun = ( preTexStr : string, lenValNum : number = 6 ) : string => preTexStr + Math.random().toString( 36 ).slice( 2, 2 + lenValNum ); // What: Random Identifier Function. Why: Records of many kinds mint a fresh ID the same way. How: This joins preTexStr to lenValNum base-36 characters of one Math.random call.
+const ranIdeFun = ( prfTexStr : string, lenValNum : number = 6 ) : string => prfTexStr + Math.random().toString( 36 ).slice( 2, 2 + lenValNum ); // What: Random Identifier Function. Why: Records of many kinds mint a fresh ID the same way. How: This joins prfTexStr to lenValNum base-36 characters of one Math.random call.
 
 // #endregion ranIdeFun
 

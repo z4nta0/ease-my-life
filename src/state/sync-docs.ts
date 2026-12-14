@@ -288,10 +288,10 @@ function joiDocFun ( docMapObj : SynDocTyp ) : StaAppTyp {
 	for ( const logSpeObj of LOG_SPE_ARR ) { // What: Log Loop. Why: Each log is rebuilt from its months. How: This walks the five logs.
 
 
-		const logPreStr = `${ logSpeObj.keyStr }-`; // What: Log Prefix String. Why: A log's month documents share its name as a prefix. How: This is that prefix.
+		const logPrfStr = `${ logSpeObj.keyStr }-`; // What: Log Prefix String. Why: A log's month documents share its name as a prefix. How: This is that prefix.
 
 
-		joiStaObj[ logSpeObj.keyStr ] = Object.keys( docMapObj ).filter( ( docIdeStr ) => docIdeStr.startsWith( logPreStr ) ).sort().flatMap( ( docIdeStr ) => docMapObj[ docIdeStr ] ); // What: Log Rebuild. Why: The log is its months' rows in month order. How: This sorts the log's document IDs, which end in 'YYYY-MM', and concatenates their rows.
+		joiStaObj[ logSpeObj.keyStr ] = Object.keys( docMapObj ).filter( ( docIdeStr ) => docIdeStr.startsWith( logPrfStr ) ).sort().flatMap( ( docIdeStr ) => docMapObj[ docIdeStr ] ); // What: Log Rebuild. Why: The log is its months' rows in month order. How: This sorts the log's document IDs, which end in 'YYYY-MM', and concatenates their rows.
 
 
 	}
