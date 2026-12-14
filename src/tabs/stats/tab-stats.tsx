@@ -1380,7 +1380,7 @@ function ShaValCom ( { ranFraStr, ranPerStr } : SvcProTyp ) : React.JSX.Element 
 
 
 
-type SucProTyp = { firLabStr : string, firNumEle : React.ReactNode, kicTexStr : string, secLabStr : string, secNumEle : React.ReactNode }; // What: Summary-Header-Component Props Type. Why: Each summary card names its own kicker and its two inline readouts. How: This types SumHeaCom's props, named Suc since Shc already belongs to another component.
+type SdcProTyp = { firLabStr : string, firNumEle : React.ReactNode, kicTexStr : string, secLabStr : string, secNumEle : React.ReactNode }; // What: Summary-Header-Component Props Type. Why: Each summary card names its own kicker and its two inline readouts. How: This types SumHeaCom's props, named Sdc since Shc, Sec, and Sac already belong to other components.
 
 // #region SumHeaCom
 
@@ -1411,7 +1411,7 @@ type SucProTyp = { firLabStr : string, firNumEle : React.ReactNode, kicTexStr : 
  *
 */
 
-function SumHeaCom ( { firLabStr, firNumEle, kicTexStr, secLabStr, secNumEle } : SucProTyp ) : React.JSX.Element {
+function SumHeaCom ( { firLabStr, firNumEle, kicTexStr, secLabStr, secNumEle } : SdcProTyp ) : React.JSX.Element {
 
 
 	return (
