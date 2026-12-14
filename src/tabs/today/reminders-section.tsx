@@ -185,7 +185,7 @@ type RccProTyp = { actStoObj : ActStoTyp, cheCalRef? : ( curRefEle : HTMLElement
  *                            mini-tour launcher card for a still-hidden
  *                            sample, rather than a real due reminder.
  * @param props.jusCheStr   - Just Checked String: {@link jusCheStr}
- * @param props.onAniEndFun - On Animate End Function: Fires when this card's
+ * @param props.onAniEndFun - On Animation End Function: Fires when this card's
  *                            own outer animation ends.
  * @param props.onEdiTasFun - On Edit Task Function: Opens/closes this card's
  *                            own inline editor.
