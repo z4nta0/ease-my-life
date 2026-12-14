@@ -21,10 +21,10 @@
 
 // #region Helpers
 
-// #region selAllFun
+// #region selAllRef
 
 /**
- * selAllFun = Select All Function
+ * selAllRef = Select All Reference
  *
  * @summary
  * A ref callback that selects a text field's whole value as the field
@@ -41,14 +41,14 @@
  *
  * @example
  * ```ts
- * selAllFun(inpCurEle) // => void
+ * selAllRef(inpCurEle) // => void
  * ```
  *
 */
 
-const selAllFun = ( inpCurEle : HTMLInputElement | null ) : void => { if ( inpCurEle ) inpCurEle.select(); }; // What: Select All Function. Why: A field holding a default value should be typed over rather than edited. How: This selects the mounted field's whole text, and does nothing for null.
+const selAllRef = ( inpCurEle : HTMLInputElement | null ) : void => { if ( inpCurEle ) inpCurEle.select(); }; // What: Select All Reference. Why: A field holding a default value should be typed over rather than edited. How: This selects the mounted field's whole text, and does nothing for null.
 
-// #endregion selAllFun
+// #endregion selAllRef
 
 // #endregion Helpers
 
@@ -56,7 +56,7 @@ const selAllFun = ( inpCurEle : HTMLInputElement | null ) : void => { if ( inpCu
 
 // #region Exports
 
-export { selAllFun }; // What: Named Export. Why: A field that opens with a default value needs one shared ref callback. How: This exports selAllFun by name.
+export { selAllRef }; // What: Named Export. Why: A field that opens with a default value needs one shared ref callback. How: This exports selAllRef by name.
 
 // #endregion Exports
 

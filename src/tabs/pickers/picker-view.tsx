@@ -30,7 +30,7 @@ import { ranIdeFun    } from '../../utils/random-id.ts';     // What: Random Ide
 import { redMotFun    } from '../../utils/motion.ts';        // What: Reduced Motion Function. Why: The buttons' exit delay must be skipped for a user who prefers reduced motion. How: This is checked before the exit delay, so the action runs at once.
 import { scrRevFun    } from '../../ui/scroll-reveal.ts';    // What: Scroll Reveal Function. Why: The below-the-list slot can sit well out of view. How: This scrolls the slot into view once it has laid out.
 import { SED_NAM_OBJ  } from '../../state/seed.ts';          // What: Seed Namespace Object. Why: This is the canonical lookup of every picker mode's own label and hint text. How: This is read (MOD_DEF_OBJ) once, to look up the active mode's label and hint.
-import { selAllFun    } from '../../utils/input.ts';         // What: Select All Function. Why: A new pool item opens with a default name that typing should replace outright. How: This is the name field's ref callback, selecting its text once as it mounts.
+import { selAllRef    } from '../../utils/input.ts';         // What: Select All Reference. Why: A new pool item opens with a default name that typing should replace outright. How: This is the name field's ref callback, selecting its text once as it mounts.
 import { useDelConFun } from './delete-confirm.ts';          // What: Use Delete Confirm Function. Why: A pool row's inline delete confirmation is shared with the other pool on this tab. How: This is called once for the confirm state and its "Cancel" handler.
 import { useEmlTouFun } from '../../state/tour-bus.ts';      // What: Use Ease-My-Life Tour Function. Why: Several behaviors here read the shared tour bus as React state. How: This is called once to subscribe to the tour bus's phase, tour ID, step, and nonces.
 import { useFocHanFun } from '../../ui/focus-handoff.ts';    // What: Use Focus Handoff Function. Why: A pool row's delete confirm must not drop focus to the page. How: This is called once inside PicVieCom.
@@ -1581,7 +1581,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 							<IteCarCom
 								iteCloBoo={ !!newCloStr }
 								iteDatObj={ newIteObj }
-								namInpRef={ selAllFun }
+								namInpRef={ selAllRef }
 								namValStr={ newIteObj.name }
 								picDatObj={ picDatObj }
 

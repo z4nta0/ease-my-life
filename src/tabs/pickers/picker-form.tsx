@@ -35,7 +35,7 @@ import { scrMaiFun    } from './main-scroll.ts';                  // What: Scrol
 import { scrRevFun    } from '../../ui/scroll-reveal.ts';         // What: Scroll Reveal Function. Why: The below-the-list slot can sit well out of view. How: This scrolls the slot into view once it has laid out.
 import { scrStaFun    } from '../../utils/motion.ts';             // What: Scroll Start Function. Why: Selecting a conditional pins its pill to the front of the rail, which should be scrolled back into view. How: This is called with the rail's element once a pill is selected.
 import { SED_NAM_OBJ  } from '../../state/seed.ts';               // What: Seed Namespace Object. Why: This is the canonical lookup of every picker mode's own label and hint text. How: This is read (MOD_DEF_OBJ) throughout to show the active mode's label/hint and to render the mode-choice radio list.
-import { selAllFun    } from '../../utils/input.ts';              // What: Select All Function. Why: A new pool item opens with a default name that typing should replace outright. How: This is the name field's ref callback, selecting its text once as it mounts.
+import { selAllRef    } from '../../utils/input.ts';              // What: Select All Reference. Why: A new pool item opens with a default name that typing should replace outright. How: This is the name field's ref callback, selecting its text once as it mounts.
 import { TogSwiCom    } from '../../ui/toggle-switch.tsx';        // What: Toggle Switch Component. Why: The setting's on and off switch is the shared sliding switch. How: This is rendered once for each switch, with this file's own module classes.
 import { useDelConFun } from './delete-confirm.ts';               // What: Use Delete Confirm Function. Why: A pool row's inline delete confirmation is shared with the other pool on this tab. How: This is called once for the confirm state and its "Cancel" handler.
 import { useEmlTouFun } from '../../state/tour-bus.ts';           // What: Use Ease-My-Life Tour Function. Why: Several behaviors here read the shared tour bus as React state. How: This is called once per component to subscribe to the tour bus's phase, staged item name, and reopen nonce.
@@ -1987,7 +1987,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 									<IteCarCom
 										iteCloBoo={ !!actCloStr }
 										iteDatObj={ newIteObj }
-										namInpRef={ selAllFun }
+										namInpRef={ selAllRef }
 										namValStr={ newIteObj.name }
 										picDatObj={ draPicObj }
 										picIteArr={ pooIteArr }
