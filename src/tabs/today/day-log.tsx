@@ -625,7 +625,7 @@ function IcoSetCom ( { className, icoKeyStr, strWidNum = 2 } : IecProTyp ) : Rea
 
 
 
-type KecProTyp = { icoKeyStr : string, labStr : string, staClaStr : string, strWidNum? : number }; // What: Key-Entry-Component Props Type. Why: Each legend entry names its chip's glyph, tint, stroke, and label. How: This types KeyEntCom's props, with the stroke width optional.
+type KecProTyp = { icoKeyStr : string, keyLabStr : string, staClaStr : string, strWidNum? : number }; // What: Key-Entry-Component Props Type. Why: Each legend entry names its chip's glyph, tint, stroke, and label. How: This types KeyEntCom's props, with the stroke width optional.
 
 // #region KeyEntCom
 
@@ -639,7 +639,7 @@ type KecProTyp = { icoKeyStr : string, labStr : string, staClaStr : string, strW
  * @author z4nta0 <https://github.com/z4nta0>
  *
  * @param props.icoKeyStr - Icon Key String: Which glyph the chip uses.
- * @param props.labStr    - Label String: The bold text naming the chip.
+ * @param props.keyLabStr - Key Label String: The bold text naming the chip.
  * @param props.staClaStr - Status Class String: This module's class that
  *                          tints the glyph like the real chip.
  * @param props.strWidNum - Stroke Width Number: The glyph's stroke width,
@@ -649,12 +649,12 @@ type KecProTyp = { icoKeyStr : string, labStr : string, staClaStr : string, strW
  *
  * @example
  * ```tsx
- * KeyEntCom({ icoKeyStr, labStr, staClaStr }) // => <KeyEntCom />
+ * KeyEntCom({ icoKeyStr, keyLabStr, staClaStr }) // => <KeyEntCom />
  * ```
  *
 */
 
-function KeyEntCom ( { icoKeyStr, labStr, staClaStr, strWidNum } : KecProTyp ) : React.JSX.Element {
+function KeyEntCom ( { icoKeyStr, keyLabStr, staClaStr, strWidNum } : KecProTyp ) : React.JSX.Element {
 
 
 	return (
@@ -678,7 +678,7 @@ function KeyEntCom ( { icoKeyStr, labStr, staClaStr, strWidNum } : KecProTyp ) :
 
 
 
-			<b className={ cssModObj.keyNamBol }>{ labStr }</b>{ /* What: Key Name Bold Element. Why: The legend names what the chip means. How: This renders the bold label. */ }
+			<b className={ cssModObj.keyNamBol }>{ keyLabStr }</b>{ /* What: Key Name Bold Element. Why: The legend names what the chip means. How: This renders the bold label. */ }
 
 
 		</span>
@@ -821,7 +821,7 @@ function NamModCom ( { modLabStr, neuModBoo, picNamStr } : NmcProTyp ) : React.J
 
 
 
-type PhcProTyp = { icoKeyStr : string, onCloLogFun : () => void, texStr : string }; // What: Panel-Header-Component Props Type. Why: Each log panel's header leads with one glyph and one line of text beside the close button. How: This types PanHeaCom's props.
+type PhcProTyp = { icoKeyStr : string, kicTexStr : string, onCloLogFun : () => void }; // What: Panel-Header-Component Props Type. Why: Each log panel's header leads with one glyph and one line of text beside the close button. How: This types PanHeaCom's props.
 
 // #region PanHeaCom
 
@@ -836,20 +836,20 @@ type PhcProTyp = { icoKeyStr : string, onCloLogFun : () => void, texStr : string
  *
  * @param props.icoKeyStr   - Icon Key String: Which shape the kicker's glyph
  *                            draws.
+ * @param props.kicTexStr   - Kicker Text String: The kicker's line of text.
  * @param props.onCloLogFun - On Close Log Function: The panel's own close
  *                            handler, passed on to its close button.
- * @param props.texStr      - Text String: The kicker's line of text.
  *
  * @returns The panel header.
  *
  * @example
  * ```tsx
- * PanHeaCom({ icoKeyStr, onCloLogFun, texStr }) // => <PanHeaCom />
+ * PanHeaCom({ icoKeyStr, kicTexStr, onCloLogFun }) // => <PanHeaCom />
  * ```
  *
 */
 
-function PanHeaCom ( { icoKeyStr, onCloLogFun, texStr } : PhcProTyp ) : React.JSX.Element {
+function PanHeaCom ( { icoKeyStr, kicTexStr, onCloLogFun } : PhcProTyp ) : React.JSX.Element {
 
 
 	return (
@@ -858,7 +858,7 @@ function PanHeaCom ( { icoKeyStr, onCloLogFun, texStr } : PhcProTyp ) : React.JS
 		<div className={ cssModObj.panHeaDiv }>{ /* What: Panel Header Div Element. Why: This groups the panel's own kicker with its optional close button. How: This renders the kicker span plus onCloLogFun's own button when provided. */ }
 
 
-			<span className={ cssModObj.panKicSpa }>{ /* What: Panel Kicker Span Element. Why: The panel names what it covers beside a small recognizable glyph. How: This renders the glyph plus texStr. */ }
+			<span className={ cssModObj.panKicSpa }>{ /* What: Panel Kicker Span Element. Why: The panel names what it covers beside a small recognizable glyph. How: This renders the glyph plus kicTexStr. */ }
 
 
 				<IcoSetCom
@@ -869,7 +869,7 @@ function PanHeaCom ( { icoKeyStr, onCloLogFun, texStr } : PhcProTyp ) : React.JS
 
 
 
-				<span>{ texStr }</span>{ /* What: Kicker Text Span Element. Why: The kicker's own text names what the panel covers. How: This renders texStr directly. */ }
+				<span>{ kicTexStr }</span>{ /* What: Kicker Text Span Element. Why: The kicker's own text names what the panel covers. How: This renders kicTexStr directly. */ }
 
 
 			</span>
@@ -1906,7 +1906,7 @@ function GroLogCom ( { groNamStr, onCloLogFun, staAppObj } : GlcProTyp ) : React
 
 			<PanHeaCom
 				icoKeyStr='logEle'
-				texStr={ `${ groNamStr } log · generated ${ forTimFun( staAppObj.today.generatedAt ) }` } // What: Group Log Text String. Why: The kicker names which group the panel covers and when its list was generated. How: This joins groNamStr, the word "log", and forTimFun's formatted generation time.
+				kicTexStr={ `${ groNamStr } log · generated ${ forTimFun( staAppObj.today.generatedAt ) }` } // What: Group Log Text String. Why: The kicker names which group the panel covers and when its list was generated. How: This joins groNamStr, the word "log", and forTimFun's formatted generation time.
 
 				onCloLogFun={ onCloLogFun }
 			/>{ /* What: Panel Header Component. Why: The panel opens with a log glyph, its group's name and generation time, and its close button. How: This renders the shared panel header with the log glyph. */ }
@@ -1929,7 +1929,7 @@ function GroLogCom ( { groNamStr, onCloLogFun, staAppObj } : GlcProTyp ) : React
 
 					<KeyEntCom
 						icoKeyStr={ STA_TAB_OBJ.auto.icoStr }
-						labStr={ STA_TAB_OBJ.auto.labStr }
+						keyLabStr={ STA_TAB_OBJ.auto.labStr }
 						staClaStr={ cssModObj.staIcoSpaAuto }
 						strWidNum={ STA_TAB_OBJ.auto.widNum }
 					/>{ /* What: Key Entry Component. Why: The legend needs an entry explaining the auto-picked chip. How: This renders the chip's glyph and its bold label. */ }
@@ -1937,7 +1937,7 @@ function GroLogCom ( { groNamStr, onCloLogFun, staAppObj } : GlcProTyp ) : React
 
 					<KeyEntCom
 						icoKeyStr={ STA_TAB_OBJ.push.icoStr }
-						labStr={ STA_TAB_OBJ.push.labStr }
+						keyLabStr={ STA_TAB_OBJ.push.labStr }
 						staClaStr={ cssModObj.staIcoSpaPush }
 						strWidNum={ STA_TAB_OBJ.push.widNum }
 					/>{ /* What: Key Entry Component. Why: The legend needs an entry explaining the pushed chip. How: This renders the chip's glyph and its bold label. */ }
@@ -1945,7 +1945,7 @@ function GroLogCom ( { groNamStr, onCloLogFun, staAppObj } : GlcProTyp ) : React
 
 					<KeyEntCom
 						icoKeyStr={ STA_TAB_OBJ.roll.icoStr }
-						labStr={ STA_TAB_OBJ.roll.labStr }
+						keyLabStr={ STA_TAB_OBJ.roll.labStr }
 						staClaStr={ cssModObj.staIcoSpaRoll }
 						strWidNum={ STA_TAB_OBJ.roll.widNum }
 					/>{ /* What: Key Entry Component. Why: The legend needs an entry explaining the rolled off chip. How: This renders the chip's glyph and its bold label. */ }
@@ -1953,7 +1953,7 @@ function GroLogCom ( { groNamStr, onCloLogFun, staAppObj } : GlcProTyp ) : React
 
 					<KeyEntCom
 						icoKeyStr={ STA_TAB_OBJ.skip.icoStr }
-						labStr={ STA_TAB_OBJ.skip.labStr }
+						keyLabStr={ STA_TAB_OBJ.skip.labStr }
 						staClaStr={ cssModObj.staIcoSpaSkip }
 						strWidNum={ STA_TAB_OBJ.skip.widNum }
 					/>{ /* What: Key Entry Component. Why: The legend needs an entry explaining the skipped chip. How: This renders the chip's glyph and its bold label. */ }
@@ -1961,7 +1961,7 @@ function GroLogCom ( { groNamStr, onCloLogFun, staAppObj } : GlcProTyp ) : React
 
 					<KeyEntCom
 						icoKeyStr={ STA_TAB_OBJ.done.icoStr }
-						labStr={ STA_TAB_OBJ.done.labStr }
+						keyLabStr={ STA_TAB_OBJ.done.labStr }
 						staClaStr={ cssModObj.staIcoSpaDone }
 						strWidNum={ STA_TAB_OBJ.done.widNum }
 					/>{ /* What: Key Entry Component. Why: The legend needs an entry explaining the completed chip. How: This renders the chip's glyph and its bold label. */ }
@@ -2216,7 +2216,7 @@ function RemLogCom ( { onCloLogFun, staAppObj } : RlcProTyp ) : React.JSX.Elemen
 
 			<PanHeaCom
 				icoKeyStr='clcEle'
-				texStr={ `Reminders log · ${ ancDatObj.toLocaleDateString( 'en-US', { day : 'numeric', month : 'short', weekday : 'short' } ) }` } // What: Reminders Log Text String. Why: The kicker names which day this snapshot covers. How: This joins "Reminders log" with ancDatObj formatted as e.g. "Wed, Jun 12".
+				kicTexStr={ `Reminders log · ${ ancDatObj.toLocaleDateString( 'en-US', { day : 'numeric', month : 'short', weekday : 'short' } ) }` } // What: Reminders Log Text String. Why: The kicker names which day this snapshot covers. How: This joins "Reminders log" with ancDatObj formatted as e.g. "Wed, Jun 12".
 
 				onCloLogFun={ onCloLogFun }
 			/>{ /* What: Panel Header Component. Why: The panel opens with a clock glyph, the day it covers, and its close button. How: This renders the shared panel header with the clock glyph. */ }
