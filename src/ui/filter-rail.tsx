@@ -75,7 +75,7 @@ type FacProTyp = { allCouNum : number, allSelBoo : boolean, ariLabStr : string, 
  *
 */
 
-function groEntFun ( exiGroArr : string[], filGroStr : string, picLisArr : PicRcdTyp[], setFilFun : ( filStr : string ) => void ) : FacProTyp[ 'entIteArr' ] {
+function groEntFun ( exiGroArr : string[], filGroStr : string, picLisArr : PicRcdTyp[], setFilFun : ( filValStr : string ) => void ) : FacProTyp[ 'entIteArr' ] {
 
 
 	return exiGroArr.map( ( groCurStr ) => ( { // What: Group Entry Map. Why: One pill is needed per existing group. How: This maps exiGroArr to one entry each, keyed by its own name.
@@ -124,7 +124,7 @@ function groEntFun ( exiGroArr : string[], filGroStr : string, picLisArr : PicRc
  *
 */
 
-function modEntFun ( exiModArr : ModNamTyp[], filTypStr : string, picLisArr : PicRcdTyp[], setFilFun : ( filStr : string ) => void ) : FacProTyp[ 'entIteArr' ] {
+function modEntFun ( exiModArr : ModNamTyp[], filTypStr : string, picLisArr : PicRcdTyp[], setFilFun : ( filValStr : string ) => void ) : FacProTyp[ 'entIteArr' ] {
 
 
 	return exiModArr.map( ( modCurStr ) => ( { // What: Mode Entry Map. Why: One pill is needed per mode in use. How: This maps exiModArr to one entry each, keyed by its own name.
