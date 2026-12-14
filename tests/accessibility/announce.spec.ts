@@ -529,10 +529,10 @@ test( 'a skipped Today reminder is announced through the shared live region', as
 
 
 
-for ( const ansStr of [ 'granted', 'denied' ] ) { // What: Notification Answer Loop. Why: A grant and a block have their own announcements. How: This declares one test per answer.
+for ( const perAnsStr of [ 'granted', 'denied' ] ) { // What: Notification Answer Loop. Why: A grant and a block have their own announcements. How: This declares one test per answer.
 
 
-	test( `a ${ ansStr } notification prompt is announced through the shared live region`, async ( { page : curPagObj } ) => { // What: Notification Answer Test. Why: Pressing "Enable" swaps the button for a chip, which a screen reader user doesn't hear. How: This fakes an undecided permission that the prompt answers, presses "Enable", and checks the shared region announces the answer.
+	test( `a ${ perAnsStr } notification prompt is announced through the shared live region`, async ( { page : curPagObj } ) => { // What: Notification Answer Test. Why: Pressing "Enable" swaps the button for a chip, which a screen reader user doesn't hear. How: This fakes an undecided permission that the prompt answers, presses "Enable", and checks the shared region announces the answer.
 
 
 		await curPagObj.addInitScript( ( fakAnsStr ) => { // What: Permission Fake Call. Why: A headless engine's real permission can't be set to undecided and answered on cue. How: This replaces the permission with one that starts undecided and takes the prompt's answer.
@@ -546,7 +546,7 @@ for ( const ansStr of [ 'granted', 'denied' ] ) { // What: Notification Answer L
 			Object.defineProperty( window.Notification, 'requestPermission', { configurable : true, value : () => { fakPerStr = fakAnsStr; return Promise.resolve( fakAnsStr ); } } ); // What: Request Define Call. Why: The prompt can't be answered by hand in a test. How: This settles the fake with the answer.
 
 
-		}, ansStr );
+		}, perAnsStr );
 
 
 
@@ -555,7 +555,7 @@ for ( const ansStr of [ 'granted', 'denied' ] ) { // What: Notification Answer L
 		await curPagObj.getByRole( 'button', { exact : true, name : 'Enable' } ).click(); // What: Enable Click Call. Why: The press raises the prompt. How: This presses "Enable".
 
 
-		await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( ansStr === 'granted' ? 'Notifications on.' : 'Notifications are blocked for this site.' ); // What: Permission Announcement Assertion. Why: The shared region announces the answer. How: This checks it holds the note for this answer.
+		await expect( curPagObj.locator( LIV_LOC_STR ) ).toHaveText( perAnsStr === 'granted' ? 'Notifications on.' : 'Notifications are blocked for this site.' ); // What: Permission Announcement Assertion. Why: The shared region announces the answer. How: This checks it holds the note for this answer.
 
 
 	} );
