@@ -410,7 +410,7 @@ async function creUplFun ( curPagObj : Page, emaAdrStr : string ) : Promise< str
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param emaPreStr - Email Prefix String: The flow's name, such as "signout".
+ * @param emaPrfStr - Email Prefix String: The flow's name, such as "signout".
  *
  * @returns The address.
  *
@@ -421,7 +421,7 @@ async function creUplFun ( curPagObj : Page, emaAdrStr : string ) : Promise< str
  *
 */
 
-const uniEmaFun = ( emaPreStr : string ) : string => `${ emaPreStr }-${ Date.now() }@example.com`; // What: Unique Email Function. Why: Each run needs its own account. How: This joins the prefix and the time into an example.com address.
+const uniEmaFun = ( emaPrfStr : string ) : string => `${ emaPrfStr }-${ Date.now() }@example.com`; // What: Unique Email Function. Why: Each run needs its own account. How: This joins the prefix and the time into an example.com address.
 
 // #endregion uniEmaFun
 

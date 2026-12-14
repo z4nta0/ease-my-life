@@ -101,7 +101,7 @@ type TwoDevTyp = { // What: Two Device Type. Why: Both two-device tests read the
  * @author z4nta0 <https://github.com/z4nta0>
  *
  * @param broCurObj - Browser Current Object: The test's browser.
- * @param emaPreStr - Email Prefix String: The start of the account's address.
+ * @param emaPrfStr - Email Prefix String: The start of the account's address.
  *
  * @returns A promise that resolves with the address, the backup, and each
  *          device's context, page, and error list.
@@ -113,10 +113,10 @@ type TwoDevTyp = { // What: Two Device Type. Why: Both two-device tests read the
  *
 */
 
-async function twoDevFun ( broCurObj : Browser, emaPreStr : string ) : Promise< TwoDevTyp > {
+async function twoDevFun ( broCurObj : Browser, emaPrfStr : string ) : Promise< TwoDevTyp > {
 
 
-	const emaAdrStr = uniEmaFun( emaPreStr );                                     // What: Email Address String. Why: Each run needs its own account. How: This builds a unique address from the prefix.
+	const emaAdrStr = uniEmaFun( emaPrfStr );                                     // What: Email Address String. Why: Each run needs its own account. How: This builds a unique address from the prefix.
 	const fixStaObj = reaFixFun();                                                // What: Fixture State Object. Why: The first device starts on real data. How: This reads the backup.
 	const oneCotObj = await broCurObj.newContext( { serviceWorkers : 'block' } ); // What: One Context Object. Why: The first device has its own storage. How: This opens a context, blocking the service worker as every suite does.
 	const twoCotObj = await broCurObj.newContext( { serviceWorkers : 'block' } ); // What: Two Context Object. Why: The second device has separate storage. How: This opens another context.
