@@ -232,12 +232,12 @@ type FocPenTyp = { staNum : number, tarAny : FocTarTyp }; // What: Focus Pending
  *
  * @example
  * ```ts
- * useFocHanFun() // => reqFocFun( tarAny )
+ * useFocHanFun() // => reqFocFun( focTarAny )
  * ```
  *
 */
 
-function useFocHanFun () : ( tarAny : FocTarTyp ) => void {
+function useFocHanFun () : ( focTarAny : FocTarTyp ) => void {
 
 
 	const penObjRef = React.useRef< FocPenTyp | null >( null ); // What: Pending Object Reference. Why: The request must survive until the render that mounts its control. How: This holds the one pending request, or null when nothing waits.
@@ -284,7 +284,7 @@ function useFocHanFun () : ( tarAny : FocTarTyp ) => void {
 
 
 
-	return ( tarAny ) => { penObjRef.current = { staNum : performance.now(), tarAny }; }; // What: Request Function Return. Why: A closing control needs one call to name where focus goes next. How: This stores the control's reference or lookup with the time of the request, replacing any older one.
+	return ( focTarAny ) => { penObjRef.current = { staNum : performance.now(), tarAny : focTarAny }; }; // What: Request Function Return. Why: A closing control needs one call to name where focus goes next. How: This stores the control's reference or lookup with the time of the request, replacing any older one.
 
 
 }
