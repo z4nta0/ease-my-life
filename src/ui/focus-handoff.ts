@@ -321,14 +321,14 @@ function useFocHanFun () : ( focTarAny : FocTarTyp ) => void {
 function useTrgMapFun () : TrgMapTyp {
 
 
-	const [ trgMapObj ] = React.useState( () => new Map< string, HTMLElement | null >() ); // What: Trigger Map Object. Why: Each row's control must be found again when its disclosure closes. How: This holds the controls by row key, created once and never replaced.
+	const [ trgRowMap ] = React.useState( () => new Map< string, HTMLElement | null >() ); // What: Trigger Row Map. Why: Each row's control must be found again when its disclosure closes. How: This holds the controls by row key, created once and never replaced.
 
 
 	return { // What: Trigger Map Return. Why: A row needs a way to record its control and a way to look it up. How: This returns both functions over the same map.
 
 
-		getFun : ( rowKeyStr ) => () => trgMapObj.get( rowKeyStr ) ?? null,           // What: Get Function. Why: A row's ColDisCom reads its control only when it closes. How: This returns the lookup for one key.
-		setFun : ( rowKeyStr ) => ( curRefEle ) => { trgMapObj.set( rowKeyStr, curRefEle ); } // What: Set Function. Why: React reports a control's element, or null once it unmounts, through its callback ref. How: This returns the callback ref for one key.
+		getFun : ( rowKeyStr ) => () => trgRowMap.get( rowKeyStr ) ?? null,           // What: Get Function. Why: A row's ColDisCom reads its control only when it closes. How: This returns the lookup for one key.
+		setFun : ( rowKeyStr ) => ( curRefEle ) => { trgRowMap.set( rowKeyStr, curRefEle ); } // What: Set Function. Why: React reports a control's element, or null once it unmounts, through its callback ref. How: This returns the callback ref for one key.
 
 
 	};
