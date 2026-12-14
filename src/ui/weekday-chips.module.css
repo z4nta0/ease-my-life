@@ -5,7 +5,7 @@
  * weekday-chips.module.css = Weekday Chips Module
  *
  * @summary
- * Styles for WeeChiCom, the row of seven round weekday toggles used wherever a
+ * Styles for WdyChiCom, the row of seven round weekday toggles used wherever a
  * schedule picks weekdays. A chip fills with the accent tint while its day is
  * selected, and a locked chip (a weekly picker's anchor day) looks selected
  * but explains itself on tap instead of toggling. The small size shrinks every

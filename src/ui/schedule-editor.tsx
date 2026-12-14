@@ -22,7 +22,7 @@ import { ordSufFun    } from '../utils/date.ts';        // What: Ordinal Suffix 
 import { SegConCom    } from './segmented-control.tsx'; // What: Segment Control Component. Why: The schedule editor's own repeat choices use the shared segmented control. How: This is rendered once, as the Repeat kind picker.
 import { TAS_NAM_OBJ  } from '../core/tasks.ts';        // What: Tasks Namespace Object. Why: The editor's own summaries, visibility notes, and schedule defaults defer to the reminders engine instead of duplicating its logic. How: This namespace object is called throughout SchEdiCom and VisNotCom.
 import { useFocHanFun } from './focus-handoff.ts';      // What: Use Focus Handoff Function. Why: Closing the inline date input must hand focus back to the date link that opened it. How: This is called once inside DatLinCom.
-import { WeeChiCom    } from './weekday-chips.tsx';     // What: Weekday Chip Component. Why: A weekly schedule needs a multi-select control for its own chosen days. How: This is rendered inside SchEdiCom's own weekly schedule subsection.
+import { WdyChiCom    } from './weekday-chips.tsx';     // What: Weekday Chip Component. Why: A weekly schedule needs a multi-select control for its own chosen days. How: This is rendered inside SchEdiCom's own weekly schedule subsection.
 
 
 import type { RepNamTyp } from '../core/data-model.ts'; // What: Repeat Name Type. Why: Each repeat option's key is one of the fixed repeat kinds. How: This types REP_OPT_ARR's keys, so the Repeat picker hands back a real kind.
@@ -1125,12 +1125,12 @@ function SchEdiCom ( { aniExtBoo = false, layVarStr, onPatTasFun, staAppObj, tas
 
 
 
-						<WeeChiCom
+						<WdyChiCom
 							value={ tasRcdObj.daysOfWeek || [] } // What: Weekdays Value Fallback. Why: The weekday chips need a list to read even before any day is set. How: This passes tasRcdObj.daysOfWeek, or an empty list when it's missing.
 
 							desIdeStr={ schNotStr }
 
-							onChange={ ( weeSelArr ) => onPatTasFun( { daysOfWeek : weeSelArr } ) }
+							onChange={ ( wdySelArr ) => onPatTasFun( { daysOfWeek : wdySelArr } ) }
 						/>{ /* What: Weekday Chip Component. Why: A weekly schedule needs a multi-select control for its own chosen days. How: This commits the newly-selected day array straight through onPatTasFun. */ }
 
 

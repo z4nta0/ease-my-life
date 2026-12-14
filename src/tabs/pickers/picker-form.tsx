@@ -43,7 +43,7 @@ import { useFliRaiFun } from '../../ui/flip-rail.ts';             // What: Use F
 import { useFocHanFun } from '../../ui/focus-handoff.ts';         // What: Use Focus Handoff Function. Why: A step change or a delete confirm must not drop focus to the page. How: This is called once inside PicForCom.
 import { useIteDraFun } from '../../ui/record-draft.ts';          // What: Use Item Draft Function. Why: An added pool item's editor edits a local draft, committed into the pool only on "Save". How: This is called once with whichever pool item's editor is open.
 import { useTrgMapFun } from '../../ui/focus-handoff.ts';         // What: Use Trigger Map Function. Why: Each pool row's delete controls need finding again when the row swaps them. How: This is called once inside PicForCom.
-import { WeeChiCom    } from '../../ui/weekday-chips.tsx';        // What: Weekday Chip Component. Why: The daily-schedule block needs a 7-day picker for which weekdays a picker may run on. How: This is rendered in PicForCom's schedule block, wired to the runDowArr state.
+import { WdyChiCom    } from '../../ui/weekday-chips.tsx';        // What: Weekday Chip Component. Why: The daily-schedule block needs a 7-day picker for which weekdays a picker may run on. How: This is rendered in PicForCom's schedule block, wired to the runDowArr state.
 import { wirEdgFun    } from '../../ui/edge-fade.ts';             // What: Wire Edge Function. Why: The create form's conditional rail needs its edge fades wired from a callback ref. How: This is called with the rail's element and returns the teardown stored in raiCleRef.
 
 
@@ -1578,10 +1578,10 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 											className={ cssModObj.schRowDiv }
 
 											data-element-name-hook='schRowDiv'
-										>{ /* What: Schedule Row Div Element. Why: The weekday chips and their preset shortcuts sit side by side, wrapping the presets under the chips at about 530px wide and below. How: This wraps WeeChiCom and schPreDiv. Its data-element-name-hook is read by help mode. */ }
+										>{ /* What: Schedule Row Div Element. Why: The weekday chips and their preset shortcuts sit side by side, wrapping the presets under the chips at about 530px wide and below. How: This wraps WdyChiCom and schPreDiv. Its data-element-name-hook is read by help mode. */ }
 
 
-											<WeeChiCom
+											<WdyChiCom
 												locDayNum={ locDowNum }
 												locTipStr={ locDowNum === null ? '' : CAD_NAM_OBJ.locTipFun( locDowNum, 'On which day?' ) } // What: Locked Tip String. Why: The weekday chips explain a locked day only while a weekly cadence locks one. How: This is empty when no day is locked, otherwise the tip CAD_NAM_OBJ.locTipFun builds for that day, naming the "On which day?" control.
 												value={ runDowArr }

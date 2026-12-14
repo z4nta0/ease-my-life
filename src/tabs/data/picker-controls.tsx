@@ -39,7 +39,7 @@ import { UnmWatCom    } from './unmount-watcher.ts';         // What: Unmount Wa
 import { useEdgFadFun } from '../../ui/edge-fade.ts';        // What: Use Edge Fade Function. Why: The group pill row needs its edge fades wired for as long as it is mounted. How: This is called once in the picker form's group pills effect spot.
 import { useFliRaiFun } from '../../ui/flip-rail.ts';        // What: Use Flip Rail Function. Why: The conditional rail's pinned pill should glide to the front instead of snapping. How: This is called once with the rail ref and a trigger key.
 import { useFocHanFun } from '../../ui/focus-handoff.ts';    // What: Use Focus Handoff Function. Why: A footer swap must not drop focus to the page. How: This is called once inside PicConCom.
-import { WeeChiCom    } from '../../ui/weekday-chips.tsx';   // What: Weekday Chip Component. Why: PicConCom's own Days control needs a weekday multi-select. How: This is rendered inside PicConCom's "When it runs" group.
+import { WdyChiCom    } from '../../ui/weekday-chips.tsx';   // What: Weekday Chip Component. Why: PicConCom's own Days control needs a weekday multi-select. How: This is rendered inside PicConCom's "When it runs" group.
 import { wirEdgFun    } from '../../ui/edge-fade.ts';        // What: Wire Edge Function. Why: The conditional rail attaches and detaches, so its fades are wired from its callback ref. How: This is called with the attached rail and its cleanup stored for the next attach.
 
 
@@ -1503,7 +1503,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 							className={ cssModObj.setLinDiv }
 
 							data-element-name-hook='setLinDiv'
-						>{ /* What: Setting Line Div Element. Why: The weekday multi-select needs its own labeled row. How: This wraps the label/sub text and the WeeChiCom control below. Its data-element-name-hook is read by help mode. */ }
+						>{ /* What: Setting Line Div Element. Why: The weekday multi-select needs its own labeled row. How: This wraps the label/sub text and the WdyChiCom control below. Its data-element-name-hook is read by help mode. */ }
 
 
 							<span className={ cssModObj.setLabSpa }>{ /* What: Setting Label Span Element. Why: The row's own name and live explanation belong together. How: This wraps the name and sub spans below. */ }
@@ -1527,7 +1527,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 
-							<WeeChiCom
+							<WdyChiCom
 								locDayNum={ draPicObj.cadence === 'weekly' ? ( draPicObj.anchorDow ?? 0 ) : null } // What: Locked Day Number. Why: Only a weekly cadence pins its anchor weekday on. How: This passes anchorDow for a weekly cadence, otherwise null.
 								locTipStr={ draPicObj.cadence === 'weekly' ? CAD_NAM_OBJ.locTipFun( draPicObj.anchorDow ?? 0 ) : '' } // What: Locked Day Tip String. Why: The pinned anchor weekday explains why it can't be turned off. How: This passes CAD_NAM_OBJ.locTipFun's text for a weekly cadence, otherwise an empty string.
 								sizValStr='sm'
