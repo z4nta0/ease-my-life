@@ -464,7 +464,7 @@ const SET_TAR_OBJ = { // What: Settings Target Object. Why: buiTesFun below spre
 const STA_TAR_OBJ = { // What: Stats Target Object. Why: buiTesFun below spreads each of these entries into the Stats tour's own real step objects. How: This is looked up by a fixed key per step inside buiTesFun's own explore_stats branch.
 
 
-	hemObj : { // What: Heatmap Object. Why: This is the target/content descriptor for the real activity heatmap card. How: This is spread into buiTesFun's own Heatmap step object.
+	hemObj : { // What: Heat-Map Object. Why: This is the target/content descriptor for the real activity heatmap card. How: This is spread into buiTesFun's own Heatmap step object.
 
 
 		selStr : '[data-element-name-hook~="heaMapDiv"]', // What: Selector String. Why: This step highlights the whole activity heatmap card. How: GuiTouCom spotlights whatever this selector matches.
@@ -1061,10 +1061,10 @@ const buiTesFun = ( pagIdeStr : string, actStoObj : ActStoTyp ) : TouSteTyp[] =>
 
 			},
 
-			{ // What: Heatmap Step. Why: This is the Stats tour's own 6th step, staging the next step's own single-picker scope. How: This spreads STA_TAR_OBJ.hemObj with this flow's own navigation flags plus catBoo/run.
+			{ // What: Heat-Map Step. Why: This is the Stats tour's own 6th step, staging the next step's own single-picker scope. How: This spreads STA_TAR_OBJ.hemObj with this flow's own navigation flags plus catBoo/run.
 
 
-				...STA_TAR_OBJ.hemObj, // What: Heatmap Target Spread. Why: This step reuses the Stats catalog's own hemObj entry as its base selector/copy. How: This spreads STA_TAR_OBJ.hemObj before this step's own navigation flags.
+				...STA_TAR_OBJ.hemObj, // What: Heat-Map Target Spread. Why: This step reuses the Stats catalog's own hemObj entry as its base selector/copy. How: This spreads STA_TAR_OBJ.hemObj before this step's own navigation flags.
 
 				bacBoo : true,    // What: Back Boolean. Why: The user should always be able to return to the previous step. How: GuiTouCom shows its own "Back" button whenever this is true.
 				catBoo : true,    // What: Coach-At-Top Boolean. Why: The heaMapDiv card renders a full year's worth of cells and can run far past a short viewport. How: GuiTouCom skips its own reserve-space math and scrolls the target to start just below where the coach lands instead. The heaMapDiv card renders a full year's worth of cells and can run far past a short viewport's height, same "start the target below the coach and let it run off the bottom" reasoning as the Data tour's own tall .datLisDiv step and this tour's own pbvObj step below. Confirmed live: without this, the coach overlapped the top of the heatmap on an iPhone SE-sized viewport.
