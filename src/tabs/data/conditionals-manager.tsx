@@ -935,7 +935,7 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 									focInpRef={ focInpRef }
 									inpMaxNum={ 40 }
 									inpPlaStr='Skip on rainy days'
-									inpValStr={ conDraObj?.name ?? '' } // What: Value. Why: The open row's name lives in its draft. How: This shows the draft's name, or nothing while no draft exists.
+									inpValStr={ conDraObj?.name ?? '' } // What: Input Value String. Why: The open row's name lives in its draft. How: This shows the draft's name, or nothing while no draft exists.
 									isaEdiBoo={ isaOpeBoo && !!conDraObj }
 									rowButRef={ trgMapObj.setFun( conCurObj.id ) }
 									rowNamStr={ conCurObj.name }
@@ -955,10 +955,10 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 									ariInvBoo={ !!namErrStr }
 									ariLabStr='Conditional name'
 
-									onChvCliFun={ () => { reqFocFun( trgMapObj.getFun( conCurObj.id ) ); keeCloFun(); } } // What: Collapse Click. Why: The chevron button is replaced by the closed row's button, so focus must move there instead of falling to the page. How: This asks for focus on that row button, then keeps and closes the row.
-									onNamBluFun={ () => { if ( tidNamStr ) setConDraObj( { ...conDraObj, name : tidNamStr } ); } } // What: On Blur Function. Why: The typed name should settle into its tidy casing once the person leaves the field. How: This replaces the draft name with tidNamStr only when tidNamStr is not empty.
+									onChvCliFun={ () => { reqFocFun( trgMapObj.getFun( conCurObj.id ) ); keeCloFun(); } } // What: On Chevron Click Function. Why: The chevron button is replaced by the closed row's button, so focus must move there instead of falling to the page. How: This asks for focus on that row button, then keeps and closes the row.
+									onNamBluFun={ () => { if ( tidNamStr ) setConDraObj( { ...conDraObj, name : tidNamStr } ); } } // What: On Name Blur Function. Why: The typed name should settle into its tidy casing once the person leaves the field. How: This replaces the draft name with tidNamStr only when tidNamStr is not empty.
 									onNamChaFun={ ( namValStr ) => setConDraObj( { ...conDraObj, name : namValStr } ) }
-									onRowCliFun={ () => { // What: On Click Handler. Why: A row click toggles its own editor open or closed. How: This calls cloEdiFun when the row is open, otherwise opeEdiFun.
+									onRowCliFun={ () => { // What: On Row Click Function. Why: A row click toggles its own editor open or closed. How: This calls cloEdiFun when the row is open, otherwise opeEdiFun.
 
 
 										if ( isaOpeBoo ) cloEdiFun(); // What: Close Branch. Why: An already-open row's own click should collapse it back down. How: This calls cloEdiFun.

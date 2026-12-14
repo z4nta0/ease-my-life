@@ -1144,7 +1144,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 				<SetLinCom
-					expPhrEle={ attConObj // What: Attached Conditional Check. Why: The explanation depends on whether a conditional is attached. How: This picks one of the 2 phrases below based on attConObj.
+					expPhrEle={ attConObj // What: Explanation Phrase Element. Why: The explanation depends on whether a conditional is attached. How: This picks one of the 2 phrases below based on attConObj.
 						? <>triggering rules provided by <strong>{ attConObj.name }</strong> will prevent this picker from running</>             // What: Attached Phrase. Why: With a conditional attached, its own triggering rules can stop this picker. How: This names the attached conditional.
 						: <>picker <strong>will always run</strong>. Attach a conditional to add a trigger that can prevent it from running</> // What: Unattached Phrase. Why: With nothing attached, no conditional can stop the picker, so the phrase suggests attaching one. How: This renders a fixed explanation.
 					}
@@ -1154,7 +1154,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 					ariCheBoo={ conAttBoo }
 					ariLabStr='Attach a conditional'
 
-					onTogSetFun={ () => { // What: On Click Handler. Why: Flipping the switch off must also detach whatever conditional is attached. How: This toggles conAttBoo, clearing the draft's conditionalId when the new state is off.
+					onTogSetFun={ () => { // What: On Toggle Setting Function. Why: Flipping the switch off must also detach whatever conditional is attached. How: This toggles conAttBoo, clearing the draft's conditionalId when the new state is off.
 
 
 						setConAttBoo( !conAttBoo ); // What: Toggle Set Call. Why: The switch shows its new state. How: This flips conAttBoo.
@@ -1253,7 +1253,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 				<SetLinCom
-					expPhrEle={ draPicObj.includeInDaily // What: Daily Membership Check. Why: The explanation depends on whether the picker is in the Daily Generator. How: This picks one of the 2 phrases below based on draPicObj.includeInDaily.
+					expPhrEle={ draPicObj.includeInDaily // What: Explanation Phrase Element. Why: The explanation depends on whether the picker is in the Daily Generator. How: This picks one of the 2 phrases below based on draPicObj.includeInDaily.
 						? <>will run <strong>every time</strong> the Today page’s Daily Generator is run</> // What: Daily Phrase. Why: A member picker runs every time the generator does. How: This renders a fixed explanation.
 						: <>can only be <strong>run manually</strong> in the Pickers tab</>                 // What: Manual Phrase. Why: A non-member picker can only be run by hand. How: This renders a fixed explanation pointing at the Pickers tab.
 					}
@@ -1261,9 +1261,9 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 					setNamStr='In the Daily Generator'
 
 					ariActBoo={ draPicObj.includeInDaily }
-					ariLabStr={ `${ draPicObj.includeInDaily ? 'Remove from' : 'Add to' } the Daily Generator` } // What: Switch Label. Why: The accessible name should say what pressing the switch does. How: This reads "Remove from the Daily Generator" while the picker is in the Daily Generator and "Add to the Daily Generator" while it isn't.
+					ariLabStr={ `${ draPicObj.includeInDaily ? 'Remove from' : 'Add to' } the Daily Generator` } // What: ARIA Label String. Why: The accessible name should say what pressing the switch does. How: This reads "Remove from the Daily Generator" while the picker is in the Daily Generator and "Add to the Daily Generator" while it isn't.
 
-					onTogSetFun={ () => patPicFun( { includeInDaily : !draPicObj.includeInDaily } ) } // What: On Click Handler. Why: The switch adds or removes this picker from the Daily Generator, as part of the draft. How: This flips the draft's includeInDaily.
+					onTogSetFun={ () => patPicFun( { includeInDaily : !draPicObj.includeInDaily } ) } // What: On Toggle Setting Function. Why: The switch adds or removes this picker from the Daily Generator, as part of the draft. How: This flips the draft's includeInDaily.
 				/>{ /* What: Setting Line Component. Why: The Daily Generator membership toggle needs its own labeled row. How: This renders the row's name, its explanation of whether the picker runs with the generator, and its switch. Its row's data-element-name-hook is read by help mode. */ }
 
 
@@ -1476,7 +1476,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 										<DomSelCom
 											className={ cssModObj.cadOptSel }
 
-											dayCouNum={ ancDimFun( draPicObj.anchorMonth ?? 1 ) } // What: Anchor Day Count. Why: One option is needed per possible day within the anchor month's longest length, counting February as 29 days. How: This sizes the select by ancDimFun.
+											dayCouNum={ ancDimFun( draPicObj.anchorMonth ?? 1 ) } // What: Day Count Number. Why: One option is needed per possible day within the anchor month's longest length, counting February as 29 days. How: This sizes the select by ancDimFun.
 											ordLabBoo={ false }
 											value={ Math.min( draPicObj.anchorDay ?? 1, ancDimFun( draPicObj.anchorMonth ?? 1 ) ) } // What: Clamped Anchor Day Value. Why: A day saved for a longer month must not exceed what the chosen month can hold, or the select would match no option. How: This takes the smaller of anchorDay and the month's length from ancDimFun.
 
@@ -1529,7 +1529,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 							<WdyChiCom
 								locDayNum={ draPicObj.cadence === 'weekly' ? ( draPicObj.anchorDow ?? 0 ) : null } // What: Locked Day Number. Why: Only a weekly cadence pins its anchor weekday on. How: This passes anchorDow for a weekly cadence, otherwise null.
-								locTipStr={ draPicObj.cadence === 'weekly' ? CAD_NAM_OBJ.locTipFun( draPicObj.anchorDow ?? 0 ) : '' } // What: Locked Day Tip String. Why: The pinned anchor weekday explains why it can't be turned off. How: This passes CAD_NAM_OBJ.locTipFun's text for a weekly cadence, otherwise an empty string.
+								locTipStr={ draPicObj.cadence === 'weekly' ? CAD_NAM_OBJ.locTipFun( draPicObj.anchorDow ?? 0 ) : '' } // What: Locked Tip String. Why: The pinned anchor weekday explains why it can't be turned off. How: This passes CAD_NAM_OBJ.locTipFun's text for a weekly cadence, otherwise an empty string.
 								sizValStr='sm'
 								value={ draPicObj.daysOfWeek || [ ...DAY_IND_ARR ] } // What: Chosen Days Value. Why: A picker with no saved daysOfWeek runs on every day. How: This passes daysOfWeek, or all seven weekday numbers when it's unset.
 
@@ -1542,7 +1542,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 						<SetLinCom
-							expPhrEle={ draPicObj.skipHolidays // What: Skip Holidays Check. Why: The explanation depends on the holiday setting. How: This picks one of the 2 phrases below based on skipHolidays.
+							expPhrEle={ draPicObj.skipHolidays // What: Explanation Phrase Element. Why: The explanation depends on the holiday setting. How: This picks one of the 2 phrases below based on skipHolidays.
 								? <><strong>will not run</strong> in the Daily Generator on holidays</> // What: Skip Holidays Phrase. Why: The picker sits out holidays. How: This renders a fixed explanation.
 								: <><strong>will run</strong> in the Daily Generator on holidays</>     // What: Run Holidays Phrase. Why: The picker runs on holidays like any other day. How: This renders a fixed explanation.
 							}
@@ -1583,7 +1583,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 				<SetLinCom
-					expPhrEle={ draPicObj.avoidDuplicates // What: Avoid Duplicates Check. Why: The explanation depends on the duplicates setting. How: This picks one of the 2 phrases below based on avoidDuplicates.
+					expPhrEle={ draPicObj.avoidDuplicates // What: Explanation Phrase Element. Why: The explanation depends on the duplicates setting. How: This picks one of the 2 phrases below based on avoidDuplicates.
 						? <><strong>won’t pick</strong> an item whose name is already on today’s todo list</>     // What: Avoid Duplicates Phrase. Why: The picker skips items already on today's list. How: This renders a fixed explanation.
 						: <><strong>may pick</strong> an item even if its name is already on today’s todo list</> // What: Allow Duplicates Phrase. Why: The picker may repeat an item already on today's list. How: This renders a fixed explanation.
 					}

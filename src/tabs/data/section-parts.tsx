@@ -85,7 +85,7 @@ function ChvDisCom ( { chvSvgBoo = false, claModObj, isaOpeBoo, sizSteStr = 'bas
 				className={ chvSvgBoo ? claModObj.chvDisSvg : undefined } // What: Chevron Icon Class. Why: Only some callers' icons take the chevron icon class. How: This sets chvDisSvg while chvSvgBoo is true.
 
 				icoNamStr='chvEle'
-				sizSteStr={ sizSteStr } // What: Size Step. Why: The caller picks how large the chevron is drawn. How: This passes the rhythm step, bas unless the caller names another.
+				sizSteStr={ sizSteStr } // What: Size Step String. Why: The caller picks how large the chevron is drawn. How: This passes the rhythm step, bas unless the caller names another.
 			/>{ /* What: Icon SVG Component. Why: The chevron span needs its own recognizable directional glyph. How: This renders the 'chvEle' icon at the caller's rhythm step. */ }
 
 
@@ -583,7 +583,7 @@ function RowHeaCom ( { ariDesStr, ariExpBoo, ariInvBoo, ariLabStr, chvNesBoo, ch
 
 						<ChvDisCom
 							claModObj={ claModObj }
-							isaOpeBoo={ true } // What: Is-A Open Boolean. Why: This chevron only renders on an open row, so it always points down. How: This passes true unconditionally.
+							isaOpeBoo={ true } // What: Is-An Open Boolean. Why: This chevron only renders on an open row, so it always points down. How: This passes true unconditionally.
 						/> // What: Chevron Disclosure Component. Why: The disclosure's own open state needs a visible directional indicator. How: This renders the rotating chevron span, always open.
 
 

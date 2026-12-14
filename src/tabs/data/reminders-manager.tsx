@@ -484,9 +484,9 @@ function OptMatCom ( { actStoObj, onCloConFun, remOptObj } : OmcProTyp ) : React
 									claModObj={ cssModObj }
 
 									ariActBoo={ swiEnaBoo }
-									ariLabStr={ `${ tasClaStr === 'once' ? 'One-time' : 'Recurring' }: ${ optDefObj.labStr }` } // What: Switch Label Pick. Why: Each switch's accessible name must say which class and setting it controls. How: This joins the class name with the row's own label.
+									ariLabStr={ `${ tasClaStr === 'once' ? 'One-time' : 'Recurring' }: ${ optDefObj.labStr }` } // What: ARIA Label String. Why: Each switch's accessible name must say which class and setting it controls. How: This joins the class name with the row's own label.
 
-									onTogSwiFun={ () => setDraOptObj( ( preOptObj ) => ( { // What: On Click Handler. Why: A toggle changes the draft, not the live settings. How: This flips this class/setting pair in draOptObj.
+									onTogSwiFun={ () => setDraOptObj( ( preOptObj ) => ( { // What: On Toggle Switch Function. Why: A toggle changes the draft, not the live settings. How: This flips this class/setting pair in draOptObj.
 
 
 										...preOptObj, // What: Previous Options Spread. Why: The other class's toggles must carry over unchanged. How: This spreads preOptObj first, so only this class is overridden.
@@ -611,7 +611,7 @@ function RowIcoCom ( { isaOncBoo } : RicProTyp ) : React.JSX.Element {
 
 
 			<IcoSvgCom
-				icoNamStr={ isaOncBoo ? 'pinEle' : 'calEle' } // What: Type Icon Pick. Why: A one-time reminder and a recurring one look different at a glance. How: This picks the pin while isaOncBoo and the calendar otherwise.
+				icoNamStr={ isaOncBoo ? 'pinEle' : 'calEle' } // What: Icon Name String. Why: A one-time reminder and a recurring one look different at a glance. How: This picks the pin while isaOncBoo and the calendar otherwise.
 				sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
 			/>{ /* What: Icon SVG Component. Why: The row's own icon needs to distinguish a one-time reminder from a recurring one at a glance. How: This renders the 'pinEle' icon while isaOncBoo and the 'calEle' icon otherwise, at the bas rhythm step. */ }
 
@@ -1092,7 +1092,7 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 													focInpRef={ focInpRef }
 													inpMaxNum={ 60 }
 													inpPlaStr='Take out the trash'
-													inpValStr={ draTasObj && draTasObj.id === curTasObj.id ? draTasObj.name : curTasObj.name } // What: Value. Why: The open row's name lives in its draft until the row is kept. How: This shows the draft's name when the draft belongs to this reminder, else the reminder's own.
+													inpValStr={ draTasObj && draTasObj.id === curTasObj.id ? draTasObj.name : curTasObj.name } // What: Input Value String. Why: The open row's name lives in its draft until the row is kept. How: This shows the draft's name when the draft belongs to this reminder, else the reminder's own.
 													isaEdiBoo={ carOpeBoo }
 													rowButRef={ trgMapObj.setFun( curTasObj.id ) }
 													rowNamStr={ curTasObj.name }
@@ -1103,9 +1103,9 @@ function RemManCom ( { actStoObj, staAppObj } : RmcProTyp ) : React.JSX.Element 
 													ariExpBoo={ carOpeBoo }
 													ariLabStr='Reminder name'
 
-													onChvCliFun={ () => { reqFocFun( trgMapObj.getFun( curTasObj.id ) ); keeCloFun( curTasObj.id ); } } // What: Collapse Click. Why: The chevron button is replaced by the closed row's button, so focus must move there instead of falling to the page. How: This asks for focus on that row button, then keeps and closes the row.
+													onChvCliFun={ () => { reqFocFun( trgMapObj.getFun( curTasObj.id ) ); keeCloFun( curTasObj.id ); } } // What: On Chevron Click Function. Why: The chevron button is replaced by the closed row's button, so focus must move there instead of falling to the page. How: This asks for focus on that row button, then keeps and closes the row.
 													onNamChaFun={ ( namValStr ) => patDraFun( { name : namValStr } ) }
-													onRowCliFun={ () => { // What: Row Open Click. Why: Opening this row closes whichever row was open, and closing keeps its edits. How: This keeps the open draft, then opens this row.
+													onRowCliFun={ () => { // What: On Row Click Function. Why: Opening this row closes whichever row was open, and closing keeps its edits. How: This keeps the open draft, then opens this row.
 
 
 														keeTasFun(); // What: Keep Task Call. Why: The row giving way keeps its edits. How: This calls keeTasFun, which does nothing when no row is open.

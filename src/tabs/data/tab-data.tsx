@@ -1384,7 +1384,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 						allCouNum={ visCouFun( allPicArr ) } // What: All Count Number. Why: The "All" pill needs its own live total. How: This counts every non-hidden picker through visCouFun.
 						allSelBoo={ filGroStr === 'all' }
-						entIteArr={ groEntFun( exiGroArr, filGroStr, allPicArr, setFilGroStr ) } // What: Group Entry Array. Why: One pill is needed per existing group. How: This builds one entry per exiGroArr group through the shared groEntFun, counting and selecting against this tab's own group filter.
+						entIteArr={ groEntFun( exiGroArr, filGroStr, allPicArr, setFilGroStr ) } // What: Entry Item Array. Why: One pill is needed per existing group. How: This builds one entry per exiGroArr group through the shared groEntFun, counting and selecting against this tab's own group filter.
 						isaDisBoo={ disGroBoo }
 						labTexStr='Group'
 						stiSelBoo // What: Still Selected Boolean. Why: This rail's chosen pill takes no hover look, per the user's decision of 2026-12-07. How: This passes the true flag, which marks the rail still.
@@ -1409,7 +1409,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 						allCouNum={ visCouFun( allPicArr ) } // What: All Count Number. Why: The "All" pill needs its own live total. How: This counts every non-hidden picker through visCouFun.
 						allSelBoo={ filTypStr === 'all' }
-						entIteArr={ [ // What: Type Entry Build. Why: "Conditionals"/"Reminders" sort in alphabetically alongside the real modes instead of being pinned, matching the Show row's own vocabulary. How: This builds one entry per mode plus (when applicable) "Conditionals" and "Reminders", then sorts them below.
+						entIteArr={ [ // What: Entry Item Array. Why: "Conditionals"/"Reminders" sort in alphabetically alongside the real modes instead of being pinned, matching the Show row's own vocabulary. How: This builds one entry per mode plus (when applicable) "Conditionals" and "Reminders", then sorts them below.
 
 
 							...modEntFun( exiModArr, filTypStr, allPicArr, setFilTypStr ), // What: Mode Entries Spread. Why: Every mode in use gets its own pill. How: This spreads the entries modEntFun builds from exiModArr.
@@ -1445,7 +1445,7 @@ function TabDatCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TdcPro
 
 						allCouNum={ allPicArr.length }
 						allSelBoo={ filConStr === 'all' }
-						entIteArr={ [ ...conIteArr ].sort( ( conOneObj, conTwoObj ) => conOneObj.name.localeCompare( conTwoObj.name ) ).map( ( conCurObj ) => ( { // What: Conditional Entry Map. Why: One pill is needed per existing conditional, alphabetical. How: This maps the sorted list to one entry each, keyed by its own ID.
+						entIteArr={ [ ...conIteArr ].sort( ( conOneObj, conTwoObj ) => conOneObj.name.localeCompare( conTwoObj.name ) ).map( ( conCurObj ) => ( { // What: Entry Item Array. Why: One pill is needed per existing conditional, alphabetical. How: This maps the sorted list to one entry each, keyed by its own ID.
 
 
 							couNum : conCouFun( conCurObj.id ),  // What: Count Number. Why: Every conditional pill needs its own live usage count. How: This calls conCouFun for conCurObj.id.

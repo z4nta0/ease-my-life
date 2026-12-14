@@ -439,7 +439,7 @@ function PicCarCom ( { actStoObj, buiOpeFun, canNewFun, cloIteFun, colMapObj, co
 
 
 			<CatHeaCom
-				butDisBoo={ isaDraBoo || detPicBoo } // What: Header Disabled Check. Why: A draft card always stays expanded, and some edit tour steps need this picker kept open. How: This disables the collapse toggle for a draft, and while detPicBoo guards those steps.
+				butDisBoo={ isaDraBoo || detPicBoo } // What: Button Disabled Boolean. Why: A draft card always stays expanded, and some edit tour steps need this picker kept open. How: This disables the collapse toggle for a draft, and while detPicBoo guards those steps.
 				couOneNum={ eliCouNum }
 				couTwoNum={ picIteArr.length }
 				secNamStr={ picCurObj.name }
@@ -447,7 +447,7 @@ function PicCarCom ( { actStoObj, buiOpeFun, canNewFun, cloIteFun, colMapObj, co
 
 				onCatButFun={ () => togSecFun( picCurObj.id ) }
 
-				onCatHeaFun={ ( cliEveObj ) => { // What: On Click Handler. Why: Clicking anywhere on the header outside a real button toggles the card. How: This toggles the section unless it's a draft, the tour is guarding the header, or the click landed on a button.
+				onCatHeaFun={ ( cliEveObj ) => { // What: On Category Header Function. Why: Clicking anywhere on the header outside a real button toggles the card. How: This toggles the section unless it's a draft, the tour is guarding the header, or the click landed on a button.
 
 
 					const notButBoo = !( cliEveObj.target as Element ).closest( 'button' ); // What: Not Button Boolean. Why: A click on a real button inside the header has its own action. How: This checks the click target isn't inside a button. // What: Type Assertion Note. Why: An event's target is typed as any EventTarget. How: It's read as an element, since a click always lands on one.
@@ -526,7 +526,7 @@ function PicCarCom ( { actStoObj, buiOpeFun, canNewFun, cloIteFun, colMapObj, co
 						<IcoSvgCom
 							className={ cssModObj.vacTogSvg }
 
-							icoNamStr={ allVacBoo ? 'mooEle' : 'spaEle' } // What: Vacation Icon Name. Why: The glyph reflects the bulk toggle's state. How: This picks the moon while allVacBoo is true and the sparkle otherwise.
+							icoNamStr={ allVacBoo ? 'mooEle' : 'spaEle' } // What: Icon Name String. Why: The glyph reflects the bulk toggle's state. How: This picks the moon while allVacBoo is true and the sparkle otherwise.
 							sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
 						/>{ /* What: Icon SVG Component. Why: The bulk active/inactive toggle needs a recognizable glyph reflecting its own current state. How: This renders 'moon' while allVacBoo, 'sparkle' otherwise. */ }
 
@@ -706,7 +706,7 @@ function PicCarCom ( { actStoObj, buiOpeFun, canNewFun, cloIteFun, colMapObj, co
 											focInpRef={ focInpRef }
 											inpMaxNum={ 60 }
 											inpPlaStr='Vacuum'
-											inpValStr={ draIteObj && draIteObj.id === iteCurObj.id ? draIteObj.name : iteCurObj.name } // What: Value. Why: The open row's name lives in its draft until the row is kept. How: This shows the draft's name when the draft belongs to this item, else the item's own.
+											inpValStr={ draIteObj && draIteObj.id === iteCurObj.id ? draIteObj.name : iteCurObj.name } // What: Input Value String. Why: The open row's name lives in its draft until the row is kept. How: This shows the draft's name when the draft belongs to this item, else the item's own.
 											isaEdiBoo={ iteOpeBoo }
 											rowButRef={ trgMapObj.setFun( iteCurObj.id ) }
 											rowNamStr={ iteCurObj.name }
@@ -716,9 +716,9 @@ function PicCarCom ( { actStoObj, buiOpeFun, canNewFun, cloIteFun, colMapObj, co
 											ariExpBoo={ iteOpeBoo }
 											ariLabStr='Item name'
 
-											onChvCliFun={ () => { reqFocFun( trgMapObj.getFun( iteCurObj.id ) ); keeCloFun( iteCurObj.id ); } } // What: Collapse Click. Why: The chevron button is replaced by the closed row's button, so focus must move there instead of falling to the page. How: This asks for focus on that row button, then keeps and closes the row.
+											onChvCliFun={ () => { reqFocFun( trgMapObj.getFun( iteCurObj.id ) ); keeCloFun( iteCurObj.id ); } } // What: On Chevron Click Function. Why: The chevron button is replaced by the closed row's button, so focus must move there instead of falling to the page. How: This asks for focus on that row button, then keeps and closes the row.
 											onNamChaFun={ ( namValStr ) => patDraFun( { name : namValStr } ) }
-											onRowCliFun={ () => { // What: On Click Handler. Why: Opening this row closes whichever row was open, and closing keeps its edits. How: This keeps the open draft, then opens this row.
+											onRowCliFun={ () => { // What: On Row Click Function. Why: Opening this row closes whichever row was open, and closing keeps its edits. How: This keeps the open draft, then opens this row.
 
 
 												keeIteFun(); // What: Keep Item Call. Why: The row giving way keeps its edits. How: This calls keeIteFun, which does nothing when no row is open.
@@ -781,7 +781,7 @@ function PicCarCom ( { actStoObj, buiOpeFun, canNewFun, cloIteFun, colMapObj, co
 
 													} }
 													onPatIteFun={ patDraFun }
-													onSavEdiFun={ () => { // What: Item Save Handler. Why: "Save" keeps the row's edits and tells screen reader users the result, which the collapse chevron's own keep does not. How: This calls keeCloFun, then announces a fixed confirmation.
+													onSavEdiFun={ () => { // What: On Save Edit Function. Why: "Save" keeps the row's edits and tells screen reader users the result, which the collapse chevron's own keep does not. How: This calls keeCloFun, then announces a fixed confirmation.
 
 
 														keeCloFun( iteCurObj.id ); // What: Keep Close Call. Why: "Save" keeps and closes the row the same way the chevron does. How: This calls keeCloFun with the row's ID.
