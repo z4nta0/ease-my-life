@@ -1086,14 +1086,6 @@
 
 }
 
-.pooSenSvg { /* What: Pool Send SVG. Why: A press on the icon should land on its button. How: This lets pointer events pass through the icon to the button. */
-
-
-	pointer-events : none;
-
-
-}
-
 .senCheSvg { /* What: Sent Check SVG. Why: The check pops in when the send lands. How: This plays the pop on the icon. */
 
 
@@ -1143,6 +1135,14 @@
 
 
 	}
+
+
+}
+
+.pooSenSvg { /* What: Pool Send SVG. Why: A press on the icon should land on its button. How: This lets pointer events pass through the icon to the button. */
+
+
+	pointer-events : none;
 
 
 }
