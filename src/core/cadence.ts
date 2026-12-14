@@ -317,10 +317,10 @@ function enfWeeFun ( picCadObj : CadFieTyp | null | undefined ) : number[] {
 
 
 
-// #region tdmResFun
+// #region tarDayFun
 
 /**
- * tdmResFun = Target-Day-Month Resolve Function
+ * tarDayFun = Target Day Function
  *
  * @summary
  * Resolves a day-of-month for either a monthly (anchorDom) or yearly
@@ -350,14 +350,14 @@ function enfWeeFun ( picCadObj : CadFieTyp | null | undefined ) : number[] {
  *
  * @example
  * ```ts
- * tdmResFun(picCadObj, yeaValNum, monOneNum, domFieStr) // => day number
+ * tarDayFun(picCadObj, yeaValNum, monOneNum, domFieStr) // => day number
  * ```
  *
 */
 
-function tdmResFun ( picCadObj : CadFieTyp, yeaValNum : number, monOneNum : number, domFieStr : 'anchorDay' | 'anchorDom' ) : number { return picCadObj.dateMode === 'nthWeekday' ? nwmDayFun( yeaValNum, monOneNum, picCadObj.nthOrdinal ?? 1, picCadObj.nthWeekday ?? 0 ) : Math.min( picCadObj[ domFieStr ] ?? 1, dimCouFun( yeaValNum, monOneNum ) ); } // What: Target-Day-Month Resolve Body. Why: perStaFun needs this exact same dateMode branch for both monthly and yearly cadences. How: This resolves via nwmDayFun in nth-weekday mode, or picCadObj's own plain field (clamped to the real month length) otherwise.
+function tarDayFun ( picCadObj : CadFieTyp, yeaValNum : number, monOneNum : number, domFieStr : 'anchorDay' | 'anchorDom' ) : number { return picCadObj.dateMode === 'nthWeekday' ? nwmDayFun( yeaValNum, monOneNum, picCadObj.nthOrdinal ?? 1, picCadObj.nthWeekday ?? 0 ) : Math.min( picCadObj[ domFieStr ] ?? 1, dimCouFun( yeaValNum, monOneNum ) ); } // What: Target Day Function. Why: perStaFun needs this exact same dateMode branch for both monthly and yearly cadences. How: This resolves via nwmDayFun in nth-weekday mode, or picCadObj's own plain field (clamped to the real month length) otherwise.
 
-// #endregion tdmResFun
+// #endregion tarDayFun
 
 
 
@@ -422,7 +422,7 @@ function perStaFun ( picCadObj : CadFieTyp, cheDatObj : Date = new Date() ) : Da
 	if ( curCadStr === 'monthly' ) { // What: Monthly Case Check. Why: A monthly period's own start depends on whether midDatObj has already reached this month's anchor day or still belongs to the previous month's, a multi-step resolution unlike daily's direct return. How: This branches into the current-month guard and previous-month fallback below whenever curCadStr is 'monthly'.
 
 
-		const curTarNum = tdmResFun( picCadObj, midDatObj.getFullYear(), midDatObj.getMonth() + 1, 'anchorDom' ); // What: Current Target Number. Why: This month's own anchor day-of-month must be known before deciding whether midDatObj has already passed it. How: This calls tdmResFun for midDatObj's own year and month.
+		const curTarNum = tarDayFun( picCadObj, midDatObj.getFullYear(), midDatObj.getMonth() + 1, 'anchorDom' ); // What: Current Target Number. Why: This month's own anchor day-of-month must be known before deciding whether midDatObj has already passed it. How: This calls tarDayFun for midDatObj's own year and month.
 
 
 		if ( midDatObj.getDate() >= curTarNum ) return new Date( midDatObj.getFullYear(), midDatObj.getMonth(), curTarNum ); // What: Current Month Guard. Why: Once midDatObj has reached (or passed) this month's own anchor day, that day itself is the period start. How: This returns that anchor date directly when midDatObj's own date is already at or past curTarNum.
@@ -430,7 +430,7 @@ function perStaFun ( picCadObj : CadFieTyp, cheDatObj : Date = new Date() ) : Da
 
 
 		const preMonObj = new Date( midDatObj.getFullYear(), midDatObj.getMonth() - 1, 1 );                       // What: Previous Month Object. Why: Before this month's own anchor day, the period actually started back in the previous month. How: This builds a Date for the 1st of the month before midDatObj's own.
-		const preTarNum = tdmResFun( picCadObj, preMonObj.getFullYear(), preMonObj.getMonth() + 1, 'anchorDom' ); // What: Previous Target Number. Why: The previous month's own anchor day is what the period actually started on. How: This calls tdmResFun for preMonObj's own year and month.
+		const preTarNum = tarDayFun( picCadObj, preMonObj.getFullYear(), preMonObj.getMonth() + 1, 'anchorDom' ); // What: Previous Target Number. Why: The previous month's own anchor day is what the period actually started on. How: This calls tarDayFun for preMonObj's own year and month.
 
 
 
@@ -445,7 +445,7 @@ function perStaFun ( picCadObj : CadFieTyp, cheDatObj : Date = new Date() ) : Da
 
 
 		const monIndNum = ( picCadObj.anchorMonth ?? 1 ) - 1;                                          // What: Month Index Number. Why: Every calculation below needs the anchor month as a 0-indexed JS Date month. How: This subtracts 1 from picCadObj's own anchorMonth, defaulted to January.
-		const curTarNum = tdmResFun( picCadObj, midDatObj.getFullYear(), monIndNum + 1, 'anchorDay' ); // What: Current Target Number. Why: This year's own anchor day within anchorMonth must be known before deciding whether midDatObj has already passed it. How: This calls tdmResFun for midDatObj's own year and monIndNum.
+		const curTarNum = tarDayFun( picCadObj, midDatObj.getFullYear(), monIndNum + 1, 'anchorDay' ); // What: Current Target Number. Why: This year's own anchor day within anchorMonth must be known before deciding whether midDatObj has already passed it. How: This calls tarDayFun for midDatObj's own year and monIndNum.
 		const curAncObj = new Date( midDatObj.getFullYear(), monIndNum, curTarNum );                   // What: Current Anchor Object. Why: The guard below needs a real Date to compare midDatObj against, not just a day number. How: This builds that Date from midDatObj's own year, monIndNum, and curTarNum.
 
 
@@ -454,7 +454,7 @@ function perStaFun ( picCadObj : CadFieTyp, cheDatObj : Date = new Date() ) : Da
 
 
 		const preYeaNum = midDatObj.getFullYear() - 1;                                   // What: Previous Year Number. Why: Before this year's own anchor date, the period actually started back in the previous year. How: This subtracts 1 from midDatObj's own year.
-		const preTarNum = tdmResFun( picCadObj, preYeaNum, monIndNum + 1, 'anchorDay' ); // What: Previous Target Number. Why: The previous year's own anchor day is what the period actually started on. How: This calls tdmResFun for preYeaNum and monIndNum.
+		const preTarNum = tarDayFun( picCadObj, preYeaNum, monIndNum + 1, 'anchorDay' ); // What: Previous Target Number. Why: The previous year's own anchor day is what the period actually started on. How: This calls tarDayFun for preYeaNum and monIndNum.
 
 
 
