@@ -963,6 +963,59 @@ function defOptFun () : RemOptTyp {
 
 
 
+// #region excCauFun
+
+/**
+ * excCauFun = Exclusion Cause Function
+ *
+ * @summary
+ * The weekend and holiday exclusions that hide a task on a day, in that
+ * order: 'weekends' when its class opted out of weekends and the day is
+ * one, and 'holidays' when it opted out of holidays and the day is one. An
+ * empty list means neither exclusion applies. The caller looks the day up
+ * itself and passes the flags, so a lookup only runs where it's needed.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param optNorObj - Options Normalized Object: The weekend and holiday
+ *                    switches of the class governing the task.
+ * @param isaWkdBoo - Is-A Weekend Boolean: Whether the day falls on a weekend.
+ * @param isaHolBoo - Is-A Holiday Boolean: Whether the day is an active
+ *                    holiday.
+ *
+ * @returns The exclusion causes that apply, 'weekends' before 'holidays'.
+ *
+ * @example
+ * ```ts
+ * excCauFun(optNorObj, isaWkdBoo, isaHolBoo) // => ['weekends']
+ * ```
+ *
+*/
+
+function excCauFun ( optNorObj : RemClaTyp, isaWkdBoo : boolean, isaHolBoo : boolean ) : VisCauTyp[] {
+
+
+	const excCauArr : VisCauTyp[] = []; // What: Exclusion Cause Array. Why: The caller needs every exclusion that applies, in a fixed order. How: This starts empty and is pushed to below, one entry per applicable cause.
+
+
+
+	if ( optNorObj.excludeWeekends && isaWkdBoo ) excCauArr.push( 'weekends' ); // What: Weekends Cause Push. Why: This class has opted out of showing on a weekend, and the day is one. How: This pushes 'weekends' when both conditions hold.
+
+
+
+	if ( optNorObj.excludeHolidays && isaHolBoo ) excCauArr.push( 'holidays' ); // What: Holidays Cause Push. Why: This class has opted out of showing on a holiday, and the day is one. How: This pushes 'holidays' when both conditions hold.
+
+
+
+	return excCauArr; // What: Exclusion Cause Return. Why: The caller reads which exclusions apply, or whether any does. How: This returns excCauArr as built above.
+
+
+}
+
+// #endregion excCauFun
+
+
+
 // #region norOptFun
 
 /**
@@ -1053,59 +1106,6 @@ function optForFun ( tasRcdObj : TasRcdTyp, remOptObj : RemOptTyp | null | undef
 }
 
 // #endregion optForFun
-
-
-
-// #region excCauFun
-
-/**
- * excCauFun = Exclusion Cause Function
- *
- * @summary
- * The weekend and holiday exclusions that hide a task on a day, in that
- * order: 'weekends' when its class opted out of weekends and the day is
- * one, and 'holidays' when it opted out of holidays and the day is one. An
- * empty list means neither exclusion applies. The caller looks the day up
- * itself and passes the flags, so a lookup only runs where it's needed.
- *
- * @author z4nta0 <https://github.com/z4nta0>
- *
- * @param optNorObj - Options Normalized Object: The weekend and holiday
- *                    switches of the class governing the task.
- * @param isaWkdBoo - Is-A Weekend Boolean: Whether the day falls on a weekend.
- * @param isaHolBoo - Is-A Holiday Boolean: Whether the day is an active
- *                    holiday.
- *
- * @returns The exclusion causes that apply, 'weekends' before 'holidays'.
- *
- * @example
- * ```ts
- * excCauFun(optNorObj, isaWkdBoo, isaHolBoo) // => ['weekends']
- * ```
- *
-*/
-
-function excCauFun ( optNorObj : RemClaTyp, isaWkdBoo : boolean, isaHolBoo : boolean ) : VisCauTyp[] {
-
-
-	const excCauArr : VisCauTyp[] = []; // What: Exclusion Cause Array. Why: The caller needs every exclusion that applies, in a fixed order. How: This starts empty and is pushed to below, one entry per applicable cause.
-
-
-
-	if ( optNorObj.excludeWeekends && isaWkdBoo ) excCauArr.push( 'weekends' ); // What: Weekends Cause Push. Why: This class has opted out of showing on a weekend, and the day is one. How: This pushes 'weekends' when both conditions hold.
-
-
-
-	if ( optNorObj.excludeHolidays && isaHolBoo ) excCauArr.push( 'holidays' ); // What: Holidays Cause Push. Why: This class has opted out of showing on a holiday, and the day is one. How: This pushes 'holidays' when both conditions hold.
-
-
-
-	return excCauArr; // What: Exclusion Cause Return. Why: The caller reads which exclusions apply, or whether any does. How: This returns excCauArr as built above.
-
-
-}
-
-// #endregion excCauFun
 
 
 
