@@ -162,7 +162,7 @@ function forRunFun ( runTimStr : string ) : string {
 
 // #region Components
 
-type SacProTyp = { hedStr : string }; // What: Section-Header-Component Props Type. Why: Each section's header names the section it opens. How: This types SecHeaCom's props.
+type SacProTyp = { heaTexStr : string }; // What: Section-Header-Component Props Type. Why: Each section's header names the section it opens. How: This types SecHeaCom's props.
 
 // #region SecHeaCom
 
@@ -175,18 +175,18 @@ type SacProTyp = { hedStr : string }; // What: Section-Header-Component Props Ty
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param props.hedStr - Heading String: The section's own name.
+ * @param props.heaTexStr - Heading Text String: The section's own name.
  *
  * @returns The section header div holding its kicker span.
  *
  * @example
  * ```tsx
- * SecHeaCom({ hedStr }) // => <SecHeaCom />
+ * SecHeaCom({ heaTexStr }) // => <SecHeaCom />
  * ```
  *
 */
 
-function SecHeaCom ( { hedStr } : SacProTyp ) : React.JSX.Element {
+function SecHeaCom ( { heaTexStr } : SacProTyp ) : React.JSX.Element {
 
 
 	return (
@@ -195,7 +195,7 @@ function SecHeaCom ( { hedStr } : SacProTyp ) : React.JSX.Element {
 		<div className={ cssModObj.secHeaDiv }>{ /* What: Section Header Div Element. Why: Every section names itself with this same small heading style. How: This wraps the section's own kicker span below. */ }
 
 
-			<span className={ cssModObj.secKicSpa }>{ hedStr }</span>{ /* What: Section Kicker Span Element. Why: The section's own name uses the shared small kicker style. How: This renders hedStr. */ }
+			<span className={ cssModObj.secKicSpa }>{ heaTexStr }</span>{ /* What: Section Kicker Span Element. Why: The section's own name uses the shared small kicker style. How: This renders heaTexStr. */ }
 
 
 		</div>
@@ -341,7 +341,7 @@ function LegRowCom ( { butRefFun, className, 'data-element-name-hook' : hooNamSt
 
 
 
-type SkcProTyp = { className : string, 'data-element-name-hook' : string, groNamStr : string, hedStr : string, intStr : string, motNotEle : React.ReactNode, onChange : ( optValStr : string ) => void, onPreStyFun : ( optValStr : string ) => void, preEle : React.JSX.Element, radOptArr : { hinStr : string, labStr : string, valStr : string }[], value : string }; // What: Style-Picker-Component Props Type. Why: The celebration and picker-animation subsections differ only in their copy, options, saved value, and preview. How: This types StyPicCom's props.
+type SkcProTyp = { className : string, 'data-element-name-hook' : string, groNamStr : string, heaTexStr : string, intStr : string, motNotEle : React.ReactNode, onChange : ( optValStr : string ) => void, onPreStyFun : ( optValStr : string ) => void, preEle : React.JSX.Element, radOptArr : { hinStr : string, labStr : string, valStr : string }[], value : string }; // What: Style-Picker-Component Props Type. Why: The celebration and picker-animation subsections differ only in their copy, options, saved value, and preview. How: This types StyPicCom's props.
 
 // #region StyPicCom
 
@@ -364,8 +364,9 @@ type SkcProTyp = { className : string, 'data-element-name-hook' : string, groNam
  *                                       forwarded onto it.
  * @param props.groNamStr              - Group Name String: The radio group's
  *                                       own name.
- * @param props.hedStr                 - Heading String: The subsection's
- *                                       heading, also the radio group's label.
+ * @param props.heaTexStr              - Heading Text String: The
+ *                                       subsection's heading, also the radio
+ *                                       group's label.
  * @param props.intStr                 - Intro String: The short line under
  *                                       the heading.
  * @param props.motNotEle              - Motion Note Element: The
@@ -384,12 +385,12 @@ type SkcProTyp = { className : string, 'data-element-name-hook' : string, groNam
  *
  * @example
  * ```tsx
- * StyPicCom({ className, groNamStr, hedStr, ... }) // => <StyPicCom />
+ * StyPicCom({ className, groNamStr, heaTexStr, ... }) // => <StyPicCom />
  * ```
  *
 */
 
-function StyPicCom ( { className, 'data-element-name-hook' : hooNamStr, groNamStr, hedStr, intStr, motNotEle, onChange, onPreStyFun, preEle, radOptArr, value } : SkcProTyp ) : React.JSX.Element {
+function StyPicCom ( { className, 'data-element-name-hook' : hooNamStr, groNamStr, heaTexStr, intStr, motNotEle, onChange, onPreStyFun, preEle, radOptArr, value } : SkcProTyp ) : React.JSX.Element {
 
 
 	return (
@@ -402,7 +403,7 @@ function StyPicCom ( { className, 'data-element-name-hook' : hooNamStr, groNamSt
 		>{ /* What: Style Picker Div Element. Why: Each animation style picker needs its own labeled subsection. How: This wraps its own heading, intro copy, reduced-motion note, and the style picker plus preview card. Its data-element-name-hook is read by the tours, help mode, and the test suites. */ }
 
 
-			<div className={ cssModObj.subHeaDiv }>{ hedStr }</div>{ /* What: Subsection Header Div Element. Why: This subsection names itself with the shared subsection heading style. How: This renders hedStr. */ }
+			<div className={ cssModObj.subHeaDiv }>{ heaTexStr }</div>{ /* What: Subsection Header Div Element. Why: This subsection names itself with the shared subsection heading style. How: This renders heaTexStr. */ }
 
 			<p className={ cssModObj.secSubPar }>{ intStr }</p>{ /* What: Section Sub Paragraph Element. Why: This subsection needs its own short intro line beneath its heading. How: This renders intStr. */ }
 
@@ -418,7 +419,7 @@ function StyPicCom ( { className, 'data-element-name-hook' : hooNamStr, groNamSt
 
 
 				<StyRadCom
-					groLabStr={ hedStr }
+					groLabStr={ heaTexStr }
 					groNamStr={ groNamStr }
 					onChange={ onChange }
 					onPreStyFun={ onPreStyFun }
@@ -1220,7 +1221,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 					>{ /* What: Settings Appearance Section Element. Why: This is the Appearance section's own root, registering itself for scroll-spy/jump-to. How: This wraps the section header, the intro copy, the system-preference row, the Theme cards, the 2 style pickers, and the tab-placement control. Its data-element-name-hook is read by the tours and help mode. */ }
 
 
-						<SecHeaCom hedStr='Appearance' />{ /* What: Section Header Component. Why: Every section names itself with this same small heading style. How: This is passed the section's own name, "Appearance". */ }
+						<SecHeaCom heaTexStr='Appearance' />{ /* What: Section Header Component. Why: Every section names itself with this same small heading style. How: This is passed the section's own name, "Appearance". */ }
 
 
 
@@ -1308,7 +1309,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 							data-element-name-hook='celStyDiv'
 
 							groNamStr='completionStyle'
-							hedStr='Completion celebration'
+							heaTexStr='Completion celebration'
 							intStr='Pick which animation will play when all tasks are marked as completed inside of the Today page.'
 							motNotEle={ motNotFun( 'celebrations' ) } // What: Reduced Motion Note. Why: A user who prefers reduced motion needs to know this animation won't play on its own, only on demand here. How: This is motNotFun's own note naming "celebrations", or null while redMotBoo is false.
 							preEle={ ( // What: Celebration Preview Element. Why: The user should be able to watch each celebration style before committing to it. How: This is the preview that plays celStyStr, replaying every time celTokNum bumps.
@@ -1344,7 +1345,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 							data-element-name-hook='picAniDiv'
 
 							groNamStr='pickAnim'
-							hedStr='Picker animation'
+							heaTexStr='Picker animation'
 							intStr='Pick which animation will play when the “Pick One” button is clicked inside of the Pickers page.'
 							motNotEle={ motNotFun( 'this animation' ) } // What: Reduced Motion Note. Why: A user who prefers reduced motion needs to know this animation won't play on its own, only on demand here. How: This is motNotFun's own note naming "this animation", or null while redMotBoo is false.
 							preEle={ ( // What: Picker Animation Preview Element. Why: The user should be able to watch each picker-animation style before committing to it. How: This is the preview that plays picPreStr while a preview is active, otherwise the selected pickAnim, replaying every time picTokNum bumps.
@@ -1481,7 +1482,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 					>{ /* What: Settings Daily Section Element. Why: This is the Daily Generator section's own root, registering itself for scroll-spy/jump-to. How: This wraps the section header, the intro copy, and the generator's own settings CarSurCom. Its data-element-name-hook is read by the tours and help mode. */ }
 
 
-						<SecHeaCom hedStr='Daily Generator' />{ /* What: Section Header Component. Why: Every section names itself with this same small heading style. How: This is passed the section's own name, "Daily Generator". */ }
+						<SecHeaCom heaTexStr='Daily Generator' />{ /* What: Section Header Component. Why: Every section names itself with this same small heading style. How: This is passed the section's own name, "Daily Generator". */ }
 
 
 
@@ -1694,7 +1695,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 					>{ /* What: Settings Holidays Section Element. Why: This is the Holidays section's own root, registering itself for scroll-spy/jump-to. How: This wraps the section header, the intro copy, and HolEdiCom's own CarSurCom. Its data-element-name-hook is read by the tours. */ }
 
 
-						<SecHeaCom hedStr='Holidays' />{ /* What: Section Header Component. Why: Every section names itself with this same small heading style. How: This is passed the section's own name, "Holidays". */ }
+						<SecHeaCom heaTexStr='Holidays' />{ /* What: Section Header Component. Why: Every section names itself with this same small heading style. How: This is passed the section's own name, "Holidays". */ }
 
 
 
@@ -1727,7 +1728,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 					>{ /* What: Settings Data Section Element. Why: This is the Data control section's own root, registering itself for scroll-spy/jump-to. How: This wraps the section header, the intro copy, and DatConCom. Its data-element-name-hook is read by the tours. */ }
 
 
-						<SecHeaCom hedStr='Data control' />{ /* What: Section Header Component. Why: Every section names itself with this same small heading style. How: This is passed the section's own name, "Data control". */ }
+						<SecHeaCom heaTexStr='Data control' />{ /* What: Section Header Component. Why: Every section names itself with this same small heading style. How: This is passed the section's own name, "Data control". */ }
 
 
 
@@ -1758,7 +1759,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 					>{ /* What: Settings Account Section Element. Why: This is the Account section's own root, registering itself for scroll-spy/jump-to. How: This wraps the section's heading and AccSecCom. Its data-element-name-hook is read by the tours, help mode, and the test suites. */ }
 
 
-						<SecHeaCom hedStr='Account' />{ /* What: Section Header Component. Why: Every section names itself with this same small heading style. How: This is passed the section's own name, "Account". */ }
+						<SecHeaCom heaTexStr='Account' />{ /* What: Section Header Component. Why: Every section names itself with this same small heading style. How: This is passed the section's own name, "Account". */ }
 
 
 
@@ -1778,7 +1779,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 					>{ /* What: Settings About Section Element. Why: This is the About section's own root, registering itself for scroll-spy/jump-to. How: This wraps the section header and the intro copy, plus 4 cards: the app identity, the "Buy Me a Coffee" row, the replay-tour row, and ConSupCom. Its data-element-name-hook is read by the tours. */ }
 
 
-						<SecHeaCom hedStr='About' />{ /* What: Section Header Component. Why: Every section names itself with this same small heading style. How: This is passed the section's own name, "About". */ }
+						<SecHeaCom heaTexStr='About' />{ /* What: Section Header Component. Why: Every section names itself with this same small heading style. How: This is passed the section's own name, "About". */ }
 
 
 
@@ -1931,7 +1932,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 					>{ /* What: Settings Legal Section Element. Why: This is the Legal section's own root, registering itself for scroll-spy/jump-to. How: This wraps the section header, the intro copy, and the Privacy Policy/Terms of Service rows. Its data-element-name-hook is read by the tours. */ }
 
 
-						<SecHeaCom hedStr='Legal' />{ /* What: Section Header Component. Why: Every section names itself with this same small heading style. How: This is passed the section's own name, "Legal". */ }
+						<SecHeaCom heaTexStr='Legal' />{ /* What: Section Header Component. Why: Every section names itself with this same small heading style. How: This is passed the section's own name, "Legal". */ }
 
 
 
