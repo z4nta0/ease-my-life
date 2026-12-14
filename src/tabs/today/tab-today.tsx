@@ -150,9 +150,12 @@ const feaDonFun = ( feaStaObj : StaAppTyp[ 'onboarding' ][ 'appFeatures' ] ) : n
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param claEle - Class Element: The element that plays the animation.
- * @param claStr - Class String: The animation trigger class to replay.
- * @param durNum - Duration Number: How many milliseconds the class stays on.
+ * @param aniTarEle - Animation Target Element: The element that plays the
+ *                    animation.
+ * @param aniClaStr - Animation Class String: The animation trigger class to
+ *                    replay.
+ * @param claDurNum - Class Duration Number: How many milliseconds the class
+ *                    stays on.
  *
  * @returns The timeout that removes the class.
  *
@@ -163,18 +166,18 @@ const feaDonFun = ( feaStaObj : StaAppTyp[ 'onboarding' ][ 'appFeatures' ] ) : n
  *
 */
 
-const plaClaFun = ( claEle : HTMLElement, claStr : string, durNum : number ) : ReturnType< typeof setTimeout > => { // What: Play Class Function. Why: The ring pulse and the streak bump replay their animation classes the same way. How: This removes the class, forces a reflow, adds the class, and returns the timeout that removes it again.
+const plaClaFun = ( aniTarEle : HTMLElement, aniClaStr : string, claDurNum : number ) : ReturnType< typeof setTimeout > => { // What: Play Class Function. Why: The ring pulse and the streak bump replay their animation classes the same way. How: This removes the class, forces a reflow, adds the class, and returns the timeout that removes it again.
 
 
-	claEle.classList.remove( claStr ); // What: Stale Class Clear. Why: A CSS animation class must be removed before being re-added, or the browser won't replay it. How: This removes the class unconditionally before the reflow forcing line below.
+	aniTarEle.classList.remove( aniClaStr ); // What: Stale Class Clear. Why: A CSS animation class must be removed before being re-added, or the browser won't replay it. How: This removes the class unconditionally before the reflow forcing line below.
 
-	void claEle.offsetWidth; // What: Reflow Force. Why: Removing then immediately re-adding the same class needs a forced reflow in between, or the browser coalesces the two and never replays the animation. How: Reading offsetWidth forces a synchronous layout pass.
+	void aniTarEle.offsetWidth; // What: Reflow Force. Why: Removing then immediately re-adding the same class needs a forced reflow in between, or the browser coalesces the two and never replays the animation. How: Reading offsetWidth forces a synchronous layout pass.
 
-	claEle.classList.add( claStr ); // What: Class Add. Why: This is the actual CSS trigger for the animation. How: This adds the class to claEle.
+	aniTarEle.classList.add( aniClaStr ); // What: Class Add. Why: This is the actual CSS trigger for the animation. How: This adds the class to aniTarEle.
 
 
 
-	return setTimeout( () => claEle.classList.remove( claStr ), durNum ); // What: Class End Timeout. Why: The class must clear itself once its own animation finishes. How: This removes the class after durNum milliseconds and returns the timeout.
+	return setTimeout( () => aniTarEle.classList.remove( aniClaStr ), claDurNum ); // What: Class End Timeout. Why: The class must clear itself once its own animation finishes. How: This removes the class after claDurNum milliseconds and returns the timeout.
 
 
 };
@@ -271,7 +274,7 @@ const stiHeiFun = ( tabCurEle : Element | null | undefined ) : number => tabCurE
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param tarEle    - Target Element: The element to bring into view.
+ * @param tarScrEle - Target Scroll Element: The element to bring into view.
  * @param tabCurEle - Tab Current Element: The Today tab's own element, which
  *                    carries the sticky offset.
  *
@@ -279,12 +282,12 @@ const stiHeiFun = ( tabCurEle : Element | null | undefined ) : number => tabCurE
  *
  * @example
  * ```ts
- * tarOffFun(tarEle, tabCurEle) // => 420
+ * tarOffFun(tarScrEle, tabCurEle) // => 420
  * ```
  *
 */
 
-const tarOffFun = ( tarEle : HTMLElement, tabCurEle : Element ) : number => tarEle.offsetTop - stiHeiFun( tabCurEle ) - rhyPixFun( 'bas' ); // What: Target Offset Function. Why: Both scrolls must land their target at the same distance beneath the sticky offset. How: This subtracts the sticky height and the base step from the element's own offsetTop. // Vertical Rhythm Base ~= 14.572px
+const tarOffFun = ( tarScrEle : HTMLElement, tabCurEle : Element ) : number => tarScrEle.offsetTop - stiHeiFun( tabCurEle ) - rhyPixFun( 'bas' ); // What: Target Offset Function. Why: Both scrolls must land their target at the same distance beneath the sticky offset. How: This subtracts the sticky height and the base step from the element's own offsetTop. // Vertical Rhythm Base ~= 14.572px
 
 // #endregion tarOffFun
 
@@ -324,7 +327,7 @@ const touDonFun = ( staAppObj : StaAppTyp ) : number => ONB_EPT_ARR.filter( ( cu
 
 // #region Components
 
-type OccProTyp = { children? : React.ReactNode, className : string, icoNamStr : string, neeActBoo? : boolean, ref? : React.Ref< HTMLDivElement >, texStr : string, titStr : string }; // What: Onboarding-Card-Component Props Type. Why: The Generate, no-pickers, and nothing-today cards share one icon tile, heading, and explanation, and differ in classes, copy, and what follows. How: This types OnbCarCom's props, with the needed-state flag, the ref, and the trailing content optional.
+type OccProTyp = { carTitStr : string, children? : React.ReactNode, className : string, expTexStr : string, icoNamStr : string, neeActBoo? : boolean, ref? : React.Ref< HTMLDivElement > }; // What: Onboarding-Card-Component Props Type. Why: The Generate, no-pickers, and nothing-today cards share one icon tile, heading, and explanation, and differ in classes, copy, and what follows. How: This types OnbCarCom's props, with the needed-state flag, the ref, and the trailing content optional.
 
 // #region OnbCarCom
 
@@ -340,10 +343,13 @@ type OccProTyp = { children? : React.ReactNode, className : string, icoNamStr : 
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
+ * @param props.carTitStr   - Card Title String: The card's bold heading.
  * @param props.children    - Children: The content after the explanation,
  *                            omitted for none.
  * @param props.className   - Class Name: The card's whole class list, its
  *                            base class and any modifiers.
+ * @param props.expTexStr   - Explanation Text String: The explanation
+ *                            paragraph.
  * @param props.icoNamStr   - Icon Name String: Which glyph the icon tile
  *                            draws.
  * @param props.neeActBoo   - Needed Active Boolean: Whether the card's
@@ -351,19 +357,17 @@ type OccProTyp = { children? : React.ReactNode, className : string, icoNamStr : 
  *                            that has no such state.
  * @param props.ref         - Reference: The card element's ref, omitted for
  *                            none.
- * @param props.texStr      - Text String: The explanation paragraph.
- * @param props.titStr      - Title String: The card's bold heading.
  *
  * @returns The onboarding card.
  *
  * @example
  * ```tsx
- * OnbCarCom({ className, icoNamStr, texStr, titStr }) // => <OnbCarCom />
+ * OnbCarCom({ carTitStr, className, expTexStr, ... }) // => <OnbCarCom />
  * ```
  *
 */
 
-function OnbCarCom ( { children, className, icoNamStr, neeActBoo, ref, texStr, titStr } : OccProTyp ) : React.JSX.Element {
+function OnbCarCom ( { carTitStr, children, className, expTexStr, icoNamStr, neeActBoo, ref } : OccProTyp ) : React.JSX.Element {
 
 
 	return (
@@ -391,9 +395,9 @@ function OnbCarCom ( { children, className, icoNamStr, neeActBoo, ref, texStr, t
 
 
 
-			<b className={ cssModObj.onbTitBol }>{ titStr }</b>{ /* What: Onboarding Title Bold Element. Why: This is the card's own heading. How: This renders titStr directly. */ }
+			<b className={ cssModObj.onbTitBol }>{ carTitStr }</b>{ /* What: Onboarding Title Bold Element. Why: This is the card's own heading. How: This renders titStr directly. */ }
 
-			<p className={ cssModObj.onbTexPar }>{ texStr }</p>{ /* What: Onboarding Text Paragraph Element. Why: The user needs to understand what the card is for. How: This renders texStr directly. */ }
+			<p className={ cssModObj.onbTexPar }>{ expTexStr }</p>{ /* What: Onboarding Text Paragraph Element. Why: The user needs to understand what the card is for. How: This renders texStr directly. */ }
 
 
 
@@ -412,7 +416,7 @@ function OnbCarCom ( { children, className, icoNamStr, neeActBoo, ref, texStr, t
 
 
 
-type RgcProTyp = { actBoo : boolean, donNum : number, jumFun : () => void, namStr : string, remBoo? : boolean, totNum : number }; // What: Rail-Group-Component Props Type. Why: Each rail entry names its block, its counts, whether it is the block in view, and what a press does. How: This types RaiGroCom's props, with the Reminders styling flag optional.
+type RgcProTyp = { donCouNum : number, groNamStr : string, isaActBoo : boolean, isaRemBoo? : boolean, onJumGroFun : () => void, totCouNum : number }; // What: Rail-Group-Component Props Type. Why: Each rail entry names its block, its counts, whether it is the block in view, and what a press does. How: This types RaiGroCom's props, with the Reminders styling flag optional.
 
 // #region RaiGroCom
 
@@ -427,27 +431,28 @@ type RgcProTyp = { actBoo : boolean, donNum : number, jumFun : () => void, namSt
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param props.actBoo - Active Boolean: Whether this entry is the block in
- *                       view.
- * @param props.donNum - Done Number: How many of the block's own items are
- *                       done.
- * @param props.jumFun - Jump Function: Called when the entry is pressed, to
- *                       scroll to its block.
- * @param props.namStr - Name String: The block's visible label.
- * @param props.remBoo - Reminders Boolean: Whether the entry also carries the
- *                       Reminders class, omitted for none.
- * @param props.totNum - Total Number: How many items the block holds.
+ * @param props.donCouNum   - Done Count Number: How many of the block's own
+ *                            items are done.
+ * @param props.groNamStr   - Group Name String: The block's visible label.
+ * @param props.isaActBoo   - Is-An Active Boolean: Whether this entry is the
+ *                            block in view.
+ * @param props.isaRemBoo   - Is-A Reminders Boolean: Whether the entry also
+ *                            carries the Reminders class, omitted for none.
+ * @param props.onJumGroFun - On Jump Group Function: Called when the entry
+ *                            is pressed, to scroll to its block.
+ * @param props.totCouNum   - Total Count Number: How many items the block
+ *                            holds.
  *
  * @returns The rail entry.
  *
  * @example
  * ```tsx
- * RaiGroCom({ actBoo, donNum, jumFun, namStr, totNum }) // => <RaiGroCom />
+ * RaiGroCom({ donCouNum, groNamStr, isaActBoo, ... }) // => <RaiGroCom />
  * ```
  *
 */
 
-function RaiGroCom ( { actBoo, donNum, jumFun, namStr, remBoo, totNum } : RgcProTyp ) : React.JSX.Element {
+function RaiGroCom ( { donCouNum, groNamStr, isaActBoo, isaRemBoo, onJumGroFun, totCouNum } : RgcProTyp ) : React.JSX.Element {
 
 
 	return (
@@ -457,20 +462,20 @@ function RaiGroCom ( { actBoo, donNum, jumFun, namStr, remBoo, totNum } : RgcPro
 
 
 			<button
-				className={ remBoo ? ` ${ cssModObj.raiGroBut }   ${ cssModObj.raiGroButReminders } ` : cssModObj.raiGroBut } // What: Rail Group Class Choice. Why: Only the Reminders entry carries the extra Reminders class. How: This adds raiGroButReminders to raiGroBut when remBoo is set.
+				className={ isaRemBoo ? ` ${ cssModObj.raiGroBut }   ${ cssModObj.raiGroButReminders } ` : cssModObj.raiGroBut } // What: Rail Group Class Choice. Why: Only the Reminders entry carries the extra Reminders class. How: This adds raiGroButReminders to raiGroBut when remBoo is set.
 
-				data-rail-select-active={ actBoo || undefined } // What: Rail Select Active Attribute. Why: The group in view should stand out in the rail. How: This sets the presence-only attribute while this entry is the active group.
+				data-rail-select-active={ isaActBoo || undefined } // What: Rail Select Active Attribute. Why: The group in view should stand out in the rail. How: This sets the presence-only attribute while this entry is the active group.
 
-				onClick={ jumFun }
-			>{ /* What: Rail Group Button Element. Why: This is the actual clickable rail entry for one block. How: This calls jumFun on click, which scrolls to the block. */ }
+				onClick={ onJumGroFun }
+			>{ /* What: Rail Group Button Element. Why: This is the actual clickable rail entry for one block. How: This calls onJumGroFun on click, which scrolls to the block. */ }
 
 
-				<span className={ cssModObj.raiNamSpa }>{ namStr }</span>{ /* What: Rail Name Span Element. Why: The rail entry needs its own visible label. How: This renders namStr. */ }
+				<span className={ cssModObj.raiNamSpa }>{ groNamStr }</span>{ /* What: Rail Name Span Element. Why: The rail entry needs its own visible label. How: This renders groNamStr. */ }
 
 				<span className={ cssModObj.raiCouSpa }>{ /* What: Rail Count Span Element. Why: The done/total pair reads as one small cluster. How: This wraps the done and "of total" spans below. */ }
 
 
-					<span>{ donNum }</span>{ /* What: Rail Done Span Element. Why: The rail pill shows how many of this block's own items are done. How: This renders the done count. */ }<span>/{ totNum }</span>{ /* What: Rail Total Span Element. Why: The done count needs its own total beside it. How: This renders a slash and the block's own total, in the count's muted color. */ }
+					<span>{ donCouNum }</span>{ /* What: Rail Done Span Element. Why: The rail pill shows how many of this block's own items are done. How: This renders the done count. */ }<span>/{ totCouNum }</span>{ /* What: Rail Total Span Element. Why: The done count needs its own total beside it. How: This renders a slash and the block's own total, in the count's muted color. */ }
 
 
 				</span>
@@ -1034,7 +1039,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	React.useEffect( () => { // What: Clock Tick Effect. Why: The header's kicker line needs a clock that advances once a minute, on the minute. How: This waits until the next exact minute boundary, ticks once, then ticks every 60 seconds after that.
 
 
-		const ticCloFun = () => setCurNowObj( new Date() ); // What: Tick Clock Function. Why: Both the initial aligned tick and every later interval tick need this exact same update. How: This writes a fresh Date into curNowObj.
+		const ticClcFun = () => setCurNowObj( new Date() ); // What: Tick Clock Function. Why: Both the initial aligned tick and every later interval tick need this exact same update. How: This writes a fresh Date into curNowObj.
 
 
 		const minDelNum = 60000 - ( Date.now() % 60000 ); // What: Minute Delay Number. Why: The first tick should land exactly on the next minute boundary, not an arbitrary offset. How: This computes the milliseconds remaining until that boundary.
@@ -1042,13 +1047,13 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 		let ticIntNum : number | null = null; // What: Tick Interval Number. Why: The recurring interval isn't started until the first aligned tick fires. How: This is assigned inside the alignment timeout below and read by the cleanup.
 
 
-		const aliTimNum = setTimeout( () => { // What: Align Timeout Number. Why: The very first tick must wait for minDelNum before the regular 60-second cadence can begin. How: This fires ticCloFun once, then starts the recurring interval.
+		const aliTimNum = setTimeout( () => { // What: Align Timeout Number. Why: The very first tick must wait for minDelNum before the regular 60-second cadence can begin. How: This fires ticClcFun once, then starts the recurring interval.
 
 
-			ticCloFun(); // What: Aligned Tick Call. Why: The clock should update right on the minute boundary it just reached. How: This calls ticCloFun once.
+			ticClcFun(); // What: Aligned Tick Call. Why: The clock should update right on the minute boundary it just reached. How: This calls ticClcFun once.
 
 
-			ticIntNum = setInterval( ticCloFun, 60000 ); // What: Minute Interval Start. Why: Every later minute should tick on its own. How: This starts a 60-second interval, stored in ticIntNum for the cleanup below.
+			ticIntNum = setInterval( ticClcFun, 60000 ); // What: Minute Interval Start. Why: Every later minute should tick on its own. How: This starts a 60-second interval, stored in ticIntNum for the cleanup below.
 
 
 		}, minDelNum ); // What: Align Delay. Why: The first clock tick lands on the next minute boundary. How: This waits minDelNum before the regular cadence starts.
@@ -1605,7 +1610,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	 *
 	 * @param entIdeStr - Entry Identifier String: The ID of the Today entry
 	 *                    to flag as removing.
-	 * @param remActFun - Removal Action Function: Called once the collapse
+	 * @param rmvActFun - Removal Action Function: Called once the collapse
 	 *                    animation has finished, to apply the real removal.
 	 *
 	 * @returns This function does not return anything.
@@ -1617,7 +1622,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	 *
 	*/
 
-	const rmvEntFun = ( entIdeStr : string, remActFun : () => void ) => { // What: Remove Entry Function. Why: Skip and delete play the same collapse before their real removal. How: This stages entIdeStr as removing, then calls remActFun and clears the flag after skiAniNum.
+	const rmvEntFun = ( entIdeStr : string, rmvActFun : () => void ) => { // What: Remove Entry Function. Why: Skip and delete play the same collapse before their real removal. How: This stages entIdeStr as removing, then calls rmvActFun and clears the flag after skiAniNum.
 
 
 		if ( rmvIdeSet.has( entIdeStr ) ) return; // What: Already Removing Guard. Why: A row already mid-removal must not be re-triggered by a second click. How: This bails out early when entIdeStr is already in rmvIdeSet.
@@ -1630,7 +1635,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 		setTimeout( () => { // What: Removal Settle Timeout. Why: The actual data removal must wait for the collapse animation to finish playing. How: This runs after skiAniNum, matching the CSS animation's own duration.
 
 
-			remActFun(); // What: Removal Action Call. Why: This is the actual removal, applied only once the animation has had time to play. How: This calls the action the caller handed in.
+			rmvActFun(); // What: Removal Action Call. Why: This is the actual removal, applied only once the animation has had time to play. How: This calls the action the caller handed in.
 
 			setRmvIdeSet( ( curIdeSet ) => new Set( [ ...curIdeSet ].filter( ( setIdeStr ) => setIdeStr !== entIdeStr ) ) ); // What: Removing ID Delete. Why: The removing flag must clear once the row is actually gone. How: This deletes entIdeStr from a fresh copy of rmvIdeSet.
 
@@ -4359,12 +4364,13 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 										<RaiGroCom
 											key='__reminders'
 
-											actBoo={ actGroStr === '__reminders' }
-											donNum={ visDonNum + tasDonNum }
-											jumFun={ () => jumGroFun( '__reminders' ) }
-											namStr='Reminders'
-											remBoo
-											totNum={ dueTasArr.length + tasCarNum }
+											donCouNum={ visDonNum + tasDonNum }
+											groNamStr='Reminders'
+											isaActBoo={ actGroStr === '__reminders' }
+											isaRemBoo
+											totCouNum={ dueTasArr.length + tasCarNum }
+
+											onJumGroFun={ () => jumGroFun( '__reminders' ) }
 										/> // What: Rail Group Component. Why: The Reminders block always gets its own rail entry, carrying the Reminders class. How: This renders one rail entry through the shared component.
 
 
@@ -4392,11 +4398,12 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 										<RaiGroCom
 											key='__pageTours'
 
-											actBoo={ actGroStr === '__pageTours' }
-											donNum={ touDonNum }
-											jumFun={ () => jumGroFun( '__pageTours' ) }
-											namStr={ pagNamStr }
-											totNum={ ONB_EPT_ARR.length }
+											donCouNum={ touDonNum }
+											groNamStr={ pagNamStr }
+											isaActBoo={ actGroStr === '__pageTours' }
+											totCouNum={ ONB_EPT_ARR.length }
+
+											onJumGroFun={ () => jumGroFun( '__pageTours' ) }
 										/> // What: Rail Group Component. Why: Page Tours gets its own rail entry whenever it is visible at all. How: This renders one rail entry through the shared component.
 
 
@@ -4424,11 +4431,12 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 									<RaiGroCom
 										key={ curGroObj.namStr }
 
-										actBoo={ actGroStr === curGroObj.namStr }
-										donNum={ curDonNum }
-										jumFun={ () => jumGroFun( curGroObj.namStr ) }
-										namStr={ curGroObj.namStr }
-										totNum={ curGroObj.entArr.length }
+										donCouNum={ curDonNum }
+										groNamStr={ curGroObj.namStr }
+										isaActBoo={ actGroStr === curGroObj.namStr }
+										totCouNum={ curGroObj.entArr.length }
+
+										onJumGroFun={ () => jumGroFun( curGroObj.namStr ) }
 									/> // What: Rail Group Component. Why: Every real group gets its own rail entry. How: This renders one rail entry through the shared component.
 
 
@@ -4445,11 +4453,12 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 								<RaiGroCom
 									key='__appFeatures'
 
-									actBoo={ actGroStr === '__appFeatures' }
-									donNum={ feaDonFun( feaStaObj ) }
-									jumFun={ () => jumGroFun( '__appFeatures' ) }
-									namStr='App Features'
-									totNum={ APP_FEA_ARR.length }
+									donCouNum={ feaDonFun( feaStaObj ) }
+									groNamStr='App Features'
+									isaActBoo={ actGroStr === '__appFeatures' }
+									totCouNum={ APP_FEA_ARR.length }
+
+									onJumGroFun={ () => jumGroFun( '__appFeatures' ) }
 								/> // What: Rail Group Component. Why: App Features gets its own pinned-last rail entry whenever it is visible. How: This renders one rail entry through the shared component.
 
 
@@ -4994,10 +5003,10 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 								className={` ${ cssModObj.onbCarDiv }   ${ cssModObj.onbCarDivGenerate }   ${ cheExiBoo ? cssModObj.onbCarDivRemoving : '' }   ${ onbReaBoo ? cssModObj.onbCarDivPulsing : '' } `}
 
+								carTitStr='Generate your real list'
+								expTexStr={ genExpStr }
 								icoNamStr='cheEle'
 								neeActBoo={ !onbReaBoo } // What: Card Needed Active Flag. Why: A Generate card still waiting on its tutorials reads as unfinished. How: This is true while onbReaBoo is false.
-								texStr={ genExpStr }
-								titStr='Generate your real list'
 							>{ /* What: Onboarding Card Component. Why: This is the closing "Generate your real list" checklist card. How: This renders the shared card with its check glyph and its heading, then either a working or a disabled "Generate your list" button, depending on onbReaBoo. Its removing modifier slides it away as the checklist concludes, and its pulsing modifier sends a ping out while it is ready. */ }
 
 
@@ -5040,9 +5049,9 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 							<OnbCarCom
 								className={ cssModObj.onbCarDiv }
 
+								carTitStr='You do not have any pickers yet'
+								expTexStr='At least one picker is required for any items to show up here. You will need to create one with at least two items for it to choose from.'
 								icoNamStr='pluEle'
-								texStr='At least one picker is required for any items to show up here. You will need to create one with at least two items for it to choose from.'
-								titStr='You do not have any pickers yet'
 							>{ /* What: Onboarding Card Component. Why: A brand-new user with no pickers at all needs a plain, non-tour empty-state CTA. How: This renders the shared card with its plus glyph, its heading, and a fixed explanatory sentence, then a "Create a picker" button. */ }
 
 
@@ -5068,9 +5077,9 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 							<OnbCarCom
 								className={` ${ cssModObj.onbCarDiv }   ${ cssModObj.onbCarDivIdle } `}
 
+								carTitStr='There are no items to display'
+								expTexStr='You either have no pickers that are set to run with the auto-generator, or you do have pickers set to run with the auto-generator, but they are not set to run on this day.'
 								icoNamStr='calEle'
-								texStr='You either have no pickers that are set to run with the auto-generator, or you do have pickers set to run with the auto-generator, but they are not set to run on this day.'
-								titStr='There are no items to display'
 							>{ /* What: Onboarding Card Component. Why: A user with real pickers but nothing runnable today needs its own explanatory empty state, distinct from the "no pickers at all" one above. How: This renders the shared card with its calendar glyph, its heading, and its explanation, then a second paragraph with links out to the Data and Pickers tabs. Its idle modifier drops its paragraphs' margins, since it has no button. */ }
 
 
