@@ -46,7 +46,7 @@ let annStaFun : ( mesTexStr : string, mesOptObj? : { assBoo? : boolean } ) => vo
 // #region annAftFun
 
 /**
- * annAftFun = Announce After Reload Function
+ * annAftFun = Announce After Function
  *
  * @summary
  * Leaves a one-time note that the next launch announces "All data reset."
@@ -68,7 +68,7 @@ let annStaFun : ( mesTexStr : string, mesOptObj? : { assBoo? : boolean } ) => vo
  *
 */
 
-function annAftFun () : void { // What: Announce After Reload Function. Why: The reset announcement has to survive the reload that follows the wipe. How: This writes the flag into session storage, ignoring a storage that refuses.
+function annAftFun () : void { // What: Announce After Function. Why: The reset announcement has to survive the reload that follows the wipe. How: This writes the flag into session storage, ignoring a storage that refuses.
 
 
 	try { sessionStorage.setItem( RES_NOT_STR, '1' ); } // What: Reset Note Write Try. Why: The next launch reads this flag to announce the reset. How: This stores a fixed flag, never user data.

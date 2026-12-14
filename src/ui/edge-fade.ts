@@ -164,10 +164,11 @@ const wirEdgFun = ( scrCurEle : HTMLElement, attCurEle : HTMLElement = scrCurEle
  *
  * @param scrRefArr - Scroll Reference Array: The refs of the elements that
  *                    scroll, any of which may be empty.
- * @param depArr    - Dependency Array: The values whose change re-runs the
- *                    effect.
- * @param attRef    - Attribute Reference: The optional ref of the element the
- *                    edge attributes go on, in place of each scroller.
+ * @param depValArr - Dependency Value Array: The values whose change re-runs
+ *                    the effect.
+ * @param attEleRef - Attribute Element Reference: The optional ref of the
+ *                    element the edge attributes go on, in place of each
+ *                    scroller.
  *
  * @returns This function does not return anything.
  *
@@ -178,7 +179,7 @@ const wirEdgFun = ( scrCurEle : HTMLElement, attCurEle : HTMLElement = scrCurEle
  *
 */
 
-const useEdgFadFun = ( scrRefArr : readonly React.RefObject< HTMLElement | null >[], depArr : React.DependencyList, attRef? : React.RefObject< HTMLElement | null > ) : void => { // What: Use Edge Fade Function. Why: Every scrolling rail needs its fades wired for as long as it is mounted. How: This runs one effect that wires each mounted rail through wirEdgFun and tears them down on change.
+const useEdgFadFun = ( scrRefArr : readonly React.RefObject< HTMLElement | null >[], depValArr : React.DependencyList, attEleRef? : React.RefObject< HTMLElement | null > ) : void => { // What: Use Edge Fade Function. Why: Every scrolling rail needs its fades wired for as long as it is mounted. How: This runs one effect that wires each mounted rail through wirEdgFun and tears them down on change.
 
 
 	React.useEffect( () => { // What: Edge Fade Effect. Why: The rails mount, unmount, and resize as their content changes. How: This reads each ref's element, wires the real ones, and returns one cleanup for all of them.
@@ -186,10 +187,10 @@ const useEdgFadFun = ( scrRefArr : readonly React.RefObject< HTMLElement | null 
 
 		const scrEleArr = scrRefArr.map( ( scrCurRef ) => scrCurRef.current ).filter( isaTruFun ); // What: Scroll Element Array. Why: Only whichever rails are mounted right now can be wired. How: This reads each ref's current element and drops the empty ones.
 
-		const attCurEle = ( attRef && attRef.current ) || undefined; // What: Attribute Current Element. Why: A rail whose fades sit on another element needs that element too. How: This reads attRef's element when attRef was given, and is undefined otherwise.
+		const attCurEle = ( attEleRef && attEleRef.current ) || undefined; // What: Attribute Current Element. Why: A rail whose fades sit on another element needs that element too. How: This reads attEleRef's element when attEleRef was given, and is undefined otherwise.
 
 
-		if ( attRef && !attCurEle ) return; // What: Missing Attribute Element Guard. Why: Nothing can be toggled until the element that carries the attributes is mounted. How: This bails out when attRef was given but is still empty.
+		if ( attEleRef && !attCurEle ) return; // What: Missing Attribute Element Guard. Why: Nothing can be toggled until the element that carries the attributes is mounted. How: This bails out when attEleRef was given but is still empty.
 
 
 
@@ -200,8 +201,8 @@ const useEdgFadFun = ( scrRefArr : readonly React.RefObject< HTMLElement | null 
 		return () => cleFunArr.forEach( ( curCleFun ) => curCleFun() ); // What: Effect Cleanup Return. Why: Every rail's own cleanup must run when this effect re-runs or unmounts. How: This calls every collected cleanup function.
 
 
-		// eslint-disable-next-line react-hooks/exhaustive-deps -- What: Caller Dependency List. Why: The values that change a rail's overflow differ for every caller. How: The caller names them in depArr, and the refs are read inside the effect.
-	}, depArr ); // What: Effect Dependency Array. Why: Any value the caller names can change whether a rail overflows. How: This re-runs the effect whenever one of depArr's values changes.
+		// eslint-disable-next-line react-hooks/exhaustive-deps -- What: Caller Dependency List. Why: The values that change a rail's overflow differ for every caller. How: The caller names them in depValArr, and the refs are read inside the effect.
+	}, depValArr ); // What: Effect Dependency Array. Why: Any value the caller names can change whether a rail overflows. How: This re-runs the effect whenever one of depValArr's values changes.
 
 
 };
