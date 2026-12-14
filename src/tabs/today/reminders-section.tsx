@@ -25,6 +25,7 @@ import { nexDatFun    } from '../../utils/date.ts';                 // What: Nex
 import { ONB_CHE_OBJ  } from '../../state/onboarding-checklist.ts'; // What: Onboarding Checklist Object. Why: The quick-add entry point must stay disabled while an onboarding tutorial other than a reminder tour is in progress, and a tutorial card needs its own launch state. How: This is read via its own tutProFun and entLooFun helpers.
 import { ONB_RCT_OBJ  } from '../../state/onboarding-seed-data.ts'; // What: Onboarding Reminder-Card-Text Object. Why: A still-hidden sample reminder's own mini-tour launcher card needs copy distinct from its real schedule summary. How: This is looked up by sample task ID inside RemCarCom's own isaTutBoo branch.
 import { ONB_STI_ARR  } from '../../state/onboarding-seed-data.ts'; // What: Onboarding Sample-Task-Identifiers Array. Why: Only the Welcome Tour's own seeded sample reminders should ever render as a mini-tour launcher card. How: This is checked against a hidden task's own ID inside RemSecCom's tutTasArr filter.
+import { parDatFun    } from '../../utils/date.ts';                 // What: Parse Date Function. Why: Today's reminders are generator-driven, so their date checks pin to the last generation's own date. How: This parses that generation timestamp, or gives the current moment when there is none.
 import { redMotFun    } from '../../utils/motion.ts';               // What: Reduced Motion Function. Why: A user who prefers reduced motion should get an instant close, skip, or remove instead of a timed animation. How: This is checked before each staged close, skip, or remove in RemSecCom.
 import { relEdiFun    } from './editor-slot.ts';                    // What: Release Editor Function. Why: Closing an editor must not clear a slot a different editor has since claimed. How: This builds the updater that clears the slot only while it still holds this editor's own value.
 import { RemLogCom    } from './day-log.tsx';                       // What: Reminders Log Component. Why: The Reminders section's own header chip opens this exact audit panel. How: This is rendered inside RemSecCom, gated on logOpeBoo.
@@ -508,7 +509,7 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 
 	// #region Due And Tutorial Lists
 
-	const ancDatObj = TAS_NAM_OBJ.ancDatFun( staAppObj.today && staAppObj.today.generatedAt );                         // What: Anchor Date Object. Why: A reminder due on a new day shouldn't appear until the generator actually runs on or after that day. How: This calls TAS_NAM_OBJ.ancDatFun against staAppObj's own last generation timestamp.
+	const ancDatObj = parDatFun( staAppObj.today && staAppObj.today.generatedAt );                                     // What: Anchor Date Object. Why: A reminder due on a new day shouldn't appear until the generator actually runs on or after that day. How: This calls parDatFun against staAppObj's own last generation timestamp.
 	const dueTasArr = TAS_NAM_OBJ.visTodFun( staAppObj.tasks, staAppObj.reminderOpts, staAppObj.holidays, ancDatObj ); // What: Due Task Array. Why: This is the real, non-sample reminder list this section actually renders. How: This calls TAS_NAM_OBJ.visTodFun against staAppObj's own tasks/reminderOpts/holidays, anchored to ancDatObj.
 
 

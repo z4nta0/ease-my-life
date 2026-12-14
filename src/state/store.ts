@@ -28,6 +28,7 @@ import { norGroFun   } from '../core/pickers.ts';        // What: Normalize Grou
 import { norPicFun   } from '../core/pickers.ts';        // What: Normalize Picker Function. Why: A picker's own display name needs tidying wherever one is created or renamed. How: This is called by the actions below that create or rename a picker, such as addPicFun.
 import { ONB_CHE_OBJ } from './onboarding-checklist.ts'; // What: Onboarding Checklist Object. Why: Resolving a checklist item can flip the closing Generate card's own readiness. How: This is called (reaGenFun) from setCarFun below.
 import { ONB_SPI_ARR } from './onboarding-seed-data.ts'; // What: Onboarding Sample-Picker-Identifiers Array. Why: A sample picker being (re)seeded must skip the normal name de-duplication so its canonical name stays intact. How: This is checked against inside addPicFun below.
+import { parDatFun   } from '../utils/date.ts';          // What: Parse Date Function. Why: Today's reminders are generator-driven, so their date checks pin to the last generation's own date. How: This parses that generation timestamp, or gives the current moment when there is none.
 import { PIC_NAM_OBJ } from '../core/pickers.ts';        // What: Pickers Namespace Object. Why: Pickers, items, and conditionals with no threshold or drift band of their own fall back to the shared defaults. How: This reads PIC_NAM_OBJ.THR_VAL_NUM and DEF_EAS_OBJ wherever one is resolved.
 import { PWA_NAM_OBJ } from '../platform/pwa.ts';        // What: Progressive Web App Namespace Object. Why: The very first picker a user creates is the first data worth protecting from storage eviction. How: This is called (askFirFun) once, from inside addPicFun below.
 import { ranIdeFun   } from '../utils/random-id.ts';     // What: Random Identifier Function. Why: Each new record, such as a picker, needs a fresh ID. How: This mints one from each kind's own prefix.
@@ -662,7 +663,7 @@ function stkSynFun ( curStaObj : StaAppTyp, entArgArr : TodEntTyp[], tasArgArr :
 
 	const hidPicSet = new Set( ( curStaObj.pickers || [] ).filter( ( curPicObj ) => curPicObj.hidden ).map( ( curPicObj ) => curPicObj.id ) ); // What: Hidden Picker Set. Why: The visible-entries filter below needs fast membership checks against every hidden picker's own ID. How: This collects the ID of every picker whose own hidden flag is true.
 	const visEntArr = ( entArgArr || [] ).filter( ( curEntObj ) => !curEntObj.pickerId || !hidPicSet.has( curEntObj.pickerId ) );              // What: Visible Entry Array. Why: An entry belonging to a hidden picker must not count toward, or block, the streak. How: This keeps every entry with no pickerId at all, or whose pickerId isn't in hidPicSet.
-	const curAncObj = TAS_NAM_OBJ.ancDatFun( curStaObj.today && curStaObj.today.generatedAt );                                                 // What: Current Anchor Object. Why: Reminder eligibility below must be pinned to the last generation's own day, not live "now". How: This calls TAS_NAM_OBJ.ancDatFun with today's own generatedAt.
+	const curAncObj = parDatFun( curStaObj.today && curStaObj.today.generatedAt );                                                             // What: Current Anchor Object. Why: Reminder eligibility below must be pinned to the last generation's own day, not live "now". How: This calls parDatFun with today's own generatedAt.
 	const visTasArr = TAS_NAM_OBJ.visTodFun( tasArgArr, curStaObj.reminderOpts, curStaObj.holidays, curAncObj );                               // What: Visible Task Array. Why: Only a reminder actually shown today can participate in the streak at all. How: This calls TAS_NAM_OBJ.visTodFun with curAncObj as the anchor.
 	const stkTasArr = visTasArr.filter( ( curTasObj ) => TAS_NAM_OBJ.optForFun( curTasObj, curStaObj.reminderOpts ).streak );                  // What: Streak Task Array. Why: Only a reminder whose own type has the streak switch on actually counts. How: This filters visTasArr to those TAS_NAM_OBJ.optForFun reports streak:true for.
 
@@ -2724,7 +2725,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 		 * reminder. Either way the streak is reconciled, since reminders count
 		 * toward the daily streak per their own type's switch, but the Stats
 		 * log itself is kept regardless of the Stats toggle. Stamped against
-		 * the generator's own day (TAS_NAM_OBJ.ancDatFun), not live real time,
+		 * the generator's own day (parDatFun), not live real time,
 		 * since Today's own reminders list is itself pinned to the last
 		 * generation, so "done" must agree with whatever day that list is
 		 * currently showing.
@@ -2753,7 +2754,7 @@ function useAppStaFun ( optArgObj? : { iniObj? : object, perBoo? : boolean } ) :
 
 
 
-			const curAncObj = TAS_NAM_OBJ.ancDatFun( curStaObj.today && curStaObj.today.generatedAt ); // What: Current Anchor Object. Why: Every day-comparison below must be pinned to the last generation's own day, not live "now". How: This calls TAS_NAM_OBJ.ancDatFun with today's own generatedAt.
+			const curAncObj = parDatFun( curStaObj.today && curStaObj.today.generatedAt ); // What: Current Anchor Object. Why: Every day-comparison below must be pinned to the last generation's own day, not live "now". How: This calls parDatFun with today's own generatedAt.
 			const curDayStr = isoDayFun( curAncObj );                                                  // What: Current Day String. Why: Both the lastDone stamp and the completion-log row below need this exact ISO day. How: This calls isoDayFun with curAncObj.
 			const wasDonBoo = TAS_NAM_OBJ.isaDonFun( curTasObj, curAncObj );                           // What: Was Done Boolean. Why: Every branch below depends on which direction this toggle is heading. How: This calls TAS_NAM_OBJ.isaDonFun with curTasObj and curAncObj.
 

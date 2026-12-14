@@ -43,6 +43,7 @@ import { ONB_GII_STR  } from '../../state/onboarding-checklist.ts'; // What: Onb
 import { ONB_SPI_ARR  } from '../../state/onboarding-seed-data.ts'; // What: Onboarding Sample-Picker-Identifiers Array. Why: Every count/filter that distinguishes a real picker from a sample one needs this fixed ID list. How: This is checked with .includes throughout TabTodCom's own counts.
 import { ONB_STI_ARR  } from '../../state/onboarding-seed-data.ts'; // What: Onboarding Sample-Task-Identifiers Array. Why: Every count/filter that distinguishes a real reminder from a sample one needs this fixed ID list. How: This is checked with .includes throughout TabTodCom's own tutorial-task counts.
 import { PagTouCom    } from './page-tour-card.tsx';                // What: Page Tour Component. Why: Each page tour gets a launcher card in the Page Tours group. How: This is rendered once per page tour.
+import { parDatFun    } from '../../utils/date.ts';                 // What: Parse Date Function. Why: Today's reminders are generator-driven, so their date checks pin to the last generation's own date. How: This parses that generation timestamp, or gives the current moment when there is none.
 import { PIC_NAM_OBJ  } from '../../core/pickers.ts';               // What: Pickers Namespace Object. Why: Picking, re-rolling, and ease eligibility all funnel through this shared namespace. How: This is called for its picking and eligibility helpers, such as picIteFun, and read for its full-charge ceiling.
 import { redMotFun    } from '../../utils/motion.ts';               // What: Reduced Motion Function. Why: Nearly every animated sequence in this file (celebration, reel cascade, card flip, scroll) needs to skip or shorten itself for a user who prefers reduced motion. How: This is checked throughout as a plain function call.
 import { relEdiFun    } from './editor-slot.ts';                    // What: Release Editor Function. Why: Closing an editor must not clear a slot a different editor has since claimed. How: This builds the updater that clears the slot only while it still holds this editor's own value.
@@ -708,7 +709,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	 * toward Stats). Visibility honors each type's weekend/holiday
 	 * exclusions; the ring only counts reminders whose type has "Include
 	 * in completion ring" on. Pinned to the last generation (not live
-	 * "now"), via TAS_NAM_OBJ.ancDatFun, so these totals always agree with
+	 * "now"), via parDatFun, so these totals always agree with
 	 * what RemSecCom is actually showing.
 	 *
 	 * @author z4nta0 <https://github.com/z4nta0>
@@ -716,7 +717,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 	*/
 
 	const genTimStr = staAppObj.today && staAppObj.today.generatedAt;                                                       // What: Generated Time String. Why: The anchor below needs to know the last real generation timestamp, not the live clock. How: This reads staAppObj.today.generatedAt.
-	const remAncObj = React.useMemo( () => TAS_NAM_OBJ.ancDatFun( genTimStr ), [ genTimStr ] );                             // What: Reminders Anchor Object. Why: See the doc comment just above. How: This calls TAS_NAM_OBJ.ancDatFun with genTimStr.
+	const remAncObj = React.useMemo( () => parDatFun( genTimStr ), [ genTimStr ] );                                         // What: Reminders Anchor Object. Why: See the doc comment just above. How: This calls parDatFun with genTimStr.
 	const dueTasArr = React.useMemo( () => TAS_NAM_OBJ.visTodFun( staAppObj.tasks, staAppObj.reminderOpts, staAppObj.holidays, remAncObj ), [ staAppObj.tasks, staAppObj.reminderOpts, staAppObj.holidays, remAncObj ] ); // What: Due Task Array. Why: This is the real, currently-visible reminder list. How: This calls TAS_NAM_OBJ.visTodFun against remAncObj.
 	const visDonNum = dueTasArr.filter( ( curTasObj ) => TAS_NAM_OBJ.isaDonFun( curTasObj, remAncObj ) ).length;            // What: Visible Done Number. Why: The rail's own Reminders pill needs a done count covering every visible due reminder, ring-eligible or not. How: This counts dueTasArr entries that TAS_NAM_OBJ.isaDonFun already reports done.
 	const rinTasArr = dueTasArr.filter( ( curTasObj ) => TAS_NAM_OBJ.optForFun( curTasObj, staAppObj.reminderOpts ).ring ); // What: Ring Task Array. Why: Only a reminder type with "Include in completion ring" on should ever affect the ring itself. How: This filters dueTasArr down to just those.

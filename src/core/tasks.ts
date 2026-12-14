@@ -13,7 +13,6 @@ import { isoMidFun   } from '../utils/date.ts';      // What: ISO Midnight Funct
 import { midDatFun   } from '../utils/date.ts';      // What: Midnight Date Function. Why: Day counts and the day search both start from a date with its time-of-day stripped. How: This rebuilds a Date from its own year, month, and day alone.
 import { nwmDayFun   } from '../utils/date.ts';      // What: Nth-Weekday-Month Day Function. Why: An nth-weekday schedule needs the day that weekday falls on. How: This is called with a year, month, nth, and weekday.
 import { ordSufFun   } from '../utils/date.ts';      // What: Ordinal Suffix Function. Why: Schedule summaries read days as ordinals like 1st or 22nd. How: This is called with the day number.
-import { parDatFun   } from '../utils/date.ts';      // What: Parse Date Function. Why: The generator-anchored date is the last generation's timestamp parsed, or right now when none exists. How: This is exposed under the ancDatFun key of the namespace object.
 import { ranIdeFun   } from '../utils/random-id.ts'; // What: Random Identifier Function. Why: A new reminder with no ID of its own needs a fresh one. How: This mints a 'tk_' ID.
 import { wkdDayFun   } from '../utils/date.ts';      // What: Weekend Day Function. Why: The weekend exclusions need one rule for which days count as the weekend. How: This is called with the date being checked.
 
@@ -114,9 +113,9 @@ type TodVisTyp = { // What: Today Visibility Type. Why: The schedule editor expl
  *
  * @summary
  * Today's own local YYYY-MM-DD string, from the live clock. This is
- * calendar time, not the generator-anchored day ancDatFun gives, so
+ * calendar time, not the generator-anchored day parDatFun gives, so
  * callers showing what Today currently displays should format
- * ancDatFun's date with isoDayFun instead.
+ * parDatFun's date with isoDayFun instead.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -1388,7 +1387,6 @@ function visTodFun ( tasLisArr : TasRcdTyp[], remOptObj : RemOptTyp | null | und
 const TAS_NAM_OBJ = { // What: Tasks Namespace Object. Why: Consumers import this one namespace object rather than several individual named exports. How: This maps each of this file's public functions onto an external property name matching its internal name exactly, so external and internal names never drift apart.
 
 
-	ancDatFun : parDatFun, // What: Anchor Date Function. Why: The Today tab's reminders list is generator-driven, so callers computing what Today shows pass the last generation's date instead of live "now", while schedule advisories keep the real current date. How: This exposes parDatFun, which parses the generation timestamp or falls back to the current moment, under the ancDatFun name.
 	curIsoFun : curIsoFun, // What: Current ISO Function. Why: Callers need today's own ISO date string by this exact name. How: This exports curIsoFun under its own matching name.
 	defOptFun : defOptFun, // What: Default Options Function. Why: Callers need the canonical default participation-options shape by this exact name. How: This exports defOptFun under its own matching name.
 	defTasFun : defTasFun, // What: Default Task Function. Why: Callers build a fully-defaulted task/reminder record by this exact name. How: This exports defTasFun under its own matching name.

@@ -15,6 +15,7 @@ import { InfTipCom   } from '../../ui/info-tip.tsx';      // What: Info Tip Comp
 import { isoDayFun   } from '../../utils/date.ts';        // What: ISO Day Function. Why: Dates are stored and compared as local-calendar YYYY-MM-DD keys. How: This formats a Date (or now) as that key.
 import { isoMidFun   } from '../../utils/date.ts';        // What: ISO Midnight Function. Why: The due-day count starts from the day key as a real date. How: This is called with a YYYY-MM-DD string and returns its local-midnight Date.
 import { midDatFun   } from '../../utils/date.ts';        // What: Midnight Date Function. Why: The due-day count compares two midnights. How: This rebuilds a Date from its own year, month, and day alone.
+import { parDatFun   } from '../../utils/date.ts';        // What: Parse Date Function. Why: Today's reminders are generator-driven, so their date checks pin to the last generation's own date. How: This parses that generation timestamp, or gives the current moment when there is none.
 import { PIC_NAM_OBJ } from '../../core/pickers.ts';      // What: Pickers Namespace Object. Why: Ease day-range math in this file divides the shared full-charge ceiling by a drift band, and a conditional's own range falls back to the pickers' default band. How: This reads PIC_NAM_OBJ.THR_VAL_NUM in both day-range conversions and DEF_EAS_OBJ in conSubFun's fallback.
 import { SED_NAM_OBJ } from '../../state/seed.ts';        // What: Seed Namespace Object. Why: PicBloCom and ConSecCom label a mode with the same display names the mode radios use. How: This reads modLabFun's label for a picker's or conditional's mode.
 import { TAS_NAM_OBJ } from '../../core/tasks.ts';        // What: Tasks Namespace Object. Why: RemLogCom needs the reminders engine's own scheduling helpers, such as the anchor date. How: These are called in RemLogCom below.
@@ -2105,7 +2106,7 @@ type RlcProTyp = { onCloLogFun : () => void, staAppObj : StaAppTyp }; // What: R
  * The Reminders section's own log panel, listing every non-hidden
  * task/reminder with its own current status ("Done"/"Due today"/"Skipped"/
  * not yet due) and, for a not-yet-due one, a short relative due label.
- * Pinned to the last generation's own anchor date (TAS_NAM_OBJ.ancDatFun),
+ * Pinned to the last generation's own anchor date (parDatFun),
  * not live "now", so its statuses match that snapshot.
  *
  * @author z4nta0 <https://github.com/z4nta0>
@@ -2128,7 +2129,7 @@ function RemLogCom ( { onCloLogFun, staAppObj } : RlcProTyp ) : React.JSX.Elemen
 
 	// #region Reminder Task Sets
 
-	const ancDatObj = TAS_NAM_OBJ.ancDatFun( staAppObj.today && staAppObj.today.generatedAt );                         // What: Anchor Date Object. Why: Every lookup below must use the anchor date frozen at the last generation, not live "now". How: This calls TAS_NAM_OBJ.ancDatFun with staAppObj's own today.generatedAt, if any.
+	const ancDatObj = parDatFun( staAppObj.today && staAppObj.today.generatedAt );                                     // What: Anchor Date Object. Why: Every lookup below must use the anchor date frozen at the last generation, not live "now". How: This calls parDatFun with staAppObj's own today.generatedAt, if any.
 	const dayKeyStr = isoDayFun( ancDatObj );                                                                          // What: Day Key String. Why: The skipped-lookup below needs a plain date key to match against, scoped to ancDatObj rather than live "now". How: This calls isoDayFun with ancDatObj.
 	const tasLisArr = staAppObj.tasks.filter( ( curTasObj ) => !curTasObj.hidden );                                    // What: Task List Array. Why: A hidden task/reminder never belongs in this log at all. How: This filters staAppObj's own tasks down to the non-hidden ones.
 	const visTasArr = TAS_NAM_OBJ.visTodFun( staAppObj.tasks, staAppObj.reminderOpts, staAppObj.holidays, ancDatObj ); // What: Visible Task Array. Why: The status below needs to know which tasks are actually due today. How: This calls TAS_NAM_OBJ.visTodFun with staAppObj's own tasks/reminderOpts/holidays and ancDatObj.
