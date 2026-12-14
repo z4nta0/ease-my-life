@@ -585,7 +585,7 @@ function GroHeaCom ( { donCouNum, ediModBoo, fixNamBoo = false, groNamStr, logOp
 										kinValStr='ghost'
 										sizValStr='sm'
 
-										onClick={ () => { // What: Merge Cancel Click Handler. Why: The banner leaves with its focused "Cancel", so focus must move to the group's rename button, which stays. How: This focuses that button, then cancels the pending merge.
+										onClick={ () => { // What: On Click Handler. Why: This is the merge cancel click, and the banner leaves with its focused "Cancel", so focus must move to the group's rename button, which stays. How: This focuses that button, then cancels the pending merge.
 
 
 											namButRef.current?.focus( { preventScroll : true } ); // What: Rename Button Focus Call. Why: Focus must not fall to the page when the banner leaves. How: This focuses the rename button, which is mounted while the prompt shows.

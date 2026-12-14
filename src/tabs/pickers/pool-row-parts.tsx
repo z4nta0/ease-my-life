@@ -480,7 +480,7 @@ function PooDelCom ( { canConFun, claModObj, conLeaBoo, curIteObj, pooIteArr, re
 					kinValStr='ghost'
 					sizValStr='sm'
 
-					onClick={ () => { reqFocFun( trgMapObj.getFun( `del:${ curIteObj.id }` ) ); canConFun(); } } // What: Cancel Delete Click. Why: The confirm's "Cancel" is replaced by the row's own buttons, so focus must return to its "Delete". How: This asks for focus on this row's "Delete", then backs out of the confirm.
+					onClick={ () => { reqFocFun( trgMapObj.getFun( `del:${ curIteObj.id }` ) ); canConFun(); } } // What: On Click Handler. Why: The confirm's "Cancel" is replaced by the row's own buttons, so focus must return to its "Delete". How: This asks for focus on this row's "Delete", then backs out of the confirm.
 				>Cancel</ButBasCom>{ /* What: Button Base Component. Why: The user needs a clear way to back out of a delete they didn't mean to start. How: This calls canConFun. */ }
 
 

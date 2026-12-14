@@ -1331,7 +1331,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 							] }
-							value={ ( staAppObj.appearance && staAppObj.appearance.completionStyle ) || 'confetti' } // What: Celebration Style Value. Why: The radios need a style chosen even when none is saved. How: This reads the saved completionStyle, or 'confetti' when appearance or the style is missing.
+							value={ ( staAppObj.appearance && staAppObj.appearance.completionStyle ) || 'confetti' } // What: Value. Why: The radios need a style chosen even when none is saved. How: This reads the saved completionStyle, or 'confetti' when appearance or the style is missing.
 
 							onChange={ actStoObj.setCelFun }
 							onPreStyFun={ plaCelFun }
@@ -1367,9 +1367,9 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 							] }
-							value={ ( staAppObj.appearance && staAppObj.appearance.pickAnim ) || 'reel' } // What: Picker Animation Value. Why: The radios need a style chosen even when none is saved. How: This reads the saved pickAnim, or 'reel' when appearance or the style is missing.
+							value={ ( staAppObj.appearance && staAppObj.appearance.pickAnim ) || 'reel' } // What: Value. Why: The radios need a style chosen even when none is saved. How: This reads the saved pickAnim, or 'reel' when appearance or the style is missing.
 
-							onChange={ ( newValStr ) => { // What: Picker Animation Change Handler. Why: Choosing a new style must also drop any stale preview, so the stage shows the newly selected style. How: This clears picPreStr, then saves the new style.
+							onChange={ ( newValStr ) => { // What: On Change Handler. Why: Choosing a new style must also drop any stale preview, so the stage shows the newly selected style. How: This clears picPreStr, then saves the new style.
 
 
 								setPicPreStr( null ); // What: Picker Preview Clear. Why: A leftover preview would otherwise keep overriding the newly selected style. How: This resets picPreStr back to null.
@@ -1452,7 +1452,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 
 
 										] }
-										value={ ( staAppObj.appearance && staAppObj.appearance.tabPlacement ) || 'bottom' } // What: Placement Value. Why: The control needs a placement chosen even when none is saved. How: This reads the saved tabPlacement, or 'bottom' when appearance or the placement is missing.
+										value={ ( staAppObj.appearance && staAppObj.appearance.tabPlacement ) || 'bottom' } // What: Value. Why: The control needs a placement chosen even when none is saved. How: This reads the saved tabPlacement, or 'bottom' when appearance or the placement is missing.
 
 										ariLabStr='Tab bar placement'
 
@@ -1640,7 +1640,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 											kinValStr='secondary'
 											sizValStr='sm'
 
-											onClick={ () => { cliKeyRef.current = 'ena'; enaNotFun(); } } // What: Enable Click Handler. Why: A grant or a block removes this button, so the focus effect below needs to know it was the one pressed. How: This marks the press in cliKeyRef, then requests the permission.
+											onClick={ () => { cliKeyRef.current = 'ena'; enaNotFun(); } } // What: On Click Handler. Why: A grant or a block removes this button, so the focus effect below needs to know it was the one pressed. How: This marks the press in cliKeyRef, then requests the permission.
 										>Enable</ButBasCom> // What: Button Base Component. Why: This is the actual explicit request for notification permission. How: This calls enaNotFun when clicked.
 
 
@@ -1845,7 +1845,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 									kinValStr='secondary'
 									sizValStr='sm'
 
-									onClick={ () => { if ( TIP_URL_STR ) window.open( TIP_URL_STR, '_blank', 'noopener,noreferrer' ); } } // What: Tip Click Handler. Why: The Ko-fi tip page is a separate site, and leaving the app for it would lose the user's place. How: This opens TIP_URL_STR in a new tab, cut off from this page, only while it is set.
+									onClick={ () => { if ( TIP_URL_STR ) window.open( TIP_URL_STR, '_blank', 'noopener,noreferrer' ); } } // What: On Click Handler. Why: The Ko-fi tip page is a separate site, and leaving the app for it would lose the user's place. How: This opens TIP_URL_STR in a new tab, cut off from this page, only while it is set.
 								>{ TIP_URL_STR ? <>Buy Me a Coffee<span data-new-tab-note> (opens Ko-fi in a new tab)</span></> : 'Coming Soon' }</ButBasCom>{ /* What: Button Base Component. Why: This opens the Ko-fi tip page, or stands in disabled while a build has none. How: This reads "Buy Me a Coffee" while TIP_URL_STR is set, and "Coming Soon" otherwise. Its data-element-name-hook is read by the test suites. */ }
 
 
@@ -1878,7 +1878,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 									kinValStr='secondary'
 									sizValStr='sm'
 
-									onClick={ () => { // What: Replay Tour Click Handler. Why: Replaying the tour needs to start from the Today tab with the onboarding flags reset. How: This navigates home, then resets (and, for an established account, self-heals) the onboarding flags.
+									onClick={ () => { // What: On Click Handler. Why: Replaying the tour needs to start from the Today tab with the onboarding flags reset. How: This navigates home, then resets (and, for an established account, self-heals) the onboarding flags.
 
 
 										if ( onNavHomFun ) onNavHomFun(); // What: Navigate Home Call. Why: The Welcome Tour's own anchors only exist on the Today tab. How: This calls onNavHomFun, if provided, before touching any onboarding flags below.

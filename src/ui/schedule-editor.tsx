@@ -281,7 +281,7 @@ type AacProTyp = { ancHinEle : React.ReactNode, isaOpeBoo : boolean }; // What: 
  *
  * @param props.ancHinEle - Anchor Hint Element: The hint shown inside the
  *                          collapse.
- * @param props.isaOpeBoo - Is-A Open Boolean: Whether the collapse is open.
+ * @param props.isaOpeBoo - Is-An Open Boolean: Whether the collapse is open.
  *
  * @returns The collapsed, fading counted-from hint.
  *
@@ -999,7 +999,7 @@ function SchEdiCom ( { aniExtBoo = false, layVarStr, onPatTasFun, staAppObj, tas
 			className={` ${ cssModObj.ancPicSel } `}
 
 			monNamArr={ MON_ABB_ARR }
-			value={ tasRcdObj.month || 1 } // What: Month Value Fallback. Why: The select needs a month to show before one is set. How: This shows the reminder's month, or January's 1 when it's missing or 0.
+			value={ tasRcdObj.month || 1 } // What: Value. Why: The select needs a month to show before one is set. How: This shows the reminder's month, or January's 1 when it's missing or 0.
 
 			ariLabStr='Month'
 			desIdeStr={ schNotStr }
@@ -1061,7 +1061,7 @@ function SchEdiCom ( { aniExtBoo = false, layVarStr, onPatTasFun, staAppObj, tas
 					ariLabStr='Start date'
 					desIdeStr={ schNotStr }
 
-					onChange={ ( datIsoStr ) => onPatTasFun( { onceDate : datIsoStr < TAS_NAM_OBJ.curIsoFun() ? TAS_NAM_OBJ.curIsoFun() : datIsoStr } ) } // What: Clamped Once Date Commit. Why: A date earlier than today must never be committed as the start date. How: This commits the date, clamped up to today when it's earlier.
+					onChange={ ( datIsoStr ) => onPatTasFun( { onceDate : datIsoStr < TAS_NAM_OBJ.curIsoFun() ? TAS_NAM_OBJ.curIsoFun() : datIsoStr } ) } // What: On Change Handler. Why: A date earlier than today must never be committed as the start date. How: This commits the date, clamped up to today when it's earlier.
 					onEdiSetFun={ setOncEdiBoo }
 				/>{ /* What: Date Link Component. Why: A one-time reminder's start date can be amended in place, never earlier than today. How: This shows oncLabStr as a link, or an inline date input while oncEdiBoo is true. */ }
 			</p>
@@ -1128,7 +1128,7 @@ function SchEdiCom ( { aniExtBoo = false, layVarStr, onPatTasFun, staAppObj, tas
 
 
 						<WdyChiCom
-							value={ tasRcdObj.daysOfWeek || [] } // What: Weekdays Value Fallback. Why: The weekday chips need a list to read even before any day is set. How: This passes tasRcdObj.daysOfWeek, or an empty list when it's missing.
+							value={ tasRcdObj.daysOfWeek || [] } // What: Value. Why: The weekday chips need a list to read even before any day is set. How: This passes tasRcdObj.daysOfWeek, or an empty list when it's missing.
 
 							desIdeStr={ schNotStr }
 
@@ -1268,7 +1268,7 @@ function SchEdiCom ( { aniExtBoo = false, layVarStr, onPatTasFun, staAppObj, tas
 
 									dayCouNum={ 31 }
 									ordLabBoo={ true }
-									value={ tasRcdObj.dayOfMonth || 1 } // What: Day Of Month Fallback. Why: The select needs a day to show before one is set. How: This shows tasRcdObj.dayOfMonth, or 1 when it's missing or 0.
+									value={ tasRcdObj.dayOfMonth || 1 } // What: Value. Why: The select needs a day to show before one is set. How: This shows tasRcdObj.dayOfMonth, or 1 when it's missing or 0.
 
 									ariLabStr='Day of the month'
 									desIdeStr={ schNotStr }
@@ -1383,7 +1383,7 @@ function SchEdiCom ( { aniExtBoo = false, layVarStr, onPatTasFun, staAppObj, tas
 
 									dayCouNum={ 31 }
 									ordLabBoo={ false }
-									value={ tasRcdObj.day || 1 } // What: Day Value Fallback. Why: The day select needs a day to show before one is set. How: This shows tasRcdObj.day, or 1 when it's missing or 0.
+									value={ tasRcdObj.day || 1 } // What: Value. Why: The day select needs a day to show before one is set. How: This shows tasRcdObj.day, or 1 when it's missing or 0.
 
 									ariLabStr='Day'
 									desIdeStr={ schNotStr }
@@ -1465,7 +1465,7 @@ function SchEdiCom ( { aniExtBoo = false, layVarStr, onPatTasFun, staAppObj, tas
 					ariLabStr='Repeat'
 					desIdeStr={ repNotStr }
 
-					onChange={ ( modKeyStr ) => { // What: Repeat Change Handler. Why: interval is shared across interval/weekly/monthly/annual (each its own "every N ___"), so switching kind resets it to that kind's own sensible default instead of carrying over a number that meant something else a moment ago. How: This commits the new repeat kind plus a matching default interval.
+					onChange={ ( modKeyStr ) => { // What: On Change Handler. Why: interval is shared across interval/weekly/monthly/annual (each its own "every N ___"), so switching kind resets it to that kind's own sensible default instead of carrying over a number that meant something else a moment ago. How: This commits the new repeat kind plus a matching default interval.
 
 
 						if ( modKeyStr === tasRcdObj.repeat ) return; // What: Same Kind Guard. Why: A click on the kind already chosen should change nothing, so it must not reset the interval. How: This returns before the patch when modKeyStr is the current repeat kind.

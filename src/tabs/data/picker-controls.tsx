@@ -1478,7 +1478,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 											dayCouNum={ ancDimFun( draPicObj.anchorMonth ?? 1 ) } // What: Day Count Number. Why: One option is needed per possible day within the anchor month's longest length, counting February as 29 days. How: This sizes the select by ancDimFun.
 											ordLabBoo={ false }
-											value={ Math.min( draPicObj.anchorDay ?? 1, ancDimFun( draPicObj.anchorMonth ?? 1 ) ) } // What: Clamped Anchor Day Value. Why: A day saved for a longer month must not exceed what the chosen month can hold, or the select would match no option. How: This takes the smaller of anchorDay and the month's length from ancDimFun.
+											value={ Math.min( draPicObj.anchorDay ?? 1, ancDimFun( draPicObj.anchorMonth ?? 1 ) ) } // What: Value. Why: A day saved for a longer month must not exceed what the chosen month can hold, or the select would match no option. How: This takes the smaller of anchorDay and the month's length from ancDimFun.
 
 											ariLabStr='Anchor day'
 
@@ -1531,7 +1531,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 								locDayNum={ draPicObj.cadence === 'weekly' ? ( draPicObj.anchorDow ?? 0 ) : null } // What: Locked Day Number. Why: Only a weekly cadence pins its anchor weekday on. How: This passes anchorDow for a weekly cadence, otherwise null.
 								locTipStr={ draPicObj.cadence === 'weekly' ? CAD_NAM_OBJ.locTipFun( draPicObj.anchorDow ?? 0 ) : '' } // What: Locked Tip String. Why: The pinned anchor weekday explains why it can't be turned off. How: This passes CAD_NAM_OBJ.locTipFun's text for a weekly cadence, otherwise an empty string.
 								sizValStr='sm'
-								value={ draPicObj.daysOfWeek || [ ...DAY_IND_ARR ] } // What: Chosen Days Value. Why: A picker with no saved daysOfWeek runs on every day. How: This passes daysOfWeek, or all seven weekday numbers when it's unset.
+								value={ draPicObj.daysOfWeek || [ ...DAY_IND_ARR ] } // What: Value. Why: A picker with no saved daysOfWeek runs on every day. How: This passes daysOfWeek, or all seven weekday numbers when it's unset.
 
 								onChange={ ( dayValArr ) => patPicFun( { daysOfWeek : dayValArr } ) }
 							/>{ /* What: Weekday Chip Component. Why: This is the actual multi-select for which weekdays this picker runs on. How: This locks the anchor weekday when draPicObj.cadence is 'weekly', otherwise every day is freely toggleable. */ }
@@ -1683,7 +1683,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 								kinValStr='ghost'
 								sizValStr='sm'
 
-								onClick={ () => { reqFocFun( delButRef ); setConDelBoo( false ); } } // What: Close Confirm Click. Why: Backing out must leave focus on the footer's "Delete", where the person started. How: This asks for focus on delButRef, then closes the confirm.
+								onClick={ () => { reqFocFun( delButRef ); setConDelBoo( false ); } } // What: On Click Handler. Why: This is the close confirm click, and backing out must leave focus on the footer's "Delete", where the person started. How: This asks for focus on delButRef, then closes the confirm.
 							>Cancel</ButBasCom>{ /* What: Button Base Component. Why: Backing out of the confirm should not delete anything. How: This just closes the confirm row. */ }
 
 
@@ -1782,7 +1782,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 							kinValStr='danger'
 							sizValStr='sm'
 
-							onClick={ () => { reqFocFun( conCanRef ); setConDelBoo( true ); } } // What: Open Confirm Click. Why: The "Delete" button leaves the page when the confirm opens, so focus must move to the confirm's "Cancel". How: This asks for focus on conCanRef, then opens the confirm.
+							onClick={ () => { reqFocFun( conCanRef ); setConDelBoo( true ); } } // What: On Click Handler. Why: This is the open confirm click, and the "Delete" button leaves the page when the confirm opens, so focus must move to the confirm's "Cancel". How: This asks for focus on conCanRef, then opens the confirm.
 						>Delete</ButBasCom>{ /* What: Button Base Component. Why: This opens the inline delete confirm rather than deleting immediately. How: This sets conDelBoo true on click. */ }
 
 

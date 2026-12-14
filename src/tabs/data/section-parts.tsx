@@ -54,7 +54,7 @@ type CicProTyp = { chvSvgBoo? : boolean, claModObj : Record< string, string >, i
  *                          caller's chvDisSvg class, false by default.
  * @param props.claModObj - Class Module Object: The caller's own module
  *                          classes.
- * @param props.isaOpeBoo - Is-A Open Boolean: Whether the span reads as open
+ * @param props.isaOpeBoo - Is-An Open Boolean: Whether the span reads as open
  *                          and points down.
  * @param props.sizSteStr - Size Step String: The rhythm step the icon is
  *                          drawn at, bas by default.
@@ -82,7 +82,7 @@ function ChvDisCom ( { chvSvgBoo = false, claModObj, isaOpeBoo, sizSteStr = 'bas
 
 
 			<IcoSvgCom
-				className={ chvSvgBoo ? claModObj.chvDisSvg : undefined } // What: Chevron Icon Class. Why: Only some callers' icons take the chevron icon class. How: This sets chvDisSvg while chvSvgBoo is true.
+				className={ chvSvgBoo ? claModObj.chvDisSvg : undefined } // What: Class Name. Why: Only some callers' icons take the chevron icon class. How: This sets chvDisSvg while chvSvgBoo is true.
 
 				icoNamStr='chvEle'
 				sizSteStr={ sizSteStr } // What: Size Step String. Why: The caller picks how large the chevron is drawn. How: This passes the rhythm step, bas unless the caller names another.
@@ -677,7 +677,7 @@ function RowHeaCom ( { ariDesStr, ariExpBoo, ariInvBoo, ariLabStr, chvNesBoo, ch
 
 
 					<IcoSvgCom
-						className={ chvSvgBoo ? claModObj.chvDisSvg : undefined } // What: Chevron Icon Class. Why: Only some lists' icons take the chevron icon class. How: This sets chvDisSvg while chvSvgBoo is true.
+						className={ chvSvgBoo ? claModObj.chvDisSvg : undefined } // What: Class Name. Why: Only some lists' icons take the chevron icon class. How: This sets chvDisSvg while chvSvgBoo is true.
 
 						icoNamStr='chvEle'
 						sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px

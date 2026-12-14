@@ -642,7 +642,7 @@ function CadConCom ( { onChange, value } : CccProTyp ) : React.JSX.Element {
 
 										dayCouNum={ ancDimFun( norCadObj.anchorMonth ) } // What: Day Count Number. Why: The yearly anchor day can't run past the anchor month's own real length. How: This offers as many days as ancDimFun gives the anchor month.
 										ordLabBoo={ true }
-										value={ Math.min( norCadObj.anchorDay, ancDimFun( norCadObj.anchorMonth ) ) } // What: Clamped Anchor Day Value. Why: A stored anchor day can outlast a month change (e.g. the 31st after switching to April), which would leave the select with no matching option. How: This shows the anchor day capped at the anchor month's own day count.
+										value={ Math.min( norCadObj.anchorDay, ancDimFun( norCadObj.anchorMonth ) ) } // What: Value. Why: A stored anchor day can outlast a month change (e.g. the 31st after switching to April), which would leave the select with no matching option. How: This shows the anchor day capped at the anchor month's own day count.
 
 										ariLabStr='Anchor day'
 

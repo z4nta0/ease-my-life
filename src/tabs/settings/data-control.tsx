@@ -7,7 +7,7 @@ import cssModObj from './data-control.module.css';  // What: CSS Module Object. 
 import React     from 'react';                      // What: React. Why: DatConCom is built directly on React's own APIs. How: This is used directly (React.useEffect, for one) instead of importing individual named hooks.
 
 
-import { annAftFun    } from '../../ui/announce.ts';      // What: Announce After Reload Function. Why: A reset reloads the page, so its announcement has to be left for the next launch. How: This is called once after the wipe, just before the reload.
+import { annAftFun    } from '../../ui/announce.ts';      // What: Announce After Function. Why: A reset reloads the page, so its announcement has to be left for the next launch. How: This is called once after the wipe, just before the reload.
 import { annStaFun    } from '../../ui/announce.ts';      // What: Announce Status Function. Why: Actions here, such as export, need to speak a transient status to screen readers once they finish. How: This is called after those actions complete, sometimes assertively so it is not dropped by a focus move.
 import { ButBasCom    } from '../../ui/button.tsx';       // What: Button Base Component. Why: Actions in this section, such as install, are triggered from this shared button component. How: This is rendered throughout the section with varying kind/size/icon props.
 import { CarSurCom    } from '../../ui/card-surface.tsx'; // What: Card Surface Component. Why: The section's rows sit inside this shared bordered container. How: This wraps every row below.
@@ -955,7 +955,7 @@ function DatConCom ( { accSynObj, actStoObj, cliKeyRef, onNavHomFun, staAppObj }
 							kinValStr='primary'
 							sizValStr='sm'
 
-							onClick={ () => { cliKeyRef.current = 'ins'; void onInsAppFun(); } } // What: Install Click Handler. Why: An accepted install removes this button, so the focus effect below needs to know it was the one pressed. How: This marks the press in cliKeyRef, then runs the install prompt.
+							onClick={ () => { cliKeyRef.current = 'ins'; void onInsAppFun(); } } // What: On Click Handler. Why: An accepted install removes this button, so the focus effect below needs to know it was the one pressed. How: This marks the press in cliKeyRef, then runs the install prompt.
 						>Install app</ButBasCom> // What: Button Base Component. Why: This is the actual trigger for the native install prompt. How: This calls onInsAppFun when clicked. Its data-element-name-hook is read by the tours.
 
 
@@ -987,7 +987,7 @@ function DatConCom ( { accSynObj, actStoObj, cliKeyRef, onNavHomFun, staAppObj }
 							kinValStr='secondary'
 							sizValStr='sm'
 
-							onClick={ () => { cliKeyRef.current = 'pro'; void onProDatFun(); } } // What: Protect Click Handler. Why: A granted request removes this button, so the focus effect below needs to know it was the one pressed. How: This marks the press in cliKeyRef, then runs the persistence request.
+							onClick={ () => { cliKeyRef.current = 'pro'; void onProDatFun(); } } // What: On Click Handler. Why: A granted request removes this button, so the focus effect below needs to know it was the one pressed. How: This marks the press in cliKeyRef, then runs the persistence request.
 						>Protect Data</ButBasCom> // What: Button Base Component. Why: This is the actual trigger for the storage-persistence request. How: This calls onProDatFun when clicked. Its data-element-name-hook is read by the tours.
 
 
@@ -1228,7 +1228,7 @@ function DatConCom ( { accSynObj, actStoObj, cliKeyRef, onNavHomFun, staAppObj }
 						kinValStr='secondary'
 						sizValStr='sm'
 
-						onClick={ () => filInpRef.current && filInpRef.current.click() } // What: Import Click Handler. Why: The visible button stands in for the hidden file input. How: This calls the input's click() once filInpRef holds it.
+						onClick={ () => filInpRef.current && filInpRef.current.click() } // What: On Click Handler. Why: The visible button stands in for the hidden file input. How: This calls the input's click() once filInpRef holds it.
 					>Import</ButBasCom> // What: Button Base Component. Why: This is the actual trigger that opens the native file picker. How: This calls the hidden file input's own click() when clicked.
 
 
@@ -1297,7 +1297,7 @@ function DatConCom ( { accSynObj, actStoObj, cliKeyRef, onNavHomFun, staAppObj }
 
 							aria-describedby='resDesSpa'
 
-							onClick={ () => void resRunFun( false ) } // What: Reset Confirm Click Handler. Why: Confirming wipes this device, and signs it out first when an account is signed in. How: This runs the reset without deleting the cloud copy.
+							onClick={ () => void resRunFun( false ) } // What: On Click Handler. Why: Confirming wipes this device, and signs it out first when an account is signed in. How: This runs the reset without deleting the cloud copy.
 						>{ accSynObj.accUsrObj ? 'Reset this device' : 'Reset' }</ButBasCom>{ /* What: Button Base Component. Why: This is the actual, final confirmation that wipes this device's data. How: This runs the reset, its label naming the device when an account's cloud copy would stay. */ }
 
 
@@ -1314,7 +1314,7 @@ function DatConCom ( { accSynObj, actStoObj, cliKeyRef, onNavHomFun, staAppObj }
 
 								aria-describedby='resDesSpa'
 
-								onClick={ () => void resRunFun( true ) } // What: Cloud Reset Click Handler. Why: The person wants the cloud copy gone too. How: This deletes it, signs out, and wipes the device.
+								onClick={ () => void resRunFun( true ) } // What: On Click Handler. Why: The person wants the cloud copy gone too. How: This deletes it, signs out, and wipes the device.
 							>Reset and delete cloud copy</ButBasCom> // What: Button Base Component. Why: This is the second reset, for a signed-in person who wants the cloud copy gone too. How: This runs resRunFun( true ) when clicked, and is disabled while resBusBoo is true. Its data-element-name-hook is read by the test suites.
 
 
@@ -1344,7 +1344,7 @@ function DatConCom ( { accSynObj, actStoObj, cliKeyRef, onNavHomFun, staAppObj }
 						kinValStr='danger'
 						sizValStr='sm'
 
-						onClick={ () => { // What: Reset Open Click Handler. Why: Pressing "Reset" should open the confirm pair without a stale message lingering beside it. How: This clears resMesStr, then opens the confirmation.
+						onClick={ () => { // What: On Click Handler. Why: Pressing "Reset" should open the confirm pair without a stale message lingering beside it. How: This clears resMesStr, then opens the confirmation.
 
 
 							setResMesStr( null ); // What: Reset Message Clear. Why: An older confirmation message shouldn't sit beside a fresh confirm. How: This resets resMesStr back to null.
