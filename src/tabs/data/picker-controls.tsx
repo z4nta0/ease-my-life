@@ -154,7 +154,7 @@ function FilRowCom ( { butLabStr, isaDisBoo, onFilActFun, rowNamStr, rowSumEle }
 
 
 
-type SlcProTyp = { ariActBoo? : boolean, ariCheBoo? : boolean, ariLabStr : string, expPhrEle : React.ReactNode, fadExpBoo? : boolean, onTogFun : () => void, setNamStr : string, swiRolStr? : 'switch' }; // What: Setting-Line-Component Props Type. Why: Each setting row names itself, explains its current state, can cross-fade that explanation, and hands its switch the state, label, role, and action. How: This types SetLinCom's props.
+type SlcProTyp = { ariActBoo? : boolean, ariCheBoo? : boolean, ariLabStr : string, expPhrEle : React.ReactNode, fadExpBoo? : boolean, onTogSetFun : () => void, setNamStr : string, swiRolStr? : 'switch' }; // What: Setting-Line-Component Props Type. Why: Each setting row names itself, explains its current state, can cross-fade that explanation, and hands its switch the state, label, role, and action. How: This types SetLinCom's props.
 
 // #region SetLinCom
 
@@ -169,31 +169,31 @@ type SlcProTyp = { ariActBoo? : boolean, ariCheBoo? : boolean, ariLabStr : strin
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param props.ariActBoo - ARIA Active Boolean: The switch's pressed state,
- *                          for a pressed button; also keys the cross-fade.
- * @param props.ariCheBoo - ARIA Checked Boolean: The switch's checked state,
- *                          for a switch role; omitted for a pressed button.
- * @param props.ariLabStr - ARIA Label String: The switch's accessible name.
- * @param props.expPhrEle - Explanation Phrase Element: The explanation of the
- *                          setting's current state.
- * @param props.fadExpBoo - Fade Explanation Boolean: Whether the explanation
- *                          cross-fades between its two versions.
- * @param props.onTogFun  - On Toggle Function: Called when the switch is
- *                          pressed.
- * @param props.setNamStr - Setting Name String: The setting's own name.
- * @param props.swiRolStr - Switch Role String: The switch's role, omitted for
- *                          a plain button.
+ * @param props.ariActBoo   - ARIA Active Boolean: The switch's pressed state,
+ *                            for a pressed button; also keys the cross-fade.
+ * @param props.ariCheBoo   - ARIA Checked Boolean: The switch's checked state,
+ *                            for a switch role; omitted for a pressed button.
+ * @param props.ariLabStr   - ARIA Label String: The switch's accessible name.
+ * @param props.expPhrEle   - Explanation Phrase Element: The explanation of
+ *                            the setting's current state.
+ * @param props.fadExpBoo   - Fade Explanation Boolean: Whether the explanation
+ *                            cross-fades between its two versions.
+ * @param props.onTogSetFun - On Toggle Setting Function: Called when the
+ *                            switch is pressed.
+ * @param props.setNamStr   - Setting Name String: The setting's own name.
+ * @param props.swiRolStr   - Switch Role String: The switch's role, omitted
+ *                            for a plain button.
  *
  * @returns The setting row.
  *
  * @example
  * ```tsx
- * SetLinCom({ ariLabStr, onTogFun, setNamStr, ... }) // => <SetLinCom />
+ * SetLinCom({ ariLabStr, onTogSetFun, setNamStr, ... }) // => <SetLinCom />
  * ```
  *
 */
 
-function SetLinCom ( { ariActBoo, ariCheBoo, ariLabStr, expPhrEle, fadExpBoo, onTogFun, setNamStr, swiRolStr } : SlcProTyp ) : React.JSX.Element {
+function SetLinCom ( { ariActBoo, ariCheBoo, ariLabStr, expPhrEle, fadExpBoo, onTogSetFun, setNamStr, swiRolStr } : SlcProTyp ) : React.JSX.Element {
 
 
 	return (
@@ -232,7 +232,7 @@ function SetLinCom ( { ariActBoo, ariCheBoo, ariLabStr, expPhrEle, fadExpBoo, on
 				ariCheBoo={ ariCheBoo }
 				ariLabStr={ ariLabStr }
 
-				onTogFun={ onTogFun }
+				onTogSwiFun={ onTogSetFun }
 			/>{ /* What: Toggle Switch Component. Why: This is the actual on/off control for the setting. How: This passes the switch its state, label, role, and action. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
@@ -1154,7 +1154,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 					ariCheBoo={ conAttBoo }
 					ariLabStr='Attach a conditional'
 
-					onTogFun={ () => { // What: On Click Handler. Why: Flipping the switch off must also detach whatever conditional is attached. How: This toggles conAttBoo, clearing the draft's conditionalId when the new state is off.
+					onTogSetFun={ () => { // What: On Click Handler. Why: Flipping the switch off must also detach whatever conditional is attached. How: This toggles conAttBoo, clearing the draft's conditionalId when the new state is off.
 
 
 						setConAttBoo( !conAttBoo ); // What: Toggle Set Call. Why: The switch shows its new state. How: This flips conAttBoo.
@@ -1263,7 +1263,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 					ariActBoo={ draPicObj.includeInDaily }
 					ariLabStr={ `${ draPicObj.includeInDaily ? 'Remove from' : 'Add to' } the Daily Generator` } // What: Switch Label. Why: The accessible name should say what pressing the switch does. How: This reads "Remove from the Daily Generator" while the picker is in the Daily Generator and "Add to the Daily Generator" while it isn't.
 
-					onTogFun={ () => patPicFun( { includeInDaily : !draPicObj.includeInDaily } ) } // What: On Click Handler. Why: The switch adds or removes this picker from the Daily Generator, as part of the draft. How: This flips the draft's includeInDaily.
+					onTogSetFun={ () => patPicFun( { includeInDaily : !draPicObj.includeInDaily } ) } // What: On Click Handler. Why: The switch adds or removes this picker from the Daily Generator, as part of the draft. How: This flips the draft's includeInDaily.
 				/>{ /* What: Setting Line Component. Why: The Daily Generator membership toggle needs its own labeled row. How: This renders the row's name, its explanation of whether the picker runs with the generator, and its switch. Its row's data-element-name-hook is read by help mode. */ }
 
 
@@ -1552,7 +1552,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 							ariActBoo={ !!draPicObj.skipHolidays }
 							ariLabStr='Skip on holidays'
 
-							onTogFun={ () => patPicFun( { skipHolidays : !draPicObj.skipHolidays } ) }
+							onTogSetFun={ () => patPicFun( { skipHolidays : !draPicObj.skipHolidays } ) }
 						/>{ /* What: Setting Line Component. Why: The skip-on-holidays toggle needs its own labeled row. How: This renders the row's name, its explanation of whether holidays are skipped, and its switch. Its row's data-element-name-hook is read by help mode. */ }
 
 
@@ -1593,7 +1593,7 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 					ariActBoo={ !!draPicObj.avoidDuplicates }
 					ariLabStr='Avoid duplicate items'
 
-					onTogFun={ () => patPicFun( { avoidDuplicates : !draPicObj.avoidDuplicates } ) }
+					onTogSetFun={ () => patPicFun( { avoidDuplicates : !draPicObj.avoidDuplicates } ) }
 				/>{ /* What: Setting Line Component. Why: The avoid-duplicate-items toggle needs its own labeled row. How: This renders the row's name, its explanation of whether duplicates are avoided, and its switch. Its row's data-element-name-hook is read by help mode. */ }
 
 

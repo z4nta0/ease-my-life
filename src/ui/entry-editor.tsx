@@ -566,7 +566,7 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 						ariLabStr={ iteDatObj.vacation ? 'Activate' : 'Deactivate' } // What: Toggle Label Text. Why: The switch's accessible name says what a press does. How: This reads "Activate" while the item is inactive and "Deactivate" otherwise.
 						claModObj={ cssModObj }
 
-						onTogFun={ () => onPatIteFun( { vacation : !iteDatObj.vacation } ) }
+						onTogSwiFun={ () => onPatIteFun( { vacation : !iteDatObj.vacation } ) }
 					/>{ /* What: Toggle Switch Component. Why: This is the actual "Active"/"Inactive" toggle control. How: This flips the draft's vacation flag via onPatIteFun, marked pressed while the item is active. Its button carries a data-element-name-hook that help mode and the test suites read. */ }
 
 
