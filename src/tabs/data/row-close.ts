@@ -148,25 +148,26 @@ function canRowFun< T > ( draDatObj : T | null, hanDraRef : RefObject< T | null 
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param finFun - Finish Function: The work to run once the row has closed.
+ * @param finWorFun - Finish Work Function: The work to run once the row has
+ *                    closed.
  *
  * @returns This function does not return anything.
  *
  * @example
  * ```ts
- * finRowFun(finFun) // => void
+ * finRowFun(finWorFun) // => void
  * ```
  *
 */
 
-function finRowFun ( finFun : () => void ) : void {
+function finRowFun ( finWorFun : () => void ) : void {
 
 
-	if ( redMotFun() ) { finFun(); return; } // What: Reduced Motion Guard. Why: A user who prefers reduced motion should see this happen instantly. How: This calls finFun synchronously and returns early.
+	if ( redMotFun() ) { finWorFun(); return; } // What: Reduced Motion Guard. Why: A user who prefers reduced motion should see this happen instantly. How: This calls finWorFun synchronously and returns early.
 
 
 
-	setTimeout( finFun, durMilFun( 'p02' ) ); // What: Deferred Finish Call. Why: The finish work must wait until the collapse animation finishes. How: This calls finFun after the collapse animation's own p02 duration step. // Duration Base Plus 2 ~= 277.0ms
+	setTimeout( finWorFun, durMilFun( 'p02' ) ); // What: Deferred Finish Call. Why: The finish work must wait until the collapse animation finishes. How: This calls finWorFun after the collapse animation's own p02 duration step. // Duration Base Plus 2 ~= 277.0ms
 
 
 }

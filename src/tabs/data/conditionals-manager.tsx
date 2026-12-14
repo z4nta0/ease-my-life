@@ -529,27 +529,27 @@ function ConManCom ( { actStoObj, staAppObj } : CmcProTyp ) : React.JSX.Element 
 	 *
 	 * @author z4nta0 <https://github.com/z4nta0>
 	 *
-	 * @param finFun - Finish Function: The work to run once the row has
-	 *                 collapsed, such as dropping the draft or writing to
-	 *                 the store.
+	 * @param finWorFun - Finish Work Function: The work to run once the row
+	 *                    has collapsed, such as dropping the draft or
+	 *                    writing to the store.
 	 *
 	 * @returns This function does not return anything.
 	 *
 	 * @example
 	 * ```ts
-	 * aniFinFun(finFun) // => void
+	 * aniFinFun(finWorFun) // => void
 	 * ```
 	 *
 	*/
 
-	const aniFinFun = ( finFun : () => void ) => { // What: Animation Finish Function. Why: Cancelling, deleting, and saving a conditional's row all close it, then finish either at once or after its collapse. How: This closes the row, then calls finFun immediately when motion is reduced, otherwise after the p02 duration step.
+	const aniFinFun = ( finWorFun : () => void ) => { // What: Animation Finish Function. Why: Cancelling, deleting, and saving a conditional's row all close it, then finish either at once or after its collapse. How: This closes the row, then calls finWorFun immediately when motion is reduced, otherwise after the p02 duration step.
 
 
 		setOpeIdeStr( null ); // What: Row Collapse Call. Why: Collapsing the row's own open state is what triggers its ColDisCom to animate shut, and the finish work waits for that. How: This resets opeIdeStr to null.
 
 
 
-		finRowFun( finFun ); // What: Row Finish Call. Why: The finish work must wait until the collapse animation finishes, or run at once under reduced motion. How: This calls finRowFun with finFun.
+		finRowFun( finWorFun ); // What: Row Finish Call. Why: The finish work must wait until the collapse animation finishes, or run at once under reduced motion. How: This calls finRowFun with finWorFun.
 
 
 	};
