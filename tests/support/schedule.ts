@@ -106,7 +106,7 @@ const eveNthFun = ( intValNum : number, uniCouNum : number ) : boolean => intVal
  * @param monValNum - Month Value Number: The month, from 1 to 12.
  * @param nthOrdNum - Nth Ordinal Number: Which occurrence of the weekday, in
  *                    nth-weekday mode.
- * @param nthWekNum - Nth Weekday Number: The weekday, in nth-weekday mode.
+ * @param nthWdyNum - Nth Weekday Number: The weekday, in nth-weekday mode.
  * @param dayValNum - Day Value Number: The date the rule names, clamped to the
  *                    month's length outside nth-weekday mode.
  *
@@ -119,7 +119,7 @@ const eveNthFun = ( intValNum : number, uniCouNum : number ) : boolean => intVal
  *
 */
 
-const monDayFun = ( nthModBoo : boolean, yeaValNum : number, monValNum : number, nthOrdNum : number, nthWekNum : number, dayValNum : number ) : number => nthModBoo ? nthDayFun( yeaValNum, monValNum, nthOrdNum, nthWekNum ) : Math.min( dayValNum, dimValFun( yeaValNum, monValNum ) ); // What: Month Day Function. Why: Monthly and yearly rules share one way to find their day. How: This picks the nth weekday or the clamped date.
+const monDayFun = ( nthModBoo : boolean, yeaValNum : number, monValNum : number, nthOrdNum : number, nthWdyNum : number, dayValNum : number ) : number => nthModBoo ? nthDayFun( yeaValNum, monValNum, nthOrdNum, nthWdyNum ) : Math.min( dayValNum, dimValFun( yeaValNum, monValNum ) ); // What: Month Day Function. Why: Monthly and yearly rules share one way to find their day. How: This picks the nth weekday or the clamped date.
 
 // #endregion monDayFun
 
