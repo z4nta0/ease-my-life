@@ -43,7 +43,7 @@ import type { HelIteTyp } from './catalog-item.ts'; // What: Help Item Type. Why
 
 // #region Constants
 
-const STR_BOD_ELE : React.JSX.Element = <>This shows your current streak of consecutive days where you’ve completed all items in your todo list.</>; // What: Streak Body Element. Why: The all-time and the picker-scoped streak tips explain the streak in the same words. How: Both items' bodEle read this one element.
+const STK_BOD_ELE : React.JSX.Element = <>This shows your current streak of consecutive days where you’ve completed all items in your todo list.</>; // What: Streak Body Element. Why: The all-time and the picker-scoped streak tips explain the streak in the same words. How: Both items' bodEle read this one element.
 
 
 
@@ -123,7 +123,7 @@ const STA_HEL_ARR : HelIteTyp[] = [ // What: Stats Help Array. Why: This is the 
 		selStr    : '[data-element-name-hook~="staStkDiv"]:not([data-picker-scope-active])',
 		titStr    : 'Day Streak',
 
-		bodEle : STR_BOD_ELE
+		bodEle : STK_BOD_ELE
 
 
 	},
@@ -179,7 +179,7 @@ const STA_HEL_ARR : HelIteTyp[] = [ // What: Stats Help Array. Why: This is the 
 		selStr    : '[data-element-name-hook~="staStkDiv"][data-picker-scope-active]',
 		titStr    : 'Picker Day Streak',
 
-		bodEle : STR_BOD_ELE
+		bodEle : STK_BOD_ELE
 
 
 	},

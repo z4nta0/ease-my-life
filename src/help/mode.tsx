@@ -908,13 +908,13 @@ function HelOveCom ( { actModBoo, helIteArr, onCloAllFun } : HocProTyp ) : React
 
 	// #region Overlay Leave
 
-	const ovlLeaObj = useLeaMouFun< boolean >( actModBoo ? true : null ); // What: Overlay Leave Object. Why: The overlay must stay mounted through its fade out after help mode turns off. How: This holds the overlay through its leave, until its fade out's end event unmounts it.
+	const oveLeaObj = useLeaMouFun< boolean >( actModBoo ? true : null ); // What: Overlay Leave Object. Why: The overlay must stay mounted through its fade out after help mode turns off. How: This holds the overlay through its leave, until its fade out's end event unmounts it.
 
 
 	React.useEffect( () => { // What: Overlay State Clear Effect. Why: No rect, open tip, or toggle cutout should stay considered on-screen once help mode is off, but the leaving overlay still draws them until its fade out ends. How: This resets the rect map, open tip, and toggle rect once help mode is off and its leave is over, leaving each as it is when already empty.
 
 
-		if ( actModBoo || ovlLeaObj.cloBoo ) return; // What: Still Shown Guard. Why: Clearing must wait for help mode to be off and its leave to be over. How: This bails out while help mode is on or the overlay is still leaving.
+		if ( actModBoo || oveLeaObj.cloBoo ) return; // What: Still Shown Guard. Why: Clearing must wait for help mode to be off and its leave to be over. How: This bails out while help mode is on or the overlay is still leaving.
 
 
 
@@ -925,13 +925,13 @@ function HelOveCom ( { actModBoo, helIteArr, onCloAllFun } : HocProTyp ) : React
 		setTogRecObj( null ); // What: Toggle Rect Clear. Why: The toggle button's own cutout must disappear along with everything else. How: This resets togRecObj back to null.
 
 
-	}, [ actModBoo, ovlLeaObj.cloBoo ] ); // What: Effect Dependency Array. Why: This effect must re-run when help mode toggles or its leave ends. How: actModBoo and the leave's closing flag are both read by the guard above.
+	}, [ actModBoo, oveLeaObj.cloBoo ] ); // What: Effect Dependency Array. Why: This effect must re-run when help mode toggles or its leave ends. How: actModBoo and the leave's closing flag are both read by the guard above.
 
 	// #endregion Overlay Leave
 
 
 
-	if ( !actModBoo && !ovlLeaObj.cloBoo ) return null; // What: Inactive Guard. Why: Nothing at all should render once help mode itself is off and its leave is over. How: This returns null before building any of the JSX below, unless the overlay is still fading out.
+	if ( !actModBoo && !oveLeaObj.cloBoo ) return null; // What: Inactive Guard. Why: Nothing at all should render once help mode itself is off and its leave is over. How: This returns null before building any of the JSX below, unless the overlay is still fading out.
 
 
 
@@ -952,14 +952,14 @@ function HelOveCom ( { actModBoo, helIteArr, onCloAllFun } : HocProTyp ) : React
 			className={ cssModObj.modOveDiv }
 
 			data-element-name-hook='modOveDiv'
-			data-mode-leave-active={ ovlLeaObj.cloBoo || undefined }
+			data-mode-leave-active={ oveLeaObj.cloBoo || undefined }
 
-			inert={ ovlLeaObj.cloBoo } // What: Leaving Inert Flag. Why: A fading overlay's badges must take no click and no focus. How: This makes the whole overlay inert only while it is leaving.
+			inert={ oveLeaObj.cloBoo } // What: Leaving Inert Flag. Why: A fading overlay's badges must take no click and no focus. How: This makes the whole overlay inert only while it is leaving.
 
 			aria-label='Help mode'
 			role='region'
 
-			onAnimationEnd={ ovlLeaObj.onLeaEndFun }
+			onAnimationEnd={ oveLeaObj.onLeaEndFun }
 		>{ /* What: Mode Overlay Div Element. Why: This is HelOveCom's own root portaled element, a labelled region so the tips and badges sit inside a landmark. How: This wraps the dim-layer SVG, the rendered highlight spots, every badge, and at most one open tip below, and stays mounted and inert through its own fade out once help mode turns off. Its data-element-name-hook is read by the Escape handler to tell whether focus is inside the overlay. */ }
 
 
