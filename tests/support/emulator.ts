@@ -135,9 +135,10 @@ const manUrlFun = ( uidValStr : string ) : string => `${ FIR_EMU_STR }/v1/projec
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param adrStr - Address String: The emulator address to fetch.
- * @param inpObj - Input Object: The fetch options besides the headers,
- *                 such as the method and body. It defaults to none.
+ * @param fetAdrStr - Fetch Address String: The emulator address to fetch.
+ * @param inpOptObj - Input Option Object: The fetch options besides the
+ *                    headers, such as the method and body. It defaults to
+ *                    none.
  *
  * @returns A promise that resolves with the response.
  *
@@ -148,7 +149,7 @@ const manUrlFun = ( uidValStr : string ) : string => `${ FIR_EMU_STR }/v1/projec
  *
 */
 
-const ownFetFun = ( adrStr : string, inpObj : RequestInit = {} ) : Promise< Response > => fetch( adrStr, { ...inpObj, headers : OWN_HEA_OBJ } ); // What: Owner Fetch Function. Why: The tests read and write the cloud copy as the emulator's owner. How: This fetches with the owner token and the JSON type.
+const ownFetFun = ( fetAdrStr : string, inpOptObj : RequestInit = {} ) : Promise< Response > => fetch( fetAdrStr, { ...inpOptObj, headers : OWN_HEA_OBJ } ); // What: Owner Fetch Function. Why: The tests read and write the cloud copy as the emulator's owner. How: This fetches with the owner token and the JSON type.
 
 // #endregion ownFetFun
 
