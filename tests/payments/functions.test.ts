@@ -128,8 +128,8 @@ async function accNewFun ( verEmaBoo : boolean, staClaObj : object = {} ) : Prom
  *
  * @param ideTokStr - Identifier Token String: The buyer's ID token, or an
  *                    empty one for someone not signed in.
- * @param urlStr    - URL String: The checkout address, defaulting to the live
- *                    site's.
+ * @param cheUrlStr - Checkout URL String: The checkout address, defaulting to
+ *                    the live site's.
  *
  * @returns The request.
  *
@@ -140,10 +140,10 @@ async function accNewFun ( verEmaBoo : boolean, staClaObj : object = {} ) : Prom
  *
 */
 
-function cheReqFun ( ideTokStr : string, urlStr : string = 'https://easemylife.app/.netlify/functions/checkout' ) : Request {
+function cheReqFun ( ideTokStr : string, cheUrlStr : string = 'https://easemylife.app/.netlify/functions/checkout' ) : Request {
 
 
-	return new Request( urlStr, { // What: Checkout Request Return. Why: The handler takes a Request. How: This builds a post carrying the token.
+	return new Request( cheUrlStr, { // What: Checkout Request Return. Why: The handler takes a Request. How: This builds a post carrying the token.
 
 
 		headers : { 'Authorization' : `Bearer ${ ideTokStr }` }, // What: Authorization Headers Value. Why: The handler verifies the buyer's token. How: This sends it as a bearer token.
