@@ -616,7 +616,7 @@ test( 'simulated days follow the scheduling rules', async ( { page : curPagObj }
 
 
 
-		const cheCarFun = async ( hooNamStr : string, expTexStr : string ) => { // What: Card Check Function. Why: A headline card and a scope card are compared with their expected figure the same way. How: This reads the card's number and reports a mismatch.
+		const cheCarFun = async ( hooNamStr : string, expTexStr : string ) => { // What: Check Card Function. Why: A headline card and a scope card are compared with their expected figure the same way. How: This reads the card's number and reports a mismatch.
 
 
 			const shoTexStr = await numTexFun( hooNamStr ); // What: Shown Text String. Why: The card's number as shown. How: This reads it.
