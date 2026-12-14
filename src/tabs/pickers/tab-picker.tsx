@@ -574,7 +574,7 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 						<BraMarCom
 							claNamStr={ cssModObj.braMarSvg }
 							cliIdeStr={ 'braMarCli--pic' }
-							hidBoo
+							isaHidBoo
 						/>{ /* What: Brand Mark Component. Why: This draws the small square "Ease My Life" logo mark. How: This renders the shared logo mark with its own class and a clip ID no other page header uses, hidden from screen readers. */ }
 
 

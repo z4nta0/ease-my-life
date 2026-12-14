@@ -3065,7 +3065,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 						<BraMarCom
 							claNamStr={ cssModObj.braMarSvg }
 							cliIdeStr={ 'braMarCli--sta' }
-							hidBoo
+							isaHidBoo
 						/>{ /* What: Brand Mark Component. Why: This draws the small square "Ease My Life" logo mark. How: This renders the shared logo mark with its own class and a clip ID no other page header uses, hidden from screen readers. */ }
 
 

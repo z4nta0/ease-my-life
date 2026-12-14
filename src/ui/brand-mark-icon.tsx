@@ -32,7 +32,7 @@ import { BRA_MAR_STR } from './brand-mark.ts'; // What: Brand Mark String. Why: 
 
 // #region Components
 
-type BmcProTyp = { claNamStr? : string, cliIdeStr? : string, hidBoo? : boolean }; // What: Brand-Mark-Component Props Type. Why: Each logo mark names its own class and clip ID, and whether it is hidden from screen readers. How: This types BraMarCom's props, all optional.
+type BmcProTyp = { claNamStr? : string, cliIdeStr? : string, isaHidBoo? : boolean }; // What: Brand-Mark-Component Props Type. Why: Each logo mark names its own class and clip ID, and whether it is hidden from screen readers. How: This types BraMarCom's props, all optional.
 
 // #region BraMarCom
 
@@ -53,19 +53,19 @@ type BmcProTyp = { claNamStr? : string, cliIdeStr? : string, hidBoo? : boolean }
  * @param props.cliIdeStr - Clip Identifier String: The clipPath's ID, which
  *                          selects the full badge; omitted for the glyph
  *                          alone.
- * @param props.hidBoo    - Hidden Boolean: Whether the SVG is hidden from
+ * @param props.isaHidBoo - Is-A Hidden Boolean: Whether the SVG is hidden from
  *                          screen readers, omitted for shown.
  *
  * @returns The logo mark.
  *
  * @example
  * ```tsx
- * BraMarCom({ claNamStr, cliIdeStr, hidBoo }) // => <BraMarCom />
+ * BraMarCom({ claNamStr, cliIdeStr, isaHidBoo }) // => <BraMarCom />
  * ```
  *
 */
 
-function BraMarCom ( { claNamStr, cliIdeStr, hidBoo } : BmcProTyp ) : React.JSX.Element {
+function BraMarCom ( { claNamStr, cliIdeStr, isaHidBoo } : BmcProTyp ) : React.JSX.Element {
 
 
 	return (
@@ -77,7 +77,7 @@ function BraMarCom ( { claNamStr, cliIdeStr, hidBoo } : BmcProTyp ) : React.JSX.
 			fill='none'
 			viewBox='8 8 528 528'
 
-			aria-hidden={ hidBoo || undefined }
+			aria-hidden={ isaHidBoo || undefined }
 		>{ /* What: Brand Mark SVG Element. Why: This draws the small square "Ease My Life" logo mark. How: This is a fixed-viewBox icon whose full form is a grid, a rounded-square badge outline, and a clipped glyph path, and whose simplified form is the glyph alone. */ }
 
 
