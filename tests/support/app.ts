@@ -70,8 +70,8 @@ const TIP_URL_STR = '/robots.txt?tip-page';                      // What: Tip UR
  * @author z4nta0 <https://github.com/z4nta0>
  *
  * @param curPagObj - Current Page Object: The page running the app.
- * @param scoObj    - Scope Object: The page or the draft's locator that holds
- *                    the add button and the rows.
+ * @param scoLocObj - Scope Locator Object: The page or the draft's locator
+ *                    that holds the add button and the rows.
  * @param addHooStr - Add Hook String: The identity hook of the add button,
  *                    which the form and the draft name differently.
  * @param iteNamArr - Item Name Array: The names to give the items, in order.
@@ -86,17 +86,17 @@ const TIP_URL_STR = '/robots.txt?tip-page';                      // What: Tip UR
  *
 */
 
-const addIteFun = async ( curPagObj : Page, scoObj : Locator | Page, addHooStr : string, iteNamArr : string[] ) : Promise< void > => { // What: Add Items Function. Why: Several suites build a picker with items. How: This adds each named item through its own row.
+const addIteFun = async ( curPagObj : Page, scoLocObj : Locator | Page, addHooStr : string, iteNamArr : string[] ) : Promise< void > => { // What: Add Items Function. Why: Several suites build a picker with items. How: This adds each named item through its own row.
 
 
 	for ( const iteNamStr of iteNamArr ) { // What: Item Add Loop. Why: A picker needs its items to be created. How: This adds each in turn.
 
 
-		await scoObj.locator( `[data-element-name-hook~="${ addHooStr }"]` ).click(); // What: Item Add Call. Why: Each item starts from the add button. How: This opens a new row.
+		await scoLocObj.locator( `[data-element-name-hook~="${ addHooStr }"]` ).click(); // What: Item Add Call. Why: Each item starts from the add button. How: This opens a new row.
 
-		await scoObj.locator( '[data-element-name-hook~="rowNamInp"]' ).last().fill( iteNamStr ); // What: Item Name Call. Why: Each item needs a name. How: This types it.
+		await scoLocObj.locator( '[data-element-name-hook~="rowNamInp"]' ).last().fill( iteNamStr ); // What: Item Name Call. Why: Each item needs a name. How: This types it.
 
-		await scoObj.locator( '[data-element-name-hook~="iteSavBut"]' ).last().click(); // What: Item Save Call. Why: The item joins the picker's pool. How: This saves it.
+		await scoLocObj.locator( '[data-element-name-hook~="iteSavBut"]' ).last().click(); // What: Item Save Call. Why: The item joins the picker's pool. How: This saves it.
 
 		await curPagObj.waitForTimeout( 600 ); // What: Row Settle Wait. Why: A saved row commits after its close animation. How: This waits for it.
 
@@ -298,11 +298,11 @@ const neiRemFun = async ( curPagObj : Page, namKeyStr : string ) => { // What: N
 
 	const allCarLoc = curPagObj.locator( REM_CAR_STR ); // What: Due Card Locator. Why: The neighbor is whichever due card follows or precedes the removed one. How: This finds every real reminder card.
 
-	const namArr = await allCarLoc.evaluateAll( ( eleArr, cheButStr ) => eleArr.map( ( curRefEle ) => curRefEle.querySelector( cheButStr )?.getAttribute( 'aria-label' ) ?? '' ), CHE_BUT_STR ); // What: Check Label Array. Why: Each card's check button is named for its reminder. How: This reads each card's check label.
+	const namCheArr = await allCarLoc.evaluateAll( ( carEleArr, cheButStr ) => carEleArr.map( ( curRefEle ) => curRefEle.querySelector( cheButStr )?.getAttribute( 'aria-label' ) ?? '' ), CHE_BUT_STR ); // What: Check Label Array. Why: Each card's check button is named for its reminder. How: This reads each card's check label.
 
-	const namIndNum = namArr.findIndex( ( labStr ) => labStr.includes( namKeyStr ) ); // What: Name Index Number. Why: The neighbor is counted from the removed card's place. How: This finds the first card whose label holds the name.
+	const namIndNum = namCheArr.findIndex( ( carLabStr ) => carLabStr.includes( namKeyStr ) ); // What: Name Index Number. Why: The neighbor is counted from the removed card's place. How: This finds the first card whose label holds the name.
 
-	const neiLabStr = namArr[ namIndNum + 1 ] ?? namArr[ namIndNum - 1 ]; // What: Neighbor Label String. Why: Focus goes to the next card's check button, else the previous one's. How: This reads the label after the card's, else the one before.
+	const neiLabStr = namCheArr[ namIndNum + 1 ] ?? namCheArr[ namIndNum - 1 ]; // What: Neighbor Label String. Why: Focus goes to the next card's check button, else the previous one's. How: This reads the label after the card's, else the one before.
 
 
 
@@ -533,7 +533,7 @@ const opeFixFun = async ( curPagObj : Page, dayIsoStr : string = FIX_DAY_STR ) :
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param carLoc    - Card Locator: The card holding the section.
+ * @param carSecLoc - Card Section Locator: The card holding the section.
  * @param labTexStr - Label Text String: The text of the section's toggle, such
  *                    as "Items".
  *
@@ -541,15 +541,15 @@ const opeFixFun = async ( curPagObj : Page, dayIsoStr : string = FIX_DAY_STR ) :
  *
  * @example
  * ```ts
- * await opeSecFun(carLoc, 'Items') // => Promise<void>
+ * await opeSecFun(carSecLoc, 'Items') // => Promise<void>
  * ```
  *
 */
 
-const opeSecFun = async ( carLoc : Locator, labTexStr : string ) : Promise< void > => { // What: Open Section Function. Why: A closed section hides what a test needs. How: This opens the section's toggle when it reads closed.
+const opeSecFun = async ( carSecLoc : Locator, labTexStr : string ) : Promise< void > => { // What: Open Section Function. Why: A closed section hides what a test needs. How: This opens the section's toggle when it reads closed.
 
 
-	await opeDisFun( carLoc.locator( '[data-element-name-hook~="catTogBut"]' ).filter( { hasText : labTexStr } ) ); // What: Section Toggle Open Call. Why: Each section has its own toggle, named for it. How: This finds the toggle holding the label and opens it when closed.
+	await opeDisFun( carSecLoc.locator( '[data-element-name-hook~="catTogBut"]' ).filter( { hasText : labTexStr } ) ); // What: Section Toggle Open Call. Why: Each section has its own toggle, named for it. How: This finds the toggle holding the label and opens it when closed.
 
 
 };
@@ -569,7 +569,7 @@ const opeSecFun = async ( carLoc : Locator, labTexStr : string ) : Promise< void
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param carLoc    - Card Locator: The card to open.
+ * @param carSecLoc - Card Section Locator: The card to open.
  * @param labTexStr - Label Text String: The text of the section's toggle, such
  *                    as "Items".
  *
@@ -577,17 +577,17 @@ const opeSecFun = async ( carLoc : Locator, labTexStr : string ) : Promise< void
  *
  * @example
  * ```ts
- * await opeCasFun(carLoc, 'Items') // => Promise<void>
+ * await opeCasFun(carSecLoc, 'Items') // => Promise<void>
  * ```
  *
 */
 
-const opeCasFun = async ( carLoc : Locator, labTexStr : string ) : Promise< void > => { // What: Open Card-Section Function. Why: Most steps need a card and one of its sections open together. How: This opens the card, then the section.
+const opeCasFun = async ( carSecLoc : Locator, labTexStr : string ) : Promise< void > => { // What: Open Card-Section Function. Why: Most steps need a card and one of its sections open together. How: This opens the card, then the section.
 
 
-	await opeCarFun( carLoc ); // What: Card Open Call. Why: A closed card hides its sections. How: This opens it when closed.
+	await opeCarFun( carSecLoc ); // What: Card Open Call. Why: A closed card hides its sections. How: This opens it when closed.
 
-	await opeSecFun( carLoc, labTexStr ); // What: Section Open Call. Why: A closed section hides its rows. How: This opens it when closed.
+	await opeSecFun( carSecLoc, labTexStr ); // What: Section Open Call. Why: A closed section hides its rows. How: This opens it when closed.
 
 
 };
