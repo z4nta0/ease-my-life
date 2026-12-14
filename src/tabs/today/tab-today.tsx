@@ -396,9 +396,9 @@ function OnbCarCom ( { carTitStr, children, className, expTexStr, icoNamStr, nee
 
 
 
-			<b className={ cssModObj.onbTitBol }>{ carTitStr }</b>{ /* What: Onboarding Title Bold Element. Why: This is the card's own heading. How: This renders titStr directly. */ }
+			<b className={ cssModObj.onbTitBol }>{ carTitStr }</b>{ /* What: Onboarding Title Bold Element. Why: This is the card's own heading. How: This renders carTitStr directly. */ }
 
-			<p className={ cssModObj.onbTexPar }>{ expTexStr }</p>{ /* What: Onboarding Text Paragraph Element. Why: The user needs to understand what the card is for. How: This renders texStr directly. */ }
+			<p className={ cssModObj.onbTexPar }>{ expTexStr }</p>{ /* What: Onboarding Text Paragraph Element. Why: The user needs to understand what the card is for. How: This renders expTexStr directly. */ }
 
 
 
@@ -463,7 +463,7 @@ function RaiGroCom ( { donCouNum, groNamStr, isaActBoo, isaRemBoo, onJumGroFun, 
 
 
 			<button
-				className={ isaRemBoo ? ` ${ cssModObj.raiGroBut }   ${ cssModObj.raiGroButReminders } ` : cssModObj.raiGroBut } // What: Rail Group Class Choice. Why: Only the Reminders entry carries the extra Reminders class. How: This adds raiGroButReminders to raiGroBut when remBoo is set.
+				className={ isaRemBoo ? ` ${ cssModObj.raiGroBut }   ${ cssModObj.raiGroButReminders } ` : cssModObj.raiGroBut } // What: Rail Group Class Choice. Why: Only the Reminders entry carries the extra Reminders class. How: This adds raiGroButReminders to raiGroBut when isaRemBoo is set.
 
 				data-rail-select-active={ isaActBoo || undefined } // What: Rail Select Active Attribute. Why: The group in view should stand out in the rail. How: This sets the presence-only attribute while this entry is the active group.
 
