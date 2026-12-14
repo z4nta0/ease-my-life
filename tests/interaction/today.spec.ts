@@ -271,7 +271,7 @@ test( 're-rolling and skipping animate and save', async ( { page : curPagObj } )
 
 	await rcdAniFun( curPagObj ); // What: Recording Start Call. Why: The re-roll spin is confirmed. How: This starts recording.
 
-	await rolCarObj.carLoc.locator( '[aria-label="Re-Roll"]' ).click(); // What: Re-Roll Click Call. Why: Re-rolls go through the real button. How: This clicks it.
+	await rolCarObj.uniCarLoc.locator( '[aria-label="Re-Roll"]' ).click(); // What: Re-Roll Click Call. Why: Re-rolls go through the real button. How: This clicks it.
 
 	await waiStaFun( curPagObj, ( staAppObj ) => staAppObj.pickLog.some( ( logRowObj ) => logRowObj.eid === rolCarObj.curEntObj.eid && logRowObj.outcome === 'rejected' ), 're-roll saved' ); // What: Re-Roll Save Wait. Why: The old pick must be rejected in the log. How: This waits for the rejected row.
 
@@ -289,7 +289,7 @@ test( 're-rolling and skipping animate and save', async ( { page : curPagObj } )
 
 	await rcdAniFun( curPagObj ); // What: Recording Restart Call. Why: The skip's slide-out is confirmed separately. How: This restarts recording.
 
-	await skiCarObj.carLoc.locator( '[aria-label="Skip"]' ).click(); // What: Skip Click Call. Why: Skips go through the real button. How: This clicks it.
+	await skiCarObj.uniCarLoc.locator( '[aria-label="Skip"]' ).click(); // What: Skip Click Call. Why: Skips go through the real button. How: This clicks it.
 
 	await waiStaFun( curPagObj, ( staAppObj ) => !staAppObj.today.entries.some( ( curEntObj ) => curEntObj.eid === skiCarObj.curEntObj.eid ), 'skip saved' ); // What: Skip Save Wait. Why: The entry must leave the list. How: This waits for it to go.
 

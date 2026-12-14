@@ -322,7 +322,7 @@ const runDayFun = async ( curPagObj : Page, dayIsoStr : string, dayIndNum : numb
 			const preIteStr = JSON.stringify( ( await reaStaFun( curPagObj ) )!.items ); // What: Previous Items String. Why: Skipping an undone entry changes no item. How: This records the items. // What: Non-Null Note. Why: The day's list was already saved. How: The ! tells TypeScript a state exists.
 
 
-			await skiCarObj.carLoc.locator( '[aria-label="Skip"]' ).click(); // What: Skip Click Call. Why: Skips go through the real button. How: This clicks the card's "Skip".
+			await skiCarObj.uniCarLoc.locator( '[aria-label="Skip"]' ).click(); // What: Skip Click Call. Why: Skips go through the real button. How: This clicks the card's "Skip".
 
 
 			const aftStaObj = await waiStaFun( curPagObj, ( staAppObj ) => !staAppObj.today.entries.some( ( curEntObj ) => curEntObj.eid === skiCarObj.curEntObj.eid ), 'entry skipped' ); // What: After State Object. Why: The skip is checked once saved. How: This waits for the entry to leave the list.
@@ -355,7 +355,7 @@ const runDayFun = async ( curPagObj : Page, dayIsoStr : string, dayIndNum : numb
 		if ( rolCarObj ) { // What: Re-Roll Branch. Why: A day without a qualifying pick re-rolls nothing. How: This runs only when one was found.
 
 
-			await rolCarObj.carLoc.locator( '[aria-label="Re-Roll"]' ).click(); // What: Re-Roll Click Call. Why: Re-rolls go through the real button. How: This clicks the card's "Re-Roll".
+			await rolCarObj.uniCarLoc.locator( '[aria-label="Re-Roll"]' ).click(); // What: Re-Roll Click Call. Why: Re-rolls go through the real button. How: This clicks the card's "Re-Roll".
 
 
 			const aftStaObj = await waiStaFun( curPagObj, ( staAppObj ) => staAppObj.pickLog.some( ( logRowObj ) => logRowObj.eid === rolCarObj.curEntObj.eid && logRowObj.source === 'reroll' ), 're-roll saved' ); // What: After State Object. Why: The re-roll is checked once saved. How: This waits for the new row.

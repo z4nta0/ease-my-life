@@ -85,7 +85,7 @@ const donCouFun = ( staAppObj : StaAppTyp ) : number => staAppObj.today.entries.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param ariLabStr - Aria Label String: The check button's label, or null
+ * @param ariLabStr - ARIA Label String: The check button's label, or null
  *                    when it has none.
  *
  * @returns The name the label holds.
@@ -163,7 +163,7 @@ async function picOneFun ( curPagObj : Page ) : Promise< void > {
  * @example
  * ```ts
  * await uniCarFun(curPagObj, staAppObj, (curEntObj) => !curEntObj.kind)
- * // => { carLoc, curEntObj }
+ * // => { uniCarLoc, curEntObj }
  * ```
  *
 */
@@ -199,7 +199,7 @@ const uniCarFun = async ( curPagObj : Page, staAppObj : StaAppTyp, conTesFun : (
 
 			curEntObj, // What: Current Entry Object. Why: The caller checks the click against this entry. How: This passes the qualifying entry.
 
-			carLoc : curPagObj.locator( ENT_CAR_STR ).filter( { has : curPagObj.locator( `${ CHE_BUT_STR }[aria-label="Mark ${ namTexStr } complete"]` ) } ) // What: Card Locator. Why: The caller clicks within this card. How: This finds the card holding the entry's check button.
+			uniCarLoc : curPagObj.locator( ENT_CAR_STR ).filter( { has : curPagObj.locator( `${ CHE_BUT_STR }[aria-label="Mark ${ namTexStr } complete"]` ) } ) // What: Unique Card Locator. Why: The caller clicks within this card. How: This finds the card holding the entry's check button.
 
 
 		};
