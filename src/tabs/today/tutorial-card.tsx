@@ -39,7 +39,7 @@ import { useFocHanFun } from '../../ui/focus-handoff.ts';  // What: Use Focus Ha
 
 // #region Components
 
-type TacProTyp = { bloReaStr : string | null, cheExiBoo? : boolean, claModObj? : Record< string, string >, extClaStr? : string, hooNamStr? : string, metClaStr? : string, metLabStr : string, neeAttBoo? : boolean, onCanFun : () => void, onPlaFun : () => void, onUncFun : () => void, timEstStr : string, tutDonBoo : boolean, tutKinStr : string, tutLabStr : string, tutNamEle : React.ReactNode }; // What: Tutorial-Card-Component Props Type. Why: A tutorial launcher card shows one tutorial's wording and state and reports Play, uncheck, and Cancel presses, and a caller that styles it from its own module names its classes. How: This types TutCarCom's props, with the caller's classes, extra class, hook, meta label class, and needs-attention flag optional.
+type TacProTyp = { bloReaStr : string | null, cheExiBoo? : boolean, claModObj? : Record< string, string >, extClaStr? : string, hooNamStr? : string, metClaStr? : string, metLabStr : string, neeAttBoo? : boolean, onCanCarFun : () => void, onPlaCarFun : () => void, onUncCarFun : () => void, timEstStr : string, tutDonBoo : boolean, tutKinStr : string, tutLabStr : string, tutNamEle : React.ReactNode }; // What: Tutorial-Card-Component Props Type. Why: A tutorial launcher card shows one tutorial's wording and state and reports Play, uncheck, and Cancel presses, and a caller that styles it from its own module names its classes. How: This types TutCarCom's props, with the caller's classes, extra class, hook, meta label class, and needs-attention flag optional.
 
 // #region TutCarCom
 
@@ -48,58 +48,61 @@ type TacProTyp = { bloReaStr : string | null, cheExiBoo? : boolean, claModObj? :
  *
  * @summary
  * A tutorial launcher card: it shows one tutorial's check, label, and meta
- * line, calls onPlaFun, onUncFun, or onCanFun for its Play, uncheck, and
- * "Cancel" presses and for a click on the card itself, and explains why the
- * tutorial can't start while bloReaStr holds a reason.
+ * line, calls onPlaCarFun, onUncCarFun, or onCanCarFun for its Play,
+ * uncheck, and "Cancel" presses and for a click on the card itself, and
+ * explains why the tutorial can't start while bloReaStr holds a reason.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param props.bloReaStr - Blocked Reason String: The reason the tutorial
- *                          can't start yet, or null when it can.
- * @param props.cheExiBoo - Checklist Exiting Boolean: Whether the card is
- *                          sliding out of the list. Defaults to undefined.
- * @param props.claModObj - Class Module Object: The caller's own module
- *                          classes, which style the card. Defaults to this
- *                          file's own.
- * @param props.extClaStr - Extra Class String: The classes the caller adds
- *                          beside the card's own, replacing the removing
- *                          modifier choice, or undefined for none.
- * @param props.hooNamStr - Hook Name String: The article's element name hook.
- *                          Defaults to the tutorial card hooks.
- * @param props.metClaStr - Meta Class String: The class of the meta label
- *                          span, or undefined for none.
- * @param props.metLabStr - Meta Label String: The first text of the meta line.
- * @param props.neeAttBoo - Needs Attention Boolean: Whether the card takes the
- *                          needs-attention tint, which defaults to whether it
- *                          is blocked.
- * @param props.onCanFun  - On Cancel Function: Marks the tutorial cancelled.
- * @param props.onPlaFun  - On Play Function: Starts the tutorial.
- * @param props.onUncFun  - On Uncheck Function: Un-resolves the tutorial.
- * @param props.timEstStr - Time Estimate String: The time estimate, or an
- *                          empty string.
- * @param props.tutDonBoo - Tutorial Done Boolean: Whether it is resolved.
- * @param props.tutKinStr - Tutorial Kind String: The word that ends the check
- *                          buttons' names, such as "tour".
- * @param props.tutLabStr - Tutorial Label String: The tutorial's own label.
- * @param props.tutNamEle - Tutorial Name Element: The card's main display
- *                          text.
+ * @param props.bloReaStr   - Blocked Reason String: The reason the tutorial
+ *                            can't start yet, or null when it can.
+ * @param props.cheExiBoo   - Checklist Exiting Boolean: Whether the card is
+ *                            sliding out of the list. Defaults to undefined.
+ * @param props.claModObj   - Class Module Object: The caller's own module
+ *                            classes, which style the card. Defaults to this
+ *                            file's own.
+ * @param props.extClaStr   - Extra Class String: The classes the caller adds
+ *                            beside the card's own, replacing the removing
+ *                            modifier choice, or undefined for none.
+ * @param props.hooNamStr   - Hook Name String: The article's element name
+ *                            hook. Defaults to the tutorial card hooks.
+ * @param props.metClaStr   - Meta Class String: The class of the meta label
+ *                            span, or undefined for none.
+ * @param props.metLabStr   - Meta Label String: The first text of the meta
+ *                            line.
+ * @param props.neeAttBoo   - Needs Attention Boolean: Whether the card takes
+ *                            the needs-attention tint, which defaults to
+ *                            whether it is blocked.
+ * @param props.onCanCarFun - On Cancel Card Function: Marks the tutorial
+ *                            cancelled.
+ * @param props.onPlaCarFun - On Play Card Function: Starts the tutorial.
+ * @param props.onUncCarFun - On Uncheck Card Function: Un-resolves the
+ *                            tutorial.
+ * @param props.timEstStr   - Time Estimate String: The time estimate, or an
+ *                            empty string.
+ * @param props.tutDonBoo   - Tutorial Done Boolean: Whether it is resolved.
+ * @param props.tutKinStr   - Tutorial Kind String: The word that ends the
+ *                            check buttons' names, such as "tour".
+ * @param props.tutLabStr   - Tutorial Label String: The tutorial's own label.
+ * @param props.tutNamEle   - Tutorial Name Element: The card's main display
+ *                            text.
  *
  * @returns This card's own article element.
  *
  * @example
  * ```tsx
- * TutCarCom({ bloReaStr, onPlaFun, tutDonBoo, ... }) // => <TutCarCom />
+ * TutCarCom({ bloReaStr, onPlaCarFun, tutDonBoo, ... }) // => <TutCarCom />
  * ```
  *
 */
 
-function TutCarCom ( { bloReaStr, cheExiBoo, claModObj = cssModObj, extClaStr, hooNamStr = 'todCarArt tutCarArt', metClaStr, metLabStr, neeAttBoo, onCanFun, onPlaFun, onUncFun, timEstStr, tutDonBoo, tutKinStr, tutLabStr, tutNamEle } : TacProTyp ) : React.JSX.Element {
+function TutCarCom ( { bloReaStr, cheExiBoo, claModObj = cssModObj, extClaStr, hooNamStr = 'todCarArt tutCarArt', metClaStr, metLabStr, neeAttBoo, onCanCarFun, onPlaCarFun, onUncCarFun, timEstStr, tutDonBoo, tutKinStr, tutLabStr, tutNamEle } : TacProTyp ) : React.JSX.Element {
 
 
 	const reqFocFun = useFocHanFun(); // What: Request Focus Function. Why: A cancelled tutorial card's Cancel button unmounts with its actions area, and focus must land on what takes its place. How: This is called by the Cancel button, naming the card's own undo check or the nearest control that stays.
 
 
-	const onRowCliFun = ( cliEveObj : React.MouseEvent ) => { // What: On Row Click Function. Why: A click on the card itself, outside its own buttons, should start or un-resolve this tutorial, unless it is currently blocked. How: This checks the actions-area exclusion and the blocked guard first, then dispatches to onUncFun or onPlaFun based on tutDonBoo.
+	const onRowCliFun = ( cliEveObj : React.MouseEvent ) => { // What: On Row Click Function. Why: A click on the card itself, outside its own buttons, should start or un-resolve this tutorial, unless it is currently blocked. How: This checks the actions-area exclusion and the blocked guard first, then dispatches to onUncCarFun or onPlaCarFun based on tutDonBoo.
 
 
 		if ( froActFun( cliEveObj ) ) return; // What: Actions Area Guard. Why: A click on the card's own action buttons is handled by those buttons, not the row. How: This bails out when froActFun reports the click landed inside carActDiv.
@@ -110,9 +113,9 @@ function TutCarCom ( { bloReaStr, cheExiBoo, claModObj = cssModObj, extClaStr, h
 
 
 
-		if ( tutDonBoo ) onUncFun(); // What: Done Dispatch Branch. Why: A finished tutorial card's row click un-resolves it. How: This calls onUncFun.
+		if ( tutDonBoo ) onUncCarFun(); // What: Done Dispatch Branch. Why: A finished tutorial card's row click un-resolves it. How: This calls onUncCarFun.
 
-		else onPlaFun(); // What: Not-Done Dispatch Branch. Why: An unfinished tutorial card's row click starts it. How: This calls onPlaFun.
+		else onPlaCarFun(); // What: Not-Done Dispatch Branch. Why: An unfinished tutorial card's row click starts it. How: This calls onPlaCarFun.
 
 
 	};
@@ -151,11 +154,11 @@ function TutCarCom ( { bloReaStr, cheExiBoo, claModObj = cssModObj, extClaStr, h
 
 						cliEveObj.stopPropagation(); // What: Propagation Stop. Why: The card's own onRowCliFun would otherwise also fire for this click. How: This stops the event from bubbling up to the article.
 
-						onUncFun(); // What: Uncheck Call. Why: This tutorial card should go back to unresolved. How: This calls onUncFun.
+						onUncCarFun(); // What: Uncheck Call. Why: This tutorial card should go back to unresolved. How: This calls onUncCarFun.
 
 
 					} }
-				>{ /* What: Card Check Button Element. Why: A resolved tutorial card can be un-resolved directly from its own check button, unlike a pending one. How: This calls onUncFun. Its data-element-name-hook is read by help mode and the test suites. */ }
+				>{ /* What: Card Check Button Element. Why: A resolved tutorial card can be un-resolved directly from its own check button, unlike a pending one. How: This calls onUncCarFun. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
 					<span
@@ -216,11 +219,11 @@ function TutCarCom ( { bloReaStr, cheExiBoo, claModObj = cssModObj, extClaStr, h
 
 						cliEveObj.stopPropagation(); // What: Propagation Stop. Why: The card's own onRowCliFun would otherwise also fire for this click. How: This stops the event from bubbling up to the article.
 
-						onPlaFun(); // What: Play Tutorial Call. Why: This card's own tutorial should start playing. How: This calls onPlaFun.
+						onPlaCarFun(); // What: Play Tutorial Call. Why: This card's own tutorial should start playing. How: This calls onPlaCarFun.
 
 
 					} }
-				>{ /* What: Card Check Button Element. Why: A pending, unblocked tutorial card's own check button starts its tutorial instead of toggling done. How: This calls onPlaFun. Its data-element-name-hook is read by help mode and the test suites. */ }
+				>{ /* What: Card Check Button Element. Why: A pending, unblocked tutorial card's own check button starts its tutorial instead of toggling done. How: This calls onPlaCarFun. Its data-element-name-hook is read by help mode and the test suites. */ }
 
 
 					<IcoSvgCom
@@ -296,11 +299,11 @@ function TutCarCom ( { bloReaStr, cheExiBoo, claModObj = cssModObj, extClaStr, h
 
 							reqFocFun( undTarFun( cliEveObj.currentTarget ) ); // What: Focus Request Call. Why: The Cancel button unmounts with its actions area once the card turns cancelled, so focus would fall to the page. How: This asks for focus on the card's undo check, else the nearest control that stays, before the card is cancelled.
 
-							onCanFun(); // What: Cancel Call. Why: The user is dismissing this tutorial card entirely. How: This calls onCanFun, which marks the tutorial cancelled.
+							onCanCarFun(); // What: Cancel Call. Why: The user is dismissing this tutorial card entirely. How: This calls onCanCarFun, which marks the tutorial cancelled.
 
 
 						} }
-					>{ /* What: Action Icon Button Element. Why: Cancelling marks this card resolved without actually finishing its tutorial. How: This calls onCanFun, which marks the tutorial cancelled. */ }
+					>{ /* What: Action Icon Button Element. Why: Cancelling marks this card resolved without actually finishing its tutorial. How: This calls onCanCarFun, which marks the tutorial cancelled. */ }
 
 
 						<IcoSvgCom

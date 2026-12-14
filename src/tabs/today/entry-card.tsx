@@ -539,9 +539,9 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediModBoo, entRcdObj, is
 				extClaStr={ ` ${ cssModObj.todCarArtTutorial }   ${ cheExiBoo ? cssModObj.todCarArtRemoving : '' } ` }
 				metLabStr={ picRcdObj.name! } // What: Non-Null Note. Why: A sample picker's own card always carries its name. How: This asserts picRcdObj.name is defined.
 				neeAttBoo={ neeAttBoo }
-				onCanFun={ () => actStoObj.setCarFun( picRcdObj.id, { status : 'cancelled' } ) } // What: Cancel Tutorial Call. Why: The user is dismissing this tutorial card entirely. How: This marks the checklist entry cancelled via actStoObj.setCarFun.
-				onPlaFun={ () => onPlaTutFun( 'picker', picRcdObj.id ) } // What: Play Tutorial Call. Why: This card's own tutorial should start playing. How: This calls onPlaTutFun with the picker kind and ID.
-				onUncFun={ () => onUncTutFun( picRcdObj.id ) } // What: Uncheck Tutorial Call. Why: This card's own tutorial should go back to unresolved. How: This calls onUncTutFun with the card's own ID.
+				onCanCarFun={ () => actStoObj.setCarFun( picRcdObj.id, { status : 'cancelled' } ) } // What: Cancel Tutorial Call. Why: The user is dismissing this tutorial card entirely. How: This marks the checklist entry cancelled via actStoObj.setCarFun.
+				onPlaCarFun={ () => onPlaTutFun( 'picker', picRcdObj.id ) } // What: Play Tutorial Call. Why: This card's own tutorial should start playing. How: This calls onPlaTutFun with the picker kind and ID.
+				onUncCarFun={ () => onUncTutFun( picRcdObj.id ) } // What: Uncheck Tutorial Call. Why: This card's own tutorial should go back to unresolved. How: This calls onUncTutFun with the card's own ID.
 				timEstStr={ ONB_PCT_OBJ[ picRcdObj.id ] || '' } // What: Time String Fallback. Why: Not every sample picker card has a manually-timed estimate. How: This reads the estimate for picRcdObj's own ID, or an empty string when there is none.
 				tutDonBoo={ tutDonBoo }
 				tutKinStr='tutorial'
