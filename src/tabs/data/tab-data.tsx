@@ -40,7 +40,7 @@ import { scrBehFun    } from '../../utils/motion.ts';               // What: Scr
 import { SED_NAM_OBJ  } from '../../state/seed.ts';                 // What: Seed Namespace Object. Why: Every picker mode's own label and hint text comes from this shared catalog. How: This is read (MOD_DEF_OBJ) in TabDatCom for mode labels and to check that a filter value names a real picker mode.
 import { sedPicFun    } from '../../help/sample-data.ts';           // What: Seed Pickers Function. Why: Help mode needs a real picker of every mode to show a representative "view and edit" section. How: This is called whenever helOpeBoo turns on.
 import { sedTasFun    } from '../../help/sample-data.ts';           // What: Seed Tasks Function. Why: Help mode needs real reminders of every recurrence kind to show a representative "view and edit" section. How: This is called whenever helOpeBoo turns on.
-import { SOR_COM_OBJ  } from './list-sorting.ts';                   // What: Sort Common Object. Why: The shared name, type, and active sort options are declared once. How: This is spread into the sort option list.
+import { SOR_SHA_OBJ  } from './list-sorting.ts';                   // What: Sort Shared Object. Why: The shared name, type, and active sort options are declared once. How: This is spread into the sort option list.
 import { sorEntFun    } from './list-sorting.ts';                   // What: Sort Entries Function. Why: Sections and picker items share the app's own sort-key vocabulary. How: This is called once per comparison inside each list's own sort.
 import { SorSelCom    } from './sort-select.tsx';                   // What: Sort Select Component. Why: Every sortable list in this tab needs the same sort control. How: This is rendered for sections and each picker's own item list.
 import { useEdgFadFun } from '../../ui/edge-fade.ts';               // What: Use Edge Fade Function. Why: Every scrolling rail row needs its fades wired and torn down with the component. How: This is called once, with the rail refs and the values that change what overflows.
@@ -133,15 +133,15 @@ const SCO_LAB_OBJ : Record< string, string > = { // What: Scope Label Object. Wh
 const SEC_SOR_ARR = [ // What: Section Sort Array. Why: The top-level Conditionals/Reminders/picker-card list needs one sort entry per supported key. How: This is passed as SorSelCom's own options prop in TabDatCom's own sorBarDiv.
 
 
-	...SOR_COM_OBJ.namArr, // What: Name Options Spread. Why: Name is the section list's own default sort. How: This spreads in the shared name pair.
-	...SOR_COM_OBJ.typArr, // What: Type Options Spread. Why: Type is each section's own mode or kind label. How: This spreads in the shared type pair.
+	...SOR_SHA_OBJ.namArr, // What: Name Options Spread. Why: Name is the section list's own default sort. How: This spreads in the shared name pair.
+	...SOR_SHA_OBJ.typArr, // What: Type Options Spread. Why: Type is each section's own mode or kind label. How: This spreads in the shared type pair.
 
 	{ keyStr : 'group-asc',  labStr : 'Group (A–Z)'              }, // What: Group Ascending Option. Why: Group only applies to a picker card, not to Conditionals or Reminders as a whole. How: This orders picker cards by group, A to Z, with the group-less sections first.
 	{ keyStr : 'group-desc', labStr : 'Group (Z–A)'              }, // What: Group Descending Option. Why: This is the reverse of the group sort. How: This orders picker cards by group, Z to A, with the group-less sections last.
 	{ keyStr : 'count-asc',  labStr : 'Item Count (Low to High)' }, // What: Count Ascending Option. Why: Every section (Conditionals, Reminders, or a picker) holds some number of entries. How: This orders sections from fewest entries to most.
 	{ keyStr : 'count-desc', labStr : 'Item Count (High to Low)' }, // What: Count Descending Option. Why: This is the reverse of the item-count sort. How: This orders sections from most entries to fewest.
 
-	...SOR_COM_OBJ.actArr  // What: Active Options Spread. Why: Only a picker card has a meaningful active or inactive state. How: This spreads in the shared active pair.
+	...SOR_SHA_OBJ.actArr  // What: Active Options Spread. Why: Only a picker card has a meaningful active or inactive state. How: This spreads in the shared active pair.
 
 
 ];

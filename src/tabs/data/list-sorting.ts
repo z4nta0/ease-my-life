@@ -36,10 +36,10 @@ const DEF_SOR_STR = 'name-asc'; // What: Default Sort String. Why: A Data tab li
 
 
 
-// #region SOR_COM_OBJ
+// #region SOR_SHA_OBJ
 
 /**
- * SOR_COM_OBJ = Sort Common Object
+ * SOR_SHA_OBJ = Sort Shared Object
  *
  * @summary
  * The sort menu options that more than one Data tab list offers, each pair
@@ -61,7 +61,7 @@ const DEF_SOR_STR = 'name-asc'; // What: Default Sort String. Why: A Data tab li
  *
 */
 
-const SOR_COM_OBJ = { // What: Sort Common Object. Why: The section, conditional, reminder, and picker item lists share these menu options. How: This holds each shared pair under its field name.
+const SOR_SHA_OBJ = { // What: Sort Shared Object. Why: The section, conditional, reminder, and picker item lists share these menu options. How: This holds each shared pair under its field name.
 
 
 	actArr : [ // What: Active Array. Why: Active is shared by the section, conditional, and picker item lists. How: This holds the ascending and descending entries.
@@ -94,7 +94,7 @@ const SOR_COM_OBJ = { // What: Sort Common Object. Why: The section, conditional
 
 };
 
-// #endregion SOR_COM_OBJ
+// #endregion SOR_SHA_OBJ
 
 // #endregion Constants
 
@@ -480,7 +480,7 @@ function sorEntFun ( rowOneObj : SorRowTyp, rowTwoObj : SorRowTyp, sorKeyStr : s
 
 // #region Exports
 
-export { DEF_SOR_STR, freEdiFun, SOR_COM_OBJ, sorEntFun, type SorRowTyp }; // What: Named Exports. Why: These are the default sort key, the list sorting helpers, the shared sort options, and the sort row's type. How: This exports DEF_SOR_STR, sorEntFun, freEdiFun, SOR_COM_OBJ, and the sort row type by name.
+export { DEF_SOR_STR, freEdiFun, SOR_SHA_OBJ, sorEntFun, type SorRowTyp }; // What: Named Exports. Why: These are the default sort key, the list sorting helpers, the shared sort options, and the sort row's type. How: This exports DEF_SOR_STR, sorEntFun, freEdiFun, SOR_SHA_OBJ, and the sort row type by name.
 
 // #endregion Exports
 

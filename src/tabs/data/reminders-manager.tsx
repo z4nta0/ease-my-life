@@ -25,7 +25,7 @@ import { ONB_CHE_OBJ  } from '../../state/onboarding-checklist.ts'; // What: Onb
 import { RowAddCom    } from './section-parts.tsx';                 // What: Row Add Component. Why: Every list opens with the same add row. How: This is rendered above the list.
 import { RowHeaCom    } from './section-parts.tsx';                 // What: Row Header Component. Why: Each list row's header swaps between a live name input and a toggle button, shared by every Data tab list. How: This is rendered once per row.
 import { SchEdiCom    } from '../../ui/schedule-editor.tsx';        // What: Schedule Editor Component. Why: A reminder's own repeat and schedule fields are edited with one shared editor. How: This is rendered in each reminder row's editor, a new reminder's included.
-import { SOR_COM_OBJ  } from './list-sorting.ts';                   // What: Sort Common Object. Why: The shared name, type, and active sort options are declared once. How: This is spread into the sort option list.
+import { SOR_SHA_OBJ  } from './list-sorting.ts';                   // What: Sort Shared Object. Why: The shared name, type, and active sort options are declared once. How: This is spread into the sort option list.
 import { sorEntFun    } from './list-sorting.ts';                   // What: Sort Entries Function. Why: The Data tab's reminder list needs the exact same sort vocabulary as the rest of the Data tab. How: This is called once per comparison inside RemManCom's own sorTasArr sort.
 import { SorSelCom    } from './sort-select.tsx';                   // What: Sort Select Component. Why: The Data tab's reminder Items list needs the same sort control as the other Data tab lists. How: This is rendered in RemManCom, driven by ITE_SOR_ARR.
 import { TAS_NAM_OBJ  } from '../../core/tasks.ts';                 // What: Tasks Namespace Object. Why: A reminder's own summary, next date, and default shape defer to the reminders engine instead of duplicating its logic. How: This namespace object is called throughout RemManCom.
@@ -111,8 +111,8 @@ import type { TasRcdTyp } from '../../core/data-model.ts'; // What: Task Record 
 const ITE_SOR_ARR = [ // What: Item Sort Array. Why: RemManCom's own Items list sort control needs one entry per supported sort. How: This is passed as SorSelCom's optLisArr prop from RemManCom below.
 
 
-	...SOR_COM_OBJ.namArr, // What: Name Options Spread. Why: Name is the reminder list's own default sort. How: This spreads in the shared name pair.
-	...SOR_COM_OBJ.typArr, // What: Type Options Spread. Why: Type is the only other text-like field reminders have, One-time against Recurring. How: This spreads in the shared type pair.
+	...SOR_SHA_OBJ.namArr, // What: Name Options Spread. Why: Name is the reminder list's own default sort. How: This spreads in the shared name pair.
+	...SOR_SHA_OBJ.typArr, // What: Type Options Spread. Why: Type is the only other text-like field reminders have, One-time against Recurring. How: This spreads in the shared type pair.
 
 	{ keyStr : 'date-asc',  labStr : 'Soonest' }, // What: Date Ascending Sort Entry. Why: Date sorts by each reminder's own next eligible occurrence. How: The select marks it chosen when it equals the current sort key and reports it via onChange.
 	{ keyStr : 'date-desc', labStr : 'Latest'  }  // What: Date Descending Sort Entry. Why: This is the reverse of the date sort. How: The select marks it chosen when it equals the current sort key and reports it via onChange.

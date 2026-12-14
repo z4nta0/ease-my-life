@@ -28,7 +28,7 @@ import { PicConCom   } from './picker-controls.tsx';     // What: Picker Control
 import { RowAddCom   } from './section-parts.tsx';       // What: Row Add Component. Why: Every list opens with the same add row. How: This is rendered above the item list.
 import { RowHeaCom   } from './section-parts.tsx';       // What: Row Header Component. Why: Each item row's header swaps between a live name input and a toggle button. How: This is rendered once per item.
 import { SED_NAM_OBJ } from '../../state/seed.ts';       // What: Seed Namespace Object. Why: The header's mode label and the Controls summary come from the shared mode catalog. How: This is read (MOD_DEF_OBJ) for those two texts.
-import { SOR_COM_OBJ } from './list-sorting.ts';         // What: Sort Common Object. Why: The shared name and active sort options are declared once. How: This is spread into the picker item sort options.
+import { SOR_SHA_OBJ } from './list-sorting.ts';         // What: Sort Shared Object. Why: The shared name and active sort options are declared once. How: This is spread into the picker item sort options.
 import { sorEntFun   } from './list-sorting.ts';         // What: Sort Entries Function. Why: Items share the app's own sort-key vocabulary. How: This is called once per comparison inside the item sort.
 import { SorSelCom   } from './sort-select.tsx';         // What: Sort Select Component. Why: The item list needs the same sort control as every sortable list in this tab. How: This is rendered once a card has more than one item.
 import { UnmWatCom   } from './unmount-watcher.ts';      // What: Unmount Watcher Component. Why: An open row that disappears some other way than its own chevron or "Save" still keeps its edits. How: This is rendered inside the open row's editor.
@@ -123,7 +123,7 @@ import type { TrgMapTyp } from '../../ui/focus-handoff.ts'; // What: Trigger Map
 function pisOptFun ( picModStr : string ) : { keyStr : string, labStr : string }[] {
 
 
-	const sorOptArr = [ ...SOR_COM_OBJ.namArr ]; // What: Sort Options Array. Why: Every mode shares at least the Name sort. How: This starts with the 2 Name entries every mode gets, then more are pushed below depending on picModStr.
+	const sorOptArr = [ ...SOR_SHA_OBJ.namArr ]; // What: Sort Options Array. Why: Every mode shares at least the Name sort. How: This starts with the 2 Name entries every mode gets, then more are pushed below depending on picModStr.
 
 
 	if ( picModStr === 'ease-up' || picModStr === 'ease-down' ) { // What: Ease Modes Branch. Why: Ease modes sort by charge and by their own soonest/shortest band. How: This pushes the Charge and Range options.
@@ -166,7 +166,7 @@ function pisOptFun ( picModStr : string ) : { keyStr : string, labStr : string }
 
 
 
-	sorOptArr.push( ...SOR_COM_OBJ.actArr ); // What: Active Options Push. Why: Every mode has a meaningful active/inactive state. How: This appends both active sort directions, common to every mode.
+	sorOptArr.push( ...SOR_SHA_OBJ.actArr ); // What: Active Options Push. Why: Every mode has a meaningful active/inactive state. How: This appends both active sort directions, common to every mode.
 
 
 
