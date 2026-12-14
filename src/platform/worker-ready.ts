@@ -50,7 +50,7 @@
 function waiWorFun () : Promise< ServiceWorkerRegistration | null > {
 
 
-	const worTimPro = new Promise< null >( ( resFun ) => setTimeout( () => resFun( null ), 3000 ) ); // What: Worker Timeout Promise. Why: The ready promise never settles on a page whose worker never becomes active. How: This resolves with null after 3,000ms.
+	const worTimPro = new Promise< null >( ( resProFun ) => setTimeout( () => resProFun( null ), 3000 ) ); // What: Worker Timeout Promise. Why: The ready promise never settles on a page whose worker never becomes active. How: This resolves with null after 3,000ms.
 
 
 
