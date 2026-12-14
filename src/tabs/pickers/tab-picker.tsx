@@ -125,7 +125,7 @@ function AddLabCom () : React.JSX.Element {
 
 
 
-type PfrProTyp = { allPicArr : PicRcdTyp[], ariLabStr : string, 'data-element-name-hook' : string, entStrArr : string[], fieKeyStr : 'group' | 'mode', labTexStr : string, namFun : ( entValStr : string ) => string, onAllFun : () => void, onSelFun : ( entValStr : string ) => void, ref : React.Ref< HTMLDivElement >, selFilStr : string }; // What: Picker-Filter-Rail-Component Props Type. Why: The Group and Type rails differ only in the field they filter on, their entries, their labels, and what a pill does. How: This types PifRaiCom's props.
+type PfrProTyp = { allPicArr : PicRcdTyp[], ariLabStr : string, 'data-element-name-hook' : string, entNamFun : ( entValStr : string ) => string, entStrArr : string[], fieKeyStr : 'group' | 'mode', labTexStr : string, onAllFun : () => void, onSelFun : ( entValStr : string ) => void, ref : React.Ref< HTMLDivElement >, selFilStr : string }; // What: Picker-Filter-Rail-Component Props Type. Why: The Group and Type rails differ only in the field they filter on, their entries, their labels, and what a pill does. How: This types PifRaiCom's props.
 
 // #region PifRaiCom
 
@@ -146,6 +146,8 @@ type PfrProTyp = { allPicArr : PicRcdTyp[], ariLabStr : string, 'data-element-na
  *                                       accessible name.
  * @param props.data-element-name-hook - Data Element Name Hook: The rail's
  *                                       identity hook, forwarded onto it.
+ * @param props.entNamFun              - Entry Name Function: Turns an entry
+ *                                       into its pill's label.
  * @param props.entStrArr              - Entry String Array: The values the
  *                                       rail has a pill for.
  * @param props.fieKeyStr              - Field Key String: The picker field
@@ -153,8 +155,6 @@ type PfrProTyp = { allPicArr : PicRcdTyp[], ariLabStr : string, 'data-element-na
  *                                       "mode".
  * @param props.labTexStr              - Label Text String: The rail's visible
  *                                       label.
- * @param props.namFun                 - Name Function: Turns an entry into
- *                                       its pill's label.
  * @param props.onAllFun               - On All Function: Called when the
  *                                       "All" pill is pressed.
  * @param props.onSelFun               - On Select Function: Called with an
@@ -172,7 +172,7 @@ type PfrProTyp = { allPicArr : PicRcdTyp[], ariLabStr : string, 'data-element-na
  *
 */
 
-function PifRaiCom ( { allPicArr, ariLabStr, 'data-element-name-hook' : hooNamStr, entStrArr, fieKeyStr, labTexStr, namFun, onAllFun, onSelFun, ref, selFilStr } : PfrProTyp ) : React.JSX.Element {
+function PifRaiCom ( { allPicArr, ariLabStr, 'data-element-name-hook' : hooNamStr, entNamFun, entStrArr, fieKeyStr, labTexStr, onAllFun, onSelFun, ref, selFilStr } : PfrProTyp ) : React.JSX.Element {
 
 
 	return (
@@ -191,7 +191,7 @@ function PifRaiCom ( { allPicArr, ariLabStr, 'data-element-name-hook' : hooNamSt
 				cliFun : () => onSelFun( curEntStr ),                                                                           // What: Click Function. Why: Tapping a pill should narrow the Show row down to just that entry. How: This hands curEntStr to onSelFun.
 				couNum : allPicArr.filter( ( picCurObj ) => picCurObj[ fieKeyStr ] === curEntStr && !picCurObj.hidden ).length, // What: Count Number. Why: Each pill needs to show how many visible pickers actually match it. How: This counts allPicArr matching both curEntStr and visibility.
 				keyStr : curEntStr,                                                                                             // What: Key String. Why: React needs a stable key per pill. How: This is the entry itself.
-				namStr : namFun( curEntStr ),                                                                                   // What: Name String. Why: Every pill needs its own visible label. How: This is namFun's label for the entry.
+				namStr : entNamFun( curEntStr ),                                                                                // What: Name String. Why: Every pill needs its own visible label. How: This is entNamFun's label for the entry.
 				selBoo : selFilStr === curEntStr                                                                                // What: Selected Boolean. Why: The active pill is highlighted. How: This checks selFilStr against the entry.
 
 
@@ -622,10 +622,10 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 
 							allPicArr={ staAppObj.pickers }
 							ariLabStr='Filter pickers by group'
+							entNamFun={ ( curGroStr ) => curGroStr } // What: Group Name Function. Why: A group's pill is labelled with the group's own name. How: This returns the group unchanged.
 							entStrArr={ exiGroArr }
 							fieKeyStr='group'
 							labTexStr='Group'
-							namFun={ ( curGroStr ) => curGroStr } // What: Group Name Function. Why: A group's pill is labelled with the group's own name. How: This returns the group unchanged.
 							selFilStr={ groFilStr }
 
 							onAllFun={ () => cleFilFun( setGroFilStr ) }
@@ -647,10 +647,10 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 
 							allPicArr={ staAppObj.pickers }
 							ariLabStr='Filter pickers by type'
+							entNamFun={ ( curModStr ) => SED_NAM_OBJ.MOD_DEF_OBJ[ curModStr ].labStr } // What: Mode Name Function. Why: Every type pill needs its mode's visible label. How: This reads the mode's label.
 							entStrArr={ exiModArr }
 							fieKeyStr='mode'
 							labTexStr='Type'
-							namFun={ ( curModStr ) => SED_NAM_OBJ.MOD_DEF_OBJ[ curModStr ].labStr } // What: Mode Name Function. Why: Every type pill needs its mode's visible label. How: This reads the mode's label.
 							selFilStr={ typFilStr }
 
 							onAllFun={ () => cleFilFun( setTypFilStr ) }
