@@ -335,8 +335,9 @@ type RdcProTyp = { addButRef? : React.Ref< HTMLButtonElement >, addLabStr : stri
  * @param props.touDisBoo - Tour Disabled Boolean: Whether the stand-in
  *                          carries the presence-only tour attribute, never
  *                          when it's left out.
- * @param props.tutProBoo - Tutorials In Progress Boolean: Whether the
- *                          stand-in shows instead of the real button.
+ * @param props.tutProBoo - Tutorial Progress Boolean: Whether tutorials are
+ *                          in progress, so the stand-in shows instead of
+ *                          the real button.
  *
  * @returns The add row.
  *
