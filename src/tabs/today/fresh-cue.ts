@@ -42,7 +42,7 @@ import { durMilFun } from '../../utils/rhythm.ts'; // What: Duration Millisecond
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param jusSetFun - Just-Checked Setter Function: The state setter holding
+ * @param jusSetFun - Just Setter Function: The state setter holding
  *                    the ID of the row just checked.
  * @param freIdeStr - Fresh Identifier String: The ID of the row just checked.
  * @param freSteStr - Fresh Step String: The duration step the cue lasts, in
