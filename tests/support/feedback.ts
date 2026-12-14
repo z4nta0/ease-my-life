@@ -243,20 +243,22 @@ function chaValFun ( proNamStr : string, froValStr : string, tarValStr : string 
  *                    snapshots' order.
  * @param durChkFun - Duration Check Function: Tells whether a later duration
  *                    makes a changed property a problem.
- * @param mesFun    - Message Function: Words one problem from the property's
- *                    name and the label of the part it first changed on.
+ * @param mesTexFun - Message Text Function: Words one problem from the
+ *                    property's name and the label of the part it first
+ *                    changed on.
  *
  * @returns One problem per changed property that fails the duration test.
  *
  * @example
  * ```ts
- * chaProFun(froSnaArr, tarSnaArr, CON_PRO_ARR, (durNum) => durNum <= 0.5,
+ * chaProFun(froSnaArr, tarSnaArr, CON_PRO_ARR,
+ *   (durValNum) => durValNum <= 0.5,
  *   (proNamStr) => `snaps its ${ proNamStr }`) // => []
  * ```
  *
 */
 
-function chaProFun ( froRcdArr : SnaRcdTyp[], tarRcdArr : SnaRcdTyp[], proNamArr : string[], durChkFun : ( durNum : number ) => boolean, mesFun : ( proNamStr : string, parLabStr : string ) => string ) : string[] {
+function chaProFun ( froRcdArr : SnaRcdTyp[], tarRcdArr : SnaRcdTyp[], proNamArr : string[], durChkFun : ( durValNum : number ) => boolean, mesTexFun : ( proNamStr : string, parLabStr : string ) => string ) : string[] {
 
 
 	const chaNamMap = new Map< string, string >(); // What: Changed Name Map. Why: A property that changes on several inner elements is one problem, named by the first part it changed on. How: This maps each problem property's name to that part's label.
@@ -279,7 +281,7 @@ function chaProFun ( froRcdArr : SnaRcdTyp[], tarRcdArr : SnaRcdTyp[], proNamArr
 
 
 
-	return [ ...chaNamMap ].map( ( [ proNamStr, parLabStr ] ) => mesFun( proNamStr, parLabStr ) ); // What: Change Problems Return. Why: Each problem should be worded by the probe that asked. How: This turns each name and part label into a message.
+	return [ ...chaNamMap ].map( ( [ proNamStr, parLabStr ] ) => mesTexFun( proNamStr, parLabStr ) ); // What: Change Problems Return. Why: Each problem should be worded by the probe that asked. How: This turns each name and part label into a message.
 
 
 }
@@ -372,7 +374,7 @@ function cliBloFun () : void {
 function movProFun ( froRcdArr : SnaRcdTyp[], tarRcdArr : SnaRcdTyp[], proNamArr : string[], desLabStr : string, staNamStr : string ) : string[] {
 
 
-	return chaProFun( froRcdArr, tarRcdArr, proNamArr, ( durNum ) => durNum > MIN_DUR_NUM, ( proNamStr, parLabStr ) => `${ desLabStr } eases its ${ proNamStr }${ parLabStr ? ` on its ${ parLabStr }` : '' } ${ staNamStr } under reduced motion` ); // What: Motion Problems Return. Why: Each eased property should be reported plainly, with the part it eased on when that's inside the control. How: This has chaProFun find each changed property and words each as a problem line.
+	return chaProFun( froRcdArr, tarRcdArr, proNamArr, ( durValNum ) => durValNum > MIN_DUR_NUM, ( proNamStr, parLabStr ) => `${ desLabStr } eases its ${ proNamStr }${ parLabStr ? ` on its ${ parLabStr }` : '' } ${ staNamStr } under reduced motion` ); // What: Motion Problems Return. Why: Each eased property should be reported plainly, with the part it eased on when that's inside the control. How: This has chaProFun find each changed property and words each as a problem line.
 
 
 }
@@ -630,7 +632,7 @@ function snaEleFun ( eleCurEle : Element, proNamArr : string[] ) : SnaRcdTyp[] {
 function snaProFun ( froRcdArr : SnaRcdTyp[], tarRcdArr : SnaRcdTyp[], proNamArr : string[], desLabStr : string, staNamStr : string ) : string[] {
 
 
-	return chaProFun( froRcdArr, tarRcdArr, proNamArr, ( durNum ) => durNum <= MIN_DUR_NUM, ( proNamStr, parLabStr ) => `${ desLabStr } snaps its ${ proNamStr }${ parLabStr ? ` on its ${ parLabStr }` : '' } ${ staNamStr }` ); // What: Snap Problems Return. Why: Each snapped property should be reported plainly, with the part it snapped on when that's inside the control. How: This has chaProFun find each changed property and words each as a problem line.
+	return chaProFun( froRcdArr, tarRcdArr, proNamArr, ( durValNum ) => durValNum <= MIN_DUR_NUM, ( proNamStr, parLabStr ) => `${ desLabStr } snaps its ${ proNamStr }${ parLabStr ? ` on its ${ parLabStr }` : '' } ${ staNamStr }` ); // What: Snap Problems Return. Why: Each snapped property should be reported plainly, with the part it snapped on when that's inside the control. How: This has chaProFun find each changed property and words each as a problem line.
 
 
 }
