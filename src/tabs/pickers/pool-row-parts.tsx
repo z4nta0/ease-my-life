@@ -244,7 +244,7 @@ function EdiDelCom ( { claObj, curIteObj, disEdiBoo, iteCouNum, onEdiFun, reqFoc
 
 
 
-type IacProTyp = { claObj : Record< string, string >, cmtDraFun : () => void, disAddBoo? : boolean, draIteObj : IteRcdTyp | null, ediCloBoo : boolean, ediIteStr : string | null, iteArr : IteRcdTyp[], newIteObj : IteRcdTyp | null | undefined, onAddFun : () => void, opePenFun : () => void, patDraFun : ( patValObj : Partial< IteRcdTyp > ) => void, picDatObj : Partial< PicRcdTyp > | null, picIteArr? : IteRcdTyp[], renNewFun : ( newIteObj : IteRcdTyp ) => React.JSX.Element, reqFocFun : ReturnType< typeof useFocHanFun >, setEdiCloBoo : ( ediCloBoo : boolean ) => void, setEdiIteStr : ( nexIdeStr : string | null ) => void, trgMapObj : ReturnType< typeof useTrgMapFun > }; // What: Item-Add-Component Props Type. Why: The slot below a pool holds an open item editor, a new-item editor, or the plain "Add Item" button, and hands every edit, close, and add back to its caller. How: This types IteAddCom's props.
+type IacProTyp = { claObj : Record< string, string >, cmtDraFun : () => void, disAddBoo? : boolean, draIteObj : IteRcdTyp | null, ediCloBoo : boolean, ediIteStr : string | null, iteArr : IteRcdTyp[], newIteObj : IteRcdTyp | null | undefined, onAddFun : () => void, opePenFun : () => void, patDraFun : ( patValObj : Partial< IteRcdTyp > ) => void, picDatObj : Partial< PicRcdTyp > | null, picIteArr? : IteRcdTyp[], reqFocFun : ReturnType< typeof useFocHanFun >, setEdiCloBoo : ( ediCloBoo : boolean ) => void, setEdiIteStr : ( nexIdeStr : string | null ) => void, shoNewFun : ( newIteObj : IteRcdTyp ) => React.JSX.Element, trgMapObj : ReturnType< typeof useTrgMapFun > }; // What: Item-Add-Component Props Type. Why: The slot below a pool holds an open item editor, a new-item editor, or the plain "Add Item" button, and hands every edit, close, and add back to its caller. How: This types IteAddCom's props.
 
 // #region IteAddCom
 
@@ -255,7 +255,7 @@ type IacProTyp = { claObj : Record< string, string >, cmtDraFun : () => void, di
  * Fills the slot below a pool's rows with whichever of three things belongs
  * there. An open existing-item editor takes priority, rendered here through
  * the item card with its focus handoff and closing animation. Otherwise a
- * new-item draft editor the caller renders through renNewFun takes the slot,
+ * new-item draft editor the caller renders through shoNewFun takes the slot,
  * and with neither open the plain "Add Item" button does. The caller holds
  * the editor state, the draft, and the new-item branch itself, since the two
  * pools commit a new item differently, and hands in its own module's classes.
@@ -289,13 +289,13 @@ type IacProTyp = { claObj : Record< string, string >, cmtDraFun : () => void, di
  *                             reads its mode, threshold, and cadence from.
  * @param props.picIteArr    - Picker Item Array: The pool's items for the
  *                             editor to read, absent when it needs none.
- * @param props.renNewFun    - Render New Function: Renders the new-item editor
- *                             for the given draft.
  * @param props.reqFocFun    - Request Focus Function: {@link useFocHanFun}
  * @param props.setEdiCloBoo - Set Editing Closing Boolean: Starts or clears
  *                             the open editor's closing animation.
  * @param props.setEdiIteStr - Set Editing Item String: Opens or clears an
  *                             item's editor.
+ * @param props.shoNewFun    - Show New Function: Renders the new-item editor
+ *                             for the given draft.
  * @param props.trgMapObj    - Trigger Map Object: {@link useTrgMapFun}
  *
  * @returns The open item editor, the new-item editor, or the "Add Item"
@@ -308,7 +308,7 @@ type IacProTyp = { claObj : Record< string, string >, cmtDraFun : () => void, di
  *
 */
 
-function IteAddCom ( { claObj, cmtDraFun, disAddBoo = false, draIteObj, ediCloBoo, ediIteStr, iteArr, newIteObj, onAddFun, opePenFun, patDraFun, picDatObj, picIteArr, renNewFun, reqFocFun, setEdiCloBoo, setEdiIteStr, trgMapObj } : IacProTyp ) : React.JSX.Element | null {
+function IteAddCom ( { claObj, cmtDraFun, disAddBoo = false, draIteObj, ediCloBoo, ediIteStr, iteArr, newIteObj, onAddFun, opePenFun, patDraFun, picDatObj, picIteArr, reqFocFun, setEdiCloBoo, setEdiIteStr, shoNewFun, trgMapObj } : IacProTyp ) : React.JSX.Element | null {
 
 
 	if ( ediIteStr ) { // What: Existing Item Editor Branch. Why: An existing item's own editor takes priority whenever one is open. How: This looks up the live item (needed while the editor closes and to notice a deletion) and renders its editor, or nothing if it vanished.
@@ -407,7 +407,7 @@ function IteAddCom ( { claObj, cmtDraFun, disAddBoo = false, draIteObj, ediCloBo
 
 
 
-	return renNewFun( newIteObj ); // What: New Item Editor Return. Why: The new-item draft's editor belongs to the caller, since the two pools commit a new item differently. How: This renders the caller's editor for the draft.
+	return shoNewFun( newIteObj ); // What: New Item Editor Return. Why: The new-item draft's editor belongs to the caller, since the two pools commit a new item differently. How: This renders the caller's editor for the draft.
 
 
 }

@@ -253,27 +253,27 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 	 *
 	 * @author z4nta0 <https://github.com/z4nta0>
 	 *
-	 * @param entResObj   - Entry Result Object: {@link PicResTyp}
-	 * @param pickIdeStr  - Pick Identifier String: The ID of the picked item.
+	 * @param entResObj - Entry Result Object: {@link PicResTyp}
+	 * @param iteIdeStr - Item Identifier String: The ID of the picked item.
 	 *
 	 * @returns This function does not return anything.
 	 *
 	 * @example
 	 * ```ts
-	 * addPicEntFun(entResObj, pickIdeStr) // => void
+	 * addPicEntFun(entResObj, iteIdeStr) // => void
 	 * ```
 	 *
 	*/
 
-	const addPicEntFun = ( entResObj : PicResTyp, pickIdeStr : string ) => { // What: Add Pick Entry Function. Why: A forced send and a settled pick both stage the same entry, and one writer keeps them identical. How: This calls actions.addEntFun with the pick's staged updates and the picker's own patch.
+	const addPicEntFun = ( entResObj : PicResTyp, iteIdeStr : string ) => { // What: Add Pick Entry Function. Why: A forced send and a settled pick both stage the same entry, and one writer keeps them identical. How: This calls actions.addEntFun with the pick's staged updates and the picker's own patch.
 
 
-		actStoObj.addEntFun( picDatObj.id, pickIdeStr, { // What: Add Today Entry Call. Why: This is the actual commit that lands the pick as a real Today entry. How: This passes every computed update alongside the picked item's own ID.
+		actStoObj.addEntFun( picDatObj.id, iteIdeStr, { // What: Add Today Entry Call. Why: This is the actual commit that lands the pick as a real Today entry. How: This passes every computed update alongside the picked item's own ID.
 
 
 			bumpPick    : true,                // What: Bump Pick. Why: A send from this view still counts as a pick. How: This is always true here.
 			depletedEnd : entResObj.depBoo,    // What: Depleted End. Why: An ease-down pick can empty the pool. How: This passes entResObj.depBoo.
-			pickedId    : pickIdeStr,          // What: Picked ID. Why: The entry records which item was chosen. How: This passes the picked item's ID.
+			pickedId    : iteIdeStr,           // What: Picked ID. Why: The entry records which item was chosen. How: This passes the picked item's ID.
 			pickerPatch : entResObj.patObj,    // What: Picker Patch. Why: Some modes also stage picker-level changes. How: This passes entResObj.patObj.
 			updates     : entResObj.updArr     // What: Updates. Why: The pick's item mutations are staged, not applied yet. How: This passes entResObj.updArr.
 
@@ -1572,7 +1572,10 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 						opePenFun={ opePenFun }
 						patDraFun={ patDraFun }
 						picDatObj={ picDatObj }
-						renNewFun={ ( newIteObj ) => ( // What: Render New Function. Why: The new-item editor commits and discards through this file's own state, so it is rendered here. How: This renders the new-item draft's editor card, handed the draft.
+						reqFocFun={ reqFocFun }
+						setEdiCloBoo={ setEdiCloBoo }
+						setEdiIteStr={ setEdiIteStr }
+						shoNewFun={ ( newIteObj ) => ( // What: Show New Function. Why: The new-item editor commits and discards through this file's own state, so it is rendered here. How: This renders the new-item draft's editor card, handed the draft.
 
 
 							<IteCarCom
@@ -1622,9 +1625,6 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 
 						) }
-						reqFocFun={ reqFocFun }
-						setEdiCloBoo={ setEdiCloBoo }
-						setEdiIteStr={ setEdiIteStr }
 						trgMapObj={ trgMapObj }
 
 						onAddFun={ addIteFun }

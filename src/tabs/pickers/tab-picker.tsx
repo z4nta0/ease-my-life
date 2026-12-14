@@ -125,12 +125,12 @@ function AddLabCom () : React.JSX.Element {
 
 
 
-type PfrProTyp = { ariLabStr : string, 'data-element-name-hook' : string, entStrArr : string[], fieKeyStr : 'group' | 'mode', filStr : string, labTexStr : string, namFun : ( valStr : string ) => string, onAllFun : () => void, onSelFun : ( valStr : string ) => void, picArr : PicRcdTyp[], ref : React.Ref< HTMLDivElement > }; // What: Picker-Filter-Rail-Component Props Type. Why: The Group and Type rails differ only in the field they filter on, their entries, their labels, and what a pill does. How: This types PicFilRaiCom's props.
+type PfrProTyp = { ariLabStr : string, 'data-element-name-hook' : string, entStrArr : string[], fieKeyStr : 'group' | 'mode', filStr : string, labTexStr : string, namFun : ( valStr : string ) => string, onAllFun : () => void, onSelFun : ( valStr : string ) => void, picArr : PicRcdTyp[], ref : React.Ref< HTMLDivElement > }; // What: Picker-Filter-Rail-Component Props Type. Why: The Group and Type rails differ only in the field they filter on, their entries, their labels, and what a pill does. How: This types PifRaiCom's props.
 
-// #region PicFilRaiCom
+// #region PifRaiCom
 
 /**
- * PicFilRaiCom = Picker Filter Rail Component
+ * PifRaiCom = Picker-Filter Rail Component
  *
  * @summary
  * Renders one of the Pickers tab's filter rails, an "All" pill and one pill
@@ -167,12 +167,12 @@ type PfrProTyp = { ariLabStr : string, 'data-element-name-hook' : string, entStr
  *
  * @example
  * ```tsx
- * PicFilRaiCom({ ariLabStr, entStrArr, ... }) // => <PicFilRaiCom />
+ * PifRaiCom({ ariLabStr, entStrArr, ... }) // => <PifRaiCom />
  * ```
  *
 */
 
-function PicFilRaiCom ( { ariLabStr, 'data-element-name-hook' : hooNamStr, entStrArr, fieKeyStr, filStr, labTexStr, namFun, onAllFun, onSelFun, picArr, ref } : PfrProTyp ) : React.JSX.Element {
+function PifRaiCom ( { ariLabStr, 'data-element-name-hook' : hooNamStr, entStrArr, fieKeyStr, filStr, labTexStr, namFun, onAllFun, onSelFun, picArr, ref } : PfrProTyp ) : React.JSX.Element {
 
 
 	return (
@@ -209,7 +209,7 @@ function PicFilRaiCom ( { ariLabStr, 'data-element-name-hook' : hooNamStr, entSt
 
 }
 
-// #endregion PicFilRaiCom
+// #endregion PifRaiCom
 
 
 
@@ -615,7 +615,7 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 					{ exiGroArr.length > 1 && ( // What: Group Row Check. Why: A single-group install has nothing to actually filter by. How: This renders the whole Group filter row only once more than one distinct group exists.
 
 
-						<PicFilRaiCom
+						<PifRaiCom
 							ref={ groRaiRef }
 
 							data-element-name-hook='groFilDiv'
@@ -630,7 +630,7 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 
 							onAllFun={ () => cleFilFun( setGroFilStr ) }
 							onSelFun={ setGroFilStr } // What: On Select Function. Why: Tapping a group pill should narrow the Show row down to just that group. How: This writes the pressed group into groFilStr.
-						/> // What: Picker Filter Rail Component. Why: The Group label and its own pill rail filter the Show row by group. How: This renders the shared rail with an "All" pill and one pill per entry in exiGroArr. Its data-element-name-hook is read by the tours and help mode.
+						/> // What: Picker-Filter Rail Component. Why: The Group label and its own pill rail filter the Show row by group. How: This renders the shared rail with an "All" pill and one pill per entry in exiGroArr. Its data-element-name-hook is read by the tours and help mode.
 
 
 					) }
@@ -640,7 +640,7 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 					{ exiModArr.length > 1 && ( // What: Type Row Check. Why: A single-mode install has nothing to actually filter by. How: This renders the whole Type filter row only once more than one distinct mode exists.
 
 
-						<PicFilRaiCom
+						<PifRaiCom
 							ref={ typRaiRef }
 
 							data-element-name-hook='typFilDiv'
@@ -655,7 +655,7 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 
 							onAllFun={ () => cleFilFun( setTypFilStr ) }
 							onSelFun={ setTypFilStr } // What: On Select Function. Why: Tapping a type pill should narrow the Show row down to just that mode. How: This writes the pressed mode into typFilStr.
-						/> // What: Picker Filter Rail Component. Why: The Type label and its own pill rail filter the Show row by type. How: This renders the shared rail with an "All" pill and one pill per entry in exiModArr. Its data-element-name-hook is read by the tours and help mode.
+						/> // What: Picker-Filter Rail Component. Why: The Type label and its own pill rail filter the Show row by type. How: This renders the shared rail with an "All" pill and one pill per entry in exiModArr. Its data-element-name-hook is read by the tours and help mode.
 
 
 					) }

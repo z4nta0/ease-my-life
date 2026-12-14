@@ -1978,7 +1978,10 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 								patDraFun={ patDraFun }
 								picDatObj={ draPicObj }
 								picIteArr={ pooIteArr }
-								renNewFun={ ( newIteObj ) => ( // What: Render New Function. Why: The new-item editor commits and discards through this file's own state, so it is rendered here. How: This renders the new-item draft's editor card, handed the draft.
+								reqFocFun={ reqFocFun }
+								setEdiCloBoo={ setEdiCloBoo }
+								setEdiIteStr={ setEdiIteStr }
+								shoNewFun={ ( newIteObj ) => ( // What: Show New Function. Why: The new-item editor commits and discards through this file's own state, so it is rendered here. How: This renders the new-item draft's editor card, handed the draft.
 
 
 									<IteCarCom
@@ -2034,9 +2037,6 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 
 								) }
-								reqFocFun={ reqFocFun }
-								setEdiCloBoo={ setEdiCloBoo }
-								setEdiIteStr={ setEdiIteStr }
 								trgMapObj={ trgMapObj }
 
 								onAddFun={ addDraFun }
