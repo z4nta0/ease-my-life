@@ -196,7 +196,7 @@ function AncLabCom ( { cadNamStr, labTexStr } : AlcProTyp ) : React.JSX.Element 
 
 
 
-type FecProTyp = { children : React.ReactNode, fadBoo : boolean, labEle : React.JSX.Element, sumKeyStr? : string }; // What: Field-Label-Component Props Type. Why: Each cadence field shows its own label beside a live summary that may fade when it changes. How: This types the summary children, the fade flag, the label element, and the optional summary key FieLabCom takes, named Fec since Flc already belongs to schedule-editor's FieLabCom.
+type FecProTyp = { children : React.ReactNode, fadSumBoo : boolean, fieLabEle : React.JSX.Element, sumKeyStr? : string }; // What: Field-Label-Component Props Type. Why: Each cadence field shows its own label beside a live summary that may fade when it changes. How: This types the summary children, the fade flag, the label element, and the optional summary key FieLabCom takes, named Fec since Flc already belongs to schedule-editor's FieLabCom.
 
 // #region FieLabCom
 
@@ -206,14 +206,14 @@ type FecProTyp = { children : React.ReactNode, fadBoo : boolean, labEle : React.
  * @summary
  * Draws a cadence field's label with its live summary under it. The summary
  * sits in a span keyed on sumKeyStr, so a new key remounts it, and with
- * fadBoo set it plays its fade each time it mounts.
+ * fadSumBoo set it plays its fade each time it mounts.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
  * @param props.children  - Children: The summary's content.
- * @param props.fadBoo    - Fade Boolean: Whether the summary fades in each
- *                          time it mounts.
- * @param props.labEle    - Label Element: The field's own label.
+ * @param props.fadSumBoo - Fade Summary Boolean: Whether the summary fades in
+ *                          each time it mounts.
+ * @param props.fieLabEle - Field Label Element: The field's own label.
  * @param props.sumKeyStr - Summary Key String: The key that remounts the
  *                          summary when it changes, none when it never
  *                          remounts.
@@ -222,12 +222,12 @@ type FecProTyp = { children : React.ReactNode, fadBoo : boolean, labEle : React.
  *
  * @example
  * ```tsx
- * FieLabCom({ children, fadBoo, labEle, ... }) // => <FieLabCom />
+ * FieLabCom({ children, fadSumBoo, fieLabEle, ... }) // => <FieLabCom />
  * ```
  *
 */
 
-function FieLabCom ( { children, fadBoo, labEle, sumKeyStr } : FecProTyp ) : React.JSX.Element {
+function FieLabCom ( { children, fadSumBoo, fieLabEle, sumKeyStr } : FecProTyp ) : React.JSX.Element {
 
 
 	return (
@@ -236,15 +236,15 @@ function FieLabCom ( { children, fadBoo, labEle, sumKeyStr } : FecProTyp ) : Rea
 		<div className={ cssModObj.fieLabDiv }>{ /* What: Field Label Div Element. Why: The field's own label and live summary need to sit together as one visual unit. How: This wraps the label element and the summary span below. */ }
 
 
-			{ labEle }
+			{ fieLabEle }
 
 
 
 			<span
 				key={ sumKeyStr } // What: Summary Key. Why: A summary that fades must replay its fade when its meaning changes. How: This keys the span on sumKeyStr, so a new key remounts it.
 
-				className={` ${ cssModObj.fieSubSpa }   ${ fadBoo ? cssModObj.fieSubSpaFading : '' } `}
-			>{ children }</span>{ /* What: Field Subtitle Span Element. Why: This is the live summary of the field's own setting. How: This renders the children, and its fieSubSpaFading class plays the fade when fadBoo is set. */ }
+				className={` ${ cssModObj.fieSubSpa }   ${ fadSumBoo ? cssModObj.fieSubSpaFading : '' } `}
+			>{ children }</span>{ /* What: Field Subtitle Span Element. Why: This is the live summary of the field's own setting. How: This renders the children, and its fieSubSpaFading class plays the fade when fadSumBoo is set. */ }
 
 
 		</div>
@@ -436,8 +436,8 @@ function CadConCom ( { onChange, value } : CccProTyp ) : React.JSX.Element {
 
 
 				<FieLabCom
-					fadBoo={ true }
-					labEle={ cadLabEle }
+					fadSumBoo={ true }
+					fieLabEle={ cadLabEle }
 					sumKeyStr={ norCadObj.cadence }
 				>{ curSubEle }</FieLabCom>{ /* What: Field Label Component. Why: This is the cadence field's own label and live human-readable summary of the currently-selected cadence. How: This re-keys, and so re-fades, the summary whenever norCadObj.cadence changes, rendering curSubEle. */ }
 
@@ -474,8 +474,8 @@ function CadConCom ( { onChange, value } : CccProTyp ) : React.JSX.Element {
 
 
 							<FieLabCom
-								fadBoo={ false }
-								labEle={ weeLabEle }
+								fadSumBoo={ false }
+								fieLabEle={ weeLabEle }
 							>surfaces <strong>every { DAY_FUL_ARR[ norCadObj.anchorDow ] }</strong></FieLabCom>{ /* What: Field Label Component. Why: This is the weekly subsection's own label and plain summary of which weekday the picker surfaces on. How: This names norCadObj's own anchorDow, looked up in DAY_FUL_ARR. */ }
 
 
@@ -515,8 +515,8 @@ function CadConCom ( { onChange, value } : CccProTyp ) : React.JSX.Element {
 
 
 							<FieLabCom
-								fadBoo={ true }
-								labEle={ monLabEle }
+								fadSumBoo={ true }
+								fieLabEle={ monLabEle }
 								sumKeyStr={ norCadObj.dateMode }
 							>{ norCadObj.dateMode === 'nthWeekday' ? <>surfaces the <strong>{ ordSufFun( norCadObj.nthOrdinal ) } { DAY_FUL_ARR[ norCadObj.nthWeekday ] }</strong> of every month</> : <>surfaces the <strong>{ ordSufFun( norCadObj.anchorDom ) } of every month</strong></> }</FieLabCom>{ /* What: Field Label Component. Why: This is the monthly subsection's own label and live summary of which day (or nth weekday) the picker surfaces on. How: This re-keys, and so re-fades, the summary whenever norCadObj.dateMode changes, rendering one of the 2 branches. */ }
 
@@ -592,8 +592,8 @@ function CadConCom ( { onChange, value } : CccProTyp ) : React.JSX.Element {
 
 
 							<FieLabCom
-								fadBoo={ true }
-								labEle={ yeaLabEle }
+								fadSumBoo={ true }
+								fieLabEle={ yeaLabEle }
 								sumKeyStr={ norCadObj.dateMode }
 							>{ norCadObj.dateMode === 'nthWeekday' ? <>surfaces the <strong>{ ordSufFun( norCadObj.nthOrdinal ) } { DAY_FUL_ARR[ norCadObj.nthWeekday ] }</strong> of <strong>{ MON_FUL_ARR[ norCadObj.anchorMonth - 1 ] }</strong>, every year</> : <>surfaces <strong>every { MON_FUL_ARR[ norCadObj.anchorMonth - 1 ] } { ordSufFun( Math.min( norCadObj.anchorDay, ancDimFun( norCadObj.anchorMonth ) ) ) }</strong></> }</FieLabCom>{ /* What: Field Label Component. Why: This is the yearly subsection's own label and live summary of which date (or nth weekday of month) the picker surfaces on. How: This re-keys, and so re-fades, the summary whenever norCadObj.dateMode changes, rendering one of the 2 branches. */ }
 
