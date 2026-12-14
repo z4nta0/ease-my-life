@@ -81,21 +81,21 @@ const cloOpeFun = ( rowIdeStr : string, setOpeFun : Dispatch< SetStateAction< st
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param draDatObj - Draft Data Object: The row's open draft, which is
- *                    recorded as handled.
- * @param hanDraRef - Handled Draft Reference: The list's ref that remembers
- *                    the draft already handled.
- * @param newRowRef - New Row Reference: The list's ref holding the ID of its
- *                    brand-new row, cleared when that row is the one
- *                    cancelled.
- * @param onDroFun  - On Drop Function: Called after the collapse animation to
- *                    drop the local new row.
- * @param onFocFun  - On Focus Function: Called when a brand-new row is
- *                    cancelled, to request focus for the control that stays.
- * @param rowIdeStr - Row Identifier String: The ID of the row being
- *                    cancelled.
- * @param setOpeFun - Set Open Function: The list's own setter for its open
- *                    row ID.
+ * @param draDatObj   - Draft Data Object: The row's open draft, which is
+ *                      recorded as handled.
+ * @param hanDraRef   - Handled Draft Reference: The list's ref that remembers
+ *                      the draft already handled.
+ * @param newRowRef   - New Row Reference: The list's ref holding the ID of its
+ *                      brand-new row, cleared when that row is the one
+ *                      cancelled.
+ * @param onDroRowFun - On Drop Row Function: Called after the collapse
+ *                      animation to drop the local new row.
+ * @param onFocRowFun - On Focus Row Function: Called when a brand-new row is
+ *                      cancelled, to request focus for the control that stays.
+ * @param rowIdeStr   - Row Identifier String: The ID of the row being
+ *                      cancelled.
+ * @param setOpeFun   - Set Open Function: The list's own setter for its open
+ *                      row ID.
  *
  * @returns This function does not return anything.
  *
@@ -106,7 +106,7 @@ const cloOpeFun = ( rowIdeStr : string, setOpeFun : Dispatch< SetStateAction< st
  *
 */
 
-function canRowFun< T > ( draDatObj : T | null, hanDraRef : RefObject< T | null >, newRowRef : RefObject< string | null >, onDroFun : () => void, onFocFun : () => void, rowIdeStr : string, setOpeFun : Dispatch< SetStateAction< string | null > > ) : void {
+function canRowFun< T > ( draDatObj : T | null, hanDraRef : RefObject< T | null >, newRowRef : RefObject< string | null >, onDroRowFun : () => void, onFocRowFun : () => void, rowIdeStr : string, setOpeFun : Dispatch< SetStateAction< string | null > > ) : void {
 
 
 	hanDraRef.current = draDatObj; // What: Handled Draft Mark. Why: The row's unmount must not keep a draft its own "Cancel" dropped. How: This records the dropped draft.
@@ -122,9 +122,9 @@ function canRowFun< T > ( draDatObj : T | null, hanDraRef : RefObject< T | null 
 		newRowRef.current = null; // What: New Row Clear. Why: This row is no longer brand new and undiscarded once its discard is underway. How: This clears newRowRef.
 
 
-		onFocFun(); // What: Focus Request Call. Why: The dropped row goes with its focused "Cancel", so focus would fall to the page. How: This calls onFocFun.
+		onFocRowFun(); // What: Focus Request Call. Why: The dropped row goes with its focused "Cancel", so focus would fall to the page. How: This calls onFocRowFun.
 
-		setTimeout( onDroFun, durMilFun( 'p02' ) ); // What: Deferred Drop Call. Why: The local row must stay until its own collapse animation finishes. How: This calls onDroFun after that animation's duration. // Duration Base Plus 2 ~= 277.0ms
+		setTimeout( onDroRowFun, durMilFun( 'p02' ) ); // What: Deferred Drop Call. Why: The local row must stay until its own collapse animation finishes. How: This calls onDroRowFun after that animation's duration. // Duration Base Plus 2 ~= 277.0ms
 
 
 	}
