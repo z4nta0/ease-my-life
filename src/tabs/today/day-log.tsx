@@ -516,7 +516,7 @@ function iteSubFun ( picRcdObj : PicRcdTyp, iteRcdObj : IteRcdTyp, booValNum : n
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param modStr - Mode String: The mode key to check.
+ * @param modKeyStr - Mode Key String: The mode key to check.
  *
  * @returns True for the weighted and random modes, false for any other.
  *
@@ -527,7 +527,7 @@ function iteSubFun ( picRcdObj : PicRcdTyp, iteRcdObj : IteRcdTyp, booValNum : n
  *
 */
 
-const neuModFun = ( modStr : string ) : boolean => modStr === 'weighted' || modStr === 'random'; // What: Neutral Mode Function. Why: See the doc comment just above. How: This checks modStr against both literal keys.
+const neuModFun = ( modKeyStr : string ) : boolean => modKeyStr === 'weighted' || modKeyStr === 'random'; // What: Neutral Mode Function. Why: See the doc comment just above. How: This checks modKeyStr against both literal keys.
 
 // #endregion neuModFun
 

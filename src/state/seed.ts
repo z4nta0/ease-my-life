@@ -272,7 +272,7 @@ function buiCleFun () : CleStaTyp {
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param modStr - Mode String: The mode key to label.
+ * @param modKeyStr - Mode Key String: The mode key to label.
  *
  * @returns The mode's display label, or the raw key when it has none.
  *
@@ -283,7 +283,7 @@ function buiCleFun () : CleStaTyp {
  *
 */
 
-const modLabFun = ( modStr : string ) : string => ( MOD_DEF_OBJ[ modStr ] || {} ).labStr || modStr; // What: Mode Label Function. Why: See the doc comment just above. How: This reads MOD_DEF_OBJ's own label for modStr, falling back to the raw key for an unknown one.
+const modLabFun = ( modKeyStr : string ) : string => ( MOD_DEF_OBJ[ modKeyStr ] || {} ).labStr || modKeyStr; // What: Mode Label Function. Why: See the doc comment just above. How: This reads MOD_DEF_OBJ's own label for modKeyStr, falling back to the raw key for an unknown one.
 
 // #endregion modLabFun
 
