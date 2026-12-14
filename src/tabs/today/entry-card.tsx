@@ -237,7 +237,7 @@ function LeaConCom ( { ariSubStr, ediModBoo, entRcdObj, onGriDowFun, onTogDonFun
 
 
 
-type EacProTyp = { ariSubStr : string, artClaStr : string, children : React.ReactNode, ediModBoo : boolean, entRcdObj : TodRowTyp[ 'entRcdObj' ], hooStr : string, metClaStr : string, metEle : React.ReactNode, namTexStr : string, onGriDowFun : ( poiEveObj : React.PointerEvent< HTMLElement > ) => void, onPlaCliFun : ( cliEveObj : React.MouseEvent ) => void, onTogDonFun : ( entRcdObj : TodRowTyp[ 'entRcdObj' ] ) => void }; // What: Empty-Article-Component Props Type. Why: A day-off and a charging card share one frame and differ in their class, meta, text, and actions. How: This types EmpArtCom's props.
+type EacProTyp = { ariSubStr : string, artClaStr : string, children : React.ReactNode, ediModBoo : boolean, entRcdObj : TodRowTyp[ 'entRcdObj' ], hooNamStr : string, metClaStr : string, metRowEle : React.ReactNode, namTexStr : string, onGriDowFun : ( poiEveObj : React.PointerEvent< HTMLElement > ) => void, onPlaCliFun : ( cliEveObj : React.MouseEvent ) => void, onTogDonFun : ( entRcdObj : TodRowTyp[ 'entRcdObj' ] ) => void }; // What: Empty-Article-Component Props Type. Why: A day-off and a charging card share one frame and differ in their class, meta, text, and actions. How: This types EmpArtCom's props.
 
 // #region EmpArtCom
 
@@ -259,9 +259,10 @@ type EacProTyp = { ariSubStr : string, artClaStr : string, children : React.Reac
  * @param props.children    - Children: The actions strip's buttons.
  * @param props.ediModBoo   - Edit Mode Boolean: {@link ediModBoo}
  * @param props.entRcdObj   - Entry Record Object: The row's own entry.
- * @param props.hooStr      - Hook String: The article's identity hook names.
+ * @param props.hooNamStr   - Hook Name String: The article's identity hook
+ *                            names.
  * @param props.metClaStr   - Meta Class String: The meta row's classes.
- * @param props.metEle      - Meta Element: The meta row's content.
+ * @param props.metRowEle   - Meta Row Element: The meta row's content.
  * @param props.namTexStr   - Name Text String: The body's line of text.
  * @param props.onGriDowFun - On Grip Down Function: Called with the grip's
  *                            pointer down.
@@ -278,7 +279,7 @@ type EacProTyp = { ariSubStr : string, artClaStr : string, children : React.Reac
  *
 */
 
-function EmpArtCom ( { ariSubStr, artClaStr, children, ediModBoo, entRcdObj, hooStr, metClaStr, metEle, namTexStr, onGriDowFun, onPlaCliFun, onTogDonFun } : EacProTyp ) : React.JSX.Element {
+function EmpArtCom ( { ariSubStr, artClaStr, children, ediModBoo, entRcdObj, hooNamStr, metClaStr, metRowEle, namTexStr, onGriDowFun, onPlaCliFun, onTogDonFun } : EacProTyp ) : React.JSX.Element {
 
 
 	return (
@@ -289,7 +290,7 @@ function EmpArtCom ( { ariSubStr, artClaStr, children, ediModBoo, entRcdObj, hoo
 
 			data-card-done-active={ entRcdObj.done || undefined } // What: Card Done Active Attribute. Why: A done card is shaded, its checkbox filled, and its name struck through by its module. How: This sets the presence-only attribute while the entry is done.
 			data-card-reorder-active={ ediModBoo || undefined } // What: Card Reorder Active Attribute. Why: In Edit Mode the card turns into a dashed, draggable outline. How: This sets the presence-only attribute while ediModBoo is true.
-			data-element-name-hook={ hooStr }
+			data-element-name-hook={ hooNamStr }
 
 			onClick={ onPlaCliFun }
 		>{ /* What: Today Card Article Element. Why: This is the shared root of a day-off row and a charging row, each adding its own variant class. How: This renders a grip (Edit Mode) or check button, the meta/name body, and (outside Edit Mode) the actions strip. */ }
@@ -309,10 +310,10 @@ function EmpArtCom ( { ariSubStr, artClaStr, children, ediModBoo, entRcdObj, hoo
 			<div className={ cssModObj.carBodDiv }>{ /* What: Card Body Div Element. Why: The meta row and name row read as one grouped block. How: This wraps the meta row and the name div below. */ }
 
 
-				<div className={ metClaStr }>{ /* What: Card Meta Div Element. Why: A day-off row's title and a charging row's picker name each sit in the meta row, the day-off one with its own modifier class. How: This wraps metEle. */ }
+				<div className={ metClaStr }>{ /* What: Card Meta Div Element. Why: A day-off row's title and a charging row's picker name each sit in the meta row, the day-off one with its own modifier class. How: This wraps metRowEle. */ }
 
 
-					{ metEle }
+					{ metRowEle }
 
 
 				</div>
@@ -537,15 +538,15 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediModBoo, entRcdObj, is
 				claModObj={ cssModObj }
 				extClaStr={ ` ${ cssModObj.todCarArtTutorial }   ${ cheExiBoo ? cssModObj.todCarArtRemoving : '' } ` }
 				metLabStr={ picRcdObj.name! } // What: Non-Null Note. Why: A sample picker's own card always carries its name. How: This asserts picRcdObj.name is defined.
-				namEle={ <>Set up a { picRcdObj.name } picker</> }
 				neeAttBoo={ neeAttBoo }
 				onCanFun={ () => actStoObj.setCarFun( picRcdObj.id, { status : 'cancelled' } ) } // What: Cancel Tutorial Call. Why: The user is dismissing this tutorial card entirely. How: This marks the checklist entry cancelled via actStoObj.setCarFun.
 				onPlaFun={ () => onPlaTutFun( 'picker', picRcdObj.id ) } // What: Play Tutorial Call. Why: This card's own tutorial should start playing. How: This calls onPlaTutFun with the picker kind and ID.
 				onUncFun={ () => onUncTutFun( picRcdObj.id ) } // What: Uncheck Tutorial Call. Why: This card's own tutorial should go back to unresolved. How: This calls onUncTutFun with the card's own ID.
-				timStr={ ONB_PCT_OBJ[ picRcdObj.id ] || '' } // What: Time String Fallback. Why: Not every sample picker card has a manually-timed estimate. How: This reads the estimate for picRcdObj's own ID, or an empty string when there is none.
+				timEstStr={ ONB_PCT_OBJ[ picRcdObj.id ] || '' } // What: Time String Fallback. Why: Not every sample picker card has a manually-timed estimate. How: This reads the estimate for picRcdObj's own ID, or an empty string when there is none.
 				tutDonBoo={ !!tutDonBoo } // What: Boolean Coercion. Why: The card's done flag may be missing on a fresh entry. How: This turns it into a plain boolean.
 				tutKinStr='tutorial'
 				tutLabStr={ picRcdObj.name! } // What: Non-Null Note. Why: A sample picker's own card always carries its name. How: This asserts picRcdObj.name is defined.
+				tutNamEle={ <>Set up a { picRcdObj.name } picker</> }
 			/> // What: Tutorial Card Component. Why: A mini-tour launcher card renders through the shared tutorial card, with no item, re-roll, or skip of its own. How: This renders TutCarCom with this module's classes and the sample picker's own wording and handlers.
 
 
@@ -572,11 +573,11 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediModBoo, entRcdObj, is
 				artClaStr={` ${ cssModObj.todCarArt }   ${ cssModObj.todCarArtDayoff }   ${ daoFreBoo ? cssModObj.todCarArtFresh : '' }   ${ isaRmvBoo ? cssModObj.todCarArtRemoving : '' } `}
 				ediModBoo={ ediModBoo }
 				entRcdObj={ entRcdObj }
-				hooStr='todCarArt daoCarArt'
+				hooNamStr='todCarArt daoCarArt'
 				metClaStr={` ${ cssModObj.carMetDiv }   ${ cssModObj.carMetDivDayoff } `}
 				namTexStr={ entRcdObj.cardText || 'Enjoy your day off' }
 
-				metEle={ // What: Day-Off Meta Element. Why: A day-off row's meta slot holds its own truncatable title. How: This wraps the title in an InfTipCom that shows its tooltip only when the text is truncated.
+				metRowEle={ // What: Day-Off Meta Element. Why: A day-off row's meta slot holds its own truncatable title. How: This wraps the title in an InfTipCom that shows its tooltip only when the text is truncated.
 
 
 					<InfTipCom
@@ -649,11 +650,11 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediModBoo, entRcdObj, is
 				artClaStr={` ${ cssModObj.todCarArt }   ${ cssModObj.todCarArtCharging }   ${ chrFreBoo ? cssModObj.todCarArtFresh : '' }   ${ isaRmvBoo ? cssModObj.todCarArtRemoving : '' } `}
 				ediModBoo={ ediModBoo }
 				entRcdObj={ entRcdObj }
-				hooStr='todCarArt chrCarArt'
+				hooNamStr='todCarArt chrCarArt'
 				metClaStr={ cssModObj.carMetDiv }
 				namTexStr='No eligible items for today'
 
-				metEle={ <span>{ picRcdObj.name }</span> } // What: Meta Picker Span Element. Why: The user needs to see which picker this charging card belongs to. How: This renders picRcdObj's own name.
+				metRowEle={ <span>{ picRcdObj.name }</span> } // What: Meta Picker Span Element. Why: The user needs to see which picker this charging card belongs to. How: This renders picRcdObj's own name.
 
 				onGriDowFun={ onGriDowFun }
 				onPlaCliFun={ onPlaCliFun }

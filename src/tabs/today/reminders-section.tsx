@@ -245,17 +245,17 @@ function RemCarCom ( { actStoObj, cheDatObj, cheRefFun, draNamStr, ediRefFun, ex
 				bloReaStr={ null }
 				claModObj={ cssModObj }
 				extClaStr={ extClaStr }
-				hooStr='todCarArt tutCarArt remCarArt'
+				hooNamStr='todCarArt tutCarArt remCarArt'
 				metClaStr={ cssModObj.metLabSpa }
 				metLabStr={ texDisObj.kicStr }
-				namEle={ texDisObj.namStr }
 				onCanFun={ () => actStoObj.setCarFun( tasRcdObj.id, { status : 'cancelled' } ) } // What: Card Cancel Call. Why: Cancelling marks the sample's own checklist entry cancelled without resolving it. How: This sets the entry's status to 'cancelled'.
 				onPlaFun={ () => onPlaTutFun!( 'reminder', tasRcdObj.id ) } // What: Tutorial Play Call. Why: This starts the sample's own reminder mini-tour. How: This calls onPlaTutFun with the 'reminder' tour kind and the sample's own ID. // What: Non-Null Note. Why: The tutorial card is only rendered with isaTutBoo, which expects the tutorial handlers from its caller. How: This asserts onPlaTutFun is defined.
 				onUncFun={ () => onUncTutFun!( tasRcdObj.id ) } // What: Tutorial Undo Call. Why: This un-resolves the sample's own mini-tour. How: This calls onUncTutFun with the sample's own ID. // What: Non-Null Note. Why: The tutorial card is only rendered with isaTutBoo, which expects the tutorial handlers from its caller. How: This asserts onUncTutFun is defined.
-				timStr={ texDisObj.timStr || '' } // What: Time String Fallback. Why: A sample may have no time line of its own. How: This passes the override's time, or an empty string when none was given.
+				timEstStr={ texDisObj.timStr || '' } // What: Time String Fallback. Why: A sample may have no time line of its own. How: This passes the override's time, or an empty string when none was given.
 				tutDonBoo={ !!tutDonBoo } // What: Boolean Coercion. Why: The sample's done flag may be omitted by a caller. How: This turns it into a plain boolean.
 				tutKinStr='tutorial'
 				tutLabStr={ texDisObj.namStr }
+				tutNamEle={ texDisObj.namStr }
 			/> // What: Tutorial Card Component. Why: A still-hidden sample reminder renders through the shared tutorial card, styled from this module. How: This renders TutCarCom with this module's classes, the reminder's extra class, and the sample's own copy and handlers.
 
 
@@ -1031,7 +1031,7 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 				groNamStr='Reminders'
 				logOpeBoo={ logOpeBoo }
 
-				rigEle={ ediModBoo ? null : ( // What: Add Button Visibility Check. Why: The add button (or its disabled InfTipCom stand-in) only makes sense outside Edit Mode. How: This passes null while ediModBoo is true, otherwise one of the 2 branches below.
+				rigSloEle={ ediModBoo ? null : ( // What: Add Button Visibility Check. Why: The add button (or its disabled InfTipCom stand-in) only makes sense outside Edit Mode. How: This passes null while ediModBoo is true, otherwise one of the 2 branches below.
 
 
 					tutProBoo ? ( // What: Tutorials In Progress Check. Why: The add control must stay disabled with an explanation while the guided checklist is still running. How: This renders the disabled InfTipCom while tutProBoo is true, the real button otherwise.

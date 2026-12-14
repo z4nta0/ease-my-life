@@ -38,7 +38,7 @@ import { useLeaMouFun } from '../../ui/leave-mount.ts';   // What: Use Leave Mou
 
 // #region Components
 
-type GhcProTyp = { donCouNum : number, ediModBoo : boolean, fixNamBoo? : boolean, groNamStr : string, logOpeBoo? : boolean, merPenObj? : { newStr : string, oldStr : string } | null, onCanMerFun? : () => void, onConMerFun? : () => void, onGriDowFun? : ( poiEveObj : React.PointerEvent< HTMLElement > ) => void, onRenGroFun? : ( newValStr : string ) => void, onTogLogFun? : () => void, rigEle? : React.ReactNode, totCouNum : number, valNamFun? : ( rawValStr : string ) => string | null }; // What: Group-Header-Component Props Type. Why: A group header shows its progress and, in Edit Mode, renames and reorders its group, while the Reminders header gives it a fixed name and an add button of its own. How: This types GroHeaCom's props, with every rename, merge, reorder, and log prop optional, and the fixed-name flag and right slot optional too.
+type GhcProTyp = { donCouNum : number, ediModBoo : boolean, fixNamBoo? : boolean, groNamStr : string, logOpeBoo? : boolean, merPenObj? : { newStr : string, oldStr : string } | null, onCanMerFun? : () => void, onConMerFun? : () => void, onGriDowFun? : ( poiEveObj : React.PointerEvent< HTMLElement > ) => void, onRenGroFun? : ( newValStr : string ) => void, onTogLogFun? : () => void, rigSloEle? : React.ReactNode, totCouNum : number, valNamFun? : ( rawValStr : string ) => string | null }; // What: Group-Header-Component Props Type. Why: A group header shows its progress and, in Edit Mode, renames and reorders its group, while the Reminders header gives it a fixed name and an add button of its own. How: This types GroHeaCom's props, with every rename, merge, reorder, and log prop optional, and the fixed-name flag and right slot optional too.
 
 // #region GroHeaCom
 
@@ -75,9 +75,10 @@ type GhcProTyp = { donCouNum : number, ediModBoo : boolean, fixNamBoo? : boolean
  *                            of this group.
  * @param props.onTogLogFun - On Toggle Log Function: Toggles this group's own
  *                            Day Log panel.
- * @param props.rigEle      - Right Element: Extra content that sits beside the
- *                            progress dashes at the header's right end, such
- *                            as an add button, or undefined for none.
+ * @param props.rigSloEle   - Right Slot Element: Extra content that sits
+ *                            beside the progress dashes at the header's right
+ *                            end, such as an add button, or undefined for
+ *                            none.
  * @param props.totCouNum   - Total Count Number: How many rows this group has
  *                            in total.
  * @param props.valNamFun   - Validate Name Function: Validates a typed rename,
@@ -94,7 +95,7 @@ type GhcProTyp = { donCouNum : number, ediModBoo : boolean, fixNamBoo? : boolean
  *
 */
 
-function GroHeaCom ( { donCouNum, ediModBoo, fixNamBoo = false, groNamStr, logOpeBoo = false, merPenObj, onCanMerFun, onConMerFun, onGriDowFun, onRenGroFun, onTogLogFun, rigEle, totCouNum, valNamFun } : GhcProTyp ) : React.JSX.Element {
+function GroHeaCom ( { donCouNum, ediModBoo, fixNamBoo = false, groNamStr, logOpeBoo = false, merPenObj, onCanMerFun, onConMerFun, onGriDowFun, onRenGroFun, onTogLogFun, rigSloEle, totCouNum, valNamFun } : GhcProTyp ) : React.JSX.Element {
 
 
 	// #region Cascade Dash Animation
@@ -524,15 +525,15 @@ function GroHeaCom ( { donCouNum, ediModBoo, fixNamBoo = false, groNamStr, logOp
 				</div>
 
 
-				{ rigEle !== undefined ? ( // What: Right Slot Check. Why: A caller with an add button of its own needs it beside the dashes, in a right-hand cluster. How: This wraps the dash row and rigEle in heaRigDiv while rigEle is not undefined, and renders the dash row alone otherwise.
+				{ rigSloEle !== undefined ? ( // What: Right Slot Check. Why: A caller with an add button of its own needs it beside the dashes, in a right-hand cluster. How: This wraps the dash row and rigSloEle in heaRigDiv while rigSloEle is not undefined, and renders the dash row alone otherwise.
 
 
-					<div className={ cssModObj.heaRigDiv }>{ /* What: Header Right Div Element. Why: The progress dash-bar and the caller's extra control read together on the header's own right side. How: This wraps proDivEle and rigEle. */ }
+					<div className={ cssModObj.heaRigDiv }>{ /* What: Header Right Div Element. Why: The progress dash-bar and the caller's extra control read together on the header's own right side. How: This wraps proDivEle and rigSloEle. */ }
 
 
 						{ proDivEle }
 
-						{ rigEle }
+						{ rigSloEle }
 
 
 					</div>

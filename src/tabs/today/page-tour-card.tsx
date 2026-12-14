@@ -80,11 +80,11 @@ function PagTouCom ( { actStoObj, cheExiBoo, onPlaTutFun, onUncTutFun, staAppObj
 			bloReaStr={ null }
 			cheExiBoo={ cheExiBoo }
 			metLabStr={ `${ touRcdObj.labStr } Tour` }
-			namEle={ `Take a quick tour of the ${ touRcdObj.labStr } page` }
-			timStr={ touRcdObj.timStr }
+			timEstStr={ touRcdObj.timStr }
 			tutDonBoo={ tutDonBoo }
 			tutKinStr='tour'
 			tutLabStr={ touRcdObj.labStr }
+			tutNamEle={ `Take a quick tour of the ${ touRcdObj.labStr } page` }
 
 			onCanFun={ () => actStoObj.setCarFun( touRcdObj.ideStr, { status : 'cancelled' } ) } // What: Cancel Tutorial Call. Why: The user is dismissing this tutorial card entirely. How: This marks the checklist entry cancelled via actStoObj.setCarFun.
 			onPlaFun={ () => onPlaTutFun( 'pageTour', touRcdObj.ideStr ) }                       // What: Play Tour Call. Why: This card's own tour should start playing. How: This calls onPlaTutFun with the pageTour kind and ID.

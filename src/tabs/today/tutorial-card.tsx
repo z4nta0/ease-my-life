@@ -39,7 +39,7 @@ import { useFocHanFun } from '../../ui/focus-handoff.ts';  // What: Use Focus Ha
 
 // #region Components
 
-type TacProTyp = { bloReaStr : string | null, cheExiBoo? : boolean, claModObj? : Record< string, string >, extClaStr? : string, hooStr? : string, metClaStr? : string, metLabStr : string, namEle : React.ReactNode, neeAttBoo? : boolean, onCanFun : () => void, onPlaFun : () => void, onUncFun : () => void, timStr : string, tutDonBoo : boolean, tutKinStr : string, tutLabStr : string }; // What: Tutorial-Card-Component Props Type. Why: A tutorial launcher card shows one tutorial's wording and state and reports Play, uncheck, and Cancel presses, and a caller that styles it from its own module names its classes. How: This types TutCarCom's props, with the caller's classes, extra class, hook, meta label class, and needs-attention flag optional.
+type TacProTyp = { bloReaStr : string | null, cheExiBoo? : boolean, claModObj? : Record< string, string >, extClaStr? : string, hooNamStr? : string, metClaStr? : string, metLabStr : string, neeAttBoo? : boolean, onCanFun : () => void, onPlaFun : () => void, onUncFun : () => void, timEstStr : string, tutDonBoo : boolean, tutKinStr : string, tutLabStr : string, tutNamEle : React.ReactNode }; // What: Tutorial-Card-Component Props Type. Why: A tutorial launcher card shows one tutorial's wording and state and reports Play, uncheck, and Cancel presses, and a caller that styles it from its own module names its classes. How: This types TutCarCom's props, with the caller's classes, extra class, hook, meta label class, and needs-attention flag optional.
 
 // #region TutCarCom
 
@@ -64,23 +64,25 @@ type TacProTyp = { bloReaStr : string | null, cheExiBoo? : boolean, claModObj? :
  * @param props.extClaStr - Extra Class String: The classes the caller adds
  *                          beside the card's own, replacing the removing
  *                          modifier choice, or undefined for none.
- * @param props.hooStr    - Hook String: The article's element name hook.
+ * @param props.hooNamStr - Hook Name String: The article's element name hook.
  *                          Defaults to the tutorial card hooks.
  * @param props.metClaStr - Meta Class String: The class of the meta label
  *                          span, or undefined for none.
  * @param props.metLabStr - Meta Label String: The first text of the meta line.
- * @param props.namEle    - Name Element: The card's main display text.
  * @param props.neeAttBoo - Needs Attention Boolean: Whether the card takes the
  *                          needs-attention tint, which defaults to whether it
  *                          is blocked.
  * @param props.onCanFun  - On Cancel Function: Marks the tutorial cancelled.
  * @param props.onPlaFun  - On Play Function: Starts the tutorial.
  * @param props.onUncFun  - On Uncheck Function: Un-resolves the tutorial.
- * @param props.timStr    - Time String: The time estimate, or an empty string.
+ * @param props.timEstStr - Time Estimate String: The time estimate, or an
+ *                          empty string.
  * @param props.tutDonBoo - Tutorial Done Boolean: Whether it is resolved.
  * @param props.tutKinStr - Tutorial Kind String: The word that ends the check
  *                          buttons' names, such as "tour".
  * @param props.tutLabStr - Tutorial Label String: The tutorial's own label.
+ * @param props.tutNamEle - Tutorial Name Element: The card's main display
+ *                          text.
  *
  * @returns This card's own article element.
  *
@@ -91,7 +93,7 @@ type TacProTyp = { bloReaStr : string | null, cheExiBoo? : boolean, claModObj? :
  *
 */
 
-function TutCarCom ( { bloReaStr, cheExiBoo, claModObj = cssModObj, extClaStr, hooStr = 'todCarArt tutCarArt', metClaStr, metLabStr, namEle, neeAttBoo, onCanFun, onPlaFun, onUncFun, timStr, tutDonBoo, tutKinStr, tutLabStr } : TacProTyp ) : React.JSX.Element {
+function TutCarCom ( { bloReaStr, cheExiBoo, claModObj = cssModObj, extClaStr, hooNamStr = 'todCarArt tutCarArt', metClaStr, metLabStr, neeAttBoo, onCanFun, onPlaFun, onUncFun, timEstStr, tutDonBoo, tutKinStr, tutLabStr, tutNamEle } : TacProTyp ) : React.JSX.Element {
 
 
 	const reqFocFun = useFocHanFun(); // What: Request Focus Function. Why: A cancelled tutorial card's Cancel button unmounts with its actions area, and focus must land on what takes its place. How: This is called by the Cancel button, naming the card's own undo check or the nearest control that stays.
@@ -125,7 +127,7 @@ function TutCarCom ( { bloReaStr, cheExiBoo, claModObj = cssModObj, extClaStr, h
 
 			data-card-done-active={ tutDonBoo || undefined } // What: Card Done Active Attribute. Why: A resolved tutorial's card dims, fills its check, and strikes its text through from its module. How: This sets the presence-only attribute while tutDonBoo is true and removes it otherwise.
 			data-card-needed-active={ ( neeAttBoo ?? !!bloReaStr ) || undefined } // What: Card Needed Active Attribute. Why: A tutorial that can't run yet, or one a caller marks as needing attention, takes the warm needs-attention tint from its module. How: This sets the presence-only attribute while neeAttBoo is true, or while it is omitted and bloReaStr holds a reason, and removes it otherwise.
-			data-element-name-hook={ hooStr }
+			data-element-name-hook={ hooNamStr }
 
 			onClick={ onRowCliFun }
 		>{ /* What: Today Card Article Element. Why: This is TutCarCom's own root, which also carries the tutCarArt hook. How: This renders a Play/Undo/blocked check button, the meta/name body, and (while unresolved) a Cancel action, and its removing modifier slides it out and collapses it once the card leaves the list. Its data-element-name-hook is read by help mode, the ripple and drag-to-reorder code, and the test suites. */ }
@@ -244,7 +246,7 @@ function TutCarCom ( { bloReaStr, cheExiBoo, claModObj = cssModObj, extClaStr, h
 
 					<span className={ metClaStr }>{ metLabStr }</span>{ /* What: Meta Label Span Element. Why: The user needs to see which page or tour this card offers. How: This renders metLabStr. */ }
 
-					{ timStr && ( // What: Time Estimate Check. Why: Not every tutorial card has a manually-timed estimate. How: This renders the dot/time pair only while timStr is set.
+					{ timEstStr && ( // What: Time Estimate Check. Why: Not every tutorial card has a manually-timed estimate. How: This renders the dot/time pair only while timEstStr is set.
 
 
 						<React.Fragment>{ /* What: Time Estimate Fragment. Why: The separator dot and the time text are true siblings with no shared wrapper of their own. How: This groups both spans without adding an extra DOM node. */ }
@@ -252,7 +254,7 @@ function TutCarCom ( { bloReaStr, cheExiBoo, claModObj = cssModObj, extClaStr, h
 
 							<span className={ claModObj.metDotSpa }>·</span>{ /* What: Meta Dot Span Element. Why: The page label and the time estimate need a small visual separator between them. How: This renders a literal middle-dot character. */ }
 
-							<span>{ timStr }</span>{ /* What: Meta Time Span Element. Why: A time estimate helps the user judge how long this tutorial takes. How: This renders timStr. */ }
+							<span>{ timEstStr }</span>{ /* What: Meta Time Span Element. Why: A time estimate helps the user judge how long this tutorial takes. How: This renders timEstStr. */ }
 
 
 						</React.Fragment>
@@ -264,7 +266,7 @@ function TutCarCom ( { bloReaStr, cheExiBoo, claModObj = cssModObj, extClaStr, h
 				</div>
 
 
-				<div className={ claModObj.carNamDiv }>{ namEle }</div>{ /* What: Card Name Div Element. Why: This is the card's own main display text. How: This renders namEle directly. */ }
+				<div className={ claModObj.carNamDiv }>{ tutNamEle }</div>{ /* What: Card Name Div Element. Why: This is the card's own main display text. How: This renders tutNamEle directly. */ }
 
 
 			</div>

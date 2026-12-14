@@ -81,11 +81,11 @@ function AppFeaCom ( { actStoObj, feaRcdObj, onPlaTutFun, onUncFeaFun, staAppObj
 		<TutCarCom
 			bloReaStr={ bloReaStr }
 			metLabStr={ TAB_LAB_OBJ[ feaRcdObj.pagStr ] }
-			namEle={ feaRcdObj.labStr }
-			timStr={ feaRcdObj.timStr }
+			timEstStr={ feaRcdObj.timStr }
 			tutDonBoo={ tutDonBoo }
 			tutKinStr='tutorial'
 			tutLabStr={ feaRcdObj.labStr }
+			tutNamEle={ feaRcdObj.labStr }
 
 			onCanFun={ () => actStoObj.setFeaFun( feaRcdObj.ideStr, { status : 'cancelled' } ) } // What: Cancel Feature Call. Why: The user is dismissing this App Features card entirely. How: This marks the feature cancelled via actStoObj.setFeaFun.
 			onPlaFun={ () => onPlaTutFun( 'appFeature', feaRcdObj.ideStr ) }                     // What: Play Feature Call. Why: This card's own tutorial should start playing. How: This calls onPlaTutFun with the appFeature kind and ID.
