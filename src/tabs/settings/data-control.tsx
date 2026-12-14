@@ -390,8 +390,8 @@ function DatConCom ( { accSynObj, actStoObj, cliKeyRef, onNavHomFun, staAppObj }
 
 	// #region Vanishing Button Focus
 
-	const stoNamRef    = React.useRef< HTMLSpanElement | null >( null ); // What: Storage Name Reference. Why: A finished install or persistence request removes its button, so focus needs the row's own label when no other button is left. How: This is attached to the storage row's name span.
-	const resConDivRef = React.useRef< HTMLDivElement | null >( null );  // What: Reset Confirm Div Reference. Why: The reset buttons disable while a reset runs, so focus needs somewhere steady to wait. How: This is attached to the confirm pair's own wrapper.
+	const stoNamRef = React.useRef< HTMLSpanElement | null >( null ); // What: Storage Name Reference. Why: A finished install or persistence request removes its button, so focus needs the row's own label when no other button is left. How: This is attached to the storage row's name span.
+	const rscDivRef = React.useRef< HTMLDivElement | null >( null );  // What: Reset-Confirm Div Reference. Why: The reset buttons disable while a reset runs, so focus needs somewhere steady to wait. How: This is attached to the confirm pair's own wrapper.
 
 	const reqFocFun = useFocHanFun(); // What: Request Focus Function. Why: A failed reset re-enables its buttons, and focus must return to the one pressed once they are enabled. How: This names that button after the render that enables it.
 
@@ -399,10 +399,10 @@ function DatConCom ( { accSynObj, actStoObj, cliKeyRef, onNavHomFun, staAppObj }
 	React.useEffect( () => { // What: Storage Button Focus Effect. Why: Once an install or persistence request finishes, its focused button is gone and focus falls to the page. How: This moves focus to the row's other button, else its label, when the press was on one of the two and focus has fallen.
 
 
-		const goneBoo = cliKeyRef.current === 'ins' ? !canInsBoo : cliKeyRef.current === 'pro' ? !!( stoStaObj && stoStaObj.perBoo ) : false; // What: Pressed Button Gone Boolean. Why: Only a button that really left the page needs its focus handed on. How: This checks the pressed button's own showing condition no longer holds.
+		const butGonBoo = cliKeyRef.current === 'ins' ? !canInsBoo : cliKeyRef.current === 'pro' ? !!( stoStaObj && stoStaObj.perBoo ) : false; // What: Button Gone Boolean. Why: Only a button that really left the page needs its focus handed on. How: This checks the pressed button's own showing condition no longer holds.
 
 
-		if ( !goneBoo ) return; // What: Still Showing Guard. Why: A button that stayed keeps its own focus. How: This skips the effect while the pressed button still shows.
+		if ( !butGonBoo ) return; // What: Still Showing Guard. Why: A button that stayed keeps its own focus. How: This skips the effect while the pressed button still shows.
 
 
 
@@ -522,7 +522,7 @@ function DatConCom ( { accSynObj, actStoObj, cliKeyRef, onNavHomFun, staAppObj }
 
 		setResBusBoo( true ); // What: Busy Mark. Why: The buttons wait while the account part runs. How: This disables them.
 
-		resConDivRef.current?.focus( { preventScroll : true } ); // What: Busy Focus Call. Why: A focused button that disables itself leaves focus on nothing usable. How: This holds focus on the confirm pair's wrapper while the buttons are disabled.
+		rscDivRef.current?.focus( { preventScroll : true } ); // What: Busy Focus Call. Why: A focused button that disables itself leaves focus on nothing usable. How: This holds focus on the confirm pair's wrapper while the buttons are disabled.
 
 
 		const accOkaBoo = await accSynObj.wipAccFun( cldDelBoo ); // What: Account Okay Boolean. Why: A failed sign-out or deletion means nothing should be reset. How: This runs the account part and reads whether it worked.
@@ -1280,7 +1280,7 @@ function DatConCom ( { accSynObj, actStoObj, cliKeyRef, onNavHomFun, staAppObj }
 
 
 					<div
-						ref={ resConDivRef }
+						ref={ rscDivRef }
 
 						className={` ${ cssModObj.rowConDiv }   ${ resLeaBoo ? cssModObj.rowConDivLeaving : '' } `}
 
