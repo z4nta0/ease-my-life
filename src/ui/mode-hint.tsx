@@ -29,7 +29,7 @@ import React from 'react'; // What: React. Why: ModHinCom is a React component. 
 
 // #region Components
 
-type MhcProTyp = { claStr : string, hinAny : string | string[] | undefined, hooStr? : string, tagStr : 'div' | 'p' | 'span' }; // What: Mode-Hint-Component Props Type. Why: A hint names its text, its element tag, its class, and optionally its identity hook. How: This types ModHinCom's props.
+type MhcProTyp = { hinClaStr : string, hinTagStr : 'div' | 'p' | 'span', hinTexAny : string | string[] | undefined, hooNamStr? : string }; // What: Mode-Hint-Component Props Type. Why: A hint names its text, its element tag, its class, and optionally its identity hook. How: This types ModHinCom's props.
 
 // #region ModHinCom
 
@@ -43,42 +43,42 @@ type MhcProTyp = { claStr : string, hinAny : string | string[] | undefined, hooS
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param props.claStr - Class String: The module class each hint element
- *                       takes.
- * @param props.hinAny - Hint Any: The mode's hint, one string or an array of
- *                       paragraph strings.
- * @param props.hooStr - Hook String: The data-element-name-hook each hint
- *                       element takes, defaulting to none.
- * @param props.tagStr - Tag String: The element tag each hint element
- *                       renders as.
+ * @param props.hinClaStr - Hint Class String: The module class each hint
+ *                          element takes.
+ * @param props.hinTagStr - Hint Tag String: The element tag each hint element
+ *                          renders as.
+ * @param props.hinTexAny - Hint Text Any: The mode's hint, one string or an
+ *                          array of paragraph strings.
+ * @param props.hooNamStr - Hook Name String: The data-element-name-hook each
+ *                          hint element takes, defaulting to none.
  *
  * @returns One hint element, or one per paragraph.
  *
  * @example
  * ```tsx
- * ModHinCom({ claStr, hinAny, hooStr, tagStr }) // => <ModHinCom />
+ * ModHinCom({ hinClaStr, hinTagStr, hinTexAny, ... }) // => <ModHinCom />
  * ```
  *
 */
 
-function ModHinCom ( { claStr, hinAny, hooStr, tagStr } : MhcProTyp ) : React.JSX.Element {
+function ModHinCom ( { hinClaStr, hinTagStr, hinTexAny, hooNamStr } : MhcProTyp ) : React.JSX.Element {
 
 
-	const ModHinTag = tagStr; // What: Mode Hint Tag. Why: JSX reads a lowercase name as a fixed HTML tag, and each site picks its own. How: This holds tagStr under a capitalized name so the elements below render as that tag.
+	const ModHinTag = hinTagStr; // What: Mode Hint Tag. Why: JSX reads a lowercase name as a fixed HTML tag, and each site picks its own. How: This holds hinTagStr under a capitalized name so the elements below render as that tag.
 
 
 
-	if ( !Array.isArray( hinAny ) ) { // What: Single Hint Guard. Why: A plain-string hint is just one paragraph. How: This returns it wrapped in one hint element.
+	if ( !Array.isArray( hinTexAny ) ) { // What: Single Hint Guard. Why: A plain-string hint is just one paragraph. How: This returns it wrapped in one hint element.
 
 
 		return (
 
 
 			<ModHinTag
-				className={ claStr }
+				className={ hinClaStr }
 
-				data-element-name-hook={ hooStr }
-			>{ hinAny }</ModHinTag> // What: Mode Hint Tag Element. Why: A plain-string hint needs just one element. How: This renders hinAny.
+				data-element-name-hook={ hooNamStr }
+			>{ hinTexAny }</ModHinTag> // What: Mode Hint Tag Element. Why: A plain-string hint needs just one element. How: This renders hinTexAny.
 
 
 		);
@@ -94,15 +94,15 @@ function ModHinCom ( { claStr, hinAny, hooStr, tagStr } : MhcProTyp ) : React.JS
 		<>{ /* What: Mode Hint Fragment. Why: A multi-paragraph hint renders its paragraphs as siblings with no wrapper of their own. How: This groups the hint elements below. */ }
 
 
-			{ hinAny.map( ( parCurStr, parIndNum ) => ( // What: Paragraph Hint Map. Why: A multi-paragraph hint needs one element per entry. How: This maps each string to its own hint element, keyed by position.
+			{ hinTexAny.map( ( parCurStr, parIndNum ) => ( // What: Paragraph Hint Map. Why: A multi-paragraph hint needs one element per entry. How: This maps each string to its own hint element, keyed by position.
 
 
 				<ModHinTag
 					key={ parIndNum }
 
-					className={ claStr }
+					className={ hinClaStr }
 
-					data-element-name-hook={ hooStr }
+					data-element-name-hook={ hooNamStr }
 				>{ parCurStr }</ModHinTag> // What: Mode Hint Tag Element. Why: Each hint paragraph needs its own element. How: This renders parCurStr.
 
 

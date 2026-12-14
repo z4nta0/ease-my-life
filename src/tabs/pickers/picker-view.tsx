@@ -1018,10 +1018,10 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 
 
 			<ModHinCom
-				claStr={ cssModObj.picHinPar }
-				hinAny={ modInfObj.hinArr }
-				hooStr='picHinPar'
-				tagStr='p'
+				hinClaStr={ cssModObj.picHinPar }
+				hinTagStr='p'
+				hinTexAny={ modInfObj.hinArr }
+				hooNamStr='picHinPar'
 			/>{ /* What: Mode Hint Component. Why: A mode's own hint can be one paragraph or several, each in its own hint paragraph. How: This renders the shared hint with the picHinPar class and hook, as paragraphs. Its data-element-name-hook is read by help mode. */ }
 
 			<p

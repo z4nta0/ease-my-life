@@ -3362,10 +3362,10 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 							<ModHinCom
-								claStr={ cssModObj.picHinPar }
-								hinAny={ ( SED_NAM_OBJ.MOD_DEF_OBJ[ scoPicObj.mode ] || {} ).hinArr } // What: Mode Hint Any. Why: The hint is read from the scoped picker's own mode, which may be a string or an array of strings. How: This reads that mode's hint field, left undefined when the mode is unknown.
-								hooStr='picHinPar'
-								tagStr='p'
+								hinClaStr={ cssModObj.picHinPar }
+								hinTagStr='p'
+								hinTexAny={ ( SED_NAM_OBJ.MOD_DEF_OBJ[ scoPicObj.mode ] || {} ).hinArr } // What: Mode Hint Any. Why: The hint is read from the scoped picker's own mode, which may be a string or an array of strings. How: This reads that mode's hint field, left undefined when the mode is unknown.
+								hooNamStr='picHinPar'
 							/>{ /* What: Mode Hint Component. Why: A mode's own hint text can be a single paragraph or several, each in its own paragraph element. How: This renders the shared hint with the picHinPar class and hook, as paragraphs. Its data-element-name-hook is read by help mode. */ }
 
 

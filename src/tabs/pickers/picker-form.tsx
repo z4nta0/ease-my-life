@@ -1311,9 +1311,9 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 											<div className={ cssModObj.modNamDiv }>{ modInfObj.labStr }</div>{ /* What: Mode Name Div Element. Why: The mode needs its own readable name. How: This renders modInfObj.labStr. */ }
 
 											<ModHinCom
-												claStr={ cssModObj.modHinDiv }
-												hinAny={ modInfObj.hinArr }
-												tagStr='div'
+												hinClaStr={ cssModObj.modHinDiv }
+												hinTagStr='div'
+												hinTexAny={ modInfObj.hinArr }
 											/>{ /* What: Mode Hint Component. Why: A mode's own hint can be one paragraph or several, each on its own hint line. How: This renders the shared hint with the modHinDiv class, as divs. */ }
 
 

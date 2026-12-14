@@ -1109,9 +1109,9 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 
 
 										<ModHinCom
-											claStr={ cssModObj.modHinSpa }
-											hinAny={ modValObj.hinArr }
-											tagStr='span'
+											hinClaStr={ cssModObj.modHinSpa }
+											hinTagStr='span'
+											hinTexAny={ modValObj.hinArr }
 										/>{ /* What: Mode Hint Component. Why: A mode's own hint can be one paragraph or several, each on its own hint line. How: This renders the shared hint with the modHinSpa class, as spans. */ }
 
 
