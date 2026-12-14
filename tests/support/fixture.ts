@@ -41,7 +41,7 @@ import type { StaAppTyp } from '../../src/core/data-model.ts'; // What: State Ap
 // #region Constants
 
 const DAT_DIR_STR = resolve( fileURLToPath( new URL( '../../..', import.meta.url ) ), 'ease-my-life-testdata' ); // What: Data Directory String. Why: The real data lives beside the repo so it can't be committed by accident. How: This resolves the ease-my-life-testdata folder next to the repo.
-const NO_BAC_STR = `No backup found: set EML_TEST_FIXTURE or add a .json export to ${ DAT_DIR_STR }`;            // What: No Backup String. Why: A missing data folder and an empty one report the same way. How: This is the error message naming where to put an export.
+const MIS_BAC_STR = `No backup found: set EML_TEST_FIXTURE or add a .json export to ${ DAT_DIR_STR }`;            // What: Missing Backup String. Why: A missing data folder and an empty one report the same way. How: This is the error message naming where to put an export.
 
 // #endregion Constants
 
@@ -95,14 +95,14 @@ const fixPatFun = () : string => { // What: Fixture Path Function. Why: The test
 
 	try { datNamArr = readdirSync( DAT_DIR_STR ).filter( ( filNamStr ) => filNamStr.endsWith( '.json' ) ); } // What: Folder Read Attempt. Why: Only .json files are exports. How: This lists the data folder and keeps its .json names.
 
-	catch { throw new Error( NO_BAC_STR ); } // What: Missing Folder Catch. Why: A machine without the data folder can't run the simulation. How: This throws with where to put an export.
+	catch { throw new Error( MIS_BAC_STR ); } // What: Missing Folder Catch. Why: A machine without the data folder can't run the simulation. How: This throws with where to put an export.
 
 
 
 	const newNamArr = datNamArr.sort( ( namOneStr, namTwoStr ) => statSync( resolve( DAT_DIR_STR, namTwoStr ) ).mtimeMs - statSync( resolve( DAT_DIR_STR, namOneStr ) ).mtimeMs ); // What: Newest Name Array. Why: The most recent export reflects the current data. How: This sorts the names by modification time, newest first.
 
 
-	if ( !newNamArr.length ) throw new Error( NO_BAC_STR ); // What: Empty Folder Guard. Why: A folder without exports can't be run on. How: This throws with where to put one.
+	if ( !newNamArr.length ) throw new Error( MIS_BAC_STR ); // What: Empty Folder Guard. Why: A folder without exports can't be run on. How: This throws with where to put one.
 
 
 
