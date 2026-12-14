@@ -248,11 +248,11 @@ function RemCarCom ( { actStoObj, cheCalRef, cheDatObj, draNamStr, ediCalRef, ex
 				hooNamStr='todCarArt tutCarArt remCarArt'
 				metClaStr={ cssModObj.metLabSpa }
 				metLabStr={ texDisObj.kicStr }
-				onCanCarFun={ () => actStoObj.setCarFun( tasRcdObj.id, { status : 'cancelled' } ) } // What: Card Cancel Call. Why: Cancelling marks the sample's own checklist entry cancelled without resolving it. How: This sets the entry's status to 'cancelled'.
-				onPlaCarFun={ () => onPlaTutFun!( 'reminder', tasRcdObj.id ) } // What: Tutorial Play Call. Why: This starts the sample's own reminder mini-tour. How: This calls onPlaTutFun with the 'reminder' tour kind and the sample's own ID. // What: Non-Null Note. Why: The tutorial card is only rendered with isaTutBoo, which expects the tutorial handlers from its caller. How: This asserts onPlaTutFun is defined.
-				onUncCarFun={ () => onUncTutFun!( tasRcdObj.id ) } // What: Tutorial Undo Call. Why: This un-resolves the sample's own mini-tour. How: This calls onUncTutFun with the sample's own ID. // What: Non-Null Note. Why: The tutorial card is only rendered with isaTutBoo, which expects the tutorial handlers from its caller. How: This asserts onUncTutFun is defined.
-				timEstStr={ texDisObj.timStr || '' } // What: Time String Fallback. Why: A sample may have no time line of its own. How: This passes the override's time, or an empty string when none was given.
-				tutDonBoo={ !!tutDonBoo } // What: Boolean Coercion. Why: The sample's done flag may be omitted by a caller. How: This turns it into a plain boolean.
+				onCanCarFun={ () => actStoObj.setCarFun( tasRcdObj.id, { status : 'cancelled' } ) } // What: On Cancel Card Function. Why: Cancelling marks the sample's own checklist entry cancelled without resolving it. How: This sets the entry's status to 'cancelled'.
+				onPlaCarFun={ () => onPlaTutFun!( 'reminder', tasRcdObj.id ) } // What: On Play Card Function. Why: This starts the sample's own reminder mini-tour. How: This calls onPlaTutFun with the 'reminder' tour kind and the sample's own ID. // What: Non-Null Note. Why: The tutorial card is only rendered with isaTutBoo, which expects the tutorial handlers from its caller. How: This asserts onPlaTutFun is defined.
+				onUncCarFun={ () => onUncTutFun!( tasRcdObj.id ) } // What: On Uncheck Card Function. Why: This un-resolves the sample's own mini-tour. How: This calls onUncTutFun with the sample's own ID. // What: Non-Null Note. Why: The tutorial card is only rendered with isaTutBoo, which expects the tutorial handlers from its caller. How: This asserts onUncTutFun is defined.
+				timEstStr={ texDisObj.timStr || '' } // What: Time Estimate String. Why: A sample may have no time line of its own. How: This passes the override's time, or an empty string when none was given.
+				tutDonBoo={ !!tutDonBoo } // What: Tutorial Done Boolean. Why: The sample's done flag may be omitted by a caller. How: This turns it into a plain boolean.
 				tutKinStr='tutorial'
 				tutLabStr={ texDisObj.namStr }
 				tutNamEle={ texDisObj.namStr }
@@ -310,7 +310,7 @@ function RemCarCom ( { actStoObj, cheCalRef, cheDatObj, draNamStr, ediCalRef, ex
 				ariSubStr={ tasRcdObj.name }
 				claModObj={ cssModObj }
 				isaDonBoo={ !!isaDonBoo }
-				onTogCheFun={ () => onTogTasFun!( tasRcdObj ) } // What: Toggle Done Call. Why: The checkbox toggles the reminder's own done state. How: This calls onTogTasFun with the task. // What: Non-Null Note. Why: A due-reminder card is rendered with onTogTasFun set. How: The ! tells TypeScript the callback is set here.
+				onTogCheFun={ () => onTogTasFun!( tasRcdObj ) } // What: On Toggle Check Function. Why: The checkbox toggles the reminder's own done state. How: This calls onTogTasFun with the task. // What: Non-Null Note. Why: A due-reminder card is rendered with onTogTasFun set. How: The ! tells TypeScript the callback is set here.
 			/>{ /* What: Check Button Component. Why: The checkbox is also independently clickable, isolated from the row's own onRowCliFun. How: This renders the shared check button with this module's classes and the card's own ref. */ }
 
 
@@ -324,7 +324,7 @@ function RemCarCom ( { actStoObj, cheCalRef, cheDatObj, draNamStr, ediCalRef, ex
 					<IcoSvgCom
 						className={ cssModObj.typIcoSvg }
 
-						icoNamStr={ tasRcdObj.repeat === 'once' ? 'pinEle' : 'calEle' } // What: Type Icon Pick. Why: A one-time reminder and a recurring one look different at a glance. How: This picks the pin for 'once' and the calendar otherwise.
+						icoNamStr={ tasRcdObj.repeat === 'once' ? 'pinEle' : 'calEle' } // What: Icon Name String. Why: A one-time reminder and a recurring one look different at a glance. How: This picks the pin for 'once' and the calendar otherwise.
 						sizSteStr='m01' // Vertical Rhythm Base Minus 1 = 11px
 					/>{ /* What: Icon SVG Component. Why: This distinguishes a one-time reminder from a recurring one at a glance. How: This renders 'pin' for a 'once' repeat, otherwise 'calendar'. */ }
 
@@ -1031,7 +1031,7 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 				groNamStr='Reminders'
 				logOpeBoo={ logOpeBoo }
 
-				rigSloEle={ ediModBoo ? null : ( // What: Add Button Visibility Check. Why: The add button (or its disabled InfTipCom stand-in) only makes sense outside Edit Mode. How: This passes null while ediModBoo is true, otherwise one of the 2 branches below.
+				rigSloEle={ ediModBoo ? null : ( // What: Right Slot Element. Why: The add button (or its disabled InfTipCom stand-in) only makes sense outside Edit Mode. How: This passes null while ediModBoo is true, otherwise one of the 2 branches below.
 
 
 					tutProBoo ? ( // What: Tutorials In Progress Check. Why: The add control must stay disabled with an explanation while the guided checklist is still running. How: This renders the disabled InfTipCom while tutProBoo is true, the real button otherwise.
@@ -1258,7 +1258,7 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 						key={ curTasObj.id }
 
 						actStoObj={ actStoObj }
-						extClaStr={ cheExiBoo ? cssModObj.todCarArtRemoving : '' } // What: Checklist Exit Class. Why: Tutorial cards leave together with the onboarding checklist. How: This applies the removing class while cheExiBoo.
+						extClaStr={ cheExiBoo ? cssModObj.todCarArtRemoving : '' } // What: Extra Class String. Why: Tutorial cards leave together with the onboarding checklist. How: This applies the removing class while cheExiBoo.
 						isaTutBoo
 						tasRcdObj={ curTasObj }
 						tutDonBoo={ !!ONB_CHE_OBJ.entLooFun( staAppObj, curTasObj.id ) }
@@ -1284,7 +1284,7 @@ function RemSecCom ( { actEdiStr, actStoObj, ariTasSet, cheExiBoo, ediModBoo, le
 							cheDatObj={ ancDatObj }
 							draNamStr={ opeDraObj && opeDraObj.id === curTasObj.id ? opeDraObj.name : undefined } // What: Draft Name String. Why: While this card's editor is open, its name input edits the draft's name instead of the real one. How: This passes the draft's name only when the draft belongs to this reminder.
 							ediCalRef={ trgMapObj.setFun( 'edi:' + curTasObj.id ) }
-							extClaStr={ insIdeStr === curTasObj.id // What: Card Class Pick. Why: A card plays at most one entrance or exit animation, picked by which transition it is currently in. How: This checks each transition in priority order below, falling back to no class.
+							extClaStr={ insIdeStr === curTasObj.id // What: Extra Class String. Why: A card plays at most one entrance or exit animation, picked by which transition it is currently in. How: This checks each transition in priority order below, falling back to no class.
 								? cssModObj.todCarArtInserting                   // What: Just Added Class. Why: A newly added card plays its entrance animation. How: This applies while insIdeStr matches this card.
 								: rmvIdeStr === curTasObj.id                     // What: Removing Check. Why: A card being deleted plays its exit animation next in priority. How: This compares rmvIdeStr against this card.
 								? cssModObj.todCarArtDeleting                    // What: Removing Class. Why: This is the deletion exit animation. How: This applies while rmvIdeStr matches this card.

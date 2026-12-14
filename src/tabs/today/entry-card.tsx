@@ -218,7 +218,7 @@ function LeaConCom ( { ariSubStr, ediModBoo, entRcdObj, onGriDowFun, onTogDonFun
 					ariSubStr={ ariSubStr }
 					claModObj={ cssModObj }
 					isaDonBoo={ !!entRcdObj.done }
-					onTogCheFun={ () => onTogDonFun( entRcdObj ) } // What: Check Toggle Call. Why: This button toggles the row's own done state. How: This calls onTogDonFun with the row's own entry.
+					onTogCheFun={ () => onTogDonFun( entRcdObj ) } // What: On Toggle Check Function. Why: This button toggles the row's own done state. How: This calls onTogDonFun with the row's own entry.
 				/> // What: Check Button Component. Why: Outside Edit Mode, the row needs its own working done-toggle checkbox. How: This renders the shared check button with this module's classes.
 
 
@@ -539,10 +539,10 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediModBoo, entRcdObj, is
 				extClaStr={ ` ${ cssModObj.todCarArtTutorial }   ${ cheExiBoo ? cssModObj.todCarArtRemoving : '' } ` }
 				metLabStr={ picRcdObj.name! } // What: Non-Null Note. Why: A sample picker's own card always carries its name. How: This asserts picRcdObj.name is defined.
 				neeAttBoo={ neeAttBoo }
-				onCanCarFun={ () => actStoObj.setCarFun( picRcdObj.id, { status : 'cancelled' } ) } // What: Cancel Tutorial Call. Why: The user is dismissing this tutorial card entirely. How: This marks the checklist entry cancelled via actStoObj.setCarFun.
-				onPlaCarFun={ () => onPlaTutFun( 'picker', picRcdObj.id ) } // What: Play Tutorial Call. Why: This card's own tutorial should start playing. How: This calls onPlaTutFun with the picker kind and ID.
-				onUncCarFun={ () => onUncTutFun( picRcdObj.id ) } // What: Uncheck Tutorial Call. Why: This card's own tutorial should go back to unresolved. How: This calls onUncTutFun with the card's own ID.
-				timEstStr={ ONB_PCT_OBJ[ picRcdObj.id ] || '' } // What: Time String Fallback. Why: Not every sample picker card has a manually-timed estimate. How: This reads the estimate for picRcdObj's own ID, or an empty string when there is none.
+				onCanCarFun={ () => actStoObj.setCarFun( picRcdObj.id, { status : 'cancelled' } ) } // What: On Cancel Card Function. Why: The user is dismissing this tutorial card entirely. How: This marks the checklist entry cancelled via actStoObj.setCarFun.
+				onPlaCarFun={ () => onPlaTutFun( 'picker', picRcdObj.id ) } // What: On Play Card Function. Why: This card's own tutorial should start playing. How: This calls onPlaTutFun with the picker kind and ID.
+				onUncCarFun={ () => onUncTutFun( picRcdObj.id ) } // What: On Uncheck Card Function. Why: This card's own tutorial should go back to unresolved. How: This calls onUncTutFun with the card's own ID.
+				timEstStr={ ONB_PCT_OBJ[ picRcdObj.id ] || '' } // What: Time Estimate String. Why: Not every sample picker card has a manually-timed estimate. How: This reads the estimate for picRcdObj's own ID, or an empty string when there is none.
 				tutDonBoo={ tutDonBoo }
 				tutKinStr='tutorial'
 				tutLabStr={ picRcdObj.name! } // What: Non-Null Note. Why: A sample picker's own card always carries its name. How: This asserts picRcdObj.name is defined.
@@ -577,7 +577,7 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediModBoo, entRcdObj, is
 				metClaStr={` ${ cssModObj.carMetDiv }   ${ cssModObj.carMetDivDayoff } `}
 				namTexStr={ entRcdObj.cardText || 'Enjoy your day off' }
 
-				metRowEle={ // What: Day-Off Meta Element. Why: A day-off row's meta slot holds its own truncatable title. How: This wraps the title in an InfTipCom that shows its tooltip only when the text is truncated.
+				metRowEle={ // What: Meta Row Element. Why: A day-off row's meta slot holds its own truncatable title. How: This wraps the title in an InfTipCom that shows its tooltip only when the text is truncated.
 
 
 					<InfTipCom
@@ -654,7 +654,7 @@ function EntCarCom ( { actStoObj, cheExiBoo, draNamStr, ediModBoo, entRcdObj, is
 				metClaStr={ cssModObj.carMetDiv }
 				namTexStr='No eligible items for today'
 
-				metRowEle={ <span>{ picRcdObj.name }</span> } // What: Meta Picker Span Element. Why: The user needs to see which picker this charging card belongs to. How: This renders picRcdObj's own name.
+				metRowEle={ <span>{ picRcdObj.name }</span> } // What: Meta Row Element. Why: The user needs to see which picker this charging card belongs to. How: This renders picRcdObj's own name.
 
 				onGriDowFun={ onGriDowFun }
 				onPlaCliFun={ onPlaCliFun }

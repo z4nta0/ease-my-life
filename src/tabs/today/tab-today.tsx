@@ -4757,8 +4757,8 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 											donCouNum={ curDonNum }
 											ediModBoo={ ediModBoo }
 											groNamStr={ curGroObj.namStr }
-											logOpeBoo={ opeLogStr === curGroObj.namStr && !ediModBoo } // What: Log Open Prop. Why: Only the group whose Day Log is open shows it, and never in Edit Mode. How: This is true when opeLogStr names this group and ediModBoo is false.
-											merPenObj={ merProObj && merProObj.oldStr === curGroObj.namStr ? merProObj : null } // What: Merge Pending Prop. Why: Only the group being renamed into an existing one shows the merge prompt. How: This passes merProObj when its old name is this group's name, otherwise null.
+											logOpeBoo={ opeLogStr === curGroObj.namStr && !ediModBoo } // What: Log Open Boolean. Why: Only the group whose Day Log is open shows it, and never in Edit Mode. How: This is true when opeLogStr names this group and ediModBoo is false.
+											merPenObj={ merProObj && merProObj.oldStr === curGroObj.namStr ? merProObj : null } // What: Merge Pending Object. Why: Only the group being renamed into an existing one shows the merge prompt. How: This passes merProObj when its old name is this group's name, otherwise null.
 											totCouNum={ curGroObj.entArr.length }
 
 											onCanMerFun={ () => setMerProObj( null ) }
@@ -4843,7 +4843,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 															ediModBoo={ ediModBoo }
 															entRcdObj={ entRcdObj }
 															isaEdiBoo={ actEdiStr === `item:${ entRcdObj.eid }` }
-															isaRmvBoo={ rmvIdeSet.has( entRcdObj.eid ) || leaEntSet.has( entRcdObj.eid ) } // What: Removing Prop. Why: A row leaving the list plays its collapse animation. How: This is true when the row's eid is in rmvIdeSet (a skip or delete) or leaEntSet (dropped by a regenerate).
+															isaRmvBoo={ rmvIdeSet.has( entRcdObj.eid ) || leaEntSet.has( entRcdObj.eid ) } // What: Is-A Removing Boolean. Why: A row leaving the list plays its collapse animation. How: This is true when the row's eid is in rmvIdeSet (a skip or delete) or leaEntSet (dropped by a regenerate).
 															isaRolBoo={ rolIdeSet.has( entRcdObj.eid ) }
 															jusCheStr={ jusCheStr }
 															picRcdObj={ picRcdObj }
@@ -5007,7 +5007,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 								carTitStr='Generate your real list'
 								expTexStr={ genExpStr }
 								icoNamStr='cheEle'
-								neeActBoo={ !onbReaBoo } // What: Card Needed Active Flag. Why: A Generate card still waiting on its tutorials reads as unfinished. How: This is true while onbReaBoo is false.
+								neeActBoo={ !onbReaBoo } // What: Needed Active Boolean. Why: A Generate card still waiting on its tutorials reads as unfinished. How: This is true while onbReaBoo is false.
 							>{ /* What: Onboarding Card Component. Why: This is the closing "Generate your real list" checklist card. How: This renders the shared card with its check glyph and its heading, then either a working or a disabled "Generate your list" button, depending on onbReaBoo. Its removing modifier slides it away as the checklist concludes, and its pulsing modifier sends a ping out while it is ready. */ }
 
 
@@ -5283,9 +5283,9 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 				<RemTouCom
 					actStoObj={ actStoObj }
 					staAppObj={ staAppObj }
-					varKeyStr={ minTouObj.ideStr === 'tk_ob_meds' ? 'once' : 'recurring' } // What: Variant Key Prop. Why: The tour runs the variant matching its sample reminder. How: This picks 'once' for the tk_ob_meds sample and 'recurring' otherwise.
+					varKeyStr={ minTouObj.ideStr === 'tk_ob_meds' ? 'once' : 'recurring' } // What: Variant Key String. Why: The tour runs the variant matching its sample reminder. How: This picks 'once' for the tk_ob_meds sample and 'recurring' otherwise.
 
-					onCloForFun={ () => setActEdiStr( relEdiFun( 'reminder-add' ) ) } // What: Close Form Handler. Why: The tour's close should only shut the reminder add form, never another editor opened since. How: This clears actEdiStr while it holds 'reminder-add' and keeps it otherwise.
+					onCloForFun={ () => setActEdiStr( relEdiFun( 'reminder-add' ) ) } // What: On Close Form Function. Why: The tour's close should only shut the reminder add form, never another editor opened since. How: This clears actEdiStr while it holds 'reminder-add' and keeps it otherwise.
 					onCloTouFun={ () => setMinTouObj( null ) }
 				/> // What: Reminder Tour Component. Why: A reminder mini-tour never leaves Today, so it renders directly here. How: This is passed which variant to run plus a close handler that clears minTouObj.
 

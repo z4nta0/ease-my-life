@@ -86,9 +86,9 @@ function PagTouCom ( { actStoObj, cheExiBoo, onPlaTutFun, onUncTutFun, staAppObj
 			tutLabStr={ touRcdObj.labStr }
 			tutNamEle={ `Take a quick tour of the ${ touRcdObj.labStr } page` }
 
-			onCanCarFun={ () => actStoObj.setCarFun( touRcdObj.ideStr, { status : 'cancelled' } ) } // What: Cancel Tutorial Call. Why: The user is dismissing this tutorial card entirely. How: This marks the checklist entry cancelled via actStoObj.setCarFun.
-			onPlaCarFun={ () => onPlaTutFun( 'pageTour', touRcdObj.ideStr ) }                       // What: Play Tour Call. Why: This card's own tour should start playing. How: This calls onPlaTutFun with the pageTour kind and ID.
-			onUncCarFun={ () => onUncTutFun( touRcdObj.ideStr ) }                                   // What: Uncheck Tutorial Call. Why: This card's own tutorial should go back to unresolved. How: This calls onUncTutFun with the card's own ID.
+			onCanCarFun={ () => actStoObj.setCarFun( touRcdObj.ideStr, { status : 'cancelled' } ) } // What: On Cancel Card Function. Why: The user is dismissing this tutorial card entirely. How: This marks the checklist entry cancelled via actStoObj.setCarFun.
+			onPlaCarFun={ () => onPlaTutFun( 'pageTour', touRcdObj.ideStr ) }                       // What: On Play Card Function. Why: This card's own tour should start playing. How: This calls onPlaTutFun with the pageTour kind and ID.
+			onUncCarFun={ () => onUncTutFun( touRcdObj.ideStr ) }                                   // What: On Uncheck Card Function. Why: This card's own tutorial should go back to unresolved. How: This calls onUncTutFun with the card's own ID.
 		/> // What: Tutorial Card Component. Why: This is one page tour's own launcher card. How: This passes the tour's own label, time, state, and handlers to the shared card.
 
 

@@ -1446,7 +1446,7 @@ function ConSecCom ( { picGroArr, staAppObj } : CncProTyp ) : React.JSX.Element 
 
 								<ValCelCom
 									aftValNum={ conRcdObj.value }
-									genValNum={ genSnaObj ? genSnaObj.value : ( hasValBoo ? conRcdObj.value : null ) } // What: Generation Value Pick. Why: A conditional added after generation has no snapshot but still has a live value to show. How: This prefers the snapshot, then the current value under a value mode, then null.
+									genValNum={ genSnaObj ? genSnaObj.value : ( hasValBoo ? conRcdObj.value : null ) } // What: Generation Value Number. Why: A conditional added after generation has no snapshot but still has a live value to show. How: This prefers the snapshot, then the current value under a value mode, then null.
 									hasValBoo={ hasValBoo }
 								/>{ /* What: Value Cells Component. Why: Every conditional shows its own at-generation/delta/after cells. How: This prefers genSnaObj's own value snapshot, falling back to conRcdObj's own current value under a value-tracking mode. */ }
 
@@ -1776,7 +1776,7 @@ function PicBloCom ( { dayKeyStr, isaSupBoo, picRcdObj, staAppObj } : PlcProTyp 
 									aftValNum={ iteRcdObj.value }
 									genValNum={ genIteObj[ iteRcdObj.id ] }
 									hasValBoo={ hasValBoo }
-									offValNum={ picRcdObj.mode === 'dynamic' ? ( iteRcdObj.weight ?? 1 ) : 0 } // What: Base Weight Offset. Why: Dynamic value cells show effective weight, which is base weight plus boost. How: This passes the item's own weight under dynamic mode and 0 otherwise.
+									offValNum={ picRcdObj.mode === 'dynamic' ? ( iteRcdObj.weight ?? 1 ) : 0 } // What: Offset Value Number. Why: Dynamic value cells show effective weight, which is base weight plus boost. How: This passes the item's own weight under dynamic mode and 0 otherwise.
 								/>{ /* What: Value Cells Component. Why: Every item shows its own at-generation/delta/after cells. How: This passes hasValBoo plus the raw generation/current values, offset by this item's own base weight under dynamic mode. */ }
 
 
@@ -1906,7 +1906,7 @@ function GroLogCom ( { groNamStr, onCloLogFun, staAppObj } : GlcProTyp ) : React
 
 			<PanHeaCom
 				icoKeyStr='logEle'
-				kicTexStr={ `${ groNamStr } log · generated ${ forTimFun( staAppObj.today.generatedAt ) }` } // What: Group Log Text String. Why: The kicker names which group the panel covers and when its list was generated. How: This joins groNamStr, the word "log", and forTimFun's formatted generation time.
+				kicTexStr={ `${ groNamStr } log · generated ${ forTimFun( staAppObj.today.generatedAt ) }` } // What: Kicker Text String. Why: The kicker names which group the panel covers and when its list was generated. How: This joins groNamStr, the word "log", and forTimFun's formatted generation time.
 
 				onCloLogFun={ onCloLogFun }
 			/>{ /* What: Panel Header Component. Why: The panel opens with a log glyph, its group's name and generation time, and its close button. How: This renders the shared panel header with the log glyph. */ }
@@ -2216,7 +2216,7 @@ function RemLogCom ( { onCloLogFun, staAppObj } : RlcProTyp ) : React.JSX.Elemen
 
 			<PanHeaCom
 				icoKeyStr='clcEle'
-				kicTexStr={ `Reminders log · ${ ancDatObj.toLocaleDateString( 'en-US', { day : 'numeric', month : 'short', weekday : 'short' } ) }` } // What: Reminders Log Text String. Why: The kicker names which day this snapshot covers. How: This joins "Reminders log" with ancDatObj formatted as e.g. "Wed, Jun 12".
+				kicTexStr={ `Reminders log · ${ ancDatObj.toLocaleDateString( 'en-US', { day : 'numeric', month : 'short', weekday : 'short' } ) }` } // What: Kicker Text String. Why: The kicker names which day this snapshot covers. How: This joins "Reminders log" with ancDatObj formatted as e.g. "Wed, Jun 12".
 
 				onCloLogFun={ onCloLogFun }
 			/>{ /* What: Panel Header Component. Why: The panel opens with a clock glyph, the day it covers, and its close button. How: This renders the shared panel header with the clock glyph. */ }
