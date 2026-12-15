@@ -184,7 +184,8 @@ const difYeaFun = ( ancIsoStr : string, cheDatObj : Date ) => cheDatObj.getFullY
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param nthValNum - Nth Value Number: {@link intCouNum}
+ * @param nthValNum - Nth Value Number: The task's interval, the N in "every N"
+ *                    weeks, months, or years.
  * @param uniCouNum - Unit Count Number: Whole weeks, months, or years since
  *                    the anchor.
  *
@@ -683,7 +684,8 @@ const tasKinFun = ( tasRcdObj : TasRcdTyp ) : 'once' | 'recurring' => isaReuFun(
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param dowSetArr - Day-Of-Week Set Array: {@link dowSetArr}
+ * @param dowSetArr - Day-Of-Week Set Array: The days of the week a task
+ *                    repeats on, as numbers.
  *
  * @returns Whether the set holds exactly those five days.
  *
@@ -711,7 +713,8 @@ const isaWdyFun = ( dowSetArr : number[] ) : boolean => dowSetArr.length === 5 &
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param dowSetArr - Day-Of-Week Set Array: {@link dowSetArr}
+ * @param dowSetArr - Day-Of-Week Set Array: The days of the week a task
+ *                    repeats on, as numbers.
  *
  * @returns Whether the set holds exactly those two days.
  * @see {@link wkdSetBoo}

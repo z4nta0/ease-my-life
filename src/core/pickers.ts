@@ -550,7 +550,7 @@ function iteEasFun ( iteDatObj : Partial< Pick< IteRcdTyp, 'easeMax' | 'easeMin'
  * @author z4nta0 <https://github.com/z4nta0>
  *
  * @param iteRcdObj - Item Record Object: The item to check.
- * @param picRcdObj - Picker Record Object: {@link actPicObj}
+ * @param picRcdObj - Picker Record Object: The picker the item belongs to.
  *
  * @returns Whether the item is eligible under its picker's mode.
  *
@@ -765,7 +765,7 @@ const thrValFun = ( thrValNum : number | null | undefined ) : number => thrValNu
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param itePooArr - Item Pool Array: {@link itePooArr}
+ * @param itePooArr - Item Pool Array: The pool of items to search.
  * @param forIdeStr - Force Identifier String: The forced item's ID, if any.
  *
  * @returns The forced item, or undefined.

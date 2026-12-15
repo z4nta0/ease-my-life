@@ -382,8 +382,10 @@ function resCusFun ( modKeyStr : string, usrColObj : Pick< CusPalTyp, 'accent' |
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param appSetObj - Appearance Settings Object: {@link appCurObj}
- * @param sysDarBoo - System Dark Boolean: {@link sysDarBoo}
+ * @param appSetObj - Appearance Settings Object: The persisted appearance
+ *                    settings.
+ * @param sysDarBoo - System Dark Boolean: True when the OS prefers a dark
+ *                    color scheme.
  *
  * @returns The theme key that should actually be applied, e.g. 'ink' or
  *          'customDark'.
@@ -634,7 +636,8 @@ function synTinFun ( bacColStr : string ) : void {
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param palResObj - Palette Resolved Object: {@link palResObj}
+ * @param palResObj - Palette Resolved Object: The resolved palette's colors to
+ *                    write to the page.
  *
  * @returns This function does not return anything.
  *
