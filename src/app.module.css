@@ -104,7 +104,7 @@
 
 
 }
-.skiLinAnc:focus-visible { /* What: Focused Skip Link Anchor. Why: A keyboard user needs to see the link has focus. How: This grows the accent ring in close around it. */
+.skiLinAnc:focus-visible { /* What: Keyboard-Focused Skip Link Anchor. Why: A keyboard user needs to see the link has focus. How: This grows the accent ring in close around it. */
 
 
 	outline-offset : var( --bor-wid-lar ); /* Border Width Large ~= 2.035px */
