@@ -218,7 +218,7 @@ const claReaFun = async ( uidValStr : string ) => JSON.parse( ( await admPosFun(
 function ordEveFun ( uidValStr : string, ordIdeStr : string, proIdeStr : string = PRO_LIV_STR, staValStr : string = 'paid', typValStr : string = 'order.paid' ) : object {
 
 
-	return { data : { customer : { external_id : uidValStr }, id : ordIdeStr, product_id : proIdeStr, status : staValStr }, type : typValStr }; // What: Order Event Return. Why: Each case delivers an order for the account. How: This builds the event Polar would send.
+	return { data : { customer : { external_id : uidValStr }, id : ordIdeStr, product_id : proIdeStr, status : staValStr }, type : typValStr }; // What: Order Event Return. Why: This is how a webhook case delivers an order for the account. How: This builds the event Polar would send.
 
 
 }

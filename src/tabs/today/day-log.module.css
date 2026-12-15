@@ -1297,7 +1297,7 @@
 
 /* #region bloChvSpa */
 
-.bloChvSpa { /* What: Block Chevron Span. Why: The chevron shows whether the block is open. How: This sets a muted icon in the first column that turns when closed, easing its turn. */
+.bloChvSpa { /* What: Block Chevron Span. Why: The chevron shows whether the block is open. How: This sets a muted inline icon box whose turn, set by the closed-state rule below, eases on the decelerating curve. */
 
 
 	color      : var( --tex-mut-col );                                /* Text Muted Color = oklch( 0.5 0.012 250 ) */
