@@ -455,7 +455,7 @@ function GroHeaCom ( { donCouNum, ediModBoo, fixNamBoo = false, groNamStr, logOp
 						/> // What: Group Name Input Element. Why: This is the actual editable field for renaming this group. How: This is a plain, maxLength-capped text input, committed on blur/Enter and cancelled on Escape. Its closing modifier slides it back out as the edit ends. Its data-element-name-hook is read by the tours, help mode, and the test suites.
 
 
-					) : ediModBoo && !fixNamBoo ? ( // What: Rename Button Branch. Why: While Edit Mode is on but the field is closed, the name itself acts as a button that opens it. How: This renders a button showing groNamStr plus an edit glyph, wired to staEdiFun.
+					) : ediModBoo && !fixNamBoo ? ( // What: Rename Button Branch. Why: While Edit Mode is on and the name isn't fixed, but the field is closed, the name itself acts as a button that opens it. How: This renders a button showing groNamStr plus an edit glyph, wired to staEdiFun.
 
 
 						<button
@@ -488,7 +488,7 @@ function GroHeaCom ( { donCouNum, ediModBoo, fixNamBoo = false, groNamStr, logOp
 						</button>
 
 
-					) : ( // What: Plain Heading Branch. Why: Outside Edit Mode the group's own name is just a plain, non-interactive heading. How: This renders a bare <h2> showing groNamStr.
+					) : ( // What: Plain Heading Branch. Why: Outside Edit Mode, or in Edit Mode when the name is fixed, the group's own name is just a plain, non-interactive heading. How: This renders a bare <h2> showing groNamStr.
 
 
 						<h2 className={ cssModObj.groNamHea }>{ groNamStr }</h2> // What: Group Name Heading Element. Why: This is the group's own plain, non-editable display name. How: This renders groNamStr directly.

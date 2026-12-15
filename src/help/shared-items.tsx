@@ -342,7 +342,7 @@ const SHA_HEL_OBJ = { // What: Shared Help Object. Why: Several catalogs explain
 	}
 
 
-} satisfies Record< string, Partial< Pick< HelIteTyp, 'bodEle' | 'padYcoNum' | 'selStr' | 'titStr' > > >;
+} satisfies Record< string, Partial< Pick< HelIteTyp, 'bodEle' | 'padYcoNum' | 'selStr' | 'titStr' > > >; // What: Shared Help Object Type Check. Why: Each entry must hold only some of a catalog item's own fields, so a catalog can spread it into its own item. How: This checks the entries' shape without widening their inferred types.
 
 // #endregion Constants
 
