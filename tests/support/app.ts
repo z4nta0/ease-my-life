@@ -14,7 +14,7 @@ import { wriStaFun   } from './storage.ts'; // What: Write State Function. Why: 
 
 
 import type { Locator   } from '@playwright/test';             // What: Locator. Why: The disclosure helpers take the control or card to open. How: This types their locator parameters.
-import type { Page      } from '@playwright/test';             // What: Page. Why: Every helper drives a Playwright page. How: This types each helper's page parameter.
+import type { Page      } from '@playwright/test';             // What: Page. Why: The helpers that drive the app take a Playwright page. How: This types their page parameters.
 import type { StaAppTyp } from '../../src/core/data-model.ts'; // What: State App Type. Why: Opening a day hands back the saved state it produced. How: This types opeDayFun's result.
 
 // #endregion Imports
@@ -919,7 +919,7 @@ const subHolFun = async ( curPagObj : Page, holNamStr : string, holDatStr : stri
 
 // #region Exports
 
-export { addIteFun, addRemFun, conDelFun, crePicFun, FIX_DAY_STR, HOL_NAM_STR, neiRemFun, odcCarFun, opeCarFun, opeCasFun, opeConFun, opeDayFun, opeDisFun, opeFixFun, opePicFun, opeSecFun, opeTabFun, picCarFun, SCA_WID_ARR, selTabFun, senFilFun, sizPagFun, subHolFun, TIP_URL_STR }; // What: Named Exports. Why: Suites open days and Data cards, the Conditionals card, load the backup, switch tabs, add reminders and holidays, and send the support form through these helpers, and read the tip placeholder. How: This exports the helpers and the tip placeholder by name.
+export { addIteFun, addRemFun, conDelFun, crePicFun, FIX_DAY_STR, HOL_NAM_STR, neiRemFun, odcCarFun, opeCarFun, opeCasFun, opeConFun, opeDayFun, opeDisFun, opeFixFun, opePicFun, opeSecFun, opeTabFun, picCarFun, SCA_WID_ARR, selTabFun, senFilFun, sizPagFun, subHolFun, TIP_URL_STR }; // What: Named Exports. Why: Suites drive the app through these helpers, such as opening a day, and read the tip placeholder. How: This exports the helpers and the tip placeholder by name.
 
 // #endregion Exports
 

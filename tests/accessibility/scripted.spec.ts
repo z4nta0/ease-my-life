@@ -21,19 +21,10 @@ import { test        } from '@playwright/test';            // What: Test. Why: E
  * scripted.spec.ts = Scripted Spec
  *
  * @summary
- * The accessibility checks axe-core can't make, run on every app state,
- * opened editors and forms and open tips included, in whichever engine the
- * project runs. Names and keyboard: the checks in tests/support/scripted.ts,
- * which list the badly named links and buttons, and the problems a Tab walk
- * meets, from a stop off screen or covered to one it doesn't reach, or a
- * pop-up left open once focus moves past it. Text fields: the check in
- * tests/support/scripted.ts that lists each shown field missing a label or
- * placeholder text. Reflow: at 320px wide, WCAG's
- * narrowest reflow width, nothing scrolls sideways. Motion: with reduced
- * motion requested, no animation or transition longer than 1ms starts while
- * the state opens, or is still held once it has. The motion check lists each
- * motion it finds, and the reflow check reports how far the page reaches past
- * the viewport. Every test opens its own page, so they run in parallel.
+ * The accessibility checks axe-core can't make, such as a Tab walk, run on
+ * every app state, opened editors and forms and open tips included, in
+ * whichever engine the project runs. Every test opens its own page, so they
+ * run in parallel.
  *
  * Sections:
  *  - Helpers

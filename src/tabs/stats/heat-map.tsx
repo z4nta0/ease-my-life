@@ -227,7 +227,7 @@ function HeaMapCom ( { actDayNum, actYeaNum, datYeaArr, heaDayArr, heaDirStr, he
 
 
 
-			{ yeaPagBoo && ( () => { // What: Year Pager Visibility Check. Why: The year-pager arrows only belong on an "All time" view spanning more than one calendar year. How: This IIFE computes the active year's own index and a small navigation helper once, then returns the pager row.
+			{ yeaPagBoo && ( () => { // What: Year Pager Visibility Check. Why: The year-pager arrows only belong on an "All time" view spanning more than one calendar year. How: This IIFE computes the active year's index in datYeaArr, then returns the pager row.
 
 
 				const yeaIndNum = datYeaArr.indexOf( actYeaNum! ); // What: Year Index Number. Why: Both arrows need to know the active year's own position in datYeaArr to disable themselves at either end. How: This looks actYeaNum up in datYeaArr. // What: Non-Null Note. Why: The pager only renders while yeaPagBoo holds, and actYeaNum is a real year whenever it does. How: The ! tells TypeScript actYeaNum is set here.
@@ -382,7 +382,7 @@ function HeaMapCom ( { actDayNum, actYeaNum, datYeaArr, heaDayArr, heaDirStr, he
 
 
 						const selDatObj = new Date( selDayObj.datStr + 'T00:00:00' );                                                         // What: Selected Date Object. Why: The detail panel's own header needs a real Date to format a label from. How: This parses selDayObj.datStr at local midnight.
-						const selLabStr = selDatObj.toLocaleDateString( undefined, { day : 'numeric', month : 'short', weekday : 'short' } ); // What: Selected Label String. Why: The detail panel's own header needs a short, readable date label. How: This formats selDatObj as "weekday, month day".
+						const selLabStr = selDatObj.toLocaleDateString( undefined, { day : 'numeric', month : 'short', weekday : 'short' } ); // What: Selected Label String. Why: The detail panel's own header needs a short, readable date label. How: This formats selDatObj as a short weekday, month, and day in the visitor's locale.
 
 
 

@@ -87,9 +87,9 @@ const togFadFun = ( scrCurEle : HTMLElement, attCurEle : HTMLElement = scrCurEle
  * wirEdgFun = Wire Edge Function
  *
  * @summary
- * Keeps one rail's edge fades current: it computes them once at once, then
- * again on every scroll of the rail and every resize of it, and hands back
- * the function that stops both. A rail whose fades sit on another element
+ * Keeps one rail's edge fades current: it computes them once straight away,
+ * then again on every scroll of the rail and every resize of it, and hands
+ * back the function that stops both. A rail whose fades sit on another element
  * (a non-scrolling outer rail) names it as the second argument.
  *
  * @author z4nta0 <https://github.com/z4nta0>
