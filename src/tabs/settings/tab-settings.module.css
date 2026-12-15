@@ -58,7 +58,7 @@
 
 .pagKicDiv,
 .raiKicDiv,
-.secKicSpa { /* What: Page Kicker Div, Rail Kicker Div, And Section Kicker Span. Why: A small eyebrow label orients the reader above a heading or a section toggle. How: This sets it in small uppercase muted mono type. */
+.secKicSpa { /* What: Page Kicker Div, Rail Kicker Div, And Section Kicker Span. Why: A small eyebrow label orients the reader as the page's, the rail's, or a section's heading. How: This sets it in small uppercase muted mono type. */
 
 
 	color          : var( --tex-mut-col );                   /* Text Muted Color = oklch( 0.5 0.012 250 ) */
