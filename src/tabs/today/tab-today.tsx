@@ -476,7 +476,7 @@ function RaiGroCom ( { donCouNum, groNamStr, isaActBoo, isaRemBoo, onJumGroFun, 
 				<span className={ cssModObj.raiCouSpa }>{ /* What: Rail Count Span Element. Why: The done/total pair reads as one small cluster. How: This wraps the done and "of total" spans below. */ }
 
 
-					<span>{ donCouNum }</span>{ /* What: Rail Done Span Element. Why: The rail pill shows how many of this block's own items are done. How: This renders the done count. */ }<span>/{ totCouNum }</span>{ /* What: Rail Total Span Element. Why: The done count needs its own total beside it. How: This renders a slash and the block's own total, in the count's muted color. */ }
+					<span>{ donCouNum }</span>{ /* What: Rail Done Span Element. Why: The rail pill shows how many of this block's own items are done. How: This renders the done count. */ }<span>/{ totCouNum }</span>{ /* What: Rail Total Span Element. Why: The done count needs its own total beside it. How: This renders a slash and the block's own total, in the count cluster's inherited color. */ }
 
 
 				</span>
@@ -682,7 +682,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 
 
-	const todEntArr = React.useMemo( () => { // What: Today Entry Array. Why: Every count below needs today's own entries with hidden-picker rows already excluded, matching groEntFun's own exclusion so counts and rendered rows never disagree. How: This filters staAppObj.today.entries against the current hidden-picker ID set.
+	const todEntArr = React.useMemo( () => { // What: Today Entry Array. Why: Every count below needs today's own entries with hidden-picker rows already excluded, matching groEntFun's own hidden-picker exclusion so the counts follow the rendered rows. How: This filters staAppObj.today.entries against the current hidden-picker ID set.
 
 
 		const hidPicSet = new Set( staAppObj.pickers.filter( ( curPicObj ) => curPicObj.hidden ).map( ( curPicObj ) => curPicObj.id ) ); // What: Hidden Picker Set. Why: An entry belonging to a still-hidden picker (see the hidden flag in migrate.ts's migStaFun()) must be excluded from every count here. How: This collects every currently-hidden picker's own ID.
@@ -1313,7 +1313,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 			const celTotNum = carEleLis.length * durMilFun( 'm03' ) + durMilFun( 'p07' ); // What: Celebration Total Number. Why: The cleanup below must wait for the longest-running piece of the celebration, whichever style is active. How: This adds the cascade's own total stagger to the card exhale's own p07 duration step. // Duration Base Minus 3 ~= 67.9ms, Duration Base Plus 7 ~= 1,130.0ms
 
 
-			const celEndTim = setTimeout( () => { // What: Celebration End Timeout. Why: Every celebration effect (ring class, per-card exhale, particles) must clean itself up once its own animation has actually finished. How: This runs after the longer of the p09 duration step or celTotNum plus a 100ms margin, clearing every piece of state/CSS this branch set.
+			const celEndTim = setTimeout( () => { // What: Celebration End Timeout. Why: Every celebration effect (ring class, per-card exhale, particles) must clean itself up once its own animation has actually finished. How: This runs after the longer of the p09 duration step or celTotNum plus a 100ms margin, clearing the ring class, the card exhale attributes, the particles, and the overlay rect.
 
 
 				if ( rinEleRef.current ) rinEleRef.current.classList.remove( cssModObj.proRinDivCelebrating ); // What: Ring Celebration Clear. Why: The ring's own celebration class must not linger after the animation ends. How: This removes proRinDiv--celebrating when the ring is still mounted.

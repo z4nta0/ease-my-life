@@ -125,14 +125,14 @@ test( 'a second sync with nothing changed uploads nothing, and a change uploads 
 
 
 
-	// #region First Sync Checks
+	// #region Sync Checks
 
 	expect( firResObj.merStaObj ).toBeNull(); // What: Unchanged State Assertion. Why: An empty cloud has nothing to merge in. How: This expects no new state.
 	expect( fakBacObj.putIdeArr.map( ( putIdeArr ) => [ ...putIdeArr ].sort() ) ).toEqual( [ [ 'core', 'pickLog-2026-09', 'pickLog-2026-10' ] ] ); // What: First Upload Assertion. Why: Every document goes up once. How: This expects one upload of all three.
 	expect( secResObj.pusNeeBoo ).toBe( false );                                                                                                   // What: No Upload Assertion. Why: Nothing changed. How: This expects no upload.
 	expect( fakBacObj.getIdeArr ).toEqual( [] );                                                                                                   // What: No Download Assertion. Why: The cloud never changed. How: This expects no downloads.
 
-	// #endregion First Sync Checks
+	// #endregion Sync Checks
 
 
 

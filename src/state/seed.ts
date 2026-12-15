@@ -16,7 +16,7 @@ import type { OnbStaTyp } from '../core/data-model.ts'; // What: Onboarding Stat
 import type { PclOutTyp } from '../core/data-model.ts'; // What: Pick-Log Outcome Type. Why: A simulated pick can be rejected or skipped. How: This types logPicFun's outcome.
 import type { PclRowTyp } from '../core/data-model.ts'; // What: Pick-Log Row Type. Why: The simulation produces pick-log rows. How: This types picLogFun's history.
 import type { PclSouTyp } from '../core/data-model.ts'; // What: Pick-Log Source Type. Why: A simulated pick records how it was made. How: This types logPicFun's source.
-import type { PicRcdTyp } from '../core/data-model.ts'; // What: Picker Record Type. Why: The simulation runs every sample picker. How: This types every picker parameter.
+import type { PicRcdTyp } from '../core/data-model.ts'; // What: Picker Record Type. Why: The simulation generates history for the pickers it is given. How: This types every picker parameter.
 import type { StaAppTyp } from '../core/data-model.ts'; // What: State App Type. Why: buiCleFun builds the whole clean state. How: This types CleStaTyp's base.
 
 // #endregion Imports
@@ -230,7 +230,7 @@ type CleStaTyp = Omit< StaAppTyp, 'groupOrder' | 'onboarding' | 'pickerOrder' | 
 function buiCleFun () : CleStaTyp {
 
 
-	return { // What: Clean State Return. Why: This is the full canonical empty app state, in state's own top-level shape. How: This builds every top-level field to its own genuinely empty/default value.
+	return { // What: Clean State Return. Why: This is the canonical empty app state, minus the fields migStaFun fills in. How: This builds each field the clean state carries to its own empty or default value.
 
 
 		conditionalLog  : [],                                                          // What: Conditional Log. Why: A brand-new user has no conditional trigger history at all. How: This is an empty array.
@@ -484,8 +484,9 @@ function picLogFun ( allIteArr : IteRcdTyp[], allPicArr : PicRcdTyp[], isaVacFun
 	 *
 	 * @summary
 	 * Decides whether a simulated day is skipped entirely. Day 11 is always
-	 * off and days 0 to 10 are always active, so the most recent 10 days hold
-	 * the headline streak; every older day is off at a 13% chance.
+	 * off and every day from 0 to 10 is active; the loops start at day 1, so
+	 * the most recent 10 simulated days hold the headline streak; every older
+	 * day is off at a 13% chance.
 	 *
 	 * @author z4nta0 <https://github.com/z4nta0>
 	 *
@@ -501,7 +502,7 @@ function picLogFun ( allIteArr : IteRcdTyp[], allPicArr : PicRcdTyp[], isaVacFun
 	 *
 	*/
 
-	const isaOffFun = ( dayIndNum : number ) => dayIndNum === 11 ? true : ( dayIndNum <= 10 ? false : Math.random() < 0.13 ); // What: Is-An Off Function. Why: A sprinkling of fully skipped days makes the simulated streaks below read as honest rather than mechanically perfect, while the most recent 10 days are forced active so the headline streak holds. How: This forces day 11 off, forces days 0-10 active, and otherwise rolls a 13% chance of being off.
+	const isaOffFun = ( dayIndNum : number ) => dayIndNum === 11 ? true : ( dayIndNum <= 10 ? false : Math.random() < 0.13 ); // What: Is-An Off Function. Why: A sprinkling of fully skipped days makes the simulated streaks below read as honest rather than mechanically perfect, while the most recent 10 simulated days are forced active so the headline streak holds. How: This forces day 11 off, forces days 0-10 active, and otherwise rolls a 13% chance of being off.
 
 	// #endregion isaOffFun
 
