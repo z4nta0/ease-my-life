@@ -541,9 +541,9 @@ function covHexFun ( cssColStr : string ) : string | null {
  *
  * @summary
  * Keeps an installed PWA's status-bar tint in sync with the app's own in-app
- * theme and palette choice. It rewrites one <meta name="theme-color"> tag on
- * every palette application, collapsing the light/dark pair in index.html down
- * to one tag JS owns.
+ * theme and palette choice. It rewrites one <meta name="theme-color"> tag
+ * whenever the palette's background color resolves to hex, collapsing the
+ * light/dark pair in index.html down to one tag JS owns.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *

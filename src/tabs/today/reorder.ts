@@ -18,8 +18,9 @@ import { redMotFun } from '../../utils/motion.ts'; // What: Reduced Motion Funct
  * Hand-rolled pointer drag-to-reorder for Today's Edit Mode, with no
  * external DnD library, built to work with variable-height rows. One entry
  * point, staDraFun (exported as REO_NAM_OBJ.staDraFun), takes a grip handle's
- * pointerdown event and manages the whole gesture with document-level
- * listeners, committing a new order via the caller's own onDroOrdFun callback.
+ * pointerdown event and manages the whole gesture with listeners on the
+ * pointer-captured element plus capture-phase document listeners, committing
+ * a new order via the caller's own onDroOrdFun callback.
  *
  * Technique: every sibling's rect is snapshotted at gesture start. The grabbed
  * element is translated by the pointer delta, lifted via a presence-only data
