@@ -356,7 +356,7 @@ const cusKeyFun = ( theModStr : string ) : { keyNamStr : 'customDark' | 'customL
 function daiMemFun ( memIdeArr : string[], picIdeStr : string, incDaiBoo : boolean ) : string[] {
 
 
-	return incDaiBoo // What: Next Picker-Identifier Array. Why: The include flag decides whether this picker joins or leaves the Daily Generator's own membership list. How: This adds picIdeStr when it's included and it isn't already present, else removes it.
+	return incDaiBoo // What: Next Picker-Identifier Array. Why: The include flag decides whether this picker joins or leaves the Daily Generator's own membership list. How: This returns the list with picIdeStr appended when it's included and not yet listed, unchanged when it's already listed, and filtered out when it isn't included.
 		? ( memIdeArr.includes( picIdeStr ) ? memIdeArr : [ ...memIdeArr, picIdeStr ] ) // What: Include Branch. Why: The picker joins the Daily Generator. How: This appends picIdeStr unless it's already listed.
 		: memIdeArr.filter( ( curPiiStr ) => curPiiStr !== picIdeStr );                 // What: Exclude Branch. Why: The picker leaves the Daily Generator. How: This filters picIdeStr out.
 

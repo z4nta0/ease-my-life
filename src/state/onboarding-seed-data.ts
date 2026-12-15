@@ -503,9 +503,9 @@ const ONB_SPI_ARR = ONB_ASP_ARR.map( ( curPicObj ) => curPicObj.id ); // What: O
  *
  * - `id` (String): ID is this sample task's own stable identifier,
  *   matching what scripts/build-onboarding-stats.mts baked into
- *   onboarding-stats-data.ts and what store.ts and onboarding/welcome-tour.tsx
- *   use to recognize and later hide this sample; a literal, load-bearing
- *   string, never generated at runtime.
+ *   onboarding-stats-data.ts and what onboarding/welcome-tour.tsx uses to
+ *   recognize and later hide this sample; a literal, load-bearing string,
+ *   never generated at runtime.
  *
  * - `name` (String): Name is the task's own display name shown
  *   throughout the app; read wherever a task's name needs displaying,
