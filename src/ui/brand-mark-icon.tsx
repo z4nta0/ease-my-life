@@ -15,10 +15,9 @@ import { BRA_MAR_STR } from './brand-mark.ts'; // What: Brand Mark String. Why: 
  * @summary
  * The app's small square logo mark as one shared component: a graph-paper
  * grid, a rounded-square badge outline, and the brand glyph clipped inside
- * the badge. Each page header and the bar's wordmark draw it, so the markup
- * lives once. A caller that gives a clip ID gets the full badge, and one
- * that doesn't gets the glyph alone, unclipped, for the small marks that sit
- * beside text. It holds no state.
+ * the badge. It is shared, so the markup lives once. A caller that gives a
+ * clip ID gets the full badge, and one that doesn't gets the glyph alone,
+ * unclipped, for the small marks that sit beside text. It holds no state.
  *
  * Sections:
  *  - Components

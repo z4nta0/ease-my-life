@@ -969,9 +969,9 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 
 
-		if ( isaEdiBoo ) onSavEdiFun!( payForObj ); // What: Edit Route Branch. Why: An in-progress edit of an existing picker must reach the save flow. How: This calls onSavEdiFun with payForObj. // What: Non-Null Note. Why: The Pickers view opens the form in edit mode and always passes onSavEdiFun with it. How: The ! tells TypeScript the callback is set here.
+		if ( isaEdiBoo ) onSavEdiFun!( payForObj ); // What: Edit Route Branch. Why: An in-progress edit of an existing picker must reach the save flow. How: This calls onSavEdiFun with payForObj. // What: Non-Null Note. Why: PicForCom expects onSavEdiFun whenever isaEdiBoo is true. How: The ! tells TypeScript the callback is set here.
 
-		else onCrePicFun!( payForObj ); // What: Create Route Branch. Why: A brand-new picker must reach the create flow instead. How: This calls onCrePicFun with payForObj. // What: Non-Null Note. Why: The Pickers tab opens the form for a create and always passes onCrePicFun with it. How: The ! tells TypeScript the callback is set here.
+		else onCrePicFun!( payForObj ); // What: Create Route Branch. Why: A brand-new picker must reach the create flow instead. How: This calls onCrePicFun with payForObj. // What: Non-Null Note. Why: PicForCom expects onCrePicFun whenever isaEdiBoo is false. How: The ! tells TypeScript the callback is set here.
 
 
 	};

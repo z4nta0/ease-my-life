@@ -149,7 +149,7 @@ function TutCarCom ( { bloReaStr, cheExiBoo, claModObj = cssModObj, extClaStr, h
 					aria-label={ `Undo ${ tutLabStr } ${ tutKinStr }` }
 					aria-pressed='true'
 
-					onClick={ ( cliEveObj ) => { // What: Click Handler. Why: This button's own action must not also trigger the card's own row click. How: This stops the click's propagation, then runs the button's own action.
+					onClick={ ( cliEveObj ) => { // What: On Click Handler. Why: This button's own action must not also trigger the card's own row click. How: This stops the click's propagation, then runs the button's own action.
 
 
 						cliEveObj.stopPropagation(); // What: Propagation Stop. Why: The card's own onRowCliFun would otherwise also fire for this click. How: This stops the event from bubbling up to the article.
@@ -214,7 +214,7 @@ function TutCarCom ( { bloReaStr, cheExiBoo, claModObj = cssModObj, extClaStr, h
 
 					aria-label={ `Start the ${ tutLabStr } ${ tutKinStr }` }
 
-					onClick={ ( cliEveObj ) => { // What: Click Handler. Why: This button's own action must not also trigger the card's own row click. How: This stops the click's propagation, then runs the button's own action.
+					onClick={ ( cliEveObj ) => { // What: On Click Handler. Why: This button's own action must not also trigger the card's own row click. How: This stops the click's propagation, then runs the button's own action.
 
 
 						cliEveObj.stopPropagation(); // What: Propagation Stop. Why: The card's own onRowCliFun would otherwise also fire for this click. How: This stops the event from bubbling up to the article.
@@ -292,7 +292,7 @@ function TutCarCom ( { bloReaStr, cheExiBoo, claModObj = cssModObj, extClaStr, h
 						aria-label='Cancel tutorial'
 						title='Cancel'
 
-						onClick={ ( cliEveObj ) => { // What: Click Handler. Why: This button's own action must not also trigger the card's own row click. How: This stops the click's propagation, then runs the button's own action.
+						onClick={ ( cliEveObj ) => { // What: On Click Handler. Why: This button's own action must not also trigger the card's own row click. How: This stops the click's propagation, then runs the button's own action.
 
 
 							cliEveObj.stopPropagation(); // What: Propagation Stop. Why: The card's own onRowCliFun would otherwise also fire for this click. How: This stops the event from bubbling up to the article.
