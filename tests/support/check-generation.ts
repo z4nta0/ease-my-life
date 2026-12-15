@@ -314,9 +314,11 @@ const updMapFun = ( updRowArr : PicUpdTyp[] ) : Map< string, PicUpdTyp > => { //
  * @author z4nta0 <https://github.com/z4nta0>
  *
  * @param expUpdArr - Expected Update Array: The rows the rules call for.
- * @param actUpdArr - Actual Update Array: {@link actUpdArr}
- * @param issAddFun - Issue Add Function: {@link issAddFun}
- * @param labTexStr - Label Text String: {@link labTexStr}
+ * @param actUpdArr - Actual Update Array: The rows the entry actually staged.
+ * @param issAddFun - Issue Add Function: Adds one problem message to the
+ *                    report.
+ * @param labTexStr - Label Text String: The label that opens each problem
+ *                    message.
  *
  * @returns This function does not return anything.
  *
@@ -387,11 +389,14 @@ const cmpUpdFun = ( expUpdArr : PicUpdTyp[], actUpdArr : PicUpdTyp[], issAddFun 
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param picRcdObj - Picker Record Object: {@link picRcdObj}
+ * @param picRcdObj - Picker Record Object: The picker the entry came from.
  * @param preIteArr - Previous Item Array: Every item before the day began.
- * @param curEntObj - Current Entry Object: {@link curEntObj}
- * @param picNamSet - Pick Name Set: {@link picNamSet}
- * @param issAddFun - Issue Add Function: {@link issAddFun}
+ * @param curEntObj - Current Entry Object: The entry the pick produced, or
+ *                    undefined when there is none.
+ * @param picNamSet - Pick Name Set: The names of the items picked so far
+ *                    today.
+ * @param issAddFun - Issue Add Function: Adds one problem message to the
+ *                    report.
  *
  * @returns This function does not return anything.
  *

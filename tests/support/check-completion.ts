@@ -150,8 +150,9 @@ const depCouFun = ( staAppObj : StaAppTyp, conIdeStr : string | null | undefined
  *
  * @param preStaObj - Previous State Object: The state just before the click.
  * @param aftStaObj - After State Object: The state just after the click.
- * @param curEntObj - Current Entry Object: {@link preEntObj}
- * @param issAddFun - Issue Add Function: {@link issAddFun}
+ * @param curEntObj - Current Entry Object: The entry the click changes.
+ * @param issAddFun - Issue Add Function: Adds one problem message to the
+ *                    report.
  *
  * @returns The expected conditional, or null when none is touched.
  *
@@ -365,8 +366,9 @@ const jsoStrFun = ( valAny : unknown ) : string => JSON.stringify( valAny ); // 
  *
  * @param preStaObj - Previous State Object: The state just before the click.
  * @param aftStaObj - After State Object: The state just after the click.
- * @param tasIdeStr - Task Identifier String: {@link tasIdeStr}
- * @param dayIsoStr - Day ISO String: {@link lasDayStr}
+ * @param tasIdeStr - Task Identifier String: The ID of the reminder being
+ *                    checked off.
+ * @param dayIsoStr - Day ISO String: The day checked, as an ISO date.
  *
  * @returns Every problem found.
  * @see {@link issMesArr}
@@ -450,8 +452,9 @@ const unsConFun = ( conRcdObj : ConRcdTyp ) : string => { // What: Unsnapshotted
  *
  * @param preStaObj - Previous State Object: The state just before the click.
  * @param aftStaObj - After State Object: The state just after the click.
- * @param entIdeStr - Entry Identifier String: {@link entIdeStr}
- * @param dayIsoStr - Day ISO String: {@link lasDayStr}
+ * @param entIdeStr - Entry Identifier String: The ID of the entry being
+ *                    checked off.
+ * @param dayIsoStr - Day ISO String: The day checked, as an ISO date.
  *
  * @returns Every problem found.
  * @see {@link issMesArr}
@@ -646,8 +649,9 @@ const cheDonFun = ( preStaObj : StaAppTyp, aftStaObj : StaAppTyp, entIdeStr : st
  *
  * @param preStaObj - Previous State Object: The state before the check-off.
  * @param undStaObj - Undo State Object: The state after unchecking.
- * @param entIdeStr - Entry Identifier String: {@link entIdeStr}
- * @param dayIsoStr - Day ISO String: {@link lasDayStr}
+ * @param entIdeStr - Entry Identifier String: The ID of the entry being
+ *                    unchecked.
+ * @param dayIsoStr - Day ISO String: The day checked, as an ISO date.
  *
  * @returns Every problem found.
  * @see {@link issMesArr}

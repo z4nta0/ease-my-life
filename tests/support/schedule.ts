@@ -139,7 +139,7 @@ const monDayFun = ( nthModBoo : boolean, yeaValNum : number, monValNum : number,
  * @author z4nta0 <https://github.com/z4nta0>
  *
  * @param tasRcdObj - Task Record Object: The reminder to check.
- * @param dayIsoStr - Day ISO String: {@link lasDayStr}
+ * @param dayIsoStr - Day ISO String: The day to check, as an ISO date.
  *
  * @returns Whether the reminder is due that day.
  *
@@ -236,7 +236,7 @@ const remDueFun = ( tasRcdObj : TasRcdTyp, dayIsoStr : string ) : boolean => { /
  * @param tasRcdObj - Task Record Object: The reminder to check.
  * @param staAppObj - State App Object: The saved state, for its reminder
  *                    options and holidays.
- * @param dayIsoStr - Day ISO String: {@link lasDayStr}
+ * @param dayIsoStr - Day ISO String: The day to check, as an ISO date.
  *
  * @returns Whether Today shows the reminder.
  * @see {@link visRemBoo}

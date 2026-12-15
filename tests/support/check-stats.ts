@@ -75,8 +75,8 @@ type ExpStaTyp = { // What: Expected Stats Type. Why: The simulation compares ea
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param staAppObj - State App Object: {@link staStaObj}
- * @param todIsoStr - Today ISO String: {@link lasDayStr}
+ * @param staAppObj - State App Object: The saved state to check.
+ * @param todIsoStr - Today ISO String: Today, as an ISO date.
  * @param ranDayNum - Range Day Number: The range in days, or null for "All
  *                    Time".
  *
