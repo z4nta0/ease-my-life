@@ -13,7 +13,7 @@ import { opeFixFun   } from '../support/app.ts';     // What: Open Fixture Funct
 import { opePicFun   } from '../support/app.ts';     // What: Open Picker Function. Why: The first picker's card and controls hold its name and group fields. How: This opens them.
 import { polSetFun   } from '../support/policy.ts';  // What: Policy Setup Function. Why: The fields are used under the headers Netlify really sends. How: This adds the headers and the violation listener.
 import { polVioFun   } from '../support/policy.ts';  // What: Policy Violation Function. Why: Markup rendered as HTML would try to run its handler, which the policy refuses and reports. How: This reads the recorded violations.
-import { regErrFun   } from '../support/watch.ts';   // What: Register Errors Function. Why: A flow fails on any page error. How: This registers the check and starts each test's watcher.
+import { regErrFun   } from '../support/watch.ts';   // What: Register Errors Function. Why: A flow fails on any page error. How: This registers the after-each check and returns the function that starts each test's watcher.
 import { selTabFun   } from '../support/app.ts';     // What: Select Tab Function. Why: Each field lives on its own tab. How: This switches to it through the navigation.
 import { subHolFun   } from '../support/app.ts';     // What: Submit Holiday Function. Why: A custom holiday is added through the Settings form. How: This names, dates, and adds it.
 import { test        } from '@playwright/test';      // What: Test. Why: Each field is its own test. How: This declares them.
@@ -203,10 +203,11 @@ async function savNamFun ( curPagObj : Page, namLisFun : ( staAppObj : StaAppTyp
  *
  * @summary
  * Checks that the name a field saved shows on the page as text and did
- * nothing else: an element reads exactly the name, the page holds no image
- * with the payload's source, the handler's flag was never set on the window,
- * and the policy reported no violation. It expects the page readied by
- * polSetFun and the name already saved and shown.
+ * nothing else: an element showing the name is on screen (one reading exactly
+ * the name unless a locator is given), the page holds no image with the
+ * payload's source, the handler's flag was never set on the window, and the
+ * policy reported no violation. It expects the page readied by polSetFun and
+ * the name already saved and shown.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -230,7 +231,7 @@ async function savNamFun ( curPagObj : Page, namLisFun : ( staAppObj : StaAppTyp
 async function texCheFun ( curPagObj : Page, savNamStr : string, shoEleLoc? : Locator ) : Promise< void > {
 
 
-	await expect( shoEleLoc || curPagObj.getByText( savNamStr, { exact : true } ).first() ).toBeVisible(); // What: Shown As Text Assertion. Why: The name should read back exactly as saved. How: This checks an element whose text is the saved name is on screen.
+	await expect( shoEleLoc || curPagObj.getByText( savNamStr, { exact : true } ).first() ).toBeVisible(); // What: Shown As Text Assertion. Why: The name should read back exactly as saved. How: This checks that the given element, or an element whose text is exactly the saved name, is on screen.
 
 	expect( await curPagObj.locator( 'img[src="x"]' ).count() ).toBe( 0 );             // What: No Image Assertion. Why: Markup rendered as HTML would add the payload's image. How: This checks the page holds none.
 	expect( await curPagObj.evaluate( () => '__xssRanNum' in window ) ).toBe( false ); // What: No Flag Assertion. Why: A handler that ran would set its flag. How: This checks the window has none.

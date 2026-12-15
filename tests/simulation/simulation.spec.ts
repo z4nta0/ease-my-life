@@ -11,7 +11,7 @@ import { cheGenFun     } from '../support/check-generation.ts'; // What: Check G
 import { cheRemFun     } from '../support/check-completion.ts'; // What: Check Reminder Function. Why: Every reminder check-off is verified. How: This checks one completion.
 import { cheUndFun     } from '../support/check-completion.ts'; // What: Check Undo Function. Why: Unchecking must undo exactly. How: This checks one undo.
 import { donCouFun     } from '../support/today.ts';            // What: Done Count Function. Why: A check-off raises the done count by one. How: This counts done entries.
-import { ENT_CAR_STR   } from '../support/today.ts';            // What: Entry Card String. Why: Every entry card is checked off in turn. How: This selects real entry cards.
+import { ENT_CAR_STR   } from '../support/today.ts';            // What: Entry Card String. Why: Entry cards are checked off in turn. How: This selects real entry cards.
 import { expect        } from '@playwright/test';               // What: Expect. Why: The run passes only with no problems found. How: This asserts the collected list is empty.
 import { expStaFun     } from '../support/check-stats.ts';      // What: Expected Stats Function. Why: The Stats tab is checked against the logs. How: This recomputes its figures.
 import { insClcFun     } from '../support/clock.ts';            // What: Install Clock Function. Why: The run starts on a fixed date. How: This installs the fake clock.

@@ -424,7 +424,7 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 
 	// #region Filter Rails
 
-	const tabRaiRef = React.useRef< HTMLDivElement | null >( null ); // What: Tab Rail Reference. Why: The scroll-edge fade effect below needs the Show row's own element. How: This is attached to that rail's ref prop. // What: Scroll-Aware Edge Fades Design Note. Why: The tab strip and the Group and Type filter rails each show a scroll-edge mask-gradient fade only on the side that has more content. How: tabRaiRef, groRaiRef, and typRaiRef below are attached to those three rails, which the Rail Fade Effect right after tracks.
+	const tabRaiRef = React.useRef< HTMLDivElement | null >( null ); // What: Tab Rail Reference. Why: The scroll-edge fade effect below needs the Show row's own element. How: This is attached to that rail's ref prop. // What: Scroll-Aware Edge Fades Design Note. Why: The tab strip and the Group and Type filter rails each show a scroll-edge mask-gradient fade only on the side that has more content. How: This ref, groRaiRef, and typRaiRef are attached to those three rails, whose fades the useEdgFadFun call right after wires.
 	const groRaiRef = React.useRef< HTMLDivElement | null >( null ); // What: Group Rail Reference. Why: The scroll-edge fade effect below needs the Group rail's own element. How: This is attached to that rail's ref prop.
 	const typRaiRef = React.useRef< HTMLDivElement | null >( null ); // What: Type Rail Reference. Why: Same reasoning as groRaiRef, for the Type rail. How: This is attached to that rail's ref prop.
 

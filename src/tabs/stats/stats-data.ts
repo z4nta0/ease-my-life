@@ -24,7 +24,7 @@ import type { VclRowTyp } from '../../core/data-model.ts'; // What: Vacation-Log
  * The pure derivations behind the Stats tab's breakdowns: the per-conditional
  * summary, the vacation replay that tells whether an item was inactive on a
  * day, and the per-item pick gap and spent cycle averages. Each takes the
- * data it reads as parameters, so the tab's own memos only call them.
+ * data it reads as parameters.
  *
  * Sections:
  *  - Types
@@ -71,6 +71,7 @@ type ConStaTyp = { actBoo? : boolean, delBoo : boolean, firArr : string[], firNu
  *                    for all time.
  *
  * @returns The ordered summary rows.
+ * @see {@link outConArr}
  *
  * @example
  * ```ts
@@ -249,6 +250,7 @@ type FreGapTyp = { calNum : number | null, couNum : number, eliNum : number | nu
  *                    item.
  *
  * @returns A map of item ID to its gaps and pick-day count.
+ * @see {@link outGapMap}
  *
  * @example
  * ```ts
@@ -357,6 +359,7 @@ type SpeGapTyp = { calNum : number, eliNum : number }; // What: Spent Gap Type. 
  * @param picRowArr - Pick Row Array: The active pick rows in scope.
  *
  * @returns A map of item ID to its average cycle length.
+ * @see {@link outSpeMap}
  *
  * @example
  * ```ts
