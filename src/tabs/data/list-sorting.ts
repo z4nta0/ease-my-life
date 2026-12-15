@@ -46,7 +46,7 @@ const DEF_SOR_STR = 'name-asc'; // What: Default Sort String. Why: A Data tab li
  * the ascending and descending entry of one sort key, so a list spreads in
  * the pairs it supports at the place its menu shows them. Every entry is
  * { keyStr, labStr }: the sort key sorEntFun reads and the label the select
- * shows, and the rows carry no comments of their own.
+ * shows.
  *
  * - `actArr` (Array): Active Array, the pair that lists active rows before
  *   inactive ones and the reverse.
