@@ -78,11 +78,11 @@ const NOT_DAY_STR = 'easemylife.notifiedday';      // What: Notified Day String.
  * OWN_KEY_REG = Own Key Regular Expression
  *
  * @summary
- * Matches every localStorage key this app has ever written, across every past
- * naming generation ('ease-my-life-v1', 'easemylife.v1', 'easemylife.v2',
- * ...). This is a prefix match rather than a fixed list precisely so a key
- * from a future generation is caught too, not just the ones already known
- * about today.
+ * Matches the localStorage keys written under this app's own prefix, across
+ * its past naming generations ('ease-my-life-v1', 'easemylife.v1',
+ * 'easemylife.v2', ...). This is a prefix match rather than a fixed list so
+ * that a key from a future generation that keeps the prefix is caught too,
+ * not just the ones already known about today.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -119,7 +119,7 @@ const SNA_KEE_NUM = 3; // What: Snapshot Keep Number. Why: This is how many clea
 const STA_STO_STR = 'state';               // What: State Store String. Why: This is the object store name holding everything except the pick log, under key 'main'. How: This is passed to traStoFun wherever the non-log portion of state is read or written, and to createObjectStore in opeDatFun.
 const SYN_MET_STR = 'easemylife.syncmeta'; // What: Sync Meta String. Why: Each sync compares against what this device last synced, and conflicts need the time of its last change. How: This is the localStorage key that holds that record as JSON.
 
-const LIV_KEY_ARR = [ ACC_SIG_STR, BOO_KEY_STR, MIR_KEY_STR, MIR_TIM_STR, NOT_ASK_STR, NOT_DAY_STR, PER_ASK_STR, SIG_EMA_STR, SYN_MET_STR ]; // What: Live Key Array. Why: The boot sweep deletes every owned localStorage key from a dead generation, so every key still in use has to be named here or it's deleted too (the persistence prompt's key and the notification keys once were, so the app asked again and notified twice a day). How: The sweep keeps every key in this list.
+const LIV_KEY_ARR = [ ACC_SIG_STR, BOO_KEY_STR, MIR_KEY_STR, MIR_TIM_STR, NOT_ASK_STR, NOT_DAY_STR, PER_ASK_STR, SIG_EMA_STR, SYN_MET_STR ]; // What: Live Key Array. Why: The boot sweep deletes every owned localStorage key from a dead generation, so every key that must survive the sweep has to be named here or it's deleted too (the persistence prompt's key and the notification keys once were, so the app asked again and notified twice a day). How: The sweep keeps every key in this list.
 
 // #endregion Constants
 
@@ -457,7 +457,7 @@ async function wriDatFun ( appStaObj : StaAppTyp ) : Promise< void > {
 function ownKeyFun () : string[] {
 
 
-	try { return Object.keys( localStorage ).filter( ( curKeyStr ) => OWN_KEY_REG.test( curKeyStr ) ); } // What: Owned Key Filter Try. Why: Every current localStorage key must be checked against OWN_KEY_REG to find the ones this app has ever written. How: This filters every key currently in localStorage down to the ones OWN_KEY_REG matches.
+	try { return Object.keys( localStorage ).filter( ( curKeyStr ) => OWN_KEY_REG.test( curKeyStr ) ); } // What: Owned Key Filter Try. Why: Every current localStorage key must be checked against OWN_KEY_REG to find the ones this app owns. How: This filters every key currently in localStorage down to the ones OWN_KEY_REG matches.
 
 	catch { return []; } // What: Owned Key Read Guard. Why: A private-mode or otherwise inaccessible localStorage must not crash whichever caller invoked this. How: This returns an empty array instead of letting the read throw.
 
@@ -504,7 +504,7 @@ function reaLocFun () : RawSavTyp {
 		const rawJsoStr = localStorage.getItem( MIR_KEY_STR ); // What: Raw JSON String. Why: The mirror's own raw text must be read before it can be parsed. How: This reads whatever is currently stored under MIR_KEY_STR.
 
 
-		if ( !rawJsoStr ) return null; // What: No Raw JSON Guard. Why: A fresh install (or one that has never fallen back to localStorage) has nothing stored under MIR_KEY_STR at all. How: This returns null immediately rather than attempting to parse an empty value.
+		if ( !rawJsoStr ) return null; // What: No Raw JSON Guard. Why: A fresh install hasn't written a mirror yet, so nothing is stored under MIR_KEY_STR at all. How: This returns null immediately rather than attempting to parse an empty value.
 
 
 

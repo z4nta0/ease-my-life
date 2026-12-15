@@ -137,8 +137,8 @@ function ordUidFun ( ordCurObj : PolOrdTyp ) : string | null {
  *
  * @summary
  * Picks the Polar product a deploy sells: the live product for the
- * production context and the sandbox copy for every other context, so the
- * checkout and the webhook can never disagree about which one counts.
+ * production context and the sandbox copy for every other context, so a
+ * deploy's product is chosen in one place.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *

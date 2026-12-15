@@ -51,8 +51,8 @@ let annStaFun : ( mesTexStr : string, mesOptObj? : { assBoo? : boolean } ) => vo
  * @summary
  * Leaves a one-time note that the next launch announces "All data reset."
  * through the live region, for a reset whose page reload would otherwise
- * lose its announcement. It's called after the wipe and just before the
- * reload, so nothing the wipe clears can remove it. A failing session
+ * lose its announcement. It expects to run after the wipe and just before
+ * the reload, so nothing the wipe clears can remove it. A failing session
  * storage is ignored, since the reset itself must still go ahead.
  *
  * @author z4nta0 <https://github.com/z4nta0>
