@@ -3,7 +3,7 @@
 
 // #region Imports
 
-import type { HelIteTyp } from './catalog-item.ts'; // What: Help Item Type. Why: Every shared entry is a catalog item's title and body. How: This types SHA_HEL_OBJ's entries.
+import type { HelIteTyp } from './catalog-item.ts'; // What: Help Item Type. Why: Each shared entry holds some of a catalog item's own fields. How: This types SHA_HEL_OBJ's entries as picks of that item type.
 
 // #endregion Imports
 

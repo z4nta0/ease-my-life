@@ -81,7 +81,7 @@ const TIP_URL_STR = '/robots.txt?tip-page';                      // What: Tip UR
  *
  * @example
  * ```ts
- * await addIteFun(curPagObj, curPagObj, 'iteAddBut', ['A', 'B']) // => void
+ * await addIteFun(curPagObj, curPagObj, 'iteAddBut', ['A', 'B']) // => Promise<void>
  * ```
  *
 */
@@ -449,6 +449,7 @@ const opeCarFun = async ( carSecLoc : Locator ) : Promise< void > => { // What: 
  * @param curPagObj - Current Page Object: The page running the app.
  *
  * @returns A promise that resolves with the opened card's locator.
+ * @see {@link conSecLoc}
  *
  * @example
  * ```ts
@@ -638,6 +639,7 @@ const picCarFun = ( curPagObj : Page ) : Locator => curPagObj.locator( '[data-el
  * @param curPagObj - Current Page Object: The page running the app.
  *
  * @returns A promise that resolves with the opened card's locator.
+ * @see {@link carSecLoc}
  *
  * @example
  * ```ts
@@ -716,7 +718,7 @@ const selTabFun = async ( curPagObj : Page, tabIdeStr : string ) : Promise< void
  *
  * @summary
  * Opens the app on the real-data backup at the fixture day and switches to
- * the named tab, the start of every check that works on one tab.
+ * the named tab, the start of a check that works on one tab.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *

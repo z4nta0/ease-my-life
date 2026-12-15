@@ -120,7 +120,7 @@ const expStaFun = ( staAppObj : StaAppTyp, todIsoStr : string, ranDayNum : numbe
 	for ( const logRowObj of picRowArr ) { // What: Day Aggregate Loop. Why: Each row adds to its day's counts. How: This tallies done and total by date.
 
 
-		const dayAggObj = dayAggMap.get( logRowObj.date ) || { donNum : 0, totNum : 0 }; // What: Day Aggregate Object. Why: A day's running counts. How: This reads them or starts at zero.
+		const dayAggObj = dayAggMap.get( logRowObj.date ) || { donNum : 0, totNum : 0 }; // What: Day Aggregate Object. Why: This holds the day's counts so far. How: This reads them or starts at zero.
 
 
 		dayAggMap.set( logRowObj.date, { // What: Day Aggregate Set. Why: The row adds to its day. How: This stores the raised counts.
@@ -142,7 +142,7 @@ const expStaFun = ( staAppObj : StaAppTyp, todIsoStr : string, ranDayNum : numbe
 	// #region Streak Walk
 
 	let walDayStr = dayAggMap.has( todIsoStr ) ? todIsoStr : addDayFun( todIsoStr, -1 ); // What: Walk Day String. Why: The streak counts back from today, or yesterday when today has nothing yet. How: This picks the starting day.
-	let stkDayNum = 0;                                                                   // What: Streak Day Number. Why: The streak's running count. How: This starts at zero.
+	let stkDayNum = 0;                                                                   // What: Streak Day Number. Why: This holds the streak's count so far. How: This starts at zero.
 
 
 	while ( ( dayAggMap.get( walDayStr )?.donNum ?? 0 ) > 0 ) { // What: Streak Walk Loop. Why: The streak is the run of days with something done. How: This counts back until a day without.

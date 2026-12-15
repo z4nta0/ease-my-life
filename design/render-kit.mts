@@ -107,6 +107,7 @@ async function opeCapFun ( vieSizObj? : { height : number, width : number } ) : 
  * @param void - This function takes no parameters.
  *
  * @returns A promise that resolves with the listening server.
+ * @see {@link vitSerObj}
  *
  * @example
  * ```ts

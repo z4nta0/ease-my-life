@@ -507,10 +507,10 @@ function plaGriFun ( colCouNum : number, rowCouNum : number ) : { colIndNum : nu
  * index 0 is innermost (against the content edge); the last column is
  * the roughly-half-width one meant to visually bleed off the edge of the
  * viewport. Its band width is whatever's actually left over after
- * fitting as many full columns as possible, not a fixed half-COL_WID_NUM,
- * which (since gutter width rarely divides evenly by COL_WID_NUM) would
- * usually end up short of the true gutter edge and leave a strip of dead
- * space beyond it, defeating the bleed entirely. Anchoring flush against
+ * fitting its full columns (a column that only just fits is left out), not a
+ * fixed half-COL_WID_NUM, which (since gutter width rarely divides evenly
+ * by COL_WID_NUM) would usually end up short of the true gutter edge and
+ * leave a strip of dead space beyond it, defeating the bleed entirely. Anchoring flush against
  * the real edge instead means a glyph's own rendered width can exceed
  * that leftover band and does the bleeding on its own; body's own
  * overflow-x: hidden clips whatever crosses the actual viewport edge.

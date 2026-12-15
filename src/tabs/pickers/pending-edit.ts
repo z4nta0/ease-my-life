@@ -23,7 +23,7 @@
 
 // #region Helpers
 
-type PffArgTyp = {                                  // What: Pending Factory Function Argument Type. Why: Each file builds its own copy of the pair over its own state. How: This lists the state and callbacks the factory reads.
+type PffArgTyp = {                                  // What: Pending Factory Function Argument Type. Why: Switching editors needs the open editor's state and the callbacks that change it. How: This lists the state and callbacks the factory reads.
 	cloNewFun : () => void;                         // What: Close New Function. Why: Switching away from an in-progress new item discards it rather than saving it. How: This starts the new item's closing animation in its 'cancel' shape.
 	curEdiStr : string | null;                      // What: Current Edit String. Why: Re-clicking the row already open must do nothing, and another open editor must close first. How: This is the ID of the item whose editor is open, or null.
 	hasNewBoo : boolean;                            // What: Has New Boolean. Why: An in-progress new item must close before another editor opens. How: This is true while the new-item form or draft is open.
@@ -32,7 +32,7 @@ type PffArgTyp = {                                  // What: Pending Factory Fun
 	setEdiCloFun : ( ediCloBoo : boolean ) => void; // What: Set Edit Closing Function. Why: Closing the open editor plays its own out-animation. How: This flips the editor's closing flag.
 };
 
-type PffResTyp = {                                 // What: Pending Factory Function Result Type. Why: The caller wires both functions into its own editors. How: This lists the pair the factory returns.
+type PffResTyp = {                                 // What: Pending Factory Function Result Type. Why: The factory hands back two functions that together switch editors. How: This lists the pair the factory returns.
 	opePenFun : () => void;                        // What: Open Pending Function. Why: A closing editor slot finishes by opening the edit requested meanwhile. How: This opens and clears the staged item ID.
 	staEdiFun : ( tarIdeStr : string ) => void;    // What: Start Edit Function. Why: A row's "Edit" button starts an edit from any state. How: This opens the editor directly or closes whatever is in the way first.
 };
@@ -73,7 +73,7 @@ type PffResTyp = {                                 // What: Pending Factory Func
  *
 */
 
-const penFacFun = ( { cloNewFun, curEdiStr, hasNewBoo, opeEdiFun, penEdiRef, setEdiCloFun } : PffArgTyp ) : PffResTyp => { // What: Pending Factory Function. Why: The pool and the create form switch editors the same way over different state. How: This closes over the caller's state and callbacks and returns the pair.
+const penFacFun = ( { cloNewFun, curEdiStr, hasNewBoo, opeEdiFun, penEdiRef, setEdiCloFun } : PffArgTyp ) : PffResTyp => { // What: Pending Factory Function. Why: Editor switching is written once, over whatever state the factory is given. How: This closes over the caller's state and callbacks and returns the pair.
 
 
 
@@ -196,7 +196,7 @@ const penFacFun = ( { cloNewFun, curEdiStr, hasNewBoo, opeEdiFun, penEdiRef, set
 
 
 
-	return { opePenFun, staEdiFun }; // What: Pair Return. Why: The caller wires both functions into its own editors. How: This returns the two functions built above.
+	return { opePenFun, staEdiFun }; // What: Pair Return. Why: The two functions work together, so both are handed back. How: This returns the two functions built above.
 
 
 };
@@ -209,7 +209,7 @@ const penFacFun = ( { cloNewFun, curEdiStr, hasNewBoo, opeEdiFun, penEdiRef, set
 
 // #region Exports
 
-export { penFacFun }; // What: Named Export. Why: The pool and the create form each build their own pending-edit pair. How: This exports penFacFun by name.
+export { penFacFun }; // What: Named Export. Why: Pending-edit switching is built by one factory. How: This exports penFacFun by name.
 
 // #endregion Exports
 
