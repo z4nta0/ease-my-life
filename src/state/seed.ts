@@ -98,7 +98,7 @@ import type { StaAppTyp } from '../core/data-model.ts'; // What: State App Type.
  *
 */
 
-const MOD_DEF_OBJ : Record< string, { hinArr : string[], labStr : string } > = { // What: Mode Definition Object. Why: Every place that needs a picker mode's display label and explanatory hint text reads this shared table. How: This maps each of pickers.ts's own 5 selection-algorithm keys to its own { labStr, hinArr } pair.
+const MOD_DEF_OBJ : Record< string, { hinArr : string[], labStr : string } > = { // What: Mode Definition Object. Why: A mode's display label and explanatory hint text are kept in this one shared table rather than repeated where they are shown. How: This maps each of pickers.ts's own 5 selection-algorithm keys to its own { labStr, hinArr } pair.
 
 
 	'random' : { // What: Random Mode Entry. Why: This documents the random selection algorithm for the user. How: This pairs a display label with a 2-paragraph hint (ruleset, then explanation).
@@ -739,12 +739,12 @@ function picLogFun ( allIteArr : IteRcdTyp[], allPicArr : PicRcdTyp[], isaVacFun
 
 // #region Exports
 
-const SED_NAM_OBJ = { // What: Seed Namespace Object. Why: This is the single public entry point every consumer imports by name. How: This maps this file's own internal function/constant names directly onto matching external property names.
+const SED_NAM_OBJ = { // What: Seed Namespace Object. Why: This is the one namespace object this file exports, so its operations are imported by name from a single place. How: This maps this file's own internal function/constant names directly onto matching external property names.
 
 
 	buiCleFun   : buiCleFun,   // What: Build Clean Function. Why: A brand-new install, and a hard reset, both need this fresh empty-state shape rather than any sample data. How: This exports buiCleFun under its own matching name.
-	modLabFun   : modLabFun,   // What: Mode Label Function. Why: Every consumer showing a mode's label wants the same fallback to the raw key. How: This exports modLabFun under its own matching name.
-	MOD_DEF_OBJ : MOD_DEF_OBJ, // What: Mode Definition Object. Why: Every consumer needing a picker mode's own display label and explanatory hint text reads this shared table. How: This exports MOD_DEF_OBJ under its own matching name.
+	modLabFun   : modLabFun,   // What: Mode Label Function. Why: A mode label lookup needs one fallback to the raw key for an unknown mode. How: This exports modLabFun under its own matching name.
+	MOD_DEF_OBJ : MOD_DEF_OBJ, // What: Mode Definition Object. Why: A mode's display label and explanatory hint text are read from this one shared table. How: This exports MOD_DEF_OBJ under its own matching name.
 	picLogFun   : picLogFun    // What: Pick Log Function. Why: scripts/build-onboarding-stats.mts reuses this exact simulation to precompute the Welcome Tour's own sample history offline. How: This exports picLogFun under its own matching name.
 
 

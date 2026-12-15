@@ -20,7 +20,7 @@ import { EdiDelCom    } from './pool-row-parts.tsx';              // What: Edit 
 import { emlTouObj    } from '../../state/tour-bus.ts';           // What: Ease-My-Life Tour Object. Why: A new draft item's tour prefill needs the shared tour bus's current value synchronously, not through React state. How: This is read via emlTouObj.get() when staging a new draft item's tour prefill.
 import { IcoSvgCom    } from '../../ui/icon.tsx';                 // What: Icon SVG Component. Why: Buttons and status rows throughout this file need a small recognizable glyph. How: This is rendered wherever an icon is needed, given a name and a size.
 import { IteAddCom    } from './pool-row-parts.tsx';              // What: Item Add Component. Why: The slot below the pool renders through the shared component. How: This renders the open item editor, the new-item editor, or the "Add Item" button.
-import { IteCarCom    } from './item-card.tsx';                   // What: Item Card Component. Why: Adding or editing a pool item opens the shared item card, holding the same weight/ease editor the Today tab uses. How: This is rendered below the pool list, wired to the local draft-item actions.
+import { IteCarCom    } from './item-card.tsx';                   // What: Item Card Component. Why: The new-item draft's editor renders the shared item card, which holds the same weight/ease editor the Today tab uses. How: This is rendered inside shoNewFun, wired to the local draft-item actions.
 import { ModHinCom    } from '../../ui/mode-hint.tsx';            // What: Mode Hint Component. Why: A mode's hint reads the same wherever the mode is described. How: This is rendered with the site's own tag, class, and hook.
 import { norConFun    } from '../../core/pickers.ts';             // What: Normalize Conditional Function. Why: A new inline conditional's name must be compared against existing ones the same way the store itself normalizes them. How: This is called on the conditional draft's own name before checking it for a collision.
 import { norGroFun    } from '../../core/pickers.ts';             // What: Normalize Group Function. Why: A newly-typed group name must be normalized the same way the store itself normalizes group names. How: This is called on the new-group input's value to compute the picker's effective group.
@@ -250,7 +250,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 	React.useEffect( () => { // What: Focus Name Effect. Why: Arriving from Today's empty-state card should land the cursor directly in the name field, ready to type. How: This focuses and selects the name input only when iniForObj explicitly asks for it.
 
 
-		if ( iniForObj && iniForObj.focusName && namInpRef.current ) { // What: Focus Request Guard. Why: Only an explicit focusName request should steal focus on mount. How: This checks both that a prefill exists and that it actually asked for focus.
+		if ( iniForObj && iniForObj.focusName && namInpRef.current ) { // What: Focus Request Guard. Why: Only an explicit focusName request should steal focus. How: This checks both that a prefill exists and that it actually asked for focus.
 
 
 			namInpRef.current.focus(); // What: Focus Call. Why: The cursor needs to land in the name field. How: This calls the native focus() on the input DOM node.
@@ -316,7 +316,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 
 
-	const witLocFun = ( dayInpArr : number[] ) => CAD_NAM_OBJ.enfWeeFun( { ...cadCurObj, daysOfWeek : dayInpArr } ); // What: With Locked Function. Why: Every preset button below needs to apply the same locked-day enforcement the effect below already applies to manual edits. How: This calls the shared CAD_NAM_OBJ helper with the candidate days merged into the current cadence.
+	const witLocFun = ( dayInpArr : number[] ) => CAD_NAM_OBJ.enfWeeFun( { ...cadCurObj, daysOfWeek : dayInpArr } ); // What: With Locked Function. Why: Every preset button below needs to apply the same locked-day enforcement the effect below applies when the cadence changes. How: This calls the shared CAD_NAM_OBJ helper with the candidate days merged into the current cadence.
 
 
 
@@ -453,7 +453,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 	// #region Item Pool And Step Advance
 
-	const [ pooIteArr, setPooIteArr ] = React.useState< IteRcdTyp[] >( ( ( iniForObj && iniForObj.items ) || [] ) as IteRcdTyp[] ); // What: Pool Item Array And Setter. Why: Step 2's own pool; each item carries a name and a weight among its other fields, weight only mattering for weighted/dynamic modes and only editable inline then. How: This is a fresh pool (Option B, not a pick-from-library), starting from a prefilled items list, or empty; other defaults (drift value, ease knobs) are applied at commit time. // What: Type Assertion Note. Why: A prefilled form item may lack fields a stored item has. How: The pool is read as items, since the shared item editors read only the fields every pool item already carries.
+	const [ pooIteArr, setPooIteArr ] = React.useState< IteRcdTyp[] >( ( ( iniForObj && iniForObj.items ) || [] ) as IteRcdTyp[] ); // What: Pool Item Array And Setter. Why: Step 2's own pool; each item carries a name and a weight among its other fields, the weight a user sets matters only in the weighted and dynamic modes, where it is editable inline. How: This is a fresh pool (Option B, not a pick-from-library), starting from a prefilled items list, or empty; other defaults (drift value, ease knobs) are applied at commit time. // What: Type Assertion Note. Why: A prefilled form item may lack fields a stored item has. How: The pool is read as items, since the shared item editors read only the fields every pool item already carries.
 
 	const forWraRef = React.useRef< HTMLDivElement | null >( null );    // What: Form Wrap Reference. Why: advSteFun needs a handle on this form's own root so it can walk up to whichever ancestor actually scrolls. How: This is attached to the form's own root div, below.
 	const detSteRef = React.useRef< HTMLButtonElement | null >( null ); // What: Details Step Reference. Why: Going back to Step 1 removes the focused "Back" button, so focus needs the Details step button that stays. How: This is attached to the Details step button's own ref prop below.
@@ -1696,7 +1696,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 								const neeGroBoo = !effGroStr;        // What: Need Group Boolean. Why: The guidance text needs to know specifically whether the group field is the one still missing. How: This is true whenever effGroStr resolves to nothing.
 
 
-								if ( isaEdiBoo ) { // What: Edit Guidance Branch. Why: An edit's own missing-field wording differs slightly from create's. How: This covers the (ordinarily unreachable, since an existing picker already has both) case of the user clearing either field while editing.
+								if ( isaEdiBoo ) { // What: Edit Guidance Branch. Why: An edit's own missing-field wording differs slightly from create's. How: This returns the edit wording: a missing-name, missing-group, or both-missing sentence when the user has cleared either field, otherwise the ready-to-save sentence.
 
 
 									if ( neeNamBoo && neeGroBoo ) return 'A picker name and group are both required.'; // What: Both Missing Return. Why: Both fields being blank needs its own combined sentence. How: This is the first, most specific case checked.
@@ -1914,7 +1914,7 @@ function PicForCom ( { conObjArr = [], exiGroArr, iniForObj, iniGroStr, isaEdiBo
 
 														{ isaEasBoo && <span className={ cssModObj.pooEasSpa }>{ sooDayNum }–{ latDayNum } { CAD_NAM_OBJ.uniWorFun( cadCurObj.cadence, latDayNum ) }</span> }{ /* What: Ease Meta Span Check. Why: Only ease-up/ease-down items have a cadence summary worth showing. How: This renders the soonest-latest range, unit-worded per the picker's own cadence, only while isaEasBoo is true. */ }
 
-														{ shoWeiBoo && <span className={ cssModObj.pooWeiSpa }>w{ curIteObj.weight }</span> }{ /* What: Weight Span Check. Why: Only weighted/dynamic items have a weight worth showing. How: This renders the raw weight only while shoWeiBoo is true. */ }
+														{ shoWeiBoo && <span className={ cssModObj.pooWeiSpa }>w{ curIteObj.weight }</span> }{ /* What: Weight Span Check. Why: Only weighted and dynamic items carry a weight the user sets, so only they show it. How: This renders the raw weight only while shoWeiBoo is true. */ }
 
 
 													</div>

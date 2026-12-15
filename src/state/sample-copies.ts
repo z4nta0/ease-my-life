@@ -61,7 +61,7 @@ import type { StaAppTyp } from '../core/data-model.ts'; // What: State App Type.
  *
 */
 
-const sedSamFun = ( staAppObj : StaAppTyp, actStoObj : ActStoTyp, copIdeFun : ( samIdeStr : string ) => string ) : void => { // What: Seed Samples Function. Why: Features that need disposable sample pickers all copy them the same way, differing only in the copy's ID. How: This adds one copy per ONB_ASP_ARR entry, skipping any already seeded.
+const sedSamFun = ( staAppObj : StaAppTyp, actStoObj : ActStoTyp, copIdeFun : ( samIdeStr : string ) => string ) : void => { // What: Seed Samples Function. Why: Seeding a disposable copy of every onboarding sample picker is one routine whose only variable is how a copy's ID is derived. How: This adds one copy per ONB_ASP_ARR entry, skipping any already seeded.
 
 
 	ONB_ASP_ARR.forEach( ( samPicObj ) => { // What: Sample Picker Object Loop. Why: Every sample picker's own template needs its own disposable copy. How: This iterates ONB_ASP_ARR, seeding one copy per entry.
