@@ -95,7 +95,7 @@ function useRcdDraFun< T extends { id : string } > ( rcdDatObj : T | null ) : { 
 
 
 
-	const patDraFun = ( patRcdObj : Partial< T > ) => setDraStaObj( ( preStaObj ) => preStaObj.draRcdObj ? { ...preStaObj, draRcdObj : { ...preStaObj.draRcdObj, ...patRcdObj } } : preStaObj ); // What: Patch Draft Function. Why: Every editor control changes a field or two of the draft, while a click landing on an editor already closing has no draft left to change. How: This merges patRcdObj into the draft record, or leaves the state alone when there's no draft.
+	const patDraFun = ( patRcdObj : Partial< T > ) => setDraStaObj( ( preStaObj ) => preStaObj.draRcdObj ? { ...preStaObj, draRcdObj : { ...preStaObj.draRcdObj, ...patRcdObj } } : preStaObj ); // What: Patch Draft Function. Why: Editor controls change a field or two of the draft, while a click landing on an editor already closing has no draft left to change. How: This merges patRcdObj into the draft record, or leaves the state alone when there's no draft.
 
 
 

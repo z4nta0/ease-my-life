@@ -22,8 +22,8 @@ import type { IteRcdTyp } from '../core/data-model.ts'; // What: Item Record Typ
  * @summary
  * The animated pick reveal a picker plays when it runs: a reel, spotlight, or
  * dissolve cycle over the candidate items that settles on the item already
- * picked. It is shared by more than one tab, so every use shows the same
- * animation.
+ * picked. It is a shared component, so each style plays the same way wherever
+ * it is used.
  *
  * Sections:
  *  - Constants

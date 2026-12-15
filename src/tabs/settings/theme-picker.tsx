@@ -47,8 +47,8 @@ import type { StaAppTyp } from '../../core/data-model.ts';     // What: State Ap
 
 // #region Constants
 
-const DAR_THE_ARR = [ 'night', 'moss', 'ember' ]; // What: Dark Theme Array. Why: This is the fixed set of built-in dark-based theme keys the Dark card renders one row per. How: This is mapped in TheSecCom's own Dark card.
-const LIG_THE_ARR = [ 'ink', 'sage', 'sand' ];    // What: Light Theme Array. Why: This is the fixed set of built-in light-based theme keys the Light card renders one row per. How: This is mapped in TheSecCom's own Light card.
+const DAR_THE_ARR = [ 'night', 'moss', 'ember' ]; // What: Dark Theme Array. Why: This is the fixed set of built-in dark-based theme keys the Dark card renders one row per. How: This is passed to TheCarCom as theKeyArr for the Dark card, which maps it to one row per key.
+const LIG_THE_ARR = [ 'ink', 'sage', 'sand' ];    // What: Light Theme Array. Why: This is the fixed set of built-in light-based theme keys the Light card renders one row per. How: This is passed to TheCarCom as theKeyArr for the Light card, which maps it to one row per key.
 
 
 
@@ -132,7 +132,7 @@ function TheCusCom ( { actStoObj, actTheBoo, cusColObj, cusKeyStr, darModBoo, th
 			className={` ${ cssModObj.theRowDiv }   ${ cssModObj.theRowDivCustom } `}
 
 			data-option-select-active={ actTheBoo || undefined } // What: Option Select Active Attribute. Why: The selected custom row gets a solid frame from its module, and this row has no aria state of its own to key that off. How: This sets the presence-only attribute while actTheBoo is true and removes it otherwise.
-			data-theme-dark-active={ darModBoo || undefined } // What: Theme Dark Active Attribute. Why: A dark theme's row switches its label and name field to light-on-dark colors from its module. How: This sets the presence-only attribute while darModBoo is true and removes it otherwise.
+			data-theme-dark-active={ darModBoo || undefined } // What: Theme Dark Active Attribute. Why: A dark theme's custom row switches its name field to light-on-dark colors from its module. How: This sets the presence-only attribute while darModBoo is true and removes it otherwise.
 		>{ /* What: Theme Row Div Element. Why: This is the whole custom-theme row, styled to match the preset rows above it and carrying the theRowDivCustom variant. How: This renders 3 live color inputs, a name input, and (while active) a checkmark. */ }
 
 

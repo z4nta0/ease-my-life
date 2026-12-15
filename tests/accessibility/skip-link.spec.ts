@@ -18,12 +18,12 @@ import { test        } from '@playwright/test';            // What: Test. Why: E
  *
  * @summary
  * Checks the app's skip link on every tab at a phone and a desktop width, and
- * with an editor, a form, or a tip opened on one, in whichever engine the
- * project runs: the first Tab has to land on the link, wholly on screen, and a
- * plain click on it has to move focus to the main area without adding a hash
- * to the address. States that open a modal layer over the tab, such as the
- * welcome modal, are left out, since the layer
- * makes the page behind it, the link included, inert on purpose. Help mode is
+ * in each state a person can open on one (an editor, say), in whichever
+ * engine the project runs: the first Tab has to land on the link, wholly on
+ * screen, and a plain click on it has to move focus to the main area without
+ * adding a hash to the address. States that open a modal layer over the
+ * tab, such as the welcome modal, are left out, since the layer makes the
+ * page behind it, the link included, inert on purpose. Help mode is
  * covered, since its click guard lets the link through.
  *
  * Sections:
