@@ -17,10 +17,10 @@ import { redMotFun } from '../../utils/motion.ts'; // What: Reduced Motion Funct
  * row-effects.ts = Row Effects
  *
  * @summary
- * The two effects every Data tab list of rows shares: replaying a row's
- * insert entrance once its editor closes, and scrolling a brand-new row's
- * editor into view once it has finished opening. Each list passes in its
- * own open ID, refs, and setter.
+ * Two effects for the Data tab's lists of rows: replaying a row's insert
+ * entrance once its editor closes, and scrolling a brand-new row's editor
+ * into view once it has finished opening. A list uses whichever it needs,
+ * passing in its own open ID, refs, and setter.
  *
  * Sections:
  *  - Hooks
@@ -169,7 +169,7 @@ function useNewScrFun ( opeIdeStr : string | null, opeRowRef : React.RefObject< 
 
 // #region Exports
 
-export { useInsRepFun, useNewScrFun }; // What: Named Exports. Why: The Data tab's three lists import these hooks by name. How: Both hooks are exported in one statement.
+export { useInsRepFun, useNewScrFun }; // What: Named Exports. Why: The Data tab's lists import these hooks by name. How: Both hooks are exported in one statement.
 
 // #endregion Exports
 

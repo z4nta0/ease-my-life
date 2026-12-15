@@ -26,7 +26,7 @@
 
 const DAY_ABB_ARR = [ 'Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat' ];                                                                          // What: Day Abbreviation Array. Why: Compact schedule summaries name a weekday by its short form. How: This lists Sun through Sat in the order getDay numbers them, so a weekday number indexes it directly.
 const DAY_FUL_ARR = [ 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday' ];                                             // What: Day Full Array. Why: Schedule summaries and weekday controls name a weekday in full. How: This lists Sunday through Saturday in the order getDay numbers them, so a weekday number indexes it directly.
-const DAY_IND_ARR = [ 0, 1, 2, 3, 4, 5, 6 ];                                                                                                      // What: Day Index Array. Why: A picker with no weekday selection runs on every weekday, and that fallback is one decision shared by every site that needs it. How: This lists every weekday number getDay gives, 0 for Sunday through 6 for Saturday, so a site that stores it copies it first.
+const DAY_IND_ARR = [ 0, 1, 2, 3, 4, 5, 6 ];                                                                                                      // What: Day Index Array. Why: A weekday selection that is empty or missing needs a default of every weekday, and that default belongs in one place. How: This lists every weekday number getDay gives, 0 for Sunday through 6 for Saturday, so a site that stores it copies it first.
 const DAY_MIL_NUM = 86400000;                                                                                                                     // What: Day Milliseconds Number. Why: Day counts and day-based horizons are worked out from millisecond timestamps. How: This is the 86,400,000 milliseconds in a 24-hour day, the length a difference of two local-midnight timestamps is divided by.
 const MON_ABB_ARR = [ 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec' ];                                       // What: Month Abbreviation Array. Why: Compact schedule summaries and month selects name a month by its short form. How: This lists Jan through Dec in the order getMonth numbers them, so a zero-based month indexes it directly.
 const MON_FUL_ARR = [ 'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December' ]; // What: Month Full Array. Why: Schedule summaries and month selects name a month in full. How: This lists January through December in the order getMonth numbers them, so a zero-based month indexes it directly.
@@ -124,7 +124,7 @@ const dimCouFun = ( yeaValNum : number, monOneNum : number ) : number => new Dat
  *
 */
 
-const ancDimFun = ( monOneNum : number ) : number => dimCouFun( 2024, monOneNum ); // What: Anchor Days-In-Month Function. Why: Every yearly anchor day select counts February as 29 days so any day of a yearly anchor fits, and that choice belongs in one place. How: This calls dimCouFun with the leap year 2024 and the given month.
+const ancDimFun = ( monOneNum : number ) : number => dimCouFun( 2024, monOneNum ); // What: Anchor Days-In-Month Function. Why: A yearly anchor day select counts February as 29 days so a Feb 29 anchor fits, and that choice belongs in one place. How: This calls dimCouFun with the leap year 2024 and the given month.
 
 // #endregion ancDimFun
 
@@ -249,8 +249,8 @@ const midDatFun = ( inpDatObj : Date ) : Date => new Date( inpDatObj.getFullYear
  *
  * @summary
  * Local midnight of the day a given number of days before today, as a fresh
- * Date, rolling over months and years. The sample data builders use it to
- * give each simulated row its own real date.
+ * Date, rolling over months and years. It gives a simulated row its own real
+ * date.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *

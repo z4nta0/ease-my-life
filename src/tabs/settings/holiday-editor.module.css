@@ -392,7 +392,7 @@
 
 /* #region holDelBut */
 
-.holDelBut { /* What: Holiday Delete Button. Why: A custom day off can be removed with a quiet icon button. How: This draws a small muted square button that turns red on hover, with a color fade. */
+.holDelBut { /* What: Holiday Delete Button. Why: A custom day off can be removed with a quiet icon button. How: This draws a small muted square button that turns red on hover, and eases its hover colors, press scale, and focus ring. */
 
 
 	align-items     : center;

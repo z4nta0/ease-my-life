@@ -647,7 +647,7 @@ function WelTouCom ( { actIdeStr, actStoObj, selTabFun, staAppObj } : WtcProTyp 
 
 					skiEndFun(); // What: Skip End Call. Why: Skipping from the modal must reach the tutorial checklist phase, the same as skipping from inside the tour. How: This seeds and hides the samples, then finishes the tour.
 
-					todTopFun( actIdeStr, selTabFun ); // What: Today Landing Call. Why: Skipping should always land back on a pristine, top-scrolled Today, same as the guided tour's own "Skip" and "Done" paths. How: This switches to Today if needed and scrolls both the app's own scroller and the window to 0.
+					todTopFun( actIdeStr, selTabFun ); // What: Today Landing Call. Why: Skipping should always land back on a pristine, top-scrolled Today, same as the guided tour's own "Skip" and "Done" paths. How: This hands the active tab ID and the tab switcher to todTopFun.
 
 
 				} }
