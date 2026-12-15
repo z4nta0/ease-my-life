@@ -85,7 +85,7 @@ type WccProTyp = { desIdeStr? : string, locDayNum? : number | null, locTipStr? :
  *
 */
 
-const WdyChiCom = ( { desIdeStr, locDayNum = null, locTipStr = '', onChange, sizValStr = 'md', value } : WccProTyp ) : React.JSX.Element => { // What: Weekday Chip Component. Why: See the design-rationale block above. How: This renders one chip per weekday, locked (InfTipCom) or toggleable (button) depending on locDayNum.
+const WdyChiCom = ( { desIdeStr, locDayNum = null, locTipStr = '', onChange, sizValStr = 'md', value } : WccProTyp ) : React.JSX.Element => { // What: Weekday Chip Component. Why: This renders the row of weekday toggle chips that pick which days something runs on. How: This renders one chip per weekday, locked (InfTipCom) or toggleable (button) depending on locDayNum.
 
 
 	const togDayFun = ( dayIndNum : number ) => { // What: Toggle Day Function. Why: Clicking an unlocked chip needs to add or remove that single day from the selection, while keeping at least one day selected. How: This flips dayIndNum's membership in value, re-sorts the result, and calls onChange unless doing so would leave the week empty.

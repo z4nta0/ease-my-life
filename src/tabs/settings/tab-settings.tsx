@@ -1017,7 +1017,7 @@ function TabSetCom ( { accSynObj, actStoObj, onNavHomFun, onNavTabFun, staAppObj
 	// #region Vanishing Button Focus
 
 	const notNamRef = React.useRef< HTMLSpanElement | null >( null ); // What: Notify Name Reference. Why: A granted or blocked permission removes the "Enable" button, so focus needs the row's own label to land on. How: This is attached to the notify-me row's name span.
-	const cliKeyRef = React.useRef< string | null >( null );          // What: Clicked Key Reference. Why: Only a button the person pressed should hand focus on when it goes, never one removed by the browser's own state changing. How: This holds 'ena', 'ins', or 'pro' from the press until its button goes, and DatConCom reads and clears it for the last two.
+	const cliKeyRef = React.useRef< string | null >( null );          // What: Clicked Key Reference. Why: Only a button the person pressed should hand focus on when it goes, never one removed by the browser's own state changing. How: This holds 'ena', 'ins', or 'pro' from the press until its button goes, and is also handed to DatConCom as cliKeyRef.
 
 
 	React.useEffect( () => { // What: Enable Focus Effect. Why: Once permission is granted or blocked the focused "Enable" button is gone and focus falls to the page. How: This moves focus to the notify-me row's label when the press was on "Enable" and focus has fallen.

@@ -349,7 +349,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 
 	// #region Editing A Picker Item
 
-	// This is reachable from Today's own "Edit" button too, not just the Data tab (DAT_HEL_ARR explains the same 7 items from EDI_HEL_OBJ in editor-items.tsx, which holds their shared identifiers, titles, bodies, and selectors, scoped through .entEdiDiv, that class is shared verbatim by both tabs since it's literally the same EntEdiCom component either way). // Two selectors differ, so a catalog adds its own where its tab differs: Today's own name field lives right on the card (.entNamInp, EntCarCom's own markup), not inside .entEdiDiv like Data's .rowNamInp does, and Data's footer selector also requires the "Delete" button through a :has().
+	// This is reachable from Today's own "Edit" button too, not just the Data tab. EDI_HEL_OBJ in editor-items.tsx holds the shared identifiers, titles, bodies, and selectors, scoped through entEdiDiv, so a catalog adds its own selector only where its tab differs: Today's own name field (entNamInp) sits on the card itself, outside entEdiDiv.
 	{ // What: Item Name Help Item. Why: This is the on-demand help tip for the Item Name element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge.
 
 
@@ -568,7 +568,7 @@ const TOD_HEL_ARR : HelIteTyp[] = [ // What: Today Help Array. Why: This is the 
 
 
 		ideStr    : 'regenerate',
-		padXcoNum : 4, // padXcoNum: 4, see editMode's own comment; same gap, same fix, symmetric.
+		padXcoNum : 4, // padXcoNum: 4 exists because genLisBut ("Regenerate") sits right next to fooEdiBut with only an 11px gap between them, and the default 8px pad on each side would overlap by 5px.
 		selStr    : ':is([data-element-name-hook~="genLisBut"], [data-element-name-hook~="genLisSpa"])',
 		titStr    : 'Regenerate',
 
