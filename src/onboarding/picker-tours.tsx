@@ -3,9 +3,6 @@
 
 // #region Imports
 
-import React from 'react'; // What: React. Why: This file's own PicTouCom component calls React.useState. How: This is used directly (React.useState) below, instead of importing individual named hooks.
-
-
 import { buiTs1Fun    } from './page-steps.tsx';                 // What: Build Tour-Step-1 Function. Why: Every picker tutorial opens on the Pickers nav-button step the page tours share. How: This is called in PicTouCom's steObjArr with the Pickers key and button label.
 import { emlTouObj    } from '../state/tour-bus.ts';             // What: Ease-My-Life Tour Object. Why: This publishes the running tour's prefill data for the real create-picker form and clears it again on every exit path. How: This is written to via .set() in the steps' run functions and the exit paths below, such as cloTouFun, and read via .get() in PicTouCom's Back handler.
 import { GuiTouCom    } from './tour-runner.tsx';                // What: Guided Tour Component. Why: This is the generic spotlight-tour engine that actually drives this picker mini-tour once its own intro modal is accepted. How: This is rendered while touPhaStr is 'tour', passed this file's own per-picker step array.
@@ -839,8 +836,8 @@ const buiNewFun = ( picIdeStr : string, staAppObj : StaAppTyp ) : TouSteTyp => (
  * Dynamic this same .ediRowDiv position is a Weight stepper instead);
  * PicTouCom only includes this step when the sample's own mode is one of the
  * ease modes (see its own isaEasBoo below). The whole body is per-picker
- * (picCopObj.sooEle), defaulting to the original Ease Up/"task item"/"week"
- * wording, and Ease Down samples (Relax) reuse a dedicated sooEle override
+ * (picCopObj.sooEle), defaulting to the generic Ease Up "task item" wording,
+ * and Ease Down samples (Relax) reuse a dedicated sooEle override
  * rather than the ease-up-flavored default, for the "Shortest" label and
  * ease-down's reversed stays-picked-until-discharged semantics. No new
  * one-way DOM transition happens between buiNamFun's own step and here (the

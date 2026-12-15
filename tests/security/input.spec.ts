@@ -34,12 +34,12 @@ import type { StaAppTyp } from '../../src/core/data-model.ts'; // What: State Ap
  *
  * @summary
  * Checks that what a person types is shown as text, never run or rendered as
- * HTML, in whichever engine the project runs. Each test sets a name the app
- * shows again, such as a reminder's, to an image tag whose error handler would
- * set a flag on the window, saves it, and checks that it reads back as text
- * with no image added to the page, no flag set, and no policy violation
- * reported. Each page loads from the production build under the headers the
- * built dist/_headers sends.
+ * HTML, in whichever engine the project runs. Each test types an image tag
+ * whose error handler would set a flag on the window into a field the app
+ * shows again, such as a reminder's name, saves it, and checks that it reads
+ * back as text with no image added to the page, no flag set, and no policy
+ * violation reported. Each page loads from the production build under the
+ * headers the built dist/_headers sends.
  *
  * Sections:
  *  - Constants
