@@ -266,7 +266,7 @@ function defTasFun ( tasInpObj : Partial< TasRcdTyp > = {} ) : TasRcdTyp {
 		repeat     : tasInpObj.repeat || 'once',                                                            // What: Repeat. Why: Every task needs one of the 5 recognized schedule kinds; a brand new draft defaults to the simplest one. How: This keeps tasInpObj's own repeat when given, otherwise falls back to 'once'.
 		skipUntil  : tasInpObj.skipUntil ?? null,                                                           // What: Skip Until. Why: Every task needs a defined (if empty) manual-skip marker for visTodFun/todVisFun to read. How: This keeps tasInpObj's own skipUntil when given, otherwise defaults to null.
 
-		...( tasInpObj.createdFromSample ? { createdFromSample : tasInpObj.createdFromSample } : {} ) // What: Created From Sample Spread. Why: Set only when a task is created by finishing a mini-tour, linking back to the sample template it was built from (see onboarding-checklist.ts). How: This spreads in a createdFromSample field only when tasInpObj actually carries one, adding nothing otherwise.
+		...( tasInpObj.createdFromSample ? { createdFromSample : tasInpObj.createdFromSample } : {} ) // What: Created From Sample Spread. Why: Set only when a task is created by finishing a mini-tour, linking back to the sample template it was built from (see onboarding/reminder-tours.tsx). How: This spreads in a createdFromSample field only when tasInpObj actually carries one, adding nothing otherwise.
 
 
 	};
@@ -483,10 +483,10 @@ function isaDueFun ( tasRcdObj : TasRcdTyp, cheDatObj : Date = new Date() ) : bo
  * dueTodFun = Due Today Function
  *
  * @summary
- * Every task/reminder due on cheDatObj, sorted (one-time first, then
- * newest-added). Hidden tasks (see the migrate.ts migStaFun()
- * comment on the hidden flag) are excluded here, so a caller never has to
- * filter them out separately.
+ * The non-hidden tasks/reminders due on cheDatObj, sorted (one-time first,
+ * then newest-added). Hidden tasks (see the migrate.ts migStaFun() comment on
+ * the hidden flag) are filtered out here, so a caller never has to filter
+ * them out separately.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -984,6 +984,7 @@ function defOptFun () : RemOptTyp {
  *                    holiday.
  *
  * @returns The exclusion causes that apply, 'weekends' before 'holidays'.
+ * @see {@link excCauArr}
  *
  * @example
  * ```ts

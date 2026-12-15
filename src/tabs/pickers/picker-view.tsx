@@ -18,7 +18,7 @@ import { InfTipCom    } from '../../ui/info-tip.tsx';        // What: Info Tip C
 import { isaTruFun    } from '../../utils/guard.ts';         // What: Is-A Truthy Function. Why: Entries without an item drop out of the Today ID set. How: This filters them so the set holds only real IDs.
 import { IteAddCom    } from './pool-row-parts.tsx';         // What: Item Add Component. Why: The slot below the pool renders through the shared component. How: This renders the open item editor, the new-item editor, or the "Add Item" button.
 import { IteCarCom    } from './item-card.tsx';              // What: Item Card Component. Why: The new-item draft's editor renders the shared item card, which holds the same weight/ease editor the Today tab uses. How: This is rendered inside shoNewFun, wired to the local draft-item actions.
-import { ModHinCom    } from '../../ui/mode-hint.tsx';       // What: Mode Hint Component. Why: A mode's hint reads the same wherever the mode is described. How: This is rendered with the site's own tag, class, and hook.
+import { ModHinCom    } from '../../ui/mode-hint.tsx';       // What: Mode Hint Component. Why: A mode's hint reads the same wherever the mode is described. How: This is rendered with this file's own tag, class, and hook.
 import { penFacFun    } from './pending-edit.ts';            // What: Pending Factory Function. Why: Opening an item's editor from any state works the same here as in the other Pickers file. How: This builds this file's own opePenFun and staEdiFun over its state.
 import { PIC_NAM_OBJ  } from '../../core/pickers.ts';        // What: Pickers Namespace Object. Why: This is the namespace of pure picking-engine functions this file drives each pick through. How: This is called for the pick engine's functions and read for its default values.
 import { PicForCom    } from './picker-form.tsx';            // What: Picker Form Component. Why: Editing a picker's details reuses the create form's Details step. How: This is rendered in place of the view while ediOpeBoo is on.
@@ -741,7 +741,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 	 *
 	*/
 
-	const runPicFun = () => { // What: Run Pick Function. Why: The "Pick One" button needs to execute a real, forced-new pick against the engine and stage its result for the cycle animation. How: This calls PIC_NAM_OBJ.picIteFun with forNewBoo and the current Today-excluded IDs, then either shows the empty state or starts the running cycle.
+	const runPicFun = () => { // What: Run Pick Function. Why: The "Pick One" button needs to execute a real, forced-new pick against the engine and stage its result for the cycle animation. How: This calls calPicFun for the forced-new pick, which shows the empty state itself when nothing is pickable, then stores the result and starts the running cycle.
 
 
 		if ( busPicBoo ) return; // What: Already Busy Guard. Why: A second pick must not start while one is already running. How: This bails out entirely while busPicBoo is true.

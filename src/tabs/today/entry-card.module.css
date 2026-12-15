@@ -769,7 +769,7 @@
 
 }
 
-.actIcoSvg { /* What: Action Icon SVG. Why: A press on the icon should land on its button, and measured in WebKit, a press the icon took let the button's pressed look drop partway through a hold. How: This lets pointer events pass through the icon to the button. */
+.actIcoSvg { /* What: Action Icon SVG. Why: A press on the icon should land on its button. How: This lets pointer events pass through the icon to the button. */
 
 
 	pointer-events : none;

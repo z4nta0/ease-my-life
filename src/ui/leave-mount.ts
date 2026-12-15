@@ -14,7 +14,7 @@ import React from 'react'; // What: React. Why: useLeaMouFun is built on React's
  *
  * @summary
  * The shared leave for a pop-up that mounts only while it has a value to show
- * (a banner, a bubble, a tip). useLeaMouFun keeps the last value mounted
+ * (a banner, say). useLeaMouFun keeps the last value mounted
  * after the real one clears, so the pop-up can play its own leave animation,
  * and unmounts it once that animation ends.
  *
@@ -30,7 +30,7 @@ import React from 'react'; // What: React. Why: useLeaMouFun is built on React's
 
 // #region Hooks
 
-type LeaMouTyp< T > = { cloBoo : boolean, onLeaEndFun : ( aniEveObj : React.AnimationEvent ) => void, valAny : T | null }; // What: Leave-Mount Type. Why: A pop-up needs the value to render, whether it is leaving, and the handler that ends the leave. How: This types what useLeaMouFun returns.
+type LeaMouTyp< T > = { cloBoo : boolean, onLeaEndFun : ( aniEveObj : React.AnimationEvent ) => void, valAny : T | null }; // What: Leave Mount Type. Why: A pop-up needs the value to render, whether it is leaving, and the handler that ends the leave. How: This types what useLeaMouFun returns.
 
 // #region useLeaMouFun
 
@@ -82,6 +82,32 @@ function useLeaMouFun< T > ( curValAny : T | null ) : LeaMouTyp< T > {
 	const isaLeaBoo = curNulBoo && lasValRef.current !== null && !finLeaBoo; // What: Is-A Leaving Boolean. Why: The pop-up leaves while its value is cleared, a last value exists, and the leave has not ended. How: This combines those three checks.
 
 
+
+	// #region onLeaEndFun
+
+	/**
+	 * onLeaEndFun = On Leave End Function
+	 *
+	 * @summary
+	 * The animation-end handler a pop-up's element takes as its
+	 * onAnimationEnd. While the pop-up is leaving, an end event fired on the
+	 * pop-up itself marks the leave finished, so the pop-up unmounts. An end
+	 * event from a child, or one outside a leave, changes nothing.
+	 *
+	 * @author z4nta0 <https://github.com/z4nta0>
+	 *
+	 * @param aniEveObj - Animation Event Object: The animation end event the
+	 *                    pop-up's element received.
+	 *
+	 * @returns This function does not return anything.
+	 *
+	 * @example
+	 * ```ts
+	 * onLeaEndFun(aniEveObj) // => void
+	 * ```
+	 *
+	*/
+
 	const onLeaEndFun = ( aniEveObj : React.AnimationEvent ) => { // What: On Leave End Function. Why: The pop-up can only unmount once its own leave animation has finished. How: This marks the leave finished when the animation ending is the pop-up's own, while it is leaving.
 
 
@@ -89,6 +115,8 @@ function useLeaMouFun< T > ( curValAny : T | null ) : LeaMouTyp< T > {
 
 
 	};
+
+	// #endregion onLeaEndFun
 
 
 
