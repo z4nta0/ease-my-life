@@ -184,7 +184,7 @@ const sedPicFun = ( staAppObj : StaAppTyp, actStoObj : ActStoTyp ) : void => { /
  *
  * @summary
  * Discards the reminder copies sedTasFun makes, so they never linger in the
- * user's real reminder list. Harmless no-op for any copy that was never
+ * user's real reminder list. It does nothing for any copy that was never
  * actually seeded.
  *
  * @author z4nta0 <https://github.com/z4nta0>
@@ -259,7 +259,7 @@ const sedTasFun = ( staAppObj : StaAppTyp, actStoObj : ActStoTyp ) : void => { /
 			name   : samTasObj.name,   // What: Name Field. Why: The disposable copy should display with the real sample's own name. How: This copies samTasObj's own name verbatim.
 			repeat : samTasObj.repeat, // What: Repeat Field. Why: The disposable copy must use the same repeat schedule as the real sample. How: This copies samTasObj's own repeat verbatim.
 
-			...weeDayFun( samTasObj.repeat ) // What: Days Of Week Spread. Why: Mirrors the real Welcome Tour's own seeding (see onboarding/welcome-tour.tsx's Generate step): the recurring sample's own daysOfWeek should read as "due today", not the base template's hardcoded Monday. How: This spreads today's own weekday in only when this sample recurs weekly.
+			...weeDayFun( samTasObj.repeat ) // What: Days Of Week Spread. Why: This mirrors the real Welcome Tour's own seeding (see onboarding/welcome-tour.tsx's Generate step): the recurring sample's own daysOfWeek should read as "due today", not the base template's hardcoded Monday. How: This spreads today's own weekday in only when this sample recurs weekly.
 
 
 		});
