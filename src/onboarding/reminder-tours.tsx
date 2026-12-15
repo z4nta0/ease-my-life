@@ -464,10 +464,10 @@ type RtcProTyp = { actStoObj : ActStoTyp, onCloForFun : () => void, onCloTouFun 
  * @summary
  * Renders whichever piece of one varKeyStr's own reminder mini-tour is
  * currently relevant: the intro modal, or the running GuiTouCom. Both variants
- * ('once' and 'recurring') share the exact same 2 opening steps (buiAddFun,
- * NAM_STE_OBJ) and the exact same closing step (buiSubFun); only the recurring
- * varKeyStr adds 2 extra steps in between (REP_STE_OBJ, buiFreFun) for its own
- * Repeat schedule.
+ * ('once' and 'recurring') share the same 2 opening steps (buiAddFun,
+ * NAM_STE_OBJ) and the same closing step (buiSubFun), each built for its own
+ * varKeyStr; only the recurring varKeyStr adds 2 extra steps in between
+ * (REP_STE_OBJ, buiFreFun) for its own Repeat schedule.
  *
  * Every step stays on Today, so actIdeStr and selTabFun are hardcoded and
  * stubbed below rather than threaded all the way up; a step on another tab
@@ -516,8 +516,7 @@ function RemTouCom ( { actStoObj, onCloForFun, onCloTouFun, staAppObj, varKeyStr
 	 * recording how in the sample's own checklist entry. It clears the prefill
 	 * this tour published on the shared bus, updates this varKeyStr's own
 	 * launcher card status, then calls onCloTouFun so tab-today.tsx unmounts
-	 * the tour. It never touches the sample task itself, only the new draft
-	 * built from it.
+	 * the tour. It never touches the sample task itself.
 	 *
 	 * @author z4nta0 <https://github.com/z4nta0>
 	 *

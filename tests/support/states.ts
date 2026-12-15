@@ -442,7 +442,7 @@ const EXT_STA_ARR : StaRcdTyp[] = [ // What: Extra State Array. Why: An editor o
 
 	},
 
-	{ // What: Day Log Desktop State. Why: The Day Log holds its own chips and rows. How: This opens Today at 1,280px and opens the first two groups' logs.
+	{ // What: Day Log Desktop State. Why: The Day Log holds its own chips and rows. How: This opens Today at 1,280px and sends the first two log chips a click each, which leaves the second group's log open, since only one Day Log opens at a time.
 
 
 		fixBoo : true,
@@ -451,7 +451,7 @@ const EXT_STA_ARR : StaRcdTyp[] = [ // What: Extra State Array. Why: An editor o
 		tabStr : 'today',
 		widNum : 1280,
 
-		actFun : async ( curPagObj ) => { // What: Day Log Action Function. Why: At the reflow check's 320px the group header's progress dashes overlap the chip, so a pointer click would land on them, and the first group's log holds reminder rows while the second's holds item rows. How: This sends the first two chips their click events directly, which opens both logs at any width.
+		actFun : async ( curPagObj ) => { // What: Day Log Action Function. Why: At the reflow check's 320px the group header's progress dashes overlap the chip, so a pointer click would land on them, and the first group's log holds reminder rows while the second's, the one left open, holds item rows. How: This sends the first two chips their click events directly, which works at any width and leaves the second group's log open, since the second click replaces the first.
 
 
 			await curPagObj.locator( '[data-element-name-hook~="logChiBut"]' ).first().dispatchEvent( 'click' );   // What: First Chip Click Call. Why: The first group's log holds the reminder rows. How: This sends its chip a click event.
@@ -1006,13 +1006,10 @@ async function opeTouFun ( curPagObj : Page ) : Promise< void > {
  *
  * @summary
  * The states the specs add beyond the shared ones, each a look a visitor
- * reaches through a control and can stay on: a pop-up open (an info tip
- * opened from the keyboard), a form or editor open (the support form, the
- * Reminders quick-add form, the picker form at each step), a layer over the
- * page (a guided tour step), or a widget opened beside the controls (a
- * conditional rail). The pop-up rows name their open pop-up, which the
- * keyboard walk expects to close once focus moves past it. Every row shares
- * the {@link StaRcdTyp} shape the shared states use.
+ * reaches through a control and can stay on, such as an info tip's bubble
+ * left open. The pop-up rows name their open pop-up, which the keyboard walk
+ * expects to close once focus moves past it. Every row shares the
+ * {@link StaRcdTyp} shape the shared states use.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *

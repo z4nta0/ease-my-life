@@ -106,7 +106,7 @@ const penFacFun = ( { cloNewFun, curEdiStr, hasNewBoo, opeEdiFun, penEdiRef, set
 		const tarIdeStr = penEdiRef.current; // What: Target Identifier String. Why: The pending editor request must be read before it's cleared. How: This copies penEdiRef.current.
 
 
-		if ( !tarIdeStr ) return; // What: No Pending Guard. Why: Most closes have no editor waiting. How: This bails out when penEdiRef held nothing.
+		if ( !tarIdeStr ) return; // What: No Pending Guard. Why: A close with no editor waiting has nothing to open. How: This bails out when penEdiRef held nothing.
 
 
 

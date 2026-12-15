@@ -170,8 +170,9 @@ type HmcProTyp = { actDayNum : number, actYeaNum : number | null, datYeaArr : nu
  *                            activity, zero meaning the empty message shows.
  * @param props.actYeaNum   - Active Year Number: The calendar year the grid
  *                            shows, or null when the whole range is one grid.
- * @param props.datYeaArr   - Data Year Array: Every calendar year with
- *                            activity, in order, for the year pager.
+ * @param props.datYeaArr   - Data Year Array: The calendar years the pager
+ *                            steps through, in order, from the earliest
+ *                            logged day through the current one.
  * @param props.heaDayArr   - Heat Day Array: One entry per day in the shown
  *                            window, with its date, done and total counts,
  *                            and items.
