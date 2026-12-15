@@ -278,7 +278,7 @@ test( 'a created Data tab picker is announced and focus moves to its card', asyn
 
 
 
-test( 'an added holiday is announced and focus stays in the name field', async ( { page : curPagObj } ) => { // What: Holiday Added Test. Why: Adding a holiday disables the focused "Add" button, so the result has to be announced and focus has to move on. How: This adds a holiday on the Settings tab and checks the shared region and the focus.
+test( 'an added holiday is announced and focus moves to the name field', async ( { page : curPagObj } ) => { // What: Holiday Added Test. Why: Adding a holiday disables the focused "Add" button, so the result has to be announced and focus has to move on. How: This adds a holiday on the Settings tab and checks the shared region and the focus.
 
 
 	await opeTabFun( curPagObj, 'settings' ); // What: Settings Tab Open Call. Why: The holiday form lives there. How: This loads the backup, opens the app, and switches to the Settings tab.

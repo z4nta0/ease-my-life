@@ -68,7 +68,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 
 	},
 
-	{ // What: Group Filter Help Item. Why: This is the on-demand help tip for the Group Filter element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // The Conditionals and Type filter rows render the same filPilBut pills inside their own conFilDiv/typFilDiv hooks (see their conditionalsFilter/typeFilter entries), so unscoped, this selector matched both rows' pills too, unioning the highlight all the way down through them.
+	{ // What: Group Filter Help Item. Why: This is the on-demand help tip for the Group Filter element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // The shared groupFilter selector is scoped to the Group row's own groFilDiv, since the Conditionals and Type filter rows render the same filPilBut pills inside their own hooks.
 
 
 		...SHA_HEL_OBJ.groupFilter, // What: Group Filter Spread. Why: This item's title and body are the same in every catalog that explains it. How: This spreads in the shared title, body, and selector, and the identifier below is this catalog's own.
