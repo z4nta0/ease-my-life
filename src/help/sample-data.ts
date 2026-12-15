@@ -240,7 +240,7 @@ const cleTasFun = ( actStoObj : ActStoTyp ) : void => { // What: Clear Tasks Fun
 
 
 
-const helIdeFun = ( rawIdeStr : string ) => `hlp_${ rawIdeStr }`; // What: Help Identifier Function. Why: Every help-mode copy needs its own ID, kept in a namespace that can never collide with a real onboarding or user picker. How: This prefixes the given rawIdeStr with the literal 'hlp_' string.
+const helIdeFun = ( rawIdeStr : string ) => `hlp_${ rawIdeStr }`; // What: Help Identifier Function. Why: Every help-mode copy needs its own ID, kept in a hlp_ namespace apart from onboarding and user pickers. How: This prefixes the given rawIdeStr with the literal 'hlp_' string.
 
 
 

@@ -98,7 +98,7 @@ const meaLayFun = async ( curPagObj : Page ) : Promise< string[] > => curPagObj.
 	// #region Check Setup
 
 	const vieWidNum = document.documentElement.clientWidth;                                                      // What: Viewport Width Number. Why: Overflow is measured against the screen's width. How: This reads it.
-	const conSelStr = 'a[href], button, input, select, textarea, [role="button"], [role="radio"], [role="tab"]'; // What: Control Selector String. Why: Overlap matters between things people tap. How: This selects every control.
+	const conSelStr = 'a[href], button, input, select, textarea, [role="button"], [role="radio"], [role="tab"]'; // What: Control Selector String. Why: Overlap matters between things people tap. How: This selects the links, form fields, buttons, and elements with a button, radio, or tab role.
 
 	const issMesArr : string[] = []; // What: Issue Message Array. Why: Every problem is reported. How: This collects them.
 

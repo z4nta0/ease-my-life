@@ -16,8 +16,8 @@ import React from 'react'; // What: React. Why: useFocHanFun is built on React's
  * Keeps keyboard focus on the page when a control closes its own footer, row,
  * or inline editor. The control asks for focus on the control that takes its
  * place, or on the one that opened what it closed, and the hook gives it
- * there as soon as that control is mounted, so focus never falls to the page
- * when the focused control unmounts.
+ * there as soon as that control is mounted, so focus has a place to land when
+ * the focused control unmounts.
  *
  * Sections:
  *  - Types
@@ -124,7 +124,7 @@ const neaUsaFun = ( oriCurEle : HTMLElement ) : HTMLElement | null => { // What:
 	const usaEleArr = [ ...document.querySelectorAll< HTMLElement >( 'a[href], button, input, select, textarea, [tabindex]' ) ].filter( ( curUsaEle ) => { // What: Usable Element Array. Why: Only a control that can take focus now is a landing place. How: This keeps the controls that are enabled, drawn, outside an inert part, and not removed from the Tab order, plus oriCurEle itself as the place to count from.
 
 
-		if ( curUsaEle === oriCurEle ) return true; // What: Origin Guard. Why: oriCurEle is still disabled in the page, but it marks where to count from. How: This keeps it in the list.
+		if ( curUsaEle === oriCurEle ) return true; // What: Origin Guard. Why: oriCurEle may itself fail the checks below, but it marks where to count from. How: This keeps it in the list.
 
 
 
@@ -344,7 +344,7 @@ function useTrgMapFun () : TrgMapTyp {
 
 // #region Exports
 
-export { firTarFun, neaUsaFun, undTarFun, useFocHanFun, useTrgMapFun, type FocTarTyp, type TrgMapTyp }; // What: Named Exports. Why: Closing controls across the app share this handoff, and a component passing its request function or trigger map down types them. How: This exports the functions and the FocTarTyp and TrgMapTyp types by name.
+export { firTarFun, neaUsaFun, undTarFun, useFocHanFun, useTrgMapFun, type FocTarTyp, type TrgMapTyp }; // What: Named Exports. Why: These helpers, hooks, and types are this file's public bindings. How: This exports the functions and the FocTarTyp and TrgMapTyp types by name.
 
 // #endregion Exports
 

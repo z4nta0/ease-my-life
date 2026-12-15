@@ -61,7 +61,7 @@ import type { SetStateAction } from 'react'; // What: Set State Action Type. Why
  *
 */
 
-const cloOpeFun = ( rowIdeStr : string, setOpeFun : Dispatch< SetStateAction< string | null > > ) => setOpeFun( ( curOpeStr ) => curOpeStr === rowIdeStr ? null : curOpeStr ); // What: Close Open Function. Why: Every list closes a row the same way, guarded against a different row having opened since. How: This sets the open ID to null only when it still equals rowIdeStr.
+const cloOpeFun = ( rowIdeStr : string, setOpeFun : Dispatch< SetStateAction< string | null > > ) => setOpeFun( ( curOpeStr ) => curOpeStr === rowIdeStr ? null : curOpeStr ); // What: Close Open Function. Why: A close arriving after another row opened must leave that row open. How: This sets the open ID to null only when it still equals rowIdeStr.
 
 // #endregion cloOpeFun
 
@@ -180,7 +180,7 @@ function finRowFun ( finWorFun : () => void ) : void {
 
 // #region Exports
 
-export { canRowFun, cloOpeFun, finRowFun }; // What: Named Exports. Why: The Data tab's lists import these steps by name. How: This exports all three by name.
+export { canRowFun, cloOpeFun, finRowFun }; // What: Named Exports. Why: These three row-close steps are this file's public bindings. How: This exports all three by name.
 
 // #endregion Exports
 

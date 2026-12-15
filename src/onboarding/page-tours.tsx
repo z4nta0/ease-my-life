@@ -14,7 +14,7 @@ import { forNamFun    } from './page-steps.tsx';                 // What: Force 
 import { GuiTouCom    } from './tour-runner.tsx';                // What: Guided Tour Component. Why: This is the generic spotlight-tour engine that actually drives each page mini-tour once its own intro modal is accepted. How: This is rendered while touPhaStr is 'tour', passed this file's own per-page step array.
 import { hidHisFun    } from '../state/sample-history.ts';       // What: Hide History Function. Why: The real sample pickers borrowed by the Stats tour must go back to hidden the moment that tour ends. How: This is called when the Stats tour closes.
 import { IcoSvgCom    } from '../ui/icon.tsx';                   // What: Icon SVG Component. Why: The intro modal needs a recognizable glyph matching the current page. How: This is rendered inside the intro modal's icon prop below.
-import { IntModCom    } from './intro-modal.tsx';                // What: Intro Modal Component. Why: Each page mini-tour opens on this generic intro modal before any spotlight step ever shows. How: This is rendered while touPhaStr is 'intro', passed this page's own icon/title/paragraphs/pills.
+import { IntModCom    } from './intro-modal.tsx';                // What: Intro Modal Component. Why: Each page mini-tour opens on this generic intro modal, unless a reload resumes it mid-tour. How: This is rendered while touPhaStr is 'intro', passed this page's own icon/title/paragraphs/pills.
 import { NAV_TAR_OBJ  } from './targets.tsx';                    // What: Nav Target Object. Why: A page's own intro modal falls back to this shared nav-button catalog's copy. How: This is looked up by a page key inside PagTouCom.
 import { neeCopFun    } from './page-samples.ts';                // What: Needs Copies Function. Why: Only the Pickers and Data tours work on disposable copies. How: This is called with the page ID to decide whether to seed or clear them.
 import { ONB_EPT_ARR  } from '../state/onboarding-checklist.ts'; // What: Onboarding Explore-Page-Tours Array. Why: PagTouCom below needs this page tour's own ID/page/label manifest entry. How: This is searched by pagIdeStr inside PagTouCom below.
@@ -284,7 +284,7 @@ function PagTouCom ( { actIdeStr, actStoObj, onCloTouFun, pagIdeStr, selTabFun, 
 
 
 
-	if ( touPhaStr === 'intro' ) { // What: Intro Phase Check. Why: The intro modal must show before any spotlight step ever does. How: This returns IntModCom below whenever touPhaStr is 'intro'.
+	if ( touPhaStr === 'intro' ) { // What: Intro Phase Check. Why: A page tour opens on the intro modal before any spotlight step, unless a reload resumed it mid-tour. How: This returns IntModCom below whenever touPhaStr is 'intro'.
 
 
 		const intIcoEle = ( // What: Intro Icon Element. Why: The intro modal's own icon matches this page's own nav icon. How: This renders touRcdObj.pagStr's own icon at the p05 rhythm step, passed as IntModCom's own icoTopEle prop below.
@@ -311,7 +311,7 @@ function PagTouCom ( { actIdeStr, actStoObj, onCloTouFun, pagIdeStr, selTabFun, 
 
 				onBegTouFun={ () => setTouPhaStr( 'tour' ) } // What: On Begin Tour Function. Why: Accepting the intro modal must start the spotlight tour. How: This sets touPhaStr to 'tour'.
 				onSkiTouFun={ () => cloTouFun( 'cancelled' ) } // What: On Skip Tour Function. Why: Skipping from the intro modal must mark the card cancelled without touching the underlying page. How: This calls cloTouFun with 'cancelled'.
-			/> // What: Intro Modal Component. Why: This is this page's own opening screen, shown before any spotlight step ever does. How: This is passed this page's own icon/title/paragraphs/pills and the onBegTouFun/onSkiTouFun handlers above.
+			/> // What: Intro Modal Component. Why: This is the page's own opening screen, shown before the spotlight steps on a fresh start. How: This is passed this page's own icon/title/paragraphs/pills and the onBegTouFun/onSkiTouFun handlers above.
 
 
 		);

@@ -7,7 +7,7 @@
  * @summary
  * Adds the notification click behavior to the generated service worker, which
  * loads this file through Workbox's importScripts (see vite.config.ts).
- * Everything else in the worker is Workbox's precache handling. A notification
+ * The rest of the generated worker is Workbox's own. A notification
  * shown with registration.showNotification() belongs to the service worker,
  * not the page, so its click can only be handled here. Everything is scoped
  * inside the listener, since an imported script shares the worker's global
