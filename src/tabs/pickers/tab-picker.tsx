@@ -348,7 +348,7 @@ function TabPicCom ( { actStoObj, aniStyStr, onNavHomFun, onNavTabFun, staAppObj
 
 
 		const groMatBoo = groFilStr === 'all' || picCurObj.group === groFilStr; // What: Group Match Boolean. Why: The Group filter narrows by group. How: This passes every picker while it's 'all', otherwise only a matching group.
-		const notHidBoo = !picCurObj.hidden;                                    // What: Not Hidden Boolean. Why: A hidden picker (a draft or a help sample) never lists here. How: This negates picCurObj.hidden.
+		const notHidBoo = !picCurObj.hidden;                                    // What: Not Hidden Boolean. Why: A hidden picker (a saved sample kept out of sight until a tour shows it) never lists here. How: This negates picCurObj.hidden.
 		const typMatBoo = typFilStr === 'all' || picCurObj.mode === typFilStr;  // What: Type Match Boolean. Why: The Type filter narrows by mode. How: This passes every picker while it's 'all', otherwise only a matching mode.
 
 		const incPicBoo = notHidBoo && groMatBoo && typMatBoo; // What: Include Picker Boolean. Why: A picker lists only when every filter passes it. How: This ANDs the 3 checks above.

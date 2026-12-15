@@ -1442,7 +1442,7 @@ const PIC_NAM_OBJ = { // What: Pickers Namespace Object. Why: This is the one na
 
 
 
-export { norConFun, norGroFun, norPicFun, PIC_NAM_OBJ, type PicResTyp, type PicUpdTyp }; // What: Named Exports. Why: The three name normalizers and the two pick types are exported individually beside PIC_NAM_OBJ, which carries the engine's shared functions and constants, and every other helper stays private to this file. How: This exports those four bindings, plus the pick result and update types, by name in one statement at the very end of the file.
+export { norConFun, norGroFun, norPicFun, PIC_NAM_OBJ, type PicResTyp, type PicUpdTyp }; // What: Named Exports. Why: The three name normalizers and the two pick types are exported individually beside PIC_NAM_OBJ, which carries the engine's shared functions and constants; the remaining helpers stay private to this file. How: This exports those four bindings, plus the pick result and update types, by name in one statement at the very end of the file.
 
 // #endregion Exports
 

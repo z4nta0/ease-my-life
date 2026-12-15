@@ -146,7 +146,8 @@ type SynResTyp = { merStaObj : StaAppTyp | null, pusNeeBoo : boolean, synMetObj 
  *
  * @example
  * ```ts
- * synRunFun(...) // => { merStaObj, pusNeeBoo, synMetObj, synStaStr }
+ * await synRunFun(synBacObj, locStaObj, locSavNum, synMetObj, todDayStr)
+ * // => { merStaObj, pusNeeBoo, synMetObj, synStaStr }
  * ```
  *
 */
