@@ -920,7 +920,7 @@ type ShcProTyp = { iteFlaObj : IteFlaTyp | undefined }; // What: Status-Chip-Com
 function StaChiCom ( { iteFlaObj } : ShcProTyp ) : React.JSX.Element {
 
 
-	if ( !iteFlaObj || !iteFlaObj.anyBoo ) { // What: No Rows Guard. Why: An item with no pick-log rows today has nothing to show but a placeholder. How: This returns the em-dash placeholder span below (a display glyph, not prose) before building any chips below.
+	if ( !iteFlaObj || !iteFlaObj.anyBoo ) { // What: No Rows Guard. Why: An item with no pick-log rows today has nothing to show but a placeholder. How: This returns the em-dash placeholder span below (a display glyph, not prose) before building any chips.
 
 
 		return (

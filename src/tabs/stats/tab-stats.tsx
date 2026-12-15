@@ -1199,7 +1199,7 @@ function RanCarCom ( { 'data-element-name-hook' : hooNamStr, empMesStr, kicTexSt
 			{ ranIteArr.length ? ( // What: Ranking List Visibility Check. Why: An empty ranking needs its own message instead of a bare empty list. How: This renders the real list only while ranIteArr has at least one entry, the empty state otherwise.
 
 
-				<ul className={` ${ cssModObj.ranLisUno }   ${ rarRanBoo ? cssModObj.ranLisUnoRare : '' } `}>{ /* What: Rank List Unordered Element. Why: This is the actual ranked list. How: This maps ranIteArr to one list item per item, taking the --rare modifier for the least-picked list. */ }
+				<ul className={` ${ cssModObj.ranLisUno }   ${ rarRanBoo ? cssModObj.ranLisUnoRare : '' } `}>{ /* What: Rank List Unordered Element. Why: This is the actual ranked list. How: This maps ranIteArr to one list item per item, taking the ranLisUnoRare class for the least-picked list. */ }
 
 
 					{ ranIteArr.map( ( iteCurObj, iteIndNum ) => ( // What: Ranking Row Render. Why: Every ranked item needs its own row showing its name and count. How: This maps ranIteArr to one list item per entry, keyed by its own iteIndNum.
@@ -1309,7 +1309,7 @@ function RanHeaCom ( { kicTexStr, onTogSorFun, ranDirStr, sorLabStr } : RhcProTy
 
 					icoNamStr={ ranDirStr === 'desc' ? 'ardEle' : 'aruEle' } // What: Icon Name String. Why: The arrow points the current sort direction. How: This picks the down arrow while ranDirStr is 'desc' and the up arrow otherwise.
 					sizSteStr='bas' // Vertical Rhythm Base ~= 14.572px
-				/>{ /* What: Icon SVG Component. Why: The sort button needs a small directional glyph matching its own current direction. How: This renders the arrow_down/arrow_up icon based on ranDirStr. */ }
+				/>{ /* What: Icon SVG Component. Why: The sort button needs a small directional glyph matching its own current direction. How: This renders the down or up arrow icon, chosen through ranDirStr. */ }
 
 
 			</button>
@@ -3161,7 +3161,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 							allCouNum={ visCouFun( picLisArr ) } // What: All Count Number. Why: The "All" pill needs its own total picker count. How: This counts every non-hidden picker regardless of mode through visCouFun.
 							allSelBoo={ typFilStr === 'all' }
-							entIteArr={ [ // What: Entry Item Array. Why: The Type row's own pills combine every real mode with the Conditionals/Reminders sentinels. How: This spreads all three sources into one array, sorted below. // Conditionals/Reminders sort in alphabetically alongside the real modes, rather than being pinned, so they're easy to find now that both this rail and the Show rail below sort that way. typFilStr doubles as their own scope value ('conditionals' / 'reminders', not a real picker mode) so the Show row below can narrow to just that one card instead of the full "All" list, visPicArr's own mode match naturally excludes every real picker under either value, same as any other empty mode.
+							entIteArr={ [ // What: Entry Item Array. Why: The Type row's own pills combine every real mode with the Conditionals/Reminders sentinels. How: This spreads all three sources into one array, sorted below. // Conditionals/Reminders sort in alphabetically alongside the real modes, rather than being pinned, so they're easy to find now that both this rail and the Show rail below sort that way. typFilStr doubles as their own scope value ('conditionals' / 'reminders', not a real picker mode) so the Show row below can narrow to just that one card instead of the full "All" list, and visPicArr's own mode match naturally excludes every real picker under either value, same as any other empty mode.
 
 
 								...modEntFun( exiModArr, typFilStr, picLisArr, setTypFilStr ), // What: Mode Entry Mapping. Why: Every real mode in use needs its own pill entry with a matching count/click handler before the combined list is sorted. How: This spreads the entries modEntFun builds from exiModArr.
@@ -3486,7 +3486,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 												const sooDayNum = PIC_NAM_OBJ.driDayFun( conRowObj.maxNum ); // What: Soonest Day Number. Why: The fastest a full drift cycle can complete is governed by the larger (max) drift value. How: This divides the fixed threshold by easeMax, floored at 1 day.
 												const latDayNum = PIC_NAM_OBJ.driDayFun( conRowObj.minNum ); // What: Latest Day Number. Why: The slowest a full drift cycle can complete is governed by the smaller (min) drift value. How: This divides the fixed threshold by easeMin, floored at 1 day.
 
-												const conTarStr = conRowObj.delBoo // What: Conditional Target String. Why: Every non-deleted conditional's own configured target is worth surfacing alongside its measured rate. How: This branches on the conditional's own mode to phrase either a percentage or a day-band string. // Mode-intrinsic "target" (what you configured), shown as a suffix under the name like the Pickers breakdown does. Probability modes show a trigger %; ease modes show an interval band.
+												const conTarStr = conRowObj.delBoo // What: Conditional Target String. Why: Every non-deleted conditional's own configured target is worth surfacing alongside its measured rate. How: This branches on the conditional's own mode to phrase either a percentage or a day-band string. // Mode-intrinsic "target" (what you configured), shown as a suffix under the name like the Pick breakdown does. Probability modes show a trigger %; ease modes show an interval band.
 													? null                                     // What: Deleted Branch. Why: A deleted conditional has no configured target left. How: This returns null so no suffix renders.
 													: conRowObj.modStr === 'random'            // What: Random Check. Why: A random conditional's own odds are fixed at 50%. How: This tests for the random mode next.
 													? 'set 50%'                                // What: Random Branch. Why: Random odds are fixed. How: This returns the fixed 50% label.
@@ -4044,7 +4044,7 @@ function TabStaCom ( { actStoObj, onNavHomFun, onNavTabFun, staAppObj } : TtcPro
 
 
 
-					{ !isaRemBoo && !isaConBoo && ( // What: Source Split Visibility Check. Why: The pick-source breakdown only makes sense while a pick-shaped scope (All or a single picker) is active. How: This renders it only while neither the Reminders nor Conditionals sentinel is active. // Source split (picks), shown on the All view and in a single-picker scope.
+					{ !isaRemBoo && !isaConBoo && ( // What: Source Split Visibility Check. Why: The pick-source breakdown only makes sense while a pick-shaped scope (All or a single picker) is active. How: This renders it only while neither the Reminders nor Conditionals sentinel is active.
 
 
 						<BreBarCom

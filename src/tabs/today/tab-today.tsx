@@ -2605,7 +2605,7 @@ function TabTodCom ( { actStoObj, onNavHomFun, onNavTabFun, onStaFeaFun, onStaPa
 
 	const genBusRef = React.useRef( false );                                      // What: Generate Busy Reference. Why: genLisFun's own re-entrancy guard needs a value that updates synchronously, unlike React state. How: This is set true at genLisFun's own start and false at its own end.
 	const genMapRef = React.useRef< Record< string, GenSloTyp > | null >( null ); // What: Generate Map Reference. Why: The departing-entry computation inside genLisFun needs to read the live generate map synchronously, without waiting for a state update to land. How: This mirrors genMapObj, written by genLisFun alongside every setGenMapObj call.
-	const genTotNum = 3200;                                                       // What: Generate Total Number. Why: The whole reel-cascade animation shares this one fixed total duration; per-step pace flexes with how many slots are in the list (8 slots -> 400ms each; fewer slots -> slower and savorable, more -> quicker), so the reel steps always add up to this exact total. How: This is divided by ordSloArr.length inside genLisFun below.
+	const genTotNum = 3200;                                                       // What: Generate Total Number. Why: The whole reel-cascade animation shares this one fixed total duration; per-step pace flexes with how many slots are in the list (8 slots -> 400ms each; fewer slots -> slower, more -> quicker), so the reel steps always add up to this exact total. How: This is divided by ordSloArr.length inside genLisFun below.
 
 
 

@@ -1721,10 +1721,10 @@ function PicConCom ( { actStoObj, allGroArr, conIteArr = [], hasNewBoo, incDaiBo
 						key='foot-new' // What: New Footer Key. Why: Each footer state should replay the footer swap fade when it appears. How: A new key remounts the row when the footer changes state.
 
 						className={` ${ cssModObj.fooRowDiv }   ${ cssModObj.fooRowDivNew } `}
-					>{ /* What: Footer Row Div Element. Why: The new-draft footer's own "Cancel"/"Save" buttons need their own row, which the New modifier class styles. How: This wraps the fooRigDiv div below. */ }
+					>{ /* What: Footer Row Div Element. Why: The new-draft footer's own "Cancel" button and its primary one ("Add Items" or "Save") need their own row, which the New modifier class styles. How: This wraps the fooRigDiv div below. */ }
 
 
-						<div className={ cssModObj.fooRigDiv }>{ /* What: Footer Right Div Element. Why: The "Cancel" and "Save" buttons anchor to the footer's own right edge. How: This wraps the ButBasCom and InfTipCom-wrapped ButBasCom below. */ }
+						<div className={ cssModObj.fooRigDiv }>{ /* What: Footer Right Div Element. Why: The "Cancel" button and the primary one ("Add Items" or "Save") anchor to the footer's own right edge. How: This wraps the ButBasCom and InfTipCom-wrapped ButBasCom below. */ }
 
 
 							<ButBasCom
