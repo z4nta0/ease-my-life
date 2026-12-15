@@ -203,8 +203,8 @@ type InsStaTyp = 'installed' | 'ios' | 'mac' | 'pending' | 'ready' | 'standalone
  *
  * @summary
  * One value for the UI to switch on, so the "can't install here" case
- * is feature-detected rather than sniffed for Firefox by name, the
- * same answer then covers any browser that doesn't implement the
+ * is feature-detected rather than sniffed for Firefox by name;
+ * the same answer then covers any browser that doesn't implement the
  * install prompt. The possible values:
  *
  *   'standalone'  already running as an installed app

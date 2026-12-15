@@ -19,7 +19,7 @@ import type { ConRcdTyp } from './data-model.ts'; // What: Conditional Record Ty
  * This is a single-slot per-day gate: a conditional resolves to
  * triggered (true) or not each day, and while triggered, every picker
  * that depends on it (via its own conditionalId field) skips for the
- * day entirely. This is suppress-only, there is no "run only when
+ * day entirely. This is suppress-only: there is no "run only when
  * true" direction. The picker that would otherwise run instead
  * surfaces a single day-off card (its own custom cardText), whose
  * completion drives the conditional's own reset or discharge.

@@ -40,7 +40,7 @@ import type { TasRcdTyp } from './data-model.ts'; // What: Task Record Type. Why
  * their next scheduled day; a one-time reminder is done for good (and
  * gets purged the next day).
  *
- * Schedule kinds (repeat): 'once' has no schedule at all, it's due every
+ * Schedule kinds (repeat): 'once' has no schedule at all: it's due every
  * day (starting onceDate, 'YYYY-MM-DD', defaulting to today) until
  * completed, then gone for good; setting onceDate in the future defers
  * that window instead of starting it immediately. 'weekly' is due on the
