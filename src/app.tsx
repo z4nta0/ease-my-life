@@ -46,7 +46,7 @@ import type { StaAppTyp } from './core/data-model.ts'; // What: State App Type. 
  * @summary
  * The app's own root component. AppRooCom owns the single active-tab-ID in
  * React state, calls useAppStaFun() once for the entire state layer, and
- * renders one of the five tabs directly, there is no router. It also owns
+ * renders one of the five tabs directly; there is no router. It also owns
  * theme application (resolving and writing the active palette's own CSS custom
  * properties), the onboarding demo's clean-state seeding, and mounts WelTouCom
  * plus whichever mini-tour overlay (FeaTouCom/PagTouCom/PicTouCom) is
@@ -501,9 +501,9 @@ function AppRooCom () : React.JSX.Element {
 
 	// #region Tour Resume State
 
-	const [ actPicStr, setActPicStr ] = React.useState( () => resTouFun( staAppObj, 'picker-' ) );     // What: Active Picker String And Setter. Why: Tracks which sample picker's mini-tour is running, kept here (not in TabTodCom) since Step 1 navigates away to the Pickers tab and would unmount TabTodCom. How: This seeds itself from a persisted activeTour on first mount so a reload resumes the tour instead of losing it.
-	const [ actPagStr, setActPagStr ] = React.useState( () => resTouFun( staAppObj, 'page-' ) );       // What: Active Page String And Setter. Why: Tracks which "Explore the {page}" page tour is running, kept here for the same reason as actPicStr: some page tours navigate away from Today and would unmount it. How: This seeds itself from a persisted activeTour on first mount so a reload resumes the tour instead of losing it.
-	const [ actFeaStr, setActFeaStr ] = React.useState( () => resTouFun( staAppObj, 'appfeature-' ) ); // What: Active Feature String And Setter. Why: Tracks which App Features tutorial is running, kept here since most of these live on Pickers/Settings, not Today. How: This seeds itself from a persisted activeTour on first mount so a reload resumes the tour instead of losing it.
+	const [ actPicStr, setActPicStr ] = React.useState( () => resTouFun( staAppObj, 'picker-' ) );     // What: Active Picker String And Setter. Why: This tracks which sample picker's mini-tour is running, kept here (not in TabTodCom) since Step 1 navigates away to the Pickers tab and would unmount TabTodCom. How: This seeds itself from a persisted activeTour on first mount so a reload resumes the tour instead of losing it.
+	const [ actPagStr, setActPagStr ] = React.useState( () => resTouFun( staAppObj, 'page-' ) );       // What: Active Page String And Setter. Why: This tracks which "Explore the {page}" page tour is running, kept here for the same reason as actPicStr: some page tours navigate away from Today and would unmount it. How: This seeds itself from a persisted activeTour on first mount so a reload resumes the tour instead of losing it.
+	const [ actFeaStr, setActFeaStr ] = React.useState( () => resTouFun( staAppObj, 'appfeature-' ) ); // What: Active Feature String And Setter. Why: This tracks which App Features tutorial is running, kept here since most of these live on Pickers/Settings, not Today. How: This seeds itself from a persisted activeTour on first mount so a reload resumes the tour instead of losing it.
 
 	// #endregion Tour Resume State
 
@@ -520,7 +520,7 @@ function AppRooCom () : React.JSX.Element {
 		if ( onbEveObj.touPhaStr === 'tour' && typeof onbEveObj.wanRaiBoo === 'boolean' ) setRaiOpeBoo( onbEveObj.wanRaiBoo ); // What: Tour Rail Sync Guard. Why: Only a tour actively publishing a boolean wanRaiBoo should override the rail's state. How: This applies the bus's requested open/closed value to raiOpeBoo when both conditions hold.
 
 
-	}, [ onbEveObj.touPhaStr, onbEveObj.wanRaiBoo, onbEveObj.touSteNum ] ); // What: Effect Dependency Array. Why: Re-run whenever the tour's phase, desired rail state, or step changes. How: touPhaStr/wanRaiBoo changes are the obvious triggers; touSteNum is included too so two consecutive nav-button steps (which both want the rail open, an unchanged value) still get re-evaluated and re-corrected.
+	}, [ onbEveObj.touPhaStr, onbEveObj.wanRaiBoo, onbEveObj.touSteNum ] ); // What: Effect Dependency Array. Why: This effect re-runs whenever the tour's phase, desired rail state, or step changes. How: touPhaStr/wanRaiBoo changes are the obvious triggers; touSteNum is included too so two consecutive nav-button steps (which both want the rail open, an unchanged value) still get re-evaluated and re-corrected.
 
 	// #endregion Tour Rail Sync
 

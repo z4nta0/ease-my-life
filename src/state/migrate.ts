@@ -441,8 +441,8 @@ function migStaFun ( curStaObj : RawSavTyp ) : StaAppTyp {
 	 * migrate.ts = Onboarding Backfill
 	 *
 	 * @summary
-	 * Onboarding was added later; existing users must not be re-
-	 * onboarded, so any state that lacks the field is treated as
+	 * Onboarding was added later; existing users must not be
+	 * re-onboarded, so any state that lacks the field is treated as
 	 * already welcomed/dismissed and already past the mini-tour
 	 * checklist (checklistDone:true), since this data predates the
 	 * checklist system entirely and unambiguously belongs to an
@@ -712,8 +712,8 @@ function migStaFun ( curStaObj : RawSavTyp ) : StaAppTyp {
 	 *
 	 * @summary
 	 * Ease Down's own fair-rotation weights were added later. Older
-	 * state carried arbitrary static per-item weights, so every ease-
-	 * down picker is normalized once to the real invariant: its active
+	 * state carried arbitrary static per-item weights, so every
+	 * ease-down picker is normalized once to the real invariant: its active
 	 * item sits at weight 0 (barred from an immediate re-pick) and
 	 * every other item sits at weight 1, so the fair rotation starts
 	 * from a clean footing. Guarded by _easeDownWeightsInit so later

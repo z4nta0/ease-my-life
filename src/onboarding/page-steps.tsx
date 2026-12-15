@@ -784,9 +784,9 @@ const ediCanFun = () : void => { // What: Edit Cancel Function. Why: The Page To
  * @summary
  * Forces the real Page Tours name back, used wherever a click ("Done", "Back",
  * "Skip") might have blurred a still-open, typed-in rename input a tick
- * earlier, see each call site's own comment for that race. Deferred a full p01
+ * earlier; see each call site's own comment for that race. Deferred a full p01
  * duration step (about 209ms), not just a frame: GroHeaCom's own
- * blur-triggered cmtEdiFun doesn't call onRenGroFun synchronously either, it
+ * blur-triggered cmtEdiFun doesn't call onRenGroFun synchronously either: it
  * defers to its own setTimeout of its base duration step (about 158ms, the
  * closing-animation delay in finCloFun), so calling this immediately would
  * fire before that delayed commit and get overwritten right back to the typed
@@ -853,11 +853,11 @@ const renInpFun = () : HTMLInputElement | null => document.querySelector< HTMLIn
  *
  * @summary
  * Steps beyond Step 1 (the nav-highlight every page tour shares, see buiTs1Fun
- * below), keyed by page tour ID, empty for any other page ID. Advancing past
+ * above), keyed by page tour ID, empty for any other page ID. Advancing past
  * the last step here falls through GuiTouCom's own "ran off the end" safety
  * net into onSkiTouFun, same as every other mini-tour behaved before its own
  * final "Done" step existed. A function of `actStoObj` (built fresh per
- * render, like buiTs1Fun), not a static object, the Today branch's own last
+ * render, like buiTs1Fun), not a static object: the Today branch's own last
  * step needs to call actStoObj.renTouFun directly (see forNamFun above).
  *
  * @author z4nta0 <https://github.com/z4nta0>
@@ -875,7 +875,7 @@ const renInpFun = () : HTMLInputElement | null => document.querySelector< HTMLIn
  *
 */
 
-const buiTesFun = ( pagIdeStr : string, actStoObj : ActStoTyp ) : TouSteTyp[] => { // What: Build Tour-Extra-Steps Function. Why: PagTouCom below needs this page's own full ordered step array beyond Step 1. How: This branches on pagIdeStr, spreading the matching target catalog's entries with this flow's own navigation flags.
+const buiTesFun = ( pagIdeStr : string, actStoObj : ActStoTyp ) : TouSteTyp[] => { // What: Build Tour-Extra-Steps Function. Why: PagTouCom (in page-tours.tsx) needs this page's own full ordered step array beyond Step 1. How: This branches on pagIdeStr, spreading the matching target catalog's entries with this flow's own navigation flags.
 
 
 	if ( pagIdeStr === 'explore_pickers' ) { // What: Pickers Branch Check. Why: The Pickers tour's own steps only apply to this one page tour. How: This returns its own step array whenever pagIdeStr matches.
@@ -1339,7 +1339,7 @@ const buiTesFun = ( pagIdeStr : string, actStoObj : ActStoTyp ) : TouSteTyp[] =>
 			resBoo : false,   // What: Resumable Boolean. Why: This step's own target only exists while Edit Mode is on, which a reload does not survive. How: GuiTouCom's own resume-persist effect never checkpoints a step whose resBoo is false. Edit Mode is local, unpersisted UI state (tab-today.tsx's own useState, not part of `staAppObj`), a reload always lands back with it off, so this step's own target (only rendered while Edit Mode is on) wouldn't exist to resume into.
 			tabStr : 'today', // What: Tab String. Why: GuiTouCom needs to know which app tab this step's own target lives on. How: This is read by GuiTouCom's own tab-sync effect.
 
-			runFun : () => { // What: Run Function. Why: The rgiObj step's own target (the Page Tours group's rename input) needs staging by a real click before that step ever mounts, same real-UI-driving pattern used throughout the Picker/Reminder tours. How: This clicks the Page Tours group's own rename button, captures its real name first, then focuses the resulting input a frame later.
+			runFun : () => { // What: Run Function. Why: The rgiObj step's own target (the Page Tours group's rename input) needs staging by a real click before that step ever mounts. This is the same real-UI-driving pattern used throughout the Picker/Reminder tours. How: This clicks the Page Tours group's own rename button, captures its real name first, then focuses the resulting input a frame later.
 
 
 				const renButEle = document.querySelector< HTMLElement >( '[data-element-name-hook~="pagTouSec"] [data-element-name-hook~="groNamBut"]' ); // What: Rename Button Element. Why: This is the real control that opens the rename input this step highlights. How: This looks it up fresh, since it only exists while Edit Mode is on. // Found via the pagTouSec hook (see tab-today.tsx), not by matching the aria-label's current name text: a user who's already renamed Page Tours themselves, entirely outside any tour, would otherwise make this selector (and the whole rest of the step) silently never match again.
@@ -1428,13 +1428,13 @@ const buiTesFun = ( pagIdeStr : string, actStoObj : ActStoTyp ) : TouSteTyp[] =>
  *
  * The blur is deferred a frame, not a cosmetic choice. Dispatching the reset
  * 'input' event calls React's onChange (setDraNamStr) synchronously, but that
- * only schedules the re-render, draft's actual value inside the
+ * only schedules the re-render: draft's actual value inside the
  * already-defined cmtEdiFun closure doesn't update until React re-renders.
  * Calling blur() in the same tick invokes that same (stale) cmtEdiFun, reading
  * the pre-reset, still-typed draft, and genuinely renames the group for real.
  * This is not hypothetical: it's exactly how an earlier version of this
  * function (calling blur() synchronously right after dispatch) shipped and
- * broke, "Done" appeared to discard the rename but actually committed it, then
+ * broke: "Done" appeared to discard the rename but actually committed it, then
  * a later run of this same tour could never find "Rename group Page Tours"
  * again since the group's real name no longer matched.
  *
