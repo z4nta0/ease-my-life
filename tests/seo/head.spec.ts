@@ -255,10 +255,10 @@ const metTagFun = ( htmTexStr : string ) : [ string, string ][] => [ ...htmTexSt
  * reads it, and checks the tags every card shares: all the required tags are
  * there, the page and its image have absolute addresses, the description
  * matches the page's own row, the image's alternative text reads the same
- * under Open Graph and Twitter, and the image's format and size and the
- * card's kind are the fixed ones. It leaves the title to the caller, since
- * the home page and the legal pages check it differently, and hands back the
- * tags it read.
+ * under Open Graph and Twitter, and the image's format and size, the
+ * card's kind, and the locale are the fixed ones. It leaves the title to the
+ * caller, since the home page and the legal pages check it differently, and
+ * hands back the tags it read.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
@@ -288,7 +288,7 @@ async function chePreFun ( reqCotObj : APIRequestContext, heaRowObj : ( typeof P
 	expect( [ socTagObj[ 'og:url' ], socTagObj[ 'og:image' ], socTagObj[ 'twitter:image' ] ] ).toEqual( [ heaRowObj.canStr, expImaStr, expImaStr ] );                  // What: Address Assertion. Why: Scrapers need absolute HTTPS addresses for the page and its image. How: This checks each against the page's own address and the shared image.
 	expect( [ socTagObj[ 'og:description' ], socTagObj[ 'twitter:description' ] ] ).toEqual( [ heaRowObj.desStr, heaRowObj.desStr ] );                                 // What: Description Assertion. Why: The card's summary matches the page's own description. How: This checks both copies against the row's text.
 	expect( socTagObj[ 'twitter:image:alt' ] ).toBe( socTagObj[ 'og:image:alt' ] );                                                                                    // What: Image Text Assertion. Why: The image's alternative text reads the same under Open Graph and Twitter. How: This checks the two match.
-	expect( [ socTagObj[ 'og:image:type' ], socTagObj[ 'og:image:width' ], socTagObj[ 'og:image:height' ], socTagObj[ 'og:type' ], socTagObj[ 'twitter:card' ], socTagObj[ 'og:locale' ] ] ).toEqual( [ 'image/png', '1200', '630', 'website', 'summary_large_image', 'en_US' ] ); // What: Fixed Tags Assertion. Why: The image's format and size and the card's kind never change by page. How: This checks them together.
+	expect( [ socTagObj[ 'og:image:type' ], socTagObj[ 'og:image:width' ], socTagObj[ 'og:image:height' ], socTagObj[ 'og:type' ], socTagObj[ 'twitter:card' ], socTagObj[ 'og:locale' ] ] ).toEqual( [ 'image/png', '1200', '630', 'website', 'summary_large_image', 'en_US' ] ); // What: Fixed Tags Assertion. Why: The image's format and size, the card's kind, and the locale never change by page. How: This checks them together.
 
 
 
