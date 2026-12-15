@@ -3,9 +3,6 @@
 
 // #region Imports
 
-import React from 'react'; // What: React. Why: This file's own PagTouCom component calls React.useState. How: This is used directly (React.useState) below, instead of importing individual named hooks.
-
-
 import { buiTesFun    } from './page-steps.tsx';                 // What: Build Tour-Extra-Steps Function. Why: Each page tour's own steps after Step 1 come from that page's catalog. How: This is called with the page ID and the shared app actions object.
 import { buiTs1Fun    } from './page-steps.tsx';                 // What: Build Tour-Step-1 Function. Why: Every page tour opens with the same kind of nav step. How: This is called with the page key, its run function, and its button labels.
 import { canRenFun    } from './page-steps.tsx';                 // What: Cancel Rename Function. Why: A "Back" out of the rename step must discard whatever was typed. How: This is called from the tour's own "Back" handler.

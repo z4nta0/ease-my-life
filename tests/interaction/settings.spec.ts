@@ -162,7 +162,7 @@ test( 'the narrow rail drawer holds the page, closes on Escape or a tap on its s
 	await expect( appMaiLoc, 'main area while the drawer is open' ).toHaveAttribute( 'inert', '' ); // What: Main Inert Assertion. Why: An open drawer holds the visitor in itself. How: This expects the main area inert.
 
 
-	await curPagObj.keyboard.press( 'Escape' ); // What: Escape Press Call. Why: Escape closes any layer. How: This presses it.
+	await curPagObj.keyboard.press( 'Escape' ); // What: Escape Press Call. Why: Escape closes the rail drawer. How: This presses it.
 
 	await expect( appMaiLoc, 'main area after Escape' ).not.toHaveAttribute( 'inert', '' ); // What: Main Live Assertion. Why: Closing the drawer gives the page back. How: This expects the main area no longer inert.
 	await expect( raiHanLoc, 'handle after Escape' ).toBeFocused();                         // What: Handle Focus Assertion. Why: Focus must come back to the control that opened the drawer. How: This expects the handle focused.

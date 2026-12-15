@@ -5,12 +5,11 @@
  * toggle-switch.tsx = Toggle Switch
  *
  * @summary
- * The sliding on and off switch the item editor's Active row and the
- * conditional controls' Active row share. The caller hands in its own
- * module's classes, since the two editors style the same markup differently,
- * along with how the switch announces its state: the item editor's is a
- * pressed button, while the conditional controls' is a switch role with a
- * checked state. It holds no state.
+ * The sliding on and off switch shared by two editors. The caller hands in
+ * its own module's classes, since the two editors style the same markup
+ * differently, along with how the switch announces its state: a pressed
+ * button (ariActBoo) or a switch role with a checked state (ariCheBoo and
+ * swiRolStr). It holds no state.
  *
  * Sections:
  *  - Components
