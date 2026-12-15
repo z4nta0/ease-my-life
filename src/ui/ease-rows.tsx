@@ -259,8 +259,7 @@ type NrcProTyp = { claModObj : Record< string, string >, subTexStr : string, wei
  * Renders the "Weight" row of a random-mode item or conditional: its label,
  * a subtitle saying why there is nothing to set, and a "No weight" note in
  * place of a control. The note carries its own hook only when the caller
- * names one, since help mode and the tours find it in one editor and not the
- * other.
+ * names one.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *

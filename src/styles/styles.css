@@ -772,7 +772,7 @@ body[data-tour-active] { /* What: Tour Running. Why: While a tour runs, every ta
 
 }
 
-@keyframes cardRemoveSlideOut { /* What: Card Remove Slide Out Keyframes. Why: A skipped card should slide away and close its gap. How: This fades and slides it left, then collapses its height, spacing, and borders. */
+@keyframes cardRemoveSlideOut { /* What: Card Remove Slide Out Keyframes. Why: A card leaving the list should slide away and close its gap. How: This fades and slides it left, then collapses its height, spacing, and borders. */
 
 
 	0% {
