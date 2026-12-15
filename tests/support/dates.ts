@@ -48,8 +48,8 @@ const daySerFun = ( dayIsoStr : string ) : number => Date.parse( `${ dayIsoStr }
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *
- * @param froIsoStr - From ISO String: The earlier date, as YYYY-MM-DD.
- * @param endIsoStr - End ISO String: The later date, as YYYY-MM-DD.
+ * @param froIsoStr - From ISO String: The date to count from, as YYYY-MM-DD.
+ * @param endIsoStr - End ISO String: The date to count to, as YYYY-MM-DD.
  *
  * @returns The number of days between them.
  *

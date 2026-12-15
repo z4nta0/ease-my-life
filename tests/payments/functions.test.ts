@@ -28,12 +28,10 @@ import { test        } from 'node:test';                     // What: Test. Why:
  * own test runner (Playwright's loader can't load firebase-admin), against
  * the local auth emulator that npm run test:payments starts around the
  * suite. Each handler is called directly with a Request and a stand-in
- * for Netlify's context. The webhook must set the paid claim only for a
- * correctly signed, fresh order.paid of the sync product, find an untagged
- * order's account by email, clear the claim only on a full refund, and keep
- * other claims. The checkout must refuse a missing or unverified sign-in,
- * report a deploy without its setup, and send Polar the account's tags,
- * with Polar's API stubbed out so no real checkout is made.
+ * for Netlify's context, with Polar's API stubbed out so no real checkout
+ * is made. The cases cover the webhook's signature and claim handling and
+ * the checkout's sign-in and setup checks, such as refusing an unsigned
+ * webhook.
  *
  * Sections:
  *  - Constants

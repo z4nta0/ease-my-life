@@ -208,9 +208,8 @@ function canJsoFun ( valAny : RawSavTyp ) : string {
  * @summary
  * Fingerprints a document's content as an 8-digit hexadecimal FNV-1a hash of
  * its canonical JSON. A sync compares these to find which documents changed,
- * so a collision would only ever skip one upload of a document whose content
- * changed to something with the same hash, which a 32-bit hash makes
- * vanishingly rare for the handful of documents one person keeps.
+ * so two different contents that share a hash would skip one upload, which a
+ * 32-bit hash makes unlikely.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *

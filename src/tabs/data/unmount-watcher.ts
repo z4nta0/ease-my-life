@@ -13,10 +13,9 @@ import React from 'react'; // What: React. Why: The watcher is a component built
  * unmount-watcher.ts = Unmount Watcher
  *
  * @summary
- * A component that renders nothing and only reports when it unmounts, so
- * whatever removes it from the page runs its handler without that code
- * having to know it was there. Whatever component renders it gets its
- * handler run when it leaves the page.
+ * A component that renders nothing and only reports when it unmounts: its
+ * handler runs when the component that renders it leaves the page, so the
+ * code that removes the watcher doesn't have to know it was there.
  *
  * Sections:
  *  - Components

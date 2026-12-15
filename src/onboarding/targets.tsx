@@ -5,11 +5,9 @@
  * targets.tsx = Targets
  *
  * @summary
- * A single-export file: NAV_TAR_OBJ, the shared nav-target catalog reused by
- * the Welcome Tour and the page mini-tours. See NAV_TAR_OBJ's own
- * comment right below for its full design rationale; this file exists purely
- * so that catalog has one home neither onboarding/welcome-tour.tsx nor
- * onboarding/page-tours.tsx needs to own on the other's behalf.
+ * A single-export file: NAV_TAR_OBJ, the shared nav-target catalog for
+ * onboarding overlays. See NAV_TAR_OBJ's own comment right below for its
+ * design rationale.
  *
  * Sections:
  *  - Constants
@@ -29,20 +27,15 @@
  * NAV_TAR_OBJ = Nav Target Object
  *
  * @summary
- * Shared, reusable target-and-description catalog for onboarding overlays. The
- * nav bar's per-page buttons ([data-tab-button-key="..."]) are spotlighted
- * both by the main Welcome Tour (onboarding/welcome-tour.tsx) and, later, by
- * each page's own "Explore the {page}" mini-tour (see ONB_EPT_ARR in
- * onboarding-checklist.ts) as its opening step. This is kept as one source of
- * truth instead of being duplicated per consumer, keyed by the same page IDs
- * as ONB_EPT_ARR's own pagStr field.
+ * Shared target-and-description catalog for onboarding overlays that
+ * spotlight a nav bar page button ([data-tab-button-key="..."]). It is one
+ * source of truth rather than a copy per overlay, keyed by the same page IDs
+ * as ONB_EPT_ARR's own pagStr field in onboarding-checklist.ts.
  *
  * Each entry holds content only (selStr/titStr/bodEle), no navigation
- * (priStr/bacBoo/runFun), since a guided tour needs "Back"/"Next"/"Skip" and a
- * plain help overlay won't. Consumers that need tour-flow-specific
- * framing (e.g. "let's explore this page now") append that themselves rather
- * than have it forced into the shared text; see the steps in
- * onboarding/welcome-tour.tsx for that split in practice.
+ * (priStr/bacBoo/runFun), so an overlay adds its own tour-flow framing, such
+ * as "let's explore this page now", instead of having it forced into the
+ * shared text.
  *
  * Every entry below shares this exact shape, and none of them repeat these
  * same fields' own boilerplate comments on their own lines (see the

@@ -35,12 +35,12 @@
  *
  * @param void - This function takes no parameters.
  *
- * @returns A promise that resolves with the live registration, or null once
- *          the timeout wins.
+ * @returns A promise that resolves with the live registration, or with null
+ *          once the timeout wins.
  *
  * @example
  * ```ts
- * waiWorFun() // => Promise<ServiceWorkerRegistration | null>
+ * await waiWorFun() // => a ServiceWorkerRegistration, or null after 3,000ms
  * ```
  *
 */
