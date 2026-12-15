@@ -61,10 +61,10 @@ const DEF_SOR_STR = 'name-asc'; // What: Default Sort String. Why: A Data tab li
  *
 */
 
-const SOR_SHA_OBJ = { // What: Sort Shared Object. Why: The section, conditional, reminder, and picker item lists share these menu options. How: This holds each shared pair under its field name.
+const SOR_SHA_OBJ = { // What: Sort Shared Object. Why: More than one Data tab list shares these menu options. How: This holds each shared pair under its field name.
 
 
-	actArr : [ // What: Active Array. Why: Active is shared by the section, conditional, and picker item lists. How: This holds the ascending and descending entries.
+	actArr : [ // What: Active Array. Why: More than one Data tab list offers the active sort. How: This holds the ascending and descending entries.
 
 
 		{ keyStr : 'active-asc',  labStr : 'Active to Inactive' }, // What: Active Ascending Option. Why: This is the forward direction of the key. How: This lists active rows before inactive ones.
@@ -82,7 +82,7 @@ const SOR_SHA_OBJ = { // What: Sort Shared Object. Why: The section, conditional
 
 	],
 
-	typArr : [ // What: Type Array. Why: Type is shared by the section, conditional, and reminder lists. How: This holds the ascending and descending entries.
+	typArr : [ // What: Type Array. Why: More than one Data tab list offers the type sort. How: This holds the ascending and descending entries.
 
 
 		{ keyStr : 'type-asc',  labStr : 'Type (A–Z)' }, // What: Type Ascending Option. Why: This is the forward direction of the key. How: This orders rows by type label, A to Z.

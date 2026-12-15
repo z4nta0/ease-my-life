@@ -75,10 +75,10 @@ const SER_URL_STR = 'http://localhost:5190'; // What: Server URL String. Why: Th
  *
  * @summary
  * Builds one suite's Playwright projects, one per engine, named after the
- * suite and the engine, matching the specs in the suite's own folder. Every
- * engine's project runs Chromium as full headless Chrome and the others
- * unchanged, and a project given a base address loads that instead of the dev
- * server.
+ * suite and the engine, matching the specs in the suite's own folder. The
+ * Chromium project runs full headless Chrome and the other engines' projects
+ * run unchanged, and a project given a base address loads that instead of the
+ * dev server.
  *
  * @author z4nta0 <https://github.com/z4nta0>
  *

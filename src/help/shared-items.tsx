@@ -14,9 +14,8 @@ import type { HelIteTyp } from './catalog-item.ts'; // What: Help Item Type. Why
  *
  * @summary
  * The titles and bodies of help items that more than one catalog explains the
- * same way: the conditional editor's fields, the picker cadence and toggles,
- * and the reminder schedule, which the Pickers, Data, and Today catalogs show
- * on their own pages. Each entry holds what the catalogs agree on: its title
+ * same way (the conditional editor's fields, say), shown on each catalog's own
+ * page. Each entry holds what the catalogs agree on: its title
  * and body, and, where every catalog reaches the control the same way, its
  * selector and padding (a few entries, such as the Type filter's, hold only
  * the selector). A catalog spreads an entry into its own item and adds its
@@ -34,10 +33,10 @@ import type { HelIteTyp } from './catalog-item.ts'; // What: Help Item Type. Why
 
 // #region Constants
 
-const SHA_HEL_OBJ = { // What: Shared Help Object. Why: Several catalogs explain the same controls with the same words. How: Each key names a control, holding its item's title and body, or only its body where the catalogs title it differently.
+const SHA_HEL_OBJ = { // What: Shared Help Object. Why: Several catalogs explain the same controls with the same words. How: Each key names a control and holds the parts of its item the catalogs agree on: a title and body, a body alone, or a selector alone, with a selector or padding where every catalog reaches the control the same way.
 
 
-	brandMark : { // What: Home Link Help Entry. Why: This tip's title and body are the same in every catalog that explains it. How: A catalog spreads this entry into its own item and adds its own identifier, selector, and padding.
+	brandMark : { // What: Home Link Help Entry. Why: This tip's title and body are the same in every catalog that explains it. How: A catalog spreads this entry into its own item and adds its own identifier, plus a selector or padding only where its tab differs.
 
 
 		selStr : '[data-element-name-hook~="heaLeaDiv"] [data-element-name-hook~="braMarBut"]',
@@ -48,10 +47,10 @@ const SHA_HEL_OBJ = { // What: Shared Help Object. Why: Several catalogs explain
 
 	},
 
-	condActive : { // What: Conditional Active Toggle Help Entry. Why: This tip's title and body are the same in every catalog that explains it. How: A catalog spreads this entry into its own item and adds its own identifier, selector, and padding.
+	condActive : { // What: Conditional Active Toggle Help Entry. Why: This tip's title and body are the same in every catalog that explains it. How: A catalog spreads this entry into its own item and adds its own identifier, plus a selector or padding only where its tab differs.
 
 
-		padYcoNum : 3, // padYcoNum: 3 opens a gap against whichever zero-pad block sits above it (Type/Weight/Odds/Boost/Charge Controls all take padYcoNum: 0), while staying comfortably under the real 6px gap so it can't reach up into that block's own content.
+		padYcoNum : 3, // What: Padding Y-Coordinate Number. Why: This entry sits just below the zero-pad blocks of the Type, Weight, Odds, Boost, and Charge Controls entries, so it needs a small gap against them. How: This is 3, which opens a gap while staying clear of their content.
 		selStr    : '[data-element-name-hook~="conConDiv"] [data-element-name-hook~="ediRowDiv"]:has([data-element-name-hook~="togSwiBut"])',
 		titStr    : 'Conditional Active Toggle',
 
@@ -60,7 +59,7 @@ const SHA_HEL_OBJ = { // What: Shared Help Object. Why: Several catalogs explain
 
 	},
 
-	condBoost : { // What: Conditional Boost Help Entry. Why: This tip's title and body are the same in every catalog that explains it. How: A catalog spreads this entry into its own item and adds its own identifier, selector, and padding.
+	condBoost : { // What: Conditional Boost Help Entry. Why: This tip's title and body are the same in every catalog that explains it. How: A catalog spreads this entry into its own item and adds its own identifier, plus a selector or padding only where its tab differs.
 
 
 		padYcoNum : 0,
@@ -72,7 +71,7 @@ const SHA_HEL_OBJ = { // What: Shared Help Object. Why: Several catalogs explain
 
 	},
 
-	condCardText : { // What: Conditional Card Text Help Entry. Why: This tip's title and body are the same in every catalog that explains it. How: A catalog spreads this entry into its own item and adds its own identifier, selector, and padding.
+	condCardText : { // What: Conditional Card Text Help Entry. Why: This tip's title and body are the same in every catalog that explains it. How: A catalog spreads this entry into its own item and adds its own identifier, plus a selector or padding only where its tab differs.
 
 
 		selStr : '[data-element-name-hook~="forFieDiv"]:has(> [data-element-name-hook~="carTexDiv"])',
@@ -83,7 +82,7 @@ const SHA_HEL_OBJ = { // What: Shared Help Object. Why: Several catalogs explain
 
 	},
 
-	condEaseDown : { // What: Conditional Charge Controls, Ease Down Help Entry. Why: This tip's title and body are the same in every catalog that explains it. How: A catalog spreads this entry into its own item and adds its own identifier, selector, and padding.
+	condEaseDown : { // What: Conditional Charge Controls, Ease Down Help Entry. Why: This tip's title and body are the same in every catalog that explains it. How: A catalog spreads this entry into its own item and adds its own identifier, plus a selector or padding only where its tab differs.
 
 
 		padYcoNum : 0,
@@ -111,7 +110,7 @@ const SHA_HEL_OBJ = { // What: Shared Help Object. Why: Several catalogs explain
 
 	},
 
-	condEaseUp : { // What: Conditional Charge Controls, Ease Up Help Entry. Why: This tip's title and body are the same in every catalog that explains it. How: A catalog spreads this entry into its own item and adds its own identifier, selector, and padding.
+	condEaseUp : { // What: Conditional Charge Controls, Ease Up Help Entry. Why: This tip's title and body are the same in every catalog that explains it. How: A catalog spreads this entry into its own item and adds its own identifier, plus a selector or padding only where its tab differs.
 
 
 		padYcoNum : 0,
@@ -139,7 +138,7 @@ const SHA_HEL_OBJ = { // What: Shared Help Object. Why: Several catalogs explain
 
 	},
 
-	condOdds : { // What: Conditional Trigger Odds Help Entry. Why: This tip's title and body are the same in every catalog that explains it. How: A catalog spreads this entry into its own item and adds its own identifier, selector, and padding.
+	condOdds : { // What: Conditional Trigger Odds Help Entry. Why: This tip's title and body are the same in every catalog that explains it. How: A catalog spreads this entry into its own item and adds its own identifier, plus a selector or padding only where its tab differs.
 
 
 		padYcoNum : 0,
@@ -151,7 +150,7 @@ const SHA_HEL_OBJ = { // What: Shared Help Object. Why: Several catalogs explain
 
 	},
 
-	condRandom : { // What: Conditional Weight Help Entry. Why: This tip's title and body are the same in every catalog that explains it. How: A catalog spreads this entry into its own item and adds its own identifier, selector, and padding.
+	condRandom : { // What: Conditional Weight Help Entry. Why: This tip's title and body are the same in every catalog that explains it. How: A catalog spreads this entry into its own item and adds its own identifier, plus a selector or padding only where its tab differs.
 
 
 		padYcoNum : 0,
@@ -163,7 +162,7 @@ const SHA_HEL_OBJ = { // What: Shared Help Object. Why: Several catalogs explain
 
 	},
 
-	condType : { // What: Conditional Type Help Entry. Why: This tip's title and body are the same in every catalog that explains it. How: A catalog spreads this entry into its own item and adds its own identifier, selector, and padding.
+	condType : { // What: Conditional Type Help Entry. Why: This tip's title and body are the same in every catalog that explains it. How: A catalog spreads this entry into its own item and adds its own identifier, plus a selector or padding only where its tab differs.
 
 
 		padYcoNum : 0,
@@ -175,7 +174,7 @@ const SHA_HEL_OBJ = { // What: Shared Help Object. Why: Several catalogs explain
 
 	},
 
-	groupFilter : { // What: Group Filter Help Entry. Why: This tip's title and body are the same in every catalog that explains it. How: A catalog spreads this entry into its own item and adds its own identifier, selector, and padding.
+	groupFilter : { // What: Group Filter Help Entry. Why: This tip's title and body are the same in every catalog that explains it. How: A catalog spreads this entry into its own item and adds its own identifier, plus a selector or padding only where its tab differs.
 
 
 		selStr : '[data-element-name-hook~="groFilDiv"] [data-element-name-hook~="filPilBut"]',
@@ -292,7 +291,7 @@ const SHA_HEL_OBJ = { // What: Shared Help Object. Why: Several catalogs explain
 
 	},
 
-	reminderSchedule : { // What: Reminder Schedule Help Entry. Why: This tip's title and body are the same in every catalog that explains it. How: A catalog spreads this entry into its own item and adds its own identifier, selector, and padding.
+	reminderSchedule : { // What: Reminder Schedule Help Entry. Why: This tip's title and body are the same in every catalog that explains it. How: A catalog spreads this entry into its own item and adds its own identifier, plus a selector or padding only where its tab differs.
 
 
 		selStr : '[data-element-name-hook~="inlEdiDiv"]:not([data-element-name-hook~="remAddDiv"] *) [data-element-name-hook~="schEdiDiv"]',
@@ -323,7 +322,7 @@ const SHA_HEL_OBJ = { // What: Shared Help Object. Why: Several catalogs explain
 
 	},
 
-	showSelector : { // What: Show Selector Help Entry. Why: This tip's title and body are the same in every catalog that explains it. How: A catalog spreads this entry into its own item and adds its own identifier, selector, and padding.
+	showSelector : { // What: Show Selector Help Entry. Why: This tip's title and body are the same in every catalog that explains it. How: A catalog spreads this entry into its own item and adds its own identifier, plus a selector or padding only where its tab differs.
 
 
 		selStr : '[data-element-name-hook~="scoTabDiv"] [data-element-name-hook~="scoTabBut"]',

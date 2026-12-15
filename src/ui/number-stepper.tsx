@@ -113,7 +113,7 @@ function NumSteCom ( { ariLabStr, maxValNum = 99, minValNum = 1, onSetValFun, va
 				aria-label='Fewer days'
 
 				onClick={ () => onSetValFun( Math.max( minValNum, value - 1 ) ) } // What: Decrement Click. Why: The stepper must never go below its minimum. How: This sets the value one lower, clamped at minValNum.
-			>−</button>{ /* What: Number Step Button Element. Why: This is the "−" side of the stepper. How: This is disabled once value reaches minValNum, otherwise steps it down by 1 on click. */ }
+			>−</button>{ /* What: Number Stepper Button Element. Why: This is the "−" side of the stepper. How: This is disabled once value reaches minValNum, otherwise steps it down by 1 on click. */ }
 
 			<input
 				className={ cssModObj.numSteInp }
@@ -139,7 +139,7 @@ function NumSteCom ( { ariLabStr, maxValNum = 99, minValNum = 1, onSetValFun, va
 				aria-label='More days'
 
 				onClick={ () => onSetValFun( Math.min( maxValNum, value + 1 ) ) } // What: Increment Click. Why: The stepper must never go above its maximum. How: This sets the value one higher, clamped at maxValNum.
-			>+</button>{ /* What: Number Step Button Element. Why: This is the "+" side of the stepper. How: This is disabled once value reaches maxValNum, otherwise steps it up by 1 on click. */ }
+			>+</button>{ /* What: Number Stepper Button Element. Why: This is the "+" side of the stepper. How: This is disabled once value reaches maxValNum, otherwise steps it up by 1 on click. */ }
 
 
 		</div>

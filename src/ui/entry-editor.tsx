@@ -16,7 +16,7 @@ import { EdiFooCom   } from './editor-footer.tsx';  // What: Editor Footer Compo
 import { EUR_WAR_STR } from '../constants.ts';      // What: Ease-Up-Range Warning String. Why: An ease-up item's Soonest/Latest row needs its own explanatory warning text. How: This is passed as an InfTipCom's own label prop inside EasRowCom.
 import { InfTipCom   } from './info-tip.tsx';       // What: Info Tip Component. Why: The ease range rows need an inline explanation of what their values mean. How: This renders an info bubble carrying EUR_WAR_STR next to those rows.
 import { NonRowCom   } from './ease-rows.tsx';      // What: None Row Component. Why: A random item's "No weight" row is shared with the conditional controls. How: This is rendered in place of the weight stepper when the item's picker is random.
-import { PIC_NAM_OBJ } from '../core/pickers.ts';   // What: Pickers Namespace Object. Why: An item with no ease band of its own falls back to its picker's average band, and the ease day range converts between drift values and days. How: This is called for the ease band and day conversion helpers (PIC_NAM_OBJ.aveEasFun, for one) and read for the full-charge ceiling and default band constants.
+import { PIC_NAM_OBJ } from '../core/pickers.ts';   // What: Pickers Namespace Object. Why: An item with no ease band of its own falls back to its picker's average band, and the ease day range converts between drift values and days. How: This is called for the ease band and day conversion helpers (PIC_NAM_OBJ.aveEasFun, for one) and read for the full-charge ceiling constant.
 import { TogSwiCom   } from './toggle-switch.tsx';  // What: Toggle Switch Component. Why: The Active row's switch is shared with the conditional controls. How: This is rendered in EntEdiCom's Active row.
 import { WeiSteCom   } from './weight-stepper.tsx'; // What: Weight Stepper Component. Why: The weight row's minus, value, and plus control is shared with the conditional controls' odds row. How: This is rendered in EntEdiCom's weight row for weighted and dynamic items.
 
@@ -149,7 +149,7 @@ type EecProTyp = { isaNewBoo? : boolean, iteCouNum? : number, iteDatObj : IteRcd
  * @param props.onSavEdiFun - On Save Edit Function: Commits the draft and
  *                            closes the editor.
  * @param props.picDatObj   - Picker Data Object: The item's own picker, read
- *                            for its mode, cadence, and threshold.
+ *                            for its mode, cadence, threshold, and ID.
  * @param props.picIteArr   - Picker Item Array: Every item, used to average
  *                            a fallback ease band for an unstamped item,
  *                            defaulting to none.
@@ -520,7 +520,7 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 
 
 
-						<div className={ cssModObj.ediConDiv }>{ /* What: Editor Control Div Element. Why: The boost row's own reset control needs a consistent control-column slot, matching every other row. How: This wraps the BooResCom below. */ }
+						<div className={ cssModObj.ediConDiv }>{ /* What: Editor Control Div Element. Why: The boost row's own reset control needs a control-column slot beside its label. How: This wraps the BooResCom below. */ }
 
 
 							<BooResCom
@@ -609,7 +609,7 @@ function EntEdiCom ( { isaNewBoo, iteCouNum, iteDatObj, onCanEdiFun, onDelIteFun
 				savHooStr='iteSavBut' // What: Save Hook String. Why: The tours and the test suites find the item editor's "Save" by this hook. How: This names the hook EdiFooCom puts on the plain footer's "Save".
 
 				onCanTasFun={ onCanEdiFun }
-				onDelTasFun={ onDelIteFun! } // What: On Delete Task Function. Why: The footer's delete confirm removes the item being edited. How: This passes the editor's delete handler. // What: Non-Null Note. Why: EdiFooCom's delete handler is required, but a caller that can't delete passes none and never reaches the confirm. How: The "Delete" button that opens the confirm shows only for an existing item, whose caller always passes onDelIteFun.
+				onDelTasFun={ onDelIteFun! } // What: On Delete Task Function. Why: The footer's delete confirm removes the item being edited. How: This passes the editor's delete handler. // What: Non-Null Note. Why: EdiFooCom's delete handler is required, and the confirm opens only from the "Delete" button of an existing item, so this expects onDelIteFun whenever isaNewBoo is not set. How: The ! tells TypeScript the handler exists.
 				onDonTasFun={ onSavEdiFun }
 			/>{ /* What: Editor Footer Component. Why: The item editor ends in the shared "Delete"/"Cancel"/"Save" row, whose delete confirm hands focus on. How: This renders EdiFooCom with this editor's own classes, confirm question, hooks, and blocked-delete tip. */ }
 

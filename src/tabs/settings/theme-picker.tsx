@@ -8,7 +8,7 @@ import React     from 'react';                     // What: React. Why: The comp
 
 
 import { APP_NAM_OBJ } from '../../platform/appearance.ts'; // What: Appearance Namespace Object. Why: The Theme section needs to look up each built-in theme's own preview colors. How: This is read as APP_NAM_OBJ.PAL_SET_OBJ[key] when rendering each preset theme row.
-import { CarSurCom   } from '../../ui/card-surface.tsx';    // What: Card Surface Component. Why: Each theme card's rows sit inside the shared bordered container. How: This wraps each card's rows in TheSecCom.
+import { CarSurCom   } from '../../ui/card-surface.tsx';    // What: Card Surface Component. Why: Each theme card's rows sit inside the shared bordered container. How: This wraps each card's rows in TheCarCom.
 
 
 import type { ActStoTyp } from '../../state/store.ts';         // What: Action Store Type. Why: The component changes state through the store's actions. How: This types its actStoObj.
@@ -29,9 +29,10 @@ import type { StaAppTyp } from '../../core/data-model.ts';     // What: State Ap
  * DAR_THE_ARR list each card's built-in themes, TheRowCom renders one preset
  * as a full-width strip (Option A from the mockups: background and accent
  * colors span the row, the name sits bottom-left), TheCusCom renders the
- * card's own editable custom row, and TheSecCom lays both cards out. Only one
- * theme is ever active; clicking a row in either card makes it the live theme
- * immediately, since there is no separate "current mode" to track.
+ * card's own editable custom row, TheCarCom renders one card, and TheSecCom
+ * lays both cards out. Only one theme is ever active; clicking a row in
+ * either card makes it the live theme immediately, since there is no separate
+ * "current mode" to track.
  *
  * Sections:
  *  - Constants
@@ -223,8 +224,7 @@ type TrcProTyp = { actTheBoo : boolean, darModBoo? : boolean, onActTheFun : () =
  *                            preview, read from
  *                            APP_NAM_OBJ.PAL_SET_OBJ[theKeyStr].
  *
- * @returns One theRowDiv div, acting as a radio option within its own card's
- *          implicit radio group.
+ * @returns One theRowDiv div, acting as a radio option.
  *
  * @example
  * ```tsx
@@ -512,7 +512,7 @@ function TheSecCom ( { actStoObj, staAppObj } : TscProTyp ) : React.JSX.Element 
 
 // #region Exports
 
-export { TheSecCom }; // What: Named Export. Why: The theme section is this file's one public binding. How: This exports TheSecCom by name; TheCusCom, TheRowCom, and the theme key arrays stay private to this file.
+export { TheSecCom }; // What: Named Export. Why: The theme section is this file's one public binding. How: This exports TheSecCom by name; every other binding in this file stays private to it.
 
 // #endregion Exports
 
