@@ -267,7 +267,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 
 	},
 
-	{ // What: Delete / Cancel / Save Help Item. Why: This is the on-demand help tip for the Delete / Cancel / Save element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // .conEdiDiv scopes this to ConEdiCom's own footer. "Delete" is only rendered when !isaNewBoo (see conditionals-manager.tsx's ConEdiCom), so :has(delActBut) splits this from dataCondFootNew below rather than always mentioning "Delete".
+	{ // What: Delete / Cancel / Save Help Item. Why: This is the on-demand help tip for the Delete / Cancel / Save element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // .conEdiDiv scopes this to ConEdiCom's own footer. "Delete" is only rendered when !isaNewBoo, a guard in EdiFooCom (ui/editor-footer.tsx) that ConEdiCom hands isaNewBoo to, so :has(delActBut) splits this from dataCondFootNew below rather than always mentioning "Delete".
 
 
 		ideStr : 'dataCondFoot',
@@ -295,7 +295,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 
 	},
 
-	{ // What: Cancel / Save Help Item. Why: This is the on-demand help tip for the Cancel / Save element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // New (unsaved) conditionals never render a "Delete" button, see ConEdiCom's `!isaNewBoo &&` guard, so this covers that footer state with its own "Cancel"/"Save"-only copy.
+	{ // What: Cancel / Save Help Item. Why: This is the on-demand help tip for the Cancel / Save element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // New (unsaved) conditionals never render a "Delete" button; EdiFooCom (ui/editor-footer.tsx) holds the `!isaNewBoo &&` guard, and ConEdiCom hands it isaNewBoo, so this covers that footer state with its own "Cancel"/"Save"-only copy.
 
 
 		ideStr : 'dataCondFootNew',
@@ -898,7 +898,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 
 	},
 
-	{ // What: Delete / Cancel / Save Help Item. Why: This is the on-demand help tip for the Delete / Cancel / Save element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // selStr targets .ediFooDiv (the shared wrapper), not the plain footer alone, "Delete" swaps that sibling out for .ediFooDiv--confirm (its own "Cancel"/"Delete" pair), which a selector scoped to the plain footer would miss entirely once that swap happens: no dim-mask hole, and the click-guard would treat its buttons as off-target and block them, making the confirmation genuinely unreachable while help mode is on. // "Delete" is only rendered when !isaNewBoo (see EntEdiCom in ui/entry-editor.tsx), :has() on the delActBut hook splits this from itemFootNew below rather than always mentioning "Delete", same fix as dataCondFoot/dataReminderFoot.
+	{ // What: Delete / Cancel / Save Help Item. Why: This is the on-demand help tip for the Delete / Cancel / Save element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // selStr targets .ediFooDiv (the shared wrapper), not the plain footer alone, "Delete" swaps that sibling out for .ediFooDiv--confirm (its own "Cancel"/"Delete" pair), which a selector scoped to the plain footer would miss entirely once that swap happens: no dim-mask hole, and the click-guard would treat its buttons as off-target and block them, making the confirmation genuinely unreachable while help mode is on. // "Delete" is only rendered when !isaNewBoo, a guard in EdiFooCom (ui/editor-footer.tsx) that EntEdiCom (ui/entry-editor.tsx) hands isaNewBoo to; :has() on the delActBut hook splits this from itemFootNew below rather than always mentioning "Delete", same fix as dataCondFoot/dataReminderFoot.
 
 
 		...EDI_HEL_OBJ.itemFoot, // What: Item Footer Spread. Why: This item's identifier, title, padding, and body are the same in every catalog that explains the item editor. How: This spreads in the shared item, and the selector below is this catalog's own.
@@ -908,7 +908,7 @@ const DAT_HEL_ARR : HelIteTyp[] = [ // What: Data Help Array. Why: This is the o
 
 	},
 
-	{ // What: Cancel / Save Help Item. Why: This is the on-demand help tip for the Cancel / Save element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // New (unsaved) items never render a "Delete" button, see EntEdiCom's `!isaNewBoo &&` guard, so this covers that footer state with its own "Cancel"/"Save"-only copy.
+	{ // What: Cancel / Save Help Item. Why: This is the on-demand help tip for the Cancel / Save element. How: HelOveCom highlights this item's own selStr target and opens this tip from its badge. // New (unsaved) items never render a "Delete" button; EdiFooCom (ui/editor-footer.tsx) holds the `!isaNewBoo &&` guard, and EntEdiCom hands it isaNewBoo, so this covers that footer state with its own "Cancel"/"Save"-only copy.
 
 
 		ideStr : 'itemFootNew',

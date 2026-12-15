@@ -405,7 +405,7 @@ function useSynRunFun ( actStoObj : ActStoTyp, staAppObj : StaAppTyp, synActBoo 
 
 
 
-			try { // What: Signed-In Flag Try. Why: The next launch loads Firebase only when this device is signed in. How: This sets or clears the flag.
+			try { // What: Signed-In Flag Try. Why: The next launch loads Firebase at once for a device whose flag is set. How: This sets or clears the flag.
 
 
 				if ( nexUsrObj ) localStorage.setItem( STG_NAM_OBJ.ACC_SIG_STR, '1' ); // What: Flag Set Branch. Why: Someone is signed in. How: This sets the flag.
