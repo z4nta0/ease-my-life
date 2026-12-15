@@ -1528,7 +1528,7 @@ function PicVieCom ( { actStoObj, aniStyStr, picDatObj, staAppObj } : PvcProTyp 
 												trgMapObj={ trgMapObj }
 
 												onEdiIteFun={ () => staEdiFun( curIteObj.id ) }
-											/>{ /* What: Edit Delete Component. Why: Every row needs its own edit button and a delete control that opens the confirm, or explains why it is unavailable. How: This is passed this module's classes, the item's name, the pool's size, and the edit, confirm, and focus handling. */ }
+											/>{ /* What: Edit Delete Component. Why: Every row needs its own edit button and a delete control that opens the confirm, or explains why it is unavailable. How: This is passed this module's classes, the item, the pool's size, and the edit, confirm, and focus handling. */ }
 
 
 										</React.Fragment>
