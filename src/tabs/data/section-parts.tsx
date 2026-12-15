@@ -523,13 +523,13 @@ function RowHeaCom ( { ariDesStr, ariExpBoo, ariInvBoo, ariLabStr, chvNesBoo, ch
 
 
 					<input
-						ref={ ( inpCurEle ) => { // What: Focus Ref Callback. Why: The input should focus once when it mounts, without the browser's own focus scroll fighting a smooth scroll. How: This focuses a newly attached input with preventScroll and remembers it.
+						ref={ ( inpCurEle ) => { // What: Focus Ref Callback. Why: The input should take focus once when it mounts. How: This focuses a newly attached input with preventScroll and remembers it.
 
 
 							if ( inpCurEle && focInpRef.current !== inpCurEle ) { // What: New Input Guard. Why: Re-renders call this ref again, but focus should only happen once per input. How: This runs only for a real node not already focused.
 
 
-								inpCurEle.focus( { preventScroll : true } ); // What: Quiet Focus Call. Why: The row's own smooth scroll brings it into view, so the focus itself must not scroll. How: This focuses without scrolling.
+								inpCurEle.focus( { preventScroll : true } ); // What: Quiet Focus Call. Why: Focusing the name field must not also scroll the page. How: This focuses without scrolling.
 
 
 								if ( selNewFun() ) inpCurEle.select(); // What: New Row Select Check. Why: A brand-new row opens with a default name that typing should replace outright, while an existing row's name is edited in place. How: This selects the whole name only when selNewFun says the row is new.
@@ -589,7 +589,7 @@ function RowHeaCom ( { ariDesStr, ariExpBoo, ariInvBoo, ariLabStr, chvNesBoo, ch
 						/> // What: Chevron Disclosure Component. Why: The disclosure's own open state needs a visible directional indicator. How: This renders the rotating chevron span, always open.
 
 
-					) : (
+					) : ( // What: Bare Icon Branch. Why: A single-icon chevron needs no span of its own, since its button turns it. How: This renders the else branch, taken while chvNesBoo is false.
 
 
 						<IcoSvgCom
@@ -668,7 +668,7 @@ function RowHeaCom ( { ariDesStr, ariExpBoo, ariInvBoo, ariLabStr, chvNesBoo, ch
 				</span>
 
 
-			) : (
+			) : ( // What: Single Chevron Span Branch. Why: A closed row without the nested shape shows one decorative span carrying the shared chevron look. How: This renders the else branch, taken while chvNesBoo is false.
 
 
 				<span
