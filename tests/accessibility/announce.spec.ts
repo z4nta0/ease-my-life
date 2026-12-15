@@ -253,7 +253,7 @@ test( 'a created Data tab picker is announced and focus moves to its card', asyn
 
 	await curPagObj.locator( '[data-element-name-hook~="datCreBut"]' ).click(); // What: Draft Open Call. Why: The draft opens from "Create Picker". How: This presses it.
 
-	const draCarLoc = curPagObj.locator( '[data-picker-row-identifier]:has( [data-element-name-hook~="basNamInp"] )' ); // What: Draft Card Locator. Why: Every step works inside the draft's own card. How: This finds the card holding the name field.
+	const draCarLoc = curPagObj.locator( '[data-picker-row-identifier]:has( [data-element-name-hook~="basNamInp"] )' ); // What: Draft Card Locator. Why: The steps after the draft opens work inside the draft's own card. How: This finds the card holding the name field.
 
 
 	await draCarLoc.locator( '[data-element-name-hook~="basNamInp"]' ).fill( 'Announced Draft' ); // What: Name Fill Call. Why: A picker needs a name. How: This types one.
@@ -299,7 +299,7 @@ test( 'a copied address is announced through the shared live region', async ( { 
 
 	await opeForFun( curPagObj ); // What: Form Open Call. Why: The copy button shows after a failed send. How: This opens the form.
 
-	await curPagObj.evaluate( () => { // What: Clipboard Fake Call. Why: A headless engine may refuse the real clipboard, and the copy has to succeed for the note to show. How: This replaces the clipboard's write with one that always succeeds.
+	await curPagObj.evaluate( () => { // What: Clipboard Fake Call. Why: The copy has to succeed for the note to show, whatever the engine's clipboard permissions. How: This replaces the clipboard's write with one that always succeeds.
 
 
 		Object.defineProperty( navigator, 'clipboard', { configurable : true, value : { writeText : () => Promise.resolve() } } ); // What: Clipboard Define Call. Why: The app writes the address through this call. How: This swaps in the fake.
@@ -535,7 +535,7 @@ for ( const perAnsStr of [ 'granted', 'denied' ] ) { // What: Notification Answe
 	test( `a ${ perAnsStr } notification prompt is announced through the shared live region`, async ( { page : curPagObj } ) => { // What: Notification Answer Test. Why: Pressing "Enable" swaps the button for a chip, which a screen reader user doesn't hear. How: This fakes an undecided permission that the prompt answers, presses "Enable", and checks the shared region announces the answer.
 
 
-		await curPagObj.addInitScript( ( fakAnsStr ) => { // What: Permission Fake Call. Why: A headless engine's real permission can't be set to undecided and answered on cue. How: This replaces the permission with one that starts undecided and takes the prompt's answer.
+		await curPagObj.addInitScript( ( fakAnsStr ) => { // What: Permission Fake Call. Why: The test needs a permission that starts undecided and answers the prompt on cue. How: This replaces the permission with one that starts undecided and takes the prompt's answer.
 
 
 			let fakPerStr = 'default'; // What: Fake Permission String. Why: The app reads the permission after the prompt settles. How: This starts undecided.

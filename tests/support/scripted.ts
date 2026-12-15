@@ -3,7 +3,7 @@
 
 // #region Imports
 
-import type { Page } from '@playwright/test'; // What: Page. Why: The name and keyboard checks drive a Playwright page. How: This types their page parameters.
+import type { Page } from '@playwright/test'; // What: Page. Why: The field, name, and keyboard checks drive a Playwright page. How: This types their page parameters.
 
 // #endregion Imports
 
@@ -13,10 +13,10 @@ import type { Page } from '@playwright/test'; // What: Page. Why: The name and k
  * scripted.ts = Scripted Checks
  *
  * @summary
- * The name and keyboard checks axe-core can't make, written once for any spec
- * to run, such as a Tab walk that fails a stop that's off screen, covered by
- * something else, or unchanged by focus. Each check returns a list of the
- * problems it finds, by element, for its spec to assert empty.
+ * The field, name, and keyboard checks axe-core can't make, written once for
+ * any spec to run, such as a Tab walk that fails a stop that's off screen,
+ * covered by something else, or unchanged by focus. Each check returns a list
+ * of the problems it finds, by element, for its spec to assert empty.
  *
  * Sections:
  *  - Constants

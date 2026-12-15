@@ -129,7 +129,7 @@ function fakBacFun () : FakBacTyp {
 
 
 
-			const newKeyArr = Object.entries( docTexObj ).flatMap( ( [ docIdeStr, docTexStr ] ) : string[] => docTexStr === null ? [] : [ verKeyFun( docIdeStr, manNewObj.docs[ docIdeStr ] ) ] ); // What: New Key Array. Why: The real backend writes each new version before it tries to commit. How: This names the version of every uploaded document.
+			const newKeyArr = Object.entries( docTexObj ).flatMap( ( [ docIdeStr, docTexStr ] ) : string[] => docTexStr === null ? [] : [ verKeyFun( docIdeStr, manNewObj.docs[ docIdeStr ] ) ] ); // What: New Key Array. Why: The real backend writes each new version before it tries to commit. How: This names the version of each uploaded document that has text.
 
 			const curCldObj : CldManTyp | null = manCurObj && { ...manCurObj, prior : priHasObj }; // What: Current Cloud Object. Why: The retirement rule reads the stored manifest with its prior. How: This adds the prior hashes to the stored manifest.
 

@@ -22,7 +22,7 @@ import { test        } from '@playwright/test';            // What: Test. Why: E
  *
  * @summary
  * The accessibility checks axe-core can't make, such as a Tab walk, run on
- * every app state, opened editors and forms and open tips included, in
+ * the app states, opened editors and forms and open tips included, in
  * whichever engine the project runs. Every test opens its own page, so they
  * run in parallel.
  *
@@ -141,7 +141,7 @@ function motWatFun () : void {
 test.describe.configure( { mode : 'parallel' } ); // What: Parallel Mode Call. Why: Each test opens its own page, so none waits on another, and the keyboard walks are slow. How: This lets the file's tests run across every worker at once.
 
 
-for ( const staRcdObj of ALL_STA_ARR ) { // What: State Test Loop. Why: Every check runs on every app state. How: This declares each check once per state.
+for ( const staRcdObj of ALL_STA_ARR ) { // What: State Test Loop. Why: Each check is declared for each app state in the shared list. How: This declares each check once per state.
 
 
 	test( `${ staRcdObj.ideStr } names every link and button cleanly`, async ( { page : curPagObj } ) => { // What: Names Test. Why: Each link and button must be announced by a clean name. How: This opens the state and checks its accessibility tree.
